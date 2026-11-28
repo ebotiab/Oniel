@@ -3211,7 +3211,9 @@ async def test_snapshot_parts_add_up_to_the_whole_network(
     # `interruptions`, que repite las interrupciones. Subió de 70 a 75 KB con la «Y» vasca y un
     # hito más del proyecto de Burgos a Vitoria (71,7 KB medidos así; 69,3 KB en el visor), y de
     # 75 a 85 KB con los dos proyectos de la línea de València a Alicante por Xàtiva (77,8 KB)
-    assert size(index, notes) < 85_000
+    # Con Haro, los dos cortes programados con sus fuentes suman 6.032 bytes entre
+    # las anotaciones y el alias de interrupciones. El presupuesto pasa a 90 KB.
+    assert size(index, notes) < 90_000
     # una línea que deja de estar cargada no deja su fichero en la instantánea
     (tmp_path / "lines" / "retirada.json").write_text("{}", encoding="utf-8")
     async with connect(dsn) as conn:

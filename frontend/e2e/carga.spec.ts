@@ -50,7 +50,9 @@ test.describe('Carga de la red por partes', () => {
     // que traen muchos hitos y un esbozo propio, y los de la línea de València a Camp de Tarragona:
     // de 70 a 75 KB con la «Y» vasca, y de 75 a 85 KB con los dos proyectos de la línea de València a
     // Alicante por Xàtiva: hoy pesan 75,3 KB.
-    expect(bytes({ annotations, interruptions })).toBeLessThan(85_000)
+    // Los dos cortes programados de Haro llevan las anotaciones y su alias a 84,7 KB compactos
+    // y 87,7 KB en la instantánea del importador. Los dos presupuestos pasan a 90 KB.
+    expect(bytes({ annotations, interruptions })).toBeLessThan(90_000)
     // Los lados son un número por cada extremo de tramo que no es una estación: 60 bytes por tramo sobran (hoy, 33).
     expect(bytes(turns)).toBeLessThan(60 * (red.segment_features as { features: unknown[] }).features.length)
     // Compararlo con cinco detalles concretos dejaba de servir al ampliar la red. El presupuesto
