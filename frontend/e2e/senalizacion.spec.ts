@@ -24,8 +24,10 @@ async function abrirDetalle(page: Page, tramo: string) {
 
 test.describe('Señalización: protección del tren, bloqueo y mando de cada tramo', () => {
   test('todos los tramos de la instantánea traen los tres, con la fuente y la fecha', () => {
-    // están todos: tantos como dicen las líneas que tienen
-    expect(red.segments).toHaveLength(red.lines.reduce((suma, l) => suma + l.segment_count, 0))
+    // Los tramos compartidos cuentan en cada línea y aparecen una sola vez en la red.
+    expect(red.segments).toHaveLength(red.lines.reduce(
+      (suma, linea) => suma + linea.segment_count - (linea.shared_segment_ids?.length ?? 0), 0,
+    ))
     for (const s of red.segments) {
       for (const clave of ['proteccion_tren', 'bloqueo', 'mando']) {
         expect(fuentesRegistradas.has(s.attributes?.[clave]?.source_id ?? ''), `${clave} de ${s.id}`).toBe(true)

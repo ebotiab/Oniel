@@ -3,8 +3,10 @@ import { expect, test } from '@playwright/test'
 import { indice } from './instantanea.ts'
 
 test('la instantánea mantiene máximas, longitudes y fuentes coherentes en toda la red', () => {
+  const features = indice.segment_features.features.map((f) => ({ id: String(f.id), ...f.properties }))
   for (const line of indice.lines) {
-    const segments = indice.segment_features.features.map((f) => ({ id: String(f.id), ...f.properties })).filter((s) => s.line_id === line.id)
+    const segments = features.filter((s) => s.line_id === line.id || line.shared_segment_ids?.includes(s.id))
+    expect(segments, line.id).toHaveLength(line.segment_count)
     const speeds = segments.flatMap((s) => s.max_speed_kmh === null ? [] : [s.max_speed_kmh])
     expect(line.max_speed_kmh, line.id).toBe(speeds.length ? Math.max(...speeds) : null)
     // Cada tramo se redondea a metros al exportarlo.
