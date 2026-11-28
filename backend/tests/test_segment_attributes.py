@@ -343,6 +343,7 @@ def test_every_segment_of_every_loaded_line_has_its_signalling_with_source_and_d
                     dt.date(2026, 11, 23),
                     dt.date(2026, 11, 26),
                     dt.date(2026, 11, 27),
+                    dt.date(2026, 11, 28),
                 )
 
 
