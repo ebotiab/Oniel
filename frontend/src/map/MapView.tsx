@@ -433,7 +433,8 @@ export function MapView({ network, selection, hoverId, closedSegmentId, annotate
       if (framedRef.current === key) return
       framedRef.current = key
       const b = new LngLatBounds()
-      const tramos = lineId ? network.segment_features.features.filter((f) => f.properties.line_id === lineId) : []
+      const shared = network.lines.find((line) => line.id === lineId)?.shared_segment_ids
+      const tramos = lineId ? network.segment_features.features.filter((f) => f.properties.line_id === lineId || shared?.includes(f.id)) : []
       for (const f of tramos) if (f.geometry.type === 'LineString') for (const c of f.geometry.coordinates) b.extend([c[0]!, c[1]!])
       if (b.isEmpty()) {
         map.fitBounds(SPAIN_BOUNDS, { padding: pad, maxZoom: 10, duration: reduced ? 0 : 700 })

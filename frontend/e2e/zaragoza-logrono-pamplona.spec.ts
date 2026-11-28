@@ -35,7 +35,7 @@ test.describe('Líneas convencionales de Zaragoza a Logroño y de Castejón a Pa
     expect(nodos.at(-1)?.id).toBe('logrono')
     expect(lineasDe('zaragoza-delicias')).toContain(EBRO)
     expect(lineasDe('zaragoza-delicias')).toContain(LAV)
-    expect(lineasDe('logrono')).toEqual([EBRO])
+    expect(lineasDe('logrono')).toEqual([EBRO, 'logrono-miranda'])
   })
 
   test('la de Pamplona sale de Castejón de Ebro, que comparten las dos', () => {

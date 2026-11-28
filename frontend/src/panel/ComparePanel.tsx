@@ -313,6 +313,7 @@ export function ComparePanel({ network, comparador, comparacion, elegido, source
   const enlacesConInversion = network.lines.filter(({ id, link_reversal_at }) => link_reversal_at && recorridos.some(
     (r) => r.route.reverse_node_ids.includes(link_reversal_at) || r.route.segment_ids.some((tramo) => tramo.startsWith(`${id}:`)),
   ))
+  const lineasConAccesoComun = new Set(network.lines.filter((l) => l.shared_segment_ids?.length).map((l) => l.id))
   const tarjeta = (r: Recorrido, supuesto: boolean) => {
     // Por una vía que no existe no pasa ningún tren: de los supuestos no se cuentan.
     const suyos = trenes && !supuesto ? trenesDelRecorrido(r, trenes.directos, trenes.pasos) : null
@@ -327,7 +328,7 @@ export function ComparePanel({ network, comparador, comparacion, elegido, source
               ? `Ningún tren con paso acreditado el ${dia}.` : trenesTexto(suyos, dia)}
           </p>
         )}
-        {suyos && suyos.length > 0 && enlacesConInversion.length > 0 && (
+        {suyos && suyos.length > 0 && (enlacesConInversion.length > 0 || r.route.line_ids.some((id) => lineasConAccesoComun.has(id))) && (
           <ul className="lista-servicios">
             {suyos.map((t) => <li key={t.service_id}>{t.product} {t.train_number} · {t.departure} → {t.arrival}
               <Itinerario itinerary={t.itinerary} sources={sources} />

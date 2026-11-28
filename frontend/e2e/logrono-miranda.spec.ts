@@ -1,0 +1,121 @@
+import { readFileSync } from 'node:fs'
+
+import { expect, test } from '@playwright/test'
+
+import { compararRecorridos, trenesDelRecorrido, trenesDirectos } from '../src/app/recorridos.ts'
+import { composeNetwork } from '../src/data/network.ts'
+import type { LineDetailOut, NodeServicesOut, Route, SegmentServicesOut } from '../src/data/types.ts'
+import { buildGraph, findRoutes } from '../src/routing/graph.ts'
+import { scenarioFromCode } from '../src/routing/scenario.ts'
+import { indice } from './instantanea.ts'
+
+const linea = 'logrono-miranda'
+const aguja = 'aguja-haro-miranda'
+const miranda = 'miranda-de-ebro'
+const acceso = `burgos-miranda-vitoria:${aguja}:${miranda}`
+const pancorbo = `burgos-miranda-vitoria:pancorbo:${aguja}`
+const haro = `${linea}:haro:${aguja}`
+const propio = `${linea}:logrono:haro`
+const orduna = 'miranda-bilbao:miranda-de-ebro:orduna'
+const red = composeNetwork(indice, {})
+const grafo = buildGraph(red)
+const numeros = ['00437', '00438', '04687', '04786', '37437', '37438']
+const leer = <T>(ruta: string) => JSON.parse(readFileSync(new URL(`../public/data/${ruta}.json`, import.meta.url), 'utf8')) as T
+
+test('el mapa y el esquema comparten el acceso a Miranda', async ({ page }) => {
+  expect(red.segments.filter((s) => s.id === acceso)).toHaveLength(1)
+  expect(red.turns[aguja]?.[pancorbo]).toBe(red.turns[aguja]?.[haro])
+  expect(red.turns[aguja]?.[haro]).not.toBe(red.turns[aguja]?.[acceso])
+  expect(red.connections.some((c) => c.id === 'conv-miranda-logrono')).toBe(false)
+  const ficha = leer<LineDetailOut>(`lines/${linea}`)
+  expect(ficha.segments.map((s) => s.id)).toEqual([propio, haro, acceso])
+  expect(ficha.segments.at(-1)?.km_to).toBeCloseTo(68.8)
+
+  await page.goto(`/linea/${linea}`)
+  const esquema = page.getByTestId('esquema')
+  await expect(esquema).toContainText('Logroño')
+  await expect(esquema).toContainText('Miranda de Ebro')
+  await esquema.getByTestId('esquema-nodo-haro').click()
+  await expect(page.getByTestId('detalle-nodo').getByRole('heading', { name: 'Haro' })).toBeVisible()
+  for (const numero of numeros) await expect(page.locator('.lista-servicios li').filter({ hasText: numero })).toHaveCount(1)
+})
+
+test('el comparador enseña los tres directos por Haro en cada sentido', async ({ page }) => {
+  for (const [from, to, propios] of [
+    ['logrono', miranda, ['00438', '04786', '37438']],
+    [miranda, 'logrono', ['00437', '04687', '37437']],
+  ] as const) {
+    await page.goto(`/recorridos/${from}/${to}`)
+    const ruta = page.getByTestId('recorrido').filter({ hasText: '68,8 km' }).first()
+    await expect(ruta).toBeVisible()
+    await expect(ruta.getByTestId('recorrido-trenes')).toContainText('3 trenes directos')
+    for (const numero of propios) await expect(ruta.locator('.lista-servicios li').filter({ hasText: numero })).toHaveCount(1)
+  }
+})
+
+test('cada oferta sigue su recorrido en el comparador y el cierre afecta a los dos brazos', () => {
+  const llamadas = (id: string) => leer<NodeServicesOut>(`nodes/${id}`).calls
+  for (const [origen, destino, km, ida, vuelta, tramos] of [
+    ['zaragoza-delicias', miranda, 234.4, '37438', '37437', [propio, acceso]],
+    ['barcelona-sants', 'bilbao-abando', 656.9, '00438', '00437', [propio, acceso, orduna]],
+    ['madrid-chamartin', 'logrono', 456.0, '04687', '04786', [pancorbo, acceso, haro]],
+    ['madrid-chamartin', 'bilbao-abando', 491.1, '04187', '04186', [pancorbo, acceso, orduna]],
+    ['burgos-rosa-manzano', 'haro', 103.4, '04687', '04786', [pancorbo, acceso, haro]],
+  ] as const) {
+    for (const [from, to, numero] of [[origen, destino, ida], [destino, origen, vuelta]] as const) {
+      const directos = trenesDirectos(llamadas(from), llamadas(to))
+      const { recorridos } = compararRecorridos(grafo, red, from, to, new Map())
+      const ruta = recorridos.find((r) => tramos.every((id) => r.route.segment_ids.includes(id)))
+      expect(ruta, `${from} → ${to}`).toBeDefined()
+      if (!ruta) continue
+      if (origen === 'burgos-rosa-manzano') {
+        expect(ruta.route.reverse_node_ids).toContain(miranda)
+        expect(ruta.route.segment_ids.filter((id) => id === acceso)).toHaveLength(2)
+      } else {
+        expect(ruta.route.length_km).toBeCloseTo(km, 0)
+      }
+      if (destino === 'bilbao-abando' && origen === 'madrid-chamartin') expect(ruta.route.segment_ids).not.toContain(propio)
+      const pasos = new Map(ruta.tramosClave.map((id) => [
+        id, new Set(leer<SegmentServicesOut>(`segments/${id.replaceAll(':', '--')}`).passes.map((p) => p.service.id)),
+      ]))
+      expect(trenesDelRecorrido(ruta, directos, pasos).map((t) => t.train_number)).toContain(numero)
+    }
+  }
+  const { passes } = leer<SegmentServicesOut>(`segments/${propio.replaceAll(':', '--')}`)
+  expect(passes.map((p) => p.service.train_number).sort()).toEqual(numeros)
+  const manzanos = 'burgos-miranda-vitoria--miranda-de-ebro--manzanos'
+  expect(leer<SegmentServicesOut>(`segments/${manzanos}`).passes.map((p) => p.service.train_number)).toEqual(expect.arrayContaining(['18021', '18029']))
+  const corte = scenarioFromCode(`c~${acceso}`)
+  for (const salida of ['logrono', 'burgos-rosa-manzano']) {
+    expect(findRoutes(grafo, salida, miranda, corte)).toHaveLength(0)
+  }
+  const [alternativa] = findRoutes(grafo, 'logrono', miranda, scenarioFromCode(`c~${propio}`))
+  expect(alternativa?.segment_ids).toContain(pancorbo)
+  expect(alternativa?.segment_ids).toContain(acceso)
+  expect(alternativa?.segment_ids).not.toContain(propio)
+})
+
+test('la API conserva las seis ofertas y coincide con los recorridos del visor @api', async ({ page, request }) => {
+  test.skip(Boolean(process.env.ONIEL_E2E_STATIC), 'Necesita la API local.')
+  for (const date of ['2026-11-20', '2026-12-11']) {
+    const params = { date }
+    const response = await request.get('/api/nodes/haro/services', { params })
+    expect(response.ok()).toBeTruthy()
+    const ficha = await response.json() as NodeServicesOut
+    expect(ficha.calls.map((c) => c.train_number).sort()).toEqual(numeros)
+    for (const [id, total] of [[propio, 6], [haro, 6], [pancorbo, 29], [acceso, 33]] as const) {
+      const response = await request.get(`/api/segments/${id}/services`, { params })
+      expect(response.ok()).toBeTruthy()
+      const { passes } = await response.json() as SegmentServicesOut
+      expect(new Set(passes.map((p) => p.service.train_number)).size).toBe(total)
+    }
+  }
+  for (const [from, to] of [['logrono', miranda], [miranda, 'logrono']] as const) {
+    const response = await request.get('/api/routes', { params: { from, to } })
+    expect(response.ok()).toBeTruthy()
+    const { routes } = await response.json() as { routes: Route[] }
+    expect(routes[0]).toMatchObject({ length_km: 68.8, segment_ids: findRoutes(grafo, from, to)[0]?.segment_ids })
+    await page.goto(`/recorridos/${from}/${to}`)
+    await expect(page.getByTestId('recorrido').first()).toContainText('68,8 km')
+  }
+})

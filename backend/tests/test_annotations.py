@@ -12,6 +12,7 @@ from conftest import (
     DATA_DIR,
     LAV_GRANADA_SPEC,
     LAV_MALAGA_SPEC,
+    LOGRONO_MIRANDA_SPEC,
     MEDITERRANEO_SPEC,
     SOURCES,
     SPEC,
@@ -43,6 +44,7 @@ SPECS = [
     LAV_GRANADA_SPEC,
     MEDITERRANEO_SPEC,
     VALENCIA_ALICANTE_SPEC,
+    LOGRONO_MIRANDA_SPEC,
 ]
 
 #: Una línea de juguete, con sus nodos en el orden del kilometraje.
@@ -78,7 +80,11 @@ def test_the_curated_file_loads_and_every_entry_has_source_and_check_date() -> N
     }
     sources = {s.id: s for s in load_sources(SOURCES)}
     for i in interruptions:
-        assert i.source_ids and i.start_date is not None and i.checked_on >= i.start_date
+        assert i.source_ids and i.start_date is not None
+        if i.status == "programada":
+            assert i.expected_end_date and i.expected_end_date > i.start_date
+        else:
+            assert i.checked_on >= i.start_date
         for source_id in i.source_ids:
             # cada fuente está registrada con URL, licencia y fecha de consulta
             source = sources[source_id]
@@ -104,6 +110,17 @@ def test_the_curated_file_keeps_an_ended_interruption_as_a_record() -> None:
     assert adamuz.active_on(dt.date(2026, 1, 19))
     assert adamuz.active_on(dt.date(2026, 2, 16))
     assert not adamuz.active_on(dt.date(2026, 2, 17))
+
+
+def test_los_cortes_programados_se_limitan_a_los_dias_del_aviso() -> None:
+    cortes = [a for a in load_annotations(ANNOTATIONS) if a.line_id == "logrono-miranda"]
+    assert [a.start_date for a in cortes] == [dt.date(2026, 11, 21), dt.date(2026, 12, 12)]
+    for corte in cortes:
+        assert corte.start_date is not None and corte.expected_end_date is not None
+        assert not corte.active_on(corte.start_date - dt.timedelta(days=1))
+        assert corte.active_on(corte.start_date)
+        assert corte.active_on(corte.expected_end_date - dt.timedelta(days=1))
+        assert not corte.active_on(corte.expected_end_date)
 
 
 def test_the_curated_file_fits_the_loaded_lines() -> None:
@@ -279,7 +296,7 @@ def toy(**changes: Any) -> AnnotationSpec:
 
 def test_the_interruption_kind_declares_its_statuses_and_its_scope() -> None:
     kind = ANNOTATION_KINDS["interrupcion"]
-    assert kind.statuses == ("vigente", "terminada") and kind.scopes == ("tramo",)
+    assert kind.statuses == ("vigente", "terminada", "programada") and kind.scopes == ("tramo",)
     assert kind.cuts_service
 
 

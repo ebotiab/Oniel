@@ -352,6 +352,7 @@ def test_snapshot_alternatives_add_up_with_the_counts_of_each_line(
         "avila-salamanca",
         "medina-del-campo-salamanca",
         "enlace-medina-av-salamanca",
+        "logrono-miranda",
         "enlace-el-chaparral-arroyo-de-la-herrera",
         "enlace-gobantes-bobadilla",
         "enlace-conxo",
@@ -388,119 +389,15 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
         s.segment_id: s.without_alternative for s in exported.segments if s.without_alternative
     }
     none = {k: n for k, n in without.items() if n == _of(exported.segments, k).trains}
-    # 54 y 121 sin Extremadura, con el enlace de Monforte del Cid. Con sus cuatro líneas, 29 tramos más sin otro camino para ningún
-    # tren, y otros 4 en los que se queda sin él una parte: tres junto a sus bifurcaciones y el de
-    # la convencional de Madrid-Puerta de Atocha a la bifurcación Planetario
-    # y los ocho de la línea de Valladolid a León, la única cargada al norte de Valladolid
-    # y los trece de la de Olmedo a Ourense, el único camino cargado a Zamora y a Galicia
-    # y los cuatro de la de Venta de Baños a Burgos, el único camino cargado a Burgos
-    # la de Burgos, entera: los 18 que dejan la línea de León en Venta de Baños y, desde Soto de
-    # Cerrato, 20 con los 2 que llegan de Palencia por el ramal
     burgos = {k: n for k, n in none.items() if k.startswith(f"{LAV_BURGOS}:")}
-    assert len(burgos) == 4 and sorted(set(burgos.values())) == [18, 20]
-    # y los once de la de León a Gijón, la única cargada al norte de León, y los siete de la de
-    # Burgos a Vitoria, el único camino cargado a Miranda de Ebro y a Vitoria
-    # y los dieciséis de la de Sevilla a Cádiz, el único camino cargado a Jerez y a Cádiz
-    # y los tres de los ramales de Toledo y de Huesca, que acaban en una estación término; con
-    # ellos se queda sin otro camino una parte de los trenes en otros catorce: los Avant de Toledo
-    # en los cuatro de la línea de Sevilla hasta La Sagra y los 2 de Albacete a Toledo, que cambian
-    # de sentido en Atocha, en los diez de la bifurcación de Torrejón de Velasco a Albacete
-    # y con la de Tarragona a Barcelona por la costa, los tres de la alta velocidad de Camp de
-    # Tarragona a Barcelona-Sants y los dos de la de València de La Feredat a Camp de Tarragona
-    # tienen otro camino; en cuatro de la nueva se queda sin él una parte de los trenes: los de
-    # Tarragona a Lleida por Reus y los de Lleida por Valls
-    # La línea de València a Alicante por Xàtiva cierra un anillo con la alta velocidad de Valencia
-    # y la de Albacete a Alicante: dejan de estar sin otro camino los siete tramos de Albacete a
-    # Alicante, el primero de la línea de Murcia y los quince que quedaban de la costa, 23 en
-    # total, porque sus trenes de largo recorrido tienen la vuelta por València y Xàtiva o por
-    # Madrid. De los que se quedan sin él solo en parte salen nueve, en los que ya lo tienen
-    # todos, y entran los veinte de la línea nueva
-    # La convencional de Madrid a Valladolid por Ávila da otro camino a casi todos los trenes de la
-    # alta velocidad de Valladolid: sus cinco tramos dejan de estar sin otro camino para ninguno,
-    # y en el último, de la bifurcación Medina a Valladolid, lo tienen todos. De la línea nueva,
-    # los cuatro de Chamartín a Pinar de las Rozas quedan sin él para todos, y los veintisiete,
-    # sin él para una parte
-    # La de Palencia a Santander acaba en Santander, adonde no llega otra línea cargada: sus
-    # veintiún tramos quedan sin otro camino para todos sus trenes
-    # Las de Zaragoza a Logroño y de Castejón a Pamplona son el único camino cargado entre
-    # Zaragoza, Logroño y Pamplona: sus veintitrés tramos quedan sin otro camino para todos
-    # La de Miranda de Ebro a Bilbao acaba en Bilbao, adonde no llega otra línea cargada: sus tres
-    # tramos quedan sin otro camino para todos sus trenes
-    # La de Sevilla a Huelva acaba en Huelva, adonde no llega otra línea cargada: sus once tramos
-    # quedan sin otro camino para todos sus trenes
-    assert (len(none), len(without)) == (
-        54
-        + 29
-        + 8
-        + 13
-        + 4
-        + 11
-        + 7
-        + 3
-        + 15
-        + 16
-        + 2
-        + 3
-        + 12
-        - 5
-        - 23
-        - 5
-        + 4
-        + 21
-        + 23
-        + 3
-        + 11
-        # los enlaces de Soto de Cerrato y de Aljucén quedan sin otro camino para todos, y los dos
-        # tramos de la línea de Valencia de Chamartín a Torrejón de Velasco dejan de estarlo: sus
-        # trenes tienen el túnel de Atocha a Chamartín y la línea convencional
-        + 2
-        - 2
-        + 20  # Vitoria–Irún no cierra ningún anillo
-        + 23  # el viaje de los regionales ya comienza en Príncipe Pío en vez de Pinar
-        - 1  # Ávila–Arévalo se consulta entre estaciones
-        - 10  # la conexión por Medina y los cierres entre estaciones
-        - 1,  # un tramo común más y dos brazos de Santiago que ya se pueden rodear
-        121
-        + 29
-        + 4
-        + 8
-        + 13
-        + 4
-        + 11
-        + 7
-        + 3
-        + 15
-        + 16
-        + 2
-        + 3
-        + 14
-        + 12
-        - 5
-        + 4
-        - 9
-        + 20
-        - 1
-        + 27
-        + 21
-        + 23
-        + 3
-        + 11
-        # los dos enlaces y los tres tramos del túnel, sin él para una parte de sus trenes, menos
-        # los dos de la línea de Valencia
-        + 5
-        - 2
-        # con la regla de giro, cuatro en los que antes tenían otro camino todos: los dos de la
-        # entrada a Zaragoza-Delicias y el de la salida de Lleida-Pirineus, porque desde el baipás
-        # no se entra en la estación sin invertir la marcha, y el de Arroyo de la Herrera a la
-        # bifurcación El Palmeral
-        + 4
-        + 20  # Vitoria–Irún
-        - 7  # con la continuidad por La Encina, en los siete tramos históricos mejora el recorrido
-        - 1  # Ávila–Arévalo se consulta entre estaciones
-        - 7  # la conexión por Medina y los cierres entre estaciones
-        + 1  # los seis Avant del enlace de Gobantes quedan sin otro camino
-        + 1,  # el tramo común entre A Grandeira y la aguja de Conxo
-    )
+    assert burgos == {}
+    assert [
+        (s.trains, s.without_alternative)
+        for s in exported.segments
+        if s.segment_id.startswith(f"{LAV_BURGOS}:")
+    ] == [(18, 4)] + [(20, 6)] * 3
+    # La línea de Haro cierra el anillo por Zaragoza y Burgos.
+    assert (len(none), len(without)) == (210, 375)
     santa_ana_gobantes = _of(exported.segments, f"{LAV_MALAGA}:antequera-santa-ana:bif-gobantes")
     assert 0 < santa_ana_gobantes.without_alternative < santa_ana_gobantes.trains == 57
     # la de Barcelona a Figueres, de Girona al límite: a Figueres-Vilafant solo llega ella. De
@@ -528,8 +425,15 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     }
     assert len(ramales) == 3
     vitoria = {k: n for k, n in none.items() if k.startswith(f"{BURGOS_VITORIA}:")}
-    # la de Burgos a Vitoria, entera: 29 trenes de Burgos a Miranda de Ebro y 31 de Miranda a Vitoria
-    assert len(vitoria) == 7 and sorted(set(vitoria.values())) == [29, 31]
+    # Diez ofertas tienen alternativa en cada tramo de Burgos a la aguja. El acceso común
+    # y el brazo hacia Vitoria se quedan sin otro camino para todos sus servicios.
+    assert len(vitoria) == 5 and sorted(set(vitoria.values())) == [31, 33]
+    assert (
+        _of(exported.segments, f"{BURGOS_VITORIA}:pancorbo:aguja-haro-miranda").with_alternative
+        == 10
+    )
+    for tramo in ("logrono:haro", "haro:aguja-haro-miranda"):
+        assert _of(exported.segments, f"logrono-miranda:{tramo}").with_alternative == 2
     # la de León a Gijón, entera: 16 trenes donde van también los regionales y 14 en la variante
     # y de Villabona de Asturias a Gijón
     gijon = {k: n for k, n in none.items() if k.startswith(f"{LEON_GIJON}:")}
@@ -542,12 +446,10 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     # recorren de punta a punta
     santander = {k: n for k, n in none.items() if k.startswith("palencia-santander:")}
     assert len(santander) == 21 and set(santander.values()) == {13}
-    # las de Zaragoza a Logroño y de Castejón a Pamplona, enteras: son el único camino cargado
-    # entre Zaragoza, Logroño y Pamplona; los 28 trenes de Pamplona de ese día recorren la suya
-    # de punta a punta
+    # Haro da otro camino a dos ofertas de la línea del Ebro. Pamplona sigue siendo terminal.
     ebro = {k: n for k, n in none.items() if k.startswith("zaragoza-castejon-logrono:")}
     pamplona = {k: n for k, n in none.items() if k.startswith("castejon-pamplona:")}
-    assert len(ebro) == 18 and len(pamplona) == 5 and set(pamplona.values()) == {28}
+    assert not ebro and len(pamplona) == 5 and set(pamplona.values()) == {28}
     # la de Miranda de Ebro a Bilbao, entera: a Bilbao solo llega ella; los trenes de ese día la
     # recorren de punta a punta
     bilbao = {k: n for k, n in none.items() if k.startswith("miranda-bilbao:")}
@@ -777,10 +679,10 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     # la convencional por Ávila no se pasa a la línea de Zamora sin invertir la marcha
     valladolid = [s for s in exported.segments if s.segment_id.startswith(f"{LAV_VALLADOLID}:")]
     assert [(s.trains, s.without_alternative) for s in valladolid] == [
-        (122, 11),
-        (122, 11),
-        (111, 0),
-        (111, 0),
+        (122, 13),
+        (122, 13),
+        (111, 2),
+        (111, 2),
         (81, 0),
     ]
     # y la de Valladolid a León, que la continúa: 51 trenes hasta la bifurcación Venta de Baños,
@@ -788,9 +690,9 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     # de Burgos, y 26 de Palencia a León
     leon = [s for s in exported.segments if s.segment_id.startswith(f"{LAV_LEON}:")]
     assert [(s.trains, s.without_alternative) for s in leon] == [
-        (51, 51),
-        (51, 51),
-        (33, 33),
+        (51, 28),
+        (51, 28),
+        (33, 24),
         (35, 35),
         (26, 26),
         (26, 26),

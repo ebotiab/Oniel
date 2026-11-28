@@ -42,8 +42,13 @@ function label(n: NodeOut): string {
 export function StripDiagram({ network, lineId, selection, hoverId, closedSegmentId, annotations = [], counts, countsMax = null, countsLabel = null, onSelect, onHover, compact = false }: Props) {
   const annotated = bySegment(annotations)
   const nodes = network.nodes.filter((n) => n.line_id === lineId)
-  const segments = network.segments.filter((s) => s.line_id === lineId)
   const line = network.lines.find((l) => l.id === lineId)
+  const kmByNode = new Map(nodes.map((node) => [node.id, node.km]))
+  const segments = network.segments.flatMap((segment) => {
+    if (segment.line_id === lineId) return [segment]
+    if (!line?.shared_segment_ids?.includes(segment.id)) return []
+    return [{ ...segment, km_from: kmByNode.get(segment.from_node_id)!, km_to: kmByNode.get(segment.to_node_id)! }]
+  }).sort((a, b) => a.km_from - b.km_from)
   const highSpeed = line ? lineKind(line) === 'alta velocidad' : false
   const withConnections = new Set(network.connections.flatMap((c) => (c.to_node_id ? [c.node_id, c.to_node_id] : [c.node_id])))
   const kmMax = Math.max(...nodes.map((n) => n.km))

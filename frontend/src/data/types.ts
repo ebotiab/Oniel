@@ -77,6 +77,7 @@ export interface LineSummary {
   link_reversal_at?: string | null
   node_count: number
   segment_count: number
+  shared_segment_ids?: string[]
 }
 
 export interface NodeOut {

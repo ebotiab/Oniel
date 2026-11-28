@@ -63,6 +63,7 @@ PALENCIA_SANTANDER_SPEC = DATA_DIR / "curated" / "palencia-santander.json"
 ZARAGOZA_LOGRONO_SPEC = DATA_DIR / "curated" / "zaragoza-castejon-logrono.json"
 CASTEJON_PAMPLONA_SPEC = DATA_DIR / "curated" / "castejon-pamplona.json"
 #: La línea de Miranda de Ebro a Bilbao por Orduña y Llodio.
+LOGRONO_MIRANDA_SPEC = DATA_DIR / "curated" / "logrono-miranda.json"
 MIRANDA_BILBAO_SPEC = DATA_DIR / "curated" / "miranda-bilbao.json"
 SEVILLA_HUELVA_SPEC = DATA_DIR / "curated" / "sevilla-huelva.json"
 #: Los tres enlaces cargados el 23 de noviembre de 2026: el ramal de Soto de Cerrato, la vía de
@@ -116,6 +117,7 @@ SPECS = [
     ZARAGOZA_LOGRONO_SPEC,
     CASTEJON_PAMPLONA_SPEC,
     MIRANDA_BILBAO_SPEC,
+    LOGRONO_MIRANDA_SPEC,
     SEVILLA_HUELVA_SPEC,
     LINK_CERRATO_SPEC,
     LINK_ALJUCEN_SPEC,

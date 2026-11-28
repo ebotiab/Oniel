@@ -74,6 +74,7 @@ class LineSummary(BaseModel):
     link_reversal_at: str | None = Field(default=None, exclude_if=lambda v: v is None)
     node_count: int
     segment_count: int
+    shared_segment_ids: list[str] = Field(default_factory=list, exclude_if=lambda v: not v)
 
 
 class NodeOut(BaseModel):
@@ -200,7 +201,8 @@ class AnnotationOut(BaseModel):
 
     def active_on(self, day: dt.date) -> bool:
         started = self.start_date is None or self.start_date <= day
-        return started and (self.ended_on is None or day < self.ended_on)
+        end = self.expected_end_date if self.status == "programada" else self.ended_on
+        return started and (end is None or day < end)
 
 
 #: Una interrupción del servicio es una anotación de tipo ``interrupcion``: el nombre queda como

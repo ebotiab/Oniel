@@ -46,7 +46,7 @@ export const lineasDeLista: LineSummary[] = indice.lines.filter((l) => !l.bypass
 export const colgadas: LineSummary[] = indice.lines.filter((l) => l.bypass_of || l.link_of)
 
 /** Kilómetros de toda la red, con los baipases y los enlaces sumados. */
-export const kmDeLaRed = indice.lines.reduce((suma, l) => suma + l.length_km, 0)
+export const kmDeLaRed = cobertura.total_length_km
 
 /** El recuento con el que abre la vista de la red: «23 líneas · 4.754 km». */
 export const recuentoDeLaRed = `${cuantasLineas(lineasDeLista.length)} · ${miles(kmDeLaRed)} km`

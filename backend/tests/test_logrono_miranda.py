@@ -1,0 +1,96 @@
+"""El recorrido de Haro, el acceso común y las ofertas de las tres ediciones de Renfe."""
+
+from __future__ import annotations
+
+import datetime as dt
+
+import pytest
+from conftest import BURGOS_VITORIA_SPEC, DATA_DIR, LOGRONO_MIRANDA_SPEC
+
+from oniel.gtfs.reader import parse_gtfs_time, read_feed
+from oniel.gtfs.trips import select_trips_for_spec
+from oniel.network.build import build_network
+from oniel.network.spec import load_network_spec
+from oniel.routing.turns import turn_sides
+
+LINE = "logrono-miranda"
+OWNER = "burgos-miranda-vitoria"
+JUNCTION = "aguja-haro-miranda"
+MIRANDA = "miranda-de-ebro"
+ACCESS = f"{OWNER}:{JUNCTION}:{MIRANDA}"
+
+
+def test_una_sola_arista_de_acceso_y_dos_brazos_del_mismo_lado() -> None:
+    nueva = build_network(load_network_spec(LOGRONO_MIRANDA_SPEC), DATA_DIR)
+    burgos = build_network(load_network_spec(BURGOS_VITORIA_SPEC), DATA_DIR)
+    comun = next(s for s in burgos.segments if s.id == ACCESS)
+    pancorbo = next(s for s in burgos.segments if s.to_node.spec.id == JUNCTION)
+    haro = nueva.segments[-2]
+    assert nueva.segments[-1].id == comun.id
+    assert nueva.segments[-1].length_km == pytest.approx(comun.length_km, abs=0.001)
+    assert nueva.length_km == pytest.approx(68.800, abs=0.001)
+    assert sum(s.length_km for s in nueva.segments[:-1]) == pytest.approx(67.461, abs=0.001)
+    assert round(pancorbo.length_km + comun.length_km, 3) == 19.188
+
+    class Salida:
+        status = "disponible"
+
+        def __init__(self, id_: str, from_id: str, to_id: str) -> None:
+            self.id, self.from_node_id, self.to_node_id = id_, from_id, to_id
+
+    turns, problems = turn_sides(
+        [
+            (
+                Salida(s.id, s.from_node.spec.id, s.to_node.spec.id),
+                {"coordinates": s.coords},
+            )
+            for s in (pancorbo, haro, comun)
+        ],
+        {"pancorbo", "haro", MIRANDA},
+        {JUNCTION: 100},
+    )
+    assert not problems
+    assert turns[JUNCTION][pancorbo.id] == turns[JUNCTION][haro.id]
+    assert turns[JUNCTION][haro.id] != turns[JUNCTION][ACCESS]
+
+
+@pytest.mark.parametrize(("edition", "variants"), [(8, 40), (12, 40), (17, 42)])
+def test_los_dos_viernes_conservan_cabeceras_horas_y_permisos(edition: int, variants: int) -> None:
+    feed = read_feed(
+        DATA_DIR / "raw" / "renfe" / f"google_transit_av_ld_md_2026-11-{edition:02}.zip"
+    )
+    trips = select_trips_for_spec(feed, load_network_spec(LOGRONO_MIRANDA_SPEC))
+    assert len(trips) == variants
+    for day in [dt.date(2026, 11, 20), dt.date(2026, 12, 11)]:
+        published = {t.train_number: t for t in trips if day in feed.service_dates[t.service_id]}
+        assert set(published) == {"00437", "00438", "04687", "04786", "37437", "37438"}
+        for ld, regional, direct, start, end, arrival, departure in [
+            (
+                "00438",
+                "37438",
+                ["81100", "81002", "11200"],
+                "71801",
+                "11200",
+                "13:36:00",
+                "13:37:00",
+            ),
+            (
+                "00437",
+                "37437",
+                ["11200", "81002", "81100"],
+                "13200",
+                "04040",
+                "17:11:00",
+                "17:12:00",
+            ),
+        ]:
+            for trip in [published[ld], published[regional]]:
+                calls = [s for s in trip.stop_times if s.stop_id in direct]
+                assert [s.stop_id for s in calls] == direct
+                assert calls[1].arrival_s == parse_gtfs_time(arrival)
+                assert calls[1].departure_s == parse_gtfs_time(departure)
+                assert calls[1].pickup_type in (0, None)
+                assert calls[1].drop_off_type in (0, None)
+            assert published[ld].stop_times[0].stop_id == start
+            assert published[regional].stop_times[-1].stop_id == end
+            assert published[ld].stop_times[-1].stop_id != end

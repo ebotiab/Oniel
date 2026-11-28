@@ -501,11 +501,31 @@
     "81002": {
       "exits": [
         "burgos-rosa-manzano"
+      ],
+      "via": [
+        {
+          "line": "burgos-miranda-vitoria",
+          "node": "burgos-rosa-manzano"
+        },
+        {
+          "line": "logrono-miranda",
+          "node": "miranda-de-ebro"
+        }
       ]
     },
     "81100": {
       "exits": [
         "burgos-rosa-manzano"
+      ],
+      "via": [
+        {
+          "line": "burgos-miranda-vitoria",
+          "node": "burgos-rosa-manzano"
+        },
+        {
+          "line": "logrono-miranda",
+          "node": "miranda-de-ebro"
+        }
       ]
     }
   },

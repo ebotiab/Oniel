@@ -316,7 +316,12 @@ def test_stops_on_each_side_leave_by_the_right_node(spec: NetworkSpec) -> None:
             ("burgos-miranda-vitoria", "burgos-rosa-manzano"),
             ("vitoria-irun", "vitoria-gasteiz"),
         ]
-    assert sm["81100"].exits == ["burgos-rosa-manzano"] and not sm["81100"].via
+    for stop_id in ("81002", "81100"):
+        assert sm[stop_id].exits == ["burgos-rosa-manzano"]
+        assert [(v.line, v.node) for v in sm[stop_id].via] == [
+            ("burgos-miranda-vitoria", "burgos-rosa-manzano"),
+            ("logrono-miranda", "miranda-de-ebro"),
+        ]
     # hacia Valladolid y Madrid, por la bifurcación Venta de Baños y la línea de León
     assert [(v.line, v.node) for v in sm[VALLADOLID].via] == [
         ("lav-valladolid-leon", "bif-venta-de-banos")

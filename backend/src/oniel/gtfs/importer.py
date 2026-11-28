@@ -45,7 +45,14 @@ async def load_line_model(
         line_id,
     )
     seg_rows = await conn.fetch(
-        "SELECT id, km_from, km_to FROM segments WHERE line_id = $1 ORDER BY seq", line_id
+        """
+        SELECT s.id, a.km AS km_from, b.km AS km_to
+        FROM lines l JOIN segments s ON s.line_id = l.id OR s.id = ANY(l.shared_segment_ids)
+        JOIN line_nodes a ON a.line_id = l.id AND a.node_id = s.from_node_id
+        JOIN line_nodes b ON b.line_id = l.id AND b.node_id = s.to_node_id
+        WHERE l.id = $1 ORDER BY a.seq
+        """,
+        line_id,
     )
     nodes = {
         r["id"]: LineNode(r["id"], float(r["km"]), r["lon"], r["lat"], r["name"]) for r in node_rows
@@ -249,7 +256,10 @@ async def import_gtfs(
                 resolutions[resolution] += 1
                 own_ids = {s.id for s in segments}
                 kinds.update(p.kind for p in passes if p.segment_id in own_ids)
-                plan.passes.extend(passes)
+                shared_ids = {s.segment_id for s in plan.passes}
+                # El paso de la línea propietaria precede al de la línea que lo comparte.
+                # Si el tren invierte en la estación, el censo cuenta una sola oferta.
+                plan.passes.extend(p for p in passes if p.segment_id not in shared_ids)
                 plan.resolutions.append(resolution)
                 plan.lines.append(spec.line.id)
             per_line[spec.line.id] = {

@@ -406,7 +406,7 @@ def cut_segments(
                 coords[index] = (position.lon, position.lat)
         segments.append(
             BuiltSegment(
-                id=f"{spec.line.id}:{a.spec.id}:{b.spec.id}",
+                id=f"{b.spec.segment_owner or spec.line.id}:{a.spec.id}:{b.spec.id}",
                 seq=seq,
                 from_node=a,
                 to_node=b,

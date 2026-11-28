@@ -46,6 +46,8 @@ class NodeSpec(BaseModel):
     shared: bool = False
     #: Ajuste cartográfico al eje publicado de otra vía de la misma estación.
     anchor_geometry: bool = False
+    #: Línea propietaria del tramo que llega desde el nodo anterior, en el mismo sentido.
+    segment_owner: str | None = None
     source_id: str | None = None
     position: Position
     reference_pk_km: float | None = None
@@ -460,6 +462,16 @@ class NetworkSpec(BaseModel):
         ids = {n.id for n in self.nodes}
         if len(ids) != len(self.nodes):
             raise ValueError("ids de nodo repetidos")
+        for i, node in enumerate(self.nodes):
+            if node.segment_owner is not None and (
+                i == 0
+                or node.segment_owner == self.line.id
+                or not node.shared
+                or not self.nodes[i - 1].shared
+            ):
+                raise ValueError(
+                    f"el tramo compartido hasta {node.id} necesita dos nodos compartidos"
+                )
         for c in self.connections:
             if c.node_id not in ids:
                 raise ValueError(f"la conexión {c.id} apunta a un nodo desconocido {c.node_id}")
@@ -730,6 +742,8 @@ class AnnotationSpec(BaseModel):
         expected = self.expected_end_date
         if start is not None and expected is not None and expected < start:
             raise ValueError(f"{label} prevé terminar antes de empezar")
+        if self.status == "programada" and (start is None or expected is None or expected <= start):
+            raise ValueError(f"{label}: una interrupción programada necesita dos fechas distintas")
         if (self.status in kind.ended_statuses) != (self.ended_on is not None):
             raise ValueError(
                 f"{label}: el estado {self.status} no encaja con ended_on;"
@@ -744,7 +758,8 @@ class AnnotationSpec(BaseModel):
 
     def active_on(self, day: dt.date) -> bool:
         started = self.start_date is None or self.start_date <= day
-        return started and (self.ended_on is None or day < self.ended_on)
+        end = self.expected_end_date if self.status == "programada" else self.ended_on
+        return started and (end is None or day < end)
 
 
 class AnnotationsFile(BaseModel):

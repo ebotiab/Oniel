@@ -407,6 +407,7 @@ def validate_turns(spec_paths: Sequence[Path | ValidationLine], data_dir: Path) 
                 {"type": "LineString", "coordinates": [list(c) for c in s.coords]},
             )
             for s in net.segments
+            if not s.to_node.spec.segment_owner
         )
     turns, problems = turn_sides(segments, stations, reach)
     return {
