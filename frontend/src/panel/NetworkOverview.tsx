@@ -27,7 +27,7 @@ export function NetworkOverview({ notice, network, coverage, annotations, onPick
     from_node_id: String(f.properties.from_node_id),
     to_node_id: String(f.properties.to_node_id),
   }))
-  const ficha = [networkCount(network.lines), coverage ? `${formatCount(coverage.station_count)} estaciones` : null].filter((d): d is string => Boolean(d))
+  const ficha = [networkCount(network.lines, network.segments), coverage ? `${formatCount(coverage.station_count)} estaciones` : null].filter((d): d is string => Boolean(d))
   return (
     <section className="vista-red" aria-labelledby="red-titulo" data-testid="vista-red">
       <div className="cabecera-linea">

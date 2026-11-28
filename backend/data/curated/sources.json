@@ -1757,7 +1757,7 @@
       "license": "ODbL 1.0",
       "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
       "retrieved_on": "2026-11-17",
-      "coverage": "De la relación se usan los 117,3 km de Burgos-Rosa Manzano a Vitoria-Gasteiz, por Briviesca, Pancorbo y Miranda de Ebro; velocidad máxima por tramo.",
+      "coverage": "De la relación se usan los 117,3 km de Burgos-Rosa Manzano a Vitoria-Gasteiz, por Briviesca, Pancorbo y Miranda de Ebro; velocidad máxima por tramo. Contraste del trazado, el empalme o la estación de Haro para Logroño–Miranda de Ebro.",
       "notes": "Descargado por la API de OpenStreetMap (api.openstreetmap.org, relation/18347132/full.json) el 17 de noviembre de 2026, porque overpass-api.de no respondía; el formato es el mismo. La relación es de infraestructura («Línea Madrid-Hendaya», ref=100, 815 vías) y va de Madrid a Hendaya. Entre Burgos y Vitoria es de una pieza: se traza el camino más corto por el grafo de vías, desde el nodo de la estación de Burgos (a 16 m de la vía) hasta el de Vitoria (a 5 m). Sus vías llevan gauge=1668, voltage=3000 y passenger_lines=2 en todo el trecho, salvo los primeros 0,66 km desde la estación de Burgos, de una sola vía (el trecho de vía única que llega hasta el cambiador de ancho). Todas traen velocidad.",
       "file": "raw/osm/relation_18347132_linea_100_madrid_hendaya_2026-11-17.json"
     },
@@ -1769,7 +1769,7 @@
       "license": "ODbL 1.0",
       "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
       "retrieved_on": "2026-11-17",
-      "coverage": "Coordenadas de las estaciones de Briviesca (nodo 9144790787), Pancorbo (1920075087), Miranda de Ebro (13653602041), Manzanos (2046477540), La Puebla de Arganzón (2046477536), Nanclares-Langraiz (2046477543) y Vitoria-Gasteiz (29568804), y de la bifurcación Gamonal, Haro y las playas de vías de Miranda y de Jundiz.",
+      "coverage": "Coordenadas de las estaciones de Briviesca (nodo 9144790787), Pancorbo (1920075087), Miranda de Ebro (13653602041), Manzanos (2046477540), La Puebla de Arganzón (2046477536), Nanclares-Langraiz (2046477543) y Vitoria-Gasteiz (29568804), y de la bifurcación Gamonal, Haro y las playas de vías de Miranda y de Jundiz. Contraste del trazado, el empalme o la estación de Haro para Logroño–Miranda de Ebro.",
       "notes": "Nodos de Adif con etiqueta railway (station, halt, junction, yard) del recuadro 42,33–42,87 N × 3,70–2,62 O, pedidos el 17 de noviembre de 2026 al servidor público de Overpass overpass.private.coffee, porque overpass-api.de no respondía; la base de ese servidor era del 1 de junio de 2026. Los códigos de las estaciones (etiqueta ref) son los de sus paradas en el GTFS de Renfe.",
       "file": "raw/osm/instalaciones_burgos_vitoria_2026-11-17.json"
     },
@@ -2284,7 +2284,7 @@
       "license": "ODbL 1.0",
       "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
       "retrieved_on": "2026-11-20",
-      "coverage": "Trazado de Casetas a Logroño por Tudela de Navarra, Castejón de Ebro y Calahorra, los primeros 1,2 km de la línea de Castejón a Pamplona, hasta el punto en que se separa, y el trazado de Miranda de Ebro a Bilbao-Abando por Orduña y Llodio; velocidad máxima y número de vías por trecho.",
+      "coverage": "Trazado de Casetas a Logroño por Tudela de Navarra, Castejón de Ebro y Calahorra, los primeros 1,2 km de la línea de Castejón a Pamplona, hasta el punto en que se separa, y el trazado de Miranda de Ebro a Bilbao-Abando por Orduña y Llodio; velocidad máxima y número de vías por trecho. Contraste del trazado, el empalme o la estación de Haro para Logroño–Miranda de Ebro.",
       "notes": "Descargada por la API de OpenStreetMap (api.openstreetmap.org, relation/9277501/full.json) el 20 de noviembre de 2026, porque los servidores de Overpass no respondían a esa hora. Es la relación de infraestructura (route=railway, «Línea Bilbao-Casetas», ref=700, operator=Adif), con 411 vías. Está en dos piezas, partidas junto a Miranda de Ebro: la que se usa va seguida desde 1 km antes de la estación de Casetas hasta 1,3 km antes de la de Miranda de Ebro. Solo se traza hasta Logroño; el resto, hasta Bilbao, no se carga. Entre Casetas y Logroño todas sus vías llevan gauge=1668, electrified=contact_line, voltage=3000, maxspeed (de 85 a 160 km/h) y passenger_lines: 2 hasta 360 m antes de la estación de Castejón de Ebro, 1 de ahí a Logroño salvo en los últimos 2 km. El 20 de noviembre de 2026, al cargar la línea de Miranda de Ebro a Bilbao, se usó la otra pieza del mismo fichero, sin volver a descargarlo: va seguida desde la estación de Miranda de Ebro hasta los andenes de Bilbao-Abando y mide 104,0 km. Todas sus vías llevan gauge=1668, electrified=contact_line y voltage=3000; maxspeed, de 65 a 140 km/h, falta solo en los últimos 200 m antes de los andenes de Abando; passenger_lines=1 hasta 300 m antes de la estación de Orduña y 2 de ahí a Bilbao. Entre Logroño y Miranda de Ebro, por Haro, la relación tiene un hueco de 1,3 km junto a Miranda y ese trecho no se carga.",
       "file": "raw/osm/relation_9277501_linea_700_casetas_bilbao_2026-11-20.json"
     },
@@ -2986,6 +2986,56 @@
       "coverage": "Una circulación del 04384 hacia Ourense, el 17/11/2026 a las 18:22 (hora peninsular), en 42,85580°, −8,54557°.",
       "notes": "Captura del visor de Renfe archivada por renfe-tracker. Campo tr, coordenadas en cienmilésimas de grado. La vigencia se limita al día observado. Catálogo de Renfe: https://data.renfe.com/dataset/posicion-vehiculos-av-ld-md",
       "file": "raw/renfe/posiciones_2026-11-17_1822.json"
+    },
+    {
+      "id": "tramos-logrono-miranda",
+      "name": "Adif, tramos en servicio de la línea 700",
+      "publisher": "Adif",
+      "url": "https://services7.arcgis.com/XTupIrLX53AjaJqO/arcgis/rest/services/Tramos_en_servicio_Adif_p%C3%BAblico/FeatureServer/0/query?where=CODTRAMO+IN+%28%27017000080%27%2C%27017000090%27%2C%27017000100%27%2C%27017000110%27%29&outFields=CODTRAMO%2CDEPORIGEN%2CDEPDESTINO%2CPKI%2CPKD%2CLONGITUD%2CCOD_TIPO_V&returnGeometry=false&f=pjson",
+      "license": "Cualquier uso con atribución © Administrador de infraestructuras ferroviarias",
+      "retrieved_on": "2026-11-28",
+      "coverage": "Logroño – Haro – Miranda de Ebro",
+      "file": "raw/adif/tramos_logrono_miranda_2026-11-28.json"
+    },
+    {
+      "id": "dependencias-logrono-miranda",
+      "name": "Adif, dependencias de la línea 700",
+      "publisher": "Adif",
+      "url": "https://services7.arcgis.com/XTupIrLX53AjaJqO/arcgis/rest/services/Dependencias_Adif_p%C3%BAblico/FeatureServer/0/query?where=COD_TRAMO+IN+%28%2717000080%27%2C%2717000090%27%2C%2717000100%27%2C%2717000110%27%29&outFields=NOMBRE%2CCOD_DEPEND%2CCOD_ESTADO&returnGeometry=false&f=pjson",
+      "license": "Cualquier uso con atribución © Administrador de infraestructuras ferroviarias",
+      "retrieved_on": "2026-11-28",
+      "coverage": "Logroño – Haro – Miranda de Ebro",
+      "file": "raw/adif/dependencias_logrono_miranda_2026-11-28.json"
+    },
+    {
+      "id": "renfe-obras-logrono-miranda",
+      "name": "Renfe, calendario de obras entre Logroño y Miranda de Ebro",
+      "publisher": "Renfe Viajeros",
+      "url": "https://grupo.renfe.com/es/es/sala-de-prensa/noticias/2025/11/renfe-programa-300-autobuses-por-obras-entre-logrono-miranda-de-ebro",
+      "license": "© Renfe. Consulta pública.",
+      "retrieved_on": "2026-11-28",
+      "coverage": "Logroño – Haro – Miranda de Ebro",
+      "file": "raw/renfe/renfe-obras_logrono_miranda_2026-11-28.html"
+    },
+    {
+      "id": "renfe-aviso-autobuses-logrono-miranda",
+      "name": "Renfe, aviso de autobuses entre Logroño y Miranda de Ebro",
+      "publisher": "Renfe Viajeros",
+      "url": "https://grupo.renfe.com/es/es/sala-de-prensa/avisos/2025/noviembre/autobuses-logronyo-miranda-de-ebro",
+      "license": "© Renfe. Consulta pública.",
+      "retrieved_on": "2026-11-28",
+      "coverage": "Calendario actualizado de sustitución por carretera entre Logroño y Miranda de Ebro.",
+      "file": "raw/renfe/aviso_autobuses_logrono_miranda_2026-11-28.html"
+    },
+    {
+      "id": "adif-aviso-obras-logrono-miranda",
+      "name": "Adif, aviso de obras entre Miranda de Ebro y Logroño",
+      "publisher": "Adif",
+      "url": "https://www.adif.es/w/obras-miranda-de-ebro-logrono?redirect=%2Fviajeros%2Favisos",
+      "license": "© Adif. Consulta pública.",
+      "retrieved_on": "2026-11-28",
+      "coverage": "Aviso al viajero con los cortes del 24–25 de octubre, 21–22 de noviembre y 12–13 de diciembre de 2026.",
+      "notes": "Se consultó la copia indexada. La descarga directa devolvió HTTP 403."
     }
   ]
 }

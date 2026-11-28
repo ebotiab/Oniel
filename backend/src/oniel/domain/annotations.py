@@ -45,7 +45,7 @@ ANNOTATION_KINDS: dict[str, AnnotationKind] = {
         AnnotationKind(
             id=INTERRUPTION,
             label="la interrupción",
-            statuses=("vigente", "terminada"),
+            statuses=("vigente", "terminada", "programada"),
             ended_statuses=frozenset({"terminada"}),
             scopes=("tramo",),
             required=("start_date", "reason"),
@@ -108,6 +108,13 @@ def schedule_note(start: dt.date, ended_on: dt.date | None, publisher: str) -> s
     if ended_on is not None:
         span += f" hasta la reanudación del {spanish_date(ended_on)}"
     return f"Horario publicado; sin circulación real {span} ({source_label(publisher)})."
+
+
+def scheduled_cut_note(start: dt.date, end: dt.date, publisher: str) -> str:
+    return (
+        f"Corte programado desde el {spanish_date(start)} hasta el "
+        f"{spanish_date(end - dt.timedelta(days=1))}, ambos inclusive ({source_label(publisher)})."
+    )
 
 
 def alternative_note(from_name: str, to_name: str, start: dt.date, publisher: str) -> str:

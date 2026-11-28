@@ -36,7 +36,11 @@ test.describe('Anotaciones de red: datos y registro de capas', () => {
   test('un índice de una API anterior, que solo trae interruptions, se lee igual', () => {
     const anterior: NetworkIndexOut = { ...indice, annotations: undefined }
     const leida = composeNetwork(anterior, {})
-    expect(leida.annotations).toEqual(red.annotations.filter((a) => a.kind === 'interrupcion'))
+    const interrupciones = red.annotations.filter((a) => a.kind === 'interrupcion')
+    // El formato anterior deducía el estado de la fecha de fin.
+    expect(leida.annotations).toEqual(interrupciones.map((a) => ({
+      ...a, status: a.ended_on ? 'terminada' : 'vigente',
+    })))
     expect(activeInterruptions(leida, HOY)).toEqual(activeInterruptions(red, HOY))
   })
 

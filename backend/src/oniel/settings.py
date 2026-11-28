@@ -71,6 +71,7 @@ class Settings(BaseSettings):
         "zaragoza-castejon-logrono",
         "castejon-pamplona",
         "miranda-bilbao",
+        "logrono-miranda",
         "sevilla-huelva",
         "enlace-soto-de-cerrato",
         "enlace-aljucen-la-garrovilla",

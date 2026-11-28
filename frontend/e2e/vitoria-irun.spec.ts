@@ -49,7 +49,7 @@ test.describe('Vitoria – Altsasu – San Sebastián – Irún', () => {
         await expect(ruta).toBeVisible()
         await expect(ruta).toContainText(destino === 'irun' ? '565,9 km' : '549,0 km')
         await expect(ruta).toContainText('Recorre cinco líneas')
-        await expect(ruta).toContainText(destino === 'irun' ? '3 h 13 min' : '3 h 6 min')
+        await expect(ruta).toContainText(destino === 'irun' ? '3 h 14 min' : '3 h 6 min')
         await expect(ruta.getByTestId('recorrido-trenes')).toContainText(/\d+ trenes directos/)
       }
     })
@@ -88,7 +88,7 @@ test('la API conserva recorridos y servicios de San Sebastián e Irún', { tag: 
       const cuerpo = await respuestaRuta.json() as { routes: { length_km: number; node_ids: string[]; time_min: number | null }[] }
       const ruta = cuerpo.routes[0]!
       expect(ruta.length_km).toBeCloseTo(destino === 'irun' ? 565.9 : 549.0, 1)
-      expect(ruta.time_min).toBe(destino === 'irun' ? 193 : 186)
+      expect(ruta.time_min).toBe(destino === 'irun' ? 194 : 186)
       expect(ruta.node_ids).toContain('vitoria-gasteiz')
       expect(ruta.node_ids).not.toContain('pamplona')
       expect(new Set(ruta.node_ids).size).toBe(ruta.node_ids.length)

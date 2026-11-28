@@ -95,14 +95,12 @@ def test_nodes_and_main_stations(line: BuiltNetwork) -> None:
 
 def test_miranda_is_the_node_of_the_burgos_line(line: BuiltNetwork) -> None:
     """Miranda de Ebro la define la línea de Burgos a Vitoria: esta la incorpora sin moverla, y
-    aquella ya no sale a trazos hacia Bilbao, solo hacia Logroño."""
+    aquella enlaza con Bilbao y Logroño mediante líneas cargadas."""
     assert {n.spec.id for n in line.nodes if n.spec.shared} == {"miranda-de-ebro"}
     burgos = load_network_spec(BURGOS_VITORIA_SPEC)
     theirs = next(n for n in burgos.nodes if n.id == "miranda-de-ebro")
     assert line.node("miranda-de-ebro").spec.position == theirs.position
-    assert [c.id for c in burgos.connections if c.node_id == "miranda-de-ebro"] == [
-        "conv-miranda-logrono"
-    ]
+    assert all(c.node_id != "miranda-de-ebro" for c in burgos.connections)
 
 
 def test_kilometre_points_count_from_castejon(line: BuiltNetwork) -> None:
@@ -176,7 +174,7 @@ def test_each_train_runs_the_whole_line(feed: GtfsFeed, line: BuiltNetwork) -> N
 def test_stops_beyond_miranda(spec: NetworkSpec) -> None:
     """Burgos, Valladolid y Madrid se alcanzan por la línea de Burgos a Vitoria y la alta
     velocidad; Logroño y lo que sigue hacia Barcelona salen sin más por Miranda de Ebro, porque el
-    trecho de Miranda a Logroño no está cargado."""
+    camino hacia Logroño y Barcelona pasa por Haro."""
     sm = spec.stop_mappings
     assert [(v.line, v.node) for v in sm[BURGOS].via] == [
         ("burgos-miranda-vitoria", "miranda-de-ebro")
@@ -188,20 +186,25 @@ def test_stops_beyond_miranda(spec: NetworkSpec) -> None:
         ("lav-madrid-valladolid", "valladolid-campo-grande"),
     ]
     for stop_id in (LOGRONO, BARCELONA):
-        assert sm[stop_id].exits == ["miranda-de-ebro"] and not sm[stop_id].via
+        assert sm[stop_id].exits == ["miranda-de-ebro"]
+        assert sm[stop_id].via[0].line == "logrono-miranda"
 
 
 def test_the_neighbouring_lines_reach_bilbao_through_miranda() -> None:
     """En las líneas por las que llegan los trenes de Madrid, Llodio y Bilbao llevan al final del
-    camino esta línea, desde Miranda de Ebro. En la del Ebro siguen saliendo por Logroño, sin
-    camino cargado hasta Miranda."""
+    camino esta línea, desde Miranda de Ebro. En la del Ebro siguen saliendo por Logroño, con
+    camino a Bilbao por Haro y Miranda."""
     for path in (BURGOS_VITORIA_SPEC, LAV_BURGOS_SPEC, LAV_LEON_SPEC, LAV_VALLADOLID_SPEC):
         other = load_network_spec(path).stop_mappings
         for stop_id in (LLODIO, BILBAO):
             via = [(v.line, v.node) for v in other[stop_id].via]
             assert via[-1] == VIA_MIRANDA, (path.name, stop_id)
     ebro = load_network_spec(ZARAGOZA_LOGRONO_SPEC).stop_mappings
-    assert ebro[BILBAO].exits == ["logrono"] and not ebro[BILBAO].via
+    assert ebro[BILBAO].exits == ["logrono"]
+    assert [(v.line, v.node) for v in ebro[BILBAO].via] == [
+        ("logrono-miranda", "logrono"),
+        VIA_MIRANDA,
+    ]
 
 
 def test_the_basque_high_speed_sketch_ends_at_the_bilbao_station(line: BuiltNetwork) -> None:

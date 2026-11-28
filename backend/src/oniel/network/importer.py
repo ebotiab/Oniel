@@ -112,6 +112,18 @@ async def import_network(
                 [(spec.line.id, op.id) for op in spec.operators if op.role == "operador"],
             )
             await _replace_nodes_and_segments(conn, net)
+            shared_ids = [s.id for s in net.segments if s.to_node.spec.segment_owner]
+            if shared_ids:
+                found = await conn.fetch(
+                    "SELECT id FROM segments WHERE id = ANY($1::text[])", shared_ids
+                )
+                if {row["id"] for row in found} != set(shared_ids):
+                    raise ValueError(f"{spec.line.id} refiere tramos compartidos sin importar")
+            await conn.execute(
+                "UPDATE lines SET shared_segment_ids = $2 WHERE id = $1",
+                spec.line.id,
+                shared_ids,
+            )
             await _replace_connections(conn, net)
             await _upsert_stop_mappings(conn, net)
         stats: dict[str, Any] = {
@@ -241,6 +253,7 @@ async def _replace_nodes_and_segments(conn: asyncpg.Connection, net: BuiltNetwor
                 s.source_id,
             )
             for s in net.segments
+            if not s.to_node.spec.segment_owner
         ],
     )
     # Las filas anteriores se han ido con sus tramos (ON DELETE CASCADE).
@@ -252,6 +265,7 @@ async def _replace_nodes_and_segments(conn: asyncpg.Connection, net: BuiltNetwor
         [
             (s.id, attribute, a.value, a.source_id, a.checked_on)
             for s in net.segments
+            if not s.to_node.spec.segment_owner
             for attribute, a in sorted(s.attributes.items())
         ],
     )

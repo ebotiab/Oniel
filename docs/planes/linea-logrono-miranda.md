@@ -2,7 +2,7 @@
 
 Quien consulte el atlas podrá seguir el Ebro desde Logroño hasta Miranda, abrir la ficha de Haro y distinguir los trenes que llegan a Miranda desde La Rioja de los que llegan desde Burgos. La carga comprende solo el tramo en servicio de la línea 700 de Adif entre ambas estaciones. Zaragoza, Barcelona, Burgos y Bilbao sirven para comprobar por dónde continúan los trenes sobre la red existente. [Ampliar la red][ruta] · [Línea 700 en servicio][tramos].
 
-La implementación queda en la [incidencia #335][tarea], sin turno asignado. Conxo conserva el turno de datos. La referencia de este plan es el atlas de `2290fde6`, consultado el 27/11/2026, con horario estático del viernes 11/12/2026. [Base del estudio][base] · [Turno de Conxo][conxo].
+La [incidencia #335][tarea] pasa a implementación tras la fusión de Conxo (#337). La referencia de este plan es el atlas de `2290fde6`, consultado el 27/11/2026, con horario estático del viernes 11/12/2026. [Base del estudio][base] · [Turno de Conxo][conxo].
 
 ## Qué vía incorporar
 

@@ -12,7 +12,12 @@ import asyncpg
 
 from oniel.analysis import criticality
 from oniel.db.pool import fetch_int
-from oniel.domain.annotations import ANNOTATION_KINDS, INTERRUPTION, schedule_note
+from oniel.domain.annotations import (
+    ANNOTATION_KINDS,
+    INTERRUPTION,
+    schedule_note,
+    scheduled_cut_note,
+)
 from oniel.domain.schemas import (
     AlternativesOut,
     AnnotationOut,
@@ -136,7 +141,7 @@ async def _load_lines(conn: asyncpg.Connection) -> list[LineSummary]:
         SELECT l.*, o.id AS op_id, o.name AS op_name, o.role AS op_role,
                z.name AS zone_name, z.sort_order AS zone_order, z.cities AS zone_cities,
                (SELECT count(*) FROM line_nodes ln WHERE ln.line_id = l.id) AS node_count,
-               (SELECT count(*) FROM segments s WHERE s.line_id = l.id) AS segment_count,
+               (SELECT count(*) FROM segments s WHERE s.line_id = l.id) + cardinality(l.shared_segment_ids) AS segment_count,
                ARRAY(SELECT lo.operator_id FROM line_operators lo
                      WHERE lo.line_id = l.id ORDER BY lo.operator_id) AS operator_ids
         FROM lines l LEFT JOIN operators o ON o.id = l.infrastructure_manager_id
@@ -181,6 +186,7 @@ async def _load_lines(conn: asyncpg.Connection) -> list[LineSummary]:
                 link_reversal_at=r["link_reversal_at"],
                 node_count=r["node_count"],
                 segment_count=r["segment_count"],
+                shared_segment_ids=list(r["shared_segment_ids"]),
             )
         )
     return out
@@ -266,7 +272,11 @@ async def fetch_segments(
     if line_id is not None and not cache.active():
         return await _load_segments(conn, line_id)
     segments = await cache.remember("segments", lambda: _load_segments(conn, None))
-    return [(s, g) for s, g in segments if line_id is None or s.line_id == line_id]
+    if line_id is None:
+        return segments
+    line = next((line for line in await fetch_lines(conn) if line.id == line_id), None)
+    shared = set(line.shared_segment_ids) if line else set()
+    return [(s, g) for s, g in segments if s.line_id == line_id or s.id in shared]
 
 
 async def _load_segments(
@@ -274,7 +284,9 @@ async def _load_segments(
 ) -> list[tuple[SegmentOut, dict[str, Any]]]:
     rows = await conn.fetch(
         SEGMENT_SQL
-        + " WHERE ($1::text IS NULL OR s.line_id = $1) ORDER BY l.sort_order, s.line_id, s.seq",
+        + """ WHERE ($1::text IS NULL OR s.line_id = $1 OR s.id = ANY(
+            COALESCE((SELECT shared_segment_ids FROM lines WHERE id = $1), '{}'::text[])))
+            ORDER BY l.sort_order, s.line_id, s.seq""",
         line_id,
     )
     return [(_segment(r), _geom(r["geometry"])) for r in rows]
@@ -346,13 +358,7 @@ async def fetch_annotations(
         a
         for a in everything
         if (kind is None or a.kind == kind)
-        and (
-            day is None
-            or (
-                (a.start_date is None or a.start_date <= day)
-                and (a.ended_on is None or day < a.ended_on)
-            )
-        )
+        and (day is None or (a.active_on(day)))
         and (line_id is None or a.line_id == line_id or a.node_id in on_line)
         and (segment_id is None or segment_id in a.segment_ids)
     ]
@@ -381,7 +387,8 @@ async def _load_annotations(
         LEFT JOIN nodes tb ON tb.id = a.to_node_id
         LEFT JOIN nodes n ON n.id = a.node_id
         WHERE ($1::date IS NULL OR ((a.start_date IS NULL OR a.start_date <= $1)
-                                    AND (a.ended_on IS NULL OR $1 < a.ended_on)))
+                                    AND (a.ended_on IS NULL OR $1 < a.ended_on)
+                                    AND (a.status <> 'programada' OR $1 < a.expected_end_date)))
           AND ($2::text IS NULL OR a.line_id = $2 OR EXISTS (
                 SELECT 1 FROM line_nodes x WHERE x.line_id = $2 AND x.node_id = a.node_id))
           AND ($3::text IS NULL OR a.kind = $3)
@@ -430,7 +437,11 @@ async def _load_annotations(
                 sources=refs,
                 checked_on=r["checked_on"],
                 schedule_note=(
-                    schedule_note(r["start_date"], r["ended_on"], publisher) if cuts else None
+                    scheduled_cut_note(r["start_date"], r["expected_end_date"], publisher)
+                    if cuts and r["status"] == "programada"
+                    else schedule_note(r["start_date"], r["ended_on"], publisher)
+                    if cuts
+                    else None
                 ),
             )
         )
@@ -552,6 +563,27 @@ async def fetch_line_detail(
     nodes = await fetch_nodes(conn, line_id)
     segments = await fetch_segments(conn, line_id)
     node_ids = {n.id for n in nodes}
+    seq = {n.id: i for i, n in enumerate(nodes, 1)}
+    km = {n.id: n.km for n in nodes}
+    shared = set(line.shared_segment_ids)
+    segments = sorted(
+        (
+            (
+                s.model_copy(
+                    update={
+                        "seq": seq[s.from_node_id],
+                        "km_from": km[s.from_node_id],
+                        "km_to": km[s.to_node_id],
+                    }
+                )
+                if s.id in shared
+                else s,
+                g,
+            )
+            for s, g in segments
+        ),
+        key=lambda item: item[0].seq,
+    )
     segment_ids = {s.id for s, _ in segments}
     if day is None:
         _, _, day = await feed_bounds(conn)
@@ -669,7 +701,16 @@ async def _build_coverage(conn: asyncpg.Connection) -> CoverageOut:
     operators = await fetch_operators(conn)
     return CoverageOut(
         lines=lines,
-        total_length_km=round(sum(line.length_km for line in lines), 1),
+        total_length_km=round(
+            sum(line.length_km for line in lines)
+            - sum(
+                segment.length_km
+                for segment, _ in await fetch_segments(conn)
+                for line in lines
+                if segment.id in line.shared_segment_ids
+            ),
+            1,
+        ),
         station_count=station_count,
         service_count=service_count,
         operators=operators,

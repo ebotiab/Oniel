@@ -34,7 +34,7 @@ test.describe('La línea Burgos – Miranda de Ebro – Vitoria', () => {
   })
 
   test('los tramos son de vía doble, a 3 kV, con ASFA y bloqueo automático banalizado', async ({ page }) => {
-    await page.goto('/tramo/burgos-miranda-vitoria:pancorbo:miranda-de-ebro')
+    await page.goto('/tramo/burgos-miranda-vitoria:pancorbo:aguja-haro-miranda')
     await expect(page.getByTestId('detalle-tramo')).toBeVisible()
     const asa = page.getByRole('button', { name: 'Ampliar el panel' })
     if (await asa.isVisible()) await asa.click()

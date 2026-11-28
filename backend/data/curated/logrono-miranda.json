@@ -1,0 +1,393 @@
+{
+  "line": {
+    "id": "logrono-miranda",
+    "name": "Línea convencional Logroño – Haro – Miranda de Ebro",
+    "short_name": "700",
+    "sort_order": 54,
+    "zone": "aragon-navarra-rioja",
+    "infrastructure_manager": "adif",
+    "gauge_mm": 1668,
+    "electrification": "3 kV CC",
+    "tracks": 1,
+    "max_speed_kmh": 110,
+    "pk_origin_km": 76.1,
+    "pk_tolerance_km": 2.5,
+    "description": "Une Logroño con Miranda de Ebro por Haro. En Logroño continúa hacia Zaragoza y en Miranda enlaza con Bilbao, Burgos y Vitoria.\n\nLa vía sigue el Ebro por Cenicero, San Asensio y Briones. Haro es la única estación intermedia con parada en los horarios cargados. La vía se une a la de Pancorbo en la entrada a Miranda. Los trenes entre Burgos y Haro invierten la marcha en la estación de Miranda.\n\nLos regionales Zaragoza–Miranda comparten tren con los servicios Barcelona–Bilbao, según Renfe. El horario conserva cada oferta con sus cabeceras, horas y permisos. También pasan los trenes de Madrid a Logroño por Burgos. Las obras de electrificación anunciadas por Renfe prevén transporte por carretera algunos fines de semana.",
+    "geometry_source": {
+      "source_id": "osm-relation-9277501",
+      "parts": [
+        {
+          "source_id": "osm-relation-9277501",
+          "file": "raw/osm/relation_9277501_linea_700_casetas_bilbao_2026-11-20.json",
+          "relation_id": 9277501,
+          "from": [
+            -2.4408195,
+            42.4575743
+          ],
+          "to": [
+            -2.955925,
+            42.6858496
+          ]
+        },
+        {
+          "source_id": "osm-relation-18347132",
+          "file": "raw/osm/relation_18347132_linea_100_madrid_hendaya_2026-11-17.json",
+          "relation_id": 18347132,
+          "from": [
+            -2.955925,
+            42.6858496
+          ],
+          "to": [
+            -2.941139,
+            42.6907987
+          ]
+        }
+      ]
+    },
+    "verification_source_id": "tramos-logrono-miranda"
+  },
+  "operators": [
+    {
+      "id": "adif",
+      "name": "Adif",
+      "role": "administrador_infraestructura",
+      "source_id": "adif-mapa-red"
+    },
+    {
+      "id": "renfe",
+      "name": "Renfe Viajeros",
+      "role": "operador",
+      "source_id": "renfe-gtfs-av-ld-md"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "logrono",
+      "name": "Logroño",
+      "kind": "estacion",
+      "adif_code": "81100",
+      "shared": true,
+      "position": {
+        "lon": -2.4408195,
+        "lat": 42.4575743
+      }
+    },
+    {
+      "id": "haro",
+      "name": "Haro",
+      "kind": "estacion",
+      "position": {
+        "lon": -2.8491348,
+        "lat": 42.5837127
+      },
+      "adif_code": "81002",
+      "source_id": "osm-instalaciones-burgos-vitoria",
+      "reference_pk_km": 127.8,
+      "description": "Estación de Haro en la línea de Logroño a Miranda de Ebro. Paran trenes hacia Zaragoza, Barcelona, Bilbao y Madrid. Algunas ofertas de Renfe comparten el mismo tren."
+    },
+    {
+      "id": "aguja-haro-miranda",
+      "name": "Aguja de Haro",
+      "kind": "bifurcacion",
+      "rank": "secundario",
+      "position": {
+        "lon": -2.955925,
+        "lat": 42.6858496
+      },
+      "shared": true
+    },
+    {
+      "id": "miranda-de-ebro",
+      "name": "Miranda de Ebro",
+      "kind": "estacion",
+      "adif_code": "11200",
+      "shared": true,
+      "segment_owner": "burgos-miranda-vitoria",
+      "position": {
+        "lon": -2.941139,
+        "lat": 42.6907987
+      }
+    }
+  ],
+  "attribute_sections": [
+    {
+      "attribute": "tracks",
+      "from_node": "logrono",
+      "to_node": "aguja-haro-miranda",
+      "value": 1,
+      "source_id": "tramos-logrono-miranda",
+      "checked_on": "2026-11-28",
+      "note": "Los tramos 017000080, 017000090 y 017000100 catalogan vía única. El corte del atlas está en la aguja OSM 2127487436."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "logrono",
+      "to_node": "aguja-haro-miranda",
+      "value": 110,
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-11-28",
+      "note": "Mapa 3, límite de 110 km/h en la línea 700."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "logrono",
+      "to_node": "aguja-haro-miranda",
+      "value": "bau",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-11-28",
+      "note": "Mapa 4, BAU ctc en la línea 700."
+    },
+    {
+      "attribute": "mando",
+      "from_node": "logrono",
+      "to_node": "aguja-haro-miranda",
+      "value": "ctc",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-11-28",
+      "note": "Mapa 4, control de tráfico centralizado en la línea 700."
+    },
+    {
+      "attribute": "proteccion_tren",
+      "from_node": "logrono",
+      "to_node": "aguja-haro-miranda",
+      "value": "asfa",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-11-28",
+      "note": "Mapa 4, ASFA convencional en la línea 700."
+    },
+    {
+      "attribute": "proteccion_tren",
+      "from_node": "aguja-haro-miranda",
+      "to_node": "miranda-de-ebro",
+      "value": "asfa",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-11-17",
+      "note": "Mapa 4: círculos verdes de «Tren tierra y ASFA conv.» junto a la línea entre Burgos y Miranda de Ebro y entre Miranda de Ebro y Vitoria; ningún símbolo de ERTMS."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "aguja-haro-miranda",
+      "to_node": "miranda-de-ebro",
+      "value": "bab",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-11-17",
+      "note": "Mapa 4: trazo marrón discontinuo a lo largo de la línea de Burgos Rosa Manzano a Miranda y de Miranda a Vitoria, con el rótulo «BAB ctc» junto a Burgos y entre Miranda y Vitoria. El rótulo «BAU ctc» que hay junto a Burgos es del trecho de vía única de Quintanilleja al cambiador de Burgos y de la bifurcación Rubena, que quedan fuera de la línea. Coincide con Wikipedia (bloqueo automático de vía doble banalizada con CTC)."
+    },
+    {
+      "attribute": "mando",
+      "from_node": "aguja-haro-miranda",
+      "to_node": "miranda-de-ebro",
+      "value": "ctc",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-11-17",
+      "note": "Mapa 4: «ctc» tras el rótulo del bloqueo, «BAB ctc»."
+    },
+    {
+      "attribute": "tracks",
+      "from_node": "aguja-haro-miranda",
+      "to_node": "miranda-de-ebro",
+      "value": 2,
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-11-25",
+      "note": "Vías principales del recorrido representado, contrastadas en el mapa 3 de la Declaración sobre la Red 2026; las excepciones y los trechos inferiores a la resolución de nodos se documentan en docs/datos.md."
+    }
+  ],
+  "stop_mappings": {
+    "81100": {
+      "node": "logrono"
+    },
+    "81002": {
+      "node": "haro"
+    },
+    "11200": {
+      "node": "miranda-de-ebro"
+    },
+    "81108": {
+      "exits": [
+        "logrono"
+      ],
+      "via": [
+        {
+          "line": "zaragoza-castejon-logrono",
+          "node": "logrono"
+        }
+      ]
+    },
+    "81200": {
+      "exits": [
+        "logrono"
+      ],
+      "via": [
+        {
+          "line": "zaragoza-castejon-logrono",
+          "node": "logrono"
+        }
+      ]
+    },
+    "81202": {
+      "exits": [
+        "logrono"
+      ],
+      "via": [
+        {
+          "line": "zaragoza-castejon-logrono",
+          "node": "logrono"
+        }
+      ]
+    },
+    "04040": {
+      "exits": [
+        "logrono"
+      ],
+      "via": [
+        {
+          "line": "zaragoza-castejon-logrono",
+          "node": "logrono"
+        }
+      ]
+    },
+    "78400": {
+      "exits": [
+        "logrono"
+      ],
+      "via": [
+        {
+          "line": "zaragoza-castejon-logrono",
+          "node": "logrono"
+        },
+        {
+          "line": "lav-madrid-barcelona",
+          "node": "zaragoza-delicias"
+        }
+      ]
+    },
+    "04104": {
+      "exits": [
+        "logrono"
+      ],
+      "via": [
+        {
+          "line": "zaragoza-castejon-logrono",
+          "node": "logrono"
+        },
+        {
+          "line": "lav-madrid-barcelona",
+          "node": "zaragoza-delicias"
+        }
+      ]
+    },
+    "71801": {
+      "exits": [
+        "logrono"
+      ],
+      "via": [
+        {
+          "line": "zaragoza-castejon-logrono",
+          "node": "logrono"
+        },
+        {
+          "line": "lav-madrid-barcelona",
+          "node": "zaragoza-delicias"
+        }
+      ]
+    },
+    "11014": {
+      "exits": [
+        "miranda-de-ebro"
+      ],
+      "via": [
+        {
+          "line": "burgos-miranda-vitoria",
+          "node": "miranda-de-ebro"
+        }
+      ]
+    },
+    "10600": {
+      "exits": [
+        "miranda-de-ebro"
+      ],
+      "via": [
+        {
+          "line": "burgos-miranda-vitoria",
+          "node": "miranda-de-ebro"
+        },
+        {
+          "line": "lav-venta-de-banos-burgos",
+          "node": "burgos-rosa-manzano"
+        },
+        {
+          "line": "lav-valladolid-leon",
+          "node": "bif-venta-de-banos"
+        }
+      ]
+    },
+    "08004": {
+      "exits": [
+        "miranda-de-ebro"
+      ],
+      "via": [
+        {
+          "line": "burgos-miranda-vitoria",
+          "node": "miranda-de-ebro"
+        },
+        {
+          "line": "lav-venta-de-banos-burgos",
+          "node": "burgos-rosa-manzano"
+        },
+        {
+          "line": "lav-valladolid-leon",
+          "node": "bif-venta-de-banos"
+        },
+        {
+          "line": "lav-madrid-valladolid",
+          "node": "valladolid-campo-grande"
+        }
+      ]
+    },
+    "17000": {
+      "exits": [
+        "miranda-de-ebro"
+      ],
+      "via": [
+        {
+          "line": "burgos-miranda-vitoria",
+          "node": "miranda-de-ebro"
+        },
+        {
+          "line": "lav-venta-de-banos-burgos",
+          "node": "burgos-rosa-manzano"
+        },
+        {
+          "line": "lav-valladolid-leon",
+          "node": "bif-venta-de-banos"
+        },
+        {
+          "line": "lav-madrid-valladolid",
+          "node": "valladolid-campo-grande"
+        }
+      ]
+    },
+    "13200": {
+      "exits": [
+        "miranda-de-ebro"
+      ],
+      "via": [
+        {
+          "line": "miranda-bilbao",
+          "node": "miranda-de-ebro"
+        }
+      ]
+    }
+  },
+  "corridor_filter": {
+    "description": "Paradas consecutivas de Logroño, Haro y Miranda de Ebro en cualquiera de los dos sentidos.",
+    "min_node_stops": 3,
+    "consecutive_stop_ids": [
+      [
+        "81100",
+        "81002",
+        "11200"
+      ]
+    ]
+  }
+}

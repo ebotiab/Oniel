@@ -355,12 +355,14 @@ function walk(
         added = [...out, [edge, next]]
       }
       let total = changes
-      let last = previous
-      for (const [taken] of added) {
-        if (last !== undefined && lineKey(graph, last) !== lineKey(graph, taken)) total += 1
-        last = taken
+      if (maxChanges !== null) {
+        let last = previous
+        for (const [taken] of added) {
+          if (last !== undefined && lineKey(graph, last) !== lineKey(graph, taken)) total += 1
+          last = taken
+        }
+        if (total > maxChanges) continue
       }
-      if (maxChanges !== null && total > maxChanges) continue
       path.push(...added)
       if (isGoal(next)) found.push([...path])
       else if (mayPass(next)) {

@@ -359,8 +359,7 @@ def test_the_high_speed_line_reaches_them_by_zaragoza_or_by_the_gauge_changer() 
 
 
 def test_what_stays_dashed(ebro: BuiltNetwork, navarra: BuiltNetwork) -> None:
-    """Quedan a trazos la línea de Madrid desde Casetas, la continuación de Pamplona a Altsasu y,
-    desde Miranda de Ebro, la de Logroño, que acaba en la estación de Logroño."""
+    """Quedan a trazos la línea de Madrid desde Casetas y la continuación de Pamplona a Altsasu."""
     assert [(c.id, c.node_id) for c in ebro.spec.connections] == [
         ("conv-casetas-calatayud", "casetas")
     ]
@@ -368,6 +367,4 @@ def test_what_stays_dashed(ebro: BuiltNetwork, navarra: BuiltNetwork) -> None:
         ("conv-pamplona-altsasu", "pamplona")
     ]
     burgos = load_network_spec(BURGOS_VITORIA_SPEC)
-    dashed = next(c for c in burgos.connections if c.id == "conv-miranda-logrono")
-    logrono = ebro.node("logrono").spec.position
-    assert dashed.sketch[-1] == (logrono.lon, logrono.lat)
+    assert all(c.id != "conv-miranda-logrono" for c in burgos.connections)

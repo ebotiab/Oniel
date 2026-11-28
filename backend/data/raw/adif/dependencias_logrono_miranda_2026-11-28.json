@@ -1,0 +1,122 @@
+{
+  "objectIdFieldName" : "FID", 
+  "uniqueIdField" : 
+  {
+    "name" : "FID", 
+    "isSystemMaintained" : true
+  }, 
+  "globalIdFieldName" : "", 
+  "geometryType" : "esriGeometryPoint", 
+  "spatialReference" : {
+    "wkid" : 102100, 
+    "latestWkid" : 3857
+  }, 
+  "fields" : [
+    {
+      "name" : "NOMBRE", 
+      "type" : "esriFieldTypeString", 
+      "alias" : "NOMBRE", 
+      "sqlType" : "sqlTypeNVarchar", 
+      "length" : 50, 
+      "domain" : null, 
+      "defaultValue" : null
+    }, 
+    {
+      "name" : "COD_DEPEND", 
+      "type" : "esriFieldTypeString", 
+      "alias" : "COD_DEPEND", 
+      "sqlType" : "sqlTypeNVarchar", 
+      "length" : 5, 
+      "domain" : null, 
+      "defaultValue" : null
+    }, 
+    {
+      "name" : "COD_ESTADO", 
+      "type" : "esriFieldTypeString", 
+      "alias" : "COD_ESTADO", 
+      "sqlType" : "sqlTypeNVarchar", 
+      "length" : 10, 
+      "domain" : null, 
+      "defaultValue" : null
+    }
+  ], 
+  "features" : [
+    {
+      "attributes" : {
+        "NOMBRE" : "SAN FELICES", 
+        "COD_DEPEND" : "81001", 
+        "COD_ESTADO" : "EX"
+      }
+    }, 
+    {
+      "attributes" : {
+        "NOMBRE" : "HARO", 
+        "COD_DEPEND" : "81002", 
+        "COD_ESTADO" : "EX"
+      }
+    }, 
+    {
+      "attributes" : {
+        "NOMBRE" : "BIF. CASTILLA", 
+        "COD_DEPEND" : "B8100", 
+        "COD_ESTADO" : "EX"
+      }
+    }, 
+    {
+      "attributes" : {
+        "NOMBRE" : "BRIONES", 
+        "COD_DEPEND" : "81003", 
+        "COD_ESTADO" : "EX"
+      }
+    }, 
+    {
+      "attributes" : {
+        "NOMBRE" : "SAN ASENSIO", 
+        "COD_DEPEND" : "81004", 
+        "COD_ESTADO" : "EX"
+      }
+    }, 
+    {
+      "attributes" : {
+        "NOMBRE" : "CENICERO", 
+        "COD_DEPEND" : "81005", 
+        "COD_ESTADO" : "EX"
+      }
+    }, 
+    {
+      "attributes" : {
+        "NOMBRE" : "FUENMAYOR", 
+        "COD_DEPEND" : "81006", 
+        "COD_ESTADO" : "EX"
+      }
+    }, 
+    {
+      "attributes" : {
+        "NOMBRE" : "CENICERO-SAN ISIDRO (APD)", 
+        "COD_DEPEND" : "81010", 
+        "COD_ESTADO" : "FS"
+      }
+    }, 
+    {
+      "attributes" : {
+        "NOMBRE" : "HARO-EL PARDO (APD)", 
+        "COD_DEPEND" : "81011", 
+        "COD_ESTADO" : "FS"
+      }
+    }, 
+    {
+      "attributes" : {
+        "NOMBRE" : "KM. 95,2", 
+        "COD_DEPEND" : "81008", 
+        "COD_ESTADO" : "EX"
+      }
+    }, 
+    {
+      "attributes" : {
+        "NOMBRE" : "MATAGON", 
+        "COD_DEPEND" : "81009", 
+        "COD_ESTADO" : "FS"
+      }
+    }
+  ]
+}

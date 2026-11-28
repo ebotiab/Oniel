@@ -33,6 +33,7 @@ NODES = [
     "burgos-rosa-manzano",
     "briviesca",
     "pancorbo",
+    "aguja-haro-miranda",
     "miranda-de-ebro",
     "manzanos",
     "la-puebla-de-arganzon",
@@ -88,22 +89,18 @@ def test_the_geometry_follows_line_100_from_burgos_to_vitoria(line: BuiltNetwork
 
 def test_nodes_stations_and_dashed_branches(line: BuiltNetwork) -> None:
     assert [n.spec.id for n in line.nodes] == NODES
-    assert all(n.spec.kind == "estacion" for n in line.nodes)
+    assert line.node("aguja-haro-miranda").spec.kind == "bifurcacion"
     assert {n.spec.id for n in line.nodes if n.spec.rank == "secundario"} == {
         "briviesca",
         "pancorbo",
+        "aguja-haro-miranda",
         "manzanos",
         "la-puebla-de-arganzon",
         "nanclares-langraiz",
     }
     assert line.node("miranda-de-ebro").spec.adif_code == MIRANDA
     assert line.node("vitoria-gasteiz").spec.adif_code == VITORIA
-    assert {c.id: c.node_id for c in line.spec.connections} == {
-        "conv-miranda-logrono": "miranda-de-ebro",
-    }
-    for c in line.spec.connections:
-        node = line.node(c.node_id).spec.position
-        assert c.sketch[0] == (node.lon, node.lat) and c.status == "no_cargada"
+    assert line.spec.connections == []
     assert all(n.offset_m < 50 for n in line.nodes)
 
 
@@ -127,6 +124,9 @@ def test_kilometre_points_follow_line_100_after_the_burgos_bypass(line: BuiltNet
     assert line.node("miranda-de-ebro").spec.reference_pk_km == 458.913
     assert line.node("vitoria-gasteiz").spec.reference_pk_km == 492.292
     for node in line.nodes[1:]:
+        if node.spec.id == "aguja-haro-miranda":
+            assert node.spec.reference_pk_km is None
+            continue
         assert node.spec.reference_pk_km is not None
         assert node.km + origin == pytest.approx(node.spec.reference_pk_km, abs=0.15)
 
@@ -137,7 +137,7 @@ def test_double_track_and_speeds_from_the_tracks(line: BuiltNetwork) -> None:
     assert line.spec.line.gauge_mm == 1668 and line.spec.line.electrification == "3 kV CC"
     # las vías de OSM traen la velocidad en todos los tramos; la más baja, el paso de Pancorbo y
     # la llegada a Miranda
-    assert [s.max_speed_kmh for s in line.segments] == [160, 160, 110, 110, 110, 150, 150]
+    assert [s.max_speed_kmh for s in line.segments] == [160, 160, 110, 110, 110, 110, 150, 150]
 
 
 def test_signalling_as_the_map_draws_it(line: BuiltNetwork) -> None:
@@ -202,16 +202,17 @@ def test_each_train_counts_on_the_segments_it_runs(feed: GtfsFeed, line: BuiltNe
     for trip in irun[:10]:
         assert _short(_passes(trip, feed, line)) == ALL_SEGMENTS
     for trip in logrono + bilbao:
-        assert _short(_passes(trip, feed, line)) == ALL_SEGMENTS[:3]
+        assert _short(_passes(trip, feed, line)) == ALL_SEGMENTS[:4]
     for trip in altsasu:
-        assert _short(_passes(trip, feed, line)) == ALL_SEGMENTS[3:]
+        assert _short(_passes(trip, feed, line)) == ALL_SEGMENTS[4:]
 
 
 def test_stops_on_each_side_leave_by_the_right_node(spec: NetworkSpec) -> None:
     sm = spec.stop_mappings
     for node in NODES:
         code = next(n.adif_code for n in spec.nodes if n.id == node)
-        assert code and sm[code].node == node
+        if code is not None:
+            assert sm[code].node == node
     for stop_id in ("13106", "13200", "81002", "81100"):
         assert sm[stop_id].exits == ["miranda-de-ebro"]
     for stop_id in ("11300", "11511", "11600"):

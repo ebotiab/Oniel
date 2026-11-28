@@ -6,7 +6,8 @@ import type { AnnotationOut, InterruptionOut, NetworkOut, SourceRef } from '../d
 
 /** Vigente los días start_date <= día < ended_on (ended_on es el día en que termina); sin límite por el lado que falte. */
 export function isActive(a: AnnotationOut, day: string): boolean {
-  return (a.start_date === null || a.start_date <= day) && (a.ended_on === null || day < a.ended_on)
+  const end = a.status === 'programada' ? a.expected_end_date : a.ended_on
+  return (a.start_date === null || a.start_date <= day) && (end === null || day < end)
 }
 
 /** Una interrupción del servicio: va de un nodo a otro de una línea y corta la circulación en sus tramos. */

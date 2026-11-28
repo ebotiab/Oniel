@@ -627,6 +627,40 @@
         "osm-nominatim-lugares"
       ],
       "checked_on": "2026-11-19"
+    },
+    {
+      "id": "obras-logrono-miranda-2026-11-21",
+      "kind": "interrupcion",
+      "status": "programada",
+      "line_id": "logrono-miranda",
+      "from_node": "logrono",
+      "to_node": "aguja-haro-miranda",
+      "start_date": "2026-11-21",
+      "expected_end_date": "2026-11-23",
+      "reason": "Obras de renovación de la electrificación entre Logroño y Miranda de Ebro.",
+      "note": "Renfe publicó un plan de transporte por carretera para el fin de semana. La anotación se aplica a la vía de Haro. La nota no atribuye un cierre al acceso que también usa la línea de Burgos.",
+      "source_ids": [
+        "adif-aviso-obras-logrono-miranda",
+        "renfe-aviso-autobuses-logrono-miranda"
+      ],
+      "checked_on": "2026-11-28"
+    },
+    {
+      "id": "obras-logrono-miranda-2026-12-12",
+      "kind": "interrupcion",
+      "status": "programada",
+      "line_id": "logrono-miranda",
+      "from_node": "logrono",
+      "to_node": "aguja-haro-miranda",
+      "start_date": "2026-12-12",
+      "expected_end_date": "2026-12-14",
+      "reason": "Obras de renovación de la electrificación entre Logroño y Miranda de Ebro.",
+      "note": "Renfe publicó un plan de transporte por carretera para el fin de semana. La anotación se aplica a la vía de Haro. La nota no atribuye un cierre al acceso que también usa la línea de Burgos.",
+      "source_ids": [
+        "adif-aviso-obras-logrono-miranda",
+        "renfe-aviso-autobuses-logrono-miranda"
+      ],
+      "checked_on": "2026-11-28"
     }
   ]
 }

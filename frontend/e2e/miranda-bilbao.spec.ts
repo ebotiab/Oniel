@@ -41,10 +41,10 @@ test.describe('Línea convencional de Miranda de Ebro a Bilbao', () => {
     expect(red.lines.find((l) => l.id === LINEA)?.gauge_mm).toBe(1668)
   })
 
-  test('Miranda de Ebro ya no sale a trazos hacia Bilbao, y sí hacia Logroño', () => {
+  test('Miranda de Ebro enlaza con Bilbao y Logroño por vías cargadas', () => {
     const conexiones = red.connections.filter((c) => c.node_id === 'miranda-de-ebro').map((c) => c.id)
     expect(conexiones).not.toContain('conv-miranda-bilbao')
-    expect(conexiones).toContain('conv-miranda-logrono')
+    expect(conexiones).not.toContain('conv-miranda-logrono')
   })
 
   test('el comparador lleva de Madrid a Bilbao por Burgos y Miranda de Ebro', () => {

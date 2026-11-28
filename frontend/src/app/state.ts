@@ -1,4 +1,4 @@
-import type { LineSummary } from '../data/types.ts'
+import type { LineSummary, SegmentOut } from '../data/types.ts'
 import { annotationLayer, layerByRoute } from './annotationLayers.ts'
 import { scenarioFromCode } from '../routing/scenario.ts'
 import type { Franja } from './meta.ts'
@@ -177,8 +177,12 @@ export function bypassesOf<L extends Pick<LineSummary, 'id' | 'bypass_of' | 'lin
 }
 
 /** «3 líneas · 976 km»: el recuento de la red, igual de largo con tres líneas que con cien. */
-export function networkCount(lines: LineSummary[]): string {
-  const km = lines.reduce((sum, l) => sum + l.length_km, 0)
+export function networkCount(lines: LineSummary[], segments: SegmentOut[]): string {
+  const lengths = new Map(segments.map((segment) => [segment.id, segment.length_km]))
+  const km = lines.reduce((sum, line) => {
+    const sharedKm = (line.shared_segment_ids ?? []).reduce((total, id) => total + (lengths.get(id) ?? 0), 0)
+    return sum + line.length_km - sharedKm
+  }, 0)
   const n = mainLines(lines).length
   return `${formatCount(n)} ${n === 1 ? 'línea' : 'líneas'} · ${formatCount(Math.round(km))} km`
 }

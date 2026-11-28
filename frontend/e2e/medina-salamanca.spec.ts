@@ -28,12 +28,12 @@ test('los dos accesos enlazan el mapa y el esquema con las estaciones de Salaman
   await expect(page.getByTestId('destinos-directos')).toContainText('Ningún tren con viajeros sale de aquí')
 })
 
-test('las fichas conservan un solo tren desde cada Medina y desde Ávila hasta su terminal', async ({ page }) => {
-  for (const [numero, origen, estaciones] of [
-    ['18308', 'Palencia', [medina, 'campillo', principal, apeadero]],
-    ['04899', 'Madrid-Chamartín', [av, principal]],
-    ['18901', 'Madrid-Príncipe Pío', ['avila', 'penaranda-de-bracamonte', principal, apeadero]],
-  ] as const) {
+for (const [numero, origen, estaciones] of [
+  ['18308', 'Palencia', [medina, 'campillo', principal, apeadero]],
+  ['04899', 'Madrid-Chamartín', [av, principal]],
+  ['18901', 'Madrid-Príncipe Pío', ['avila', 'penaranda-de-bracamonte', principal, apeadero]],
+] as const) {
+  test(`las fichas conservan el ${numero} desde ${origen} hasta su terminal`, async ({ page }) => {
     for (const estacion of estaciones) {
       await page.goto('/nodo/' + estacion)
       const llamada = page.locator('.lista-servicios li').filter({ hasText: numero })
@@ -42,8 +42,8 @@ test('las fichas conservan un solo tren desde cada Medina y desde Ávila hasta s
       await expect(llamada).toContainText(numero === '04899' ? 'Salamanca' : 'Salamanca-La Alamedilla')
       if (estacion === principal && numero !== '04899') await expect(llamada).toContainText('Solo bajada')
     }
-  }
-})
+  })
+}
 
 test('el comparador muestra los servicios que admiten viajeros en cada sentido', async ({ page }) => {
   for (const [inicio, fin, km, servicios] of [
@@ -68,11 +68,11 @@ test('el cierre de Campillo se consulta entre estaciones de viajeros', async ({ 
   await expect(page.getByTestId('recorridos-escenario')).toBeVisible()
 })
 
-test('la API y la instantánea coinciden en ambos sentidos y con un acceso cerrado @api', async ({ request }) => {
-  test.skip(Boolean(process.env.ONIEL_E2E_STATIC), 'Necesita la API local.')
-  const index = JSON.parse(readFileSync(new URL('../public/data/index.json', import.meta.url), 'utf8')) as NetworkIndexOut
-  const graph = buildGraph(composeNetwork(index, {}))
-  for (const origen of [medina, av, pio]) {
+for (const origen of [medina, av, pio]) {
+  test(`la API y la instantánea coinciden desde ${origen} en ambos sentidos y con un acceso cerrado @api`, async ({ request }) => {
+    test.skip(Boolean(process.env.ONIEL_E2E_STATIC), 'Necesita la API local.')
+    const index = JSON.parse(readFileSync(new URL('../public/data/index.json', import.meta.url), 'utf8')) as NetworkIndexOut
+    const graph = buildGraph(composeNetwork(index, {}))
     for (const terminal of [principal, apeadero]) {
       for (const [from, to] of [[origen, terminal], [terminal, origen]] as const) {
         for (const scenario of ['', 'c~' + linea + ':campillo:el-carpio']) {
@@ -89,8 +89,8 @@ test('la API y la instantánea coinciden en ambos sentidos y con un acceso cerra
         }
       }
     }
-  }
-})
+  })
+}
 
 test('la API conserva el viaje completo, paradas y permisos en ida y vuelta @api', async ({ request }) => {
   test.skip(Boolean(process.env.ONIEL_E2E_STATIC), 'Necesita la API local.')

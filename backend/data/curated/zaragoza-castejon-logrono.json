@@ -22,7 +22,7 @@
       }
     ],
     "status": "disponible",
-    "description": "Sigue el valle del Ebro aguas arriba: sale de Zaragoza hacia Tudela y Castejón, en Navarra, y continúa por Calahorra hasta Logroño.\n\nEs el camino del tren entre Aragón, Navarra y La Rioja. Hasta Castejón tiene dos vías; de Castejón a Logroño, una sola. En Castejón sale de ella la línea de Pamplona, que va aparte.\n\nPara Adif son dos líneas: los primeros kilómetros, hasta Casetas, son de la línea de Madrid a Barcelona por Calatayud, y el resto, de la línea de Casetas a Bilbao, que se abrió entre 1861 y 1863. Oniel las enseña juntas porque los trenes las recorren seguidas.\n\nEn los horarios de Renfe la usan tres familias de trenes. Los Intercity de Madrid a Pamplona y a Logroño dejan la alta velocidad en el cambiador de ancho de Plasencia de Jalón, antes de Zaragoza, y entran en la línea junto a Cabañas de Ebro, sin pasar por la ciudad. Los de Barcelona a Pamplona, San Sebastián, Bilbao y Galicia cambian de ancho en Zaragoza-Delicias y la recorren desde el principio. Y los regionales de Zaragoza a Castejón, Logroño, Pamplona y Vitoria paran en casi todas las estaciones. De Zaragoza a Casetas pasan también los regionales de Zaragoza a Calatayud.\n\nMás allá de Logroño la línea sigue hasta Miranda de Ebro y Bilbao; ese trecho no está cargado. Los trenes de Cercanías de Zaragoza usan las vías entre Delicias y Casetas, pero no están en los horarios cargados.",
+    "description": "Sigue el valle del Ebro aguas arriba: sale de Zaragoza hacia Tudela y Castejón, en Navarra, y continúa por Calahorra hasta Logroño.\n\nEs el camino del tren entre Aragón, Navarra y La Rioja. Hasta Castejón tiene dos vías; de Castejón a Logroño, una sola. En Castejón sale de ella la línea de Pamplona, que va aparte.\n\nPara Adif son dos líneas: los primeros kilómetros, hasta Casetas, son de la línea de Madrid a Barcelona por Calatayud, y el resto, de la línea de Casetas a Bilbao, que se abrió entre 1861 y 1863. Oniel las enseña juntas porque los trenes las recorren seguidas.\n\nEn los horarios de Renfe la usan tres familias de trenes. Los Intercity de Madrid a Pamplona y a Logroño dejan la alta velocidad en el cambiador de ancho de Plasencia de Jalón, antes de Zaragoza, y entran en la línea junto a Cabañas de Ebro, sin pasar por la ciudad. Los de Barcelona a Pamplona, San Sebastián, Bilbao y Galicia cambian de ancho en Zaragoza-Delicias y la recorren desde el principio. Y los regionales de Zaragoza a Castejón, Logroño, Pamplona y Vitoria paran en casi todas las estaciones. De Zaragoza a Casetas pasan también los regionales de Zaragoza a Calatayud.\n\nMás allá de Logroño la vía continúa por Haro y Miranda de Ebro, desde donde se puede seguir hasta Bilbao. Los trenes de Cercanías de Zaragoza usan las vías entre Delicias y Casetas, pero no están en los horarios cargados.",
     "geometry_source": {
       "source_id": "osm-relation-9277501",
       "parts": [
@@ -295,7 +295,7 @@
         "lon": -2.4408195,
         "lat": 42.4575743
       },
-      "description": "La estación de Logroño, con las vías bajo tierra desde 2011. Aquí acaba la línea cargada: los trenes siguen hacia Haro y Miranda de Ebro, y de allí a Bilbao o a Burgos, por una vía que no está cargada."
+      "description": "Estación de Logroño, con las vías bajo tierra desde 2011. La línea de Zaragoza continúa hacia Haro y Miranda de Ebro."
     }
   ],
   "attribute_sections": [
@@ -872,11 +872,27 @@
     "81002": {
       "exits": [
         "logrono"
+      ],
+      "via": [
+        {
+          "line": "logrono-miranda",
+          "node": "logrono"
+        }
       ]
     },
     "13200": {
       "exits": [
         "logrono"
+      ],
+      "via": [
+        {
+          "line": "logrono-miranda",
+          "node": "logrono"
+        },
+        {
+          "line": "miranda-bilbao",
+          "node": "miranda-de-ebro"
+        }
       ]
     }
   },
@@ -941,6 +957,12 @@
         "11200": {
           "exits": [
             "logrono"
+          ],
+          "via": [
+            {
+              "line": "logrono-miranda",
+              "node": "logrono"
+            }
           ]
         }
       }
