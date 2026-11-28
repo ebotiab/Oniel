@@ -912,7 +912,7 @@ def test_closure_between_almagro_and_ciudad_real_goes_round_through_madrid(graph
     assert "Madrid-Puerta de Atocha" in by_madrid.route.via
     assert by_cordoba.route.length_km == 417.4 and "Córdoba" in by_cordoba.route.via
     # La vuelta por Granada y Córdoba y el anillo por Haro quedan entre los rodeos omitidos.
-    assert found.omitted == 3558
+    assert found.omitted == 198
     everything = closure_detours(graph, f"{MZCR}:almagro:ciudad-real", max_ratio=None).detours
     assert [d.route.length_km for d in everything] == [
         366.9,
@@ -1099,9 +1099,16 @@ def test_a_closed_station_stretch_is_saved_by_its_bypass_and_the_other_way_round
     (detour,) = closure_detours(graph, AROUND_LLEIDA).detours  # los del anillo se omiten
     assert (detour.route.length_km, detour.closed_line_length_km) == (16.2, 14.3)
     assert detour.route.line_ids == [BCN] and detour.route.via == ["Lleida-Pirineus"]
-    # el resto de la línea, hasta Camp de Tarragona, se salva dando la vuelta por València
-    ring, *_ = closure_detours(graph, f"{BCN}:calatayud:cambiador-plasencia-de-jalon").detours
-    assert (ring.route.from_node_id, ring.route.to_node_id) == (MADRID, "camp-de-tarragona")
+    # Desde Calatayud el rodeo corto vuelve a la alta velocidad en Zaragoza por Haro.
+    via_haro, via_valencia, *_ = closure_detours(
+        graph, f"{BCN}:calatayud:cambiador-plasencia-de-jalon"
+    ).detours
+    assert (via_haro.route.from_node_id, via_haro.route.to_node_id) == (MADRID, ZARAGOZA)
+    assert via_haro.route.length_km == 629.2 and "haro" in via_haro.route.node_ids
+    assert (via_valencia.route.from_node_id, via_valencia.route.to_node_id) == (
+        MADRID,
+        "camp-de-tarragona",
+    )
     # y de Camp de Tarragona a Barcelona-Sants, desde que está la línea de la costa, el rodeo por
     # La Feredat y Tarragona
     by_coast, *_ = closure_detours(graph, f"{BCN}:l-arboc:vilafranca-del-penedes").detours
