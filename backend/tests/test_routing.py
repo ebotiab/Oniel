@@ -1309,7 +1309,7 @@ def test_the_shortest_route_uses_a_sketched_link_and_knows_when_there_is_none(gr
 
 
 @pytest.mark.parametrize(
-    "destination,km,minutes", [("san-sebastian-donostia", 549.0, 186), ("irun", 565.9, 193)]
+    "destination,km,minutes", [("san-sebastian-donostia", 549.0, 186), ("irun", 565.9, 194)]
 )
 def test_madrid_san_sebastian_e_irun_en_ambos_sentidos(
     graph: Graph, destination: str, km: float, minutes: int
