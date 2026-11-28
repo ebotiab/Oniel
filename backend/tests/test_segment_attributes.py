@@ -256,6 +256,7 @@ def test_validate_reports_coverage_and_unregistered_sources(tmp_path: Path) -> N
         declared_speed = {
             "lav-madrid-barcelona": 4,
             "burgos-miranda-vitoria": 1,
+            "logrono-miranda": 2,
             "madrid-plasencia": 1,
             "leon-oviedo-gijon": 1,
             "sevilla-cadiz": 6,
