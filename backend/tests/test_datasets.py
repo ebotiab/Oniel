@@ -352,6 +352,7 @@ async def test_a_new_file_keeps_the_previous_dataset(
     passes += 934 + 100  # la 120 y el cambiador
     passes += 172 + 996  # interior de la 122 y acceso salmantino
     passes += 153 * 8  # el acceso de Príncipe Pío, con los mismos trenes de la principal
+    passes += 141 + 48 + 36  # Pamplona–Altsasu y su enlace hacia Vitoria
     assert await _count(conn, "service_segment_passes", FEED_DATASET_ID) == passes
     assert await _count(conn, "service_segment_passes", NEWER_ID) < passes
 

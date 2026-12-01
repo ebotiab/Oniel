@@ -49,7 +49,7 @@ test.describe('Líneas convencionales de Zaragoza a Logroño y de Castejón a Pa
       'pamplona',
     ])
     expect([...lineasDe('castejon-de-ebro')].sort()).toEqual([NAVARRA, EBRO].sort())
-    expect(lineasDe('pamplona')).toEqual([NAVARRA])
+    expect(lineasDe('pamplona')).toEqual([NAVARRA, 'pamplona-altsasu'])
   })
 
   test('hay dos vías hasta Castejón y una sola de ahí a Logroño y a Pamplona', () => {

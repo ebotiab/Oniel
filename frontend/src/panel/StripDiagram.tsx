@@ -206,7 +206,8 @@ export function StripDiagram({ network, lineId, selection, hoverId, closedSegmen
             }}
             style={{ cursor: 'pointer' }}
           >
-            <rect x={X - 14} y={yy - 11} width={width - X + 14} height={22} fill="transparent" />
+            <rect x={X - 14} y={yy - 11} width={28} height={22} fill="transparent" />
+            {!hideLabel && <rect x={X + 14} y={yy + dy - 7} width={width - X - 14} height={14} fill="transparent" />}
             {hasStub && <path d={`M${X} ${yy} l 22 -14`} stroke={sel ? 'var(--senal-azul)' : 'var(--tinta-3)'} strokeWidth={2.5} strokeDasharray="3 3" fill="none" />}
             {station ? (
               <circle cx={X} cy={yy} r={secondary ? 4.5 : 6.5} fill="var(--papel)" stroke={stroke} strokeWidth={sel ? 3.5 : secondary ? 2 : 3} />

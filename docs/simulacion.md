@@ -227,17 +227,18 @@ Cada tramo se cierra por separado sobre la red completa: las interrupciones vige
 | Acceso Madrid-Príncipe Pío – Pinar de las Rozas | Horarios en las estaciones de viajeros | Los cierres se consultan entre estaciones en el comparador. |
 | Valladolid-Campo Grande – León (alta velocidad de Valladolid a León, la línea entera, ocho tramos) | 26 a 53 | Ninguno. Es la única línea cargada al norte de Valladolid |
 | Bifurcación Medina – Ourense (LAV) | 30 hasta la salida de Medina AV, 22 hacia Zamora | La entrada desde Olmedo tiene alternativa por Medina. Desde Medina AV a Zamora el cierre se consulta entre estaciones. Los nueve tramos desde Zamora hasta Ourense conservan 22 servicios sin alternativa. |
-| Bifurcación Venta de Baños – Burgos-Rosa Manzano (cuatro tramos) | 18 a 20 | El anillo por Zaragoza, Logroño y Miranda da otro camino a 14 números por tramo el 11/12. Quedan de 4 a 6 sin alternativa. |
+| Bifurcación Venta de Baños – Burgos-Rosa Manzano (cuatro tramos) | 18 a 20 | Los anillos por Zaragoza, Haro y Pamplona dan otro camino a 14–16 ofertas por tramo el 11/12. Quedan cuatro sin alternativa. |
 | León – Gijón-Sanz Crespo (línea de León a Oviedo y Gijón, la línea entera, once tramos) | 14 a 16 | Ninguno. Es la única línea cargada al norte de León: la vía antigua del puerto de Pajares existe, pero no está cargada |
 | Palencia – Santander (línea de Palencia a Santander, la línea entera, veintiún tramos) | 13 | Ninguno. A Santander solo llega esta línea (trenes del 20 de noviembre de 2026) |
 | Zaragoza-Delicias – Logroño (dieciocho tramos) | 14 a 43 | Dos números por tramo tienen alternativa por el nuevo anillo de Miranda y Burgos el 11/12. En Agoncillo–Logroño quedan 14 de 16 sin otro camino. |
-| Castejón de Ebro – Pamplona (línea de Castejón a Pamplona, la línea entera, cinco tramos) | 28 | Ninguno. A Pamplona solo llega esta línea: la continuación a Altsasu no está cargada |
-| Burgos-Rosa Manzano – aguja de Haro (tres tramos) | 29 | Diez ofertas tienen otro camino por el anillo de Logroño y Zaragoza el 11/12. |
-| Aguja de Haro – Miranda de Ebro | 33 | La arista común queda fuera del grafo con un solo cierre. El cierre separa Miranda de los dos brazos en el grafo cargado. Los 33 números quedan sin alternativa. |
-| Miranda de Ebro – Vitoria-Gasteiz (cuatro tramos) | 31 | Ninguno. La conexión Pamplona–Altsasu sigue a trazos. |
-| Logroño – Haro – aguja de Haro (dos tramos propios) | 6 | Dos números por tramo tienen otro camino el 11/12; cuatro quedan sin alternativa. |
+| Castejón de Ebro – Pamplona (línea de Castejón a Pamplona, la línea entera, cinco tramos) | 28 | Trece ofertas tienen otro camino tras cargar Pamplona–Altsasu el 11/12. Quedan quince sin alternativa. |
+| Burgos-Rosa Manzano – aguja de Haro (tres tramos) | 29 | Catorce ofertas tienen otro camino por los anillos de Logroño y Pamplona el 11/12. |
+| Aguja de Haro – Miranda de Ebro | 33 | Dieciocho ofertas tienen otro camino y quince quedan sin él. Un solo cierre retira la arista de los dos brazos que la comparten. |
+| Miranda de Ebro – Vitoria-Gasteiz (cuatro tramos) | 31 | Veinte ofertas tienen otro camino el 11/12 por el anillo de Pamplona. Quedan once sin alternativa. |
+| Logroño – Haro – aguja de Haro (dos tramos propios) | 6 | Cuatro ofertas por tramo tienen otro camino el 11/12. Quedan dos sin alternativa. |
 | Miranda de Ebro – Bilbao-Abando (línea de Miranda de Ebro a Bilbao por Orduña, la línea entera, tres tramos) | 8 | Ninguno. A Bilbao solo llega esta línea: la alta velocidad de Vitoria a Bilbao está en obras (trenes del 20 de noviembre de 2026) |
-| Vitoria-Gasteiz – Irun (veinte tramos) | 12 a 34 | Ninguno. La conexión de Pamplona a Altsasu y la continuación a Hendaya siguen sin cargar; la línea no cierra ningún anillo. Son 398 pasos de tren el 11 de diciembre de 2026, el día de referencia conservado tras #230 |
+| Vitoria-Gasteiz – Irun (veinte tramos) | 12 a 34 | El 11/12 tienen otro camino 22 ofertas por tramo de Vitoria a la bifurcación de Altsasu y diez de la bifurcación a la estación. Desde Altsasu hasta Irun el cierre deja sin alternativa a los 12–17 trenes de cada tramo. Hendaya sigue a trazos. |
+| Pamplona – bifurcación del km 231,5 (cuatro tramos) y accesos hacia Altsasu y Vitoria | 14 en el tronco, 2 por Altsasu, 12 por el enlace | Las ofertas tienen una alternativa en el grafo cargado el 11/12. El cierre de un brazo conserva el otro. El rodeo hacia Vitoria por Altsasu requiere invertir la marcha. |
 | Sevilla-Santa Justa – Huelva (línea de Sevilla a Huelva, la línea entera, once tramos) | 12 a 38 | Ninguno. A Huelva solo llega esta línea. El primer tramo, de Santa Justa a la bifurcación Los Naranjos, lleva además los regionales de Córdoba, Jaén y Extremadura, que siguen por líneas que no están cargadas (trenes del 20 de noviembre de 2026) |
 | Ourense – bifurcación de Conxo (tres tramos, 11/12/2026) | 45 | Ninguno. Los dos itinerarios comparten la entrada desde Ourense |
 | Conxo – Santiago / Santiago – Río Sar (11/12/2026) | 43 / 53 | Diez en cada brazo pueden rodear el cierre por Conxo |

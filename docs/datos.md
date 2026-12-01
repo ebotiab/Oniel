@@ -213,7 +213,7 @@ Los operadores de trenes de cada línea se declaran en `operators` de su especif
 
 | Operador | Líneas | Horarios | Fuente |
 |---|---|---|---|
-| Renfe Viajeros (`renfe`) | todas las líneas, los baipases y los enlaces, incluidos los seis Avant de la 014 y dos pasos fechados de AVE por la 842 | Cargados | `renfe-gtfs-av-ld-md`, CC BY 4.0 |
+| Renfe Viajeros (`renfe`) | todas las líneas, los baipases y los enlaces, incluidos Pamplona–Altsasu y su enlace hacia Vitoria, los seis Avant de la 014 y dos pasos fechados de AVE por la 842 | Cargados | `renfe-gtfs-av-ld-md`, CC BY 4.0 |
 | Ouigo España (`ouigo`) | LAV Madrid – Sevilla, LAV Córdoba – Málaga, LAV Madrid – Zaragoza – Barcelona, LAV Madrid – Cuenca – Valencia, LAV Albacete – Alicante, LAV Monforte del Cid – Murcia y LAV Madrid – Segovia – Valladolid | Cargados | `ouigo-gtfs-nap`, licencia de datos abiertos del Ministerio de Transportes |
 | SNCF Voyageurs (`sncf`) | LAV Barcelona – Girona – Figueres | Cargados, producto TGV | `sncf-horarios-abiertos`, ODbL 1.0 |
 | Iryo (`iryo`) | LAV Madrid – Sevilla, LAV Córdoba – Málaga, LAV Madrid – Zaragoza – Barcelona, LAV Madrid – Cuenca – Valencia y LAV Albacete – Alicante | Cargados de una compilación no oficial (`timetable: "no_oficial"`) | `iryo-gtfs-no-oficial`, CC BY 4.0 solo sobre la compilación |
@@ -476,7 +476,7 @@ La línea reutiliza las fichas de Pamplona/Iruña (80100) y Altsasu (11300), y a
 
 El enlace hacia Vitoria mide 1,889 km, frente a los 1,940 km de catálogo. Sale de B8000 por la vía OSM 91904013 hasta 252943762 y termina por la vía 647901065 en la bifurcación de Altsasu, 254353875. El grafo permite seguir hacia Pamplona desde ambos accesos y conserva las restricciones de giro en sus agujas. La longitud añadida por ambos itinerarios es de aproximadamente 53,8 km. El tronco figura una sola vez. El brazo 712 tiene un tramo sin velocidad propia etiquetada en OSM. La ficha resume la velocidad de la parte con dato. El catálogo de Adif acredita vía única y los PK 181,0, 223,0, 231,5 y 232,9. La Declaración sobre la Red 2026 documenta la señalización del corredor. OSM aporta las velocidades, la electrificación y las posiciones. Se omiten los PK de las dos paradas sin dato en el extracto y la fecha de apertura del ámbito cargado.
 
-Para los viernes 20/11 y 11/12/2026 se comprobaron las paradas del [plan](planes/linea-pamplona-altsasu.md), incluidos los trenes 00530/00533 por Altsasu, 18021/18029 y 00622/00621 por el enlace, y un control Madrid–Irún. El tronco tiene 14 ofertas por día, repartidas en 2 por Altsasu y 12 por el enlace. Los números 37622/37721 coinciden en horas y sentido con 00622/00621 en este corredor. Se conservan las ofertas comerciales y sus permisos. Los recuentos de pasos cuentan ofertas y el GTFS no acredita cuántas circulaciones físicas hubo. Las horas de las agujas son estimadas y la selección se apoya en paradas comerciales y cartografía. La consulta en vivo al estado de la red de Adif del 1 de diciembre devolvió «Access Denied», por lo que queda pendiente confirmar avisos y posibles sustituciones por carretera. El horario publicado por sí solo no confirma la circulación.
+Para los viernes 20/11 y 11/12/2026 se comprobaron las paradas del [plan](planes/linea-pamplona-altsasu.md), incluidos los trenes 00530/00533 por Altsasu, 18021/18029 y 00622/00621 por el enlace, y un control Madrid–Irún. El tronco tiene 14 ofertas por día, repartidas en 2 por Altsasu y 12 por el enlace. Los números 37622/37721 coinciden en horas y sentido con 00622/00621 en este corredor. Se conservan las ofertas comerciales y sus permisos. Las tres ediciones aportan 45, 38 y 37 variantes en la 710 y 36, 31 y 31 en la 712. Son 189, 159 y 154 pasos de variante en la 710 y 36, 31 y 31 en la 712. Los viajes únicos de la red se mantienen en 5.272, 5.124 y 5.057. El 11/12, fecha de referencia conservada, los cuatro tramos comunes tienen 14 ofertas cada uno y se añaden 70 pasos entre ambas especificaciones. Los recuentos de pasos cuentan ofertas y el GTFS no acredita cuántas circulaciones físicas hubo. Las horas de las agujas son estimadas y la selección se apoya en paradas comerciales y cartografía. La consulta en vivo al estado de la red de Adif del 1 de diciembre devolvió «Access Denied», por lo que queda pendiente confirmar avisos y posibles sustituciones por carretera. El horario publicado por sí solo no confirma la circulación.
 
 ## Cómo se cargó la línea Ávila – Salamanca
 
@@ -2520,6 +2520,8 @@ Qué va en el índice y por qué. Lleva todos los nodos y todos los tramos, no s
 En el visor, `frontend/src/data/api.ts` pide el índice y cada línea (una sola vez por origen, con caché en memoria) y `frontend/src/data/network.ts` compone con ello la red que usan el mapa y el panel. Las cabeceras de caché de `frontend/vercel.json` para `/data/` cubren los ficheros nuevos.
 
 ### Medidas
+
+Con Pamplona–Altsasu (01/12/2026), el índice ocupa 955.857 bytes, 133.710 con gzip de nivel 9. La ficha de la 710 ocupa 22.496 bytes (4.860 con gzip) y la del enlace 4.610 (1.420 con gzip).
 
 Con Conxo (27/11/2026) el índice pesa 934.126 bytes, 129.936 con gzip. La ficha de la 842 pesa 5.278 bytes, 1.746 con gzip.
 

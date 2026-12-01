@@ -8,6 +8,7 @@ import type { NodeServicesOut, Route, SegmentServicesOut } from '../src/data/typ
 import { buildGraph, findRoutes } from '../src/routing/graph.ts'
 import { scenarioFromCode } from '../src/routing/scenario.ts'
 import { indice } from './instantanea.ts'
+import { abrirLinea } from './navegar.ts'
 
 const linea = 'pamplona-altsasu'
 const enlace = 'enlace-altsasu-vitoria'
@@ -32,18 +33,21 @@ test('el mapa y el esquema muestran las estaciones y los dos accesos cargados', 
   expect(red.connections.map((c) => c.id)).not.toContain('conv-bif-altsasu-pamplona')
   expect(red.segments.filter((s) => s.id === comun)).toHaveLength(1)
 
-  await page.goto(`/linea/${linea}`)
+  await page.goto('/')
+  await abrirLinea(page, linea)
+  await expect(page.locator('.maplibregl-canvas')).toBeVisible()
   const esquema = page.getByTestId('esquema')
   await expect(esquema).toContainText('Pamplona/Iruña')
   await expect(esquema).toContainText('Uharte-Arakil')
   await expect(esquema).toContainText('Etxarri-Aranatz')
   await expect(esquema).toContainText('Altsasu-Pueblo')
-  await esquema.getByTestId('esquema-nodo-altsasu-pueblo').click()
+  await esquema.getByTestId('esquema-nodo-altsasu-pueblo').getByText('Altsasu-Pueblo', { exact: true }).click()
   await expect(page.getByTestId('detalle-nodo').getByRole('heading', { name: 'Altsasu-Pueblo' })).toBeVisible()
-  await esquema.getByTestId('esquema-nodo-altsasu').click()
+  await page.goto(`/linea/${linea}`)
+  await esquema.getByTestId('esquema-nodo-altsasu').getByText('Altsasu', { exact: true }).click()
   await expect(page.getByTestId('detalle-nodo').getByRole('heading', { name: 'Altsasu', exact: true })).toBeVisible()
   await page.goto(`/linea/${enlace}`)
-  await expect(esquema).toContainText('Bifurcación de Altsasu')
+  await expect(esquema).toContainText('Bif. de Altsasu')
 })
 
 test('el comparador asigna los directos a su brazo en ambos sentidos', () => {
@@ -62,14 +66,17 @@ test('el comparador asigna los directos a su brazo en ambos sentidos', () => {
   }
 })
 
-test('la API y la instantánea coinciden con y sin los tres cierres @api', async ({ request }) => {
-  test.skip(Boolean(process.env.ONIEL_E2E_STATIC), 'Necesita la API local.')
-  for (const [origen, destino, brazo] of controles.slice(0, 3)) {
-    for (const [from, to] of [[origen, destino], [destino, origen]] as const) {
+for (const [origen, destino, brazo] of controles.slice(0, 3)) {
+  for (const [from, to] of [[origen, destino], [destino, origen]] as const) {
+    test(`API e instantánea de ${from} a ${to} con y sin cierres @api`, async ({ request }, testInfo) => {
+      test.skip(Boolean(process.env.ONIEL_E2E_STATIC), 'Necesita la API local.')
+      test.skip(testInfo.project.name === 'movil', 'La paridad de la API es independiente de la pantalla.')
+      test.setTimeout(120_000)
       for (const cerrado of ['', comun, norte, sur]) {
         const scenario = cerrado ? `c~${cerrado}` : ''
-        const esperados = findRoutes(grafo, from, to, scenarioFromCode(scenario))
-        const response = await request.get('/api/routes', { params: { from, to, scenario } })
+        const maxChanges = 5
+        const esperados = findRoutes(grafo, from, to, scenarioFromCode(scenario), maxChanges)
+        const response = await request.get('/api/routes', { params: { from, to, scenario, max_changes: maxChanges } })
         expect(response.ok()).toBeTruthy()
         const { routes } = await response.json() as { routes: Route[] }
         const resumir = (r: Route) => [r.length_km, r.segment_ids, r.reverse_node_ids]
@@ -80,9 +87,9 @@ test('la API y la instantánea coinciden con y sin los tres cierres @api', async
           expect(routes[0]?.segment_ids).toContain(brazo)
         }
       }
-    }
+    })
   }
-})
+}
 
 test('las fichas conservan las ofertas y las paradas del plan en ambas fechas @api', async ({ request }) => {
   test.skip(Boolean(process.env.ONIEL_E2E_STATIC), 'Necesita la API local.')
@@ -104,7 +111,7 @@ test('las fichas conservan las ofertas y las paradas del plan en ambas fechas @a
       const response = await request.get(`/api/nodes/${id}/services`, { params: { date } })
       expect(response.ok()).toBeTruthy()
       const { calls } = await response.json() as NodeServicesOut
-      expect(calls.map((c) => c.train_number)).toEqual(expect.arrayContaining(trenes))
+      expect(calls.map((c) => c.train_number)).toEqual(expect.arrayContaining([...trenes]))
       expect(calls.map((c) => c.train_number)).not.toContain('00622')
       expect(calls.map((c) => c.train_number)).not.toContain('00621')
     }

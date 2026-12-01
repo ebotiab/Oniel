@@ -6,11 +6,17 @@ import pytest
 from conftest import DATA_DIR, SPECS
 
 from oniel.gtfs.reader import parse_gtfs_time, read_feed
-from oniel.gtfs.trips import calls_for_trip, calls_on_line, route_for_trip, select_trips_for_spec
+from oniel.gtfs.trips import (
+    LoadedLine,
+    calls_for_trip,
+    calls_on_line,
+    route_for_trip,
+    select_trips_for_spec,
+)
 from oniel.network.build import build_network
 from oniel.network.spec import load_network_spec
 from oniel.sim.passes import LineSegment, resolve_passes
-from oniel.validate import LoadedLine, loaded_line
+from oniel.validate import loaded_line
 
 TRONCO = "pamplona-altsasu"
 SUR = "enlace-altsasu-vitoria"

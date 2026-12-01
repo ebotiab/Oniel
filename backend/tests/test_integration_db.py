@@ -557,6 +557,7 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
         + 1  # la 014
         + 1  # el enlace de Conxo
         + 1  # la línea de Haro
+        + 2  # Pamplona–Altsasu y su enlace hacia Vitoria
     )
     # los 9 y los 8 son los tramos de la línea de Albacete a Alicante y de la de Monforte del Cid
     # a Murcia; los 35, los de la de Valencia a Camp de Tarragona; los 5, la de Madrid a
@@ -612,6 +613,7 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
         + 1  # la 534
         + 1  # la 014
         + 2  # la 842 y la división de la 822
+        + 6  # cinco tramos de Pamplona a Altsasu y el enlace hacia Vitoria
     )
     assert c["services"] == trips + 47 + 22
     # (los 267 de la convencional son los de los trenes de la línea de Extremadura entre
@@ -655,6 +657,7 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
     renfe_passes += 934 + 100  # la 120 y el cambiador
     renfe_passes += 172 + 996  # interior de la 122 y acceso salmantino
     renfe_passes += 153 * 8  # los mismos 153 regionales en los ocho tramos del nuevo acceso
+    renfe_passes += 141 + 48 + 36  # Pamplona–Altsasu y su enlace hacia Vitoria
     assert (
         c["service_segment_passes"] == renfe_passes + 306 + 128 + 420 + 35 + 268 + 86 + 51 + 40 + 5
     )
@@ -853,6 +856,7 @@ async def test_network_endpoint(client: httpx.AsyncClient) -> None:
         + 1  # la 534
         + 1  # la 014
         + 2  # la 842 y la división de la 822
+        + 6  # cinco tramos de Pamplona a Altsasu y el enlace hacia Vitoria
     )
     assert data["connection_features"]["features"]
     # la conexión a trazos Manzanares–Ciudad Real desaparece: ahora es una línea cargada, y de
@@ -886,6 +890,8 @@ async def test_network_endpoint(client: httpx.AsyncClient) -> None:
     # también las cuatro líneas de Extremadura tienen vía única: enteros el ramal de Mérida y el
     # trazado antiguo, la convencional desde Humanes y 10 de los 14 tramos de la línea nueva
     assert {s["line_id"] for s in single} == {
+        "pamplona-altsasu",
+        "enlace-altsasu-vitoria",
         "logrono-miranda",
         CONV,
         MZCR,
@@ -1011,6 +1017,8 @@ async def test_network_endpoint(client: httpx.AsyncClient) -> None:
         "enlace-el-chaparral-arroyo-de-la-herrera",
         "enlace-gobantes-bobadilla",
         "enlace-conxo",
+        "pamplona-altsasu",
+        "enlace-altsasu-vitoria",
     ]
     # Los accesos de Planetario y El Chaparral ya tienen vía propia en el índice.
     assert "conv-madrid-extremadura" not in connections
@@ -1133,6 +1141,7 @@ async def test_segments_carry_their_attributes_with_source_and_date(
         + 1  # la 534
         + 1  # la 014
         + 2  # la 842 y la división de la 822
+        + 6  # cinco tramos de Pamplona a Altsasu y el enlace hacia Vitoria
     )
     # la velocidad declarada, solo donde OpenStreetMap no la trae o la trae mal: tres tramos de
     # la alta velocidad de Barcelona, a la salida de Zaragoza y a la entrada y la salida de
@@ -1611,7 +1620,7 @@ async def test_closure_of_an_interrupted_segment_says_so(client: httpx.AsyncClie
     # doble: no se listan, se cuentan)
     by_manzanares, alt = res["alternatives"]
     # con las cuatro vueltas por Barcelona y la costa y las que pasan por Xàtiva
-    assert res["omitted_alternatives"] == 356
+    assert res["omitted_alternatives"] == 1028
     assert alt["line_ids"] == ["convencional-madrid-alcazar-cordoba"]
     assert by_manzanares["line_ids"] == [MZCR, CONV]
     assert [i["id"] for i in by_manzanares["interruptions"]] == [WORKS_CUT]
@@ -1635,7 +1644,7 @@ async def test_closure_before_the_interruptions_has_no_notes(client: httpx.Async
     res = r.json()
     assert res["interruptions"] == []
     assert not any("interrupción real" in c for c in res["caveats"])
-    assert (len(res["alternatives"]), res["omitted_alternatives"]) == (2, 356)
+    assert (len(res["alternatives"]), res["omitted_alternatives"]) == (2, 1028)
     for alt in res["alternatives"]:
         assert alt["interruptions"] == [] and "no está disponible" not in alt["note"]
 
@@ -1756,6 +1765,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
             + 11  # nueve paradas interiores, Salamanca y La Alamedilla
             + 8  # de Campillo a Moriscos
             + 1  # Haro
+            + 3  # Uharte-Arakil, Etxarri-Aranatz y Altsasu-Pueblo
         )
     )
     # 429 servicios el jueves 12 de noviembre, el día de referencia desde que está cargada la
@@ -1930,6 +1940,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
             + 3  # inventario, señalización y pliego de la 014
             + 2  # IDEAdif y puesta en servicio de la 534
             + 5  # dos capas de Adif, dos calendarios de Renfe y el aviso de Adif para Haro
+            + 2  # tramos y dependencias de Adif para Pamplona–Altsasu
         )
     )
     assert "línea convencional" in cov["notice"]
@@ -2025,6 +2036,8 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
         "enlace-el-chaparral-arroyo-de-la-herrera",
         "enlace-gobantes-bobadilla",
         "enlace-conxo",
+        "pamplona-altsasu",
+        "enlace-altsasu-vitoria",
     ]
     # la cobertura dice de qué conjunto de datos salen las cifras y el día de referencia
     # un conjunto por fuente de horarios: el de Ouigo y el de Renfe
@@ -2109,6 +2122,8 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
         "enlace-el-chaparral-arroyo-de-la-herrera": ["renfe"],
         "enlace-gobantes-bobadilla": ["renfe"],
         "enlace-conxo": ["renfe"],
+        "pamplona-altsasu": ["renfe"],
+        "enlace-altsasu-vitoria": ["renfe"],
         "logrono-miranda": ["renfe"],
     }
     assert (
@@ -2464,7 +2479,7 @@ async def test_closure_between_manzanares_and_ciudad_real_affects_the_diverted_t
     # Madrid, y también las que suben a Barcelona y bajan por Valencia, por Camp de Tarragona o por
     # la costa de Tarragona
     # y las que pasan por Xàtiva
-    assert res["omitted_alternatives"] == 198
+    assert res["omitted_alternatives"] == 562
     assert (by_madrid["from_node_id"], by_madrid["to_node_id"]) == ("manzanares", "ciudad-real")
     assert (by_madrid["length_km"], by_madrid["closed_line_length_km"]) == (366.9, 64.4)
     assert [leg["to_name"] for leg in by_madrid["legs"]] == [
@@ -2503,7 +2518,7 @@ async def test_closure_hand_case(client: httpx.AsyncClient) -> None:
     # los dos que salen de la bifurcación de Torrejón de Velasco por Cuenca y Albacete y vuelven
     # por Alcázar de San Juan (709,4 y 967,0 km)
     # con las cuatro vueltas por Barcelona y la costa y las que pasan por Xàtiva
-    assert res["omitted_alternatives"] == 356
+    assert res["omitted_alternatives"] == 1028
     assert [a["line_id"] for a in alt] == [CONV]
     assert alt[0]["from_node_id"] == "madrid-puerta-de-atocha" and alt[0]["to_node_id"] == "cordoba"
     assert alt[0]["length_km"] > alt[0]["closed_line_length_km"]
@@ -2573,7 +2588,7 @@ async def test_closure_between_urda_and_ciudad_real_finds_the_detour_through_man
     # la vuelta por Granada hasta la bifurcación de Málaga (698,3 km) no se lista, ni las tres
     # que salen de la bifurcación de Torrejón de Velasco por Cuenca y Albacete
     # con las seis por Barcelona y la costa y las que pasan por Xàtiva
-    assert r.json()["omitted_alternatives"] == 532
+    assert r.json()["omitted_alternatives"] == 1540
     assert detour["line_ids"] == [CONV, MZCR]
     assert (detour["from_node_id"], detour["to_node_id"]) == (
         "madrid-puerta-de-atocha",
@@ -2601,7 +2616,7 @@ async def test_closure_with_a_scenario_adds_its_other_changes(client: httpx.Asyn
     assert r.status_code == 200
     assert [a["line_ids"] for a in r.json()["alternatives"]] == [[CONV]]
     # con las cuatro vueltas por Barcelona y la costa y las que pasan por Xàtiva
-    assert r.json()["omitted_alternatives"] == 355
+    assert r.json()["omitted_alternatives"] == 1027
     r = await client.post("/api/simulations/closure", json={**body, "scenario": "c~no:existe"})
     assert r.status_code == 422 and "Escenario no válido" in r.json()["detail"]
 
@@ -3033,6 +3048,8 @@ async def test_alternatives_count_the_trains_of_each_segment(client: httpx.Async
         "enlace-el-chaparral-arroyo-de-la-herrera",
         "enlace-gobantes-bobadilla",
         "enlace-conxo",
+        "pamplona-altsasu",
+        "enlace-altsasu-vitoria",
     ]
     # ningún operador declarado se queda sin trenes: los de Iryo salen de una compilación no oficial
     assert out["missing_operator_ids"] == []
@@ -3167,6 +3184,8 @@ async def test_snapshot_parts_add_up_to_the_whole_network(
         "enlace-el-chaparral-arroyo-de-la-herrera",
         "enlace-gobantes-bobadilla",
         "enlace-conxo",
+        "pamplona-altsasu",
+        "enlace-altsasu-vitoria",
     ]
     assert sorted(p.name for p in (tmp_path / "lines").iterdir()) == sorted(
         f"{line}.json" for line in result["lines"]
