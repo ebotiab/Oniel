@@ -204,7 +204,9 @@ class Graph:
                     if edge.line_id != side or edge.a not in km or edge.b not in km:
                         continue
                     near, beyond = sorted((km[edge.a], km[edge.b]))
-                    if lo - KM_TOLERANCE <= near and beyond <= hi + KM_TOLERANCE:
+                    # Los extremos vienen del mismo kilometraje. Ampliar el intervalo
+                    # atribuiría al triángulo los tramos cortos que llegan a una aguja.
+                    if lo <= near and beyond <= hi:
                         sides[edge.id] = (line_id, index)
         return sides
 

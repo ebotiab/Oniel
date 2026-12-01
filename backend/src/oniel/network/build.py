@@ -385,7 +385,7 @@ def cut_segments(
     segments: list[BuiltSegment] = []
     attributes = distribute_attributes(spec, nodes)
     for seq, (a, b) in enumerate(zip(nodes, nodes[1:], strict=False), start=1):
-        if b.km - a.km < 0.05:
+        if b.km - a.km < 0.02:
             raise ValueError(f"los nodos {a.spec.id} y {b.spec.id} están en el mismo punto")
         max_speed, typical = speed_summary(line, a.km, b.km)
         declared = attributes[seq - 1].get(MAX_SPEED)

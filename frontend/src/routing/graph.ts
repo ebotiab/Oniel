@@ -165,7 +165,8 @@ function linkSides(edges: Edge[], lineKm: Graph['lineKm'], bypassOf: Graph['bypa
       for (const edge of edges) {
         if (edge.line_id !== side || !km.has(edge.a) || !km.has(edge.b)) continue
         const [near, beyond] = [Math.min(km.get(edge.a)!, km.get(edge.b)!), Math.max(km.get(edge.a)!, km.get(edge.b)!)]
-        if (lo - KM_TOLERANCE <= near && beyond <= hi + KM_TOLERANCE) sides.set(edge.id, [lineId, i + 1])
+        // Los extremos vienen del mismo kilometraje, también si hay un tramo corto junto a la aguja.
+        if (lo <= near && beyond <= hi) sides.set(edge.id, [lineId, i + 1])
       }
     })
   }

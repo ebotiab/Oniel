@@ -88,13 +88,11 @@ def test_atributos_con_fuente_y_sin_anticipar_la_alta_velocidad(line: BuiltNetwo
         assert source.publisher and source.url and source.license and source.coverage
 
 
-def test_salidas_sin_cargar_en_los_dos_accesos_de_altsasu(spec: NetworkSpec) -> None:
+def test_los_dos_accesos_de_altsasu_reemplazan_los_trazos(spec: NetworkSpec) -> None:
     pamplona = load_network_spec(DATA_DIR / "curated/castejon-pamplona.json")
-    north = next(c for c in pamplona.connections if c.id == "conv-pamplona-altsasu")
-    assert north.to_node_id == "altsasu"
-    south = next(c for c in spec.connections if c.id == "conv-bif-altsasu-pamplona")
-    assert south.node_id == "bif-altsasu" and south.to_node_id == "pamplona"
-    assert all(c.status == "no_cargada" for c in [north, *spec.connections])
+    assert all(c.id != "conv-pamplona-altsasu" for c in pamplona.connections)
+    assert all(c.id != "conv-bif-altsasu-pamplona" for c in spec.connections)
+    assert any("hendaya" in c.id and c.status == "no_cargada" for c in spec.connections)
     assert spec.stop_mappings["80100"].exits == ["bif-altsasu"]
     assert spec.route_overrides[0].stop_mappings["80100"].exits == ["altsasu"]
 

@@ -82,6 +82,8 @@ class Settings(BaseSettings):
         "avila-salamanca",
         "medina-del-campo-salamanca",
         "enlace-medina-av-salamanca",
+        "pamplona-altsasu",
+        "enlace-altsasu-vitoria",
     ]
 
 
