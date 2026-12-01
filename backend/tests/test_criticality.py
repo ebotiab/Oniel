@@ -356,6 +356,8 @@ def test_snapshot_alternatives_add_up_with_the_counts_of_each_line(
         "enlace-el-chaparral-arroyo-de-la-herrera",
         "enlace-gobantes-bobadilla",
         "enlace-conxo",
+        "pamplona-altsasu",
+        "enlace-altsasu-vitoria",
     ]
     assert exported.missing_operator_ids == []
     # los trenes de cada tramo son los mismos pasos que cuenta su línea, por operador
@@ -395,9 +397,9 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
         (s.trains, s.without_alternative)
         for s in exported.segments
         if s.segment_id.startswith(f"{LAV_BURGOS}:")
-    ] == [(18, 4)] + [(20, 6)] * 3
-    # La línea de Haro cierra el anillo por Zaragoza y Burgos.
-    assert (len(none), len(without)) == (210, 375)
+    ] == [(18, 4)] + [(20, 4)] * 3
+    # Haro y Pamplona cierran dos anillos desde el Ebro.
+    assert (len(none), len(without)) == (194, 374)
     santa_ana_gobantes = _of(exported.segments, f"{LAV_MALAGA}:antequera-santa-ana:bif-gobantes")
     assert 0 < santa_ana_gobantes.without_alternative < santa_ana_gobantes.trains == 57
     # la de Barcelona a Figueres, de Girona al límite: a Figueres-Vilafant solo llega ella. De
@@ -424,16 +426,12 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
         if k.startswith(("lav-la-sagra-toledo:", "lav-zaragoza-huesca:"))
     }
     assert len(ramales) == 3
-    vitoria = {k: n for k, n in none.items() if k.startswith(f"{BURGOS_VITORIA}:")}
-    # Diez ofertas tienen alternativa en cada tramo de Burgos a la aguja. El acceso común
-    # y el brazo hacia Vitoria se quedan sin otro camino para todos sus servicios.
-    assert len(vitoria) == 5 and sorted(set(vitoria.values())) == [31, 33]
-    assert (
-        _of(exported.segments, f"{BURGOS_VITORIA}:pancorbo:aguja-haro-miranda").with_alternative
-        == 10
+    vitoria = [s for s in exported.segments if s.segment_id.startswith(f"{BURGOS_VITORIA}:")]
+    assert [(s.trains, s.with_alternative) for s in vitoria] == (
+        [(29, 14)] * 3 + [(33, 18)] + [(31, 20)] * 4
     )
     for tramo in ("logrono:haro", "haro:aguja-haro-miranda"):
-        assert _of(exported.segments, f"logrono-miranda:{tramo}").with_alternative == 2
+        assert _of(exported.segments, f"logrono-miranda:{tramo}").with_alternative == 4
     # la de León a Gijón, entera: 16 trenes donde van también los regionales y 14 en la variante
     # y de Villabona de Asturias a Gijón
     gijon = {k: n for k, n in none.items() if k.startswith(f"{LEON_GIJON}:")}
@@ -446,10 +444,12 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     # recorren de punta a punta
     santander = {k: n for k, n in none.items() if k.startswith("palencia-santander:")}
     assert len(santander) == 21 and set(santander.values()) == {13}
-    # Haro da otro camino a dos ofertas de la línea del Ebro. Pamplona sigue siendo terminal.
-    ebro = {k: n for k, n in none.items() if k.startswith("zaragoza-castejon-logrono:")}
-    pamplona = {k: n for k, n in none.items() if k.startswith("castejon-pamplona:")}
-    assert not ebro and len(pamplona) == 5 and set(pamplona.values()) == {28}
+    pamplona = [s for s in exported.segments if s.segment_id.startswith("castejon-pamplona:")]
+    assert [(s.trains, s.with_alternative) for s in pamplona] == [(28, 13)] * 5
+    altsasu = [s for s in exported.segments if s.segment_id.startswith("pamplona-altsasu:")]
+    assert [(s.trains, s.with_alternative) for s in altsasu] == [(14, 14)] * 4 + [(2, 2)]
+    sur = _of(exported.segments, "enlace-altsasu-vitoria:bif-km-231-5:bif-altsasu")
+    assert (sur.trains, sur.with_alternative) == (12, 12)
     # la de Miranda de Ebro a Bilbao, entera: a Bilbao solo llega ella; los trenes de ese día la
     # recorren de punta a punta
     bilbao = {k: n for k, n in none.items() if k.startswith("miranda-bilbao:")}
@@ -458,7 +458,7 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     huelva = {k: n for k, n in none.items() if k.startswith("sevilla-huelva:")}
     assert len(huelva) == 11
     irun = {k: n for k, n in none.items() if k.startswith("vitoria-irun:")}
-    assert len(irun) == 20 and all(n > 0 for n in irun.values())
+    assert len(irun) == 15 and set(irun.values()) == {12, 17}
     extremadura_lines = (
         f"{MADRID_PLASENCIA}:",
         f"{LAV_BADAJOZ}:",
@@ -496,9 +496,9 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
         "vitoria-irun:",
         *extremadura_lines,
     )
-    # los enlaces de Soto de Cerrato y de Aljucén a La Garrovilla, sin otro camino para sus trenes:
-    # los otros dos lados de cada triángulo obligarían a invertir la marcha
-    assert none["enlace-soto-de-cerrato:bif-soto-de-cerrato:bif-cerrato"] == 2
+    # El corredor de Pamplona da otro camino a las dos ofertas que usan Soto de Cerrato.
+    soto = _of(exported.segments, "enlace-soto-de-cerrato:bif-soto-de-cerrato:bif-cerrato")
+    assert (soto.trains, soto.with_alternative) == (2, 2)
     assert none["enlace-aljucen-la-garrovilla:aljucen:garrovilla-las-vegas"] == 16
     assert {k: n for k, n in none.items() if not k.startswith(apart)} == {
         f"{LAV}:bif-malaga:majarabique": 89,

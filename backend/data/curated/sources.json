@@ -2402,7 +2402,7 @@
       "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
       "retrieved_on": "2026-11-26",
       "coverage": "Unión sur de las líneas 100 y 710 y acceso desde Pamplona a la estación de Altsasu.",
-      "notes": "El nodo 254353875, común a vías ref=100 y ref=710, sitúa la salida hacia Pamplona de los trenes que llegan de Vitoria sin pasar por la estación de Altsasu. Los dos brazos hacia Pamplona permanecen sin cargar.",
+      "notes": "El nodo 254353875, común a vías ref=100 y ref=710, sitúa la salida hacia Pamplona de los trenes que llegan de Vitoria sin pasar por la estación de Altsasu. El nodo 254353900 sitúa la bifurcación B8000 y el 252943762 une los dos originales del brazo sur.",
       "file": "raw/osm/nudo_altsasu_2026-11-26.json"
     },
     {
@@ -3036,6 +3036,26 @@
       "retrieved_on": "2026-11-28",
       "coverage": "Aviso al viajero con los cortes del 24–25 de octubre, 21–22 de noviembre y 12–13 de diciembre de 2026.",
       "notes": "Se consultó la copia indexada. La descarga directa devolvió HTTP 403."
+    },
+    {
+      "id": "tramos-pamplona-altsasu",
+      "name": "Adif, tramos en servicio de las líneas 710 y 712",
+      "publisher": "Adif",
+      "url": "https://services7.arcgis.com/XTupIrLX53AjaJqO/arcgis/rest/services/Tramos_en_servicio_Adif_p%C3%BAblico/FeatureServer/0/query?where=CODTRAMO+IN+%28%27017100010%27%2C%27017100020%27%2C%27017100030%27%2C%27017120010%27%29&outFields=CODTRAMO%2CDEPORIGEN%2CDEPDESTINO%2CPKI%2CPKD%2CLONGITUD,COD_TIPO_V&returnGeometry=false&f=pjson",
+      "license": "Cualquier uso con atribución © Administrador de infraestructuras ferroviarias",
+      "retrieved_on": "2026-12-01",
+      "coverage": "PK, longitud de referencia y vía única de Pamplona a Altsasu y del enlace hacia Vitoria.",
+      "file": "raw/adif/tramos_pamplona_altsasu_2026-12-01.json"
+    },
+    {
+      "id": "dependencias-pamplona-altsasu",
+      "name": "Adif, dependencias de las líneas 710 y 712",
+      "publisher": "Adif",
+      "url": "https://services7.arcgis.com/XTupIrLX53AjaJqO/arcgis/rest/services/Dependencias_Adif_p%C3%BAblico/FeatureServer/0/query?where=COD_DEPEND+IN+%28%27B8000%27%2C%2780003%27%2C%2780001%27%2C%2780005%27%2C%2780100%27%2C%2711300%27%29&outFields=NOMBRE%2CCOD_DEPEND%2CCOD_ESTADO&returnGeometry=false&f=pjson",
+      "license": "Cualquier uso con atribución © Administrador de infraestructuras ferroviarias",
+      "retrieved_on": "2026-12-01",
+      "coverage": "Identidad y estado de las estaciones y de la bifurcación B8000.",
+      "file": "raw/adif/dependencias_pamplona_altsasu_2026-12-01.json"
     }
   ]
 }

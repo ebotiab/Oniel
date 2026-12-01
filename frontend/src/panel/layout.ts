@@ -1,7 +1,7 @@
 // Reparto de rótulos a lo largo de un eje para que no se pisen.
 
 /**
- * Coloca rótulos sobre un eje. Cada uno quiere estar en su ancla (`anchors`, en orden ascendente) y dos
+ * Coloca rótulos sobre un eje. Cada uno quiere estar en su ancla (`anchors`) y dos
  * consecutivos deben distar al menos `gaps[i]` (entre el i y el i+1). Devuelve las posiciones que cumplen
  * esas distancias moviendo lo mínimo: los rótulos holgados no se mueven y los apretados se reparten
  * centrados en torno a sus anclas, sin cambiar de orden.
@@ -14,9 +14,6 @@ export function spreadLabels(anchors: readonly number[], gaps: readonly number[]
   const n = anchors.length
   if (gaps.length !== Math.max(0, n - 1)) {
     throw new Error(`spreadLabels: ${n} anclas necesitan ${Math.max(0, n - 1)} distancias, no ${gaps.length}`)
-  }
-  for (let i = 1; i < n; i++) {
-    if (anchors[i]! < anchors[i - 1]!) throw new Error('spreadLabels: las anclas deben ir en orden ascendente')
   }
 
   // Desplazamiento acumulado de las distancias mínimas: offset[i] = suma de gaps[0..i-1].

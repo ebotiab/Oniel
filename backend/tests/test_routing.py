@@ -154,6 +154,7 @@ def test_graph_joins_the_lines_at_their_shared_nodes(graph: Graph, network: Red)
             + 1  # la 014 entre Gobantes y Bobadilla
             + 1  # enlace de El Chaparral a Arroyo
             + 3  # dos tramos propios de Haro y la división del acceso a Miranda
+            + 6  # cinco tramos de Pamplona a Altsasu y el enlace hacia Vitoria
         )
     )
     # un nodo común a dos líneas es uno solo, con un kilómetro en cada una
@@ -246,8 +247,8 @@ def test_by_default_routes_are_not_capped_by_lines_but_by_length(graph: Graph) -
         982.8,  # por Cuenca, València, Xàtiva, Alicante, Albacete, Alcázar y Manzanares
         1106.7,  # por Zaragoza, Haro, Miranda y Valladolid antes de volver a Madrid
         1145.9,
-        1178.3,
-        1183.0,  # por Cuenca, Albacete, Alcázar, Linares-Baeza, Granada, Antequera y Córdoba
+        1176.6,  # por Pamplona y el enlace directo a Vitoria
+        1177.7,  # por Pamplona con inversión en Altsasu
     ]
     # sin tope de líneas no queda ninguna pareja de estaciones unidas sin recorrido: de
     # Madrid-Puerta de Atocha a Bilbao se encadenan seis líneas desde que el túnel de Atocha a
@@ -388,10 +389,15 @@ def test_vitoria_is_reached_from_madrid_through_burgos(graph: Graph) -> None:
         "burgos-miranda-vitoria",
     ]
     to_vitoria = find_routes(graph, "madrid-chamartin", "vitoria-gasteiz")
+    by_pamplona = [r for r in to_vitoria if "pamplona-altsasu" in r.line_ids]
+    assert [(r.length_km, r.reverse_node_ids) for r in by_pamplona] == [
+        (585.1, []),
+        (586.2, ["altsasu"]),
+    ]
     assert [
         (r.length_km, r.time_min, r.line_ids)
         for r in to_vitoria
-        if "medina-del-campo-salamanca" not in r.line_ids
+        if not {"medina-del-campo-salamanca", "pamplona-altsasu"}.intersection(r.line_ids)
     ] == [
         (420.5, 116, lines),
         (492.1, 192, ["madrid-avila-valladolid", *lines[1:]]),
@@ -412,8 +418,8 @@ def test_vitoria_is_reached_from_madrid_through_burgos(graph: Graph) -> None:
         (r.length_km, r.time_min)
         for r in to_miranda
         if "medina-del-campo-salamanca" not in r.line_ids
-    ] == [(387.2, 100), (458.8, 177), (548.5, 181)]
-    assert "haro" in to_miranda[-1].node_ids
+    ] == [(387.2, 100), (458.8, 177), (548.5, 181), (618.4, 199), (619.6, 199)]
+    assert "haro" in next(r.node_ids for r in to_miranda if r.length_km == 548.5)
     from_burgos = find_routes(graph, "burgos-rosa-manzano", "vitoria-gasteiz")
     assert [(r.length_km, r.line_ids) for r in from_burgos] == [(117.3, lines[3:])]
 
@@ -549,6 +555,7 @@ def test_no_route_turns_a_corner_of_the_link_triangle(graph: Graph) -> None:
     la bifurcación de Torrejón de Velasco."""
     assert graph.link_of == {
         "enlace-conxo": "eje-atlantico",
+        "enlace-altsasu-vitoria": "pamplona-altsasu",
         "enlace-gobantes-bobadilla": LAV_GRANADA,
         "enlace-monforte-del-cid": LAV_MURCIA,
         "enlace-soto-de-cerrato": "lav-venta-de-banos-burgos",
@@ -569,6 +576,9 @@ def test_no_route_turns_a_corner_of_the_link_triangle(graph: Graph) -> None:
     }
     tunnel = "enlace-atocha-chamartin"
     assert {s: n for s, (link, n) in all_sides.items() if link != "enlace-monforte-del-cid"} == {
+        "enlace-altsasu-vitoria:bif-km-231-5:bif-altsasu": 0,
+        "vitoria-irun:bif-altsasu:altsasu": 1,
+        "pamplona-altsasu:bif-km-231-5:altsasu": 2,
         "enlace-conxo:bif-conxo:bif-rio-sar": 0,
         "lav-ourense-santiago:bif-conxo:santiago": 1,
         "eje-atlantico:santiago:bif-rio-sar": 2,
@@ -835,8 +845,8 @@ def test_detours_of_a_closure_between_madrid_and_ciudad_real(graph: Graph) -> No
     assert (long.route.length_km, long.closed_line_length_km) == (440.7, 343.6)
     # El nuevo anillo por Haro añade rodeos largos. Sin filtrar por proporción
     # se muestran los doce más cortos de todos los candidatos.
-    assert found.omitted == 532
-    assert closure_detours(graph, URDA_CIUDAD_REAL, max_ratio=None).omitted == 522
+    assert found.omitted == 1540
+    assert closure_detours(graph, URDA_CIUDAD_REAL, max_ratio=None).omitted == 1530
     everything = closure_detours(graph, URDA_CIUDAD_REAL, max_ratio=None).detours
     assert [d.route.length_km for d in everything] == [
         260.5,
@@ -912,7 +922,7 @@ def test_closure_between_almagro_and_ciudad_real_goes_round_through_madrid(graph
     assert "Madrid-Puerta de Atocha" in by_madrid.route.via
     assert by_cordoba.route.length_km == 417.4 and "Córdoba" in by_cordoba.route.via
     # La vuelta por Granada y Córdoba y el anillo por Haro quedan entre los rodeos omitidos.
-    assert found.omitted == 198
+    assert found.omitted == 562
     everything = closure_detours(graph, f"{MZCR}:almagro:ciudad-real", max_ratio=None).detours
     assert [d.route.length_km for d in everything] == [
         366.9,
@@ -924,9 +934,9 @@ def test_closure_between_almagro_and_ciudad_real_goes_round_through_madrid(graph
         1302.8,
         1342.0,
         1343.9,
+        1372.7,
+        1373.8,
         1374.4,
-        1464.7,
-        1475.0,
     ]
     by_granada = everything[3]
     assert "Granada" in by_granada.route.via
@@ -940,7 +950,7 @@ def test_other_closures_of_the_scenario_also_cut_the_detours(graph: Graph) -> No
     assert conventional.route.line_ids == [CONV]
     # la vuelta por Granada, las dos que salen de Torrejón de Velasco por Cuenca y Albacete y
     # las cuatro que dan la vuelta por Barcelona y la costa, por Camp de Tarragona o por Tarragona
-    assert found.omitted == 355
+    assert found.omitted == 1027
 
 
 def test_alternatives_of_a_closure_keep_the_single_line_wording(graph: Graph) -> None:
@@ -950,7 +960,7 @@ def test_alternatives_of_a_closure_keep_the_single_line_wording(graph: Graph) ->
     # no se listan las dos vueltas por Granada hasta la bifurcación de Málaga ni las dos que
     # salen de Torrejón de Velasco por Cuenca y Albacete, ni las dos que dan la vuelta por
     # Barcelona y la costa, por Camp de Tarragona o por Tarragona
-    assert omitted == 356
+    assert omitted == 1028
     assert (one_line.line_id, one_line.line_ids) == (CONV, [CONV])
     assert (one_line.from_node_id, one_line.to_node_id) == (MADRID, CORDOBA)
     assert (one_line.length_km, one_line.closed_line_length_km) == (440.7, 343.6)
@@ -1075,17 +1085,16 @@ def test_a_closed_station_stretch_is_saved_by_its_bypass_and_the_other_way_round
     graph: Graph,
 ) -> None:
     for segment_id, omitted in (
-        (f"{BCN}:bif-moncasi:zaragoza-delicias", 89),
-        (f"{BCN}:zaragoza-delicias:bif-huesca", 208),
-        (f"{BCN}:bif-huesca:bif-canal-imperial", 208),
+        (f"{BCN}:bif-moncasi:zaragoza-delicias", 187),
+        (f"{BCN}:zaragoza-delicias:bif-huesca", 544),
+        (f"{BCN}:bif-huesca:bif-canal-imperial", 544),
     ):
         found = closure_detours(graph, segment_id)
         # el baipás y, desde que la línea de València a Camp de Tarragona cierra un anillo, la
         # vuelta de Madrid a Camp de Tarragona por València, por Cuenca o por Albacete, y desde
         # que está la de Tarragona a Barcelona, la de Madrid a Barcelona-Sants por València y la
-        # costa, por Cuenca o por Albacete, y las dos que pasan por Alicante y Xàtiva; otros
-        # cuarenta, más largos, se omiten (los que giraban en la bifurcación de Albacete ya no
-        # se enseñan: ahora invierten la marcha en una estación y quedan entre los largos)
+        # costa, por Cuenca o por Albacete. Entre los rodeos omitidos aparecen los del anillo de
+        # Pamplona.
         detour, ring, by_coast, *_ = found.detours
         assert found.omitted == omitted
         assert any("almansa" in d.route.node_ids for d in found.detours)
@@ -1314,7 +1323,7 @@ def test_the_shortest_route_uses_a_sketched_link_and_knows_when_there_is_none(gr
 def test_madrid_san_sebastian_e_irun_en_ambos_sentidos(
     graph: Graph, destination: str, km: float, minutes: int
 ) -> None:
-    """La continuación sale de Vitoria; las conexiones a trazos de Pamplona no cierran un anillo."""
+    """El itinerario de los trenes de Madrid sigue siendo el más corto, por Vitoria."""
     outward = find_routes(graph, "madrid-chamartin", destination)
     backward = find_routes(graph, destination, "madrid-chamartin")
     assert outward and backward
@@ -1323,14 +1332,10 @@ def test_madrid_san_sebastian_e_irun_en_ambos_sentidos(
     assert outward[0].time_min == backward[0].time_min == minutes
     assert backward[0].node_ids == list(reversed(outward[0].node_ids))
     assert outward[0].line_ids[-1] == "vitoria-irun"
-    for route in outward + backward:
-        assert "pamplona" not in route.node_ids
-        repetidos = {n for n in route.node_ids if route.node_ids.count(n) > 1}
-        if "medina-del-campo-salamanca" in route.line_ids:
-            assert repetidos == {"bif-arroyo-de-la-golosa"}
-            assert route.reverse_node_ids == ["campillo"]
-        else:
-            assert not repetidos
+    for routes in (outward, backward):
+        assert "pamplona" not in routes[0].node_ids
+        assert len(set(routes[0].node_ids)) == len(routes[0].node_ids)
+        assert any("pamplona" in r.node_ids and not r.reverse_node_ids for r in routes)
 
 
 def test_extended_line_closures_compare_routes_between_passenger_stations(graph: Graph) -> None:

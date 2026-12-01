@@ -24,7 +24,6 @@ export const DEFAULT_MAX_CHANGES: number | null = null
 export const DEFAULT_MAX_RATIO = 2
 /** Tope de recorridos devueltos. */
 export const MAX_ROUTES = 12
-const KM_TOLERANCE = 0.05
 const SKETCH_NAME = 'Enlace esbozado'
 
 interface GraphNode {
@@ -165,7 +164,8 @@ function linkSides(edges: Edge[], lineKm: Graph['lineKm'], bypassOf: Graph['bypa
       for (const edge of edges) {
         if (edge.line_id !== side || !km.has(edge.a) || !km.has(edge.b)) continue
         const [near, beyond] = [Math.min(km.get(edge.a)!, km.get(edge.b)!), Math.max(km.get(edge.a)!, km.get(edge.b)!)]
-        if (lo - KM_TOLERANCE <= near && beyond <= hi + KM_TOLERANCE) sides.set(edge.id, [lineId, i + 1])
+        // Los extremos vienen del mismo kilometraje, también si hay un tramo corto junto a la aguja.
+        if (lo <= near && beyond <= hi) sides.set(edge.id, [lineId, i + 1])
       }
     })
   }
@@ -617,8 +617,8 @@ export function findRoutes(
 /** Los tramos de la línea entre dos de sus nodos, en el sentido en que crecen sus kilómetros. */
 function along(graph: Graph, lineId: string, a: string, b: string): Step[] {
   const km = graph.lineKm.get(lineId)!
-  const lo = km.get(a)! - KM_TOLERANCE
-  const hi = km.get(b)! + KM_TOLERANCE
+  const lo = km.get(a)!
+  const hi = km.get(b)!
   const steps: { at: number; step: Step }[] = []
   for (const edge of graph.edges) {
     if (edge.line_id !== lineId || !km.has(edge.a) || !km.has(edge.b)) continue
@@ -652,8 +652,8 @@ export function closureDetours(
   const g = applyScenario(graph, withClosures(scenario ?? emptyScenario(), [segmentId]))
   const onLine = [...km.keys()]
   // Los nodos anteriores, del más cercano al tramo al más lejano.
-  const before = onLine.filter((n) => km.get(n)! <= lo + KM_TOLERANCE).sort((x, y) => km.get(y)! - km.get(x)!)
-  const after = new Set(onLine.filter((n) => km.get(n)! >= hi - KM_TOLERANCE))
+  const before = onLine.filter((n) => km.get(n)! <= lo).sort((x, y) => km.get(y)! - km.get(x)!)
+  const after = new Set(onLine.filter((n) => km.get(n)! >= hi))
   const found = before.flatMap((start) =>
     walk(
       g,

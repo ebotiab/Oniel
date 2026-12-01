@@ -32,7 +32,7 @@
       ]
     },
     "verification_source_id": "wikipedia-vitoria-irun-2026",
-    "description": "Une Vitoria con San Sebastián e Irún por Altsasu, Zumarraga y Tolosa. Continúa el camino ferroviario de Madrid al País Vasco hasta la frontera francesa.\n\nCruza la Llanada Alavesa y, desde Altsasu, atraviesa los montes de Gipuzkoa hasta alcanzar el valle del Oria. En Vitoria enlaza con la línea cargada de Burgos y Miranda de Ebro. Las salidas hacia Pamplona y la continuación de Irún a Hendaya se dibujan a trazos porque todavía no están cargadas.\n\nLos horarios de Renfe incluyen Intercity y regionales: los de Madrid llegan por Vitoria; los de Barcelona, por Pamplona y Altsasu. También hay trenes entre Miranda de Ebro, Vitoria y Altsasu. Los servicios de Cercanías que comparten las vías entre Brinkola e Irún no se incluyen.\n\nLa «Y» vasca y su conexión en Astigarraga siguen documentadas como proyecto en obras. La revisión del 26 de noviembre de 2026 no acredita la apertura de un recorrido continuo en ancho estándar hasta Irún. Los horarios son servicios programados, no información de circulación en tiempo real."
+    "description": "Une Vitoria con San Sebastián e Irún por Altsasu, Zumarraga y Tolosa. Continúa el camino ferroviario de Madrid al País Vasco hasta la frontera francesa.\n\nCruza la Llanada Alavesa y, desde Altsasu, atraviesa los montes de Gipuzkoa hasta alcanzar el valle del Oria. En Vitoria enlaza con la línea cargada de Burgos y Miranda de Ebro. En Altsasu enlaza con la línea de Pamplona. La continuación de Irún a Hendaya se dibuja a trazos.\n\nLos horarios de Renfe incluyen Intercity y regionales: los de Madrid llegan por Vitoria; los de Barcelona, por Pamplona y Altsasu. También hay trenes entre Miranda de Ebro, Vitoria y Altsasu. Los servicios de Cercanías que comparten las vías entre Brinkola e Irún no se incluyen.\n\nLa «Y» vasca y su conexión en Astigarraga siguen documentadas como proyecto en obras. La revisión del 26 de noviembre de 2026 no acredita la apertura de un recorrido continuo en ancho estándar hasta Irún. Los horarios son servicios programados, no información de circulación en tiempo real."
   },
   "operators": [
     {
@@ -107,7 +107,7 @@
         "lat": 42.8832719
       },
       "reference_pk_km": 534.0,
-      "description": "Aquí sale hacia Pamplona la vía que evita la estación de Altsasu. El enlace y la continuación a Pamplona todavía no están cargados."
+      "description": "Aquí sale hacia Pamplona el enlace que evita la estación de Altsasu."
     },
     {
       "id": "altsasu",
@@ -337,34 +337,6 @@
   ],
   "connections": [
     {
-      "id": "conv-bif-altsasu-pamplona",
-      "node_id": "bif-altsasu",
-      "to_node_id": "pamplona",
-      "name": "Línea convencional Altsasu – Pamplona por la bifurcación sur",
-      "towards": "Pamplona sin pasar por la estación de Altsasu",
-      "towards_back": "Vitoria por la bifurcación de Altsasu",
-      "official_name": "Enlace sur con la línea Castejón – Altsasu",
-      "status": "no_cargada",
-      "sketch": [
-        [
-          -2.1865604,
-          42.8832719
-        ],
-        [
-          -2.1674506,
-          42.8933349
-        ],
-        [
-          -1.974814,
-          42.920606
-        ],
-        [
-          -1.6614867,
-          42.8250496
-        ]
-      ]
-    },
-    {
       "id": "conv-irun-hendaya",
       "node_id": "irun",
       "name": "Línea convencional Irún – Hendaya",
@@ -447,11 +419,51 @@
     "04040": {
       "exits": [
         "bif-altsasu"
+      ],
+      "via": [
+        {
+          "line": "enlace-altsasu-vitoria",
+          "node": "bif-altsasu"
+        },
+        {
+          "line": "pamplona-altsasu",
+          "node": "bif-km-231-5"
+        },
+        {
+          "line": "castejon-pamplona",
+          "node": "pamplona"
+        },
+        {
+          "line": "zaragoza-castejon-logrono",
+          "node": "castejon-de-ebro"
+        }
       ]
     },
     "04104": {
       "exits": [
         "bif-altsasu"
+      ],
+      "via": [
+        {
+          "line": "enlace-altsasu-vitoria",
+          "node": "bif-altsasu"
+        },
+        {
+          "line": "pamplona-altsasu",
+          "node": "bif-km-231-5"
+        },
+        {
+          "line": "castejon-pamplona",
+          "node": "pamplona"
+        },
+        {
+          "line": "zaragoza-castejon-logrono",
+          "node": "castejon-de-ebro"
+        },
+        {
+          "line": "lav-madrid-barcelona",
+          "node": "zaragoza-delicias"
+        }
       ]
     },
     "08004": {
@@ -1105,11 +1117,47 @@
     "70800": {
       "exits": [
         "bif-altsasu"
+      ],
+      "via": [
+        {
+          "line": "enlace-altsasu-vitoria",
+          "node": "bif-altsasu"
+        },
+        {
+          "line": "pamplona-altsasu",
+          "node": "bif-km-231-5"
+        },
+        {
+          "line": "castejon-pamplona",
+          "node": "pamplona"
+        },
+        {
+          "line": "zaragoza-castejon-logrono",
+          "node": "castejon-de-ebro"
+        }
       ]
     },
     "70801": {
       "exits": [
         "bif-altsasu"
+      ],
+      "via": [
+        {
+          "line": "enlace-altsasu-vitoria",
+          "node": "bif-altsasu"
+        },
+        {
+          "line": "pamplona-altsasu",
+          "node": "bif-km-231-5"
+        },
+        {
+          "line": "castejon-pamplona",
+          "node": "pamplona"
+        },
+        {
+          "line": "zaragoza-castejon-logrono",
+          "node": "castejon-de-ebro"
+        }
       ]
     },
     "70806": {
@@ -1130,96 +1178,394 @@
     "71801": {
       "exits": [
         "bif-altsasu"
+      ],
+      "via": [
+        {
+          "line": "enlace-altsasu-vitoria",
+          "node": "bif-altsasu"
+        },
+        {
+          "line": "pamplona-altsasu",
+          "node": "bif-km-231-5"
+        },
+        {
+          "line": "castejon-pamplona",
+          "node": "pamplona"
+        },
+        {
+          "line": "zaragoza-castejon-logrono",
+          "node": "castejon-de-ebro"
+        },
+        {
+          "line": "lav-madrid-barcelona",
+          "node": "zaragoza-delicias"
+        }
       ]
     },
     "78400": {
       "exits": [
         "bif-altsasu"
+      ],
+      "via": [
+        {
+          "line": "enlace-altsasu-vitoria",
+          "node": "bif-altsasu"
+        },
+        {
+          "line": "pamplona-altsasu",
+          "node": "bif-km-231-5"
+        },
+        {
+          "line": "castejon-pamplona",
+          "node": "pamplona"
+        },
+        {
+          "line": "zaragoza-castejon-logrono",
+          "node": "castejon-de-ebro"
+        },
+        {
+          "line": "lav-madrid-barcelona",
+          "node": "zaragoza-delicias"
+        }
       ]
     },
     "80001": {
       "exits": [
         "bif-altsasu"
+      ],
+      "via": [
+        {
+          "line": "enlace-altsasu-vitoria",
+          "node": "bif-altsasu"
+        },
+        {
+          "line": "pamplona-altsasu",
+          "node": "bif-km-231-5"
+        }
       ]
     },
     "80003": {
       "exits": [
         "bif-altsasu"
+      ],
+      "via": [
+        {
+          "line": "enlace-altsasu-vitoria",
+          "node": "bif-altsasu"
+        },
+        {
+          "line": "pamplona-altsasu",
+          "node": "bif-km-231-5"
+        }
       ]
     },
     "80005": {
       "exits": [
         "bif-altsasu"
+      ],
+      "via": [
+        {
+          "line": "enlace-altsasu-vitoria",
+          "node": "bif-altsasu"
+        },
+        {
+          "line": "pamplona-altsasu",
+          "node": "bif-km-231-5"
+        }
       ]
     },
     "80100": {
       "exits": [
         "bif-altsasu"
+      ],
+      "via": [
+        {
+          "line": "enlace-altsasu-vitoria",
+          "node": "bif-altsasu"
+        },
+        {
+          "line": "pamplona-altsasu",
+          "node": "bif-km-231-5"
+        }
       ]
     },
     "80108": {
       "exits": [
         "bif-altsasu"
+      ],
+      "via": [
+        {
+          "line": "enlace-altsasu-vitoria",
+          "node": "bif-altsasu"
+        },
+        {
+          "line": "pamplona-altsasu",
+          "node": "bif-km-231-5"
+        },
+        {
+          "line": "castejon-pamplona",
+          "node": "pamplona"
+        }
       ]
     },
     "80109": {
       "exits": [
         "bif-altsasu"
+      ],
+      "via": [
+        {
+          "line": "enlace-altsasu-vitoria",
+          "node": "bif-altsasu"
+        },
+        {
+          "line": "pamplona-altsasu",
+          "node": "bif-km-231-5"
+        },
+        {
+          "line": "castejon-pamplona",
+          "node": "pamplona"
+        }
       ]
     },
     "80114": {
       "exits": [
         "bif-altsasu"
+      ],
+      "via": [
+        {
+          "line": "enlace-altsasu-vitoria",
+          "node": "bif-altsasu"
+        },
+        {
+          "line": "pamplona-altsasu",
+          "node": "bif-km-231-5"
+        },
+        {
+          "line": "castejon-pamplona",
+          "node": "pamplona"
+        }
       ]
     },
     "80115": {
       "exits": [
         "bif-altsasu"
+      ],
+      "via": [
+        {
+          "line": "enlace-altsasu-vitoria",
+          "node": "bif-altsasu"
+        },
+        {
+          "line": "pamplona-altsasu",
+          "node": "bif-km-231-5"
+        },
+        {
+          "line": "castejon-pamplona",
+          "node": "pamplona"
+        }
       ]
     },
     "81200": {
       "exits": [
         "bif-altsasu"
+      ],
+      "via": [
+        {
+          "line": "enlace-altsasu-vitoria",
+          "node": "bif-altsasu"
+        },
+        {
+          "line": "pamplona-altsasu",
+          "node": "bif-km-231-5"
+        },
+        {
+          "line": "castejon-pamplona",
+          "node": "pamplona"
+        }
       ]
     },
     "81202": {
       "exits": [
         "bif-altsasu"
+      ],
+      "via": [
+        {
+          "line": "enlace-altsasu-vitoria",
+          "node": "bif-altsasu"
+        },
+        {
+          "line": "pamplona-altsasu",
+          "node": "bif-km-231-5"
+        },
+        {
+          "line": "castejon-pamplona",
+          "node": "pamplona"
+        },
+        {
+          "line": "zaragoza-castejon-logrono",
+          "node": "castejon-de-ebro"
+        }
       ]
     },
     "81203": {
       "exits": [
         "bif-altsasu"
+      ],
+      "via": [
+        {
+          "line": "enlace-altsasu-vitoria",
+          "node": "bif-altsasu"
+        },
+        {
+          "line": "pamplona-altsasu",
+          "node": "bif-km-231-5"
+        },
+        {
+          "line": "castejon-pamplona",
+          "node": "pamplona"
+        },
+        {
+          "line": "zaragoza-castejon-logrono",
+          "node": "castejon-de-ebro"
+        }
       ]
     },
     "81205": {
       "exits": [
         "bif-altsasu"
+      ],
+      "via": [
+        {
+          "line": "enlace-altsasu-vitoria",
+          "node": "bif-altsasu"
+        },
+        {
+          "line": "pamplona-altsasu",
+          "node": "bif-km-231-5"
+        },
+        {
+          "line": "castejon-pamplona",
+          "node": "pamplona"
+        },
+        {
+          "line": "zaragoza-castejon-logrono",
+          "node": "castejon-de-ebro"
+        }
       ]
     },
     "81206": {
       "exits": [
         "bif-altsasu"
+      ],
+      "via": [
+        {
+          "line": "enlace-altsasu-vitoria",
+          "node": "bif-altsasu"
+        },
+        {
+          "line": "pamplona-altsasu",
+          "node": "bif-km-231-5"
+        },
+        {
+          "line": "castejon-pamplona",
+          "node": "pamplona"
+        },
+        {
+          "line": "zaragoza-castejon-logrono",
+          "node": "castejon-de-ebro"
+        }
       ]
     },
     "81207": {
       "exits": [
         "bif-altsasu"
+      ],
+      "via": [
+        {
+          "line": "enlace-altsasu-vitoria",
+          "node": "bif-altsasu"
+        },
+        {
+          "line": "pamplona-altsasu",
+          "node": "bif-km-231-5"
+        },
+        {
+          "line": "castejon-pamplona",
+          "node": "pamplona"
+        },
+        {
+          "line": "zaragoza-castejon-logrono",
+          "node": "castejon-de-ebro"
+        }
       ]
     },
     "81208": {
       "exits": [
         "bif-altsasu"
+      ],
+      "via": [
+        {
+          "line": "enlace-altsasu-vitoria",
+          "node": "bif-altsasu"
+        },
+        {
+          "line": "pamplona-altsasu",
+          "node": "bif-km-231-5"
+        },
+        {
+          "line": "castejon-pamplona",
+          "node": "pamplona"
+        },
+        {
+          "line": "zaragoza-castejon-logrono",
+          "node": "castejon-de-ebro"
+        }
       ]
     },
     "81209": {
       "exits": [
         "bif-altsasu"
+      ],
+      "via": [
+        {
+          "line": "enlace-altsasu-vitoria",
+          "node": "bif-altsasu"
+        },
+        {
+          "line": "pamplona-altsasu",
+          "node": "bif-km-231-5"
+        },
+        {
+          "line": "castejon-pamplona",
+          "node": "pamplona"
+        },
+        {
+          "line": "zaragoza-castejon-logrono",
+          "node": "castejon-de-ebro"
+        }
       ]
     },
     "81210": {
       "exits": [
         "bif-altsasu"
+      ],
+      "via": [
+        {
+          "line": "enlace-altsasu-vitoria",
+          "node": "bif-altsasu"
+        },
+        {
+          "line": "pamplona-altsasu",
+          "node": "bif-km-231-5"
+        },
+        {
+          "line": "castejon-pamplona",
+          "node": "pamplona"
+        },
+        {
+          "line": "zaragoza-castejon-logrono",
+          "node": "castejon-de-ebro"
+        }
       ]
     }
   },
@@ -1244,11 +1590,43 @@
         "04040": {
           "exits": [
             "altsasu"
+          ],
+          "via": [
+            {
+              "line": "pamplona-altsasu",
+              "node": "altsasu"
+            },
+            {
+              "line": "castejon-pamplona",
+              "node": "pamplona"
+            },
+            {
+              "line": "zaragoza-castejon-logrono",
+              "node": "castejon-de-ebro"
+            }
           ]
         },
         "04104": {
           "exits": [
             "altsasu"
+          ],
+          "via": [
+            {
+              "line": "pamplona-altsasu",
+              "node": "altsasu"
+            },
+            {
+              "line": "castejon-pamplona",
+              "node": "pamplona"
+            },
+            {
+              "line": "zaragoza-castejon-logrono",
+              "node": "castejon-de-ebro"
+            },
+            {
+              "line": "lav-madrid-barcelona",
+              "node": "zaragoza-delicias"
+            }
           ]
         },
         "70800": {
@@ -1279,36 +1657,98 @@
         "71801": {
           "exits": [
             "altsasu"
+          ],
+          "via": [
+            {
+              "line": "pamplona-altsasu",
+              "node": "altsasu"
+            },
+            {
+              "line": "castejon-pamplona",
+              "node": "pamplona"
+            },
+            {
+              "line": "zaragoza-castejon-logrono",
+              "node": "castejon-de-ebro"
+            },
+            {
+              "line": "lav-madrid-barcelona",
+              "node": "zaragoza-delicias"
+            }
           ]
         },
         "78400": {
           "exits": [
             "altsasu"
+          ],
+          "via": [
+            {
+              "line": "pamplona-altsasu",
+              "node": "altsasu"
+            },
+            {
+              "line": "castejon-pamplona",
+              "node": "pamplona"
+            },
+            {
+              "line": "zaragoza-castejon-logrono",
+              "node": "castejon-de-ebro"
+            },
+            {
+              "line": "lav-madrid-barcelona",
+              "node": "zaragoza-delicias"
+            }
           ]
         },
         "80001": {
           "exits": [
             "altsasu"
-          ]
+          ],
+          "via": {
+            "line": "pamplona-altsasu",
+            "node": "altsasu"
+          }
         },
         "80003": {
           "exits": [
             "altsasu"
-          ]
+          ],
+          "via": {
+            "line": "pamplona-altsasu",
+            "node": "altsasu"
+          }
         },
         "80005": {
           "exits": [
             "altsasu"
-          ]
+          ],
+          "via": {
+            "line": "pamplona-altsasu",
+            "node": "altsasu"
+          }
         },
         "80100": {
           "exits": [
             "altsasu"
-          ]
+          ],
+          "via": {
+            "line": "pamplona-altsasu",
+            "node": "altsasu"
+          }
         },
         "80108": {
           "exits": [
             "altsasu"
+          ],
+          "via": [
+            {
+              "line": "pamplona-altsasu",
+              "node": "altsasu"
+            },
+            {
+              "line": "castejon-pamplona",
+              "node": "pamplona"
+            }
           ]
         },
         "80109": {
@@ -1329,11 +1769,35 @@
         "81200": {
           "exits": [
             "altsasu"
+          ],
+          "via": [
+            {
+              "line": "pamplona-altsasu",
+              "node": "altsasu"
+            },
+            {
+              "line": "castejon-pamplona",
+              "node": "pamplona"
+            }
           ]
         },
         "81202": {
           "exits": [
             "altsasu"
+          ],
+          "via": [
+            {
+              "line": "pamplona-altsasu",
+              "node": "altsasu"
+            },
+            {
+              "line": "castejon-pamplona",
+              "node": "pamplona"
+            },
+            {
+              "line": "zaragoza-castejon-logrono",
+              "node": "castejon-de-ebro"
+            }
           ]
         },
         "81203": {

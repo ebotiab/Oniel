@@ -1,0 +1,87 @@
+{
+  "objectIdFieldName" : "FID", 
+  "uniqueIdField" : 
+  {
+    "name" : "FID", 
+    "isSystemMaintained" : true
+  }, 
+  "globalIdFieldName" : "", 
+  "geometryType" : "esriGeometryPoint", 
+  "spatialReference" : {
+    "wkid" : 102100, 
+    "latestWkid" : 3857
+  }, 
+  "fields" : [
+    {
+      "name" : "NOMBRE", 
+      "type" : "esriFieldTypeString", 
+      "alias" : "NOMBRE", 
+      "sqlType" : "sqlTypeNVarchar", 
+      "length" : 50, 
+      "domain" : null, 
+      "defaultValue" : null
+    }, 
+    {
+      "name" : "COD_DEPEND", 
+      "type" : "esriFieldTypeString", 
+      "alias" : "COD_DEPEND", 
+      "sqlType" : "sqlTypeNVarchar", 
+      "length" : 5, 
+      "domain" : null, 
+      "defaultValue" : null
+    }, 
+    {
+      "name" : "COD_ESTADO", 
+      "type" : "esriFieldTypeString", 
+      "alias" : "COD_ESTADO", 
+      "sqlType" : "sqlTypeNVarchar", 
+      "length" : 10, 
+      "domain" : null, 
+      "defaultValue" : null
+    }
+  ], 
+  "features" : [
+    {
+      "attributes" : {
+        "NOMBRE" : "ALTSASU", 
+        "COD_DEPEND" : "11300", 
+        "COD_ESTADO" : "EX"
+      }
+    }, 
+    {
+      "attributes" : {
+        "NOMBRE" : "ALTSASU-PUEBLO (APD)", 
+        "COD_DEPEND" : "80001", 
+        "COD_ESTADO" : "EX"
+      }
+    }, 
+    {
+      "attributes" : {
+        "NOMBRE" : "ETXARRI-ARANATZ", 
+        "COD_DEPEND" : "80003", 
+        "COD_ESTADO" : "EX"
+      }
+    }, 
+    {
+      "attributes" : {
+        "NOMBRE" : "UHARTE-ARAKIL", 
+        "COD_DEPEND" : "80005", 
+        "COD_ESTADO" : "EX"
+      }
+    }, 
+    {
+      "attributes" : {
+        "NOMBRE" : "PAMPLONA", 
+        "COD_DEPEND" : "80100", 
+        "COD_ESTADO" : "EX"
+      }
+    }, 
+    {
+      "attributes" : {
+        "NOMBRE" : "BIF. KM.231,5", 
+        "COD_DEPEND" : "B8000", 
+        "COD_ESTADO" : "EX"
+      }
+    }
+  ]
+}

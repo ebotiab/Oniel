@@ -12536,7 +12536,7 @@
             "closed_line_length_km": 343.6
           }
         ],
-        "omitted": 532
+        "omitted": 1540
       }
     },
     {
@@ -12671,7 +12671,7 @@
             "closed_line_length_km": 440.7
           }
         ],
-        "omitted": 191
+        "omitted": 555
       }
     },
     {
@@ -12765,7 +12765,7 @@
             "closed_line_length_km": 64.4
           }
         ],
-        "omitted": 197
+        "omitted": 561
       }
     },
     {
@@ -13223,7 +13223,7 @@
             "closed_line_length_km": 358.0
           }
         ],
-        "omitted": 177
+        "omitted": 513
       }
     },
     {
@@ -13350,7 +13350,7 @@
             "closed_line_length_km": 173.7
           }
         ],
-        "omitted": 199
+        "omitted": 563
       }
     },
     {
@@ -15274,7 +15274,7 @@
             "closed_line_length_km": 627.0
           }
         ],
-        "omitted": 89
+        "omitted": 187
       }
     },
     {
@@ -15324,7 +15324,7 @@
             "closed_line_length_km": 14.3
           }
         ],
-        "omitted": 720
+        "omitted": 2064
       }
     }
   ]

@@ -55,13 +55,13 @@ test.describe('Vitoria – Altsasu – San Sebastián – Irún', () => {
     })
   }
 
-  test('las salidas pendientes y los atributos conservan su significado', async ({ page }) => {
+  test('la salida pendiente a Hendaya y los atributos conservan su significado', async ({ page }) => {
     await page.goto('/nodo/irun')
     await expect(page.getByTestId('detalle-nodo')).toContainText('Hendaya')
     await page.goto('/nodo/bif-altsasu')
     await expect(page.getByTestId('detalle-nodo')).toContainText('Pamplona')
     await page.goto('/nodo/pamplona')
-    await expect(page.getByTestId('detalle-nodo')).toContainText('Vitoria por la bifurcación de Altsasu')
+    await expect(page.getByTestId('detalle-nodo')).toContainText('Pamplona – Altsasu')
     await page.goto('/tramo/vitoria-irun:san-sebastian-donostia:pasaia')
     await expect(page.getByTestId('detalle-tramo')).toBeVisible()
     const asa = page.getByRole('button', { name: 'Ampliar el panel' })

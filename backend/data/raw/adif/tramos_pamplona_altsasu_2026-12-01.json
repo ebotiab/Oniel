@@ -1,0 +1,122 @@
+{
+  "objectIdFieldName" : "FID", 
+  "uniqueIdField" : 
+  {
+    "name" : "FID", 
+    "isSystemMaintained" : true
+  }, 
+  "globalIdFieldName" : "", 
+  "geometryType" : "esriGeometryPolyline", 
+  "spatialReference" : {
+    "wkid" : 102100, 
+    "latestWkid" : 3857
+  }, 
+  "fields" : [
+    {
+      "name" : "CODTRAMO", 
+      "type" : "esriFieldTypeString", 
+      "alias" : "CODTRAMO", 
+      "sqlType" : "sqlTypeNVarchar", 
+      "length" : 10, 
+      "domain" : null, 
+      "defaultValue" : null
+    }, 
+    {
+      "name" : "DEPORIGEN", 
+      "type" : "esriFieldTypeString", 
+      "alias" : "DEPORIGEN", 
+      "sqlType" : "sqlTypeNVarchar", 
+      "length" : 5, 
+      "domain" : null, 
+      "defaultValue" : null
+    }, 
+    {
+      "name" : "DEPDESTINO", 
+      "type" : "esriFieldTypeString", 
+      "alias" : "DEPDESTINO", 
+      "sqlType" : "sqlTypeNVarchar", 
+      "length" : 5, 
+      "domain" : null, 
+      "defaultValue" : null
+    }, 
+    {
+      "name" : "PKI", 
+      "type" : "esriFieldTypeDouble", 
+      "alias" : "PKI", 
+      "sqlType" : "sqlTypeFloat", 
+      "domain" : null, 
+      "defaultValue" : null
+    }, 
+    {
+      "name" : "PKD", 
+      "type" : "esriFieldTypeDouble", 
+      "alias" : "PKD", 
+      "sqlType" : "sqlTypeFloat", 
+      "domain" : null, 
+      "defaultValue" : null
+    }, 
+    {
+      "name" : "LONGITUD", 
+      "type" : "esriFieldTypeDouble", 
+      "alias" : "LONGITUD", 
+      "sqlType" : "sqlTypeFloat", 
+      "domain" : null, 
+      "defaultValue" : null
+    }, 
+    {
+      "name" : "COD_TIPO_V", 
+      "type" : "esriFieldTypeString", 
+      "alias" : "COD_TIPO_V", 
+      "sqlType" : "sqlTypeNVarchar", 
+      "length" : 5, 
+      "domain" : null, 
+      "defaultValue" : null
+    }
+  ], 
+  "features" : [
+    {
+      "attributes" : {
+        "CODTRAMO" : "017100010", 
+        "DEPORIGEN" : "11300", 
+        "DEPDESTINO" : "B8000", 
+        "PKI" : 232.899993896, 
+        "PKD" : 231.5, 
+        "LONGITUD" : 1446, 
+        "COD_TIPO_V" : "U"
+      }
+    }, 
+    {
+      "attributes" : {
+        "CODTRAMO" : "017100020", 
+        "DEPORIGEN" : "0", 
+        "DEPDESTINO" : "80003", 
+        "PKI" : 231.5, 
+        "PKD" : 223, 
+        "LONGITUD" : 8416, 
+        "COD_TIPO_V" : "U"
+      }
+    }, 
+    {
+      "attributes" : {
+        "CODTRAMO" : "017100030", 
+        "DEPORIGEN" : "80003", 
+        "DEPDESTINO" : "80100", 
+        "PKI" : 223, 
+        "PKD" : 181, 
+        "LONGITUD" : 42043, 
+        "COD_TIPO_V" : "U"
+      }
+    }, 
+    {
+      "attributes" : {
+        "CODTRAMO" : "017120010", 
+        "DEPORIGEN" : "0", 
+        "DEPDESTINO" : "B8000", 
+        "PKI" : 0, 
+        "PKD" : 1.89999997616, 
+        "LONGITUD" : 1940, 
+        "COD_TIPO_V" : "U"
+      }
+    }
+  ]
+}

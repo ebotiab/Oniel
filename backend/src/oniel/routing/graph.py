@@ -38,8 +38,6 @@ DEFAULT_MAX_CHANGES: int | None = None
 DEFAULT_MAX_RATIO = 2.0
 #: Tope de recorridos devueltos, para que una red más grande no dispare la lista.
 MAX_ROUTES = 12
-#: Holgura al comparar kilómetros de una línea, como en el resto de Oniel.
-KM_TOLERANCE = 0.05
 #: Nombre de un enlace esbozado cuando hace de «línea» en un recorrido.
 SKETCH_NAME = "Enlace esbozado"
 
@@ -204,7 +202,9 @@ class Graph:
                     if edge.line_id != side or edge.a not in km or edge.b not in km:
                         continue
                     near, beyond = sorted((km[edge.a], km[edge.b]))
-                    if lo - KM_TOLERANCE <= near and beyond <= hi + KM_TOLERANCE:
+                    # Los extremos vienen del mismo kilometraje. Ampliar el intervalo
+                    # atribuiría al triángulo los tramos cortos que llegan a una aguja.
+                    if lo <= near and beyond <= hi:
                         sides[edge.id] = (line_id, index)
         return sides
 
@@ -1034,7 +1034,7 @@ def shortest_route(
 def _along(graph: Graph, line_id: str, a: str, b: str) -> list[_Step]:
     """Los tramos de la línea entre dos de sus nodos, en el sentido en que crecen sus kilómetros."""
     km = graph.line_km[line_id]
-    lo, hi = km[a] - KM_TOLERANCE, km[b] + KM_TOLERANCE
+    lo, hi = km[a], km[b]
     steps: list[tuple[float, _Step]] = []
     for edge in graph.edges:
         if edge.line_id != line_id or edge.a not in km or edge.b not in km:
@@ -1096,12 +1096,10 @@ def closure_detours(
     km = graph.line_km[line_id]
     lo, hi = sorted((km[closed.a], km[closed.b]))
     g = graph.apply((scenario or Scenario()).with_closures([segment_id]))
-    after = {n for n in km if km[n] >= hi - KM_TOLERANCE}
+    after = {n for n in km if km[n] >= hi}
     reachable = _reachable_from_reentry(g, line_id, after)
     # Las salidas conectadas a alguna vuelta, de la más cercana al cierre a la más lejana.
-    before = sorted(
-        (n for n in km if n in reachable and km[n] <= lo + KM_TOLERANCE), key=lambda n: -km[n]
-    )
+    before = sorted((n for n in km if n in reachable and km[n] <= lo), key=lambda n: -km[n])
     outside = reachable.difference(km)
     found = [
         (start, steps)

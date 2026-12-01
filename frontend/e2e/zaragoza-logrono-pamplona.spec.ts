@@ -49,7 +49,7 @@ test.describe('Líneas convencionales de Zaragoza a Logroño y de Castejón a Pa
       'pamplona',
     ])
     expect([...lineasDe('castejon-de-ebro')].sort()).toEqual([NAVARRA, EBRO].sort())
-    expect(lineasDe('pamplona')).toEqual([NAVARRA])
+    expect(lineasDe('pamplona')).toEqual([NAVARRA, 'pamplona-altsasu'])
   })
 
   test('hay dos vías hasta Castejón y una sola de ahí a Logroño y a Pamplona', () => {
@@ -62,12 +62,12 @@ test.describe('Líneas convencionales de Zaragoza a Logroño y de Castejón a Pa
     expect(aPamplona.every((s) => s.tracks === 1)).toBe(true)
   })
 
-  test('Zaragoza ya no sale a trazos hacia Tudela; quedan a trazos Casetas, Pamplona y el cambiador', () => {
+  test('Zaragoza ya no sale a trazos hacia Tudela; quedan a trazos Casetas y el cambiador', () => {
     const ids = red.connections.map((c) => c.id)
     expect(ids).not.toContain('convencional-zaragoza-norte')
     const de = (nodo: string) => red.connections.filter((c) => c.node_id === nodo).map((c) => c.id)
     expect(de('casetas')).toEqual(['conv-casetas-calatayud'])
-    expect(de('pamplona')).toEqual(['conv-pamplona-altsasu'])
+    expect(de('pamplona')).toEqual([])
     expect(de('cambiador-plasencia-de-jalon')).toEqual(['convencional-plasencia-de-jalon-tudela'])
   })
 
