@@ -1085,17 +1085,16 @@ def test_a_closed_station_stretch_is_saved_by_its_bypass_and_the_other_way_round
     graph: Graph,
 ) -> None:
     for segment_id, omitted in (
-        (f"{BCN}:bif-moncasi:zaragoza-delicias", 89),
-        (f"{BCN}:zaragoza-delicias:bif-huesca", 208),
-        (f"{BCN}:bif-huesca:bif-canal-imperial", 208),
+        (f"{BCN}:bif-moncasi:zaragoza-delicias", 187),
+        (f"{BCN}:zaragoza-delicias:bif-huesca", 544),
+        (f"{BCN}:bif-huesca:bif-canal-imperial", 544),
     ):
         found = closure_detours(graph, segment_id)
         # el baipás y, desde que la línea de València a Camp de Tarragona cierra un anillo, la
         # vuelta de Madrid a Camp de Tarragona por València, por Cuenca o por Albacete, y desde
         # que está la de Tarragona a Barcelona, la de Madrid a Barcelona-Sants por València y la
-        # costa, por Cuenca o por Albacete, y las dos que pasan por Alicante y Xàtiva; otros
-        # cuarenta, más largos, se omiten (los que giraban en la bifurcación de Albacete ya no
-        # se enseñan: ahora invierten la marcha en una estación y quedan entre los largos)
+        # costa, por Cuenca o por Albacete. Entre los rodeos omitidos aparecen los del anillo de
+        # Pamplona.
         detour, ring, by_coast, *_ = found.detours
         assert found.omitted == omitted
         assert any("almansa" in d.route.node_ids for d in found.detours)
