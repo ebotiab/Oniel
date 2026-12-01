@@ -87,11 +87,16 @@ test('cada oferta sigue su recorrido en el comparador y el cierre afecta a los d
   expect(leer<SegmentServicesOut>(`segments/${manzanos}`).passes.map((p) => p.service.train_number)).toEqual(expect.arrayContaining(['18021', '18029']))
   const corte = scenarioFromCode(`c~${acceso}`)
   for (const salida of ['logrono', 'burgos-rosa-manzano']) {
-    expect(findRoutes(grafo, salida, miranda, corte)).toHaveLength(0)
+    const rodeos = findRoutes(grafo, salida, miranda, corte)
+    expect(rodeos.length).toBeGreaterThan(0)
+    for (const rodeo of rodeos) {
+      expect(rodeo.segment_ids).not.toContain(acceso)
+      expect(rodeo.line_ids).toContain('pamplona-altsasu')
+    }
   }
   const [alternativa] = findRoutes(grafo, 'logrono', miranda, scenarioFromCode(`c~${propio}`))
-  expect(alternativa?.segment_ids).toContain(pancorbo)
-  expect(alternativa?.segment_ids).toContain(acceso)
+  expect(alternativa?.line_ids).toContain('pamplona-altsasu')
+  expect(alternativa?.segment_ids).not.toContain(acceso)
   expect(alternativa?.segment_ids).not.toContain(propio)
 })
 

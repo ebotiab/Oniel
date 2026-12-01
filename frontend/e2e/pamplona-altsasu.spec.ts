@@ -68,9 +68,8 @@ test('el comparador asigna los directos a su brazo en ambos sentidos', () => {
 
 for (const [origen, destino, brazo] of controles.slice(0, 3)) {
   for (const [from, to] of [[origen, destino], [destino, origen]] as const) {
-    test(`API e instantánea de ${from} a ${to} con y sin cierres @api`, async ({ request }, testInfo) => {
+    test(`API e instantánea de ${from} a ${to} con y sin cierres @api`, async ({ request }) => {
       test.skip(Boolean(process.env.ONIEL_E2E_STATIC), 'Necesita la API local.')
-      test.skip(testInfo.project.name === 'movil', 'La paridad de la API es independiente de la pantalla.')
       test.setTimeout(120_000)
       for (const cerrado of ['', comun, norte, sur]) {
         const scenario = cerrado ? `c~${cerrado}` : ''

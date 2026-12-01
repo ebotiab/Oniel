@@ -10,7 +10,7 @@ export default {
   grep: /@api/,
   forbidOnly: true,
   workers: 2,
-  globalTimeout: 300_000,
+  globalTimeout: 420_000,
   webServer: [{
     ...(Array.isArray(base.webServer) ? base.webServer[0] : base.webServer),
     cwd: fileURLToPath(new URL('../../frontend', import.meta.url)),

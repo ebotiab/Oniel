@@ -255,7 +255,7 @@ jobs:
     needs: cambios
     if: needs.cambios.outputs.integracion == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 14
     services:
       postgres:
         image: postgres:17

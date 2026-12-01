@@ -46,7 +46,7 @@ trap 'exit 143' TERM
 
 # Crea tablas e importa todos los datos del repositorio sin reescribir la instantánea.
 (cd backend && timeout --kill-after=5s 4m uv run --locked oniel-data import all --no-snapshot) > "$registros/importacion.log" 2>&1
-(cd backend && exec timeout --kill-after=5s 6m .venv/bin/uvicorn oniel.api.main:app --host 127.0.0.1 --port "${ONIEL_INTEGRACION_API_PORT:-8010}" --timeout-graceful-shutdown 5) > "$registros/api.log" 2>&1 &
+(cd backend && exec timeout --kill-after=5s 8m .venv/bin/uvicorn oniel.api.main:app --host 127.0.0.1 --port "${ONIEL_INTEGRACION_API_PORT:-8010}" --timeout-graceful-shutdown 5) > "$registros/api.log" 2>&1 &
 api_pid=$!
 # /healthz solo se alcanza una vez abierto el pool; espera acotada y detecta también un proceso muerto.
 lista=false
@@ -61,7 +61,7 @@ done
 [ "$lista" = true ] || { echo '::error::La API local no arrancó a tiempo.'; cat "$registros/api.log"; exit 1; }
 
 cd frontend
-timeout --kill-after=10s 6m npx playwright test --config ../.github/scripts/playwright-integracion.config.mts --reporter=list,json
+timeout --kill-after=10s 8m npx playwright test --config ../.github/scripts/playwright-integracion.config.mts --reporter=list,json
 # No basta con verde si accidentalmente se han omitido los casos que este trabajo debe cubrir.
 node --input-type=module - <<'JS'
 import { readFileSync } from 'node:fs'
