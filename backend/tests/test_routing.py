@@ -576,6 +576,9 @@ def test_no_route_turns_a_corner_of_the_link_triangle(graph: Graph) -> None:
     }
     tunnel = "enlace-atocha-chamartin"
     assert {s: n for s, (link, n) in all_sides.items() if link != "enlace-monforte-del-cid"} == {
+        "enlace-altsasu-vitoria:bif-km-231-5:bif-altsasu": 0,
+        "vitoria-irun:bif-altsasu:altsasu": 1,
+        "pamplona-altsasu:bif-km-231-5:altsasu": 2,
         "enlace-conxo:bif-conxo:bif-rio-sar": 0,
         "lav-ourense-santiago:bif-conxo:santiago": 1,
         "eje-atlantico:santiago:bif-rio-sar": 2,

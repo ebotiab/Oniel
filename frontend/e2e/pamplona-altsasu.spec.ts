@@ -103,15 +103,19 @@ test('las fichas conservan las ofertas y las paradas del plan en ambas fechas @a
       expect(numeros(servicios)).toEqual(numeros(ficha(id)))
     }
     for (const [id, trenes] of [
-      ['uharte-arakil', ['18021', '18029']],
-      ['etxarri-aranatz', ['18021', '18029']],
-      ['altsasu-pueblo', ['18021', '18029']],
-      ['altsasu', ['00530', '00533']],
+      ['uharte-arakil', [['18021', '15:54'], ['18029', '16:11']]],
+      ['etxarri-aranatz', [['18021', '16:03'], ['18029', '15:59']]],
+      ['altsasu-pueblo', [['18021', '16:10'], ['18029', '15:53']]],
+      ['altsasu', [['00530', '19:23'], ['00533', '08:20']]],
     ] as const) {
       const response = await request.get(`/api/nodes/${id}/services`, { params: { date } })
       expect(response.ok()).toBeTruthy()
       const { calls } = await response.json() as NodeServicesOut
-      expect(calls.map((c) => c.train_number)).toEqual(expect.arrayContaining([...trenes]))
+      for (const [numero, llegada] of trenes) {
+        const publicada = calls.find((c) => c.train_number === numero)
+        expect(publicada?.arrival).toBe(llegada)
+        expect(publicada).toEqual(llamadas(id).find((c) => c.train_number === numero))
+      }
       expect(calls.map((c) => c.train_number)).not.toContain('00622')
       expect(calls.map((c) => c.train_number)).not.toContain('00621')
     }

@@ -61,7 +61,7 @@ test.describe('Vitoria – Altsasu – San Sebastián – Irún', () => {
     await page.goto('/nodo/bif-altsasu')
     await expect(page.getByTestId('detalle-nodo')).toContainText('Pamplona')
     await page.goto('/nodo/pamplona')
-    await expect(page.getByTestId('detalle-nodo')).toContainText('línea de Altsasu')
+    await expect(page.getByTestId('detalle-nodo')).toContainText('Pamplona – Altsasu')
     await page.goto('/tramo/vitoria-irun:san-sebastian-donostia:pasaia')
     await expect(page.getByTestId('detalle-tramo')).toBeVisible()
     const asa = page.getByRole('button', { name: 'Ampliar el panel' })
