@@ -9,6 +9,10 @@ def comprobar(condicion, mensaje)
   abort mensaje unless condicion
 end
 
+fragmentos = jobs.fetch("frontend-e2e").fetch("strategy").fetch("matrix").fetch("fragmento")
+comprobar(!fragmentos.empty? && fragmentos.sort == (1..fragmentos.size).to_a,
+  "Los fragmentos de Playwright deben cubrir la matriz desde 1, sin huecos ni duplicados.")
+
 # Las tres salidas son independientes: tocar la API no repite la batería estática.
 {
   "backend/src/oniel/api/main.py" => [true, false, true],

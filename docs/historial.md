@@ -127,4 +127,4 @@ Entre el 8 y el 10 de noviembre de 2026 se fusionaron catorce PR, una por tarea:
 
 - #343: línea convencional Pamplona–Altsasu con el tronco hasta la bifurcación del km 231,5 y las salidas por la estación de Altsasu hacia San Sebastián y por el enlace hacia Vitoria.
 
-- #347 (10 de diciembre de 2026). El buscador comparte los pasos entre bifurcaciones durante cada consulta. Las siete consultas de horarios entre Medina y Salamanca tienen su propio caso de Playwright. [Medición del CI](../README.md#medir-el-tiempo-de-ci).
+- #347 (10 de diciembre de 2026). El buscador comparte los pasos entre bifurcaciones durante cada consulta. Las siete consultas de horarios entre Medina y Salamanca tienen su propio caso de Playwright. La batería estática se distribuye entre seis trabajos después de que un fragmento agotara los 15 minutos al acabar sus 242 casos. [Medición del CI](../README.md#medir-el-tiempo-de-ci).
