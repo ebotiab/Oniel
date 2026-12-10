@@ -6,7 +6,7 @@ import { defineConfig, devices } from '@playwright/test'
 //
 // Cada prueba abre su propia página y no comparte estado con las demás, así que corren en paralelo
 // también dentro de un mismo fichero (`fullyParallel`); eso deja además que `--shard` reparta por
-// pruebas y no por ficheros, que son muy desiguales. En el CI la batería va en cuatro fragmentos
+// pruebas y no por ficheros, que son muy desiguales. En el CI la batería va en seis fragmentos
 // (.github/workflows/ci.yml) y cada runner de GitHub tiene cuatro núcleos: un proceso por núcleo.
 //
 // En local el tope son dos procesos: suele haber varias sesiones probando a la vez en el mismo

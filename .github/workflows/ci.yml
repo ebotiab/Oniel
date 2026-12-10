@@ -192,10 +192,9 @@ jobs:
         run: npm run build
 
   # La batería completa de Playwright, repartida en fragmentos que corren a la vez: entre todos
-  # pasan las mismas pruebas que `npx playwright test`, cada una en un solo fragmento. Si se cambia
-  # el número de fragmentos hay que cambiarlo en la matriz y en `--shard`.
+  # pasan las mismas pruebas que `npx playwright test`, cada una en un solo fragmento.
   frontend-e2e:
-    name: Frontend · Playwright ${{ matrix.fragmento }}/4
+    name: Frontend · Playwright ${{ matrix.fragmento }}/${{ strategy.job-total }}
     needs: cambios
     if: needs.cambios.outputs.frontend == 'true'
     runs-on: ubuntu-latest
@@ -204,7 +203,7 @@ jobs:
       # Un fragmento que falla no cancela los demás: interesa ver todo lo que falla de una vez.
       fail-fast: false
       matrix:
-        fragmento: [1, 2, 3, 4]
+        fragmento: [1, 2, 3, 4, 5, 6]
     defaults:
       run:
         working-directory: frontend
@@ -238,8 +237,8 @@ jobs:
         if: steps.playwright-cache.outputs.cache-hit != 'true'
         run: npx playwright install chromium
 
-      - name: Pruebas Playwright sobre la instantánea estática (sin servidor), fragmento ${{ matrix.fragmento }} de 4
-        run: npx playwright test --shard=${{ matrix.fragmento }}/4
+      - name: Pruebas Playwright sobre la instantánea estática (sin servidor), fragmento ${{ matrix.fragmento }} de ${{ strategy.job-total }}
+        run: npx playwright test --shard=${{ matrix.fragmento }}/${{ strategy.job-total }}
         env:
           ONIEL_E2E_STATIC: "1"
 
@@ -252,7 +251,7 @@ jobs:
           retention-days: 7
           if-no-files-found: ignore
 
-  # Solo los casos @api existentes: el resto sigue en los cuatro fragmentos estáticos.
+  # Solo los casos @api existentes: el resto sigue en los fragmentos estáticos.
   integracion-api:
     name: Integración · visor y API local
     needs: cambios
