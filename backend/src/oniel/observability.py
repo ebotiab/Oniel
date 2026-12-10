@@ -30,16 +30,6 @@ _configured: set[str] = set()
 #: segundos mientras la API está despierta: eran miles de tramos al día sin información.
 EXCLUDED_URLS = r"/healthz$"
 
-#: Métricas del sistema, una lectura por minuto de cada una. Las dos del proceso dicen cuánto
-#: procesador y cuánta memoria usa Oniel (la memoria residente es la que cuenta contra el límite
-#: de la instancia de Render); las dos de la máquina, cuánto queda alrededor.
-SYSTEM_METRICS: dict[str, list[str] | None] = {
-    "process.cpu.utilization": None,
-    "process.memory.usage": None,
-    "system.cpu.simple_utilization": None,
-    "system.memory.utilization": ["available"],
-}
-
 
 def deployed_commit(env: Mapping[str, str] | None = None) -> str | None:
     """Commit desplegado: Render lo da en ``RENDER_GIT_COMMIT``. Fuera de Render no hay."""
@@ -89,7 +79,16 @@ def configure_logfire(service_name: str, settings: Settings, *, sql: bool = Fals
     )
     if sql:
         logfire.instrument_asyncpg()
-    logfire.instrument_system_metrics(SYSTEM_METRICS, base=None)  # type: ignore[arg-type]
+    # Una lectura por minuto del uso del proceso y de los recursos de la máquina que lo aloja.
+    logfire.instrument_system_metrics(
+        {
+            "process.cpu.utilization": None,
+            "process.memory.usage": None,
+            "system.cpu.simple_utilization": None,
+            "system.memory.utilization": ["available"],
+        },
+        base=None,
+    )
     _configured.add(service_name)
 
 

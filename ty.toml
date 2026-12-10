@@ -1,0 +1,5 @@
+[environment]
+python = "backend/.venv"
+
+[src]
+include = ["backend/src", "backend/tests"]

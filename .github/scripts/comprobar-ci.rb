@@ -13,6 +13,7 @@ end
 {
   "backend/src/oniel/api/main.py" => [true, false, true],
   "backend/uv.lock" => [true, false, true],
+  "ty.toml" => [true, false, false],
   "backend/data/raw/horarios.zip" => [true, true, true],
   "backend/src/oniel/export/snapshot.py" => [true, true, true],
   "frontend/src/data/api.ts" => [false, true, true],

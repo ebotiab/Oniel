@@ -39,9 +39,9 @@ Oniel tiene que entenderse sin saber de ferrocarril y crecer durante años. Esto
 
 ## Orden
 
-Se conserva la prioridad de pulir lo cargado antes de añadir líneas: las ocho incidencias de aquella revisión ya están cerradas. «Ampliar la red» mantiene el orden de sus etapas y las tareas de datos siguen entrando de una en una. El refresco de Ouigo (#282), descrito abajo, está pendiente de un fichero oficial de relevo. Las otras dos tareas de infraestructura esperan a una versión estable de sus herramientas:
+Se conserva la prioridad de pulir lo cargado antes de añadir líneas: las ocho incidencias de aquella revisión ya están cerradas. «Ampliar la red» mantiene el orden de sus etapas y las tareas de datos siguen entrando de una en una. El refresco de Ouigo (#282), descrito abajo, está pendiente de un fichero oficial de relevo. Quedan dos tareas de infraestructura.
 
-- **Sustituir mypy y pyright por ty** ([#243](https://github.com/ebotiab/Oniel/issues/243), `infraestructura`). No se empieza hasta que ty, el comprobador de tipos de Astral, publique su versión estable. Se evaluó el 18 de noviembre de 2026 con la 0.0.106, todavía en beta: sus diagnósticos cambian de una versión a otra y no tiene modo estricto (de nueve errores de prueba dio cuatro, y mypy los nueve). Las medidas y lo que hay que repetir antes de migrar están en la incidencia.
+- **Sustituir mypy y pyright por ty** ([#243](https://github.com/ebotiab/Oniel/issues/243), `infraestructura`). El editor ya usa ty estable y el CI comprueba sus diagnósticos. La sustitución sigue pendiente por la cobertura de las anotaciones, los retornos de `Any` y las filas opcionales de asyncpg. La [guía del backend](../backend/README.md#python-en-vs-code) recoge la comprobación con la versión 1.3.0.
 - **Formatear el visor con oxfmt** ([#247](https://github.com/ebotiab/Oniel/issues/247), `infraestructura`). No se empieza hasta que oxfmt, el formateador de la familia de oxlint, publique su versión estable. Se evaluó el 18 de noviembre de 2026 con la 0.79.0, en beta. El código ya es uniforme, así que la ganancia hoy es pequeña, y adoptarlo pide un reformateo único de entre 49 y 93 ficheros según el ancho de línea, que decide el usuario. Se hace sin ninguna PR del visor abierta. Las medidas están en la incidencia.
 
 Las que vengan se añaden aquí como incidencias nuevas, con el formato de «Cómo se usa».

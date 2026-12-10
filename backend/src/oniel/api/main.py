@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from collections.abc import AsyncIterator
+from collections.abc import AsyncGenerator
 from contextlib import asynccontextmanager
 
 import logfire
@@ -17,7 +17,7 @@ from oniel.settings import get_settings
 
 
 @asynccontextmanager
-async def lifespan(app: FastAPI) -> AsyncIterator[None]:
+async def lifespan(app: FastAPI) -> AsyncGenerator[None]:
     settings = get_settings()
     app.state.pool = await create_pool(settings.database_url)
     # Una traza por arranque: dice desde cuándo sirve esta versión aunque nadie la haya llamado.

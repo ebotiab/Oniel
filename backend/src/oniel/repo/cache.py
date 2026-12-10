@@ -19,7 +19,7 @@ Lo guardado se comparte entre peticiones: quien lo recibe no lo modifica.
 from __future__ import annotations
 
 from collections import OrderedDict
-from collections.abc import Awaitable, Callable, Hashable, Iterator
+from collections.abc import Awaitable, Callable, Generator, Hashable
 from contextlib import contextmanager
 from contextvars import ContextVar
 from typing import Any, cast
@@ -66,7 +66,7 @@ async def data_version(conn: asyncpg.Connection) -> int | None:
 
 
 @contextmanager
-def session(version: int) -> Iterator[None]:
+def session(version: int) -> Generator[None]:
     """Dentro de este bloque, :func:`remember` guarda y reutiliza lo leído con esa versión."""
     token = _current.set(version)
     try:

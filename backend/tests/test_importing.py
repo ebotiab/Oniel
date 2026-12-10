@@ -6,7 +6,7 @@ Y lo que tarda: escribe en la base por lotes y el arranque de producción no exp
 from __future__ import annotations
 
 import datetime as dt
-from collections.abc import AsyncIterator
+from collections.abc import AsyncGenerator
 from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Any
@@ -269,7 +269,7 @@ def test_import_all_exports_the_snapshot_unless_told_not_to(
     seen: dict[str, Any] = {}
 
     @asynccontextmanager
-    async def no_database(dsn: str) -> AsyncIterator[None]:
+    async def no_database(dsn: str) -> AsyncGenerator[None]:
         yield None
 
     async def fake_import(conn: Any, **kwargs: Any) -> dict[str, Any]:

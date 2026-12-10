@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import json
-from collections.abc import AsyncIterator
+from collections.abc import AsyncGenerator
 from contextlib import asynccontextmanager
 from typing import Any
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
@@ -58,7 +58,7 @@ async def fetch_int(conn: asyncpg.Connection, query: str, *args: Any) -> int:
 
 
 @asynccontextmanager
-async def connect(dsn: str) -> AsyncIterator[asyncpg.Connection]:
+async def connect(dsn: str) -> AsyncGenerator[asyncpg.Connection]:
     conn = await asyncpg.connect(normalize_dsn(dsn))
     try:
         await _init_connection(conn)

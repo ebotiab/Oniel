@@ -1,7 +1,11 @@
 {
   // Python: el intérprete es el .venv del backend (uv sync) y Ruff formatea y ordena importaciones.
   "python.defaultInterpreterPath": "${workspaceFolder}/backend/.venv/bin/python",
-  "python.analysis.extraPaths": ["backend/src"],
+  "python.languageServer": "None",
+  "ty.importStrategy": "fromEnvironment",
+  "ty.interpreter": "${workspaceFolder}/backend/.venv",
+  "ty.disableLanguageServices": false,
+  "ty.diagnosticMode": "workspace",
   "python.testing.pytestEnabled": true,
   "python.testing.cwd": "${workspaceFolder}/backend",
   "python.testing.pytestArgs": ["tests"],
