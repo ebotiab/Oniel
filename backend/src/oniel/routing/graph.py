@@ -21,6 +21,7 @@ import itertools
 import math
 from collections.abc import Callable, Iterable, Iterator, Sequence
 from dataclasses import dataclass, field, replace
+from functools import cache
 from typing import Any, Literal, Protocol
 
 from pydantic import BaseModel
@@ -555,7 +556,7 @@ def _walk(
     may_pass: Callable[[str], bool],
     edge_ok: Callable[[Edge], bool],
     max_changes: int | None,
-) -> Iterator[list[_Step]]:
+) -> list[list[_Step]]:
     """Caminos desde ``start`` hasta un nodo meta, en profundidad.
 
     Un camino termina al llegar a una meta, no pasa dos veces por el mismo nodo, solo atraviesa
@@ -566,49 +567,79 @@ def _walk(
     cercana, invierte la marcha y vuelve (``_excursion``): esos pasos van dentro del camino, y son
     los únicos nodos y tramos que recorre dos veces.
     """
-    path: list[_Step] = []
-    visited = {start}
-    excursions: dict[tuple[str, str], list[_Step] | None] = {}
 
-    def visit(node_id: str, changes: int) -> Iterator[list[_Step]]:
-        for edge in graph.edges_at(node_id):
-            nxt = edge.other(node_id)
-            if nxt in visited or not edge_ok(edge):
-                continue
-            previous = path[-1][0] if path else None
-            if previous is not None and _link_turn(graph, node_id, previous, edge) == "blocked":
-                continue
+    # Entre dos bifurcaciones solo hay una continuación. Se conservan todos sus pasos y
+    # se comprueban los giros también en los nodos intermedios. El origen y las metas
+    # cortan el trecho aunque allí solo confluyan dos vías.
+    @cache
+    def reversal(at: str, incoming: Edge) -> list[_Step] | None:
+        out = _excursion(graph, at, incoming, edge_ok, may_pass)
+        if out is None or any(n == start or is_goal(n) for _, n in out):
+            return None
+        return out
+
+    def follow_chain(
+        at: str, incoming: Edge | None, edge: Edge
+    ) -> tuple[str, list[_Step], int] | None:
+        steps: list[_Step] = []
+        changes = 0
+        while edge is not incoming and edge_ok(edge):
+            if incoming is not None and _link_turn(graph, at, incoming, edge) == "blocked":
+                return None
+            nxt = edge.other(at)
+            if nxt == start or not (is_goal(nxt) or may_pass(nxt)):
+                return None
             added: list[_Step] = [(edge, nxt)]
-            if previous is not None and _must_reverse(graph, node_id, previous, edge):
-                key = (node_id, previous.id)
-                if key not in excursions:
-                    excursions[key] = _excursion(graph, node_id, previous, edge_ok, may_pass)
-                excursion = excursions[key]
-                # Una ida y vuelta que pasa por el origen o por una meta no es otro recorrido: es
-                # el mismo viaje empezado antes o acabado después.
-                if excursion is None or any(n == start or is_goal(n) for _, n in excursion):
-                    continue
-                added = [*excursion, (edge, nxt)]
-            total = changes
-            # Sin límite, contar cambios no descarta ningún camino y se repite por cada paso.
+            if incoming is not None and _must_reverse(graph, at, incoming, edge):
+                out = reversal(at, incoming)
+                if out is None:
+                    return None
+                added = [*out, (edge, nxt)]
             if max_changes is not None:
-                before = previous
+                last = incoming
                 for taken, _ in added:
-                    if before is not None and graph.line_key(before) != graph.line_key(taken):
-                        total += 1
-                    before = taken
-                if total > max_changes:
-                    continue
-            path.extend(added)
-            if is_goal(nxt):
-                yield list(path)
-            elif may_pass(nxt):
-                visited.add(nxt)
-                yield from visit(nxt, total)
-                visited.discard(nxt)
-            del path[-len(added) :]
+                    if last is not None and graph.line_key(last) != graph.line_key(taken):
+                        changes += 1
+                    last = taken
+            steps.extend(added)
+            neighbors = graph.edges_at(nxt)
+            if is_goal(nxt) or len(neighbors) > 2:
+                return nxt, steps, changes
+            if len(neighbors) != 2:
+                return None
+            at, incoming = nxt, edge
+            edge = neighbors[1] if neighbors[0] is incoming else neighbors[0]
+        return None
 
-    yield from visit(start, 0)
+    @cache
+    def continuations(at: str, incoming: Edge | None) -> list[tuple[str, list[_Step], int]]:
+        return [
+            option
+            for edge in graph.edges_at(at)
+            if (option := follow_chain(at, incoming, edge)) is not None
+        ]
+
+    found: list[list[_Step]] = []
+    path: list[_Step] = []
+    # Volver a un nodo interior exigiría repetir uno de los extremos del trecho.
+    visited = {start}
+
+    def visit(node: str, previous: Edge | None, changes: int) -> None:
+        for nxt, steps, extra in continuations(node, previous):
+            total = changes + extra
+            if nxt in visited or (max_changes is not None and total > max_changes):
+                continue
+            path.extend(steps)
+            if is_goal(nxt):
+                found.append(path.copy())
+            else:
+                visited.add(nxt)
+                visit(nxt, steps[-1][0], total)
+                visited.remove(nxt)
+            del path[-len(steps) :]
+
+    visit(start, None, 0)
+    return found
 
 
 def _round1(value: float) -> float:
@@ -748,13 +779,14 @@ def _sorted(found: list[tuple[str, list[_Step]]]) -> list[tuple[str, list[_Step]
     return sorted(found, key=lambda f: (_raw_length(f[1]), [e.id for e, _ in f[1]]))
 
 
-def _bypass_key(graph: Graph, start: str, steps: list[_Step]) -> tuple[str, ...]:
+def _bypass_key(
+    graph: Graph, start: str, steps: list[_Step], spans: list[tuple[str, str, str]]
+) -> tuple[str, ...]:
     """Lo que tienen en común los caminos que solo se distinguen por ir por un baipás o por lo que rodea.
 
     Es la lista de sus tramos, con una misma marca en lugar de los tramos del baipás o de los de
     su línea entre los dos nodos que el baipás une, cuando el camino los recorre de punta a punta.
     """
-    spans = graph.bypass_spans()
     if not spans:
         return tuple(e.id for e, _ in steps)
     nodes = [start, *(n for _, n in steps)]
@@ -785,16 +817,15 @@ def _bypass_key(graph: Graph, start: str, steps: list[_Step]) -> tuple[str, ...]
 
 def _without_bypass_twins(
     graph: Graph, ordered: list[tuple[str, list[_Step]]]
-) -> list[tuple[str, list[_Step]]]:
+) -> Iterator[tuple[str, list[_Step]]]:
     """De los caminos que solo cambian un baipás por lo que rodea, el primero (el más corto)."""
     seen: set[tuple[str, ...]] = set()
-    kept = []
+    spans = graph.bypass_spans()
     for start, steps in ordered:
-        key = (start, *_bypass_key(graph, start, steps))
+        key = (start, *_bypass_key(graph, start, steps, spans))
         if key not in seen:
             seen.add(key)
-            kept.append((start, steps))
-    return kept
+            yield start, steps
 
 
 def _station_arms(graph: Graph, own: list[_Step], direct: list[_Step]) -> bool:
@@ -882,14 +913,15 @@ def find_routes(
             g, from_node_id, lambda n: n == to_node_id, lambda n: True, lambda e: True, max_changes
         )
     ]
-    ordered = _without_bypass_twins(g, _sorted(found))
-    if max_ratio is not None:
-        kept: list[tuple[str, list[_Step]]] = []
-        for candidate in ordered:
-            if not any(_strays(candidate[1], shorter[1], max_ratio, g) for shorter in kept):
-                kept.append(candidate)
-        ordered = kept
-    return [_route(g, start, steps) for start, steps in ordered[:MAX_ROUTES]]
+    kept: list[tuple[str, list[_Step]]] = []
+    for start, steps in _without_bypass_twins(g, _sorted(found)):
+        if max_ratio is not None and any(_strays(steps, other, max_ratio, g) for _, other in kept):
+            continue
+        kept.append((start, steps))
+        # Un candidato posterior solo se compara con los anteriores. Ya no puede cambiar la lista.
+        if len(kept) == MAX_ROUTES:
+            break
+    return [_route(g, start, steps) for start, steps in kept]
 
 
 #: Holgura, en kilómetros, con la que dos caminos se dan por igual de largos al buscar el más
@@ -1113,7 +1145,7 @@ def closure_detours(
             None,
         )
     ]
-    found = _without_bypass_twins(g, _sorted(found))
+    found = list(_without_bypass_twins(g, _sorted(found)))
     ordered = found
     if max_ratio is not None:
 

@@ -25,7 +25,7 @@ from oniel.routing import (
     find_routes,
     shortest_route,
 )
-from oniel.routing.graph import MAX_ROUTES
+from oniel.routing.graph import MAX_ROUTES, Edge, GraphNode, _walk
 from oniel.sim.closure import alternatives
 
 REPO = Path(__file__).resolve().parents[2]
@@ -93,6 +93,30 @@ def network() -> Red:
 @pytest.fixture(scope="module")
 def graph(network: Red) -> Graph:
     return build_graph(network.lines, network.nodes, network.segments, network.turns)
+
+
+def test_dos_caminos_que_confluyen_solo_comprueban_una_vez_la_salida_compartida() -> None:
+    # A-B-D y A-C-D llegan a E por el mismo tramo. El destino F está en mitad de E-F-H.
+    nodes = {n: GraphNode(n, n, "estacion", "principal") for n in "ABCDEFGH"}
+    edges = tuple(
+        Edge(a + b, "linea", a, b, 1, None, None)
+        for a, b in ("AB", "AC", "BD", "CD", "DE", "EF", "EG", "FH")
+    )
+    network = Graph(nodes, edges, {}, {})
+    shared_checks = 0
+
+    def allowed(edge: Edge) -> bool:
+        nonlocal shared_checks
+        if edge.id == "EF":
+            shared_checks += 1
+        return True
+
+    paths = _walk(network, "A", lambda n: n == "F", lambda n: True, allowed, None)
+    assert [[e.id for e, _ in path] for path in paths] == [
+        ["AB", "BD", "DE", "EF"],
+        ["AC", "CD", "DE", "EF"],
+    ]
+    assert shared_checks == 1
 
 
 def test_graph_joins_the_lines_at_their_shared_nodes(graph: Graph, network: Red) -> None:

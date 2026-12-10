@@ -271,6 +271,12 @@ Ninguna es obligatoria para desarrollar. Los ejemplos están en `backend/.env.ex
 - **Despliegue**: Render sirve la API y PostgreSQL, y reimporta los datos cuando cambian; Vercel sirve el visor. Los dos se actualizan solos al entrar un cambio en `main`. Detalle en [docs/despliegue.md](docs/despliegue.md).
 - **Horarios**: un flujo semanal comprueba si Renfe ha publicado horarios nuevos y, si es así, abre una PR con ellos.
 
+### Medir el tiempo de CI
+
+Con el árbol de la PR #352, los 888 casos de pytest tardaron 24 min 25 s sin cobertura. Un proceso de los tres de xdist ejecutó todo `test_routing.py`. Solo la comprobación de desvíos de cada tramo ocupó 12 min 51 s. Sobre el mismo árbol en `main`, pytest con cobertura de ramas seguía ejecutándose a los 44 min 33 s y 44 min 37 s cuando venció el límite del trabajo en ambos intentos. El paso de ty ocupó como máximo un segundo. [Pruebas de la PR](https://github.com/ebotiab/Oniel/actions/runs/48601637711/job/149349648381) · [Primer intento de main](https://github.com/ebotiab/Oniel/actions/runs/48606989005/attempts/1) · [Segundo intento](https://github.com/ebotiab/Oniel/actions/runs/48606989005/attempts/2)
+
+Para aislar el coste del buscador se midió la llamada de `tests/test_routing.py::test_detours_of_a_closure_between_madrid_and_ciudad_real` con el grafo ya construido. En el mismo Mac, con Python 3.13.11 y la misma instantánea, la CPU pasó de 3,09 a 1,14 s sin cobertura y de 16,15 a 5,29 s con ramas. El perfil pasó de 928.126 a 8.332 llamadas a `_link_turn`. Para repetir el caso desde `backend/`, ejecutar `uv run pytest -q tests/test_routing.py::test_detours_of_a_closure_between_madrid_and_ciudad_real` y añadir `--cov` en la segunda ejecución. Pytest muestra tiempo de pared por fase. Para comparar la CI completa, usar el paso de pytest y los trabajos de Playwright de cada ejecución de Actions, que transcurren en paralelo.
+
 ## Documentación
 
 - [docs/datos.md](docs/datos.md): fuentes y licencias, líneas cargadas, modelo de datos y cómo añadir una línea.

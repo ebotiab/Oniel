@@ -334,46 +334,81 @@ function walk(
   edgeOk: (edge: Edge) => boolean,
   maxChanges: number | null,
 ): Step[][] {
+  type Continuation = { next: string; steps: Step[]; changes: number }
+  // Entre bifurcaciones solo hay una continuación. El origen y las metas también cortan
+  // el trecho. Se guardan todos los pasos, con sus giros, para cualquier camino que llegue igual.
+  const excursions = new Map<string, Step[] | null>()
+  const followChain = (at: string, incoming: Edge | undefined, first: Edge): Continuation | null => {
+    let edge = first
+    const steps: Step[] = []
+    let changes = 0
+    while (edge !== incoming && edgeOk(edge)) {
+      if (incoming && linkTurn(graph, at, incoming, edge) === 'blocked') return null
+      const next = edge.a === at ? edge.b : edge.a
+      if (next === start || !(isGoal(next) || mayPass(next))) return null
+      let added: Step[] = [[edge, next]]
+      if (incoming && mustReverse(graph, at, incoming, edge)) {
+        const key = `${at}|${incoming.id}`
+        if (!excursions.has(key)) excursions.set(key, excursion(graph, at, incoming, edgeOk, mayPass))
+        const out = excursions.get(key)
+        if (!out || out.some(([, n]) => n === start || isGoal(n))) return null
+        added = [...out, [edge, next]]
+      }
+      if (maxChanges !== null) {
+        let last = incoming
+        for (const [taken] of added) {
+          if (last && lineKey(graph, last) !== lineKey(graph, taken)) changes++
+          last = taken
+        }
+      }
+      steps.push(...added)
+      const neighbors = graph.adjacent.get(next) ?? []
+      if (isGoal(next) || neighbors.length > 2) return { next, steps, changes }
+      if (neighbors.length !== 2) return null
+      at = next
+      incoming = edge
+      edge = neighbors[0] === incoming ? neighbors[1]! : neighbors[0]!
+    }
+    return null
+  }
+
+  const available = new Map<string, Map<Edge | undefined, Continuation[]>>()
+  const continuations = (node: string, previous: Edge | undefined): Continuation[] => {
+    let byArrival = available.get(node)
+    if (!byArrival) {
+      byArrival = new Map()
+      available.set(node, byArrival)
+    }
+    let options = byArrival.get(previous)
+    if (!options) {
+      options = []
+      for (const edge of graph.adjacent.get(node) ?? []) {
+        const option = followChain(node, previous, edge)
+        if (option) options.push(option)
+      }
+      byArrival.set(previous, options)
+    }
+    return options
+  }
+
   const found: Step[][] = []
   const path: Step[] = []
   const visited = new Set([start])
-  const excursions = new Map<string, Step[] | null>()
-  const visit = (node: string, changes: number) => {
-    for (const edge of graph.adjacent.get(node) ?? []) {
-      const next = edge.a === node ? edge.b : edge.a
-      if (visited.has(next) || !edgeOk(edge)) continue
-      const previous = path.at(-1)?.[0]
-      if (previous !== undefined && linkTurn(graph, node, previous, edge) === 'blocked') continue
-      let added: Step[] = [[edge, next]]
-      if (previous !== undefined && mustReverse(graph, node, previous, edge)) {
-        const key = `${node}|${previous.id}`
-        if (!excursions.has(key)) excursions.set(key, excursion(graph, node, previous, edgeOk, mayPass))
-        const out = excursions.get(key)
-        // Una ida y vuelta que pasa por el origen o por una meta no es otro recorrido: es el mismo
-        // viaje empezado antes o acabado después.
-        if (!out || out.some(([, n]) => n === start || isGoal(n))) continue
-        added = [...out, [edge, next]]
-      }
-      let total = changes
-      if (maxChanges !== null) {
-        let last = previous
-        for (const [taken] of added) {
-          if (last !== undefined && lineKey(graph, last) !== lineKey(graph, taken)) total += 1
-          last = taken
-        }
-        if (total > maxChanges) continue
-      }
-      path.push(...added)
+  const visit = (node: string, previous: Edge | undefined, changes: number) => {
+    for (const { next, steps, changes: extra } of continuations(node, previous)) {
+      const total = changes + extra
+      if (visited.has(next) || (maxChanges !== null && total > maxChanges)) continue
+      path.push(...steps)
       if (isGoal(next)) found.push([...path])
-      else if (mayPass(next)) {
+      else {
         visited.add(next)
-        visit(next, total)
+        visit(next, steps.at(-1)![0], total)
         visited.delete(next)
       }
-      path.length -= added.length
+      path.length -= steps.length
     }
   }
-  visit(start, 0)
+  visit(start, undefined, 0)
   return found
 }
 
@@ -496,8 +531,7 @@ function sorted(found: { start: string; steps: Step[] }[]): { start: string; ste
  * la lista de sus tramos, con una misma marca en lugar de los tramos del baipás o de los de su línea
  * entre los dos nodos que el baipás une, cuando el camino los recorre de punta a punta.
  */
-function bypassKey(graph: Graph, start: string, steps: Step[]): string {
-  const spans = bypassSpans(graph)
+function bypassKey(graph: Graph, start: string, steps: Step[], spans: ReturnType<typeof bypassSpans>): string {
   const edges = steps.map(([e]) => e)
   if (!spans.length) return edges.map((e) => e.id).join('|')
   const nodes = [start, ...steps.map(([, n]) => n)]
@@ -528,14 +562,16 @@ function bypassKey(graph: Graph, start: string, steps: Step[]): string {
 }
 
 /** De los caminos que solo cambian un baipás por lo que rodea, el primero (el más corto). */
-function withoutBypassTwins(graph: Graph, ordered: { start: string; steps: Step[] }[]): { start: string; steps: Step[] }[] {
+function* withoutBypassTwins(graph: Graph, ordered: { start: string; steps: Step[] }[]) {
   const seen = new Set<string>()
-  return ordered.filter((f) => {
-    const key = `${f.start}|${bypassKey(graph, f.start, f.steps)}`
-    if (seen.has(key)) return false
-    seen.add(key)
-    return true
-  })
+  const spans = bypassSpans(graph)
+  for (const f of ordered) {
+    const key = `${f.start}|${bypassKey(graph, f.start, f.steps, spans)}`
+    if (!seen.has(key)) {
+      seen.add(key)
+      yield f
+    }
+  }
 }
 
 /** Las partes distintas son exactamente el enlace y el paso por sus dos brazos con inversión. */
@@ -603,15 +639,14 @@ export function findRoutes(
     () => true,
     maxChanges,
   ).map((steps) => ({ start: fromNodeId, steps }))
-  let ordered = withoutBypassTwins(g, sorted(found))
-  if (maxRatio !== null) {
-    const kept: typeof ordered = []
-    for (const candidate of ordered) {
-      if (!kept.some((shorter) => strays(candidate.steps, shorter.steps, maxRatio, g))) kept.push(candidate)
-    }
-    ordered = kept
+  const kept: typeof found = []
+  for (const candidate of withoutBypassTwins(g, sorted(found))) {
+    if (maxRatio !== null && kept.some((shorter) => strays(candidate.steps, shorter.steps, maxRatio, g))) continue
+    kept.push(candidate)
+    // Un candidato posterior ya no puede cambiar los primeros recorridos aceptados.
+    if (kept.length === MAX_ROUTES) break
   }
-  return ordered.slice(0, MAX_ROUTES).map((f) => toRoute(g, f.start, f.steps))
+  return kept.map((f) => toRoute(g, f.start, f.steps))
 }
 
 /** Los tramos de la línea entre dos de sus nodos, en el sentido en que crecen sus kilómetros. */
@@ -664,7 +699,7 @@ export function closureDetours(
       null,
     ).map((steps) => ({ start, steps })),
   )
-  const unique = withoutBypassTwins(g, sorted(found))
+  const unique = [...withoutBypassTwins(g, sorted(found))]
   let ordered = unique
   if (maxRatio !== null) {
     const whole = (f: { start: string; steps: Step[] }, first: string, last: string): Step[] => [

@@ -126,3 +126,5 @@ Entre el 8 y el 10 de noviembre de 2026 se fusionaron catorce PR, una por tarea:
 - PR de Logroño a Miranda por Haro (28 de noviembre de 2026, #335): incorpora la ficha de Haro y une las líneas de Zaragoza y Bilbao reutilizando el acceso a Miranda que comparte con Pancorbo. Se conservan las ofertas de Renfe y se comprueba la inversión de los trenes entre Burgos y Haro. [Medidas, fuentes y recuentos](datos.md#cómo-se-construyó-la-línea-logroñoharomiranda-de-ebro).
 
 - #343: línea convencional Pamplona–Altsasu con el tronco hasta la bifurcación del km 231,5 y las salidas por la estación de Altsasu hacia San Sebastián y por el enlace hacia Vitoria.
+
+- #347 (10 de diciembre de 2026). El buscador comparte los pasos entre bifurcaciones durante cada consulta. Las siete consultas de horarios entre Medina y Salamanca tienen su propio caso de Playwright. [Medición del CI](../README.md#medir-el-tiempo-de-ci).

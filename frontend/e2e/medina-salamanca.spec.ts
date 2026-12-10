@@ -45,19 +45,19 @@ for (const [numero, origen, estaciones] of [
   })
 }
 
-test('el comparador muestra los servicios que admiten viajeros en cada sentido', async ({ page }) => {
-  for (const [inicio, fin, km, servicios] of [
-    [medina, principal, '76,4', '7 trenes directos'], [medina, apeadero, '77,2', '5 trenes directos'],
-    [principal, medina, '76,4', '7 trenes directos'], [apeadero, medina, '77,2', 'Ningún tren directo'],
-    [av, principal, '73,8', '4 trenes directos'], [principal, av, '73,8', '4 trenes directos'],
-    [av, apeadero, '74,6', 'Ningún tren directo'],
-  ]) {
+for (const [inicio, fin, km, servicios] of [
+  [medina, principal, '76,4', '7 trenes directos'], [medina, apeadero, '77,2', '5 trenes directos'],
+  [principal, medina, '76,4', '7 trenes directos'], [apeadero, medina, '77,2', 'Ningún tren directo'],
+  [av, principal, '73,8', '4 trenes directos'], [principal, av, '73,8', '4 trenes directos'],
+  [av, apeadero, '74,6', 'Ningún tren directo'],
+] as const) {
+  test(`el comparador muestra los servicios que admiten viajeros de ${inicio} a ${fin}`, async ({ page }) => {
     await page.goto('/recorridos/' + inicio + '/' + fin)
     const ruta = page.getByTestId('recorrido').filter({ hasText: km + ' km' }).first()
     await expect(ruta).toContainText(km + ' km · tiempo sin estimar')
     await expect(ruta.getByTestId('recorrido-trenes')).toContainText(servicios)
-  }
-})
+  })
+}
 
 test('el cierre de Campillo se consulta entre estaciones de viajeros', async ({ page }) => {
   await page.goto('/tramo/' + linea + ':campillo:el-carpio/cierre')
