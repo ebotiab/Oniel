@@ -11,6 +11,7 @@
 # - `docs/`, los `.md` de la raíz, `.vscode/` y `.claude/` no entran en ninguna comprobación, salvo
 #   `docs/datos.md`, que leen las pruebas del refresco del GTFS (backend/tests/test_refresh.py), y
 #   `docs/datos.md` y `AGENTS.md`, cuyos recuentos comprueba backend/tests/test_documentacion.py.
+# - El ty.toml de la raíz configura el análisis de tipos del backend.
 # - Las pruebas del backend leen la instantánea (`frontend/public/data/`) y los casos de paridad de
 #   rutas (`frontend/e2e/fixtures/`); el resto de `frontend/` no las afecta.
 # - Playwright prueba en el CI la instantánea estática, sin API: del backend solo le llega lo que
@@ -29,7 +30,7 @@ while IFS= read -r ruta; do
   [ -z "$ruta" ] && continue
   ficheros=$((ficheros + 1))
   case "$ruta" in
-    docs/datos.md | AGENTS.md | CLAUDE.md) backend=true ;;
+    docs/datos.md | AGENTS.md | CLAUDE.md | ty.toml) backend=true ;;
     docs/* | .vscode/* | .claude/* | .agents/skills/* | .codex/environments/*) ;;
     frontend/public/data/* | frontend/e2e/fixtures/*) backend=true; frontend=true; integracion=true ;;
     frontend/*) frontend=true; integracion=true ;;

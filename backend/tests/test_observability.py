@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import tomllib
+from collections.abc import Iterable
 from pathlib import Path
 
 import httpx
@@ -31,20 +32,27 @@ def test_pytest_plugin_is_off_also_in_ci() -> None:
 
 def test_only_the_api_traces_sql(monkeypatch: pytest.MonkeyPatch) -> None:
     calls: list[str] = []
+
+    def record_metrics(config: dict[str, Iterable[str] | None], *, base: str | None) -> None:
+        assert base is None
+        assert config == {
+            "process.cpu.utilization": None,
+            "process.memory.usage": None,
+            "system.cpu.simple_utilization": None,
+            "system.memory.utilization": ["available"],
+        }
+        calls.append("metrics")
+
     monkeypatch.setattr(observability, "_configured", set())
     monkeypatch.setattr(logfire, "configure", lambda **kw: calls.append("configure"))
     monkeypatch.setattr(logfire, "instrument_asyncpg", lambda: calls.append("sql"))
-    monkeypatch.setattr(
-        logfire,
-        "instrument_system_metrics",
-        lambda config, base: calls.append(f"metrics:{len(config)}:{base}"),
-    )
+    monkeypatch.setattr(logfire, "instrument_system_metrics", record_metrics)
     from oniel.settings import Settings
 
     observability.configure_logfire("oniel-data", Settings())
-    assert calls == ["configure", "metrics:4:None"]
+    assert calls == ["configure", "metrics"]
     observability.configure_logfire("oniel-api", Settings(), sql=True)
-    assert calls[2:] == ["configure", "sql", "metrics:4:None"]
+    assert calls[2:] == ["configure", "sql", "metrics"]
     # una segunda llamada para el mismo servicio no repite nada
     observability.configure_logfire("oniel-api", Settings(), sql=True)
     assert len(calls) == 5

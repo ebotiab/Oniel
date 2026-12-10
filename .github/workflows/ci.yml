@@ -120,6 +120,9 @@ jobs:
       - name: Tipos (pyright, modo standard)
         run: uv run pyright
 
+      - name: Tipos (ty, igual que en VS Code)
+        run: uv run --locked ty check --error-on-warning
+
       # Las pruebas de integración reconstruyen el esquema. Cada proceso necesita su propia base.
       - name: Crear una base PostgreSQL por proceso de pytest
         env:

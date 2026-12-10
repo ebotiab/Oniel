@@ -164,14 +164,16 @@ Están completas en [AGENTS.md](AGENTS.md), que es la guía con la que trabajan 
 Las comprobaciones rápidas de la mitad que hayas tocado:
 
 ```bash
-cd backend && uv run ruff format --check . && uv run ruff check . && uv run mypy && uv run pyright
+cd backend && uv run ruff format --check . && uv run ruff check . && uv run mypy && uv run pyright && uv run --locked ty check --error-on-warning
 ```
 
 ```bash
 cd frontend && npm run typecheck && npm run lint && npm run build
 ```
 
-Y las pruebas de lo que hayas tocado (véase «Pruebas»). La batería completa del visor la pasa el CI; no hace falta pasarla en local.
+VS Code usa el ty del entorno de uv para navegar por el backend, completar código y mostrar diagnósticos. La configuración y una comprobación desde la raíz están en la [guía del backend](backend/README.md#python-en-vs-code).
+
+Pasa también las pruebas de lo que hayas tocado (véase «Pruebas»). La batería completa del visor la pasa el CI; no hace falta pasarla en local.
 
 ## Pruebas
 

@@ -220,7 +220,7 @@ Medido el 12 de noviembre de 2026, en 24 horas producción envió unos 140.000 r
 
 ### Métricas del sistema
 
-`logfire.instrument_system_metrics` (extra `system-metrics`, que trae `psutil`) envía cuatro métricas, una lectura por minuto de cada una (`SYSTEM_METRICS` en `observability.py`):
+Oniel configura cuatro métricas en `configure_logfire`, en `observability.py`. El extra `system-metrics` de Logfire incluye `psutil` y recoge una lectura por minuto de cada métrica.
 
 | Métrica | Qué dice |
 |---|---|

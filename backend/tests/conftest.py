@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import os
 from collections import Counter
-from collections.abc import Iterator
+from collections.abc import Generator
 from contextlib import contextmanager
 from pathlib import Path
 from typing import Any
@@ -193,7 +193,7 @@ _ROUND_TRIPS = ("execute", "executemany", "fetch", "fetchval", "fetchrow", "copy
 
 
 @contextmanager
-def count_round_trips() -> Iterator[Counter[str]]:
+def count_round_trips() -> Generator[Counter[str]]:
     """Cuenta, por método, las llamadas a la base que haga cualquier conexión dentro del bloque."""
     counts: Counter[str] = Counter()
 
