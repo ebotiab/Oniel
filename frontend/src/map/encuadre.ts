@@ -49,6 +49,16 @@ const mercY = (lat: number) => (1 - Math.log(Math.tan(Math.PI / 4 + (lat * Math.
 const lonDe = (x: number) => x * 360 - 180
 const latDe = (y: number) => (Math.atan(Math.exp(Math.PI * (1 - 2 * y))) * 360) / Math.PI - 90
 
+/**
+ * En los enlaces breves, el límite habitual de 10 deja los dos extremos casi juntos.
+ * Se permite acercar hasta que el lado mayor del trazado ocupe 220 px. El hueco
+ * disponible y los rótulos pueden exigir un encuadre más amplio.
+ */
+export function zoomDeTrazado([[oeste, sur], [este, norte]]: Caja): number {
+  const lado = TESELA * Math.max(mercX(este) - mercX(oeste), mercY(sur) - mercY(norte))
+  return lado > 0 ? Math.min(14, Math.max(10, Math.log2(220 / lado))) : 10
+}
+
 /** A partir de qué zoom lleva rótulo un nodo: lo que declaran `nodeLabels` y `nodeLabelsSecondary` en `layers.ts`. */
 const zoomDeRotulo = (c: Cabecera) => (c.secundario ? 7.5 : 5.5)
 

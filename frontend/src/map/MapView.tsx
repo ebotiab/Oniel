@@ -18,7 +18,7 @@ import type { AnnotationOut, NetworkOut } from '../data/types'
 import type { Selection } from '../app/state'
 import { lineKind } from '../app/state'
 import { IBERIA_BOUNDS, IBERIA_BOUNDS_MOVIL, SPAIN_BOUNDS } from './bounds'
-import { type Cabecera, type Rect, encuadrarLinea, extremosDeLinea, nombreCorto } from './encuadre'
+import { type Cabecera, type Rect, encuadrarLinea, extremosDeLinea, nombreCorto, zoomDeTrazado } from './encuadre'
 import { CAPAS_DE_VIA, LAYER, OPACIDAD_LISTA, OPACIDAD_RECORRIDOS, SRC, TIPO_ALTA_VELOCIDAD, TIPO_CONVENCIONAL, onielLayers, opacidadDeVia, type Trazo } from './layers'
 import baseStyle from './style/oniel-base.json'
 
@@ -479,16 +479,17 @@ export function MapView({ network, selection, hoverId, closedSegmentId, annotate
         const n = network.nodes.find((x) => x.id === id)
         return n ? [{ lon: n.lon, lat: n.lat, rotulo: nombreCorto(n.name), estacion: n.kind === 'estacion', secundario: n.rank === 'secundario' }] : []
       })
+      const trazado = b.toArray() as [[number, number], [number, number]]
       const vista = encuadrarLinea({
         ancho: marco.width,
         alto: marco.height,
         libre,
         estorbos,
-        caja: b.toArray() as [[number, number], [number, number]],
+        caja: trazado,
         cabeceras,
         limites: estrecho ? IBERIA_BOUNDS_MOVIL : IBERIA_BOUNDS,
         zoomMin: map.getMinZoom(),
-        zoomMax: 10,
+        zoomMax: zoomDeTrazado(trazado),
       })
       map.easeTo({ ...vista, duration: reduced ? 0 : 700 })
       return
@@ -517,7 +518,8 @@ export function MapView({ network, selection, hoverId, closedSegmentId, annotate
       if (!f || f.geometry.type !== 'LineString') return
       const b = new LngLatBounds()
       for (const c of f.geometry.coordinates) b.extend([c[0]!, c[1]!])
-      map.fitBounds(b, { padding: pad, maxZoom: 10, duration: reduced ? 0 : 700 })
+      const trazado = b.toArray() as [[number, number], [number, number]]
+      map.fitBounds(b, { padding: pad, maxZoom: zoomDeTrazado(trazado), duration: reduced ? 0 : 700 })
     } else {
       const n = network.nodes.find((x) => x.id === selection.id)
       if (!n) return

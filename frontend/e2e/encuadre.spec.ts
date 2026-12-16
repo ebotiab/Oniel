@@ -2,7 +2,7 @@ import { type Page, expect, test } from '@playwright/test'
 import type { Map as MapLibreMap } from 'maplibre-gl'
 
 import { IBERIA_BOUNDS, IBERIA_BOUNDS_MOVIL } from '../src/map/bounds.ts'
-import { type Cabecera, type Rect, cabecerasEnLienzo, encuadrarLinea, extremosDeLinea, nombreCorto } from '../src/map/encuadre.ts'
+import { type Cabecera, type Rect, cabecerasEnLienzo, encuadrarLinea, extremosDeLinea, nombreCorto, zoomDeTrazado } from '../src/map/encuadre.ts'
 import { indice } from './instantanea.ts'
 
 // Al abrir una línea, el mapa la encuadra con sus dos cabeceras enteras, cada una con su rótulo, fuera de
@@ -68,7 +68,7 @@ for (const p of PANTALLAS) {
     const fallos: string[] = []
     for (const linea of indice.lines) {
       const cabeceras = cabecerasDe(linea.id)
-      const vista = encuadrarLinea({ ancho: p.ancho, alto: p.alto, libre: p.libre, estorbos: p.estorbos, caja: cajaDe(linea.id), cabeceras, limites: p.limites, zoomMin: p.zoomMin, zoomMax: 10 })
+      const vista = encuadrarLinea({ ancho: p.ancho, alto: p.alto, libre: p.libre, estorbos: p.estorbos, caja: cajaDe(linea.id), cabeceras, limites: p.limites, zoomMin: p.zoomMin, zoomMax: zoomDeTrazado(cajaDe(linea.id)) })
       cabecerasEnLienzo(cabeceras, vista, p.ancho, p.alto).forEach((r, i) => {
         const fuera = r.left < p.libre.left - 1 || r.top < p.libre.top - 1 || r.right > p.libre.right + 1 || r.bottom > p.libre.bottom + 1
         if (fuera || p.estorbos.some((e) => seTocan(r, e))) fallos.push(`${linea.id}: ${cabeceras[i]!.rotulo}`)
@@ -112,5 +112,32 @@ for (const lineId of ['lav-ourense-santiago', 'madrid-avila-valladolid', 'lav-ma
     await page.goto(`/linea/${lineId}`)
     await expect(page.getByTestId('cabecera-linea')).toBeAttached()
     await expect.poll(() => cabecerasTapadas(page, lineId)).toEqual([])
+  })
+}
+
+test('se conserva el límite de las líneas largas y se acota la ampliación de los enlaces', () => {
+  expect(zoomDeTrazado(cajaDe('lav-madrid-barcelona'))).toBe(10)
+  expect(zoomDeTrazado([[0, 40], [0, 40]])).toBe(10)
+  expect(zoomDeTrazado([[0, 40], [0.0001, 40.0001]])).toBe(14)
+})
+
+async function distanciaEnPantalla(page: Page, linea: string) {
+  return page.evaluate((extremos) => {
+    const mapa = (globalThis as unknown as ConMapa).__onielMap
+    if (!mapa || mapa.isMoving() || extremos.length !== 2) return 0
+    const [a, b] = extremos.map((p) => mapa.project([p.lon, p.lat]))
+    return Math.hypot(a!.x - b!.x, a!.y - b!.y)
+  }, cabecerasDe(linea))
+}
+
+for (const linea of ['portbou-iberico', 'portbou-estandar']) {
+  test(`al abrir ${linea} se distinguen la estación y la frontera, también al elegir el tramo`, async ({ page }) => {
+    await page.goto('/linea/' + linea)
+    await expect(page.getByTestId('cabecera-linea')).toBeAttached()
+    await expect.poll(() => distanciaEnPantalla(page, linea)).toBeGreaterThan(150)
+    await expect.poll(() => cabecerasTapadas(page, linea)).toEqual([])
+    await page.goto('/tramo/' + linea + ':portbou:frontera-' + linea)
+    await expect(page.getByTestId('detalle-tramo')).toBeAttached()
+    await expect.poll(() => distanciaEnPantalla(page, linea)).toBeGreaterThan(150)
   })
 }
