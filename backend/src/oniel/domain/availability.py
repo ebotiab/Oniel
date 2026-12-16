@@ -3,10 +3,47 @@
 from __future__ import annotations
 
 import datetime as dt
-from collections.abc import Iterable, Sequence
+from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass
+from typing import Literal, TypedDict
 
-from oniel.domain.schemas import DatasetOut, LineSummary
+from oniel.domain.schemas import CalendarLimit, DatasetOut, LineSummary
+
+_DAY = dt.timedelta(days=1)
+
+
+def calendar_limits(
+    source: str, start: dt.date, end: dt.date, daily: Mapping[dt.date, int]
+) -> tuple[CalendarLimit, ...]:
+    """Aviso de escasez solo para el fichero diario de ámbito nacional de Renfe.
+
+    No se puede deducir una suspensión ni generalizar a otros horarios como los de temporada.
+    El máximo se mide sobre la misma edición antes de filtrar por el mapa.
+    """
+    if source != "renfe-gtfs-av-ld-md" or not daily:
+        return ()
+    peak = max(daily.values())
+    limits: list[CalendarLimit] = []
+    for offset in range((end - start).days + 1):
+        day = start + offset * _DAY
+        count = daily.get(day, 0)
+        if count and (peak < 100 or 10 * count >= peak):
+            continue
+        kind: Literal["partial", "unavailable"] = "partial" if count else "unavailable"
+        previous = limits[-1] if limits else None
+        if previous and previous.kind == kind and previous.end + _DAY == day:
+            limits[-1] = CalendarLimit(
+                start=previous.start,
+                end=day,
+                kind=kind,
+                min_numbers=min(previous.min_numbers, count),
+                max_numbers=max(previous.max_numbers, count),
+            )
+        else:
+            limits.append(
+                CalendarLimit(start=day, end=day, kind=kind, min_numbers=count, max_numbers=count)
+            )
+    return tuple(limits)
 
 
 @dataclass(frozen=True)
@@ -14,6 +51,7 @@ class Period:
     start: dt.date
     end: dt.date
     retrieved: dt.date
+    limits: tuple[CalendarLimit, ...] = ()
 
 
 def reference_period(periods: Sequence[Period]) -> Period | None:
@@ -32,17 +70,63 @@ def reference_period(periods: Sequence[Period]) -> Period | None:
     end = min(p.end for p in current)
     if len(current) < len(periods):
         start = max(start, cutoff)
+    # Tomar el primer intervalo continuo que alcance la descarga o empiece después.
+    # No unir dos tramos a través de una laguna de cualquiera de las fuentes.
+    for limit in sorted((item for p in current for item in p.limits), key=lambda x: x.start):
+        if limit.end < start or limit.start > end:
+            continue
+        if limit.start > max(start, cutoff):
+            end = limit.start - _DAY
+            break
+        start = limit.end + _DAY
     return Period(start, end, cutoff) if start <= end else None
 
 
-def unavailable(datasets: Sequence[DatasetOut], day: dt.date) -> list[DatasetOut]:
-    """Último fichero de cada fuente sin cobertura ese día, consultando también el histórico."""
-    active = {d.source_id for d in datasets if d.valid_from <= day <= d.valid_to}
+class OperatorWarnings(TypedDict):
+    missing_operator_ids: list[str]
+    partial_operator_ids: list[str]
+
+
+@dataclass(frozen=True)
+class Availability:
+    missing: list[DatasetOut]
+    partial: list[DatasetOut]
+
+    def warnings(self, operators: Iterable[str]) -> OperatorWarnings:
+        scope = set(operators)
+        return OperatorWarnings(
+            missing_operator_ids=missing_ids(self.missing, scope),
+            partial_operator_ids=missing_ids(self.partial, scope),
+        )
+
+
+def availability(datasets: Sequence[DatasetOut], day: dt.date | None) -> Availability:
+    """Misma preferencia por edición que active_ids_sql, también dentro de una laguna."""
+    if day is None:
+        return Availability([], [])
     latest: dict[str, DatasetOut] = {}
+    active: dict[str, DatasetOut] = {}
     for d in sorted(datasets, key=lambda x: (x.retrieved_on, x.valid_to, x.id)):
-        if d.source_id not in active:
-            latest[d.source_id] = d
-    return [latest[key] for key in sorted(latest)]
+        latest[d.source_id] = d
+        if d.valid_from <= day <= d.valid_to:
+            active[d.source_id] = d
+    missing: list[DatasetOut] = []
+    partial: list[DatasetOut] = []
+    for key in sorted(latest):
+        if key not in active:
+            missing.append(latest[key])
+            continue
+        current = active[key]
+        for limit in current.calendar_limits:
+            if limit.start <= day <= limit.end:
+                (partial if limit.kind == "partial" else missing).append(current)
+                break
+    return Availability(missing, partial)
+
+
+def unavailable(datasets: Sequence[DatasetOut], day: dt.date) -> list[DatasetOut]:
+    """Fuentes sin cobertura en el calendario activo para la fecha."""
+    return availability(datasets, day).missing
 
 
 def missing_ids(gaps: Iterable[DatasetOut], operators: Iterable[str]) -> list[str]:

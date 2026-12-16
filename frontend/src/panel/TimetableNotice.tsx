@@ -3,16 +3,20 @@ import type { Operator } from '../data/types'
 
 interface Props {
   ids?: string[]
+  partial?: string[]
   operators: Operator[]
   date?: string | null
 }
 
-export function TimetableNotice({ ids, operators, date }: Props) {
-  if (!ids?.length) return null
-  const nombres = ids.map((id) => operators.find((o) => o.id === id)?.name ?? id)
+export function TimetableNotice({ ids, partial, operators, date }: Props) {
+  if (!ids?.length && !partial?.length) return null
+  const nombres = (grupo: string[]) => listaEs(grupo.map((id) => operators.find((o) => o.id === id)?.name ?? id))
+  const cuando = date ? ` el ${formatDate(date)}` : ''
   return (
     <p className="nota-horario" data-testid="horario-parcial">
-      Horario no disponible para {listaEs(nombres)}{date ? ` el ${formatDate(date)}` : ''}. Los recuentos solo incluyen los horarios disponibles.
+      {ids?.length ? `Horario no disponible para ${nombres(ids)}${cuando}. ` : ''}
+      {partial?.length ? `Horario parcial de ${nombres(partial)}${cuando}. La fuente recoge muy pocos trenes. ` : ''}
+      Los recuentos solo incluyen los horarios disponibles.
     </p>
   )
 }

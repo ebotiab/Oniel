@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 
-import type { AnnotationOut, CoverageOut, NetworkOut, Source } from '../data/types'
+import type { AnnotationOut, CalendarLimit, CoverageOut, NetworkOut, Source } from '../data/types'
 import { TimetableNotice } from './TimetableNotice'
 import type { ApiStatus } from '../data/api'
 import { annotationHref, bypassesOf, formatCount, formatDate, formatKm, lineLabel, lineKind, listaEs, mainLines, notaNoOficial, parentOf, routePath, sinVigencia } from '../app/state'
@@ -24,6 +24,17 @@ interface Props {
 }
 
 /** Un enlace a otra vista del visor: cambia la ruta sin recargar y se puede copiar o abrir aparte. */
+function LimiteDeCalendario({ limit }: { limit: CalendarLimit }) {
+  const periodo = limit.start === limit.end
+    ? `el ${formatDateLong(limit.start)}`
+    : `del ${formatDateLong(limit.start)} al ${formatDateLong(limit.end)}`
+  if (limit.kind === 'unavailable') return <li>Horario no disponible {periodo}.</li>
+  const numeros = limit.min_numbers === limit.max_numbers
+    ? limit.min_numbers === 1 ? 'un número de tren' : `${limit.min_numbers} números de tren`
+    : `entre ${limit.min_numbers} y ${limit.max_numbers} números de tren`
+  return <li>Horario parcial {periodo}. El fichero solo recoge {numeros} por día.</li>
+}
+
 function Enlace({ href, onGo, children, testId }: { href: string; onGo?: () => void; children: ReactNode; testId?: string }) {
   return (
     <a
@@ -228,10 +239,17 @@ export function CoveragePage({ today, coverage, network, annotations, status, on
                     <p className="operador-estado">
                       {anterior && !dataset
                         ? `Horario no disponible para el día de referencia. El último horario cubre del ${formatDateLong(anterior.valid_from)} al ${formatDateLong(anterior.valid_to)}. Se conserva en el histórico.`
+                        : dataset?.calendar_limits?.length
+                        ? `Horarios cargados con lagunas. El calendario va del ${formatDateLong(dataset.valid_from)} al ${formatDateLong(dataset.valid_to)}.`
                         : cargado
                         ? `${o.timetable === 'no_oficial' ? 'Horarios cargados de una compilación no oficial, que no publica el operador' : 'Horarios cargados'}${dataset ? `, válidos del ${formatDateLong(dataset.valid_from)} al ${formatDateLong(dataset.valid_to)}` : ''}.`
                         : 'No publica sus horarios en un formato abierto: sus trenes no están cargados ni contados.'}
                     </p>
+                    {(dataset ?? anterior)?.calendar_limits?.length ? (
+                      <ul className="operador-lagunas" data-testid="lagunas-calendario">
+                        {(dataset ?? anterior)?.calendar_limits?.map((limit) => <LimiteDeCalendario key={limit.start} limit={limit} />)}
+                      </ul>
+                    ) : null}
                     {source ? (
                       <dl className="operador-ficha">
                         <div>

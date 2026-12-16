@@ -2180,6 +2180,57 @@ async def test_cobertura_por_fecha_y_por_linea_sin_confundir_la_caducidad_con_un
         assert any("Horario no disponible para Ouigo España" in c for c in resultado["caveats"])
 
 
+async def test_lagunas_de_la_edicion_de_noviembre_por_dia_y_al_cruzar_medianoche(
+    client: httpx.AsyncClient,
+) -> None:
+    cobertura = (await client.get("/api/coverage")).json()
+    dataset = next(d for d in cobertura["datasets"] if d["operator_id"] == "renfe")
+    assert dataset["valid_to"] == "2027-09-29"
+    assert dataset["calendar_limits"] == [
+        {
+            "start": "2027-01-25",
+            "end": "2027-09-28",
+            "kind": "unavailable",
+            "min_numbers": 0,
+            "max_numbers": 0,
+        },
+        {
+            "start": "2027-09-29",
+            "end": "2027-09-29",
+            "kind": "partial",
+            "min_numbers": 4,
+            "max_numbers": 4,
+        },
+    ]
+    tramo = "lav-madrid-sevilla:ciudad-real:puertollano"
+    for fecha, faltan, parciales in [
+        ("2027-01-24", ["ouigo"], []),
+        ("2027-01-25", ["ouigo", "renfe"], []),
+        ("2027-09-29", ["ouigo"], ["renfe"]),
+        ("2027-09-30", ["ouigo", "renfe"], []),
+    ]:
+        for endpoint in (
+            f"/api/segments/{tramo}/services",
+            "/api/nodes/ciudad-real/services",
+            "/api/lines/lav-madrid-sevilla",
+            "/api/segment-counts",
+        ):
+            respuesta = await client.get(endpoint, params={"date": fecha})
+            assert respuesta.status_code == 200
+            assert respuesta.json()["missing_operator_ids"] == faltan
+            assert respuesta.json().get("partial_operator_ids", []) == parciales
+    for fin, aviso in [("00:00", False), ("00:01", True)]:
+        out = await client.post(
+            "/api/simulations/closure",
+            json={"segment_id": tramo, "date": "2027-09-28", "start": "23:30", "end": fin},
+        )
+        assert out.status_code == 200
+        cierre = out.json()
+        assert cierre["missing_operator_ids"] == ["ouigo", "renfe"]
+        assert cierre.get("partial_operator_ids", []) == (["renfe"] if aviso else [])
+        assert any("Horario parcial para Renfe Viajeros" in c for c in cierre["caveats"]) is aviso
+
+
 async def test_segment_counts_are_split_by_operator(client: httpx.AsyncClient) -> None:
     """El 13/11/2026: 12 trenes de Ouigo entre Madrid y la bifurcación de Málaga y 6 hasta Sevilla;
     en las líneas convencionales, solo Renfe."""

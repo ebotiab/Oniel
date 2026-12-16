@@ -64,6 +64,14 @@ class GtfsFeed:
     #: Rótulos de routes.txt, incluidas las rutas que no tienen viajes.
     route_products: frozenset[str] = frozenset()
 
+    def daily_numbers(self) -> dict[dt.date, int]:
+        """Números distintos por día tras aplicar las excepciones, antes de recortar por línea."""
+        numbers: dict[dt.date, set[str]] = defaultdict(set)
+        for trip in self.trips.values():
+            for day in self.service_dates.get(trip.service_id, ()):
+                numbers[day].add(trip.train_number)
+        return {day: len(ids) for day, ids in numbers.items()}
+
     def stop_ids_of(self, trip: GtfsTrip) -> set[str]:
         return {s.stop_id for s in trip.stop_times}
 

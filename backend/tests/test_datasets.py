@@ -368,6 +368,8 @@ async def test_counts_and_coverage_come_from_the_active_dataset(
     coverage = await network_repo.fetch_coverage(conn)
     assert coverage.reference_date == REFERENCE
     assert [d.id for d in coverage.datasets] == [NEWER_ID]
+    assert coverage.feed_end == dt.date(2027, 1, 24)
+    assert coverage.history_end == dt.date(2027, 9, 29)
     # el tren retirado circulaba el día de referencia: en el conjunto activo ya no pasa
     before = two_datasets["before"]
     now = await services_repo.daily_counts(conn, REFERENCE)

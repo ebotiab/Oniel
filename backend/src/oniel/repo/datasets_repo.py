@@ -19,7 +19,7 @@ import datetime as dt
 import asyncpg
 
 from oniel.domain.availability import Period, reference_period
-from oniel.domain.schemas import DatasetOut
+from oniel.domain.schemas import CalendarLimit, DatasetOut
 from oniel.repo import cache
 
 #: Ids de los conjuntos vigentes: el más reciente de cada fuente.
@@ -48,6 +48,7 @@ def _dataset(r: asyncpg.Record) -> DatasetOut:
         retrieved_on=r["retrieved_on"],
         valid_from=r["valid_from"],
         valid_to=r["valid_to"],
+        calendar_limits=r["calendar_limits"],
     )
 
 
@@ -89,13 +90,21 @@ async def _feed_bounds(
     args = [dataset_id] if dataset_id else []
     rows = await conn.fetch(
         f"""
-        SELECT min(service_date) AS a, max(service_date) AS b, d.retrieved_on
+        SELECT min(service_date) AS a, max(service_date) AS b, d.retrieved_on, d.calendar_limits
         FROM service_dates JOIN datasets d ON d.id = dataset_id
-        WHERE {scope} GROUP BY dataset_id, d.retrieved_on
+        WHERE {scope} GROUP BY dataset_id, d.id
         """,
         *args,
     )
-    periods = [Period(r["a"], r["b"], r["retrieved_on"]) for r in rows]
+    periods = [
+        Period(
+            r["a"],
+            r["b"],
+            r["retrieved_on"],
+            tuple(CalendarLimit.model_validate(limit) for limit in r["calendar_limits"]),
+        )
+        for r in rows
+    ]
     if not periods:
         return None, None, None
     # El histórico conserva la referencia individual incluso si se descargó ya caducado.
