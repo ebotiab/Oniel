@@ -2938,6 +2938,16 @@ La vista de la red agrupa las líneas por zonas (`docs/diseno.md`, «Elegir lín
 - Dentro de cada zona el visor ordena solo: primero la alta velocidad y, en cada tipo, de la línea más larga a la más corta. `sort_order` ya no decide el orden de la lista; sigue fijando el orden de importación y el de las líneas en la API.
 - La API da la zona de cada línea entera (`zone`: `id`, `name`, `sort_order`, `cities`) en `/api/network`, `/api/lines` y el índice; el filtro de la lista busca en las estaciones de cada línea, que ya están en el índice.
 
+## Trazado por tramos de Adif
+
+Como fuente de geometría, los pasos 1 a 3 de «Añadir otra línea» admiten también la [tramificación común de Adif](https://www.arcgis.com/home/item.html?id=4ec7c0fb3cab42b0b488d65e65eeb7aa). Sirve cuando se puede identificar el camino del tren por las dependencias y distinguir la vía utilizada entre varios trazados paralelos. La existencia de una vía en el catálogo, por sí sola, no demuestra que la use el servicio.
+
+1. Descargar la capa de tramos en servicio en GeoJSON con coordenadas de longitud y latitud (EPSG:4326), todos los campos y precisión completa. Comprobar la edición, la integridad de la respuesta respecto al recuento de la capa y su licencia. Conservar el original fechado en `backend/data/raw/adif/`, también si se comprime sin cambios con gzip. Registrar fecha, consulta, edición y atribución en `sources.json`. En la edición V68 consultada el 16/12/2026 se exige la mención «© Administrador de infraestructuras ferroviarias».
+2. Indicar en cada parte de `geometry_source.parts` su `source_id`, el `file` y los códigos `CODTRAMO` en `adif_sections`, como textos de nueve cifras con los ceros iniciales y en el orden de circulación. Se puede combinar una parte de Adif con otra de OpenStreetMap. Dentro de cada parte se elige una sola de las tres opciones, `adif_sections`, `relation_id` o `way_ref`. Los puntos `from` y `to` fijan los extremos y el sentido. Con `trim: true` se corta en sus proyecciones sobre el primer y último tramo.
+3. Revisar la superposición en el mapa y la distancia a las estaciones. El lector comprueba los códigos, el estado físico en servicio, la continuidad de las dependencias y los empalmes de la geometría. La secuencia de vértices del original puede estar invertida respecto al kilometraje. Se aceptan hasta 50 m en un empalme entre tramos de la lista o entre un punto de referencia y el trazado. Los empalmes quedan registrados al construir la línea. Si hay una separación mayor o la dependencia equivocada, hay que resolver ese acceso con otra parte documentada. Cada código debe aparecer una sola vez en la parte.
+
+La geometría no asigna velocidades ni acredita por sí sola el ancho, la electrificación o las vías principales. Se mantienen los requisitos de atributos por tramo y la comparación independiente de longitudes y puntos kilométricos. La lectura no modifica las líneas existentes.
+
 ## Añadir otra línea
 
 Antes de los pasos, aplicar estos criterios comunes, comprobados en las 44 especificaciones el 25 de noviembre de 2026 ([auditoría por línea](revision-datos-265.md)):
