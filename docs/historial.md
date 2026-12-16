@@ -139,4 +139,6 @@ Entre el 8 y el 10 de noviembre de 2026 se fusionaron catorce PR, una por tarea:
 
 - **16 de diciembre de 2026 · #359.** El horario de los TGV de París a Barcelona incorpora el mes de mayo y distingue las dos estaciones de Valence. Se conserva la edición anterior y se documentan las comprobaciones en [Horarios de SNCF](horarios-sncf.md).
 
+- **16 de diciembre de 2026 · #378.** La prueba del índice de zonas distingue los dos rótulos visibles del mapa de las definiciones que el glosario prepara al recibir el foco. Comprueba también que la nota de la línea convencional se abre y se cierra sin cambiar la clave.
+
 - **16 de diciembre de 2026 · #360.** La alta velocidad de Figueres sigue desde Llers hasta la frontera dentro del túnel del Pertús. La ficha de la sección internacional distingue el cambio de gestor de la frontera y cuenta los AVE y TGV en ambos sentidos, con la misma hora de paso estimada a un lado y a otro de Llers.
