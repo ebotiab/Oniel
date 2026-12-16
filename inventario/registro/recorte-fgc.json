@@ -1,41 +1,41 @@
 {
-  "original": "974a6b9619cd65bf87bca568abfc16bad70691a1bbb43b9afa725106cf1db6c2",
-  "extracto": "952861365fe640baea8ae33d4b8d70710a40e7ab633d93135e4ddc8f1373f7a3",
+  "original": "d3bb49abb96ef2ff130ee8026b5e6ed229b3acfbb14e714a3a4a37984175e595",
+  "extracto": "b9880e9b8b42950d02e0c6a3a931ba24a1eb49cf46578d5edfc48ee1690c803d",
   "selección": [
     {
       "criterio": "cercanías",
       "servicio": "R5",
-      "viajes": 857
+      "viajes": 680
     },
     {
       "criterio": "cercanías",
       "servicio": "R50",
-      "viajes": 42
+      "viajes": 24
     },
     {
       "criterio": "cercanías",
       "servicio": "R53",
-      "viajes": 25
+      "viajes": 19
     },
     {
       "criterio": "cercanías",
       "servicio": "R6",
-      "viajes": 874
+      "viajes": 697
     },
     {
       "criterio": "cercanías",
       "servicio": "R60",
-      "viajes": 42
+      "viajes": 24
     },
     {
       "criterio": "cercanías",
       "servicio": "R63",
-      "viajes": 32
+      "viajes": 23
     },
     {
       "criterio": "cercanías",
       "servicio": "RL1",
-      "viajes": 56
+      "viajes": 70
     },
     {
       "criterio": "cercanías",
@@ -50,22 +50,22 @@
     {
       "criterio": "cercanías",
       "servicio": "S3",
-      "viajes": 715
+      "viajes": 574
     },
     {
       "criterio": "cercanías",
       "servicio": "S4",
-      "viajes": 664
+      "viajes": 544
     },
     {
       "criterio": "cercanías",
       "servicio": "S8",
-      "viajes": 941
+      "viajes": 696
     },
     {
       "criterio": "cercanías",
       "servicio": "S9",
-      "viajes": 42
+      "viajes": 24
     },
     {
       "criterio": "otro modo",
@@ -90,7 +90,7 @@
     {
       "criterio": "otro modo",
       "servicio": "L8",
-      "viajes": 1590
+      "viajes": 1282
     },
     {
       "criterio": "otro modo",
@@ -100,7 +100,7 @@
     {
       "criterio": "regional",
       "servicio": "RL2",
-      "viajes": 30
+      "viajes": 34
     }
   ]
 }

@@ -63,15 +63,15 @@
     "sha256": "3ea330312cf4171880990abe5f1fccddaec6daf2b13001ad1daea9a3510e2570"
   },
   "fgc": {
-    "archivo": "originales/fgc_2026-12-16.zip",
+    "archivo": "originales/fgc_2026-12-16_1608.zip",
     "autor": "Ferrocarrils de la Generalitat de Catalunya",
     "ficha": "https://dadesobertes.fgc.cat/api/explore/v2.1/catalog/datasets/gtfs_zip",
     "licencia": "CC BY 4.0",
     "condiciones": "https://creativecommons.org/licenses/by/4.0/",
     "origen": "https://www.fgc.cat/google/google_transit.zip",
-    "consulta": "2026-12-16T10:41:41+01:00",
-    "original_sha256": "974a6b9619cd65bf87bca568abfc16bad70691a1bbb43b9afa725106cf1db6c2",
-    "sha256": "952861365fe640baea8ae33d4b8d70710a40e7ab633d93135e4ddc8f1373f7a3"
+    "consulta": "2026-12-16T16:08:56+01:00",
+    "original_sha256": "d3bb49abb96ef2ff130ee8026b5e6ed229b3acfbb14e714a3a4a37984175e595",
+    "sha256": "b9880e9b8b42950d02e0c6a3a931ba24a1eb49cf46578d5edfc48ee1690c803d"
   },
   "rodalies": {
     "archivo": "originales/rodalies_2026-12-16.zip",
@@ -447,5 +447,16 @@
     "origen": "https://geoserveis.icgc.cat/servei/catalunya/topografia-territorial/wmsservice?SERVICE=WMS&VERSION=1.3.0&LAYERS=240_transports_connexions_l&STYLES=&CRS=EPSG:25831&BBOX=488300,4699100,489000,4700500&WIDTH=700&HEIGHT=1400&FORMAT=image%2Fpng&TRANSPARENT=true&REQUEST=GetFeatureInfo&QUERY_LAYERS=240_transports_connexions_l&INFO_FORMAT=application/vnd.esri.wms_raw_xml&FEATURE_COUNT=30&I=270&J=162",
     "consulta": "2026-12-16T15:13:12+01:00",
     "sha256": "758cbe426c8a1bb038c1ffcec270808db8c01395c4a49a5ff3fc10e94b08d4aa"
+  },
+  "fgc-1041": {
+    "archivo": "originales/fgc_2026-12-16.zip",
+    "autor": "Ferrocarrils de la Generalitat de Catalunya",
+    "ficha": "https://dadesobertes.fgc.cat/api/explore/v2.1/catalog/datasets/gtfs_zip",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://www.fgc.cat/google/google_transit.zip",
+    "consulta": "2026-12-16T10:41:41+01:00",
+    "original_sha256": "974a6b9619cd65bf87bca568abfc16bad70691a1bbb43b9afa725106cf1db6c2",
+    "sha256": "952861365fe640baea8ae33d4b8d70710a40e7ab633d93135e4ddc8f1373f7a3"
   }
 }

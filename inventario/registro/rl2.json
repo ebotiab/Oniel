@@ -1,0 +1,67 @@
+{
+  "anterior": {
+    "desde": "2026-12-10",
+    "hasta": "2026-12-31",
+    "días": 22,
+    "trenes_día": 188,
+    "sin_servicio": [],
+    "días_por_número_de_trenes": {
+      "4": 2,
+      "6": 5,
+      "10": 15
+    }
+  },
+  "vigente": {
+    "desde": "2026-12-15",
+    "hasta": "2027-12-31",
+    "días": 382,
+    "trenes_día": 3240,
+    "sin_servicio": [],
+    "días_por_número_de_trenes": {
+      "4": 50,
+      "6": 70,
+      "10": 262
+    }
+  },
+  "solapamiento": {
+    "desde": "2026-12-15",
+    "hasta": "2026-12-31",
+    "iguales": 148,
+    "retirados": 0,
+    "añadidos": 0
+  },
+  "paradas_facultativas_cuadro_2026": [
+    "PG",
+    "AT",
+    "VF",
+    "GB",
+    "SM",
+    "LS",
+    "SN",
+    "AR",
+    "LL",
+    "GT",
+    "PT",
+    "SD"
+  ],
+  "comparación_con_el_cuadro_de_2026": {
+    "días_por_cuadro": {
+      "De dilluns a dijous feiners": 210,
+      "Divendres feiners": 52,
+      "Dissabtes": 43,
+      "Diumenges i festius": 70,
+      "otra combinación": 7
+    },
+    "salidas_fuera_del_cuadro": {
+      "Lleida 17:14": [
+        "2027-07-03",
+        "2027-07-10",
+        "2027-07-17",
+        "2027-07-24",
+        "2027-07-31",
+        "2027-08-07",
+        "2027-08-14"
+      ]
+    }
+  }
+}
