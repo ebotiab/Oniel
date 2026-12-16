@@ -118,7 +118,7 @@
     {"id": "montijo-el-molino", "name": "Montijo-El Molino", "kind": "estacion", "adif_code": "37608", "rank": "secundario", "position": {"lon": -6.6182399, "lat": 38.914023}},
     {"id": "guadiana", "name": "Guadiana", "kind": "estacion", "adif_code": "37604", "rank": "secundario", "position": {"lon": -6.6900225, "lat": 38.9217726}},
     {"id": "bif-san-nicolas", "name": "Bifurcación San Nicolás", "kind": "bifurcacion", "rank": "secundario", "position": {"lon": -6.8260811, "lat": 38.9347687}, "description": "Final de la vía nueva. Desde aquí hasta Badajoz los trenes van por la vía de la línea convencional de Ciudad Real a Badajoz, electrificada."},
-    {"id": "badajoz", "name": "Badajoz", "kind": "estacion", "adif_code": "37606", "position": {"lon": -6.9816158, "lat": 38.8907326}, "description": "La estación de Badajoz, a 6 km de la frontera. La vía sigue hasta Elvas, en Portugal; ese trecho no está cargado."}
+    {"id": "badajoz", "name": "Badajoz", "kind": "estacion", "adif_code": "37606", "position": {"lon": -6.9816158, "lat": 38.8907326}, "description": "En Badajoz terminan los trenes de Madrid. Para continuar a Portugal hay que cambiar al Regional Raiano de Comboios de Portugal. Su primera parada al otro lado de la frontera es Elvas. Las horas de Badajoz se dan en hora peninsular española."}
   ],
   "attribute_sections": [
     {"attribute": "tracks", "from_node": "plasencia", "to_node": "arroyo-de-la-herrera", "value": 1, "source_id": "adif-declaracion-red-2026-mapas", "checked_on": "2026-11-13", "note": "Mapa 4: trazo de «Única a 25 KV 50 HZ a 1.668 mm» de Plasencia a Arroyo de la Herrera. Las vías de OSM dicen passenger_lines=1."},
@@ -163,8 +163,7 @@
     }
   ],
   "connections": [
-    {"id": "caceres-valencia-de-alcantara", "node_id": "caceres", "name": "Línea convencional Cáceres – Valencia de Alcántara", "towards": "Arroyo de Malpartida, San Vicente de Alcántara y Valencia de Alcántara", "status": "no_cargada", "sketch": [[-6.3857249, 39.4611766], [-6.4, 39.468], [-6.5345, 39.468], [-6.8, 39.4], [-7.117, 39.3816], [-7.2307, 39.4269]]},
-    {"id": "badajoz-elvas", "node_id": "badajoz", "name": "Línea convencional Badajoz – Elvas", "towards": "Elvas y la red portuguesa", "status": "no_cargada", "sketch": [[-6.9816158, 38.8907326], [-7.0302, 38.9203], [-7.094, 38.9013]]}
+    {"id": "caceres-valencia-de-alcantara", "node_id": "caceres", "name": "Línea convencional Cáceres – Valencia de Alcántara", "towards": "Arroyo de Malpartida, San Vicente de Alcántara y Valencia de Alcántara", "status": "no_cargada", "sketch": [[-6.3857249, 39.4611766], [-6.4, 39.468], [-6.5345, 39.468], [-6.8, 39.4], [-7.117, 39.3816], [-7.2307, 39.4269]]}
   ],
   "stop_mappings": {
     "30002": {"node": "plasencia"},
@@ -174,6 +173,8 @@
     "37608": {"node": "montijo-el-molino"},
     "37604": {"node": "guadiana"},
     "37606": {"node": "badajoz"},
+    "94_57497": {"exits": ["badajoz"]},
+    "94_34009": {"exits": ["badajoz"]},
     "35001": {"exits": ["arroyo-de-la-herrera"], "via": [{"line": "enlace-el-chaparral-arroyo-de-la-herrera", "node": "arroyo-de-la-herrera"}, {"line": "madrid-plasencia", "node": "bif-el-chaparral"}]},
     "35002": {"exits": ["arroyo-de-la-herrera"], "via": [{"line": "enlace-el-chaparral-arroyo-de-la-herrera", "node": "arroyo-de-la-herrera"}, {"line": "madrid-plasencia", "node": "bif-el-chaparral"}]},
     "35012": {"exits": ["arroyo-de-la-herrera"], "via": [{"line": "enlace-el-chaparral-arroyo-de-la-herrera", "node": "arroyo-de-la-herrera"}, {"line": "madrid-plasencia", "node": "bif-el-chaparral"}]},

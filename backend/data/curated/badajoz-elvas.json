@@ -1,0 +1,177 @@
+{
+  "line": {
+    "id": "badajoz-elvas",
+    "name": "Línea convencional Badajoz – Frontera de Elvas",
+    "short_name": "508",
+    "sort_order": 66,
+    "zone": "extremadura",
+    "mode": "ferrocarril",
+    "infrastructure_manager": "adif",
+    "gauge_mm": 1668,
+    "electrification": "Sin electrificar",
+    "max_speed_kmh": 120,
+    "tracks": 1,
+    "pk_origin_km": 512.3,
+    "reference_length_km": 5.322,
+    "status": "disponible",
+    "verification_source_id": "adif-declaracion-red-2026-mapas",
+    "description": "El Regional Raiano une Badajoz con Entroncamento por Elvas y Abrantes. Sale de Badajoz por una vía única sin electrificar. Desde la estación hasta la frontera recorre algo más de cinco kilómetros y no hay paradas intermedias.\n\nEn España solo para en Badajoz. Las horas de la ficha se indican en hora peninsular española, una hora más que en Portugal continental. El paso por la frontera es una estimación entre las dos estaciones.",
+    "geometry_source": {
+      "source_id": "adif-tramos-v68",
+      "parts": [
+        {
+          "adif_sections": [
+            "045080010"
+          ],
+          "source_id": "adif-tramos-v68",
+          "trim": true,
+          "file": "raw/adif/tramos_2026-12-16.geojson.gz",
+          "to": [
+            -7.0301505,
+            38.9202439
+          ],
+          "from": [
+            -6.9816669,
+            38.890737
+          ]
+        }
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "id": "badajoz",
+      "name": "Badajoz",
+      "kind": "estacion",
+      "shared": true,
+      "position": {
+        "lon": -6.9816158,
+        "lat": 38.8907326
+      }
+    },
+    {
+      "id": "frontera-badajoz-elvas",
+      "name": "Frontera de Badajoz a Elvas",
+      "kind": "referencia",
+      "position": {
+        "lon": -7.0301505,
+        "lat": 38.9202439
+      },
+      "source_id": "adif-tramos-v68",
+      "description": "Aquí termina la línea 508 de Adif y empieza el tramo portugués de la Linha do Leste. No hay parada de viajeros. La estación de Elvas queda a unos once kilómetros por la vía.",
+      "reference_pk_km": 517.6
+    }
+  ],
+  "operators": [
+    {
+      "id": "adif",
+      "name": "Adif / Adif Alta Velocidad",
+      "role": "administrador_infraestructura",
+      "source_id": "adif-mapa-red"
+    },
+    {
+      "id": "cp",
+      "name": "Comboios de Portugal",
+      "role": "operador",
+      "source_id": "cp-raiano"
+    }
+  ],
+  "connections": [
+    {
+      "id": "frontera-elvas",
+      "node_id": "frontera-badajoz-elvas",
+      "name": "Linha do Leste hacia Elvas",
+      "towards": "Elvas y Entroncamento",
+      "status": "no_cargada",
+      "sketch": [
+        [
+          -7.0301505,
+          38.9202439
+        ],
+        [
+          -7.142286672,
+          38.89551616
+        ]
+      ]
+    }
+  ],
+  "attribute_sections": [
+    {
+      "attribute": "tracks",
+      "from_node": "badajoz",
+      "to_node": "frontera-badajoz-elvas",
+      "value": 1,
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-16",
+      "note": "Mapa 3. Vía única de ancho ibérico hasta la frontera."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "badajoz",
+      "to_node": "frontera-badajoz-elvas",
+      "value": 120,
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-16",
+      "note": "Mapa 3. Límite de la línea 508, sin atribuirlo a cada tren."
+    },
+    {
+      "attribute": "proteccion_tren",
+      "from_node": "badajoz",
+      "to_node": "frontera-badajoz-elvas",
+      "value": "asfa",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-16",
+      "note": "Mapa 4. La línea 508 cuenta con ASFA."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "badajoz",
+      "to_node": "frontera-badajoz-elvas",
+      "value": "bt",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-16",
+      "note": "Mapa 4. Bloqueo telefónico entre Badajoz y la frontera."
+    },
+    {
+      "attribute": "mando",
+      "from_node": "badajoz",
+      "to_node": "frontera-badajoz-elvas",
+      "value": "sin_ctc",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-16",
+      "note": "Mapa 4. El bloqueo telefónico figura sin control de tráfico centralizado."
+    }
+  ],
+  "corridor_filter": {
+    "description": "Los regionales que unen Badajoz y Elvas salen de España por la línea 508 en ambos sentidos.",
+    "min_node_stops": 2
+  },
+  "route_overrides": [
+    {
+      "id": "raiano-badajoz-elvas",
+      "description": "Entre Badajoz y Elvas se recorre la 508 hasta la frontera, en ambos sentidos. Elvas es la primera estación en Portugal.",
+      "consecutive_stop_ids": [
+        "37606",
+        "94_57497"
+      ],
+      "from_stop_id": "37606",
+      "to_stop_id": "94_57497"
+    }
+  ],
+  "stop_mappings": {
+    "37606": {
+      "node": "badajoz"
+    },
+    "94_57497": {
+      "exits": [
+        "frontera-badajoz-elvas"
+      ],
+      "track_km": 10.715
+    },
+    "94_34009": {
+      "exits": [
+        "frontera-badajoz-elvas"
+      ]
+    }
+  }
+}

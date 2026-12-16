@@ -1052,6 +1052,14 @@
         "VF1": "FGC-VF"
       },
       "train_number_field": "route_departure"
+    },
+    {
+      "file": "raw/cp/gtfs_cp_raiano_2026-12-16.zip",
+      "operator_id": "cp",
+      "source_id": "cp-raiano",
+      "retrieved_on": "2026-12-16",
+      "product": "Regional",
+      "names_stops": false
     }
   ],
   "sources": [
@@ -4335,7 +4343,7 @@
       "license": "© Administrador de infraestructuras ferroviarias. Cualquier uso con la mención de autoría indicada en la ficha",
       "license_url": "https://www.arcgis.com/home/item.html?id=4ec7c0fb3cab42b0b488d65e65eeb7aa",
       "retrieved_on": "2026-12-16",
-      "coverage": "Ejes ferroviarios y extremos de los tramos según la tramificación común. En la línea 050 se toma el interior del túnel del tramo 120500290, entre Girona y Figueres-Vilafant. Las líneas 620 y 630 siguen los tramos 036200010 y 026300010 a 026300030.",
+      "coverage": "Ejes ferroviarios y extremos de los tramos según la tramificación común. En la línea 050 se toma el interior del túnel del tramo 120500290, entre Girona y Figueres-Vilafant. Las líneas 620 y 630 siguen los tramos 036200010 y 026300010 a 026300030. En la 508 se usa el tramo 045080010 desde Badajoz a la frontera portuguesa.",
       "notes": "Servicio geográfico de Adif. Se conservan las 1.176 entidades de la consulta en WGS84. La geometría bajo tierra es una referencia cartográfica. No acredita velocidades ni la ubicación de cada una de las vías. Consulta original en https://services7.arcgis.com/XTupIrLX53AjaJqO/arcgis/rest/services/Tramos_en_servicio_Adif_p%C3%BAblico/FeatureServer/0/query?where=1%3D1&outFields=*&orderByFields=FID&returnGeometry=true&outSR=4326&geometryPrecision=7&f=geojson",
       "file": "raw/adif/tramos_2026-12-16.geojson.gz"
     },
@@ -4598,6 +4606,40 @@
       "coverage": "Desde el límite con Adif hasta La Pobla de Segur. En Lleida se completa el trazado con el tramo 022060002 de Adif.",
       "notes": "Formas 100060 y 200060 del GTFS de FGC, que recorren la misma línea en sentidos opuestos. Se recorta la primera en la proyección del límite A7510 de Adif en ETRS89 UTM 31N. Se unen los extremos a 30 cm de distancia.",
       "file": "raw/fgc/trazado_rl2_2026-12-16.geojson"
+    },
+    {
+      "id": "cp-raiano",
+      "name": "Regional Raiano entre Badajoz y Elvas, calendario y parada en Portugal",
+      "publisher": "Comboios de Portugal",
+      "url": "https://publico.cp.pt/gtfs/gtfs.zip",
+      "license": "Sem licença - Sem contrato, según el catálogo portugués. Solo se anotan los hechos del servicio transfronterizo.",
+      "retrieved_on": "2026-12-16",
+      "coverage": "Selección de los cuatro trenes diarios entre Badajoz y Elvas. Se conserva la cabecera de Entroncamento y se omiten las paradas intermedias en Portugal. La parada española se completa con el cuadro fechado. Todas las horas se dan en hora peninsular española.",
+      "notes": "SHA-256 del documento consultado 51a83140e2e037d621a1b8320a6c7c86982bbb76a80aaf4edf15c81a770ab560. Selección propia de datos de hecho de los cuatro regionales. Las horas de Elvas conservan los segundos del GTFS. Se cita por separado el cuadro de CP que acredita las horas de Badajoz.",
+      "license_url": "https://nap-portugal.imt-ip.pt/nap/multimodalsupplydetail/176",
+      "file": "raw/cp/gtfs_cp_raiano_2026-12-16.zip"
+    },
+    {
+      "id": "cp-linha-leste",
+      "name": "Horarios de la Linha do Leste y del Regional Raiano",
+      "publisher": "Comboios de Portugal",
+      "url": "https://www.cp.pt/info/documents/d/cp/comboios-regionais-linha-leste-badajoz?download=true",
+      "license": "Solo consulta. No se redistribuye el documento.",
+      "retrieved_on": "2026-12-16",
+      "coverage": "Página 1, vigente desde el 13 de diciembre de 2026. Las horas de Badajoz figuran en hora peninsular española.",
+      "notes": "SHA-256 del documento consultado 9cd9c07d594740d1acd42118509090dfc15e25d604830086d889eacbd01e68cf.",
+      "file": "raw/cp/cp-linha-leste_2026-12-16.json"
+    },
+    {
+      "id": "ip-elvas-2027",
+      "name": "Directorio de red de 2027, primera adenda",
+      "publisher": "Infraestruturas de Portugal",
+      "url": "https://servicos.infraestruturasdeportugal.pt/sites/default/files/1%C2%AA%20Adenda%20Diretorio%20da%20Rede%202027_signed.pdf",
+      "license": "Solo consulta. No se redistribuye el documento.",
+      "retrieved_on": "2026-12-16",
+      "coverage": "Página 22. La frontera queda a 10,715 km de la estación de Elvas. Para el tramo español se toma la longitud de Adif.",
+      "notes": "SHA-256 del documento consultado 652ec8ee1b95e2f11a53c1bc85781b0d87fb2af3aa22911411c03672c15e657e.",
+      "file": "raw/cp/ip-elvas-2027_2026-12-16.json"
     }
   ]
 }
