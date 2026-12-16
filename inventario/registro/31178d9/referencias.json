@@ -1,0 +1,204 @@
+{
+  "commit": "31178d97d813bb19f71d9cf6323e878149fb114e",
+  "consultado": "2026-12-16T23:16:27.286Z",
+  "nodes": [
+    {
+      "date": "2026-11-20",
+      "id": "orduna",
+      "code": "13100",
+      "kind": "referencia",
+      "calls": [],
+      "destinations": []
+    },
+    {
+      "date": "2026-11-20",
+      "id": "el-barrial-centro-comercial-pozuelo",
+      "code": "10010",
+      "kind": "referencia",
+      "calls": [],
+      "destinations": []
+    },
+    {
+      "date": "2026-11-20",
+      "id": "majadahonda",
+      "code": "10007",
+      "kind": "referencia",
+      "calls": [],
+      "destinations": []
+    },
+    {
+      "date": "2026-12-18",
+      "id": "orduna",
+      "code": "13100",
+      "kind": "referencia",
+      "calls": [],
+      "destinations": []
+    },
+    {
+      "date": "2026-12-18",
+      "id": "el-barrial-centro-comercial-pozuelo",
+      "code": "10010",
+      "kind": "referencia",
+      "calls": [],
+      "destinations": []
+    },
+    {
+      "date": "2026-12-18",
+      "id": "majadahonda",
+      "code": "10007",
+      "kind": "referencia",
+      "calls": [],
+      "destinations": []
+    },
+    {
+      "date": "2026-12-20",
+      "id": "orduna",
+      "code": "13100",
+      "kind": "referencia",
+      "calls": [],
+      "destinations": []
+    },
+    {
+      "date": "2026-12-20",
+      "id": "el-barrial-centro-comercial-pozuelo",
+      "code": "10010",
+      "kind": "referencia",
+      "calls": [],
+      "destinations": []
+    },
+    {
+      "date": "2026-12-20",
+      "id": "majadahonda",
+      "code": "10007",
+      "kind": "referencia",
+      "calls": [],
+      "destinations": []
+    },
+    {
+      "date": "2027-01-14",
+      "id": "orduna",
+      "code": "13100",
+      "kind": "referencia",
+      "calls": [],
+      "destinations": []
+    },
+    {
+      "date": "2027-01-14",
+      "id": "el-barrial-centro-comercial-pozuelo",
+      "code": "10010",
+      "kind": "referencia",
+      "calls": [],
+      "destinations": []
+    },
+    {
+      "date": "2027-01-14",
+      "id": "majadahonda",
+      "code": "10007",
+      "kind": "referencia",
+      "calls": [],
+      "destinations": []
+    }
+  ],
+  "segments": [
+    {
+      "id": "enlace-principe-pio-pinar:pozuelo:el-barrial-centro-comercial-pozuelo",
+      "date": "2026-12-18",
+      "from_id": "pozuelo",
+      "to_id": "las-rozas",
+      "segment_ids": [
+        "enlace-principe-pio-pinar:pozuelo:el-barrial-centro-comercial-pozuelo",
+        "enlace-principe-pio-pinar:el-barrial-centro-comercial-pozuelo:majadahonda",
+        "enlace-principe-pio-pinar:majadahonda:las-rozas"
+      ],
+      "pasos": 0
+    },
+    {
+      "id": "enlace-principe-pio-pinar:el-barrial-centro-comercial-pozuelo:majadahonda",
+      "date": "2026-12-18",
+      "from_id": "pozuelo",
+      "to_id": "las-rozas",
+      "segment_ids": [
+        "enlace-principe-pio-pinar:pozuelo:el-barrial-centro-comercial-pozuelo",
+        "enlace-principe-pio-pinar:el-barrial-centro-comercial-pozuelo:majadahonda",
+        "enlace-principe-pio-pinar:majadahonda:las-rozas"
+      ],
+      "pasos": 0
+    },
+    {
+      "id": "enlace-principe-pio-pinar:majadahonda:las-rozas",
+      "date": "2026-12-18",
+      "from_id": "pozuelo",
+      "to_id": "las-rozas",
+      "segment_ids": [
+        "enlace-principe-pio-pinar:pozuelo:el-barrial-centro-comercial-pozuelo",
+        "enlace-principe-pio-pinar:el-barrial-centro-comercial-pozuelo:majadahonda",
+        "enlace-principe-pio-pinar:majadahonda:las-rozas"
+      ],
+      "pasos": 0
+    },
+    {
+      "id": "miranda-bilbao:miranda-de-ebro:orduna",
+      "date": "2026-12-18",
+      "tracks": 1,
+      "trenes": [
+        "00280",
+        "00283",
+        "00437",
+        "00438",
+        "04186",
+        "04187",
+        "04267",
+        "04366"
+      ]
+    },
+    {
+      "id": "miranda-bilbao:orduna:llodio",
+      "date": "2026-12-18",
+      "tracks": 2,
+      "trenes": [
+        "00280",
+        "00283",
+        "00437",
+        "00438",
+        "04186",
+        "04187",
+        "04267",
+        "04366"
+      ]
+    }
+  ],
+  "simulations": [
+    {
+      "date": "2026-12-18",
+      "start": "00:00",
+      "end": "23:59",
+      "segment_id": "miranda-bilbao:miranda-de-ebro:orduna",
+      "afectados": [
+        "00280",
+        "00283",
+        "00437",
+        "00438",
+        "04186",
+        "04187",
+        "04267",
+        "04366"
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "start": "00:00",
+      "end": "23:59",
+      "segment_id": "miranda-bilbao:orduna:llodio",
+      "afectados": [
+        "00280",
+        "00283",
+        "00437",
+        "00438",
+        "04186",
+        "04187",
+        "04267",
+        "04366"
+      ]
+    }
+  ]
+}

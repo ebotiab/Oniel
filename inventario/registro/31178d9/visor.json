@@ -1,0 +1,115 @@
+{
+  "commit": "31178d97d813bb19f71d9cf6323e878149fb114e",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-17T00:15:58+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-16T23:16:27.395Z",
+    "fin": "2026-12-16T23:17:06.846Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1329,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/",
+        "identificador": "mapa",
+        "t": 1372,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/nodo/orduna",
+        "codigo": "13100",
+        "nombre": "Orduña",
+        "referencia": true
+      },
+      {
+        "ruta": "/nodo/el-barrial-centro-comercial-pozuelo",
+        "codigo": "10010",
+        "nombre": "El Barrial-Centro Comercial Pozuelo",
+        "referencia": true
+      },
+      {
+        "ruta": "/nodo/majadahonda",
+        "codigo": "10007",
+        "nombre": "Majadahonda",
+        "referencia": true
+      },
+      {
+        "ruta": "/tramo/enlace-principe-pio-pinar:el-barrial-centro-comercial-pozuelo:majadahonda/cierre",
+        "identificador": "cierre-estaciones",
+        "t": 1119,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "tiles.openfreemap.org net::ERR_ABORTED": 4
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 28
+  },
+  "movil": {
+    "inicio": "2026-12-16T23:17:06.944Z",
+    "fin": "2026-12-16T23:17:44.851Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 876,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/",
+        "identificador": "mapa",
+        "t": 984,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/nodo/orduna",
+        "codigo": "13100",
+        "nombre": "Orduña",
+        "referencia": true
+      },
+      {
+        "ruta": "/nodo/el-barrial-centro-comercial-pozuelo",
+        "codigo": "10010",
+        "nombre": "El Barrial-Centro Comercial Pozuelo",
+        "referencia": true
+      },
+      {
+        "ruta": "/nodo/majadahonda",
+        "codigo": "10007",
+        "nombre": "Majadahonda",
+        "referencia": true
+      },
+      {
+        "ruta": "/tramo/enlace-principe-pio-pinar:el-barrial-centro-comercial-pozuelo:majadahonda/cierre",
+        "identificador": "cierre-estaciones",
+        "t": 1355,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {},
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 25
+  }
+}
