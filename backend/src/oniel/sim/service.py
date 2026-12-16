@@ -9,7 +9,7 @@ from typing import Any
 import asyncpg
 import logfire
 
-from oniel.domain.availability import missing_ids, segment_operators, unavailable
+from oniel.domain.availability import availability, missing_ids, segment_operators
 from oniel.domain.schemas import (
     ClosureRequest,
     ClosureResult,
@@ -190,18 +190,22 @@ async def simulate_closure(
         )
         running = segment_operators(await fetch_lines(conn), segment.line_id, segment.id)
         datasets = await fetch_datasets(conn)
-        gaps = unavailable(datasets, req.date)
+        days = [availability(datasets, req.date)]
         if window.end_s > DAY_S:
-            gaps.extend(unavailable(datasets, req.date + dt.timedelta(days=1)))
-        missing = missing_ids(gaps, running)
+            days.append(availability(datasets, req.date + dt.timedelta(days=1)))
+        missing = missing_ids((d for day in days for d in day.missing), running)
+        partial = missing_ids((d for day in days for d in day.partial), running)
+        operators = await fetch_operators(conn)
         warnings = [
-            f"Horario no disponible para {o.name} en toda o parte de la franja. El resultado solo incluye los horarios disponibles."
-            for o in await fetch_operators(conn)
-            if o.id in missing
+            f"Horario {state} para {o.name} en toda o parte de la franja. El resultado solo incluye los horarios disponibles."
+            for state, ids in (("no disponible", missing), ("parcial", partial))
+            for o in operators
+            if o.id in ids
         ]
         return ClosureResult(
             request=req,
             missing_operator_ids=missing,
+            partial_operator_ids=partial,
             segment=segment,
             window_label=f"{req.date.strftime('%d/%m/%Y')} de {req.start.strftime('%H:%M')} a {end_label}",
             counts=dict(counts),
@@ -214,7 +218,7 @@ async def simulate_closure(
                 *warnings,
                 *(
                     await timetable_credits(conn, used_timetables)
-                    if used_timetables or not missing
+                    if used_timetables or not (missing or partial)
                     else []
                 ),
                 *CAVEATS,

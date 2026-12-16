@@ -79,7 +79,7 @@ export function LineOverview({ notice, network, coverage, detail, lineId, onShow
           </p>
         )}
         {notice}
-        <TimetableNotice ids={faltan} operators={operadores} date={dia} />
+        <TimetableNotice ids={faltan} partial={detail?.partial_operator_ids} operators={operadores} date={dia} />
         {detail === null && <p className="aviso">Detalle de la línea no disponible.</p>}
         {detail && !compatible && <p className="aviso">Horarios no disponibles para esta consulta.</p>}
         <Plegable>

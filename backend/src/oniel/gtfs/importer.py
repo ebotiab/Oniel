@@ -21,6 +21,8 @@ import asyncpg
 import logfire
 
 from oniel.db.pool import fetch_int
+from oniel.domain.availability import calendar_limits
+from oniel.domain.schemas import CalendarLimit
 from oniel.gtfs.reader import GtfsFeed, GtfsTrip, read_feed, rename_stops
 from oniel.gtfs.trips import (
     LoadedLine,
@@ -101,6 +103,7 @@ async def upsert_dataset(
     retrieved_on: dt.date,
     valid_from: dt.date,
     valid_to: dt.date,
+    limits: tuple[CalendarLimit, ...],
 ) -> tuple[str, bool]:
     """Crea el conjunto de datos de un fichero o reutiliza el que ya tiene su SHA-256.
 
@@ -108,12 +111,13 @@ async def upsert_dataset(
     si otro fichero distinto de la misma fuente y el mismo día ya lo ocupa, se le añade el
     principio del SHA-256.
     """
+    observations = [item.model_dump(mode="json") for item in limits]
     existing: str | None = await conn.fetchval("SELECT id FROM datasets WHERE sha256 = $1", sha256)
     if existing is not None:
         await conn.execute(
             """
             UPDATE datasets SET source_id=$2, operator_id=$3, file=$4, retrieved_on=$5, valid_from=$6,
-                                valid_to=$7, imported_at=now()
+                                valid_to=$7, calendar_limits=$8, imported_at=now()
             WHERE id=$1
             """,
             existing,
@@ -123,6 +127,7 @@ async def upsert_dataset(
             retrieved_on,
             valid_from,
             valid_to,
+            observations,
         )
         return existing, True
     dataset_id = f"{source_id}-{retrieved_on.isoformat()}"
@@ -130,8 +135,8 @@ async def upsert_dataset(
         dataset_id = f"{dataset_id}-{sha256[:8]}"
     await conn.execute(
         """
-        INSERT INTO datasets (id, source_id, operator_id, file, sha256, retrieved_on, valid_from, valid_to)
-        VALUES ($1,$2,$3,$4,$5,$6,$7,$8)
+        INSERT INTO datasets (id, source_id, operator_id, file, sha256, retrieved_on, valid_from, valid_to, calendar_limits)
+        VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9)
         """,
         dataset_id,
         source_id,
@@ -141,6 +146,7 @@ async def upsert_dataset(
         retrieved_on,
         valid_from,
         valid_to,
+        observations,
     )
     return dataset_id, False
 
@@ -308,6 +314,9 @@ async def import_gtfs(
                 retrieved_on=retrieved,
                 valid_from=feed.feed_start,
                 valid_to=feed.feed_end,
+                limits=calendar_limits(
+                    source_id, feed.feed_start, feed.feed_end, feed.daily_numbers()
+                ),
             )
             await conn.execute("DELETE FROM services WHERE dataset_id = $1", dataset_id)
             await _insert_services(conn, plans.values(), feed, dataset_id, operator_id, run_id)

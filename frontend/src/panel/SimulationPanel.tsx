@@ -6,7 +6,7 @@ import type { ClosureResult, ClosureStatus, InterruptionOut, Operator, RouteLeg,
 import { TimetableNotice } from './TimetableNotice'
 import { formatDateLong, mainSourceLabel } from '../app/annotations'
 import type { Franja } from '../app/meta'
-import { formatKm, shortStop, todayIso } from '../app/state'
+import { horarioIncompleto, formatKm, shortStop, todayIso } from '../app/state'
 import { StatusBadge } from './KindBadge'
 import { StationClosureLinks } from './StationClosureLinks'
 import { STATUS } from './labels'
@@ -154,9 +154,19 @@ function TimedSimulation({ segment, operators, referenceDate, feedStart, feedEnd
 
       {result && (
         <div className="resultado" data-testid="sim-resultado" aria-live="polite">
-          <TimetableNotice ids={result.missing_operator_ids} operators={operators} />
-          {result.missing_operator_ids?.length && !result.items.length ? (
-            <p className="resumen">Los horarios disponibles no permiten determinar cuántos trenes se verían afectados.</p>
+          <TimetableNotice ids={result.missing_operator_ids} partial={result.partial_operator_ids} operators={operators} />
+          {horarioIncompleto(result) && !affected ? (
+            <p className="resumen">
+              Los horarios disponibles no permiten determinar cuántos trenes se verían afectados en total.
+              {result.items.length > 0 && (
+                <>
+                  {result.items.length === 1
+                    ? ' El único tren considerado no figura como afectado'
+                    : ` De los ${result.items.length} trenes considerados, ninguno figura como afectado`} por el cierre del {result.window_label}.
+                  {result.counts.indeterminado ? ` Quedan ${result.counts.indeterminado} ${result.counts.indeterminado === 1 ? 'caso indeterminado' : 'casos indeterminados'}.` : ''}
+                </>
+              )}
+            </p>
           ) : <p className="resumen">
             <strong>{affected}</strong> {affected === 1 ? 'tren afectado' : 'trenes afectados'} de {result.items.length} considerados en el cierre del{' '}
             {result.window_label}
@@ -203,7 +213,7 @@ function TimedSimulation({ segment, operators, referenceDate, feedStart, feedEnd
               )}
             </aside>
           )}
-          {(!result.missing_operator_ids?.length || result.items.length > 0) && <ul className="contadores">
+          {(!horarioIncompleto(result) || result.items.length > 0) && <ul className="contadores">
             {ORDER.map((s) => (
               <li key={s} className={STATUS[s].cls}>
                 <strong className="datos">{result.counts[s]}</strong> {STATUS[s].plural.toLowerCase()}
