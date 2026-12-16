@@ -1,0 +1,65 @@
+{
+  "escritorio": {
+    "inicio": "2026-12-16T13:44:56.154Z",
+    "fin": "2026-12-16T13:45:24.646Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1279,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/",
+        "identificador": "lista-lineas",
+        "t": 2235,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "resaltado": {
+      "teclado": true,
+      "zonas": 9,
+      "ms": 5158,
+      "filas": 58,
+      "tramo": "https://oniel.vercel.app/tramo/manzanares-ciudad-real:daimiel:almagro"
+    },
+    "errores": [],
+    "ok": true
+  },
+  "movil": {
+    "inicio": "2026-12-16T13:45:25.219Z",
+    "fin": "2026-12-16T13:45:45.915Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 944,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/",
+        "identificador": "lista-lineas",
+        "t": 952,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "resaltado": {
+      "teclado": true,
+      "zonas": 9,
+      "ms": 1070,
+      "filas": 58,
+      "tramo": "https://oniel.vercel.app/tramo/manzanares-ciudad-real:daimiel:almagro"
+    },
+    "errores": [],
+    "ok": true
+  },
+  "visor": "e9b2467225f8e2adef815566a626dc7e24083e16",
+  "api": "afa5c16877402a8b491d261e77945dc026069213",
+  "ci": "https://github.com/ebotiab/Oniel/actions/runs/49809106829",
+  "ficheros_sin_cambios": 59,
+  "medición": "En una sesión por pantalla se abre la lista, se comprueba el resalte con el teclado y se despliegan todas las zonas. El tiempo en milisegundos se refiere únicamente a la apertura de las zonas en orden con ratón o toque. Después se elige la línea y el tramo."
+}
