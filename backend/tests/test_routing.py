@@ -184,6 +184,7 @@ def test_graph_joins_the_lines_at_their_shared_nodes(graph: Graph, network: Red)
             + 2  # vías de distinto ancho de Portbou al límite internacional
             + 18  # la RL2 desde Lleida-Pirineus hasta La Pobla, incluido el cambio de gestor
             + 1  # la 508 desde Badajoz a la frontera con Portugal
+            + 1  # la 024 entre las bifurcaciones Blancales y Yeles
         )
     )
     # un nodo común a dos líneas es uno solo, con un kilómetro en cada una
@@ -296,19 +297,18 @@ def test_by_default_routes_are_not_capped_by_lines_but_by_length(graph: Graph) -
         260.5,
         558.0,  # por Cuenca hasta Albacete y vuelta por Alcázar de San Juan y Manzanares
         613.5,
-        # (el mismo al revés, por Alcázar a Albacete y vuelta por Cuenca, ya no sale: en Torrejón
-        # de Velasco las vías no dejan girar hacia Ciudad Real, y la estación en la que invertir
-        # la marcha es la de salida)
+        # El sentido inverso al de 558 km puede continuar desde Cuenca por la 024.
+        # Sigue prohibido girar en Torrejón de Velasco para volver hacia Ciudad Real.
+        700.4,  # desde Alcázar hacia Albacete, Cuenca y la curva de Yeles
         841.1,  # por València, Xàtiva, Almansa, Albacete y Alcázar
         885.6,  # por Linares-Baeza, Moreda, Granada, Antequera y Córdoba
         910.9,  # por Cuenca, Albacete y Alcázar, y de allí por Linares-Baeza y Córdoba
         # los siguientes encadenan siete líneas o más: con el tope de cinco pasos de una línea a
         # otra que hubo hasta noviembre de 2026 no salían
         982.8,  # por Cuenca, València, Xàtiva, Alicante, Albacete, Alcázar y Manzanares
+        983.5,  # por Alcázar, València, Cuenca y Yeles
         1106.7,  # por Zaragoza, Haro, Miranda y Valladolid antes de volver a Madrid
-        1145.9,
-        1176.6,  # por Pamplona y el enlace directo a Vitoria
-        1177.7,  # por Pamplona con inversión en Altsasu
+        1125.2,  # por Alcázar, Alicante, València, Cuenca y Yeles
     ]
     # sin tope de líneas no queda ninguna pareja de estaciones unidas sin recorrido: de
     # Madrid-Puerta de Atocha a Bilbao se encadenan seis líneas desde que el túnel de Atocha a
@@ -614,6 +614,7 @@ def test_no_route_turns_a_corner_of_the_link_triangle(graph: Graph) -> None:
     Atocha a Chamartín, que cierra el suyo con las dos líneas de alta velocidad que se juntan en
     la bifurcación de Torrejón de Velasco."""
     assert graph.link_of == {
+        "enlace-blancales-yeles": LAV_VALENCIA,
         "enlace-conxo": "eje-atlantico",
         "enlace-altsasu-vitoria": "pamplona-altsasu",
         "enlace-gobantes-bobadilla": LAV_GRANADA,
@@ -636,6 +637,9 @@ def test_no_route_turns_a_corner_of_the_link_triangle(graph: Graph) -> None:
     }
     tunnel = "enlace-atocha-chamartin"
     assert {s: n for s, (link, n) in all_sides.items() if link != "enlace-monforte-del-cid"} == {
+        "enlace-blancales-yeles:bif-blancales:bif-yeles": 0,
+        f"{LAV_VALENCIA}:bif-torrejon-de-velasco:bif-blancales": 2,
+        f"{LAV}:bif-torrejon-de-velasco:bif-yeles": 1,
         "enlace-altsasu-vitoria:bif-km-231-5:bif-altsasu": 0,
         "vitoria-irun:bif-altsasu:altsasu": 1,
         "pamplona-altsasu:bif-km-231-5:altsasu": 2,
@@ -952,28 +956,33 @@ def test_detours_of_a_closure_between_madrid_and_ciudad_real(graph: Graph) -> No
     assert (long.route.length_km, long.closed_line_length_km) == (440.7, 343.6)
     # El nuevo anillo por Haro añade rodeos largos. Sin filtrar por proporción
     # se muestran los doce más cortos de todos los candidatos.
-    assert found.omitted == 1540
-    assert closure_detours(graph, URDA_CIUDAD_REAL, max_ratio=None).omitted == 1530
+    assert found.omitted == 1549
+    assert closure_detours(graph, URDA_CIUDAD_REAL, max_ratio=None).omitted == 1539
     everything = closure_detours(graph, URDA_CIUDAD_REAL, max_ratio=None).detours
     assert [d.route.length_km for d in everything] == [
         260.5,
         440.7,
         529.2,
+        530.6,
         698.3,
         709.4,
+        710.7,
         812.4,
+        813.7,
         954.1,
+        955.4,
         967.0,
-        992.5,
-        1134.2,
-        1237.5,
-        1250.2,
     ]
     assert (
         LAV_ALICANTE in everything[2].route.line_ids
-        and LAV_ALICANTE in everything[7].route.line_ids
+        and LAV_ALICANTE in everything[11].route.line_ids
     )
-    by_granada = everything[3]
+    assert [
+        i
+        for i, d in enumerate(everything)
+        if "enlace-blancales-yeles:bif-blancales:bif-yeles" in d.route.segment_ids
+    ] == [3, 6, 8, 10]
+    by_granada = everything[4]
     assert by_granada.route.line_ids == BY_GRANADA
     assert (by_granada.route.from_node_id, by_granada.route.to_node_id) == (MADRID, "bif-malaga")
     assert (by_granada.route.length_km, by_granada.closed_line_length_km) == (698.3, 358.0)
@@ -1034,10 +1043,10 @@ def test_closure_between_almagro_and_ciudad_real_goes_round_through_madrid(graph
     assert [d.route.length_km for d in everything] == [
         366.9,
         417.4,
-        664.3,
+        602.7,
         689.5,
-        947.5,
-        1089.1,
+        885.9,
+        1027.5,
         1302.8,
         1342.0,
         1343.9,
@@ -1057,7 +1066,7 @@ def test_other_closures_of_the_scenario_also_cut_the_detours(graph: Graph) -> No
     assert conventional.route.line_ids == [CONV]
     # la vuelta por Granada, las dos que salen de Torrejón de Velasco por Cuenca y Albacete y
     # las cuatro que dan la vuelta por Barcelona y la costa, por Camp de Tarragona o por Tarragona
-    assert found.omitted == 1027
+    assert found.omitted == 1033
 
 
 def test_alternatives_of_a_closure_keep_the_single_line_wording(graph: Graph) -> None:
@@ -1067,7 +1076,7 @@ def test_alternatives_of_a_closure_keep_the_single_line_wording(graph: Graph) ->
     # no se listan las dos vueltas por Granada hasta la bifurcación de Málaga ni las dos que
     # salen de Torrejón de Velasco por Cuenca y Albacete, ni las dos que dan la vuelta por
     # Barcelona y la costa, por Camp de Tarragona o por Tarragona
-    assert omitted == 1028
+    assert omitted == 1034
     assert (one_line.line_id, one_line.line_ids) == (CONV, [CONV])
     assert (one_line.from_node_id, one_line.to_node_id) == (MADRID, CORDOBA)
     assert (one_line.length_km, one_line.closed_line_length_km) == (440.7, 343.6)
@@ -1261,6 +1270,15 @@ def _parity_cases(graph: Graph) -> dict[str, Any]:
             f";v~{MZCR}:almagro:ciudad-real~95",
             "max_changes": 2,
             "max_ratio": None,
+        },
+        # La 024 une las dos líneas sin entrar en Atocha. Un cierre deja la ruta por Alcázar.
+        {"from": "cuenca-fernando-zobel", "to": CIUDAD_REAL, "scenario": "", **DEFAULTS},
+        {"from": CIUDAD_REAL, "to": "cuenca-fernando-zobel", "scenario": "", **DEFAULTS},
+        {
+            "from": "cuenca-fernando-zobel",
+            "to": CIUDAD_REAL,
+            "scenario": "c~enlace-blancales-yeles:bif-blancales:bif-yeles",
+            **DEFAULTS,
         },
         # el criterio por defecto, el del comparador: sin tope útil de líneas y hasta el doble
         {"from": MADRID, "to": CORDOBA, "scenario": "", **DEFAULTS},

@@ -580,6 +580,7 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
         + 2  # accesos de Portbou a la frontera
         + 1  # regionales de Lleida a La Pobla de Segur
         + 1  # Regional Raiano en la 508
+        + 1  # el enlace de la 024, de Blancales a Yeles
     )
     # los 9 y los 8 son los tramos de la línea de Albacete a Alicante y de la de Monforte del Cid
     # a Murcia; los 35, los de la de Valencia a Camp de Tarragona; los 5, la de Madrid a
@@ -641,6 +642,7 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
         + 2  # los dos tramos de Portbou
         + 18  # de Lleida a La Pobla de Segur, incluido el acceso por la 206
         + 1  # Badajoz a la frontera portuguesa
+        + 1  # enlace de Blancales a Yeles
     )
     assert c["services"] == trips + 47 + 22
     # (los 267 de la convencional son los de los trenes de la línea de Extremadura entre
@@ -688,6 +690,7 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
     renfe_passes += 172 + 996  # interior de la 122 y acceso salmantino
     renfe_passes += 153 * 8  # los mismos 153 regionales en los ocho tramos del nuevo acceso
     renfe_passes += 141 + 48 + 36  # Pamplona–Altsasu y su enlace hacia Vitoria
+    renfe_passes += 4  # dos variantes por sentido del AVE de Valencia a Sevilla por la 024
     renfe_passes -= 4  # Intercity de Huelva en Santa Justa por la 400 y el cambiador
     assert (
         c["service_segment_passes"] == renfe_passes + 306 + 128 + 420 + 35 + 268 + 86 + 51 + 40 + 5
@@ -893,6 +896,7 @@ async def test_network_endpoint(client: httpx.AsyncClient) -> None:
         + 2  # los dos tramos de Portbou
         + 18  # de Lleida a La Pobla de Segur, incluido el acceso por la 206
         + 1  # Badajoz a la frontera portuguesa
+        + 1  # enlace de Blancales a Yeles
     )
     assert data["connection_features"]["features"]
     # la conexión a trazos Manzanares–Ciudad Real desaparece: ahora es una línea cargada, y de
@@ -1082,6 +1086,7 @@ async def test_network_endpoint(client: httpx.AsyncClient) -> None:
         "portbou-estandar",
         "lleida-la-pobla",
         "badajoz-elvas",
+        "enlace-blancales-yeles",
     ]
     # Los accesos de Planetario y El Chaparral ya tienen vía propia en el índice.
     assert "conv-madrid-extremadura" not in connections
@@ -1210,6 +1215,7 @@ async def test_segments_carry_their_attributes_with_source_and_date(
         + 2  # los dos tramos de Portbou
         + 18  # de Lleida a La Pobla de Segur, incluido el acceso por la 206
         + 1  # Badajoz a la frontera portuguesa
+        + 1  # enlace de Blancales a Yeles
     )
     # la velocidad declarada, solo donde OpenStreetMap no la trae o la trae mal: tres tramos de
     # la alta velocidad de Barcelona, a la salida de Zaragoza y a la entrada y la salida de
@@ -1224,6 +1230,7 @@ async def test_segments_carry_their_attributes_with_source_and_date(
         "portbou-iberico:portbou:frontera-portbou-iberico": 40,
         "portbou-estandar:portbou:frontera-portbou-estandar": 40,
         "badajoz-elvas:badajoz:frontera-badajoz-elvas": 120,
+        "enlace-blancales-yeles:bif-blancales:bif-yeles": 160,
         # El cuadro de FGC acaba en Santa Linya. Se conservan sin dato los siete tramos al norte.
         "lleida-la-pobla:lleida-pirineus:limite-adif-fgc": 60,
         "lleida-la-pobla:limite-adif-fgc:poligon-industrial-del-segre": 60,
@@ -1708,7 +1715,7 @@ async def test_closure_of_an_interrupted_segment_says_so(client: httpx.AsyncClie
     # doble: no se listan, se cuentan)
     by_manzanares, alt = res["alternatives"]
     # con las cuatro vueltas por Barcelona y la costa y las que pasan por Xàtiva
-    assert res["omitted_alternatives"] == 1028
+    assert res["omitted_alternatives"] == 1034
     assert alt["line_ids"] == ["convencional-madrid-alcazar-cordoba"]
     assert by_manzanares["line_ids"] == [MZCR, CONV]
     assert [i["id"] for i in by_manzanares["interruptions"]] == [WORKS_CUT]
@@ -1732,7 +1739,7 @@ async def test_closure_before_the_interruptions_has_no_notes(client: httpx.Async
     res = r.json()
     assert res["interruptions"] == []
     assert not any("interrupción real" in c for c in res["caveats"])
-    assert (len(res["alternatives"]), res["omitted_alternatives"]) == (2, 1028)
+    assert (len(res["alternatives"]), res["omitted_alternatives"]) == (2, 1034)
     for alt in res["alternatives"]:
         assert alt["interruptions"] == [] and "no está disponible" not in alt["note"]
 
@@ -2037,6 +2044,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
             + 3  # cuadro de la R17, correspondencias en Tarragona y ficha de la RT2
             + 4  # OSM, IGN y dos recortes de los accesos de Portbou
             + 5  # GTFS de FGC, cuadro, trazado, consigna y velocidades
+            + 2  # cánones de Adif AV y atributos de la 024 en OpenStreetMap
             + 3  # selección del Raiano, cuadro y directorio de red portugués
             + 8  # siete tablas de SNCF Réseau y su declaración sobre la red
             + 1  # cuadro regional de la R11
@@ -2156,6 +2164,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
         "portbou-estandar",
         "lleida-la-pobla",
         "badajoz-elvas",
+        "enlace-blancales-yeles",
     ]
     # la cobertura dice de qué conjunto de datos salen las cifras y el día de referencia
     # un conjunto por fuente de horarios: el de Ouigo y el de Renfe
@@ -2251,6 +2260,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
         "portbou-estandar": ["sncf"],
         "lleida-la-pobla": ["fgc"],
         "badajoz-elvas": ["cp"],
+        "enlace-blancales-yeles": ["renfe"],
         "logrono-miranda": ["renfe"],
     }
     assert (
@@ -2810,7 +2820,7 @@ async def test_closure_hand_case(client: httpx.AsyncClient) -> None:
     # los dos que salen de la bifurcación de Torrejón de Velasco por Cuenca y Albacete y vuelven
     # por Alcázar de San Juan (709,4 y 967,0 km)
     # con las cuatro vueltas por Barcelona y la costa y las que pasan por Xàtiva
-    assert res["omitted_alternatives"] == 1028
+    assert res["omitted_alternatives"] == 1034
     assert [a["line_id"] for a in alt] == [CONV]
     assert alt[0]["from_node_id"] == "madrid-puerta-de-atocha" and alt[0]["to_node_id"] == "cordoba"
     assert alt[0]["length_km"] > alt[0]["closed_line_length_km"]
@@ -2880,7 +2890,7 @@ async def test_closure_between_urda_and_ciudad_real_finds_the_detour_through_man
     # la vuelta por Granada hasta la bifurcación de Málaga (698,3 km) no se lista, ni las tres
     # que salen de la bifurcación de Torrejón de Velasco por Cuenca y Albacete
     # con las seis por Barcelona y la costa y las que pasan por Xàtiva
-    assert r.json()["omitted_alternatives"] == 1540
+    assert r.json()["omitted_alternatives"] == 1549
     assert detour["line_ids"] == [CONV, MZCR]
     assert (detour["from_node_id"], detour["to_node_id"]) == (
         "madrid-puerta-de-atocha",
@@ -2908,7 +2918,7 @@ async def test_closure_with_a_scenario_adds_its_other_changes(client: httpx.Asyn
     assert r.status_code == 200
     assert [a["line_ids"] for a in r.json()["alternatives"]] == [[CONV]]
     # con las cuatro vueltas por Barcelona y la costa y las que pasan por Xàtiva
-    assert r.json()["omitted_alternatives"] == 1027
+    assert r.json()["omitted_alternatives"] == 1033
     r = await client.post("/api/simulations/closure", json={**body, "scenario": "c~no:existe"})
     assert r.status_code == 422 and "Escenario no válido" in r.json()["detail"]
 
@@ -3377,6 +3387,7 @@ async def test_alternatives_count_the_trains_of_each_segment(client: httpx.Async
         "portbou-estandar",
         "lleida-la-pobla",
         "badajoz-elvas",
+        "enlace-blancales-yeles",
     ]
     # ningún operador declarado se queda sin trenes: los de Iryo salen de una compilación no oficial
     assert out["missing_operator_ids"] == []
@@ -3520,6 +3531,7 @@ async def test_snapshot_parts_add_up_to_the_whole_network(
         "portbou-estandar",
         "lleida-la-pobla",
         "badajoz-elvas",
+        "enlace-blancales-yeles",
     ]
     assert sorted(p.name for p in (tmp_path / "lines").iterdir()) == sorted(
         f"{line}.json" for line in result["lines"]
@@ -3616,7 +3628,8 @@ async def test_a_connection_dropped_from_a_spec_goes_away_even_on_a_shared_node(
         await import_network(conn, SPEC, SOURCES, DATA_DIR)
         assert await conn.fetchval(count) == before
     # las de la otra línea que comparte el nodo y las del resto siguen en su sitio
-    assert {"enlace-blancales-lav-sevilla", "majarabique-los-naranjos"} <= ids
+    assert "enlace-blancales-lav-sevilla" not in ids
+    assert {"enlace-vallecas-perales-del-rio", "majarabique-los-naranjos"} <= ids
 
 
 # --- Lo leído de la base, guardado en memoria mientras los datos no cambien (`oniel.repo.cache`) ---

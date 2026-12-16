@@ -260,6 +260,7 @@ def test_validate_reports_coverage_and_unregistered_sources(tmp_path: Path) -> N
             "portbou-estandar": 1,
             "lleida-la-pobla": 11,
             "badajoz-elvas": 1,
+            "enlace-blancales-yeles": 1,
             "llers-frontera-pertus": 2,  # límite comercial de la declaración de red de LFP
             "lav-madrid-barcelona": 4,
             "burgos-miranda-vitoria": 1,
@@ -341,6 +342,12 @@ def test_every_segment_of_every_loaded_line_has_its_signalling_with_source_and_d
                         "fgc-consigna-lleida"
                         if attribute == "bloqueo" and value.value == "bt"
                         else "fgc-velocidades"
+                    )
+                    assert value.checked_on == dt.date(2026, 12, 16)
+                    continue
+                if net.spec.line.id == "enlace-blancales-yeles":
+                    assert value.source_id == (
+                        "osm-024-blancales-yeles" if attribute == "proteccion_tren" else DR
                     )
                     assert value.checked_on == dt.date(2026, 12, 16)
                     continue
