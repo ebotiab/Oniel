@@ -9,14 +9,23 @@ from collections import Counter, defaultdict
 from datetime import date
 from pathlib import Path
 
+from accesos import REFERENCES, verify_pair
 from catalogo import compare_catalogue
-from cotejo import continuity, contrast, local_snapshot, matches, total, verify_release
+from cotejo import (
+    continuity,
+    contrast,
+    local_snapshot,
+    matches,
+    segment_lines,
+    total,
+    verify_release,
+)
 from ejes import corridors, read_table
 from horarios import ROOT
 from itinerarios import itinerary, read_rules
 from posiciones import positions, supported
 from programa import INITIAL_DATE, dates_as_ranges, patterns
-from red import ALIASES, Network
+from red import ALIASES, Network, checked_path
 
 CATEGORIES = ("AV", "MD", "total")
 FORBIDDEN = {
@@ -322,7 +331,14 @@ def measure(axes, compared, seen, ambiguous):
         x["tramos_con_iguales_extremos"] = ambiguous.get(x["sección"], [])
         for scope in axes[key].scope.split("+"):
             lengths[scope].append((x["sección"], x["desde"], x["hasta"]))
-            if scope not in reviewed or part not in extent or x["tramos_con_iguales_extremos"]:
+            if (
+                scope not in reviewed
+                or part not in extent
+                or (
+                    x["tramos_con_iguales_extremos"]
+                    and (len(x["tramos_con_iguales_extremos"]) != 2 or not x.get("identificación"))
+                )
+            ):
                 continue
             directions = {d for group, d in seen[part] if scope in group.split("+")}
             if directions == {-1, 1}:
@@ -348,7 +364,16 @@ def compare(path, asof, output, material, *, local=False):
     coverage = manifest["coverage.json"]
     stations, segments, problems = deployment(manifest)
     links = matches()
-    results = contrast(axes, manifest, links)
+    records = json.loads((ROOT / "fuentes.json").read_text())
+    refs = {c: checked_path(records, "osm-planetario-" + c) for c in REFERENCES}
+    data = {}
+    for _, _, segment in REFERENCES.values():
+        name = "lines/" + segment.split(":")[0] + ".json"
+        if name in manifest:
+            data.update(segment_lines(manifest[name]))
+    identified = verify_pair(refs, g.sections, data)
+    dump(output, "villaverde", identified)
+    results = contrast(axes, manifest, links, identified)
     totals = measure(axes, results, seen, parallels(g))
     bypart = defaultdict(list)
     ids = set()
@@ -422,7 +447,11 @@ def compare(path, asof, output, material, *, local=False):
         lacking = [
             k
             for k in keys
-            if not any(x["contrastado"] and x["medidos"] == x["metros"] for x in bypart[k])
+            if not any(
+                set(record["ámbito"].split("+")).issubset(x["contrastado"])
+                and x["medidos"] == x["metros"]
+                for x in bypart[k]
+            )
         ]
         unstopped = [s for s in p.sequence if not station(s)]
         route = "pendiente de revisión" if keys and not lacking and not unstopped else "incompleto"

@@ -1,0 +1,458 @@
+{
+  "commit": "6df0b2ce7812e10d2b2607b4c2386a27afc30d44",
+  "consultado": "2026-12-16T16:15:19.130Z",
+  "checks": [
+    {
+      "date": "2026-11-20",
+      "continuidad": null,
+      "tramos": {
+        "convencional-madrid-alcazar-cordoba:madrid-puerta-de-atocha:bif-planetario": {
+          "total": 57,
+          "refuerzos": 0
+        },
+        "convencional-madrid-alcazar-cordoba:cinco-casas:manzanares": {
+          "total": 24,
+          "refuerzos": 0
+        },
+        "manzanares-ciudad-real:manzanares:daimiel": {
+          "total": 14,
+          "refuerzos": 0
+        },
+        "manzanares-ciudad-real:daimiel:almagro": {
+          "total": 14,
+          "refuerzos": 0
+        },
+        "manzanares-ciudad-real:almagro:ciudad-real": {
+          "total": 14,
+          "refuerzos": 0
+        },
+        "convencional-madrid-alcazar-cordoba:manzanares:valdepenas": {
+          "total": 10,
+          "refuerzos": 0
+        },
+        "lav-madrid-sevilla:ciudad-real:puertollano": {
+          "total": 136,
+          "refuerzos": 0
+        },
+        "lav-madrid-sevilla:urda:ciudad-real": {
+          "total": 132,
+          "refuerzos": 0
+        }
+      },
+      "viajes": {}
+    },
+    {
+      "date": "2026-12-14",
+      "continuidad": null,
+      "tramos": {
+        "convencional-madrid-alcazar-cordoba:madrid-puerta-de-atocha:bif-planetario": {
+          "total": 0,
+          "refuerzos": 0
+        },
+        "convencional-madrid-alcazar-cordoba:cinco-casas:manzanares": {
+          "total": 0,
+          "refuerzos": 0
+        },
+        "manzanares-ciudad-real:manzanares:daimiel": {
+          "total": 0,
+          "refuerzos": 0
+        },
+        "manzanares-ciudad-real:daimiel:almagro": {
+          "total": 0,
+          "refuerzos": 0
+        },
+        "manzanares-ciudad-real:almagro:ciudad-real": {
+          "total": 0,
+          "refuerzos": 0
+        },
+        "convencional-madrid-alcazar-cordoba:manzanares:valdepenas": {
+          "total": 0,
+          "refuerzos": 0
+        },
+        "lav-madrid-sevilla:ciudad-real:puertollano": {
+          "total": 28,
+          "refuerzos": 0
+        },
+        "lav-madrid-sevilla:urda:ciudad-real": {
+          "total": 28,
+          "refuerzos": 0
+        }
+      },
+      "viajes": {}
+    },
+    {
+      "date": "2026-12-15",
+      "continuidad": true,
+      "tramos": {
+        "convencional-madrid-alcazar-cordoba:madrid-puerta-de-atocha:bif-planetario": {
+          "total": 57,
+          "refuerzos": 8
+        },
+        "convencional-madrid-alcazar-cordoba:bif-planetario:aranjuez": {
+          "total": 28,
+          "refuerzos": 8
+        },
+        "convencional-madrid-alcazar-cordoba:aranjuez:castillejo-anover": {
+          "total": 28,
+          "refuerzos": 8
+        },
+        "convencional-madrid-alcazar-cordoba:castillejo-anover:villasequilla": {
+          "total": 28,
+          "refuerzos": 8
+        },
+        "convencional-madrid-alcazar-cordoba:villasequilla:tembleque": {
+          "total": 28,
+          "refuerzos": 8
+        },
+        "convencional-madrid-alcazar-cordoba:tembleque:el-romeral": {
+          "total": 28,
+          "refuerzos": 8
+        },
+        "convencional-madrid-alcazar-cordoba:el-romeral:villacanas": {
+          "total": 28,
+          "refuerzos": 8
+        },
+        "convencional-madrid-alcazar-cordoba:villacanas:quero": {
+          "total": 28,
+          "refuerzos": 8
+        },
+        "convencional-madrid-alcazar-cordoba:quero:alcazar-de-san-juan": {
+          "total": 28,
+          "refuerzos": 8
+        },
+        "convencional-madrid-alcazar-cordoba:alcazar-de-san-juan:cinco-casas": {
+          "total": 30,
+          "refuerzos": 8
+        },
+        "convencional-madrid-alcazar-cordoba:cinco-casas:manzanares": {
+          "total": 30,
+          "refuerzos": 8
+        },
+        "manzanares-ciudad-real:manzanares:daimiel": {
+          "total": 22,
+          "refuerzos": 8
+        },
+        "manzanares-ciudad-real:daimiel:almagro": {
+          "total": 22,
+          "refuerzos": 8
+        },
+        "manzanares-ciudad-real:almagro:ciudad-real": {
+          "total": 22,
+          "refuerzos": 8
+        },
+        "convencional-madrid-alcazar-cordoba:manzanares:valdepenas": {
+          "total": 8,
+          "refuerzos": 0
+        },
+        "lav-madrid-sevilla:ciudad-real:puertollano": {
+          "total": 107,
+          "refuerzos": 0
+        },
+        "lav-madrid-sevilla:urda:ciudad-real": {
+          "total": 107,
+          "refuerzos": 0
+        }
+      },
+      "viajes": {
+        "35816": {
+          "paradas": [
+            "18000",
+            "37200"
+          ],
+          "salida": "10:01",
+          "llegada": "12:47",
+          "pasos": 14
+        },
+        "35817": {
+          "paradas": [
+            "37200",
+            "18000"
+          ],
+          "salida": "13:15",
+          "llegada": "15:58",
+          "pasos": 14
+        },
+        "35822": {
+          "paradas": [
+            "18000",
+            "37200"
+          ],
+          "salida": "16:11",
+          "llegada": "18:40",
+          "pasos": 14
+        },
+        "35824": {
+          "paradas": [
+            "18000",
+            "37200"
+          ],
+          "salida": "18:20",
+          "llegada": "20:58",
+          "pasos": 14
+        },
+        "35825": {
+          "paradas": [
+            "37200",
+            "18000"
+          ],
+          "salida": "05:23",
+          "llegada": "07:58",
+          "pasos": 14
+        },
+        "35832": {
+          "paradas": [
+            "18000",
+            "37200"
+          ],
+          "salida": "17:10",
+          "llegada": "19:40",
+          "pasos": 14
+        },
+        "35835": {
+          "paradas": [
+            "37200",
+            "18000"
+          ],
+          "salida": "04:55",
+          "llegada": "07:25",
+          "pasos": 14
+        },
+        "35845": {
+          "paradas": [
+            "37200",
+            "18000"
+          ],
+          "salida": "05:54",
+          "llegada": "08:25",
+          "pasos": 14
+        }
+      }
+    },
+    {
+      "date": "2026-12-16",
+      "continuidad": true,
+      "tramos": {
+        "convencional-madrid-alcazar-cordoba:madrid-puerta-de-atocha:bif-planetario": {
+          "total": 58,
+          "refuerzos": 8
+        },
+        "convencional-madrid-alcazar-cordoba:bif-planetario:aranjuez": {
+          "total": 26,
+          "refuerzos": 8
+        },
+        "convencional-madrid-alcazar-cordoba:aranjuez:castillejo-anover": {
+          "total": 26,
+          "refuerzos": 8
+        },
+        "convencional-madrid-alcazar-cordoba:castillejo-anover:villasequilla": {
+          "total": 26,
+          "refuerzos": 8
+        },
+        "convencional-madrid-alcazar-cordoba:villasequilla:tembleque": {
+          "total": 26,
+          "refuerzos": 8
+        },
+        "convencional-madrid-alcazar-cordoba:tembleque:el-romeral": {
+          "total": 26,
+          "refuerzos": 8
+        },
+        "convencional-madrid-alcazar-cordoba:el-romeral:villacanas": {
+          "total": 26,
+          "refuerzos": 8
+        },
+        "convencional-madrid-alcazar-cordoba:villacanas:quero": {
+          "total": 26,
+          "refuerzos": 8
+        },
+        "convencional-madrid-alcazar-cordoba:quero:alcazar-de-san-juan": {
+          "total": 26,
+          "refuerzos": 8
+        },
+        "convencional-madrid-alcazar-cordoba:alcazar-de-san-juan:cinco-casas": {
+          "total": 28,
+          "refuerzos": 8
+        },
+        "convencional-madrid-alcazar-cordoba:cinco-casas:manzanares": {
+          "total": 28,
+          "refuerzos": 8
+        },
+        "manzanares-ciudad-real:manzanares:daimiel": {
+          "total": 18,
+          "refuerzos": 8
+        },
+        "manzanares-ciudad-real:daimiel:almagro": {
+          "total": 18,
+          "refuerzos": 8
+        },
+        "manzanares-ciudad-real:almagro:ciudad-real": {
+          "total": 18,
+          "refuerzos": 8
+        },
+        "convencional-madrid-alcazar-cordoba:manzanares:valdepenas": {
+          "total": 10,
+          "refuerzos": 0
+        },
+        "lav-madrid-sevilla:ciudad-real:puertollano": {
+          "total": 109,
+          "refuerzos": 0
+        },
+        "lav-madrid-sevilla:urda:ciudad-real": {
+          "total": 109,
+          "refuerzos": 0
+        }
+      },
+      "viajes": {
+        "35816": {
+          "paradas": [
+            "18000",
+            "37200"
+          ],
+          "salida": "10:01",
+          "llegada": "12:47",
+          "pasos": 14
+        },
+        "35817": {
+          "paradas": [
+            "37200",
+            "18000"
+          ],
+          "salida": "13:15",
+          "llegada": "15:58",
+          "pasos": 14
+        },
+        "35822": {
+          "paradas": [
+            "18000",
+            "37200"
+          ],
+          "salida": "16:11",
+          "llegada": "18:40",
+          "pasos": 14
+        },
+        "35824": {
+          "paradas": [
+            "18000",
+            "37200"
+          ],
+          "salida": "18:20",
+          "llegada": "20:58",
+          "pasos": 14
+        },
+        "35825": {
+          "paradas": [
+            "37200",
+            "18000"
+          ],
+          "salida": "05:23",
+          "llegada": "07:58",
+          "pasos": 14
+        },
+        "35832": {
+          "paradas": [
+            "18000",
+            "37200"
+          ],
+          "salida": "17:10",
+          "llegada": "19:40",
+          "pasos": 14
+        },
+        "35835": {
+          "paradas": [
+            "37200",
+            "18000"
+          ],
+          "salida": "04:55",
+          "llegada": "07:25",
+          "pasos": 14
+        },
+        "35845": {
+          "paradas": [
+            "37200",
+            "18000"
+          ],
+          "salida": "05:54",
+          "llegada": "08:25",
+          "pasos": 14
+        }
+      }
+    },
+    {
+      "date": "2026-12-17",
+      "continuidad": null,
+      "tramos": {
+        "convencional-madrid-alcazar-cordoba:madrid-puerta-de-atocha:bif-planetario": {
+          "total": 50,
+          "refuerzos": 0
+        },
+        "convencional-madrid-alcazar-cordoba:cinco-casas:manzanares": {
+          "total": 20,
+          "refuerzos": 0
+        },
+        "manzanares-ciudad-real:manzanares:daimiel": {
+          "total": 10,
+          "refuerzos": 0
+        },
+        "manzanares-ciudad-real:daimiel:almagro": {
+          "total": 10,
+          "refuerzos": 0
+        },
+        "manzanares-ciudad-real:almagro:ciudad-real": {
+          "total": 10,
+          "refuerzos": 0
+        },
+        "convencional-madrid-alcazar-cordoba:manzanares:valdepenas": {
+          "total": 10,
+          "refuerzos": 0
+        },
+        "lav-madrid-sevilla:ciudad-real:puertollano": {
+          "total": 120,
+          "refuerzos": 0
+        },
+        "lav-madrid-sevilla:urda:ciudad-real": {
+          "total": 120,
+          "refuerzos": 0
+        }
+      },
+      "viajes": {}
+    },
+    {
+      "date": "2026-12-18",
+      "continuidad": null,
+      "tramos": {
+        "convencional-madrid-alcazar-cordoba:madrid-puerta-de-atocha:bif-planetario": {
+          "total": 51,
+          "refuerzos": 0
+        },
+        "convencional-madrid-alcazar-cordoba:cinco-casas:manzanares": {
+          "total": 20,
+          "refuerzos": 0
+        },
+        "manzanares-ciudad-real:manzanares:daimiel": {
+          "total": 10,
+          "refuerzos": 0
+        },
+        "manzanares-ciudad-real:daimiel:almagro": {
+          "total": 10,
+          "refuerzos": 0
+        },
+        "manzanares-ciudad-real:almagro:ciudad-real": {
+          "total": 10,
+          "refuerzos": 0
+        },
+        "convencional-madrid-alcazar-cordoba:manzanares:valdepenas": {
+          "total": 10,
+          "refuerzos": 0
+        },
+        "lav-madrid-sevilla:ciudad-real:puertollano": {
+          "total": 120,
+          "refuerzos": 0
+        },
+        "lav-madrid-sevilla:urda:ciudad-real": {
+          "total": 120,
+          "refuerzos": 0
+        }
+      },
+      "viajes": {}
+    }
+  ]
+}

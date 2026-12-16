@@ -135,11 +135,13 @@ def continuity(data):
 class LineGeometry:
     """Índice espacial de piezas cortas del trazado completo, sin simplificar."""
 
-    def __init__(self, data):
+    def __init__(self, data, only=None):
         lines = []
         keys = []
         for line in data:
             for key, geometry in segment_lines(line).items():
+                if only is not None and key != only:
+                    continue
                 if geometry.geom_type != "LineString":
                     raise ValueError(f"Geometría inesperada de {key}")
                 pts = list(geometry.coords)
@@ -212,7 +214,8 @@ def total(spans):
     return result
 
 
-def contrast(axes, manifest, links):
+def contrast(axes, manifest, links, identified=None):
+    pinned = identified or {}
     unknown = set(links) - set(axes)
     if unknown:
         raise ValueError(f"Correspondencias sin eje {sorted(unknown)}")
@@ -224,7 +227,18 @@ def contrast(axes, manifest, links):
         geo = LineGeometry([manifest[f"lines/{line}.json"] for line in lines]) if lines else None
         for step in axis.steps:
             part = step.part
-            spans, ids, max_d = intervals(part.geometry, part.length, geo)
+            local = geo
+            reference = pinned.get(part.section.key)
+            if reference:
+                # Dos ejes muy cercanos no pueden compartir el mejor ajuste.
+                # La comprobación de la 500 solo admite la ficha de la 500.
+                name = reference["tramo"].split(":")[0]
+                local = (
+                    LineGeometry([manifest[f"lines/{name}.json"]], reference["tramo"])
+                    if name in lines
+                    else None
+                )
+            spans, ids, max_d = intervals(part.geometry, part.length, local)
             ranges = [(part.section.key, part.start + a, part.start + b) for a, b in spans]
             output.append(
                 dict(
@@ -239,6 +253,7 @@ def contrast(axes, manifest, links):
                     intervalos=ranges,
                     desvío_m=max_d,
                     referencias=ids,
+                    identificación=reference if reference and reference["tramo"] in ids else None,
                 )
             )
     return output

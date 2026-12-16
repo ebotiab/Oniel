@@ -1,0 +1,154 @@
+{
+  "commit": "6df0b2ce7812e10d2b2607b4c2386a27afc30d44",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-16T17:14:23+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-16T16:15:19.216Z",
+    "fin": "2026-12-16T16:15:41.844Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1206,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/manzanares-ciudad-real",
+        "identificador": "esquema",
+        "t": 914,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/manzanares-ciudad-real:almagro:ciudad-real/cierre/2026-12-15/12:15-14:00",
+        "identificador": "sim-resultado",
+        "t": 3231,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/manzanares-ciudad-real:almagro:ciudad-real/cierre/2026-12-16/12:15-14:00",
+        "identificador": "sim-resultado",
+        "t": 3438,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/lav-madrid-sevilla:ciudad-real:puertollano/cierre/2026-12-16/12:15-14:00",
+        "identificador": "sim-resultado",
+        "t": 4469,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/manzanares-ciudad-real:almagro:ciudad-real/cierre/2026-12-17/12:15-14:00",
+        "identificador": "sim-resultado",
+        "t": 3051,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/nodo/ciudad-real",
+        "identificador": "detalle-nodo",
+        "t": 839,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/manzanares-ciudad-real:almagro:ciudad-real",
+        "identificador": "detalle-tramo",
+        "t": 912,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 3,
+      "tiles.openfreemap.org net::ERR_ABORTED": 29,
+      "oniel.vercel.app net::ERR_ABORTED": 8
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 45
+  },
+  "movil": {
+    "inicio": "2026-12-16T16:15:41.903Z",
+    "fin": "2026-12-16T16:16:07.452Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 880,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/manzanares-ciudad-real",
+        "identificador": "esquema",
+        "t": 787,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/manzanares-ciudad-real:almagro:ciudad-real/cierre/2026-12-15/12:15-14:00",
+        "identificador": "sim-resultado",
+        "t": 3834,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/manzanares-ciudad-real:almagro:ciudad-real/cierre/2026-12-16/12:15-14:00",
+        "identificador": "sim-resultado",
+        "t": 3450,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/lav-madrid-sevilla:ciudad-real:puertollano/cierre/2026-12-16/12:15-14:00",
+        "identificador": "sim-resultado",
+        "t": 4636,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/manzanares-ciudad-real:almagro:ciudad-real/cierre/2026-12-17/12:15-14:00",
+        "identificador": "sim-resultado",
+        "t": 3370,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/nodo/ciudad-real",
+        "identificador": "detalle-nodo",
+        "t": 841,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/manzanares-ciudad-real:almagro:ciudad-real",
+        "identificador": "detalle-tramo",
+        "t": 757,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 5,
+      "tiles.openfreemap.org net::ERR_ABORTED": 6
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 39
+  }
+}

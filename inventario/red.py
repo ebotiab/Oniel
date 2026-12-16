@@ -12,7 +12,7 @@ import hashlib
 import itertools
 import json
 from collections import defaultdict
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from zipfile import ZipFile
 
 import networkx as nx
@@ -21,6 +21,7 @@ from pyproj import Transformer
 from shapely import LineString, Point
 from shapely.ops import substring
 
+from accesos import city_stop
 from horarios import ROOT, rows
 from pertus import perthus
 from portbou import approaches, metres
@@ -226,6 +227,25 @@ class Network:
                 path,
                 p["COD_TIPO_R"],
             )
+            if key == "045220030":
+                # V68 termina en el fondo de la estación. La parada de viajeros
+                # está antes. Conservar todo el catálogo, incluido el sobrante.
+                if (a, b) != ("94005", "37200"):
+                    raise ValueError("Se necesita revisar el extremo de la línea 522")
+                end = "tope-522"
+                self.names[end] = "Topera de Ciudad Real, línea 522"
+                self.points[end] = Point(path.coords[-1])
+                place = city_stop(checked_path(records, "osm-ciudad-real-522", base), path)
+                via[key][b] = place
+                section = replace(section, destination=end)
+                self.issues.append(
+                    (
+                        "desde la parada hasta la topera",
+                        b,
+                        key,
+                        round(section.length * (1 - path.project(place, normalized=True))),
+                    )
+                )
             self.add(section, via[key])
 
     def load_fgc(self, records, base=ROOT):
