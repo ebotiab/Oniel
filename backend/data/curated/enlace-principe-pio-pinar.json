@@ -89,26 +89,28 @@
     {
       "id": "el-barrial-centro-comercial-pozuelo",
       "name": "El Barrial-Centro Comercial Pozuelo",
-      "kind": "estacion",
+      "kind": "referencia",
       "position": {
         "lon": -3.8078481,
         "lat": 40.4653284
       },
       "adif_code": "10010",
       "rank": "secundario",
-      "source_id": "osm-instalaciones-principe-pio"
+      "source_id": "osm-instalaciones-principe-pio",
+      "description": "Punto de paso entre Pozuelo y Las Rozas. Los regionales siguen de largo. Aquí solo paran trenes de Cercanías."
     },
     {
       "id": "majadahonda",
       "name": "Majadahonda",
-      "kind": "estacion",
+      "kind": "referencia",
       "position": {
         "lon": -3.84597,
         "lat": 40.4743387
       },
       "adif_code": "10007",
       "rank": "secundario",
-      "source_id": "osm-instalaciones-principe-pio"
+      "source_id": "osm-instalaciones-principe-pio",
+      "description": "Punto de paso entre Pozuelo y Las Rozas. Los regionales siguen de largo. Aquí solo paran trenes de Cercanías."
     },
     {
       "id": "las-rozas",
@@ -317,12 +319,6 @@
     },
     "10002": {
       "node": "pozuelo"
-    },
-    "10010": {
-      "node": "el-barrial-centro-comercial-pozuelo"
-    },
-    "10007": {
-      "node": "majadahonda"
     },
     "10005": {
       "node": "las-rozas"

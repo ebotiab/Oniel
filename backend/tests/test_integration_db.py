@@ -1851,12 +1851,12 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
             + 26  # la de Madrid a Valladolid por Ávila: de Madrid-Ramón y Cajal a Viana
             + 21  # la de Palencia a Santander: de Monzón de Campos a Santander
             + (18 + 5)  # las de Zaragoza a Logroño y de Castejón a Pamplona
-            + 3  # la de Miranda de Ebro a Bilbao: Orduña, Llodio y Bilbao-Abando
+            + 2  # Llodio y Bilbao-Abando. Orduña solo delimita tramos.
             + 8  # la de Sevilla a Huelva: de Benacazón a Huelva
             + 2  # el túnel de Atocha a Chamartín: Recoletos y Nuevos Ministerios
             + 19  # Vitoria–Irún reutiliza Vitoria
             + 2  # Almansa y La Encina
-            + 6  # de Príncipe Pío a Las Rozas, Pinar ya estaba en la red
+            + 4  # Príncipe Pío, Aravaca, Pozuelo y Las Rozas. Pinar ya estaba en la red
             + 11  # nueve paradas interiores, Salamanca y La Alamedilla
             + 8  # de Campillo a Moriscos
             + 1  # Haro
@@ -2045,6 +2045,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
             + 4  # OSM, IGN y dos recortes de los accesos de Portbou
             + 5  # GTFS de FGC, cuadro, trazado, consigna y velocidades
             + 2  # cánones de Adif AV y atributos de la 024 en OpenStreetMap
+            + 1  # comprobación de referencias de paso de Orduña y el acceso por Pozuelo
             + 3  # selección del Raiano, cuadro y directorio de red portugués
             + 8  # siete tablas de SNCF Réseau y su declaración sobre la red
             + 1  # cuadro regional de la R11
