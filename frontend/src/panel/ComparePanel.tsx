@@ -351,7 +351,10 @@ export function ComparePanel({ network, comparador, comparacion, elegido, source
   const fuera = trenes ? fraseTrenesFuera(trenesFueraDeLosRecorridos(recorridos, trenes.directos, trenes.pasos) - pendientes.length, trenes.directos.length, recorridos.length) : null
   const todos = [...recorridos, ...supuestos]
   const lineasUsadas = new Set(todos.flatMap((r) => r.route.line_ids))
-  const fuentes = [...new Set(network.lines.filter((l) => lineasUsadas.has(l.id)).map((l) => l.source_id))].map((id) => sources.find((s) => s.id === id))
+  const tramosUsados = new Set(todos.flatMap((r) => r.route.segment_ids))
+  const trazado = new Set(network.lines.filter((l) => lineasUsadas.has(l.id)).map((l) => l.source_id))
+  for (const tramo of network.segments) if (tramosUsados.has(tramo.id)) trazado.add(tramo.source_id)
+  const fuentes = sources.filter((s) => trazado.has(s.id))
 
   return (
     <section className="comparador" aria-labelledby="comparador-titulo" data-testid="comparador">

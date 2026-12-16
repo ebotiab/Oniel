@@ -14,7 +14,7 @@ from conftest import DATA_DIR, FEED, SOURCES, SPECS, database_url_for_tests, req
 
 from oniel.gtfs.reader import GtfsFeed, read_feed
 from oniel.gtfs.sncf_extract import extract, rows
-from oniel.gtfs.trips import select_trips_for_spec
+from oniel.gtfs.trips import route_for_trip, select_trips_for_spec
 from oniel.network.spec import FeedSpec, load_feeds, load_network_spec
 
 SNAPSHOT = DATA_DIR / "raw/sncf/gtfs_sncf_paris_espagne_2026-11-26.zip"
@@ -73,6 +73,12 @@ def test_solo_entran_en_la_alta_velocidad_hasta_el_limite(sncf: GtfsFeed) -> Non
         if not trips:
             continue
         selected[spec.line.id] = len(trips)
+        if spec.line.id == "llers-frontera-pertus":
+            for trip in trips:
+                route = route_for_trip(spec, trip)
+                assert route and {route.first_stop_id, route.last_stop_id} == {"04307", "87374"}
+            assert spec.stop_mappings["87374"].exits == ["frontera-pertus"]
+            continue
         for trip in trips:
             for stop in trip.stop_times:
                 mapping = spec.stop_mappings[stop.stop_id]
@@ -80,8 +86,11 @@ def test_solo_entran_en_la_alta_velocidad_hasta_el_limite(sncf: GtfsFeed) -> Non
                     assert mapping.node is None and mapping.exits == [
                         "limite-seccion-internacional"
                     ]
-                    assert not mapping.via
-    assert selected == {"lav-barcelona-figueres": 63}
+                    if stop.stop_id == "87374":
+                        assert mapping.via[0].external_exit == "frontera-pertus"
+                    else:
+                        assert not mapping.via
+    assert selected == {"lav-barcelona-figueres": 63, "llers-frontera-pertus": 63}
 
 
 def test_las_estaciones_francesas_compartidas_reutilizan_su_codigo(
@@ -189,16 +198,16 @@ async def test_importacion_repetida_fichas_y_destinos(declared: FeedSpec) -> Non
                 for d in destinations
             )
         segments = await conn.fetch(
-            "SELECT id FROM segments WHERE line_id = 'lav-barcelona-figueres'"
+            "SELECT id FROM segments WHERE line_id IN ('lav-barcelona-figueres','llers-frontera-pertus')"
         )
-        assert len(segments) == 7
+        assert len(segments) == 7 + 2
         for segment in segments:
             passes = await passes_on_segment(conn, segment["id"], DAY)
             assert len(passes) == 4
             assert {p.service.train_number for p in passes} == NUMBERS
         assert (
             await conn.fetchval(
-                "SELECT count(*) FROM service_segment_passes p JOIN segments s ON s.id=p.segment_id WHERE s.line_id <> 'lav-barcelona-figueres'"
+                "SELECT count(*) FROM service_segment_passes p JOIN segments s ON s.id=p.segment_id WHERE s.line_id NOT IN ('lav-barcelona-figueres','llers-frontera-pertus')"
             )
             == 0
         )
@@ -245,6 +254,8 @@ def test_tgv_de_diciembre_cuatro_al_dia_y_dos_estaciones_distintas_en_valence(
     assert "TGV" in current.stops["87810"].name
     line = load_network_spec(DATA_DIR / "curated/lav-barcelona-figueres.json")
     assert len(select_trips_for_spec(current, line)) == 74
+    section = load_network_spec(DATA_DIR / "curated/llers-frontera-pertus.json")
+    assert len(select_trips_for_spec(current, section)) == 74
     assert line.stop_mappings["87761007"].exits == ["limite-seccion-internacional"]
     assert line.stop_mappings["87761007"].node is None
 

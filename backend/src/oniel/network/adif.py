@@ -62,11 +62,14 @@ def _section(data: dict[str, dict[str, Any]], key: str) -> _Section:
         if (
             not isinstance(p, list)
             or len(p) != 2
-            or not all(isinstance(v, (int, float)) for v in p)
+            or not all(isinstance(v, (int, float)) and not isinstance(v, bool) for v in p)
             or not (-180 <= p[0] <= 180 and -90 <= p[1] <= 90)
         ):
             raise ValueError(f"Coordenada incorrecta en el tramo {key}")
-        coords.append((p[0], p[1]))
+        # Siete tramos de la edición V68 repiten vértices consecutivos sin
+        # cambiar de punto. Omitir solo esos duplicados evita tramos de 0 m.
+        if not coords or coords[-1] != (p[0], p[1]):
+            coords.append((p[0], p[1]))
     if coords[0] == coords[-1]:
         raise ValueError(f"Extremos coincidentes en el tramo {key}")
     return _Section(key, ends, tuple(coords))

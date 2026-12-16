@@ -84,6 +84,7 @@ class Settings(BaseSettings):
         "enlace-medina-av-salamanca",
         "pamplona-altsasu",
         "enlace-altsasu-vitoria",
+        "llers-frontera-pertus",
     ]
 
 

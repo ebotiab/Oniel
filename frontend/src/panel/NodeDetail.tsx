@@ -55,6 +55,7 @@ export function NodeDetail({ notice, node, network, sources, operators, referenc
   const memberships = network.nodes
     .filter((n) => n.id === node.id)
     .map((n) => ({ km: n.km, referencePk: n.reference_pk_km, line: network.lines.find((l) => l.id === n.line_id) }))
+  const trazado = new Set([...memberships.map((m) => m.line?.source_id), ...adjacent.map((s) => s.source_id)])
   const lineOf = (lineId: string) => network.lines.find((l) => l.id === lineId)
   // Anotaciones de los tramos que confluyen aquí, cada una una sola vez.
   const cuts = [...new Map(adjacent.flatMap((s) => annotated.get(s.id) ?? []).map((a) => [a.id, a])).values()]
@@ -138,7 +139,7 @@ export function NodeDetail({ notice, node, network, sources, operators, referenc
           )}
         </dl>
         {node.adif_code && <p className="suave">El código es el número con el que Adif identifica esta dependencia.</p>}
-        <PieFuente de="del trazado" sources={memberships.map((m) => sources.find((s) => s.id === m.line?.source_id))} />
+        <PieFuente de="del trazado" sources={sources.filter((s) => trazado.has(s.id))} />
         {station && (
           <>
             <p className="suave">

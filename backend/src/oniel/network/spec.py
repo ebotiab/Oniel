@@ -106,6 +106,8 @@ class ViaLine(BaseModel):
 
     #: Distancia de referencia para estimar el tiempo entre dos agujas con itinerario incierto.
     distance_only: bool = False
+    #: La vía cargada llega solo hasta esta salida, antes de la parada exterior.
+    external_exit: str | None = Field(default=None, min_length=1)
 
 
 class StopMapping(BaseModel):
@@ -148,6 +150,13 @@ class StopMapping(BaseModel):
             )
         if self.aside and len(self.exits) < 2:
             raise ValueError("«aside» solo tiene sentido en una parada con dos salidas o más")
+        for i, hop in enumerate(self.via):
+            if hop.external_exit is not None and (
+                i != len(self.via) - 1 or hop.external_exit == hop.node or hop.distance_only
+            ):
+                raise ValueError(
+                    "la salida exterior debe cerrar el último trecho recorrido de «via»"
+                )
         lines = [v.line for v in self.via]
         if any(a == b for a, b in zip(lines, lines[1:], strict=False)):
             raise ValueError("«via» repite la misma línea en dos trechos seguidos")
@@ -171,7 +180,7 @@ class OperatorSpec(BaseModel):
 
 
 class GeometryPart(BaseModel):
-    """Camino entre dos puntos de OSM o sucesión explícita de tramos de Adif.
+    """Camino entre dos puntos de OSM, sucesión de tramos de Adif o eje GeoJSON recortado.
 
     Las vías son las de una relación (``relation_id``) o, si el fichero no trae ninguna, las que
     llevan una misma etiqueta ``ref`` (``way_ref``; el enlace de Monforte del Cid son las vías con
@@ -186,6 +195,8 @@ class GeometryPart(BaseModel):
     way_ref: str | None = None
     #: Códigos CODTRAMO de la tramificación común en el orden de recorrido.
     adif_sections: list[str] | None = Field(default=None, min_length=1)
+    #: Una línea GeoJSON ya recortada por el gestor o por el proceso de preparación.
+    geojson_id: str | None = Field(default=None, min_length=1)
     #: La parte empieza y acaba justo a la altura de ``from`` y de ``to``, y no en el vértice de
     #: OSM más cercano a cada uno: para un trazado corto, en el que esos metros se notan.
     trim: bool = False
@@ -194,14 +205,21 @@ class GeometryPart(BaseModel):
 
     @model_validator(mode="after")
     def _one_of(self) -> GeometryPart:
-        choices = self.relation_id, self.way_ref, self.adif_sections
-        if sum(value is not None for value in choices) != 1:
-            raise ValueError("una parte de la geometría lleva relation_id, way_ref o adif_sections")
+        options = (self.relation_id, self.way_ref, self.geojson_id, self.adif_sections)
+        if sum(v is not None for v in options) != 1:
+            raise ValueError(
+                "una parte de la geometría lleva relation_id, way_ref, geojson_id o adif_sections"
+            )
         if self.adif_sections is not None:
             if len(set(self.adif_sections)) != len(self.adif_sections):
                 raise ValueError("tramo de Adif repetido en la misma parte")
-            if any(not key.strip() for key in self.adif_sections):
-                raise ValueError("código de tramo de Adif vacío")
+            if any(
+                len(key) != 9 or not key.isascii() or not key.isdigit()
+                for key in self.adif_sections
+            ):
+                raise ValueError("cada CODTRAMO de Adif debe tener nueve cifras")
+        if self.geojson_id is not None and self.trim:
+            raise ValueError("el eje GeoJSON ya debe estar recortado a sus extremos")
         return self
 
 

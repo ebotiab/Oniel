@@ -48,6 +48,8 @@ export function LineOverview({ notice, network, coverage, detail, lineId, onShow
   // En el móvil la cabecera no lleva la frase de entrada: la descripción entera va en el detalle.
   const parrafos = compact ? [entrada, ...resto].filter((p): p is string => Boolean(p)) : resto
   const cuts = annotations.filter((a) => a.line_id === line.id && a.segment_ids.length > 0)
+  // El eje puede cambiar de fuente en mitad de la línea, como en la boca del Pertús.
+  const trazado = new Set([line.source_id, ...(detail?.line.id === line.id ? detail.segments.map((s) => s.source_id) : [])])
   const dia = detail?.date
   const compatible = Boolean(dia && (!coverage?.reference_date || dia === coverage.reference_date))
   const counts = compatible ? detail?.counts ?? null : null
@@ -118,7 +120,7 @@ export function LineOverview({ notice, network, coverage, detail, lineId, onShow
               </div>
             )}
           </dl>
-          <PieFuente de="del trazado" sources={[coverage?.sources.find((s) => s.id === line.source_id)]} />
+          <PieFuente de="del trazado" sources={coverage?.sources.filter((s) => trazado.has(s.id)) ?? []} />
         </Plegable>
       </div>
       {capasDe(cuts).map(

@@ -81,8 +81,15 @@ def test_faltan_tramos_o_no_son_fisicos_en_servicio(tmp_path: Path) -> None:
         row["properties"][attr] = value
         with pytest.raises(ValueError, match=why):
             trace_sections(original(tmp_path / attr, row), ["001"], (0, 40), (1, 40), trim=False)
-    first["geometry"]["coordinates"][1] = [0, 93]
-    with pytest.raises(ValueError, match="Coordenada"):
+    for point in ([0, 93], [True, 40], [1, False], [None, 40]):
+        first["geometry"]["coordinates"][1] = point
+        with pytest.raises(ValueError, match="Coordenada"):
+            trace_sections(original(path, first), ["001"], (0, 40), (1, 40), trim=False)
+    first["geometry"]["coordinates"] = [[0, 40], [0, 40], [1, 40]]
+    result = trace_sections(original(path, first), ["001"], (0, 40), (1, 40), trim=False)
+    assert result[0].coords == [(0, 40), (1, 40)]
+    first["geometry"]["coordinates"] = [[0, 40], [0, 40]]
+    with pytest.raises(ValueError, match="coincidentes"):
         trace_sections(original(path, first), ["001"], (0, 40), (1, 40), trim=False)
 
 
@@ -110,12 +117,17 @@ def test_una_fuente_por_parte_sin_repetir_codigos() -> None:
         "file": "red.geojson",
         "from": [0, 40],
         "to": [2, 40],
-        "adif_sections": ["001"],
+        "adif_sections": ["020010001"],
     }
+    assert GeometryPart.model_validate(base).adif_sections == ["020010001"]
     variants: list[dict[str, object]] = [
         {"adif_sections": []},
-        {"adif_sections": ["001", "001"]},
+        {"adif_sections": ["020010001", "020010001"]},
         {"adif_sections": [""]},
+        {"adif_sections": ["010"]},
+        {"adif_sections": ["02001000X"]},
+        {"adif_sections": ["０２００１０００１"]},
+        {"geojson_id": "recorte"},
         {"relation_id": 12},
         {"way_ref": "060"},
     ]
@@ -127,8 +139,8 @@ def test_una_fuente_por_parte_sin_repetir_codigos() -> None:
 def test_geometria_mixta_con_fuente_y_velocidad_por_parte(tmp_path: Path) -> None:
     path = original(
         tmp_path / "red.geojson",
-        feature("001", "A", "B", 1, 0),
-        feature("002", "B", "C", 1.0001, 2),
+        feature("020010001", "A", "B", 1, 0),
+        feature("020010002", "B", "C", 1.0001, 2),
     )
     osm = {
         "elements": [
@@ -153,7 +165,7 @@ def test_geometria_mixta_con_fuente_y_velocidad_por_parte(tmp_path: Path) -> Non
                     "file": path.name,
                     "from": [0, 40],
                     "to": [2, 40],
-                    "adif_sections": ["001", "002"],
+                    "adif_sections": ["020010001", "020010002"],
                 },
                 {
                     "source_id": "osm",

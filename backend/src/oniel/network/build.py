@@ -1,6 +1,6 @@
 """Construye el modelo lineal de una línea a partir de la geometría cruda y la especificación curada.
 
-Pasos: obtener una sola polilínea de las vías de OSM o los tramos de Adif,
+Pasos: obtener una sola polilínea de OSM, los tramos de Adif o un eje GeoJSON,
 situar cada nodo sobre ella (por proyección o por kilómetro),
 cortar la línea en tramos entre nodos consecutivos, resumir la velocidad máxima de cada tramo y
 repartirle los atributos declarados por secciones (el número de vías entre ellos).
@@ -18,6 +18,7 @@ from typing import Any
 from oniel.domain.attributes import ATTRIBUTE_RULES, MAX_SPEED, TRACKS, AttributeValue
 from oniel.geo import Coord, Polyline, haversine_km
 from oniel.network.adif import trace_sections
+from oniel.network.geojson import read_axis
 from oniel.network.spec import NetworkSpec, NodeSpec
 
 MAX_SNAP_OFFSET_M = 400.0
@@ -448,6 +449,13 @@ def build_line_geometry(spec: NetworkSpec, data_dir: Path) -> ChainedLine:
                     trim=part.trim,
                 )
                 parts.extend((ChainedLine(line, []), part.source_id) for line in lines)
+                continue
+            if part.geojson_id is not None:
+                axis = read_axis(
+                    data_dir / part.file, part.geojson_id, part.from_point, part.to_point
+                )
+                # Las velocidades se documentan aparte, por secciones.
+                parts.append((ChainedLine(polyline=axis, speed_spans=[]), part.source_id))
                 continue
             raw = json.loads((data_dir / part.file).read_text(encoding="utf-8"))
             traced = trace_osm_relation(

@@ -1,0 +1,203 @@
+{
+  "line": {
+    "id": "llers-frontera-pertus",
+    "name": "Sección internacional de Figueres a la frontera del Pertús",
+    "short_name": "I001",
+    "sort_order": 60,
+    "zone": "cataluna",
+    "mode": "ferrocarril",
+    "infrastructure_manager": "lfp",
+    "gauge_mm": 1435,
+    "electrification": "25 kV 50 Hz",
+    "max_speed_kmh": 300,
+    "tracks": 2,
+    "reference_length_km": 19.8,
+    "status": "disponible",
+    "description": "Los AVE a Lyon y Marsella y los TGV a París dejan atrás Figueres-Vilafant y cruzan los Pirineos por el túnel del Pertús. En sentido contrario, la primera parada en España es Figueres-Vilafant.\n\nLa sección internacional empieza en Llers, donde la vía pasa de Adif a Línea Figueras Perpignan. Desde allí los trenes se dirigen al norte y entran en el túnel. La frontera queda a un kilómetro de la boca sur. Oniel sigue el tren hasta ese punto. Al otro lado, la sección continúa hasta Le Soler, cerca de Perpiñán.\n\nLa línea tiene dos vías y la comparten trenes de viajeros y de mercancías. Dentro del túnel, de 8,3 kilómetros, cada vía tiene su propio tubo. En el mapa se ve un solo trazado. Bajo tierra, la cartografía del ICGC une en línea recta las bocas del túnel.\n\nNo hay paradas comerciales en este tramo. Las horas de paso son estimaciones a partir de los horarios de Figueres-Vilafant y Perpiñán.",
+    "geometry_source": {
+      "source_id": "osm-relation-11082425",
+      "parts": [
+        {
+          "source_id": "osm-relation-11082425",
+          "file": "raw/osm/relation_11082425_lav_madrid_barcelona_frontera_2026-11-12.json",
+          "relation_id": 11082425,
+          "from": [
+            2.93026029206177,
+            42.294198447048
+          ],
+          "to": [
+            2.8619936,
+            42.4459408
+          ],
+          "trim": true
+        },
+        {
+          "source_id": "icgc-pertus",
+          "file": "raw/icgc/pertus_2026-12-16.geojson",
+          "geojson_id": "icgc-rtt-5423-es",
+          "from": [
+            2.86198772,
+            42.445938032
+          ],
+          "to": [
+            2.861258174,
+            42.454958504
+          ]
+        }
+      ]
+    },
+    "verification_source_id": "lfp-linea"
+  },
+  "operators": [
+    {
+      "id": "lfp",
+      "name": "Línea Figueras Perpignan, S. A.",
+      "role": "administrador_infraestructura",
+      "source_id": "lfp-red-2027"
+    },
+    {
+      "id": "renfe",
+      "name": "Renfe Viajeros",
+      "role": "operador",
+      "source_id": "renfe-gtfs-av-ld-md"
+    },
+    {
+      "id": "sncf",
+      "name": "SNCF Voyageurs",
+      "role": "operador",
+      "source_id": "sncf-horarios-abiertos"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "limite-seccion-internacional",
+      "name": "Límite con la sección internacional",
+      "kind": "referencia",
+      "shared": true,
+      "position": {
+        "lon": 2.93026029206177,
+        "lat": 42.294198447048
+      }
+    },
+    {
+      "id": "boca-sur-pertus",
+      "name": "Boca sur del túnel del Pertús",
+      "kind": "referencia",
+      "position": {
+        "lon": 2.86198772,
+        "lat": 42.445938032
+      },
+      "source_id": "icgc-pertus",
+      "description": "Entrada al túnel para los trenes que van hacia Francia. La frontera está dentro, a un kilómetro de esta boca."
+    },
+    {
+      "id": "frontera-pertus",
+      "name": "Frontera del Pertús",
+      "kind": "referencia",
+      "position": {
+        "lon": 2.861258174,
+        "lat": 42.454958504
+      },
+      "source_id": "icgc-pertus",
+      "description": "Los trenes cruzan la frontera entre España y Francia dentro del túnel. La línea sigue hacia Le Soler y Perpiñán. La posición en el mapa es aproximada."
+    }
+  ],
+  "connections": [
+    {
+      "id": "pertus-perpinan",
+      "node_id": "frontera-pertus",
+      "name": "Sección internacional hacia Perpiñán",
+      "towards": "Perpiñán y la red francesa por Le Soler",
+      "status": "no_cargada",
+      "sketch": [
+        [
+          2.861258174,
+          42.454958504
+        ],
+        [
+          2.880381,
+          42.696421
+        ]
+      ]
+    }
+  ],
+  "attribute_sections": [
+    {
+      "attribute": "tracks",
+      "from_node": "limite-seccion-internacional",
+      "to_node": "frontera-pertus",
+      "value": 2,
+      "source_id": "lfp-red-2027",
+      "checked_on": "2026-12-16",
+      "note": "Dos vías de ancho internacional en la sección y una por cada tubo dentro del túnel."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "limite-seccion-internacional",
+      "to_node": "frontera-pertus",
+      "value": 300,
+      "source_id": "lfp-red-2027",
+      "checked_on": "2026-12-16",
+      "note": "Velocidad máxima comercial para trenes de viajeros de alta velocidad. La de diseño es de 350 km/h."
+    },
+    {
+      "attribute": "proteccion_tren",
+      "from_node": "limite-seccion-internacional",
+      "to_node": "frontera-pertus",
+      "value": "ertms_n1",
+      "source_id": "lfp-red-2027",
+      "checked_on": "2026-12-16",
+      "note": "Apartado 2.3.10. Señalización en cabina ERTMS/ETCS de nivel 1."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "limite-seccion-internacional",
+      "to_node": "frontera-pertus",
+      "value": "sin_dato_publicado",
+      "source_id": "lfp-red-2027",
+      "checked_on": "2026-12-16",
+      "note": "El apartado 2.3.10 describe el bloqueo telefónico en caso de fallo. No identifica el tipo de bloqueo de la explotación ordinaria."
+    },
+    {
+      "attribute": "mando",
+      "from_node": "limite-seccion-internacional",
+      "to_node": "frontera-pertus",
+      "value": "pcc_pcl",
+      "source_id": "lfp-red-2027",
+      "checked_on": "2026-12-16",
+      "note": "Apartado 2.3.11. El puesto de control central y el local se relevan. Uno solo gobierna a la vez el tráfico de toda la sección."
+    }
+  ],
+  "corridor_filter": {
+    "description": "Sección sin paradas comerciales. Solo se atribuyen los viajes entre Figueres-Vilafant y Perpiñán identificados por la regla de paso.",
+    "min_node_stops": 1
+  },
+  "stop_mappings": {
+    "04307": {
+      "exits": [
+        "limite-seccion-internacional"
+      ],
+      "via": {
+        "line": "lav-barcelona-figueres",
+        "node": "limite-seccion-internacional"
+      }
+    },
+    "87374": {
+      "exits": [
+        "frontera-pertus"
+      ]
+    }
+  },
+  "route_overrides": [
+    {
+      "id": "figueres-perpinan",
+      "description": "Los trenes entre Figueres-Vilafant y Perpiñán atraviesan la sección internacional en ambos sentidos. Se corta el recorrido en la frontera, dentro del túnel.",
+      "consecutive_stop_ids": [
+        "04307",
+        "87374"
+      ],
+      "from_stop_id": "04307",
+      "to_stop_id": "87374"
+    }
+  ]
+}
