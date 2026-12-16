@@ -41,6 +41,31 @@ async function conMuchasLineas(page: Page, extra: number) {
 }
 
 test.describe('Elegir línea sin pestañas', () => {
+  test('la clave de la red mantiene los dos tipos de vía al consultar el glosario', async ({ page }) => {
+    await page.goto('/')
+    await expect(page.getByTestId('vista-red')).toBeVisible()
+    await abrirHoja(page)
+    const clave = page.getByTestId('clave-lineas')
+    const convencional = clave.getByRole('button', { name: 'Línea convencional', exact: true })
+    // El foco prepara la definición en el DOM. Solo los dos rótulos forman la clave visible.
+    await convencional.focus()
+    const nota = clave.getByTestId('termino-nota').filter({ hasText: 'Línea convencional' })
+    await expect(nota).toBeAttached()
+    await expect(nota).toBeHidden()
+    const rotulos = clave.getByRole('button')
+    await expect(rotulos).toHaveText(['Alta velocidad', 'Línea convencional'])
+    await expect(rotulos.first()).toBeVisible()
+    await expect(convencional).toBeVisible()
+    await expect(clave).toHaveText(/^Alta velocidad\s*Línea convencional$/, { useInnerText: true })
+    await convencional.click()
+    await expect(nota).toBeVisible()
+    await expect(nota).toContainText('ancho ibérico')
+    await page.keyboard.press('Escape')
+    await expect(nota).toBeHidden()
+    await expect(convencional).toHaveAttribute('aria-expanded', 'false')
+    await expect(rotulos).toHaveText(['Alta velocidad', 'Línea convencional'])
+  })
+
   test('sin línea elegida, el panel muestra la vista de la red con sus líneas agrupadas por zonas', async ({ page }) => {
     await page.goto('/')
     await abrirHoja(page)
@@ -76,7 +101,7 @@ test.describe('Elegir línea sin pestañas', () => {
     await expect(page.getByTestId('linea-convencional-madrid-alcazar-cordoba')).toHaveText(/^Línea convencional: Madrid – Córdoba por Alcázar de San Juan441 kmun tramo sin circulación$/)
     await expect(page.getByTestId('linea-manzanares-ciudad-real')).toHaveText(/^Línea convencional: Manzanares – Ciudad Real64 km$/)
     // el tipo de vía ya no agrupa: lo dice la muestra de cada fila, con su clave sobre las zonas
-    await expect(page.getByTestId('clave-lineas')).toHaveText('Alta velocidadLínea convencional')
+    await expect(page.getByTestId('clave-lineas').getByRole('button')).toHaveText(['Alta velocidad', 'Línea convencional'])
     // una zona abierta ya no dice sus ciudades; al plegarla vuelve a decirlas, con la señal de sus líneas
     const andalucia = red.getByRole('region', { name: 'Andalucía' })
     await expect(andalucia.locator('.zona-detalle')).toHaveCount(0)
