@@ -9,6 +9,15 @@ def comprobar(condicion, mensaje)
   abort mensaje unless condicion
 end
 
+# Los dos trabajos de CI y el refresco de horarios usan la misma versión de PostgreSQL.
+gtfs = YAML.load_file(".github/workflows/gtfs.yml", aliases: true)
+trabajos = [jobs.fetch("backend-pruebas"), jobs.fetch("integracion-api"), gtfs.fetch("jobs").fetch("refresco")]
+imagenes = trabajos.map { |j| j.fetch("services").fetch("postgres").fetch("image") }
+comprobar(imagenes.uniq.size == 1, "Las tres comprobaciones deben usar la misma imagen de PostgreSQL.")
+comprobar(imagenes.first.scan(/'([^']+postgres:\d+|postgres:\d+)'/).flatten.sort ==
+  ["mirror.gcr.io/library/postgres:17", "postgres:17"],
+  "PostgreSQL debe proceder de la misma imagen oficial en ambos registros.")
+
 fragmentos = jobs.fetch("frontend-e2e").fetch("strategy").fetch("matrix").fetch("fragmento")
 comprobar(!fragmentos.empty? && fragmentos.sort == (1..fragmentos.size).to_a,
   "Los fragmentos de Playwright deben cubrir la matriz desde 1, sin huecos ni duplicados.")
@@ -26,6 +35,7 @@ comprobar(!fragmentos.empty? && fragmentos.sort == (1..fragmentos.size).to_a,
   "frontend/public/data/index.json" => [true, true, true],
   "frontend/e2e/fixtures/rutas-paridad.json" => [true, true, true],
   ".github/workflows/ci.yml" => [true, true, true],
+  ".github/workflows/gtfs.yml" => [true, true, true],
   ".github/scripts/integracion-api.sh" => [true, true, true],
   "README.md" => [false, false, false],
   "docs/diseno.md" => [false, false, false],

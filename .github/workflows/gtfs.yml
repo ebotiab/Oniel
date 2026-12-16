@@ -47,7 +47,9 @@ jobs:
     timeout-minutes: 30
     services:
       postgres:
-        image: postgres:17
+        # La caché pública de Google sirve la imagen oficial de Docker Hub.
+        # En el segundo intento, el mismo repositorio desde Docker Hub directamente.
+        image: ${{ github.run_attempt == '2' && 'postgres:17' || 'mirror.gcr.io/library/postgres:17' }}
         env:
           POSTGRES_USER: oniel
           POSTGRES_PASSWORD: oniel
