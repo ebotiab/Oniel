@@ -1,0 +1,202 @@
+{
+  "commit": "4a1aaa48db724edca474d6ac9f52ed0eaab30b55",
+  "api": "d325865053be12cc8007cce3bc2b42fce120ac35",
+  "escritorio": {
+    "inicio": "2026-12-16T20:21:33.125Z",
+    "fin": "2026-12-16T20:22:14.008Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1313,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/portbou-iberico",
+        "identificador": "cabecera-linea",
+        "t": 1152,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/portbou-iberico:portbou:frontera-portbou-iberico",
+        "identificador": "detalle-tramo",
+        "t": 1306,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/portbou-estandar",
+        "identificador": "cabecera-linea",
+        "t": 1341,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/portbou-estandar:portbou:frontera-portbou-estandar",
+        "identificador": "detalle-tramo",
+        "t": 1767,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/",
+        "identificador": "vista-red",
+        "t": 1208,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "tiles.openfreemap.org net::ERR_ABORTED": 4
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 32,
+    "medición": {
+      "commit": "4a1aaa48db724edca474d6ac9f52ed0eaab30b55",
+      "medidas": [
+        {
+          "tipo": "linea",
+          "lin": "portbou-iberico",
+          "metros": 1137,
+          "escala": "500 m",
+          "pxEscala": 97.71875,
+          "separacionAproximada": 222,
+          "pedidos": 6
+        },
+        {
+          "tipo": "tramo",
+          "lin": "portbou-iberico",
+          "metros": 1137,
+          "escala": "500 m",
+          "pxEscala": 97.71875,
+          "separacionAproximada": 222,
+          "pedidos": 6
+        },
+        {
+          "tipo": "linea",
+          "lin": "portbou-estandar",
+          "metros": 1141,
+          "escala": "500 m",
+          "pxEscala": 97.953125,
+          "separacionAproximada": 224,
+          "pedidos": 6
+        },
+        {
+          "tipo": "tramo",
+          "lin": "portbou-estandar",
+          "metros": 1141,
+          "escala": "500 m",
+          "pxEscala": 97.953125,
+          "separacionAproximada": 224,
+          "pedidos": 6
+        }
+      ],
+      "escalaRed": "100 km"
+    }
+  },
+  "movil": {
+    "inicio": "2026-12-16T20:22:14.103Z",
+    "fin": "2026-12-16T20:22:55.120Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1642,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/portbou-iberico",
+        "identificador": "cabecera-linea",
+        "t": 1753,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/portbou-iberico:portbou:frontera-portbou-iberico",
+        "identificador": "detalle-tramo",
+        "t": 1737,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/portbou-estandar",
+        "identificador": "cabecera-linea",
+        "t": 1918,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/portbou-estandar:portbou:frontera-portbou-estandar",
+        "identificador": "detalle-tramo",
+        "t": 1941,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/",
+        "identificador": "vista-red",
+        "t": 1405,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {},
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 32,
+    "medición": {
+      "commit": "4a1aaa48db724edca474d6ac9f52ed0eaab30b55",
+      "medidas": [
+        {
+          "tipo": "linea",
+          "lin": "portbou-iberico",
+          "metros": 1137,
+          "escala": "500 m",
+          "pxEscala": 97.703125,
+          "separacionAproximada": 222,
+          "pedidos": 6
+        },
+        {
+          "tipo": "tramo",
+          "lin": "portbou-iberico",
+          "metros": 1137,
+          "escala": "500 m",
+          "pxEscala": 97.71875,
+          "separacionAproximada": 222,
+          "pedidos": 6
+        },
+        {
+          "tipo": "linea",
+          "lin": "portbou-estandar",
+          "metros": 1141,
+          "escala": "500 m",
+          "pxEscala": 97.953125,
+          "separacionAproximada": 224,
+          "pedidos": 6
+        },
+        {
+          "tipo": "tramo",
+          "lin": "portbou-estandar",
+          "metros": 1141,
+          "escala": "500 m",
+          "pxEscala": 97.953125,
+          "separacionAproximada": 224,
+          "pedidos": 6
+        }
+      ],
+      "escalaRed": "200 km"
+    }
+  }
+}
