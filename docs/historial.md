@@ -149,4 +149,6 @@ Entre el 8 y el 10 de noviembre de 2026 se fusionaron catorce PR, una por tarea:
 
 - **16 de diciembre de 2026 · #386.** La ficha del tramo muestra la ida y la vuelta de un tren que invierte la marcha. La simulación contrasta cada intervalo por separado y cuenta una vez el tren. [Pasos e itinerarios](datos.md#pasos-de-ida-y-vuelta-por-el-mismo-tramo) y [ejemplo de Plasencia](simulacion.md#cómo-se-decide-si-un-tren-está-afectado).
 
+- **16 de diciembre de 2026 · #388.** El grafo aprovecha los caminos entre los mismos empalmes para calcular los rodeos de tramos consecutivos y localiza los baipases por cualquiera de sus extremos. Los 508 cierres de la prueba, con y sin límite, dan los mismos resultados y pasan de 161 a 18 segundos de CPU en Cloud. Véase «Recorrido alternativo» de [simulación](simulacion.md).
+
 - **16 de diciembre de 2026 · #391.** La exportación lee juntos los históricos de las estaciones y los de los tramos. Las paradas y los destinos se consultan en grupos de hasta 32 estaciones, con el mismo orden y los mismos días de referencia de las fichas individuales.
