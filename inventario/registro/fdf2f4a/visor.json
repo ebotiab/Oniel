@@ -1,0 +1,107 @@
+{
+  "commit": "fdf2f4a484fd09a6faf63a4b9d2d45f7c1b2ee7c",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-16T19:00:25+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-16T18:00:40.756Z",
+    "fin": "2026-12-16T18:01:25.222Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1207,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/lav-madrid-sevilla:villanueva-de-cordoba:adamuz/cierre/2026-11-20/08:00-09:00",
+        "identificador": "sim-resultado",
+        "t": 10712,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/lav-madrid-sevilla:ciudad-real:puertollano/cierre/2026-11-20/08:00-09:00",
+        "identificador": "sim-resultado",
+        "t": 4945,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/convencional-madrid-alcazar-cordoba:venta-de-cardenas:vilches/cierre/2026-11-20/07:00-10:00",
+        "identificador": "sim-resultado",
+        "t": 4973,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/lav-madrid-sevilla:villanueva-de-cordoba:adamuz/cierre/2026-11-20/08:00-09:00",
+        "identificador": "sim-resultado",
+        "t": 7295,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "tiles.openfreemap.org net::ERR_ABORTED": 3
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 28
+  },
+  "movil": {
+    "inicio": "2026-12-16T18:01:25.344Z",
+    "fin": "2026-12-16T18:02:17.201Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1455,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/lav-madrid-sevilla:villanueva-de-cordoba:adamuz/cierre/2026-11-20/08:00-09:00",
+        "identificador": "sim-resultado",
+        "t": 5292,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/lav-madrid-sevilla:ciudad-real:puertollano/cierre/2026-11-20/08:00-09:00",
+        "identificador": "sim-resultado",
+        "t": 4808,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/convencional-madrid-alcazar-cordoba:venta-de-cardenas:vilches/cierre/2026-11-20/07:00-10:00",
+        "identificador": "sim-resultado",
+        "t": 5716,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/lav-madrid-sevilla:villanueva-de-cordoba:adamuz/cierre/2026-11-20/08:00-09:00",
+        "identificador": "sim-resultado",
+        "t": 7082,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {},
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 32
+  }
+}

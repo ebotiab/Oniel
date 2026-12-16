@@ -1,0 +1,98 @@
+{
+  "commit": "fdf2f4a484fd09a6faf63a4b9d2d45f7c1b2ee7c",
+  "consultado": "2026-12-16T18:02:17.201Z",
+  "fecha": "2026-11-20",
+  "pantallas": [
+    "escritorio",
+    "móvil"
+  ],
+  "cierres": [
+    {
+      "id": "lav-madrid-sevilla:villanueva-de-cordoba:adamuz",
+      "interval": "08:00-09:00",
+      "alternativas": [
+        [
+          "Ciudad Real",
+          "Córdoba",
+          "manzanares-ciudad-real",
+          309,
+          258.6
+        ],
+        [
+          "Madrid-Puerta de Atocha",
+          "Córdoba",
+          "convencional-madrid-alcazar-cordoba",
+          440.7,
+          194.1
+        ]
+      ]
+    },
+    {
+      "id": "lav-madrid-sevilla:ciudad-real:puertollano",
+      "interval": "08:00-09:00",
+      "alternativas": [
+        [
+          "Ciudad Real",
+          "Córdoba",
+          "manzanares-ciudad-real",
+          309,
+          258.6
+        ],
+        [
+          "Madrid-Puerta de Atocha",
+          "Córdoba",
+          "convencional-madrid-alcazar-cordoba",
+          440.7,
+          194.1
+        ]
+      ]
+    },
+    {
+      "id": "convencional-madrid-alcazar-cordoba:venta-de-cardenas:vilches",
+      "interval": "07:00-10:00",
+      "alternativas": [
+        [
+          "Manzanares",
+          "Córdoba",
+          "manzanares-ciudad-real",
+          237.2,
+          64.4
+        ],
+        [
+          "Madrid-Puerta de Atocha",
+          "Córdoba",
+          "lav-madrid-sevilla",
+          343.6,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "lav-madrid-sevilla:villanueva-de-cordoba:adamuz",
+      "interval": "08:00-09:00",
+      "alternativas": [
+        [
+          "Ciudad Real",
+          "Córdoba",
+          "manzanares-ciudad-real",
+          309,
+          258.6
+        ],
+        [
+          "Madrid-Puerta de Atocha",
+          "Córdoba",
+          "convencional-madrid-alcazar-cordoba",
+          440.7,
+          194.1
+        ]
+      ]
+    }
+  ],
+  "columnas": [
+    "desde",
+    "hasta",
+    "línea",
+    "km",
+    "km_vía_única"
+  ]
+}
