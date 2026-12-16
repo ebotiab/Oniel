@@ -17,7 +17,7 @@ from typing import Any
 import asyncpg
 import logfire
 
-from oniel.domain.availability import missing_ids, node_operators, segment_operators, unavailable
+from oniel.domain.availability import availability, node_operators, segment_operators
 from oniel.domain.schemas import NodeOut, NodeServicesOut, SegmentServicesOut, ServiceHistoryOut
 from oniel.repo import datasets_repo, network_repo, services_repo
 from oniel.sim.service import public_passes
@@ -81,7 +81,7 @@ async def _export_snapshot(
     if history_dir.exists():
         shutil.rmtree(history_dir)
     datasets = await datasets_repo.fetch_datasets(conn)
-    gaps = unavailable(datasets, day)
+    gaps = availability(datasets, day)
     refs = await datasets_repo.reference_dates(conn)
     for segment in network.segments:
         history = ServiceHistoryOut(
@@ -123,9 +123,7 @@ async def _export_snapshot(
             date=day,
             passes=passes,
             counts=kinds,
-            missing_operator_ids=missing_ids(
-                gaps, segment_operators(network.lines, segment.line_id, segment.id)
-            ),
+            **gaps.warnings(segment_operators(network.lines, segment.line_id, segment.id)),
             interruptions=[
                 i for i in network.interruptions if segment.id in i.segment_ids and i.active_on(day)
             ],
@@ -143,9 +141,7 @@ async def _export_snapshot(
                 date=day,
                 calls=calls,
                 destinations=destinations,
-                missing_operator_ids=missing_ids(
-                    gaps, node_operators(network.lines, memberships[node.id])
-                ),
+                **gaps.warnings(node_operators(network.lines, memberships[node.id])),
             ).model_dump(mode="json"),
         )
     # Retira las fichas antiguas después de escribir las nuevas, por ejemplo al dividir un tramo.

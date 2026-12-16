@@ -46,6 +46,7 @@ export function NoAlternativePanel({ network, coverage, referenceDate, onSelectS
   const con = useMemo(() => (datos ? conAlternativa(datos.segments) : []), [datos])
   const lineas = useMemo(() => sinAlternativaPorLinea(sin, network), [sin, network])
   const noOficiales = (coverage?.operators ?? []).filter((o) => o.timetable === 'no_oficial').map((o) => o.name)
+  const parciales = datos && coverage ? coverage.operators.filter((o) => datos.partial_operator_ids?.includes(o.id)).map((o) => o.name) : []
   const faltan = datos && coverage ? coverage.operators.filter((o) => datos.missing_operator_ids.includes(o.id)).map((o) => o.name) : []
 
   // El mapa: todos los tramos sin otro camino y, en azul, el tramo elegido o la línea sobre la que se está.
@@ -165,6 +166,9 @@ export function NoAlternativePanel({ network, coverage, referenceDate, onSelectS
                 )
               })}
             </ol>
+          )}
+          {parciales.length > 0 && (
+            <p className="suave destinos-nota">Horario parcial de {listaEs(parciales)} en la fecha consultada. Solo se cuentan los trenes publicados.</p>
           )}
           {faltan.length > 0 && (
             <p className="suave destinos-nota" data-testid="sin-camino-faltan">

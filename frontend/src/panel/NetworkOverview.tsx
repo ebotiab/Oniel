@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { useMemo, type ReactNode } from 'react'
 
 import { formatCount, networkCount, sinVigencia } from '../app/state'
 import type { AnnotationOut, CoverageOut, NetworkOut } from '../data/types'
@@ -23,11 +23,16 @@ export function NetworkOverview({ notice, network, coverage, annotations, onPick
   const notas = new Map(
     network.lines.map((l) => [l.id, capasDe(annotations.filter((a) => a.line_id === l.id && a.segment_ids.length > 0))] as const),
   )
-  const tramos = network.segment_features.features.map((f) => ({
-    line_id: String(f.properties.line_id),
-    from_node_id: String(f.properties.from_node_id),
-    to_node_id: String(f.properties.to_node_id),
-  }))
+  // El puntero cambia la línea resaltada, pero las paradas de las zonas siguen siendo las mismas.
+  const tramos = useMemo(
+    () =>
+      network.segment_features.features.map((f) => ({
+        line_id: String(f.properties.line_id),
+        from_node_id: String(f.properties.from_node_id),
+        to_node_id: String(f.properties.to_node_id),
+      })),
+    [network.segment_features],
+  )
   const ficha = [networkCount(network.lines, network.segments), coverage ? `${formatCount(coverage.station_count)} estaciones` : null].filter((d): d is string => Boolean(d))
   return (
     <section className="vista-red" aria-labelledby="red-titulo" data-testid="vista-red">

@@ -18,7 +18,7 @@ from oniel.domain.annotations import (
     schedule_note,
     scheduled_cut_note,
 )
-from oniel.domain.availability import missing_ids, unavailable
+from oniel.domain.availability import availability, missing_ids, unavailable
 from oniel.domain.schemas import (
     AlternativesOut,
     AnnotationOut,
@@ -617,11 +617,7 @@ async def fetch_line_detail(
         ],
         annotations=await fetch_annotations(conn, line_id=line_id),
         date=day,
-        missing_operator_ids=missing_ids(
-            unavailable(await datasets_repo.fetch_datasets(conn), day), line.operator_ids
-        )
-        if day
-        else [],
+        **availability(await datasets_repo.fetch_datasets(conn), day).warnings(line.operator_ids),
         # Todos los tramos de la línea, también el que no lleva ningún tren ese día: figura con 0.
         counts={s.id: counts.get(s.id, 0) for s, _ in segments} if day else {},
         counts_by_operator={k: v for k, v in by_operator.items() if k in segment_ids},
@@ -678,21 +674,19 @@ async def _segment_alternatives(conn: asyncpg.Connection, day: dt.date | None) -
     running = {operator_id for line in lines for operator_id in line.operator_ids}
     graph = await fetch_graph(conn)
     paths = await services_repo.service_paths(conn, day) if day else []
-    gaps = (
-        missing_ids(unavailable(await datasets_repo.fetch_datasets(conn), day), running)
-        if day
-        else []
-    )
+    gaps = availability(await datasets_repo.fetch_datasets(conn), day).warnings(running)
     # Es cálculo puro y dura segundos: en otro hilo, para que la API siga contestando mientras
     # tanto. Dentro del bucle, `/healthz` no respondía y Render daba la instancia por caída (#262).
     segments = await asyncio.to_thread(criticality.segment_alternatives, graph, paths)
     return AlternativesOut(
         date=day,
         line_ids=[line.id for line in lines],
+        partial_operator_ids=gaps["partial_operator_ids"],
         missing_operator_ids=[
             o.id
             for o in await fetch_operators(conn)
-            if (o.timetable == "no_publicado" or o.id in gaps) and o.id in running
+            if (o.timetable == "no_publicado" or o.id in gaps["missing_operator_ids"])
+            and o.id in running
         ],
         scope_note=criticality.SCOPE_NOTE,
         method=criticality.METHOD,

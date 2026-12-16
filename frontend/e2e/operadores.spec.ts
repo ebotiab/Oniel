@@ -54,7 +54,14 @@ test.describe('Trenes por operador', () => {
     const operadores = page.getByTestId('cobertura-operadores')
     // el estado, en una frase; debajo, la ficha de la fuente: quién la publica, la licencia y el día de la descarga
     const renfe = operadores.getByTestId('operador-renfe')
-    await expect(renfe).toContainText(/Horarios cargados, válidos del .* de 2026 al .* de 2027\./)
+    await expect(renfe).toContainText('Horarios cargados con lagunas. El calendario va del 13 de diciembre de 2026 al 29 de septiembre de 2027.')
+    const lagunas = renfe.getByTestId('lagunas-calendario')
+    await expect(lagunas.getByRole('listitem')).toHaveText([
+      'Horario parcial del 13 de diciembre de 2026 al 14 de diciembre de 2026. El fichero solo recoge un número de tren por día.',
+      'Horario parcial del 25 de enero de 2027 al 30 de abril de 2027. El fichero solo recoge entre 1 y 2 números de tren por día.',
+      'Horario no disponible del 1 de mayo de 2027 al 28 de septiembre de 2027.',
+      'Horario parcial el 29 de septiembre de 2027. El fichero solo recoge 4 números de tren por día.',
+    ])
     await expect(renfe).toContainText('Renfe Viajeros (data.renfe.com)')
     await expect(renfe.getByRole('link', { name: 'CC BY 4.0' })).toBeVisible()
     await expect(renfe).toContainText(/Descargado\s*el \d+ de \S+ de 2026/)
@@ -65,7 +72,7 @@ test.describe('Trenes por operador', () => {
     await expect(ouigo).toContainText('Punto de Acceso Nacional')
     const sncf = operadores.getByTestId('operador-sncf')
     await expect(sncf).toContainText('SNCF Voyageurs')
-    await expect(sncf).toContainText('Horarios cargados, válidos del 25 de noviembre de 2026 al 30 de abril de 2027.')
+    await expect(sncf).toContainText('Horarios cargados, válidos del 15 de diciembre de 2026 al 31 de mayo de 2027.')
     await expect(sncf.getByRole('link', { name: 'ODbL 1.0' })).toBeVisible()
     await expect(sncf.getByRole('link', { name: /Horarios de SNCF/ })).toHaveAttribute('href', 'https://transport.data.gouv.fr/datasets/horaires-sncf')
     // los de Iryo salen de una compilación no oficial: lo dice el estado, y la ficha, quién la compila y con qué licencia
