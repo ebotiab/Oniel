@@ -268,6 +268,8 @@ def deployment(manifest, regional):
                     stations["C7931"].add(station["id"])
                 elif line == "portbou-estandar":
                     stations["SNCF-portbou"].add(station["id"])
+                elif line == "badajoz-elvas":
+                    stations["37610"].add(station["id"])
         features = {
             f["properties"]["seq"]: f["geometry"] for f in entry["segment_features"]["features"]
         }

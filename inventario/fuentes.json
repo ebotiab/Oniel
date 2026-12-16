@@ -114,7 +114,8 @@
     "origen": "https://publico.cp.pt/gtfs/gtfs.zip",
     "consulta": "2026-12-16T11:22:28+01:00",
     "sha256": "51a83140e2e037d621a1b8320a6c7c86982bbb76a80aaf4edf15c81a770ab560",
-    "licencia": "Solo consulta. No se redistribuye el documento."
+    "licencia": "Sem licença - Sem contrato, según el catálogo portugués. Solo se anotan los hechos del servicio transfronterizo.",
+    "ficha": "https://nap-portugal.imt-ip.pt/nap/multimodalsupplydetail/176"
   },
   "cp-cuadro": {
     "autor": "Comboios de Portugal",
@@ -832,6 +833,30 @@
     "origen": "https://rodalies.gencat.cat/es/sobre-rodalies/linies-i-estacions/servei_regionals/rt2/index.html",
     "consulta": "2026-12-16T12:28:39+01:00",
     "sha256": "6aea946ff20539e39b3b712b3fefed0b92557d7f5e2360bdd896cd91265d3efa",
+    "licencia": "Solo consulta. No se redistribuye el documento."
+  },
+  "cp-raiano": {
+    "autor": "Comboios de Portugal",
+    "uso": "Tabla divulgativa sin fecha. Se contrasta con el horario fechado al que enlaza.",
+    "origen": "https://www.cp.pt/info/pt/raiano",
+    "consulta": "2026-12-16T20:47:12+01:00",
+    "sha256": "fb3f3946a6ccf387db922e5adb18e4701e67f60a7a4e391699703246540759e4",
+    "licencia": "Solo consulta. No se redistribuye el documento."
+  },
+  "nap-176": {
+    "autor": "Instituto da Mobilidade e dos Transportes",
+    "uso": "Ficha y condiciones de acceso a los horarios de CP. Se omite la información de contacto.",
+    "origen": "https://nap-portugal.imt-ip.pt/API/api/MultimodalSupplies/176?local=pt",
+    "consulta": "2026-12-16T20:46:18+01:00",
+    "sha256": "78f6f68e84196623c51b91302e59bfe28d97eabf4c5c9507d5c26786d763fd26",
+    "licencia": "Solo consulta. No se redistribuye el documento."
+  },
+  "ip-elvas": {
+    "autor": "Infraestruturas de Portugal",
+    "uso": "Página 22. Enlace de Elvas con la frontera en el directorio de red de 2027, primera adenda.",
+    "origen": "https://servicos.infraestruturasdeportugal.pt/sites/default/files/1%C2%AA%20Adenda%20Diretorio%20da%20Rede%202027_signed.pdf",
+    "consulta": "2026-12-16T20:47:11+01:00",
+    "sha256": "652ec8ee1b95e2f11a53c1bc85781b0d87fb2af3aa22911411c03672c15e657e",
     "licencia": "Solo consulta. No se redistribuye el documento."
   }
 }

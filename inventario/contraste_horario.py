@@ -70,6 +70,13 @@ def public_calls(stops):
         if pickup or drop
     ]
     codes = [item[0] for item in calls]
+    if codes in (["94_34009", "94_57497", "37606"], ["37606", "94_57497", "94_34009"]):
+        # La cabecera de Entroncamento evita presentar Elvas como término del tren.
+        calls = [item for item in calls if item[0] != "94_34009"]
+        codes = [item[0] for item in calls]
+    if codes in (["94_57497", "37606"], ["37606", "94_57497"]):
+        # Elvas da la hora de contraste del lado portugués. La red termina en la 37610.
+        return [("37610" if s[0] == "94_57497" else s[0], *s[1:]) for s in calls]
     if "79315" in codes and "87785006" in codes:
         if codes[:2] == ["79315", "87785006"] and all(c in FRENCH_STATIONS for c in codes[2:]):
             return [calls[0], ("SNCF-portbou", *calls[1][1:])]

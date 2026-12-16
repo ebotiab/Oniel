@@ -6,12 +6,14 @@ import hashlib
 import itertools
 from collections import Counter, defaultdict
 from dataclasses import dataclass, field, replace
-from datetime import date, timedelta
+from datetime import date
 from pathlib import Path
 
 from horarios import Train, category, combine, inputs, national, station_code
 from r11 import comparar as comparar_r11
 from r16 import corregir, regional
+from raiano import expected as raiano_expected
+from raiano import facts as raiano_facts
 from red import rail_codes
 
 INITIAL_DATE = date(2026, 12, 16)
@@ -386,29 +388,26 @@ def add_raiano(catalogue, audit):
     El fichero de CP indica la terminal en la ruta y omite la parada española. La
     salida y llegada se comprueban en el cuadro de la Linha do Leste del 13/12.
     """
-    first = date(2026, 12, 13)
-    last = date(2027, 12, 11)
-    daily = {first + timedelta(days=i) for i in range((last - first).days + 1)}
-    for seq, numbers in (
-        (("37610", "37606"), ("481", "485")),
-        (("37606", "37610"), ("482", "486")),
-    ):
-        p = Pattern("cp", "MD", seq)
-        p.sources.add("cp")
+    trains = raiano_expected(raiano_facts())
+    all_dates = set()
+    for number, (days, calls) in trains.items():
+        seq = tuple(s[0] for s in calls)
+        key = ("cp", "MD", seq)
+        p = catalogue.setdefault(key, Pattern("cp", "MD", seq))
+        p.sources.update(("cp", "cp-cuadro"))
         p.labels.add("Regional Raiano")
-        p.notices.add("La parada española consta en el PDF y falta en el GTFS de CP")
-        p.days["cp"].update(daily)
-        for n in numbers:
-            p.trains[n].update(daily)
-        catalogue[p.operator, p.group, p.sequence] = p
+        p.days["cp"].update(days)
+        p.trains[number].update(days)
+        p.schedules["cp", number, time_fingerprint(calls)].update(days)
+        all_dates.update(days)
     audit["cp"] = dict(
-        viajes_leídos=4,
-        variantes_agrupadas=4,
-        números=4,
-        días_con_servicio=len(daily),
-        inicio=first.isoformat(),
-        fin=last.isoformat(),
-        incidencias={"Badajoz ausente de stop_times": 4},
+        viajes_leídos=len(trains),
+        variantes_agrupadas=len(trains),
+        números=len(trains),
+        días_con_servicio=len(all_dates),
+        inicio=min(all_dates).isoformat(),
+        fin=max(all_dates).isoformat(),
+        incidencias={"Badajoz ausente del GTFS y contrastada en el cuadro de CP": len(trains)},
     )
 
 

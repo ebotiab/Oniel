@@ -81,9 +81,9 @@ def verify_trip(obj, item):
             return f"horas de parada {i}"
         if (real.get("pickup_type") != 1, real.get("drop_off_type") != 1) != (board, alight):
             return f"permisos de parada {i}"
-        # Una parada francesa se contrasta con su hora y permisos exactos, pero
+        # Una parada en Francia o Portugal se contrasta con su hora y permisos exactos, pero
         # está fuera de la red. No debe convertirse en una estación de Oniel.
-        if code in FRENCH_STATIONS:
+        if code in FRENCH_STATIONS or code in {"94_57497", "94_34009"}:
             if real.get("node_id") is not None:
                 return f"estación extranjera en el mapa {i}"
         elif (board or alight) and real.get("node_id") is None:
