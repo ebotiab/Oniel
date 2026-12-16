@@ -22,6 +22,17 @@ test('los Avant de refuerzo del 16 de diciembre pasan por Almagro sin llegar en 
     await expect(resultado).not.toContainText(/35816|35817/)
   })
 
+  test('un cierre que solo coincide con la vuelta muestra el segundo intervalo de Plasencia', async ({ page }) => {
+    await page.goto('/tramo/lav-plasencia-badajoz:plasencia:bif-san-esteban/cierre/2026-12-18/22:46-22:55')
+    const tren = page.getByTestId('sim-resultado').locator('li').filter({ hasText: '17018' })
+    await expect(tren).toHaveCount(1)
+    await expect(tren).toContainText('22:46')
+    await expect(tren).toContainText('22:50')
+    await tren.getByText('Por qué').click()
+    await expect(tren).toContainText('Paso 1.')
+    await expect(tren).toContainText('Paso 2.')
+  })
+
   test('el caso calculado a mano: AVE 02070, Villanueva–Adamuz, 20/11/2026 de 8:00 a 9:00', async ({ page }) => {
     // Los casos calculados a mano conservan su fecha mediante el enlace reproducible.
     // El formulario de consultas nuevas usa la vigencia común de los feeds actuales.

@@ -128,6 +128,15 @@
   },
   "route_overrides": [
     {
+      "id": "huelva-con-parada-en-santa-justa",
+      "description": "Los Intercity que paran en Santa Justa entre Córdoba y La Palma del Condado pasan por el cambiador de Majarabique. Desde Los Naranjos entran y salen por la vía de ancho ibérico de la línea 400.",
+      "consecutive_stop_ids": ["50500", "51003", "43011"],
+      "to_stop_id": "51003",
+      "stop_mappings": {
+        "51003": {"exits": ["majarabique"], "via": {"line": "sevilla-huelva", "node": "bif-los-naranjos"}}
+      }
+    },
+    {
       "id": "madrid-toledo",
       "description": "Avant entre Madrid-Puerta de Atocha y Toledo: no paran en ninguna otra estación de la línea, así que no pasan el filtro de corredor, pero la recorren de Madrid a la bifurcación La Sagra y siguen por el ramal de Toledo. La regla vale también para el Avant que sigue de Madrid a Cuenca y Albacete: por esta línea se resuelve solo entre Madrid y Toledo.",
       "consecutive_stop_ids": ["60000", "92102"],

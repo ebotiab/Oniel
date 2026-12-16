@@ -81,6 +81,30 @@ def classify(p: SegmentPass, window: ClosureWindow, day_offset_s: int = 0) -> Ve
     )
 
 
+# El resultado de un tren es el de la pasada de mayor afección. Dentro
+# del mismo grupo se muestra la primera que obtiene ese resultado.
+STATUS_ORDER: dict[Status, int] = {
+    "afectado_publicado": 0,
+    "afectado_estimado": 1,
+    "indeterminado": 2,
+    "no_afectado": 3,
+}
+
+
+def classify_visits(
+    first: SegmentPass, window: ClosureWindow, day_offset_s: int = 0
+) -> tuple[SegmentPass, Verdict]:
+    """Contrasta las pasadas por separado. El tiempo entre ellas no ocupa el tramo."""
+    if not first.later_passes:
+        return first, classify(first, window, day_offset_s)
+    results = [(p, classify(p, window, day_offset_s)) for p in first.visits]
+    chosen, verdict = min(results, key=lambda pair: STATUS_ORDER[pair[1].status])
+    explanation = " ".join(
+        f"Paso {i}. {item.explanation}" for i, (_, item) in enumerate(results, 1)
+    )
+    return chosen, Verdict(verdict.status, explanation)
+
+
 def _fmt(seconds: float) -> str:
     seconds = int(round(seconds)) % (2 * DAY_S)
     h, rem = divmod(seconds, 3600)

@@ -518,7 +518,7 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     assert none["enlace-aljucen-la-garrovilla:aljucen:garrovilla-las-vegas"] == 16
     assert {k: n for k, n in none.items() if not k.startswith(apart)} == {
         f"{LAV}:bif-malaga:majarabique": 89,
-        f"{LAV}:majarabique:sevilla-santa-justa": 87,
+        f"{LAV}:majarabique:sevilla-santa-justa": 85,
         f"{JAEN}:espeluy:mengibar-artichuela": 26,
         f"{JAEN}:mengibar-artichuela:jaen": 26,
         "enlace-gobantes-bobadilla:bif-gobantes:bif-bobadilla": 6,
