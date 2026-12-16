@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test'
-import type { NodeServicesOut, SegmentServicesOut } from '../src/data/types.ts'
+import { trenesDirectos } from '../src/app/recorridos.ts'
+import type { NodeServicesOut, SegmentServicesOut, ServiceHistoryOut } from '../src/data/types.ts'
 import { cobertura } from './instantanea.ts'
 
 /** El campo del buscador: en escritorio está a la vista; en el móvil lo despliega la lupa. */
@@ -137,4 +138,65 @@ test('en las obras no se asignan los trenes de Vilafranca a la vía de Vilanova'
       expect(costa.passes.length).toBeGreaterThan(0)
     }
   }
+})
+
+test("dos paradas del mismo tren en L'Aldea figuran con sus horas y cuentan un tren", async ({ page }) => {
+  await page.goto('/nodo/l-aldea-amposta-tortosa')
+  const ficha = page.getByTestId('detalle-nodo')
+  const horarios = ficha.locator('.lista-servicios > li')
+  await expect(horarios.first()).toBeVisible()
+  const numeros = await horarios.locator('strong').allTextContents()
+  const n = new Set(numeros).size
+  await expect(ficha.getByRole('heading', { name: /Trenes que paran aquí/ })).toContainText(`· ${n} el`)
+  if (cobertura.reference_date === '2026-12-18') {
+    await expect(horarios).toHaveCount(37)
+    expect(n).toBe(34)
+    for (const [tren, ida, vuelta] of [['18054', '06:43', '07:19'], ['18055', '21:53', '22:37'], ['18096', '20:26', '21:14']]) {
+      const paradas = horarios.filter({ hasText: tren })
+      await expect(paradas).toHaveCount(2)
+      await expect(paradas.first()).toContainText(ida)
+      await expect(paradas.last()).toContainText(vuelta)
+    }
+  }
+})
+
+test('la R16 vuelve a parar en el empalme y ofrece una sola salida a cada destino', { tag: '@api' }, async ({ request }) => {
+  test.skip(Boolean(process.env.ONIEL_E2E_STATIC), 'el contraste de calendarios y permisos requiere la API')
+  const id = 'l-aldea-amposta-tortosa'
+  const sur = 'ulldecona-alcanar-la-senia'
+  const estacion = async (node: string, date: string) => {
+    const respuesta = await request.get(`/api/nodes/${node}/services`, { params: { date } })
+    expect(respuesta.ok()).toBe(true)
+    return await respuesta.json() as NodeServicesOut
+  }
+  for (const [date, trenes, paradas] of [
+    ['2026-12-15', 29, 29], ['2026-12-18', 34, 37],
+    ['2026-12-22', 32, 36], ['2027-01-14', 32, 36], ['2027-01-15', 34, 34],
+  ] as const) {
+    const nudo = await estacion(id, date)
+    expect(nudo.calls).toHaveLength(paradas)
+    expect(new Set(nudo.calls.map((c) => c.service_id)).size).toBe(trenes)
+    expect(nudo.calls.filter((c) => ['18084', '18189'].includes(c.train_number))).toEqual([])
+    if (date !== '2026-12-18') continue
+    for (const [node, tren, hora] of [[sur, '18055', '22:37'], ['tarragona', '18054', '07:19']]) {
+      const destino = await estacion(node, date)
+      const directos = trenesDirectos(nudo.calls, destino.calls)
+      const datos = nudo.destinations?.find((d) => d.node_id === node)
+      expect(directos).toHaveLength(datos?.trains ?? -1)
+      expect(directos[0]?.departure).toBe(datos?.first_departure)
+      expect(directos.at(-1)?.departure).toBe(datos?.last_departure)
+      expect(directos.filter((t) => t.train_number === tren).map((t) => t.departure)).toEqual([hora])
+      if (node === sur) {
+        expect(directos.some((t) => t.train_number === '18093')).toBe(false)
+        expect(directos.some((t) => t.train_number === '14022')).toBe(true)
+        const vuelta = trenesDirectos(destino.calls, nudo.calls)
+        expect(vuelta.filter((t) => t.train_number === '18054').map((t) => t.arrival)).toEqual(['06:42'])
+      }
+    }
+  }
+  const resp = await request.get(`/api/nodes/${id}/history`)
+  expect(resp.ok()).toBe(true)
+  const historico = await resp.json() as ServiceHistoryOut
+  const actual = historico.points.find((p) => p.dataset_id === 'renfe-gtfs-av-ld-md-2026-12-16')
+  expect(actual).toMatchObject({ date: '2026-12-15', trains: 29 })
 })

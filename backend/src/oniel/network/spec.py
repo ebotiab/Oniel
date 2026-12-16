@@ -572,6 +572,24 @@ class SourceSpec(BaseModel):
     file: str | None = None
 
 
+class AdditionalCall(BaseModel):
+    """Parada del horario regional que no figura en una oferta de extremo a extremo."""
+
+    model_config = ConfigDict(extra="forbid")
+    between: tuple[str, str]
+    stop_id: str = Field(min_length=1)
+    arrival_s: int = Field(ge=0)
+    departure_s: int = Field(ge=0)
+    pickup_type: Literal[0, 1]
+    drop_off_type: Literal[0, 1]
+
+    @model_validator(mode="after")
+    def _consistent(self) -> AdditionalCall:
+        if self.stop_id in self.between or self.arrival_s > self.departure_s:
+            raise ValueError("parada adicional incoherente")
+        return self
+
+
 class TripChange(BaseModel):
     """Excepción documentada para viajes concretos de una edición del GTFS."""
 
@@ -587,6 +605,10 @@ class TripChange(BaseModel):
     # se indica el número que continúa y el punto en que enlazan.
     extension_of: str | None = Field(default=None, min_length=1)
     join_at: str | None = Field(default=None, min_length=1)
+    # Un billete puede acabar en otro tren. La oferta se corta en el enlace
+    # solo si las llegadas restantes coinciden con las del segundo tren.
+    transfer_to: str | None = Field(default=None, min_length=1)
+    additional_call: AdditionalCall | None = None
     # Se puede acotar a parte de los días del viaje, incluidos ambos extremos.
     period: tuple[dt.date, dt.date] | None = None
     # Otras ofertas de conexión pueden repetir el mismo tren. Se comprueba
@@ -595,10 +617,18 @@ class TripChange(BaseModel):
 
     @model_validator(mode="after")
     def _consistent(self) -> TripChange:
-        if sum(x is not None for x in (self.road, self.skipped_stop, self.extension_of)) != 1:
+        actions = (
+            self.road,
+            self.skipped_stop or self.transfer_to,
+            self.extension_of,
+            self.additional_call,
+        )
+        if sum(x is not None for x in actions) != 1:
             raise ValueError("cada cambio debe indicar un único tipo de excepción")
-        if bool(self.join_at) != bool(self.extension_of):
-            raise ValueError("una prolongación requiere el tren y la parada común")
+        if bool(self.join_at) != bool(self.extension_of or self.transfer_to):
+            raise ValueError("el enlace requiere el tren y la parada común")
+        if self.additional_call and not self.period:
+            raise ValueError("la parada adicional necesita su vigencia")
         if self.same_rail_as and (self.road is None or self.road == "todo"):
             raise ValueError("no hay tramo ferroviario que cotejar")
         if self.period and self.period[0] > self.period[1]:
