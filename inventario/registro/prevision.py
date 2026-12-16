@@ -21,7 +21,7 @@ def read(path: str) -> list[dict[str, str]]:
 
 def estimate() -> None:
     families = read("preparacion-2/familias.tsv")
-    pending = {row["id"] for row in read("revision-12/ejes.tsv") if int(row["coincidencia_m"]) == 0}
+    pending = {row["id"] for row in read("revision-13/ejes.tsv") if int(row["coincidencia_m"]) == 0}
     seen: set[str] = set()
     groups: Counter[str] = Counter()
     for family in families:
@@ -41,14 +41,25 @@ def estimate() -> None:
     if seen != pending:
         raise ValueError(f"Sin grupo para {pending - seen}")
     rows = {r["pr"]: r for r in read("entregas.tsv")}
-    ids = ("382", "384", "387", "389", "392", "395")
+    ids = ("382", "384", "387", "389", "392", "395", "397")
     dates = [datetime.fromisoformat(rows[key]["verificación_madrid"]) for key in ids]
     minutes = [(b - a).total_seconds() / 60 for a, b in pairwise(dates)]
     cadence = round(statistics.median(minutes))
     turn = datetime.fromisoformat("2026-12-16T19:24:42+01:00")
-    quick = round((dates[-1] - turn).total_seconds() / 60)
-    start = datetime.fromisoformat(rows[ids[-1]]["inicio_madrid"])
-    gross = round((dates[-1] - start).total_seconds() / 60)
+    end = dates[ids.index("395")]
+    quick = round((end - turn).total_seconds() / 60)
+    start = datetime.fromisoformat(rows["395"]["inicio_madrid"])
+    gross = round((end - start).total_seconds() / 60)
+    border_turn = datetime.fromisoformat("2026-12-16T20:07:04+01:00")
+    border = dates[ids.index("397")]
+    border_start = datetime.fromisoformat(rows["397"]["inicio_madrid"])
+    print(
+        "Dos ramales y dos accesos fronterizos. Turno y duración completa (s)",
+        [
+            (int((e - t).total_seconds()), int((e - s).total_seconds()))
+            for e, t, s in [(end, turn, start), (border, border_turn, border_start)]
+        ],
+    )
     cycles = read("preparacion-1/ciclos.tsv")
     print(
         "Ciclos desde apertura (s)",
@@ -62,7 +73,7 @@ def estimate() -> None:
         ("Corredores medios", groups["media"], 55, gross),
         ("Corredores complejos", groups["compleja"], 100, 2 * gross),
         ("Revisiones", 9, cadence, 132),
-        ("Horarios e incidencias", 3, cadence, 132),
+        ("Horarios e incidencias", 4, cadence, 132),
         ("Otros operadores", 3, 100, 2 * gross),
         ("Auditoría", 1, 73, 132),
     ]
