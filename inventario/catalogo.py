@@ -71,4 +71,6 @@ def compare_catalogue(network, members, parts, base=ROOT):
             if code == "RL2"
             else "sin entrada propia con ese código en el catálogo, revisar"
         )
+        if code == "677000":
+            status = "sección internacional de ancho estándar de Portbou según SNCF Réseau"
         yield row(code, {}, status)

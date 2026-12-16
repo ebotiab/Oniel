@@ -23,6 +23,8 @@ from shapely.ops import substring
 
 from horarios import ROOT, rows
 from pertus import perthus
+from portbou import approaches, metres
+from sagrera import alignment, girona, replace_lateral
 
 TO_GRID = Transformer.from_crs(4326, 25830, always_xy=True).transform
 ALIASES = {
@@ -183,10 +185,22 @@ class Network:
                 via["087700010"][key] = self.points[key]
             if key == "13206":
                 via["087800100"][key] = self.points[key]
+        # En esta ventana la polilínea V68 aún sigue el desvío provisional.
+        # Los PK y la longitud siguen siendo los del gestor en ambos cortes.
+        checked_path(records, "icgc-sagrera", base)
+        south, north = replace_lateral(
+            project(lines["120500225"]),
+            project(lines["120500235"]),
+            alignment(checked_path(records, "osm-sagrera-1", base), "1"),
+            alignment(checked_path(records, "osm-sagrera-2", base), "2"),
+            self.points["04320"],
+        )
+        changed = {"120500225": south, "120500235": north}
+        girona(checked_path(records, "ign-girona", base), project(lines["120500290"]))
         for key, r in lines.items():
             p = r["properties"]
             a, b = p["DEPORIGEN"], p["DEPDESTINO"]
-            path = project(r)
+            path = changed[key] if key in changed else project(r)
             if p["COD_ESTADO"] != "EX" or a == b or a not in deps or b not in deps:
                 raise ValueError(f"Tramo incoherente {key}")
             if Point(path.coords[0]).distance(self.points[a]) > Point(path.coords[-1]).distance(
@@ -264,6 +278,33 @@ class Network:
             Section("rfig", "LFP-I001", "I001", "04313", "LFP-frontera", 19800, "U", path, "A"), {}
         )
 
+    def load_portbou(self, records, base=ROOT):
+        normal, iberian = approaches(
+            {
+                k: checked_path(records, k, base)
+                for k, v in records.items()
+                if "portbou" in k and "archivo" in v
+            }
+        )
+        local = self.sections["022700155"]
+        if local.gauge != "I" or local.path.hausdorff_distance(iberian) > 25:
+            raise ValueError("Revisar el cruce entre la 270 y el extremo de ancho ibérico")
+        self.names["SNCF-portbou"] = "Frontera de Portbou por la vía de ancho estándar"
+        self.points["SNCF-portbou"] = Point(normal.coords[-1])
+        self.add(
+            Section(
+                "sncf-portbou-voies",
+                "677000-ES",
+                "677000",
+                "79315",
+                "SNCF-portbou",
+                metres(normal),
+                "U",
+                normal,
+            ),
+            {},
+        )
+
     @classmethod
     def read(cls, stations, base=ROOT):
         records = json.loads((base / "fuentes.json").read_text())
@@ -271,6 +312,7 @@ class Network:
         model.load_adif(records, stations, base)
         model.load_fgc(records, base)
         model.load_lfp(records, base)
+        model.load_portbou(records, base)
         for key in sorted(stations - set(model.graph)):
             model.issues.append(("parada sin correspondencia", key))
         return model

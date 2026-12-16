@@ -82,8 +82,15 @@ def read_rules(base=ROOT):
 
 def itinerary(axes, reg, group, calls, operator):
     # La vía normal hasta Portbou no es la de ancho ibérico hasta C7931.
-    if operator == "sncf" and group == "MD":
-        return (), "pendiente ancho internacional 677000"
+    if (
+        group == "MD"
+        and calls
+        and (
+            (operator == "sncf" and "C7931" in calls)
+            or (operator != "sncf" and "SNCF-portbou" in calls)
+        )
+    ):
+        return (), "ancho incompatible en Portbou"
     key = (group, *sorted((calls[0], calls[-1])))
     alternatives = [r for r in reg.get(key, []) if r.applies(calls)]
     if not alternatives:

@@ -32,6 +32,7 @@ from programa import (
 )
 from recortar import kind
 from red import Network, Section, divide
+from sagrera import roof
 
 
 def trip(number, sequence, *, product="Regional", days=PAT_DAYS):
@@ -335,6 +336,30 @@ class Infraestructura(unittest.TestCase):
         self.assertEqual(group["120500004"], ["120500004", "140100010"])
         self.assertEqual(group["120500004"], group["140100010"])
         self.assertNotIn("140100030", group)
+
+    def test_sagrera_cubierta_sin_cambiar_la_longitud_oficial(self):
+        south, north = [self.network.sections[s] for s in ("120500225", "120500235")]
+        self.assertEqual((south.destination, north.origin), ("04320", "04320"))
+        self.assertEqual(south.path.coords[-1], north.path.coords[0])
+        self.assertEqual((south.length, north.length), (6691, 12813))
+        union = LineString([*south.path.coords, *list(north.path.coords)[1:]])
+        roof(union)
+        with self.assertRaises(ValueError):
+            roof(union, False)
+
+    def test_portbou_separa_ambos_anchos_hasta_la_frontera(self):
+        for limit, company, other, code, gauge, size in [
+            ("C7931", "renfe", "sncf", "022700155", "I", 1198),
+            ("SNCF-portbou", "sncf", "renfe", "677000-ES", "U", 1149),
+        ]:
+            track = self.network.sections[code]
+            self.assertEqual((track.gauge, track.length), (gauge, size))
+            for seq in [("79315", limit), (limit, "79315")]:
+                path, reason = itinerary(self.axes, self.rules, "MD", seq, company)
+                self.assertEqual(reason, "asignado")
+                self.assertEqual([p.part.section.key for p in path], [code])
+                self.assertEqual((path[0].origin, path[-1].destination), seq)
+                self.assertFalse(itinerary(self.axes, self.rules, "MD", seq, other)[0])
 
     def test_pertus_hasta_el_limite_nacional(self):
         track = self.network.sections["LFP-I001"]

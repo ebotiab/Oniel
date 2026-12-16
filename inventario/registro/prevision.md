@@ -12,7 +12,7 @@ Para el trabajo identificado, la previsión tras #382 es **de 92 a 202 horas nat
 
 ### Hipótesis de trabajo
 
-Se comparan los [117 ejes en estudio](revision-6/ejes.tsv) con los identificadores de tramo de la salida independiente `salida/esperado/tramos.tsv`. Los 59 ejes sin coincidencia medida se agrupan según sus tramos, cruces, fronteras y cambios de ancho. Cada fila es una hipótesis de tiempo efectivo de turno. Algunas fichas pueden compartir tarea y una conexión compleja puede exigir más de una entrega.
+Se comparan los [118 ejes en estudio](revision-7/ejes.tsv) con los identificadores de tramo de la salida independiente `salida/esperado/tramos.tsv`. Los 60 ejes sin coincidencia medida se agrupan según sus tramos, cruces, fronteras y cambios de ancho. Cada fila es una hipótesis de tiempo efectivo de turno. Algunas fichas pueden compartir tarea y una conexión compleja puede exigir más de una entrega.
 
 | Trabajo pendiente | Unidades | Minutos por unidad | Base de cálculo |
 |---|---:|---:|---|
@@ -25,4 +25,4 @@ Se comparan los [117 ejes en estudio](revision-6/ejes.tsv) con los identificador
 | Contraste y carga autonómica adicional | 3 | 100–264 | #367, #375 y #376 |
 | Auditoría final y repetición del contraste | 1 | 73–132 | Prueba del conjunto y comprobación de producción |
 
-Se asignan al tercer grupo los ejes 206, 270-fr, 508, 136, 158, 186, 800, 810, 740, 762, 770, 780, 790, 430-sur, 428 y 240. Ya incluyen las tareas de #362, #365 y #368. La suma de los extremos del cuadro da 5.558 y 12.064 minutos, redondeados hacia fuera a horas. El intervalo anterior a la verificación de #382 era de 94 a 206 horas. Las verificaciones adicionales que se hacen en paralelo con la entrega siguiente no se suman. El reparto se revisará tras #373 y la conciliación de los dos accesos de Portbou con las referencias del gestor. Los metros y los porcentajes del mapa no determinan estos plazos.
+Se asignan al tercer grupo los ejes 206, 270-fr y 677000 en una misma tarea de frontera, 508, 136, 158, 186, 800, 810, 740, 762, 770, 780, 790, 430-sur, 428 y 240. Ya incluyen las tareas de #362, #365 y #368. La suma de los extremos del cuadro da 5.558 y 12.064 minutos, redondeados hacia fuera a horas. El intervalo anterior a la verificación de #382 era de 94 a 206 horas. Las verificaciones adicionales que se hacen en paralelo con la entrega siguiente no se suman. El reparto se revisará tras #373 y la prueba en producción de los refuerzos. El desglose de Portbou añade un eje al inventario. La previsión ya incluía ambos anchos en #368. Los metros y los porcentajes del mapa no determinan estos plazos.

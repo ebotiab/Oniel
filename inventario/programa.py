@@ -146,6 +146,8 @@ def schedule(train, stations, sequence):
             # La huella horaria incluye la parada contigua de Perpiñán. La frontera
             # solo sirve de extremo del patrón español y nunca adquiere una hora.
             code = "LFP-frontera"
+        if "SNCF-portbou" in sequence and code == "FR-87785006":
+            code = "SNCF-portbou"
         labels = rail_codes((code,))
         if (c.alighting or c.boarding) and labels and labels[0] in sequence:
             subset.append((labels[0], c.arrival, c.departure, c.boarding, c.alighting))
@@ -269,6 +271,10 @@ def rail_portion(train: Train, stops):
             )
         if train.sequence == ("79316", "79315"):
             notes.append("regreso de Cerbère, contrastar número comercial con el cuadro R11")
+    if train.source == "sncf" and "límite-portbou" in seq:
+        if set(seq) != {"79315", "límite-portbou"} or len(seq) != 2:
+            raise ValueError("Revisar el acceso de la 677000 a Portbou")
+        seq = tuple("SNCF-portbou" if x == "límite-portbou" else x for x in seq)
     seq = rail_codes(seq)
     if len(set(seq)) != len(seq):
         notes.append("dependencia repetida en la secuencia")

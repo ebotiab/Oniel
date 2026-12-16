@@ -478,5 +478,137 @@
     "origen": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
     "consulta": "2026-12-16T16:34:16+01:00",
     "sha256": "a0215b396c6b17a158d817e2abe519901e6860a100aeed851b918a902fb9d75b"
+  },
+  "osm-sagrera-1": {
+    "autor": "© OpenStreetMap contributors",
+    "licencia": "ODbL 1.0",
+    "condiciones": "https://www.openstreetmap.org/copyright",
+    "ficha": "https://www.openstreetmap.org/way/1313001772/history",
+    "uso": "Vía 1 de la 050. Nodos y vía sin nombres, identificadores de colaboradores ni referencias a conjuntos de cambios.",
+    "origen": "https://api.openstreetmap.org/api/0.6/way/1313001772/full.json",
+    "consulta": "2026-12-16T15:57:53+01:00",
+    "sha256_descarga": "ea10c9d028626def372de513a4bf0ad38113e007c4ed7c104a901e0c31311479",
+    "sha256": "eb7799a640a468d692f5a45a8583de50c9d05afe45283c9749f490f8c5624956",
+    "archivo": "originales/osm-sagrera-1_2026-12-16.json.gz"
+  },
+  "osm-sagrera-2": {
+    "autor": "© OpenStreetMap contributors",
+    "licencia": "ODbL 1.0",
+    "condiciones": "https://www.openstreetmap.org/copyright",
+    "ficha": "https://www.openstreetmap.org/way/1370889426/history",
+    "uso": "Vía 2 de la 050. Nodos y vía sin nombres, identificadores de colaboradores ni referencias a conjuntos de cambios.",
+    "origen": "https://api.openstreetmap.org/api/0.6/way/1370889426/full.json",
+    "consulta": "2026-12-16T15:57:53+01:00",
+    "sha256_descarga": "117256745a101fa4a7da61f5beb867f1e471d279b780f972db464ad6d83d1a6d",
+    "sha256": "c6e01d47224a3d5bc2e370feedd4bf0ae91d797b0fdcf6fc1bbdcf600103b6f0",
+    "archivo": "originales/osm-sagrera-2_2026-12-16.json.gz"
+  },
+  "adif-sagrera": {
+    "autor": "Adif Alta Velocidad",
+    "licencia": "Consulta. Se conserva la referencia y la huella del original.",
+    "uso": "Paso por el interior de la estructura del lado de Sant Martí desde el 23/03/2025.",
+    "origen": "https://barcelonasagrera.com/wp-content/uploads/2025/03/03-23-Los-trenes-de-alta-velocidad-circulan-desde-este-domingo-por-el-interior-de-la-futura-estacion-de-La-Sagrera-Adif-AV-Adif.pdf",
+    "consulta": "2026-12-16T15:45:45+01:00",
+    "sha256": "11407d5f3cda4b55687b749c94a3b57d50da23d5dab417bd365b8ff53b97d78d"
+  },
+  "ministerio-sagrera": {
+    "autor": "Ministerio de Transportes y Movilidad Sostenible",
+    "licencia": "Reutilizable total o parcialmente según la nota. Solo se referencia.",
+    "uso": "A 22/10/2026, tres vías en servicio. Las pruebas de carga en las cinco restantes preceden a la puesta en servicio.",
+    "origen": "https://barcelonasagrera.com/wp-content/uploads/2026/10/261022-np-cataluna-obras-la-sagrera.pdf",
+    "consulta": "2026-12-16T15:45:12+01:00",
+    "sha256": "939e8f47a5e1852011946ff507e18ef6c68786a7d98ae8a8ab84e520982039f1"
+  },
+  "icgc-sagrera": {
+    "autor": "Institut Cartogràfic i Geològic de Catalunya (ICGC)",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "ficha": "https://www.icgc.cat/ca/Geoinformacio-i-mapes/Dades-i-productes/Imatge/Ortofoto-Territorial",
+    "edición": "Ortofoto Territorial 2025, EPSG:25831, recorte del WMS a 1 m por píxel",
+    "uso": "Comprobar el lado de la cubierta que corresponde a las vías en servicio.",
+    "origen": "https://geoserveis.icgc.cat/servei/catalunya/orto-territorial/wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ortofoto_color_2025&STYLES=&CRS=EPSG:25831&BBOX=432348,4585248,432948,4586448&WIDTH=600&HEIGHT=1200&FORMAT=image%2Fjpeg",
+    "consulta": "2026-12-16T16:22:20+01:00",
+    "sha256": "f88ee9d80430034ce9d05e07a22c40185d93ef89acbdf9f14c5d176b1b0b0e1f",
+    "archivo": "originales/icgc-sagrera_2026-12-16.jpg"
+  },
+  "ign-girona": {
+    "autor": "IGR-RT 2026 CC-BY 4.0 scne.es",
+    "edición": "Consulta del servicio WFS del 16 de diciembre de 2026",
+    "ficha": "https://www.ign.es/web/ign/portal/politica-datos",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://www.ign.es/resources/licencia/Condiciones_licenciaUso_IGN.pdf",
+    "uso": "Referencia en túnel del enlace ferroviario FFCC_TR170000000445, de 2019. El atributo fictitious impide tratarlo como un levantamiento independiente.",
+    "origen": "https://servicios.idee.es/wfs-inspire/transportes?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=tn-ra:RailwayLink&COUNT=950&BBOX=42.112,2.878,42.145,2.91,urn:ogc:def:crs:EPSG::4258",
+    "consulta": "2026-12-16T15:51:48+01:00",
+    "sha256": "da718c56510500d538cdeac57518792b4faed9d6bfadc84eac066b333d80f995",
+    "archivo": "originales/ign-girona_2026-12-16.gml.gz"
+  },
+  "osm-portbou": {
+    "autor": "© OpenStreetMap contributors",
+    "licencia": "ODbL 1.0",
+    "condiciones": "https://www.openstreetmap.org/copyright",
+    "ficha": "https://www.openstreetmap.org/relation/15098789",
+    "uso": "Accesos a Portbou. Siete vías entre los dos puntos de parada y el límite de Estado, sus nodos y los miembros correspondientes de la 270, la 677000 y los TER. Se omiten el resto de elementos y los identificadores de colaboradores.",
+    "origen": "https://api.openstreetmap.org/api/0.6/map.json?bbox=3.151,42.422,3.167,42.442",
+    "consulta": "2026-12-16T16:28:28+01:00",
+    "sha256_descarga": "4e43a15f5d24298d93fe56697c816717f1f5c9d6abe9088d39e3103a2ee812a9",
+    "sha256": "8246c20b4ffc3b81381b718e74a77c651cbd68110bf10a50c2fe0f82e1d400ab",
+    "archivo": "originales/osm-portbou_2026-12-16.json.gz"
+  },
+  "ign-frontera-portbou": {
+    "autor": "Límites administrativos 2026 CC-BY 4.0 ign.es",
+    "edición": "Consulta del servicio WFS del 16 de diciembre de 2026",
+    "ficha": "https://www.ign.es/web/ign/portal/politica-datos",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://www.ign.es/resources/licencia/Condiciones_licenciaUso_IGN.pdf",
+    "uso": "Intersección de las dos vías principales con el límite de primer orden al norte de Portbou.",
+    "origen": "https://www.ign.es/wfs-inspire/unidades-administrativas?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=au:AdministrativeBoundary&COUNT=8&BBOX=42.4344,3.15845,42.4352,3.1597,urn:ogc:def:crs:EPSG::4258",
+    "consulta": "2026-12-16T16:30:59+01:00",
+    "sha256": "21fec7fd7c72b23d795ecc11eb0c2a3c59fcaef40e95b8fade4458b936b77b0b",
+    "archivo": "originales/ign-frontera-portbou_2026-12-16.gml.gz"
+  },
+  "sncf-portbou-voies": {
+    "autor": "SNCF Réseau",
+    "licencia": "ODbL 1.0",
+    "condiciones": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "ficha": "https://ressources.data.sncf.com/explore/dataset/fichier-de-formes-des-voies-du-reseau-ferre-national/",
+    "uso": "Las vías UNIQUE y E son diferentes en el túnel. Las dos geometrías de vía terminan junto a la frontera.",
+    "origen": "https://ressources.data.sncf.com/api/explore/v2.1/catalog/datasets/fichier-de-formes-des-voies-du-reseau-ferre-national/records?where=code_ligne%3D%22677000%22&limit=100&order_by=pk_fin_r%20DESC",
+    "consulta": "2026-12-16T16:30:59+01:00",
+    "sha256": "82384bc806dcbe8a164f0806029006ff47aa88f83d36df309dc0aa55d9990e83",
+    "archivo": "originales/sncf-portbou-voies_2026-12-16.json.gz"
+  },
+  "sncf-portbou-vitesse": {
+    "autor": "SNCF Réseau",
+    "licencia": "ODbL 1.0",
+    "condiciones": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "ficha": "https://ressources.data.sncf.com/explore/dataset/vitesse-maximale-nominale-sur-ligne/",
+    "uso": "Velocidad de 40 km/h entre los PK 508+817 y 510+536 de la 677000.",
+    "origen": "https://ressources.data.sncf.com/api/explore/v2.1/catalog/datasets/vitesse-maximale-nominale-sur-ligne/records?where=code_ligne%3D%22677000%22&limit=100",
+    "consulta": "2026-12-16T16:26:45+01:00",
+    "sha256": "c7b61f002215138d21465d1c69060dfb7d14f727213f3a49becca7beac615362",
+    "archivo": "originales/sncf-portbou-vitesse_2026-12-16.json.gz"
+  },
+  "sncf-portbou-ancho": {
+    "autor": "SNCF Réseau",
+    "licencia": "ODbL 1.0",
+    "condiciones": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "ficha": "https://ressources.data.sncf.com/explore/dataset/lignes-lgv-et-par-ecartement/",
+    "uso": "Ancho estándar de la 677000.",
+    "origen": "https://ressources.data.sncf.com/api/explore/v2.1/catalog/datasets/lignes-lgv-et-par-ecartement/records?where=code_ligne%3D%22677000%22",
+    "consulta": "2026-12-16T11:16:03+01:00",
+    "sha256": "4c494eb02c11d69bddfba6276c272f7371bce36837a9891aa1d91235193cc082",
+    "archivo": "originales/sncf-portbou-ancho_2026-12-16.json.gz"
+  },
+  "sncf-portbou-electrification": {
+    "autor": "SNCF Réseau",
+    "licencia": "ODbL 1.0",
+    "condiciones": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "ficha": "https://ressources.data.sncf.com/explore/dataset/liste-des-lignes-electrifiees/",
+    "uso": "Electrificación en corriente continua a 1.500 V de la 677000.",
+    "origen": "https://ressources.data.sncf.com/api/explore/v2.1/catalog/datasets/liste-des-lignes-electrifiees/records?where=code_ligne%3D%22677000%22&limit=100",
+    "consulta": "2026-12-16T16:30:59+01:00",
+    "sha256": "2f3f9ee8c70deeaebb1ee06b5b539fca96b3a9447a751d011fe175556b75772b",
+    "archivo": "originales/sncf-portbou-electrification_2026-12-16.json.gz"
   }
 }
