@@ -4,6 +4,8 @@ import hashlib
 import json
 import tempfile
 import unittest
+from collections import Counter
+from dataclasses import replace
 from datetime import date
 from pathlib import Path
 
@@ -15,7 +17,15 @@ from cotejo import intervals, total, verify_release
 from ejes import corridors, read_table
 from horarios import DAYS, Call, Train, calendars, combine, national, seconds
 from itinerarios import itinerary, ordered, read_rules
-from programa import PAT_DAYS, add_raiano, dates_as_ranges, periods, rail_portion
+from programa import (
+    PAT_DAYS,
+    add_raiano,
+    dates_as_ranges,
+    periods,
+    rail_portion,
+    regional_sections,
+    same_section,
+)
 from recortar import kind
 from red import Network, Section, divide
 
@@ -153,6 +163,46 @@ class Ambito(unittest.TestCase):
         self.assertEqual(
             rail_portion(trip("1", "40000 40100 51003"), {})[0], ("40000", "40100", "51003")
         )
+
+    def test_el_regreso_desde_cerbere_no_es_un_bucle_de_barcelona(self):
+        through = replace(trip("15900", "71801 79315 79316 79315"), source="rodalies", label="R11")
+        outbound, inbound = regional_sections([through], [], Counter())
+        self.assertEqual(outbound.dates, through.dates)
+        self.assertEqual(inbound.calls, through.calls[-2:])
+        self.assertEqual(rail_portion(outbound, {})[0], ("71801", "79315", "C7931"))
+        self.assertEqual(rail_portion(inbound, {})[0], ("C7931", "79315"))
+        no_pickup = replace(
+            through,
+            calls=(
+                *through.calls[:-2],
+                replace(through.calls[-2], boarding=False),
+                through.calls[-1],
+            ),
+        )
+        with self.assertRaisesRegex(ValueError, "permiso de regreso"):
+            list(regional_sections([no_pickup], [], Counter()))
+
+    def test_un_fragmento_exige_una_coincidencia_unica_por_dia(self):
+        base = trip("15032", "71204 71210 71600 71801 79400")
+        short = replace(base, source="rodalies", number="33552", label="R15", calls=base.calls[1:])
+        self.assertTrue(same_section(short, base))
+        issues = Counter()
+        self.assertEqual(list(regional_sections([short], [base], issues)), [])
+        self.assertEqual(sum(issues.values()), len(PAT_DAYS))
+        moved = replace(short, calls=(replace(short.calls[0], departure=121), *short.calls[1:]))
+        self.assertFalse(same_section(moved, base))
+        for group in ([], [replace(base, dates=frozenset({min(PAT_DAYS)}))], [base, base]):
+            with self.assertRaisesRegex(ValueError, "33552 y 15032"):
+                list(regional_sections([short], group, Counter()))
+
+    def test_el_plan_de_les_borges_se_aplica_al_horario_regional(self):
+        for calls in ("78400 73003 73100 71600 79400", "79400 71600 73100 73003 78400"):
+            t = replace(trip("15041", calls), source="rodalies", label="R13")
+            seq, notes = rail_portion(t, {})
+            self.assertIn("73100", seq)
+            self.assertNotIn("73003", seq)
+            self.assertNotIn("78400", seq)
+            self.assertTrue(notes)
 
     def test_extranjeras_solo_hasta_la_frontera(self):
         self.assertEqual(

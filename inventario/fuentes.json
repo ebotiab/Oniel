@@ -331,5 +331,37 @@
     "consulta": "2026-12-16T12:53:16+01:00",
     "sha256": "90db5cb4e1c2d1d99d7d7afb342e498f62487fbe5a1e28231f8ed63ae1a098a2",
     "licencia": "Solo consulta. No se redistribuye el documento."
+  },
+  "r11": {
+    "autor": "Generalitat de Catalunya",
+    "uso": "Dos sentidos del servicio de la R11 en el extremo de Cerbère. El cuadro orienta sobre las numeraciones pero no sustituye al calendario.",
+    "origen": "https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/R11.pdf",
+    "consulta": "2026-12-16T13:46:02+01:00",
+    "sha256": "af4bca7bc8901f1531f00b4eb44b1f5a0ef5c9526651d0ca1e9a63bcdba1950d",
+    "licencia": "Solo consulta. No se redistribuye el documento."
+  },
+  "r16-ordinario": {
+    "autor": "Generalitat de Catalunya",
+    "uso": "Doble paso de la R16 por L’Aldea en los trenes que entran a Tortosa y salen hacia Ulldecona o Barcelona. Contrastar el cambio de numeración y los avisos temporales.",
+    "origen": "https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/R16.pdf",
+    "consulta": "2026-12-16T13:46:06+01:00",
+    "sha256": "f9c78102c50532bff65cf20e1d4bf1db46fbf150657ba5ca351c71d907586c83",
+    "licencia": "Solo consulta. No se redistribuye el documento."
+  },
+  "avant-reapertura": {
+    "autor": "Renfe",
+    "uso": "Plan convencional con transbordo por carretera hasta el 16 de diciembre y anuncio de la reanudación del servicio desde el 17 de diciembre de 2026.",
+    "origen": "https://grupo.renfe.com/es/es/sala-de-prensa/noticias/2026/12/renfe-restablece-totalidad-servicios-avant-ciudad-real-puertollano",
+    "consulta": "2026-12-16T10:42:23+01:00",
+    "sha256": "a844491220098c34d528c2d93dfc5e716087aa964ae2e1e0673b33eb0b589619",
+    "licencia": "Solo consulta. No se redistribuye el documento."
+  },
+  "rinf-fronteras": {
+    "autor": "Agencia Ferroviaria de la Unión Europea",
+    "uso": "Relación de puntos operativos fronterizos de España con Francia y Portugal. Coordenadas de contraste, sin usarlas como prueba de circulación.",
+    "origen": "https://www.era.europa.eu/sites/default/files/2025-03/rinf_border_points.csv",
+    "consulta": "2026-12-16T14:06:52+01:00",
+    "sha256": "310217ffbeece76dc59cf2131f8d4bada321e2687200b747c9c7b12fff55f920",
+    "licencia": "Solo consulta. No se redistribuye el documento."
   }
 }

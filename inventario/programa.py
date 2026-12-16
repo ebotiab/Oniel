@@ -51,6 +51,67 @@ def commuter(number, seq):
     return None
 
 
+# Correspondencias comprobadas el 16/12. Se vuelven a verificar para cada fecha.
+# No se deduce la equivalencia por un prefijo o por los extremos de la línea.
+SUBSETS = {
+    "30555": "15655",  # Tardienta – Villanueva
+    "30508": "15032",
+    "30532": "15032",
+    "30535": "15035",
+    "30537": "15035",
+    "33552": "15032",  # desvío de Caspe
+    "33577": "15035",
+    "18054": "18054",  # Campredó – Sant Vicenç o Barcelona
+}
+
+
+def same_section(short: Train, long: Train) -> bool:
+    """Contrasta las horas útiles incluso en los extremos de un fragmento."""
+    n = len(short.calls)
+    if n < 2 or n >= len(long.calls):
+        return False
+    for i in range(len(long.calls) - n + 1):
+        segment = long.calls[i : i + n]
+        if all(
+            a.stop == b.stop
+            and (j == 0 or a.arrival == b.arrival)
+            and (j == n - 1 or a.departure == b.departure)
+            for j, (a, b) in enumerate(zip(short.calls, segment, strict=True))
+        ):
+            return True
+    return False
+
+
+def regional_sections(trains, reference, issues):
+    """Comprueba el solape con el horario nacional antes de descontar un fragmento."""
+    index = defaultdict(list)
+    for service in reference:
+        if service.number in SUBSETS.values():
+            for day in service.dates:
+                index[service.number, day].append(service)
+    for train in trains:
+        number = SUBSETS.get(train.number)
+        if number is not None:
+            for day in train.dates:
+                matches = [t for t in index[number, day] if same_section(train, t)]
+                if len(matches) != 1:
+                    raise ValueError(f"{day}: revisar el tramo regional {train.number} y {number}")
+            issues[f"fragmento {train.number} de {number} con horarios coincidentes"] += len(
+                train.dates
+            )
+            continue
+        if train.label == "R11" and train.sequence[-3:] == ("79315", "79316", "79315"):
+            # Portbou – Cerbère – Portbou. El regreso se conserva con el identificador de
+            # la fuente hasta resolver las diferencias comerciales del cuadro impreso.
+            if not (train.calls[-2].boarding and train.calls[-1].alighting):
+                raise ValueError(f"{train.number}: revisar el permiso de regreso a Portbou")
+            issues["R11 con regreso de Cerbère a Portbou"] += len(train.dates)
+            yield replace(train, calls=train.calls[:-1])
+            yield replace(train, calls=train.calls[-2:])
+            continue
+        yield train
+
+
 def periods(train):
     """Separa el calendario al cambiar el servicio sin crear días nuevos."""
     if train.source == "renfe" and "71600" in train.sequence and "79400" in train.sequence:
@@ -198,9 +259,12 @@ def rail_portion(train: Train, stops):
             notes.append("contrastar el extremo de Irún con el aviso de septiembre")
     if train.source == "rodalies":
         if "73100" in seq and "78400" in seq:
-            notes.append("contradice el corte por obras de Les Borges el 24/12 o desde el 01/01")
-        if train.number in {"33552", "33577"} and train.dates <= CASTELLDEFELS:
-            notes.append("fragmento de un servicio desviado por Vilafranca")
+            seq = without_end(seq, "73100", "78400")
+            notes.append(
+                "R13/R14 en tren hasta La Plana, corte de Les Borges aún sin fecha de reapertura"
+            )
+        if train.sequence == ("79316", "79315"):
+            notes.append("regreso de Cerbère, contrastar número comercial con el cuadro R11")
     seq = rail_codes(seq)
     if len(set(seq)) != len(seq):
         notes.append("dependencia repetida en la secuencia")
@@ -233,13 +297,18 @@ def patterns(downloads: Path | None = None):
     audit = {}
     index = defaultdict(set)
     collisions = defaultdict(set)
+    reference = []
     for source, (raw, stations, issues) in inputs(downloads=downloads):
         grouped = combine(raw, issues)
         if source == "renfe":
             check_zafra(grouped)
+            reference = grouped
+        services = (
+            regional_sections(grouped, reference, issues) if source == "rodalies" else grouped
+        )
         days = set()
         numbers = set()
-        for train in itertools.chain.from_iterable(map(periods, grouped)):
+        for train in itertools.chain.from_iterable(map(periods, services)):
             seq, notes = rail_portion(train, stations)
             if not seq:
                 for note in notes:

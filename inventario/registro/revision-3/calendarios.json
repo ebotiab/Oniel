@@ -1,0 +1,97 @@
+{
+  "cp": {
+    "días_con_servicio": 364,
+    "fin": "2027-12-11",
+    "incidencias": {
+      "Badajoz ausente de stop_times": 4
+    },
+    "inicio": "2026-12-13",
+    "números": 4,
+    "variantes_agrupadas": 4,
+    "viajes_leídos": 4
+  },
+  "fgc": {
+    "días_con_servicio": 22,
+    "fin": "2026-12-31",
+    "incidencias": {},
+    "inicio": "2026-12-10",
+    "números": 30,
+    "variantes_agrupadas": 30,
+    "viajes_leídos": 30
+  },
+  "iryo": {
+    "días_con_servicio": 402,
+    "fin": "2027-12-11",
+    "incidencias": {},
+    "inicio": "2026-11-05",
+    "números": 99,
+    "variantes_agrupadas": 135,
+    "viajes_leídos": 135
+  },
+  "ouigo": {
+    "días_con_servicio": 170,
+    "fin": "2026-12-12",
+    "incidencias": {},
+    "inicio": "2026-06-26",
+    "números": 48,
+    "variantes_agrupadas": 69,
+    "viajes_leídos": 69
+  },
+  "renfe": {
+    "días_con_servicio": 140,
+    "fin": "2027-09-29",
+    "incidencias": {
+      "Celta suspendido en España, autobús Vigo–Valença": 62,
+      "Soria–Madrid por carretera": 206,
+      "Zaragoza–Teruel–Sagunt por carretera": 252,
+      "autobús de las 07:15 desde Ciudad Real": 2,
+      "autobús del Jalón o enlace en Cercanías": 593,
+      "días con ramas incompatibles para un mismo número": 88,
+      "días con varios fragmentos para un mismo número": 5372,
+      "enlace por carretera y Cercanías del mismo tren Madrid–Zafra": 82,
+      "horas contradictorias entre fragmentos": 2490,
+      "horas de espera distintas en fragmentos": 5614,
+      "prolongación de los regionales de Vinaròs incluida en 18054/18055": 14,
+      "rama sustitutiva de Lorca ya cubierta desde Murcia": 80,
+      "servicio de Cercanías contrastado RL3/RL4": 342,
+      "servicio de Cercanías contrastado RL4": 367,
+      "servicio de Cercanías contrastado RT2": 656,
+      "solo carretera Murcia–Lorca–Águilas": 12,
+      "solo carretera en el plan de refuerzo": 28
+    },
+    "inicio": "2026-12-13",
+    "números": 1477,
+    "variantes_agrupadas": 5360,
+    "viajes_leídos": 5955
+  },
+  "rodalies": {
+    "días_con_servicio": 30,
+    "fin": "2027-01-14",
+    "incidencias": {
+      "R11 con regreso de Cerbère a Portbou": 159,
+      "fragmento 18054 de 18054 con horarios coincidentes": 30,
+      "fragmento 30508 de 15032 con horarios coincidentes": 24,
+      "fragmento 30532 de 15032 con horarios coincidentes": 16,
+      "fragmento 30535 de 15035 con horarios coincidentes": 24,
+      "fragmento 30537 de 15035 con horarios coincidentes": 10,
+      "fragmento 30555 de 15655 con horarios coincidentes": 7,
+      "fragmento 33552 de 15032 con horarios coincidentes": 6,
+      "fragmento 33577 de 15035 con horarios coincidentes": 6,
+      "rodalies 18050 R16 con 1 paradas": 30,
+      "rodalies 18059 R16 con 0 paradas": 30
+    },
+    "inicio": "2026-12-16",
+    "números": 168,
+    "variantes_agrupadas": 3848,
+    "viajes_leídos": 3848
+  },
+  "sncf": {
+    "días_con_servicio": 168,
+    "fin": "2027-05-31",
+    "incidencias": {},
+    "inicio": "2026-12-15",
+    "números": 28,
+    "variantes_agrupadas": 107,
+    "viajes_leídos": 107
+  }
+}
