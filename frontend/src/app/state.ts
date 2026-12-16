@@ -183,8 +183,11 @@ export function networkCount(lines: LineSummary[], segments: SegmentOut[]): stri
     const sharedKm = (line.shared_segment_ids ?? []).reduce((total, id) => total + (lengths.get(id) ?? 0), 0)
     return sum + line.length_km - sharedKm
   }, 0)
+  // Cobertura publica la suma con una décima. Usa esa misma precisión antes de mostrar
+  // kilómetros enteros para que, por ejemplo, 7.433,487 km se lean igual en ambas vistas.
+  const kmDeCobertura = Math.round(km * 10) / 10
   const n = mainLines(lines).length
-  return `${formatCount(n)} ${n === 1 ? 'línea' : 'líneas'} · ${formatCount(Math.round(km))} km`
+  return `${formatCount(n)} ${n === 1 ? 'línea' : 'líneas'} · ${formatCount(kmDeCobertura)} km`
 }
 
 // El formato sueco conserva el orden ISO (AAAA-MM-DD) para comparar días del calendario.
