@@ -1,0 +1,306 @@
+{
+  "commit": "cfd14e2ff525106133c82c8a006e9d73153027aa",
+  "api": "7520e820d4e7e0819c5afe9dde51eb67ace4e0cd",
+  "escritorio": {
+    "inicio": "2026-12-16T21:39:54.152Z",
+    "fin": "2026-12-16T21:40:10.226Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1058,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/",
+        "identificador": "vista-red",
+        "t": 843,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/portbou-iberico",
+        "identificador": "esquema",
+        "t": 526,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/portbou-iberico:portbou:frontera-portbou-iberico",
+        "identificador": "detalle-tramo",
+        "t": 712,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/portbou-estandar",
+        "identificador": "esquema",
+        "t": 688,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/portbou-estandar:portbou:frontera-portbou-estandar",
+        "identificador": "detalle-tramo",
+        "t": 1210,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/portbou/girona",
+        "identificador": "recorrido",
+        "t": 788,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "tiles.openfreemap.org net::ERR_ABORTED": 46,
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 5,
+      "oniel.vercel.app net::ERR_ABORTED": 4
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 32,
+    "clasificación": {
+      "commit": "cfd14e2ff525106133c82c8a006e9d73153027aa",
+      "ok": true,
+      "gruposDeCobertura": {
+        "convencional": [
+          "convencional-madrid-alcazar-cordoba",
+          "manzanares-ciudad-real",
+          "espeluy-jaen",
+          "linares-baeza-moreda-granada",
+          "alcazar-albacete",
+          "valencia-castello-tarragona",
+          "madrid-plasencia",
+          "ramal-merida",
+          "monfrague-caceres",
+          "leon-oviedo-gijon",
+          "burgos-miranda-vitoria",
+          "sevilla-cadiz",
+          "barcelona-girona-portbou",
+          "tarragona-barcelona",
+          "valencia-xativa-alicante",
+          "enlace-la-encina-caudete",
+          "madrid-avila-valladolid",
+          "enlace-principe-pio-pinar",
+          "palencia-santander",
+          "zaragoza-castejon-logrono",
+          "castejon-pamplona",
+          "miranda-bilbao",
+          "sevilla-huelva",
+          "vitoria-irun",
+          "avila-salamanca",
+          "medina-del-campo-salamanca",
+          "logrono-miranda",
+          "pamplona-altsasu",
+          "enlace-altsasu-vitoria",
+          "tortosa-l-aldea",
+          "salou-tarragona",
+          "portbou-iberico",
+          "portbou-estandar",
+          "lleida-la-pobla"
+        ],
+        "alta": [
+          "lav-madrid-sevilla",
+          "enlace-atocha-chamartin",
+          "lav-cordoba-malaga",
+          "lav-antequera-granada",
+          "enlace-gobantes-bobadilla",
+          "lav-madrid-barcelona",
+          "baipas-zaragoza",
+          "baipas-lleida",
+          "lav-madrid-valencia",
+          "lav-albacete-alicante",
+          "lav-monforte-murcia",
+          "enlace-monforte-del-cid",
+          "lav-madrid-valladolid",
+          "lav-plasencia-badajoz",
+          "enlace-aljucen-la-garrovilla",
+          "enlace-el-chaparral-arroyo-de-la-herrera",
+          "lav-valladolid-leon",
+          "lav-olmedo-ourense",
+          "enlace-medina-av-salamanca",
+          "lav-venta-de-banos-burgos",
+          "enlace-soto-de-cerrato",
+          "lav-ourense-santiago",
+          "eje-atlantico",
+          "enlace-conxo",
+          "lav-barcelona-figueres",
+          "lav-la-sagra-toledo",
+          "lav-zaragoza-huesca",
+          "llers-frontera-pertus"
+        ]
+      },
+      "accesos": [
+        {
+          "id": "portbou-iberico",
+          "tipo": "Línea convencional, vía única",
+          "trenes": 12
+        },
+        {
+          "id": "portbou-estandar",
+          "tipo": "Línea convencional, vía única",
+          "trenes": 14
+        }
+      ]
+    }
+  },
+  "movil": {
+    "inicio": "2026-12-16T21:40:10.280Z",
+    "fin": "2026-12-16T21:40:34.385Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 998,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/",
+        "identificador": "vista-red",
+        "t": 916,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/portbou-iberico",
+        "identificador": "esquema",
+        "t": 924,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/portbou-iberico:portbou:frontera-portbou-iberico",
+        "identificador": "detalle-tramo",
+        "t": 860,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/portbou-estandar",
+        "identificador": "esquema",
+        "t": 884,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/portbou-estandar:portbou:frontera-portbou-estandar",
+        "identificador": "detalle-tramo",
+        "t": 2065,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/portbou/girona",
+        "identificador": "recorrido",
+        "t": 1398,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "tiles.openfreemap.org net::ERR_ABORTED": 15,
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 3,
+      "oniel.vercel.app net::ERR_ABORTED": 1
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 33,
+    "clasificación": {
+      "commit": "cfd14e2ff525106133c82c8a006e9d73153027aa",
+      "ok": true,
+      "gruposDeCobertura": {
+        "convencional": [
+          "convencional-madrid-alcazar-cordoba",
+          "manzanares-ciudad-real",
+          "espeluy-jaen",
+          "linares-baeza-moreda-granada",
+          "alcazar-albacete",
+          "valencia-castello-tarragona",
+          "madrid-plasencia",
+          "ramal-merida",
+          "monfrague-caceres",
+          "leon-oviedo-gijon",
+          "burgos-miranda-vitoria",
+          "sevilla-cadiz",
+          "barcelona-girona-portbou",
+          "tarragona-barcelona",
+          "valencia-xativa-alicante",
+          "enlace-la-encina-caudete",
+          "madrid-avila-valladolid",
+          "enlace-principe-pio-pinar",
+          "palencia-santander",
+          "zaragoza-castejon-logrono",
+          "castejon-pamplona",
+          "miranda-bilbao",
+          "sevilla-huelva",
+          "vitoria-irun",
+          "avila-salamanca",
+          "medina-del-campo-salamanca",
+          "logrono-miranda",
+          "pamplona-altsasu",
+          "enlace-altsasu-vitoria",
+          "tortosa-l-aldea",
+          "salou-tarragona",
+          "portbou-iberico",
+          "portbou-estandar",
+          "lleida-la-pobla"
+        ],
+        "alta": [
+          "lav-madrid-sevilla",
+          "enlace-atocha-chamartin",
+          "lav-cordoba-malaga",
+          "lav-antequera-granada",
+          "enlace-gobantes-bobadilla",
+          "lav-madrid-barcelona",
+          "baipas-zaragoza",
+          "baipas-lleida",
+          "lav-madrid-valencia",
+          "lav-albacete-alicante",
+          "lav-monforte-murcia",
+          "enlace-monforte-del-cid",
+          "lav-madrid-valladolid",
+          "lav-plasencia-badajoz",
+          "enlace-aljucen-la-garrovilla",
+          "enlace-el-chaparral-arroyo-de-la-herrera",
+          "lav-valladolid-leon",
+          "lav-olmedo-ourense",
+          "enlace-medina-av-salamanca",
+          "lav-venta-de-banos-burgos",
+          "enlace-soto-de-cerrato",
+          "lav-ourense-santiago",
+          "eje-atlantico",
+          "enlace-conxo",
+          "lav-barcelona-figueres",
+          "lav-la-sagra-toledo",
+          "lav-zaragoza-huesca",
+          "llers-frontera-pertus"
+        ]
+      },
+      "accesos": [
+        {
+          "id": "portbou-iberico",
+          "tipo": "Línea convencional, vía única",
+          "trenes": 12
+        },
+        {
+          "id": "portbou-estandar",
+          "tipo": "Línea convencional, vía única",
+          "trenes": 14
+        }
+      ]
+    }
+  }
+}
