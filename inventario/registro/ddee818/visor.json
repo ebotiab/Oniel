@@ -1,0 +1,107 @@
+{
+  "commit": "ddee818f9ce6ae6fa26fbda53c6845c4229253da",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-16T15:31:59+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-16T14:32:31.535Z",
+    "fin": "2026-12-16T14:32:52.652Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1471,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/lav-barcelona-figueres:girona:figueres-vilafant",
+        "identificador": "detalle-tramo",
+        "t": 986,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/nodo/barcelona-sants",
+        "identificador": "detalle-nodo",
+        "t": 790,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/nodo/girona",
+        "identificador": "detalle-nodo",
+        "t": 668,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/nodo/figueres-vilafant",
+        "identificador": "detalle-nodo",
+        "t": 649,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "tiles.openfreemap.org net::ERR_ABORTED": 2
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 30
+  },
+  "movil": {
+    "inicio": "2026-12-16T14:32:52.702Z",
+    "fin": "2026-12-16T14:33:15.259Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 865,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/lav-barcelona-figueres:girona:figueres-vilafant",
+        "identificador": "detalle-tramo",
+        "t": 709,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/nodo/barcelona-sants",
+        "identificador": "detalle-nodo",
+        "t": 729,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/nodo/girona",
+        "identificador": "detalle-nodo",
+        "t": 741,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/nodo/figueres-vilafant",
+        "identificador": "detalle-nodo",
+        "t": 760,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {},
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 29
+  }
+}

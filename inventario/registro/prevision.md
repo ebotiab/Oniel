@@ -1,12 +1,12 @@
 # Tiempo de las entregas y alcance de la previsión
 
-## Corte del 16 de diciembre de 2026 a las 15:06 en Madrid
+## Corte del 16 de diciembre de 2026 a las 15:33 en Madrid
 
-Para el trabajo identificado, el primer intervalo es **de 95 a 208 horas naturales**, aproximadamente del **20 al 25 de diciembre** si se mantiene la actividad seguida y se dispone de las fuentes. La confianza es baja. No hay fecha de cierre nacional. Faltan, entre otros datos, horarios reutilizables para Ouigo desde el 13/12. También siguen abiertos el contraste de los regionales autonómicos, los accesos paralelos, los horarios de frontera y la conciliación de la red métrica.
+Para el trabajo identificado, la previsión tras #377 es **de 94 a 206 horas naturales**, aproximadamente del **20 al 25 de diciembre** si se mantiene la actividad seguida y se dispone de las fuentes. La confianza es baja. No hay fecha de cierre nacional. Faltan, entre otros datos, horarios reutilizables para Ouigo desde el 13/12. También siguen abiertos el contraste de los regionales autonómicos, los accesos paralelos, los horarios de frontera y la conciliación de la red métrica.
 
 ### Muestra
 
-- Las [cuatro entregas de esta sesión](entregas.tsv) miden desde el inicio registrado hasta la verificación en el visor. #361 llevó 55 minutos, #366 191, #374 44 y #372 73. El arranque del inventario y los primeros 59 minutos de #366 se solapan con #361. Se usan 132 minutos de turno para #366. El trabajo de rendimiento de #374 transcurrió dentro de #372, sin sumar otros 44 minutos.
+- Las [cinco entregas de esta sesión](entregas.tsv) miden desde el inicio registrado hasta la verificación en el visor. #361 llevó 55 minutos, #366 191, #374 44, #372 73 y #377 29. El arranque del inventario y los primeros 59 minutos de #366 se solapan con #361. Se usan 132 minutos de turno para #366. El trabajo de rendimiento de #374 transcurrió dentro de #372, sin sumar otros 44 minutos. El refresco de un solo recorrido en #377 tenía la extracción y la auditoría previa de #357 adelantadas. Su tiempo de turno no se aplica a los desvíos y aperturas que quedan.
 - La única línea anterior con reserva y verificación final localizadas es [Pamplona–Altsasu](https://github.com/ebotiab/Oniel/issues/343#issuecomment-7311244186), unos 100 minutos desde las 11:51 a las 13:31 del 1 de diciembre.
 - Como control de las esperas, las PR de líneas y enlaces [#315](https://github.com/ebotiab/Oniel/pull/315), [#326](https://github.com/ebotiab/Oniel/pull/326), [#327](https://github.com/ebotiab/Oniel/pull/327), [#332](https://github.com/ebotiab/Oniel/pull/332), [#333](https://github.com/ebotiab/Oniel/pull/333), [#337](https://github.com/ebotiab/Oniel/pull/337), [#339](https://github.com/ebotiab/Oniel/pull/339) y [#346](https://github.com/ebotiab/Oniel/pull/346) tardaron entre 11 y 64 minutos de apertura a fusión. Ese intervalo parcial no se trata como una entrega completa ni se vuelve a sumar. Los tiempos completos ya incluyen las pruebas, las correcciones y reintentos, la espera de despliegue y la comprobación.
 
@@ -20,9 +20,9 @@ Se comparan los [117 ejes en estudio](revision-5/ejes.tsv) con los identificador
 | Recorridos con 4 a 20 tramos | 25 | 73–132 | Desde el ciclo de #372 al tiempo sin solapamiento de #366 |
 | Más de 20 tramos, otros gestores, fronteras, cambios de ancho o geometría pendiente | 17 | 100–264 | Una línea con enlace, hasta dos entregas de la complejidad de #366 |
 | Revisiones de lo publicado, por zonas | 9 | 55–132 | Hay 42 ejes parciales, 3 con coincidencia aún sin acreditar y 12 con toda la longitud ya contrastada |
-| Calendarios, desvíos y reaperturas | 5 | 55–132 | #359, #370, #371, #348 y #364 |
+| Calendarios, desvíos y reaperturas | 4 | 55–132 | #370, #371, #348 y #364 |
 | Lector de geometría | 1 | 55–100 | #373 |
 | Contraste y carga autonómica adicional | 3 | 100–264 | #367, #375 y #376 |
 | Auditoría final y repetición del contraste | 1 | 73–132 | Prueba del conjunto y comprobación de producción |
 
-Se asignan al tercer grupo los ejes I001, 206, 270-fr, 508, 136, 158, 186, 800, 810, 740, 762, 770, 780, 790, 430-sur, 428 y 240. Ya incluyen las tareas de #360, #362, #365 y #368. La suma de los extremos del cuadro da 5.713 y 12.460 minutos, redondeados a horas. Las verificaciones adicionales que se hacen en paralelo con la entrega siguiente no se suman. El reparto se revisará tras el siguiente horario y la primera ampliación física. Los metros y los porcentajes del mapa no determinan estos plazos.
+Se asignan al tercer grupo los ejes I001, 206, 270-fr, 508, 136, 158, 186, 800, 810, 740, 762, 770, 780, 790, 430-sur, 428 y 240. Ya incluyen las tareas de #360, #362, #365 y #368. La suma de los extremos del cuadro da 5.658 y 12.328 minutos, redondeados hacia fuera a horas. El intervalo anterior a la verificación de #377 era de 95 a 208 horas. Las verificaciones adicionales que se hacen en paralelo con la entrega siguiente no se suman. El reparto se revisará tras la primera ampliación física y el contraste de los tiempos de #373. Los metros y los porcentajes del mapa no determinan estos plazos.

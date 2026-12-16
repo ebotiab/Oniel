@@ -1,0 +1,91 @@
+{
+  "commit": "ddee818f9ce6ae6fa26fbda53c6845c4229253da",
+  "consultado": "2026-12-16T14:32:31.424Z",
+  "tramo": "Girona – Figueres-Vilafant",
+  "checks": [
+    {
+      "date": "2026-11-26",
+      "trenes": [
+        "9706",
+        "9708",
+        "9713",
+        "9715"
+      ],
+      "valenceVille": [],
+      "pendientes": []
+    },
+    {
+      "date": "2026-12-15",
+      "trenes": [
+        "9704",
+        "9708",
+        "9711",
+        "9715"
+      ],
+      "valenceVille": [],
+      "pendientes": []
+    },
+    {
+      "date": "2026-12-18",
+      "trenes": [
+        "9704",
+        "9708",
+        "9711",
+        "9715"
+      ],
+      "valenceVille": [],
+      "pendientes": []
+    },
+    {
+      "date": "2027-03-01",
+      "trenes": [
+        "9704",
+        "9708",
+        "9711",
+        "9715"
+      ],
+      "valenceVille": [],
+      "pendientes": []
+    },
+    {
+      "date": "2027-05-16",
+      "trenes": [
+        "9704",
+        "9708",
+        "9711",
+        "9715"
+      ],
+      "valenceVille": [
+        "9708",
+        "9711",
+        "9704",
+        "9715"
+      ],
+      "pendientes": [
+        "renfe"
+      ]
+    },
+    {
+      "date": "2027-05-31",
+      "trenes": [
+        "9704",
+        "9708",
+        "9711",
+        "9715"
+      ],
+      "valenceVille": [],
+      "pendientes": [
+        "renfe"
+      ]
+    },
+    {
+      "date": "2027-06-01",
+      "trenes": [],
+      "valenceVille": [],
+      "pendientes": [
+        "renfe",
+        "sncf"
+      ]
+    }
+  ]
+}
