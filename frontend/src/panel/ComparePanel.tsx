@@ -3,7 +3,8 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { AtlasLink } from '../app/AtlasLink'
 import { fetchNodeServices, fetchSegmentServices } from '../data/api'
 import { useApiStatus } from '../data/useApiStatus'
-import type { NetworkOut, Source } from '../data/types'
+import type { NetworkOut, Operator, Source } from '../data/types'
+import { TimetableNotice } from './TimetableNotice'
 import { formatDateLong, mainSourceLabel } from '../app/annotations'
 import { diferenciaConSupuesto, enumerar, formatDuracion, fraseTrenesFuera, lineaRecta, trenesDelRecorrido, trenesDirectos, trenesFueraDeLosRecorridos, velocidadesHabituales, type Comparacion, type Recorrido, type TrenDirecto } from '../app/recorridos'
 import { emptyScenario, scenarioFromCode, scenarioToCode, type Scenario, type SketchLink } from '../routing/scenario'
@@ -21,6 +22,7 @@ interface Props {
   /** El recorrido resaltado en el mapa. */
   elegido: Recorrido | null
   sources: Source[]
+  operators: Operator[]
   referenceDate: string | null
   onChange: (next: Comparador) => void
   onElegir: (key: string) => void
@@ -32,6 +34,7 @@ interface Trenes {
   date: string
   directos: TrenDirecto[]
   pasos: Map<string, Set<string>>
+  faltan: string[]
 }
 
 /** La fuente de los horarios en `sources.json`. */
@@ -248,7 +251,7 @@ function Tarjeta({ r, activo, masLargo, onElegir, supuesto, children }: { r: Rec
 }
 
 /** Comparador de recorridos: dos estaciones y los caminos que las unen, del más corto al más largo. */
-export function ComparePanel({ network, comparador, comparacion, elegido, sources, referenceDate, onChange, onElegir, onBack }: Props) {
+export function ComparePanel({ network, comparador, comparacion, elegido, sources, operators, referenceDate, onChange, onElegir, onBack }: Props) {
   const apiAvailable = useApiStatus() === 'disponible'
   const { from, to } = comparador
   const nombre = (id: string | null) => (id ? (network.nodes.find((n) => n.id === id)?.name ?? null) : null)
@@ -282,7 +285,8 @@ export function ComparePanel({ network, comparador, comparacion, elegido, source
         if ([destino, ...servicios].some((dato) => dato.date !== origen.date)) throw new Error('Los horarios son de días distintos.')
         const pasos = new Map(ids.map((id, i) => [id, servicios[i]!.ids]))
         setFallida(null)
-        setCargados({ clave: trayecto, trenes: { date: origen.date, directos: trenesDirectos(origen.calls, destino.calls), pasos } })
+        const faltan = (origen.missing_operator_ids ?? []).filter((id) => destino.missing_operator_ids?.includes(id))
+        setCargados({ clave: trayecto, trenes: { date: origen.date, faltan, directos: trenesDirectos(origen.calls, destino.calls), pasos } })
       })
       .catch(() => {
         if (alive) setFallida(consulta)
@@ -324,7 +328,9 @@ export function ComparePanel({ network, comparador, comparacion, elegido, source
         {enlaces.map((linea) => <p key={linea.id}><AtlasLink to={{ linea: linea.id }}>{linea.name}</AtlasLink></p>)}
         {suyos && (
           <p className="suave" data-testid="recorrido-trenes">
-            {suyos.length === 0 && enlaces.some((l) => l.link_reversal_at)
+            {suyos.length === 0 && trenes?.faltan.length
+              ? `Sin tren directo en los horarios disponibles el ${dia}.`
+              : suyos.length === 0 && enlaces.some((l) => l.link_reversal_at)
               ? `Ningún tren con paso acreditado el ${dia}.` : trenesTexto(suyos, dia)}
           </p>
         )}
@@ -398,9 +404,10 @@ export function ComparePanel({ network, comparador, comparacion, elegido, source
       {comparacion && recorridos.length === 0 && <p className="aviso">No hay ningún recorrido entre estas dos estaciones con las líneas cargadas.</p>}
       {comparacion && recorridos.length > 0 && (
         <>
+          <TimetableNotice ids={trenes?.faltan} operators={operators} date={trenes?.date} />
           <p className="texto" data-testid="recorridos-resumen">
             {recorridos.length === 1 ? 'Un solo recorrido con las líneas cargadas.' : `${recorridos.length === 2 ? 'Dos' : recorridos.length === 3 ? 'Tres' : 'Cuatro'} recorridos, del más corto al más largo.`}
-            {trenes && ` ${trenes.directos.length === 0 ? 'No hay trenes directos' : trenes.directos.length === 1 ? 'Hay 1 tren directo' : `Hay ${trenes.directos.length} trenes directos`} en este sentido en el horario del ${dia}.`}
+            {trenes && ` ${trenes.directos.length === 0 ? (trenes.faltan.length ? 'No constan trenes directos' : 'No hay trenes directos') : trenes.directos.length === 1 ? 'Hay 1 tren directo' : `Hay ${trenes.directos.length} trenes directos`} en este sentido en el horario del ${dia}.`}
           </p>
           {fallida === consulta && !trenes && <p className="aviso">Horarios no disponibles para esta consulta.</p>}
           {pendientes.map((t) => (

@@ -558,6 +558,8 @@ class FeedSpec(BaseModel):
     source_id: str
     operator_id: str
     retrieved_on: dt.date
+    #: Último día contrastado al autorizar un refresco parcial. No cambia el calendario.
+    confirmed_expiry: dt.date | None = None
     #: Nombre con el que se rotulan todos los trenes del fichero, cuando el que trae no le dice
     #: nada al visitante (el de Ouigo los llama «TGV», la categoría de la UIC).
     product: str | None = None

@@ -380,6 +380,7 @@ export default function App() {
         comparador={comparador}
         comparacion={comparacion}
         elegido={elegido}
+        operators={coverage?.operators ?? []}
         sources={coverage?.sources ?? []}
         referenceDate={referenceDate}
         onChange={compare}
@@ -407,8 +408,9 @@ export default function App() {
       <SimulationPanel
         segment={segment}
         referenceDate={referenceDate}
-        feedStart={coverage?.feed_start ?? null}
-        feedEnd={coverage?.feed_end ?? null}
+        operators={coverage?.operators ?? []}
+        feedStart={coverage?.history_start ?? coverage?.feed_start ?? null}
+        feedEnd={coverage?.history_end ?? coverage?.feed_end ?? null}
         interruptions={interrupted.get(segment.id) ?? []}
         scenario={route.escenario}
         franja={route.franja ?? null}

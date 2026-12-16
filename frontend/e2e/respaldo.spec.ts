@@ -1,4 +1,4 @@
-import { expect, test, type Page, type Route } from '@playwright/test'
+import { expect, test, type Page } from '@playwright/test'
 
 import { cobertura, indice } from './instantanea.ts'
 
@@ -111,18 +111,38 @@ test.describe('Consultas tras la caída de la API', { tag: '@api' }, () => {
 
   test('una respuesta tardía no cambia los horarios de la nueva selección', async ({ page }) => {
     await arrancar(page)
-    let retener!: (route: Route) => void
-    const retenida = new Promise<Route>((resolve) => { retener = resolve })
-    await page.route('**/api/nodes/daimiel/services*', retener)
+    // Se demora la entrega del JSON ya leído. Si se retiene la conexión, el plazo real
+    // de cinco segundos puede cancelarla antes del segundo recorrido y no llega a
+    // haber una respuesta tardía. El caso del plazo se prueba arriba, sin esta demora.
+    const demora = await page.evaluateHandle(() => {
+      let avisar!: () => void
+      let soltar!: () => void
+      const recibida = new Promise<void>((resolver) => { avisar = resolver })
+      const pendiente = new Promise<void>((resolver) => { soltar = resolver })
+      const solicitar = globalThis.fetch
+      globalThis.fetch = async (...args) => {
+        const respuesta = await solicitar(...args)
+        if (!respuesta.url.includes('/api/nodes/daimiel/services')) return respuesta
+        globalThis.fetch = solicitar
+        const cuerpo = await respuesta.arrayBuffer()
+        avisar()
+        await pendiente
+        return new Response(cuerpo, respuesta)
+      }
+      return { recibida, soltar }
+    })
+    await page.route('**/api/nodes/daimiel/services*', (route) =>
+      route.fulfill({ json: { date: cobertura.reference_date, calls: [], destinations: [] } }),
+    )
     await abrir(page, '/recorridos/daimiel/almagro')
-    const primera = await retenida
+    await demora.evaluate((d) => d.recibida)
     await abrir(page, '/recorridos/madrid-puerta-de-atocha/cordoba')
     const resumen = page.getByTestId('recorridos-resumen')
     await expect(resumen).toContainText(/Hay \d+ trenes directos/)
     const actual = await resumen.textContent()
-    const respuesta = page.waitForResponse(primera.request().url())
-    await primera.fulfill({ json: { date: cobertura.reference_date, calls: [], destinations: [] } })
-    await respuesta
+    const avisos = await page.getByTestId('horario-parcial').allTextContents()
+    await demora.evaluate((d) => d.soltar())
+    await expect(page.getByTestId('horario-parcial')).toHaveText(avisos)
     await expect(resumen).toHaveText(actual!)
   })
 })

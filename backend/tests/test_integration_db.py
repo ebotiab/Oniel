@@ -2139,6 +2139,44 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
     assert cov["reference_date"] is not None
 
 
+async def test_cobertura_por_fecha_y_por_linea_sin_confundir_la_caducidad_con_un_cierre(
+    client: httpx.AsyncClient,
+) -> None:
+    tramo = "lav-madrid-sevilla:ciudad-real:puertollano"
+    ruta = f"/api/segments/{tramo}/services"
+    historico = (await client.get(ruta, params={"date": "2026-11-13"})).json()
+    assert not historico.get("missing_operator_ids")
+    assert sum(p["service"]["operator_id"] == "ouigo" for p in historico["passes"]) == 12
+    dia = "2026-12-13"
+    for endpoint in (
+        ruta,
+        "/api/nodes/ciudad-real/services",
+        "/api/lines/lav-madrid-sevilla",
+        "/api/segment-counts",
+    ):
+        respuesta = await client.get(endpoint, params={"date": dia})
+        assert respuesta.status_code == 200
+        assert respuesta.json()["missing_operator_ids"] == ["ouigo"]
+    otra = (await client.get(f"/api/lines/{JAEN}", params={"date": dia})).json()
+    assert not otra.get("missing_operator_ids")
+    vacio = (await client.get(ruta, params={"date": "2028-01-01"})).json()
+    assert vacio["passes"] == [] and vacio["missing_operator_ids"] == ["ouigo", "renfe"]
+    for fecha, inicio, fin in [(dia, "08:00", "09:00"), ("2026-12-12", "23:00", "01:00")]:
+        simulacion = await client.post(
+            "/api/simulations/closure",
+            json={
+                "segment_id": tramo,
+                "date": fecha,
+                "start": inicio,
+                "end": fin,
+            },
+        )
+        assert simulacion.status_code == 200
+        resultado = simulacion.json()
+        assert resultado["missing_operator_ids"] == ["ouigo"]
+        assert any("Horario no disponible para Ouigo España" in c for c in resultado["caveats"])
+
+
 async def test_segment_counts_are_split_by_operator(client: httpx.AsyncClient) -> None:
     """El 13/11/2026: 12 trenes de Ouigo entre Madrid y la bifurcación de Málaga y 6 hasta Sevilla;
     en las líneas convencionales, solo Renfe."""

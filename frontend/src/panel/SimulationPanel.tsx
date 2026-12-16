@@ -2,7 +2,8 @@ import { useEffect, useRef, useState, type FormEvent } from 'react'
 
 import { ApiError, simulateClosure } from '../data/api'
 import { useApiStatus } from '../data/useApiStatus'
-import type { ClosureResult, ClosureStatus, InterruptionOut, RouteLeg, SegmentOut } from '../data/types'
+import type { ClosureResult, ClosureStatus, InterruptionOut, Operator, RouteLeg, SegmentOut } from '../data/types'
+import { TimetableNotice } from './TimetableNotice'
 import { formatDateLong, mainSourceLabel } from '../app/annotations'
 import type { Franja } from '../app/meta'
 import { formatKm, shortStop, todayIso } from '../app/state'
@@ -13,6 +14,7 @@ import { Termino } from './Termino'
 
 interface Props {
   segment: SegmentOut
+  operators: Operator[]
   referenceDate: string | null
   feedStart: string | null
   feedEnd: string | null
@@ -48,7 +50,7 @@ export function SimulationPanel(props: Props) {
   return <TimedSimulation {...props} />
 }
 
-function TimedSimulation({ segment, referenceDate, feedStart, feedEnd, interruptions, scenario, franja, onFranja, result, onResult, onBack }: Props) {
+function TimedSimulation({ segment, operators, referenceDate, feedStart, feedEnd, interruptions, scenario, franja, onFranja, result, onResult, onBack }: Props) {
   const [date, setDateState] = useState(() => result?.request.date ?? franja?.date ?? referenceDate ?? todayIso())
   const [start, setStartState] = useState(result?.request.start.slice(0, 5) ?? franja?.start ?? '08:00')
   const [end, setEndState] = useState(result?.request.end.slice(0, 5) ?? franja?.end ?? '09:00')
@@ -152,11 +154,14 @@ function TimedSimulation({ segment, referenceDate, feedStart, feedEnd, interrupt
 
       {result && (
         <div className="resultado" data-testid="sim-resultado" aria-live="polite">
-          <p className="resumen">
+          <TimetableNotice ids={result.missing_operator_ids} operators={operators} />
+          {result.missing_operator_ids?.length && !result.items.length ? (
+            <p className="resumen">Los horarios disponibles no permiten determinar cuántos trenes se verían afectados.</p>
+          ) : <p className="resumen">
             <strong>{affected}</strong> {affected === 1 ? 'tren afectado' : 'trenes afectados'} de {result.items.length} considerados en el cierre del{' '}
             {result.window_label}
             {result.counts.indeterminado ? `, y ${result.counts.indeterminado} ${result.counts.indeterminado === 1 ? 'indeterminado' : 'indeterminados'}` : ''}.
-          </p>
+          </p>}
           {result.interruptions?.map((i) => (
             <p key={i.id} className="nota-horario" data-testid="sim-resultado-interrumpido">
               Ese día el tramo ya está interrumpido. {i.schedule_note}
@@ -198,13 +203,13 @@ function TimedSimulation({ segment, referenceDate, feedStart, feedEnd, interrupt
               )}
             </aside>
           )}
-          <ul className="contadores">
+          {(!result.missing_operator_ids?.length || result.items.length > 0) && <ul className="contadores">
             {ORDER.map((s) => (
               <li key={s} className={STATUS[s].cls}>
                 <strong className="datos">{result.counts[s]}</strong> {STATUS[s].plural.toLowerCase()}
               </li>
             ))}
-          </ul>
+          </ul>}
           {ORDER.map((status) => {
             const items = result.items.filter((i) => i.status === status)
             if (!items.length) return null

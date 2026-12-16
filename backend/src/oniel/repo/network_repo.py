@@ -18,6 +18,7 @@ from oniel.domain.annotations import (
     schedule_note,
     scheduled_cut_note,
 )
+from oniel.domain.availability import missing_ids, unavailable
 from oniel.domain.schemas import (
     AlternativesOut,
     AnnotationOut,
@@ -42,7 +43,6 @@ from oniel.domain.schemas import (
 from oniel.domain.station_closures import STATION_CLOSURES
 from oniel.geo import simplify
 from oniel.repo import cache, datasets_repo, services_repo
-from oniel.repo.datasets_repo import CURRENT_IDS_SQL
 from oniel.routing import Graph, build_graph
 from oniel.routing.turns import Turns, turn_sides
 
@@ -51,11 +51,18 @@ def _listed(names: list[str]) -> str:
     return names[0] if len(names) == 1 else ", ".join(names[:-1]) + f" y {names[-1]}"
 
 
-def coverage_notice(lines: list[LineSummary], operators: Sequence[Operator] = ()) -> str:
+def coverage_notice(
+    lines: list[LineSummary], operators: Sequence[Operator] = (), gaps: Sequence[str] = ()
+) -> str:
     """Aviso de cobertura construido a partir de las líneas cargadas y de sus operadores."""
-    loaded = [o.name for o in operators if o.timetable in ("cargado", "no_oficial")] or ["Renfe"]
+    loaded = [
+        o.name for o in operators if o.timetable in ("cargado", "no_oficial") and o.id not in gaps
+    ]
+    if not operators:
+        loaded = ["Renfe"]
+    expired = [o.name for o in operators if o.id in gaps]
     missing = [o.name for o in operators if o.timetable == "no_publicado"]
-    unofficial = [o.name for o in operators if o.timetable == "no_oficial"]
+    unofficial = [o.name for o in operators if o.timetable == "no_oficial" and o.id not in gaps]
     # Un baipás o un enlace es parte de la línea de la que cuelga: no se nombra aparte.
     names = [
         line.name[0].lower() + line.name[1:]
@@ -74,6 +81,10 @@ def coverage_notice(lines: list[LineSummary], operators: Sequence[Operator] = ()
         if missing
         else ""
     )
+    if not loaded:
+        return f"Esta versión de Oniel carga {listed}. No hay horarios disponibles para esta fecha."
+    if expired:
+        absent += f" Horario no disponible para {_listed(expired)} en la fecha de referencia. Los recuentos son parciales."
     official = [name for name in loaded if name not in unofficial] or loaded
     published = "cada operador" if len(official) > 1 else official[0]
     origin = (
@@ -606,6 +617,11 @@ async def fetch_line_detail(
         ],
         annotations=await fetch_annotations(conn, line_id=line_id),
         date=day,
+        missing_operator_ids=missing_ids(
+            unavailable(await datasets_repo.fetch_datasets(conn), day), line.operator_ids
+        )
+        if day
+        else [],
         # Todos los tramos de la línea, también el que no lleva ningún tren ese día: figura con 0.
         counts={s.id: counts.get(s.id, 0) for s, _ in segments} if day else {},
         counts_by_operator={k: v for k, v in by_operator.items() if k in segment_ids},
@@ -662,6 +678,11 @@ async def _segment_alternatives(conn: asyncpg.Connection, day: dt.date | None) -
     running = {operator_id for line in lines for operator_id in line.operator_ids}
     graph = await fetch_graph(conn)
     paths = await services_repo.service_paths(conn, day) if day else []
+    gaps = (
+        missing_ids(unavailable(await datasets_repo.fetch_datasets(conn), day), running)
+        if day
+        else []
+    )
     # Es cálculo puro y dura segundos: en otro hilo, para que la API siga contestando mientras
     # tanto. Dentro del bucle, `/healthz` no respondía y Render daba la instancia por caída (#262).
     segments = await asyncio.to_thread(criticality.segment_alternatives, graph, paths)
@@ -671,7 +692,7 @@ async def _segment_alternatives(conn: asyncpg.Connection, day: dt.date | None) -
         missing_operator_ids=[
             o.id
             for o in await fetch_operators(conn)
-            if o.timetable == "no_publicado" and o.id in running
+            if (o.timetable == "no_publicado" or o.id in gaps) and o.id in running
         ],
         scope_note=criticality.SCOPE_NOTE,
         method=criticality.METHOD,
@@ -693,12 +714,16 @@ async def fetch_coverage(conn: asyncpg.Connection) -> CoverageOut:
 async def _build_coverage(conn: asyncpg.Connection) -> CoverageOut:
     lines = await fetch_lines(conn)
     station_count = await fetch_int(conn, "SELECT count(*) FROM nodes WHERE kind = 'estacion'")
-    service_count = await fetch_int(
-        conn,
-        f"SELECT count(DISTINCT train_number) FROM services WHERE dataset_id IN {CURRENT_IDS_SQL}",
-    )
     start, end, ref = await feed_bounds(conn)
     operators = await fetch_operators(conn)
+    datasets = await datasets_repo.fetch_datasets(conn)
+    active = await datasets_repo.fetch_active_datasets(conn, ref) if ref else []
+    gaps = unavailable(datasets, ref) if ref else datasets
+    service_count = await fetch_int(
+        conn,
+        "SELECT count(DISTINCT train_number) FROM services WHERE dataset_id = ANY($1::text[])",
+        [d.id for d in active],
+    )
     return CoverageOut(
         lines=lines,
         total_length_km=round(
@@ -717,7 +742,10 @@ async def _build_coverage(conn: asyncpg.Connection) -> CoverageOut:
         feed_start=start,
         feed_end=end,
         reference_date=ref,
-        datasets=await datasets_repo.fetch_active_datasets(conn, ref) if ref else [],
+        datasets=active,
+        unavailable_datasets=gaps,
+        history_start=min((d.valid_from for d in datasets), default=None),
+        history_end=max((d.valid_to for d in datasets), default=None),
         sources=await fetch_sources(conn),
-        notice=coverage_notice(lines, operators),
+        notice=coverage_notice(lines, operators, missing_ids(gaps, (o.id for o in operators))),
     )
