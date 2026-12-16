@@ -2956,6 +2956,34 @@ async def test_los_nodos_compartidos_tienen_la_misma_ficha_en_la_instantanea_y_e
         assert ficha["node"] == respuesta.json(), identificador
 
 
+async def test_consultas_agrupadas_conservan_cada_ficha(
+    client: httpx.AsyncClient, dsn: str
+) -> None:
+    """Trenes compartidos, una estación sin servicio y los dos sentidos del recorrido."""
+    from oniel.db.pool import connect
+    from oniel.repo import services_repo as repo
+
+    dia = dt.date(2026, 11, 13)
+    estaciones = ["ciudad-real", "urda", "puertollano", "cordoba"]
+    tramos = [f"{LAV}:ciudad-real:puertollano", f"{CONV}:andujar:villa-del-rio"]
+    async with connect(dsn) as conn:
+        horarios = await repo.calls_at_nodes(conn, estaciones, dia)
+        destinos = await repo.destinations_from_nodes(conn, estaciones, dia)
+        historicos = await repo.node_histories(conn, estaciones)
+        pasos = await repo.segment_histories(conn, tramos)
+        assert horarios["ciudad-real"] and destinos["puertollano"]
+        assert horarios["urda"] == [] and destinos["urda"] == []
+        assert [p.trains for p in historicos["urda"]] == [0, 0]
+        for estacion in estaciones:
+            assert horarios[estacion] == await repo.calls_at_node(conn, estacion, dia)
+            assert destinos[estacion] == await repo.destinations_from_node(conn, estacion, dia)
+            assert historicos[estacion] == await repo.node_history(conn, estacion)
+        for tramo in tramos:
+            assert pasos[tramo] == await repo.segment_history(conn, tramo)
+        assert await repo.node_histories(conn, []) == {}
+        assert await repo.destinations_from_nodes(conn, [], dia) == {}
+
+
 async def test_snapshot_history_matches_the_api(
     client: httpx.AsyncClient, snapshot: tuple[Path, dict[str, Any]]
 ) -> None:
