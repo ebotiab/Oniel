@@ -15,7 +15,7 @@ import time
 from collections import Counter
 from datetime import datetime
 from pathlib import Path
-from urllib.parse import quote
+from urllib.parse import quote, urlencode
 from zoneinfo import ZoneInfo
 
 from contraste_horario import FRENCH_STATIONS, declared, load_services, read_tsv
@@ -36,7 +36,7 @@ def digest(content):
 
 
 def query(base, route):
-    if base not in {PROD, LOCAL} or not re.fullmatch(r"/[A-Za-z0-9._:%+?=/@-]+", route):
+    if base not in {PROD, LOCAL} or not re.fullmatch(r"/[A-Za-z0-9._:%+?=/@&-]+", route):
         raise ValueError(f"Consulta no permitida {route}")
     if base == PROD:
         time.sleep(0.35)
@@ -163,6 +163,42 @@ def segment_counts(compiled, coverage, lines):
     return len(counts)
 
 
+def sample_day(reference, days):
+    return reference if reference in days else days[len(days) // 2]
+
+
+def by_day(base, candidates, reference):
+    """Cambia la forma de consultar, conservando una prueba por variante en su día."""
+    dates = {}
+    for index, (_, _, _, service, days) in enumerate(candidates):
+        day = sample_day(reference, days)
+        dates.setdefault(day, []).append((index, service))
+    results = {}
+    batches = []
+    for day, items in dates.items():
+        for start in range(0, len(items), 20):
+            chunk = items[start : start + 20]
+            ids = [s for _, s in chunk]
+            route = "/api/services?" + urlencode({"date": day, "ids": ids}, doseq=True)
+            stamp = timestamp()
+            body, checksum = query(base, route)
+            if not isinstance(body, list) or len(body) != len(ids):
+                raise ValueError(f"Respuesta incompleta para el día {day}")
+            for (i, service), obj in zip(chunk, body, strict=True):
+                if obj is None:
+                    raise ValueError(f"Sin ficha para {service} el {day}")
+                if obj["id"] != service:
+                    raise ValueError(
+                        f"Identificador o posición incorrectos para {service} el {day}"
+                    )
+                raw = json.dumps(obj, ensure_ascii=False, separators=(",", ":")).encode()
+                results[i] = stamp, obj, digest(raw)
+            batches.append({"día": day, "viajes": ids, "consulta": stamp, "sha256": checksum})
+            if len(batches) % 20 == 0:
+                print(stamp, len(results), "/", len(candidates), flush=True)
+    return results, batches
+
+
 def inspect(args):
     reproduction = json.loads((args.local / "contraste-local.json").read_text())
     if digest(args.viajes.read_bytes()) != reproduction["sha256_importación"]:
@@ -210,8 +246,9 @@ def inspect(args):
     bad = set()
     counts = Counter()
     seen = set()
-    for key, operator, number, service, days in candidates:
-        selected = day if day in days else days[len(days) // 2]
+    grouped, batches = by_day(base, candidates, day) if args.por_fecha else ({}, [])
+    for index, (key, operator, number, service, days) in enumerate(candidates):
+        selected = sample_day(day, days)
         matches = compiled[operator, number, selected]
         if len(matches) != 1 or matches[0]["viaje"] != service:
             raise ValueError(f"No se reconoce el viaje de {key}")
@@ -223,7 +260,10 @@ def inspect(args):
         route = f"/api/services/{quote(service, safe='')}?date={selected}"
         stamp = timestamp()
         try:
-            actual, sha = query(base, route)
+            if args.por_fecha:
+                stamp, actual, sha = grouped[index]
+            else:
+                actual, sha = query(base, route)
             reason = verify_trip(actual, matches[0])
         except RuntimeError:
             sha = ""
@@ -235,7 +275,7 @@ def inspect(args):
             bad.add(key)
             print("Revisar", key, service, selected, reason, flush=True)
         proofs.append((key, operator, number, service, selected, len(days), stamp, reason, sha))
-        if len(proofs) % 20 == 0:
+        if not args.por_fecha and len(proofs) % 20 == 0:
             print(stamp, len(proofs), "/", len(candidates), flush=True)
     for key in targets:
         if counts[key] != int(local[key]["trenes_día"]):
@@ -248,6 +288,8 @@ def inspect(args):
         "patrón operador número viaje fecha_variante días_locales consulta_madrid comprobación sha256",
         proofs,
     )
+    if args.por_fecha:
+        dump(args.salida, "grupos-de-consulta", batches)
     report = {
         "fase": "producción" if args.produccion else "prueba local",
         "commit": commit,
@@ -259,6 +301,7 @@ def inspect(args):
         "sha256_cobertura_visor": reproduction["sha256_cobertura"],
         "sha256_inventario": reproduction["sha256_inventario"],
         "consultas_viaje": len(proofs),
+        "peticiones_de_fichas": len(batches) if args.por_fecha else len(proofs),
         "recuentos_por_tramo": n_segments,
         "día_de_recuentos": coverage["reference_date"],
         "trenes_día_locales": sum(counts.values()),
@@ -286,6 +329,11 @@ def main():
     parser.add_argument("--salida", type=Path, required=True)
     parser.add_argument("--produccion", action="store_true")
     parser.add_argument("--acta", type=Path)
+    parser.add_argument(
+        "--por-fecha",
+        action="store_true",
+        help="Consultar hasta 20 fichas del mismo día en una petición",
+    )
     inspect(parser.parse_args())
 
 
