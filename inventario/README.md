@@ -199,3 +199,15 @@ Al norte de Girona quedan 835 m por revisar en 120500290. El enlace FFCC_TR17000
 - Para evitar confusiones entre los dos itinerarios, separados por pocos metros, la validación rechaza una asignación de la R11 a la 677000 y del TER a la 270. Los 33 viajes del recorte de SNCF, 2.298 trenes-día en ambos sentidos, generan dos patrones de servicio en el tramo español. Se mantienen pendientes la correspondencia con los números de vuelta en la R11 y el contraste de ambos anchos con el visor.
 
 Se han registrado los autores, las descargas, las huellas SHA-256 y las [condiciones de uso de cada original](fuentes.json). Para repetir la comprobación, ejecutar los [pasos de conciliación](#cómo-repetir-el-contraste) con el acta de [86c9d67](registro/86c9d67.json). Los nuevos trazados se obtienen directamente de las fuentes, sin consultar los resultados del visor.
+
+### Preparación de varios accesos de un corredor
+
+Una vez construido el inventario independiente, se puede organizar el trabajo por [familias de trenes y enlaces](criterios/familias.tsv). La secuencia de tramos sale siempre de los criterios de itinerario y de las referencias originales. La medición del visor sirve únicamente para distinguir qué falta contrastar.
+
+```sh
+PYTHONPATH=../backend/src uv run --locked python preparacion.py --ejes registro/revision-7/ejes.tsv
+```
+
+[El primer ensayo](registro/preparacion-1/resumen.json) distribuye los 60 ejes sin coincidencia en [40 propuestas de trabajo](registro/preparacion-1/familias.tsv). Se cuentan una sola vez dentro de cada grupo los tramos comunes y los trenes que entran y salen por la misma vía, como los regionales que invierten la marcha en Tortosa. Los [resultados por eje](registro/preparacion-1/ensayo-por-eje.json) conservan por separado ambos sentidos. No se deben sumar las filas para obtener kilómetros nacionales.
+
+La prueba llama al lector de tramos del proyecto y coteja los vértices en ambos sentidos, la longitud y los empalmes. Hay 55 lecturas correctas entre los 60 ejes sin coincidencia. Se apartan las referencias de otros gestores y las discontinuidades. Una lectura correcta no acredita un itinerario comercial ni publica una línea. Hay que revisar las paralelas, servicios suspendidos, terminales, pasos sin parada, fuentes de atributos y horarios, y verificar luego el resultado real. La salida avisa si aparecen ejes nuevos sin agrupar o se repiten identificadores.

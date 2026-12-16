@@ -1,0 +1,41 @@
+familia	ejes	control
+Tarragona. Ramales de los regionales del litoral	620 630	R16 y R17. Separar RT2 y autobuses, comprobar el enlace con la línea de la costa en L’Aldea y Tarragona. #385
+Portbou. Los dos accesos a la frontera	270-fr 677000	Separar anchos, andenes, R11 y TER. #368
+Barcelona. Regionales por el centro	200-centre	Passeig de Gràcia ya figura en la 270. Revisar la coincidencia del túnel y Estació de França.
+Vilafranca	240	Confirmar los dos accesos de Sants con posiciones y avisos. #365
+Lleida. Regionales por Valls y Reus	200-valls 230	Separar el transbordo por carretera en La Plana y comprobar R13 y R14.
+Lleida. La Pobla de Segur	206	Enlazar a FGC sin duplicar la 206 de Adif. Excluir RL1. #381
+Badajoz. Elvas	508	Verificar frontera y horarios de CP. #362
+Aragón. Cambiadores de Jalón y Zaragoza	052 060	Comprobar el sentido, los dos anchos y los accesos del Alvia a las líneas 200, 282 y 290.
+Aragón. Zaragoza a Lleida	200-aragon	Confirmar los accesos y distinguir los servicios de proximidad.
+Hoya de Huesca. Canfranc	204 204-directa	Distinguir por tren el acceso a Huesca y la vía directa. Retener los tramos interrumpidos que se acrediten.
+Teruel	610	Comprobar estado de las obras y transbordos sin sintetizar horarios.
+Madrid. Accesos de alta velocidad	024 068	Distinguir los trenes que evitan Atocha en Yeles y Vallecas.
+Madrid. Travesía desde Príncipe Pío	910-sur	Confirmar el paso sin servicio de Cercanías.
+Madrid. Corredor del Henares	200-centro 930	Separar la vía de contorno del recorrido por Vallecas y verificar el servicio efectivo.
+Madrid. Cercedilla y Segovia	110	Excluir servicios exclusivos de Cercanías y revisar el cambio en Cercedilla.
+Soria	202	Conservar la vía bajo corte provisional. Acreditar Torralba.
+Palencia. Villamuriel y Magaz	158 164	Compartir la entrada a Palencia con la línea 130.
+Burgos. Cambiador	136	Comprobar el punto de enlace con la vía de Irún.
+León. Vilecha	186	Distinguir el acceso del cambiador y la línea 130.
+Avilés	144	Comprobar la bifurcación y los trenes de larga distancia con origen en Madrid.
+Galicia. Acceso por León y ramal de Ferrol	800 804	Distinguir Monforte, Betanzos y los servicios que no paran en el enlace.
+Galicia. Vigo y frontera del Miño	810 814	Revisar el Celta, el estado de la vía y los transbordos por carretera.
+Galicia. Variantes del eje atlántico	818 824 828	Compartir tramos con el eje actual y distinguir las variantes convencionales.
+Sanabria	820	Separar estaciones y vías convencionales de la alta velocidad de Galicia.
+Galicia. O Carballiño	822-ant	Revisar la continuidad del regional por el trazado anterior.
+Vía métrica. Ferrol a Oviedo	740 762	Separar los regionales y los servicios de Cercanías. Verificar el acceso por Trubia.
+Vía métrica. Oviedo a Santander	770	Verificar los enlaces y los tramos de ancho métrico compartidos.
+Vía métrica. Santander a Bilbao	780	Continuidad hasta La Concordia con la línea de La Robla.
+Vía métrica. La Robla	790	Comprobar los extremos y el enlace con la 780 en Aranguren.
+Andalucía oriental. Accesos de los trenes de Almería	404 414	Separar las ramas de Moreda y Espelúy y comprobar los servicios por tren.
+Andalucía. Acceso por Majarabique	442 454	Comprobar la conexión del cambiador con las ramas de Huelva y Sevilla.
+Andalucía. Sevilla a Bobadilla	422 460	Evitar duplicar la vía de Antequera. Verificar la bifurcación de Utrera.
+Andalucía. Ronda y Algeciras	420 428 468	Acreditar por tren el uso del cambiador, la inversión y las dos estaciones de Antequera.
+Andalucía. El Chorro	430-sur	Excluir los ramales de Cercanías y mantener el enlace a Málaga.
+Extremadura. Zafra	512 516	Distinguir las ramas de Huelva y Los Rosales, sin simular el enlace en Cercanías.
+Extremadura. Valencia de Alcántara	502	Confirmar el término del regional y los servicios de temporada.
+València. Enlace de Font de Sant Lluís	044	Distinguir Joaquín Sorolla de Estació del Nord.
+Alcoi	342	Separar los tramos por carretera, comprobar las obras y el calendario.
+Murcia. Acceso desde Chinchilla	320	Comprobar las obras y los desvíos de los servicios del sureste.
+Murcia. Regionales de Alicante y Cartagena	336 352	Comprobar los itinerarios por Elx y Torre-Pacheco, los transbordos y la vía compartida sin sumar la C1.

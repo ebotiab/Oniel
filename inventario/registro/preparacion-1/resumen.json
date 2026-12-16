@@ -1,0 +1,17 @@
+{
+  "ejes_sin_coincidencia": 60,
+  "familias_de_trabajo": 40,
+  "ejes_con_lectura_en_ambos_sentidos": 55,
+  "requieren_revisión_del_trazado": {
+    "158": "El enlace entra y sale por el mismo extremo de 011560010",
+    "206": "Requiere geometría adicional de otro gestor",
+    "430-sur": "Empalme discontinuo entre 044300120 y 044360005 (453.7 m)",
+    "677000": "Requiere geometría adicional de otro gestor",
+    "762": "Dependencias discontinuas entre 087620005 y 087600015"
+  },
+  "ejes_por_grupo": {
+    "2": 16,
+    "1": 22,
+    "3": 2
+  }
+}
