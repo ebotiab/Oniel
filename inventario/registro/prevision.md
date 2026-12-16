@@ -1,0 +1,28 @@
+# Tiempo de las entregas y alcance de la previsión
+
+## Corte del 16 de diciembre de 2026 a las 15:06 en Madrid
+
+Para el trabajo identificado, el primer intervalo es **de 95 a 208 horas naturales**, aproximadamente del **20 al 25 de diciembre** si se mantiene la actividad seguida y se dispone de las fuentes. La confianza es baja. No hay fecha de cierre nacional. Faltan, entre otros datos, horarios reutilizables para Ouigo desde el 13/12. También siguen abiertos el contraste de los regionales autonómicos, los accesos paralelos, los horarios de frontera y la conciliación de la red métrica.
+
+### Muestra
+
+- Las [cuatro entregas de esta sesión](entregas.tsv) miden desde el inicio registrado hasta la verificación en el visor. #361 llevó 55 minutos, #366 191, #374 44 y #372 73. El arranque del inventario y los primeros 59 minutos de #366 se solapan con #361. Se usan 132 minutos de turno para #366. El trabajo de rendimiento de #374 transcurrió dentro de #372, sin sumar otros 44 minutos.
+- La única línea anterior con reserva y verificación final localizadas es [Pamplona–Altsasu](https://github.com/ebotiab/Oniel/issues/343#issuecomment-7311244186), unos 100 minutos desde las 11:51 a las 13:31 del 1 de diciembre.
+- Como control de las esperas, las PR de líneas y enlaces [#315](https://github.com/ebotiab/Oniel/pull/315), [#326](https://github.com/ebotiab/Oniel/pull/326), [#327](https://github.com/ebotiab/Oniel/pull/327), [#332](https://github.com/ebotiab/Oniel/pull/332), [#333](https://github.com/ebotiab/Oniel/pull/333), [#337](https://github.com/ebotiab/Oniel/pull/337), [#339](https://github.com/ebotiab/Oniel/pull/339) y [#346](https://github.com/ebotiab/Oniel/pull/346) tardaron entre 11 y 64 minutos de apertura a fusión. Ese intervalo parcial no se trata como una entrega completa ni se vuelve a sumar. Los tiempos completos ya incluyen las pruebas, las correcciones y reintentos, la espera de despliegue y la comprobación.
+
+### Hipótesis de trabajo
+
+Se comparan los [117 ejes en estudio](revision-5/ejes.tsv) con los identificadores de tramo de la salida independiente `salida/esperado/tramos.tsv`. Los 60 ejes sin coincidencia medida se agrupan según sus tramos, cruces, fronteras y cambios de ancho. Cada fila es una hipótesis de tiempo efectivo de turno. Algunas fichas pueden compartir tarea y una conexión compleja puede exigir más de una entrega.
+
+| Trabajo pendiente | Unidades | Minutos por unidad | Base de cálculo |
+|---|---:|---:|---|
+| Ramales y accesos con hasta tres tramos | 18 | 55–100 | De una entrega de datos breve a la línea con enlace de #343 |
+| Recorridos con 4 a 20 tramos | 25 | 73–132 | Desde el ciclo de #372 al tiempo sin solapamiento de #366 |
+| Más de 20 tramos, otros gestores, fronteras, cambios de ancho o geometría pendiente | 17 | 100–264 | Una línea con enlace, hasta dos entregas de la complejidad de #366 |
+| Revisiones de lo publicado, por zonas | 9 | 55–132 | Hay 42 ejes parciales, 3 con coincidencia aún sin acreditar y 12 con toda la longitud ya contrastada |
+| Calendarios, desvíos y reaperturas | 5 | 55–132 | #359, #370, #371, #348 y #364 |
+| Lector de geometría | 1 | 55–100 | #373 |
+| Contraste y carga autonómica adicional | 3 | 100–264 | #367, #375 y #376 |
+| Auditoría final y repetición del contraste | 1 | 73–132 | Prueba del conjunto y comprobación de producción |
+
+Se asignan al tercer grupo los ejes I001, 206, 270-fr, 508, 136, 158, 186, 800, 810, 740, 762, 770, 780, 790, 430-sur, 428 y 240. Ya incluyen las tareas de #360, #362, #365 y #368. La suma de los extremos del cuadro da 5.713 y 12.460 minutos, redondeados a horas. Las verificaciones adicionales que se hacen en paralelo con la entrega siguiente no se suman. El reparto se revisará tras el siguiente horario y la primera ampliación física. Los metros y los porcentajes del mapa no determinan estos plazos.

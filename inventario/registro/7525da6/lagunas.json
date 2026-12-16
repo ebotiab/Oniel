@@ -1,0 +1,117 @@
+{
+  "commit": "7525da616534d274ca4f889696f5198acef97e0e",
+  "consultado": "2026-12-16T14:03:41.470Z",
+  "tramo": "Ciudad Real – Puertollano",
+  "checks": [
+    {
+      "date": "2026-12-11",
+      "missing": [],
+      "partial": [],
+      "pasos": 132
+    },
+    {
+      "date": "2026-12-13",
+      "missing": [
+        "ouigo"
+      ],
+      "partial": [
+        "renfe"
+      ],
+      "pasos": 28
+    },
+    {
+      "date": "2026-12-14",
+      "missing": [
+        "ouigo"
+      ],
+      "partial": [
+        "renfe"
+      ],
+      "pasos": 28
+    },
+    {
+      "date": "2026-12-15",
+      "missing": [
+        "ouigo"
+      ],
+      "partial": [],
+      "pasos": 107
+    },
+    {
+      "date": "2026-12-18",
+      "missing": [
+        "ouigo"
+      ],
+      "partial": [],
+      "pasos": 120
+    },
+    {
+      "date": "2027-01-24",
+      "missing": [
+        "ouigo"
+      ],
+      "partial": [],
+      "pasos": 115
+    },
+    {
+      "date": "2027-01-25",
+      "missing": [
+        "ouigo"
+      ],
+      "partial": [
+        "renfe"
+      ],
+      "pasos": 28
+    },
+    {
+      "date": "2027-04-30",
+      "missing": [
+        "ouigo"
+      ],
+      "partial": [
+        "renfe"
+      ],
+      "pasos": 28
+    },
+    {
+      "date": "2027-05-01",
+      "missing": [
+        "ouigo",
+        "renfe"
+      ],
+      "partial": [],
+      "pasos": 26
+    },
+    {
+      "date": "2027-09-28",
+      "missing": [
+        "ouigo",
+        "renfe"
+      ],
+      "partial": [],
+      "pasos": 26
+    },
+    {
+      "date": "2027-09-29",
+      "missing": [
+        "ouigo"
+      ],
+      "partial": [
+        "renfe"
+      ],
+      "pasos": 29
+    },
+    {
+      "date": "2027-09-30",
+      "missing": [
+        "ouigo",
+        "renfe"
+      ],
+      "partial": [],
+      "pasos": 28
+    }
+  ],
+  "alicante": [
+    "05203"
+  ]
+}

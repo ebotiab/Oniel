@@ -1,0 +1,93 @@
+{
+  "commit": "7525da616534d274ca4f889696f5198acef97e0e",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-16T15:03:16+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-16T14:03:41.569Z",
+    "fin": "2026-12-16T14:04:03.748Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1177,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/lav-albacete-alicante:monforte-del-cid-av:alicante-terminal/cierre/2026-12-13/19:45-20:05",
+        "identificador": "sim-resultado",
+        "t": 4934,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/lav-madrid-sevilla:ciudad-real:puertollano/cierre/2027-01-24/23:55-00:05",
+        "identificador": "sim-resultado",
+        "t": 4975,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/lav-madrid-sevilla:ciudad-real:puertollano/cierre/2027-05-01/03:00-03:05",
+        "identificador": "sim-resultado",
+        "t": 4564,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {},
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 27
+  },
+  "movil": {
+    "inicio": "2026-12-16T14:04:03.800Z",
+    "fin": "2026-12-16T14:04:22.217Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 832,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/lav-albacete-alicante:monforte-del-cid-av:alicante-terminal/cierre/2026-12-13/19:45-20:05",
+        "identificador": "sim-resultado",
+        "t": 5292,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/lav-madrid-sevilla:ciudad-real:puertollano/cierre/2027-01-24/23:55-00:05",
+        "identificador": "sim-resultado",
+        "t": 4027,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/lav-madrid-sevilla:ciudad-real:puertollano/cierre/2027-05-01/03:00-03:05",
+        "identificador": "sim-resultado",
+        "t": 5128,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "tiles.openfreemap.org net::ERR_ABORTED": 6
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 23
+  }
+}
