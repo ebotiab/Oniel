@@ -85,7 +85,8 @@ def test_the_geometry_is_one_piece_of_the_line_700_relation(line: BuiltNetwork) 
 def test_nodes_and_main_stations(line: BuiltNetwork) -> None:
     """Las estaciones en las que paran los trenes cargados y Orduña, donde empieza la vía doble."""
     assert [n.spec.id for n in line.nodes] == NODES
-    assert all(n.spec.kind == "estacion" for n in line.nodes)
+    assert [n.spec.kind for n in line.nodes] == ["estacion", "referencia", "estacion", "estacion"]
+    assert line.node("orduna").spec.adif_code == "13100"
     secondary = {n.spec.id for n in line.nodes if n.spec.rank == "secundario"}
     assert secondary == {"orduna"}
     assert line.node("llodio").spec.adif_code == LLODIO

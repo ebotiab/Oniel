@@ -6,6 +6,7 @@ from pathlib import Path
 import pytest
 from conftest import DATA_DIR, MADRID_AVILA_VALLADOLID_SPEC
 
+from oniel.domain.station_closures import STATION_CLOSURES
 from oniel.gtfs.reader import read_feed
 from oniel.gtfs.trips import route_for_trip, select_trips_for_spec
 from oniel.network.build import build_network
@@ -77,3 +78,22 @@ def test_la_incorporacion_exige_un_nodo_contiguo_de_la_principal(tmp_path: Path)
         [MADRID_AVILA_VALLADOLID_SPEC],
     )
     assert any("avila no es un nodo contiguo" in p for p in report["problems"])
+
+
+def test_pozuelo_las_rozas_cierra_los_tres_tramos_sin_parada() -> None:
+    spec = load_network_spec(SPEC)
+    nodes = {n.adif_code: n for n in spec.nodes}
+    for code in ("10010", "10007"):
+        assert nodes[code].kind == "referencia"
+        assert code not in spec.stop_mappings
+    segments = (
+        f"{LINK}:pozuelo:el-barrial-centro-comercial-pozuelo",
+        f"{LINK}:el-barrial-centro-comercial-pozuelo:majadahonda",
+        f"{LINK}:majadahonda:las-rozas",
+    )
+    for key in segments:
+        journey = STATION_CLOSURES[key]
+        assert (journey.from_id, journey.to_id) == ("pozuelo", "las-rozas")
+        assert journey.segment_ids == segments
+    assert STATION_CLOSURES[f"{LINK}:aravaca:pozuelo"].to_id == "pozuelo"
+    assert STATION_CLOSURES[f"{LINK}:las-rozas:bif-chamartin"].from_id == "las-rozas"

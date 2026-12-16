@@ -1160,6 +1160,18 @@
       "file": "raw/interrupciones/consulta_r16_2026-12-16.json"
     },
     {
+      "id": "renfe-referencias-de-paso-2026-12",
+      "name": "Referencias de paso en el acceso por Pozuelo y en Orduña",
+      "publisher": "Renfe Viajeros",
+      "url": "https://data.renfe.com/dataset/horarios-cercanias",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "retrieved_on": "2026-12-16",
+      "coverage": "Servicios con parada comercial en El Barrial, Majadahonda y Orduña entre el 16 de diciembre de 2026 y el 14 de enero de 2027.",
+      "notes": "Cotejo de los servicios de Renfe por viaje y fecha con los diez archivos de horarios de Oniel. Se conservan solo recuentos agregados de las líneas de Cercanías para excluir estas paradas del mapa de estaciones atendidas.",
+      "file": "raw/renfe/referencias_de_paso_2026-12-16.json"
+    },
+    {
       "id": "renfe-gtfs-r16-aldea",
       "name": "Horario de los regionales de la R16 en L'Aldea-Amposta-Tortosa",
       "publisher": "Renfe Viajeros",
