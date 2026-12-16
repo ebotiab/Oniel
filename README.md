@@ -95,6 +95,12 @@ cd backend && uv run oniel-data validate
 
 `validate` revisa las líneas, los horarios y las anotaciones sin necesitar base de datos. Si termina sin problemas, los datos están sanos.
 
+### Consultar varias fichas del mismo día
+
+Con la API en marcha, `GET /api/services?date=2026-11-17&ids=0438412026-11-07&ids=sin-coincidencia` devuelve una lista con la ficha del primer tren y `null` para el segundo. Se admiten de 1 a 20 valores de `ids` de hasta 256 caracteres cada uno. Se conserva el orden, incluidos los identificadores repetidos. El día es obligatorio y cada viaje se busca en el horario vigente de su fuente.
+
+Cada ficha coincide con `GET /api/services/{id}?date=…`. Un valor `null` indica que no hay ficha para ese identificador y fecha. Para saber qué operadores disponen de horario ese día, consulta `/api/coverage`. La consulta individual sin fecha conserva el último detalle disponible, incluso para un tren retirado.
+
 ## El repositorio por dentro
 
 ```

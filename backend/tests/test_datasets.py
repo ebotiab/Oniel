@@ -392,6 +392,10 @@ async def test_counts_and_coverage_come_from_the_active_dataset(
     # la ficha de un viaje que solo está en el conjunto anterior se sigue pudiendo leer
     found = await services_repo.fetch_service(conn, removed.id)
     assert found is not None and found[0].train_number == removed.train_number
+    actual = on_segment[0].service
+    fichas = await services_repo.fetch_services(conn, [removed.id, actual.id], REFERENCE)
+    assert set(fichas) == {actual.id}
+    assert fichas[actual.id][0] == actual and fichas[actual.id][1]
 
 
 @requires_db
