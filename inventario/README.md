@@ -63,6 +63,12 @@ La [cuarta conciliación](registro/revision-4/resumen.json) identifica la línea
 - Los códigos de Atocha 18000 y 60000 se mantienen separados en la red del gestor y en los horarios. Las fichas publicadas comparten el nodo de viajeros de Atocha. La correspondencia se aplica solo al cotejar paradas. Quedan dos pares de tramos paralelos y 77 m del extremo de Ciudad Real por verificar.
 - El servicio de refuerzo figura como Avant. Al contar también sus tramos convencionales en la categoría de alta velocidad, esta pasa a 6.254,945 km. El [punto de partida recalculado](registro/revision-4/inicio.json) y la situación actual coinciden en 7.129,638 km distintos, con 4.755,963 km compartidos. Hay 911 itinerarios identificados de 921 patrones provisionales. Siguen sin asignar diez patrones, ocho por Vilafranca y dos TER en Portbou. Los [resultados con la importación de afa5c16](registro/revision-4/cotejo-local.tsv) distinguen la identificación del recorrido de su cobertura.
 
+### Medición por fracciones de metro
+
+El margen de 40 m se conserva. Al volver a medir con mayor resolución los intervalos dudosos, se acreditan otros 48,886 km del trazado ya publicado. Los [metros de partida](registro/revision-5/inicio.json) y los [de la red posterior a la renovación de Renfe](registro/revision-5/resumen.json) coinciden en 7.178,524 km. Son 6.301,794 km de alta velocidad y 5.667,687 km de Media Distancia, con 4.790,957 km compartidos. El cambio no supone vías nuevas. Se conserva el [detalle de los 54 ejes con algún intervalo contrastado y de los demás en estudio](registro/revision-5/ejes.tsv).
+
+Las paradas de 487 patrones provisionales ya tienen correspondencia en el visor y aún queda alguna sección por verificar. La ausencia de una coincidencia íntegra no prueba por sí sola un error en la vía. Se investigan primero los accesos paralelos a Madrid, los tramos desviados y los extremos de enlace.
+
 ## Cómo repetir el contraste
 
 Se necesita un clon con la historia de los commits de las actas, Git y uv. Desde esta carpeta se ejecutan las pruebas y las dos fases del cálculo.
@@ -106,7 +112,7 @@ Para contar una porción de vía se exige una revisión del eje, servicio identi
 
 La columna de intervalos de la [revisión](criterios/revisiones.tsv) acota los extremos de las fichas parciales con los códigos de las dependencias del gestor. El signo `-` permite contrastar todo el eje. Unos metros de cercanía a la salida de una estación no habilitan la vía que continúa más allá del extremo revisado.
 
-La comparación divide cada geometría en celdas de hasta 25 m. Se toma una celda entera si la distancia de su punto medio al trazado publicado más la mitad de la longitud geométrica de la celda es de 40 m o menos. La sección y las posiciones inicial y final en metros permiten unir intervalos compartidos. Cada plataforma cuenta una vez en el total, con independencia del número de servicios, sentidos o fichas. Es una cota conservadora. Un hueco puede deberse a un túnel, a la representación de dos vías o a una discrepancia real. No se completa por interpolación. Las distancias por eje no se suman directamente. El mapa por sí solo tampoco acredita los horarios.
+La comparación divide cada geometría en celdas de hasta 25 m. Se toma una celda entera si la distancia de su punto medio al trazado publicado más la mitad de la longitud geométrica de la celda es de 40 m o menos. Ante una celda dudosa se comprueba la misma cota en 32 partes de menos de 80 cm cada una. Se redondea hacia dentro y se cuentan solo metros completos. La sección y las posiciones inicial y final en metros permiten unir intervalos compartidos. Cada plataforma cuenta una vez en el total, con independencia del número de servicios, sentidos o fichas. Es una cota conservadora. Un hueco puede deberse a un túnel, a la representación de dos vías o a una discrepancia real. No se completa por interpolación. Las distancias por eje no se suman directamente. El mapa por sí solo tampoco acredita los horarios.
 
 ### Comprobación de servicios y pasos
 

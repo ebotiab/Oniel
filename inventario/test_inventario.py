@@ -9,6 +9,7 @@ from dataclasses import replace
 from datetime import date
 from pathlib import Path
 
+import numpy as np
 from shapely import LineString, Point
 
 from catalogo import compare_catalogue
@@ -310,6 +311,27 @@ class Infraestructura(unittest.TestCase):
             itinerary(self.axes, self.rules, "AV", (a, "78400", "04040", b), "renfe")[0], ()
         )
         self.assertEqual(itinerary(self.axes, self.rules, "MD", ("79315", "C7931"), "sncf")[0], ())
+
+    def test_cota_sobre_el_trazado_y_redondeo_conservador(self):
+        class Recta:
+            def distances(self, geometry, centres):
+                # Distancia exacta a la recta y=0 de los puntos de un segmento.
+                a, b = geometry.coords[0][1], geometry.coords[-1][1]
+                return abs(a + (b - a) * centres), np.full(len(centres), "tramo")
+
+        for distance in (0, 28, 36, 39):
+            axis = LineString([(0, distance), (100, distance)])
+            self.assertEqual(intervals(axis, 100, Recta())[:2], ([(0, 100)], ["tramo"]))
+        far = LineString([(0, 41), (100, 41)])
+        self.assertEqual(intervals(far, 100, Recta())[:2], ([], []))
+        # Del metro 0 al 40,4 hay margen. Nunca se cuentan 41 ni se rellena
+        # el extremo aunque el último metro esté cubierto en parte.
+        cross = LineString([(0, 0), (0, 100)])
+        for axis in (cross, cross.reverse()):
+            spans, _, _ = intervals(axis, 101, Recta())
+            self.assertEqual(len(spans), 1)
+            self.assertIn(spans[0][1] - spans[0][0], (39, 40))
+            self.assertEqual(spans[0][0] == 0, axis.coords[0][1] == 0)
 
     def test_union_de_solapes_y_plataformas_distintas(self):
         self.assertEqual(

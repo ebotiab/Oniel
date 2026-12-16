@@ -121,10 +121,8 @@ class LineGeometry:
         self.index = STRtree(lines)
         self.keys = np.array(keys)
 
-    def distances(self, geometry, edges):
-        points = shapely.line_interpolate_point(
-            geometry, (edges[:-1] + edges[1:]) / 2, normalized=True
-        )
+    def distances(self, geometry, centres):
+        points = shapely.line_interpolate_point(geometry, centres, normalized=True)
         pair, distances = self.index.query_nearest(points, return_distance=True, all_matches=False)
         if len(pair[0]) != len(points) or len(set(pair[0])) != len(points):
             raise ValueError("Celdas sin referencia única")
@@ -142,15 +140,32 @@ def intervals(geometry, length, line, tolerance=40):
     if geometry is None or line is None:
         return [], [], None
     n = max(1, int(np.ceil(geometry.length / 25)))
-    edges = np.linspace(0, 1, n + 1)
-    distances, keys = line.distances(geometry, edges)
-    within = (distances + geometry.length / (2 * n)) <= tolerance
-    bounds = np.flatnonzero(np.diff(np.r_[False, within, False]))
-    spans = [
-        (round(a * length / n), round(b * length / n))
-        for a, b in zip(bounds[::2], bounds[1::2], strict=True)
-    ]
-    return spans, sorted(set(keys[within].tolist())), round(float(distances.max()), 1)
+    distances, keys = line.distances(geometry, (np.arange(n) + 0.5) / n)
+    radius = geometry.length / (2 * n)
+    within = (distances + radius) <= tolerance
+    identifiers = set(keys[within].tolist())
+    deviation = float(distances.max())
+    # Una celda ambigua puede estar íntegramente dentro del margen o
+    # contener un hueco. Se comprueba cada parte sin relajar la cota.
+    uncertain = np.flatnonzero(~within & (distances - radius <= tolerance))
+    if len(uncertain):
+        parts = 32
+        indexes = (uncertain[:, None] * parts + np.arange(parts)).ravel()
+        n *= parts
+        distances, keys = line.distances(geometry, (indexes + 0.5) / n)
+        deviation = max(deviation, float(distances.max()))
+        accepted = (distances + radius / parts) <= tolerance
+        identifiers.update(keys[accepted].tolist())
+        within = np.repeat(within, parts)
+        within[indexes] = accepted
+    bounds = np.flatnonzero(np.diff(np.r_[False, within, False])).tolist()
+    spans = []
+    for a, b in zip(bounds[::2], bounds[1::2], strict=True):
+        # Solo metros completos, con redondeo hacia el interior.
+        start, end = (a * length + n - 1) // n, b * length // n
+        if start < end:
+            spans.append((start, end))
+    return spans, sorted(identifiers) if spans else [], round(deviation, 1)
 
 
 def total(spans):
