@@ -21,7 +21,7 @@ def read(path: str) -> list[dict[str, str]]:
 
 def estimate() -> None:
     families = read("preparacion-2/familias.tsv")
-    pending = {row["id"] for row in read("revision-13/ejes.tsv") if int(row["coincidencia_m"]) == 0}
+    pending = {row["id"] for row in read("revision-14/ejes.tsv") if int(row["coincidencia_m"]) == 0}
     seen: set[str] = set()
     groups: Counter[str] = Counter()
     for family in families:
@@ -41,7 +41,7 @@ def estimate() -> None:
     if seen != pending:
         raise ValueError(f"Sin grupo para {pending - seen}")
     rows = {r["pr"]: r for r in read("entregas.tsv")}
-    ids = ("382", "384", "387", "389", "392", "395", "397")
+    ids = ("382", "384", "387", "389", "392", "395", "397", "401")
     dates = [datetime.fromisoformat(rows[key]["verificación_madrid"]) for key in ids]
     minutes = [(b - a).total_seconds() / 60 for a, b in pairwise(dates)]
     cadence = round(statistics.median(minutes))
