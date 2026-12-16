@@ -578,6 +578,7 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
         + 1  # sección internacional de Llers a la frontera del Pertús
         + 2  # ramales de Tortosa y Salou-Port Aventura
         + 2  # accesos de Portbou a la frontera
+        + 1  # regionales de Lleida a La Pobla de Segur
     )
     # los 9 y los 8 son los tramos de la línea de Albacete a Alicante y de la de Monforte del Cid
     # a Murcia; los 35, los de la de Valencia a Camp de Tarragona; los 5, la de Madrid a
@@ -637,6 +638,7 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
         + 2  # Llers, boca sur y frontera del Pertús
         + 3  # dos tramos de Tortosa y uno de Salou
         + 2  # los dos tramos de Portbou
+        + 18  # de Lleida a La Pobla de Segur, incluido el acceso por la 206
     )
     assert c["services"] == trips + 47 + 22
     # (los 267 de la convencional son los de los trenes de la línea de Extremadura entre
@@ -887,6 +889,7 @@ async def test_network_endpoint(client: httpx.AsyncClient) -> None:
         + 2  # Llers, boca sur y frontera del Pertús
         + 3  # dos tramos de Tortosa y uno de Salou
         + 2  # los dos tramos de Portbou
+        + 18  # de Lleida a La Pobla de Segur, incluido el acceso por la 206
     )
     assert data["connection_features"]["features"]
     # la conexión a trazos Manzanares–Ciudad Real desaparece: ahora es una línea cargada, y de
@@ -954,6 +957,7 @@ async def test_network_endpoint(client: httpx.AsyncClient) -> None:
         "salou-tarragona",
         "portbou-iberico",
         "portbou-estandar",
+        "lleida-la-pobla",
         # de Xàtiva a Alicante
         "valencia-xativa-alicante",
         # la de Palencia a Santander, entera
@@ -973,6 +977,7 @@ async def test_network_endpoint(client: httpx.AsyncClient) -> None:
         "enlace-medina-av-salamanca",
         "enlace-el-chaparral-arroyo-de-la-herrera",
     }
+    assert sum(1 for s in single if s["line_id"] == "lleida-la-pobla") == 18
     # en la de Venta de Baños a Burgos, de Soto de Cerrato a Burgos
     assert sum(1 for s in single if s["line_id"] == LAV_BURGOS) == 3
     # en la de Olmedo a Ourense, de Medina del Campo AV a Coreses, la salida de Zamora, de Pedralba
@@ -1068,6 +1073,7 @@ async def test_network_endpoint(client: httpx.AsyncClient) -> None:
         "salou-tarragona",
         "portbou-iberico",
         "portbou-estandar",
+        "lleida-la-pobla",
     ]
     # Los accesos de Planetario y El Chaparral ya tienen vía propia en el índice.
     assert "conv-madrid-extremadura" not in connections
@@ -1194,6 +1200,7 @@ async def test_segments_carry_their_attributes_with_source_and_date(
         + 2  # Llers, boca sur y frontera del Pertús
         + 3  # dos tramos de Tortosa y uno de Salou
         + 2  # los dos tramos de Portbou
+        + 18  # de Lleida a La Pobla de Segur, incluido el acceso por la 206
     )
     # la velocidad declarada, solo donde OpenStreetMap no la trae o la trae mal: tres tramos de
     # la alta velocidad de Barcelona, a la salida de Zaragoza y a la entrada y la salida de
@@ -1207,6 +1214,18 @@ async def test_segments_carry_their_attributes_with_source_and_date(
         "salou-tarragona:salou-port-aventura:tarragona": 140,
         "portbou-iberico:portbou:frontera-portbou-iberico": 40,
         "portbou-estandar:portbou:frontera-portbou-estandar": 40,
+        # El cuadro de FGC acaba en Santa Linya. Se conservan sin dato los siete tramos al norte.
+        "lleida-la-pobla:lleida-pirineus:limite-adif-fgc": 60,
+        "lleida-la-pobla:limite-adif-fgc:poligon-industrial-del-segre": 60,
+        "lleida-la-pobla:poligon-industrial-del-segre:alcoletge": 100,
+        "lleida-la-pobla:alcoletge:vilanova-de-la-barca": 70,
+        "lleida-la-pobla:vilanova-de-la-barca:termens": 85,
+        "lleida-la-pobla:termens:vallfogona-de-balaguer": 110,
+        "lleida-la-pobla:vallfogona-de-balaguer:balaguer": 110,
+        "lleida-la-pobla:balaguer:gerb": 70,
+        "lleida-la-pobla:gerb:sant-llorenc-de-montgai": 100,
+        "lleida-la-pobla:sant-llorenc-de-montgai:vilanova-de-la-sal": 60,
+        "lleida-la-pobla:vilanova-de-la-sal:santa-linya": 60,
         "llers-frontera-pertus:limite-seccion-internacional:boca-sur-pertus": 300,
         "llers-frontera-pertus:boca-sur-pertus:frontera-pertus": 300,
         "logrono-miranda:logrono:haro": 110,
@@ -1826,6 +1845,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
             + 1  # Haro
             + 3  # Uharte-Arakil, Etxarri-Aranatz y Altsasu-Pueblo
             + 3  # Tortosa, Campredó y Salou-Port Aventura
+            + 17  # la RL2 ya comparte Lleida-Pirineus
         )
     )
     # 429 servicios el jueves 12 de noviembre, el día de referencia desde que está cargada la
@@ -2006,6 +2026,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
             + 1  # dependencias de las líneas 620 y 630
             + 3  # cuadro de la R17, correspondencias en Tarragona y ficha de la RT2
             + 4  # OSM, IGN y dos recortes de los accesos de Portbou
+            + 5  # GTFS de FGC, cuadro, trazado, consigna y velocidades
             + 8  # siete tablas de SNCF Réseau y su declaración sobre la red
             + 1  # cuadro regional de la R11
             + 2  # cuadro ordinario de la R16 y extracto del GTFS de los regionales
@@ -2060,7 +2081,8 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
     assert "el ramal de Tortosa a L'Aldea-Amposta-Tortosa" in cov["notice"]
     assert "el ramal de Salou-Port Aventura a Tarragona" in cov["notice"]
     assert "la línea de Portbou a la frontera en ancho ibérico" in cov["notice"]
-    assert "y la línea de Portbou a la frontera en ancho estándar" in cov["notice"]
+    assert "la línea de Portbou a la frontera en ancho estándar" in cov["notice"]
+    assert "y la línea de Lleida a La Pobla de Segur" in cov["notice"]
     assert [line["id"] for line in cov["lines"]] == [
         LAV,
         CONV,
@@ -2120,6 +2142,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
         "salou-tarragona",
         "portbou-iberico",
         "portbou-estandar",
+        "lleida-la-pobla",
     ]
     # la cobertura dice de qué conjunto de datos salen las cifras y el día de referencia
     # un conjunto por fuente de horarios: el de Ouigo y el de Renfe
@@ -2146,6 +2169,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
         # los trenes de Iryo se cargan de una compilación no oficial, con su propia fuente
         "iryo": ("no_oficial", "iryo-gtfs-no-oficial"),
         "sncf": ("cargado", "sncf-horarios-abiertos"),
+        "fgc": ("cargado", "fgc-rl2"),
     }
     assert {line["id"]: line["operator_ids"] for line in cov["lines"]} == {
         LAV: ["iryo", "ouigo", "renfe"],
@@ -2211,10 +2235,11 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
         "salou-tarragona": ["renfe"],
         "portbou-iberico": ["renfe"],
         "portbou-estandar": ["sncf"],
+        "lleida-la-pobla": ["fgc"],
         "logrono-miranda": ["renfe"],
     }
     assert (
-        "con los servicios de Iryo, Ouigo España, Renfe Viajeros y SNCF Voyageurs que circulan por esta red"
+        "con los servicios de FGC, Iryo, Ouigo España, Renfe Viajeros y SNCF Voyageurs que circulan por esta red"
         in cov["notice"]
     )
     assert (
@@ -3294,6 +3319,7 @@ async def test_alternatives_count_the_trains_of_each_segment(client: httpx.Async
         "salou-tarragona",
         "portbou-iberico",
         "portbou-estandar",
+        "lleida-la-pobla",
     ]
     # ningún operador declarado se queda sin trenes: los de Iryo salen de una compilación no oficial
     assert out["missing_operator_ids"] == []
@@ -3435,6 +3461,7 @@ async def test_snapshot_parts_add_up_to_the_whole_network(
         "salou-tarragona",
         "portbou-iberico",
         "portbou-estandar",
+        "lleida-la-pobla",
     ]
     assert sorted(p.name for p in (tmp_path / "lines").iterdir()) == sorted(
         f"{line}.json" for line in result["lines"]

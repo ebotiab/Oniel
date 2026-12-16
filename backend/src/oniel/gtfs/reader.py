@@ -207,6 +207,31 @@ def rename_stops(feed: GtfsFeed, names: Mapping[str, str]) -> None:
             feed.stops[stop_id] = replace(stop, name=name)
 
 
+def _name_departures(feed: GtfsFeed, routes: Mapping[str, dict[str, str]]) -> None:
+    """El GTFS de FGC da una línea y una hora de salida, sin número comercial.
+
+    El identificador técnico cambia con el calendario. Comprueba la unicidad antes
+    de agrupar viajes para que dos trenes distintos nunca se fundan en uno.
+    """
+    if feed.agency_name != "FGC" or set(routes) != {"RL2"}:
+        raise ValueError("Se esperaba solo la RL2 de FGC")
+    route = routes["RL2"]
+    if route.get("route_short_name") != "RL2" or route.get("route_type") != "2":
+        raise ValueError("Se esperaba la RL2 ferroviaria")
+    days: dict[str, set[dt.date]] = defaultdict(set)
+    for trip in feed.trips.values():
+        if trip.route_id != "RL2" or not trip.stop_times:
+            raise ValueError(f"Viaje de la RL2 sin identificar: {trip.trip_id}")
+        hour, rest = divmod(trip.stop_times[0].departure_s, 3600)
+        minute, second = divmod(rest, 60)
+        label = f"{trip.route_id} de las {hour:02}:{minute:02}"
+        dates = feed.service_dates.get(trip.service_id, set())
+        if second or not days[label].isdisjoint(dates):
+            raise ValueError(f"Revisar la hora de salida de {label}")
+        days[label].update(dates)
+        trip.train_number = label
+
+
 def read_feed(
     path: Path,
     *,
@@ -286,6 +311,8 @@ def read_feed(
         trips_in_file=len(trips),
         route_products=frozenset(_route_products(route_rows)),
     )
+    if train_number_field == "route_departure":
+        _name_departures(feed, routes)
     for change in trip_changes:
         if change.additional_call and change.additional_call.stop_id not in stops:
             raise ValueError(f"Parada adicional desconocida: {change.additional_call.stop_id}")

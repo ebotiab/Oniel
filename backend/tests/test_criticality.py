@@ -363,6 +363,7 @@ def test_snapshot_alternatives_add_up_with_the_counts_of_each_line(
         "salou-tarragona",
         "portbou-iberico",
         "portbou-estandar",
+        "lleida-la-pobla",
     ]
     coverage = _read("coverage.json")
     assert str(exported.date) == coverage["reference_date"]
@@ -395,6 +396,7 @@ def test_snapshot_alternatives_add_up_with_the_counts_of_each_line(
             ("salou-tarragona:", [6]),
             ("portbou-iberico:", [12]),
             ("portbou-estandar:", [14]),
+            ("lleida-la-pobla:", [10] * 18),
         ):
             rama = [s for s in exported.segments if s.segment_id.startswith(prefix)]
             assert [s.without_alternative for s in rama] == expected
@@ -431,6 +433,7 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     # Los dos ramales de Tarragona tienen una sola salida.
     assert (len(none), len(without)) == (200, 384)
     assert none["portbou-iberico:portbou:frontera-portbou-iberico"] == 12
+    assert not any(k.startswith("lleida-la-pobla:") for k in without)
     assert not any(k.startswith("portbou-estandar:") for k in without)
     assert sum(k.startswith(("salou-tarragona:", "tortosa-l-aldea:")) for k in none) == 3
     # En la edición del 8 de noviembre, el día 13 solo pasan 09730, 09737 y 09742.
