@@ -219,6 +219,19 @@ def load_services(path, latest):
         ids.add(key)
         if len(set(obj["días"])) != len(obj["días"]):
             raise ValueError(f"Fechas duplicadas en {key}")
+        if operator == "fgc":
+            # La RL2 publica un identificador técnico, no un número de tren.
+            # El visor rotula por salida. El cotejo exige los dos identificadores.
+            departure = obj["paradas"][0][2]
+            hour, minute = divmod(departure // 60, 60)
+            if (
+                number != f"RL2 de las {hour:02}:{minute:02}"
+                or departure % 60
+                or obj["producto"] != "Regional"
+                or {obj["paradas"][0][0], obj["paradas"][-1][0]} != {"FGC-PS", "78400"}
+            ):
+                raise ValueError(f"Salida ajena a la RL2 o mal identificada {key}")
+            number = obj["viaje"]
         calls = public_calls(obj["paradas"])
         sequence = [c[0] for c in calls]
         obj["paradas_comerciales"] = sequence

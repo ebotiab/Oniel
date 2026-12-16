@@ -60,6 +60,23 @@ def contrast(rows):
 
 
 class Contraste(unittest.TestCase):
+    def test_rl2_se_coteja_por_identificador_y_conserva_la_salida(self):
+        item = source() | {
+            "operador": "fgc",
+            "número": "RL2 de las 04:59",
+            "viaje": "a|b",
+            "paradas": [
+                ["78400", 17940, 17940, True, False],
+                ["FGC-PS", 24300, 24300, False, True],
+            ],
+        }
+        actual, problems = read([item])
+        self.assertFalse(problems)
+        self.assertEqual(actual["fgc", "a|b", "2026-12-18"][0]["número"], "RL2 de las 04:59")
+        for other in ["RL1 de las 04:59", "RL2 de las 04:58", "a|b"]:
+            with self.assertRaisesRegex(ValueError, "RL2"):
+                read([item | {"número": other}])
+
     def test_perpinan_acota_el_horario_y_no_se_confunde_con_una_estacion(self):
         calls = [
             ["04307", 60, 80, True, True],

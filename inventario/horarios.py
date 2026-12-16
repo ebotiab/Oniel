@@ -6,7 +6,7 @@ import hashlib
 import itertools
 import json
 from collections import Counter, defaultdict
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import date, timedelta
 from pathlib import Path
 from zipfile import ZipFile
@@ -170,6 +170,28 @@ def read_trains(source, path):
     return result, stops, problems
 
 
+def earlier_runs(older, current):
+    """Recupera los días previos si en los días comunes coinciden viaje, paradas y horas."""
+    by_id = {t.trip: t for t in current}
+    previous = {t.trip: t for t in older}
+    if len(by_id) != len(current) or len(previous) != len(older):
+        raise ValueError("Identificador de viaje repetido")
+    start = min(min(t.dates) for t in current)
+    finish = max(max(t.dates) for t in older)
+    if start > finish or not previous.keys() <= by_id.keys():
+        raise ValueError("No se pueden conciliar las dos ediciones")
+    result = []
+    for key, train in by_id.items():
+        past = previous.get(key)
+        days = past.dates if past else frozenset()
+        if past and replace(past, dates=train.dates) != train:
+            raise ValueError(f"Ha cambiado el itinerario o las horas de {key}")
+        if {d for d in days if d >= start} != {d for d in train.dates if d <= finish}:
+            raise ValueError(f"Ha cambiado el calendario de {key} en las fechas compartidas")
+        result.append(replace(train, dates=train.dates | days))
+    return result
+
+
 def inputs(base=ROOT, downloads=None):
     data = json.loads((base / "fuentes.json").read_text(encoding="utf-8"))
     for source in SOURCES:
@@ -179,7 +201,17 @@ def inputs(base=ROOT, downloads=None):
             path = downloads / path.name
         if hashlib.sha256(path.read_bytes()).hexdigest() != record["sha256"]:
             raise ValueError(f"{source}: la huella no coincide con la de la descarga comprobada")
-        yield source, read_trains(source, path)
+        trains, stops, issues = read_trains(source, path)
+        if source == "fgc" and "fgc-1041" in data:
+            previous = data["fgc-1041"]
+            old = base / previous["archivo"]
+            if hashlib.sha256(old.read_bytes()).hexdigest() != previous["sha256"]:
+                raise ValueError("La huella de la edición anterior de FGC no coincide")
+            older, stations, problems = read_trains(source, old)
+            if problems or any(stops.get(k) != v for k, v in stations.items()):
+                raise ValueError("Revisar la relación de viajes y paradas de FGC")
+            trains = earlier_runs(older, trains)
+        yield source, (trains, stops, issues)
 
 
 def combine(trains: list[Train], issues: Counter) -> list[Train]:

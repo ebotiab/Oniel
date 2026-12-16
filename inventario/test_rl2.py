@@ -1,14 +1,37 @@
 """Las dos descargas del día conservan los días anteriores y las salidas de verano."""
 
 import json
+import tempfile
 import unittest
+from dataclasses import replace
 from datetime import date
+from pathlib import Path
 
-from horarios import ROOT, Call
-from rl2 import compare, read_days, report, time_tables, verify_pdf
+from horarios import ROOT, Call, earlier_runs, read_trains
+from rl2 import compare, read_days, report, time_tables, union_issued, verify_pdf
 
 
 class RelevoRL2(unittest.TestCase):
+    def test_conciliacion_independiente_por_viaje(self):
+        feeds = json.loads((ROOT / "fuentes.json").read_text())
+        a, b = (read_trains("fgc", ROOT / feeds[k]["archivo"])[0] for k in ("fgc-1041", "fgc"))
+        self.assertEqual(sum(len(t.dates) for t in earlier_runs(a, b)), 3280)
+        altered = [replace(a[0], calls=a[0].calls[1:]), *a[1:]]
+        with self.assertRaisesRegex(ValueError, "itinerario"):
+            earlier_runs(altered, b)
+        self.assertRaises(ValueError, earlier_runs, a[1:], b)
+
+    def test_se_conservan_solo_los_cinco_dias_anteriores_sin_duplicar(self):
+        feeds = json.loads((ROOT / "fuentes.json").read_text())
+        old, latest = [ROOT / feeds[k]["archivo"] for k in ("fgc-1041", "fgc")]
+        with tempfile.TemporaryDirectory() as folder:
+            dest = Path(folder) / "dos.zip"
+            current = union_issued(old, latest, dest)
+            self.assertEqual(current["trenes_día"], 3280)
+            self.assertEqual(current["días"], 387)
+            with self.assertRaisesRegex(ValueError, "Cambio|orden"):
+                union_issued(latest, old, dest)
+
     def test_los_diecisiete_dias_comunes_coinciden(self):
         actual = report()
         self.assertEqual(

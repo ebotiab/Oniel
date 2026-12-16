@@ -7,6 +7,7 @@ import hashlib
 import json
 import re
 import subprocess
+import zipfile
 from collections import Counter, defaultdict
 from datetime import timedelta
 from pathlib import Path
@@ -15,6 +16,39 @@ from horarios import ROOT, read_trains
 from red import checked_path
 
 HEADERS = ("De dilluns a dijous feiners", "Divendres feiners", "Dissabtes", "Diumenges i festius")
+
+
+def union_issued(earlier, latest, target):
+    """Une dos extracciones de un mismo día si la reciente conserva los viajes anteriores."""
+    cal = "calendar_dates.txt"
+    with zipfile.ZipFile(earlier) as old, zipfile.ZipFile(latest) as new:
+        if set(old.namelist()) != set(new.namelist()) or "calendar.txt" in new.namelist():
+            raise ValueError("Revisar las tablas de la RL2")
+        for name in set(new.namelist()) - {cal}:
+            if not set(old.read(name).splitlines()) <= set(new.read(name).splitlines()):
+                raise ValueError(f"Cambio de contenido en {name}")
+        before = read_days(earlier)
+        after = read_days(latest)
+        if min(before) >= min(after) or max(before) > max(after):
+            raise ValueError("Revisar el orden de las ediciones")
+        for day in before:
+            if day >= min(after) and Counter(before[day]) != Counter(after.get(day, [])):
+                raise ValueError(f"Diferencia entre ediciones el {day}")
+        header, *lines = new.read(cal).splitlines()
+        past, *records = old.read(cal).splitlines()
+        if header != past or any(not r.endswith(b",1") for r in records + lines):
+            raise ValueError("Calendarios no comparables")
+        values = sorted(set(lines) | set(records), key=lambda v: (v.split(b",")[1], v))
+        with zipfile.ZipFile(target, "w", compression=zipfile.ZIP_DEFLATED) as result:
+            for name in new.namelist():
+                content = b"\n".join([header, *values]) + b"\n" if name == cal else new.read(name)
+                result.writestr(zipfile.ZipInfo(name), content, compress_type=zipfile.ZIP_DEFLATED)
+    combined = read_days(target)
+    if {d: Counter(v) for d, v in combined.items()} != {
+        d: Counter(v) for d, v in (before | after).items()
+    }:
+        raise ValueError("La unión ha cambiado los servicios de la RL2")
+    return figures(combined)
 
 
 def time_tables(text):
@@ -140,6 +174,17 @@ def report(pdf=None, base=ROOT):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--union", type=Path, help="Ruta del ZIP nuevo para importar ambos calendarios"
+    )
     parser.add_argument("--cuadro", type=Path, help="PDF de FGC para uso local")
     args = parser.parse_args()
-    print(json.dumps(report(args.cuadro), indent=2, ensure_ascii=False))
+    summary = report(args.cuadro)
+    if args.union:
+        sources = json.loads((ROOT / "fuentes.json").read_text())
+        with args.union.open("xb+") as output:
+            old, latest = (checked_path(sources, k, ROOT) for k in ("fgc-1041", "fgc"))
+            union_issued(old, latest, output)
+        summary["unión"] = figures(read_days(args.union))
+        summary["sha256_unión"] = hashlib.sha256(args.union.read_bytes()).hexdigest()
+    print(json.dumps(summary, indent=2, ensure_ascii=False))

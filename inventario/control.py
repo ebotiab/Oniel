@@ -26,7 +26,7 @@ from horarios import ROOT
 from itinerarios import itinerary, read_rules
 from posiciones import positions, supported
 from programa import INITIAL_DATE, dates_as_ranges, patterns
-from red import ALIASES, Network, checked_path
+from red import ALIASES, TO_GRID, Network, checked_path
 
 CATEGORIES = ("AV", "MD", "total")
 FORBIDDEN = {
@@ -213,7 +213,31 @@ def origin_data(asof, output, downloads=None):
     return g, axes, parts, services, expected
 
 
-def deployment(manifest):
+def regional_stops(model, manifest):
+    """Códigos de otras redes. Contrasta la asignación con la coordenada del gestor."""
+    result = {}
+    seen = set()
+    for row in read_table("paradas"):
+        line, node, code = row["línea_oniel"], row["nodo"], row["código"]
+        if code in seen or (line, node) in result or code not in model.points:
+            raise ValueError(f"Correspondencia regional repetida o desconocida {code}")
+        seen.add(code)
+        result[line, node] = code
+    for (line, node), code in result.items():
+        detail = manifest.get(f"lines/{line}.json")
+        if detail is None:
+            continue
+        matches = [s for s in detail["nodes"] if s["id"] == node]
+        if len(matches) != 1 or matches[0]["kind"] != "estacion" or matches[0]["adif_code"]:
+            raise ValueError(f"Estación regional incorrecta {code} en {line}")
+        x, y = TO_GRID(matches[0]["lon"], matches[0]["lat"])
+        point = model.points[code]
+        if (x - point.x) ** 2 + (y - point.y) ** 2 > 100**2:
+            raise ValueError(f"Estación regional alejada más de 100 m {code}")
+    return result
+
+
+def deployment(manifest, regional):
     """No infiere la circulación de un tren a partir de la existencia de una línea."""
     problems = []
     stations = defaultdict(set)
@@ -230,6 +254,8 @@ def deployment(manifest):
         for station in entry["nodes"]:
             if station["kind"] == "estacion" and station["adif_code"]:
                 stations[official_key(station["adif_code"])].add(station["id"])
+            elif code := regional.get((line, station["id"])):
+                stations[code].add(station["id"])
             elif (
                 station["kind"] == "referencia"
                 and station["id"] == "frontera-pertus"
@@ -368,7 +394,8 @@ def compare(path, asof, output, material, *, local=False):
         sha, manifest = verify_release(path)
         output = output / sha[:12]
     coverage = manifest["coverage.json"]
-    stations, segments, problems = deployment(manifest)
+    regional = regional_stops(g, manifest)
+    stations, segments, problems = deployment(manifest, regional)
     links = matches()
     records = json.loads((ROOT / "fuentes.json").read_text())
     refs = {c: checked_path(records, "osm-planetario-" + c) for c in REFERENCES}
@@ -399,8 +426,11 @@ def compare(path, asof, output, material, *, local=False):
                 anchors.append((key, line, "", sequence[0], sequence[-1], "sin ficha", "", ""))
                 continue
             entry = manifest[f"lines/{line}.json"]
-            nodes = [n for n in entry["nodes"] if n.get("adif_code")]
-            codes = [official_key(n["adif_code"]) for n in nodes]
+            codes = [
+                official_key(code)
+                for n in entry["nodes"]
+                if (code := n.get("adif_code") or regional.get((line, n["id"])))
+            ]
             match = [code for code in codes if code in sequence]
             positions = [sequence.index(code) for code in match]
             direction = "sin dos referencias"
