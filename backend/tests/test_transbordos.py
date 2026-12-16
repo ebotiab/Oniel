@@ -1,0 +1,220 @@
+"""Contraste de los servicios combinados del cambio de temporada de diciembre."""
+
+from __future__ import annotations
+
+import datetime as dt
+
+import pytest
+from conftest import DATA_DIR, SOURCES, TARRAGONA_BARCELONA_SPEC
+from pydantic import ValidationError
+
+from oniel.gtfs.changes import keep_rail
+from oniel.gtfs.reader import GtfsStopTime, GtfsTrip, read_feed
+from oniel.gtfs.trips import route_for_trip
+from oniel.network.spec import TripChange, load_feeds, load_network_spec
+
+
+def test_se_recorta_solo_el_extremo_de_carretera_en_los_dos_sentidos() -> None:
+    def service(key: str, codes: str) -> GtfsTrip:
+        calls = [
+            GtfsStopTime(i, stop, i * 120, i * 120 + 60, 0, 0) for i, stop in enumerate(codes, 1)
+        ]
+        return GtfsTrip(key, "ruta", "día", "123", "Regional", calls)
+
+    trains = {"ida": service("ida", "abcd"), "vuelta": service("vuelta", "dcba")}
+    leg = TripChange(source_id="plan", road=["a", "b"], trip_ids=["ida", "vuelta"])
+    keep_rail(trains, [leg])
+    assert [s.stop_id for s in trains["ida"].stop_times] == ["c", "d"]
+    assert [s.stop_id for s in trains["vuelta"].stop_times] == ["d", "c"]
+    assert [(s.seq, s.arrival_s) for s in trains["ida"].stop_times] == [(1, 360), (2, 480)]
+    assert [(s.seq, s.arrival_s) for s in trains["vuelta"].stop_times] == [(1, 120), (2, 240)]
+    keep_rail(trains, [TripChange(source_id="plan", road="todo", trip_ids=["vuelta"])])
+    assert list(trains) == ["ida"]
+
+
+@pytest.mark.parametrize("stops", [["b"], ["a", "b"], ["z"]])
+def test_un_recorte_interior_inexistente_o_sin_viaje_resultante_falla(stops: list[str]) -> None:
+    calls = [GtfsStopTime(i, k, i, i, 0, 0) for i, k in enumerate("abc", 1)]
+    trip = GtfsTrip("viaje", "ruta", "día", "123", "Regional", calls)
+    leg = TripChange(source_id="plan", road=stops, trip_ids=["viaje"])
+    with pytest.raises(ValueError, match="viaje"):
+        keep_rail({"viaje": trip}, [leg])
+
+
+def test_el_recorte_requiere_viaje_unico_y_fuente() -> None:
+    with pytest.raises(ValidationError):
+        TripChange(source_id="", road="todo", trip_ids=["x"])
+    with pytest.raises(ValidationError):
+        TripChange(source_id="plan", road=[], trip_ids=["x"])
+    remove = TripChange(source_id="plan", road="todo", trip_ids=["x"])
+    with pytest.raises(ValueError, match="inexistente"):
+        keep_rail({}, [remove])
+    with pytest.raises(ValueError, match="repetido"):
+        keep_rail({"x": GtfsTrip("x", "ruta", "día", "123", "Regional")}, [remove, remove])
+
+
+@pytest.mark.parametrize("difference", ["ninguna", "día", "hora", "permiso", "parada"])
+def test_no_descarta_una_oferta_con_un_servicio_ferroviario_distinto(difference: str) -> None:
+    start = dt.date(2026, 12, 16)
+    calendar = {"tren": {start}, "enlace": {start}}
+    if difference == "día":
+        calendar["enlace"].add(start + dt.timedelta(days=1))
+    first = GtfsStopTime(1, "a", 100, 100, 0, 0)
+    end = GtfsStopTime(2, "b", 200, 200, 1, 0)
+    offer = GtfsStopTime(
+        1, "e" if difference == "parada" else "a", 100, 101 if difference == "hora" else 100, 1, 0
+    )
+    last = GtfsStopTime(2, "b", 200, 200, 0 if difference == "permiso" else 1, 0)
+    road = GtfsStopTime(3, "c", 300, 300, 1, 0)
+    trains = {
+        "principal": GtfsTrip("principal", "ruta", "tren", "1", "MD", [first, end]),
+        "mixto": GtfsTrip("mixto", "otra", "enlace", "2", "MD", [offer, last, road]),
+    }
+    cut = TripChange(source_id="plan", road=["c"], trip_ids=["mixto"], same_rail_as="1")
+    if difference == "ninguna":
+        keep_rail(trains, [cut], calendar)
+        assert list(trains) == ["principal"]
+    else:
+        with pytest.raises(ValueError, match="no coincide"):
+            keep_rail(trains, [cut], calendar)
+
+
+def test_el_fichero_de_diciembre_conserva_los_trenes_y_separa_los_autobuses() -> None:
+    spec = next(
+        s
+        for s in load_feeds(SOURCES)
+        if s.operator_id == "renfe" and s.retrieved_on == dt.date(2026, 12, 16)
+    )
+    feed = read_feed(DATA_DIR / spec.file, trip_changes=spec.trip_changes)
+    assert (feed.trips_in_file, len(feed.trips)) == (5955, 5133)
+    assert (feed.feed_start, feed.feed_end) == (dt.date(2026, 12, 13), dt.date(2027, 9, 29))
+
+    def stops(day: dt.date) -> dict[str, list[str]]:
+        return {
+            t.train_number: [s.stop_id for s in t.stop_times]
+            for t in feed.trips.values()
+            if day in feed.service_dates[t.service_id]
+        }
+
+    today = stops(dt.date(2026, 12, 16))
+    assert today["17041"][0] == "37200" and today["18170"][-1] == "37200"
+    assert today["35816"] == ["18000", "37200"] and today["35817"] == ["37200", "18000"]
+    assert "35812" not in today and "35801" not in today and "35833" not in today
+    # El 35800 es el autobús de las 07:15 desde Ciudad Real. La misma
+    # serie incluye el servicio ferroviario de Tortosa a Barcelona.
+    numbers = {t.train_number for t in feed.trips.values()}
+    assert "35869" in numbers
+    assert not numbers.intersection(
+        {
+            "35800",
+            "17408",
+            "35403",
+            "35753",
+            "35803",
+            "35852",
+            "35854",
+            "18502",
+            "18504",
+            "18506",
+            "18515",
+            "17307",
+        }
+    )
+    # Los trenes de la línea del Ebro y los que van por Sagunt sin
+    # continuar a Teruel siguen incluidos en el mismo fichero.
+    assert "81100" in today["37437"] and "65200" in today["18093"]
+    assert today["01460"][:4] == ["61307", "61304", "61303", "61200"]
+    assert today["01463"][-4:] == ["61200", "61303", "61304", "61307"]
+    assert "06006" not in today["01460"] + today["01463"]
+    assert today["00420"][0] == "22402" and today["00421"][-1] == "22402"
+    # El transbordo se hace en Guillarei. O Porriño y Redondela quedan en el tramo por carretera.
+    for number in ("12607", "12608", "12614", "12623"):
+        if number in today:
+            assert today[number][0 if number in ("12608", "12614") else -1] == "22200"
+            assert not {"22308", "22300", "22201"}.intersection(today[number])
+    assert {"12607", "12608"} <= today.keys()
+    for i in range(41):
+        day = stops(dt.date(2026, 12, 15) + dt.timedelta(days=i))
+        assert day["17902"][-1] == "40100" and day["17907"][0] == "40100"
+        assert not {"35807", "35902"}.intersection(day)
+    assert "37700" not in today["18170"]
+    assert "37300" in today["18330"] and "37300" in today["18331"]
+    assert today["00530"][-1] == "11600" and today["00533"][0] == "11600"
+
+    # El transbordo a la R2 no es un tren regional. Ocho trenes directos
+    # siguen por el interior sin pasar por Vilanova.
+    coast = load_network_spec(TARRAGONA_BARCELONA_SPEC)
+    via = {"15032", "15035", "17050", "17056", "17501", "17505", "18093", "18096"}
+    for i in range(7):
+        service_day = dt.date(2026, 12, 15) + dt.timedelta(days=i)
+        trains = stops(service_day)
+        assert not any("71700" in codes for codes in trains.values())
+        assert {k for k, v in trains.items() if "71600" in v and "71801" in v} == via
+        for num in via:
+            trip = next(
+                t
+                for t in feed.trips.values()
+                if t.train_number == num and service_day in feed.service_dates[t.service_id]
+            )
+            route = route_for_trip(coast, trip)
+            assert route and route.override.id == "por-vilafranca-diciembre-2026"
+        assert trains["18054"][:4] == ["65312", "65314", "65400", "65401"]
+        assert trains["18055"][-4:] == ["65401", "65400", "65314", "65312"]
+        assert not {"18084", "18189"} & trains.keys()
+        assert trains["15047"][0] == "71600" and trains["15047"][-1] == "73100"
+        assert trains["15040"][0] == "73100" and trains["15040"][-1] == "71600"
+        assert not any("78400" in codes and "73100" in codes for codes in trains.values())
+    normal = stops(dt.date(2026, 12, 22))
+    assert normal["15047"][0] == "79400" and normal["15047"][-1] == "73100"
+    assert "71700" in normal["15035"]
+    assert {"18084", "18189"} <= normal.keys()
+    other = next(
+        t
+        for t in feed.trips.values()
+        if t.train_number == "18084" and dt.date(2026, 12, 22) in feed.service_dates[t.service_id]
+    )
+    assert route_for_trip(coast, other) is None
+
+
+def test_separar_dias_no_cambia_el_calendario_de_otro_viaje() -> None:
+    start = dt.date(2026, 12, 15)
+    end = dt.date(2026, 12, 22)
+    days = {"compartido": {start, end}}
+    calls = [GtfsStopTime(i, c, i, i, 0, 0) for i, c in enumerate("abcd", 1)]
+    trains = {n: GtfsTrip(n, "ruta", "compartido", n, "Regional", calls) for n in ("1", "2")}
+    change = TripChange(source_id="plan", trip_ids=["1"], period=(start, start), road=["d"])
+    keep_rail(trains, [change], days)
+    assert days["compartido"] == {start, end}
+    assert days[trains["1"].service_id] == {end}
+    assert trains["1"].stop_times == trains["2"].stop_times == calls
+    partial = trains["1@2026-12-15"]
+    assert days[partial.service_id] == {start} and partial.stop_times == calls[:-1]
+    with pytest.raises(ValueError, match="ningún día"):
+        keep_rail(trains, [change], days)
+
+
+def test_un_desvio_no_puede_borrar_un_extremo_o_una_parada_ausente() -> None:
+    calls = [GtfsStopTime(i, c, i, i, 0, 0) for i, c in enumerate("abcd", 1)]
+    trains = {"1": GtfsTrip("1", "ruta", "día", "1", "Regional", calls)}
+    for c in ("a", "d", "x"):
+        with pytest.raises(ValueError, match="desvío"):
+            keep_rail(trains, [TripChange(source_id="plan", trip_ids=["1"], skipped_stop=c)])
+    with pytest.raises(ValidationError):
+        TripChange(source_id="plan", trip_ids=["1"], skipped_stop="b", road=["c"])
+
+
+def test_no_prolonga_un_tren_si_la_hora_o_los_dias_no_coinciden() -> None:
+    day = dt.date(2026, 12, 16)
+    days = {"uno": {day}, "dos": {day, dt.date(2026, 12, 17)}}
+    calls = [GtfsStopTime(i, c, i, i, 0, 0) for i, c in enumerate("abcd", 1)]
+    trains = {
+        "1": GtfsTrip("1", "ruta", "uno", "1", "Regional", calls[1:]),
+        "2": GtfsTrip("2", "ruta", "dos", "2", "Regional", calls),
+    }
+    change = TripChange(source_id="plan", trip_ids=["2"], extension_of="1", join_at="b")
+    with pytest.raises(ValueError, match="mismos días"):
+        keep_rail(trains, [change], days)
+    days["dos"] = {day}
+    trains["1"].stop_times[0] = GtfsStopTime(1, "b", 2, 3, 0, 0)
+    with pytest.raises(ValueError, match="lugar y hora"):
+        keep_rail(trains, [change], days)

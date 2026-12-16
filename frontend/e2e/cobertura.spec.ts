@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 
-import { colgadas } from './instantanea.ts'
+import { colgadas, validez } from './instantanea.ts'
 import { irA } from './navegar.ts'
 
 // «Cobertura y fuentes» es una página propia, sin mapa: lo esencial arriba, las líneas como lista
@@ -41,7 +41,7 @@ test.describe('Cobertura y fuentes, como página', () => {
     await expect(cifras.nth(1)).toContainText('Kilómetros')
     await expect(cifras.nth(2)).toContainText('Estaciones')
     await expect(cifras.nth(3)).toContainText('Trenes distintos')
-    await expect(page.getByTestId('cobertura-validez')).toContainText(/Horarios válidos del \S+, \d+ de \S+ de \d{4} al \S+, \d+ de \S+ de \d{4}\./)
+    await expect(page.getByTestId('cobertura-validez')).toContainText(validez)
     const indice = page.getByTestId('cobertura-indice').getByRole('link')
     await expect(indice).toHaveText([
       'Líneas cargadas',

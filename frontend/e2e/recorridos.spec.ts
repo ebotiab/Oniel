@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs'
 
 import { expect, test } from '@playwright/test'
 
+import { referenciaBreve } from './instantanea.ts'
 import { irA } from './navegar.ts'
 
 import { activeInterruptions, bySegment } from '../src/app/interruptions.ts'
@@ -181,7 +182,8 @@ test.describe('Comparador de recorridos: la vista', () => {
     // trenes directos del día de referencia, por recorrido
     await expect(page.getByTestId('recorridos-resumen')).toContainText(/Hay \d+ trenes directos en este sentido/)
     await expect(recorridos.nth(0).getByTestId('recorrido-trenes')).toContainText(/\d+ trenes directos en el horario del .*; el más rápido tarda \d h/)
-    await expect(recorridos.nth(2).getByTestId('recorrido-trenes')).toContainText('Ningún tren directo')
+    await expect(recorridos.nth(2).getByTestId('recorrido-trenes')).toContainText(`Sin tren directo en los horarios disponibles el ${referenciaBreve}.`)
+    await expect(page.getByTestId('comparador').getByTestId('horario-parcial')).toContainText('Horario no disponible para Ouigo España')
     // los dos límites del cálculo, a la vista
     const limites = page.getByTestId('recorridos-limites')
     await expect(limites).toContainText('no es un horario')
@@ -289,8 +291,8 @@ test.describe('Comparador de recorridos: la vista', () => {
 
   test('el comparador de Mérida a Sevilla distingue los trenes que quedan fuera de sus recorridos', async ({ page }) => {
     await page.goto('/recorridos/merida/sevilla-santa-justa')
-    await expect(page.getByTestId('recorridos-resumen')).toContainText(/Hay \d+ trenes directos en este sentido/)
-    await expect(page.getByTestId('recorridos-trenes-fuera')).toHaveText(/^Ninguno va por est(e|os) recorridos?\.$/)
+    await expect(page.getByTestId('recorridos-resumen')).toContainText(`Hay 1 tren directo en este sentido en el horario del ${referenciaBreve}.`)
+    await expect(page.getByTestId('recorridos-trenes-fuera')).toHaveText('No va por ninguno de estos recorridos.')
     // donde todos los trenes directos siguen algún recorrido, la frase no sale
     await page.goto('/recorridos/madrid-puerta-de-atocha/cordoba')
     await expect(page.getByTestId('recorridos-resumen')).toContainText(/Hay \d+ trenes directos en este sentido/)

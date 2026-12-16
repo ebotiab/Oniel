@@ -251,7 +251,10 @@ def test_lleida_stops_leave_by_reus_or_by_valls(spec: NetworkSpec) -> None:
     assert sm["79400"].exits == [SANTS] and sm["71802"].exits == [SANTS]
     # Passeig de Gràcia es un nodo de la línea de Portbou: se llega a ella desde Sants
     assert [(v.line, v.node) for v in sm["71802"].via] == [("barcelona-girona-portbou", SANTS)]
-    (rule,) = spec.route_overrides
+    diversion, rule = spec.route_overrides
+    assert diversion.consecutive_stop_ids == ["71600", SANTS_STOP]
+    assert diversion.to_stop_id == "71600"
+    assert diversion.trip_ids and len(diversion.trip_ids) == 8
     assert rule.consecutive_stop_ids == [RODA_DE_MAR, "71600"]
     assert rule.stop_mappings[LLEIDA].exits == [SANT_VICENC]
     assert rule.stop_mappings[PICAMOIXONS].exits == [SANT_VICENC]

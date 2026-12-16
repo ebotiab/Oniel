@@ -90,10 +90,11 @@ for (const [origen, destino, brazo] of controles.slice(0, 3)) {
   }
 }
 
-test('las fichas conservan las ofertas y las paradas del plan en ambas fechas @api', async ({ request }) => {
+test('las fichas conservan las ofertas y las paradas del plan antes y después del cambio de horario @api', async ({ request }) => {
   test.skip(Boolean(process.env.ONIEL_E2E_STATIC), 'Necesita la API local.')
   const numeros = (f: SegmentServicesOut) => f.passes.map((p) => p.service.train_number).sort()
-  for (const date of ['2026-11-20', '2026-12-11']) {
+  for (const date of ['2026-11-20', '2026-12-11', '2026-12-18']) {
+    const irun = date === '2026-12-18'
     for (const [id, total] of [[comun, 14], [norte, 2], [sur, 12]] as const) {
       const response = await request.get(`/api/segments/${id}/services`, { params: { date } })
       expect(response.ok()).toBeTruthy()
@@ -105,7 +106,7 @@ test('las fichas conservan las ofertas y las paradas del plan en ambas fechas @a
       ['uharte-arakil', [['18021', '15:54'], ['18029', '16:11']]],
       ['etxarri-aranatz', [['18021', '16:03'], ['18029', '15:59']]],
       ['altsasu-pueblo', [['18021', '16:10'], ['18029', '15:53']]],
-      ['altsasu', [['00530', '19:23'], ['00533', '08:20']]],
+      ['altsasu', [['00530', '19:23'], ['00533', irun ? '08:23' : '08:20']]],
     ] as const) {
       const response = await request.get(`/api/nodes/${id}/services`, { params: { date } })
       expect(response.ok()).toBeTruthy()
@@ -113,7 +114,17 @@ test('las fichas conservan las ofertas y las paradas del plan en ambas fechas @a
       for (const [numero, llegada] of trenes) {
         const publicada = calls.find((c) => c.train_number === numero)
         expect(publicada?.arrival).toBe(llegada)
-        expect(publicada).toEqual(llamadas(id).find((c) => c.train_number === numero))
+        const actual = llamadas(id).find((c) => c.train_number === numero)
+        expect(actual).toBeDefined()
+        if (irun) {
+          expect(publicada).toEqual(actual)
+        } else if (numero === '00533') {
+          expect(publicada).toEqual({ ...actual, service_id: '0053312026-11-17+0053322026-11-17', origin_name: 'San Sebastián-Donostia', arrival: '08:20', departure: '08:21' })
+        } else if (numero === '00530') {
+          expect(publicada).toEqual({ ...actual, service_id: '0053012026-11-17+0053022026-11-17', destination_name: 'San Sebastián-Donostia' })
+        } else {
+          expect(publicada).toEqual({ ...actual, service_id: numero + '12026-11-16' })
+        }
       }
       expect(calls.map((c) => c.train_number)).not.toContain('00622')
       expect(calls.map((c) => c.train_number)).not.toContain('00621')

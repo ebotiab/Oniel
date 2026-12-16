@@ -49,12 +49,13 @@ test.describe('La línea de alta velocidad Madrid – Segovia – Valladolid', (
     await expect(ficha).toContainText('València-Joaquín Sorolla')
   })
 
-  test('un tramo dice sus trenes de Renfe y de Ouigo y su señalización', async ({ page }) => {
+  test('un tramo muestra los trenes de Renfe, el horario pendiente de Ouigo y la señalización', async ({ page }) => {
     await page.goto('/tramo/lav-madrid-valladolid:segovia-guiomar:garcillan')
     await expect(page.getByTestId('detalle-tramo')).toBeVisible()
     await expect(page.getByTestId('tramo-vias')).toHaveText('Vía doble')
-    await expect(page.getByTestId('tramo-operadores')).toHaveText(/^Renfe Viajeros \d+ · Ouigo España \d+$/)
-    // Iryo no circula por esta línea: no hay aviso de trenes que falten
+    await expect(page.getByTestId('tramo-operadores')).toHaveText('Renfe Viajeros 107')
+    await expect(page.getByTestId('detalle-tramo').getByTestId('horario-parcial')).toContainText('Horario no disponible para Ouigo España')
+    // Se diferencia un horario caducado de la falta de una fuente abierta
     await expect(page.getByTestId('tramo-operadores-sin-horarios')).toHaveCount(0)
     await expect(page.getByTestId('tramo-atributo-proteccion_tren')).toHaveText('ERTMS de niveles 1 y 2 y ASFA')
     await expect(page.getByTestId('tramo-atributo-bloqueo')).toHaveText('De control automático')

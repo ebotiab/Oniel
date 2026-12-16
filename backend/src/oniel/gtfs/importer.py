@@ -31,7 +31,7 @@ from oniel.gtfs.trips import (
     route_for_trip,
     select_trips_for_spec,
 )
-from oniel.network.spec import load_network_spec
+from oniel.network.spec import TripChange, load_network_spec
 from oniel.sim.passes import LineNode, LineSegment, SegmentPass, StopCall, resolve_passes
 
 __all__ = ["calls_for_trip", "import_gtfs", "load_line_model", "select_trips_for_spec"]
@@ -158,6 +158,7 @@ async def import_gtfs(
     stop_id_prefix: str | None = None,
     stop_id_aliases: Mapping[str, str] | None = None,
     train_number_field: str = "trip_short_name",
+    trip_changes: Sequence[TripChange] = (),
     names_stops: bool = True,
 ) -> dict[str, Any]:
     """Importa un fichero GTFS como conjunto de datos, sin tocar los demás conjuntos.
@@ -186,6 +187,7 @@ async def import_gtfs(
             stop_id_prefix=stop_id_prefix,
             stop_id_aliases=stop_id_aliases,
             train_number_field=train_number_field,
+            trip_changes=trip_changes,
         )
         if product:
             for trip in feed.trips.values():

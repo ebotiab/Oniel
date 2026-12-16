@@ -1,6 +1,6 @@
 import { expect, test, type Locator, type Page } from '@playwright/test'
 
-import { indice } from './instantanea.ts'
+import { indice, referenciaBreve, validez } from './instantanea.ts'
 import { irA } from './navegar.ts'
 
 const TRAMO = 'manzanares-ciudad-real:daimiel:almagro'
@@ -85,7 +85,8 @@ test.describe('Guía del atlas', () => {
     await expect(altaVelocidad).toContainText('Segovia-Guiomar')
     await expect(convencional).toContainText('Ávila')
     await expect(altaVelocidad).toContainText('sin paradas')
-    await expect(convencional).toContainText('Ningún tren directo')
+    await expect(convencional).toContainText(`Sin tren directo en los horarios disponibles el ${referenciaBreve}.`)
+    await expect(page.getByTestId('comparador').getByTestId('horario-parcial')).toContainText('Horario no disponible para Ouigo España')
     await convencional.getByRole('button', { name: 'Por la línea convencional' }).click()
     await expect(convencional.getByRole('button', { name: 'Por la línea convencional' })).toHaveAttribute('aria-pressed', 'true')
     await altaVelocidad.getByRole('button', { name: 'Por la alta velocidad' }).click()
@@ -104,7 +105,7 @@ test.describe('Guía del atlas', () => {
     await expect(page.locator('#guia-horarios')).toContainText('no muestra la posición en directo')
     const fechas = page.getByRole('link', { name: 'Consultar fechas y fuentes de los horarios' })
     await fechas.click()
-    await expect(page.getByTestId('cobertura-validez')).toContainText('Horarios válidos del')
+    await expect(page.getByTestId('cobertura-validez')).toContainText(validez)
     await page.getByTestId('cobertura-indice').getByRole('link', { name: 'Operadores de trenes' }).click()
     await expect(page.getByTestId('operador-renfe')).toContainText('Descargado')
     await page.getByTestId('cobertura-indice').getByRole('link', { name: 'Fuentes y licencias' }).click()

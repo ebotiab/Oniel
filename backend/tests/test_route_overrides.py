@@ -730,7 +730,10 @@ def test_validate_reports_the_rules_and_no_problems() -> None:
         BARCELONA_PORTBOU_SPEC.name: {},
         # los regionales de Lleida por Valls, que dejan la línea de la costa de Tarragona en Sant
         # Vicenç de Calders camino de Roda de Mar
-        TARRAGONA_BARCELONA_SPEC.name: {"lleida-por-valls": 8},
+        TARRAGONA_BARCELONA_SPEC.name: {
+            "lleida-por-valls": 8,
+            "por-vilafranca-diciembre-2026": 0,
+        },
         # ni la de València a Alicante: las paradas del lado de La Encina llevan dos salidas
         VALENCIA_ALICANTE_SPEC.name: {"almansa-caudete": 49, "almansa-villena": 29},
         "enlace-la-encina-caudete.json": {},
@@ -777,6 +780,8 @@ def test_validate_reports_the_rules_and_no_problems() -> None:
     # paradas solo circula en el fichero del 12 de noviembre: lo dice el informe de este fichero,
     # y el de todos los ficheros juntos ya no (validate de la CLI)
     not_in_this_feed = {
+        # El desvío del 15 al 21 de diciembre aún no existía en el GTFS del 8 de noviembre.
+        TARRAGONA_BARCELONA_SPEC.name: ["por-vilafranca-diciembre-2026"],
         BCN_SPEC.name: ["barcelona-andalucia-con-parada-en-madrid"],
         LAV_VALENCIA_SPEC.name: ["madrid-murcia-sin-parada"],
         LAV_ALICANTE_SPEC.name: ["albacete-elche-sin-alicante", "madrid-murcia-sin-parada"],

@@ -1,4 +1,6 @@
 import { expect, test } from '@playwright/test'
+import type { NodeServicesOut, SegmentServicesOut } from '../src/data/types.ts'
+import { cobertura } from './instantanea.ts'
 
 /** El campo del buscador: en escritorio está a la vista; en el móvil lo despliega la lupa. */
 async function abrirBuscador(page: import('@playwright/test').Page) {
@@ -8,6 +10,7 @@ async function abrirBuscador(page: import('@playwright/test').Page) {
 }
 
 const LINEA = 'tarragona-barcelona'
+const enObras = cobertura.reference_date !== null && cobertura.reference_date >= '2026-12-15' && cobertura.reference_date <= '2026-12-21'
 
 test.describe('La línea Tarragona – Vilanova i la Geltrú – Barcelona', () => {
   test('la línea tiene su ficha, con Tarragona, Sant Vicenç y Barcelona-Sants en el esquema', async ({ page }) => {
@@ -35,9 +38,21 @@ test.describe('La línea Tarragona – Vilanova i la Geltrú – Barcelona', () 
       await expect(page).toHaveURL(new RegExp(`/nodo/${id}$`))
       const ficha = page.getByTestId('detalle-nodo')
       await expect(ficha.getByRole('heading', { name: nombre, exact: true })).toBeVisible()
-      // destinos directos del día de referencia, hacia los dos lados
-      await expect(ficha).toContainText('Barcelona-Sants')
-      await expect(ficha).toContainText('Tortosa')
+      const ampliar = page.getByRole('button', { name: 'Ampliar el panel' })
+      if (await ampliar.isVisible()) await ampliar.click()
+      const destinos = ficha.getByTestId('destinos-directos')
+      if (enObras && texto === 'vilanova') {
+        await expect(destinos).toContainText('Ningún tren con viajeros sale de aquí')
+        await expect(destinos).not.toContainText('Barcelona-Sants')
+        await expect(destinos).not.toContainText('Tortosa')
+      } else {
+        // En Tarragona quedan los directos a Barcelona por Vilafranca.
+        await expect(destinos.getByTestId('lista-destinos')).toBeVisible()
+        const todos = destinos.getByTestId('destinos-ver-todos')
+        if (await todos.isVisible()) await todos.click()
+        await expect(destinos).toContainText('Barcelona-Sants')
+        await expect(destinos).toContainText('Tortosa')
+      }
     })
   }
 
@@ -77,10 +92,49 @@ test.describe('La línea Tarragona – Vilanova i la Geltrú – Barcelona', () 
     await expect(recorridos.first()).toContainText('345,9 km')
     await expect(recorridos.first()).toContainText('Recorre dos líneas')
     await expect(recorridos.first()).toContainText('Vilanova i la Geltrú')
-    await expect(recorridos.first().getByTestId('recorrido-trenes')).toContainText(/\d+ (tren directo|trenes directos) en el horario del /)
+    await expect(recorridos.first().getByTestId('recorrido-trenes')).toContainText(
+      enObras ? /^(Ningún tren directo en el horario del|Sin tren directo en los horarios disponibles el) / : /\d+ (tren directo|trenes directos) en el horario del /,
+    )
 
     await page.goto('/recorridos/tarragona/barcelona-sants')
     await expect(recorridos.first()).toContainText('84,3 km')
-    await expect(recorridos.first().getByTestId('recorrido-trenes')).toContainText(/\d+ (tren directo|trenes directos) en el horario del /)
+    await expect(recorridos.first().getByTestId('recorrido-trenes')).toContainText(
+      enObras ? /^(Ningún tren directo en el horario del|Sin tren directo en los horarios disponibles el) / : /\d+ (tren directo|trenes directos) en el horario del /,
+    )
   })
+})
+
+test('en las obras no se asignan los trenes de Vilafranca a la vía de Vilanova', { tag: '@api' }, async ({ request }) => {
+  test.skip(Boolean(process.env.ONIEL_E2E_STATIC), 'el contraste de cinco fechas necesita la API')
+  const numeros = ['15032', '15035', '17050', '17056', '17501', '17505', '18093', '18096']
+  for (const date of ['2026-12-11', '2026-12-15', '2026-12-18', '2026-12-21', '2026-12-22']) {
+    const params = { date }
+    const respuesta = await request.get('/api/nodes/vilanova-i-la-geltru/services', { params })
+    expect(respuesta.ok()).toBe(true)
+    const estacion = await respuesta.json() as NodeServicesOut
+    const tramo = await request.get('/api/segments/tarragona-barcelona:sant-vicenc-de-calders:vilanova-i-la-geltru/services', { params })
+    expect(tramo.ok()).toBe(true)
+    const costa = await tramo.json() as SegmentServicesOut
+    expect(estacion.date).toBe(date)
+    expect(costa.date).toBe(date)
+    if (date === '2026-12-11') {
+      expect(estacion.calls).toHaveLength(44)
+      for (const destino of ['Barcelona-Sants', 'Tortosa']) {
+        expect(estacion.destinations?.some((d) => d.name === destino)).toBe(true)
+      }
+    }
+    if (date >= '2026-12-15' && date <= '2026-12-21') {
+      expect(estacion.calls).toEqual([])
+      expect(estacion.destinations).toEqual([])
+      expect(costa.passes).toEqual([])
+      const consulta = await request.get('/api/nodes/sant-vicenc-de-calders/services', { params })
+      expect(consulta.ok()).toBe(true)
+      const nudo = await consulta.json() as NodeServicesOut
+      const directos = nudo.calls.filter((c) => c.origin_name?.includes('França') || c.destination_name?.includes('França'))
+      expect(directos.map((c) => c.train_number).sort()).toEqual(numeros)
+    } else {
+      expect(estacion.calls.length).toBeGreaterThan(0)
+      expect(costa.passes.length).toBeGreaterThan(0)
+    }
+  }
 })
