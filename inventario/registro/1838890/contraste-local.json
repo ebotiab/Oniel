@@ -1,0 +1,27 @@
+{
+  "commit_del_mapa": "1838890222acce218c51b1a8a7a2f02231276e44",
+  "ediciones": {
+    "cp-raiano-2026-12-16": "1048fe2ed91bdbf03d72cf1b991f4737c54b8bf937726c90dcd9d944835ea9b3",
+    "fgc-rl2-2026-12-16": "d196195a2981dbf8e6fba64b10013b810430630b818b6652f165494252b53f28",
+    "iryo-gtfs-no-oficial-2026-11-18": "3ea330312cf4171880990abe5f1fccddaec6daf2b13001ad1daea9a3510e2570",
+    "ouigo-gtfs-nap-2026-11-12": "27d4b22dea390d1db98d5460bb4a51f17d528828d815862e73bd6a7268b89638",
+    "renfe-gtfs-av-ld-md-2026-12-16": "2040fc11060bfd986908a236873c8acfa74e677b193f75f4f9a82d7cc1fc379b",
+    "sncf-horarios-abiertos-2026-12-16": "80e0886fb460c5aa6dfe73a8a7e4e842487469ac10970040abd7af7deb30d676"
+  },
+  "fase": "contraste con la importación aislada",
+  "incidencias": {
+    "varios patrones de referencia": 14
+  },
+  "patrones": {
+    "anterior al corte": 39,
+    "discrepancias": 13,
+    "geografía pendiente": 774,
+    "pendiente de comprobar en producción": 75,
+    "revisar incidencias": 4,
+    "ámbito por contrastar": 17
+  },
+  "sha256_cobertura": "d22d866b246f7fa790ae10550ff0da880a7d532e02c7bf39ce9bdfb317f40062",
+  "sha256_importación": "1d94324230b7f11449c4da5c8ced9fac611548b7d74462fd8d3ad0cc7f783eb5",
+  "sha256_inventario": "c7c9b59ce1202e33904f9f9a7bce5223bd1ad05eace7f3961b9788f5eb090396",
+  "trenes_día": 80063
+}

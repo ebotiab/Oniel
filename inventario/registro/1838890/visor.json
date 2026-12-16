@@ -1,0 +1,149 @@
+{
+  "commit": "1838890222acce218c51b1a8a7a2f02231276e44",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-17T00:53:18+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-16T23:53:54.936Z",
+    "fin": "2026-12-16T23:54:51.423Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1649,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/",
+        "identificador": "mapa",
+        "t": 2298,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/nodo/barcelona-estacio-de-franca",
+        "codigo": "79400",
+        "destino": "Tarragona"
+      },
+      {
+        "ruta": "/linea/barcelona-sants-franca",
+        "identificador": "esquema",
+        "t": 2274,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/barcelona-girona-portbou",
+        "identificador": "esquema",
+        "t": 1893,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/barcelona-sants/barcelona-estacio-de-franca",
+        "identificador": "recorrido",
+        "t": 1252,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/barcelona-estacio-de-franca/barcelona-sants",
+        "identificador": "recorrido",
+        "t": 1968,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/barcelona-sants-franca:bif-arago:bif-glories-clot/cierre/2026-12-18/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 6419,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "tiles.openfreemap.org net::ERR_ABORTED": 11,
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 6
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 59
+  },
+  "movil": {
+    "inicio": "2026-12-16T23:54:51.583Z",
+    "fin": "2026-12-16T23:55:32.691Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1274,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/",
+        "identificador": "mapa",
+        "t": 1536,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/nodo/barcelona-estacio-de-franca",
+        "codigo": "79400",
+        "destino": "Tarragona"
+      },
+      {
+        "ruta": "/linea/barcelona-sants-franca",
+        "identificador": "esquema",
+        "t": 1031,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/barcelona-girona-portbou",
+        "identificador": "esquema",
+        "t": 949,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/barcelona-sants/barcelona-estacio-de-franca",
+        "identificador": "recorrido",
+        "t": 1575,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/barcelona-estacio-de-franca/barcelona-sants",
+        "identificador": "recorrido",
+        "t": 1486,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/barcelona-sants-franca:bif-arago:bif-glories-clot/cierre/2026-12-18/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 4671,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "tiles.openfreemap.org net::ERR_ABORTED": 8,
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 1
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 59
+  }
+}
