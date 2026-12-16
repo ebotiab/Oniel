@@ -135,7 +135,13 @@ def expected_reversal(segments, stops, parts):
     cambio de sentido en el árbol del visor coincide con una parada comercial.
     """
     turns = sum(a == b and f == -g for (a, f), (b, g) in zip(parts[:-1], parts[1:], strict=True))
-    if not turns or not segments or not stops or not all(stops) or len(set(stops)) != len(stops):
+    if (
+        not turns
+        or not segments
+        or not stops
+        or not all(stops)
+        or any(a == b for a, b in zip(stops, stops[1:], strict=False))
+    ):
         return None
     graph = nx.Graph()
     for key in segments:

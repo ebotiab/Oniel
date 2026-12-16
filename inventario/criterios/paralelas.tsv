@@ -1,0 +1,11 @@
+sección	alternativa	ejes	línea_oniel	ancho_mm	contraste
+140360080	044640010	036	lav-antequera-granada	1435	Entre Tocón y La Chana, vía estándar de la 036 frente a la 464 de ancho ibérico.
+130460050	033360020	046	lav-monforte-murcia	1435	Beniel, vía estándar del acceso de la 046 frente a la 336 de ancho ibérico.
+169820050	068200025	982	lav-olmedo-ourense	1435	Salida de Zamora por la 982 frente a la 820 de ancho ibérico.
+068240027	068280003	850	eje-atlantico	1668	Entre Portela y el enlace con la 828. La ficha de Vilagarcía sigue el itinerario directo.
+036000005	033000295	600	valencia-castello-tarragona	1668	Acceso de València-Nord hacia La Font de Sant Lluís y Castelló.
+033000295	036000005	300-sur 300-xativa	valencia-xativa-alicante	1668	Acceso de València-Nord hacia Alfafar-Benetússer y Xàtiva.
+039000010	033000010	900	enlace-atocha-chamartin	1668	Túnel de Recoletos frente al de Sol. Paradas comerciales de los servicios incluidos.
+150260110	045200147	026	lav-plasencia-badajoz	1668	Vía nueva por Montijo. La 520 convencional conserva su propio eje.
+150260120	045200148	026	lav-plasencia-badajoz	1668	Montijo y Montijo-El Molino. Se dejan fuera los cruces sin identificación.
+150260130	045200157	026	lav-plasencia-badajoz	1668	Hacia el enlace anterior a Badajoz por la vía nueva. Se descartan las porciones que se acercan más al otro itinerario.

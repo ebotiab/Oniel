@@ -10,6 +10,7 @@ from datetime import date, timedelta
 from pathlib import Path
 
 from horarios import Train, category, combine, inputs, national, station_code
+from r16 import corregir, regional
 from red import rail_codes
 
 INITIAL_DATE = date(2026, 12, 16)
@@ -61,7 +62,6 @@ SUBSETS = {
     "30537": "15035",
     "33552": "15032",  # desvío de Caspe
     "33577": "15035",
-    "18054": "18054",  # Campredó – Sant Vicenç o Barcelona
 }
 
 
@@ -163,6 +163,7 @@ class Pattern:
     operator: str
     group: str
     sequence: tuple[str, ...]
+    via: str = ""
     labels: set[str] = field(default_factory=set)
     sources: set[str] = field(default_factory=set)
     schedules: dict[tuple[str, str, str], set[date]] = field(
@@ -175,6 +176,8 @@ class Pattern:
     @property
     def key(self):
         value = "|".join([self.operator, self.group, *self.sequence])
+        if self.via:
+            value += "|" + self.via
         return self.operator + "-" + hashlib.sha256(value.encode()).hexdigest()[:14]
 
     @property
@@ -202,19 +205,9 @@ def rail_portion(train: Train, stops):
             if train.number in DIVERTED:
                 seq = tuple(n for n in seq if n != "71700")
                 notes.append("desvío por Vilafranca del Penedès del 15 al 21 de diciembre")
-            elif train.number in {"18084", "18189"}:
-                return (), ["prolongación de los regionales de Vinaròs incluida en 18054/18055"]
             else:
                 seq = without_end(seq, "71600", "79400")
                 notes.append("Castelldefels, autobús y enlace de Cercanías después de Sant Vicenç")
-                if train.number in {"18054", "18055"}:
-                    if seq[0] == "65400":
-                        seq = ("65312", "65314", *seq)
-                    elif seq[-1] == "65400":
-                        seq = (*seq, "65314", "65312")
-                    else:
-                        raise ValueError("Revisar el paso por Tortosa")
-                    notes.append("Vinaròs y Ulldecona según el cuadro R16 de las obras")
         if train.label == "Regional":
             if train.number in {"17307"} or {"84101", "84103", "82100"}.intersection(seq):
                 return (), ["Soria–Madrid por carretera"]
@@ -276,7 +269,13 @@ def rail_portion(train: Train, stops):
             raise ValueError("Revisar el acceso de la 677000 a Portbou")
         seq = tuple("SNCF-portbou" if x == "límite-portbou" else x for x in seq)
     seq = rail_codes(seq)
-    if len(set(seq)) != len(seq):
+    if len(set(seq)) != len(seq) and not (
+        train.source == "renfe"
+        and train.number in {"18054", "18055", "18093", "18096"}
+        and seq.count("65402") == 2
+        and len(seq) - len(set(seq)) == 1
+        and seq.index("65402") < seq.index("65400") < len(seq) - 1 - seq[::-1].index("65402")
+    ):
         notes.append("dependencia repetida en la secuencia")
     return seq, notes
 
@@ -308,13 +307,17 @@ def patterns(downloads: Path | None = None):
     index = defaultdict(set)
     collisions = defaultdict(set)
     reference = []
-    for source, (raw, stations, issues) in inputs(downloads=downloads):
+    ficheros = dict(inputs(downloads=downloads))
+    for source, (raw, stations, issues) in ficheros.items():
         grouped = combine(raw, issues)
         if source == "renfe":
             check_zafra(grouped)
+            grouped = corregir(grouped, ficheros["rodalies"][0], issues)
             reference = grouped
         services = (
-            regional_sections(grouped, reference, issues) if source == "rodalies" else grouped
+            regional_sections((t for t in grouped if not regional(t)), reference, issues)
+            if source == "rodalies"
+            else grouped
         )
         days = set()
         numbers = set()
@@ -330,7 +333,10 @@ def patterns(downloads: Path | None = None):
             tag = category(train)
             if tag in {"comprobar itinerario", "internacional a contrastar"}:
                 tag = "IC"
-            key = (train.operator, tag, seq)
+            # El 18093 de obras y otros trenes ordinarios tienen las mismas paradas
+            # entre Barcelona y Tortosa, pero siguen dos itinerarios distintos.
+            via = "Vilafranca" if any(n.startswith("desvío por Vilafranca") for n in notes) else ""
+            key = (train.operator, tag, seq, via)
             p = catalogue.setdefault(key, Pattern(*key))
             p.add(train, notes)
             signature = schedule(train, stations, seq)

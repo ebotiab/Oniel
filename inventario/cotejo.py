@@ -188,6 +188,12 @@ def intervals(geometry, length, line, tolerance=40):
         identifiers.update(keys[accepted].tolist())
         within = np.repeat(within, parts)
         within[indexes] = accepted
+    spans = whole_metres(within, length)
+    return spans, sorted(identifiers) if spans else [], round(deviation, 1)
+
+
+def whole_metres(within, length):
+    n = len(within)
     bounds = np.flatnonzero(np.diff(np.r_[False, within, False])).tolist()
     spans = []
     for a, b in zip(bounds[::2], bounds[1::2], strict=True):
@@ -195,7 +201,7 @@ def intervals(geometry, length, line, tolerance=40):
         start, end = (a * length + n - 1) // n, b * length // n
         if start < end:
             spans.append((start, end))
-    return spans, sorted(identifiers) if spans else [], round(deviation, 1)
+    return spans
 
 
 def total(spans):
@@ -214,7 +220,73 @@ def total(spans):
     return result
 
 
-def contrast(axes, manifest, links, identified=None):
+def parallel_intervals(geometry, length, line, other, tolerance=40):
+    """Solo acepta las celdas que se distinguen también del trazado vecino.
+
+    Para cada metro de geometría, P es el punto del visor más próximo al
+    centro de la celda. La distancia a P desde cualquier punto de la celda se
+    acota por la distancia central más el semilargo. Se exige que la otra
+    plataforma quede al menos tres metros más lejos de P que esa cota.
+    """
+    if geometry is None or line is None or other is None:
+        return [], [], None, None
+    n = max(1, int(np.ceil(geometry.length)))
+    centers = shapely.line_interpolate_point(geometry, (np.arange(n) + 0.5) / n, normalized=True)
+    pair, ds = line.index.query_nearest(centers, return_distance=True, all_matches=False)
+    if len(pair[0]) != n or len(set(pair[0])) != n:
+        raise ValueError("Celda del paralelo sin trazado")
+    order = np.argsort(pair[0])
+    near = pair[1][order]
+    links = shapely.shortest_line(centers, line.index.geometries[near])
+    published = shapely.get_point(links, -1)
+    # Partir la otra plataforma evita recorrer la línea entera por cada punto.
+    coords = list(other.coords)
+    tree = STRtree([LineString(coords[i : i + 13]) for i in range(0, len(coords) - 1, 12)])
+    ix, dist = tree.query_nearest(published, return_distance=True, all_matches=False)
+    if len(ix[0]) != n or len(set(ix[0])) != n:
+        raise ValueError("Celda del paralelo sin referencia alternativa")
+    bound = ds[order] + geometry.length / (2 * n)
+    margin = dist[np.argsort(ix[0])] - bound
+    accepted = (bound <= tolerance) & (margin >= 3)
+    spans = whole_metres(accepted, length)
+    ids = sorted(set(line.keys[near[accepted]].tolist())) if spans else []
+    if not ids:
+        return [], [], round(float(ds.max()), 1), None
+    return (
+        spans,
+        ids,
+        round(float(ds.max()), 1),
+        {
+            "línea": ids[0].split(":")[0],
+            "tramos": ids,
+            "cota_de_distancia_m": round(float(bound[accepted].max()), 2),
+            "ventaja_mínima_sobre_la_alternativa_m": round(float(margin[accepted].min()), 2),
+        },
+    )
+
+
+def parallel_rules(sections, same_ends, links):
+    allowed = {"U": 1435, "I": 1668}
+    rules = {}
+    for row in read_table("paralelas"):
+        k, other = row["sección"], row["alternativa"]
+        section = sections[k]
+        route = row["línea_oniel"]
+        if (
+            set(same_ends.get(k, [])) != {k, other}
+            or k == other
+            or allowed.get(section.gauge) != int(row["ancho_mm"])
+            or not row["contraste"]
+        ):
+            raise ValueError(f"Revisar el par de tramos de {k}")
+        for axis in row["ejes"].split():
+            if (axis, k) in rules or route not in links.get(axis, []):
+                raise ValueError(f"Contraste de {axis} sin correspondencia exclusiva en {route}")
+            rules[axis, k] = row
+    return rules
+
+
+def contrast(axes, manifest, links, identified=None, pairs=None, sections=None):
     pinned = identified or {}
     unknown = set(links) - set(axes)
     if unknown:
@@ -238,7 +310,24 @@ def contrast(axes, manifest, links, identified=None):
                     if name in lines
                     else None
                 )
-            spans, ids, max_d = intervals(part.geometry, part.length, local)
+            rule = (pairs or {}).get((key, part.section.key))
+            if rule and rule["línea_oniel"] in lines:
+                if reference or sections is None:
+                    raise ValueError(f"Se necesita una referencia única para {part.section.key}")
+                name = rule["línea_oniel"]
+                model = manifest[f"lines/{name}.json"]
+                if model["line"]["gauge_mm"] != int(rule["ancho_mm"]):
+                    raise ValueError(f"Ancho de línea distinto en {name}")
+                alt = sections[rule["alternativa"]]
+                spans, ids, max_d, reference = parallel_intervals(
+                    part.geometry, part.length, LineGeometry([model]), alt.path
+                )
+                if reference:
+                    reference.update(alternativa=alt.key, ancho_mm=int(rule["ancho_mm"]))
+            else:
+                spans, ids, max_d = intervals(part.geometry, part.length, local)
+                if reference and reference["tramo"] not in ids:
+                    reference = None
             ranges = [(part.section.key, part.start + a, part.start + b) for a, b in spans]
             output.append(
                 dict(
@@ -253,7 +342,7 @@ def contrast(axes, manifest, links, identified=None):
                     intervalos=ranges,
                     desvío_m=max_d,
                     referencias=ids,
-                    identificación=reference if reference and reference["tramo"] in ids else None,
+                    identificación=reference,
                 )
             )
     return output

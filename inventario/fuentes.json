@@ -809,5 +809,29 @@
     "origen": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
     "consulta": "2026-12-16T17:53:26+01:00",
     "sha256": "959a88d34ec725b288b215fdd230b05911bd35229987f3c22dd2aff5d0e0db56"
+  },
+  "r17-obras": {
+    "autor": "Generalitat de Catalunya",
+    "uso": "El horario del 15 al 21 de diciembre distingue en el ramal de Salou los seis regionales de la R17 y los dieciséis servicios de la RT2.",
+    "origen": "https://rodalies.gencat.cat/web/.content/01_Actualitat/2026/12_05_Castelldefels/R17-A3-a-partir-de-15.12.26-PAT-CASTELLDEFELS.pdf",
+    "consulta": "2026-12-16T12:29:34+01:00",
+    "sha256": "8da0803915cb285de0ab8f208ed24c123a7297943acd819711953546d41cb084",
+    "licencia": "Solo consulta. No se redistribuye el documento."
+  },
+  "camp-tarragona": {
+    "autor": "Generalitat de Catalunya",
+    "uso": "El apartado de correspondencias de la línea RT1 incluye la RT2 en Cercanías del Camp de Tarragona y la R17 en Regionales.",
+    "origen": "https://rodalies.gencat.cat/ca/sobre-rodalies/linies-i-estacions/servei_regionals/rt1/",
+    "consulta": "2026-12-16T10:56:33+01:00",
+    "sha256": "acf3d7605e9ed6d097617e9d6784f19132ccada69a0efb27e5892bd750ddc926",
+    "licencia": "Solo consulta. No se redistribuye el documento."
+  },
+  "rt2-ficha": {
+    "autor": "Generalitat de Catalunya",
+    "uso": "La ficha titulada RT2 menciona la creación de la R17. El horario del periodo de obras y las correspondencias de Tarragona distinguen ambos servicios.",
+    "origen": "https://rodalies.gencat.cat/es/sobre-rodalies/linies-i-estacions/servei_regionals/rt2/index.html",
+    "consulta": "2026-12-16T12:28:39+01:00",
+    "sha256": "6aea946ff20539e39b3b712b3fefed0b92557d7f5e2360bdd896cd91265d3efa",
+    "licencia": "Solo consulta. No se redistribuye el documento."
   }
 }

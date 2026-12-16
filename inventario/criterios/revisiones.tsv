@@ -6,20 +6,20 @@ eje	ámbito	fecha	revisión	intervalos
 080-norte	AV	2026-12-16	Rama de Venta de Baños a Burgos por la 080, separada del itinerario por la línea convencional.	-
 010	AV+MD	2026-12-16	Atocha, Ciudad Real, Puertollano, Villanueva de Córdoba, Córdoba y Sevilla. Se retiene para revisión el acceso común con la 050.	-
 030	AV+MD	2026-12-16	Bifurcación Málaga, Puente Genil-Herrera, Antequera-Santa Ana y Málaga. Se separa la rama a Granada.	-
-036	AV+MD	2026-12-16	Antequera-Santa Ana, Antequera AV, Loja y Granada. No se asigna por proximidad el paralelo de la línea 464.	-
+036	AV+MD	2026-12-16	Antequera-Santa Ana, Antequera AV, Loja y Granada. Se contrasta por separado la 036 frente a la 464 de ancho ibérico.	-
 040	AV+MD	2026-12-16	Chamartín, Cuenca, Requena y Joaquín Sorolla. Se separan los ramales de Albacete y de Yeles.	-
 042	AV+MD	2026-12-16	Bifurcación de Albacete, Albacete, Villena AV y Alacant. Se distingue la vía convencional por La Encina.	-
-046	AV+MD	2026-12-16	Desde la bifurcación de Murcia a El Reguerón y Murcia. Se distingue el enlace de Monforte y se retiene el paralelo con la línea 336.	-
+046	AV+MD	2026-12-16	Desde la bifurcación de Murcia a El Reguerón y Murcia. Se distingue el enlace de Monforte y se contrastan las dos plataformas de la 046 y la 336.	-
 050-sur	AV+MD	2026-12-16	Atocha, Guadalajara, Calatayud, Zaragoza, Lleida y Camp de Tarragona hasta Barcelona. Los tramos de acceso por las líneas 054 y 056 se separan de los baipases.	-
 050-z	AV	2026-12-16	Baipás sur de Zaragoza de la 050, entre las bifurcaciones de empalme con la 054.	-
 050-l	AV	2026-12-16	Baipás de Lleida de la 050, entre las bifurcaciones de empalme con la 056.	-
 070	AV+MD	2026-12-16	Ramal de Huesca. Tardienta y Huesca en ancho estándar, separado de los regionales de ancho ibérico.	-
 050-norte	AV+MD	2026-12-16	Sants, Girona, Figueres-Vilafant y límite con la concesión del Pertús. Queda fuera el trayecto de LFP.	-
 080-sur	AV+MD	2026-12-16	Chamartín, Segovia y Valladolid. Los trenes a Galicia se separan en Olmedo.	-
-982	AV	2026-12-16	Olmedo, Medina del Campo AV, Zamora, Puebla de Sanabria AV, A Gudiña y Ourense. Se deja pendiente el haz paralelo en Zamora.	-
+982	AV	2026-12-16	Olmedo, Medina del Campo AV, Zamora, Puebla de Sanabria AV, A Gudiña y Ourense. Solo se admite el tramo de Zamora con separación acreditada.	-
 082	AV+MD	2026-12-16	Desde Ourense a Santiago por la 082 y los accesos 822. No se acredita la vía por O Carballiño por proximidad.	-
 822-norte	AV+MD	2026-12-16	Entre A Coruña y Santiago en orden inverso en la ficha del Eje Atlántico, por Cerceda y Ordes.	-
-850	AV+MD	2026-12-16	Urzáiz, Redondela AV, Pontevedra, Vilagarcía y Santiago. Se retiene el paralelo con la 828.	-
+850	AV+MD	2026-12-16	Urzáiz, Redondela AV, Pontevedra, Vilagarcía y Santiago. Se distingue la variante de la 828 en Portela.	-
 842	AV	2026-12-16	Enlace de Conxo entre los dos ejes de Galicia, separado de las rutas con parada en Santiago.	-
 600	AV+MD	2026-12-16	Nord, Sagunt, Castelló, costa de Tarragona y enlace con Camp. Se separa el extremo paralelo con la 300.	-
 300-sur	AV+MD	2026-12-16	València, Xàtiva, La Encina, Villena y Alacant por línea convencional, separado de las líneas 042 y 600.	-
@@ -47,7 +47,7 @@ eje	ámbito	fecha	revisión	intervalos
 500	AV+MD	2026-12-16	De Planetario por Talavera y Monfragüe a Casa de la Torre. Solo se mide el acceso de Atocha representado en la primera ficha.	-
 530	AV+MD	2026-12-16	Salida de Monfragüe por El Chaparral y San Esteban hacia Plasencia. Separada de los directos de la 534.	-
 534	AV+MD	2026-12-16	De B3500 a 03500 por la conexión de El Chaparral a Arroyo de la Herrera, sin entrar en Plasencia.	-
-026	AV+MD	2026-12-16	Plasencia, Cáceres, bifurcación de Granja y Badajoz por la vía nueva. Se separa el acceso a Mérida y se retienen los tramos con iguales extremos.	-
+026	AV+MD	2026-12-16	Plasencia, Cáceres, bifurcación de Granja y Badajoz por la vía nueva. Se separa el acceso a Mérida y se contrasta la plataforma de la 026 frente a la 520.	-
 510	AV+MD	2026-12-16	Ramal desde Granja-Las Encinas por Aljucén a Mérida, separado del recorrido directo entre Cáceres y Montijo.	-
 200-este	AV+MD	2026-12-16	De Casetas a Zaragoza por Utebo, en sentido inverso. Se retiene la continuidad por el Jalón.	70800:04040
 210	MD	2026-12-16	Desde Vila-seca por Tarragona, Altafulla y Torredembarra a Sant Vicenç. Se retiene el tramo desde Reus.	B7510:71600

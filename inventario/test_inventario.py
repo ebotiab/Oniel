@@ -14,7 +14,15 @@ from shapely import LineString, Point
 
 from catalogo import compare_catalogue
 from control import parallels, review_parts, scope_for
-from cotejo import intervals, local_snapshot, matches, total, verify_release
+from cotejo import (
+    LineGeometry,
+    intervals,
+    local_snapshot,
+    matches,
+    parallel_intervals,
+    total,
+    verify_release,
+)
 from ejes import corridors, read_table
 from horarios import DAYS, Call, Train, calendars, combine, national, seconds
 from itinerarios import itinerary, ordered, read_rules
@@ -30,6 +38,7 @@ from programa import (
     regional_sections,
     same_section,
 )
+from r16 import brazo, completar, por_fecha, verificar_parcial
 from recortar import kind
 from red import Network, Section, divide
 from sagrera import roof
@@ -41,6 +50,28 @@ def trip(number, sequence, *, product="Regional", days=PAT_DAYS):
 
 
 class Publicacion(unittest.TestCase):
+    def test_solo_metros_de_una_plataforma_distinguible(self):
+        from shapely import STRtree
+
+        ref = LineString([(0, 0), (100, 0)])
+
+        def line(y):
+            f = LineGeometry([])
+            f.index = STRtree([LineString([(0, y), (100, y)])])
+            f.keys = np.array(["eje:a:b"])
+            return f
+
+        other = LineString([(0, 10), (100, 10)])
+        self.assertEqual(parallel_intervals(ref, 100, line(1), other)[0], [(0, 100)])
+        for y in [4, 5, 8, 10, 42]:
+            self.assertEqual(parallel_intervals(ref, 100, line(y), other)[0], [])
+        mixto = LineString([(0, 10), (40, 10), (50, 1), (100, 1)])
+        parte, ids, _, metrics = parallel_intervals(ref, 100, line(1), mixto)
+        self.assertEqual(ids, ["eje:a:b"])
+        self.assertGreater(metrics["ventaja_mínima_sobre_la_alternativa_m"], 3)
+        self.assertEqual(parte[0][0], 0)
+        self.assertTrue(40 <= parte[0][1] < 50)
+
     def test_instantanea_local_sin_acta_y_con_fichas_identificadas(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
@@ -134,6 +165,55 @@ class Calendario(unittest.TestCase):
         self.assertEqual(sum(len(p.trains) for p in recipes.values()), 4)
 
 
+class RegionalTortosa(unittest.TestCase):
+    def test_mismas_paradas_en_dos_itinerarios(self):
+        normal = Pattern("renfe", "MD", ("79400", "71801", "71600", "65400"))
+        obras = replace(normal, via="Vilafranca")
+        self.assertNotEqual(obras.key, normal.key)
+        self.assertEqual(
+            itinerary({}, None, obras.group, obras.sequence, obras.operator, obras.via),
+            ((), "sin asignar"),
+        )
+
+    def test_solo_una_visita_entre_las_dos_estaciones_contiguas(self):
+        local = trip("18052", "65314 65402 65400 65401 65402")
+        calls = (local.calls[0], *local.calls[2:])
+        self.assertEqual(completar(calls, local.calls), local.calls)
+        with self.assertRaisesRegex(ValueError, "paso único"):
+            completar(calls, local.calls[2:])
+        with self.assertRaisesRegex(ValueError, "paso único"):
+            completar(calls, (*local.calls, local.calls[1]))
+
+    def test_diferencias_documentadas_por_parada_y_dia(self):
+        tramo = trip("18096", "65402 65401 65400")
+        cambio = (*tramo.calls[:2], replace(tramo.calls[2], arrival=540, departure=540))
+        verificar_parcial(tramo, cambio, True)
+        with self.assertRaisesRegex(ValueError, "discordante"):
+            verificar_parcial(tramo, cambio, False)
+        otra = (tramo.calls[0], replace(tramo.calls[1], arrival=61), cambio[-1])
+        with self.assertRaisesRegex(ValueError, "discordante"):
+            verificar_parcial(tramo, otra, True)
+
+    def test_solape_incompatible(self):
+        a, b = date(2026, 12, 16), date(2026, 12, 17)
+        t = trip("18055", "65400 65314", days=frozenset({a}))
+        u = replace(t, dates=frozenset({b}))
+        self.assertEqual(len(por_fecha([t, u])), 2)
+        with self.assertRaisesRegex(ValueError, "dos ofertas"):
+            por_fecha([t, u, t])
+
+    def test_union_de_los_permisos_en_el_empalme(self):
+        oferta = trip("18084", "65312 65314 65400 71500")
+        parte = replace(
+            trip("18054", "65400 71500"),
+            calls=(replace(oferta.calls[2], alighting=False), oferta.calls[3]),
+        )
+        combinado = brazo(parte, oferta)
+        self.assertEqual(combinado, oferta.calls)
+        with self.assertRaisesRegex(ValueError, "18084"):
+            brazo(trip("18054", "65400 71500"), oferta)
+
+
 class Ambito(unittest.TestCase):
     def test_se_clasifica_el_servicio_y_el_modo(self):
         self.assertEqual(kind("rodalies", "R11", "2"), "regional")
@@ -166,7 +246,7 @@ class Ambito(unittest.TestCase):
         self.assertEqual(rail_portion(last, {})[0], ("79400", "71801", "71600", "72101", "73100"))
         direct = trip("18096", "65000 71600 71700 71801 79400")
         self.assertEqual(rail_portion(direct, {})[0], ("65000", "71600", "71801", "79400"))
-        train = trip("18054", "65400 71500 71600 71801 79400")
+        train = trip("18054", "65312 65314 65400 71500 71600 71801 79400")
         self.assertEqual(rail_portion(train, {})[0], ("65312", "65314", "65400", "71500", "71600"))
 
     def test_no_asigna_a_la_via_compartida_los_autobuses_del_corredor_vecino(self):

@@ -16,6 +16,7 @@ from cotejo import (
     contrast,
     local_snapshot,
     matches,
+    parallel_rules,
     segment_lines,
     total,
     verify_release,
@@ -100,7 +101,7 @@ def origin_data(asof, output, downloads=None):
     for p in services:
         if FORBIDDEN.intersection(label.upper() for label in p.labels):
             raise ValueError(f"Cercanías entre los servicios esperados {p.key}")
-        legs, reason = itinerary(axes, rules, p.group, p.sequence, p.operator)
+        legs, reason = itinerary(axes, rules, p.group, p.sequence, p.operator, p.via)
         if not supported(p):
             legs, reason = (), "desvío fuera del periodo o de los trenes confirmados"
         current = any(d >= asof for d in p.dates)
@@ -373,8 +374,11 @@ def compare(path, asof, output, material, *, local=False):
             data.update(segment_lines(manifest[name]))
     identified = verify_pair(refs, g.sections, data)
     dump(output, "villaverde", identified)
-    results = contrast(axes, manifest, links, identified)
-    totals = measure(axes, results, seen, parallels(g))
+    same_ends = parallels(g)
+    pairs = parallel_rules(g.sections, same_ends, links)
+    results = contrast(axes, manifest, links, identified, pairs, g.sections)
+    totals = measure(axes, results, seen, same_ends)
+    dump(output, "paralelas", [x for x in results if (x["eje"], x["sección"]) in pairs])
     bypart = defaultdict(list)
     ids = set()
     for x in results:
