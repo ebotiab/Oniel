@@ -5,7 +5,7 @@
 | Id | Qué aporta | Editor | Licencia | Fecha de consulta |
 |---|---|---|---|---|
 | `tramos-pamplona-altsasu`, `dependencias-pamplona-altsasu` | Tramos 710 y 712, referencias kilométricas, vía única y dependencias del corredor | Adif | Atribución © Administrador de infraestructuras ferroviarias | 2026-12-01 |
-| `renfe-gtfs-av-ld-md` | Horarios de alta velocidad, larga distancia y media distancia de Renfe (GTFS) | Renfe Viajeros, data.renfe.com | CC BY 4.0 | 2026-11-17 |
+| `renfe-gtfs-av-ld-md` | Horarios de alta velocidad, larga distancia y media distancia de Renfe (GTFS) | Renfe Viajeros, data.renfe.com | CC BY 4.0 | 2026-12-16 |
 | `ouigo-gtfs-nap` | Horarios de alta velocidad de Ouigo España (GTFS) | OUIGO España, en el Punto de Acceso Nacional del Ministerio de Transportes y Movilidad Sostenible | Licencia de datos abiertos del Ministerio (nap.transportes.gob.es/licencia-datos) | 2026-11-12 |
 | `iryo-web` | Que Iryo opera en la LAV Madrid–Sevilla, hasta Málaga en la de Córdoba a Málaga, en la de Madrid a Zaragoza y Barcelona, en la de Madrid a Valencia por Cuenca y en la de Albacete a Alicante, y no publica sus horarios en un formato abierto | Iryo; Punto de Acceso Nacional | Consulta pública; © Iryo | 2026-11-12 |
 | `iryo-gtfs-no-oficial` | Los trenes de Iryo: 135 viajes en 14 rutas entre 14 estaciones. Compilación no oficial y ajena al operador; el fichero dice que los horarios salen de la web pública de Iryo | Clément Desouche (@deryclem) | CC BY 4.0, solo sobre la compilación; los horarios, © Iryo | 2026-11-18 |
@@ -2367,6 +2367,7 @@ Los ficheros se declaran en la lista `feeds` de `backend/data/curated/sources.js
 | `renfe-gtfs-av-ld-md-2026-11-08` | `renfe-gtfs-av-ld-md` | Renfe | 2026-11-08 | del 7 de noviembre de 2026 al 29 de septiembre de 2027 |
 | `renfe-gtfs-av-ld-md-2026-11-12` | `renfe-gtfs-av-ld-md` | Renfe | 2026-11-12 | del 11 de noviembre de 2026 al 29 de septiembre de 2027 |
 | `renfe-gtfs-av-ld-md-2026-11-17` | `renfe-gtfs-av-ld-md` | Renfe | 2026-11-17 | del 16 de noviembre de 2026 al 29 de septiembre de 2027 |
+| `renfe-gtfs-av-ld-md-2026-12-16` | `renfe-gtfs-av-ld-md` | Renfe | 2026-12-16 | del 13 de diciembre de 2026 al 29 de septiembre de 2027 |
 | `ouigo-gtfs-nap-2026-11-12` | `ouigo-gtfs-nap` | Ouigo | 2026-11-12 | del 26 de junio al 12 de diciembre de 2026 |
 | `sncf-horarios-abiertos-2026-11-26` | `sncf-horarios-abiertos` | SNCF Voyageurs | 2026-11-26 | del 25 de noviembre de 2026 al 30 de abril de 2027 |
 

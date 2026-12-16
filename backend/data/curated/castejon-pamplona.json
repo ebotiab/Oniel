@@ -495,6 +495,21 @@
         }
       ]
     },
+    "11600": {
+      "exits": [
+        "pamplona"
+      ],
+      "via": [
+        {
+          "line": "pamplona-altsasu",
+          "node": "pamplona"
+        },
+        {
+          "line": "vitoria-irun",
+          "node": "altsasu"
+        }
+      ]
+    },
     "11213": {
       "exits": [
         "pamplona"

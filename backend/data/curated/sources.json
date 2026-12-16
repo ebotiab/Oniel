@@ -56,6 +56,15 @@
       },
       "names_stops": false,
       "train_number_field": "trip_headsign"
+    },
+    {
+      "file": "raw/renfe/google_transit_av_ld_md_2026-12-16.zip",
+      "source_id": "renfe-gtfs-av-ld-md",
+      "operator_id": "renfe",
+      "retrieved_on": "2026-12-16",
+      "stop_id_aliases": {},
+      "names_stops": true,
+      "train_number_field": "trip_short_name"
     }
   ],
   "sources": [
@@ -90,10 +99,10 @@
       "url": "https://data.renfe.com/dataset/horarios-de-alta-velocidad-larga-distancia-y-media-distancia",
       "license": "CC BY 4.0",
       "license_url": "https://creativecommons.org/licenses/by/4.0/",
-      "retrieved_on": "2026-11-17",
-      "coverage": "Servicios de Renfe de alta velocidad (AVE, AVLO, Avant, Avant Exprés), AVE Euromed, Intercity y Regional de toda España, con esos rótulos desde el fichero del 17 de noviembre de 2026; los anteriores rotulaban además Alvia, Euromed, AVE internacional, Trencelta, Media Distancia, Regional Exprés y Proximidad. Oniel importa los que recorren las líneas cargadas. Validez del fichero del 16 de noviembre de 2026 al 29 de septiembre de 2027. No incluye Cercanías. Patrones comerciales de los Avant Málaga – Granada y Sevilla – Granada.",
-      "notes": "Fichero google_transit.zip publicado el 17 de noviembre de 2026. Son horarios planificados: no reflejan las interrupciones registradas en interrupciones.json (la de la alta velocidad Madrid–Andalucía, desde el 28 de octubre de 2026, y la de la línea convencional por obras, desde el 6 de septiembre de 2026) ni otras alteraciones del servicio.",
-      "file": "raw/renfe/google_transit_av_ld_md_2026-11-17.zip"
+      "retrieved_on": "2026-12-16",
+      "coverage": "Servicios de Renfe de alta velocidad (AVE, AVLO, Avant, Avant Exprés), AVE Euromed, Intercity y Regional de toda España, con esos rótulos desde el fichero del 17 de noviembre de 2026; los anteriores rotulaban además Alvia, Euromed, AVE internacional, Trencelta, Media Distancia, Regional Exprés y Proximidad. Oniel importa los que recorren las líneas cargadas. Validez del fichero del 13 de diciembre de 2026 al 29 de septiembre de 2027. No incluye Cercanías. Patrones comerciales de los Avant Málaga – Granada y Sevilla – Granada.",
+      "notes": "Fichero google_transit.zip publicado el 16 de diciembre de 2026. Son horarios planificados: no reflejan las interrupciones registradas en interrupciones.json (la de la alta velocidad Madrid–Andalucía, desde el 28 de octubre de 2026, y la de la línea convencional por obras, desde el 6 de septiembre de 2026) ni otras alteraciones del servicio.",
+      "file": "raw/renfe/google_transit_av_ld_md_2026-12-16.zip"
     },
     {
       "id": "ouigo-gtfs-nap",
