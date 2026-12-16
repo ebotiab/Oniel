@@ -616,6 +616,22 @@
   margin: 16px 0 0;
 }
 
+.lista-servicios .varias-pasadas,
+.lista-servicios .pasada {
+  grid-column: 1 / -1;
+}
+
+.lista-servicios .pasada {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 8px;
+}
+
+.lista-servicios .pasada .datos {
+  white-space: nowrap;
+}
+
 .lista-servicios .hora {
   color: var(--tinta);
   white-space: nowrap;

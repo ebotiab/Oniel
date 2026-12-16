@@ -349,8 +349,7 @@ export interface ServiceOut {
   valid_to: string
 }
 
-export interface SegmentPassOut {
-  service: ServiceOut
+export interface PassIntervalOut {
   kind: PassKind
   enter: string | null
   exit: string | null
@@ -359,6 +358,11 @@ export interface SegmentPassOut {
   km_increasing: boolean | null
   direction_label: string
   basis: string
+}
+
+export interface SegmentPassOut extends PassIntervalOut {
+  service: ServiceOut
+  later_passes?: PassIntervalOut[]
 }
 
 export interface SegmentServicesOut {

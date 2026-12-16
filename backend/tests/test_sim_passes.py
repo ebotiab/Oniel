@@ -597,3 +597,25 @@ def test_without_aside_a_stop_with_two_exits_keeps_one_anchor() -> None:
         StopCall(2, "x", "Parada X", hm(10, 0), hm(10, 0), None, None, None, ("bif-malaga",), True),
     ]
     assert resolve_passes(marked, NODES, SEGMENTS) == resolve_passes(single, NODES, SEGMENTS)
+
+
+def test_la_inversion_conserva_dos_intervalos_de_un_mismo_tren_por_tramo() -> None:
+    calls = [
+        call(1, "60000", "Madrid", hm(7, 0), hm(7, 0), node="madrid"),
+        call(2, "37300", "Puertollano", hm(8, 0), hm(8, 15), node="puertollano"),
+        call(3, "37200", "Ciudad Real", hm(8, 35), hm(8, 36), node="ciudad-real"),
+        call(4, "60000", "Madrid", hm(9, 25), hm(9, 25), node="madrid"),
+    ]
+    passes, resolution = resolve_passes(calls, NODES, SEGMENTS)
+    assert resolution == "completa"
+    assert [p.segment_id for p in passes] == ["madrid-cr", "cr-pu"]
+    for first in passes:
+        assert len(first.later_passes) == 1
+        back = first.later_passes[0]
+        assert first.kind == "estimado" and first.km_increasing
+        assert back.kind == "publicado" and not back.km_increasing
+        assert back.segment_id == first.segment_id
+        assert not back.later_passes
+    assert passes[1].exit_s == hm(8, 0)
+    assert passes[1].later_passes[0].enter_s == hm(8, 15)
+    assert passes[0].later_passes[0].enter_s == hm(8, 36)

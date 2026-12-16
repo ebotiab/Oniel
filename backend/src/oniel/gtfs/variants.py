@@ -27,20 +27,30 @@ def merge_stop_times(variants: Sequence[GtfsTrip]) -> tuple[GtfsTrip, list[GtfsS
     Manda el viaje con más paradas (si empatan, el de identificador menor): sus paradas y sus
     horas se dejan como están. De los demás solo se toman las paradas que faltan, cada una con la
     hora de su viaje y colocada por esa hora. Si dos viajes dan horas distintas para la misma
-    parada, vale la del que manda.
+    parada, vale la del que manda. Solo se añade una parada si se conserva el orden
+    con respecto a las paradas comunes de su viaje.
     """
     ordered = sorted(variants, key=lambda t: (-len(t.stop_times), t.trip_id))
     primary = ordered[0]
     merged = list(primary.stop_times)
     seen = {s.stop_id for s in merged}
     for other in ordered[1:]:
-        for stop in other.stop_times:
+        for index, stop in enumerate(other.stop_times):
             if stop.stop_id in seen:
                 continue
-            seen.add(stop.stop_id)
             at = next(
                 (i for i, s in enumerate(merged) if s.arrival_s > stop.arrival_s), len(merged)
             )
+            # Si dos variantes llevan horas incompatibles, ordenar su unión por
+            # hora puede hacer retroceder al tren (Novelda y Sant Vicent en el
+            # 14123). Ningún viaje respalda ese regreso.
+            before = {s.stop_id for s in other.stop_times[:index]}
+            after = {s.stop_id for s in other.stop_times[index + 1 :]}
+            if any(s.stop_id in before for s in merged[at:]) or any(
+                s.stop_id in after for s in merged[:at]
+            ):
+                continue
+            seen.add(stop.stop_id)
             merged.insert(at, stop)
     return primary, [replace(s, seq=i) for i, s in enumerate(merged, start=1)]
 

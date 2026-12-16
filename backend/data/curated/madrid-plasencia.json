@@ -196,6 +196,12 @@
   },
   "route_overrides": [
     {
+      "id": "plasencia-entre-monfrague-y-mirabel",
+      "description": "Regionales que atienden Mirabel, Casas de Millán y Cañaveral. De Monfragüe entran en Plasencia y vuelven por San Esteban y El Chaparral hasta retomar la 500 en Monfragüe, sin una segunda parada comercial allí. En sentido contrario se aplica el mismo recorrido al revés.",
+      "consecutive_stop_ids": ["30000", "30002", "35301"],
+      "to_stop_id": "35301"
+    },
+    {
       "id": "a-plasencia-desde-navalmoral",
       "description": "Trenes que entran en Plasencia viniendo de Navalmoral de la Mata sin parar en Monfragüe: recorren la línea hasta la bifurcación San Esteban y, desde Plasencia, siguen por la línea de alta velocidad. Sin la regla, la salida general de Cáceres (el enlace de El Chaparral) les haría volver sobre sus pasos.",
       "consecutive_stop_ids": [

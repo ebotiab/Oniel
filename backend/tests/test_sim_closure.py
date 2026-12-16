@@ -1,6 +1,7 @@
 import datetime as dt
+from dataclasses import replace
 
-from oniel.sim.closure import ClosureWindow, classify
+from oniel.sim.closure import ClosureWindow, classify, classify_visits
 from oniel.sim.passes import PassKind, SegmentPass
 
 
@@ -65,3 +66,26 @@ def test_hand_calculated_case_ave_02070() -> None:
     v = classify(make("estimado", enter, exit_, 378), w)
     assert v.status == "afectado_estimado"
     assert "08:34" in v.explanation and "08:44" in v.explanation
+
+
+def test_el_cierre_entre_dos_pasadas_no_alcanza_al_tren() -> None:
+    back = replace(make("publicado", hm(8, 30), hm(8, 40), 0), km_increasing=False)
+    first = replace(make("estimado", hm(8, 0), hm(8, 10), 60), later_passes=(back,))
+    for start, end, status, chosen in [
+        (2, 8, "afectado_estimado", first),
+        (11, 30, "no_afectado", first),
+        (31, 39, "afectado_publicado", back),
+        (0, 40, "afectado_publicado", back),
+        (10, 11, "indeterminado", first),
+    ]:
+        shown, verdict = classify_visits(first, ClosureWindow(hm(8, start), hm(8, end)))
+        assert shown == chosen and verdict.status == status
+        assert "Paso 1." in verdict.explanation and "Paso 2." in verdict.explanation
+
+
+def test_solo_la_vuelta_alcanza_el_dia_siguiente() -> None:
+    back = make("estimado", hm(24, 5), hm(24, 15), 60)
+    first = replace(make("publicado", hm(23, 30), hm(23, 45), 0), later_passes=(back,))
+    shown, verdict = classify_visits(first, ClosureWindow(0, hm(0, 16)), -86400)
+    assert shown == back
+    assert verdict.status == "afectado_estimado"
