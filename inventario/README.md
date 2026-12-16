@@ -69,6 +69,15 @@ El margen de 40 m se conserva. Al volver a medir con mayor resolución los inter
 
 Las paradas de 487 patrones provisionales ya tienen correspondencia en el visor y aún queda alguna sección por verificar. La ausencia de una coincidencia íntegra no prueba por sí sola un error en la vía. Se investigan primero los accesos paralelos a Madrid, los tramos desviados y los extremos de enlace.
 
+### Límite de gestión en Llers y sección internacional
+
+El [Ministerio](https://www.boe.es/buscar/act.php?id=BOE-A-2015-4382) asigna 19,8 km a la I001 en territorio español. [Línea Figueras Perpignan](https://www.lfpperthus.com/infraestructura/la-linea) diferencia esa longitud de los 18,8 km al aire libre. Se toma la primera como referencia en todos los cortes. La geometría de contraste se construye en [pertus.py](pertus.py).
+
+- El límite de Adif corresponde a la dependencia 04313 de la V68. El tramo al aire libre se contrasta con la red de transportes del IGN. En la descarga hay dos diferencias de una millonésima de grado entre extremos consecutivos. Solo se admiten separaciones inferiores a 16 cm entre cabos sin continuidad. La red de transporte termina en las bocas del túnel.
+- La capa de conexiones del [Referencial Topogràfic Territorial del ICGC](https://www.icgc.cat/ca/Geoinformacio-i-mapes/Dades-i-productes/Geoinformacio-cartografica/Referencial-Topografic-Territorial) distingue los dos tubos. Los objetos 5423 y 5380 son ferrocarril de alta velocidad en túnel. Se sigue el primero desde la boca oriental hasta su intersección con el límite internacional del IGN. No se cuenta el otro tubo. La cartografía representa el interior como una conexión recta y no permite inferir la curvatura exacta. La referencia de GeoPlateforme en el lado francés no coincide en planta. No se utiliza para prolongar el trazado español.
+- Para repetir el recorte de la conexión 5423 en la frontera, ejecutar `uv run --locked python pertus.py --conexion salida/pertus.geojson`.
+- Se preservan las cuatro respuestas originales en [el manifiesto](fuentes.json). Obra derivada de IGR-RT 2026 CC-BY 4.0 scne.es y de Límites administrativos 2026 CC-BY 4.0 ign.es. Conexiones subterráneas del Referencial Topogràfic Territorial v1.0, datos de 2024, © Institut Cartogràfic i Geològic de Catalunya, CC BY 4.0. El contraste usa ETRS89 y el huso 30, como el resto del inventario. La posición de la frontera se comprueba con los datos del Estado.
+
 ## Cómo repetir el contraste
 
 Se necesita un clon con la historia de los commits de las actas, Git y uv. Desde esta carpeta se ejecutan las pruebas y las dos fases del cálculo.

@@ -18,6 +18,7 @@ from cotejo import intervals, total, verify_release
 from ejes import corridors, read_table
 from horarios import DAYS, Call, Train, calendars, combine, national, seconds
 from itinerarios import itinerary, ordered, read_rules
+from pertus import chain, export_connection
 from posiciones import positions, supported
 from programa import (
     PAT_DAYS,
@@ -290,6 +291,39 @@ class Infraestructura(unittest.TestCase):
         self.assertEqual(group["120500004"], ["120500004", "140100010"])
         self.assertEqual(group["120500004"], group["140100010"])
         self.assertNotIn("140100030", group)
+
+    def test_pertus_hasta_el_limite_nacional(self):
+        track = self.network.sections["LFP-I001"]
+        self.assertEqual(track.length, 19800)
+        self.assertLess(self.network.points["04313"].distance(Point(track.path.coords[0])), 10)
+        self.assertEqual(self.network.points["LFP-frontera"], Point(track.path.coords[-1]))
+        self.assertTrue(track.path.is_simple)
+        self.assertGreater(track.path.length, 19000)
+        self.assertLess(track.path.length, 19200)
+        # La boca del túnel está a algo más de un kilómetro de la frontera.
+        self.assertAlmostEqual(LineString(track.path.coords[-2:]).length, 1006.3, delta=0.1)
+        route = self.axes["I001"].steps
+        self.assertEqual(len(route), 1)
+        self.assertEqual(route[0].part.section, track)
+
+    def test_recorte_del_tubo_oriental_en_la_frontera(self):
+        with tempfile.TemporaryDirectory() as folder:
+            output = Path(folder) / "frontera.geojson"
+            export_connection(output)
+            feature = json.loads(output.read_text())
+        self.assertEqual(feature["id"], "icgc-rtt-5423-es")
+        start, end = feature["geometry"]["coordinates"]
+        self.assertAlmostEqual(start[0], 2.86198772, places=7)
+        self.assertAlmostEqual(start[1], 42.44593803, places=7)
+        self.assertAlmostEqual(end[0], 2.86125817, places=7)
+        self.assertAlmostEqual(end[1], 42.45495850, places=7)
+
+    def test_no_inventa_un_enganche_en_la_frontera(self):
+        links = [LineString([(0, 0), (1, 0)]), LineString([(1.12, 0), (2, 0)])]
+        segment = chain(links, Point(0.1, 0), Point(1.9, 0))
+        self.assertAlmostEqual(segment.length, 1.8)
+        with self.assertRaisesRegex(ValueError, "enlace"):
+            chain(links, Point(0.1, 0), Point(20, 0))
 
     def test_ida_y_vuelta_del_ramal(self):
         a, b = "60000", "92102"

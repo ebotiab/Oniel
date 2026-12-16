@@ -22,6 +22,7 @@ from shapely import LineString, Point
 from shapely.ops import substring
 
 from horarios import ROOT, rows
+from pertus import perthus
 
 TO_GRID = Transformer.from_crs(4326, 25830, always_xy=True).transform
 ALIASES = {
@@ -245,9 +246,22 @@ class Network:
             rows = [r for r in csv.reader(src, delimiter="\t") if r[1].startswith("I001.")]
         if len(rows) != 1 or rows[0][-1] != "19,8":
             raise ValueError("Revisar el límite de la concesión del Pertús")
+        path = perthus(
+            {
+                k: checked_path(records, k, base)
+                for k in (
+                    "ign-ferrocarril-llers",
+                    "ign-frontera-pertus",
+                    "icgc-tunel-pertus",
+                    "icgc-tunel-pertus-oeste",
+                )
+            },
+            self.points["04313"],
+        )
         self.names["LFP-frontera"] = "Frontera del Pertús"
+        self.points["LFP-frontera"] = Point(path.coords[-1])
         self.add(
-            Section("rfig", "LFP-I001", "I001", "04313", "LFP-frontera", 19800, "U", None, "A"), {}
+            Section("rfig", "LFP-I001", "I001", "04313", "LFP-frontera", 19800, "U", path, "A"), {}
         )
 
     @classmethod

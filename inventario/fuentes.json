@@ -403,5 +403,49 @@
     "origen": "https://gtfsrt.renfe.com/trip_updates_LD.json",
     "consulta": "2026-12-16T14:29:41+01:00",
     "sha256": "2142a3cc375a68c0ec8d35206044f9bcdd9642664e5f8db1d56b1022e01eac7c"
+  },
+  "ign-ferrocarril-llers": {
+    "archivo": "originales/ign-ferrocarril-llers_2026-12-16.gml.gz",
+    "autor": "IGR-RT 2026 CC-BY 4.0 scne.es",
+    "edición": "Consulta del servicio WFS del 16 de diciembre de 2026",
+    "ficha": "https://www.ign.es/web/ign/portal/politica-datos",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://www.ign.es/resources/licencia/Condiciones_licenciaUso_IGN.pdf",
+    "origen": "https://servicios.idee.es/wfs-inspire/transportes?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=tn-ra:RailwayLink&COUNT=750&BBOX=42.281,2.833,42.47,2.945,urn:ogc:def:crs:EPSG::4258",
+    "consulta": "2026-12-16T15:10:28+01:00",
+    "sha256": "5eb6dcaf67260ef51396c94e5be876f5dfed5d9f923d94bbf3064ea529f6b22d"
+  },
+  "ign-frontera-pertus": {
+    "archivo": "originales/ign-frontera-pertus_2026-12-16.gml.gz",
+    "autor": "Límites administrativos 2026 CC-BY 4.0 ign.es",
+    "edición": "Consulta del servicio WFS del 16 de diciembre de 2026",
+    "ficha": "https://www.ign.es/web/ign/portal/politica-datos",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://www.ign.es/resources/licencia/Condiciones_licenciaUso_IGN.pdf",
+    "origen": "https://www.ign.es/wfs-inspire/unidades-administrativas?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=au:AdministrativeBoundary&COUNT=500&BBOX=42.4,2.78,42.52,2.9,urn:ogc:def:crs:EPSG::4258",
+    "consulta": "2026-12-16T12:20:06+01:00",
+    "sha256": "58411fb031fc387c4b628ae5b0a055d2c4d7782e04a62a1ea020a54da59a0e11"
+  },
+  "icgc-tunel-pertus": {
+    "archivo": "originales/icgc-tunel-pertus_2026-12-16.xml.gz",
+    "autor": "Institut Cartogràfic i Geològic de Catalunya (ICGC)",
+    "edición": "Referencial Topogràfic Territorial v1.0, datos de 2024",
+    "ficha": "https://www.icgc.cat/ca/Geoinformacio-i-mapes/Dades-i-productes/Geoinformacio-cartografica/Referencial-Topografic-Territorial",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://geoserveis.icgc.cat/servei/catalunya/topografia-territorial/wmsservice?SERVICE=WMS&VERSION=1.3.0&LAYERS=240_transports_connexions_l&STYLES=&CRS=EPSG:25831&BBOX=488300,4699100,489000,4700500&WIDTH=700&HEIGHT=1400&FORMAT=image%2Fpng&TRANSPARENT=true&REQUEST=GetFeatureInfo&QUERY_LAYERS=240_transports_connexions_l&INFO_FORMAT=application/vnd.esri.wms_raw_xml&FEATURE_COUNT=30&I=289&J=162",
+    "consulta": "2026-12-16T15:13:12+01:00",
+    "sha256": "bde52837bfb2db00c98a97618d414a6ea79e7f5a96cd9943b21431a4de66e2e0"
+  },
+  "icgc-tunel-pertus-oeste": {
+    "archivo": "originales/icgc-tunel-pertus-oeste_2026-12-16.xml.gz",
+    "autor": "Institut Cartogràfic i Geològic de Catalunya (ICGC)",
+    "edición": "Referencial Topogràfic Territorial v1.0, datos de 2024",
+    "ficha": "https://www.icgc.cat/ca/Geoinformacio-i-mapes/Dades-i-productes/Geoinformacio-cartografica/Referencial-Topografic-Territorial",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://geoserveis.icgc.cat/servei/catalunya/topografia-territorial/wmsservice?SERVICE=WMS&VERSION=1.3.0&LAYERS=240_transports_connexions_l&STYLES=&CRS=EPSG:25831&BBOX=488300,4699100,489000,4700500&WIDTH=700&HEIGHT=1400&FORMAT=image%2Fpng&TRANSPARENT=true&REQUEST=GetFeatureInfo&QUERY_LAYERS=240_transports_connexions_l&INFO_FORMAT=application/vnd.esri.wms_raw_xml&FEATURE_COUNT=30&I=270&J=162",
+    "consulta": "2026-12-16T15:13:12+01:00",
+    "sha256": "758cbe426c8a1bb038c1ffcec270808db8c01395c4a49a5ff3fc10e94b08d4aa"
   }
 }
