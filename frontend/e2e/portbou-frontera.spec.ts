@@ -21,6 +21,7 @@ for (const [id, ancho, bloqueo, operador, cuenta] of accesos) {
     if (await asa.isVisible()) await asa.click()
     await expect(page.getByTestId('tramo-vias')).toHaveText('Vía única')
     await expect(page.getByTestId('tramo-atributo-bloqueo')).toHaveText(bloqueo)
+    await expect(page.getByTestId('tramo-atributo-electrification')).toHaveText(ancho === 'estándar' ? '1,5 kV CC' : '3 kV CC')
     if (cobertura.reference_date === '2026-12-18') {
       const lista = page.getByTestId('lista-servicios').locator('li')
       await expect(lista).toHaveCount(cuenta)

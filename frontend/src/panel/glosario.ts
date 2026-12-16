@@ -103,7 +103,7 @@ const TERMINOS = {
   electrificacion: {
     nombre: 'Electrificación',
     breve:
-      'La forma en que la línea da corriente a los trenes eléctricos, por el cable que va sobre la vía (la catenaria). En España la alta velocidad usa 25.000 voltios en corriente alterna («25 kV») y la mayor parte de la red convencional, 3.000 voltios en corriente continua («3 kV CC»).',
+      'La forma en que la línea da corriente a los trenes eléctricos, por el cable que va sobre la vía (la catenaria). En España la alta velocidad usa 25.000 voltios en corriente alterna («25 kV») y la mayor parte de la red convencional, 3.000 voltios en corriente continua («3 kV CC»). La vía de ancho estándar que llega a Portbou desde Francia usa 1.500 voltios en corriente continua («1,5 kV CC»).',
   },
   ertms: {
     nombre: 'ERTMS',
