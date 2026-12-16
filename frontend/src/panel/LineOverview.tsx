@@ -6,6 +6,7 @@ import { AtlasLink } from '../app/AtlasLink'
 import { capasDe } from '../app/annotationLayers'
 import type { Selection } from '../app/state'
 import { formatDate, formatDayShort, formatKm, gaugeLabel, listaEs, sinVigencia } from '../app/state'
+import { fuentesDelTramo } from '../app/fuentes'
 import { PieFuente, Plegable } from './Plegable'
 import { ClaveEsquema } from './ClaveEsquema'
 import { StripDiagram } from './StripDiagram'
@@ -49,7 +50,7 @@ export function LineOverview({ notice, network, coverage, detail, lineId, onShow
   const parrafos = compact ? [entrada, ...resto].filter((p): p is string => Boolean(p)) : resto
   const cuts = annotations.filter((a) => a.line_id === line.id && a.segment_ids.length > 0)
   // El eje puede cambiar de fuente en mitad de la línea, como en la boca del Pertús.
-  const trazado = new Set([line.source_id, ...(detail?.line.id === line.id ? detail.segments.map((s) => s.source_id) : [])])
+  const trazado = new Set([line.source_id, ...(detail?.line.id === line.id ? detail.segments.flatMap(fuentesDelTramo) : [])])
   const dia = detail?.date
   const compatible = Boolean(dia && (!coverage?.reference_date || dia === coverage.reference_date))
   const counts = compatible ? detail?.counts ?? null : null

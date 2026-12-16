@@ -28,6 +28,35 @@
             41.3790068
           ],
           "to": [
+            2.8854094,
+            42.120275
+          ]
+        },
+        {
+          "source_id": "adif-tramos-v68",
+          "file": "raw/adif/tramos_2026-12-16.geojson.gz",
+          "adif_sections": [
+            "120500290"
+          ],
+          "from": [
+            2.8854094,
+            42.120275
+          ],
+          "to": [
+            2.8953879,
+            42.1460149
+          ],
+          "trim": true
+        },
+        {
+          "source_id": "osm-relation-11082425",
+          "file": "raw/osm/relation_11082425_lav_madrid_barcelona_frontera_2026-11-12.json",
+          "relation_id": 11082425,
+          "from": [
+            2.8953879,
+            42.1460149
+          ],
+          "to": [
             2.9293482,
             42.2963818
           ]

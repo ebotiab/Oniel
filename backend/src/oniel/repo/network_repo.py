@@ -263,6 +263,7 @@ def _segment(r: asyncpg.Record) -> SegmentOut:
         attributes=_geom(r["attributes"]),
         status=r["status"],
         source_id=r["source_id"],
+        other_geometry_source_ids=r["other_geometry_source_ids"],
     )
 
 
