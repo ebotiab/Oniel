@@ -60,6 +60,8 @@ test.describe('Elegir línea sin pestañas', () => {
     await convencional.click()
     await expect(nota).toBeVisible()
     await expect(nota).toContainText('ancho ibérico')
+    await expect(nota).toContainText('ancho estándar')
+    await expect(nota).toContainText('Portbou')
     await page.keyboard.press('Escape')
     await expect(nota).toBeHidden()
     await expect(convencional).toHaveAttribute('aria-expanded', 'false')

@@ -60,7 +60,9 @@ export const FICHA_RED = new RegExp(`^${escapar(recuentoDeLaRed)}`)
 /** La segunda cifra de la ficha de la red: «145 estaciones». */
 export const estacionesDeLaRed = `${miles(cobertura.station_count)} estaciones`
 
-const esAltaVelocidad = (l: LineSummary) => l.gauge_mm === 1435 || /alta velocidad/i.test(l.name)
+// Contraste independiente para las líneas de la lista. El ancho estándar de
+// Portbou y el ibérico del Eje Atlántico no determinan el tipo de línea.
+const esAltaVelocidad = (l: LineSummary) => l.id.startsWith('lav-') || l.id === 'eje-atlantico' || l.id === 'llers-frontera-pertus'
 
 export interface ZonaDeLista {
   zona: ZoneOut
