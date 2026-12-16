@@ -143,6 +143,8 @@ export interface SegmentOut {
   attributes?: Record<string, AttributeValue>
   status: 'disponible' | 'prevista'
   source_id: string | null
+  /** Otros planos que aportan una parte del trazado, sin cambiar la fuente de velocidad. */
+  other_geometry_source_ids?: string[]
 }
 
 export interface ConnectionOut {

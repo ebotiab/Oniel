@@ -124,6 +124,10 @@ class SegmentOut(BaseModel):
     attributes: dict[str, AttributeValue] = Field(default_factory=dict)
     status: Literal["disponible", "prevista"]
     source_id: str | None = None
+    #: Solo para tramos compuestos. El origen de la velocidad no cambia.
+    other_geometry_source_ids: list[str] = Field(
+        default_factory=list, exclude_if=lambda value: not value
+    )
 
 
 class ConnectionOut(BaseModel):

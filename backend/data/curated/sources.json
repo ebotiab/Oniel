@@ -4038,6 +4038,18 @@
       "coverage": "Original para el recorte del túnel del Pertús.",
       "notes": "Intersección del límite franco-español con el eje del tubo oriental en coordenadas ETRS89. Consulta WFS en https://www.ign.es/wfs-inspire/unidades-administrativas?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=au:AdministrativeBoundary&COUNT=500&BBOX=42.4,2.78,42.52,2.9,urn:ogc:def:crs:EPSG::4258",
       "file": "raw/ign/ign-frontera-pertus_2026-12-16.gml.gz"
+    },
+    {
+      "id": "adif-tramos-v68",
+      "name": "Tramos en servicio de Adif y Adif Alta Velocidad, edición de octubre de 2026 (V68)",
+      "publisher": "© Administrador de infraestructuras ferroviarias",
+      "url": "https://www.arcgis.com/home/item.html?id=4ec7c0fb3cab42b0b488d65e65eeb7aa",
+      "license": "© Administrador de infraestructuras ferroviarias. Cualquier uso con la mención de autoría indicada en la ficha",
+      "license_url": "https://www.arcgis.com/home/item.html?id=4ec7c0fb3cab42b0b488d65e65eeb7aa",
+      "retrieved_on": "2026-12-16",
+      "coverage": "Ejes ferroviarios y extremos de los tramos según la tramificación común. En la línea 050 se toma el interior del túnel del tramo 120500290, entre Girona y Figueres-Vilafant.",
+      "notes": "Servicio geográfico de Adif. Se conservan las 1.176 entidades de la consulta en WGS84. La geometría bajo tierra es una referencia cartográfica. No acredita velocidades ni la ubicación de cada una de las vías. Consulta original en https://services7.arcgis.com/XTupIrLX53AjaJqO/arcgis/rest/services/Tramos_en_servicio_Adif_p%C3%BAblico/FeatureServer/0/query?where=1%3D1&outFields=*&orderByFields=FID&returnGeometry=true&outSR=4326&geometryPrecision=7&f=geojson",
+      "file": "raw/adif/tramos_2026-12-16.geojson.gz"
     }
   ]
 }

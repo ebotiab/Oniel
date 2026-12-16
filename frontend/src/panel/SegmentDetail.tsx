@@ -9,6 +9,7 @@ import { coste, fraseTramo, porLineas, trenes } from '../app/alternativas'
 import { horarioIncompleto, formatDate, formatKm, lineKind, listaEs, notaNoOficial, shortStop } from '../app/state'
 import { AnnotationNotice } from './AnnotationNotice'
 import { KindBadge } from './KindBadge'
+import { fuentesDelTramo } from '../app/fuentes'
 import { PieFuente, Plegable } from './Plegable'
 import { FilasAtributos, FuentesAtributos } from './SegmentAttributes'
 import { StationClosureLinks } from './StationClosureLinks'
@@ -133,8 +134,8 @@ export function SegmentDetail({ notice, segment, network, sources, operators, re
           La velocidad habitual es la que Oniel usa para
           estimar la hora de paso de los trenes que no paran en el tramo.
         </p>
-        <PieFuente de="del trazado" sources={[sources.find((s) => s.id === segment.source_id)]} />
-        <FuentesAtributos segment={segment} line={line} sources={sources} trazado={segment.source_id} />
+        <PieFuente de="del trazado" sources={fuentesDelTramo(segment).map((id) => sources.find((s) => s.id === id))} />
+        <FuentesAtributos segment={segment} line={line} sources={sources} trazado={segment.other_geometry_source_ids?.length ? null : segment.source_id} />
         {alternativa && alternativa.trains > 0 && (
           <section data-testid="tramo-alternativa-detalle">
             <p className="sobre">Si este tramo se cortara</p>

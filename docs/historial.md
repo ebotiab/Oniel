@@ -144,3 +144,5 @@ Entre el 8 y el 10 de noviembre de 2026 se fusionaron catorce PR, una por tarea:
 - **16 de diciembre de 2026 · #360.** La alta velocidad de Figueres sigue desde Llers hasta la frontera dentro del túnel del Pertús. La ficha de la sección internacional distingue el cambio de gestor de la frontera y cuenta los AVE y TGV en ambos sentidos, con la misma hora de paso estimada a un lado y a otro de Llers.
 
 - **16 de diciembre de 2026 · #370.** Los ocho Avant de refuerzo entre Madrid y Ciudad Real de los días 15 y 16 se cuentan por Alcázar de San Juan y Manzanares, en los dos sentidos. El [apartado de diciembre](datos.md#el-fichero-del-16-de-diciembre-de-2026) distingue el autobús a Puertollano y detalla la diferencia de ocho minutos entre el plan y el horario del 35824.
+
+- **16 de diciembre de 2026 · #379.** La línea de alta velocidad de Barcelona a Figueres sigue el eje de Adif bajo un túnel al norte de Girona. La ficha de un tramo que usa más de un plano cita cada uno de ellos, aunque el cambio esté entre dos estaciones.

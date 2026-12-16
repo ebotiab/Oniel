@@ -16,13 +16,14 @@ from oniel.gtfs.trips import (
     route_for_trip,
     select_trips_for_spec,
 )
-from oniel.network.build import BuiltNetwork, build_network
+from oniel.network.build import BuiltNetwork, build_network, other_geometry_sources
 from oniel.network.spec import NetworkSpec, load_network_spec, load_sources
 from oniel.sim.passes import LineSegment, SegmentPass, resolve_passes
 from oniel.validate import loaded_line
 
 LINE = "lav-barcelona-figueres"
 RELATION = "osm-relation-11082425"
+ADIF = "adif-tramos-v68"
 WIKIPEDIA = "wikipedia-lav-madrid-barcelona"
 MAP = "adif-declaracion-red-2026-mapas"
 SANTS, GIRONA, FIGUERES, PERPIGNAN = "71801", "79300", "04307", "87374"
@@ -72,17 +73,20 @@ def _short(passes: list[SegmentPass]) -> list[str]:
 
 
 def test_the_geometry_runs_from_sants_to_the_owner_change(line: BuiltNetwork) -> None:
-    """Un solo trozo de la relación de Madrid a la frontera: de Barcelona-Sants al punto en que
-    la vía pasa de Adif a la sociedad de la sección internacional, sin saltos."""
+    """De Barcelona-Sants al cambio de gestor, con el eje de Adif entre las dos bocas."""
     coords = line.line.polyline.coords
     assert haversine_km(coords[0], (2.1400042, 41.3790068)) < 0.05
     assert coords[-1] == (2.9293482, 42.2963818)
-    assert [p.source_id for p in line.line.part_spans] == [RELATION]
-    assert not line.line.gaps_km and not line.line.joins_km
+    assert [p.source_id for p in line.line.part_spans] == [RELATION, ADIF, RELATION]
+    assert not line.line.gaps_km
+    assert line.line.joins_km == pytest.approx([0.00357, 0.00220], abs=0.00005)
+    assert max(line.line.joins_km) < 0.004
+    assert (2.8854094, 42.120275) in coords
+    assert (2.8953879, 42.1460149) in coords
     # La relación rebasa 254 m el límite de gestión de Adif. Los tramos acaban en 04313.
     assert line.line.polyline.length_km == pytest.approx(132.6, abs=0.1)
     assert line.spec.line.reference_length_km == 131.355
-    assert line.length_km == pytest.approx(132.36, abs=0.05)
+    assert line.length_km == pytest.approx(132.350, abs=0.001)
     assert line.node(LIMIT).spec.adif_code == "04313"
 
 
@@ -145,6 +149,20 @@ def test_kilometre_points_continue_those_of_the_madrid_line(line: BuiltNetwork) 
     assert deltas[LIMIT] == pytest.approx(1.01, abs=0.05)
 
 
+def test_dos_planos_dentro_de_un_solo_tramo(line: BuiltNetwork) -> None:
+    """El punto medio queda fuera del túnel. Aun así se acredita el plano del interior."""
+    first, tunnel, last = line.line.part_spans
+    assert tunnel.km_to - tunnel.km_from == pytest.approx(2.985, abs=0.001)
+    assert other_geometry_sources(line.line, 0, tunnel.km_from, RELATION) == []
+    assert other_geometry_sources(line.line, tunnel.km_to, last.km_to, RELATION) == []
+    assert other_geometry_sources(line.line, first.km_from, last.km_to, ADIF) == [RELATION]
+    assert [
+        (s.id, s.source_id, s.other_geometry_source_ids)
+        for s in line.segments
+        if s.other_geometry_source_ids
+    ] == [(f"{LINE}:girona:figueres-vilafant", RELATION, [ADIF])]
+
+
 def test_double_track_and_the_speeds_of_the_osm_ways(line: BuiltNetwork) -> None:
     assert [s.id.removeprefix(f"{LINE}:") for s in line.segments] == ALL_SEGMENTS
     assert all(s.tracks == 2 for s in line.segments)
@@ -167,9 +185,13 @@ def test_signalling_as_the_map_draws_it(line: BuiltNetwork) -> None:
 
 def test_sources_and_operators_are_registered(spec: NetworkSpec) -> None:
     sources = {s.id: s for s in load_sources(SOURCES)}
-    (part,) = spec.line.geometry_source.parts
-    assert part.source_id == RELATION and sources[RELATION].license == "ODbL 1.0"
-    assert sources[RELATION].file == part.file and (DATA_DIR / part.file).exists()
+    first, tunnel, last = spec.line.geometry_source.parts
+    assert tunnel.adif_sections == ["120500290"] and tunnel.trim
+    assert first.to_point == tunnel.from_point and tunnel.to_point == last.from_point
+    assert first.source_id == last.source_id == RELATION and sources[RELATION].license == "ODbL 1.0"
+    assert tunnel.source_id == ADIF and sources[ADIF].publisher.startswith("© Administrador")
+    for part in (first, tunnel, last):
+        assert sources[part.source_id].file == part.file and (DATA_DIR / part.file).exists()
     nodes = sources["osm-instalaciones-lav-barcelona-figueres"]
     assert nodes.file == "raw/osm/adif_facility_nodes_lav_barcelona_figueres_2026-11-18.json"
     assert (DATA_DIR / nodes.file).exists()

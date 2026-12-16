@@ -232,8 +232,8 @@ async def _replace_nodes_and_segments(conn: asyncpg.Connection, net: BuiltNetwor
     await conn.executemany(
         """
         INSERT INTO segments (id, line_id, seq, from_node_id, to_node_id, km_from, km_to, length_km, max_speed_kmh,
-                              typical_speed_kmh, tracks, status, geometry, source_id)
-        VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14)
+                              typical_speed_kmh, tracks, status, geometry, source_id, other_geometry_source_ids)
+        VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15)
         """,
         [
             (
@@ -251,6 +251,7 @@ async def _replace_nodes_and_segments(conn: asyncpg.Connection, net: BuiltNetwor
                 net.spec.line.status,
                 {"type": "LineString", "coordinates": round_coords(s.coords)},
                 s.source_id,
+                s.other_geometry_source_ids,
             )
             for s in net.segments
             if not s.to_node.spec.segment_owner
