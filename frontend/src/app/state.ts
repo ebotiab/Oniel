@@ -1,4 +1,4 @@
-import type { LineSummary, SegmentOut } from '../data/types.ts'
+import type { CoverageOut, LineSummary, SegmentOut } from '../data/types.ts'
 import { annotationLayer, layerByRoute } from './annotationLayers.ts'
 import { scenarioFromCode } from '../routing/scenario.ts'
 import type { Franja } from './meta.ts'
@@ -238,6 +238,11 @@ const SHORT_STOP_NAMES: Record<string, string> = {
 export function shortStop(name: string | null | undefined): string {
   if (!name) return ''
   return SHORT_STOP_NAMES[name] ?? name
+}
+
+/** Operadores sin horario disponible el día de referencia. */
+export function sinVigencia(coverage: CoverageOut | null) {
+  return [...new Set(coverage?.unavailable_datasets?.flatMap((d) => d.operator_id ? [d.operator_id] : []))]
 }
 
 /** «Iryo», «Iryo y Ouigo», «Renfe, Iryo y Ouigo». */

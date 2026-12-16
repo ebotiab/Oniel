@@ -1,7 +1,8 @@
 import type { ReactNode } from 'react'
 
-import { formatCount, networkCount } from '../app/state'
+import { formatCount, networkCount, sinVigencia } from '../app/state'
 import type { AnnotationOut, CoverageOut, NetworkOut } from '../data/types'
+import { TimetableNotice } from './TimetableNotice'
 import { capasDe } from '../app/annotationLayers'
 import { LineList } from './LineList'
 
@@ -44,6 +45,7 @@ export function NetworkOverview({ notice, network, coverage, annotations, onPick
         </p>
       </div>
       {notice}
+      {coverage && <TimetableNotice ids={sinVigencia(coverage)} operators={coverage.operators} date={coverage.reference_date} />}
       <h3 className="subtitulo">Líneas</h3>
       <LineList lines={network.lines} nodes={network.nodes} segments={tramos} notes={notas} onPick={onPickLine} onHighlight={onHighlightLines} />
     </section>

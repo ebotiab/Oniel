@@ -1,8 +1,9 @@
 import type { ReactNode } from 'react'
 
 import type { AnnotationOut, CoverageOut, NetworkOut, Source } from '../data/types'
+import { TimetableNotice } from './TimetableNotice'
 import type { ApiStatus } from '../data/api'
-import { annotationHref, bypassesOf, formatCount, formatDate, formatKm, lineLabel, lineKind, listaEs, mainLines, notaNoOficial, parentOf, routePath } from '../app/state'
+import { annotationHref, bypassesOf, formatCount, formatDate, formatKm, lineLabel, lineKind, listaEs, mainLines, notaNoOficial, parentOf, routePath, sinVigencia } from '../app/state'
 import { SITIO } from '../app/meta'
 import { ANNOTATION_LAYERS } from '../app/annotationLayers'
 import { formatDateLong, lugar } from '../app/annotations'
@@ -101,6 +102,7 @@ export function CoveragePage({ today, coverage, network, annotations, status, on
     // primero los que tienen horarios cargados de una fuente oficial, después los de una
     // compilación no oficial y, al final, los que no los publican
     .sort((a, b) => ordenHorarios(a.timetable) - ordenHorarios(b.timetable))
+  const caducados = sinVigencia(coverage)
   const sinHorarios = operadores.filter((o) => o.timetable === 'no_publicado').map((o) => o.name)
   const noOficiales = operadores.filter((o) => o.timetable === 'no_oficial').map((o) => o.name)
   const capas = ANNOTATION_LAYERS.map((capa) => ({ capa, vigentes: annotations.filter((a) => a.kind === capa.kind) }))
@@ -115,7 +117,7 @@ export function CoveragePage({ today, coverage, network, annotations, status, on
   ]
   // De quién son los horarios y con qué licencia los publica: lo dice la fuente de cada operador cargado.
   const conHorarios = operadores
-    .filter((o) => o.timetable === 'cargado')
+    .filter((o) => o.timetable === 'cargado' && !caducados.includes(o.id))
     .map((o) => ({ nombre: o.name, licencia: coverage.sources.find((f) => f.id === o.source_id)?.license ?? null }))
   // El ejemplo de cita usa la línea más larga de las cargadas.
   const lineaDeEjemplo = mainLines(coverage.lines).reduce<(typeof coverage.lines)[number] | undefined>((a, l) => (a && a.length_km >= l.length_km ? a : l), undefined)
@@ -144,11 +146,12 @@ export function CoveragePage({ today, coverage, network, annotations, status, on
           ))}
         </dl>
         <p className="cobertura-nota" data-testid="cobertura-validez">
-          Horarios válidos del {coverage.feed_start ? formatDate(coverage.feed_start) : '–'} al {coverage.feed_end ? formatDate(coverage.feed_end) : '–'}.
+          {caducados.length ? 'Cobertura parcial de horarios' : 'Horarios válidos'} del {coverage.feed_start ? formatDate(coverage.feed_start) : '–'} al {coverage.feed_end ? formatDate(coverage.feed_end) : '–'}.
           {status === 'ausente' ? ' Esta vista previa muestra una instantánea estática; la simulación necesita el servidor.' : ''}
           {status === 'buscando' ? ' El servidor se está despertando; hasta que responda se muestra la instantánea estática.' : ''}
         </p>
 
+        <TimetableNotice ids={caducados} operators={operadores} date={coverage.reference_date} />
         <nav className="pagina-indice" aria-label="Índice de la página" data-testid="cobertura-indice">
           <p className="pagina-indice-rotulo">En esta página</p>
           <ul>
@@ -214,13 +217,16 @@ export function CoveragePage({ today, coverage, network, annotations, status, on
             {operadores.map((o) => {
               const source = coverage.sources.find((s) => s.id === o.source_id)
               const dataset = coverage.datasets?.find((d) => d.operator_id === o.id)
+              const anterior = coverage.unavailable_datasets?.find((d) => d.operator_id === o.id)
               const cargado = o.timetable !== 'no_publicado'
               return (
                 <div key={o.id} data-testid={`operador-${o.id}`}>
                   <dt>{o.name}</dt>
                   <dd>
                     <p className="operador-estado">
-                      {cargado
+                      {anterior && !dataset
+                        ? `Horario no disponible para el día de referencia. El último horario cubre del ${formatDateLong(anterior.valid_from)} al ${formatDateLong(anterior.valid_to)}. Se conserva en el histórico.`
+                        : cargado
                         ? `${o.timetable === 'no_oficial' ? 'Horarios cargados de una compilación no oficial, que no publica el operador' : 'Horarios cargados'}${dataset ? `, válidos del ${formatDateLong(dataset.valid_from)} al ${formatDateLong(dataset.valid_to)}` : ''}.`
                         : 'No publica sus horarios en un formato abierto: sus trenes no están cargados ni contados.'}
                     </p>

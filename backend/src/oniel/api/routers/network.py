@@ -7,6 +7,7 @@ from fastapi import APIRouter, HTTPException, Query
 
 from oniel.api.deps import ConnectionDep
 from oniel.domain.annotations import ANNOTATION_KINDS
+from oniel.domain.availability import missing_ids, unavailable
 from oniel.domain.schemas import (
     AnnotationOut,
     CoverageOut,
@@ -16,7 +17,7 @@ from oniel.domain.schemas import (
     NetworkOut,
     Source,
 )
-from oniel.repo import network_repo, services_repo
+from oniel.repo import datasets_repo, network_repo, services_repo
 
 router = APIRouter(tags=["red"])
 
@@ -106,5 +107,9 @@ async def get_segment_counts(
     return {
         "date": day.isoformat(),
         "counts": await services_repo.daily_counts(conn, day),
+        "missing_operator_ids": missing_ids(
+            unavailable(await datasets_repo.fetch_datasets(conn), day),
+            (o.id for o in await network_repo.fetch_operators(conn)),
+        ),
         "by_operator": await services_repo.daily_counts_by_operator(conn, day),
     }
