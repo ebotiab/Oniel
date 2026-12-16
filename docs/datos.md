@@ -1420,7 +1420,7 @@ Con `aside` sobran cuatro reglas de recorrido, que se retiraron: las tres que ha
 
 El comparador permite pasar directamente de la línea de Madrid a la de Cáceres en Arroyo. Entre Mérida y Badajoz el camino por el enlace de Aljucén a La Garrovilla mide 58,9 km.
 
-Las demás conexiones a trazos son las líneas que no se cargan: de Cáceres a Valencia de Alcántara, de Badajoz a Elvas, de Mérida a Zafra y Sevilla y de Mérida a Ciudad Real por Cabeza del Buey y Puertollano.
+Las demás conexiones a trazos son las líneas que no se cargan: de Cáceres a Valencia de Alcántara, de Mérida a Zafra y Sevilla y de Mérida a Ciudad Real por Cabeza del Buey y Puertollano.
 
 **La vía paralela entre La Garrovilla y la bifurcación San Nicolás.** En ese trecho la vía nueva de la línea 026 corre junto a la vía antigua de la línea 520, sin electrificar, en la que están los apeaderos. Oniel las enseña como una sola línea: Garrovilla-Las Vegas, Montijo, Montijo-El Molino y Guadiana son nodos de la línea de alta velocidad, y los trenes que paran en ellos cuentan en sus tramos. La descripción de la línea lo dice. No se distingue qué tren va por cada vía.
 
