@@ -2,6 +2,7 @@ import { expect, test, type Page } from '@playwright/test'
 import type { Map as MapLibreMap } from 'maplibre-gl'
 
 import { IBERIA_BOUNDS, IBERIA_BOUNDS_MOVIL, SPAIN_BOUNDS } from '../src/map/bounds.ts'
+import { indice as instantanea } from './instantanea.ts'
 import { abrirLinea } from './navegar.ts'
 
 // El visor expone el mapa en window.__onielMap en desarrollo, que es como lo arranca Playwright.
@@ -155,20 +156,37 @@ async function encuadre(page: Page) {
   return page.evaluate(() => (globalThis as unknown as ConMapa).__onielMap!.getBounds().toArray() as [[number, number], [number, number]])
 }
 
-/**
- * El encuadre enseña la vía única de punta a punta: de Badajoz, al oeste, al enlace de La Feredat,
- * junto a Tarragona, al este, y del paso por Loja, al sur, a las puertas de León, al norte. No es
- * el de la red entera: Barcelona, de vía doble, queda fuera por el este. Hacia el norte no se acota:
- * en el móvil el lienzo es alto, sigue por detrás de la hoja y, con seis grados de vía única a lo
- * ancho, pasa de los Pirineos.
- */
+/** La vía única ya llega hasta Portbou. La caja se contrasta en píxeles para
+ * comprobar que se ajusta al hueco de la pantalla al cambiar de extremos. */
 async function encuadraLaViaUnica(page: Page) {
-  await expect
-    .poll(async () => {
-      const [[oeste, sur], [este, norte]] = await encuadre(page)
-      return oeste < -6.98 && este > 1.15 && sur < 37.12 && norte > 42.53 && este < 2
-    })
-    .toBe(true)
+  const puntos = instantanea.segment_features.features.flatMap((f) =>
+    f.properties.tracks === 1 && f.geometry.type === 'LineString' ? f.geometry.coordinates : [],
+  )
+  const longitudes = puntos.map((p) => p[0]!)
+  const latitudes = puntos.map((p) => p[1]!)
+  const oeste = Math.min(...longitudes)
+  const este = Math.max(...longitudes)
+  const sur = Math.min(...latitudes)
+  const norte = Math.max(...latitudes)
+  expect(oeste).toBeLessThan(-6.98)
+  expect(este).toBeGreaterThan(3.15)
+  expect(sur).toBeLessThan(37.12)
+  expect(norte).toBeGreaterThan(42.53)
+  await expect.poll(() => page.evaluate(({ oeste, este, sur, norte }) => {
+    const map = (globalThis as unknown as ConMapa).__onielMap!
+    if (map.isMoving()) return false
+    const { x: izquierda, y: arriba } = map.project([oeste, norte])
+    const { x: derecha, y: abajo } = map.project([este, sur])
+    const ancho = map.getCanvas().clientWidth
+    const alto = map.getCanvas().clientHeight
+    const movil = ancho < 700
+    // Ningún extremo se pierde detrás del panel. Al menos uno de los dos
+    // ejes debe aprovechar el espacio hasta el margen, con dos píxeles de tolerancia.
+    const lateral = movil ? 24 : 60
+    const superior = movil ? 64 : 80
+    const cabe = izquierda >= (movil ? 0 : 440) && derecha <= ancho && arriba >= 0 && abajo <= alto
+    return cabe && (Math.abs(ancho - derecha - lateral) < 2 || Math.abs(arriba - superior) < 2)
+  }, { oeste, este, sur, norte })).toBe(true)
 }
 
 test.describe('Trazo de la vía', () => {

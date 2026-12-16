@@ -150,12 +150,20 @@ def product_name(label: str) -> str:
     return PRODUCT_NAMES.get(label, label)
 
 
+def _route_product(route: dict[str, str]) -> str:
+    """En la SNCF el nombre corto es el código de línea y no el producto del tren."""
+    short = route.get("route_short_name")
+    name = route.get("route_long_name", "")
+    if route.get("agency_id") == "1187" and route.get("route_type") == "2":
+        if short == "802A" and name == "Paris - Espagne TGV":
+            return "TGV"
+        if short in {"K3", "K8", "P13"} and "Port Bou Frontiere" in name:
+            return "TER"
+    return product_name(short or name or "")
+
+
 def _route_products(routes: Iterable[dict[str, str]]) -> set[str]:
-    return {
-        product_name(label)
-        for route in routes
-        if (label := route.get("route_short_name") or route.get("route_long_name"))
-    }
+    return {label for route in routes if (label := _route_product(route))}
 
 
 def feed_products(path: Path) -> set[str]:
@@ -213,6 +221,7 @@ def read_feed(
     ``stop_id_aliases`` se cambian por el código de Adif los que el fichero trae con otro.
     """
     from oniel.gtfs.changes import keep_rail
+    from oniel.gtfs.regional import supplement
     from oniel.gtfs.variants import merge_same_day_trips
 
     aliases = stop_id_aliases or {}
@@ -243,7 +252,7 @@ def read_feed(
                 route_id=r["route_id"],
                 service_id=r["service_id"],
                 train_number=train_number(r.get(train_number_field) or r["trip_id"], product),
-                product=product_name(product),
+                product=_route_product(route),
             )
         for r in _rows(zf, "stop_times.txt"):
             trip = trips.get(r["trip_id"])
@@ -281,6 +290,9 @@ def read_feed(
         if change.additional_call and change.additional_call.stop_id not in stops:
             raise ValueError(f"Parada adicional desconocida: {change.additional_call.stop_id}")
     keep_rail(feed.trips, trip_changes, feed.service_dates)
+    for change in trip_changes:
+        if change.regional_offer:
+            supplement(feed, path, change.trip_ids[0], change.regional_offer)
     feed.merged_train_numbers = merge_same_day_trips(feed)
     return feed
 

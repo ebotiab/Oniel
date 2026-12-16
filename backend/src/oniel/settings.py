@@ -87,6 +87,8 @@ class Settings(BaseSettings):
         "llers-frontera-pertus",
         "tortosa-l-aldea",
         "salou-tarragona",
+        "portbou-iberico",
+        "portbou-estandar",
     ]
 
 

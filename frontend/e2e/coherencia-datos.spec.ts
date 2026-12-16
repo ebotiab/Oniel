@@ -15,7 +15,9 @@ test('la instantánea mantiene máximas, longitudes y fuentes coherentes en toda
       expect(segment.attributes?.tracks.source_id, segment.id).toBeTruthy()
       expect(segment.attributes?.tracks.checked_on, segment.id).toMatch(/^\d{4}-\d{2}-\d{2}$/)
       const power = segment.attributes?.electrification?.value ?? line.electrification
-      if (power !== null) expect(['Sin electrificar', '3 kV CC', '25 kV 50 Hz'], segment.id).toContain(power)
+      // La vía de SNCF hasta Portbou conserva la tensión francesa al cruzar la frontera.
+      if (line.id === 'portbou-estandar') expect(power, segment.id).toBe('1,5 kV CC')
+      else if (power !== null) expect(['Sin electrificar', '3 kV CC', '25 kV 50 Hz'], segment.id).toContain(power)
     }
   }
 })

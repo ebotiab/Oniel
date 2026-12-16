@@ -1,0 +1,167 @@
+{
+  "line": {
+    "id": "portbou-iberico",
+    "name": "Línea de Portbou a la frontera en ancho ibérico",
+    "short_name": "270",
+    "sort_order": 63,
+    "zone": "cataluna",
+    "mode": "ferrocarril",
+    "infrastructure_manager": "adif",
+    "gauge_mm": 1668,
+    "electrification": "3 kV CC",
+    "max_speed_kmh": 40,
+    "tracks": 1,
+    "reference_length_km": 1.198,
+    "status": "disponible",
+    "description": "Los regionales de la R11 que siguen viaje después de Portbou cruzan la frontera dentro del túnel de los Belitres. La parada siguiente es Cerbère, la primera del lado francés. Los trenes de regreso también usan esta vía.\n\nLa vía de ancho ibérico es la continuación de la línea de Barcelona a Portbou. A su lado, los regionales franceses cruzan el mismo túnel por la vía de ancho estándar.",
+    "geometry_source": {
+      "source_id": "osm-portbou-iberico",
+      "parts": [
+        {
+          "source_id": "osm-portbou-iberico",
+          "file": "raw/osm/portbou-iberico_2026-12-16.geojson",
+          "geojson_id": "portbou-iberico",
+          "from": [
+            3.1578485,
+            42.4247273
+          ],
+          "to": [
+            3.159369381,
+            42.434888553
+          ]
+        }
+      ]
+    },
+    "verification_source_id": "adif-tramos-v68",
+    "pk_origin_km": 273.1
+  },
+  "nodes": [
+    {
+      "id": "portbou",
+      "name": "Portbou",
+      "kind": "estacion",
+      "shared": true,
+      "position": {
+        "lon": 3.1580125,
+        "lat": 42.4247982
+      }
+    },
+    {
+      "id": "frontera-portbou-iberico",
+      "name": "Frontera de Portbou en ancho ibérico",
+      "kind": "referencia",
+      "position": {
+        "lon": 3.159369381,
+        "lat": 42.434888553
+      },
+      "source_id": "ign-frontera-portbou",
+      "description": "Punto del túnel de los Belitres donde la vía de ancho ibérico pasa de España a Francia. La estación francesa más cercana es Cerbère."
+    }
+  ],
+  "operators": [
+    {
+      "id": "adif",
+      "name": "Adif / Adif Alta Velocidad",
+      "role": "administrador_infraestructura",
+      "source_id": "adif-mapa-red"
+    },
+    {
+      "id": "renfe",
+      "name": "Renfe Viajeros",
+      "role": "operador",
+      "source_id": "renfe-gtfs-av-ld-md"
+    }
+  ],
+  "connections": [
+    {
+      "id": "portbou-iberico-cerbere",
+      "node_id": "frontera-portbou-iberico",
+      "name": "Vía de ancho ibérico hacia Cerbère",
+      "towards": "Cerbère",
+      "status": "no_cargada",
+      "sketch": [
+        [
+          3.159369381,
+          42.434888553
+        ],
+        [
+          3.163403,
+          42.441773
+        ]
+      ]
+    }
+  ],
+  "attribute_sections": [
+    {
+      "attribute": "tracks",
+      "from_node": "portbou",
+      "to_node": "frontera-portbou-iberico",
+      "value": 1,
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-16",
+      "note": "Una vía de ancho ibérico. La del otro ancho comparte el túnel."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "portbou",
+      "to_node": "frontera-portbou-iberico",
+      "value": 40,
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-16",
+      "note": "El mapa 3 indica 40 km/h hasta el PK 274,3."
+    },
+    {
+      "attribute": "proteccion_tren",
+      "from_node": "portbou",
+      "to_node": "frontera-portbou-iberico",
+      "value": "sin_dato_publicado",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-16",
+      "note": "En el mapa 4 la marca de radio no indica el sistema de protección del tren."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "portbou",
+      "to_node": "frontera-portbou-iberico",
+      "value": "bau",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-16",
+      "note": "BAU en el mapa 4 de Adif."
+    },
+    {
+      "attribute": "mando",
+      "from_node": "portbou",
+      "to_node": "frontera-portbou-iberico",
+      "value": "sin_ctc",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-16",
+      "note": "El rótulo BAU no lleva CTC."
+    }
+  ],
+  "corridor_filter": {
+    "description": "Solo los trenes que paran a ambos lados de la frontera y cumplen la regla de paso de ancho ibérico.",
+    "min_node_stops": 2
+  },
+  "route_overrides": [
+    {
+      "id": "portbou-cerbere-iberico",
+      "description": "Los regionales de ancho ibérico entre Portbou y Cerbère usan esta vía en ambos sentidos. El recorrido termina en la frontera.",
+      "consecutive_stop_ids": [
+        "79315",
+        "79316"
+      ],
+      "from_stop_id": "79315",
+      "to_stop_id": "79316"
+    }
+  ],
+  "stop_mappings": {
+    "79315": {
+      "node": "portbou"
+    },
+    "79316": {
+      "exits": [
+        "frontera-portbou-iberico"
+      ]
+    }
+  }
+}

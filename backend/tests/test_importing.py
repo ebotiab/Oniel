@@ -138,6 +138,7 @@ async def test_import_all_skips_when_nothing_changed(capfire: CaptureLogfire) ->
             + 12  # los regionales de Madrid-Chamartín a Sigüenza, que entran con el túnel de Atocha a Chamartín
             + 6  # los Intercity de Vitoria a San Sebastián que añade Vitoria–Irún
             + 10  # viajes de Albacete hacia Hellín
+            + 19  # regresos de Cerbère a Portbou
         )
         # misma huella: se salta sin tocar la base
         second = await run(if_changed=True)
@@ -206,6 +207,7 @@ async def test_import_all_skips_when_nothing_changed(capfire: CaptureLogfire) ->
             + 12  # los regionales de Madrid-Chamartín a Sigüenza, que entran con el túnel de Atocha a Chamartín
             + 6  # los Intercity de Vitoria a San Sebastián que añade Vitoria–Irún
             + 10  # viajes de Albacete hacia Hellín
+            + 19  # regresos de Cerbère a Portbou
         )
     )
     assert runs[0]["lines"] == len(SPECS) and runs[0]["snapshot_exported"] is False

@@ -1,7 +1,7 @@
 """La línea convencional Barcelona – Girona – Portbou (la 270 de Adif, precedida por el túnel de
 Aragó desde Barcelona-Sants): sale de Sants, como la alta velocidad de Figueres, y llega a la
 frontera por Granollers, Maçanet-Massanes, Girona y Figueres. Comparte con la alta velocidad las
-estaciones de Barcelona-Sants y de Girona; la línea del Maresme y la continuación a Cerbère salen
+estaciones de Barcelona-Sants y de Girona. La línea del Maresme sale
 a trazos."""
 
 from __future__ import annotations
@@ -127,7 +127,6 @@ def test_nodes_stations_and_dashed_lines(line: BuiltNetwork) -> None:
     assert line.node("portbou").spec.adif_code == PORTBOU
     assert {c.id: c.node_id for c in line.spec.connections} == {
         "conv-macanet-maresme": "macanet-massanes",
-        "conv-portbou-cerbere": "portbou",
     }
     for c in line.spec.connections:
         node = line.node(c.node_id).spec.position
@@ -242,4 +241,10 @@ def test_stops_map_to_their_nodes_and_cerbere_leaves_by_portbou(spec: NetworkSpe
     sm = spec.stop_mappings
     for node in spec.nodes:
         assert node.adif_code and sm[node.adif_code].node == node.id
-    assert sm[CERBERE].exits == ["portbou"] and not sm[CERBERE].via
+    assert sm[CERBERE].exits == ["portbou"]
+    (via,) = sm[CERBERE].via
+    assert (via.line, via.node, via.external_exit) == (
+        "portbou-iberico",
+        "portbou",
+        "frontera-portbou-iberico",
+    )
