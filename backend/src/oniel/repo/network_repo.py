@@ -65,16 +65,16 @@ def coverage_notice(
     unofficial = [o.name for o in operators if o.timetable == "no_oficial" and o.id not in gaps]
     # Un baipás o un enlace es parte de la línea de la que cuelga: no se nombra aparte.
     names = [
-        line.name[0].lower() + line.name[1:]
+        ("el " if line.name.startswith("Ramal ") else "la ") + line.name[0].lower() + line.name[1:]
         for line in lines
         if line.bypass_of is None and line.link_of is None
     ]
     if not names:
         listed = "ninguna línea todavía"
     elif len(names) == 1:
-        listed = f"únicamente la {names[0]}"
+        listed = f"únicamente {names[0]}"
     else:
-        listed = "la " + ", la ".join(names[:-1]) + f" y la {names[-1]}"
+        listed = _listed(names)
     absent = (
         f" No están los trenes de {_listed(missing)}, que no publica"
         f"{'n' if len(missing) > 1 else ''} sus horarios en un formato abierto."
@@ -95,8 +95,8 @@ def coverage_notice(
         else f" Los horarios son los publicados por {published} y no reflejan interrupciones ni"
     )
     return (
-        f"Esta versión de Oniel carga {listed}, con los servicios de {_listed(loaded)} que las"
-        f" recorren.{absent}{origin}"
+        f"Esta versión de Oniel carga {listed}, con los servicios de {_listed(loaded)} que"
+        f" circulan por esta red.{absent}{origin}"
         " alteraciones del servicio; las interrupciones que Oniel conoce se señalan aparte, con"
         " su fuente y la fecha en que se comprobaron."
     )

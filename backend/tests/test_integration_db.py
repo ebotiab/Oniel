@@ -321,6 +321,12 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
     assert gtfs1["lines"]["barcelona-girona-portbou"]["trips"] == 117
     assert gtfs1["lines"][LAV_FIGUERES]["passes"] == {"estimado": 1094, "publicado": 208}
     assert gtfs1["lines"][LAV_FIGUERES]["route_overrides"] == {}
+    tortosa = gtfs1["lines"]["tortosa-l-aldea"]
+    assert tortosa["trips"] == 42
+    assert tortosa["passes"] == {"estimado": 68, "publicado": 16}
+    salou = gtfs1["lines"]["salou-tarragona"]
+    assert salou["trips"] == 6
+    assert salou["passes"] == {"publicado": 6}
     perthus = gtfs1["lines"]["llers-frontera-pertus"]
     assert perthus["trips"] == 54
     assert perthus["passes"] == {"estimado": 108}
@@ -565,6 +571,7 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
         + 1  # la línea de Haro
         + 2  # Pamplona–Altsasu y su enlace hacia Vitoria
         + 1  # sección internacional de Llers a la frontera del Pertús
+        + 2  # ramales de Tortosa y Salou-Port Aventura
     )
     # los 9 y los 8 son los tramos de la línea de Albacete a Alicante y de la de Monforte del Cid
     # a Murcia; los 35, los de la de Valencia a Camp de Tarragona; los 5, la de Madrid a
@@ -622,6 +629,7 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
         + 2  # la 842 y la división de la 822
         + 6  # cinco tramos de Pamplona a Altsasu y el enlace hacia Vitoria
         + 2  # Llers, boca sur y frontera del Pertús
+        + 3  # dos tramos de Tortosa y uno de Salou
     )
     assert c["services"] == trips + 47 + 22
     # (los 267 de la convencional son los de los trenes de la línea de Extremadura entre
@@ -646,6 +654,7 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
     renfe_passes += 1733 + 1081  # la de Sevilla a Cádiz
     renfe_passes += 1094 + 208  # la de Barcelona a Figueres
     renfe_passes += 2 * 54  # dos tramos de la I001 para los internacionales
+    renfe_passes += 2 * 42 + 6  # 620 y 630
     # los 132 Avant de Toledo: 4 tramos en la de Sevilla y el del ramal; los 11 AVE de Huesca
     renfe_passes += 4 * 132 + 132 + (11 + 11)
     renfe_passes += 1486 + 1282  # la de Barcelona a Portbou
@@ -868,6 +877,7 @@ async def test_network_endpoint(client: httpx.AsyncClient) -> None:
         + 2  # la 842 y la división de la 822
         + 6  # cinco tramos de Pamplona a Altsasu y el enlace hacia Vitoria
         + 2  # Llers, boca sur y frontera del Pertús
+        + 3  # dos tramos de Tortosa y uno de Salou
     )
     assert data["connection_features"]["features"]
     # la conexión a trazos Manzanares–Ciudad Real desaparece: ahora es una línea cargada, y de
@@ -876,6 +886,7 @@ async def test_network_endpoint(client: httpx.AsyncClient) -> None:
     assert "conv-manzanares-ciudad-real" not in connections
     assert "seccion-internacional-figueres-perpinan" not in connections
     assert connections["pertus-perpinan"] == "frontera-pertus"
+    assert {"ramal-de-tortosa", "tarragona-salou"}.isdisjoint(connections)
     assert (
         sum(f["id"] == "limite-seccion-internacional" for f in data["node_features"]["features"])
         == 1
@@ -927,6 +938,8 @@ async def test_network_endpoint(client: httpx.AsyncClient) -> None:
         "lav-zaragoza-huesca",
         # el enlace de La Feredat a la bifurcación Vila-seca
         TARRAGONA_BARCELONA,
+        "tortosa-l-aldea",
+        "salou-tarragona",
         # de Xàtiva a Alicante
         "valencia-xativa-alicante",
         # la de Palencia a Santander, entera
@@ -1037,6 +1050,8 @@ async def test_network_endpoint(client: httpx.AsyncClient) -> None:
         "pamplona-altsasu",
         "enlace-altsasu-vitoria",
         "llers-frontera-pertus",
+        "tortosa-l-aldea",
+        "salou-tarragona",
     ]
     # Los accesos de Planetario y El Chaparral ya tienen vía propia en el índice.
     assert "conv-madrid-extremadura" not in connections
@@ -1161,6 +1176,7 @@ async def test_segments_carry_their_attributes_with_source_and_date(
         + 2  # la 842 y la división de la 822
         + 6  # cinco tramos de Pamplona a Altsasu y el enlace hacia Vitoria
         + 2  # Llers, boca sur y frontera del Pertús
+        + 3  # dos tramos de Tortosa y uno de Salou
     )
     # la velocidad declarada, solo donde OpenStreetMap no la trae o la trae mal: tres tramos de
     # la alta velocidad de Barcelona, a la salida de Zaragoza y a la entrada y la salida de
@@ -1169,6 +1185,9 @@ async def test_segments_carry_their_attributes_with_source_and_date(
     access_speed = {k: v for k, v in speed.items() if k.startswith("enlace-principe-pio-pinar:")}
     assert sorted(access_speed.values()) == [120] * 2 + [125] * 2 + [140] * 4
     assert {k: v for k, v in speed.items() if k not in access_speed} == {
+        "tortosa-l-aldea:tortosa:campredo": 155,
+        "tortosa-l-aldea:campredo:l-aldea-amposta-tortosa": 155,
+        "salou-tarragona:salou-port-aventura:tarragona": 140,
         "llers-frontera-pertus:limite-seccion-internacional:boca-sur-pertus": 300,
         "llers-frontera-pertus:boca-sur-pertus:frontera-pertus": 300,
         "logrono-miranda:logrono:haro": 110,
@@ -1787,6 +1806,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
             + 8  # de Campillo a Moriscos
             + 1  # Haro
             + 3  # Uharte-Arakil, Etxarri-Aranatz y Altsasu-Pueblo
+            + 3  # Tortosa, Campredó y Salou-Port Aventura
         )
     )
     # 429 servicios el jueves 12 de noviembre, el día de referencia desde que está cargada la
@@ -1963,6 +1983,8 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
             + 5  # dos capas de Adif, dos calendarios de Renfe y el aviso de Adif para Haro
             + 2  # tramos y dependencias de Adif para Pamplona–Altsasu
             + 7  # I001, LFP, Adif, catálogo, ICGC, IGN y recorte del túnel
+            + 1  # dependencias de las líneas 620 y 630
+            + 3  # cuadro de la R17, correspondencias en Tarragona y ficha de la RT2
             + 2  # cuadro ordinario de la R16 y extracto del GTFS de los regionales
             + 6  # avisos y horarios de Renfe para Puertollano, Murcia, el Miño y Zafra (#342)
             + 5  # horarios y avisos para Castelldefels, Caspe y Les Borges Blanques
@@ -2012,6 +2034,8 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
     assert "la línea de alta velocidad La Sagra – Toledo" in cov["notice"]
     assert "la línea de alta velocidad Zaragoza – Huesca" in cov["notice"]
     assert "la línea convencional Tarragona – Vilanova i la Geltrú – Barcelona" in cov["notice"]
+    assert "el ramal de Tortosa a L'Aldea-Amposta-Tortosa" in cov["notice"]
+    assert "y el ramal de Salou-Port Aventura a Tarragona" in cov["notice"]
     assert [line["id"] for line in cov["lines"]] == [
         LAV,
         CONV,
@@ -2067,6 +2091,8 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
         "pamplona-altsasu",
         "enlace-altsasu-vitoria",
         "llers-frontera-pertus",
+        "tortosa-l-aldea",
+        "salou-tarragona",
     ]
     # la cobertura dice de qué conjunto de datos salen las cifras y el día de referencia
     # un conjunto por fuente de horarios: el de Ouigo y el de Renfe
@@ -2154,10 +2180,12 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
         "pamplona-altsasu": ["renfe"],
         "enlace-altsasu-vitoria": ["renfe"],
         "llers-frontera-pertus": ["renfe", "sncf"],
+        "tortosa-l-aldea": ["renfe"],
+        "salou-tarragona": ["renfe"],
         "logrono-miranda": ["renfe"],
     }
     assert (
-        "con los servicios de Iryo, Ouigo España, Renfe Viajeros y SNCF Voyageurs que las recorren"
+        "con los servicios de Iryo, Ouigo España, Renfe Viajeros y SNCF Voyageurs que circulan por esta red"
         in cov["notice"]
     )
     assert (
@@ -3205,6 +3233,8 @@ async def test_alternatives_count_the_trains_of_each_segment(client: httpx.Async
         "pamplona-altsasu",
         "enlace-altsasu-vitoria",
         "llers-frontera-pertus",
+        "tortosa-l-aldea",
+        "salou-tarragona",
     ]
     # ningún operador declarado se queda sin trenes: los de Iryo salen de una compilación no oficial
     assert out["missing_operator_ids"] == []
@@ -3342,6 +3372,8 @@ async def test_snapshot_parts_add_up_to_the_whole_network(
         "pamplona-altsasu",
         "enlace-altsasu-vitoria",
         "llers-frontera-pertus",
+        "tortosa-l-aldea",
+        "salou-tarragona",
     ]
     assert sorted(p.name for p in (tmp_path / "lines").iterdir()) == sorted(
         f"{line}.json" for line in result["lines"]
