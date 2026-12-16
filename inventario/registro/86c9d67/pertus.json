@@ -1,0 +1,101 @@
+{
+  "commit": "86c9d676f45b7d70ea49fcbb443e4d0678bbbcf3",
+  "consultado": "2026-12-16T15:36:31.963Z",
+  "trayecto": "Figueres-Vilafant – Llers – boca sur – frontera del Pertús",
+  "checks": [
+    {
+      "date": "2026-11-26",
+      "numeros": [
+        "09725",
+        "09730",
+        "09737",
+        "09742",
+        "9706",
+        "9708",
+        "9713",
+        "9715"
+      ],
+      "ida": 4,
+      "vuelta": 4,
+      "continuidad": true,
+      "pendientes": []
+    },
+    {
+      "date": "2026-12-18",
+      "numeros": [
+        "09725",
+        "09730",
+        "09737",
+        "09742",
+        "9704",
+        "9708",
+        "9711",
+        "9715"
+      ],
+      "ida": 4,
+      "vuelta": 4,
+      "continuidad": true,
+      "pendientes": []
+    },
+    {
+      "date": "2026-12-19",
+      "numeros": [
+        "09725",
+        "09730",
+        "09737",
+        "09742",
+        "9704",
+        "9708",
+        "9711",
+        "9715"
+      ],
+      "ida": 4,
+      "vuelta": 4,
+      "continuidad": true,
+      "pendientes": []
+    },
+    {
+      "date": "2026-12-20",
+      "numeros": [
+        "09725",
+        "09730",
+        "09737",
+        "09742",
+        "9704",
+        "9708",
+        "9711",
+        "9715"
+      ],
+      "ida": 4,
+      "vuelta": 4,
+      "continuidad": true,
+      "pendientes": []
+    },
+    {
+      "date": "2027-05-16",
+      "numeros": [
+        "9704",
+        "9708",
+        "9711",
+        "9715"
+      ],
+      "ida": 2,
+      "vuelta": 2,
+      "continuidad": true,
+      "pendientes": [
+        "renfe"
+      ]
+    },
+    {
+      "date": "2027-06-01",
+      "numeros": [],
+      "ida": 0,
+      "vuelta": 0,
+      "continuidad": true,
+      "pendientes": [
+        "renfe",
+        "sncf"
+      ]
+    }
+  ]
+}

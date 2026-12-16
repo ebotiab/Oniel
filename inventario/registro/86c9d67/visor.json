@@ -1,0 +1,140 @@
+{
+  "commit": "86c9d676f45b7d70ea49fcbb443e4d0678bbbcf3",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-16T16:36:03+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-16T15:36:32.091Z",
+    "fin": "2026-12-16T15:36:50.491Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1271,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/llers-frontera-pertus",
+        "identificador": "esquema",
+        "t": 1411,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/nodo/limite-seccion-internacional",
+        "identificador": "detalle-nodo",
+        "t": 1057,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/nodo/frontera-pertus",
+        "identificador": "detalle-nodo",
+        "t": 907,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/llers-frontera-pertus:limite-seccion-internacional:boca-sur-pertus",
+        "identificador": "detalle-tramo",
+        "t": 1179,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/llers-frontera-pertus:boca-sur-pertus:frontera-pertus",
+        "identificador": "detalle-tramo",
+        "t": 894,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/llers-frontera-pertus:boca-sur-pertus:frontera-pertus/cierre/2026-12-18/08:00-20:00",
+        "identificador": "sim-resultado",
+        "t": 2451,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "tiles.openfreemap.org net::ERR_ABORTED": 24,
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 6,
+      "oniel.vercel.app net::ERR_ABORTED": 8
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 31
+  },
+  "movil": {
+    "inicio": "2026-12-16T15:36:50.551Z",
+    "fin": "2026-12-16T15:37:15.597Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1316,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/llers-frontera-pertus",
+        "identificador": "esquema",
+        "t": 890,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/nodo/limite-seccion-internacional",
+        "identificador": "detalle-nodo",
+        "t": 895,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/nodo/frontera-pertus",
+        "identificador": "detalle-nodo",
+        "t": 953,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/llers-frontera-pertus:limite-seccion-internacional:boca-sur-pertus",
+        "identificador": "detalle-tramo",
+        "t": 1011,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/llers-frontera-pertus:boca-sur-pertus:frontera-pertus",
+        "identificador": "detalle-tramo",
+        "t": 993,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/llers-frontera-pertus:boca-sur-pertus:frontera-pertus/cierre/2026-12-18/08:00-20:00",
+        "identificador": "sim-resultado",
+        "t": 3829,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 4,
+      "tiles.openfreemap.org net::ERR_ABORTED": 3
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 36
+  }
+}

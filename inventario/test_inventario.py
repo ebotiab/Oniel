@@ -293,7 +293,13 @@ class Infraestructura(unittest.TestCase):
         )
         self.assertEqual(tuple(leg.reverse() for leg in reversed(route)), back)
         recorded = list(positions(self.network))
-        for number, key in [("35816", "033000090"), ("35816", "033000110"), ("35817", "044000010")]:
+        for number, key in [
+            ("35816", "033000090"),
+            ("35816", "033000110"),
+            ("35817", "044000010"),
+            ("35822", "033000060"),
+            ("35822", "033000080"),
+        ]:
             self.assertIn(key, {leg.part.section.key for leg in route})
             self.assertTrue(
                 any(
