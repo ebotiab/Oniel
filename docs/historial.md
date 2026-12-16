@@ -138,3 +138,5 @@ Entre el 8 y el 10 de noviembre de 2026 se fusionaron catorce PR, una por tarea:
 - **16 de diciembre de 2026 · #363.** El visor distingue los días con muy pocos trenes de Renfe de los que carecen de horario, incluidos los cierres que cruzan medianoche. Las lagunas se separan del periodo de referencia sin retirar ningún viaje ni alterar las fechas originales. Véase [Días con muy pocos trenes o sin calendario](datos.md#días-con-muy-pocos-trenes-o-sin-calendario).
 
 - **16 de diciembre de 2026 · #359.** El horario de los TGV de París a Barcelona incorpora el mes de mayo y distingue las dos estaciones de Valence. Se conserva la edición anterior y se documentan las comprobaciones en [Horarios de SNCF](horarios-sncf.md).
+
+- **16 de diciembre de 2026 · #378.** La prueba del índice de zonas distingue los dos rótulos visibles del mapa de las definiciones que el glosario prepara al recibir el foco. Comprueba también que la nota de la línea convencional se abre y se cierra sin cambiar la clave.
