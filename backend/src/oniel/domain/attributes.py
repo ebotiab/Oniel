@@ -101,7 +101,8 @@ ATTRIBUTE_RULES: dict[str, AttributeRule] = {
         value_type=str,
         required=True,
         sourced=True,
-        values=frozenset({"ctc", "sin_ctc", SIN_DATO_PUBLICADO}),
+        # LFP denomina los dos puestos que pueden tomar el mando, sin usar la sigla CTC.
+        values=frozenset({"ctc", "sin_ctc", "pcc_pcl", SIN_DATO_PUBLICADO}),
     ),
 }
 

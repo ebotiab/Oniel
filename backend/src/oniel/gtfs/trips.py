@@ -15,7 +15,7 @@ from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from itertools import pairwise
 
-from oniel.geo import haversine_km
+from oniel.geo import Coord, haversine_km
 from oniel.gtfs.reader import GtfsFeed, GtfsTrip, select_corridor_trips
 from oniel.network.spec import NetworkSpec, RouteOverride, SlowRun, StopMapping
 from oniel.sim.passes import Bypass, BypassPiece, ExitDistance, LineNode, LineSegment, StopCall
@@ -247,7 +247,14 @@ def calls_for_trip(
         note = None
         if mapping is not None and mapping.via:
             distances, note = _via_other_lines(
-                st.stop_id, stop.name if stop else st.stop_id, mapping, nodes or {}, others
+                st.stop_id,
+                stop.name if stop else st.stop_id,
+                mapping,
+                nodes or {},
+                others,
+                (stop.lon, stop.lat)
+                if stop and stop.lon is not None and stop.lat is not None
+                else None,
             )
         elif mapping is not None and mapping.track_km is not None:
             # distancia por vía que da una fuente, hasta una parada a la que no llega ninguna
@@ -309,8 +316,8 @@ def via_legs(
     """El camino ``via`` de una parada, trecho a trecho; si no se puede seguir, por qué no.
 
     Cada trecho entra en su línea por el nodo que declara y la deja en el nodo del trecho
-    siguiente, que por tanto tiene que ser común a las dos; el último llega a la parada, que
-    tiene que ser un nodo de esa línea.
+    siguiente, común a las dos. El último llega a la parada o a la salida que la última
+    línea declare para una parada exterior, como Perpiñán desde la frontera del Pertús.
     """
     legs: list[ViaLeg] = []
     for i, hop in enumerate(mapping.via):
@@ -325,6 +332,17 @@ def via_legs(
             end = line.nodes.get(next_node)
             if end is None:
                 return f"{next_node} no es un nodo de la línea {hop.line}"
+        elif hop.external_exit is not None:
+            outside = line.spec.stop_mappings.get(stop_id)
+            end = line.nodes.get(hop.external_exit)
+            if (
+                end is None
+                or outside is None
+                or outside.exits != [hop.external_exit]
+                or outside.via
+                or outside.track_km is not None
+            ):
+                return f"{hop.external_exit} no es la salida directa de {hop.line} hacia {stop_id}"
         else:
             end = line.node_of_stop(stop_id)
             if end is None:
@@ -339,6 +357,7 @@ def _via_other_lines(
     mapping: StopMapping,
     own: Mapping[str, LineNode],
     others: Sequence[LoadedLine],
+    stop_coord: Coord | None,
 ) -> tuple[dict[str, ExitDistance], str | None]:
     """Nota que explica dónde está la parada y, por cada salida, la distancia hasta ella.
 
@@ -350,12 +369,20 @@ def _via_other_lines(
     if isinstance(legs, str) or not legs:
         return {}, None  # el camino no se puede seguir en esta ejecución: línea recta
     first, last = legs[0], legs[-1]
-    note = f"está en {last.line_with_article}"
+    note: str | None = f"está en {last.line_with_article}"
     by_lines = sum(leg.km for leg in legs)
     if by_lines == 0:
         return {}, note
+    external = mapping.via[-1].external_exit is not None
+    tail = 0.0
+    if external:
+        if stop_coord is None:
+            return {}, None
+        # La línea siguiente reparte el mismo intervalo horario con esta misma distancia exterior.
+        tail = haversine_km((last.end.lon, last.end.lat), stop_coord)
+        note = None
     exits = [own[e] for e in mapping.exits if e in own]
-    if len(legs) == 1 and any(e.id != first.join.id for e in exits):
+    if note is not None and len(legs) == 1 and any(e.id != first.join.id for e in exits):
         note += f", con la que este tren enlaza en {first.join.label}"
     distances = {}
     for exit_node in exits:
@@ -364,18 +391,20 @@ def _via_other_lines(
         if exit_node.id != first.join.id:
             link = haversine_km((exit_node.lon, exit_node.lat), (first.join.lon, first.join.lat))
             parts.append(f"{link:.0f} km en línea recta hasta {first.join.label}")
-        if len(legs) == 1:
+        if len(legs) == 1 and not external:
             parts.append(f"{first.km:.0f} km por esa línea hasta {stop_name}")
         else:
             parts.extend(
                 f"{leg.km:.0f} km de referencia entre {leg.join.label} y {leg.end.label}"
                 if leg.distance_only
                 else f"{leg.km:.0f} km por {leg.line_with_article} hasta"
-                f" {stop_name if leg is last else leg.end.label}"
+                f" {stop_name if leg is last and not external else leg.end.label}"
                 for leg in legs
             )
+        if external:
+            parts.append(f"{tail:.0f} km en línea recta hasta {stop_name}")
         how = ", ".join(parts[:-1]) + f" y {parts[-1]}" if len(parts) > 1 else parts[0]
-        distances[exit_node.id] = ExitDistance(link + by_lines, how)
+        distances[exit_node.id] = ExitDistance(link + by_lines + tail, how)
     return distances, note
 
 

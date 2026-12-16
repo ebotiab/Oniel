@@ -179,10 +179,15 @@ def test_graph_joins_the_lines_at_their_shared_nodes(graph: Graph, network: Red)
             + 1  # enlace de El Chaparral a Arroyo
             + 3  # dos tramos propios de Haro y la división del acceso a Miranda
             + 6  # cinco tramos de Pamplona a Altsasu y el enlace hacia Vitoria
+            + 2  # hasta la frontera del Pertús por la I001
         )
     )
     # un nodo común a dos líneas es uno solo, con un kilómetro en cada una
     assert len(graph.nodes) == len({n.id for n in network.nodes})
+    assert {e.line_id for e in graph.edges_at("limite-seccion-internacional")} == {
+        "lav-barcelona-figueres",
+        "llers-frontera-pertus",
+    }
     assert {e.line_id for e in graph.edges_at(MANZANARES)} == {CONV, MZCR}
     assert {e.line_id for e in graph.edges_at(CIUDAD_REAL)} == {LAV, MZCR}
     assert graph.line_km[MZCR][MANZANARES] == 0 and graph.line_km[CONV][MANZANARES] > 196

@@ -1,0 +1,24 @@
+{
+  "type": "Feature",
+  "id": 21430,
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      2.93026029206177,
+      42.294198447048
+    ]
+  },
+  "properties": {
+    "FID": 21430,
+    "NOMBRE": "LIMITE ADIF - LFPSA",
+    "COD_DEPEND": "04313",
+    "COD_TRAMO": "120500300",
+    "COD_TIPO_D": "K",
+    "COD_ESTADO": "EX",
+    "COD_MUNICI": "170932",
+    "CODIGO_POS": "17730",
+    "COD_TITULA": "AV",
+    "UTM_Y": 4699501.3611,
+    "V_DESDE": 1
+  }
+}

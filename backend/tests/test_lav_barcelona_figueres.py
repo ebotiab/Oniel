@@ -79,9 +79,11 @@ def test_the_geometry_runs_from_sants_to_the_owner_change(line: BuiltNetwork) ->
     assert coords[-1] == (2.9293482, 42.2963818)
     assert [p.source_id for p in line.line.part_spans] == [RELATION]
     assert not line.line.gaps_km and not line.line.joins_km
-    # 132,6 km medidos frente a los 131,7 que hay entre los PK 621,0 y 752,7
+    # La relación rebasa 254 m el límite de gestión de Adif. Los tramos acaban en 04313.
     assert line.line.polyline.length_km == pytest.approx(132.6, abs=0.1)
-    assert line.spec.line.reference_length_km == 131.7
+    assert line.spec.line.reference_length_km == 131.355
+    assert line.length_km == pytest.approx(132.36, abs=0.05)
+    assert line.node(LIMIT).spec.adif_code == "04313"
 
 
 def test_nodes_stations_junctions_and_passing_loops(line: BuiltNetwork) -> None:
@@ -108,9 +110,7 @@ def test_nodes_stations_junctions_and_passing_loops(line: BuiltNetwork) -> None:
     assert line.node("girona").spec.adif_code == GIRONA
     assert line.node("figueres-vilafant").spec.adif_code == FIGUERES
     assert all(n.offset_m < 50 for n in line.nodes)
-    assert {c.id: c.node_id for c in line.spec.connections} == {
-        "seccion-internacional-figueres-perpinan": LIMIT,
-    }
+    assert not line.spec.connections
 
 
 def test_it_starts_at_the_station_the_madrid_line_defines(line: BuiltNetwork) -> None:
@@ -126,7 +126,7 @@ def test_it_starts_at_the_station_the_madrid_line_defines(line: BuiltNetwork) ->
 def test_kilometre_points_continue_those_of_the_madrid_line(line: BuiltNetwork) -> None:
     """La numeración sigue la de la línea 050 desde Madrid: Barcelona-Sants es el PK 621,0.
     Hasta Girona cada nodo queda a menos de 0,5 km de su PK; Figueres-Vilafant y el límite, a
-    1,1 km y a 0,9 km, porque de Girona a Figueres el trazado mide 0,6 km más que los PK."""
+    1,1 km y a 1,0 km, porque de Girona a Figueres el trazado mide 0,6 km más que los PK."""
     origin = line.spec.line.pk_origin_km
     assert origin == 621.0
     assert {n.spec.id: n.spec.reference_pk_km for n in line.nodes} == {
@@ -137,12 +137,12 @@ def test_kilometre_points_continue_those_of_the_madrid_line(line: BuiltNetwork) 
         "bif-girona-mercaderies": 710.7,
         "girona": 714.7,
         "figueres-vilafant": 748.865,
-        LIMIT: 752.7,
+        LIMIT: 752.355,
     }
     deltas = {n.spec.id: n.km + origin - (n.spec.reference_pk_km or 0) for n in line.nodes}
     assert all(0 <= d < 0.5 for k, d in deltas.items() if k not in ("figueres-vilafant", LIMIT))
     assert deltas["figueres-vilafant"] == pytest.approx(1.06, abs=0.05)
-    assert deltas[LIMIT] == pytest.approx(0.92, abs=0.05)
+    assert deltas[LIMIT] == pytest.approx(1.01, abs=0.05)
 
 
 def test_double_track_and_the_speeds_of_the_osm_ways(line: BuiltNetwork) -> None:
@@ -241,8 +241,15 @@ def test_stops_on_each_side_leave_by_the_right_node(spec: NetworkSpec) -> None:
     sm = spec.stop_mappings
     assert sm[SANTS].node == "barcelona-sants"
     assert sm[GIRONA].node == "girona" and sm[FIGUERES].node == "figueres-vilafant"
-    # hacia Francia, por el límite con la sección internacional, sin camino cargado
-    for stop_id in (PERPIGNAN, "87088", "87173", "87302", "87814", "87912", "87089"):
+    # La primera parada en Francia permite medir el trayecto hasta la frontera.
+    assert sm[PERPIGNAN].exits == [LIMIT]
+    (leg,) = sm[PERPIGNAN].via
+    assert (leg.line, leg.node, leg.external_exit) == (
+        "llers-frontera-pertus",
+        LIMIT,
+        "frontera-pertus",
+    )
+    for stop_id in ("87088", "87173", "87302", "87814", "87912", "87089"):
         assert sm[stop_id].exits == [LIMIT] and not sm[stop_id].via
     # hacia Madrid, por Barcelona-Sants y la línea de Madrid
     for stop_id in ("60000", "04007", "70600", "04040", "78400", "04104"):

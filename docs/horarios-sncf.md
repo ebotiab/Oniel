@@ -1,6 +1,6 @@
 # Horarios de SNCF entre París y Barcelona
 
-Desde #230, Oniel incorpora los TGV de SNCF Voyageurs en la alta velocidad Barcelona–Girona–Figueres. No añade infraestructura francesa. La sección internacional sigue figurando como conexión no cargada.
+Los TGV de SNCF Voyageurs entre París y Barcelona recorren la línea de Barcelona a Figueres (#230) y el tramo español de la sección internacional hasta la frontera del Pertús (#360). Perpiñán sigue siendo un destino exterior.
 
 ## Renovación del 16 de diciembre de 2026
 
@@ -10,7 +10,7 @@ El [extracto](../backend/data/raw/sncf/gtfs_sncf_paris_espagne_2026-12-16.zip) o
 
 - En los 137 días compartidos con la [edición de noviembre](../backend/data/raw/sncf/gtfs_sncf_paris_espagne_2026-11-26.json) coinciden todos los números y las horas en España. El único cambio de esas 548 circulaciones está en Nîmes Pont du Gard. El 9711 llega a las 09:49 en lugar de las 09:48 el 1, 2, 5, 8, 9 y 12 de marzo de 2027. La salida se mantiene a las 09:52.
 - El nuevo código `87761007` identifica Valence Ville. Aparece en ocho circulaciones los días 8, 15, 16, 22 y 29 de mayo. Es una estación distinta de Valence TGV, para la que se mantiene la equivalencia de `87763029` con `87810`. Cada una conserva su destino.
-- La importación en PostgreSQL resuelve las 74 variantes, con 74 pasos publicados y 444 estimados en los siete tramos de la 050 desde Barcelona. El 18 de diciembre, los cuatro TGV pasan por los siete tramos en las dos ediciones. El histórico de la nueva edición toma el día 16. Al contrastar los 28 días del 15 de diciembre al 11 de enero, resultan 112 circulaciones por tramo en ambas ediciones. Solo Barcelona-Sants, Girona y Figueres-Vilafant reciben paradas de esta fuente.
+- La importación en PostgreSQL resuelve las 74 variantes, con 74 pasos publicados y 444 estimados en los siete tramos de la 050 desde Barcelona. Desde la incorporación de la sección internacional hay además 148 pasos estimados de esos TGV en sus dos tramos españoles. Las horas del túnel se interpolan entre Figueres-Vilafant y Perpiñán. El 18 de diciembre, los cuatro TGV pasan por los siete tramos en las dos ediciones. El histórico de la nueva edición toma el día 16. Al contrastar los 28 días del 15 de diciembre al 11 de enero, resultan 112 circulaciones por tramo en ambas ediciones. Solo Barcelona-Sants, Girona y Figueres-Vilafant reciben paradas de esta fuente.
 - El extracto solo contiene la ruta de alta velocidad. La comprobación de los 33 viajes TER con parada en Portbou continúa en [#368](https://github.com/ebotiab/Oniel/issues/368), con su acceso de ancho internacional y sus propios patrones de servicio.
 
 ## Fuente y extracto del 26 de noviembre de 2026
@@ -51,7 +51,7 @@ Se reutilizan las opciones de `feeds`: `product: "TGV"`, `stop_id_prefix: "StopP
 
 `train_number_field: "trip_headsign"` declara dónde publica SNCF el número comercial. Los otros feeds conservan `trip_short_name`: no se interpreta un destino cualquiera como número de tren. Los nombres de las estaciones españolas siguen siendo los que ya usa Oniel.
 
-Los cinco destinos franceses compartidos usan los códigos ya cargados de Renfe: nombres y coordenadas los identifican a menos de 150 m. Así Perpignan y Narbonne salen una sola vez, sumando los trenes de ambos operadores. Montpellier Sud de France y Nîmes Pont du Gard son estaciones distintas de Saint-Roch y Nîmes Centre y conservan códigos propios. Las once paradas francesas se asignan como salidas por `limite-seccion-internacional`, sin `via` ni nuevos nodos. Sus nombres siguen disponibles como destinos externos. Todos los TGV seleccionados recorren los siete tramos de la línea, y ninguno se asigna a la convencional de Portbou ni a otra línea. No se solapan con los AVE internacionales de Renfe.
+Los cinco destinos franceses compartidos usan los códigos ya cargados de Renfe: nombres y coordenadas los identifican a menos de 150 m. Así Perpignan y Narbonne salen una sola vez, sumando los trenes de ambos operadores. Montpellier Sud de France y Nîmes Pont du Gard son estaciones distintas de Saint-Roch y Nîmes Centre y conservan códigos propios. Los trenes dejan la 050 en Llers. El camino de Perpiñán, la única parada francesa contigua a Figueres-Vilafant, se mide por la sección internacional hasta el límite estatal. Los TGV recorren los siete tramos de la 050 desde Barcelona y los dos de la I001 hasta la frontera. No se asignan a la convencional de Portbou. No se solapan con los AVE internacionales de Renfe.
 
 Se conservan `pickup_type` y `drop_off_type`: en las tres estaciones españolas el TGV hacia Francia permite subir pero no bajar; el de regreso permite bajar pero no subir. Cuenta como tren que pasa y para, pero no se ofrece como conexión comercial Barcelona–Girona–Figueres. La estimación del último tramo usa el mismo límite y criterio que los internacionales de Renfe.
 
