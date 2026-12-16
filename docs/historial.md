@@ -153,4 +153,6 @@ Entre el 8 y el 10 de noviembre de 2026 se fusionaron catorce PR, una por tarea:
 
 - **16 de diciembre de 2026 · #371.** Las ofertas de Vinaròs se cuentan con el regional que continúa desde Tortosa y se distingue el enlace de las 13:35 hacia València del 15 al 21. En L'Aldea la ficha muestra las dos horas de un mismo tren, el histórico cuenta trenes y el comparador elige la última salida útil para la primera llegada. Véanse [los horarios de diciembre](datos.md) y [la ficha de estación](diseno.md).
 
+- **16 de diciembre de 2026 · #391.** La exportación lee juntos los históricos de las estaciones y los de los tramos. Las paradas y los destinos se consultan en grupos de hasta 32 estaciones, con el mismo orden y los mismos días de referencia de las fichas individuales.
+
 - **16 de diciembre de 2026 · #385.** Entran los ramales de Tortosa y Salou-Port Aventura, con sus empalmes en L'Aldea y Tarragona. Los regionales que invierten la marcha en Tortosa recorren dos veces cada tramo y cuentan una sola vez al simular un corte. En Salou el visor incluye la R17 y excluye la RT2 de Cercanías.

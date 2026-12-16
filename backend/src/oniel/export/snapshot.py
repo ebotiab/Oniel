@@ -11,6 +11,7 @@ from __future__ import annotations
 import datetime as dt
 import json
 import shutil
+from itertools import batched
 from pathlib import Path
 from typing import Any
 
@@ -83,10 +84,11 @@ async def _export_snapshot(
     datasets = await datasets_repo.fetch_datasets(conn)
     gaps = availability(datasets, day)
     refs = await datasets_repo.reference_dates(conn)
+    segments_history = await services_repo.segment_histories(
+        conn, [s.id for s in network.segments], refs
+    )
     for segment in network.segments:
-        history = ServiceHistoryOut(
-            id=segment.id, points=await services_repo.segment_history(conn, segment.id, refs)
-        )
+        history = ServiceHistoryOut(id=segment.id, points=segments_history[segment.id])
         _write(
             history_dir / "segments" / f"{safe_name(segment.id)}.json",
             history.model_dump(mode="json"),
@@ -97,10 +99,9 @@ async def _export_snapshot(
     for node in network.nodes:
         nodes_by_id.setdefault(node.id, node)
         memberships.setdefault(node.id, set()).add(node.line_id)
+    nodes_history = await services_repo.node_histories(conn, list(nodes_by_id), refs)
     for node_id in nodes_by_id:
-        history = ServiceHistoryOut(
-            id=node_id, points=await services_repo.node_history(conn, node_id, refs)
-        )
+        history = ServiceHistoryOut(id=node_id, points=nodes_history[node_id])
         _write(history_dir / "nodes" / f"{node_id}.json", history.model_dump(mode="json"))
     for dataset in datasets:
         ref = refs.get(dataset.id)
@@ -131,19 +132,22 @@ async def _export_snapshot(
         _write(
             out_dir / "segments" / f"{safe_name(segment.id)}.json", payload.model_dump(mode="json")
         )
-    for node in nodes_by_id.values():
-        calls = await services_repo.calls_at_node(conn, node.id, day)
-        destinations = await services_repo.destinations_from_node(conn, node.id, day)
-        _write(
-            out_dir / "nodes" / f"{node.id}.json",
-            NodeServicesOut(
-                node=node,
-                date=day,
-                calls=calls,
-                destinations=destinations,
-                **gaps.warnings(node_operators(network.lines, memberships[node.id])),
-            ).model_dump(mode="json"),
-        )
+    # Consultar juntas las estaciones sin retener todos los destinos de la red.
+    for batch in batched(nodes_by_id.values(), 32, strict=False):
+        ids = [n.id for n in batch]
+        calls = await services_repo.calls_at_nodes(conn, ids, day)
+        destinations = await services_repo.destinations_from_nodes(conn, ids, day)
+        for node in batch:
+            _write(
+                out_dir / "nodes" / f"{node.id}.json",
+                NodeServicesOut(
+                    node=node,
+                    date=day,
+                    calls=calls[node.id],
+                    destinations=destinations[node.id],
+                    **gaps.warnings(node_operators(network.lines, memberships[node.id])),
+                ).model_dump(mode="json"),
+            )
     # Retira las fichas antiguas después de escribir las nuevas, por ejemplo al dividir un tramo.
     for carpeta, vigentes in (
         ("segments", {safe_name(s.id) for s in network.segments}),
