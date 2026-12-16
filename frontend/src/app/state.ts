@@ -283,6 +283,7 @@ const altaVelocidadConNombrePropio = new Set([
   'baipas-zaragoza',
   'baipas-lleida',
   'enlace-monforte-del-cid',
+  'enlace-blancales-yeles',
   'enlace-soto-de-cerrato',
   'enlace-gobantes-bobadilla',
 ])

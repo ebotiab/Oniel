@@ -35,7 +35,7 @@
      "description": "Punto donde se incorporan a la línea los trenes que vienen de Zaragoza y Barcelona sin pasar por Madrid-Puerta de Atocha."},
     {"id": "bif-torrejon-de-velasco", "name": "Bifurcación Torrejón de Velasco", "kind": "bifurcacion", "position": {"lon": -3.75006, "lat": 40.19457}, "reference_pk_km": 27.4,
      "description": "Punto donde la línea de alta velocidad a Cuenca y Valencia, por la que van también los trenes de Albacete y Alicante, se separa de la de Andalucía."},
-    {"id": "bif-yeles", "name": "Bifurcación Yeles", "kind": "bifurcacion", "rank": "secundario", "position": {"km": 34.395}, "reference_pk_km": 34.395,
+    {"id": "bif-yeles", "name": "Bifurcación Yeles", "kind": "bifurcacion", "rank": "secundario", "source_id": "adif-tramos-v68", "position": {"lon": -3.7647148, "lat": 40.1465965}, "reference_pk_km": 34.397,
      "description": "Punto donde se incorporan a la línea los trenes que vienen de Cuenca y Valencia sin pasar por Madrid."},
     {"id": "bif-la-sagra", "name": "Bifurcación La Sagra", "kind": "bifurcacion", "position": {"km": 52.7}, "reference_pk_km": 52.7,
      "description": "Arranque del ramal de alta velocidad a Toledo. Junto a ella está el PAET de La Sagra."},
@@ -190,7 +190,7 @@
       "id": "valencia-ciudad-real-sin-parar-en-madrid",
       "description": "AVE entre Valencia y Sevilla por Cuenca: no pasan por Madrid y se incorporan a esta línea en la bifurcación Yeles, así que para estos viajes Cuenca y Valencia son salidas por esa bifurcación.",
       "consecutive_stop_ids": ["03208", "37200"],
-      "stop_mappings": {"03208": {"exits": ["bif-yeles"], "via": {"line": "lav-madrid-valencia", "node": "bif-blancales"}}, "03216": {"exits": ["bif-yeles"], "via": {"line": "lav-madrid-valencia", "node": "bif-blancales"}}}
+      "stop_mappings": {"03208": {"exits": ["bif-yeles"], "via": [{"line": "enlace-blancales-yeles", "node": "bif-yeles"}, {"line": "lav-madrid-valencia", "node": "bif-blancales"}]}, "03216": {"exits": ["bif-yeles"], "via": [{"line": "enlace-blancales-yeles", "node": "bif-yeles"}, {"line": "lav-madrid-valencia", "node": "bif-blancales"}]}}
     }
   ]
 }

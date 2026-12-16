@@ -91,6 +91,7 @@ class Settings(BaseSettings):
         "portbou-estandar",
         "lleida-la-pobla",
         "badajoz-elvas",
+        "enlace-blancales-yeles",
     ]
 
 
