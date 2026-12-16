@@ -14,11 +14,14 @@ for (const [id, ancho, bloqueo, operador, cuenta] of accesos) {
     await page.goto('/linea/' + linea)
     const esquema = page.getByTestId('esquema')
     await expect(esquema).toContainText('Portbou')
+    await expect(esquema.locator('[data-trazo="via-unica"]')).toHaveCount(1)
+    await expect(esquema.locator('[data-trazo="alta-velocidad"]')).toHaveCount(0)
     await expect(esquema).toContainText('Frontera de Portbou en ancho ' + ancho)
     await page.goto('/tramo/' + tramo)
     await expect(page.getByTestId('detalle-tramo')).toBeVisible()
     const asa = page.getByRole('button', { name: 'Ampliar el panel' })
     if (await asa.isVisible()) await asa.click()
+    await expect(page.getByTestId('tramo-tipo')).toHaveText('Línea convencional, vía única')
     await expect(page.getByTestId('tramo-vias')).toHaveText('Vía única')
     await expect(page.getByTestId('tramo-atributo-bloqueo')).toHaveText(bloqueo)
     await expect(page.getByTestId('tramo-atributo-electrification')).toHaveText(ancho === 'estándar' ? '1,5 kV CC' : '3 kV CC')
@@ -66,5 +69,18 @@ test('Cerbère aparece una sola vez entre los destinos de Portbou', async ({ pag
     await expect(destino).toContainText('12 trenes')
     await expect(destino).toContainText('Regional')
     await expect(destino).toContainText('TER')
+  }
+})
+
+test('las dos vías de Portbou son convencionales y la del Pertús es de alta velocidad', async ({ page }) => {
+  await page.goto('/cobertura')
+  const lineas = page.getByTestId('cobertura-lineas')
+  const convencional = lineas.getByRole('region', { name: 'Línea convencional' })
+  for (const [id, ancho] of accesos) {
+    await expect(convencional.getByTestId('cobertura-linea-portbou-' + id)).toHaveText('Portbou a la frontera en ancho ' + ancho)
+  }
+  const alta = lineas.getByRole('region', { name: 'Alta velocidad' })
+  for (const linea of ['llers-frontera-pertus', 'lav-plasencia-badajoz', 'eje-atlantico']) {
+    await expect(alta.getByTestId('cobertura-linea-' + linea)).toBeVisible()
   }
 })

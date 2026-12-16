@@ -7,7 +7,7 @@ import { irA } from './navegar.ts'
 
 import { activeInterruptions, bySegment } from '../src/app/interruptions.ts'
 import { compararRecorridos, formatDuracion, fraseTrenesFuera, minutosEntre, trenesDelRecorrido, trenesDirectos, trenesFueraDeLosRecorridos } from '../src/app/recorridos.ts'
-import { parseRoute, routePath } from '../src/app/state.ts'
+import { lineKind, parseRoute, routePath } from '../src/app/state.ts'
 import { composeNetwork } from '../src/data/network.ts'
 import type { NetworkIndexOut, NodeCall } from '../src/data/types.ts'
 import { buildGraph } from '../src/routing/graph.ts'
@@ -21,6 +21,18 @@ const URDA_CIUDAD_REAL = 'lav-madrid-sevilla:urda:ciudad-real'
 const sinCortes = new Map<string, never[]>()
 
 test.describe('Comparador de recorridos: qué se enseña', () => {
+  test('el tipo de las líneas del comparador se mantiene al cambiar de ancho', () => {
+    for (const line of red.lines) {
+      for (const gauge of [1000, 1435, 1668, null]) {
+        expect(lineKind({ ...line, gauge_mm: gauge }), line.id).toBe(lineKind(line))
+      }
+    }
+    for (const id of ['baipas-zaragoza', 'baipas-lleida', 'enlace-monforte-del-cid', 'enlace-soto-de-cerrato', 'enlace-gobantes-bobadilla']) {
+      expect(lineKind(red.lines.find((l) => l.id === id)!)).toBe('alta velocidad')
+    }
+    expect(lineKind(red.lines.find((l) => l.id === 'enlace-atocha-chamartin')!)).toBe('convencional')
+  })
+
   test('los tiempos se dicen como en un horario', () => {
     expect(formatDuracion(40)).toBe('40 min')
     expect(formatDuracion(81)).toBe('1 h 21 min')

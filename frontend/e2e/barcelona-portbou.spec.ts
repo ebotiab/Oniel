@@ -53,8 +53,9 @@ test.describe('La línea Barcelona – Girona – Portbou', () => {
     await page.goto('/nodo/portbou')
     const ficha = page.getByTestId('detalle-nodo')
     await expect(ficha.getByRole('heading', { name: 'Portbou' })).toBeVisible()
-    await expect(ficha).toContainText('Línea de Portbou a la frontera en ancho ibérico')
-    await expect(ficha).toContainText('Línea de Portbou a la frontera en ancho estándar')
+    // La lista usa el nombre corto, seguido del tipo de línea.
+    await expect(ficha).toContainText('Portbou a la frontera en ancho ibérico convencional')
+    await expect(ficha).toContainText('Portbou a la frontera en ancho estándar convencional')
     await expect(ficha).not.toContainText('no cargada todavía')
   })
 

@@ -218,6 +218,22 @@ test.describe('Trazo de la vía', () => {
     await expect(page.locator('[data-testid="esquema"] [data-trazo="alta-velocidad"]')).toHaveCount(0)
   })
 
+  test('el trazo de Portbou en los dos anchos se clasifica como vía única convencional', async ({ page }) => {
+    await mapaListo(page)
+    for (const id of ['portbou-iberico', 'portbou-estandar']) {
+      await page.goto('/linea/' + id)
+      await expect(page.getByTestId('esquema')).toBeVisible()
+      await expect.poll(() => page.evaluate((line) => {
+        const map = (globalThis as unknown as ConMapa).__onielMap
+        if (!map?.getSource('oniel-segments')) return []
+        const tipos = map.querySourceFeatures('oniel-segments')
+          .filter((f) => f.properties.line_id === line)
+          .map((f) => [f.properties.tipo, f.properties.vias].join('/'))
+        return [...new Set(tipos)]
+      }, id)).toEqual(['convencional/1'])
+    }
+  })
+
   test('la leyenda muestra los tres trazos y resalta en el mapa el que se señala', async ({ page }, info) => {
     test.skip(info.project.name === 'movil', 'la leyenda solo existe en escritorio')
     await mapaListo(page)

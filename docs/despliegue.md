@@ -130,6 +130,8 @@ Medido en local el 17 de noviembre de 2026, la misma importación: de 69 s a 37 
 
 Los dos ficheros de Renfe se importan a propósito: el segundo no sustituye al primero, porque la ficha de una estación o de un tramo compara los trenes de un horario con los del siguiente (`docs/datos.md`, «Evolución del servicio»), y la API responde esa comparación desde la base. Cada fichero más de Renfe añade lo que tarde en resolverse; retirar uno antiguo de `feeds` lo quita.
 
+Después de sustituir un horario, la importación actualiza con `ANALYZE` las estadísticas de los días de servicio y los pasos por tramo. Sin esa actualización PostgreSQL puede estimar un solo paso para una edición nueva y leer sus días una y otra vez. La carga conjunta lo hace una vez, antes de los recuentos y dentro de la misma transacción. Si omite la carga, omite también este paso.
+
 Una prueba (`tests/test_importing.py`) cuenta las idas y vueltas de una importación completa y falla si alguien vuelve a escribir fila a fila.
 
 `ONIEL_CORS_ORIGINS` debe incluir el dominio del visor (`["https://oniel.vercel.app"]` por defecto); los dominios de vista previa `*.vercel.app` se aceptan por expresión regular.
