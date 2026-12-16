@@ -22,7 +22,12 @@ export const indice = leer<NetworkIndexOut>('../public/data/index.json')
 /** «Cobertura y fuentes»: las cifras de la red, los operadores y las fuentes. */
 export const cobertura = leer<CoverageOut>('../public/data/coverage.json')
 /** La fecha cambia al renovar horarios; las pruebas de ficha comprueban el día publicado. */
-export const fechaReferencia = new Intl.DateTimeFormat('es-ES', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${cobertura.reference_date}T12:00:00Z`))
+function fechaCompleta(dia: string | null) {
+  return new Intl.DateTimeFormat('es-ES', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${dia}T12:00:00Z`))
+}
+export const fechaReferencia = fechaCompleta(cobertura.reference_date)
+export const referenciaBreve = new Intl.DateTimeFormat('es-ES', { day: 'numeric', month: 'short', timeZone: 'UTC' }).format(new Date(`${cobertura.reference_date}T12:00:00Z`)).replace('.', '')
+export const validez = `${cobertura.unavailable_datasets?.length ? 'Cobertura parcial de horarios' : 'Horarios válidos'} del ${fechaCompleta(cobertura.feed_start)} al ${fechaCompleta(cobertura.feed_end)}.`
 /** El análisis de los tramos sin otro camino. */
 export const alternativas = leer<AlternativesOut>('../public/data/alternatives.json')
 
