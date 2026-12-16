@@ -107,6 +107,8 @@ test.describe('La línea de alta velocidad Barcelona – Girona – Figueres', (
       await expect(ficha).toBeVisible()
       const asa = page.getByRole('button', { name: 'Ampliar el panel' })
       if (await asa.isVisible()) await asa.click()
+      // El panel se abre antes de recibir los destinos. Esperar la lista antes de comprobar si hay más.
+      await expect(ficha.getByTestId('lista-destinos')).toBeVisible()
       const todos = ficha.getByTestId('destinos-ver-todos')
       if (await todos.isVisible()) await todos.click()
       const paris = ficha.getByTestId('lista-destinos').locator('li').filter({ hasText: 'Paris Gare de Lyon' })
