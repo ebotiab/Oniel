@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
+import type { Map as MapLibreMap } from 'maplibre-gl'
 import { FICHA_RED } from './instantanea.ts'
 import { abrirLinea } from './navegar.ts'
 
@@ -108,6 +109,57 @@ test.describe('Carga de la red por partes', () => {
     await expect(page.getByRole('heading', { name: 'Puertollano' })).toBeVisible()
     await expect.poll(() => pedidas.lineas).toContain(LAV)
     await expect(page.getByTestId('detalle-nodo')).toContainText(/alta velocidad/i)
+  })
+
+  test('el encuadre inmediato de Portbou carga las vecinas de la frontera', async ({ page }) => {
+    const pedidas = partesPedidas(page)
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.goto('/linea/portbou-estandar')
+    await expect(page.getByTestId('cabecera-linea')).toBeAttached()
+    await expect.poll(() => pedidas.lineas).toContain('portbou-iberico')
+    expect(pedidas.lineas).toContain('portbou-estandar')
+    expect(pedidas.lineas).not.toContain('baipas-lleida')
+  })
+
+  test('la respuesta de una línea durante el viaje del mapa no descarga las líneas de paso', async ({ page }) => {
+    const pedidas = partesPedidas(page)
+    await page.emulateMedia({ reducedMotion: 'no-preference' })
+    // Retenemos la respuesta de Daimiel hasta que el mapa pase por Madrid camino de Aranda.
+    const solicitud = page.waitForRequest((r) => r.url().includes('/lines/' + MZCR))
+    let entregar!: () => void
+    const espera = new Promise<void>((resolve) => { entregar = resolve })
+    await page.route('**/lines/' + MZCR + '*', async (route) => {
+      await espera
+      await route.continue()
+    })
+    await page.goto('/')
+    await expect(page.getByTestId('vista-red')).toBeVisible()
+    await page.waitForFunction(() => (globalThis as unknown as { __onielMap?: MapLibreMap }).__onielMap?.getLayer('oniel-nodes-stations') !== undefined)
+    await page.evaluate(() => {
+      const mapa = (globalThis as unknown as { __onielMap: MapLibreMap }).__onielMap
+      mapa.jumpTo({ center: [-3.60408, 39.06129], zoom: 13 })
+    })
+    await solicitud
+    expect(pedidas.lineas).not.toContain(LAV)
+    await page.evaluate(() => {
+      const mapa = (globalThis as unknown as { __onielMap: MapLibreMap }).__onielMap
+      // El tramo intermedio se mantiene a la vista el tiempo necesario para recibir el detalle.
+      mapa.easeTo({
+        center: [-3.775, 41.723],
+        duration: 2500,
+        easing: (t) => t < 0.85 ? 0.5 : 0.5 + (t - 0.85) / 0.3,
+      })
+    })
+    await page.waitForFunction(() => {
+      const mapa = (globalThis as unknown as { __onielMap: MapLibreMap }).__onielMap
+      return mapa.isMoving() && mapa.getBounds().contains([-3.69, 40.406])
+    })
+    const recibida = page.waitForResponse((r) => r.url().includes('/lines/' + MZCR) && r.ok())
+    entregar()
+    await recibida
+    await page.waitForFunction(() => !(globalThis as unknown as { __onielMap: MapLibreMap }).__onielMap.isMoving())
+    expect(pedidas.lineas).toContain(MZCR)
+    expect(pedidas.lineas).not.toContain(LAV)
   })
 
   test('al acercar el mapa a una línea se pide su geometría completa', async ({ page }) => {
