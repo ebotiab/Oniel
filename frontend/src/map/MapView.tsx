@@ -237,6 +237,9 @@ export function MapView({ network, selection, hoverId, closedSegmentId, annotate
 
   /** Avisa de las líneas con algún tramo dentro del encuadre cuando el mapa está lo bastante cerca. */
   function reportNearLines(map: MapLibreMap) {
+    // Si llega el índice o un detalle en mitad del viaje, esta vista es transitoria.
+    // El evento moveend avisará de las vecinas en el destino, también si se interrumpe el vuelo.
+    if (map.isMoving()) return
     if (map.getZoom() < ZOOM_DETALLE || !callbacks.current.onNearLines) return
     const view = map.getBounds()
     const [w, s, e, n] = [view.getWest(), view.getSouth(), view.getEast(), view.getNorth()]
