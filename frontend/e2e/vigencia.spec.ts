@@ -47,3 +47,44 @@ test('las consultas fuera de todos los calendarios no presentan cero afectados',
   await expect(resultado).toContainText('no permiten determinar cuántos trenes')
   await expect(resultado).not.toContainText('0 trenes afectados')
 })
+
+test('el horario parcial de un operador no se convierte en ausencia de servicio', async ({ page }) => {
+  await page.route(/\/(data\/segments\/lav-madrid-sevilla--ciudad-real--puertollano\.json|api\/segments\/[^/]+\/services.*)$/, async (route) => {
+    const response = await route.fetch()
+    const ficha = await response.json()
+    await route.fulfill({ json: { ...ficha, passes: [], missing_operator_ids: [], partial_operator_ids: ['renfe'] } })
+  })
+  await page.goto(`/tramo/${tramo}`)
+  const panel = page.getByTestId('detalle-tramo')
+  await expect(panel.getByTestId('horario-parcial')).toContainText('Horario parcial de Renfe Viajeros')
+  await expect(panel.getByTestId('tramo-sin-trenes')).toHaveCount(0)
+  await expect(panel).not.toContainText('· 0 el')
+})
+
+test('el 13 de diciembre se conserva el 05203 que sí figura en el horario parcial', { tag: '@api' }, async ({ page }) => {
+  test.skip(estatico, 'la simulación necesita la API')
+  await page.goto('/tramo/lav-albacete-alicante:monforte-del-cid-av:alicante-terminal/cierre/2026-12-13/19:45-20:05')
+  const resultado = page.getByTestId('sim-resultado')
+  await expect(resultado.getByTestId('horario-parcial')).toContainText('Horario parcial de Renfe Viajeros')
+  await expect(resultado).toContainText('AVE 05203')
+})
+
+test('el cierre que llega al 25 de enero avisa del cambio de cobertura', { tag: '@api' }, async ({ page }) => {
+  test.skip(estatico, 'la simulación necesita la API')
+  await page.goto(`/tramo/${tramo}/cierre/2027-01-24/23:55-00:05`)
+  const resultado = page.getByTestId('sim-resultado')
+  await expect(resultado.getByTestId('horario-parcial')).toContainText('Horario parcial de Renfe Viajeros')
+  await expect(resultado.getByTestId('horario-parcial')).toContainText('Horario no disponible para Ouigo España')
+  await expect(resultado).toContainText('no permiten determinar cuántos trenes')
+  await expect(resultado).toContainText('De los 115 trenes considerados, ninguno figura como afectado')
+  await expect(resultado).not.toContainText('0 trenes afectados')
+})
+
+test('una laguna entre dos fechas con trenes no es un cierre de la línea', { tag: '@api' }, async ({ page }) => {
+  test.skip(estatico, 'la simulación necesita la API')
+  await page.goto(`/tramo/${tramo}/cierre/2027-05-01/03:00-03:05`)
+  const resultado = page.getByTestId('sim-resultado')
+  await expect(resultado.getByTestId('horario-parcial')).toContainText('Horario no disponible para Ouigo España y Renfe Viajeros')
+  await expect(resultado).toContainText('no permiten determinar cuántos trenes')
+  await expect(resultado).not.toContainText('0 trenes afectados')
+})

@@ -298,6 +298,7 @@ class LineDetailOut(WithAnnotations):
     #: Conexiones que salen de algún nodo de la línea.
     connections: list[ConnectionOut]
     #: Operadores con algún calendario no disponible en la fecha consultada.
+    partial_operator_ids: list[str] = Field(default_factory=list, exclude_if=lambda v: not v)
     missing_operator_ids: list[str] = Field(default_factory=list, exclude_if=lambda v: not v)
     #: Día de los recuentos; nulo si no hay horarios cargados.
     date: dt.date | None = None
@@ -307,6 +308,16 @@ class LineDetailOut(WithAnnotations):
     counts_by_operator: dict[str, dict[str, int]] = Field(default_factory=dict)
     #: El mayor recuento de toda la red ese día: las barras de todas las líneas van a su escala.
     network_max_count: int = 0
+
+
+class CalendarLimit(BaseModel, frozen=True):
+    """Tramo del calendario con muy pocos números de tren o sin ninguno."""
+
+    start: dt.date
+    end: dt.date
+    kind: Literal["partial", "unavailable"]
+    min_numbers: int
+    max_numbers: int
 
 
 class DatasetOut(BaseModel):
@@ -320,6 +331,7 @@ class DatasetOut(BaseModel):
     retrieved_on: dt.date
     valid_from: dt.date
     valid_to: dt.date
+    calendar_limits: list[CalendarLimit] = Field(default_factory=list, exclude_if=lambda v: not v)
 
 
 class CoverageOut(BaseModel):
@@ -394,6 +406,7 @@ class SegmentServicesOut(BaseModel):
     passes: list[SegmentPassOut]
     counts: dict[str, int]
     #: Operadores con algún calendario no disponible en la fecha consultada.
+    partial_operator_ids: list[str] = Field(default_factory=list, exclude_if=lambda v: not v)
     missing_operator_ids: list[str] = Field(default_factory=list, exclude_if=lambda v: not v)
     #: Interrupciones vigentes en el tramo ese día: los pasos son los del horario publicado.
     interruptions: list[InterruptionOut] = Field(default_factory=list)
@@ -426,6 +439,7 @@ class NodeServicesOut(BaseModel):
     date: dt.date
     calls: list[dict[str, Any]]
     #: Operadores con algún calendario no disponible en la fecha consultada.
+    partial_operator_ids: list[str] = Field(default_factory=list, exclude_if=lambda v: not v)
     missing_operator_ids: list[str] = Field(default_factory=list, exclude_if=lambda v: not v)
     #: Destinos directos del día, del más frecuente al menos.
     destinations: list[DestinationOut] = Field(default_factory=list)
@@ -536,6 +550,7 @@ class ClosureResult(BaseModel):
     #: Rodeos más largos que existen y no se listan por desproporcionados (``closure_detours``).
     omitted_alternatives: int = 0
     #: Operadores con algún calendario no disponible en la fecha consultada.
+    partial_operator_ids: list[str] = Field(default_factory=list, exclude_if=lambda v: not v)
     missing_operator_ids: list[str] = Field(default_factory=list, exclude_if=lambda v: not v)
     #: Interrupciones vigentes ese día en el tramo que se cierra: el cierre simulado se suma a una real.
     interruptions: list[InterruptionOut] = Field(default_factory=list)
@@ -617,6 +632,7 @@ class AlternativesOut(BaseModel):
     #: Las líneas en las que se busca el otro camino: «sin alternativa» se refiere solo a ellas.
     line_ids: list[str]
     #: Operadores que circulan por esas líneas y cuyos trenes no están contados.
+    partial_operator_ids: list[str] = Field(default_factory=list, exclude_if=lambda v: not v)
     missing_operator_ids: list[str]
     scope_note: str
     method: str

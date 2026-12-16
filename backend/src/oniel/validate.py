@@ -6,12 +6,12 @@ import datetime as dt
 import re
 from collections import Counter
 from collections.abc import Mapping, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from functools import cached_property
 from pathlib import Path
 from typing import Any
 
-from oniel.domain.availability import Period, reference_period
+from oniel.domain.availability import Period, calendar_limits, reference_period
 from oniel.geo import haversine_km
 from oniel.gtfs.reader import GtfsFeed, read_feed
 from oniel.gtfs.trips import (
@@ -75,6 +75,11 @@ class FeedSummary:
     start: dt.date
     end: dt.date
     products: frozenset[str]
+    daily: dict[dt.date, int] = field(default_factory=dict)
+
+    @classmethod
+    def from_feed(cls, feed: GtfsFeed) -> FeedSummary:
+        return cls(feed.feed_start, feed.feed_end, feed.route_products, feed.daily_numbers())
 
 
 def _lines(paths: Sequence[Path | ValidationLine], data_dir: Path) -> list[ValidationLine]:
@@ -276,7 +281,6 @@ def validate_operators(
         path = (data_dir / feed.file).resolve()
         if summaries is not None and path in summaries:
             summary = summaries[path]
-            windows.append((feed, summary.start, summary.end))
         else:
             read = read_feed(
                 path,
@@ -285,11 +289,14 @@ def validate_operators(
                 train_number_field=feed.train_number_field,
                 trip_changes=feed.trip_changes,
             )
-            windows.append((feed, read.feed_start, read.feed_end))
-    period = reference_period([Period(start, end, f.retrieved_on) for f, start, end in windows])
+            summary = FeedSummary.from_feed(read)
+        limits = calendar_limits(feed.source_id, summary.start, summary.end, summary.daily)
+        windows.append((feed, Period(summary.start, summary.end, feed.retrieved_on, limits)))
+    period = reference_period([p for _, p in windows])
     cutoff = max((f.retrieved_on for f in current.values()), default=dt.date.min)
     expired = []
-    for feed, _, end in windows:
+    for feed, p in windows:
+        end = p.end
         if end < cutoff:
             expired.append(feed.source_id)
             if feed.confirmed_expiry != end:
@@ -314,9 +321,10 @@ def validate_operators(
             {
                 "file": feed.file,
                 "operator_id": feed.operator_id,
-                "valid": [start.isoformat(), end.isoformat()],
+                "valid": [p.start.isoformat(), p.end.isoformat()],
+                "calendar_limits": [limit.model_dump(mode="json") for limit in p.limits],
             }
-            for feed, start, end in windows
+            for feed, p in windows
         ],
         "common_validity": None if expired else reference,
         "reference_validity": reference,
@@ -608,7 +616,7 @@ def validate_feed(
         )
         for line in selected
     ]
-    return reports, FeedSummary(feed.feed_start, feed.feed_end, feed.route_products)
+    return reports, FeedSummary.from_feed(feed)
 
 
 def _validate_line(

@@ -2096,6 +2096,13 @@
   line-height: 1.45;
 }
 
+.operador-lagunas {
+  margin: 8px 0 0;
+  padding-left: 1.25em;
+  font-size: var(--t-14);
+  line-height: 1.5;
+}
+
 .operador-ficha {
   margin: 10px 0 0;
   font-size: var(--t-12);

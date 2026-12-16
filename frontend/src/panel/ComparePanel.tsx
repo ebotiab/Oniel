@@ -35,6 +35,7 @@ interface Trenes {
   directos: TrenDirecto[]
   pasos: Map<string, Set<string>>
   faltan: string[]
+  parciales: string[]
 }
 
 /** La fuente de los horarios en `sources.json`. */
@@ -286,7 +287,8 @@ export function ComparePanel({ network, comparador, comparacion, elegido, source
         const pasos = new Map(ids.map((id, i) => [id, servicios[i]!.ids]))
         setFallida(null)
         const faltan = (origen.missing_operator_ids ?? []).filter((id) => destino.missing_operator_ids?.includes(id))
-        setCargados({ clave: trayecto, trenes: { date: origen.date, faltan, directos: trenesDirectos(origen.calls, destino.calls), pasos } })
+        const parciales = (origen.partial_operator_ids ?? []).filter((id) => destino.partial_operator_ids?.includes(id))
+        setCargados({ clave: trayecto, trenes: { date: origen.date, faltan, parciales, directos: trenesDirectos(origen.calls, destino.calls), pasos } })
       })
       .catch(() => {
         if (alive) setFallida(consulta)
@@ -328,7 +330,7 @@ export function ComparePanel({ network, comparador, comparacion, elegido, source
         {enlaces.map((linea) => <p key={linea.id}><AtlasLink to={{ linea: linea.id }}>{linea.name}</AtlasLink></p>)}
         {suyos && (
           <p className="suave" data-testid="recorrido-trenes">
-            {suyos.length === 0 && trenes?.faltan.length
+            {suyos.length === 0 && (trenes?.faltan.length || trenes?.parciales.length)
               ? `Sin tren directo en los horarios disponibles el ${dia}.`
               : suyos.length === 0 && enlaces.some((l) => l.link_reversal_at)
               ? `Ningún tren con paso acreditado el ${dia}.` : trenesTexto(suyos, dia)}
@@ -404,10 +406,10 @@ export function ComparePanel({ network, comparador, comparacion, elegido, source
       {comparacion && recorridos.length === 0 && <p className="aviso">No hay ningún recorrido entre estas dos estaciones con las líneas cargadas.</p>}
       {comparacion && recorridos.length > 0 && (
         <>
-          <TimetableNotice ids={trenes?.faltan} operators={operators} date={trenes?.date} />
+          <TimetableNotice ids={trenes?.faltan} partial={trenes?.parciales} operators={operators} date={trenes?.date} />
           <p className="texto" data-testid="recorridos-resumen">
             {recorridos.length === 1 ? 'Un solo recorrido con las líneas cargadas.' : `${recorridos.length === 2 ? 'Dos' : recorridos.length === 3 ? 'Tres' : 'Cuatro'} recorridos, del más corto al más largo.`}
-            {trenes && ` ${trenes.directos.length === 0 ? (trenes.faltan.length ? 'No constan trenes directos' : 'No hay trenes directos') : trenes.directos.length === 1 ? 'Hay 1 tren directo' : `Hay ${trenes.directos.length} trenes directos`} en este sentido en el horario del ${dia}.`}
+            {trenes && ` ${trenes.directos.length === 0 ? (trenes.faltan.length || trenes.parciales.length ? 'No constan trenes directos' : 'No hay trenes directos') : trenes.directos.length === 1 ? 'Hay 1 tren directo' : `Hay ${trenes.directos.length} trenes directos`} en este sentido en el horario del ${dia}.`}
           </p>
           {fallida === consulta && !trenes && <p className="aviso">Horarios no disponibles para esta consulta.</p>}
           {pendientes.map((t) => (

@@ -4,7 +4,7 @@ import { fetchNodeServices } from '../data/api'
 import { useServices } from '../data/useServices'
 import type { AnnotationOut, NetworkOut, NodeCall, NodeOut, Operator, Source } from '../data/types'
 import { TimetableNotice } from './TimetableNotice'
-import { KIND_LABEL, formatDate, formatKm, lineKind, lineShortLabel, shortStop } from '../app/state'
+import { horarioIncompleto, KIND_LABEL, formatDate, formatKm, lineKind, lineShortLabel, shortStop } from '../app/state'
 import { capasDe } from '../app/annotationLayers'
 import { isInterruption } from '../app/annotations'
 import { AnnotationNotice } from './AnnotationNotice'
@@ -174,8 +174,8 @@ export function NodeDetail({ notice, node, network, sources, operators, referenc
         <AnnotationNotice key={a.id} annotation={a} />
       ))}
 
-      {station && <TimetableNotice ids={calls?.missing_operator_ids} operators={operators} date={calls?.date} />}
-      {station && calls?.destinations && (calls.destinations.length > 0 || !calls.missing_operator_ids?.length) && (
+      {station && <TimetableNotice ids={calls?.missing_operator_ids} partial={calls?.partial_operator_ids} operators={operators} date={calls?.date} />}
+      {station && calls?.destinations && (calls.destinations.length > 0 || !horarioIncompleto(calls)) && (
         <DirectDestinations
           destinations={calls.destinations}
           date={calls.date}
@@ -228,7 +228,7 @@ export function NodeDetail({ notice, node, network, sources, operators, referenc
         <>
           <h3 className="subtitulo">
             Trenes que paran aquí
-            {calls && (calls.calls.length > 0 || !calls.missing_operator_ids?.length) && (
+            {calls && (calls.calls.length > 0 || !horarioIncompleto(calls)) && (
               <span className="datos suave">
                 {' '}
                 · {calls.calls.length} el {formatDate(calls.date)}

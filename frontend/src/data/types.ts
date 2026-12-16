@@ -31,7 +31,16 @@ export interface Operator {
 }
 
 /** Un fichero de horarios importado: de qué fuente y operador es y qué días cubre. */
+export interface CalendarLimit {
+  start: string
+  end: string
+  kind: 'partial' | 'unavailable'
+  min_numbers: number
+  max_numbers: number
+}
+
 export interface DatasetOut {
+  calendar_limits?: CalendarLimit[]
   id: string
   source_id: string
   operator_id: string | null
@@ -286,6 +295,7 @@ export interface NetworkIndexOut {
 
 /** El detalle de una línea: nodos con sus textos, geometría completa y pasos por tramo. */
 export interface LineDetailOut {
+  partial_operator_ids?: string[]
   missing_operator_ids?: string[]
   line: LineSummary
   nodes: NodeOut[]
@@ -350,6 +360,7 @@ export interface SegmentPassOut {
 }
 
 export interface SegmentServicesOut {
+  partial_operator_ids?: string[]
   missing_operator_ids?: string[]
   segment: SegmentOut
   date: string
@@ -389,6 +400,7 @@ export interface Destination {
 }
 
 export interface NodeServicesOut {
+  partial_operator_ids?: string[]
   missing_operator_ids?: string[]
   node: NodeOut
   date: string
@@ -504,6 +516,7 @@ export interface ClosureAlternative {
 }
 
 export interface ClosureResult {
+  partial_operator_ids?: string[]
   missing_operator_ids?: string[]
   request: ClosureRequest
   segment: SegmentOut
@@ -562,6 +575,7 @@ export interface AlternativesOut {
   date: string | null
   line_ids: string[]
   /** Operadores que circulan por esas líneas y cuyos trenes no están contados. */
+  partial_operator_ids?: string[]
   missing_operator_ids: string[]
   scope_note: string
   method: string

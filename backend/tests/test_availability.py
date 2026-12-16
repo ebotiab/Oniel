@@ -10,8 +10,15 @@ from typing import Any
 import pytest
 from conftest import DATA_DIR, SOURCES, SPECS
 
-from oniel.domain.availability import Period, missing_ids, reference_period, unavailable
-from oniel.domain.schemas import DatasetOut
+from oniel.domain.availability import (
+    Period,
+    availability,
+    calendar_limits,
+    missing_ids,
+    reference_period,
+    unavailable,
+)
+from oniel.domain.schemas import CalendarLimit, DatasetOut
 from oniel.validate import FeedSummary, validate_operators
 
 BEFORE = dt.date(2026, 12, 12)
@@ -83,3 +90,64 @@ def test_solo_se_acepta_la_caducidad_confirmada_contra_el_calendario(
         assert report["problems"] == []
     else:
         assert any("ouigo-gtfs-nap caducó el 2026-12-12" in p for p in report["problems"])
+
+
+def test_el_aviso_mide_numeros_de_la_edicion_nacional_y_distingue_lagunas() -> None:
+    days = [BEFORE + dt.timedelta(days=i) for i in range(9)]
+    daily = dict(zip(days, [1, 2, 1000, 100, 99, 0, 0, 3, 800], strict=True))
+    del daily[days[6]]
+    limits = calendar_limits("renfe-gtfs-av-ld-md", days[0], days[-1], daily)
+    assert [(x.start, x.end, x.kind, x.min_numbers, x.max_numbers) for x in limits] == [
+        (days[0], days[1], "partial", 1, 2),
+        (days[4], days[4], "partial", 99, 99),
+        (days[5], days[6], "unavailable", 0, 0),
+        (days[7], days[7], "partial", 3, 3),
+    ]
+    assert not calendar_limits("otro-horario", days[0], days[-1], daily)
+    assert not calendar_limits("renfe-gtfs-av-ld-md", days[0], days[1], {days[0]: 1, days[1]: 90})
+    # El primer intervalo continuo se conserva a ambos lados de la laguna según la descarga.
+    for index in (0, 2, 4, 6, 8):
+        period = Period(days[0], days[-1], days[index], limits)
+        expected = (2, 3) if index < 4 else (8, 8)
+        assert reference_period([period]) == Period(
+            days[expected[0]], days[expected[1]], days[index]
+        )
+    assert reference_period([Period(days[4], days[7], days[4], limits)]) is None
+
+
+def test_la_edicion_activa_decide_la_advertencia_aunque_se_solapen_los_calendarios() -> None:
+    older = DatasetOut(
+        id="a",
+        source_id="fuente",
+        operator_id="op",
+        file="a.zip",
+        sha256="a",
+        retrieved_on=BEFORE,
+        valid_from=BEFORE,
+        valid_to=END,
+    )
+    newer = older.model_copy(
+        update={
+            "id": "b",
+            "sha256": "b",
+            "valid_from": AFTER,
+            "retrieved_on": RETRIEVED,
+            "calendar_limits": [
+                CalendarLimit(start=AFTER, end=AFTER, kind="partial", min_numbers=1, max_numbers=1),
+                CalendarLimit(start=END, end=END, kind="unavailable", min_numbers=0, max_numbers=0),
+            ],
+        }
+    )
+    for data in ([older, newer], [newer, older]):
+        assert not availability(data, BEFORE).partial
+        assert availability(data, AFTER).warnings(["op"]) == {
+            "partial_operator_ids": ["op"],
+            "missing_operator_ids": [],
+        }
+        assert not availability(data, AFTER).warnings(["ajeno"])["partial_operator_ids"]
+        assert not unavailable(data, AFTER)
+        assert unavailable(data, END) == [newer]
+        assert not availability(data, RETRIEVED).partial
+        fresh = older.model_copy(update={"id": "c", "retrieved_on": END})
+        assert not availability([fresh, *data], AFTER).partial
+        assert not unavailable([fresh, *data], END)
