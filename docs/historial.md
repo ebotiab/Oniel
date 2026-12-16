@@ -132,3 +132,5 @@ Entre el 8 y el 10 de noviembre de 2026 se fusionaron catorce PR, una por tarea:
 - **16 de diciembre de 2026 · #358.** El refresco admite caducidades comprobadas y conserva el histórico. La API y el visor identifican las consultas con horarios parciales, incluidas las simulaciones que cruzan medianoche. Véase [Cobertura parcial de horarios](datos.md#cobertura-parcial-de-horarios).
 
 - **16 de diciembre de 2026 · #342.** Se incorpora el horario de Renfe del día 16. Se excluyen los trayectos por carretera identificados en los avisos, se retiran de la línea de la costa los ocho trenes desviados por Vilafranca y se ajustan las paradas de Irún. Se conserva el horario de Ouigo hasta el 12 de diciembre. Los recuentos del viernes 18 y los límites de la consulta están en «El fichero del 16 de diciembre de 2026» de [datos.md](datos.md).
+
+- **16 de diciembre de 2026 · #369.** El índice de líneas conserva las paradas al pasar de una zona a otra. El mapa cambia el resalte de los tramos que entran o salen de la selección. Un toque en el móvil despliega la zona sin dejar la red atenuada y el teclado sigue resaltando las líneas en ambas pantallas.

@@ -1,7 +1,22 @@
 import { expect, test, type Page } from '@playwright/test'
+import type { FeatureCollection } from 'geojson'
+import type { GeoJSONSource, Map as MapLibreMap } from 'maplibre-gl'
 
 import { cabeceraDeZona, estacionesDeLaRed, indice, lineasDeLista, recuentoDeLaRed, renglonDe, zona, zonas } from './instantanea.ts'
 import { abrirLinea, abrirZonas, irA } from './navegar.ts'
+
+/** Lee el estado efectivo de las vías, también de las que quedan fuera de la vista. */
+async function resaltadas(page: Page) {
+  return page.evaluate(async () => {
+    const map = (globalThis as unknown as { __onielMap: MapLibreMap }).__onielMap
+    const source = 'oniel-segments'
+    const datos = (await (map.getSource(source) as GeoJSONSource).getData()) as FeatureCollection
+    const lineas = datos.features
+      .filter((f) => map.getFeatureState({ source, id: f.id! })?.resaltado)
+      .map((f) => String(f.properties?.line_id))
+    return [...new Set(lineas)].sort()
+  })
+}
 
 /** En el móvil la hoja empieza plegada: se amplía para ver la lista entera. */
 async function abrirHoja(page: Page) {
@@ -160,6 +175,27 @@ test.describe('Elegir línea sin pestañas', () => {
     await expect(page).toHaveURL(/\/linea\/prueba-59$/)
   })
 
+  test('el teclado resalta la zona y un toque abre la lista sin atenuar la red', async ({ page, isMobile }) => {
+    await page.goto('/')
+    await abrirHoja(page)
+    const mapa = page.getByTestId('mapa')
+    const botones = page.getByTestId('lista-lineas').locator('.zona-cabecera')
+    if (isMobile) {
+      await botones.first().tap()
+      await expect(botones.first()).toHaveAttribute('aria-expanded', 'true')
+      await expect(mapa).not.toHaveAttribute('data-lineas-resaltadas')
+      await botones.first().tap()
+      await expect(botones.first()).toHaveAttribute('aria-expanded', 'false')
+    }
+    await botones.nth(1).press('Shift+Tab')
+    await expect(botones.first()).toBeFocused()
+    await expect(mapa).toHaveAttribute('data-lineas-resaltadas', /.+/)
+    await expect.poll(() => resaltadas(page)).toEqual((await mapa.getAttribute('data-lineas-resaltadas'))!.split('|').sort())
+    await botones.first().press('Shift+Tab')
+    await expect(mapa).not.toHaveAttribute('data-lineas-resaltadas')
+    await expect.poll(() => resaltadas(page)).toEqual([])
+  })
+
   test('al pasar por una línea o por una zona de la lista, el mapa las resalta', async ({ page, isMobile }) => {
     test.skip(isMobile, 'en el móvil no hay cursor que pase por encima')
     await page.goto('/')
@@ -170,11 +206,13 @@ test.describe('Elegir línea sin pestañas', () => {
     await abrirZonas(page)
     await page.getByTestId('linea-lav-madrid-barcelona').hover()
     await expect(mapa).toHaveAttribute('data-lineas-resaltadas', 'lav-madrid-barcelona|baipas-zaragoza|baipas-lleida')
+    await expect.poll(() => resaltadas(page)).toEqual(['baipas-lleida', 'baipas-zaragoza', 'lav-madrid-barcelona'])
     await page.getByTestId('zona-madrid-castilla-la-mancha').locator('.zona-cabecera').hover()
     // las de la zona, con las que llegan a ella desde otra y los baipases de todas, en cualquier orden
     const deLaZona = zona('madrid-castilla-la-mancha').lineas.flatMap((l) => [l.id, ...indice.lines.filter((b) => (b.bypass_of ?? b.link_of) === l.id).map((b) => b.id)])
     expect(deLaZona).toEqual(expect.arrayContaining(['alcazar-albacete', 'lav-la-sagra-toledo', 'manzanares-ciudad-real', 'lav-madrid-sevilla']))
     await expect.poll(async () => (await mapa.getAttribute('data-lineas-resaltadas'))?.split('|').sort()).toEqual(deLaZona.sort())
+    await expect.poll(() => resaltadas(page)).toEqual(deLaZona.sort())
     await page.getByTestId('ficha-red').hover()
     await expect(mapa).not.toHaveAttribute('data-lineas-resaltadas')
     // al elegir una línea no queda nada resaltado, ni al volver a la red

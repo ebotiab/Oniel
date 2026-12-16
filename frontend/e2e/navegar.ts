@@ -18,10 +18,9 @@ export async function irA(page: Page, seccion: Seccion) {
 
 /**
  * Despliega todas las zonas de la lista de líneas, que con más de doce líneas empiezan plegadas
- * (docs/diseno.md, «Elegir línea»). Solo para la prueba que mira la lista entera: cada despliegue
- * cambia qué líneas resalta el mapa y lo repinta, y en el móvil del CI, que pinta sin tarjeta
- * gráfica, son de 1,3 a 2 segundos por zona. La prueba que solo quiere llegar a una línea usa
- * `abrirLinea`, que cuesta lo mismo con ocho zonas que con quince.
+ * (docs/diseno.md, «Elegir línea»). Solo para las pruebas que miran la lista entera.
+ * Para llegar a una línea concreta se usa `abrirLinea`, que cuesta lo mismo con ocho zonas
+ * que con quince.
  */
 export async function abrirZonas(page: Page) {
   const lista = page.getByTestId('lista-lineas')

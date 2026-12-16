@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useState, type FocusEvent, type PointerEvent } from 'react'
 
 import { normalize } from '../app/search'
 import type { AnnotationLayer } from '../app/annotationLayers'
@@ -127,9 +127,15 @@ export function LineList({ lines: todas, nodes, segments, notes, onPick, onHighl
 
   const tipos = TIPOS.filter((t) => lines.some((l) => (lineKind(l) === 'alta velocidad') === (t.trazo === 'alta-velocidad')))
   const resaltar = (ids: string[] | null) => ({
-    onMouseEnter: () => onHighlight(ids),
-    onMouseLeave: () => onHighlight(null),
-    onFocus: () => onHighlight(ids),
+    // Un toque abre la zona. El ratón y el foco que el navegador simula después de un toque
+    // dejaban el mapa atenuado bajo la hoja del móvil hasta que se tocaba en otro sitio.
+    onPointerEnter: (e: PointerEvent) => {
+      if (e.pointerType !== 'touch' && window.matchMedia('(any-hover: hover)').matches) onHighlight(ids)
+    },
+    onPointerLeave: () => onHighlight(null),
+    onFocus: (e: FocusEvent) => {
+      if (e.currentTarget.matches(':focus-visible')) onHighlight(ids)
+    },
     onBlur: () => onHighlight(null),
   })
 
