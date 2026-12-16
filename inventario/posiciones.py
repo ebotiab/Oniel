@@ -43,15 +43,31 @@ def positions(model, base=ROOT):
                 continue
             p = update["position"]
             point = Point(*TO_GRID(p["longitude"], p["latitude"]))
-            close = sorted(
-                (point.distance(sections[i].path), sections[i].key)
-                for i in tree.query(point, predicate="dwithin", distance=10)
-            )
-            if not close:
-                yield *row, "fuera del margen", "", "", ""
-            else:
-                distance, first = close[0]
-                yield *row, "posición", first, round(distance, 1), " ".join(k for _, k in close[1:])
+            yield locate(point, row, "posición", sections, tree)
+    for key, meta in sorted(sources.items()):
+        if not key.startswith("archivo-renfe-"):
+            continue
+        with gzip.open(checked_path(sources, key, base)) as f:
+            capture = json.load(f)
+        for train in capture["tr"]:
+            stamp = datetime.fromtimestamp(int(train[7]), ZoneInfo("Europe/Madrid"))
+            # El archivo usa enteros en cienmilésimas. El día de salida del horario
+            # puede ser el anterior al del paso por L’Hospitalet.
+            point = Point(*TO_GRID(train[2] / 100_000, train[1] / 100_000))
+            row = (meta["consulta"], stamp.isoformat(), key, train[0])
+            yield locate(point, row, "posición archivada", sections, tree)
+
+
+def locate(point, row, state, sections, tree):
+    close = sorted(
+        (point.distance(sections[i].path), sections[i].key)
+        for i in tree.query(point, predicate="dwithin", distance=10)
+    )
+    if not close:
+        return *row, "fuera del margen", "", "", ""
+    else:
+        distance, first = close[0]
+        return *row, state, first, round(distance, 1), " ".join(k for _, k in close[1:])
 
 
 def supported(pattern):

@@ -397,6 +397,20 @@ class Infraestructura(unittest.TestCase):
         pattern.trains["00001"].update(PAT_DAYS)
         self.assertFalse(supported(pattern))
 
+    def test_el_acceso_de_hospitalet_se_distingue_fuera_de_la_playa_de_vias(self):
+        rec = {v[2]: v for v in positions(self.network) if v[3][:5] in {"18096", "17050", "15032"}}
+        for source, number in [
+            ("archivo-renfe-2026-12-15-17-20", "17050"),
+            ("archivo-renfe-2026-12-15-23-12", "18096"),
+            ("posiciones-2026-12-17_0011", "18096"),
+            ("posiciones-2026-12-17_0012", "18096"),
+        ]:
+            row = rec[source]
+            self.assertEqual((row[3][:5], row[5], row[7]), (number, "022760200", ""))
+            self.assertLess(row[6], 1)
+        self.assertIn("022000560", rec["archivo-renfe-2026-12-16-12-45"][7])
+        self.assertIn("022500010", rec["posiciones-2026-12-17_0010"][7])
+
     def test_intercity_con_y_sin_linea_de_alta_velocidad(self):
         self.assertEqual(scope_for("IC", self.axes["984"].steps), "AV")
         self.assertEqual(scope_for("IC", self.axes["100"].steps), "otra LD en estudio")
