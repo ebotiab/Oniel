@@ -46,7 +46,7 @@ ELECTRIFICATION = "electrification"
 SIN_DATO_PUBLICADO = "sin_dato_publicado"
 
 # La misma escritura en la línea y en sus tramos; la ausencia se representa con null.
-ELECTRIFICATIONS = frozenset({"Sin electrificar", "3 kV CC", "25 kV 50 Hz"})
+ELECTRIFICATIONS = frozenset({"Sin electrificar", "1,5 kV CC", "3 kV CC", "25 kV 50 Hz"})
 
 #: Atributos con alguna exigencia. Los demás son opcionales, sin valor por línea y de tipo libre.
 ATTRIBUTE_RULES: dict[str, AttributeRule] = {
@@ -83,7 +83,7 @@ ATTRIBUTE_RULES: dict[str, AttributeRule] = {
         required=True,
         sourced=True,
         values=frozenset(
-            {"bca", "bab", "bad", "bau", "blau", "bab_bad", "bca_bsl", SIN_DATO_PUBLICADO}
+            {"bca", "bab", "bad", "bau", "bal_fr", "blau", "bab_bad", "bca_bsl", SIN_DATO_PUBLICADO}
         ),
     ),
     # Velocidad máxima del tramo cuando la geometría no la trae o la trae mal (las entradas a

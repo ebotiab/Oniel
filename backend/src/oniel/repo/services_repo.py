@@ -357,6 +357,11 @@ class _Destination:
     operators: Counter[str] = field(default_factory=Counter)
 
 
+# El mismo destino fuera del mapa. La R11 y el TER de Portbou llegan a Cerbère
+# por vías distintas. Sus códigos deben conservarse al decidir el itinerario.
+_EXTERNAL_DESTINATIONS = {"87785006": "79316"}
+
+
 def group_destinations(stops: Iterable[DirectStop]) -> list[DestinationOut]:
     """Agrupa las paradas posteriores de cada tren en destinos, del más frecuente al menos.
 
@@ -365,9 +370,10 @@ def group_destinations(stops: Iterable[DirectStop]) -> list[DestinationOut]:
     """
     found: dict[str, _Destination] = {}
     for stop in stops:
-        dest = found.setdefault(
-            stop.node_id or stop.stop_id, _Destination(stop.node_id, stop.stop_id, stop.name)
-        )
+        key = stop.stop_id
+        if stop.node_id is None:
+            key = _EXTERNAL_DESTINATIONS.get(key, key)
+        dest = found.setdefault(stop.node_id or key, _Destination(stop.node_id, key, stop.name))
         if stop.service_id in dest.departures:
             continue
         dest.departures[stop.service_id] = stop.departure_s

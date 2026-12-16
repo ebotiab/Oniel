@@ -184,7 +184,7 @@ def keep_rail(
     extensions: dict[str, tuple[str, str]] = {}
     transfers: dict[str, tuple[str, str]] = {}
     for change in sorted(changes, key=lambda c: c.period is not None):
-        if change.additional_call:
+        if change.additional_call or change.regional_offer:
             continue
         for original in change.trip_ids:
             key = (original, change.period is not None)

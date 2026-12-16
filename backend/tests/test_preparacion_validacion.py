@@ -35,9 +35,15 @@ def test_cada_linea_se_construye_una_vez_y_cada_horario_se_abre_una_vez(
     assert Counter(call.args[0].line.id for call in build.call_args_list) == Counter(
         path.stem for path in SPECS
     )
-    assert [Path(call.args[0]) for call in open_zip.call_args_list] == [
-        DATA_DIR / feed.file for feed in feeds
-    ]
+    expected = []
+    for feed in feeds:
+        path = DATA_DIR / feed.file
+        expected.append(path)
+        for change in feed.trip_changes:
+            if change.regional_offer:
+                expected.append(path.with_name(change.regional_offer.file))
+    assert [Path(call.args[0]) for call in open_zip.call_args_list] == expected
+    assert len(set(expected)) == len(expected)
     reports = json.loads(result.output)
     assert [(r["line"], r["gtfs"]["file"]) for r in reports if "gtfs" in r] == [
         (path.stem, Path(feed.file).name) for feed in feeds for path in (SPEC, CONV_SPEC)

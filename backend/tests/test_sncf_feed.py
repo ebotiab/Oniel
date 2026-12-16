@@ -24,7 +24,22 @@ NUMBERS = {"9706", "9708", "9713", "9715"}
 
 @pytest.fixture(scope="module")
 def declared() -> FeedSpec:
-    return next(f for f in load_feeds(SOURCES) if f.file == str(SNAPSHOT.relative_to(DATA_DIR)))
+    """Configuración para reproducir el primer extracto, limitado a los TGV."""
+    current = next(
+        f for f in load_feeds(SOURCES) if f.file.endswith("gtfs_sncf_espagne_2026-11-26.zip")
+    )
+    aliases = {
+        k: v
+        for k, v in current.stop_id_aliases.items()
+        if not k.startswith("StopPoint:OCETrain TER-")
+    }
+    return current.model_copy(
+        update={
+            "file": str(SNAPSHOT.relative_to(DATA_DIR)),
+            "product": "TGV",
+            "stop_id_aliases": aliases,
+        }
+    )
 
 
 @pytest.fixture(scope="module")
@@ -234,13 +249,21 @@ def test_tgv_de_diciembre_cuatro_al_dia_y_dos_estaciones_distintas_en_valence(
     declared: FeedSpec, sncf: GtfsFeed
 ) -> None:
     """Misma oferta en España en los 137 días comunes y ocho circulaciones por Valence Ville."""
-    path = SNAPSHOT.with_name("gtfs_sncf_paris_espagne_2026-12-16.zip")
+    path = SNAPSHOT.with_name("gtfs_sncf_espagne_2026-12-16.zip")
     definition = next(f for f in load_feeds(SOURCES) if f.file == str(path.relative_to(DATA_DIR)))
     assert definition.retrieved_on == dt.date(2026, 12, 16)
-    assert definition.stop_id_aliases == declared.stop_id_aliases
+    aliases = definition.stop_id_aliases
+    assert {
+        k: v for k, v in aliases.items() if not k.startswith("StopPoint:OCETrain TER-")
+    } == declared.stop_id_aliases
+    assert aliases["StopPoint:OCETrain TER-71793150"] == "79315"
+    assert aliases["StopPoint:OCETrain TER-87785006"] == "87785006"
+    assert aliases["StopPoint:OCETrain TER-87784009"] == aliases["87784009"] == "87374"
+    assert sum(k.startswith("StopPoint:OCETrain TER-") for k in aliases) == 38
     manifest = json.loads(path.with_suffix(".json").read_text())
     assert manifest["extract"]["sha256"] == hashlib.sha256(path.read_bytes()).hexdigest()
-    assert manifest["extract"]["rows"]["stops.txt"] == 30
+    assert manifest["extract"]["rows"]["stops.txt"] == 98
+    assert manifest["criterion"]["trips_at_terminal"] == 33
     assert manifest["original"]["archive_url"].endswith("83582.20261216.003105.338462.zip")
     current = read_feed(
         path,
@@ -249,7 +272,10 @@ def test_tgv_de_diciembre_cuatro_al_dia_y_dos_estaciones_distintas_en_valence(
         train_number_field=definition.train_number_field,
     )
     assert (current.feed_start, current.feed_end) == (dt.date(2026, 12, 15), dt.date(2027, 5, 31))
-    assert len(current.trips) == 74 and current.merged_train_numbers == 0
+    assert len(current.trips) == 107 and current.merged_train_numbers == 0
+    assert sum(t.product == "TGV" for t in current.trips.values()) == 74
+    assert sum(t.product == "TER" for t in current.trips.values()) == 33
+    assert current.route_products == {"TGV", "TER"}
     assert current.stops["87761007"].name == "Valence Ville"
     assert "TGV" in current.stops["87810"].name
     line = load_network_spec(DATA_DIR / "curated/lav-barcelona-figueres.json")
@@ -264,6 +290,8 @@ def test_tgv_de_diciembre_cuatro_al_dia_y_dos_estaciones_distintas_en_valence(
     ) -> dict[tuple[dt.date, str], list[tuple[str, int, int, int | None, int | None]]]:
         result = {}
         for trip in feed.trips.values():
+            if trip.product == "TER":
+                continue
             stops = [
                 (s.stop_id, s.arrival_s, s.departure_s, s.pickup_type, s.drop_off_type)
                 for s in trip.stop_times
@@ -313,3 +341,38 @@ def test_tgv_de_diciembre_cuatro_al_dia_y_dos_estaciones_distintas_en_valence(
         assert previous[1:3] == (arrival - 60, departure)
         assert current_stop[1:3] == (arrival, departure)
         assert previous[3:] == current_stop[3:]
+
+
+def test_el_extracto_ampliado_de_noviembre_conserva_los_tgv_y_recupera_portbou(
+    sncf: GtfsFeed,
+) -> None:
+    path = SNAPSHOT.with_name("gtfs_sncf_espagne_2026-11-26.zip")
+    spec = next(f for f in load_feeds(SOURCES) if f.file == str(path.relative_to(DATA_DIR)))
+    manifest = json.loads(path.with_suffix(".json").read_text())
+    old = json.loads(SNAPSHOT.with_suffix(".json").read_text())
+    assert manifest["original"]["sha256"] == old["original"]["sha256"]
+    assert manifest["extract"]["sha256"] == hashlib.sha256(path.read_bytes()).hexdigest()
+    assert manifest["criterion"]["trips_at_terminal"] == 63
+    combined = read_feed(
+        path,
+        stop_id_prefix=spec.stop_id_prefix,
+        stop_id_aliases=spec.stop_id_aliases,
+        train_number_field=spec.train_number_field,
+    )
+    assert (combined.feed_start, combined.feed_end) == (sncf.feed_start, sncf.feed_end)
+    assert len(combined.trips) == 126 and len(sncf.trips) == 63
+    for code, trip in sncf.trips.items():
+        assert combined.trips[code] == trip
+        assert combined.service_dates[trip.service_id] == sncf.service_dates[trip.service_id]
+    section = load_network_spec(DATA_DIR / "curated/portbou-estandar.json")
+    trains = select_trips_for_spec(combined, section)
+    assert len(trains) == 63
+    assert {t.product for t in trains} == {"TER"}
+    assert len({t.train_number for t in trains}) == 24
+    calendar = Counter(
+        (train.train_number, day)
+        for train in trains
+        for day in combined.service_dates[train.service_id]
+    )
+    assert len(calendar) == 2187 and set(calendar.values()) == {1}
+    assert sum(day == dt.date(2026, 12, 11) for _, day in calendar) == 14

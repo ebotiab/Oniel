@@ -1,4 +1,4 @@
-# Horarios de SNCF entre París y Barcelona
+# Horarios de SNCF por el Pertús y Portbou
 
 Los TGV de SNCF Voyageurs entre París y Barcelona recorren la línea de Barcelona a Figueres (#230) y el tramo español de la sección internacional hasta la frontera del Pertús (#360). Perpiñán sigue siendo un destino exterior.
 
@@ -11,7 +11,15 @@ El [extracto](../backend/data/raw/sncf/gtfs_sncf_paris_espagne_2026-12-16.zip) o
 - En los 137 días compartidos con la [edición de noviembre](../backend/data/raw/sncf/gtfs_sncf_paris_espagne_2026-11-26.json) coinciden todos los números y las horas en España. El único cambio de esas 548 circulaciones está en Nîmes Pont du Gard. El 9711 llega a las 09:49 en lugar de las 09:48 el 1, 2, 5, 8, 9 y 12 de marzo de 2027. La salida se mantiene a las 09:52.
 - El nuevo código `87761007` identifica Valence Ville. Aparece en ocho circulaciones los días 8, 15, 16, 22 y 29 de mayo. Es una estación distinta de Valence TGV, para la que se mantiene la equivalencia de `87763029` con `87810`. Cada una conserva su destino.
 - La importación en PostgreSQL resuelve las 74 variantes, con 74 pasos publicados y 444 estimados en los siete tramos de la 050 desde Barcelona. Desde la incorporación de la sección internacional hay además 148 pasos estimados de esos TGV en sus dos tramos españoles. Las horas del túnel se interpolan entre Figueres-Vilafant y Perpiñán. El 18 de diciembre, los cuatro TGV pasan por los siete tramos en las dos ediciones. El histórico de la nueva edición toma el día 16. Al contrastar los 28 días del 15 de diciembre al 11 de enero, resultan 112 circulaciones por tramo en ambas ediciones. Solo Barcelona-Sants, Girona y Figueres-Vilafant reciben paradas de esta fuente.
-- El extracto solo contiene la ruta de alta velocidad. La comprobación de los 33 viajes TER con parada en Portbou continúa en [#368](https://github.com/ebotiab/Oniel/issues/368), con su acceso de ancho internacional y sus propios patrones de servicio.
+- El [primer extracto de diciembre](../backend/data/raw/sncf/gtfs_sncf_paris_espagne_2026-12-16.json) se limitaba a los TGV. Para [#368](https://github.com/ebotiab/Oniel/issues/368) se repitió la extracción con los TER de Portbou.
+
+## Los TER de Portbou
+
+El [extracto ampliado del 16 de diciembre](../backend/data/raw/sncf/gtfs_sncf_espagne_2026-12-16.zip) procede del mismo original de SNCF. La [ficha de extracción](../backend/data/raw/sncf/gtfs_sncf_espagne_2026-12-16.json) registra ambas huellas y el número de filas. El fichero de 20.349 bytes conserva los 74 TGV y añade 33 variantes de TER. Son 107 viajes, 1.717 fechas de excepción, 1.446 tiempos de parada, 98 registros de paradas y cuatro rutas. Se usa una única edición del operador con los dos productos. El extracto anterior queda archivado para repetir la comparación.
+
+El indicador `--portbou` selecciona los viajes con el punto de parada español `StopPoint:OCETrain TER-71793150`. Exige Cerbère justo al lado, tanto a la ida como a la vuelta. Las rutas K3, K8 y P13 también contienen trenes que no salen de Francia. No basta con seleccionar la ruta completa. Se conservan las paradas del tren entero y sus límites de circulación. El lector reconoce el producto según la ruta y el tipo de transporte. La tabla de equivalencias de TER incluye 38 puntos de parada. Portbou se asocia a 79315 y Cerbère al código de SNCF 87785006.
+
+Entre el 15 de diciembre y el 31 de mayo se cuentan 1.252 llegadas desde Francia y 1.046 salidas hacia Francia. Las diferencias entre ambos sentidos no se rellenan con trenes supuestos. El 16 de diciembre se recuperó del catálogo francés el [original del 26 de noviembre](https://transport-data-gouv-fr-resource-history-prod.cellar-c2.services.clever-cloud.com/83582/83582.20261126.002511.551839.zip). Su SHA-256 coincide con el de la descarga de ese día. Se volvió a ejecutar el extractor sobre esos mismos bytes con `--portbou`. El [extracto ampliado de noviembre](../backend/data/raw/sncf/gtfs_sncf_espagne_2026-11-26.json) mantiene los 63 viajes de TGV con todos sus detalles y añade 63 de TER, 24 números y 2.187 circulaciones en 157 fechas. El 11 de diciembre hay 14 trenes en la vía de ancho estándar. Desde el 15 de diciembre se aplica la edición más reciente. No se suman los dos calendarios.
 
 ## Fuente y extracto del 26 de noviembre de 2026
 
@@ -95,7 +103,7 @@ PY
 uv run python -m oniel.gtfs.sncf_extract \
   --original /tmp/sncf-original.zip \
   --provenance /tmp/sncf-procedencia.json \
-  --output data/raw/sncf/gtfs_sncf_paris_espagne_AAAA-MM-DD.zip
+  --portbou --output data/raw/sncf/gtfs_sncf_espagne_AAAA-MM-DD.zip
 ```
 
 Sustituir `AAAA-MM-DD` por la fecha real. Si el catálogo ofrece un archivo histórico para esa versión, comprobar su SHA-256 y añadir su URL como `archive_url` al JSON de procedencia antes de extraer. Para reproducir la entrega del 26/11, descargar su URL histórica, verificar la huella indicada y usar como procedencia el objeto `original` del manifiesto conservado: el extracto debe tener exactamente la huella de arriba.

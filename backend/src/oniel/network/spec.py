@@ -590,6 +590,15 @@ class AdditionalCall(BaseModel):
         return self
 
 
+class RegionalOffer(BaseModel):
+    """Trenes de otra edición oficial para fechas concretas de ese mismo periodo."""
+
+    model_config = ConfigDict(extra="forbid")
+    file: str = Field(pattern=r"^[a-z0-9_-]+\.zip$")
+    route: str = Field(min_length=1)
+    trips: list[str] = Field(min_length=1)
+
+
 class TripChange(BaseModel):
     """Excepción documentada para viajes concretos de una edición del GTFS."""
 
@@ -609,6 +618,7 @@ class TripChange(BaseModel):
     # solo si las llegadas restantes coinciden con las del segundo tren.
     transfer_to: str | None = Field(default=None, min_length=1)
     additional_call: AdditionalCall | None = None
+    regional_offer: RegionalOffer | None = None
     # Se puede acotar a parte de los días del viaje, incluidos ambos extremos.
     period: tuple[dt.date, dt.date] | None = None
     # Otras ofertas de conexión pueden repetir el mismo tren. Se comprueba
@@ -622,11 +632,16 @@ class TripChange(BaseModel):
             self.skipped_stop or self.transfer_to,
             self.extension_of,
             self.additional_call,
+            self.regional_offer,
         )
         if sum(x is not None for x in actions) != 1:
             raise ValueError("cada cambio debe indicar un único tipo de excepción")
         if bool(self.join_at) != bool(self.extension_of or self.transfer_to):
             raise ValueError("el enlace requiere el tren y la parada común")
+        if self.regional_offer and (self.period or len(self.trip_ids) != 1):
+            raise ValueError(
+                "la oferta regional exige un viaje de referencia y su propio calendario"
+            )
         if self.additional_call and not self.period:
             raise ValueError("la parada adicional necesita su vigencia")
         if self.same_rail_as and (self.road is None or self.road == "todo"):

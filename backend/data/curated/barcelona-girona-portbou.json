@@ -18,7 +18,7 @@
       }
     ],
     "status": "disponible",
-    "description": "Une Barcelona con Girona, Figueres y Portbou, en la frontera con Francia, por Granollers y Maçanet-Massanes. Es el camino de los regionales de Barcelona a Girona, Figueres y Portbou, que paran en las estaciones de las ciudades y los pueblos por los que la alta velocidad pasa de largo.\n\nEs la línea 270 de Adif, una de las más antiguas de España: llegó de Barcelona a Granollers en 1854 y a la frontera en 1878. Fue durante más de un siglo el camino de los trenes de Barcelona a Francia. Desde 2013 los de larga distancia van por la línea de alta velocidad, que corre en paralelo y comparte con ella las estaciones de Barcelona-Sants y Girona.\n\nSale de Sants por el túnel de Aragó, bajo el centro de Barcelona, con paradas en Passeig de Gràcia y El Clot. Dentro del túnel, entre esas dos estaciones, empieza la línea de Adif, y desde ahí se cuentan sus kilómetros. En Maçanet-Massanes se le une la línea que viene de Barcelona por la costa del Maresme. Entre Girona y Vilamalla una de sus dos vías tiene un tercer carril para los trenes de mercancías de ancho europeo, que llegan por la alta velocidad. Acaba en Portbou, cuya estación tiene vías de los dos anchos; lo que sigue hasta Cerbère, ya en Francia, no está cargado.\n\nAquí están los regionales de Renfe del horario: los de Barcelona a Girona, Figueres y Portbou, que siguen algunos hasta Cerbère, y los de Girona y Flaçà a Barcelona. No están los trenes de Rodalies, los de cercanías, que también la usan, ni sus estaciones: solo figuran las estaciones en las que paran los regionales.",
+    "description": "Une Barcelona con Girona, Figueres y Portbou, en la frontera con Francia, por Granollers y Maçanet-Massanes. Es el camino de los regionales de Barcelona a Girona, Figueres y Portbou, que paran en las estaciones de las ciudades y los pueblos por los que la alta velocidad pasa de largo.\n\nEs la línea 270 de Adif, una de las más antiguas de España: llegó de Barcelona a Granollers en 1854 y a la frontera en 1878. Fue durante más de un siglo el camino de los trenes de Barcelona a Francia. Desde 2013 los de larga distancia van por la línea de alta velocidad, que corre en paralelo y comparte con ella las estaciones de Barcelona-Sants y Girona.\n\nSale de Sants por el túnel de Aragó, bajo el centro de Barcelona, con paradas en Passeig de Gràcia y El Clot. Dentro del túnel, entre esas dos estaciones, empieza la línea de Adif, y desde ahí se cuentan sus kilómetros. En Maçanet-Massanes se le une la línea que viene de Barcelona por la costa del Maresme. Entre Girona y Vilamalla una de sus dos vías tiene un tercer carril para los trenes de mercancías de ancho europeo, que llegan por la alta velocidad. En Portbou la vía de ancho ibérico sigue hacia Cerbère. Los regionales franceses llegan a Portbou por la de ancho estándar.",
     "geometry_source": {
       "source_id": "osm-relation-11087891",
       "parts": [
@@ -383,7 +383,7 @@
         "lat": 42.4247982
       },
       "reference_pk_km": 273.106,
-      "description": "Última estación española de la línea, junto a la frontera. Tiene vías de los dos anchos, el ibérico y el europeo, y en ella acaban los trenes franceses que llegan desde Cerbère. Por un túnel de algo más de un kilómetro la vía sigue hasta Cerbère, ya en Francia."
+      "description": "En esta estación se encuentran los regionales de Barcelona y los que llegan desde Francia. Unos y otros cruzan el túnel de los Belitres por vías de distinto ancho. Para continuar en el tren del otro ancho hay que hacer transbordo."
     }
   ],
   "attribute_sections": [
@@ -476,23 +476,6 @@
           41.4475
         ]
       ]
-    },
-    {
-      "id": "conv-portbou-cerbere",
-      "node_id": "portbou",
-      "name": "Línea convencional Portbou – Cerbère",
-      "towards": "Cerbère y la red francesa",
-      "status": "no_cargada",
-      "sketch": [
-        [
-          3.1580125,
-          42.4247982
-        ],
-        [
-          3.163383,
-          42.441508
-        ]
-      ]
     }
   ],
   "stop_mappings": {
@@ -580,7 +563,12 @@
     "79316": {
       "exits": [
         "portbou"
-      ]
+      ],
+      "via": {
+        "line": "portbou-iberico",
+        "node": "portbou",
+        "external_exit": "frontera-portbou-iberico"
+      }
     }
   },
   "corridor_filter": {

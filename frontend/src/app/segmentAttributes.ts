@@ -54,6 +54,7 @@ const BLOQUEO: Record<string, ValorDicho> = {
   bca: { texto: 'De control automático', termino: 'bloqueo-de-control-automatico' },
   bab: { texto: 'Automático banalizado', termino: 'bloqueo-automatico' },
   bad: { texto: 'Automático de vía doble', termino: 'bloqueo-automatico' },
+  bal_fr: { texto: 'Automático luminoso (BAL)', termino: 'bloqueo-automatico' },
   bau: { texto: 'Automático de vía única', termino: 'bloqueo-automatico' },
   blau: { texto: 'De liberación automática en vía única', termino: 'bloqueo' },
   // un tramo que cambia de bloqueo donde Oniel no tiene nodo

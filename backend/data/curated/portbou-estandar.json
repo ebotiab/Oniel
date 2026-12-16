@@ -1,0 +1,166 @@
+{
+  "line": {
+    "id": "portbou-estandar",
+    "name": "Línea de Portbou a la frontera en ancho estándar",
+    "short_name": "677000",
+    "sort_order": 64,
+    "zone": "cataluna",
+    "mode": "ferrocarril",
+    "infrastructure_manager": "sncf-reseau",
+    "gauge_mm": 1435,
+    "electrification": "1,5 kV CC",
+    "max_speed_kmh": 40,
+    "tracks": 1,
+    "reference_length_km": 1.149,
+    "status": "disponible",
+    "description": "Los TER de SNCF llegan a Portbou desde Cerbère por la vía de ancho estándar. Portbou es su única parada en España. La frontera queda dentro del túnel de los Belitres.\n\nLa vía sigue hasta los andenes de Portbou, donde se puede cambiar de tren para continuar hacia Figueres, Girona y Barcelona. Los regionales de la R11 que llegan a Cerbère cruzan el túnel por otra vía, de ancho ibérico.",
+    "geometry_source": {
+      "source_id": "osm-portbou-estandar",
+      "parts": [
+        {
+          "source_id": "osm-portbou-estandar",
+          "file": "raw/osm/portbou-estandar_2026-12-16.geojson",
+          "geojson_id": "portbou-estandar",
+          "from": [
+            3.1581689,
+            42.4247645
+          ],
+          "to": [
+            3.159465027,
+            42.434921529
+          ]
+        }
+      ]
+    },
+    "verification_source_id": "sncf-portbou-voies"
+  },
+  "nodes": [
+    {
+      "id": "portbou",
+      "name": "Portbou",
+      "kind": "estacion",
+      "shared": true,
+      "position": {
+        "lon": 3.1580125,
+        "lat": 42.4247982
+      }
+    },
+    {
+      "id": "frontera-portbou-estandar",
+      "name": "Frontera de Portbou en ancho estándar",
+      "kind": "referencia",
+      "position": {
+        "lon": 3.159465027,
+        "lat": 42.434921529
+      },
+      "source_id": "ign-frontera-portbou",
+      "description": "Punto del túnel de los Belitres donde la vía de ancho estándar pasa de España a Francia. La estación francesa más cercana es Cerbère."
+    }
+  ],
+  "operators": [
+    {
+      "id": "sncf-reseau",
+      "name": "SNCF Réseau",
+      "role": "administrador_infraestructura",
+      "source_id": "sncf-portbou-voies"
+    },
+    {
+      "id": "sncf",
+      "name": "SNCF Voyageurs",
+      "role": "operador",
+      "source_id": "sncf-horarios-abiertos"
+    }
+  ],
+  "connections": [
+    {
+      "id": "portbou-estandar-cerbere",
+      "node_id": "frontera-portbou-estandar",
+      "name": "Vía de ancho estándar hacia Cerbère",
+      "towards": "Cerbère",
+      "status": "no_cargada",
+      "sketch": [
+        [
+          3.159465027,
+          42.434921529
+        ],
+        [
+          3.163403,
+          42.441773
+        ]
+      ]
+    }
+  ],
+  "attribute_sections": [
+    {
+      "attribute": "tracks",
+      "from_node": "portbou",
+      "to_node": "frontera-portbou-estandar",
+      "value": 1,
+      "source_id": "sncf-portbou-regimen",
+      "checked_on": "2026-12-16",
+      "note": "Una vía de ancho estándar. La del otro ancho comparte el túnel."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "portbou",
+      "to_node": "frontera-portbou-estandar",
+      "value": 40,
+      "source_id": "sncf-portbou-vitesse",
+      "checked_on": "2026-12-16",
+      "note": "Desde el PK 508+817 hasta el final de la línea 677000, con el mismo límite en la geometría."
+    },
+    {
+      "attribute": "proteccion_tren",
+      "from_node": "portbou",
+      "to_node": "frontera-portbou-estandar",
+      "value": "sin_dato_publicado",
+      "source_id": "sncf-portbou-kvb",
+      "checked_on": "2026-12-16",
+      "note": "El catálogo no permite precisar si el KVB se extiende por toda la vía en España."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "portbou",
+      "to_node": "frontera-portbou-estandar",
+      "value": "bal_fr",
+      "source_id": "sncf-drr-2027-frontera",
+      "checked_on": "2026-12-16",
+      "note": "Bloqueo automático luminoso en la sección Cerbère–Portbou según el anexo 2.1."
+    },
+    {
+      "attribute": "mando",
+      "from_node": "portbou",
+      "to_node": "frontera-portbou-estandar",
+      "value": "sin_dato_publicado",
+      "source_id": "sncf-drr-2027-frontera",
+      "checked_on": "2026-12-16",
+      "note": "El apartado de la sección fronteriza no indica el sistema de mando."
+    }
+  ],
+  "corridor_filter": {
+    "description": "Solo los trenes que paran a ambos lados de la frontera y cumplen la regla de paso de ancho estándar.",
+    "min_node_stops": 2
+  },
+  "route_overrides": [
+    {
+      "id": "portbou-cerbere-estandar",
+      "description": "Los regionales de ancho estándar entre Portbou y Cerbère usan esta vía en ambos sentidos. El recorrido termina en la frontera.",
+      "consecutive_stop_ids": [
+        "79315",
+        "87785006"
+      ],
+      "from_stop_id": "79315",
+      "to_stop_id": "87785006"
+    }
+  ],
+  "stop_mappings": {
+    "79315": {
+      "node": "portbou"
+    },
+    "87785006": {
+      "exits": [
+        "frontera-portbou-estandar"
+      ]
+    }
+  }
+}

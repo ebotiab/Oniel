@@ -1,4 +1,4 @@
-"""Extracto reproducible de Paris–España del GTFS oficial SNCF; no cambia sus filas.
+"""Extracto reproducible de los trenes de SNCF en España sin alterar las filas del GTFS.
 
 Se ejecuta a mano antes de declarar un feed. Rechaza tablas desconocidas para que una
 renovación no pierda referencias nuevas sin revisión. No forma parte de la importación.
@@ -17,6 +17,8 @@ from pathlib import Path
 from typing import Any
 
 ROUTE_NAME = "Paris - Espagne TGV"
+PORTBOU = "StopPoint:OCETrain TER-71793150"
+CERBERE = "StopPoint:OCETrain TER-87785006"
 REQUIRED = {"agency.txt", "routes.txt", "trips.txt", "stops.txt", "stop_times.txt"}
 SUPPORTED = REQUIRED | {
     "calendar.txt",
@@ -34,7 +36,35 @@ def rows(archive: zipfile.ZipFile, name: str) -> Iterator[dict[str, str]]:
         yield from csv.DictReader(io.TextIOWrapper(raw, encoding="utf-8-sig"))
 
 
-def extract(original: Path, output: Path, provenance: dict[str, Any]) -> dict[str, Any]:
+def _portbou(source: zipfile.ZipFile) -> set[str]:
+    """Localiza viajes por la parada española. Las rutas también tienen trenes en Francia."""
+    ids = set()
+    for stop in rows(source, "stop_times.txt"):
+        if stop["stop_id"].endswith("-71793150"):
+            if stop["stop_id"] != PORTBOU:
+                raise ValueError(f"Revisar el tipo de transporte en Portbou: {stop['stop_id']}")
+            ids.add(stop["trip_id"])
+    if not ids:
+        raise ValueError("No hay TER en Portbou")
+    return ids
+
+
+def _check_border(ids: set[str], times: list[dict[str, str]]) -> None:
+    by_trip: dict[str, list[tuple[int, str]]] = {k: [] for k in ids}
+    for stop in times:
+        if stop["trip_id"] in ids:
+            by_trip[stop["trip_id"]].append((int(stop["stop_sequence"]), stop["stop_id"]))
+    for key, calls in by_trip.items():
+        stops = [stop_id for _, stop_id in sorted(calls)]
+        if stops.count(PORTBOU) != 1 or not (
+            stops[:2] == [PORTBOU, CERBERE] or stops[-2:] == [CERBERE, PORTBOU]
+        ):
+            raise ValueError(f"Revisar el paso entre Portbou y Cerbère del viaje {key}")
+
+
+def extract(
+    original: Path, output: Path, provenance: dict[str, Any], *, include_portbou: bool = False
+) -> dict[str, Any]:
     """Conserva ruta, viajes completos, calendarios, paradas y referencias de las tablas."""
     original_hash = hashlib.sha256(original.read_bytes()).hexdigest()
     if provenance["sha256"] != original_hash:
@@ -47,12 +77,26 @@ def extract(original: Path, output: Path, provenance: dict[str, Any]) -> dict[st
             )
         if not names & {"calendar.txt", "calendar_dates.txt"}:
             raise ValueError("El original no contiene calendarios")
-        routes = [r for r in rows(source, "routes.txt") if r["route_long_name"] == ROUTE_NAME]
-        if len(routes) != 1:
-            raise ValueError(f"Se esperaba una ruta {ROUTE_NAME!r}; hay {len(routes)}")
-        route_ids = {r["route_id"] for r in routes}
+        all_routes = list(rows(source, "routes.txt"))
+        tgv = [r["route_id"] for r in all_routes if r["route_long_name"] == ROUTE_NAME]
+        if len(tgv) != 1:
+            raise ValueError(f"Se esperaba una ruta {ROUTE_NAME!r}; hay {len(tgv)}")
+        portbou = _portbou(source) if include_portbou else set()
+        trips = [
+            r
+            for r in rows(source, "trips.txt")
+            if r["route_id"] == tgv[0] or r["trip_id"] in portbou
+        ]
+        route_ids = {r["route_id"] for r in trips}
+        routes = [r for r in all_routes if r["route_id"] in route_ids]
+        if route_ids != {r["route_id"] for r in routes} or tgv[0] not in route_ids:
+            raise ValueError("Falta una ruta o no hay viajes a París")
+        if portbou and any(
+            r["route_type"] != "2" or r["route_short_name"] not in {"802A", "K3", "K8", "P13"}
+            for r in routes
+        ):
+            raise ValueError("Revisar las rutas y el tipo de transporte de SNCF en España")
         agencies = {r["agency_id"] for r in routes}
-        trips = [r for r in rows(source, "trips.txt") if r["route_id"] in route_ids]
         if not trips or any(not r.get("trip_headsign", "").isdigit() for r in trips):
             raise ValueError("La ruta no tiene viajes o ha cambiado el campo del número de tren")
         trip_ids = {r["trip_id"] for r in trips}
@@ -61,6 +105,8 @@ def extract(original: Path, output: Path, provenance: dict[str, Any]) -> dict[st
         times = [r for r in rows(source, "stop_times.txt") if r["trip_id"] in trip_ids]
         if {r["trip_id"] for r in times} != trip_ids:
             raise ValueError("Hay viajes sin paradas")
+        if portbou:
+            _check_border(portbou, times)
         stop_ids = {r["stop_id"] for r in times}
         all_stops = {r["stop_id"]: r for r in rows(source, "stops.txt")}
         # Las estaciones padre también son parte del extracto; no se asignan al grafo.
@@ -134,7 +180,7 @@ def extract(original: Path, output: Path, provenance: dict[str, Any]) -> dict[st
         data = content.getvalue()
         output.parent.mkdir(parents=True, exist_ok=True)
         output.write_bytes(data)
-        manifest = {
+        manifest: dict[str, Any] = {
             "source_id": "sncf-horarios-abiertos",
             "catalogue_url": "https://transport.data.gouv.fr/datasets/horaires-sncf",
             "license": "ODbL 1.0",
@@ -146,6 +192,15 @@ def extract(original: Path, output: Path, provenance: dict[str, Any]) -> dict[st
                 "route_ids": sorted(route_ids),
                 "complete_trips": True,
                 "parent_stations": True,
+                **(
+                    {
+                        "additional_terminal": PORTBOU,
+                        "adjacent_stop": CERBERE,
+                        "trips_at_terminal": len(portbou),
+                    }
+                    if portbou
+                    else {}
+                ),
             },
             "script": "src/oniel/gtfs/sncf_extract.py",
             "extract": {
@@ -168,9 +223,13 @@ def main() -> None:
         "--provenance", required=True, type=Path, help="JSON de descarga, fecha y SHA-256"
     )
     parser.add_argument("--output", required=True, type=Path, help="ZIP del extracto con fecha")
+    parser.add_argument("--portbou", action="store_true", help="Incluir los TER que pisan España")
     args = parser.parse_args()
     manifest = extract(
-        args.original, args.output, json.loads(args.provenance.read_text(encoding="utf-8"))
+        args.original,
+        args.output,
+        json.loads(args.provenance.read_text(encoding="utf-8")),
+        include_portbou=args.portbou,
     )
     print(json.dumps(manifest, ensure_ascii=False, indent=2))
 

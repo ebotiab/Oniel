@@ -1,0 +1,145 @@
+"""Solo la R11 y los TER que cruzan el túnel de los Belitres, cada uno en su ancho."""
+
+from __future__ import annotations
+
+import datetime as dt
+import hashlib
+import zipfile
+from collections import Counter
+from pathlib import Path
+
+import pytest
+from conftest import DATA_DIR, SOURCES
+
+from oniel.gtfs.reader import GtfsFeed, read_feed
+from oniel.gtfs.regional import supplement
+from oniel.gtfs.sncf_extract import CERBERE, PORTBOU, extract, rows
+from oniel.gtfs.trips import select_trips_for_spec
+from oniel.network.spec import FeedSpec, load_feeds, load_network_spec
+
+DAYS = {dt.date(2026, 12, d) for d in (16, 17, 18, 21, 22, 23, 24, 28, 29, 30, 31)}
+
+
+def _definition(operator: str) -> FeedSpec:
+    return next(
+        f
+        for f in load_feeds(SOURCES)
+        if f.operator_id == operator and f.retrieved_on == dt.date(2026, 12, 16)
+    )
+
+
+def _read(source: FeedSpec) -> GtfsFeed:
+    return read_feed(
+        DATA_DIR / source.file,
+        stop_id_prefix=source.stop_id_prefix,
+        stop_id_aliases=source.stop_id_aliases,
+        train_number_field=source.train_number_field,
+        trip_changes=source.trip_changes,
+    )
+
+
+@pytest.fixture(scope="module")
+def renfe() -> GtfsFeed:
+    return _read(_definition("renfe"))
+
+
+def test_once_dias_solo_en_el_regional_y_sin_duplicar_el_regreso(renfe: GtfsFeed) -> None:
+    trip = renfe.trips["15900@R11-2026-12-16"]
+    assert renfe.service_dates[trip.service_id] == DAYS
+    calls = trip.stop_times
+    assert len(calls) == 28
+    assert (calls[0].stop_id, calls[0].departure_s) == ("71801", 6 * 3600 + 16 * 60)
+    assert [s.stop_id for s in calls[-2:]] == ["79315", "79316"]
+    assert calls[-1].arrival_s == 8 * 3600 + 56 * 60
+    assert calls == renfe.trips["1590012027-01-04"].stop_times
+    for day in DAYS:
+        linked = [
+            t
+            for t in renfe.trips.values()
+            if t.train_number in {"15900", "30900"} and day in renfe.service_dates[t.service_id]
+        ]
+        assert sorted(t.train_number for t in linked) == ["15900", "30900"]
+        back = next(t for t in linked if t.train_number == "30900")
+        assert [s.stop_id for s in back.stop_times] == ["79316", "79315"]
+        assert back.stop_times[0].departure_s == 9 * 3600 + 4 * 60
+        assert back.stop_times[1].arrival_s == 9 * 3600 + 8 * 60
+
+
+def test_rechaza_solapamiento_y_servicio_de_cercanias(renfe: GtfsFeed) -> None:
+    source = _definition("renfe")
+    change = next(c for c in source.trip_changes if c.regional_offer)
+    offer = change.regional_offer
+    assert offer is not None
+    path = DATA_DIR / source.file
+    with pytest.raises(ValueError, match="repetido"):
+        supplement(renfe, path, change.trip_ids[0], offer)
+    with pytest.raises(ValueError, match="R11"):
+        supplement(renfe, path, change.trip_ids[0], offer.model_copy(update={"route": "R1"}))
+
+
+def test_dos_anchos_dos_sentidos_sin_confundir_los_tgv(renfe: GtfsFeed) -> None:
+    sncf = _read(_definition("sncf"))
+    for name, feed, terminal, variants, inbound, outbound, days in [
+        ("iberico", renfe, "79316", 80, 235, 223, 41),
+        ("estandar", sncf, "87785006", 33, 1252, 1046, 168),
+    ]:
+        section = load_network_spec(DATA_DIR / f"curated/portbou-{name}.json")
+        trips = select_trips_for_spec(feed, section)
+        assert len(trips) == variants
+        assert not select_trips_for_spec(sncf if feed is renfe else renfe, section)
+        pairs: Counter[tuple[str, str]] = Counter()
+        dates: set[dt.date] = set()
+        for train in trips:
+            stops = [s.stop_id for s in train.stop_times]
+            assert stops.count(terminal) == stops.count("79315") == 1
+            index = min(stops.index(terminal), stops.index("79315"))
+            active = feed.service_dates[train.service_id]
+            pairs[(stops[index], stops[index + 1])] += len(active)
+            dates.update(active)
+        assert len(dates) == days
+        assert pairs == {(terminal, "79315"): inbound, ("79315", terminal): outbound}
+
+
+def test_extracto_no_toma_toda_la_ruta_francesa(tmp_path: Path) -> None:
+    original = tmp_path / "nacional.zip"
+    out = tmp_path / "frontera.zip"
+
+    def prepare(adjacent: str = CERBERE, kind: int = 2) -> dict[str, str]:
+        with zipfile.ZipFile(original, "w") as archive:
+            archive.writestr("agency.txt", "agency_id\n1187\n")
+            archive.writestr(
+                "routes.txt",
+                "route_id,route_long_name,route_short_name,route_type,agency_id\n"
+                "A,Paris - Espagne TGV,802A,2,1187\n"
+                f"B,Occitanie,K3,{kind},1187\n",
+            )
+            archive.writestr(
+                "trips.txt",
+                "trip_id,route_id,trip_headsign,service_id\n"
+                "tgv,A,9706,x\nter,B,86960,x\ninterior,B,23456,y\n",
+            )
+            archive.writestr("stops.txt", f"stop_id\n{PORTBOU}\n{CERBERE}\nFrancia\nSants\n")
+            archive.writestr(
+                "stop_times.txt",
+                "trip_id,stop_id,stop_sequence\n"
+                "tgv,Sants,1\ntgv,Francia,2\n"
+                f"ter,Francia,1\nter,{adjacent},2\nter,{PORTBOU},3\n"
+                f"interior,Francia,1\ninterior,{CERBERE},2\n",
+            )
+            archive.writestr(
+                "calendar_dates.txt",
+                "service_id,date,exception_type\nx,20261217,1\ny,20261218,1\n",
+            )
+        return {"sha256": hashlib.sha256(original.read_bytes()).hexdigest()}
+
+    provenance = prepare()
+    first = extract(original, out, provenance, include_portbou=True)
+    again = extract(original, out, provenance, include_portbou=True)
+    assert first == again
+    with zipfile.ZipFile(out) as archive:
+        assert {t["trip_id"] for t in rows(archive, "trips.txt")} == {"tgv", "ter"}
+        assert [d["service_id"] for d in rows(archive, "calendar_dates.txt")] == ["x"]
+    with pytest.raises(ValueError, match="paso entre Portbou y Cerbère"):
+        extract(original, out, prepare("Francia"), include_portbou=True)
+    with pytest.raises(ValueError, match="tipo de transporte"):
+        extract(original, out, prepare(kind=3), include_portbou=True)
