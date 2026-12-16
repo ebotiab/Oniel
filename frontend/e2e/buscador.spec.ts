@@ -86,3 +86,16 @@ test.describe('Buscar una estación o una línea', () => {
     await expect(page.getByRole('option').first()).toContainText('Castillejo-Añover')
   })
 })
+
+test('el ancho estándar de Portbou permite buscar la línea convencional', async ({ page }) => {
+  await page.goto('/')
+  await expect(page.getByTestId('vista-red')).toBeVisible()
+  const campo = await abrirBuscador(page)
+  await campo.fill('portbou a la frontera en ancho estandar')
+  const opcion = page.getByRole('option', { name: /Portbou a la frontera en ancho estándar/ })
+  await expect(opcion).toContainText('Línea convencional')
+  await expect(opcion).not.toContainText('Línea de Portbou')
+  await opcion.click()
+  await expect(page).toHaveURL(/\/linea\/portbou-estandar$/)
+  await expect(page.getByRole('heading', { name: 'Línea de Portbou a la frontera en ancho estándar' })).toBeVisible()
+})
