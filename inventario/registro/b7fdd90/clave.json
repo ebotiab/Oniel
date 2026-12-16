@@ -1,0 +1,79 @@
+{
+  "commit": "b7fdd90bc3ceaf5a92d188f9c4f454b3d92c005b",
+  "escritorio": {
+    "inicio": "2026-12-16T15:05:25.206Z",
+    "fin": "2026-12-16T15:05:45.542Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1771,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/",
+        "identificador": "vista-red",
+        "t": 3063,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {},
+    "errores": [],
+    "ok": true,
+    "clave": {
+      "rotulos": [
+        "Alta velocidad",
+        "Línea convencional"
+      ],
+      "nota_oculta": true,
+      "apertura": true,
+      "cierre": true,
+      "ms": 12750
+    },
+    "peticiones_api": 6
+  },
+  "movil": {
+    "inicio": "2026-12-16T15:05:45.700Z",
+    "fin": "2026-12-16T15:06:04.278Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 995,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/",
+        "identificador": "vista-red",
+        "t": 2290,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {},
+    "errores": [],
+    "ok": true,
+    "clave": {
+      "rotulos": [
+        "Alta velocidad",
+        "Línea convencional"
+      ],
+      "nota_oculta": true,
+      "apertura": true,
+      "cierre": true,
+      "ms": 1625
+    },
+    "peticiones_api": 6
+  }
+}
