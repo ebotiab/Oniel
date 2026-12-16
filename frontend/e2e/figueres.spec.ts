@@ -16,6 +16,9 @@ test.describe('La línea de alta velocidad Barcelona – Girona – Figueres', (
     if (await asa.isVisible()) await asa.click()
     await page.getByTestId('mas-detalle').locator('summary').click()
     await expect(page.getByText('los TGV de SNCF Voyageurs entre París y Barcelona', { exact: false })).toBeVisible()
+    const pie = page.getByTestId('mas-detalle').getByTestId('pie-fuente').first()
+    await expect(pie).toContainText('osm-relation-11082425')
+    await expect(pie).toContainText('adif-tramos-v68')
     const esquema = page.getByTestId('esquema')
     for (const estacion of ['Barcelona-Sants', 'Girona', 'Figueres-Vilafant', 'Límite con la sección internacional']) {
       await expect(esquema).toContainText(estacion)
@@ -42,6 +45,19 @@ test.describe('La línea de alta velocidad Barcelona – Girona – Figueres', (
       await expect(ficha).toContainText('Madrid-Puerta de Atocha')
     })
   }
+
+  test('entre Girona y Figueres se citan ambos planos sin añadir una parada en el túnel', async ({ page }) => {
+    await page.goto('/tramo/lav-barcelona-figueres:girona:figueres-vilafant')
+    const ficha = page.getByTestId('detalle-tramo')
+    const asa = page.getByRole('button', { name: 'Ampliar el panel' })
+    if (await asa.isVisible()) await asa.click()
+    await ficha.getByTestId('mas-detalle').locator('summary').click()
+    const pie = ficha.getByTestId('pie-fuente').first()
+    await expect(pie).toContainText('osm-relation-11082425')
+    await expect(pie).toContainText('adif-tramos-v68')
+    await expect(pie.getByRole('link', { name: /Administrador de infraestructuras ferroviarias/ })).toHaveAttribute('href', /4ec7c0fb3cab42b0b488d65e65eeb7aa/)
+    await expect(ficha).toContainText('290 km/h')
+  })
 
   test('de Barcelona-Sants ya no sale una conexión a trazos hacia la frontera: sale esta línea', async ({ page }) => {
     await page.goto('/nodo/barcelona-sants')

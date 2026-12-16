@@ -1,7 +1,7 @@
 // Las fuentes de «Cobertura y fuentes», agrupadas por lo que aportan. `sources.json` no dice de qué tipo
 // es cada fuente: el grupo sale de dónde se usa en los datos que el visor ya tiene cargados.
 
-import type { AnnotationOut, CoverageOut, Source } from '../data/types'
+import type { AnnotationOut, CoverageOut, SegmentOut, Source } from '../data/types'
 import { conceptos } from '../panel/glosario'
 
 export interface GrupoDeFuentes {
@@ -41,10 +41,15 @@ export function agruparFuentes(coverage: CoverageOut, annotations: readonly Anno
   const glosario = new Set<string>(conceptos.map((c) => c.referencia.sourceId))
   const grupoDe = (s: Source): (typeof GRUPOS)[number]['id'] => {
     if (horarios.has(s.id)) return 'horarios'
-    if (trazado.has(s.id) || /^(osm|icgc|ign)-/.test(s.id) || s.id === 'openfreemap') return 'trazado'
+    if (trazado.has(s.id) || /^(osm|icgc|ign|adif-tramos)-/.test(s.id) || s.id === 'openfreemap') return 'trazado'
     if (anotaciones.has(s.id)) return 'anotaciones'
     if (glosario.has(s.id)) return 'glosario'
     return 'lineas'
   }
   return GRUPOS.map((g) => ({ ...g, fuentes: coverage.sources.filter((s) => grupoDe(s) === g.id) })).filter((g) => g.fuentes.length > 0)
+}
+
+/** Si cambia el plano dentro de un tramo hay que acreditar ambos, aunque no haya una parada en medio. */
+export function fuentesDelTramo(tramo: SegmentOut): string[] {
+  return [...(tramo.source_id ? [tramo.source_id] : []), ...(tramo.other_geometry_source_ids ?? [])]
 }

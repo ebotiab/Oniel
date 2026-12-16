@@ -1963,8 +1963,10 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
             + 6  # avisos y horarios de Renfe para Puertollano, Murcia, el Miño y Zafra (#342)
             + 5  # horarios y avisos para Castelldefels, Caspe y Les Borges Blanques
             + 3  # planes de transporte de Soria, el Jalón y Teruel
+            + 1  # tramos V68 de Adif y Adif AV, para el túnel de Girona
         )
     )
+    assert sum(s["id"] == "adif-tramos-v68" for s in cov["sources"]) == 1
     assert "línea convencional" in cov["notice"]
     assert "la línea convencional Manzanares – Ciudad Real" in cov["notice"]
     assert "la línea convencional Espelúy – Jaén" in cov["notice"]
