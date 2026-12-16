@@ -219,6 +219,14 @@
   },
   "route_overrides": [
     {
+      "id": "refuerzos-ciudad-real-diciembre-2026",
+      "description": "Los días 15 y 16 de diciembre de 2026 hay cuatro Avant de refuerzo por sentido entre Madrid-Atocha Cercanías y Ciudad Real, sin paradas comerciales intermedias. Las posiciones de Renfe sitúan el 35816 y el 35817 en la red convencional. Se cuenta el tramo de Atocha a Manzanares por Alcázar de San Juan. El enlace con Puertollano se hace por carretera.",
+      "consecutive_stop_ids": ["18000", "37200"],
+      "from_stop_id": "18000",
+      "to_stop_id": "37200",
+      "trip_ids": ["3581612026-12-15", "3581712026-12-15", "3582212026-12-15", "3582412026-12-15", "3582512026-12-15", "3583212026-12-15", "3583512026-12-15", "3584512026-12-15"]
+    },
+    {
       "id": "atocha-cercanias-leganes-linea-de-extremadura",
       "description": "Trenes de la línea convencional de Extremadura (los de Madrid a Talavera de la Reina, Cáceres, Mérida, Badajoz y Sevilla por Plasencia o Cáceres, y los de Proximidad a Illescas): salen de Madrid-Atocha Cercanías por esta línea y la dejan en la bifurcación Planetario, a 3,7 km, sin parar en ninguna otra de sus estaciones, así que no pasan el filtro de corredor. Se resuelven solo hasta Leganés, su primera parada en la otra línea.",
       "consecutive_stop_ids": ["18000", "35001"],

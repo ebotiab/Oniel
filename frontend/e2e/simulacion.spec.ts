@@ -7,6 +7,21 @@ const estatico = Boolean(process.env.ONIEL_E2E_STATIC)
 test.describe('Simular un cierre', { tag: '@api' }, () => {
   test.skip(estatico, 'la simulación necesita la API')
 
+test('los Avant de refuerzo del 16 de diciembre pasan por Almagro sin llegar en tren a Puertollano', async ({ page }) => {
+    await page.goto('/tramo/manzanares-ciudad-real:almagro:ciudad-real/cierre/2026-12-16/12:15-14:00')
+    const resultado = page.getByTestId('sim-resultado')
+    await expect(resultado).toBeVisible()
+    for (const [numero, hora] of [['35816', '12:47'], ['35817', '13:15']] as const) {
+      const paso = resultado.locator('li', { hasText: 'Avant ' + numero })
+      await expect(paso).toHaveCount(1)
+      await expect(paso).toContainText(hora)
+      await expect(paso).not.toContainText('Puertollano')
+    }
+    await page.goto('/tramo/lav-madrid-sevilla:ciudad-real:puertollano/cierre/2026-12-16/12:15-14:00')
+    await expect(resultado).toBeVisible()
+    await expect(resultado).not.toContainText(/35816|35817/)
+  })
+
   test('el caso calculado a mano: AVE 02070, Villanueva–Adamuz, 20/11/2026 de 8:00 a 9:00', async ({ page }) => {
     // Los casos calculados a mano conservan su fecha mediante el enlace reproducible.
     // El formulario de consultas nuevas usa la vigencia común de los feeds actuales.

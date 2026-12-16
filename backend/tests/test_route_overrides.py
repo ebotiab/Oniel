@@ -90,6 +90,8 @@ RULES = {
 #: La alta velocidad de Sevilla tiene además la de los directos de Madrid a Málaga, que no paran
 #: en Córdoba y no pasan su filtro de corredor.
 MALAGA_RULES = {"madrid-malaga-sin-paradas": 13}
+#: El fichero del 8 de noviembre aún no incluye los ocho refuerzos del 15 y 16 de diciembre.
+REFUERZOS_DICIEMBRE = {"refuerzos-ciudad-real-diciembre-2026": 0}
 #: Y, desde la línea de Sevilla a Cádiz, las de los trenes de Madrid a Sevilla y a Cádiz que tampoco
 #: paran en Córdoba: 10 AVE y 8 Alvia sin paradas hasta Santa Justa, y 5 Alvia hasta Jerez.
 CADIZ_RULES = {"madrid-sevilla-sin-paradas": 18, "madrid-jerez-sin-paradas": 5}
@@ -314,6 +316,8 @@ def test_the_diverted_trains_enter_the_three_lines(
         lav_rules = AWAY_RULES | MALAGA_RULES | CADIZ_RULES | TOLEDO_RULES
         conv_rules = JAEN_RULES | EXTREMADURA_RULES
         extra = conv_rules if line_spec is conv_spec else lav_rules if line_spec is spec else {}
+        if line_spec is not spec:
+            extra = extra | REFUERZOS_DICIEMBRE
         assert by_rule == RULES | extra
     diverted = (
         {t.trip_id for t in conv_trips}
@@ -615,8 +619,8 @@ def test_validate_reports_the_rules_and_no_problems() -> None:
     expected = {
         "vitoria-irun.json": {"barcelona-san-sebastian-por-altsasu": 9},
         SPEC.name: RULES | AWAY_RULES | MALAGA_RULES | CADIZ_RULES | TOLEDO_RULES,
-        CONV_SPEC.name: RULES | JAEN_RULES | EXTREMADURA_RULES,
-        MZCR_SPEC.name: RULES,
+        CONV_SPEC.name: RULES | JAEN_RULES | EXTREMADURA_RULES | REFUERZOS_DICIEMBRE,
+        MZCR_SPEC.name: RULES | REFUERZOS_DICIEMBRE,
         JAEN_SPEC.name: {},
         # la línea de Linares-Baeza a Granada tiene su propia regla: los trenes a Almería que
         # paran en Moreda salen por la estación y no por la bifurcación
@@ -782,6 +786,8 @@ def test_validate_reports_the_rules_and_no_problems() -> None:
     not_in_this_feed = {
         # El desvío del 15 al 21 de diciembre aún no existía en el GTFS del 8 de noviembre.
         TARRAGONA_BARCELONA_SPEC.name: ["por-vilafranca-diciembre-2026"],
+        CONV_SPEC.name: list(REFUERZOS_DICIEMBRE),
+        MZCR_SPEC.name: list(REFUERZOS_DICIEMBRE),
         BCN_SPEC.name: ["barcelona-andalucia-con-parada-en-madrid"],
         LAV_VALENCIA_SPEC.name: ["madrid-murcia-sin-parada"],
         LAV_ALICANTE_SPEC.name: ["albacete-elche-sin-alicante", "madrid-murcia-sin-parada"],
@@ -844,6 +850,7 @@ def test_validate_reports_a_via_that_cannot_be_followed(tmp_path: Path) -> None:
         [path for path in SPECS if path != CONV_SPEC],
     )
     assert report["problems"] == [
+        "la regla de recorrido refuerzos-ciudad-real-diciembre-2026 no encaja con ningún viaje del GTFS",
         f"la regla {rule['id']}: el «via» de la parada 50500 no se sostiene: cordoba no es un"
-        f" nodo de la línea {MZCR}"
+        f" nodo de la línea {MZCR}",
     ]
