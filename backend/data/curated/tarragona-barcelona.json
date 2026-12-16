@@ -39,8 +39,8 @@
             41.121723
           ],
           "to": [
-            2.1400042,
-            41.3790068
+            2.1406683,
+            41.3788044
           ]
         }
       ]
@@ -161,8 +161,8 @@
       "adif_code": "71801",
       "shared": true,
       "position": {
-        "lon": 2.1400042,
-        "lat": 41.3790068
+        "lon": 2.1406683,
+        "lat": 41.3788044
       }
     }
   ],
@@ -315,14 +315,18 @@
         "barcelona-sants"
       ],
       "via": {
-        "line": "barcelona-girona-portbou",
+        "line": "barcelona-sants-franca",
         "node": "barcelona-sants"
       }
     },
     "79400": {
       "exits": [
         "barcelona-sants"
-      ]
+      ],
+      "via": {
+        "line": "barcelona-sants-franca",
+        "node": "barcelona-sants"
+      }
     },
     "65000": {
       "exits": [

@@ -90,6 +90,18 @@
       "description": "Estación subterránea bajo el paseo de Gràcia, en el túnel de Aragó, que cruza el centro de Barcelona. Paran en ella los trenes que van de Sants hacia Girona y hacia Tarragona."
     },
     {
+      "id": "bif-arago",
+      "name": "Bifurcación Aragó",
+      "kind": "bifurcacion",
+      "adif_code": "B7181",
+      "source_id": "adif-tramos-v68",
+      "position": {
+        "lon": 2.1757392,
+        "lat": 41.4003292
+      },
+      "description": "Dentro del túnel de Aragó se separan los dos itinerarios. Los trenes que van a Girona siguen hacia El Clot. Los que terminan en Barcelona-Estació de França toman el ramal de Glòries."
+    },
+    {
       "id": "barcelona-el-clot",
       "name": "Barcelona-El Clot",
       "kind": "estacion",

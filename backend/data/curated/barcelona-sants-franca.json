@@ -1,0 +1,227 @@
+{
+  "line": {
+    "id": "barcelona-sants-franca",
+    "name": "Línea convencional Barcelona-Sants – Barcelona-Estació de França",
+    "short_name": "200",
+    "sort_order": 68,
+    "zone": "cataluna",
+    "mode": "ferrocarril",
+    "infrastructure_manager": "adif",
+    "gauge_mm": 1668,
+    "electrification": "3 kV CC",
+    "max_speed_kmh": 60,
+    "tracks": 2,
+    "pk_origin_km": 677.9,
+    "reference_length_km": 7.495,
+    "status": "disponible",
+    "description": "Es el último tramo de la línea de Madrid a Barcelona por Zaragoza y Lleida. Los regionales que llegan a Sants desde Tarragona y Sant Vicenç de Calders cruzan el centro de Barcelona bajo la calle de Aragó y paran en Passeig de Gràcia.\n\nHasta la bifurcación de Aragó comparten el túnel con los trenes de Girona. Aquí dejan la vía que va hacia El Clot y giran hacia el mar por el ramal de Glòries. El recorrido termina en Barcelona-Estació de França, junto al parque de la Ciutadella.",
+    "geometry_source": {
+      "source_id": "osm-relation-5913127",
+      "parts": [
+        {
+          "source_id": "osm-relation-6021916",
+          "file": "raw/osm/relation_6021916_r11_barcelona_portbou_2026-11-18.json",
+          "relation_id": 6021916,
+          "from": [
+            2.1400042,
+            41.3790068
+          ],
+          "to": [
+            2.1757392,
+            41.4003292
+          ]
+        },
+        {
+          "source_id": "osm-relation-5913127",
+          "file": "raw/osm/relation_5913127_r16_tortosa_barcelona_2026-11-18.json",
+          "relation_id": 5913127,
+          "from": [
+            2.1757392,
+            41.4003292
+          ],
+          "to": [
+            2.1854517,
+            41.3839953
+          ]
+        }
+      ]
+    },
+    "verification_source_id": "adif-tramos-v68"
+  },
+  "operators": [
+    {
+      "id": "adif",
+      "name": "Adif / Adif Alta Velocidad",
+      "role": "administrador_infraestructura",
+      "source_id": "adif-mapa-red"
+    },
+    {
+      "id": "renfe",
+      "name": "Renfe Viajeros",
+      "role": "operador",
+      "source_id": "renfe-gtfs-av-ld-md"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "barcelona-sants",
+      "name": "Barcelona-Sants",
+      "kind": "estacion",
+      "adif_code": "71801",
+      "shared": true,
+      "position": {
+        "lon": 2.1400042,
+        "lat": 41.3790068
+      }
+    },
+    {
+      "id": "barcelona-passeig-de-gracia",
+      "name": "Barcelona-Passeig de Gràcia",
+      "kind": "estacion",
+      "adif_code": "71802",
+      "position": {
+        "lon": 2.1653802,
+        "lat": 41.3925448
+      },
+      "shared": true,
+      "segment_owner": "barcelona-girona-portbou"
+    },
+    {
+      "id": "bif-arago",
+      "name": "Bifurcación Aragó",
+      "kind": "bifurcacion",
+      "adif_code": "B7181",
+      "source_id": "adif-tramos-v68",
+      "position": {
+        "lon": 2.1757392,
+        "lat": 41.4003292
+      },
+      "shared": true,
+      "segment_owner": "barcelona-girona-portbou",
+      "reference_pk_km": 681.3
+    },
+    {
+      "id": "bif-glories-clot",
+      "name": "Bifurcación Glòries-Clot",
+      "kind": "bifurcacion",
+      "rank": "secundario",
+      "adif_code": "B7183",
+      "position": {
+        "lon": 2.18744441018167,
+        "lat": 41.3985692597794
+      },
+      "source_id": "adif-tramos-v68",
+      "reference_pk_km": 682.8,
+      "description": "En Glòries, el ramal que viene de la calle de Aragó pasa junto a las vías de El Clot. Los regionales de Tarragona siguen hacia Barcelona-Estació de França."
+    },
+    {
+      "id": "barcelona-estacio-de-franca",
+      "name": "Barcelona-Estació de França",
+      "kind": "estacion",
+      "adif_code": "79400",
+      "position": {
+        "lon": 2.1854517,
+        "lat": 41.3839953
+      },
+      "source_id": "osm-relation-5913127",
+      "reference_pk_km": 685.4,
+      "description": "Estación terminal de Barcelona junto al parque de la Ciutadella. De aquí salen regionales hacia el sur de Cataluña por Passeig de Gràcia y Sants."
+    }
+  ],
+  "attribute_sections": [
+    {
+      "attribute": "tracks",
+      "from_node": "barcelona-sants",
+      "to_node": "barcelona-estacio-de-franca",
+      "value": 2,
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-16",
+      "note": "Adif indica doble vía en los tramos 022000570, 022000575 y 022000585."
+    },
+    {
+      "attribute": "proteccion_tren",
+      "from_node": "bif-arago",
+      "to_node": "barcelona-estacio-de-franca",
+      "value": "asfa",
+      "source_id": "osm-relation-5913127",
+      "checked_on": "2026-12-16",
+      "note": "Las vías de la relación 5913127 llevan railway:asfa=yes desde la bifurcación de Aragó hasta la parada en la terminal. El mapa 4 de Adif no distingue este ramal."
+    },
+    {
+      "attribute": "proteccion_tren",
+      "from_node": "barcelona-sants",
+      "to_node": "bif-arago",
+      "value": "asfa",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-11-18",
+      "note": "Mapa 4: círculos verdes de «Tren tierra y ASFA conv.» junto a la línea en Barcelona, junto a Maçanet-Massanes, entre Girona y Flaçà y junto a Figueres y Portbou, y ningún símbolo de ERTMS. El trébol de ERTMS N1 y el cuadrado de ASFA - AV que hay junto a Barcelona Sants son de la alta velocidad, con su línea de llamada."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "barcelona-sants",
+      "to_node": "bif-arago",
+      "value": "bab",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-11-18",
+      "note": "Mapa 4: trazo marrón de «BAB ctc» a lo largo de la línea desde Barcelona Sants, por Mollet, hasta Vilamalla, con el rótulo entre Maçanet-Massanes y Girona y entre Flaçà y Vilamalla."
+    },
+    {
+      "attribute": "mando",
+      "from_node": "barcelona-sants",
+      "to_node": "bif-arago",
+      "value": "ctc",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-11-18",
+      "note": "Mapa 4: «ctc» tras el rótulo del bloqueo, «BAB ctc»."
+    },
+    {
+      "attribute": "mando",
+      "from_node": "bif-arago",
+      "to_node": "barcelona-estacio-de-franca",
+      "value": "sin_dato_publicado",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-16",
+      "note": "El mapa 4 representa la salida del túnel hacia Girona, pero no distingue el mando del ramal de Glòries a Estació de França."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "bif-arago",
+      "to_node": "barcelona-estacio-de-franca",
+      "value": "sin_dato_publicado",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-16",
+      "note": "El mapa 4 representa la salida del túnel hacia Girona, pero no distingue el bloqueo del ramal de Glòries a Estació de França."
+    }
+  ],
+  "stop_mappings": {
+    "71801": {
+      "node": "barcelona-sants"
+    },
+    "71802": {
+      "node": "barcelona-passeig-de-gracia"
+    },
+    "79400": {
+      "node": "barcelona-estacio-de-franca"
+    }
+  },
+  "corridor_filter": {
+    "description": "Estació de França y al menos otra parada en el túnel de Aragó o en Barcelona-Sants. Los regionales de Girona comparten el túnel y se asignan a la 270.",
+    "required_stop_ids": [
+      "79400"
+    ],
+    "min_node_stops": 2
+  },
+  "route_overrides": [
+    {
+      "id": "tunel-de-arago-hasta-franca",
+      "description": "Entre Sants y Estació de França por Passeig de Gràcia. La parada en Sants permite tratar aparte el acceso desde Sant Vicenç de Calders, tanto por Vilanova como durante los desvíos por Vilafranca.",
+      "consecutive_stop_ids": [
+        "71801",
+        "71802",
+        "79400"
+      ],
+      "from_stop_id": "71801",
+      "to_stop_id": "79400"
+    }
+  ]
+}

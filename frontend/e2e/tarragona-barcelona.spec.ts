@@ -90,7 +90,7 @@ test.describe('La línea Tarragona – Vilanova i la Geltrú – Barcelona', () 
     await page.goto('/recorridos/valencia-estacio-del-nord/barcelona-sants')
     const recorridos = page.getByTestId('recorrido')
     await expect(recorridos.first()).toBeVisible()
-    await expect(recorridos.first()).toContainText('345,9 km')
+    await expect(recorridos.first()).toContainText('346,0 km')
     await expect(recorridos.first()).toContainText('Recorre dos líneas')
     await expect(recorridos.first()).toContainText('Vilanova i la Geltrú')
     await expect(recorridos.first().getByTestId('recorrido-trenes')).toContainText(
@@ -98,7 +98,7 @@ test.describe('La línea Tarragona – Vilanova i la Geltrú – Barcelona', () 
     )
 
     await page.goto('/recorridos/tarragona/barcelona-sants')
-    await expect(recorridos.first()).toContainText('84,3 km')
+    await expect(recorridos.first()).toContainText('84,4 km')
     await expect(recorridos.first().getByTestId('recorrido-trenes')).toContainText(
       enObras ? /^(Ningún tren directo en el horario del|Sin tren directo en los horarios disponibles el) / : /\d+ (tren directo|trenes directos) en el horario del /,
     )

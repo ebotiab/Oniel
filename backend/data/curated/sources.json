@@ -3212,7 +3212,7 @@
       "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
       "retrieved_on": "2026-11-18",
       "file": "raw/osm/relation_5913127_r16_tortosa_barcelona_2026-11-18.json",
-      "coverage": "De la bifurcación La Feredat a Barcelona-Sants, 95,6 km medidos por el camino más corto del grafo de vías de la relación; velocidad máxima por tramo, y que el enlace de La Feredat a la bifurcación Vila-seca (ref=632) es de vía única (passenger_lines=1).",
+      "coverage": "De la bifurcación La Feredat a Barcelona-Sants, 95,6 km medidos por el camino más corto del grafo de vías de la relación; velocidad máxima por tramo, y que el enlace de La Feredat a la bifurcación Vila-seca (ref=632) es de vía única (passenger_lines=1). Desde la bifurcación de Aragó hasta Barcelona-Estació de França, trazado, velocidades, alimentación, ancho y ASFA del ramal de Glòries.",
       "notes": "Descargado el 18 de noviembre de 2026 por la API de OpenStreetMap (relation/5913127/full.json), porque Overpass no respondía. Es la relación del servicio R16 de Rodalies de Catalunya de Tortosa a Barcelona-Estació de França, en un solo sentido: recorre seguidas las vías de las líneas 632 (enlace de La Feredat), 210 (de la bifurcación Vila-seca a Sant Vicenç de Calders) y 200 (de Sant Vicenç a Barcelona) de Adif, con esas referencias en sus etiquetas, todas de 1.668 mm y a 3.000 V. Se trazó de punta a punta sin huecos. No se usaron las relaciones de infraestructura de la 210 (11138758) ni de la 200 (1926575): no comparten ningún nodo en Sant Vicenç de Calders, donde quedan a unos 200 m, y la de la 200 se queda a unos 190 m de Barcelona-Sants. El trazado empieza a 3 m del nodo de La Feredat y acaba a 52 m del de Barcelona-Sants."
     },
     {
@@ -4355,7 +4355,7 @@
       "license": "© Administrador de infraestructuras ferroviarias. Cualquier uso con la mención de autoría indicada en la ficha",
       "license_url": "https://www.arcgis.com/home/item.html?id=4ec7c0fb3cab42b0b488d65e65eeb7aa",
       "retrieved_on": "2026-12-16",
-      "coverage": "Ejes ferroviarios y extremos de los tramos según la tramificación común. En la línea 050 se toma el interior del túnel del tramo 120500290, entre Girona y Figueres-Vilafant. Las líneas 620 y 630 siguen los tramos 036200010 y 026300010 a 026300030. En la 508 se usa el tramo 045080010 desde Badajoz a la frontera portuguesa. Para la 024, el tramo 130240010, de Blancales a la aguja de Yeles.",
+      "coverage": "Ejes ferroviarios y extremos de los tramos según la tramificación común. En la línea 050 se toma el interior del túnel del tramo 120500290, entre Girona y Figueres-Vilafant. Las líneas 620 y 630 siguen los tramos 036200010 y 026300010 a 026300030. En la 508 se usa el tramo 045080010 desde Badajoz a la frontera portuguesa. Para la 024, el tramo 130240010, de Blancales a la aguja de Yeles. En Barcelona, los tramos 022000570, 022000575 y 022000585 de la 200 y sus bifurcaciones con las líneas 270 y 276.",
       "notes": "Servicio geográfico de Adif. Se conservan las 1.176 entidades de la consulta en WGS84. La geometría bajo tierra es una referencia cartográfica. No acredita velocidades ni la ubicación de cada una de las vías. Consulta original en https://services7.arcgis.com/XTupIrLX53AjaJqO/arcgis/rest/services/Tramos_en_servicio_Adif_p%C3%BAblico/FeatureServer/0/query?where=1%3D1&outFields=*&orderByFields=FID&returnGeometry=true&outSR=4326&geometryPrecision=7&f=geojson",
       "file": "raw/adif/tramos_2026-12-16.geojson.gz"
     },

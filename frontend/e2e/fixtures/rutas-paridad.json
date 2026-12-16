@@ -2730,7 +2730,7 @@
           "from_name": "Madrid-Puerta de Atocha",
           "to_node_id": "barcelona-sants",
           "to_name": "Barcelona-Sants",
-          "length_km": 648.5,
+          "length_km": 648.6,
           "time_min": 153,
           "single_track_km": 1.4,
           "line_ids": [
@@ -2859,7 +2859,7 @@
           "from_name": "Madrid-Puerta de Atocha",
           "to_node_id": "barcelona-sants",
           "to_name": "Barcelona-Sants",
-          "length_km": 734.8,
+          "length_km": 734.9,
           "time_min": 195,
           "single_track_km": 1.4,
           "line_ids": [
@@ -3723,7 +3723,7 @@
           "from_name": "Madrid-Puerta de Atocha",
           "to_node_id": "barcelona-sants",
           "to_name": "Barcelona-Sants",
-          "length_km": 865.8,
+          "length_km": 865.9,
           "time_min": 266,
           "single_track_km": 51.1,
           "line_ids": [
@@ -5007,7 +5007,7 @@
           "from_name": "Madrid-Puerta de Atocha",
           "to_node_id": "barcelona-sants",
           "to_name": "Barcelona-Sants",
-          "length_km": 734.8,
+          "length_km": 734.9,
           "time_min": 195,
           "single_track_km": 1.4,
           "line_ids": [
@@ -5871,7 +5871,7 @@
           "from_name": "Madrid-Puerta de Atocha",
           "to_node_id": "barcelona-sants",
           "to_name": "Barcelona-Sants",
-          "length_km": 865.8,
+          "length_km": 865.9,
           "time_min": 266,
           "single_track_km": 51.1,
           "line_ids": [
@@ -14201,7 +14201,7 @@
               "from_name": "Madrid-Puerta de Atocha",
               "to_node_id": "barcelona-sants",
               "to_name": "Barcelona-Sants",
-              "length_km": 734.8,
+              "length_km": 734.9,
               "time_min": 195,
               "single_track_km": 1.4,
               "line_ids": [
@@ -15109,7 +15109,7 @@
               "from_name": "Madrid-Puerta de Atocha",
               "to_node_id": "barcelona-sants",
               "to_name": "Barcelona-Sants",
-              "length_km": 865.8,
+              "length_km": 865.9,
               "time_min": 266,
               "single_track_km": 51.1,
               "line_ids": [
