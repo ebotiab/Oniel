@@ -1,0 +1,146 @@
+{
+  "fuente": "osm-024-blancales-yeles",
+  "licencia": "© Colaboradores de OpenStreetMap, ODbL 1.0",
+  "consulta": "2026-12-16T22:34:10+01:00",
+  "original": "https://api.openstreetmap.org/api/0.6/map.json?bbox=-3.767,40.144,-3.721,40.175",
+  "sha256": "23897eb4c06d5b5e8f6909f9f897a16cd64722a3947b0f4ea24cecafd569c8cf",
+  "selección": "way, railway=rail, ref=24",
+  "vías": [
+    {
+      "id": 190053592,
+      "version": 11,
+      "tags": {
+        "ref": "24",
+        "railway": "rail",
+        "railway:etcs": "2",
+        "frequency": "50",
+        "voltage": "25000",
+        "gauge": "1435",
+        "maxspeed": "160",
+        "highspeed": "yes",
+        "passenger_lines": "2",
+        "electrified": "contact_line",
+        "owner": "Adif AV"
+      }
+    },
+    {
+      "id": 199507774,
+      "version": 10,
+      "tags": {
+        "ref": "24",
+        "railway": "rail",
+        "railway:etcs": "2",
+        "frequency": "50",
+        "voltage": "25000",
+        "gauge": "1435",
+        "maxspeed": "160",
+        "highspeed": "yes",
+        "passenger_lines": "2",
+        "electrified": "contact_line",
+        "owner": "Adif AV"
+      }
+    },
+    {
+      "id": 199507778,
+      "version": 10,
+      "tags": {
+        "ref": "24",
+        "railway": "rail",
+        "railway:etcs": "2",
+        "frequency": "50",
+        "voltage": "25000",
+        "gauge": "1435",
+        "maxspeed": "160",
+        "highspeed": "yes",
+        "passenger_lines": "2",
+        "electrified": "contact_line",
+        "owner": "Adif AV"
+      }
+    },
+    {
+      "id": 199507780,
+      "version": 10,
+      "tags": {
+        "ref": "24",
+        "railway": "rail",
+        "railway:etcs": "2",
+        "frequency": "50",
+        "voltage": "25000",
+        "gauge": "1435",
+        "maxspeed": "160",
+        "highspeed": "yes",
+        "passenger_lines": "2",
+        "electrified": "contact_line",
+        "owner": "Adif AV"
+      }
+    },
+    {
+      "id": 542945988,
+      "version": 6,
+      "tags": {
+        "ref": "24",
+        "railway": "rail",
+        "railway:etcs": "2",
+        "frequency": "50",
+        "voltage": "25000",
+        "gauge": "1435",
+        "maxspeed": "160",
+        "highspeed": "yes",
+        "passenger_lines": "2",
+        "electrified": "contact_line",
+        "owner": "Adif AV"
+      }
+    },
+    {
+      "id": 542945989,
+      "version": 6,
+      "tags": {
+        "ref": "24",
+        "railway": "rail",
+        "railway:etcs": "2",
+        "frequency": "50",
+        "voltage": "25000",
+        "gauge": "1435",
+        "maxspeed": "160",
+        "highspeed": "yes",
+        "passenger_lines": "2",
+        "electrified": "contact_line",
+        "owner": "Adif AV"
+      }
+    },
+    {
+      "id": 1465619252,
+      "version": 4,
+      "tags": {
+        "ref": "24",
+        "railway": "rail",
+        "railway:etcs": "2",
+        "frequency": "50",
+        "voltage": "25000",
+        "gauge": "1435",
+        "maxspeed": "160",
+        "highspeed": "yes",
+        "passenger_lines": "2",
+        "electrified": "contact_line",
+        "owner": "Adif"
+      }
+    },
+    {
+      "id": 1465619253,
+      "version": 4,
+      "tags": {
+        "ref": "24",
+        "railway": "rail",
+        "railway:etcs": "2",
+        "frequency": "50",
+        "voltage": "25000",
+        "gauge": "1435",
+        "maxspeed": "160",
+        "highspeed": "yes",
+        "passenger_lines": "2",
+        "electrified": "contact_line",
+        "owner": "Adif"
+      }
+    }
+  ]
+}

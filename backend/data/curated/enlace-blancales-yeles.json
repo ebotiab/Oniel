@@ -1,0 +1,197 @@
+{
+  "line": {
+    "id": "enlace-blancales-yeles",
+    "name": "Enlace de Blancales a Yeles",
+    "short_name": "024",
+    "sort_order": 67,
+    "zone": "levante",
+    "mode": "ferrocarril",
+    "infrastructure_manager": "adif",
+    "gauge_mm": 1435,
+    "electrification": "25 kV 50 Hz",
+    "max_speed_kmh": 160,
+    "tracks": 2,
+    "reference_length_km": 5.665,
+    "status": "disponible",
+    "link_of": "lav-madrid-valencia",
+    "verification_source_id": "adif-av-canones-2025",
+    "description": "Los AVE que unen Valencia y Sevilla por Cuenca y Ciudad Real pasan de una línea de alta velocidad a otra al sur de Madrid. Así evitan entrar en Atocha y cambiar allí de sentido.\n\nDesde Cuenca, el tren deja la línea de Levante en la bifurcación Blancales. Tras una curva de algo menos de seis kilómetros, se incorpora en Yeles a la línea que va a Andalucía. El enlace tiene dos vías y no hay paradas de viajeros.",
+    "geometry_source": {
+      "source_id": "adif-tramos-v68",
+      "parts": [
+        {
+          "adif_sections": [
+            "130240010"
+          ],
+          "source_id": "adif-tramos-v68",
+          "trim": true,
+          "file": "raw/adif/tramos_2026-12-16.geojson.gz",
+          "from": [
+            -3.72344,
+            40.162168
+          ],
+          "to": [
+            -3.7647148,
+            40.1465965
+          ]
+        }
+      ]
+    }
+  },
+  "operators": [
+    {
+      "id": "adif",
+      "name": "Adif / Adif Alta Velocidad",
+      "role": "administrador_infraestructura",
+      "source_id": "adif-mapa-red"
+    },
+    {
+      "id": "renfe",
+      "name": "Renfe Viajeros",
+      "role": "operador",
+      "source_id": "renfe-gtfs-av-ld-md"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "bif-blancales",
+      "name": "Bifurcación Blancales",
+      "kind": "bifurcacion",
+      "rank": "secundario",
+      "shared": true,
+      "position": {
+        "lon": -3.723421,
+        "lat": 40.162182
+      },
+      "source_id": "adif-tramos-v68",
+      "anchor_geometry": true
+    },
+    {
+      "id": "bif-yeles",
+      "name": "Bifurcación Yeles",
+      "kind": "bifurcacion",
+      "rank": "secundario",
+      "shared": true,
+      "position": {
+        "lon": -3.764731,
+        "lat": 40.146603
+      },
+      "source_id": "adif-tramos-v68",
+      "anchor_geometry": true
+    }
+  ],
+  "attribute_sections": [
+    {
+      "attribute": "tracks",
+      "from_node": "bif-blancales",
+      "to_node": "bif-yeles",
+      "value": 2,
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-16",
+      "note": "El tramo 130240010 de Adif está en servicio y tiene doble vía en sus 5.665 m."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "bif-blancales",
+      "to_node": "bif-yeles",
+      "value": 160,
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-16",
+      "note": "Mapa 3. La curva entre las dos líneas de alta velocidad figura a 160 km/h. Las vías con la referencia 24 en OpenStreetMap coinciden."
+    },
+    {
+      "attribute": "proteccion_tren",
+      "from_node": "bif-blancales",
+      "to_node": "bif-yeles",
+      "value": "ertms_n2",
+      "source_id": "osm-024-blancales-yeles",
+      "checked_on": "2026-12-16",
+      "note": "Los ocho tramos de vía de la 024 figuran con ETCS de nivel 2. El mapa 4 de Adif no permite separar con certeza los sistemas de respaldo de cada una de las líneas que se unen aquí."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "bif-blancales",
+      "to_node": "bif-yeles",
+      "value": "bca",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-16",
+      "note": "Mapa 4. El trazo de bloqueo de control automático sigue la curva entre las líneas de Andalucía y Levante."
+    },
+    {
+      "attribute": "mando",
+      "from_node": "bif-blancales",
+      "to_node": "bif-yeles",
+      "value": "sin_dato_publicado",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-16",
+      "note": "El mapa 4 no indica el tipo de mando en la curva de enlace."
+    }
+  ],
+  "connections": [],
+  "stop_mappings": {
+    "03208": {
+      "exits": [
+        "bif-blancales"
+      ],
+      "via": {
+        "line": "lav-madrid-valencia",
+        "node": "bif-blancales"
+      }
+    },
+    "03216": {
+      "exits": [
+        "bif-blancales"
+      ],
+      "via": {
+        "line": "lav-madrid-valencia",
+        "node": "bif-blancales"
+      }
+    },
+    "37200": {
+      "exits": [
+        "bif-yeles"
+      ],
+      "via": {
+        "line": "lav-madrid-sevilla",
+        "node": "bif-yeles"
+      }
+    },
+    "37300": {
+      "exits": [
+        "bif-yeles"
+      ],
+      "via": {
+        "line": "lav-madrid-sevilla",
+        "node": "bif-yeles"
+      }
+    },
+    "50500": {
+      "exits": [
+        "bif-yeles"
+      ],
+      "via": {
+        "line": "lav-madrid-sevilla",
+        "node": "bif-yeles"
+      }
+    },
+    "51003": {
+      "exits": [
+        "bif-yeles"
+      ],
+      "via": {
+        "line": "lav-madrid-sevilla",
+        "node": "bif-yeles"
+      }
+    }
+  },
+  "corridor_filter": {
+    "description": "Cuenca Fernando Zóbel y Ciudad Real seguidas en el horario, en cualquiera de los dos sentidos. La línea 024 une los dos corredores sin entrar en Madrid, según la relación de líneas por corredor de Adif Alta Velocidad.",
+    "min_node_stops": 2,
+    "consecutive_stop_ids": [
+      [
+        "03208",
+        "37200"
+      ]
+    ]
+  }
+}

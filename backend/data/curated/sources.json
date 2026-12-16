@@ -4343,7 +4343,7 @@
       "license": "© Administrador de infraestructuras ferroviarias. Cualquier uso con la mención de autoría indicada en la ficha",
       "license_url": "https://www.arcgis.com/home/item.html?id=4ec7c0fb3cab42b0b488d65e65eeb7aa",
       "retrieved_on": "2026-12-16",
-      "coverage": "Ejes ferroviarios y extremos de los tramos según la tramificación común. En la línea 050 se toma el interior del túnel del tramo 120500290, entre Girona y Figueres-Vilafant. Las líneas 620 y 630 siguen los tramos 036200010 y 026300010 a 026300030. En la 508 se usa el tramo 045080010 desde Badajoz a la frontera portuguesa.",
+      "coverage": "Ejes ferroviarios y extremos de los tramos según la tramificación común. En la línea 050 se toma el interior del túnel del tramo 120500290, entre Girona y Figueres-Vilafant. Las líneas 620 y 630 siguen los tramos 036200010 y 026300010 a 026300030. En la 508 se usa el tramo 045080010 desde Badajoz a la frontera portuguesa. Para la 024, el tramo 130240010, de Blancales a la aguja de Yeles.",
       "notes": "Servicio geográfico de Adif. Se conservan las 1.176 entidades de la consulta en WGS84. La geometría bajo tierra es una referencia cartográfica. No acredita velocidades ni la ubicación de cada una de las vías. Consulta original en https://services7.arcgis.com/XTupIrLX53AjaJqO/arcgis/rest/services/Tramos_en_servicio_Adif_p%C3%BAblico/FeatureServer/0/query?where=1%3D1&outFields=*&orderByFields=FID&returnGeometry=true&outSR=4326&geometryPrecision=7&f=geojson",
       "file": "raw/adif/tramos_2026-12-16.geojson.gz"
     },
@@ -4640,6 +4640,29 @@
       "coverage": "Página 22. La frontera queda a 10,715 km de la estación de Elvas. Para el tramo español se toma la longitud de Adif.",
       "notes": "SHA-256 del documento consultado 652ec8ee1b95e2f11a53c1bc85781b0d87fb2af3aa22911411c03672c15e657e.",
       "file": "raw/cp/ip-elvas-2027_2026-12-16.json"
+    },
+    {
+      "id": "adif-av-canones-2025",
+      "name": "Reglamento de determinación de los cánones ferroviarios de Adif Alta Velocidad",
+      "publisher": "Adif Alta Velocidad",
+      "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-23895",
+      "license": "Disposición oficial publicada en el BOE, artículo 13 de la Ley de Propiedad Intelectual.",
+      "retrieved_on": "2026-12-16",
+      "coverage": "Relación de líneas por corredor. El itinerario Sevilla – Valencia sin pasar por Madrid utiliza la línea 024 completa.",
+      "notes": "Resolución de 4 de noviembre de 2025, BOE-A-2025-23895. Se anotan las dos dependencias y el recorrido entre ellas.",
+      "file": "raw/adif/reglamento_canones_av_2025_2026-12-16.json"
+    },
+    {
+      "id": "osm-024-blancales-yeles",
+      "name": "Atributos de las vías entre Blancales y Yeles",
+      "publisher": "Colaboradores de OpenStreetMap",
+      "url": "https://api.openstreetmap.org/api/0.6/map.json?bbox=-3.767,40.144,-3.721,40.175",
+      "license": "© Colaboradores de OpenStreetMap, ODbL 1.0",
+      "license_url": "https://www.openstreetmap.org/copyright",
+      "retrieved_on": "2026-12-16",
+      "coverage": "Ocho tramos de vía con la referencia 24 que forman las dos vías de la curva entre las líneas de Levante y Andalucía.",
+      "notes": "De la respuesta de la API se conservan los identificadores, las versiones y las etiquetas de infraestructura. La geometría y la longitud son de Adif. ETCS figura con el nivel 2 en los ocho tramos. El mapa 4 de Adif reúne en la zona símbolos de las líneas que se unen aquí.",
+      "file": "raw/osm/atributos_024_2026-12-16.json"
     }
   ]
 }

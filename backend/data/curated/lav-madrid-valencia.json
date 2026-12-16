@@ -48,7 +48,7 @@
     {"id": "paso-bajo-atocha", "name": "Paso bajo Madrid-Puerta de Atocha", "kind": "referencia", "rank": "secundario", "position": {"km": 7.3}, "reference_pk_km": 7.3,
      "description": "El túnel que cruza Madrid pasa aquí por debajo de las vías de la estación de Madrid-Puerta de Atocha. No tiene andén: los trenes de esta línea no paran en Atocha."},
     {"id": "bif-torrejon-de-velasco", "name": "Bifurcación Torrejón de Velasco", "kind": "bifurcacion", "shared": true, "position": {"lon": -3.75006, "lat": 40.19457}},
-    {"id": "bif-blancales", "name": "Bifurcación Blancales", "kind": "bifurcacion", "rank": "secundario", "position": {"lon": -3.7238, "lat": 40.1624}, "reference_pk_km": 40.273,
+    {"id": "bif-blancales", "name": "Bifurcación Blancales", "kind": "bifurcacion", "rank": "secundario", "source_id": "adif-tramos-v68", "position": {"lon": -3.72344, "lat": 40.162168}, "reference_pk_km": 40.273,
      "description": "Aquí se une a la línea un enlace corto que viene de la bifurcación Yeles, en la línea de Madrid a Sevilla. Por él pasan de una a otra, sin entrar en Madrid, los trenes de Valencia a Córdoba y Sevilla."},
     {"id": "valdemoro-av", "name": "Valdemoro", "kind": "paet", "rank": "secundario", "position": {"km": 42.873}, "reference_pk_km": 42.49,
      "description": "Puesto de adelantamiento y estacionamiento de trenes (PAET) en el término de Valdemoro (Madrid). No tiene servicio de viajeros: permite que un tren adelante a otro o espere en vía apartada."},
@@ -91,9 +91,7 @@
       "note": "Vías principales del recorrido representado, contrastadas en el mapa 3 de la Declaración sobre la Red 2026; las excepciones y los trechos inferiores a la resolución de nodos se documentan en docs/datos.md."
     }
   ],
-  "connections": [
-    {"id": "enlace-blancales-lav-sevilla", "node_id": "bif-blancales", "name": "Enlace de Blancales", "towards": "Ciudad Real, Córdoba y Sevilla, sin pasar por Madrid", "to_node_id": "bif-yeles", "towards_back": "Cuenca y Valencia, sin pasar por Madrid", "status": "no_cargada", "sketch": [[-3.7238, 40.1624], [-3.7332, 40.1694], [-3.7415, 40.1721], [-3.7539, 40.1679], [-3.765593, 40.145362]]}
-  ],
+  "connections": [],
   "stop_mappings": {
     "03208": {"node": "cuenca-fernando-zobel"},
     "03213": {"node": "requena-utiel"},
@@ -116,10 +114,10 @@
     "15410": {"exits": ["madrid-chamartin"], "via": [{"line": "lav-madrid-valladolid", "node": "madrid-chamartin"}, {"line": "lav-valladolid-leon", "node": "valladolid-campo-grande"}, {"line": "leon-oviedo-gijon", "node": "leon"}]},
     "30200": {"exits": ["madrid-chamartin"], "via": [{"line": "lav-madrid-valladolid", "node": "madrid-chamartin"}, {"line": "lav-olmedo-ourense", "node": "bif-medina"}]},
     "22100": {"exits": ["madrid-chamartin"], "via": [{"line": "lav-madrid-valladolid", "node": "madrid-chamartin"}, {"line": "lav-olmedo-ourense", "node": "bif-medina"}]},
-    "37200": {"exits": ["bif-blancales"], "via": {"line": "lav-madrid-sevilla", "node": "bif-yeles"}},
-    "37300": {"exits": ["bif-blancales"], "via": {"line": "lav-madrid-sevilla", "node": "bif-yeles"}},
-    "50500": {"exits": ["bif-blancales"], "via": {"line": "lav-madrid-sevilla", "node": "bif-yeles"}},
-    "51003": {"exits": ["bif-blancales"], "via": {"line": "lav-madrid-sevilla", "node": "bif-yeles"}},
+    "37200": {"exits": ["bif-blancales"], "via": [{"line": "enlace-blancales-yeles", "node": "bif-blancales"}, {"line": "lav-madrid-sevilla", "node": "bif-yeles"}]},
+    "37300": {"exits": ["bif-blancales"], "via": [{"line": "enlace-blancales-yeles", "node": "bif-blancales"}, {"line": "lav-madrid-sevilla", "node": "bif-yeles"}]},
+    "50500": {"exits": ["bif-blancales"], "via": [{"line": "enlace-blancales-yeles", "node": "bif-blancales"}, {"line": "lav-madrid-sevilla", "node": "bif-yeles"}]},
+    "51003": {"exits": ["bif-blancales"], "via": [{"line": "enlace-blancales-yeles", "node": "bif-blancales"}, {"line": "lav-madrid-sevilla", "node": "bif-yeles"}]},
     "60600": {"exits": ["bif-albacete"], "via": {"line": "lav-albacete-alicante", "node": "bif-albacete"}},
     "03309": {"exits": ["bif-albacete"], "via": {"line": "lav-albacete-alicante", "node": "bif-albacete"}},
     "60911": {"exits": ["bif-albacete"], "via": {"line": "lav-albacete-alicante", "node": "bif-albacete"}},

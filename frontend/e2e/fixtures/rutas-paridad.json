@@ -959,6 +959,639 @@
       ]
     },
     {
+      "from": "cuenca-fernando-zobel",
+      "to": "ciudad-real",
+      "scenario": "",
+      "max_changes": null,
+      "max_ratio": 2.0,
+      "expected": [
+        {
+          "from_node_id": "cuenca-fernando-zobel",
+          "from_name": "Cuenca-Fernando Zóbel",
+          "to_node_id": "ciudad-real",
+          "to_name": "Ciudad Real",
+          "length_km": 296.9,
+          "time_min": 63,
+          "single_track_km": 0.0,
+          "line_ids": [
+            "lav-madrid-valencia",
+            "lav-madrid-sevilla"
+          ],
+          "legs": [
+            {
+              "line_id": "lav-madrid-valencia",
+              "line_name": "Línea de alta velocidad Madrid – Cuenca – Valencia",
+              "from_node_id": "cuenca-fernando-zobel",
+              "from_name": "Cuenca-Fernando Zóbel",
+              "to_node_id": "bif-yeles",
+              "to_name": "Bifurcación Yeles",
+              "length_km": 160.3,
+              "time_min": 33,
+              "single_track_km": 0.0
+            },
+            {
+              "line_id": "lav-madrid-sevilla",
+              "line_name": "Línea de alta velocidad Madrid – Sevilla",
+              "from_node_id": "bif-yeles",
+              "from_name": "Bifurcación Yeles",
+              "to_node_id": "ciudad-real",
+              "to_name": "Ciudad Real",
+              "length_km": 136.6,
+              "time_min": 30,
+              "single_track_km": 0.0
+            }
+          ],
+          "via": [],
+          "node_ids": [
+            "cuenca-fernando-zobel",
+            "horcajada",
+            "tarancon-av",
+            "villarrubia-de-santiago-av",
+            "valdemoro-av",
+            "bif-blancales",
+            "bif-yeles",
+            "bif-la-sagra",
+            "urda",
+            "ciudad-real"
+          ],
+          "segment_ids": [
+            "lav-madrid-valencia:horcajada:cuenca-fernando-zobel",
+            "lav-madrid-valencia:tarancon-av:horcajada",
+            "lav-madrid-valencia:villarrubia-de-santiago-av:tarancon-av",
+            "lav-madrid-valencia:valdemoro-av:villarrubia-de-santiago-av",
+            "lav-madrid-valencia:bif-blancales:valdemoro-av",
+            "enlace-blancales-yeles:bif-blancales:bif-yeles",
+            "lav-madrid-sevilla:bif-yeles:bif-la-sagra",
+            "lav-madrid-sevilla:bif-la-sagra:urda",
+            "lav-madrid-sevilla:urda:ciudad-real"
+          ],
+          "reverse_node_ids": []
+        },
+        {
+          "from_node_id": "cuenca-fernando-zobel",
+          "from_name": "Cuenca-Fernando Zóbel",
+          "to_node_id": "ciudad-real",
+          "to_name": "Ciudad Real",
+          "length_km": 370.3,
+          "time_min": 117,
+          "single_track_km": 64.4,
+          "line_ids": [
+            "lav-madrid-valencia",
+            "lav-albacete-alicante",
+            "alcazar-albacete",
+            "convencional-madrid-alcazar-cordoba",
+            "manzanares-ciudad-real"
+          ],
+          "legs": [
+            {
+              "line_id": "lav-madrid-valencia",
+              "line_name": "Línea de alta velocidad Madrid – Cuenca – Valencia",
+              "from_node_id": "cuenca-fernando-zobel",
+              "from_name": "Cuenca-Fernando Zóbel",
+              "to_node_id": "bif-albacete",
+              "to_name": "Bifurcación Albacete",
+              "length_km": 53.1,
+              "time_min": 11,
+              "single_track_km": 0.0
+            },
+            {
+              "line_id": "lav-albacete-alicante",
+              "line_name": "Línea de alta velocidad Albacete – Alicante",
+              "from_node_id": "bif-albacete",
+              "from_name": "Bifurcación Albacete",
+              "to_node_id": "albacete-los-llanos",
+              "to_name": "Albacete-Los Llanos",
+              "length_km": 72.8,
+              "time_min": 15,
+              "single_track_km": 0.0
+            },
+            {
+              "line_id": "alcazar-albacete",
+              "line_name": "Línea convencional Alcázar de San Juan – Albacete – La Encina",
+              "from_node_id": "albacete-los-llanos",
+              "from_name": "Albacete-Los Llanos",
+              "to_node_id": "alcazar-de-san-juan",
+              "to_name": "Alcázar de San Juan",
+              "length_km": 130.7,
+              "time_min": 45,
+              "single_track_km": 0.0
+            },
+            {
+              "line_id": "convencional-madrid-alcazar-cordoba",
+              "line_name": "Línea convencional Madrid – Alcázar de San Juan – Córdoba",
+              "from_node_id": "alcazar-de-san-juan",
+              "from_name": "Alcázar de San Juan",
+              "to_node_id": "manzanares",
+              "to_name": "Manzanares",
+              "length_km": 49.2,
+              "time_min": 18,
+              "single_track_km": 0.0
+            },
+            {
+              "line_id": "manzanares-ciudad-real",
+              "line_name": "Línea convencional Manzanares – Ciudad Real",
+              "from_node_id": "manzanares",
+              "from_name": "Manzanares",
+              "to_node_id": "ciudad-real",
+              "to_name": "Ciudad Real",
+              "length_km": 64.4,
+              "time_min": 28,
+              "single_track_km": 64.4
+            }
+          ],
+          "via": [
+            "Albacete-Los Llanos",
+            "La Roda de Albacete",
+            "Villarrobledo",
+            "Socuéllamos",
+            "Alcázar de San Juan",
+            "Manzanares",
+            "Daimiel",
+            "Almagro"
+          ],
+          "node_ids": [
+            "cuenca-fernando-zobel",
+            "monteagudo-de-las-salinas",
+            "bif-albacete",
+            "pozorrubielos",
+            "albacete-los-llanos",
+            "la-gineta",
+            "la-roda-de-albacete",
+            "minaya",
+            "villarrobledo",
+            "socuellamos",
+            "campo-de-criptana",
+            "alcazar-de-san-juan",
+            "cinco-casas",
+            "manzanares",
+            "daimiel",
+            "almagro",
+            "ciudad-real"
+          ],
+          "segment_ids": [
+            "lav-madrid-valencia:cuenca-fernando-zobel:monteagudo-de-las-salinas",
+            "lav-madrid-valencia:monteagudo-de-las-salinas:bif-albacete",
+            "lav-albacete-alicante:bif-albacete:pozorrubielos",
+            "lav-albacete-alicante:pozorrubielos:albacete-los-llanos",
+            "alcazar-albacete:la-gineta:albacete-los-llanos",
+            "alcazar-albacete:la-roda-de-albacete:la-gineta",
+            "alcazar-albacete:minaya:la-roda-de-albacete",
+            "alcazar-albacete:villarrobledo:minaya",
+            "alcazar-albacete:socuellamos:villarrobledo",
+            "alcazar-albacete:campo-de-criptana:socuellamos",
+            "alcazar-albacete:alcazar-de-san-juan:campo-de-criptana",
+            "convencional-madrid-alcazar-cordoba:alcazar-de-san-juan:cinco-casas",
+            "convencional-madrid-alcazar-cordoba:cinco-casas:manzanares",
+            "manzanares-ciudad-real:manzanares:daimiel",
+            "manzanares-ciudad-real:daimiel:almagro",
+            "manzanares-ciudad-real:almagro:ciudad-real"
+          ],
+          "reverse_node_ids": []
+        }
+      ]
+    },
+    {
+      "from": "ciudad-real",
+      "to": "cuenca-fernando-zobel",
+      "scenario": "",
+      "max_changes": null,
+      "max_ratio": 2.0,
+      "expected": [
+        {
+          "from_node_id": "ciudad-real",
+          "from_name": "Ciudad Real",
+          "to_node_id": "cuenca-fernando-zobel",
+          "to_name": "Cuenca-Fernando Zóbel",
+          "length_km": 296.9,
+          "time_min": 63,
+          "single_track_km": 0.0,
+          "line_ids": [
+            "lav-madrid-sevilla",
+            "lav-madrid-valencia"
+          ],
+          "legs": [
+            {
+              "line_id": "lav-madrid-sevilla",
+              "line_name": "Línea de alta velocidad Madrid – Sevilla",
+              "from_node_id": "ciudad-real",
+              "from_name": "Ciudad Real",
+              "to_node_id": "bif-yeles",
+              "to_name": "Bifurcación Yeles",
+              "length_km": 136.6,
+              "time_min": 30,
+              "single_track_km": 0.0
+            },
+            {
+              "line_id": "lav-madrid-valencia",
+              "line_name": "Línea de alta velocidad Madrid – Cuenca – Valencia",
+              "from_node_id": "bif-yeles",
+              "from_name": "Bifurcación Yeles",
+              "to_node_id": "cuenca-fernando-zobel",
+              "to_name": "Cuenca-Fernando Zóbel",
+              "length_km": 160.3,
+              "time_min": 33,
+              "single_track_km": 0.0
+            }
+          ],
+          "via": [],
+          "node_ids": [
+            "ciudad-real",
+            "urda",
+            "bif-la-sagra",
+            "bif-yeles",
+            "bif-blancales",
+            "valdemoro-av",
+            "villarrubia-de-santiago-av",
+            "tarancon-av",
+            "horcajada",
+            "cuenca-fernando-zobel"
+          ],
+          "segment_ids": [
+            "lav-madrid-sevilla:urda:ciudad-real",
+            "lav-madrid-sevilla:bif-la-sagra:urda",
+            "lav-madrid-sevilla:bif-yeles:bif-la-sagra",
+            "enlace-blancales-yeles:bif-blancales:bif-yeles",
+            "lav-madrid-valencia:bif-blancales:valdemoro-av",
+            "lav-madrid-valencia:valdemoro-av:villarrubia-de-santiago-av",
+            "lav-madrid-valencia:villarrubia-de-santiago-av:tarancon-av",
+            "lav-madrid-valencia:tarancon-av:horcajada",
+            "lav-madrid-valencia:horcajada:cuenca-fernando-zobel"
+          ],
+          "reverse_node_ids": []
+        },
+        {
+          "from_node_id": "ciudad-real",
+          "from_name": "Ciudad Real",
+          "to_node_id": "cuenca-fernando-zobel",
+          "to_name": "Cuenca-Fernando Zóbel",
+          "length_km": 370.3,
+          "time_min": 117,
+          "single_track_km": 64.4,
+          "line_ids": [
+            "manzanares-ciudad-real",
+            "convencional-madrid-alcazar-cordoba",
+            "alcazar-albacete",
+            "lav-albacete-alicante",
+            "lav-madrid-valencia"
+          ],
+          "legs": [
+            {
+              "line_id": "manzanares-ciudad-real",
+              "line_name": "Línea convencional Manzanares – Ciudad Real",
+              "from_node_id": "ciudad-real",
+              "from_name": "Ciudad Real",
+              "to_node_id": "manzanares",
+              "to_name": "Manzanares",
+              "length_km": 64.4,
+              "time_min": 28,
+              "single_track_km": 64.4
+            },
+            {
+              "line_id": "convencional-madrid-alcazar-cordoba",
+              "line_name": "Línea convencional Madrid – Alcázar de San Juan – Córdoba",
+              "from_node_id": "manzanares",
+              "from_name": "Manzanares",
+              "to_node_id": "alcazar-de-san-juan",
+              "to_name": "Alcázar de San Juan",
+              "length_km": 49.2,
+              "time_min": 18,
+              "single_track_km": 0.0
+            },
+            {
+              "line_id": "alcazar-albacete",
+              "line_name": "Línea convencional Alcázar de San Juan – Albacete – La Encina",
+              "from_node_id": "alcazar-de-san-juan",
+              "from_name": "Alcázar de San Juan",
+              "to_node_id": "albacete-los-llanos",
+              "to_name": "Albacete-Los Llanos",
+              "length_km": 130.7,
+              "time_min": 45,
+              "single_track_km": 0.0
+            },
+            {
+              "line_id": "lav-albacete-alicante",
+              "line_name": "Línea de alta velocidad Albacete – Alicante",
+              "from_node_id": "albacete-los-llanos",
+              "from_name": "Albacete-Los Llanos",
+              "to_node_id": "bif-albacete",
+              "to_name": "Bifurcación Albacete",
+              "length_km": 72.8,
+              "time_min": 15,
+              "single_track_km": 0.0
+            },
+            {
+              "line_id": "lav-madrid-valencia",
+              "line_name": "Línea de alta velocidad Madrid – Cuenca – Valencia",
+              "from_node_id": "bif-albacete",
+              "from_name": "Bifurcación Albacete",
+              "to_node_id": "cuenca-fernando-zobel",
+              "to_name": "Cuenca-Fernando Zóbel",
+              "length_km": 53.1,
+              "time_min": 11,
+              "single_track_km": 0.0
+            }
+          ],
+          "via": [
+            "Almagro",
+            "Daimiel",
+            "Manzanares",
+            "Alcázar de San Juan",
+            "Socuéllamos",
+            "Villarrobledo",
+            "La Roda de Albacete",
+            "Albacete-Los Llanos"
+          ],
+          "node_ids": [
+            "ciudad-real",
+            "almagro",
+            "daimiel",
+            "manzanares",
+            "cinco-casas",
+            "alcazar-de-san-juan",
+            "campo-de-criptana",
+            "socuellamos",
+            "villarrobledo",
+            "minaya",
+            "la-roda-de-albacete",
+            "la-gineta",
+            "albacete-los-llanos",
+            "pozorrubielos",
+            "bif-albacete",
+            "monteagudo-de-las-salinas",
+            "cuenca-fernando-zobel"
+          ],
+          "segment_ids": [
+            "manzanares-ciudad-real:almagro:ciudad-real",
+            "manzanares-ciudad-real:daimiel:almagro",
+            "manzanares-ciudad-real:manzanares:daimiel",
+            "convencional-madrid-alcazar-cordoba:cinco-casas:manzanares",
+            "convencional-madrid-alcazar-cordoba:alcazar-de-san-juan:cinco-casas",
+            "alcazar-albacete:alcazar-de-san-juan:campo-de-criptana",
+            "alcazar-albacete:campo-de-criptana:socuellamos",
+            "alcazar-albacete:socuellamos:villarrobledo",
+            "alcazar-albacete:villarrobledo:minaya",
+            "alcazar-albacete:minaya:la-roda-de-albacete",
+            "alcazar-albacete:la-roda-de-albacete:la-gineta",
+            "alcazar-albacete:la-gineta:albacete-los-llanos",
+            "lav-albacete-alicante:pozorrubielos:albacete-los-llanos",
+            "lav-albacete-alicante:bif-albacete:pozorrubielos",
+            "lav-madrid-valencia:monteagudo-de-las-salinas:bif-albacete",
+            "lav-madrid-valencia:cuenca-fernando-zobel:monteagudo-de-las-salinas"
+          ],
+          "reverse_node_ids": []
+        }
+      ]
+    },
+    {
+      "from": "cuenca-fernando-zobel",
+      "to": "ciudad-real",
+      "scenario": "c~enlace-blancales-yeles:bif-blancales:bif-yeles",
+      "max_changes": null,
+      "max_ratio": 2.0,
+      "expected": [
+        {
+          "from_node_id": "cuenca-fernando-zobel",
+          "from_name": "Cuenca-Fernando Zóbel",
+          "to_node_id": "ciudad-real",
+          "to_name": "Ciudad Real",
+          "length_km": 370.3,
+          "time_min": 117,
+          "single_track_km": 64.4,
+          "line_ids": [
+            "lav-madrid-valencia",
+            "lav-albacete-alicante",
+            "alcazar-albacete",
+            "convencional-madrid-alcazar-cordoba",
+            "manzanares-ciudad-real"
+          ],
+          "legs": [
+            {
+              "line_id": "lav-madrid-valencia",
+              "line_name": "Línea de alta velocidad Madrid – Cuenca – Valencia",
+              "from_node_id": "cuenca-fernando-zobel",
+              "from_name": "Cuenca-Fernando Zóbel",
+              "to_node_id": "bif-albacete",
+              "to_name": "Bifurcación Albacete",
+              "length_km": 53.1,
+              "time_min": 11,
+              "single_track_km": 0.0
+            },
+            {
+              "line_id": "lav-albacete-alicante",
+              "line_name": "Línea de alta velocidad Albacete – Alicante",
+              "from_node_id": "bif-albacete",
+              "from_name": "Bifurcación Albacete",
+              "to_node_id": "albacete-los-llanos",
+              "to_name": "Albacete-Los Llanos",
+              "length_km": 72.8,
+              "time_min": 15,
+              "single_track_km": 0.0
+            },
+            {
+              "line_id": "alcazar-albacete",
+              "line_name": "Línea convencional Alcázar de San Juan – Albacete – La Encina",
+              "from_node_id": "albacete-los-llanos",
+              "from_name": "Albacete-Los Llanos",
+              "to_node_id": "alcazar-de-san-juan",
+              "to_name": "Alcázar de San Juan",
+              "length_km": 130.7,
+              "time_min": 45,
+              "single_track_km": 0.0
+            },
+            {
+              "line_id": "convencional-madrid-alcazar-cordoba",
+              "line_name": "Línea convencional Madrid – Alcázar de San Juan – Córdoba",
+              "from_node_id": "alcazar-de-san-juan",
+              "from_name": "Alcázar de San Juan",
+              "to_node_id": "manzanares",
+              "to_name": "Manzanares",
+              "length_km": 49.2,
+              "time_min": 18,
+              "single_track_km": 0.0
+            },
+            {
+              "line_id": "manzanares-ciudad-real",
+              "line_name": "Línea convencional Manzanares – Ciudad Real",
+              "from_node_id": "manzanares",
+              "from_name": "Manzanares",
+              "to_node_id": "ciudad-real",
+              "to_name": "Ciudad Real",
+              "length_km": 64.4,
+              "time_min": 28,
+              "single_track_km": 64.4
+            }
+          ],
+          "via": [
+            "Albacete-Los Llanos",
+            "La Roda de Albacete",
+            "Villarrobledo",
+            "Socuéllamos",
+            "Alcázar de San Juan",
+            "Manzanares",
+            "Daimiel",
+            "Almagro"
+          ],
+          "node_ids": [
+            "cuenca-fernando-zobel",
+            "monteagudo-de-las-salinas",
+            "bif-albacete",
+            "pozorrubielos",
+            "albacete-los-llanos",
+            "la-gineta",
+            "la-roda-de-albacete",
+            "minaya",
+            "villarrobledo",
+            "socuellamos",
+            "campo-de-criptana",
+            "alcazar-de-san-juan",
+            "cinco-casas",
+            "manzanares",
+            "daimiel",
+            "almagro",
+            "ciudad-real"
+          ],
+          "segment_ids": [
+            "lav-madrid-valencia:cuenca-fernando-zobel:monteagudo-de-las-salinas",
+            "lav-madrid-valencia:monteagudo-de-las-salinas:bif-albacete",
+            "lav-albacete-alicante:bif-albacete:pozorrubielos",
+            "lav-albacete-alicante:pozorrubielos:albacete-los-llanos",
+            "alcazar-albacete:la-gineta:albacete-los-llanos",
+            "alcazar-albacete:la-roda-de-albacete:la-gineta",
+            "alcazar-albacete:minaya:la-roda-de-albacete",
+            "alcazar-albacete:villarrobledo:minaya",
+            "alcazar-albacete:socuellamos:villarrobledo",
+            "alcazar-albacete:campo-de-criptana:socuellamos",
+            "alcazar-albacete:alcazar-de-san-juan:campo-de-criptana",
+            "convencional-madrid-alcazar-cordoba:alcazar-de-san-juan:cinco-casas",
+            "convencional-madrid-alcazar-cordoba:cinco-casas:manzanares",
+            "manzanares-ciudad-real:manzanares:daimiel",
+            "manzanares-ciudad-real:daimiel:almagro",
+            "manzanares-ciudad-real:almagro:ciudad-real"
+          ],
+          "reverse_node_ids": []
+        },
+        {
+          "from_node_id": "cuenca-fernando-zobel",
+          "from_name": "Cuenca-Fernando Zóbel",
+          "to_node_id": "ciudad-real",
+          "to_name": "Ciudad Real",
+          "length_km": 448.2,
+          "time_min": 146,
+          "single_track_km": 64.4,
+          "line_ids": [
+            "lav-madrid-valencia",
+            "lav-madrid-sevilla",
+            "convencional-madrid-alcazar-cordoba",
+            "manzanares-ciudad-real"
+          ],
+          "legs": [
+            {
+              "line_id": "lav-madrid-valencia",
+              "line_name": "Línea de alta velocidad Madrid – Cuenca – Valencia",
+              "from_node_id": "cuenca-fernando-zobel",
+              "from_name": "Cuenca-Fernando Zóbel",
+              "to_node_id": "bif-torrejon-de-velasco",
+              "to_name": "Bifurcación Torrejón de Velasco",
+              "length_km": 159.0,
+              "time_min": 32,
+              "single_track_km": 0.0
+            },
+            {
+              "line_id": "lav-madrid-sevilla",
+              "line_name": "Línea de alta velocidad Madrid – Sevilla",
+              "from_node_id": "bif-torrejon-de-velasco",
+              "from_name": "Bifurcación Torrejón de Velasco",
+              "to_node_id": "madrid-puerta-de-atocha",
+              "to_name": "Madrid-Puerta de Atocha",
+              "length_km": 28.7,
+              "time_min": 7,
+              "single_track_km": 0.0
+            },
+            {
+              "line_id": "convencional-madrid-alcazar-cordoba",
+              "line_name": "Línea convencional Madrid – Alcázar de San Juan – Córdoba",
+              "from_node_id": "madrid-puerta-de-atocha",
+              "from_name": "Madrid-Puerta de Atocha",
+              "to_node_id": "manzanares",
+              "to_name": "Manzanares",
+              "length_km": 196.1,
+              "time_min": 79,
+              "single_track_km": 0.0
+            },
+            {
+              "line_id": "manzanares-ciudad-real",
+              "line_name": "Línea convencional Manzanares – Ciudad Real",
+              "from_node_id": "manzanares",
+              "from_name": "Manzanares",
+              "to_node_id": "ciudad-real",
+              "to_name": "Ciudad Real",
+              "length_km": 64.4,
+              "time_min": 28,
+              "single_track_km": 64.4
+            }
+          ],
+          "via": [
+            "Madrid-Puerta de Atocha",
+            "Aranjuez",
+            "Alcázar de San Juan",
+            "Manzanares",
+            "Daimiel",
+            "Almagro"
+          ],
+          "node_ids": [
+            "cuenca-fernando-zobel",
+            "horcajada",
+            "tarancon-av",
+            "villarrubia-de-santiago-av",
+            "valdemoro-av",
+            "bif-blancales",
+            "bif-torrejon-de-velasco",
+            "bif-los-gavilanes",
+            "madrid-puerta-de-atocha",
+            "bif-planetario",
+            "aranjuez",
+            "castillejo-anover",
+            "villasequilla",
+            "tembleque",
+            "el-romeral",
+            "villacanas",
+            "quero",
+            "alcazar-de-san-juan",
+            "cinco-casas",
+            "manzanares",
+            "daimiel",
+            "almagro",
+            "ciudad-real"
+          ],
+          "segment_ids": [
+            "lav-madrid-valencia:horcajada:cuenca-fernando-zobel",
+            "lav-madrid-valencia:tarancon-av:horcajada",
+            "lav-madrid-valencia:villarrubia-de-santiago-av:tarancon-av",
+            "lav-madrid-valencia:valdemoro-av:villarrubia-de-santiago-av",
+            "lav-madrid-valencia:bif-blancales:valdemoro-av",
+            "lav-madrid-valencia:bif-torrejon-de-velasco:bif-blancales",
+            "lav-madrid-sevilla:bif-los-gavilanes:bif-torrejon-de-velasco",
+            "lav-madrid-sevilla:madrid-puerta-de-atocha:bif-los-gavilanes",
+            "convencional-madrid-alcazar-cordoba:madrid-puerta-de-atocha:bif-planetario",
+            "convencional-madrid-alcazar-cordoba:bif-planetario:aranjuez",
+            "convencional-madrid-alcazar-cordoba:aranjuez:castillejo-anover",
+            "convencional-madrid-alcazar-cordoba:castillejo-anover:villasequilla",
+            "convencional-madrid-alcazar-cordoba:villasequilla:tembleque",
+            "convencional-madrid-alcazar-cordoba:tembleque:el-romeral",
+            "convencional-madrid-alcazar-cordoba:el-romeral:villacanas",
+            "convencional-madrid-alcazar-cordoba:villacanas:quero",
+            "convencional-madrid-alcazar-cordoba:quero:alcazar-de-san-juan",
+            "convencional-madrid-alcazar-cordoba:alcazar-de-san-juan:cinco-casas",
+            "convencional-madrid-alcazar-cordoba:cinco-casas:manzanares",
+            "manzanares-ciudad-real:manzanares:daimiel",
+            "manzanares-ciudad-real:daimiel:almagro",
+            "manzanares-ciudad-real:almagro:ciudad-real"
+          ],
+          "reverse_node_ids": []
+        }
+      ]
+    },
+    {
       "from": "madrid-puerta-de-atocha",
       "to": "cordoba",
       "scenario": "",
@@ -12536,7 +13169,7 @@
             "closed_line_length_km": 343.6
           }
         ],
-        "omitted": 1540
+        "omitted": 1549
       }
     },
     {
@@ -13223,7 +13856,7 @@
             "closed_line_length_km": 358.0
           }
         ],
-        "omitted": 513
+        "omitted": 516
       }
     },
     {

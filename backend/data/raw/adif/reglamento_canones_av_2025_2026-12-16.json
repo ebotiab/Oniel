@@ -1,0 +1,17 @@
+{
+  "fuente": "adif-av-canones-2025",
+  "consulta": "2026-12-16T22:01:26+01:00",
+  "original": "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-23895",
+  "sha256": "d9a16bd45ed65a11aece801f98cf369dc46dbdce9d000522a7b08ca41b9d3925",
+  "documento": "BOE-A-2025-23895",
+  "datos": {
+    "024": {
+      "extremos": [
+        "B0903",
+        "A6000"
+      ],
+      "itinerario": "Sevilla – Valencia sin pasar por Madrid",
+      "recorrido": "línea completa"
+    }
+  }
+}

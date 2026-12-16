@@ -779,6 +779,7 @@ def test_validate_reports_the_rules_and_no_problems() -> None:
         # de los tres enlaces de #260 solo el túnel de Madrid lleva una regla: los regionales que
         # llegan a Atocha desde Príncipe Pío
         LINK_CERRATO_SPEC.name: {},
+        "enlace-blancales-yeles.json": {},
         LINK_ALJUCEN_SPEC.name: {},
         LINK_MADRID_SPEC.name: {"principe-pio-atocha": 12},
     }
