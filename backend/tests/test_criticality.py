@@ -388,8 +388,8 @@ def test_snapshot_alternatives_add_up_with_the_counts_of_each_line(
         costa = [s for s in exported.segments if s.segment_id.startswith("tarragona-barcelona:")]
         assert [s.trains for s in costa] == [20, 71, 71, 75, 75, 75, 0, 0]
         assert all(s.with_alternative == 0 for s in costa)
-        for line, expected in (("tortosa-l-aldea:", [29, 29]), ("salou-tarragona:", [6])):
-            rama = [s for s in exported.segments if s.segment_id.startswith(line)]
+        for prefix, expected in (("tortosa-l-aldea:", [29, 29]), ("salou-tarragona:", [6])):
+            rama = [s for s in exported.segments if s.segment_id.startswith(prefix)]
             assert [s.without_alternative for s in rama] == expected
             assert all(s.with_alternative == 0 for s in rama)
     pertus = [s for s in exported.segments if s.segment_id.startswith("llers-frontera-pertus:")]
