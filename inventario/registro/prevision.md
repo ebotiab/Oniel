@@ -1,8 +1,8 @@
 # Tiempo de las entregas y alcance de la previsión
 
-## Corte del 16 de diciembre de 2026 a las 22:24 en Madrid
+## Corte del 16 de diciembre de 2026 a las 23:04 en Madrid
 
-Para el trabajo identificado, si se pueden agrupar las entregas previstas, la estimación provisional es **de 58 a 162 horas naturales**, aproximadamente del **19 al 23 de diciembre** si se mantiene la actividad seguida y se dispone de las fuentes. La confianza es baja. No hay fecha de cierre nacional. Faltan, entre otros datos, horarios reutilizables para Ouigo desde el 13/12. También siguen abiertos el contraste de los regionales autonómicos, los accesos paralelos, los horarios de frontera y la conciliación de la red métrica.
+Para el trabajo identificado, si se pueden agrupar las entregas previstas, la estimación provisional es **de 58 a 160 horas naturales**, aproximadamente del **19 al 23 de diciembre** si se mantiene la actividad seguida y se dispone de las fuentes. La confianza es baja. No hay fecha de cierre nacional. Faltan, entre otros datos, horarios reutilizables para Ouigo desde el 13/12. También siguen abiertos el contraste de los regionales autonómicos, los accesos paralelos, los horarios de frontera y la conciliación de la red métrica.
 
 ### Muestra
 
@@ -12,19 +12,19 @@ Para el trabajo identificado, si se pueden agrupar las entregas previstas, la es
 
 ### Hipótesis de trabajo
 
-Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se cruzan los [ejes sin correspondencia](revision-14/ejes.tsv) y las [familias de recorridos](preparacion-2/familias.tsv). Se comprueba que cada eje pendiente aparezca una sola vez. La suma incluye el proceso de revisión, asignación, preparación, pruebas, CI, despliegue y verificación. Es un intervalo de planificación. No es un intervalo estadístico ni una fecha de cierre garantizada.
+Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se cruzan los [ejes sin correspondencia](revision-15/ejes.tsv) y las [familias de recorridos](preparacion-3/familias.tsv). Se comprueba que cada eje pendiente aparezca una sola vez. La suma incluye el proceso de revisión, asignación, preparación, pruebas, CI, despliegue y verificación. Es un intervalo de planificación. No es un intervalo estadístico ni una fecha de cierre garantizada.
 
 | Trabajo pendiente | Unidades | Minutos por unidad | Base de cálculo |
 |---|---:|---:|---|
-| Ramales y accesos con hasta tres tramos | 7 | 42–135 | Turno de datos y tiempo desde la primera investigación del doble ramal #395 |
+| Ramales y accesos con hasta tres tramos | 8 | 42–135 | Turno de datos y tiempo desde la primera investigación del doble ramal #395 |
 | Corredores con 4 a 20 tramos | 15 | 55–135 | Intervalo con repetición de CI de #389 y preparación completa de #395 |
-| Más de 20 tramos, otros gestores, fronteras, cambios de ancho o geometría pendiente | 15 | 100–270 | Desde #343 hasta dos trabajos con el tiempo total de #395 |
-| Revisiones de lo publicado, por zonas | 9 | 42–132 | Mediana de los siete últimos intervalos de datos y tiempo de #366 sin solapar |
-| Calendarios, desvíos y reaperturas | 4 | 42–132 | #348, #364, #394 y #396 |
+| Más de 20 tramos, otros gestores, fronteras, cambios de ancho o geometría pendiente | 14 | 100–270 | Desde #343 hasta dos trabajos con el tiempo total de #395 |
+| Revisiones de lo publicado, por zonas | 9 | 44–132 | Mediana de los ocho últimos intervalos de datos y tiempo de #366 sin solapar |
+| Calendarios, desvíos y reaperturas | 4 | 44–132 | #348, #364, #394 y #396 |
 | Contraste y carga autonómica adicional | 3 | 100–270 | #367, #375 y #376 |
 | Auditoría final y repetición del contraste | 1 | 73–132 | Prueba del conjunto y comprobación de producción |
 
-En total son 3.538–9.678 minutos. El cálculo anterior descontaba únicamente las pruebas y la espera hasta el despliegue. Ahora se cuentan trabajos completos por familia y se mide la cadencia con preparación simultánea. No se vuelve a descontar el tiempo de CI, las pruebas o el ahorro del exportador. La parte baja exige una preparación adelantada y que los recorridos afines puedan compartir controles. Para los casos complejos sin muestra nueva se mantiene un mínimo de 100 minutos. En el extremo alto se reservan dos ciclos completos y puede ser necesario dividir algún grupo. Si aparecen servicios, discrepancias o accesos nuevos se recalculará su efecto.
+En total son 3.506–9.543 minutos. El cálculo anterior descontaba únicamente las pruebas y la espera hasta el despliegue. Ahora se cuentan trabajos completos por familia y se mide la cadencia con preparación simultánea. No se vuelve a descontar el tiempo de CI, las pruebas o el ahorro del exportador. La parte baja exige una preparación adelantada y que los recorridos afines puedan compartir controles. Para los casos complejos sin muestra nueva se mantiene un mínimo de 100 minutos. En el extremo alto se reservan dos ciclos completos y puede ser necesario dividir algún grupo. Si aparecen servicios, discrepancias o accesos nuevos se recalculará su efecto.
 
 ### Entregas compartidas
 
@@ -68,3 +68,9 @@ Comprobadas dos entregas más en paralelo al turno de la 508. En [#409](7520e82/
 La [PR #411](14b354b/visor.json) llevó 35 min 40 s desde la preparación y 15 min 30 s desde la apertura hasta comprobar la aplicación. En 17 ciclos de servidor la mediana es de 19 min 15 s. Entre las 22:51:28 y las 22:52:34 se cotejaron [574 variantes en 87 consultas](14b354b/grupos-de-consulta.json). La lectura anterior necesitó 423 s y la nueva 66 s. Se comprobó que en ambos casos coinciden los identificadores, fechas, días de circulación y huellas de las 574 fichas. También se repitieron [seis consultas individuales](14b354b/controles-individuales.json) sobre el mismo despliegue, en los extremos de las fechas examinadas de Renfe, SNCF y FGC. El ahorro medido de 5 min 57 s por comparación se solapa en parte con las pruebas del visor, el trabajo de otros corredores y el despliegue. Se mantendrá el cálculo por turnos completos.
 
 Para [#410](1ca47c1/encuadre.json) transcurrieron 58 min 25 s desde la preparación, incluidas las pruebas del visor. En Portbou se han medido entre cuatro y seis peticiones de líneas por vista en las dos pantallas, tanto con las animaciones normales como con [movimiento reducido](1ca47c1/reducido.json), frente a un máximo anterior de diez. La segunda serie terminó a las 22:52. Las dos mejoras se han desplegado durante las comprobaciones del Regional Raiano.
+
+### El Regional Raiano
+
+La [entrega de la 508](5d1e5e8/visor.json) en #412 comenzó a las 20:56:33 y ocupó el turno de datos desde las 22:17:25 hasta las 23:02:30. Supone 125 min 57 s desde la primera comprobación, 45 min 05 s de turno y 17 min 19 s desde la apertura de la PR a las 22:45:11. Tras la fusión a las 22:54:23 se comprobó el servidor, la API y el visor en las dos pantallas. El [contraste de 578 variantes](5d1e5e8/servicios.json) en 88 consultas terminó a las 23:03:46, antes de iniciar el siguiente proceso de importación. Las cuatro circulaciones diarias de CP se incorporan en los dos sentidos.
+
+La muestra alcanza 24 entregas. En [18 ciclos de servidor](preparacion-1/ciclos.tsv) la mediana desde la apertura es de 19 min 06,5 s. En ocho intervalos consecutivos entre entregas de datos la mediana pasa a 43 min 48,5 s. El contraste de la 508 deja 54 ejes sin coincidencia en [37 grupos](preparacion-3/familias.tsv). Las líneas 024 y 068 se tratan por separado por requerir evidencias distintas para identificar los trenes que evitan Atocha. Desaparece un grupo complejo y se añade uno breve. Siguen otros 42 ejes que requieren completar o acreditar sus tramos. Los 22 restantes acreditan su longitud según el [inventario de este corte](revision-15/ejes.tsv).

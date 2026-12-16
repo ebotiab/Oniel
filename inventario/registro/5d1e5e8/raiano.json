@@ -1,0 +1,567 @@
+{
+  "commit": "5d1e5e877f83cf2b9cb101407d0dac5aca1c36d2",
+  "consultado": "2026-12-16T22:01:42.376Z",
+  "checks": [
+    {
+      "date": "2026-12-12",
+      "id": "badajoz-elvas:badajoz:frontera-badajoz-elvas",
+      "trenes": [],
+      "faltan": [
+        "cp"
+      ]
+    },
+    {
+      "date": "2026-12-13",
+      "id": "badajoz-elvas:badajoz:frontera-badajoz-elvas",
+      "trenes": [
+        [
+          "481",
+          false,
+          "12:55"
+        ],
+        [
+          "482",
+          true,
+          "14:09"
+        ],
+        [
+          "485",
+          false,
+          "17:31"
+        ],
+        [
+          "486",
+          true,
+          "19:41"
+        ]
+      ],
+      "faltan": []
+    },
+    {
+      "date": "2026-12-18",
+      "id": "badajoz-elvas:badajoz:frontera-badajoz-elvas",
+      "trenes": [
+        [
+          "481",
+          false,
+          "12:55"
+        ],
+        [
+          "482",
+          true,
+          "14:09"
+        ],
+        [
+          "485",
+          false,
+          "17:31"
+        ],
+        [
+          "486",
+          true,
+          "19:41"
+        ]
+      ],
+      "faltan": []
+    },
+    {
+      "date": "2026-12-19",
+      "id": "badajoz-elvas:badajoz:frontera-badajoz-elvas",
+      "trenes": [
+        [
+          "481",
+          false,
+          "12:55"
+        ],
+        [
+          "482",
+          true,
+          "14:09"
+        ],
+        [
+          "485",
+          false,
+          "17:31"
+        ],
+        [
+          "486",
+          true,
+          "19:41"
+        ]
+      ],
+      "faltan": []
+    },
+    {
+      "date": "2026-12-25",
+      "id": "badajoz-elvas:badajoz:frontera-badajoz-elvas",
+      "trenes": [
+        [
+          "481",
+          false,
+          "12:55"
+        ],
+        [
+          "482",
+          true,
+          "14:09"
+        ],
+        [
+          "485",
+          false,
+          "17:31"
+        ],
+        [
+          "486",
+          true,
+          "19:41"
+        ]
+      ],
+      "faltan": []
+    },
+    {
+      "date": "2027-07-03",
+      "id": "badajoz-elvas:badajoz:frontera-badajoz-elvas",
+      "trenes": [
+        [
+          "481",
+          false,
+          "12:55"
+        ],
+        [
+          "482",
+          true,
+          "14:09"
+        ],
+        [
+          "485",
+          false,
+          "17:31"
+        ],
+        [
+          "486",
+          true,
+          "19:41"
+        ]
+      ],
+      "faltan": []
+    },
+    {
+      "date": "2027-12-11",
+      "id": "badajoz-elvas:badajoz:frontera-badajoz-elvas",
+      "trenes": [
+        [
+          "481",
+          false,
+          "12:55"
+        ],
+        [
+          "482",
+          true,
+          "14:09"
+        ],
+        [
+          "485",
+          false,
+          "17:31"
+        ],
+        [
+          "486",
+          true,
+          "19:41"
+        ]
+      ],
+      "faltan": []
+    }
+  ],
+  "cierres": [
+    {
+      "date": "2026-12-18",
+      "start": "00:00",
+      "end": "23:59",
+      "segment_id": "badajoz-elvas:badajoz:frontera-badajoz-elvas",
+      "trenes": [
+        "481",
+        "482",
+        "485",
+        "486"
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "start": "14:08",
+      "end": "14:16",
+      "segment_id": "badajoz-elvas:badajoz:frontera-badajoz-elvas",
+      "trenes": [
+        "482"
+      ]
+    }
+  ],
+  "destinos": [
+    {
+      "date": "2026-12-13",
+      "horarios": [
+        [
+          "481",
+          false,
+          "12:55"
+        ],
+        [
+          "482",
+          true,
+          "14:09"
+        ],
+        [
+          "485",
+          false,
+          "17:31"
+        ],
+        [
+          "486",
+          true,
+          "19:41"
+        ]
+      ],
+      "servicios": [
+        {
+          "node_id": null,
+          "stop_id": "94_57497",
+          "name": "Elvas",
+          "trains": 2,
+          "products": [
+            "Regional"
+          ],
+          "operators": [
+            {
+              "operator_id": "cp",
+              "trains": 2
+            }
+          ],
+          "first_departure": "14:09",
+          "last_departure": "19:41"
+        },
+        {
+          "node_id": null,
+          "stop_id": "94_34009",
+          "name": "Entroncamento",
+          "trains": 2,
+          "products": [
+            "Regional"
+          ],
+          "operators": [
+            {
+              "operator_id": "cp",
+              "trains": 2
+            }
+          ],
+          "first_departure": "14:09",
+          "last_departure": "19:41"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "horarios": [
+        [
+          "481",
+          false,
+          "12:55"
+        ],
+        [
+          "482",
+          true,
+          "14:09"
+        ],
+        [
+          "485",
+          false,
+          "17:31"
+        ],
+        [
+          "486",
+          true,
+          "19:41"
+        ]
+      ],
+      "servicios": [
+        {
+          "node_id": null,
+          "stop_id": "94_57497",
+          "name": "Elvas",
+          "trains": 2,
+          "products": [
+            "Regional"
+          ],
+          "operators": [
+            {
+              "operator_id": "cp",
+              "trains": 2
+            }
+          ],
+          "first_departure": "14:09",
+          "last_departure": "19:41"
+        },
+        {
+          "node_id": null,
+          "stop_id": "94_34009",
+          "name": "Entroncamento",
+          "trains": 2,
+          "products": [
+            "Regional"
+          ],
+          "operators": [
+            {
+              "operator_id": "cp",
+              "trains": 2
+            }
+          ],
+          "first_departure": "14:09",
+          "last_departure": "19:41"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-19",
+      "horarios": [
+        [
+          "481",
+          false,
+          "12:55"
+        ],
+        [
+          "482",
+          true,
+          "14:09"
+        ],
+        [
+          "485",
+          false,
+          "17:31"
+        ],
+        [
+          "486",
+          true,
+          "19:41"
+        ]
+      ],
+      "servicios": [
+        {
+          "node_id": null,
+          "stop_id": "94_57497",
+          "name": "Elvas",
+          "trains": 2,
+          "products": [
+            "Regional"
+          ],
+          "operators": [
+            {
+              "operator_id": "cp",
+              "trains": 2
+            }
+          ],
+          "first_departure": "14:09",
+          "last_departure": "19:41"
+        },
+        {
+          "node_id": null,
+          "stop_id": "94_34009",
+          "name": "Entroncamento",
+          "trains": 2,
+          "products": [
+            "Regional"
+          ],
+          "operators": [
+            {
+              "operator_id": "cp",
+              "trains": 2
+            }
+          ],
+          "first_departure": "14:09",
+          "last_departure": "19:41"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "horarios": [
+        [
+          "481",
+          false,
+          "12:55"
+        ],
+        [
+          "482",
+          true,
+          "14:09"
+        ],
+        [
+          "485",
+          false,
+          "17:31"
+        ],
+        [
+          "486",
+          true,
+          "19:41"
+        ]
+      ],
+      "servicios": [
+        {
+          "node_id": null,
+          "stop_id": "94_57497",
+          "name": "Elvas",
+          "trains": 2,
+          "products": [
+            "Regional"
+          ],
+          "operators": [
+            {
+              "operator_id": "cp",
+              "trains": 2
+            }
+          ],
+          "first_departure": "14:09",
+          "last_departure": "19:41"
+        },
+        {
+          "node_id": null,
+          "stop_id": "94_34009",
+          "name": "Entroncamento",
+          "trains": 2,
+          "products": [
+            "Regional"
+          ],
+          "operators": [
+            {
+              "operator_id": "cp",
+              "trains": 2
+            }
+          ],
+          "first_departure": "14:09",
+          "last_departure": "19:41"
+        }
+      ]
+    },
+    {
+      "date": "2027-07-03",
+      "horarios": [
+        [
+          "481",
+          false,
+          "12:55"
+        ],
+        [
+          "482",
+          true,
+          "14:09"
+        ],
+        [
+          "485",
+          false,
+          "17:31"
+        ],
+        [
+          "486",
+          true,
+          "19:41"
+        ]
+      ],
+      "servicios": [
+        {
+          "node_id": null,
+          "stop_id": "94_57497",
+          "name": "Elvas",
+          "trains": 2,
+          "products": [
+            "Regional"
+          ],
+          "operators": [
+            {
+              "operator_id": "cp",
+              "trains": 2
+            }
+          ],
+          "first_departure": "14:09",
+          "last_departure": "19:41"
+        },
+        {
+          "node_id": null,
+          "stop_id": "94_34009",
+          "name": "Entroncamento",
+          "trains": 2,
+          "products": [
+            "Regional"
+          ],
+          "operators": [
+            {
+              "operator_id": "cp",
+              "trains": 2
+            }
+          ],
+          "first_departure": "14:09",
+          "last_departure": "19:41"
+        }
+      ]
+    },
+    {
+      "date": "2027-12-11",
+      "horarios": [
+        [
+          "481",
+          false,
+          "12:55"
+        ],
+        [
+          "482",
+          true,
+          "14:09"
+        ],
+        [
+          "485",
+          false,
+          "17:31"
+        ],
+        [
+          "486",
+          true,
+          "19:41"
+        ]
+      ],
+      "servicios": [
+        {
+          "node_id": null,
+          "stop_id": "94_57497",
+          "name": "Elvas",
+          "trains": 2,
+          "products": [
+            "Regional"
+          ],
+          "operators": [
+            {
+              "operator_id": "cp",
+              "trains": 2
+            }
+          ],
+          "first_departure": "14:09",
+          "last_departure": "19:41"
+        },
+        {
+          "node_id": null,
+          "stop_id": "94_34009",
+          "name": "Entroncamento",
+          "trains": 2,
+          "products": [
+            "Regional"
+          ],
+          "operators": [
+            {
+              "operator_id": "cp",
+              "trains": 2
+            }
+          ],
+          "first_departure": "14:09",
+          "last_departure": "19:41"
+        }
+      ]
+    }
+  ]
+}
