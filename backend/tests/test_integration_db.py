@@ -1963,6 +1963,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
             + 5  # dos capas de Adif, dos calendarios de Renfe y el aviso de Adif para Haro
             + 2  # tramos y dependencias de Adif para Pamplona–Altsasu
             + 7  # I001, LFP, Adif, catálogo, ICGC, IGN y recorte del túnel
+            + 2  # cuadro ordinario de la R16 y extracto del GTFS de los regionales
             + 6  # avisos y horarios de Renfe para Puertollano, Murcia, el Miño y Zafra (#342)
             + 5  # horarios y avisos para Castelldefels, Caspe y Les Borges Blanques
             + 3  # planes de transporte de Soria, el Jalón y Teruel

@@ -1,0 +1,15 @@
+{
+  "descripcion": "Contraste de la R16 en ambos sentidos, con el cuadro ordinario fechado el 10 de julio.",
+  "consultas": [
+    {
+      "source_id": "rodalies-r16-ordinario-2026",
+      "titulo": "R16. Barcelona Estació de França – Tarragona – Tortosa / Ulldecona",
+      "editor": "Generalitat de Catalunya · Rodalies de Catalunya",
+      "url": "https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/R16.pdf",
+      "consulta": "2026-12-16T13:46:06+01:00",
+      "sha256": "f9c78102c50532bff65cf20e1d4bf1db46fbf150657ba5ca351c71d907586c83",
+      "resumen": "El único regional que sale de Vinaròs a las 6:14 sigue por Ulldecona, L'Aldea, Tortosa y Campredó hacia Barcelona. Sale de Tortosa a las 7:05. El de vuelta llega allí a las 22:12, sale a las 22:20 y llega a Vinaròs a las 23:03.",
+      "alcance": "Horario ordinario consultado el 16 de diciembre. Del 15 al 21 rige el cuadro de obras de Castelldefels. Se contrasta el tramo común y se conservan las horas del GTFS de cada tren."
+    }
+  ]
+}

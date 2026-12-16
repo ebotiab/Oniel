@@ -148,3 +148,5 @@ Entre el 8 y el 10 de noviembre de 2026 se fusionaron catorce PR, una por tarea:
 - **16 de diciembre de 2026 · #379.** La línea de alta velocidad de Barcelona a Figueres sigue el eje de Adif bajo un túnel al norte de Girona. La ficha de un tramo que usa más de un plano cita cada uno de ellos, aunque el cambio esté entre dos estaciones.
 
 - **16 de diciembre de 2026 · #386.** La ficha del tramo muestra la ida y la vuelta de un tren que invierte la marcha. La simulación contrasta cada intervalo por separado y cuenta una vez el tren. [Pasos e itinerarios](datos.md#pasos-de-ida-y-vuelta-por-el-mismo-tramo) y [ejemplo de Plasencia](simulacion.md#cómo-se-decide-si-un-tren-está-afectado).
+
+- **16 de diciembre de 2026 · #371.** Las ofertas de Vinaròs se cuentan con el regional que continúa desde Tortosa y se distingue el enlace de las 13:35 hacia València del 15 al 21. En L'Aldea la ficha muestra las dos horas de un mismo tren, el histórico cuenta trenes y el comparador elige la última salida útil para la primera llegada. Véanse [los horarios de diciembre](datos.md) y [la ficha de estación](diseno.md).
