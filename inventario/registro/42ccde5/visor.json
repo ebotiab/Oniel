@@ -1,0 +1,137 @@
+{
+  "commit": "42ccde5137852045ce8ccb415e15f9da127f9fe8",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-16T17:53:08+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-16T16:53:32.082Z",
+    "fin": "2026-12-16T16:54:01.921Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1030,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/lav-barcelona-figueres",
+        "identificador": "esquema",
+        "t": 982,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/lav-barcelona-figueres:girona:figueres-vilafant",
+        "identificador": "detalle-tramo",
+        "t": 873,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/nodo/figueres-vilafant",
+        "identificador": "detalle-nodo",
+        "t": 711,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/girona/figueres-vilafant",
+        "identificador": "recorridos-resumen",
+        "t": 579,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/figueres-vilafant/girona",
+        "identificador": "recorridos-resumen",
+        "t": 786,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/lav-barcelona-figueres:girona:figueres-vilafant/cierre/2026-12-18/08:00-20:00",
+        "identificador": "sim-resultado",
+        "t": 3195,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "tiles.openfreemap.org net::ERR_ABORTED": 6
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 51
+  },
+  "movil": {
+    "inicio": "2026-12-16T16:54:01.967Z",
+    "fin": "2026-12-16T16:54:34.014Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 832,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/lav-barcelona-figueres",
+        "identificador": "esquema",
+        "t": 744,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/lav-barcelona-figueres:girona:figueres-vilafant",
+        "identificador": "detalle-tramo",
+        "t": 818,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/nodo/figueres-vilafant",
+        "identificador": "detalle-nodo",
+        "t": 869,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/girona/figueres-vilafant",
+        "identificador": "recorridos-resumen",
+        "t": 908,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/figueres-vilafant/girona",
+        "identificador": "recorridos-resumen",
+        "t": 754,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/lav-barcelona-figueres:girona:figueres-vilafant/cierre/2026-12-18/08:00-20:00",
+        "identificador": "sim-resultado",
+        "t": 2802,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "tiles.openfreemap.org net::ERR_ABORTED": 4
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 46
+  }
+}
