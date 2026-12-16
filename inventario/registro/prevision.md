@@ -1,8 +1,8 @@
 # Tiempo de las entregas y alcance de la previsión
 
-## Corte del 16 de diciembre de 2026 a las 16:54 en Madrid
+## Corte del 16 de diciembre de 2026 a las 17:09 en Madrid
 
-Para el trabajo identificado, la previsión tras #383 es **de 91 a 200 horas naturales**, aproximadamente del **20 al 25 de diciembre** si se mantiene la actividad seguida y se dispone de las fuentes. La confianza es baja. No hay fecha de cierre nacional. Faltan, entre otros datos, horarios reutilizables para Ouigo desde el 13/12. También siguen abiertos el contraste de los regionales autonómicos, los accesos paralelos, los horarios de frontera y la conciliación de la red métrica.
+Para el trabajo identificado, si se pueden agrupar las entregas previstas, la estimación provisional es **de 83 a 192 horas naturales**, aproximadamente del **20 al 24 de diciembre** si se mantiene la actividad seguida y se dispone de las fuentes. La confianza es baja. No hay fecha de cierre nacional. Faltan, entre otros datos, horarios reutilizables para Ouigo desde el 13/12. También siguen abiertos el contraste de los regionales autonómicos, los accesos paralelos, los horarios de frontera y la conciliación de la red métrica.
 
 ### Muestra
 
@@ -28,4 +28,12 @@ Se asignan al tercer grupo los ejes 206, 270-fr y 677000 en una misma tarea de f
 
 ### Reducción de los tiempos de entrega
 
-Se va a medir el trabajo por corredor. Los accesos y enlaces que sirven a la misma familia de trenes pueden compartir un ciclo de pruebas y publicación. La lectura automática de tramos de Adif ya permite apartar las secuencias dudosas y revisar las restantes con los dos sentidos y los horarios. Las tareas de contraste se adelantan durante el CI y el despliegue. La previsión anterior a este cambio de método se conserva como comparación hasta disponer del tiempo completo de una primera entrega agrupada. No se descuentan esperas de dos tareas que ya se solapaban.
+Se va a medir el trabajo por corredor. Los accesos y enlaces que sirven a la misma familia de trenes pueden compartir un ciclo de pruebas y publicación. La lectura automática de tramos de Adif ya permite apartar las secuencias dudosas y revisar las restantes con los dos sentidos y los horarios. Las tareas de contraste se adelantan durante el CI y el despliegue. La previsión de arriba es una hipótesis de tiempo restante, pendiente de medir con una primera entrega doble. La reducción estimada aún no es tiempo ganado.
+
+El primer [reparto por corredor](preparacion-1/familias.tsv) organiza los 60 ejes sin coincidencia en 40 grupos. El cuadro de referencia ya agrupaba dos accesos de Portbou. Pasar de 59 a 40 ciclos permitiría evitar 19 repeticiones. La suma anterior a esa agrupación era de 91 a 200 horas. El ensayo conserva todos los demás tiempos de la tabla.
+
+- La mediana de [seis entregas con cambios del servidor](preparacion-1/ciclos.tsv) entre la apertura de la PR y la primera verificación completa del visor es de 18 min 40 s. Abarca CI, posibles reintentos, fusión, despliegue, Logfire y visor.
+- Como hipótesis inicial para la fase local se toma una sola pasada completa de las pruebas de Python de #370, de 7 min 42 s. Incluyó 928 casos y requirió repetir tres de ellos tras corregirlos. No se descuentan las repeticiones, ni se añaden los tiempos de importación, tipado y otras pruebas que se solapan con esta fase.
+- Si se comparten esas dos fases en los 19 ciclos, el ahorro sería de unos 501 minutos. La proyección baja a 5.002–11.463 minutos, redondeados hacia fuera a horas. Si el trabajo local de cada rama no se puede solapar, seguiría siendo necesario reservar hasta dos horas y media de ese ahorro. Si se separan los grupos, se recupera el cálculo por ciclo individual. Sigue pendiente medir cuánto se puede adelantar durante las esperas, sin atribuir de antemano un ahorro adicional.
+
+El primer caso de prueba será [Tortosa y Salou-Port Aventura](https://github.com/ebotiab/Oniel/issues/385), que comparten el corredor de los regionales de Tarragona. Se revisará el intervalo en la siguiente entrega y al terminar esa medición.
