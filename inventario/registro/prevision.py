@@ -1,0 +1,74 @@
+"""Reproduce la proyección sin sumar dos veces los ciclos de datos compartidos."""
+
+import csv
+import math
+import statistics
+from collections import Counter
+from datetime import datetime
+from pathlib import Path
+
+HERE = Path(__file__).parent
+SPECIAL = set("206 270-fr 677000 508 136 158 186 800 810 740 762 770 780 790 430-sur 428 240".split())
+
+
+def read(path: str) -> list[dict[str, str]]:
+    with (HERE / path).open() as source:
+        return list(csv.DictReader(source, delimiter="\t"))
+
+
+def estimate() -> None:
+    families = read("preparacion-2/familias.tsv")
+    pending = {row["id"] for row in read("revision-12/ejes.tsv") if int(row["coincidencia_m"]) == 0}
+    seen: set[str] = set()
+    groups: Counter[str] = Counter()
+    for family in families:
+        axes = set(family["ejes"].split())
+        if axes.isdisjoint(pending):
+            continue
+        if not (axes <= pending) or seen & axes:
+            raise ValueError(f"Revisar el reparto de {axes}")
+        seen |= axes
+        n = int(family["tramos"])
+        if axes & SPECIAL or n > 20:
+            groups["compleja"] += 1
+        elif n <= 3:
+            groups["breve"] += 1
+        else:
+            groups["media"] += 1
+    if seen != pending:
+        raise ValueError(f"Sin grupo para {pending - seen}")
+    rows = {r["pr"]: r for r in read("entregas.tsv")}
+    ids = ("382", "384", "387", "389", "392", "395")
+    dates = [datetime.fromisoformat(rows[key]["verificación_madrid"]) for key in ids]
+    minutes = [(b - a).total_seconds() / 60 for a, b in zip(dates, dates[1:])]
+    cadence = round(statistics.median(minutes))
+    turn = datetime.fromisoformat("2026-12-16T19:24:42+01:00")
+    quick = round((dates[-1] - turn).total_seconds() / 60)
+    start = datetime.fromisoformat(rows[ids[-1]]["inicio_madrid"])
+    gross = round((dates[-1] - start).total_seconds() / 60)
+    cycles = read("preparacion-1/ciclos.tsv")
+    print("Ciclos desde apertura (s)", len(cycles), statistics.median(
+        int(row["segundos_hasta_verificar"]) for row in cycles
+    ))
+    print("Intervalos entre entregas de datos (min)", [round(n, 2) for n in minutes], cadence)
+    print("Ejes", len(pending), "grupos", sum(groups.values()))
+    tasks = [
+        ("Ramales y accesos", groups["breve"], quick, gross),
+        ("Corredores medios", groups["media"], 55, gross),
+        ("Corredores complejos", groups["compleja"], 100, 2 * gross),
+        ("Revisiones", 9, cadence, 132),
+        ("Horarios e incidencias", 3, cadence, 132),
+        ("Otros operadores", 3, 100, 2 * gross),
+        ("Auditoría", 1, 73, 132),
+    ]
+    first = last = 0
+    for name, count, low, high in tasks:
+        first += count * low
+        last += count * high
+        print(name, count, low, high)
+    print("Minutos", first, last)
+    print("Horas", first // 60, math.ceil(last / 60))
+
+
+if __name__ == "__main__":
+    estimate()

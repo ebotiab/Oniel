@@ -1,0 +1,209 @@
+{
+  "commit": "7ff3b0f175e9427f4017b2abf6cee4ab8e16e5c5",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-16T20:01:43+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-16T19:05:27.035Z",
+    "fin": "2026-12-16T19:06:03.496Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1593,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/tortosa-l-aldea",
+        "identificador": "esquema",
+        "t": 813,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/salou-tarragona",
+        "identificador": "esquema",
+        "t": 746,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/",
+        "identificador": "vista-red",
+        "t": 728,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/tortosa-l-aldea:campredo:l-aldea-amposta-tortosa",
+        "identificador": "detalle-tramo",
+        "t": 2422,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/salou-tarragona:salou-port-aventura:tarragona",
+        "identificador": "detalle-tramo",
+        "t": 2637,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/nodo/salou-port-aventura",
+        "identificador": "detalle-nodo",
+        "t": 690,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/salou-port-aventura/tarragona",
+        "identificador": "recorrido",
+        "t": 741,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/tortosa/l-aldea-amposta-tortosa",
+        "identificador": "recorrido",
+        "t": 674,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/tortosa/tarragona",
+        "identificador": "recorrido",
+        "t": 776,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/tarragona/tortosa",
+        "identificador": "recorrido",
+        "t": 907,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/tortosa-l-aldea:campredo:l-aldea-amposta-tortosa/cierre/2026-12-18/06:00-08:00",
+        "identificador": "sim-resultado",
+        "t": 2747,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "tiles.openfreemap.org net::ERR_ABORTED": 31,
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 11,
+      "oniel.vercel.app net::ERR_ABORTED": 2
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 100
+  },
+  "movil": {
+    "inicio": "2026-12-16T19:06:03.548Z",
+    "fin": "2026-12-16T19:06:44.560Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 679,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/tortosa-l-aldea",
+        "identificador": "esquema",
+        "t": 1076,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/salou-tarragona",
+        "identificador": "esquema",
+        "t": 840,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/",
+        "identificador": "vista-red",
+        "t": 645,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/tortosa-l-aldea:campredo:l-aldea-amposta-tortosa",
+        "identificador": "detalle-tramo",
+        "t": 2297,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/salou-tarragona:salou-port-aventura:tarragona",
+        "identificador": "detalle-tramo",
+        "t": 2063,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/nodo/salou-port-aventura",
+        "identificador": "detalle-nodo",
+        "t": 619,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/salou-port-aventura/tarragona",
+        "identificador": "recorrido",
+        "t": 583,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/tortosa/l-aldea-amposta-tortosa",
+        "identificador": "recorrido",
+        "t": 718,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/tortosa/tarragona",
+        "identificador": "recorrido",
+        "t": 748,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/tarragona/tortosa",
+        "identificador": "recorrido",
+        "t": 949,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/tortosa-l-aldea:campredo:l-aldea-amposta-tortosa/cierre/2026-12-18/06:00-08:00",
+        "identificador": "sim-resultado",
+        "t": 2644,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "tiles.openfreemap.org net::ERR_ABORTED": 8
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 101
+  }
+}
