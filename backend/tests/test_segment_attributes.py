@@ -258,6 +258,7 @@ def test_validate_reports_coverage_and_unregistered_sources(tmp_path: Path) -> N
             "salou-tarragona": 1,
             "portbou-iberico": 1,
             "portbou-estandar": 1,
+            "lleida-la-pobla": 11,
             "llers-frontera-pertus": 2,  # límite comercial de la declaración de red de LFP
             "lav-madrid-barcelona": 4,
             "burgos-miranda-vitoria": 1,
@@ -334,6 +335,14 @@ def test_every_segment_of_every_loaded_line_has_its_signalling_with_source_and_d
                     source = "adif-av-caracteristicas-014"
                 if net.spec.line.id == "enlace-conxo":
                     source = "adif-dr-842"
+                if net.spec.line.id == "lleida-la-pobla":
+                    assert value.source_id == (
+                        "fgc-consigna-lleida"
+                        if attribute == "bloqueo" and value.value == "bt"
+                        else "fgc-velocidades"
+                    )
+                    assert value.checked_on == dt.date(2026, 12, 16)
+                    continue
                 if net.spec.line.id == "portbou-estandar":
                     assert value.source_id == (
                         "sncf-portbou-kvb"

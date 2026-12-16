@@ -685,7 +685,10 @@ class FeedSpec(BaseModel):
     #: posición de las paradas asignadas los siguen poniendo los ficheros oficiales.
     names_stops: bool = True
     #: Campo que contiene el número comercial; SNCF lo publica en trip_headsign.
-    train_number_field: Literal["trip_short_name", "trip_headsign"] = "trip_short_name"
+    #: Si la compañía no publica número, se identifica la salida por línea y hora.
+    train_number_field: Literal["trip_short_name", "trip_headsign", "route_departure"] = (
+        "trip_short_name"
+    )
 
 
 #: Tipos de geometría GeoJSON que admite una anotación con geometría propia.

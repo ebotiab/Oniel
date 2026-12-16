@@ -30,3 +30,15 @@ def test_simplify_keeps_ends_and_stays_within_tolerance() -> None:
     assert max(line.project(c).offset_m for c in coords) <= 200
     assert simplify(coords, 0) == coords
     assert simplify(coords[:2], 200) == coords[:2]
+
+
+def test_el_indice_no_conserva_un_quiebro_si_sus_vecinos_ya_lo_reproducen() -> None:
+    from oniel.geo import simplify
+
+    # El primer pico y el siguiente empatan. Al dividir por el valle posterior
+    # se recupera el segundo y ya basta con él para dibujar la subida.
+    points = [(0.004 * i, y * 0.001) for i, y in enumerate([0, 2, 2, -2, 0])]
+    out = simplify(points, 160)
+    assert out == [points[0], points[2], points[3], points[4]]
+    line = Polyline(out)
+    assert max(line.project(p).offset_m for p in points) <= 160

@@ -1,0 +1,491 @@
+{
+  "line": {
+    "id": "lleida-la-pobla",
+    "name": "Línea de Lleida a La Pobla de Segur",
+    "sort_order": 65,
+    "zone": "cataluna",
+    "mode": "ferrocarril",
+    "infrastructure_manager": "adif-fgc",
+    "gauge_mm": 1668,
+    "electrification": "Sin electrificar",
+    "max_speed_kmh": 110,
+    "tracks": 1,
+    "status": "disponible",
+    "description": "Los regionales de la RL2 salen de Lleida-Pirineus en dirección a Balaguer. Poco antes del apeadero del Polígon Industrial del Segre dejan la red de Adif y entran en la de Ferrocarrils de la Generalitat de Catalunya. En Lleida se puede cambiar a los trenes de alta velocidad.\n\nDesde Balaguer la vía sigue el Segre hacia Sant Llorenç de Montgai. Más al norte bordea los embalses de Camarasa y Terradets y llega a Tremp y La Pobla de Segur por el valle del Noguera Pallaresa. Doce de las dieciocho paradas son facultativas. Para bajar en ellas hay que avisar al personal del tren.",
+    "geometry_source": {
+      "source_id": "fgc-trazado-rl2",
+      "parts": [
+        {
+          "source_id": "adif-tramos-v68",
+          "file": "raw/adif/tramos_2026-12-16.geojson.gz",
+          "adif_sections": [
+            "022060002"
+          ],
+          "from": [
+            0.6332923,
+            41.6212331
+          ],
+          "to": [
+            0.6504414,
+            41.620815
+          ]
+        },
+        {
+          "source_id": "fgc-trazado-rl2",
+          "file": "raw/fgc/trazado_rl2_2026-12-16.geojson",
+          "geojson_id": "fgc-rl2",
+          "from": [
+            0.6504414,
+            41.620815
+          ],
+          "to": [
+            0.965971,
+            42.239822
+          ]
+        }
+      ]
+    },
+    "verification_source_id": "fgc-consigna-lleida"
+  },
+  "operators": [
+    {
+      "id": "adif-fgc",
+      "name": "Adif y FGC",
+      "role": "administrador_infraestructura",
+      "source_id": "fgc-consigna-lleida"
+    },
+    {
+      "id": "fgc",
+      "name": "FGC",
+      "role": "operador",
+      "source_id": "fgc-rl2"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "lleida-pirineus",
+      "name": "Lleida-Pirineus",
+      "kind": "estacion",
+      "shared": true,
+      "anchor_geometry": true,
+      "position": {
+        "lon": 0.6330353,
+        "lat": 41.6207307
+      }
+    },
+    {
+      "id": "limite-adif-fgc",
+      "name": "Límite entre Adif y FGC",
+      "kind": "referencia",
+      "position": {
+        "lon": 0.6504414,
+        "lat": 41.620815
+      },
+      "reference_pk_km": 1.927,
+      "source_id": "fgc-consigna-lleida",
+      "description": "Aquí termina la línea 206 de Adif. En dirección a Balaguer, la vía pasa a depender de Ferrocarrils de la Generalitat de Catalunya."
+    },
+    {
+      "id": "poligon-industrial-del-segre",
+      "name": "Polígon Industrial del Segre",
+      "kind": "estacion",
+      "position": {
+        "lon": 0.652806,
+        "lat": 41.622808
+      },
+      "source_id": "fgc-rl2",
+      "description": "Parada facultativa de la RL2. Para bajar aquí hay que solicitar la parada al personal del tren."
+    },
+    {
+      "id": "alcoletge",
+      "name": "Alcoletge",
+      "kind": "estacion",
+      "position": {
+        "lon": 0.686458,
+        "lat": 41.654738
+      },
+      "source_id": "fgc-rl2",
+      "description": "Parada facultativa de la RL2. Para bajar aquí hay que solicitar la parada al personal del tren."
+    },
+    {
+      "id": "vilanova-de-la-barca",
+      "name": "Vilanova de la Barca",
+      "kind": "estacion",
+      "position": {
+        "lon": 0.727903,
+        "lat": 41.687347
+      },
+      "source_id": "fgc-rl2"
+    },
+    {
+      "id": "termens",
+      "name": "Térmens",
+      "kind": "estacion",
+      "position": {
+        "lon": 0.764899,
+        "lat": 41.717644
+      },
+      "source_id": "fgc-rl2"
+    },
+    {
+      "id": "vallfogona-de-balaguer",
+      "name": "Vallfogona de Balaguer",
+      "kind": "estacion",
+      "position": {
+        "lon": 0.805247,
+        "lat": 41.755094
+      },
+      "source_id": "fgc-rl2",
+      "description": "Parada facultativa de la RL2. Para bajar aquí hay que solicitar la parada al personal del tren."
+    },
+    {
+      "id": "balaguer",
+      "name": "Balaguer",
+      "kind": "estacion",
+      "position": {
+        "lon": 0.814761,
+        "lat": 41.789215
+      },
+      "source_id": "fgc-rl2"
+    },
+    {
+      "id": "gerb",
+      "name": "Gerb",
+      "kind": "estacion",
+      "position": {
+        "lon": 0.812079,
+        "lat": 41.823301
+      },
+      "source_id": "fgc-rl2",
+      "description": "Parada facultativa de la RL2. Para bajar aquí hay que solicitar la parada al personal del tren."
+    },
+    {
+      "id": "sant-llorenc-de-montgai",
+      "name": "Sant Llorenç de Montgai",
+      "kind": "estacion",
+      "position": {
+        "lon": 0.832571,
+        "lat": 41.866379
+      },
+      "source_id": "fgc-rl2",
+      "description": "Parada facultativa de la RL2. Para bajar aquí hay que solicitar la parada al personal del tren."
+    },
+    {
+      "id": "vilanova-de-la-sal",
+      "name": "Vilanova de la Sal",
+      "kind": "estacion",
+      "position": {
+        "lon": 0.830401,
+        "lat": 41.91207
+      },
+      "source_id": "fgc-rl2",
+      "description": "Parada facultativa de la RL2. Para bajar aquí hay que solicitar la parada al personal del tren."
+    },
+    {
+      "id": "santa-linya",
+      "name": "Santa Linya",
+      "kind": "estacion",
+      "position": {
+        "lon": 0.852312,
+        "lat": 41.93156
+      },
+      "source_id": "fgc-rl2",
+      "description": "Parada facultativa de la RL2. Para bajar aquí hay que solicitar la parada al personal del tren."
+    },
+    {
+      "id": "ager",
+      "name": "Àger",
+      "kind": "estacion",
+      "position": {
+        "lon": 0.851596,
+        "lat": 42.006741
+      },
+      "source_id": "fgc-rl2",
+      "description": "Parada facultativa de la RL2. Para bajar aquí hay que solicitar la parada al personal del tren."
+    },
+    {
+      "id": "cellers-llimiana",
+      "name": "Cellers-Llimiana",
+      "kind": "estacion",
+      "position": {
+        "lon": 0.882707,
+        "lat": 42.058631
+      },
+      "source_id": "fgc-rl2",
+      "description": "Parada facultativa de la RL2. Para bajar aquí hay que solicitar la parada al personal del tren."
+    },
+    {
+      "id": "guardia-de-tremp",
+      "name": "Guàrdia de Tremp",
+      "kind": "estacion",
+      "position": {
+        "lon": 0.88809,
+        "lat": 42.101399
+      },
+      "source_id": "fgc-rl2",
+      "description": "Parada facultativa de la RL2. Para bajar aquí hay que solicitar la parada al personal del tren."
+    },
+    {
+      "id": "palau-de-noguera",
+      "name": "Palau de Noguera",
+      "kind": "estacion",
+      "position": {
+        "lon": 0.892435,
+        "lat": 42.147002
+      },
+      "source_id": "fgc-rl2",
+      "description": "Parada facultativa de la RL2. Para bajar aquí hay que solicitar la parada al personal del tren."
+    },
+    {
+      "id": "tremp",
+      "name": "Tremp",
+      "kind": "estacion",
+      "position": {
+        "lon": 0.891057,
+        "lat": 42.167348
+      },
+      "source_id": "fgc-rl2"
+    },
+    {
+      "id": "salas-de-pallars",
+      "name": "Salàs de Pallars",
+      "kind": "estacion",
+      "position": {
+        "lon": 0.940463,
+        "lat": 42.206835
+      },
+      "source_id": "fgc-rl2",
+      "description": "Parada facultativa de la RL2. Para bajar aquí hay que solicitar la parada al personal del tren."
+    },
+    {
+      "id": "la-pobla-de-segur",
+      "name": "La Pobla de Segur",
+      "kind": "estacion",
+      "position": {
+        "lon": 0.965917,
+        "lat": 42.239877
+      },
+      "source_id": "fgc-rl2",
+      "description": "Final de la línea que remonta el valle del Noguera Pallaresa desde el sur del Pallars Jussà. Los regionales regresan a Lleida por la misma vía."
+    }
+  ],
+  "connections": [],
+  "attribute_sections": [
+    {
+      "attribute": "tracks",
+      "from_node": "lleida-pirineus",
+      "to_node": "la-pobla-de-segur",
+      "value": 1,
+      "source_id": "fgc-velocidades",
+      "checked_on": "2026-12-16",
+      "note": "Vía única de ancho ibérico sin electrificar. Los cruces en las estaciones no añaden una segunda vía al trazado."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "lleida-pirineus",
+      "to_node": "balaguer",
+      "value": "bt",
+      "source_id": "fgc-consigna-lleida",
+      "checked_on": "2026-12-16",
+      "note": "Bloqueo telefónico entre Lleida y Balaguer según la consigna de conexión y el cuadro de velocidades."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "balaguer",
+      "to_node": "santa-linya",
+      "value": "blau",
+      "source_id": "fgc-velocidades",
+      "checked_on": "2026-12-16",
+      "note": "El cuadro indica bloqueo de liberación automática en vía única desde Balaguer hasta el extremo representado en Santa Linya."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "santa-linya",
+      "to_node": "la-pobla-de-segur",
+      "value": "sin_dato_publicado",
+      "source_id": "fgc-velocidades",
+      "checked_on": "2026-12-16",
+      "note": "El cuadro consultado termina en Santa Linya."
+    },
+    {
+      "attribute": "mando",
+      "from_node": "lleida-pirineus",
+      "to_node": "la-pobla-de-segur",
+      "value": "sin_dato_publicado",
+      "source_id": "fgc-velocidades",
+      "checked_on": "2026-12-16",
+      "note": "Los documentos consultados no precisan desde dónde se gobierna cada tramo."
+    },
+    {
+      "attribute": "proteccion_tren",
+      "from_node": "lleida-pirineus",
+      "to_node": "la-pobla-de-segur",
+      "value": "sin_dato_publicado",
+      "source_id": "fgc-velocidades",
+      "checked_on": "2026-12-16",
+      "note": "Los documentos consultados no detallan la protección del tren por tramo."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "lleida-pirineus",
+      "to_node": "limite-adif-fgc",
+      "value": 60,
+      "source_id": "fgc-velocidades",
+      "checked_on": "2026-12-16",
+      "note": "Máxima del tramo entre los dos sentidos según el cuadro de velocidades de FGC, página 141."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "limite-adif-fgc",
+      "to_node": "poligon-industrial-del-segre",
+      "value": 60,
+      "source_id": "fgc-velocidades",
+      "checked_on": "2026-12-16",
+      "note": "Máxima del tramo entre los dos sentidos según el cuadro de velocidades de FGC, página 141. Hacia Lleida el límite pasa de 50 a 60 km/h en el PK 1,930, tres metros antes del límite de redes. En sentido contrario son 50 km/h."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "poligon-industrial-del-segre",
+      "to_node": "alcoletge",
+      "value": 100,
+      "source_id": "fgc-velocidades",
+      "checked_on": "2026-12-16",
+      "note": "Máxima del tramo entre los dos sentidos según el cuadro de velocidades de FGC, página 141."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "alcoletge",
+      "to_node": "vilanova-de-la-barca",
+      "value": 70,
+      "source_id": "fgc-velocidades",
+      "checked_on": "2026-12-16",
+      "note": "Máxima del tramo entre los dos sentidos según el cuadro de velocidades de FGC, página 141."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "vilanova-de-la-barca",
+      "to_node": "termens",
+      "value": 85,
+      "source_id": "fgc-velocidades",
+      "checked_on": "2026-12-16",
+      "note": "Máxima del tramo entre los dos sentidos según el cuadro de velocidades de FGC, página 141."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "termens",
+      "to_node": "vallfogona-de-balaguer",
+      "value": 110,
+      "source_id": "fgc-velocidades",
+      "checked_on": "2026-12-16",
+      "note": "Máxima del tramo entre los dos sentidos según el cuadro de velocidades de FGC, página 141."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "vallfogona-de-balaguer",
+      "to_node": "balaguer",
+      "value": 110,
+      "source_id": "fgc-velocidades",
+      "checked_on": "2026-12-16",
+      "note": "Máxima del tramo entre los dos sentidos según el cuadro de velocidades de FGC, página 141."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "balaguer",
+      "to_node": "gerb",
+      "value": 70,
+      "source_id": "fgc-velocidades",
+      "checked_on": "2026-12-16",
+      "note": "Máxima del tramo entre los dos sentidos según el cuadro de velocidades de FGC, página 141."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "gerb",
+      "to_node": "sant-llorenc-de-montgai",
+      "value": 100,
+      "source_id": "fgc-velocidades",
+      "checked_on": "2026-12-16",
+      "note": "Máxima del tramo entre los dos sentidos según el cuadro de velocidades de FGC, página 141."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "sant-llorenc-de-montgai",
+      "to_node": "vilanova-de-la-sal",
+      "value": 60,
+      "source_id": "fgc-velocidades",
+      "checked_on": "2026-12-16",
+      "note": "Máxima del tramo entre los dos sentidos según el cuadro de velocidades de FGC, página 141."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "vilanova-de-la-sal",
+      "to_node": "santa-linya",
+      "value": 60,
+      "source_id": "fgc-velocidades",
+      "checked_on": "2026-12-16",
+      "note": "Máxima del tramo entre los dos sentidos según el cuadro de velocidades de FGC, página 141."
+    }
+  ],
+  "corridor_filter": {
+    "description": "Regionales de FGC con parada en Lleida y La Pobla de Segur. El extracto conserva únicamente la línea RL2.",
+    "required_stop_ids": [
+      "78400",
+      "FGC-PS"
+    ]
+  },
+  "stop_mappings": {
+    "78400": {
+      "node": "lleida-pirineus"
+    },
+    "FGC-PG": {
+      "node": "poligon-industrial-del-segre"
+    },
+    "FGC-AT": {
+      "node": "alcoletge"
+    },
+    "FGC-VB": {
+      "node": "vilanova-de-la-barca"
+    },
+    "FGC-RM": {
+      "node": "termens"
+    },
+    "FGC-VF": {
+      "node": "vallfogona-de-balaguer"
+    },
+    "FGC-BG": {
+      "node": "balaguer"
+    },
+    "FGC-GB": {
+      "node": "gerb"
+    },
+    "FGC-SM": {
+      "node": "sant-llorenc-de-montgai"
+    },
+    "FGC-LS": {
+      "node": "vilanova-de-la-sal"
+    },
+    "FGC-SN": {
+      "node": "santa-linya"
+    },
+    "FGC-AR": {
+      "node": "ager"
+    },
+    "FGC-LL": {
+      "node": "cellers-llimiana"
+    },
+    "FGC-GT": {
+      "node": "guardia-de-tremp"
+    },
+    "FGC-PT": {
+      "node": "palau-de-noguera"
+    },
+    "FGC-TP": {
+      "node": "tremp"
+    },
+    "FGC-SD": {
+      "node": "salas-de-pallars"
+    },
+    "FGC-PS": {
+      "node": "la-pobla-de-segur"
+    }
+  }
+}
