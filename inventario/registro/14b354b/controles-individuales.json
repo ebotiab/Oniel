@@ -1,0 +1,47 @@
+{
+  "fecha": "2026-12-16T22:52:46+01:00",
+  "commit": "14b354b1dfc08818026af066fb294085afe70957",
+  "operadores": [
+    "fgc",
+    "renfe",
+    "sncf"
+  ],
+  "consultas": [
+    {
+      "consulta": "2026-12-16T22:52:46+01:00",
+      "ruta": "/api/services/624ddab200727613a612%7C1f28c4e103?date=2026-12-18",
+      "operador": "fgc",
+      "sha256": "53f51ba2016371c5e6ee5b29b91e03193957d6fd08d00bcbfd6db5ef9421c560"
+    },
+    {
+      "consulta": "2026-12-16T22:52:47+01:00",
+      "ruta": "/api/services/624ddab200727616a615db57%7C1f28c4e606?date=2027-07-24",
+      "operador": "fgc",
+      "sha256": "142a190f083482ac23fbbae72187735b27dbbe9e54654aabea95199560d1d303"
+    },
+    {
+      "consulta": "2026-12-16T22:52:48+01:00",
+      "ruta": "/api/services/3832112026-12-15%2B3832122026-12-15?date=2026-12-15",
+      "operador": "renfe",
+      "sha256": "dde9fd667410579b70b2d92bb898df93978df2741118ea6d465c181807251406"
+    },
+    {
+      "consulta": "2026-12-16T22:52:49+01:00",
+      "ruta": "/api/services/3091412027-01-11?date=2027-01-23",
+      "operador": "renfe",
+      "sha256": "342eef716321f96f1d53dba5a8f55510f22d15cd226d25da8192f3e70371fed7"
+    },
+    {
+      "consulta": "2026-12-16T22:52:49+01:00",
+      "ruta": "/api/services/OCESN86967F1187_F%3ATER%3AFR%3ALine%3A%3AC51AD929-0AAF-4A21-8B81-C1C0102525F5%3A%3A87775007%3A71793150%3A22%3A844%3A20270531?date=2026-12-18",
+      "operador": "sncf",
+      "sha256": "c19db86bec4a0605062747bca234b8eb1ba42057099db680bae86b906ba406f1"
+    },
+    {
+      "consulta": "2026-12-16T22:52:50+01:00",
+      "ruta": "/api/services/OCESN9711F1187_F%3AOUI%3AFR%3ALine%3A%3A6667353C-75C7-4A33-8ADE-EBA7FFC003C6%3A%3A87686006%3A71718010%3A10%3A1349%3A20270530?date=2027-05-30",
+      "operador": "sncf",
+      "sha256": "57a3ec4a094690cb96a86d26428328c1b4d65e1bb234c8639369f8c3862e2607"
+    }
+  ]
+}

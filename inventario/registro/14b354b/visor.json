@@ -1,0 +1,167 @@
+{
+  "commit": "14b354b1dfc08818026af066fb294085afe70957",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-16T22:50:03+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-16T21:50:40.712Z",
+    "fin": "2026-12-16T21:51:12.898Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1051,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/lleida-la-pobla",
+        "identificador": "esquema",
+        "t": 1057,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/lleida-la-pobla:lleida-pirineus:limite-adif-fgc",
+        "identificador": "detalle-tramo",
+        "t": 2330,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/",
+        "identificador": "vista-red",
+        "t": 619,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/nodo/la-pobla-de-segur",
+        "identificador": "detalle-nodo",
+        "t": 967,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/lleida-pirineus/la-pobla-de-segur",
+        "identificador": "recorrido",
+        "t": 1049,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/la-pobla-de-segur/lleida-pirineus",
+        "identificador": "recorrido",
+        "t": 1336,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/lleida-la-pobla:lleida-pirineus:limite-adif-fgc/cierre/2026-12-18/04:55-05:15",
+        "identificador": "sim-resultado",
+        "t": 2695,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/lleida-la-pobla:lleida-pirineus:limite-adif-fgc/cierre/2026-12-09/04:55-05:15",
+        "identificador": "sim-resultado",
+        "t": 3208,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "tiles.openfreemap.org net::ERR_ABORTED": 12,
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 7
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 60
+  },
+  "movil": {
+    "inicio": "2026-12-16T21:51:12.986Z",
+    "fin": "2026-12-16T21:51:54.845Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 811,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/lleida-la-pobla",
+        "identificador": "esquema",
+        "t": 1056,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/lleida-la-pobla:lleida-pirineus:limite-adif-fgc",
+        "identificador": "detalle-tramo",
+        "t": 2476,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/",
+        "identificador": "vista-red",
+        "t": 667,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/nodo/la-pobla-de-segur",
+        "identificador": "detalle-nodo",
+        "t": 1283,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/lleida-pirineus/la-pobla-de-segur",
+        "identificador": "recorrido",
+        "t": 1070,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/la-pobla-de-segur/lleida-pirineus",
+        "identificador": "recorrido",
+        "t": 956,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/lleida-la-pobla:lleida-pirineus:limite-adif-fgc/cierre/2026-12-18/04:55-05:15",
+        "identificador": "sim-resultado",
+        "t": 3536,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/lleida-la-pobla:lleida-pirineus:limite-adif-fgc/cierre/2026-12-09/04:55-05:15",
+        "identificador": "sim-resultado",
+        "t": 2824,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 2,
+      "tiles.openfreemap.org net::ERR_ABORTED": 4
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 57
+  }
+}

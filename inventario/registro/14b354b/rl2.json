@@ -1,0 +1,553 @@
+{
+  "commit": "14b354b1dfc08818026af066fb294085afe70957",
+  "consultado": "2026-12-16T21:50:40.663Z",
+  "checks": [
+    {
+      "date": "2026-12-09",
+      "id": "lleida-la-pobla:lleida-pirineus:limite-adif-fgc",
+      "trenes": [],
+      "salidas": 0,
+      "faltan": [
+        "fgc"
+      ]
+    },
+    {
+      "date": "2026-12-09",
+      "id": "lleida-la-pobla:balaguer:gerb",
+      "trenes": [],
+      "salidas": 0,
+      "faltan": [
+        "fgc"
+      ]
+    },
+    {
+      "date": "2026-12-09",
+      "id": "lleida-la-pobla:salas-de-pallars:la-pobla-de-segur",
+      "trenes": [],
+      "salidas": 0,
+      "faltan": [
+        "fgc"
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "id": "lleida-la-pobla:lleida-pirineus:limite-adif-fgc",
+      "trenes": [
+        "RL2 de las 04:59",
+        "RL2 de las 06:53",
+        "RL2 de las 07:32",
+        "RL2 de las 10:08",
+        "RL2 de las 10:47",
+        "RL2 de las 13:00",
+        "RL2 de las 13:39",
+        "RL2 de las 15:30",
+        "RL2 de las 19:55",
+        "RL2 de las 22:00"
+      ],
+      "salidas": 5,
+      "faltan": []
+    },
+    {
+      "date": "2026-12-11",
+      "id": "lleida-la-pobla:balaguer:gerb",
+      "trenes": [
+        "RL2 de las 04:59",
+        "RL2 de las 06:53",
+        "RL2 de las 07:32",
+        "RL2 de las 10:08",
+        "RL2 de las 10:47",
+        "RL2 de las 13:00",
+        "RL2 de las 13:39",
+        "RL2 de las 15:30",
+        "RL2 de las 19:55",
+        "RL2 de las 22:00"
+      ],
+      "salidas": 5,
+      "faltan": []
+    },
+    {
+      "date": "2026-12-11",
+      "id": "lleida-la-pobla:salas-de-pallars:la-pobla-de-segur",
+      "trenes": [
+        "RL2 de las 04:59",
+        "RL2 de las 06:53",
+        "RL2 de las 07:32",
+        "RL2 de las 10:08",
+        "RL2 de las 10:47",
+        "RL2 de las 13:00",
+        "RL2 de las 13:39",
+        "RL2 de las 15:30",
+        "RL2 de las 19:55",
+        "RL2 de las 22:00"
+      ],
+      "salidas": 5,
+      "faltan": []
+    },
+    {
+      "date": "2026-12-15",
+      "id": "lleida-la-pobla:lleida-pirineus:limite-adif-fgc",
+      "trenes": [
+        "RL2 de las 04:59",
+        "RL2 de las 06:53",
+        "RL2 de las 07:32",
+        "RL2 de las 10:08",
+        "RL2 de las 10:47",
+        "RL2 de las 13:00",
+        "RL2 de las 13:39",
+        "RL2 de las 15:30",
+        "RL2 de las 17:30",
+        "RL2 de las 19:46"
+      ],
+      "salidas": 5,
+      "faltan": []
+    },
+    {
+      "date": "2026-12-15",
+      "id": "lleida-la-pobla:balaguer:gerb",
+      "trenes": [
+        "RL2 de las 04:59",
+        "RL2 de las 06:53",
+        "RL2 de las 07:32",
+        "RL2 de las 10:08",
+        "RL2 de las 10:47",
+        "RL2 de las 13:00",
+        "RL2 de las 13:39",
+        "RL2 de las 15:30",
+        "RL2 de las 17:30",
+        "RL2 de las 19:46"
+      ],
+      "salidas": 5,
+      "faltan": []
+    },
+    {
+      "date": "2026-12-15",
+      "id": "lleida-la-pobla:salas-de-pallars:la-pobla-de-segur",
+      "trenes": [
+        "RL2 de las 04:59",
+        "RL2 de las 06:53",
+        "RL2 de las 07:32",
+        "RL2 de las 10:08",
+        "RL2 de las 10:47",
+        "RL2 de las 13:00",
+        "RL2 de las 13:39",
+        "RL2 de las 15:30",
+        "RL2 de las 17:30",
+        "RL2 de las 19:46"
+      ],
+      "salidas": 5,
+      "faltan": []
+    },
+    {
+      "date": "2026-12-18",
+      "id": "lleida-la-pobla:lleida-pirineus:limite-adif-fgc",
+      "trenes": [
+        "RL2 de las 04:59",
+        "RL2 de las 06:53",
+        "RL2 de las 07:32",
+        "RL2 de las 10:08",
+        "RL2 de las 10:47",
+        "RL2 de las 13:00",
+        "RL2 de las 13:39",
+        "RL2 de las 15:30",
+        "RL2 de las 19:55",
+        "RL2 de las 22:00"
+      ],
+      "salidas": 5,
+      "faltan": []
+    },
+    {
+      "date": "2026-12-18",
+      "id": "lleida-la-pobla:balaguer:gerb",
+      "trenes": [
+        "RL2 de las 04:59",
+        "RL2 de las 06:53",
+        "RL2 de las 07:32",
+        "RL2 de las 10:08",
+        "RL2 de las 10:47",
+        "RL2 de las 13:00",
+        "RL2 de las 13:39",
+        "RL2 de las 15:30",
+        "RL2 de las 19:55",
+        "RL2 de las 22:00"
+      ],
+      "salidas": 5,
+      "faltan": []
+    },
+    {
+      "date": "2026-12-18",
+      "id": "lleida-la-pobla:salas-de-pallars:la-pobla-de-segur",
+      "trenes": [
+        "RL2 de las 04:59",
+        "RL2 de las 06:53",
+        "RL2 de las 07:32",
+        "RL2 de las 10:08",
+        "RL2 de las 10:47",
+        "RL2 de las 13:00",
+        "RL2 de las 13:39",
+        "RL2 de las 15:30",
+        "RL2 de las 19:55",
+        "RL2 de las 22:00"
+      ],
+      "salidas": 5,
+      "faltan": []
+    },
+    {
+      "date": "2026-12-19",
+      "id": "lleida-la-pobla:lleida-pirineus:limite-adif-fgc",
+      "trenes": [
+        "RL2 de las 07:57",
+        "RL2 de las 13:00",
+        "RL2 de las 15:05",
+        "RL2 de las 19:21"
+      ],
+      "salidas": 2,
+      "faltan": []
+    },
+    {
+      "date": "2026-12-19",
+      "id": "lleida-la-pobla:balaguer:gerb",
+      "trenes": [
+        "RL2 de las 07:57",
+        "RL2 de las 13:00",
+        "RL2 de las 15:05",
+        "RL2 de las 19:21"
+      ],
+      "salidas": 2,
+      "faltan": []
+    },
+    {
+      "date": "2026-12-19",
+      "id": "lleida-la-pobla:salas-de-pallars:la-pobla-de-segur",
+      "trenes": [
+        "RL2 de las 07:57",
+        "RL2 de las 13:00",
+        "RL2 de las 15:05",
+        "RL2 de las 19:21"
+      ],
+      "salidas": 2,
+      "faltan": []
+    },
+    {
+      "date": "2026-12-20",
+      "id": "lleida-la-pobla:lleida-pirineus:limite-adif-fgc",
+      "trenes": [
+        "RL2 de las 07:57",
+        "RL2 de las 10:08",
+        "RL2 de las 10:47",
+        "RL2 de las 15:15",
+        "RL2 de las 17:05",
+        "RL2 de las 19:00"
+      ],
+      "salidas": 3,
+      "faltan": []
+    },
+    {
+      "date": "2026-12-20",
+      "id": "lleida-la-pobla:balaguer:gerb",
+      "trenes": [
+        "RL2 de las 07:57",
+        "RL2 de las 10:08",
+        "RL2 de las 10:47",
+        "RL2 de las 15:15",
+        "RL2 de las 17:05",
+        "RL2 de las 19:00"
+      ],
+      "salidas": 3,
+      "faltan": []
+    },
+    {
+      "date": "2026-12-20",
+      "id": "lleida-la-pobla:salas-de-pallars:la-pobla-de-segur",
+      "trenes": [
+        "RL2 de las 07:57",
+        "RL2 de las 10:08",
+        "RL2 de las 10:47",
+        "RL2 de las 15:15",
+        "RL2 de las 17:05",
+        "RL2 de las 19:00"
+      ],
+      "salidas": 3,
+      "faltan": []
+    },
+    {
+      "date": "2026-12-25",
+      "id": "lleida-la-pobla:lleida-pirineus:limite-adif-fgc",
+      "trenes": [
+        "RL2 de las 07:57",
+        "RL2 de las 10:08",
+        "RL2 de las 10:47",
+        "RL2 de las 15:15",
+        "RL2 de las 17:05",
+        "RL2 de las 19:00"
+      ],
+      "salidas": 3,
+      "faltan": []
+    },
+    {
+      "date": "2026-12-25",
+      "id": "lleida-la-pobla:balaguer:gerb",
+      "trenes": [
+        "RL2 de las 07:57",
+        "RL2 de las 10:08",
+        "RL2 de las 10:47",
+        "RL2 de las 15:15",
+        "RL2 de las 17:05",
+        "RL2 de las 19:00"
+      ],
+      "salidas": 3,
+      "faltan": []
+    },
+    {
+      "date": "2026-12-25",
+      "id": "lleida-la-pobla:salas-de-pallars:la-pobla-de-segur",
+      "trenes": [
+        "RL2 de las 07:57",
+        "RL2 de las 10:08",
+        "RL2 de las 10:47",
+        "RL2 de las 15:15",
+        "RL2 de las 17:05",
+        "RL2 de las 19:00"
+      ],
+      "salidas": 3,
+      "faltan": []
+    },
+    {
+      "date": "2027-07-03",
+      "id": "lleida-la-pobla:lleida-pirineus:limite-adif-fgc",
+      "trenes": [
+        "RL2 de las 07:57",
+        "RL2 de las 10:08",
+        "RL2 de las 17:14",
+        "RL2 de las 19:21"
+      ],
+      "salidas": 2,
+      "faltan": []
+    },
+    {
+      "date": "2027-07-03",
+      "id": "lleida-la-pobla:balaguer:gerb",
+      "trenes": [
+        "RL2 de las 07:57",
+        "RL2 de las 10:08",
+        "RL2 de las 17:14",
+        "RL2 de las 19:21"
+      ],
+      "salidas": 2,
+      "faltan": []
+    },
+    {
+      "date": "2027-07-03",
+      "id": "lleida-la-pobla:salas-de-pallars:la-pobla-de-segur",
+      "trenes": [
+        "RL2 de las 07:57",
+        "RL2 de las 10:08",
+        "RL2 de las 17:14",
+        "RL2 de las 19:21"
+      ],
+      "salidas": 2,
+      "faltan": []
+    },
+    {
+      "date": "2027-08-14",
+      "id": "lleida-la-pobla:lleida-pirineus:limite-adif-fgc",
+      "trenes": [
+        "RL2 de las 07:57",
+        "RL2 de las 10:08",
+        "RL2 de las 17:14",
+        "RL2 de las 19:21"
+      ],
+      "salidas": 2,
+      "faltan": []
+    },
+    {
+      "date": "2027-08-14",
+      "id": "lleida-la-pobla:balaguer:gerb",
+      "trenes": [
+        "RL2 de las 07:57",
+        "RL2 de las 10:08",
+        "RL2 de las 17:14",
+        "RL2 de las 19:21"
+      ],
+      "salidas": 2,
+      "faltan": []
+    },
+    {
+      "date": "2027-08-14",
+      "id": "lleida-la-pobla:salas-de-pallars:la-pobla-de-segur",
+      "trenes": [
+        "RL2 de las 07:57",
+        "RL2 de las 10:08",
+        "RL2 de las 17:14",
+        "RL2 de las 19:21"
+      ],
+      "salidas": 2,
+      "faltan": []
+    },
+    {
+      "date": "2027-12-31",
+      "id": "lleida-la-pobla:lleida-pirineus:limite-adif-fgc",
+      "trenes": [
+        "RL2 de las 04:59",
+        "RL2 de las 06:53",
+        "RL2 de las 07:32",
+        "RL2 de las 10:08",
+        "RL2 de las 10:47",
+        "RL2 de las 13:00",
+        "RL2 de las 13:39",
+        "RL2 de las 15:30",
+        "RL2 de las 19:55",
+        "RL2 de las 22:00"
+      ],
+      "salidas": 5,
+      "faltan": []
+    },
+    {
+      "date": "2027-12-31",
+      "id": "lleida-la-pobla:balaguer:gerb",
+      "trenes": [
+        "RL2 de las 04:59",
+        "RL2 de las 06:53",
+        "RL2 de las 07:32",
+        "RL2 de las 10:08",
+        "RL2 de las 10:47",
+        "RL2 de las 13:00",
+        "RL2 de las 13:39",
+        "RL2 de las 15:30",
+        "RL2 de las 19:55",
+        "RL2 de las 22:00"
+      ],
+      "salidas": 5,
+      "faltan": []
+    },
+    {
+      "date": "2027-12-31",
+      "id": "lleida-la-pobla:salas-de-pallars:la-pobla-de-segur",
+      "trenes": [
+        "RL2 de las 04:59",
+        "RL2 de las 06:53",
+        "RL2 de las 07:32",
+        "RL2 de las 10:08",
+        "RL2 de las 10:47",
+        "RL2 de las 13:00",
+        "RL2 de las 13:39",
+        "RL2 de las 15:30",
+        "RL2 de las 19:55",
+        "RL2 de las 22:00"
+      ],
+      "salidas": 5,
+      "faltan": []
+    }
+  ],
+  "cierres": [
+    {
+      "date": "2026-12-18",
+      "start": "00:00",
+      "end": "23:59",
+      "segment_id": "lleida-la-pobla:lleida-pirineus:limite-adif-fgc",
+      "trenes": [
+        "RL2 de las 04:59",
+        "RL2 de las 06:53",
+        "RL2 de las 07:32",
+        "RL2 de las 10:08",
+        "RL2 de las 10:47",
+        "RL2 de las 13:00",
+        "RL2 de las 13:39",
+        "RL2 de las 15:30",
+        "RL2 de las 19:55",
+        "RL2 de las 22:00"
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "start": "00:00",
+      "end": "23:59",
+      "segment_id": "lleida-la-pobla:balaguer:gerb",
+      "trenes": [
+        "RL2 de las 04:59",
+        "RL2 de las 06:53",
+        "RL2 de las 07:32",
+        "RL2 de las 10:08",
+        "RL2 de las 10:47",
+        "RL2 de las 13:00",
+        "RL2 de las 13:39",
+        "RL2 de las 15:30",
+        "RL2 de las 19:55",
+        "RL2 de las 22:00"
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "start": "00:00",
+      "end": "23:59",
+      "segment_id": "lleida-la-pobla:salas-de-pallars:la-pobla-de-segur",
+      "trenes": [
+        "RL2 de las 04:59",
+        "RL2 de las 06:53",
+        "RL2 de las 07:32",
+        "RL2 de las 10:08",
+        "RL2 de las 10:47",
+        "RL2 de las 13:00",
+        "RL2 de las 13:39",
+        "RL2 de las 15:30",
+        "RL2 de las 19:55",
+        "RL2 de las 22:00"
+      ]
+    }
+  ],
+  "destinos": [
+    {
+      "date": "2026-12-11",
+      "paradas": 10,
+      "destinos": 17,
+      "lleida": 5
+    },
+    {
+      "date": "2026-12-15",
+      "paradas": 10,
+      "destinos": 17,
+      "lleida": 5
+    },
+    {
+      "date": "2026-12-18",
+      "paradas": 10,
+      "destinos": 17,
+      "lleida": 5
+    },
+    {
+      "date": "2026-12-19",
+      "paradas": 4,
+      "destinos": 17,
+      "lleida": 2
+    },
+    {
+      "date": "2026-12-20",
+      "paradas": 6,
+      "destinos": 17,
+      "lleida": 3
+    },
+    {
+      "date": "2026-12-25",
+      "paradas": 6,
+      "destinos": 17,
+      "lleida": 3
+    },
+    {
+      "date": "2027-07-03",
+      "paradas": 4,
+      "destinos": 17,
+      "lleida": 2
+    },
+    {
+      "date": "2027-08-14",
+      "paradas": 4,
+      "destinos": 17,
+      "lleida": 2
+    },
+    {
+      "date": "2027-12-31",
+      "paradas": 10,
+      "destinos": 17,
+      "lleida": 5
+    }
+  ]
+}
