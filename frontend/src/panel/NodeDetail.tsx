@@ -65,6 +65,7 @@ export function NodeDetail({ notice, node, network, sources, operators, referenc
 
   // El operador de cada tren solo se nombra si aquí paran los de más de uno.
   const severalOperators = new Set(calls?.calls.map((c) => c.operator_id)).size > 1
+  const trains = new Set(calls?.calls.map((c) => c.service_id)).size
   // Operadores de sus líneas que no publican sus horarios: sus trenes faltan en los destinos.
   const lineOperators = new Set(memberships.flatMap((m) => m.line?.operator_ids ?? []))
   const missing = operators.filter((o) => o.timetable === 'no_publicado' && lineOperators.has(o.id))
@@ -233,7 +234,8 @@ export function NodeDetail({ notice, node, network, sources, operators, referenc
             {calls && (calls.calls.length > 0 || !horarioIncompleto(calls)) && (
               <span className="datos suave">
                 {' '}
-                · {calls.calls.length} el {formatDate(calls.date)}
+                · {trains} el {formatDate(calls.date)}
+                {trains < calls.calls.length && ` · ${calls.calls.length} paradas`}
               </span>
             )}
           </h3>
@@ -242,7 +244,7 @@ export function NodeDetail({ notice, node, network, sources, operators, referenc
           {calls && (
             <ol className="lista-servicios">
               {calls.calls.map((c) => (
-                <li key={c.service_id}>
+                <li key={`${c.service_id}/${c.arrival}/${c.departure}`}>
                   <span className="hora datos">{(c.boards === false ? c.arrival ?? c.departure : c.departure ?? c.arrival) ?? '—'}</span>
                   <span className="tren">
                     <strong>

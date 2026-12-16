@@ -7,7 +7,7 @@ from collections.abc import Sequence
 from dataclasses import replace
 
 from oniel.gtfs.reader import GtfsStopTime, GtfsTrip
-from oniel.network.spec import TripChange
+from oniel.network.spec import AdditionalCall, TripChange
 
 
 def _covers(train: GtfsTrip, connection: GtfsTrip) -> bool:
@@ -61,18 +61,92 @@ def _extend(trip: GtfsTrip, offer: GtfsTrip, stop: str) -> None:
     joint = points[0]
     index = extra.index(joint)
     if calls[0].stop_id == stop and calls[0].departure_s == joint.departure_s and index:
-        result = extra[: index + 1] + calls[1:]
+        joint = replace(joint, pickup_type=calls[0].pickup_type)
+        result = extra[:index] + [joint] + calls[1:]
     elif (
         calls[-1].stop_id == stop
         and calls[-1].arrival_s == joint.arrival_s
         and index < len(extra) - 1
     ):
-        result = calls[:-1] + extra[index:]
+        joint = replace(joint, drop_off_type=calls[-1].drop_off_type)
+        result = calls[:-1] + [joint] + extra[index + 1 :]
     else:
         raise ValueError(f"La prolongación no enlaza en lugar y hora con {trip.trip_id}")
     if len({s.stop_id for s in result}) != len(result):
         raise ValueError(f"La prolongación de {trip.trip_id} repite paradas")
     trip.stop_times = [replace(s, seq=i) for i, s in enumerate(result, 1)]
+
+
+def _matching_trips(
+    offer: GtfsTrip,
+    number: str,
+    trips: dict[str, GtfsTrip],
+    dates: dict[str, set[dt.date]] | None,
+) -> list[GtfsTrip]:
+    """La otra oferta puede cambiar de horario dentro del periodo de esta."""
+    if dates is None or not (days := dates.get(offer.service_id)) or number == offer.train_number:
+        raise ValueError(f"No se puede identificar el enlace de {offer.trip_id}")
+    variants = [
+        t
+        for t in trips.values()
+        if t.train_number == number and not days.isdisjoint(dates.get(t.service_id, set()))
+    ]
+    seen: set[dt.date] = set()
+    for t in variants:
+        calendar = dates[t.service_id] & days
+        if not calendar.isdisjoint(seen):
+            raise ValueError(f"Enlace con dos trenes el mismo día en {offer.trip_id}")
+        seen.update(calendar)
+    if days != seen:
+        raise ValueError(f"Falta un tren único con los mismos días para {offer.trip_id}")
+    return variants
+
+
+def _transfer(offer: GtfsTrip, onward: list[GtfsTrip], stop: str) -> None:
+    """Corta la oferta comercial solo si hay otro tren para todo el segundo trayecto."""
+    calls = offer.stop_times
+    positions = [i for i, s in enumerate(calls) if s.stop_id == stop]
+    if len(positions) != 1 or calls[positions[0]].drop_off_type == 1:
+        raise ValueError(f"No hay una única parada de enlace con bajada en {offer.trip_id}")
+    i = positions[0]
+    if not 0 < i < len(calls) - 1 or any(s.pickup_type != 1 for s in calls[i:]):
+        raise ValueError(f"El enlace de {offer.trip_id} admite subidas")
+    for train in onward:
+        first = train.stop_times[0]
+        if (first.stop_id, first.departure_s) != (
+            stop,
+            calls[i].departure_s,
+        ) or first.pickup_type == 1:
+            raise ValueError(f"Salida distinta en el enlace de {offer.trip_id}")
+        # El tren de continuación puede admitir viajeros en paradas que
+        # no vende la oferta combinada. Importa la llegada de cada destino.
+        remaining = iter(train.stop_times[1:])
+        for call in calls[i + 1 :]:
+            if not any(
+                (s.stop_id, s.arrival_s) == (call.stop_id, call.arrival_s)
+                and (call.drop_off_type == 1 or s.drop_off_type != 1)
+                for s in remaining
+            ):
+                raise ValueError(f"Llegada distinta en el enlace de {offer.trip_id}")
+    offer.stop_times = calls[:i] + [replace(calls[i], departure_s=calls[i].arrival_s)]
+
+
+def _insert_call(trip: GtfsTrip, call: AdditionalCall) -> None:
+    stops = trip.stop_times
+    indices = [
+        i
+        for i, (before, after) in enumerate(zip(stops, stops[1:], strict=False), 1)
+        if (before.stop_id, after.stop_id) == call.between
+        and before.departure_s <= call.arrival_s
+        and call.departure_s <= after.arrival_s
+    ]
+    if len(indices) != 1:
+        raise ValueError(f"Falta un intervalo único para la parada adicional de {trip.trip_id}")
+    i = indices[0]
+    extra = GtfsStopTime(
+        i + 1, call.stop_id, call.arrival_s, call.departure_s, call.pickup_type, call.drop_off_type
+    )
+    trip.stop_times = [replace(s, seq=j) for j, s in enumerate([*stops[:i], extra, *stops[i:]], 1)]
 
 
 def _retained_calls(trip: GtfsTrip, change: TripChange) -> list[GtfsStopTime]:
@@ -108,7 +182,10 @@ def keep_rail(
     seen: set[tuple[str, bool]] = set()
     duplicates: dict[str, str] = {}
     extensions: dict[str, tuple[str, str]] = {}
+    transfers: dict[str, tuple[str, str]] = {}
     for change in sorted(changes, key=lambda c: c.period is not None):
+        if change.additional_call:
+            continue
         for original in change.trip_ids:
             key = (original, change.period is not None)
             if original not in trips or key in seen:
@@ -122,6 +199,10 @@ def keep_rail(
             if change.extension_of and change.join_at:
                 extensions[code] = (change.extension_of, change.join_at)
                 continue
+            if change.transfer_to and change.join_at:
+                transfers[code] = change.transfer_to, change.join_at
+                if not change.skipped_stop:
+                    continue
             if change.same_rail_as:
                 duplicates[code] = change.same_rail_as
             if change.road == "todo":
@@ -135,19 +216,19 @@ def keep_rail(
 
     for code, (number, stop) in extensions.items():
         offer = trips[code]
-        if dates is None or not (extension_days := dates.get(offer.service_id)):
-            raise ValueError(f"No hay calendario de la prolongación {code}")
-        matches = [
-            t
-            for t in trips.values()
-            if t.train_number == number
-            and dates.get(t.service_id) == extension_days
-            and t.trip_id not in extensions
-        ]
-        if len(matches) != 1:
-            raise ValueError(f"Falta un tren único con los mismos días para {code}")
-        _extend(matches[0], offer, stop)
+        for train in _matching_trips(offer, number, trips, dates):
+            if (
+                dates is None
+                or not dates[train.service_id] <= dates[offer.service_id]
+                or train.trip_id in extensions
+            ):
+                raise ValueError(f"La prolongación de {code} no cubre los mismos días")
+            _extend(train, offer, stop)
         del trips[code]
+
+    for code, (number, stop) in transfers.items():
+        trip = trips[code]
+        _transfer(trip, _matching_trips(trip, number, trips, dates), stop)
 
     # Quito las copias al final para que el resultado no dependa del orden de las reglas.
     for code, number in duplicates.items():
@@ -162,3 +243,13 @@ def keep_rail(
             raise ValueError(f"El tren de {code} no coincide con {number} en todos sus días")
     for code in duplicates:
         del trips[code]
+
+    # Las paradas del cuadro regional se cotejan sobre el tren resultante,
+    # después de descartar las ofertas duplicadas y de unir las prolongaciones.
+    for change in changes:
+        if change.additional_call and change.period:
+            for original in change.trip_ids:
+                if original not in trips:
+                    raise ValueError(f"Falta el tren de la parada adicional de {original}")
+                code = _split_period(trips, dates, original, change.period)
+                _insert_call(trips[code], change.additional_call)

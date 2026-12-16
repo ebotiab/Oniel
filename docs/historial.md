@@ -151,4 +151,6 @@ Entre el 8 y el 10 de noviembre de 2026 se fusionaron catorce PR, una por tarea:
 
 - **16 de diciembre de 2026 · #388.** El grafo aprovecha los caminos entre los mismos empalmes para calcular los rodeos de tramos consecutivos y localiza los baipases por cualquiera de sus extremos. Los 508 cierres de la prueba, con y sin límite, dan los mismos resultados y pasan de 161 a 18 segundos de CPU en Cloud. Véase «Recorrido alternativo» de [simulación](simulacion.md).
 
+- **16 de diciembre de 2026 · #371.** Las ofertas de Vinaròs se cuentan con el regional que continúa desde Tortosa y se distingue el enlace de las 13:35 hacia València del 15 al 21. En L'Aldea la ficha muestra las dos horas de un mismo tren, el histórico cuenta trenes y el comparador elige la última salida útil para la primera llegada. Véanse [los horarios de diciembre](datos.md) y [la ficha de estación](diseno.md).
+
 - **16 de diciembre de 2026 · #391.** La exportación lee juntos los históricos de las estaciones y los de los tramos. Las paradas y los destinos se consultan en grupos de hasta 32 estaciones, con el mismo orden y los mismos días de referencia de las fichas individuales.

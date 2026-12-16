@@ -413,26 +413,25 @@ async def destinations_from_nodes(
     rows = await conn.fetch(
         f"""
         WITH origin AS (
-            SELECT m.node_id AS origin_id, ss.dataset_id, ss.service_id, min(ss.seq) AS seq
+            SELECT m.node_id AS origin_id, ss.dataset_id, ss.service_id, ss.seq, ss.departure_s
             FROM service_stops ss
             JOIN stop_mappings m ON m.stop_id = ss.stop_id AND m.node_id = ANY($1::text[])
             JOIN service_dates d ON d.dataset_id = ss.dataset_id
              AND d.service_id = ss.service_id AND d.service_date = $2
             WHERE ss.dataset_id IN {active_ids_sql("$2")} AND ss.pickup_type IS DISTINCT FROM 1
-            GROUP BY m.node_id, ss.dataset_id, ss.service_id
         )
-        SELECT o.origin_id, s.id, s.operator_id, s.product, o_stop.departure_s, m.node_id, ss.stop_id,
+        SELECT o.origin_id, s.id, s.operator_id, s.product, o.departure_s, m.node_id, ss.stop_id,
                coalesce(n.name, ss.stop_name) AS name
         FROM origin o
-        JOIN service_stops o_stop ON o_stop.dataset_id = o.dataset_id
-         AND o_stop.service_id = o.service_id AND o_stop.seq = o.seq
         JOIN services s ON s.dataset_id = o.dataset_id AND s.id = o.service_id
         JOIN service_stops ss ON ss.dataset_id = o.dataset_id
          AND ss.service_id = o.service_id AND ss.seq > o.seq
         LEFT JOIN stop_mappings m ON m.stop_id = ss.stop_id
         LEFT JOIN (SELECT DISTINCT id, name FROM nodes) n ON n.id = m.node_id
         WHERE m.node_id IS DISTINCT FROM o.origin_id AND ss.drop_off_type IS DISTINCT FROM 1
-        ORDER BY s.id, ss.seq
+        -- Para cada destino, la primera llegada posible y la última
+        -- salida válida antes de ella. group_destinations toma la primera fila.
+        ORDER BY s.id, ss.seq, o.seq DESC
         """,
         node_ids,
         date,
@@ -456,11 +455,11 @@ async def destinations_from_nodes(
 #: Conjuntos ($2) con el día de referencia de cada uno ($3), para contar cada uno en el suyo.
 _REFS_SQL = "SELECT * FROM unnest($2::text[], $3::date[]) AS r(dataset_id, day)"
 
-#: Trenes que paran en un nodo ($1), por conjunto y tipo de servicio: las mismas filas que
-#: :func:`calls_at_node`, sin limitarse a los conjuntos activos.
+#: Trenes que paran en un nodo ($1), por conjunto y tipo de servicio. Un tren que para
+#: dos veces cuenta una, aunque se muestren las dos horas en :func:`calls_at_node`, sin limitarse a los conjuntos activos.
 NODE_HISTORY_SQL = f"""
     WITH refs AS ({_REFS_SQL})
-    SELECT m.node_id AS entity_id, r.dataset_id, s.product, count(*) AS n
+    SELECT m.node_id AS entity_id, r.dataset_id, s.product, count(DISTINCT s.id) AS n
     FROM refs r
     JOIN service_stops ss ON ss.dataset_id = r.dataset_id
     JOIN stop_mappings m ON m.stop_id = ss.stop_id AND m.node_id = ANY($1::text[])
@@ -495,7 +494,7 @@ _WINDOWS_SQL = """
 #: Trenes que paran en un nodo ($1) en cada ventana de días, uno por tren y día.
 NODE_WINDOW_SQL = f"""
     WITH windows AS ({_WINDOWS_SQL})
-    SELECT m.node_id AS entity_id, w.k, count(*) AS n
+    SELECT m.node_id AS entity_id, w.k, count(DISTINCT (ss.service_id, d.service_date)) AS n
     FROM windows w
     JOIN service_stops ss ON ss.dataset_id = w.dataset_id
     JOIN stop_mappings m ON m.stop_id = ss.stop_id AND m.node_id = ANY($1::text[])
