@@ -10,7 +10,7 @@ from collections.abc import AsyncGenerator
 from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Any
-from unittest.mock import AsyncMock, MagicMock
+from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
 from conftest import (
@@ -141,7 +141,9 @@ async def test_import_all_skips_when_nothing_changed(capfire: CaptureLogfire) ->
             + 19  # regresos de Cerbère a Portbou
         )
         # misma huella: se salta sin tocar la base
-        second = await run(if_changed=True)
+        with patch("oniel.gtfs.importer.analyze_passes") as analyze:
+            second = await run(if_changed=True)
+            analyze.assert_not_awaited()
         assert second["skipped"] is True
         assert second["fingerprint"] == first["fingerprint"]
         assert await conn.fetchval("SELECT count(*) FROM import_runs") == 1
