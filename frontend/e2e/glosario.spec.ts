@@ -104,6 +104,8 @@ test.describe('Glosario: cada término a un toque y el glosario como página pro
     await expect(pasos).toHaveCount(3)
     await expect(pasos.nth(0)).toContainText('1.668 mm')
     await expect(pasos.nth(1)).toContainText('1.435 mm')
+    await expect(pasos.nth(0)).toContainText('Eje Atlántico')
+    await expect(pasos.nth(1)).toContainText('TER de Portbou')
     await expect(pasos.nth(2)).toContainText('tercer carril')
     for (const dibujo of await pasos.locator('svg').all()) {
       const caja = (await dibujo.boundingBox())!
