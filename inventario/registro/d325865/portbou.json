@@ -1,0 +1,395 @@
+{
+  "commit": "d325865053be12cc8007cce3bc2b42fce120ac35",
+  "consultado": "2026-12-16T20:01:16.690Z",
+  "checks": [
+    {
+      "date": "2026-12-11",
+      "id": "portbou-iberico:portbou:frontera-portbou-iberico",
+      "operador": "renfe",
+      "producto": "Regional",
+      "trenes": [
+        "15900",
+        "15904",
+        "15908",
+        "15912",
+        "15916",
+        "15918",
+        "30900",
+        "30904",
+        "30908",
+        "30912",
+        "30916",
+        "30918"
+      ],
+      "salidas": 6
+    },
+    {
+      "date": "2026-12-11",
+      "id": "portbou-estandar:portbou:frontera-portbou-estandar",
+      "operador": "sncf",
+      "producto": "TER",
+      "trenes": [
+        "86960",
+        "86964",
+        "86967",
+        "86969",
+        "86979",
+        "86981",
+        "86983",
+        "86985",
+        "86987",
+        "86989",
+        "86990",
+        "86992",
+        "86994",
+        "86996"
+      ],
+      "salidas": 6
+    },
+    {
+      "date": "2026-12-18",
+      "id": "portbou-iberico:portbou:frontera-portbou-iberico",
+      "operador": "renfe",
+      "producto": "Regional",
+      "trenes": [
+        "15900",
+        "15904",
+        "15908",
+        "15912",
+        "15916",
+        "15918",
+        "30900",
+        "30904",
+        "30908",
+        "30912",
+        "30916",
+        "30918"
+      ],
+      "salidas": 6
+    },
+    {
+      "date": "2026-12-18",
+      "id": "portbou-estandar:portbou:frontera-portbou-estandar",
+      "operador": "sncf",
+      "producto": "TER",
+      "trenes": [
+        "86960",
+        "86964",
+        "86967",
+        "86969",
+        "86979",
+        "86981",
+        "86983",
+        "86985",
+        "86987",
+        "86989",
+        "86990",
+        "86992",
+        "86994",
+        "86996"
+      ],
+      "salidas": 6
+    },
+    {
+      "date": "2026-12-19",
+      "id": "portbou-iberico:portbou:frontera-portbou-iberico",
+      "operador": "renfe",
+      "producto": "Regional",
+      "trenes": [
+        "15902",
+        "15906",
+        "15910",
+        "15914",
+        "15918",
+        "30902",
+        "30906",
+        "30910",
+        "30914",
+        "30918"
+      ],
+      "salidas": 5
+    },
+    {
+      "date": "2026-12-19",
+      "id": "portbou-estandar:portbou:frontera-portbou-estandar",
+      "operador": "sncf",
+      "producto": "TER",
+      "trenes": [
+        "86966",
+        "86967",
+        "86970",
+        "86971",
+        "86972",
+        "86973",
+        "86974",
+        "86975",
+        "86977",
+        "86978",
+        "86979",
+        "86985",
+        "86990",
+        "86994",
+        "86998"
+      ],
+      "salidas": 8
+    },
+    {
+      "date": "2026-12-20",
+      "id": "portbou-iberico:portbou:frontera-portbou-iberico",
+      "operador": "renfe",
+      "producto": "Regional",
+      "trenes": [
+        "15906",
+        "15910",
+        "15914",
+        "15918",
+        "30902",
+        "30906",
+        "30910",
+        "30914",
+        "30918"
+      ],
+      "salidas": 4
+    },
+    {
+      "date": "2026-12-20",
+      "id": "portbou-estandar:portbou:frontera-portbou-estandar",
+      "operador": "sncf",
+      "producto": "TER",
+      "trenes": [
+        "86966",
+        "86970",
+        "86971",
+        "86973",
+        "86974",
+        "86975",
+        "86977",
+        "86978",
+        "86979",
+        "86985",
+        "86987",
+        "86992",
+        "86994",
+        "86998"
+      ],
+      "salidas": 7
+    },
+    {
+      "date": "2026-12-25",
+      "id": "portbou-iberico:portbou:frontera-portbou-iberico",
+      "operador": "renfe",
+      "producto": "Regional",
+      "trenes": [
+        "15906",
+        "15910",
+        "15914",
+        "15918",
+        "30902",
+        "30906",
+        "30910",
+        "30914",
+        "30918"
+      ],
+      "salidas": 4
+    },
+    {
+      "date": "2026-12-25",
+      "id": "portbou-estandar:portbou:frontera-portbou-estandar",
+      "operador": "sncf",
+      "producto": "TER",
+      "trenes": [
+        "86966",
+        "86970",
+        "86971",
+        "86973",
+        "86974",
+        "86975",
+        "86977",
+        "86978",
+        "86979",
+        "86985",
+        "86987",
+        "86992",
+        "86994",
+        "86998"
+      ],
+      "salidas": 7
+    }
+  ],
+  "cierres": [
+    {
+      "date": "2026-12-18",
+      "start": "00:00",
+      "end": "23:59",
+      "segment_id": "portbou-iberico:portbou:frontera-portbou-iberico",
+      "trenes": [
+        "15900",
+        "15904",
+        "15908",
+        "15912",
+        "15916",
+        "15918",
+        "30900",
+        "30904",
+        "30908",
+        "30912",
+        "30916",
+        "30918"
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "start": "00:00",
+      "end": "23:59",
+      "segment_id": "portbou-estandar:portbou:frontera-portbou-estandar",
+      "trenes": [
+        "86960",
+        "86964",
+        "86967",
+        "86969",
+        "86979",
+        "86981",
+        "86983",
+        "86985",
+        "86987",
+        "86989",
+        "86990",
+        "86992",
+        "86994",
+        "86996"
+      ]
+    }
+  ],
+  "destinos": [
+    {
+      "date": "2026-12-11",
+      "paradas": 42,
+      "dest": {
+        "node_id": null,
+        "stop_id": "79316",
+        "name": "Cerbère",
+        "trains": 12,
+        "products": [
+          "Regional",
+          "TER"
+        ],
+        "operators": [
+          {
+            "operator_id": "renfe",
+            "trains": 6
+          },
+          {
+            "operator_id": "sncf",
+            "trains": 6
+          }
+        ],
+        "first_departure": "08:52",
+        "last_departure": "20:06"
+      }
+    },
+    {
+      "date": "2026-12-18",
+      "paradas": 42,
+      "dest": {
+        "node_id": null,
+        "stop_id": "79316",
+        "name": "Cerbère",
+        "trains": 12,
+        "products": [
+          "Regional",
+          "TER"
+        ],
+        "operators": [
+          {
+            "operator_id": "renfe",
+            "trains": 6
+          },
+          {
+            "operator_id": "sncf",
+            "trains": 6
+          }
+        ],
+        "first_departure": "08:52",
+        "last_departure": "20:06"
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "paradas": 43,
+      "dest": {
+        "node_id": null,
+        "stop_id": "79316",
+        "name": "Cerbère",
+        "trains": 13,
+        "products": [
+          "TER",
+          "Regional"
+        ],
+        "operators": [
+          {
+            "operator_id": "sncf",
+            "trains": 8
+          },
+          {
+            "operator_id": "renfe",
+            "trains": 5
+          }
+        ],
+        "first_departure": "09:12",
+        "last_departure": "18:59"
+      }
+    },
+    {
+      "date": "2026-12-20",
+      "paradas": 43,
+      "dest": {
+        "node_id": null,
+        "stop_id": "79316",
+        "name": "Cerbère",
+        "trains": 11,
+        "products": [
+          "TER",
+          "Regional"
+        ],
+        "operators": [
+          {
+            "operator_id": "sncf",
+            "trains": 7
+          },
+          {
+            "operator_id": "renfe",
+            "trains": 4
+          }
+        ],
+        "first_departure": "11:07",
+        "last_departure": "18:59"
+      }
+    },
+    {
+      "date": "2026-12-25",
+      "paradas": 43,
+      "dest": {
+        "node_id": null,
+        "stop_id": "79316",
+        "name": "Cerbère",
+        "trains": 11,
+        "products": [
+          "TER",
+          "Regional"
+        ],
+        "operators": [
+          {
+            "operator_id": "sncf",
+            "trains": 7
+          },
+          {
+            "operator_id": "renfe",
+            "trains": 4
+          }
+        ],
+        "first_departure": "11:07",
+        "last_departure": "18:59"
+      }
+    }
+  ]
+}

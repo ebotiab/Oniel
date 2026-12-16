@@ -1,0 +1,179 @@
+{
+  "commit": "d325865053be12cc8007cce3bc2b42fce120ac35",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-16T21:00:50+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-16T20:01:16.828Z",
+    "fin": "2026-12-16T20:02:34.167Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1172,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/portbou-iberico",
+        "identificador": "esquema",
+        "t": 1804,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/portbou-iberico:portbou:frontera-portbou-iberico",
+        "identificador": "detalle-tramo",
+        "t": 5154,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/portbou-iberico:portbou:frontera-portbou-iberico/cierre/2026-12-18/08:45-09:15",
+        "identificador": "sim-resultado",
+        "t": 4987,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/portbou-estandar",
+        "identificador": "esquema",
+        "t": 1337,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/portbou-estandar:portbou:frontera-portbou-estandar",
+        "identificador": "detalle-tramo",
+        "t": 1970,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/portbou-estandar:portbou:frontera-portbou-estandar/cierre/2026-12-18/08:35-08:55",
+        "identificador": "sim-resultado",
+        "t": 4041,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/",
+        "identificador": "vista-red",
+        "t": 950,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/portbou/girona",
+        "identificador": "recorrido",
+        "t": 1556,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/girona/portbou",
+        "identificador": "recorrido",
+        "t": 1268,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "tiles.openfreemap.org net::ERR_ABORTED": 10
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 89
+  },
+  "movil": {
+    "inicio": "2026-12-16T20:02:34.255Z",
+    "fin": "2026-12-16T20:03:16.939Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 932,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/portbou-iberico",
+        "identificador": "esquema",
+        "t": 1065,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/portbou-iberico:portbou:frontera-portbou-iberico",
+        "identificador": "detalle-tramo",
+        "t": 2434,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/portbou-iberico:portbou:frontera-portbou-iberico/cierre/2026-12-18/08:45-09:15",
+        "identificador": "sim-resultado",
+        "t": 3662,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/portbou-estandar",
+        "identificador": "esquema",
+        "t": 1153,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/portbou-estandar:portbou:frontera-portbou-estandar",
+        "identificador": "detalle-tramo",
+        "t": 2596,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/portbou-estandar:portbou:frontera-portbou-estandar/cierre/2026-12-18/08:35-08:55",
+        "identificador": "sim-resultado",
+        "t": 2851,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/",
+        "identificador": "vista-red",
+        "t": 671,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/portbou/girona",
+        "identificador": "recorrido",
+        "t": 698,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/girona/portbou",
+        "identificador": "recorrido",
+        "t": 1416,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "tiles.openfreemap.org net::ERR_ABORTED": 2
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 68
+  }
+}

@@ -179,6 +179,32 @@ class Contraste(unittest.TestCase):
         with self.assertRaises(ValueError):
             read([row, row])
 
+    def test_la_api_puede_distinguir_dos_descargas_de_un_dia_con_su_huella(self):
+        d = {
+            "id": "origen-2026-12-16",
+            "retrieved_on": "2026-12-16",
+            "source_id": "origen",
+            "sha256": "ab" * 32,
+            "valid_to": "2027-03-10",
+            "operator_id": "sncf",
+        }
+        published = d | {"id": d["id"] + "-abababab"}
+        expected = {"datasets": [d]}
+        self.assertEqual(
+            validate_coverage(expected, {"datasets": [published]}), {d["id"]: published["id"]}
+        )
+        for change in (
+            {"id": "otro"},
+            {"id": d["id"] + "-abababaf"},
+            {"sha256": "ab" * 31 + "cd"},
+            {"operator_id": "otro"},
+            {"valid_to": "2027-03-11"},
+        ):
+            with self.assertRaises(ValueError):
+                validate_coverage(expected, {"datasets": [published | change]})
+        with self.assertRaises(ValueError):
+            validate_coverage(expected, {"datasets": [published, published]})
+
     def test_un_operador_caducado_no_se_pierde(self):
         d = {"id": "edición", "source_id": "origen", "retrieved_on": "2026-12-01", "sha256": "hash"}
         cov = {"datasets": [], "unavailable_datasets": [d]}

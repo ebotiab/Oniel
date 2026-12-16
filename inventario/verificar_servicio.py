@@ -92,16 +92,43 @@ def verify_trip(obj, item):
 
 
 def validate_coverage(coverage, api):
-    keys = (
-        "reference_date",
-        "history_start",
-        "history_end",
-        "service_count",
-        "feed_start",
-        "feed_end",
-    )
-    if any(coverage.get(k) != api.get(k) for k in keys) or declared(api) != declared(coverage):
+    """Contrasta todos los campos y registra los identificadores con sufijo de versión.
+
+    upsert_dataset añade los ocho primeros dígitos del SHA-256 cuando se sustituye
+    un fichero el día de su descarga en una base con histórico. En una base vacía
+    solo figuran la fuente y la fecha. La huella completa debe coincidir.
+    """
+    names = ("datasets", "unavailable_datasets")
+    if {k: v for k, v in coverage.items() if k not in names} != {
+        k: v for k, v in api.items() if k not in names
+    }:
         raise ValueError("Las coberturas del visor y la API son distintas")
+    aliases = {}
+    for name in names:
+        if (name in coverage) != (name in api):
+            raise ValueError(f"Falta la relación de ediciones {name}")
+        first, second = coverage.get(name, []), api.get(name, [])
+        editions = {row["sha256"]: row for row in second}
+        if (
+            len(editions) != len(second)
+            or len(first) != len(second)
+            or {r["sha256"] for r in first} != editions.keys()
+        ):
+            raise ValueError("Las ediciones del visor y la API no tienen las mismas huellas")
+        for row in first:
+            published = editions[row["sha256"]]
+            if row == published:
+                continue
+            base = f"{row['source_id']}-{row['retrieved_on']}"
+            suffix = base + "-" + row["sha256"][:8]
+            if (
+                not re.fullmatch("[0-9a-f]{64}", row["sha256"])
+                or {row["id"], published["id"]} != {base, suffix}
+                or row | {"id": published["id"]} != published
+            ):
+                raise ValueError(f"Ediciones distintas para {base}")
+            aliases[row["id"]] = published["id"]
+    return aliases
 
 
 def segment_counts(compiled, coverage, lines):
@@ -176,7 +203,7 @@ def inspect(args):
     if args.produccion and query(base, "/healthz")[0].get("commit") != commit:
         raise ValueError("El visor y la API no corresponden a la misma versión")
     api, api_hash = query(base, "/api/coverage")
-    validate_coverage(coverage, api)
+    aliases = validate_coverage(coverage, api)
     day = coverage["reference_date"]
     proofs = []
     ok = Counter()
@@ -228,6 +255,7 @@ def inspect(args):
         "fin": timestamp(),
         "origen": base,
         "sha256_cobertura_api": api_hash,
+        "identificadores_equivalentes_por_huella": aliases,
         "sha256_cobertura_visor": reproduction["sha256_cobertura"],
         "sha256_inventario": reproduction["sha256_inventario"],
         "consultas_viaje": len(proofs),
