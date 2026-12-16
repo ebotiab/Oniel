@@ -106,6 +106,8 @@ class ViaLine(BaseModel):
 
     #: Distancia de referencia para estimar el tiempo entre dos agujas con itinerario incierto.
     distance_only: bool = False
+    #: La vía cargada llega solo hasta esta salida, antes de la parada exterior.
+    external_exit: str | None = Field(default=None, min_length=1)
 
 
 class StopMapping(BaseModel):
@@ -148,6 +150,13 @@ class StopMapping(BaseModel):
             )
         if self.aside and len(self.exits) < 2:
             raise ValueError("«aside» solo tiene sentido en una parada con dos salidas o más")
+        for i, hop in enumerate(self.via):
+            if hop.external_exit is not None and (
+                i != len(self.via) - 1 or hop.external_exit == hop.node or hop.distance_only
+            ):
+                raise ValueError(
+                    "la salida exterior debe cerrar el último trecho recorrido de «via»"
+                )
         lines = [v.line for v in self.via]
         if any(a == b for a, b in zip(lines, lines[1:], strict=False)):
             raise ValueError("«via» repite la misma línea en dos trechos seguidos")
@@ -184,6 +193,8 @@ class GeometryPart(BaseModel):
     file: str
     relation_id: int | None = None
     way_ref: str | None = None
+    #: Una línea GeoJSON ya recortada por el gestor o por el proceso de preparación.
+    geojson_id: str | None = Field(default=None, min_length=1)
     #: La parte empieza y acaba justo a la altura de ``from`` y de ``to``, y no en el vértice de
     #: OSM más cercano a cada uno: para un trazado corto, en el que esos metros se notan.
     trim: bool = False
@@ -192,8 +203,11 @@ class GeometryPart(BaseModel):
 
     @model_validator(mode="after")
     def _one_of(self) -> GeometryPart:
-        if (self.relation_id is None) == (self.way_ref is None):
-            raise ValueError("una parte de la geometría lleva relation_id o way_ref")
+        options = (self.relation_id, self.way_ref, self.geojson_id)
+        if sum(v is not None for v in options) != 1:
+            raise ValueError("una parte de la geometría lleva relation_id, way_ref o geojson_id")
+        if self.geojson_id is not None and self.trim:
+            raise ValueError("el eje GeoJSON ya debe estar recortado a sus extremos")
         return self
 
 

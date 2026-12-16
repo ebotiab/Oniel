@@ -328,6 +328,7 @@ async def test_a_new_file_keeps_the_previous_dataset(
     passes += 3035 + 281  # la de A Coruña a Vigo
     passes += 1733 + 1081  # la de Sevilla a Cádiz
     passes += 1094 + 208  # la de Barcelona a Figueres: publicados, de Girona a Figueres-Vilafant
+    passes += 2 * 54  # dos tramos de la I001 para los internacionales
     # los 132 Avant de Toledo: 4 tramos en la de Sevilla y el del ramal; los 11 AVE de Huesca
     passes += 4 * 132 + 132 + (11 + 11)
     passes += 1486 + 1282  # la de Barcelona a Portbou

@@ -41,7 +41,7 @@ export function agruparFuentes(coverage: CoverageOut, annotations: readonly Anno
   const glosario = new Set<string>(conceptos.map((c) => c.referencia.sourceId))
   const grupoDe = (s: Source): (typeof GRUPOS)[number]['id'] => {
     if (horarios.has(s.id)) return 'horarios'
-    if (trazado.has(s.id) || s.id.startsWith('osm-') || s.id === 'openfreemap') return 'trazado'
+    if (trazado.has(s.id) || /^(osm|icgc|ign)-/.test(s.id) || s.id === 'openfreemap') return 'trazado'
     if (anotaciones.has(s.id)) return 'anotaciones'
     if (glosario.has(s.id)) return 'glosario'
     return 'lineas'

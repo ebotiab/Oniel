@@ -1,0 +1,22 @@
+{
+  "type": "Feature",
+  "id": "icgc-rtt-5423-es",
+  "properties": {
+    "fuente": "Referencial Topogràfic Territorial v1.0, datos de 2024, © Institut Cartogràfic i Geològic de Catalunya. Obra derivada de Límites administrativos 2026 CC-BY 4.0 ign.es.",
+    "licencia": "CC BY 4.0",
+    "operación": "Conexión 5423 hasta la intersección con el límite internacional en ETRS89. Transformación a WGS84."
+  },
+  "geometry": {
+    "type": "LineString",
+    "coordinates": [
+      [
+        2.86198772,
+        42.445938032
+      ],
+      [
+        2.861258174,
+        42.454958504
+      ]
+    ]
+  }
+}

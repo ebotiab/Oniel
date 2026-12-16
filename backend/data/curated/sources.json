@@ -1527,8 +1527,8 @@
       "license": "ODbL 1.0",
       "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
       "retrieved_on": "2026-11-12",
-      "coverage": "Geometría de la línea de Madrid-Puerta de Atocha a la frontera francesa, con las dos vías, la velocidad máxima de cada trozo y el número de línea de cada vía: 050 la línea principal, que rodea Zaragoza y Lleida por sus baipases; 054 el paso por Zaragoza-Delicias (bifurcación Moncasi–bifurcación Canal Imperial) y 056 el paso por Lleida-Pirineus. Oniel usa de Madrid-Puerta de Atocha a Barcelona-Sants, por las dos estaciones (627,0 km), y los dos baipases, cada uno como una línea corta: el de Zaragoza, de la bifurcación Moncasi a la de Canal Imperial (20,7 km), y el de Lleida, de la bifurcación Les Torres de Sanui a la de Artesa de Lleida (14,3 km), y, desde el 18 de noviembre de 2026, de Barcelona-Sants al punto en que la vía pasa de Adif a la sociedad Línea Figueras Perpignan, 3,7 km al norte de Figueres-Vilafant (132,6 km), como línea de Barcelona a Girona y Figueres.",
-      "notes": "Descargado por la API Overpass el 12 de noviembre de 2026 (1.708 vías). La relación trae las dos vías de la línea y los tres números de línea juntos, así que se traza el camino más corto por el grafo de vías en tres partes: Atocha–Zaragoza-Delicias, Zaragoza-Delicias–Lleida-Pirineus y Lleida-Pirineus–Barcelona-Sants. Un solo camino de Atocha a Sants iría por los baipases (620,1 km). Los números 054 y 056 salen de las etiquetas de OSM; no se han contrastado con la Declaración sobre la Red. De Barcelona-Sants al límite con la sección internacional se traza en una sola parte, por el camino más corto, sin huecos; ese límite es el nodo de OSM 1827331508, etiquetado railway=owner_change («Adif - Línea Figueras Perpignan S.A.»), donde las vías dejan de llevar operator=Adif y ref=050. De ahí a la frontera (18,8 km) no se carga nada. Las bifurcaciones Mollet y Girona-Mercaderies no figuran como nodos con nombre: se sitúan en el desvío de la relación más cercano a su punto kilométrico (nodos 1653636666 y 4825252680). Las vías llevan railway:etcs=2, tunnel=yes bajo Barcelona («Túnel de l'Eixample») y en el paso por Girona, y velocidades de 30 a 290 km/h; 1,1 km junto a Llinars del Vallès no trae velocidad. Cada baipás se traza por una de sus dos vías 050, de desvío a desvío. Las dos vías del paso por cada estación no se separan de la línea principal en el mismo punto: cada bifurcación se sitúa en el desvío más alejado de la estación, que es donde cae su punto kilométrico (hasta el 13 de noviembre de 2026, las de Canal Imperial, Les Torres de Sanui y Artesa de Lleida estaban en el más cercano, 1,9 km, 0,2 km y 0,8 km más allá).",
+      "coverage": "Geometría de la línea de Madrid-Puerta de Atocha a la frontera francesa, con las dos vías, la velocidad máxima de cada trozo y el número de línea de cada vía: 050 la línea principal, que rodea Zaragoza y Lleida por sus baipases; 054 el paso por Zaragoza-Delicias (bifurcación Moncasi–bifurcación Canal Imperial) y 056 el paso por Lleida-Pirineus. Oniel usa de Madrid-Puerta de Atocha a Barcelona-Sants, por las dos estaciones (627,0 km), y los dos baipases, cada uno como una línea corta: el de Zaragoza, de la bifurcación Moncasi a la de Canal Imperial (20,7 km), y el de Lleida, de la bifurcación Les Torres de Sanui a la de Artesa de Lleida (14,3 km). Desde Barcelona-Sants se sigue hasta el cambio de gestor en Llers por la 050 y, por la sección internacional, hasta la boca sur del túnel del Pertús.",
+      "notes": "Descargado por la API Overpass el 12 de noviembre de 2026 (1.708 vías). La relación trae las dos vías de la línea y los tres números de línea juntos, así que se traza el camino más corto por el grafo de vías en tres partes: Atocha–Zaragoza-Delicias, Zaragoza-Delicias–Lleida-Pirineus y Lleida-Pirineus–Barcelona-Sants. Un solo camino de Atocha a Sants iría por los baipases (620,1 km). Los números 054 y 056 salen de las etiquetas de OSM; no se han contrastado con la Declaración sobre la Red. De Barcelona-Sants al límite con la sección internacional se traza en una sola parte, por el camino más corto, sin huecos. El gestor sitúa el límite de Llers en la dependencia 04313, unos 254 m al sur de la marca de OSM 1827331508. Para llegar a la boca del Pertús se continúa hasta la vía 28556210. Las bifurcaciones Mollet y Girona-Mercaderies no figuran como nodos con nombre: se sitúan en el desvío de la relación más cercano a su punto kilométrico (nodos 1653636666 y 4825252680). Las vías llevan railway:etcs=2, tunnel=yes bajo Barcelona («Túnel de l'Eixample») y en el paso por Girona, y velocidades de 30 a 290 km/h; 1,1 km junto a Llinars del Vallès no trae velocidad. Cada baipás se traza por una de sus dos vías 050, de desvío a desvío. Las dos vías del paso por cada estación no se separan de la línea principal en el mismo punto: cada bifurcación se sitúa en el desvío más alejado de la estación, que es donde cae su punto kilométrico (hasta el 13 de noviembre de 2026, las de Canal Imperial, Les Torres de Sanui y Artesa de Lleida estaban en el más cercano, 1,9 km, 0,2 km y 0,8 km más allá).",
       "file": "raw/osm/relation_11082425_lav_madrid_barcelona_frontera_2026-11-12.json"
     },
     {
@@ -3956,6 +3956,88 @@
       "retrieved_on": "2026-12-01",
       "coverage": "Identidad y estado de las estaciones y de la bifurcación B8000.",
       "file": "raw/adif/dependencias_pamplona_altsasu_2026-12-01.json"
+    },
+    {
+      "id": "lfp-red-2027",
+      "name": "Declaración de Red 2027 de la sección internacional Figueres – Perpiñán",
+      "publisher": "Línea Figueras Perpignan, S. A.",
+      "url": "https://www.lfpperthus.com/wp-content/uploads/2026/06/declaracion-de-red-2027.pdf",
+      "license": "Consulta de datos técnicos. Sin redistribución del documento.",
+      "license_url": "https://www.lfpperthus.com/aviso-legal",
+      "retrieved_on": "2026-12-16",
+      "coverage": "Límite con Adif, máxima comercial, vías, electrificación, protección y gestión del tráfico en la sección internacional.",
+      "notes": "Apartados 2.2 y 2.3. El PK 752+355 de Adif corresponde al 44+353 de LFP. La numeración de LFP crece de Francia a España. SHA-256 de la consulta del 16 de diciembre de 2026, 4b3872fa85db738ff01f4d04d3c07fa47bcdd2fd278f2ca6f4fc1b540c033b1f."
+    },
+    {
+      "id": "lfp-linea",
+      "name": "La línea entre Llers y Le Soler",
+      "publisher": "Línea Figueras Perpignan, S. A.",
+      "url": "https://www.lfpperthus.com/infraestructura/la-linea",
+      "license": "Consulta de datos técnicos. Sin redistribución del documento.",
+      "license_url": "https://www.lfpperthus.com/aviso-legal",
+      "retrieved_on": "2026-12-16",
+      "coverage": "Longitud de la parte española y características del túnel del Pertús.",
+      "notes": "El gestor da 19,8 km en España. El dato de diseño de 350 km/h no es la velocidad de circulación de los trenes de viajeros. SHA-256 de la consulta del 16 de diciembre de 2026, be76bb84e4b77eff59a0f0e98c255f8b43aba0a8c82fb5ebb4f8c76d615c14dd."
+    },
+    {
+      "id": "boe-rfig-i001",
+      "name": "Catálogo de la Red Ferroviaria de Interés General. Orden FOM/710/2015",
+      "publisher": "Ministerio de Fomento",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-4382",
+      "license": "Condiciones de reutilización de la AEBOE, resolución de 27/06/2024",
+      "license_url": "https://www.boe.es/informacion/aviso_legal/#reutilizacion",
+      "retrieved_on": "2026-12-16",
+      "coverage": "Sección internacional I001, entre el fin de la línea de Adif y la frontera con Francia.",
+      "notes": "Basado en datos de la Agencia Estatal Boletín Oficial del Estado (https://www.boe.es/). Extracto de la fila I001. Se conservan la denominación y el gestor históricos del catálogo. El gestor actual se toma de la declaración de red de LFP.",
+      "file": "raw/boe/rfig_I001_2026-12-16.tsv"
+    },
+    {
+      "id": "adif-limite-lfp",
+      "name": "Dependencias de Adif en servicio, límite con LFP",
+      "publisher": "Adif",
+      "url": "https://www.arcgis.com/home/item.html?id=b181bd5b69bb40aca11892a6361c39f5",
+      "license": "© Administrador de infraestructuras ferroviarias. Cualquier uso con la mención de autoría indicada en la ficha",
+      "license_url": "https://www.arcgis.com/home/item.html?id=b181bd5b69bb40aca11892a6361c39f5",
+      "retrieved_on": "2026-12-16",
+      "coverage": "Coordenadas del cambio de gestor en Llers, dependencia 04313.",
+      "notes": "Entidad 21430 del servicio de dependencias, editado en octubre de 2026 (V68). Extremo del tramo 120500300 de la línea 050.",
+      "file": "raw/adif/dependencia_04313_2026-12-16.geojson"
+    },
+    {
+      "id": "icgc-pertus",
+      "name": "Túnel del Pertús hasta el límite internacional. Adaptación del Referencial Topogràfic Territorial v1.0 de 2024 y de Límites administrativos 2026 CC-BY 4.0 ign.es",
+      "publisher": "© Institut Cartogràfic i Geològic de Catalunya e IGN",
+      "url": "https://www.icgc.cat/ca/Geoinformacio-i-mapes/Dades-i-productes/Geoinformacio-cartografica/Referencial-Topografic-Territorial",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "retrieved_on": "2026-12-16",
+      "coverage": "Referencial Topogràfic Territorial v1.0, datos de 2024, © Institut Cartogràfic i Geològic de Catalunya. Obra derivada de Límites administrativos 2026 CC-BY 4.0 ign.es.",
+      "notes": "Recorte de la conexión recta de la boca sur a la frontera. Geometría esquemática bajo tierra. El cálculo con ambos originales está en el inventario nacional, en pertus.py.",
+      "file": "raw/icgc/pertus_2026-12-16.geojson"
+    },
+    {
+      "id": "icgc-pertus-original",
+      "name": "Referencial Topogràfic Territorial v1.0, ferrocarril",
+      "publisher": "Institut Cartogràfic i Geològic de Catalunya (ICGC)",
+      "url": "https://www.icgc.cat/ca/Geoinformacio-i-mapes/Dades-i-productes/Geoinformacio-cartografica/Referencial-Topografic-Territorial",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "retrieved_on": "2026-12-16",
+      "coverage": "Original para el recorte del túnel del Pertús.",
+      "notes": "Entidad 5423 del tubo oriental, datos de 2024. El ICGC representa el paso subterráneo mediante una conexión entre bocas. Consulta WMS GetFeatureInfo en https://geoserveis.icgc.cat/servei/catalunya/topografia-territorial/wmsservice?SERVICE=WMS&VERSION=1.3.0&LAYERS=240_transports_connexions_l&STYLES=&CRS=EPSG:25831&BBOX=488300,4699100,489000,4700500&WIDTH=700&HEIGHT=1400&FORMAT=image%2Fpng&TRANSPARENT=true&REQUEST=GetFeatureInfo&QUERY_LAYERS=240_transports_connexions_l&INFO_FORMAT=application/vnd.esri.wms_raw_xml&FEATURE_COUNT=30&I=289&J=162",
+      "file": "raw/icgc/icgc-tunel-pertus_2026-12-16.xml.gz"
+    },
+    {
+      "id": "ign-pertus-original",
+      "name": "Límite administrativo de España en el Pertús",
+      "publisher": "Límites administrativos 2026 CC-BY 4.0 ign.es",
+      "url": "https://www.ign.es/web/ign/portal/politica-datos",
+      "license": "CC BY 4.0",
+      "license_url": "https://www.ign.es/resources/licencia/Condiciones_licenciaUso_IGN.pdf",
+      "retrieved_on": "2026-12-16",
+      "coverage": "Original para el recorte del túnel del Pertús.",
+      "notes": "Intersección del límite franco-español con el eje del tubo oriental en coordenadas ETRS89. Consulta WFS en https://www.ign.es/wfs-inspire/unidades-administrativas?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=au:AdministrativeBoundary&COUNT=500&BBOX=42.4,2.78,42.52,2.9,urn:ogc:def:crs:EPSG::4258",
+      "file": "raw/ign/ign-frontera-pertus_2026-12-16.gml.gz"
     }
   ]
 }

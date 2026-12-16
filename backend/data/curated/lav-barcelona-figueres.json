@@ -12,10 +12,10 @@
     "max_speed_kmh": 290,
     "tracks": 2,
     "opened_on": "2013-01-09",
-    "reference_length_km": 131.7,
+    "reference_length_km": 131.355,
     "pk_origin_km": 621.0,
     "status": "disponible",
-    "description": "Une Barcelona-Sants con Girona y Figueres-Vilafant y llega hasta el túnel por el que la alta velocidad cruza a Francia. Es el camino de los trenes de Barcelona a Girona y Figueres y de los que siguen a Perpiñán, Marsella, Lyon y París.\n\nEs la continuación de la línea de Madrid a Barcelona: para Adif las dos son una sola, la 050, y los kilómetros se siguen contando desde Madrid. Oniel la enseña aparte porque no la recorren los mismos trenes: los de Ouigo y los de Iryo acaban en Barcelona.\n\nSale de Sants por un túnel que cruza Barcelona bajo el Eixample y pasa por La Sagrera, donde está prevista una estación. Entre Mollet del Vallès y Girona la usan también trenes de mercancías, que entran por un ramal que viene del puerto de Barcelona. En Girona los trenes de alta velocidad paran bajo tierra, en la misma estación que los de la línea convencional.\n\nSe abrió el 9 de enero de 2013. Los últimos kilómetros, junto a Figueres-Vilafant, estaban en servicio desde diciembre de 2010 para los trenes que llegaban de Francia.\n\nLa línea de Adif acaba cuatro kilómetros al norte de Figueres-Vilafant. Lo que sigue hasta Perpiñán, con el túnel de El Pertús bajo los Pirineos, es la sección internacional, que gestiona otra empresa y no está cargada.\n\nAquí están los trenes de Renfe —los Avant de Barcelona a Figueres, los AVE de Madrid que siguen hasta Figueres y los AVE a Marsella y a Lyon— y los TGV de SNCF Voyageurs entre París y Barcelona. Sus horarios se cuentan hasta el límite con la sección internacional.",
+    "description": "Une Barcelona-Sants con Girona y Figueres-Vilafant y sigue hasta Llers, donde empieza la sección internacional. Es el camino de los trenes de Barcelona a Girona y Figueres y de los que siguen a Perpiñán, Marsella, Lyon y París.\n\nEs la continuación de la línea de Madrid a Barcelona: para Adif las dos son una sola, la 050, y los kilómetros se siguen contando desde Madrid. Oniel la enseña aparte porque no la recorren los mismos trenes: los de Ouigo y los de Iryo acaban en Barcelona.\n\nSale de Sants por un túnel que cruza Barcelona bajo el Eixample y pasa por La Sagrera, donde está prevista una estación. Entre Mollet del Vallès y Girona la usan también trenes de mercancías, que entran por un ramal que viene del puerto de Barcelona. En Girona los trenes de alta velocidad paran bajo tierra, en la misma estación que los de la línea convencional.\n\nSe abrió el 9 de enero de 2013. Los últimos kilómetros, junto a Figueres-Vilafant, estaban en servicio desde diciembre de 2010 para los trenes que llegaban de Francia.\n\nAl norte de Figueres-Vilafant, en Llers, la línea enlaza con la sección internacional de Figueres a Perpiñán. Allí cambia el administrador de la vía. La frontera queda más adelante, dentro del túnel del Pertús.\n\nAquí están los trenes de Renfe —los Avant de Barcelona a Figueres, los AVE de Madrid que siguen hasta Figueres y los AVE a Marsella y a Lyon— y los TGV de SNCF Voyageurs entre París y Barcelona.",
     "geometry_source": {
       "source_id": "osm-relation-11082425",
       "parts": [
@@ -144,11 +144,13 @@
       "name": "Límite con la sección internacional",
       "kind": "referencia",
       "position": {
-        "lon": 2.9293482,
-        "lat": 42.2963818
+        "lon": 2.93026029206177,
+        "lat": 42.294198447048
       },
-      "reference_pk_km": 752.7,
-      "description": "Aquí termina la línea de Adif y empieza la sección internacional de Figueres a Perpiñán, que gestiona la sociedad Línea Figueras Perpignan. No hay estación ni andén: es el punto en el que la vía cambia de administrador. Lo que sigue, con el túnel de El Pertús, no está cargado."
+      "reference_pk_km": 752.355,
+      "description": "En Llers, al norte de Figueres-Vilafant, termina la línea de Adif y empieza la sección internacional que gestiona Línea Figueras Perpignan. Los trenes pasan de una a otra sin detenerse. Aquí coinciden el kilómetro 752,355 de Adif y el 44,353 de la sección internacional.",
+      "adif_code": "04313",
+      "source_id": "adif-limite-lfp"
     }
   ],
   "attribute_sections": [
@@ -187,29 +189,6 @@
       "source_id": "adif-declaracion-red-2026-mapas",
       "checked_on": "2026-11-25",
       "note": "Vías principales del recorrido representado, contrastadas en el mapa 3 de la Declaración sobre la Red 2026; las excepciones y los trechos inferiores a la resolución de nodos se documentan en docs/datos.md."
-    }
-  ],
-  "connections": [
-    {
-      "id": "seccion-internacional-figueres-perpinan",
-      "node_id": "limite-seccion-internacional",
-      "name": "Sección internacional Figueres – Perpiñán",
-      "towards": "Perpiñán y la red francesa, por el túnel de El Pertús",
-      "status": "no_cargada",
-      "sketch": [
-        [
-          2.9293482,
-          42.2963818
-        ],
-        [
-          2.8619561,
-          42.4554865
-        ],
-        [
-          2.880381,
-          42.696421
-        ]
-      ]
     }
   ],
   "stop_mappings": {
@@ -328,7 +307,12 @@
     "87374": {
       "exits": [
         "limite-seccion-internacional"
-      ]
+      ],
+      "via": {
+        "line": "llers-frontera-pertus",
+        "node": "limite-seccion-internacional",
+        "external_exit": "frontera-pertus"
+      }
     },
     "87088": {
       "exits": [
@@ -414,5 +398,6 @@
     ],
     "min_node_stops": 1
   },
-  "route_overrides": []
+  "route_overrides": [],
+  "connections": []
 }

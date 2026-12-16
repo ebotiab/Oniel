@@ -18,6 +18,7 @@ from typing import Any
 
 from oniel.domain.attributes import ATTRIBUTE_RULES, MAX_SPEED, TRACKS, AttributeValue
 from oniel.geo import Coord, Polyline, haversine_km
+from oniel.network.geojson import read_axis
 from oniel.network.spec import NetworkSpec, NodeSpec
 
 MAX_SNAP_OFFSET_M = 400.0
@@ -439,6 +440,13 @@ def build_line_geometry(spec: NetworkSpec, data_dir: Path) -> ChainedLine:
     if source.parts:
         parts: list[tuple[ChainedLine, str]] = []
         for part in source.parts:
+            if part.geojson_id is not None:
+                axis = read_axis(
+                    data_dir / part.file, part.geojson_id, part.from_point, part.to_point
+                )
+                # Las velocidades se documentan aparte, por secciones.
+                parts.append((ChainedLine(polyline=axis, speed_spans=[]), part.source_id))
+                continue
             raw = json.loads((data_dir / part.file).read_text(encoding="utf-8"))
             traced = trace_osm_relation(
                 raw, part.relation_id, part.from_point, part.to_point, way_ref=part.way_ref

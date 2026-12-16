@@ -254,6 +254,7 @@ def test_validate_reports_coverage_and_unregistered_sources(tmp_path: Path) -> N
         # el de León a la bifurcación Pajares, los seis de Sevilla a Utrera, del mapa 3, y el de
         # Tardienta a Huesca
         declared_speed = {
+            "llers-frontera-pertus": 2,  # límite comercial de la declaración de red de LFP
             "lav-madrid-barcelona": 4,
             "burgos-miranda-vitoria": 1,
             "logrono-miranda": 2,
@@ -329,6 +330,10 @@ def test_every_segment_of_every_loaded_line_has_its_signalling_with_source_and_d
                     source = "adif-av-caracteristicas-014"
                 if net.spec.line.id == "enlace-conxo":
                     source = "adif-dr-842"
+                if net.spec.line.id == "llers-frontera-pertus":
+                    assert value.source_id == "lfp-red-2027"
+                    assert value.checked_on == dt.date(2026, 12, 16)
+                    continue
                 assert value.source_id == source
                 assert value.checked_on in (
                     dt.date(2026, 11, 12),
