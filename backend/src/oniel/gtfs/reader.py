@@ -12,9 +12,11 @@ import io
 import re
 import zipfile
 from collections import defaultdict
-from collections.abc import Iterable, Mapping
+from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass, field, replace
 from pathlib import Path
+
+from oniel.network.spec import TripChange
 
 WEEKDAY_COLUMNS = ("monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday")
 
@@ -195,12 +197,14 @@ def read_feed(
     stop_id_prefix: str | None = None,
     stop_id_aliases: Mapping[str, str] | None = None,
     train_number_field: str = "trip_short_name",
+    trip_changes: Sequence[TripChange] = (),
 ) -> GtfsFeed:
     """Lee un GTFS y deja un viaje por número de tren y día (``oniel.gtfs.variants``).
 
     Con ``stop_id_prefix`` se quita ese prefijo de los ``stop_id`` que lo llevan, y con
     ``stop_id_aliases`` se cambian por el código de Adif los que el fichero trae con otro.
     """
+    from oniel.gtfs.changes import keep_rail
     from oniel.gtfs.variants import merge_same_day_trips
 
     aliases = stop_id_aliases or {}
@@ -265,6 +269,7 @@ def read_feed(
         trips_in_file=len(trips),
         route_products=frozenset(_route_products(route_rows)),
     )
+    keep_rail(feed.trips, trip_changes, feed.service_dates)
     feed.merged_train_numbers = merge_same_day_trips(feed)
     return feed
 

@@ -359,7 +359,11 @@ def test_snapshot_alternatives_add_up_with_the_counts_of_each_line(
         "pamplona-altsasu",
         "enlace-altsasu-vitoria",
     ]
-    assert exported.missing_operator_ids == []
+    coverage = _read("coverage.json")
+    assert str(exported.date) == coverage["reference_date"]
+    assert exported.missing_operator_ids == ["ouigo"]
+    assert [d["operator_id"] for d in coverage["unavailable_datasets"]] == ["ouigo"]
+    assert all("ouigo" not in s.by_operator for s in exported.segments)
     # los trenes de cada tramo son los mismos pasos que cuenta su línea, por operador
     counts: dict[str, int] = {}
     segmentos: set[str] = set()

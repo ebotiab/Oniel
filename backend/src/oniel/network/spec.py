@@ -401,6 +401,8 @@ class RouteOverride(BaseModel):
     id: str
     description: str
     consecutive_stop_ids: list[str] = Field(min_length=2)
+    #: Limita un desvío temporal a los viajes acreditados, en su edición.
+    trip_ids: list[str] | None = Field(default=None, min_length=1)
     from_stop_id: str | None = None
     to_stop_id: str | None = None
     stop_mappings: dict[str, StopMapping] = Field(default_factory=dict)
@@ -544,6 +546,40 @@ class SourceSpec(BaseModel):
     file: str | None = None
 
 
+class TripChange(BaseModel):
+    """Excepción documentada para viajes concretos de una edición del GTFS."""
+
+    model_config = ConfigDict(extra="forbid")
+    source_id: str = Field(min_length=1)
+    trip_ids: list[str] = Field(min_length=1)
+    # Los extremos se dan en el orden de las paradas o en el contrario.
+    # En un traslado completo se escribe «todo» expresamente.
+    road: Literal["todo"] | list[str] | None = Field(default=None, min_length=1)
+    # Si hay desvío, el tren sigue, pero deja de hacer una parada intermedia.
+    skipped_stop: str | None = Field(default=None, min_length=1)
+    # Cuando el aviso numera con un solo tren dos ofertas que se solapan,
+    # se indica el número que continúa y el punto en que enlazan.
+    extension_of: str | None = Field(default=None, min_length=1)
+    join_at: str | None = Field(default=None, min_length=1)
+    # Se puede acotar a parte de los días del viaje, incluidos ambos extremos.
+    period: tuple[dt.date, dt.date] | None = None
+    # Otras ofertas de conexión pueden repetir el mismo tren. Se comprueba
+    # la coincidencia del trayecto conservado cada día antes de descontarlo.
+    same_rail_as: str | None = Field(default=None, min_length=1)
+
+    @model_validator(mode="after")
+    def _consistent(self) -> TripChange:
+        if sum(x is not None for x in (self.road, self.skipped_stop, self.extension_of)) != 1:
+            raise ValueError("cada cambio debe indicar un único tipo de excepción")
+        if bool(self.join_at) != bool(self.extension_of):
+            raise ValueError("una prolongación requiere el tren y la parada común")
+        if self.same_rail_as and (self.road is None or self.road == "todo"):
+            raise ValueError("no hay tramo ferroviario que cotejar")
+        if self.period and self.period[0] > self.period[1]:
+            raise ValueError("intervalo de días invertido")
+        return self
+
+
 class FeedSpec(BaseModel):
     """Un fichero de horarios que carga `import all` (clave ``feeds`` de sources.json).
 
@@ -560,6 +596,8 @@ class FeedSpec(BaseModel):
     retrieved_on: dt.date
     #: Último día contrastado al autorizar un refresco parcial. No cambia el calendario.
     confirmed_expiry: dt.date | None = None
+    #: Cada recorte solo sirve para los identificadores de esta edición.
+    trip_changes: list[TripChange] = Field(default_factory=list)
     #: Nombre con el que se rotulan todos los trenes del fichero, cuando el que trae no le dice
     #: nada al visitante (el de Ouigo los llama «TGV», la categoría de la UIC).
     product: str | None = None

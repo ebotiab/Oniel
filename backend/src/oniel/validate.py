@@ -31,6 +31,7 @@ from oniel.network.spec import (
     FeedSpec,
     NetworkSpec,
     OperatorSpec,
+    TripChange,
     load_annotations,
     load_feeds,
     load_network_spec,
@@ -250,6 +251,11 @@ def validate_operators(
             problems.append(f"el operador {op.id} no cita una fuente registrada")
     feeds = load_feeds(sources_path)
     for feed in feeds:
+        for leg in feed.trip_changes:
+            if leg.source_id not in sources:
+                problems.append(
+                    f"{feed.file}: fuente del cambio de servicio desconocida {leg.source_id}"
+                )
         declared = operators.get(feed.operator_id)
         if declared is None:
             problems.append(
@@ -277,6 +283,7 @@ def validate_operators(
                 stop_id_prefix=feed.stop_id_prefix,
                 stop_id_aliases=feed.stop_id_aliases,
                 train_number_field=feed.train_number_field,
+                trip_changes=feed.trip_changes,
             )
             windows.append((feed, read.feed_start, read.feed_end))
     period = reference_period([Period(start, end, f.retrieved_on) for f, start, end in windows])
@@ -549,6 +556,7 @@ def validate_all(
     stop_id_prefix: str | None = None,
     stop_id_aliases: Mapping[str, str] | None = None,
     train_number_field: str = "trip_short_name",
+    trip_changes: Sequence[TripChange] = (),
     require_rules: bool = True,
 ) -> dict[str, Any]:
     """Comprueba una línea; las demás (``other_spec_paths``) solo se usan para medir por ellas.
@@ -565,6 +573,7 @@ def validate_all(
         stop_id_prefix=stop_id_prefix,
         stop_id_aliases=stop_id_aliases,
         train_number_field=train_number_field,
+        trip_changes=trip_changes,
         require_rules=require_rules,
     )
     return reports[0]
@@ -578,6 +587,7 @@ def validate_feed(
     stop_id_prefix: str | None = None,
     stop_id_aliases: Mapping[str, str] | None = None,
     train_number_field: str = "trip_short_name",
+    trip_changes: Sequence[TripChange] = (),
     require_rules: bool = True,
 ) -> tuple[list[dict[str, Any]], FeedSummary]:
     """Devuelve los informes y el resumen del horario sin retener sus viajes para el siguiente."""
@@ -586,6 +596,7 @@ def validate_feed(
         stop_id_prefix=stop_id_prefix,
         stop_id_aliases=stop_id_aliases,
         train_number_field=train_number_field,
+        trip_changes=trip_changes,
     )
     reports = [
         _validate_line(

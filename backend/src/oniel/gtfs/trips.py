@@ -92,6 +92,8 @@ def route_for_trip(spec: NetworkSpec, trip: GtfsTrip) -> MatchedRoute | None:
     """La primera regla de recorrido de la línea que encaja con el viaje, si hay alguna."""
     stop_ids = [st.stop_id for st in trip.stop_times]
     for override in spec.route_overrides:
+        if override.trip_ids is not None and trip.trip_id not in override.trip_ids:
+            continue
         reversed_ = match_override(override, stop_ids)
         if reversed_ is not None:
             return MatchedRoute(override, reversed_)

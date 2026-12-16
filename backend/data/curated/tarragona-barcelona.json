@@ -754,6 +754,25 @@
   },
   "route_overrides": [
     {
+      "id": "por-vilafranca-diciembre-2026",
+      "description": "Del 15 al 21 de diciembre de 2026, los trenes directos de la línea de Caspe y de València dejan la costa en Sant Vicenç de Calders y siguen a Barcelona por Vilafranca del Penedès. Los cuadros de la R15 y la R16 identifican los ocho servicios.",
+      "trip_ids": [
+        "1503212026-12-15",
+        "1503512026-12-15",
+        "1705012026-12-15",
+        "1705612026-12-15",
+        "1750112026-12-15",
+        "1750512026-12-15",
+        "1809312026-12-15",
+        "1809612026-12-15"
+      ],
+      "consecutive_stop_ids": [
+        "71600",
+        "71801"
+      ],
+      "to_stop_id": "71600"
+    },
+    {
       "id": "lleida-por-valls",
       "description": "Regionales de Lleida a Barcelona por Valls: dejan la línea en Sant Vicenç de Calders, camino de Roda de Mar. Los de Lleida y La Plana-Picamoixons por Reus la dejan en la bifurcación Vila-seca, que es la salida general de esas paradas.",
       "consecutive_stop_ids": [

@@ -244,7 +244,7 @@ def refresh_source(
     result.reason = "contenido"
     if spec_paths:
         specs = [load_network_spec(p) for p in spec_paths]
-        loaded = read_feed(data_dir / current.file, **reading)
+        loaded = read_feed(data_dir / current.file, trip_changes=current.trip_changes, **reading)
         differ = train_days(feed, specs, today, window_days) ^ train_days(
             loaded, specs, today, window_days
         )
@@ -271,6 +271,8 @@ def refresh_source(
     entry = current.model_dump(mode="json", exclude_none=True)
     # La confirmación de caducidad solo corresponde al calendario anterior.
     entry.pop("confirmed_expiry", None)
+    # Los viajes y las ventanas del relevo requieren un nuevo contraste.
+    entry.pop("trip_changes", None)
     entry.update(file=new_file, retrieved_on=today.isoformat())
     raw["feeds"].append(entry)
     source = next(s for s in raw["sources"] if s["id"] == source_id)
@@ -291,7 +293,8 @@ def refresh_source(
     )
     notes, n = PUBLISHED_SENTENCE.subn(rf"Fichero \1 {when}.", source.get("notes") or "", count=1)
     if n:
-        source["notes"] = notes
+        # La descripción del calendario y de los transbordos se verifica por edición.
+        source["notes"] = notes.partition(" En esta edición, ")[0]
     else:
         result.pending.append(f"`notes` de la fuente {source_id}: no dice de cuándo es el fichero")
     sources_path.write_text(json.dumps(raw, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -377,6 +380,7 @@ def expiring_feeds(
             stop_id_prefix=feed.stop_id_prefix,
             stop_id_aliases=feed.stop_id_aliases,
             train_number_field=feed.train_number_field,
+            trip_changes=feed.trip_changes,
         ).feed_end
         if (end - today).days <= days:
             out.append(

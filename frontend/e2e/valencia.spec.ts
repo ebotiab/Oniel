@@ -37,7 +37,7 @@ test.describe('La línea de alta velocidad Madrid – Cuenca – Valencia', () =
     await expect(esquema).toContainText('Bif. Albacete')
     await expect(esquema).toContainText('Requena-Utiel')
     await expect(esquema).toContainText('València-Joaquín Sorolla')
-    // los recuentos del esquema son de Renfe, de Ouigo y de Iryo, estos de una compilación no oficial (el esquema compacto del móvil no lleva la nota)
+    // los recuentos del esquema son de Renfe y de Iryo, estos de una compilación no oficial (el esquema compacto del móvil no lleva la nota)
     if (testInfo.project.name !== 'movil') await expect(page.getByTestId('nota-esquema')).toContainText('los de Iryo, de una compilación no oficial')
   })
 
@@ -68,7 +68,8 @@ test.describe('La línea de alta velocidad Madrid – Cuenca – Valencia', () =
     await page.goto('/tramo/lav-madrid-valencia:madrid-chamartin:paso-bajo-atocha')
     await expect(page.getByTestId('detalle-tramo')).toBeVisible()
     await expect(page.getByTestId('tramo-vias')).toHaveText('Vía doble')
-    await expect(page.getByTestId('tramo-operadores')).toHaveText(/^Renfe Viajeros \d+ · Ouigo España \d+ · Iryo \d+$/)
+    await expect(page.getByTestId('tramo-operadores')).toHaveText('Renfe Viajeros 56 · Iryo 16')
+    await expect(page.getByTestId('detalle-tramo').getByTestId('horario-parcial')).toContainText('Horario no disponible para Ouigo España')
     await expect(page.getByTestId('tramo-atributo-proteccion_tren')).toHaveText('ERTMS de nivel 1 y ASFA')
   })
 
@@ -77,7 +78,8 @@ test.describe('La línea de alta velocidad Madrid – Cuenca – Valencia', () =
     const ficha = page.getByTestId('detalle-tramo')
     await expect(ficha).toBeVisible()
     await expect(page.getByTestId('tramo-vias')).toHaveText('Vía doble')
-    await expect(page.getByTestId('tramo-operadores')).toHaveText(/^Renfe Viajeros \d+ · Ouigo España \d+ · Iryo \d+$/)
+    await expect(page.getByTestId('tramo-operadores')).toHaveText('Renfe Viajeros 68 · Iryo 16')
+    await expect(page.getByTestId('detalle-tramo').getByTestId('horario-parcial')).toContainText('Horario no disponible para Ouigo España')
     await expect(page.getByTestId('tramo-operadores-no-oficiales')).toContainText('Los trenes de Iryo salen de una compilación no oficial')
     // la señalización va bajo «Más detalle»: está en la ficha aunque plegada
     await expect(page.getByTestId('tramo-atributo-proteccion_tren')).toHaveText('ERTMS de nivel 1 y ASFA')
