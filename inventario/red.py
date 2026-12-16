@@ -176,6 +176,10 @@ class Network:
             # Recoletos y los de vía métrica de Bilbao-La Concordia.
             if key == "18002":
                 via["039000010"][key] = self.points[key]
+            # La Corredoria. Los cuatro regionales 71820 a 71823 paran
+            # entre Oviedo y Parque Principado en la vía métrica de la 770.
+            if key == "15217":
+                via["087700010"][key] = self.points[key]
             if key == "13206":
                 via["087800100"][key] = self.points[key]
         for key, r in lines.items():

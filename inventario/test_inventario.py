@@ -10,12 +10,12 @@ from pathlib import Path
 from shapely import LineString, Point
 
 from catalogo import compare_catalogue
-from control import parallels
+from control import parallels, review_parts, scope_for
 from cotejo import intervals, total, verify_release
 from ejes import corridors, read_table
 from horarios import DAYS, Call, Train, calendars, combine, national, seconds
 from itinerarios import itinerary, ordered, read_rules
-from programa import PAT_DAYS, add_raiano, dates_as_ranges, rail_portion
+from programa import PAT_DAYS, add_raiano, dates_as_ranges, periods, rail_portion
 from recortar import kind
 from red import Network, Section, divide
 
@@ -91,6 +91,44 @@ class Ambito(unittest.TestCase):
         self.assertEqual(kind("fgc", "RL2", "2"), "regional")
         self.assertEqual(kind("rodalies", "R999", "2"), "revisar")
 
+    def test_rodalia_y_regional_se_distinguen_aun_en_el_mismo_fichero(self):
+        for number, stops in [
+            ("15213", "71500 65411"),
+            ("15610", "78500 78400"),
+            ("15635", "78600 78400"),
+        ]:
+            self.assertFalse(rail_portion(trip(number, stops), {})[0])
+        self.assertTrue(rail_portion(trip("15061", "71600 71500 65411"), {})[0])
+        self.assertTrue(rail_portion(trip("15213", "71500 71801"), {})[0])
+
+    def test_dos_transbordos_coinciden_solo_unos_dias(self):
+        day1, day2 = date(2026, 12, 21), date(2026, 12, 22)
+        case = trip(
+            "15047", "79400 71801 71600 72101 73100 73003 78400", days=frozenset({day1, day2})
+        )
+        first, last = periods(case)
+        self.assertEqual(first.dates, {day1})
+        self.assertEqual(last.dates, {day2})
+        self.assertEqual(rail_portion(first, {})[0], ("71600", "72101", "73100"))
+        self.assertEqual(rail_portion(last, {})[0], ("79400", "71801", "71600", "72101", "73100"))
+        direct = trip("18096", "65000 71600 71700 71801 79400")
+        self.assertEqual(rail_portion(direct, {})[0], ("65000", "71600", "71801", "79400"))
+        train = trip("18054", "65400 71500 71600 71801 79400")
+        self.assertEqual(rail_portion(train, {})[0], ("65312", "65314", "65400", "71500", "71600"))
+
+    def test_no_asigna_a_la_via_compartida_los_autobuses_del_corredor_vecino(self):
+        for number, stops in [
+            ("35803", "04040 70801 70800 70700 70600"),
+            ("18502", "65000 65200 67200 04040"),
+            ("17307", "82100 84101 70400 70302 17000"),
+            ("35800", "37200 37300"),
+        ]:
+            self.assertFalse(rail_portion(trip(number, stops), {})[0])
+        self.assertTrue(rail_portion(trip("37437", "04040 70801 70800 81200 81100"), {})[0])
+        self.assertTrue(
+            rail_portion(trip("35869", "65400 04104 71801", product="AVANT EXP"), {})[0]
+        )
+
     def test_autobus_entero_mixto_y_tren_con_numeracion_parecida(self):
         self.assertFalse(rail_portion(trip("35801", "18000 37200 37300"), {})[0])
         self.assertEqual(
@@ -136,6 +174,23 @@ class Infraestructura(unittest.TestCase):
         )
         cls.axes = corridors(cls.network)
         cls.rules = read_rules()
+
+    def test_limites_de_una_ficha_y_orden_inverso(self):
+        axis = self.axes["100"]
+        checked = review_parts(axis, "10600:17000,11014:11600")
+        self.assertIn(axis.steps[0].part.key, checked)
+        self.assertIn(axis.steps[-1].part.key, checked)
+        self.assertTrue(all(x.part.key not in checked for x in axis.cut("10600", "11014")))
+        with self.assertRaises(ValueError):
+            review_parts(axis, "17000:10600,10400:10600")
+        with self.assertRaises(ValueError):
+            review_parts(axis, "17000:12345")
+
+    def test_intercity_con_y_sin_linea_de_alta_velocidad(self):
+        self.assertEqual(scope_for("IC", self.axes["984"].steps), "AV")
+        self.assertEqual(scope_for("IC", self.axes["100"].steps), "otra LD en estudio")
+        self.assertEqual(scope_for("IC", []), "por determinar")
+        self.assertEqual(scope_for("MD", self.axes["984"].steps), "MD")
 
     def test_catalogo_por_codigo_y_por_gestor_sin_sumar_dos_ediciones(self):
         rows = list(compare_catalogue(self.network, {}, {}))

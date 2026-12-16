@@ -11,6 +11,25 @@ El [seguimiento en directo](https://github.com/ebotiab/Oniel/issues/344) se apoy
 
 Las cifras de [partida](registro/inicial/resumen.json) son una medición parcial de lo que ya estaba en el visor. No hay un porcentaje nacional. Los ejes en estudio pueden incluir tramos de uso pendiente de confirmar y no representan todo el ámbito.
 
+### Segunda medición del 16 de diciembre
+
+El [resultado anterior](registro/inicial) se conserva. Al aplicar las mismas reglas nuevas al [inicio](registro/revision-2/inicio.json) y a la [siguiente entrega](registro/revision-2/resumen.json) coinciden **7.129,638 km únicos** en las dos publicaciones. El aumento respecto de la primera medición se debe a las comprobaciones adicionales de trazados ya publicados. No se han añadido kilómetros al visor entre ambas versiones.
+
+| Comprobación | Resultado |
+|---|---:|
+| [Ejes con algún intervalo verificado](registro/revision-2/ejes.tsv) | 54 |
+| Alta velocidad, con los tramos convencionales de sus recorridos | 6.050,461 km |
+| Media Distancia, incluidos los Avant | 5.630,656 km |
+| Coincidencia entre los dos grupos | 4.551,479 km |
+| [Patrones de servicio en estudio](registro/revision-2/servicios.tsv) | 942 |
+| Con una secuencia de tramos compatible sobre la red del gestor | 909 |
+| [Sin resolver](registro/revision-2/por-resolver.tsv) | 33 |
+| Con última fecha anterior al corte, al margen de su asignación | 35 |
+
+Los nuevos criterios separan las ofertas por carretera, las prolongaciones, los enlaces duplicados y los regionales de las líneas de Cercanías. Los 942 patrones incluyen 284 de alta velocidad, 599 de Media Distancia, 42 compartidos y 17 de larga distancia aún en estudio. De esos 17, en 13 se ha situado un itinerario convencional y en 4 sigue sin determinarse. Los casos con discrepancia se mantienen para poder revisarlos. Las [coincidencias de horarios](registro/revision-2/coincidencias.tsv) son avisos que requieren cotejo. Los metros de los ejes en estudio incluyen vías en investigación y conexiones sin servicio confirmado. No son el denominador nacional.
+
+Las [correspondencias de estaciones](registro/revision-2/anclajes.tsv) permiten comprobar la secuencia en cada ficha. Las [diferencias](registro/revision-2/diferencias.tsv) señalan 551 paradas o límites sin equivalencia y tres códigos de la aplicación sin patrón esperado. Una referencia de paso, un alias de una estación y una parada comercial tienen significados distintos. Ninguno de estos recuentos equivale al número de estaciones que hay que añadir o retirar.
+
 ## Cómo repetir el contraste
 
 Se necesita un clon con la historia de los commits de las actas, Git y uv. Desde esta carpeta se ejecutan las pruebas y las dos fases del cálculo.
@@ -46,7 +65,7 @@ La primera fase se ejecuta sin leer la API, las fichas, la instantánea ni los f
 | `calendarios.json` y `coincidencias.tsv` | Excepciones, grupos de fragmentos, números incompatibles el mismo día, coincidencias de horarios que pueden ser ofertas comerciales del mismo tren. |
 | `por-resolver.tsv`, `extremos-comunes.tsv` e `incidencias-de-red.tsv` | Patrones sin asignar, paradas fuera de orden, servicios caducados, alternativas paralelas y problemas de posición. |
 
-El lector expande todas las fechas de cada calendario semanal y aplica las altas y bajas, incluidos fines de semana y días sueltos. Un patrón agrupa operador, categoría y secuencia ordenada de paradas. Los productos de un mismo grupo y recorrido se conservan en su ficha. Los Avant tienen una única ficha en AV y MD. Los Intercity pendientes de determinar por dónde circulan siguen identificados como IC. Un número de tren puede aparecer en varios patrones de parada en distintos días.
+El lector expande todas las fechas de cada calendario semanal y aplica las altas y bajas, incluidos fines de semana y días sueltos. Un patrón agrupa operador, categoría y secuencia ordenada de paradas. Los productos de un mismo grupo y recorrido se conservan en su ficha. Los Avant tienen una única ficha en AV y MD. Los Intercity se estudian como grupo IC. Cuando su secuencia de tramos conforme a la regla explícita incorpora una línea de alta velocidad, se atribuyen a ese ámbito, incluido el resto de su recorrido en España. Los demás siguen identificados para el contraste de larga distancia. El código de producto no basta para resolver el itinerario. Un número de tren puede aparecer en varios patrones de parada en distintos días.
 
 El camino de un tren se reconstruye con ejes y reglas explícitas de origen, destino y paradas intermedias. Las reglas sirven en los dos sentidos y pueden distinguir entrada en estación de paso por un baipás. La secuencia incluye los tramos sin parada. Una ruta sin regla, con salto o que no pasa en orden por las paradas queda pendiente. No se asigna automáticamente el camino más corto de la red.
 
@@ -59,6 +78,8 @@ En la segunda fase cada acta identifica el commit, la hora, la URL base, la long
 En `salida/<commit>/` se generan las diferencias en ambos sentidos, las equivalencias de estaciones, los recorridos, el contraste geométrico y los errores de integridad. Se comprueba que las fichas tienen una secuencia continua, un único titular por tramo compartido y sumas por operador consistentes. El control devuelve un error ante una divergencia de huellas o de integridad. Los huecos del inventario se registran aunque no den un error de ejecución.
 
 Para contar una porción de vía se exige una revisión del eje, servicio identificado en ambos sentidos y coincidencia con el trazado completo de la ficha señalada. Los tramos de iguales extremos en la red del gestor quedan fuera de lo verificado hasta resolver cada paralelo. La medida usa la longitud del tramo de Adif, repartida proporcionalmente al trazado proyectado en ETRS89 / UTM 30N. El tramo de FGC parte del límite con Adif y se mide sobre su geometría de servicio. La longitud del Pertús del catálogo ministerial no basta para certificar su trazado.
+
+La columna de intervalos de la [revisión](criterios/revisiones.tsv) acota los extremos de las fichas parciales con los códigos de las dependencias del gestor. El signo `-` permite contrastar todo el eje. Unos metros de cercanía a la salida de una estación no habilitan la vía que continúa más allá del extremo revisado.
 
 La comparación divide cada geometría en celdas de hasta 25 m. Se toma una celda entera si la distancia de su punto medio al trazado publicado más la mitad de la longitud geométrica de la celda es de 40 m o menos. La sección y las posiciones inicial y final en metros permiten unir intervalos compartidos. Cada plataforma cuenta una vez en el total, con independencia del número de servicios, sentidos o fichas. Es una cota conservadora. Un hueco puede deberse a un túnel, a la representación de dos vías o a una discrepancia real. No se completa por interpolación. Las distancias por eje no se suman directamente. El mapa por sí solo tampoco acredita los horarios.
 

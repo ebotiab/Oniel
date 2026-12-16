@@ -17,14 +17,14 @@ id	ámbito	corredor	secuencia	contraste
 050-norte	AV+MD	Barcelona – Girona – Figueres – límite LFP	71801 050 04313	renfe sncf
 I001	AV	Límite Adif – frontera del Pertús	04313 I001 LFP-frontera	renfe sncf rfig
 080-sur	AV+MD	Madrid – Segovia – Valladolid	17000 080 10600	renfe
-080-leon	AV	Valladolid – Palencia – León	10600 080 B0814 084 15100	renfe
+080-leon	AV+MD	Valladolid – Palencia – León	10600 080 B0814 084 15100	renfe
 080-norte	AV	Venta de Baños – Burgos	B0814 080 11014	renfe
 982	AV	Olmedo – Zamora – Ourense	B0740 982 A8250 822 22100	renfe
 082	AV+MD	Ourense – Santiago	22100 822 B0860 082 B0861 822 31400	renfe
 822-norte	AV+MD	Santiago – A Coruña	31400 822 31412	renfe
 850	AV+MD	Vigo-Urzáiz – Pontevedra – Santiago	08223 850 B2300 824 31400	renfe
 842	AV	Conxo – Río Sar	B0862 842 B0902	renfe
-984	AV	León – variante de Pajares – Uviéu/Oviedo – Gijón	15100 130 B0820 984 15122 130 15410	renfe
+984	AV+MD	León – variante de Pajares – Uviéu/Oviedo – Gijón	15100 130 B0820 984 15122 130 15410	renfe
 190	AV	Medina AV – cambiador – Arroyo de la Golosa	08240 190 08241 188 B3200	renfe
 206	MD	Lleida – límite FGC – La Pobla de Segur	78400 206 A7510 RL2 FGC-PS	fgc
 270-fr	MD	Portbou – frontera de Cervera de la Marenda por vía de ancho ibérico	79315 270 C7931	renfe rodalies
@@ -33,21 +33,21 @@ I001	AV	Límite Adif – frontera del Pertús	04313 I001 LFP-frontera	renfe sncf
 620	AV+MD	Tortosa – L'Aldea	65400 620 65402	renfe rodalies
 044	AV	Jesús – Font de Sant Lluís	B0323 044 A6422	renfe
 300-sur	AV+MD	València Nord – Xàtiva – bifurcación de Caudete – Alacant	65000 300 B6091 332 60901 330 60911	renfe
-100	MD	Chamartín – Ávila – Valladolid – Venta de Baños – Miranda – Irún	17000 100 11600	renfe
+100	AV+MD	Chamartín – Ávila – Valladolid – Venta de Baños – Miranda – Irún	17000 100 11600	renfe
 910	MD	Príncipe Pío – Pinar de las Rozas	10000 910 10100	renfe
 910-sur	MD	Príncipe Pío – Atocha	10000 910 18000	renfe
-900	MD	Túnel por Recoletos y Nuevos Ministerios	18000 900 17000	renfe
+900	AV+MD	Túnel por Recoletos y Nuevos Ministerios	18000 900 17000	renfe
 110	MD	Villalba – Cercedilla – Segovia	10200 110 12100	renfe
-120	MD	Medina del Campo – Salamanca – La Alamedilla	10500 120 30110	renfe
+120	AV+MD	Medina del Campo – Salamanca – La Alamedilla	10500 120 30110	renfe
 122	MD	Ávila – Salamanca	10400 122 30100	renfe
-130	MD	Venta de Baños – Palencia – León – rampa de Pajares – Gijón	11000 130 15410	renfe
-164	MD	Palencia – Villamuriel – Magaz	14100 130 A1500 164 11004	renfe
+130	AV+MD	Venta de Baños – Palencia – León – rampa de Pajares – Gijón	11000 130 15410	renfe
+164	AV+MD	Palencia – Villamuriel – Magaz	14100 130 A1500 164 11004	renfe
 160	AV+MD	Palencia – Santander	14100 160 14223	renfe
 144	AV	Villabona de Asturias – Avilés	15301 144 16403	renfe
 136	AV	Cambiador de Burgos	11014 136 08020 128 A0825	renfe
 158	AV	Cerrato – cambiador de Villamuriel – Palencia	B0817 158 08201 156 B1401 164 A1500 130 14100	renfe
 186	AV	Vilecha – cambiador – León	A0823 186 08205 184 B1507 130 15100	renfe
-800	MD	León – Ponferrada – Monforte de Lemos – Lugo – A Coruña	15100 130 A1510 800 31412	renfe
+800	AV+MD	León – Ponferrada – Monforte de Lemos – Lugo – A Coruña	15100 130 A1510 800 31412	renfe
 804	MD	Betanzos-Infesta – Ferrol	20400 804 21010	renfe
 810	AV+MD	Monforte – Ourense – Guillarei – Vigo-Guixar	20300 810 A2230 812 22308	renfe
 814	MD	Guillarei – Tui – frontera del Miño	22200 814 22403	renfe
@@ -61,5 +61,58 @@ I001	AV	Límite Adif – frontera del Pertús	04313 I001 LFP-frontera	renfe sncf
 770	MD	Oviedo – Llanes – Santander	15211 770 14223	renfe
 780	MD	Santander – Karrantza – Bilbao-La Concordia	14223 780 05451	renfe
 790	MD	Aranguren – Mataporquera – La Asunción Universidad	05473 790 05803	renfe
-700	MD	Casetas – Castejón – Logroño – Miranda – Bilbao	70800 700 13200	renfe
-710	MD	Castejón – Pamplona – Altsasu	81200 710 11300	renfe
+700	AV+MD	Casetas – Castejón – Logroño – Miranda – Bilbao	70800 700 13200	renfe
+710	AV+MD	Castejón – Pamplona – Altsasu	81200 710 11300	renfe
+300-centro	AV+MD	Atocha – Aranjuez – Alcázar – Albacete – La Encina	18000 300 60900	renfe
+300-xativa	AV+MD	La Encina – Xàtiva – Valencia	60900 300 65000	renfe
+330	MD	La Encina – Villena – Alicante	60900 330 60911	renfe
+400	AV+MD	Alcázar – Linares – Córdoba – Sevilla – Cádiz	60400 400 51405	renfe
+402	MD	Jaén – Espelúy	03100 402 A5031	renfe
+404	MD	Enlace de Espelúy en dirección a Linares-Baeza	A0300 404 A5030	renfe
+410	AV+MD	Linares-Baeza – Moreda – Guadix – Almería	50300 410 56312	renfe
+416	AV+MD	Granada – Iznalloz – Moreda	05000 416 56100	renfe
+414	AV+MD	Baipás de Moreda hacia Almería	B5701 414 B5601	renfe
+420	AV+MD	Las Maravillas – Bobadilla – Ronda – Algeciras	B0103 420 55020	renfe
+422	MD	Bifurcación Utrera – Osuna – Fuente de Piedra	B5103 422 54301	renfe
+430-sur	MD	Bobadilla – El Chorro – Los Prados – Málaga	54400 430 54412 436 54413	renfe
+440	AV+MD	Bifurcación Los Naranjos – La Palma del Condado – Huelva	B5101 440 43019	renfe
+442	AV	Majarabique – cambiador – Los Naranjos	37803 016 37805 442 B5101	renfe
+454	AV	Enlace del cambiador de Majarabique hacia Huelva	37805 454 B5073	renfe
+460	MD	Fuente de Piedra – Antequera-Santa Ana – Bobadilla	54301 460 A0426 418 A0427 430 54400	renfe
+468	MD	Antequera AV – Las Maravillas – Antequera-Santa Ana por ancho ibérico	02030 468 B0103 460 A0427 418 02003	renfe
+428	AV	Antequera-Santa Ana – cambiador – Bobadilla	02003 032 02020 428 A0427 430 54400	renfe
+512	MD	Zafra – Jabugo – Huelva Mercancías	40100 512 43023	renfe
+516	MD	Mérida – Zafra – Los Rosales	37500 516 50700	renfe
+520	AV+MD	Ciudad Real – Puertollano – Mérida – Badajoz	37200 520 37606	renfe
+522	MD	Manzanares – Daimiel – Ciudad Real	50100 522 37200	renfe
+500	AV+MD	Madrid-Atocha Cercanías – bifurcación Planetario – Talavera – Monfragüe – Casas de Millán – Casa de la Torre	18000 300 B6002 500 B3503	renfe
+530	AV+MD	Monfragüe – El Chaparral – San Esteban – Plasencia	30000 530 B3500 536 B3501 026 30002	renfe
+534	AV+MD	Bifurcación El Chaparral – Arroyo de la Herrera	B3500 534 03500	renfe
+026	AV+MD	Plasencia – Cáceres – Montijo – Badajoz	30002 026 B3760 520 37606	renfe
+502	MD	Cáceres – Valencia de Alcántara	35400 502 35406	renfe
+510	AV+MD	Bifurcación Granja-Las Encinas – Aljucén – Mérida	B3603 510 37600 520 37500	renfe
+712	AV+MD	Enlace de Altsasu entre la línea de Pamplona y la de Vitoria	B1120 712 B8000	renfe
+200-centro	MD	Chamartín – O'Donnell – San Fernando por la vía de contorno	17000 200 70101	renfe
+930	MD	Atocha – Vallecas – Vicálvaro – San Fernando	18000 930 70101	renfe
+200-este	AV+MD	San Fernando – Guadalajara – Torralba – Calatayud – Casetas – Zaragoza	70101 200 04040	renfe
+202	MD	Torralba – Almazán – Soria	70400 202 82100	renfe
+200-aragon	AV+MD	Zaragoza – Miraflores – Tardienta – Monzón – Lleida	04040 200 78400	renfe
+204	MD	Huesca – Ayerbe – Jaca – Canfranc	74200 070 B7801 212 A7400 204 74217	renfe
+204-directa	MD	Bifurcación Canfranc – aguja de Hoya de Huesca	B7800 204 A7400	renfe
+210	MD	Miraflores – Caspe – Móra la Nova – Reus – Tarragona – Sant Vicenç de Calders	71100 210 71600	renfe
+200-valls	MD	Lleida – Les Borges Blanques – La Plana-Picamoixons – Valls – Sant Vicenç de Calders	78400 200 71600	renfe
+230	MD	La Plana-Picamoixons – Reus	73100 230 71400	renfe
+200-costa	MD	Sant Vicenç de Calders – Vilanova – Barcelona-Sants	71600 200 71801	renfe
+200-centre	MD	Barcelona-Sants – Passeig de Gràcia – Estació de França	71801 200 79400	renfe
+240	MD	Sant Vicenç de Calders – Vilafranca – Martorell – L'Hospitalet	71600 240 72305	renfe
+270	MD	Barcelona-Sants – El Clot – Girona – Figueres – Portbou	71801 200 B7181 270 79315	renfe
+630	MD	Salou-Port Aventura – Tarragona	65411 630 71500	renfe
+632	MD	Bifurcación La Feredat – bifurcación Vila-seca	B5410 632 B7510	renfe
+342	MD	Xàtiva – Ontinyent – Alcoi	64100 342 69011	renfe
+320	MD	Chinchilla – Cieza – Murcia	B6100 320 61200	renfe
+336	MD	Alacant – Elx – Orihuela – Beniel – Murcia	60911 336 A6137 354 61200	renfe
+352	MD	Murcia – El Reguerón – Torre-Pacheco – Cartagena	61200 354 A6133 352 61307	renfe
+610	MD	Sagunt – Teruel – bifurcación Teruel	65200 610 B7081	renfe
+052	AV	Cambiador de Plasencia de Jalón	B4015 052 70715 282 A7070	renfe
+060	AV	Cambiador de Zaragoza-Delicias	04031 060 70899 290 A7080	renfe
+170	AV	Enlace de Soto de Cerrato hacia el cambiador de Villamuriel	B0815 170 B0817	renfe

@@ -1,25 +1,56 @@
-eje	ámbito	fecha	revisión
-020	AV+MD	2026-12-16	Ramal de La Sagra. La bifurcación y el término de Toledo son exclusivos del ramal.
-014	AV+MD	2026-12-16	Gobantes–Bobadilla. La rama hacia Granada es distinta del acceso a Antequera-Santa Ana.
-048	AV+MD	2026-12-16	Enlace de Monforte. Se separan los trenes que entran en Alacant de los directos de Madrid a Murcia.
-080-leon	AV	2026-12-16	Valladolid–León por Venta de Baños y Palencia. El tronco común con Burgos se cuenta una vez.
-080-norte	AV	2026-12-16	Rama de Venta de Baños a Burgos por la 080, separada del itinerario por la línea convencional.
-010	AV+MD	2026-12-16	Atocha, Ciudad Real, Puertollano, Villanueva de Córdoba, Córdoba y Sevilla. Se retiene para revisión el acceso común con la 050.
-030	AV+MD	2026-12-16	Bifurcación Málaga, Puente Genil-Herrera, Antequera-Santa Ana y Málaga. Se separa la rama a Granada.
-036	AV+MD	2026-12-16	Antequera-Santa Ana, Antequera AV, Loja y Granada. No se asigna por proximidad el paralelo de la línea 464.
-040	AV+MD	2026-12-16	Chamartín, Cuenca, Requena y Joaquín Sorolla. Se separan los ramales de Albacete y de Yeles.
-042	AV+MD	2026-12-16	Bifurcación de Albacete, Albacete, Villena AV y Alacant. Se distingue la vía convencional por La Encina.
-046	AV+MD	2026-12-16	Desde la bifurcación de Murcia a El Reguerón y Murcia. Se distingue el enlace de Monforte y se retiene el paralelo con la línea 336.
-050-sur	AV+MD	2026-12-16	Atocha, Guadalajara, Calatayud, Zaragoza, Lleida y Camp de Tarragona hasta Barcelona. Los tramos de acceso por las líneas 054 y 056 se separan de los baipases.
-050-z	AV	2026-12-16	Baipás sur de Zaragoza de la 050, entre las bifurcaciones de empalme con la 054.
-050-l	AV	2026-12-16	Baipás de Lleida de la 050, entre las bifurcaciones de empalme con la 056.
-070	AV+MD	2026-12-16	Ramal de Huesca. Tardienta y Huesca en ancho estándar, separado de los regionales de ancho ibérico.
-050-norte	AV+MD	2026-12-16	Sants, Girona, Figueres-Vilafant y límite con la concesión del Pertús. Queda fuera el trayecto de LFP.
-080-sur	AV+MD	2026-12-16	Chamartín, Segovia y Valladolid. Los trenes a Galicia se separan en Olmedo.
-982	AV	2026-12-16	Olmedo, Medina del Campo AV, Zamora, Puebla de Sanabria AV, A Gudiña y Ourense. Se deja pendiente el haz paralelo en Zamora.
-082	AV+MD	2026-12-16	Desde Ourense a Santiago por la 082 y los accesos 822. No se acredita la vía por O Carballiño por proximidad.
-822-norte	AV+MD	2026-12-16	Entre A Coruña y Santiago en orden inverso en la ficha del Eje Atlántico, por Cerceda y Ordes.
-850	AV+MD	2026-12-16	Urzáiz, Redondela AV, Pontevedra, Vilagarcía y Santiago. Se retiene el paralelo con la 828.
-842	AV	2026-12-16	Enlace de Conxo entre los dos ejes de Galicia, separado de las rutas con parada en Santiago.
-600	AV+MD	2026-12-16	Nord, Sagunt, Castelló, costa de Tarragona y enlace con Camp. Se separa el extremo paralelo con la 300.
-300-sur	AV+MD	2026-12-16	València, Xàtiva, La Encina, Villena y Alacant por línea convencional, separado de las líneas 042 y 600.
+eje	ámbito	fecha	revisión	intervalos
+020	AV+MD	2026-12-16	Ramal de La Sagra. La bifurcación y el término de Toledo son exclusivos del ramal.	-
+014	AV+MD	2026-12-16	Gobantes–Bobadilla. La rama hacia Granada es distinta del acceso a Antequera-Santa Ana.	-
+048	AV+MD	2026-12-16	Enlace de Monforte. Se separan los trenes que entran en Alacant de los directos de Madrid a Murcia.	-
+080-leon	AV+MD	2026-12-16	Valladolid–León por Venta de Baños y Palencia. El tronco común con Burgos se cuenta una vez.	-
+080-norte	AV	2026-12-16	Rama de Venta de Baños a Burgos por la 080, separada del itinerario por la línea convencional.	-
+010	AV+MD	2026-12-16	Atocha, Ciudad Real, Puertollano, Villanueva de Córdoba, Córdoba y Sevilla. Se retiene para revisión el acceso común con la 050.	-
+030	AV+MD	2026-12-16	Bifurcación Málaga, Puente Genil-Herrera, Antequera-Santa Ana y Málaga. Se separa la rama a Granada.	-
+036	AV+MD	2026-12-16	Antequera-Santa Ana, Antequera AV, Loja y Granada. No se asigna por proximidad el paralelo de la línea 464.	-
+040	AV+MD	2026-12-16	Chamartín, Cuenca, Requena y Joaquín Sorolla. Se separan los ramales de Albacete y de Yeles.	-
+042	AV+MD	2026-12-16	Bifurcación de Albacete, Albacete, Villena AV y Alacant. Se distingue la vía convencional por La Encina.	-
+046	AV+MD	2026-12-16	Desde la bifurcación de Murcia a El Reguerón y Murcia. Se distingue el enlace de Monforte y se retiene el paralelo con la línea 336.	-
+050-sur	AV+MD	2026-12-16	Atocha, Guadalajara, Calatayud, Zaragoza, Lleida y Camp de Tarragona hasta Barcelona. Los tramos de acceso por las líneas 054 y 056 se separan de los baipases.	-
+050-z	AV	2026-12-16	Baipás sur de Zaragoza de la 050, entre las bifurcaciones de empalme con la 054.	-
+050-l	AV	2026-12-16	Baipás de Lleida de la 050, entre las bifurcaciones de empalme con la 056.	-
+070	AV+MD	2026-12-16	Ramal de Huesca. Tardienta y Huesca en ancho estándar, separado de los regionales de ancho ibérico.	-
+050-norte	AV+MD	2026-12-16	Sants, Girona, Figueres-Vilafant y límite con la concesión del Pertús. Queda fuera el trayecto de LFP.	-
+080-sur	AV+MD	2026-12-16	Chamartín, Segovia y Valladolid. Los trenes a Galicia se separan en Olmedo.	-
+982	AV	2026-12-16	Olmedo, Medina del Campo AV, Zamora, Puebla de Sanabria AV, A Gudiña y Ourense. Se deja pendiente el haz paralelo en Zamora.	-
+082	AV+MD	2026-12-16	Desde Ourense a Santiago por la 082 y los accesos 822. No se acredita la vía por O Carballiño por proximidad.	-
+822-norte	AV+MD	2026-12-16	Entre A Coruña y Santiago en orden inverso en la ficha del Eje Atlántico, por Cerceda y Ordes.	-
+850	AV+MD	2026-12-16	Urzáiz, Redondela AV, Pontevedra, Vilagarcía y Santiago. Se retiene el paralelo con la 828.	-
+842	AV	2026-12-16	Enlace de Conxo entre los dos ejes de Galicia, separado de las rutas con parada en Santiago.	-
+600	AV+MD	2026-12-16	Nord, Sagunt, Castelló, costa de Tarragona y enlace con Camp. Se separa el extremo paralelo con la 300.	-
+300-sur	AV+MD	2026-12-16	València, Xàtiva, La Encina, Villena y Alacant por línea convencional, separado de las líneas 042 y 600.	-
+984	AV+MD	2026-12-16	León, variante de Pajares 984, La Pola, Uviéu y Gijón. Los accesos 130 se cuentan una sola vez. Queda fuera la rampa por La Robla.	-
+190	AV	2026-12-16	Desde Medina AV hacia Arroyo de la Golosa por el cambiador. La ficha de enlace no tiene códigos de estación propios.	-
+100	AV+MD	2026-12-16	De Chamartín por Pinar, Ávila y Medina a Valladolid y de Burgos por Miranda y Vitoria a Irún. No se cuentan las prolongaciones de esas vías entre Valladolid y Burgos.	17000:10600,11014:11600
+910	MD	2026-12-16	Príncipe Pío, Aravaca, Pozuelo, Las Rozas y Pinar. Se conservan las diferencias de paradas de Cercanías de la ficha en la tabla de anclajes.	-
+900	AV+MD	2026-12-16	Atocha Cercanías, Recoletos, Nuevos Ministerios y Chamartín. El nodo del visor integra los códigos de Atocha. Solo se contrasta el primer túnel.	-
+120	AV+MD	2026-12-16	Medina del Campo, Campillo, Cantalapiedra, Gomecello, Salamanca y La Alamedilla. Se distingue la ruta de Ávila.	-
+122	MD	2026-12-16	Desde Ávila por Crespos, Peñaranda y Villar de Gallimazo a Salamanca. Las agujas de entrada y La Alamedilla se cotejan aparte.	-
+160	AV+MD	2026-12-16	Palencia, Aguilar, Reinosa, Torrelavega y Santander, 22 códigos concordantes en orden.	-
+700	AV+MD	2026-12-16	Casetas, Castejón, Logroño, Miranda y Bilbao. La salida de Zaragoza por Utebo se contrasta con la 200.	-
+710	AV+MD	2026-12-16	Dos fichas consecutivas entre Castejón y Altsasu, con el mismo código de Pamplona. Se separa la conexión directa a Vitoria.	-
+712	AV+MD	2026-12-16	Enlace de Altsasu entre B1120 y B8000, fuera de la estación. Solo se miden las celdas concordantes con la ficha de enlace.	-
+300-centro	AV+MD	2026-12-16	Atocha, Aranjuez, Alcázar, Albacete y La Encina. Estudio separado del trazado nuevo entre Albacete y Chinchilla.	-
+300-xativa	AV+MD	2026-12-16	De La Encina a Xàtiva y València en sentido inverso al de la ficha de Alacant. Se deduplica el tramo también incluido en 300-sur.	-
+330	MD	2026-12-16	Desde La Encina por Caudete, Villena y Elda a Alacant. El primer tramo es la ficha de enlace. El resto coincide con 300-sur.	-
+400	AV+MD	2026-12-16	Alcázar, Manzanares, Linares y Córdoba, y el acceso de Los Naranjos a Sevilla y Cádiz. Se aparta el recorrido Córdoba–Los Naranjos.	60400:50500,B5101:51405
+402	MD	2026-12-16	Jaén y Mengíbar, en sentido inverso. La entrada a Espelúy desde A5031 queda en la 400.	-
+410	AV+MD	2026-12-16	De Linares-Baeza a Moreda por Jódar y Cabra del Santo Cristo. Se retiene la continuación hacia Almería.	50300:56100
+416	AV+MD	2026-12-16	Granada, Iznalloz y Moreda en orden inverso. Se separa el baipás de la 414.	-
+440	AV+MD	2026-12-16	De Los Naranjos a Huelva, con Benacazón, La Palma del Condado y San Juan del Puerto. El acceso de Santa Justa figura en la 400.	-
+520	AV+MD	2026-12-16	Desde Mérida por Aljucén hasta el acceso de La Isla y llegada a Badajoz. El paralelo de Montijo se retiene hasta distinguir las plataformas.	37500:B3750,B3760:37606
+522	MD	2026-12-16	Manzanares, Daimiel, Almagro y Ciudad Real con cuatro códigos en orden.	-
+500	AV+MD	2026-12-16	De Planetario por Talavera y Monfragüe a Casa de la Torre. Solo se mide el acceso de Atocha representado en la primera ficha.	-
+530	AV+MD	2026-12-16	Salida de Monfragüe por El Chaparral y San Esteban hacia Plasencia. Separada de los directos de la 534.	-
+534	AV+MD	2026-12-16	De B3500 a 03500 por la conexión de El Chaparral a Arroyo de la Herrera, sin entrar en Plasencia.	-
+026	AV+MD	2026-12-16	Plasencia, Cáceres, bifurcación de Granja y Badajoz por la vía nueva. Se separa el acceso a Mérida y se retienen los tramos con iguales extremos.	-
+510	AV+MD	2026-12-16	Ramal desde Granja-Las Encinas por Aljucén a Mérida, separado del recorrido directo entre Cáceres y Montijo.	-
+200-este	AV+MD	2026-12-16	De Casetas a Zaragoza por Utebo, en sentido inverso. Se retiene la continuidad por el Jalón.	70800:04040
+210	MD	2026-12-16	Desde Vila-seca por Tarragona, Altafulla y Torredembarra a Sant Vicenç. Se retiene el tramo desde Reus.	B7510:71600
+200-costa	MD	2026-12-16	Vía de Vilanova entre Sant Vicenç y Barcelona-Sants. Los servicios directos de las obras por Vilafranca se estudian aparte.	-
+270	MD	2026-12-16	Sants, Passeig de Gràcia, Girona, Figueres y Portbou. Los 27 códigos se presentan en el mismo orden. No se incluye la continuación a Francia.	-
+632	MD	2026-12-16	Enlace de La Feredat a Vila-seca entre B5410 y B7510, con salida separada hacia Camp.	-

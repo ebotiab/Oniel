@@ -25,3 +25,34 @@ eje	línea_oniel
 190	enlace-medina-av-salamanca
 600	valencia-castello-tarragona
 300-sur	valencia-xativa-alicante
+100	madrid-avila-valladolid burgos-miranda-vitoria vitoria-irun
+910	enlace-principe-pio-pinar
+900	enlace-atocha-chamartin
+120	medina-del-campo-salamanca avila-salamanca
+122	avila-salamanca
+130	leon-oviedo-gijon
+160	palencia-santander
+170	enlace-soto-de-cerrato
+700	zaragoza-castejon-logrono logrono-miranda miranda-bilbao
+710	castejon-pamplona pamplona-altsasu
+712	enlace-altsasu-vitoria
+300-centro	convencional-madrid-alcazar-cordoba alcazar-albacete
+300-xativa	alcazar-albacete valencia-xativa-alicante
+330	enlace-la-encina-caudete valencia-xativa-alicante
+400	convencional-madrid-alcazar-cordoba sevilla-cadiz sevilla-huelva
+402	espeluy-jaen
+410	linares-baeza-moreda-granada
+416	linares-baeza-moreda-granada
+440	sevilla-huelva
+520	ramal-merida enlace-aljucen-la-garrovilla lav-plasencia-badajoz
+522	manzanares-ciudad-real
+500	convencional-madrid-alcazar-cordoba madrid-plasencia monfrague-caceres
+530	madrid-plasencia lav-plasencia-badajoz
+534	enlace-el-chaparral-arroyo-de-la-herrera
+026	lav-plasencia-badajoz
+510	ramal-merida
+200-este	zaragoza-castejon-logrono
+210	tarragona-barcelona
+200-costa	tarragona-barcelona
+270	barcelona-girona-portbou
+632	tarragona-barcelona

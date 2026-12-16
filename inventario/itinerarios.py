@@ -44,9 +44,10 @@ class Rule:
     def applies(self, stops):
         if self.condition == "-":
             return True
-        if self.condition[:1] not in ("+", "-") or len(self.condition) < 2:
+        conditions = self.condition.split("&")
+        if any(c[:1] not in ("+", "-") or len(c) < 2 for c in conditions):
             raise ValueError(f"Condición desconocida {self.condition}")
-        return (self.condition[1:] in stops) == self.condition.startswith("+")
+        return all((c[1:] in stops) == c.startswith("+") for c in conditions)
 
     def travel(self, axes, stops):
         labels = self.axes.split()

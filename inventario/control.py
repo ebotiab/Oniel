@@ -51,6 +51,21 @@ def official_key(code):
     return ALIASES.get(code, code)
 
 
+# La marca Intercity del fichero incluye Alvia y servicios por red convencional.
+# Solo se incorpora al grupo AV si la ruta declarada usa un tramo de alta velocidad.
+FAST_LINES = frozenset("010 026 030 036 040 042 046 050 080 082 084 982 984".split())
+
+
+def scope_for(group, path):
+    if group != "IC":
+        return group
+    if not path:
+        return "por determinar"
+    if FAST_LINES.intersection(leg.part.section.line for leg in path):
+        return "AV"
+    return "otra LD en estudio"
+
+
 def origin_data(asof, output, downloads=None):
     services, sources, duplicates = patterns(downloads)
     calls = {place for p in services for place in p.sequence}
@@ -71,9 +86,11 @@ def origin_data(asof, output, downloads=None):
             raise ValueError(f"Cercanías entre los servicios esperados {p.key}")
         legs, reason = itinerary(axes, rules, p.group, p.sequence, p.operator)
         current = any(d >= asof for d in p.dates)
+        scope = scope_for(p.group, legs)
         expected[p.key] = {
             "operador": p.operator,
             "grupo": p.group,
+            "ámbito": scope,
             "servicios": sorted(p.labels),
             "paradas": list(p.sequence),
             "fuentes": {k: dates_as_ranges(days) for k, days in p.days.items()},
@@ -90,7 +107,7 @@ def origin_data(asof, output, downloads=None):
         else:
             for leg in legs:
                 if current:
-                    parts[leg.part.key].add((p.group, 1 if leg.origin == leg.part.a else -1))
+                    parts[leg.part.key].add((scope, 1 if leg.origin == leg.part.a else -1))
     table(
         output,
         "catálogo",
@@ -155,7 +172,7 @@ def origin_data(asof, output, downloads=None):
             (
                 p.key,
                 p.operator,
-                p.group,
+                expected[p.key]["ámbito"],
                 p.sequence[0],
                 p.sequence[-1],
                 " ".join(sorted(p.labels)),
@@ -242,25 +259,43 @@ def parallels(network):
     }
 
 
+def review_parts(axis, limit):
+    """La cercanía al final de una ficha no acredita el tramo siguiente."""
+    if limit == "-":
+        return {s.part.key for s in axis.steps}
+    keys = set()
+    for interval in limit.split(","):
+        a, b = interval.split(":")
+        for leg in axis.cut(a, b):
+            if leg.part.key in keys:
+                raise ValueError(f"Se repite la zona revisada {interval} en {axis.key}")
+            keys.add(leg.part.key)
+    return keys
+
+
 def measure(axes, compared, seen, ambiguous):
     validated = {}
     for review in read_table("revisiones"):
         key = review["eje"]
         if key in validated or key not in axes:
             raise ValueError(f"Revisión duplicada o eje desconocido {key}")
-        validated[key] = review["ámbito"].split("+")
+        allowed = review["ámbito"].split("+")
+        if not set(allowed).issubset(axes[key].scope.split("+")):
+            raise ValueError(f"Ámbito de revisión ajeno al eje {key}")
+        validated[key] = allowed, review_parts(axes[key], review["intervalos"])
     lengths = defaultdict(list)
     checked = defaultdict(list)
     for x in compared:
         key = x["eje"]
         part = f"{x['sección']}:{x['desde']}-{x['hasta']}"
+        reviewed, extent = validated.get(key, ((), set()))
         accounted = []
         # En un haz paralelo la proximidad por sí sola puede contar dos veces
         # la misma plataforma o atribuir una vía de otro ancho a este servicio.
         x["tramos_con_iguales_extremos"] = ambiguous.get(x["sección"], [])
         for scope in axes[key].scope.split("+"):
             lengths[scope].append((x["sección"], x["desde"], x["hasta"]))
-            if scope not in validated.get(key, []) or x["tramos_con_iguales_extremos"]:
+            if scope not in reviewed or part not in extent or x["tramos_con_iguales_extremos"]:
                 continue
             directions = {d for group, d in seen[part] if scope in group.split("+")}
             if directions == {-1, 1}:
@@ -408,6 +443,11 @@ def compare(path, asof, output, material):
         "corte": str(asof),
         "día_del_visor": coverage["reference_date"],
         "patrones": len(services),
+        "ámbitos": dict(Counter(x["ámbito"] for x in expected.values())),
+        "ejes_con_algún_intervalo": len(
+            {x["eje"] for x in results if x["contrastado"] and x["medidos"]}
+        ),
+        "con_última_fecha_anterior": sum(max(p.dates) < asof for p in services),
         "estado_de_la_asignación": dict(Counter(x["asignación"] for x in expected.values())),
         "diferencias": dict(Counter(i[0] for i in mismatches)),
         "catálogo_en_estudio": totals,

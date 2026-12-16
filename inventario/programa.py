@@ -5,7 +5,7 @@ from __future__ import annotations
 import hashlib
 import itertools
 from collections import Counter, defaultdict
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import date, timedelta
 from pathlib import Path
 
@@ -20,6 +20,53 @@ BUS = frozenset(
 )
 TRANSFER = frozenset("35816 35817 35822 35824 35825 35832 35835 35845 17041 18170".split())
 PAT_DAYS = frozenset((date(2026, 12, 15), date(2026, 12, 16)))
+
+
+CASTELLDEFELS = frozenset(date(2026, 12, i) for i in range(15, 22))
+DIVERTED = frozenset("15032 15035 17050 17056 17501 17505 18093 18096".split())
+# No se deduce el tipo de tren del nombre del fichero ni de una estación.
+# El inventario guarda las claves de identificación, sin el horario de Cercanías.
+LOCAL = {
+    ("65411", "71500"): ("RT2", {str(i) for i in range(15210, 15226)}),
+    ("78400", "78500"): (
+        "RL3/RL4",
+        set("15609 15610 15613 15621 15630 15632 15633 15634 15635 15636 15638".split()),
+    ),
+    ("78400", "78600"): (
+        "RL4",
+        set(
+            "15620 15622 15623 15624 15625 15626 15627 15628 15629 15631 15632 15633 15634 15635".split()
+        ),
+    ),
+}
+
+
+def commuter(number, seq):
+    if len(seq) < 2:
+        return None
+    pair = tuple(sorted((seq[0], seq[-1])))
+    decision = LOCAL.get(pair)
+    if decision and number in decision[1]:
+        return decision[0]
+    return None
+
+
+def periods(train):
+    """Separa el calendario al cambiar el servicio sin crear días nuevos."""
+    if train.source == "renfe" and "71600" in train.sequence and "79400" in train.sequence:
+        for days in (train.dates & CASTELLDEFELS, train.dates - CASTELLDEFELS):
+            if days:
+                yield replace(train, dates=days)
+        return
+    yield train
+
+
+def without_end(seq, transfer, endpoint):
+    if seq[0] == endpoint:
+        return seq[seq.index(transfer) :]
+    if seq[-1] == endpoint:
+        return seq[: seq.index(transfer) + 1]
+    raise ValueError(f"No se reconoce el extremo del transbordo en {transfer}")
 
 
 @dataclass
@@ -54,6 +101,37 @@ def rail_portion(train: Train, stops):
     seq = national(train, stops)
     notes = []
     if train.source == "renfe":
+        if line := commuter(train.number, seq):
+            return (), [f"servicio de Cercanías contrastado {line}"]
+        if "73100" in seq and "78400" in seq:
+            seq = without_end(seq, "73100", "78400")
+            notes.append("R13/R14 en tren hasta La Plana-Picamoixons, lanzadera independiente")
+        if "71600" in seq and "79400" in seq and train.dates and train.dates <= CASTELLDEFELS:
+            if train.number in DIVERTED:
+                seq = tuple(n for n in seq if n != "71700")
+                notes.append("desvío por Vilafranca del Penedès del 15 al 21 de diciembre")
+            elif train.number in {"18084", "18189"}:
+                return (), ["prolongación de los regionales de Vinaròs incluida en 18054/18055"]
+            else:
+                seq = without_end(seq, "71600", "79400")
+                notes.append("Castelldefels, autobús y enlace de Cercanías después de Sant Vicenç")
+                if train.number in {"18054", "18055"}:
+                    if seq[0] == "65400":
+                        seq = ("65312", "65314", *seq)
+                    elif seq[-1] == "65400":
+                        seq = (*seq, "65314", "65312")
+                    else:
+                        raise ValueError("Revisar el paso por Tortosa")
+                    notes.append("Vinaròs y Ulldecona según el cuadro R16 de las obras")
+        if train.label == "Regional":
+            if train.number in {"17307"} or {"84101", "84103", "82100"}.intersection(seq):
+                return (), ["Soria–Madrid por carretera"]
+            if {"67200", "67011", "67017", "67020", "67013"}.intersection(seq):
+                return (), ["Zaragoza–Teruel–Sagunt por carretera"]
+            if {"70300", "70302", "70403", "70500", "70600", "70700"}.intersection(seq):
+                return (), ["autobús del Jalón o enlace en Cercanías"]
+        if train.number == "35800" and train.dates <= PAT_DAYS and seq == ("37200", "37300"):
+            return (), ["autobús de las 07:15 desde Ciudad Real"]
         if "05778" in seq:
             notes.append("acceso de León sin tren hasta La Asunción")
         if (
@@ -93,6 +171,11 @@ def rail_portion(train: Train, stops):
             notes.append("autobús Vigo–Guillarei, solo se cuenta el tren desde Guillarei")
         if train.number in {"00530", "00533"}:
             notes.append("contrastar el extremo de Irún con el aviso de septiembre")
+    if train.source == "rodalies":
+        if "73100" in seq and "78400" in seq:
+            notes.append("contradice el corte por obras de Les Borges el 24/12 o desde el 01/01")
+        if train.number in {"33552", "33577"} and train.dates <= CASTELLDEFELS:
+            notes.append("fragmento de un servicio desviado por Vilafranca")
     seq = rail_codes(seq)
     if len(set(seq)) != len(seq):
         notes.append("dependencia repetida en la secuencia")
@@ -131,7 +214,7 @@ def patterns(downloads: Path | None = None):
             check_zafra(grouped)
         days = set()
         numbers = set()
-        for train in grouped:
+        for train in itertools.chain.from_iterable(map(periods, grouped)):
             seq, notes = rail_portion(train, stations)
             if not seq:
                 for note in notes:

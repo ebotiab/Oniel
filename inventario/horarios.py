@@ -216,7 +216,16 @@ def combine(trains: list[Train], issues: Counter) -> list[Train]:
             competing = {t.sequence[0] for t in group} >= {"06006", "61307"} or {
                 t.sequence[-1] for t in group
             } >= {"06006", "61307"}
-            if disconnected or competing:
+            # Las ofertas 38123 y 14123 del 15 de diciembre figuran con
+            # salidas de Villena distintas. Mezclarlos colocaría Sant Vicent
+            # Centre antes de Novelda. Se informa la colisión, sin corregir
+            # arbitrariamente ninguna de las dos horas.
+            conflicting = (
+                main.source == "renfe"
+                and main.number in {"38123", "14123"}
+                and len({c.departure for t in group for c in t.calls if c.stop == "60902"}) > 1
+            )
+            if disconnected or competing or conflicting:
                 issues["días con ramas incompatibles para un mismo número"] += len(days)
                 for t in maximal:
                     merged.append(

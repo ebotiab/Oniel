@@ -219,5 +219,117 @@
     "consulta": "2026-12-16T11:35:29+01:00",
     "sha256": "c0690241f2d4ad9c3934219eda8da5fe53bb2e4f9f5e72bc7faccd5396ade24b",
     "licencia": "Solo consulta. No se redistribuye el documento."
+  },
+  "mapa-lleida": {
+    "autor": "Generalitat de Catalunya",
+    "uso": "Ámbito de los servicios de Rodalia de Lleida.",
+    "origen": "https://rodalies.gencat.cat/web/.content/00_home/04_mapes/2024_04_Mapa_Rodalia-Lleida-no-zones.pdf",
+    "consulta": "2026-12-16T12:26:45+01:00",
+    "sha256": "7e5e1e516fa5dd88b07a027f69c8554250b57a40aed40dba8b67550c1cb5b3c8",
+    "licencia": "Solo consulta. No se redistribuye el documento."
+  },
+  "mapa-tarragona": {
+    "autor": "Generalitat de Catalunya",
+    "uso": "Red de Rodalia del Camp de Tarragona y regionales por Salou-Port Aventura.",
+    "origen": "https://rodalies.gencat.cat/web/.content/00_home/04_mapes/2024_4_Mapa_Rodalia-Tarragona-no-zones.pdf",
+    "consulta": "2026-12-16T12:28:39+01:00",
+    "sha256": "428bb1631516c3c77b6a16b2cb94d242ab14639985408a8d1fe4607ddb67efa6",
+    "licencia": "Solo consulta. No se redistribuye el documento."
+  },
+  "rl3": {
+    "autor": "Generalitat de Catalunya",
+    "uso": "Fichas del servicio de Rodalia de Lleida a Cervera.",
+    "origen": "https://rodalies.gencat.cat/ca/sobre-rodalies/linies-i-estacions/servei_regionals/linia-rl3/",
+    "consulta": "2026-12-16T12:26:45+01:00",
+    "sha256": "57583548ea12c82384ff466ae216bee2cb77f217cb0dca2cb0af965935dec087",
+    "licencia": "Solo consulta. No se redistribuye el documento."
+  },
+  "rl4": {
+    "autor": "Generalitat de Catalunya",
+    "uso": "Servicio de Rodalia entre Lleida y Manresa.",
+    "origen": "https://rodalies.gencat.cat/ca/sobre-rodalies/linies-i-estacions/servei_regionals/linea-rl4/",
+    "consulta": "2026-12-16T12:26:45+01:00",
+    "sha256": "6de7f1fe6d58d9c4a98924b12eccc245654df795bf78851a7c6b7fe140570630",
+    "licencia": "Solo consulta. No se redistribuye el documento."
+  },
+  "rl34": {
+    "autor": "Generalitat de Catalunya",
+    "uso": "Cuadro de servicios de las líneas RL3 y RL4.",
+    "origen": "https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/RL3RL4.pdf",
+    "consulta": "2026-12-16T12:29:37+01:00",
+    "sha256": "9128943cecf9cf5d5ac8c5b1a45a3df452f55735692d42b98b2a8db5badfc3ef",
+    "licencia": "Solo consulta. No se redistribuye el documento."
+  },
+  "castelldefels": {
+    "autor": "Generalitat de Catalunya",
+    "uso": "Del 15 al 21 de diciembre, autobús Sant Vicenç de Calders–El Prat con enlace de Cercanías.",
+    "origen": "https://rodalies.gencat.cat/web/.content/01_Actualitat/2026/12_05_Castelldefels/PAT_296-26-CASTELLDEFELS_CARTELL-REG.pdf",
+    "consulta": "2026-12-16T12:29:34+01:00",
+    "sha256": "ccf549ca18de449c24d00917b346cd74a0e0f71b5f510b6b35bd18e1843d5e80",
+    "licencia": "Solo consulta. No se redistribuye el documento."
+  },
+  "r13-r14": {
+    "autor": "Generalitat de Catalunya",
+    "uso": "Transbordo en La Plana-Picamoixons y Les Borges Blanques.",
+    "origen": "https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/R13R14.pdf",
+    "consulta": "2026-12-16T12:29:38+01:00",
+    "sha256": "22039136f9f10675b469d5d6f310bd3bf010a863e3451268df447c5d1ac4f4c1",
+    "licencia": "Solo consulta. No se redistribuye el documento."
+  },
+  "r15": {
+    "autor": "Generalitat de Catalunya",
+    "uso": "Ocho servicios por Vilafranca, con la numeración del plan temporal.",
+    "origen": "https://rodalies.gencat.cat/web/.content/01_Actualitat/2026/12_05_Castelldefels/R15-A3-a-partir-de-15.12.26-PAT-CASTELLDEFELS.pdf",
+    "consulta": "2026-12-16T12:29:34+01:00",
+    "sha256": "048d543a589998755527a8a9cbcd5cc9f5ab029eb4e16e4fee8162590651b0e3",
+    "licencia": "Solo consulta. No se redistribuye el documento."
+  },
+  "r16": {
+    "autor": "Generalitat de Catalunya",
+    "uso": "Recorrido de los trenes de Vinaròs por Tortosa y Sant Vicenç de Calders durante las obras.",
+    "origen": "https://rodalies.gencat.cat/web/.content/01_Actualitat/2026/12_05_Castelldefels/R16-A3-a-partir-de-15.12.26-PAT-CASTELLDEFELS.pdf",
+    "consulta": "2026-12-16T12:29:34+01:00",
+    "sha256": "1c758045d54c3f5eaa45f23b6c141ef47e89eacb0fd6a81347a5aa21f43c4b39",
+    "licencia": "Solo consulta. No se redistribuye el documento."
+  },
+  "caspe": {
+    "autor": "Renfe",
+    "uso": "Seis trenes directos de la línea de Caspe cambian de recorrido del 15 al 21 de diciembre.",
+    "origen": "https://grupo.renfe.com/es/es/sala-de-prensa/avisos/2026/diciembre/modificaciones-trazado-horarias-linea-zaragoza-caspe-barcelona",
+    "consulta": "2026-12-16T11:35:26+01:00",
+    "sha256": "50ccaa98312eb4d20a2421664742e72744e8606f5c2716e502544cdba0fc883e",
+    "licencia": "Solo consulta. No se redistribuye el documento."
+  },
+  "soria": {
+    "autor": "Renfe",
+    "uso": "Soria – Madrid íntegramente por carretera.",
+    "origen": "https://grupo.renfe.com/es/es/sala-de-prensa/avisos/2025/abril/pat-soria-madrid",
+    "consulta": "2026-12-16T12:52:18+01:00",
+    "sha256": "316d7e685c12f70f71a8951ee4f3ded49366c1e652ca1f490e44f668807ac2d8",
+    "licencia": "Solo consulta. No se redistribuye el documento."
+  },
+  "jalón": {
+    "autor": "Renfe",
+    "uso": "Interrupción entre Guadalajara y Plasencia de Jalón. Lanzadera de Baides.",
+    "origen": "https://grupo.renfe.com/es/es/sala-de-prensa/avisos/2025/abril/pat-zaragoza-guadalajara",
+    "consulta": "2026-12-16T12:52:18+01:00",
+    "sha256": "99f9275807c6d854b5c22d7449e25b2014764e0f9de7a4616607e79521494a34",
+    "licencia": "Solo consulta. No se redistribuye el documento."
+  },
+  "teruel": {
+    "autor": "Renfe",
+    "uso": "Autobuses incluidos los servicios València – Zaragoza y enlaces en Calamocha y Cariñena.",
+    "origen": "https://grupo.renfe.com/es/es/sala-de-prensa/avisos/2026/febrero/pat-zaragoza-teruel-sagunto-y-c5-valencia",
+    "consulta": "2026-12-16T11:35:32+01:00",
+    "sha256": "9563c4d882f2b1eb758f626a88ae594fc9f18edcb3638806ed1b7f489ad1d905",
+    "licencia": "Solo consulta. No se redistribuye el documento."
+  },
+  "refuerzo-teruel": {
+    "autor": "Renfe",
+    "uso": "El aviso 470390 de la C5 enlaza con el mismo plan de transporte. La clasificación de los regionales sigue la nota específica de Renfe.",
+    "origen": "https://gtfsrt.renfe.com/alerts.json",
+    "consulta": "2026-12-16T12:53:16+01:00",
+    "sha256": "90db5cb4e1c2d1d99d7d7afb342e498f62487fbe5a1e28231f8ed63ae1a098a2",
+    "licencia": "Solo consulta. No se redistribuye el documento."
   }
 }
