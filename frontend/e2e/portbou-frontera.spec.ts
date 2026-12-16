@@ -50,3 +50,20 @@ for (const [id, ancho, bloqueo, operador, cuenta] of accesos) {
     }
   })
 }
+
+test('Cerbère aparece una sola vez entre los destinos de Portbou', async ({ page }) => {
+  await page.goto('/nodo/portbou')
+  const lista = page.getByTestId('lista-destinos')
+  await expect(lista).toBeAttached()
+  const asa = page.getByRole('button', { name: 'Ampliar el panel' })
+  if (await asa.isVisible()) await asa.click()
+  const abrir = page.getByTestId('destinos-ver-todos')
+  if (await abrir.isVisible()) await abrir.click()
+  const destino = lista.locator('li').filter({ hasText: 'Cerbère' })
+  if (cobertura.reference_date === '2026-12-18') {
+    await expect(destino).toHaveCount(1)
+    await expect(destino).toContainText('12 trenes')
+    await expect(destino).toContainText('Regional')
+    await expect(destino).toContainText('TER')
+  }
+})

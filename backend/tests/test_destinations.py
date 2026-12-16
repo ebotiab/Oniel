@@ -77,3 +77,19 @@ def test_a_destination_outside_the_network_is_named_by_its_stop() -> None:
     assert (badajoz.node_id, badajoz.stop_id, badajoz.name) == (None, "37606", "Badajoz")
     # una salida pasada la medianoche del día de servicio se marca
     assert badajoz.last_departure == "01:00 (+1)"
+
+
+def test_cerbere_es_un_destino_aunque_se_llegue_por_dos_anchos() -> None:
+    ter = _stop(
+        "86960", "cerbère", 72360, node=False, stop_id="87785006", operator="sncf", product="TER"
+    )
+    regional = _stop("15900", "cerbère", 31920, node=False, stop_id="79316", product="Regional")
+    for stops in ([ter, regional], [regional, ter]):
+        (dest,) = group_destinations(stops)
+        assert dest.stop_id == "79316" and dest.node_id is None
+        assert dest.name == "Cerbère" and dest.trains == 2
+        assert dest.products == ["Regional", "TER"]
+        assert {o.operator_id: o.trains for o in dest.operators} == {"renfe": 1, "sncf": 1}
+        assert (dest.first_departure, dest.last_departure) == ("08:52", "20:06")
+    other = _stop("otro", "cerbère", 39720, node=False, stop_id="distinto")
+    assert len(group_destinations([ter, other])) == 2
