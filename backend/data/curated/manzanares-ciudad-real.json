@@ -108,6 +108,14 @@
   },
   "route_overrides": [
     {
+      "id": "refuerzos-ciudad-real-diciembre-2026",
+      "description": "Los días 15 y 16 de diciembre de 2026 hay cuatro Avant de refuerzo por sentido entre Madrid-Atocha Cercanías y Ciudad Real, sin paradas comerciales intermedias. Las posiciones de Renfe sitúan el 35816 y el 35817 en la red convencional. Se cuenta el tramo de Manzanares a Ciudad Real por Daimiel y Almagro. El enlace con Puertollano se hace por carretera.",
+      "consecutive_stop_ids": ["18000", "37200"],
+      "from_stop_id": "18000",
+      "to_stop_id": "37200",
+      "trip_ids": ["3581612026-12-15", "3581712026-12-15", "3582212026-12-15", "3582412026-12-15", "3582512026-12-15", "3583212026-12-15", "3583512026-12-15", "3584512026-12-15"]
+    },
+    {
       "id": "atocha-cercanias-ciudad-real-por-manzanares",
       "description": "Intercity y Alvia Madrid-Atocha Cercanías – Andalucía con horarios válidos del 8 al 15 de noviembre de 2026, los publicados por Renfe tras la interrupción de la alta velocidad en Urda. Con parada en Ciudad Real: llegan de Madrid por la línea convencional hasta Manzanares, recorren esta línea entera sin parar en Daimiel ni en Almagro y siguen desde Ciudad Real por la alta velocidad. Por esta línea se resuelven entre Madrid y Ciudad Real, entrando por Manzanares.",
       "consecutive_stop_ids": ["18000", "37200", "50500"],

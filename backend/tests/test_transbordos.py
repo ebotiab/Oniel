@@ -141,6 +141,26 @@ def test_el_fichero_de_diciembre_conserva_los_trenes_y_separa_los_autobuses() ->
     assert "37300" in today["18330"] and "37300" in today["18331"]
     assert today["00530"][-1] == "11600" and today["00533"][0] == "11600"
 
+    # Dos días de refuerzos por Alcázar y Manzanares, en ambos sentidos.
+    # Ni una parada comercial en el enlace ni el autobús a Puertollano.
+    outward = {"35816", "35822", "35824", "35832"}
+    inward = {"35817", "35825", "35835", "35845"}
+    for line in ("convencional-madrid-alcazar-cordoba", "manzanares-ciudad-real"):
+        network = load_network_spec(DATA_DIR / f"curated/{line}.json")
+        days: set[tuple[dt.date, str]] = set()
+        for train in feed.trips.values():
+            rule = route_for_trip(network, train)
+            if rule is None or rule.override.id != "refuerzos-ciudad-real-diciembre-2026":
+                continue
+            assert train.product == "Avant"
+            expected = ["18000", "37200"] if train.train_number in outward else ["37200", "18000"]
+            assert [s.stop_id for s in train.stop_times] == expected
+            assert [rule.first_stop_id, rule.last_stop_id] == expected
+            for service_day in feed.service_dates[train.service_id]:
+                assert (service_day, train.train_number) not in days
+                days.add((service_day, train.train_number))
+        assert days == {(dt.date(2026, 12, d), n) for d in (15, 16) for n in outward | inward}
+
     # El transbordo a la R2 no es un tren regional. Ocho trenes directos
     # siguen por el interior sin pasar por Vilanova.
     coast = load_network_spec(TARRAGONA_BARCELONA_SPEC)
