@@ -1,0 +1,287 @@
+{
+  "commit": "eaf0d20dde2323eab3aedda76d991b593d24f170",
+  "consultado": "2026-12-16T22:40:31.266Z",
+  "checks": [
+    {
+      "date": "2026-12-15",
+      "id": "enlace-blancales-yeles:bif-blancales:bif-yeles",
+      "trains": [
+        [
+          "03982",
+          true,
+          "10:54",
+          "10:55"
+        ],
+        [
+          "03981",
+          false,
+          "19:09",
+          "19:10"
+        ]
+      ],
+      "links": {}
+    },
+    {
+      "date": "2026-12-18",
+      "id": "enlace-blancales-yeles:bif-blancales:bif-yeles",
+      "trains": [
+        [
+          "03982",
+          true,
+          "10:54",
+          "10:55"
+        ],
+        [
+          "03981",
+          false,
+          "19:09",
+          "19:10"
+        ]
+      ],
+      "links": {
+        "lav-madrid-valencia:bif-blancales:valdemoro-av": [
+          [
+            "03982",
+            false,
+            "10:53",
+            "10:54"
+          ],
+          [
+            "03981",
+            true,
+            "19:10",
+            "19:11"
+          ]
+        ],
+        "lav-madrid-sevilla:bif-yeles:bif-la-sagra": [
+          [
+            "03982",
+            true,
+            "10:55",
+            "11:00"
+          ],
+          [
+            "03981",
+            false,
+            "19:03",
+            "19:09"
+          ]
+        ],
+        "lav-madrid-valencia:bif-torrejon-de-velasco:bif-blancales": [],
+        "lav-madrid-sevilla:bif-torrejon-de-velasco:bif-yeles": []
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "id": "enlace-blancales-yeles:bif-blancales:bif-yeles",
+      "trains": [
+        [
+          "03982",
+          true,
+          "10:54",
+          "10:55"
+        ],
+        [
+          "03981",
+          false,
+          "19:09",
+          "19:10"
+        ]
+      ],
+      "links": {}
+    },
+    {
+      "date": "2026-12-20",
+      "id": "enlace-blancales-yeles:bif-blancales:bif-yeles",
+      "trains": [
+        [
+          "03982",
+          true,
+          "10:54",
+          "10:55"
+        ],
+        [
+          "03981",
+          false,
+          "19:09",
+          "19:10"
+        ]
+      ],
+      "links": {}
+    },
+    {
+      "date": "2026-12-25",
+      "id": "enlace-blancales-yeles:bif-blancales:bif-yeles",
+      "trains": [
+        [
+          "03982",
+          true,
+          "10:54",
+          "10:55"
+        ],
+        [
+          "03981",
+          false,
+          "19:09",
+          "19:10"
+        ]
+      ],
+      "links": {}
+    },
+    {
+      "date": "2027-01-24",
+      "id": "enlace-blancales-yeles:bif-blancales:bif-yeles",
+      "trains": [
+        [
+          "03982",
+          true,
+          "10:54",
+          "10:55"
+        ],
+        [
+          "03981",
+          false,
+          "19:09",
+          "19:10"
+        ]
+      ],
+      "links": {}
+    }
+  ],
+  "cierres": [
+    {
+      "date": "2026-12-18",
+      "start": "00:00",
+      "end": "23:59",
+      "segment_id": "enlace-blancales-yeles:bif-blancales:bif-yeles",
+      "trenes": [
+        "03981",
+        "03982"
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "start": "10:50",
+      "end": "11:00",
+      "segment_id": "enlace-blancales-yeles:bif-blancales:bif-yeles",
+      "trenes": [
+        "03982"
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "start": "19:05",
+      "end": "19:15",
+      "segment_id": "enlace-blancales-yeles:bif-blancales:bif-yeles",
+      "trenes": [
+        "03981"
+      ]
+    }
+  ],
+  "rutas": [
+    {
+      "from": "cuenca-fernando-zobel",
+      "to": "ciudad-real",
+      "date": "2026-12-18",
+      "scenario": "",
+      "recorridos": [
+        [
+          296.9,
+          [
+            "lav-madrid-valencia",
+            "lav-madrid-sevilla"
+          ]
+        ],
+        [
+          370.3,
+          [
+            "lav-madrid-valencia",
+            "lav-albacete-alicante",
+            "alcazar-albacete",
+            "convencional-madrid-alcazar-cordoba",
+            "manzanares-ciudad-real"
+          ]
+        ]
+      ]
+    },
+    {
+      "from": "cuenca-fernando-zobel",
+      "to": "ciudad-real",
+      "date": "2026-12-18",
+      "scenario": "c~enlace-blancales-yeles:bif-blancales:bif-yeles",
+      "recorridos": [
+        [
+          370.3,
+          [
+            "lav-madrid-valencia",
+            "lav-albacete-alicante",
+            "alcazar-albacete",
+            "convencional-madrid-alcazar-cordoba",
+            "manzanares-ciudad-real"
+          ]
+        ],
+        [
+          448.2,
+          [
+            "lav-madrid-valencia",
+            "lav-madrid-sevilla",
+            "convencional-madrid-alcazar-cordoba",
+            "manzanares-ciudad-real"
+          ]
+        ]
+      ]
+    },
+    {
+      "from": "ciudad-real",
+      "to": "cuenca-fernando-zobel",
+      "date": "2026-12-18",
+      "scenario": "",
+      "recorridos": [
+        [
+          296.9,
+          [
+            "lav-madrid-sevilla",
+            "lav-madrid-valencia"
+          ]
+        ],
+        [
+          370.3,
+          [
+            "manzanares-ciudad-real",
+            "convencional-madrid-alcazar-cordoba",
+            "alcazar-albacete",
+            "lav-albacete-alicante",
+            "lav-madrid-valencia"
+          ]
+        ]
+      ]
+    },
+    {
+      "from": "ciudad-real",
+      "to": "cuenca-fernando-zobel",
+      "date": "2026-12-18",
+      "scenario": "c~enlace-blancales-yeles:bif-blancales:bif-yeles",
+      "recorridos": [
+        [
+          370.3,
+          [
+            "manzanares-ciudad-real",
+            "convencional-madrid-alcazar-cordoba",
+            "alcazar-albacete",
+            "lav-albacete-alicante",
+            "lav-madrid-valencia"
+          ]
+        ],
+        [
+          448.2,
+          [
+            "manzanares-ciudad-real",
+            "convencional-madrid-alcazar-cordoba",
+            "lav-madrid-sevilla",
+            "lav-madrid-valencia"
+          ]
+        ]
+      ]
+    }
+  ]
+}

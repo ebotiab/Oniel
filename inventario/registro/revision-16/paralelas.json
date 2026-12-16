@@ -1,0 +1,561 @@
+[
+  {
+    "contrastado": [
+      "AV",
+      "MD"
+    ],
+    "desde": 0,
+    "destino": "B0110",
+    "desvío_m": 23.9,
+    "eje": "036",
+    "hasta": 31303,
+    "identificación": {
+      "alternativa": "044640010",
+      "ancho_mm": 1435,
+      "cota_de_distancia_m": 14.77,
+      "línea": "lav-antequera-granada",
+      "tramos": [
+        "lav-antequera-granada:bif-tocon:bif-la-chana"
+      ],
+      "ventaja_mínima_sobre_la_alternativa_m": 3.0
+    },
+    "intervalos": [
+      [
+        "140360080",
+        1359,
+        20032
+      ],
+      [
+        "140360080",
+        22122,
+        25548
+      ],
+      [
+        "140360080",
+        26348,
+        31267
+      ]
+    ],
+    "medidos": 27018,
+    "metros": 31303,
+    "origen": "B0109",
+    "referencias": [
+      "lav-antequera-granada:bif-tocon:bif-la-chana"
+    ],
+    "sección": "140360080",
+    "tramos_con_iguales_extremos": [
+      "044640010",
+      "140360080"
+    ]
+  },
+  {
+    "contrastado": [
+      "AV",
+      "MD"
+    ],
+    "desde": 0,
+    "destino": "62001",
+    "desvío_m": 8.6,
+    "eje": "046",
+    "hasta": 5687,
+    "identificación": {
+      "alternativa": "033360020",
+      "ancho_mm": 1435,
+      "cota_de_distancia_m": 3.95,
+      "línea": "lav-monforte-murcia",
+      "tramos": [
+        "lav-monforte-murcia:beniel:bif-el-regueron",
+        "lav-monforte-murcia:orihuela-miguel-hernandez:beniel"
+      ],
+      "ventaja_mínima_sobre_la_alternativa_m": 3.01
+    },
+    "intervalos": [
+      [
+        "130460050",
+        0,
+        597
+      ],
+      [
+        "130460050",
+        844,
+        4320
+      ],
+      [
+        "130460050",
+        5619,
+        5687
+      ]
+    ],
+    "medidos": 4141,
+    "metros": 5687,
+    "origen": "62002",
+    "referencias": [
+      "lav-monforte-murcia:beniel:bif-el-regueron",
+      "lav-monforte-murcia:orihuela-miguel-hernandez:beniel"
+    ],
+    "sección": "130460050",
+    "tramos_con_iguales_extremos": [
+      "033360020",
+      "130460050"
+    ]
+  },
+  {
+    "contrastado": [
+      "AV"
+    ],
+    "desde": 0,
+    "destino": "B3019",
+    "desvío_m": 4.1,
+    "eje": "982",
+    "hasta": 475,
+    "identificación": {
+      "alternativa": "068200025",
+      "ancho_mm": 1435,
+      "cota_de_distancia_m": 4.6,
+      "línea": "lav-olmedo-ourense",
+      "tramos": [
+        "lav-olmedo-ourense:zamora:bif-los-conforcos"
+      ],
+      "ventaja_mínima_sobre_la_alternativa_m": 3.17
+    },
+    "intervalos": [
+      [
+        "169820050",
+        0,
+        331
+      ]
+    ],
+    "medidos": 331,
+    "metros": 475,
+    "origen": "30200",
+    "referencias": [
+      "lav-olmedo-ourense:zamora:bif-los-conforcos"
+    ],
+    "sección": "169820050",
+    "tramos_con_iguales_extremos": [
+      "068200025",
+      "169820050"
+    ]
+  },
+  {
+    "contrastado": [
+      "AV",
+      "MD"
+    ],
+    "desde": 0,
+    "destino": "23015",
+    "desvío_m": 7.8,
+    "eje": "850",
+    "hasta": 4081,
+    "identificación": {
+      "alternativa": "068280003",
+      "ancho_mm": 1668,
+      "cota_de_distancia_m": 8.26,
+      "línea": "eje-atlantico",
+      "tramos": [
+        "eje-atlantico:portela:pontevedra-universidade",
+        "eje-atlantico:vilagarcia-de-arousa:portela"
+      ],
+      "ventaja_mínima_sobre_la_alternativa_m": 3.04
+    },
+    "intervalos": [
+      [
+        "068240027",
+        38,
+        4081
+      ]
+    ],
+    "medidos": 4043,
+    "metros": 4081,
+    "origen": "B2301",
+    "referencias": [
+      "eje-atlantico:portela:pontevedra-universidade",
+      "eje-atlantico:vilagarcia-de-arousa:portela"
+    ],
+    "sección": "068240027",
+    "tramos_con_iguales_extremos": [
+      "068240027",
+      "068280003"
+    ]
+  },
+  {
+    "contrastado": [
+      "AV",
+      "MD"
+    ],
+    "desde": 0,
+    "destino": "A6420",
+    "desvío_m": 2.9,
+    "eje": "600",
+    "hasta": 1586,
+    "identificación": {
+      "alternativa": "033000295",
+      "ancho_mm": 1668,
+      "cota_de_distancia_m": 3.43,
+      "línea": "valencia-castello-tarragona",
+      "tramos": [
+        "valencia-castello-tarragona:valencia-estacio-del-nord:valencia-joaquin-sorolla",
+        "valencia-castello-tarragona:valencia-joaquin-sorolla:valencia-la-font-de-sant-lluis"
+      ],
+      "ventaja_mínima_sobre_la_alternativa_m": 3.0
+    },
+    "intervalos": [
+      [
+        "036000005",
+        0,
+        1381
+      ],
+      [
+        "036000005",
+        1385,
+        1386
+      ],
+      [
+        "036000005",
+        1448,
+        1511
+      ],
+      [
+        "036000005",
+        1585,
+        1586
+      ]
+    ],
+    "medidos": 1446,
+    "metros": 1586,
+    "origen": "65000",
+    "referencias": [
+      "valencia-castello-tarragona:valencia-estacio-del-nord:valencia-joaquin-sorolla",
+      "valencia-castello-tarragona:valencia-joaquin-sorolla:valencia-la-font-de-sant-lluis"
+    ],
+    "sección": "036000005",
+    "tramos_con_iguales_extremos": [
+      "033000295",
+      "036000005"
+    ]
+  },
+  {
+    "contrastado": [
+      "AV",
+      "MD"
+    ],
+    "desde": 0,
+    "destino": "A6420",
+    "desvío_m": 126.5,
+    "eje": "300-sur",
+    "hasta": 1604,
+    "identificación": {
+      "alternativa": "036000005",
+      "ancho_mm": 1668,
+      "cota_de_distancia_m": 36.57,
+      "línea": "valencia-xativa-alicante",
+      "tramos": [
+        "valencia-xativa-alicante:valencia-estacio-del-nord:alfafar-benetusser"
+      ],
+      "ventaja_mínima_sobre_la_alternativa_m": 3.36
+    },
+    "intervalos": [
+      [
+        "033000295",
+        0,
+        1483
+      ]
+    ],
+    "medidos": 1483,
+    "metros": 1604,
+    "origen": "65000",
+    "referencias": [
+      "valencia-xativa-alicante:valencia-estacio-del-nord:alfafar-benetusser"
+    ],
+    "sección": "033000295",
+    "tramos_con_iguales_extremos": [
+      "033000295",
+      "036000005"
+    ]
+  },
+  {
+    "contrastado": [
+      "AV",
+      "MD"
+    ],
+    "desde": 0,
+    "destino": "18001",
+    "desvío_m": 148.2,
+    "eje": "900",
+    "hasta": 1901,
+    "identificación": {
+      "alternativa": "033000010",
+      "ancho_mm": 1668,
+      "cota_de_distancia_m": 21.75,
+      "línea": "enlace-atocha-chamartin",
+      "tramos": [
+        "enlace-atocha-chamartin:madrid-puerta-de-atocha:madrid-recoletos",
+        "enlace-atocha-chamartin:madrid-recoletos:madrid-nuevos-ministerios"
+      ],
+      "ventaja_mínima_sobre_la_alternativa_m": 3.25
+    },
+    "intervalos": [
+      [
+        "039000010",
+        134,
+        1901
+      ]
+    ],
+    "medidos": 1767,
+    "metros": 1901,
+    "origen": "18000",
+    "referencias": [
+      "enlace-atocha-chamartin:madrid-puerta-de-atocha:madrid-recoletos",
+      "enlace-atocha-chamartin:madrid-recoletos:madrid-nuevos-ministerios"
+    ],
+    "sección": "039000010",
+    "tramos_con_iguales_extremos": [
+      "033000010",
+      "039000010"
+    ]
+  },
+  {
+    "contrastado": [
+      "AV",
+      "MD"
+    ],
+    "desde": 1901,
+    "destino": "18002",
+    "desvío_m": 10.4,
+    "eje": "900",
+    "hasta": 4653,
+    "identificación": {
+      "alternativa": "033000010",
+      "ancho_mm": 1668,
+      "cota_de_distancia_m": 10.87,
+      "línea": "enlace-atocha-chamartin",
+      "tramos": [
+        "enlace-atocha-chamartin:madrid-nuevos-ministerios:madrid-chamartin",
+        "enlace-atocha-chamartin:madrid-recoletos:madrid-nuevos-ministerios"
+      ],
+      "ventaja_mínima_sobre_la_alternativa_m": 45.73
+    },
+    "intervalos": [
+      [
+        "039000010",
+        1901,
+        4653
+      ]
+    ],
+    "medidos": 2752,
+    "metros": 2752,
+    "origen": "18001",
+    "referencias": [
+      "enlace-atocha-chamartin:madrid-nuevos-ministerios:madrid-chamartin",
+      "enlace-atocha-chamartin:madrid-recoletos:madrid-nuevos-ministerios"
+    ],
+    "sección": "039000010",
+    "tramos_con_iguales_extremos": [
+      "033000010",
+      "039000010"
+    ]
+  },
+  {
+    "contrastado": [
+      "AV",
+      "MD"
+    ],
+    "desde": 4653,
+    "destino": "17000",
+    "desvío_m": 248.8,
+    "eje": "900",
+    "hasta": 7854,
+    "identificación": {
+      "alternativa": "033000010",
+      "ancho_mm": 1668,
+      "cota_de_distancia_m": 29.45,
+      "línea": "enlace-atocha-chamartin",
+      "tramos": [
+        "enlace-atocha-chamartin:madrid-nuevos-ministerios:madrid-chamartin"
+      ],
+      "ventaja_mínima_sobre_la_alternativa_m": 3.17
+    },
+    "intervalos": [
+      [
+        "039000010",
+        4653,
+        7637
+      ]
+    ],
+    "medidos": 2984,
+    "metros": 3201,
+    "origen": "18002",
+    "referencias": [
+      "enlace-atocha-chamartin:madrid-nuevos-ministerios:madrid-chamartin"
+    ],
+    "sección": "039000010",
+    "tramos_con_iguales_extremos": [
+      "033000010",
+      "039000010"
+    ]
+  },
+  {
+    "contrastado": [
+      "AV",
+      "MD"
+    ],
+    "desde": 0,
+    "destino": "65000",
+    "desvío_m": 126.5,
+    "eje": "300-xativa",
+    "hasta": 1604,
+    "identificación": {
+      "alternativa": "036000005",
+      "ancho_mm": 1668,
+      "cota_de_distancia_m": 36.57,
+      "línea": "valencia-xativa-alicante",
+      "tramos": [
+        "valencia-xativa-alicante:valencia-estacio-del-nord:alfafar-benetusser"
+      ],
+      "ventaja_mínima_sobre_la_alternativa_m": 3.36
+    },
+    "intervalos": [
+      [
+        "033000295",
+        0,
+        1483
+      ]
+    ],
+    "medidos": 1483,
+    "metros": 1604,
+    "origen": "A6420",
+    "referencias": [
+      "valencia-xativa-alicante:valencia-estacio-del-nord:alfafar-benetusser"
+    ],
+    "sección": "033000295",
+    "tramos_con_iguales_extremos": [
+      "033000295",
+      "036000005"
+    ]
+  },
+  {
+    "contrastado": [
+      "AV",
+      "MD"
+    ],
+    "desde": 0,
+    "destino": "37603",
+    "desvío_m": 2.9,
+    "eje": "026",
+    "hasta": 10889,
+    "identificación": {
+      "alternativa": "045200147",
+      "ancho_mm": 1668,
+      "cota_de_distancia_m": 3.41,
+      "línea": "lav-plasencia-badajoz",
+      "tramos": [
+        "lav-plasencia-badajoz:bif-granja-las-encinas:garrovilla-las-vegas",
+        "lav-plasencia-badajoz:garrovilla-las-vegas:montijo"
+      ],
+      "ventaja_mínima_sobre_la_alternativa_m": 7.74
+    },
+    "intervalos": [
+      [
+        "150260110",
+        0,
+        10889
+      ]
+    ],
+    "medidos": 10889,
+    "metros": 10889,
+    "origen": "B3750",
+    "referencias": [
+      "lav-plasencia-badajoz:bif-granja-las-encinas:garrovilla-las-vegas",
+      "lav-plasencia-badajoz:garrovilla-las-vegas:montijo"
+    ],
+    "sección": "150260110",
+    "tramos_con_iguales_extremos": [
+      "045200147",
+      "150260110"
+    ]
+  },
+  {
+    "contrastado": [
+      "AV",
+      "MD"
+    ],
+    "desde": 0,
+    "destino": "A3760",
+    "desvío_m": 4.2,
+    "eje": "026",
+    "hasta": 2802,
+    "identificación": {
+      "alternativa": "045200148",
+      "ancho_mm": 1668,
+      "cota_de_distancia_m": 4.69,
+      "línea": "lav-plasencia-badajoz",
+      "tramos": [
+        "lav-plasencia-badajoz:garrovilla-las-vegas:montijo",
+        "lav-plasencia-badajoz:montijo-el-molino:guadiana",
+        "lav-plasencia-badajoz:montijo:montijo-el-molino"
+      ],
+      "ventaja_mínima_sobre_la_alternativa_m": 8.87
+    },
+    "intervalos": [
+      [
+        "150260120",
+        0,
+        2802
+      ]
+    ],
+    "medidos": 2802,
+    "metros": 2802,
+    "origen": "37603",
+    "referencias": [
+      "lav-plasencia-badajoz:garrovilla-las-vegas:montijo",
+      "lav-plasencia-badajoz:montijo-el-molino:guadiana",
+      "lav-plasencia-badajoz:montijo:montijo-el-molino"
+    ],
+    "sección": "150260120",
+    "tramos_con_iguales_extremos": [
+      "045200148",
+      "150260120"
+    ]
+  },
+  {
+    "contrastado": [
+      "AV",
+      "MD"
+    ],
+    "desde": 0,
+    "destino": "B3760",
+    "desvío_m": 13.5,
+    "eje": "026",
+    "hasta": 17157,
+    "identificación": {
+      "alternativa": "045200157",
+      "ancho_mm": 1668,
+      "cota_de_distancia_m": 7.64,
+      "línea": "lav-plasencia-badajoz",
+      "tramos": [
+        "lav-plasencia-badajoz:guadiana:bif-san-nicolas",
+        "lav-plasencia-badajoz:montijo-el-molino:guadiana"
+      ],
+      "ventaja_mínima_sobre_la_alternativa_m": 3.05
+    },
+    "intervalos": [
+      [
+        "150260130",
+        0,
+        15840
+      ]
+    ],
+    "medidos": 15840,
+    "metros": 17157,
+    "origen": "A3760",
+    "referencias": [
+      "lav-plasencia-badajoz:guadiana:bif-san-nicolas",
+      "lav-plasencia-badajoz:montijo-el-molino:guadiana"
+    ],
+    "sección": "150260130",
+    "tramos_con_iguales_extremos": [
+      "045200157",
+      "150260130"
+    ]
+  }
+]
