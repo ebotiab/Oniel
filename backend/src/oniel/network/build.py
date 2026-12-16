@@ -77,6 +77,7 @@ class BuiltSegment:
     attributes: dict[str, AttributeValue]
     source_id: str
     coords: list[Coord]
+    other_geometry_source_ids: list[str] = field(default_factory=list)
 
     @property
     def tracks(self) -> int:
@@ -380,6 +381,20 @@ def source_at(line: ChainedLine, spec: NetworkSpec, km: float) -> str:
     return spec.line.geometry_source.source_id
 
 
+def other_geometry_sources(line: ChainedLine, start: float, end: float, primary: str) -> list[str]:
+    """Fuentes que aportan trazado dentro del tramo, en orden y sin repetir la principal.
+
+    Una parte que termina justo en la estación pertenece al tramo anterior.
+    """
+    return list(
+        dict.fromkeys(
+            span.source_id
+            for span in line.part_spans
+            if span.source_id != primary and min(end, span.km_to) > max(start, span.km_from) + 1e-9
+        )
+    )
+
+
 def cut_segments(
     spec: NetworkSpec, line: ChainedLine, nodes: list[BuiltNode]
 ) -> list[BuiltSegment]:
@@ -405,6 +420,7 @@ def cut_segments(
                 position = node.spec.position
                 assert position.lon is not None and position.lat is not None
                 coords[index] = (position.lon, position.lat)
+        primary = source_at(line, spec, (a.km + b.km) / 2)
         segments.append(
             BuiltSegment(
                 id=f"{b.spec.segment_owner or spec.line.id}:{a.spec.id}:{b.spec.id}",
@@ -417,7 +433,8 @@ def cut_segments(
                 max_speed_kmh=max_speed,
                 typical_speed_kmh=typical,
                 attributes=attributes[seq - 1],
-                source_id=source_at(line, spec, (a.km + b.km) / 2),
+                source_id=primary,
+                other_geometry_source_ids=other_geometry_sources(line, a.km, b.km, primary),
                 coords=coords,
             )
         )

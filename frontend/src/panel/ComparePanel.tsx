@@ -9,6 +9,7 @@ import { formatDateLong, mainSourceLabel } from '../app/annotations'
 import { diferenciaConSupuesto, enumerar, formatDuracion, fraseTrenesFuera, lineaRecta, trenesDelRecorrido, trenesDirectos, trenesFueraDeLosRecorridos, velocidadesHabituales, type Comparacion, type Recorrido, type TrenDirecto } from '../app/recorridos'
 import { emptyScenario, scenarioFromCode, scenarioToCode, type Scenario, type SketchLink } from '../routing/scenario'
 import { formatDayShort, formatKm, shortStop, type Comparador } from '../app/state'
+import { fuentesDelTramo } from '../app/fuentes'
 import { PieFuente, Plegable } from './Plegable'
 import { SearchBox } from './SearchBox'
 import { Itinerario } from './Itinerario'
@@ -353,7 +354,9 @@ export function ComparePanel({ network, comparador, comparacion, elegido, source
   const lineasUsadas = new Set(todos.flatMap((r) => r.route.line_ids))
   const tramosUsados = new Set(todos.flatMap((r) => r.route.segment_ids))
   const trazado = new Set(network.lines.filter((l) => lineasUsadas.has(l.id)).map((l) => l.source_id))
-  for (const tramo of network.segments) if (tramosUsados.has(tramo.id)) trazado.add(tramo.source_id)
+  for (const tramo of network.segments) {
+    if (tramosUsados.has(tramo.id)) for (const id of fuentesDelTramo(tramo)) trazado.add(id)
+  }
   const fuentes = sources.filter((s) => trazado.has(s.id))
 
   return (

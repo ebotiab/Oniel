@@ -10,6 +10,7 @@ import { isInterruption } from '../app/annotations'
 import { AnnotationNotice } from './AnnotationNotice'
 import { DirectDestinations } from './DirectDestinations'
 import { TERMINO_DE_NODO } from './glosario'
+import { fuentesDelTramo } from '../app/fuentes'
 import { PieFuente, Plegable } from './Plegable'
 import { ServiceHistory } from './ServiceHistory'
 import { Itinerario } from './Itinerario'
@@ -55,7 +56,7 @@ export function NodeDetail({ notice, node, network, sources, operators, referenc
   const memberships = network.nodes
     .filter((n) => n.id === node.id)
     .map((n) => ({ km: n.km, referencePk: n.reference_pk_km, line: network.lines.find((l) => l.id === n.line_id) }))
-  const trazado = new Set([...memberships.map((m) => m.line?.source_id), ...adjacent.map((s) => s.source_id)])
+  const trazado = new Set([...memberships.map((m) => m.line?.source_id), ...adjacent.flatMap(fuentesDelTramo)])
   const lineOf = (lineId: string) => network.lines.find((l) => l.id === lineId)
   // Anotaciones de los tramos que confluyen aquí, cada una una sola vez.
   const cuts = [...new Map(adjacent.flatMap((s) => annotated.get(s.id) ?? []).map((a) => [a.id, a])).values()]
