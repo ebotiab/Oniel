@@ -1,0 +1,82 @@
+[
+  {
+    "intento": 2,
+    "pantalla": "escritorio",
+    "tipo": "linea",
+    "linea": "portbou-iberico",
+    "peticiones": 6,
+    "rutas": [
+      "/data/lines/portbou-iberico.json",
+      "/data/lines/llers-frontera-pertus.json",
+      "/api/lines/portbou-iberico",
+      "/api/lines/llers-frontera-pertus",
+      "/api/lines/barcelona-girona-portbou",
+      "/api/lines/portbou-estandar"
+    ]
+  },
+  {
+    "intento": 2,
+    "pantalla": "escritorio",
+    "tipo": "tramo",
+    "linea": "portbou-iberico",
+    "peticiones": 5,
+    "rutas": [
+      "/data/lines/portbou-iberico.json",
+      "/data/lines/lav-barcelona-figueres.json",
+      "/data/lines/barcelona-girona-portbou.json",
+      "/data/lines/llers-frontera-pertus.json",
+      "/data/lines/portbou-estandar.json"
+    ]
+  },
+  {
+    "intento": 2,
+    "pantalla": "escritorio",
+    "tipo": "linea",
+    "linea": "portbou-estandar",
+    "peticiones": 10,
+    "rutas": [
+      "/data/lines/portbou-estandar.json",
+      "/data/lines/lav-madrid-barcelona.json",
+      "/data/lines/baipas-lleida.json",
+      "/data/lines/barcelona-girona-portbou.json",
+      "/data/lines/portbou-iberico.json",
+      "/api/lines/portbou-estandar",
+      "/api/lines/lav-madrid-barcelona",
+      "/api/lines/baipas-lleida",
+      "/api/lines/barcelona-girona-portbou",
+      "/api/lines/portbou-iberico"
+    ]
+  },
+  {
+    "intento": 3,
+    "pantalla": "escritorio",
+    "tipo": "linea",
+    "linea": "portbou-iberico",
+    "peticiones": 4,
+    "rutas": [
+      "/data/lines/portbou-iberico.json",
+      "/api/lines/portbou-iberico",
+      "/api/lines/barcelona-girona-portbou",
+      "/api/lines/portbou-estandar"
+    ]
+  },
+  {
+    "intento": 3,
+    "pantalla": "escritorio",
+    "tipo": "tramo",
+    "linea": "portbou-iberico",
+    "peticiones": 10,
+    "rutas": [
+      "/data/lines/portbou-iberico.json",
+      "/data/lines/lav-barcelona-figueres.json",
+      "/data/lines/barcelona-girona-portbou.json",
+      "/data/lines/llers-frontera-pertus.json",
+      "/data/lines/portbou-estandar.json",
+      "/api/lines/portbou-iberico",
+      "/api/lines/lav-barcelona-figueres",
+      "/api/lines/barcelona-girona-portbou",
+      "/api/lines/llers-frontera-pertus",
+      "/api/lines/portbou-estandar"
+    ]
+  }
+]
