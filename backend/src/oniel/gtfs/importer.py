@@ -151,6 +151,16 @@ async def upsert_dataset(
     return dataset_id, False
 
 
+async def analyze_passes(conn: asyncpg.Connection) -> None:
+    """Actualiza las estimaciones de las uniones de días y pasos tras la carga."""
+    # Con las estadísticas de ayer, PostgreSQL puede estimar un único paso
+    # para la nueva edición y volver a recorrer sus días por cada tramo.
+    await conn.execute(
+        "ANALYZE service_dates (dataset_id, service_id, service_date), "
+        "service_segment_passes (dataset_id, service_id, segment_id)"
+    )
+
+
 async def import_gtfs(
     conn: asyncpg.Connection,
     feed_path: Path,
@@ -166,6 +176,7 @@ async def import_gtfs(
     train_number_field: str = "trip_short_name",
     trip_changes: Sequence[TripChange] = (),
     names_stops: bool = True,
+    defer_analyze: bool = False,
 ) -> dict[str, Any]:
     """Importa un fichero GTFS como conjunto de datos, sin tocar los demás conjuntos.
 
@@ -176,6 +187,7 @@ async def import_gtfs(
     ``stop_id_prefix`` se quita ese prefijo de sus códigos de parada (véase ``FeedSpec``) y con
     ``stop_id_aliases`` se cambian por el de Adif los códigos que trae distintos. Con
     ``names_stops`` a ``False`` el fichero no pone nombre ni coordenadas a las paradas asignadas.
+    ``import all`` pasa ``defer_analyze=True`` para actualizar las estadísticas una vez por lote.
     """
     retrieved = retrieved_on or retrieved_on_from_name(feed_path)
     if retrieved is None:
@@ -320,6 +332,8 @@ async def import_gtfs(
             )
             await conn.execute("DELETE FROM services WHERE dataset_id = $1", dataset_id)
             await _insert_services(conn, plans.values(), feed, dataset_id, operator_id, run_id)
+            if not defer_analyze:
+                await analyze_passes(conn)
             # Nombre y coordenadas de las paradas asignadas: los pone un fichero con sus propios
             # códigos, no uno que toma prestados los de Adif quitando un prefijo ni una
             # compilación no oficial que los usa con otros nombres.

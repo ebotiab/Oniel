@@ -10,6 +10,7 @@ import zipfile
 from collections.abc import AsyncIterator
 from pathlib import Path
 from typing import Any
+from unittest.mock import patch
 
 import asyncpg
 import pytest
@@ -647,6 +648,15 @@ async def test_the_active_dataset_is_the_newest_one_valid_that_day(
 ) -> None:
     from oniel.repo import datasets_repo, services_repo
 
+    # La segunda edición ha de ser visible también para el planificador antes
+    # de consultar el día de diciembre en los dos conjuntos.
+    for table in ("service_dates", "service_segment_passes"):
+        values = await conn.fetchval(
+            "SELECT most_common_vals::text FROM pg_stats "
+            "WHERE schemaname = current_schema() AND tablename = $1 AND attname = 'dataset_id'",
+            table,
+        )
+        assert values is not None and FEED_DATASET_ID in values and NEWER_ID in values
     later = dt.date(2026, 12, 2)
     async with conn.transaction():
         # si el fichero nuevo empezara a valer el 1 de diciembre, hasta entonces manda el anterior
@@ -779,7 +789,11 @@ async def test_import_all_takes_several_files_and_drops_undeclared_datasets(
         )
 
     both = [feed(FEED, dt.date(2026, 11, 8)), feed(two_datasets["newer"], dt.date(2026, 11, 20))]
-    result = await run(both, tmp_path)
+    from oniel.gtfs import importer
+
+    with patch.object(importer, "analyze_passes", wraps=importer.analyze_passes) as stats:
+        result = await run(both, tmp_path)
+        stats.assert_awaited_once_with(conn)
     assert [g["dataset"]["id"] for g in result["gtfs"]] == [FEED_DATASET_ID, NEWER_ID]
     # los 409 del final son los de las cuatro líneas de Extremadura que no estaban en otra
     assert (
