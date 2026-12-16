@@ -171,7 +171,7 @@ class OperatorSpec(BaseModel):
 
 
 class GeometryPart(BaseModel):
-    """Trozo de línea tomado de un fichero de OSM: el camino más corto entre dos puntos.
+    """Camino entre dos puntos de OSM o sucesión explícita de tramos de Adif.
 
     Las vías son las de una relación (``relation_id``) o, si el fichero no trae ninguna, las que
     llevan una misma etiqueta ``ref`` (``way_ref``; el enlace de Monforte del Cid son las vías con
@@ -184,6 +184,8 @@ class GeometryPart(BaseModel):
     file: str
     relation_id: int | None = None
     way_ref: str | None = None
+    #: Códigos CODTRAMO de la tramificación común en el orden de recorrido.
+    adif_sections: list[str] | None = Field(default=None, min_length=1)
     #: La parte empieza y acaba justo a la altura de ``from`` y de ``to``, y no en el vértice de
     #: OSM más cercano a cada uno: para un trazado corto, en el que esos metros se notan.
     trim: bool = False
@@ -192,8 +194,14 @@ class GeometryPart(BaseModel):
 
     @model_validator(mode="after")
     def _one_of(self) -> GeometryPart:
-        if (self.relation_id is None) == (self.way_ref is None):
-            raise ValueError("una parte de la geometría lleva relation_id o way_ref")
+        choices = self.relation_id, self.way_ref, self.adif_sections
+        if sum(value is not None for value in choices) != 1:
+            raise ValueError("una parte de la geometría lleva relation_id, way_ref o adif_sections")
+        if self.adif_sections is not None:
+            if len(set(self.adif_sections)) != len(self.adif_sections):
+                raise ValueError("tramo de Adif repetido en la misma parte")
+            if any(not key.strip() for key in self.adif_sections):
+                raise ValueError("código de tramo de Adif vacío")
         return self
 
 
