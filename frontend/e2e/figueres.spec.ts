@@ -92,7 +92,7 @@ test.describe('La línea de alta velocidad Barcelona – Girona – Figueres', (
       const trenes = ficha.getByTestId('trenes-sncf')
       await expect(trenes.getByRole('heading')).toHaveText('SNCF Voyageurs · 4')
       await expect(trenes.locator('li')).toHaveCount(4)
-      for (const numero of ['9706', '9708', '9713', '9715']) {
+      for (const numero of ['9704', '9708', '9711', '9715']) {
         await expect(trenes.locator('li').filter({ hasText: `TGV ${numero}` })).toHaveCount(1)
       }
       await expect(trenes).toContainText('Barcelona-Sants')

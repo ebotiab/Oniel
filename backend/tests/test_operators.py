@@ -31,8 +31,31 @@ def test_declared_operators_and_feeds_hold_together() -> None:
     assert "iryo" in {f["operator_id"] for f in report["feeds"]}
     sources = {op["id"]: op["source_id"] for op in report["operators"]}
     assert sources["iryo"] == "iryo-gtfs-no-oficial"
-    # el día de referencia sale de los días que cubren todos los ficheros vigentes
+    # Desde el cambio de temporada, solo la fuente del PAN está caducada.
+    assert report["expired_sources"] == ["ouigo-gtfs-nap"]
+    assert report["common_validity"] is None
+    start, end = report["reference_validity"]
+    assert start >= "2026-12-16"
+    for feed in report["feeds"]:
+        if feed["operator_id"] == "ouigo":
+            assert feed["valid"] == ["2026-06-26", "2026-12-12"]
+        else:
+            assert feed["valid"][0] <= start <= end <= feed["valid"][1]
+
+
+def test_antes_del_cambio_de_temporada_los_cuatro_horarios_coincidian(tmp_path: Path) -> None:
+    def previous(feeds: list[dict[str, Any]]) -> list[dict[str, Any]]:
+        return [
+            {key: value for key, value in feed.items() if key != "confirmed_expiry"}
+            for feed in feeds
+            if feed["retrieved_on"] <= "2026-11-26"
+        ]
+
+    report = validate_operators(SPECS, _sources_with_feeds(tmp_path, previous), DATA_DIR)
+    assert report["problems"] == []
+    assert report["expired_sources"] == []
     start, end = report["common_validity"]
+    assert (start, end) == ("2026-11-25", "2026-12-12")
     assert all(f["valid"][0] <= start <= end <= f["valid"][1] for f in report["feeds"])
 
 

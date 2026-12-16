@@ -191,6 +191,8 @@ Está automatizado en `frontend/e2e/recorridos.spec.ts` (el criterio, los cortes
 
 ## Tramos sin alternativa
 
+El viernes **18 de diciembre de 2026** el análisis incluye 459 tramos. En 455 hay trenes con horario disponible. En 194 ninguno tiene otro camino y en 261 lo tiene al menos uno. En los dos tramos de Sant Vicenç de Calders a Barcelona por Vilanova no se cuentan los trenes desviados por Vilafranca. En Ciudad Real – Puertollano lo tienen los 120. De Córdoba a la bifurcación de Málaga lo tienen 53 de 142. Las cifras son parciales porque falta el horario de Ouigo. La simulación del 11 de diciembre conserva los trenes de los cuatro operadores. Las comparaciones fechadas que siguen mantienen el horario de cada prueba.
+
 Los ocho tramos de Príncipe Pío a Pinar (31 trenes programados el 11 de diciembre) se consultan mediante cierre entre estaciones. Quedan fuera del análisis de impacto por franja, igual que la ampliación de La Encina. En Pinar el recorrido procedente de Pozuelo solo continúa hacia Las Matas.
 
 Para cada tramo, Oniel dice cuántos trenes lo recorren un día y si, con el tramo cortado, esos trenes tendrían otro camino. Lo calcula el servidor (`backend/src/oniel/analysis/criticality.py`) con dos cosas que ya existían: los pasos de cada tren por cada tramo y el grafo de rutas. No añade ningún dato externo.

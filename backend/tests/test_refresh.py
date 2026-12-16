@@ -142,6 +142,9 @@ def test_a_new_file_is_saved_and_declared_after_the_previous_one(
     raw = json.loads(sources.read_text())
     previous = next(f for f in raw["feeds"] if f["source_id"] == OUIGO_SOURCE_ID)
     previous["confirmed_expiry"] = "2026-12-12"
+    previous["trip_changes"] = [
+        {"source_id": "plan", "trip_ids": ["viaje-anterior"], "road": "todo"}
+    ]
     sources.write_text(json.dumps(raw))
     new = another_timetable(OUIGO_FEED, tmp_path / "descarga.zip")
     result = refresh_source(
@@ -158,6 +161,8 @@ def test_a_new_file_is_saved_and_declared_after_the_previous_one(
     assert (ouigo[-1].product, ouigo[-1].stop_id_prefix) == (ouigo[0].product, "0071")
     assert ouigo[0].confirmed_expiry == dt.date(2026, 12, 12)
     assert ouigo[-1].confirmed_expiry is None
+    assert ouigo[0].trip_changes[0].trip_ids == ["viaje-anterior"]
+    assert ouigo[-1].trip_changes == []
     source = next(s for s in load_sources(sources) if s.id == OUIGO_SOURCE_ID)
     assert (source.file, source.retrieved_on) == (result.file, "2026-11-20")
     assert "Validez del fichero del 26 de junio al 12 de diciembre de 2026." in (
@@ -200,6 +205,8 @@ def test_the_source_says_when_the_new_file_is_from_and_what_it_covers(
     assert (source.notes or "").startswith(
         "Fichero google_transit.zip publicado el 19 de noviembre de 2026. Son horarios planificados"
     )
+    assert "En esta edición," not in (source.notes or "")
+    assert "04345" not in (source.notes or "")
 
 
 def test_another_file_with_the_same_trains_waits_until_the_loaded_one_is_old(

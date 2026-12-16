@@ -17,7 +17,7 @@ from oniel.observability import configure_logfire
 from oniel.settings import get_settings
 
 if TYPE_CHECKING:
-    from oniel.network.spec import FeedSpec
+    from oniel.network.spec import FeedSpec, TripChange
 
 app = typer.Typer(
     help="Datos de Oniel: base de datos, importaciones, validación y exportación.",
@@ -196,6 +196,7 @@ def import_gtfs_cmd(
                     stop_id_aliases=f.stop_id_aliases,
                     names_stops=f.names_stops,
                     train_number_field=f.train_number_field,
+                    trip_changes=f.trip_changes,
                 )
                 for f in _declared_feeds()
             ]
@@ -272,11 +273,17 @@ def validate_cmd(
     by_path = {path: ValidationLine(path, settings.data_dir) for path in all_paths}
     context = list(by_path.values())
     selected = [by_path[path.resolve()] for path in paths]
-    feeds: list[tuple[Path, str | None, dict[str, str], str]] = (
-        [(feed, None, {}, "trip_short_name")]
+    feeds: list[tuple[Path, str | None, dict[str, str], str, list[TripChange]]] = (
+        [(feed, None, {}, "trip_short_name", [])]
         if feed
         else [
-            (settings.data_dir / f.file, f.stop_id_prefix, f.stop_id_aliases, f.train_number_field)
+            (
+                settings.data_dir / f.file,
+                f.stop_id_prefix,
+                f.stop_id_aliases,
+                f.train_number_field,
+                f.trip_changes,
+            )
             for f in _declared_feeds(sources)
         ]
     )
@@ -288,7 +295,7 @@ def validate_cmd(
         raise typer.Exit(code=1)
     reports = []
     summaries = {}
-    for feed_path, prefix, aliases, number_field in feeds:
+    for feed_path, prefix, aliases, number_field, trip_changes in feeds:
         line_reports, summary = validate_feed(
             selected,
             context,
@@ -296,6 +303,7 @@ def validate_cmd(
             stop_id_prefix=prefix,
             stop_id_aliases=aliases,
             train_number_field=number_field,
+            trip_changes=trip_changes,
             require_rules=False,
         )
         reports.extend(line_reports)

@@ -128,6 +128,7 @@
     "11300": {"exits": ["zaragoza-delicias"]},
     "11400": {"exits": ["zaragoza-delicias"]},
     "11511": {"exits": ["zaragoza-delicias"]},
+    "11600": {"exits": ["zaragoza-delicias"]},
     "13200": {"exits": ["zaragoza-delicias"], "via": [{"line": "zaragoza-castejon-logrono", "node": "zaragoza-delicias"}, {"line": "logrono-miranda", "node": "logrono"}, {"line": "miranda-bilbao", "node": "miranda-de-ebro"}]},
     "14100": {"exits": ["zaragoza-delicias"]},
     "15100": {"exits": ["zaragoza-delicias"]},

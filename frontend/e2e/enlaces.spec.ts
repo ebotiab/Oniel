@@ -62,19 +62,19 @@ test.describe('El enlace de Monforte del Cid', () => {
     await expect(ficha).toContainText('2,1 km')
     await expect(page.getByTestId('tramo-tipo')).toHaveText('Alta velocidad, vía única')
     await expect(page.getByTestId('tramo-atributo-proteccion_tren')).toHaveText('ERTMS de nivel 2 y ASFA')
-    // 30 trenes el día de referencia: los 20 Avant de Alicante a Murcia y 10 de Madrid que paran en Alicante
-    await expect(ficha).toContainText(`30 el ${fechaReferencia}`)
+    // 20 Avant entre Alicante y Murcia y seis AVE o AVLO que también paran en Alicante.
+    await expect(ficha).toContainText(`26 el ${fechaReferencia}`)
     const lista = page.getByTestId('lista-servicios')
-    await expect(lista.locator('li')).toHaveCount(30)
+    await expect(lista.locator('li')).toHaveCount(26)
     // todos con paso estimado, y la explicación empieza por el motivo, según el sentido, con el nombre
     // de la parada como lo da el horario de cada operador
     const vienen = lista.locator('[title^="Viene de Alicante"][title*=": por eso va por aquí. Estimado"]')
     const van = lista.locator('[title^="Va a Alicante"][title*=": por eso va por aquí. Estimado"]')
-    await expect(vienen).toHaveCount(15)
-    await expect(van).toHaveCount(15)
+    await expect(vienen).toHaveCount(13)
+    await expect(van).toHaveCount(13)
     // los otros dos lados del triángulo no son otro camino: habría que invertir la marcha
     await expect(page.getByTestId('tramo-alternativa')).toHaveText(
-      'Si este tramo se cortara, sus 30 trenes no tendrían otro camino en las líneas que Oniel tiene cargadas. No quiere decir que no exista en la red real.',
+      'Si este tramo se cortara, sus 26 trenes no tendrían otro camino en las líneas que Oniel tiene cargadas. No quiere decir que no exista en la red real.',
     )
     // de Monforte del Cid ya no sale ninguna conexión a trazos: el enlace está cargado
     await page.goto('/nodo/monforte-del-cid-av')

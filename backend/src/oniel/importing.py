@@ -183,6 +183,7 @@ async def _import_all(
             stop_id_aliases=feed.stop_id_aliases,
             names_stops=feed.names_stops,
             train_number_field=feed.train_number_field,
+            trip_changes=feed.trip_changes,
         )
         for feed in feeds
     ]

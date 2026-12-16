@@ -496,6 +496,17 @@
         }
       ]
     },
+    "11600": {
+      "exits": [
+        "altsasu"
+      ],
+      "via": [
+        {
+          "line": "vitoria-irun",
+          "node": "altsasu"
+        }
+      ]
+    },
     "08223": {
       "exits": [
         "bif-km-231-5"

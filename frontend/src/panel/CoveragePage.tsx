@@ -105,6 +105,8 @@ export function CoveragePage({ today, coverage, network, annotations, status, on
   const caducados = sinVigencia(coverage)
   const sinHorarios = operadores.filter((o) => o.timetable === 'no_publicado').map((o) => o.name)
   const noOficiales = operadores.filter((o) => o.timetable === 'no_oficial').map((o) => o.name)
+  const soloHistorico = operadores.filter((o) => caducados.includes(o.id)).map((o) => o.name)
+  const noOficialesVigentes = operadores.filter((o) => o.timetable === 'no_oficial' && !caducados.includes(o.id)).map((o) => o.name)
   const capas = ANNOTATION_LAYERS.map((capa) => ({ capa, vigentes: annotations.filter((a) => a.kind === capa.kind) }))
   const grupos = agruparFuentes(coverage, network.annotations)
   const apartados = [
@@ -361,6 +363,8 @@ export function CoveragePage({ today, coverage, network, annotations, status, on
             Los datos son de quien los publica, y al citar una cifra conviene nombrarlo.
             {conHorarios.length > 0 &&
               ` Los horarios son de ${listaEs(conHorarios.map((o) => (o.licencia ? `${o.nombre} (${o.licencia})` : o.nombre)))}.`}{' '}
+            {noOficialesVigentes.length > 0 && `${notaNoOficial(noOficialesVigentes)} `}
+            {soloHistorico.length > 0 && `Los horarios de ${listaEs(soloHistorico)} se conservan en el histórico y no cubren la fecha de referencia. `}
             El trazado de las líneas es de los colaboradores de OpenStreetMap (ODbL 1.0). Los puntos kilométricos, las velocidades y la señalización salen de
             documentos públicos de Adif y del Boletín Oficial del Estado. Cada fuente, con su licencia, está en «Fuentes y licencias».
           </p>
@@ -392,6 +396,7 @@ export function CoveragePage({ today, coverage, network, annotations, status, on
                 opera{sinHorarios.length > 1 ? 'n' : ''}, pasan más trenes de los que Oniel cuenta.
               </li>
             )}
+            {soloHistorico.length > 0 && <li>Los recuentos del día de referencia no incluyen los trenes de {listaEs(soloHistorico)}.</li>}
             <li>Tampoco están los trenes de Cercanías ni los de mercancías.</li>
             <li>Los trenes se cuentan en un día concreto y con el horario publicado: no reflejan retrasos, supresiones ni interrupciones del servicio.</li>
             <li>
