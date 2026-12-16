@@ -780,38 +780,39 @@ def _sorted(found: list[tuple[str, list[_Step]]]) -> list[tuple[str, list[_Step]
 
 
 def _bypass_key(
-    graph: Graph, start: str, steps: list[_Step], spans: list[tuple[str, str, str]]
+    graph: Graph,
+    start: str,
+    steps: list[_Step],
+    spans: dict[str, list[tuple[str, str, str]]],
 ) -> tuple[str, ...]:
-    """Lo que tienen en común los caminos que solo se distinguen por ir por un baipás o por lo que rodea.
-
-    Es la lista de sus tramos, con una misma marca en lugar de los tramos del baipás o de los de
-    su línea entre los dos nodos que el baipás une, cuando el camino los recorre de punta a punta.
-    """
+    """La misma marca en el baipás y en el recorrido completo por su línea."""
     if not spans:
         return tuple(e.id for e, _ in steps)
-    nodes = [start, *(n for _, n in steps)]
-    edges = [e for e, _ in steps]
     key: list[str] = []
+    node = start
     i = 0
-    while i < len(edges):
-        whole = None
-        for parent, a, b in spans:
-            if nodes[i] not in (a, b) or graph.line_key(edges[i]) != parent:
+    while i < len(steps):
+        edge, nxt = steps[i]
+        # Solo puede empezar en una de las dos bifurcaciones. Se conserva
+        # el orden de los baipases si varios comparten la misma entrada.
+        for parent, far, tag in spans.get(node, ()):
+            if graph.line_key(edge) != parent:
                 continue
-            # hasta el otro nodo sin salir de la línea ni cambiar entre ella y el baipás
-            far = b if nodes[i] == a else a
             j = i
-            while j < len(edges) and edges[j].line_id == edges[i].line_id and nodes[j + 1] != far:
+            while j < len(steps) and steps[j][0].line_id == edge.line_id:
+                if steps[j][1] == far:
+                    break
                 j += 1
-            if j < len(edges) and edges[j].line_id == edges[i].line_id:
-                whole = (f"~{parent}:{a}:{b}", j + 1)
-                break
-        if whole is None:
-            key.append(edges[i].id)
-            i += 1
+            else:
+                continue
+            key.append(tag)
+            node = far
+            i = j + 1
+            break
         else:
-            key.append(whole[0])
-            i = whole[1]
+            key.append(edge.id)
+            node = nxt
+            i += 1
     return tuple(key)
 
 
@@ -820,7 +821,11 @@ def _without_bypass_twins(
 ) -> Iterator[tuple[str, list[_Step]]]:
     """De los caminos que solo cambian un baipás por lo que rodea, el primero (el más corto)."""
     seen: set[tuple[str, ...]] = set()
-    spans = graph.bypass_spans()
+    spans: dict[str, list[tuple[str, str, str]]] = {}
+    for parent, a, b in graph.bypass_spans():
+        tag = f"~{parent}:{a}:{b}"
+        spans.setdefault(a, []).append((parent, b, tag))
+        spans.setdefault(b, []).append((parent, a, tag))
     for start, steps in ordered:
         key = (start, *_bypass_key(graph, start, steps, spans))
         if key not in seen:
@@ -1099,6 +1104,18 @@ def _reachable_from_reentry(graph: Graph, line_id: str, after: set[str]) -> set[
     return reachable
 
 
+@dataclass(frozen=True)
+class _DetourSelection:
+    line_id: str
+    departures: list[str]
+    arrivals: set[str]
+    scenario: Scenario
+    ratio: float | None
+    limited: list[tuple[str, list[_Step]]]
+    shortest: list[tuple[str, list[_Step]]]
+    total: int
+
+
 def closure_detours(
     graph: Graph,
     segment_id: str,
@@ -1127,19 +1144,63 @@ def closure_detours(
     line_id = closed.line_id
     km = graph.line_km[line_id]
     lo, hi = sorted((km[closed.a], km[closed.b]))
-    g = graph.apply((scenario or Scenario()).with_closures([segment_id]))
+    current = scenario or Scenario()
+    g = graph.apply(current.with_closures([segment_id]))
     after = {n for n in km if km[n] >= hi}
     reachable = _reachable_from_reentry(g, line_id, after)
     # Las salidas conectadas a alguna vuelta, de la más cercana al cierre a la más lejana.
     before = sorted((n for n in km if n in reachable and km[n] <= lo), key=lambda n: -km[n])
     outside = reachable.difference(km)
+    # El rodeo no usa ningún tramo de la línea cerrada, ni para invertir la
+    # marcha. Si las salidas y las vueltas posibles son las mismas, da igual
+    # en qué tramo intermedio esté el corte. Una vuelta exige una vía exterior.
+    arrivals = {n for n in after if any(e.line_id != line_id for e in g.edges_at(n))}
+    selection: _DetourSelection | None = graph._memo.get("detours")
+    if (
+        selection is None
+        or selection.line_id != line_id
+        or selection.departures != before
+        or selection.arrivals != arrivals
+        or selection.scenario != current
+        or (max_ratio is not None and selection.ratio != max_ratio)
+    ):
+        selection = _select_detours(
+            graph, g, line_id, before, arrivals, outside, current, max_ratio
+        )
+        # Solo la última selección y como máximo dos listas de MAX_ROUTES.
+        # Las respuestas se construyen de nuevo para que no compartan objetos mutables.
+        graph._memo["detours"] = selection
+    listed = selection.shortest if max_ratio is None else selection.limited
+    return ClosureDetours(
+        detours=[
+            Detour(
+                route=_route(g, start, steps),
+                closed_line_length_km=_round1(km[steps[-1][1]] - km[start]),
+            )
+            for start, steps in listed
+        ],
+        omitted=selection.total - len(listed),
+    )
+
+
+def _select_detours(
+    graph: Graph,
+    g: Graph,
+    line_id: str,
+    before: list[str],
+    arrivals: set[str],
+    outside: set[str],
+    current: Scenario,
+    max_ratio: float | None,
+) -> _DetourSelection:
+    km = graph.line_km[line_id]
     found = [
         (start, steps)
         for start in before
         for steps in _walk(
             g,
             start,
-            lambda n: n in after,
+            lambda n: n in arrivals,
             lambda n: n in outside,
             lambda e: e.line_id != line_id,
             None,
@@ -1149,12 +1210,16 @@ def closure_detours(
     ordered = found
     if max_ratio is not None:
 
+        @cache
+        def along(a: str, b: str) -> list[_Step]:
+            return _along(graph, line_id, a, b)
+
         def whole(start: str, steps: list[_Step], first: str, last: str) -> list[_Step]:
             end = steps[-1][1]
             return [
-                *_along(graph, line_id, first, start),
+                *along(first, start),
                 *steps,
-                *_along(graph, line_id, end, last),
+                *along(end, last),
             ]
 
         kept: list[tuple[str, list[_Step]]] = []
@@ -1174,14 +1239,13 @@ def closure_detours(
             if not strays:
                 kept.append((start, steps))
         ordered = kept
-    listed = ordered[:MAX_ROUTES]
-    return ClosureDetours(
-        detours=[
-            Detour(
-                route=_route(g, start, steps),
-                closed_line_length_km=_round1(km[steps[-1][1]] - km[start]),
-            )
-            for start, steps in listed
-        ],
-        omitted=len(found) - len(listed),
+    return _DetourSelection(
+        line_id,
+        before,
+        arrivals,
+        current.model_copy(deep=True),
+        max_ratio,
+        ordered[:MAX_ROUTES],
+        found[:MAX_ROUTES],
+        len(found),
     )
