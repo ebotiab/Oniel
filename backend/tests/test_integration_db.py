@@ -2590,6 +2590,47 @@ async def test_direct_destinations_match_the_route_comparator(client: httpx.Asyn
     assert pairs > 300
 
 
+async def test_el_grupo_respeta_el_dia_el_orden_y_las_ausencias(client: httpx.AsyncClient) -> None:
+    tramo = "enlace-conxo:bif-conxo:bif-rio-sar"
+    known = "0438412026-11-07"
+    day = "2026-11-17"
+    runs = (await client.get(f"/api/segments/{tramo}/services", params={"date": day})).json()
+    other = next(p["service"]["id"] for p in runs["passes"] if p["service"]["id"] != known)
+    ids = [other, "sin-coincidencia", known, other]
+    for date, source in ((day, "renfe-conxo-04384"), ("2026-12-11", None)):
+        res = await client.get("/api/services", params={"date": date, "ids": ids})
+        assert res.status_code == 200
+        details = res.json()
+        assert len(details) == 4 and details[1] is None and details[0] == details[3]
+        assert details[2]["itinerary"] == {"line_id": "enlace-conxo", "source_id": source}
+        if date == day:
+            assert details[0]["id"] == other and details[0]["stops"]
+            assert details[2]["id"] == known and details[2]["stops"]
+        for key, batch in zip(ids, details, strict=True):
+            item = await client.get(f"/api/services/{key}", params={"date": date})
+            if batch is None:
+                assert item.status_code == 404
+            else:
+                assert item.status_code == 200 and item.json() == batch
+    outside = await client.get("/api/services", params={"date": "2000-01-01", "ids": ids})
+    assert outside.status_code == 200 and outside.json() == [None] * 4
+
+
+async def test_la_consulta_de_varios_trenes_es_acotada(client: httpx.AsyncClient) -> None:
+    day = "2026-11-17"
+    for params in (
+        {"ids": "tren"},
+        {"date": day},
+        {"date": day, "ids": ""},
+        {"date": day, "ids": "a" * 257},
+        {"date": "2026-02-29", "ids": "tren"},
+        {"date": day, "ids": ["tren"] * 21},
+    ):
+        assert (await client.get("/api/services", params=params)).status_code == 422
+    res = await client.get("/api/services", params={"date": day, "ids": ["tren"] * 20})
+    assert res.status_code == 200 and res.json() == [None] * 20
+
+
 async def test_la_842_exige_evidencia_del_dia_aunque_coincida_el_viaje(
     client: httpx.AsyncClient,
 ) -> None:
