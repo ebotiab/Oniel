@@ -19,7 +19,7 @@ import type { Selection } from '../app/state'
 import { lineKind } from '../app/state'
 import { IBERIA_BOUNDS, IBERIA_BOUNDS_MOVIL, SPAIN_BOUNDS } from './bounds'
 import { type Cabecera, type Rect, encuadrarLinea, extremosDeLinea, nombreCorto } from './encuadre'
-import { CAPAS_DE_VIA, LAYER, OPACIDAD_RECORRIDOS, SRC, TIPO_ALTA_VELOCIDAD, TIPO_CONVENCIONAL, onielLayers, opacidadDeLineas, opacidadDeVia, type Trazo } from './layers'
+import { CAPAS_DE_VIA, LAYER, OPACIDAD_LISTA, OPACIDAD_RECORRIDOS, SRC, TIPO_ALTA_VELOCIDAD, TIPO_CONVENCIONAL, onielLayers, opacidadDeVia, type Trazo } from './layers'
 import baseStyle from './style/oniel-base.json'
 
 interface Props {
@@ -140,6 +140,7 @@ export function MapView({ network, selection, hoverId, closedSegmentId, annotate
   annotationsRef.current = annotations
   const highlightRef = useRef(highlight)
   highlightRef.current = highlight
+  const resaltadosRef = useRef(new Set<number>())
   const lineasRef = useRef(lineasResaltadas)
   lineasRef.current = lineasResaltadas
   const stateRef = useRef({ selection, hoverId, closedSegmentId, recorridos })
@@ -208,6 +209,7 @@ export function MapView({ network, selection, hoverId, closedSegmentId, annotate
       window.removeEventListener('pointerdown', fold)
       map.remove()
       mapRef.current = null
+      resaltadosRef.current = new Set()
       readyRef.current = false
       // Si el mapa se vuelve a crear (en desarrollo React monta dos veces), el nuevo arranca en la red entera:
       // lo que encuadró el anterior ya no vale.
@@ -286,6 +288,7 @@ export function MapView({ network, selection, hoverId, closedSegmentId, annotate
       void (map.getSource(SRC.connections) as GeoJSONSource).setData(conns.data)
       void (map.getSource(SRC.annotations) as GeoJSONSource).setData(notes.data)
       applyStates(map)
+      applyHighlight(map)
       reportNearLines(map)
       return
     }
@@ -333,11 +336,24 @@ export function MapView({ network, selection, hoverId, closedSegmentId, annotate
 
   function applyHighlight(map: MapLibreMap) {
     // Comparando recorridos manda el comparador: la leyenda no atenúa otra vez lo que ya está atenuado.
-    const opacity = stateRef.current.recorridos?.todos.length
-      ? OPACIDAD_RECORRIDOS
-      : lineasRef.current?.length
-        ? opacidadDeLineas(lineasRef.current)
-        : opacidadDeVia(highlightRef.current)
+    const comparando = stateRef.current.recorridos?.todos.length
+    const lineas = new Set(comparando ? [] : lineasRef.current)
+    // Una sola regla de opacidad para toda la lista. Al pasar de una zona a otra solo cambia
+    // el estado de los tramos que entran o salen, sin reconstruir cuatro capas en cada fila.
+    const antes = resaltadosRef.current
+    const ahora = new Set<number>()
+    if (lineas.size) {
+      for (const f of networkRef.current?.segment_features.features ?? []) {
+        if (!lineas.has(String(f.properties.line_id))) continue
+        const id = idsRef.current.segments.get(f.id)
+        if (id !== undefined) ahora.add(id)
+      }
+    }
+    for (const id of antes) if (!ahora.has(id)) map.setFeatureState({ source: SRC.segments, id }, { resaltado: false })
+    for (const id of ahora) if (!antes.has(id)) map.setFeatureState({ source: SRC.segments, id }, { resaltado: true })
+    resaltadosRef.current = ahora
+    if (antes.size && ahora.size) return
+    const opacity = comparando ? OPACIDAD_RECORRIDOS : ahora.size ? OPACIDAD_LISTA : opacidadDeVia(highlightRef.current)
     for (const id of CAPAS_DE_VIA) if (map.getLayer(id)) map.setPaintProperty(id, 'line-opacity', opacity)
   }
 
