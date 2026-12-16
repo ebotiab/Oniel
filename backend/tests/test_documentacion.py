@@ -133,6 +133,13 @@ def test_datos_md_dice_cuantas_especificaciones_hay() -> None:
     )
 
 
+def test_datos_md_indica_la_longitud_y_las_estaciones_de_la_instantanea() -> None:
+    cobertura = json.loads((RAIZ / "frontend/public/data/coverage.json").read_bytes())
+    longitud = f"{cobertura['total_length_km']:,.1f}".translate(str.maketrans(",.", ".,"))
+    frase = f"La red suma {longitud} km y {cobertura['station_count']} estaciones."
+    assert frase in DATOS.read_text(encoding="utf-8"), frase
+
+
 def test_la_tabla_de_lineas_cargadas_tiene_una_fila_por_especificacion() -> None:
     texto = DATOS.read_text(encoding="utf-8")
     apartado = texto.split("\n## Líneas cargadas\n", 1)[1].split("\n## ", 1)[0]
