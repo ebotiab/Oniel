@@ -64,12 +64,51 @@ test.describe('La línea de alta velocidad Barcelona – Girona – Figueres', (
     expect((await pie.innerText()).match(/osm-relation-11082425/g)).toHaveLength(1)
   })
 
-  test('el final de la línea dice que la sección internacional no está cargada', async ({ page }) => {
+  test('en Llers la línea enlaza con la sección internacional y el trazo discontinuo empieza en la frontera', async ({ page }) => {
     await page.goto('/nodo/limite-seccion-internacional')
     const ficha = page.getByTestId('detalle-nodo')
     await expect(ficha.getByRole('heading', { name: 'Límite con la sección internacional' })).toBeVisible()
-    await expect(ficha).toContainText('Sección internacional Figueres – Perpiñán')
+    await expect(ficha).toContainText('Sección internacional de Figueres a la frontera del Pertús')
+    await expect(ficha).not.toContainText('no cargada todavía')
+    await page.goto('/nodo/frontera-pertus')
+    await expect(ficha.getByRole('heading', { name: 'Frontera del Pertús' })).toBeVisible()
+    await expect(ficha).toContainText('Sección internacional hacia Perpiñán')
     await expect(ficha).toContainText('no cargada todavía')
+  })
+
+  test('la ficha sitúa la frontera dentro del túnel y distingue el cambio de gestor', async ({ page }) => {
+    await page.goto('/linea/llers-frontera-pertus')
+    await expect(page.getByRole('heading', { name: 'Sección internacional de Figueres a la frontera del Pertús' })).toBeVisible()
+    const asa = page.getByRole('button', { name: 'Ampliar el panel' })
+    if (await asa.isVisible()) await asa.click()
+    const esquema = page.getByTestId('esquema')
+    for (const punto of ['Límite con la sección internacional', 'Boca sur del túnel del Pertús', 'Frontera del Pertús']) {
+      await expect(esquema).toContainText(punto)
+    }
+    await page.getByTestId('mas-detalle').locator('summary').click()
+    await expect(page.locator('body')).toContainText('Línea Figueras Perpignan')
+    await expect(page.locator('body')).toContainText('Institut Cartogràfic i Geològic de Catalunya')
+  })
+
+  test('por los dos tramos del Pertús solo pasan los ocho internacionales', async ({ page }) => {
+    for (const tramo of ['limite-seccion-internacional:boca-sur-pertus', 'boca-sur-pertus:frontera-pertus']) {
+      await page.goto('/tramo/llers-frontera-pertus:' + tramo)
+      const ficha = page.getByTestId('detalle-tramo')
+      await expect(ficha).toBeVisible()
+      const asa = page.getByRole('button', { name: 'Ampliar el panel' })
+      if (await asa.isVisible()) await asa.click()
+      await expect(page.getByTestId('tramo-vias')).toHaveText('Vía doble')
+      await expect(page.getByTestId('tramo-atributo-proteccion_tren')).toHaveText('ERTMS de nivel 1')
+      await expect(page.getByTestId('tramo-atributo-mando')).toContainText('Puesto de control central o local')
+      for (const [operador, numeros] of [
+        ['renfe', ['09725', '09730', '09737', '09742']],
+        ['sncf', ['9704', '9708', '9711', '9715']],
+      ] as const) {
+        const lista = ficha.getByTestId('trenes-' + operador).locator('li')
+        await expect(lista).toHaveCount(4)
+        for (const numero of numeros) await expect(lista.filter({ hasText: numero })).toHaveCount(1)
+      }
+    }
   })
 
   test('los tramos son de vía doble, con ERTMS de nivel 1 y ASFA', async ({ page }) => {

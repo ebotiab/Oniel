@@ -358,6 +358,7 @@ def test_snapshot_alternatives_add_up_with_the_counts_of_each_line(
         "enlace-conxo",
         "pamplona-altsasu",
         "enlace-altsasu-vitoria",
+        "llers-frontera-pertus",
     ]
     coverage = _read("coverage.json")
     assert str(exported.date) == coverage["reference_date"]
@@ -379,6 +380,11 @@ def test_snapshot_alternatives_add_up_with_the_counts_of_each_line(
         assert s.trains == counts.get(s.segment_id, 0) == sum(g.trains for g in s.groups)
         assert s.by_operator == by_operator.get(s.segment_id, {})
         assert s.with_alternative + s.without_alternative == s.trains
+    pertus = [s for s in exported.segments if s.segment_id.startswith("llers-frontera-pertus:")]
+    assert len(pertus) == 2
+    for segment in pertus:
+        assert segment.trains == segment.without_alternative == 8
+        assert segment.by_operator == {"renfe": 4, "sncf": 4}
 
 
 def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
@@ -403,7 +409,12 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
         if s.segment_id.startswith(f"{LAV_BURGOS}:")
     ] == [(18, 4)] + [(20, 4)] * 3
     # Haro y Pamplona cierran dos anillos desde el Ebro.
-    assert (len(none), len(without)) == (194, 374)
+    assert (len(none), len(without)) == (196, 376)
+    # En la edición del 8 de noviembre, el día 13 solo pasan 09730, 09737 y 09742.
+    assert {k: v for k, v in none.items() if k.startswith("llers-frontera-pertus:")} == {
+        "llers-frontera-pertus:limite-seccion-internacional:boca-sur-pertus": 3,
+        "llers-frontera-pertus:boca-sur-pertus:frontera-pertus": 3,
+    }
     santa_ana_gobantes = _of(exported.segments, f"{LAV_MALAGA}:antequera-santa-ana:bif-gobantes")
     assert 0 < santa_ana_gobantes.without_alternative < santa_ana_gobantes.trains == 57
     # la de Barcelona a Figueres, de Girona al límite: a Figueres-Vilafant solo llega ella. De
@@ -479,6 +490,7 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
         f"{EJE_ATLANTICO}:",
         f"{SEVILLA_CADIZ}:",
         f"{LAV_FIGUERES}:",
+        "llers-frontera-pertus:",
         "lav-la-sagra-toledo:",
         "lav-zaragoza-huesca:",
         "barcelona-girona-portbou:",
