@@ -250,7 +250,7 @@ def validate_operators(
             known = operators.setdefault(op.id, op)
             if known != op:
                 problems.append(f"el operador {op.id} no se declara igual en todas las líneas")
-    sources = {s.id for s in load_sources(sources_path)}
+    sources = {s.id: s.file for s in load_sources(sources_path)}
     for op in operators.values():
         if op.source_id not in sources:
             problems.append(f"el operador {op.id} no cita una fuente registrada")
@@ -261,6 +261,12 @@ def validate_operators(
                 problems.append(
                     f"{feed.file}: fuente del cambio de servicio desconocida {leg.source_id}"
                 )
+            elif leg.regional_offer is not None:
+                sibling = Path(feed.file).with_name(leg.regional_offer.file)
+                if sources[leg.source_id] != sibling.as_posix():
+                    problems.append(
+                        f"{feed.file}: el fichero regional no coincide con {leg.source_id}"
+                    )
         declared = operators.get(feed.operator_id)
         if declared is None:
             problems.append(

@@ -49,12 +49,13 @@ test.describe('La línea Barcelona – Girona – Portbou', () => {
     await expect(ficha).not.toContainText('Línea convencional Girona – Portbou')
   })
 
-  test('Portbou dice que la continuación a Cerbère no está cargada', async ({ page }) => {
+  test('Portbou distingue los dos anchos de vía hasta la frontera', async ({ page }) => {
     await page.goto('/nodo/portbou')
     const ficha = page.getByTestId('detalle-nodo')
     await expect(ficha.getByRole('heading', { name: 'Portbou' })).toBeVisible()
-    await expect(ficha).toContainText('Línea convencional Portbou – Cerbère')
-    await expect(ficha).toContainText('no cargada todavía')
+    await expect(ficha).toContainText('Línea de Portbou a la frontera en ancho ibérico')
+    await expect(ficha).toContainText('Línea de Portbou a la frontera en ancho estándar')
+    await expect(ficha).not.toContainText('no cargada todavía')
   })
 
   test('de Vilamalla a Figueres hay bloqueo de vía doble sin control centralizado', async ({ page }) => {

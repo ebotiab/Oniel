@@ -787,6 +787,7 @@ def test_validate_reports_the_rules_and_no_problems() -> None:
     # paradas solo circula en el fichero del 12 de noviembre: lo dice el informe de este fichero,
     # y el de todos los ficheros juntos ya no (validate de la CLI)
     not_in_this_feed = {
+        "portbou-estandar.json": ["portbou-cerbere-estandar"],
         # El desvío del 15 al 21 de diciembre aún no existía en el GTFS del 8 de noviembre.
         TARRAGONA_BARCELONA_SPEC.name: ["por-vilafranca-diciembre-2026"],
         CONV_SPEC.name: list(REFUERZOS_DICIEMBRE),
@@ -805,6 +806,8 @@ def test_validate_reports_the_rules_and_no_problems() -> None:
     expected["llers-frontera-pertus.json"] = {"figueres-perpinan": 54}
     expected["tortosa-l-aldea.json"] = {}
     expected["salou-tarragona.json"] = {}
+    expected["portbou-iberico.json"] = {"portbou-cerbere-iberico": 37}
+    expected["portbou-estandar.json"] = {"portbou-cerbere-estandar": 0}
     expected["medina-del-campo-salamanca.json"] = {"incorporacion-desde-medina-av": 50}
     expected["enlace-el-chaparral-arroyo-de-la-herrera.json"] = {}
     expected["enlace-medina-av-salamanca.json"] = {"medina-av-salamanca": 50}

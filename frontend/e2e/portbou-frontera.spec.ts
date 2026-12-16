@@ -1,0 +1,52 @@
+import { expect, test } from '@playwright/test'
+import type { SegmentServicesOut } from '../src/data/types.ts'
+import { cobertura } from './instantanea.ts'
+
+const accesos = [
+  ['iberico', 'ibérico', 'Automático de vía única', 'renfe', 12],
+  ['estandar', 'estándar', 'Automático luminoso (BAL)', 'sncf', 14],
+] as const
+
+for (const [id, ancho, bloqueo, operador, cuenta] of accesos) {
+  const linea = 'portbou-' + id
+  const tramo = linea + ':portbou:frontera-' + linea
+  test('el esquema de Portbou en ancho ' + ancho + ' termina en la frontera', async ({ page }) => {
+    await page.goto('/linea/' + linea)
+    const esquema = page.getByTestId('esquema')
+    await expect(esquema).toContainText('Portbou')
+    await expect(esquema).toContainText('Frontera de Portbou en ancho ' + ancho)
+    await page.goto('/tramo/' + tramo)
+    await expect(page.getByTestId('detalle-tramo')).toBeVisible()
+    const asa = page.getByRole('button', { name: 'Ampliar el panel' })
+    if (await asa.isVisible()) await asa.click()
+    await expect(page.getByTestId('tramo-vias')).toHaveText('Vía única')
+    await expect(page.getByTestId('tramo-atributo-bloqueo')).toHaveText(bloqueo)
+    if (cobertura.reference_date === '2026-12-18') {
+      const lista = page.getByTestId('lista-servicios').locator('li')
+      await expect(lista).toHaveCount(cuenta)
+      await expect(lista.filter({ hasText: operador === 'renfe' ? '15900' : '86960' })).toHaveCount(1)
+      await expect(lista.filter({ hasText: operador === 'renfe' ? '86960' : '15900' })).toHaveCount(0)
+    }
+  })
+
+  test('las idas y vueltas de Portbou en ancho ' + ancho, { tag: '@api' }, async ({ request }) => {
+    test.skip(Boolean(process.env.ONIEL_E2E_STATIC), 'el calendario se contrasta con la API')
+    for (const [date, regionales, ter] of [
+      ['2026-12-11', 12, 14],
+      ['2026-12-18', 12, 14],
+      ['2026-12-19', 10, 15],
+      ['2026-12-20', 9, 14],
+    ] as const) {
+      const res = await request.get('/api/segments/' + tramo + '/services', { params: { date } })
+      expect(res.ok()).toBe(true)
+      const datos = await res.json() as SegmentServicesOut
+      const trenes = operador === 'renfe' ? regionales : ter
+      expect(datos.passes).toHaveLength(trenes)
+      expect(Object.values(datos.counts).reduce((a, b) => a + b)).toBe(trenes)
+      expect(new Set(datos.passes.map((p) => p.km_increasing))).toEqual(new Set([true, false]))
+      expect(new Set(datos.passes.map((p) => p.service.operator_id))).toEqual(new Set([operador]))
+      expect(new Set(datos.passes.map((p) => p.service.train_number)).size).toBe(trenes)
+      expect(datos.passes.every((p) => p.service.product === (operador === 'renfe' ? 'Regional' : 'TER'))).toBe(true)
+    }
+  })
+}

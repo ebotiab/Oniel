@@ -361,6 +361,8 @@ def test_snapshot_alternatives_add_up_with_the_counts_of_each_line(
         "llers-frontera-pertus",
         "tortosa-l-aldea",
         "salou-tarragona",
+        "portbou-iberico",
+        "portbou-estandar",
     ]
     coverage = _read("coverage.json")
     assert str(exported.date) == coverage["reference_date"]
@@ -388,7 +390,12 @@ def test_snapshot_alternatives_add_up_with_the_counts_of_each_line(
         costa = [s for s in exported.segments if s.segment_id.startswith("tarragona-barcelona:")]
         assert [s.trains for s in costa] == [20, 71, 71, 75, 75, 75, 0, 0]
         assert all(s.with_alternative == 0 for s in costa)
-        for prefix, expected in (("tortosa-l-aldea:", [29, 29]), ("salou-tarragona:", [6])):
+        for prefix, expected in (
+            ("tortosa-l-aldea:", [29, 29]),
+            ("salou-tarragona:", [6]),
+            ("portbou-iberico:", [12]),
+            ("portbou-estandar:", [14]),
+        ):
             rama = [s for s in exported.segments if s.segment_id.startswith(prefix)]
             assert [s.without_alternative for s in rama] == expected
             assert all(s.with_alternative == 0 for s in rama)
@@ -422,7 +429,9 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     ] == [(18, 4)] + [(20, 4)] * 3
     # Haro y Pamplona cierran dos anillos desde el Ebro.
     # Los dos ramales de Tarragona tienen una sola salida.
-    assert (len(none), len(without)) == (199, 383)
+    assert (len(none), len(without)) == (200, 384)
+    assert none["portbou-iberico:portbou:frontera-portbou-iberico"] == 12
+    assert not any(k.startswith("portbou-estandar:") for k in without)
     assert sum(k.startswith(("salou-tarragona:", "tortosa-l-aldea:")) for k in none) == 3
     # En la edición del 8 de noviembre, el día 13 solo pasan 09730, 09737 y 09742.
     assert {k: v for k, v in none.items() if k.startswith("llers-frontera-pertus:")} == {
@@ -507,6 +516,8 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
         "llers-frontera-pertus:",
         "tortosa-l-aldea:",
         "salou-tarragona:",
+        "portbou-iberico:",
+        "portbou-estandar:",
         "lav-la-sagra-toledo:",
         "lav-zaragoza-huesca:",
         "barcelona-girona-portbou:",

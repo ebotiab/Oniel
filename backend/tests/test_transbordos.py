@@ -86,8 +86,8 @@ def test_el_fichero_de_diciembre_conserva_los_trenes_y_separa_los_autobuses() ->
         if s.operator_id == "renfe" and s.retrieved_on == dt.date(2026, 12, 16)
     )
     feed = read_feed(DATA_DIR / spec.file, trip_changes=spec.trip_changes)
-    # Cuatro prolongaciones integradas y ocho variantes en los límites de la R16.
-    assert (feed.trips_in_file, len(feed.trips)) == (5955, 5133 - 4 + 8)
+    # Cuatro prolongaciones integradas, ocho variantes de la R16 y el 15900 regional.
+    assert (feed.trips_in_file, len(feed.trips)) == (5955, 5133 - 4 + 8 + 1)
     assert (feed.feed_start, feed.feed_end) == (dt.date(2026, 12, 13), dt.date(2027, 9, 29))
 
     def stops(day: dt.date) -> dict[str, list[str]]:
