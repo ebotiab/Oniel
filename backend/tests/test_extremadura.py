@@ -740,7 +740,7 @@ def test_regional_trains_by_canaveral_take_the_old_line(
         # Los tres tramos del ramal, de Monfragüe a Plasencia y de vuelta.
         branch = [*approach.passes[-2:], leave]
         assert all(len(p.visits) == 2 for p in branch)
-        for previous, following in zip(branch, branch[1:]):
+        for previous, following in zip(branch[:-1], branch[1:], strict=True):
             assert previous.exit_s == pytest.approx(following.enter_s)
             assert following.later_passes[0].exit_s == pytest.approx(
                 previous.later_passes[0].enter_s

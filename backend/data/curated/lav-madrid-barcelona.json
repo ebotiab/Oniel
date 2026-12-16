@@ -232,6 +232,12 @@
       }
     },
     {
+      "id": "barcelona-ciudad-real-por-atocha",
+      "description": "El tren de Iryo que para en Ciudad Real, Madrid y Zaragoza cambia de línea en Atocha. El tramo entre Atocha y la bifurcación de Vallecas solo se recorre hacia Zaragoza o desde ella.",
+      "consecutive_stop_ids": ["04040", "60000", "37200"],
+      "to_stop_id": "60000"
+    },
+    {
       "id": "barcelona-cordoba-por-valencia",
       "description": "Alvia Barcelona – València – Alcázar de San Juan – Córdoba: va por la alta velocidad de Barcelona a Camp de Tarragona y sigue por el Corredor Mediterráneo, así que para estos viajes Córdoba es una salida por Camp de Tarragona y no por el enlace de Vallecas.",
       "consecutive_stop_ids": ["65422", "04104"],

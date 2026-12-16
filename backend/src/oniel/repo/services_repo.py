@@ -87,6 +87,16 @@ PASS_SQL = f"""
 """
 
 
+# Las consultas de los días contiguos incluyen las filas cuyo primer
+# intervalo cae fuera, pero que pueden tener otro dentro. El filtro
+# posterior de cada visita aplica el límite y el margen a las dos.
+HAS_LATER_PASS = """
+    EXISTS (SELECT 1 FROM later_segment_passes l
+            WHERE (l.dataset_id, l.service_id, l.segment_id) =
+                  (p.dataset_id, p.service_id, p.segment_id))
+"""
+
+
 async def passes_on_segment(
     conn: asyncpg.Connection,
     segment_id: str,
@@ -108,14 +118,24 @@ async def passes_on_segment(
     # Una segunda pasada puede ser la única que cruza la medianoche. En el
     # día contiguo solo interesan los intervalos que alcanzan el día consultado.
     if with_previous_day and date > dt.date.min:
-        yesterday = await conn.fetch(PASS_SQL, segment_id, date - dt.timedelta(days=1))
+        yesterday = await conn.fetch(
+            PASS_SQL
+            + f" AND (p.exit_s + COALESCE(p.exit_margin_s, 0) >= 86400 OR {HAS_LATER_PASS})",
+            segment_id,
+            date - dt.timedelta(days=1),
+        )
         for r in yesterday:
             late = [p for p in _pass(r).visits if p.latest_s is not None and p.latest_s >= 86400]
             if late:
                 first = replace(late[0], later_passes=tuple(late[1:]))
                 out.append(DatedPass(_service(r), first, r["dataset_id"], -1))
     if next_day_until_s > 0 and date < dt.date.max:
-        tomorrow = await conn.fetch(PASS_SQL, segment_id, date + dt.timedelta(days=1))
+        tomorrow = await conn.fetch(
+            PASS_SQL + f" AND (p.enter_s - COALESCE(p.enter_margin_s, 0) < $3 OR {HAS_LATER_PASS})",
+            segment_id,
+            date + dt.timedelta(days=1),
+            next_day_until_s,
+        )
         for r in tomorrow:
             early = [
                 p

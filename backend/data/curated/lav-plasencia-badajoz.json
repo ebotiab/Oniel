@@ -188,9 +188,9 @@
     "18000": {"exits": ["arroyo-de-la-herrera"], "via": [{"line": "enlace-el-chaparral-arroyo-de-la-herrera", "node": "arroyo-de-la-herrera"}, {"line": "madrid-plasencia", "node": "bif-el-chaparral"}, {"line": "convencional-madrid-alcazar-cordoba", "node": "bif-planetario"}]},
     "17000": {"exits": ["arroyo-de-la-herrera"], "via": [{"line": "enlace-el-chaparral-arroyo-de-la-herrera", "node": "arroyo-de-la-herrera"}, {"line": "madrid-plasencia", "node": "bif-el-chaparral"}, {"line": "convencional-madrid-alcazar-cordoba", "node": "bif-planetario"}, {"line": "enlace-atocha-chamartin", "node": "madrid-puerta-de-atocha"}]},
     "37500": {"exits": ["bif-granja-las-encinas", "garrovilla-las-vegas"], "via": {"line": "ramal-merida", "node": "aljucen"}, "aside": true},
-    "35301": {"exits": ["bif-san-esteban", "bif-casa-de-la-torre"], "aside": true},
+    "35301": {"exits": ["bif-san-esteban", "bif-casa-de-la-torre"], "aside": true, "via": [{"line": "madrid-plasencia", "node": "bif-san-esteban"}, {"line": "monfrague-caceres", "node": "monfrague"}]},
     "35302": {"exits": ["bif-san-esteban", "bif-casa-de-la-torre"], "aside": true},
-    "35303": {"exits": ["bif-san-esteban", "bif-casa-de-la-torre"], "aside": true},
+    "35303": {"exits": ["bif-san-esteban", "bif-casa-de-la-torre"], "aside": true, "via": {"line": "monfrague-caceres", "node": "bif-casa-de-la-torre"}},
     "35402": {"exits": ["caceres"]},
     "35405": {"exits": ["caceres"]},
     "35406": {"exits": ["caceres"]},
@@ -246,12 +246,15 @@
   "route_overrides": [
     {
       "id": "desde-plasencia-tras-navalmoral",
-      "description": "Trenes de Madrid que entran en Plasencia: llegan por la línea convencional hasta la bifurcación San Esteban, no por el enlace de Arroyo de la Herrera, así que esta línea se resuelve desde Plasencia.",
+      "description": "Trenes de Madrid que entran en Plasencia desde Navalmoral. Recorren la vía de San Esteban a Plasencia y, si continúan a Cáceres, regresan por ella tras la parada.",
       "consecutive_stop_ids": [
         "35206",
         "30002"
       ],
-      "from_stop_id": "30002"
+      "from_stop_id": "35206",
+      "stop_mappings": {
+        "35206": {"exits": ["bif-san-esteban"], "via": {"line": "madrid-plasencia", "node": "bif-san-esteban"}}
+      }
     },
     {
       "id": "desde-plasencia-tras-monfrague",
@@ -260,7 +263,10 @@
         "30000",
         "30002"
       ],
-      "from_stop_id": "30002"
+      "from_stop_id": "30000",
+      "stop_mappings": {
+        "30000": {"exits": ["bif-san-esteban"], "via": {"line": "madrid-plasencia", "node": "bif-san-esteban"}}
+      }
     }
   ]
 }
