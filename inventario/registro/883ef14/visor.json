@@ -1,0 +1,81 @@
+{
+  "commit": "883ef145ab9e24851e6280316abfcf0b939e9f79",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-16T19:23:45+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-16T18:24:05.912Z",
+    "fin": "2026-12-16T18:24:18.222Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1051,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/nodo/l-aldea-amposta-tortosa",
+        "identificador": "detalle-nodo",
+        "t": 2063,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/nodo/ulldecona-alcanar-la-senia",
+        "identificador": "detalle-nodo",
+        "t": 1930,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "tiles.openfreemap.org net::ERR_ABORTED": 7
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 18
+  },
+  "movil": {
+    "inicio": "2026-12-16T18:24:18.293Z",
+    "fin": "2026-12-16T18:24:31.235Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1208,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/nodo/l-aldea-amposta-tortosa",
+        "identificador": "detalle-nodo",
+        "t": 2748,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/nodo/ulldecona-alcanar-la-senia",
+        "identificador": "detalle-nodo",
+        "t": 2033,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "tiles.openfreemap.org net::ERR_ABORTED": 6
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 13
+  }
+}
