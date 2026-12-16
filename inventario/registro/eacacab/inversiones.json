@@ -1,0 +1,156 @@
+{
+  "commit": "eacacab3e900e0b689fa9bd6f9dfb8449b3f6f9a",
+  "consultado": "2026-12-16T17:48:52.593Z",
+  "checks": [
+    {
+      "date": "2026-11-20",
+      "id": "lav-albacete-alicante:monforte-del-cid-av:alicante-terminal",
+      "trenes": 58,
+      "con_dos_pasos": 10
+    },
+    {
+      "date": "2026-11-20",
+      "id": "lav-madrid-sevilla:cordoba:bif-malaga",
+      "trenes": 158,
+      "con_dos_pasos": 20
+    },
+    {
+      "date": "2026-11-20",
+      "id": "lav-plasencia-badajoz:plasencia:bif-san-esteban",
+      "trenes": 14,
+      "con_dos_pasos": 12,
+      "pasos17018": [
+        [
+          "22:36",
+          "22:43",
+          false
+        ],
+        [
+          "22:46",
+          "22:50",
+          true
+        ]
+      ]
+    },
+    {
+      "date": "2026-11-20",
+      "id": "madrid-plasencia:bif-el-chaparral:bif-san-esteban",
+      "trenes": 12,
+      "con_dos_pasos": 2
+    },
+    {
+      "date": "2026-11-20",
+      "id": "madrid-plasencia:monfrague:bif-el-chaparral",
+      "trenes": 20,
+      "con_dos_pasos": 2
+    },
+    {
+      "date": "2026-11-20",
+      "id": "ramal-merida:aljucen:merida",
+      "trenes": 24,
+      "con_dos_pasos": 8
+    },
+    {
+      "date": "2026-11-20",
+      "id": "sevilla-huelva:sevilla-santa-justa:bif-los-naranjos",
+      "trenes": 38,
+      "con_dos_pasos": 2
+    },
+    {
+      "date": "2026-12-18",
+      "id": "lav-albacete-alicante:monforte-del-cid-av:alicante-terminal",
+      "trenes": 52,
+      "con_dos_pasos": 6
+    },
+    {
+      "date": "2026-12-18",
+      "id": "lav-madrid-sevilla:cordoba:bif-malaga",
+      "trenes": 142,
+      "con_dos_pasos": 20
+    },
+    {
+      "date": "2026-12-18",
+      "id": "lav-plasencia-badajoz:plasencia:bif-san-esteban",
+      "trenes": 12,
+      "con_dos_pasos": 10,
+      "pasos17018": [
+        [
+          "22:36",
+          "22:43",
+          false
+        ],
+        [
+          "22:46",
+          "22:50",
+          true
+        ]
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "id": "madrid-plasencia:bif-el-chaparral:bif-san-esteban",
+      "trenes": 10,
+      "con_dos_pasos": 2
+    },
+    {
+      "date": "2026-12-18",
+      "id": "madrid-plasencia:monfrague:bif-el-chaparral",
+      "trenes": 18,
+      "con_dos_pasos": 2
+    },
+    {
+      "date": "2026-12-18",
+      "id": "ramal-merida:aljucen:merida",
+      "trenes": 22,
+      "con_dos_pasos": 8
+    },
+    {
+      "date": "2026-12-18",
+      "id": "sevilla-huelva:sevilla-santa-justa:bif-los-naranjos",
+      "trenes": 32,
+      "con_dos_pasos": 2
+    }
+  ],
+  "cierres": [
+    {
+      "date": "2026-12-18",
+      "start": "22:30",
+      "end": "22:43",
+      "segment_id": "lav-plasencia-badajoz:plasencia:bif-san-esteban",
+      "tren": "17018",
+      "estado": "afectado_estimado",
+      "entra": "22:36",
+      "sale": "22:43"
+    },
+    {
+      "date": "2026-12-18",
+      "start": "22:43",
+      "end": "22:46",
+      "segment_id": "lav-plasencia-badajoz:plasencia:bif-san-esteban",
+      "tren": "17018",
+      "estado": "no_afectado",
+      "entra": "22:36",
+      "sale": "22:43"
+    },
+    {
+      "date": "2026-12-18",
+      "start": "22:46",
+      "end": "22:55",
+      "segment_id": "lav-plasencia-badajoz:plasencia:bif-san-esteban",
+      "tren": "17018",
+      "estado": "afectado_estimado",
+      "entra": "22:46",
+      "sale": "22:50"
+    },
+    {
+      "date": "2026-12-18",
+      "start": "22:30",
+      "end": "22:55",
+      "segment_id": "lav-plasencia-badajoz:plasencia:bif-san-esteban",
+      "tren": "17018",
+      "estado": "afectado_estimado",
+      "entra": "22:36",
+      "sale": "22:43"
+    }
+  ]
+}

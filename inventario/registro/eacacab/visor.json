@@ -1,0 +1,109 @@
+{
+  "commit": "eacacab3e900e0b689fa9bd6f9dfb8449b3f6f9a",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-16T18:48:27+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-16T17:48:52.660Z",
+    "fin": "2026-12-16T17:49:11.573Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 868,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/lav-plasencia-badajoz:plasencia:bif-san-esteban",
+        "identificador": "detalle-tramo",
+        "t": 959,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/ramal-merida:aljucen:merida",
+        "identificador": "detalle-tramo",
+        "t": 712,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/sevilla-huelva:sevilla-santa-justa:bif-los-naranjos",
+        "identificador": "detalle-tramo",
+        "t": 702,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/lav-plasencia-badajoz:plasencia:bif-san-esteban/cierre/2026-12-18/22:46-22:55",
+        "identificador": "sim-resultado",
+        "t": 2737,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "tiles.openfreemap.org net::ERR_ABORTED": 19
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 33
+  },
+  "movil": {
+    "inicio": "2026-12-16T17:49:11.629Z",
+    "fin": "2026-12-16T17:49:31.203Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 945,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/lav-plasencia-badajoz:plasencia:bif-san-esteban",
+        "identificador": "detalle-tramo",
+        "t": 735,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/ramal-merida:aljucen:merida",
+        "identificador": "detalle-tramo",
+        "t": 714,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/sevilla-huelva:sevilla-santa-justa:bif-los-naranjos",
+        "identificador": "detalle-tramo",
+        "t": 761,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/lav-plasencia-badajoz:plasencia:bif-san-esteban/cierre/2026-12-18/22:46-22:55",
+        "identificador": "sim-resultado",
+        "t": 2521,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "tiles.openfreemap.org net::ERR_ABORTED": 4
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 33
+  }
+}
