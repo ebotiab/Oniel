@@ -30,6 +30,12 @@ Los nuevos criterios separan las ofertas por carretera, las prolongaciones, los 
 
 Las [correspondencias de estaciones](registro/revision-2/anclajes.tsv) permiten comprobar la secuencia en cada ficha. Las [diferencias](registro/revision-2/diferencias.tsv) señalan 551 paradas o límites sin equivalencia y tres códigos de la aplicación sin patrón esperado. Una referencia de paso, un alias de una estación y una parada comercial tienen significados distintos. Ninguno de estos recuentos equivale al número de estaciones que hay que añadir o retirar.
 
+### Primer contraste de servicios publicados
+
+El [acta de la API anterior al refresco de Renfe](registro/a2f9650/servicios.json) recoge 14 recorridos completos, 12 de Media Distancia convencional y 2 Avant. En el [contraste de los calendarios completos](registro/a2f9650/cotejo-local.tsv) se comprobaron 1.007 combinaciones de número y día para esos patrones. Se consultó en producción [una fecha efectiva de cada una de sus 52 variantes](registro/a2f9650/consultas.tsv). Coincidieron los recuentos por operador de los 506 tramos en el día de referencia, el 11 de diciembre. La API y el visor identificaban la versión `a2f9650`. La entrega anterior solo cambió la publicación de la cobertura y conservó los horarios y las fichas del inicio.
+
+Hay 3.148 identificadores de viaje de la importación anterior con al menos un día sin patrón en las ediciones de referencia del inventario. Incluyen días históricos y cambios de temporada. Los días ajenos al inventario siguen en la [conciliación inversa](registro/a2f9650/contraste-local.json). No se consideran otras tantas circulaciones erróneas.
+
 ## Cómo repetir el contraste
 
 Se necesita un clon con la historia de los commits de las actas, Git y uv. Desde esta carpeta se ejecutan las pruebas y las dos fases del cálculo.

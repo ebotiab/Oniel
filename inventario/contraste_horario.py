@@ -144,8 +144,18 @@ def load_services(path, latest):
             issues["servicio de Cercanías importado", operator, number, obj["viaje"]] += len(
                 obj["días"]
             )
+        missing = obj["sin_paso"] or {}
+        if set(missing) - set(obj["días"]):
+            raise ValueError(f"Itinerario fuera del calendario {key}")
+        variants = {}
         for day in obj["días"]:
-            by_key[operator, number, day].append(obj)
+            if (link := missing.get(day)) is not None:
+                if link not in variants:
+                    valid = [p for p in (obj["pasos"] or []) if p[0].split(":")[0] != link]
+                    variants[link] = obj | {"pasos": valid, "nodos": canonical_path(valid)}
+                by_key[operator, number, day].append(variants[link])
+            else:
+                by_key[operator, number, day].append(obj)
     if editions != latest:
         raise ValueError(f"Falta una edición de la cobertura {sorted(set(latest) - set(editions))}")
     return by_key, issues

@@ -1,0 +1,35 @@
+{
+  "commit": "a2f96504d74a164d5f2a0662149bac9d817758c0",
+  "consultas_viaje": 52,
+  "día_de_recuentos": "2026-12-11",
+  "fase": "producción",
+  "fin": "2026-12-16T13:20:44+01:00",
+  "grupos": {
+    "AV+MD": 2,
+    "MD": 12
+  },
+  "inicio": "2026-12-16T13:19:26+01:00",
+  "origen": "https://oniel-api-5e63.onrender.com",
+  "patrones_a_revisar": [],
+  "patrones_sin_diferencias": [
+    "renfe-0068b55961b8fa",
+    "renfe-08f8fe11defdb9",
+    "renfe-1488d701b9e85b",
+    "renfe-151679311bbd57",
+    "renfe-232d1570a2d209",
+    "renfe-5277be97aaf037",
+    "renfe-83de78f8379d12",
+    "renfe-904e68ef664db1",
+    "renfe-a818cdd36616ff",
+    "renfe-cc35e1673adb59",
+    "renfe-e4f2990e64c423",
+    "renfe-e64c259e8ed95c",
+    "renfe-f30a42238df204",
+    "renfe-f7aef78b649f4b"
+  ],
+  "recuentos_por_tramo": 506,
+  "sha256_cobertura_api": "5a61594cab8fe9f698f89e7bed825555674cd88b6f4d7e9320fb49c9e590286d",
+  "sha256_cobertura_visor": "052edf72f175a6e9fb12a38bf9157457bde225e006f66c9d75133c3e3bf42099",
+  "sha256_inventario": "e28c2a647b0875de182dcd0972035ba241d48307f41002bd82686ee2bb81a7c3",
+  "trenes_día_locales": 1007
+}

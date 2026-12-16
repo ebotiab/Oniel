@@ -16,6 +16,13 @@ SELECT json_build_object(
         FROM service_dates
         WHERE (dataset_id, service_id) = (d.id, s.id)
     ),
+    -- Mismo criterio de paso acreditado por día que en dated_segment_passes.
+    'sin_paso', (
+        SELECT json_object_agg(service_date, itinerary_line_id ORDER BY service_date)
+        FROM service_dates
+        WHERE (dataset_id, service_id) = (d.id, s.id)
+          AND itinerary_line_id IS NOT NULL AND itinerary_source_id IS NULL
+    ),
     'paradas', (
         SELECT json_agg(json_build_array(
             stop_id, arrival_s, departure_s, pickup_type IS DISTINCT FROM 1,

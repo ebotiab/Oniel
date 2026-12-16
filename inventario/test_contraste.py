@@ -29,6 +29,7 @@ def source():
         "producto": "Regional",
         "resolución": "completa",
         "días": ["2026-12-18", "2026-12-20"],
+        "sin_paso": None,
         "paradas": [["001", 0, 0, True, False], ["003", 60, 60, False, True]],
         "pasos": [["L:B:C", True, "estimado"], ["L:A:B", True, "publicado"]],
     }
@@ -57,6 +58,13 @@ def contrast(rows):
 
 
 class Contraste(unittest.TestCase):
+    def test_enlace_solo_el_dia_con_fuente_de_itinerario(self):
+        item = source() | {"sin_paso": {"2026-12-20": "L"}}
+        days, _ = read([item])
+        self.assertEqual(len(days["renfe", "12345", "2026-12-18"][0]["pasos"]), 2)
+        self.assertEqual(days["renfe", "12345", "2026-12-20"][0]["pasos"], [])
+        self.assertFalse(contrast([item])[2])
+
     def test_sabado_ausente_y_solapes(self):
         dates = expand("2026-12-17/2026-12-18 2026-12-20")
         self.assertEqual(len(dates), 3)
