@@ -63,7 +63,7 @@
     {
       "id": "orduna",
       "name": "Orduña",
-      "kind": "estacion",
+      "kind": "referencia",
       "rank": "secundario",
       "adif_code": "13100",
       "position": {
@@ -71,7 +71,7 @@
         "lat": 42.9946628
       },
       "reference_pk_km": 208.9,
-      "description": "Estación donde empieza la vía doble hacia Bilbao. Solo paran en ella los trenes de Cercanías de Bilbao, de los que es la última estación hacia el sur; no están en los horarios cargados."
+      "description": "Aquí empieza la vía doble hacia Bilbao. Los trenes de larga distancia pasan sin parar. Aquí solo paran trenes de Cercanías."
     },
     {
       "id": "llodio",

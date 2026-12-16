@@ -1,0 +1,47 @@
+{
+  "sha256": "c8ab14b8caccc6e84d98e172eea42eed23f814538adc01ea0fe540d132b000d6",
+  "referencias": {
+    "13100": {
+      "desde": "2026-12-16",
+      "hasta": "2027-01-14",
+      "días": 30,
+      "paradas": {
+        "C3": 2280
+      }
+    },
+    "10010": {
+      "desde": "2026-12-16",
+      "hasta": "2027-01-14",
+      "días": 30,
+      "paradas": {
+        "C10": 3965,
+        "C7": 1987
+      }
+    },
+    "10007": {
+      "desde": "2026-12-16",
+      "hasta": "2027-01-14",
+      "días": 30,
+      "paradas": {
+        "C10": 3965,
+        "C7": 1987
+      }
+    }
+  },
+  "autor": "Renfe Viajeros",
+  "licencia": "CC BY 4.0",
+  "origen": "https://ssl.renfe.com/ftransit/Fichero_CER_FOMENTO/fomento_transit.zip",
+  "consulta": "2026-12-16T10:41:42+01:00",
+  "horarios_sin_parada": {
+    "raw/renfe/google_transit_av_ld_md_2026-11-08.zip": "f3bd3b0edc2cec19f1c19244bb8f019e0772c3ff193e3d29f2633c9c064321eb",
+    "raw/ouigo/gtfs_ouigo_2026-11-12.zip": "27d4b22dea390d1db98d5460bb4a51f17d528828d815862e73bd6a7268b89638",
+    "raw/renfe/google_transit_av_ld_md_2026-11-12.zip": "d22a9f9df253b6ca80d5b844609d3758f9b871dd7686d0be768332181fd10613",
+    "raw/renfe/google_transit_av_ld_md_2026-11-17.zip": "de9537400caad0e62835f4e922454a05b43331339468c368a7e3b2dd87760774",
+    "raw/iryo/gtfs_iryo_no_oficial_2026-11-18.zip": "3ea330312cf4171880990abe5f1fccddaec6daf2b13001ad1daea9a3510e2570",
+    "raw/sncf/gtfs_sncf_espagne_2026-11-26.zip": "942224cc63dd1c2aab92752df3b120395200219586f3a1e1115b200f498c4337",
+    "raw/renfe/google_transit_av_ld_md_2026-12-16.zip": "2040fc11060bfd986908a236873c8acfa74e677b193f75f4f9a82d7cc1fc379b",
+    "raw/sncf/gtfs_sncf_espagne_2026-12-16.zip": "80e0886fb460c5aa6dfe73a8a7e4e842487469ac10970040abd7af7deb30d676",
+    "raw/fgc/gtfs_fgc_rl2_2026-12-16.zip": "d196195a2981dbf8e6fba64b10013b810430630b818b6652f165494252b53f28",
+    "raw/cp/gtfs_cp_raiano_2026-12-16.zip": "1048fe2ed91bdbf03d72cf1b991f4737c54b8bf937726c90dcd9d944835ea9b3"
+  }
+}

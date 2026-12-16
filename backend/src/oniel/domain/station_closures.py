@@ -21,8 +21,6 @@ _ACCESS_STATIONS = (
     ("madrid-principe-pio", "Madrid-Príncipe Pío"),
     ("aravaca", "Aravaca"),
     ("pozuelo", "Pozuelo"),
-    ("el-barrial-centro-comercial-pozuelo", "El Barrial-Centro Comercial Pozuelo"),
-    ("majadahonda", "Majadahonda"),
     ("las-rozas", "Las Rozas"),
     ("pinar-de-las-rozas", "Pinar de las Rozas"),
 )
@@ -30,12 +28,14 @@ _ACCESS_STATIONS = (
 
 def _access_closures() -> tuple[StationClosure, ...]:
     journeys = []
+    # Cada punto de paso separa dos tramos físicos sin abrir un nuevo
+    # trayecto de viajeros. Las tres fichas llevan al mismo cierre.
+    intermediate = {
+        "pozuelo": ("el-barrial-centro-comercial-pozuelo", "majadahonda"),
+        "las-rozas": ("bif-chamartin", "aguja-bif-chamartin"),
+    }
     for (start, start_name), (end, end_name) in pairwise(_ACCESS_STATIONS):
-        nodes = (
-            (start, "bif-chamartin", "aguja-bif-chamartin", end)
-            if start == "las-rozas"
-            else (start, end)
-        )
+        nodes = (start, *intermediate.get(start, ()), end)
         journeys.append(
             StationClosure(
                 from_id=start,
