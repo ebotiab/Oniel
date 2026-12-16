@@ -1,0 +1,62 @@
+{
+  "costa": {
+    "2026-12-11": {
+      "paradas": 44,
+      "pasos": 77
+    },
+    "2026-12-15": {
+      "paradas": 0,
+      "pasos": 0,
+      "sant-vicenc-de-calders": 8,
+      "barcelona-sants": 8
+    },
+    "2026-12-18": {
+      "paradas": 0,
+      "pasos": 0,
+      "sant-vicenc-de-calders": 8,
+      "barcelona-sants": 8
+    },
+    "2026-12-21": {
+      "paradas": 0,
+      "pasos": 0,
+      "sant-vicenc-de-calders": 8,
+      "barcelona-sants": 8
+    },
+    "2026-12-22": {
+      "paradas": 45,
+      "pasos": 77
+    }
+  },
+  "utebo": 31,
+  "commit": "afa5c16877402a8b491d261e77945dc026069213",
+  "consultado": "2026-12-16T12:50:16.473Z",
+  "antes": 132,
+  "ahora": 120,
+  "pendientes": [
+    "ouigo"
+  ],
+  "enlaces": [
+    [
+      "17907",
+      "Zafra",
+      "Madrid-Puerta de Atocha"
+    ],
+    [
+      "17902",
+      "Madrid-Puerta de Atocha",
+      "Zafra"
+    ]
+  ],
+  "regional": [
+    "17000",
+    "18000",
+    "60200",
+    "60300",
+    "60400",
+    "50002",
+    "50100",
+    "94002",
+    "94004",
+    "37200"
+  ]
+}

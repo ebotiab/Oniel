@@ -36,6 +36,12 @@ El [acta de la API anterior al refresco de Renfe](registro/a2f9650/servicios.jso
 
 Hay 3.148 identificadores de viaje de la importación anterior con al menos un día sin patrón en las ediciones de referencia del inventario. Incluyen días históricos y cambios de temporada. Los días ajenos al inventario siguen en la [conciliación inversa](registro/a2f9650/contraste-local.json). No se consideran otras tantas circulaciones erróneas.
 
+### Refresco de Renfe
+
+Tras [#366](https://github.com/ebotiab/Oniel/pull/366), el [acta del 16 de diciembre a las 13:54](registro/afa5c16/servicios.json) recoge 25 recorridos completos, 21 de Media Distancia convencional y 4 Avant. Para esos recorridos coinciden las [2.129 combinaciones de número y día](registro/afa5c16/cotejo-local.tsv) de la importación aislada y las [197 variantes consultadas en producción](registro/afa5c16/consultas.tsv). Se verificaron los recuentos por operador de los 506 tramos el 18 de diciembre, día de referencia, y el [cambio de itinerario en la costa](registro/afa5c16/renfe.json) antes, durante y después de las obras. La [distancia contrastada](registro/afa5c16/resumen.json) no cambió.
+
+El [contraste inverso de esta edición](registro/afa5c16/contraste-local.json) conserva 16 identificadores sin patrón y 41 con varias correspondencias. De los 26 candidatos con coincidencia geográfica queda una discrepancia de calendario o de itinerario. Se mantienen pendientes los patrones con fechas anteriores al corte, los de ámbito dudoso y los que aún requieren comprobación geográfica.
+
 ## Cómo repetir el contraste
 
 Se necesita un clon con la historia de los commits de las actas, Git y uv. Desde esta carpeta se ejecutan las pruebas y las dos fases del cálculo.
@@ -45,18 +51,10 @@ uv run --locked ruff check .
 uv run --locked ruff format --check .
 uv run --locked python -m unittest -v
 uv run --locked python control.py --solo-esperado
-uv run --locked python control.py --acta registro/inicio.json --acta registro/a2f9650.json
+uv run --locked python control.py --acta registro/inicio.json --acta registro/a2f9650.json --acta registro/afa5c16.json
 ```
 
-Durante la revisión de [#342](https://github.com/ebotiab/Oniel/issues/342), si aún no está el original de Renfe del día 16 en la rama del inventario, se puede obtener en otro directorio. Se pasa `--originales "$datos"` a cada orden de `control.py`. El lector exige la misma huella en ambos casos.
-
-```sh
-datos=$(mktemp -d)
-git fetch origin codex/342-refresco-renfe
-nombre=google_transit_av_ld_md_2026-12-16.zip
-git show "64bffa4ba8dc42e39848fa646edb5b6e9626e68b:backend/data/raw/renfe/$nombre" > "$datos/$nombre"
-uv run --locked python control.py --originales "$datos" --acta registro/inicio.json --acta registro/a2f9650.json
-```
+El [refresco de Renfe](https://github.com/ebotiab/Oniel/pull/366) ya incorpora el original del 16 de diciembre. Se lee el fichero de la ruta del manifiesto. Si se conservan los mismos originales en otro directorio, se puede indicar con `--originales`. El lector exige las mismas huellas.
 
 El directorio de resultados se elige con `--salida`. Las fechas se interpretan como días de servicio. `--fecha AAAA-MM-DD` cambia el corte para identificar fuentes y patrones caducados. No actualiza los originales ni alarga su vigencia.
 
