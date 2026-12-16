@@ -1,4 +1,4 @@
-"""Control independiente de dos pares de vías y del extremo de viajeros de Ciudad Real."""
+"""Control independiente de dos pares de vías y de los extremos de viajeros."""
 
 from __future__ import annotations
 
@@ -70,6 +70,42 @@ def city_stop(path, track):
     ):
         raise ValueError("Cambió la posición de la parada o la topera en Ciudad Real")
     return p
+
+
+def cadiz_stop(path, track):
+    """Proyecta las seis paradas en la 400, antes de la nave antigua."""
+    data = objects(path)
+    ends = [2407884957, 243994756, 2407907662, 1674563387, 1674563391, 2407907692]
+    offsets = []
+    for i, end in enumerate(ends):
+        call = data["node", 7768387876 + i]
+        stop = data["node", end]
+        tags = call["tags"]
+        ways = [r for r in data.values() if r["type"] == "way" and call["id"] in r["nodes"]]
+        if (
+            tags.get("public_transport") != "stop_position"
+            or tags["name"] != "Cádiz"
+            or tags["ref"] != str(i + 1)
+            or tags["train"] != "yes"
+            or stop["tags"]["railway"] != "buffer_stop"
+            or not any(end in (w["nodes"][0], w["nodes"][-1]) for w in ways)
+            or any(w["tags"]["gauge"] != "1668" for w in ways)
+            or (i in {3, 5} and any(w["tags"]["ref"] != "400" for w in ways))
+        ):
+            raise ValueError(f"Falta acreditar la vía {i + 1} de Cádiz")
+        point = Point(xy(call))
+        offset = track.project(point)
+        buffer = track.project(Point(xy(stop)))
+        if (
+            track.distance(point) > 36
+            or not 70 < buffer - offset < 80
+            or not 140 < track.length - buffer < 155
+        ):
+            raise ValueError("Cambió la posición de la parada o las toperas de Cádiz")
+        offsets.append(offset)
+    if max(offsets) - min(offsets) > 1:
+        raise ValueError("Difieren las progresivas de las seis paradas de Cádiz")
+    return track.interpolate(float(np.median(offsets)))
 
 
 def tracks(path, code):

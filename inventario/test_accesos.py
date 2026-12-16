@@ -5,7 +5,7 @@ import unittest
 
 from shapely import LineString, Point
 
-from accesos import REFERENCES, city_stop, identify, tracks
+from accesos import REFERENCES, cadiz_stop, city_stop, identify, tracks
 from ejes import path
 from horarios import ROOT
 from red import Network, checked_path
@@ -43,3 +43,17 @@ class AccessTests(unittest.TestCase):
         self.assertLess(
             Point(leg.part.geometry.coords[-1]).distance(city_stop(way, leg.part.section.path)), 1
         )
+
+    def test_cadiz_se_detiene_antes_de_las_toperas_y_de_la_nave_antigua(self):
+        model = Network.read({"51407", "51409", "51404", "51405"})
+        legs = path(model, "51407", "400", "51405")
+        (tail,) = path(model, "51405", "400", "fondo-400")
+        self.assertEqual(sum(s.part.length for s in legs), 3962)
+        self.assertEqual(tail.part.length, 212)
+        self.assertEqual(legs[-1].part.end, tail.part.start)
+        records = json.loads((ROOT / "fuentes.json").read_text())
+        way = checked_path(records, "osm-cadiz-400")
+        line = tail.part.section.path
+        with self.assertRaisesRegex(ValueError, "Cambió"):
+            cadiz_stop(way, line.reverse())
+        self.assertLess(Point(tail.part.geometry.coords[0]).distance(cadiz_stop(way, line)), 1)

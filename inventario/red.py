@@ -21,7 +21,7 @@ from pyproj import Transformer
 from shapely import LineString, Point
 from shapely.ops import substring
 
-from accesos import city_stop
+from accesos import cadiz_stop, city_stop
 from horarios import ROOT, rows
 from pertus import perthus
 from portbou import approaches, metres
@@ -245,6 +245,27 @@ class Network:
                         b,
                         key,
                         round(section.length * (1 - path.project(place, normalized=True))),
+                    )
+                )
+            if key == "044000350":
+                # La polilínea llega a la nave antigua. Conservar su fondo
+                # sin convertir en recorrido comercial el espacio tras la parada.
+                if (a, b) != ("51407", "51405"):
+                    raise ValueError("Se necesita revisar el extremo de la línea 400")
+                checked_path(records, "pnoa-cadiz-400", base)
+                place = cadiz_stop(checked_path(records, "osm-cadiz-400", base), path)
+                end = "fondo-400"
+                self.names[end] = "Extremo cartográfico de la 400 en Cádiz"
+                self.points[end] = Point(path.coords[-1])
+                via[key][b] = place
+                section = replace(section, destination=end)
+                self.issues.append(
+                    (
+                        "desde la parada hasta la nave antigua",
+                        b,
+                        key,
+                        section.length
+                        - round(section.length * path.project(place, normalized=True)),
                     )
                 )
             self.add(section, via[key])

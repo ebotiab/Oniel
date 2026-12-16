@@ -1010,5 +1010,34 @@
     "original_sha256": "0defeb7e603b8a2d8e12165812414ab681dbc0c4105a7f5b85572d85e0c04f11",
     "sha256": "5b4a989845f68c1fda0a6e4bd19fb7e14c1c4c0c350f6c01f710675c8c3dfa3b",
     "uso": "Segundo recorte de control. Conserva los trenes de la primera fuente en todas las fechas comunes."
+  },
+  "osm-cadiz-400": {
+    "autor": "© OpenStreetMap contributors",
+    "licencia": "ODbL 1.0",
+    "condiciones": "https://www.openstreetmap.org/copyright",
+    "ficha": "https://www.openstreetmap.org/way/232437635/history",
+    "uso": "Paradas de las vías 1 a 6 y sus respectivas toperas de Cádiz, línea 400. Extracto sin datos de colaboradores.",
+    "consulta": "2026-12-16T23:08:51+01:00",
+    "descargas": [
+      {
+        "origen": "https://api.openstreetmap.org/api/0.6/map.json?bbox=-6.2902,36.525,-6.2822,36.5315",
+        "consulta": "2026-12-16T23:08:51+01:00",
+        "sha256_descarga": "ea8b58a70ea75b0c36079a7f477783c5f06cb247de885eaf4f857009dd02e0cf"
+      }
+    ],
+    "archivo": "originales/osm-cadiz-400_2026-12-16.json.gz",
+    "sha256": "eae69909045951df611bcd00f013016af06830cdcf9af418a5e57650fbf8b01f"
+  },
+  "pnoa-cadiz-400": {
+    "autor": "Ortofoto PNOA máxima actualidad CC-BY 4.0 scne.es",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://www.ign.es/resources/licencia/Condiciones_licenciaUso_IGN.pdf",
+    "ficha": "https://www.ign.es/web/ign/portal/politica-datos",
+    "edición": "Recorte del WMS PNOA de máxima actualidad, EPSG:25830. Se fecha la consulta.",
+    "uso": "Contraste de las dos naves y del extremo de la polilínea de Adif en Cádiz. Los andenes quedan cubiertos.",
+    "consulta": "2026-12-16T23:09:22+01:00",
+    "origen": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&CRS=EPSG:25830&BBOX=205498.0,4047399.0,205858.0,4047763.0&WIDTH=900&HEIGHT=910&FORMAT=image/jpeg",
+    "archivo": "originales/pnoa-cadiz-400_2026-12-16.jpg",
+    "sha256": "28ec00ca3c8e7e15f6bd40a6057fad047b1caf1cfb35d99fe6a5519d7588cc30"
   }
 }
