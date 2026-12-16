@@ -862,6 +862,53 @@ def test_a_sketched_link_opens_a_new_route(graph: Graph) -> None:
     assert len(routes) == 4
 
 
+def test_los_cierres_entre_dos_empalmes_comparten_busqueda_pero_no_respuesta(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    from oniel.routing import graph as routing
+
+    lines = {"principal": "abcde", "uno": "axd", "dos": "dye"}
+    network = Graph(
+        {n: GraphNode(n, n, "estacion", "principal") for n in "abcdexy"},
+        tuple(
+            Edge(a + b, line, a, b, 10, 60, 1)
+            for line, nodes in lines.items()
+            for a, b in zip(nodes[:-1], nodes[1:], strict=True)
+        ),
+        {line: line for line in lines},
+        {line: {n: i * 10.0 for i, n in enumerate(nodes)} for line, nodes in lines.items()},
+    )
+    starts: list[str] = []
+    original = routing._walk
+
+    def track(graph: Graph, start: str, *args: Any) -> Any:
+        starts.append(start)
+        return original(graph, start, *args)
+
+    monkeypatch.setattr(routing, "_walk", track)
+    scenario = Scenario()
+    result = closure_detours(network, "ab", scenario)
+    (detour,) = result.detours
+    assert detour.route.segment_ids == ["ax", "xd"]
+    detour.route.segment_ids.clear()
+    result.detours.clear()
+    for cut in ("bc", "cd", "ab"):
+        (other,) = closure_detours(network, cut, scenario, max_ratio=None).detours
+        assert other.route.segment_ids == ["ax", "xd"]
+    assert starts == ["a"]
+
+    # El escenario puede variar en el mismo objeto y sin cambiar los empalmes.
+    scenario.speeds.append(SpeedChange(segment_id="ax", speed_kmh=120))
+    (faster,) = closure_detours(network, "bc", scenario).detours
+    assert faster.route.time_min == 15
+    assert starts == ["a", "a"]
+    scenario.closures.append("xd")
+    assert closure_detours(network, "bc", scenario).detours == []
+    (following,) = closure_detours(network, "de").detours
+    assert following.route.segment_ids == ["dy", "ye"]
+    assert (following.route.from_node_id, following.route.to_node_id) == ("d", "e")
+
+
 def test_detours_of_a_closure_between_madrid_and_ciudad_real(graph: Graph) -> None:
     """Cierre de Urda – Ciudad Real: el rodeo por Manzanares (dos líneas) y la convencional entera."""
     found = closure_detours(graph, URDA_CIUDAD_REAL)
