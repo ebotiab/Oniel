@@ -168,7 +168,7 @@ export function NoAlternativePanel({ network, coverage, referenceDate, onSelectS
           )}
           {faltan.length > 0 && (
             <p className="suave destinos-nota" data-testid="sin-camino-faltan">
-              Faltan los trenes de {listaEs(faltan)}, que no publica{faltan.length > 1 ? 'n' : ''} sus horarios en un formato abierto.
+              Horario no disponible para {listaEs(faltan)} en la fecha consultada. Los recuentos son parciales.
             </p>
           )}
           {noOficiales.length > 0 && (

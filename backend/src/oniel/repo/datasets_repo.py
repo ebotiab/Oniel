@@ -18,6 +18,7 @@ import datetime as dt
 
 import asyncpg
 
+from oniel.domain.availability import Period, reference_period
 from oniel.domain.schemas import DatasetOut
 from oniel.repo import cache
 
@@ -72,10 +73,9 @@ async def feed_bounds(
 ) -> tuple[dt.date | None, dt.date | None, dt.date | None]:
     """Primer y último día con servicio y día de referencia, de un conjunto o de los vigentes.
 
-    Con varios conjuntos vigentes (uno por fuente: cada operador publica el suyo) los días son los
-    que cubren todos a la vez, del comienzo más tardío al final más temprano, para que el día de
-    referencia tenga los trenes de todos los operadores. Si no coinciden en ningún día, se devuelve
-    el periodo que cubren entre todos. El día de referencia es el laborable con más servicios de
+    De cada fuente se toma el último fichero. Las que ya caducaron al descargar los demás
+    se señalan por separado. Sin intersección entre las restantes, no hay referencia.
+    El día de referencia es el laborable con más servicios de
     los primeros treinta días, sin contar el primero si es anterior a la descarga más reciente:
     ese día ya había pasado al publicarse el fichero y puede venir a medias.
     """
@@ -87,26 +87,27 @@ async def _feed_bounds(
 ) -> tuple[dt.date | None, dt.date | None, dt.date | None]:
     scope = "dataset_id = $1" if dataset_id else f"dataset_id IN {CURRENT_IDS_SQL}"
     args = [dataset_id] if dataset_id else []
-    r = await conn.fetchrow(
+    rows = await conn.fetch(
         f"""
-        SELECT max(a) AS a, min(b) AS b, min(a) AS first, max(b) AS last
-        FROM (SELECT min(service_date) AS a, max(service_date) AS b
-              FROM service_dates WHERE {scope} GROUP BY dataset_id) per_dataset
+        SELECT min(service_date) AS a, max(service_date) AS b, d.retrieved_on
+        FROM service_dates JOIN datasets d ON d.id = dataset_id
+        WHERE {scope} GROUP BY dataset_id, d.retrieved_on
         """,
         *args,
     )
-    if r is None or r["a"] is None:
+    periods = [Period(r["a"], r["b"], r["retrieved_on"]) for r in rows]
+    if not periods:
         return None, None, None
-    start, end = (r["a"], r["b"]) if r["a"] <= r["b"] else (r["first"], r["last"])
+    # El histórico conserva la referencia individual incluso si se descargó ya caducado.
+    period = periods[0] if dataset_id else reference_period(periods)
+    if period is None:
+        return None, None, None
+    start, end, retrieved = period.start, period.end, period.retrieved
     # El primer día de vigencia, si ya había pasado cuando se descargó el fichero, no cuenta: Renfe
     # publica el suyo con un día de vigencia anterior que trae el servicio a medias (el del 17 de
     # noviembre de 2026 empieza el 16 casi sin Alvia ni Intercity, y con más servicios que ningún
     # otro laborable). Si el fichero empieza el día de la descarga o después, ese día sí cuenta.
-    own = "id = $1" if dataset_id else f"id IN {CURRENT_IDS_SQL}"
-    retrieved = await conn.fetchval(f"SELECT max(retrieved_on) FROM datasets WHERE {own}", *args)
-    first = (
-        start + dt.timedelta(days=1) if retrieved is not None and start < retrieved < end else start
-    )
+    first = start + dt.timedelta(days=1) if start < retrieved < end else start
     n = len(args) + 1
     ref = await conn.fetchrow(
         f"""

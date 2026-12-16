@@ -1,0 +1,49 @@
+import { expect, test } from '@playwright/test'
+
+import { cobertura } from './instantanea.ts'
+
+const estatico = Boolean(process.env.ONIEL_E2E_STATIC)
+const tramo = 'lav-madrid-sevilla:ciudad-real:puertollano'
+
+test('la cobertura parcial conserva la fuente anterior sin atribuirle los horarios del día', async ({ page }) => {
+  const datasets = [...(cobertura.datasets ?? []), ...(cobertura.unavailable_datasets ?? [])]
+  const anterior = datasets.find((d) => d.operator_id === 'ouigo')!
+  const parcial = {
+    ...cobertura,
+    datasets: datasets.filter((d) => d.operator_id !== 'ouigo'),
+    unavailable_datasets: [{ ...anterior, valid_from: '2026-06-26', valid_to: '2026-12-12' }],
+    reference_date: '2026-12-18',
+    feed_start: '2026-12-16',
+    feed_end: '2027-04-30',
+  }
+  await page.route(/\/(data\/coverage\.json|api\/coverage)$/, (route) => route.fulfill({ json: parcial }))
+  await page.goto('/cobertura')
+  await expect(page.getByTestId('cobertura-validez')).toContainText('Cobertura parcial de horarios')
+  await expect(page.getByTestId('pagina-cobertura').getByTestId('horario-parcial')).toContainText('Horario no disponible para Ouigo España')
+  const ouigo = page.getByTestId('operador-ouigo')
+  await expect(ouigo).toContainText('El último horario cubre del 26 de junio de 2026 al 12 de diciembre de 2026.')
+  await expect(ouigo).not.toContainText('No publica')
+  await expect(ouigo).toContainText('Punto de Acceso Nacional')
+})
+
+test('una ficha sin horarios consultables no anuncia que no pasan trenes', async ({ page }) => {
+  await page.route(/\/(data\/segments\/lav-madrid-sevilla--ciudad-real--puertollano\.json|api\/segments\/[^/]+\/services.*)$/, async (route) => {
+    const response = await route.fetch()
+    const ficha = await response.json()
+    await route.fulfill({ json: { ...ficha, passes: [], missing_operator_ids: ['ouigo', 'iryo', 'renfe'] } })
+  })
+  await page.goto(`/tramo/${tramo}`)
+  const panel = page.getByTestId('detalle-tramo')
+  await expect(panel.getByTestId('horario-parcial')).toContainText('Horario no disponible para Ouigo España, Iryo y Renfe Viajeros')
+  await expect(panel.getByTestId('tramo-sin-trenes')).toHaveCount(0)
+  await expect(panel).not.toContainText('· 0 el')
+})
+
+test('las consultas fuera de todos los calendarios no presentan cero afectados', { tag: '@api' }, async ({ page }) => {
+  test.skip(estatico, 'la simulación necesita la API')
+  await page.goto(`/tramo/${tramo}/cierre/2099-01-01/09:00-10:00`)
+  const resultado = page.getByTestId('sim-resultado')
+  await expect(resultado.getByTestId('horario-parcial')).toContainText('Renfe Viajeros')
+  await expect(resultado).toContainText('no permiten determinar cuántos trenes')
+  await expect(resultado).not.toContainText('0 trenes afectados')
+})

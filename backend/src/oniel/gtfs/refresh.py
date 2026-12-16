@@ -269,6 +269,8 @@ def refresh_source(
 
     raw = json.loads(sources_path.read_text(encoding="utf-8"))
     entry = current.model_dump(mode="json", exclude_none=True)
+    # La confirmación de caducidad solo corresponde al calendario anterior.
+    entry.pop("confirmed_expiry", None)
     entry.update(file=new_file, retrieved_on=today.isoformat())
     raw["feeds"].append(entry)
     source = next(s for s in raw["sources"] if s["id"] == source_id)

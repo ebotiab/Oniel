@@ -11,6 +11,7 @@ from functools import cached_property
 from pathlib import Path
 from typing import Any
 
+from oniel.domain.availability import Period, reference_period
 from oniel.geo import haversine_km
 from oniel.gtfs.reader import GtfsFeed, read_feed
 from oniel.gtfs.trips import (
@@ -231,8 +232,8 @@ def validate_operators(
 
     Cada operador con horarios cargados tiene al menos un fichero y cada fichero es de un operador
     declarado en alguna línea; un operador que no publica sus horarios no tiene ninguno. Los
-    ficheros vigentes (el más reciente de cada fuente) han de coincidir en algún día: de esos días
-    sale el de referencia, que así cae dentro de la validez de todos.
+    ficheros de cada fuente han de coincidir, salvo caducidades expresamente registradas
+    que se comprueban contra el calendario y la fecha de descarga más reciente.
     """
     problems: list[str] = []
     operators: dict[str, OperatorSpec] = {}
@@ -278,16 +279,25 @@ def validate_operators(
                 train_number_field=feed.train_number_field,
             )
             windows.append((feed, read.feed_start, read.feed_end))
-    common: list[str] | None = None
-    if windows:
-        start, end = max(w[1] for w in windows), min(w[2] for w in windows)
-        if start > end:
+    period = reference_period([Period(start, end, f.retrieved_on) for f, start, end in windows])
+    cutoff = max((f.retrieved_on for f in current.values()), default=dt.date.min)
+    expired = []
+    for feed, _, end in windows:
+        if end < cutoff:
+            expired.append(feed.source_id)
+            if feed.confirmed_expiry != end:
+                problems.append(
+                    f"{feed.source_id} caducó el {end} sin relevo ni confirmación de esa fecha"
+                )
+        elif feed.confirmed_expiry is not None:
             problems.append(
-                "los ficheros de horarios vigentes no coinciden en ningún día: no hay un día de"
-                " referencia dentro de la validez de todos"
+                f"{feed.source_id} figura como caducada y cubre la última descarga o días posteriores"
             )
-        else:
-            common = [start.isoformat(), end.isoformat()]
+    if windows and not period:
+        problems.append(
+            "los ficheros de horarios vigentes no coinciden en ningún día de referencia"
+        )
+    reference = [period.start.isoformat(), period.end.isoformat()] if period else None
     return {
         "operators": [
             {"id": op.id, "timetable": op.timetable, "source_id": op.source_id}
@@ -301,7 +311,9 @@ def validate_operators(
             }
             for feed, start, end in windows
         ],
-        "common_validity": common,
+        "common_validity": None if expired else reference,
+        "reference_validity": reference,
+        "expired_sources": sorted(expired),
         "problems": problems,
     }
 

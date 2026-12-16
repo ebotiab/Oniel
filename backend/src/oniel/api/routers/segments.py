@@ -7,12 +7,13 @@ import asyncpg
 from fastapi import APIRouter, HTTPException, Query
 
 from oniel.api.deps import ConnectionDep
+from oniel.domain.availability import missing_ids, segment_operators, unavailable
 from oniel.domain.schemas import (
     SegmentOut,
     SegmentServicesOut,
     ServiceHistoryOut,
 )
-from oniel.repo import network_repo, services_repo
+from oniel.repo import datasets_repo, network_repo, services_repo
 from oniel.sim.service import public_passes
 
 router = APIRouter(prefix="/segments", tags=["tramos"])
@@ -56,6 +57,10 @@ async def get_segment_services(
         date=day,
         passes=passes,
         counts=counts,
+        missing_operator_ids=missing_ids(
+            unavailable(await datasets_repo.fetch_datasets(conn), day),
+            segment_operators(await network_repo.fetch_lines(conn), segment.line_id, segment.id),
+        ),
         interruptions=await network_repo.fetch_interruptions(conn, day=day, segment_id=segment.id),
     )
 

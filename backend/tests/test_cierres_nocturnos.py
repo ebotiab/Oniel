@@ -53,6 +53,9 @@ def row(number: str, hour: int, minute: int, *, margin: int = 0) -> dict[str, An
 def connection(monkeypatch: pytest.MonkeyPatch) -> AsyncMock:
     monkeypatch.setattr(service, "fetch_interruptions", AsyncMock(return_value=[]))
     monkeypatch.setattr(service, "fetch_graph", AsyncMock())
+    # Solo se cuentan las consultas de trenes. El catálogo se lee aparte.
+    for name in ("fetch_lines", "fetch_datasets", "fetch_operators"):
+        monkeypatch.setattr(service, name, AsyncMock(return_value=[]))
     monkeypatch.setattr(service, "timetable_credits", AsyncMock(return_value=[]))
     monkeypatch.setattr(service, "alternatives", lambda *_: ([], 0))
     return AsyncMock()

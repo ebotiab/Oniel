@@ -2,12 +2,14 @@
 
 from __future__ import annotations
 
+import datetime as dt
 from collections import Counter
 from typing import Any
 
 import asyncpg
 import logfire
 
+from oniel.domain.availability import missing_ids, segment_operators, unavailable
 from oniel.domain.schemas import (
     ClosureRequest,
     ClosureResult,
@@ -16,7 +18,13 @@ from oniel.domain.schemas import (
     SegmentPassOut,
 )
 from oniel.repo.datasets_repo import fetch_datasets
-from oniel.repo.network_repo import fetch_graph, fetch_interruptions, fetch_operators, fetch_sources
+from oniel.repo.network_repo import (
+    fetch_graph,
+    fetch_interruptions,
+    fetch_lines,
+    fetch_operators,
+    fetch_sources,
+)
 from oniel.repo.services_repo import DatedPass, fmt_time, passes_on_segment
 from oniel.routing import Scenario
 from oniel.sim.closure import DAY_S, ClosureWindow, alternatives, classify
@@ -180,8 +188,20 @@ async def simulate_closure(
         end_label = req.end.strftime("%H:%M") + (
             " del día siguiente" if window.end_s >= 86400 else ""
         )
+        running = segment_operators(await fetch_lines(conn), segment.line_id, segment.id)
+        datasets = await fetch_datasets(conn)
+        gaps = unavailable(datasets, req.date)
+        if window.end_s > DAY_S:
+            gaps.extend(unavailable(datasets, req.date + dt.timedelta(days=1)))
+        missing = missing_ids(gaps, running)
+        warnings = [
+            f"Horario no disponible para {o.name} en toda o parte de la franja. El resultado solo incluye los horarios disponibles."
+            for o in await fetch_operators(conn)
+            if o.id in missing
+        ]
         return ClosureResult(
             request=req,
+            missing_operator_ids=missing,
             segment=segment,
             window_label=f"{req.date.strftime('%d/%m/%Y')} de {req.start.strftime('%H:%M')} a {end_label}",
             counts=dict(counts),
@@ -191,7 +211,12 @@ async def simulate_closure(
             interruptions=interruptions,
             method=METHOD,
             caveats=[
-                *await timetable_credits(conn, used_timetables),
+                *warnings,
+                *(
+                    await timetable_credits(conn, used_timetables)
+                    if used_timetables or not missing
+                    else []
+                ),
                 *CAVEATS,
                 *([INTERRUPTED_CAVEAT] if interruptions else []),
                 *([ALTERNATIVE_CAVEAT] if detours else []),

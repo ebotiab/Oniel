@@ -607,6 +607,25 @@ async def test_counts_are_split_by_operator_and_the_reference_day_is_common_to_a
         assert await services_repo.daily_counts_by_operator(conn, dt.date(2026, 6, 29)) == {
             segment_id: {other: 1}
         }
+        # Una nueva descarga de Renfe ya no coincide con el otro horario. Se conserva
+        # el histórico de ambos sin usar junio como referencia de la nueva instantánea.
+        await conn.execute(
+            "UPDATE datasets SET retrieved_on = '2026-12-16' WHERE id = $1", NEWER_ID
+        )
+        from oniel.repo import network_repo
+
+        partial = await network_repo.fetch_coverage(conn)
+        assert partial.feed_start == dt.date(2026, 12, 16)
+        assert partial.reference_date is not None and partial.reference_date >= dt.date(
+            2026, 12, 16
+        )
+        assert [d.id for d in partial.datasets] == [NEWER_ID]
+        assert [d.id for d in partial.unavailable_datasets] == [dataset_id]
+        assert partial.history_start == dt.date(2026, 6, 26)
+        assert "Horario no disponible para Otro operador" in partial.notice
+        assert await services_repo.daily_counts_by_operator(conn, dt.date(2026, 6, 29)) == {
+            segment_id: {other: 1}
+        }
     finally:
         await transaction.rollback()
     assert (await datasets_repo.feed_bounds(conn))[2] == REFERENCE

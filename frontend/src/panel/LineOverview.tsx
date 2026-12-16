@@ -1,10 +1,11 @@
 import type { ReactNode } from 'react'
 
 import type { AnnotationOut, CoverageOut, LineDetailOut, NetworkOut } from '../data/types'
+import { TimetableNotice } from './TimetableNotice'
 import { AtlasLink } from '../app/AtlasLink'
 import { capasDe } from '../app/annotationLayers'
 import type { Selection } from '../app/state'
-import { formatDate, formatDayShort, formatKm, gaugeLabel, listaEs } from '../app/state'
+import { formatDate, formatDayShort, formatKm, gaugeLabel, listaEs, sinVigencia } from '../app/state'
 import { PieFuente, Plegable } from './Plegable'
 import { ClaveEsquema } from './ClaveEsquema'
 import { StripDiagram } from './StripDiagram'
@@ -53,10 +54,11 @@ export function LineOverview({ notice, network, coverage, detail, lineId, onShow
   const countsMax = detail?.network_max_count
   // De quién son los trenes que cuentan las barras, y de quién faltan porque no publica sus horarios.
   const operadores = (coverage?.operators ?? []).filter((o) => line.operator_ids?.includes(o.id))
-  const conHorarios = operadores.filter((o) => o.timetable !== 'no_publicado').map((o) => o.name)
+  const faltan = detail?.missing_operator_ids ?? sinVigencia(coverage).filter((id) => line.operator_ids?.includes(id))
+  const conHorarios = operadores.filter((o) => o.timetable !== 'no_publicado' && !faltan.includes(o.id)).map((o) => o.name)
   const sinHorarios = operadores.filter((o) => o.timetable === 'no_publicado').map((o) => o.name)
-  const noOficiales = operadores.filter((o) => o.timetable === 'no_oficial').map((o) => o.name)
-  const conBarras = Boolean(counts && dia && (countsMax ?? Object.keys(counts).length))
+  const noOficiales = operadores.filter((o) => o.timetable === 'no_oficial' && !faltan.includes(o.id)).map((o) => o.name)
+  const conBarras = Boolean((!faltan.length || conHorarios.length) && counts && dia && (countsMax ?? Object.keys(counts).length))
   return (
     <section className="resumen-linea" aria-labelledby="linea-titulo">
       <div className="cabecera-linea" data-testid="cabecera-linea">
@@ -77,6 +79,7 @@ export function LineOverview({ notice, network, coverage, detail, lineId, onShow
           </p>
         )}
         {notice}
+        <TimetableNotice ids={faltan} operators={operadores} date={dia} />
         {detail === null && <p className="aviso">Detalle de la línea no disponible.</p>}
         {detail && !compatible && <p className="aviso">Horarios no disponibles para esta consulta.</p>}
         <Plegable>

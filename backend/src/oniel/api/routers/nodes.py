@@ -4,8 +4,9 @@ from fastapi import APIRouter, HTTPException
 
 from oniel.api.deps import ConnectionDep
 from oniel.api.routers.segments import DateQuery, resolve_date
+from oniel.domain.availability import missing_ids, node_operators, unavailable
 from oniel.domain.schemas import NodeOut, NodeServicesOut, ServiceHistoryOut
-from oniel.repo import network_repo, services_repo
+from oniel.repo import datasets_repo, network_repo, services_repo
 
 router = APIRouter(prefix="/nodes", tags=["nodos"])
 
@@ -30,6 +31,13 @@ async def get_node_services(
         node=node,
         date=day,
         calls=await services_repo.calls_at_node(conn, node_id, day),
+        missing_operator_ids=missing_ids(
+            unavailable(await datasets_repo.fetch_datasets(conn), day),
+            node_operators(
+                await network_repo.fetch_lines(conn),
+                (n.line_id for n in await network_repo.fetch_nodes(conn) if n.id == node_id),
+            ),
+        ),
         destinations=await services_repo.destinations_from_node(conn, node_id, day),
     )
 

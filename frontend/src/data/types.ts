@@ -286,6 +286,7 @@ export interface NetworkIndexOut {
 
 /** El detalle de una línea: nodos con sus textos, geometría completa y pasos por tramo. */
 export interface LineDetailOut {
+  missing_operator_ids?: string[]
   line: LineSummary
   nodes: NodeOut[]
   segments: SegmentOut[]
@@ -311,6 +312,9 @@ export interface CoverageOut {
   reference_date: string | null
   /** Conjuntos de datos activos el día de referencia, uno por fuente de horarios. */
   datasets?: DatasetOut[]
+  unavailable_datasets?: DatasetOut[]
+  history_start?: string | null
+  history_end?: string | null
   sources: Source[]
   notice: string
 }
@@ -346,6 +350,7 @@ export interface SegmentPassOut {
 }
 
 export interface SegmentServicesOut {
+  missing_operator_ids?: string[]
   segment: SegmentOut
   date: string
   passes: SegmentPassOut[]
@@ -384,6 +389,7 @@ export interface Destination {
 }
 
 export interface NodeServicesOut {
+  missing_operator_ids?: string[]
   node: NodeOut
   date: string
   calls: NodeCall[]
@@ -498,6 +504,7 @@ export interface ClosureAlternative {
 }
 
 export interface ClosureResult {
+  missing_operator_ids?: string[]
   request: ClosureRequest
   segment: SegmentOut
   window_label: string

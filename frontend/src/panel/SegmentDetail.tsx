@@ -4,6 +4,7 @@ import { fetchAlternatives, fetchSegmentServices } from '../data/api'
 import { useServices } from '../data/useServices'
 import { useApiStatus } from '../data/useApiStatus'
 import type { AlternativesOut, AnnotationOut, NetworkOut, Operator, SegmentOut, SegmentPassOut, Source } from '../data/types'
+import { TimetableNotice } from './TimetableNotice'
 import { coste, fraseTramo, porLineas, trenes } from '../app/alternativas'
 import { formatDate, formatKm, lineKind, listaEs, notaNoOficial, shortStop } from '../app/state'
 import { AnnotationNotice } from './AnnotationNotice'
@@ -186,7 +187,7 @@ export function SegmentDetail({ notice, segment, network, sources, operators, re
 
       <h3 className="subtitulo">
         Trenes que lo recorren
-        {services && (
+        {services && (services.passes.length > 0 || !services.missing_operator_ids?.length) && (
           <span className="datos suave">
             {' '}
             · {services.passes.length} el {formatDate(services.date)}
@@ -203,10 +204,11 @@ export function SegmentDetail({ notice, segment, network, sources, operators, re
       ))}
       {services && (
         <>
+          <TimetableNotice ids={services.missing_operator_ids} operators={operators} date={services.date} />
           {/* lo primero, de quién son los trenes: el total de la barra del esquema, por operador */}
           {groups.length > 0 && (
             <p className="texto datos" data-testid="tramo-operadores">
-              {groups.length === 1 ? `Solo ${groups[0]!.name}` : groups.map((g) => `${g.name} ${g.passes.length}`).join(' · ')}
+              {groups.length === 1 && !services.missing_operator_ids?.length ? `Solo ${groups[0]!.name}` : groups.map((g) => `${g.name} ${g.passes.length}`).join(' · ')}
             </p>
           )}
           {missing.length > 0 && (
@@ -226,7 +228,7 @@ export function SegmentDetail({ notice, segment, network, sources, operators, re
             </p>
           )}
           {/* un tramo puede no llevar ningún tren de los horarios: se dice, en vez de un recuento a cero */}
-          {services.passes.length === 0 ? (
+          {services.passes.length === 0 && services.missing_operator_ids?.length ? null : services.passes.length === 0 ? (
             <p className="suave" data-testid="tramo-sin-trenes">
               {line?.link_reversal_at ? 'Ningún tren tiene un paso acreditado por este enlace ese día. Consulta la ficha de' : 'Ningún tren de los horarios cargados recorre este tramo ese día. Por dónde van los que pasan cerca está en la ficha de'}{' '}
               <button type="button" className="enlace-nodo" onClick={() => onSelectNode(segment.from_node_id)}>

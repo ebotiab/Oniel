@@ -139,6 +139,10 @@ def test_a_new_file_is_saved_and_declared_after_the_previous_one(
     data_dir: Path, tmp_path: Path
 ) -> None:
     sources = data_dir / "curated" / "sources.json"
+    raw = json.loads(sources.read_text())
+    previous = next(f for f in raw["feeds"] if f["source_id"] == OUIGO_SOURCE_ID)
+    previous["confirmed_expiry"] = "2026-12-12"
+    sources.write_text(json.dumps(raw))
     new = another_timetable(OUIGO_FEED, tmp_path / "descarga.zip")
     result = refresh_source(
         new, source_id=OUIGO_SOURCE_ID, sources_path=sources, data_dir=data_dir, today=TODAY
@@ -152,6 +156,8 @@ def test_a_new_file_is_saved_and_declared_after_the_previous_one(
     ouigo = [f for f in load_feeds(sources) if f.source_id == OUIGO_SOURCE_ID]
     assert [f.file for f in ouigo] == ["raw/ouigo/gtfs_ouigo_2026-11-12.zip", result.file]
     assert (ouigo[-1].product, ouigo[-1].stop_id_prefix) == (ouigo[0].product, "0071")
+    assert ouigo[0].confirmed_expiry == dt.date(2026, 12, 12)
+    assert ouigo[-1].confirmed_expiry is None
     source = next(s for s in load_sources(sources) if s.id == OUIGO_SOURCE_ID)
     assert (source.file, source.retrieved_on) == (result.file, "2026-11-20")
     assert "Validez del fichero del 26 de junio al 12 de diciembre de 2026." in (
