@@ -75,7 +75,8 @@ ATTRIBUTE_RULES: dict[str, AttributeRule] = {
         ),
     ),
     # Bloqueo: de control automático (BCA), automático banalizado (BAB), de vía doble (BAD) o
-    # de vía única (BAU), o de liberación automática en vía única (BLAU). ``bab_bad`` y ``bca_bsl``
+    # de vía única (BAU), telefónico (BT) o de liberación automática en vía única (BLAU).
+    # ``bab_bad`` y ``bca_bsl``
     # son tramos que cambian de uno a otro donde no hay nodo; el segundo acaba en el bloqueo de
     # señalización lateral (BSL) de la entrada de la alta velocidad a Valencia.
     BLOQUEO: AttributeRule(
@@ -83,7 +84,18 @@ ATTRIBUTE_RULES: dict[str, AttributeRule] = {
         required=True,
         sourced=True,
         values=frozenset(
-            {"bca", "bab", "bad", "bau", "bal_fr", "blau", "bab_bad", "bca_bsl", SIN_DATO_PUBLICADO}
+            {
+                "bca",
+                "bab",
+                "bad",
+                "bau",
+                "bal_fr",
+                "blau",
+                "bt",
+                "bab_bad",
+                "bca_bsl",
+                SIN_DATO_PUBLICADO,
+            }
         ),
     ),
     # Velocidad máxima del tramo cuando la geometría no la trae o la trae mal (las entradas a

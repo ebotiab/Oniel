@@ -45,13 +45,13 @@ const TERMINOS = {
   },
   'alta-velocidad': {
     nombre: 'Línea de alta velocidad',
-    breve: 'Línea construida para que los trenes circulen a 250 km/h o más, con curvas muy amplias y, en España, ancho de vía estándar.',
+    breve: 'Línea construida o adaptada para que los trenes alcancen grandes velocidades. Suele tener curvas muy amplias y pocos cruces con otras líneas.',
     ver: ['linea-convencional', 'ancho-de-via'],
   },
   'ancho-de-via': {
     nombre: 'Ancho de vía',
     breve:
-      'La distancia entre los dos carriles. La red convencional española usa el ancho ibérico (1.668 mm) y la alta velocidad, el ancho estándar europeo (1.435 mm): un tren solo pasa de una a otra si está preparado para cambiar de ancho.',
+      'La distancia entre los dos carriles. En España hay vías de ancho ibérico (1.668 mm), estándar (1.435 mm) y métrico (1.000 mm). Un mismo ancho puede servir a líneas de distinto tipo.',
     ver: ['anchos-de-via', 'cambiador-de-ancho', 'ancho-mixto'],
   },
   'ancho-mixto': {
@@ -124,7 +124,7 @@ const TERMINOS = {
   'linea-convencional': {
     nombre: 'Línea convencional',
     breve:
-      'Línea de la red que ya existía antes de la alta velocidad, de ancho ibérico. La comparten trenes de media y larga distancia, cercanías y mercancías, a velocidades más bajas.',
+      'Línea de la red ordinaria. Pueden compartirla trenes regionales, de cercanías, de larga distancia y de mercancías. En Portbou hay dos líneas convencionales hacia Francia, una de ancho ibérico y otra de ancho estándar.',
     ver: ['alta-velocidad', 'ancho-de-via'],
   },
   lzb: {
@@ -231,8 +231,8 @@ const CONCEPTOS = {
   'anchos-de-via': {
     titulo: 'Anchos de vía: ibérico, estándar y mixto',
     pasos: [
-      'Ancho ibérico: 1.668 mm entre los carriles. Es el de la red convencional.',
-      'Ancho estándar: 1.435 mm. Es el de la alta velocidad.',
+      'El ancho ibérico mide 1.668 mm entre los carriles. Es el más frecuente en la red convencional y también se usa en el Eje Atlántico.',
+      'El ancho estándar mide 1.435 mm. Es el más frecuente en la alta velocidad y se usa también en la línea convencional de los TER de Portbou.',
       'Ancho mixto: un tercer carril. Uno de los carriles es común y la vía sirve a trenes de los dos anchos.',
     ],
     parrafos: [

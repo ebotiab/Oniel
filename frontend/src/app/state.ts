@@ -265,7 +265,7 @@ export function notaNoOficial(nombres: string[]): string {
 
 /** «Línea de alta velocidad Madrid – Sevilla» → «Madrid – Sevilla». */
 export function lineLabel(line: LineSummary): string {
-  return line.name.replace(/^Línea (de alta velocidad|convencional)\s+/i, '')
+  return line.name.replace(/^Línea (de alta velocidad|convencional|de)\s+/i, '')
 }
 
 /** Etiqueta breve para listas: extremos y, si los hay, los puntos intermedios del nombre. */
@@ -275,8 +275,22 @@ export function lineShortLabel(line: LineSummary): string {
   return `${parts[0]} – ${parts[parts.length - 1]} por ${parts.slice(1, -1).join(' y ')}`
 }
 
+// El catálogo nombra las líneas de alta velocidad como tales. Esta sección
+// internacional y sus equivalentes en enlaces y baipases llevan nombre propio.
+// El ancho no distingue el tipo de línea (Portbou, Galicia y Extremadura).
+const altaVelocidadConNombrePropio = new Set([
+  'llers-frontera-pertus',
+  'baipas-zaragoza',
+  'baipas-lleida',
+  'enlace-monforte-del-cid',
+  'enlace-soto-de-cerrato',
+  'enlace-gobantes-bobadilla',
+])
+
 export function lineKind(line: LineSummary): 'alta velocidad' | 'convencional' {
-  return line.gauge_mm === 1435 || /alta velocidad/i.test(line.name) ? 'alta velocidad' : 'convencional'
+  return /^Línea de alta velocidad\s/i.test(line.name) || altaVelocidadConNombrePropio.has(line.id)
+    ? 'alta velocidad'
+    : 'convencional'
 }
 
 export function gaugeLabel(gauge: number | null): string {

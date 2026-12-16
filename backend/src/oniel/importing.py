@@ -154,7 +154,7 @@ async def _import_all(
     # Importaciones perezosas, como en la CLI: la red y el GTFS cargan dependencias pesadas.
     from oniel.db.migrate import migrate
     from oniel.export.snapshot import export_snapshot
-    from oniel.gtfs.importer import import_gtfs
+    from oniel.gtfs.importer import analyze_passes, import_gtfs
     from oniel.network.annotations import import_annotations
     from oniel.network.importer import import_network
 
@@ -184,6 +184,7 @@ async def _import_all(
             names_stops=feed.names_stops,
             train_number_field=feed.train_number_field,
             trip_changes=feed.trip_changes,
+            defer_analyze=True,
         )
         for feed in feeds
     ]
@@ -191,6 +192,9 @@ async def _import_all(
         "DELETE FROM datasets WHERE NOT (id = ANY($1::text[])) RETURNING id",
         [g["dataset"]["id"] for g in gtfs],
     )
+    # Los recuentos de la instantánea ya deben ver las estadísticas de la carga
+    # completa. La actualización automática no ve todavía esta transacción.
+    await analyze_passes(conn)
     snap = await export_snapshot(conn, snapshot_dir) if snapshot_dir else None
     await record_import_fingerprint(conn, fingerprint)
     return {

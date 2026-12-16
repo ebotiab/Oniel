@@ -60,6 +60,8 @@ test.describe('Elegir línea sin pestañas', () => {
     await convencional.click()
     await expect(nota).toBeVisible()
     await expect(nota).toContainText('ancho ibérico')
+    await expect(nota).toContainText('ancho estándar')
+    await expect(nota).toContainText('Portbou')
     await page.keyboard.press('Escape')
     await expect(nota).toBeHidden()
     await expect(convencional).toHaveAttribute('aria-expanded', 'false')
@@ -189,7 +191,10 @@ test.describe('Elegir línea sin pestañas', () => {
     await expect(lista.locator('.fila-linea')).toHaveText([/Alcázar de San Juan – La Encina por Albacete/, /Madrid – Córdoba por Alcázar de San Juan/])
     // el filtro busca también en las estaciones por las que pasa cada línea, sin acentos
     await filtro.fill('lleida')
-    await expect(lista.locator('.fila-linea')).toHaveText([/Madrid – Barcelona por Zaragoza627 kmpasa por Lleida-Pirineus$/])
+    await expect(lista.locator('.fila-linea')).toHaveText([
+      /Madrid – Barcelona por Zaragoza627 kmpasa por Lleida-Pirineus$/,
+      /Lleida a La Pobla de Segur89 km$/,
+    ])
     await filtro.fill('almagro')
     await expect(lista.locator('.fila-linea')).toHaveText([/Manzanares – Ciudad Real64 kmpasa por Almagro$/])
     await filtro.fill('zzz')
