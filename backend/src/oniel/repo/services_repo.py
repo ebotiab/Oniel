@@ -276,26 +276,36 @@ async def fetch_service(
 async def calls_at_node(
     conn: asyncpg.Connection, node_id: str, date: dt.date
 ) -> list[dict[str, Any]]:
+    return (await calls_at_nodes(conn, [node_id], date))[node_id]
+
+
+async def calls_at_nodes(
+    conn: asyncpg.Connection, node_ids: list[str], date: dt.date
+) -> dict[str, list[dict[str, Any]]]:
+    """Paradas por estación, en el mismo orden para la ficha y para la API."""
     rows = await conn.fetch(
         f"""
-        SELECT s.id, s.operator_id, s.train_number, s.product, s.origin_name, s.destination_name, ss.arrival_s, ss.departure_s, ss.seq,
+        SELECT m.node_id, s.id, s.operator_id, s.train_number, s.product, s.origin_name, s.destination_name, ss.arrival_s, ss.departure_s, ss.seq,
                ss.pickup_type, ss.drop_off_type, d.itinerary_line_id, d.itinerary_source_id,
                (SELECT min(seq) FROM service_stops x
                 WHERE x.dataset_id = s.dataset_id AND x.service_id = s.id) AS first_seq,
                (SELECT max(seq) FROM service_stops x
                 WHERE x.dataset_id = s.dataset_id AND x.service_id = s.id) AS last_seq
         FROM service_stops ss
-        JOIN stop_mappings m ON m.stop_id = ss.stop_id AND m.node_id = $1
+        JOIN stop_mappings m ON m.stop_id = ss.stop_id AND m.node_id = ANY($1::text[])
         JOIN services s ON s.dataset_id = ss.dataset_id AND s.id = ss.service_id
         JOIN service_dates d
           ON d.dataset_id = s.dataset_id AND d.service_id = s.id AND d.service_date = $2
         WHERE ss.dataset_id IN {active_ids_sql("$2")}
         ORDER BY ss.departure_s, s.train_number, s.id
         """,
-        node_id,
+        node_ids,
         date,
     )
-    return [call_at_node(r) for r in rows]
+    result: dict[str, list[dict[str, Any]]] = {k: [] for k in node_ids}
+    for r in rows:
+        result[r["node_id"]].append(call_at_node(r))
+    return result
 
 
 def call_at_node(r: Mapping[str, Any]) -> dict[str, Any]:
@@ -393,18 +403,25 @@ async def destinations_from_node(
     están en la red llevan el nombre del nodo; las demás, el de la parada en el fichero. Es el
     mismo criterio con el que el comparador de recorridos cuenta los trenes directos.
     """
+    return (await destinations_from_nodes(conn, [node_id], date))[node_id]
+
+
+async def destinations_from_nodes(
+    conn: asyncpg.Connection, node_ids: list[str], date: dt.date
+) -> dict[str, list[DestinationOut]]:
+    """Lee los destinos de un grupo de estaciones con una sola consulta."""
     rows = await conn.fetch(
         f"""
         WITH origin AS (
-            SELECT ss.dataset_id, ss.service_id, min(ss.seq) AS seq
+            SELECT m.node_id AS origin_id, ss.dataset_id, ss.service_id, min(ss.seq) AS seq
             FROM service_stops ss
-            JOIN stop_mappings m ON m.stop_id = ss.stop_id AND m.node_id = $1
+            JOIN stop_mappings m ON m.stop_id = ss.stop_id AND m.node_id = ANY($1::text[])
             JOIN service_dates d ON d.dataset_id = ss.dataset_id
              AND d.service_id = ss.service_id AND d.service_date = $2
             WHERE ss.dataset_id IN {active_ids_sql("$2")} AND ss.pickup_type IS DISTINCT FROM 1
-            GROUP BY ss.dataset_id, ss.service_id
+            GROUP BY m.node_id, ss.dataset_id, ss.service_id
         )
-        SELECT s.id, s.operator_id, s.product, o_stop.departure_s, m.node_id, ss.stop_id,
+        SELECT o.origin_id, s.id, s.operator_id, s.product, o_stop.departure_s, m.node_id, ss.stop_id,
                coalesce(n.name, ss.stop_name) AS name
         FROM origin o
         JOIN service_stops o_stop ON o_stop.dataset_id = o.dataset_id
@@ -414,24 +431,26 @@ async def destinations_from_node(
          AND ss.service_id = o.service_id AND ss.seq > o.seq
         LEFT JOIN stop_mappings m ON m.stop_id = ss.stop_id
         LEFT JOIN (SELECT DISTINCT id, name FROM nodes) n ON n.id = m.node_id
-        WHERE m.node_id IS DISTINCT FROM $1 AND ss.drop_off_type IS DISTINCT FROM 1
+        WHERE m.node_id IS DISTINCT FROM o.origin_id AND ss.drop_off_type IS DISTINCT FROM 1
         ORDER BY s.id, ss.seq
         """,
-        node_id,
+        node_ids,
         date,
     )
-    return group_destinations(
-        DirectStop(
-            service_id=r["id"],
-            operator_id=r["operator_id"],
-            product=r["product"],
-            departure_s=r["departure_s"],
-            node_id=r["node_id"],
-            stop_id=r["stop_id"],
-            name=r["name"],
+    stops: dict[str, list[DirectStop]] = {k: [] for k in node_ids}
+    for r in rows:
+        stops[r["origin_id"]].append(
+            DirectStop(
+                service_id=r["id"],
+                operator_id=r["operator_id"],
+                product=r["product"],
+                departure_s=r["departure_s"],
+                node_id=r["node_id"],
+                stop_id=r["stop_id"],
+                name=r["name"],
+            )
         )
-        for r in rows
-    )
+    return {k: group_destinations(values) for k, values in stops.items()}
 
 
 #: Conjuntos ($2) con el día de referencia de cada uno ($3), para contar cada uno en el suyo.
@@ -441,25 +460,25 @@ _REFS_SQL = "SELECT * FROM unnest($2::text[], $3::date[]) AS r(dataset_id, day)"
 #: :func:`calls_at_node`, sin limitarse a los conjuntos activos.
 NODE_HISTORY_SQL = f"""
     WITH refs AS ({_REFS_SQL})
-    SELECT r.dataset_id, s.product, count(*) AS n
+    SELECT m.node_id AS entity_id, r.dataset_id, s.product, count(*) AS n
     FROM refs r
     JOIN service_stops ss ON ss.dataset_id = r.dataset_id
-    JOIN stop_mappings m ON m.stop_id = ss.stop_id AND m.node_id = $1
+    JOIN stop_mappings m ON m.stop_id = ss.stop_id AND m.node_id = ANY($1::text[])
     JOIN services s ON s.dataset_id = ss.dataset_id AND s.id = ss.service_id
     JOIN service_dates d
       ON d.dataset_id = s.dataset_id AND d.service_id = s.id AND d.service_date = r.day
-    GROUP BY r.dataset_id, s.product
+    GROUP BY m.node_id, r.dataset_id, s.product
 """
 
 #: Trenes que recorren un tramo ($1), por conjunto y tipo de servicio: los del día, cada uno una
 #: vez, como :func:`passes_on_segment` y :func:`daily_counts`.
 SEGMENT_HISTORY_SQL = f"""
     WITH refs AS ({_REFS_SQL})
-    SELECT r.dataset_id, s.product, count(*) AS n
+    SELECT p.segment_id AS entity_id, r.dataset_id, s.product, count(*) AS n
     FROM refs r
-    JOIN dated_segment_passes p ON p.dataset_id = r.dataset_id AND p.segment_id = $1 AND p.service_date = r.day
+    JOIN dated_segment_passes p ON p.dataset_id = r.dataset_id AND p.segment_id = ANY($1::text[]) AND p.service_date = r.day
     JOIN services s ON s.dataset_id = p.dataset_id AND s.id = p.service_id
-    GROUP BY r.dataset_id, s.product
+    GROUP BY p.segment_id, r.dataset_id, s.product
 """
 
 
@@ -476,29 +495,29 @@ _WINDOWS_SQL = """
 #: Trenes que paran en un nodo ($1) en cada ventana de días, uno por tren y día.
 NODE_WINDOW_SQL = f"""
     WITH windows AS ({_WINDOWS_SQL})
-    SELECT w.k, count(*) AS n
+    SELECT m.node_id AS entity_id, w.k, count(*) AS n
     FROM windows w
     JOIN service_stops ss ON ss.dataset_id = w.dataset_id
-    JOIN stop_mappings m ON m.stop_id = ss.stop_id AND m.node_id = $1
+    JOIN stop_mappings m ON m.stop_id = ss.stop_id AND m.node_id = ANY($1::text[])
     JOIN service_dates d ON d.dataset_id = ss.dataset_id AND d.service_id = ss.service_id
      AND d.service_date BETWEEN w.d_from AND w.d_to
-    GROUP BY w.k
+    GROUP BY m.node_id, w.k
 """
 
 #: Trenes que recorren un tramo ($1) en cada ventana de días, por su día de servicio.
 SEGMENT_WINDOW_SQL = f"""
     WITH windows AS ({_WINDOWS_SQL})
-    SELECT w.k, count(*) AS n
+    SELECT p.segment_id AS entity_id, w.k, count(*) AS n
     FROM windows w
-    JOIN dated_segment_passes p ON p.dataset_id = w.dataset_id AND p.segment_id = $1
+    JOIN dated_segment_passes p ON p.dataset_id = w.dataset_id AND p.segment_id = ANY($1::text[])
      AND p.service_date BETWEEN w.d_from AND w.d_to
-    GROUP BY w.k
+    GROUP BY p.segment_id, w.k
 """
 
 
 async def _changes(
-    conn: asyncpg.Connection, sql: str, entity_id: str, datasets: list[DatasetOut]
-) -> dict[str, HistoryChangeOut]:
+    conn: asyncpg.Connection, sql: str, ids: list[str], datasets: list[DatasetOut]
+) -> dict[tuple[str, str], HistoryChangeOut]:
     """Cada conjunto frente al anterior de su fuente, contados los dos en los mismos días.
 
     El día de referencia de dos ficheros seguidos suele ser el mismo o caer en semanas distintas,
@@ -521,33 +540,34 @@ async def _changes(
     # dos ventanas por pareja: la del conjunto anterior (par) y la del nuevo (impar)
     rows = await conn.fetch(
         sql,
-        entity_id,
+        ids,
         [d.id for previous, new, _, _ in pairs for d in (previous, new)],
         [start for _, _, start, _ in pairs for _ in range(2)],
         [end for _, _, _, end in pairs for _ in range(2)],
         list(range(2 * len(pairs))),
     )
-    counts = {r["k"]: r["n"] for r in rows}
+    counts = {(r["entity_id"], r["k"]): r["n"] for r in rows}
     return {
-        new.id: HistoryChangeOut(
+        (key, new.id): HistoryChangeOut(
             previous_dataset_id=previous.id,
             previous_retrieved_on=previous.retrieved_on,
             date_from=start,
             date_to=end,
-            trains_before=counts.get(2 * i, 0),
-            trains_after=counts.get(2 * i + 1, 0),
+            trains_before=counts.get((key, 2 * i), 0),
+            trains_after=counts.get((key, 2 * i + 1), 0),
         )
+        for key in ids
         for i, (previous, new, start, end) in enumerate(pairs)
     }
 
 
-async def _history(
+async def _histories(
     conn: asyncpg.Connection,
     sql: str,
     window_sql: str,
-    entity_id: str,
+    ids: list[str],
     refs: dict[str, dt.date] | None,
-) -> list[HistoryPointOut]:
+) -> dict[str, list[HistoryPointOut]]:
     """Un punto por conjunto de datos, del descargado antes al más reciente.
 
     Cada conjunto se cuenta en su propio día de referencia y sin mirar cuál está activo: es lo que
@@ -557,32 +577,47 @@ async def _history(
     if refs is None:
         refs = await datasets_repo.reference_dates(conn)
     datasets = [d for d in await datasets_repo.fetch_datasets(conn) if d.id in refs]
-    rows = await conn.fetch(
-        sql, entity_id, [d.id for d in datasets], [refs[d.id] for d in datasets]
-    )
-    by_dataset: dict[str, Counter[str]] = {}
+    rows = await conn.fetch(sql, ids, [d.id for d in datasets], [refs[d.id] for d in datasets])
+    by_dataset: dict[tuple[str, str], Counter[str]] = {}
     for r in rows:
-        by_dataset.setdefault(r["dataset_id"], Counter())[r["product"]] = r["n"]
-    changes = await _changes(conn, window_sql, entity_id, datasets)
-    points = []
-    for d in datasets:
-        products = by_dataset.get(d.id, Counter())
-        points.append(
-            HistoryPointOut(
-                dataset_id=d.id,
-                source_id=d.source_id,
-                operator_id=d.operator_id,
-                retrieved_on=d.retrieved_on,
-                date=refs[d.id],
-                trains=sum(products.values()),
-                products=[
-                    HistoryProductOut(product=p, trains=n)
-                    for p, n in sorted(products.items(), key=lambda kv: (-kv[1], kv[0]))
-                ],
-                change=changes.get(d.id),
+        by_dataset.setdefault((r["entity_id"], r["dataset_id"]), Counter())[r["product"]] = r["n"]
+    changes = await _changes(conn, window_sql, ids, datasets)
+    result = {}
+    for key in ids:
+        points = []
+        for d in datasets:
+            products = by_dataset.get((key, d.id), Counter())
+            points.append(
+                HistoryPointOut(
+                    dataset_id=d.id,
+                    source_id=d.source_id,
+                    operator_id=d.operator_id,
+                    retrieved_on=d.retrieved_on,
+                    date=refs[d.id],
+                    trains=sum(products.values()),
+                    products=[
+                        HistoryProductOut(product=p, trains=n)
+                        for p, n in sorted(products.items(), key=lambda kv: (-kv[1], kv[0]))
+                    ],
+                    change=changes.get((key, d.id)),
+                )
             )
-        )
-    return points
+        result[key] = points
+    return result
+
+
+async def node_histories(
+    conn: asyncpg.Connection, ids: list[str], refs: dict[str, dt.date] | None = None
+) -> dict[str, list[HistoryPointOut]]:
+    """Cuenta en las mismas fechas todas las estaciones solicitadas, incluso las que dan cero."""
+    return await _histories(conn, NODE_HISTORY_SQL, NODE_WINDOW_SQL, ids, refs)
+
+
+async def segment_histories(
+    conn: asyncpg.Connection, ids: list[str], refs: dict[str, dt.date] | None = None
+) -> dict[str, list[HistoryPointOut]]:
+    """Consulta conjunta para la exportación o un único tramo para la API."""
+    return await _histories(conn, SEGMENT_HISTORY_SQL, SEGMENT_WINDOW_SQL, ids, refs)
 
 
 async def node_history(
@@ -593,14 +628,14 @@ async def node_history(
     ``refs`` son los días de referencia ya calculados (:func:`datasets_repo.reference_dates`), para
     no repetirlos al exportar todos los nodos.
     """
-    return await _history(conn, NODE_HISTORY_SQL, NODE_WINDOW_SQL, node_id, refs)
+    return (await node_histories(conn, [node_id], refs))[node_id]
 
 
 async def segment_history(
     conn: asyncpg.Connection, segment_id: str, refs: dict[str, dt.date] | None = None
 ) -> list[HistoryPointOut]:
     """Trenes que recorren un tramo según cada conjunto de datos, en su día de referencia."""
-    return await _history(conn, SEGMENT_HISTORY_SQL, SEGMENT_WINDOW_SQL, segment_id, refs)
+    return (await segment_histories(conn, [segment_id], refs))[segment_id]
 
 
 def fmt_time(seconds: float) -> str:
