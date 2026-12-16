@@ -320,6 +320,9 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
     # Con la de Barcelona a Portbou entran sus 117 regionales: ninguno estaba en otra línea
     trips += 117
     assert gtfs1["lines"]["barcelona-girona-portbou"]["trips"] == 117
+    franca = gtfs1["lines"]["barcelona-sants-franca"]
+    assert franca["trips"] == 83
+    assert franca["passes"] == {"publicado": 83, "estimado": 249}
     assert gtfs1["lines"][LAV_FIGUERES]["passes"] == {"estimado": 1094, "publicado": 208}
     assert gtfs1["lines"][LAV_FIGUERES]["route_overrides"] == {}
     tortosa = gtfs1["lines"]["tortosa-l-aldea"]
@@ -581,6 +584,7 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
         + 1  # regionales de Lleida a La Pobla de Segur
         + 1  # Regional Raiano en la 508
         + 1  # el enlace de la 024, de Blancales a Yeles
+        + 1  # el acceso a Estació de França por la 200
     )
     # los 9 y los 8 son los tramos de la línea de Albacete a Alicante y de la de Monforte del Cid
     # a Murcia; los 35, los de la de Valencia a Camp de Tarragona; los 5, la de Madrid a
@@ -618,7 +622,8 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
         + 7  # la de Barcelona a Figueres
         + 1  # el ramal de Toledo
         + 2  # la línea de Huesca
-        + 26  # la de Barcelona a Portbou
+        + 27  # la de Barcelona a Portbou, con la bifurcación de Aragó
+        + 2  # de Aragó a Estació de França, sin duplicar el túnel de Sants
         + 8  # la de Tarragona a Barcelona por la costa
         + 20  # la de València a Alicante por Xàtiva
         + 27  # la de Madrid a Valladolid por Ávila
@@ -671,7 +676,8 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
     renfe_passes += 37  # un paso por tren en el túnel de los Belitres
     # los 132 Avant de Toledo: 4 tramos en la de Sevilla y el del ramal; los 11 AVE de Huesca
     renfe_passes += 4 * 132 + 132 + (11 + 11)
-    renfe_passes += 1486 + 1282  # la de Barcelona a Portbou
+    renfe_passes += 1720 + 1165  # la de Barcelona a Portbou con un paso más por tren
+    renfe_passes += 249 + 83  # regionales del sur desde Sants hasta Estació de França
     renfe_passes += 209 + 394  # la de Tarragona a Barcelona por la costa
     renfe_passes += 2028 + 4255  # la de València a Alicante por Xàtiva
     renfe_passes += 2375 + 3164  # la de Madrid a Valladolid, con el acceso compartido en Ávila
@@ -872,7 +878,8 @@ async def test_network_endpoint(client: httpx.AsyncClient) -> None:
         + 7  # la de Barcelona a Figueres
         + 1  # el ramal de Toledo
         + 2  # la línea de Huesca
-        + 26  # la de Barcelona a Portbou
+        + 27  # la de Barcelona a Portbou, con la bifurcación de Aragó
+        + 2  # de Aragó a Estació de França, sin duplicar el túnel de Sants
         + 8  # la de Tarragona a Barcelona por la costa
         + 20  # la de València a Alicante por Xàtiva
         + 27  # la de Madrid a Valladolid por Ávila
@@ -1087,6 +1094,7 @@ async def test_network_endpoint(client: httpx.AsyncClient) -> None:
         "lleida-la-pobla",
         "badajoz-elvas",
         "enlace-blancales-yeles",
+        "barcelona-sants-franca",
     ]
     # Los accesos de Planetario y El Chaparral ya tienen vía propia en el índice.
     assert "conv-madrid-extremadura" not in connections
@@ -1191,7 +1199,8 @@ async def test_segments_carry_their_attributes_with_source_and_date(
         + 7  # la de Barcelona a Figueres
         + 1  # el ramal de Toledo
         + 2  # la línea de Huesca
-        + 26  # la de Barcelona a Portbou
+        + 27  # la de Barcelona a Portbou, con la bifurcación de Aragó
+        + 2  # de Aragó a Estació de França, sin duplicar el túnel de Sants
         + 8  # la de Tarragona a Barcelona por la costa
         + 20  # la de València a Alicante por Xàtiva
         + 27  # la de Madrid a Valladolid por Ávila
@@ -1863,6 +1872,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
             + 3  # Uharte-Arakil, Etxarri-Aranatz y Altsasu-Pueblo
             + 3  # Tortosa, Campredó y Salou-Port Aventura
             + 17  # la RL2 ya comparte Lleida-Pirineus
+            + 1  # Estació de França, Sants y Passeig ya estaban en la 270
         )
     )
     # 429 servicios el jueves 12 de noviembre, el día de referencia desde que está cargada la
@@ -2103,7 +2113,8 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
     assert "la línea de Portbou a la frontera en ancho ibérico" in cov["notice"]
     assert "la línea de Portbou a la frontera en ancho estándar" in cov["notice"]
     assert "la línea de Lleida a La Pobla de Segur" in cov["notice"]
-    assert "y la línea convencional Badajoz – Frontera de Elvas" in cov["notice"]
+    assert "la línea convencional Badajoz – Frontera de Elvas" in cov["notice"]
+    assert "y la línea convencional Barcelona-Sants – Barcelona-Estació de França" in cov["notice"]
     assert [line["id"] for line in cov["lines"]] == [
         LAV,
         CONV,
@@ -2166,6 +2177,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
         "lleida-la-pobla",
         "badajoz-elvas",
         "enlace-blancales-yeles",
+        "barcelona-sants-franca",
     ]
     # la cobertura dice de qué conjunto de datos salen las cifras y el día de referencia
     # un conjunto por fuente de horarios: el de Ouigo y el de Renfe
@@ -2262,6 +2274,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
         "lleida-la-pobla": ["fgc"],
         "badajoz-elvas": ["cp"],
         "enlace-blancales-yeles": ["renfe"],
+        "barcelona-sants-franca": ["renfe"],
         "logrono-miranda": ["renfe"],
     }
     assert (
@@ -3257,11 +3270,18 @@ async def test_lines_endpoints_serve_the_network_in_parts(client: httpx.AsyncCli
     assert index["connections"] == network["connections"]
     assert index["connection_features"] == network["connection_features"]
     assert index["interruptions"] == network["interruptions"]
-    # los nodos del índice son los de la red sin sus textos
-    assert index["nodes"] == [
+    # Los dos datos opcionales solo se omiten si valen null. El PK cero es un dato.
+    expected_nodes = [
         {k: v for k, v in n.items() if k not in ("description", "details")}
         for n in network["nodes"]
     ]
+    assert index["nodes"] == [
+        {k: v for k, v in n.items() if k not in ("adif_code", "reference_pk_km") or v is not None}
+        for n in expected_nodes
+    ]
+    assert [
+        {"adif_code": None, "reference_pk_km": None, **n} for n in index["nodes"]
+    ] == expected_nodes
     # los tramos son los mismos, con sus datos, y la geometría simplificada no mueve los extremos
     full = {f["id"]: f for f in network["segment_features"]["features"]}
     assert [f["id"] for f in index["segment_features"]["features"]] == list(full)
@@ -3389,6 +3409,7 @@ async def test_alternatives_count_the_trains_of_each_segment(client: httpx.Async
         "lleida-la-pobla",
         "badajoz-elvas",
         "enlace-blancales-yeles",
+        "barcelona-sants-franca",
     ]
     # ningún operador declarado se queda sin trenes: los de Iryo salen de una compilación no oficial
     assert out["missing_operator_ids"] == []
@@ -3533,6 +3554,7 @@ async def test_snapshot_parts_add_up_to_the_whole_network(
         "lleida-la-pobla",
         "badajoz-elvas",
         "enlace-blancales-yeles",
+        "barcelona-sants-franca",
     ]
     assert sorted(p.name for p in (tmp_path / "lines").iterdir()) == sorted(
         f"{line}.json" for line in result["lines"]

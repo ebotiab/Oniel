@@ -261,10 +261,10 @@ class NodeIndexOut(BaseModel):
     rank: Literal["principal", "secundario"] = "principal"
     lon: float
     lat: float
-    adif_code: str | None = None
+    adif_code: str | None = Field(default=None, exclude_if=lambda v: v is None)
     line_id: str
     km: float
-    reference_pk_km: float | None = None
+    reference_pk_km: float | None = Field(default=None, exclude_if=lambda v: v is None)
     seq: int
 
 

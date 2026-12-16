@@ -30,6 +30,7 @@ FIGUERES_VILAFANT = "04307"
 NODES = [
     "barcelona-sants",
     "barcelona-passeig-de-gracia",
+    "bif-arago",
     "barcelona-el-clot",
     "barcelona-sant-andreu",
     "granollers-centre",
@@ -109,10 +110,14 @@ def test_the_geometry_joins_the_r11_route_and_line_270(line: BuiltNetwork) -> No
 
 def test_nodes_stations_and_dashed_lines(line: BuiltNetwork) -> None:
     assert [n.spec.id for n in line.nodes] == NODES
-    assert all(n.spec.kind == "estacion" for n in line.nodes)
+    assert [n.spec.id for n in line.nodes if n.spec.kind != "estacion"] == ["bif-arago"]
+    assert line.node("bif-arago").spec.kind == "bifurcacion"
+    assert line.node("bif-arago").spec.adif_code == "B7181"
+    assert sum(n.spec.kind == "estacion" for n in line.nodes) == 27
     assert {n.spec.id for n in line.nodes if n.spec.rank != "secundario"} == {
         "barcelona-sants",
         "barcelona-passeig-de-gracia",
+        "bif-arago",
         "barcelona-el-clot",
         "granollers-centre",
         "sant-celoni",
@@ -240,7 +245,10 @@ def test_each_train_counts_on_the_segments_it_runs(feed: GtfsFeed, line: BuiltNe
 def test_stops_map_to_their_nodes_and_cerbere_leaves_by_portbou(spec: NetworkSpec) -> None:
     sm = spec.stop_mappings
     for node in spec.nodes:
-        assert node.adif_code and sm[node.adif_code].node == node.id
+        if node.kind == "bifurcacion":
+            assert node.adif_code == "B7181" and node.adif_code not in sm
+        else:
+            assert node.adif_code and sm[node.adif_code].node == node.id
     assert sm[CERBERE].exits == ["portbou"]
     (via,) = sm[CERBERE].via
     assert (via.line, via.node, via.external_exit) == (

@@ -1,6 +1,21 @@
 import { expect, test } from '@playwright/test'
 
+import { composeNetwork } from '../src/data/network.ts'
 import { indice } from './instantanea.ts'
+
+test('el índice ligero conserva el código y el PK con los dos formatos de la API', () => {
+  const nodos = indice.nodes.map((n) => ({
+    ...n,
+    adif_code: n.adif_code ?? null,
+    reference_pk_km: n.reference_pk_km ?? null,
+  }))
+  const red = composeNetwork(indice, {})
+  const previa = composeNetwork({ ...indice, nodes: nodos }, {})
+  expect(red.nodes).toEqual(previa.nodes)
+  expect(red.nodes.some((n) => n.reference_pk_km === 0)).toBe(true)
+  expect(red.nodes.some((n) => n.adif_code === null)).toBe(true)
+  expect(red.nodes.some((n) => n.reference_pk_km === null)).toBe(true)
+})
 
 test('la instantánea mantiene máximas, longitudes y fuentes coherentes en toda la red', () => {
   const features = indice.segment_features.features.map((f) => ({ id: String(f.id), ...f.properties }))

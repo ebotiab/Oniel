@@ -345,6 +345,17 @@ def test_every_segment_of_every_loaded_line_has_its_signalling_with_source_and_d
                     )
                     assert value.checked_on == dt.date(2026, 12, 16)
                     continue
+                if net.spec.line.id == "barcelona-sants-franca":
+                    shared = segment.to_node.spec.segment_owner is not None
+                    assert value.source_id == (
+                        "osm-relation-5913127"
+                        if attribute == "proteccion_tren" and not shared
+                        else DR
+                    )
+                    assert value.checked_on == (
+                        dt.date(2026, 11, 18) if shared else dt.date(2026, 12, 16)
+                    )
+                    continue
                 if net.spec.line.id == "enlace-blancales-yeles":
                     assert value.source_id == (
                         "osm-024-blancales-yeles" if attribute == "proteccion_tren" else DR
