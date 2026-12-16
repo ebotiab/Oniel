@@ -10,7 +10,7 @@ from datetime import date
 from pathlib import Path
 
 from catalogo import compare_catalogue
-from cotejo import continuity, contrast, matches, total, verify_release
+from cotejo import continuity, contrast, local_snapshot, matches, total, verify_release
 from ejes import corridors, read_table
 from horarios import ROOT
 from itinerarios import itinerary, read_rules
@@ -220,6 +220,13 @@ def deployment(manifest):
         for station in entry["nodes"]:
             if station["kind"] == "estacion" and station["adif_code"]:
                 stations[official_key(station["adif_code"])].add(station["id"])
+            elif (
+                station["kind"] == "referencia"
+                and station["id"] == "frontera-pertus"
+                and line == "llers-frontera-pertus"
+            ):
+                # Límite del recorrido español, sin estación, código comercial ni hora.
+                stations["LFP-frontera"].add(station["id"])
         features = {
             f["properties"]["seq"]: f["geometry"] for f in entry["segment_features"]["features"]
         }
@@ -330,10 +337,14 @@ def measure(axes, compared, seen, ambiguous):
     }
 
 
-def compare(path, asof, output, material):
+def compare(path, asof, output, material, *, local=False):
     g, axes, seen, services, expected = material
-    sha, manifest = verify_release(path)
-    output = output / sha[:12]
+    if local:
+        sha, manifest = None, local_snapshot(path)
+        output = output / "prueba-local"
+    else:
+        sha, manifest = verify_release(path)
+        output = output / sha[:12]
     coverage = manifest["coverage.json"]
     stations, segments, problems = deployment(manifest)
     links = matches()
@@ -350,6 +361,9 @@ def compare(path, asof, output, material):
         axis = axes[key]
         sequence = [axis.steps[0].origin] + [leg.destination for leg in axis.steps]
         for line in lines:
+            if f"lines/{line}.json" not in manifest:
+                anchors.append((key, line, "", sequence[0], sequence[-1], "sin ficha", "", ""))
+                continue
             entry = manifest[f"lines/{line}.json"]
             nodes = [n for n in entry["nodes"] if n.get("adif_code")]
             codes = [official_key(n["adif_code"]) for n in nodes]
@@ -480,13 +494,19 @@ def compare(path, asof, output, material):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument(
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument(
+        "--instantanea-local",
+        type=Path,
+        help="Carpeta generada por el exportador, sin atribuirla a producción.",
+    )
+    mode.add_argument(
         "--acta",
         type=Path,
         action="append",
         help="Fichero del registro o carpeta capturada con acta.json. Repetible.",
     )
-    parser.add_argument(
+    mode.add_argument(
         "--solo-esperado",
         action="store_true",
         help="Construir sin leer ninguna publicación de Oniel.",
@@ -504,8 +524,10 @@ def main():
         print(f"{len(material[-1])} patrones. No se ha leído ninguna publicación.")
         return
     errors = 0
-    for path in args.acta or [ROOT / "registro/inicio.json"]:
-        report = compare(path, args.fecha, args.salida, material)
+    for path in args.acta or [args.instantanea_local or ROOT / "registro/inicio.json"]:
+        report = compare(
+            path, args.fecha, args.salida, material, local=args.instantanea_local is not None
+        )
         print(json.dumps(report, indent=2, ensure_ascii=False))
         errors += report["comprobaciones_de_integridad_fallidas"]
     if errors:

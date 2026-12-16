@@ -13,7 +13,7 @@ from pathlib import Path
 import networkx as nx
 
 from control import FORBIDDEN, dump, table
-from horarios import ROOT
+from horarios import FRANCE, ROOT
 from itinerarios import ordered
 from programa import commuter, time_fingerprint
 from red import ALIASES
@@ -47,12 +47,38 @@ def read_tsv(path, key):
     return values
 
 
+# Códigos franceses del extracto de SNCF que no comparten identificador con
+# Renfe. Se enumeran para que una parada sin revisar no se elimine por prefijo.
+FRENCH_STATIONS = FRANCE | {
+    "87686006",
+    "87688887",
+    "87703975",
+    "87773200",
+    "87781005",
+    "87781278",
+    "87761007",
+}
+
+
 def public_calls(stops):
-    return [
+    calls = [
         (ALIASES.get(code, code), arr, dep, pickup, drop)
         for code, arr, dep, pickup, drop in stops
         if pickup or drop
     ]
+    codes = [item[0] for item in calls]
+    if "87374" not in codes or "04307" not in codes:
+        return calls
+    # Comparar la hora de la estación contigua a la sección española, en
+    # ambos sentidos. La hora no procede de un punto ficticio en el túnel.
+    i, j = codes.index("87374"), codes.index("04307")
+    if abs(i - j) != 1 or codes.count("87374") != 1:
+        return calls
+    if i < j and all(c in FRENCH_STATIONS for c in codes[:i]):
+        return [("LFP-frontera", *calls[i][1:]), *calls[j:]]
+    if i > j and all(c in FRENCH_STATIONS for c in codes[i + 1 :]):
+        return [*calls[:i], ("LFP-frontera", *calls[i][1:])]
+    return calls
 
 
 def canonical_path(passes):

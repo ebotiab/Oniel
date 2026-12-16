@@ -58,13 +58,41 @@ def verify_release(path):
     return report["commit"], manifest
 
 
+def local_snapshot(data):
+    """Prueba de una instantánea aún sin acta. Nunca le atribuye un SHA publicado."""
+
+    def read(name):
+        return json.loads((data / name).read_bytes())
+
+    index = read("index.json")
+    docs = {"index.json": index}
+    for key in ["coverage.json", "alternatives.json"]:
+        docs[key] = read(key)
+    for line in index["lines"]:
+        key = line["id"]
+        if not re.fullmatch(r"[a-z0-9-]+", key) or f"lines/{key}.json" in docs:
+            raise ValueError(f"Identificador repetido o inválido {key}")
+        name = f"lines/{key}.json"
+        docs[name] = read(name)
+        if docs[name]["line"]["id"] != key:
+            raise ValueError(f"Ficha ajena a la línea {key}")
+    return docs
+
+
 def matches(base=ROOT):
     result = {}
     for row in read_table("correspondencias", base):
         key = row["eje"]
         if key in result:
             raise ValueError(f"Correspondencia repetida de {key}")
-        result[key] = row["línea_oniel"].split()
+        ids = row["línea_oniel"].split()
+        if (
+            not ids
+            or len(ids) != len(set(ids))
+            or any(not re.fullmatch(r"[a-z0-9-]+", line) for line in ids)
+        ):
+            raise ValueError(f"Referencia de línea vacía, repetida o inválida para el eje {key}")
+        result[key] = ids
     return result
 
 
@@ -190,7 +218,9 @@ def contrast(axes, manifest, links):
         raise ValueError(f"Correspondencias sin eje {sorted(unknown)}")
     output = []
     for key, axis in axes.items():
-        lines = links.get(key, [])
+        # La primera captura puede ser anterior a la publicación de una ficha.
+        # Una correspondencia sin documento no aporta ningún metro a esa captura.
+        lines = [line for line in links.get(key, []) if f"lines/{line}.json" in manifest]
         geo = LineGeometry([manifest[f"lines/{line}.json"] for line in lines]) if lines else None
         for step in axis.steps:
             part = step.part

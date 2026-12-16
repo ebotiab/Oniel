@@ -125,6 +125,8 @@ La comparación divide cada geometría en celdas de hasta 25 m. Se toma una celd
 
 ### Comprobación de servicios y pasos
 
+Para comprobar un cambio antes de publicarlo se puede sustituir el acta por `--instantanea-local ../frontend/public/data`. Produce `salida/prueba-local` con un valor nulo para el commit. Este resultado no permite certificar el visor publicado.
+
 Se necesitan una base desechable local de PostgreSQL, el código de la publicación y una importación completa de esa versión. La variable `ONIEL_DATABASE_URL` debe apuntar a esa base aislada. El cálculo de lo esperado anterior no depende de la base ni de la API. El ejemplo usa las rutas desde `inventario/`. Hay que sustituir `version` por los 12 primeros caracteres de la revisión contrastada y `acta` por la ruta de su acta.
 
 ```sh
@@ -163,3 +165,7 @@ uv run --locked python recortar.py fgc original-fgc.zip regionales-fgc.zip
 uv run --locked python recortar.py sncf original-sncf.zip internacionales.zip
 uv run --locked python ministerio.py orden.html catalogo.tsv
 ```
+
+### La sección internacional del Pertús
+
+La estimación cartográfica del interior del túnel utiliza el trazado oriental del ICGC y el límite del IGN. La comparación reconoce la referencia de frontera y exige la geometría y los pasos completos. Un acta sin la nueva ficha conserva sus metros pendientes. Se comprueba el horario comercial de la estación contigua de Perpiñán (87374, UIC 87784009), en ambos sentidos, y se usa como referencia temporal exterior para la huella del servicio. No se asigna a la frontera una hora de llegada o de salida. Las consultas de la API cotejan también las restantes paradas francesas y sus condiciones comerciales sin exigir que existan como nodos en el mapa.

@@ -142,6 +142,10 @@ def schedule(train, stations, sequence):
     subset = []
     for c in train.calls:
         code = station_code(train.source, c.stop, stations)
+        if "LFP-frontera" in sequence and code in {"87374", "FR-87784009"}:
+            # La huella horaria incluye la parada contigua de Perpiñán. La frontera
+            # solo sirve de extremo del patrón español y nunca adquiere una hora.
+            code = "LFP-frontera"
         labels = rail_codes((code,))
         if (c.alighting or c.boarding) and labels and labels[0] in sequence:
             subset.append((labels[0], c.arrival, c.departure, c.boarding, c.alighting))

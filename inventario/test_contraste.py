@@ -58,6 +58,26 @@ def contrast(rows):
 
 
 class Contraste(unittest.TestCase):
+    def test_perpinan_acota_el_horario_y_no_se_confunde_con_una_estacion(self):
+        calls = [
+            ["04307", 60, 80, True, True],
+            ["87374", 100, 120, True, False],
+            ["87761007", 300, 300, False, True],
+        ]
+        self.assertEqual(
+            public_calls(calls),
+            [("04307", 60, 80, True, True), ("LFP-frontera", 100, 120, True, False)],
+        )
+        self.assertEqual(public_calls(calls[::-1]), public_calls(calls)[::-1])
+        self.assertEqual(public_calls(calls[:1] + calls[2:])[-1][0], "87761007")
+        # No se debe aceptar una supresión, un cambio de hora o una parada sin revisar.
+        self.assertNotEqual(
+            public_calls(calls),
+            public_calls([calls[0], ["87374", 101, 120, True, False], calls[2]]),
+        )
+        self.assertEqual(public_calls(calls + [["87999", 400, 400, False, True]])[-1][0], "87999")
+        self.assertEqual(public_calls(calls[:1] + [calls[-1]] + calls[1:])[2][0], "87374")
+
     def test_enlace_solo_el_dia_con_fuente_de_itinerario(self):
         item = source() | {"sin_paso": {"2026-12-20": "L"}}
         days, _ = read([item])

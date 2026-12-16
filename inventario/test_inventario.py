@@ -14,7 +14,7 @@ from shapely import LineString, Point
 
 from catalogo import compare_catalogue
 from control import parallels, review_parts, scope_for
-from cotejo import intervals, total, verify_release
+from cotejo import intervals, local_snapshot, matches, total, verify_release
 from ejes import corridors, read_table
 from horarios import DAYS, Call, Train, calendars, combine, national, seconds
 from itinerarios import itinerary, ordered, read_rules
@@ -37,6 +37,44 @@ from red import Network, Section, divide
 def trip(number, sequence, *, product="Regional", days=PAT_DAYS):
     calls = tuple(Call(s, i * 60, i * 60, True, True) for i, s in enumerate(sequence.split()))
     return Train("renfe", number, number, product, "", calls, days)
+
+
+class Publicacion(unittest.TestCase):
+    def test_instantanea_local_sin_acta_y_con_fichas_identificadas(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / "lines").mkdir()
+            for name in ("coverage.json", "alternatives.json"):
+                (root / name).write_text("{}")
+            index = root / "index.json"
+            index.write_text(json.dumps({"lines": [{"id": "p"}]}))
+            ficha = root / "lines/p.json"
+            with self.assertRaises(FileNotFoundError):
+                local_snapshot(root)
+            ficha.write_text(json.dumps({"line": {"id": "q"}}))
+            with self.assertRaisesRegex(ValueError, "Ficha ajena"):
+                local_snapshot(root)
+            ficha.write_text(json.dumps({"line": {"id": "p"}}))
+            self.assertEqual(
+                set(local_snapshot(root)),
+                {"index.json", "coverage.json", "alternatives.json", "lines/p.json"},
+            )
+            for lines in [["p", "p"], ["../q"], [""]]:
+                index.write_text(json.dumps({"lines": [{"id": key} for key in lines]}))
+                with self.assertRaisesRegex(ValueError, "Identificador"):
+                    local_snapshot(root)
+
+    def test_los_enlaces_pueden_anticipar_fichas_pero_no_duplicarlas(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / "criterios").mkdir()
+            path = root / "criterios/correspondencias.tsv"
+            for ids in ["", "a a", "/a", "../a", "ñ"]:
+                path.write_text(f"eje\tlínea_oniel\nI001\t{ids}\n")
+                with self.assertRaisesRegex(ValueError, "Referencia"):
+                    matches(root)
+            path.write_text("eje\tlínea_oniel\nI001\tllers-frontera-pertus\n")
+            self.assertEqual(matches(root), {"I001": ["llers-frontera-pertus"]})
 
 
 class Calendario(unittest.TestCase):

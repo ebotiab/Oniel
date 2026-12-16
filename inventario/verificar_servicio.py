@@ -18,7 +18,7 @@ from pathlib import Path
 from urllib.parse import quote
 from zoneinfo import ZoneInfo
 
-from contraste_horario import declared, load_services, read_tsv
+from contraste_horario import FRENCH_STATIONS, declared, load_services, read_tsv
 from control import dump, table
 from cotejo import verify_release
 
@@ -81,7 +81,12 @@ def verify_trip(obj, item):
             return f"horas de parada {i}"
         if (real.get("pickup_type") != 1, real.get("drop_off_type") != 1) != (board, alight):
             return f"permisos de parada {i}"
-        if (board or alight) and real.get("node_id") is None:
+        # Una parada francesa se contrasta con su hora y permisos exactos, pero
+        # está fuera de la red. No debe convertirse en una estación de Oniel.
+        if code in FRENCH_STATIONS:
+            if real.get("node_id") is not None:
+                return f"estación extranjera en el mapa {i}"
+        elif (board or alight) and real.get("node_id") is None:
             return f"nodo ausente en parada {i}"
     return "coincide"
 
