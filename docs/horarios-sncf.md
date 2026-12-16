@@ -2,6 +2,17 @@
 
 Desde #230, Oniel incorpora los TGV de SNCF Voyageurs en la alta velocidad Barcelona–Girona–Figueres. No añade infraestructura francesa. La sección internacional sigue figurando como conexión no cargada.
 
+## Renovación del 16 de diciembre de 2026
+
+El [Point d’Accès National de Francia](https://transport.data.gouv.fr/datasets/horaires-sncf) publica el GTFS de SNCF Voyageurs con licencia [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). El [original archivado](https://transport-data-gouv-fr-resource-history-prod.cellar-c2.services.clever-cloud.com/83582/83582.20261216.003105.338462.zip) coincide byte a byte con la descarga de la fuente del 16 de diciembre a las 10:40 y con la segunda comprobación a las 14:27, hora peninsular. El fichero de 4.780.117 bytes tiene fecha del 15 de diciembre a las 20:41:51 UTC. Las huellas, la fecha de consulta, el origen y los recuentos se conservan en el [manifiesto del extracto](../backend/data/raw/sncf/gtfs_sncf_paris_espagne_2026-12-16.json).
+
+El [extracto](../backend/data/raw/sncf/gtfs_sncf_paris_espagne_2026-12-16.zip) ocupa 9.184 bytes. El mismo procedimiento del 26 de noviembre conserva las 74 variantes completas de la ruta, sus 778 paradas horarias, las 30 filas de estaciones y puntos de parada y las 657 filas de excepciones. Resultan 672 circulaciones, una de cada número al día durante los 168 días del 15 de diciembre al 31 de mayo. El 9704 y el 9708 salen de Barcelona. El 9711 y el 9715 salen de París. En España se mantienen las restricciones de subida y bajada.
+
+- En los 137 días compartidos con la [edición de noviembre](../backend/data/raw/sncf/gtfs_sncf_paris_espagne_2026-11-26.json) coinciden todos los números y las horas en España. El único cambio de esas 548 circulaciones está en Nîmes Pont du Gard. El 9711 llega a las 09:49 en lugar de las 09:48 el 1, 2, 5, 8, 9 y 12 de marzo de 2027. La salida se mantiene a las 09:52.
+- El nuevo código `87761007` identifica Valence Ville. Aparece en ocho circulaciones los días 8, 15, 16, 22 y 29 de mayo. Es una estación distinta de Valence TGV, para la que se mantiene la equivalencia de `87763029` con `87810`. Cada una conserva su destino.
+- La importación en PostgreSQL resuelve las 74 variantes, con 74 pasos publicados y 444 estimados en los siete tramos de la 050 desde Barcelona. El 18 de diciembre, los cuatro TGV pasan por los siete tramos en las dos ediciones. El histórico de la nueva edición toma el día 16. Al contrastar los 28 días del 15 de diciembre al 11 de enero, resultan 112 circulaciones por tramo en ambas ediciones. Solo Barcelona-Sants, Girona y Figueres-Vilafant reciben paradas de esta fuente.
+- El extracto solo contiene la ruta de alta velocidad. La comprobación de los 33 viajes TER con parada en Portbou continúa en [#368](https://github.com/ebotiab/Oniel/issues/368), con su acceso de ancho internacional y sus propios patrones de servicio.
+
 ## Fuente y extracto del 26 de noviembre de 2026
 
 Se comprobó el [catálogo oficial francés](https://transport.data.gouv.fr/datasets/horaires-sncf), que enlaza el GTFS de SNCF y declara **ODbL 1.0**, con su [licencia](https://opendatacommons.org/licenses/odbl/1.0/). La fuente `sncf-horarios-abiertos` cita SNCF Voyageurs y el punto de acceso nacional; la cobertura muestra esa atribución y licencia con el diseño existente. El extracto se redistribuye bajo esa misma licencia en `backend/data/raw/sncf/`, con las filas originales, y este procedimiento permite reproducirlo. No se cambia la licencia de las otras fuentes.
