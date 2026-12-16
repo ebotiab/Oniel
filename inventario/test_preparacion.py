@@ -6,12 +6,28 @@ from types import SimpleNamespace
 from unittest.mock import patch
 
 from ejes import Axis
+from expedientes import boundaries
 from horarios import ROOT
 from preparacion import classify, geometry, groups, summary
 from red import Network
 
 
 class PreparationTests(unittest.TestCase):
+    def test_inversiones_salidas_y_trenes_sin_parada(self):
+        part = SimpleNamespace(key="a-b", a="a", b="b")
+        axis = SimpleNamespace(stations=("b", "a"), steps=[SimpleNamespace(part=part)])
+        expected = {
+            "ida": {"paradas": ["ext", "b", "ext"], "tramos": [("a-b", 1), ("a-b", -1)]},
+            "vuelta": {"paradas": ["b", "a", "b"], "tramos": [("a-b", -1), ("a-b", 1)]},
+            "paso": {"paradas": ["x", "y"], "tramos": [("a-b", -1)]},
+            "otro": {"paradas": ["a", "b"], "tramos": [("a-b", 1), ("fuera", 1), ("a-b", -1)]},
+        }
+        calls, exits, turns, without = boundaries(axis, expected, expected)
+        self.assertEqual(calls["b"], {"ida", "vuelta", "otro"})
+        self.assertEqual(exits, {("b", "ext"): {"ida"}})
+        self.assertEqual(turns, {"b": {"ida"}, "a": {"vuelta"}})
+        self.assertEqual(without, {"paso"})
+
     def test_control_sobre_los_pendientes_y_los_nuevos(self):
         planned = [{"familia": "litoral", "ejes": "620 630", "control": "R16 y R17"}]
         axes = {"620", "630", "031"}

@@ -125,7 +125,8 @@ def segment_counts(compiled, coverage, lines):
         for row in offers:
             if row["edición"] not in active:
                 continue
-            for key, _, _ in row["pasos"] or []:
+            # La ficha cuenta trenes. Una inversión puede duplicar la ocupación.
+            for key in {p[0] for p in row["pasos"] or []}:
                 if key not in counts:
                     raise ValueError(f"Tramo sin ficha {key}")
                 counts[key][operator] += 1

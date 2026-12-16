@@ -128,6 +128,51 @@ def station_path(segments, stops):
     return {graph[a][b]["key"] for a, b in zip(path[:-1], path[1:], strict=True)}
 
 
+def expected_reversal(segments, stops, parts):
+    """Retrocesos por un ramal que constan antes de consultar la importación.
+
+    Solo se admiten si el inventario exige salir por el mismo tramo y cada
+    cambio de sentido en el árbol del visor coincide con una parada comercial.
+    """
+    turns = sum(a == b and f == -g for (a, f), (b, g) in zip(parts[:-1], parts[1:], strict=True))
+    if not turns or not segments or not stops or not all(stops) or len(set(stops)) != len(stops):
+        return None
+    graph = nx.Graph()
+    for key in segments:
+        _, a, b = key.split(":")
+        if graph.has_edge(a, b):
+            return None
+        graph.add_edge(a, b, key=key)
+    if not nx.is_tree(graph) or any(stop not in graph for stop in stops):
+        return None
+    walk = [stops[0]]
+    for target in stops[1:]:
+        walk.extend(nx.shortest_path(graph, walk[-1], target)[1:])
+    changes = [b for a, b, c in zip(walk[:-2], walk[1:-1], walk[2:], strict=True) if a == c]
+    if len(changes) != turns or not set(changes) <= set(stops):
+        return None
+    expected = []
+    for a, b in zip(walk[:-1], walk[1:], strict=True):
+        key = graph[a][b]["key"]
+        expected.append((key, key.split(":")[1] == a))
+    return tuple(walk), expected
+
+
+def with_reversal(item, proof):
+    """Cada sentido debe tener un paso y respetar el orden de las dos pasadas."""
+    nodes, expected = proof
+    actual = item["pasos"] or []
+    if any(d is None or k == "indeterminado" for _, d, k in actual):
+        return item | {"nodos": ()}
+    by_segment = defaultdict(list)
+    for key, direction, _ in actual:
+        by_segment[key].append(direction)
+    wanted = defaultdict(list)
+    for key, direction in expected:
+        wanted[key].append(direction)
+    return item | {"nodos": nodes if by_segment == wanted else ()}
+
+
 def declared(coverage):
     editions = {}
     for e in coverage["datasets"] + coverage.get("unavailable_datasets", []):
@@ -217,7 +262,9 @@ def reconcile(patterns, imported, network, station_ids, asof):
         trace = network[key]
         problems = Counter()
         stops = [station_ids.get(s, "") for s in p["paradas"]]
-        segments = station_path(set(trace["tramos_oniel"].split()), stops)
+        keys = set(trace["tramos_oniel"].split())
+        proof = expected_reversal(keys, stops, p.get("tramos", []))
+        segments = {segment for segment, _ in proof[1]} if proof else station_path(keys, stops)
         matches = 0
         count = 0
         dates = set()
@@ -236,7 +283,7 @@ def reconcile(patterns, imported, network, station_ids, asof):
                 if len(items) != 1:
                     problems["varias ofertas" if items else "sin viaje"] += 1
                     continue
-                item = items[0]
+                item = with_reversal(items[0], proof) if proof else items[0]
                 errors = check_run(item, p["paradas"], stops, fingerprints[number, day], segments)
                 problems.update(errors)
                 if not errors:

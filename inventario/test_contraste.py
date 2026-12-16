@@ -10,10 +10,12 @@ from contraste_horario import (
     canonical_path,
     declared,
     expand,
+    expected_reversal,
     load_services,
     public_calls,
     reconcile,
     station_path,
+    with_reversal,
 )
 from programa import time_fingerprint
 from verificar_servicio import minute, query, segment_counts, validate_coverage, verify_trip
@@ -113,6 +115,28 @@ class Contraste(unittest.TestCase):
         for other in ("V:A:B", "V:A:C", "V:D:E"):
             self.assertIsNone(station_path(edges | {other}, ["A", "C"]))
         self.assertIsNone(station_path(edges, ["A", "C", "B"]))
+
+    def test_vuelta_por_un_ramal_con_parada_y_dos_sentidos(self):
+        edges = {"L:A:B", "L:B:C", "L:B:D"}
+        stops = ["A", "C", "D"]
+        parts = [("1", 1), ("2", 1), ("2", -1), ("3", 1)]
+        proof = expected_reversal(edges, stops, parts)
+        self.assertIsNotNone(proof)
+        nodes, passes = proof
+        self.assertEqual(nodes, ("A", "B", "C", "B", "D"))
+        self.assertIsNone(expected_reversal(edges, stops, []))
+        self.assertIsNone(expected_reversal(edges, ["A", "D"], parts))
+        self.assertIsNone(expected_reversal(edges | {"V:B:C"}, stops, parts))
+        actual = [[key, direction, "estimado"] for key, direction in passes]
+        self.assertEqual(with_reversal({"pasos": actual}, proof)["nodos"], nodes)
+        for bad in (
+            actual[:2] + actual[3:],
+            [*actual, actual[1]],
+            actual[::-1],
+            [actual[0], actual[1], actual[1], actual[3]],
+            [*actual[:2], ["L:B:C", False, "indeterminado"], actual[3]],
+        ):
+            self.assertFalse(with_reversal({"pasos": bad}, proof)["nodos"])
 
     def test_cada_dia_exige_paradas_permisos_horas_y_sentido(self):
         item = source()

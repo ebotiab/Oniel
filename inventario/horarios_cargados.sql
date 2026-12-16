@@ -1,7 +1,16 @@
 -- Solo lectura sobre la base aislada que reproduce una versión de Oniel.
 -- Un viaje puede abarcar días sueltos. Se enumeran todas las fechas reales.
 BEGIN TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY;
-WITH ediciones AS (
+SELECT to_regclass('later_segment_passes') IS NOT NULL AS tiene_vueltas \gset
+WITH pasos AS NOT MATERIALIZED (
+    SELECT dataset_id, service_id, segment_id, km_increasing, kind, enter_s, exit_s
+    FROM service_segment_passes
+\if :tiene_vueltas
+    UNION ALL
+    SELECT dataset_id, service_id, segment_id, km_increasing, kind, enter_s, exit_s
+    FROM later_segment_passes
+\endif
+), ediciones AS (
     SELECT DISTINCT ON (source_id)
         id, operator_id, source_id, sha256, retrieved_on
     FROM datasets
@@ -34,7 +43,7 @@ SELECT json_build_object(
     'pasos', (
         SELECT json_agg(json_build_array(segment_id, km_increasing, kind)
                         ORDER BY enter_s, exit_s, segment_id)
-        FROM service_segment_passes
+        FROM pasos
         WHERE (dataset_id, service_id) = (d.id, s.id)
     )
 )

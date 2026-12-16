@@ -13,6 +13,7 @@ from pyproj import Transformer
 
 from control import dump, parallels, table
 from ejes import corridors, read_table
+from expedientes import dossiers
 from horarios import ROOT
 from red import Network, checked_path
 
@@ -160,6 +161,7 @@ def prepare(survey, expected, output):
     )
     dump(output, "ensayo-por-eje", {k: d[0] for k, d in tested.items()})
     return {
+        **dossiers(survey, output, axes, pending, tested, model, expected),
         "ejes_sin_coincidencia": len(pending),
         "familias_de_trabajo": len(batches),
         "ejes_con_lectura_en_ambos_sentidos": sum("lector" in tested[k][0] for k in pending),
