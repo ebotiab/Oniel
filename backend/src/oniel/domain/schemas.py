@@ -388,8 +388,11 @@ class ServiceDetail(ServiceOut):
     stops: list[StopOut]
 
 
-class SegmentPassOut(BaseModel):
+class _TrainOnSegment(BaseModel):
     service: ServiceOut
+
+
+class PassIntervalOut(BaseModel):
     kind: Literal["publicado", "estimado", "indeterminado"]
     enter: str | None = None
     exit: str | None = None
@@ -398,6 +401,10 @@ class SegmentPassOut(BaseModel):
     km_increasing: bool | None = None
     direction_label: str
     basis: str
+
+
+class SegmentPassOut(PassIntervalOut, _TrainOnSegment):
+    later_passes: list[PassIntervalOut] = Field(default_factory=list, exclude_if=lambda v: not v)
 
 
 class SegmentServicesOut(BaseModel):

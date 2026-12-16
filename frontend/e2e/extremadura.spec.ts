@@ -253,3 +253,23 @@ test('el 20 de noviembre la API conserva las paradas, permisos y pasos en ambos 
     expect(delEnlace).toHaveLength(numero === '00190' || numero === '00293' ? 1 : 0)
   }
 })
+
+test('un tren en la lista, dos franjas en sentidos opuestos en Plasencia y Mérida', async ({ page }) => {
+  for (const [tramo, numero, ida, vuelta] of [
+    ['lav-plasencia-badajoz:plasencia:bif-san-esteban', '17018', '22:36–22:43', '22:46–22:50'],
+    ['ramal-merida:aljucen:merida', '00190', '12:52–12:55', '13:00–13:03'],
+  ] as const) {
+    await page.goto('/tramo/' + tramo)
+    await abrirPanel(page)
+    const tren = page.getByTestId('lista-servicios').locator('li').filter({ hasText: numero })
+    await expect(tren).toHaveCount(1)
+    const pasos = tren.getByTestId('intervalo-de-paso')
+    await expect(pasos).toHaveCount(2)
+    await expect(pasos.nth(0)).toContainText(ida)
+    await expect(pasos.nth(1)).toContainText(vuelta)
+    const direcciones = await pasos.locator('.suave').allTextContents()
+    expect(direcciones[0]?.split(' → ')).toEqual(direcciones[1]?.split(' → ').reverse())
+    await expect(tren.locator('strong')).toBeVisible()
+    expect(await tren.evaluate((element) => element.scrollWidth <= element.clientWidth + 1)).toBe(true)
+  }
+})

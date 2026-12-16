@@ -256,8 +256,8 @@ export function SegmentDetail({ notice, segment, network, sources, operators, re
                 <ol className="lista-servicios">
                   {g.passes.map((p) => (
                     <li key={`${p.service.id}-${p.enter}`}>
-                      <span className="hora datos">{p.enter ?? '—'}</span>
-                      <span className="tren">
+                      {!p.later_passes?.length && <span className="hora datos">{p.enter ?? '—'}</span>}
+                      <span className={p.later_passes?.length ? 'tren varias-pasadas' : 'tren'}>
                         <strong>
                           {p.service.product} {p.service.train_number}
                         </strong>{' '}
@@ -266,7 +266,19 @@ export function SegmentDetail({ notice, segment, network, sources, operators, re
                           <Itinerario itinerary={p.service.itinerary} sources={sources} />
                         </span>
                       </span>
-                      <KindBadge kind={p.kind} title={p.basis} />
+                      {p.later_passes?.length ? (
+                        [p, ...p.later_passes].map((paso, i) => (
+                          <div key={i} className="pasada" data-testid="intervalo-de-paso">
+                            <span>
+                              <span className="datos">{paso.enter ?? '—'}–{paso.exit ?? '—'}</span>{' '}
+                              <span className="suave">{paso.direction_label}</span>
+                            </span>
+                            <KindBadge kind={paso.kind} title={paso.basis} />
+                          </div>
+                        ))
+                      ) : (
+                        <KindBadge kind={p.kind} title={p.basis} />
+                      )}
                     </li>
                   ))}
                 </ol>

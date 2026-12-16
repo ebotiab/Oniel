@@ -14,6 +14,7 @@ from oniel.domain.schemas import (
     ClosureRequest,
     ClosureResult,
     ClosureResultItem,
+    PassIntervalOut,
     SegmentOut,
     SegmentPassOut,
 )
@@ -27,12 +28,13 @@ from oniel.repo.network_repo import (
 )
 from oniel.repo.services_repo import DatedPass, fmt_time, passes_on_segment
 from oniel.routing import Scenario
-from oniel.sim.closure import DAY_S, ClosureWindow, alternatives, classify
+from oniel.sim.closure import DAY_S, STATUS_ORDER, ClosureWindow, alternatives, classify_visits
 from oniel.sim.passes import SegmentPass
 
 METHOD = (
-    "Para cada tren que recorre el tramo ese día comparamos la ventana de cierre con el intervalo"
-    " en que ocupa el tramo. Si el tren para en las dos estaciones que lo delimitan, el intervalo"
+    "Para cada tren que recorre el tramo ese día comparamos el cierre con cada intervalo de"
+    " paso. Si vuelve a pasar, solo cuenta una vez y se muestra el paso de mayor afección."
+    " Si el tren para en las dos estaciones que lo delimitan, el intervalo"
     " sale del horario publicado. Si no, lo estimamos repartiendo el tiempo entre sus paradas en"
     " proporción a la distancia, con un margen del 15 % (mínimo 3 minutos), o del 30 % (mínimo"
     " 5 minutos) cuando una parada está fuera de la línea: en otra línea cargada, y entonces la"
@@ -93,6 +95,20 @@ async def timetable_credits(conn: asyncpg.Connection, used: set[tuple[str, str]]
     return [f"El horario de {name} procede de «{source}»." for name, source in sorted(credits)]
 
 
+def _interval(segment: SegmentOut, p: SegmentPass, previous_day: bool) -> PassIntervalOut:
+    enter, exit_ = shifted_times(p, previous_day)
+    return PassIntervalOut(
+        kind=p.kind,
+        enter=enter,
+        exit=exit_,
+        enter_margin_min=round(p.enter_margin_s / 60, 1),
+        exit_margin_min=round(p.exit_margin_s / 60, 1),
+        km_increasing=p.km_increasing,
+        direction_label=direction_label(segment, p.km_increasing),
+        basis=p.basis,
+    )
+
+
 def public_passes(
     segment: SegmentOut, dated: list[DatedPass]
 ) -> tuple[list[SegmentPassOut], dict[str, int]]:
@@ -103,18 +119,13 @@ def public_passes(
         counts[d.segment_pass.kind] += 1
         if segment.station_closure:
             continue
-        enter, exit_ = shifted_times(d.segment_pass, d.from_previous_day)
         passes.append(
             SegmentPassOut(
                 service=d.service,
-                kind=d.segment_pass.kind,
-                enter=enter,
-                exit=exit_,
-                enter_margin_min=round(d.segment_pass.enter_margin_s / 60, 1),
-                exit_margin_min=round(d.segment_pass.exit_margin_s / 60, 1),
-                km_increasing=d.segment_pass.km_increasing,
-                direction_label=direction_label(segment, d.segment_pass.km_increasing),
-                basis=d.segment_pass.basis,
+                **_interval(segment, d.segment_pass, d.from_previous_day).model_dump(),
+                later_passes=[
+                    _interval(segment, p, d.from_previous_day) for p in d.segment_pass.later_passes
+                ],
             )
         )
     return passes, counts
@@ -144,40 +155,40 @@ async def simulate_closure(
             await fetch_graph(conn), segment.id, active, Scenario.from_code(req.scenario)
         )
         interruptions = [i for i in active if segment.id in i.segment_ids]
-        items: list[ClosureResultItem] = []
+        timed_items: list[tuple[float, ClosureResultItem]] = []
         counts: Counter[str] = Counter()
         used_timetables: set[tuple[str, str]] = set()
         for d in dated:
-            verdict = classify(d.segment_pass, window, DAY_S * d.day_offset)
+            visit, verdict = classify_visits(d.segment_pass, window, DAY_S * d.day_offset)
             # La ficha cuenta los trenes que salen el día elegido. De los días contiguos solo
             # se añaden los pasos que alcanza la franja, incluidos sus márgenes de incertidumbre.
             if d.day_offset and verdict.status == "no_afectado":
                 continue
             used_timetables.add((d.service.operator_id, d.dataset_id))
             counts[verdict.status] += 1
-            enter, exit_ = shifted_times(d.segment_pass, d.from_previous_day)
-            items.append(
-                ClosureResultItem(
-                    service=d.service,
-                    status=verdict.status,
-                    kind=d.segment_pass.kind,
-                    enter=enter,
-                    exit=exit_,
-                    direction_label=direction_label(segment, d.segment_pass.km_increasing),
-                    explanation=verdict.explanation,
-                    from_previous_day=d.from_previous_day,
-                    from_next_day=d.day_offset == 1,
+            enter, exit_ = shifted_times(visit, d.from_previous_day)
+            seconds = (visit.enter_s if visit.enter_s is not None else 1e9) + DAY_S * d.day_offset
+            timed_items.append(
+                (
+                    seconds,
+                    ClosureResultItem(
+                        service=d.service,
+                        status=verdict.status,
+                        kind=visit.kind,
+                        enter=enter,
+                        exit=exit_,
+                        direction_label=direction_label(segment, visit.km_increasing),
+                        explanation=verdict.explanation,
+                        from_previous_day=d.from_previous_day,
+                        from_next_day=d.day_offset == 1,
+                    ),
                 )
             )
-        order = {
-            "afectado_publicado": 0,
-            "afectado_estimado": 1,
-            "indeterminado": 2,
-            "no_afectado": 3,
-        }
-        # Los pasos ya vienen en orden cronológico, incluidas las horas de los días contiguos.
-        items.sort(key=lambda i: order[i.status])
-        for key in order:
+        # El intervalo relevante puede ser la vuelta. Se ordena por los segundos
+        # reales respecto a la medianoche, antes de redondear las horas del visor.
+        timed_items.sort(key=lambda t: (STATUS_ORDER[t[1].status], t[0]))
+        items = [item for _, item in timed_items]
+        for key in STATUS_ORDER:
             counts.setdefault(key, 0)
         summary: dict[str, Any] = {
             **counts,

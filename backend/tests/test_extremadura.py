@@ -166,7 +166,11 @@ PRODUCTS = {
 }
 #: Cuántos viajes casa cada regla de recorrido.
 RULES = {
-    MADRID: {"a-plasencia-desde-navalmoral": 37, "a-plasencia-desde-monfrague": 59},
+    MADRID: {
+        "a-plasencia-desde-navalmoral": 37,
+        "a-plasencia-desde-monfrague": 46,
+        "plasencia-entre-monfrague-y-mirabel": 13,
+    },
     LAV: {
         "desde-plasencia-tras-navalmoral": 37,
         # con los 13 Regional Exprés que siguen a Cáceres por Cañaveral
@@ -724,10 +728,23 @@ def test_regional_trains_by_canaveral_take_the_old_line(
         # cada paso se reparte con la estación del trazado antiguo que le queda al lado: Mirabel
         # junto a Plasencia y Cañaveral junto a Cáceres
         leave, join = new.passes
-        assert "Plasencia" in leave.basis and "Mirabel" in leave.basis
+        assert len(leave.visits) == 2
+        assert [p.km_increasing for p in leave.visits] == [False, True]
+        assert all("Plasencia" in p.basis for p in leave.visits)
+        assert sum("Mirabel" in p.basis for p in leave.visits) == 1
+        assert sum("Monfragüe (" in p.basis for p in leave.visits) == 1
         assert "Cáceres" in join.basis and "Cañaveral" in join.basis
         # todos vienen de Madrid o van a Madrid, por Monfragüe
-        assert madrid[r.trip.trip_id].rule == "a-plasencia-desde-monfrague"
+        approach = madrid[r.trip.trip_id]
+        assert approach.rule == "plasencia-entre-monfrague-y-mirabel"
+        # Los tres tramos del ramal, de Monfragüe a Plasencia y de vuelta.
+        branch = [*approach.passes[-2:], leave]
+        assert all(len(p.visits) == 2 for p in branch)
+        for previous, following in zip(branch, branch[1:]):
+            assert previous.exit_s == pytest.approx(following.enter_s)
+            assert following.later_passes[0].exit_s == pytest.approx(
+                previous.later_passes[0].enter_s
+            )
     # nadie más para en esas tres estaciones
     by_canaveral = [r for r in lav.values() if {"35301", "35302", "35303"} & set(r.stops)]
     assert {r.trip.trip_id for r in by_canaveral} == {r.trip.trip_id for r in old}
