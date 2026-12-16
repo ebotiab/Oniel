@@ -1,0 +1,264 @@
+"""Referencia de longitud y conectividad construida solo con catálogos de gestores.
+
+La ruta de menor longitud sirve para encontrar incoherencias. No acredita por
+sí sola el itinerario de ningún tren, ni siquiera cuando tiene dos paradas.
+"""
+
+from __future__ import annotations
+
+import csv
+import gzip
+import hashlib
+import itertools
+import json
+from collections import defaultdict
+from dataclasses import dataclass, field
+from zipfile import ZipFile
+
+import networkx as nx
+import shapely
+from pyproj import Transformer
+from shapely import LineString, Point
+from shapely.ops import substring
+
+from horarios import ROOT, rows
+
+TO_GRID = Transformer.from_crs(4326, 25830, always_xy=True).transform
+ALIASES = {
+    "37300": "37700",
+    "límite-miño": "22403",
+    "límite-portbou": "C7931",
+    "límite-pertús": "LFP-frontera",
+}
+
+
+def project(feature):
+    return shapely.transform(
+        shapely.geometry.shape(feature["geometry"]), TO_GRID, interleaved=False
+    )
+
+
+def checked_path(records, name, base=ROOT):
+    source = records[name]
+    path = base / source["archivo"]
+    data = path.read_bytes()
+    if path.suffix == ".gz":
+        data = gzip.decompress(data)
+    if hashlib.sha256(data).hexdigest() != source["sha256"]:
+        raise ValueError(f"{name}: la huella no coincide con la de la fuente")
+    return path
+
+
+def features(records, prefix, key, base=ROOT):
+    dest = {}
+    for name in sorted(records):
+        if name == prefix or name.startswith(prefix + "-"):
+            with gzip.open(checked_path(records, name, base)) as raw:
+                for feature in json.load(raw)["features"]:
+                    ident = feature["properties"][key]
+                    if ident in dest:
+                        raise ValueError(f"{prefix}: identificador repetido {ident}")
+                    dest[ident] = feature
+    if not dest:
+        raise ValueError(f"Falta el catálogo {prefix}")
+    return dest
+
+
+@dataclass(frozen=True)
+class Section:
+    source: str
+    key: str
+    line: str
+    origin: str
+    destination: str
+    length: int
+    gauge: str
+    path: LineString | None
+    kind: str = ""
+
+
+@dataclass(frozen=True)
+class Part:
+    section: Section
+    a: str
+    b: str
+    start: int
+    end: int
+
+    @property
+    def key(self):
+        return f"{self.section.key}:{self.start}-{self.end}"
+
+    @property
+    def length(self):
+        return self.end - self.start
+
+    @property
+    def geometry(self):
+        path = self.section.path
+        if path is None:
+            return None
+        return substring(
+            path, self.start / self.section.length, self.end / self.section.length, normalized=True
+        )
+
+
+def divide(section, via):
+    """Prorratea sobre LONGITUD (m). Redondea progresivas para conservar la suma."""
+    locators = [(0, section.origin), (section.length, section.destination)]
+    if section.path is None and via:
+        raise ValueError(f"No se puede dividir {section.key} sin trazado")
+    for station, point in via.items():
+        offset = round(section.path.project(point, normalized=True) * section.length)
+        if offset <= 0 or offset >= section.length:
+            raise ValueError(f"Parada fuera del intervalo {section.key} {station}")
+        locators.append((offset, station))
+    for (x, a), (y, b) in itertools.pairwise(sorted(locators)):
+        if x == y or a == b:
+            raise ValueError(f"Paradas coincidentes en {section.key} {a} {b}")
+        yield Part(section, a, b, x, y)
+
+
+@dataclass
+class Network:
+    names: dict[str, str] = field(default_factory=dict)
+    points: dict[str, Point] = field(default_factory=dict)
+    sections: dict[str, Section] = field(default_factory=dict)
+    parts: dict[str, Part] = field(default_factory=dict)
+    graph: nx.MultiGraph = field(default_factory=nx.MultiGraph)
+    issues: list[tuple] = field(default_factory=list)
+
+    def add(self, section, via):
+        if section.key in self.sections or section.length <= 0:
+            raise ValueError(f"Tramo duplicado o sin longitud {section.key}")
+        self.sections[section.key] = section
+        for part in divide(section, via):
+            self.parts[part.key] = part
+            self.graph.add_edge(
+                part.a,
+                part.b,
+                key=part.key,
+                length=part.length,
+                line=section.line,
+                gauge=section.gauge,
+                kind=section.kind,
+            )
+
+    def load_adif(self, records, stations, base=ROOT):
+        deps = features(records, "dependencias", "COD_DEPEND", base)
+        lines = features(records, "tramos", "CODTRAMO", base)
+        via = defaultdict(dict)
+        for key, d in deps.items():
+            self.names[key] = d["properties"]["NOMBRE"]
+            self.points[key] = project(d)
+        ends = {r["properties"][k] for r in lines.values() for k in ("DEPORIGEN", "DEPDESTINO")}
+        for key in sorted(stations - ends):
+            if key not in deps:
+                continue
+            d = deps[key]["properties"]
+            code = d["COD_TRAMO"]
+            if d["COD_ESTADO"] != "EX" or code not in lines:
+                self.issues.append(("dependencia sin servicio", key, code))
+                continue
+            # V68 da exactamente la misma posición a Las Campas (05297)
+            # y Castropol. Para la segunda se usa stops.txt de Renfe (16/12).
+            if key == "05299":
+                self.points[key] = Point(TO_GRID(-7.0147697, 43.5095861))
+                self.issues.append(("coordenada de Renfe en lugar de la duplicada", key, code))
+            # Las dos fuentes dan Güeñes entre Aranguren e Irauregui. La
+            # referencia 070 acaba en Aranguren, a más de un km de la parada.
+            if key == "05471" and code == "087800070":
+                self.issues.append(("pertenece al tramo siguiente", key, code, "087800080"))
+                code = "087800080"
+            via[code][key] = self.points[key]
+            # Dependencias comunes a dos líneas. El código de la dependencia
+            # identifica una sola sección. También paran los regionales por
+            # Recoletos y los de vía métrica de Bilbao-La Concordia.
+            if key == "18002":
+                via["039000010"][key] = self.points[key]
+            if key == "13206":
+                via["087800100"][key] = self.points[key]
+        for key, r in lines.items():
+            p = r["properties"]
+            a, b = p["DEPORIGEN"], p["DEPDESTINO"]
+            path = project(r)
+            if p["COD_ESTADO"] != "EX" or a == b or a not in deps or b not in deps:
+                raise ValueError(f"Tramo incoherente {key}")
+            if Point(path.coords[0]).distance(self.points[a]) > Point(path.coords[-1]).distance(
+                self.points[a]
+            ):
+                path = path.reverse()
+            for place, point in [
+                (a, Point(path.coords[0])),
+                (b, Point(path.coords[-1])),
+                *[(s, path) for s in via[key]],
+            ]:
+                distance = point.distance(self.points[place])
+                if distance > 100:
+                    self.issues.append(("desvío de coordenadas (m)", place, key, round(distance)))
+            section = Section(
+                "tramos",
+                key,
+                p["COD_LINEA"][:3],
+                a,
+                b,
+                p["LONGITUD"],
+                p["COD_ANCHO_"],
+                path,
+                p["COD_TIPO_R"],
+            )
+            self.add(section, via[key])
+
+    def load_fgc(self, records, base=ROOT):
+        with ZipFile(checked_path(records, "fgc", base)) as z:
+            points = sorted(
+                (int(r["shape_pt_sequence"]), float(r["shape_pt_lon"]), float(r["shape_pt_lat"]))
+                for r in rows(z, "shapes")
+                if r["shape_id"] == "100060"
+            )
+            stops = {r["stop_id"]: r for r in rows(z, "stops") if r.get("location_type") == "1"}
+        path = LineString([TO_GRID(x, y) for _, x, y in points])
+        # La primera parte ya figura en el catálogo, 78400–A7510, línea 206.
+        cut = path.project(self.points["A7510"])
+        if cut <= 0 or path.distance(self.points["A7510"]) > 100:
+            raise ValueError("No se localiza el límite de gestión de Lleida")
+        path = substring(path, cut, path.length)
+        via = {}
+        for code, r in stops.items():
+            if code == "LE":
+                continue
+            station = "FGC-" + code
+            self.names[station] = r["stop_name"]
+            self.points[station] = Point(TO_GRID(float(r["stop_lon"]), float(r["stop_lat"])))
+            if code != "PS":
+                via[station] = self.points[station]
+        self.add(
+            Section("fgc", "FGC-RL2", "RL2", "A7510", "FGC-PS", round(path.length), "I", path), via
+        )
+
+    def load_lfp(self, records, base=ROOT):
+        with checked_path(records, "rfig", base).open(encoding="utf-8", newline="") as src:
+            rows = [r for r in csv.reader(src, delimiter="\t") if r[1].startswith("I001.")]
+        if len(rows) != 1 or rows[0][-1] != "19,8":
+            raise ValueError("Revisar el límite de la concesión del Pertús")
+        self.names["LFP-frontera"] = "Frontera del Pertús"
+        self.add(
+            Section("rfig", "LFP-I001", "I001", "04313", "LFP-frontera", 19800, "U", None, "A"), {}
+        )
+
+    @classmethod
+    def read(cls, stations, base=ROOT):
+        records = json.loads((base / "fuentes.json").read_text())
+        model = cls()
+        model.load_adif(records, stations, base)
+        model.load_fgc(records, base)
+        model.load_lfp(records, base)
+        for key in sorted(stations - set(model.graph)):
+            model.issues.append(("parada sin correspondencia", key))
+        return model
+
+
+def rail_codes(sequence):
+    # La estación histórica de León de ancho métrico figura fuera de servicio.
+    # El acceso hasta La Asunción es sustitutivo. No genera vía ni longitud.
+    return tuple(ALIASES.get(k, k) for k in sequence if k != "05778")

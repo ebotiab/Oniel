@@ -1,0 +1,456 @@
+"""Compone primero lo esperado y después compara cada versión acreditada de Oniel."""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import json
+from collections import Counter, defaultdict
+from datetime import date
+from pathlib import Path
+
+from catalogo import compare_catalogue
+from cotejo import continuity, contrast, matches, total, verify_release
+from ejes import corridors, read_table
+from horarios import ROOT
+from itinerarios import itinerary, read_rules
+from programa import INITIAL_DATE, dates_as_ranges, patterns
+from red import ALIASES, Network
+
+CATEGORIES = ("AV", "MD", "total")
+FORBIDDEN = {
+    "CERCANIAS",
+    "CERCANÍAS",
+    "RODALIA",
+    "RODALIES",
+    "RG1",
+    "RT1",
+    "RT2",
+    "RL1",
+    "RL3",
+    "RL4",
+}
+
+
+def table(path, name, header, rows):
+    path.mkdir(parents=True, exist_ok=True)
+    with (path / (name + ".tsv")).open("w", encoding="utf-8", newline="") as file:
+        writer = csv.writer(file, delimiter="\t", lineterminator="\n", quoting=csv.QUOTE_ALL)
+        writer.writerow(header.split())
+        writer.writerows(rows)
+
+
+def dump(path, name, data):
+    path.mkdir(parents=True, exist_ok=True)
+    (path / (name + ".json")).write_text(
+        json.dumps(data, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+    )
+
+
+def official_key(code):
+    return ALIASES.get(code, code)
+
+
+def origin_data(asof, output, downloads=None):
+    services, sources, duplicates = patterns(downloads)
+    calls = {place for p in services for place in p.sequence}
+    if len(services) != len({p.key for p in services}):
+        raise ValueError("Patrones de servicio duplicados")
+    g = Network.read(calls)
+    axes = corridors(g)
+    rules = read_rules()
+    parts = defaultdict(set)
+    pending = []
+    expected = {}
+    members = defaultdict(list)
+    for axis in axes.values():
+        for leg in axis.steps:
+            members[leg.part.key].append(axis.key)
+    for p in services:
+        if FORBIDDEN.intersection(label.upper() for label in p.labels):
+            raise ValueError(f"Cercanías entre los servicios esperados {p.key}")
+        legs, reason = itinerary(axes, rules, p.group, p.sequence, p.operator)
+        current = any(d >= asof for d in p.dates)
+        expected[p.key] = {
+            "operador": p.operator,
+            "grupo": p.group,
+            "servicios": sorted(p.labels),
+            "paradas": list(p.sequence),
+            "fuentes": {k: dates_as_ranges(days) for k, days in p.days.items()},
+            "calendario": {k: dates_as_ranges(days) for k, days in p.trains.items()},
+            "estado": "última fecha anterior al corte" if not current else "oferta registrada",
+            "observaciones": sorted(p.notices),
+            "asignación": reason,
+            "tramos": [[leg.part.key, 1 if leg.origin == leg.part.a else -1] for leg in legs],
+        }
+        if not current:
+            pending.append(("calendario anterior al corte", p.key, max(p.dates)))
+        if not legs:
+            pending.append((reason, p.key, " ".join(p.sequence)))
+        else:
+            for leg in legs:
+                if current:
+                    parts[leg.part.key].add((p.group, 1 if leg.origin == leg.part.a else -1))
+    table(
+        output,
+        "catálogo",
+        "línea referencia_legal km_publicados tramos_gestor metros_gestor ejes partes_con_viajes revisión",
+        compare_catalogue(g, members, parts),
+    )
+    dump(output, "patrones", expected)
+    dump(output, "calendarios", sources)
+    table(
+        output,
+        "tramos",
+        "id catálogo línea eje origen destino ancho desde_m hasta_m longitud_m",
+        (
+            (
+                k,
+                t.section.source,
+                t.section.line,
+                " ".join(members[k]),
+                t.a,
+                t.b,
+                t.section.gauge,
+                t.start,
+                t.end,
+                t.length,
+            )
+            for k, t in sorted(g.parts.items())
+        ),
+    )
+    table(
+        output,
+        "extremos-comunes",
+        "tramo origen destino ancho candidatos",
+        (
+            (
+                key,
+                g.sections[key].origin,
+                g.sections[key].destination,
+                g.sections[key].gauge,
+                " ".join(c for c in group if c != key),
+            )
+            for key, group in sorted(parallels(g).items())
+        ),
+    )
+    table(output, "por-resolver", "tipo patrón detalle", sorted(pending))
+    table(
+        output,
+        "coincidencias",
+        "operador números motivo detalle días",
+        ((*k, v) for k, v in sorted(duplicates.items())),
+    )
+    table(
+        output,
+        "incidencias-de-red",
+        "motivo código referencia metros",
+        ((*row, *[""] * (4 - len(row))) for row in sorted(g.issues)),
+    )
+    table(
+        output,
+        "servicios",
+        "patrón operador ámbito origen destino productos fuentes desde hasta días estado itinerario observaciones",
+        (
+            (
+                p.key,
+                p.operator,
+                p.group,
+                p.sequence[0],
+                p.sequence[-1],
+                " ".join(sorted(p.labels)),
+                " ".join(sorted(p.sources)),
+                min(p.dates),
+                max(p.dates),
+                len(p.dates),
+                expected[p.key]["estado"],
+                expected[p.key]["asignación"],
+                " / ".join(sorted(p.notices)),
+            )
+            for p in services
+        ),
+    )
+    return g, axes, parts, services, expected
+
+
+def deployment(manifest):
+    """No infiere la circulación de un tren a partir de la existencia de una línea."""
+    problems = []
+    stations = defaultdict(set)
+    segments = {}
+    owners = Counter()
+    shapes = {}
+    details = [v for k, v in manifest.items() if k.startswith("lines/")]
+    day = manifest["coverage.json"]["reference_date"]
+    for entry in details:
+        problems.extend(continuity(entry))
+        line = entry["line"]["id"]
+        if entry["date"] != day:
+            problems.append(("fecha distinta", line, entry["date"]))
+        for station in entry["nodes"]:
+            if station["kind"] == "estacion" and station["adif_code"]:
+                stations[official_key(station["adif_code"])].add(station["id"])
+        features = {
+            f["properties"]["seq"]: f["geometry"] for f in entry["segment_features"]["features"]
+        }
+        for segment in entry["segments"]:
+            k = segment["id"]
+            by_operator = entry["counts_by_operator"].get(k, {})
+            # Dos fichas pueden recorrer la misma arista. Solo se admite si
+            # conserva titular, geometría, extremos, atributos y recuentos.
+            owner = segment["line_id"]
+            owners[k] += int(owner == line)
+            signature = (
+                {name: v for name, v in segment.items() if name not in ("seq", "km_from", "km_to")},
+                features[segment["seq"]],
+                by_operator,
+            )
+            if k in shapes and shapes[k] != signature:
+                problems.append(("arista compartida incoherente", k))
+            shapes[k] = signature
+            if entry["counts"].get(k, 0) != sum(by_operator.values()):
+                problems.append(("suma por operador", k))
+            if set(by_operator).intersection(entry.get("missing_operator_ids", ())):
+                problems.append(("operador sin horario con pasos", k))
+            segments[k] = (owner, by_operator)
+    for k, n in owners.items():
+        if n != 1:
+            problems.append(("identificador sin titular único", k, n))
+    seen = set()
+    report = manifest["alternatives.json"]
+    if report["date"] != day:
+        problems.append(("alternativas de otra fecha", report["date"]))
+    for s in report["segments"]:
+        key = s["segment_id"]
+        if key in seen or key not in segments or s["by_operator"] != segments[key][1]:
+            problems.append(("alternativa repetida o sin correspondencia", key))
+        seen.add(key)
+    for code, ids in stations.items():
+        if len(ids) > 1:
+            problems.append(("varios nodos para el mismo código", code, sorted(ids)))
+    return stations, segments, problems
+
+
+def parallels(network):
+    """Tramos de catálogo con los mismos extremos, aun si el orden es distinto."""
+    groups = defaultdict(list)
+    for code, section in network.sections.items():
+        key = tuple(sorted([section.origin, section.destination]))
+        groups[key].append(code)
+    return {
+        code: sorted(others) for others in groups.values() if len(others) > 1 for code in others
+    }
+
+
+def measure(axes, compared, seen, ambiguous):
+    validated = {}
+    for review in read_table("revisiones"):
+        key = review["eje"]
+        if key in validated or key not in axes:
+            raise ValueError(f"Revisión duplicada o eje desconocido {key}")
+        validated[key] = review["ámbito"].split("+")
+    lengths = defaultdict(list)
+    checked = defaultdict(list)
+    for x in compared:
+        key = x["eje"]
+        part = f"{x['sección']}:{x['desde']}-{x['hasta']}"
+        accounted = []
+        # En un haz paralelo la proximidad por sí sola puede contar dos veces
+        # la misma plataforma o atribuir una vía de otro ancho a este servicio.
+        x["tramos_con_iguales_extremos"] = ambiguous.get(x["sección"], [])
+        for scope in axes[key].scope.split("+"):
+            lengths[scope].append((x["sección"], x["desde"], x["hasta"]))
+            if scope not in validated.get(key, []) or x["tramos_con_iguales_extremos"]:
+                continue
+            directions = {d for group, d in seen[part] if scope in group.split("+")}
+            if directions == {-1, 1}:
+                checked[scope].extend(x["intervalos"])
+                accounted.append(scope)
+        x["contrastado"] = accounted
+    for series in (lengths, checked):
+        series["total"] = series["AV"] + series["MD"]
+    return {
+        k: dict(metros_contrastados=total(checked[k]), metros_de_ejes_en_estudio=total(lengths[k]))
+        for k in CATEGORIES
+    }
+
+
+def compare(path, asof, output, material):
+    g, axes, seen, services, expected = material
+    sha, manifest = verify_release(path)
+    output = output / sha[:12]
+    coverage = manifest["coverage.json"]
+    stations, segments, problems = deployment(manifest)
+    links = matches()
+    results = contrast(axes, manifest, links)
+    totals = measure(axes, results, seen, parallels(g))
+    bypart = defaultdict(list)
+    ids = set()
+    for x in results:
+        bypart[f"{x['sección']}:{x['desde']}-{x['hasta']}"].append(x)
+        ids.update(x["referencias"])
+    mismatches = []
+    anchors = []
+    for key, lines in links.items():
+        axis = axes[key]
+        sequence = [axis.steps[0].origin] + [leg.destination for leg in axis.steps]
+        for line in lines:
+            entry = manifest[f"lines/{line}.json"]
+            nodes = [n for n in entry["nodes"] if n.get("adif_code")]
+            codes = [official_key(n["adif_code"]) for n in nodes]
+            match = [code for code in codes if code in sequence]
+            positions = [sequence.index(code) for code in match]
+            direction = "sin dos referencias"
+            if len(positions) >= 2:
+                if positions == sorted(positions):
+                    direction = "directo"
+                elif positions == sorted(positions, reverse=True):
+                    direction = "inverso"
+                else:
+                    problems.append(("orden de las estaciones", key, line))
+                    direction = "incoherente"
+            anchors.append(
+                (
+                    key,
+                    line,
+                    entry["line"]["short_name"],
+                    sequence[0],
+                    sequence[-1],
+                    direction,
+                    " ".join(match),
+                    " ".join(c for c in codes if c not in sequence),
+                )
+            )
+    table(
+        output,
+        "anclajes",
+        "eje línea_oniel numeración origen destino orden códigos_comunes otros_códigos",
+        anchors,
+    )
+    calls = {s for p in services for s in p.sequence}
+
+    def station(code):
+        return " ".join(sorted(stations.get(code, ())))
+
+    for code in sorted(calls | stations.keys()):
+        if not station(code):
+            mismatches.append(
+                ("parada o límite sin código en el visor", code, g.names.get(code, ""))
+            )
+        elif code not in calls:
+            mismatches.append(("parada del visor sin patrón esperado", code, station(code)))
+    for k in sorted(segments.keys() - ids):
+        mismatches.append(("tramo publicado sin correspondencia revisada", k, ""))
+    for source in coverage.get("datasets", []) + coverage.get("unavailable_datasets", []):
+        if date.fromisoformat(source["valid_to"]) < asof:
+            mismatches.append(
+                ("fuente caducada en la aplicación", source["id"], source["valid_to"])
+            )
+    cross = []
+    for p in services:
+        record = expected[p.key]
+        keys = [key for key, direction in record["tramos"]]
+        lacking = [
+            k
+            for k in keys
+            if not any(x["contrastado"] and x["medidos"] == x["metros"] for x in bypart[k])
+        ]
+        unstopped = [s for s in p.sequence if not station(s)]
+        route = "pendiente de revisión" if keys and not lacking and not unstopped else "incompleto"
+        if not keys:
+            route = record["asignación"]
+        cross.append(
+            (
+                p.key,
+                route,
+                " ".join(unstopped),
+                " ".join(lacking),
+                " ".join(
+                    sorted({ref for k in keys for x in bypart[k] for ref in x["referencias"]})
+                ),
+            )
+        )
+    table(
+        output,
+        "estaciones",
+        "código nombre identificadores_oniel",
+        ((code, g.names.get(code, ""), station(code)) for code in sorted(calls | stations.keys())),
+    )
+    table(
+        output,
+        "recorridos",
+        "patrón estado paradas_sin_correspondencia tramos_sin_verificar tramos_oniel",
+        cross,
+    )
+    table(output, "diferencias", "incidencia identificador detalle", mismatches)
+    dump(output, "geometría", results)
+    dump(output, "integridad", problems)
+    table(
+        output,
+        "ejes",
+        "id ámbito nombre fuente fecha referencia_m coincidencia_m revisado_m",
+        (
+            (
+                k,
+                axis.scope,
+                axis.name,
+                axis.evidence,
+                asof,
+                axis.length,
+                sum(x["medidos"] for x in results if x["eje"] == k),
+                sum(x["medidos"] for x in results if x["eje"] == k and x["contrastado"]),
+            )
+            for k, axis in axes.items()
+        ),
+    )
+    summary = {
+        "commit": sha,
+        "corte": str(asof),
+        "día_del_visor": coverage["reference_date"],
+        "patrones": len(services),
+        "estado_de_la_asignación": dict(Counter(x["asignación"] for x in expected.values())),
+        "diferencias": dict(Counter(i[0] for i in mismatches)),
+        "catálogo_en_estudio": totals,
+        "comprobaciones_de_integridad_fallidas": len(problems),
+        "cobertura_nacional": None,
+    }
+    dump(output, "resumen", summary)
+    return summary
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--acta",
+        type=Path,
+        action="append",
+        help="Fichero del registro o carpeta capturada con acta.json. Repetible.",
+    )
+    parser.add_argument(
+        "--solo-esperado",
+        action="store_true",
+        help="Construir sin leer ninguna publicación de Oniel.",
+    )
+    parser.add_argument("--salida", type=Path, default=ROOT / "salida")
+    parser.add_argument(
+        "--originales",
+        type=Path,
+        help="Otra ubicación de los mismos ficheros, con las mismas huellas",
+    )
+    parser.add_argument("--fecha", type=date.fromisoformat, default=INITIAL_DATE)
+    args = parser.parse_args()
+    material = origin_data(args.fecha, args.salida / "esperado", args.originales)
+    if args.solo_esperado:
+        print(f"{len(material[-1])} patrones. No se ha leído ninguna publicación.")
+        return
+    errors = 0
+    for path in args.acta or [ROOT / "registro/inicio.json"]:
+        report = compare(path, args.fecha, args.salida, material)
+        print(json.dumps(report, indent=2, ensure_ascii=False))
+        errors += report["comprobaciones_de_integridad_fallidas"]
+    if errors:
+        raise SystemExit(1)
+
+
+if __name__ == "__main__":
+    main()

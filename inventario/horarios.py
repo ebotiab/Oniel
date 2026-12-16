@@ -1,0 +1,350 @@
+"""Calendarios y secuencias de paradas del inventario, sin leer ni importar el visor."""
+
+from __future__ import annotations
+
+import hashlib
+import itertools
+import json
+from collections import Counter, defaultdict
+from dataclasses import dataclass
+from datetime import date, timedelta
+from pathlib import Path
+from zipfile import ZipFile
+
+from recortar import kind, rows
+
+DAYS = ("monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday")
+ROOT = Path(__file__).resolve().parent
+SOURCES = ("renfe", "rodalies", "fgc", "iryo", "sncf", "ouigo")
+OPERATORS = {"rodalies": "renfe"}
+
+
+def calendars(weekly, changes):
+    """Expande todas las semanas. Un servicio puede existir solo en calendar_dates."""
+    dates = {}
+    for rule in weekly:
+        key = rule["service_id"]
+        start, end = (date.fromisoformat(rule[c]) for c in ("start_date", "end_date"))
+        if end < start or key in dates or any(rule[w] not in ("0", "1") for w in DAYS):
+            raise ValueError(f"Calendario incoherente o duplicado en {key}")
+        dates[key] = {
+            start + timedelta(days=i)
+            for i in range((end - start).days + 1)
+            if rule[DAYS[(start.weekday() + i) % 7]] == "1"
+        }
+    seen = set()
+    for change in changes:
+        service = change["service_id"]
+        day = date.fromisoformat(change["date"])
+        key = service, day
+        if key in seen:
+            raise ValueError(f"Excepción repetida en {key}")
+        seen.add(key)
+        days = dates.setdefault(service, set())
+        action = change["exception_type"]
+        if action == "1":
+            days.add(day)
+        elif action == "2":
+            days.discard(day)
+        else:
+            raise ValueError(f"Excepción {action} desconocida para {key}")
+    return dates
+
+
+def seconds(clock: str) -> int:
+    h, m, s = map(int, clock.split(":"))
+    if h < 0 or not 0 <= m < 60 or not 0 <= s < 60:
+        raise ValueError(f"Hora incoherente: {clock}")
+    return h * 3600 + m * 60 + s
+
+
+@dataclass(frozen=True)
+class Call:
+    stop: str
+    arrival: int
+    departure: int
+    boarding: bool
+    alighting: bool
+
+
+@dataclass(frozen=True)
+class Train:
+    source: str
+    trip: str
+    number: str
+    label: str
+    route: str
+    calls: tuple[Call, ...]
+    dates: frozenset[date]
+
+    @property
+    def operator(self):
+        return OPERATORS.get(self.source, self.source)
+
+    @property
+    def sequence(self):
+        return tuple(c.stop for c in self.calls)
+
+    @property
+    def public_stops(self):
+        return tuple(c.stop for c in self.calls if c.boarding or c.alighting)
+
+
+def train_number(source, trip, short):
+    if source == "ouigo":
+        return trip["trip_short_name"].removeprefix("TGV ")
+    if source == "sncf":
+        return trip["trip_headsign"]
+    if source == "rodalies":
+        # Identificador de servicio + número + línea (el fichero no trae trip_short_name).
+        key = trip["trip_id"]
+        service = trip["service_id"]
+        if not (key.startswith(service) and key.endswith(short)):
+            raise ValueError(f"No se reconoce el identificador de servicio {key}")
+        return key[len(service) : -len(short)]
+    # En FGC el identificador sirve para cotejar, no es un número comercial.
+    return trip.get("trip_short_name") or trip["trip_id"]
+
+
+def read_trains(source, path):
+    with ZipFile(path) as z:
+        dates = calendars(rows(z, "calendar"), rows(z, "calendar_dates"))
+        routes = {r["route_id"]: r for r in rows(z, "routes")}
+        stops = {r["stop_id"]: r for r in rows(z, "stops")}
+        times = defaultdict(dict)
+        for t in rows(z, "stop_times"):
+            trip, seq = t["trip_id"], int(t["stop_sequence"])
+            stop = t["stop_id"]
+            if stop not in stops or seq in times[trip]:
+                raise ValueError(
+                    f"{source}: parada desconocida o secuencia repetida en {trip}, {seq}"
+                )
+            times[trip][seq] = Call(
+                stop,
+                seconds(t["arrival_time"]),
+                seconds(t["departure_time"]),
+                t.get("pickup_type") != "1",
+                t.get("drop_off_type") != "1",
+            )
+        result = []
+        problems = Counter()
+        for row in rows(z, "trips"):
+            product = routes[row["route_id"]]
+            short = product["route_short_name"]
+            mode = product["route_type"]
+            if source in {"rodalies", "fgc"} and kind(source, short, mode) != "regional":
+                raise ValueError(f"{source}: servicio ajeno al recorte {short}")
+            if mode not in {"2", "100", "101", "102", "103", "106", "109"}:
+                raise ValueError(f"Modo inesperado {mode} en {short}")
+            code = row["trip_id"]
+            times_by_sequence = times.pop(code, {})
+            calls = tuple(times_by_sequence[s] for s in sorted(times_by_sequence))
+            if len(calls) < 2:
+                problems[
+                    f"{source} {train_number(source, row, short)} {short} con {len(calls)} paradas"
+                ] += 1
+                continue
+            if any(c.departure < c.arrival for c in calls) or any(
+                a.departure > b.arrival for a, b in itertools.pairwise(calls)
+            ):
+                problems["horas no monótonas"] += 1
+            days = dates.get(row["service_id"])
+            if days is None:
+                raise ValueError(f"{source}: no hay calendario para {code}")
+            if not days:
+                problems["sin días efectivos"] += 1
+                continue
+            result.append(
+                Train(
+                    source,
+                    code,
+                    train_number(source, row, short),
+                    short or product["route_long_name"],
+                    row["route_id"],
+                    calls,
+                    frozenset(days),
+                )
+            )
+        if times:
+            raise ValueError(f"{source}: hay horarios sin viaje")
+    return result, stops, problems
+
+
+def inputs(base=ROOT, downloads=None):
+    data = json.loads((base / "fuentes.json").read_text(encoding="utf-8"))
+    for source in SOURCES:
+        record = data[source]
+        path = base / record["archivo"]
+        if downloads and (downloads / path.name).is_file():
+            path = downloads / path.name
+        if hashlib.sha256(path.read_bytes()).hexdigest() != record["sha256"]:
+            raise ValueError(f"{source}: la huella no coincide con la de la descarga comprobada")
+        yield source, read_trains(source, path)
+
+
+def combine(trains: list[Train], issues: Counter) -> list[Train]:
+    """Agrupa fragmentos de una misma circulación únicamente en los días de solape.
+
+    Un servicio que cambia de paradas algún día origina patrones distintos. Si
+    dos trozos no comparten ninguna estación no se inventa una unión entre ellos.
+    """
+    by_day = defaultdict(list)
+    for train in trains:
+        for day in train.dates:
+            by_day[train.number, day].append(train)
+    variations = defaultdict(set)
+    for (_, day), group in by_day.items():
+        variations[tuple(sorted(group, key=lambda x: (-len(x.calls), x.trip)))].add(day)
+    merged = []
+    for group, days in variations.items():
+        main, *rest = group
+        # Un número puede comercializar dos ramas, cada una con su propia
+        # llegada a Murcia. Unirlas por hora inventaría un viaje de Lorca a
+        # Cartagena. Se conservan las ramas originales y se señala el solape.
+        if len(group) > 1:
+            maximal = [
+                train
+                for train in group
+                if not any(set(train.sequence) < set(other.sequence) for other in group)
+            ]
+            known = set(main.sequence)
+            for _ in range(len(group)):
+                for t in group:
+                    if set(t.sequence).intersection(known):
+                        known.update(t.sequence)
+            disconnected = any(not set(t.sequence).intersection(known) for t in group)
+            competing = {t.sequence[0] for t in group} >= {"06006", "61307"} or {
+                t.sequence[-1] for t in group
+            } >= {"06006", "61307"}
+            if disconnected or competing:
+                issues["días con ramas incompatibles para un mismo número"] += len(days)
+                for t in maximal:
+                    merged.append(
+                        Train(
+                            t.source, t.trip, t.number, t.label, t.route, t.calls, frozenset(days)
+                        )
+                    )
+                continue
+        calls = list(main.calls)
+        known = {c.stop: c for c in calls}
+        if rest:
+            issues["días con varios fragmentos para un mismo número"] += len(days)
+        for t in rest:
+            if t.label != main.label:
+                issues["productos distintos para un mismo número"] += len(days)
+            for c in t.calls:
+                if c.stop not in known:
+                    i = next(
+                        (i for i, other in enumerate(calls) if c.arrival < other.arrival),
+                        len(calls),
+                    )
+                    calls.insert(i, c)
+                    known[c.stop] = c
+                elif (known[c.stop].arrival, known[c.stop].departure) != (c.arrival, c.departure):
+                    old = known[c.stop]
+                    if (c.arrival == old.arrival or c.departure == old.departure) and (
+                        c.arrival == c.departure or old.arrival == old.departure
+                    ):
+                        issues["horas de espera distintas en fragmentos"] += len(days)
+                    else:
+                        issues["horas contradictorias entre fragmentos"] += len(days)
+        if rest and any(a.departure > b.arrival for a, b in itertools.pairwise(calls)):
+            issues["solape temporal tras agrupar fragmentos"] += len(days)
+        code = "+".join(t.trip for t in group)
+        merged.append(
+            Train(
+                main.source,
+                code,
+                main.number,
+                main.label,
+                main.route,
+                tuple(calls),
+                frozenset(days),
+            )
+        )
+    return sorted(merged, key=lambda x: (x.number, x.trip))
+
+
+# Paradas extranjeras de la edición contrastada. 94002 y 94004 pertenecen
+# a Ciudad Real y no se descartan con una prueba de prefijos portugueses.
+FRANCE = {"87089", "87912", "87814", "87302", "87173", "87088", "87374", "87303", "87810"}
+PORTUGAL = {"94346", "94021", "96122", "94033", "22402"}
+BORDER = "límite-"
+FRENCH_CODES = {"71718010": "71801", "71793000": "79300", "71043075": "04307", "71793150": "79315"}
+
+
+def station_code(source, stop, stops):
+    if source == "ouigo":
+        if not stop.startswith("0071"):
+            raise ValueError(f"Revisar el código de Ouigo {stop}")
+        return stop[4:]
+    if source == "iryo" and stop == "37700":
+        # Puertollano en el fichero no oficial.
+        return "37300"
+    if source == "sncf":
+        uic = stop.rsplit("-", 1)[-1]
+        if uic.startswith("71"):
+            return FRENCH_CODES[uic]
+        return "FR-" + uic
+    if source == "fgc":
+        parent = stops[stop].get("parent_station") or stop
+        return "78400" if parent == "LE" else "FGC-" + parent
+    return stop
+
+
+def national(train, stops):
+    """Recorta los servicios internacionales en la frontera, no en la última parada."""
+    result = []
+    for c in train.calls:
+        code = station_code(train.source, c.stop, stops)
+        if code in PORTUGAL:
+            code = BORDER + "miño"
+        elif code in FRANCE or code.startswith("FR-"):
+            code = BORDER + ("pertús" if train.label in {"AVE", "802A", "AVE INT"} else "portbou")
+        elif code == "79316":
+            code = BORDER + "portbou"
+        if code.startswith(BORDER) and result and result[-1] == code:
+            continue
+        if c.alighting or c.boarding or code.startswith(BORDER):
+            result.append(code)
+    return tuple(result)
+
+
+def category(train: Train):
+    """El uso de una LAV por un tren de otras marcas requiere contrastar su itinerario."""
+    if train.source in {"iryo", "ouigo"} or train.label in {
+        "802A",
+        "AVE",
+        "AVLO",
+        "AVE Euromed",
+        "AVE INT",
+    }:
+        return "AV"
+    if train.label in {"AVANT", "AVANT EXP"}:
+        return "AV+MD"
+    if train.source in {"rodalies", "fgc"} or train.label in {
+        "K8",
+        "K3",
+        "P13",
+        "Regional",
+        "MD",
+        "REG.EXP.",
+    }:
+        return "MD"
+    if train.label == "Intercity" and PORTUGAL.intersection(train.sequence):
+        return "internacional a contrastar"
+    return "comprobar itinerario"
+
+
+def inspect_days(trains):
+    """Posibles trenes de doble numeración, incluidos los que solo tienen dos paradas."""
+    same = defaultdict(set)
+    for t in trains:
+        when = tuple((c.stop, c.arrival, c.departure) for c in t.calls)
+        for d in t.dates:
+            same[t.operator, d, when].add(t.number)
+    duplicates = Counter()
+    for (op, _day, calls), numbers in same.items():
+        if len(numbers) > 1:
+            duplicates[op, calls[0][0], calls[-1][0], " ".join(sorted(numbers))] += 1
+    return duplicates

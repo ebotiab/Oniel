@@ -1,0 +1,211 @@
+"""Pruebas de los criterios, independientes de los cambios en el visor."""
+
+import hashlib
+import json
+import tempfile
+import unittest
+from datetime import date
+from pathlib import Path
+
+from shapely import LineString, Point
+
+from catalogo import compare_catalogue
+from control import parallels
+from cotejo import intervals, total, verify_release
+from ejes import corridors, read_table
+from horarios import DAYS, Call, Train, calendars, combine, national, seconds
+from itinerarios import itinerary, ordered, read_rules
+from programa import PAT_DAYS, add_raiano, dates_as_ranges, rail_portion
+from recortar import kind
+from red import Network, Section, divide
+
+
+def trip(number, sequence, *, product="Regional", days=PAT_DAYS):
+    calls = tuple(Call(s, i * 60, i * 60, True, True) for i, s in enumerate(sequence.split()))
+    return Train("renfe", number, number, product, "", calls, days)
+
+
+class Calendario(unittest.TestCase):
+    def test_domingo_completo_excepcion_positiva_y_cancelacion(self):
+        week = dict.fromkeys(DAYS, "0")
+        week.update(service_id="p", sunday="1", start_date="20261201", end_date="20261231")
+        actions = [
+            dict(service_id=key, exception_type=action, date=day)
+            for key, action, day in [
+                ("p", "2", "20261213"),
+                ("p", "1", "20261225"),
+                ("s", "1", "20270101"),
+            ]
+        ]
+        dates = calendars([week], actions)
+        self.assertEqual(dates["p"], {date(2026, 12, i) for i in [6, 20, 25, 27]})
+        self.assertEqual(dates["s"], {date(2027, 1, 1)})
+        with self.assertRaises(ValueError):
+            calendars([week], actions + actions)
+        self.assertEqual(seconds("25:10:00"), 90600)
+
+    def test_no_se_rellenan_los_huecos(self):
+        days = {date(2026, 12, i) for i in [1, 2, 3, 7, 9, 10]}
+        self.assertEqual(
+            dates_as_ranges(days), "2026-12-01/2026-12-03 2026-12-07 2026-12-09/2026-12-10"
+        )
+        self.assertEqual(dates_as_ranges(set()), "")
+
+    def test_tren_con_fragmentos_distintos_segun_el_dia(self):
+        from collections import Counter
+
+        a = trip("14", "A B")
+        b = Train(
+            "renfe",
+            "b",
+            "14",
+            "Regional",
+            "",
+            (Call("B", 60, 60, True, True), Call("C", 95, 95, True, True)),
+            frozenset({date(2026, 12, 16)}),
+        )
+        result = combine([a, b], Counter())
+        self.assertEqual(
+            {(t.sequence, min(t.dates).day) for t in result},
+            {(("A", "B"), 15), (("A", "B", "C"), 16)},
+        )
+
+    def test_raiano_tiene_dos_sentidos_y_cuatro_trenes(self):
+        recipes = {}
+        audit = {}
+        add_raiano(recipes, audit)
+        self.assertEqual(
+            {p.sequence for p in recipes.values()}, {("37606", "37610"), ("37610", "37606")}
+        )
+        self.assertEqual(audit["cp"]["días_con_servicio"], 364)
+        self.assertEqual(sum(len(p.trains) for p in recipes.values()), 4)
+
+
+class Ambito(unittest.TestCase):
+    def test_se_clasifica_el_servicio_y_el_modo(self):
+        self.assertEqual(kind("rodalies", "R11", "2"), "regional")
+        self.assertEqual(kind("rodalies", "R13", "3"), "autobús")
+        for code in ("RG1", "RT2", "RL4", "C1", "R2S"):
+            self.assertEqual(kind("rodalies", code, "2"), "cercanías")
+        self.assertEqual(kind("fgc", "RL1", "2"), "cercanías")
+        self.assertEqual(kind("fgc", "RL2", "2"), "regional")
+        self.assertEqual(kind("rodalies", "R999", "2"), "revisar")
+
+    def test_autobus_entero_mixto_y_tren_con_numeracion_parecida(self):
+        self.assertFalse(rail_portion(trip("35801", "18000 37200 37300"), {})[0])
+        self.assertEqual(
+            rail_portion(trip("35816", "37300 37200 18000"), {})[0], ("37200", "18000")
+        )
+        self.assertEqual(rail_portion(trip("35824", "65000 65002"), {})[0], ("65000", "65002"))
+        self.assertEqual(
+            rail_portion(trip("12607", "20200 22200 22201 22300 22308"), {})[0], ("20200", "22200")
+        )
+        self.assertFalse(rail_portion(trip("00420", "22308 22402 94346"), {})[0])
+        self.assertFalse(rail_portion(trip("88146", "61200 06006 07004"), {})[0])
+        self.assertEqual(
+            rail_portion(trip("71891", "05778 05803 05776"), {})[0], ("05803", "05776")
+        )
+
+    def test_el_corte_de_zafra_solo_afecta_a_los_servicios_de_madrid(self):
+        for number, seq in [("17902", "18000 40100 51003"), ("17907", "51003 40100 18000")]:
+            self.assertEqual(
+                rail_portion(trip(number, seq), {})[0],
+                tuple(k for k in seq.split() if k != "51003"),
+            )
+        self.assertEqual(
+            rail_portion(trip("1", "40000 40100 51003"), {})[0], ("40000", "40100", "51003")
+        )
+
+    def test_extranjeras_solo_hasta_la_frontera(self):
+        self.assertEqual(
+            national(trip("1", "71801 04307 87089 87912", product="AVE"), {}),
+            ("71801", "04307", "límite-pertús"),
+        )
+        self.assertEqual(
+            national(trip("2", "79316 79315 79300"), {}), ("límite-portbou", "79315", "79300")
+        )
+        self.assertEqual(national(trip("3", "94002 94004"), {}), ("94002", "94004"))
+
+
+class Infraestructura(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        codes = {s for rec in read_table("ejes") for s in rec["secuencia"].split()[::2]}
+        cls.network = Network.read(
+            codes | {"37200", "37700", "04040", "78400", "71801", "60000", "92102", "B4043"}
+        )
+        cls.axes = corridors(cls.network)
+        cls.rules = read_rules()
+
+    def test_catalogo_por_codigo_y_por_gestor_sin_sumar_dos_ediciones(self):
+        rows = list(compare_catalogue(self.network, {}, {}))
+        coded = {row[0]: row for row in rows if row[0]}
+        self.assertEqual(coded["I001"][2:5], ("19,8", "LFP-I001", 19800))
+        self.assertIn("140100010", coded["010"][3])
+        self.assertEqual(coded["RL2"][-1], "red autonómica")
+        self.assertEqual(sum(row[-1].startswith("puerto") for row in rows), 23)
+
+    def test_el_haz_de_atocha_se_revisa_incluso_si_coincide_en_el_mapa(self):
+        group = parallels(self.network)
+        self.assertEqual(group["120500004"], ["120500004", "140100010"])
+        self.assertEqual(group["120500004"], group["140100010"])
+        self.assertNotIn("140100030", group)
+
+    def test_ida_y_vuelta_del_ramal(self):
+        a, b = "60000", "92102"
+        trips = [
+            itinerary(self.axes, self.rules, "AV+MD", seq, "renfe")[0] for seq in [(a, b), (b, a)]
+        ]
+        self.assertTrue(trips[0])
+        self.assertEqual(trips[0], tuple(t.reverse() for t in reversed(trips[1])))
+
+    def test_una_directa_no_cuenta_dos_baipases_y_dos_entradas(self):
+        a, b = "60000", "71801"
+        direct = itinerary(self.axes, self.rules, "AV", (a, b), "renfe")[0]
+        via = itinerary(self.axes, self.rules, "AV", (a, "04040", "78400", b), "renfe")[0]
+        self.assertTrue(direct and via)
+        self.assertFalse({"04040", "78400"}.intersection(e.origin for e in direct))
+        self.assertTrue({"04040", "78400"}.issubset({e.origin for e in via}))
+        self.assertFalse(ordered(("04040", "78400"), ["78400", "04040"]))
+        self.assertEqual(
+            itinerary(self.axes, self.rules, "AV", (a, "78400", "04040", b), "renfe")[0], ()
+        )
+        self.assertEqual(itinerary(self.axes, self.rules, "MD", ("79315", "C7931"), "sncf")[0], ())
+
+    def test_union_de_solapes_y_plataformas_distintas(self):
+        self.assertEqual(
+            total([("a", 0, 30), ("a", 0, 30), ("a", 25, 40), ("a", 45, 50), ("b", 0, 30)]), 75
+        )
+        with self.assertRaises(ValueError):
+            total([("a", 10, 8)])
+        self.assertEqual(total([]), 0)
+
+    def test_dos_referencias_no_cambian_los_metros(self):
+        geo = LineString([(0, 0), (100, 0)])
+        sec = Section("tramos", "id", "100", "a", "b", 123, "U", geo)
+        split = list(divide(sec, {"x": Point(25, 2), "y": Point(50, 1)}))
+        self.assertEqual([p.length for p in split], [31, 31, 61])
+        self.assertEqual(intervals(None, 123, None), ([], [], None))
+
+    def test_una_huella_divergente_bloquea_el_contraste(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            d = Path(tmp)
+            data = {
+                "commit": "a" * 40,
+                "base": "https://oniel.vercel.app/data/",
+                "ficheros": [
+                    {
+                        "ruta": "index.json",
+                        "coincide": True,
+                        "sha256": hashlib.sha256(b"1").hexdigest(),
+                    }
+                ],
+            }
+            (d / "acta.json").write_text(json.dumps(data))
+            (d / "index.json").write_text("2")
+            with self.assertRaisesRegex(ValueError, "distinto"):
+                verify_release(d)
+
+
+if __name__ == "__main__":
+    unittest.main()

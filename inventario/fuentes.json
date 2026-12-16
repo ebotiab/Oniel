@@ -1,0 +1,223 @@
+{
+  "tramos": {
+    "archivo": "originales/tramos_2026-12-16.geojson.gz",
+    "autor": "© Administrador de infraestructuras ferroviarias",
+    "edición": "Tramificación común, octubre de 2026 (V68)",
+    "ficha": "https://www.arcgis.com/home/item.html?id=4ec7c0fb3cab42b0b488d65e65eeb7aa",
+    "licencia": "Cualquier uso con la mención de autoría indicada en la ficha",
+    "origen": "https://services7.arcgis.com/XTupIrLX53AjaJqO/arcgis/rest/services/Tramos_en_servicio_Adif_p%C3%BAblico/FeatureServer/0/query?where=1%3D1&outFields=*&orderByFields=FID&returnGeometry=true&outSR=4326&geometryPrecision=7&f=geojson",
+    "consulta": "2026-12-16T10:42:19+01:00",
+    "sha256": "6d482feb4c95f3ccc625bd86854afce5adb3dafef1df763904ba068b334fb506"
+  },
+  "dependencias-0": {
+    "archivo": "originales/dependencias-0_2026-12-16.geojson.gz",
+    "autor": "© Administrador de infraestructuras ferroviarias",
+    "edición": "Tramificación común, octubre de 2026 (V68)",
+    "ficha": "https://www.arcgis.com/home/item.html?id=b181bd5b69bb40aca11892a6361c39f5",
+    "licencia": "Cualquier uso con la mención de autoría indicada en la ficha",
+    "origen": "https://services7.arcgis.com/XTupIrLX53AjaJqO/arcgis/rest/services/Dependencias_Adif_p%C3%BAblico/FeatureServer/0/query?where=1%3D1&outFields=*&orderByFields=FID&returnGeometry=true&outSR=4326&resultOffset=0&resultRecordCount=2000&f=geojson",
+    "consulta": "2026-12-16T10:42:19+01:00",
+    "sha256": "f5b984bd11559bca8f058f1db26292449fd29d0b97e4f865e785fccce4da8f96"
+  },
+  "dependencias-1": {
+    "archivo": "originales/dependencias-1_2026-12-16.geojson.gz",
+    "autor": "© Administrador de infraestructuras ferroviarias",
+    "edición": "Tramificación común, octubre de 2026 (V68)",
+    "ficha": "https://www.arcgis.com/home/item.html?id=b181bd5b69bb40aca11892a6361c39f5",
+    "licencia": "Cualquier uso con la mención de autoría indicada en la ficha",
+    "origen": "https://services7.arcgis.com/XTupIrLX53AjaJqO/arcgis/rest/services/Dependencias_Adif_p%C3%BAblico/FeatureServer/0/query?where=1%3D1&outFields=*&orderByFields=FID&returnGeometry=true&outSR=4326&resultOffset=2000&resultRecordCount=2000&f=geojson",
+    "consulta": "2026-12-16T10:42:19+01:00",
+    "sha256": "4b200aea56984f06e73b67de87712c8eb9587944dd19ce115cc80ad636dbb0db"
+  },
+  "renfe": {
+    "archivo": "../backend/data/raw/renfe/google_transit_av_ld_md_2026-12-16.zip",
+    "autor": "Renfe Viajeros",
+    "ficha": "https://data.renfe.com/dataset/horarios-de-alta-velocidad-larga-distancia-y-media-distancia",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://ssl.renfe.com/gtransit/Fichero_AV_LD/google_transit.zip",
+    "descarga": "2026-12-16",
+    "consulta": "2026-12-16",
+    "sha256": "2040fc11060bfd986908a236873c8acfa74e677b193f75f4f9a82d7cc1fc379b"
+  },
+  "ouigo": {
+    "archivo": "../backend/data/raw/ouigo/gtfs_ouigo_2026-11-12.zip",
+    "autor": "Ouigo España (PAN 1515)",
+    "ficha": "https://nap.transportes.gob.es/ConjuntoDato/Detail/1515",
+    "licencia": "Licencia de datos abiertos del Ministerio de Transportes y Movilidad Sostenible",
+    "condiciones": "https://nap.transportes.gob.es/licencia-datos",
+    "origen": "https://nap.transportes.gob.es/ConjuntoDato/Detail/1515",
+    "descarga": "2026-11-12",
+    "consulta": "2026-12-16",
+    "sha256": "27d4b22dea390d1db98d5460bb4a51f17d528828d815862e73bd6a7268b89638"
+  },
+  "iryo": {
+    "archivo": "../backend/data/raw/iryo/gtfs_iryo_no_oficial_2026-11-18.zip",
+    "autor": "Compilación no oficial de Clément Desouche a partir de Iryo",
+    "ficha": "https://clementdesouche.fr/gtfs",
+    "licencia": "CC BY 4.0, solo sobre el trabajo de compilación y conversión; los horarios proceden de la web pública de Iryo (© Iryo)",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://deryclem.github.io/iryo-gtfs/gtfs-iryo.zip",
+    "descarga": "2026-11-18",
+    "consulta": "2026-12-16T10:40:16+01:00",
+    "sha256": "3ea330312cf4171880990abe5f1fccddaec6daf2b13001ad1daea9a3510e2570"
+  },
+  "fgc": {
+    "archivo": "originales/fgc_2026-12-16.zip",
+    "autor": "Ferrocarrils de la Generalitat de Catalunya",
+    "ficha": "https://dadesobertes.fgc.cat/api/explore/v2.1/catalog/datasets/gtfs_zip",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://www.fgc.cat/google/google_transit.zip",
+    "consulta": "2026-12-16T10:41:41+01:00",
+    "original_sha256": "974a6b9619cd65bf87bca568abfc16bad70691a1bbb43b9afa725106cf1db6c2",
+    "sha256": "952861365fe640baea8ae33d4b8d70710a40e7ab633d93135e4ddc8f1373f7a3"
+  },
+  "rodalies": {
+    "archivo": "originales/rodalies_2026-12-16.zip",
+    "autor": "Renfe Viajeros",
+    "ficha": "https://data.renfe.com/dataset/horarios-cercanias",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://ssl.renfe.com/ftransit/Fichero_CER_FOMENTO/fomento_transit.zip",
+    "consulta": "2026-12-16T10:41:42+01:00",
+    "original_sha256": "c8ab14b8caccc6e84d98e172eea42eed23f814538adc01ea0fe540d132b000d6",
+    "sha256": "a53c3581df117fddb748e694b9188af38be16d2c9287ab103046f2bbbcbe28e2"
+  },
+  "sncf": {
+    "archivo": "originales/sncf_2026-12-16.zip",
+    "autor": "SNCF Voyageurs",
+    "ficha": "https://transport.data.gouv.fr/datasets/horaires-sncf",
+    "licencia": "ODbL 1.0",
+    "condiciones": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "origen": "https://eu.ftp.opendatasoft.com/sncf/plandata/Export_OpenData_SNCF_GTFS_NewTripId.zip",
+    "consulta": "2026-12-16T10:40:16+01:00",
+    "original_sha256": "50b70ee5805de35e9663cb5e238344431dd38a4710e9001d4c001293cf8b0635",
+    "sha256": "7592c133b7dd2d67af20c9a26c2b78747d22d41ac9564f3ef7b1414a5fb836b4",
+    "archivo_del_editor": "https://transport-data-gouv-fr-resource-history-prod.cellar-c2.services.clever-cloud.com/83582/83582.20261216.003105.338462.zip"
+  },
+  "rfig": {
+    "archivo": "originales/rfig_2026-12-16.tsv",
+    "autor": "Basado en datos de la Agencia Estatal Boletín Oficial del Estado (https://www.boe.es/). Ministerio de Fomento. Orden FOM/710/2015",
+    "edición": "Texto consolidado con última modificación de 19/11/2022",
+    "ficha": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-4382",
+    "licencia": "Condiciones de reutilización de la AEBOE, resolución de 27/06/2024",
+    "condiciones": "https://www.boe.es/informacion/aviso_legal/#reutilizacion",
+    "origen": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-4382",
+    "consulta": "2026-12-16T11:13:52+01:00",
+    "original_sha256": "d544f0fd83e30545e46f07d35a67199fa85350b8c1f9d1d4ec839257ac5981e6",
+    "sha256": "99fe409856aecf1a71f77395c93bb148b7ad4061256e6a7dce9b337974b38039"
+  },
+  "cp": {
+    "autor": "Comboios de Portugal",
+    "uso": "Calendario de cuatro regionales Raiano, sin excepciones en esta edición.",
+    "origen": "https://publico.cp.pt/gtfs/gtfs.zip",
+    "consulta": "2026-12-16T11:22:28+01:00",
+    "sha256": "51a83140e2e037d621a1b8320a6c7c86982bbb76a80aaf4edf15c81a770ab560",
+    "licencia": "Solo consulta. No se redistribuye el documento."
+  },
+  "cp-cuadro": {
+    "autor": "Comboios de Portugal",
+    "uso": "Linha do Leste, vigente desde el 13/12/2026. Acredita la estación española.",
+    "origen": "https://www.cp.pt/info/documents/d/cp/comboios-regionais-linha-leste-badajoz?download=true",
+    "consulta": "2026-12-16T11:23:48+01:00",
+    "sha256": "9cd9c07d594740d1acd42118509090dfc15e25d604830086d889eacbd01e68cf",
+    "licencia": "Solo consulta. No se redistribuye el documento."
+  },
+  "miño": {
+    "autor": "Renfe",
+    "uso": "Servicio de Vigo-Guixar desde el 7 de abril de 2026.",
+    "origen": "https://grupo.renfe.com/es/es/sala-de-prensa/avisos/2026/marzo/modificacion-servicio-vigo-guixar",
+    "consulta": "2026-12-16T11:35:31+01:00",
+    "sha256": "adbef073bf01feecb950276aa2eb1b9bc6bcc5afe242a7bd94ee95a33ca50a34",
+    "licencia": "Solo consulta. No se redistribuye el documento."
+  },
+  "celta": {
+    "autor": "Comboios de Portugal",
+    "uso": "Transbordo en el Celta. Se contrasta con el aviso de Renfe.",
+    "origen": "https://www.cp.pt/info/w/transbordo-celta-2026-2027",
+    "consulta": "2026-12-16T11:23:21+01:00",
+    "sha256": "ece01b4a56aea47782c2b8e9f6b397a8dbaf9c2f887e564e33f69419448c94ff",
+    "licencia": "Solo consulta. No se redistribuye el documento."
+  },
+  "refuerzo": {
+    "autor": "Renfe",
+    "uso": "Plan Madrid–Ciudad Real–Puertollano desde el 3 de diciembre de 2026.",
+    "origen": "https://www.renfe.com/content/dam/renfe-viajeros/home/pat_madrid_puertollano_3dic.pdf",
+    "consulta": "2026-12-16T10:41:42+01:00",
+    "sha256": "ff58d7e57b048e75d79a14e34a04953a3f6d333b7fadceebf4eb4180b3a82c80",
+    "licencia": "Solo consulta. No se redistribuye el documento."
+  },
+  "fgc-cuadro": {
+    "autor": "FGC",
+    "uso": "Horarios de la línea Lleida–La Pobla de Segur.",
+    "origen": "https://www.fgc.cat/wp-content/uploads/2026/01/horaris_tarifes_lps.pdf",
+    "consulta": "2026-12-16T10:58:16+01:00",
+    "sha256": "a5ab2a45ef2d5251db4411d94fac948c5e2fdd95dda24eb663e03af1f9b8f725",
+    "licencia": "Solo consulta. No se redistribuye el documento."
+  },
+  "mapa-md": {
+    "autor": "Renfe",
+    "uso": "Mapa esquemático de Media Distancia, edición de 2024. Sirve de contraste y no acredita la situación actual.",
+    "origen": "https://www.renfe.com/content/dam/renfe/es/Viajeros/Secciones/pdf/mapa_general_ServiocioPublico_2024.pdf",
+    "consulta": "2026-12-16T10:58:16+01:00",
+    "sha256": "8d3f4ece57def0cd444f3b33b46b5ba4cca3d13b73acc8b03b6dc1b2351a4b62",
+    "licencia": "Solo consulta. No se redistribuye el documento."
+  },
+  "rg1": {
+    "autor": "Generalitat de Catalunya",
+    "uso": "Rodalia de Girona.",
+    "origen": "https://rodalies.gencat.cat/ca/sobre-rodalies/linies-i-estacions/servei_regionals/rg1/",
+    "consulta": "2026-12-16T10:54:12+01:00",
+    "sha256": "d3d43925152b367aabc342b736da400690bed611ba71c070208460b00ce2dffa",
+    "licencia": "Solo consulta. No se redistribuye el documento."
+  },
+  "rodalia-lleida": {
+    "autor": "Generalitat de Catalunya",
+    "uso": "Ámbito de la tarifa de cercanías de Lleida.",
+    "origen": "https://rodalies.gencat.cat/ca/tarifes/servei-de-rodalia-de-lleida/nomes-rodalia/",
+    "consulta": "2026-12-16T10:58:16+01:00",
+    "sha256": "51bf044a2d5847bcc9aba888883d017891cfdffe16db639b9106021e84c2c1d7",
+    "licencia": "Solo consulta. No se redistribuye el documento."
+  },
+  "servicios-regionales": {
+    "autor": "Generalitat de Catalunya",
+    "uso": "Tarifas de servicios regionales.",
+    "origen": "https://rodalies.gencat.cat/ca/tarifes/servei_regionals/",
+    "consulta": "2026-12-16T10:52:09+01:00",
+    "sha256": "fbcdb822a3cf81e69ee6f368b0508bd48e3b2861bed4a1257b1c0b3372b6b86b",
+    "licencia": "Solo consulta. No se redistribuye el documento."
+  },
+  "murcia": {
+    "autor": "Renfe",
+    "uso": "Obras entre Murcia, Lorca y Águilas",
+    "origen": "https://www.renfe.com/es/es/cercanias/cercanias-murcia-alicante/horarios",
+    "consulta": "2026-12-16T11:34:06+01:00",
+    "sha256": "1b9ae6314a7cb7907dc761d00cc57c58c5633f7cd680e801bb4ea296c9b087df",
+    "licencia": "Solo consulta. No se redistribuye el documento."
+  },
+  "lorca": {
+    "autor": "Renfe",
+    "uso": "Plan alternativo por obras en la Región de Murcia",
+    "origen": "https://grupo.renfe.com/es/es/sala-de-prensa/noticias/2025/09/plan-transporte-c2-murcia",
+    "consulta": "2026-12-16T11:35:05+01:00",
+    "sha256": "0ef7ddf74df76488ef9404d06e04ef8eb8cd47d2b243227f773034c6b0f8ffd0",
+    "licencia": "Solo consulta. No se redistribuye el documento."
+  },
+  "cartagena": {
+    "autor": "Renfe",
+    "uso": "Intercity València Nord–Cartagena y obras de Torre-Pacheco",
+    "origen": "https://grupo.renfe.com/es/es/sala-de-prensa/noticias/2026/05/renfe-programa-1100-autobus-obras-linea-murcia-cartagena",
+    "consulta": "2026-12-16T11:26:29+01:00",
+    "sha256": "b9c7c8259bb69d07ac89c7485e42b3ef0b21e460ab35bec03b41689f1ca83444",
+    "licencia": "Solo consulta. No se redistribuye el documento."
+  },
+  "zafra": {
+    "autor": "Renfe",
+    "uso": "Restablecimiento de los servicios de Plasencia y Cáceres. Transbordo de los regionales de Madrid en Zafra.",
+    "origen": "https://grupo.renfe.com/es/es/sala-de-prensa/avisos/2026/agosto/renfe-restablece-dos-servicios-diarios-zafra-sevilla-septiembre-2026",
+    "consulta": "2026-12-16T11:35:29+01:00",
+    "sha256": "c0690241f2d4ad9c3934219eda8da5fe53bb2e4f9f5e72bc7faccd5396ade24b",
+    "licencia": "Solo consulta. No se redistribuye el documento."
+  }
+}

@@ -1,0 +1,78 @@
+# Cobertura nacional de Oniel
+
+El [seguimiento en directo](https://github.com/ebotiab/Oniel/issues/344) se apoya en este inventario y en las comprobaciones de publicación de [#357](https://github.com/ebotiab/Oniel/issues/357). El corte inicial fue el **16 de diciembre de 2026 a las 10:37:19**, hora de Madrid. La fecha de cada consulta figura en [fuentes.json](fuentes.json). El inventario sigue abierto.
+
+## Consulta rápida
+
+- [Corredores y secuencia de dependencias](criterios/ejes.tsv), [itinerarios por patrón](criterios/itinerarios.tsv) y [servicios temporalmente afectados](criterios/suspensiones.tsv).
+- [Fuentes y condiciones de uso](fuentes.json), [recortes de horarios y actas de producción](registro) e [historial de entregas](registro/entregas.tsv).
+- [Patrones por operador, sentido y paradas](registro/inicial/servicios.tsv) y [cruce del catálogo del Ministerio con la red de los gestores](registro/inicial/catálogo.tsv). Un código común facilita la búsqueda. Los extremos de una línea pueden haber cambiado desde la orden ministerial.
+- [Correspondencia con el visor](criterios/correspondencias.tsv), [justificación de los ejes revisados](criterios/revisiones.tsv), [códigos de paso](registro/inicial/anclajes.tsv) y [metros por eje](registro/inicial/ejes.tsv).
+
+Las cifras de [partida](registro/inicial/resumen.json) son una medición parcial de lo que ya estaba en el visor. No hay un porcentaje nacional. Los ejes en estudio pueden incluir tramos de uso pendiente de confirmar y no representan todo el ámbito.
+
+## Cómo repetir el contraste
+
+Se necesita un clon con la historia de los commits de las actas, Git y uv. Desde esta carpeta se ejecutan las pruebas y las dos fases del cálculo.
+
+```sh
+uv run --locked ruff check .
+uv run --locked ruff format --check .
+uv run --locked python -m unittest -v
+uv run --locked python control.py --solo-esperado
+uv run --locked python control.py --acta registro/inicio.json --acta registro/a2f9650.json
+```
+
+Durante la revisión de [#342](https://github.com/ebotiab/Oniel/issues/342), si aún no está el original de Renfe del día 16 en la rama del inventario, se puede obtener en otro directorio. Se pasa `--originales "$datos"` a cada orden de `control.py`. El lector exige la misma huella en ambos casos.
+
+```sh
+datos=$(mktemp -d)
+git fetch origin codex/342-refresco-renfe
+nombre=google_transit_av_ld_md_2026-12-16.zip
+git show "64bffa4ba8dc42e39848fa646edb5b6e9626e68b:backend/data/raw/renfe/$nombre" > "$datos/$nombre"
+uv run --locked python control.py --originales "$datos" --acta registro/inicio.json --acta registro/a2f9650.json
+```
+
+El directorio de resultados se elige con `--salida`. Las fechas se interpretan como días de servicio. `--fecha AAAA-MM-DD` cambia el corte para identificar fuentes y patrones caducados. No actualiza los originales ni alarga su vigencia.
+
+### Qué se espera
+
+La primera fase se ejecuta sin leer la API, las fichas, la instantánea ni los filtros de importación de Oniel. Usa los originales de los editores con las huellas fijadas en el manifiesto. En `salida/esperado/` quedan estos resultados.
+
+| Fichero | Qué permite comprobar |
+|---|---|
+| `tramos.tsv` y `catálogo.tsv` | Tramos del gestor, intervalos en metros, ejes, anchos y correspondencias con la Red Ferroviaria de Interés General. |
+| `patrones.json` y `servicios.tsv` | Operador, producto, sentido, paradas ordenadas, fuentes, números, fechas y secuencia de tramos físicos con sentido. La tabla resume el detalle del JSON. |
+| `calendarios.json` y `coincidencias.tsv` | Excepciones, grupos de fragmentos, números incompatibles el mismo día, coincidencias de horarios que pueden ser ofertas comerciales del mismo tren. |
+| `por-resolver.tsv`, `extremos-comunes.tsv` e `incidencias-de-red.tsv` | Patrones sin asignar, paradas fuera de orden, servicios caducados, alternativas paralelas y problemas de posición. |
+
+El lector expande todas las fechas de cada calendario semanal y aplica las altas y bajas, incluidos fines de semana y días sueltos. Un patrón agrupa operador, categoría y secuencia ordenada de paradas. Los productos de un mismo grupo y recorrido se conservan en su ficha. Los Avant tienen una única ficha en AV y MD. Los Intercity pendientes de determinar por dónde circulan siguen identificados como IC. Un número de tren puede aparecer en varios patrones de parada en distintos días.
+
+El camino de un tren se reconstruye con ejes y reglas explícitas de origen, destino y paradas intermedias. Las reglas sirven en los dos sentidos y pueden distinguir entrada en estación de paso por un baipás. La secuencia incluye los tramos sin parada. Una ruta sin regla, con salto o que no pasa en orden por las paradas queda pendiente. No se asigna automáticamente el camino más corto de la red.
+
+En los ficheros mixtos se clasifica cada servicio y se excluyen autobuses y Cercanías. Se conservan los regionales R11, R13, R14, R15, R16 y R17 y la RL2 de FGC. RG1, RT1, RT2, RL1, RL3 y RL4 se separan por ser servicios de cercanías. Las actas de recorte contienen los recuentos por clase. En el fichero de Rodalies hay 60 registros de la R16 sin suficientes paradas. No se les inventa un destino. En el Raiano de CP el cuadro oficial acredita la llegada a Badajoz que falta en el GTFS. Siguen abiertos el contraste de los TER por Portbou, las equivalencias de otros operadores autonómicos, los horarios de Ouigo posteriores al 12 de diciembre y la determinación de varias rutas en obras.
+
+### Qué estaba publicado
+
+En la segunda fase cada acta identifica el commit, la hora, la URL base, la longitud y la huella SHA-256 de los ficheros públicos consultados. El programa comprueba las huellas contra los bytes guardados en Git. También acepta una carpeta capturada con `acta.json` y todos los ficheros. La verificación del despliegue y de la API se documenta por separado en la entrega.
+
+En `salida/<commit>/` se generan las diferencias en ambos sentidos, las equivalencias de estaciones, los recorridos, el contraste geométrico y los errores de integridad. Se comprueba que las fichas tienen una secuencia continua, un único titular por tramo compartido y sumas por operador consistentes. El control devuelve un error ante una divergencia de huellas o de integridad. Los huecos del inventario se registran aunque no den un error de ejecución.
+
+Para contar una porción de vía se exige una revisión del eje, servicio identificado en ambos sentidos y coincidencia con el trazado completo de la ficha señalada. Los tramos de iguales extremos en la red del gestor quedan fuera de lo verificado hasta resolver cada paralelo. La medida usa la longitud del tramo de Adif, repartida proporcionalmente al trazado proyectado en ETRS89 / UTM 30N. El tramo de FGC parte del límite con Adif y se mide sobre su geometría de servicio. La longitud del Pertús del catálogo ministerial no basta para certificar su trazado.
+
+La comparación divide cada geometría en celdas de hasta 25 m. Se toma una celda entera si la distancia de su punto medio al trazado publicado más la mitad de la longitud geométrica de la celda es de 40 m o menos. La sección y las posiciones inicial y final en metros permiten unir intervalos compartidos. Cada plataforma cuenta una vez en el total, con independencia del número de servicios, sentidos o fichas. Es una cota conservadora. Un hueco puede deberse a un túnel, a la representación de dos vías o a una discrepancia real. No se completa por interpolación. Las distancias por eje no se suman directamente. El mapa por sí solo tampoco acredita los horarios.
+
+## Reutilización
+
+Los originales y derivados mantienen las condiciones de sus editores. [El manifiesto](fuentes.json) da la autoría, la procedencia, la fecha, la licencia y las huellas. Los datos técnicos son © Administrador de infraestructuras ferroviarias. La tabla legal está basada en datos de la [Agencia Estatal Boletín Oficial del Estado](https://www.boe.es/) y la Orden FOM/710/2015 consolidada a 19 de noviembre de 2022. La versión técnica de Adif es V68, octubre de 2026.
+
+Los horarios de Renfe Viajeros y Ferrocarrils de la Generalitat de Catalunya están bajo [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). El recorte de [SNCF Voyageurs](https://transport.data.gouv.fr/datasets/horaires-sncf) se distribuye bajo [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). La compilación de Iryo es ajena al operador, con licencia sobre la conversión y horarios de © Iryo. El original de Ouigo procede del Punto de Acceso Nacional. Los avisos y cuadros de simple consulta se citan sin redistribuirlos.
+
+Los dos programas de extracción reciben los originales sin modificar. El primero selecciona rutas, viajes y las tablas asociadas y devuelve un informe como los de `registro/recorte-*.json`. El segundo extrae las tres tablas de la orden.
+
+```sh
+uv run --locked python recortar.py rodalies original.zip regionales.zip
+uv run --locked python recortar.py fgc original-fgc.zip regionales-fgc.zip
+uv run --locked python recortar.py sncf original-sncf.zip internacionales.zip
+uv run --locked python ministerio.py orden.html catalogo.tsv
+```

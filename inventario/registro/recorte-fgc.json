@@ -1,0 +1,106 @@
+{
+  "original": "974a6b9619cd65bf87bca568abfc16bad70691a1bbb43b9afa725106cf1db6c2",
+  "extracto": "952861365fe640baea8ae33d4b8d70710a40e7ab633d93135e4ddc8f1373f7a3",
+  "selección": [
+    {
+      "criterio": "cercanías",
+      "servicio": "R5",
+      "viajes": 857
+    },
+    {
+      "criterio": "cercanías",
+      "servicio": "R50",
+      "viajes": 42
+    },
+    {
+      "criterio": "cercanías",
+      "servicio": "R53",
+      "viajes": 25
+    },
+    {
+      "criterio": "cercanías",
+      "servicio": "R6",
+      "viajes": 874
+    },
+    {
+      "criterio": "cercanías",
+      "servicio": "R60",
+      "viajes": 42
+    },
+    {
+      "criterio": "cercanías",
+      "servicio": "R63",
+      "viajes": 32
+    },
+    {
+      "criterio": "cercanías",
+      "servicio": "RL1",
+      "viajes": 56
+    },
+    {
+      "criterio": "cercanías",
+      "servicio": "S1",
+      "viajes": 2136
+    },
+    {
+      "criterio": "cercanías",
+      "servicio": "S2",
+      "viajes": 2131
+    },
+    {
+      "criterio": "cercanías",
+      "servicio": "S3",
+      "viajes": 715
+    },
+    {
+      "criterio": "cercanías",
+      "servicio": "S4",
+      "viajes": 664
+    },
+    {
+      "criterio": "cercanías",
+      "servicio": "S8",
+      "viajes": 941
+    },
+    {
+      "criterio": "cercanías",
+      "servicio": "S9",
+      "viajes": 42
+    },
+    {
+      "criterio": "otro modo",
+      "servicio": "FV",
+      "viajes": 2298
+    },
+    {
+      "criterio": "otro modo",
+      "servicio": "L12",
+      "viajes": 3241
+    },
+    {
+      "criterio": "otro modo",
+      "servicio": "L6",
+      "viajes": 2630
+    },
+    {
+      "criterio": "otro modo",
+      "servicio": "L7",
+      "viajes": 3002
+    },
+    {
+      "criterio": "otro modo",
+      "servicio": "L8",
+      "viajes": 1590
+    },
+    {
+      "criterio": "otro modo",
+      "servicio": "MM",
+      "viajes": 608
+    },
+    {
+      "criterio": "regional",
+      "servicio": "RL2",
+      "viajes": 30
+    }
+  ]
+}
