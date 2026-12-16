@@ -381,6 +381,7 @@ async def _insert_services(
     service_dates: list[tuple[Any, ...]] = []
     stops: list[tuple[Any, ...]] = []
     passes: list[tuple[Any, ...]] = []
+    later_passes: list[tuple[Any, ...]] = []
     for plan in plans:
         dates = sorted(feed.service_dates.get(plan.trip.service_id, set()))
         if not dates:
@@ -424,21 +425,24 @@ async def _insert_services(
             )
             for c, st in zip(calls, trip.stop_times, strict=True)
         )
-        passes.extend(
-            (
-                dataset_id,
-                trip.trip_id,
-                p.segment_id,
-                p.kind,
-                p.enter_s,
-                p.exit_s,
-                p.enter_margin_s,
-                p.exit_margin_s,
-                p.km_increasing,
-                p.basis,
-            )
-            for p in plan.passes
-        )
+        for first_pass in plan.passes:
+            for ordinal, p in enumerate(first_pass.visits, 1):
+                row = (
+                    dataset_id,
+                    trip.trip_id,
+                    p.segment_id,
+                    p.kind,
+                    p.enter_s,
+                    p.exit_s,
+                    p.enter_margin_s,
+                    p.exit_margin_s,
+                    p.km_increasing,
+                    p.basis,
+                )
+                if ordinal == 1:
+                    passes.append(row)
+                else:
+                    later_passes.append((*row, ordinal))
     # Los servicios primero: las otras tres tablas cuelgan de ellos.
     await conn.copy_records_to_table(
         "services",
@@ -487,19 +491,20 @@ async def _insert_services(
             "drop_off_type",
         ],
     )
-    await conn.copy_records_to_table(
-        "service_segment_passes",
-        records=passes,
-        columns=[
-            "dataset_id",
-            "service_id",
-            "segment_id",
-            "kind",
-            "enter_s",
-            "exit_s",
-            "enter_margin_s",
-            "exit_margin_s",
-            "km_increasing",
-            "basis",
-        ],
-    )
+    columns = [
+        "dataset_id",
+        "service_id",
+        "segment_id",
+        "kind",
+        "enter_s",
+        "exit_s",
+        "enter_margin_s",
+        "exit_margin_s",
+        "km_increasing",
+        "basis",
+    ]
+    await conn.copy_records_to_table("service_segment_passes", records=passes, columns=columns)
+    if later_passes:
+        await conn.copy_records_to_table(
+            "later_segment_passes", records=later_passes, columns=[*columns, "ordinal"]
+        )

@@ -143,3 +143,16 @@ def test_trains_with_different_numbers_are_not_joined(feed: GtfsFeed) -> None:
         if t.train_number in ("13079", "35079") and D1 in feed.service_dates[t.service_id]
     )
     assert running == [("13079", "Jaén", hm(7, 18)), ("35079", "Jaén", hm(7, 3))]
+
+
+def test_dos_variantes_no_crean_una_inversion_inexistente() -> None:
+    # La hora de Sant Vicent en la segunda oferta es anterior a la de Novelda
+    # en la primera. Ninguna llega a Novelda después de pasar por Sant Vicent.
+    main = trip("1", "14123", ("Elda", hm(8, 36)), ("Novelda", hm(8, 46)), ("Alicante", hm(9, 13)))
+    early = trip(
+        "2", "14123", ("Novelda", hm(8, 22)), ("Sant Vicent", hm(8, 45)), ("Alicante", hm(8, 57))
+    )
+    for variants in ([main, early], [early, main]):
+        original, stops = merge_stop_times(variants)
+        assert original == main
+        assert [s.stop_id for s in stops] == ["Elda", "Novelda", "Alicante"]

@@ -146,3 +146,5 @@ Entre el 8 y el 10 de noviembre de 2026 se fusionaron catorce PR, una por tarea:
 - **16 de diciembre de 2026 · #370.** Los ocho Avant de refuerzo entre Madrid y Ciudad Real de los días 15 y 16 se cuentan por Alcázar de San Juan y Manzanares, en los dos sentidos. El [apartado de diciembre](datos.md#el-fichero-del-16-de-diciembre-de-2026) distingue el autobús a Puertollano y detalla la diferencia de ocho minutos entre el plan y el horario del 35824.
 
 - **16 de diciembre de 2026 · #379.** La línea de alta velocidad de Barcelona a Figueres sigue el eje de Adif bajo un túnel al norte de Girona. La ficha de un tramo que usa más de un plano cita cada uno de ellos, aunque el cambio esté entre dos estaciones.
+
+- **16 de diciembre de 2026 · #386.** La ficha del tramo muestra la ida y la vuelta de un tren que invierte la marcha. La simulación contrasta cada intervalo por separado y cuenta una vez el tren. [Pasos e itinerarios](datos.md#pasos-de-ida-y-vuelta-por-el-mismo-tramo) y [ejemplo de Plasencia](simulacion.md#cómo-se-decide-si-un-tren-está-afectado).

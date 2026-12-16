@@ -36,7 +36,7 @@ Reglas, en lenguaje llano:
 from __future__ import annotations
 
 from collections.abc import Mapping, Sequence
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from typing import Literal
 
 from oniel.domain.station_closures import STATION_CLOSURES
@@ -156,6 +156,12 @@ class SegmentPass:
     exit_margin_s: float
     km_increasing: bool | None
     basis: str
+    #: Si invierte la marcha, el tren vuelve a ocupar el tramo en otro intervalo.
+    later_passes: tuple[SegmentPass, ...] = ()
+
+    @property
+    def visits(self) -> tuple[SegmentPass, ...]:
+        return (self, *self.later_passes)
 
     @property
     def earliest_s(self) -> float | None:
@@ -258,7 +264,12 @@ def resolve_passes(
             i = j
             continue
         for p in _leg_passes(a, b, ordered, unknown_between, bypasses, link_far_node):
-            passes.setdefault(p.segment_id, p)
+            # Las parejas de paradas están en orden de circulación. Se conserva
+            # cada intervalo por separado para no incluir el tiempo de inversión.
+            first = passes.get(p.segment_id)
+            passes[p.segment_id] = (
+                p if first is None else replace(first, later_passes=(*first.later_passes, p))
+            )
         i = j
     own = [passes.pop(s.id) for s in ordered if s.id in passes]
     return [*own, *passes.values()], resolution

@@ -630,7 +630,7 @@ En ambos sentidos el directo Málaga-María Zambrano – Granada recorre once tr
 | 12/11 | 5.124 | 66.483 | 43.622 | 81.581 → 81.587 |
 | 17/11 | 5.057 | 62.847 | 42.820 | 80.458 → 80.464 |
 
-Se cotejaron las identidades dentro de cada edición, además de la secuencia, código, llegada, salida y permisos de cada parada. Cambian seis pasos por edición, todos estimados en viajes existentes. Hay un solo paso por viaje y tramo. El 20/11, con el ZIP del 17/11, pasan hacia Granada los 08815, 08835 y 08855, y hacia Málaga los 08915, 08935 y 08955. En los tres tramos desde Málaga pasan 49 trenes de Renfe y en el brazo de Santa Ana, 43. En los siete hacia Granada pasan 24 y entre Santa Ana y Bobadilla, 18.
+Se cotejaron las identidades dentro de cada edición, además de la secuencia, código, llegada, salida y permisos de cada parada. Cambian seis pasos por edición, todos estimados en viajes existentes. En este enlace hay un solo paso por viaje y tramo. El 20/11, con el ZIP del 17/11, pasan hacia Granada los 08815, 08835 y 08855, y hacia Málaga los 08915, 08935 y 08955. En los tres tramos desde Málaga pasan 49 trenes de Renfe y en el brazo de Santa Ana, 43. En los siete hacia Granada pasan 24 y entre Santa Ana y Bobadilla, 18.
 
 El 08815 sale de Málaga a las 09:20, para en Antequera AV de 09:46 a 09:48 y en Loja de 10:14 a 10:16, y llega a Granada a las 10:43. El 08915 sale de Granada a las 07:36, para en Loja de 07:56 a 07:58 y en Antequera AV de 08:25 a 08:27, y llega a Málaga a las 09:05. El 08275 de Sevilla a Granada para en Santa Ana de 09:16 a 09:20 y en Antequera AV de 09:28 a 09:30, con cero pasos por la 014. En los tres se permite subir en origen, subir y bajar en las intermedias y bajar en destino. [Horarios completos](planes/enlace-gobantes-bobadilla.md#qué-trenes-deben-pasar-por-el-enlace)
 
@@ -1000,7 +1000,7 @@ Verificación:
 
 **Lo que enseña el comparador.** De Madrid-Puerta de Atocha a Albacete-Los Llanos da tres recorridos: por Alcázar de San Juan, 277,6 km y 1 h 46 min estimados sin paradas; por Cuenca, 313,6 km y 1 h 5 min; y un tercero por Ciudad Real y Manzanares hasta Alcázar, de 415,2 km. A Alicante-Terminal, el de alta velocidad entero mide 478,4 km y tarda 1 h 42 min; sale el segundo, porque el más corto (442,5 km, 2 h 23 min) junta la línea convencional hasta Albacete con la alta velocidad desde allí. El comparador une líneas sin mirar el ancho de vía (`docs/simulacion.md`, «Qué no mide»), y aquí se nota: ese primer recorrido cambia de ancho en Albacete. Junto al recorrido por Cuenca desde Madrid-Puerta de Atocha dice «Ningún tren directo» aunque hay alguno: los que salen de Atocha no cuentan en el primer trecho de la línea de Sevilla, cuyo filtro exige parar en Córdoba. Casi todos salen de Madrid-Chamartín, y desde allí el comparador sí los cuenta (#168): 321,3 km y 1 h 11 min a Albacete-Los Llanos, con 18 trenes directos el día de referencia, y 486,2 km y 1 h 47 min a Alicante-Terminal, con 16.
 
-**Un tren que entra en Alicante y vuelve a salir.** Los trenes de Madrid a Murcia que paran en Alicante recorren dos veces el trecho de Monforte del Cid a Alicante, porque la estación es término. Oniel guarda un paso por tramo y tren, el de entrada: en ese tramo cuentan una vez.
+**Un tren que entra en Alicante y vuelve a salir.** Los trenes de Madrid a Murcia que paran en Alicante recorren dos veces el trecho de Monforte del Cid a Alicante, porque la estación es término. Cada uno cuenta una vez. La ficha y la simulación distinguen el paso de entrada del de salida.
 
 **Señalización.** El mapa 4 dibuja el trazo de BCA en toda la línea, sin decir nada del mando. La protección cambia: entre la bifurcación y Albacete, el símbolo de «ERTMS N1» con el de «ASFA - AV»; entre La Encina y Villena A.V., y otra vez junto a la bifurcación de Murcia, el de «ERTMS N2». Entre Albacete y La Encina no dibuja ningún símbolo y no dice dónde cambia, así que esos tres tramos, de Albacete a Las Chozas, llevan `sin_dato_publicado`. Wikipedia dice que de Albacete a Alicante solo hay nivel 2 y las vías de OSM llevan `railway:etcs=2` en toda la relación, también donde el mapa dibuja nivel 1: se declara lo que dibuja el mapa.
 
@@ -2913,6 +2913,28 @@ La línea de Jaén trajo un valor nuevo, `blau`: el mapa rotula «BLAU ctc», co
 
 **Cómo se revisa.** La Declaración se actualiza varias veces al año y la del ejercicio siguiente se publica con meses de antelación. Al revisar: descargar los mapas de la edición vigente a `raw/adif/` con la fecha, registrar la fuente nueva, releer el mapa 4 sobre las líneas cargadas y poner al día `value`, `source_id` y `checked_on` de las secciones. `oniel-data validate` falla si algún tramo de una línea cargada se queda sin alguno de los tres, si un valor no es de los admitidos o si una sección no cita su fuente y su fecha.
 
+## Pasos de ida y vuelta por el mismo tramo
+
+El 16/12/2026 se repasaron las inversiones de marcha en los horarios conservados. En la edición de referencia del viernes 18, los 12 trenes que usan el acceso a Plasencia hacen 22 pasadas. Entre las bifurcaciones de San Esteban y El Chaparral lo recorren dos veces el 17018 y el 17021. Ambos entran en Plasencia por San Esteban y regresan a la convencional por el mismo sitio. La secuencia de paradas de Renfe en Monfragüe, Plasencia y Mirabel, en ambos sentidos, permite distinguirlos de los que siguen hacia Cañaveral. Se usa la longitud del ramal hasta San Esteban en cada sentido para repartir los minutos hasta las paradas del otro lado de la bifurcación.
+
+La siguiente tabla cuenta trenes de todos los operadores con horario disponible en la referencia del 18 de diciembre. Las últimas cifras se refieren a los registros de las ediciones almacenadas, con una fila adicional por combinación de edición, viaje y tramo que tiene vuelta. Un tren puede estar en varias filas de la tabla y en varias ediciones.
+
+| Tramo | Trenes el día 18 | De ellos, con dos pasadas | Vueltas en todas las ediciones |
+|---|---:|---:|---:|
+| Monforte del Cid AV – Alicante | 52 | 6 | 73 |
+| Córdoba – bifurcación Málaga | 142 | 20 | 165 |
+| Plasencia – San Esteban | 12 | 10 | 339 |
+| El Chaparral – San Esteban | 10 | 2 | 46 |
+| Monfragüe – El Chaparral | 18 | 2 | 46 |
+| Aljucén – Mérida | 22 | 8 | 279 |
+| Santa Justa – Los Naranjos | 32 | 2 | 14 |
+
+**Cómo se descartan las falsas vueltas.** Las paradas en Córdoba, Sevilla-Santa Justa y La Palma del Condado de los Intercity 02375 y 02494 identifican los trenes que usan el cambiador de Majarabique. Desde allí el acceso de ancho ibérico de la 400 y el ramal de Huelva confluyen en Los Naranjos. Se asigna a estos trenes la entrada y la salida por la 400. La alta velocidad entre Majarabique y Santa Justa queda en 85 trenes el día 18, dos menos. Se conservan ambos en el tramo de alta velocidad al norte del cambiador. El 06011 de Iryo cambia en Atocha de la línea de Sevilla a la de Barcelona. Recorre el acceso de la 050 hacia Vallecas una vez.
+
+**Paradas incompatibles.** Para los trenes 14123 y 38123, una variante del fichero de Renfe de diciembre sitúa el paso por Novelda a las 8:22 y el de Sant Vicent a las 8:45. La variante más larga que empieza el 15 de diciembre lleva Elda a las 8:36 y Novelda a las 8:46. Insertar Sant Vicent a las 8:45 situaría la parada entre Elda y Novelda y produciría un retroceso ficticio. Una parada adicional solo se incorpora si conserva el orden de las compartidas. Se mantiene la variante más larga y se retira de esa combinación la parada de Sant Vicent.
+
+Véase [cómo se simula el cierre](simulacion.md#cómo-se-decide-si-un-tren-está-afectado) entre dos pasadas.
+
 ## Modelo de datos
 
 Pensado para añadir líneas, operadores y medios de transporte sin rehacer la aplicación.
@@ -2930,6 +2952,7 @@ Pensado para añadir líneas, operadores y medios de transporte sin rehacer la a
 - `datasets`: un conjunto de datos por fichero de horarios importado, con su fuente, su operador, el fichero, su SHA-256, el día de descarga (`retrieved_on`), los días que cubre (`valid_from`, `valid_to`) y cuándo se importó. El id es legible: la fuente y el día de descarga (`renfe-gtfs-av-ld-md-2026-11-08`).
 - `services`, `service_dates`, `service_stops`: horarios por tren y día, con el operador y el conjunto de datos del que salen (`dataset_id`, que forma parte de la clave). Cada viaje del GTFS se guarda una sola vez por conjunto aunque recorra varias líneas, y el mismo viaje puede estar en varios conjuntos.
 - `service_segment_passes`: el paso de cada tren por cada tramo, precalculado con las reglas de simulación, línea a línea y por conjunto de datos. Un tren que cambia de línea tiene pasos en cada una solo entre las paradas que le corresponden.
+- `later_segment_passes` guarda cada paso posterior del mismo tren por el mismo tramo, en orden, con sus propios tiempos y sentido. La primera pasada sigue en `service_segment_passes`. Así los recuentos de trenes por tramo conservan una fila por viaje. La API solo añade `later_passes` cuando hay más de una pasada.
 - `annotations`: anotaciones de red (las interrupciones del servicio y los proyectos), con su tipo, su estado, su alcance (de un nodo a otro de una línea, un nodo o una geometría propia), sus fechas, el título o el motivo, los hitos fechados (`milestones`, una lista en JSON), las fuentes y el día de la última comprobación. Los tramos afectados no se guardan: salen del orden de los dos nodos en `line_nodes`, de modo que reimportar la red no las deja huérfanas. El tipo y el estado son texto y los comprueba la importación contra los tipos declarados, así que un tipo nuevo no necesita migración. Sustituye a la tabla `interruptions`, que la migración `0007` traslada y retira.
 - `import_runs`: historial de importaciones con estadísticas.
 

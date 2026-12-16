@@ -109,6 +109,7 @@ EXTREMADURA_RULES = {
 #: La alta velocidad Madrid – Sevilla tiene además las de los AVE que no paran en Madrid: los de
 #: Barcelona entran por la bifurcación Los Gavilanes y los de Valencia, por la de Yeles.
 AWAY_RULES = {
+    "huelva-con-parada-en-santa-justa": 4,
     "barcelona-cordoba-sin-parar-en-madrid": 8,
     "barcelona-ciudad-real-sin-parar-en-madrid": 8,
     "valencia-ciudad-real-sin-parar-en-madrid": 4,
@@ -640,6 +641,7 @@ def test_validate_reports_the_rules_and_no_problems() -> None:
             "madrid-tudela-por-plasencia-de-jalon": 53,
             "zaragoza-huesca": 11,
             "barcelona-andalucia-con-parada-en-madrid": 0,
+            "barcelona-ciudad-real-por-atocha": 0,
             "barcelona-cordoba-por-valencia": 14,
         },
         # los trenes que recorren la línea de Valencia sin parar en Cuenca ni en Requena-Utiel
@@ -673,7 +675,8 @@ def test_validate_reports_the_rules_and_no_problems() -> None:
         # antiguo no tienen reglas
         MADRID_PLASENCIA_SPEC.name: {
             "a-plasencia-desde-navalmoral": 37,
-            "a-plasencia-desde-monfrague": 59,
+            "a-plasencia-desde-monfrague": 46,
+            "plasencia-entre-monfrague-y-mirabel": 13,
         },
         LAV_BADAJOZ_SPEC.name: {
             "desde-plasencia-tras-navalmoral": 37,
@@ -788,7 +791,10 @@ def test_validate_reports_the_rules_and_no_problems() -> None:
         TARRAGONA_BARCELONA_SPEC.name: ["por-vilafranca-diciembre-2026"],
         CONV_SPEC.name: list(REFUERZOS_DICIEMBRE),
         MZCR_SPEC.name: list(REFUERZOS_DICIEMBRE),
-        BCN_SPEC.name: ["barcelona-andalucia-con-parada-en-madrid"],
+        BCN_SPEC.name: [
+            "barcelona-andalucia-con-parada-en-madrid",
+            "barcelona-ciudad-real-por-atocha",
+        ],
         LAV_VALENCIA_SPEC.name: ["madrid-murcia-sin-parada"],
         LAV_ALICANTE_SPEC.name: ["albacete-elche-sin-alicante", "madrid-murcia-sin-parada"],
         LAV_MURCIA_SPEC.name: ["albacete-elche-sin-alicante", "madrid-murcia-sin-parada"],

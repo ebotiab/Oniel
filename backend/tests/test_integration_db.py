@@ -90,6 +90,7 @@ EXTREMADURA_RULES = {
 MALAGA_RULES = {"madrid-malaga-sin-paradas": 13}
 CADIZ_RULES = {"madrid-sevilla-sin-paradas": 18, "madrid-jerez-sin-paradas": 5}
 AWAY_RULES = {
+    "huelva-con-parada-en-santa-justa": 4,
     "barcelona-cordoba-sin-parar-en-madrid": 8,
     "barcelona-ciudad-real-sin-parar-en-madrid": 8,
     "valencia-ciudad-real-sin-parar-en-madrid": 4,
@@ -346,7 +347,8 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
     assert gtfs1["lines"][MADRID_PLASENCIA]["passes"] == {"estimado": 2051, "publicado": 582}
     assert gtfs1["lines"][MADRID_PLASENCIA]["route_overrides"] == {
         "a-plasencia-desde-navalmoral": 37,
-        "a-plasencia-desde-monfrague": 59,
+        "a-plasencia-desde-monfrague": 46,
+        "plasencia-entre-monfrague-y-mirabel": 13,
     }
     assert gtfs1["lines"][LAV_BADAJOZ]["trips"] == 330
     # 2.310 estimados cuando los que entran en Mérida contaban también en la curva de la
@@ -665,6 +667,7 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
     renfe_passes += 172 + 996  # interior de la 122 y acceso salmantino
     renfe_passes += 153 * 8  # los mismos 153 regionales en los ocho tramos del nuevo acceso
     renfe_passes += 141 + 48 + 36  # Pamplona–Altsasu y su enlace hacia Vitoria
+    renfe_passes -= 4  # Intercity de Huelva en Santa Justa por la 400 y el cambiador
     assert (
         c["service_segment_passes"] == renfe_passes + 306 + 128 + 420 + 35 + 268 + 86 + 51 + 40 + 5
     )
@@ -2275,7 +2278,9 @@ async def test_segment_counts_are_split_by_operator(client: httpx.AsyncClient) -
     # Granada, que van y vuelven por el tramo y cuentan una vez
     assert split[f"{LAV}:cordoba:bif-malaga"] == {"renfe": 134, "ouigo": 12}
     assert split[f"{LAV}:bif-malaga:majarabique"] == {"renfe": 83, "ouigo": 6}
-    assert split[f"{LAV}:majarabique:sevilla-santa-justa"] == {"renfe": 81, "ouigo": 6}
+    # Los dos Intercity que paran en Santa Justa pasan por Los Naranjos
+    # y el cambiador. En este último tramo de la 010 ya no se les atribuye paso.
+    assert split[f"{LAV}:majarabique:sevilla-santa-justa"] == {"renfe": 79, "ouigo": 6}
     lav = [by for s, by in split.items() if s.startswith(f"{LAV}:")]
     assert len(lav) == 13 and all(set(by) == {"renfe", "ouigo"} for by in lav)
     # los 6 Ouigo de Málaga siguen por la línea de Córdoba a Málaga; a Granada solo va Renfe
@@ -2518,6 +2523,39 @@ async def test_la_842_exige_evidencia_del_dia_aunque_coincida_el_viaje(
         if acreditado:
             assert paso["enter"] == esos["04384"]["exit"]
         assert "por el enlace de Conxo" not in paso["basis"]
+
+
+async def test_dos_pasadas_separadas_en_plasencia(client: httpx.AsyncClient) -> None:
+    """La vuelta ocupa otra franja. El tren solo suma uno aunque coincidan ambas."""
+    segment = "lav-plasencia-badajoz:plasencia:bif-san-esteban"
+    day = "2026-11-20"
+    r = await client.get(f"/api/segments/{segment}/services", params={"date": day})
+    assert r.status_code == 200
+    data = r.json()
+    assert len(data["passes"]) == sum(data["counts"].values())
+    (first,) = [p for p in data["passes"] if p["service"]["train_number"] == "17018"]
+    (later,) = first["later_passes"]
+    assert (first["enter"], first["exit"], first["km_increasing"]) == ("22:36", "22:43", False)
+    assert (later["enter"], later["exit"], later["km_increasing"]) == ("22:46", "22:50", True)
+    assert later["direction_label"] != first["direction_label"]
+    for start, end, status, interval in [
+        ("22:30", "22:43", "afectado_estimado", first),
+        ("22:43", "22:46", "no_afectado", first),
+        ("22:46", "22:55", "afectado_estimado", later),
+        ("22:30", "22:55", "afectado_estimado", first),
+    ]:
+        answer = await client.post(
+            "/api/simulations/closure",
+            json={"segment_id": segment, "date": day, "start": start, "end": end},
+        )
+        assert answer.status_code == 200
+        items = answer.json()["items"]
+        assert len(items) == len(data["passes"])
+        (chosen,) = [i for i in items if i["service"]["train_number"] == "17018"]
+        assert chosen["status"] == status
+        assert chosen["enter"] == interval["enter"]
+        assert chosen["direction_label"] == interval["direction_label"]
+        assert "Paso 2." in chosen["explanation"]
 
 
 async def test_segment_services_on_a_weekday(client: httpx.AsyncClient) -> None:

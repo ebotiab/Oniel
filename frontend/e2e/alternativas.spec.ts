@@ -89,9 +89,10 @@ test.describe('Tramos sin otro camino', () => {
     // los de Málaga, los de Algeciras, los de Granada y los de Almería son grupos distintos: unos
     // llegan a Málaga, otros dejan la red cargada en Antequera-Santa Ana y los demás llegan a
     // Granada o siguen hacia Moreda; los de Cádiz siguen por la línea de Sevilla a Cádiz
-    // Con los trenes de Iryo y los de Huelva son 14 grupos, una vez terminados los dos
-    // grupos de Intercity desviados por Manzanares.
-    await expect(grupos).toHaveCount(14)
+    // Los cuatro de Huelva dejan la vía de alta velocidad en Majarabique,
+    // también los dos que paran en Santa Justa antes de seguir a Huelva.
+    await expect(grupos).toHaveCount(13)
+    await expect(grupos.filter({ hasText: '4 trenes entre Madrid-Puerta de Atocha y Cambiador de Majarabique' })).toHaveCount(1)
     await expect(grupos.first()).toHaveText(
       '45 trenes entre Madrid-Puerta de Atocha y Sevilla-Santa Justa: otro camino por la línea convencional Madrid – Alcázar de San Juan – Córdoba y la línea de alta velocidad Madrid – Sevilla, 97 km y 1 h 46 min más (567,3 km en vez de 470,3).',
     )
@@ -117,8 +118,10 @@ test.describe('Tramos sin otro camino', () => {
     await expect(page.getByTestId('tramo-operadores-no-oficiales')).toContainText('Iryo')
     await page.getByTestId('mas-detalle').locator('summary').click()
     const grupos = page.getByTestId('tramo-alternativa-detalle').locator('li')
-    // desde la línea de Sevilla a Huelva, los 2 Intercity de Madrid a Huelva que paran en Santa Justa son un grupo aparte
-    await expect(grupos).toHaveCount(9)
+    // Los dos Intercity que paran en Santa Justa cambian de ancho en el mismo
+    // punto que los que siguen a Huelva sin entrar en la estación.
+    await expect(grupos).toHaveCount(8)
+    await expect(grupos.filter({ hasText: '4 trenes entre Madrid-Puerta de Atocha y Cambiador de Majarabique' })).toHaveCount(1)
     for (const grupo of await grupos.all()) await expect(grupo).toContainText('sin otro camino en las líneas cargadas.')
   })
 
@@ -215,7 +218,7 @@ test.describe('Tramos sin otro camino', () => {
     await expect(tramos.nth(0)).toContainText('Bifurcación Málaga-Alta Velocidad – Cambiador de Majarabique')
     await expect(tramos.nth(0)).toContainText('89 trenes')
     await expect(tramos.nth(1)).toContainText('Cambiador de Majarabique – Sevilla-Santa Justa')
-    await expect(tramos.nth(1)).toContainText('87 trenes')
+    await expect(tramos.nth(1)).toContainText('85 trenes')
     // al elegir un tramo se pinta en azul en el mapa y se despliega en el sitio
     const tramo = page.getByTestId('tramo-lav-madrid-sevilla:bif-malaga:majarabique')
     await tramo.click()
