@@ -160,6 +160,8 @@
 | `ign-frontera-portbou` | Límite estatal | IGN | CC BY 4.0 | 2026-12-16 |
 | `sncf-portbou-voies`, `sncf-portbou-regimen`, `sncf-portbou-vitesse`, `sncf-portbou-ancho`, `sncf-portbou-electrification`, `sncf-portbou-bloqueo`, `sncf-portbou-kvb` | Infraestructura y equipamiento de la 677000 | SNCF Réseau | ODbL 1.0 | 2026-12-16 |
 | `sncf-drr-2027-frontera` | Anexo 2.1, sección de Cerbère a Portbou | SNCF Réseau | Consulta | 2026-12-16 |
+| `cp-raiano`, `cp-linha-leste` | Días de circulación y horas del Regional Raiano | Comboios de Portugal | Consulta. Selección de datos de hecho de cuatro trenes | 2026-12-16 |
+| `ip-elvas-2027` | Distancia desde la frontera hasta Elvas | Infraestruturas de Portugal | Consulta | 2026-12-16 |
 | `fgc-rl2`, `fgc-trazado-rl2` | Viajes, paradas y trazado de la RL2 entre Lleida y La Pobla de Segur | FGC | CC BY 4.0 | 2026-12-16 |
 | `fgc-cuadro-rl2`, `fgc-consigna-lleida`, `fgc-velocidades` | Paradas facultativas, conexión con Adif y cuadro de velocidades | FGC | Consulta | 2026-12-16 |
 | `renfe-r11-2026-12` | Viajes de la R11 en el horario regional | Renfe Viajeros | CC BY 4.0 | 2026-12-16 |
@@ -233,6 +235,7 @@ Los operadores de trenes de cada línea se declaran en `operators` de su especif
 |---|---|---|---|
 | Renfe Viajeros (`renfe`) | todas las líneas salvo la de ancho estándar de Portbou, los baipases y los enlaces, incluidos Pamplona–Altsasu y su enlace hacia Vitoria, los seis Avant de la 014 y dos pasos fechados de AVE por la 842 | Cargados | `renfe-gtfs-av-ld-md`, CC BY 4.0 |
 | Ouigo España (`ouigo`) | LAV Madrid – Sevilla, LAV Córdoba – Málaga, LAV Madrid – Zaragoza – Barcelona, LAV Madrid – Cuenca – Valencia, LAV Albacete – Alicante, LAV Monforte del Cid – Murcia y LAV Madrid – Segovia – Valladolid | Histórico hasta el 12 de diciembre de 2026 | `ouigo-gtfs-nap`, licencia de datos abiertos del Ministerio de Transportes |
+| Comboios de Portugal (`cp`) | Badajoz – Frontera de Elvas | Cargados, producto Regional | `cp-raiano` y `cp-linha-leste`, solo los datos de los cuatro servicios |
 | FGC (`fgc`) | Lleida – La Pobla de Segur | Cargados, producto Regional de la RL2 | `fgc-rl2`, CC BY 4.0 |
 | SNCF Voyageurs (`sncf`) | LAV Barcelona – Girona – Figueres y sección internacional del Pertús, línea de Portbou en ancho estándar | Cargados, productos TGV y TER | `sncf-horarios-abiertos`, ODbL 1.0 |
 | Iryo (`iryo`) | LAV Madrid – Sevilla, LAV Córdoba – Málaga, LAV Madrid – Zaragoza – Barcelona, LAV Madrid – Cuenca – Valencia y LAV Albacete – Alicante | Cargados de una compilación no oficial (`timetable: "no_oficial"`) | `iryo-gtfs-no-oficial`, CC BY 4.0 solo sobre la compilación |
@@ -309,6 +312,7 @@ El [refresco de diciembre](#el-fichero-del-16-de-diciembre-de-2026) recoge las c
 | Portbou – frontera en ancho ibérico (Adif 270) | `portbou-iberico` | 1,1 km | 2 (1 compartido) | 1 (de vía única) | 37 de Renfe |
 | Portbou – frontera en ancho estándar (SNCF Réseau 677000) | `portbou-estandar` | 1,1 km | 2 (1 compartido) | 1 (de vía única) | 63 de SNCF (TER) |
 | Lleida – La Pobla de Segur (RL2) | `lleida-la-pobla` | 89,1 km | 19 (1 compartido) | 18 (de vía única) | Sin edición en noviembre. 34 de FGC en diciembre |
+| Badajoz – Frontera de Elvas (508) | `badajoz-elvas` | 5,3 km | 2 (1 compartido) | 1 (de vía única) | Sin edición en noviembre. Cuatro regionales diarios de CP en diciembre |
 | Baipás de Zaragoza (Adif 050; cuelga de la alta velocidad de Barcelona) | `baipas-zaragoza` | 20,7 km | 2 (los 2 compartidos) | 1 | 93 de Renfe (AVE), 10 de Ouigo y 22 de Iryo: los de la línea de Barcelona que no paran en Zaragoza |
 | Baipás de Lleida (Adif 050; cuelga de la misma línea) | `baipas-lleida` | 14,3 km | 2 (los 2 compartidos) | 1 | 201 de Renfe (AVE), 25 de Ouigo y 64 de Iryo: los que no paran en Lleida |
 | Enlace de Monforte del Cid (Adif 048; cuelga de la alta velocidad de Monforte del Cid a Murcia) | `enlace-monforte-del-cid` | 2,1 km | 2 (los 2 compartidos) | 1 (de vía única) | 91 de Renfe (72 Avant, 12 AVE y 7 AVLO) y 5 de Ouigo: los que paran en Alicante y siguen a Elche, Orihuela o Murcia, o vienen de allí |
@@ -321,7 +325,7 @@ El [refresco de diciembre](#el-fichero-del-16-de-diciembre-de-2026) recoge las c
 | Túnel de Atocha a Chamartín por Recoletos (Adif 900; cuelga de la alta velocidad de Madrid a Sevilla) | `enlace-atocha-chamartin` | 7,6 km | 4 (2 compartidos) | 3 | 315 (260 Regional y 55 Intercity): los que paran en Atocha Cercanías y en Chamartín |
 | Convencional Monfragüe – Cañaveral – Cáceres (Adif 500) | `monfrague-caceres` | 71,0 km | 5 (2 compartidos) | 4 (los 4 de vía única) | 12 (Regional) |
 
-En «compartidos» se cuentan los nodos que define otra línea. Son 62 especificaciones: 49 líneas, 2 baipases y 11 enlaces. Los dos baipases son líneas cortas que cuelgan de la alta velocidad de Barcelona; los once enlaces cuelgan de la convencional Madrid – Ávila – Valladolid, de la de Valencia a Alicante por Xàtiva, de la de Monforte del Cid a Murcia, de la de Venta de Baños a Burgos, de la de Plasencia a Badajoz, de la de Olmedo a Ourense, de la de Antequera a Granada, del Eje Atlántico, de Pamplona a Altsasu y de la de Madrid a Sevilla. Ninguno de los trece cuenta como línea en el visor (véanse «Los baipases de Zaragoza y de Lleida», «Cómo se cargó el enlace de Monforte del Cid» y «Cómo se cargaron los enlaces de Soto de Cerrato, de Aljucén a La Garrovilla y de Atocha a Chamartín»). Estos recuentos, las filas de la tabla y los de «Zonas» los comprueba `backend/tests/test_documentacion.py` contra las especificaciones de `backend/data/curated/`. La red suma 7.522,5 km y 381 estaciones. La longitud suma los tramos del visor y no es una medida de cobertura sobre un catálogo nacional. El fichero de Renfe del 17 de noviembre aporta 5.076 viajes distintos. Cada viaje puede recorrer varias líneas y se guarda una sola vez. Los párrafos siguientes describen las incorporaciones sucesivas.
+En «compartidos» se cuentan los nodos que define otra línea. Son 63 especificaciones: 50 líneas, 2 baipases y 11 enlaces. Los dos baipases son líneas cortas que cuelgan de la alta velocidad de Barcelona; los once enlaces cuelgan de la convencional Madrid – Ávila – Valladolid, de la de Valencia a Alicante por Xàtiva, de la de Monforte del Cid a Murcia, de la de Venta de Baños a Burgos, de la de Plasencia a Badajoz, de la de Olmedo a Ourense, de la de Antequera a Granada, del Eje Atlántico, de Pamplona a Altsasu y de la de Madrid a Sevilla. Ninguno de los trece cuenta como línea en el visor (véanse «Los baipases de Zaragoza y de Lleida», «Cómo se cargó el enlace de Monforte del Cid» y «Cómo se cargaron los enlaces de Soto de Cerrato, de Aljucén a La Garrovilla y de Atocha a Chamartín»). Estos recuentos, las filas de la tabla y los de «Zonas» los comprueba `backend/tests/test_documentacion.py` contra las especificaciones de `backend/data/curated/`. La red suma 7.527,9 km y 381 estaciones. La longitud suma los tramos del visor y no es una medida de cobertura sobre un catálogo nacional. El fichero de Renfe del 17 de noviembre aporta 5.076 viajes distintos. Cada viaje puede recorrer varias líneas y se guarda una sola vez. Los párrafos siguientes describen las incorporaciones sucesivas.
 
 - Madrid-Puerta de Atocha y Córdoba son comunes a la alta velocidad y a la convencional: la red forma un lazo Madrid–Córdoba con dos recorridos, el de alta velocidad (343,6 km) y el convencional (440,7 km).
 - Manzanares (de la convencional) y Ciudad Real (de la alta velocidad) son los extremos de la tercera línea, que cierra un segundo lazo: de Madrid a Ciudad Real hay 170,8 km por la alta velocidad y 260,5 km por la convencional hasta Manzanares (196,1 km) y la línea de Manzanares a Ciudad Real (64,4 km).
@@ -1416,7 +1420,7 @@ Con `aside` sobran cuatro reglas de recorrido, que se retiraron: las tres que ha
 
 El comparador permite pasar directamente de la línea de Madrid a la de Cáceres en Arroyo. Entre Mérida y Badajoz el camino por el enlace de Aljucén a La Garrovilla mide 58,9 km.
 
-Las demás conexiones a trazos son las líneas que no se cargan: de Cáceres a Valencia de Alcántara, de Badajoz a Elvas, de Mérida a Zafra y Sevilla y de Mérida a Ciudad Real por Cabeza del Buey y Puertollano.
+Las demás conexiones a trazos son las líneas que no se cargan: de Cáceres a Valencia de Alcántara, de Mérida a Zafra y Sevilla y de Mérida a Ciudad Real por Cabeza del Buey y Puertollano.
 
 **La vía paralela entre La Garrovilla y la bifurcación San Nicolás.** En ese trecho la vía nueva de la línea 026 corre junto a la vía antigua de la línea 520, sin electrificar, en la que están los apeaderos. Oniel las enseña como una sola línea: Garrovilla-Las Vegas, Montijo, Montijo-El Molino y Guadiana son nodos de la línea de alta velocidad, y los trenes que paran en ellos cuentan en sus tramos. La descripción de la línea lo dice. No se distingue qué tren va por cada vía.
 
@@ -1783,6 +1787,16 @@ Verificación:
 **Interrupciones.** El 18 de noviembre de 2026, con la hora de página 15:57, ni el estado de la red ni los avisos de Adif anuncian ninguna en esta línea; los tres avisos de Cataluña son de otras líneas de Rodalies (`raw/interrupciones/consultas_2026-11-18_barcelona_portbou.json`).
 
 **Lo que queda a trazos.** La línea del Maresme, desde Maçanet-Massanes hacia Blanes, Mataró y Barcelona.
+
+## De Badajoz a la frontera de Elvas
+
+La línea 508 continúa la ruta hacia Portugal a partir de Badajoz. La estación (37606) es la misma a la que llegan los trenes de Madrid y Mérida. El extremo opuesto, en el límite internacional (37610), es una referencia de la vía. El Raiano lo cruza sin parar. Para no duplicar la estación, la 508 comparte el nodo de la 026.
+
+El tramo `045080010` de Adif V68 mide 5.322 m entre los puntos kilométricos 512,3 y 517,6. Su geometría da 5.326 m en el mapa. Se usa la longitud de referencia del gestor español. Los mapas de la Declaración sobre la Red de 2026 indican vía única de ancho ibérico sin electrificar, máximo de 120 km/h, ASFA y bloqueo telefónico sin control de tráfico centralizado. La primera adenda de 2027 de Infraestruturas de Portugal (página 22) sitúa Elvas a 10,715 km de la frontera. El mismo documento da 5,382 km del lado español, 60 m más que Adif. La distancia hasta Elvas permite estimar el paso por el límite en cada sentido. La parte portuguesa queda fuera del mapa y del recuento de kilómetros.
+
+El [horario fechado de CP](https://www.cp.pt/info/documents/d/cp/comboios-regionais-linha-leste-badajoz?download=true), vigente desde el 13 de diciembre de 2026, recoge las llegadas a Badajoz de los trenes 481 y 485 a las 12:55 y 17:31 y las salidas de los trenes 482 y 486 a las 14:09 y 19:41 en hora peninsular española. Prevalece sobre la página sin fecha, que difiere en uno y cinco minutos. El [GTFS portugués](https://publico.cp.pt/gtfs/gtfs.zip) contiene los calendarios y las horas de Elvas, pero omite Badajoz. La selección diaria del 13 de diciembre de 2026 al 11 de diciembre de 2027 da 364 días y 1.456 circulaciones.
+
+El [catálogo de Portugal](https://nap-portugal.imt-ip.pt/nap/multimodalsupplydetail/176) no declara una licencia de reutilización. Solo se anotan los hechos de estos cuatro trenes y las huellas de los documentos consultados el 16 de diciembre. El fichero propio conserva la cabecera de Entroncamento y Elvas, la primera estación al cruzar la frontera, sin reproducir las paradas interiores de Portugal. Las horas portuguesas se convierten a la hora de Madrid. Antes del 13 de diciembre la ficha indica que falta el horario de CP.
 
 ## La RL2 de Lleida a La Pobla de Segur
 

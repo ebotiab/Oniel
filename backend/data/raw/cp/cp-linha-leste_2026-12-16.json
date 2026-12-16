@@ -1,0 +1,19 @@
+{
+  "fuente": "cp-linha-leste",
+  "consulta": "2026-12-16T11:23:48+01:00",
+  "pagina": 1,
+  "original": "https://www.cp.pt/info/documents/d/cp/comboios-regionais-linha-leste-badajoz?download=true",
+  "sha256": "9cd9c07d594740d1acd42118509090dfc15e25d604830086d889eacbd01e68cf",
+  "datos": {
+    "vigente_desde": "2026-12-13",
+    "zona": "Europe/Madrid",
+    "llegadas": {
+      "481": "12:55",
+      "485": "17:31"
+    },
+    "salidas": {
+      "482": "14:09",
+      "486": "19:41"
+    }
+  }
+}

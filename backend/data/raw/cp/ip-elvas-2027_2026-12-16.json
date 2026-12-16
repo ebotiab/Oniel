@@ -1,0 +1,11 @@
+{
+  "fuente": "ip-elvas-2027",
+  "consulta": "2026-12-16T20:47:11+01:00",
+  "pagina": 22,
+  "original": "https://servicos.infraestruturasdeportugal.pt/sites/default/files/1%C2%AA%20Adenda%20Diretorio%20da%20Rede%202027_signed.pdf",
+  "sha256": "652ec8ee1b95e2f11a53c1bc85781b0d87fb2af3aa22911411c03672c15e657e",
+  "datos": {
+    "desde_elvas_km": 10.715,
+    "desde_badajoz_km": 5.382
+  }
+}

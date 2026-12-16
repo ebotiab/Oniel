@@ -183,10 +183,16 @@ def test_graph_joins_the_lines_at_their_shared_nodes(graph: Graph, network: Red)
             + 3  # dos tramos de la 620 y uno de la 630
             + 2  # vías de distinto ancho de Portbou al límite internacional
             + 18  # la RL2 desde Lleida-Pirineus hasta La Pobla, incluido el cambio de gestor
+            + 1  # la 508 desde Badajoz a la frontera con Portugal
         )
     )
     # un nodo común a dos líneas es uno solo, con un kilómetro en cada una
     assert len(graph.nodes) == len({n.id for n in network.nodes})
+    assert {e.line_id for e in graph.edges_at("badajoz")} == {
+        "lav-plasencia-badajoz",
+        "badajoz-elvas",
+    }
+    assert [e.line_id for e in graph.edges_at("frontera-badajoz-elvas")] == ["badajoz-elvas"]
     assert {e.line_id for e in graph.edges_at("lleida-pirineus")} == {
         "lav-madrid-barcelona",
         "lleida-la-pobla",
