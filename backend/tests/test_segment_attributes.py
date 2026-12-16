@@ -259,6 +259,7 @@ def test_validate_reports_coverage_and_unregistered_sources(tmp_path: Path) -> N
             "portbou-iberico": 1,
             "portbou-estandar": 1,
             "lleida-la-pobla": 11,
+            "badajoz-elvas": 1,
             "llers-frontera-pertus": 2,  # límite comercial de la declaración de red de LFP
             "lav-madrid-barcelona": 4,
             "burgos-miranda-vitoria": 1,
@@ -351,7 +352,12 @@ def test_every_segment_of_every_loaded_line_has_its_signalling_with_source_and_d
                     )
                     assert value.checked_on == dt.date(2026, 12, 16)
                     continue
-                if net.spec.line.id in {"tortosa-l-aldea", "salou-tarragona", "portbou-iberico"}:
+                if net.spec.line.id in {
+                    "tortosa-l-aldea",
+                    "salou-tarragona",
+                    "portbou-iberico",
+                    "badajoz-elvas",
+                }:
                     assert value.source_id == "adif-declaracion-red-2026-mapas"
                     assert value.checked_on == dt.date(2026, 12, 16)
                     continue

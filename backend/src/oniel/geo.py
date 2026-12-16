@@ -130,5 +130,14 @@ def simplify(coords: list[Coord], tolerance_m: float) -> list[Coord]:
         if chosen:
             while len(result) >= 2 and outside(result[-2], i) < 0:
                 result.pop()
+            # Dos quiebros próximos pueden representarse por un único punto
+            # intermedio de la traza. El índice no inventa coordenadas. Cada
+            # mitad vuelve a contrastarse con todos los vértices del detalle.
+            while len(result) >= 3:
+                middle = (result[-2] + result[-1]) // 2
+                if outside(result[-3], middle) >= 0 or outside(middle, i) >= 0:
+                    break
+                result.pop()
+                result[-1] = middle
             result.append(i)
     return [coords[i] for i in result]

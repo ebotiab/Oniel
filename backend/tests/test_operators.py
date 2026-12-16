@@ -26,6 +26,7 @@ def test_declared_operators_and_feeds_hold_together() -> None:
     timetables = {op["id"]: op["timetable"] for op in report["operators"]}
     assert timetables[FEED_OPERATOR_ID] == "cargado"
     assert timetables["fgc"] == "cargado"
+    assert timetables["cp"] == "cargado"
     # Iryo no publica sus horarios: sus trenes se cargan de una compilación no oficial, con su
     # fichero declarado y su propia fuente
     assert timetables["iryo"] == "no_oficial"
@@ -52,13 +53,14 @@ def test_antes_del_cambio_de_temporada_los_cuatro_horarios_coincidian(tmp_path: 
             if feed["retrieved_on"] <= "2026-11-26"
         ]
 
-    # En noviembre todavía no hay una edición de FGC. Si se pidiera esa línea
+    # En noviembre todavía no hay una edición de FGC ni de CP. Si se pidieran esas líneas
     # con los cuatro horarios históricos, la validación tendría que rechazarla.
     files = _sources_with_feeds(tmp_path, previous)
-    november = [spec for spec in SPECS if spec.stem != "lleida-la-pobla"]
-    assert len(november) == len(SPECS) - 1
+    november = [spec for spec in SPECS if spec.stem not in {"lleida-la-pobla", "badajoz-elvas"}]
+    assert len(november) == len(SPECS) - 2
     assert {f.operator_id for f in load_feeds(files)} == {"renfe", "iryo", "sncf", "ouigo"}
     full = validate_operators(SPECS, files, DATA_DIR)
+    assert "el operador cp no tiene ningún fichero de horarios declarado" in full["problems"]
     assert "el operador fgc no tiene ningún fichero de horarios declarado" in full["problems"]
     report = validate_operators(november, files, DATA_DIR)
     assert report["problems"] == []

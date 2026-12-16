@@ -90,6 +90,7 @@ class Settings(BaseSettings):
         "portbou-iberico",
         "portbou-estandar",
         "lleida-la-pobla",
+        "badajoz-elvas",
     ]
 
 

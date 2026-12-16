@@ -788,6 +788,7 @@ def test_validate_reports_the_rules_and_no_problems() -> None:
     # y el de todos los ficheros juntos ya no (validate de la CLI)
     not_in_this_feed = {
         "portbou-estandar.json": ["portbou-cerbere-estandar"],
+        "badajoz-elvas.json": ["raiano-badajoz-elvas"],
         # El desvío del 15 al 21 de diciembre aún no existía en el GTFS del 8 de noviembre.
         TARRAGONA_BARCELONA_SPEC.name: ["por-vilafranca-diciembre-2026"],
         CONV_SPEC.name: list(REFUERZOS_DICIEMBRE),
@@ -807,6 +808,7 @@ def test_validate_reports_the_rules_and_no_problems() -> None:
     expected["tortosa-l-aldea.json"] = {}
     expected["salou-tarragona.json"] = {}
     expected["lleida-la-pobla.json"] = {}
+    expected["badajoz-elvas.json"] = {"raiano-badajoz-elvas": 0}
     expected["portbou-iberico.json"] = {"portbou-cerbere-iberico": 37}
     expected["portbou-estandar.json"] = {"portbou-cerbere-estandar": 0}
     expected["medina-del-campo-salamanca.json"] = {"incorporacion-desde-medina-av": 50}

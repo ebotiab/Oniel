@@ -42,3 +42,14 @@ def test_el_indice_no_conserva_un_quiebro_si_sus_vecinos_ya_lo_reproducen() -> N
     assert out == [points[0], points[2], points[3], points[4]]
     line = Polyline(out)
     assert max(line.project(p).offset_m for p in points) <= 160
+
+
+def test_un_punto_original_puede_representar_dos_quiebros_del_indice() -> None:
+    from oniel.geo import simplify
+
+    points = [(0.004 * i, y * 0.001) for i, y in enumerate([0, 0, 2, 4, 4, 3, 0])]
+    out = simplify(points, 160)
+    assert out == [points[0], points[4], points[6]]
+    line = Polyline(out)
+    assert max(line.project(p).offset_m for p in points) <= 160
+    assert max(Polyline([points[0], points[-1]]).project(p).offset_m for p in points) > 160

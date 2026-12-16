@@ -579,6 +579,7 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
         + 2  # ramales de Tortosa y Salou-Port Aventura
         + 2  # accesos de Portbou a la frontera
         + 1  # regionales de Lleida a La Pobla de Segur
+        + 1  # Regional Raiano en la 508
     )
     # los 9 y los 8 son los tramos de la línea de Albacete a Alicante y de la de Monforte del Cid
     # a Murcia; los 35, los de la de Valencia a Camp de Tarragona; los 5, la de Madrid a
@@ -639,6 +640,7 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
         + 3  # dos tramos de Tortosa y uno de Salou
         + 2  # los dos tramos de Portbou
         + 18  # de Lleida a La Pobla de Segur, incluido el acceso por la 206
+        + 1  # Badajoz a la frontera portuguesa
     )
     assert c["services"] == trips + 47 + 22
     # (los 267 de la convencional son los de los trenes de la línea de Extremadura entre
@@ -890,6 +892,7 @@ async def test_network_endpoint(client: httpx.AsyncClient) -> None:
         + 3  # dos tramos de Tortosa y uno de Salou
         + 2  # los dos tramos de Portbou
         + 18  # de Lleida a La Pobla de Segur, incluido el acceso por la 206
+        + 1  # Badajoz a la frontera portuguesa
     )
     assert data["connection_features"]["features"]
     # la conexión a trazos Manzanares–Ciudad Real desaparece: ahora es una línea cargada, y de
@@ -901,6 +904,9 @@ async def test_network_endpoint(client: httpx.AsyncClient) -> None:
     assert "conv-portbou-cerbere" not in connections
     assert connections["portbou-iberico-cerbere"] == "frontera-portbou-iberico"
     assert connections["portbou-estandar-cerbere"] == "frontera-portbou-estandar"
+    assert "badajoz-elvas" not in connections
+    assert connections["frontera-elvas"] == "frontera-badajoz-elvas"
+    assert sum(f["id"] == "badajoz" for f in data["node_features"]["features"]) == 1
     assert {"ramal-de-tortosa", "tarragona-salou"}.isdisjoint(connections)
     assert (
         sum(f["id"] == "limite-seccion-internacional" for f in data["node_features"]["features"])
@@ -958,6 +964,7 @@ async def test_network_endpoint(client: httpx.AsyncClient) -> None:
         "portbou-iberico",
         "portbou-estandar",
         "lleida-la-pobla",
+        "badajoz-elvas",
         # de Xàtiva a Alicante
         "valencia-xativa-alicante",
         # la de Palencia a Santander, entera
@@ -1074,6 +1081,7 @@ async def test_network_endpoint(client: httpx.AsyncClient) -> None:
         "portbou-iberico",
         "portbou-estandar",
         "lleida-la-pobla",
+        "badajoz-elvas",
     ]
     # Los accesos de Planetario y El Chaparral ya tienen vía propia en el índice.
     assert "conv-madrid-extremadura" not in connections
@@ -1201,6 +1209,7 @@ async def test_segments_carry_their_attributes_with_source_and_date(
         + 3  # dos tramos de Tortosa y uno de Salou
         + 2  # los dos tramos de Portbou
         + 18  # de Lleida a La Pobla de Segur, incluido el acceso por la 206
+        + 1  # Badajoz a la frontera portuguesa
     )
     # la velocidad declarada, solo donde OpenStreetMap no la trae o la trae mal: tres tramos de
     # la alta velocidad de Barcelona, a la salida de Zaragoza y a la entrada y la salida de
@@ -1214,6 +1223,7 @@ async def test_segments_carry_their_attributes_with_source_and_date(
         "salou-tarragona:salou-port-aventura:tarragona": 140,
         "portbou-iberico:portbou:frontera-portbou-iberico": 40,
         "portbou-estandar:portbou:frontera-portbou-estandar": 40,
+        "badajoz-elvas:badajoz:frontera-badajoz-elvas": 120,
         # El cuadro de FGC acaba en Santa Linya. Se conservan sin dato los siete tramos al norte.
         "lleida-la-pobla:lleida-pirineus:limite-adif-fgc": 60,
         "lleida-la-pobla:limite-adif-fgc:poligon-industrial-del-segre": 60,
@@ -2027,6 +2037,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
             + 3  # cuadro de la R17, correspondencias en Tarragona y ficha de la RT2
             + 4  # OSM, IGN y dos recortes de los accesos de Portbou
             + 5  # GTFS de FGC, cuadro, trazado, consigna y velocidades
+            + 3  # selección del Raiano, cuadro y directorio de red portugués
             + 8  # siete tablas de SNCF Réseau y su declaración sobre la red
             + 1  # cuadro regional de la R11
             + 2  # cuadro ordinario de la R16 y extracto del GTFS de los regionales
@@ -2082,7 +2093,8 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
     assert "el ramal de Salou-Port Aventura a Tarragona" in cov["notice"]
     assert "la línea de Portbou a la frontera en ancho ibérico" in cov["notice"]
     assert "la línea de Portbou a la frontera en ancho estándar" in cov["notice"]
-    assert "y la línea de Lleida a La Pobla de Segur" in cov["notice"]
+    assert "la línea de Lleida a La Pobla de Segur" in cov["notice"]
+    assert "y la línea convencional Badajoz – Frontera de Elvas" in cov["notice"]
     assert [line["id"] for line in cov["lines"]] == [
         LAV,
         CONV,
@@ -2143,6 +2155,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
         "portbou-iberico",
         "portbou-estandar",
         "lleida-la-pobla",
+        "badajoz-elvas",
     ]
     # la cobertura dice de qué conjunto de datos salen las cifras y el día de referencia
     # un conjunto por fuente de horarios: el de Ouigo y el de Renfe
@@ -2170,6 +2183,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
         "iryo": ("no_oficial", "iryo-gtfs-no-oficial"),
         "sncf": ("cargado", "sncf-horarios-abiertos"),
         "fgc": ("cargado", "fgc-rl2"),
+        "cp": ("cargado", "cp-raiano"),
     }
     assert {line["id"]: line["operator_ids"] for line in cov["lines"]} == {
         LAV: ["iryo", "ouigo", "renfe"],
@@ -2236,11 +2250,12 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
         "portbou-iberico": ["renfe"],
         "portbou-estandar": ["sncf"],
         "lleida-la-pobla": ["fgc"],
+        "badajoz-elvas": ["cp"],
         "logrono-miranda": ["renfe"],
     }
     assert (
-        "con los servicios de FGC, Iryo, Ouigo España, Renfe Viajeros y SNCF Voyageurs que circulan por esta red"
-        in cov["notice"]
+        "con los servicios de Comboios de Portugal, FGC, Iryo, Ouigo España, Renfe Viajeros y SNCF"
+        " Voyageurs que circulan por esta red" in cov["notice"]
     )
     assert (
         "Los horarios de Iryo salen de una compilación no oficial, que no publica el operador"
@@ -3361,6 +3376,7 @@ async def test_alternatives_count_the_trains_of_each_segment(client: httpx.Async
         "portbou-iberico",
         "portbou-estandar",
         "lleida-la-pobla",
+        "badajoz-elvas",
     ]
     # ningún operador declarado se queda sin trenes: los de Iryo salen de una compilación no oficial
     assert out["missing_operator_ids"] == []
@@ -3503,6 +3519,7 @@ async def test_snapshot_parts_add_up_to_the_whole_network(
         "portbou-iberico",
         "portbou-estandar",
         "lleida-la-pobla",
+        "badajoz-elvas",
     ]
     assert sorted(p.name for p in (tmp_path / "lines").iterdir()) == sorted(
         f"{line}.json" for line in result["lines"]
