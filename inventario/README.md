@@ -281,3 +281,13 @@ Se mantiene la longitud de Adif por prorrateo. Quedan 3.962 m en el itinerario d
 ### La 024 entre las líneas de alta velocidad 040 y 010
 
 El [reglamento de Adif Alta Velocidad](https://www.boe.es/buscar/doc.php?id=BOE-A-2025-23895) identifica la conexión para el recorrido sin paso por Madrid. El inventario conserva los 5.665 m de 130240010 como una única plataforma desde B0903 a A6000. Se examinan las paradas consecutivas de Cuenca y Ciudad Real en los dos sentidos y el enlace con las líneas contiguas. Los pasos previstos durante las interrupciones se comprueban por separado. La publicación de la conexión no completa por sí sola el contraste de los ejes de Sevilla y Valencia.
+
+### Puntos de paso sin parada comercial regional
+
+Para reproducir el contraste de #364 se usa la edición mixta de Renfe identificada por su SHA-256 en `fuentes.json` bajo la clave `rodalies`. El fichero también contiene trenes ajenos a Cataluña. Se examina cada servicio, sus excepciones y los permisos de subida o bajada. El mismo control detecta si alguno de los horarios de Oniel, incluso del histórico, tiene parada comercial en estos puntos.
+
+```sh
+uv run --locked python referencias.py /ruta/al/mixto.zip > salida/referencias.json
+```
+
+Entre el 16/12/2026 y el 14/01/2027, Orduña (13100) tiene 2.280 paradas de C3. El Barrial (10010) y Majadahonda (10007) tienen cada una 1.987 de C7 y 3.965 de C10. No se importan esos horarios. Las vías las utilizan otros trenes. Orduña delimita la vía única y la doble. Los tres tramos de Pozuelo a Las Rozas permiten mantener los atributos individuales y agrupar el corte entre estaciones. Si cambia el fichero, aparece otra línea o se incorpora una nueva parada comercial al conjunto de Oniel, el programa exige revisar el resultado.
