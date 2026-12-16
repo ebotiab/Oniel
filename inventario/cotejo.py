@@ -15,11 +15,12 @@ from pathlib import Path
 
 import numpy as np
 import shapely
-from shapely import LineString, STRtree
+from shapely import LineString, Point, STRtree
+from shapely.ops import substring
 
 from ejes import read_table
 from horarios import ROOT
-from red import project
+from red import TO_GRID, project
 
 
 def verify_release(path):
@@ -135,9 +136,13 @@ def continuity(data):
 class LineGeometry:
     """Índice espacial de piezas cortas del trazado completo, sin simplificar."""
 
-    def __init__(self, data, only=None):
+    def __init__(self, data, only=None, continuation=None):
         lines = []
         keys = []
+        if continuation is not None:
+            key, part = continuation
+            lines.append(part)
+            keys.append(key)
         for line in data:
             for key, geometry in segment_lines(line).items():
                 if only is not None and key != only:
@@ -286,6 +291,30 @@ def parallel_rules(sections, same_ends, links):
     return rules
 
 
+def sants_platform(entry, previous, start):
+    """Solo el trozo del andén entre el origen de Adif y la parada de la vía 13."""
+    if not entry or not previous:
+        return None
+    incoming = "tarragona-barcelona:vilanova-i-la-geltru:barcelona-sants"
+    outgoing = "barcelona-girona-portbou:barcelona-sants:barcelona-passeig-de-gracia"
+    a = segment_lines(previous).get(incoming)
+    b = segment_lines(entry).get(outgoing)
+    if a is None or b is None:
+        return None
+    # Nodo de parada 1305698373 en las relaciones de la R11 y la R16.
+    stop = Point(TO_GRID(2.1406683, 41.3788044))
+    if (
+        Point(a.coords[-1]).distance(stop) > 1
+        or Point(b.coords[0]).distance(stop) > 1
+        or Point(a.coords[-1]).distance(Point(b.coords[0])) > 1
+    ):
+        return None
+    projected = a.project(start)
+    if a.distance(start) > 40 or not 0 < a.length - projected < 60:
+        return None
+    return incoming, substring(a, projected, a.length)
+
+
 def contrast(axes, manifest, links, identified=None, pairs=None, sections=None):
     pinned = identified or {}
     unknown = set(links) - set(axes)
@@ -300,6 +329,19 @@ def contrast(axes, manifest, links, identified=None, pairs=None, sections=None):
         for step in axis.steps:
             part = step.part
             local = geo
+            if part.section.key == "022000570" and not part.start and local is not None:
+                # La referencia de Adif cae antes de la parada en el sentido de França.
+                # No se extiende el umbral ni se crea una vía entre extremos inconexos.
+                platform = sants_platform(
+                    manifest.get("lines/barcelona-girona-portbou.json"),
+                    manifest.get("lines/tarragona-barcelona.json"),
+                    Point(part.geometry.coords[0]),
+                )
+                if platform:
+                    local = LineGeometry(
+                        [manifest[f"lines/{line}.json"] for line in lines],
+                        continuation=platform,
+                    )
             reference = pinned.get(part.section.key)
             if reference:
                 # Dos ejes muy cercanos no pueden compartir el mejor ajuste.
