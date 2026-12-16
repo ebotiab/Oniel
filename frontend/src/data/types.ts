@@ -276,7 +276,9 @@ export interface NetworkOut {
 export type Turns = Record<string, Record<string, number>>
 
 /** Un nodo en el índice: sin descripción ni detalles, que llegan con su línea. */
-export type NodeIndexOut = Omit<NodeOut, 'description' | 'details'>
+// En el índice, el código y el PK se omiten cuando no constan. La API anterior enviaba null.
+export type NodeIndexOut = Omit<NodeOut, 'description' | 'details' | 'adif_code' | 'reference_pk_km'>
+  & Partial<Pick<NodeOut, 'adif_code' | 'reference_pk_km'>>
 
 /** Índice ligero de toda la red: lo que se descarga al arrancar. */
 export interface NetworkIndexOut {

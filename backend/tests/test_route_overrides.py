@@ -802,6 +802,7 @@ def test_validate_reports_the_rules_and_no_problems() -> None:
         LAV_ALICANTE_SPEC.name: ["albacete-elche-sin-alicante", "madrid-murcia-sin-parada"],
         LAV_MURCIA_SPEC.name: ["albacete-elche-sin-alicante", "madrid-murcia-sin-parada"],
     }
+    expected["barcelona-sants-franca.json"] = {"tunel-de-arago-hasta-franca": 83}
     expected["logrono-miranda.json"] = {}
     expected["pamplona-altsasu.json"] = {}
     expected["enlace-altsasu-vitoria.json"] = {}

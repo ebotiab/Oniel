@@ -54,9 +54,9 @@ test.describe('Línea de València a Camp de Tarragona: une la alta velocidad de
     // alta velocidad o por la costa de Tarragona, y uno que deja la alta velocidad en Camp de Tarragona
     const aBarcelona = findRoutes(grafo, 'madrid-puerta-de-atocha', 'barcelona-sants')
     // y, desde la línea de València a Alicante por Xàtiva, dos más: por Albacete, Alicante y Xàtiva
-    // por la costa de Tarragona hay que invertir la marcha en Cambrils (648,5 km; sin la regla de giro, 632,0), y los
+    // por la costa de Tarragona hay que invertir la marcha en Cambrils (648,6 km; sin la regla de giro, 632,0), y los
     // dos que iban por Albacete a València ya no salen: giraban en la bifurcación de Albacete
-    expect(aBarcelona.slice(0, 4).map((r) => r.length_km)).toEqual([620.1, 648.5, 734.8, 755.1])
+    expect(aBarcelona.slice(0, 4).map((r) => r.length_km)).toEqual([620.1, 648.6, 734.9, 755.1])
     expect(aBarcelona.some(r => r.node_ids.includes('almansa') && r.length_km === 829.9)).toBe(true)
     expect(aBarcelona[1].reverse_node_ids).toEqual(['cambrils'])
   })

@@ -366,6 +366,7 @@ def test_snapshot_alternatives_add_up_with_the_counts_of_each_line(
         "lleida-la-pobla",
         "badajoz-elvas",
         "enlace-blancales-yeles",
+        "barcelona-sants-franca",
     ]
     coverage = _read("coverage.json")
     assert str(exported.date) == coverage["reference_date"]
@@ -437,7 +438,8 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     ] == [(18, 4)] + [(20, 4)] * 3
     # Haro y Pamplona cierran dos anillos desde el Ebro.
     # Los dos ramales de Tarragona tienen una sola salida.
-    assert (len(none), len(without)) == (200, 384)
+    # En Glòries los dos tramos del ramal de Estació de França quedan sin desvío.
+    assert (len(none), len(without)) == (202, 388)
     assert none["portbou-iberico:portbou:frontera-portbou-iberico"] == 12
     assert not any(k.startswith("badajoz-elvas:") for k in without)
     assert not any(k.startswith("lleida-la-pobla:") for k in without)
@@ -554,6 +556,8 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     assert (soto.trains, soto.with_alternative) == (2, 2)
     assert none["enlace-aljucen-la-garrovilla:aljucen:garrovilla-las-vegas"] == 16
     assert {k: n for k, n in none.items() if not k.startswith(apart)} == {
+        "barcelona-sants-franca:bif-arago:bif-glories-clot": 76,
+        "barcelona-sants-franca:bif-glories-clot:barcelona-estacio-de-franca": 76,
         f"{LAV}:bif-malaga:majarabique": 89,
         f"{LAV}:majarabique:sevilla-santa-justa": 85,
         f"{JAEN}:espeluy:mengibar-artichuela": 26,

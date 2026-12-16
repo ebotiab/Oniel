@@ -92,6 +92,7 @@ class Settings(BaseSettings):
         "lleida-la-pobla",
         "badajoz-elvas",
         "enlace-blancales-yeles",
+        "barcelona-sants-franca",
     ]
 
 

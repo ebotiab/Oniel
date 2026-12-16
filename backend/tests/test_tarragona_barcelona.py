@@ -83,7 +83,7 @@ def test_the_geometry_follows_the_r16_from_la_feredat_to_sants(line: BuiltNetwor
     y 200 sin huecos, de la bifurcación La Feredat a Barcelona-Sants: 95,6 km."""
     coords = line.line.polyline.coords
     assert haversine_km(coords[0], (1.1267256, 41.121723)) < 0.05
-    assert haversine_km(coords[-1], (2.1400042, 41.3790068)) < 0.06
+    assert haversine_km(coords[-1], (2.1406683, 41.3788044)) < 0.001
     assert [p.source_id for p in line.line.part_spans] == [RELATION]
     assert not line.line.gaps_km and not line.line.joins_km
     assert line.line.polyline.length_km == pytest.approx(95.6, abs=0.1)
@@ -122,7 +122,14 @@ def test_it_joins_two_loaded_lines_and_replaces_the_dashed_link(line: BuiltNetwo
     for path, node_id in ((MEDITERRANEO_SPEC, FEREDAT), (BCN_SPEC, SANTS)):
         other = load_network_spec(path)
         theirs = next(n for n in other.nodes if n.id == node_id)
-        assert line.node(node_id).spec.position == theirs.position
+        if node_id == FEREDAT:
+            assert line.node(node_id).spec.position == theirs.position
+        else:
+            assert line.node(node_id).spec.adif_code == theirs.adif_code == SANTS_STOP
+            assert (theirs.position.lon, theirs.position.lat) == (2.1400042, 41.3790068)
+            # La vía 13 es el punto de parada de la R16 y la R11. El nodo de la AV no se mueve.
+            pos = line.node(SANTS).spec.position
+            assert (pos.lon, pos.lat) == (2.1406683, 41.3788044)
     coast = load_network_spec(MEDITERRANEO_SPEC)
     assert all(c.id != "convencional-tarragona-costa" for c in coast.connections)
     for stop_id in ("71401", TARRAGONA, "71502", "71503", "71600", "71700"):
@@ -249,7 +256,8 @@ def test_lleida_stops_leave_by_reus_or_by_valls(spec: NetworkSpec) -> None:
     assert sm[SALOU].exits == ["tarragona"]
     assert sm["79400"].exits == [SANTS] and sm["71802"].exits == [SANTS]
     # Passeig de Gràcia es un nodo de la línea de Portbou: se llega a ella desde Sants
-    assert [(v.line, v.node) for v in sm["71802"].via] == [("barcelona-girona-portbou", SANTS)]
+    for code in ("71802", "79400"):
+        assert [(v.line, v.node) for v in sm[code].via] == [("barcelona-sants-franca", SANTS)]
     diversion, rule = spec.route_overrides
     assert diversion.consecutive_stop_ids == ["71600", SANTS_STOP]
     assert diversion.to_stop_id == "71600"

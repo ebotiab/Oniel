@@ -34,7 +34,13 @@ export function composeNetwork(index: NetworkIndexOut, details: LineDetails): Ne
   }
   const nodes: NodeOut[] = index.nodes.map((n) => {
     const known = full.get(n.id)
-    return { ...n, description: known?.description ?? null, details: known?.details ?? {} }
+    return {
+      ...n,
+      adif_code: n.adif_code ?? null,
+      reference_pk_km: n.reference_pk_km ?? null,
+      description: known?.description ?? null,
+      details: known?.details ?? {},
+    }
   })
   // Un nodo compartido aparece una vez por línea en `nodes` pero una sola vez en el mapa.
   const nodeFeatures: Feature[] = []

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import os
+from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -159,7 +160,8 @@ def test_graph_joins_the_lines_at_their_shared_nodes(graph: Graph, network: Red)
             + 7
             + 1  # el ramal de Toledo
             + 2  # la línea de Huesca
-            + 26  # la de Barcelona a Portbou
+            + 27  # la de Barcelona a Portbou con la bifurcación de Aragó
+            + 2  # desde la bifurcación hasta Estació de França
             + 8  # la de Tarragona a Barcelona por la costa
             + 20  # la línea de València a Alicante por Xàtiva
             + 27  # la línea de Madrid a Valladolid por Ávila
@@ -199,6 +201,13 @@ def test_graph_joins_the_lines_at_their_shared_nodes(graph: Graph, network: Red)
         "lleida-la-pobla",
     }
     assert [e.line_id for e in graph.edges_at("la-pobla-de-segur")] == ["lleida-la-pobla"]
+    assert Counter(e.line_id for e in graph.edges_at("bif-arago")) == {
+        "barcelona-girona-portbou": 2,
+        "barcelona-sants-franca": 1,
+    }
+    assert [e.line_id for e in graph.edges_at("barcelona-estacio-de-franca")] == [
+        "barcelona-sants-franca"
+    ]
     assert {e.line_id for e in graph.edges_at("portbou")} == {
         "barcelona-girona-portbou",
         "portbou-iberico",
@@ -1133,7 +1142,7 @@ def test_a_bypass_counts_as_part_of_its_line(graph: Graph) -> None:
         # el primero; desde que está la línea de València a Camp de Tarragona hay además otros
         # recorridos de Madrid a Barcelona por València y la costa: por Cuenca (755,1 km) y por
         # Alcázar de San Juan y Albacete (864,8 km). Desde que está la de Tarragona a Barcelona,
-        # cada uno puede acabar por ella en vez de por la alta velocidad (734,8 y 844,6 km), y hay
+        # cada uno puede acabar por ella en vez de por la alta velocidad (734,9 y 844,6 km), y hay
         # uno que deja la alta velocidad en Camp de Tarragona y sigue por La Feredat, Tarragona y
         # la costa (632,0 km)
         route, *others = find_routes(
@@ -1154,8 +1163,8 @@ def test_a_bypass_counts_as_part_of_its_line(graph: Graph) -> None:
     back, *_ = find_routes(graph, BARCELONA, MADRID)
     # por la costa de Tarragona: de Camp de Tarragona se baja por la línea de València hasta
     # Cambrils, se invierte la marcha y se sube a Tarragona, porque en la bifurcación de La
-    # Feredat las dos líneas salen hacia el mismo lado (648,5 km; sin la regla de giro, 632,0)
-    assert by_tarragona.length_km == 648.5 and by_tarragona.line_ids == [BCN, MED, COSTA]
+    # Feredat las dos líneas salen hacia el mismo lado (648,6 km; sin la regla de giro, 632,0)
+    assert by_tarragona.length_km == 648.6 and by_tarragona.line_ids == [BCN, MED, COSTA]
     assert by_tarragona.reverse_node_ids == ["cambrils"]
     # los que iban por Alcázar y Albacete a València (844,6 y 864,8 km) ya no salen: giraban en
     # la bifurcación de Albacete
@@ -1169,12 +1178,12 @@ def test_a_bypass_counts_as_part_of_its_line(graph: Graph) -> None:
     closed = Scenario(closures=[f"{BCN}:zaragoza-delicias:bif-huesca"])
     assert [r.length_km for r in find_routes(graph, MADRID, BARCELONA, closed)] == [
         620.1,
-        648.5,
-        734.8,
+        648.6,
+        734.9,
         755.1,
         829.9,
         850.1,
-        865.8,
+        865.9,
         886.0,
         967.5,
         987.7,
@@ -1214,7 +1223,7 @@ def test_a_closed_station_stretch_is_saved_by_its_bypass_and_the_other_way_round
         detour, ring, by_coast, *_ = found.detours
         assert found.omitted == omitted
         assert any("almansa" in d.route.node_ids for d in found.detours)
-        assert (by_coast.route.to_node_id, by_coast.route.length_km) == (BARCELONA, 734.8)
+        assert (by_coast.route.to_node_id, by_coast.route.length_km) == (BARCELONA, 734.9)
         assert (ring.route.from_node_id, ring.route.to_node_id) == (MADRID, "camp-de-tarragona")
         assert ring.route.length_km == 655.3
         assert (detour.route.length_km, detour.closed_line_length_km) == (20.7, 25.6)
