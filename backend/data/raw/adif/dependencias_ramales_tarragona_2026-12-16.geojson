@@ -1,0 +1,173 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": 18754,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          0.52299880004459,
+          40.8072454156363
+        ]
+      },
+      "properties": {
+        "FID": 18754,
+        "NOMBRE": "TORTOSA",
+        "COD_DEPEND": "65400",
+        "COD_TRAMO": "036200010",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "431554",
+        "CODIGO_POS": "43500",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4523334.7223,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 21435,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          0.555856043339135,
+          40.759135671239
+        ]
+      },
+      "properties": {
+        "FID": 21435,
+        "NOMBRE": "CAMP-REDO",
+        "COD_DEPEND": "65401",
+        "COD_TRAMO": "036200010",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "431554",
+        "CODIGO_POS": "43500",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4518104.8208,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20237,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          0.614266725956452,
+          40.7535169992775
+        ]
+      },
+      "properties": {
+        "FID": 20237,
+        "NOMBRE": "LALDEA-AMPOSTA-TORTOSA",
+        "COD_DEPEND": "65402",
+        "COD_TRAMO": "036000140",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "439044",
+        "CODIGO_POS": "43896",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4517682.669,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19892,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          1.14599152358606,
+          41.088464559728
+        ]
+      },
+      "properties": {
+        "FID": 19892,
+        "NOMBRE": "SALOU-PORT AVENTURA",
+        "COD_DEPEND": "65411",
+        "COD_TRAMO": "026300010",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "439057",
+        "CODIGO_POS": "43840",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4556866.4953,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19683,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          1.25319225039648,
+          41.111498727536
+        ]
+      },
+      "properties": {
+        "FID": 19683,
+        "NOMBRE": "TARRAGONA",
+        "COD_DEPEND": "71500",
+        "COD_TRAMO": "022100140",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "431482",
+        "CODIGO_POS": "43004",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4559859.1856,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 21341,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          1.22653496205757,
+          41.1091089264962
+        ]
+      },
+      "properties": {
+        "FID": 21341,
+        "NOMBRE": "TARRAGONA PORT",
+        "COD_DEPEND": "71504",
+        "COD_TRAMO": "026300020",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "431482",
+        "CODIGO_POS": "43004",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4559662.4504,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19893,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          1.211330132261,
+          41.1079192939747
+        ]
+      },
+      "properties": {
+        "FID": 19893,
+        "NOMBRE": "AGUJA CLASIF. KM. 272,0.",
+        "COD_DEPEND": "A6541",
+        "COD_TRAMO": "026300010",
+        "COD_TIPO_D": "B",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "431482",
+        "CODIGO_POS": "43006",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4559290.5954,
+        "V_DESDE": 1
+      }
+    }
+  ]
+}

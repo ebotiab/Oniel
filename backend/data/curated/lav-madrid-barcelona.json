@@ -173,7 +173,7 @@
     "65311": {"exits": ["camp-de-tarragona"], "via": {"line": "valencia-castello-tarragona", "node": "camp-de-tarragona"}},
     "65312": {"exits": ["camp-de-tarragona"], "via": {"line": "valencia-castello-tarragona", "node": "camp-de-tarragona"}},
     "65318": {"exits": ["camp-de-tarragona"], "via": {"line": "valencia-castello-tarragona", "node": "camp-de-tarragona"}},
-    "65400": {"exits": ["camp-de-tarragona"]},
+    "65400": {"exits": ["camp-de-tarragona"], "via": [{"line": "valencia-castello-tarragona", "node": "camp-de-tarragona"}, {"line": "tortosa-l-aldea", "node": "l-aldea-amposta-tortosa"}]},
     "65402": {"exits": ["camp-de-tarragona"], "via": {"line": "valencia-castello-tarragona", "node": "camp-de-tarragona"}},
     "65404": {"exits": ["camp-de-tarragona"], "via": {"line": "valencia-castello-tarragona", "node": "camp-de-tarragona"}},
     "65405": {"exits": ["camp-de-tarragona"], "via": {"line": "valencia-castello-tarragona", "node": "camp-de-tarragona"}},

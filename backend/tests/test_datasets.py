@@ -329,6 +329,7 @@ async def test_a_new_file_keeps_the_previous_dataset(
     passes += 1733 + 1081  # la de Sevilla a Cádiz
     passes += 1094 + 208  # la de Barcelona a Figueres: publicados, de Girona a Figueres-Vilafant
     passes += 2 * 54  # dos tramos de la I001 para los internacionales
+    passes += 2 * 42 + 6  # la 620 y la 630
     # los 132 Avant de Toledo: 4 tramos en la de Sevilla y el del ramal; los 11 AVE de Huesca
     passes += 4 * 132 + 132 + (11 + 11)
     passes += 1486 + 1282  # la de Barcelona a Portbou
@@ -355,7 +356,7 @@ async def test_a_new_file_keeps_the_previous_dataset(
     passes += 153 * 8  # el acceso de Príncipe Pío, con los mismos trenes de la principal
     passes += 141 + 48 + 36  # Pamplona–Altsasu y su enlace hacia Vitoria
     passes -= 4  # dos circulaciones por sentido de Huelva usan la 400 y el cambiador de Majarabique
-    assert await _count(conn, "later_segment_passes", FEED_DATASET_ID) == 244
+    assert await _count(conn, "later_segment_passes", FEED_DATASET_ID) == 244 + 4 * 2
     assert await _count(conn, "service_segment_passes", FEED_DATASET_ID) == passes
     assert await _count(conn, "service_segment_passes", NEWER_ID) < passes
 

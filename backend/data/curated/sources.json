@@ -4189,9 +4189,57 @@
       "license": "© Administrador de infraestructuras ferroviarias. Cualquier uso con la mención de autoría indicada en la ficha",
       "license_url": "https://www.arcgis.com/home/item.html?id=4ec7c0fb3cab42b0b488d65e65eeb7aa",
       "retrieved_on": "2026-12-16",
-      "coverage": "Ejes ferroviarios y extremos de los tramos según la tramificación común. En la línea 050 se toma el interior del túnel del tramo 120500290, entre Girona y Figueres-Vilafant.",
+      "coverage": "Ejes ferroviarios y extremos de los tramos según la tramificación común. En la línea 050 se toma el interior del túnel del tramo 120500290, entre Girona y Figueres-Vilafant. Las líneas 620 y 630 siguen los tramos 036200010 y 026300010 a 026300030.",
       "notes": "Servicio geográfico de Adif. Se conservan las 1.176 entidades de la consulta en WGS84. La geometría bajo tierra es una referencia cartográfica. No acredita velocidades ni la ubicación de cada una de las vías. Consulta original en https://services7.arcgis.com/XTupIrLX53AjaJqO/arcgis/rest/services/Tramos_en_servicio_Adif_p%C3%BAblico/FeatureServer/0/query?where=1%3D1&outFields=*&orderByFields=FID&returnGeometry=true&outSR=4326&geometryPrecision=7&f=geojson",
       "file": "raw/adif/tramos_2026-12-16.geojson.gz"
+    },
+    {
+      "id": "adif-dependencias-ramales-tarragona",
+      "name": "Dependencias en servicio de los ramales de Tortosa y Salou-Port Aventura",
+      "publisher": "© Administrador de infraestructuras ferroviarias",
+      "url": "https://www.arcgis.com/home/item.html?id=b181bd5b69bb40aca11892a6361c39f5",
+      "license": "© Administrador de infraestructuras ferroviarias. Cualquier uso con la mención de autoría indicada en la ficha",
+      "license_url": "https://www.arcgis.com/home/item.html?id=b181bd5b69bb40aca11892a6361c39f5",
+      "retrieved_on": "2026-12-16",
+      "coverage": "Estaciones y puntos de enlace de las líneas 620 y 630.",
+      "notes": "Siete entidades de la edición V68 del servicio geográfico de Adif. Los puntos de clasificación y de Tarragona Port sitúan los empalmes de la 630. Los trenes regionales los atraviesan sin parar.",
+      "file": "raw/adif/dependencias_ramales_tarragona_2026-12-16.geojson"
+    },
+    {
+      "id": "rodalies-pat-r17-2026-12",
+      "name": "Horario de la R17 y la RT2 durante las obras de Castelldefels",
+      "publisher": "Generalitat de Catalunya · Rodalies de Catalunya",
+      "url": "https://rodalies.gencat.cat/web/.content/01_Actualitat/2026/12_05_Castelldefels/R17-A3-a-partir-de-15.12.26-PAT-CASTELLDEFELS.pdf",
+      "license": "Consulta pública. © Generalitat de Catalunya · Rodalies de Catalunya",
+      "license_url": null,
+      "retrieved_on": "2026-12-16",
+      "coverage": "Del 15 al 21 de diciembre, los seis Regional Exprés 15060 a 15065 de la R17 enlazan Salou-Port Aventura y Sant Vicenç de Calders. Los dieciséis trenes 15210 a 15225 son de la RT2 entre Tarragona y Salou-Port Aventura.",
+      "notes": "Se usa el cuadro para distinguir los servicios y el límite del recorrido ferroviario. Del 15 al 21 el enlace por carretera hacia Barcelona queda fuera del horario ferroviario.",
+      "file": "raw/interrupciones/consulta_rt2_r17_2026-12-16.json"
+    },
+    {
+      "id": "rodalies-tarragona-enlaces-2026",
+      "name": "Enlaces con otros servicios en Tarragona",
+      "publisher": "Generalitat de Catalunya · Rodalies de Catalunya",
+      "url": "https://rodalies.gencat.cat/ca/sobre-rodalies/linies-i-estacions/servei_regionals/rt1/",
+      "license": "Consulta pública. © Generalitat de Catalunya · Rodalies de Catalunya",
+      "license_url": null,
+      "retrieved_on": "2026-12-16",
+      "coverage": "El apartado de correspondencias de la RT1 incluye la RT2 en Cercanías del Camp de Tarragona. Enumera las R14, R15, R16 y R17 entre los regionales.",
+      "notes": "El nombre de la línea permite distinguir servicios. Para las paradas y los trenes de cada fecha se consultan los horarios y el plan de transporte.",
+      "file": "raw/interrupciones/consulta_rt2_r17_2026-12-16.json"
+    },
+    {
+      "id": "rodalies-tarragona-rt2-2026",
+      "name": "Ficha de la RT2 y creación de la R17",
+      "publisher": "Generalitat de Catalunya · Rodalies de Catalunya",
+      "url": "https://rodalies.gencat.cat/es/sobre-rodalies/linies-i-estacions/servei_regionals/rt2/index.html",
+      "license": "Consulta pública. © Generalitat de Catalunya · Rodalies de Catalunya",
+      "license_url": null,
+      "retrieved_on": "2026-12-16",
+      "coverage": "La ficha titulada RT2 describe también la creación de la R17 y la conexión de Salou-Port Aventura con Barcelona al entrar en servicio la variante.",
+      "notes": "Se consulta para el antecedente del ramal. El cuadro del periodo y el listado de correspondencias de Tarragona distinguen las dos líneas.",
+      "file": "raw/interrupciones/consulta_rt2_r17_2026-12-16.json"
     }
   ]
 }

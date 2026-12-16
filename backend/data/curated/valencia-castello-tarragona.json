@@ -86,8 +86,7 @@
     }
   ],
   "connections": [
-    {"id": "sagunt-teruel", "node_id": "sagunt", "name": "Línea convencional Sagunt – Teruel – Zaragoza", "towards": "Segorbe, Teruel y Zaragoza", "status": "no_cargada", "sketch": [[-0.2714149, 39.6756707], [-0.4823544, 39.8471755], [-1.110284, 40.341029]]},
-    {"id": "ramal-de-tortosa", "node_id": "l-aldea-amposta-tortosa", "name": "Ramal de Tortosa", "towards": "Tortosa", "status": "no_cargada", "sketch": [[0.6145466, 40.7535866], [0.5558561, 40.7590832], [0.5230136, 40.807333]]}
+    {"id": "sagunt-teruel", "node_id": "sagunt", "name": "Línea convencional Sagunt – Teruel – Zaragoza", "towards": "Segorbe, Teruel y Zaragoza", "status": "no_cargada", "sketch": [[-0.2714149, 39.6756707], [-0.4823544, 39.8471755], [-1.110284, 40.341029]]}
   ],
   "stop_mappings": {
     "65000": {"node": "valencia-estacio-del-nord"},
@@ -168,8 +167,8 @@
     "67007": {"exits": ["sagunt"]},
     "67004": {"exits": ["sagunt"]},
     "04040": {"exits": ["sagunt"]},
-    "65400": {"exits": ["l-aldea-amposta-tortosa"]},
-    "65401": {"exits": ["l-aldea-amposta-tortosa"]},
+    "65400": {"exits": ["l-aldea-amposta-tortosa"], "via": {"line": "tortosa-l-aldea", "node": "l-aldea-amposta-tortosa"}},
+    "65401": {"exits": ["l-aldea-amposta-tortosa"], "via": {"line": "tortosa-l-aldea", "node": "l-aldea-amposta-tortosa"}},
     "71401": {"exits": ["bif-la-feredat"], "via": {"line": "tarragona-barcelona", "node": "bif-la-feredat"}},
     "71500": {"exits": ["bif-la-feredat"], "via": {"line": "tarragona-barcelona", "node": "bif-la-feredat"}},
     "71502": {"exits": ["bif-la-feredat"], "via": {"line": "tarragona-barcelona", "node": "bif-la-feredat"}},

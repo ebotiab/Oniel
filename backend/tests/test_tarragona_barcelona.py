@@ -1,7 +1,7 @@
 """La línea convencional Tarragona – Vilanova i la Geltrú – Barcelona: sale de la bifurcación La
 Feredat, en la línea de València, por el enlace de Vila-seca (632 de Adif), sigue por la 210 hasta
-Sant Vicenç de Calders y por la 200, por la costa, hasta Barcelona-Sants. Las líneas de Reus, de
-Salou-Port Aventura, de Valls y de Vilafranca del Penedès salen a trazos."""
+Sant Vicenç de Calders y por la 200, por la costa, hasta Barcelona-Sants. El ramal de Salou se une
+en Tarragona. Las líneas de Reus, de Valls y de Vilafranca del Penedès salen a trazos."""
 
 from __future__ import annotations
 
@@ -105,7 +105,6 @@ def test_nodes_stations_junctions_and_dashed_lines(line: BuiltNetwork) -> None:
     assert line.node("tarragona").spec.adif_code == TARRAGONA
     assert {c.id: c.node_id for c in line.spec.connections} == {
         "reus-caspe-zaragoza": VILA_SECA_BIF,
-        "tarragona-salou": "tarragona",
         "sant-vicenc-valls": SANT_VICENC,
         "sant-vicenc-vilafranca": SANT_VICENC,
     }

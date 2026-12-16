@@ -176,6 +176,11 @@ def test_coverage_notice_lists_the_loaded_lines() -> None:
     assert one.startswith(
         "Esta versión de Oniel carga únicamente la línea de alta velocidad Madrid – Sevilla"
     )
+    ramal = line("c", "Ramal de Tortosa a L'Aldea")
+    assert "carga únicamente el ramal de Tortosa" in coverage_notice([ramal])
+    assert "la línea de Girona y el ramal de Tortosa" in coverage_notice(
+        [line("a", "Línea de Girona"), ramal]
+    )
     two = coverage_notice(
         [
             line("a", "Línea de alta velocidad Madrid – Sevilla"),
@@ -206,7 +211,7 @@ def test_coverage_notice_says_which_timetables_are_unofficial() -> None:
         Operator(id="iryo", name="Iryo", role="operador", timetable="no_oficial"),
     ]
     notice = coverage_notice([line], operators)
-    assert "con los servicios de Renfe y Iryo que las recorren." in notice
+    assert "con los servicios de Renfe y Iryo que circulan por esta red." in notice
     assert (
         "Los horarios de Iryo salen de una compilación no oficial, que no publica el operador;"
         " los demás son los publicados por Renfe." in notice

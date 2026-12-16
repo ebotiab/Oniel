@@ -131,6 +131,8 @@ SPECS = [
     DATA_DIR / "curated" / "pamplona-altsasu.json",
     DATA_DIR / "curated" / "enlace-altsasu-vitoria.json",
     DATA_DIR / "curated" / "llers-frontera-pertus.json",
+    DATA_DIR / "curated" / "tortosa-l-aldea.json",
+    DATA_DIR / "curated" / "salou-tarragona.json",
 ]
 SOURCES = DATA_DIR / "curated" / "sources.json"
 #: Fichero de horarios fijo de las pruebas: el del 8 de noviembre de 2026, por su nombre. Los

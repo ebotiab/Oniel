@@ -1,0 +1,95 @@
+import { expect, test } from '@playwright/test'
+import type { SegmentServicesOut } from '../src/data/types.ts'
+import { cobertura } from './instantanea.ts'
+
+const aldea = 'l-aldea-amposta-tortosa'
+const tortosa = 'tortosa-l-aldea:tortosa:campredo'
+const acceso = 'tortosa-l-aldea:campredo:' + aldea
+const salou = 'salou-tarragona:salou-port-aventura:tarragona'
+
+for (const [ramal, cabecera, empalme, paradas] of [
+  ['tortosa-l-aldea', 'Tortosa', aldea, ['Tortosa', 'Campredó', "L'Aldea"]],
+  ['salou-tarragona', 'Salou-Port Aventura', 'tarragona', ['Salou-Port Aventura', 'Tarragona']],
+] as const) {
+  test('el esquema de ' + cabecera + ' llega a su estación de enlace', async ({ page }) => {
+    await page.goto('/linea/' + ramal)
+    const esquema = page.getByTestId('esquema')
+    for (const parada of paradas) await expect(esquema).toContainText(parada)
+    await page.goto('/nodo/' + empalme)
+    await expect(page.getByTestId('detalle-nodo')).toContainText(cabecera)
+  })
+}
+
+test('la búsqueda sin tilde lleva al apeadero de Campredó', async ({ page }) => {
+  await page.goto('/')
+  const abrir = page.getByTestId('buscador-abrir')
+  await expect(page.getByTestId('vista-red')).toBeVisible()
+  if (await abrir.isVisible()) await abrir.click()
+  await page.getByRole('combobox', { name: 'Buscar una estación o una línea' }).fill('campredo')
+  await page.getByRole('option').filter({ hasText: 'Campredó' }).first().click()
+  await expect(page).toHaveURL(/\/nodo\/campredo$/)
+  const ficha = page.getByTestId('detalle-nodo')
+  await expect(ficha.getByRole('heading', { name: 'Campredó', exact: true })).toBeVisible()
+  await expect(ficha).toContainText('Tortosa')
+})
+
+test('dos pasos por Campredó y un solo tren a Vinaròs', async ({ page }) => {
+  await page.goto('/tramo/' + acceso)
+  const ficha = page.getByTestId('detalle-tramo')
+  await expect(ficha).toBeVisible()
+  await expect(page.getByTestId('tramo-vias')).toHaveText('Vía única')
+  if (cobertura.reference_date === '2026-12-18') {
+    const lista = page.getByTestId('lista-servicios').locator('li')
+    await expect(lista).toHaveCount(29)
+    for (const tren of ['18054', '18055', '18096']) {
+      const fila = lista.filter({ hasText: tren })
+      await expect(fila).toHaveCount(1)
+      const pasos = fila.getByTestId('intervalo-de-paso')
+      await expect(pasos).toHaveCount(2)
+      const etiquetas = await pasos.locator('.suave').allTextContents()
+      expect(etiquetas[0].split(' → ')).toEqual(etiquetas[1].split(' → ').reverse())
+    }
+  }
+})
+
+test('en Salou circulan los regionales de la R17', async ({ page }) => {
+  await page.goto('/tramo/' + salou)
+  await expect(page.getByTestId('detalle-tramo')).toBeVisible()
+  const lista = page.getByTestId('lista-servicios').locator('li')
+  await expect(lista.first()).toBeVisible()
+  if (cobertura.reference_date === '2026-12-18') {
+    await expect(lista).toHaveCount(6)
+    await expect(lista.filter({ hasText: /152(?:1\d|2[0-5])/ })).toHaveCount(0)
+  }
+})
+
+test('los trenes de ambos ramales antes y después del plan de obras', { tag: '@api' }, async ({ request }) => {
+  test.skip(Boolean(process.env.ONIEL_E2E_STATIC), 'el calendario se contrasta con la API')
+  const consultar = async (id: string, date: string) => {
+    const res = await request.get('/api/segments/' + id + '/services', { params: { date } })
+    expect(res.ok()).toBe(true)
+    return await res.json() as SegmentServicesOut
+  }
+  for (const [date, trenes, dobles] of [
+    ['2026-12-18', 29, ['18054', '18055', '18096']],
+    ['2026-12-19', 28, ['18054', '18055', '18096']],
+    ['2026-12-20', 28, ['18054', '18055', '18096']],
+    ['2026-12-23', 28, ['18054', '18055', '18093', '18096']],
+  ] as const) {
+    const r17 = await consultar(salou, date)
+    expect(r17.passes).toHaveLength(6)
+    expect(r17.passes.every((p) => !/^152(?:1\d|2[0-5])$/.test(p.service.train_number))).toBe(true)
+    expect(new Set(r17.passes.map((p) => p.km_increasing))).toEqual(new Set([true, false]))
+    for (const id of [tortosa, acceso]) {
+      const datos = await consultar(id, date)
+      expect(Object.values(datos.counts).reduce((a, b) => a + b)).toBe(trenes)
+      expect(new Set(datos.passes.map((p) => p.service.id)).size).toBe(trenes)
+      const vuelven = datos.passes.filter((p) => p.later_passes?.length)
+      expect(vuelven.map((p) => p.service.train_number).sort()).toEqual(dobles)
+      for (const paso of vuelven) {
+        expect(paso.km_increasing).toBe(false)
+        expect(paso.later_passes?.map((q) => q.km_increasing)).toEqual([true])
+      }
+    }
+  }
+})

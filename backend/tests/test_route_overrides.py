@@ -803,6 +803,8 @@ def test_validate_reports_the_rules_and_no_problems() -> None:
     expected["pamplona-altsasu.json"] = {}
     expected["enlace-altsasu-vitoria.json"] = {}
     expected["llers-frontera-pertus.json"] = {"figueres-perpinan": 54}
+    expected["tortosa-l-aldea.json"] = {}
+    expected["salou-tarragona.json"] = {}
     expected["medina-del-campo-salamanca.json"] = {"incorporacion-desde-medina-av": 50}
     expected["enlace-el-chaparral-arroyo-de-la-herrera.json"] = {}
     expected["enlace-medina-av-salamanca.json"] = {"medina-av-salamanca": 50}
