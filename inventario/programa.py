@@ -9,7 +9,7 @@ from dataclasses import dataclass, field, replace
 from datetime import date, timedelta
 from pathlib import Path
 
-from horarios import Train, category, combine, inputs, national
+from horarios import Train, category, combine, inputs, national, station_code
 from red import rail_codes
 
 INITIAL_DATE = date(2026, 12, 16)
@@ -69,6 +69,28 @@ def without_end(seq, transfer, endpoint):
     raise ValueError(f"No se reconoce el extremo del transbordo en {transfer}")
 
 
+def time_fingerprint(calls):
+    """Incluye permisos y segundos sin publicar una segunda copia del horario."""
+    import json
+
+    payload = json.dumps(calls, ensure_ascii=False, separators=(",", ":")).encode()
+    return hashlib.sha256(payload).hexdigest()
+
+
+def schedule(train, stations, sequence):
+    subset = []
+    for c in train.calls:
+        code = station_code(train.source, c.stop, stations)
+        labels = rail_codes((code,))
+        if (c.alighting or c.boarding) and labels and labels[0] in sequence:
+            subset.append((labels[0], c.arrival, c.departure, c.boarding, c.alighting))
+    if tuple(x[0] for x in subset) != sequence:
+        # La frontera no es una parada comercial. Algunas prolongaciones proceden
+        # de un segundo cuadro que habrá que comprobar por separado.
+        return None
+    return time_fingerprint(subset)
+
+
 @dataclass
 class Pattern:
     operator: str
@@ -76,6 +98,9 @@ class Pattern:
     sequence: tuple[str, ...]
     labels: set[str] = field(default_factory=set)
     sources: set[str] = field(default_factory=set)
+    schedules: dict[tuple[str, str, str], set[date]] = field(
+        default_factory=lambda: defaultdict(set)
+    )
     notices: set[str] = field(default_factory=set)
     trains: dict[str, set[date]] = field(default_factory=lambda: defaultdict(set))
     days: dict[str, set[date]] = field(default_factory=lambda: defaultdict(set))
@@ -229,6 +254,9 @@ def patterns(downloads: Path | None = None):
             key = (train.operator, tag, seq)
             p = catalogue.setdefault(key, Pattern(*key))
             p.add(train, notes)
+            signature = schedule(train, stations, seq)
+            if signature:
+                p.schedules[train.source, train.number, signature].update(train.dates)
             days.update(train.dates)
             numbers.add(train.number)
             for day in train.dates:

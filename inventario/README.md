@@ -83,6 +83,32 @@ La columna de intervalos de la [revisión](criterios/revisiones.tsv) acota los e
 
 La comparación divide cada geometría en celdas de hasta 25 m. Se toma una celda entera si la distancia de su punto medio al trazado publicado más la mitad de la longitud geométrica de la celda es de 40 m o menos. La sección y las posiciones inicial y final en metros permiten unir intervalos compartidos. Cada plataforma cuenta una vez en el total, con independencia del número de servicios, sentidos o fichas. Es una cota conservadora. Un hueco puede deberse a un túnel, a la representación de dos vías o a una discrepancia real. No se completa por interpolación. Las distancias por eje no se suman directamente. El mapa por sí solo tampoco acredita los horarios.
 
+### Comprobación de servicios y pasos
+
+Se necesitan una base desechable local de PostgreSQL, el código de la publicación y una importación completa de esa versión. La variable `ONIEL_DATABASE_URL` debe apuntar a esa base aislada. El cálculo de lo esperado anterior no depende de la base ni de la API. El ejemplo usa las rutas desde `inventario/`. Hay que sustituir `version` por los 12 primeros caracteres de la revisión contrastada y `acta` por la ruta de su acta.
+
+```sh
+(cd ../backend && uv run --locked oniel-data import all --no-snapshot)
+psql "$ONIEL_DATABASE_URL" -XAtq -v ON_ERROR_STOP=1 -f horarios_cargados.sql > salida/viajes.jsonl
+uv run --locked python contraste_horario.py --mapa "salida/$version" \
+  --viajes salida/viajes.jsonl --cobertura ../frontend/public/data/coverage.json \
+  --salida salida/local
+```
+
+La consulta de solo lectura toma la última edición de cada fuente, incluidas las caducadas. En `salida/local/` quedan el detalle por patrón, las diferencias a la inversa, el resumen con las huellas y las variantes por comprobar. El control compara todos los días, los horarios al segundo y los permisos de subida y bajada. Una fecha dentro de los extremos del calendario puede no tener tren. Los casos con contactos en la frontera sin parada, fuentes contradictorias o prolongaciones sin una secuencia individual completa quedan pendientes. Una coincidencia de calendarios por sí sola tampoco resuelve el trazado.
+
+Cada paso se dirige según el sentido de circulación y se comprueba la continuidad de extremo a extremo, incluso si hay pasos intermedios sin hora. La proximidad al final de una estación puede incluir unos metros del siguiente tramo. Si las referencias forman un árbol sin alternativas, se conserva la cadena única entre las estaciones extremas, comprobando las paradas en orden. Los circuitos y las alternativas paralelas quedan pendientes de revisión. Un tren que apenas toca una línea no acredita su recorrido entero.
+
+El contraste con la API usa el servidor local de pruebas en el puerto 8022 salvo que se indique expresamente la publicación. Se comprueban también los recuentos por operador de cada tramo de la instantánea. Para verificar producción se debe haber comprobado el despliegue según la [guía del proyecto](../docs/despliegue.md). El programa exige que coincidan la versión al comenzar y al terminar, el acta de las fichas y la cobertura completa. La comprobación de cada variante usa una fecha efectiva. Las fechas restantes se contrastan con la importación local de la misma versión. Las consultas y las huellas de respuesta quedan en el registro.
+
+```sh
+uv run --locked python verificar_servicio.py --local salida/local \
+  --viajes salida/viajes.jsonl --cobertura ../frontend/public/data/coverage.json \
+  --produccion --acta "$acta" --salida salida/servicios
+```
+
+Para la prueba local se omiten `--produccion` y `--acta`. Los ficheros de una prueba local no se contabilizan como evidencia de producción. El fichero de trabajo `viajes.jsonl` se queda en el directorio ignorado. Solo el resumen, los identificadores, las fechas de contraste y las huellas se guardan en el registro.
+
 ## Reutilización
 
 Los originales y derivados mantienen las condiciones de sus editores. [El manifiesto](fuentes.json) da la autoría, la procedencia, la fecha, la licencia y las huellas. Los datos técnicos son © Administrador de infraestructuras ferroviarias. La tabla legal está basada en datos de la [Agencia Estatal Boletín Oficial del Estado](https://www.boe.es/) y la Orden FOM/710/2015 consolidada a 19 de noviembre de 2022. La versión técnica de Adif es V68, octubre de 2026.

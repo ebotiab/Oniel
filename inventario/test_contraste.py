@@ -1,0 +1,191 @@
+"""Pruebas de los contrastes que requieren una importación o un despliegue."""
+
+import json
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+from contraste_horario import (
+    canonical_path,
+    declared,
+    expand,
+    load_services,
+    public_calls,
+    reconcile,
+    station_path,
+)
+from programa import time_fingerprint
+from verificar_servicio import minute, query, segment_counts, validate_coverage, verify_trip
+
+
+def source():
+    return {
+        "edición": "fecha",
+        "sha256": "hash",
+        "operador": "renfe",
+        "número": "12345",
+        "viaje": "ejemplo",
+        "producto": "Regional",
+        "resolución": "completa",
+        "días": ["2026-12-18", "2026-12-20"],
+        "paradas": [["001", 0, 0, True, False], ["003", 60, 60, False, True]],
+        "pasos": [["L:B:C", True, "estimado"], ["L:A:B", True, "publicado"]],
+    }
+
+
+def read(rows):
+    with tempfile.TemporaryDirectory() as tmp:
+        path = Path(tmp) / "muestra.jsonl"
+        path.write_text("".join(json.dumps(x) + "\n" for x in rows))
+        return load_services(path, {"fecha": "hash"})
+
+
+def contrast(rows):
+    actual, _ = read(rows)
+    signature = time_fingerprint(public_calls(source()["paradas"]))
+    p = {
+        "operador": "renfe",
+        "ámbito": "MD",
+        "paradas": ["001", "003"],
+        "calendario": {"12345": "2026-12-18 2026-12-20"},
+        "huellas": [["renfe", "12345", signature, "2026-12-18 2026-12-20"]],
+        "observaciones": [],
+    }
+    network = {"P": {"tramos_oniel": "L:A:B L:B:C", "estado": "pendiente de revisión"}}
+    return reconcile({"P": p}, actual, network, {"001": "A", "003": "C"}, "2026-12-16")
+
+
+class Contraste(unittest.TestCase):
+    def test_sabado_ausente_y_solapes(self):
+        dates = expand("2026-12-17/2026-12-18 2026-12-20")
+        self.assertEqual(len(dates), 3)
+        self.assertNotIn("2026-12-19", dates)
+        for period in ("2026-12-17/2026-12-18 2026-12-18", "2026-12-17/2026-12-15"):
+            with self.assertRaises(ValueError):
+                expand(period)
+
+    def test_los_pasos_no_se_ordenan_por_la_hora_estimada(self):
+        passes = source()["pasos"]
+        self.assertEqual(canonical_path(passes), ("A", "B", "C"))
+        self.assertEqual(canonical_path([(k, False, m) for k, _, m in passes]), ("C", "B", "A"))
+        for bad in (
+            ["L:B:C", True, "estimado"],
+            ["L:X:Y", True, "publicado"],
+            ["L:C:A", True, "estimado"],
+            ["L:C:D", None, "estimado"],
+            ["L:C:D", True, "indeterminado"],
+            ["L:C:B", True, "estimado"],
+        ):
+            self.assertEqual(canonical_path([*passes, bad]), ())
+
+    def test_cola_mas_alla_de_la_estacion_y_caminos_ambiguos(self):
+        edges = {"L:A:B", "L:B:C"}
+        self.assertEqual(station_path(edges | {"L:C:D"}, ["A", "C"]), edges)
+        for other in ("V:A:B", "V:A:C", "V:D:E"):
+            self.assertIsNone(station_path(edges | {other}, ["A", "C"]))
+        self.assertIsNone(station_path(edges, ["A", "C", "B"]))
+
+    def test_cada_dia_exige_paradas_permisos_horas_y_sentido(self):
+        item = source()
+        result, conflicts, checks = contrast([item])
+        self.assertEqual(len(checks), 1)
+        self.assertFalse(conflicts)
+        self.assertEqual(result[0][2:4], (2, 2))
+        for change in (
+            {"días": ["2026-12-18"]},
+            {"resolución": "parcial"},
+            {"pasos": []},
+            {"paradas": [["001", 0, 1, True, False], item["paradas"][-1]]},
+            {"paradas": [["001", 0, 0, True, True], item["paradas"][-1]]},
+        ):
+            self.assertFalse(contrast([item | change])[2])
+        result, issues, checks = contrast([item, item | {"viaje": "otro"}])
+        self.assertFalse(checks)
+        self.assertTrue(issues)
+        self.assertIn("varias ofertas", result[0][-1])
+
+    def test_cercanias_con_nombre_regional_y_extremos_contrastados(self):
+        row = source()
+        row["número"] = "15210"
+        row["paradas"][0][0] = "65411"
+        row["paradas"][1][0] = "71500"
+        self.assertTrue(read([row])[1])
+        self.assertFalse(read([row | {"número": "12345"}])[1])
+        self.assertTrue(read([source() | {"producto": "RG1"}])[1])
+
+    def test_version_y_repeticiones(self):
+        row = source()
+        for fields in (
+            {"sha256": "otro"},
+            {"días": ["2026-12-20"] * 2},
+            {"días": []},
+            {"paradas": []},
+        ):
+            with self.assertRaises(ValueError):
+                read([row | fields])
+        with self.assertRaises(ValueError):
+            read([row, row])
+
+    def test_un_operador_caducado_no_se_pierde(self):
+        d = {"id": "edición", "source_id": "origen", "retrieved_on": "2026-12-01", "sha256": "hash"}
+        cov = {"datasets": [], "unavailable_datasets": [d]}
+        self.assertEqual(declared(cov), {"edición": "hash"})
+        with self.assertRaises(ValueError):
+            validate_coverage(cov, {"datasets": []})
+
+    def test_suma_por_tramo_y_operador_en_fichas_compartidas(self):
+        actual, _ = read([source()])
+        cov = {"datasets": [{"id": "fecha"}], "reference_date": "2026-12-20"}
+        counts = {s[0]: {"renfe": 1} for s in source()["pasos"]}
+        f = {
+            "segments": [{"id": k} for k in counts],
+            "counts": dict.fromkeys(counts, 1),
+            "counts_by_operator": counts,
+        }
+        self.assertEqual(segment_counts(actual, cov, [f, f]), 2)
+        f["counts_by_operator"]["L:B:C"] = {"otro": 1}
+        with self.assertRaises(ValueError):
+            segment_counts(actual, cov, [f])
+
+    def test_detalle_publicado_medianoche_y_dias_sueltos(self):
+        s = source()
+        self.assertEqual(minute(86461), "00:01 (+1)")
+        detail = {
+            "operator_id": "renfe",
+            "id": "ejemplo",
+            "train_number": "12345",
+            "product": "Regional",
+            "resolution": "completa",
+            "valid_from": "2026-12-18",
+            "valid_to": "2026-12-20",
+            "stops": [
+                {
+                    "stop_id": "001",
+                    "node_id": "A",
+                    "arrival": "00:00",
+                    "departure": "00:00",
+                    "drop_off_type": 1,
+                },
+                {
+                    "stop_id": "003",
+                    "node_id": "C",
+                    "arrival": "00:01",
+                    "departure": "00:01",
+                    "pickup_type": 1,
+                },
+            ],
+        }
+        self.assertEqual(verify_trip(detail, s), "coincide")
+        detail["stops"][0]["drop_off_type"] = 0
+        self.assertIn("permisos", verify_trip(detail, s))
+
+    def test_consulta_ajena_al_visor_no_se_envia(self):
+        with patch("verificar_servicio.subprocess.run") as send:
+            with self.assertRaises(ValueError):
+                query("https://example.invalid", "/api/services/123")
+            send.assert_not_called()
+
+
+if __name__ == "__main__":
+    unittest.main()

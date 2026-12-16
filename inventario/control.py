@@ -95,6 +95,10 @@ def origin_data(asof, output, downloads=None):
             "paradas": list(p.sequence),
             "fuentes": {k: dates_as_ranges(days) for k, days in p.days.items()},
             "calendario": {k: dates_as_ranges(days) for k, days in p.trains.items()},
+            "huellas": [
+                [source, num, signature, dates_as_ranges(days)]
+                for (source, num, signature), days in sorted(p.schedules.items())
+            ],
             "estado": "última fecha anterior al corte" if not current else "oferta registrada",
             "observaciones": sorted(p.notices),
             "asignación": reason,

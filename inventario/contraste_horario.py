@@ -1,0 +1,306 @@
+"""Compara el inventario contra una importación aislada, sin atribuirla al visor."""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import hashlib
+import json
+from collections import Counter, defaultdict
+from datetime import date, timedelta
+from pathlib import Path
+
+import networkx as nx
+
+from control import FORBIDDEN, dump, table
+from horarios import ROOT
+from itinerarios import ordered
+from programa import commuter, time_fingerprint
+from red import ALIASES
+
+
+def expand(text):
+    """También detecta un solape accidental en los calendarios resumidos."""
+    days = set()
+    for entry in text.split():
+        limits = entry.split("/")
+        if len(limits) not in (1, 2):
+            raise ValueError(f"Fecha no válida {entry}")
+        a, b = date.fromisoformat(limits[0]), date.fromisoformat(limits[-1])
+        if b < a:
+            raise ValueError(f"Intervalo invertido {entry}")
+        for offset in range((b - a).days + 1):
+            day = (a + timedelta(days=offset)).isoformat()
+            if day in days:
+                raise ValueError(f"Día repetido {day}")
+            days.add(day)
+    return days
+
+
+def read_tsv(path, key):
+    values = {}
+    with path.open(encoding="utf-8") as f:
+        for record in csv.DictReader(f, delimiter="\t"):
+            if record[key] in values:
+                raise ValueError(f"Identificador repetido en {path.name}")
+            values[record[key]] = record
+    return values
+
+
+def public_calls(stops):
+    return [
+        (ALIASES.get(code, code), arr, dep, pickup, drop)
+        for code, arr, dep, pickup, drop in stops
+        if pickup or drop
+    ]
+
+
+def canonical_path(passes):
+    """Los identificadores de Oniel codifican la orientación de la ficha titular."""
+    # Los pasos estimados pueden carecer de hora de entrada. El orden de las
+    # filas no sirve para encadenarlos. Se exige una única cadena dirigida.
+    edges = {}
+    ends = set()
+    for segment, direction, kind in passes:
+        if direction is None or kind == "indeterminado":
+            return ()
+        _, origin, destination = segment.split(":")
+        a, b = (origin, destination) if direction else (destination, origin)
+        if a in edges or b in ends or a == b:
+            return ()
+        edges[a] = b
+        ends.add(b)
+    starts = set(edges) - ends
+    if len(starts) != 1:
+        return ()
+    result = [starts.pop()]
+    while result[-1] in edges:
+        result.append(edges.pop(result[-1]))
+    return () if edges else tuple(result)
+
+
+def station_path(segments, stops):
+    """Descarta prolongaciones de la polilínea próximas al punto de parada.
+
+    La posición oficial y la del nodo dibujado pueden diferir unos metros.
+    Solo se recorta una prolongación de un árbol continuo que ya enlaza, sin
+    alternativa posible, todas las paradas. No se crean enlaces nuevos.
+    """
+    if not segments or not stops or not all(stops) or len(set(stops)) != len(stops):
+        return None
+    graph = nx.Graph()
+    for key in segments:
+        _, a, b = key.split(":")
+        if graph.has_edge(a, b):
+            return None
+        graph.add_edge(a, b, key=key)
+    if not nx.is_tree(graph) or any(stop not in graph for stop in stops):
+        return None
+    path = nx.shortest_path(graph, stops[0], stops[-1])
+    if not ordered(stops, path):
+        return None
+    return {graph[a][b]["key"] for a, b in zip(path[:-1], path[1:], strict=True)}
+
+
+def declared(coverage):
+    editions = {}
+    for e in coverage["datasets"] + coverage.get("unavailable_datasets", []):
+        previous = editions.get(e["source_id"])
+        if previous is None or (e["retrieved_on"], e["id"]) > (
+            previous["retrieved_on"],
+            previous["id"],
+        ):
+            editions[e["source_id"]] = e
+    return {entry["id"]: entry["sha256"] for entry in editions.values()}
+
+
+def load_services(path, latest):
+    by_key = defaultdict(list)
+    ids = set()
+    editions = {}
+    issues = Counter()
+    for line in path.read_text().splitlines():
+        obj = json.loads(line)
+        operator = obj["operador"]
+        number = obj["número"]
+        edition = obj["edición"]
+        editions[edition] = obj["sha256"]
+        if latest.get(edition) != obj["sha256"]:
+            raise ValueError(f"Fichero ajeno a la versión que se coteja {edition}")
+        key = (edition, obj["viaje"])
+        if key in ids or not obj["días"] or not obj["paradas"]:
+            raise ValueError(f"Viaje repetido o incompleto {key}")
+        ids.add(key)
+        if len(set(obj["días"])) != len(obj["días"]):
+            raise ValueError(f"Fechas duplicadas en {key}")
+        calls = public_calls(obj["paradas"])
+        sequence = [c[0] for c in calls]
+        obj["paradas_comerciales"] = sequence
+        obj["firma"] = time_fingerprint(calls)
+        obj["nodos"] = canonical_path(obj["pasos"] or [])
+        if obj["producto"].upper() in FORBIDDEN or (
+            operator == "renfe" and commuter(number, sequence)
+        ):
+            issues["servicio de Cercanías importado", operator, number, obj["viaje"]] += len(
+                obj["días"]
+            )
+        for day in obj["días"]:
+            by_key[operator, number, day].append(obj)
+    if editions != latest:
+        raise ValueError(f"Falta una edición de la cobertura {sorted(set(latest) - set(editions))}")
+    return by_key, issues
+
+
+def check_run(item, seq, stops, signatures, segments):
+    problems = set()
+    if item["paradas_comerciales"] != seq:
+        problems.add("paradas")
+    if len(signatures) != 1:
+        problems.add("horas ausentes o en conflicto")
+    elif item["firma"] not in signatures:
+        problems.add("horas o permisos")
+    if segments is None or set(x[0] for x in item["pasos"] or []) != segments:
+        problems.add("tramos")
+    if not item["nodos"]:
+        problems.add("pasos discontinuos o sin sentido")
+    elif not all(stops) or not ordered(stops, item["nodos"]):
+        problems.add("paradas sin paso asignado")
+    elif stops[0] != item["nodos"][0] or stops[-1] != item["nodos"][-1]:
+        problems.add("pasos fuera de los extremos")
+    if item["resolución"] != "completa":
+        problems.add("resolución parcial")
+    return problems
+
+
+def reconcile(patterns, imported, network, station_ids, asof):
+    expected = defaultdict(set)
+    collisions = Counter()
+    results = []
+    variants = []
+    for key, p in patterns.items():
+        trace = network[key]
+        problems = Counter()
+        stops = [station_ids.get(s, "") for s in p["paradas"]]
+        segments = station_path(set(trace["tramos_oniel"].split()), stops)
+        matches = 0
+        count = 0
+        dates = set()
+        fingerprints = defaultdict(set)
+        for _source, num, signature, intervals in p["huellas"]:
+            for day in expand(intervals):
+                fingerprints[num, day].add(signature)
+        runs = defaultdict(set)
+        for number, period in p["calendario"].items():
+            for day in sorted(expand(period)):
+                count += 1
+                dates.add(day)
+                k = (p["operador"], number, day)
+                expected[k].add(key)
+                items = imported.get(k, ())
+                if len(items) != 1:
+                    problems["varias ofertas" if items else "sin viaje"] += 1
+                    continue
+                item = items[0]
+                errors = check_run(item, p["paradas"], stops, fingerprints[number, day], segments)
+                problems.update(errors)
+                if not errors:
+                    runs[item["viaje"], number].add(day)
+                    matches += 1
+        status = "pendiente de comprobar en producción"
+        if not dates or max(dates) < asof:
+            status = "anterior al corte"
+        elif p["ámbito"] not in {"AV", "MD", "AV+MD"}:
+            status = "ámbito por contrastar"
+        elif trace["estado"] != "pendiente de revisión":
+            status = "geografía pendiente"
+        elif problems or matches != count:
+            status = "discrepancias"
+        elif p["observaciones"]:
+            status = "revisar incidencias"
+        elif matches:
+            for (service, number), days in runs.items():
+                variants.append((key, p["operador"], number, service, sorted(days)))
+        results.append(
+            (
+                key,
+                p["ámbito"],
+                count,
+                matches,
+                status,
+                " / ".join(f"{e} ({n})" for e, n in sorted(problems.items())),
+            )
+        )
+    for k, items in imported.items():
+        op, number, _ = k
+        if k not in expected:
+            for item in items:
+                collisions["sin patrón esperado", op, number, item["viaje"]] += 1
+        if len(items) > 1:
+            collisions[
+                "varios viajes para un número y día",
+                op,
+                number,
+                " ".join(sorted(x["viaje"] for x in items)),
+            ] += 1
+        if len(expected[k]) > 1:
+            collisions[
+                "varios patrones de referencia", op, number, " ".join(sorted(expected[k]))
+            ] += 1
+    return results, collisions, variants
+
+
+def compare_import(source, data, publication, coverage, out):
+    known = declared(json.loads(coverage.read_text()))
+    actual, issues = load_services(source, known)
+    patterns = json.loads((data / "patrones.json").read_text())
+    routes = read_tsv(publication / "recorridos.tsv", "patrón")
+    summary = json.loads((publication / "resumen.json").read_text())
+    nodes = read_tsv(publication / "estaciones.tsv", "código")
+    if set(patterns) != set(routes):
+        raise ValueError("Volver a cotejar el mapa con los mismos patrones")
+    mapping = {
+        k: v["identificadores_oniel"]
+        for k, v in nodes.items()
+        if len(v["identificadores_oniel"].split()) == 1
+    }
+    matches, conflicts, checks = reconcile(patterns, actual, routes, mapping, summary["corte"])
+    conflicts.update(issues)
+    table(out, "cotejo-local", "patrón ámbito trenes_día coincidencias estado alertas", matches)
+    table(
+        out,
+        "excepciones-locales",
+        "observación operador número viajes días",
+        ((*k, v) for k, v in sorted(conflicts.items())),
+    )
+    dump(out, "candidatos", checks)
+    summary = {
+        "fase": "contraste con la importación aislada",
+        "commit_del_mapa": summary["commit"],
+        "sha256_importación": hashlib.sha256(source.read_bytes()).hexdigest(),
+        "sha256_cobertura": hashlib.sha256(coverage.read_bytes()).hexdigest(),
+        "sha256_inventario": hashlib.sha256((data / "patrones.json").read_bytes()).hexdigest(),
+        "ediciones": known,
+        "patrones": dict(Counter(r[4] for r in matches)),
+        "trenes_día": len(actual),
+        "incidencias": dict(Counter(k[0] for k in conflicts)),
+    }
+    dump(out, "contraste-local", summary)
+    return summary
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--viajes", type=Path, required=True)
+    parser.add_argument("--cobertura", type=Path, required=True)
+    parser.add_argument("--mapa", type=Path, required=True)
+    parser.add_argument("--inventario", type=Path, default=ROOT / "salida/esperado")
+    parser.add_argument("--salida", type=Path, required=True)
+    args = parser.parse_args()
+    result = compare_import(args.viajes, args.inventario, args.mapa, args.cobertura, args.salida)
+    print(json.dumps(result, ensure_ascii=False, indent=2))
+    if result["incidencias"].get("servicio de Cercanías importado"):
+        raise SystemExit(1)
+
+
+if __name__ == "__main__":
+    main()
