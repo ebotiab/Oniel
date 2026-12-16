@@ -1,0 +1,10 @@
+{
+  "editor": "Ferrocarrils de la Generalitat de Catalunya",
+  "título": "Paradas facultativas y horarios de Lleida a La Pobla de Segur",
+  "referencia": "Cuadro de horarios, página 1",
+  "consulta": "2026-12-16",
+  "url": "https://www.fgc.cat/wp-content/uploads/2026/01/horaris_tarifes_lps.pdf",
+  "sha256": "a5ab2a45ef2d5251db4411d94fac948c5e2fdd95dda24eb663e03af1f9b8f725",
+  "uso": "Paradas a petición identificadas en el cuadro de horarios de la RL2.",
+  "observaciones": "Los símbolos del horario distinguen las paradas facultativas. Para los días de circulación, los segundos y las excepciones se usa el GTFS de FGC."
+}

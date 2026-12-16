@@ -97,11 +97,9 @@ def simplify(coords: list[Coord], tolerance_m: float) -> list[Coord]:
     kx = math.cos(math.radians((coords[0][1] + coords[-1][1]) / 2)) * 111_320
     ky = 111_320.0
     pts = [(c[0] * kx, c[1] * ky) for c in coords]
-    keep = [False] * len(coords)
-    keep[0] = keep[-1] = True
-    stack = [(0, len(coords) - 1)]
-    while stack:
-        first, last = stack.pop()
+
+    def outside(first: int, last: int) -> int:
+        """Índice del punto más alejado si alguno supera la tolerancia."""
         ax, ay = pts[first]
         dx, dy = pts[last][0] - ax, pts[last][1] - ay
         l2 = dx * dx + dy * dy
@@ -112,8 +110,25 @@ def simplify(coords: list[Coord], tolerance_m: float) -> list[Coord]:
             d2 = (px - t * dx) ** 2 + (py - t * dy) ** 2
             if d2 > worst_d2:
                 worst, worst_d2 = i, d2
+        return worst
+
+    keep = [False] * len(coords)
+    keep[0] = keep[-1] = True
+    stack = [(0, len(coords) - 1)]
+    while stack:
+        first, last = stack.pop()
+        worst = outside(first, last)
         if worst >= 0:
             keep[worst] = True
             stack.append((first, worst))
             stack.append((worst, last))
-    return [c for c, k in zip(coords, keep, strict=True) if k]
+    # Al subdividir las dos ramas, un vértice que las separaba puede quedar
+    # de más. Para unirlas se comprueban de nuevo todos los puntos originales
+    # entre los extremos, incluidos los que descartó la primera pasada.
+    result: list[int] = []
+    for i, chosen in enumerate(keep):
+        if chosen:
+            while len(result) >= 2 and outside(result[-2], i) < 0:
+                result.pop()
+            result.append(i)
+    return [coords[i] for i in result]

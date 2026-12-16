@@ -1,0 +1,10 @@
+{
+  "editor": "Ferrocarrils de la Generalitat de Catalunya",
+  "título": "Cuadro de velocidades de la línea de Lleida a La Pobla de Segur",
+  "referencia": "Proyecto de Térmens, página 141 del PDF",
+  "consulta": "2026-12-16",
+  "url": "https://contractaciopublica.cat/ca/detall-publicacio/868c5053-367e-42e7-a068-96dd52f66f77/300894078",
+  "sha256": "fe85088a5b2f5695612ef2fb7254cd071c8264d6e812eb932e92a2b38bf91bce",
+  "uso": "Características de la vía y cuadro de velocidades hasta Santa Linya. Los límites cambian dentro de un mismo tramo y según el sentido.",
+  "observaciones": "El anexo de trazado del proyecto de Térmens reproduce el cuadro de ambos sentidos. Se toma la máxima indicada en cada tramo. De Santa Linya a La Pobla faltan los cuadros. No se incorporan obras previstas."
+}

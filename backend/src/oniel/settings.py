@@ -89,6 +89,7 @@ class Settings(BaseSettings):
         "salou-tarragona",
         "portbou-iberico",
         "portbou-estandar",
+        "lleida-la-pobla",
     ]
 
 
