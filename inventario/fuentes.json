@@ -363,5 +363,45 @@
     "consulta": "2026-12-16T14:06:52+01:00",
     "sha256": "310217ffbeece76dc59cf2131f8d4bada321e2687200b747c9c7b12fff55f920",
     "licencia": "Solo consulta. No se redistribuye el documento."
+  },
+  "posiciones-2026-12-16_1057": {
+    "archivo": "originales/posiciones_renfe_2026-12-16_1057.json.gz",
+    "autor": "Renfe Viajeros",
+    "ficha": "https://data.renfe.com/dataset/posicion-vehiculos-av-ld-md",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
+    "consulta": "2026-12-16T10:57:50+01:00",
+    "sha256": "ba40fe8289ab0431dab780f966e5e5a0ca6e07b0e61d5d1a35fa251613e058c6"
+  },
+  "posiciones-2026-12-16_1135": {
+    "archivo": "originales/posiciones_renfe_2026-12-16_1135.json.gz",
+    "autor": "Renfe Viajeros",
+    "ficha": "https://data.renfe.com/dataset/posicion-vehiculos-av-ld-md",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
+    "consulta": "2026-12-16T11:35:07+01:00",
+    "sha256": "019440e63e261aeb429dcaadf75d3ae7eb48eb073d5d5ea1156c7437be75b167"
+  },
+  "posiciones-2026-12-16_1429": {
+    "archivo": "originales/posiciones_renfe_2026-12-16_1429.json.gz",
+    "autor": "Renfe Viajeros",
+    "ficha": "https://data.renfe.com/dataset/posicion-vehiculos-av-ld-md",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
+    "consulta": "2026-12-16T14:29:41+01:00",
+    "sha256": "aa29479282ba44ba20f4d592575da064f5adffb9da11dd4862890a9299eef84e"
+  },
+  "incidencias-2026-12-16_1429": {
+    "archivo": "originales/incidencias_renfe_2026-12-16_1429.json.gz",
+    "autor": "Renfe Viajeros",
+    "ficha": "https://data.renfe.com/dataset/horarios-viaje-alta-velocidad-larga-media-distancia",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://gtfsrt.renfe.com/trip_updates_LD.json",
+    "consulta": "2026-12-16T14:29:41+01:00",
+    "sha256": "2142a3cc375a68c0ec8d35206044f9bcdd9642664e5f8db1d56b1022e01eac7c"
   }
 }

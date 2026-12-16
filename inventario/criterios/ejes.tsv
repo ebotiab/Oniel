@@ -84,7 +84,7 @@ I001	AV	Límite Adif – frontera del Pertús	04313 I001 LFP-frontera	renfe sncf
 512	MD	Zafra – Jabugo – Huelva Mercancías	40100 512 43023	renfe
 516	MD	Mérida – Zafra – Los Rosales	37500 516 50700	renfe
 520	AV+MD	Ciudad Real – Puertollano – Mérida – Badajoz	37200 520 37606	renfe
-522	MD	Manzanares – Daimiel – Ciudad Real	50100 522 37200	renfe
+522	AV+MD	Manzanares – Daimiel – Ciudad Real	50100 522 37200	renfe
 500	AV+MD	Madrid-Atocha Cercanías – bifurcación Planetario – Talavera – Monfragüe – Casas de Millán – Casa de la Torre	18000 300 B6002 500 B3503	renfe
 530	AV+MD	Monfragüe – El Chaparral – San Esteban – Plasencia	30000 530 B3500 536 B3501 026 30002	renfe
 534	AV+MD	Bifurcación El Chaparral – Arroyo de la Herrera	B3500 534 03500	renfe

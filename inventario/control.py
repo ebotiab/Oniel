@@ -14,6 +14,7 @@ from cotejo import continuity, contrast, matches, total, verify_release
 from ejes import corridors, read_table
 from horarios import ROOT
 from itinerarios import itinerary, read_rules
+from posiciones import positions, supported
 from programa import INITIAL_DATE, dates_as_ranges, patterns
 from red import ALIASES, Network
 
@@ -72,6 +73,12 @@ def origin_data(asof, output, downloads=None):
     if len(services) != len({p.key for p in services}):
         raise ValueError("Patrones de servicio duplicados")
     g = Network.read(calls)
+    table(
+        output,
+        "observaciones",
+        "consulta cabecera fuente viaje estado tramo distancia_m otros_a_10_m",
+        positions(g),
+    )
     axes = corridors(g)
     rules = read_rules()
     parts = defaultdict(set)
@@ -85,6 +92,8 @@ def origin_data(asof, output, downloads=None):
         if FORBIDDEN.intersection(label.upper() for label in p.labels):
             raise ValueError(f"Cercanías entre los servicios esperados {p.key}")
         legs, reason = itinerary(axes, rules, p.group, p.sequence, p.operator)
+        if not supported(p):
+            legs, reason = (), "desvío fuera del periodo o de los trenes confirmados"
         current = any(d >= asof for d in p.dates)
         scope = scope_for(p.group, legs)
         expected[p.key] = {
@@ -246,6 +255,13 @@ def deployment(manifest):
         if key in seen or key not in segments or s["by_operator"] != segments[key][1]:
             problems.append(("alternativa repetida o sin correspondencia", key))
         seen.add(key)
+    # La ficha convencional y la de alta velocidad de Atocha comparten un nodo del visor.
+    # Esto solo concilia la parada. En la topología y en los horarios se mantienen separados
+    # los accesos 18000 y 60000. No se convierte un servicio de Cercanías en un regional.
+    if stations.get("60000") == {"madrid-puerta-de-atocha"} and "18000" not in stations:
+        conventional = manifest.get("lines/convencional-madrid-alcazar-cordoba.json", {})
+        if any(n["id"] == "madrid-puerta-de-atocha" for n in conventional.get("nodes", [])):
+            stations["18000"].add("madrid-puerta-de-atocha")
     for code, ids in stations.items():
         if len(ids) > 1:
             problems.append(("varios nodos para el mismo código", code, sorted(ids)))

@@ -17,8 +17,10 @@ from cotejo import intervals, total, verify_release
 from ejes import corridors, read_table
 from horarios import DAYS, Call, Train, calendars, combine, national, seconds
 from itinerarios import itinerary, ordered, read_rules
+from posiciones import positions, supported
 from programa import (
     PAT_DAYS,
+    Pattern,
     add_raiano,
     dates_as_ranges,
     periods,
@@ -235,6 +237,38 @@ class Infraestructura(unittest.TestCase):
             review_parts(axis, "17000:10600,10400:10600")
         with self.assertRaises(ValueError):
             review_parts(axis, "17000:12345")
+
+    def test_refuerzo_en_convencional_por_manzanares(self):
+        pattern = Pattern("renfe", "AV+MD", ("18000", "37200"))
+        pattern.days["renfe"].update(PAT_DAYS)
+        pattern.trains["35816"].update(PAT_DAYS)
+        self.assertTrue(supported(pattern))
+        route, status = itinerary(
+            self.axes, self.rules, pattern.group, pattern.sequence, pattern.operator
+        )
+        self.assertEqual(status, "asignado")
+        self.assertEqual({leg.part.section.line for leg in route}, {"300", "400", "522"})
+        back, _ = itinerary(
+            self.axes, self.rules, pattern.group, pattern.sequence[::-1], pattern.operator
+        )
+        self.assertEqual(tuple(leg.reverse() for leg in reversed(route)), back)
+        recorded = list(positions(self.network))
+        for number, key in [("35816", "033000090"), ("35816", "033000110"), ("35817", "044000010")]:
+            self.assertIn(key, {leg.part.section.key for leg in route})
+            self.assertTrue(
+                any(
+                    v[3].startswith(number) and v[5] == key and v[6] < 1 and not v[7]
+                    for v in recorded
+                )
+            )
+        self.assertTrue(
+            any(v[3].startswith("35845") and v[4] == "supresión comunicada" for v in recorded)
+        )
+        pattern.days["renfe"].add(date(2026, 12, 17))
+        self.assertFalse(supported(pattern))
+        pattern.days["renfe"].remove(date(2026, 12, 17))
+        pattern.trains["00001"].update(PAT_DAYS)
+        self.assertFalse(supported(pattern))
 
     def test_intercity_con_y_sin_linea_de_alta_velocidad(self):
         self.assertEqual(scope_for("IC", self.axes["984"].steps), "AV")

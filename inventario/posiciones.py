@@ -1,0 +1,65 @@
+"""Contraste puntual de la posición publicada por Renfe con la red del gestor."""
+
+from __future__ import annotations
+
+import gzip
+import json
+from datetime import datetime
+from zoneinfo import ZoneInfo
+
+from shapely import Point, STRtree
+
+from horarios import ROOT
+from programa import PAT_DAYS, TRANSFER
+from red import TO_GRID, checked_path
+
+REFUERZOS = TRANSFER - {"17041", "18170"}
+VILAFRANCA = {"15032", "15035", "17050", "17056", "17501", "17505", "18093", "18096"}
+
+
+def positions(model, base=ROOT):
+    """Una observación cercana no decide el trazado. Informa también de paralelas a 10 m."""
+    sources = json.loads((base / "fuentes.json").read_text())
+    sections = [s for s in model.sections.values() if s.path is not None]
+    tree = STRtree([s.path for s in sections])
+    for key, meta in sorted(sources.items()):
+        if not key.startswith(("posiciones-", "incidencias-")):
+            continue
+        with gzip.open(checked_path(sources, key, base)) as f:
+            data = json.load(f)
+        stamp = datetime.fromtimestamp(int(data["header"]["timestamp"]), ZoneInfo("Europe/Madrid"))
+        for item in data["entity"]:
+            update = item.get("vehicle", item.get("tripUpdate", {}))
+            trip = update.get("trip", {})
+            code = trip.get("tripId", "")
+            number = code[:5]
+            if number not in REFUERZOS | VILAFRANCA:
+                continue
+            row = (meta["consulta"], stamp.isoformat(), key, code)
+            if trip.get("scheduleRelationship") == "CANCELED":
+                yield *row, "supresión comunicada", "", "", ""
+                continue
+            if "position" not in update:
+                continue
+            p = update["position"]
+            point = Point(*TO_GRID(p["longitude"], p["latitude"]))
+            close = sorted(
+                (point.distance(sections[i].path), sections[i].key)
+                for i in tree.query(point, predicate="dwithin", distance=10)
+            )
+            if not close:
+                yield *row, "fuera del margen", "", "", ""
+            else:
+                distance, first = close[0]
+                yield *row, "posición", first, round(distance, 1), " ".join(k for _, k in close[1:])
+
+
+def supported(pattern):
+    """No prolongar el desvío de diciembre a otros números o días con los mismos extremos."""
+    if pattern.group != "AV+MD" or set(pattern.sequence) != {"18000", "37200"}:
+        return True
+    return (
+        pattern.operator == "renfe"
+        and set(pattern.trains) <= REFUERZOS
+        and pattern.dates <= PAT_DAYS
+    )
