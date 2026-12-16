@@ -1,0 +1,40 @@
+{
+  "source_id": "sncf-horarios-abiertos",
+  "catalogue_url": "https://transport.data.gouv.fr/datasets/horaires-sncf",
+  "license": "ODbL 1.0",
+  "license_url": "https://opendatacommons.org/licenses/odbl/1.0/",
+  "original": {
+    "url": "https://eu.ftp.opendatasoft.com/sncf/plandata/Export_OpenData_SNCF_GTFS_NewTripId.zip",
+    "downloaded_at": "2026-12-16T10:40:16+01:00",
+    "sha256": "50b70ee5805de35e9663cb5e238344431dd38a4710e9001d4c001293cf8b0635",
+    "size_bytes": 4780117,
+    "last_modified": "Tue, 15 Dec 2026 20:41:51 GMT",
+    "etag": "\"6b21a60f-48f055\"",
+    "uncompressed_bytes": 76180301,
+    "archive_url": "https://transport-data-gouv-fr-resource-history-prod.cellar-c2.services.clever-cloud.com/83582/83582.20261216.003105.338462.zip"
+  },
+  "criterion": {
+    "route_long_name": "Paris - Espagne TGV",
+    "route_ids": [
+      "FR:Line::6667353C-75C7-4A33-8ADE-EBA7FFC003C6:"
+    ],
+    "complete_trips": true,
+    "parent_stations": true
+  },
+  "script": "src/oniel/gtfs/sncf_extract.py",
+  "extract": {
+    "file": "gtfs_sncf_paris_espagne_2026-12-16.zip",
+    "sha256": "f3385fa69ea4eab6e61e60152d61537f0c67634052b45e85509f0011a0dd94c5",
+    "size_bytes": 9184,
+    "rows": {
+      "agency.txt": 1,
+      "calendar_dates.txt": 657,
+      "feed_info.txt": 1,
+      "routes.txt": 1,
+      "stop_times.txt": 778,
+      "stops.txt": 30,
+      "transfers.txt": 0,
+      "trips.txt": 74
+    }
+  }
+}

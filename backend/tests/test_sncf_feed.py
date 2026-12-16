@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import datetime as dt
 import hashlib
+import json
 import zipfile
 from collections import Counter
 from pathlib import Path
@@ -218,3 +219,86 @@ async def test_importacion_repetida_fichas_y_destinos(declared: FeedSpec) -> Non
             assert perpignan[0].stop_id == "87374"
             assert {o.operator_id for o in perpignan[0].operators} == {"sncf", "renfe"}
             assert perpignan[0].trains == sum(o.trains for o in perpignan[0].operators)
+
+
+def test_tgv_de_diciembre_cuatro_al_dia_y_dos_estaciones_distintas_en_valence(
+    declared: FeedSpec, sncf: GtfsFeed
+) -> None:
+    """Misma oferta en España en los 137 días comunes y ocho circulaciones por Valence Ville."""
+    path = SNAPSHOT.with_name("gtfs_sncf_paris_espagne_2026-12-16.zip")
+    definition = next(f for f in load_feeds(SOURCES) if f.file == str(path.relative_to(DATA_DIR)))
+    assert definition.retrieved_on == dt.date(2026, 12, 16)
+    assert definition.stop_id_aliases == declared.stop_id_aliases
+    manifest = json.loads(path.with_suffix(".json").read_text())
+    assert manifest["extract"]["sha256"] == hashlib.sha256(path.read_bytes()).hexdigest()
+    assert manifest["extract"]["rows"]["stops.txt"] == 30
+    assert manifest["original"]["archive_url"].endswith("83582.20261216.003105.338462.zip")
+    current = read_feed(
+        path,
+        stop_id_prefix=definition.stop_id_prefix,
+        stop_id_aliases=definition.stop_id_aliases,
+        train_number_field=definition.train_number_field,
+    )
+    assert (current.feed_start, current.feed_end) == (dt.date(2026, 12, 15), dt.date(2027, 5, 31))
+    assert len(current.trips) == 74 and current.merged_train_numbers == 0
+    assert current.stops["87761007"].name == "Valence Ville"
+    assert "TGV" in current.stops["87810"].name
+    line = load_network_spec(DATA_DIR / "curated/lav-barcelona-figueres.json")
+    assert len(select_trips_for_spec(current, line)) == 74
+    assert line.stop_mappings["87761007"].exits == ["limite-seccion-internacional"]
+    assert line.stop_mappings["87761007"].node is None
+
+    def calendar(
+        feed: GtfsFeed,
+    ) -> dict[tuple[dt.date, str], list[tuple[str, int, int, int | None, int | None]]]:
+        result = {}
+        for trip in feed.trips.values():
+            stops = [
+                (s.stop_id, s.arrival_s, s.departure_s, s.pickup_type, s.drop_off_type)
+                for s in trip.stop_times
+            ]
+            for day in feed.service_dates[trip.service_id]:
+                key = day, trip.train_number
+                assert key not in result
+                result[key] = stops
+        return result
+
+    old, new = calendar(sncf), calendar(current)
+    assert set(new) == {
+        (current.feed_start + dt.timedelta(days=i), number)
+        for i in range(168)
+        for number in ("9704", "9708", "9711", "9715")
+    }
+    assert len(set(old) & set(new)) == 137 * 4
+    valence = {key for key, stops in new.items() if any(s[0] == "87761007" for s in stops)}
+    assert valence == {
+        (dt.date(2027, 5, day), number)
+        for day, numbers in [
+            (8, ("9708",)),
+            (15, ("9704",)),
+            (16, ("9704", "9708", "9711", "9715")),
+            (22, ("9708",)),
+            (29, ("9708",)),
+        ]
+        for number in numbers
+    }
+    for key, stops in new.items():
+        spanish = [(s[0], s[3], s[4]) for s in stops if s[0] in {"71801", "79300", "04307"}]
+        if key[1] in {"9704", "9708"}:
+            assert spanish == [("71801", 0, 1), ("79300", 0, 1), ("04307", 0, 1)]
+        else:
+            assert spanish == [("04307", 1, 0), ("79300", 1, 0), ("71801", 1, 0)]
+        if key in old:
+            assert [s for s in stops if s[0] != "87703975"] == [
+                s for s in old[key] if s[0] != "87703975"
+            ]
+    changes = {k for k in old.keys() & new.keys() if old[k] != new[k]}
+    assert changes == {(dt.date(2027, 3, d), "9711") for d in (1, 2, 5, 8, 9, 12)}
+    for key in changes:
+        arrival = 9 * 3600 + 49 * 60
+        departure = 9 * 3600 + 52 * 60
+        previous = next(s for s in old[key] if s[0] == "87703975")
+        current_stop = next(s for s in new[key] if s[0] == "87703975")
+        assert previous[1:3] == (arrival - 60, departure)
+        assert current_stop[1:3] == (arrival, departure)
+        assert previous[3:] == current_stop[3:]
