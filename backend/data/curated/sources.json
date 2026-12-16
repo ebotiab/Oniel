@@ -441,32 +441,38 @@
           ],
           "skipped_stop": "71700",
           "trip_ids": [
-            "1809312026-12-15",
+            "1809312026-12-15"
+          ],
+          "transfer_to": "14022",
+          "join_at": "65400"
+        },
+        {
+          "source_id": "rodalies-pat-r16-2026-12",
+          "period": [
+            "2026-12-15",
+            "2026-12-21"
+          ],
+          "skipped_stop": "71700",
+          "trip_ids": [
             "1809612026-12-15"
           ]
         },
         {
-          "source_id": "rodalies-pat-r16-2026-12",
-          "period": [
-            "2026-12-15",
-            "2026-12-21"
-          ],
+          "source_id": "rodalies-r16-ordinario-2026",
           "extension_of": "18054",
           "join_at": "65400",
           "trip_ids": [
-            "1808412026-12-15"
+            "1808412026-12-15",
+            "1808412027-01-01"
           ]
         },
         {
-          "source_id": "rodalies-pat-r16-2026-12",
-          "period": [
-            "2026-12-15",
-            "2026-12-21"
-          ],
+          "source_id": "rodalies-r16-ordinario-2026",
           "extension_of": "18055",
           "join_at": "65400",
           "trip_ids": [
-            "1818912026-12-15"
+            "1818912026-12-15",
+            "1818912027-01-01"
           ]
         },
         {
@@ -763,6 +769,118 @@
             "1852312026-12-15",
             "1852312027-01-01"
           ]
+        },
+        {
+          "source_id": "renfe-gtfs-r16-aldea",
+          "period": [
+            "2026-12-16",
+            "2027-01-14"
+          ],
+          "trip_ids": [
+            "1805412026-12-15",
+            "1805412026-12-22",
+            "1805412027-01-01"
+          ],
+          "additional_call": {
+            "between": [
+              "65314",
+              "65400"
+            ],
+            "stop_id": "65402",
+            "arrival_s": 24120,
+            "departure_s": 24180,
+            "pickup_type": 0,
+            "drop_off_type": 0
+          }
+        },
+        {
+          "source_id": "renfe-gtfs-r16-aldea",
+          "period": [
+            "2026-12-16",
+            "2027-01-14"
+          ],
+          "trip_ids": [
+            "1805512026-12-15",
+            "1805512026-12-22",
+            "1805512027-01-01"
+          ],
+          "additional_call": {
+            "between": [
+              "65400",
+              "65314"
+            ],
+            "stop_id": "65402",
+            "arrival_s": 81120,
+            "departure_s": 81420,
+            "pickup_type": 0,
+            "drop_off_type": 0
+          }
+        },
+        {
+          "source_id": "renfe-gtfs-r16-aldea",
+          "period": [
+            "2026-12-16",
+            "2027-01-14"
+          ],
+          "trip_ids": [
+            "1809312026-12-22",
+            "1809312027-01-01"
+          ],
+          "additional_call": {
+            "between": [
+              "65400",
+              "65314"
+            ],
+            "stop_id": "65402",
+            "arrival_s": 45060,
+            "departure_s": 45120,
+            "pickup_type": 0,
+            "drop_off_type": 0
+          }
+        },
+        {
+          "source_id": "renfe-gtfs-r16-aldea",
+          "period": [
+            "2026-12-16",
+            "2027-01-14"
+          ],
+          "trip_ids": [
+            "3509312026-12-15"
+          ],
+          "additional_call": {
+            "between": [
+              "65400",
+              "65314"
+            ],
+            "stop_id": "65402",
+            "arrival_s": 45060,
+            "departure_s": 45120,
+            "pickup_type": 0,
+            "drop_off_type": 0
+          }
+        },
+        {
+          "source_id": "renfe-gtfs-r16-aldea",
+          "period": [
+            "2026-12-16",
+            "2027-01-14"
+          ],
+          "trip_ids": [
+            "1809612026-12-15",
+            "1809612026-12-22",
+            "1809612027-01-01"
+          ],
+          "additional_call": {
+            "between": [
+              "65314",
+              "65400"
+            ],
+            "stop_id": "65402",
+            "arrival_s": 73500,
+            "departure_s": 73560,
+            "pickup_type": 0,
+            "drop_off_type": 0
+          }
         }
       ],
       "stop_id_aliases": {},
@@ -874,6 +992,30 @@
       "coverage": "Los dos trenes entre València y Barcelona se desvían por Vilafranca. Los servicios 18054 y 18055 cubren el trayecto entre Vinaròs y Sant Vicenç de Calders con parada en Tortosa.",
       "notes": "Del 15 al 21 de diciembre, los viajes 18084 y 18189 aportan la prolongación de Vinaròs a los del 18054 y 18055. En Tortosa coinciden la salida de las 7:05 y la llegada de las 22:12. El cuadro de la R15 también identifica el 33558 como tren desviado por Vilafranca. No se atribuye parada en Vilanova a los trenes desviados.",
       "file": "raw/interrupciones/consultas_2026-12-16_horarios.json"
+    },
+    {
+      "id": "rodalies-r16-ordinario-2026",
+      "name": "R16. Barcelona Estació de França – Tarragona – Tortosa / Ulldecona",
+      "publisher": "Generalitat de Catalunya · Rodalies de Catalunya",
+      "url": "https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/R16.pdf",
+      "license": "Consulta pública. © Generalitat de Catalunya · Rodalies de Catalunya",
+      "license_url": null,
+      "retrieved_on": "2026-12-16",
+      "coverage": "El único regional que sale de Vinaròs a las 6:14 sigue por Ulldecona, L'Aldea, Tortosa y Campredó hacia Barcelona. Sale de Tortosa a las 7:05. El de vuelta llega allí a las 22:12, sale a las 22:20 y llega a Vinaròs a las 23:03.",
+      "notes": "El cuadro da el 18052 de ida y el 18055 de vuelta. En el fichero de los regionales la ida se numera 18052 y 18054. La vuelta incluye el 18056 tras Tortosa. En el de Media Distancia se conservan los números 18054 y 18055, que ofrecen la parada de Campredó. Las prolongaciones 18084 y 18189 aportan la parte de Vinaròs.",
+      "file": "raw/interrupciones/consulta_r16_2026-12-16.json"
+    },
+    {
+      "id": "renfe-gtfs-r16-aldea",
+      "name": "Horario de los regionales de la R16 en L'Aldea-Amposta-Tortosa",
+      "publisher": "Renfe Viajeros",
+      "url": "https://data.renfe.com/dataset/horarios-cercanias",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "retrieved_on": "2026-12-16",
+      "coverage": "Paradas en L'Aldea entre Ulldecona y Tortosa o en sentido contrario, del 16 de diciembre de 2026 al 14 de enero de 2027. Se conserva la visita del otro lado de Tortosa del fichero de Media Distancia.",
+      "notes": "Extracto de stop_times.txt de https://ssl.renfe.com/ftransit/Fichero_CER_FOMENTO/fomento_transit.zip para los regionales 18052, 18056, 18094 y 18096. Se añade la fecha única de trips.txt y calendar.txt. Sin restricciones de subida o bajada en la tabla. El fichero de origen se consultó el 16 de diciembre, SHA-256 c8ab14b8caccc6e84d98e172eea42eed23f814538adc01ea0fe540d132b000d6. No se cargan viajes de Cercanías.",
+      "file": "raw/renfe/r16_l_aldea_2026-12-16.csv"
     },
     {
       "id": "renfe-pat-caspe-2026-12",

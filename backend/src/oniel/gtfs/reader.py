@@ -277,6 +277,9 @@ def read_feed(
         trips_in_file=len(trips),
         route_products=frozenset(_route_products(route_rows)),
     )
+    for change in trip_changes:
+        if change.additional_call and change.additional_call.stop_id not in stops:
+            raise ValueError(f"Parada adicional desconocida: {change.additional_call.stop_id}")
     keep_rail(feed.trips, trip_changes, feed.service_dates)
     feed.merged_train_numbers = merge_same_day_trips(feed)
     return feed

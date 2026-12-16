@@ -435,18 +435,29 @@ export interface TrenDirecto {
  * los destinos directos de la ficha de una estación (`destinations_from_node` en el backend).
  */
 export function trenesDirectos(enOrigen: NodeCall[], enDestino: NodeCall[]): TrenDirecto[] {
-  const destino = new Map(enDestino.map((c) => [c.service_id, c]))
-  const trenes: TrenDirecto[] = []
-  for (const c of enOrigen) {
-    const llegada = destino.get(c.service_id)
-    if (c.boards === false || llegada?.alights === false) continue
-    const departure = c.departure ?? c.arrival
-    const arrival = llegada?.arrival ?? llegada?.departure
-    if (!departure || !arrival) continue
-    const minutes = minutosEntre(departure, arrival)
-    if (minutes > 0) trenes.push({ itinerary: c.itinerary, service_id: c.service_id, train_number: c.train_number, product: c.product, departure, arrival, minutes })
+  // En L'Aldea un tren puede parar antes y después de entrar en Tortosa.
+  // Primera llegada posible y, para esa llegada, última salida válida.
+  const destinos = new Map<string, string[]>()
+  for (const c of enDestino) {
+    const hora = c.arrival ?? c.departure
+    if (!hora || c.alights === false) continue
+    const llegadas = destinos.get(c.service_id) ?? []
+    llegadas.push(hora)
+    destinos.set(c.service_id, llegadas)
   }
-  return trenes.sort((a, b) => (a.departure < b.departure ? -1 : a.departure > b.departure ? 1 : 0))
+  const trenes = new Map<string, TrenDirecto>()
+  for (const c of enOrigen) {
+    const departure = c.departure ?? c.arrival
+    if (!departure || c.boards === false) continue
+    for (const arrival of destinos.get(c.service_id) ?? []) {
+      const minutes = minutosEntre(departure, arrival)
+      if (minutes <= 0) continue
+      const mejor = trenes.get(c.service_id)
+      if (mejor && (mejor.arrival < arrival || (mejor.arrival === arrival && mejor.minutes <= minutes))) continue
+      trenes.set(c.service_id, { itinerary: c.itinerary, service_id: c.service_id, train_number: c.train_number, product: c.product, departure, arrival, minutes })
+    }
+  }
+  return [...trenes.values()].sort((a, b) => (a.departure < b.departure ? -1 : a.departure > b.departure ? 1 : 0))
 }
 
 /** De los trenes directos, los que siguen un recorrido: pasan por todos sus tramos clave. */
