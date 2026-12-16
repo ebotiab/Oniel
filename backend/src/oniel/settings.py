@@ -85,6 +85,8 @@ class Settings(BaseSettings):
         "pamplona-altsasu",
         "enlace-altsasu-vitoria",
         "llers-frontera-pertus",
+        "tortosa-l-aldea",
+        "salou-tarragona",
     ]
 
 

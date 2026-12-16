@@ -359,6 +359,8 @@ def test_snapshot_alternatives_add_up_with_the_counts_of_each_line(
         "pamplona-altsasu",
         "enlace-altsasu-vitoria",
         "llers-frontera-pertus",
+        "tortosa-l-aldea",
+        "salou-tarragona",
     ]
     coverage = _read("coverage.json")
     assert str(exported.date) == coverage["reference_date"]
@@ -380,6 +382,16 @@ def test_snapshot_alternatives_add_up_with_the_counts_of_each_line(
         assert s.trains == counts.get(s.segment_id, 0) == sum(g.trains for g in s.groups)
         assert s.by_operator == by_operator.get(s.segment_id, {})
         assert s.with_alternative + s.without_alternative == s.trains
+    if str(exported.date) == "2026-12-18":
+        # El 18096 entra en Tortosa antes de seguir a Barcelona. No se le ofrece un
+        # recorrido de València a Sant Vicenç que se salte la inversión de marcha.
+        costa = [s for s in exported.segments if s.segment_id.startswith("tarragona-barcelona:")]
+        assert [s.trains for s in costa] == [20, 71, 71, 75, 75, 75, 0, 0]
+        assert all(s.with_alternative == 0 for s in costa)
+        for prefix, expected in (("tortosa-l-aldea:", [29, 29]), ("salou-tarragona:", [6])):
+            rama = [s for s in exported.segments if s.segment_id.startswith(prefix)]
+            assert [s.without_alternative for s in rama] == expected
+            assert all(s.with_alternative == 0 for s in rama)
     pertus = [s for s in exported.segments if s.segment_id.startswith("llers-frontera-pertus:")]
     assert len(pertus) == 2
     for segment in pertus:
@@ -409,7 +421,9 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
         if s.segment_id.startswith(f"{LAV_BURGOS}:")
     ] == [(18, 4)] + [(20, 4)] * 3
     # Haro y Pamplona cierran dos anillos desde el Ebro.
-    assert (len(none), len(without)) == (196, 376)
+    # Los dos ramales de Tarragona tienen una sola salida.
+    assert (len(none), len(without)) == (199, 383)
+    assert sum(k.startswith(("salou-tarragona:", "tortosa-l-aldea:")) for k in none) == 3
     # En la edición del 8 de noviembre, el día 13 solo pasan 09730, 09737 y 09742.
     assert {k: v for k, v in none.items() if k.startswith("llers-frontera-pertus:")} == {
         "llers-frontera-pertus:limite-seccion-internacional:boca-sur-pertus": 3,
@@ -491,6 +505,8 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
         f"{SEVILLA_CADIZ}:",
         f"{LAV_FIGUERES}:",
         "llers-frontera-pertus:",
+        "tortosa-l-aldea:",
+        "salou-tarragona:",
         "lav-la-sagra-toledo:",
         "lav-zaragoza-huesca:",
         "barcelona-girona-portbou:",

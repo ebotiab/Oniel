@@ -180,10 +180,19 @@ def test_graph_joins_the_lines_at_their_shared_nodes(graph: Graph, network: Red)
             + 3  # dos tramos propios de Haro y la división del acceso a Miranda
             + 6  # cinco tramos de Pamplona a Altsasu y el enlace hacia Vitoria
             + 2  # hasta la frontera del Pertús por la I001
+            + 3  # dos tramos de la 620 y uno de la 630
         )
     )
     # un nodo común a dos líneas es uno solo, con un kilómetro en cada una
     assert len(graph.nodes) == len({n.id for n in network.nodes})
+    assert {e.line_id for e in graph.edges_at("l-aldea-amposta-tortosa")} == {
+        "valencia-castello-tarragona",
+        "tortosa-l-aldea",
+    }
+    assert {e.line_id for e in graph.edges_at("tarragona")} == {
+        "tarragona-barcelona",
+        "salou-tarragona",
+    }
     assert {e.line_id for e in graph.edges_at("limite-seccion-internacional")} == {
         "lav-barcelona-figueres",
         "llers-frontera-pertus",

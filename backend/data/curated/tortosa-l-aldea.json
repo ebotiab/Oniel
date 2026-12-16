@@ -1,0 +1,310 @@
+{
+  "line": {
+    "id": "tortosa-l-aldea",
+    "name": "Ramal de Tortosa a L'Aldea-Amposta-Tortosa",
+    "short_name": "620",
+    "sort_order": 61,
+    "zone": "cataluna",
+    "mode": "ferrocarril",
+    "infrastructure_manager": "adif",
+    "gauge_mm": 1668,
+    "electrification": "3 kV CC",
+    "max_speed_kmh": 155,
+    "tracks": 1,
+    "pk_origin_km": 192.5,
+    "reference_length_km": 13.096,
+    "status": "disponible",
+    "verification_source_id": "adif-declaracion-red-2026-mapas",
+    "description": "La estación de Tortosa queda al final de la vía que remonta el Ebro desde L'Aldea. Por el camino está Campredó, donde solo paran algunos regionales.\n\nUn tren de Vinaròs a Barcelona que entra en Tortosa recorre el ramal dos veces. Pasa por L'Aldea a la ida, cambia de sentido en Tortosa y vuelve a L'Aldea para tomar la vía de Cambrils. En la lista de cada tramo se pueden consultar los dos pasos del mismo tren.",
+    "geometry_source": {
+      "source_id": "adif-tramos-v68",
+      "parts": [
+        {
+          "adif_sections": [
+            "036200010"
+          ],
+          "from": [
+            0.5228517,
+            40.807193
+          ],
+          "source_id": "adif-tramos-v68",
+          "to": [
+            0.6141106,
+            40.7537571
+          ],
+          "trim": true,
+          "file": "raw/adif/tramos_2026-12-16.geojson.gz"
+        }
+      ]
+    }
+  },
+  "operators": [
+    {
+      "id": "adif",
+      "name": "Adif / Adif Alta Velocidad",
+      "role": "administrador_infraestructura",
+      "source_id": "adif-mapa-red"
+    },
+    {
+      "id": "renfe",
+      "name": "Renfe Viajeros",
+      "role": "operador",
+      "source_id": "renfe-gtfs-av-ld-md"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "tortosa",
+      "name": "Tortosa",
+      "kind": "estacion",
+      "adif_code": "65400",
+      "position": {
+        "lon": 0.52299880004459,
+        "lat": 40.8072454156363
+      },
+      "source_id": "adif-dependencias-ramales-tarragona",
+      "description": "Final de la vía que viene de L'Aldea. Los trenes que siguen viaje después de parar en Tortosa salen por donde han entrado.",
+      "reference_pk_km": 192.5
+    },
+    {
+      "id": "campredo",
+      "name": "Campredó",
+      "kind": "estacion",
+      "adif_code": "65401",
+      "position": {
+        "lon": 0.555856043339135,
+        "lat": 40.759135671239
+      },
+      "source_id": "adif-dependencias-ramales-tarragona",
+      "description": "Parada entre Tortosa y L'Aldea. Algunos regionales pasan sin parar y los Avant van directos de una estación a la otra."
+    },
+    {
+      "id": "l-aldea-amposta-tortosa",
+      "name": "L'Aldea-Amposta-Tortosa",
+      "kind": "estacion",
+      "position": {
+        "lon": 0.6145466,
+        "lat": 40.7535866
+      },
+      "shared": true,
+      "anchor_geometry": true
+    }
+  ],
+  "connections": [],
+  "attribute_sections": [
+    {
+      "attribute": "tracks",
+      "from_node": "tortosa",
+      "to_node": "l-aldea-amposta-tortosa",
+      "value": 1,
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-16",
+      "note": "Mapa 3. Trazo de vía única de ancho ibérico electrificada a 3 kV en corriente continua."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "tortosa",
+      "to_node": "l-aldea-amposta-tortosa",
+      "value": 155,
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-16",
+      "note": "Mapa 3. La máxima del ramal es de 155 km/h."
+    },
+    {
+      "attribute": "proteccion_tren",
+      "from_node": "tortosa",
+      "to_node": "l-aldea-amposta-tortosa",
+      "value": "asfa",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-16",
+      "note": "Mapa 4. ASFA convencional y tren-tierra en este ramal."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "tortosa",
+      "to_node": "l-aldea-amposta-tortosa",
+      "value": "bau",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-16",
+      "note": "Mapa 4. Bloqueo automático en vía única, indicado como BAU."
+    },
+    {
+      "attribute": "mando",
+      "from_node": "tortosa",
+      "to_node": "l-aldea-amposta-tortosa",
+      "value": "ctc",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-16",
+      "note": "Mapa 4. La indicación de BAU lleva el rótulo ctc."
+    }
+  ],
+  "corridor_filter": {
+    "description": "Se toma el viaje de los horarios de Renfe con parada en Tortosa. El 65314 identifica el acceso por Ulldecona cuando el tren atraviesa L'Aldea sin parar. Al volver del fondo del ramal empieza un nuevo paso por el mismo tramo.",
+    "required_stop_ids": [
+      "65400"
+    ]
+  },
+  "stop_mappings": {
+    "65400": {
+      "node": "tortosa"
+    },
+    "65401": {
+      "node": "campredo"
+    },
+    "65402": {
+      "node": "l-aldea-amposta-tortosa"
+    },
+    "04104": {
+      "exits": [
+        "l-aldea-amposta-tortosa"
+      ]
+    },
+    "65000": {
+      "exits": [
+        "l-aldea-amposta-tortosa"
+      ]
+    },
+    "65003": {
+      "exits": [
+        "l-aldea-amposta-tortosa"
+      ]
+    },
+    "65200": {
+      "exits": [
+        "l-aldea-amposta-tortosa"
+      ]
+    },
+    "65206": {
+      "exits": [
+        "l-aldea-amposta-tortosa"
+      ]
+    },
+    "65208": {
+      "exits": [
+        "l-aldea-amposta-tortosa"
+      ]
+    },
+    "65300": {
+      "exits": [
+        "l-aldea-amposta-tortosa"
+      ]
+    },
+    "65304": {
+      "exits": [
+        "l-aldea-amposta-tortosa"
+      ]
+    },
+    "65306": {
+      "exits": [
+        "l-aldea-amposta-tortosa"
+      ]
+    },
+    "65308": {
+      "exits": [
+        "l-aldea-amposta-tortosa"
+      ]
+    },
+    "65311": {
+      "exits": [
+        "l-aldea-amposta-tortosa"
+      ]
+    },
+    "65312": {
+      "exits": [
+        "l-aldea-amposta-tortosa"
+      ]
+    },
+    "65314": {
+      "exits": [
+        "l-aldea-amposta-tortosa"
+      ],
+      "via": {
+        "line": "valencia-castello-tarragona",
+        "node": "l-aldea-amposta-tortosa"
+      }
+    },
+    "65318": {
+      "exits": [
+        "l-aldea-amposta-tortosa"
+      ]
+    },
+    "65403": {
+      "exits": [
+        "l-aldea-amposta-tortosa"
+      ],
+      "via": {
+        "line": "valencia-castello-tarragona",
+        "node": "l-aldea-amposta-tortosa"
+      }
+    },
+    "65404": {
+      "exits": [
+        "l-aldea-amposta-tortosa"
+      ],
+      "via": {
+        "line": "valencia-castello-tarragona",
+        "node": "l-aldea-amposta-tortosa"
+      }
+    },
+    "65405": {
+      "exits": [
+        "l-aldea-amposta-tortosa"
+      ]
+    },
+    "65420": {
+      "exits": [
+        "l-aldea-amposta-tortosa"
+      ]
+    },
+    "65422": {
+      "exits": [
+        "l-aldea-amposta-tortosa"
+      ]
+    },
+    "71401": {
+      "exits": [
+        "l-aldea-amposta-tortosa"
+      ]
+    },
+    "71500": {
+      "exits": [
+        "l-aldea-amposta-tortosa"
+      ]
+    },
+    "71502": {
+      "exits": [
+        "l-aldea-amposta-tortosa"
+      ]
+    },
+    "71503": {
+      "exits": [
+        "l-aldea-amposta-tortosa"
+      ]
+    },
+    "71600": {
+      "exits": [
+        "l-aldea-amposta-tortosa"
+      ]
+    },
+    "71700": {
+      "exits": [
+        "l-aldea-amposta-tortosa"
+      ]
+    },
+    "71801": {
+      "exits": [
+        "l-aldea-amposta-tortosa"
+      ]
+    },
+    "71802": {
+      "exits": [
+        "l-aldea-amposta-tortosa"
+      ]
+    },
+    "79400": {
+      "exits": [
+        "l-aldea-amposta-tortosa"
+      ]
+    }
+  }
+}

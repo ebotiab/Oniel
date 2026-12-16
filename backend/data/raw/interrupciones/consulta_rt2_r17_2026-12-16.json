@@ -1,0 +1,35 @@
+{
+  "descripcion": "Servicios de Cercanías y Regionales en el ramal de Salou-Port Aventura.",
+  "consultas": [
+    {
+      "source_id": "rodalies-pat-r17-2026-12",
+      "titulo": "Horario de la R17 y la RT2 durante las obras de Castelldefels",
+      "editor": "Generalitat de Catalunya · Rodalies de Catalunya",
+      "url": "https://rodalies.gencat.cat/web/.content/01_Actualitat/2026/12_05_Castelldefels/R17-A3-a-partir-de-15.12.26-PAT-CASTELLDEFELS.pdf",
+      "consulta": "2026-12-16T12:29:34+01:00",
+      "sha256": "8da0803915cb285de0ab8f208ed24c123a7297943acd819711953546d41cb084",
+      "resumen": "Del 15 al 21 de diciembre, los seis Regional Exprés 15060 a 15065 de la R17 enlazan Salou-Port Aventura y Sant Vicenç de Calders. Los dieciséis trenes 15210 a 15225 son de la RT2 entre Tarragona y Salou-Port Aventura.",
+      "alcance": "Se usa el cuadro para distinguir los servicios y el límite del recorrido ferroviario. Del 15 al 21 el enlace por carretera hacia Barcelona queda fuera del horario ferroviario."
+    },
+    {
+      "source_id": "rodalies-tarragona-enlaces-2026",
+      "titulo": "Enlaces con otros servicios en Tarragona",
+      "editor": "Generalitat de Catalunya · Rodalies de Catalunya",
+      "url": "https://rodalies.gencat.cat/ca/sobre-rodalies/linies-i-estacions/servei_regionals/rt1/",
+      "consulta": "2026-12-16T10:56:33+01:00",
+      "sha256": "acf3d7605e9ed6d097617e9d6784f19132ccada69a0efb27e5892bd750ddc926",
+      "resumen": "El apartado de correspondencias de la RT1 incluye la RT2 en Cercanías del Camp de Tarragona. Enumera las R14, R15, R16 y R17 entre los regionales.",
+      "alcance": "El nombre de la línea permite distinguir servicios. Para las paradas y los trenes de cada fecha se consultan los horarios y el plan de transporte."
+    },
+    {
+      "source_id": "rodalies-tarragona-rt2-2026",
+      "titulo": "Ficha de la RT2 y creación de la R17",
+      "editor": "Generalitat de Catalunya · Rodalies de Catalunya",
+      "url": "https://rodalies.gencat.cat/es/sobre-rodalies/linies-i-estacions/servei_regionals/rt2/index.html",
+      "consulta": "2026-12-16T12:28:39+01:00",
+      "sha256": "6aea946ff20539e39b3b712b3fefed0b92557d7f5e2360bdd896cd91265d3efa",
+      "resumen": "La ficha titulada RT2 describe también la creación de la R17 y la conexión de Salou-Port Aventura con Barcelona al entrar en servicio la variante.",
+      "alcance": "Se consulta para el antecedente del ramal. El cuadro del periodo y el listado de correspondencias de Tarragona distinguen las dos líneas."
+    }
+  ]
+}

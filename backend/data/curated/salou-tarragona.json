@@ -1,0 +1,194 @@
+{
+  "line": {
+    "id": "salou-tarragona",
+    "name": "Ramal de Salou-Port Aventura a Tarragona",
+    "short_name": "630",
+    "sort_order": 62,
+    "zone": "cataluna",
+    "mode": "ferrocarril",
+    "infrastructure_manager": "adif",
+    "gauge_mm": 1668,
+    "electrification": "3 kV CC",
+    "max_speed_kmh": 140,
+    "tracks": 1,
+    "pk_origin_km": 265.6,
+    "reference_length_km": 10.0,
+    "status": "disponible",
+    "verification_source_id": "adif-declaracion-red-2026-mapas",
+    "description": "Los regionales de Salou-Port Aventura llegan a Tarragona por una vía distinta de la que usan los trenes de Cambrils. Entran en la ciudad junto al puerto. Desde la estación de Tarragona siguen por la costa hacia Sant Vicenç de Calders.\n\nSalou-Port Aventura es el final del ramal. La antigua vía de la costa hacia Cambrils dejó de prestar servicio.",
+    "geometry_source": {
+      "source_id": "adif-tramos-v68",
+      "parts": [
+        {
+          "adif_sections": [
+            "026300010",
+            "026300020",
+            "026300030"
+          ],
+          "from": [
+            1.1458734,
+            41.0885006
+          ],
+          "source_id": "adif-tramos-v68",
+          "to": [
+            1.253411,
+            41.1113022
+          ],
+          "trim": true,
+          "file": "raw/adif/tramos_2026-12-16.geojson.gz"
+        }
+      ]
+    }
+  },
+  "operators": [
+    {
+      "id": "adif",
+      "name": "Adif / Adif Alta Velocidad",
+      "role": "administrador_infraestructura",
+      "source_id": "adif-mapa-red"
+    },
+    {
+      "id": "renfe",
+      "name": "Renfe Viajeros",
+      "role": "operador",
+      "source_id": "renfe-gtfs-av-ld-md"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "salou-port-aventura",
+      "name": "Salou-Port Aventura",
+      "kind": "estacion",
+      "adif_code": "65411",
+      "position": {
+        "lon": 1.14599152358606,
+        "lat": 41.088464559728
+      },
+      "source_id": "adif-dependencias-ramales-tarragona",
+      "description": "Los regionales de la R17 empiezan o terminan aquí su recorrido. La primera estación en dirección a Barcelona es Tarragona.",
+      "reference_pk_km": 265.6
+    },
+    {
+      "id": "tarragona",
+      "name": "Tarragona",
+      "kind": "estacion",
+      "position": {
+        "lon": 1.2535366,
+        "lat": 41.1112229
+      },
+      "shared": true,
+      "anchor_geometry": true
+    }
+  ],
+  "connections": [],
+  "attribute_sections": [
+    {
+      "attribute": "tracks",
+      "from_node": "salou-port-aventura",
+      "to_node": "tarragona",
+      "value": 1,
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-16",
+      "note": "Mapa 3. Trazo de vía única de ancho ibérico electrificada a 3 kV en corriente continua."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "salou-port-aventura",
+      "to_node": "tarragona",
+      "value": 140,
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-16",
+      "note": "Mapa 3. La máxima del ramal es de 140 km/h."
+    },
+    {
+      "attribute": "proteccion_tren",
+      "from_node": "salou-port-aventura",
+      "to_node": "tarragona",
+      "value": "asfa",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-16",
+      "note": "Mapa 4. ASFA convencional y tren-tierra en este ramal."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "salou-port-aventura",
+      "to_node": "tarragona",
+      "value": "bau",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-16",
+      "note": "Mapa 4. Bloqueo automático en vía única, indicado como BAU."
+    },
+    {
+      "attribute": "mando",
+      "from_node": "salou-port-aventura",
+      "to_node": "tarragona",
+      "value": "ctc",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-16",
+      "note": "Mapa 4. La indicación de BAU lleva el rótulo ctc."
+    }
+  ],
+  "corridor_filter": {
+    "description": "Los regionales de la R17 paran en Salou-Port Aventura y Tarragona y siguen por la costa hacia Sant Vicenç. En las cuatro ediciones de Renfe los 15210 a 15225 solo van de Salou a Tarragona o a la inversa. Son la RT2 de Cercanías y quedan fuera.",
+    "required_stop_ids": [
+      "65411",
+      "71500"
+    ],
+    "any_of_stop_ids": [
+      "71502",
+      "71503",
+      "71600",
+      "71700",
+      "71801",
+      "71802",
+      "79400"
+    ]
+  },
+  "stop_mappings": {
+    "65411": {
+      "node": "salou-port-aventura"
+    },
+    "71500": {
+      "node": "tarragona"
+    },
+    "71502": {
+      "exits": [
+        "tarragona"
+      ],
+      "via": {
+        "line": "tarragona-barcelona",
+        "node": "tarragona"
+      }
+    },
+    "71503": {
+      "exits": [
+        "tarragona"
+      ]
+    },
+    "71600": {
+      "exits": [
+        "tarragona"
+      ]
+    },
+    "71700": {
+      "exits": [
+        "tarragona"
+      ]
+    },
+    "71801": {
+      "exits": [
+        "tarragona"
+      ]
+    },
+    "71802": {
+      "exits": [
+        "tarragona"
+      ]
+    },
+    "79400": {
+      "exits": [
+        "tarragona"
+      ]
+    }
+  }
+}
