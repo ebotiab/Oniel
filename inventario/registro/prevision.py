@@ -5,10 +5,13 @@ import math
 import statistics
 from collections import Counter
 from datetime import datetime
+from itertools import pairwise
 from pathlib import Path
 
 HERE = Path(__file__).parent
-SPECIAL = set("206 270-fr 677000 508 136 158 186 800 810 740 762 770 780 790 430-sur 428 240".split())
+SPECIAL = set(
+    "206 270-fr 677000 508 136 158 186 800 810 740 762 770 780 790 430-sur 428 240".split()
+)
 
 
 def read(path: str) -> list[dict[str, str]]:
@@ -40,16 +43,18 @@ def estimate() -> None:
     rows = {r["pr"]: r for r in read("entregas.tsv")}
     ids = ("382", "384", "387", "389", "392", "395")
     dates = [datetime.fromisoformat(rows[key]["verificación_madrid"]) for key in ids]
-    minutes = [(b - a).total_seconds() / 60 for a, b in zip(dates, dates[1:])]
+    minutes = [(b - a).total_seconds() / 60 for a, b in pairwise(dates)]
     cadence = round(statistics.median(minutes))
     turn = datetime.fromisoformat("2026-12-16T19:24:42+01:00")
     quick = round((dates[-1] - turn).total_seconds() / 60)
     start = datetime.fromisoformat(rows[ids[-1]]["inicio_madrid"])
     gross = round((dates[-1] - start).total_seconds() / 60)
     cycles = read("preparacion-1/ciclos.tsv")
-    print("Ciclos desde apertura (s)", len(cycles), statistics.median(
-        int(row["segundos_hasta_verificar"]) for row in cycles
-    ))
+    print(
+        "Ciclos desde apertura (s)",
+        len(cycles),
+        statistics.median(int(row["segundos_hasta_verificar"]) for row in cycles),
+    )
     print("Intervalos entre entregas de datos (min)", [round(n, 2) for n in minutes], cadence)
     print("Ejes", len(pending), "grupos", sum(groups.values()))
     tasks = [

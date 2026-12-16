@@ -32,6 +32,7 @@ ALIASES = {
     "37300": "37700",
     "límite-miño": "22403",
     "límite-portbou": "C7931",
+    "79316": "C7931",
     "límite-pertús": "LFP-frontera",
 }
 

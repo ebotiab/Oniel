@@ -10,6 +10,7 @@ from datetime import date, timedelta
 from pathlib import Path
 
 from horarios import Train, category, combine, inputs, national, station_code
+from r11 import comparar as comparar_r11
 from r16 import corregir, regional
 from red import rail_codes
 
@@ -208,6 +209,8 @@ def rail_portion(train: Train, stops):
             else:
                 seq = without_end(seq, "71600", "79400")
                 notes.append("Castelldefels, autobús y enlace de Cercanías después de Sant Vicenç")
+        if train.number in {"15904", "15916", "15918"} and "79316" in train.sequence:
+            notes.append("R11 a Cerbère con diferencias en las horas o el último tramo")
         if train.label == "Regional":
             if train.number in {"17307"} or {"84101", "84103", "82100"}.intersection(seq):
                 return (), ["Soria–Madrid por carretera"]
@@ -262,8 +265,8 @@ def rail_portion(train: Train, stops):
             notes.append(
                 "R13/R14 en tren hasta La Plana, corte de Les Borges aún sin fecha de reapertura"
             )
-        if train.sequence == ("79316", "79315"):
-            notes.append("regreso de Cerbère, contrastar número comercial con el cuadro R11")
+        if train.number == "15918" and train.sequence[-1] == "79315":
+            notes.append("15918 en enero hasta Portbou en un solo horario")
     if train.source == "sncf" and "límite-portbou" in seq:
         if set(seq) != {"79315", "límite-portbou"} or len(seq) != 2:
             raise ValueError("Revisar el acceso de la 677000 a Portbou")
@@ -315,7 +318,11 @@ def patterns(downloads: Path | None = None):
             grouped = corregir(grouped, ficheros["rodalies"][0], issues)
             reference = grouped
         services = (
-            regional_sections((t for t in grouped if not regional(t)), reference, issues)
+            regional_sections(
+                comparar_r11((t for t in grouped if not regional(t)), reference, issues),
+                reference,
+                issues,
+            )
             if source == "rodalies"
             else grouped
         )

@@ -57,6 +57,9 @@ FRENCH_STATIONS = FRANCE | {
     "87781005",
     "87781278",
     "87761007",
+    "79316",
+    "87785006",
+    *"87611004 87611707 87611723 87612002 87612010 87615013 87615039 87615054 87615112 87615286 87616011 87618215 87765008 87765354 87773408 87773457 87773556 87775023 87775114 87781062 87781088 87784157 87784173 87784207 87784231 87784256 87784264 87784298".split(),
 }
 
 
@@ -67,6 +70,12 @@ def public_calls(stops):
         if pickup or drop
     ]
     codes = [item[0] for item in calls]
+    if "79315" in codes and "87785006" in codes:
+        if codes[:2] == ["79315", "87785006"] and all(c in FRENCH_STATIONS for c in codes[2:]):
+            return [calls[0], ("SNCF-portbou", *calls[1][1:])]
+        if codes[-2:] == ["87785006", "79315"] and all(c in FRENCH_STATIONS for c in codes[:-2]):
+            return [("SNCF-portbou", *calls[-2][1:]), calls[-1]]
+        return calls
     if "87374" not in codes or "04307" not in codes:
         return calls
     # Comparar la hora de la estación contigua a la sección española, en

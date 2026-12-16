@@ -237,6 +237,11 @@ def deployment(manifest):
             ):
                 # Límite del recorrido español, sin estación, código comercial ni hora.
                 stations["LFP-frontera"].add(station["id"])
+            elif station["kind"] == "referencia" and station["id"] == "frontera-" + line:
+                if line == "portbou-iberico":
+                    stations["C7931"].add(station["id"])
+                elif line == "portbou-estandar":
+                    stations["SNCF-portbou"].add(station["id"])
         features = {
             f["properties"]["seq"]: f["geometry"] for f in entry["segment_features"]["features"]
         }
