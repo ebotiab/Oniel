@@ -235,42 +235,57 @@ async def service_paths(conn: asyncpg.Connection, date: dt.date) -> list[Service
 async def fetch_service(
     conn: asyncpg.Connection, service_id: str, date: dt.date | None = None
 ) -> tuple[ServiceOut, list[StopOut]] | None:
+    return (await fetch_services(conn, [service_id], date)).get(service_id)
+
+
+async def fetch_services(
+    conn: asyncpg.Connection, service_ids: list[str], date: dt.date | None
+) -> dict[str, tuple[ServiceOut, list[StopOut]]]:
+    """Lee las fichas de un día y mantiene juntas las paradas de cada edición."""
     # Sin fecha se conserva el detalle más reciente, incluso de un servicio retirado.
-    r = await conn.fetchrow(
+    rows = await conn.fetch(
         f"""
-        SELECT s.*, d.itinerary_line_id, d.itinerary_source_id
+        SELECT DISTINCT ON (s.id) s.*, d.itinerary_line_id, d.itinerary_source_id
         FROM services s JOIN datasets ds ON ds.id = s.dataset_id
         LEFT JOIN service_dates d ON d.dataset_id = s.dataset_id AND d.service_id = s.id AND d.service_date = $2
-        WHERE s.id = $1 AND ($2::date IS NULL OR (
+        WHERE s.id = ANY($1::text[]) AND ($2::date IS NULL OR (
             s.dataset_id IN {active_ids_sql("$2")} AND d.service_date IS NOT NULL))
-        ORDER BY ds.retrieved_on DESC, ds.valid_to DESC, ds.id DESC LIMIT 1
+        ORDER BY s.id, ds.retrieved_on DESC, ds.valid_to DESC, ds.id DESC
         """,
-        service_id,
+        service_ids,
         date,
     )
-    if r is None:
-        return None
+    result: dict[str, tuple[ServiceOut, list[StopOut]]] = {
+        row["id"]: (_service(row), []) for row in rows
+    }
+    if not rows:
+        return result
+    # Los dos arrays se recorren a la par para enlazar por (edición, viaje).
     stops = await conn.fetch(
         """
-        SELECT ss.*, m.node_id FROM service_stops ss LEFT JOIN stop_mappings m ON m.stop_id = ss.stop_id
-        WHERE ss.dataset_id = $1 AND ss.service_id = $2 ORDER BY ss.seq
+        SELECT ss.*, m.node_id
+        FROM unnest($1::text[], $2::text[]) AS ids(dataset_id, service_id)
+        JOIN service_stops ss USING (dataset_id, service_id)
+        LEFT JOIN stop_mappings m ON m.stop_id = ss.stop_id
+        ORDER BY ss.service_id, ss.seq
         """,
-        r["dataset_id"],
-        service_id,
+        [r["dataset_id"] for r in rows],
+        [r["id"] for r in rows],
     )
-    return _service(r), [
-        StopOut(
-            seq=s["seq"],
-            stop_id=s["stop_id"],
-            stop_name=s["stop_name"],
-            arrival=fmt_time(s["arrival_s"]),
-            departure=fmt_time(s["departure_s"]),
-            node_id=s["node_id"],
-            pickup_type=s["pickup_type"],
-            drop_off_type=s["drop_off_type"],
+    for s in stops:
+        result[s["service_id"]][1].append(
+            StopOut(
+                seq=s["seq"],
+                stop_id=s["stop_id"],
+                stop_name=s["stop_name"],
+                arrival=fmt_time(s["arrival_s"]),
+                departure=fmt_time(s["departure_s"]),
+                node_id=s["node_id"],
+                pickup_type=s["pickup_type"],
+                drop_off_type=s["drop_off_type"],
+            )
         )
-        for s in stops
-    ]
+    return result
 
 
 async def calls_at_node(
