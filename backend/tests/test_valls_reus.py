@@ -52,6 +52,8 @@ def test_las_lanzaderas_estan_en_el_cuadro_regional_con_sus_dias_y_sus_horas(
         assert len(shuttles) == 10
         assert {t.train_number for t in shuttles} == SHUTTLE
         days = {dt.date(2026, 12, n) for n in range(first, 32) if n != 24}
+        if first == 17:
+            days.add(dt.date(2027, 1, 15))
         assert all(feed.service_dates[t.service_id] == days for t in shuttles)
         assert all(t.product == "Regional" for t in shuttles)
         assert Counter(tuple(s.stop_id for s in t.stop_times) for t in shuttles) == {
@@ -70,11 +72,9 @@ def test_las_lanzaderas_estan_en_el_cuadro_regional_con_sus_dias_y_sus_horas(
             for c in spec.trip_changes
             if c.regional_offer and c.regional_offer.route == "R13"
         )
-        # Las dos ediciones usan los 15 días del mismo cuadro. El 17 queda fuera el primer día.
+        assert offer.file == f"rodalies_2026-12-{first}.zip"
         assert len(offer.trips) == 150
-        assert sum(len(feed.service_dates[t.service_id]) for t in shuttles) == (
-            150 if first == 16 else 140
-        )
+        assert sum(len(feed.service_dates[t.service_id]) for t in shuttles) == 150
         files = RegionalFiles()
         for update, msg in (
             ({}, "repetido"),
@@ -98,7 +98,7 @@ def test_valls_y_reus_desde_el_inicio_del_historico(
         (11, 12): (256, 172, 1264),
         (11, 17): (216, 146, 1070),
         (12, 16): (478, 218, 1675),
-        (12, 17): (452, 206, 1573),
+        (12, 17): (462, 206, 1573),
     }
     assert {(d.month, d.day) for d in services} == totals.keys()
     for day, (_, feed) in services.items():

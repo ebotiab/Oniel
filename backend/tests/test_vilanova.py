@@ -20,12 +20,12 @@ from oniel.gtfs.reader import (
 from oniel.network.spec import ConfirmedDeparture, TripChange, load_feeds
 
 FIRST = dt.date(2026, 12, 22)
-LAST = dt.date(2027, 1, 14)
-PLAN = {FIRST + dt.timedelta(days=i) for i in range(24)}
+LAST = dt.date(2027, 1, 15)
+PLAN = {FIRST + dt.timedelta(days=i) for i in range(25)}
 
 
 def test_el_18098_es_el_mismo_tren_que_el_18096_desde_la_segunda_visita_a_l_aldea() -> None:
-    with zipfile.ZipFile(DATA_DIR / "raw/renfe/rodalies_2026-12-16.zip") as z:
+    with zipfile.ZipFile(DATA_DIR / "raw/renfe/rodalies_2026-12-17.zip") as z:
         dias = expand_calendar(_rows(z, "calendar.txt"), [])
         ofertas = {
             r["trip_id"]: r
@@ -134,3 +134,72 @@ def test_solo_se_mueve_la_salida_de_la_parada_y_el_dia_acreditados() -> None:
         TripChange(
             source_id="horario", trip_ids=["x"], confirmed_departure=cambio().confirmed_departure
         )
+
+
+def test_las_salidas_de_barcelona_en_el_plan_por_vilafranca() -> None:
+    spec = next(
+        s
+        for s in load_feeds(SOURCES)
+        if s.operator_id == "renfe" and s.retrieved_on == dt.date(2026, 12, 17)
+    )
+    feed = read_feed(
+        DATA_DIR / spec.file, trip_changes=spec.trip_changes, active_from=spec.active_from
+    )
+    activos = set()
+    for t in feed.trips.values():
+        assert t.train_number not in {"33573", "33558"}
+        if t.train_number != "18093":
+            continue
+        for day in feed.service_dates[t.service_id]:
+            if day >= FIRST:
+                continue
+            assert day not in activos
+            activos.add(day)
+            assert [
+                (s.stop_id, s.arrival_s, s.departure_s, s.pickup_type, s.drop_off_type)
+                for s in t.stop_times[:3]
+            ] == [
+                ("79400", 555 * 60, 555 * 60, 0, 1),
+                ("71802", 564 * 60, 565 * 60, 0, 1),
+                ("71801", 569 * 60, 571 * 60, 0, 1),
+            ]
+            assert t.stop_times[-1].stop_id == "65400"
+    assert activos == {dt.date(2026, 12, i) for i in range(17, 22)}
+
+
+def test_una_salida_de_origen_exige_que_coincidan_los_dos_minutos_y_la_posicion() -> None:
+    llamadas = [
+        GtfsStopTime(i, n, t, t, 0, 0)
+        for i, (n, t) in enumerate([("a", 30), ("b", 60), ("c", 150)], 1)
+    ]
+
+    def ejecutar(c: ConfirmedDeparture) -> GtfsTrip:
+        tren = GtfsTrip("x", "r", "s", "11", "Regional", llamadas)
+        regla = TripChange(
+            source_id="cuadro", trip_ids=["x"], period=(FIRST, FIRST), confirmed_departure=c
+        )
+        keep_rail({"x": tren}, [regla], {"s": {FIRST}})
+        return tren
+
+    with pytest.raises(ValidationError):
+        ConfirmedDeparture(stop_id="a", arrival_s=30, original_s=30, departure_s=45, at_origin=True)
+    inicio = ConfirmedDeparture(
+        stop_id="a",
+        arrival_s=30,
+        original_s=30,
+        departure_s=45,
+        confirmed_arrival_s=45,
+        at_origin=True,
+    )
+    assert ejecutar(inicio).stop_times[0].departure_s == 45
+    assert llamadas[0].departure_s == 30
+    with pytest.raises(ValueError, match="parada de la salida"):
+        ejecutar(inicio.model_copy(update={"stop_id": "b"}))
+    with pytest.raises(ValueError, match="parada anterior"):
+        ejecutar(
+            ConfirmedDeparture(
+                stop_id="b", arrival_s=60, original_s=60, departure_s=61, confirmed_arrival_s=30
+            )
+        )
+    with pytest.raises(ValueError, match="incompatible"):
+        ejecutar(inicio.model_copy(update={"departure_s": 60, "confirmed_arrival_s": 60}))
