@@ -1,0 +1,168 @@
+{
+  "commit": "fed3cbd70c04d386fdadafa24a27821fe146e52b",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-17T17:25:38+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-17T16:28:35.102Z",
+    "fin": "2026-12-17T16:29:07.945Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 818,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/villalba-segovia",
+        "identificador": "esquema",
+        "t": 927,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/villalba-segovia:villalba-de-guadarrama:los-negrales",
+        "identificador": "lista-servicios",
+        "t": 2777,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/villalba-segovia:cercedilla:tablada",
+        "identificador": "lista-servicios",
+        "t": 2824,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/villalba-segovia:navas-de-riofrio-la-losa:segovia",
+        "identificador": "lista-servicios",
+        "t": 2854,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/nodo/segovia",
+        "identificador": "detalle-nodo",
+        "t": 1455,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/villalba-de-guadarrama/segovia",
+        "identificador": "recorrido",
+        "t": 776,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/segovia/villalba-de-guadarrama",
+        "identificador": "recorrido",
+        "t": 1422,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/villalba-segovia:cercedilla:tablada/cierre/2026-12-18/06:40-07:00",
+        "identificador": "sim-resultado",
+        "t": 3850,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "tiles.openfreemap.org net::ERR_ABORTED": 6,
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 19,
+      "oniel.vercel.app net::ERR_ABORTED": 8
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 50
+  },
+  "movil": {
+    "inicio": "2026-12-17T16:29:08.030Z",
+    "fin": "2026-12-17T16:29:49.627Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1063,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/villalba-segovia",
+        "identificador": "esquema",
+        "t": 1403,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/villalba-segovia:villalba-de-guadarrama:los-negrales",
+        "identificador": "lista-servicios",
+        "t": 2904,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/villalba-segovia:cercedilla:tablada",
+        "identificador": "lista-servicios",
+        "t": 3216,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/villalba-segovia:navas-de-riofrio-la-losa:segovia",
+        "identificador": "lista-servicios",
+        "t": 3967,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/nodo/segovia",
+        "identificador": "detalle-nodo",
+        "t": 1846,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/villalba-de-guadarrama/segovia",
+        "identificador": "recorrido",
+        "t": 1282,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/segovia/villalba-de-guadarrama",
+        "identificador": "recorrido",
+        "t": 717,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/villalba-segovia:cercedilla:tablada/cierre/2026-12-18/06:40-07:00",
+        "identificador": "sim-resultado",
+        "t": 4489,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "tiles.openfreemap.org net::ERR_ABORTED": 5,
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 6
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 63
+  }
+}

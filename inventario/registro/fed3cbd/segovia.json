@@ -1,0 +1,764 @@
+{
+  "commit": "fed3cbd70c04d386fdadafa24a27821fe146e52b",
+  "consultado": "2026-12-17T16:28:34.992Z",
+  "dias": [
+    {
+      "date": "2026-12-16",
+      "antes": 5,
+      "despues": 6,
+      "numeros": [
+        "17120",
+        "17121",
+        "17127",
+        "17128",
+        "17134",
+        "17135"
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "antes": 5,
+      "despues": 6,
+      "numeros": [
+        "17120",
+        "17121",
+        "17127",
+        "17128",
+        "17134",
+        "17135"
+      ]
+    },
+    {
+      "date": "2026-12-21",
+      "antes": 5,
+      "despues": 6
+    },
+    {
+      "date": "2026-12-22",
+      "antes": 5,
+      "despues": 6
+    },
+    {
+      "date": "2026-12-23",
+      "antes": 5,
+      "despues": 6
+    },
+    {
+      "date": "2026-12-24",
+      "antes": 5,
+      "despues": 6,
+      "numeros": [
+        "17120",
+        "17121",
+        "17127",
+        "17128",
+        "17134",
+        "17135"
+      ]
+    },
+    {
+      "date": "2026-12-28",
+      "antes": 5,
+      "despues": 6
+    },
+    {
+      "date": "2026-12-29",
+      "antes": 5,
+      "despues": 6
+    },
+    {
+      "date": "2026-12-30",
+      "antes": 5,
+      "despues": 6
+    },
+    {
+      "date": "2026-12-31",
+      "antes": 5,
+      "despues": 6,
+      "numeros": [
+        "17120",
+        "17121",
+        "17127",
+        "17128",
+        "17134",
+        "17135"
+      ]
+    },
+    {
+      "date": "2027-01-04",
+      "antes": 5,
+      "despues": 6
+    },
+    {
+      "date": "2027-01-05",
+      "antes": 5,
+      "despues": 6
+    },
+    {
+      "date": "2027-01-07",
+      "antes": 5,
+      "despues": 6
+    },
+    {
+      "date": "2027-01-11",
+      "antes": 5,
+      "despues": 6
+    },
+    {
+      "date": "2027-01-12",
+      "antes": 5,
+      "despues": 6
+    },
+    {
+      "date": "2027-01-13",
+      "antes": 5,
+      "despues": 6
+    },
+    {
+      "date": "2027-01-14",
+      "antes": 5,
+      "despues": 6
+    },
+    {
+      "date": "2027-01-18",
+      "antes": 5,
+      "despues": 6
+    },
+    {
+      "date": "2027-01-19",
+      "antes": 5,
+      "despues": 6
+    },
+    {
+      "date": "2027-01-20",
+      "antes": 5,
+      "despues": 6
+    },
+    {
+      "date": "2027-01-21",
+      "antes": 5,
+      "despues": 6,
+      "numeros": [
+        "17120",
+        "17121",
+        "17127",
+        "17128",
+        "17134",
+        "17135"
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "antes": 7,
+      "despues": 8,
+      "numeros": [
+        "17120",
+        "17121",
+        "17127",
+        "17128",
+        "17130",
+        "17131",
+        "17134",
+        "17135"
+      ]
+    },
+    {
+      "date": "2027-01-08",
+      "antes": 7,
+      "despues": 8
+    },
+    {
+      "date": "2027-01-15",
+      "antes": 7,
+      "despues": 8
+    },
+    {
+      "date": "2027-01-22",
+      "antes": 7,
+      "despues": 8,
+      "numeros": [
+        "17120",
+        "17121",
+        "17127",
+        "17128",
+        "17130",
+        "17131",
+        "17134",
+        "17135"
+      ]
+    },
+    {
+      "date": "2026-12-19",
+      "antes": 9,
+      "despues": 10,
+      "numeros": [
+        "17122",
+        "17123",
+        "17124",
+        "17125",
+        "17126",
+        "17129",
+        "17132",
+        "17133",
+        "17136",
+        "17139"
+      ]
+    },
+    {
+      "date": "2026-12-20",
+      "antes": 9,
+      "despues": 10
+    },
+    {
+      "date": "2026-12-26",
+      "antes": 9,
+      "despues": 10
+    },
+    {
+      "date": "2026-12-27",
+      "antes": 9,
+      "despues": 10
+    },
+    {
+      "date": "2027-01-02",
+      "antes": 9,
+      "despues": 10
+    },
+    {
+      "date": "2027-01-03",
+      "antes": 9,
+      "despues": 10
+    },
+    {
+      "date": "2027-01-09",
+      "antes": 9,
+      "despues": 10
+    },
+    {
+      "date": "2027-01-10",
+      "antes": 9,
+      "despues": 10
+    },
+    {
+      "date": "2027-01-16",
+      "antes": 9,
+      "despues": 10
+    },
+    {
+      "date": "2027-01-17",
+      "antes": 9,
+      "despues": 10,
+      "numeros": [
+        "17122",
+        "17123",
+        "17124",
+        "17125",
+        "17126",
+        "17129",
+        "17132",
+        "17133",
+        "17136",
+        "17139"
+      ]
+    },
+    {
+      "date": "2027-01-23",
+      "antes": 9,
+      "despues": 10
+    },
+    {
+      "date": "2027-01-24",
+      "antes": 9,
+      "despues": 10,
+      "numeros": [
+        "17122",
+        "17123",
+        "17124",
+        "17125",
+        "17126",
+        "17129",
+        "17132",
+        "17133",
+        "17136",
+        "17139"
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "antes": 10,
+      "despues": 10,
+      "numeros": [
+        "17122",
+        "17123",
+        "17124",
+        "17125",
+        "17126",
+        "17129",
+        "17130",
+        "17131",
+        "17133",
+        "17139"
+      ]
+    },
+    {
+      "date": "2027-01-01",
+      "antes": 10,
+      "despues": 10,
+      "numeros": [
+        "17122",
+        "17123",
+        "17124",
+        "17125",
+        "17126",
+        "17129",
+        "17130",
+        "17131",
+        "17133",
+        "17139"
+      ]
+    },
+    {
+      "date": "2027-01-06",
+      "antes": 8,
+      "despues": 8,
+      "numeros": [
+        "17122",
+        "17123",
+        "17124",
+        "17125",
+        "17126",
+        "17129",
+        "17133",
+        "17139"
+      ]
+    }
+  ],
+  "cierres": [
+    {
+      "segment_id": "villalba-segovia:cercedilla:tablada",
+      "date": "2026-12-18",
+      "start": "06:40",
+      "end": "07:00",
+      "trenes": [
+        "17121"
+      ]
+    },
+    {
+      "segment_id": "villalba-segovia:villalba-de-guadarrama:los-negrales",
+      "date": "2026-12-18",
+      "start": "06:40",
+      "end": "07:00",
+      "trenes": []
+    },
+    {
+      "segment_id": "villalba-segovia:navas-de-riofrio-la-losa:segovia",
+      "date": "2026-12-18",
+      "start": "07:15",
+      "end": "07:40",
+      "trenes": [
+        "17121"
+      ]
+    },
+    {
+      "segment_id": "villalba-segovia:navas-de-riofrio-la-losa:segovia",
+      "date": "2026-12-18",
+      "start": "07:40",
+      "end": "07:55",
+      "trenes": [
+        "17120"
+      ]
+    }
+  ],
+  "rutas": [
+    {
+      "from": "villalba-de-guadarrama",
+      "to": "segovia",
+      "km": 62.7,
+      "lineas": [
+        "villalba-segovia"
+      ],
+      "segmentos": [
+        "villalba-segovia:villalba-de-guadarrama:los-negrales",
+        "villalba-segovia:los-negrales:alpedrete",
+        "villalba-segovia:alpedrete:collado-mediano",
+        "villalba-segovia:collado-mediano:los-molinos-guadarrama",
+        "villalba-segovia:los-molinos-guadarrama:cercedilla",
+        "villalba-segovia:cercedilla:tablada",
+        "villalba-segovia:tablada:gudillos",
+        "villalba-segovia:gudillos:san-rafael",
+        "villalba-segovia:san-rafael:el-espinar",
+        "villalba-segovia:el-espinar:los-angeles-de-san-rafael",
+        "villalba-segovia:los-angeles-de-san-rafael:otero-herreros",
+        "villalba-segovia:otero-herreros:ortigosa-del-monte",
+        "villalba-segovia:ortigosa-del-monte:navas-de-riofrio-la-losa",
+        "villalba-segovia:navas-de-riofrio-la-losa:segovia"
+      ],
+      "via": [
+        "villalba-de-guadarrama",
+        "los-negrales",
+        "alpedrete",
+        "collado-mediano",
+        "los-molinos-guadarrama",
+        "cercedilla",
+        "tablada",
+        "gudillos",
+        "san-rafael",
+        "el-espinar",
+        "los-angeles-de-san-rafael",
+        "otero-herreros",
+        "ortigosa-del-monte",
+        "navas-de-riofrio-la-losa",
+        "segovia"
+      ]
+    },
+    {
+      "from": "segovia",
+      "to": "villalba-de-guadarrama",
+      "km": 62.7,
+      "lineas": [
+        "villalba-segovia"
+      ],
+      "segmentos": [
+        "villalba-segovia:navas-de-riofrio-la-losa:segovia",
+        "villalba-segovia:ortigosa-del-monte:navas-de-riofrio-la-losa",
+        "villalba-segovia:otero-herreros:ortigosa-del-monte",
+        "villalba-segovia:los-angeles-de-san-rafael:otero-herreros",
+        "villalba-segovia:el-espinar:los-angeles-de-san-rafael",
+        "villalba-segovia:san-rafael:el-espinar",
+        "villalba-segovia:gudillos:san-rafael",
+        "villalba-segovia:tablada:gudillos",
+        "villalba-segovia:cercedilla:tablada",
+        "villalba-segovia:los-molinos-guadarrama:cercedilla",
+        "villalba-segovia:collado-mediano:los-molinos-guadarrama",
+        "villalba-segovia:alpedrete:collado-mediano",
+        "villalba-segovia:los-negrales:alpedrete",
+        "villalba-segovia:villalba-de-guadarrama:los-negrales"
+      ],
+      "via": [
+        "segovia",
+        "navas-de-riofrio-la-losa",
+        "ortigosa-del-monte",
+        "otero-herreros",
+        "los-angeles-de-san-rafael",
+        "el-espinar",
+        "san-rafael",
+        "gudillos",
+        "tablada",
+        "cercedilla",
+        "los-molinos-guadarrama",
+        "collado-mediano",
+        "alpedrete",
+        "los-negrales",
+        "villalba-de-guadarrama"
+      ]
+    },
+    {
+      "from": "cercedilla",
+      "to": "segovia",
+      "km": 43,
+      "lineas": [
+        "villalba-segovia"
+      ],
+      "segmentos": [
+        "villalba-segovia:cercedilla:tablada",
+        "villalba-segovia:tablada:gudillos",
+        "villalba-segovia:gudillos:san-rafael",
+        "villalba-segovia:san-rafael:el-espinar",
+        "villalba-segovia:el-espinar:los-angeles-de-san-rafael",
+        "villalba-segovia:los-angeles-de-san-rafael:otero-herreros",
+        "villalba-segovia:otero-herreros:ortigosa-del-monte",
+        "villalba-segovia:ortigosa-del-monte:navas-de-riofrio-la-losa",
+        "villalba-segovia:navas-de-riofrio-la-losa:segovia"
+      ],
+      "via": [
+        "cercedilla",
+        "tablada",
+        "gudillos",
+        "san-rafael",
+        "el-espinar",
+        "los-angeles-de-san-rafael",
+        "otero-herreros",
+        "ortigosa-del-monte",
+        "navas-de-riofrio-la-losa",
+        "segovia"
+      ]
+    },
+    {
+      "from": "segovia",
+      "to": "cercedilla",
+      "km": 43,
+      "lineas": [
+        "villalba-segovia"
+      ],
+      "segmentos": [
+        "villalba-segovia:navas-de-riofrio-la-losa:segovia",
+        "villalba-segovia:ortigosa-del-monte:navas-de-riofrio-la-losa",
+        "villalba-segovia:otero-herreros:ortigosa-del-monte",
+        "villalba-segovia:los-angeles-de-san-rafael:otero-herreros",
+        "villalba-segovia:el-espinar:los-angeles-de-san-rafael",
+        "villalba-segovia:san-rafael:el-espinar",
+        "villalba-segovia:gudillos:san-rafael",
+        "villalba-segovia:tablada:gudillos",
+        "villalba-segovia:cercedilla:tablada"
+      ],
+      "via": [
+        "segovia",
+        "navas-de-riofrio-la-losa",
+        "ortigosa-del-monte",
+        "otero-herreros",
+        "los-angeles-de-san-rafael",
+        "el-espinar",
+        "san-rafael",
+        "gudillos",
+        "tablada",
+        "cercedilla"
+      ]
+    },
+    {
+      "from": "madrid-chamartin",
+      "to": "segovia",
+      "km": 101.2,
+      "lineas": [
+        "madrid-avila-valladolid",
+        "villalba-segovia"
+      ],
+      "segmentos": [
+        "madrid-avila-valladolid:madrid-chamartin:madrid-ramon-y-cajal",
+        "madrid-avila-valladolid:madrid-ramon-y-cajal:mirasierra-paco-de-lucia",
+        "madrid-avila-valladolid:mirasierra-paco-de-lucia:pitis",
+        "madrid-avila-valladolid:pitis:pinar-de-las-rozas",
+        "madrid-avila-valladolid:pinar-de-las-rozas:las-matas",
+        "madrid-avila-valladolid:las-matas:torrelodones",
+        "madrid-avila-valladolid:torrelodones:galapagar-la-navata",
+        "madrid-avila-valladolid:galapagar-la-navata:villalba-de-guadarrama",
+        "villalba-segovia:villalba-de-guadarrama:los-negrales",
+        "villalba-segovia:los-negrales:alpedrete",
+        "villalba-segovia:alpedrete:collado-mediano",
+        "villalba-segovia:collado-mediano:los-molinos-guadarrama",
+        "villalba-segovia:los-molinos-guadarrama:cercedilla",
+        "villalba-segovia:cercedilla:tablada",
+        "villalba-segovia:tablada:gudillos",
+        "villalba-segovia:gudillos:san-rafael",
+        "villalba-segovia:san-rafael:el-espinar",
+        "villalba-segovia:el-espinar:los-angeles-de-san-rafael",
+        "villalba-segovia:los-angeles-de-san-rafael:otero-herreros",
+        "villalba-segovia:otero-herreros:ortigosa-del-monte",
+        "villalba-segovia:ortigosa-del-monte:navas-de-riofrio-la-losa",
+        "villalba-segovia:navas-de-riofrio-la-losa:segovia"
+      ],
+      "via": [
+        "madrid-chamartin",
+        "madrid-ramon-y-cajal",
+        "mirasierra-paco-de-lucia",
+        "pitis",
+        "pinar-de-las-rozas",
+        "las-matas",
+        "torrelodones",
+        "galapagar-la-navata",
+        "villalba-de-guadarrama",
+        "los-negrales",
+        "alpedrete",
+        "collado-mediano",
+        "los-molinos-guadarrama",
+        "cercedilla",
+        "tablada",
+        "gudillos",
+        "san-rafael",
+        "el-espinar",
+        "los-angeles-de-san-rafael",
+        "otero-herreros",
+        "ortigosa-del-monte",
+        "navas-de-riofrio-la-losa",
+        "segovia"
+      ]
+    },
+    {
+      "from": "segovia",
+      "to": "madrid-chamartin",
+      "km": 101.2,
+      "lineas": [
+        "villalba-segovia",
+        "madrid-avila-valladolid"
+      ],
+      "segmentos": [
+        "villalba-segovia:navas-de-riofrio-la-losa:segovia",
+        "villalba-segovia:ortigosa-del-monte:navas-de-riofrio-la-losa",
+        "villalba-segovia:otero-herreros:ortigosa-del-monte",
+        "villalba-segovia:los-angeles-de-san-rafael:otero-herreros",
+        "villalba-segovia:el-espinar:los-angeles-de-san-rafael",
+        "villalba-segovia:san-rafael:el-espinar",
+        "villalba-segovia:gudillos:san-rafael",
+        "villalba-segovia:tablada:gudillos",
+        "villalba-segovia:cercedilla:tablada",
+        "villalba-segovia:los-molinos-guadarrama:cercedilla",
+        "villalba-segovia:collado-mediano:los-molinos-guadarrama",
+        "villalba-segovia:alpedrete:collado-mediano",
+        "villalba-segovia:los-negrales:alpedrete",
+        "villalba-segovia:villalba-de-guadarrama:los-negrales",
+        "madrid-avila-valladolid:galapagar-la-navata:villalba-de-guadarrama",
+        "madrid-avila-valladolid:torrelodones:galapagar-la-navata",
+        "madrid-avila-valladolid:las-matas:torrelodones",
+        "madrid-avila-valladolid:pinar-de-las-rozas:las-matas",
+        "madrid-avila-valladolid:pitis:pinar-de-las-rozas",
+        "madrid-avila-valladolid:mirasierra-paco-de-lucia:pitis",
+        "madrid-avila-valladolid:madrid-ramon-y-cajal:mirasierra-paco-de-lucia",
+        "madrid-avila-valladolid:madrid-chamartin:madrid-ramon-y-cajal"
+      ],
+      "via": [
+        "segovia",
+        "navas-de-riofrio-la-losa",
+        "ortigosa-del-monte",
+        "otero-herreros",
+        "los-angeles-de-san-rafael",
+        "el-espinar",
+        "san-rafael",
+        "gudillos",
+        "tablada",
+        "cercedilla",
+        "los-molinos-guadarrama",
+        "collado-mediano",
+        "alpedrete",
+        "los-negrales",
+        "villalba-de-guadarrama",
+        "galapagar-la-navata",
+        "torrelodones",
+        "las-matas",
+        "pinar-de-las-rozas",
+        "pitis",
+        "mirasierra-paco-de-lucia",
+        "madrid-ramon-y-cajal",
+        "madrid-chamartin"
+      ]
+    },
+    {
+      "from": "madrid-puerta-de-atocha",
+      "to": "segovia",
+      "km": 108.7,
+      "lineas": [
+        "enlace-atocha-chamartin",
+        "madrid-avila-valladolid",
+        "villalba-segovia"
+      ],
+      "segmentos": [
+        "enlace-atocha-chamartin:madrid-puerta-de-atocha:madrid-recoletos",
+        "enlace-atocha-chamartin:madrid-recoletos:madrid-nuevos-ministerios",
+        "enlace-atocha-chamartin:madrid-nuevos-ministerios:madrid-chamartin",
+        "madrid-avila-valladolid:madrid-chamartin:madrid-ramon-y-cajal",
+        "madrid-avila-valladolid:madrid-ramon-y-cajal:mirasierra-paco-de-lucia",
+        "madrid-avila-valladolid:mirasierra-paco-de-lucia:pitis",
+        "madrid-avila-valladolid:pitis:pinar-de-las-rozas",
+        "madrid-avila-valladolid:pinar-de-las-rozas:las-matas",
+        "madrid-avila-valladolid:las-matas:torrelodones",
+        "madrid-avila-valladolid:torrelodones:galapagar-la-navata",
+        "madrid-avila-valladolid:galapagar-la-navata:villalba-de-guadarrama",
+        "villalba-segovia:villalba-de-guadarrama:los-negrales",
+        "villalba-segovia:los-negrales:alpedrete",
+        "villalba-segovia:alpedrete:collado-mediano",
+        "villalba-segovia:collado-mediano:los-molinos-guadarrama",
+        "villalba-segovia:los-molinos-guadarrama:cercedilla",
+        "villalba-segovia:cercedilla:tablada",
+        "villalba-segovia:tablada:gudillos",
+        "villalba-segovia:gudillos:san-rafael",
+        "villalba-segovia:san-rafael:el-espinar",
+        "villalba-segovia:el-espinar:los-angeles-de-san-rafael",
+        "villalba-segovia:los-angeles-de-san-rafael:otero-herreros",
+        "villalba-segovia:otero-herreros:ortigosa-del-monte",
+        "villalba-segovia:ortigosa-del-monte:navas-de-riofrio-la-losa",
+        "villalba-segovia:navas-de-riofrio-la-losa:segovia"
+      ],
+      "via": [
+        "madrid-puerta-de-atocha",
+        "madrid-recoletos",
+        "madrid-nuevos-ministerios",
+        "madrid-chamartin",
+        "madrid-ramon-y-cajal",
+        "mirasierra-paco-de-lucia",
+        "pitis",
+        "pinar-de-las-rozas",
+        "las-matas",
+        "torrelodones",
+        "galapagar-la-navata",
+        "villalba-de-guadarrama",
+        "los-negrales",
+        "alpedrete",
+        "collado-mediano",
+        "los-molinos-guadarrama",
+        "cercedilla",
+        "tablada",
+        "gudillos",
+        "san-rafael",
+        "el-espinar",
+        "los-angeles-de-san-rafael",
+        "otero-herreros",
+        "ortigosa-del-monte",
+        "navas-de-riofrio-la-losa",
+        "segovia"
+      ]
+    },
+    {
+      "from": "segovia",
+      "to": "madrid-puerta-de-atocha",
+      "km": 108.7,
+      "lineas": [
+        "villalba-segovia",
+        "madrid-avila-valladolid",
+        "enlace-atocha-chamartin"
+      ],
+      "segmentos": [
+        "villalba-segovia:navas-de-riofrio-la-losa:segovia",
+        "villalba-segovia:ortigosa-del-monte:navas-de-riofrio-la-losa",
+        "villalba-segovia:otero-herreros:ortigosa-del-monte",
+        "villalba-segovia:los-angeles-de-san-rafael:otero-herreros",
+        "villalba-segovia:el-espinar:los-angeles-de-san-rafael",
+        "villalba-segovia:san-rafael:el-espinar",
+        "villalba-segovia:gudillos:san-rafael",
+        "villalba-segovia:tablada:gudillos",
+        "villalba-segovia:cercedilla:tablada",
+        "villalba-segovia:los-molinos-guadarrama:cercedilla",
+        "villalba-segovia:collado-mediano:los-molinos-guadarrama",
+        "villalba-segovia:alpedrete:collado-mediano",
+        "villalba-segovia:los-negrales:alpedrete",
+        "villalba-segovia:villalba-de-guadarrama:los-negrales",
+        "madrid-avila-valladolid:galapagar-la-navata:villalba-de-guadarrama",
+        "madrid-avila-valladolid:torrelodones:galapagar-la-navata",
+        "madrid-avila-valladolid:las-matas:torrelodones",
+        "madrid-avila-valladolid:pinar-de-las-rozas:las-matas",
+        "madrid-avila-valladolid:pitis:pinar-de-las-rozas",
+        "madrid-avila-valladolid:mirasierra-paco-de-lucia:pitis",
+        "madrid-avila-valladolid:madrid-ramon-y-cajal:mirasierra-paco-de-lucia",
+        "madrid-avila-valladolid:madrid-chamartin:madrid-ramon-y-cajal",
+        "enlace-atocha-chamartin:madrid-nuevos-ministerios:madrid-chamartin",
+        "enlace-atocha-chamartin:madrid-recoletos:madrid-nuevos-ministerios",
+        "enlace-atocha-chamartin:madrid-puerta-de-atocha:madrid-recoletos"
+      ],
+      "via": [
+        "segovia",
+        "navas-de-riofrio-la-losa",
+        "ortigosa-del-monte",
+        "otero-herreros",
+        "los-angeles-de-san-rafael",
+        "el-espinar",
+        "san-rafael",
+        "gudillos",
+        "tablada",
+        "cercedilla",
+        "los-molinos-guadarrama",
+        "collado-mediano",
+        "alpedrete",
+        "los-negrales",
+        "villalba-de-guadarrama",
+        "galapagar-la-navata",
+        "torrelodones",
+        "las-matas",
+        "pinar-de-las-rozas",
+        "pitis",
+        "mirasierra-paco-de-lucia",
+        "madrid-ramon-y-cajal",
+        "madrid-chamartin",
+        "madrid-nuevos-ministerios",
+        "madrid-recoletos",
+        "madrid-puerta-de-atocha"
+      ]
+    }
+  ]
+}

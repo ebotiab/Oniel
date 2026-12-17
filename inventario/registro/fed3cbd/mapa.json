@@ -1,0 +1,32 @@
+{
+  "commit": "fed3cbd70c04d386fdadafa24a27821fe146e52b",
+  "prueba": "En el visor publicado se tomaron tres muestras seguidas tras abrir el esquema de Villalba–Segovia por Cercedilla. En cada una se comprobaron al menos 950 píxeles de la tinta oscura de la vía, distribuidos en al menos 12 franjas horizontales y 13 verticales del lienzo. Los tiempos incluyen la carga del mapa base y la captura de la pantalla en la máquina de prueba.",
+  "equipos": [
+    {
+      "vista": "movil",
+      "ruta": "/linea/villalba-segovia",
+      "comprobado": "2026-12-17T16:29:43.015Z",
+      "ancho": 413,
+      "alto": 839,
+      "muestras_ms": [
+        12043,
+        12605,
+        13273
+      ],
+      "errores": 0
+    },
+    {
+      "vista": "escritorio",
+      "ruta": "/linea/villalba-segovia",
+      "comprobado": "2026-12-17T16:29:52.259Z",
+      "ancho": 1440,
+      "alto": 900,
+      "muestras_ms": [
+        7604,
+        8174,
+        9013
+      ],
+      "errores": 0
+    }
+  ]
+}

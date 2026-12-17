@@ -1,8 +1,8 @@
 # Tiempo de las entregas y alcance de la previsión
 
-## Corte del 17 de diciembre de 2026 a las 16:54 en Madrid
+## Corte del 17 de diciembre de 2026 a las 17:29 en Madrid
 
-Para el trabajo identificado, si se pueden agrupar las entregas previstas, la estimación provisional es **de 55 a 151 horas naturales**, aproximadamente del **19 al 23 de diciembre** si se mantiene la actividad seguida y se dispone de las fuentes. La confianza es baja. No hay fecha de cierre nacional. Faltan, entre otros datos, horarios reutilizables para Ouigo desde el 13/12. También siguen abiertos el contraste de los regionales autonómicos, los accesos paralelos, los horarios de frontera y la conciliación de la red métrica.
+Para el trabajo identificado, si se pueden agrupar las entregas previstas, la estimación provisional es **de 54 a 149 horas naturales**, aproximadamente del **19 al 23 de diciembre** si se mantiene la actividad seguida y se dispone de las fuentes. La confianza es baja. No hay fecha de cierre nacional. Faltan, entre otros datos, horarios reutilizables para Ouigo desde el 13/12. También siguen abiertos el contraste de los regionales autonómicos, los accesos paralelos, los horarios de frontera y la conciliación de la red métrica.
 
 ### Muestra
 
@@ -12,20 +12,20 @@ Para el trabajo identificado, si se pueden agrupar las entregas previstas, la es
 
 ### Hipótesis de trabajo
 
-Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se cruzan los [ejes sin correspondencia](revision-33/ejes.tsv) y las [familias de recorridos](preparacion-14/familias.tsv). Se comprueba que cada eje pendiente aparezca una sola vez. La suma incluye el proceso de revisión, asignación, preparación, pruebas, CI, despliegue y verificación. Es un intervalo de planificación. No es un intervalo estadístico ni una fecha de cierre garantizada.
+Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se cruzan los [ejes sin correspondencia](revision-34/ejes.tsv) y las [familias de recorridos](preparacion-15/familias.tsv). Se comprueba que cada eje pendiente aparezca una sola vez. La suma incluye el proceso de revisión, asignación, preparación, pruebas, CI, despliegue y verificación. Es un intervalo de planificación. No es un intervalo estadístico ni una fecha de cierre garantizada.
 
 | Trabajo pendiente | Unidades | Minutos por unidad | Base de cálculo |
 |---|---:|---:|---|
 | Ramales y accesos con hasta tres tramos | 6 | 42–135 | Turno de datos y tiempo desde la primera investigación del doble ramal #395 |
-| Corredores con 4 a 20 tramos | 9 | 55–135 | Intervalo con repetición de CI de #389 y preparación completa de #395 |
+| Corredores con 4 a 20 tramos | 8 | 55–135 | Intervalo con repetición de CI de #389 y preparación completa de #395 |
 | Más de 20 tramos, otros gestores, fronteras, cambios de ancho o geometría pendiente | 13 | 100–270 | Desde #343 hasta dos trabajos con el tiempo total de #395 |
 | Prolongaciones de corredores con parte ya cargada | 6 | 100–270 | Comprobación de enlaces, estaciones y patrones en tramos extensos |
-| Revisiones de lo publicado, por zonas | 5 | 44–132 | Mediana de los 29 últimos intervalos de datos y tiempo de #366 sin solapar |
+| Revisiones de lo publicado, por zonas | 5 | 44–132 | Mediana de los 30 últimos intervalos de datos y tiempo de #366 sin solapar |
 | Calendarios, desvíos y reaperturas | 2 | 44–132 | #348 y #396 |
 | Contraste y carga autonómica adicional | 3 | 100–270 | #367, #375 y #376 |
 | Auditoría final y repetición del contraste | 1 | 73–132 | Prueba del conjunto y comprobación de producción |
 
-En total son 3.328–9.021 minutos. El cálculo anterior descontaba únicamente las pruebas y la espera hasta el despliegue. Ahora se cuentan trabajos completos por familia y se mide la cadencia con preparación simultánea. No se vuelve a descontar el tiempo de CI, las pruebas o el ahorro del exportador. La parte baja exige una preparación adelantada y que los recorridos afines puedan compartir controles. Para los casos complejos sin muestra nueva se mantiene un mínimo de 100 minutos. En el extremo alto se reservan dos ciclos completos y puede ser necesario dividir algún grupo. Si aparecen servicios, discrepancias o accesos nuevos se recalculará su efecto.
+En total son 3.273–8.886 minutos. El cálculo anterior descontaba únicamente las pruebas y la espera hasta el despliegue. Ahora se cuentan trabajos completos por familia y se mide la cadencia con preparación simultánea. No se vuelve a descontar el tiempo de CI, las pruebas o el ahorro del exportador. La parte baja exige una preparación adelantada y que los recorridos afines puedan compartir controles. Para los casos complejos sin muestra nueva se mantiene un mínimo de 100 minutos. En el extremo alto se reservan dos ciclos completos y puede ser necesario dividir algún grupo. Si aparecen servicios, discrepancias o accesos nuevos se recalculará su efecto.
 
 ### Entregas compartidas
 
@@ -260,3 +260,9 @@ Van 56 entregas verificadas. La mediana desde la apertura de la PR es de 19 min 
 Desde las 14:21:54 hasta la [verificación en el visor](5fe1d55/visor.json) a las 16:54:30 transcurrieron 152 min 36 s. El turno de datos empezó a las 16:12:04 y duró 42 min 26 s. La [PR #477](https://github.com/ebotiab/Oniel/pull/477) se abrió a las 16:20:21 y se fusionó a las 16:43:05. El [CI](https://github.com/ebotiab/Oniel/actions/runs/50090009643) y la fusión llevaron 22 min 44 s. El despliegue y su verificación ocuparon 11 min 25 s. Se ensayó la línea de Segovia mientras se comprobaban los enlaces de Madrid. La primera pasada de CI reveló que había que conservar el texto de Chamartín y cotejar ahora dos distancias en Príncipe Pío.
 
 Van 57 entregas verificadas. La mediana desde la apertura de la PR es de 20 min 33 s en 46 ciclos de servidor. Entre entregas de datos hubo 29 intervalos con una mediana de 44 min 11 s. Quedan 42 ejes sin correspondencia en 28 grupos de trabajo y 6 ampliaciones de ejes con una parte ya contrastada. Los regionales de Ávila a Chamartín circulan hacia Atocha. La doble vía se comprueba en los dos sentidos en el comparador. Quedan fuera 1.492 metros en las curvas de Pirámides y Atocha.
+
+### Villalba – Segovia por Cercedilla
+
+Desde las 15:13:36 hasta la [verificación en el visor](fed3cbd/visor.json) a las 17:29:49 transcurrieron 136 min 13 s. El turno de datos empezó a las 16:54:30 y duró 35 min 19 s. La [PR #479](https://github.com/ebotiab/Oniel/pull/479) se abrió a las 17:06:05 y se fusionó a las 17:16:49. El [CI](https://github.com/ebotiab/Oniel/actions/runs/50096201579) y la fusión llevaron 10 min 44 s. El despliegue y su verificación ocuparon 13 min 00 s. Durante el ensayo se preparó la línea del Jalón y se separaron los autobuses de sus cinco ediciones. La apertura de la PR de Segovia se repitió por errores de GitHub.
+
+Van 58 entregas verificadas. La mediana desde la apertura de la PR es de 21 min 09 s en 47 ciclos de servidor. Entre entregas de datos hubo 30 intervalos con una mediana de 44 min 08 s. Quedan 41 ejes sin correspondencia en 27 grupos de trabajo y 6 ampliaciones de ejes con una parte ya contrastada. La línea 110 acredita 62,674 km en el eje de Adif. Los regionales 17121 y 17136 empiezan o terminan en Cercedilla. Se comprueba cada tramo sin sumar dos veces los regionales que pasan por Villalba.
