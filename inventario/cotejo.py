@@ -361,6 +361,20 @@ def vallecas_junction(entry, previous, start):
 # estación de Reus queda a menos de 40 m del comienzo del tramo de Móra.
 # En Miraflores el final del túnel tampoco acredita el primer tramo hacia Tardienta.
 RAMAS_DE_EMPALME = {
+    # Cerca de León caben hasta tres vías en el margen cartográfico. La alta
+    # velocidad por sí sola no acredita ni la 130 ni ninguno de los cambiadores.
+    "110840090": "lav-valladolid-leon",
+    "111800010": "enlace-cambiador-clasificacion",
+    "061820010": "enlace-cambiador-clasificacion",
+    "111860010": "enlace-cambiador-vilecha",
+    "061840010": "enlace-cambiador-vilecha",
+    "061300070": "palencia-leon",
+    "061300080": "palencia-leon",
+    "061300093": "palencia-leon",
+    "061300097": "palencia-leon",
+    "068380010": "enlace-quintana-raneros",
+    "068360020": "enlace-quintana-raneros",
+    "068000040": "enlace-quintana-raneros",
     "022000280": "miraflores-tardienta-lleida",
     "022100120": "miraflores-caspe-reus",
     "022100125": "reus-bif-vila-seca",

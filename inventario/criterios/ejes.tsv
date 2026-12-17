@@ -48,8 +48,8 @@ I001	AV	Límite Adif – frontera del Pertús	04313 I001 LFP-frontera	renfe sncf
 136	AV+MD	Cambiador de Burgos	11014 136 08020 128 A0825	renfe
 158	AV+MD	Cerrato – cambiador de Villamuriel – Palencia	aguja-158 158 08201 156 B1401 164 A1500 130 14100	renfe
 180	AV+MD	León – cambiador de Clasificación – bifurcación de la 800	15100 084 B0824 180 08206 182 B0826 130 B1509 838 15019 836 B1506	renfe
-186	AV	Vilecha – cambiador – León	A0823 186 08205 184 B1507 130 15100	renfe
-800	AV+MD	León – Ponferrada – Monforte de Lemos – Lugo – A Coruña	15100 130 A1510 800 31412	renfe
+186	AV+MD	Vilecha – cambiador – León	A0823 186 08205 184 aguja-184 130 15100	renfe
+800	AV+MD	León – Ponferrada – Monforte de Lemos – Lugo – A Coruña	15100 130 B1509 838 15019 836 B1506 800 31412	renfe
 804	MD	Betanzos-Infesta – Ferrol	20400 804 21010	renfe
 810	AV+MD	Monforte – Ourense – Guillarei – Vigo-Guixar	20300 810 A2230 812 22308	renfe
 814	MD	Guillarei – Tui – frontera del Miño	22200 814 22403	renfe

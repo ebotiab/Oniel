@@ -24,6 +24,7 @@ from shapely.ops import substring
 from accesos import cadiz_stop, city_stop
 from cerrato import BURGOS, RAMAL, SOTO, approach
 from horarios import ROOT, rows
+from leon import VILECHA, junctions
 from pertus import perthus
 from portbou import approaches, metres
 from sagrera import alignment, girona, replace_lateral
@@ -217,6 +218,16 @@ class Network:
                 TO_GRID,
             )
         )
+        changed.update(
+            junctions(
+                lambda name: checked_path(records, name, base),
+                lambda key: project(lines[key]),
+                self.points,
+                via,
+                TO_GRID,
+            )
+        )
+        self.names[VILECHA] = "Aguja de la vía ibérica de Vilecha"
         self.names[SOTO] = "Aguja de Soto de Cerrato"
         self.names[BURGOS] = "Bifurcación Soto de Cerrato, lado de Burgos"
         self.names[RAMAL] = "Aguja del cambiador de Villamuriel"
@@ -226,6 +237,10 @@ class Network:
             path = changed[key] if key in changed else project(r)
             if p["COD_ESTADO"] != "EX" or a == b or a not in deps or b not in deps:
                 raise ValueError(f"Tramo incoherente {key}")
+            if key == "061840010":
+                if (a, b) != ("08205", "B1507"):
+                    raise ValueError("Revisar el acceso de Vilecha")
+                b = VILECHA
             if key in {"111580010", "111700010"}:
                 if a != "B0817":
                     raise ValueError(f"Revisar dependencia de Cerrato en {key}")

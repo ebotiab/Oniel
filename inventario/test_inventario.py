@@ -394,6 +394,63 @@ class Infraestructura(unittest.TestCase):
         cls.axes = corridors(cls.network)
         cls.rules = read_rules()
 
+    def test_leon_distingue_la_salida_por_quintana_y_las_vias_paralelas(self):
+        horas = {
+            ("00621", "132515"): "068360020",
+            ("00621", "132627"): "068380010",
+            ("00621", "133451"): "110840090",
+            ("00622", "171542"): "110840090",
+            ("00622", "173542"): "068380010",
+            ("04088", "075524"): "068360020",
+            ("04088", "075700"): "068380010",
+            ("04179", "201912"): "110840090",
+            ("04179", "202913"): "068380010",
+            ("04179", "203113"): "068360020",
+            ("12601", "123457"): "068380010",
+            ("12601", "123721"): "068360020",
+            ("12604", "193627"): "068380010",
+            ("12613", "071253"): "068360020",
+        }
+        obs = {
+            (r[3][:5], r[2][-6:]): r[5:]
+            for r in positions(self.network)
+            # La fecha del identificador de Renfe puede preceder al día del paso.
+            if r[2].startswith("posiciones-2026-12-17_")
+            and r[1].startswith("2026-12-17")
+            and r[3].endswith(
+                "2026-12-16"
+                if r[3][:5] in {"04060", "04161", "12601", "12604", "12613"}
+                else "2026-12-17"
+            )
+        }
+        for key, section in horas.items():
+            via, d, other = obs[key]
+            self.assertEqual((via, other), (section, ""))
+            self.assertLess(d, 1)
+        # En los cambiadores la vía más cercana no identifica por sí sola el paso.
+        for key, section in [
+            (("00621", "133027"), "061820010"),
+            (("00622", "172718"), "111800010"),
+            (("04060", "074500"), "061840010"),
+            (("04060", "074724"), "111860010"),
+            (("04161", "183119"), "061840010"),
+        ]:
+            via, _, other = obs[key]
+            self.assertTrue(other)
+            self.assertIn(section, [via, *other.split()])
+
+    def test_las_dos_entradas_de_leon_se_separan_en_las_agujas(self):
+        for eje, rama in (("186", "061840010"), ("180", "061820010")):
+            sec = self.network.sections[rama]
+            self.assertLess(
+                self.network.points[sec.destination].distance(Point(sec.path.coords[-1])), 10
+            )
+            self.assertEqual(sec.gauge, "I")
+            self.assertIn(rama, {leg.part.section.key for leg in self.axes[eje].steps})
+        parts = [p for p in self.network.parts.values() if p.section.key == "061300070"]
+        self.assertEqual(sum(i.length for i in parts), 3780)
+        self.assertTrue(any(i.a == "aguja-184" and i.b == "B1507" for i in parts))
+
     def test_el_04193_sale_de_la_084_hacia_la_164_sin_ocultar_las_paralelas(self):
         # Se conserva la hora de cabecera de Renfe separada de la hora de descarga.
         # Durante la maniobra hay puntos próximos a dos vías y otro fuera del margen.

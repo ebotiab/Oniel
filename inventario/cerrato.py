@@ -27,17 +27,17 @@ def chain(data, start, ways, gauge, grid):
         (way,) = [w for w in elements if w["type"] == "way"]
         nodes = {r["id"]: grid(r["lon"], r["lat"]) for r in elements if r["type"] == "node"}
         if way["id"] != number or way["tags"]["gauge"] != gauge or way["tags"]["railway"] != "rail":
-            raise ValueError(f"Vía de Villamuriel sin confirmar {number}")
+            raise ValueError(f"Vía de acceso sin confirmar {number}")
         ids = way["nodes"]
         if ids[-1] == start:
             ids = ids[::-1]
         if ids[0] != start or (path and path[-1] != nodes[start]):
-            raise ValueError(f"Discontinuidad en el acceso al cambiador de Villamuriel {number}")
+            raise ValueError(f"Discontinuidad en el acceso al cambiador {number}")
         path.extend(nodes[k] for k in ids[bool(path) :])
         start = ids[-1]
     result = LineString(path)
     if not result.is_simple or any(a == b for a, b in pairwise(result.coords)):
-        raise ValueError("Vía repetida en Villamuriel")
+        raise ValueError("Vía repetida en el cambiador")
     return result, start
 
 
