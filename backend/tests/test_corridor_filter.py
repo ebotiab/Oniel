@@ -28,33 +28,36 @@ def _stop_names(feed: GtfsFeed, trip_id: str) -> list[str]:
 
 
 def test_conventional_filter_selects_the_trains_that_use_the_line(
-    feed: GtfsFeed, conv_spec: NetworkSpec
+    trenes_noviembre: GtfsFeed, conv_spec: NetworkSpec
 ) -> None:
+    feed = trenes_noviembre
     trips = select_trips_for_spec(feed, conv_spec)
     products = Counter(t.product for t in trips)
     # Los trenes de la línea de Extremadura entran por una regla de recorrido, de Madrid-Atocha
     # Cercanías a la bifurcación Planetario: 92 Media Distancia, 64 de Proximidad a Illescas, 55
     # Alvia, 26 Regional Exprés y 30 Regional, 267 en total. De los Regional, 7 no paran en
     # Leganés y entran por la regla de los que tienen Fuenlabrada como primera parada
-    assert products["Media Distancia"] == 290 + 92 and products["Proximidad"] == 98 + 64
+    assert products["Media Distancia"] == 195 + 92 and products["Proximidad"] == 73 + 64
     assert (products["Regional Exprés"], products["Regional"]) == (14 + 26, 30)
-    # 8 Alvia Barcelona–Córdoba por el filtro de corredor; 2 Alvia y 20 Intercity Madrid-Atocha
+    # 8 Alvia Barcelona–Almuradiel por el filtro de corredor; 2 Alvia y 20 Intercity Madrid-Atocha
     # Cercanías–Andalucía por las reglas de recorrido (van por esta línea hasta Manzanares)
     assert products["Alvia"] == 8 + 2 + 55 and products["Intercity"] == 20
     assert "AVE" not in products and "AVLO" not in products
     names = {
         _stop_names(feed, t.trip_id)[0] + " → " + _stop_names(feed, t.trip_id)[-1] for t in trips
     }
-    assert "Jaén → Madrid-Chamartín-Clara Campoamor" in names
-    assert "Barcelona-Sants → Córdoba-Julio Anguita" in names
+    assert "Almuradiel-Viso del Marqués → Madrid-Chamartín-Clara Campoamor" in names
+    assert "Barcelona-Sants → Almuradiel-Viso del Marqués" in names
     assert "Alcázar de San Juan → Ciudad Real" in names
-    assert "Cádiz → Jaén" in names
+    assert "Cádiz → Jaén" not in names
+    assert not any("Jaén" in name for name in names)
     assert "Madrid-Atocha Cercanías → Sevilla-Santa Justa" in names
 
 
 def test_every_selected_stop_is_mapped_and_every_trip_resolves(
-    feed: GtfsFeed, conv_spec: NetworkSpec
+    trenes_noviembre: GtfsFeed, conv_spec: NetworkSpec
 ) -> None:
+    feed = trenes_noviembre
     net = build_network(conv_spec, DATA_DIR)
     nodes = {n.spec.id: LineNode(n.spec.id, n.km, n.lon, n.lat) for n in net.nodes}
     segments = [LineSegment(s.id, s.km_from, s.km_to) for s in net.segments]
@@ -67,9 +70,10 @@ def test_every_selected_stop_is_mapped_and_every_trip_resolves(
         assert passes, trip.train_number
 
 
-def test_madrid_jaen_train_passes_through_despenaperros_as_estimated(
-    feed: GtfsFeed, conv_spec: NetworkSpec
+def test_18032_no_atribuye_el_autobus_a_la_via_de_despenaperros(
+    feed: GtfsFeed, trenes_noviembre: GtfsFeed, conv_spec: NetworkSpec
 ) -> None:
+    # Sin separar el autobús, el archivo original induce pasos estimados por Despeñaperros.
     net = build_network(conv_spec, DATA_DIR)
     nodes = {n.spec.id: LineNode(n.spec.id, n.km, n.lon, n.lat) for n in net.nodes}
     segments = [LineSegment(s.id, s.km_from, s.km_to) for s in net.segments]
@@ -85,6 +89,22 @@ def test_madrid_jaen_train_passes_through_despenaperros_as_estimated(
     assert by_segment["vilches:vadollano"].kind == "estimado"
     # sale de la línea en Espelúy hacia Jaén: no recorre Espelúy–Andújar
     assert "espeluy:andujar" not in by_segment
+
+    reales = [
+        t for t in select_trips_for_spec(trenes_noviembre, conv_spec) if t.train_number == "18032"
+    ]
+    assert reales
+    assert {d for t in reales for d in trenes_noviembre.service_dates[t.service_id]} == {
+        d for t in trips for d in feed.service_dates[t.service_id]
+    }
+    for rail in reales:
+        assert rail.stop_times[-1].stop_id == "50202"
+        actual, resolution = resolve_passes(
+            calls_for_trip(rail, trenes_noviembre, conv_spec), nodes, segments
+        )
+        assert resolution == "completa"
+        assert actual[-1].segment_id.endswith(":santa-cruz-de-mudela:almuradiel-viso-del-marques")
+        assert not any("venta-de-cardenas" in p.segment_id for p in actual)
 
 
 def test_high_speed_filter_also_takes_the_trains_that_do_not_stop_in_madrid(

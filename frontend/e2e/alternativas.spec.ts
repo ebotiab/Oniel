@@ -243,10 +243,13 @@ test.describe('Tramos sin otro camino', () => {
 
     // y su ficha
     await page.goto('/sin-otro-camino')
-    await page.getByTestId('sin-camino-linea-espeluy-jaen').getByRole('button').first().click()
-    await page.getByTestId('tramo-espeluy-jaen:mengibar-artichuela:jaen').click()
+    // El ramal de Jaén se mantiene en el mapa, pero hoy no tiene trenes que desviar.
+    await expect(linea).toBeVisible()
+    await expect(page.getByTestId('sin-camino-linea-espeluy-jaen')).toHaveCount(0)
+    await boton.click()
+    await tramo.click()
     await page.getByTestId('sin-camino-ficha').click()
-    await expect(page).toHaveURL(/\/tramo\/espeluy-jaen:mengibar-artichuela:jaen$/)
+    await expect(page).toHaveURL(/\/tramo\/lav-madrid-sevilla:bif-malaga:majarabique$/)
     await expect(page.getByTestId('detalle-tramo')).toBeVisible()
   })
 

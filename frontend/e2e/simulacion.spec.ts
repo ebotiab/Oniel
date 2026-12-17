@@ -69,8 +69,13 @@ test('los Avant de refuerzo del 16 de diciembre pasan por Almagro sin llegar en 
     await page.goto('/tramo/convencional-madrid-alcazar-cordoba:venta-de-cardenas:vilches/cierre/2026-11-20/07:00-10:00')
     const resultado = page.getByTestId('sim-resultado')
     await expect(resultado).toBeVisible()
-    await expect(resultado).toContainText(/Regional \d{5}/)
+    await expect(resultado).toContainText('0 trenes afectados de 0 considerados')
+    await expect(page.getByTestId('sim-resultado-interrumpido')).toContainText('6 de septiembre de 2026')
     await expect(page.getByTestId('sim-alternativa')).toContainText(/alta velocidad Madrid – Sevilla/)
+    // La misma consulta al norte del transbordo sí encuentra trenes.
+    await page.goto('/tramo/convencional-madrid-alcazar-cordoba:santa-cruz-de-mudela:almuradiel-viso-del-marques/cierre/2027-01-15/07:38-07:43')
+    await expect(resultado).toContainText('Regional 18031')
+    await expect(page.getByTestId('sim-resultado-interrumpido')).toHaveCount(0)
   })
 
   test('un cierre entre Almagro y Ciudad Real afecta a los Intercity desviados por Manzanares', async ({ page }) => {

@@ -34,14 +34,15 @@
       "expected_end_text": "otoño de 2027",
       "ended_on": null,
       "reason": "Obras de adaptación de la línea a la autopista ferroviaria Algeciras–Madrid–Zaragoza: ampliación del gálibo de túneles y otras estructuras.",
-      "note": "Los trenes de viajeros llegan por el norte hasta Almuradiel-Viso del Marqués y por el sur hasta Alcolea de Córdoba; entre ambas estaciones se viaja por carretera. El corte de la vía que anunció Adif empieza en Venta de Cárdenas. Su nota del 24 de julio de 2026 prevé el corte hasta otoño de 2027: es una previsión, no una fecha de reanudación confirmada. Entre Jaén y Córdoba ya se viajaba por carretera antes de las obras, por los daños de un temporal, según Renfe.",
+      "note": "Se cambia al autobús en Almuradiel-Viso del Marqués desde Madrid y Barcelona y en Córdoba desde Sevilla. Los trenes del Valle del Guadalquivir llegan hasta Alcolea de Córdoba. Adif sitúa el comienzo de las obras en Venta de Cárdenas y prevé acabarlas en otoño de 2027. El servicio a Jaén desde Córdoba ya se hacía por carretera por los daños de un temporal.",
       "source_ids": [
         "adif-aviso-obras-autopista-ferroviaria",
-        "renfe-nota-md-jaen-madrid-2026-09",
+        "renfe-md-almuradiel-2026-12-17",
+        "renfe-proximidad-cordoba-2026-12-17",
         "adif-salidas-y-llegadas",
         "adif-nota-obras-autopista-ferroviaria-2026-07"
       ],
-      "checked_on": "2026-11-25"
+      "checked_on": "2026-12-17"
     },
     {
       "id": "espeluy-jaen-sin-trenes-2026-09-06",
@@ -55,13 +56,14 @@
       "expected_end_text": "otoño de 2027",
       "ended_on": null,
       "reason": "Los trenes de Jaén hacen por carretera su recorrido hasta Almuradiel-Viso del Marqués y hasta Córdoba, por las obras de la línea Madrid – Córdoba para la autopista ferroviaria Algeciras–Madrid–Zaragoza.",
-      "note": "Según Renfe, desde el 6 de septiembre de 2026 los Media Distancia Madrid – Jaén van por carretera entre Jaén y Almuradiel-Viso del Marqués, con sus paradas intermedias, y entre Jaén y Córdoba ya se viajaba por carretera desde antes, por los daños de un temporal. El 25 de noviembre el panel de Jaén seguía indicando carretera Córdoba–Jaén. Las fuentes no hablan de obras en este ramal. Otoño de 2027 es la previsión de Adif para las obras de la línea principal, no una fecha confirmada de vuelta de los trenes a Jaén.",
+      "note": "Desde el 6 de septiembre los Media Distancia de Madrid enlazan con el autobús en Almuradiel-Viso del Marqués. Desde Cádiz y Sevilla se cambia en Córdoba. Las obras se concentran en la línea principal. Adif prevé acabarlas en otoño de 2027. Sigue pendiente la fecha de vuelta del tren a Jaén.",
       "source_ids": [
-        "renfe-nota-md-jaen-madrid-2026-09",
+        "renfe-md-almuradiel-2026-12-17",
+        "renfe-proximidad-cordoba-2026-12-17",
         "adif-salidas-y-llegadas",
         "adif-nota-obras-autopista-ferroviaria-2026-07"
       ],
-      "checked_on": "2026-11-25"
+      "checked_on": "2026-12-17"
     },
     {
       "id": "lav-madrid-andalucia-2026-01-19",

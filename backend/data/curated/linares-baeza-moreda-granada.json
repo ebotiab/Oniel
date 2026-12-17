@@ -16,7 +16,7 @@
     "pk_origin_km": 8.634,
     "pk_restarts": [{"node": "moreda", "pk_km": 0.0}],
     "status": "disponible",
-    "description": "El camino convencional a Granada: baja de Linares-Baeza por Jódar y Cabra del Santo Cristo hasta Moreda y allí gira al oeste hacia Granada, todo en vía única.\n\nPara Adif son dos líneas. Hasta Moreda es el primer trecho de la 410, de Linares-Baeza a Almería, construida entre 1890 y 1899; de Moreda a Granada es la 416, un ramal que se abrió en mayo de 1904. Junto a la estación de Moreda las dos forman un triángulo de vías, de modo que los trenes entre Granada y Almería pasan de una a otra sin entrar en la estación.\n\nPor aquí iban los trenes de Madrid a Granada hasta 2006; desde entonces van por la alta velocidad, por Córdoba y Antequera. Hoy la recorren los regionales de Granada a Almería, entre Granada y Moreda, y un tren al día por sentido de Linares-Baeza a Almería, entre Linares-Baeza y Moreda. Ningún tren de viajeros de los horarios cargados la recorre entera.",
+    "description": "El camino convencional a Granada: baja de Linares-Baeza por Jódar y Cabra del Santo Cristo hasta Moreda y allí gira al oeste hacia Granada, todo en vía única.\n\nPara Adif son dos líneas. Hasta Moreda es el primer trecho de la 410, de Linares-Baeza a Almería, construida entre 1890 y 1899; de Moreda a Granada es la 416, un ramal que se abrió en mayo de 1904. Junto a la estación de Moreda las dos forman un triángulo de vías, de modo que los trenes entre Granada y Almería pasan de una a otra sin entrar en la estación.\n\nPor aquí iban los trenes de Madrid a Granada hasta 2006; desde entonces van por la alta velocidad, por Córdoba y Antequera. Los trenes de Granada a Almería toman la bifurcación que evita la estación de Moreda. Desde el 6 de septiembre de 2026, Renfe presta en autobús los dos servicios entre Linares-Baeza y Almería por las obras de la línea de Andalucía. Ningún tren de viajeros de los horarios cargados recorre la línea entera.",
     "geometry_source": {
       "source_id": "osm-relation-6641023",
       "parts": [
@@ -91,16 +91,5 @@
     "required_stop_ids": [],
     "any_of_stop_ids": ["56004", "56009", "56100", "57003", "56200"],
     "min_node_stops": 1
-  },
-  "route_overrides": [
-    {
-      "id": "linares-baeza-almeria-por-moreda",
-      "description": "Tren de Linares-Baeza a Almería (uno al día por sentido en los horarios cargados): para en la estación de Moreda y sigue hacia Guadix por la línea 410, sin pasar por la línea de Granada. Para estos viajes Guadix y Almería son una salida por la estación de Moreda, no por la bifurcación que usan los trenes de Granada.",
-      "consecutive_stop_ids": ["56100", "56200"],
-      "stop_mappings": {
-        "56200": {"exits": ["moreda"]},
-        "56312": {"exits": ["moreda"]}
-      }
-    }
-  ]
+  }
 }

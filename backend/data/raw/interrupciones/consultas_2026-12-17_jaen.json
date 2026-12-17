@@ -1,0 +1,79 @@
+{
+  "descripcion": "Autobuses de Jaén y Linares-Baeza. Resúmenes propios, huellas de los documentos consultados y lectura de los paneles de Adif.",
+  "consultas": [
+    {
+      "source_id": "renfe-md-almuradiel-2026-12-17",
+      "titulo": "Transbordo en Almuradiel y servicio por carretera de Linares-Baeza a Almería",
+      "editor": "Renfe",
+      "url": "https://grupo.renfe.com/es/es/sala-de-prensa/noticias/2026/07/modificacion-servicio-media-distancia-jaen-madrid-e-almeria-madrid",
+      "consulta": "2026-12-17T05:24:07+01:00",
+      "sha256": "a13f452f004fd55eb701708b55bc5a73ac8bee08ec48b00e5d1d077693a9c124",
+      "resumen": "Desde el 6 de septiembre el transporte al sur de Almuradiel se hace por carretera en los Media Distancia entre Madrid y Jaén. También los dos servicios entre Linares-Baeza y Almería."
+    },
+    {
+      "source_id": "renfe-proximidad-cordoba-2026-12-17",
+      "titulo": "Servicio por carretera entre Jaén y Córdoba",
+      "editor": "Renfe",
+      "url": "https://grupo.renfe.com/es/es/sala-de-prensa/avisos/2026/marzo/pat-md-jaen-cordoba",
+      "consulta": "2026-12-17T05:24:04+01:00",
+      "sha256": "090722bdaf72208296cd9a5a2226a766494d81a56a9054e2d47783bee5598447",
+      "resumen": "Los trenes de Cádiz y Sevilla enlazan en Córdoba con los autobuses de Jaén. Los billetes de Proximidad de esos trenes incluyen el autobús a Villa del Río."
+    },
+    {
+      "source_id": "renfe-alvia-almuradiel-2026-12-17",
+      "titulo": "Servicios comerciales del 10 y el 12 de noviembre de 2026",
+      "editor": "Renfe",
+      "url": "https://grupo.renfe.com/content/dam/grupo-renfe/sala-de-prensa/sala-de-prensa/general/pdf-y-otros/Trenes%20Servicios%20Comerciales%2010%20y%2012%20noviembre%202026.pdf",
+      "consulta": "2026-12-17T07:16:59+01:00",
+      "sha256": "9013f3daef1073c96c3fb6c17578d9498e43085d50f79059f99a805ff83c1436",
+      "resumen": "Renfe separa el 00694 y el 00697 entre Córdoba y Almuradiel de su parte en tren entre Almuradiel y Barcelona-Sants."
+    },
+    {
+      "source_id": "renfe-proximidad-valle-2026-10-13",
+      "titulo": "Tren del Valle del Guadalquivir desde el 13 de octubre",
+      "editor": "Renfe",
+      "url": "https://www.uco.es/servicios/sepa/images/documentos/movilidad_sostenible/horarios_proximidad_cordoba_desde_20261013.pdf",
+      "consulta": "2026-12-17T06:57:10+01:00",
+      "sha256": "aea1243296ae87a576b0ab8c5f33ba4d48b9a173bd9d37321ee4f8ce28b47317",
+      "resumen": "El cuadro de Renfe en la Universidad de Córdoba distingue los autobuses y los trenes que siguen hasta Alcolea. Indica cuándo se usan los trenes de Cádiz y Sevilla."
+    },
+    {
+      "source_id": "ministerio-servicios-2026-11-06",
+      "titulo": "Resolución ministerial de servicios mínimos del 6 de noviembre",
+      "editor": "Ministerio de Transportes y Movilidad Sostenible",
+      "url": "https://grupo.renfe.com/content/dam/grupo-renfe/sala-de-prensa/comunicacion/pdf/20261106%20Resoluci%C3%B3n%20Ministerial.pdf",
+      "consulta": "2026-12-17T06:35:17+01:00",
+      "sha256": "24f353df95787ae382226506b0abdaf78bdaa796aff3429698ef4f2115b4249d",
+      "resumen": "En los dos sentidos entre Almuradiel y Barcelona, el tren 10695 sale a las 12:33 y el 10696 llega a las 16:18. Se cotejan las horas y estaciones de ambos extremos con los números 00694 y 00697 de Renfe."
+    },
+    {
+      "source_id": "renfe-md-cordoba-2026-11",
+      "titulo": "Servicios de Media Distancia en noviembre",
+      "editor": "Renfe",
+      "url": "https://grupo.renfe.com/content/dam/grupo-renfe/sala-de-prensa/sala-de-prensa/general/pdf-y-otros/Trenes%20Servicio%20P%C3%BAblico%2010%20y%2012%20noviembre.pdf",
+      "consulta": "2026-12-17T06:35:17+01:00",
+      "sha256": "0a9c3ab1fbceafe15fa71416a009e7e0b0278c2c7f2b3f0ee318a7e9b1843b80",
+      "resumen": "Distingue los servicios de autobús en Jaén y el Valle del Guadalquivir. Se conservan las excepciones del calendario de cada tren."
+    }
+  ],
+  "paneles": [
+    {
+      "source_id": "adif-salidas-y-llegadas",
+      "url": "https://www.adif.es/w/03100-ja%C3%A9n?pageFromPlid=335&tipoBusqueda=proximasSalidas",
+      "consulta": "2026-12-17",
+      "resumen": "El panel de Jaén para el 16 de diciembre advierte del transbordo por carretera entre Almuradiel y Jaén."
+    },
+    {
+      "source_id": "adif-salidas-y-llegadas",
+      "url": "https://www.adif.es/w/50202-almuradiel-viso-m",
+      "consulta": "2026-12-17",
+      "resumen": "El 17 de diciembre en Almuradiel figuran el Alvia 10696 de Barcelona a las 16:18 y el 18034 de Madrid a las 20:04. El 18031 sale hacia Madrid a las 07:36."
+    },
+    {
+      "source_id": "adif-salidas-y-llegadas",
+      "url": "https://www.adif.es/w/50413-alcolea-cordoba",
+      "consulta": "2026-12-17",
+      "resumen": "El 17 de diciembre en Alcolea figuran las llegadas del 13203 a las 08:18, del 13233 a las 17:27 y del 13221 a las 20:37."
+    }
+  ]
+}

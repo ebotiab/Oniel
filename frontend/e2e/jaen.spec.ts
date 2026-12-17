@@ -21,10 +21,13 @@ test.describe('El ramal de Espelúy a Jaén', () => {
     const ficha = page.getByTestId('detalle-nodo')
     await expect(ficha.getByRole('heading', { name: 'Jaén' })).toBeVisible()
     await expect(ficha).toContainText('Estación término')
-    // destinos directos del día de referencia: Córdoba es el que más trenes tiene
-    await expect(ficha).toContainText('Córdoba')
+    // El autobús a Córdoba no aparece como destino ferroviario.
+    await expect(ficha.getByTestId('destinos-directos')).toContainText('Ningún tren con viajeros sale de aquí')
+    await expect(ficha.getByTestId('lista-destinos')).toHaveCount(0)
+    await expect(ficha.locator('.lista-servicios li')).toHaveCount(0)
     // y la interrupción vigente, con su fuente
-    await expect(ficha).toContainText('por carretera')
+    await expect(ficha).toContainText('autobús en Almuradiel-Viso del Marqués')
+    await expect(ficha).toContainText('Desde Cádiz y Sevilla se cambia en Córdoba')
   })
 
   test('la línea tiene su ficha, con Espelúy como enlace y dos tramos de vía única', async ({ page }) => {

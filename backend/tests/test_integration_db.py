@@ -75,9 +75,7 @@ RULES = {
     "atocha-cercanias-ciudad-real-por-manzanares": 20,
     "atocha-cercanias-cordoba-por-manzanares": 2,
 }
-#: La convencional tiene además la regla de los trenes de Jaén que solo paran una vez en ella.
-JAEN_RULES = {"cordoba-jaen-sin-paradas": 42}
-#: Y las de los trenes de la línea de Extremadura, que solo la recorren de Madrid-Atocha Cercanías
+#: La convencional incluye los trenes de Extremadura que la recorren de Atocha Cercanías
 #: a la bifurcación Planetario: 260 con Leganés como primera parada y 7 regionales de Talavera de
 #: la Reina que no paran allí y tienen Fuenlabrada.
 EXTREMADURA_RULES = {
@@ -131,7 +129,9 @@ async def imported(dsn: str) -> dict[str, Any]:
     from oniel.gtfs.importer import import_gtfs
     from oniel.network.annotations import import_annotations
     from oniel.network.importer import import_network
+    from oniel.network.spec import load_feeds
 
+    changes = next(f.trip_changes for f in load_feeds(SOURCES) if DATA_DIR / f.file == FEED)
     async with connect(dsn) as conn:
         await drop_everything(conn)
         await migrate(conn)
@@ -144,6 +144,7 @@ async def imported(dsn: str) -> dict[str, Any]:
             source_id="renfe-gtfs-av-ld-md",
             operator_id="renfe",
             data_dir=DATA_DIR,
+            trip_changes=changes,
         )
         ouigo1 = await import_gtfs(
             conn,
@@ -165,6 +166,7 @@ async def imported(dsn: str) -> dict[str, Any]:
             source_id="renfe-gtfs-av-ld-md",
             operator_id="renfe",
             data_dir=DATA_DIR,
+            trip_changes=changes,
         )
         ouigo2 = await import_gtfs(
             conn,
@@ -204,24 +206,21 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
     net1, net2 = imported["net"]
     gtfs1, gtfs2 = imported["gtfs"]
     assert net1 == net2
-    # Los viajes son ya uno por número de tren y día: el fichero trae 6.841 y 237 números de tren
+    # Los viajes son ya uno por número de tren y día: el fichero trae 6.841 y quedan 226 números de tren
     # repetidos algún día, que al leerlo se juntan (``oniel.gtfs.variants``).
-    # 317 viajes en la LAV, 432 en la convencional, 146 en la de Manzanares a Ciudad Real y 123
-    # en la de Jaén. Los 22 Intercity/Alvia Madrid-Atocha Cercanías cuentan en las tres primeras
-    # (convencional hasta Manzanares, la tercera entera, LAV desde Ciudad Real), y los 124 MD y
-    # Regional Exprés de la tercera y los 123 MD de la de Jaén también están en la convencional:
-    # cada viaje se guarda una sola vez. De los 432 de la convencional, 42 entran por la regla
-    # de los trenes Córdoba – Jaén sin paradas, que solo paran una vez en ella.
-    # De los 38 de la línea de Linares-Baeza a Granada, 12 son Alvia Madrid – Granada –
-    # Almería que ya estaban en la LAV y 26, Media Distancia que no pasan por ninguna otra línea.
+    # 317 viajes en la LAV y 312 en la convencional antes de añadir los de Extremadura.
+    # Los 22 Intercity y Alvia que llegan o salen por Manzanares cuentan en las dos.
+    # Los 146 de Manzanares a Ciudad Real ya estaban en la convencional. En el ramal
+    # de Jaén no hay trenes. Los autobuses no aportan viajes ni pasos en la red.
+    # De los 34 de Linares-Baeza a Granada, 12 Alvia ya estaban en la LAV.
     # De los 142 de la línea de Alcázar de San Juan a Albacete, 127 ya estaban en la convencional
     # y 15 solo paran en ella una vez (Regional Exprés entre Alcázar de San Juan y Valencia).
     # La alta velocidad de Barcelona añade 571 viajes, de los que 16 ya estaban: los Alvia
-    # Barcelona – València – Alcázar de San Juan – Córdoba, que recorren también la convencional,
+    # Barcelona – València – Alcázar de San Juan – Almuradiel, que recorren también la convencional,
     # y los AVE de Barcelona a Andalucía de las líneas de Málaga y Granada.
     # y 8 más que solo recorren la alta velocidad Madrid – Sevilla sin parar en Madrid: 4 Avant de
     # Sevilla a Córdoba y 4 AVE de Valencia a Sevilla
-    assert gtfs1["trips_in_feed"] == 6841 and gtfs1["merged_train_numbers"] == 237
+    assert gtfs1["trips_in_feed"] == 6841 and gtfs1["merged_train_numbers"] == 226
     # Y 13 directos de Madrid a Málaga, que no paran en Córdoba y entran por una regla de
     # recorrido en la alta velocidad de Sevilla y en la de Málaga.
     # De los 469 de la línea de Madrid a Valencia, 465 no pasan por ninguna otra línea cargada; los
@@ -232,13 +231,13 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
     # Sus otros 215 viajes ya estaban en la de Valencia: la dejan en la bifurcación de Albacete.
     # De los 253 de la línea de Valencia a Camp de Tarragona, 181 no pasan por ninguna otra: los
     # otros 72 siguen por la alta velocidad de Barcelona o por la de Valencia, o son el Alvia de
-    # Barcelona a Córdoba, que ya contaba en la convencional.
+    # Barcelona a Almuradiel, que ya contaba en la convencional.
     # Las cuatro líneas de Extremadura traen 267, 330, 198 y 13 viajes, que son 425 distintos:
     # casi todos recorren más de una. De ellos, 409 no estaban; los otros 16 son los Media
     # Distancia de Alcázar de San Juan a Badajoz por Ciudad Real, que ya recorren la convencional
     # y la de Manzanares y aquí entran por Mérida. Otros 267 de los 425 salen de Madrid-Atocha
     # Cercanías y cuentan también en el primer tramo de la convencional por dos reglas de
-    # recorrido (432 + 267 = 699), sin sumar viajes: son los mismos.
+    # recorrido (312 + 267 = 579), sin sumar viajes: son los mismos.
     # Con la de Madrid a Valladolid entran 661: sus 761 viajes menos los 100 que cruzan Madrid y
     # siguen a Levante, que ya estaban en la de Valencia.
     # Con la de Valladolid a León entran 60, los Media Distancia que empiezan o acaban en
@@ -246,7 +245,7 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
     # Valladolid y 6, los Alvia de Barcelona a León y Galicia, en la de Barcelona. Eran 66 con
     # los 6 regionales de Valladolid a Burgos y Miranda de Ebro, que van por la línea
     # convencional y entran ahora con la de Burgos a Vitoria
-    trips = 317 + 432 - 22 + 26 + 15 + 37 + 571 - 16 + 8 + 13 + 465 + 92 + 181 + 661 + 425 - 16
+    trips = 317 + 312 - 22 + 22 + 15 + 37 + 571 - 16 + 8 + 13 + 465 + 92 + 181 + 661 + 425 - 16
     trips += 60
     # Con la de València a Alicante por Xàtiva entran 426: los regionales de València a Alcoi, a
     # Alicante y a Albacete y los de Villena a Alicante. Los otros 130 de sus 556 viajes ya
@@ -271,11 +270,10 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
     # Ebro a Bilbao por Llodio. Los otros 24 de sus 28 viajes, los Alvia de Madrid y de Barcelona,
     # ya estaban en otra línea
     trips += 4
-    # Con la de Sevilla a Huelva entran 32: los 12 regionales de Sevilla a Huelva, los 13 de Huelva a
-    # Zafra y a Jabugo-Galaroza, que solo la recorren desde Huelva-Mercancías, y 7 Media Distancia de
-    # Córdoba a Sevilla por Lora del Río que no estaban en otra. Los otros 180 de sus 212 viajes, los
-    # Alvia e Intercity de Madrid y los regionales de Cádiz, Jaén y Extremadura, ya estaban en otra línea
-    trips += 32
+    # La línea de Huelva añade 42 viajes. Las ofertas de Jaén que comparten
+    # un regional por Lora del Río ya cuentan una sola vez con su número principal.
+    assert gtfs1["lines"]["sevilla-huelva"]["trips"] == 171
+    trips += 42
     # Con el túnel de Atocha a Chamartín entran 12: los regionales de Madrid-Chamartín a Sigüenza,
     # que no pasan por ninguna otra línea cargada. Los enlaces de Soto de Cerrato y de Aljucén a
     # La Garrovilla no añaden ninguno: sus viajes ya estaban en las líneas que unen
@@ -294,11 +292,9 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
     # por la línea convencional, y los Intercity de Salamanca a Zaragoza por Pamplona. Los otros
     # 99 de sus 182 viajes ya estaban en las líneas de alta velocidad
     trips += 83
-    # Con la de Sevilla a Cádiz entran 136: 126 de sus 202 viajes (los Media Distancia de Sevilla y
-    # de Córdoba a Cádiz, los de Sevilla a Osuna y a Málaga y 13 Alvia de Madrid a Cádiz que no paran
-    # en Córdoba) y 10 AVE sin paradas de Madrid a Sevilla, que con los 13 Alvia entran también en
-    # la alta velocidad de Sevilla por dos reglas nuevas
-    trips += 136
+    # Al incorporar Cádiz con la LAV se suman 145 regionales, 13 Alvia de Madrid
+    # que no paran en Córdoba y 10 AVE sin paradas entre Madrid y Sevilla.
+    trips += 145 + 13 + 10
     # Con el ramal de Toledo entran 115 de sus 132 Avant: los 17 que siguen de Madrid a Cuenca y
     # Albacete ya estaban en la de Valencia. Los 11 AVE de Huesca ya estaban en la de Barcelona
     trips += 115
@@ -312,7 +308,7 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
     assert gtfs1["lines"][EJE_ATLANTICO]["trips"] == 432
     for line_id in (LAV_SANTIAGO, EJE_ATLANTICO):
         assert gtfs1["lines"][line_id]["route_overrides"] == {"ourense-vilagarcia-sin-santiago": 10}
-    assert gtfs1["lines"][SEVILLA_CADIZ]["trips"] == 202
+    assert gtfs1["lines"][SEVILLA_CADIZ]["trips"] == 170
     assert gtfs1["lines"][SEVILLA_CADIZ]["route_overrides"] == {"cordoba-por-la-alta-velocidad": 12}
     # Con la de Barcelona a Figueres entran 114: los Avant de Barcelona a Figueres y los AVE de
     # Barcelona a Lyon. Los otros 94 de sus 208 viajes, los de Madrid y València y los de
@@ -465,9 +461,9 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
     # a la bifurcación La Sagra.
     # Otros 40 de Atocha a Cuenca. Diecisiete de los de Toledo usan dos veces el acceso.
     assert gtfs1["lines"][LAV]["trips"] == 317 + 47 + 36 + 132 + 40
-    assert gtfs1["lines"][CONV]["trips"] == 390 + 42 + 267
+    assert gtfs1["lines"][CONV]["trips"] == 312 + 267
     assert gtfs1["lines"][MZCR]["trips"] == 124 + 22
-    assert gtfs1["lines"][JAEN]["trips"] == 123
+    assert gtfs1["lines"][JAEN]["trips"] == 0
     assert gtfs1["lines"][LAV][
         "route_overrides"
     ] == RULES | AWAY_RULES | MALAGA_RULES | CADIZ_RULES | {
@@ -476,20 +472,18 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
         "atocha-cuenca": 40,
     }
     assert gtfs1["lines"][MZCR]["route_overrides"] == RULES
-    assert gtfs1["lines"][CONV]["route_overrides"] == RULES | JAEN_RULES | EXTREMADURA_RULES
+    assert gtfs1["lines"][CONV]["route_overrides"] == RULES | EXTREMADURA_RULES
     # los 267 de la línea de Extremadura solo cuentan en el primer tramo, con paso estimado
-    assert gtfs1["lines"][CONV]["passes"] == {"estimado": 1968 + 267, "publicado": 523}
+    assert gtfs1["lines"][CONV]["passes"] == {"estimado": 1165 + 267, "publicado": 414}
     assert gtfs1["lines"][JAEN]["route_overrides"] == {}
-    # en la de Jaén solo los 20 trenes que paran en Mengíbar-Artichuela y en Jaén tienen pasos
-    # publicados; los demás entran o salen por Espelúy sin parar en la estación
-    assert gtfs1["lines"][JAEN]["passes"] == {"publicado": 20, "estimado": 226}
+    assert gtfs1["lines"][JAEN]["passes"] == {}
     assert gtfs1["lines"][MZCR]["passes"] == {"publicado": 124 * 3, "estimado": 22 * 3}
-    assert gtfs1["lines"][LBMG]["trips"] == 26 + 12
+    assert gtfs1["lines"][LBMG]["trips"] == 22 + 12
     assert gtfs1["lines"][ALBACETE]["trips"] == 127 + 15 + 38
     assert gtfs1["lines"][ALBACETE]["route_overrides"] == {}
     assert gtfs1["lines"][ALBACETE]["passes"] == {"publicado": 555, "estimado": 911}
-    assert gtfs1["lines"][LBMG]["route_overrides"] == {"linares-baeza-almeria-por-moreda": 4}
-    assert gtfs1["lines"][LBMG]["passes"] == {"publicado": 18, "estimado": 62}
+    assert gtfs1["lines"][LBMG]["route_overrides"] == {}
+    assert gtfs1["lines"][LBMG]["passes"] == {"publicado": 6, "estimado": 62}
     assert "indeterminado" not in gtfs1["passes"] and gtfs1["unmapped_stops"] == {}
     # Ouigo: 25 viajes Madrid–Córdoba–Sevilla o Málaga (4 de ellos vienen de Barcelona o siguen
     # hasta allí), todos por la LAV y ninguno por las líneas convencionales. Solo paran en Madrid,
@@ -670,9 +664,7 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
     assert c["services"] == trips + 47 + 22
     # (los 267 de la convencional son los de los trenes de la línea de Extremadura entre
     # Madrid-Atocha Cercanías y la bifurcación Planetario)
-    renfe_passes = (
-        (4295 + 121) + (1968 + 267 + 523) + (66 + 372) + (226 + 20) + (62 + 18) + (478 + 516)
-    )
+    renfe_passes = (4295 + 121) + (1165 + 267 + 414) + (66 + 372) + (62 + 6) + (478 + 516)
     renfe_passes += (1250 + 68) + 498 + 6851 + 97 + 224 + 5302 + 1979 + (677 + 120) + (4223 + 2107)
     # Extremadura: Madrid – Plasencia, Plasencia – Badajoz, el ramal de Mérida y el trazado antiguo
     renfe_passes += (2051 + 582) + (2247 + 134) + 344 + (26 + 26)
@@ -687,7 +679,7 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
     renfe_passes += 854 + 288  # Ourense–Santiago, incluido el tramo común hasta la aguja de Conxo
     renfe_passes += 2  # los dos pasos de la 842 acreditados el 17 de noviembre
     renfe_passes += 3035 + 281  # la de A Coruña a Vigo
-    renfe_passes += 1733 + 1081  # la de Sevilla a Cádiz
+    renfe_passes += 1463 + 839  # la de Sevilla a Cádiz
     renfe_passes += 1094 + 208  # la de Barcelona a Figueres
     renfe_passes += 2 * 54  # dos tramos de la I001 para los internacionales
     renfe_passes += 2 * 42 + 6  # 620 y 630
@@ -703,7 +695,7 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
     renfe_passes += 471 + 1515  # la de Zaragoza a Logroño
     renfe_passes += 192 + 448  # la de Castejón a Pamplona
     renfe_passes += 18 + 66  # la de Miranda de Ebro a Bilbao
-    renfe_passes += 48 + 432  # la de Sevilla a Huelva
+    renfe_passes += 48 + 391  # la de Sevilla a Huelva
     # los tres enlaces de #260: Soto de Cerrato, Aljucén a La Garrovilla y el túnel de Madrid
     renfe_passes += 6 + 128 + (555 + 423)
     renfe_passes += 1427 + 342  # Vitoria–Irún
@@ -1732,8 +1724,8 @@ async def test_segment_services_carry_a_note_when_the_segment_is_interrupted(
 ) -> None:
     cut = "convencional-madrid-alcazar-cordoba:venta-de-cardenas:vilches"
     body = (await client.get(f"/api/segments/{cut}/services", params={"date": CHECKED})).json()
-    # el horario publicado sigue trayendo trenes; la nota dice que no circulan
-    assert body["passes"]
+    # El aviso sigue vigente y se ha retirado el autobús de la oferta ferroviaria.
+    assert body["passes"] == []
     assert [i["id"] for i in body["interruptions"]] == [WORKS_CUT]
     assert body["interruptions"][0]["schedule_note"] == (
         "Horario publicado; sin circulación real desde el 6 de septiembre de 2026 (Adif)."
@@ -1920,16 +1912,8 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
             + 1  # Estació de França, Sants y Passeig ya estaban en la 270
         )
     )
-    # 429 servicios el jueves 12 de noviembre, el día de referencia desde que está cargada la
-    # alta velocidad de Barcelona (eran 270 el viernes 13 con las ocho líneas anteriores)
-    # y 4 más con los que recorren la alta velocidad Madrid – Sevilla sin parar en Madrid ni pasar
-    # por otra línea cargada (los Avant de Sevilla a Córdoba y los AVE de Valencia a Sevilla)
-    # y 3 más con los directos de Madrid a Málaga
-    # con la línea de Valencia el día de referencia vuelve a ser el viernes 13: 535 servicios
-    # y 24 más con la línea de Albacete a Alicante: los 20 Avant de Alicante a Murcia de ese día
-    # y los 4 AVE de Madrid a Murcia sin parada hasta Elche AV
-    # y 60 más con la línea de Valencia a Camp de Tarragona: los regionales de la costa, los de
-    # Tortosa y los Media Distancia de Teruel, que no pasan por ninguna otra línea
+    # La cifra anterior de referencia incluye veintidós servicios del plan alternativo
+    # que eran autobuses o compartían el tramo en tren con otro número el viernes 13.
     # y 117 más con la línea de Madrid a Valladolid: los suyos de ese día, menos los que siguen a
     # Levante, que ya contaban
     # y 61 más ese mismo viernes con las cuatro líneas de Extremadura: los trenes de Madrid a
@@ -1942,8 +1926,8 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
     # Madrid-Príncipe Pío por la línea convencional y los Intercity de Salamanca a Zaragoza
     # y 72 más con las dos de Galicia: los Avant de Ourense a A Coruña y los regionales de
     # A Coruña a Vigo
-    # y 37 más con la de Sevilla a Cádiz: los Media Distancia de Sevilla y de Córdoba a Cádiz y a
-    # Málaga de ese día y los trenes de Madrid a Sevilla y a Cádiz que no paran en Córdoba
+    # Los servicios de Cádiz en tren se cuentan una sola vez, también si enlazan
+    # en Córdoba con un autobús a Jaén.
     # y 33 más con la de Barcelona a Figueres: los Avant de Barcelona a Figueres y los AVE de
     # Barcelona a Lyon
     # y 26 más con el ramal de Toledo: los Avant de Madrid a Toledo de ese día
@@ -1962,6 +1946,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
     assert (
         cov["service_count"]
         == 619
+        - 22
         + 117
         + 61
         + 18
@@ -2113,6 +2098,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
             + 4  # eje de la 068, cánones de Adif AV, recorrido de Fomento y oferta de Renfe
             + 4  # eje y vías de la 044, desvíos del canal de acceso
             + 4  # dos avisos de Renfe y dos posiciones del 08061 junto a Urda
+            + 3  # transbordos en Almuradiel, Córdoba y el Valle del Guadalquivir
         )
     )
     assert sum(s["id"] == "adif-tramos-v68" for s in cov["sources"]) == 1
