@@ -59,7 +59,7 @@ class Transbordos(unittest.TestCase):
         self.assertEqual(huella[1], ("71600", 29400, 29700, True, True))
         self.assertEqual(huella[-1], ("73100", 32220, 32220, False, True))
 
-    def test_altafulla_conserva_llegada_y_salida(self):
+    def test_torredembarra_conserva_llegada_y_salida(self):
         t = replace(
             viaje(),
             number="35569",

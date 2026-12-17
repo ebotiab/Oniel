@@ -98,7 +98,7 @@ def hora_ferroviaria(t, huella):
     n = t.number
     if n == "35569" and t.dates and t.dates <= PLAN:
         if huella[1] != ("71503", 84480, 84480, True, True):
-            raise ValueError("Cotejar el 33569 de Altafulla en el cuadro de la R15")
+            raise ValueError("Cotejar el 33569 de Torredembarra en el cuadro de la R15")
         huella[1] = ("71503", 84480, 84540, True, True)
     if LLEIDA in t.sequence and PLANA in t.sequence:
         if huella[0][0] == PLANA:
@@ -289,7 +289,7 @@ def recorrido_en_tren(t, incidencias):
             "71400",
         ):
             raise ValueError("Revisar calendario y paradas del 35569")
-        incidencias["35569 de Reus con salida de Altafulla a las 23:29"] += len(t.dates)
+        incidencias["35569 de Reus con salida de Torredembarra a las 23:29"] += len(t.dates)
     huella = [(c.stop, c.arrival, c.departure, c.boarding, c.alighting) for c in calls]
     hora_ferroviaria(t, huella)
     return replace(
