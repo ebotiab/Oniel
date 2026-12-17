@@ -402,6 +402,7 @@ class Infraestructura(unittest.TestCase):
             ("400", "50500", "50202", "AV"),
             ("402", "03100", "A5031", "MD"),
             ("410", "50300", "56100", "MD"),
+            ("610", "65200", "A7080", "MD"),
         ]:
             self.assertEqual(
                 {p for k, p, g in held if k == axis and g == group},
@@ -417,6 +418,23 @@ class Infraestructura(unittest.TestCase):
             suspended_parts(today, self.axes, plans, rows + rows[:1], sources)
         with self.assertRaisesRegex(ValueError, "fuentes"):
             suspended_parts(today, self.axes, plans, rows, {})
+
+    def test_teruel_separa_el_tronco_de_la_cim_de_los_accesos_compartidos(self):
+        axis = self.axes["610"]
+        self.assertEqual(axis.length, 314_836 + 11_313 + 700)
+        self.assertEqual(axis.stations[-5:], ("B7081", "A7086", "B7082", "A7081", "A7080"))
+        self.assertEqual(axis.stations[0], "65200")
+        self.assertNotIn("04040", axis.stations)
+        self.assertNotIn("65000", axis.stations)
+        rows = [r for r in read_table("infraestructura-suspendida") if r["eje"] == "610"]
+        plans = list(read_table("suspensiones"))
+        sources = json.loads((ROOT / "fuentes.json").read_text())
+        plan = next(p for p in plans if p["tramo"] == rows[0]["plan"])
+        checked = date.fromisoformat(plan["revisión"])
+        for day in (date(2025, 2, 16), date.fromordinal(checked.toordinal() + 1)):
+            self.assertFalse(suspended_parts(day, self.axes, plans, rows, sources))
+        held = suspended_parts(date(2026, 12, 17), self.axes, plans, rows, sources)
+        self.assertEqual(set(held), {("610", s.part.key, "MD") for s in axis.steps})
 
     def test_almuradiel_en_ambos_sentidos_sin_bajar_a_andalucia(self):
         for group, numbers, label in [

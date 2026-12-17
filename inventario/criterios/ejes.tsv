@@ -113,7 +113,7 @@ I001	AV	Límite Adif – frontera del Pertús	04313 I001 LFP-frontera	renfe sncf
 320	MD	Chinchilla – Cieza – Murcia	B6100 320 61200	renfe
 336	MD	Alacant – Elx – Orihuela – Beniel – Murcia	60911 336 A6137 354 61200	renfe
 352	MD	Murcia – El Reguerón – Torre-Pacheco – Cartagena	61200 354 A6133 352 61307	renfe
-610	MD	Sagunt – Teruel – bifurcación Teruel	65200 610 B7081	renfe
+610	MD	Sagunt – Teruel – aguja de la CIM de Zaragoza	65200 610 B7081 214 A7081 284 A7080	renfe
 052	AV	Cambiador de Plasencia de Jalón	B4015 052 70715 282 A7070	renfe
 060	AV	Cambiador de Zaragoza-Delicias	04031 060 70899 290 A7080	renfe
 170	AV	Enlace de Soto de Cerrato hacia el cambiador de Villamuriel	B0815 170 B0817	renfe

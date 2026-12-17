@@ -2670,5 +2670,21 @@
     "origen": "https://gtfsrt.renfe.com/trip_updates_LD.json",
     "consulta": "2026-12-17T10:05:59+01:00",
     "sha256": "01524d5d4759764a510de2c177f1fbae94cc775489a42c1278e72a0aeb165554"
+  },
+  "renfe-md-teruel-2024-12": {
+    "autor": "Renfe",
+    "uso": "Horario de Renfe de 15/12/2024 difundido por el Ayuntamiento de Longares. Paradas comerciales de los ocho números de tren antes de la suspensión. No se usa para fijar horarios de 2026.",
+    "origen": "https://longares.es/wp-content/uploads/2024/12/HORARIOS-ZARAGOZA-TERUEL-VALENCIA-DESDE-15-12-2024.pdf",
+    "consulta": "2026-12-17T13:12:06+01:00",
+    "sha256": "fd594d521df2e04b491de9a4440a06443b0baea48e12839c21ed17fc96aaadc9",
+    "licencia": "Solo consulta. No se redistribuye el documento."
+  },
+  "teruel-2026-12-17": {
+    "autor": "Renfe",
+    "uso": "Comprobación de la suspensión y el transporte por carretera entre Zaragoza y València.",
+    "origen": "https://grupo.renfe.com/es/es/sala-de-prensa/avisos/2026/febrero/pat-zaragoza-teruel-sagunto-y-c5-valencia",
+    "consulta": "2026-12-17T13:12:07+01:00",
+    "sha256": "9563c4d882f2b1eb758f626a88ae594fc9f18edcb3638806ed1b7f489ad1d905",
+    "licencia": "Solo consulta. No se redistribuye el documento."
   }
 }
