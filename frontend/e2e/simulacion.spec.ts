@@ -96,11 +96,13 @@ test('los Avant de refuerzo del 16 de diciembre pasan por Almagro sin llegar en 
     // ninguna línea sola une los dos lados de este tramo; el rodeo encadena dos
     const alternativa = page.getByTestId('sim-alternativa')
     await expect(alternativa).toContainText(/encadena 2 líneas/)
-    await expect(alternativa).toContainText(/hasta Madrid-Puerta de Atocha y línea de alta velocidad Madrid – Sevilla hasta Ciudad Real/)
-    await expect(alternativa).toContainText(/366,9 km frente a 64,4 km/)
-    // el de Córdoba (417,4 km) también se enseña; la vuelta por Granada y Córdoba y la de Albacete y Cuenca, de más del doble, no
-    await expect(alternativa.locator('p.texto:not(.suave)')).toHaveCount(2)
-    // y la que sube a Barcelona y baja por la costa y por València, tampoco
+    await expect(alternativa).toContainText(/hasta Córdoba y línea de alta velocidad Madrid – Sevilla hasta Ciudad Real/)
+    await expect(alternativa).toContainText(/417,4 km frente a 64,4 km/)
+    await expect(alternativa).not.toContainText('366,9 km')
+    // Los otros rodeos pasan por Cuenca y por el Pasillo Verde.
+    await expect(alternativa).toContainText('602,7 km')
+    await expect(alternativa).toContainText('764,7 km')
+    await expect(alternativa.locator('p.texto:not(.suave)')).toHaveCount(3)
     await expect(page.getByTestId('sim-alternativa-omitidas')).toHaveText(/^Existen otros \d+ recorridos más largos, que no se enseñan/)
   })
 

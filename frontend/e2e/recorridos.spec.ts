@@ -97,7 +97,7 @@ test.describe('Comparador de recorridos: qué se enseña', () => {
     const corto = compararRecorridos(grafo, red, 'manzanares', 'ciudad-real', sinCortes, 'c~manzanares-ciudad-real:daimiel:almagro')
     expect(corto.recorridos.map((r) => [r.route.length_km, r.alternativa])).toEqual([
       [64.4, false],
-      [366.9, true],
+      [417.4, true],
     ])
   })
 

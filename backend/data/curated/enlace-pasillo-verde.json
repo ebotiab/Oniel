@@ -1,0 +1,215 @@
+{
+  "line": {
+    "id": "enlace-pasillo-verde",
+    "name": "Enlace Madrid-Príncipe Pío – Madrid-Atocha por el Pasillo Verde",
+    "short_name": "910",
+    "sort_order": 82,
+    "zone": "madrid-castilla-la-mancha",
+    "mode": "ferrocarril",
+    "infrastructure_manager": "adif",
+    "gauge_mm": 1668,
+    "electrification": "3 kV CC",
+    "tracks": 2,
+    "max_speed_kmh": 115,
+    "status": "disponible",
+    "link_of": "convencional-madrid-alcazar-cordoba",
+    "description": "Dos regionales de la mañana siguen desde Madrid-Príncipe Pío hasta Chamartín. El 17106 y el 17100 pasan por el Pasillo Verde sin parar entre Príncipe Pío y Atocha. Después cruzan el centro de Madrid por el túnel de Recoletos y paran en Recoletos y Nuevos Ministerios.\n\nLa línea 910 da la vuelta al sur del centro de Madrid. Desde Príncipe Pío baja junto al Manzanares hasta Pirámides, pasa por Delicias y se acerca al haz de vías de Atocha por el sur. La ficha de Madrid-Puerta de Atocha reúne las dos estaciones. Estos trenes usan los andenes de Atocha Cercanías, de ancho ibérico.\n\nDe los trenes que comparten estas vías, el visor recoge los regionales. Pirámides y la bifurcación de Santa Catalina sirven para situar los tramos. En el horario de los regionales no hay paradas intermedias.",
+    "reference_length_km": 7.3,
+    "geometry_source": {
+      "source_id": "osm-relation-13489217",
+      "parts": [
+        {
+          "source_id": "osm-relation-13489217",
+          "file": "raw/osm/relation_13489217_linea_100_madrid_valladolid_burgos_2026-11-19.json",
+          "relation_id": 13489217,
+          "from": [
+            -3.7192856,
+            40.4215282
+          ],
+          "to": [
+            -3.6896571,
+            40.407012
+          ],
+          "trim": true
+        }
+      ]
+    }
+  },
+  "operators": [
+    {
+      "id": "adif",
+      "name": "Adif / Adif Alta Velocidad",
+      "role": "administrador_infraestructura",
+      "source_id": "adif-mapa-red"
+    },
+    {
+      "id": "renfe",
+      "name": "Renfe Viajeros",
+      "role": "operador",
+      "source_id": "renfe-gtfs-av-ld-md"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "madrid-principe-pio",
+      "name": "Madrid-Príncipe Pío",
+      "kind": "estacion",
+      "position": {
+        "lon": -3.7192856,
+        "lat": 40.4215282
+      },
+      "adif_code": "10000",
+      "shared": true,
+      "anchor_geometry": true
+    },
+    {
+      "id": "paso-piramides",
+      "name": "Paso de Pirámides",
+      "kind": "referencia",
+      "position": {
+        "lon": -3.7110335,
+        "lat": 40.4026876
+      },
+      "adif_code": "18005",
+      "description": "En este punto el Pasillo Verde se separa del Manzanares para ir hacia Delicias. Los regionales pasan sin parar.",
+      "rank": "secundario",
+      "source_id": "adif-tramos-v68"
+    },
+    {
+      "id": "bif-santa-catalina-pasillo-verde",
+      "name": "Bifurcación Santa Catalina",
+      "kind": "bifurcacion",
+      "position": {
+        "lon": -3.6885868,
+        "lat": 40.3984202
+      },
+      "adif_code": "B1803",
+      "description": "Entre Delicias y la entrada sur de Atocha, los regionales que vienen de Príncipe Pío continúan por la línea 910 hacia Atocha Cercanías.",
+      "rank": "secundario",
+      "source_id": "adif-tramos-v68"
+    },
+    {
+      "id": "madrid-puerta-de-atocha",
+      "name": "Madrid-Puerta de Atocha",
+      "kind": "estacion",
+      "position": {
+        "lon": -3.690087,
+        "lat": 40.40721
+      },
+      "adif_code": "60000",
+      "shared": true,
+      "anchor_geometry": true
+    }
+  ],
+  "connections": [],
+  "attribute_sections": [
+    {
+      "attribute": "tracks",
+      "from_node": "madrid-principe-pio",
+      "to_node": "madrid-puerta-de-atocha",
+      "value": 2,
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-17",
+      "note": "Vía doble en las tres secciones de la línea 910 entre Príncipe Pío y Atocha."
+    },
+    {
+      "attribute": "gauge",
+      "from_node": "madrid-principe-pio",
+      "to_node": "madrid-puerta-de-atocha",
+      "value": "iberico",
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-17",
+      "note": "Ancho ibérico en los tres tramos. Las vías de alta velocidad de Atocha tienen sus propios andenes."
+    },
+    {
+      "attribute": "electrification",
+      "from_node": "madrid-principe-pio",
+      "to_node": "madrid-puerta-de-atocha",
+      "value": "3 kV CC",
+      "source_id": "osm-relation-13489217",
+      "checked_on": "2026-12-17",
+      "note": "Las vías del Pasillo Verde llevan la etiqueta de alimentación por catenaria a 3.000 V."
+    },
+    {
+      "attribute": "proteccion_tren",
+      "from_node": "madrid-principe-pio",
+      "to_node": "madrid-puerta-de-atocha",
+      "value": "asfa",
+      "source_id": "osm-relation-13489217",
+      "checked_on": "2026-12-17",
+      "note": "Etiqueta railway:asfa en los tramos del Pasillo Verde."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "madrid-principe-pio",
+      "to_node": "madrid-puerta-de-atocha",
+      "value": "sin_dato_publicado",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "El mapa 4 no permite distinguir el bloqueo del Pasillo Verde del de los otros accesos a Atocha."
+    },
+    {
+      "attribute": "mando",
+      "from_node": "madrid-principe-pio",
+      "to_node": "madrid-puerta-de-atocha",
+      "value": "sin_dato_publicado",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "El mapa 4 no rotula por separado el mando de este acceso."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "madrid-principe-pio",
+      "to_node": "paso-piramides",
+      "value": 85,
+      "source_id": "osm-relation-13489217",
+      "checked_on": "2026-12-17",
+      "note": "Máxima de las etiquetas maxspeed de las vías recorridas. La velocidad habitual se calcula por longitud."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "paso-piramides",
+      "to_node": "bif-santa-catalina-pasillo-verde",
+      "value": 115,
+      "source_id": "osm-relation-13489217",
+      "checked_on": "2026-12-17",
+      "note": "Máxima de las etiquetas maxspeed de las vías recorridas. La velocidad habitual se calcula por longitud."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "bif-santa-catalina-pasillo-verde",
+      "to_node": "madrid-puerta-de-atocha",
+      "value": 70,
+      "source_id": "osm-relation-13489217",
+      "checked_on": "2026-12-17",
+      "note": "Máxima de las etiquetas maxspeed de las vías recorridas. La velocidad habitual se calcula por longitud."
+    }
+  ],
+  "stop_mappings": {
+    "10000": {
+      "node": "madrid-principe-pio"
+    },
+    "18000": {
+      "node": "madrid-puerta-de-atocha"
+    }
+  },
+  "corridor_filter": {
+    "description": "Solo los viajes de Media Distancia con parada en ambas estaciones. Las demás paradas del tren se recogen en el acceso a Pinar y en el túnel de Recoletos.",
+    "required_stop_ids": [
+      "10000",
+      "18000"
+    ]
+  },
+  "route_overrides": [
+    {
+      "id": "principe-pio-atocha",
+      "description": "Los dos extremos de la parte del viaje que discurre por el Pasillo Verde.",
+      "consecutive_stop_ids": [
+        "10000",
+        "18000"
+      ],
+      "from_stop_id": "10000",
+      "to_stop_id": "18000"
+    }
+  ]
+}

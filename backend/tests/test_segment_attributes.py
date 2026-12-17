@@ -217,6 +217,7 @@ def test_validate_reports_coverage_and_unregistered_sources(tmp_path: Path) -> N
         # a Camp de Tarragona, el mixto hasta Castelló (18 tramos) y el estándar del último, que
         # además va a otra tensión
         other = {
+            "enlace-pasillo-verde": 3,
             "enlace-cambiador-zaragoza": 2,
             "lav-antequera-granada": 3,
             "lav-monforte-murcia": 1,
@@ -238,6 +239,7 @@ def test_validate_reports_coverage_and_unregistered_sources(tmp_path: Path) -> N
         # bifurcación Planetario a Humanes, tres tramos con catenaria en una línea sin electrificar,
         # y los tres de la variante de Pajares, a 25 kV en una línea a 3 kV
         wired = {
+            "enlace-pasillo-verde": 3,
             "zaragoza-teruel-sagunt": 40,
             "canfranc-huesca": 1,
             "enlace-cambiador-zaragoza": 2,
@@ -260,6 +262,7 @@ def test_validate_reports_coverage_and_unregistered_sources(tmp_path: Path) -> N
         # el de León a la bifurcación Pajares, los seis de Sevilla a Utrera, del mapa 3, y el de
         # Tardienta a Huesca
         declared_speed = {
+            "enlace-pasillo-verde": 3,
             "lleida-valls-sant-vicenc": 18,
             "la-plana-reus": 3,
             "reus-bif-vila-seca": 1,
@@ -348,6 +351,15 @@ def test_every_segment_of_every_loaded_line_has_its_signalling_with_source_and_d
                     and segment.from_node.spec.kind == "cambiador"
                 ):
                     source = "fomento-puesta-servicio-188"
+                if net.spec.line.id == "enlace-pasillo-verde":
+                    assert value.checked_on == dt.date(2026, 12, 17)
+                    if attribute == "proteccion_tren":
+                        assert value.source_id == "osm-relation-13489217"
+                        assert value.value == "asfa"
+                    else:
+                        assert value.source_id == DR
+                        assert value.value == "sin_dato_publicado"
+                    continue
                 if net.spec.line.id == "zaragoza-teruel-sagunt":
                     assert value.checked_on == dt.date(2026, 12, 17)
                     enlace = segment.from_node.spec.id == "aguja-cim-zaragoza"

@@ -30,7 +30,24 @@
   ],
   "nodes": [
     {"id": "madrid-puerta-de-atocha", "name": "Madrid-Puerta de Atocha", "kind": "estacion", "adif_code": "60000", "position": {"lon": -3.690886, "lat": 40.406442}, "reference_pk_km": 0.0,
-     "description": "Estación término de la alta velocidad hacia Andalucía y Cataluña. Los trenes de Levante salen casi todos de Madrid-Chamartín desde 2022 y pasan por un túnel bajo esta estación, sin andén ni parada. Forma un mismo complejo con Madrid-Atocha Cercanías, de donde salen los trenes de la línea convencional por Aranjuez y Alcázar de San Juan y los que cruzan Madrid hasta Chamartín por el túnel de Recoletos."},
+     "description": "Estación término de la alta velocidad hacia Andalucía y Cataluña. Los trenes de Levante salen casi todos de Madrid-Chamartín desde 2022 y pasan por un túnel bajo esta estación, sin andén ni parada. Forma un mismo complejo con Madrid-Atocha Cercanías, de donde salen los trenes de la línea convencional por Aranjuez y Alcázar de San Juan y los que cruzan Madrid hasta Chamartín por el túnel de Recoletos. Por esas mismas vías de ancho ibérico pasan los regionales de Ávila que vienen de Príncipe Pío por el Pasillo Verde. Los andenes de alta velocidad quedan aparte.",
+     "details": {
+       "track_groups": {
+         "lav-madrid-sevilla": "estandar",
+         "lav-madrid-barcelona": "estandar",
+         "convencional-madrid-alcazar-cordoba": "iberico",
+         "enlace-atocha-chamartin": "iberico",
+         "enlace-pasillo-verde": "iberico"
+       },
+       "track_groups_source_id": "adif-tramos-v68",
+       "track_groups_checked_on": "2026-12-17",
+       "reversal_pairs": [
+         ["enlace-pasillo-verde:bif-santa-catalina-pasillo-verde:madrid-puerta-de-atocha", "convencional-madrid-alcazar-cordoba:madrid-puerta-de-atocha:bif-planetario"],
+         ["lav-madrid-sevilla:madrid-puerta-de-atocha:bif-los-gavilanes", "lav-madrid-barcelona:madrid-puerta-de-atocha:bif-vallecas-av"]
+       ],
+       "reversal_pairs_source_id": "adif-tramos-v68",
+       "reversal_pairs_checked_on": "2026-12-17"
+     }},
     {"id": "bif-los-gavilanes", "name": "Bifurcación Los Gavilanes", "kind": "bifurcacion", "rank": "secundario", "position": {"lon": -3.6608487, "lat": 40.3043914}, "source_id": "osm-068-perales", "reference_pk_km": 13.4,
      "description": "Punto donde se incorporan a la línea los trenes que vienen de Zaragoza y Barcelona sin pasar por Madrid-Puerta de Atocha."},
     {"id": "bif-torrejon-de-velasco", "name": "Bifurcación Torrejón de Velasco", "kind": "bifurcacion", "position": {"lon": -3.75006, "lat": 40.19457}, "reference_pk_km": 27.4,
