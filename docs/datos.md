@@ -3199,7 +3199,7 @@ Lo aprendido al cargar el enlace de Monforte del Cid:
 - **Un enlace entre dos líneas tampoco es una línea más, ni un baipás.** Si lo que se añade es una vía corta que va de un nodo de una línea a un nodo de otra, se declara con `link_of` y la línea de la que cuelga. A diferencia de un baipás, lleva su filtro y sus asignaciones: sus trenes son los que paran a un lado y a otro.
 - **Las líneas vecinas tienen que medir por él.** Los `via` que antes saltaban de un nodo a otro en línea recta empiezan ahora por el enlace. Los recuentos por tramo no cambian; las horas estimadas de paso, unos segundos.
 - **Un fichero de vías sueltas vale como trazado.** Si el fichero crudo no trae relación, la parte de la geometría elige las vías por su etiqueta (`way_ref`). En un trazado tan corto, el vértice de OSM más cercano al nodo puede quedar a 160 m: `trim` corta el trazado a la altura exacta de los dos puntos.
-- **El enlace cierra un triángulo.** Con las dos líneas que une forma tres lados, y un tren no pasa de uno a otro sin invertir la marcha. El grafo de recorridos lo sabe (`link_sides`): sin esa regla, cada lado habría tenido como «otro camino» la vuelta por los otros dos.
+- **El enlace cierra un triángulo.** Con las dos líneas que une forma tres lados, y un tren no pasa de uno a otro sin invertir la marcha. El grafo de recorridos lo sabe (`link_sides`): sin esa regla, cada lado habría tenido como «otro camino» la vuelta por los otros dos. Un tramo puede ser brazo de varios triángulos a la vez. Se comprueban todos, en cualquier orden. La inversión de marcha declarada en una estación para uno de ellos solo autoriza el paso entre sus dos brazos.
 
 Lo aprendido al cargar los enlaces de Soto de Cerrato, de Aljucén a La Garrovilla y de Atocha a Chamartín:
 
