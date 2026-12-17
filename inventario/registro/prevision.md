@@ -1,6 +1,6 @@
 # Tiempo de las entregas y alcance de la previsión
 
-## Corte del 17 de diciembre de 2026 a las 22:32 en Madrid
+## Corte del 17 de diciembre de 2026 a las 23:44 en Madrid
 
 Para el trabajo identificado, si se pueden agrupar las entregas previstas, la estimación provisional es **de 46 a 128 horas naturales**, aproximadamente del **19 al 23 de diciembre** si se mantiene la actividad seguida y se dispone de las fuentes. La confianza es baja. No hay fecha de cierre nacional. Faltan, entre otros datos, horarios reutilizables para Ouigo desde el 13/12. También siguen abiertos el contraste de los regionales autonómicos, los accesos paralelos, los horarios de frontera y la conciliación de la red métrica.
 
@@ -12,7 +12,7 @@ Para el trabajo identificado, si se pueden agrupar las entregas previstas, la es
 
 ### Hipótesis de trabajo
 
-Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se cruzan los [ejes sin correspondencia](revision-42/ejes.tsv) y las [familias de recorridos](preparacion-23/familias.tsv). Se comprueba que cada eje pendiente aparezca una sola vez. La suma incluye el proceso de revisión, asignación, preparación, pruebas, CI, despliegue y verificación. Es un intervalo de planificación. No es un intervalo estadístico ni una fecha de cierre garantizada.
+Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se cruzan los [ejes sin correspondencia](revision-43/ejes.tsv) y las [familias de recorridos](preparacion-24/familias.tsv). Se comprueba que cada eje pendiente aparezca una sola vez. La suma incluye el proceso de revisión, asignación, preparación, pruebas, CI, despliegue y verificación. Es un intervalo de planificación. No es un intervalo estadístico ni una fecha de cierre garantizada.
 
 | Trabajo pendiente | Unidades | Minutos por unidad | Base de cálculo |
 |---|---:|---:|---|
@@ -20,7 +20,7 @@ Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se 
 | Corredores con 4 a 20 tramos | 8 | 55–135 | Intervalo con repetición de CI de #389 y preparación completa de #395 |
 | Más de 20 tramos, otros gestores, fronteras, cambios de ancho o geometría pendiente | 11 | 100–270 | Desde #343 hasta dos trabajos con el tiempo total de #395 |
 | Prolongaciones de corredores con parte ya cargada | 4 | 100–270 | Comprobación de enlaces, estaciones y patrones en tramos extensos |
-| Revisiones de lo publicado, por zonas | 5 | 42–132 | Mediana de los 38 últimos intervalos de datos y tiempo de #366 sin solapar |
+| Revisiones de lo publicado, por zonas | 5 | 42–132 | Mediana de los 39 últimos intervalos de datos y tiempo de #366 sin solapar |
 | Calendarios, desvíos y reaperturas | 2 | 42–132 | #348 y #396 |
 | Contraste y carga autonómica adicional | 3 | 100–270 | #367, #375 y #376 |
 | Auditoría final y repetición del contraste | 1 | 73–132 | Prueba del conjunto y comprobación de producción |
@@ -314,3 +314,9 @@ Van 65 entregas verificadas. La mediana desde la apertura de la PR es de 22 min 
 Desde las 18:09:31 hasta la [verificación en el visor](f303e7d/visor.json) a las 22:32:16 transcurrieron 262 min 45 s. El turno de datos empezó a las 22:03:37 y duró 28 min 39 s. La [PR #495](https://github.com/ebotiab/Oniel/pull/495) se abrió a las 22:10:20 y se fusionó a las 22:21:17. El [CI](https://github.com/ebotiab/Oniel/actions/runs/50158435946) y la fusión llevaron 10 min 57 s. El despliegue y su verificación ocuparon 10 min 59 s. En paralelo se han examinado las conexiones con la vía de Ponferrada y los dos cambiadores de León.
 
 Van 66 entregas verificadas. La mediana desde la apertura de la PR es de 22 min 07 s en 55 ciclos de servidor. Entre entregas de datos hubo 38 intervalos con una mediana de 42 min 04 s. Quedan 37 ejes sin correspondencia en 24 grupos de trabajo y 4 ampliaciones de ejes con una parte ya contrastada. Se han añadido 699 m en la conexión entre el andén de alta velocidad de Burgos y la vía ibérica. Los trenes que vienen por la convencional de Valladolid conservan su recorrido directo a Miranda de Ebro.
+
+### Actualización de SNCF en Portbou
+
+Desde las 22:12:04 hasta la [verificación en el visor](bc289fd/visor.json) a las 23:44:43 transcurrieron 92 min 39 s. El turno de datos empezó a las 22:32:16 y duró 72 min 27 s. La [PR #498](https://github.com/ebotiab/Oniel/pull/498) se abrió a las 23:07:54 y se fusionó a las 23:33:17. El [CI](https://github.com/ebotiab/Oniel/actions/runs/50169371570) y la fusión llevaron 25 min 23 s. El despliegue y su verificación ocuparon 11 min 26 s. En paralelo se han preparado los accesos de León y se ha delimitado el tramo entre Villabona y Avilés. Tras una interrupción de la sesión se repitieron las pruebas locales de la API y el servidor.
+
+Van 67 entregas verificadas. La mediana desde la apertura de la PR es de 22 min 07 s en 56 ciclos de servidor. Entre entregas de datos hubo 39 intervalos con una mediana de 42 min 13 s. Quedan 37 ejes sin correspondencia en 24 grupos de trabajo y 4 ampliaciones de ejes con una parte ya contrastada. Se ha contrastado el calendario ferroviario de la K8 y la alta velocidad en el Pertús. El 18 de diciembre se excluyen dos autocares en Portbou. Se conserva el día 18 como referencia de la red al preferir las fechas sin ausencias regionales conocidas en Aragón.

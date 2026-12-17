@@ -1,0 +1,32 @@
+{
+  "commit": "bc289fd33ab2b2517ed470571efa7839224efd01",
+  "prueba": "En el visor publicado se tomaron tres muestras seguidas tras abrir el esquema de Portbou a la frontera por la vía de ancho estándar. La línea acaba en [3.159465, 42.434922] y llega al km 1,151 en el índice y en la ficha. En cada una se comprobaron al menos 950 píxeles de la tinta oscura de la vía, distribuidos en al menos 12 franjas horizontales y 5 verticales del lienzo. Los tiempos incluyen la carga del mapa base y la captura de la pantalla en la máquina de prueba.",
+  "equipos": [
+    {
+      "vista": "movil",
+      "ruta": "/linea/portbou-estandar",
+      "comprobado": "2026-12-17T22:42:57.256Z",
+      "ancho": 413,
+      "alto": 839,
+      "muestras_ms": [
+        9960,
+        10527,
+        11252
+      ],
+      "errores": 0
+    },
+    {
+      "vista": "escritorio",
+      "ruta": "/linea/portbou-estandar",
+      "comprobado": "2026-12-17T22:43:08.427Z",
+      "ancho": 1440,
+      "alto": 900,
+      "muestras_ms": [
+        8809,
+        9947,
+        10704
+      ],
+      "errores": 0
+    }
+  ]
+}
