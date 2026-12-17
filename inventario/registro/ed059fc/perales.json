@@ -1,0 +1,302 @@
+{
+  "commit": "ed059fc1fc81bcaacc045628e0f9b0519af6be7c",
+  "consultado": "2026-12-17T04:30:12.777Z",
+  "checks": [
+    {
+      "date": "2026-12-11",
+      "from": "barcelona-sants",
+      "to": "sevilla-santa-justa",
+      "porPerales": [
+        "03940",
+        "03942"
+      ],
+      "porAtocha": [
+        "06012",
+        "06014",
+        "6410"
+      ],
+      "continuidad": [
+        "03932",
+        "03933",
+        "03940",
+        "03941",
+        "03942",
+        "03943",
+        "03990",
+        "03991"
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "from": "sevilla-santa-justa",
+      "to": "barcelona-sants",
+      "porPerales": [
+        "03941",
+        "03943"
+      ],
+      "porAtocha": [
+        "06011",
+        "06015",
+        "6415"
+      ],
+      "continuidad": [
+        "03932",
+        "03933",
+        "03940",
+        "03941",
+        "03942",
+        "03943",
+        "03990",
+        "03991"
+      ]
+    },
+    {
+      "date": "2026-12-13",
+      "from": "barcelona-sants",
+      "to": "sevilla-santa-justa",
+      "porPerales": [],
+      "porAtocha": [
+        "06010",
+        "06016"
+      ],
+      "continuidad": [],
+      "parcial": [
+        "renfe"
+      ]
+    },
+    {
+      "date": "2026-12-13",
+      "from": "sevilla-santa-justa",
+      "to": "barcelona-sants",
+      "porPerales": [],
+      "porAtocha": [
+        "06013",
+        "06017"
+      ],
+      "continuidad": [],
+      "parcial": [
+        "renfe"
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "from": "barcelona-sants",
+      "to": "sevilla-santa-justa",
+      "porPerales": [
+        "03940",
+        "03942"
+      ],
+      "porAtocha": [
+        "06010",
+        "06016"
+      ],
+      "continuidad": [
+        "03932",
+        "03933",
+        "03940",
+        "03941",
+        "03942",
+        "03943",
+        "03990",
+        "03991"
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "from": "sevilla-santa-justa",
+      "to": "barcelona-sants",
+      "porPerales": [
+        "03941",
+        "03943"
+      ],
+      "porAtocha": [
+        "06013",
+        "06017"
+      ],
+      "continuidad": [
+        "03932",
+        "03933",
+        "03940",
+        "03941",
+        "03942",
+        "03943",
+        "03990",
+        "03991"
+      ]
+    },
+    {
+      "date": "2027-01-15",
+      "from": "barcelona-sants",
+      "to": "sevilla-santa-justa",
+      "porPerales": [
+        "03940",
+        "03942"
+      ],
+      "porAtocha": [
+        "06010",
+        "06016"
+      ],
+      "continuidad": [
+        "03932",
+        "03933",
+        "03940",
+        "03941",
+        "03942",
+        "03943",
+        "03990",
+        "03991"
+      ]
+    },
+    {
+      "date": "2027-01-15",
+      "from": "sevilla-santa-justa",
+      "to": "barcelona-sants",
+      "porPerales": [
+        "03941",
+        "03943"
+      ],
+      "porAtocha": [
+        "06013",
+        "06017"
+      ],
+      "continuidad": [
+        "03932",
+        "03933",
+        "03940",
+        "03941",
+        "03942",
+        "03943",
+        "03990",
+        "03991"
+      ]
+    }
+  ],
+  "alternativas": [
+    {
+      "from": "barcelona-sants",
+      "to": "sevilla-santa-justa",
+      "cierre": "",
+      "km": 1070.2,
+      "inversiones": []
+    },
+    {
+      "from": "barcelona-sants",
+      "to": "sevilla-santa-justa",
+      "cierre": "enlace-perales-del-rio:bif-vallecas-av:bif-los-gavilanes",
+      "km": 1090.3,
+      "inversiones": [
+        "madrid-puerta-de-atocha"
+      ]
+    },
+    {
+      "from": "barcelona-sants",
+      "to": "sevilla-santa-justa",
+      "cierre": "lav-madrid-barcelona:madrid-puerta-de-atocha:bif-vallecas-av",
+      "km": 1070.2,
+      "inversiones": []
+    },
+    {
+      "from": "barcelona-sants",
+      "to": "sevilla-santa-justa",
+      "cierre": "lav-madrid-sevilla:madrid-puerta-de-atocha:bif-los-gavilanes",
+      "km": 1070.2,
+      "inversiones": []
+    },
+    {
+      "from": "sevilla-santa-justa",
+      "to": "barcelona-sants",
+      "cierre": "",
+      "km": 1070.2,
+      "inversiones": []
+    },
+    {
+      "from": "sevilla-santa-justa",
+      "to": "barcelona-sants",
+      "cierre": "enlace-perales-del-rio:bif-vallecas-av:bif-los-gavilanes",
+      "km": 1090.3,
+      "inversiones": [
+        "madrid-puerta-de-atocha"
+      ]
+    },
+    {
+      "from": "sevilla-santa-justa",
+      "to": "barcelona-sants",
+      "cierre": "lav-madrid-barcelona:madrid-puerta-de-atocha:bif-vallecas-av",
+      "km": 1070.2,
+      "inversiones": []
+    },
+    {
+      "from": "sevilla-santa-justa",
+      "to": "barcelona-sants",
+      "cierre": "lav-madrid-sevilla:madrid-puerta-de-atocha:bif-los-gavilanes",
+      "km": 1070.2,
+      "inversiones": []
+    }
+  ],
+  "cierres": [
+    {
+      "date": "2026-12-11",
+      "start": "11:00",
+      "end": "12:00",
+      "segment_id": "enlace-perales-del-rio:bif-vallecas-av:bif-los-gavilanes",
+      "trenes": [
+        [
+          "03933",
+          "11:16",
+          "11:17",
+          "afectado_estimado"
+        ],
+        [
+          "03943",
+          "11:16",
+          "11:17",
+          "afectado_estimado"
+        ],
+        [
+          "03940",
+          "11:48",
+          "11:49",
+          "afectado_estimado"
+        ],
+        [
+          "03990",
+          "11:48",
+          "11:49",
+          "afectado_estimado"
+        ]
+      ]
+    },
+    {
+      "date": "2027-01-15",
+      "start": "11:00",
+      "end": "12:00",
+      "segment_id": "enlace-perales-del-rio:bif-vallecas-av:bif-los-gavilanes",
+      "trenes": [
+        [
+          "03933",
+          "11:17",
+          "11:19",
+          "afectado_estimado"
+        ],
+        [
+          "03943",
+          "11:17",
+          "11:19",
+          "afectado_estimado"
+        ],
+        [
+          "03940",
+          "11:49",
+          "11:50",
+          "afectado_estimado"
+        ],
+        [
+          "03990",
+          "11:49",
+          "11:50",
+          "afectado_estimado"
+        ]
+      ]
+    }
+  ]
+}

@@ -366,3 +366,9 @@ La [línea 068](../docs/datos.md#el-enlace-de-perales-del-río) evita la inversi
 A las fuentes de Fomento, Renfe y Adif se añade una comprobación histórica. Entre el 18 y el 27 de octubre los [archivos diurnos de posiciones de Renfe](originales/posiciones-perales/fuentes.json) contienen [seis observaciones](registro/perales.tsv) de los AVE 03932 y 03933 a menos de un metro de la curva y a más de diez de cualquier otro tramo del catálogo. Se leen las horas en UTC y se convierten a Madrid, incluido el cambio de hora del día 25. El avance en metros es la proyección sobre la geometría del catálogo, sin escalar a la longitud nominal. Para repetirlo, ejecutar `uv run --locked python perales.py` y comparar la tabla con la archivada.
 
 Las posiciones podrían estar ajustadas previamente a la vía. Solo se toman como indicio para estos dos números en octubre. No acreditan los otros seis números, la reapertura de diciembre ni las horas de paso por las agujas. Los trenes con parada en Atocha se contrastan por separado.
+
+### Entre Vallecas y Los Gavilanes
+
+La [revisión 23](registro/revision-23/resumen.json) incorpora la [curva de Perales](registro/ed059fc/perales.json). A los [7.262,321 km de partida](registro/revision-23/inicio.json) se han añadido 226,808 km únicos. La longitud de referencia de la 068 son 5,552 km. La aplicación mide 5,420 km sobre la geometría cargada. La suma nacional usa siempre la primera referencia. Los tramos compartidos de alta velocidad y Media Distancia ocupan 4.888,354 km.
+
+El [cotejo](registro/ed059fc/servicios.json) contrasta 544 recuentos y 873 variantes en 102 consultas. Los [pasos de octubre](registro/perales.tsv) y la continuidad de los trenes del horario se comprueban por separado. Las horas en el enlace son estimaciones. El restablecimiento de la circulación tras el corte de Urda se sigue en [#348](https://github.com/ebotiab/Oniel/issues/348).

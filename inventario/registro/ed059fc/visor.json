@@ -1,0 +1,159 @@
+{
+  "commit": "ed059fc1fc81bcaacc045628e0f9b0519af6be7c",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-17T05:27:28+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-17T04:30:12.913Z",
+    "fin": "2026-12-17T04:30:55.836Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 2838,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/",
+        "identificador": "mapa",
+        "t": 1373,
+        "width": 1440,
+        "scroll": 1440,
+        "resaltadas": "lav-madrid-barcelona|baipas-zaragoza|baipas-lleida|enlace-perales-del-rio"
+      },
+      {
+        "ruta": "/tramo/enlace-perales-del-rio:bif-vallecas-av:bif-los-gavilanes",
+        "identificador": "detalle-tramo",
+        "t": 961,
+        "width": 1440,
+        "scroll": 1440,
+        "renfe": [
+          "11:17AVE 03933 Granada → Barcelona-Santsestimado",
+          "11:17AVE 03943 Sevilla-Santa Justa → Barcelona-Santsestimado",
+          "11:49AVE 03940 Barcelona-Sants → Sevilla-Santa Justaestimado",
+          "11:49AVE 03990 Barcelona-Sants → Málaga-María Zambranoestimado",
+          "18:52AVE 03941 Sevilla-Santa Justa → Barcelona-Santsestimado",
+          "18:52AVE 03991 Málaga-María Zambrano → Barcelona-Santsestimado",
+          "19:00AVE 03932 Barcelona-Sants → Granadaestimado",
+          "19:00AVE 03942 Barcelona-Sants → Sevilla-Santa Justaestimado"
+        ]
+      },
+      {
+        "ruta": "/recorridos/barcelona-sants/sevilla-santa-justa",
+        "identificador": "recorrido",
+        "t": 2570,
+        "width": 1440,
+        "scroll": 1440,
+        "trenes": {
+          "porPerales": [
+            "03940",
+            "03942"
+          ],
+          "porAtocha": [
+            "06010",
+            "06016"
+          ]
+        }
+      },
+      {
+        "ruta": "/recorridos/sevilla-santa-justa/barcelona-sants",
+        "identificador": "recorrido",
+        "t": 1689,
+        "width": 1440,
+        "scroll": 1440,
+        "trenes": {
+          "porPerales": [
+            "03941",
+            "03943"
+          ],
+          "porAtocha": [
+            "06013",
+            "06017"
+          ]
+        }
+      }
+    ],
+    "referencia": "2027-01-15",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {},
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 64
+  },
+  "movil": {
+    "inicio": "2026-12-17T04:30:55.999Z",
+    "fin": "2026-12-17T04:31:17.301Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1123,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/enlace-perales-del-rio:bif-vallecas-av:bif-los-gavilanes",
+        "identificador": "detalle-tramo",
+        "t": 2041,
+        "width": 412,
+        "scroll": 412,
+        "renfe": [
+          "11:17AVE 03933 Granada → Barcelona-Santsestimado",
+          "11:17AVE 03943 Sevilla-Santa Justa → Barcelona-Santsestimado",
+          "11:49AVE 03940 Barcelona-Sants → Sevilla-Santa Justaestimado",
+          "11:49AVE 03990 Barcelona-Sants → Málaga-María Zambranoestimado",
+          "18:52AVE 03941 Sevilla-Santa Justa → Barcelona-Santsestimado",
+          "18:52AVE 03991 Málaga-María Zambrano → Barcelona-Santsestimado",
+          "19:00AVE 03932 Barcelona-Sants → Granadaestimado",
+          "19:00AVE 03942 Barcelona-Sants → Sevilla-Santa Justaestimado"
+        ]
+      },
+      {
+        "ruta": "/recorridos/barcelona-sants/sevilla-santa-justa",
+        "identificador": "recorrido",
+        "t": 1490,
+        "width": 412,
+        "scroll": 412,
+        "trenes": {
+          "porPerales": [
+            "03940",
+            "03942"
+          ],
+          "porAtocha": [
+            "06010",
+            "06016"
+          ]
+        }
+      },
+      {
+        "ruta": "/recorridos/sevilla-santa-justa/barcelona-sants",
+        "identificador": "recorrido",
+        "t": 1052,
+        "width": 412,
+        "scroll": 412,
+        "trenes": {
+          "porPerales": [
+            "03941",
+            "03943"
+          ],
+          "porAtocha": [
+            "06013",
+            "06017"
+          ]
+        }
+      }
+    ],
+    "referencia": "2027-01-15",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {},
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 61
+  }
+}

@@ -1,8 +1,8 @@
 # Tiempo de las entregas y alcance de la previsión
 
-## Corte del 17 de diciembre de 2026 a las 04:25 en Madrid
+## Corte del 17 de diciembre de 2026 a las 05:31 en Madrid
 
-Para el trabajo identificado, si se pueden agrupar las entregas previstas, la estimación provisional es **de 53 a 146 horas naturales**, aproximadamente del **19 al 23 de diciembre** si se mantiene la actividad seguida y se dispone de las fuentes. La confianza es baja. No hay fecha de cierre nacional. Faltan, entre otros datos, horarios reutilizables para Ouigo desde el 13/12. También siguen abiertos el contraste de los regionales autonómicos, los accesos paralelos, los horarios de frontera y la conciliación de la red métrica.
+Para el trabajo identificado, si se pueden agrupar las entregas previstas, la estimación provisional es **de 53 a 144 horas naturales**, aproximadamente del **19 al 23 de diciembre** si se mantiene la actividad seguida y se dispone de las fuentes. La confianza es baja. No hay fecha de cierre nacional. Faltan, entre otros datos, horarios reutilizables para Ouigo desde el 13/12. También siguen abiertos el contraste de los regionales autonómicos, los accesos paralelos, los horarios de frontera y la conciliación de la red métrica.
 
 ### Muestra
 
@@ -12,19 +12,19 @@ Para el trabajo identificado, si se pueden agrupar las entregas previstas, la es
 
 ### Hipótesis de trabajo
 
-Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se cruzan los [ejes sin correspondencia](revision-22/ejes.tsv) y las [familias de recorridos](preparacion-6/familias.tsv). Se comprueba que cada eje pendiente aparezca una sola vez. La suma incluye el proceso de revisión, asignación, preparación, pruebas, CI, despliegue y verificación. Es un intervalo de planificación. No es un intervalo estadístico ni una fecha de cierre garantizada.
+Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se cruzan los [ejes sin correspondencia](revision-23/ejes.tsv) y las [familias de recorridos](preparacion-6/familias.tsv). Se comprueba que cada eje pendiente aparezca una sola vez. La suma incluye el proceso de revisión, asignación, preparación, pruebas, CI, despliegue y verificación. Es un intervalo de planificación. No es un intervalo estadístico ni una fecha de cierre garantizada.
 
 | Trabajo pendiente | Unidades | Minutos por unidad | Base de cálculo |
 |---|---:|---:|---|
-| Ramales y accesos con hasta tres tramos | 7 | 42–135 | Turno de datos y tiempo desde la primera investigación del doble ramal #395 |
+| Ramales y accesos con hasta tres tramos | 6 | 42–135 | Turno de datos y tiempo desde la primera investigación del doble ramal #395 |
 | Corredores con 4 a 20 tramos | 14 | 55–135 | Intervalo con repetición de CI de #389 y preparación completa de #395 |
 | Más de 20 tramos, otros gestores, fronteras, cambios de ancho o geometría pendiente | 13 | 100–270 | Desde #343 hasta dos trabajos con el tiempo total de #395 |
-| Revisiones de lo publicado, por zonas | 9 | 44–132 | Mediana de los quince últimos intervalos de datos y tiempo de #366 sin solapar |
-| Calendarios, desvíos y reaperturas | 2 | 44–132 | #348 y #396 |
+| Revisiones de lo publicado, por zonas | 9 | 45–132 | Mediana de los dieciséis últimos intervalos de datos y tiempo de #366 sin solapar |
+| Calendarios, desvíos y reaperturas | 2 | 45–132 | #348 y #396 |
 | Contraste y carga autonómica adicional | 3 | 100–270 | #367, #375 y #376 |
 | Auditoría final y repetición del contraste | 1 | 73–132 | Prueba del conjunto y comprobación de producción |
 
-En total son 3.221–8.739 minutos. El cálculo anterior descontaba únicamente las pruebas y la espera hasta el despliegue. Ahora se cuentan trabajos completos por familia y se mide la cadencia con preparación simultánea. No se vuelve a descontar el tiempo de CI, las pruebas o el ahorro del exportador. La parte baja exige una preparación adelantada y que los recorridos afines puedan compartir controles. Para los casos complejos sin muestra nueva se mantiene un mínimo de 100 minutos. En el extremo alto se reservan dos ciclos completos y puede ser necesario dividir algún grupo. Si aparecen servicios, discrepancias o accesos nuevos se recalculará su efecto.
+En total son 3.190–8.604 minutos. El cálculo anterior descontaba únicamente las pruebas y la espera hasta el despliegue. Ahora se cuentan trabajos completos por familia y se mide la cadencia con preparación simultánea. No se vuelve a descontar el tiempo de CI, las pruebas o el ahorro del exportador. La parte baja exige una preparación adelantada y que los recorridos afines puedan compartir controles. Para los casos complejos sin muestra nueva se mantiene un mínimo de 100 minutos. En el extremo alto se reservan dos ciclos completos y puede ser necesario dividir algún grupo. Si aparecen servicios, discrepancias o accesos nuevos se recalculará su efecto.
 
 ### Entregas compartidas
 
@@ -155,3 +155,9 @@ Duraciones agregadas en segundos del servicio de producción, con los mismos dat
 | [9002e26](https://github.com/ebotiab/Oniel/commit/9002e26e5f2a90d16d32b1a48b5014a9caeb7ad4) | 46,42 | 323,31 | 379,32 |
 
 La red se cargó 31,93 s antes. El ahorro observado en el total fue de 17,92 s, un 4,5 %. Cambió también el tiempo de lectura de los horarios. Se mantiene la previsión hasta contar con una entrega completa de datos en estas condiciones.
+
+### La curva de Perales y los accesos de Atocha
+
+La [PR #438](https://github.com/ebotiab/Oniel/pull/438) se abrió a las 04:50:39 y se fusionó a las 05:19:58 del 17/12. Entre la preparación y la comprobación en ambas pantallas transcurrieron 2 h 50 min 51 s. El turno de datos comenzó a las 04:25:23 y ocupó 65 min 54 s. Se repitió el CI dos veces al revisar las pruebas de la lista de líneas y el resaltado de la curva junto a los dos baipases. Se repitió la consulta de los trenes directos en el visor al tardar más de cinco segundos en aparecer una de las respuestas. El [contraste](ed059fc/servicios.json) terminó a las 05:31:04 y la [comprobación en el móvil](ed059fc/visor.json) a las 05:31:17. Son 40 min 38 s desde la apertura.
+
+Se cuentan 38 entregas de la sesión, 29 ciclos de servidor con una mediana de 19 min 32 s y 16 intervalos con una mediana de 44 min 33 s. Los 50 ejes sin correspondencia se distribuyen en 33 grupos. Queda un grupo corto menos y sube un minuto la base de las revisiones y los horarios. En paralelo se han cotejado la 044, las tres reglas de paso por Atocha de #440 y los movimientos sin venta de #439. El ahorro de estas comprobaciones previas se medirá al publicarlas.
