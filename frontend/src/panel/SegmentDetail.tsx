@@ -6,7 +6,7 @@ import { useApiStatus } from '../data/useApiStatus'
 import type { AlternativesOut, AnnotationOut, NetworkOut, Operator, SegmentOut, SegmentPassOut, Source } from '../data/types'
 import { TimetableNotice } from './TimetableNotice'
 import { coste, fraseTramo, porLineas, trenes } from '../app/alternativas'
-import { horarioIncompleto, formatDate, formatKm, lineKind, listaEs, notaNoOficial, shortStop } from '../app/state'
+import { horarioIncompleto, formatDate, formatKm, formatLength, lineKind, listaEs, notaNoOficial, shortStop } from '../app/state'
 import { AnnotationNotice } from './AnnotationNotice'
 import { KindBadge } from './KindBadge'
 import { fuentesDelTramo } from '../app/fuentes'
@@ -104,7 +104,7 @@ export function SegmentDetail({ notice, segment, network, sources, operators, re
       <dl className="datos-tramo datos">
         <div>
           <dt>Longitud</dt>
-          <dd>{formatKm(segment.length_km)} km</dd>
+          <dd>{formatLength(segment.length_km)}</dd>
         </div>
         <div>
           <dt>
@@ -120,7 +120,7 @@ export function SegmentDetail({ notice, segment, network, sources, operators, re
           <div>
             <dt>Kilómetros desde el inicio del trazado</dt>
             <dd data-testid="tramo-pk">
-              del {formatKm(segment.km_from)} al {formatKm(segment.km_to)}
+              del {formatKm(segment.km_from, segment.length_km < 0.1)} al {formatKm(segment.km_to, segment.length_km < 0.1)}
             </dd>
           </div>
           <div>
@@ -148,7 +148,7 @@ export function SegmentDetail({ notice, segment, network, sources, operators, re
                     <>
                       otro camino por {porLineas(g.alternative.line_ids, network.lines)}, {coste(g.alternative)}{' '}
                       <span className="datos">
-                        ({formatKm(g.alternative.length_km)} km en vez de {formatKm(g.length_km)})
+                        ({formatLength(g.alternative.length_km)} en vez de {g.alternative.length_km < 0.5 || g.length_km < 0.5 ? formatLength(g.length_km) : formatKm(g.length_km)})
                       </span>
                       .
                     </>

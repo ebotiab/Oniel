@@ -4,7 +4,7 @@ import { fetchNodeServices } from '../data/api'
 import { useServices } from '../data/useServices'
 import type { AnnotationOut, NetworkOut, NodeCall, NodeOut, Operator, Source } from '../data/types'
 import { TimetableNotice } from './TimetableNotice'
-import { horarioIncompleto, KIND_LABEL, formatDate, formatKm, lineKind, lineShortLabel, shortStop } from '../app/state'
+import { horarioIncompleto, KIND_LABEL, formatDate, formatKm, formatLength, lineKind, lineShortLabel, shortStop } from '../app/state'
 import { capasDe } from '../app/annotationLayers'
 import { isInterruption } from '../app/annotations'
 import { AnnotationNotice } from './AnnotationNotice'
@@ -199,7 +199,7 @@ export function NodeDetail({ notice, node, network, sources, operators, referenc
               {s.from_name} – {s.to_name}
             </button>{' '}
             <span className="suave datos">
-              {formatKm(s.length_km)} km{memberships.length > 1 && lineOf(s.line_id) ? ` · ${lineShortLabel(lineOf(s.line_id)!)}` : ''}
+              {formatLength(s.length_km)}{memberships.length > 1 && lineOf(s.line_id) ? ` · ${lineShortLabel(lineOf(s.line_id)!)}` : ''}
               {s.tracks === 1 && (
                 <>
                   {' · '}

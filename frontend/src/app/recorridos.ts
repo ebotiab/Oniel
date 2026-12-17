@@ -7,7 +7,7 @@
 import type { InterruptionOut, LineSummary, NodeCall, Route, SegmentOut } from '../data/types.ts'
 import { findRoutes, type Graph } from '../routing/graph.ts'
 import { ScenarioError, scenarioFromCode, scenarioToCode, withClosures, type Scenario } from '../routing/scenario.ts'
-import { formatKm, lineKind, parentOf, shortStop } from './state.ts'
+import { formatLength, lineKind, parentOf, shortStop } from './state.ts'
 
 /** Recorridos que se enseñan, del más corto al más largo. El grafo ya descarta los desproporcionados. */
 export const RECORRIDOS_A_LA_VISTA = 3
@@ -241,7 +241,7 @@ function baipasesDe(route: Route, graph: Graph, lines: Map<string, LineSummary>,
   if (!rodeados.length) return null
   const rodea = `Rodea ${enumerar(rodeados)} por ${rodeados.length === 1 ? 'su baipás' : 'sus baipases'}`
   if (!estaciones.length) return `${rodea}.`
-  return `${rodea}; el tren que para en ${enumerar(estaciones.map((e, i) => (i ? `en ${e}` : e)))} recorre ${formatKm(ahorro)} km más.`
+  return `${rodea}; el tren que para en ${enumerar(estaciones.map((e, i) => (i ? `en ${e}` : e)))} recorre ${formatLength(ahorro)} más.`
 }
 
 /**
@@ -406,7 +406,7 @@ export function diferenciaConSupuesto(hoy: Recorrido[], supuestos: Recorrido[]):
   const rapidoHoy = porTiempo(hoy)
   if (!cortoHoy) {
     const tiempo = rapido ? `, y el más rápido tardaría ${formatDuracion(rapido.route.time_min!)} sin paradas` : ''
-    return `Hoy no hay ningún recorrido entre estas dos estaciones con las líneas cargadas. Con esta vía, el más corto mediría ${formatKm(corto.route.length_km)} km${tiempo}.`
+    return `Hoy no hay ningún recorrido entre estas dos estaciones con las líneas cargadas. Con esta vía, el más corto mediría ${formatLength(corto.route.length_km)}${tiempo}.`
   }
   const frases: string[] = []
   if (rapido && rapidoHoy) {
@@ -416,8 +416,8 @@ export function diferenciaConSupuesto(hoy: Recorrido[], supuestos: Recorrido[]):
     frases.push(`El más rápido con esta vía tardaría ${formatDuracion(rapido.route.time_min!)} sin paradas: ${comparado} el más rápido de hoy (${formatDuracion(rapidoHoy.route.time_min!)}, ${porDonde}).`)
   }
   const k = corto.route.length_km - cortoHoy.route.length_km
-  const comparado = Math.abs(k) < 0.05 ? 'lo mismo que' : `${formatKm(Math.abs(k))} km ${k < 0 ? 'menos' : 'más'} que`
-  frases.push(`El más corto mediría ${formatKm(corto.route.length_km)} km: ${comparado} el más corto de hoy.`)
+  const comparado = Math.abs(k) < 0.0005 ? 'lo mismo que' : `${formatLength(Math.abs(k))} ${k < 0 ? 'menos' : 'más'} que`
+  frases.push(`El más corto mediría ${formatLength(corto.route.length_km)}: ${comparado} el más corto de hoy.`)
   return frases.join(' ')
 }
 

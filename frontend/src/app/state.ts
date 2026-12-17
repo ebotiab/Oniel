@@ -144,9 +144,18 @@ export function annotationHref(a: { kind: string; id: string }): string | null {
   return routePath({ selection: { type: 'anotacion', kind: a.kind, id: a.id }, simulacion: false })
 }
 
-/** Kilómetros con un decimal y el punto de los millares, como los recuentos: 6772,1 → «6.772,1». */
-export function formatKm(km: number): string {
-  return km.toLocaleString('es-ES', { useGrouping: 'always', minimumFractionDigits: 1, maximumFractionDigits: 1 })
+/** Un decimal salvo en las posiciones que requieren precisión de metros. */
+export function formatKm(km: number, preciso = false): string {
+  return km.toLocaleString('es-ES', { useGrouping: 'always', minimumFractionDigits: 1, maximumFractionDigits: preciso || km < 0.5 ? 3 : 1 })
+}
+
+/** Por debajo de medio kilómetro, la lista redondearía a cero. Se usa la misma unidad en las fichas. */
+export function formatLength(km: number, estilo: 'ficha' | 'lista' = 'ficha'): string {
+  if (km > 0 && km < 0.5) {
+    const metros = Math.round(km * 1000)
+    return metros ? `${formatCount(metros)} m` : 'menos de 1 m'
+  }
+  return `${estilo === 'lista' ? formatCount(Math.round(km)) : formatKm(km)} km`
 }
 
 /** Un recuento con el punto de los millares: 1170 → «1.170». */
