@@ -102,7 +102,14 @@ test.describe('Línea de València a Camp de Tarragona: une la alta velocidad de
     expect(findRoutes(grafo, NORD, 'castello-de-la-plana').map((r) => r.length_km)).toEqual([73.7])
     // y de Madrid a Barcelona hay ya otros caminos por València, por Cuenca o por Albacete, que acaban por la
     // alta velocidad, por Vilafranca o por la costa de Tarragona, y uno que deja la alta velocidad en Camp de Tarragona
-    const aBarcelona = findRoutes(grafo, 'madrid-puerta-de-atocha', 'barcelona-sants')
+    const directos = findRoutes(grafo, 'madrid-puerta-de-atocha', 'barcelona-sants')
+    expect(directos.slice(0, 8).map((r) => r.length_km)).toEqual([620.1, 648.6, 660.3, 663.8, 680.9, 681.6, 688.8, 696.1])
+    expect(directos[2].node_ids).toContain('cambiador-zaragoza-delicias')
+    expect(directos[5].node_ids).toContain('caspe')
+    expect(directos[7].node_ids).toContain('valls')
+    // Al cerrar la vía de contorno vuelven a caber las opciones de la costa y Almansa.
+    const sinHenares = withClosures(emptyScenario(), ['madrid-guadalajara:hortaleza:odonnell'])
+    const aBarcelona = findRoutes(grafo, 'madrid-puerta-de-atocha', 'barcelona-sants', sinHenares)
     // y, desde la línea de València a Alicante por Xàtiva, dos más: por Albacete, Alicante y Xàtiva
     // por la costa de Tarragona hay que invertir la marcha en Cambrils (648,6 km; sin la regla de giro, 632,0), y los
     // dos que iban por Albacete a València ya no salen: giraban en la bifurcación de Albacete

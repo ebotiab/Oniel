@@ -1,0 +1,297 @@
+{
+  "line": {
+    "id": "madrid-guadalajara",
+    "name": "Línea convencional Madrid – Guadalajara",
+    "short_name": "200",
+    "sort_order": 86,
+    "zone": "madrid-castilla-la-mancha",
+    "mode": "ferrocarril",
+    "infrastructure_manager": "adif",
+    "gauge_mm": 1668,
+    "electrification": "3 kV CC",
+    "max_speed_kmh": 160,
+    "tracks": 2,
+    "reference_length_km": 54.433,
+    "pk_restarts": [
+      {
+        "node": "san-fernando-de-henares",
+        "pk_km": 18.3,
+        "pk_decreasing": false
+      }
+    ],
+    "status": "disponible",
+    "verification_source_id": "transportes-henares-traficos",
+    "description": "Desde Madrid-Chamartín la vía de contorno rodea la ciudad por el este. Pasa por Hortaleza y O’Donnell y se une en San Fernando a la línea que viene de Atocha por Vallecas. Los regionales siguen por el par de vías del norte hasta Alcalá de Henares. Allí vuelven a quedar dos vías hasta Guadalajara.\n\nLas obras al este de Guadalajara interrumpen los regionales de Madrid a Soria y los del valle del Jalón. Renfe presta el servicio de Soria por carretera. Para continuar en autobús hacia Zaragoza, el plan de transporte prevé el enlace en Guadalajara con los trenes de Cercanías.",
+    "geometry_source": {
+      "source_id": "adif-tramos-v68",
+      "parts": [
+        {
+          "adif_sections": [
+            "022000005",
+            "022000015",
+            "022000030",
+            "022000040",
+            "022000050",
+            "022000060",
+            "022000075",
+            "022000090",
+            "022000100",
+            "022000110"
+          ],
+          "from": [
+            -3.681719,
+            40.474281
+          ],
+          "source_id": "adif-tramos-v68",
+          "to": [
+            -3.1823248,
+            40.6442124
+          ],
+          "trim": true,
+          "file": "raw/adif/tramos_2026-12-16.geojson.gz"
+        }
+      ]
+    }
+  },
+  "operators": [
+    {
+      "id": "adif",
+      "name": "Adif / Adif Alta Velocidad",
+      "role": "administrador_infraestructura",
+      "source_id": "adif-mapa-red"
+    },
+    {
+      "id": "renfe",
+      "name": "Renfe Viajeros",
+      "role": "operador",
+      "source_id": "renfe-gtfs-av-ld-md"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "madrid-chamartin",
+      "name": "Madrid-Chamartín",
+      "kind": "estacion",
+      "position": {
+        "lon": -3.6822622,
+        "lat": 40.4720571
+      },
+      "shared": true,
+      "anchor_geometry": true
+    },
+    {
+      "id": "hortaleza",
+      "name": "Hortaleza",
+      "kind": "bifurcacion",
+      "adif_code": "98001",
+      "position": {
+        "lon": -3.65034727,
+        "lat": 40.48292818
+      },
+      "source_id": "adif-dependencias-henares",
+      "description": "La vía de contorno sale de Chamartín por el norte y gira en Hortaleza hacia el este de Madrid.",
+      "reference_pk_km": 3.8,
+      "rank": "secundario"
+    },
+    {
+      "id": "odonnell",
+      "name": "O’Donnell",
+      "kind": "referencia",
+      "adif_code": "98100",
+      "position": {
+        "lon": -3.58923862,
+        "lat": 40.44250268
+      },
+      "source_id": "adif-dependencias-henares",
+      "description": "En O’Donnell la línea gira al sur hacia la bifurcación de Vicálvaro-Mercancías y después toma dirección este para llegar a San Fernando.",
+      "reference_pk_km": 11,
+      "rank": "secundario"
+    },
+    {
+      "id": "san-fernando-de-henares",
+      "name": "San Fernando de Henares",
+      "kind": "bifurcacion",
+      "adif_code": "70101",
+      "position": {
+        "lon": -3.53402634,
+        "lat": 40.44266256
+      },
+      "source_id": "adif-dependencias-henares",
+      "description": "La vía de contorno llega al kilómetro 15,9. Desde este punto rige el kilometraje de la línea que viene de Atocha, que alcanza aquí el 18,3. Hasta Alcalá hay cuatro vías.",
+      "rank": "secundario"
+    },
+    {
+      "id": "torrejon-de-ardoz",
+      "name": "Torrejón de Ardoz",
+      "kind": "referencia",
+      "adif_code": "70102",
+      "position": {
+        "lon": -3.47990968,
+        "lat": 40.45472723
+      },
+      "source_id": "adif-dependencias-henares",
+      "description": "La línea sigue por la margen derecha del Henares. Desde Torrejón de Ardoz hacia Alcalá la velocidad máxima alcanza los 160 km/h.",
+      "reference_pk_km": 23,
+      "rank": "secundario"
+    },
+    {
+      "id": "alcala-de-henares",
+      "name": "Alcalá de Henares",
+      "kind": "estacion",
+      "adif_code": "70103",
+      "position": {
+        "lon": -3.36611208,
+        "lat": 40.48897868
+      },
+      "source_id": "adif-dependencias-henares",
+      "description": "En Alcalá de Henares termina el tramo de cuatro vías que comienza en San Fernando. Antes de las obras paraban aquí regionales de Madrid a Soria, Sigüenza y Arcos de Jalón.",
+      "reference_pk_km": 33.5
+    },
+    {
+      "id": "guadalajara",
+      "name": "Guadalajara",
+      "kind": "estacion",
+      "position": {
+        "lon": -3.18217988,
+        "lat": 40.6441293
+      },
+      "shared": true,
+      "anchor_geometry": true
+    }
+  ],
+  "connections": [],
+  "attribute_sections": [
+    {
+      "attribute": "tracks",
+      "from_node": "madrid-chamartin",
+      "to_node": "san-fernando-de-henares",
+      "value": 2,
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-17",
+      "note": "La 200 es de vía doble entre Chamartín y San Fernando."
+    },
+    {
+      "attribute": "tracks",
+      "from_node": "san-fernando-de-henares",
+      "to_node": "alcala-de-henares",
+      "value": 4,
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-17",
+      "note": "Adif clasifica los tramos 022000060 y 022000075 como vía cuádruple. El estudio de Transportes sitúa a los regionales en el par de vías del norte."
+    },
+    {
+      "attribute": "tracks",
+      "from_node": "alcala-de-henares",
+      "to_node": "guadalajara",
+      "value": 2,
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-17",
+      "note": "Desde Alcalá hasta Guadalajara hay vía doble."
+    },
+    {
+      "attribute": "gauge",
+      "from_node": "madrid-chamartin",
+      "to_node": "guadalajara",
+      "value": "iberico",
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-17",
+      "note": "Ancho ibérico en los diez tramos de la línea 200."
+    },
+    {
+      "attribute": "electrification",
+      "from_node": "madrid-chamartin",
+      "to_node": "guadalajara",
+      "value": "3 kV CC",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Mapa 3. Vía electrificada a 3 kV."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "madrid-chamartin",
+      "to_node": "hortaleza",
+      "value": 85,
+      "source_id": "transportes-henares-velocidades",
+      "checked_on": "2026-12-17",
+      "note": "El cuadro del anejo 6 da 85 km/h desde el kilómetro 2,9 hasta Hortaleza. La salida de Chamartín tiene límites menores."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "hortaleza",
+      "to_node": "odonnell",
+      "value": 120,
+      "source_id": "transportes-henares-velocidades",
+      "checked_on": "2026-12-17",
+      "note": "Cuadro del anejo 6. Máxima de los trenes tipo A y B entre los kilómetros 3,8 y 8,7. La velocidad se reduce al llegar a O’Donnell."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "odonnell",
+      "to_node": "san-fernando-de-henares",
+      "value": 100,
+      "source_id": "transportes-henares-velocidades",
+      "checked_on": "2026-12-17",
+      "note": "El cuadro del anejo 6 en ambos sentidos indica 100 km/h del kilómetro 13,7 al 15,2 y 70 km/h en la entrada a San Fernando. El texto resume el acceso a 90 km/h."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "san-fernando-de-henares",
+      "to_node": "torrejon-de-ardoz",
+      "value": 140,
+      "source_id": "transportes-henares-traficos",
+      "checked_on": "2026-12-17",
+      "note": "La tabla 5 del análisis funcional indica un intervalo de 120 a 140 km/h."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "torrejon-de-ardoz",
+      "to_node": "guadalajara",
+      "value": 160,
+      "source_id": "transportes-henares-traficos",
+      "checked_on": "2026-12-17",
+      "note": "La tabla 5 del análisis funcional indica máximas de 140 a 160 km/h entre Torrejón y Guadalajara."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "madrid-chamartin",
+      "to_node": "guadalajara",
+      "value": "bab",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Mapa 4. Bloqueo automático banalizado por la vía de contorno y en la salida de San Fernando hacia Guadalajara."
+    },
+    {
+      "attribute": "mando",
+      "from_node": "madrid-chamartin",
+      "to_node": "guadalajara",
+      "value": "ctc",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Mapa 4. Control de tráfico centralizado en la 200."
+    },
+    {
+      "attribute": "proteccion_tren",
+      "from_node": "madrid-chamartin",
+      "to_node": "guadalajara",
+      "value": "asfa",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Mapa 4. ASFA convencional."
+    }
+  ],
+  "corridor_filter": {
+    "description": "Los servicios de Media Distancia de Madrid a Soria y al Jalón están interrumpidos por obras. Las combinaciones con Cercanías quedan fuera de los horarios de la línea.",
+    "min_node_stops": 2
+  },
+  "stop_mappings": {
+    "17000": {
+      "node": "madrid-chamartin"
+    },
+    "70103": {
+      "node": "alcala-de-henares"
+    },
+    "70200": {
+      "node": "guadalajara"
+    }
+  }
+}
