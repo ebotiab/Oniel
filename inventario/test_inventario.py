@@ -13,7 +13,7 @@ import numpy as np
 from shapely import LineString, Point
 
 from catalogo import compare_catalogue
-from control import parallels, review_parts, scope_for
+from control import parallels, review_parts, scope_for, suspended_parts
 from cotejo import (
     LineGeometry,
     intervals,
@@ -24,7 +24,7 @@ from cotejo import (
     verify_release,
 )
 from ejes import corridors, read_table
-from horarios import DAYS, Call, Train, calendars, combine, national, seconds
+from horarios import DAYS, ROOT, Call, Train, calendars, combine, national, seconds
 from itinerarios import itinerary, ordered, read_rules
 from pertus import chain, export_connection
 from posiciones import positions, supported
@@ -342,11 +342,72 @@ class Infraestructura(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         codes = {s for rec in read_table("ejes") for s in rec["secuencia"].split()[::2]}
+        codes.update(
+            "50100 50102 04104 65422 65402 65312 65311 65300 65000 64100 60600 60500 60406".split()
+        )
         cls.network = Network.read(
-            codes | {"37200", "37700", "04040", "78400", "71801", "60000", "92102", "B4043"}
+            codes
+            | {
+                "50202",
+                "50413",
+                "73003",
+                "73100",
+                "37200",
+                "37700",
+                "04040",
+                "78400",
+                "71801",
+                "60000",
+                "92102",
+                "B4043",
+            }
         )
         cls.axes = corridors(cls.network)
         cls.rules = read_rules()
+
+    def test_transbordos_no_suman_trenes_y_terminan_en_los_puntos_del_aviso(self):
+        plans = list(read_table("suspensiones"))
+        rows = list(read_table("infraestructura-suspendida"))
+        sources = json.loads((ROOT / "fuentes.json").read_text())
+        today = date(2026, 12, 16)
+        held = suspended_parts(today, self.axes, plans, rows, sources)
+        for axis, a, b, group in [
+            ("400", "50500", "50202", "AV"),
+            ("402", "03100", "A5031", "MD"),
+            ("410", "50300", "56100", "MD"),
+        ]:
+            self.assertEqual(
+                {p for k, p, g in held if k == axis and g == group},
+                {leg.part.key for leg in self.axes[axis].cut(a, b)},
+            )
+        self.assertEqual(
+            {p for k, p, g in held if k == "400" and g == "MD"},
+            review_parts(self.axes["400"], "50202:A5030,A5031:50413"),
+        )
+        for when in (date(2026, 9, 5), date(2026, 12, 18)):
+            self.assertFalse(suspended_parts(when, self.axes, plans, rows[:5], sources))
+        with self.assertRaisesRegex(ValueError, "duplicada"):
+            suspended_parts(today, self.axes, plans, rows + rows[:1], sources)
+        with self.assertRaisesRegex(ValueError, "fuentes"):
+            suspended_parts(today, self.axes, plans, rows, {})
+
+    def test_almuradiel_en_ambos_sentidos_sin_bajar_a_andalucia(self):
+        for group, numbers, label in [
+            ("MD", "17000 18000 60400 50100 50102 50202", "MD"),
+            (
+                "IC",
+                "71801 04104 65422 65402 65312 65311 65300 65000 64100 60600 60500 60406 60400 50100 50102 50202",
+                "AV",
+            ),
+        ]:
+            codes = numbers.split()
+            forward, result = itinerary(self.axes, self.rules, group, codes, "renfe")
+            self.assertEqual(result, "asignado")
+            self.assertEqual(scope_for(group, forward), label)
+            self.assertEqual(forward[-1].destination, "50202")
+            self.assertNotIn("50300", {leg.origin for leg in forward})
+            reverse, _ = itinerary(self.axes, self.rules, group, codes[::-1], "renfe")
+            self.assertEqual(reverse, tuple(step.reverse() for step in reversed(forward)))
 
     def test_limites_de_una_ficha_y_orden_inverso(self):
         axis = self.axes["100"]

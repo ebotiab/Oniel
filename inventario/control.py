@@ -379,7 +379,37 @@ def review_parts(axis, limit):
     return keys
 
 
-def measure(axes, compared, seen, ambiguous):
+def suspended_parts(asof, axes, plans, intervals, sources):
+    """Vía temporalmente sin el servicio en ambos sentidos, sin añadir trenes al calendario."""
+    by_id = {item["tramo"]: item for item in plans}
+    evidence = {}
+    for row in intervals:
+        plan = by_id[row["plan"]]
+        start = date.fromisoformat(plan["inicio"])
+        review = date.fromisoformat(plan["revisión"])
+        refs = row["referencia"].split()
+        if (
+            review < start
+            or not refs
+            or not set(refs) <= set(plan["referencia"].split())
+            or any(not sources.get(r, {}).get("origen") for r in refs)
+        ):
+            raise ValueError(f"Faltan fuentes para el plan de {row['plan']}")
+        axis, scope = axes[row["eje"]], row["ámbito"]
+        if scope not in axis.scope.split("+"):
+            raise ValueError(f"Ámbito de suspensión ajeno al eje {axis.key}")
+        if not start <= asof <= review:
+            continue
+        for leg in axis.cut(row["de"], row["a"]):
+            key = axis.key, leg.part.key, scope
+            if key in evidence:
+                raise ValueError(f"Suspensión duplicada en {key}")
+            evidence[key] = row
+    return evidence
+
+
+def measure(axes, compared, seen, ambiguous, suspended=None):
+    suspended = suspended or {}
     validated = {}
     for review in read_table("revisiones"):
         key = review["eje"]
@@ -396,6 +426,7 @@ def measure(axes, compared, seen, ambiguous):
         part = f"{x['sección']}:{x['desde']}-{x['hasta']}"
         reviewed, extent = validated.get(key, ((), set()))
         accounted = []
+        x["suspendido"] = []
         # En un haz paralelo la proximidad por sí sola puede contar dos veces
         # la misma plataforma o atribuir una vía de otro ancho a este servicio.
         x["tramos_con_iguales_extremos"] = ambiguous.get(x["sección"], [])
@@ -411,7 +442,14 @@ def measure(axes, compared, seen, ambiguous):
             ):
                 continue
             directions = {d for group, d in seen[part] if scope in group.split("+")}
-            if directions == {-1, 1}:
+            held = (key, part, scope) in suspended
+            if held and directions:
+                raise ValueError(
+                    f"Hay trenes en un tramo declarado sin servicio en {key} {part} {scope}"
+                )
+            if directions == {-1, 1} or held:
+                if held:
+                    x["suspendido"].append(scope)
                 checked[scope].extend(x["intervalos"])
                 accounted.append(scope)
         x["contrastado"] = accounted
@@ -465,7 +503,30 @@ def compare(path, asof, output, material, *, local=False):
     same_ends = parallels(g)
     pairs = parallel_rules(g.sections, same_ends, links)
     results = contrast(axes, manifest, links, identified, pairs, g.sections)
-    totals = measure(axes, results, seen, same_ends)
+    held = suspended_parts(
+        asof, axes, read_table("suspensiones"), read_table("infraestructura-suspendida"), records
+    )
+    totals = measure(axes, results, seen, same_ends, held)
+    table(
+        output,
+        "suspendidos",
+        "eje tramo ámbito servicio referencias metros_contrastados fichas",
+        (
+            (
+                x["eje"],
+                part,
+                scope,
+                notice["servicio"],
+                notice["referencia"],
+                x["medidos"] if scope in x["suspendido"] else 0,
+                " ".join(sorted(x["referencias"])),
+            )
+            for x in results
+            for part in [f"{x['sección']}:{x['desde']}-{x['hasta']}"]
+            for scope in ("AV", "MD")
+            if (notice := held.get((x["eje"], part, scope)))
+        ),
+    )
     dump(output, "paralelas", [x for x in results if (x["eje"], x["sección"]) in pairs])
     bypart = defaultdict(list)
     ids = set()
