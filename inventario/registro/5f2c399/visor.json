@@ -1,0 +1,181 @@
+{
+  "commit": "5f2c399cbdd4724ccdf7612f9b1f66b79d5cc123",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-17T12:57:09+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-17T11:59:03.952Z",
+    "fin": "2026-12-17T12:00:20.905Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 2657,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/miraflores-tardienta-lleida",
+        "identificador": "esquema",
+        "t": 1945,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/lav-zaragoza-huesca",
+        "identificador": "esquema",
+        "t": 1817,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/lav-zaragoza-huesca:tardienta:huesca",
+        "identificador": "lista-servicios",
+        "t": 9296,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/miraflores-tardienta-lleida:tardienta:granen",
+        "identificador": "lista-servicios",
+        "t": 6169,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/miraflores-tardienta-lleida:binefar:almacelles",
+        "identificador": "lista-servicios",
+        "t": 2586,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/",
+        "identificador": "mapa",
+        "t": 1641,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/zaragoza-delicias/huesca",
+        "identificador": "recorrido",
+        "t": 2118,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/lav-zaragoza-huesca:tardienta:huesca/cierre/2026-12-18/06:20-06:40",
+        "identificador": "sim-resultado",
+        "t": 5865,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/miraflores-tardienta-lleida:tardienta:granen/cierre/2027-01-07/06:30-07:30",
+        "identificador": "sim-resultado",
+        "t": 13061,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 6,
+      "tiles.openfreemap.org net::ERR_ABORTED": 9
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 84
+  },
+  "movil": {
+    "inicio": "2026-12-17T12:00:20.995Z",
+    "fin": "2026-12-17T12:01:47.404Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 915,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/miraflores-tardienta-lleida",
+        "identificador": "esquema",
+        "t": 1769,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/lav-zaragoza-huesca",
+        "identificador": "esquema",
+        "t": 2296,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/lav-zaragoza-huesca:tardienta:huesca",
+        "identificador": "lista-servicios",
+        "t": 5315,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/miraflores-tardienta-lleida:tardienta:granen",
+        "identificador": "lista-servicios",
+        "t": 6118,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/miraflores-tardienta-lleida:binefar:almacelles",
+        "identificador": "lista-servicios",
+        "t": 8452,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/",
+        "identificador": "mapa",
+        "t": 1719,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/zaragoza-delicias/huesca",
+        "identificador": "recorrido",
+        "t": 1779,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/lav-zaragoza-huesca:tardienta:huesca/cierre/2026-12-18/06:20-06:40",
+        "identificador": "sim-resultado",
+        "t": 9094,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/miraflores-tardienta-lleida:tardienta:granen/cierre/2027-01-07/06:30-07:30",
+        "identificador": "sim-resultado",
+        "t": 13065,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 1,
+      "tiles.openfreemap.org net::ERR_ABORTED": 2
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 67
+  }
+}

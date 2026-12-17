@@ -1,8 +1,8 @@
 # Tiempo de las entregas y alcance de la previsión
 
-## Corte del 17 de diciembre de 2026 a las 11:29 en Madrid
+## Corte del 17 de diciembre de 2026 a las 13:01 en Madrid
 
-Para el trabajo identificado, si se pueden agrupar las entregas previstas, la estimación provisional es **de 59 a 160 horas naturales**, aproximadamente del **19 al 24 de diciembre** si se mantiene la actividad seguida y se dispone de las fuentes. La confianza es baja. No hay fecha de cierre nacional. Faltan, entre otros datos, horarios reutilizables para Ouigo desde el 13/12. También siguen abiertos el contraste de los regionales autonómicos, los accesos paralelos, los horarios de frontera y la conciliación de la red métrica.
+Para el trabajo identificado, si se pueden agrupar las entregas previstas, la estimación provisional es **de 57 a 155 horas naturales**, aproximadamente del **19 al 24 de diciembre** si se mantiene la actividad seguida y se dispone de las fuentes. La confianza es baja. No hay fecha de cierre nacional. Faltan, entre otros datos, horarios reutilizables para Ouigo desde el 13/12. También siguen abiertos el contraste de los regionales autonómicos, los accesos paralelos, los horarios de frontera y la conciliación de la red métrica.
 
 ### Muestra
 
@@ -12,20 +12,20 @@ Para el trabajo identificado, si se pueden agrupar las entregas previstas, la es
 
 ### Hipótesis de trabajo
 
-Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se cruzan los [ejes sin correspondencia](revision-27/ejes.tsv) y las [familias de recorridos](preparacion-9/familias.tsv). Se comprueba que cada eje pendiente aparezca una sola vez. La suma incluye el proceso de revisión, asignación, preparación, pruebas, CI, despliegue y verificación. Es un intervalo de planificación. No es un intervalo estadístico ni una fecha de cierre garantizada.
+Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se cruzan los [ejes sin correspondencia](revision-28/ejes.tsv) y las [familias de recorridos](preparacion-10/familias.tsv). Se comprueba que cada eje pendiente aparezca una sola vez. La suma incluye el proceso de revisión, asignación, preparación, pruebas, CI, despliegue y verificación. Es un intervalo de planificación. No es un intervalo estadístico ni una fecha de cierre garantizada.
 
 | Trabajo pendiente | Unidades | Minutos por unidad | Base de cálculo |
 |---|---:|---:|---|
 | Ramales y accesos con hasta tres tramos | 5 | 42–135 | Turno de datos y tiempo desde la primera investigación del doble ramal #395 |
 | Corredores con 4 a 20 tramos | 12 | 55–135 | Intervalo con repetición de CI de #389 y preparación completa de #395 |
 | Más de 20 tramos, otros gestores, fronteras, cambios de ancho o geometría pendiente | 13 | 100–270 | Desde #343 hasta dos trabajos con el tiempo total de #395 |
-| Prolongaciones de corredores con parte ya cargada | 7 | 100–270 | Comprobación de enlaces, estaciones y patrones en tramos extensos |
-| Revisiones de lo publicado, por zonas | 5 | 44–132 | Mediana de los 23 últimos intervalos de datos y tiempo de #366 sin solapar |
-| Calendarios, desvíos y reaperturas | 2 | 44–132 | #348 y #396 |
+| Prolongaciones de corredores con parte ya cargada | 6 | 100–270 | Comprobación de enlaces, estaciones y patrones en tramos extensos |
+| Revisiones de lo publicado, por zonas | 5 | 45–132 | Mediana de los 24 últimos intervalos de datos y tiempo de #366 sin solapar |
+| Calendarios, desvíos y reaperturas | 2 | 45–132 | #348 y #396 |
 | Contraste y carga autonómica adicional | 3 | 100–270 | #367, #375 y #376 |
 | Auditoría final y repetición del contraste | 1 | 73–132 | Prueba del conjunto y comprobación de producción |
 
-En total son 3.551–9.561 minutos. El cálculo anterior descontaba únicamente las pruebas y la espera hasta el despliegue. Ahora se cuentan trabajos completos por familia y se mide la cadencia con preparación simultánea. No se vuelve a descontar el tiempo de CI, las pruebas o el ahorro del exportador. La parte baja exige una preparación adelantada y que los recorridos afines puedan compartir controles. Para los casos complejos sin muestra nueva se mantiene un mínimo de 100 minutos. En el extremo alto se reservan dos ciclos completos y puede ser necesario dividir algún grupo. Si aparecen servicios, discrepancias o accesos nuevos se recalculará su efecto.
+En total son 3.458–9.291 minutos. El cálculo anterior descontaba únicamente las pruebas y la espera hasta el despliegue. Ahora se cuentan trabajos completos por familia y se mide la cadencia con preparación simultánea. No se vuelve a descontar el tiempo de CI, las pruebas o el ahorro del exportador. La parte baja exige una preparación adelantada y que los recorridos afines puedan compartir controles. Para los casos complejos sin muestra nueva se mantiene un mínimo de 100 minutos. En el extremo alto se reservan dos ciclos completos y puede ser necesario dividir algún grupo. Si aparecen servicios, discrepancias o accesos nuevos se recalculará su efecto.
 
 ### Entregas compartidas
 
@@ -224,3 +224,9 @@ La 200 por Valls y la 230 salen juntas de las familias sin correspondencia. Qued
 Desde las 08:29:06 hasta la [verificación en el visor](b627ddd/visor.json) a las 11:29:02 transcurrieron 179 min 56 s. El turno de datos empezó a las 10:34:12 y duró 54 min 50 s. La [PR #456](https://github.com/ebotiab/Oniel/pull/456) se abrió a las 11:04:07 y se fusionó a las 11:16:37. El [CI](https://github.com/ebotiab/Oniel/actions/runs/50027247562) y la fusión llevaron 12 min 30 s. El despliegue y su verificación ocuparon 12 min 25 s.
 
 Van 47 entregas verificadas. La mediana desde la apertura de la PR es de 19 min 47 s en 37 ciclos de servidor. Entre entregas de datos hubo 23 intervalos con una mediana de 44 min 11 s. Quedan 46 ejes sin correspondencia en 30 grupos de trabajo y 7 ampliaciones de ejes con una parte ya contrastada. La 210 queda cubierta hasta Reus desde Miraflores. En la 200 se comprueba primero el túnel. La continuación desde Miraflores hasta Lleida por Monzón continúa en las ampliaciones de ejes parciales. El horario completo de enero y la publicación de Ouigo siguen sin fecha confirmada.
+
+### La vía convencional por Monzón y el enlace con Huesca
+
+Desde las 10:33:08 hasta la [verificación en el visor](5f2c399/visor.json) a las 13:01:47 transcurrieron 148 min 39 s. El turno de datos empezó a las 11:29:23 y duró 92 min 24 s. La [PR #459](https://github.com/ebotiab/Oniel/pull/459) se abrió a las 11:36:35 y se fusionó a las 11:58:33. El [CI](https://github.com/ebotiab/Oniel/actions/runs/50034935451) y la fusión llevaron 21 min 58 s. El despliegue y su verificación ocuparon 63 min 14 s. El primer [CI](https://github.com/ebotiab/Oniel/actions/runs/50033150552) detectó que los recorridos por Caspe y Monzón desplazaban la vuelta por Atocha fuera de las doce primeras opciones. Se conservó la comprobación de Atocha al limitar los cambios de línea y se añadieron los dos rodeos. El tiempo incluye los dos ciclos, la investigación del 503 y la [corrección del cierre](https://github.com/ebotiab/Oniel/pull/462). El primer despliegue pasó Logfire y se comprobó el mapa el 17 a las 12:21. Al simular un cierre se superaban 30 segundos. Se repitió la prueba en las dos pantallas tras la segunda fusión. Se incluyen ambos tiempos individuales y un único intervalo de datos para no sumar periodos solapados. La preparación previa y las pruebas en paralelo permitieron abrir la PR a los 7 min 12 s de tomar el turno de datos. Para la de Caspe hicieron falta 29 min 55 s. La diferencia de 22 min 43 s se refiere a ese intervalo y no a toda la investigación de cada corredor.
+
+Van 49 entregas verificadas. La mediana desde la apertura de la PR es de 19 min 47 s en 39 ciclos de servidor. Entre entregas de datos hubo 24 intervalos con una mediana de 44 min 36 s. Quedan 46 ejes sin correspondencia en 30 grupos de trabajo y 6 ampliaciones de ejes con una parte ya contrastada. Al comprobar el tramo entre Miraflores y Lleida se retira la ampliación de la 200 por Aragón de las pendientes. El calendario de Les Borges entra en el siguiente turno. El final de la revisión de Ouigo depende de la publicación de horarios reutilizables.
