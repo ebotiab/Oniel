@@ -35,6 +35,33 @@ test.describe('Grafo de rutas en el cliente', () => {
     }
   })
 
+  test('dos enlaces comparten un brazo y solo uno permite invertir la marcha en la estación', () => {
+    for (const orden of [['BC', 'BD'], ['BD', 'BC']]) {
+      const ids = ['AB', 'AC', 'AD', ...orden]
+      const lines = ids.map((id) => ({
+        ...red.lines[0]!, id, name: id, bypass_of: null, link_towards: null,
+        link_of: orden.includes(id) ? 'A' + id[1]! : null, link_reversal_at: id === 'BC' ? 'A' : null,
+      }))
+      const nodes = ids.flatMap((line_id) => [line_id[0]!, line_id[1]!].map((id, km) => ({
+        ...red.nodes[0]!, id, name: id, line_id, km, kind: 'estacion' as const,
+      })))
+      const segments = ids.map((id) => ({
+        ...red.segments[0]!, id, line_id: id, from_node_id: id[0]!, to_node_id: id[1]!, length_km: 1,
+      }))
+      const g = buildGraph({ lines, nodes, segments })
+      for (const [a, b] of [['B', 'C'], ['C', 'B']] as const) {
+        const rutas = findRoutes(g, a, b)
+        expect(rutas.map((r) => r.node_ids)).toEqual([[a, b], [a, 'A', b]])
+        expect(rutas.map((r) => r.reverse_node_ids)).toEqual([[], ['A']])
+        expect(findRoutes(g, a, b, closureScenario('BC'))).toEqual([rutas[1]])
+      }
+      for (const [a, b] of [['B', 'D'], ['D', 'B']] as const) {
+        expect(findRoutes(g, a, b).map((r) => r.segment_ids)).toEqual([['BD']])
+        expect(findRoutes(g, a, b, closureScenario('BD'))).toEqual([])
+      }
+    }
+  })
+
   test('el límite incluye empates y respeta el orden aunque los enlaces entren al revés', () => {
     const longitudes = [1, 1.2, 2, 2, 2.01, ...Array<number>(11).fill(3)]
     const vias = longitudes.map((_, i) => 'v' + String(i).padStart(2, '0'))

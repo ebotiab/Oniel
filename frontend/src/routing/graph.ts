@@ -72,12 +72,12 @@ export interface Graph {
    */
   turns: Turns
   /**
-   * De cada tramo que es lado del triángulo de un enlace, de qué enlace y qué lado: el enlace (0) y
+   * Un tramo puede pertenecer a varios triángulos. Para cada enlace se distingue el enlace (0) y
    * el trecho de cada una de las dos líneas desde un extremo del enlace hasta el nodo en el que se
    * juntan. Las vías de un triángulo así no dejan doblar sus esquinas: de un lado a otro solo se
    * pasa invirtiendo la marcha en la estación declarada para esos dos brazos.
    */
-  linkSides: Map<string, readonly [string, number]>
+  linkSides: Map<string, Map<string, number>>
   adjacent: Map<string, Edge[]>
 }
 
@@ -122,7 +122,12 @@ function makeGraph(
 
 /** Los lados del triángulo de cada enlace, con la misma regla que el servidor (`Graph.link_sides`). */
 function linkSides(edges: Edge[], lineKm: Graph['lineKm'], bypassOf: Graph['bypassOf'], linkOf: Graph['linkOf'], linkTowards: Graph['linkTowards']): Graph['linkSides'] {
-  const sides = new Map<string, readonly [string, number]>()
+  const sides: Graph['linkSides'] = new Map()
+  function add(id: string, link: string, side: number) {
+    let byLink = sides.get(id)
+    if (!byLink) sides.set(id, (byLink = new Map()))
+    byLink.set(link, side)
+  }
   for (const [lineId, parent] of linkOf) {
     const own = lineKm.get(lineId)
     const onParent = lineKm.get(parent)
@@ -137,8 +142,8 @@ function linkSides(edges: Edge[], lineKm: Graph['lineKm'], bypassOf: Graph['bypa
     if (towards) {
       for (const edge of edges) {
         if (edge.a !== join && edge.b !== join) continue
-        if (edge.line_id === lineId) sides.set(edge.id, [lineId, 0])
-        if (edge.line_id === parent && edge.a !== towards && edge.b !== towards) sides.set(edge.id, [lineId, 1])
+        if (edge.line_id === lineId) add(edge.id, lineId, 0)
+        if (edge.line_id === parent && edge.a !== towards && edge.b !== towards) add(edge.id, lineId, 1)
       }
       continue
     }
@@ -153,7 +158,7 @@ function linkSides(edges: Edge[], lineKm: Graph['lineKm'], bypassOf: Graph['bypa
       }
     }
     if (best === null) continue
-    for (const edge of edges) if (edge.line_id === lineId) sides.set(edge.id, [lineId, 0])
+    for (const edge of edges) if (edge.line_id === lineId) add(edge.id, lineId, 0)
     const others: [string, string, string][] = [
       [best.other, far, best.apex],
       [parent, best.apex, join],
@@ -165,7 +170,7 @@ function linkSides(edges: Edge[], lineKm: Graph['lineKm'], bypassOf: Graph['bypa
         if (edge.line_id !== side || !km.has(edge.a) || !km.has(edge.b)) continue
         const [near, beyond] = [Math.min(km.get(edge.a)!, km.get(edge.b)!), Math.max(km.get(edge.a)!, km.get(edge.b)!)]
         // Los extremos vienen del mismo kilometraje, también si hay un tramo corto junto a la aguja.
-        if (lo <= near && beyond <= hi) sides.set(edge.id, [lineId, i + 1])
+        if (lo <= near && beyond <= hi) add(edge.id, lineId, i + 1)
       }
     })
   }
@@ -262,9 +267,15 @@ function mustReverse(graph: Graph, node: string, previous: Edge, edge: Edge): bo
 function linkTurn(graph: Graph, node: string, previous: Edge, edge: Edge): 'blocked' | 'reversal' | null {
   const first = graph.linkSides.get(previous.id)
   const second = graph.linkSides.get(edge.id)
-  if (!first || !second || first[0] !== second[0] || first[1] === second[1]) return null
-  if (first[1] !== 0 && second[1] !== 0 && graph.linkReversalAt.get(first[0]) === node && graph.nodes.get(node)?.kind === 'estacion') return 'reversal'
-  return 'blocked'
+  if (!first || !second) return null
+  let reversal = false
+  for (const [link, before] of first) {
+    const after = second.get(link)
+    if (after === undefined || before === after) continue
+    if (before === 0 || after === 0 || graph.linkReversalAt.get(link) !== node || graph.nodes.get(node)?.kind !== 'estacion') return 'blocked'
+    reversal = true
+  }
+  return reversal ? 'reversal' : null
 }
 
 /** El orden del servidor: la longitud y, a igualdad, la lista de tramos. */
@@ -643,8 +654,8 @@ function stationArms(graph: Graph, own: Step[], direct: Step[]): boolean {
   const link = direct[0]?.[0].line_id
   if (!link || !graph.linkReversalAt.has(link) || !direct.every(([edge]) => edge.line_id === link)) return false
   const onArm = ([edge]: Step) => {
-    const side = graph.linkSides.get(edge.id)
-    return side?.[0] === link && side[1] !== 0
+    const side = graph.linkSides.get(edge.id)?.get(link)
+    return side === 1 || side === 2
   }
   return own.every(onArm) && new Set(own.map(([edge]) => edge.id)).size === own.length && own.some(([edge, at], i) => {
     const after = own[i + 1]?.[0]
