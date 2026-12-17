@@ -305,3 +305,16 @@ El [contraste de los regionales](registro/desvios-2026-12-17-0013.tsv) conserva 
 Para los días anteriores se usa también el [archivo de renfe-tracker](https://github.com/EdenRochmanSharabi/renfe-tracker/blob/c8b5cdee115e9f587f3c010facaec4dfb58cac79/README.md) de datos abiertos de Renfe Viajeros (CC BY 4.0). Es una copia de terceros. De cada captura se conserva el campo `f` y las ocho primeras columnas de `tr` del tren estudiado. Las huellas del original y de la selección figuran en [fuentes.json](fuentes.json). La hora del nombre de archivo está en UTC. Se contrasta la época de la columna octava con el horario de salida en Madrid. La 276 queda identificada en el 17050 del 15 y en el 18096 del 15 al pasar la medianoche. La posición del 15032 del 16 a las 13:45 deja otras dos vías a menos de diez metros y no se acepta por sí sola.
 
 `control.py` regenera las observaciones. Para este corte se filtran por los ocho números de `VILAFRANCA` en `posiciones.py`. Ninguna posición extiende el horario ni prueba por sí sola el paso de otro tren u otra fecha.
+
+### Cambios de Renfe del 17 de diciembre
+
+El [contraste de las ediciones del 16 y del 17](registro/ediciones-renfe-2026-12-17.json) comprueba los calendarios, las excepciones y todas las paradas antes de reunir las ofertas solapadas de un tren. Se compara por número y fecha de salida, producto, segundos y permisos de subida y bajada. Se conserva la multiplicidad de los fragmentos. Un cambio de identificador de viaje por sí solo no modifica la comparación. Las 206 altas, 136 bajas y 283 modificaciones son diferencias en la oferta original. Las bajas anteriores al 17 van separadas y se conserva el histórico. El primer y el último día presentes en el ZIP no garantizan una oferta diaria completa entre ellos.
+
+Para repetirlo desde el inventario se usa el ZIP oficial fechado de [#422](https://github.com/ebotiab/Oniel/issues/422) con la huella de la segunda edición del informe.
+
+```sh
+uv run --locked python ediciones_renfe.py \
+  ../backend/data/raw/renfe/google_transit_av_ld_md_2026-12-16.zip \
+  ../backend/data/raw/renfe/google_transit_av_ld_md_2026-12-17.zip \
+  --desde 2026-12-17
+```

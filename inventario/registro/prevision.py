@@ -73,7 +73,7 @@ def estimate() -> None:
         ("Corredores medios", groups["media"], 55, gross),
         ("Corredores complejos", groups["compleja"], 100, 2 * gross),
         ("Revisiones", 9, cadence, 132),
-        ("Horarios e incidencias", 4, cadence, 132),
+        ("Horarios e incidencias", 5, cadence, 132),
         ("Otros operadores", 3, 100, 2 * gross),
         ("Auditoría", 1, 73, 132),
     ]

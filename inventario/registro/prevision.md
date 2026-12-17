@@ -1,8 +1,8 @@
 # Tiempo de las entregas y alcance de la previsión
 
-## Corte del 17 de diciembre de 2026 a las 00:56 en Madrid
+## Corte del 17 de diciembre de 2026 a las 01:11 en Madrid
 
-Para el trabajo identificado, si se pueden agrupar las entregas previstas, la estimación provisional es **de 55 a 155 horas naturales**, aproximadamente del **19 al 23 de diciembre** si se mantiene la actividad seguida y se dispone de las fuentes. La confianza es baja. No hay fecha de cierre nacional. Faltan, entre otros datos, horarios reutilizables para Ouigo desde el 13/12. También siguen abiertos el contraste de los regionales autonómicos, los accesos paralelos, los horarios de frontera y la conciliación de la red métrica.
+Para el trabajo identificado, si se pueden agrupar las entregas previstas, la estimación provisional es **de 56 a 157 horas naturales**, aproximadamente del **19 al 23 de diciembre** si se mantiene la actividad seguida y se dispone de las fuentes. La confianza es baja. No hay fecha de cierre nacional. Faltan, entre otros datos, horarios reutilizables para Ouigo desde el 13/12. También siguen abiertos el contraste de los regionales autonómicos, los accesos paralelos, los horarios de frontera y la conciliación de la red métrica.
 
 ### Muestra
 
@@ -20,11 +20,11 @@ Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se 
 | Corredores con 4 a 20 tramos | 14 | 55–135 | Intervalo con repetición de CI de #389 y preparación completa de #395 |
 | Más de 20 tramos, otros gestores, fronteras, cambios de ancho o geometría pendiente | 14 | 100–270 | Desde #343 hasta dos trabajos con el tiempo total de #395 |
 | Revisiones de lo publicado, por zonas | 9 | 39–132 | Mediana de los once últimos intervalos de datos y tiempo de #366 sin solapar |
-| Calendarios, desvíos y reaperturas | 4 | 39–132 | #348, #394, #396 y #415 |
+| Calendarios, desvíos y reaperturas | 5 | 39–132 | #348, #394, #396, #415 y #422 |
 | Contraste y carga autonómica adicional | 3 | 100–270 | #367, #375 y #376 |
 | Auditoría final y repetición del contraste | 1 | 73–132 | Prueba del conjunto y comprobación de producción |
 
-En total son 3.344–9.273 minutos. El cálculo anterior descontaba únicamente las pruebas y la espera hasta el despliegue. Ahora se cuentan trabajos completos por familia y se mide la cadencia con preparación simultánea. No se vuelve a descontar el tiempo de CI, las pruebas o el ahorro del exportador. La parte baja exige una preparación adelantada y que los recorridos afines puedan compartir controles. Para los casos complejos sin muestra nueva se mantiene un mínimo de 100 minutos. En el extremo alto se reservan dos ciclos completos y puede ser necesario dividir algún grupo. Si aparecen servicios, discrepancias o accesos nuevos se recalculará su efecto.
+En total son 3.383–9.405 minutos. El cálculo anterior descontaba únicamente las pruebas y la espera hasta el despliegue. Ahora se cuentan trabajos completos por familia y se mide la cadencia con preparación simultánea. No se vuelve a descontar el tiempo de CI, las pruebas o el ahorro del exportador. La parte baja exige una preparación adelantada y que los recorridos afines puedan compartir controles. Para los casos complejos sin muestra nueva se mantiene un mínimo de 100 minutos. En el extremo alto se reservan dos ciclos completos y puede ser necesario dividir algún grupo. Si aparecen servicios, discrepancias o accesos nuevos se recalculará su efecto.
 
 ### Entregas compartidas
 
@@ -96,3 +96,7 @@ Se han medido 27 entregas de la sesión. En los 21 ciclos de servidor la mediana
 ### Comparador al cambiar de día
 
 La [PR #420](https://github.com/ebotiab/Oniel/pull/420) se inició a las 00:45:43 del 17/12 y se abrió a las 00:55:53. La fusión quedó registrada a las 01:07:24 y [la comprobación en producción](b73b7cc/medianoche.json) a las 01:08:40. Se verificaron los dos sentidos y las dos pantallas. Son 22 min 57 s de trabajo y 12 min 47 s desde la apertura. Es la entrega 28 de la sesión. Al ser exclusiva del visor y prepararse a la vez que la 240, se mantienen los 21 ciclos de servidor y los once intervalos de datos. No cambia la proyección.
+
+### Nueva edición de Renfe
+
+A las 01:09 del 17/12 ha cambiado el [fichero de Renfe](https://ssl.renfe.com/gtransit/Fichero_AV_LD/google_transit.zip). Se añade una intervención sobre horarios en [#422](https://github.com/ebotiab/Oniel/issues/422). Las ediciones del 16 y el 17 difieren en 625 pares de número y día desde el 17 de diciembre. Los cambios de identificador de viaje sin diferencias en número, producto, paradas, segundos ni permisos se cuentan aparte. El contraste del nuevo fichero ya se puede preparar al tiempo que se verifica la 240. Se estima su turno de datos con la misma referencia de 39 a 132 minutos que las otras revisiones de horarios. No se vuelve a sumar la investigación previa. La mejora de rendimiento de [#421](https://github.com/ebotiab/Oniel/issues/421) está en ensayo. Todavía no se descuenta un ahorro de tiempo por ella.
