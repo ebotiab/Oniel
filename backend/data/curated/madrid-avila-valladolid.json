@@ -451,52 +451,7 @@
       "note": "Vías principales del recorrido representado, contrastadas en el mapa 3 de la Declaración sobre la Red 2026; las excepciones y los trechos inferiores a la resolución de nodos se documentan en docs/datos.md."
     }
   ],
-  "connections": [
-    {
-      "id": "conv-valladolid-venta-de-banos",
-      "node_id": "valladolid-campo-grande",
-      "name": "Línea convencional Valladolid – Venta de Baños – Burgos",
-      "towards": "Venta de Baños y Burgos",
-      "to_node_id": "burgos-rosa-manzano",
-      "towards_back": "Venta de Baños y Valladolid",
-      "official_name": "Línea Madrid – Hendaya",
-      "status": "no_cargada",
-      "sketch": [
-        [
-          -4.7269507,
-          41.6421265
-        ],
-        [
-          -4.651294,
-          41.737276
-        ],
-        [
-          -4.541216,
-          41.87048
-        ],
-        [
-          -4.495844,
-          41.91736
-        ],
-        [
-          -4.432114,
-          41.976561
-        ],
-        [
-          -4.19858,
-          42.079974
-        ],
-        [
-          -3.999396,
-          42.215717
-        ],
-        [
-          -3.666334,
-          42.371196
-        ]
-      ]
-    }
-  ],
+  "connections": [],
   "stop_mappings": {
     "17000": {
       "node": "madrid-chamartin"
@@ -1023,56 +978,130 @@
     "10610": {
       "exits": [
         "valladolid-campo-grande"
+      ],
+      "via": [
+        {
+          "line": "valladolid-burgos",
+          "node": "valladolid-campo-grande"
+        }
       ]
     },
     "10602": {
       "exits": [
         "valladolid-campo-grande"
+      ],
+      "via": [
+        {
+          "line": "valladolid-burgos",
+          "node": "valladolid-campo-grande"
+        }
       ]
     },
     "10603": {
       "exits": [
         "valladolid-campo-grande"
+      ],
+      "via": [
+        {
+          "line": "valladolid-burgos",
+          "node": "valladolid-campo-grande"
+        }
       ]
     },
     "10604": {
       "exits": [
         "valladolid-campo-grande"
+      ],
+      "via": [
+        {
+          "line": "valladolid-burgos",
+          "node": "valladolid-campo-grande"
+        }
       ]
     },
     "10605": {
       "exits": [
         "valladolid-campo-grande"
+      ],
+      "via": [
+        {
+          "line": "valladolid-burgos",
+          "node": "valladolid-campo-grande"
+        }
       ]
     },
     "11000": {
       "exits": [
         "valladolid-campo-grande"
+      ],
+      "via": [
+        {
+          "line": "valladolid-burgos",
+          "node": "valladolid-campo-grande"
+        }
       ]
     },
     "11004": {
       "exits": [
         "valladolid-campo-grande"
+      ],
+      "via": [
+        {
+          "line": "valladolid-burgos",
+          "node": "valladolid-campo-grande"
+        }
       ]
     },
     "11006": {
       "exits": [
         "valladolid-campo-grande"
+      ],
+      "via": [
+        {
+          "line": "valladolid-burgos",
+          "node": "valladolid-campo-grande"
+        }
       ]
     },
     "11009": {
       "exits": [
         "valladolid-campo-grande"
+      ],
+      "via": [
+        {
+          "line": "valladolid-burgos",
+          "node": "valladolid-campo-grande"
+        }
       ]
     },
     "11109": {
       "exits": [
         "valladolid-campo-grande"
+      ],
+      "via": [
+        {
+          "line": "valladolid-burgos",
+          "node": "valladolid-campo-grande"
+        },
+        {
+          "line": "burgos-miranda-vitoria",
+          "node": "burgos-rosa-manzano"
+        }
       ]
     },
     "11111": {
       "exits": [
         "valladolid-campo-grande"
+      ],
+      "via": [
+        {
+          "line": "valladolid-burgos",
+          "node": "valladolid-campo-grande"
+        },
+        {
+          "line": "burgos-miranda-vitoria",
+          "node": "burgos-rosa-manzano"
+        }
       ]
     },
     "11210": {
@@ -1081,12 +1110,8 @@
       ],
       "via": [
         {
-          "line": "lav-valladolid-leon",
+          "line": "valladolid-burgos",
           "node": "valladolid-campo-grande"
-        },
-        {
-          "line": "lav-venta-de-banos-burgos",
-          "node": "bif-venta-de-banos"
         },
         {
           "line": "burgos-miranda-vitoria",
@@ -1104,12 +1129,8 @@
       ],
       "via": [
         {
-          "line": "lav-valladolid-leon",
+          "line": "valladolid-burgos",
           "node": "valladolid-campo-grande"
-        },
-        {
-          "line": "lav-venta-de-banos-burgos",
-          "node": "bif-venta-de-banos"
         },
         {
           "line": "burgos-miranda-vitoria",
@@ -1127,12 +1148,8 @@
       ],
       "via": [
         {
-          "line": "lav-valladolid-leon",
+          "line": "valladolid-burgos",
           "node": "valladolid-campo-grande"
-        },
-        {
-          "line": "lav-venta-de-banos-burgos",
-          "node": "bif-venta-de-banos"
         },
         {
           "line": "burgos-miranda-vitoria",
@@ -1150,12 +1167,8 @@
       ],
       "via": [
         {
-          "line": "lav-valladolid-leon",
+          "line": "valladolid-burgos",
           "node": "valladolid-campo-grande"
-        },
-        {
-          "line": "lav-venta-de-banos-burgos",
-          "node": "bif-venta-de-banos"
         },
         {
           "line": "burgos-miranda-vitoria",
@@ -1173,12 +1186,8 @@
       ],
       "via": [
         {
-          "line": "lav-valladolid-leon",
+          "line": "valladolid-burgos",
           "node": "valladolid-campo-grande"
-        },
-        {
-          "line": "lav-venta-de-banos-burgos",
-          "node": "bif-venta-de-banos"
         },
         {
           "line": "burgos-miranda-vitoria",
@@ -1196,12 +1205,8 @@
       ],
       "via": [
         {
-          "line": "lav-valladolid-leon",
+          "line": "valladolid-burgos",
           "node": "valladolid-campo-grande"
-        },
-        {
-          "line": "lav-venta-de-banos-burgos",
-          "node": "bif-venta-de-banos"
         },
         {
           "line": "burgos-miranda-vitoria",
@@ -1219,12 +1224,8 @@
       ],
       "via": [
         {
-          "line": "lav-valladolid-leon",
+          "line": "valladolid-burgos",
           "node": "valladolid-campo-grande"
-        },
-        {
-          "line": "lav-venta-de-banos-burgos",
-          "node": "bif-venta-de-banos"
         },
         {
           "line": "burgos-miranda-vitoria",
@@ -1242,12 +1243,8 @@
       ],
       "via": [
         {
-          "line": "lav-valladolid-leon",
+          "line": "valladolid-burgos",
           "node": "valladolid-campo-grande"
-        },
-        {
-          "line": "lav-venta-de-banos-burgos",
-          "node": "bif-venta-de-banos"
         },
         {
           "line": "burgos-miranda-vitoria",
@@ -1265,12 +1262,8 @@
       ],
       "via": [
         {
-          "line": "lav-valladolid-leon",
+          "line": "valladolid-burgos",
           "node": "valladolid-campo-grande"
-        },
-        {
-          "line": "lav-venta-de-banos-burgos",
-          "node": "bif-venta-de-banos"
         },
         {
           "line": "burgos-miranda-vitoria",
@@ -1288,12 +1281,8 @@
       ],
       "via": [
         {
-          "line": "lav-valladolid-leon",
+          "line": "valladolid-burgos",
           "node": "valladolid-campo-grande"
-        },
-        {
-          "line": "lav-venta-de-banos-burgos",
-          "node": "bif-venta-de-banos"
         },
         {
           "line": "burgos-miranda-vitoria",
@@ -1311,12 +1300,8 @@
       ],
       "via": [
         {
-          "line": "lav-valladolid-leon",
+          "line": "valladolid-burgos",
           "node": "valladolid-campo-grande"
-        },
-        {
-          "line": "lav-venta-de-banos-burgos",
-          "node": "bif-venta-de-banos"
         },
         {
           "line": "burgos-miranda-vitoria",
@@ -1334,12 +1319,8 @@
       ],
       "via": [
         {
-          "line": "lav-valladolid-leon",
+          "line": "valladolid-burgos",
           "node": "valladolid-campo-grande"
-        },
-        {
-          "line": "lav-venta-de-banos-burgos",
-          "node": "bif-venta-de-banos"
         },
         {
           "line": "burgos-miranda-vitoria",
@@ -1357,12 +1338,8 @@
       ],
       "via": [
         {
-          "line": "lav-valladolid-leon",
+          "line": "valladolid-burgos",
           "node": "valladolid-campo-grande"
-        },
-        {
-          "line": "lav-venta-de-banos-burgos",
-          "node": "bif-venta-de-banos"
         },
         {
           "line": "burgos-miranda-vitoria",
@@ -1380,12 +1357,8 @@
       ],
       "via": [
         {
-          "line": "lav-valladolid-leon",
+          "line": "valladolid-burgos",
           "node": "valladolid-campo-grande"
-        },
-        {
-          "line": "lav-venta-de-banos-burgos",
-          "node": "bif-venta-de-banos"
         },
         {
           "line": "burgos-miranda-vitoria",
@@ -1403,12 +1376,8 @@
       ],
       "via": [
         {
-          "line": "lav-valladolid-leon",
+          "line": "valladolid-burgos",
           "node": "valladolid-campo-grande"
-        },
-        {
-          "line": "lav-venta-de-banos-burgos",
-          "node": "bif-venta-de-banos"
         },
         {
           "line": "burgos-miranda-vitoria",
@@ -1426,12 +1395,8 @@
       ],
       "via": [
         {
-          "line": "lav-valladolid-leon",
+          "line": "valladolid-burgos",
           "node": "valladolid-campo-grande"
-        },
-        {
-          "line": "lav-venta-de-banos-burgos",
-          "node": "bif-venta-de-banos"
         },
         {
           "line": "burgos-miranda-vitoria",
@@ -1477,19 +1442,21 @@
       "exits": [
         "valladolid-campo-grande"
       ],
-      "via": {
-        "line": "lav-valladolid-leon",
-        "node": "valladolid-campo-grande"
-      }
+      "via": [
+        {
+          "line": "valladolid-burgos",
+          "node": "valladolid-campo-grande"
+        },
+        {
+          "line": "venta-de-banos-palencia",
+          "node": "venta-de-banos"
+        }
+      ]
     },
     "15100": {
       "exits": [
         "valladolid-campo-grande"
-      ],
-      "via": {
-        "line": "lav-valladolid-leon",
-        "node": "valladolid-campo-grande"
-      }
+      ]
     },
     "11014": {
       "exits": [
@@ -1497,12 +1464,8 @@
       ],
       "via": [
         {
-          "line": "lav-valladolid-leon",
+          "line": "valladolid-burgos",
           "node": "valladolid-campo-grande"
-        },
-        {
-          "line": "lav-venta-de-banos-burgos",
-          "node": "bif-venta-de-banos"
         }
       ]
     },
@@ -1512,12 +1475,8 @@
       ],
       "via": [
         {
-          "line": "lav-valladolid-leon",
+          "line": "valladolid-burgos",
           "node": "valladolid-campo-grande"
-        },
-        {
-          "line": "lav-venta-de-banos-burgos",
-          "node": "bif-venta-de-banos"
         },
         {
           "line": "burgos-miranda-vitoria",
@@ -1531,12 +1490,8 @@
       ],
       "via": [
         {
-          "line": "lav-valladolid-leon",
+          "line": "valladolid-burgos",
           "node": "valladolid-campo-grande"
-        },
-        {
-          "line": "lav-venta-de-banos-burgos",
-          "node": "bif-venta-de-banos"
         },
         {
           "line": "burgos-miranda-vitoria",

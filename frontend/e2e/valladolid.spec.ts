@@ -26,6 +26,7 @@ test.describe('La línea de alta velocidad Madrid – Segovia – Valladolid', (
     await campo.fill('valladolid')
     const primero = page.getByRole('option').first()
     await expect(primero).toContainText('Valladolid-Campo Grande')
+    await expect(page.getByRole('option').nth(1)).toContainText('Valladolid Universidad')
     await expect(primero).toContainText('Estación')
     await campo.press('Enter')
     await expect(page).toHaveURL(/\/nodo\/valladolid-campo-grande$/)

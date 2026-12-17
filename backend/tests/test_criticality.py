@@ -408,6 +408,9 @@ def test_snapshot_alternatives_add_up_with_the_counts_of_each_line(
         "guadalajara-casetas",
         "madrid-guadalajara",
         "torralba-soria",
+        "valladolid-burgos",
+        "venta-de-banos-palencia",
+        "ramal-magaz",
     ]
     coverage = _read("coverage.json")
     assert str(exported.date) == coverage["reference_date"]
@@ -514,7 +517,7 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
         (s.trains, s.without_alternative)
         for s in exported.segments
         if s.segment_id.startswith(f"{LAV_BURGOS}:")
-    ] == [(18, 4)] + [(20, 4)] * 3
+    ] == [(18, 2)] + [(20, 2)] * 3
     # Haro y Pamplona cierran dos anillos desde el Ebro.
     # Los dos ramales de Tarragona tienen una sola salida.
     # En Glòries los dos tramos del ramal de Estació de França quedan sin desvío.
@@ -522,7 +525,9 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     # y los AVE que pasan por allí paran en la terminal antes o después.
     # Los dos haces de Delicias no comunican por Portillo. El acceso desde
     # la vía de Casetas sí admite trenes que pasan por el cambiador.
-    assert (len(none), len(without)) == (212, 428)
+    # La línea convencional ofrece otro camino entre Valladolid y Burgos.
+    # En los ramales de Palencia el rodeo depende de la parada anterior y de la siguiente.
+    assert (len(none), len(without)) == (213, 445)
     # La convencional ofrece un camino físico desde Calatayud, con el corte
     # del Jalón documentado. Los autobuses no son circulaciones por esa vía.
     jalon = [s for s in exported.segments if s.segment_id.startswith("guadalajara-casetas:")]
@@ -566,7 +571,7 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
         "lav-madrid-barcelona:bif-moncasi:bif-cambiador-zaragoza": (56, 0),
         "lav-madrid-barcelona:bif-cambiador-zaragoza:zaragoza-delicias": (63, 0),
         "zaragoza-castejon-logrono:zaragoza-delicias:aguja-cim-zaragoza": (24, 18),
-        "zaragoza-castejon-logrono:aguja-cim-zaragoza:utebo": (31, 27),
+        "zaragoza-castejon-logrono:aguja-cim-zaragoza:utebo": (31, 25),
         "enlace-cambiador-zaragoza:bif-cambiador-zaragoza:cambiador-zaragoza-delicias": (7, 0),
         "enlace-cambiador-zaragoza:cambiador-zaragoza-delicias:aguja-cim-zaragoza": (7, 0),
     }.items():
@@ -642,9 +647,19 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     assert [(s.trains, s.without_alternative) for s in regionales] == [(18, 2)] * 8 + [
         (6, 2)
     ] * 5 + [(4, 0)] * 2
+    for linea, esperados in (
+        ("valladolid-burgos", [(52, 18)] + [(50, 16)] * 6 + [(5, 0)] + [(11, 6)] * 4),
+        ("venta-de-banos-palencia", [(44, 15)] * 3),
+        ("ramal-magaz", [(6, 6)] * 2),
+    ):
+        assert [
+            (s.trains, s.without_alternative)
+            for s in exported.segments
+            if s.segment_id.startswith(linea + ":")
+        ] == esperados
     vitoria = [s for s in exported.segments if s.segment_id.startswith(f"{BURGOS_VITORIA}:")]
     assert [(s.trains, s.with_alternative) for s in vitoria] == (
-        [(29, 14)] * 3 + [(33, 18)] + [(31, 20)] * 4
+        [(29, 15)] * 3 + [(33, 19)] + [(31, 23)] * 4
     )
     for tramo in ("logrono:haro", "haro:aguja-haro-miranda"):
         assert _of(exported.segments, f"logrono-miranda:{tramo}").with_alternative == 4
@@ -733,6 +748,8 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
         f"{CONV}:alcolea-de-cordoba:rabanales": 25,
         f"{CONV}:rabanales:cordoba": 44,
         "enlace-gobantes-bobadilla:bif-gobantes:bif-bobadilla": 6,
+        "ramal-magaz:aguja-villalobon:bif-villamuriel-de-cerrato": 6,
+        "ramal-magaz:bif-villamuriel-de-cerrato:magaz": 6,
         # Los tres tramos al sur de Gobantes son comunes a los trenes de Málaga.
         f"{LAV_MALAGA}:bif-gobantes:pb-alora": 63,
         f"{LAV_MALAGA}:pb-alora:paet-los-prados": 63,
@@ -745,12 +762,12 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     assert len(convencional) == 26  # las dos partes de Ávila–Arévalo se consultan entre estaciones
     assert [(s.trains, s.without_alternative) for s in convencional[-6:]] == [
         (19, 0),
-        *([(70, 55)] * 5),
+        *([(70, 51)] * 5),
     ]
     # De Chamartín a Pinar los doce pueden pasar por el Pasillo Verde.
-    # De Pinar a Ávila solo queda la vuelta por Medina para dos servicios.
+    # De Pinar a Ávila quedan tres servicios con otro camino.
     assert [(s.trains, s.without_alternative) for s in convencional[:-6]] == (
-        [(12, 0)] * 4 + [(43, 41)] * 4 + [(36, 34)] * 12
+        [(12, 0)] * 4 + [(43, 40)] * 4 + [(36, 33)] * 12
     )
     # desde que Albacete está unida a Madrid por dos caminos, el convencional por Alcázar de San
     # Juan y el de alta velocidad por Cuenca, cada uno es el otro camino del otro: los 13 trenes
@@ -899,29 +916,25 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     assert (shared.trains, shared.without_alternative) == (41 + 34, 34)
     # De la alta velocidad de Barcelona solo quedan los tres tramos de Camp de Tarragona a
     # Barcelona-Sants, fuera del anillo, con sus 108 trenes
-    # la de Madrid a Valladolid entera: 122 trenes hasta Segovia, 111 hasta la bifurcación Medina,
-    # donde salen los de Galicia, y 81 hasta Valladolid. Desde que está la convencional por Ávila
-    # casi todos tienen otro camino por ella; no lo tienen los 11 de Segovia-Guiomar ni los 8 de
-    # Medina del Campo AV, para los que la vuelta mide más del doble. Con la regla de giro
-    # tampoco los 22 de Galicia en los dos tramos de Segovia-Guiomar a la bifurcación Medina: de
-    # la convencional por Ávila no se pasa a la línea de Zamora sin invertir la marcha
+    # En Valladolid no se cambia de ancho en los andenes. Trece de los 81
+    # trenes que llegan desde la bifurcación Medina no tienen otro camino.
     valladolid = [s for s in exported.segments if s.segment_id.startswith(f"{LAV_VALLADOLID}:")]
     assert [(s.trains, s.without_alternative) for s in valladolid] == [
         (122, 13),
         (122, 13),
-        (111, 2),
-        (111, 2),
-        (81, 0),
+        (111, 15),
+        (111, 15),
+        (81, 13),
     ]
     # y la de Valladolid a León, que la continúa: 51 trenes hasta la bifurcación Venta de Baños,
     # donde salen los 18 de Burgos; 35 de la bifurcación Cerrato a Palencia, con los 2 que llegan
     # de Burgos, y 26 de Palencia a León
     leon = [s for s in exported.segments if s.segment_id.startswith(f"{LAV_LEON}:")]
     assert [(s.trains, s.without_alternative) for s in leon] == [
-        (51, 28),
-        (51, 28),
-        (33, 24),
-        (35, 35),
+        (51, 19),
+        (51, 19),
+        (33, 17),
+        (35, 26),
         (26, 26),
         (26, 26),
         (26, 26),

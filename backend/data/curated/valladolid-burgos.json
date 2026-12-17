@@ -1,0 +1,1567 @@
+{
+  "line": {
+    "id": "valladolid-burgos",
+    "name": "Línea convencional Valladolid – Burgos",
+    "short_name": "100",
+    "sort_order": 88,
+    "zone": "castilla-y-leon",
+    "mode": "ferrocarril",
+    "infrastructure_manager": "adif",
+    "gauge_mm": 1668,
+    "electrification": "3 kV CC",
+    "max_speed_kmh": 160,
+    "tracks": 2,
+    "reference_length_km": 124.677,
+    "status": "disponible",
+    "verification_source_id": "adif-declaracion-red-2026-mapas",
+    "description": "Los trenes que salen de Valladolid por la línea convencional pasan junto al campus de la Universidad y siguen el valle del Pisuerga. Hasta Río Pisuerga la vía es única. En Venta de Baños se separa la línea de Palencia y León.\n\nHay dos recorridos hacia Burgos. El más corto va de Venta de Baños a Magaz. Los regionales que paran en Palencia toman la línea de León, cambian de sentido en la estación y vuelven por el ramal de Magaz. Desde allí los dos recorridos coinciden hasta Burgos-Rosa Manzano, donde enlazan con los trenes que siguen a Miranda de Ebro y el País Vasco.\n\nLos Intercity de Salamanca a Zaragoza pasan por Venta de Baños sin parar. Los trenes de alta velocidad entre Valladolid y Burgos siguen una línea distinta.",
+    "geometry_source": {
+      "source_id": "adif-tramos-v68",
+      "parts": [
+        {
+          "adif_sections": [
+            "011000165",
+            "011000175",
+            "011000177",
+            "011000179",
+            "011000190",
+            "011000200",
+            "011000210",
+            "011000220",
+            "011000230",
+            "011000240"
+          ],
+          "from": [
+            -4.7267531,
+            41.6418234
+          ],
+          "source_id": "adif-tramos-v68",
+          "to": [
+            -3.6662668,
+            42.3709962
+          ],
+          "trim": true,
+          "file": "raw/adif/tramos_2026-12-16.geojson.gz"
+        }
+      ]
+    },
+    "pk_origin_km": 248.7
+  },
+  "operators": [
+    {
+      "id": "adif",
+      "name": "Adif",
+      "role": "administrador_infraestructura",
+      "source_id": "adif-mapa-red"
+    },
+    {
+      "id": "renfe",
+      "name": "Renfe Viajeros",
+      "role": "operador",
+      "source_id": "renfe-gtfs-av-ld-md"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "valladolid-campo-grande",
+      "name": "Valladolid-Campo Grande",
+      "kind": "estacion",
+      "position": {
+        "lon": -4.7269507,
+        "lat": 41.6421265
+      },
+      "shared": true,
+      "anchor_geometry": true,
+      "reference_pk_km": 248.7
+    },
+    {
+      "id": "valladolid-universidad",
+      "name": "Valladolid Universidad",
+      "kind": "estacion",
+      "adif_code": "10610",
+      "position": {
+        "lon": -4.70410366,
+        "lat": 41.66023195
+      },
+      "source_id": "adif-dependencias-pisuerga",
+      "description": "El apeadero queda al norte de Campo Grande, junto al campus Miguel Delibes. Algunos regionales de Medina del Campo terminan aquí."
+    },
+    {
+      "id": "rio-pisuerga",
+      "name": "Río Pisuerga",
+      "kind": "referencia",
+      "adif_code": "10611",
+      "position": {
+        "lon": -4.66644608,
+        "lat": 41.71505539
+      },
+      "source_id": "adif-dependencias-pisuerga",
+      "description": "Aquí acaba la vía única que sale de Valladolid. Desde este punto hay dos vías convencionales hasta la bifurcación de Aranda.",
+      "reference_pk_km": 258.4,
+      "rank": "secundario"
+    },
+    {
+      "id": "cabezon-del-pisuerga",
+      "name": "Cabezón del Pisuerga",
+      "kind": "estacion",
+      "adif_code": "10602",
+      "position": {
+        "lon": -4.65133167,
+        "lat": 41.73730601
+      },
+      "source_id": "adif-dependencias-pisuerga",
+      "description": "Entre el apeadero de la Universidad de Valladolid y Corcos, la línea sigue el curso del Pisuerga."
+    },
+    {
+      "id": "corcos-aguilarejo",
+      "name": "Corcos-Aguilarejo",
+      "kind": "estacion",
+      "adif_code": "10603",
+      "position": {
+        "lon": -4.62340999,
+        "lat": 41.76637481
+      },
+      "source_id": "adif-dependencias-pisuerga",
+      "description": "La estación sirve a Corcos, en el valle del Pisuerga.",
+      "reference_pk_km": 265.1
+    },
+    {
+      "id": "cubillas-de-santa-marta",
+      "name": "Cubillas de Santa Marta",
+      "kind": "estacion",
+      "adif_code": "10604",
+      "position": {
+        "lon": -4.57960918,
+        "lat": 41.80902109
+      },
+      "source_id": "adif-dependencias-pisuerga",
+      "description": "Es el último apeadero de Valladolid antes de entrar en la provincia de Palencia.",
+      "reference_pk_km": 271.2
+    },
+    {
+      "id": "duenas",
+      "name": "Dueñas",
+      "kind": "estacion",
+      "adif_code": "10605",
+      "position": {
+        "lon": -4.54083514,
+        "lat": 41.87126731
+      },
+      "source_id": "adif-dependencias-pisuerga",
+      "description": "Los regionales que paran aquí siguen hacia Venta de Baños o hacia Valladolid."
+    },
+    {
+      "id": "venta-de-banos",
+      "name": "Venta de Baños",
+      "kind": "estacion",
+      "adif_code": "11000",
+      "position": {
+        "lon": -4.4958943,
+        "lat": 41.91717431
+      },
+      "source_id": "adif-dependencias-pisuerga",
+      "description": "Aquí se separan la línea de Burgos, que sigue a Magaz, y la de León, que gira hacia Palencia. Hay regionales de Burgos que pasan antes por Palencia y otros que siguen directamente a Magaz.",
+      "reference_pk_km": 285.3
+    },
+    {
+      "id": "magaz",
+      "name": "Magaz",
+      "kind": "estacion",
+      "adif_code": "11004",
+      "position": {
+        "lon": -4.43213543,
+        "lat": 41.97657475
+      },
+      "source_id": "adif-dependencias-pisuerga",
+      "description": "En Magaz de Pisuerga se incorpora a la línea de Burgos el ramal que viene de Palencia por Villamuriel de Cerrato.",
+      "reference_pk_km": 293.9
+    },
+    {
+      "id": "quintana-del-puente",
+      "name": "Quintana del Puente",
+      "kind": "estacion",
+      "adif_code": "11006",
+      "position": {
+        "lon": -4.19859773,
+        "lat": 42.0799648
+      },
+      "source_id": "adif-dependencias-pisuerga",
+      "description": "La estación queda en la orilla del Arlanza, entre Magaz y Villodrigo."
+    },
+    {
+      "id": "villaquiran",
+      "name": "Villaquirán",
+      "kind": "estacion",
+      "adif_code": "11009",
+      "position": {
+        "lon": -3.99954342,
+        "lat": 42.21562954
+      },
+      "source_id": "adif-dependencias-pisuerga",
+      "description": "La estación de Villaquirán de los Infantes es la última parada de algunos regionales antes de Burgos."
+    },
+    {
+      "id": "bif-aranda",
+      "name": "Bifurcación Aranda",
+      "kind": "bifurcacion",
+      "adif_code": "B1111",
+      "position": {
+        "lon": -3.78781674,
+        "lat": 42.34627385
+      },
+      "source_id": "adif-dependencias-pisuerga",
+      "description": "En la variante de Burgos, la doble vía convencional se reduce a una hasta la estación de Rosa Manzano.",
+      "reference_pk_km": 362.8,
+      "rank": "secundario"
+    },
+    {
+      "id": "burgos-rosa-manzano",
+      "name": "Burgos-Rosa Manzano",
+      "kind": "estacion",
+      "position": {
+        "lon": -3.6663219,
+        "lat": 42.3711651
+      },
+      "shared": true,
+      "anchor_geometry": true,
+      "reference_pk_km": 373.4
+    }
+  ],
+  "connections": [],
+  "stop_mappings": {
+    "10610": {
+      "node": "valladolid-universidad"
+    },
+    "10602": {
+      "node": "cabezon-del-pisuerga"
+    },
+    "10603": {
+      "node": "corcos-aguilarejo"
+    },
+    "10604": {
+      "node": "cubillas-de-santa-marta"
+    },
+    "10605": {
+      "node": "duenas"
+    },
+    "11000": {
+      "node": "venta-de-banos"
+    },
+    "11004": {
+      "node": "magaz"
+    },
+    "11006": {
+      "node": "quintana-del-puente"
+    },
+    "11009": {
+      "node": "villaquiran"
+    },
+    "10600": {
+      "node": "valladolid-campo-grande"
+    },
+    "11014": {
+      "node": "burgos-rosa-manzano"
+    },
+    "04040": {
+      "exits": [
+        "burgos-rosa-manzano"
+      ]
+    },
+    "10000": {
+      "exits": [
+        "valladolid-campo-grande"
+      ],
+      "via": [
+        {
+          "line": "madrid-avila-valladolid",
+          "node": "valladolid-campo-grande"
+        },
+        {
+          "line": "enlace-principe-pio-pinar",
+          "node": "pinar-de-las-rozas"
+        }
+      ]
+    },
+    "10200": {
+      "exits": [
+        "valladolid-campo-grande"
+      ],
+      "via": [
+        {
+          "line": "madrid-avila-valladolid",
+          "node": "valladolid-campo-grande"
+        }
+      ]
+    },
+    "10203": {
+      "exits": [
+        "valladolid-campo-grande"
+      ],
+      "via": [
+        {
+          "line": "madrid-avila-valladolid",
+          "node": "valladolid-campo-grande"
+        }
+      ]
+    },
+    "10204": {
+      "exits": [
+        "valladolid-campo-grande"
+      ],
+      "via": [
+        {
+          "line": "madrid-avila-valladolid",
+          "node": "valladolid-campo-grande"
+        }
+      ]
+    },
+    "10205": {
+      "exits": [
+        "valladolid-campo-grande"
+      ],
+      "via": [
+        {
+          "line": "madrid-avila-valladolid",
+          "node": "valladolid-campo-grande"
+        }
+      ]
+    },
+    "10206": {
+      "exits": [
+        "valladolid-campo-grande"
+      ],
+      "via": [
+        {
+          "line": "madrid-avila-valladolid",
+          "node": "valladolid-campo-grande"
+        }
+      ]
+    },
+    "10207": {
+      "exits": [
+        "valladolid-campo-grande"
+      ],
+      "via": [
+        {
+          "line": "madrid-avila-valladolid",
+          "node": "valladolid-campo-grande"
+        }
+      ]
+    },
+    "10208": {
+      "exits": [
+        "valladolid-campo-grande"
+      ],
+      "via": [
+        {
+          "line": "madrid-avila-valladolid",
+          "node": "valladolid-campo-grande"
+        }
+      ]
+    },
+    "10209": {
+      "exits": [
+        "valladolid-campo-grande"
+      ],
+      "via": [
+        {
+          "line": "madrid-avila-valladolid",
+          "node": "valladolid-campo-grande"
+        }
+      ]
+    },
+    "10300": {
+      "exits": [
+        "valladolid-campo-grande"
+      ],
+      "via": [
+        {
+          "line": "madrid-avila-valladolid",
+          "node": "valladolid-campo-grande"
+        }
+      ]
+    },
+    "10302": {
+      "exits": [
+        "valladolid-campo-grande"
+      ],
+      "via": [
+        {
+          "line": "madrid-avila-valladolid",
+          "node": "valladolid-campo-grande"
+        }
+      ]
+    },
+    "10400": {
+      "exits": [
+        "valladolid-campo-grande"
+      ],
+      "via": [
+        {
+          "line": "madrid-avila-valladolid",
+          "node": "valladolid-campo-grande"
+        }
+      ]
+    },
+    "10409": {
+      "exits": [
+        "valladolid-campo-grande"
+      ],
+      "via": [
+        {
+          "line": "madrid-avila-valladolid",
+          "node": "valladolid-campo-grande"
+        }
+      ]
+    },
+    "10500": {
+      "exits": [
+        "valladolid-campo-grande"
+      ],
+      "via": [
+        {
+          "line": "madrid-avila-valladolid",
+          "node": "valladolid-campo-grande"
+        }
+      ]
+    },
+    "10501": {
+      "exits": [
+        "valladolid-campo-grande"
+      ],
+      "via": [
+        {
+          "line": "madrid-avila-valladolid",
+          "node": "valladolid-campo-grande"
+        }
+      ]
+    },
+    "10502": {
+      "exits": [
+        "valladolid-campo-grande"
+      ],
+      "via": [
+        {
+          "line": "madrid-avila-valladolid",
+          "node": "valladolid-campo-grande"
+        }
+      ]
+    },
+    "10503": {
+      "exits": [
+        "valladolid-campo-grande"
+      ],
+      "via": [
+        {
+          "line": "madrid-avila-valladolid",
+          "node": "valladolid-campo-grande"
+        }
+      ]
+    },
+    "10504": {
+      "exits": [
+        "valladolid-campo-grande"
+      ],
+      "via": [
+        {
+          "line": "madrid-avila-valladolid",
+          "node": "valladolid-campo-grande"
+        }
+      ]
+    },
+    "11109": {
+      "exits": [
+        "burgos-rosa-manzano"
+      ],
+      "via": [
+        {
+          "line": "burgos-miranda-vitoria",
+          "node": "burgos-rosa-manzano"
+        }
+      ]
+    },
+    "11111": {
+      "exits": [
+        "burgos-rosa-manzano"
+      ],
+      "via": [
+        {
+          "line": "burgos-miranda-vitoria",
+          "node": "burgos-rosa-manzano"
+        }
+      ]
+    },
+    "11200": {
+      "exits": [
+        "burgos-rosa-manzano"
+      ],
+      "via": [
+        {
+          "line": "burgos-miranda-vitoria",
+          "node": "burgos-rosa-manzano"
+        }
+      ]
+    },
+    "11208": {
+      "exits": [
+        "burgos-rosa-manzano"
+      ],
+      "via": [
+        {
+          "line": "burgos-miranda-vitoria",
+          "node": "burgos-rosa-manzano"
+        }
+      ]
+    },
+    "11210": {
+      "exits": [
+        "burgos-rosa-manzano"
+      ],
+      "via": [
+        {
+          "line": "burgos-miranda-vitoria",
+          "node": "burgos-rosa-manzano"
+        },
+        {
+          "line": "vitoria-irun",
+          "node": "vitoria-gasteiz"
+        }
+      ]
+    },
+    "11212": {
+      "exits": [
+        "burgos-rosa-manzano"
+      ],
+      "via": [
+        {
+          "line": "burgos-miranda-vitoria",
+          "node": "burgos-rosa-manzano"
+        },
+        {
+          "line": "vitoria-irun",
+          "node": "vitoria-gasteiz"
+        }
+      ]
+    },
+    "11213": {
+      "exits": [
+        "burgos-rosa-manzano"
+      ],
+      "via": [
+        {
+          "line": "burgos-miranda-vitoria",
+          "node": "burgos-rosa-manzano"
+        },
+        {
+          "line": "vitoria-irun",
+          "node": "vitoria-gasteiz"
+        }
+      ]
+    },
+    "11300": {
+      "exits": [
+        "burgos-rosa-manzano"
+      ],
+      "via": [
+        {
+          "line": "burgos-miranda-vitoria",
+          "node": "burgos-rosa-manzano"
+        },
+        {
+          "line": "vitoria-irun",
+          "node": "vitoria-gasteiz"
+        }
+      ]
+    },
+    "11306": {
+      "exits": [
+        "burgos-rosa-manzano"
+      ],
+      "via": [
+        {
+          "line": "burgos-miranda-vitoria",
+          "node": "burgos-rosa-manzano"
+        },
+        {
+          "line": "vitoria-irun",
+          "node": "vitoria-gasteiz"
+        }
+      ]
+    },
+    "11400": {
+      "exits": [
+        "burgos-rosa-manzano"
+      ],
+      "via": [
+        {
+          "line": "burgos-miranda-vitoria",
+          "node": "burgos-rosa-manzano"
+        },
+        {
+          "line": "vitoria-irun",
+          "node": "vitoria-gasteiz"
+        }
+      ]
+    },
+    "11404": {
+      "exits": [
+        "burgos-rosa-manzano"
+      ],
+      "via": [
+        {
+          "line": "burgos-miranda-vitoria",
+          "node": "burgos-rosa-manzano"
+        },
+        {
+          "line": "vitoria-irun",
+          "node": "vitoria-gasteiz"
+        }
+      ]
+    },
+    "11405": {
+      "exits": [
+        "burgos-rosa-manzano"
+      ],
+      "via": [
+        {
+          "line": "burgos-miranda-vitoria",
+          "node": "burgos-rosa-manzano"
+        },
+        {
+          "line": "vitoria-irun",
+          "node": "vitoria-gasteiz"
+        }
+      ]
+    },
+    "11500": {
+      "exits": [
+        "burgos-rosa-manzano"
+      ],
+      "via": [
+        {
+          "line": "burgos-miranda-vitoria",
+          "node": "burgos-rosa-manzano"
+        },
+        {
+          "line": "vitoria-irun",
+          "node": "vitoria-gasteiz"
+        }
+      ]
+    },
+    "11503": {
+      "exits": [
+        "burgos-rosa-manzano"
+      ],
+      "via": [
+        {
+          "line": "burgos-miranda-vitoria",
+          "node": "burgos-rosa-manzano"
+        },
+        {
+          "line": "vitoria-irun",
+          "node": "vitoria-gasteiz"
+        }
+      ]
+    },
+    "11504": {
+      "exits": [
+        "burgos-rosa-manzano"
+      ],
+      "via": [
+        {
+          "line": "burgos-miranda-vitoria",
+          "node": "burgos-rosa-manzano"
+        },
+        {
+          "line": "vitoria-irun",
+          "node": "vitoria-gasteiz"
+        }
+      ]
+    },
+    "11507": {
+      "exits": [
+        "burgos-rosa-manzano"
+      ],
+      "via": [
+        {
+          "line": "burgos-miranda-vitoria",
+          "node": "burgos-rosa-manzano"
+        },
+        {
+          "line": "vitoria-irun",
+          "node": "vitoria-gasteiz"
+        }
+      ]
+    },
+    "11511": {
+      "exits": [
+        "burgos-rosa-manzano"
+      ],
+      "via": [
+        {
+          "line": "burgos-miranda-vitoria",
+          "node": "burgos-rosa-manzano"
+        },
+        {
+          "line": "vitoria-irun",
+          "node": "vitoria-gasteiz"
+        }
+      ]
+    },
+    "11515": {
+      "exits": [
+        "burgos-rosa-manzano"
+      ],
+      "via": [
+        {
+          "line": "burgos-miranda-vitoria",
+          "node": "burgos-rosa-manzano"
+        },
+        {
+          "line": "vitoria-irun",
+          "node": "vitoria-gasteiz"
+        }
+      ]
+    },
+    "11516": {
+      "exits": [
+        "burgos-rosa-manzano"
+      ],
+      "via": [
+        {
+          "line": "burgos-miranda-vitoria",
+          "node": "burgos-rosa-manzano"
+        },
+        {
+          "line": "vitoria-irun",
+          "node": "vitoria-gasteiz"
+        }
+      ]
+    },
+    "11600": {
+      "exits": [
+        "burgos-rosa-manzano"
+      ],
+      "via": [
+        {
+          "line": "burgos-miranda-vitoria",
+          "node": "burgos-rosa-manzano"
+        },
+        {
+          "line": "vitoria-irun",
+          "node": "vitoria-gasteiz"
+        }
+      ]
+    },
+    "14100": {
+      "exits": [
+        "venta-de-banos",
+        "magaz"
+      ],
+      "aside": true,
+      "track_km": 12.0
+    },
+    "14101": {
+      "exits": [
+        "venta-de-banos"
+      ],
+      "via": [
+        {
+          "line": "venta-de-banos-palencia",
+          "node": "venta-de-banos"
+        },
+        {
+          "line": "palencia-santander",
+          "node": "palencia"
+        }
+      ]
+    },
+    "14102": {
+      "exits": [
+        "venta-de-banos"
+      ],
+      "via": [
+        {
+          "line": "venta-de-banos-palencia",
+          "node": "venta-de-banos"
+        },
+        {
+          "line": "palencia-santander",
+          "node": "palencia"
+        }
+      ]
+    },
+    "14103": {
+      "exits": [
+        "venta-de-banos"
+      ],
+      "via": [
+        {
+          "line": "venta-de-banos-palencia",
+          "node": "venta-de-banos"
+        },
+        {
+          "line": "palencia-santander",
+          "node": "palencia"
+        }
+      ]
+    },
+    "14104": {
+      "exits": [
+        "venta-de-banos"
+      ],
+      "via": [
+        {
+          "line": "venta-de-banos-palencia",
+          "node": "venta-de-banos"
+        },
+        {
+          "line": "palencia-santander",
+          "node": "palencia"
+        }
+      ]
+    },
+    "14107": {
+      "exits": [
+        "venta-de-banos"
+      ],
+      "via": [
+        {
+          "line": "venta-de-banos-palencia",
+          "node": "venta-de-banos"
+        },
+        {
+          "line": "palencia-santander",
+          "node": "palencia"
+        }
+      ]
+    },
+    "14108": {
+      "exits": [
+        "venta-de-banos"
+      ],
+      "via": [
+        {
+          "line": "venta-de-banos-palencia",
+          "node": "venta-de-banos"
+        },
+        {
+          "line": "palencia-santander",
+          "node": "palencia"
+        }
+      ]
+    },
+    "14111": {
+      "exits": [
+        "venta-de-banos"
+      ],
+      "via": [
+        {
+          "line": "venta-de-banos-palencia",
+          "node": "venta-de-banos"
+        },
+        {
+          "line": "palencia-santander",
+          "node": "palencia"
+        }
+      ]
+    },
+    "14112": {
+      "exits": [
+        "venta-de-banos"
+      ],
+      "via": [
+        {
+          "line": "venta-de-banos-palencia",
+          "node": "venta-de-banos"
+        },
+        {
+          "line": "palencia-santander",
+          "node": "palencia"
+        }
+      ]
+    },
+    "14113": {
+      "exits": [
+        "venta-de-banos"
+      ],
+      "via": [
+        {
+          "line": "venta-de-banos-palencia",
+          "node": "venta-de-banos"
+        },
+        {
+          "line": "palencia-santander",
+          "node": "palencia"
+        }
+      ]
+    },
+    "14114": {
+      "exits": [
+        "venta-de-banos"
+      ],
+      "via": [
+        {
+          "line": "venta-de-banos-palencia",
+          "node": "venta-de-banos"
+        },
+        {
+          "line": "palencia-santander",
+          "node": "palencia"
+        }
+      ]
+    },
+    "14115": {
+      "exits": [
+        "venta-de-banos"
+      ],
+      "via": [
+        {
+          "line": "venta-de-banos-palencia",
+          "node": "venta-de-banos"
+        },
+        {
+          "line": "palencia-santander",
+          "node": "palencia"
+        }
+      ]
+    },
+    "14117": {
+      "exits": [
+        "venta-de-banos"
+      ],
+      "via": [
+        {
+          "line": "venta-de-banos-palencia",
+          "node": "venta-de-banos"
+        },
+        {
+          "line": "palencia-santander",
+          "node": "palencia"
+        }
+      ]
+    },
+    "14200": {
+      "exits": [
+        "venta-de-banos"
+      ],
+      "via": [
+        {
+          "line": "venta-de-banos-palencia",
+          "node": "venta-de-banos"
+        },
+        {
+          "line": "palencia-santander",
+          "node": "palencia"
+        }
+      ]
+    },
+    "14202": {
+      "exits": [
+        "venta-de-banos"
+      ],
+      "via": [
+        {
+          "line": "venta-de-banos-palencia",
+          "node": "venta-de-banos"
+        },
+        {
+          "line": "palencia-santander",
+          "node": "palencia"
+        }
+      ]
+    },
+    "14206": {
+      "exits": [
+        "venta-de-banos"
+      ],
+      "via": [
+        {
+          "line": "venta-de-banos-palencia",
+          "node": "venta-de-banos"
+        },
+        {
+          "line": "palencia-santander",
+          "node": "palencia"
+        }
+      ]
+    },
+    "14210": {
+      "exits": [
+        "venta-de-banos"
+      ],
+      "via": [
+        {
+          "line": "venta-de-banos-palencia",
+          "node": "venta-de-banos"
+        },
+        {
+          "line": "palencia-santander",
+          "node": "palencia"
+        }
+      ]
+    },
+    "14213": {
+      "exits": [
+        "venta-de-banos"
+      ],
+      "via": [
+        {
+          "line": "venta-de-banos-palencia",
+          "node": "venta-de-banos"
+        },
+        {
+          "line": "palencia-santander",
+          "node": "palencia"
+        }
+      ]
+    },
+    "14216": {
+      "exits": [
+        "venta-de-banos"
+      ],
+      "via": [
+        {
+          "line": "venta-de-banos-palencia",
+          "node": "venta-de-banos"
+        },
+        {
+          "line": "palencia-santander",
+          "node": "palencia"
+        }
+      ]
+    },
+    "14220": {
+      "exits": [
+        "venta-de-banos"
+      ],
+      "via": [
+        {
+          "line": "venta-de-banos-palencia",
+          "node": "venta-de-banos"
+        },
+        {
+          "line": "palencia-santander",
+          "node": "palencia"
+        }
+      ]
+    },
+    "14223": {
+      "exits": [
+        "venta-de-banos"
+      ],
+      "via": [
+        {
+          "line": "venta-de-banos-palencia",
+          "node": "venta-de-banos"
+        },
+        {
+          "line": "palencia-santander",
+          "node": "palencia"
+        }
+      ]
+    },
+    "14230": {
+      "exits": [
+        "venta-de-banos"
+      ],
+      "via": [
+        {
+          "line": "venta-de-banos-palencia",
+          "node": "venta-de-banos"
+        },
+        {
+          "line": "palencia-santander",
+          "node": "palencia"
+        }
+      ]
+    },
+    "15001": {
+      "exits": [
+        "venta-de-banos"
+      ]
+    },
+    "15003": {
+      "exits": [
+        "venta-de-banos"
+      ]
+    },
+    "15004": {
+      "exits": [
+        "venta-de-banos"
+      ]
+    },
+    "15007": {
+      "exits": [
+        "venta-de-banos"
+      ]
+    },
+    "15008": {
+      "exits": [
+        "venta-de-banos"
+      ]
+    },
+    "15009": {
+      "exits": [
+        "venta-de-banos"
+      ]
+    },
+    "15012": {
+      "exits": [
+        "venta-de-banos"
+      ]
+    },
+    "15015": {
+      "exits": [
+        "venta-de-banos"
+      ]
+    },
+    "15100": {
+      "exits": [
+        "venta-de-banos"
+      ]
+    },
+    "15106": {
+      "exits": [
+        "venta-de-banos"
+      ]
+    },
+    "15108": {
+      "exits": [
+        "venta-de-banos"
+      ]
+    },
+    "15109": {
+      "exits": [
+        "venta-de-banos"
+      ]
+    },
+    "15112": {
+      "exits": [
+        "venta-de-banos"
+      ]
+    },
+    "15113": {
+      "exits": [
+        "venta-de-banos"
+      ]
+    },
+    "15116": {
+      "exits": [
+        "venta-de-banos"
+      ]
+    },
+    "15118": {
+      "exits": [
+        "venta-de-banos"
+      ]
+    },
+    "15120": {
+      "exits": [
+        "venta-de-banos"
+      ]
+    },
+    "15122": {
+      "exits": [
+        "venta-de-banos"
+      ]
+    },
+    "15200": {
+      "exits": [
+        "venta-de-banos"
+      ]
+    },
+    "15203": {
+      "exits": [
+        "venta-de-banos"
+      ]
+    },
+    "15211": {
+      "exits": [
+        "venta-de-banos"
+      ]
+    },
+    "15218": {
+      "exits": [
+        "venta-de-banos"
+      ]
+    },
+    "15401": {
+      "exits": [
+        "venta-de-banos"
+      ]
+    },
+    "15410": {
+      "exits": [
+        "venta-de-banos"
+      ]
+    },
+    "20002": {
+      "exits": [
+        "venta-de-banos"
+      ]
+    },
+    "20005": {
+      "exits": [
+        "venta-de-banos"
+      ]
+    },
+    "20006": {
+      "exits": [
+        "venta-de-banos"
+      ]
+    },
+    "20007": {
+      "exits": [
+        "venta-de-banos"
+      ]
+    },
+    "20008": {
+      "exits": [
+        "venta-de-banos"
+      ]
+    },
+    "20100": {
+      "exits": [
+        "venta-de-banos"
+      ]
+    },
+    "20102": {
+      "exits": [
+        "venta-de-banos"
+      ]
+    },
+    "20103": {
+      "exits": [
+        "venta-de-banos"
+      ]
+    },
+    "20104": {
+      "exits": [
+        "venta-de-banos"
+      ]
+    },
+    "20106": {
+      "exits": [
+        "venta-de-banos"
+      ]
+    },
+    "20111": {
+      "exits": [
+        "venta-de-banos"
+      ]
+    },
+    "20113": {
+      "exits": [
+        "venta-de-banos"
+      ]
+    },
+    "20200": {
+      "exits": [
+        "venta-de-banos"
+      ]
+    },
+    "30100": {
+      "exits": [
+        "valladolid-campo-grande"
+      ],
+      "via": [
+        {
+          "line": "madrid-avila-valladolid",
+          "node": "valladolid-campo-grande"
+        },
+        {
+          "line": "medina-del-campo-salamanca",
+          "node": "medina-del-campo"
+        },
+        {
+          "line": "avila-salamanca",
+          "node": "bif-acceso-salamanca"
+        }
+      ]
+    },
+    "30110": {
+      "exits": [
+        "valladolid-campo-grande"
+      ],
+      "via": [
+        {
+          "line": "madrid-avila-valladolid",
+          "node": "valladolid-campo-grande"
+        },
+        {
+          "line": "medina-del-campo-salamanca",
+          "node": "medina-del-campo"
+        },
+        {
+          "line": "avila-salamanca",
+          "node": "bif-acceso-salamanca"
+        }
+      ]
+    },
+    "32001": {
+      "exits": [
+        "valladolid-campo-grande"
+      ],
+      "via": [
+        {
+          "line": "madrid-avila-valladolid",
+          "node": "valladolid-campo-grande"
+        },
+        {
+          "line": "medina-del-campo-salamanca",
+          "node": "medina-del-campo"
+        }
+      ]
+    },
+    "32002": {
+      "exits": [
+        "valladolid-campo-grande"
+      ],
+      "via": [
+        {
+          "line": "madrid-avila-valladolid",
+          "node": "valladolid-campo-grande"
+        },
+        {
+          "line": "medina-del-campo-salamanca",
+          "node": "medina-del-campo"
+        }
+      ]
+    },
+    "32003": {
+      "exits": [
+        "valladolid-campo-grande"
+      ],
+      "via": [
+        {
+          "line": "madrid-avila-valladolid",
+          "node": "valladolid-campo-grande"
+        },
+        {
+          "line": "medina-del-campo-salamanca",
+          "node": "medina-del-campo"
+        }
+      ]
+    },
+    "32004": {
+      "exits": [
+        "valladolid-campo-grande"
+      ],
+      "via": [
+        {
+          "line": "madrid-avila-valladolid",
+          "node": "valladolid-campo-grande"
+        },
+        {
+          "line": "medina-del-campo-salamanca",
+          "node": "medina-del-campo"
+        }
+      ]
+    },
+    "32006": {
+      "exits": [
+        "valladolid-campo-grande"
+      ],
+      "via": [
+        {
+          "line": "madrid-avila-valladolid",
+          "node": "valladolid-campo-grande"
+        },
+        {
+          "line": "medina-del-campo-salamanca",
+          "node": "medina-del-campo"
+        }
+      ]
+    },
+    "32007": {
+      "exits": [
+        "valladolid-campo-grande"
+      ],
+      "via": [
+        {
+          "line": "madrid-avila-valladolid",
+          "node": "valladolid-campo-grande"
+        },
+        {
+          "line": "medina-del-campo-salamanca",
+          "node": "medina-del-campo"
+        }
+      ]
+    },
+    "32008": {
+      "exits": [
+        "valladolid-campo-grande"
+      ],
+      "via": [
+        {
+          "line": "madrid-avila-valladolid",
+          "node": "valladolid-campo-grande"
+        },
+        {
+          "line": "medina-del-campo-salamanca",
+          "node": "medina-del-campo"
+        }
+      ]
+    },
+    "32009": {
+      "exits": [
+        "valladolid-campo-grande"
+      ],
+      "via": [
+        {
+          "line": "madrid-avila-valladolid",
+          "node": "valladolid-campo-grande"
+        },
+        {
+          "line": "medina-del-campo-salamanca",
+          "node": "medina-del-campo"
+        }
+      ]
+    },
+    "80100": {
+      "exits": [
+        "burgos-rosa-manzano"
+      ]
+    },
+    "81202": {
+      "exits": [
+        "burgos-rosa-manzano"
+      ]
+    }
+  },
+  "corridor_filter": {
+    "min_node_stops": 2,
+    "any_of_stop_ids": [
+      "10602",
+      "10603",
+      "10604",
+      "10605",
+      "10610",
+      "11000",
+      "11004",
+      "11006",
+      "11009"
+    ],
+    "description": "Los regionales paran entre Valladolid y Burgos en la línea convencional. De los que no paran entre ambas capitales, solo los Intercity 00631 y 00632 y las plazas de Media Distancia 37631 y 37632 recorren la línea 100. Los demás van por la alta velocidad."
+  },
+  "attribute_sections": [
+    {
+      "attribute": "gauge",
+      "from_node": "valladolid-campo-grande",
+      "to_node": "burgos-rosa-manzano",
+      "value": "iberico",
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-17",
+      "note": "Ancho ibérico según los tramos de la edición V68."
+    },
+    {
+      "attribute": "electrification",
+      "from_node": "valladolid-campo-grande",
+      "to_node": "burgos-rosa-manzano",
+      "value": "3 kV CC",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Mapa 3. Electrificación a 3.000 V en corriente continua."
+    },
+    {
+      "attribute": "mando",
+      "from_node": "valladolid-campo-grande",
+      "to_node": "burgos-rosa-manzano",
+      "value": "ctc",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Mapa 4. Control de tráfico centralizado."
+    },
+    {
+      "attribute": "proteccion_tren",
+      "from_node": "valladolid-campo-grande",
+      "to_node": "burgos-rosa-manzano",
+      "value": "asfa",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Mapa 4. ASFA convencional."
+    },
+    {
+      "attribute": "tracks",
+      "from_node": "valladolid-campo-grande",
+      "to_node": "rio-pisuerga",
+      "value": 1,
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-17",
+      "note": "Tres tramos de vía única hasta Río Pisuerga, 011000165, 011000175 y 011000177."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "valladolid-campo-grande",
+      "to_node": "rio-pisuerga",
+      "value": "bau",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Mapa 4. Bloqueo automático en vía única."
+    },
+    {
+      "attribute": "tracks",
+      "from_node": "rio-pisuerga",
+      "to_node": "bif-aranda",
+      "value": 2,
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-17",
+      "note": "Desde Río Pisuerga hasta la bifurcación de Aranda, seis tramos de vía doble de 011000179 a 011000230."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "rio-pisuerga",
+      "to_node": "bif-aranda",
+      "value": "bab",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Mapa 4. Bloqueo automático de vías banalizadas."
+    },
+    {
+      "attribute": "tracks",
+      "from_node": "bif-aranda",
+      "to_node": "burgos-rosa-manzano",
+      "value": 1,
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-17",
+      "note": "El tramo 011000240 de la variante de Burgos es de vía única."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "bif-aranda",
+      "to_node": "burgos-rosa-manzano",
+      "value": "bau",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Mapa 4. Bloqueo automático en vía única."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "valladolid-campo-grande",
+      "to_node": "burgos-rosa-manzano",
+      "value": 160,
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Mapa 3. En los tramos de Valladolid a Venta de Baños, de Venta de Baños a Magaz y de Magaz a Burgos la velocidad máxima es de 160 km/h."
+    }
+  ],
+  "route_overrides": [
+    {
+      "id": "sin-paradas-valladolid-burgos",
+      "description": "Los Intercity de Salamanca a Zaragoza y las plazas de Media Distancia de Valladolid a Miranda de Ebro van por la línea 100 sin paradas entre Valladolid y Burgos. El recorrido a partir de Burgos se cuenta en la línea de Miranda.",
+      "train_numbers": [
+        "00631",
+        "00632",
+        "37631",
+        "37632"
+      ],
+      "consecutive_stop_ids": [
+        "10600",
+        "11014"
+      ],
+      "from_stop_id": "10600",
+      "to_stop_id": "11014"
+    }
+  ]
+}

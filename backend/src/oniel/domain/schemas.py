@@ -96,7 +96,7 @@ class NodeOut(BaseModel):
 
     @property
     def reversal_pairs(self) -> list[tuple[str, str]]:
-        """Tramos que salen por el mismo lado de la estación, en cualquier orden."""
+        """Brazos que requieren invertir en la estación o, en una aguja, ir a la estación y volver."""
         return [tuple(pair) for pair in self.details.get("reversal_pairs", [])]
 
     @property

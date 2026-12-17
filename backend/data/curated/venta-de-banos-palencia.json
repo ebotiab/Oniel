@@ -1,0 +1,998 @@
+{
+  "line": {
+    "id": "venta-de-banos-palencia",
+    "name": "Línea convencional Venta de Baños – Palencia",
+    "short_name": "130",
+    "sort_order": 89,
+    "zone": "castilla-y-leon",
+    "mode": "ferrocarril",
+    "infrastructure_manager": "adif",
+    "gauge_mm": 1668,
+    "electrification": "3 kV CC",
+    "max_speed_kmh": 160,
+    "tracks": 2,
+    "reference_length_km": 12.011,
+    "status": "disponible",
+    "verification_source_id": "adif-declaracion-red-2026-mapas",
+    "description": "La línea de León se separa de la de Burgos en Venta de Baños. Pasa por Villamuriel de Cerrato y se une al ramal de Magaz en la aguja de Villalobón. Desde Palencia-Arroyo de Villalobón queda una vía de ancho ibérico hasta la estación de Palencia.\n\nLos regionales de Valladolid a Burgos que paran en Palencia entran y salen por el mismo lado de la estación. En cada viaje pasan dos veces por la aguja de Villalobón. Los trenes que siguen hacia León y Santander salen por el otro lado.",
+    "geometry_source": {
+      "source_id": "adif-tramos-v68",
+      "parts": [
+        {
+          "adif_sections": [
+            "061300004",
+            "061300006",
+            "061300015"
+          ],
+          "from": [
+            -4.4962087,
+            41.9173194
+          ],
+          "source_id": "adif-tramos-v68",
+          "to": [
+            -4.5338077,
+            42.0157894
+          ],
+          "trim": true,
+          "file": "raw/adif/tramos_2026-12-16.geojson.gz"
+        }
+      ]
+    },
+    "pk_origin_km": 285.3
+  },
+  "operators": [
+    {
+      "id": "adif",
+      "name": "Adif",
+      "role": "administrador_infraestructura",
+      "source_id": "adif-mapa-red"
+    },
+    {
+      "id": "renfe",
+      "name": "Renfe Viajeros",
+      "role": "operador",
+      "source_id": "renfe-gtfs-av-ld-md"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "venta-de-banos",
+      "name": "Venta de Baños",
+      "kind": "estacion",
+      "position": {
+        "lon": -4.4958943,
+        "lat": 41.91717431
+      },
+      "shared": true,
+      "anchor_geometry": true,
+      "reference_pk_km": 285.3
+    },
+    {
+      "id": "aguja-villalobon",
+      "name": "Aguja de Villalobón",
+      "kind": "bifurcacion",
+      "adif_code": "A1500",
+      "position": {
+        "lon": -4.51253816,
+        "lat": 41.98821408
+      },
+      "source_id": "adif-dependencias-pisuerga",
+      "description": "Se une aquí el ramal de Magaz. Los regionales de Valladolid a Burgos que paran en Palencia recorren dos veces el tramo de la aguja a la estación.",
+      "reference_pk_km": 293.217,
+      "details": {
+        "reversal_pairs": [
+          [
+            "venta-de-banos-palencia:venta-de-banos:aguja-villalobon",
+            "ramal-magaz:aguja-villalobon:bif-villamuriel-de-cerrato"
+          ]
+        ],
+        "reversal_pairs_source_id": "renfe-gtfs-av-ld-md",
+        "reversal_pairs_checked_on": "2026-12-17"
+      }
+    },
+    {
+      "id": "palencia-arroyo-de-villalobon",
+      "name": "Palencia-Arroyo de Villalobón",
+      "kind": "referencia",
+      "adif_code": "15000",
+      "position": {
+        "lon": -4.51334705,
+        "lat": 41.99103264
+      },
+      "source_id": "adif-dependencias-pisuerga",
+      "description": "Las dos vías que vienen de Venta de Baños se reducen a una a la entrada de Palencia.",
+      "reference_pk_km": 293.7,
+      "rank": "secundario"
+    },
+    {
+      "id": "palencia",
+      "name": "Palencia",
+      "kind": "estacion",
+      "position": {
+        "lon": -4.5338617,
+        "lat": 42.0157277
+      },
+      "shared": true,
+      "anchor_geometry": true,
+      "reference_pk_km": 297.3
+    }
+  ],
+  "connections": [],
+  "stop_mappings": {
+    "11000": {
+      "node": "venta-de-banos"
+    },
+    "14100": {
+      "node": "palencia"
+    },
+    "10000": {
+      "exits": [
+        "venta-de-banos"
+      ]
+    },
+    "10200": {
+      "exits": [
+        "venta-de-banos"
+      ]
+    },
+    "10203": {
+      "exits": [
+        "venta-de-banos"
+      ]
+    },
+    "10204": {
+      "exits": [
+        "venta-de-banos"
+      ]
+    },
+    "10205": {
+      "exits": [
+        "venta-de-banos"
+      ]
+    },
+    "10206": {
+      "exits": [
+        "venta-de-banos"
+      ]
+    },
+    "10207": {
+      "exits": [
+        "venta-de-banos"
+      ]
+    },
+    "10208": {
+      "exits": [
+        "venta-de-banos"
+      ]
+    },
+    "10209": {
+      "exits": [
+        "venta-de-banos"
+      ]
+    },
+    "10300": {
+      "exits": [
+        "venta-de-banos"
+      ]
+    },
+    "10302": {
+      "exits": [
+        "venta-de-banos"
+      ]
+    },
+    "10400": {
+      "exits": [
+        "venta-de-banos"
+      ]
+    },
+    "10409": {
+      "exits": [
+        "venta-de-banos"
+      ]
+    },
+    "10500": {
+      "exits": [
+        "venta-de-banos"
+      ]
+    },
+    "10501": {
+      "exits": [
+        "venta-de-banos"
+      ]
+    },
+    "10502": {
+      "exits": [
+        "venta-de-banos"
+      ]
+    },
+    "10503": {
+      "exits": [
+        "venta-de-banos"
+      ]
+    },
+    "10504": {
+      "exits": [
+        "venta-de-banos"
+      ]
+    },
+    "10600": {
+      "exits": [
+        "venta-de-banos"
+      ],
+      "via": [
+        {
+          "line": "valladolid-burgos",
+          "node": "venta-de-banos"
+        }
+      ]
+    },
+    "10602": {
+      "exits": [
+        "venta-de-banos"
+      ],
+      "via": [
+        {
+          "line": "valladolid-burgos",
+          "node": "venta-de-banos"
+        }
+      ]
+    },
+    "10603": {
+      "exits": [
+        "venta-de-banos"
+      ],
+      "via": [
+        {
+          "line": "valladolid-burgos",
+          "node": "venta-de-banos"
+        }
+      ]
+    },
+    "10604": {
+      "exits": [
+        "venta-de-banos"
+      ],
+      "via": [
+        {
+          "line": "valladolid-burgos",
+          "node": "venta-de-banos"
+        }
+      ]
+    },
+    "10605": {
+      "exits": [
+        "venta-de-banos"
+      ],
+      "via": [
+        {
+          "line": "valladolid-burgos",
+          "node": "venta-de-banos"
+        }
+      ]
+    },
+    "10610": {
+      "exits": [
+        "venta-de-banos"
+      ],
+      "via": [
+        {
+          "line": "valladolid-burgos",
+          "node": "venta-de-banos"
+        }
+      ]
+    },
+    "11004": {
+      "exits": [
+        "aguja-villalobon"
+      ],
+      "via": [
+        {
+          "line": "ramal-magaz",
+          "node": "aguja-villalobon"
+        }
+      ]
+    },
+    "11006": {
+      "exits": [
+        "aguja-villalobon"
+      ],
+      "via": [
+        {
+          "line": "ramal-magaz",
+          "node": "aguja-villalobon"
+        },
+        {
+          "line": "valladolid-burgos",
+          "node": "magaz"
+        }
+      ]
+    },
+    "11009": {
+      "exits": [
+        "aguja-villalobon"
+      ],
+      "via": [
+        {
+          "line": "ramal-magaz",
+          "node": "aguja-villalobon"
+        },
+        {
+          "line": "valladolid-burgos",
+          "node": "magaz"
+        }
+      ]
+    },
+    "11014": {
+      "exits": [
+        "aguja-villalobon"
+      ],
+      "via": [
+        {
+          "line": "ramal-magaz",
+          "node": "aguja-villalobon"
+        },
+        {
+          "line": "valladolid-burgos",
+          "node": "magaz"
+        }
+      ]
+    },
+    "11109": {
+      "exits": [
+        "aguja-villalobon"
+      ]
+    },
+    "11111": {
+      "exits": [
+        "aguja-villalobon"
+      ]
+    },
+    "11200": {
+      "exits": [
+        "aguja-villalobon"
+      ]
+    },
+    "11208": {
+      "exits": [
+        "aguja-villalobon"
+      ]
+    },
+    "11210": {
+      "exits": [
+        "aguja-villalobon"
+      ]
+    },
+    "11212": {
+      "exits": [
+        "aguja-villalobon"
+      ]
+    },
+    "11213": {
+      "exits": [
+        "aguja-villalobon"
+      ]
+    },
+    "11300": {
+      "exits": [
+        "aguja-villalobon"
+      ]
+    },
+    "11306": {
+      "exits": [
+        "aguja-villalobon"
+      ]
+    },
+    "11400": {
+      "exits": [
+        "aguja-villalobon"
+      ]
+    },
+    "11404": {
+      "exits": [
+        "aguja-villalobon"
+      ]
+    },
+    "11405": {
+      "exits": [
+        "aguja-villalobon"
+      ]
+    },
+    "11500": {
+      "exits": [
+        "aguja-villalobon"
+      ]
+    },
+    "11503": {
+      "exits": [
+        "aguja-villalobon"
+      ]
+    },
+    "11504": {
+      "exits": [
+        "aguja-villalobon"
+      ]
+    },
+    "11507": {
+      "exits": [
+        "aguja-villalobon"
+      ]
+    },
+    "11511": {
+      "exits": [
+        "aguja-villalobon"
+      ]
+    },
+    "11515": {
+      "exits": [
+        "aguja-villalobon"
+      ]
+    },
+    "11516": {
+      "exits": [
+        "aguja-villalobon"
+      ]
+    },
+    "11600": {
+      "exits": [
+        "aguja-villalobon"
+      ]
+    },
+    "14101": {
+      "exits": [
+        "palencia"
+      ],
+      "via": [
+        {
+          "line": "palencia-santander",
+          "node": "palencia"
+        }
+      ]
+    },
+    "14102": {
+      "exits": [
+        "palencia"
+      ],
+      "via": [
+        {
+          "line": "palencia-santander",
+          "node": "palencia"
+        }
+      ]
+    },
+    "14103": {
+      "exits": [
+        "palencia"
+      ],
+      "via": [
+        {
+          "line": "palencia-santander",
+          "node": "palencia"
+        }
+      ]
+    },
+    "14104": {
+      "exits": [
+        "palencia"
+      ],
+      "via": [
+        {
+          "line": "palencia-santander",
+          "node": "palencia"
+        }
+      ]
+    },
+    "14107": {
+      "exits": [
+        "palencia"
+      ],
+      "via": [
+        {
+          "line": "palencia-santander",
+          "node": "palencia"
+        }
+      ]
+    },
+    "14108": {
+      "exits": [
+        "palencia"
+      ],
+      "via": [
+        {
+          "line": "palencia-santander",
+          "node": "palencia"
+        }
+      ]
+    },
+    "14111": {
+      "exits": [
+        "palencia"
+      ],
+      "via": [
+        {
+          "line": "palencia-santander",
+          "node": "palencia"
+        }
+      ]
+    },
+    "14112": {
+      "exits": [
+        "palencia"
+      ],
+      "via": [
+        {
+          "line": "palencia-santander",
+          "node": "palencia"
+        }
+      ]
+    },
+    "14113": {
+      "exits": [
+        "palencia"
+      ],
+      "via": [
+        {
+          "line": "palencia-santander",
+          "node": "palencia"
+        }
+      ]
+    },
+    "14114": {
+      "exits": [
+        "palencia"
+      ],
+      "via": [
+        {
+          "line": "palencia-santander",
+          "node": "palencia"
+        }
+      ]
+    },
+    "14115": {
+      "exits": [
+        "palencia"
+      ],
+      "via": [
+        {
+          "line": "palencia-santander",
+          "node": "palencia"
+        }
+      ]
+    },
+    "14117": {
+      "exits": [
+        "palencia"
+      ],
+      "via": [
+        {
+          "line": "palencia-santander",
+          "node": "palencia"
+        }
+      ]
+    },
+    "14200": {
+      "exits": [
+        "palencia"
+      ],
+      "via": [
+        {
+          "line": "palencia-santander",
+          "node": "palencia"
+        }
+      ]
+    },
+    "14202": {
+      "exits": [
+        "palencia"
+      ],
+      "via": [
+        {
+          "line": "palencia-santander",
+          "node": "palencia"
+        }
+      ]
+    },
+    "14206": {
+      "exits": [
+        "palencia"
+      ],
+      "via": [
+        {
+          "line": "palencia-santander",
+          "node": "palencia"
+        }
+      ]
+    },
+    "14210": {
+      "exits": [
+        "palencia"
+      ],
+      "via": [
+        {
+          "line": "palencia-santander",
+          "node": "palencia"
+        }
+      ]
+    },
+    "14213": {
+      "exits": [
+        "palencia"
+      ],
+      "via": [
+        {
+          "line": "palencia-santander",
+          "node": "palencia"
+        }
+      ]
+    },
+    "14216": {
+      "exits": [
+        "palencia"
+      ],
+      "via": [
+        {
+          "line": "palencia-santander",
+          "node": "palencia"
+        }
+      ]
+    },
+    "14220": {
+      "exits": [
+        "palencia"
+      ],
+      "via": [
+        {
+          "line": "palencia-santander",
+          "node": "palencia"
+        }
+      ]
+    },
+    "14223": {
+      "exits": [
+        "palencia"
+      ],
+      "via": [
+        {
+          "line": "palencia-santander",
+          "node": "palencia"
+        }
+      ]
+    },
+    "14230": {
+      "exits": [
+        "palencia"
+      ],
+      "via": [
+        {
+          "line": "palencia-santander",
+          "node": "palencia"
+        }
+      ]
+    },
+    "15001": {
+      "exits": [
+        "palencia"
+      ]
+    },
+    "15003": {
+      "exits": [
+        "palencia"
+      ]
+    },
+    "15004": {
+      "exits": [
+        "palencia"
+      ]
+    },
+    "15007": {
+      "exits": [
+        "palencia"
+      ]
+    },
+    "15008": {
+      "exits": [
+        "palencia"
+      ]
+    },
+    "15009": {
+      "exits": [
+        "palencia"
+      ]
+    },
+    "15012": {
+      "exits": [
+        "palencia"
+      ]
+    },
+    "15015": {
+      "exits": [
+        "palencia"
+      ]
+    },
+    "15100": {
+      "exits": [
+        "palencia"
+      ]
+    },
+    "15106": {
+      "exits": [
+        "palencia"
+      ]
+    },
+    "15108": {
+      "exits": [
+        "palencia"
+      ]
+    },
+    "15109": {
+      "exits": [
+        "palencia"
+      ]
+    },
+    "15112": {
+      "exits": [
+        "palencia"
+      ]
+    },
+    "15113": {
+      "exits": [
+        "palencia"
+      ]
+    },
+    "15116": {
+      "exits": [
+        "palencia"
+      ]
+    },
+    "15118": {
+      "exits": [
+        "palencia"
+      ]
+    },
+    "15120": {
+      "exits": [
+        "palencia"
+      ]
+    },
+    "15122": {
+      "exits": [
+        "palencia"
+      ]
+    },
+    "15200": {
+      "exits": [
+        "palencia"
+      ]
+    },
+    "15203": {
+      "exits": [
+        "palencia"
+      ]
+    },
+    "15211": {
+      "exits": [
+        "palencia"
+      ]
+    },
+    "15218": {
+      "exits": [
+        "palencia"
+      ]
+    },
+    "15401": {
+      "exits": [
+        "palencia"
+      ]
+    },
+    "15410": {
+      "exits": [
+        "palencia"
+      ]
+    },
+    "20002": {
+      "exits": [
+        "palencia"
+      ]
+    },
+    "20005": {
+      "exits": [
+        "palencia"
+      ]
+    },
+    "20006": {
+      "exits": [
+        "palencia"
+      ]
+    },
+    "20007": {
+      "exits": [
+        "palencia"
+      ]
+    },
+    "20008": {
+      "exits": [
+        "palencia"
+      ]
+    },
+    "20100": {
+      "exits": [
+        "palencia"
+      ]
+    },
+    "20102": {
+      "exits": [
+        "palencia"
+      ]
+    },
+    "20103": {
+      "exits": [
+        "palencia"
+      ]
+    },
+    "20104": {
+      "exits": [
+        "palencia"
+      ]
+    },
+    "20106": {
+      "exits": [
+        "palencia"
+      ]
+    },
+    "20111": {
+      "exits": [
+        "palencia"
+      ]
+    },
+    "20113": {
+      "exits": [
+        "palencia"
+      ]
+    },
+    "20200": {
+      "exits": [
+        "palencia"
+      ]
+    },
+    "30100": {
+      "exits": [
+        "venta-de-banos"
+      ]
+    },
+    "30110": {
+      "exits": [
+        "venta-de-banos"
+      ]
+    },
+    "32001": {
+      "exits": [
+        "venta-de-banos"
+      ]
+    },
+    "32002": {
+      "exits": [
+        "venta-de-banos"
+      ]
+    },
+    "32003": {
+      "exits": [
+        "venta-de-banos"
+      ]
+    },
+    "32004": {
+      "exits": [
+        "venta-de-banos"
+      ]
+    },
+    "32006": {
+      "exits": [
+        "venta-de-banos"
+      ]
+    },
+    "32007": {
+      "exits": [
+        "venta-de-banos"
+      ]
+    },
+    "32008": {
+      "exits": [
+        "venta-de-banos"
+      ]
+    },
+    "32009": {
+      "exits": [
+        "venta-de-banos"
+      ]
+    }
+  },
+  "corridor_filter": {
+    "required_stop_ids": [
+      "11000",
+      "14100"
+    ],
+    "description": "Los regionales que paran en Venta de Baños y en Palencia recorren los dos tramos de ancho ibérico. Cuando siguen hacia Magaz vuelven desde Palencia hasta la aguja de Villalobón."
+  },
+  "attribute_sections": [
+    {
+      "attribute": "gauge",
+      "from_node": "venta-de-banos",
+      "to_node": "palencia",
+      "value": "iberico",
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-17",
+      "note": "Ancho ibérico según los tramos de la edición V68."
+    },
+    {
+      "attribute": "electrification",
+      "from_node": "venta-de-banos",
+      "to_node": "palencia",
+      "value": "3 kV CC",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Mapa 3. Electrificación a 3.000 V en corriente continua."
+    },
+    {
+      "attribute": "mando",
+      "from_node": "venta-de-banos",
+      "to_node": "palencia",
+      "value": "ctc",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Mapa 4. Control de tráfico centralizado."
+    },
+    {
+      "attribute": "proteccion_tren",
+      "from_node": "venta-de-banos",
+      "to_node": "palencia",
+      "value": "asfa",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Mapa 4. ASFA convencional."
+    },
+    {
+      "attribute": "tracks",
+      "from_node": "venta-de-banos",
+      "to_node": "palencia-arroyo-de-villalobon",
+      "value": 2,
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-17",
+      "note": "La sección de Venta de Baños a la aguja de Villalobón y los últimos metros hasta Palencia-Arroyo de Villalobón son de vía doble."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "venta-de-banos",
+      "to_node": "palencia-arroyo-de-villalobon",
+      "value": "bab",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Mapa 4. Bloqueo automático de vías banalizadas."
+    },
+    {
+      "attribute": "tracks",
+      "from_node": "palencia-arroyo-de-villalobon",
+      "to_node": "palencia",
+      "value": 1,
+      "source_id": "transportes-acceso-palencia",
+      "checked_on": "2026-12-17",
+      "note": "En la entrada de Palencia queda una vía de ancho ibérico, paralela a la de alta velocidad."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "palencia-arroyo-de-villalobon",
+      "to_node": "palencia",
+      "value": "bau",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Mapa 4. Bloqueo automático en vía única."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "venta-de-banos",
+      "to_node": "palencia",
+      "value": 160,
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Mapa 3. Máxima de 160 km/h en la línea convencional de Venta de Baños a Palencia."
+    }
+  ],
+  "route_overrides": []
+}

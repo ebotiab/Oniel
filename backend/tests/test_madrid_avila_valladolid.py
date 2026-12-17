@@ -133,12 +133,7 @@ def test_nodes_stations_and_dashed_branches(line: BuiltNetwork) -> None:
     }
     assert line.node("avila").spec.adif_code == AVILA
     assert line.node("medina-del-campo").spec.adif_code == MEDINA
-    assert {c.id: c.node_id for c in line.spec.connections} == {
-        "conv-valladolid-venta-de-banos": "valladolid-campo-grande",
-    }
-    for c in line.spec.connections:
-        node = line.node(c.node_id).spec.position
-        assert c.sketch[0] == (node.lon, node.lat) and c.status == "no_cargada"
+    assert line.spec.connections == []
 
 
 def test_chamartin_and_valladolid_are_the_high_speed_nodes(line: BuiltNetwork) -> None:
@@ -284,4 +279,8 @@ def test_the_burgos_line_now_reaches_these_stations_through_valladolid() -> None
             LINE,
             "valladolid-campo-grande",
         )
-    assert not other[PRINCIPE_PIO].via
+    assert [(v.line, v.node) for v in other[PRINCIPE_PIO].via] == [
+        ("valladolid-burgos", "burgos-rosa-manzano"),
+        (LINE, "valladolid-campo-grande"),
+        ("enlace-principe-pio-pinar", "pinar-de-las-rozas"),
+    ]

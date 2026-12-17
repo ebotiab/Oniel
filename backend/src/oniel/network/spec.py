@@ -448,6 +448,9 @@ class RouteOverride(BaseModel):
     id: str
     description: str
     consecutive_stop_ids: list[str] = Field(min_length=2)
+    #: Dos servicios pueden tener las mismas paradas y seguir líneas paralelas.
+    #: El número se contrasta junto con la secuencia, también en sentido inverso.
+    train_numbers: list[str] | None = Field(default=None, min_length=1)
     #: Limita un desvío temporal a los viajes acreditados, en su edición.
     trip_ids: list[str] | None = Field(default=None, min_length=1)
     from_stop_id: str | None = None

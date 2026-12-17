@@ -15,6 +15,7 @@ test.describe('La línea de alta velocidad Madrid – Cuenca – Valencia', () =
     await campo.fill('cuenca')
     const primero = page.getByRole('option').first()
     await expect(primero).toContainText('Cuenca-Fernando Zóbel')
+    await expect(page.getByRole('option').nth(1)).toContainText('Cuencabuena')
     await expect(primero).toContainText('Estación')
     await campo.press('Enter')
     await expect(page).toHaveURL(/\/nodo\/cuenca-fernando-zobel$/)

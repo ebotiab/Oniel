@@ -133,6 +133,7 @@ async def test_import_all_skips_when_nothing_changed(capfire: CaptureLogfire) ->
             + 19  # regresos de Cerbère a Portbou
             + 10  # los trenes que empiezan o acaban en Cercedilla
             + 54  # viajes nuevos en el túnel de Zaragoza y la línea de Caspe
+            + 48  # Valladolid – Venta de Baños y los dos accesos de Palencia
         )
         assert first["gtfs"][0]["trips_imported"] == expected
         # misma huella: se salta sin tocar la base
@@ -159,9 +160,10 @@ async def test_import_all_skips_when_nothing_changed(capfire: CaptureLogfire) ->
         # Las 17 variantes entre Madrid y Castelló invierten la marcha en Joaquín Sorolla.
         # Las 17 de Toledo a Albacete recorren dos tramos dos veces para parar en Atocha.
         # Los 14 regionales de Canfranc entran y salen por el acceso de Huesca.
+        # Otros 14 repiten los dos tramos entre la aguja de Villalobón y Palencia.
         assert (
             await conn.fetchval("SELECT count(*) FROM later_segment_passes")
-            == 244 + 4 * 2 + 17 + 17 * 2 + 14
+            == 244 + 4 * 2 + 17 + 17 * 2 + 14 + 14 * 2
         )
         assert sum(round_trips.values()) < 40 * len(SPECS)
         # y guardan lo mismo: los trenes, con sus días, sus paradas y sus pasos por tramo

@@ -63,7 +63,7 @@ from conftest import (
 from pydantic import ValidationError
 
 from oniel.geo import haversine_km
-from oniel.gtfs.reader import GtfsFeed, GtfsTrip
+from oniel.gtfs.reader import GtfsFeed, GtfsStopTime, GtfsTrip
 from oniel.gtfs.trips import (
     LoadedLine,
     MatchedRoute,
@@ -149,6 +149,27 @@ def test_match_is_consecutive_and_works_in_both_directions() -> None:
     assert match_override(r, ["y", "c", "b", "a"]) is True
     assert match_override(r, ["a", "x", "b", "c"]) is None  # no van seguidas
     assert match_override(r, ["a", "b"]) is None
+
+
+def test_el_numero_se_aplica_junto_a_la_edicion_y_las_paradas_en_los_dos_sentidos(
+    spec: NetworkSpec,
+) -> None:
+    condicion = rule(from_stop_id="b", train_numbers=["00631", "37632"], trip_ids=["t1", "t2"])
+    elegida = spec.model_copy(update={"route_overrides": [condicion]})
+    for orden, numero in (("abc", "00631"), ("cba", "37632")):
+        paradas = [GtfsStopTime(i, k, i * 60, i * 60, 0, 0) for i, k in enumerate(orden)]
+        tren = GtfsTrip("t1", "r", "s", numero, "Regional", paradas)
+        via = route_for_trip(elegida, tren)
+        assert via is not None
+        assert via.reversed == (orden == "cba")
+        tren.trip_id = "otra-edicion"
+        assert route_for_trip(elegida, tren) is None
+        tren.trip_id = "t2"
+        tren.train_number = "37167"
+        assert route_for_trip(elegida, tren) is None
+        tren.train_number = numero
+        tren.stop_times.pop(1)
+        assert route_for_trip(elegida, tren) is None
 
 
 def test_calls_on_line_keeps_the_declared_span_in_the_trip_direction() -> None:
@@ -737,7 +758,10 @@ def test_validate_reports_the_rules_and_no_problems() -> None:
         # la de León a Gijón no tiene reglas: ningún tren la cruza sin parar en ella
         LEON_GIJON_SPEC.name: {},
         # ni la de Burgos a Vitoria: todos sus trenes paran en dos de sus estaciones
-        BURGOS_VITORIA_SPEC.name: {},
+        BURGOS_VITORIA_SPEC.name: {
+            "miranda-por-la-convencional-sin-paradas": 12,
+            "palencia-burgos-por-soto-de-cerrato": 6,
+        },
         # las dos de Galicia, la de los trenes de Ourense a Vilagarcía que no entran en Santiago
         LAV_SANTIAGO_SPEC.name: {"ourense-vilagarcia-sin-santiago": 10},
         EJE_ATLANTICO_SPEC.name: {"ourense-vilagarcia-sin-santiago": 10},
@@ -808,6 +832,9 @@ def test_validate_reports_the_rules_and_no_problems() -> None:
         "enlace-pasillo-verde.json": {"principe-pio-atocha": 12},
         "villalba-segovia.json": {},
         "torralba-soria.json": {},
+        "valladolid-burgos.json": {"sin-paradas-valladolid-burgos": 12},
+        "venta-de-banos-palencia.json": {},
+        "ramal-magaz.json": {},
         "guadalajara-casetas.json": {},
         "madrid-guadalajara.json": {},
         "enlace-cambiador-zaragoza.json": {"lleida-tudela-cambiador-zaragoza": 33},

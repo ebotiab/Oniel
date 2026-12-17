@@ -470,6 +470,12 @@ def _link_turn(
         after = second.get(link)
         if after is None or before == after:
             continue
+        # En Villalobón la estación queda fuera del triángulo. Solo para los dos
+        # brazos declarados cabe ir a ella y volver. _must_reverse obliga a hacerlo.
+        if _must_reverse(graph, node_id, previous, edge) and _reversal_pair(
+            graph, node_id, previous, edge
+        ):
+            continue
         # La inversión de un enlace no levanta la prohibición de otro.
         if (
             before == 0
@@ -480,6 +486,11 @@ def _link_turn(
             return "blocked"
         reversal = True
     return "reversal" if reversal else None
+
+
+def _reversal_pair(graph: Graph, node_id: str, previous: Edge, edge: Edge) -> bool:
+    pairs = graph.nodes[node_id].reversal_pairs
+    return (previous.id, edge.id) in pairs or (edge.id, previous.id) in pairs
 
 
 def _must_reverse(graph: Graph, node_id: str, previous: Edge, edge: Edge) -> bool:
@@ -630,7 +641,7 @@ def _walk(
             added: list[_Step] = [(edge, nxt)]
             if incoming is not None and _must_reverse(graph, at, incoming, edge):
                 out = reversal(at, incoming)
-                if out is None:
+                if out is None or _link_turn(graph, at, out[-1][0], edge) == "blocked":
                     return None
                 added = [*out, (edge, nxt)]
             if max_changes is not None:
@@ -842,8 +853,10 @@ def _route(graph: Graph, start: str, steps: list[_Step]) -> Route:
             for (edge, node_id), (after, _) in itertools.pairwise(steps)
             if edge.id == after.id
             or _link_turn(graph, node_id, edge, after) == "reversal"
-            or (edge.id, after.id) in graph.nodes[node_id].reversal_pairs
-            or (after.id, edge.id) in graph.nodes[node_id].reversal_pairs
+            or (
+                graph.nodes[node_id].kind == "estacion"
+                and _reversal_pair(graph, node_id, edge, after)
+            )
         ],
     )
 
@@ -957,6 +970,30 @@ def _station_arms(graph: Graph, own: list[_Step], direct: list[_Step]) -> bool:
     )
 
 
+def _via_branch_station(graph: Graph, own: list[_Step], direct: list[_Step]) -> bool:
+    """Dos brazos de un triángulo con ida y vuelta a una estación más allá de la aguja.
+
+    El trayecto corto evita la aguja por el tercer lado. En el largo la inversión
+    debe haberse declarado para este par de brazos y haberse recorrido de verdad.
+    """
+    if not direct or len(own) < 4:
+        return False
+    sides = graph.link_sides()
+    for link, side in sides.get(direct[0][0].id, {}).items():
+        if side == 0 or any(sides.get(e.id, {}).get(link) != side for e, _ in direct):
+            continue
+        arms = [(i, e, n) for i, (e, n) in enumerate(own) if link in sides.get(e.id, {})]
+        if {sides[e.id][link] for _, e, _ in arms} != {0, 3 - side}:
+            continue
+        for (i, before, at), (j, after, _) in itertools.pairwise(arms):
+            if j <= i + 2 or own[j - 1][1] != at or not _reversal_pair(graph, at, before, after):
+                continue
+            via = [e.id for e, _ in own[i + 1 : j]]
+            if len(arms) + len(via) == len(own) and len(via) % 2 == 0 and via == via[::-1]:
+                return True
+    return False
+
+
 def _strays(
     steps: list[_Step],
     shorter: list[_Step],
@@ -982,7 +1019,10 @@ def _strays(
     other_steps = shorter[head : len(shorter) - tail]
     if _raw_length(own_steps) <= _raw_length(other_steps) * max_ratio:
         return False
-    if comparison_graph is not None and _station_arms(comparison_graph, own_steps, other_steps):
+    if comparison_graph is not None and (
+        _station_arms(comparison_graph, own_steps, other_steps)
+        or _via_branch_station(comparison_graph, own_steps, other_steps)
+    ):
         # Al comparar el enlace con su estación, se conserva el tope sobre el viaje completo.
         return _raw_length(steps) > _raw_length(shorter) * max_ratio
     return True
@@ -1094,7 +1134,10 @@ def _shortest_walk(
                             graph, node_id, previous, lambda e: True, lambda n: True
                         )
                     excursion: list[_Step] | None = graph._memo[key]
-                    if excursion is None:
+                    if (
+                        excursion is None
+                        or _link_turn(graph, node_id, excursion[-1][0], edge) == "blocked"
+                    ):
                         continue
                     added = (*excursion, *added)
             total = changes

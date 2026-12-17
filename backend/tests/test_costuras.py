@@ -62,12 +62,11 @@ def test_lines_drawn_from_both_ends_are_one_connection_now() -> None:
     connections = {c.id: c for p in SPECS for c in load_network_spec(p).connections}
     for gone in ("conv-albacete-levante", "conv-los-naranjos-cordoba", "merida-ciudad-real"):
         assert gone not in connections
+    assert "conv-valladolid-venta-de-banos" not in connections
     ends = {
         "conv-chinchilla-murcia-cartagena": ("bif-chinchilla", "murcia-del-carmen"),
         "conv-cordoba-sevilla": ("cordoba", "bif-los-naranjos"),
         "conv-ciudad-real-badajoz": ("ciudad-real", "merida"),
-        # la convencional de Valladolid a Burgos: por ella llegan a Burgos los regionales
-        "conv-valladolid-venta-de-banos": ("valladolid-campo-grande", "burgos-rosa-manzano"),
     }
     for connection, pair in ends.items():
         assert (connections[connection].node_id, connections[connection].to_node_id) == pair

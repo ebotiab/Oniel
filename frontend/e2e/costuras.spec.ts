@@ -53,11 +53,13 @@ test.describe('Conexiones a trazos entre dos nodos cargados', () => {
     }
   })
 
-  test('Burgos dice por dónde llegan los regionales de Valladolid: la línea convencional, a trazos', async ({ page }) => {
+  test('la convencional de Valladolid llega a Burgos por la variante y ya no se anuncia a trazos', async ({ page }) => {
     await page.goto('/nodo/burgos-rosa-manzano')
     const ficha = page.getByTestId('detalle-nodo')
     await expect(ficha.getByRole('heading', { name: 'Burgos-Rosa Manzano' })).toBeVisible()
-    await expect(ficha).toContainText('Línea convencional Valladolid – Venta de Baños – Burgos hacia Venta de Baños y Valladolid')
+    expect(conexiones.some(c => c.id === 'conv-valladolid-venta-de-banos')).toBe(false)
+    await expect(ficha).toContainText('Bifurcación Aranda')
+    await expect(ficha).not.toContainText('hacia Venta de Baños y Valladolid')
     await expect(ficha).not.toContainText('donde acaba esta línea')
   })
 
