@@ -451,6 +451,15 @@ class Infraestructura(unittest.TestCase):
         self.assertEqual(sum(i.length for i in parts), 3780)
         self.assertTrue(any(i.a == "aguja-184" and i.b == "B1507" for i in parts))
 
+    def test_la_144_empieza_en_villabona_y_termina_en_aviles(self):
+        steps = self.axes["144"].steps
+        self.assertEqual([s.part.section.key for s in steps], ["061440010", "061440020"])
+        arm = self.network.sections["061440010"]
+        self.assertLess(self.network.points["15301"].distance(Point(arm.path.coords[0])), 15)
+        self.assertEqual(arm.length, 10723 - 252)
+        self.assertEqual(steps[-1].part.b, "16403")
+        self.assertEqual(sum(s.part.length for s in steps), 17700 - 252)
+
     def test_el_04193_sale_de_la_084_hacia_la_164_sin_ocultar_las_paralelas(self):
         # Se conserva la hora de cabecera de Renfe separada de la hora de descarga.
         # Durante la maniobra hay puntos próximos a dos vías y otro fuera del margen.

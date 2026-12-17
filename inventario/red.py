@@ -237,6 +237,24 @@ class Network:
             path = changed[key] if key in changed else project(r)
             if p["COD_ESTADO"] != "EX" or a == b or a not in deps or b not in deps:
                 raise ValueError(f"Tramo incoherente {key}")
+            if key == "061440010":
+                # La referencia arranca al este de la estación, dentro de
+                # la plataforma que ya se cuenta al llegar por la 130.
+                if (a, b) != ("15301", "16400"):
+                    raise ValueError("Revisar el origen de la línea 144")
+                checked_path(records, "osm-144-aviles", base)
+                shared = path.project(self.points[a])
+                trunk = project(lines["061300250"])
+                if not (240 < shared < 260 and path.distance(self.points[a]) < 15):
+                    raise ValueError("Revisar la posición de Villabona en la 144")
+                if any(
+                    trunk.distance(path.interpolate(i)) > 30 for i in range(0, round(shared) + 1, 5)
+                ):
+                    raise ValueError(
+                        "Revisar la parte de la 144 que comparte la entrada de Villabona"
+                    )
+                common_metres = round(p["LONGITUD"] * shared / path.length)
+                path = substring(path, shared, path.length)
             if key == "061840010":
                 if (a, b) != ("08205", "B1507"):
                     raise ValueError("Revisar el acceso de Vilecha")
@@ -272,6 +290,8 @@ class Network:
                 path,
                 p["COD_TIPO_R"],
             )
+            if key == "061440010":
+                section = replace(section, length=section.length - common_metres)
             if key == "111700010":
                 # Solo la plataforma entre las dos agujas. V68 sigue al este
                 # sobre la 080 y al oeste sobre la 084.

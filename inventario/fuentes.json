@@ -3749,5 +3749,17 @@
     "origen": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
     "consulta": "2026-12-17T19:36:27+01:00",
     "sha256": "db943c282fd7d034e540d73a4418dc8ebff823455ebd9d60ff568232d91a3816"
+  },
+  "osm-144-aviles": {
+    "autor": "© OpenStreetMap contributors",
+    "licencia": "ODbL 1.0",
+    "condiciones": "https://www.openstreetmap.org/copyright",
+    "ficha": "https://www.openstreetmap.org/relation/18364319/history",
+    "uso": "Comprobación de la doble vía del acceso a Villabona y del trazado de la 144 hasta Avilés. Se conservan las vías y los nodos sin los datos de las cuentas colaboradoras.",
+    "origen": "https://api.openstreetmap.org/api/0.6/relation/18364319/full.json",
+    "consulta": "2026-12-17T21:56:10+01:00",
+    "sha256_descarga": "715ea53840303313e768f5b77382d37f5688a5ad7d414d225a27e858238d3855",
+    "sha256": "8f62c9890b8ce56b6cf7330e3563c55b4dd6c124212fe228e9c6ada2d609c30b",
+    "archivo": "originales/osm-144-aviles_2026-12-17.json.gz"
   }
 }
