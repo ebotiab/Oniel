@@ -320,10 +320,11 @@ async def test_a_new_file_keeps_the_previous_dataset(
     # Madrid-Atocha Cercanías y la bifurcación Planetario)
     passes = (4295 + 121) + (1165 + 267 + 414) + (66 + 372) + (62 + 6) + (478 + 516)
     passes += (1250 + 68) + 498  # las dos líneas de alta velocidad a Málaga y a Granada
-    # la alta velocidad de Barcelona, todos estimados: 6.851 en la línea y 97 y 224 en los
-    # baipases de Zaragoza y de Lleida. Eran 7.590 cuando el tren que no para figuraba por la
+    # la alta velocidad de Barcelona, todos estimados: 7.148 en la línea y 97 y 224 en los
+    # baipases de Zaragoza y de Lleida. Serían 7.984 si el tren que no para figuraba por la
     # estación: el que rodea Zaragoza deja tres tramos y gana uno; el que rodea Lleida, dos y uno
-    passes += 6851 + 97 + 224
+    passes += 7148 + 97 + 224
+    passes += 33 * 2  # el cambiador de Delicias
     # la de Madrid a Valencia, todos estimados: eran 4.314 antes de cargar el trecho de
     # Madrid-Chamartín a Torrejón de Velasco, que añade dos tramos a los 367 viajes de Chamartín
     passes += 5302  # otros 254 entre la bifurcación Jesús y la terminal
@@ -358,7 +359,7 @@ async def test_a_new_file_keeps_the_previous_dataset(
     passes += 2028 + 4255  # la de València a Alicante por Xàtiva, publicados y estimados
     passes += 2375 + 3164  # Madrid a Valladolid con el acceso de Ávila
     passes += 372 + 993  # la de Palencia a Santander, publicados y estimados
-    passes += 471 + 1515  # la de Zaragoza a Logroño, publicados y estimados
+    passes += 427 + 1640  # la de Zaragoza a Logroño, publicados y estimados
     passes += 192 + 448  # la de Castejón a Pamplona, publicados y estimados
     passes += 18 + 66  # la de Miranda de Ebro a Bilbao, publicados y estimados
     passes += 48 + 391  # la de Sevilla a Huelva, publicados y estimados

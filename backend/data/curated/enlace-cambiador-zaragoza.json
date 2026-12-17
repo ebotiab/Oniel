@@ -1,0 +1,251 @@
+{
+  "line": {
+    "id": "enlace-cambiador-zaragoza",
+    "name": "Enlace del cambiador de Zaragoza-Delicias",
+    "short_name": "060 y 290",
+    "sort_order": 79,
+    "zone": "aragon-navarra-rioja",
+    "mode": "ferrocarril",
+    "infrastructure_manager": "adif",
+    "link_of": "zaragoza-castejon-logrono",
+    "link_towards": "utebo",
+    "tracks": 1,
+    "max_speed_kmh": 30,
+    "reference_length_km": 0.742,
+    "description": "Los trenes de Barcelona a Pamplona, Bilbao y Galicia llegan por alta velocidad a Zaragoza-Delicias. Tras la parada salen por el lado de Madrid y se separan de esa línea para cambiar de ancho.\n\nLa línea 060 llega al cambiador por una vía de ancho estándar. Al otro lado, la 290 continúa en ancho ibérico hasta la línea convencional que va a Casetas y Tudela. En sentido contrario el tren cambia de ancho antes de entrar en Delicias.\n\nLos regionales de Casetas y del túnel de Zaragoza utilizan la vía convencional durante todo el viaje por la ciudad.",
+    "geometry_source": {
+      "source_id": "osm-acceso-cambiador-zaragoza-144175853",
+      "parts": [
+        {
+          "source_id": "osm-acceso-cambiador-zaragoza-144175853",
+          "file": "raw/osm/via_144175853_cambiador_zaragoza_2026-12-17.json",
+          "way_ref": "060",
+          "to": [
+            -0.929383,
+            41.6687839
+          ],
+          "from": [
+            -0.92537,
+            41.6662226
+          ]
+        },
+        {
+          "source_id": "osm-acceso-cambiador-zaragoza-144175856",
+          "file": "raw/osm/via_144175856_cambiador_zaragoza_2026-12-17.json",
+          "way_ref": "060",
+          "to": [
+            -0.9294638,
+            41.6688332
+          ],
+          "from": [
+            -0.929383,
+            41.6687839
+          ]
+        },
+        {
+          "source_id": "osm-acceso-cambiador-zaragoza-144175858",
+          "file": "raw/osm/via_144175858_cambiador_zaragoza_2026-12-17.json",
+          "way_ref": "290",
+          "to": [
+            -0.9295427,
+            41.6688814
+          ],
+          "from": [
+            -0.9294638,
+            41.6688332
+          ]
+        },
+        {
+          "source_id": "osm-acceso-cambiador-zaragoza-144175864",
+          "file": "raw/osm/via_144175864_cambiador_zaragoza_2026-12-17.json",
+          "way_ref": "290",
+          "to": [
+            -0.932415,
+            41.6706395
+          ],
+          "from": [
+            -0.9295427,
+            41.6688814
+          ]
+        }
+      ]
+    },
+    "verification_source_id": "adif-dependencias-cambiador-zaragoza"
+  },
+  "operators": [
+    {
+      "id": "adif",
+      "name": "Adif / Adif Alta Velocidad",
+      "role": "administrador_infraestructura",
+      "source_id": "adif-mapa-red"
+    },
+    {
+      "id": "renfe",
+      "name": "Renfe Viajeros",
+      "role": "operador",
+      "source_id": "renfe-gtfs-av-ld-md"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "bif-cambiador-zaragoza",
+      "name": "Bifurcación del cambiador de Zaragoza",
+      "kind": "bifurcacion",
+      "position": {
+        "lon": -0.92537,
+        "lat": 41.6662226
+      },
+      "shared": true,
+      "anchor_geometry": true
+    },
+    {
+      "id": "cambiador-zaragoza-delicias",
+      "name": "Cambiador de Zaragoza-Delicias",
+      "kind": "cambiador",
+      "position": {
+        "lon": -0.9294638,
+        "lat": 41.6688332
+      },
+      "source_id": "osm-acceso-cambiador-zaragoza-144175856",
+      "adif_code": "70899",
+      "description": "Los trenes de Barcelona llegan por la vía de ancho estándar y salen hacia Casetas por la de ancho ibérico. En sentido contrario cambian de ancho antes de parar en Zaragoza-Delicias.",
+      "rank": "principal"
+    },
+    {
+      "id": "aguja-cim-zaragoza",
+      "name": "Aguja de la CIM de Zaragoza",
+      "kind": "bifurcacion",
+      "position": {
+        "lon": -0.932415,
+        "lat": 41.6706395
+      },
+      "shared": true,
+      "anchor_geometry": true
+    }
+  ],
+  "connections": [],
+  "attribute_sections": [
+    {
+      "attribute": "tracks",
+      "value": 1,
+      "from_node": "bif-cambiador-zaragoza",
+      "to_node": "aguja-cim-zaragoza",
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-17",
+      "note": "Las secciones 120600010 y 022900010 son de vía única."
+    },
+    {
+      "attribute": "gauge",
+      "value": "estandar",
+      "from_node": "bif-cambiador-zaragoza",
+      "to_node": "cambiador-zaragoza-delicias",
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-17",
+      "note": "Ancho de la línea 060 en el catálogo V68 de Adif."
+    },
+    {
+      "attribute": "electrification",
+      "value": "25 kV 50 Hz",
+      "from_node": "bif-cambiador-zaragoza",
+      "to_node": "cambiador-zaragoza-delicias",
+      "source_id": "osm-acceso-cambiador-zaragoza-144175853",
+      "checked_on": "2026-12-17",
+      "note": "Tensión y frecuencia en las vías 144175853 y 144175856 de OpenStreetMap."
+    },
+    {
+      "attribute": "proteccion_tren",
+      "value": "asfa",
+      "from_node": "bif-cambiador-zaragoza",
+      "to_node": "cambiador-zaragoza-delicias",
+      "source_id": "osm-acceso-cambiador-zaragoza-144175853",
+      "checked_on": "2026-12-17",
+      "note": "Las dos vías cartografiadas de la 060 indican ASFA en OpenStreetMap."
+    },
+    {
+      "attribute": "gauge",
+      "value": "iberico",
+      "from_node": "cambiador-zaragoza-delicias",
+      "to_node": "aguja-cim-zaragoza",
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-17",
+      "note": "Ancho de la línea 290 en el catálogo V68 de Adif."
+    },
+    {
+      "attribute": "electrification",
+      "value": "3 kV CC",
+      "from_node": "cambiador-zaragoza-delicias",
+      "to_node": "aguja-cim-zaragoza",
+      "source_id": "osm-acceso-cambiador-zaragoza-144175858",
+      "checked_on": "2026-12-17",
+      "note": "Tensión y frecuencia en las vías 144175858 y 144175864 de OpenStreetMap."
+    },
+    {
+      "attribute": "proteccion_tren",
+      "value": "asfa",
+      "from_node": "cambiador-zaragoza-delicias",
+      "to_node": "aguja-cim-zaragoza",
+      "source_id": "osm-acceso-cambiador-zaragoza-144175858",
+      "checked_on": "2026-12-17",
+      "note": "Las dos vías cartografiadas de la 290 indican ASFA en OpenStreetMap."
+    },
+    {
+      "attribute": "mando",
+      "value": "sin_dato_publicado",
+      "from_node": "bif-cambiador-zaragoza",
+      "to_node": "aguja-cim-zaragoza",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "El mapa 4 representa las líneas que llegan a Delicias a escala nacional. No identifica por separado el régimen de estos dos ramales."
+    },
+    {
+      "attribute": "bloqueo",
+      "value": "sin_dato_publicado",
+      "from_node": "bif-cambiador-zaragoza",
+      "to_node": "aguja-cim-zaragoza",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "El mapa 4 representa las líneas que llegan a Delicias a escala nacional. No identifica por separado el régimen de estos dos ramales."
+    }
+  ],
+  "stop_mappings": {
+    "04040": {
+      "exits": [
+        "bif-cambiador-zaragoza"
+      ],
+      "via": [
+        {
+          "line": "lav-madrid-barcelona",
+          "node": "bif-cambiador-zaragoza"
+        }
+      ]
+    },
+    "81202": {
+      "exits": [
+        "aguja-cim-zaragoza"
+      ],
+      "via": [
+        {
+          "line": "zaragoza-castejon-logrono",
+          "node": "aguja-cim-zaragoza"
+        }
+      ]
+    }
+  },
+  "corridor_filter": {
+    "min_node_stops": 1,
+    "description": "Se exige la secuencia de Lleida, Delicias y Tudela, o la inversa."
+  },
+  "route_overrides": [
+    {
+      "consecutive_stop_ids": [
+        "78400",
+        "04040",
+        "81202"
+      ],
+      "description": "Entre Lleida y Tudela, con parada en Zaragoza-Delicias, se cambia de ancho por las líneas 060 y 290. Se comprueba la misma secuencia en sentido inverso.",
+      "id": "lleida-tudela-cambiador-zaragoza",
+      "from_stop_id": "04040",
+      "to_stop_id": "81202"
+    }
+  ]
+}

@@ -217,6 +217,7 @@ def test_validate_reports_coverage_and_unregistered_sources(tmp_path: Path) -> N
         # a Camp de Tarragona, el mixto hasta Castelló (18 tramos) y el estándar del último, que
         # además va a otra tensión
         other = {
+            "enlace-cambiador-zaragoza": 2,
             "lav-antequera-granada": 3,
             "lav-monforte-murcia": 1,
             "lav-olmedo-ourense": 1,
@@ -236,6 +237,7 @@ def test_validate_reports_coverage_and_unregistered_sources(tmp_path: Path) -> N
         # bifurcación Planetario a Humanes, tres tramos con catenaria en una línea sin electrificar,
         # y los tres de la variante de Pajares, a 25 kV en una línea a 3 kV
         wired = {
+            "enlace-cambiador-zaragoza": 2,
             "valencia-castello-tarragona": 1,
             "enlace-jesus-joaquin-sorolla": 1,
             "madrid-plasencia": 3,
@@ -341,6 +343,20 @@ def test_every_segment_of_every_loaded_line_has_its_signalling_with_source_and_d
                     and segment.from_node.spec.kind == "cambiador"
                 ):
                     source = "fomento-puesta-servicio-188"
+                if net.spec.line.id == "enlace-cambiador-zaragoza":
+                    if attribute == "proteccion_tren":
+                        way = (
+                            "144175853"
+                            if segment.from_node.spec.kind != "cambiador"
+                            else "144175858"
+                        )
+                        assert value.source_id == f"osm-acceso-cambiador-zaragoza-{way}"
+                        assert value.value == "asfa"
+                    else:
+                        assert value.source_id == DR
+                        assert value.value == "sin_dato_publicado"
+                    assert value.checked_on == dt.date(2026, 12, 17)
+                    continue
                 if net.spec.line.id == "enlace-el-chaparral-arroyo-de-la-herrera":
                     source = "adif-av-puesta-servicio-534"
                 if net.spec.line.id == "enlace-gobantes-bobadilla":

@@ -47,9 +47,10 @@
      "description": "Cambiador de ancho por el que los trenes de Madrid a Pamplona y Logroño dejan la alta velocidad. Siguen por una vía de ancho ibérico hasta Cabañas de Ebro, donde entran en la línea de Zaragoza a Castejón y Logroño, sin pasar por Zaragoza. Unos kilómetros antes está el PAET de Plasencia de Jalón."},
     {"id": "bif-moncasi", "name": "Bifurcación Moncasi", "kind": "bifurcacion", "position": {"lon": -1.0270992, "lat": 41.6346471}, "reference_pk_km": 294.897,
      "description": "Aquí se separan dos caminos: el que entra en Zaragoza-Delicias y el baipás, que rodea la ciudad por el sur y lo toman los trenes que no paran en ella."},
+    {"id": "bif-cambiador-zaragoza", "name": "Bifurcación del cambiador de Zaragoza", "kind": "bifurcacion", "position": {"lon": -0.92537, "lat": 41.6662226}, "source_id": "osm-acceso-cambiador-zaragoza-144175853", "adif_code": "04031", "reference_pk_km": 305.3, "description": "Al salir de Delicias hacia Madrid, la vía del cambiador se separa a la derecha. Los trenes que siguen hacia Pamplona, Logroño o Galicia pasan aquí de la línea 054 a la 060."},
     {"id": "zaragoza-delicias", "name": "Zaragoza-Delicias", "kind": "estacion", "adif_code": "04040", "position": {"lon": -0.9113881, "lat": 41.6585732}, "reference_pk_km": 306.7,
      "description": "Estación de Zaragoza, abierta en 2003 con la alta velocidad. Paran en ella los trenes de alta velocidad y los de la red convencional; un cambiador de ancho deja pasar de una a otra a los que siguen hacia Pamplona, Logroño, Bilbao o Galicia.",
-     "details": {"track_groups": {"lav-madrid-barcelona": "cambiador", "zaragoza-castejon-logrono": "cambiador iberico", "zaragoza-delicias-miraflores": "iberico"}, "track_groups_source_id": "adif-tramos-v68", "track_groups_checked_on": "2026-12-17"}},
+     "details": {"track_groups": {"lav-madrid-barcelona": "estandar", "zaragoza-castejon-logrono": "iberico", "zaragoza-delicias-miraflores": "iberico"}, "track_groups_source_id": "adif-tramos-v68", "track_groups_checked_on": "2026-12-17"}},
     {"id": "bif-huesca", "name": "Bifurcación Huesca", "kind": "bifurcacion", "adif_code": "86144", "position": {"lon": -0.8679639, "lat": 41.6327417}, "reference_pk_km": 311.688,
      "description": "Punto, junto a la estación de Zaragoza-Miraflores, donde sale la línea hacia Tardienta y Huesca, preparada para trenes de ancho estándar."},
     {"id": "bif-canal-imperial", "name": "Bifurcación Canal Imperial", "kind": "bifurcacion", "position": {"lon": -0.7975476, "lat": 41.5731304},
@@ -199,6 +200,7 @@
     "exclude_stop_ids": ["70500", "70607", "70700", "70806", "73002"]
   },
   "route_overrides": [
+    {"consecutive_stop_ids": ["78400", "04040", "81202"], "description": "Entre Lleida y Tudela, con parada en Zaragoza-Delicias, se cambia de ancho por las líneas 060 y 290. Se comprueba la misma secuencia en sentido inverso.", "id": "delicias-cambiador-tudela", "to_stop_id": "81202", "stop_mappings": {"81202": {"exits": ["bif-cambiador-zaragoza"], "via": [{"line": "enlace-cambiador-zaragoza", "node": "bif-cambiador-zaragoza"}, {"line": "zaragoza-castejon-logrono", "node": "aguja-cim-zaragoza"}]}}},
     {
       "id": "calatayud-tudela-por-plasencia-de-jalon",
       "description": "Alvia de Madrid a Pamplona y Logroño con parada en Calatayud: dejan la alta velocidad en el cambiador de Plasencia de Jalón y siguen por la red convencional hacia Tudela, sin pasar por Zaragoza.",

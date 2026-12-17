@@ -1,4 +1,4 @@
-"""Los trenes del túnel de Zaragoza se reparten entre las líneas de Caspe, Lleida y Huesca."""
+"""Los trenes del túnel de Zaragoza y el cambio de ancho a la salida de Delicias."""
 
 from __future__ import annotations
 
@@ -10,10 +10,13 @@ import pytest
 from conftest import DATA_DIR, SOURCES
 
 from oniel.gtfs.changes import _confirm_departure
-from oniel.gtfs.reader import read_feed
+from oniel.gtfs.reader import GtfsFeed, read_feed
 from oniel.gtfs.regional import RegionalFiles
-from oniel.gtfs.trips import select_trips_for_spec
+from oniel.gtfs.trips import calls_for_trip, calls_on_line, route_for_trip, select_trips_for_spec
+from oniel.network.build import build_network
 from oniel.network.spec import load_feeds, load_network_spec
+from oniel.sim.passes import resolve_passes
+from oniel.validate import loaded_line
 
 TUNEL = "zaragoza-delicias-miraflores"
 CASPE = "miraflores-caspe-reus"
@@ -75,6 +78,7 @@ def test_caspe_y_el_tunel_de_zaragoza_en_las_cinco_ediciones() -> None:
         )
         key = day.month, day.day
         seen.add(key)
+        _comprobar_cambiador(feed, key)
         trains = [list(select_trips_for_spec(feed, line)) for line in lines]
         tunnel, caspe, monzon, huesca = ({t.train_number for t in ts} for ts in trains)
         assert len(monzon) == 24 and monzon < tunnel and not monzon & caspe
@@ -161,3 +165,45 @@ def test_caspe_y_el_tunel_de_zaragoza_en_las_cinco_ediciones() -> None:
             start + dt.timedelta(days=i) for i in range((dt.date(2027, 1, 7) - start).days)
         }
     assert seen == totals.keys()
+
+
+def _comprobar_cambiador(feed: GtfsFeed, key: tuple[int, int]) -> None:
+    name = "enlace-cambiador-zaragoza"
+    spec = load_network_spec(DATA_DIR / f"curated/{name}.json")
+    own = loaded_line(build_network(spec, DATA_DIR))
+    viajes = select_trips_for_spec(feed, spec)
+    assert {t.train_number for t in viajes} == {
+        "00437",
+        "00438",
+        "00530",
+        "00533",
+        "00562",
+        "00563",
+        "00621",
+        "00622",
+    }
+    sentidos: Counter[bool] = Counter()
+    for viaje in viajes:
+        paradas = [p.stop_id for p in viaje.stop_times]
+        z = paradas.index("04040")
+        sale = paradas[z - 1 : z + 2] == ["78400", "04040", "81202"]
+        if not sale:
+            assert paradas[z - 1 : z + 2] == ["81202", "04040", "78400"]
+        sentidos[sale] += 1
+        ruta = route_for_trip(spec, viaje)
+        assert ruta and ruta.override.id == "lleida-tudela-cambiador-zaragoza"
+        pasos = calls_for_trip(viaje, feed, spec, route=ruta)
+        tramos, estado = resolve_passes(calls_on_line(pasos, ruta), own.nodes, own.segments)
+        assert estado == "completa"
+        assert {t.segment_id for t in tramos} == {
+            f"{name}:bif-cambiador-zaragoza:cambiador-zaragoza-delicias",
+            f"{name}:cambiador-zaragoza-delicias:aguja-cim-zaragoza",
+        }
+        assert all(t.km_increasing is sale and not t.later_passes for t in tramos)
+    assert (sentidos[True], sentidos[False]) == {
+        (11, 8): (13, 20),
+        (11, 12): (11, 17),
+        (11, 17): (11, 17),
+        (12, 16): (10, 10),
+        (12, 17): (10, 10),
+    }[key]

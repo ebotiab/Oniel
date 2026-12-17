@@ -377,6 +377,7 @@ def test_snapshot_alternatives_add_up_with_the_counts_of_each_line(
         "zaragoza-delicias-miraflores",
         "miraflores-caspe-reus",
         "miraflores-tardienta-lleida",
+        "enlace-cambiador-zaragoza",
     ]
     coverage = _read("coverage.json")
     assert str(exported.date) == coverage["reference_date"]
@@ -491,7 +492,18 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     # y los AVE que pasan por allí paran en la terminal antes o después.
     # Los dos haces de Delicias no comunican por Portillo. El acceso desde
     # la vía de Casetas sí admite trenes que pasan por el cambiador.
-    assert (len(none), len(without)) == (201, 408)
+    assert (len(none), len(without)) == (201, 410)
+    # El cambio de ancho se produce fuera de los andenes de Delicias.
+    for segment_id, expected in {
+        "lav-madrid-barcelona:bif-moncasi:bif-cambiador-zaragoza": (56, 8),
+        "lav-madrid-barcelona:bif-cambiador-zaragoza:zaragoza-delicias": (63, 8),
+        "zaragoza-castejon-logrono:zaragoza-delicias:aguja-cim-zaragoza": (33, 18),
+        "zaragoza-castejon-logrono:aguja-cim-zaragoza:utebo": (40, 32),
+        "enlace-cambiador-zaragoza:bif-cambiador-zaragoza:cambiador-zaragoza-delicias": (7, 0),
+        "enlace-cambiador-zaragoza:cambiador-zaragoza-delicias:aguja-cim-zaragoza": (7, 0),
+    }.items():
+        segment = _of(exported.segments, segment_id)
+        assert (segment.trains, segment.without_alternative) == expected
     for section in (
         f"{JAEN}:espeluy:mengibar-artichuela",
         f"{JAEN}:mengibar-artichuela:jaen",
@@ -833,7 +845,7 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     # Madrid; los tres de Camp de Tarragona a Barcelona-Sants, que solo tenía ella, tienen otro
     # desde que está la línea de Tarragona a Barcelona por la costa
     barcelona = [s for s in exported.segments if s.segment_id.startswith(f"{BCN}:")]
-    assert len(barcelona) == 20
+    assert len(barcelona) == 21
     assert {s: n for s, n in none.items() if s.startswith(f"{BCN}:")} == {}
     camp_sants = _of(exported.segments, f"{BCN}:camp-de-tarragona:l-arboc")
     assert (camp_sants.trains, camp_sants.without_alternative) == (108, 0)
@@ -845,14 +857,16 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     # a Tardienta. Los 16 de Lleida disponen de otro itinerario
     # entre estaciones por la línea convencional. No obliga a cruzar de ancho en Lleida.
     stations = {
-        f"{BCN}:bif-moncasi:zaragoza-delicias": 56,
+        f"{BCN}:bif-moncasi:bif-cambiador-zaragoza": 56,
+        f"{BCN}:bif-cambiador-zaragoza:zaragoza-delicias": 63,
         f"{BCN}:zaragoza-delicias:bif-huesca": 55,
         f"{BCN}:bif-huesca:bif-canal-imperial": 51,
         f"{BCN}:bif-les-torres-de-sanui:lleida-pirineus": 31,
         f"{BCN}:lleida-pirineus:bif-artesa-de-lleida": 47,
     }
     without_bypass = {
-        f"{BCN}:bif-moncasi:zaragoza-delicias": 8,
+        f"{BCN}:bif-moncasi:bif-cambiador-zaragoza": 8,
+        f"{BCN}:bif-cambiador-zaragoza:zaragoza-delicias": 8,
         f"{BCN}:zaragoza-delicias:bif-huesca": 0,
         f"{BCN}:lleida-pirineus:bif-artesa-de-lleida": 0,
     }
@@ -887,7 +901,7 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     assert (around_lleida.trains, around_lleida.without_alternative) == (42, 0)
     # lo que llega a cada bifurcación sale de ella por la estación o por el baipás
     before = _of(exported.segments, f"{BCN}:cambiador-plasencia-de-jalon:bif-moncasi").trains
-    assert before == 78 == stations[f"{BCN}:bif-moncasi:zaragoza-delicias"] + 22
+    assert before == 78 == stations[f"{BCN}:bif-moncasi:bif-cambiador-zaragoza"] + 22
     after = _of(exported.segments, f"{BCN}:bif-artesa-de-lleida:l-espluga-de-francoli").trains
     assert after == 89 == stations[f"{BCN}:lleida-pirineus:bif-artesa-de-lleida"] + 42
     # De la línea nueva, el primer tramo, porque a València-Estació del Nord solo se llega por

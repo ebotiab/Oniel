@@ -83,7 +83,7 @@ test('los tramos conservan sus recuentos del 18 de diciembre y los del 15 de ene
     ['lav-madrid-valencia:madrid-chamartin:paso-bajo-atocha', 56, 16, 53, 16],
     ['lav-madrid-valencia:horcajada:cuenca-fernando-zobel', 68, 16, 65, 16],
     ['baipas-zaragoza:bif-moncasi:bif-canal-imperial', 19, 11, 15, 11],
-    ['lav-madrid-barcelona:bif-moncasi:zaragoza-delicias', 50, 19, 49, 19],
+    ['lav-madrid-barcelona:bif-moncasi:bif-cambiador-zaragoza', 50, 19, 49, 19],
     ['lav-madrid-barcelona:calatayud:cambiador-plasencia-de-jalon', 81, 30, 76, 30],
     ['lav-madrid-sevilla:adamuz:cordoba', 68, 28, 93, 28],
     ['lav-madrid-sevilla:bif-yeles:bif-la-sagra', 120, 28, 145, 28],

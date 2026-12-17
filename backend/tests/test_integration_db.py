@@ -97,6 +97,7 @@ AWAY_RULES = {
 #: Reglas de la alta velocidad de Barcelona que encajan con el fichero de Renfe; la de los Ouigo
 #: que siguen a Andalucía parando en Madrid solo encaja con el de Ouigo (4 viajes).
 BCN_RULES = {
+    "delicias-cambiador-tudela": 33,
     "calatayud-tudela-por-plasencia-de-jalon": 24,
     "calatayud-pamplona-por-plasencia-de-jalon": 3,
     "madrid-tudela-por-plasencia-de-jalon": 53,
@@ -444,9 +445,9 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
     assert gtfs1["lines"][BCN]["trips"] == 571
     assert gtfs1["lines"][BCN]["route_overrides"] == BCN_RULES
     # ningún tramo de esa línea va de una estación a la siguiente (entre dos estaciones siempre
-    # hay un PAET o una bifurcación), así que todos sus pasos son estimados. Eran 7.590 cuando el
+    # hay un PAET o una bifurcación), así que todos sus pasos son estimados. Serían 7.984 si el
     # tren que no para en Zaragoza o en Lleida figuraba por la estación; ahora va por el baipás
-    assert gtfs1["lines"][BCN]["passes"] == {"estimado": 6851}
+    assert gtfs1["lines"][BCN]["passes"] == {"estimado": 7148}
     # los baipases no eligen viajes: llevan los de la línea que no paran entre sus bifurcaciones
     assert gtfs1["lines"][BYPASS_ZARAGOZA] == {
         "trips": 97,
@@ -542,9 +543,9 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
     # los 16 de Málaga siguen por la línea de Córdoba a Málaga sin parar hasta Málaga: 8 tramos
     assert ouigo1["lines"][LAV_MALAGA]["trips"] == 16 and ouigo1["lines"][LAV_GRANADA]["trips"] == 0
     assert ouigo1["lines"][LAV_MALAGA]["passes"] == {"estimado": 16 * 8}
-    # en la de Barcelona, 25 viajes: ninguno para en Lleida y 10 tampoco en Zaragoza. Son 420
-    # pasos por la línea (15 × 18 y 10 × 15) y 35 por los baipases, donde antes eran 25 × 20
-    assert ouigo1["lines"][BCN]["passes"] == {"estimado": 420}
+    # en la de Barcelona, 25 viajes: ninguno para en Lleida y 10 tampoco en Zaragoza. Son 435
+    # pasos por la línea (15 × 19 y 10 × 15) y 35 por los baipases, en vez de 25 × 21
+    assert ouigo1["lines"][BCN]["passes"] == {"estimado": 435}
     assert ouigo1["lines"][BYPASS_ZARAGOZA]["trips"] == 10
     assert ouigo1["lines"][BYPASS_LLEIDA]["trips"] == 25
     # y los 8 que vienen de Valladolid o van a ella recorren entera la línea de Madrid a Valladolid
@@ -553,7 +554,7 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
     # los 5 de Ouigo a Murcia que paran en Alicante pasan además por el enlace de Monforte del Cid
     assert ouigo1["lines"][LINK_MONFORTE]["trips"] == 5
     assert ouigo1["lines"][LINK_MONFORTE]["passes"] == {"estimado": 5}
-    assert ouigo1["passes"] == {"estimado": 306 + 128 + 420 + 35 + 280 + 86 + 51 + 40 + 5}
+    assert ouigo1["passes"] == {"estimado": 306 + 128 + 435 + 35 + 280 + 86 + 51 + 40 + 5}
     assert ouigo1["unmapped_stops"] == {}
     assert ouigo1["resolution"] == {"completa": 47 + 22}
     assert ouigo1["dataset"]["id"] == ouigo2["dataset"]["id"] == OUIGO_DATASET_ID
@@ -614,6 +615,7 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
         + 3  # Valls, La Plana a Reus y el acceso por Vila-seca
         + 2  # túnel de Zaragoza y línea de Caspe
         + 1  # de Miraflores a Lleida por Tardienta
+        + 1  # cambiador de Zaragoza-Delicias
     )
     # los 9 y los 8 son los tramos de la línea de Albacete a Alicante y de la de Monforte del Cid
     # a Murcia; los 35, los de la de Valencia a Camp de Tarragona; los 5, la de Madrid a
@@ -686,12 +688,13 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
         + 3
         + 23  # de Zaragoza a Reus por Caspe
         + 15  # de Miraflores a Lleida por Tardienta
+        + 4  # dos tramos del cambiador y una división en cada acceso
     )
     assert c["services"] == trips + 47 + 22
     # (los 267 de la convencional son los de los trenes de la línea de Extremadura entre
     # Madrid-Atocha Cercanías y la bifurcación Planetario)
     renfe_passes = (4295 + 121) + (1165 + 267 + 414) + (66 + 372) + (62 + 6) + (478 + 516)
-    renfe_passes += (1250 + 68) + 498 + 6851 + 97 + 224 + 5302 + 1979 + (677 + 120) + (4223 + 2107)
+    renfe_passes += (1250 + 68) + 498 + 7148 + 97 + 224 + 5302 + 1979 + (677 + 120) + (4223 + 2107)
     # Extremadura: Madrid – Plasencia, Plasencia – Badajoz, el ramal de Mérida y el trazado antiguo
     renfe_passes += (2051 + 582) + (2247 + 134) + 344 + (26 + 26)
     renfe_passes += 3409  # la de Madrid a Valladolid, todos estimados
@@ -718,7 +721,8 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
     renfe_passes += 2028 + 4255  # la de València a Alicante por Xàtiva
     renfe_passes += 2375 + 3164  # la de Madrid a Valladolid, con el acceso compartido en Ávila
     renfe_passes += 372 + 993  # la de Palencia a Santander
-    renfe_passes += 471 + 1515  # la de Zaragoza a Logroño
+    renfe_passes += 427 + 1640  # la de Zaragoza a Logroño
+    renfe_passes += 33 * 2  # el cambiador de Delicias entre la 054 y la 200
     renfe_passes += 192 + 448  # la de Castejón a Pamplona
     renfe_passes += 18 + 66  # la de Miranda de Ebro a Bilbao
     renfe_passes += 48 + 391  # la de Sevilla a Huelva
@@ -741,7 +745,7 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
     renfe_passes += 60 + 454 + 28  # por Monzón y la vía mixta de Huesca
     renfe_passes -= 4  # Intercity de Huelva en Santa Justa por la 400 y el cambiador
     assert (
-        c["service_segment_passes"] == renfe_passes + 306 + 128 + 420 + 35 + 280 + 86 + 51 + 40 + 5
+        c["service_segment_passes"] == renfe_passes + 306 + 128 + 435 + 35 + 280 + 86 + 51 + 40 + 5
     )
     assert c["import_runs"] == 4
     # el mismo fichero dos veces es un solo conjunto de datos, reconocido por su SHA-256
@@ -955,6 +959,7 @@ async def test_network_endpoint(client: httpx.AsyncClient) -> None:
         + 3
         + 23  # de Zaragoza a Reus por Caspe
         + 15  # de Miraflores a Lleida por Tardienta
+        + 4  # dos tramos del cambiador y una división en cada acceso
     )
     assert data["connection_features"]["features"]
     # la conexión a trazos Manzanares–Ciudad Real desaparece: ahora es una línea cargada, y de
@@ -1007,6 +1012,7 @@ async def test_network_endpoint(client: httpx.AsyncClient) -> None:
         "zaragoza-delicias-miraflores",
         "miraflores-caspe-reus",
         "miraflores-tardienta-lleida",
+        "enlace-cambiador-zaragoza",
         "pamplona-altsasu",
         "enlace-altsasu-vitoria",
         "logrono-miranda",
@@ -1162,6 +1168,7 @@ async def test_network_endpoint(client: httpx.AsyncClient) -> None:
         "zaragoza-delicias-miraflores",
         "miraflores-caspe-reus",
         "miraflores-tardienta-lleida",
+        "enlace-cambiador-zaragoza",
     ]
     # Los accesos de Planetario y El Chaparral ya tienen vía propia en el índice.
     assert "conv-madrid-extremadura" not in connections
@@ -1301,6 +1308,7 @@ async def test_segments_carry_their_attributes_with_source_and_date(
         + 3
         + 23  # de Zaragoza a Reus por Caspe
         + 15  # de Miraflores a Lleida por Tardienta
+        + 4  # dos tramos del cambiador y una división en cada acceso
     )
     # la velocidad declarada, solo donde OpenStreetMap no la trae o la trae mal: tres tramos de
     # la alta velocidad de Barcelona, a la salida de Zaragoza y a la entrada y la salida de
@@ -1482,6 +1490,8 @@ async def test_segments_carry_their_attributes_with_source_and_date(
         f"{LEON_GIJON}:bif-pajares:la-robla-av": "25 kV 50 Hz",
         f"{LEON_GIJON}:la-robla-av:campomanes-av": "25 kV 50 Hz",
         f"{LEON_GIJON}:campomanes-av:pola-de-lena": "25 kV 50 Hz",
+        "enlace-cambiador-zaragoza:bif-cambiador-zaragoza:cambiador-zaragoza-delicias": "25 kV 50 Hz",
+        "enlace-cambiador-zaragoza:cambiador-zaragoza-delicias:aguja-cim-zaragoza": "3 kV CC",
         # la salida de Ourense, a 3 kV en una línea a 25 kV
         f"{LAV_SANTIAGO}:ourense:bif-coto-da-torre": "3 kV CC",
     }
@@ -1491,6 +1501,14 @@ async def test_segments_carry_their_attributes_with_source_and_date(
     # Camp de Tarragona
     values = {r["segment_id"]: r["value"] for r in rows if r["attribute"] == "gauge"}
     access = {k: v for k, v in values.items() if k.startswith("enlace-principe-pio-pinar:")}
+    assert (
+        values["enlace-cambiador-zaragoza:bif-cambiador-zaragoza:cambiador-zaragoza-delicias"]
+        == "estandar"
+    )
+    assert (
+        values["enlace-cambiador-zaragoza:cambiador-zaragoza-delicias:aguja-cim-zaragoza"]
+        == "iberico"
+    )
     assert len(access) == 8 and set(access.values()) == {"iberico"}
     salamanca = {k: v for k, v in values.items() if k.startswith("avila-salamanca:")}
     assert len(salamanca) == 15 and set(salamanca.values()) == {"iberico"}
@@ -1515,6 +1533,8 @@ async def test_segments_carry_their_attributes_with_source_and_date(
         f"{LAV_OURENSE}:taboadela:ourense",
         f"{LEON_GIJON}:bif-pajares:la-robla-av",
         f"{LEON_GIJON}:la-robla-av:campomanes-av",
+        "enlace-cambiador-zaragoza:bif-cambiador-zaragoza:cambiador-zaragoza-delicias",
+        "enlace-cambiador-zaragoza:cambiador-zaragoza-delicias:aguja-cim-zaragoza",
         # la vía de tres carriles de Tardienta a Huesca
         "lav-zaragoza-huesca:tardienta:huesca",
         # la vía 1 de la línea de Barcelona a Portbou, con tercer carril de Girona a Vilamalla
@@ -2226,6 +2246,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
             + 4  # dependencias de Zaragoza y Caspe, aviso de Móra y dos cuadros de la R15
             + 2  # dependencias de Tardienta y recuperación del horario de Huesca
             + 1  # el calendario regional del 17 de diciembre, con lanzaderas en enero
+            + 5  # dependencias y cuatro vías del enlace del cambiador de Delicias
         )
     )
     assert sum(s["id"] == "adif-tramos-v68" for s in cov["sources"]) == 1
@@ -2360,6 +2381,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
         "zaragoza-delicias-miraflores",
         "miraflores-caspe-reus",
         "miraflores-tardienta-lleida",
+        "enlace-cambiador-zaragoza",
     ]
     # la cobertura dice de qué conjunto de datos salen las cifras y el día de referencia
     # un conjunto por fuente de horarios: el de Ouigo y el de Renfe
@@ -2467,6 +2489,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
         "zaragoza-delicias-miraflores": ["renfe"],
         "miraflores-caspe-reus": ["renfe"],
         "miraflores-tardienta-lleida": ["renfe"],
+        "enlace-cambiador-zaragoza": ["renfe"],
         "logrono-miranda": ["renfe"],
     }
     assert (
@@ -2624,13 +2647,14 @@ async def test_segment_counts_are_split_by_operator(client: httpx.AsyncClient) -
     # Barcelona se suman los Euromed y los demás trenes del Corredor Mediterráneo
     bcn = {s.removeprefix(f"{BCN}:"): by for s, by in split.items() if s.startswith(f"{BCN}:")}
     through = {
-        "bif-moncasi:zaragoza-delicias": {"renfe": 49, "ouigo": 7},
+        "bif-moncasi:bif-cambiador-zaragoza": {"renfe": 49, "ouigo": 7},
+        "bif-cambiador-zaragoza:zaragoza-delicias": {"renfe": 56, "ouigo": 7},
         "zaragoza-delicias:bif-huesca": {"renfe": 48, "ouigo": 7},
         "bif-huesca:bif-canal-imperial": {"renfe": 44, "ouigo": 7},
         "bif-les-torres-de-sanui:lleida-pirineus": {"renfe": 31},
         "lleida-pirineus:bif-artesa-de-lleida": {"renfe": 47},
     }
-    assert len(bcn) == 20
+    assert len(bcn) == 21
     assert all(by["ouigo"] == 11 for s, by in bcn.items() if s not in through)
     assert bcn["madrid-puerta-de-atocha:bif-vallecas-av"]["renfe"] == 63
     assert bcn["bif-vallecas-av:guadalajara-yebes"]["renfe"] == 71
@@ -3658,6 +3682,7 @@ async def test_alternatives_count_the_trains_of_each_segment(client: httpx.Async
         "zaragoza-delicias-miraflores",
         "miraflores-caspe-reus",
         "miraflores-tardienta-lleida",
+        "enlace-cambiador-zaragoza",
     ]
     # ningún operador declarado se queda sin trenes: los de Iryo salen de una compilación no oficial
     assert out["missing_operator_ids"] == []
@@ -3817,6 +3842,7 @@ async def test_snapshot_parts_add_up_to_the_whole_network(
         "zaragoza-delicias-miraflores",
         "miraflores-caspe-reus",
         "miraflores-tardienta-lleida",
+        "enlace-cambiador-zaragoza",
     ]
     assert sorted(p.name for p in (tmp_path / "lines").iterdir()) == sorted(
         f"{line}.json" for line in result["lines"]

@@ -291,6 +291,7 @@ def test_graph_joins_the_lines_at_their_shared_nodes(graph: Graph, network: Red)
             + 3
             + 23  # de Zaragoza a Reus por Caspe
             + 15  # de Miraflores a Lleida por Monzón
+            + 4  # dos tramos del cambiador y una división en cada acceso
         )
     )
     # un nodo común a dos líneas es uno solo, con un kilómetro en cada una
@@ -583,8 +584,8 @@ def test_vitoria_is_reached_from_madrid_through_burgos(graph: Graph) -> None:
     to_vitoria = find_routes(graph, "madrid-chamartin", "vitoria-gasteiz")
     by_pamplona = [r for r in to_vitoria if "pamplona-altsasu" in r.line_ids]
     assert [(r.length_km, r.reverse_node_ids) for r in by_pamplona] == [
-        (585.1, []),
-        (586.2, ["altsasu"]),
+        (585.1, [ZARAGOZA]),
+        (586.2, [ZARAGOZA, "altsasu"]),
     ]
     assert [
         (r.length_km, r.time_min, r.line_ids)
@@ -595,7 +596,7 @@ def test_vitoria_is_reached_from_madrid_through_burgos(graph: Graph) -> None:
         (492.1, 192, ["madrid-avila-valladolid", *lines[1:]]),
         (
             581.9,
-            196,
+            198,
             [
                 "enlace-atocha-chamartin",
                 BCN,
@@ -610,7 +611,7 @@ def test_vitoria_is_reached_from_madrid_through_burgos(graph: Graph) -> None:
         (r.length_km, r.time_min)
         for r in to_miranda
         if "medina-del-campo-salamanca" not in r.line_ids
-    ] == [(387.2, 100), (458.8, 177), (548.5, 181), (618.4, 199), (619.6, 199)]
+    ] == [(387.2, 100), (458.8, 177), (548.5, 183), (618.4, 200), (619.6, 201)]
     assert "haro" in next(r.node_ids for r in to_miranda if r.length_km == 548.5)
     from_burgos = find_routes(graph, "burgos-rosa-manzano", "vitoria-gasteiz")
     assert [(r.length_km, r.line_ids) for r in from_burgos] == [(117.3, lines[3:])]
@@ -878,6 +879,7 @@ def test_no_route_turns_a_corner_of_the_link_triangle(graph: Graph) -> None:
         "enlace-blancales-yeles": LAV_VALENCIA,
         "enlace-conxo": "eje-atlantico",
         "enlace-altsasu-vitoria": "pamplona-altsasu",
+        "enlace-cambiador-zaragoza": "zaragoza-castejon-logrono",
         "enlace-gobantes-bobadilla": LAV_GRANADA,
         "enlace-monforte-del-cid": LAV_MURCIA,
         "enlace-soto-de-cerrato": "lav-venta-de-banos-burgos",
@@ -916,6 +918,8 @@ def test_no_route_turns_a_corner_of_the_link_triangle(graph: Graph) -> None:
         if link not in ("enlace-monforte-del-cid", perales)
     } == {
         "hospitalet-sants:l-hospitalet-de-llobregat:barcelona-sants": 0,
+        "enlace-cambiador-zaragoza:cambiador-zaragoza-delicias:aguja-cim-zaragoza": 0,
+        "zaragoza-castejon-logrono:zaragoza-delicias:aguja-cim-zaragoza": 1,
         "enlace-blancales-yeles:bif-blancales:bif-yeles": 0,
         f"{LAV_VALENCIA}:bif-torrejon-de-velasco:bif-blancales": 2,
         f"{LAV}:bif-torrejon-de-velasco:bif-yeles": 1,
@@ -1049,16 +1053,36 @@ def test_from_sevilla_to_malaga_the_train_reverses_in_cordoba(graph: Graph) -> N
     assert shortest_route(graph, sevilla, malaga) == route
 
 
-def test_solo_el_lado_de_casetas_comunica_los_dos_anchos_de_delicias(graph: Graph) -> None:
+def test_el_cambiador_comunica_los_dos_anchos_de_delicias(graph: Graph) -> None:
     portillo = "zaragoza-portillo"
+    aguja = "aguja-cim-zaragoza"
+    enlace = "enlace-cambiador-zaragoza"
+    bif = "bif-cambiador-zaragoza"
+    cambiador = "cambiador-zaragoza-delicias"
+    # La estación no cierra un triángulo entre las dos agujas. El acceso
+    # de Moncasi obliga a invertir la marcha en la vía de ancho estándar.
+    for camino, vuelta in (
+        (["utebo", aguja, ZARAGOZA, portillo], False),
+        (["utebo", aguja, cambiador, bif, ZARAGOZA, "bif-huesca"], False),
+        (["utebo", aguja, cambiador, bif, ZARAGOZA, bif, "bif-moncasi"], True),
+    ):
+        for sentido in (camino, camino[::-1]):
+            route = shortest_route(graph, sentido[0], sentido[-1])
+            assert route and route.node_ids == sentido
+            assert route.reverse_node_ids == ([ZARAGOZA] if vuelta else [])
+            assert any(k.startswith(enlace + ":") for k in route.segment_ids) == (
+                cambiador in sentido
+            )
+    # No se vuelve por Utebo para saltar a otra vía en Delicias.
+    for a, b in [(MADRID, BARCELONA), (BARCELONA, MADRID)]:
+        assert all("utebo" not in r.reverse_node_ids for r in find_routes(graph, a, b))
     for first in ("bif-moncasi", "bif-huesca"):
         for origen, destino in [(first, portillo), (portillo, first)]:
             route = shortest_route(graph, origen, destino)
             assert route and route.node_ids != [origen, ZARAGOZA, destino]
-        # El regional y la alta velocidad sí tienen acceso al lado de Casetas.
-        for terminal in (portillo, first):
-            route = shortest_route(graph, "utebo", terminal)
-            assert route and route.node_ids == ["utebo", ZARAGOZA, terminal]
+            assert [bif, ZARAGOZA, portillo] not in [
+                route.node_ids[i : i + 3] for i in range(len(route.node_ids))
+            ]
     for origen, destino in [(ZARAGOZA, "reus"), ("reus", ZARAGOZA)]:
         route = shortest_route(graph, origen, destino)
         assert route and len(route.segment_ids) == 26
@@ -1347,7 +1371,7 @@ def test_closure_between_almagro_and_ciudad_real_goes_round_through_madrid(graph
         1302.8,
         1321.8,
         1323.8,
-        1342.0,
+        1342.1,
         1343.9,
     ]
     link = "enlace-perales-del-rio:bif-vallecas-av:bif-los-gavilanes"
@@ -1556,9 +1580,9 @@ def test_a_closed_station_stretch_is_saved_by_its_bypass_and_the_other_way_round
     graph: Graph,
 ) -> None:
     for segment_id, omitted in (
-        (f"{BCN}:bif-moncasi:zaragoza-delicias", 532),
-        (f"{BCN}:zaragoza-delicias:bif-huesca", 2590),
-        (f"{BCN}:bif-huesca:bif-canal-imperial", 2590),
+        (f"{BCN}:bif-moncasi:bif-cambiador-zaragoza", 679),
+        (f"{BCN}:zaragoza-delicias:bif-huesca", 4858),
+        (f"{BCN}:bif-huesca:bif-canal-imperial", 4858),
     ):
         found = closure_detours(graph, segment_id)
         # el baipás y, desde que la línea de València a Camp de Tarragona cierra un anillo, la
@@ -1609,10 +1633,17 @@ def test_a_closed_station_stretch_is_saved_by_its_bypass_and_the_other_way_round
     (detour,) = closure_detours(graph, AROUND_LLEIDA).detours  # los del anillo se omiten
     assert (detour.route.length_km, detour.closed_line_length_km) == (16.2, 14.3)
     assert detour.route.line_ids == [BCN] and detour.route.via == ["Lleida-Pirineus"]
-    # Desde Calatayud el rodeo corto vuelve a la alta velocidad en Zaragoza por Haro.
-    via_haro, via_perales, via_valencia, *_ = closure_detours(
+    # Por Haro se llega al cambiador o al andén de ancho ibérico de Delicias.
+    al_cambiador, via_haro, via_perales, via_valencia, *_ = closure_detours(
         graph, f"{BCN}:calatayud:cambiador-plasencia-de-jalon"
     ).detours
+    assert (al_cambiador.route.from_node_id, al_cambiador.route.to_node_id) == (
+        MADRID,
+        "bif-cambiador-zaragoza",
+    )
+    assert al_cambiador.route.length_km == 627.7 and "haro" in al_cambiador.route.node_ids
+    assert "cambiador-zaragoza-delicias" in al_cambiador.route.node_ids
+    assert "cambiador-zaragoza-delicias" not in via_haro.route.node_ids
     assert (via_haro.route.from_node_id, via_haro.route.to_node_id) == (MADRID, ZARAGOZA)
     assert via_haro.route.length_km == 629.2 and "haro" in via_haro.route.node_ids
     assert (
@@ -1715,7 +1746,7 @@ def _parity_cases(graph: Graph) -> dict[str, Any]:
         # un solo rodeo listado y dos omitidos, que alargan el mismo camino por Ciudad Real o Madrid
         {"segment_id": f"{LBMG}:iznalloz:granada", "scenario": ""},
         # la entrada a una estación se salva por su baipás, y el baipás, por la estación
-        {"segment_id": f"{BCN}:bif-moncasi:zaragoza-delicias", "scenario": ""},
+        {"segment_id": f"{BCN}:bif-moncasi:bif-cambiador-zaragoza", "scenario": ""},
         {"segment_id": AROUND_LLEIDA, "scenario": ""},
     ]
     # Los Avant de Málaga y los que llegan por Santa Ana desde Córdoba y Sevilla.
@@ -1863,7 +1894,7 @@ def test_madrid_san_sebastian_e_irun_en_ambos_sentidos(
     for routes in (outward, backward):
         assert "pamplona" not in routes[0].node_ids
         assert len(set(routes[0].node_ids)) == len(routes[0].node_ids)
-        assert any("pamplona" in r.node_ids and not r.reverse_node_ids for r in routes)
+        assert any("pamplona" in r.node_ids and r.reverse_node_ids == [ZARAGOZA] for r in routes)
 
 
 def test_extended_line_closures_compare_routes_between_passenger_stations(graph: Graph) -> None:

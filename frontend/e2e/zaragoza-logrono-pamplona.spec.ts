@@ -30,7 +30,8 @@ const lineasDe = (id: string) => red.nodes.filter((n) => n.id === id).map((n) =>
 test.describe('Líneas convencionales de Zaragoza a Logroño y de Castejón a Pamplona', () => {
   test('la del Ebro sale de Zaragoza-Delicias, la estación de la alta velocidad, y acaba en Logroño', () => {
     const nodos = nodosDe(EBRO)
-    expect(nodos).toHaveLength(19)
+    expect(nodos).toHaveLength(20)
+    expect(nodos[1].id).toBe('aguja-cim-zaragoza')
     expect(nodos[0].id).toBe('zaragoza-delicias')
     expect(nodos.at(-1)?.id).toBe('logrono')
     expect(lineasDe('zaragoza-delicias')).toContain(EBRO)
@@ -54,7 +55,7 @@ test.describe('Líneas convencionales de Zaragoza a Logroño y de Castejón a Pa
 
   test('hay dos vías hasta Castejón y una sola de ahí a Logroño y a Pamplona', () => {
     const tramos = red.segments.filter((s) => s.line_id === EBRO)
-    expect(tramos).toHaveLength(18)
+    expect(tramos).toHaveLength(19)
     const castejon = nodosDe(EBRO).find((n) => n.id === 'castejon-de-ebro')?.km ?? 0
     for (const tramo of tramos) expect(tramo.tracks).toBe(tramo.km_to <= castejon + 0.01 ? 2 : 1)
     const aPamplona = red.segments.filter((s) => s.line_id === NAVARRA)
@@ -62,7 +63,7 @@ test.describe('Líneas convencionales de Zaragoza a Logroño y de Castejón a Pa
     expect(aPamplona.every((s) => s.tracks === 1)).toBe(true)
   })
 
-  test('Zaragoza ya no sale a trazos hacia Tudela; quedan a trazos Casetas y el cambiador', () => {
+  test('Zaragoza ya no sale a trazos hacia Tudela; quedan a trazos Casetas y Plasencia de Jalón', () => {
     const ids = red.connections.map((c) => c.id)
     expect(ids).not.toContain('convencional-zaragoza-norte')
     const de = (nodo: string) => red.connections.filter((c) => c.node_id === nodo).map((c) => c.id)
@@ -74,6 +75,8 @@ test.describe('Líneas convencionales de Zaragoza a Logroño y de Castejón a Pa
   test('el comparador conserva el recorrido por Zaragoza y muestra el nuevo por Haro hasta Logroño', () => {
     const [aPamplona] = findRoutes(grafo, ATOCHA, 'pamplona')
     expect(aPamplona.length_km).toBe(483.6)
+    expect(aPamplona.reverse_node_ids).toEqual(['zaragoza-delicias'])
+    expect(aPamplona.node_ids).toContain('cambiador-zaragoza-delicias')
     expect(aPamplona.line_ids).toEqual([LAV, EBRO, NAVARRA])
     const [porHaro, porZaragoza] = findRoutes(grafo, ATOCHA, 'logrono')
     expect(porHaro.length_km).toBe(463.6)
