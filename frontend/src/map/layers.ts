@@ -119,24 +119,9 @@ function weighted(low: number, high: number, lowEmph: number, highEmph: number):
   ]
 }
 
-/** Capas que dibujan la vía y se atenúan cuando la leyenda resalta un trazo. */
-export const CAPAS_DE_VIA = [LAYER.segments, LAYER.segmentsTicks, LAYER.segmentsTicksSingle, LAYER.segmentsFillet] as const
-
-/** Opacidad de la vía: entera, o con el trazo resaltado entero y los demás atenuados. */
-export function opacidadDeVia(resaltado: Trazo | null): ExpressionSpecification | number {
-  if (!resaltado) return 1
-  const es = resaltado === 'via-unica' ? viaUnica : resaltado === 'alta-velocidad' ? esAltaVelocidad : esConvencional
-  return ['case', es, 1, 0.18]
-}
-
-/**
- * Opacidad de la vía mientras se comparan recorridos: los tramos de los recorridos a la vista,
- * enteros; el resto de la red, atenuado. El elegido lo dicen el azul y el halo de la selección.
- */
-export const OPACIDAD_RECORRIDOS: ExpressionSpecification = ['case', ['boolean', ['feature-state', 'recorrido'], false], 1, 0.18]
-
-/** Opacidad de la vía mientras la lista de líneas señala unas cuantas: esas, enteras; las demás, atenuadas. */
-export const OPACIDAD_LISTA: ExpressionSpecification = ['case', ['boolean', ['feature-state', 'resaltado'], false], 1, 0.18]
+// La expresión permanece instalada incluso cuando no hay nada resaltado. Cambiarla
+// por una constante mientras MapLibre actualiza el estado de la vía puede dejarlo sin pintar.
+const opacidadDeVia: ExpressionSpecification = ['case', ['boolean', ['feature-state', 'atenuado'], false], 0.18, 1]
 
 export function onielLayers(): LayerSpecification[] {
   const labels: SymbolLayerSpecification = {
@@ -274,6 +259,7 @@ export function onielLayers(): LayerSpecification[] {
       source: SRC.segments,
       paint: {
         'line-color': segmentColor,
+        'line-opacity': opacidadDeVia,
         'line-width': weighted(3, 5, 4.5, 7),
       },
       layout: { 'line-cap': 'round', 'line-join': 'round' },
@@ -284,7 +270,7 @@ export function onielLayers(): LayerSpecification[] {
       type: 'line',
       source: SRC.segments,
       filter: esConvencional,
-      paint: { 'line-color': PAPEL, 'line-width': weighted(1.4, 2.2, 1.4, 2.2), 'line-dasharray': [0.5, 3.2] },
+      paint: { 'line-opacity': opacidadDeVia, 'line-color': PAPEL, 'line-width': weighted(1.4, 2.2, 1.4, 2.2), 'line-dasharray': [0.5, 3.2] },
     },
     // Vía única: los mismos trazos, más espaciados.
     {
@@ -292,7 +278,7 @@ export function onielLayers(): LayerSpecification[] {
       type: 'line',
       source: SRC.segments,
       filter: viaUnica,
-      paint: { 'line-color': PAPEL, 'line-width': weighted(1.4, 2.2, 1.4, 2.2), 'line-dasharray': [0.5, 9] },
+      paint: { 'line-opacity': opacidadDeVia, 'line-color': PAPEL, 'line-width': weighted(1.4, 2.2, 1.4, 2.2), 'line-dasharray': [0.5, 9] },
     },
     // Alta velocidad: un filete claro continuo por el centro.
     {
@@ -300,7 +286,7 @@ export function onielLayers(): LayerSpecification[] {
       type: 'line',
       source: SRC.segments,
       filter: esAltaVelocidad,
-      paint: { 'line-color': PAPEL, 'line-width': weighted(0.95, 1.6, 1.1, 1.8) },
+      paint: { 'line-opacity': opacidadDeVia, 'line-color': PAPEL, 'line-width': weighted(0.95, 1.6, 1.1, 1.8) },
       layout: { 'line-cap': 'round', 'line-join': 'round' },
     },
     {
