@@ -13,7 +13,7 @@
           "to_node_id": "cordoba",
           "to_name": "Córdoba",
           "length_km": 630.0,
-          "time_min": 138,
+          "time_min": 139,
           "single_track_km": 0.0,
           "line_ids": [
             "lav-madrid-barcelona",
@@ -52,6 +52,7 @@
           ],
           "node_ids": [
             "zaragoza-delicias",
+            "bif-cambiador-zaragoza",
             "bif-moncasi",
             "cambiador-plasencia-de-jalon",
             "calatayud",
@@ -71,7 +72,8 @@
             "cordoba"
           ],
           "segment_ids": [
-            "lav-madrid-barcelona:bif-moncasi:zaragoza-delicias",
+            "lav-madrid-barcelona:bif-cambiador-zaragoza:zaragoza-delicias",
+            "lav-madrid-barcelona:bif-moncasi:bif-cambiador-zaragoza",
             "lav-madrid-barcelona:cambiador-plasencia-de-jalon:bif-moncasi",
             "lav-madrid-barcelona:calatayud:cambiador-plasencia-de-jalon",
             "lav-madrid-barcelona:ariza-av:calatayud",
@@ -97,7 +99,7 @@
           "to_node_id": "cordoba",
           "to_name": "Córdoba",
           "length_km": 650.1,
-          "time_min": 143,
+          "time_min": 144,
           "single_track_km": 0.0,
           "line_ids": [
             "lav-madrid-barcelona",
@@ -137,6 +139,7 @@
           ],
           "node_ids": [
             "zaragoza-delicias",
+            "bif-cambiador-zaragoza",
             "bif-moncasi",
             "cambiador-plasencia-de-jalon",
             "calatayud",
@@ -157,7 +160,8 @@
             "cordoba"
           ],
           "segment_ids": [
-            "lav-madrid-barcelona:bif-moncasi:zaragoza-delicias",
+            "lav-madrid-barcelona:bif-cambiador-zaragoza:zaragoza-delicias",
+            "lav-madrid-barcelona:bif-moncasi:bif-cambiador-zaragoza",
             "lav-madrid-barcelona:cambiador-plasencia-de-jalon:bif-moncasi",
             "lav-madrid-barcelona:calatayud:cambiador-plasencia-de-jalon",
             "lav-madrid-barcelona:ariza-av:calatayud",
@@ -231,6 +235,7 @@
           ],
           "node_ids": [
             "zaragoza-delicias",
+            "bif-cambiador-zaragoza",
             "bif-moncasi",
             "cambiador-plasencia-de-jalon",
             "calatayud",
@@ -266,7 +271,8 @@
             "cordoba"
           ],
           "segment_ids": [
-            "lav-madrid-barcelona:bif-moncasi:zaragoza-delicias",
+            "lav-madrid-barcelona:bif-cambiador-zaragoza:zaragoza-delicias",
+            "lav-madrid-barcelona:bif-moncasi:bif-cambiador-zaragoza",
             "lav-madrid-barcelona:cambiador-plasencia-de-jalon:bif-moncasi",
             "lav-madrid-barcelona:calatayud:cambiador-plasencia-de-jalon",
             "lav-madrid-barcelona:ariza-av:calatayud",
@@ -713,7 +719,7 @@
           "to_node_id": "zaragoza-delicias",
           "to_name": "Zaragoza-Delicias",
           "length_km": 650.1,
-          "time_min": 143,
+          "time_min": 144,
           "single_track_km": 0.0,
           "line_ids": [
             "lav-madrid-sevilla",
@@ -770,6 +776,7 @@
             "calatayud",
             "cambiador-plasencia-de-jalon",
             "bif-moncasi",
+            "bif-cambiador-zaragoza",
             "zaragoza-delicias"
           ],
           "segment_ids": [
@@ -790,7 +797,8 @@
             "lav-madrid-barcelona:ariza-av:calatayud",
             "lav-madrid-barcelona:calatayud:cambiador-plasencia-de-jalon",
             "lav-madrid-barcelona:cambiador-plasencia-de-jalon:bif-moncasi",
-            "lav-madrid-barcelona:bif-moncasi:zaragoza-delicias"
+            "lav-madrid-barcelona:bif-moncasi:bif-cambiador-zaragoza",
+            "lav-madrid-barcelona:bif-cambiador-zaragoza:zaragoza-delicias"
           ],
           "reverse_node_ids": [
             "madrid-puerta-de-atocha"
@@ -879,6 +887,7 @@
             "calatayud",
             "cambiador-plasencia-de-jalon",
             "bif-moncasi",
+            "bif-cambiador-zaragoza",
             "zaragoza-delicias"
           ],
           "segment_ids": [
@@ -914,7 +923,8 @@
             "lav-madrid-barcelona:ariza-av:calatayud",
             "lav-madrid-barcelona:calatayud:cambiador-plasencia-de-jalon",
             "lav-madrid-barcelona:cambiador-plasencia-de-jalon:bif-moncasi",
-            "lav-madrid-barcelona:bif-moncasi:zaragoza-delicias"
+            "lav-madrid-barcelona:bif-moncasi:bif-cambiador-zaragoza",
+            "lav-madrid-barcelona:bif-cambiador-zaragoza:zaragoza-delicias"
           ],
           "reverse_node_ids": []
         },
@@ -8247,6 +8257,7 @@
             "calatayud",
             "cambiador-plasencia-de-jalon",
             "bif-moncasi",
+            "bif-cambiador-zaragoza",
             "zaragoza-delicias",
             "bif-huesca",
             "bif-canal-imperial",
@@ -8268,7 +8279,8 @@
             "lav-madrid-barcelona:ariza-av:calatayud",
             "lav-madrid-barcelona:calatayud:cambiador-plasencia-de-jalon",
             "lav-madrid-barcelona:cambiador-plasencia-de-jalon:bif-moncasi",
-            "lav-madrid-barcelona:bif-moncasi:zaragoza-delicias",
+            "lav-madrid-barcelona:bif-moncasi:bif-cambiador-zaragoza",
+            "lav-madrid-barcelona:bif-cambiador-zaragoza:zaragoza-delicias",
             "lav-madrid-barcelona:zaragoza-delicias:bif-huesca",
             "lav-madrid-barcelona:bif-huesca:bif-canal-imperial",
             "lav-madrid-barcelona:bif-canal-imperial:bujaraloz",
@@ -8361,6 +8373,7 @@
             "calatayud",
             "cambiador-plasencia-de-jalon",
             "bif-moncasi",
+            "bif-cambiador-zaragoza",
             "zaragoza-delicias",
             "bif-huesca",
             "bif-canal-imperial",
@@ -8391,7 +8404,8 @@
             "lav-madrid-barcelona:ariza-av:calatayud",
             "lav-madrid-barcelona:calatayud:cambiador-plasencia-de-jalon",
             "lav-madrid-barcelona:cambiador-plasencia-de-jalon:bif-moncasi",
-            "lav-madrid-barcelona:bif-moncasi:zaragoza-delicias",
+            "lav-madrid-barcelona:bif-moncasi:bif-cambiador-zaragoza",
+            "lav-madrid-barcelona:bif-cambiador-zaragoza:zaragoza-delicias",
             "lav-madrid-barcelona:zaragoza-delicias:bif-huesca",
             "lav-madrid-barcelona:bif-huesca:bif-canal-imperial",
             "lav-madrid-barcelona:bif-canal-imperial:bujaraloz",
@@ -8506,6 +8520,7 @@
             "calatayud",
             "cambiador-plasencia-de-jalon",
             "bif-moncasi",
+            "bif-cambiador-zaragoza",
             "zaragoza-delicias",
             "bif-huesca",
             "bif-canal-imperial",
@@ -8541,7 +8556,8 @@
             "lav-madrid-barcelona:ariza-av:calatayud",
             "lav-madrid-barcelona:calatayud:cambiador-plasencia-de-jalon",
             "lav-madrid-barcelona:cambiador-plasencia-de-jalon:bif-moncasi",
-            "lav-madrid-barcelona:bif-moncasi:zaragoza-delicias",
+            "lav-madrid-barcelona:bif-moncasi:bif-cambiador-zaragoza",
+            "lav-madrid-barcelona:bif-cambiador-zaragoza:zaragoza-delicias",
             "lav-madrid-barcelona:zaragoza-delicias:bif-huesca",
             "lav-madrid-barcelona:bif-huesca:bif-canal-imperial",
             "lav-madrid-barcelona:bif-canal-imperial:bujaraloz",
@@ -8716,6 +8732,7 @@
             "calatayud",
             "cambiador-plasencia-de-jalon",
             "bif-moncasi",
+            "bif-cambiador-zaragoza",
             "zaragoza-delicias",
             "bif-huesca",
             "bif-canal-imperial",
@@ -8754,7 +8771,8 @@
             "lav-madrid-barcelona:ariza-av:calatayud",
             "lav-madrid-barcelona:calatayud:cambiador-plasencia-de-jalon",
             "lav-madrid-barcelona:cambiador-plasencia-de-jalon:bif-moncasi",
-            "lav-madrid-barcelona:bif-moncasi:zaragoza-delicias",
+            "lav-madrid-barcelona:bif-moncasi:bif-cambiador-zaragoza",
+            "lav-madrid-barcelona:bif-cambiador-zaragoza:zaragoza-delicias",
             "lav-madrid-barcelona:zaragoza-delicias:bif-huesca",
             "lav-madrid-barcelona:bif-huesca:bif-canal-imperial",
             "lav-madrid-barcelona:bif-canal-imperial:bujaraloz",
@@ -8933,6 +8951,7 @@
             "calatayud",
             "cambiador-plasencia-de-jalon",
             "bif-moncasi",
+            "bif-cambiador-zaragoza",
             "zaragoza-delicias",
             "bif-huesca",
             "bif-canal-imperial",
@@ -8976,7 +8995,8 @@
             "lav-madrid-barcelona:ariza-av:calatayud",
             "lav-madrid-barcelona:calatayud:cambiador-plasencia-de-jalon",
             "lav-madrid-barcelona:cambiador-plasencia-de-jalon:bif-moncasi",
-            "lav-madrid-barcelona:bif-moncasi:zaragoza-delicias",
+            "lav-madrid-barcelona:bif-moncasi:bif-cambiador-zaragoza",
+            "lav-madrid-barcelona:bif-cambiador-zaragoza:zaragoza-delicias",
             "lav-madrid-barcelona:zaragoza-delicias:bif-huesca",
             "lav-madrid-barcelona:bif-huesca:bif-canal-imperial",
             "lav-madrid-barcelona:bif-canal-imperial:bujaraloz",
@@ -11518,6 +11538,7 @@
             "zaragoza-goya",
             "zaragoza-portillo",
             "zaragoza-delicias",
+            "aguja-cim-zaragoza",
             "utebo",
             "casetas",
             "alagon",
@@ -11577,7 +11598,8 @@
             "zaragoza-delicias-miraflores:zaragoza-goya:zaragoza-miraflores",
             "zaragoza-delicias-miraflores:zaragoza-portillo:zaragoza-goya",
             "zaragoza-delicias-miraflores:zaragoza-delicias:zaragoza-portillo",
-            "zaragoza-castejon-logrono:zaragoza-delicias:utebo",
+            "zaragoza-castejon-logrono:zaragoza-delicias:aguja-cim-zaragoza",
+            "zaragoza-castejon-logrono:aguja-cim-zaragoza:utebo",
             "zaragoza-castejon-logrono:utebo:casetas",
             "zaragoza-castejon-logrono:casetas:alagon",
             "zaragoza-castejon-logrono:alagon:cabanas-de-ebro",
@@ -12412,6 +12434,7 @@
             "zaragoza-goya",
             "zaragoza-portillo",
             "zaragoza-delicias",
+            "aguja-cim-zaragoza",
             "utebo",
             "casetas",
             "alagon",
@@ -12483,7 +12506,8 @@
             "zaragoza-delicias-miraflores:zaragoza-goya:zaragoza-miraflores",
             "zaragoza-delicias-miraflores:zaragoza-portillo:zaragoza-goya",
             "zaragoza-delicias-miraflores:zaragoza-delicias:zaragoza-portillo",
-            "zaragoza-castejon-logrono:zaragoza-delicias:utebo",
+            "zaragoza-castejon-logrono:zaragoza-delicias:aguja-cim-zaragoza",
+            "zaragoza-castejon-logrono:aguja-cim-zaragoza:utebo",
             "zaragoza-castejon-logrono:utebo:casetas",
             "zaragoza-castejon-logrono:casetas:alagon",
             "zaragoza-castejon-logrono:alagon:cabanas-de-ebro",
@@ -19479,7 +19503,7 @@
       }
     },
     {
-      "segment_id": "lav-madrid-barcelona:bif-moncasi:zaragoza-delicias",
+      "segment_id": "lav-madrid-barcelona:bif-moncasi:bif-cambiador-zaragoza",
       "scenario": "",
       "expected": {
         "detours": [
@@ -22235,7 +22259,7 @@
             "closed_line_length_km": 515.0
           }
         ],
-        "omitted": 532
+        "omitted": 679
       }
     },
     {

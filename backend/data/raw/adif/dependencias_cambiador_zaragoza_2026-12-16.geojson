@@ -1,0 +1,101 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": 19905,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.925414298077046,
+          41.666218181408
+        ]
+      },
+      "properties": {
+        "FID": 19905,
+        "NOMBRE": "BIF. CAMBIADOR ZARAGOZA-DELICIAS",
+        "COD_DEPEND": "04031",
+        "COD_TRAMO": "120540010",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "502973",
+        "CODIGO_POS": "50011",
+        "COD_TITULA": "AV",
+        "UTM_Y": 4614797.0434,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 21409,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.929469756428667,
+          41.6688173324799
+        ]
+      },
+      "properties": {
+        "FID": 21409,
+        "NOMBRE": "CAMBIADOR ZARAGOZA DELICIAS",
+        "COD_DEPEND": "70899",
+        "COD_TRAMO": "120600010",
+        "COD_TIPO_D": "C",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "502973",
+        "CODIGO_POS": "50011",
+        "COD_TITULA": "AV",
+        "UTM_Y": 4615077.5067,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 21217,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.931469825230532,
+          41.670160637348
+        ]
+      },
+      "properties": {
+        "FID": 21217,
+        "NOMBRE": "CIM-AGUJA KM. 337,1",
+        "COD_DEPEND": "A7080",
+        "COD_TRAMO": "022000250",
+        "COD_TIPO_D": "B",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "502973",
+        "CODIGO_POS": "50011",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4615222.6549,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 21219,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.910774357726336,
+          41.65868288919
+        ]
+      },
+      "properties": {
+        "FID": 21219,
+        "NOMBRE": "ZARAGOZA DELICIAS",
+        "COD_DEPEND": "04040",
+        "COD_TRAMO": "120540020",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "502973",
+        "CODIGO_POS": "50004",
+        "COD_TITULA": "AV",
+        "UTM_Y": 4613989.8478,
+        "V_DESDE": 1
+      }
+    }
+  ]
+}

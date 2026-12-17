@@ -34,6 +34,7 @@ TAFALLA, PAMPLONA, VITORIA, MIRANDA, HARO = "80108", "80100", "11208", "11200", 
 ATOCHA, LLEIDA, BARCELONA, CHAMARTIN = "60000", "78400", "71801", "17000"
 EBRO_NODES = [
     "zaragoza-delicias",
+    "aguja-cim-zaragoza",
     "utebo",
     "casetas",
     "alagon",
@@ -134,9 +135,15 @@ def test_the_pamplona_line_leaves_the_ebro_line_past_castejon(navarra: BuiltNetw
 def test_nodes_and_main_stations(ebro: BuiltNetwork, navarra: BuiltNetwork) -> None:
     assert [n.spec.id for n in ebro.nodes] == EBRO_NODES
     assert [n.spec.id for n in navarra.nodes] == PAMPLONA_NODES
-    assert all(n.spec.kind == "estacion" for n in [*ebro.nodes, *navarra.nodes])
+    assert ebro.node("aguja-cim-zaragoza").spec.kind == "bifurcacion"
+    assert all(
+        n.spec.kind == "estacion"
+        for n in [*ebro.nodes, *navarra.nodes]
+        if n.spec.id != "aguja-cim-zaragoza"
+    )
     assert {n.spec.id for n in ebro.nodes if n.spec.rank == "principal"} == {
         "zaragoza-delicias",
+        "aguja-cim-zaragoza",
         "tudela-de-navarra",
         "castejon-de-ebro",
         "calahorra",
@@ -272,13 +279,14 @@ def test_the_filters_take_the_trains_that_run_on_each_line(
 
 
 def test_trains_per_segment_on_the_ebro_line(feed: GtfsFeed, ebro: BuiltNetwork) -> None:
-    """De Zaragoza salen 114 trenes; 23, los regionales de Calatayud, dejan la línea en Casetas.
+    """De Delicias salen 81 trenes por la 200 y otros 33 pasan primero por el cambiador.
+    Los 23 regionales de Calatayud dejan la línea en Casetas.
     En Cabañas de Ebro entran los 80 de Madrid, que vienen del cambiador de Plasencia de Jalón, y
     hasta Castejón son 171. Hacia Alfaro siguen 43, y allí se suman los 13 regionales de Logroño
     que acaban en Alfaro."""
     counts = _counts(feed, ebro)
     names = _segments(EBRO_NODES)
-    expected = [114] * 2 + [91] * 2 + [171] * 7 + [43] + [56] * 6
+    expected = [81] + [114] * 2 + [91] * 2 + [171] * 7 + [43] + [56] * 6
     assert [counts[name] for name in names] == expected
 
 
@@ -307,7 +315,9 @@ def test_madrid_trains_join_at_cabanas_de_ebro(feed: GtfsFeed, ebro: BuiltNetwor
     assert matched == {
         "regionales-de-calatayud-por-utebo": 9,
         "regionales-de-calatayud-por-casetas": 14,
-        "miranda-por-logrono": 22,
+        "miranda-por-logrono": 12,
+        "cambiador-y-miranda-por-logrono": 10,
+        "tudela-cambiador-delicias": 23,
     }
     regionals = [t for t in select_trips_for_spec(feed, spec) if GRISEN in _stops(t)]
     assert len(regionals) == 23 and all(t.product == "Regional" for t in regionals)

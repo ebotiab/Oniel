@@ -103,6 +103,7 @@ class Settings(BaseSettings):
         "zaragoza-delicias-miraflores",
         "miraflores-caspe-reus",
         "miraflores-tardienta-lleida",
+        "enlace-cambiador-zaragoza",
     ]
 
 

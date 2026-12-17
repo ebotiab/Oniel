@@ -280,10 +280,10 @@ def test_validate_counts_the_trains_of_each_bypass(tmp_path: Path) -> None:
             path, OUIGO_FEED, DATA_DIR, others, stop_id_prefix=OUIGO_STOP_ID_PREFIX
         )
         assert report["problems"] == [] and report["gtfs"]["products"] == ouigo
-    # la línea ya no cuenta esos pasos en los tramos de las estaciones: 7.590 − 2 × 97 − 224
+    # Al pasar por el baipás se evitan cuatro tramos en Zaragoza y dos en Lleida.
     main = validate_all(BCN_SPEC, FEED, DATA_DIR, others, require_rules=False)
-    assert main["gtfs"]["trips"] == 571 and main["gtfs"]["passes"] == {"estimado": 6851}
-    assert 6851 + 97 + 224 == 7590 - 2 * 97 - 224
+    assert main["gtfs"]["trips"] == 571 and main["gtfs"]["passes"] == {"estimado": 7148}
+    assert 7148 + 97 + 224 == 7984 - 3 * 97 - 224
     # sin la línea de la que es baipás, o con un extremo que no es nodo suyo, validate lo dice
     alone = validate_all(BYPASS_ZARAGOZA_SPEC, FEED, DATA_DIR, [])
     assert alone["problems"] == [f"es un baipás de {BCN}, que no está entre las líneas cargadas"]

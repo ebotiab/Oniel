@@ -11,7 +11,13 @@ from conftest import BCN_SPEC, BYPASS_LLEIDA_SPEC, BYPASS_ZARAGOZA_SPEC, DATA_DI
 
 from oniel.geo import haversine_km
 from oniel.gtfs.reader import GtfsFeed
-from oniel.gtfs.trips import bypasses_of, calls_for_trip, route_for_trip, select_trips_for_spec
+from oniel.gtfs.trips import (
+    bypasses_of,
+    calls_for_trip,
+    calls_on_line,
+    route_for_trip,
+    select_trips_for_spec,
+)
 from oniel.network.build import BuiltNetwork, build_network
 from oniel.network.spec import NetworkSpec, load_network_spec, load_sources
 from oniel.sim.passes import resolve_passes
@@ -22,7 +28,8 @@ BYPASS_ZARAGOZA = "baipas-zaragoza:bif-moncasi:bif-canal-imperial"
 BYPASS_LLEIDA = "baipas-lleida:bif-les-torres-de-sanui:bif-artesa-de-lleida"
 #: Los tramos que entran y salen de cada estación: los que deja de recorrer el tren que no para.
 THROUGH_ZARAGOZA = (
-    "bif-moncasi:zaragoza-delicias",
+    "bif-moncasi:bif-cambiador-zaragoza",
+    "bif-cambiador-zaragoza:zaragoza-delicias",
     "zaragoza-delicias:bif-huesca",
     "bif-huesca:bif-canal-imperial",
 )
@@ -69,7 +76,9 @@ def _segments_of(
         route = route_for_trip(spec, trip)
         calls = calls_for_trip(trip, feed, spec, route=route)
         assert all(c.node_id or c.exit_node_ids for c in calls), trip.train_number
-        passes, resolution = resolve_passes(calls, own.nodes, own.segments, around)
+        passes, resolution = resolve_passes(
+            calls_on_line(calls, route), own.nodes, own.segments, around
+        )
         assert resolution == "completa" and all(p.kind == "estimado" for p in passes)
         stops = tuple(st.stop_id for st in trip.stop_times)
         ids = tuple(p.segment_id.removeprefix(f"{LINE}:") for p in passes)
@@ -97,7 +106,7 @@ def test_the_line_runs_through_the_two_stations_and_not_along_the_bypasses(
 
 
 def test_nodes_stations_paet_and_junctions(bcn: BuiltNetwork, spec: NetworkSpec) -> None:
-    assert len(bcn.nodes) == 21 and len(bcn.segments) == 20
+    assert len(bcn.nodes) == 22 and len(bcn.segments) == 21
     assert [n.spec.id for n in bcn.nodes if n.spec.kind == "estacion"] == STATIONS
     assert all(n.offset_m < 100 for n in bcn.nodes)
     # la cabecera es el nodo de la alta velocidad de Sevilla, sin cambios
@@ -118,7 +127,8 @@ def test_nodes_stations_paet_and_junctions(bcn: BuiltNetwork, spec: NetworkSpec)
     assert {n.spec.id for n in bcn.nodes if n.spec.rank == "secundario"} == set(paet)
     order = [n.spec.id for n in bcn.nodes]
     for before, station, after in [
-        ("bif-moncasi", "zaragoza-delicias", "bif-huesca"),
+        ("bif-moncasi", "bif-cambiador-zaragoza", "zaragoza-delicias"),
+        ("bif-cambiador-zaragoza", "zaragoza-delicias", "bif-huesca"),
         ("bif-huesca", "bif-canal-imperial", "bujaraloz"),
         ("bif-les-torres-de-sanui", "lleida-pirineus", "bif-artesa-de-lleida"),
     ]:
@@ -176,7 +186,8 @@ def test_declared_speeds_fill_what_the_geometry_does_not_say(bcn: BuiltNetwork) 
     }
     # los demás conservan la velocidad de las vías de la geometría, y ninguno se queda sin ella
     assert by_id["zaragoza-delicias:bif-huesca"].max_speed_kmh == 70
-    assert by_id["bif-moncasi:zaragoza-delicias"].typical_speed_kmh == 200
+    assert by_id["bif-moncasi:bif-cambiador-zaragoza"].typical_speed_kmh == 200
+    assert by_id["bif-cambiador-zaragoza:zaragoza-delicias"].typical_speed_kmh == 125
     assert all(s.typical_speed_kmh for s in bcn.segments)
     assert Counter(s.typical_speed_kmh for s in bcn.segments)[300] == 14
     assert {s.tracks for s in bcn.segments} == {2}
@@ -295,7 +306,8 @@ def test_each_train_leaves_the_line_where_it_really_does(
     assert only(("60000", "81202", "80108", "80100")) == to_plasencia
     # Alvia Barcelona – Pamplona: sale por Zaragoza-Delicias, no por Plasencia de Jalón
     north = only(("71801", "04104", "78400", "04040", "81202", "81200", "80108", "80100"))
-    assert north[0] == "zaragoza-delicias:bif-huesca" and len(north) == 12
+    assert north[:2] == ("bif-cambiador-zaragoza:zaragoza-delicias", "zaragoza-delicias:bif-huesca")
+    assert len(north) == 13
     # AVE Madrid – Huesca: de Madrid a la bifurcación Huesca, pasada Zaragoza-Delicias
     to_huesca = all_segments[: all_segments.index("zaragoza-delicias:bif-huesca") + 1]
     assert only(("60000", "04007", "70600", "04040", "78200", "74200")) == to_huesca
@@ -324,7 +336,7 @@ def test_ouigo_trains_run_the_whole_line_and_follow_to_andalusia_from_atocha(
         for ids in c.elements()
     )
     assert taken == {(BYPASS_LLEIDA,): 15, (BYPASS_ZARAGOZA, BYPASS_LLEIDA): 10}
-    assert {len(ids) for c in by_stops.values() for ids in c} == {17, 19}
+    assert {len(ids) for c in by_stops.values() for ids in c} == {17, 20}
     # cuatro siguen a Sevilla o a Málaga parando en Madrid: para ellos Córdoba es una salida por
     # Atocha, por la alta velocidad de Sevilla, y no por el enlace de Vallecas
     through = [stops for stops in by_stops if "50500" in stops]
