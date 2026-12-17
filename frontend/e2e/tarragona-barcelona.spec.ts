@@ -158,6 +158,11 @@ test("dos paradas del mismo tren en L'Aldea figuran con sus horas y cuentan un t
       await expect(paradas.last()).toContainText(vuelta)
     }
   }
+  if (cobertura.reference_date === '2027-01-15') {
+    await expect(horarios).toHaveCount(34)
+    expect(n).toBe(34)
+    await expect(horarios.filter({ hasText: '18096' })).toContainText('21:14')
+  }
 })
 
 test('la R16 vuelve a parar en el empalme y ofrece una sola salida a cada destino', { tag: '@api' }, async ({ request }) => {

@@ -394,3 +394,48 @@ def test_parada_adicional_ajustada_al_horario_en_ambos_extremos() -> None:
     trip = GtfsTrip("a", "ruta", "a", "A", "Regional", stops)
     keep_rail({"a": trip}, [change], days)
     assert [(s.seq, s.stop_id) for s in trip.stop_times] == [(1, "x"), (2, "y"), (3, "z")]
+
+
+def test_el_relevo_del_17_no_reescribe_el_16_ni_duplica_el_regional_de_portbou() -> None:
+    start = dt.date(2026, 12, 17)
+    spec = next(
+        s for s in load_feeds(SOURCES) if s.operator_id == "renfe" and s.retrieved_on == start
+    )
+    assert spec.active_from == start
+    feed = read_feed(
+        DATA_DIR / spec.file, trip_changes=spec.trip_changes, active_from=spec.active_from
+    )
+    assert (feed.trips_in_file, len(feed.trips)) == (6015, 5123)
+    assert feed.feed_start == start and feed.feed_end == dt.date(2027, 9, 29)
+    assert min(feed.daily_numbers()) == start
+    assert feed.daily_numbers()[start] == 1303
+    assert not any(c.regional_offer for c in spec.trip_changes)
+    numbers = {t.train_number for t in feed.trips.values()}
+    assert (
+        not {
+            "35807",
+            "35902",
+            "35828",
+            "17408",
+            "35403",
+            "35753",
+            "35803",
+            "18502",
+            "18504",
+            "18506",
+            "18515",
+            "17307",
+        }
+        & numbers
+    )
+    for day in (start, dt.date(2026, 12, 18), dt.date(2027, 1, 15)):
+        runs = [t for t in feed.trips.values() if day in feed.service_dates[t.service_id]]
+        stops = {t.train_number: [s.stop_id for s in t.stop_times] for t in runs}
+        assert len(stops) == len(runs)
+        assert stops["17902"][-1] == stops["17907"][0] == "40100"
+        assert stops["18330"][-1] == stops["18331"][0] == "37606"
+        assert stops["17041"][0] == stops["18170"][-1] == "37200"
+        if day.month == 12:
+            assert stops["15900"][0] == "71801"
+            assert stops["15900"][-1] == "79316"
+            assert len(stops["15900"]) == 28

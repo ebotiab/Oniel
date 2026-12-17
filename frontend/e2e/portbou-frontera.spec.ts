@@ -25,7 +25,7 @@ for (const [id, ancho, bloqueo, operador, cuenta] of accesos) {
     await expect(page.getByTestId('tramo-vias')).toHaveText('Vía única')
     await expect(page.getByTestId('tramo-atributo-bloqueo')).toHaveText(bloqueo)
     await expect(page.getByTestId('tramo-atributo-electrification')).toHaveText(ancho === 'estándar' ? '1,5 kV CC' : '3 kV CC')
-    if (cobertura.reference_date === '2026-12-18') {
+    if (cobertura.reference_date === '2026-12-18' || cobertura.reference_date === '2027-01-15') {
       const lista = page.getByTestId('lista-servicios').locator('li')
       await expect(lista).toHaveCount(cuenta)
       await expect(lista.filter({ hasText: operador === 'renfe' ? '15900' : '86960' })).toHaveCount(1)
@@ -64,7 +64,7 @@ test('Cerbère aparece una sola vez entre los destinos de Portbou', async ({ pag
   const abrir = page.getByTestId('destinos-ver-todos')
   if (await abrir.isVisible()) await abrir.click()
   const destino = lista.locator('li').filter({ hasText: 'Cerbère' })
-  if (cobertura.reference_date === '2026-12-18') {
+  if (cobertura.reference_date === '2026-12-18' || cobertura.reference_date === '2027-01-15') {
     await expect(destino).toHaveCount(1)
     await expect(destino).toContainText('12 trenes')
     await expect(destino).toContainText('Regional')

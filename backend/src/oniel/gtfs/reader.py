@@ -239,6 +239,7 @@ def read_feed(
     stop_id_aliases: Mapping[str, str] | None = None,
     train_number_field: str = "trip_short_name",
     trip_changes: Sequence[TripChange] = (),
+    active_from: dt.date | None = None,
 ) -> GtfsFeed:
     """Lee un GTFS y deja un viaje por número de tren y día (``oniel.gtfs.variants``).
 
@@ -320,6 +321,22 @@ def read_feed(
     for change in trip_changes:
         if change.regional_offer:
             supplement(feed, path, change.trip_ids[0], change.regional_offer)
+    if active_from is not None:
+        # Una edición puede traer solo una parte de los trenes de días ya pasados.
+        # El límite se aplica tras las correcciones y antes de combinar variantes.
+        if not feed.feed_start <= active_from <= feed.feed_end:
+            raise ValueError(f"Inicio de uso fuera del calendario de {path.name}: {active_from}")
+        feed.service_dates = {
+            key: kept
+            for key, days in feed.service_dates.items()
+            if (kept := {day for day in days if day >= active_from})
+        }
+        feed.trips = {
+            key: trip for key, trip in feed.trips.items() if trip.service_id in feed.service_dates
+        }
+        if not feed.trips:
+            raise ValueError(f"Sin viajes desde {active_from} en {path.name}")
+        feed.feed_start = active_from
     feed.merged_train_numbers = merge_same_day_trips(feed)
     return feed
 
