@@ -1,0 +1,210 @@
+{
+  "line": {
+    "id": "enlace-jesus-joaquin-sorolla",
+    "name": "Enlace de Jesús a Joaquín Sorolla UIC",
+    "short_name": "044",
+    "sort_order": 72,
+    "zone": "levante",
+    "mode": "ferrocarril",
+    "infrastructure_manager": "adif",
+    "gauge_mm": 1435,
+    "electrification": "25 kV 50 Hz",
+    "max_speed_kmh": 60,
+    "tracks": 1,
+    "reference_length_km": 0.497,
+    "status": "disponible",
+    "link_of": "lav-madrid-valencia",
+    "verification_source_id": "adif-av-canones-2026",
+    "description": "El AVE de Madrid a Castellón entra en València-Joaquín Sorolla y vuelve a salir por donde ha llegado. A un kilómetro de la estación deja la línea de alta velocidad en la bifurcación Jesús. Este enlace lo lleva a la vía de ancho mixto que pasa por La Font de Sant Lluís y sigue hasta Castellón.\n\nEl tren cambia de tensión en el enlace y mantiene el ancho de vía estándar. Los trenes que salen de la Estació del Nord llegan a la costa por otra vía.",
+    "geometry_source": {
+      "source_id": "osm-044-jesus",
+      "parts": [
+        {
+          "source_id": "osm-044-jesus",
+          "file": "raw/osm/jesus_044_2026-12-17.geojson",
+          "geojson_id": "enlace-jesus-joaquin-sorolla",
+          "from": [
+            -0.3833536,
+            39.4505885
+          ],
+          "to": [
+            -0.3836375,
+            39.4492986
+          ]
+        }
+      ]
+    }
+  },
+  "operators": [
+    {
+      "id": "adif",
+      "name": "Adif / Adif Alta Velocidad",
+      "role": "administrador_infraestructura",
+      "source_id": "adif-mapa-red"
+    },
+    {
+      "id": "renfe",
+      "name": "Renfe Viajeros",
+      "role": "operador",
+      "source_id": "renfe-gtfs-av-ld-md"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "bif-jesus",
+      "name": "Bifurcación Jesús",
+      "kind": "bifurcacion",
+      "shared": true,
+      "position": {
+        "lon": -0.3833536,
+        "lat": 39.4505885
+      },
+      "source_id": "osm-044-jesus",
+      "anchor_geometry": true
+    },
+    {
+      "id": "cambio-tension-jesus",
+      "name": "Cambio de tensión de Jesús",
+      "kind": "referencia",
+      "rank": "secundario",
+      "position": {
+        "lon": -0.3834305,
+        "lat": 39.4502757
+      },
+      "source_id": "osm-044-jesus",
+      "description": "En el enlace se pasa de la corriente alterna a 25 kV de la alta velocidad a la corriente continua a 3 kV de la línea de la costa. El punto del cambio es aproximado."
+    },
+    {
+      "id": "bif-joaquin-sorolla-uic",
+      "name": "Bifurcación Joaquín Sorolla UIC",
+      "kind": "bifurcacion",
+      "shared": true,
+      "position": {
+        "lon": -0.3836375,
+        "lat": 39.4492986
+      },
+      "source_id": "osm-044-jesus",
+      "anchor_geometry": true
+    }
+  ],
+  "attribute_sections": [
+    {
+      "attribute": "tracks",
+      "from_node": "bif-jesus",
+      "to_node": "bif-joaquin-sorolla-uic",
+      "value": 1,
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-17",
+      "note": "El tramo en servicio 130440010 de la línea 044, entre las dependencias B0323 y A6422, figura como vía única de ancho estándar."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "bif-jesus",
+      "to_node": "bif-joaquin-sorolla-uic",
+      "value": 60,
+      "source_id": "osm-044-jesus",
+      "checked_on": "2026-12-17",
+      "note": "Las dos partes de la vía entre las agujas indican 60 km/h."
+    },
+    {
+      "attribute": "electrification",
+      "from_node": "cambio-tension-jesus",
+      "to_node": "bif-joaquin-sorolla-uic",
+      "value": "3 kV CC",
+      "source_id": "osm-044-jesus-sorolla",
+      "checked_on": "2026-12-17",
+      "note": "La vía 1452316225 indica 3000 V en corriente continua. La 1563787612 indica 25000 V y 50 Hz. El límite cartográfico es el nodo 14234612244."
+    },
+    {
+      "attribute": "proteccion_tren",
+      "from_node": "bif-jesus",
+      "to_node": "bif-joaquin-sorolla-uic",
+      "value": "asfa",
+      "source_id": "osm-044-jesus",
+      "checked_on": "2026-12-17",
+      "note": "Las dos vías de OSM que componen el enlace indican ASFA."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "bif-jesus",
+      "to_node": "bif-joaquin-sorolla-uic",
+      "value": "sin_dato_publicado",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "No se distingue un símbolo propio de la 044 entre los accesos de Jesús y de La Font de Sant Lluís."
+    },
+    {
+      "attribute": "mando",
+      "from_node": "bif-jesus",
+      "to_node": "bif-joaquin-sorolla-uic",
+      "value": "sin_dato_publicado",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Se deja sin precisar el mando de este enlace corto."
+    }
+  ],
+  "connections": [],
+  "stop_mappings": {
+    "03216": {
+      "exits": [
+        "bif-jesus"
+      ],
+      "via": {
+        "line": "lav-madrid-valencia",
+        "node": "bif-jesus"
+      }
+    },
+    "03213": {
+      "exits": [
+        "bif-jesus"
+      ],
+      "via": {
+        "line": "lav-madrid-valencia",
+        "node": "bif-jesus"
+      }
+    },
+    "03208": {
+      "exits": [
+        "bif-jesus"
+      ],
+      "via": {
+        "line": "lav-madrid-valencia",
+        "node": "bif-jesus"
+      }
+    },
+    "60000": {
+      "exits": [
+        "bif-jesus"
+      ],
+      "via": [
+        {
+          "line": "lav-madrid-valencia",
+          "node": "bif-jesus"
+        },
+        {
+          "line": "lav-madrid-sevilla",
+          "node": "bif-torrejon-de-velasco"
+        }
+      ]
+    },
+    "65300": {
+      "exits": [
+        "bif-joaquin-sorolla-uic"
+      ],
+      "via": {
+        "line": "valencia-castello-tarragona",
+        "node": "bif-joaquin-sorolla-uic"
+      }
+    }
+  },
+  "corridor_filter": {
+    "description": "Los AVE entre Madrid y Castelló paran en València-Joaquín Sorolla y Castelló de forma consecutiva, en ambos sentidos. Un tren que sale de la Estació del Nord llega a la vía de la costa sin pasar por estas agujas de la línea de alta velocidad.",
+    "min_node_stops": 2,
+    "consecutive_stop_ids": [
+      [
+        "03216",
+        "65300"
+      ]
+    ]
+  }
+}

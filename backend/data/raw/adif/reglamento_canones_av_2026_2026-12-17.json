@@ -24,6 +24,14 @@
         "Los Gavilanes Aguja km 13,400"
       ],
       "recorrido": "línea completa"
+    },
+    "044": {
+      "dependencias": [
+        "Bif. Joaquín Sorolla UIC",
+        "Bif. Jesús"
+      ],
+      "recorrido": "línea completa",
+      "apartado": "A3, exclusión del recargo para VL1"
     }
   }
 }

@@ -189,6 +189,7 @@ def test_graph_joins_the_lines_at_their_shared_nodes(graph: Graph, network: Red)
             + 1  # la 508 desde Badajoz a la frontera con Portugal
             + 1  # la 024 entre las bifurcaciones Blancales y Yeles
             + 1  # la 068 de Vallecas a Los Gavilanes
+            + 3  # dos tramos de la 044 y el desdoblamiento de la llegada a Sorolla
         )
     )
     # un nodo común a dos líneas es uno solo, con un kilómetro en cada una
@@ -303,24 +304,27 @@ def test_by_default_routes_are_not_capped_by_lines_but_by_length(graph: Graph) -
     assert [len(r.legs) for r in to_cordoba] == [1, 3, 1, 3]
     # Madrid – Ciudad Real: la vuelta por Córdoba (613,5 km frente a 170,8 km) se descarta
     assert [r.length_km for r in find_routes(graph, MADRID, CIUDAD_REAL)] == [170.8, 260.5]
-    assert [r.length_km for r in find_routes(graph, MADRID, CIUDAD_REAL, max_ratio=None)] == [
-        170.8,
-        260.5,
-        558.0,  # por Cuenca hasta Albacete y vuelta por Alcázar de San Juan y Manzanares
-        613.5,
-        # El sentido inverso al de 558 km puede continuar desde Cuenca por la 024.
-        # Sigue prohibido girar en Torrejón de Velasco para volver hacia Ciudad Real.
-        700.4,  # desde Alcázar hacia Albacete, Cuenca y la curva de Yeles
-        841.1,  # por València, Xàtiva, Almansa, Albacete y Alcázar
-        885.6,  # por Linares-Baeza, Moreda, Granada, Antequera y Córdoba
-        910.9,  # por Cuenca, Albacete y Alcázar, y de allí por Linares-Baeza y Córdoba
-        # los siguientes encadenan siete líneas o más: con el tope de cinco pasos de una línea a
-        # otra que hubo hasta noviembre de 2026 no salían
-        982.8,  # por Cuenca, València, Xàtiva, Alicante, Albacete, Alcázar y Manzanares
-        983.5,  # por Alcázar, València, Cuenca y Yeles
-        1086.4,  # por Valladolid, Miranda, Haro y Zaragoza se puede volver por Perales
-        1106.7,  # por Zaragoza, Haro, Miranda y Valladolid antes de volver a Madrid
-    ]
+    assert (
+        [r.length_km for r in find_routes(graph, MADRID, CIUDAD_REAL, max_ratio=None)]
+        == [
+            170.8,
+            260.5,
+            558.0,  # por Cuenca hasta Albacete y vuelta por Alcázar de San Juan y Manzanares
+            613.5,
+            # El sentido inverso al de 558 km puede continuar desde Cuenca por la 024.
+            # Sigue prohibido girar en Torrejón de Velasco para volver hacia Ciudad Real.
+            700.4,  # desde Alcázar hacia Albacete, Cuenca y la curva de Yeles
+            847.0,  # con inversión en Joaquín Sorolla y La Font, por València, Xàtiva, Almansa, Albacete y Alcázar
+            885.6,  # por Linares-Baeza, Moreda, Granada, Antequera y Córdoba
+            910.9,  # por Cuenca, Albacete y Alcázar, y de allí por Linares-Baeza y Córdoba
+            # los siguientes encadenan siete líneas o más: con el tope de cinco pasos de una línea a
+            # otra que hubo hasta noviembre de 2026 no salían
+            988.6,  # por Cuenca, València, Xàtiva, Alicante, Albacete, Alcázar y Manzanares
+            989.4,  # por Alcázar, València, Cuenca y Yeles
+            1086.4,  # por Valladolid, Miranda, Haro y Zaragoza se puede volver por Perales
+            1106.7,  # por Zaragoza, Haro, Miranda y Valladolid antes de volver a Madrid
+        ]
+    )
     # sin tope de líneas no queda ninguna pareja de estaciones unidas sin recorrido: de
     # Madrid-Puerta de Atocha a Bilbao se encadenan seis líneas desde que el túnel de Atocha a
     # Chamartín está cargado (eran siete cuando había que ir por Torrejón de Velasco)
@@ -358,7 +362,7 @@ def test_madrid_to_albacete_goes_two_ways_and_alicante_is_reached(graph: Graph) 
         (453.8, 179),  # convencional por Almansa
         (478.4, 102),
         (489.7, 138),
-        (573.5, 161),  # por València y Xàtiva, desde que esa línea está cargada
+        (579.4, 169),  # por València y Xàtiva, desde que esa línea está cargada
         (580.0, 167),
         (591.3, 203),
     ]
@@ -385,7 +389,7 @@ def test_murcia_is_reached_from_madrid_and_from_alicante(graph: Graph) -> None:
         (542.2, 204),
         (578.1, 163),
         (623.3, 183),
-        (661.9, 187),  # por València, Xàtiva y Alicante
+        (667.8, 195),  # por València, Xàtiva y Alicante
         (679.7, 229),
     ]
     # como a Alicante, el más corto junta la línea convencional hasta Albacete con la alta
@@ -673,6 +677,43 @@ def test_dos_enlaces_con_un_brazo_comun(order: tuple[str, str]) -> None:
         assert not find_routes(network, start, end, Scenario(closures=["BD"]))
 
 
+def test_dos_accesos_a_la_costa_desde_valencia_en_ambos_sentidos(graph: Graph) -> None:
+    sorolla = "valencia-joaquin-sorolla"
+    nord = "valencia-estacio-del-nord"
+    castello = "castello-de-la-plana"
+    jesus = "bif-jesus"
+    uic = "bif-joaquin-sorolla-uic"
+    font = "valencia-la-font-de-sant-lluis"
+    tension = "cambio-tension-jesus"
+    enlace = "enlace-jesus-joaquin-sorolla"
+    acceso = f"{enlace}:{jesus}:{tension}"
+    for origen, km, nodos in [
+        (MADRID, 462.6, [jesus, sorolla, jesus, tension, uic, font]),
+        (sorolla, 72.9, [sorolla, jesus, tension, uic, font]),
+        (nord, 73.7, [nord, uic, font]),
+    ]:
+        for a, b, orden in [(origen, castello, nodos), (castello, origen, nodos[::-1])]:
+            ruta = find_routes(graph, a, b)[0]
+            assert ruta.length_km == km
+            assert ruta.reverse_node_ids == ([sorolla] if origen == MADRID else [])
+            assert [
+                n for n in ruta.node_ids if n in {sorolla, nord, jesus, tension, uic, font}
+            ] == orden
+            assert ruta.segment_ids.count(acceso) == (0 if origen == nord else 1)
+            if origen == MADRID:
+                assert ruta.segment_ids.count(f"{LAV_VALENCIA}:{jesus}:{sorolla}") == 2
+            corte = find_routes(graph, a, b, Scenario(closures=[acceso]))
+            assert all(acceso not in r.segment_ids for r in corte)
+            if origen == nord:
+                assert corte == [ruta]
+            elif origen == sorolla:
+                # Sin la 044 solo se alcanza la costa por el rodeo de Cuenca y Albacete.
+                (rodeo,) = corte
+                assert rodeo.length_km == 607.9
+                assert rodeo.reverse_node_ids == ["cuenca-fernando-zobel"]
+                assert "albacete-los-llanos" in rodeo.node_ids
+
+
 def test_no_route_turns_a_corner_of_the_link_triangle(graph: Graph) -> None:
     """El enlace de Monforte del Cid cierra un triángulo con la línea de Alicante y la de Murcia,
     y de un lado a otro solo se pasa invirtiendo la marcha: ningún recorrido lo hace. Lo mismo
@@ -681,6 +722,7 @@ def test_no_route_turns_a_corner_of_the_link_triangle(graph: Graph) -> None:
     la bifurcación de Torrejón de Velasco."""
     assert graph.link_of == {
         "enlace-perales-del-rio": BCN,
+        "enlace-jesus-joaquin-sorolla": LAV_VALENCIA,
         "hospitalet-sants": "sant-vicenc-vilafranca",
         "enlace-blancales-yeles": LAV_VALENCIA,
         "enlace-conxo": "eje-atlantico",
@@ -1053,10 +1095,10 @@ def test_detours_of_a_closure_between_madrid_and_ciudad_real(graph: Graph) -> No
         698.3,
         709.4,
         710.7,
-        812.4,
-        813.7,
-        954.1,
-        955.4,
+        818.3,
+        819.6,
+        959.9,
+        961.2,
         967.0,
     ]
     assert (
@@ -1131,8 +1173,8 @@ def test_closure_between_almagro_and_ciudad_real_goes_round_through_madrid(graph
         417.4,
         602.7,
         689.5,
-        885.9,
-        1027.5,
+        891.7,
+        1033.4,
         1282.5,
         1302.8,
         1321.8,
@@ -1251,7 +1293,7 @@ def test_a_bypass_counts_as_part_of_its_line(graph: Graph) -> None:
     assert by_tarragona.reverse_node_ids == ["cambrils"]
     # los que iban por Alcázar y Albacete a València (844,6 y 864,8 km) ya no salen: giraban en
     # la bifurcación de Albacete
-    assert by_valencia.length_km == 755.1 and "València-Joaquín Sorolla" in by_valencia.via
+    assert by_valencia.length_km == 755.0 and "València-Joaquín Sorolla" in by_valencia.via
     assert (back.length_km, back.segment_ids) == (620.1, there.segment_ids[::-1])
     # con el baipás de Zaragoza cerrado el recorrido entra en la estación, 4,9 km más; con un
     # tramo de la estación cerrado, sigue por el baipás
@@ -1264,9 +1306,9 @@ def test_a_bypass_counts_as_part_of_its_line(graph: Graph) -> None:
         620.1,
         648.6,
         663.8,
-        734.9,
+        734.8,
         750.1,
-        755.1,
+        755.0,
         829.9,
         845.2,
         850.1,
@@ -1280,8 +1322,8 @@ def test_a_bypass_counts_as_part_of_its_line(graph: Graph) -> None:
     assert [r.length_km for r in find_routes(graph, MADRID, BARCELONA, both)] == [
         620.1,
         648.6,
-        734.9,
-        755.1,
+        734.8,
+        755.0,
         829.9,
         850.1,
         865.9,
@@ -1333,7 +1375,7 @@ def test_a_closed_station_stretch_is_saved_by_its_bypass_and_the_other_way_round
             assert d.route.length_km == km
         assert found.omitted == omitted
         assert any("almansa" in d.route.node_ids for d in found.detours)
-        assert (by_coast.route.to_node_id, by_coast.route.length_km) == (BARCELONA, 734.9)
+        assert (by_coast.route.to_node_id, by_coast.route.length_km) == (BARCELONA, 734.8)
         assert (ring.route.from_node_id, ring.route.to_node_id) == (MADRID, "camp-de-tarragona")
         assert ring.route.length_km == 655.3
         assert (detour.route.length_km, detour.closed_line_length_km) == (20.7, 25.6)
@@ -1413,6 +1455,14 @@ def _parity_cases(graph: Graph) -> dict[str, Any]:
         {"from": MADRID, "to": CORDOBA, "scenario": "", **DEFAULTS},
         {"from": MADRID, "to": CIUDAD_REAL, "scenario": "", **DEFAULTS},
         {"from": MADRID, "to": "andujar", "scenario": "", **DEFAULTS},
+        {"from": MADRID, "to": "castello-de-la-plana", "scenario": "", **DEFAULTS},
+        {"from": "castello-de-la-plana", "to": MADRID, "scenario": "", **DEFAULTS},
+        {
+            "from": "valencia-estacio-del-nord",
+            "to": "castello-de-la-plana",
+            "scenario": "c~enlace-jesus-joaquin-sorolla:bif-jesus:cambio-tension-jesus",
+            **DEFAULTS,
+        },
         # un rodeo que no llega al doble del total, pero sí donde se aparta del más corto
         {"from": "sevilla-santa-justa", "to": MANZANARES, "scenario": "", **DEFAULTS},
         # los baipases son parte de su línea: un solo recorrido, por ellos o, cerrado uno, por la

@@ -70,8 +70,9 @@
      "description": "Estación abierta en 2010 para Requena y Utiel (Valencia). Además de trenes de Madrid, tiene trenes Avant que solo van y vuelven de Valencia."},
     {"id": "siete-aguas-av", "name": "Siete Aguas", "kind": "paet", "rank": "secundario", "position": {"km": 345.503}, "reference_pk_km": 345.12,
      "description": "Puesto de adelantamiento y estacionamiento de trenes (PAET) en el término de Siete Aguas (Valencia). No tiene servicio de viajeros en esta línea."},
+    {"id": "bif-jesus", "name": "Bifurcación Jesús", "kind": "bifurcacion", "rank": "secundario", "source_id": "osm-044-jesus", "position": {"lon": -0.3833536, "lat": 39.4505885}, "reference_pk_km": 396.3, "description": "Los AVE entre Madrid y Castellón pasan dos veces por esta bifurcación. Hacia Castellón entran primero en València-Joaquín Sorolla, cambian allí de sentido y a la vuelta toman el enlace hacia la costa."},
     {"id": "valencia-joaquin-sorolla", "name": "València-Joaquín Sorolla", "kind": "estacion", "adif_code": "03216", "position": {"lon": -0.3812078, "lat": 39.4600472}, "reference_pk_km": 397.55,
-     "description": "Final de la alta velocidad de Madrid en Valencia: una estación término abierta en 2010 junto a la Estació del Nord, la de las líneas convencionales; un corredor peatonal las une desde junio de 2025. Algunos AVE de Madrid siguen desde aquí hasta Castellón por la línea de la costa."}
+     "description": "Final de la alta velocidad de Madrid en Valencia: una estación término abierta en 2010 junto a la Estació del Nord, la de las líneas convencionales; un corredor peatonal las une desde junio de 2025. Los AVE de Madrid a Castellón cambian aquí de sentido. Vuelven a la bifurcación Jesús y toman el enlace hacia la costa."}
   ],
   "attribute_sections": [
     {"attribute": "proteccion_tren", "from_node": "madrid-chamartin", "to_node": "bif-torrejon-de-velasco", "value": "ertms_n1_asfa", "source_id": "adif-declaracion-red-2026-mapas", "checked_on": "2026-11-13", "note": "Mapa 4: junto a la línea que baja de Madrid hacia Torrejón de Velasco, el símbolo morado oscuro de «ERTMS N1» y el cuadrado amarillo de «ASFA - AV». Entre Chamartín y Atocha el mapa no dibuja un símbolo propio; Wikipedia dice nivel 1 de Madrid-Chamartín a Torrejón de Velasco."},
@@ -124,7 +125,7 @@
     "03410": {"exits": ["bif-albacete"], "via": [{"line": "lav-albacete-alicante", "node": "bif-albacete"}, {"line": "lav-monforte-murcia", "node": "bif-murcia"}]},
     "62002": {"exits": ["bif-albacete"], "via": [{"line": "lav-albacete-alicante", "node": "bif-albacete"}, {"line": "lav-monforte-murcia", "node": "bif-murcia"}]},
     "61200": {"exits": ["bif-albacete"], "via": [{"line": "lav-albacete-alicante", "node": "bif-albacete"}, {"line": "lav-monforte-murcia", "node": "bif-murcia"}]},
-    "65300": {"exits": ["valencia-joaquin-sorolla"], "via": {"line": "valencia-castello-tarragona", "node": "valencia-joaquin-sorolla"}}
+    "65300": {"exits": ["bif-jesus"], "via": [{"line": "enlace-jesus-joaquin-sorolla", "node": "bif-jesus"}, {"line": "valencia-castello-tarragona", "node": "bif-joaquin-sorolla-uic"}]}
   },
   "corridor_filter": {
     "description": "Se importan los viajes del GTFS que paran en Cuenca-Fernando Zóbel o en Requena-Utiel, estaciones a las que solo se llega por esta línea (Madrid-Chamartín no sirve de filtro: paran en ella también los trenes del norte y los convencionales): los trenes de Madrid a Valencia, los de Madrid a Albacete, Alicante y Murcia, que la dejan en la bifurcación de Albacete, los Avant de Requena-Utiel a Valencia y los de Valencia a Sevilla. Los que la recorren sin parar en ninguna de las dos entran por las reglas de recorrido. Quedan fuera los trenes que solo tocan València-Joaquín Sorolla hacia Castelló.",

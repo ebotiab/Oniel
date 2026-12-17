@@ -13,41 +13,69 @@ const grafo = buildGraph(red)
 const LINEA = 'valencia-castello-tarragona'
 const NORD = 'valencia-estacio-del-nord'
 const SOROLLA = 'valencia-joaquin-sorolla'
+const JESUS = 'bif-jesus'
+const UIC = 'bif-joaquin-sorolla-uic'
+const ENLACE = 'enlace-jesus-joaquin-sorolla'
+const AV = 'lav-madrid-valencia'
+const CASTELLO = 'castello-de-la-plana'
 const CAMP = 'camp-de-tarragona'
 const BOELLA_CAMP = `${LINEA}:cambiador-la-boella:${CAMP}`
 const SAGUNT_LES_VALLS = `${LINEA}:sagunt:les-valls`
 const CASTELLO_BENICASSIM = `${LINEA}:castello-de-la-plana:benicassim`
 
 test.describe('Línea de València a Camp de Tarragona: une la alta velocidad de Valencia y la de Barcelona', () => {
-  test('va de la Estació del Nord a Camp de Tarragona y comparte un nodo con cada una de las dos líneas', () => {
+  test('sale del Nord y se une a la alta velocidad por la 044 y en Camp de Tarragona', () => {
     const nodos = red.nodes.filter((n) => n.line_id === LINEA).sort((a, b) => a.km - b.km)
     expect(nodos).toHaveLength(36)
-    expect(nodos.slice(0, 2).map((n) => n.id)).toEqual([NORD, SOROLLA])
+    expect(nodos.slice(0, 2).map((n) => n.id)).toEqual([NORD, UIC])
     expect(nodos.at(-1)?.id).toBe(CAMP)
     const lineasDe = (id: string) => red.nodes.filter((n) => n.id === id).map((n) => n.line_id).sort()
-    expect(lineasDe(SOROLLA)).toEqual(['lav-madrid-valencia', LINEA])
+    expect(lineasDe(SOROLLA)).toEqual([AV])
+    expect(lineasDe(JESUS)).toEqual([ENLACE, AV])
+    expect(lineasDe(UIC)).toEqual([ENLACE, LINEA])
     expect(lineasDe(CAMP)).toEqual(['lav-madrid-barcelona', LINEA])
     // la Estació del Nord es también el origen de la línea de Xàtiva y Alicante (#208)
     expect(lineasDe(NORD)).toEqual([LINEA, 'valencia-xativa-alicante'])
   })
 
-  test('el ancho cambia por tramos: mixto hasta Castelló, ibérico hasta La Boella y estándar hasta Camp de Tarragona', () => {
+  test('el ancho cambia por tramos: mixto desde la bifurcación UIC hasta Castelló, ibérico hasta La Boella y estándar hasta Camp de Tarragona', () => {
     const anchos = red.segments.filter((s) => s.line_id === LINEA && s.attributes?.gauge).map((s) => [s.id, s.attributes?.gauge?.value])
     expect(anchos.filter(([, v]) => v === 'mixto')).toHaveLength(18)
     expect(anchos.filter(([, v]) => v === 'estandar')).toEqual([[BOELLA_CAMP, 'estandar']])
     expect(anchos.map(([id]) => id)).toContain(SAGUNT_LES_VALLS)
     expect(anchos.map(([id]) => id)).not.toContain(CASTELLO_BENICASSIM)
-    expect(anchos.map(([id]) => id)).not.toContain(`${LINEA}:${NORD}:${SOROLLA}`)
+    expect(anchos.map(([id]) => id)).not.toContain(`${LINEA}:${NORD}:${UIC}`)
     expect(red.lines.find((l) => l.id === LINEA)?.gauge_mm).toBe(1668)
+  })
+
+  test('el AVE vuelve a Jesús al invertir en Sorolla y el regional sale del Nord sin pasar por ella', () => {
+    const madrid = 'madrid-puerta-de-atocha'
+    const tension = 'cambio-tension-jesus'
+    const font = 'valencia-la-font-de-sant-lluis'
+    const puntos = new Set([JESUS, SOROLLA, UIC, tension, font, NORD])
+    for (const inversa of [false, true]) {
+      const via = (origen: string) => findRoutes(grafo, inversa ? CASTELLO : origen, inversa ? origen : CASTELLO)[0]
+      const directo = via(madrid)
+      expect(directo.length_km).toBe(462.6)
+      expect(directo.reverse_node_ids).toEqual([SOROLLA])
+      const orden = [JESUS, SOROLLA, JESUS, tension, UIC, font]
+      expect(directo.node_ids.filter(n => puntos.has(n))).toEqual(inversa ? orden.reverse() : orden)
+      expect(directo.segment_ids.filter(s => s === `${AV}:${JESUS}:${SOROLLA}`)).toHaveLength(2)
+      expect(directo.segment_ids.filter(s => s.startsWith(`${ENLACE}:`))).toHaveLength(2)
+      const desdeNord = via(NORD)
+      expect(desdeNord.length_km).toBe(73.7)
+      expect(desdeNord.node_ids.filter(n => puntos.has(n))).toEqual(inversa ? [font, UIC, NORD] : [NORD, UIC, font])
+      expect(via(SOROLLA).length_km).toBe(72.9)
+    }
   })
 
   test('de València a Barcelona hay tres recorridos por la costa, Vilafranca o Camp de Tarragona y se descarta la vuelta por Madrid', () => {
     const costa = findRoutes(grafo, SOROLLA, 'barcelona-sants')
-    expect(costa.map((r) => r.length_km)).toEqual([345.2, 360.5, 365.4])
-    expect(costa[0].line_ids).toEqual([LINEA, 'tarragona-barcelona'])
-    expect(costa[1].line_ids).toEqual([LINEA, 'tarragona-barcelona', 'sant-vicenc-vilafranca'])
+    expect(costa.map((r) => r.length_km)).toEqual([345.2, 360.4, 365.4])
+    expect(costa[0].line_ids).toEqual([AV, LINEA, 'tarragona-barcelona'])
+    expect(costa[1].line_ids).toEqual([AV, LINEA, 'tarragona-barcelona', 'sant-vicenc-vilafranca'])
     expect(costa[1].segment_ids.at(-1)).toBe('hospitalet-sants:l-hospitalet-de-llobregat:barcelona-sants')
-    expect(costa[2].line_ids).toEqual([LINEA, 'lav-madrid-barcelona'])
+    expect(costa[2].line_ids).toEqual([AV, LINEA, 'lav-madrid-barcelona'])
     // sin el tope de los rodeos aparece: mide 2,9 veces lo que el camino de la costa
     const todos = findRoutes(grafo, SOROLLA, 'barcelona-sants', undefined, null, null)
     expect(todos.some(r => r.length_km === 1009.7)).toBe(true)
@@ -58,7 +86,7 @@ test.describe('Línea de València a Camp de Tarragona: une la alta velocidad de
     // y, desde la línea de València a Alicante por Xàtiva, dos más: por Albacete, Alicante y Xàtiva
     // por la costa de Tarragona hay que invertir la marcha en Cambrils (648,6 km; sin la regla de giro, 632,0), y los
     // dos que iban por Albacete a València ya no salen: giraban en la bifurcación de Albacete
-    expect(aBarcelona.slice(0, 6).map((r) => r.length_km)).toEqual([620.1, 648.6, 663.8, 734.9, 750.1, 755.1])
+    expect(aBarcelona.slice(0, 6).map((r) => r.length_km)).toEqual([620.1, 648.6, 663.8, 734.8, 750.1, 755.0])
     expect(aBarcelona[2].node_ids).toContain('vilafranca-del-penedes-convencional')
     expect(aBarcelona[4].node_ids).toContain('vilafranca-del-penedes-convencional')
     expect(aBarcelona.some(r => r.node_ids.includes('almansa') && r.length_km === 829.9)).toBe(true)

@@ -237,6 +237,7 @@ def test_validate_reports_coverage_and_unregistered_sources(tmp_path: Path) -> N
         # y los tres de la variante de Pajares, a 25 kV en una línea a 3 kV
         wired = {
             "valencia-castello-tarragona": 1,
+            "enlace-jesus-joaquin-sorolla": 1,
             "madrid-plasencia": 3,
             "avila-salamanca": 10,
             "medina-del-campo-salamanca": 11,
@@ -263,6 +264,7 @@ def test_validate_reports_coverage_and_unregistered_sources(tmp_path: Path) -> N
             "badajoz-elvas": 1,
             "enlace-blancales-yeles": 1,
             "enlace-perales-del-rio": 1,
+            "enlace-jesus-joaquin-sorolla": 2,
             "llers-frontera-pertus": 2,  # límite comercial de la declaración de red de LFP
             "lav-madrid-barcelona": 4,
             "burgos-miranda-vitoria": 1,
@@ -361,6 +363,12 @@ def test_every_segment_of_every_loaded_line_has_its_signalling_with_source_and_d
                     assert value.checked_on == (
                         dt.date(2026, 11, 18) if shared else dt.date(2026, 12, 16)
                     )
+                    continue
+                if net.spec.line.id == "enlace-jesus-joaquin-sorolla":
+                    assert value.source_id == (
+                        "osm-044-jesus" if attribute == "proteccion_tren" else DR
+                    )
+                    assert value.checked_on == dt.date(2026, 12, 17)
                     continue
                 if net.spec.line.id == "enlace-perales-del-rio":
                     assert value.source_id == DR
