@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 
+import type { NodeServicesOut, SegmentServicesOut } from '../src/data/types.ts'
 import { abrirLinea, irA } from './navegar.ts'
 
 const TRAMO = 'lav-madrid-sevilla:urda:ciudad-real'
@@ -11,6 +12,55 @@ async function abrirHoja(page: Page) {
 }
 
 test.describe('Fichas: lo esencial primero y el detalle plegado', () => {
+  test('en el extremo sin subida ni bajada aparece el tramo comercial del Regional', async ({ page }) => {
+    for (const [estacion, hora, aviso] of [
+      ['figueres', '05:41', 'Sin subida ni bajada'],
+      ['flaca', '06:00', 'Sin subida ni bajada'],
+      ['girona', '06:14', 'Solo subida'],
+    ] as const) {
+      await page.goto('/nodo/' + estacion)
+      const tren = page.getByTestId('detalle-nodo').locator('.lista-servicios li').filter({ hasText: 'Regional 15770' })
+      await expect(tren).toHaveCount(1)
+      await expect(tren.locator('.hora')).toHaveText(hora)
+      await expect(tren).toContainText('Girona → Barcelona-Sants')
+      await expect(tren).toContainText(aviso)
+    }
+  })
+
+  test('los extremos comerciales de un viaje respetan los permisos del horario @api', async ({ request }) => {
+    test.skip(Boolean(process.env.ONIEL_E2E_STATIC), 'Las tres consultas usan fechas ajenas al día de referencia.')
+    for (const [date, numero, origen, destino, estaciones] of [
+      ['2026-12-24', '01152', 'València-Estació del Nord', 'Barcelona-Sants', [
+        ['valencia-estacio-del-nord', true, false], ['barcelona-sants', false, true],
+        ['girona', false, false], ['figueres-vilafant', false, false],
+      ]],
+      ['2026-07-03', '6420', 'Madrid-Puerta de Atocha', 'Málaga-María Zambrano', [
+        ['barcelona-sants', false, false], ['zaragoza-delicias', false, false], ['madrid-puerta-de-atocha', true, false],
+      ]],
+      ['2026-07-03', '6425', 'Córdoba', 'Barcelona-Sants', [
+        ['malaga-maria-zambrano', false, false], ['cordoba', true, false], ['barcelona-sants', false, true],
+      ]],
+    ] as const) {
+      for (const [id, boards, alights] of estaciones) {
+        const r = await request.get('/api/nodes/' + id + '/services', { params: { date } })
+        expect(r.ok()).toBeTruthy()
+        const ficha = await r.json() as NodeServicesOut
+        const paradas = ficha.calls.filter(c => c.train_number === numero)
+        expect(paradas).toHaveLength(1)
+        expect(paradas[0]).toMatchObject({ origin_name: origen, destination_name: destino, boards, alights })
+        if (id === 'valencia-estacio-del-nord') {
+          expect(ficha.destinations?.some(d => d.node_id === 'girona' || d.node_id === 'figueres-vilafant')).toBe(false)
+        }
+      }
+    }
+    // El tren pasa por la vía aunque el horario de viajeros acabe antes.
+    const r = await request.get('/api/segments/lav-barcelona-figueres:girona:figueres-vilafant/services', { params: { date: '2026-12-24' } })
+    expect(r.ok()).toBeTruthy()
+    const pasos = (await r.json() as SegmentServicesOut).passes.filter(p => p.service.train_number === '01152')
+    expect(pasos).toHaveLength(1)
+    expect(pasos[0]).toMatchObject({ enter: '19:20', exit: '19:34' })
+  })
+
   test('en una parada intermedia se ve qué hora y qué permiso corresponden al viajero', async ({ page }) => {
     await page.goto('/nodo/aeropuerto-de-jerez')
     const lista = page.getByTestId('detalle-nodo').locator('.lista-servicios li')

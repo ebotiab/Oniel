@@ -300,17 +300,26 @@ async def calls_at_nodes(
     """Paradas por estación, en el mismo orden para la ficha y para la API."""
     rows = await conn.fetch(
         f"""
-        SELECT m.node_id, s.id, s.operator_id, s.train_number, s.product, s.origin_name, s.destination_name, ss.arrival_s, ss.departure_s, ss.seq,
-               ss.pickup_type, ss.drop_off_type, d.itinerary_line_id, d.itinerary_source_id,
-               (SELECT min(seq) FROM service_stops x
-                WHERE x.dataset_id = s.dataset_id AND x.service_id = s.id) AS first_seq,
-               (SELECT max(seq) FROM service_stops x
-                WHERE x.dataset_id = s.dataset_id AND x.service_id = s.id) AS last_seq
+        SELECT m.node_id, s.id, s.operator_id, s.train_number, s.product,
+               ss.arrival_s, ss.departure_s, ss.seq, ss.pickup_type, ss.drop_off_type,
+               d.itinerary_line_id, d.itinerary_source_id, limits.*
         FROM service_stops ss
         JOIN stop_mappings m ON m.stop_id = ss.stop_id AND m.node_id = ANY($1::text[])
         JOIN services s ON s.dataset_id = ss.dataset_id AND s.id = ss.service_id
         JOIN service_dates d
           ON d.dataset_id = s.dataset_id AND d.service_id = s.id AND d.service_date = $2
+        -- El movimiento puede empezar antes de que se pueda subir al tren o continuar
+        -- después de la última bajada. Se conservan por separado sus horas y sus permisos.
+        CROSS JOIN LATERAL (
+            SELECT min(x.seq) AS first_seq, max(x.seq) AS last_seq,
+                   min(x.seq) FILTER (WHERE x.pickup_type IS DISTINCT FROM 1) AS first_board,
+                   max(x.seq) FILTER (WHERE x.drop_off_type IS DISTINCT FROM 1) AS last_alight,
+                   (array_agg(x.stop_name ORDER BY x.seq)
+                    FILTER (WHERE x.pickup_type IS DISTINCT FROM 1))[1] AS origin_name,
+                   (array_agg(x.stop_name ORDER BY x.seq DESC)
+                    FILTER (WHERE x.drop_off_type IS DISTINCT FROM 1))[1] AS destination_name
+            FROM service_stops x WHERE x.dataset_id = s.dataset_id AND x.service_id = s.id
+        ) limits
         WHERE ss.dataset_id IN {active_ids_sql("$2")}
         ORDER BY ss.departure_s, s.train_number, s.id
         """,
@@ -331,6 +340,7 @@ def call_at_node(r: Mapping[str, Any]) -> dict[str, Any]:
     Iryo) o desde 1 (los de Renfe y Ouigo).
     """
     first, last = r["seq"] == r["first_seq"], r["seq"] == r["last_seq"]
+    start, end = r["first_board"], r["last_alight"]
     return {
         **({"itinerary": itinerary.model_dump()} if (itinerary := _itinerary(r)) else {}),
         "service_id": r["id"],
@@ -341,9 +351,9 @@ def call_at_node(r: Mapping[str, Any]) -> dict[str, Any]:
         "destination_name": r["destination_name"],
         "arrival": None if first else fmt_time(r["arrival_s"]),
         "departure": None if last else fmt_time(r["departure_s"]),
-        # El fichero marca las paradas en las que un tren solo deja o solo recoge viajeros.
-        "boards": r["pickup_type"] != 1 and not last,
-        "alights": r["drop_off_type"] != 1 and not first,
+        # Para subir hace falta una bajada posterior. Para bajar, una subida anterior.
+        "boards": r["pickup_type"] != 1 and end is not None and r["seq"] < end,
+        "alights": r["drop_off_type"] != 1 and start is not None and start < r["seq"],
     }
 
 

@@ -38,8 +38,8 @@ interface Props {
 }
 
 function permisoEnParada({ arrival, departure, boards, alights }: NodeCall) {
-  if (!arrival || !departure) return ''
   if (boards === false && alights === false) return ' · Sin subida ni bajada'
+  if (!arrival || !departure) return ''
   if (boards === false) return ` · Solo bajada · sale a las ${departure}`
   if (alights === false) return ` · Solo subida · llega a las ${arrival}`
   return ''
