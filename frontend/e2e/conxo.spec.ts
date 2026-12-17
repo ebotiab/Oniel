@@ -10,6 +10,7 @@ import { scenarioFromCode } from '../src/routing/scenario.ts'
 const enlace = 'enlace-conxo:bif-conxo:bif-rio-sar'
 const brazos = ['lav-ourense-santiago:bif-conxo:santiago', 'eje-atlantico:santiago:bif-rio-sar']
 const diciembre = '2026-12-18'
+const referencia = '2027-01-15'
 const estatico = Boolean(process.env.ONIEL_E2E_STATIC)
 const sentidos = [
   { origen: 'ourense', destino: 'vigo-urzaiz', numero: '04515', salida: '13:42', llegada: '15:16', otros: ['04475', '04565', '04975', '00622', '37722'] },
@@ -23,7 +24,7 @@ const horariosPorSantiago: Record<string, string> = {
 }
 
 for (const { origen, destino, numero, salida, llegada, otros } of sentidos) {
-  test(`De ${origen} a ${destino} se ven los seis trenes de diciembre y el itinerario pendiente`, async ({ page }) => {
+  test(`De ${origen} a ${destino} se ven los seis trenes del día de referencia y el itinerario pendiente`, async ({ page }) => {
     await page.goto(`/recorridos/${origen}/${destino}`)
     const tarjetas = page.getByTestId('recorrido')
     await expect(tarjetas).toHaveCount(2)
@@ -82,14 +83,14 @@ test('La API y el visor estático coinciden en ambos sentidos y en cada cierre d
 })
 
 test('Solo el día observado acredita el paso aunque el 04384 conserve su identidad @api', async ({ request }) => {
-  test.skip(estatico, 'Contrasta los dos horarios de diciembre y el día observado con las fichas publicadas.')
-  for (const date of ['2026-11-17', '2026-12-11', diciembre]) {
+  test.skip(estatico, 'Contrasta las dos ediciones de diciembre, enero y el día observado con las fichas publicadas.')
+  for (const date of ['2026-11-17', '2026-12-11', '2026-12-16', diciembre, referencia]) {
     const confirmado = date === '2026-11-17'
     const fichas = await Promise.all([enlace, ...brazos].map(async (id) => {
       const respuesta = await request.get(`/api/segments/${id}/services`, { params: { date } })
       expect(respuesta.ok()).toBeTruthy()
       const ficha = await respuesta.json() as SegmentServicesOut
-      if (date === diciembre) expect(ficha.passes).toEqual((JSON.parse(readFileSync(`public/data/segments/${id.replaceAll(':', '--')}.json`, 'utf8')) as SegmentServicesOut).passes)
+      if (date === referencia) expect(ficha.passes).toEqual((JSON.parse(readFileSync(`public/data/segments/${id.replaceAll(':', '--')}.json`, 'utf8')) as SegmentServicesOut).passes)
       return new Set(ficha.passes.map((p) => p.service.id))
     }))
     expect(fichas[0]!.size).toBe(confirmado ? 2 : 0)
@@ -98,7 +99,7 @@ test('Solo el día observado acredita el paso aunque el 04384 conserve su identi
         const respuesta = await request.get(`/api/nodes/${id}/services`, { params: { date } })
         expect(respuesta.ok()).toBeTruthy()
         const ficha = await respuesta.json() as NodeServicesOut
-        if (date === diciembre) expect(ficha.calls).toEqual((JSON.parse(readFileSync(`public/data/nodes/${id}.json`, 'utf8')) as NodeServicesOut).calls)
+        if (date === referencia) expect(ficha.calls).toEqual((JSON.parse(readFileSync(`public/data/nodes/${id}.json`, 'utf8')) as NodeServicesOut).calls)
         return ficha.calls
       }))
       const destinos = new Map(llamadas[1]!.filter((c) => c.alights).map((c) => [c.service_id, c.arrival]))
@@ -112,9 +113,14 @@ test('Solo el día observado acredita el paso aunque el 04384 conserve su identi
           if (!confirmado) expect(`${c.departure} → ${destinos.get(c.service_id)}`).toBe(horariosPorSantiago[c.train_number])
           continue
         }
-        const id = date === diciembre
-          ? numero + '12026-12-15'
-          : numero === '04384' ? '0438412026-11-16' : confirmado ? '0451512026-11-16' : '0451512026-12-09'
+        const viajes: Record<string, string> = {
+          '2026-11-17': numero + '12026-11-16',
+          '2026-12-11': numero === '04384' ? '0438412026-11-16' : '0451512026-12-09',
+          '2026-12-16': numero + '12026-12-15',
+          [diciembre]: numero + '12026-12-16',
+          [referencia]: numero === '04384' ? '0438412027-01-01' : '0451512027-01-07',
+        }
+        const id = viajes[date]!
         expect([c.service_id, c.departure, destinos.get(id)]).toEqual([id, salida, llegada])
         expect(c.itinerary).toEqual({ line_id: 'enlace-conxo', source_id: confirmado ? `renfe-conxo-${numero}` : null })
         const detalle = await request.get(`/api/services/${id}`, { params: { date } })

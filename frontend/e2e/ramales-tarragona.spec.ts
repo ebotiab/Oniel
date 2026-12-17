@@ -38,10 +38,11 @@ test('dos pasos por Campredó y un solo tren a Vinaròs', async ({ page }) => {
   const ficha = page.getByTestId('detalle-tramo')
   await expect(ficha).toBeVisible()
   await expect(page.getByTestId('tramo-vias')).toHaveText('Vía única')
-  if (cobertura.reference_date === '2026-12-18') {
+  if (cobertura.reference_date === '2026-12-18' || cobertura.reference_date === '2027-01-15') {
     const lista = page.getByTestId('lista-servicios').locator('li')
-    await expect(lista).toHaveCount(29)
-    for (const tren of ['18054', '18055', '18096']) {
+    const enero = cobertura.reference_date === '2027-01-15'
+    await expect(lista).toHaveCount(enero ? 28 : 29)
+    for (const tren of enero ? ['18054', '18055', '18093', '18096'] : ['18054', '18055', '18096']) {
       const fila = lista.filter({ hasText: tren })
       await expect(fila).toHaveCount(1)
       const pasos = fila.getByTestId('intervalo-de-paso')
@@ -57,7 +58,7 @@ test('en Salou circulan los regionales de la R17', async ({ page }) => {
   await expect(page.getByTestId('detalle-tramo')).toBeVisible()
   const lista = page.getByTestId('lista-servicios').locator('li')
   await expect(lista.first()).toBeVisible()
-  if (cobertura.reference_date === '2026-12-18') {
+  if (cobertura.reference_date === '2026-12-18' || cobertura.reference_date === '2027-01-15') {
     await expect(lista).toHaveCount(6)
     await expect(lista.filter({ hasText: /152(?:1\d|2[0-5])/ })).toHaveCount(0)
   }
@@ -75,6 +76,7 @@ test('los trenes de ambos ramales antes y después del plan de obras', { tag: '@
     ['2026-12-19', 28, ['18054', '18055', '18096']],
     ['2026-12-20', 28, ['18054', '18055', '18096']],
     ['2026-12-23', 28, ['18054', '18055', '18093', '18096']],
+    ['2027-01-15', 28, ['18054', '18055', '18093', '18096']],
   ] as const) {
     const r17 = await consultar(salou, date)
     expect(r17.passes).toHaveLength(6)

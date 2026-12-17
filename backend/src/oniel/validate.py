@@ -294,6 +294,7 @@ def validate_operators(
                 stop_id_aliases=feed.stop_id_aliases,
                 train_number_field=feed.train_number_field,
                 trip_changes=feed.trip_changes,
+                active_from=feed.active_from,
             )
             summary = FeedSummary.from_feed(read)
         limits = calendar_limits(feed.source_id, summary.start, summary.end, summary.daily)
@@ -571,6 +572,7 @@ def validate_all(
     stop_id_aliases: Mapping[str, str] | None = None,
     train_number_field: str = "trip_short_name",
     trip_changes: Sequence[TripChange] = (),
+    active_from: dt.date | None = None,
     require_rules: bool = True,
 ) -> dict[str, Any]:
     """Comprueba una línea; las demás (``other_spec_paths``) solo se usan para medir por ellas.
@@ -588,6 +590,7 @@ def validate_all(
         stop_id_aliases=stop_id_aliases,
         train_number_field=train_number_field,
         trip_changes=trip_changes,
+        active_from=active_from,
         require_rules=require_rules,
     )
     return reports[0]
@@ -602,6 +605,7 @@ def validate_feed(
     stop_id_aliases: Mapping[str, str] | None = None,
     train_number_field: str = "trip_short_name",
     trip_changes: Sequence[TripChange] = (),
+    active_from: dt.date | None = None,
     require_rules: bool = True,
 ) -> tuple[list[dict[str, Any]], FeedSummary]:
     """Devuelve los informes y el resumen del horario sin retener sus viajes para el siguiente."""
@@ -611,6 +615,7 @@ def validate_feed(
         stop_id_aliases=stop_id_aliases,
         train_number_field=train_number_field,
         trip_changes=trip_changes,
+        active_from=active_from,
     )
     reports = [
         _validate_line(

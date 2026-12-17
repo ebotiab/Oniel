@@ -136,10 +136,13 @@ test('los Avant de refuerzo del 16 de diciembre pasan por Almagro sin llegar en 
     const resultado = page.getByTestId('sim-resultado')
     await expect(resultado).toContainText(/^0 trenes afectados de 132 considerados/)
     await expect(resultado.getByTestId('horario-parcial')).toHaveCount(0)
-    await page.goto('/tramo/lav-madrid-sevilla:ciudad-real:puertollano/cierre/' + cobertura.reference_date + '/02:00-04:00')
-    await expect(resultado.getByTestId('horario-parcial')).toContainText('Horario no disponible para Ouigo España')
-    await expect(resultado).toContainText('Los horarios disponibles no permiten determinar cuántos trenes se verían afectados en total.')
-    await expect(resultado).toContainText('De los 120 trenes considerados, ninguno figura como afectado por el cierre')
-    await expect(resultado).not.toContainText('0 trenes afectados')
+    expect(cobertura.reference_date).toBe('2027-01-15')
+    for (const [fecha, trenes] of [['2026-12-18', 96], [cobertura.reference_date, 121]] as const) {
+      await page.goto('/tramo/lav-madrid-sevilla:ciudad-real:puertollano/cierre/' + fecha + '/02:00-04:00')
+      await expect(resultado.getByTestId('horario-parcial')).toContainText('Horario no disponible para Ouigo España')
+      await expect(resultado).toContainText('Los horarios disponibles no permiten determinar cuántos trenes se verían afectados en total.')
+      await expect(resultado).toContainText(`De los ${trenes} trenes considerados, ninguno figura como afectado por el cierre`)
+      await expect(resultado).not.toContainText('0 trenes afectados')
+    }
   })
 })

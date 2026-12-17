@@ -52,7 +52,7 @@ test.describe('Destinos directos de una estación', () => {
     await expect(filas.nth(0)).toContainText('de 06:50 a 21:20 · Renfe Viajeros 37, Iryo 14')
     await expect(filas.nth(0)).toContainText('51 trenes')
     await expect(filas.nth(1)).toContainText('Barcelona-Sants')
-    await expect(filas.nth(1)).toContainText('Renfe Viajeros 24, Iryo 15')
+    await expect(filas.nth(1)).toContainText('Renfe Viajeros 22, Iryo 15')
     // un destino con trenes de un solo operador también lo nombra
     await page.getByTestId('destinos-ver-todos').click()
     await expect(filas.filter({ hasText: 'Badajoz' })).toContainText('· Renfe Viajeros')

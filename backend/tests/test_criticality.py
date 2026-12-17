@@ -390,26 +390,32 @@ def test_snapshot_alternatives_add_up_with_the_counts_of_each_line(
         assert s.trains == counts.get(s.segment_id, 0) == sum(g.trains for g in s.groups)
         assert s.by_operator == by_operator.get(s.segment_id, {})
         assert s.with_alternative + s.without_alternative == s.trains
-    if str(exported.date) == "2026-12-18":
+    if str(exported.date) in {"2026-12-18", "2027-01-15"}:
+        en_obras = str(exported.date) == "2026-12-18"
         curve = _of(exported.segments, "enlace-blancales-yeles:bif-blancales:bif-yeles")
         assert curve.trains == curve.with_alternative == 2
         assert curve.by_operator == {"renfe": 2}
         # El 18096 entra en Tortosa antes de seguir a Barcelona. No se le ofrece un
         # recorrido de València a Sant Vicenç que se salte la inversión de marcha.
         costa = [s for s in exported.segments if s.segment_id.startswith("tarragona-barcelona:")]
-        assert [s.trains for s in costa] == [20, 71, 71, 75, 75, 75, 0, 0]
-        # El interior cierra un anillo. El 18096 que invierte en Tortosa sigue sin rodeo.
-        assert [s.with_alternative for s in costa] == [1, 7, 7, 7, 7, 7, 0, 0]
+        if en_obras:
+            assert [s.trains for s in costa] == [20, 71, 71, 75, 75, 75, 0, 0]
+            # El interior cierra un anillo. El 18096 que invierte en Tortosa sigue sin rodeo.
+            assert [s.with_alternative for s in costa] == [1, 7, 7, 7, 7, 7, 0, 0]
+        else:
+            assert [s.trains for s in costa] == [21, 62, 62, 66, 66, 66, 74, 74]
+            assert [s.with_alternative for s in costa] == [17, 56, 56, 62, 62, 62, 70, 70]
         interior = [
             s for s in exported.segments if s.segment_id.startswith("sant-vicenc-vilafranca:")
         ]
-        assert [(s.trains, s.with_alternative) for s in interior] == [(8, 7)] * 6
+        expected_interior = (8, 7) if en_obras else (0, 0)
+        assert [(s.trains, s.with_alternative) for s in interior] == [expected_interior] * 6
         acceso = _of(
             exported.segments, "hospitalet-sants:l-hospitalet-de-llobregat:barcelona-sants"
         )
         assert acceso.trains == 0
         for prefix, expected in (
-            ("tortosa-l-aldea:", [29, 29]),
+            ("tortosa-l-aldea:", [29, 29] if en_obras else [28, 28]),
             ("salou-tarragona:", [6]),
             ("portbou-iberico:", [12]),
             ("portbou-estandar:", [14]),

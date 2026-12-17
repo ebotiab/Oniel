@@ -141,6 +141,7 @@ def test_a_new_file_is_saved_and_declared_after_the_previous_one(
     sources = data_dir / "curated" / "sources.json"
     raw = json.loads(sources.read_text())
     previous = next(f for f in raw["feeds"] if f["source_id"] == OUIGO_SOURCE_ID)
+    previous["active_from"] = "2026-11-12"
     previous["confirmed_expiry"] = "2026-12-12"
     previous["trip_changes"] = [
         {"source_id": "plan", "trip_ids": ["viaje-anterior"], "road": "todo"}
@@ -161,6 +162,8 @@ def test_a_new_file_is_saved_and_declared_after_the_previous_one(
     assert (ouigo[-1].product, ouigo[-1].stop_id_prefix) == (ouigo[0].product, "0071")
     assert ouigo[0].confirmed_expiry == dt.date(2026, 12, 12)
     assert ouigo[-1].confirmed_expiry is None
+    assert ouigo[0].active_from == dt.date(2026, 11, 12)
+    assert ouigo[-1].active_from is None
     assert ouigo[0].trip_changes[0].trip_ids == ["viaje-anterior"]
     assert ouigo[-1].trip_changes == []
     source = next(s for s in load_sources(sources) if s.id == OUIGO_SOURCE_ID)
