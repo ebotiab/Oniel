@@ -50,7 +50,8 @@ eje	ámbito	fecha	revisión	intervalos
 026	AV+MD	2026-12-16	Plasencia, Cáceres, bifurcación de Granja y Badajoz por la vía nueva. Se separa el acceso a Mérida y se contrasta la plataforma de la 026 frente a la 520.	-
 510	AV+MD	2026-12-16	Ramal desde Granja-Las Encinas por Aljucén a Mérida, separado del recorrido directo entre Cáceres y Montijo.	-
 200-este	AV+MD	2026-12-16	De Casetas a Zaragoza por Utebo, en sentido inverso. Se retiene la continuidad por el Jalón.	70800:04040
-210	MD	2026-12-17	Desde Reus por la bifurcación de Vila-seca, Tarragona, Altafulla y Torredembarra a Sant Vicenç. La salida a Caspe queda pendiente.	71400:71600
+200-aragon	MD	2026-12-17	Vía de ancho ibérico entre Delicias y Miraflores, por Portillo y Goya. La línea 054 de ancho estándar no presta servicio en esas dos estaciones.	04040:71100
+210	MD	2026-12-17	Recorrido de Miraflores a Caspe y Móra la Nova, acceso a Reus, bifurcación de Vila-seca, Tarragona, Altafulla, Torredembarra y Sant Vicenç. Fuentes de Ebro y Val de Pilas tienen parada de los regionales de Móra.	-
 200-costa	MD	2026-12-16	Vía de Vilanova entre Sant Vicenç y Barcelona-Sants. Los servicios directos de las obras por Vilafranca se estudian aparte.	-
 270	MD	2026-12-16	Sants, Passeig de Gràcia, Girona, Figueres y Portbou. Los 27 códigos se presentan en el mismo orden. No se incluye la continuación a Francia.	-
 632	MD	2026-12-16	Enlace de La Feredat a Vila-seca entre B5410 y B7510, con salida separada hacia Camp.	-

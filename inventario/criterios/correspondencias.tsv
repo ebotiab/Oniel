@@ -52,7 +52,8 @@ eje	línea_oniel
 026	lav-plasencia-badajoz
 510	ramal-merida
 200-este	zaragoza-castejon-logrono
-210	reus-bif-vila-seca tarragona-barcelona
+200-aragon	zaragoza-delicias-miraflores
+210	miraflores-caspe-reus reus-bif-vila-seca tarragona-barcelona
 200-costa	tarragona-barcelona
 270	barcelona-girona-portbou
 632	tarragona-barcelona

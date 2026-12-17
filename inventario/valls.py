@@ -2,14 +2,15 @@
 
 El GTFS autonómico da fragmentos, números distintos y otros trenes. Solo se
 descuenta un fragmento si coinciden su día, paradas y horas con el tren nacional
-tras cotejar las diferencias registradas. Las discrepancias al oeste de Reus
-de enero se mantienen hasta contrastarlas con el operador.
+tras cotejar las diferencias registradas. En la línea de Caspe se contrastan también los
+cuadros de Rodalies. Se mantienen los tres horarios sin oferta nacional.
 """
 
 from collections import Counter
 from dataclasses import replace
 from datetime import date
 
+from caspe import CASPE, corregir_passeig, version_de_navidad, versiones_de_enero
 from castelldefels import PLAN
 from r16 import por_fecha
 
@@ -19,7 +20,7 @@ LLEIDA = "78400"
 FRANCA = "79400"
 BORJAS = "73003"
 LANZADERAS = {str(n) for n in range(33500, 33510)}
-PUNTOS = {"71400", PLANA, BORJAS, "76004", "76003"}
+PUNTOS = {CASPE, "71400", PLANA, BORJAS, "76004", "76003"}
 # Correspondencias por circulación, nunca por sustitución de un prefijo.
 ALIAS = {
     "15039": "15019",
@@ -34,6 +35,8 @@ ALIAS = {
     "30501": "17501",
     "30550": "17050",
     "30556": "17056",
+    "33537": "15035",
+    "15037": "15035",
     **{f"3356{i}": f"3556{i}" for i in (1, 2, 3, 4, 5, 7, 8, 9)},
 }
 # Tabla Sant Vicenç del plan de Castelldefels, hacia Valls o Tarragona.
@@ -96,6 +99,7 @@ def hora_ferroviaria(t, huella):
     if t.source != "renfe" or len(huella) < 2:
         return
     n = t.number
+    corregir_passeig(t, huella)
     if n == "35569" and t.dates and t.dates <= PLAN:
         if huella[1] != ("71503", 84480, 84480, True, True):
             raise ValueError("Cotejar el 33569 de Torredembarra en el cuadro de la R15")
@@ -228,11 +232,13 @@ def separar(trenes, nacionales, incidencias, comprobados):
                 continue
             if f is None:
                 raise ValueError(f"Falta el {n} el {d}")
+            if t.number in {"15032", "15037"} and CASPE in t.sequence and "71400" not in t.sequence:
+                version_de_navidad(t, f, d)
+                vistos["R15 de Navidad con horario anterior al temporal"] += 1
+                continue
             if t.number in {"17505", "17056"} and d >= date(2027, 1, 1):
-                if "71105" not in t.sequence:
-                    raise ValueError("Revisar el tramo aragonés")
-                vistos["R15 con diferencias de hora al oeste de Reus en enero"] += 1
-                pendientes.add(d)
+                versiones_de_enero(t, f, d)
+                vistos["R15 de enero confirmada en el cuadro vigente de Rodalies"] += 1
                 continue
             fragmento(f, t)
             vistos[t.label + " ya recogida en la oferta nacional"] += 1
@@ -254,7 +260,10 @@ def recorrido_en_tren(t, incidencias):
         and FRANCA in t.sequence
         and n in SALIDAS.keys() | LLEGADAS.keys()
     )
-    if not (lado_lleida or lado_castelldefels or n == "35569"):
+    desde_passeig = n == "17501" and t.dates and min(t.dates) >= date(2026, 12, 22)
+    if desde_passeig:
+        incidencias["17501 con salida de Passeig de Gràcia a las 08:56"] += len(t.dates)
+    if not (lado_lleida or lado_castelldefels or n == "35569" or desde_passeig):
         return t
     calls = t.calls
     if lado_lleida:
