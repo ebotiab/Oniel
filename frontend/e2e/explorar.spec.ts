@@ -51,6 +51,10 @@ test.describe('Explorar la red', () => {
   })
 
   test('la lista lleva a la línea Manzanares – Ciudad Real, de vía única, con sus regionales', async ({ page }) => {
+    const errores: string[] = []
+    page.on('console', (m) => {
+      if (m.type() === 'error' && m.text().includes('[oniel mapa]') && m.text().includes('evaluate')) errores.push(m.text())
+    })
     await page.goto('/')
     const asa = page.getByRole('button', { name: 'Ampliar el panel' })
     const movil = await asa.isVisible()
@@ -85,6 +89,7 @@ test.describe('Explorar la red', () => {
     await expect(lista.locator('li')).toHaveCount(10)
     await expect(lista).not.toContainText('Intercity 10080')
     await expect(lista.locator('.senal')).toHaveText(Array(10).fill('publicado'))
+    expect(errores).toEqual([])
   })
 
   test('Manzanares y Ciudad Real unen la línea nueva con las otras dos', async ({ page }) => {

@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
-import type { Map as MapLibreMap } from 'maplibre-gl'
+import type { FeatureCollection } from 'geojson'
+import type { GeoJSONSource, Map as MapLibreMap } from 'maplibre-gl'
 
 import { IBERIA_BOUNDS, IBERIA_BOUNDS_MOVIL, SPAIN_BOUNDS } from '../src/map/bounds.ts'
 import { indice as instantanea } from './instantanea.ts'
@@ -238,32 +239,52 @@ test.describe('Trazo de la vía', () => {
     test.skip(info.project.name === 'movil', 'la leyenda solo existe en escritorio')
     await mapaListo(page)
     const opacidad = () =>
-      page.evaluate(() => JSON.stringify((globalThis as unknown as ConMapa).__onielMap!.getPaintProperty('oniel-segments', 'line-opacity') ?? 1))
+      page.evaluate(async () => {
+        const map = (globalThis as unknown as ConMapa).__onielMap!
+        const source = 'oniel-segments'
+        const datos = (await (map.getSource(source) as GeoJSONSource).getData()) as FeatureCollection
+        const enteros = new Set<string>()
+        for (const f of datos.features) {
+          if (map.getFeatureState({ source, id: f.id! })?.atenuado) continue
+          enteros.add(f.properties?.vias === 1 ? 'via-unica' : String(f.properties?.tipo))
+        }
+        return [...enteros].sort()
+      })
+    const capas = await page.evaluate(() => {
+      const map = (globalThis as unknown as ConMapa).__onielMap!
+      return ['', '-ticks', '-ticks-unica', '-filete'].map((s) => map.getPaintProperty('oniel-segments' + s, 'line-opacity'))
+    })
+    expect(capas).toEqual(Array(4).fill(['case', ['boolean', ['feature-state', 'atenuado'], false], 0.18, 1]))
+    const todos = ['alta-velocidad', 'convencional', 'via-unica']
     const mapa = page.getByTestId('mapa')
     await expect(page.getByTestId('leyenda-alta-velocidad')).toHaveText('Alta velocidad')
     await expect(page.getByTestId('leyenda-convencional')).toHaveText('Línea convencional')
     await expect(page.getByTestId('leyenda-via-unica')).toHaveText('Vía única')
-    expect(await opacidad()).toBe('1')
+    await expect.poll(opacidad).toEqual(todos)
 
     // pasar por encima resalta sin fijar y sin mover el mapa
     const antes = await encuadre(page)
     await page.getByTestId('leyenda-via-unica').hover()
     await expect(mapa).toHaveAttribute('data-resaltado', 'via-unica')
-    expect(await opacidad()).toContain('vias')
+    await expect.poll(opacidad).toEqual(['via-unica'])
     expect(await encuadre(page)).toEqual(antes)
     await page.mouse.move(700, 400)
     await expect(mapa).not.toHaveAttribute('data-resaltado')
-    expect(await opacidad()).toBe('1')
+    await expect.poll(opacidad).toEqual(todos)
 
     // un clic lo deja fijado; otro lo suelta
     await page.getByTestId('leyenda-alta-velocidad').click()
     await page.mouse.move(700, 400)
     await expect(mapa).toHaveAttribute('data-resaltado', 'alta-velocidad')
     await expect(page.getByTestId('leyenda-alta-velocidad')).toHaveAttribute('aria-pressed', 'true')
-    expect(await opacidad()).toContain('alta-velocidad')
+    await expect.poll(opacidad).toEqual(['alta-velocidad'])
     await page.getByTestId('leyenda-alta-velocidad').click()
     await page.mouse.move(700, 400)
     await expect(mapa).not.toHaveAttribute('data-resaltado')
+
+    await expect.poll(opacidad).toEqual(todos)
+    await page.getByTestId('leyenda-convencional').hover()
+    await expect.poll(opacidad).toEqual(['convencional'])
 
     // al fijar un trazo, el mapa lo encuadra
     await page.getByTestId('leyenda-via-unica').click()
