@@ -134,3 +134,7 @@ Van 33 entregas verificadas. Los 25 ciclos de servidor tienen una mediana de 19 
 ### Sentidos de circulación compartidos
 
 La [PR #431](https://github.com/ebotiab/Oniel/pull/431) se abrió a las 03:32:03 del 17 de diciembre y se fusionó a las 03:41:26. Logfire dio el visto bueno a las 03:49:30. El [contraste de giros](e7da567/giros.json) en el visor terminó a las 03:51:35, 19 min 32 s desde la apertura y 50 min 27 s desde el inicio. A las 03:53:20 terminó la conciliación de 829 variantes con la API. Es la entrega 34, con una mediana de 19 min 27 s en 26 ciclos de servidor. Se preparó en paralelo con el trabajo de horarios y se mantiene la misma previsión hasta medir la entrega de Vilanova.
+
+### Rótulos de origen y destino
+
+En el [comparador](1e84a6a/margenes.json) se comprobaron seis recorridos en escritorio y móvil con el horario del 15 de enero, incluida la rotación de la pantalla. La [PR #432](https://github.com/ebotiab/Oniel/pull/432) se abrió a las 03:46:25 y se fusionó a las 03:55:55. La publicación quedó comprobada a las 03:58:11. Son 11 min 46 s desde la apertura y 52 min 31 s desde el inicio. Es la entrega 35 y la novena específica del visor o de las pruebas sin cambios de servidor. No se añade a la serie de turnos de datos.

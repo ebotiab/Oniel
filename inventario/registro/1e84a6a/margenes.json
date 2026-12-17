@@ -1,0 +1,543 @@
+{
+  "commit": "1e84a6ad3f9727ea3af6774d3a9f69d98e6fb7d7",
+  "api": "e7da567ec452026a526c538644f0cb63d773e29a",
+  "escritorio": {
+    "inicio": "2026-12-17T02:56:42.033Z",
+    "fin": "2026-12-17T02:57:30.323Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 2006,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/sant-vicenc-de-calders/barcelona-sants",
+        "identificador": "recorridos-resumen",
+        "t": 7193,
+        "width": 1440,
+        "scroll": 1440,
+        "texto": "Dos recorridos, del más corto al más largo. Hay 37 trenes directos en este sentido en el horario del 15 ene.",
+        "vistas": [
+          {
+            "nombre": "ida",
+            "ancho": 1440,
+            "alto": 900,
+            "anchoDocumento": 1440,
+            "panel": [
+              16,
+              68,
+              440,
+              884
+            ],
+            "cabecera": [
+              0,
+              0,
+              1440,
+              56
+            ],
+            "mapa": [
+              0,
+              0,
+              1440,
+              900
+            ],
+            "escala": "5 km"
+          }
+        ]
+      },
+      {
+        "ruta": "/recorridos/barcelona-sants/sant-vicenc-de-calders",
+        "identificador": "recorridos-resumen",
+        "t": 4111,
+        "width": 1440,
+        "scroll": 1440,
+        "texto": "Dos recorridos, del más corto al más largo. Hay 36 trenes directos en este sentido en el horario del 15 ene.",
+        "vistas": [
+          {
+            "nombre": "vuelta",
+            "ancho": 1440,
+            "alto": 900,
+            "anchoDocumento": 1440,
+            "panel": [
+              16,
+              68,
+              440,
+              884
+            ],
+            "cabecera": [
+              0,
+              0,
+              1440,
+              56
+            ],
+            "mapa": [
+              0,
+              0,
+              1440,
+              900
+            ],
+            "escala": "5 km"
+          }
+        ]
+      },
+      {
+        "ruta": "/recorridos/madrid-puerta-de-atocha/madrid-chamartin",
+        "identificador": "recorridos-resumen",
+        "t": 859,
+        "width": 1440,
+        "scroll": 1440,
+        "texto": "Un solo recorrido con las líneas cargadas.",
+        "vistas": [
+          {
+            "nombre": "corto",
+            "ancho": 1440,
+            "alto": 900,
+            "anchoDocumento": 1440,
+            "panel": [
+              16,
+              68,
+              440,
+              884
+            ],
+            "cabecera": [
+              0,
+              0,
+              1440,
+              56
+            ],
+            "mapa": [
+              0,
+              0,
+              1440,
+              900
+            ],
+            "escala": "3 km"
+          }
+        ]
+      },
+      {
+        "ruta": "/recorridos/madrid-puerta-de-atocha/barcelona-sants",
+        "identificador": "recorridos-resumen",
+        "t": 932,
+        "width": 1440,
+        "scroll": 1440,
+        "texto": "Tres recorridos, del más corto al más largo.",
+        "vistas": [
+          {
+            "nombre": "largo",
+            "ancho": 1440,
+            "alto": 900,
+            "anchoDocumento": 1440,
+            "panel": [
+              16,
+              68,
+              440,
+              884
+            ],
+            "cabecera": [
+              0,
+              0,
+              1440,
+              56
+            ],
+            "mapa": [
+              0,
+              0,
+              1440,
+              900
+            ],
+            "escala": "50 km"
+          }
+        ]
+      },
+      {
+        "ruta": "/recorridos/sevilla-santa-justa/a-coruna",
+        "identificador": "recorridos-resumen",
+        "t": 885,
+        "width": 1440,
+        "scroll": 1440,
+        "texto": "Tres recorridos, del más corto al más largo.",
+        "vistas": [
+          {
+            "nombre": "norte-sur",
+            "ancho": 1440,
+            "alto": 900,
+            "anchoDocumento": 1440,
+            "panel": [
+              16,
+              68,
+              440,
+              884
+            ],
+            "cabecera": [
+              0,
+              0,
+              1440,
+              56
+            ],
+            "mapa": [
+              0,
+              0,
+              1440,
+              900
+            ],
+            "escala": "50 km"
+          }
+        ]
+      },
+      {
+        "ruta": "/recorridos/malaga-maria-zambrano/bilbao-abando",
+        "identificador": "recorridos-resumen",
+        "t": 845,
+        "width": 1440,
+        "scroll": 1440,
+        "texto": "Tres recorridos, del más corto al más largo.",
+        "vistas": [
+          {
+            "nombre": "norte-sur-2",
+            "ancho": 1440,
+            "alto": 900,
+            "anchoDocumento": 1440,
+            "panel": [
+              16,
+              68,
+              440,
+              884
+            ],
+            "cabecera": [
+              0,
+              0,
+              1440,
+              56
+            ],
+            "mapa": [
+              0,
+              0,
+              1440,
+              900
+            ],
+            "escala": "50 km"
+          }
+        ]
+      }
+    ],
+    "referencia": "2027-01-15",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {},
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 128
+  },
+  "movil": {
+    "inicio": "2026-12-17T02:57:30.410Z",
+    "fin": "2026-12-17T02:58:11.010Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 972,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/sant-vicenc-de-calders/barcelona-sants",
+        "identificador": "recorridos-resumen",
+        "t": 3468,
+        "width": 412,
+        "scroll": 412,
+        "texto": "Dos recorridos, del más corto al más largo. Hay 37 trenes directos en este sentido en el horario del 15 ene.",
+        "vistas": [
+          {
+            "nombre": "ida",
+            "ancho": 412,
+            "alto": 839,
+            "anchoDocumento": 412,
+            "panel": [
+              0,
+              360,
+              412,
+              839
+            ],
+            "cabecera": [
+              0,
+              0,
+              412,
+              52
+            ],
+            "mapa": [
+              0,
+              0,
+              412,
+              378
+            ],
+            "escala": "20 km"
+          },
+          {
+            "nombre": "horizontal",
+            "ancho": 844,
+            "alto": 390,
+            "anchoDocumento": 844,
+            "panel": [
+              16,
+              68,
+              440,
+              374
+            ],
+            "cabecera": [
+              0,
+              0,
+              844,
+              56
+            ],
+            "mapa": [
+              0,
+              0,
+              844,
+              390
+            ],
+            "escala": "50 km"
+          },
+          {
+            "nombre": "vertical",
+            "ancho": 412,
+            "alto": 839,
+            "anchoDocumento": 412,
+            "panel": [
+              0,
+              360,
+              412,
+              839
+            ],
+            "cabecera": [
+              0,
+              0,
+              412,
+              52
+            ],
+            "mapa": [
+              0,
+              0,
+              412,
+              378
+            ],
+            "escala": "20 km"
+          },
+          {
+            "nombre": "plegado",
+            "ancho": 412,
+            "alto": 839,
+            "anchoDocumento": 412,
+            "panel": [
+              0,
+              689,
+              412,
+              839
+            ],
+            "cabecera": [
+              0,
+              0,
+              412,
+              52
+            ],
+            "mapa": [
+              0,
+              0,
+              412,
+              839
+            ],
+            "escala": "20 km"
+          }
+        ]
+      },
+      {
+        "ruta": "/recorridos/barcelona-sants/sant-vicenc-de-calders",
+        "identificador": "recorridos-resumen",
+        "t": 871,
+        "width": 412,
+        "scroll": 412,
+        "texto": "Dos recorridos, del más corto al más largo. Hay 36 trenes directos en este sentido en el horario del 15 ene.",
+        "vistas": [
+          {
+            "nombre": "vuelta",
+            "ancho": 412,
+            "alto": 839,
+            "anchoDocumento": 412,
+            "panel": [
+              0,
+              360,
+              412,
+              839
+            ],
+            "cabecera": [
+              0,
+              0,
+              412,
+              52
+            ],
+            "mapa": [
+              0,
+              0,
+              412,
+              378
+            ],
+            "escala": "20 km"
+          }
+        ]
+      },
+      {
+        "ruta": "/recorridos/madrid-puerta-de-atocha/madrid-chamartin",
+        "identificador": "recorridos-resumen",
+        "t": 1650,
+        "width": 412,
+        "scroll": 412,
+        "texto": "Un solo recorrido con las líneas cargadas.",
+        "vistas": [
+          {
+            "nombre": "corto",
+            "ancho": 412,
+            "alto": 839,
+            "anchoDocumento": 412,
+            "panel": [
+              0,
+              360,
+              412,
+              839
+            ],
+            "cabecera": [
+              0,
+              0,
+              412,
+              52
+            ],
+            "mapa": [
+              0,
+              0,
+              412,
+              378
+            ],
+            "escala": "3 km"
+          }
+        ]
+      },
+      {
+        "ruta": "/recorridos/madrid-puerta-de-atocha/barcelona-sants",
+        "identificador": "recorridos-resumen",
+        "t": 1371,
+        "width": 412,
+        "scroll": 412,
+        "texto": "Tres recorridos, del más corto al más largo.",
+        "vistas": [
+          {
+            "nombre": "largo",
+            "ancho": 412,
+            "alto": 839,
+            "anchoDocumento": 412,
+            "panel": [
+              0,
+              360,
+              412,
+              839
+            ],
+            "cabecera": [
+              0,
+              0,
+              412,
+              52
+            ],
+            "mapa": [
+              0,
+              0,
+              412,
+              378
+            ],
+            "escala": "100 km"
+          }
+        ]
+      },
+      {
+        "ruta": "/recorridos/sevilla-santa-justa/a-coruna",
+        "identificador": "recorridos-resumen",
+        "t": 753,
+        "width": 412,
+        "scroll": 412,
+        "texto": "Tres recorridos, del más corto al más largo.",
+        "vistas": [
+          {
+            "nombre": "norte-sur",
+            "ancho": 412,
+            "alto": 839,
+            "anchoDocumento": 412,
+            "panel": [
+              0,
+              360,
+              412,
+              839
+            ],
+            "cabecera": [
+              0,
+              0,
+              412,
+              52
+            ],
+            "mapa": [
+              0,
+              0,
+              412,
+              378
+            ],
+            "escala": "300 km"
+          }
+        ]
+      },
+      {
+        "ruta": "/recorridos/malaga-maria-zambrano/bilbao-abando",
+        "identificador": "recorridos-resumen",
+        "t": 897,
+        "width": 412,
+        "scroll": 412,
+        "texto": "Tres recorridos, del más corto al más largo.",
+        "vistas": [
+          {
+            "nombre": "norte-sur-2",
+            "ancho": 412,
+            "alto": 839,
+            "anchoDocumento": 412,
+            "panel": [
+              0,
+              360,
+              412,
+              839
+            ],
+            "cabecera": [
+              0,
+              0,
+              412,
+              52
+            ],
+            "mapa": [
+              0,
+              0,
+              412,
+              378
+            ],
+            "escala": "300 km"
+          }
+        ]
+      }
+    ],
+    "referencia": "2027-01-15",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "tiles.openfreemap.org net::ERR_ABORTED": 8
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 126
+  }
+}
