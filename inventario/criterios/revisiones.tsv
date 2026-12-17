@@ -50,7 +50,7 @@ eje	ámbito	fecha	revisión	intervalos
 026	AV+MD	2026-12-16	Plasencia, Cáceres, bifurcación de Granja y Badajoz por la vía nueva. Se separa el acceso a Mérida y se contrasta la plataforma de la 026 frente a la 520.	-
 510	AV+MD	2026-12-16	Ramal desde Granja-Las Encinas por Aljucén a Mérida, separado del recorrido directo entre Cáceres y Montijo.	-
 200-este	AV+MD	2026-12-16	De Casetas a Zaragoza por Utebo, en sentido inverso. Se retiene la continuidad por el Jalón.	70800:04040
-210	MD	2026-12-16	Desde Vila-seca por Tarragona, Altafulla y Torredembarra a Sant Vicenç. Se retiene el tramo desde Reus.	B7510:71600
+210	MD	2026-12-17	Desde Reus por la bifurcación de Vila-seca, Tarragona, Altafulla y Torredembarra a Sant Vicenç. La salida a Caspe queda pendiente.	71400:71600
 200-costa	MD	2026-12-16	Vía de Vilanova entre Sant Vicenç y Barcelona-Sants. Los servicios directos de las obras por Vilafranca se estudian aparte.	-
 270	MD	2026-12-16	Sants, Passeig de Gràcia, Girona, Figueres y Portbou. Los 27 códigos se presentan en el mismo orden. No se incluye la continuación a Francia.	-
 632	MD	2026-12-16	Enlace de La Feredat a Vila-seca entre B5410 y B7510, con salida separada hacia Camp.	-
@@ -67,3 +67,5 @@ I001	AV	2026-12-16	Del cambio de gestor de Adif a LFP, en Llers, a la intersecci
 276-sants	MD	2026-12-17	Paso por la 276 acreditado en dirección Sants. No computa en la cobertura hasta comprobar el otro sentido.	-
 068	AV	2026-12-17	Enlace de Vallecas a Los Gavilanes. Tramo 120680010, intercambia la 050 y la 010 sin pasar por Atocha. La relación sur–noreste la acredita Fomento. El patrón sin parada en Madrid enlaza Zaragoza con Córdoba o Ciudad Real. No hay servicios de Iryo con ese par de paradas consecutivas en la edición vigente.	-
 044	AV	2026-12-17	Entre B0323 y A6422, desde la 040 tras invertir en Joaquín Sorolla hasta la 600 hacia Castelló. Desvíos por las obras del canal de acceso. Se verifica por separado el tramo común hacia La Font y el acceso de Nord.	-
+200-valls	MD	2026-12-17	Línea 200 en ambos sentidos por Valls y Roda de Mar. Entre Les Borges y La Plana se conserva únicamente la infraestructura mientras sigue el transbordo.	-
+230	MD	2026-12-17	De La Plana a Reus por Alcover y La Selva del Camp. Los trenes de la R14 siguen desde Reus por la 210.	-

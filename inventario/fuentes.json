@@ -2382,5 +2382,21 @@
     "origen": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
     "consulta": "2026-12-17T08:30:29+01:00",
     "sha256": "60291a31339d12c4bbd2b8930ba728675e0764188e117619c343adfa48f2b352"
+  },
+  "rodalies-la-plana-lleida-2026": {
+    "autor": "Generalitat de Catalunya · Rodalies de Catalunya",
+    "uso": "Desde el 28 de julio vuelven los trenes entre Lleida y Les Borges Blanques. Continúa el servicio por carretera entre Les Borges Blanques y La Plana-Picamoixons.",
+    "origen": "https://rodalies.gencat.cat/ca/detalls/article/07_21_PlanaLleida",
+    "consulta": "2026-12-17T06:02:44+01:00",
+    "sha256": "7cd38fcd769aabab96bf625cd3aa963b23b312e82fc3341e2f85723906824ec9",
+    "licencia": "Solo consulta. No se redistribuye el documento."
+  },
+  "rodalies-r13-r14-2026-12": {
+    "autor": "Generalitat de Catalunya · Rodalies de Catalunya",
+    "uso": "El plan del 15 al 21 de diciembre separa las lanzaderas del lado de Lleida de los trenes que salen de La Plana-Picamoixons y de los autobuses intermedios.",
+    "origen": "https://rodalies.gencat.cat/web/.content/01_Actualitat/2026/12_05_Castelldefels/R13_R14-A3-a-partir-de-15.12.26-PAT-CASTELLDEFELS.pdf",
+    "consulta": "2026-12-17T06:02:21+01:00",
+    "sha256": "c369662e2a4caea97d664bb34d16a162c3fc84bc0581c492d3c688ce941717db",
+    "licencia": "Solo consulta. No se redistribuye el documento."
   }
 }

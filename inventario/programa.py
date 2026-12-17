@@ -18,6 +18,7 @@ from r16 import corregir, regional
 from raiano import expected as raiano_expected
 from raiano import facts as raiano_facts
 from red import rail_codes
+from valls import recorrido_en_tren, separar
 
 INITIAL_DATE = date(2026, 12, 16)
 # 15 y 16 son laborables. La misma salida de las 06:45 y de las 08:10
@@ -383,6 +384,8 @@ def patterns(downloads: Path | None = None):
             grouped = ajustar(grouped, ficheros["rodalies"][0], issues)
             grouped = cotejar(grouped, ficheros["rodalies"][0], issues)
             reference = grouped
+        elif source == "rodalies":
+            grouped = separar(grouped, reference, issues, SUBSETS)
         services = (
             regional_sections(
                 comparar_r11(
@@ -397,6 +400,7 @@ def patterns(downloads: Path | None = None):
         days = set()
         numbers = set()
         for train in itertools.chain.from_iterable(map(periods, services)):
+            train = recorrido_en_tren(train, issues)
             seq, notes = rail_portion(train, stations)
             if not seq:
                 for note in notes:
