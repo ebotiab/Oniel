@@ -15,8 +15,12 @@ from collections import defaultdict
 from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass, field, replace
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 from oniel.network.spec import TripChange
+
+if TYPE_CHECKING:
+    from oniel.gtfs.regional import RegionalFiles
 
 WEEKDAY_COLUMNS = ("monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday")
 
@@ -240,6 +244,7 @@ def read_feed(
     train_number_field: str = "trip_short_name",
     trip_changes: Sequence[TripChange] = (),
     active_from: dt.date | None = None,
+    regional_files: RegionalFiles | None = None,
 ) -> GtfsFeed:
     """Lee un GTFS y deja un viaje por número de tren y día (``oniel.gtfs.variants``).
 
@@ -247,7 +252,7 @@ def read_feed(
     ``stop_id_aliases`` se cambian por el código de Adif los que el fichero trae con otro.
     """
     from oniel.gtfs.changes import keep_rail
-    from oniel.gtfs.regional import supplement
+    from oniel.gtfs.regional import RegionalFiles, supplement
     from oniel.gtfs.variants import merge_same_day_trips
 
     aliases = stop_id_aliases or {}
@@ -320,9 +325,11 @@ def read_feed(
         if change.additional_call and change.additional_call.stop_id not in stops:
             raise ValueError(f"Parada adicional desconocida: {change.additional_call.stop_id}")
     keep_rail(feed.trips, trip_changes, feed.service_dates)
+    files = regional_files or RegionalFiles()
     for change in trip_changes:
         if change.regional_offer:
-            supplement(feed, path, change.trip_ids[0], change.regional_offer)
+            anchor = change.trip_ids[0] if change.trip_ids else None
+            supplement(feed, path, anchor, change.regional_offer, files)
     if active_from is not None:
         # Una edición puede traer solo una parte de los trenes de días ya pasados.
         # El límite se aplica tras las correcciones y antes de combinar variantes.

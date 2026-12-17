@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs'
 import { expect, test } from '@playwright/test'
 
 import { ANNOTATION_LAYERS, CAPAS_CON_TRAZO, annotationLayer, capasDe, trazoDe } from '../src/app/annotationLayers.ts'
-import { activeAnnotations, activeInterruptions, bySegment, isActive } from '../src/app/annotations.ts'
+import { activeAnnotations, activeInterruptions, bySegment, isActive, isInterruption } from '../src/app/annotations.ts'
 import { composeNetwork } from '../src/data/network.ts'
 import type { AnnotationOut, NetworkIndexOut } from '../src/data/types.ts'
 
@@ -16,9 +16,12 @@ const red = composeNetwork(indice, {})
 const HOY = '2026-11-10'
 
 test.describe('Anotaciones de red: datos y registro de capas', () => {
-  test('la instantánea trae las anotaciones, y las interrupciones como alias de las de su tipo', () => {
+  test('el índice conserva las interrupciones sin duplicarlas y el visor las lee completas', () => {
     expect(indice.annotations!.length).toBeGreaterThanOrEqual(2)
-    expect(indice.interruptions).toEqual(indice.annotations!.filter((a) => a.kind === 'interrupcion'))
+    expect(indice.interruptions).toBeUndefined()
+    const cortes = indice.annotations!.filter((a) => a.kind === 'interrupcion')
+    expect(cortes.map((a) => a.id)).toContain('les-borges-la-plana-2026-07-28')
+    expect(red.annotations.filter((a) => a.kind === 'interrupcion')).toEqual(cortes)
     for (const a of indice.annotations!) {
       expect(a.status, a.id).toBeTruthy()
       expect(a.sources.length, a.id).toBeGreaterThan(0)
@@ -47,9 +50,9 @@ test.describe('Anotaciones de red: datos y registro de capas', () => {
   })
 
   test('un índice de una API anterior, que solo trae interruptions, se lee igual', () => {
-    const anterior: NetworkIndexOut = { ...indice, annotations: undefined }
+    const interrupciones = red.annotations.filter(isInterruption)
+    const anterior: NetworkIndexOut = { ...indice, annotations: undefined, interruptions: interrupciones }
     const leida = composeNetwork(anterior, {})
-    const interrupciones = red.annotations.filter((a) => a.kind === 'interrupcion')
     // El formato anterior deducía el estado de la fecha de fin.
     expect(leida.annotations).toEqual(interrupciones.map((a) => ({
       ...a, status: a.ended_on ? 'terminada' : 'vigente',

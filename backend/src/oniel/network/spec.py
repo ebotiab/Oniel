@@ -662,7 +662,7 @@ class TripChange(BaseModel):
 
     model_config = ConfigDict(extra="forbid")
     source_id: str = Field(min_length=1)
-    trip_ids: list[str] = Field(min_length=1)
+    trip_ids: list[str]
     # Los extremos se dan en el orden de las paradas o en el contrario.
     # En un traslado completo se escribe «todo» expresamente.
     road: Literal["todo"] | list[str] | None = Field(default=None, min_length=1)
@@ -718,10 +718,13 @@ class TripChange(BaseModel):
             not isinstance(self.road, list) or not self.period or self.same_rail_as
         ):
             raise ValueError("el horario del extremo requiere un transbordo acotado en el tiempo")
-        if self.regional_offer and (self.period or len(self.trip_ids) != 1):
-            raise ValueError(
-                "la oferta regional exige un viaje de referencia y su propio calendario"
-            )
+        if self.regional_offer:
+            # Una lanzadera independiente no tiene un tren nacional al que añadir días.
+            references = 0 if self.regional_offer.route == "R13" else 1
+            if self.period or len(self.trip_ids) != references:
+                raise ValueError("revisar los viajes de referencia y el calendario regional")
+        elif not self.trip_ids:
+            raise ValueError("falta el viaje al que se aplica el cambio")
         if self.confirmed_departure and not self.period:
             raise ValueError("la salida confirmada necesita su vigencia")
         if self.additional_call and not self.period:

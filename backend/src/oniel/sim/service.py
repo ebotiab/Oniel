@@ -201,9 +201,11 @@ async def simulate_closure(
         )
         running = segment_operators(await fetch_lines(conn), segment.line_id, segment.id)
         datasets = await fetch_datasets(conn)
-        days = [availability(datasets, req.date)]
+        days = [availability(datasets, req.date, location=segment.id)]
         if window.end_s > DAY_S:
-            days.append(availability(datasets, req.date + dt.timedelta(days=1)))
+            days.append(
+                availability(datasets, req.date + dt.timedelta(days=1), location=segment.id)
+            )
         missing = missing_ids((d for day in days for d in day.missing), running)
         partial = missing_ids((d for day in days for d in day.partial), running)
         operators = await fetch_operators(conn)

@@ -65,11 +65,11 @@ test.describe('La línea Tarragona – Vilanova i la Geltrú – Barcelona', () 
     await expect(ficha).toContainText('Tarragona – Vilanova i la Geltrú – Barcelona')
   })
 
-  test('de Sant Vicenç de Calders se va a Vilafranca y sigue a trazos la salida a Valls', async ({ page }) => {
+  test('desde Sant Vicenç de Calders se ven las líneas de Vilafranca y de Valls', async ({ page }) => {
     await page.goto('/nodo/sant-vicenc-de-calders')
     const ficha = page.getByTestId('detalle-nodo')
     await expect(ficha.getByRole('heading', { name: 'Sant Vicenç de Calders' })).toBeVisible()
-    await expect(ficha).toContainText('Valls')
+    await expect(ficha).toContainText('Lleida – Sant Vicenç de Calders por Valls')
     await expect(ficha).toContainText('Vilafranca del Penedès')
   })
 
@@ -203,7 +203,7 @@ test('la R16 vuelve a parar en el empalme y ofrece una sola salida a cada destin
   expect(resp.ok()).toBe(true)
   const historico = await resp.json() as ServiceHistoryOut
   const actual = historico.points.find((p) => p.dataset_id === 'renfe-gtfs-av-ld-md-2026-12-16')
-  expect(actual).toMatchObject({ date: '2026-12-15', trains: 29 })
+  expect(actual).toMatchObject({ date: '2026-12-18', trains: 34 })
 })
 
 test('el 18096 sigue desde Vilanova una sola vez y con el minuto de cada horario', { tag: '@api' }, async ({ request, page }) => {

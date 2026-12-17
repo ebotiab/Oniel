@@ -234,7 +234,11 @@ def test_el_recorte_de_jaen_no_se_extiende_a_otra_edicion(data_dir: Path, tmp_pa
         today=TODAY,
         spec_paths=SPECS,
     )
-    assert (result.changed, result.reason, result.train_days_changed) == (True, "trenes", 1738)
+    assert (result.changed, result.reason, result.train_days_changed) == (
+        True,
+        "trenes",
+        1738 + 552,
+    )
     editions = [f for f in load_feeds(path) if f.source_id == FEED_SOURCE_ID]
     assert any(c.source_id == "renfe-md-almuradiel-2026-12-17" for c in editions[0].trip_changes)
     assert editions[-1].trip_changes == []

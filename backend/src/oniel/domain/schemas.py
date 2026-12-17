@@ -94,6 +94,11 @@ class NodeOut(BaseModel):
     reference_pk_km: float | None = None
     seq: int
 
+    @property
+    def track_groups(self) -> dict[str, str]:
+        """Las líneas que se comunican en la estación comparten el mismo grupo de vías."""
+        return dict(self.details.get("track_groups", {}))
+
 
 class AttributeValue(BaseModel):
     """El valor de un atributo en un tramo, con el id de su fuente y el día en que se comprobó."""
@@ -268,6 +273,7 @@ class NodeIndexOut(BaseModel):
     km: float
     reference_pk_km: float | None = Field(default=None, exclude_if=lambda v: v is None)
     seq: int
+    track_groups: dict[str, str] = Field(default_factory=dict, exclude_if=lambda v: not v)
 
 
 class NetworkIndexOut(WithAnnotations):

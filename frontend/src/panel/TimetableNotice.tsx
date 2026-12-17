@@ -15,7 +15,7 @@ export function TimetableNotice({ ids, partial, operators, date }: Props) {
   return (
     <p className="nota-horario" data-testid="horario-parcial">
       {ids?.length ? `Horario no disponible para ${nombres(ids)}${cuando}. ` : ''}
-      {partial?.length ? `Horario parcial de ${nombres(partial)}${cuando}. La fuente recoge muy pocos trenes. ` : ''}
+      {partial?.length ? `Horario parcial de ${nombres(partial)}${cuando}. La fuente no recoge todos los servicios de esta consulta. ` : ''}
       Los recuentos solo incluyen los horarios disponibles.
     </p>
   )

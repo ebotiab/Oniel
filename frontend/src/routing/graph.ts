@@ -31,6 +31,7 @@ interface GraphNode {
   name: string
   kind: string
   rank: string
+  trackGroups?: Record<string, string>
 }
 
 /** Un tramo (o un enlace esbozado, con `line_id` nulo) entre dos nodos. */
@@ -185,7 +186,7 @@ export function buildGraph(network: { lines: LineSummary[]; nodes: NodeOut[]; se
   const nodes = new Map<string, GraphNode>()
   const lineKm = new Map<string, Map<string, number>>()
   for (const n of network.nodes) {
-    if (!nodes.has(n.id)) nodes.set(n.id, { id: n.id, name: n.name, kind: n.kind, rank: n.rank })
+    if (!nodes.has(n.id)) nodes.set(n.id, { id: n.id, name: n.name, kind: n.kind, rank: n.rank, trackGroups: n.track_groups })
     let km = lineKm.get(n.line_id)
     if (!km) lineKm.set(n.line_id, (km = new Map()))
     km.set(n.id, n.km)
@@ -265,6 +266,8 @@ function mustReverse(graph: Graph, node: string, previous: Edge, edge: Edge): bo
 
 /** Al cambiar de lado del triángulo solo cabe la inversión declarada entre los dos brazos. */
 function linkTurn(graph: Graph, node: string, previous: Edge, edge: Edge): 'blocked' | 'reversal' | null {
+  const groups = graph.nodes.get(node)?.trackGroups
+  if (groups && previous.line_id && edge.line_id && groups[previous.line_id] !== groups[edge.line_id]) return 'blocked'
   const first = graph.linkSides.get(previous.id)
   const second = graph.linkSides.get(edge.id)
   if (!first || !second) return null

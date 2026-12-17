@@ -43,8 +43,8 @@ test.describe('La línea de alta velocidad Albacete – Alicante', () => {
     await page.goto('/tramo/lav-albacete-alicante:albacete-los-llanos:chinchilla-av')
     const ficha = page.getByTestId('detalle-tramo')
     await expect(ficha).toBeVisible()
-    await expect(page.getByTestId('tramo-operadores')).toHaveText('Renfe Viajeros 31')
-    await expect(page.getByTestId('tramo-operadores-no-oficiales')).toHaveCount(0)
+    await expect(page.getByTestId('tramo-operadores')).toHaveText('Renfe Viajeros 34 · Iryo 2')
+    await expect(page.getByTestId('tramo-operadores-no-oficiales')).toContainText('Los trenes de Iryo salen de una compilación no oficial')
     await expect(ficha.getByTestId('horario-parcial')).toContainText('Horario no disponible para Ouigo España')
     await expect(page.getByTestId('tramo-atributo-proteccion_tren')).toHaveText('Sin dato publicado')
     await expect(page.getByTestId('tramo-atributo-bloqueo')).toHaveText('De control automático')
@@ -101,11 +101,11 @@ test('los tramos conservan sus recuentos del 18 de diciembre y los del 15 de ene
       expect(operadores).toHaveLength(renfe + iryo)
     }
   }
-  // Se elige en el arranque un viernes en el que también constan dos trenes de Iryo al sur de Albacete.
-  await page.route('**/api/coverage', (route) => route.fulfill({ json: { ...cobertura, reference_date: '2026-12-18' } }))
+  // El viernes de enero solo constan trenes de Renfe al sur de Albacete.
+  await page.route('**/api/coverage', (route) => route.fulfill({ json: { ...cobertura, reference_date: '2027-01-15' } }))
   await Promise.all([page.waitForResponse('**/api/lines'), page.waitForResponse('**/api/coverage'), page.goto('/')])
   await expect(page.getByTestId('vista-red')).toBeVisible()
   await page.goto(new URL('#/tramo/' + tramos[0][0], page.url()).href)
-  await expect(page.getByTestId('tramo-operadores')).toHaveText('Renfe Viajeros 34 · Iryo 2')
-  await expect(page.getByTestId('tramo-operadores-no-oficiales')).toContainText('Los trenes de Iryo salen de una compilación no oficial')
+  await expect(page.getByTestId('tramo-operadores')).toHaveText('Renfe Viajeros 31')
+  await expect(page.getByTestId('tramo-operadores-no-oficiales')).toHaveCount(0)
 })

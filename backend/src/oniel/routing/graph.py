@@ -49,6 +49,7 @@ class GraphNode:
     name: str
     kind: str
     rank: str
+    track_groups: dict[str, str] = field(default_factory=dict, hash=False)
 
 
 @dataclass(frozen=True)
@@ -349,7 +350,9 @@ def build_graph(
     graph_nodes: dict[str, GraphNode] = {}
     line_km: dict[str, dict[str, float]] = {}
     for n in nodes:
-        graph_nodes.setdefault(n.id, GraphNode(n.id, n.name, n.kind, n.rank))
+        graph_nodes.setdefault(
+            n.id, GraphNode(n.id, n.name, n.kind, n.rank, getattr(n, "track_groups", {}))
+        )
         line_km.setdefault(n.line_id, {})[n.id] = n.km
     edges = tuple(
         Edge(
@@ -437,6 +440,15 @@ def _link_turn(
     graph: Graph, node_id: str, previous: Edge, edge: Edge
 ) -> Literal["blocked", "reversal"] | None:
     """Al cambiar de lado del triángulo solo cabe la inversión declarada entre los dos brazos."""
+    # Compartir andenes de una estación no conecta dos haces de vías independientes.
+    groups = graph.nodes[node_id].track_groups
+    if (
+        groups
+        and previous.line_id
+        and edge.line_id
+        and groups.get(previous.line_id) != groups.get(edge.line_id)
+    ):
+        return "blocked"
     sides = graph.link_sides()
     first, second = sides.get(previous.id), sides.get(edge.id)
     if not first or not second:

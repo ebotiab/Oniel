@@ -295,8 +295,11 @@ def validate_cmd(
     if attributes["problems"]:
         _echo_json([attributes])
         raise typer.Exit(code=1)
+    from oniel.gtfs.regional import RegionalFiles
+
     reports = []
     summaries = {}
+    regional_files = RegionalFiles()
     for feed_path, prefix, aliases, number_field, trip_changes, active_from in feeds:
         line_reports, summary = validate_feed(
             selected,
@@ -308,6 +311,7 @@ def validate_cmd(
             trip_changes=trip_changes,
             active_from=active_from,
             require_rules=False,
+            regional_files=regional_files,
         )
         reports.extend(line_reports)
         summaries[feed_path.resolve()] = summary

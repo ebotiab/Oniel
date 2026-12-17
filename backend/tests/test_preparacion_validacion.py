@@ -41,7 +41,9 @@ def test_cada_linea_se_construye_una_vez_y_cada_horario_se_abre_una_vez(
         expected.append(path)
         for change in feed.trip_changes:
             if change.regional_offer:
-                expected.append(path.with_name(change.regional_offer.file))
+                companion = path.with_name(change.regional_offer.file)
+                if companion not in expected:
+                    expected.append(companion)
     assert [Path(call.args[0]) for call in open_zip.call_args_list] == expected
     assert len(set(expected)) == len(expected)
     reports = json.loads(result.output)

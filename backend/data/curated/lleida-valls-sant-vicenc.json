@@ -1,0 +1,476 @@
+{
+  "line": {
+    "id": "lleida-valls-sant-vicenc",
+    "name": "Línea convencional Lleida – Valls – Sant Vicenç de Calders",
+    "short_name": "200",
+    "sort_order": 73,
+    "zone": "cataluna",
+    "mode": "ferrocarril",
+    "infrastructure_manager": "adif",
+    "gauge_mm": 1668,
+    "electrification": "3 kV CC",
+    "max_speed_kmh": 160,
+    "tracks": 1,
+    "pk_origin_km": 0.0,
+    "reference_length_km": 104.685,
+    "status": "disponible",
+    "verification_source_id": "adif-declaracion-red-2026-mapas",
+    "description": "Desde Lleida, la línea pasa por Les Borges Blanques y Montblanc antes de bajar hacia el mar. En La Plana-Picamoixons se separan los dos caminos de los regionales. La R13 sigue por Valls hasta Sant Vicenç de Calders. La R14 se desvía por Reus y Tarragona.\n\nEl servicio está interrumpido entre Les Borges Blanques y La Plana-Picamoixons. Los viajeros cambian de tren a autobús en una estación y vuelven a tomar el tren en la otra. Los horarios de las lanzaderas del lado de Lleida solo están confirmados para los días que figuran en el calendario regional del 16 al 31 de diciembre de 2026, salvo el 24. Para las demás fechas falta confirmar ese horario.",
+    "geometry_source": {
+      "source_id": "adif-tramos-v68",
+      "parts": [
+        {
+          "adif_sections": [
+            "022000415",
+            "022000430",
+            "022000440",
+            "022000450",
+            "022000460",
+            "022000470"
+          ],
+          "from": [
+            0.6331005,
+            41.6210839
+          ],
+          "source_id": "adif-tramos-v68",
+          "to": [
+            1.524718,
+            41.1859024
+          ],
+          "trim": true,
+          "file": "raw/adif/tramos_2026-12-16.geojson.gz"
+        }
+      ]
+    },
+    "pk_restarts": [
+      {
+        "node": "la-plana-picamoixons",
+        "pk_km": 0
+      },
+      {
+        "node": "roda-de-bera",
+        "pk_km": 610.7
+      }
+    ]
+  },
+  "operators": [
+    {
+      "id": "adif",
+      "name": "Adif / Adif Alta Velocidad",
+      "role": "administrador_infraestructura",
+      "source_id": "adif-mapa-red"
+    },
+    {
+      "id": "renfe",
+      "name": "Renfe Viajeros",
+      "role": "operador",
+      "source_id": "renfe-gtfs-av-ld-md"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "lleida-pirineus",
+      "name": "Lleida-Pirineus",
+      "kind": "estacion",
+      "position": {
+        "lon": 0.6330353,
+        "lat": 41.6207307
+      },
+      "shared": true,
+      "anchor_geometry": true
+    },
+    {
+      "id": "puigverd-de-lleida-artesa",
+      "name": "Puigverd de Lleida-Artesa de Lleida",
+      "kind": "estacion",
+      "adif_code": "73001",
+      "position": {
+        "lon": 0.73343343,
+        "lat": 41.55367764
+      },
+      "source_id": "adif-dependencias-valls-reus",
+      "description": "Primera estación al salir de Lleida. Algunas lanzaderas siguen hasta Juneda sin parar aquí.",
+      "reference_pk_km": 11.6
+    },
+    {
+      "id": "juneda",
+      "name": "Juneda",
+      "kind": "estacion",
+      "adif_code": "73002",
+      "position": {
+        "lon": 0.82552162,
+        "lat": 41.5439019
+      },
+      "source_id": "adif-dependencias-valls-reus",
+      "description": "Entre Puigverd y Les Borges Blanques. Aquí paran los trenes de los dos sentidos que enlazan con el autobús."
+    },
+    {
+      "id": "les-borges-blanques",
+      "name": "Les Borges Blanques",
+      "kind": "estacion",
+      "adif_code": "73003",
+      "position": {
+        "lon": 0.87725675,
+        "lat": 41.52173292
+      },
+      "source_id": "adif-dependencias-valls-reus",
+      "description": "Los trenes que salen de Lleida llegan hasta esta estación. Para seguir hacia Montblanc y La Plana-Picamoixons hay que cambiar al autobús."
+    },
+    {
+      "id": "la-floresta-les-garrigues",
+      "name": "La Floresta",
+      "kind": "estacion",
+      "adif_code": "73004",
+      "position": {
+        "lon": 0.92443204,
+        "lat": 41.50420151
+      },
+      "source_id": "adif-dependencias-valls-reus",
+      "description": "Apeadero de Les Garrigues entre Les Borges Blanques y Vinaixa. Queda en el tramo sin trenes de viajeros."
+    },
+    {
+      "id": "vinaixa",
+      "name": "Vinaixa",
+      "kind": "estacion",
+      "adif_code": "73005",
+      "position": {
+        "lon": 0.9703192,
+        "lat": 41.42507208
+      },
+      "source_id": "adif-dependencias-valls-reus",
+      "description": "Entre La Floresta y Vimbodí, antes de pasar de la provincia de Lleida a la de Tarragona.",
+      "reference_pk_km": 40.4
+    },
+    {
+      "id": "vimbodi-i-poblet",
+      "name": "Vimbodí i Poblet",
+      "kind": "estacion",
+      "adif_code": "73006",
+      "position": {
+        "lon": 1.0459844,
+        "lat": 41.40270379
+      },
+      "source_id": "adif-dependencias-valls-reus",
+      "description": "Apeadero de la Conca de Barberà entre Vinaixa y L’Espluga de Francolí."
+    },
+    {
+      "id": "l-espluga-de-francoli-estacion",
+      "name": "L’Espluga de Francolí",
+      "kind": "estacion",
+      "adif_code": "73007",
+      "position": {
+        "lon": 1.10331608,
+        "lat": 41.40061977
+      },
+      "source_id": "adif-dependencias-valls-reus",
+      "description": "La vía sigue el valle del Francolí hasta Montblanc. El tramo está sin servicio de trenes de viajeros."
+    },
+    {
+      "id": "montblanc",
+      "name": "Montblanc",
+      "kind": "estacion",
+      "adif_code": "73008",
+      "position": {
+        "lon": 1.16552859,
+        "lat": 41.37656455
+      },
+      "source_id": "adif-dependencias-valls-reus",
+      "description": "Estación de la capital de la Conca de Barberà. La línea convencional pasa por Montblanc en dirección a Vilaverd."
+    },
+    {
+      "id": "vilaverd",
+      "name": "Vilaverd",
+      "kind": "estacion",
+      "adif_code": "73009",
+      "position": {
+        "lon": 1.17647763,
+        "lat": 41.33764961
+      },
+      "source_id": "adif-dependencias-valls-reus",
+      "description": "Estación entre Montblanc y La Riba en el tramo común a los dos recorridos de Lleida."
+    },
+    {
+      "id": "la-riba",
+      "name": "La Riba",
+      "kind": "estacion",
+      "adif_code": "73010",
+      "position": {
+        "lon": 1.18128445,
+        "lat": 41.31846189
+      },
+      "source_id": "adif-dependencias-valls-reus",
+      "description": "Último apeadero antes de La Plana-Picamoixons en dirección a Valls y Reus."
+    },
+    {
+      "id": "la-plana-picamoixons",
+      "name": "La Plana-Picamoixons",
+      "kind": "estacion",
+      "adif_code": "73100",
+      "position": {
+        "lon": 1.1942528,
+        "lat": 41.3066334
+      },
+      "source_id": "adif-tramos-v68",
+      "description": "Los trenes por Valls y los que pasan por Reus coinciden aquí. El autobús hacia Lleida llega hasta Les Borges Blanques, donde se puede volver a tomar el tren.",
+      "reference_pk_km": 68.6
+    },
+    {
+      "id": "valls",
+      "name": "Valls",
+      "kind": "estacion",
+      "adif_code": "76004",
+      "position": {
+        "lon": 1.25871566,
+        "lat": 41.28958453
+      },
+      "source_id": "adif-dependencias-valls-reus",
+      "description": "Los regionales de la R13 enlazan Valls con La Plana-Picamoixons y Sant Vicenç de Calders. Los de la R14 pasan por Reus.",
+      "reference_pk_km": 6.1
+    },
+    {
+      "id": "nulles-brafim",
+      "name": "Nulles-Bràfim",
+      "kind": "estacion",
+      "adif_code": "76003",
+      "position": {
+        "lon": 1.29749376,
+        "lat": 41.25028812
+      },
+      "source_id": "adif-dependencias-valls-reus",
+      "description": "Apeadero entre Valls y Vilabella. Algunos regionales pasan sin parar."
+    },
+    {
+      "id": "vilabella",
+      "name": "Vilabella",
+      "kind": "estacion",
+      "adif_code": "76002",
+      "position": {
+        "lon": 1.31746115,
+        "lat": 41.23954237
+      },
+      "source_id": "adif-dependencias-valls-reus",
+      "description": "Apeadero del Alt Camp entre Nulles-Bràfim y Salomó. La parada depende del tren."
+    },
+    {
+      "id": "salomo",
+      "name": "Salomó",
+      "kind": "estacion",
+      "adif_code": "76001",
+      "position": {
+        "lon": 1.37658199,
+        "lat": 41.22345937
+      },
+      "source_id": "adif-dependencias-valls-reus",
+      "description": "Estación del tramo que une el interior del Camp de Tarragona con Roda de Berà."
+    },
+    {
+      "id": "roda-de-bera",
+      "name": "Roda de Berà",
+      "kind": "referencia",
+      "adif_code": "72100",
+      "position": {
+        "lon": 1.44010965,
+        "lat": 41.18392773
+      },
+      "source_id": "adif-dependencias-valls-reus",
+      "description": "Punto de referencia donde cambia la numeración de los kilómetros. Los viajeros de la R13 suben y bajan en Roda de Mar.",
+      "reference_pk_km": 28.7
+    },
+    {
+      "id": "roda-de-mar",
+      "name": "Roda de Mar",
+      "kind": "estacion",
+      "adif_code": "72101",
+      "position": {
+        "lon": 1.45518077,
+        "lat": 41.18640893
+      },
+      "source_id": "adif-dependencias-valls-reus",
+      "description": "Parada de los regionales de Valls antes de llegar a Sant Vicenç de Calders. Es distinta de la estación de Roda de Berà."
+    },
+    {
+      "id": "sant-vicenc-de-calders",
+      "name": "Sant Vicenç de Calders",
+      "kind": "estacion",
+      "position": {
+        "lon": 1.5257932,
+        "lat": 41.1860822
+      },
+      "shared": true,
+      "anchor_geometry": true
+    }
+  ],
+  "connections": [],
+  "attribute_sections": [
+    {
+      "attribute": "tracks",
+      "from_node": "lleida-pirineus",
+      "to_node": "sant-vicenc-de-calders",
+      "value": 1,
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-17",
+      "note": "La tramificación V68 identifica vía única de ancho ibérico."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "lleida-pirineus",
+      "to_node": "sant-vicenc-de-calders",
+      "value": 160,
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Mapa 3. Máxima de 160 km/h en la línea 200."
+    },
+    {
+      "attribute": "proteccion_tren",
+      "from_node": "lleida-pirineus",
+      "to_node": "sant-vicenc-de-calders",
+      "value": "asfa",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Mapa 4. ASFA en la línea convencional."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "lleida-pirineus",
+      "to_node": "sant-vicenc-de-calders",
+      "value": "bau",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Mapa 4. Bloqueo automático de vía única."
+    },
+    {
+      "attribute": "mando",
+      "from_node": "lleida-pirineus",
+      "to_node": "sant-vicenc-de-calders",
+      "value": "ctc",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Mapa 4. El bloqueo lleva la indicación ctc."
+    }
+  ],
+  "corridor_filter": {
+    "description": "Se necesitan dos paradas en la línea. Una de ellas debe identificar la vía de Valls o la lanzadera de Les Borges. Se separan los regionales por Reus, los de la línea de FGC y los trenes de alta velocidad de Lleida.",
+    "min_node_stops": 2,
+    "any_of_stop_ids": [
+      "73001",
+      "73002",
+      "73003",
+      "76004",
+      "76003",
+      "76002",
+      "76001",
+      "72101"
+    ]
+  },
+  "stop_mappings": {
+    "78400": {
+      "node": "lleida-pirineus"
+    },
+    "73001": {
+      "node": "puigverd-de-lleida-artesa"
+    },
+    "73002": {
+      "node": "juneda"
+    },
+    "73003": {
+      "node": "les-borges-blanques"
+    },
+    "73004": {
+      "node": "la-floresta-les-garrigues"
+    },
+    "73005": {
+      "node": "vinaixa"
+    },
+    "73006": {
+      "node": "vimbodi-i-poblet"
+    },
+    "73007": {
+      "node": "l-espluga-de-francoli-estacion"
+    },
+    "73008": {
+      "node": "montblanc"
+    },
+    "73009": {
+      "node": "vilaverd"
+    },
+    "73010": {
+      "node": "la-riba"
+    },
+    "73100": {
+      "node": "la-plana-picamoixons"
+    },
+    "76004": {
+      "node": "valls"
+    },
+    "76003": {
+      "node": "nulles-brafim"
+    },
+    "76002": {
+      "node": "vilabella"
+    },
+    "76001": {
+      "node": "salomo"
+    },
+    "72100": {
+      "node": "roda-de-bera"
+    },
+    "72101": {
+      "node": "roda-de-mar"
+    },
+    "71600": {
+      "node": "sant-vicenc-de-calders"
+    },
+    "71700": {
+      "exits": [
+        "sant-vicenc-de-calders"
+      ],
+      "via": [
+        {
+          "line": "tarragona-barcelona",
+          "node": "sant-vicenc-de-calders"
+        }
+      ]
+    },
+    "71801": {
+      "exits": [
+        "sant-vicenc-de-calders"
+      ],
+      "via": [
+        {
+          "line": "tarragona-barcelona",
+          "node": "sant-vicenc-de-calders"
+        }
+      ]
+    },
+    "71802": {
+      "exits": [
+        "sant-vicenc-de-calders"
+      ],
+      "via": [
+        {
+          "line": "tarragona-barcelona",
+          "node": "sant-vicenc-de-calders"
+        },
+        {
+          "line": "barcelona-sants-franca",
+          "node": "barcelona-sants"
+        }
+      ]
+    },
+    "79400": {
+      "exits": [
+        "sant-vicenc-de-calders"
+      ],
+      "via": [
+        {
+          "line": "tarragona-barcelona",
+          "node": "sant-vicenc-de-calders"
+        },
+        {
+          "line": "barcelona-sants-franca",
+          "node": "barcelona-sants"
+        }
+      ]
+    }
+  }
+}
