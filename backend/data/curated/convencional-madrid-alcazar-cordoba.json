@@ -258,13 +258,6 @@
       "stop_mappings": {
         "50500": {"exits": ["manzanares"], "via": [{"line": "manzanares-ciudad-real", "node": "manzanares"}, {"line": "lav-madrid-sevilla", "node": "ciudad-real"}]}
       }
-    },
-    {
-      "id": "cordoba-jaen-sin-paradas",
-      "description": "Media Distancia entre Jaén y Córdoba, Sevilla o Cádiz que no paran entre Córdoba y Jaén. Solo tienen una parada en esta línea (Córdoba), así que no pasan el filtro de corredor, pero la recorren entre Córdoba y Espelúy, donde toman la línea de Jaén. Por esta línea se resuelven entre Córdoba y Jaén, saliendo por Espelúy.",
-      "consecutive_stop_ids": ["50500", "03100"],
-      "from_stop_id": "50500",
-      "to_stop_id": "03100"
     }
   ]
 }

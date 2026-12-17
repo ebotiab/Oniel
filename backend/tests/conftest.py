@@ -12,7 +12,7 @@ import pytest
 
 from oniel.gtfs.reader import GtfsFeed, read_feed
 from oniel.network.build import BuiltNetwork, build_network
-from oniel.network.spec import NetworkSpec, load_network_spec
+from oniel.network.spec import NetworkSpec, load_feeds, load_network_spec
 
 BACKEND = Path(__file__).resolve().parents[1]
 DATA_DIR = BACKEND / "data"
@@ -175,6 +175,13 @@ def built(spec: NetworkSpec) -> BuiltNetwork:
 @pytest.fixture(scope="session")
 def feed() -> GtfsFeed:
     return read_feed(FEED)
+
+
+@pytest.fixture(scope="session")
+def trenes_noviembre() -> GtfsFeed:
+    """Misma edición que feed, tras separar los autobuses y las ofertas duplicadas."""
+    config = next(f for f in load_feeds(SOURCES) if DATA_DIR / f.file == FEED)
+    return read_feed(FEED, trip_changes=config.trip_changes)
 
 
 @pytest.fixture(scope="session")

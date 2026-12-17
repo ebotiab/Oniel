@@ -86,8 +86,9 @@ def test_el_fichero_de_diciembre_conserva_los_trenes_y_separa_los_autobuses() ->
         if s.operator_id == "renfe" and s.retrieved_on == dt.date(2026, 12, 16)
     )
     feed = read_feed(DATA_DIR / spec.file, trip_changes=spec.trip_changes)
-    # Cuatro prolongaciones integradas, ocho variantes de la R16 y el 15900 regional.
-    assert (feed.trips_in_file, len(feed.trips)) == (5955, 5133 - 4 + 8 + 1)
+    # Cuatro prolongaciones integradas, ocho variantes de la R16, el 15900 regional
+    # y 59 variantes menos al separar las ofertas de Jaén y el Guadalquivir.
+    assert (feed.trips_in_file, len(feed.trips)) == (5955, 5133 - 4 + 8 + 1 - 59)
     assert (feed.feed_start, feed.feed_end) == (dt.date(2026, 12, 13), dt.date(2027, 9, 29))
 
     def stops(day: dt.date) -> dict[str, list[str]]:
@@ -405,10 +406,10 @@ def test_el_relevo_del_17_no_reescribe_el_16_ni_duplica_el_regional_de_portbou()
     feed = read_feed(
         DATA_DIR / spec.file, trip_changes=spec.trip_changes, active_from=spec.active_from
     )
-    assert (feed.trips_in_file, len(feed.trips)) == (6015, 5123)
+    assert (feed.trips_in_file, len(feed.trips)) == (6015, 5123 - 65)
     assert feed.feed_start == start and feed.feed_end == dt.date(2027, 9, 29)
     assert min(feed.daily_numbers()) == start
-    assert feed.daily_numbers()[start] == 1303
+    assert feed.daily_numbers()[start] == 1303 - 18
     assert not any(c.regional_offer for c in spec.trip_changes)
     numbers = {t.train_number for t in feed.trips.values()}
     assert (

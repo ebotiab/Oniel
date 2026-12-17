@@ -624,6 +624,18 @@ class RailTerminal(BaseModel):
     stop_id: str = Field(min_length=1)
     # Número comercial -> (hora del fichero nacional, hora ferroviaria contrastada).
     times: dict[str, tuple[int, int]] = Field(min_length=1)
+    # Si el transbordo falta en el GTFS, la primera hora corresponde a su
+    # parada vecina en el lado del tren. La segunda es la del transbordo.
+    adjacent_stop_id: str | None = Field(default=None, min_length=1)
+
+
+class SharedSection(BaseModel):
+    """Una oferta de un tramo del mismo tren, con sus propias horas de enlace."""
+
+    model_config = ConfigDict(extra="forbid")
+    train_number: str = Field(min_length=1)
+    # Una diferencia horaria localizada, solo si se ha cotejado en las dos ofertas.
+    difference: tuple[str, tuple[int, int], tuple[int, int]] | None = None
 
 
 class ConfirmedDeparture(BaseModel):
@@ -655,6 +667,9 @@ class TripChange(BaseModel):
     # En un traslado completo se escribe «todo» expresamente.
     road: Literal["todo"] | list[str] | None = Field(default=None, min_length=1)
     terminal: RailTerminal | None = None
+    # Exprésalo cuando el fichero da la llegada y salida de ambos medios
+    # en la misma parada. Se descarta la hora que corresponde al autobús.
+    transfer_stop: str | None = Field(default=None, min_length=1)
     # Si hay desvío, el tren sigue, pero deja de hacer una parada intermedia.
     skipped_stop: str | None = Field(default=None, min_length=1)
     # Cuando el aviso numera con un solo tren dos ofertas que se solapan,
@@ -672,6 +687,7 @@ class TripChange(BaseModel):
     # Otras ofertas de conexión pueden repetir el mismo tren. Se comprueba
     # la coincidencia del trayecto conservado cada día antes de descontarlo.
     same_rail_as: str | None = Field(default=None, min_length=1)
+    shared_section: SharedSection | None = None
 
     @model_validator(mode="after")
     def _consistent(self) -> TripChange:
@@ -687,6 +703,17 @@ class TripChange(BaseModel):
             raise ValueError("cada cambio debe indicar un único tipo de excepción")
         if bool(self.join_at) != bool(self.extension_of or self.transfer_to):
             raise ValueError("el enlace requiere el tren y la parada común")
+        if self.transfer_stop and (
+            not isinstance(self.road, list)
+            or self.terminal
+            or self.same_rail_as
+            or self.shared_section
+        ):
+            raise ValueError("la hora del transbordo requiere un único trayecto de tren")
+        if self.shared_section and (
+            not isinstance(self.road, list) or self.same_rail_as or self.terminal
+        ):
+            raise ValueError("la oferta compartida requiere un tramo ferroviario que cotejar")
         if self.terminal and (
             not isinstance(self.road, list) or not self.period or self.same_rail_as
         ):
