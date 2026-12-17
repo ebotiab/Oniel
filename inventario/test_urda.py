@@ -99,3 +99,10 @@ class VueltaDeLosAvant(unittest.TestCase):
     def test_entrada_desde_levante_a_la_010(self):
         # La bifurcación y las vías coincidentes a su altura no bastan.
         self._tramos("08072", ["130400070", "130400053", "140100035"])
+
+    def test_ambos_sentidos_entre_alcolea_y_cordoba(self):
+        # No inferir el paso en ancho ibérico a partir de las vías próximas
+        # a los andenes de Córdoba. La 440 queda separada en Rabanales.
+        ids = ["044000130", "044000140", "044000170"]
+        self._tramos("13202", ids)
+        self._tramos("13203", ids[::-1])

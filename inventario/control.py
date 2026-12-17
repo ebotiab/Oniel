@@ -423,6 +423,24 @@ def measure(axes, compared, seen, ambiguous):
     }
 
 
+def without_rail(asof, plans, stops):
+    """Identificar la infraestructura conservada solo durante el periodo acreditado."""
+    by_path = {item["tramo"]: item for item in plans}
+    result = {}
+    for group in stops:
+        row = by_path[group["tramo"]]
+        start = date.fromisoformat(row["inicio"])
+        review = date.fromisoformat(row["revisión"])
+        if not row["referencia"] or review < start:
+            raise ValueError(f"Revisar las fuentes de {group['tramo']}")
+        if start <= asof <= review:
+            for code in group["códigos"].split():
+                if code in result:
+                    raise ValueError(f"Duplicada la suspensión en {code}")
+                result[code] = row["servicio"]
+    return result
+
+
 def compare(path, asof, output, material, *, local=False):
     g, axes, seen, services, expected = material
     if local:
@@ -503,10 +521,19 @@ def compare(path, asof, output, material, *, local=False):
     def station(code):
         return " ".join(sorted(stations.get(code, ())))
 
+    suspended = without_rail(asof, read_table("suspensiones"), read_table("paradas-suspendidas"))
     for code in sorted(calls | stations.keys()):
         if not station(code):
             mismatches.append(
                 ("parada o límite sin código en el visor", code, g.names.get(code, ""))
+            )
+        elif code not in calls and code in suspended:
+            mismatches.append(
+                (
+                    "parada conservada durante el transbordo",
+                    code,
+                    station(code) + " · " + suspended[code],
+                )
             )
         elif code not in calls:
             mismatches.append(("parada del visor sin patrón esperado", code, station(code)))

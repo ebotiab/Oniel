@@ -10,6 +10,7 @@ from datetime import date
 from pathlib import Path
 
 from castelldefels import ajustar, descontar
+from guadalquivir import contrastar as contrastar_jaen
 from horarios import Train, category, combine, inputs, national, station_code
 from ordinario import cotejar, resto
 from r11 import comparar as comparar_r11
@@ -375,7 +376,7 @@ def patterns(downloads: Path | None = None):
     reference = []
     ficheros = dict(inputs(downloads=downloads))
     for source, (raw, stations, issues) in ficheros.items():
-        grouped = combine(raw, issues)
+        grouped = contrastar_jaen(raw, issues) if source == "renfe" else combine(raw, issues)
         if source == "renfe":
             check_zafra(grouped)
             grouped = corregir(grouped, ficheros["rodalies"][0], issues)
