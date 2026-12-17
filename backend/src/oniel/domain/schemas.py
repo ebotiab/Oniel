@@ -96,7 +96,7 @@ class NodeOut(BaseModel):
 
     @property
     def track_groups(self) -> dict[str, str]:
-        """Las líneas que se comunican en la estación comparten el mismo grupo de vías."""
+        """Grupos separados por espacios. Para enlazar dos líneas deben compartir al menos uno."""
         return dict(self.details.get("track_groups", {}))
 
 

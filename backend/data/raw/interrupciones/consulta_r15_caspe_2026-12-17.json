@@ -1,0 +1,35 @@
+{
+  "descripcion": "Cuadros y avisos para distinguir trenes de la R15 y fragmentos históricos.",
+  "consultas": [
+    {
+      "source_id": "rodalies-r15-ordinario-2026",
+      "titulo": "R15 de Barcelona a Reus, Móra la Nova y Caspe",
+      "editor": "Generalitat de Catalunya · Rodalies de Catalunya",
+      "url": "https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/R15.pdf",
+      "consulta": "2026-12-17T09:31:06+01:00",
+      "sha256": "eb2395f2faf1ae0b21a3185f20f0dca8b16e859fbcfb7e387136da8759745444",
+      "resumen": "Cuadro ordinario de la R15 fechado el 13 de octubre. El 30501 sale de Barcelona-Estació de França a las 08:45, de Passeig de Gràcia a las 08:56 y de Barcelona-Sants a las 09:03.",
+      "alcance": "Corresponde al 17501 de Zaragoza por Caspe. La edición regional de Renfe corrobora las 08:56 al terminar las obras, del 22 de diciembre al 6 de enero. Se mantienen las horas especiales hasta el 21 de diciembre. Para el 17505 y el 17056 coinciden los minutos del horario nacional y los del cuadro ordinario entre Barcelona y Caspe. Desde el 7 de enero el horario nacional deja de incluir los trenes 17501 y 17050. Pendiente de confirmar la continuación."
+    },
+    {
+      "source_id": "rodalies-r15-recuperacion-2026",
+      "titulo": "Recuperación de la R15 en Móra la Nova",
+      "editor": "Generalitat de Catalunya · Rodalies de Catalunya",
+      "url": "https://rodalies.gencat.cat/es/detalls/article/10_12_Recuperacio_R15",
+      "consulta": "2026-12-17T10:04:33+01:00",
+      "sha256": "ff39165eab6607018b87dd7a203da6886b4be1e16ba5f226747aede8cd469a34",
+      "resumen": "El 13 de octubre de 2026 Rodalies anunció el fin del transbordo en Móra la Nova en los trenes de Barcelona a Caspe y Zaragoza. El primer regional hacia Riba-roja del Ebro y el regreso de mediodía siguen acortados en Móra.",
+      "alcance": "El aviso confirma la salida de Caspe a Barcelona más tarde de lo habitual. El cuadro de octubre y el horario de Renfe la sitúan a las 08:17."
+    },
+    {
+      "source_id": "rodalies-r15-navidad-2025",
+      "titulo": "R15 en la Navidad de 2025",
+      "editor": "Generalitat de Catalunya · Rodalies de Catalunya",
+      "url": "https://rodalies.gencat.cat/web/.content/01_Actualitat/2025/12_12_Nadal/R15_2025_NADAL.pdf",
+      "consulta": "2026-12-17T10:05:10+01:00",
+      "sha256": "9d2cc493acbb88ab7b9106820e31ad04a113bac44cd8be25998f000eaa285e3d",
+      "resumen": "Horario histórico. La salida de Caspe a las 07:03 y el recorrido de Riba-roja a Caspe de 20:24 a 21:08 son del cuadro de la Navidad anterior.",
+      "alcance": "Permite identificar dos fragmentos que vuelven a aparecer en el fichero regional sin respaldo en el cuadro vigente ni en el calendario nacional. No se asigna vigencia al horario de 2025."
+    }
+  ]
+}

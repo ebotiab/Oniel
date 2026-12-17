@@ -443,16 +443,34 @@
     "70806": {
       "exits": [
         "zaragoza-delicias"
+      ],
+      "via": [
+        {
+          "line": "zaragoza-delicias-miraflores",
+          "node": "zaragoza-delicias"
+        }
       ]
     },
     "70807": {
       "exits": [
         "zaragoza-delicias"
+      ],
+      "via": [
+        {
+          "line": "zaragoza-delicias-miraflores",
+          "node": "zaragoza-delicias"
+        }
       ]
     },
     "71100": {
       "exits": [
         "zaragoza-delicias"
+      ],
+      "via": [
+        {
+          "line": "zaragoza-delicias-miraflores",
+          "node": "zaragoza-delicias"
+        }
       ]
     },
     "78400": {

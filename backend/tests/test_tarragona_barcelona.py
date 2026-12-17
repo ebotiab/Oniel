@@ -247,8 +247,13 @@ def test_lleida_stops_leave_by_reus_or_by_valls(spec: NetworkSpec) -> None:
         assert sm[stop_id].exits == [VILA_SECA_BIF]
     assert [v.line for v in sm[REUS].via] == ["reus-bif-vila-seca"]
     assert [v.line for v in sm[PICAMOIXONS].via] == ["reus-bif-vila-seca", "la-plana-reus"]
-    for stop_id in (LLEIDA, "04040"):
-        assert sm[stop_id].exits == [VILA_SECA_BIF] and not sm[stop_id].via
+    assert sm[LLEIDA].exits == [VILA_SECA_BIF] and not sm[LLEIDA].via
+    assert sm["04040"].exits == [VILA_SECA_BIF]
+    assert [(v.line, v.node) for v in sm["04040"].via] == [
+        ("reus-bif-vila-seca", VILA_SECA_BIF),
+        ("miraflores-caspe-reus", "reus"),
+        ("zaragoza-delicias-miraflores", "zaragoza-miraflores"),
+    ]
     for stop_id in (RODA_DE_MAR, "76004"):
         assert sm[stop_id].exits == [SANT_VICENC]
         assert [v.line for v in sm[stop_id].via] == ["lleida-valls-sant-vicenc"]

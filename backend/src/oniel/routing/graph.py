@@ -442,13 +442,15 @@ def _link_turn(
     """Al cambiar de lado del triángulo solo cabe la inversión declarada entre los dos brazos."""
     # Compartir andenes de una estación no conecta dos haces de vías independientes.
     groups = graph.nodes[node_id].track_groups
-    if (
-        groups
-        and previous.line_id
-        and edge.line_id
-        and groups.get(previous.line_id) != groups.get(edge.line_id)
-    ):
-        return "blocked"
+    if groups and previous.line_id and edge.line_id:
+        # Un acceso puede servir a dos grupos sin conectar los otros dos brazos.
+        # En Delicias solo el lado de Casetas tiene acceso al cambiador.
+        before_group = groups.get(previous.line_id, "")
+        after_group = groups.get(edge.line_id, "")
+        if before_group != after_group and set(before_group.split()).isdisjoint(
+            after_group.split()
+        ):
+            return "blocked"
     sides = graph.link_sides()
     first, second = sides.get(previous.id), sides.get(edge.id)
     if not first or not second:
