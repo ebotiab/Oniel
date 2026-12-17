@@ -1,0 +1,109 @@
+{
+  "commit": "d6f4494edf857305a32901887cb9275682eadc7e",
+  "api": "bc7c80ea0ec1bf429082bb509157978b7da1623b",
+  "escritorio": {
+    "inicio": "2026-12-17T04:52:43.305Z",
+    "fin": "2026-12-17T04:53:15.210Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1869,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/pamplona-altsasu",
+        "identificador": "esquema",
+        "t": 2222,
+        "width": 1440,
+        "scroll": 1440,
+        "seleccion": [
+          "/tramo/pamplona-altsasu:altsasu-pueblo:bif-km-231-5",
+          34
+        ]
+      },
+      {
+        "ruta": "/linea/avila-salamanca",
+        "identificador": "esquema",
+        "t": 2608,
+        "width": 1440,
+        "scroll": 1440,
+        "seleccion": [
+          "/tramo/avila-salamanca:desvio-acceso-salamanca:bif-acceso-salamanca",
+          87
+        ]
+      },
+      {
+        "ruta": "/tramo/pamplona-altsasu:altsasu-pueblo:bif-km-231-5/cierre",
+        "identificador": "panel-simulacion",
+        "t": 1885,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2027-01-15",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "tiles.openfreemap.org net::ERR_ABORTED": 10
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 29
+  },
+  "movil": {
+    "inicio": "2026-12-17T04:53:15.337Z",
+    "fin": "2026-12-17T04:53:55.919Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 710,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/pamplona-altsasu",
+        "identificador": "esquema",
+        "t": 2076,
+        "width": 412,
+        "scroll": 412,
+        "seleccion": [
+          "/tramo/pamplona-altsasu:altsasu-pueblo:bif-km-231-5",
+          34
+        ]
+      },
+      {
+        "ruta": "/linea/avila-salamanca",
+        "identificador": "esquema",
+        "t": 1975,
+        "width": 412,
+        "scroll": 412,
+        "seleccion": [
+          "/tramo/avila-salamanca:desvio-acceso-salamanca:bif-acceso-salamanca",
+          87
+        ]
+      },
+      {
+        "ruta": "/tramo/pamplona-altsasu:altsasu-pueblo:bif-km-231-5/cierre",
+        "identificador": "panel-simulacion",
+        "t": 2003,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2027-01-15",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 1,
+      "tiles.openfreemap.org net::ERR_ABORTED": 1
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 25
+  }
+}
