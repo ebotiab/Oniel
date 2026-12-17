@@ -9,6 +9,7 @@ from dataclasses import dataclass, field, replace
 from datetime import date
 from pathlib import Path
 
+from castelldefels import ajustar, descontar
 from horarios import Train, category, combine, inputs, national, station_code
 from r11 import comparar as comparar_r11
 from r16 import corregir, regional
@@ -340,10 +341,11 @@ def patterns(downloads: Path | None = None):
         if source == "renfe":
             check_zafra(grouped)
             grouped = corregir(grouped, ficheros["rodalies"][0], issues)
+            grouped = ajustar(grouped, ficheros["rodalies"][0], issues)
             reference = grouped
         services = (
             regional_sections(
-                comparar_r11((t for t in grouped if not regional(t)), reference, issues),
+                comparar_r11(descontar(t for t in grouped if not regional(t)), reference, issues),
                 reference,
                 issues,
             )

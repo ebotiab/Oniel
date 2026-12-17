@@ -1,0 +1,98 @@
+{
+  "commit": "c9359c01a81d037b7e2f358426ec49b6f76b0190",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-17T03:39:11+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-17T02:39:37.847Z",
+    "fin": "2026-12-17T02:39:50.154Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1312,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/nodo/sant-vicenc-de-calders",
+        "identificador": "detalle-nodo",
+        "t": 937,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/tarragona-barcelona:torredembarra:sant-vicenc-de-calders/cierre/2026-12-15/06:45-06:58",
+        "identificador": "sim-resultado",
+        "t": 3056,
+        "width": 1440,
+        "scroll": 1440,
+        "tren": "06:49–06:59\nRegional 18121 Sant Vicenç de Calders → Tortosa\nPor qué"
+      },
+      {
+        "ruta": "/tramo/tarragona-barcelona:torredembarra:sant-vicenc-de-calders/cierre/2026-12-21/07:15-07:25",
+        "identificador": "sim-resultado",
+        "t": 2219,
+        "width": 1440,
+        "scroll": 1440,
+        "tren": "07:13–07:22\nRegional 18120 Tortosa → Sant Vicenç de Calders\nPor qué"
+      }
+    ],
+    "referencia": "2027-01-15",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "tiles.openfreemap.org net::ERR_ABORTED": 2,
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 12
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 25
+  },
+  "movil": {
+    "inicio": "2026-12-17T02:39:50.197Z",
+    "fin": "2026-12-17T02:40:06.003Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1400,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/nodo/sant-vicenc-de-calders",
+        "identificador": "detalle-nodo",
+        "t": 777,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/tarragona-barcelona:torredembarra:sant-vicenc-de-calders/cierre/2026-12-15/06:45-06:58",
+        "identificador": "sim-resultado",
+        "t": 3309,
+        "width": 412,
+        "scroll": 412,
+        "tren": "06:49–06:59\nRegional 18121 Sant Vicenç de Calders → Tortosa\nPor qué"
+      },
+      {
+        "ruta": "/tramo/tarragona-barcelona:torredembarra:sant-vicenc-de-calders/cierre/2026-12-21/07:15-07:25",
+        "identificador": "sim-resultado",
+        "t": 2751,
+        "width": 412,
+        "scroll": 412,
+        "tren": "07:13–07:22\nRegional 18120 Tortosa → Sant Vicenç de Calders\nPor qué"
+      }
+    ],
+    "referencia": "2027-01-15",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {},
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 26
+  }
+}
