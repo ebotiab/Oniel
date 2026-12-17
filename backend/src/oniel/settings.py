@@ -95,6 +95,7 @@ class Settings(BaseSettings):
         "barcelona-sants-franca",
         "sant-vicenc-vilafranca",
         "hospitalet-sants",
+        "enlace-perales-del-rio",
     ]
 
 

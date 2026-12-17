@@ -102,6 +102,8 @@ BCN_RULES = {
     "calatayud-pamplona-por-plasencia-de-jalon": 3,
     "madrid-tudela-por-plasencia-de-jalon": 53,
     "zaragoza-huesca": 11,
+    "barcelona-cordoba-por-perales": 8,
+    "barcelona-ciudad-real-por-perales": 8,
     "barcelona-cordoba-por-valencia": 14,
 }
 ANNOTATIONS = DATA_DIR / "curated" / "anotaciones.json"
@@ -586,6 +588,7 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
         + 1  # el enlace de la 024, de Blancales a Yeles
         + 1  # el acceso a Estació de França por la 200
         + 2  # la 240 y el acceso a Sants por la 276
+        + 1  # enlace de Perales del Río
     )
     # los 9 y los 8 son los tramos de la línea de Albacete a Alicante y de la de Monforte del Cid
     # a Murcia; los 35, los de la de Valencia a Camp de Tarragona; los 5, la de Madrid a
@@ -650,6 +653,7 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
         + 18  # de Lleida a La Pobla de Segur, incluido el acceso por la 206
         + 1  # Badajoz a la frontera portuguesa
         + 1  # enlace de Blancales a Yeles
+        + 1  # la 068 desde Vallecas a Los Gavilanes
     )
     assert c["services"] == trips + 47 + 22
     # (los 267 de la convencional son los de los trenes de la línea de Extremadura entre
@@ -699,6 +703,7 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
     renfe_passes += 153 * 8  # los mismos 153 regionales en los ocho tramos del nuevo acceso
     renfe_passes += 141 + 48 + 36  # Pamplona–Altsasu y su enlace hacia Vitoria
     renfe_passes += 4  # dos variantes por sentido del AVE de Valencia a Sevilla por la 024
+    renfe_passes += 8 + 8  # Zaragoza–Córdoba y Zaragoza–Ciudad Real por la 068
     renfe_passes -= 4  # Intercity de Huelva en Santa Justa por la 400 y el cambiador
     assert (
         c["service_segment_passes"] == renfe_passes + 306 + 128 + 420 + 35 + 268 + 86 + 51 + 40 + 5
@@ -907,6 +912,7 @@ async def test_network_endpoint(client: httpx.AsyncClient) -> None:
         + 18  # de Lleida a La Pobla de Segur, incluido el acceso por la 206
         + 1  # Badajoz a la frontera portuguesa
         + 1  # enlace de Blancales a Yeles
+        + 1  # la 068 desde Vallecas a Los Gavilanes
     )
     assert data["connection_features"]["features"]
     # la conexión a trazos Manzanares–Ciudad Real desaparece: ahora es una línea cargada, y de
@@ -1100,6 +1106,7 @@ async def test_network_endpoint(client: httpx.AsyncClient) -> None:
         "barcelona-sants-franca",
         "sant-vicenc-vilafranca",
         "hospitalet-sants",
+        "enlace-perales-del-rio",
     ]
     # Los accesos de Planetario y El Chaparral ya tienen vía propia en el índice.
     assert "conv-madrid-extremadura" not in connections
@@ -1231,6 +1238,7 @@ async def test_segments_carry_their_attributes_with_source_and_date(
         + 18  # de Lleida a La Pobla de Segur, incluido el acceso por la 206
         + 1  # Badajoz a la frontera portuguesa
         + 1  # enlace de Blancales a Yeles
+        + 1  # la 068 desde Vallecas a Los Gavilanes
     )
     # la velocidad declarada, solo donde OpenStreetMap no la trae o la trae mal: tres tramos de
     # la alta velocidad de Barcelona, a la salida de Zaragoza y a la entrada y la salida de
@@ -1252,6 +1260,7 @@ async def test_segments_carry_their_attributes_with_source_and_date(
         "portbou-estandar:portbou:frontera-portbou-estandar": 40,
         "badajoz-elvas:badajoz:frontera-badajoz-elvas": 120,
         "enlace-blancales-yeles:bif-blancales:bif-yeles": 160,
+        "enlace-perales-del-rio:bif-vallecas-av:bif-los-gavilanes": 160,
         # El cuadro de FGC acaba en Santa Linya. Se conservan sin dato los siete tramos al norte.
         "lleida-la-pobla:lleida-pirineus:limite-adif-fgc": 60,
         "lleida-la-pobla:limite-adif-fgc:poligon-industrial-del-segre": 60,
@@ -1735,8 +1744,8 @@ async def test_closure_of_an_interrupted_segment_says_so(client: httpx.AsyncClie
     # (los otros cuatro, por Moreda y Granada o por Cuenca y Albacete, son rodeos de más del
     # doble: no se listan, se cuentan)
     by_manzanares, alt = res["alternatives"]
-    # con las vueltas por Barcelona (Vilanova o Vilafranca) y las que pasan por Xàtiva
-    assert res["omitted_alternatives"] == 1544
+    # con las vueltas por Barcelona (Vilanova o Vilafranca) y las que pasan por Xàtiva o por Perales del Río
+    assert res["omitted_alternatives"] == 1562
     assert alt["line_ids"] == ["convencional-madrid-alcazar-cordoba"]
     assert by_manzanares["line_ids"] == [MZCR, CONV]
     assert [i["id"] for i in by_manzanares["interruptions"]] == [WORKS_CUT]
@@ -1760,7 +1769,7 @@ async def test_closure_before_the_interruptions_has_no_notes(client: httpx.Async
     res = r.json()
     assert res["interruptions"] == []
     assert not any("interrupción real" in c for c in res["caveats"])
-    assert (len(res["alternatives"]), res["omitted_alternatives"]) == (2, 1544)
+    assert (len(res["alternatives"]), res["omitted_alternatives"]) == (2, 1562)
     for alt in res["alternatives"]:
         assert alt["interruptions"] == [] and "no está disponible" not in alt["note"]
 
@@ -2077,6 +2086,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
             + 3  # planes de transporte de Soria, el Jalón y Teruel
             + 1  # tramos V68 de Adif y Adif AV, para el túnel de Girona
             + 6  # dependencias de la 240 y cinco posiciones de Renfe en la 276
+            + 4  # eje de la 068, cánones de Adif AV, recorrido de Fomento y oferta de Renfe
         )
     )
     assert sum(s["id"] == "adif-tramos-v68" for s in cov["sources"]) == 1
@@ -2197,6 +2207,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
         "barcelona-sants-franca",
         "sant-vicenc-vilafranca",
         "hospitalet-sants",
+        "enlace-perales-del-rio",
     ]
     # la cobertura dice de qué conjunto de datos salen las cifras y el día de referencia
     # un conjunto por fuente de horarios: el de Ouigo y el de Renfe
@@ -2296,6 +2307,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
         "barcelona-sants-franca": ["renfe"],
         "sant-vicenc-vilafranca": ["renfe"],
         "hospitalet-sants": ["renfe"],
+        "enlace-perales-del-rio": ["renfe"],
         "logrono-miranda": ["renfe"],
     }
     assert (
@@ -2814,8 +2826,8 @@ async def test_closure_between_manzanares_and_ciudad_real_affects_the_diverted_t
     # la vuelta por Granada y Córdoba (689,5 km) da un rodeo de más del doble respecto al de
     # Córdoba, y la que va por Alcázar de San Juan, Albacete y Cuenca (606,9 km), respecto al de
     # Madrid, y también las que suben a Barcelona y bajan por Valencia, por Camp de Tarragona o por
-    # la costa de Tarragona o Vilafranca y las que pasan por Xàtiva
-    assert res["omitted_alternatives"] == 820
+    # la costa de Tarragona o Vilafranca y las que pasan por Xàtiva o por Perales del Río
+    assert res["omitted_alternatives"] == 871
     assert (by_madrid["from_node_id"], by_madrid["to_node_id"]) == ("manzanares", "ciudad-real")
     assert (by_madrid["length_km"], by_madrid["closed_line_length_km"]) == (366.9, 64.4)
     assert [leg["to_name"] for leg in by_madrid["legs"]] == [
@@ -2853,8 +2865,8 @@ async def test_closure_hand_case(client: httpx.AsyncClient) -> None:
     # se apartan de los anteriores en Linares-Baeza y recorren más del doble: no se listan. Tampoco
     # los dos que salen de la bifurcación de Torrejón de Velasco por Cuenca y Albacete y vuelven
     # por Alcázar de San Juan (709,4 y 967,0 km)
-    # con las vueltas por Barcelona (Vilanova o Vilafranca) y las que pasan por Xàtiva
-    assert res["omitted_alternatives"] == 1544
+    # con las vueltas por Barcelona (Vilanova o Vilafranca) y las que pasan por Xàtiva o por Perales del Río
+    assert res["omitted_alternatives"] == 1562
     assert [a["line_id"] for a in alt] == [CONV]
     assert alt[0]["from_node_id"] == "madrid-puerta-de-atocha" and alt[0]["to_node_id"] == "cordoba"
     assert alt[0]["length_km"] > alt[0]["closed_line_length_km"]
@@ -2923,8 +2935,8 @@ async def test_closure_between_urda_and_ciudad_real_finds_the_detour_through_man
     detour, whole_line = r.json()["alternatives"]
     # la vuelta por Granada hasta la bifurcación de Málaga (698,3 km) no se lista, ni las tres
     # que salen de la bifurcación de Torrejón de Velasco por Cuenca y Albacete
-    # con las de Barcelona (Vilanova o Vilafranca) y las que pasan por Xàtiva
-    assert r.json()["omitted_alternatives"] == 2314
+    # con las de Barcelona (Vilanova o Vilafranca) y las que pasan por Xàtiva o por Perales del Río
+    assert r.json()["omitted_alternatives"] == 2341
     assert detour["line_ids"] == [CONV, MZCR]
     assert (detour["from_node_id"], detour["to_node_id"]) == (
         "madrid-puerta-de-atocha",
@@ -2951,8 +2963,8 @@ async def test_closure_with_a_scenario_adds_its_other_changes(client: httpx.Asyn
     r = await client.post("/api/simulations/closure", json=body)
     assert r.status_code == 200
     assert [a["line_ids"] for a in r.json()["alternatives"]] == [[CONV]]
-    # con las vueltas por Barcelona (Vilanova o Vilafranca) y las que pasan por Xàtiva
-    assert r.json()["omitted_alternatives"] == 1543
+    # con las vueltas por Barcelona (Vilanova o Vilafranca) y las que pasan por Xàtiva o por Perales del Río
+    assert r.json()["omitted_alternatives"] == 1561
     r = await client.post("/api/simulations/closure", json={**body, "scenario": "c~no:existe"})
     assert r.status_code == 422 and "Escenario no válido" in r.json()["detail"]
 
@@ -3437,6 +3449,7 @@ async def test_alternatives_count_the_trains_of_each_segment(client: httpx.Async
         "barcelona-sants-franca",
         "sant-vicenc-vilafranca",
         "hospitalet-sants",
+        "enlace-perales-del-rio",
     ]
     # ningún operador declarado se queda sin trenes: los de Iryo salen de una compilación no oficial
     assert out["missing_operator_ids"] == []
@@ -3584,6 +3597,7 @@ async def test_snapshot_parts_add_up_to_the_whole_network(
         "barcelona-sants-franca",
         "sant-vicenc-vilafranca",
         "hospitalet-sants",
+        "enlace-perales-del-rio",
     ]
     assert sorted(p.name for p in (tmp_path / "lines").iterdir()) == sorted(
         f"{line}.json" for line in result["lines"]
@@ -3681,7 +3695,8 @@ async def test_a_connection_dropped_from_a_spec_goes_away_even_on_a_shared_node(
         assert await conn.fetchval(count) == before
     # las de la otra línea que comparte el nodo y las del resto siguen en su sitio
     assert "enlace-blancales-lav-sevilla" not in ids
-    assert {"enlace-vallecas-perales-del-rio", "majarabique-los-naranjos"} <= ids
+    assert "enlace-vallecas-perales-del-rio" not in ids
+    assert {"convencional-plasencia-de-jalon-tudela", "majarabique-los-naranjos"} <= ids
 
 
 # --- Lo leído de la base, guardado en memoria mientras los datos no cambien (`oniel.repo.cache`) ---

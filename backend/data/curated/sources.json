@@ -5438,7 +5438,7 @@
       "license": "© Administrador de infraestructuras ferroviarias. Cualquier uso con la mención de autoría indicada en la ficha",
       "license_url": "https://www.arcgis.com/home/item.html?id=4ec7c0fb3cab42b0b488d65e65eeb7aa",
       "retrieved_on": "2026-12-16",
-      "coverage": "Ejes ferroviarios y extremos de los tramos según la tramificación común. En la línea 050 se toma el interior del túnel del tramo 120500290, entre Girona y Figueres-Vilafant. Las líneas 620 y 630 siguen los tramos 036200010 y 026300010 a 026300030. En la 508 se usa el tramo 045080010 desde Badajoz a la frontera portuguesa. Para la 024, el tramo 130240010, de Blancales a la aguja de Yeles. En Barcelona, los tramos 022000570, 022000575 y 022000585 de la 200 y sus bifurcaciones con las líneas 270 y 276.",
+      "coverage": "Ejes ferroviarios y extremos de los tramos según la tramificación común. En la línea 050 se toma el interior del túnel del tramo 120500290, entre Girona y Figueres-Vilafant. Las líneas 620 y 630 siguen los tramos 036200010 y 026300010 a 026300030. En la 508 se usa el tramo 045080010 desde Badajoz a la frontera portuguesa. Para la 024, el tramo 130240010, de Blancales a la aguja de Yeles. En Barcelona, los tramos 022000570, 022000575 y 022000585 de la 200 y sus bifurcaciones con las líneas 270 y 276. En la 068, vía doble y longitud de referencia de 5.552 m en el tramo 120680010.",
       "notes": "Servicio geográfico de Adif. Se conservan las 1.176 entidades de la consulta en WGS84. La geometría bajo tierra es una referencia cartográfica. No acredita velocidades ni la ubicación de cada una de las vías. Consulta original en https://services7.arcgis.com/XTupIrLX53AjaJqO/arcgis/rest/services/Tramos_en_servicio_Adif_p%C3%BAblico/FeatureServer/0/query?where=1%3D1&outFields=*&orderByFields=FID&returnGeometry=true&outSR=4326&geometryPrecision=7&f=geojson",
       "file": "raw/adif/tramos_2026-12-16.geojson.gz"
     },
@@ -5830,6 +5830,49 @@
       "coverage": "Posición del regional 18096 a las 00:11:33 del 17 de diciembre en 41.367275°, 2.1140645°.",
       "notes": "Hora local de consulta del fichero de Renfe. La cabecera de las posiciones se conserva como fue recibida, con una hora de diferencia. Se comprueba la posición frente a todas las líneas de Adif en el entorno de L’Hospitalet.",
       "file": "raw/renfe/posiciones_renfe_2026-12-17_0011.json"
+    },
+    {
+      "id": "osm-068-perales",
+      "name": "Trazado y agujas de Perales del Río, línea 068",
+      "publisher": "Colaboradores de OpenStreetMap",
+      "url": "https://api.openstreetmap.org/api/0.6/relation/17684502/full.json",
+      "license": "© Colaboradores de OpenStreetMap, ODbL 1.0",
+      "license_url": "https://www.openstreetmap.org/copyright",
+      "retrieved_on": "2026-12-17",
+      "coverage": "Las dos vías entre Vallecas y Los Gavilanes, en la relación 17684502.",
+      "notes": "Se representa la vía de Vallecas a Los Gavilanes. Sus seis tramos dan 5,420 km. La otra vía mide 4,737 km. Ambas indican 1.435 mm, 25 kV, 50 Hz y 160 km/h.",
+      "file": "raw/osm/relation_17684502_perales_2026-12-17.json"
+    },
+    {
+      "id": "fomento-atocha-sur-2016",
+      "name": "Relaciones directas por los enlaces al sur de Atocha",
+      "publisher": "Ministerio de Fomento",
+      "url": "https://www.lamoncloa.gob.es/serviciosdeprensa/notasprensa/mfom/Paginas/2016/200416-altavelocidad.aspx",
+      "license": "Consulta de la publicación oficial. Se recogen datos de hecho sin reproducir el texto.",
+      "retrieved_on": "2026-12-17",
+      "coverage": "Relación directa del sur al noreste por el baipás de Atocha sur. El acceso a Levante por Torrejón de Velasco es otro recorrido.",
+      "file": "raw/ministerio/fomento_atocha_sur_2016_2026-12-17.json"
+    },
+    {
+      "id": "renfe-ave-andalucia-barcelona-2026",
+      "name": "Trenes directos entre Andalucía, Zaragoza y Barcelona",
+      "publisher": "Renfe Viajeros",
+      "url": "https://grupo.renfe.com/es/es/sala-de-prensa/noticias/2026/04/renfe-recupera-servicios-ave-granada-malaga-zaragoza-barcelona",
+      "license": "Consulta de la publicación oficial. Se recogen datos de hecho sin reproducir el texto.",
+      "retrieved_on": "2026-12-17",
+      "coverage": "Dos AVE diarios por sentido de Sevilla y uno de cada una de las otras dos cabeceras, Málaga y Granada. Paradas, horas y días según las ediciones de horarios de Renfe.",
+      "file": "raw/renfe/renfe_ave_andalucia_barcelona_2026_2026-12-17.json"
+    },
+    {
+      "id": "adif-av-canones-2026",
+      "name": "Cánones de Adif Alta Velocidad desde el 1 de diciembre de 2026",
+      "publisher": "Adif Alta Velocidad",
+      "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-25162",
+      "license": "Disposición oficial publicada en el BOE, artículo 13 de la Ley de Propiedad Intelectual.",
+      "retrieved_on": "2026-12-17",
+      "coverage": "Las líneas 068 de Vallecas a Los Gavilanes y 024 de Yeles a Blancales figuran completas, con sus dos dependencias.",
+      "notes": "Resolución de 27 de noviembre de 2026, BOE-A-2026-25162. Sustituye la referencia de 2025 para los dos enlaces.",
+      "file": "raw/adif/reglamento_canones_av_2026_2026-12-17.json"
     }
   ]
 }

@@ -369,6 +369,7 @@ def test_snapshot_alternatives_add_up_with_the_counts_of_each_line(
         "barcelona-sants-franca",
         "sant-vicenc-vilafranca",
         "hospitalet-sants",
+        "enlace-perales-del-rio",
     ]
     coverage = _read("coverage.json")
     assert str(exported.date) == coverage["reference_date"]
@@ -395,6 +396,9 @@ def test_snapshot_alternatives_add_up_with_the_counts_of_each_line(
         curve = _of(exported.segments, "enlace-blancales-yeles:bif-blancales:bif-yeles")
         assert curve.trains == curve.with_alternative == 2
         assert curve.by_operator == {"renfe": 2}
+        perales = _of(exported.segments, "enlace-perales-del-rio:bif-vallecas-av:bif-los-gavilanes")
+        assert perales.trains == perales.with_alternative == 8
+        assert perales.by_operator == {"renfe": 8}
         # El 18096 entra en Tortosa antes de seguir a Barcelona. No se le ofrece un
         # recorrido de València a Sant Vicenç que se salte la inversión de marcha.
         costa = [s for s in exported.segments if s.segment_id.startswith("tarragona-barcelona:")]
