@@ -639,7 +639,7 @@ class SharedSection(BaseModel):
 
 
 class ConfirmedDeparture(BaseModel):
-    """Salida de una parada intermedia cotejada con otro cuadro en la misma fecha."""
+    """Salida cotejada con otro cuadro y, cuando consta, la hora de llegada."""
 
     model_config = ConfigDict(extra="forbid")
     stop_id: str = Field(min_length=1)
@@ -647,10 +647,19 @@ class ConfirmedDeparture(BaseModel):
     original_s: int = Field(ge=0)
     departure_s: int = Field(ge=0)
 
+    confirmed_arrival_s: int | None = Field(default=None, ge=0)
+    at_origin: bool = False
+
     @model_validator(mode="after")
     def _consistent(self) -> ConfirmedDeparture:
+        llegada = self.arrival_s if self.confirmed_arrival_s is None else self.confirmed_arrival_s
         if (
-            self.arrival_s > min(self.original_s, self.departure_s)
+            self.arrival_s > self.original_s
+            or llegada > self.departure_s
+            or (
+                self.at_origin
+                and (self.arrival_s != self.original_s or llegada != self.departure_s)
+            )
             or self.original_s == self.departure_s
         ):
             raise ValueError("salida confirmada incoherente")

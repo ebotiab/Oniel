@@ -2093,6 +2093,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
     )
     assert {s["id"] for s in cov["sources"]} >= {
         "renfe-gtfs-av-ld-md",
+        "renfe-regionales-2026-12-17",
         "osm-relation-1254828",
         "osm-relation-18368327",
         "osm-relation-11351144",
@@ -2224,6 +2225,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
             + 4  # dependencias, aviso y cuadros de la R13 y la R14
             + 4  # dependencias de Zaragoza y Caspe, aviso de Móra y dos cuadros de la R15
             + 2  # dependencias de Tardienta y recuperación del horario de Huesca
+            + 1  # el calendario regional del 17 de diciembre, con lanzaderas en enero
         )
     )
     assert sum(s["id"] == "adif-tramos-v68" for s in cov["sources"]) == 1

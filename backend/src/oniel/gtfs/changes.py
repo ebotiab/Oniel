@@ -200,10 +200,19 @@ def _confirm_departure(trip: GtfsTrip, departure: ConfirmedDeparture) -> None:
     """Una única llamada con las dos horas originales. El resto del viaje no cambia."""
     calls = trip.stop_times
     matches = [i for i, c in enumerate(calls) if c.stop_id == departure.stop_id]
-    if len(matches) != 1 or matches[0] in (0, len(calls) - 1):
+    if (
+        len(matches) != 1
+        or matches[0] == len(calls) - 1
+        or (matches[0] == 0) != departure.at_origin
+    ):
         raise ValueError(f"Revisar la parada de la salida de {trip.trip_id}")
     i = matches[0]
     current = calls[i]
+    arrival = departure.confirmed_arrival_s
+    if arrival is None:
+        arrival = current.arrival_s
+    if i and arrival <= calls[i - 1].departure_s:
+        raise ValueError(f"Horario incompatible con la parada anterior de {trip.trip_id}")
     if (current.arrival_s, current.departure_s) != (
         departure.arrival_s,
         departure.original_s,
@@ -212,7 +221,7 @@ def _confirm_departure(trip: GtfsTrip, departure: ConfirmedDeparture) -> None:
     # Al separar el calendario las variantes pueden compartir la lista de paradas.
     trip.stop_times = [
         *calls[:i],
-        replace(current, departure_s=departure.departure_s),
+        replace(current, arrival_s=arrival, departure_s=departure.departure_s),
         *calls[i + 1 :],
     ]
 
