@@ -1,0 +1,32 @@
+{
+  "commit": "885bd503c4fd944339aad981d6fcb26eb625f9dc",
+  "prueba": "En el visor publicado se tomaron tres muestras seguidas tras abrir el esquema de Valladolid a Burgos por Venta de Baños. En cada una se comprobaron al menos 950 píxeles de la tinta oscura de la vía, distribuidos en al menos 12 franjas horizontales y 13 verticales del lienzo. Los tiempos incluyen la carga del mapa base y la captura de la pantalla en la máquina de prueba.",
+  "equipos": [
+    {
+      "vista": "movil",
+      "ruta": "/linea/valladolid-burgos",
+      "comprobado": "2026-12-17T19:08:13.426Z",
+      "ancho": 413,
+      "alto": 839,
+      "muestras_ms": [
+        23150,
+        23825,
+        24450
+      ],
+      "errores": 0
+    },
+    {
+      "vista": "escritorio",
+      "ruta": "/linea/valladolid-burgos",
+      "comprobado": "2026-12-17T19:08:26.429Z",
+      "ancho": 1440,
+      "alto": 900,
+      "muestras_ms": [
+        10885,
+        11913,
+        12690
+      ],
+      "errores": 0
+    }
+  ]
+}

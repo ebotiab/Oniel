@@ -1,0 +1,181 @@
+{
+  "commit": "885bd503c4fd944339aad981d6fcb26eb625f9dc",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-17T20:07:17+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-17T19:10:11.004Z",
+    "fin": "2026-12-17T19:11:13.497Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 2305,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/valladolid-burgos",
+        "identificador": "esquema",
+        "t": 3669,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/venta-de-banos-palencia",
+        "identificador": "esquema",
+        "t": 1102,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/ramal-magaz",
+        "identificador": "esquema",
+        "t": 1402,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/ramal-magaz:bif-villamuriel-de-cerrato:magaz",
+        "identificador": "lista-servicios",
+        "t": 4708,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/valladolid-burgos:venta-de-banos:magaz",
+        "identificador": "lista-servicios",
+        "t": 4862,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/venta-de-banos-palencia:palencia-arroyo-de-villalobon:palencia",
+        "identificador": "lista-servicios",
+        "t": 4696,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/valladolid-campo-grande/burgos-rosa-manzano",
+        "identificador": "recorrido",
+        "t": 1653,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/burgos-rosa-manzano/valladolid-campo-grande",
+        "identificador": "recorrido",
+        "t": 2234,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/ramal-magaz:bif-villamuriel-de-cerrato:magaz/cierre/2026-12-18/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 6118,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 5,
+      "tiles.openfreemap.org net::ERR_ABORTED": 32
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 121
+  },
+  "movil": {
+    "inicio": "2026-12-17T19:11:13.796Z",
+    "fin": "2026-12-17T19:12:10.241Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1140,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/valladolid-burgos",
+        "identificador": "esquema",
+        "t": 2158,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/venta-de-banos-palencia",
+        "identificador": "esquema",
+        "t": 2131,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/ramal-magaz",
+        "identificador": "esquema",
+        "t": 1056,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/ramal-magaz:bif-villamuriel-de-cerrato:magaz",
+        "identificador": "lista-servicios",
+        "t": 5251,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/valladolid-burgos:venta-de-banos:magaz",
+        "identificador": "lista-servicios",
+        "t": 4128,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/venta-de-banos-palencia:palencia-arroyo-de-villalobon:palencia",
+        "identificador": "lista-servicios",
+        "t": 4846,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/valladolid-campo-grande/burgos-rosa-manzano",
+        "identificador": "recorrido",
+        "t": 1173,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/burgos-rosa-manzano/valladolid-campo-grande",
+        "identificador": "recorrido",
+        "t": 968,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/ramal-magaz:bif-villamuriel-de-cerrato:magaz/cierre/2026-12-18/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 4070,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "oniel.vercel.app net::ERR_ABORTED": 5,
+      "tiles.openfreemap.org net::ERR_ABORTED": 5
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 100
+  }
+}
