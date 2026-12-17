@@ -1,0 +1,168 @@
+{
+  "commit": "5fe1d557885d3df608e5a4a5e301b29ab232587d",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-17T16:51:49+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-17T15:53:11.339Z",
+    "fin": "2026-12-17T15:53:56.332Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 772,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/enlace-pasillo-verde",
+        "identificador": "esquema",
+        "t": 967,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/enlace-pasillo-verde:madrid-principe-pio:paso-piramides",
+        "identificador": "lista-servicios",
+        "t": 5075,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/enlace-pasillo-verde:bif-santa-catalina-pasillo-verde:madrid-puerta-de-atocha",
+        "identificador": "lista-servicios",
+        "t": 5991,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/madrid-principe-pio/madrid-chamartin",
+        "identificador": "recorrido",
+        "t": 817,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/madrid-chamartin/madrid-principe-pio",
+        "identificador": "recorrido",
+        "t": 826,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/madrid-principe-pio/aranjuez",
+        "identificador": "recorrido",
+        "t": 825,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/ourense/alicante-terminal",
+        "identificador": "recorrido",
+        "t": 1429,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/enlace-pasillo-verde:madrid-principe-pio:paso-piramides/cierre/2026-12-18/07:40-08:00",
+        "identificador": "sim-resultado",
+        "t": 6364,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 60,
+      "tiles.openfreemap.org net::ERR_ABORTED": 14,
+      "oniel.vercel.app net::ERR_ABORTED": 1
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 75
+  },
+  "movil": {
+    "inicio": "2026-12-17T15:53:56.531Z",
+    "fin": "2026-12-17T15:54:30.416Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1587,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/enlace-pasillo-verde",
+        "identificador": "esquema",
+        "t": 1674,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/enlace-pasillo-verde:madrid-principe-pio:paso-piramides",
+        "identificador": "lista-servicios",
+        "t": 2183,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/enlace-pasillo-verde:bif-santa-catalina-pasillo-verde:madrid-puerta-de-atocha",
+        "identificador": "lista-servicios",
+        "t": 4522,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/madrid-principe-pio/madrid-chamartin",
+        "identificador": "recorrido",
+        "t": 1246,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/madrid-chamartin/madrid-principe-pio",
+        "identificador": "recorrido",
+        "t": 991,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/madrid-principe-pio/aranjuez",
+        "identificador": "recorrido",
+        "t": 1036,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/ourense/alicante-terminal",
+        "identificador": "recorrido",
+        "t": 1024,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/enlace-pasillo-verde:madrid-principe-pio:paso-piramides/cierre/2026-12-18/07:40-08:00",
+        "identificador": "sim-resultado",
+        "t": 5275,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 47,
+      "tiles.openfreemap.org net::ERR_ABORTED": 7
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 61
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "commit": "5fe1d557885d3df608e5a4a5e301b29ab232587d",
+  "prueba": "En el visor publicado se tomaron tres muestras seguidas tras abrir el esquema del Pasillo Verde. En cada una se comprobaron al menos 950 píxeles de la tinta oscura de la vía, distribuidos en al menos 12 franjas horizontales y 13 verticales del lienzo. Los tiempos incluyen la carga del mapa base y la captura de la pantalla en la máquina de prueba.",
+  "equipos": [
+    {
+      "vista": "movil",
+      "ruta": "/linea/enlace-pasillo-verde",
+      "comprobado": "2026-12-17T15:54:44.388Z",
+      "ancho": 413,
+      "alto": 839,
+      "muestras_ms": [
+        9442,
+        9954,
+        10607
+      ],
+      "errores": 0
+    },
+    {
+      "vista": "escritorio",
+      "ruta": "/linea/enlace-pasillo-verde",
+      "comprobado": "2026-12-17T15:54:52.198Z",
+      "ancho": 1440,
+      "alto": 900,
+      "muestras_ms": [
+        6101,
+        6993,
+        7619
+      ],
+      "errores": 0
+    }
+  ]
+}

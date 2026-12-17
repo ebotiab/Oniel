@@ -1,0 +1,208 @@
+{
+  "commit": "5fe1d557885d3df608e5a4a5e301b29ab232587d",
+  "consultado": "2026-12-17T15:53:11.211Z",
+  "dias": [
+    {
+      "date": "2026-12-16",
+      "numeros": [
+        "17100",
+        "17106"
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "numeros": [
+        "17100",
+        "17106"
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "numeros": [
+        "17100",
+        "17106"
+      ]
+    },
+    {
+      "date": "2026-12-19",
+      "numeros": []
+    },
+    {
+      "date": "2026-12-24",
+      "numeros": [
+        "17100",
+        "17106"
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "numeros": []
+    },
+    {
+      "date": "2026-12-31",
+      "numeros": [
+        "17100",
+        "17106"
+      ]
+    },
+    {
+      "date": "2027-01-01",
+      "numeros": []
+    },
+    {
+      "date": "2027-01-06",
+      "numeros": []
+    },
+    {
+      "date": "2027-01-07",
+      "numeros": [
+        "17100",
+        "17106"
+      ]
+    },
+    {
+      "date": "2027-01-22",
+      "numeros": [
+        "17100",
+        "17106"
+      ]
+    },
+    {
+      "date": "2027-01-24",
+      "numeros": []
+    }
+  ],
+  "cierres": [
+    {
+      "segment_id": "enlace-pasillo-verde:madrid-principe-pio:paso-piramides",
+      "date": "2026-12-18",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [
+        "17100",
+        "17106"
+      ]
+    },
+    {
+      "segment_id": "enlace-pasillo-verde:paso-piramides:bif-santa-catalina-pasillo-verde",
+      "date": "2026-12-18",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [
+        "17100",
+        "17106"
+      ]
+    },
+    {
+      "segment_id": "enlace-pasillo-verde:bif-santa-catalina-pasillo-verde:madrid-puerta-de-atocha",
+      "date": "2026-12-18",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [
+        "17100",
+        "17106"
+      ]
+    },
+    {
+      "segment_id": "enlace-pasillo-verde:madrid-principe-pio:paso-piramides",
+      "date": "2026-12-18",
+      "start": "07:40",
+      "end": "08:00",
+      "trenes": [
+        "17106"
+      ]
+    },
+    {
+      "segment_id": "enlace-pasillo-verde:madrid-principe-pio:paso-piramides",
+      "date": "2026-12-18",
+      "start": "08:09",
+      "end": "08:30",
+      "trenes": [
+        "17100"
+      ]
+    },
+    {
+      "segment_id": "enlace-pasillo-verde:bif-santa-catalina-pasillo-verde:madrid-puerta-de-atocha",
+      "date": "2026-12-25",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": []
+    }
+  ],
+  "rutas": [
+    {
+      "from": "madrid-principe-pio",
+      "to": "madrid-puerta-de-atocha",
+      "km": 7.4,
+      "inversiones": [],
+      "tramos": [
+        "enlace-pasillo-verde:madrid-principe-pio:paso-piramides",
+        "enlace-pasillo-verde:paso-piramides:bif-santa-catalina-pasillo-verde",
+        "enlace-pasillo-verde:bif-santa-catalina-pasillo-verde:madrid-puerta-de-atocha"
+      ],
+      "nodos": [
+        "madrid-principe-pio",
+        "paso-piramides",
+        "bif-santa-catalina-pasillo-verde",
+        "madrid-puerta-de-atocha"
+      ]
+    },
+    {
+      "from": "madrid-puerta-de-atocha",
+      "to": "madrid-principe-pio",
+      "km": 7.4,
+      "inversiones": [],
+      "tramos": [
+        "enlace-pasillo-verde:bif-santa-catalina-pasillo-verde:madrid-puerta-de-atocha",
+        "enlace-pasillo-verde:paso-piramides:bif-santa-catalina-pasillo-verde",
+        "enlace-pasillo-verde:madrid-principe-pio:paso-piramides"
+      ],
+      "nodos": [
+        "madrid-puerta-de-atocha",
+        "bif-santa-catalina-pasillo-verde",
+        "paso-piramides",
+        "madrid-principe-pio"
+      ]
+    },
+    {
+      "from": "madrid-principe-pio",
+      "to": "madrid-chamartin",
+      "km": 15,
+      "inversiones": []
+    },
+    {
+      "from": "madrid-chamartin",
+      "to": "madrid-principe-pio",
+      "km": 15,
+      "inversiones": []
+    },
+    {
+      "from": "madrid-principe-pio",
+      "to": "aranjuez",
+      "km": 55.5,
+      "inversiones": [
+        "madrid-puerta-de-atocha"
+      ]
+    },
+    {
+      "from": "aranjuez",
+      "to": "madrid-principe-pio",
+      "km": 55.5,
+      "inversiones": [
+        "madrid-puerta-de-atocha"
+      ]
+    },
+    {
+      "from": "ourense",
+      "to": "alicante-terminal",
+      "km": 947.5,
+      "inversiones": []
+    },
+    {
+      "from": "alicante-terminal",
+      "to": "ourense",
+      "km": 947.5,
+      "inversiones": []
+    }
+  ]
+}
