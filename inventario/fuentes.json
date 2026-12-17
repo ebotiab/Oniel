@@ -2718,5 +2718,13 @@
     "consulta": "2026-12-17T17:19:46+01:00",
     "sha256": "47327d5b4e8900ca614cb14f2dea4a35386c23eed732bed6fb3ecbc82c1f2a1d",
     "licencia": "Consulta de hechos. No se redistribuye el documento."
+  },
+  "soria-2026-12-17": {
+    "autor": "Renfe",
+    "uso": "Comprobación de la suspensión del servicio entre Madrid y Soria. El corte está en el acceso entre Guadalajara y Torralba.",
+    "origen": "https://grupo.renfe.com/es/es/sala-de-prensa/avisos/2025/abril/pat-soria-madrid",
+    "consulta": "2026-12-17T16:10:07+01:00",
+    "sha256": "316d7e685c12f70f71a8951ee4f3ded49366c1e652ca1f490e44f668807ac2d8",
+    "licencia": "Solo consulta. No se redistribuye el documento."
   }
 }
