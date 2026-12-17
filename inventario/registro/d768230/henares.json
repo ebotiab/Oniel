@@ -1,0 +1,492 @@
+{
+  "commit": "d76823000519464959ea63d295b756655f3b435b",
+  "consultado": "2026-12-17T17:45:59.347Z",
+  "dias": [
+    {
+      "date": "2026-11-09",
+      "sid": "madrid-guadalajara:madrid-chamartin:hortaleza",
+      "interrumpidos": 6,
+      "pasos": 0
+    },
+    {
+      "date": "2026-11-13",
+      "sid": "madrid-guadalajara:hortaleza:odonnell",
+      "interrumpidos": 6,
+      "pasos": 0
+    },
+    {
+      "date": "2026-11-17",
+      "sid": "madrid-guadalajara:odonnell:san-fernando-de-henares",
+      "interrumpidos": 6,
+      "pasos": 0
+    },
+    {
+      "date": "2026-12-16",
+      "sid": "madrid-guadalajara:san-fernando-de-henares:torrejon-de-ardoz",
+      "interrumpidos": 6,
+      "pasos": 0
+    },
+    {
+      "date": "2026-12-17",
+      "sid": "madrid-guadalajara:torrejon-de-ardoz:alcala-de-henares",
+      "interrumpidos": 6,
+      "pasos": 0
+    },
+    {
+      "date": "2026-12-18",
+      "sid": "madrid-guadalajara:alcala-de-henares:guadalajara",
+      "interrumpidos": 6,
+      "pasos": 0
+    },
+    {
+      "date": "2026-12-19",
+      "sid": "madrid-guadalajara:madrid-chamartin:hortaleza",
+      "interrumpidos": 6,
+      "pasos": 0
+    },
+    {
+      "date": "2026-12-25",
+      "sid": "madrid-guadalajara:hortaleza:odonnell",
+      "interrumpidos": 6,
+      "pasos": 0
+    },
+    {
+      "date": "2027-01-03",
+      "sid": "madrid-guadalajara:odonnell:san-fernando-de-henares",
+      "interrumpidos": 6,
+      "pasos": 0
+    },
+    {
+      "date": "2027-01-06",
+      "sid": "madrid-guadalajara:san-fernando-de-henares:torrejon-de-ardoz",
+      "interrumpidos": 6,
+      "pasos": 0
+    },
+    {
+      "date": "2027-01-15",
+      "sid": "madrid-guadalajara:torrejon-de-ardoz:alcala-de-henares",
+      "interrumpidos": 6,
+      "pasos": 0
+    },
+    {
+      "date": "2027-01-24",
+      "sid": "madrid-guadalajara:alcala-de-henares:guadalajara",
+      "interrumpidos": 6,
+      "pasos": 0
+    }
+  ],
+  "cierres": [
+    {
+      "segment_id": "madrid-guadalajara:madrid-chamartin:hortaleza",
+      "date": "2026-12-18",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": 0,
+      "cortado": true
+    },
+    {
+      "segment_id": "madrid-guadalajara:hortaleza:odonnell",
+      "date": "2026-12-18",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": 0,
+      "cortado": true
+    },
+    {
+      "segment_id": "madrid-guadalajara:odonnell:san-fernando-de-henares",
+      "date": "2026-12-18",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": 0,
+      "cortado": true
+    },
+    {
+      "segment_id": "madrid-guadalajara:san-fernando-de-henares:torrejon-de-ardoz",
+      "date": "2026-12-18",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": 0,
+      "cortado": true
+    },
+    {
+      "segment_id": "madrid-guadalajara:torrejon-de-ardoz:alcala-de-henares",
+      "date": "2026-12-18",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": 0,
+      "cortado": true
+    },
+    {
+      "segment_id": "madrid-guadalajara:alcala-de-henares:guadalajara",
+      "date": "2026-12-18",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": 0,
+      "cortado": true
+    }
+  ],
+  "rutas": [
+    {
+      "from": "madrid-chamartin",
+      "to": "guadalajara",
+      "km": 54.3,
+      "nodos": [
+        "madrid-chamartin",
+        "hortaleza",
+        "odonnell",
+        "san-fernando-de-henares",
+        "torrejon-de-ardoz",
+        "alcala-de-henares",
+        "guadalajara"
+      ],
+      "cortes": [
+        "henares-servicio-2025-04-01"
+      ]
+    },
+    {
+      "from": "guadalajara",
+      "to": "madrid-chamartin",
+      "km": 54.3,
+      "nodos": [
+        "guadalajara",
+        "alcala-de-henares",
+        "torrejon-de-ardoz",
+        "san-fernando-de-henares",
+        "odonnell",
+        "hortaleza",
+        "madrid-chamartin"
+      ],
+      "cortes": [
+        "henares-servicio-2025-04-01"
+      ]
+    },
+    {
+      "from": "madrid-chamartin",
+      "to": "casetas",
+      "km": 322.7,
+      "nodos": [
+        "madrid-chamartin",
+        "hortaleza",
+        "odonnell",
+        "san-fernando-de-henares",
+        "torrejon-de-ardoz",
+        "alcala-de-henares",
+        "guadalajara",
+        "yunquera-de-henares",
+        "humanes-de-mohernando",
+        "espinosa-de-henares",
+        "carrascosa-de-henares",
+        "jadraque",
+        "matillas",
+        "baides",
+        "siguenza",
+        "aguja-torralba",
+        "medinaceli",
+        "arcos-de-jalon",
+        "santa-maria-de-huerta",
+        "monreal-de-ariza",
+        "ariza",
+        "cetina",
+        "alhama-de-aragon",
+        "bubierca",
+        "ateca",
+        "terrer",
+        "calatayud",
+        "embid-de-jalon",
+        "paracuellos-savinan",
+        "savinan",
+        "mores",
+        "purroy",
+        "morata-de-jalon",
+        "ricla-la-almunia",
+        "calatorao",
+        "salillas-de-jalon",
+        "epila",
+        "rueda-de-jalon-lumpiaque",
+        "plasencia-de-jalon",
+        "aguja-plasencia-de-jalon",
+        "grisen",
+        "casetas"
+      ],
+      "cortes": [
+        "jalon-servicio-2025-04-01",
+        "henares-servicio-2025-04-01"
+      ]
+    },
+    {
+      "from": "casetas",
+      "to": "madrid-chamartin",
+      "km": 322.7,
+      "nodos": [
+        "casetas",
+        "grisen",
+        "aguja-plasencia-de-jalon",
+        "plasencia-de-jalon",
+        "rueda-de-jalon-lumpiaque",
+        "epila",
+        "salillas-de-jalon",
+        "calatorao",
+        "ricla-la-almunia",
+        "morata-de-jalon",
+        "purroy",
+        "mores",
+        "savinan",
+        "paracuellos-savinan",
+        "embid-de-jalon",
+        "calatayud",
+        "terrer",
+        "ateca",
+        "bubierca",
+        "alhama-de-aragon",
+        "cetina",
+        "ariza",
+        "monreal-de-ariza",
+        "santa-maria-de-huerta",
+        "arcos-de-jalon",
+        "medinaceli",
+        "aguja-torralba",
+        "siguenza",
+        "baides",
+        "matillas",
+        "jadraque",
+        "carrascosa-de-henares",
+        "espinosa-de-henares",
+        "humanes-de-mohernando",
+        "yunquera-de-henares",
+        "guadalajara",
+        "alcala-de-henares",
+        "torrejon-de-ardoz",
+        "san-fernando-de-henares",
+        "odonnell",
+        "hortaleza",
+        "madrid-chamartin"
+      ],
+      "cortes": [
+        "jalon-servicio-2025-04-01",
+        "henares-servicio-2025-04-01"
+      ]
+    },
+    {
+      "from": "madrid-chamartin",
+      "to": "zaragoza-delicias",
+      "km": 334.2,
+      "nodos": [
+        "madrid-chamartin",
+        "hortaleza",
+        "odonnell",
+        "san-fernando-de-henares",
+        "torrejon-de-ardoz",
+        "alcala-de-henares",
+        "guadalajara",
+        "yunquera-de-henares",
+        "humanes-de-mohernando",
+        "espinosa-de-henares",
+        "carrascosa-de-henares",
+        "jadraque",
+        "matillas",
+        "baides",
+        "siguenza",
+        "aguja-torralba",
+        "medinaceli",
+        "arcos-de-jalon",
+        "santa-maria-de-huerta",
+        "monreal-de-ariza",
+        "ariza",
+        "cetina",
+        "alhama-de-aragon",
+        "bubierca",
+        "ateca",
+        "terrer",
+        "calatayud",
+        "embid-de-jalon",
+        "paracuellos-savinan",
+        "savinan",
+        "mores",
+        "purroy",
+        "morata-de-jalon",
+        "ricla-la-almunia",
+        "calatorao",
+        "salillas-de-jalon",
+        "epila",
+        "rueda-de-jalon-lumpiaque",
+        "plasencia-de-jalon",
+        "aguja-plasencia-de-jalon",
+        "grisen",
+        "casetas",
+        "utebo",
+        "aguja-cim-zaragoza",
+        "zaragoza-delicias"
+      ],
+      "cortes": [
+        "jalon-servicio-2025-04-01",
+        "henares-servicio-2025-04-01"
+      ]
+    },
+    {
+      "from": "zaragoza-delicias",
+      "to": "madrid-chamartin",
+      "km": 334.2,
+      "nodos": [
+        "zaragoza-delicias",
+        "aguja-cim-zaragoza",
+        "utebo",
+        "casetas",
+        "grisen",
+        "aguja-plasencia-de-jalon",
+        "plasencia-de-jalon",
+        "rueda-de-jalon-lumpiaque",
+        "epila",
+        "salillas-de-jalon",
+        "calatorao",
+        "ricla-la-almunia",
+        "morata-de-jalon",
+        "purroy",
+        "mores",
+        "savinan",
+        "paracuellos-savinan",
+        "embid-de-jalon",
+        "calatayud",
+        "terrer",
+        "ateca",
+        "bubierca",
+        "alhama-de-aragon",
+        "cetina",
+        "ariza",
+        "monreal-de-ariza",
+        "santa-maria-de-huerta",
+        "arcos-de-jalon",
+        "medinaceli",
+        "aguja-torralba",
+        "siguenza",
+        "baides",
+        "matillas",
+        "jadraque",
+        "carrascosa-de-henares",
+        "espinosa-de-henares",
+        "humanes-de-mohernando",
+        "yunquera-de-henares",
+        "guadalajara",
+        "alcala-de-henares",
+        "torrejon-de-ardoz",
+        "san-fernando-de-henares",
+        "odonnell",
+        "hortaleza",
+        "madrid-chamartin"
+      ],
+      "cortes": [
+        "jalon-servicio-2025-04-01",
+        "henares-servicio-2025-04-01"
+      ]
+    },
+    {
+      "from": "alcala-de-henares",
+      "to": "casetas",
+      "km": 291.7,
+      "nodos": [
+        "alcala-de-henares",
+        "guadalajara",
+        "yunquera-de-henares",
+        "humanes-de-mohernando",
+        "espinosa-de-henares",
+        "carrascosa-de-henares",
+        "jadraque",
+        "matillas",
+        "baides",
+        "siguenza",
+        "aguja-torralba",
+        "medinaceli",
+        "arcos-de-jalon",
+        "santa-maria-de-huerta",
+        "monreal-de-ariza",
+        "ariza",
+        "cetina",
+        "alhama-de-aragon",
+        "bubierca",
+        "ateca",
+        "terrer",
+        "calatayud",
+        "embid-de-jalon",
+        "paracuellos-savinan",
+        "savinan",
+        "mores",
+        "purroy",
+        "morata-de-jalon",
+        "ricla-la-almunia",
+        "calatorao",
+        "salillas-de-jalon",
+        "epila",
+        "rueda-de-jalon-lumpiaque",
+        "plasencia-de-jalon",
+        "aguja-plasencia-de-jalon",
+        "grisen",
+        "casetas"
+      ],
+      "cortes": [
+        "jalon-servicio-2025-04-01",
+        "henares-servicio-2025-04-01"
+      ]
+    },
+    {
+      "from": "casetas",
+      "to": "alcala-de-henares",
+      "km": 291.7,
+      "nodos": [
+        "casetas",
+        "grisen",
+        "aguja-plasencia-de-jalon",
+        "plasencia-de-jalon",
+        "rueda-de-jalon-lumpiaque",
+        "epila",
+        "salillas-de-jalon",
+        "calatorao",
+        "ricla-la-almunia",
+        "morata-de-jalon",
+        "purroy",
+        "mores",
+        "savinan",
+        "paracuellos-savinan",
+        "embid-de-jalon",
+        "calatayud",
+        "terrer",
+        "ateca",
+        "bubierca",
+        "alhama-de-aragon",
+        "cetina",
+        "ariza",
+        "monreal-de-ariza",
+        "santa-maria-de-huerta",
+        "arcos-de-jalon",
+        "medinaceli",
+        "aguja-torralba",
+        "siguenza",
+        "baides",
+        "matillas",
+        "jadraque",
+        "carrascosa-de-henares",
+        "espinosa-de-henares",
+        "humanes-de-mohernando",
+        "yunquera-de-henares",
+        "guadalajara",
+        "alcala-de-henares"
+      ],
+      "cortes": [
+        "jalon-servicio-2025-04-01",
+        "henares-servicio-2025-04-01"
+      ]
+    }
+  ],
+  "compartidos": [
+    [
+      "zaragoza-castejon-logrono:zaragoza-delicias:aguja-cim-zaragoza",
+      24
+    ],
+    [
+      "zaragoza-castejon-logrono:aguja-cim-zaragoza:utebo",
+      31
+    ],
+    [
+      "zaragoza-castejon-logrono:utebo:casetas",
+      31
+    ]
+  ]
+}

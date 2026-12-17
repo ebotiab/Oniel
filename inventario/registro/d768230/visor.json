@@ -1,0 +1,139 @@
+{
+  "commit": "d76823000519464959ea63d295b756655f3b435b",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-17T18:44:00+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-17T17:45:59.881Z",
+    "fin": "2026-12-17T17:46:47.724Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1409,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/madrid-guadalajara",
+        "identificador": "esquema",
+        "t": 2207,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/madrid-guadalajara:alcala-de-henares:guadalajara",
+        "identificador": "interrupcion",
+        "t": 4721,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/madrid-guadalajara:madrid-chamartin:hortaleza",
+        "identificador": "interrupcion",
+        "t": 1696,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/madrid-chamartin/guadalajara",
+        "identificador": "recorrido",
+        "t": 1105,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/guadalajara/madrid-chamartin",
+        "identificador": "recorrido",
+        "t": 2095,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/madrid-guadalajara:madrid-chamartin:hortaleza/cierre/2026-12-18/00:00-23:59",
+        "identificador": "sim-resultado-interrumpido",
+        "t": 4660,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 23,
+      "tiles.openfreemap.org net::ERR_ABORTED": 3
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 93
+  },
+  "movil": {
+    "inicio": "2026-12-17T17:46:47.829Z",
+    "fin": "2026-12-17T17:47:34.585Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 965,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/madrid-guadalajara",
+        "identificador": "esquema",
+        "t": 1387,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/madrid-guadalajara:alcala-de-henares:guadalajara",
+        "identificador": "interrupcion",
+        "t": 2573,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/madrid-guadalajara:madrid-chamartin:hortaleza",
+        "identificador": "interrupcion",
+        "t": 1102,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/madrid-chamartin/guadalajara",
+        "identificador": "recorrido",
+        "t": 1780,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/guadalajara/madrid-chamartin",
+        "identificador": "recorrido",
+        "t": 1261,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/madrid-guadalajara:madrid-chamartin:hortaleza/cierre/2026-12-18/00:00-23:59",
+        "identificador": "sim-resultado-interrumpido",
+        "t": 9853,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 13,
+      "tiles.openfreemap.org net::ERR_ABORTED": 4
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 85
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "commit": "d76823000519464959ea63d295b756655f3b435b",
+  "prueba": "En el visor publicado se tomaron tres muestras seguidas tras abrir el esquema de Madrid–Guadalajara por Alcalá de Henares. En cada una se comprobaron al menos 950 píxeles de la tinta oscura de la vía, distribuidos en al menos 12 franjas horizontales y 13 verticales del lienzo. Los tiempos incluyen la carga del mapa base y la captura de la pantalla en la máquina de prueba.",
+  "equipos": [
+    {
+      "vista": "movil",
+      "ruta": "/linea/madrid-guadalajara",
+      "comprobado": "2026-12-17T17:46:17.450Z",
+      "ancho": 413,
+      "alto": 839,
+      "muestras_ms": [
+        17885,
+        18474,
+        19200
+      ],
+      "errores": 0
+    },
+    {
+      "vista": "escritorio",
+      "ruta": "/linea/madrid-guadalajara",
+      "comprobado": "2026-12-17T17:46:35.710Z",
+      "ancho": 1440,
+      "alto": 900,
+      "muestras_ms": [
+        15680,
+        16813,
+        17674
+      ],
+      "errores": 0
+    }
+  ]
+}
