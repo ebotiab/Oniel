@@ -7,7 +7,13 @@ from collections.abc import Sequence
 from dataclasses import replace
 
 from oniel.gtfs.reader import GtfsStopTime, GtfsTrip
-from oniel.network.spec import AdditionalCall, ConfirmedDeparture, RailTerminal, TripChange
+from oniel.network.spec import (
+    AdditionalCall,
+    ConfirmedDeparture,
+    RailTerminal,
+    SharedSection,
+    TripChange,
+)
 
 
 def _covers(train: GtfsTrip, connection: GtfsTrip) -> bool:
@@ -22,6 +28,47 @@ def _covers(train: GtfsTrip, connection: GtfsTrip) -> bool:
         if offer != actual:
             return False
     return True
+
+
+def _covers_section(train: GtfsTrip, offer: GtfsTrip, section: SharedSection) -> bool:
+    """El billete de Proximidad puede cubrir solo varias paradas consecutivas.
+
+    Se exige la salida y la llegada que usa el viajero en los extremos.
+    En las paradas intermedias el aviso puede dar solo la hora de salida.
+    """
+    extra = offer.stop_times
+    stops = [s.stop_id for s in train.stop_times]
+    if stops.count(extra[0].stop_id) != 1:
+        return False
+    start = stops.index(extra[0].stop_id)
+    part = train.stop_times[start : start + len(extra)]
+    if [s.stop_id for s in part] != [s.stop_id for s in extra]:
+        return False
+    checked = section.difference is None
+    for i, (a, b) in enumerate(zip(part, extra, strict=True)):
+        if section.difference and b.stop_id == section.difference[0]:
+            _, offered, actual = section.difference
+            if (
+                checked
+                or (b.arrival_s, b.departure_s) != offered
+                or (a.arrival_s, a.departure_s) != actual
+            ):
+                return False
+            checked = True
+            b = replace(b, arrival_s=a.arrival_s, departure_s=a.departure_s)
+        if i and (
+            (
+                a.arrival_s != b.arrival_s
+                and not (i < len(extra) - 1 and b.arrival_s == b.departure_s == a.departure_s)
+            )
+            or (a.drop_off_type == 1 and b.drop_off_type != 1)
+        ):
+            return False
+        if i < len(extra) - 1 and (
+            a.departure_s != b.departure_s or (a.pickup_type == 1 and b.pickup_type != 1)
+        ):
+            return False
+    return checked
 
 
 def _split_period(
@@ -176,6 +223,23 @@ def _rail_terminal(calls: list[GtfsStopTime], number: str, terminal: RailTermina
     El billete mixto puede incluir minutos de enlace en ese punto. Exigir la
     hora original de la edición y conservar solo la hora propia del tren.
     """
+    if terminal.adjacent_stop_id:
+        if number not in terminal.times or any(s.stop_id == terminal.stop_id for s in calls):
+            raise ValueError(f"No se puede añadir el transbordo del tren {number}")
+        adjacent = terminal.adjacent_stop_id
+        starts_at_transfer = calls[0].stop_id == adjacent
+        original, value = terminal.times[number]
+        if starts_at_transfer == (calls[-1].stop_id == adjacent):
+            raise ValueError(f"No se identifica la parada vecina del tren {number}")
+        if starts_at_transfer:
+            if original != calls[0].arrival_s or not 0 <= value < original:
+                raise ValueError(f"Revisar el inicio del tren {number}")
+            calls.insert(0, GtfsStopTime(0, terminal.stop_id, value, value, 0, 1))
+        else:
+            if original != calls[-1].departure_s or value <= original:
+                raise ValueError(f"Revisar el fin del tren {number}")
+            calls.append(GtfsStopTime(0, terminal.stop_id, value, value, 1, 0))
+        return
     starts = calls[0].stop_id == terminal.stop_id
     if starts == (calls[-1].stop_id == terminal.stop_id) or number not in terminal.times:
         raise ValueError(f"No se identifica el extremo del tren {number}")
@@ -228,6 +292,8 @@ def keep_rail(
     """
     seen: set[tuple[str, bool]] = set()
     duplicates: dict[str, str] = {}
+    sections: dict[str, SharedSection] = {}
+    transfers_at: dict[str, str] = {}
     extensions: dict[str, tuple[str, str]] = {}
     transfers: dict[str, tuple[str, str]] = {}
     for change in sorted(changes, key=lambda c: c.period is not None):
@@ -253,6 +319,11 @@ def keep_rail(
                     continue
             if change.same_rail_as:
                 duplicates[code] = change.same_rail_as
+            if change.transfer_stop:
+                transfers_at[code] = change.transfer_stop
+            if change.shared_section:
+                sections[code] = change.shared_section
+                duplicates[code] = change.shared_section.train_number
             if change.road == "todo":
                 del trips[code]
                 continue
@@ -290,12 +361,32 @@ def keep_rail(
             raise ValueError(f"No se puede identificar el tren duplicado de {code}")
         days: set[dt.date] = set()
         for other_id, other in trips.items():
-            if other_id not in duplicates and other.train_number == number and _covers(other, trip):
+            if other_id in duplicates or other.train_number != number:
+                continue
+            if (
+                _covers_section(other, trip, sections[code])
+                if code in sections
+                else _covers(other, trip)
+            ):
                 days.update(dates.get(other.service_id, set()))
         if not dates[trip.service_id].issubset(days):
             raise ValueError(f"El tren de {code} no coincide con {number} en todos sus días")
     for code in duplicates:
         del trips[code]
+
+    # Las ofertas combinadas indican las dos horas en la parada de enlace.
+    # Se cotejan antes de retirar la hora del autobús. El transbordo no
+    # concede acceso al tren si el fichero lo prohibía en esta variante.
+    for code, stop in transfers_at.items():
+        calls = trips[code].stop_times
+        if sum(s.stop_id == stop for s in calls) != 1:
+            raise ValueError(f"Transbordo ausente o repetido en {code}")
+        if calls[0].stop_id == stop:
+            calls[0] = replace(calls[0], arrival_s=calls[0].departure_s, drop_off_type=1)
+        elif calls[-1].stop_id == stop:
+            calls[-1] = replace(calls[-1], departure_s=calls[-1].arrival_s, pickup_type=1)
+        else:
+            raise ValueError(f"El transbordo no coincide con un extremo de {code}")
 
     # Las paradas del cuadro regional se cotejan sobre el tren resultante,
     # después de descartar las ofertas duplicadas y de unir las prolongaciones.

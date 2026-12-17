@@ -155,6 +155,7 @@
     "74200": {"exits": ["bif-huesca"], "via": {"line": "lav-zaragoza-huesca", "node": "bif-huesca"}},
     "50100": {"exits": ["camp-de-tarragona"]},
     "50102": {"exits": ["camp-de-tarragona"]},
+    "50202": {"exits": ["camp-de-tarragona"]},
     "50207": {"exits": ["camp-de-tarragona"]},
     "50300": {"exits": ["camp-de-tarragona"]},
     "60400": {"exits": ["camp-de-tarragona"]},

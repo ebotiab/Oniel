@@ -315,6 +315,8 @@ def read_feed(
     if train_number_field == "route_departure":
         _name_departures(feed, routes)
     for change in trip_changes:
+        if change.terminal and change.terminal.stop_id not in stops:
+            raise ValueError(f"Parada de transbordo desconocida: {change.terminal.stop_id}")
         if change.additional_call and change.additional_call.stop_id not in stops:
             raise ValueError(f"Parada adicional desconocida: {change.additional_call.stop_id}")
     keep_rail(feed.trips, trip_changes, feed.service_dates)

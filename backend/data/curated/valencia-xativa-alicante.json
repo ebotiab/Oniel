@@ -137,6 +137,7 @@
     "94004": {"exits": ["bif-la-encina"], "via": [{"line": "alcazar-albacete", "node": "bif-la-encina"}, {"line": "convencional-madrid-alcazar-cordoba", "node": "alcazar-de-san-juan"}, {"line": "manzanares-ciudad-real", "node": "manzanares"}]},
     "37200": {"exits": ["bif-la-encina"], "via": [{"line": "alcazar-albacete", "node": "bif-la-encina"}, {"line": "convencional-madrid-alcazar-cordoba", "node": "alcazar-de-san-juan"}, {"line": "manzanares-ciudad-real", "node": "manzanares"}]},
     "50102": {"exits": ["bif-la-encina"], "via": [{"line": "alcazar-albacete", "node": "bif-la-encina"}, {"line": "convencional-madrid-alcazar-cordoba", "node": "alcazar-de-san-juan"}]},
+    "50202": {"exits": ["bif-la-encina"], "via": [{"line": "alcazar-albacete", "node": "bif-la-encina"}, {"line": "convencional-madrid-alcazar-cordoba", "node": "alcazar-de-san-juan"}]},
     "50207": {"exits": ["bif-la-encina"], "via": [{"line": "alcazar-albacete", "node": "bif-la-encina"}, {"line": "convencional-madrid-alcazar-cordoba", "node": "alcazar-de-san-juan"}]},
     "50300": {"exits": ["bif-la-encina"], "via": [{"line": "alcazar-albacete", "node": "bif-la-encina"}, {"line": "convencional-madrid-alcazar-cordoba", "node": "alcazar-de-san-juan"}]},
     "50500": {"exits": ["bif-la-encina"], "via": [{"line": "alcazar-albacete", "node": "bif-la-encina"}, {"line": "convencional-madrid-alcazar-cordoba", "node": "alcazar-de-san-juan"}]},

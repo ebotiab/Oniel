@@ -94,12 +94,11 @@ def test_sources_of_the_line_are_registered(jaen_spec: NetworkSpec) -> None:
         assert section.source_id in sources
 
 
-def test_the_filter_selects_the_trains_of_jaen_and_mengibar(
-    feed: GtfsFeed, jaen_spec: NetworkSpec, jaen: BuiltNetwork
+def test_el_archivo_sin_corregir_daria_pasos_por_jaen_durante_las_obras(
+    feed: GtfsFeed, trenes_noviembre: GtfsFeed, jaen_spec: NetworkSpec, jaen: BuiltNetwork
 ) -> None:
-    """Entran los 123 Media Distancia que paran en Jaén o en Mengíbar-Artichuela, y todos recorren
-    la línea entera. Los trozos Linares-Baeza – Mengíbar-Artichuela que trae el fichero ya no son
-    viajes aparte: van dentro del tren al que pertenecen (``oniel.gtfs.variants``)."""
+    """El horario sin separar los transbordos induciría 123 viajes por el ramal."""
+    assert not select_trips_for_spec(trenes_noviembre, jaen_spec)
     nodes = {n.spec.id: LineNode(n.spec.id, n.km, n.lon, n.lat) for n in jaen.nodes}
     segments = [LineSegment(s.id, s.km_from, s.km_to) for s in jaen.segments]
     trips = select_trips_for_spec(feed, jaen_spec)
@@ -127,7 +126,7 @@ def test_the_main_line_reaches_jaen_through_espeluy(conv_spec: NetworkSpec) -> N
         assert mapping.exits == ["espeluy"]
         assert [(leg.line, leg.node) for leg in mapping.via] == [("espeluy-jaen", "espeluy")]
     rules = {r.id: r for r in conv_spec.route_overrides}
-    assert rules["cordoba-jaen-sin-paradas"].consecutive_stop_ids == ["50500", "03100"]
+    assert "cordoba-jaen-sin-paradas" not in rules
     # los trozos Linares-Baeza – Mengíbar-Artichuela van ya dentro de su tren: no hay regla
     assert "linares-baeza-mengibar" not in rules
 
@@ -139,5 +138,9 @@ def test_the_line_has_no_passenger_trains_while_the_main_line_works_last() -> No
     )
     assert (cut.kind, cut.status, cut.line_id) == ("interrupcion", "vigente", "espeluy-jaen")
     assert (cut.from_node, cut.to_node) == ("espeluy", "jaen")
-    assert cut.source_ids[0] == "renfe-nota-md-jaen-madrid-2026-09"
+    assert cut.source_ids[:2] == [
+        "renfe-md-almuradiel-2026-12-17",
+        "renfe-proximidad-cordoba-2026-12-17",
+    ]
+    assert cut.checked_on == dt.date(2026, 12, 17)
     assert cut.active_on(dt.date(2026, 11, 10)) and not cut.active_on(dt.date(2026, 9, 5))

@@ -160,12 +160,16 @@ async def two_datasets(
     from oniel.gtfs.importer import import_gtfs
     from oniel.repo import services_repo
 
+    # El segundo fichero reproduce exactamente el primero salvo el AVE retirado.
+    # Se mantienen los mismos identificadores y cortes en las dos ediciones de la prueba.
+    cambios = next(f.trip_changes for f in load_feeds(SOURCES) if DATA_DIR / f.file == FEED)
     first = await import_gtfs(
         conn,
         FEED,
         SPECS,
         source_id=FEED_SOURCE_ID,
         operator_id=FEED_OPERATOR_ID,
+        trip_changes=cambios,
         data_dir=DATA_DIR,
     )
     segment_id = "lav-madrid-sevilla:ciudad-real:puertollano"
@@ -174,7 +178,12 @@ async def two_datasets(
     newer = tmp_path_factory.mktemp("gtfs") / "google_transit_av_ld_md_2026-11-20.zip"
     feed_without_trip(FEED, newer, removed.id)
     second = await import_gtfs(
-        conn, newer, SPECS, source_id=FEED_SOURCE_ID, operator_id=FEED_OPERATOR_ID
+        conn,
+        newer,
+        SPECS,
+        source_id=FEED_SOURCE_ID,
+        operator_id=FEED_OPERATOR_ID,
+        trip_changes=cambios,
     )
     return {
         "first": first,
@@ -212,7 +221,7 @@ async def test_a_new_file_keeps_the_previous_dataset(
     assert old["source_id"] == new["source_id"] == FEED_SOURCE_ID
     assert old["operator_id"] == new["operator_id"] == FEED_OPERATOR_ID
     assert (old["valid_from"], old["valid_to"]) == (dt.date(2026, 11, 7), dt.date(2027, 9, 29))
-    # el anterior sigue entero y el nuevo tiene un viaje menos; 26 de cada uno son los Media
+    # el anterior sigue entero y el nuevo tiene un viaje menos. En cada edición, 22 son los Media
     # Distancia de la línea de Linares-Baeza a Granada, que no pasan por ninguna otra
     # y 555 más, los de la alta velocidad de Barcelona que no estaban ya en otra línea (571
     # menos los 16 que también recorren la convencional o las líneas de Málaga y Granada), y 13
@@ -239,8 +248,8 @@ async def test_a_new_file_keeps_the_previous_dataset(
     # alta velocidad
     assert (
         await _count(conn, "services", FEED_DATASET_ID)
-        == 727
-        + 26
+        == 607
+        + 22
         + 15
         + 37
         + 555
@@ -255,7 +264,7 @@ async def test_a_new_file_keeps_the_previous_dataset(
         + 33
         + 77
         + 293
-        + 136
+        + 168  # 145 regionales, 13 Alvia y 10 AVE al incorporar Cádiz
         + 114
         + 115
         + 117
@@ -265,7 +274,7 @@ async def test_a_new_file_keeps_the_previous_dataset(
         + 20  # los regionales de Valladolid a Santander
         + 84  # los regionales de Zaragoza a Logroño, Pamplona, Vitoria y Calatayud y los de Logroño a Alfaro
         + 4  # los Intercity de Miranda de Ebro a Bilbao
-        + 32  # los regionales de Sevilla a Huelva y de Huelva a Zafra y Jabugo, y 7 de Córdoba a Sevilla
+        + 42  # regionales en la línea de Huelva que no se cuentan en otras líneas
         + 12  # los regionales de Madrid-Chamartín a Sigüenza, que entran con el túnel de Atocha a Chamartín
         + 6  # los Intercity de Vitoria a San Sebastián que añade Vitoria–Irún
         + 10  # viajes de Albacete hacia Hellín
@@ -273,8 +282,8 @@ async def test_a_new_file_keeps_the_previous_dataset(
     )
     assert (
         await _count(conn, "services", NEWER_ID)
-        == 726
-        + 26
+        == 606
+        + 22
         + 15
         + 37
         + 555
@@ -289,7 +298,7 @@ async def test_a_new_file_keeps_the_previous_dataset(
         + 33
         + 77
         + 293
-        + 136
+        + 168  # 145 regionales, 13 Alvia y 10 AVE al incorporar Cádiz
         + 114
         + 115
         + 117
@@ -299,7 +308,7 @@ async def test_a_new_file_keeps_the_previous_dataset(
         + 20  # los regionales de Valladolid a Santander
         + 84  # los regionales de Zaragoza a Logroño, Pamplona, Vitoria y Calatayud y los de Logroño a Alfaro
         + 4  # los Intercity de Miranda de Ebro a Bilbao
-        + 32  # los regionales de Sevilla a Huelva y de Huelva a Zafra y Jabugo, y 7 de Córdoba a Sevilla
+        + 42  # regionales en la línea de Huelva que no se cuentan en otras líneas
         + 12  # los regionales de Madrid-Chamartín a Sigüenza, que entran con el túnel de Atocha a Chamartín
         + 6  # los Intercity de Vitoria a San Sebastián que añade Vitoria–Irún
         + 10  # viajes de Albacete hacia Hellín
@@ -307,7 +316,7 @@ async def test_a_new_file_keeps_the_previous_dataset(
     )
     # (los 267 de la convencional son los de los trenes de la línea de Extremadura entre
     # Madrid-Atocha Cercanías y la bifurcación Planetario)
-    passes = (4295 + 121) + (1968 + 267 + 523) + (66 + 372) + (226 + 20) + (62 + 18) + (478 + 516)
+    passes = (4295 + 121) + (1165 + 267 + 414) + (66 + 372) + (62 + 6) + (478 + 516)
     passes += (1250 + 68) + 498  # las dos líneas de alta velocidad a Málaga y a Granada
     # la alta velocidad de Barcelona, todos estimados: 6.851 en la línea y 97 y 224 en los
     # baipases de Zaragoza y de Lleida. Eran 7.590 cuando el tren que no para figuraba por la
@@ -331,7 +340,7 @@ async def test_a_new_file_keeps_the_previous_dataset(
     passes += 854 + 288  # Ourense–Santiago, incluido el tramo común hasta la aguja de Conxo
     passes += 2  # los dos pasos de la 842 acreditados el 17 de noviembre
     passes += 3035 + 281  # la de A Coruña a Vigo
-    passes += 1733 + 1081  # la de Sevilla a Cádiz
+    passes += 1463 + 839  # la de Sevilla a Cádiz
     passes += 1094 + 208  # la de Barcelona a Figueres: publicados, de Girona a Figueres-Vilafant
     passes += 2 * 54  # dos tramos de la I001 para los internacionales
     passes += 2 * 42 + 6  # la 620 y la 630
@@ -350,7 +359,7 @@ async def test_a_new_file_keeps_the_previous_dataset(
     passes += 471 + 1515  # la de Zaragoza a Logroño, publicados y estimados
     passes += 192 + 448  # la de Castejón a Pamplona, publicados y estimados
     passes += 18 + 66  # la de Miranda de Ebro a Bilbao, publicados y estimados
-    passes += 48 + 432  # la de Sevilla a Huelva, publicados y estimados
+    passes += 48 + 391  # la de Sevilla a Huelva, publicados y estimados
     # los tres enlaces de #260: Soto de Cerrato, Aljucén a La Garrovilla y el túnel de Madrid
     passes += 6 + 128 + (555 + 423)
     passes += 1427 + 342  # Vitoria–Irún
@@ -465,7 +474,9 @@ async def test_history_compares_the_two_datasets_each_on_its_reference_day(
     assert new.trains == old.trains - 1
     assert new.trains == len(await services_repo.calls_at_node(conn, node_id, REFERENCE))
     # y en un tramo por el que no pasaba, los mismos
-    other = "convencional-madrid-alcazar-cordoba:andujar:villa-del-rio"
+    cerrado = "convencional-madrid-alcazar-cordoba:andujar:villa-del-rio"
+    assert not await services_repo.passes_on_segment(conn, cerrado, REFERENCE)
+    other = "convencional-madrid-alcazar-cordoba:santa-cruz-de-mudela:almuradiel-viso-del-marques"
     assert removed.id not in {
         d.service.id for d in await services_repo.passes_on_segment(conn, other, REFERENCE)
     }
@@ -697,6 +708,7 @@ async def test_importing_the_same_file_again_duplicates_nothing(
         SPECS,
         source_id=FEED_SOURCE_ID,
         operator_id=FEED_OPERATOR_ID,
+        trip_changes=next(f.trip_changes for f in load_feeds(SOURCES) if DATA_DIR / f.file == FEED),
     )
     assert again["dataset"]["id"] == NEWER_ID and again["dataset"]["reused"] is True
     assert await conn.fetchval("SELECT count(*) FROM datasets") == 2
@@ -704,7 +716,7 @@ async def test_importing_the_same_file_again_duplicates_nothing(
     # 409 del final, los de las cuatro líneas de Extremadura
     assert (
         await _count(conn, "services", NEWER_ID)
-        == 767
+        == 643
         + 37
         + 555
         + 8
@@ -718,7 +730,7 @@ async def test_importing_the_same_file_again_duplicates_nothing(
         + 33
         + 77
         + 293
-        + 136
+        + 168  # 145 regionales, 13 Alvia y 10 AVE al incorporar Cádiz
         + 114
         + 115
         + 117
@@ -728,7 +740,7 @@ async def test_importing_the_same_file_again_duplicates_nothing(
         + 20  # los regionales de Valladolid a Santander
         + 84  # los regionales de Zaragoza a Logroño, Pamplona, Vitoria y Calatayud y los de Logroño a Alfaro
         + 4  # los Intercity de Miranda de Ebro a Bilbao
-        + 32  # los regionales de Sevilla a Huelva y de Huelva a Zafra y Jabugo, y 7 de Córdoba a Sevilla
+        + 42  # regionales en la línea de Huelva que no se cuentan en otras líneas
         + 12  # los regionales de Madrid-Chamartín a Sigüenza, que entran con el túnel de Atocha a Chamartín
         + 6  # los Intercity de Vitoria a San Sebastián que añade Vitoria–Irún
         + 10  # viajes de Albacete hacia Hellín
@@ -736,8 +748,8 @@ async def test_importing_the_same_file_again_duplicates_nothing(
     )
     assert (
         await conn.fetchval("SELECT count(*) FROM services")
-        == 768
-        + 767
+        == 644
+        + 643
         + 2
         * (
             37
@@ -753,7 +765,7 @@ async def test_importing_the_same_file_again_duplicates_nothing(
             + 33
             + 77
             + 293
-            + 136
+            + 168  # 145 regionales, 13 Alvia y 10 AVE al incorporar Cádiz
             + 114
             + 115
             + 117
@@ -763,7 +775,7 @@ async def test_importing_the_same_file_again_duplicates_nothing(
             + 20  # los regionales de Valladolid a Santander
             + 84  # los regionales de Zaragoza a Logroño, Pamplona, Vitoria y Calatayud y los de Logroño a Alfaro
             + 4  # los Intercity de Miranda de Ebro a Bilbao
-            + 32  # los regionales de Sevilla a Huelva y de Huelva a Zafra y Jabugo, y 7 de Córdoba a Sevilla
+            + 42  # regionales en la línea de Huelva que no se cuentan en otras líneas
             + 12  # los regionales de Madrid-Chamartín a Sigüenza, que entran con el túnel de Atocha a Chamartín
             + 6  # los Intercity de Vitoria a San Sebastián que añade Vitoria–Irún
             + 10  # viajes de Albacete hacia Hellín
@@ -784,6 +796,9 @@ async def test_import_all_takes_several_files_and_drops_undeclared_datasets(
             file=str(path),
             source_id=FEED_SOURCE_ID,
             operator_id=FEED_OPERATOR_ID,
+            trip_changes=next(
+                f.trip_changes for f in load_feeds(SOURCES) if DATA_DIR / f.file == FEED
+            ),
             retrieved_on=day,
         )
 
@@ -808,7 +823,7 @@ async def test_import_all_takes_several_files_and_drops_undeclared_datasets(
     assert (
         [g["trips_imported"] for g in result["gtfs"]]
         == [
-            768
+            644
             + 37
             + 555
             + 8
@@ -822,7 +837,7 @@ async def test_import_all_takes_several_files_and_drops_undeclared_datasets(
             + 33
             + 77
             + 293
-            + 136
+            + 168  # 145 regionales, 13 Alvia y 10 AVE al incorporar Cádiz
             + 114
             + 115
             + 117
@@ -832,12 +847,12 @@ async def test_import_all_takes_several_files_and_drops_undeclared_datasets(
             + 20  # los regionales de Valladolid a Santander
             + 84  # los regionales de Zaragoza a Logroño, Pamplona, Vitoria y Calatayud y los de Logroño a Alfaro
             + 4  # los Intercity de Miranda de Ebro a Bilbao
-            + 32  # los regionales de Sevilla a Huelva y de Huelva a Zafra y Jabugo, y 7 de Córdoba a Sevilla
+            + 42  # regionales en la línea de Huelva que no se cuentan en otras líneas
             + 12  # los regionales de Madrid-Chamartín a Sigüenza, que entran con el túnel de Atocha a Chamartín
             + 6  # los Intercity de Vitoria a San Sebastián
             + 10  # viajes de Albacete hacia Hellín
             + 19,  # regresos de Cerbère a Portbou
-            767
+            643
             + 37
             + 555
             + 8
@@ -851,7 +866,7 @@ async def test_import_all_takes_several_files_and_drops_undeclared_datasets(
             + 33
             + 77
             + 293
-            + 136
+            + 168  # 145 regionales, 13 Alvia y 10 AVE al incorporar Cádiz
             + 114
             + 115
             + 117
@@ -861,7 +876,7 @@ async def test_import_all_takes_several_files_and_drops_undeclared_datasets(
             + 20  # los regionales de Valladolid a Santander
             + 84  # los regionales de Zaragoza a Logroño, Pamplona, Vitoria y Calatayud y los de Logroño a Alfaro
             + 4  # los Intercity de Miranda de Ebro a Bilbao
-            + 32  # los regionales de Sevilla a Huelva y de Huelva a Zafra y Jabugo, y 7 de Córdoba a Sevilla
+            + 42  # regionales en la línea de Huelva que no se cuentan en otras líneas
             + 12  # los regionales de Madrid-Chamartín a Sigüenza, que entran con el túnel de Atocha a Chamartín
             + 6  # los Intercity de Vitoria a San Sebastián
             + 10  # viajes de Albacete hacia Hellín
@@ -909,7 +924,7 @@ async def test_import_all_takes_several_files_and_drops_undeclared_datasets(
     assert (
         await conn.fetchval("SELECT count(*) FROM services")
         == (
-            768
+            644
             + 37
             + 555
             + 8
@@ -923,7 +938,7 @@ async def test_import_all_takes_several_files_and_drops_undeclared_datasets(
             + 33
             + 77
             + 293
-            + 136
+            + 168  # 145 regionales, 13 Alvia y 10 AVE al incorporar Cádiz
             + 114
             + 115
             + 117
@@ -933,7 +948,7 @@ async def test_import_all_takes_several_files_and_drops_undeclared_datasets(
             + 20  # los regionales de Valladolid a Santander
             + 84  # los regionales de Zaragoza a Logroño, Pamplona, Vitoria y Calatayud y los de Logroño a Alfaro
             + 4  # los Intercity de Miranda de Ebro a Bilbao
-            + 32  # los regionales de Sevilla a Huelva y de Huelva a Zafra y Jabugo, y 7 de Córdoba a Sevilla
+            + 42  # regionales en la línea de Huelva que no se cuentan en otras líneas
             + 12  # los regionales de Madrid-Chamartín a Sigüenza, que entran con el túnel de Atocha a Chamartín
             + 6  # los Intercity de Vitoria a San Sebastián que añade Vitoria–Irún
             + 10  # viajes de Albacete hacia Hellín

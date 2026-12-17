@@ -43,9 +43,10 @@ test.describe('Interrupciones del servicio', () => {
     const fuentes = page.getByTestId('interrupcion-fuentes')
     await expect(fuentes.getByRole('link').first()).toHaveAttribute('href', /^https:\/\/www\.adif\.es\//)
     await expect(fuentes).toContainText(/Comprobado el \d+ de [a-z]+ de \d{4}\./)
-    // los trenes de la lista son los del horario: una línea lo dice (día de referencia de la instantánea)
+    // El aviso se conserva y no queda ningún servicio por carretera en la lista.
     await expect(page.getByTestId('nota-horario')).toHaveText(/^Horario publicado; sin circulación real desde el 6 de septiembre de 2026 \(Adif\)\.$/)
-    await expect(page.getByTestId('lista-servicios').locator('li').first()).toBeVisible()
+    await expect(page.getByTestId('tramo-sin-trenes')).toContainText('Ningún tren de los horarios cargados recorre este tramo ese día')
+    await expect(page.getByTestId('lista-servicios').locator('li')).toHaveCount(0)
   })
 
   test('un tramo sin interrupción no lleva bloque ni nota', async ({ page }) => {

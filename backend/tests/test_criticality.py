@@ -463,8 +463,7 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
 
     Son los de los ficheros fijos de ``conftest.py``: no cambian cuando se carga un horario nuevo.
     """
-    # no queda otro camino hacia Sevilla, adonde Oniel solo llega por la alta velocidad, ni en
-    # el ramal de Jaén, que acaba en una estación término
+    # El ramal de Jaén sigue en la red. Los autobuses no cuentan como trenes sin desvío.
     # Un camino de más del doble que el recorrido del tren no cuenta como otro camino. «Sin otro
     # camino» es el tramo en el que ningún tren lo tiene (`none`); en otros se queda sin él solo
     # una parte de los trenes, los de recorrido corto
@@ -484,7 +483,15 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     # En Glòries los dos tramos del ramal de Estació de França quedan sin desvío.
     # Un único acceso a Joaquín Sorolla. El enlace de Jesús es de vía única
     # y los AVE que pasan por allí paran en la terminal antes o después.
-    assert (len(none), len(without)) == (205, 391)
+    assert (len(none), len(without)) == (202, 385)
+    for section in (
+        f"{JAEN}:espeluy:mengibar-artichuela",
+        f"{JAEN}:mengibar-artichuela:jaen",
+        f"{LBMG}:linares-baeza:jodar-ubeda",
+        f"{LBMG}:jodar-ubeda:cabra-del-santo-cristo",
+        f"{LBMG}:cabra-del-santo-cristo:moreda",
+    ):
+        assert _of(exported.segments, section).trains == 0
     assert none["portbou-iberico:portbou:frontera-portbou-iberico"] == 12
     assert not any(k.startswith("badajoz-elvas:") for k in without)
     assert not any(k.startswith("lleida-la-pobla:") for k in without)
@@ -513,8 +520,8 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     for brazo in (f"{LAV_SANTIAGO}:bif-conxo:santiago", f"{EJE_ATLANTICO}:santiago:bif-rio-sar"):
         assert _of(exported.segments, brazo).with_alternative == 10
     cadiz = {k: n for k, n in none.items() if k.startswith(f"{SEVILLA_CADIZ}:")}
-    # la de Sevilla a Cádiz, entera: 56 trenes hasta la bifurcación Utrera y 42 desde allí
-    assert len(cadiz) == 16 and sorted(set(cadiz.values())) == [42, 56]
+    # la de Sevilla a Cádiz, entera: 48 trenes hasta la bifurcación Utrera y 34 desde allí
+    assert len(cadiz) == 16 and sorted(set(cadiz.values())) == [34, 48]
     ramales = {
         k: n
         for k, n in none.items()
@@ -607,18 +614,13 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
         "barcelona-sants-franca:bif-glories-clot:barcelona-estacio-de-franca": 76,
         f"{LAV}:bif-malaga:majarabique": 89,
         f"{LAV}:majarabique:sevilla-santa-justa": 85,
-        f"{JAEN}:espeluy:mengibar-artichuela": 26,
-        f"{JAEN}:mengibar-artichuela:jaen": 26,
+        f"{CONV}:alcolea-de-cordoba:rabanales": 25,
+        f"{CONV}:rabanales:cordoba": 44,
         "enlace-gobantes-bobadilla:bif-gobantes:bif-bobadilla": 6,
         # Los tres tramos al sur de Gobantes son comunes a los trenes de Málaga.
         f"{LAV_MALAGA}:bif-gobantes:pb-alora": 63,
         f"{LAV_MALAGA}:pb-alora:paet-los-prados": 63,
         f"{LAV_MALAGA}:paet-los-prados:malaga-maria-zambrano": 63,
-        # los dos trenes de Linares-Baeza a Almería: la vuelta por Córdoba, Antequera y Granada
-        # mide más del doble
-        f"{LBMG}:linares-baeza:jodar-ubeda": 2,
-        f"{LBMG}:jodar-ubeda:cabra-del-santo-cristo": 2,
-        f"{LBMG}:cabra-del-santo-cristo:moreda": 2,
     }
     # El rodeo que antes terminaba en Pinar no lleva al origen real en Príncipe Pío.
     convencional = [

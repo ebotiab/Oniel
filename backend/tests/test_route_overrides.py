@@ -52,6 +52,7 @@ from conftest import (
     RAMAL_MERIDA_SPEC,
     SEVILLA_CADIZ_SPEC,
     SEVILLA_HUELVA_SPEC,
+    SOURCES,
     SPEC,
     SPECS,
     TARRAGONA_BARCELONA_SPEC,
@@ -74,7 +75,13 @@ from oniel.gtfs.trips import (
     via_legs,
 )
 from oniel.network.build import BuiltNetwork, build_network
-from oniel.network.spec import NetworkSpec, RouteOverride, StopMapping, load_network_spec
+from oniel.network.spec import (
+    NetworkSpec,
+    RouteOverride,
+    StopMapping,
+    load_feeds,
+    load_network_spec,
+)
 from oniel.sim.passes import LineSegment, SegmentPass, StopCall, resolve_passes
 from oniel.validate import ValidationLine, loaded_line, validate_all, validate_feed
 
@@ -103,7 +110,6 @@ TOLEDO_RULES = {
     "atocha-murcia": 0,
 }
 #: La convencional tiene además la regla de los trenes de Jaén que solo paran una vez en ella.
-JAEN_RULES = {"cordoba-jaen-sin-paradas": 42}
 #: Y las de los trenes de la línea de Extremadura, que solo la recorren de Madrid-Atocha Cercanías
 #: a la bifurcación Planetario: 260 con Leganés como primera parada y 7 regionales de Talavera de
 #: la Reina que no paran allí y tienen Fuenlabrada.
@@ -302,16 +308,17 @@ MZCR_SEGMENTS = {"manzanares:daimiel", "daimiel:almagro", "almagro:ciudad-real"}
 
 
 def test_the_diverted_trains_enter_the_three_lines(
-    feed: GtfsFeed, spec: NetworkSpec, conv_spec: NetworkSpec, mzcr_spec: NetworkSpec
+    trenes_noviembre: GtfsFeed, spec: NetworkSpec, conv_spec: NetworkSpec, mzcr_spec: NetworkSpec
 ) -> None:
+    feed = trenes_noviembre
     lav_trips = select_trips_for_spec(feed, spec)
     conv_trips = select_trips_for_spec(feed, conv_spec)
     mzcr_trips = select_trips_for_spec(feed, mzcr_spec)
     # 317 ya entraban por el filtro; 47 no paran en Madrid y 36 no paran en Córdoba: 13 van
     # directos a Málaga, 10 a Sevilla y 13 a Cádiz; 132 son los Avant de Toledo
     assert len(lav_trips) == 317 + 47 + 36 + 132 + 40
-    # los 22, los 42 de Jaén y los 267 de la línea de Extremadura entran por las reglas
-    assert len(conv_trips) == 368 + 22 + 42 + 267
+    # los 22 desviados y los 267 de la línea de Extremadura entran por las reglas
+    assert len(conv_trips) == 290 + 22 + 267
     assert len(mzcr_trips) == 124 + 22  # no paran en la línea: también por las reglas
     for line_spec, trips in ((spec, lav_trips), (conv_spec, conv_trips), (mzcr_spec, mzcr_trips)):
         matched = [route_for_trip(line_spec, t) for t in trips]
@@ -320,7 +327,7 @@ def test_the_diverted_trains_enter_the_three_lines(
             for r in line_spec.route_overrides
         }
         lav_rules = AWAY_RULES | MALAGA_RULES | CADIZ_RULES | TOLEDO_RULES
-        conv_rules = JAEN_RULES | EXTREMADURA_RULES
+        conv_rules = EXTREMADURA_RULES
         extra = conv_rules if line_spec is conv_spec else lav_rules if line_spec is spec else {}
         if line_spec is not spec:
             extra = extra | REFUERZOS_DICIEMBRE
@@ -620,17 +627,17 @@ def test_via_legs_say_why_a_chain_cannot_be_followed(lines: Lines) -> None:
 
 def test_validate_reports_the_rules_and_no_problems() -> None:
     lines = [ValidationLine(path, DATA_DIR) for path in SPECS]
-    line_reports, _ = validate_feed(lines, lines, FEED)
+    config = next(f for f in load_feeds(SOURCES) if DATA_DIR / f.file == FEED)
+    line_reports, _ = validate_feed(lines, lines, FEED, trip_changes=config.trip_changes)
     reports = {line.path.name: report for line, report in zip(lines, line_reports, strict=True)}
     expected = {
         "vitoria-irun.json": {"barcelona-san-sebastian-por-altsasu": 9},
         SPEC.name: RULES | AWAY_RULES | MALAGA_RULES | CADIZ_RULES | TOLEDO_RULES,
-        CONV_SPEC.name: RULES | JAEN_RULES | EXTREMADURA_RULES | REFUERZOS_DICIEMBRE,
+        CONV_SPEC.name: RULES | EXTREMADURA_RULES | REFUERZOS_DICIEMBRE,
         MZCR_SPEC.name: RULES | REFUERZOS_DICIEMBRE,
         JAEN_SPEC.name: {},
-        # la línea de Linares-Baeza a Granada tiene su propia regla: los trenes a Almería que
-        # paran en Moreda salen por la estación y no por la bifurcación
-        LBMG_SPEC.name: {"linares-baeza-almeria-por-moreda": 4},
+        # El transbordo a Almería en esta edición no da pasos en tren por Moreda.
+        LBMG_SPEC.name: {},
         ALBACETE_SPEC.name: {},
         # la de Málaga: los directos de Madrid y los Avant de Málaga a Granada, que la dejan en
         # la bifurcación Gobantes
@@ -778,7 +785,7 @@ def test_validate_reports_the_rules_and_no_problems() -> None:
         # en la de Sevilla a Huelva, los regionales que solo recorren su primer tramo, hacia Córdoba y
         # Extremadura, y los de Zafra y Jabugo, que solo recorren el último
         SEVILLA_HUELVA_SPEC.name: {
-            "regionales-por-lora-del-rio": 113,
+            "regionales-por-lora-del-rio": 72,
             "regionales-por-los-rosales": 41,
             "regionales-de-zafra-por-los-rosales": 17,
             "regionales-de-zafra-y-jabugo": 13,
@@ -846,8 +853,8 @@ def test_validate_reports_the_rules_and_no_problems() -> None:
         assert r["gtfs"]["route_overrides"] == expected[name]
         assert "indeterminado" not in r["gtfs"]["passes"]
     granada = reports[LBMG_SPEC.name]["gtfs"]
-    assert granada["trips"] == 38 and granada["passes"] == {"publicado": 18, "estimado": 62}
-    assert reports[CONV_SPEC.name]["gtfs"]["trips"] == 432 + 267
+    assert granada["trips"] == 34 and granada["passes"] == {"publicado": 6, "estimado": 62}
+    assert reports[CONV_SPEC.name]["gtfs"]["trips"] == 290 + 22 + 267
     assert reports[SPEC.name]["gtfs"]["trips"] == 317 + 47 + 36 + 132 + 40
     assert reports[MZCR_SPEC.name]["gtfs"]["trips"] == 146
     assert reports[BCN_SPEC.name]["gtfs"]["trips"] == 571

@@ -212,9 +212,38 @@ def test_the_source_says_when_the_new_file_is_from_and_what_it_covers(
     assert "04345" not in (source.notes or "")
 
 
+def comparar_originales(data_dir: Path) -> None:
+    """En las pruebas de contenido idéntico se comparan dos horarios sin ajustes."""
+    path = data_dir / "curated" / "sources.json"
+    raw = json.loads(path.read_text(encoding="utf-8"))
+    for entry in raw["feeds"]:
+        if entry["source_id"] == FEED_SOURCE_ID:
+            entry.pop("trip_changes", None)
+    path.write_text(json.dumps(raw, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def test_el_recorte_de_jaen_no_se_extiende_a_otra_edicion(data_dir: Path, tmp_path: Path) -> None:
+    """Con los ajustes del fichero ya importado, la republicación sí pide revisión."""
+    path = data_dir / "curated" / "sources.json"
+    other = republished(FEED, tmp_path / "descarga.zip", extra_file=True)
+    result = refresh_source(
+        other,
+        source_id=FEED_SOURCE_ID,
+        sources_path=path,
+        data_dir=data_dir,
+        today=TODAY,
+        spec_paths=SPECS,
+    )
+    assert (result.changed, result.reason, result.train_days_changed) == (True, "trenes", 1738)
+    editions = [f for f in load_feeds(path) if f.source_id == FEED_SOURCE_ID]
+    assert any(c.source_id == "renfe-md-almuradiel-2026-12-17" for c in editions[0].trip_changes)
+    assert editions[-1].trip_changes == []
+
+
 def test_another_file_with_the_same_trains_waits_until_the_loaded_one_is_old(
     data_dir: Path, tmp_path: Path
 ) -> None:
+    comparar_originales(data_dir)
     sources = data_dir / "curated" / "sources.json"
     before = sources.read_text(encoding="utf-8")
     # otro contenido (un fichero más en el zip), los mismos trenes en las líneas cargadas
@@ -245,6 +274,8 @@ def test_another_file_with_the_same_trains_waits_until_the_loaded_one_is_old(
 def test_a_train_that_changes_in_the_coming_weeks_opens_the_refresh(
     data_dir: Path, tmp_path: Path, feed: GtfsFeed, spec: NetworkSpec
 ) -> None:
+    comparar_originales(data_dir)
+
     def runs_on(trip_service: str, start: dt.date, days: int) -> int:
         end = start + dt.timedelta(days=days)
         return sum(start <= d < end for d in feed.service_dates[trip_service])

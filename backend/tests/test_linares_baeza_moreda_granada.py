@@ -145,45 +145,40 @@ def test_sources_of_the_line_are_registered(lbmg_spec: NetworkSpec) -> None:
 
 
 def test_no_train_runs_the_whole_line(
-    feed: GtfsFeed, lbmg_spec: NetworkSpec, lbmg: BuiltNetwork
+    trenes_noviembre: GtfsFeed, lbmg_spec: NetworkSpec, lbmg: BuiltNetwork
 ) -> None:
-    """Los trenes de Granada a Almería dejan la línea en la bifurcación, sin entrar en Moreda; los
-    de Linares-Baeza a Almería paran en Moreda y siguen hacia Guadix. Por el kilómetro que queda
-    entre la estación y la bifurcación no pasa ningún tren de los horarios."""
+    """Los trenes de Granada a Almería dejan la línea en la bifurcación.
+    Los de Linares-Baeza a Almería figuran en el fichero, pero se viaja en autobús.
+    """
     nodes = {n.spec.id: LineNode(n.spec.id, n.km, n.lon, n.lat) for n in lbmg.nodes}
     segments = [LineSegment(s.id, s.km_from, s.km_to) for s in lbmg.segments]
-    trips = select_trips_for_spec(feed, lbmg_spec)
-    assert Counter(t.product for t in trips) == {"Media Distancia": 26, "Alvia": 12}
+    trips = select_trips_for_spec(trenes_noviembre, lbmg_spec)
+    assert Counter(t.product for t in trips) == {"Media Distancia": 22, "Alvia": 12}
     by_route: Counter[tuple[str, ...]] = Counter()
     kinds: Counter[str] = Counter()
     for trip in trips:
         route = route_for_trip(lbmg_spec, trip)
-        calls = calls_for_trip(trip, feed, lbmg_spec, route=route)
+        calls = calls_for_trip(trip, trenes_noviembre, lbmg_spec, route=route)
         assert all(c.node_id or c.exit_node_ids for c in calls), trip.train_number
         passes, resolution = resolve_passes(calls, nodes, segments)
         assert resolution == "completa"
         crossed = tuple(p.segment_id for p in passes)
-        assert crossed in (tuple(NORTH), tuple(SOUTH)), trip.train_number
-        # solo los que paran en Moreda encajan con la regla de recorrido
-        assert (route is not None) == (crossed == tuple(NORTH))
+        assert crossed == tuple(SOUTH), trip.train_number
+        assert route is None
         by_route[crossed] += 1
         kinds.update(p.kind for p in passes)
-    assert by_route == {tuple(NORTH): 4, tuple(SOUTH): 34}
-    # publicados: los tres tramos de los 4 trenes de Linares-Baeza y los de los 3 Media Distancia
-    # que paran en Iznalloz, entre Iznalloz y Granada
-    assert kinds == {"publicado": 4 * 3 + 6, "estimado": 62}
+    assert by_route == {tuple(SOUTH): 34}
+    assert kinds == {"publicado": 6, "estimado": 62}
 
 
-def test_trains_to_almeria_that_stop_at_moreda_leave_through_the_station(
-    feed: GtfsFeed, lbmg_spec: NetworkSpec
+def test_los_cuatro_viajes_de_linares_a_almeria_son_autobuses(
+    feed: GtfsFeed, trenes_noviembre: GtfsFeed, lbmg_spec: NetworkSpec
 ) -> None:
-    by_moreda = [t for t in select_trips_for_spec(feed, lbmg_spec) if route_for_trip(lbmg_spec, t)]
+    raw = select_trips_for_spec(feed, lbmg_spec)
+    by_moreda = [t for t in raw if t.train_number in {"35276", "35279"}]
     assert len(by_moreda) == 4 and {t.product for t in by_moreda} == {"Media Distancia"}
     for trip in by_moreda:
-        route = route_for_trip(lbmg_spec, trip)
-        calls = {c.stop_id: c for c in calls_for_trip(trip, feed, lbmg_spec, route=route)}
-        assert calls["56100"].node_id == "moreda"
-        assert calls["56200"].exit_node_ids == calls["56312"].exit_node_ids == ("moreda",)
-    # sin la regla, Guadix es una salida por la bifurcación, como para los trenes de Granada
-    general = lbmg_spec.stop_mappings["56200"]
-    assert general.exits == ["bif-almeria"]
+        assert {"50300", "56100", "56200", "56312"} <= {s.stop_id for s in trip.stop_times}
+        assert trip.trip_id not in trenes_noviembre.trips
+    assert not any(t.train_number in {"35276", "35279"} for t in trenes_noviembre.trips.values())
+    assert lbmg_spec.stop_mappings["56200"].exits == ["bif-almeria"]
