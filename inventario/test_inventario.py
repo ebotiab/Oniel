@@ -66,6 +66,17 @@ class Publicacion(unittest.TestCase):
         self.assertIsInstance(local, LineGeometry)
         self.assertIsNot(local, eje)
 
+    def test_el_tunel_de_zaragoza_no_se_prolonga_hacia_tardienta(self):
+        tunel = "zaragoza-delicias-miraflores"
+        monzon = "miraflores-tardienta-lleida"
+        eje = LineGeometry([])
+        self.assertIsNone(geometria_de_rama("022000280", [tunel], {}, eje))
+        self.assertIs(geometria_de_rama("022000270", [tunel], {}, eje), eje)
+        doc = {"segments": [], "segment_features": {"features": []}}
+        local = geometria_de_rama("022000280", [tunel, monzon], {f"lines/{monzon}.json": doc}, eje)
+        self.assertIsInstance(local, LineGeometry)
+        self.assertIsNot(local, eje)
+
     def test_solo_metros_de_una_plataforma_distinguible(self):
         from shapely import STRtree
 

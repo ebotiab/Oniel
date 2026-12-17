@@ -13,7 +13,7 @@ eje	ámbito	fecha	revisión	intervalos
 050-sur	AV+MD	2026-12-16	Atocha, Guadalajara, Calatayud, Zaragoza, Lleida y Camp de Tarragona hasta Barcelona. Los tramos de acceso por las líneas 054 y 056 se separan de los baipases.	-
 050-z	AV	2026-12-16	Baipás sur de Zaragoza de la 050, entre las bifurcaciones de empalme con la 054.	-
 050-l	AV	2026-12-16	Baipás de Lleida de la 050, entre las bifurcaciones de empalme con la 056.	-
-070	AV+MD	2026-12-16	Ramal de Huesca. Tardienta y Huesca en ancho estándar, separado de los regionales de ancho ibérico.	-
+070	AV+MD	2026-12-17	Vía estándar desde la bifurcación Huesca hasta Tardienta. De Tardienta a Huesca la comparten los AVE y los regionales de ancho ibérico.	-
 050-norte	AV+MD	2026-12-16	Sants, Girona, Figueres-Vilafant y límite con la concesión del Pertús. Queda fuera el trayecto de LFP.	-
 080-sur	AV+MD	2026-12-16	Chamartín, Segovia y Valladolid. Los trenes a Galicia se separan en Olmedo.	-
 982	AV	2026-12-16	Olmedo, Medina del Campo AV, Zamora, Puebla de Sanabria AV, A Gudiña y Ourense. Solo se admite el tramo de Zamora con separación acreditada.	-
@@ -50,7 +50,7 @@ eje	ámbito	fecha	revisión	intervalos
 026	AV+MD	2026-12-16	Plasencia, Cáceres, bifurcación de Granja y Badajoz por la vía nueva. Se separa el acceso a Mérida y se contrasta la plataforma de la 026 frente a la 520.	-
 510	AV+MD	2026-12-16	Ramal desde Granja-Las Encinas por Aljucén a Mérida, separado del recorrido directo entre Cáceres y Montijo.	-
 200-este	AV+MD	2026-12-16	De Casetas a Zaragoza por Utebo, en sentido inverso. Se retiene la continuidad por el Jalón.	70800:04040
-200-aragon	MD	2026-12-17	Vía de ancho ibérico entre Delicias y Miraflores, por Portillo y Goya. La línea 054 de ancho estándar no presta servicio en esas dos estaciones.	04040:71100
+200-aragon	MD	2026-12-17	Vía de ancho ibérico por Portillo, Goya y Miraflores. La línea 070 utiliza otra vía hasta Tardienta. Los regionales de Binéfar y Lleida siguen por Sariñena y Monzón.	-
 210	MD	2026-12-17	Recorrido de Miraflores a Caspe y Móra la Nova, acceso a Reus, bifurcación de Vila-seca, Tarragona, Altafulla, Torredembarra y Sant Vicenç. Fuentes de Ebro y Val de Pilas tienen parada de los regionales de Móra.	-
 200-costa	MD	2026-12-16	Vía de Vilanova entre Sant Vicenç y Barcelona-Sants. Los servicios directos de las obras por Vilafranca se estudian aparte.	-
 270	MD	2026-12-16	Sants, Passeig de Gràcia, Girona, Figueres y Portbou. Los 27 códigos se presentan en el mismo orden. No se incluye la continuación a Francia.	-

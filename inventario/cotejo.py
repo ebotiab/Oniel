@@ -359,7 +359,9 @@ def vallecas_junction(entry, previous, start):
 # Los extremos de las fichas pueden quedar dentro del margen de una vía vecina.
 # El trazado de La Feredat se acerca a la 210 antes de la bifurcación, y la
 # estación de Reus queda a menos de 40 m del comienzo del tramo de Móra.
-RAMAS_210 = {
+# En Miraflores el final del túnel tampoco acredita el primer tramo hacia Tardienta.
+RAMAS_DE_EMPALME = {
+    "022000280": "miraflores-tardienta-lleida",
     "022100120": "miraflores-caspe-reus",
     "022100125": "reus-bif-vila-seca",
     "022100135": "tarragona-barcelona",
@@ -367,7 +369,7 @@ RAMAS_210 = {
 
 
 def geometria_de_rama(section, lines, manifest, default):
-    name = RAMAS_210.get(section)
+    name = RAMAS_DE_EMPALME.get(section)
     if name is None:
         return default
     if name not in lines:
