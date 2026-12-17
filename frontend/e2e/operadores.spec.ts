@@ -21,14 +21,14 @@ test.describe('Trenes por operador', () => {
     if (await asa.isVisible()) await asa.click()
     await expect(page.getByTestId('detalle-tramo')).toBeVisible()
     // Los trenes del día de referencia, del operador que más tiene al que menos.
-    await expect(page.getByTestId('tramo-operadores')).toHaveText('Renfe Viajeros 93 · Iryo 28')
+    await expect(page.getByTestId('tramo-operadores')).toHaveText('Renfe Viajeros 115 · Iryo 28')
     // Iryo no publica sus horarios: sus trenes salen de una compilación no oficial y el panel lo dice
     await expect(page.getByTestId('tramo-operadores-no-oficiales')).toHaveText('Los trenes de Iryo salen de una compilación no oficial de sus horarios, que no publica el operador.')
     await expect(page.getByTestId('tramo-operadores-sin-horarios')).toHaveCount(0)
     // la lista va agrupada por operador, cada grupo con su nombre y su cifra
     const lista = page.getByTestId('lista-servicios')
-    await expect(lista.getByRole('heading')).toHaveText(['Renfe Viajeros · 93', 'Iryo · 28'])
-    await expect(page.getByTestId('trenes-renfe').locator('li')).toHaveCount(93)
+    await expect(lista.getByRole('heading')).toHaveText(['Renfe Viajeros · 115', 'Iryo · 28'])
+    await expect(page.getByTestId('trenes-renfe').locator('li')).toHaveCount(115)
     await expect(page.getByTestId('trenes-ouigo')).toHaveCount(0)
     await expect(page.getByTestId('detalle-tramo').getByTestId('horario-parcial')).toContainText('Horario no disponible para Ouigo España')
     await expect(page.getByTestId('trenes-iryo').locator('li')).toHaveCount(28)
@@ -38,7 +38,7 @@ test.describe('Trenes por operador', () => {
     await expect(page.getByTestId('trenes-iryo')).not.toContainText('Madrid Atocha')
     // la barra del esquema lleva el total de todos los operadores
     await page.getByRole('button', { name: '← Toda la línea' }).click()
-    if (testInfo.project.name !== 'movil') await expect(page.getByTestId('esquema-tramo-7')).toContainText('121')
+    if (testInfo.project.name !== 'movil') await expect(page.getByTestId('esquema-tramo-7')).toContainText('143')
   })
 
   test('la nota del esquema dice de quién son los trenes de las barras', async ({ page }, testInfo) => {
@@ -129,11 +129,11 @@ test('la edición de Renfe del 17 respeta los días anteriores y el cambio de of
   const tramo = 'lav-madrid-sevilla:ciudad-real:puertollano'
   for (const [fecha, total, primero, segundo] of [
     ['2026-12-16', 85, true, false],
-    ['2026-12-17', 67, false, true],
-    ['2026-12-18', 68, false, true],
-    ['2026-12-22', 65, false, true],
-    ['2026-12-23', 85, true, true],
-    ['2027-01-15', 93, true, true],
+    ['2026-12-17', 89, false, true],
+    ['2026-12-18', 90, false, true],
+    ['2026-12-22', 87, false, true],
+    ['2026-12-23', 107, true, true],
+    ['2027-01-15', 115, true, true],
   ] as const) {
     const respuesta = await request.get('/api/segments/' + tramo + '/services', { params: { date: fecha } })
     expect(respuesta.ok()).toBe(true)
@@ -144,6 +144,7 @@ test('la edición de Renfe del 17 respeta los días anteriores y el cambio de of
     const trenes = datos.passes.filter((p) => p.service.operator_id === 'renfe').map((p) => p.service.train_number)
     expect(trenes).toHaveLength(total)
     expect(new Set(trenes).size).toBe(total)
+    expect(trenes.filter((n) => n.startsWith('08'))).toHaveLength(fecha === '2026-12-16' ? 0 : 22)
     expect(trenes.includes('02063')).toBe(primero)
     expect(trenes.includes('02077')).toBe(segundo)
     expect(trenes).toContain('03940')

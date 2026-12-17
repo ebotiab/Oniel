@@ -86,7 +86,7 @@ test('los tramos conservan sus recuentos del 18 de diciembre y los del 15 de ene
     ['lav-madrid-barcelona:bif-moncasi:zaragoza-delicias', 50, 19, 49, 19],
     ['lav-madrid-barcelona:calatayud:cambiador-plasencia-de-jalon', 81, 30, 76, 30],
     ['lav-madrid-sevilla:adamuz:cordoba', 68, 28, 93, 28],
-    ['lav-madrid-sevilla:bif-yeles:bif-la-sagra', 98, 28, 123, 28],
+    ['lav-madrid-sevilla:bif-yeles:bif-la-sagra', 120, 28, 145, 28],
     ['lav-madrid-sevilla:cordoba:bif-malaga', 90, 28, 115, 28],
   ] as const
   for (const [id, renfeDic, iryoDic, renfeEne, iryoEne] of tramos) {

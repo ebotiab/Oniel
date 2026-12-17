@@ -1714,6 +1714,9 @@ async def test_interruptions_endpoint_filters_by_date(client: httpx.AsyncClient)
     assert await active("2026-09-06") == {WORKS_CUT}
     assert await active("2026-10-27") == {WORKS_CUT}
     assert await active(CHECKED) == {LAV_CUT, WORKS_CUT}
+    assert await active("2026-12-16") == {LAV_CUT, WORKS_CUT}
+    assert await active("2026-12-17") == {WORKS_CUT}
+    assert await active("2027-01-15") == {WORKS_CUT}
 
 
 async def test_network_carries_the_interruptions(client: httpx.AsyncClient) -> None:
@@ -2109,6 +2112,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
             + 6  # dependencias de la 240 y cinco posiciones de Renfe en la 276
             + 4  # eje de la 068, cánones de Adif AV, recorrido de Fomento y oferta de Renfe
             + 4  # eje y vías de la 044, desvíos del canal de acceso
+            + 4  # dos avisos de Renfe y dos posiciones del 08061 junto a Urda
         )
     )
     assert sum(s["id"] == "adif-tramos-v68" for s in cov["sources"]) == 1

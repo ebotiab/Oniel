@@ -16,10 +16,10 @@ test.describe('Destinos directos de una estación', () => {
     // a la vista, los seis más frecuentes: nombre, tipos de servicio, entre qué horas salen y cuántos trenes
     const filas = page.getByTestId('lista-destinos').getByRole('listitem')
     await expect(filas).toHaveCount(6)
-    await expect(filas.nth(0)).toHaveText('PuertollanoAVLO, AVE, Iryo, Intercity y Regional · de 07:55 a 22:01 · Renfe Viajeros 13, Iryo 417 trenes')
-    // hacia Madrid pasan más trenes, pero una parte solo deja viajeros en Ciudad Real: se puede ir en 16 (12 de Renfe y 4 de Iryo)
+    await expect(filas.nth(0)).toHaveText('PuertollanoAvant, AVLO, AVE, Iryo, Intercity y Regional · de 07:31 a 23:17 · Renfe Viajeros 24, Iryo 428 trenes')
+    // hacia Madrid pasan más trenes, pero una parte solo deja viajeros en Ciudad Real: se puede ir en 27 (23 de Renfe y 4 de Iryo)
     await expect(filas.nth(1)).toContainText('Madrid-Puerta de Atocha')
-    await expect(filas.nth(1)).toContainText('16 trenes')
+    await expect(filas.nth(1)).toContainText('27 trenes')
     // los horarios son los publicados, y los de Iryo salen de una compilación no oficial
     await expect(page.getByTestId('destinos-nota-horario')).toBeVisible()
     await expect(page.getByTestId('destinos-no-oficiales')).toHaveText('Los trenes de Iryo salen de una compilación no oficial de sus horarios, que no publica el operador.')
@@ -64,7 +64,7 @@ test.describe('Destinos directos de una estación', () => {
   test('el comparador de recorridos cuenta los mismos trenes directos que la ficha', async ({ page }) => {
     await page.goto('/recorridos/ciudad-real/madrid-puerta-de-atocha')
     await abrirHoja(page)
-    await expect(page.getByTestId('recorridos-resumen')).toContainText('Hay 16 trenes directos en este sentido')
+    await expect(page.getByTestId('recorridos-resumen')).toContainText('Hay 27 trenes directos en este sentido')
     await page.goto('/recorridos/madrid-puerta-de-atocha/cordoba')
     await expect(page.getByTestId('recorridos-resumen')).toContainText('Hay 51 trenes directos en este sentido')
   })
