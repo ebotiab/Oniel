@@ -1,0 +1,149 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": 18853,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -2.49300445698952,
+          41.1363227927675
+        ]
+      },
+      "properties": {
+        "FID": 18853,
+        "NOMBRE": "TORRALBA",
+        "COD_DEPEND": "70400",
+        "COD_TRAMO": "022000140",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "421139",
+        "CODIGO_POS": "42240",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4554014.2152,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20408,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -2.47549778456111,
+          41.7552068621858
+        ]
+      },
+      "properties": {
+        "FID": 20408,
+        "NOMBRE": "SORIA",
+        "COD_DEPEND": "82100",
+        "COD_TRAMO": "022020020",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "421736",
+        "CODIGO_POS": "42005",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4622730.6184,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20406,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -2.46981461925259,
+          41.4399204377535
+        ]
+      },
+      "properties": {
+        "FID": 20406,
+        "NOMBRE": "COSCURITA",
+        "COD_DEPEND": "84100",
+        "COD_TRAMO": "022020010",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "420682",
+        "CODIGO_POS": "42216",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4587729.9039,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20007,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -2.52544764767278,
+          41.4891536691242
+        ]
+      },
+      "properties": {
+        "FID": 20007,
+        "NOMBRE": "ALMAZAN-VILLA",
+        "COD_DEPEND": "84101",
+        "COD_TRAMO": "022020020",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "420200",
+        "CODIGO_POS": "42200",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4593168.755,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19907,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -2.63937062082171,
+          41.593521571832
+        ]
+      },
+      "properties": {
+        "FID": 19907,
+        "NOMBRE": "TARDELCUENDE (APD)",
+        "COD_DEPEND": "84103",
+        "COD_TRAMO": "022020020",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "421813",
+        "CODIGO_POS": "42294",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4604709.7852,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19908,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -2.60963813455148,
+          41.6396499370326
+        ]
+      },
+      "properties": {
+        "FID": 19908,
+        "NOMBRE": "QUINTANA REDONDA (APD)",
+        "COD_DEPEND": "84104",
+        "COD_TRAMO": "022020020",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "421448",
+        "CODIGO_POS": "42291",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4609841.8168,
+        "V_DESDE": 1
+      }
+    }
+  ]
+}

@@ -132,7 +132,7 @@ test.describe('Interrupciones del servicio', () => {
     await expect(page.getByTestId('interrupcion')).toHaveCount(0)
   })
 
-  test('en julio se muestran los cortes de Teruel, el Henares y el Jalón y sigue abierta la línea de Manzanares', async ({ page, isMobile }) => {
+  test('en julio se muestran los cortes de Teruel, el Henares, el Jalón y Soria. Manzanares sigue abierta', async ({ page, isMobile }) => {
     await page.clock.setFixedTime(new Date('2026-07-27T12:00:00+02:00'))
     await abrirLineaConvencional(page)
     await expect(page.getByTestId('esquema-tramo-16')).not.toHaveAttribute('data-interrumpido')
@@ -146,14 +146,14 @@ test.describe('Interrupciones del servicio', () => {
       const cortes = data.features.filter((f) => f.properties?.interrumpido)
       return [...new Set(cortes.map((f) => String(f.properties?.oniel_id).split(':')[0]))]
     })
-    expect(lineas.sort()).toEqual(['guadalajara-casetas', 'madrid-guadalajara', 'zaragoza-teruel-sagunt'])
+    expect(lineas.sort()).toEqual(['guadalajara-casetas', 'madrid-guadalajara', 'torralba-soria', 'zaragoza-teruel-sagunt'])
     await page.goto(`/tramo/${TRAMO_CORTADO}`)
     await expect(page.getByTestId('detalle-tramo')).toBeVisible()
     await expect(page.getByTestId('interrupcion')).toHaveCount(0)
     await page.goto('/cobertura')
     const cortes = page.getByTestId('cobertura-interrupciones').getByTestId('interrupcion')
-    await expect(cortes).toHaveCount(3)
-    for (const tramo of ['Aguja de la CIM de Zaragoza – Sagunt', 'Guadalajara – Casetas', 'Madrid-Chamartín – Guadalajara']) {
+    await expect(cortes).toHaveCount(4)
+    for (const tramo of ['Aguja de la CIM de Zaragoza – Sagunt', 'Guadalajara – Casetas', 'Madrid-Chamartín – Guadalajara', 'Aguja de Torralba – Soria']) {
       await expect(cortes.filter({ hasText: tramo })).toHaveCount(1)
     }
   })
@@ -189,7 +189,8 @@ test.describe('Interrupciones del servicio', () => {
     await expect(page.getByTestId('detalle-nodo').locator('.lista-simple .senal.roja')).toHaveCount(2)
     await page.goto('/cobertura')
     const cobertura = page.getByTestId('cobertura-interrupciones')
-    await expect(cobertura.getByTestId('interrupcion')).toHaveCount(7)
+    await expect(cobertura.getByTestId('interrupcion')).toHaveCount(8)
+    await expect(cobertura).toContainText('Aguja de Torralba – Soria')
     await expect(cobertura).toContainText('Madrid-Chamartín – Guadalajara')
     await expect(cobertura).toContainText('Guadalajara – Casetas')
     await expect(cobertura).toContainText('Aguja de la CIM de Zaragoza – Sagunt')

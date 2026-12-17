@@ -296,6 +296,7 @@ def test_graph_joins_the_lines_at_their_shared_nodes(graph: Graph, network: Red)
             + 39  # el acceso hasta la aguja de la CIM es el de la 200
             + 3  # Príncipe Pío a Atocha por el Pasillo Verde
             + 14  # Villalba a Segovia por Cercedilla
+            + 6  # Torralba a Soria
             + 35  # Guadalajara a Casetas por el valle del Jalón
             + 6  # Chamartín a Guadalajara por la vía de contorno
         )
