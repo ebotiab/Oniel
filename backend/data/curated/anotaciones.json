@@ -143,6 +143,27 @@
       "checked_on": "2026-12-17"
     },
     {
+      "id": "henares-servicio-2025-04-01",
+      "kind": "interrupcion",
+      "status": "vigente",
+      "line_id": "madrid-guadalajara",
+      "from_node": "madrid-chamartin",
+      "to_node": "guadalajara",
+      "start_date": "2025-04-01",
+      "expected_end_date": null,
+      "expected_end_text": null,
+      "ended_on": null,
+      "reason": "Las obras a partir de Guadalajara interrumpen los regionales de Madrid a Soria y al valle del Jalón.",
+      "note": "La vía entre Madrid y Guadalajara sigue abierta a otros trenes. Renfe ofrece autobuses entre Madrid y Soria. Hacia Zaragoza el plan combina los trenes de Cercanías hasta Guadalajara y los autobuses desde allí.",
+      "source_ids": [
+        "renfe-pat-jalon-2025-04",
+        "renfe-pat-soria-2025-04",
+        "transportes-revision-osp-2024",
+        "transportes-henares-traficos"
+      ],
+      "checked_on": "2026-12-17"
+    },
+    {
       "id": "proyecto-lav-mora-alcazar",
       "kind": "proyecto",
       "status": "sin_ejecutar",

@@ -406,6 +406,7 @@ def test_snapshot_alternatives_add_up_with_the_counts_of_each_line(
         "enlace-pasillo-verde",
         "villalba-segovia",
         "guadalajara-casetas",
+        "madrid-guadalajara",
     ]
     coverage = _read("coverage.json")
     assert str(exported.date) == coverage["reference_date"]
@@ -512,7 +513,7 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
         (s.trains, s.without_alternative)
         for s in exported.segments
         if s.segment_id.startswith(f"{LAV_BURGOS}:")
-    ] == [(18, 8)] + [(20, 8)] * 3
+    ] == [(18, 4)] + [(20, 4)] * 3
     # Haro y Pamplona cierran dos anillos desde el Ebro.
     # Los dos ramales de Tarragona tienen una sola salida.
     # En Glòries los dos tramos del ramal de Estació de França quedan sin desvío.
@@ -520,7 +521,7 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     # y los AVE que pasan por allí paran en la terminal antes o después.
     # Los dos haces de Delicias no comunican por Portillo. El acceso desde
     # la vía de Casetas sí admite trenes que pasan por el cambiador.
-    assert (len(none), len(without)) == (213, 437)
+    assert (len(none), len(without)) == (212, 428)
     # La convencional ofrece un camino físico desde Calatayud, con el corte
     # del Jalón documentado. Los autobuses no son circulaciones por esa vía.
     jalon = [s for s in exported.segments if s.segment_id.startswith("guadalajara-casetas:")]
@@ -615,14 +616,25 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     }
     assert ramales == {
         "lav-la-sagra-toledo:bif-la-sagra:toledo": 30,
-        "lav-zaragoza-huesca:bif-huesca:tardienta": 4,
         "lav-zaragoza-huesca:tardienta:bif-hoya-de-huesca": 16,
         "lav-zaragoza-huesca:bif-hoya-de-huesca:huesca": 16,
     }
-    # El itinerario hasta la 200 por Burgos y Logroño exigía saltar de
-    # Recoletos a la alta velocidad de Valladolid en Chamartín.
+    # En el grafo físico se llega por el Henares, el Jalón y Miraflores.
+    # El aviso de obras impide confundir ese cálculo con un tren en servicio.
     alta = _of(exported.segments, "lav-zaragoza-huesca:bif-huesca:tardienta")
-    assert alta.trains == alta.without_alternative == 4
+    assert (alta.trains, alta.with_alternative, alta.without_alternative) == (4, 4, 0)
+    (grupo,) = alta.groups
+    assert grupo.alternative is not None
+    assert grupo.alternative.length_km == 426.0
+    assert grupo.alternative.line_ids == [
+        "enlace-atocha-chamartin",
+        "madrid-guadalajara",
+        "guadalajara-casetas",
+        "zaragoza-castejon-logrono",
+        "zaragoza-delicias-miraflores",
+        "miraflores-tardienta-lleida",
+        "lav-zaragoza-huesca",
+    ]
     regionales = [
         s for s in exported.segments if s.segment_id.startswith("miraflores-tardienta-lleida:")
     ]
@@ -631,7 +643,7 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     ] * 5 + [(4, 0)] * 2
     vitoria = [s for s in exported.segments if s.segment_id.startswith(f"{BURGOS_VITORIA}:")]
     assert [(s.trains, s.with_alternative) for s in vitoria] == (
-        [(29, 8)] * 3 + [(33, 12)] + [(31, 20)] * 4
+        [(29, 14)] * 3 + [(33, 18)] + [(31, 20)] * 4
     )
     for tramo in ("logrono:haro", "haro:aguja-haro-miranda"):
         assert _of(exported.segments, f"logrono-miranda:{tramo}").with_alternative == 4
@@ -905,8 +917,8 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     # de Burgos, y 26 de Palencia a León
     leon = [s for s in exported.segments if s.segment_id.startswith(f"{LAV_LEON}:")]
     assert [(s.trains, s.without_alternative) for s in leon] == [
-        (51, 32),
-        (51, 32),
+        (51, 28),
+        (51, 28),
         (33, 24),
         (35, 35),
         (26, 26),
@@ -941,7 +953,7 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     without_bypass = {
         f"{BCN}:bif-moncasi:bif-cambiador-zaragoza": 0,
         f"{BCN}:bif-cambiador-zaragoza:zaragoza-delicias": 0,
-        f"{BCN}:zaragoza-delicias:bif-huesca": 4,
+        f"{BCN}:zaragoza-delicias:bif-huesca": 0,
         f"{BCN}:lleida-pirineus:bif-artesa-de-lleida": 0,
     }
     for s in barcelona:
