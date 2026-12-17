@@ -1,0 +1,97 @@
+{
+  "commit": "e31a1c202c3ec863f7d510df068fc2c791a1cf38",
+  "escritorio": {
+    "inicio": "2026-12-17T14:33:31.755Z",
+    "fin": "2026-12-17T14:34:18.146Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1421,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/",
+        "identificador": "vista-red",
+        "t": 1548,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/madrid-puerta-de-atocha/cordoba",
+        "identificador": "comparador",
+        "t": 1987,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 1
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 23,
+    "resaltado": {
+      "leyenda": true,
+      "pasadas": 2,
+      "seleccion": "teclado",
+      "regionales": 10,
+      "comparador": [
+        10,
+        25
+      ],
+      "erroresMapa": []
+    }
+  },
+  "movil": {
+    "inicio": "2026-12-17T14:34:18.284Z",
+    "fin": "2026-12-17T14:34:50.852Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 2118,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/",
+        "identificador": "vista-red",
+        "t": 1445,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/madrid-puerta-de-atocha/cordoba",
+        "identificador": "comparador",
+        "t": 2018,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {},
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 26,
+    "resaltado": {
+      "leyenda": false,
+      "pasadas": 0,
+      "seleccion": "táctil",
+      "regionales": 10,
+      "comparador": [
+        10,
+        25
+      ],
+      "erroresMapa": []
+    }
+  }
+}

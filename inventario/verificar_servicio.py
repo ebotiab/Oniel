@@ -27,6 +27,32 @@ LOCAL = "http://127.0.0.1:8022"
 MADRID = ZoneInfo("Europe/Madrid")
 
 
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+
+
+def published_api(commit, observed, root=PROJECT_ROOT):
+    """En una entrega solo de visor, Render conserva el último cambio del servidor."""
+    if not all(isinstance(s, str) and re.fullmatch(r"[a-f0-9]{40}", s) for s in (commit, observed)):
+        raise ValueError("Identificador del despliegue inválido")
+    if commit == observed:
+        return observed
+    # Se requiere exactamente la publicación de backend/ que corresponde al
+    # visor, y el mismo árbol de datos públicos. No basta cualquier antecesor.
+    ancestor = subprocess.check_output(
+        ["git", "rev-list", "-1", commit, "--", "backend/"], cwd=root, text=True
+    ).strip()
+    if (
+        ancestor != observed
+        or subprocess.run(
+            ["git", "diff", "--quiet", ancestor, commit, "--", "backend/", "frontend/public/data/"],
+            cwd=root,
+            check=False,
+        ).returncode
+    ):
+        raise ValueError("El visor y la API no corresponden a la misma versión")
+    return ancestor
+
+
 def timestamp():
     return datetime.now(MADRID).isoformat(timespec="seconds")
 
@@ -239,8 +265,9 @@ def inspect(args):
     if n_segments == 0:
         raise ValueError("No hay fichas con recuentos")
     start = timestamp()
-    if args.produccion and query(base, "/healthz")[0].get("commit") != commit:
-        raise ValueError("El visor y la API no corresponden a la misma versión")
+    api_commit = (
+        published_api(commit, query(base, "/healthz")[0].get("commit")) if args.produccion else None
+    )
     api, api_hash = query(base, "/api/coverage")
     aliases = validate_coverage(coverage, api)
     day = coverage["reference_date"]
@@ -283,7 +310,7 @@ def inspect(args):
     for key in targets:
         if counts[key] != int(local[key]["trenes_día"]):
             raise ValueError(f"No se han probado todas las variantes de {key}")
-    if args.produccion and query(base, "/healthz")[0].get("commit") != commit:
+    if args.produccion and query(base, "/healthz")[0].get("commit") != api_commit:
         raise ValueError("La versión cambió durante el contraste")
     table(
         args.salida,
@@ -296,6 +323,7 @@ def inspect(args):
     report = {
         "fase": "producción" if args.produccion else "prueba local",
         "commit": commit,
+        "commit_api": api_commit,
         "inicio": start,
         "fin": timestamp(),
         "origen": base,
