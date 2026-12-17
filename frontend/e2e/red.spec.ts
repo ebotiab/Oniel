@@ -11,10 +11,16 @@ async function resaltadas(page: Page) {
     const map = (globalThis as unknown as { __onielMap: MapLibreMap }).__onielMap
     const source = 'oniel-segments'
     const datos = (await (map.getSource(source) as GeoJSONSource).getData()) as FeatureCollection
-    const lineas = datos.features
-      .filter((f) => map.getFeatureState({ source, id: f.id! })?.resaltado)
-      .map((f) => String(f.properties?.line_id))
-    return [...new Set(lineas)].sort()
+    const lineas = new Set<string>()
+    const activos: boolean[] = []
+    for (const f of datos.features) {
+      const estado = map.getFeatureState({ source, id: f.id! })
+      if (estado?.resaltado) lineas.add(String(f.properties?.line_id))
+      activos.push(Boolean(estado?.resaltado) !== Boolean(estado?.atenuado))
+    }
+    // Si hay selección, cada tramo debe estar resaltado o atenuado. Al salir, ninguno.
+    if (!activos.every((activo) => activo === (lineas.size > 0))) return null
+    return [...lineas].sort()
   })
 }
 
@@ -247,6 +253,7 @@ test.describe('Elegir línea sin pestañas', () => {
     await expect.poll(() => resaltadas(page)).toEqual(deLaZona.sort())
     await page.getByTestId('ficha-red').hover()
     await expect(mapa).not.toHaveAttribute('data-lineas-resaltadas')
+    await expect.poll(() => resaltadas(page)).toEqual([])
     // al elegir una línea no queda nada resaltado, ni al volver a la red
     await abrirLinea(page, 'espeluy-jaen')
     await expect(page).toHaveURL(/\/linea\/espeluy-jaen$/)
