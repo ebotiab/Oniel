@@ -1,16 +1,23 @@
 """La API tiene que corresponder al último servidor publicado con el visor."""
 
+import os
 import subprocess
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from unittest.mock import patch
 
 from verificar_servicio import published_api
 
 
 class TestDeployment(unittest.TestCase):
     def test_solo_visor_preserva_servidor_y_datos(self):
-        with TemporaryDirectory() as work:
+        # Los ensayos se pueden lanzar con el repositorio de referencia en GIT_DIR.
+        # El historial de prueba tiene que vivir solo en el directorio temporal.
+        with TemporaryDirectory() as work, patch.dict(os.environ):
+            for key in tuple(os.environ):
+                if key.startswith("GIT_"):
+                    del os.environ[key]
             root = Path(work)
 
             def git(*args):
