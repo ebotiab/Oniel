@@ -2945,6 +2945,30 @@ async def test_la_842_exige_evidencia_del_dia_aunque_coincida_el_viaje(
         assert "por el enlace de Conxo" not in paso["basis"]
 
 
+async def test_la_exportacion_conserva_los_pasos_y_su_orden_al_leer_varios_tramos(
+    imported: dict[str, Any], dsn: str
+) -> None:
+    from oniel.db.pool import connect
+    from oniel.repo import services_repo as repo
+
+    plasencia = "lav-plasencia-badajoz:plasencia:bif-san-esteban"
+    madrid = "lav-madrid-sevilla:madrid-puerta-de-atocha:bif-los-gavilanes"
+    ids = [plasencia, madrid, "sin-tramo", plasencia]
+    async with connect(dsn) as conn:
+        assert await repo.passes_on_segments(conn, [], dt.date(2026, 11, 20)) == {}
+        for day in (dt.date(2026, 11, 20), dt.date(2026, 11, 8), dt.date(2025, 5, 8)):
+            batch = await repo.passes_on_segments(conn, ids, day)
+            assert list(batch) == ids[:3]
+            assert batch["sin-tramo"] == []
+            for key, passes in batch.items():
+                assert passes == await repo.passes_on_segment(conn, key, day)
+            if day == dt.date(2026, 11, 20):
+                assert {p.service.operator_id for p in batch[madrid]} == {"ouigo", "renfe"}
+                assert any(p.segment_pass.later_passes for p in batch[plasencia])
+            if day.year == 2025:
+                assert not any(batch.values())
+
+
 async def test_dos_pasadas_separadas_en_plasencia(client: httpx.AsyncClient) -> None:
     """La vuelta ocupa otra franja. El tren solo suma uno aunque coincidan ambas."""
     segment = "lav-plasencia-badajoz:plasencia:bif-san-esteban"

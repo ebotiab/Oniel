@@ -20,7 +20,7 @@ import logfire
 
 from oniel.domain.availability import availability, node_operators, segment_operators
 from oniel.domain.schemas import NodeOut, NodeServicesOut, SegmentServicesOut, ServiceHistoryOut
-from oniel.repo import datasets_repo, network_repo, services_repo
+from oniel.repo import cache, datasets_repo, network_repo, services_repo
 from oniel.sim.service import public_passes
 
 
@@ -38,7 +38,7 @@ async def export_snapshot(
     conn: asyncpg.Connection, out_dir: Path, date: dt.date | None = None
 ) -> dict[str, Any]:
     """Exporta la instantánea estática dentro de un tramo propio, con sus recuentos."""
-    with logfire.span("export snapshot") as span:
+    with logfire.span("export snapshot") as span, cache.isolated_reads():
         result = await _export_snapshot(conn, out_dir, date)
         span.set_attributes(
             {
@@ -116,25 +116,29 @@ async def _export_snapshot(
                 "counts": await services_repo.daily_counts(conn, ref, dataset.id),
             },
         )
-    for segment in network.segments:
-        passes, kinds = public_passes(
-            segment, await services_repo.passes_on_segment(conn, segment.id, day)
-        )
-        payload = SegmentServicesOut(
-            segment=segment,
-            date=day,
-            passes=passes,
-            counts=kinds,
-            **availability(datasets, day, location=segment.id).warnings(
-                segment_operators(network.lines, segment.line_id, segment.id)
-            ),
-            interruptions=[
-                i for i in network.interruptions if segment.id in i.segment_ids and i.active_on(day)
-            ],
-        )
-        _write(
-            out_dir / "segments" / f"{safe_name(segment.id)}.json", payload.model_dump(mode="json")
-        )
+    # Acotar los pasos residentes en memoria y conservar el orden de las fichas de la API.
+    for group in batched(network.segments, 32, strict=False):
+        batch_passes = await services_repo.passes_on_segments(conn, [s.id for s in group], day)
+        for segment in group:
+            passes, kinds = public_passes(segment, batch_passes[segment.id])
+            payload = SegmentServicesOut(
+                segment=segment,
+                date=day,
+                passes=passes,
+                counts=kinds,
+                **availability(datasets, day, location=segment.id).warnings(
+                    segment_operators(network.lines, segment.line_id, segment.id)
+                ),
+                interruptions=[
+                    i
+                    for i in network.interruptions
+                    if segment.id in i.segment_ids and i.active_on(day)
+                ],
+            )
+            _write(
+                out_dir / "segments" / f"{safe_name(segment.id)}.json",
+                payload.model_dump(mode="json"),
+            )
     # Consultar juntas las estaciones sin retener todos los destinos de la red.
     for batch in batched(nodes_by_id.values(), 32, strict=False):
         ids = [n.id for n in batch]
