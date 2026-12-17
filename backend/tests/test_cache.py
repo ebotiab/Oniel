@@ -1,4 +1,4 @@
-"""Lo leído de la base se guarda en memoria solo dentro de una petición y solo mientras los datos no cambien."""
+"""Lo leído de la base se guarda en memoria en peticiones y en exportaciones independientes."""
 
 from __future__ import annotations
 
@@ -108,3 +108,29 @@ async def test_a_database_without_the_migration_is_served_without_keeping_anythi
     assert version is None
     cache.begin(version)
     assert not cache.active()
+
+
+async def test_isolated_reads_live_only_during_one_export() -> None:
+    load = _Loader()
+    for expected in [1, 2]:
+        with cache.isolated_reads():
+            assert cache.active()
+            first = await cache.remember("lines", load)
+            assert first == [expected]
+            assert await cache.remember("lines", load) is first
+        assert not cache.active()
+
+
+async def test_export_never_reuses_or_replaces_request_data_even_if_it_fails() -> None:
+    load = _Loader()
+    with cache.session(7):
+        first = await cache.remember("lines", load)
+        with pytest.raises(ValueError, match="exportar"), cache.isolated_reads():
+            assert await cache.remember("lines", load) == [2]
+            with cache.isolated_reads():
+                assert await cache.remember("lines", load) == [3]
+            assert await cache.remember("lines", load) == [2]
+            raise ValueError("exportar")
+        assert await cache.remember("lines", load) is first
+    with cache.isolated_reads():
+        assert await cache.remember("lines", load) == [4]
