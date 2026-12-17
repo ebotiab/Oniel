@@ -1,0 +1,127 @@
+{
+  "commit": "9002e26e5f2a90d16d32b1a48b5014a9caeb7ad4",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-17T04:37:01+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-17T03:38:11.430Z",
+    "fin": "2026-12-17T03:39:16.477Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1293,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/nodo/vilanova-i-la-geltru",
+        "identificador": "detalle-nodo",
+        "t": 1698,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/vilanova-i-la-geltru/barcelona-sants",
+        "identificador": "recorridos-resumen",
+        "t": 7284,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/tarragona-barcelona:vilanova-i-la-geltru:barcelona-sants/cierre/2026-12-22/22:59-23:18",
+        "identificador": "sim-resultado",
+        "t": 5585,
+        "width": 1440,
+        "scroll": 1440,
+        "tren": "23:02–23:37\nRegional 18096 Valencia → Barcelona-Estació de França\nPor qué"
+      },
+      {
+        "ruta": "/tramo/tarragona-barcelona:vilanova-i-la-geltru:barcelona-sants/cierre/2027-01-14/22:59-23:18",
+        "identificador": "sim-resultado",
+        "t": 4804,
+        "width": 1440,
+        "scroll": 1440,
+        "tren": "23:02–23:37\nRegional 18096 Valencia → Barcelona-Estació de França\nPor qué"
+      },
+      {
+        "ruta": "/tramo/tarragona-barcelona:vilanova-i-la-geltru:barcelona-sants/cierre/2027-01-15/22:59-23:18",
+        "identificador": "sim-resultado",
+        "t": 3240,
+        "width": 1440,
+        "scroll": 1440,
+        "tren": "23:01–23:37\nRegional 18096 Valencia → Barcelona-Estació de França\nPor qué"
+      }
+    ],
+    "referencia": "2027-01-15",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "tiles.openfreemap.org net::ERR_ABORTED": 10
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 65
+  },
+  "movil": {
+    "inicio": "2026-12-17T03:39:16.588Z",
+    "fin": "2026-12-17T03:40:00.359Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 2128,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/nodo/vilanova-i-la-geltru",
+        "identificador": "detalle-nodo",
+        "t": 3477,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/vilanova-i-la-geltru/barcelona-sants",
+        "identificador": "recorridos-resumen",
+        "t": 3608,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/tarragona-barcelona:vilanova-i-la-geltru:barcelona-sants/cierre/2026-12-22/22:59-23:18",
+        "identificador": "sim-resultado",
+        "t": 3591,
+        "width": 412,
+        "scroll": 412,
+        "tren": "23:02–23:37\nRegional 18096 Valencia → Barcelona-Estació de França\nPor qué"
+      },
+      {
+        "ruta": "/tramo/tarragona-barcelona:vilanova-i-la-geltru:barcelona-sants/cierre/2027-01-14/22:59-23:18",
+        "identificador": "sim-resultado",
+        "t": 4632,
+        "width": 412,
+        "scroll": 412,
+        "tren": "23:02–23:37\nRegional 18096 Valencia → Barcelona-Estació de França\nPor qué"
+      },
+      {
+        "ruta": "/tramo/tarragona-barcelona:vilanova-i-la-geltru:barcelona-sants/cierre/2027-01-15/22:59-23:18",
+        "identificador": "sim-resultado",
+        "t": 5295,
+        "width": 412,
+        "scroll": 412,
+        "tren": "23:01–23:37\nRegional 18096 Valencia → Barcelona-Estació de França\nPor qué"
+      }
+    ],
+    "referencia": "2027-01-15",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {},
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 53
+  }
+}

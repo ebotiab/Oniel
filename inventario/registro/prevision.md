@@ -142,3 +142,16 @@ En el [comparador](1e84a6a/margenes.json) se comprobaron seis recorridos en escr
 ### Vilanova y la vuelta por L’Aldea
 
 El análisis empezó a las 02:22:38 y el turno de datos a las 03:41:42. La [PR #434](https://github.com/ebotiab/Oniel/pull/434) se abrió a las 04:04:13 y se fusionó a las 04:14:05. Logfire validó la versión a las 04:21:36 y a las 04:24:10 se terminaron las [pruebas de escritorio y móvil](64441be/visor.json). La [conciliación de la API](64441be/servicios.json) terminó a las 04:25:22. El turno tardó 42 min 28 s hasta el visor, incluidos los 19 min 57 s desde la apertura. En total transcurrieron 2 h 1 min 32 s desde el primer contraste, que se solapó con otros turnos. Son 36 entregas. La mediana de 27 ciclos de servidor es de 19 min 32 s y la de 15 intervalos de datos de 44 min 04 s. Se descuenta la revisión de #415. La mejora del tiempo de lectura en #433 aún no se descuenta. Se medirá la entrega completa de #329.
+
+### Catálogos compartidos al importar la red
+
+En la [PR #437](https://github.com/ebotiab/Oniel/pull/437) el seguimiento empezó el 17/12 a las 03:54:25, la apertura fue a las 04:23:18 y la fusión a las 04:29:50. Logfire verificó la versión a las 04:37:01. Se repitió la captura tras interrumpirse la primera. Se comprobaron las [dos pantallas](9002e26/visor.json) a las 04:40:00 y la [API](9002e26/servicios.json) a las 04:40:43, con las mismas 873 variantes y 543 recuentos por tramo. Son 45 min 35 s de trabajo, de los que 16 min 42 s corresponden a apertura, CI, despliegue y comprobación del visor. Se solapan con #415 y #329. La muestra incluye 37 entregas, con mediana de 19 min 27 s en 28 ciclos de servidor.
+
+Duraciones agregadas en segundos del servicio de producción, con los mismos datos y 67 fichas de red. Dos ejecuciones, una de cada versión.
+
+| Versión | Red | Once ficheros de horarios | Importación total |
+|---|---:|---:|---:|
+| [64441be](https://github.com/ebotiab/Oniel/commit/64441be750185348fd76f70c42895d806fe876a5) | 78,35 | 309,82 | 397,24 |
+| [9002e26](https://github.com/ebotiab/Oniel/commit/9002e26e5f2a90d16d32b1a48b5014a9caeb7ad4) | 46,42 | 323,31 | 379,32 |
+
+La red se cargó 31,93 s antes. El ahorro observado en el total fue de 17,92 s, un 4,5 %. Cambió también el tiempo de lectura de los horarios. Se mantiene la previsión hasta contar con una entrega completa de datos en estas condiciones.

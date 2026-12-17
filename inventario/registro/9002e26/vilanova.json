@@ -1,0 +1,141 @@
+{
+  "commit": "9002e26e5f2a90d16d32b1a48b5014a9caeb7ad4",
+  "consultado": "2026-12-17T03:38:11.256Z",
+  "checks": [
+    {
+      "date": "2026-12-21",
+      "visitas_en_l_aldea": [
+        "20:26",
+        "21:14"
+      ],
+      "salida": null,
+      "directos": 0
+    },
+    {
+      "date": "2026-12-22",
+      "visitas_en_l_aldea": [
+        "20:26",
+        "21:14"
+      ],
+      "salida": "23:02",
+      "directos": 23
+    },
+    {
+      "date": "2026-12-27",
+      "visitas_en_l_aldea": [
+        "20:26",
+        "21:14"
+      ],
+      "salida": "23:02",
+      "directos": 20
+    },
+    {
+      "date": "2026-12-31",
+      "visitas_en_l_aldea": [
+        "20:26",
+        "21:14"
+      ],
+      "salida": "23:02",
+      "directos": 23
+    },
+    {
+      "date": "2027-01-01",
+      "visitas_en_l_aldea": [
+        "20:26",
+        "21:14"
+      ],
+      "salida": "23:02",
+      "directos": 20
+    },
+    {
+      "date": "2027-01-14",
+      "visitas_en_l_aldea": [
+        "20:26",
+        "21:14"
+      ],
+      "salida": "23:02",
+      "directos": 22
+    },
+    {
+      "date": "2027-01-15",
+      "visitas_en_l_aldea": [
+        "21:14"
+      ],
+      "salida": "23:01",
+      "directos": 22
+    },
+    {
+      "date": "2027-01-24",
+      "visitas_en_l_aldea": [
+        "21:14"
+      ],
+      "salida": "23:01",
+      "directos": 19
+    }
+  ],
+  "cierres": [
+    {
+      "date": "2026-12-22",
+      "start": "22:59",
+      "end": "23:18",
+      "segment_id": "tarragona-barcelona:vilanova-i-la-geltru:barcelona-sants",
+      "tren": "18096",
+      "entra": "23:02",
+      "sale": "23:37"
+    },
+    {
+      "date": "2026-12-27",
+      "start": "22:59",
+      "end": "23:18",
+      "segment_id": "tarragona-barcelona:vilanova-i-la-geltru:barcelona-sants",
+      "tren": "18096",
+      "entra": "23:02",
+      "sale": "23:37"
+    },
+    {
+      "date": "2026-12-31",
+      "start": "22:59",
+      "end": "23:18",
+      "segment_id": "tarragona-barcelona:vilanova-i-la-geltru:barcelona-sants",
+      "tren": "18096",
+      "entra": "23:02",
+      "sale": "23:37"
+    },
+    {
+      "date": "2027-01-01",
+      "start": "22:59",
+      "end": "23:18",
+      "segment_id": "tarragona-barcelona:vilanova-i-la-geltru:barcelona-sants",
+      "tren": "18096",
+      "entra": "23:02",
+      "sale": "23:37"
+    },
+    {
+      "date": "2027-01-14",
+      "start": "22:59",
+      "end": "23:18",
+      "segment_id": "tarragona-barcelona:vilanova-i-la-geltru:barcelona-sants",
+      "tren": "18096",
+      "entra": "23:02",
+      "sale": "23:37"
+    },
+    {
+      "date": "2027-01-15",
+      "start": "22:59",
+      "end": "23:18",
+      "segment_id": "tarragona-barcelona:vilanova-i-la-geltru:barcelona-sants",
+      "tren": "18096",
+      "entra": "23:01",
+      "sale": "23:37"
+    },
+    {
+      "date": "2027-01-24",
+      "start": "22:59",
+      "end": "23:18",
+      "segment_id": "tarragona-barcelona:vilanova-i-la-geltru:barcelona-sants",
+      "tren": "18096",
+      "entra": "23:01",
+      "sale": "23:37"
+    }
+  ]
+}
