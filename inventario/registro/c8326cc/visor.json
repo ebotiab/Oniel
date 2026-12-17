@@ -1,0 +1,167 @@
+{
+  "commit": "c8326cc0165e56b04b2bb0a82e4728446375bafc",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-17T16:09:45+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-17T15:10:47.402Z",
+    "fin": "2026-12-17T15:11:32.383Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1428,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/zaragoza-teruel-sagunt",
+        "identificador": "esquema",
+        "t": 1405,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/zaragoza-teruel-sagunt:aguja-sagunt-teruel:sagunt",
+        "identificador": "interrupcion",
+        "t": 1998,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/zaragoza-teruel-sagunt:teruel:puerto-escandon",
+        "identificador": "interrupcion",
+        "t": 1345,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/zaragoza-castejon-logrono:zaragoza-delicias:aguja-cim-zaragoza",
+        "identificador": "lista-servicios",
+        "t": 4116,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/valencia-castello-tarragona:valencia-estacio-del-nord:bif-joaquin-sorolla-uic",
+        "identificador": "lista-servicios",
+        "t": 5108,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/teruel/valencia-estacio-del-nord",
+        "identificador": "recorrido",
+        "t": 1626,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/valencia-estacio-del-nord/teruel",
+        "identificador": "recorrido",
+        "t": 1384,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/zaragoza-teruel-sagunt:teruel:puerto-escandon/cierre/2026-12-18/00:00-23:59",
+        "identificador": "sim-resultado-interrumpido",
+        "t": 5422,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 3,
+      "tiles.openfreemap.org net::ERR_ABORTED": 14
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 68
+  },
+  "movil": {
+    "inicio": "2026-12-17T15:11:32.445Z",
+    "fin": "2026-12-17T15:12:04.243Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 747,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/zaragoza-teruel-sagunt",
+        "identificador": "esquema",
+        "t": 842,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/zaragoza-teruel-sagunt:aguja-sagunt-teruel:sagunt",
+        "identificador": "interrupcion",
+        "t": 980,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/zaragoza-teruel-sagunt:teruel:puerto-escandon",
+        "identificador": "interrupcion",
+        "t": 1725,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/zaragoza-castejon-logrono:zaragoza-delicias:aguja-cim-zaragoza",
+        "identificador": "lista-servicios",
+        "t": 3600,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/valencia-castello-tarragona:valencia-estacio-del-nord:bif-joaquin-sorolla-uic",
+        "identificador": "lista-servicios",
+        "t": 2816,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/teruel/valencia-estacio-del-nord",
+        "identificador": "recorrido",
+        "t": 1356,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/valencia-estacio-del-nord/teruel",
+        "identificador": "recorrido",
+        "t": 1200,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/zaragoza-teruel-sagunt:teruel:puerto-escandon/cierre/2026-12-18/00:00-23:59",
+        "identificador": "sim-resultado-interrumpido",
+        "t": 4486,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 2,
+      "tiles.openfreemap.org net::ERR_ABORTED": 2
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 59
+  }
+}

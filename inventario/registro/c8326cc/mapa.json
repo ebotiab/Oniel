@@ -1,0 +1,32 @@
+{
+  "commit": "c8326cc0165e56b04b2bb0a82e4728446375bafc",
+  "prueba": "En el visor publicado se tomaron tres muestras seguidas con trazado visible en el lienzo. Los tiempos incluyen la carga del mapa base y la captura de la pantalla en la máquina de prueba.",
+  "equipos": [
+    {
+      "vista": "movil",
+      "ruta": "/linea/zaragoza-teruel-sagunt",
+      "comprobado": "2026-12-17T15:13:17.809Z",
+      "ancho": 413,
+      "alto": 839,
+      "muestras_ms": [
+        8965,
+        9547,
+        10110
+      ],
+      "errores": 0
+    },
+    {
+      "vista": "escritorio",
+      "ruta": "/linea/zaragoza-teruel-sagunt",
+      "comprobado": "2026-12-17T15:13:27.601Z",
+      "ancho": 1440,
+      "alto": 900,
+      "muestras_ms": [
+        7834,
+        8572,
+        9355
+      ],
+      "errores": 0
+    }
+  ]
+}

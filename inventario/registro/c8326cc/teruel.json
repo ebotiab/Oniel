@@ -1,0 +1,168 @@
+{
+  "commit": "c8326cc0165e56b04b2bb0a82e4728446375bafc",
+  "consultado": "2026-12-17T15:10:47.227Z",
+  "dias": [
+    {
+      "date": "2026-11-09",
+      "delicias": 31,
+      "valencia": 46,
+      "interrumpidos": 39
+    },
+    {
+      "date": "2026-11-13",
+      "delicias": 33,
+      "valencia": 48,
+      "interrumpidos": 39
+    },
+    {
+      "date": "2026-11-17",
+      "delicias": 31,
+      "valencia": 46,
+      "interrumpidos": 39
+    },
+    {
+      "date": "2026-12-16",
+      "delicias": 22,
+      "valencia": 46,
+      "interrumpidos": 39
+    },
+    {
+      "date": "2026-12-17",
+      "delicias": 22,
+      "valencia": 46,
+      "interrumpidos": 39
+    },
+    {
+      "date": "2026-12-18",
+      "delicias": 24,
+      "valencia": 47,
+      "interrumpidos": 39
+    },
+    {
+      "date": "2026-12-19",
+      "delicias": 18,
+      "valencia": 34,
+      "interrumpidos": 39
+    },
+    {
+      "date": "2026-12-25",
+      "delicias": 18,
+      "valencia": 34,
+      "interrumpidos": 39
+    },
+    {
+      "date": "2027-01-03",
+      "delicias": 19,
+      "valencia": 37,
+      "interrumpidos": 39
+    },
+    {
+      "date": "2027-01-24",
+      "delicias": 19,
+      "valencia": 37,
+      "interrumpidos": 39
+    }
+  ],
+  "cierres": [
+    {
+      "segment_id": "zaragoza-teruel-sagunt:aguja-cim-zaragoza:aguja-cim-teruel",
+      "date": "2026-12-18",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": 0,
+      "cortado": true
+    },
+    {
+      "segment_id": "zaragoza-teruel-sagunt:teruel:puerto-escandon",
+      "date": "2026-12-18",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": 0,
+      "cortado": true
+    },
+    {
+      "segment_id": "zaragoza-teruel-sagunt:aguja-sagunt-teruel:sagunt",
+      "date": "2026-12-18",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": 0,
+      "cortado": true
+    },
+    {
+      "segment_id": "zaragoza-castejon-logrono:zaragoza-delicias:aguja-cim-zaragoza",
+      "date": "2026-12-18",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": 24,
+      "cortado": false
+    },
+    {
+      "segment_id": "valencia-castello-tarragona:valencia-estacio-del-nord:bif-joaquin-sorolla-uic",
+      "date": "2026-12-18",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": 47,
+      "cortado": false
+    }
+  ],
+  "rutas": [
+    {
+      "from": "teruel",
+      "to": "valencia-estacio-del-nord",
+      "km": 170.8,
+      "inversiones": [
+        "sagunt"
+      ],
+      "cortes": [
+        "teruel-obras-2025-02-17"
+      ]
+    },
+    {
+      "from": "valencia-estacio-del-nord",
+      "to": "teruel",
+      "km": 170.8,
+      "inversiones": [
+        "sagunt"
+      ],
+      "cortes": [
+        "teruel-obras-2025-02-17"
+      ]
+    },
+    {
+      "from": "zaragoza-delicias",
+      "to": "sagunt",
+      "km": 327.7,
+      "inversiones": [],
+      "cortes": [
+        "teruel-obras-2025-02-17"
+      ]
+    },
+    {
+      "from": "sagunt",
+      "to": "zaragoza-delicias",
+      "km": 327.7,
+      "inversiones": [],
+      "cortes": [
+        "teruel-obras-2025-02-17"
+      ]
+    },
+    {
+      "from": "segorbe-ciudad",
+      "to": "les-valls",
+      "km": 36.8,
+      "inversiones": [],
+      "cortes": [
+        "teruel-obras-2025-02-17"
+      ]
+    },
+    {
+      "from": "les-valls",
+      "to": "segorbe-ciudad",
+      "km": 36.8,
+      "inversiones": [],
+      "cortes": [
+        "teruel-obras-2025-02-17"
+      ]
+    }
+  ]
+}
