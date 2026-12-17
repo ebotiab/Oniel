@@ -1,0 +1,84 @@
+{
+  "commit": "4249aad501672d698527cbb585e41db91ce99865",
+  "prueba": "En el visor publicado se tomaron tres muestras seguidas al abrir por separado Vilecha, Clasificación y Quintana-Raneros. Se cotejó en el índice y en cada ficha la posición del último nodo y la longitud acumulada de 1,191 km, 0,788 km y 6,475 km respectivamente. En cada una se comprobaron al menos 950 píxeles de la tinta oscura de la vía, distribuidos en al menos 12 franjas horizontales y 5 verticales del lienzo. Los tiempos incluyen la carga del mapa base y la captura de la pantalla en la máquina de prueba.",
+  "equipos": [
+    {
+      "vista": "movil",
+      "ruta": "/linea/enlace-cambiador-vilecha",
+      "comprobado": "2026-12-17T23:42:23.121Z",
+      "ancho": 413,
+      "alto": 839,
+      "muestras_ms": [
+        11221,
+        11776,
+        12399
+      ],
+      "errores": 0
+    },
+    {
+      "vista": "movil",
+      "ruta": "/linea/enlace-cambiador-clasificacion",
+      "comprobado": "2026-12-17T23:42:33.637Z",
+      "ancho": 413,
+      "alto": 839,
+      "muestras_ms": [
+        9288,
+        9799,
+        10330
+      ],
+      "errores": 0
+    },
+    {
+      "vista": "movil",
+      "ruta": "/linea/enlace-quintana-raneros",
+      "comprobado": "2026-12-17T23:42:47.030Z",
+      "ancho": 413,
+      "alto": 839,
+      "muestras_ms": [
+        9687,
+        10166,
+        13117
+      ],
+      "errores": 0
+    },
+    {
+      "vista": "escritorio",
+      "ruta": "/linea/enlace-cambiador-vilecha",
+      "comprobado": "2026-12-17T23:42:55.898Z",
+      "ancho": 1440,
+      "alto": 900,
+      "muestras_ms": [
+        7190,
+        7871,
+        8617
+      ],
+      "errores": 0
+    },
+    {
+      "vista": "escritorio",
+      "ruta": "/linea/enlace-cambiador-clasificacion",
+      "comprobado": "2026-12-17T23:43:07.503Z",
+      "ancho": 1440,
+      "alto": 900,
+      "muestras_ms": [
+        9493,
+        10565,
+        11299
+      ],
+      "errores": 0
+    },
+    {
+      "vista": "escritorio",
+      "ruta": "/linea/enlace-quintana-raneros",
+      "comprobado": "2026-12-17T23:43:15.829Z",
+      "ancho": 1440,
+      "alto": 900,
+      "muestras_ms": [
+        6531,
+        7156,
+        8054
+      ],
+      "errores": 0
+    }
+  ]
+}

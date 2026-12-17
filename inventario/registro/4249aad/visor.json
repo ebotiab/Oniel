@@ -1,0 +1,208 @@
+{
+  "commit": "4249aad501672d698527cbb585e41db91ce99865",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-18T00:41:40+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-17T23:44:34.934Z",
+    "fin": "2026-12-17T23:45:41.383Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 2443,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/enlace-cambiador-vilecha",
+        "identificador": "esquema",
+        "t": 1536,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/enlace-cambiador-vilecha:cambiador-vilecha:aguja-iberica-vilecha",
+        "identificador": "lista-servicios",
+        "t": 7854,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/enlace-cambiador-clasificacion",
+        "identificador": "esquema",
+        "t": 1465,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/enlace-cambiador-clasificacion:cambiador-clasificacion:bif-clasificacion",
+        "identificador": "lista-servicios",
+        "t": 3424,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/enlace-quintana-raneros",
+        "identificador": "esquema",
+        "t": 1436,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/enlace-quintana-raneros:bif-leon:quintana-raneros",
+        "identificador": "lista-servicios",
+        "t": 4089,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/palencia/leon",
+        "identificador": "recorrido",
+        "t": 1298,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/leon/palencia",
+        "identificador": "recorrido",
+        "t": 964,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/palencia/quintana-raneros",
+        "identificador": "recorrido",
+        "t": 1389,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/quintana-raneros/palencia",
+        "identificador": "recorrido",
+        "t": 1385,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/enlace-cambiador-vilecha:cambiador-vilecha:aguja-iberica-vilecha/cierre/2026-12-18/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 5358,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 18,
+      "tiles.openfreemap.org net::ERR_ABORTED": 19
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 161
+  },
+  "movil": {
+    "inicio": "2026-12-17T23:45:41.504Z",
+    "fin": "2026-12-17T23:46:45.847Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1424,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/enlace-cambiador-vilecha",
+        "identificador": "esquema",
+        "t": 1222,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/enlace-cambiador-vilecha:cambiador-vilecha:aguja-iberica-vilecha",
+        "identificador": "lista-servicios",
+        "t": 5130,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/enlace-cambiador-clasificacion",
+        "identificador": "esquema",
+        "t": 874,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/enlace-cambiador-clasificacion:cambiador-clasificacion:bif-clasificacion",
+        "identificador": "lista-servicios",
+        "t": 5882,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/enlace-quintana-raneros",
+        "identificador": "esquema",
+        "t": 1300,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/enlace-quintana-raneros:bif-leon:quintana-raneros",
+        "identificador": "lista-servicios",
+        "t": 5823,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/palencia/leon",
+        "identificador": "recorrido",
+        "t": 1430,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/leon/palencia",
+        "identificador": "recorrido",
+        "t": 1014,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/palencia/quintana-raneros",
+        "identificador": "recorrido",
+        "t": 1489,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/quintana-raneros/palencia",
+        "identificador": "recorrido",
+        "t": 1339,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/enlace-cambiador-vilecha:cambiador-vilecha:aguja-iberica-vilecha/cierre/2026-12-18/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 5322,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "tiles.openfreemap.org net::ERR_ABORTED": 4
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 98
+  }
+}
