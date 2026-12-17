@@ -5438,7 +5438,7 @@
       "license": "© Administrador de infraestructuras ferroviarias. Cualquier uso con la mención de autoría indicada en la ficha",
       "license_url": "https://www.arcgis.com/home/item.html?id=4ec7c0fb3cab42b0b488d65e65eeb7aa",
       "retrieved_on": "2026-12-16",
-      "coverage": "Ejes ferroviarios y extremos de los tramos según la tramificación común. En la línea 050 se toma el interior del túnel del tramo 120500290, entre Girona y Figueres-Vilafant. Las líneas 620 y 630 siguen los tramos 036200010 y 026300010 a 026300030. En la 508 se usa el tramo 045080010 desde Badajoz a la frontera portuguesa. Para la 024, el tramo 130240010, de Blancales a la aguja de Yeles. En Barcelona, los tramos 022000570, 022000575 y 022000585 de la 200 y sus bifurcaciones con las líneas 270 y 276. En la 068, vía doble y longitud de referencia de 5.552 m en el tramo 120680010.",
+      "coverage": "Ejes ferroviarios y extremos de los tramos según la tramificación común. En la línea 050 se toma el interior del túnel del tramo 120500290, entre Girona y Figueres-Vilafant. Las líneas 620 y 630 siguen los tramos 036200010 y 026300010 a 026300030. En la 508 se usa el tramo 045080010 desde Badajoz a la frontera portuguesa. Para la 024, el tramo 130240010, de Blancales a la aguja de Yeles. En Barcelona, los tramos 022000570, 022000575 y 022000585 de la 200 y sus bifurcaciones con las líneas 270 y 276. En la 068, vía doble y longitud de referencia de 5.552 m en el tramo 120680010. El tramo 130440010 identifica la vía única de ancho estándar entre B0323 y A6422.",
       "notes": "Servicio geográfico de Adif. Se conservan las 1.176 entidades de la consulta en WGS84. La geometría bajo tierra es una referencia cartográfica. No acredita velocidades ni la ubicación de cada una de las vías. Consulta original en https://services7.arcgis.com/XTupIrLX53AjaJqO/arcgis/rest/services/Tramos_en_servicio_Adif_p%C3%BAblico/FeatureServer/0/query?where=1%3D1&outFields=*&orderByFields=FID&returnGeometry=true&outSR=4326&geometryPrecision=7&f=geojson",
       "file": "raw/adif/tramos_2026-12-16.geojson.gz"
     },
@@ -5870,9 +5870,53 @@
       "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-25162",
       "license": "Disposición oficial publicada en el BOE, artículo 13 de la Ley de Propiedad Intelectual.",
       "retrieved_on": "2026-12-17",
-      "coverage": "Las líneas 068 de Vallecas a Los Gavilanes y 024 de Yeles a Blancales figuran completas, con sus dos dependencias.",
+      "coverage": "Las líneas 068 de Vallecas a Los Gavilanes y 024 de Yeles a Blancales figuran completas, con sus dos dependencias. El apartado A3 identifica los dos extremos de la 044.",
       "notes": "Resolución de 27 de noviembre de 2026, BOE-A-2026-25162. Sustituye la referencia de 2025 para los dos enlaces.",
       "file": "raw/adif/reglamento_canones_av_2026_2026-12-17.json"
+    },
+    {
+      "id": "osm-044-jesus-jesus",
+      "name": "Vía 1563787612 de la línea 044",
+      "publisher": "Colaboradores de OpenStreetMap",
+      "url": "https://api.openstreetmap.org/api/0.6/way/1563787612/full.json",
+      "license": "© Colaboradores de OpenStreetMap, ODbL 1.0",
+      "license_url": "https://www.openstreetmap.org/copyright",
+      "retrieved_on": "2026-12-17",
+      "coverage": "Aguja de Jesús y electrificación a 25 kV.",
+      "file": "raw/osm/way_1563787612_044_2026-12-17.json"
+    },
+    {
+      "id": "osm-044-jesus-sorolla",
+      "name": "Vía 1452316225 de la línea 044",
+      "publisher": "Colaboradores de OpenStreetMap",
+      "url": "https://api.openstreetmap.org/api/0.6/way/1452316225/full.json",
+      "license": "© Colaboradores de OpenStreetMap, ODbL 1.0",
+      "license_url": "https://www.openstreetmap.org/copyright",
+      "retrieved_on": "2026-12-17",
+      "coverage": "Aguja de Joaquín Sorolla UIC y electrificación a 3 kV.",
+      "file": "raw/osm/way_1452316225_044_2026-12-17.json"
+    },
+    {
+      "id": "osm-044-jesus",
+      "name": "Enlace de las vías de Jesús con la costa de Castellón",
+      "publisher": "Colaboradores de OpenStreetMap",
+      "url": "https://www.openstreetmap.org/way/1563787612",
+      "license": "© Colaboradores de OpenStreetMap, ODbL 1.0",
+      "license_url": "https://www.openstreetmap.org/copyright",
+      "retrieved_on": "2026-12-17",
+      "coverage": "Eje entre las agujas 13319047127 y 7684021895 por las vías 1563787612 y 1452316225 en sentido inverso al de dibujo. Cambia la tensión indicada en el nodo 14234612244.",
+      "file": "raw/osm/jesus_044_2026-12-17.geojson"
+    },
+    {
+      "id": "adif-canal-valencia-2024",
+      "name": "Desvíos de vía en el canal de acceso de València",
+      "publisher": "Adif Alta Velocidad",
+      "url": "https://valenciaparquecentral.es/images/noticias/2024/241230_np_Adif_completa_desvios_via_canal_acceso.pdf",
+      "license": "Referencia documental y hechos. No se reproduce la nota ni sus imágenes.",
+      "retrieved_on": "2026-12-17",
+      "coverage": "Estado de los accesos de ancho mixto e ibérico y de la alta velocidad al 30 de diciembre de 2024.",
+      "notes": "Las obras del túnel continúan después de abrirse los desvíos. La noticia no determina la posición de las agujas.",
+      "file": "raw/adif/desvios_canal_valencia_2024_2026-12-17.json"
     }
   ]
 }

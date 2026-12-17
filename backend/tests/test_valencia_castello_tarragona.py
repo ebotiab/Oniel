@@ -22,6 +22,8 @@ from oniel.validate import loaded_line
 LINE = "valencia-castello-tarragona"
 NORD = "valencia-estacio-del-nord"
 SOROLLA = "valencia-joaquin-sorolla"
+JOIN = "bif-joaquin-sorolla-uic"
+LINK = "enlace-jesus-joaquin-sorolla"
 CASTELLO = "castello-de-la-plana"
 BOELLA = "cambiador-la-boella"
 CAMP = "camp-de-tarragona"
@@ -37,7 +39,7 @@ SHAPES = {
     # regionales de Tortosa a Barcelona por Tarragona ciudad
     (FEREDAT, "l-aldea-amposta-tortosa"): 18,
     # AVE de Madrid, de València-Joaquín Sorolla a Castelló
-    (CASTELLO, SOROLLA): 17,
+    (JOIN, CASTELLO): 17,
     # Intercity y regionales de València a Barcelona por Tarragona ciudad
     (FEREDAT, NORD): 8,
     # Media Distancia de València a Teruel y Zaragoza: hasta Sagunt
@@ -55,7 +57,7 @@ def coast() -> BuiltNetwork:
 
 @pytest.fixture(scope="module")
 def lines(coast: BuiltNetwork) -> list[LoadedLine]:
-    specs = (SPEC, BCN_SPEC, LAV_VALENCIA_SPEC)
+    specs = (SPEC, BCN_SPEC, LAV_VALENCIA_SPEC, DATA_DIR / "curated" / f"{LINK}.json")
     others = [build_network(load_network_spec(p), DATA_DIR) for p in specs]
     return [loaded_line(net) for net in (*others, coast)]
 
@@ -99,14 +101,13 @@ def test_the_line_runs_from_valencia_nord_to_camp_de_tarragona(coast: BuiltNetwo
     assert coast.node(BOELLA).km == pytest.approx(254.1, abs=0.1)
     assert coast.line.polyline.length_km == pytest.approx(266.6, abs=0.2)
     ids = [n.spec.id for n in coast.nodes]
-    assert len(ids) == 36 and ids[:3] == [NORD, SOROLLA, "valencia-la-font-de-sant-lluis"]
+    assert len(ids) == 36 and ids[:3] == [NORD, JOIN, "valencia-la-font-de-sant-lluis"]
     assert ids[-4:] == ["cambrils", FEREDAT, BOELLA, CAMP]
     kinds = {n.spec.id: n.spec.kind for n in coast.nodes if n.spec.kind != "estacion"}
-    assert kinds == {FEREDAT: "bifurcacion", BOELLA: "cambiador"}
+    assert kinds == {JOIN: "bifurcacion", FEREDAT: "bifurcacion", BOELLA: "cambiador"}
     # las estaciones en las que paran los trenes de largo recorrido y el cambiador son principales
     assert [n.spec.id for n in coast.nodes if n.spec.rank == "principal"] == [
         NORD,
-        SOROLLA,
         "sagunt",
         CASTELLO,
         "benicassim",
@@ -118,35 +119,42 @@ def test_the_line_runs_from_valencia_nord_to_camp_de_tarragona(coast: BuiltNetwo
         BOELLA,
         CAMP,
     ]
-    # todas las estaciones están sobre el trazado, salvo la cabecera y las dos compartidas
+    # todas las estaciones están sobre el trazado, salvo las dos cabeceras
     apart = {n.spec.id: round(n.offset_m) for n in coast.nodes if n.offset_m > 25}
-    assert apart == {NORD: 70, SOROLLA: 148, CAMP: 62}
-    # los tres puntos kilométricos de la numeración actual que dan las fuentes
+    assert apart == {NORD: 70, CAMP: 62}
+    # los cuatro puntos kilométricos de la numeración actual que dan las fuentes
     pks = {n.spec.id: (n.km, n.spec.reference_pk_km) for n in coast.nodes if n.spec.reference_pk_km}
-    assert set(pks) == {"valencia-la-font-de-sant-lluis", CASTELLO, BOELLA}
+    assert set(pks) == {JOIN, "valencia-la-font-de-sant-lluis", CASTELLO, BOELLA}
     assert all(abs(km - pk) < 0.2 for km, pk in pks.values())
     # ningún tramo se queda sin velocidad: el comparador da tiempo para todos sus recorridos
     assert all(s.max_speed_kmh and s.typical_speed_kmh for s in coast.segments)
     assert max(s.max_speed_kmh or 0 for s in coast.segments) == 220
 
 
-def test_both_ends_are_nodes_that_other_lines_define(coast: BuiltNetwork) -> None:
-    """València-Joaquín Sorolla es de la alta velocidad de Madrid a Valencia y Camp de Tarragona,
-    de la de Madrid a Barcelona: esta línea los incorpora sin moverlos ni cambiarles nada."""
-    for path, node_id in ((LAV_VALENCIA_SPEC, SOROLLA), (BCN_SPEC, CAMP)):
-        other = load_network_spec(path)
-        theirs = next(n for n in other.nodes if n.id == node_id)
-        ours = coast.node(node_id).spec
-        assert not theirs.shared and ours.shared and ours.description is None
-        assert ours.position == theirs.position and ours.name == theirs.name
-        # la conexión a trazos que anunciaba esta línea ya no sale de la otra
-        assert not [c for c in other.connections if c.node_id == node_id]
-        # y sus paradas dicen por dónde sigue el tren
-        via = other.stop_mappings["65300"].via
-        assert [(v.line, v.node) for v in via] == [(LINE, node_id)]
-    # la Estació del Nord es otra estación: la línea sale de ella y pasa junto a Joaquín Sorolla
-    assert coast.node(NORD).km == 0 and coast.node(SOROLLA).km == pytest.approx(0.76, abs=0.05)
-    assert not coast.node(NORD).spec.shared
+def test_camp_and_the_link_from_jesus_meet_the_coast(coast: BuiltNetwork) -> None:
+    other = load_network_spec(BCN_SPEC)
+    theirs = next(n for n in other.nodes if n.id == CAMP)
+    ours = coast.node(CAMP).spec
+    assert not theirs.shared and ours.shared and ours.description is None
+    assert ours.position == theirs.position and ours.name == theirs.name
+    assert not [c for c in other.connections if c.node_id == CAMP]
+    assert [(v.line, v.node) for v in other.stop_mappings["65300"].via] == [(LINE, CAMP)]
+
+    high_speed = load_network_spec(LAV_VALENCIA_SPEC)
+    link = load_network_spec(DATA_DIR / "curated" / f"{LINK}.json")
+    assert [(v.line, v.node) for v in high_speed.stop_mappings["65300"].via] == [
+        (LINK, "bif-jesus"),
+        (LINE, JOIN),
+    ]
+    assert link.nodes[-1].id == JOIN and link.nodes[-1].shared
+    assert link.nodes[-1].position == coast.node(JOIN).spec.position
+    assert not coast.node(JOIN).spec.shared
+    assert SOROLLA not in {n.spec.id for n in coast.nodes}
+    assert coast.node(NORD).km == 0
+    assert coast.node(JOIN).km == pytest.approx(1.977, abs=0.005)
+    assert coast.spec.stop_mappings["03216"].node is None
+    assert coast.spec.stop_mappings["03216"].exits == [JOIN]
+
     # lo que sigue sin cargar sale a trazos; hacia el sur ya está la línea de Xàtiva y Alicante
     assert {c.id: c.node_id for c in coast.spec.connections} == {
         "sagunt-teruel": "sagunt",
@@ -154,7 +162,7 @@ def test_both_ends_are_nodes_that_other_lines_define(coast: BuiltNetwork) -> Non
 
 
 def test_gauge_and_signalling_change_along_the_line(coast: BuiltNetwork) -> None:
-    """Ancho ibérico en la línea, con una vía de ancho mixto de València-Joaquín Sorolla a
+    """Ancho ibérico en la línea, con una vía de ancho mixto de la bifurcación a
     Castelló y ancho estándar a 25 kV del cambiador de La Boella a Camp de Tarragona."""
     assert coast.spec.line.gauge_mm == 1668 and coast.spec.line.electrification == "3 kV CC"
     by_id = {s.id.split(":", 1)[1]: s for s in coast.segments}
@@ -163,7 +171,7 @@ def test_gauge_and_signalling_change_along_the_line(coast: BuiltNetwork) -> None
     last = f"{BOELLA}:{CAMP}"
     assert gauge.pop(last) == "estandar"
     assert len(gauge) == 18 and set(gauge.values()) == {"mixto"}
-    assert f"{NORD}:{SOROLLA}" not in gauge and f"almassora:{CASTELLO}" in gauge
+    assert f"{NORD}:{JOIN}" not in gauge and f"almassora:{CASTELLO}" in gauge
     assert f"{CASTELLO}:benicassim" not in gauge
     power = {k for k, s in by_id.items() if "electrification" in s.attributes}
     assert power == {last} and by_id[last].attributes["electrification"].value == "25 kV 50 Hz"
@@ -273,14 +281,14 @@ def test_trains_from_madrid_join_at_joaquin_sorolla(
     feed: GtfsFeed, coast: BuiltNetwork, lines: list[LoadedLine]
 ) -> None:
     """Los AVE de Madrid a Castelló paran en València-Joaquín Sorolla, no en la Estació del Nord:
-    recorren la línea desde ese nodo y no cuentan en el primer tramo."""
+    recorren la costa desde la bifurcación y no cuentan en el primer tramo."""
     trips = [t for t in select_trips_for_spec(feed, coast.spec) if "03216" in _stops(t)]
     assert len(trips) == 17 and all(t.product == "AVE" for t in trips)
     for trip in trips:
         passes = _passes(trip, feed, coast, lines)
-        assert len(passes) == 18 and _ends(passes) == (CASTELLO, SOROLLA)
+        assert len(passes) == 18 and _ends(passes) == (JOIN, CASTELLO)
         assert {p.kind for p in passes} == {"estimado"}
-    # los Euromed salen de la Estació del Nord y pasan junto a Joaquín Sorolla sin parar
+    # los Euromed de la Estació del Nord llegan a la misma bifurcación por vía ibérica
     euromed = next(t for t in select_trips_for_spec(feed, coast.spec) if t.product == "Euromed")
     by_id = {p.segment_id: p for p in _passes(euromed, feed, coast, lines)}
-    assert by_id[f"{LINE}:{NORD}:{SOROLLA}"].kind == "estimado"
+    assert by_id[f"{LINE}:{NORD}:{JOIN}"].kind == "estimado"

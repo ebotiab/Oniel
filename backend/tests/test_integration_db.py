@@ -351,7 +351,11 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
     assert gtfs1["lines"][LAV_VALENCIA]["trips"] == 489
     # 4.314 pasos hasta que la línea empezó en Madrid-Chamartín: sus 367 viajes de Chamartín
     # recorren además los dos tramos nuevos, el túnel y el acceso (4.314 + 2 × 367 = 5.048)
-    assert gtfs1["lines"][LAV_VALENCIA]["passes"] == {"estimado": 5048}
+    assert gtfs1["lines"][LAV_VALENCIA]["passes"] == {"estimado": 5302}
+    jesus = gtfs1["lines"]["enlace-jesus-joaquin-sorolla"]
+    assert (jesus["trips"], jesus["train_numbers"]) == (17, 4)
+    assert jesus["passes"] == {"estimado": 34}
+    assert jesus["resolution"] == {"completa": 17}
     assert gtfs1["lines"][MEDITERRANEO]["trips"] == 253
     assert gtfs1["lines"][MEDITERRANEO]["passes"] == {"estimado": 4223, "publicado": 2107}
     assert gtfs1["lines"][MEDITERRANEO]["route_overrides"] == {
@@ -494,7 +498,8 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
     assert ouigo1["train_numbers"] == 30 + 18
     assert ouigo1["lines"][LAV_VALENCIA]["trips"] == 22
     # sus 22 viajes salen todos de Madrid-Chamartín: dos tramos más cada uno (224 + 44)
-    assert ouigo1["lines"][LAV_VALENCIA]["passes"] == {"estimado": 268}
+    assert ouigo1["lines"][LAV_VALENCIA]["passes"] == {"estimado": 280}
+    assert ouigo1["lines"]["enlace-jesus-joaquin-sorolla"]["trips"] == 0
     # 10 de ellos siguen por la línea de Albacete a Alicante; dos dejan la línea en la bifurcación
     # de Murcia sin entrar en Alicante, por su regla de recorrido
     assert ouigo1["lines"][LAV_ALICANTE]["trips"] == 10
@@ -532,7 +537,7 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
     # los 5 de Ouigo a Murcia que paran en Alicante pasan además por el enlace de Monforte del Cid
     assert ouigo1["lines"][LINK_MONFORTE]["trips"] == 5
     assert ouigo1["lines"][LINK_MONFORTE]["passes"] == {"estimado": 5}
-    assert ouigo1["passes"] == {"estimado": 306 + 128 + 420 + 35 + 268 + 86 + 51 + 40 + 5}
+    assert ouigo1["passes"] == {"estimado": 306 + 128 + 420 + 35 + 280 + 86 + 51 + 40 + 5}
     assert ouigo1["unmapped_stops"] == {}
     assert ouigo1["resolution"] == {"completa": 47 + 22}
     assert ouigo1["dataset"]["id"] == ouigo2["dataset"]["id"] == OUIGO_DATASET_ID
@@ -589,6 +594,7 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
         + 1  # el acceso a Estació de França por la 200
         + 2  # la 240 y el acceso a Sants por la 276
         + 1  # enlace de Perales del Río
+        + 1  # enlace de Jesús a Joaquín Sorolla UIC
     )
     # los 9 y los 8 son los tramos de la línea de Albacete a Alicante y de la de Monforte del Cid
     # a Murcia; los 35, los de la de Valencia a Camp de Tarragona; los 5, la de Madrid a
@@ -654,6 +660,7 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
         + 1  # Badajoz a la frontera portuguesa
         + 1  # enlace de Blancales a Yeles
         + 1  # la 068 desde Vallecas a Los Gavilanes
+        + 3  # dos tramos de la 044 y la bifurcación Jesús en la 040
     )
     assert c["services"] == trips + 47 + 22
     # (los 267 de la convencional son los de los trenes de la línea de Extremadura entre
@@ -661,7 +668,7 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
     renfe_passes = (
         (4295 + 121) + (1968 + 267 + 523) + (66 + 372) + (226 + 20) + (62 + 18) + (478 + 516)
     )
-    renfe_passes += (1250 + 68) + 498 + 6851 + 97 + 224 + 5048 + 1979 + (677 + 120) + (4223 + 2107)
+    renfe_passes += (1250 + 68) + 498 + 6851 + 97 + 224 + 5302 + 1979 + (677 + 120) + (4223 + 2107)
     # Extremadura: Madrid – Plasencia, Plasencia – Badajoz, el ramal de Mérida y el trazado antiguo
     renfe_passes += (2051 + 582) + (2247 + 134) + 344 + (26 + 26)
     renfe_passes += 3409  # la de Madrid a Valladolid, todos estimados
@@ -704,9 +711,10 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
     renfe_passes += 141 + 48 + 36  # Pamplona–Altsasu y su enlace hacia Vitoria
     renfe_passes += 4  # dos variantes por sentido del AVE de Valencia a Sevilla por la 024
     renfe_passes += 8 + 8  # Zaragoza–Córdoba y Zaragoza–Ciudad Real por la 068
+    renfe_passes += 2 * 17  # los dos tramos de la 044 en cada variante hacia Castelló
     renfe_passes -= 4  # Intercity de Huelva en Santa Justa por la 400 y el cambiador
     assert (
-        c["service_segment_passes"] == renfe_passes + 306 + 128 + 420 + 35 + 268 + 86 + 51 + 40 + 5
+        c["service_segment_passes"] == renfe_passes + 306 + 128 + 420 + 35 + 280 + 86 + 51 + 40 + 5
     )
     assert c["import_runs"] == 4
     # el mismo fichero dos veces es un solo conjunto de datos, reconocido por su SHA-256
@@ -913,6 +921,7 @@ async def test_network_endpoint(client: httpx.AsyncClient) -> None:
         + 1  # Badajoz a la frontera portuguesa
         + 1  # enlace de Blancales a Yeles
         + 1  # la 068 desde Vallecas a Los Gavilanes
+        + 3  # dos tramos de la 044 y la bifurcación Jesús en la 040
     )
     assert data["connection_features"]["features"]
     # la conexión a trazos Manzanares–Ciudad Real desaparece: ahora es una línea cargada, y de
@@ -959,6 +968,7 @@ async def test_network_endpoint(client: httpx.AsyncClient) -> None:
     # también las cuatro líneas de Extremadura tienen vía única: enteros el ramal de Mérida y el
     # trazado antiguo, la convencional desde Humanes y 10 de los 14 tramos de la línea nueva
     assert {s["line_id"] for s in single} == {
+        "enlace-jesus-joaquin-sorolla",
         "pamplona-altsasu",
         "enlace-altsasu-vitoria",
         "logrono-miranda",
@@ -1107,6 +1117,7 @@ async def test_network_endpoint(client: httpx.AsyncClient) -> None:
         "sant-vicenc-vilafranca",
         "hospitalet-sants",
         "enlace-perales-del-rio",
+        "enlace-jesus-joaquin-sorolla",
     ]
     # Los accesos de Planetario y El Chaparral ya tienen vía propia en el índice.
     assert "conv-madrid-extremadura" not in connections
@@ -1239,6 +1250,7 @@ async def test_segments_carry_their_attributes_with_source_and_date(
         + 1  # Badajoz a la frontera portuguesa
         + 1  # enlace de Blancales a Yeles
         + 1  # la 068 desde Vallecas a Los Gavilanes
+        + 3  # dos tramos de la 044 y la bifurcación Jesús en la 040
     )
     # la velocidad declarada, solo donde OpenStreetMap no la trae o la trae mal: tres tramos de
     # la alta velocidad de Barcelona, a la salida de Zaragoza y a la entrada y la salida de
@@ -1261,6 +1273,8 @@ async def test_segments_carry_their_attributes_with_source_and_date(
         "badajoz-elvas:badajoz:frontera-badajoz-elvas": 120,
         "enlace-blancales-yeles:bif-blancales:bif-yeles": 160,
         "enlace-perales-del-rio:bif-vallecas-av:bif-los-gavilanes": 160,
+        "enlace-jesus-joaquin-sorolla:bif-jesus:cambio-tension-jesus": 60,
+        "enlace-jesus-joaquin-sorolla:cambio-tension-jesus:bif-joaquin-sorolla-uic": 60,
         # El cuadro de FGC acaba en Santa Linya. Se conservan sin dato los siete tramos al norte.
         "lleida-la-pobla:lleida-pirineus:limite-adif-fgc": 60,
         "lleida-la-pobla:limite-adif-fgc:poligon-industrial-del-segre": 60,
@@ -1346,6 +1360,7 @@ async def test_segments_carry_their_attributes_with_source_and_date(
         k: v for k, v in wire.items() if k not in own_wire and k not in tronco and k not in medina
     } == {
         f"{MEDITERRANEO}:cambiador-la-boella:camp-de-tarragona": "25 kV 50 Hz",
+        "enlace-jesus-joaquin-sorolla:cambio-tension-jesus:bif-joaquin-sorolla-uic": "3 kV CC",
         f"{MADRID_PLASENCIA}:bif-planetario:leganes": "3 kV CC",
         f"{MADRID_PLASENCIA}:leganes:fuenlabrada": "3 kV CC",
         f"{MADRID_PLASENCIA}:fuenlabrada:humanes": "3 kV CC",
@@ -1405,7 +1420,7 @@ async def test_segments_carry_their_attributes_with_source_and_date(
     coast = {s: v for s, v in values.items() if s.startswith(MEDITERRANEO)}
     assert len(coast) == 19 and sorted(coast.values()) == ["estandar"] + ["mixto"] * 18
     assert coast[f"{MEDITERRANEO}:cambiador-la-boella:camp-de-tarragona"] == "estandar"
-    assert f"{MEDITERRANEO}:valencia-estacio-del-nord:valencia-joaquin-sorolla" not in coast
+    assert f"{MEDITERRANEO}:valencia-estacio-del-nord:bif-joaquin-sorolla-uic" not in coast
     attributes = {
         "tracks",
         "proteccion_tren",
@@ -2087,6 +2102,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
             + 1  # tramos V68 de Adif y Adif AV, para el túnel de Girona
             + 6  # dependencias de la 240 y cinco posiciones de Renfe en la 276
             + 4  # eje de la 068, cánones de Adif AV, recorrido de Fomento y oferta de Renfe
+            + 4  # eje y vías de la 044, desvíos del canal de acceso
         )
     )
     assert sum(s["id"] == "adif-tramos-v68" for s in cov["sources"]) == 1
@@ -2208,6 +2224,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
         "sant-vicenc-vilafranca",
         "hospitalet-sants",
         "enlace-perales-del-rio",
+        "enlace-jesus-joaquin-sorolla",
     ]
     # la cobertura dice de qué conjunto de datos salen las cifras y el día de referencia
     # un conjunto por fuente de horarios: el de Ouigo y el de Renfe
@@ -2308,6 +2325,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
         "sant-vicenc-vilafranca": ["renfe"],
         "hospitalet-sants": ["renfe"],
         "enlace-perales-del-rio": ["renfe"],
+        "enlace-jesus-joaquin-sorolla": ["renfe"],
         "logrono-miranda": ["renfe"],
     }
     assert (
@@ -2994,12 +3012,19 @@ async def test_routes_between_madrid_and_ciudad_real(client: httpx.AsyncClient) 
         260.5,
         558.0,
         613.5,
-        841.1,
+        847.0,
         910.9,
         # por Cuenca, València, Xàtiva, Alicante, Albacete, Alcázar y Manzanares: ocho líneas, que
         # con el tope de cinco pasos de una línea a otra que hubo hasta noviembre de 2026 no salía
-        982.8,
+        988.6,
     ]
+    # Para pasar de la alta velocidad al acceso de la estación del Nord
+    # se cambia de sentido en Joaquín Sorolla y después en La Font.
+    for index in (4, 6):
+        assert r.json()["routes"][index]["reverse_node_ids"] == [
+            "valencia-joaquin-sorolla",
+            "valencia-la-font-de-sant-lluis",
+        ]
     assert body["routes"][0]["time_min"] == 39
     assert "velocidad habitual" in body["method"]
     assert all(route["interruptions"] == [] for route in body["routes"])
@@ -3450,6 +3475,7 @@ async def test_alternatives_count_the_trains_of_each_segment(client: httpx.Async
         "sant-vicenc-vilafranca",
         "hospitalet-sants",
         "enlace-perales-del-rio",
+        "enlace-jesus-joaquin-sorolla",
     ]
     # ningún operador declarado se queda sin trenes: los de Iryo salen de una compilación no oficial
     assert out["missing_operator_ids"] == []
@@ -3598,6 +3624,7 @@ async def test_snapshot_parts_add_up_to_the_whole_network(
         "sant-vicenc-vilafranca",
         "hospitalet-sants",
         "enlace-perales-del-rio",
+        "enlace-jesus-joaquin-sorolla",
     ]
     assert sorted(p.name for p in (tmp_path / "lines").iterdir()) == sorted(
         f"{line}.json" for line in result["lines"]

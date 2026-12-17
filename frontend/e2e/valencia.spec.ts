@@ -87,7 +87,7 @@ test.describe('La línea de alta velocidad Madrid – Cuenca – Valencia', () =
   })
 
   test('el último tramo dice que el bloqueo cambia a la entrada de Valencia', async ({ page }) => {
-    await page.goto('/tramo/lav-madrid-valencia:siete-aguas-av:valencia-joaquin-sorolla')
+    await page.goto('/tramo/lav-madrid-valencia:siete-aguas-av:bif-jesus')
     await expect(page.getByTestId('detalle-tramo')).toBeVisible()
     await expect(page.getByTestId('tramo-atributo-bloqueo')).toHaveText(
       'De control automático en una parte y de señalización lateral en otra',

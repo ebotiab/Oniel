@@ -1,0 +1,14 @@
+{
+  "fuente": "adif-canal-valencia-2024",
+  "consulta": "2026-12-17T04:39:38+01:00",
+  "original": "https://valenciaparquecentral.es/images/noticias/2024/241230_np_Adif_completa_desvios_via_canal_acceso.pdf",
+  "sha256": "476383b4701de4d2271a847ea8d704966376f898f3e5ea008e65e76ac5d81055",
+  "fecha_nota": "2024-12-30",
+  "datos": {
+    "corredor_mediterráneo": "desvío provisional de la vía de ancho mixto de Castelló",
+    "xàtiva": "desvío provisional de la línea convencional",
+    "longitud_aproximada_km": 1.6,
+    "vías": 2,
+    "alta_velocidad": "desvío de la línea Madrid–València terminado con anterioridad"
+  }
+}

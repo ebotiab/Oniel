@@ -96,6 +96,7 @@ class Settings(BaseSettings):
         "sant-vicenc-vilafranca",
         "hospitalet-sants",
         "enlace-perales-del-rio",
+        "enlace-jesus-joaquin-sorolla",
     ]
 
 

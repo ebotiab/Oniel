@@ -1,0 +1,40 @@
+{
+  "type": "Feature",
+  "id": "enlace-jesus-joaquin-sorolla",
+  "geometry": {
+    "type": "LineString",
+    "coordinates": [
+      [
+        -0.3833536,
+        39.4505885
+      ],
+      [
+        -0.3834057,
+        39.4503905
+      ],
+      [
+        -0.3834305,
+        39.4502757
+      ],
+      [
+        -0.3834743,
+        39.4500731
+      ],
+      [
+        -0.3835401,
+        39.4497482
+      ],
+      [
+        -0.3836375,
+        39.4492986
+      ]
+    ]
+  },
+  "properties": {
+    "ways": [
+      1563787612,
+      1452316225
+    ],
+    "attribution": "© Colaboradores de OpenStreetMap, ODbL 1.0"
+  }
+}
