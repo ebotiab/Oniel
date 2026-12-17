@@ -8,7 +8,7 @@ import { TimetableNotice } from './TimetableNotice'
 import { formatDateLong, mainSourceLabel } from '../app/annotations'
 import { diferenciaConSupuesto, enumerar, formatDuracion, fraseTrenesFuera, lineaRecta, trenesDelRecorrido, trenesDirectos, trenesFueraDeLosRecorridos, velocidadesHabituales, type Comparacion, type Recorrido, type TrenDirecto } from '../app/recorridos'
 import { emptyScenario, scenarioFromCode, scenarioToCode, type Scenario, type SketchLink } from '../routing/scenario'
-import { formatDayShort, formatKm, shortStop, type Comparador } from '../app/state'
+import { formatDayShort, formatLength, shortStop, type Comparador } from '../app/state'
 import { fuentesDelTramo } from '../app/fuentes'
 import { PieFuente, Plegable } from './Plegable'
 import { SearchBox } from './SearchBox'
@@ -215,7 +215,7 @@ function Tarjeta({ r, activo, masLargo, onElegir, supuesto, children }: { r: Rec
       </button>
       {(r.lineas || r.alternativa) && <p className="suave">{[r.lineas, r.alternativa ? (r.lineas ? 'el más corto que no está cortado' : 'El más corto que no está cortado') : null].filter(Boolean).join(' · ')}</p>}
       <p className="recorrido-cifras datos">
-        {formatKm(route.length_km)} km · {route.time_min === null ? 'tiempo sin estimar' : `${formatDuracion(route.time_min)} sin paradas`} · {route.single_track_km > 0 ? `${formatKm(route.single_track_km)} km de ` : 'sin '}
+        {formatLength(route.length_km)} · {route.time_min === null ? 'tiempo sin estimar' : `${formatDuracion(route.time_min)} sin paradas`} · {route.single_track_km > 0 ? `${formatLength(route.single_track_km)} de ` : 'sin '}
         <Termino id="via-unica">vía única</Termino>
       </p>
       <span className="recorrido-barra" style={{ width: `${(route.length_km / masLargo) * 100}%` }} aria-hidden="true">
@@ -225,7 +225,7 @@ function Tarjeta({ r, activo, masLargo, onElegir, supuesto, children }: { r: Rec
       </span>
       {vias.map((via, i) => (
         <p key={i} className="suave" data-testid="recorrido-via">
-          De ellos, {formatKm(via.length_km)} km por la vía supuesta entre {shortStop(via.from_name)} y {shortStop(via.to_name)}
+          De ellos, {formatLength(via.length_km)} por la vía supuesta entre {shortStop(via.from_name)} y {shortStop(via.to_name)}
           {via.time_min !== null ? `, ${formatDuracion(via.time_min)}` : ''}.
         </p>
       ))}
@@ -510,9 +510,9 @@ export function ComparePanel({ network, comparador, comparacion, elegido, source
                 <ul className="lista-simple datos">
                   {r.route.legs.map((leg, i) => (
                     <li key={i}>
-                      {leg.line_id ? leg.line_name : 'Vía supuesta, que no existe'}, de {shortStop(leg.from_name)} a {shortStop(leg.to_name)}: {formatKm(leg.length_km)} km
+                      {leg.line_id ? leg.line_name : 'Vía supuesta, que no existe'}, de {shortStop(leg.from_name)} a {shortStop(leg.to_name)}: {formatLength(leg.length_km)}
                       {leg.time_min !== null ? `, ${formatDuracion(leg.time_min)}` : ''}
-                      {leg.single_track_km > 0 ? `, ${formatKm(leg.single_track_km)} km de vía única` : ''}
+                      {leg.single_track_km > 0 ? `, ${formatLength(leg.single_track_km)} de vía única` : ''}
                     </li>
                   ))}
                 </ul>

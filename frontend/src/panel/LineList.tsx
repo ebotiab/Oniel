@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState, type FocusEvent, type PointerEvent } from
 
 import { normalize } from '../app/search'
 import type { AnnotationLayer } from '../app/annotationLayers'
-import { bypassesOf, formatCount, lineKind, lineShortLabel, mainLines } from '../app/state'
+import { bypassesOf, formatCount, formatLength, lineKind, lineShortLabel, mainLines } from '../app/state'
 import type { LineSummary, NodeOut, ZoneOut } from '../data/types'
 import { Muestra } from './Legend'
 import { Termino } from './Termino'
@@ -224,7 +224,7 @@ export function LineList({ lines: todas, nodes, segments, notes, onPick, onHighl
                           <span className="visually-hidden">{av ? 'Alta velocidad' : 'Línea convencional'}: </span>
                         </span>
                         <span className="fila-linea-nombre">{lineShortLabel(l)}</span>
-                        <span className="fila-linea-km datos">{formatCount(Math.round(l.length_km))} km</span>
+                        <span className="fila-linea-km datos">{formatLength(l.length_km, 'lista')}</span>
                         {(por || senales.length > 0) && (
                           <span className="fila-linea-detalle">
                             {por && <span>pasa por {por}</span>}
@@ -245,7 +245,7 @@ export function LineList({ lines: todas, nodes, segments, notes, onPick, onHighl
                             <li key={b.id}>
                               <button type="button" className="fila-baipas" onClick={() => onPick(b.id)} data-testid={`linea-${b.id}`} {...resaltar([b.id])}>
                                 <span>{b.name}</span>
-                                <span className="fila-linea-km datos">{formatCount(Math.round(b.length_km))} km</span>
+                                <span className="fila-linea-km datos">{formatLength(b.length_km, 'lista')}</span>
                               </button>
                             </li>
                           ))}

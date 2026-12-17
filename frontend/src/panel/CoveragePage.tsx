@@ -3,7 +3,7 @@ import type { ReactNode } from 'react'
 import type { AnnotationOut, CalendarLimit, CoverageOut, NetworkOut, Source } from '../data/types'
 import { TimetableNotice } from './TimetableNotice'
 import type { ApiStatus } from '../data/api'
-import { annotationHref, bypassesOf, formatCount, formatDate, formatKm, lineLabel, lineKind, listaEs, mainLines, notaNoOficial, parentOf, routePath, sinVigencia } from '../app/state'
+import { annotationHref, bypassesOf, formatCount, formatDate, formatKm, formatLength, lineLabel, lineKind, listaEs, mainLines, notaNoOficial, parentOf, routePath, sinVigencia } from '../app/state'
 import { SITIO } from '../app/meta'
 import { ANNOTATION_LAYERS } from '../app/annotationLayers'
 import { formatDateLong, lugar } from '../app/annotations'
@@ -204,7 +204,7 @@ export function CoveragePage({ today, coverage, network, annotations, status, on
                         <Enlace href={routePath({ selection: null, simulacion: false, linea: l.id })} onGo={() => onPickLine(l.id)} testId={`cobertura-linea-${l.id}`}>
                           {lineLabel(l)}
                         </Enlace>
-                        <span className="datos">{formatKm(l.length_km)} km</span>
+                        <span className="datos">{formatLength(l.length_km)}</span>
                       </li>
                     ))}
                   </ul>

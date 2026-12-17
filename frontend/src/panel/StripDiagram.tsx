@@ -2,7 +2,7 @@ import type { AnnotationOut, NetworkOut, NodeOut, SegmentOut } from '../data/typ
 import { trazoDe } from '../app/annotationLayers'
 import { bySegment } from '../app/annotations'
 import type { Selection } from '../app/state'
-import { formatKm, lineKind } from '../app/state'
+import { formatKm, formatLength, lineKind } from '../app/state'
 import { spreadLabels } from './layout'
 
 interface Props {
@@ -78,6 +78,17 @@ export function StripDiagram({ network, lineId, selection, hoverId, closedSegmen
   const labelShift = new Map<string, number>()
   spreadLabels(anchors, gaps).forEach((ly, i) => labelShift.set(labelled[i]!.id, ly - anchors[i]!))
 
+  // Un tramo de pocos metros puede quedar entero bajo los dos símbolos de estación.
+  // Dale otra zona de pulsación en la columna libre entre los recuentos y los nombres.
+  const cortos = segments.filter((s) => s.length_km < 0.5)
+  const centros = cortos.map((s) => (y(s.km_from) + y(s.km_to)) / 2)
+  const posiciones = spreadLabels(centros, cortos.slice(1).map(() => 34))
+  const subir = Math.max(0, (posiciones.at(-1) ?? 0) - y(kmMax))
+  const metros = new Map(cortos.map((s, i) => [s.id, posiciones[i]! - subir]))
+  const precisos = new Set(cortos.filter((s) => s.length_km < 0.1).flatMap((s) => [s.from_node_id, s.to_node_id]))
+  const columnaMetros = X + (compact ? 27 : 63)
+  const inicioRotulo = compact && !cortos.length ? X + 14 : columnaMetros + 45
+
   return (
     <svg
       className="esquema"
@@ -130,6 +141,7 @@ export function StripDiagram({ network, lineId, selection, hoverId, closedSegmen
         const trazo = trazoDe(annotated.get(s.id))
         const color = closed ? 'var(--senal-roja)' : sel ? 'var(--senal-azul)' : (trazo?.colorCss ?? 'var(--tinta)')
         const n = counts?.[s.id]
+        const centro = metros.get(s.id)
         const inset = Math.min(6, Math.max(2, (y2 - y1) / 4))
         return (
           <g
@@ -137,7 +149,7 @@ export function StripDiagram({ network, lineId, selection, hoverId, closedSegmen
             className="esquema-tramo"
             role="button"
             tabIndex={0}
-            aria-label={`Tramo ${s.from_name} – ${s.to_name}, ${formatKm(s.length_km)} km${s.tracks === 1 ? ', vía única' : ''}${trazo ? `, ${trazo.descripcion}` : ''}`}
+            aria-label={`Tramo ${s.from_name} – ${s.to_name}, ${formatLength(s.length_km)}${s.tracks === 1 ? ', vía única' : ''}${trazo ? `, ${trazo.descripcion}` : ''}`}
             aria-pressed={sel}
             data-testid={`esquema-tramo-${s.seq}`}
             {...(trazo ? { [`data-${trazo.propiedad}`]: 'true' } : {})}
@@ -162,6 +174,14 @@ export function StripDiagram({ network, lineId, selection, hoverId, closedSegmen
               fill="transparent"
               pointerEvents="all"
             />
+            {centro !== undefined && (
+              <g aria-hidden="true" className="esquema-metros">
+                <rect x={columnaMetros} y={centro - 16} width={44} height={32} rx={3} fill={color} opacity={sel || hov ? 0.16 : 0.06} />
+                <text x={columnaMetros + 22} y={centro + 3.5} textAnchor="middle" fontSize={10} fill={color} className="datos">
+                  {formatLength(s.length_km)}
+                </text>
+              </g>
+            )}
             {(sel || closed || hov) && (
               <line x1={X} y1={y1 + inset} x2={X} y2={y2 - inset} stroke={color} strokeWidth={sel || closed ? 7 : 5} opacity={sel || closed ? 1 : 0.35} strokeLinecap="round" />
             )}
@@ -194,7 +214,7 @@ export function StripDiagram({ network, lineId, selection, hoverId, closedSegmen
             className="esquema-nodo"
             role="button"
             tabIndex={0}
-            aria-label={`${label(n)}, kilómetro ${formatKm(n.km)}`}
+            aria-label={`${label(n)}, kilómetro ${formatKm(n.km, precisos.has(n.id))}`}
             aria-pressed={sel}
             data-testid={`esquema-nodo-${n.id}`}
             onClick={() => onSelect({ type: 'nodo', id: n.id })}
@@ -207,7 +227,7 @@ export function StripDiagram({ network, lineId, selection, hoverId, closedSegmen
             style={{ cursor: 'pointer' }}
           >
             <rect x={X - 14} y={yy - 11} width={28} height={22} fill="transparent" />
-            {!hideLabel && <rect x={X + 14} y={yy + dy - 7} width={width - X - 14} height={14} fill="transparent" />}
+            {!hideLabel && <rect x={inicioRotulo} y={yy + dy - 7} width={width - inicioRotulo} height={14} fill="transparent" />}
             {hasStub && <path d={`M${X} ${yy} l 22 -14`} stroke={sel ? 'var(--senal-azul)' : 'var(--tinta-3)'} strokeWidth={2.5} strokeDasharray="3 3" fill="none" />}
             {station ? (
               <circle cx={X} cy={yy} r={secondary ? 4.5 : 6.5} fill="var(--papel)" stroke={stroke} strokeWidth={sel ? 3.5 : secondary ? 2 : 3} />
@@ -218,7 +238,7 @@ export function StripDiagram({ network, lineId, selection, hoverId, closedSegmen
             )}
             {!hideLabel && (
               <text
-                x={X + (compact ? 14 : 112)}
+                x={inicioRotulo + (compact && !cortos.length ? 0 : 4)}
                 y={yy + dy + baseline(n)}
                 fontSize={fontSize(n)}
                 fontWeight={station && !secondary ? 600 : 400}
@@ -229,7 +249,7 @@ export function StripDiagram({ network, lineId, selection, hoverId, closedSegmen
             )}
             {!compact && (
               <text x={width - 6} y={yy + dy + 4} textAnchor="end" fontSize={10} fill="var(--tinta-3)" className="datos">
-                km {formatKm(n.km)}
+                km {formatKm(n.km, precisos.has(n.id))}
               </text>
             )}
           </g>
