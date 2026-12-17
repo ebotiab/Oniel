@@ -164,6 +164,25 @@
       "checked_on": "2026-12-17"
     },
     {
+      "id": "soria-servicio-2025-04-01",
+      "kind": "interrupcion",
+      "status": "vigente",
+      "line_id": "torralba-soria",
+      "from_node": "aguja-torralba",
+      "to_node": "soria",
+      "start_date": "2025-04-01",
+      "expected_end_date": null,
+      "expected_end_text": null,
+      "ended_on": null,
+      "reason": "El corte entre Guadalajara y Torralba deja sin trenes de Media Distancia a la línea de Soria.",
+      "note": "Los autobuses de Renfe cubren el viaje entre Madrid y Soria. Las obras se encuentran en la vía de acceso desde Guadalajara. La línea 202 conserva su trazado. Renfe no ha anunciado una fecha de reanudación.",
+      "source_ids": [
+        "renfe-pat-soria-2025-04",
+        "transportes-revision-osp-2024"
+      ],
+      "checked_on": "2026-12-17"
+    },
+    {
       "id": "proyecto-lav-mora-alcazar",
       "kind": "proyecto",
       "status": "sin_ejecutar",

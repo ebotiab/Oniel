@@ -407,6 +407,7 @@ def test_snapshot_alternatives_add_up_with_the_counts_of_each_line(
         "villalba-segovia",
         "guadalajara-casetas",
         "madrid-guadalajara",
+        "torralba-soria",
     ]
     coverage = _read("coverage.json")
     assert str(exported.date) == coverage["reference_date"]

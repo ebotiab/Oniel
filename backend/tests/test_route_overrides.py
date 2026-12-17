@@ -807,6 +807,7 @@ def test_validate_reports_the_rules_and_no_problems() -> None:
         "zaragoza-teruel-sagunt.json": {},
         "enlace-pasillo-verde.json": {"principe-pio-atocha": 12},
         "villalba-segovia.json": {},
+        "torralba-soria.json": {},
         "guadalajara-casetas.json": {},
         "madrid-guadalajara.json": {},
         "enlace-cambiador-zaragoza.json": {"lleida-tudela-cambiador-zaragoza": 33},
