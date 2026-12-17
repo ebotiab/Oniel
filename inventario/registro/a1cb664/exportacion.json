@@ -1,0 +1,120 @@
+{
+  "commit": "a1cb664c195f8154b2c5ee563283761fe2f28b90",
+  "consultado": "2026-12-17T14:21:30.737Z",
+  "recuentos": 631,
+  "operadores": [
+    "cp",
+    "fgc",
+    "iryo",
+    "renfe",
+    "sncf"
+  ],
+  "tramos": [
+    {
+      "id": "canfranc-huesca:canfranc:villanua",
+      "fecha": "2026-12-18",
+      "cuenta": {
+        "renfe": 4
+      },
+      "dobles": 0
+    },
+    {
+      "id": "lav-zaragoza-huesca:bif-hoya-de-huesca:huesca",
+      "fecha": "2026-12-18",
+      "cuenta": {
+        "renfe": 16
+      },
+      "dobles": 4
+    },
+    {
+      "id": "lleida-valls-sant-vicenc:les-borges-blanques:la-floresta-les-garrigues",
+      "fecha": "2026-12-18",
+      "cuenta": {},
+      "dobles": 0
+    },
+    {
+      "id": "badajoz-elvas:badajoz:frontera-badajoz-elvas",
+      "fecha": "2026-12-18",
+      "cuenta": {
+        "cp": 4
+      },
+      "dobles": 0
+    },
+    {
+      "id": "lleida-la-pobla:lleida-pirineus:limite-adif-fgc",
+      "fecha": "2026-12-18",
+      "cuenta": {
+        "fgc": 10
+      },
+      "dobles": 0
+    },
+    {
+      "id": "portbou-estandar:portbou:frontera-portbou-estandar",
+      "fecha": "2026-12-18",
+      "cuenta": {
+        "sncf": 14
+      },
+      "dobles": 0
+    },
+    {
+      "id": "lav-madrid-barcelona:madrid-puerta-de-atocha:bif-vallecas-av",
+      "fecha": "2026-12-18",
+      "cuenta": {
+        "iryo": 30,
+        "renfe": 65
+      },
+      "dobles": 0
+    },
+    {
+      "id": "enlace-atocha-chamartin:madrid-puerta-de-atocha:madrid-recoletos",
+      "fecha": "2026-12-18",
+      "cuenta": {
+        "renfe": 42
+      },
+      "dobles": 0
+    },
+    {
+      "id": "enlace-cambiador-zaragoza:bif-cambiador-zaragoza:cambiador-zaragoza-delicias",
+      "fecha": "2026-12-18",
+      "cuenta": {
+        "renfe": 7
+      },
+      "dobles": 0
+    }
+  ],
+  "fechas": [
+    {
+      "fecha": "2026-11-13",
+      "id": "lav-madrid-barcelona:madrid-puerta-de-atocha:bif-vallecas-av",
+      "recuento": {
+        "iryo": 30,
+        "ouigo": 11,
+        "renfe": 63
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "id": "lav-madrid-barcelona:madrid-puerta-de-atocha:bif-vallecas-av",
+      "recuento": {
+        "iryo": 30,
+        "renfe": 65
+      }
+    },
+    {
+      "fecha": "2027-01-03",
+      "id": "lav-madrid-barcelona:madrid-puerta-de-atocha:bif-vallecas-av",
+      "recuento": {
+        "renfe": 45,
+        "iryo": 24
+      }
+    },
+    {
+      "fecha": "2026-12-18",
+      "id": "lav-madrid-barcelona:madrid-puerta-de-atocha:bif-vallecas-av",
+      "recuento": {
+        "iryo": 30,
+        "renfe": 65
+      }
+    }
+  ]
+}

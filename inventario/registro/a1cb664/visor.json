@@ -1,0 +1,139 @@
+{
+  "commit": "a1cb664c195f8154b2c5ee563283761fe2f28b90",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-17T15:20:53+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-17T14:21:30.908Z",
+    "fin": "2026-12-17T14:22:08.833Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1313,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/canfranc-huesca",
+        "identificador": "esquema",
+        "t": 2466,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/canfranc-huesca:canfranc:villanua",
+        "identificador": "lista-servicios",
+        "t": 2359,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/lav-zaragoza-huesca",
+        "identificador": "esquema",
+        "t": 2257,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/lav-zaragoza-huesca:bif-hoya-de-huesca:huesca",
+        "identificador": "lista-servicios",
+        "t": 3799,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/lav-madrid-barcelona",
+        "identificador": "esquema",
+        "t": 1685,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/lav-madrid-barcelona:madrid-puerta-de-atocha:bif-vallecas-av",
+        "identificador": "lista-servicios",
+        "t": 8873,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 13,
+      "tiles.openfreemap.org net::ERR_ABORTED": 9
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 35
+  },
+  "movil": {
+    "inicio": "2026-12-17T14:22:09.743Z",
+    "fin": "2026-12-17T14:22:38.977Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1244,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/canfranc-huesca",
+        "identificador": "esquema",
+        "t": 904,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/canfranc-huesca:canfranc:villanua",
+        "identificador": "lista-servicios",
+        "t": 3374,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/lav-zaragoza-huesca",
+        "identificador": "esquema",
+        "t": 1683,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/lav-zaragoza-huesca:bif-hoya-de-huesca:huesca",
+        "identificador": "lista-servicios",
+        "t": 4412,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/lav-madrid-barcelona",
+        "identificador": "esquema",
+        "t": 1233,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/lav-madrid-barcelona:madrid-puerta-de-atocha:bif-vallecas-av",
+        "identificador": "lista-servicios",
+        "t": 5080,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 7,
+      "tiles.openfreemap.org net::ERR_ABORTED": 13
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 34
+  }
+}
