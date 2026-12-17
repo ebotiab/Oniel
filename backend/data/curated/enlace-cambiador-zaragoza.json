@@ -116,8 +116,8 @@
       "name": "Aguja de la CIM de Zaragoza",
       "kind": "bifurcacion",
       "position": {
-        "lon": -0.932415,
-        "lat": 41.6706395
+        "lon": -0.932369,
+        "lat": 41.670681
       },
       "shared": true,
       "anchor_geometry": true

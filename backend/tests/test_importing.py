@@ -5,7 +5,6 @@ Y lo que tarda: escribe en la base por lotes y el arranque de producción no exp
 
 from __future__ import annotations
 
-import datetime as dt
 from collections.abc import AsyncGenerator
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -16,8 +15,6 @@ import pytest
 from conftest import (
     DATA_DIR,
     FEED,
-    FEED_OPERATOR_ID,
-    FEED_SOURCE_ID,
     SOURCES,
     SPECS,
     count_round_trips,
@@ -73,7 +70,11 @@ def test_file_fingerprint_ignores_bytecode(tmp_path: Path) -> None:
 async def test_import_all_skips_when_nothing_changed(capfire: CaptureLogfire) -> None:
     from oniel.db.migrate import drop_everything
     from oniel.db.pool import connect
-    from oniel.network.spec import FeedSpec
+    from oniel.network.spec import load_feeds
+
+    # La misma edición y los mismos ajustes que en la importación real. Sin ellos
+    # los autobuses de Teruel entrarían como trenes al conectar la línea 610.
+    feed = next(f for f in load_feeds(SOURCES) if DATA_DIR / f.file == FEED)
 
     dsn = database_url_for_tests()
     assert dsn is not None
@@ -84,14 +85,7 @@ async def test_import_all_skips_when_nothing_changed(capfire: CaptureLogfire) ->
                 conn,
                 specs=SPECS,
                 sources=SOURCES,
-                feeds=[
-                    FeedSpec(
-                        file=str(FEED),
-                        source_id=FEED_SOURCE_ID,
-                        operator_id=FEED_OPERATOR_ID,
-                        retrieved_on=dt.date(2026, 11, 8),
-                    )
-                ],
+                feeds=[feed],
                 data_dir=DATA_DIR,
                 snapshot_dir=None,
                 if_changed=if_changed,
@@ -104,12 +98,11 @@ async def test_import_all_skips_when_nothing_changed(capfire: CaptureLogfire) ->
         # los 409, los de las cuatro líneas de Extremadura que no estaban en otra; los 114 del
         # final, los de la línea de Barcelona a Figueres: los Avant de Barcelona a Figueres y los
         # AVE de Barcelona a Lyon
-        assert (
-            first["gtfs"][0]["trips_imported"]
-            == 317
-            + 432
+        expected = (
+            317
+            + 312  # los trenes de la convencional tras aplicar los transbordos de Almuradiel
             - 22
-            + 26
+            + 22  # los regionales de Manzanares que añaden viajes
             + 15
             + 37
             + 555
@@ -117,14 +110,14 @@ async def test_import_all_skips_when_nothing_changed(capfire: CaptureLogfire) ->
             + 13
             + 465
             + 92
-            + 181
+            + 175  # sin los seis autobuses entre València y Sagunt
             + 661
             + 409
             + 66
             + 33
             + 77
             + 293
-            + 136
+            + 168  # Cádiz, incluidos los trenes que no paran en Córdoba
             + 114
             + 115  # los Avant de Toledo que no estaban en la línea de Valencia
             + 117  # los regionales de Barcelona a Girona y Portbou
@@ -134,13 +127,14 @@ async def test_import_all_skips_when_nothing_changed(capfire: CaptureLogfire) ->
             + 20  # los regionales de Valladolid a Santander, que no estaban en otra
             + 84  # los regionales de Zaragoza a Logroño, Pamplona, Vitoria y Calatayud y los de Logroño a Alfaro
             + 4  # los Intercity de Miranda de Ebro a Bilbao
-            + 32  # los regionales de Sevilla a Huelva y de Huelva a Zafra y Jabugo, y 7 de Córdoba a Sevilla
+            + 42  # los regionales de Huelva que no se cuentan en otras líneas
             + 12  # los regionales de Madrid-Chamartín a Sigüenza, que entran con el túnel de Atocha a Chamartín
             + 6  # los Intercity de Vitoria a San Sebastián que añade Vitoria–Irún
             + 10  # viajes de Albacete hacia Hellín
             + 19  # regresos de Cerbère a Portbou
             + 54  # viajes nuevos en el túnel de Zaragoza y la línea de Caspe
         )
+        assert first["gtfs"][0]["trips_imported"] == expected
         # misma huella: se salta sin tocar la base
         with (
             patch("oniel.gtfs.importer.analyze_passes") as analyze,
@@ -185,45 +179,7 @@ async def test_import_all_skips_when_nothing_changed(capfire: CaptureLogfire) ->
         if s["name"] == "import all"
     ]
     assert [r["outcome"] for r in runs] == ["completed", "skipped", "completed"]
-    assert (
-        runs[0]["trips_imported"]
-        == (
-            317
-            + 432
-            - 22
-            + 26
-            + 15
-            + 37
-            + 555
-            + 8
-            + 13
-            + 465
-            + 92
-            + 181
-            + 661
-            + 409
-            + 66
-            + 33
-            + 77
-            + 293
-            + 136
-            + 114
-            + 115
-            + 117
-            + 63  # los regionales de la costa de Tarragona que no estaban en otra línea
-            + 426
-            + 475
-            + 20  # los regionales de Valladolid a Santander
-            + 84  # los regionales de Zaragoza a Logroño, Pamplona, Vitoria y Calatayud y los de Logroño a Alfaro
-            + 4  # los Intercity de Miranda de Ebro a Bilbao
-            + 32  # los regionales de Sevilla a Huelva y de Huelva a Zafra y Jabugo, y 7 de Córdoba a Sevilla
-            + 12  # los regionales de Madrid-Chamartín a Sigüenza, que entran con el túnel de Atocha a Chamartín
-            + 6  # los Intercity de Vitoria a San Sebastián que añade Vitoria–Irún
-            + 10  # viajes de Albacete hacia Hellín
-            + 19  # regresos de Cerbère a Portbou
-            + 54  # viajes nuevos en el túnel de Zaragoza y la línea de Caspe
-        )
-    )
+    assert runs[0]["trips_imported"] == expected
     assert runs[0]["lines"] == len(SPECS) and runs[0]["snapshot_exported"] is False
     assert "trips_imported" not in runs[1]
 
