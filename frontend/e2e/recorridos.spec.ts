@@ -1,6 +1,8 @@
 import { readFileSync } from 'node:fs'
 
 import { expect, test } from '@playwright/test'
+import type { FeatureCollection } from 'geojson'
+import type { GeoJSONSource, Map as MapLibreMap } from 'maplibre-gl'
 
 import { referenciaBreve } from './instantanea.ts'
 import { irA } from './navegar.ts'
@@ -201,12 +203,32 @@ test.describe('Comparador de recorridos: la vista', () => {
     await expect(limites).toContainText('no es un horario')
     await expect(limites).toContainText('sin mirar el ancho de vía')
 
+    const tramosElegidos = () => page.evaluate(async () => {
+      const map = (globalThis as unknown as { __onielMap?: MapLibreMap }).__onielMap
+      const source = 'oniel-segments'
+      if (!map?.getSource(source)) return null
+      const datos = (await (map.getSource(source) as GeoJSONSource).getData()) as FeatureCollection
+      let elegidos = 0
+      let atenuados = 0
+      for (const f of datos.features) {
+        const estado = map.getFeatureState({ source, id: f.id! })
+        if (Boolean(estado?.recorrido) === Boolean(estado?.atenuado)) return null
+        if (estado?.atenuado) atenuados++
+        if (estado?.elegido) {
+          if (estado.atenuado) return null
+          elegidos++
+        }
+      }
+      return atenuados ? elegidos : null
+    })
     // el primero es el elegido; al tocar otro, cambia el resaltado del mapa
     await expect(recorridos.nth(0).getByRole('button', { name: 'Por la alta velocidad' })).toHaveAttribute('aria-pressed', 'true')
     await expect(page.getByTestId('mapa')).toHaveAttribute('data-recorrido-elegido', '10')
+    await expect.poll(tramosElegidos).toBe(10)
     await recorridos.nth(2).getByRole('button', { name: 'Por la línea convencional' }).click()
     await expect(recorridos.nth(2).locator('.recorrido-titulo')).toHaveAttribute('aria-pressed', 'true')
     await expect(page.getByTestId('mapa')).toHaveAttribute('data-recorrido-elegido', '25')
+    await expect.poll(tramosElegidos).toBe(25)
 
     // el detalle dice las líneas de cada recorrido y el método
     await page.getByTestId('mas-detalle').locator('summary').click()

@@ -19,7 +19,7 @@ import type { Selection } from '../app/state'
 import { lineKind } from '../app/state'
 import { IBERIA_BOUNDS, IBERIA_BOUNDS_MOVIL, SPAIN_BOUNDS } from './bounds'
 import { type Cabecera, type Rect, encuadrarLinea, extremosDeLinea, nombreCorto, zoomDeTrazado } from './encuadre'
-import { CAPAS_DE_VIA, LAYER, OPACIDAD_LISTA, OPACIDAD_RECORRIDOS, SRC, TIPO_ALTA_VELOCIDAD, TIPO_CONVENCIONAL, onielLayers, opacidadDeVia, rotulosDeExtremos, type Trazo } from './layers'
+import { LAYER, SRC, TIPO_ALTA_VELOCIDAD, TIPO_CONVENCIONAL, onielLayers, rotulosDeExtremos, type Trazo } from './layers'
 import baseStyle from './style/oniel-base.json'
 
 interface Props {
@@ -141,7 +141,7 @@ export function MapView({ network, selection, hoverId, closedSegmentId, annotate
   annotationsRef.current = annotations
   const highlightRef = useRef(highlight)
   highlightRef.current = highlight
-  const resaltadosRef = useRef(new Set<number>())
+  const marcasRef = useRef(new Map<string, Set<number>>())
   const lineasRef = useRef(lineasResaltadas)
   lineasRef.current = lineasResaltadas
   const stateRef = useRef({ selection, hoverId, closedSegmentId, recorridos })
@@ -210,7 +210,7 @@ export function MapView({ network, selection, hoverId, closedSegmentId, annotate
       window.removeEventListener('pointerdown', fold)
       map.remove()
       mapRef.current = null
-      resaltadosRef.current = new Set()
+      marcasRef.current = new Map()
       readyRef.current = false
       // Si el mapa se vuelve a crear (en desarrollo React monta dos veces), el nuevo arranca en la red entera:
       // lo que encuadró el anterior ya no vale.
@@ -339,27 +339,48 @@ export function MapView({ network, selection, hoverId, closedSegmentId, annotate
     reportNearLines(map)
   }
 
+  // Las marcas se mantienen por fuente y por id numérico, igual que en MapLibre.
+  // Al cambiar de tramo con el puntero basta con actualizar el anterior y el nuevo.
+  function marcar(map: MapLibreMap, source: string, propiedad: string, ahora: Set<number>) {
+    const clave = source + ':' + propiedad
+    const antes = marcasRef.current.get(clave)
+    if (antes) {
+      for (const id of antes) if (!ahora.has(id)) map.setFeatureState({ source, id }, { [propiedad]: false })
+    }
+    for (const id of ahora) if (!antes?.has(id)) map.setFeatureState({ source, id }, { [propiedad]: true })
+    marcasRef.current.set(clave, ahora)
+  }
+
   function applyHighlight(map: MapLibreMap) {
-    // Comparando recorridos manda el comparador: la leyenda no atenúa otra vez lo que ya está atenuado.
-    const comparando = stateRef.current.recorridos?.todos.length
-    const lineas = new Set(comparando ? [] : lineasRef.current)
-    // Una sola regla de opacidad para toda la lista. Al pasar de una zona a otra solo cambia
-    // el estado de los tramos que entran o salen, sin reconstruir cuatro capas en cada fila.
-    const antes = resaltadosRef.current
-    const ahora = new Set<number>()
+    const net = networkRef.current
+    if (!net) return
+    const recorrido = new Set(stateRef.current.recorridos?.todos)
+    const lineas = new Set(recorrido.size ? [] : lineasRef.current)
+    const trazo = highlightRef.current
+    const resaltados = new Set<number>()
+    const atenuados = new Set<number>()
+    const segmentos = idsRef.current.segments
     if (lineas.size) {
-      for (const f of networkRef.current?.segment_features.features ?? []) {
+      for (const f of net.segment_features.features) {
         if (!lineas.has(String(f.properties.line_id))) continue
-        const id = idsRef.current.segments.get(f.id)
-        if (id !== undefined) ahora.add(id)
+        const id = segmentos.get(f.id)
+        if (id !== undefined) resaltados.add(id)
       }
     }
-    for (const id of antes) if (!ahora.has(id)) map.setFeatureState({ source: SRC.segments, id }, { resaltado: false })
-    for (const id of ahora) if (!antes.has(id)) map.setFeatureState({ source: SRC.segments, id }, { resaltado: true })
-    resaltadosRef.current = ahora
-    if (antes.size && ahora.size) return
-    const opacity = comparando ? OPACIDAD_RECORRIDOS : ahora.size ? OPACIDAD_LISTA : opacidadDeVia(highlightRef.current)
-    for (const id of CAPAS_DE_VIA) if (map.getLayer(id)) map.setPaintProperty(id, 'line-opacity', opacity)
+    // El comparador tiene prioridad sobre la lista y la lista sobre la leyenda.
+    if (recorrido.size || resaltados.size || trazo) {
+      for (const f of net.segment_features.features) {
+        const id = segmentos.get(f.id)
+        if (id === undefined) continue
+        let visible: boolean
+        if (recorrido.size) visible = recorrido.has(f.id)
+        else if (resaltados.size) visible = resaltados.has(id)
+        else visible = (f.properties.tracks === 1 ? 'via-unica' : segmentKind(net, f.properties.line_id)) === trazo
+        if (!visible) atenuados.add(id)
+      }
+    }
+    marcar(map, SRC.segments, 'resaltado', resaltados)
+    marcar(map, SRC.segments, 'atenuado', atenuados)
   }
 
   const lineasKey = lineasResaltadas?.join('|') ?? null
@@ -374,27 +395,21 @@ export function MapView({ network, selection, hoverId, closedSegmentId, annotate
   function applyStates(map: MapLibreMap) {
     const { selection, hoverId, closedSegmentId, recorridos } = stateRef.current
     const { segments, nodes, annotations: notes } = idsRef.current
-    const enRecorrido = new Set(recorridos?.todos)
-    const elegido = new Set(recorridos?.elegido)
-    const extremos = new Set(recorridos?.extremos)
-    for (const [id, fid] of segments) {
-      map.setFeatureState(
-        { source: SRC.segments, id: fid },
-        {
-          seleccionado: selection?.type === 'tramo' && selection.id === id,
-          hover: hoverId === id,
-          cerrado: closedSegmentId === id,
-          recorrido: enRecorrido.has(id),
-          elegido: elegido.has(id),
-        },
-      )
+    const idSet = (index: Map<string, number>, ids: (string | null | undefined)[]) => {
+      const result = new Set<number>()
+      for (const key of ids) {
+        const id = key && index.get(key)
+        if (typeof id === 'number') result.add(id)
+      }
+      return result
     }
-    for (const [id, fid] of notes) {
-      map.setFeatureState({ source: SRC.annotations, id: fid }, { seleccionado: selection?.type === 'anotacion' && selection.id === id })
-    }
-    for (const [id, fid] of nodes) {
-      map.setFeatureState({ source: SRC.nodes, id: fid }, { seleccionado: (selection?.type === 'nodo' && selection.id === id) || extremos.has(id) })
-    }
+    marcar(map, SRC.segments, 'seleccionado', idSet(segments, [selection?.type === 'tramo' ? selection.id : null]))
+    marcar(map, SRC.segments, 'hover', idSet(segments, [hoverId]))
+    marcar(map, SRC.segments, 'cerrado', idSet(segments, [closedSegmentId]))
+    marcar(map, SRC.segments, 'recorrido', idSet(segments, recorridos?.todos ?? []))
+    marcar(map, SRC.segments, 'elegido', idSet(segments, recorridos?.elegido ?? []))
+    marcar(map, SRC.annotations, 'seleccionado', idSet(notes, [selection?.type === 'anotacion' ? selection.id : null]))
+    marcar(map, SRC.nodes, 'seleccionado', idSet(nodes, [selection?.type === 'nodo' ? selection.id : null, ...(recorridos?.extremos ?? [])]))
   }
 
   // Cambiar los filtros solo al elegir otros extremos, nunca al pasar el ratón por la vía.
