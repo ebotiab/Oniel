@@ -1,0 +1,32 @@
+{
+  "commit": "c67309ed446bbf97f9f58c6cabb8c337347cc9a6",
+  "prueba": "En el visor publicado se tomaron tres muestras seguidas tras abrir el esquema de Palencia–León por Sahagún. La vía convencional acaba en [-5.58194, 42.5951] y llega al km 122,196 en el índice y en la ficha. En cada una se comprobaron al menos 950 píxeles de la tinta oscura de la vía, distribuidos en al menos 12 franjas horizontales y 5 verticales del lienzo. Los tiempos incluyen la carga del mapa base y la captura de la pantalla en la máquina de prueba.",
+  "equipos": [
+    {
+      "vista": "movil",
+      "ruta": "/linea/palencia-leon",
+      "comprobado": "2026-12-17T20:22:27.483Z",
+      "ancho": 413,
+      "alto": 839,
+      "muestras_ms": [
+        9608,
+        10154,
+        10658
+      ],
+      "errores": 0
+    },
+    {
+      "vista": "escritorio",
+      "ruta": "/linea/palencia-leon",
+      "comprobado": "2026-12-17T20:22:35.596Z",
+      "ancho": 1440,
+      "alto": 900,
+      "muestras_ms": [
+        3236,
+        7232,
+        7858
+      ],
+      "errores": 0
+    }
+  ]
+}

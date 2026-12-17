@@ -1,0 +1,125 @@
+{
+  "commit": "c67309ed446bbf97f9f58c6cabb8c337347cc9a6",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-17T21:21:42+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-17T20:22:58.439Z",
+    "fin": "2026-12-17T20:23:26.933Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 885,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/palencia-leon",
+        "identificador": "esquema",
+        "t": 1504,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/palencia-leon:sahagun:el-burgo-ranero",
+        "identificador": "lista-servicios",
+        "t": 3525,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/palencia/leon",
+        "identificador": "recorrido",
+        "t": 922,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/leon/palencia",
+        "identificador": "recorrido",
+        "t": 1051,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/palencia-leon:sahagun:el-burgo-ranero/cierre/2026-12-18/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 4981,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 21,
+      "tiles.openfreemap.org net::ERR_ABORTED": 1
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 49
+  },
+  "movil": {
+    "inicio": "2026-12-17T20:23:27.021Z",
+    "fin": "2026-12-17T20:23:52.815Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 772,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/palencia-leon",
+        "identificador": "esquema",
+        "t": 960,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/palencia-leon:sahagun:el-burgo-ranero",
+        "identificador": "lista-servicios",
+        "t": 3215,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/palencia/leon",
+        "identificador": "recorrido",
+        "t": 1156,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/leon/palencia",
+        "identificador": "recorrido",
+        "t": 770,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/palencia-leon:sahagun:el-burgo-ranero/cierre/2026-12-18/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 3393,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 1,
+      "tiles.openfreemap.org net::ERR_ABORTED": 2
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 40
+  }
+}
