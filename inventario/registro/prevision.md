@@ -1,6 +1,6 @@
 # Tiempo de las entregas y alcance de la previsión
 
-## Corte del 17 de diciembre de 2026 a las 20:12 en Madrid
+## Corte del 17 de diciembre de 2026 a las 20:41 en Madrid
 
 Para el trabajo identificado, si se pueden agrupar las entregas previstas, la estimación provisional es **de 48 a 133 horas naturales**, aproximadamente del **19 al 23 de diciembre** si se mantiene la actividad seguida y se dispone de las fuentes. La confianza es baja. No hay fecha de cierre nacional. Faltan, entre otros datos, horarios reutilizables para Ouigo desde el 13/12. También siguen abiertos el contraste de los regionales autonómicos, los accesos paralelos, los horarios de frontera y la conciliación de la red métrica.
 
@@ -12,7 +12,7 @@ Para el trabajo identificado, si se pueden agrupar las entregas previstas, la es
 
 ### Hipótesis de trabajo
 
-Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se cruzan los [ejes sin correspondencia](revision-38/ejes.tsv) y las [familias de recorridos](preparacion-19/familias.tsv). Se comprueba que cada eje pendiente aparezca una sola vez. La suma incluye el proceso de revisión, asignación, preparación, pruebas, CI, despliegue y verificación. Es un intervalo de planificación. No es un intervalo estadístico ni una fecha de cierre garantizada.
+Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se cruzan los [ejes sin correspondencia](revision-39/ejes.tsv) y las [familias de recorridos](preparacion-20/familias.tsv). Se comprueba que cada eje pendiente aparezca una sola vez. La suma incluye el proceso de revisión, asignación, preparación, pruebas, CI, despliegue y verificación. Es un intervalo de planificación. No es un intervalo estadístico ni una fecha de cierre garantizada.
 
 | Trabajo pendiente | Unidades | Minutos por unidad | Base de cálculo |
 |---|---:|---:|---|
@@ -20,12 +20,12 @@ Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se 
 | Corredores con 4 a 20 tramos | 8 | 55–135 | Intervalo con repetición de CI de #389 y preparación completa de #395 |
 | Más de 20 tramos, otros gestores, fronteras, cambios de ancho o geometría pendiente | 12 | 100–270 | Desde #343 hasta dos trabajos con el tiempo total de #395 |
 | Prolongaciones de corredores con parte ya cargada | 4 | 100–270 | Comprobación de enlaces, estaciones y patrones en tramos extensos |
-| Revisiones de lo publicado, por zonas | 5 | 43–132 | Mediana de los 34 últimos intervalos de datos y tiempo de #366 sin solapar |
-| Calendarios, desvíos y reaperturas | 2 | 43–132 | #348 y #396 |
+| Revisiones de lo publicado, por zonas | 5 | 42–132 | Mediana de los 35 últimos intervalos de datos y tiempo de #366 sin solapar |
+| Calendarios, desvíos y reaperturas | 2 | 42–132 | #348 y #396 |
 | Contraste y carga autonómica adicional | 3 | 100–270 | #367, #375 y #376 |
 | Auditoría final y repetición del contraste | 1 | 73–132 | Prueba del conjunto y comprobación de producción |
 
-En total son 2.924–7.941 minutos. El cálculo anterior descontaba únicamente las pruebas y la espera hasta el despliegue. Ahora se cuentan trabajos completos por familia y se mide la cadencia con preparación simultánea. No se vuelve a descontar el tiempo de CI, las pruebas o el ahorro del exportador. La parte baja exige una preparación adelantada y que los recorridos afines puedan compartir controles. Para los casos complejos sin muestra nueva se mantiene un mínimo de 100 minutos. En el extremo alto se reservan dos ciclos completos y puede ser necesario dividir algún grupo. Si aparecen servicios, discrepancias o accesos nuevos se recalculará su efecto.
+En total son 2.917–7.941 minutos. El cálculo anterior descontaba únicamente las pruebas y la espera hasta el despliegue. Ahora se cuentan trabajos completos por familia y se mide la cadencia con preparación simultánea. No se vuelve a descontar el tiempo de CI, las pruebas o el ahorro del exportador. La parte baja exige una preparación adelantada y que los recorridos afines puedan compartir controles. Para los casos complejos sin muestra nueva se mantiene un mínimo de 100 minutos. En el extremo alto se reservan dos ciclos completos y puede ser necesario dividir algún grupo. Si aparecen servicios, discrepancias o accesos nuevos se recalculará su efecto.
 
 ### Entregas compartidas
 
@@ -290,3 +290,9 @@ Van 61 entregas verificadas. La mediana desde la apertura de la PR es de 21 min 
 Desde las 17:42:24 hasta la [verificación en el visor](885bd50/visor.json) a las 20:12:10 transcurrieron 149 min 46 s. El turno de datos empezó a las 19:17:16 y duró 54 min 54 s. La [PR #490](https://github.com/ebotiab/Oniel/pull/490) se abrió a las 19:24:50 y se fusionó a las 19:58:45. El [CI](https://github.com/ebotiab/Oniel/actions/runs/50130063809) y la fusión llevaron 33 min 55 s. El despliegue y su verificación ocuparon 13 min 25 s. Se han preparado en paralelo el extremo de la línea 160 y el cotejo de la 130 con las estaciones entre Palencia y León.
 
 Van 62 entregas verificadas. La mediana desde la apertura de la PR es de 21 min 32 s en 51 ciclos de servidor. Entre entregas de datos hubo 34 intervalos con una mediana de 43 min 15 s. Quedan 38 ejes sin correspondencia en 25 grupos de trabajo y 4 ampliaciones de ejes con una parte ya contrastada. Se añaden 144,588 km sobre la medición de #487. Las vías convencionales y la alta velocidad tienen ahora recorridos y patrones separados. La base nacional se recalcula a 7.265,032 km tras identificar 65 m de uso regional en Valladolid. La revisión de los servicios del norte incluye los Avant que ya usan la alta velocidad y descuenta 800 m de vía convencional junto al cambiador de Burgos para los Alvia 00621 y 00622.
+
+### Acceso al andén de Santander
+
+Desde las 19:07:11 hasta la [verificación en el visor](9363fb5/visor.json) a las 20:41:58 transcurrieron 94 min 47 s. El turno de datos empezó a las 20:12:10 y duró 29 min 48 s. La [PR #491](https://github.com/ebotiab/Oniel/pull/491) se abrió a las 20:18:44 y se fusionó a las 20:30:21. El [CI](https://github.com/ebotiab/Oniel/actions/runs/50136537562) y la fusión llevaron 11 min 37 s. El despliegue y su verificación ocuparon 11 min 37 s. En paralelo se ha cotejado la vía convencional de Palencia a León con las paradas de las cinco ediciones de Renfe.
+
+Van 63 entregas verificadas. La mediana desde la apertura de la PR es de 21 min 50 s en 52 ciclos de servidor. Entre entregas de datos hubo 35 intervalos con una mediana de 42 min 26 s. Quedan 38 ejes sin correspondencia en 25 grupos de trabajo y 4 ampliaciones de ejes con una parte ya contrastada. La línea de Palencia alcanza el andén de ancho ibérico de Santander. Se recuperan 366 m sobre el eje 160. La geometría de la ficha se prolonga 398 m según el trazado de OpenStreetMap.

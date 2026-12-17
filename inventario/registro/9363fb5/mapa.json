@@ -1,0 +1,32 @@
+{
+  "commit": "9363fb5f09075ec116efdc2841834f56d6b41fb5",
+  "prueba": "En el visor publicado se tomaron tres muestras seguidas tras abrir el esquema de Palencia–Santander. El trazado de Valdecilla al andén de Santander acaba en [-3.81189, 43.459241] y llega al km 217,377 en el índice y en la ficha. En cada una se comprobaron al menos 950 píxeles de la tinta oscura de la vía, distribuidos en al menos 12 franjas horizontales y 5 verticales del lienzo. Los tiempos incluyen la carga del mapa base y la captura de la pantalla en la máquina de prueba.",
+  "equipos": [
+    {
+      "vista": "movil",
+      "ruta": "/linea/palencia-santander",
+      "comprobado": "2026-12-17T19:40:05.244Z",
+      "ancho": 413,
+      "alto": 839,
+      "muestras_ms": [
+        15383,
+        16061,
+        16680
+      ],
+      "errores": 0
+    },
+    {
+      "vista": "escritorio",
+      "ruta": "/linea/palencia-santander",
+      "comprobado": "2026-12-17T19:40:33.122Z",
+      "ancho": 1440,
+      "alto": 900,
+      "muestras_ms": [
+        24628,
+        25604,
+        27092
+      ],
+      "errores": 0
+    }
+  ]
+}

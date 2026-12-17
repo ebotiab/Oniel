@@ -1,0 +1,122 @@
+{
+  "commit": "9363fb5f09075ec116efdc2841834f56d6b41fb5",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-17T20:39:16+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-17T19:40:26.289Z",
+    "fin": "2026-12-17T19:41:12.783Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1021,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/palencia-santander",
+        "identificador": "esquema",
+        "t": 1607,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/palencia-santander:valdecilla:santander",
+        "identificador": "lista-servicios",
+        "t": 2754,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/palencia/santander",
+        "identificador": "recorrido",
+        "t": 1895,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/santander/palencia",
+        "identificador": "recorrido",
+        "t": 3352,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/palencia-santander:valdecilla:santander/cierre/2026-12-18/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 5837,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "tiles.openfreemap.org net::ERR_ABORTED": 12,
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 13
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 56
+  },
+  "movil": {
+    "inicio": "2026-12-17T19:41:12.889Z",
+    "fin": "2026-12-17T19:41:58.699Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 846,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/palencia-santander",
+        "identificador": "esquema",
+        "t": 1924,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/palencia-santander:valdecilla:santander",
+        "identificador": "lista-servicios",
+        "t": 5711,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/palencia/santander",
+        "identificador": "recorrido",
+        "t": 1718,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/santander/palencia",
+        "identificador": "recorrido",
+        "t": 2010,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/palencia-santander:valdecilla:santander/cierre/2026-12-18/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 6031,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {},
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 33
+  }
+}
