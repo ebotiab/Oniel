@@ -1,0 +1,288 @@
+{
+  "commit": "141a05bdc10f8abea3126c2092181ef6bf1fd6b1",
+  "consultado": "2026-12-17T18:16:18.784Z",
+  "dias": [
+    {
+      "date": "2026-11-09",
+      "sid": "torralba-soria:aguja-torralba:torralba",
+      "interrumpidos": 6,
+      "pasos": 0
+    },
+    {
+      "date": "2026-11-13",
+      "sid": "torralba-soria:torralba:coscurita",
+      "interrumpidos": 6,
+      "pasos": 0
+    },
+    {
+      "date": "2026-11-17",
+      "sid": "torralba-soria:coscurita:almazan-villa",
+      "interrumpidos": 6,
+      "pasos": 0
+    },
+    {
+      "date": "2026-12-16",
+      "sid": "torralba-soria:almazan-villa:tardelcuende",
+      "interrumpidos": 6,
+      "pasos": 0
+    },
+    {
+      "date": "2026-12-17",
+      "sid": "torralba-soria:tardelcuende:quintana-redonda",
+      "interrumpidos": 6,
+      "pasos": 0
+    },
+    {
+      "date": "2026-12-18",
+      "sid": "torralba-soria:quintana-redonda:soria",
+      "interrumpidos": 6,
+      "pasos": 0
+    },
+    {
+      "date": "2026-12-19",
+      "sid": "torralba-soria:aguja-torralba:torralba",
+      "interrumpidos": 6,
+      "pasos": 0
+    },
+    {
+      "date": "2026-12-25",
+      "sid": "torralba-soria:torralba:coscurita",
+      "interrumpidos": 6,
+      "pasos": 0
+    },
+    {
+      "date": "2027-01-03",
+      "sid": "torralba-soria:coscurita:almazan-villa",
+      "interrumpidos": 6,
+      "pasos": 0
+    },
+    {
+      "date": "2027-01-06",
+      "sid": "torralba-soria:almazan-villa:tardelcuende",
+      "interrumpidos": 6,
+      "pasos": 0
+    },
+    {
+      "date": "2027-01-15",
+      "sid": "torralba-soria:tardelcuende:quintana-redonda",
+      "interrumpidos": 6,
+      "pasos": 0
+    },
+    {
+      "date": "2027-01-24",
+      "sid": "torralba-soria:quintana-redonda:soria",
+      "interrumpidos": 6,
+      "pasos": 0
+    }
+  ],
+  "cierres": [
+    {
+      "segment_id": "torralba-soria:aguja-torralba:torralba",
+      "date": "2026-12-18",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": 0,
+      "cortado": true
+    },
+    {
+      "segment_id": "torralba-soria:torralba:coscurita",
+      "date": "2026-12-18",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": 0,
+      "cortado": true
+    },
+    {
+      "segment_id": "torralba-soria:coscurita:almazan-villa",
+      "date": "2026-12-18",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": 0,
+      "cortado": true
+    },
+    {
+      "segment_id": "torralba-soria:almazan-villa:tardelcuende",
+      "date": "2026-12-18",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": 0,
+      "cortado": true
+    },
+    {
+      "segment_id": "torralba-soria:tardelcuende:quintana-redonda",
+      "date": "2026-12-18",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": 0,
+      "cortado": true
+    },
+    {
+      "segment_id": "torralba-soria:quintana-redonda:soria",
+      "date": "2026-12-18",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": 0,
+      "cortado": true
+    }
+  ],
+  "rutas": [
+    {
+      "from": "torralba",
+      "to": "soria",
+      "km": 92.7,
+      "nodos": [
+        "torralba",
+        "coscurita",
+        "almazan-villa",
+        "tardelcuende",
+        "quintana-redonda",
+        "soria"
+      ],
+      "cortes": [
+        "soria-servicio-2025-04-01"
+      ]
+    },
+    {
+      "from": "soria",
+      "to": "torralba",
+      "km": 92.7,
+      "nodos": [
+        "soria",
+        "quintana-redonda",
+        "tardelcuende",
+        "almazan-villa",
+        "coscurita",
+        "torralba"
+      ],
+      "cortes": [
+        "soria-servicio-2025-04-01"
+      ]
+    },
+    {
+      "from": "almazan-villa",
+      "to": "soria",
+      "km": 42.5,
+      "nodos": [
+        "almazan-villa",
+        "tardelcuende",
+        "quintana-redonda",
+        "soria"
+      ],
+      "cortes": [
+        "soria-servicio-2025-04-01"
+      ]
+    },
+    {
+      "from": "soria",
+      "to": "almazan-villa",
+      "km": 42.5,
+      "nodos": [
+        "soria",
+        "quintana-redonda",
+        "tardelcuende",
+        "almazan-villa"
+      ],
+      "cortes": [
+        "soria-servicio-2025-04-01"
+      ]
+    },
+    {
+      "from": "torralba",
+      "to": "quintana-redonda",
+      "km": 74.6,
+      "nodos": [
+        "torralba",
+        "coscurita",
+        "almazan-villa",
+        "tardelcuende",
+        "quintana-redonda"
+      ],
+      "cortes": [
+        "soria-servicio-2025-04-01"
+      ]
+    },
+    {
+      "from": "quintana-redonda",
+      "to": "torralba",
+      "km": 74.6,
+      "nodos": [
+        "quintana-redonda",
+        "tardelcuende",
+        "almazan-villa",
+        "coscurita",
+        "torralba"
+      ],
+      "cortes": [
+        "soria-servicio-2025-04-01"
+      ]
+    },
+    {
+      "from": "madrid-chamartin",
+      "to": "soria",
+      "km": 245.5,
+      "nodos": [
+        "madrid-chamartin",
+        "hortaleza",
+        "odonnell",
+        "san-fernando-de-henares",
+        "torrejon-de-ardoz",
+        "alcala-de-henares",
+        "guadalajara",
+        "yunquera-de-henares",
+        "humanes-de-mohernando",
+        "espinosa-de-henares",
+        "carrascosa-de-henares",
+        "jadraque",
+        "matillas",
+        "baides",
+        "siguenza",
+        "aguja-torralba",
+        "torralba",
+        "coscurita",
+        "almazan-villa",
+        "tardelcuende",
+        "quintana-redonda",
+        "soria"
+      ],
+      "cortes": [
+        "jalon-servicio-2025-04-01",
+        "henares-servicio-2025-04-01",
+        "soria-servicio-2025-04-01"
+      ]
+    },
+    {
+      "from": "soria",
+      "to": "madrid-chamartin",
+      "km": 245.5,
+      "nodos": [
+        "soria",
+        "quintana-redonda",
+        "tardelcuende",
+        "almazan-villa",
+        "coscurita",
+        "torralba",
+        "aguja-torralba",
+        "siguenza",
+        "baides",
+        "matillas",
+        "jadraque",
+        "carrascosa-de-henares",
+        "espinosa-de-henares",
+        "humanes-de-mohernando",
+        "yunquera-de-henares",
+        "guadalajara",
+        "alcala-de-henares",
+        "torrejon-de-ardoz",
+        "san-fernando-de-henares",
+        "odonnell",
+        "hortaleza",
+        "madrid-chamartin"
+      ],
+      "cortes": [
+        "jalon-servicio-2025-04-01",
+        "henares-servicio-2025-04-01",
+        "soria-servicio-2025-04-01"
+      ]
+    }
+  ]
+}

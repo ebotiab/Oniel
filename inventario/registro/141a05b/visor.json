@@ -1,0 +1,154 @@
+{
+  "commit": "141a05bdc10f8abea3126c2092181ef6bf1fd6b1",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-17T19:15:37+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-17T18:16:19.035Z",
+    "fin": "2026-12-17T18:16:48.398Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1021,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/torralba-soria",
+        "identificador": "esquema",
+        "t": 909,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/torralba-soria:quintana-redonda:soria",
+        "identificador": "interrupcion",
+        "t": 1166,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/torralba-soria:almazan-villa:tardelcuende",
+        "identificador": "interrupcion",
+        "t": 1360,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/torralba/soria",
+        "identificador": "recorrido",
+        "t": 1563,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/soria/torralba",
+        "identificador": "recorrido",
+        "t": 1133,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/madrid-chamartin/soria",
+        "identificador": "recorrido",
+        "t": 1084,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/torralba-soria:almazan-villa:tardelcuende/cierre/2026-12-18/00:00-23:59",
+        "identificador": "sim-resultado-interrumpido",
+        "t": 5034,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 25,
+      "tiles.openfreemap.org net::ERR_ABORTED": 5,
+      "oniel.vercel.app net::ERR_ABORTED": 16
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 51
+  },
+  "movil": {
+    "inicio": "2026-12-17T18:16:48.493Z",
+    "fin": "2026-12-17T18:17:16.786Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 988,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/torralba-soria",
+        "identificador": "esquema",
+        "t": 1461,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/torralba-soria:quintana-redonda:soria",
+        "identificador": "interrupcion",
+        "t": 1011,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/torralba-soria:almazan-villa:tardelcuende",
+        "identificador": "interrupcion",
+        "t": 1239,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/torralba/soria",
+        "identificador": "recorrido",
+        "t": 848,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/soria/torralba",
+        "identificador": "recorrido",
+        "t": 1436,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/madrid-chamartin/soria",
+        "identificador": "recorrido",
+        "t": 1159,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/torralba-soria:almazan-villa:tardelcuende/cierre/2026-12-18/00:00-23:59",
+        "identificador": "sim-resultado-interrumpido",
+        "t": 3607,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 1,
+      "tiles.openfreemap.org net::ERR_ABORTED": 5
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 49
+  }
+}

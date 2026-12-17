@@ -1,0 +1,32 @@
+{
+  "commit": "141a05bdc10f8abea3126c2092181ef6bf1fd6b1",
+  "prueba": "En el visor publicado se tomaron tres muestras seguidas tras abrir el esquema de Torralba–Soria por Almazán. En cada una se comprobaron al menos 950 píxeles de la tinta oscura de la vía, distribuidos en al menos 12 franjas horizontales y 13 verticales del lienzo. Los tiempos incluyen la carga del mapa base y la captura de la pantalla en la máquina de prueba.",
+  "equipos": [
+    {
+      "vista": "movil",
+      "ruta": "/linea/torralba-soria",
+      "comprobado": "2026-12-17T18:16:07.157Z",
+      "ancho": 413,
+      "alto": 839,
+      "muestras_ms": [
+        7494,
+        8943,
+        9429
+      ],
+      "errores": 0
+    },
+    {
+      "vista": "escritorio",
+      "ruta": "/linea/torralba-soria",
+      "comprobado": "2026-12-17T18:16:16.327Z",
+      "ancho": 1440,
+      "alto": 900,
+      "muestras_ms": [
+        5556,
+        8249,
+        8879
+      ],
+      "errores": 0
+    }
+  ]
+}
