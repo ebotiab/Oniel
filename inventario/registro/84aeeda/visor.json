@@ -1,0 +1,163 @@
+{
+  "commit": "84aeedadf97dad1bb86ad1ceee59c305da29ab0e",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-17T08:51:25+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-17T07:52:22.920Z",
+    "fin": "2026-12-17T07:53:18.456Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1284,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/nodo/jaen",
+        "identificador": "detalle-nodo",
+        "t": 2849,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/convencional-madrid-alcazar-cordoba:venta-de-cardenas:vilches",
+        "identificador": "tramo-sin-trenes",
+        "t": 4717,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/nodo/almuradiel-viso-del-marques",
+        "identificador": "detalle-nodo",
+        "t": 6766,
+        "width": 1440,
+        "scroll": 1440,
+        "trenes": [
+          "07:36Regional 18031 Almuradiel → Madrid-Chamartín",
+          "09:58Regional 18033 Almuradiel → Madrid-Chamartín",
+          "11:54Regional 18030 Madrid-Chamartín → Almuradiel",
+          "12:33Intercity 00694 Almuradiel → Barcelona-Sants",
+          "16:18Intercity 00697 Barcelona-Sants → Almuradiel",
+          "16:51Regional 18035 Almuradiel → Madrid-Chamartín",
+          "18:22Regional 18032 Madrid-Chamartín → Almuradiel",
+          "18:44Regional 18037 Almuradiel → Madrid-Chamartín",
+          "20:04Regional 18034 Madrid-Chamartín → Almuradiel",
+          "22:00Regional 18036 Madrid-Chamartín → Almuradiel"
+        ]
+      },
+      {
+        "ruta": "/nodo/alcolea-de-cordoba",
+        "identificador": "detalle-nodo",
+        "t": 2707,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/madrid-puerta-de-atocha/jaen",
+        "identificador": "recorrido",
+        "t": 2102,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/convencional-madrid-alcazar-cordoba:santa-cruz-de-mudela:almuradiel-viso-del-marques/cierre/2027-01-15/07:38-07:43",
+        "identificador": "sim-resultado",
+        "t": 10040,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2027-01-15",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "tiles.openfreemap.org net::ERR_ABORTED": 8,
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 14
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 49
+  },
+  "movil": {
+    "inicio": "2026-12-17T07:53:18.720Z",
+    "fin": "2026-12-17T07:54:15.500Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1627,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/nodo/jaen",
+        "identificador": "detalle-nodo",
+        "t": 2802,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/convencional-madrid-alcazar-cordoba:venta-de-cardenas:vilches",
+        "identificador": "tramo-sin-trenes",
+        "t": 7867,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/nodo/almuradiel-viso-del-marques",
+        "identificador": "detalle-nodo",
+        "t": 9136,
+        "width": 412,
+        "scroll": 412,
+        "trenes": [
+          "07:36Regional 18031 Almuradiel → Madrid-Chamartín",
+          "09:58Regional 18033 Almuradiel → Madrid-Chamartín",
+          "11:54Regional 18030 Madrid-Chamartín → Almuradiel",
+          "12:33Intercity 00694 Almuradiel → Barcelona-Sants",
+          "16:18Intercity 00697 Barcelona-Sants → Almuradiel",
+          "16:51Regional 18035 Almuradiel → Madrid-Chamartín",
+          "18:22Regional 18032 Madrid-Chamartín → Almuradiel",
+          "18:44Regional 18037 Almuradiel → Madrid-Chamartín",
+          "20:04Regional 18034 Madrid-Chamartín → Almuradiel",
+          "22:00Regional 18036 Madrid-Chamartín → Almuradiel"
+        ]
+      },
+      {
+        "ruta": "/nodo/alcolea-de-cordoba",
+        "identificador": "detalle-nodo",
+        "t": 5024,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/madrid-puerta-de-atocha/jaen",
+        "identificador": "recorrido",
+        "t": 3132,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/convencional-madrid-alcazar-cordoba:santa-cruz-de-mudela:almuradiel-viso-del-marques/cierre/2027-01-15/07:38-07:43",
+        "identificador": "sim-resultado",
+        "t": 5558,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2027-01-15",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 15,
+      "oniel.vercel.app net::ERR_ABORTED": 3
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 41
+  }
+}

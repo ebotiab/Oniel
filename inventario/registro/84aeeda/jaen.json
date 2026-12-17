@@ -1,0 +1,972 @@
+{
+  "commit": "84aeedadf97dad1bb86ad1ceee59c305da29ab0e",
+  "consultado": "2026-12-17T07:52:22.652Z",
+  "dias": [
+    {
+      "date": "2026-11-13",
+      "sinTrenes": [
+        {
+          "tramo": "espeluy-jaen:mengibar-artichuela:jaen",
+          "corte": "espeluy-jaen-sin-trenes-2026-09-06",
+          "trenes": 0
+        },
+        {
+          "tramo": "convencional-madrid-alcazar-cordoba:venta-de-cardenas:vilches",
+          "corte": "convencional-obras-autopista-ferroviaria-2026-09-06",
+          "trenes": 0
+        },
+        {
+          "tramo": "convencional-madrid-alcazar-cordoba:montoro:alcolea-de-cordoba",
+          "corte": "convencional-obras-autopista-ferroviaria-2026-09-06",
+          "trenes": 0
+        },
+        {
+          "estacion": "jaen",
+          "trenes": 0,
+          "destinos": 0
+        },
+        {
+          "estacion": "linares-baeza",
+          "trenes": 0,
+          "destinos": 0
+        }
+      ],
+      "terminales": [
+        {
+          "nodo": "almuradiel-viso-del-marques",
+          "tramo": "convencional-madrid-alcazar-cordoba:santa-cruz-de-mudela:almuradiel-viso-del-marques",
+          "numeros": [
+            "00694",
+            "00697",
+            "18030",
+            "18031",
+            "18032",
+            "18033",
+            "18034",
+            "18035",
+            "18036",
+            "18037"
+          ],
+          "calls": [
+            {
+              "service_id": "1803112026-11-11+1803122026-11-11",
+              "operator_id": "renfe",
+              "train_number": "18031",
+              "product": "Media Distancia",
+              "origin_name": "Almuradiel-Viso del Marqués",
+              "destination_name": "Madrid-Chamartín",
+              "arrival": null,
+              "departure": "07:36",
+              "boards": true,
+              "alights": false
+            },
+            {
+              "service_id": "0069412026-11-12",
+              "operator_id": "renfe",
+              "train_number": "00694",
+              "product": "Alvia",
+              "origin_name": "Almuradiel-Viso del Marqués",
+              "destination_name": "Barcelona-Sants",
+              "arrival": null,
+              "departure": "12:33",
+              "boards": true,
+              "alights": false
+            },
+            {
+              "service_id": "0069712026-11-12",
+              "operator_id": "renfe",
+              "train_number": "00697",
+              "product": "Alvia",
+              "origin_name": "Barcelona-Sants",
+              "destination_name": "Almuradiel-Viso del Marqués",
+              "arrival": "16:18",
+              "departure": null,
+              "boards": false,
+              "alights": true
+            },
+            {
+              "service_id": "1803412026-11-11+1803422026-11-11",
+              "operator_id": "renfe",
+              "train_number": "18034",
+              "product": "Media Distancia",
+              "origin_name": "Madrid-Chamartín",
+              "destination_name": "Almuradiel-Viso del Marqués",
+              "arrival": "20:04",
+              "departure": null,
+              "boards": false,
+              "alights": true
+            }
+          ]
+        },
+        {
+          "nodo": "alcolea-de-cordoba",
+          "tramo": "convencional-madrid-alcazar-cordoba:alcolea-de-cordoba:rabanales",
+          "numeros": [
+            "13201",
+            "13202",
+            "13203",
+            "13206",
+            "13207",
+            "13208",
+            "13209",
+            "13211",
+            "13212",
+            "13213",
+            "13215",
+            "13216",
+            "13218",
+            "13221",
+            "13223",
+            "13224",
+            "13227",
+            "13229",
+            "13230",
+            "13232",
+            "13233",
+            "13234",
+            "13236",
+            "13240",
+            "13241"
+          ],
+          "calls": [
+            {
+              "service_id": "1320212026-11-11",
+              "operator_id": "renfe",
+              "train_number": "13202",
+              "product": "Proximidad",
+              "origin_name": "Alcolea de Córdoba",
+              "destination_name": "Palma del Río",
+              "arrival": null,
+              "departure": "06:02",
+              "boards": true,
+              "alights": false
+            },
+            {
+              "service_id": "1320312026-11-11",
+              "operator_id": "renfe",
+              "train_number": "13203",
+              "product": "Proximidad",
+              "origin_name": "Palma del Río",
+              "destination_name": "Alcolea de Córdoba",
+              "arrival": "08:18",
+              "departure": null,
+              "boards": false,
+              "alights": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "sinTrenes": [
+        {
+          "tramo": "espeluy-jaen:mengibar-artichuela:jaen",
+          "corte": "espeluy-jaen-sin-trenes-2026-09-06",
+          "trenes": 0
+        },
+        {
+          "tramo": "convencional-madrid-alcazar-cordoba:venta-de-cardenas:vilches",
+          "corte": "convencional-obras-autopista-ferroviaria-2026-09-06",
+          "trenes": 0
+        },
+        {
+          "tramo": "convencional-madrid-alcazar-cordoba:montoro:alcolea-de-cordoba",
+          "corte": "convencional-obras-autopista-ferroviaria-2026-09-06",
+          "trenes": 0
+        },
+        {
+          "estacion": "jaen",
+          "trenes": 0,
+          "destinos": 0
+        },
+        {
+          "estacion": "linares-baeza",
+          "trenes": 0,
+          "destinos": 0
+        }
+      ],
+      "terminales": [
+        {
+          "nodo": "almuradiel-viso-del-marques",
+          "tramo": "convencional-madrid-alcazar-cordoba:santa-cruz-de-mudela:almuradiel-viso-del-marques",
+          "numeros": [
+            "00694",
+            "00697",
+            "18030",
+            "18031",
+            "18032",
+            "18033",
+            "18034",
+            "18035",
+            "18036",
+            "18037"
+          ],
+          "calls": [
+            {
+              "service_id": "1803112026-12-15+1803122026-12-15",
+              "operator_id": "renfe",
+              "train_number": "18031",
+              "product": "Regional",
+              "origin_name": "Almuradiel-Viso del Marqués",
+              "destination_name": "Madrid-Chamartín",
+              "arrival": null,
+              "departure": "07:36",
+              "boards": true,
+              "alights": false
+            },
+            {
+              "service_id": "0069412026-12-16",
+              "operator_id": "renfe",
+              "train_number": "00694",
+              "product": "Intercity",
+              "origin_name": "Almuradiel-Viso del Marqués",
+              "destination_name": "Barcelona-Sants",
+              "arrival": null,
+              "departure": "12:33",
+              "boards": true,
+              "alights": false
+            },
+            {
+              "service_id": "0069712026-12-16",
+              "operator_id": "renfe",
+              "train_number": "00697",
+              "product": "Intercity",
+              "origin_name": "Barcelona-Sants",
+              "destination_name": "Almuradiel-Viso del Marqués",
+              "arrival": "16:18",
+              "departure": null,
+              "boards": false,
+              "alights": true
+            },
+            {
+              "service_id": "1803412026-12-15+1803422026-12-15",
+              "operator_id": "renfe",
+              "train_number": "18034",
+              "product": "Regional",
+              "origin_name": "Madrid-Chamartín",
+              "destination_name": "Almuradiel-Viso del Marqués",
+              "arrival": "20:04",
+              "departure": null,
+              "boards": false,
+              "alights": true
+            }
+          ]
+        },
+        {
+          "nodo": "alcolea-de-cordoba",
+          "tramo": "convencional-madrid-alcazar-cordoba:alcolea-de-cordoba:rabanales",
+          "numeros": [
+            "13201",
+            "13202",
+            "13203",
+            "13206",
+            "13207",
+            "13208",
+            "13209",
+            "13211",
+            "13212",
+            "13213",
+            "13215",
+            "13216",
+            "13218",
+            "13221",
+            "13223",
+            "13224",
+            "13227",
+            "13229",
+            "13230",
+            "13232",
+            "13233",
+            "13234",
+            "13236",
+            "13240",
+            "13241"
+          ],
+          "calls": [
+            {
+              "service_id": "1320212026-12-15",
+              "operator_id": "renfe",
+              "train_number": "13202",
+              "product": "Regional",
+              "origin_name": "Alcolea de Córdoba",
+              "destination_name": "Palma del Río",
+              "arrival": null,
+              "departure": "06:02",
+              "boards": true,
+              "alights": false
+            },
+            {
+              "service_id": "1320312026-12-15",
+              "operator_id": "renfe",
+              "train_number": "13203",
+              "product": "Regional",
+              "origin_name": "Palma del Río",
+              "destination_name": "Alcolea de Córdoba",
+              "arrival": "08:18",
+              "departure": null,
+              "boards": false,
+              "alights": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "sinTrenes": [
+        {
+          "tramo": "espeluy-jaen:mengibar-artichuela:jaen",
+          "corte": "espeluy-jaen-sin-trenes-2026-09-06",
+          "trenes": 0
+        },
+        {
+          "tramo": "convencional-madrid-alcazar-cordoba:venta-de-cardenas:vilches",
+          "corte": "convencional-obras-autopista-ferroviaria-2026-09-06",
+          "trenes": 0
+        },
+        {
+          "tramo": "convencional-madrid-alcazar-cordoba:montoro:alcolea-de-cordoba",
+          "corte": "convencional-obras-autopista-ferroviaria-2026-09-06",
+          "trenes": 0
+        },
+        {
+          "estacion": "jaen",
+          "trenes": 0,
+          "destinos": 0
+        },
+        {
+          "estacion": "linares-baeza",
+          "trenes": 0,
+          "destinos": 0
+        }
+      ],
+      "terminales": [
+        {
+          "nodo": "almuradiel-viso-del-marques",
+          "tramo": "convencional-madrid-alcazar-cordoba:santa-cruz-de-mudela:almuradiel-viso-del-marques",
+          "numeros": [
+            "00694",
+            "00697",
+            "18030",
+            "18031",
+            "18032",
+            "18033",
+            "18034",
+            "18035",
+            "18036",
+            "18037"
+          ],
+          "calls": [
+            {
+              "service_id": "1803112026-12-16+1803122026-12-16",
+              "operator_id": "renfe",
+              "train_number": "18031",
+              "product": "Regional",
+              "origin_name": "Almuradiel-Viso del Marqués",
+              "destination_name": "Madrid-Chamartín",
+              "arrival": null,
+              "departure": "07:36",
+              "boards": true,
+              "alights": false
+            },
+            {
+              "service_id": "0069412026-12-17",
+              "operator_id": "renfe",
+              "train_number": "00694",
+              "product": "Intercity",
+              "origin_name": "Almuradiel-Viso del Marqués",
+              "destination_name": "Barcelona-Sants",
+              "arrival": null,
+              "departure": "12:33",
+              "boards": true,
+              "alights": false
+            },
+            {
+              "service_id": "0069712026-12-17",
+              "operator_id": "renfe",
+              "train_number": "00697",
+              "product": "Intercity",
+              "origin_name": "Barcelona-Sants",
+              "destination_name": "Almuradiel-Viso del Marqués",
+              "arrival": "16:18",
+              "departure": null,
+              "boards": false,
+              "alights": true
+            },
+            {
+              "service_id": "1803412026-12-16+1803422026-12-16",
+              "operator_id": "renfe",
+              "train_number": "18034",
+              "product": "Regional",
+              "origin_name": "Madrid-Chamartín",
+              "destination_name": "Almuradiel-Viso del Marqués",
+              "arrival": "20:04",
+              "departure": null,
+              "boards": false,
+              "alights": true
+            }
+          ]
+        },
+        {
+          "nodo": "alcolea-de-cordoba",
+          "tramo": "convencional-madrid-alcazar-cordoba:alcolea-de-cordoba:rabanales",
+          "numeros": [
+            "13201",
+            "13202",
+            "13203",
+            "13206",
+            "13207",
+            "13208",
+            "13209",
+            "13211",
+            "13212",
+            "13213",
+            "13215",
+            "13216",
+            "13218",
+            "13221",
+            "13223",
+            "13224",
+            "13227",
+            "13229",
+            "13230",
+            "13232",
+            "13233",
+            "13234",
+            "13236",
+            "13240",
+            "13241"
+          ],
+          "calls": [
+            {
+              "service_id": "1320212026-12-16",
+              "operator_id": "renfe",
+              "train_number": "13202",
+              "product": "Regional",
+              "origin_name": "Alcolea de Córdoba",
+              "destination_name": "Palma del Río",
+              "arrival": null,
+              "departure": "06:02",
+              "boards": true,
+              "alights": false
+            },
+            {
+              "service_id": "1320312026-12-16",
+              "operator_id": "renfe",
+              "train_number": "13203",
+              "product": "Regional",
+              "origin_name": "Palma del Río",
+              "destination_name": "Alcolea de Córdoba",
+              "arrival": "08:18",
+              "departure": null,
+              "boards": false,
+              "alights": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-20",
+      "sinTrenes": [
+        {
+          "tramo": "espeluy-jaen:mengibar-artichuela:jaen",
+          "corte": "espeluy-jaen-sin-trenes-2026-09-06",
+          "trenes": 0
+        },
+        {
+          "tramo": "convencional-madrid-alcazar-cordoba:venta-de-cardenas:vilches",
+          "corte": "convencional-obras-autopista-ferroviaria-2026-09-06",
+          "trenes": 0
+        },
+        {
+          "tramo": "convencional-madrid-alcazar-cordoba:montoro:alcolea-de-cordoba",
+          "corte": "convencional-obras-autopista-ferroviaria-2026-09-06",
+          "trenes": 0
+        },
+        {
+          "estacion": "jaen",
+          "trenes": 0,
+          "destinos": 0
+        },
+        {
+          "estacion": "linares-baeza",
+          "trenes": 0,
+          "destinos": 0
+        }
+      ],
+      "terminales": [
+        {
+          "nodo": "almuradiel-viso-del-marques",
+          "tramo": "convencional-madrid-alcazar-cordoba:santa-cruz-de-mudela:almuradiel-viso-del-marques",
+          "numeros": [
+            "00694",
+            "00697",
+            "18030",
+            "18033",
+            "18034",
+            "18035",
+            "18036",
+            "18037"
+          ],
+          "calls": [
+            {
+              "service_id": "0069412026-12-18",
+              "operator_id": "renfe",
+              "train_number": "00694",
+              "product": "Intercity",
+              "origin_name": "Almuradiel-Viso del Marqués",
+              "destination_name": "Barcelona-Sants",
+              "arrival": null,
+              "departure": "12:33",
+              "boards": true,
+              "alights": false
+            },
+            {
+              "service_id": "0069712026-12-18",
+              "operator_id": "renfe",
+              "train_number": "00697",
+              "product": "Intercity",
+              "origin_name": "Barcelona-Sants",
+              "destination_name": "Almuradiel-Viso del Marqués",
+              "arrival": "16:18",
+              "departure": null,
+              "boards": false,
+              "alights": true
+            },
+            {
+              "service_id": "1803412026-12-16+1803422026-12-16",
+              "operator_id": "renfe",
+              "train_number": "18034",
+              "product": "Regional",
+              "origin_name": "Madrid-Chamartín",
+              "destination_name": "Almuradiel-Viso del Marqués",
+              "arrival": "20:04",
+              "departure": null,
+              "boards": false,
+              "alights": true
+            }
+          ]
+        },
+        {
+          "nodo": "alcolea-de-cordoba",
+          "tramo": "convencional-madrid-alcazar-cordoba:alcolea-de-cordoba:rabanales",
+          "numeros": [
+            "13203",
+            "13208",
+            "13209",
+            "13211",
+            "13212",
+            "13215",
+            "13218",
+            "13221",
+            "13223",
+            "13230",
+            "13232",
+            "13233",
+            "13234",
+            "13240",
+            "13241"
+          ],
+          "calls": [
+            {
+              "service_id": "1320312026-12-16",
+              "operator_id": "renfe",
+              "train_number": "13203",
+              "product": "Regional",
+              "origin_name": "Palma del Río",
+              "destination_name": "Alcolea de Córdoba",
+              "arrival": "08:18",
+              "departure": null,
+              "boards": false,
+              "alights": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "sinTrenes": [
+        {
+          "tramo": "espeluy-jaen:mengibar-artichuela:jaen",
+          "corte": "espeluy-jaen-sin-trenes-2026-09-06",
+          "trenes": 0
+        },
+        {
+          "tramo": "convencional-madrid-alcazar-cordoba:venta-de-cardenas:vilches",
+          "corte": "convencional-obras-autopista-ferroviaria-2026-09-06",
+          "trenes": 0
+        },
+        {
+          "tramo": "convencional-madrid-alcazar-cordoba:montoro:alcolea-de-cordoba",
+          "corte": "convencional-obras-autopista-ferroviaria-2026-09-06",
+          "trenes": 0
+        },
+        {
+          "estacion": "jaen",
+          "trenes": 0,
+          "destinos": 0
+        },
+        {
+          "estacion": "linares-baeza",
+          "trenes": 0,
+          "destinos": 0
+        }
+      ],
+      "terminales": [
+        {
+          "nodo": "almuradiel-viso-del-marques",
+          "tramo": "convencional-madrid-alcazar-cordoba:santa-cruz-de-mudela:almuradiel-viso-del-marques",
+          "numeros": [
+            "00694",
+            "00697",
+            "18030",
+            "18033",
+            "18034",
+            "18035",
+            "18036",
+            "18037"
+          ],
+          "calls": [
+            {
+              "service_id": "0069412026-12-18",
+              "operator_id": "renfe",
+              "train_number": "00694",
+              "product": "Intercity",
+              "origin_name": "Almuradiel-Viso del Marqués",
+              "destination_name": "Barcelona-Sants",
+              "arrival": null,
+              "departure": "12:33",
+              "boards": true,
+              "alights": false
+            },
+            {
+              "service_id": "0069712026-12-18",
+              "operator_id": "renfe",
+              "train_number": "00697",
+              "product": "Intercity",
+              "origin_name": "Barcelona-Sants",
+              "destination_name": "Almuradiel-Viso del Marqués",
+              "arrival": "16:18",
+              "departure": null,
+              "boards": false,
+              "alights": true
+            },
+            {
+              "service_id": "1803412026-12-16+1803422026-12-16",
+              "operator_id": "renfe",
+              "train_number": "18034",
+              "product": "Regional",
+              "origin_name": "Madrid-Chamartín",
+              "destination_name": "Almuradiel-Viso del Marqués",
+              "arrival": "20:04",
+              "departure": null,
+              "boards": false,
+              "alights": true
+            }
+          ]
+        },
+        {
+          "nodo": "alcolea-de-cordoba",
+          "tramo": "convencional-madrid-alcazar-cordoba:alcolea-de-cordoba:rabanales",
+          "numeros": [
+            "13203",
+            "13208",
+            "13209",
+            "13211",
+            "13212",
+            "13215",
+            "13218",
+            "13221",
+            "13223",
+            "13230",
+            "13232",
+            "13233",
+            "13234",
+            "13240",
+            "13241"
+          ],
+          "calls": [
+            {
+              "service_id": "1320312026-12-21",
+              "operator_id": "renfe",
+              "train_number": "13203",
+              "product": "Regional",
+              "origin_name": "Palma del Río",
+              "destination_name": "Alcolea de Córdoba",
+              "arrival": "08:18",
+              "departure": null,
+              "boards": false,
+              "alights": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-01-15",
+      "sinTrenes": [
+        {
+          "tramo": "espeluy-jaen:mengibar-artichuela:jaen",
+          "corte": "espeluy-jaen-sin-trenes-2026-09-06",
+          "trenes": 0
+        },
+        {
+          "tramo": "convencional-madrid-alcazar-cordoba:venta-de-cardenas:vilches",
+          "corte": "convencional-obras-autopista-ferroviaria-2026-09-06",
+          "trenes": 0
+        },
+        {
+          "tramo": "convencional-madrid-alcazar-cordoba:montoro:alcolea-de-cordoba",
+          "corte": "convencional-obras-autopista-ferroviaria-2026-09-06",
+          "trenes": 0
+        },
+        {
+          "estacion": "jaen",
+          "trenes": 0,
+          "destinos": 0
+        },
+        {
+          "estacion": "linares-baeza",
+          "trenes": 0,
+          "destinos": 0
+        }
+      ],
+      "terminales": [
+        {
+          "nodo": "almuradiel-viso-del-marques",
+          "tramo": "convencional-madrid-alcazar-cordoba:santa-cruz-de-mudela:almuradiel-viso-del-marques",
+          "numeros": [
+            "00694",
+            "00697",
+            "18030",
+            "18031",
+            "18032",
+            "18033",
+            "18034",
+            "18035",
+            "18036",
+            "18037"
+          ],
+          "calls": [
+            {
+              "service_id": "1803112027-01-11+1803122027-01-11",
+              "operator_id": "renfe",
+              "train_number": "18031",
+              "product": "Regional",
+              "origin_name": "Almuradiel-Viso del Marqués",
+              "destination_name": "Madrid-Chamartín",
+              "arrival": null,
+              "departure": "07:36",
+              "boards": true,
+              "alights": false
+            },
+            {
+              "service_id": "0069412027-01-04",
+              "operator_id": "renfe",
+              "train_number": "00694",
+              "product": "Intercity",
+              "origin_name": "Almuradiel-Viso del Marqués",
+              "destination_name": "Barcelona-Sants",
+              "arrival": null,
+              "departure": "12:33",
+              "boards": true,
+              "alights": false
+            },
+            {
+              "service_id": "0069712027-01-04",
+              "operator_id": "renfe",
+              "train_number": "00697",
+              "product": "Intercity",
+              "origin_name": "Barcelona-Sants",
+              "destination_name": "Almuradiel-Viso del Marqués",
+              "arrival": "16:18",
+              "departure": null,
+              "boards": false,
+              "alights": true
+            },
+            {
+              "service_id": "1803412027-01-01+1803422027-01-01",
+              "operator_id": "renfe",
+              "train_number": "18034",
+              "product": "Regional",
+              "origin_name": "Madrid-Chamartín",
+              "destination_name": "Almuradiel-Viso del Marqués",
+              "arrival": "20:04",
+              "departure": null,
+              "boards": false,
+              "alights": true
+            }
+          ]
+        },
+        {
+          "nodo": "alcolea-de-cordoba",
+          "tramo": "convencional-madrid-alcazar-cordoba:alcolea-de-cordoba:rabanales",
+          "numeros": [
+            "13201",
+            "13202",
+            "13203",
+            "13206",
+            "13207",
+            "13208",
+            "13209",
+            "13211",
+            "13212",
+            "13213",
+            "13215",
+            "13216",
+            "13218",
+            "13221",
+            "13223",
+            "13224",
+            "13227",
+            "13229",
+            "13230",
+            "13232",
+            "13233",
+            "13234",
+            "13236",
+            "13240",
+            "13241"
+          ],
+          "calls": [
+            {
+              "service_id": "1320212027-01-11",
+              "operator_id": "renfe",
+              "train_number": "13202",
+              "product": "Regional",
+              "origin_name": "Alcolea de Córdoba",
+              "destination_name": "Palma del Río",
+              "arrival": null,
+              "departure": "06:02",
+              "boards": true,
+              "alights": false
+            },
+            {
+              "service_id": "1320312027-01-01",
+              "operator_id": "renfe",
+              "train_number": "13203",
+              "product": "Regional",
+              "origin_name": "Palma del Río",
+              "destination_name": "Alcolea de Córdoba",
+              "arrival": "08:18",
+              "departure": null,
+              "boards": false,
+              "alights": true
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "cierres": [
+    {
+      "segment_id": "convencional-madrid-alcazar-cordoba:santa-cruz-de-mudela:almuradiel-viso-del-marques",
+      "date": "2027-01-15",
+      "start": "07:38",
+      "end": "07:43",
+      "numero": "18031",
+      "total": 10
+    },
+    {
+      "segment_id": "convencional-madrid-alcazar-cordoba:santa-cruz-de-mudela:almuradiel-viso-del-marques",
+      "date": "2027-01-15",
+      "start": "19:57",
+      "end": "20:02",
+      "numero": "18034",
+      "total": 10
+    },
+    {
+      "segment_id": "convencional-madrid-alcazar-cordoba:santa-cruz-de-mudela:almuradiel-viso-del-marques",
+      "date": "2027-01-15",
+      "start": "12:34",
+      "end": "12:36",
+      "numero": "00694",
+      "total": 10
+    },
+    {
+      "segment_id": "convencional-madrid-alcazar-cordoba:alcolea-de-cordoba:rabanales",
+      "date": "2027-01-15",
+      "start": "08:14",
+      "end": "08:17",
+      "numero": "13203",
+      "total": 25
+    },
+    {
+      "segment_id": "espeluy-jaen:mengibar-artichuela:jaen",
+      "date": "2027-01-15",
+      "start": "05:00",
+      "end": "23:30",
+      "numero": null,
+      "total": 0
+    },
+    {
+      "segment_id": "convencional-madrid-alcazar-cordoba:venta-de-cardenas:vilches",
+      "date": "2027-01-15",
+      "start": "07:00",
+      "end": "09:00",
+      "numero": null,
+      "total": 0
+    }
+  ],
+  "rutas": [
+    {
+      "from": "madrid-puerta-de-atocha",
+      "to": "jaen",
+      "km": 373,
+      "tramos": [
+        "convencional-madrid-alcazar-cordoba:madrid-puerta-de-atocha:bif-planetario",
+        "convencional-madrid-alcazar-cordoba:bif-planetario:aranjuez",
+        "convencional-madrid-alcazar-cordoba:aranjuez:castillejo-anover",
+        "convencional-madrid-alcazar-cordoba:castillejo-anover:villasequilla",
+        "convencional-madrid-alcazar-cordoba:villasequilla:tembleque",
+        "convencional-madrid-alcazar-cordoba:tembleque:el-romeral",
+        "convencional-madrid-alcazar-cordoba:el-romeral:villacanas",
+        "convencional-madrid-alcazar-cordoba:villacanas:quero",
+        "convencional-madrid-alcazar-cordoba:quero:alcazar-de-san-juan",
+        "convencional-madrid-alcazar-cordoba:alcazar-de-san-juan:cinco-casas",
+        "convencional-madrid-alcazar-cordoba:cinco-casas:manzanares",
+        "convencional-madrid-alcazar-cordoba:manzanares:valdepenas",
+        "convencional-madrid-alcazar-cordoba:valdepenas:santa-cruz-de-mudela",
+        "convencional-madrid-alcazar-cordoba:santa-cruz-de-mudela:almuradiel-viso-del-marques",
+        "convencional-madrid-alcazar-cordoba:almuradiel-viso-del-marques:venta-de-cardenas",
+        "convencional-madrid-alcazar-cordoba:venta-de-cardenas:vilches",
+        "convencional-madrid-alcazar-cordoba:vilches:vadollano",
+        "convencional-madrid-alcazar-cordoba:vadollano:linares-baeza",
+        "convencional-madrid-alcazar-cordoba:linares-baeza:espeluy",
+        "espeluy-jaen:espeluy:mengibar-artichuela",
+        "espeluy-jaen:mengibar-artichuela:jaen"
+      ]
+    },
+    {
+      "from": "jaen",
+      "to": "madrid-puerta-de-atocha",
+      "km": 373,
+      "tramos": [
+        "espeluy-jaen:mengibar-artichuela:jaen",
+        "espeluy-jaen:espeluy:mengibar-artichuela",
+        "convencional-madrid-alcazar-cordoba:linares-baeza:espeluy",
+        "convencional-madrid-alcazar-cordoba:vadollano:linares-baeza",
+        "convencional-madrid-alcazar-cordoba:vilches:vadollano",
+        "convencional-madrid-alcazar-cordoba:venta-de-cardenas:vilches",
+        "convencional-madrid-alcazar-cordoba:almuradiel-viso-del-marques:venta-de-cardenas",
+        "convencional-madrid-alcazar-cordoba:santa-cruz-de-mudela:almuradiel-viso-del-marques",
+        "convencional-madrid-alcazar-cordoba:valdepenas:santa-cruz-de-mudela",
+        "convencional-madrid-alcazar-cordoba:manzanares:valdepenas",
+        "convencional-madrid-alcazar-cordoba:cinco-casas:manzanares",
+        "convencional-madrid-alcazar-cordoba:alcazar-de-san-juan:cinco-casas",
+        "convencional-madrid-alcazar-cordoba:quero:alcazar-de-san-juan",
+        "convencional-madrid-alcazar-cordoba:villacanas:quero",
+        "convencional-madrid-alcazar-cordoba:el-romeral:villacanas",
+        "convencional-madrid-alcazar-cordoba:tembleque:el-romeral",
+        "convencional-madrid-alcazar-cordoba:villasequilla:tembleque",
+        "convencional-madrid-alcazar-cordoba:castillejo-anover:villasequilla",
+        "convencional-madrid-alcazar-cordoba:aranjuez:castillejo-anover",
+        "convencional-madrid-alcazar-cordoba:bif-planetario:aranjuez",
+        "convencional-madrid-alcazar-cordoba:madrid-puerta-de-atocha:bif-planetario"
+      ]
+    }
+  ]
+}
