@@ -184,7 +184,7 @@ function nombrar(recorridos: Recorrido[], graph: Graph, lines: Map<string, LineS
   })
   const estacionesDeInversion = new Set(graph.linkReversalAt.values())
   for (const r of recorridos) {
-    const enlace = r.route.segment_ids.map((id) => graph.linkSides.get(id)).find((side) => side?.[1] === 0 && graph.linkReversalAt.has(side[0]))
+    const enlace = r.route.segment_ids.flatMap((id) => [...(graph.linkSides.get(id) ?? [])]).find(([linea, lado]) => lado === 0 && graph.linkReversalAt.has(linea))
     const nombre = enlace && graph.lineNames.get(enlace[0])
     if (nombre) r.titulo = `Por el ${nombre.replace(/^Enlace/, 'enlace')}`
     else if (r.route.reverse_node_ids.some((id) => estacionesDeInversion.has(id))) {
@@ -254,9 +254,9 @@ function tramosClave(graph: Graph, route: Route, segments: Map<string, SegmentOu
   let ultimo: string | undefined
   for (const id of route.segment_ids) {
     // Un enlace hipotético no es un tramo de ninguna línea ni tiene trenes: cuenta como trecho propio.
-    const lado = graph.linkSides.get(id)
-    // La 842 y los dos brazos de la estación distinguen los trenes, también en sentido inverso.
-    if (lado && graph.linkReversalAt.has(lado[0])) clave.add(id)
+    const lados = graph.linkSides.get(id)
+    // El enlace y los dos brazos de la estación distinguen los trenes, también en sentido inverso.
+    if (lados && [...lados.keys()].some((linea) => graph.linkReversalAt.has(linea))) clave.add(id)
     const propia = segments.get(id)?.line_id ?? null
     const lineId = propia === null ? null : (parentOf(lines.get(propia) ?? {}) ?? propia)
     if (lineId !== anterior || lineId === null) {

@@ -141,8 +141,11 @@ class Graph:
             return edge.id
         return self.bypass_of.get(edge.line_id) or self.link_of.get(edge.line_id, edge.line_id)
 
-    def link_sides(self) -> dict[str, tuple[str, int]]:
-        """De cada tramo que es lado del triángulo de un enlace, de qué enlace y qué lado.
+    def link_sides(self) -> dict[str, dict[str, int]]:
+        """Para cada tramo, sus enlaces y el lado que ocupa en cada uno.
+
+        Un mismo tramo puede pertenecer a varios triángulos. Atocha–Los Gavilanes
+        forma parte del de Chamartín y del de Perales del Río.
 
         Un enlace cierra un triángulo con las dos líneas que une: sus lados son el enlace y el
         trecho de cada línea desde un extremo del enlace hasta el nodo en el que las dos se
@@ -152,13 +155,13 @@ class Graph:
         no dejan doblar sus esquinas: de un lado a otro solo se pasa invirtiendo la marcha, y un
         recorrido solo lo hace en la estación declarada para esos dos brazos (``_link_turn``).
         """
-        sides: dict[str, tuple[str, int]] | None = self._memo.get("sides")
+        sides: dict[str, dict[str, int]] | None = self._memo.get("sides")
         if sides is None:
             sides = self._memo["sides"] = self._link_sides()
         return sides
 
-    def _link_sides(self) -> dict[str, tuple[str, int]]:
-        sides: dict[str, tuple[str, int]] = {}
+    def _link_sides(self) -> dict[str, dict[str, int]]:
+        sides: dict[str, dict[str, int]] = {}
         for line_id, parent in self.link_of.items():
             own = self.line_km.get(line_id, {})
             on_parent = self.line_km.get(parent)
@@ -175,9 +178,9 @@ class Graph:
                 # Solo se puede continuar por el tramo de la principal que mira a Las Matas.
                 for edge in self.edges_at(join):
                     if edge.line_id == line_id:
-                        sides[edge.id] = (line_id, 0)
+                        sides.setdefault(edge.id, {})[line_id] = 0
                     elif edge.line_id == parent and edge.other(join) != towards:
-                        sides[edge.id] = (line_id, 1)
+                        sides.setdefault(edge.id, {})[line_id] = 1
                 continue
             best: tuple[float, str, str] | None = None
             for other, km in sorted(self.line_km.items()):
@@ -195,7 +198,7 @@ class Graph:
             _, other, apex = best
             for edge in self.edges:
                 if edge.line_id == line_id:
-                    sides[edge.id] = (line_id, 0)
+                    sides.setdefault(edge.id, {})[line_id] = 0
             for index, (side, a, b) in enumerate(((other, far, apex), (parent, apex, join)), 1):
                 km = self.line_km[side]
                 lo, hi = sorted((km[a], km[b]))
@@ -206,7 +209,7 @@ class Graph:
                     # Los extremos vienen del mismo kilometraje. Ampliar el intervalo
                     # atribuiría al triángulo los tramos cortos que llegan a una aguja.
                     if lo <= near and beyond <= hi:
-                        sides[edge.id] = (line_id, index)
+                        sides.setdefault(edge.id, {})[line_id] = index
         return sides
 
     def bypass_spans(self) -> list[tuple[str, str, str]]:
@@ -436,16 +439,23 @@ def _link_turn(
     """Al cambiar de lado del triángulo solo cabe la inversión declarada entre los dos brazos."""
     sides = graph.link_sides()
     first, second = sides.get(previous.id), sides.get(edge.id)
-    if first is None or second is None or first[0] != second[0] or first[1] == second[1]:
+    if not first or not second:
         return None
-    if (
-        first[1] != 0
-        and second[1] != 0
-        and graph.link_reversal_at.get(first[0]) == node_id
-        and graph.nodes[node_id].kind == "estacion"
-    ):
-        return "reversal"
-    return "blocked"
+    reversal = False
+    for link, before in first.items():
+        after = second.get(link)
+        if after is None or before == after:
+            continue
+        # La inversión de un enlace no levanta la prohibición de otro.
+        if (
+            before == 0
+            or after == 0
+            or graph.link_reversal_at.get(link) != node_id
+            or graph.nodes[node_id].kind != "estacion"
+        ):
+            return "blocked"
+        reversal = True
+    return "reversal" if reversal else None
 
 
 def _must_reverse(graph: Graph, node_id: str, previous: Edge, edge: Edge) -> bool:
@@ -894,7 +904,7 @@ def _station_arms(graph: Graph, own: list[_Step], direct: list[_Step]) -> bool:
         return False
     sides = graph.link_sides()
     return (
-        all(sides.get(edge.id) in ((link, 1), (link, 2)) for edge, _ in own)
+        all(sides.get(edge.id, {}).get(link) in (1, 2) for edge, _ in own)
         and len({edge.id for edge, _ in own}) == len(own)
         and any(
             _link_turn(graph, at, edge, after) == "reversal"
