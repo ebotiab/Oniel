@@ -141,9 +141,13 @@ async def test_import_all_skips_when_nothing_changed(capfire: CaptureLogfire) ->
             + 19  # regresos de Cerbère a Portbou
         )
         # misma huella: se salta sin tocar la base
-        with patch("oniel.gtfs.importer.analyze_passes") as analyze:
+        with (
+            patch("oniel.gtfs.importer.analyze_passes") as analyze,
+            patch("oniel.network.importer.import_catalogs") as catalogs,
+        ):
             second = await run(if_changed=True)
             analyze.assert_not_awaited()
+            catalogs.assert_not_awaited()
         assert second["skipped"] is True
         assert second["fingerprint"] == first["fingerprint"]
         assert await conn.fetchval("SELECT count(*) FROM import_runs") == 1

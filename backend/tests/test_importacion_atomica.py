@@ -3,19 +3,22 @@
 from __future__ import annotations
 
 import asyncio
+import hashlib
 import json
 from collections.abc import AsyncIterator
 from pathlib import Path
 from typing import Any
+from unittest.mock import patch
 from uuid import uuid4
 
 import asyncpg
 import pytest
 import pytest_asyncio
-from conftest import DATA_DIR, SOURCES, SPEC, database_url_for_tests, requires_db
+from conftest import CONV_SPEC, DATA_DIR, SOURCES, SPEC, database_url_for_tests, requires_db
 
 from oniel.db.pool import connect
 from oniel.importing import last_import_fingerprint, run_import_all
+from oniel.network import importer
 
 pytestmark = requires_db
 
@@ -105,3 +108,50 @@ async def test_dos_arranques_en_una_base_vacia_solo_importan_una_vez(
     assert sorted(result["skipped"] for result in results) == [False, True]
     assert await writer.fetchval("SELECT version FROM data_version") == 1
     assert await last_import_fingerprint(reader) == "git:compartida"
+
+
+async def test_los_catalogos_se_cargan_una_vez_y_se_renuevan_en_cada_importacion(
+    connections: tuple[asyncpg.Connection, asyncpg.Connection], tmp_path: Path
+) -> None:
+    writer, reader = connections
+    original = tmp_path / "original"
+    sources = tmp_path / "sources.json"
+    registry = json.loads(SOURCES.read_text(encoding="utf-8"))
+    registry["sources"].append(
+        {"id": "prueba", "name": "Prueba", "publisher": "Oniel", "file": str(original)}
+    )
+    sources.write_text(json.dumps(registry), encoding="utf-8")
+    annotations = tmp_path / "anotaciones.json"
+    annotations.write_text('{"annotations": []}', encoding="utf-8")
+
+    for data in (b"primera", b"segunda"):
+        original.write_bytes(data)
+        with (
+            patch.object(importer, "_sha256", wraps=importer._sha256) as checksum,
+            patch.object(importer, "upsert_zones", wraps=importer.upsert_zones) as zones,
+        ):
+            await run_import_all(
+                writer,
+                specs=[SPEC, CONV_SPEC],
+                sources=sources,
+                feeds=[],
+                annotations=annotations,
+                data_dir=DATA_DIR,
+                snapshot_dir=None,
+            )
+        assert sum(call.args[0] == original for call in checksum.call_args_list) == 1
+        zones.assert_awaited_once()
+        value = await reader.fetchval("SELECT checksum_sha256 FROM sources WHERE id = 'prueba'")
+        assert value == hashlib.sha256(data).hexdigest()
+
+
+async def test_la_segunda_linea_tambien_comprueba_su_zona(
+    connections: tuple[asyncpg.Connection, asyncpg.Connection], tmp_path: Path
+) -> None:
+    writer, _ = connections
+    changed = tmp_path / CONV_SPEC.name
+    line = json.loads(CONV_SPEC.read_text(encoding="utf-8"))
+    line["line"]["zone"] = "zona-desconocida"
+    changed.write_text(json.dumps(line), encoding="utf-8")
+    with pytest.raises(ValueError, match="declara la zona zona-desconocida"):
+        await _run(writer, [SPEC, changed])
