@@ -89,6 +89,7 @@ Estado (8 de noviembre de 2026): Blueprint `oniel` (`exs-dbo9l3gu01pc73ekfu2g`) 
 
 Límites del plan gratuito, que conviene conocer:
 
+- El cálculo de rodeos de un cierre se ejecuta en un hilo aparte para que la API pueda atender `/healthz` mientras busca las alternativas. En cada proceso se calcula un solo cierre a la vez para acotar la memoria temporal. Si el cliente cancela la petición, el turno se libera al terminar el cálculo. La prueba de integración comprueba que la búsqueda se ejecuta en otro hilo.
 - La API se suspende tras 15 minutos sin tráfico. Medido el 9 de noviembre de 2026: despertar costaba unos 75 s (61 s de `import all` y 11 s de arranque de Python); con `--if-changed` queda el arranque de Python más lo que Render tarde en levantar el contenedor. El visor no espera a la API: pinta la instantánea estática de Vercel al instante, la sondea en segundo plano (hasta dos minutos y medio) y cambia a ella cuando responde; mientras tanto la cabecera indica «despertando el servidor…» y la simulación espera a que esté lista. Para que no se duerma en horario de día hay un flujo de GitHub Actions, apagado por defecto: «Mantener la API despierta», más abajo.
 - La base de datos ya no está en Render: su PostgreSQL gratuito caduca a los 30 días de crearse (el de Oniel, `oniel-postgres-5e63`, el 8 de diciembre de 2026) y se borra catorce días después. Ver «Base de datos», más abajo.
 
