@@ -50,6 +50,7 @@ class GraphNode:
     kind: str
     rank: str
     track_groups: dict[str, str] = field(default_factory=dict, hash=False)
+    reversal_pairs: tuple[tuple[str, str], ...] = ()
 
 
 @dataclass(frozen=True)
@@ -351,7 +352,15 @@ def build_graph(
     line_km: dict[str, dict[str, float]] = {}
     for n in nodes:
         graph_nodes.setdefault(
-            n.id, GraphNode(n.id, n.name, n.kind, n.rank, getattr(n, "track_groups", {}))
+            n.id,
+            GraphNode(
+                n.id,
+                n.name,
+                n.kind,
+                n.rank,
+                getattr(n, "track_groups", {}),
+                tuple(getattr(n, "reversal_pairs", ())),
+            ),
         )
         line_km.setdefault(n.line_id, {})[n.id] = n.km
     edges = tuple(
@@ -412,7 +421,7 @@ class Route(BaseModel):
     via: list[str]
     node_ids: list[str]
     segment_ids: list[str]
-    #: Estaciones en las que el tren vuelve por donde llegó o sale por el otro brazo autorizado.
+    #: Estaciones en las que el tren vuelve por la misma vía o sale por otro brazo del mismo lado.
     reverse_node_ids: list[str] = []
 
 
@@ -831,7 +840,10 @@ def _route(graph: Graph, start: str, steps: list[_Step]) -> Route:
         reverse_node_ids=[
             node_id
             for (edge, node_id), (after, _) in itertools.pairwise(steps)
-            if edge.id == after.id or _link_turn(graph, node_id, edge, after) == "reversal"
+            if edge.id == after.id
+            or _link_turn(graph, node_id, edge, after) == "reversal"
+            or (edge.id, after.id) in graph.nodes[node_id].reversal_pairs
+            or (after.id, edge.id) in graph.nodes[node_id].reversal_pairs
         ],
     )
 

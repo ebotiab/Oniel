@@ -151,6 +151,7 @@ SPECS = [
     DATA_DIR / "curated" / "miraflores-tardienta-lleida.json",
     DATA_DIR / "curated" / "enlace-cambiador-zaragoza.json",
     DATA_DIR / "curated" / "canfranc-huesca.json",
+    DATA_DIR / "curated" / "zaragoza-teruel-sagunt.json",
 ]
 SOURCES = DATA_DIR / "curated" / "sources.json"
 #: Fichero de horarios fijo de las pruebas: el del 8 de noviembre de 2026, por su nombre. Los

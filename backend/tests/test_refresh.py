@@ -237,10 +237,11 @@ def test_el_recorte_de_jaen_no_se_extiende_a_otra_edicion(data_dir: Path, tmp_pa
     assert (result.changed, result.reason, result.train_days_changed) == (
         True,
         "trenes",
-        1738 + 552,
+        1738 + 552 + 184,  # los trenes-día de la sustitución por carretera en Teruel
     )
     editions = [f for f in load_feeds(path) if f.source_id == FEED_SOURCE_ID]
     assert any(c.source_id == "renfe-md-almuradiel-2026-12-17" for c in editions[0].trip_changes)
+    assert any(c.source_id == "renfe-pat-teruel-2025-02" for c in editions[0].trip_changes)
     assert editions[-1].trip_changes == []
 
 

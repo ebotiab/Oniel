@@ -5,6 +5,7 @@ import { expect, test } from '@playwright/test'
 import { composeNetwork } from '../src/data/network.ts'
 import type { NetworkIndexOut } from '../src/data/types.ts'
 import { buildGraph, findRoutes } from '../src/routing/graph.ts'
+import { emptyScenario, withClosures } from '../src/routing/scenario.ts'
 
 const leer = <T>(ruta: string) => JSON.parse(readFileSync(new URL(ruta, import.meta.url), 'utf-8')) as T
 const red = composeNetwork(leer<NetworkIndexOut>('../public/data/index.json'), {})
@@ -79,10 +80,18 @@ test.describe('Línea de València a Camp de Tarragona: une la alta velocidad de
     const valls = [AV, LINEA, 'tarragona-barcelona', 'reus-bif-vila-seca', 'la-plana-reus', 'lleida-valls-sant-vicenc']
     expect(costa[3].line_ids).toEqual(valls)
     expect(costa[4].line_ids).toEqual([...valls, 'sant-vicenc-vilafranca'])
-    // Sin el filtro de rodeos, los dos por Caspe y Monzón entran antes del límite de 12.
+    // Sin el filtro de rodeos entran antes los que dan la vuelta por Teruel.
     const todos = findRoutes(grafo, SOROLLA, 'barcelona-sants', undefined, null, null)
-    expect(todos.slice(5, 7).map(r => r.length_km)).toEqual([845.3, 860.5])
+    expect(todos.slice(5, 7).map(r => r.length_km)).toEqual([678.9, 700.2])
     for (const r of todos.slice(5, 7)) {
+      expect(r.node_ids).toContain('teruel')
+      expect(r.reverse_node_ids).toEqual(['sagunt'])
+    }
+    // Al cortar la línea de Teruel vuelven a entrar los dos por Caspe y Monzón entre los doce primeros.
+    const corte = withClosures(emptyScenario(), ['zaragoza-teruel-sagunt:teruel:puerto-escandon'])
+    const sinTeruel = findRoutes(grafo, SOROLLA, 'barcelona-sants', corte, null, null)
+    expect(sinTeruel.slice(5, 7).map(r => r.length_km)).toEqual([845.3, 860.5])
+    for (const r of sinTeruel.slice(5, 7)) {
       expect(r.node_ids).toContain('caspe')
       expect(r.node_ids).toContain('monzon-rio-cinca')
     }

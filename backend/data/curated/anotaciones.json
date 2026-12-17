@@ -105,6 +105,25 @@
       "checked_on": "2026-11-13"
     },
     {
+      "id": "teruel-obras-2025-02-17",
+      "kind": "interrupcion",
+      "status": "vigente",
+      "line_id": "zaragoza-teruel-sagunt",
+      "from_node": "aguja-cim-zaragoza",
+      "to_node": "sagunt",
+      "start_date": "2025-02-17",
+      "expected_end_date": null,
+      "expected_end_text": null,
+      "ended_on": null,
+      "reason": "Las obras de la línea Zaragoza – Teruel – Sagunt interrumpen el servicio de Media Distancia. Renfe cubre el recorrido por carretera.",
+      "note": "Los autobuses enlazan Zaragoza, Teruel y València. Hay microbuses entre Calamocha y Cariñena y vehículos de enlace entre Encinacorba y Cariñena. Los trenes de la costa entre Sagunt y València siguen por su línea. Renfe mantiene el aviso sin fecha de reapertura.",
+      "source_ids": [
+        "renfe-pat-teruel-2025-02",
+        "renfe-teruel-2024-12"
+      ],
+      "checked_on": "2026-12-17"
+    },
+    {
       "id": "proyecto-lav-mora-alcazar",
       "kind": "proyecto",
       "status": "sin_ejecutar",

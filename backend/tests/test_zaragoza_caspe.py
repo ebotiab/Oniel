@@ -3,8 +3,10 @@
 from __future__ import annotations
 
 import datetime as dt
+import json
 from collections import Counter
 from copy import deepcopy
+from pathlib import Path
 
 import pytest
 from conftest import DATA_DIR, SOURCES
@@ -16,7 +18,7 @@ from oniel.gtfs.trips import calls_for_trip, calls_on_line, route_for_trip, sele
 from oniel.network.build import build_network
 from oniel.network.spec import load_feeds, load_network_spec
 from oniel.sim.passes import resolve_passes
-from oniel.validate import loaded_line
+from oniel.validate import loaded_line, validate_turns
 
 TUNEL = "zaragoza-delicias-miraflores"
 CASPE = "miraflores-caspe-reus"
@@ -46,6 +48,7 @@ def test_caspe_y_el_tunel_de_zaragoza_en_las_cinco_ediciones() -> None:
         load_network_spec(DATA_DIR / f"curated/{key}.json")
         for key in (TUNEL, CASPE, MONZON, HUESCA)
     ]
+    teruel = load_network_spec(DATA_DIR / "curated/zaragoza-teruel-sagunt.json")
     # Trenes-día por Miraflores hacia Tardienta, desde allí a Huesca en ancho
     # ibérico o en ambos anchos, por Monzón y a la salida de Binéfar hacia Lleida.
     viajeros = {
@@ -80,6 +83,17 @@ def test_caspe_y_el_tunel_de_zaragoza_en_las_cinco_ediciones() -> None:
         seen.add(key)
         _comprobar_cambiador(feed, key)
         _comprobar_canfranc(feed, key)
+        # La sustitución de los regionales por carretera cubre todo su recorrido.
+        # Los ocho números tampoco deben reaparecer en las vías compartidas.
+        cambios = [c for c in spec.trip_changes if c.source_id == "renfe-pat-teruel-2025-02"]
+        assert cambios and all(c.road == "todo" for c in cambios)
+        buses = [trip for c in cambios for trip in c.trip_ids]
+        assert len(set(buses)) == len(buses) == (27 if day.month == 11 else 67)
+        assert not set(buses).intersection(feed.trips)
+        numeros = {"18500", "18502", "18504", "18506", "18511", "18515", "18517", "18523"}
+        assert {k[:5] for k in buses} == numeros
+        assert not numeros.intersection(t.train_number for t in feed.trips.values())
+        assert not list(select_trips_for_spec(feed, teruel))
         trains = [list(select_trips_for_spec(feed, line)) for line in lines]
         tunnel, caspe, monzon, huesca = ({t.train_number for t in ts} for ts in trains)
         assert len(monzon) == 24 and monzon < tunnel and not monzon & caspe
@@ -281,3 +295,26 @@ def _comprobar_canfranc(feed: GtfsFeed, key: tuple[int, int]) -> None:
         )
     esperado = {(11, 8): 72, (11, 12): 65, (11, 17): 55, (12, 16): 81, (12, 17): 76}[key]
     assert dias == {True: esperado, False: esperado}
+
+
+def test_inversiones_en_sagunt_exigen_dos_tramos_de_la_estacion_y_fuente(tmp_path: Path) -> None:
+    path = DATA_DIR / "curated/valencia-castello-tarragona.json"
+    lines = [DATA_DIR / "curated/zaragoza-teruel-sagunt.json", path]
+    assert not validate_turns(lines, DATA_DIR)["problems"]
+    data = json.loads(path.read_text())
+    details = next(n for n in data["nodes"] if n["id"] == "sagunt")["details"]
+    pair = details["reversal_pairs"][0]
+    broken = tmp_path / "invalida.json"
+    for extra in (
+        {"reversal_pairs": [[pair[0], pair[0]]]},
+        {"reversal_pairs": [pair, pair[::-1]]},
+        {"reversal_pairs": [[pair[0], "ajeno"]]},
+        {"reversal_pairs_source_id": "fuente-inexistente"},
+        {"reversal_pairs_checked_on": "2026-02-31"},
+    ):
+        before = details.copy()
+        details.update(extra)
+        broken.write_text(json.dumps(data))
+        errors = validate_turns([lines[0], broken], DATA_DIR)["problems"]
+        assert any(p.startswith("sagunt:") for p in errors)
+        details.update(before)

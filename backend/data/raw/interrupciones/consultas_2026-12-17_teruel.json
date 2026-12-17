@@ -1,0 +1,25 @@
+{
+  "descripcion": "Paradas y suspensión del servicio. Se conservan las huellas de las dos consultas y el resumen propio.",
+  "consultas": [
+    {
+      "source_id": "renfe-teruel-2024-12",
+      "titulo": "Horario de Zaragoza a Teruel y València desde el 15 de diciembre de 2024",
+      "editor": "Renfe",
+      "url": "https://longares.es/wp-content/uploads/2024/12/HORARIOS-ZARAGOZA-TERUEL-VALENCIA-DESDE-15-12-2024.pdf",
+      "consulta": "2026-12-17T13:12:06+01:00",
+      "sha256": "fd594d521df2e04b491de9a4440a06443b0baea48e12839c21ed17fc96aaadc9",
+      "resumen": "Paradas ferroviarias en ambos sentidos del corredor Zaragoza–Teruel–València antes del corte. Horario histórico, sin prolongar su vigencia.",
+      "alcance": "Horario anterior al corte publicado por el Ayuntamiento de Longares. Las ocho columnas identifican las paradas de los trenes de Media Distancia y Regional. La tabla no se incorpora como horario actual. La consulta del 17 de diciembre de 2026 del plan de Renfe coincide con el original contrastado el día 16."
+    },
+    {
+      "source_id": "renfe-pat-teruel-2025-02",
+      "titulo": "Obras de la línea Zaragoza–Teruel–Sagunt",
+      "editor": "Renfe",
+      "url": "https://grupo.renfe.com/es/es/sala-de-prensa/avisos/2026/febrero/pat-zaragoza-teruel-sagunto-y-c5-valencia",
+      "consulta": "2026-12-17T13:12:07+01:00",
+      "sha256": "9563c4d882f2b1eb758f626a88ae594fc9f18edcb3638806ed1b7f489ad1d905",
+      "resumen": "El plan de Renfe mantiene el transporte por carretera para los servicios de Media Distancia del corredor.",
+      "alcance": "Los trenes del corredor se sustituyen por carretera desde el 17 de febrero de 2025. En las cinco ediciones consultadas se descartan sus registros de autobús."
+    }
+  ]
+}

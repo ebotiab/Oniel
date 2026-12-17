@@ -897,6 +897,39 @@
             "1505412026-11-07"
           ],
           "transfer_stop": "73100"
+        },
+        {
+          "source_id": "renfe-pat-teruel-2025-02",
+          "road": "todo",
+          "trip_ids": [
+            "1850012026-11-07",
+            "1850022026-11-07",
+            "1850032026-11-07",
+            "1850042026-11-07",
+            "1850212026-11-07",
+            "1850222026-11-07",
+            "1850232026-11-07",
+            "1850242026-11-07",
+            "1850412026-11-07",
+            "1850612026-11-07",
+            "1850622026-11-07",
+            "1850632026-11-07",
+            "1850642026-11-07",
+            "1851112026-11-07",
+            "1851122026-11-07",
+            "1851132026-11-07",
+            "1851142026-11-07",
+            "1851152026-11-07",
+            "1851512026-11-07",
+            "1851522026-11-07",
+            "1851532026-11-07",
+            "1851542026-11-07",
+            "1851552026-11-07",
+            "1851712026-11-07",
+            "1851722026-11-07",
+            "1851732026-11-07",
+            "1852312026-11-07"
+          ]
         }
       ]
     },
@@ -1798,6 +1831,39 @@
             "1505412026-11-11"
           ],
           "transfer_stop": "73100"
+        },
+        {
+          "source_id": "renfe-pat-teruel-2025-02",
+          "road": "todo",
+          "trip_ids": [
+            "1850012026-11-11",
+            "1850022026-11-11",
+            "1850032026-11-11",
+            "1850042026-11-11",
+            "1850212026-11-11",
+            "1850222026-11-11",
+            "1850232026-11-11",
+            "1850242026-11-11",
+            "1850412026-11-11",
+            "1850612026-11-11",
+            "1850622026-11-11",
+            "1850632026-11-11",
+            "1850642026-11-11",
+            "1851112026-11-11",
+            "1851122026-11-11",
+            "1851132026-11-11",
+            "1851142026-11-11",
+            "1851152026-11-11",
+            "1851512026-11-11",
+            "1851522026-11-11",
+            "1851532026-11-11",
+            "1851542026-11-11",
+            "1851552026-11-11",
+            "1851712026-11-11",
+            "1851722026-11-11",
+            "1851732026-11-11",
+            "1852312026-11-11"
+          ]
         }
       ]
     },
@@ -2690,6 +2756,39 @@
             "1505412026-11-16"
           ],
           "transfer_stop": "73100"
+        },
+        {
+          "source_id": "renfe-pat-teruel-2025-02",
+          "road": "todo",
+          "trip_ids": [
+            "1850012026-11-16",
+            "1850022026-11-16",
+            "1850032026-11-16",
+            "1850042026-11-16",
+            "1850212026-11-16",
+            "1850222026-11-16",
+            "1850232026-11-16",
+            "1850242026-11-16",
+            "1850412026-11-16",
+            "1850612026-11-16",
+            "1850622026-11-16",
+            "1850632026-11-16",
+            "1850642026-11-16",
+            "1851112026-11-16",
+            "1851122026-11-16",
+            "1851132026-11-16",
+            "1851142026-11-16",
+            "1851152026-11-16",
+            "1851512026-11-16",
+            "1851522026-11-16",
+            "1851532026-11-16",
+            "1851542026-11-16",
+            "1851552026-11-16",
+            "1851712026-11-16",
+            "1851722026-11-16",
+            "1851732026-11-16",
+            "1852312026-11-16"
+          ]
         }
       ]
     },
@@ -10381,7 +10480,7 @@
       "license": "© Administrador de infraestructuras ferroviarias. Cualquier uso con la mención de autoría indicada en la ficha",
       "license_url": "https://www.arcgis.com/home/item.html?id=4ec7c0fb3cab42b0b488d65e65eeb7aa",
       "retrieved_on": "2026-12-16",
-      "coverage": "Ejes ferroviarios y extremos de los tramos según la tramificación común. En la línea 050 se toma el interior del túnel del tramo 120500290, entre Girona y Figueres-Vilafant. Las líneas 620 y 630 siguen los tramos 036200010 y 026300010 a 026300030. En la 508 se usa el tramo 045080010 desde Badajoz a la frontera portuguesa. Para la 024, el tramo 130240010, de Blancales a la aguja de Yeles. En Barcelona, los tramos 022000570, 022000575 y 022000585 de la 200 y sus bifurcaciones con las líneas 270 y 276. En la 068, vía doble y longitud de referencia de 5.552 m en el tramo 120680010. El tramo 130440010 identifica la vía única de ancho estándar entre B0323 y A6422. La 200 entre Lleida y Sant Vicenç sigue los tramos 022000415 a 022000470. La 230 sigue el 022300010 y el acceso de Reus a la bifurcación Vila-seca el 022100125 de la 210. La 200 sigue el tramo 022000270 entre Zaragoza-Delicias y Miraflores. Desde allí, la 210 pasa por Caspe y Móra la Nova hasta Reus en los tramos 022100010 a 022100120. Desde Miraflores a Lleida por Tardienta la línea 200 utiliza las secciones 022000280 a 022000400. La 070 se sigue con las secciones 120700010 a 120700055. Las tres últimas son de ancho mixto. Las secciones 120600010 y 022900010 identifican las dos aproximaciones al cambiador de Zaragoza-Delicias. De Canfranc a Huesca se siguen las secciones 022040050 a 022040020 y 022120010, y se comparte la 120700055 con la línea 070.",
+      "coverage": "Ejes ferroviarios y extremos de los tramos según la tramificación común. En la línea 050 se toma el interior del túnel del tramo 120500290, entre Girona y Figueres-Vilafant. Las líneas 620 y 630 siguen los tramos 036200010 y 026300010 a 026300030. En la 508 se usa el tramo 045080010 desde Badajoz a la frontera portuguesa. Para la 024, el tramo 130240010, de Blancales a la aguja de Yeles. En Barcelona, los tramos 022000570, 022000575 y 022000585 de la 200 y sus bifurcaciones con las líneas 270 y 276. En la 068, vía doble y longitud de referencia de 5.552 m en el tramo 120680010. El tramo 130440010 identifica la vía única de ancho estándar entre B0323 y A6422. La 200 entre Lleida y Sant Vicenç sigue los tramos 022000415 a 022000470. La 230 sigue el 022300010 y el acceso de Reus a la bifurcación Vila-seca el 022100125 de la 210. La 200 sigue el tramo 022000270 entre Zaragoza-Delicias y Miraflores. Desde allí, la 210 pasa por Caspe y Móra la Nova hasta Reus en los tramos 022100010 a 022100120. Desde Miraflores a Lleida por Tardienta la línea 200 utiliza las secciones 022000280 a 022000400. La 070 se sigue con las secciones 120700010 a 120700055. Las tres últimas son de ancho mixto. Las secciones 120600010 y 022900010 identifican las dos aproximaciones al cambiador de Zaragoza-Delicias. De Canfranc a Huesca se siguen las secciones 022040050 a 022040020 y 022120010, y se comparte la 120700055 con la línea 070. De la aguja de la CIM de Zaragoza a Sagunt se siguen la 284, las secciones 022140020 a 022140040 y las quince secciones de la 610. El tramo entre Delicias y la aguja se mide en la 200.",
       "notes": "Servicio geográfico de Adif. Se conservan las 1.176 entidades de la consulta en WGS84. La geometría bajo tierra es una referencia cartográfica. No acredita velocidades ni la ubicación de cada una de las vías. Consulta original en https://services7.arcgis.com/XTupIrLX53AjaJqO/arcgis/rest/services/Tramos_en_servicio_Adif_p%C3%BAblico/FeatureServer/0/query?where=1%3D1&outFields=*&orderByFields=FID&returnGeometry=true&outSR=4326&geometryPrecision=7&f=geojson",
       "file": "raw/adif/tramos_2026-12-16.geojson.gz"
     },
@@ -11112,6 +11211,77 @@
       "coverage": "Velocidad y protección de la línea 212.",
       "notes": "El recorrido completo entre las agujas 779030638 y 1580044226 discurre por la vía 325080542, con límite de 100 km/h y ASFA.",
       "file": "raw/osm/relation_11170077_linea_212_2026-12-17.json"
+    },
+    {
+      "id": "adif-dependencias-teruel",
+      "name": "Dependencias de Zaragoza a Sagunt por Teruel",
+      "publisher": "© Administrador de infraestructuras ferroviarias",
+      "url": "https://www.arcgis.com/home/item.html?id=b181bd5b69bb40aca11892a6361c39f5",
+      "license": "© Administrador de infraestructuras ferroviarias. Cualquier uso con la mención de autoría indicada en la ficha",
+      "license_url": "https://www.arcgis.com/home/item.html?id=b181bd5b69bb40aca11892a6361c39f5",
+      "retrieved_on": "2026-12-16",
+      "coverage": "Dependencias de las líneas 214 y 610 del corredor de Zaragoza a Sagunt.",
+      "notes": "Treinta paradas del horario de los regionales anterior a las obras y ocho puntos de referencia de la edición V68. Para Monreal del Campo se toma el apeadero 67113, que identifica Renfe.",
+      "file": "raw/adif/dependencias_teruel_2026-12-16.geojson"
+    },
+    {
+      "id": "renfe-teruel-2024-12",
+      "name": "Horario de Zaragoza a Teruel y València desde el 15 de diciembre de 2024",
+      "publisher": "Renfe",
+      "url": "https://longares.es/wp-content/uploads/2024/12/HORARIOS-ZARAGOZA-TERUEL-VALENCIA-DESDE-15-12-2024.pdf",
+      "license": "Consulta pública. © Renfe",
+      "retrieved_on": "2026-12-17",
+      "coverage": "Paradas ferroviarias en ambos sentidos del corredor Zaragoza–Teruel–València antes del corte. Horario histórico, sin prolongar su vigencia.",
+      "notes": "Horario anterior al corte publicado por el Ayuntamiento de Longares. Las ocho columnas identifican las paradas de los trenes de Media Distancia y Regional. La tabla no se incorpora como horario actual. La consulta del 17 de diciembre de 2026 del plan de Renfe coincide con el original contrastado el día 16.",
+      "file": "raw/interrupciones/consultas_2026-12-17_teruel.json"
+    },
+    {
+      "id": "osm-relation-11168142",
+      "name": "Línea CIM de Zaragoza – La Cartuja (relación 11168142 de OpenStreetMap)",
+      "publisher": "Colaboradores de OpenStreetMap",
+      "url": "https://api.openstreetmap.org/api/0.6/relation/11168142/full.json",
+      "license": "ODbL 1.0",
+      "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "retrieved_on": "2026-12-17",
+      "coverage": "La vía doble desde la aguja del km 0,7 hasta la bifurcación Teruel.",
+      "notes": "Los tramos de la 214 entre ambas agujas figuran con ASFA y una velocidad máxima de 160 km/h.",
+      "file": "raw/osm/relation_11168142_linea_214_2026-12-17.json"
+    },
+    {
+      "id": "osm-relation-11805649",
+      "name": "Línea de la bifurcación Teruel a Sagunt (relación 11805649 de OpenStreetMap)",
+      "publisher": "Colaboradores de OpenStreetMap",
+      "url": "https://api.openstreetmap.org/api/0.6/relation/11805649/full.json",
+      "license": "ODbL 1.0",
+      "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "retrieved_on": "2026-12-17",
+      "coverage": "Contraste de las velocidades y del acceso a la estación de Sagunt por la línea 610.",
+      "notes": "OpenStreetMap sitúa el límite de la vía antes de Cuarte en 160 km/h. En el tramo hasta Teruel se da preferencia al mapa 3 de Adif para la máxima de la infraestructura. El horario comercial está suspendido.",
+      "file": "raw/osm/relation_11805649_linea_610_2026-12-17.json"
+    },
+    {
+      "id": "osm-way-541914268",
+      "name": "Ramal de la CIM de Zaragoza (vía 541914268 de OpenStreetMap)",
+      "publisher": "Colaboradores de OpenStreetMap",
+      "url": "https://api.openstreetmap.org/api/0.6/way/541914268/full.json",
+      "license": "ODbL 1.0",
+      "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "retrieved_on": "2026-12-17",
+      "coverage": "Acceso al corredor de Teruel desde la aguja de la línea 200.",
+      "notes": "Las vías 541914268 y 96560258 enlazan las dos agujas. Ambas figuran con límite de 30 km/h, ASFA y electrificación a 3 kV. Se sigue el trazado de la línea 284 en la tramificación V68.",
+      "file": "raw/osm/via_541914268_linea_284_2026-12-17.json"
+    },
+    {
+      "id": "osm-way-96560258",
+      "name": "Ramal de la CIM de Zaragoza (vía 96560258 de OpenStreetMap)",
+      "publisher": "Colaboradores de OpenStreetMap",
+      "url": "https://api.openstreetmap.org/api/0.6/way/96560258/full.json",
+      "license": "ODbL 1.0",
+      "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "retrieved_on": "2026-12-17",
+      "coverage": "Acceso al corredor de Teruel desde la aguja de la línea 200.",
+      "notes": "Las vías 541914268 y 96560258 enlazan las dos agujas. Ambas figuran con límite de 30 km/h, ASFA y electrificación a 3 kV. Se sigue el trazado de la línea 284 en la tramificación V68. En la aguja A7080 el dibujo se ajusta al eje de la 200 que publican los trenes de Casetas. Se unen en él las líneas 290 y 284, a 6 m de la coordenada de la aguja.",
+      "file": "raw/osm/via_96560258_linea_284_2026-12-17.json"
     }
   ]
 }

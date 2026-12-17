@@ -257,7 +257,7 @@ async def test_a_new_file_keeps_the_previous_dataset(
         + 13
         + 465
         + 92
-        + 181
+        + 175
         + 661
         + 409
         + 66
@@ -292,7 +292,7 @@ async def test_a_new_file_keeps_the_previous_dataset(
         + 13
         + 465
         + 92
-        + 181
+        + 175
         + 661
         + 409
         + 66
@@ -332,7 +332,7 @@ async def test_a_new_file_keeps_the_previous_dataset(
     passes += 17 * 2  # los dos tramos de la 044 para seguir a Castelló o volver de allí
     passes += 1979  # la de Albacete a Alicante, todos estimados
     passes += 677 + 120  # la de Monforte del Cid a Murcia
-    passes += 4223 + 2107  # la de Valencia a Camp de Tarragona
+    passes += 4169 + 2107  # la de Valencia a Camp de Tarragona
     passes += 3409  # la de Madrid a Valladolid, todos estimados
     passes += 2142  # la de Valladolid a León, todos estimados
     passes += 2340  # la de Olmedo a Ourense, todos estimados
@@ -723,7 +723,7 @@ async def test_importing_the_same_file_again_duplicates_nothing(
     )
     assert again["dataset"]["id"] == NEWER_ID and again["dataset"]["reused"] is True
     assert await conn.fetchval("SELECT count(*) FROM datasets") == 2
-    # los 181 son los de la línea de Valencia a Camp de Tarragona que no estaban en otra; los
+    # los 175 son los de la línea de Valencia a Camp de Tarragona que no estaban en otra; los
     # 409 del final, los de las cuatro líneas de Extremadura
     assert (
         await _count(conn, "services", NEWER_ID)
@@ -734,7 +734,7 @@ async def test_importing_the_same_file_again_duplicates_nothing(
         + 13
         + 465
         + 92
-        + 181
+        + 175
         + 661
         + 409
         + 66
@@ -770,7 +770,7 @@ async def test_importing_the_same_file_again_duplicates_nothing(
             + 13
             + 465
             + 92
-            + 181
+            + 175
             + 661
             + 409
             + 66
@@ -843,7 +843,7 @@ async def test_import_all_takes_several_files_and_drops_undeclared_datasets(
             + 13
             + 465
             + 92
-            + 181
+            + 175
             + 661
             + 409
             + 66
@@ -873,7 +873,7 @@ async def test_import_all_takes_several_files_and_drops_undeclared_datasets(
             + 13
             + 465
             + 92
-            + 181
+            + 175
             + 661
             + 409
             + 66
@@ -946,7 +946,7 @@ async def test_import_all_takes_several_files_and_drops_undeclared_datasets(
             + 13
             + 465
             + 92
-            + 181
+            + 175
             + 661
             + 409
             + 66

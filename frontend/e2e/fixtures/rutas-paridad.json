@@ -4225,6 +4225,244 @@
           "from_name": "Madrid-Puerta de Atocha",
           "to_node_id": "castello-de-la-plana",
           "to_name": "Castelló de la Plana",
+          "length_km": 674.4,
+          "time_min": 215,
+          "single_track_km": 315.0,
+          "line_ids": [
+            "lav-madrid-barcelona",
+            "enlace-cambiador-zaragoza",
+            "zaragoza-teruel-sagunt",
+            "valencia-castello-tarragona"
+          ],
+          "legs": [
+            {
+              "line_id": "lav-madrid-barcelona",
+              "line_name": "Línea de alta velocidad Madrid – Zaragoza – Barcelona",
+              "from_node_id": "madrid-puerta-de-atocha",
+              "from_name": "Madrid-Puerta de Atocha",
+              "to_node_id": "zaragoza-delicias",
+              "to_name": "Zaragoza-Delicias",
+              "length_km": 306.5,
+              "time_min": 63,
+              "single_track_km": 0.0
+            },
+            {
+              "line_id": "lav-madrid-barcelona",
+              "line_name": "Línea de alta velocidad Madrid – Zaragoza – Barcelona",
+              "from_node_id": "zaragoza-delicias",
+              "from_name": "Zaragoza-Delicias",
+              "to_node_id": "bif-cambiador-zaragoza",
+              "to_name": "Bifurcación del cambiador de Zaragoza",
+              "length_km": 1.5,
+              "time_min": 1,
+              "single_track_km": 0.0
+            },
+            {
+              "line_id": "enlace-cambiador-zaragoza",
+              "line_name": "Enlace del cambiador de Zaragoza-Delicias",
+              "from_node_id": "bif-cambiador-zaragoza",
+              "from_name": "Bifurcación del cambiador de Zaragoza",
+              "to_node_id": "aguja-cim-zaragoza",
+              "to_name": "Aguja de la CIM de Zaragoza",
+              "length_km": 0.8,
+              "time_min": 2,
+              "single_track_km": 0.8
+            },
+            {
+              "line_id": "zaragoza-teruel-sagunt",
+              "line_name": "Línea convencional Zaragoza – Teruel – Sagunt",
+              "from_node_id": "aguja-cim-zaragoza",
+              "from_name": "Aguja de la CIM de Zaragoza",
+              "to_node_id": "sagunt",
+              "to_name": "Sagunt",
+              "length_km": 325.5,
+              "time_min": 138,
+              "single_track_km": 314.2
+            },
+            {
+              "line_id": "valencia-castello-tarragona",
+              "line_name": "Línea convencional Valencia – Castellón – Camp de Tarragona",
+              "from_node_id": "sagunt",
+              "from_name": "Sagunt",
+              "to_node_id": "castello-de-la-plana",
+              "to_name": "Castelló de la Plana",
+              "length_km": 40.2,
+              "time_min": 12,
+              "single_track_km": 0.0
+            }
+          ],
+          "via": [
+            "Guadalajara-Yebes",
+            "Calatayud",
+            "Zaragoza-Delicias",
+            "María de Huerva",
+            "Arañales de Muel",
+            "Longares",
+            "Cariñena",
+            "Encinacorba",
+            "Villarreal de Huerva",
+            "Villadoz",
+            "Badules",
+            "Villahermosa del Campo",
+            "Ferreruela de Huerva",
+            "Cuencabuena",
+            "Lechago",
+            "Navarrete del Río",
+            "Calamocha-Nueva",
+            "Caminreal-Fuentes Claras",
+            "Torrijo del Campo",
+            "Monreal del Campo",
+            "Villafranca del Campo",
+            "Santa Eulalia del Campo",
+            "Cella",
+            "Teruel",
+            "Puerto Escandón",
+            "La Puebla de Valverde",
+            "Sarrión",
+            "Mora de Rubielos",
+            "Rubielos de Mora",
+            "Barracas",
+            "Caudiel",
+            "Jérica-Viver",
+            "Segorbe-Ciudad",
+            "Sagunt"
+          ],
+          "node_ids": [
+            "madrid-puerta-de-atocha",
+            "bif-vallecas-av",
+            "guadalajara-yebes",
+            "las-inviernas",
+            "ariza-av",
+            "calatayud",
+            "cambiador-plasencia-de-jalon",
+            "bif-moncasi",
+            "bif-cambiador-zaragoza",
+            "zaragoza-delicias",
+            "bif-cambiador-zaragoza",
+            "cambiador-zaragoza-delicias",
+            "aguja-cim-zaragoza",
+            "aguja-cim-teruel",
+            "bif-plaza",
+            "aguja-bif-plaza",
+            "bif-teruel",
+            "cuarte-de-huerva",
+            "maria-de-huerva",
+            "aranales-de-muel",
+            "longares",
+            "carinena",
+            "encinacorba",
+            "villarreal-de-huerva",
+            "villadoz",
+            "badules",
+            "villahermosa-del-campo",
+            "ferreruela-de-huerva",
+            "cuencabuena",
+            "lechago",
+            "navarrete-del-rio",
+            "calamocha-nueva",
+            "caminreal-fuentes-claras",
+            "torrijo-del-campo",
+            "monreal-del-campo",
+            "villafranca-del-campo",
+            "santa-eulalia-del-campo",
+            "cella",
+            "teruel",
+            "puerto-escandon",
+            "la-puebla-de-valverde",
+            "sarrion",
+            "mora-de-rubielos",
+            "rubielos-de-mora",
+            "barracas",
+            "masadas-blancas",
+            "caudiel",
+            "jerica-viver",
+            "segorbe-ciudad",
+            "estivella",
+            "aguja-sagunt-teruel",
+            "sagunt",
+            "les-valls",
+            "almenara",
+            "la-llosa",
+            "xilxes",
+            "moncofa",
+            "nules-la-vilavella",
+            "burriana-alquerias-del-nino-perdido",
+            "vila-real",
+            "almassora",
+            "castello-de-la-plana"
+          ],
+          "segment_ids": [
+            "lav-madrid-barcelona:madrid-puerta-de-atocha:bif-vallecas-av",
+            "lav-madrid-barcelona:bif-vallecas-av:guadalajara-yebes",
+            "lav-madrid-barcelona:guadalajara-yebes:las-inviernas",
+            "lav-madrid-barcelona:las-inviernas:ariza-av",
+            "lav-madrid-barcelona:ariza-av:calatayud",
+            "lav-madrid-barcelona:calatayud:cambiador-plasencia-de-jalon",
+            "lav-madrid-barcelona:cambiador-plasencia-de-jalon:bif-moncasi",
+            "lav-madrid-barcelona:bif-moncasi:bif-cambiador-zaragoza",
+            "lav-madrid-barcelona:bif-cambiador-zaragoza:zaragoza-delicias",
+            "lav-madrid-barcelona:bif-cambiador-zaragoza:zaragoza-delicias",
+            "enlace-cambiador-zaragoza:bif-cambiador-zaragoza:cambiador-zaragoza-delicias",
+            "enlace-cambiador-zaragoza:cambiador-zaragoza-delicias:aguja-cim-zaragoza",
+            "zaragoza-teruel-sagunt:aguja-cim-zaragoza:aguja-cim-teruel",
+            "zaragoza-teruel-sagunt:aguja-cim-teruel:bif-plaza",
+            "zaragoza-teruel-sagunt:bif-plaza:aguja-bif-plaza",
+            "zaragoza-teruel-sagunt:aguja-bif-plaza:bif-teruel",
+            "zaragoza-teruel-sagunt:bif-teruel:cuarte-de-huerva",
+            "zaragoza-teruel-sagunt:cuarte-de-huerva:maria-de-huerva",
+            "zaragoza-teruel-sagunt:maria-de-huerva:aranales-de-muel",
+            "zaragoza-teruel-sagunt:aranales-de-muel:longares",
+            "zaragoza-teruel-sagunt:longares:carinena",
+            "zaragoza-teruel-sagunt:carinena:encinacorba",
+            "zaragoza-teruel-sagunt:encinacorba:villarreal-de-huerva",
+            "zaragoza-teruel-sagunt:villarreal-de-huerva:villadoz",
+            "zaragoza-teruel-sagunt:villadoz:badules",
+            "zaragoza-teruel-sagunt:badules:villahermosa-del-campo",
+            "zaragoza-teruel-sagunt:villahermosa-del-campo:ferreruela-de-huerva",
+            "zaragoza-teruel-sagunt:ferreruela-de-huerva:cuencabuena",
+            "zaragoza-teruel-sagunt:cuencabuena:lechago",
+            "zaragoza-teruel-sagunt:lechago:navarrete-del-rio",
+            "zaragoza-teruel-sagunt:navarrete-del-rio:calamocha-nueva",
+            "zaragoza-teruel-sagunt:calamocha-nueva:caminreal-fuentes-claras",
+            "zaragoza-teruel-sagunt:caminreal-fuentes-claras:torrijo-del-campo",
+            "zaragoza-teruel-sagunt:torrijo-del-campo:monreal-del-campo",
+            "zaragoza-teruel-sagunt:monreal-del-campo:villafranca-del-campo",
+            "zaragoza-teruel-sagunt:villafranca-del-campo:santa-eulalia-del-campo",
+            "zaragoza-teruel-sagunt:santa-eulalia-del-campo:cella",
+            "zaragoza-teruel-sagunt:cella:teruel",
+            "zaragoza-teruel-sagunt:teruel:puerto-escandon",
+            "zaragoza-teruel-sagunt:puerto-escandon:la-puebla-de-valverde",
+            "zaragoza-teruel-sagunt:la-puebla-de-valverde:sarrion",
+            "zaragoza-teruel-sagunt:sarrion:mora-de-rubielos",
+            "zaragoza-teruel-sagunt:mora-de-rubielos:rubielos-de-mora",
+            "zaragoza-teruel-sagunt:rubielos-de-mora:barracas",
+            "zaragoza-teruel-sagunt:barracas:masadas-blancas",
+            "zaragoza-teruel-sagunt:masadas-blancas:caudiel",
+            "zaragoza-teruel-sagunt:caudiel:jerica-viver",
+            "zaragoza-teruel-sagunt:jerica-viver:segorbe-ciudad",
+            "zaragoza-teruel-sagunt:segorbe-ciudad:estivella",
+            "zaragoza-teruel-sagunt:estivella:aguja-sagunt-teruel",
+            "zaragoza-teruel-sagunt:aguja-sagunt-teruel:sagunt",
+            "valencia-castello-tarragona:sagunt:les-valls",
+            "valencia-castello-tarragona:les-valls:almenara",
+            "valencia-castello-tarragona:almenara:la-llosa",
+            "valencia-castello-tarragona:la-llosa:xilxes",
+            "valencia-castello-tarragona:xilxes:moncofa",
+            "valencia-castello-tarragona:moncofa:nules-la-vilavella",
+            "valencia-castello-tarragona:nules-la-vilavella:burriana-alquerias-del-nino-perdido",
+            "valencia-castello-tarragona:burriana-alquerias-del-nino-perdido:vila-real",
+            "valencia-castello-tarragona:vila-real:almassora",
+            "valencia-castello-tarragona:almassora:castello-de-la-plana"
+          ],
+          "reverse_node_ids": [
+            "zaragoza-delicias"
+          ]
+        },
+        {
+          "from_node_id": "madrid-puerta-de-atocha",
+          "from_name": "Madrid-Puerta de Atocha",
+          "to_node_id": "castello-de-la-plana",
+          "to_name": "Castelló de la Plana",
           "length_km": 695.2,
           "time_min": 242,
           "single_track_km": 114.1,
@@ -5077,6 +5315,244 @@
             "lav-madrid-sevilla:madrid-puerta-de-atocha:bif-los-gavilanes"
           ],
           "reverse_node_ids": []
+        },
+        {
+          "from_node_id": "castello-de-la-plana",
+          "from_name": "Castelló de la Plana",
+          "to_node_id": "madrid-puerta-de-atocha",
+          "to_name": "Madrid-Puerta de Atocha",
+          "length_km": 674.4,
+          "time_min": 215,
+          "single_track_km": 315.0,
+          "line_ids": [
+            "valencia-castello-tarragona",
+            "zaragoza-teruel-sagunt",
+            "enlace-cambiador-zaragoza",
+            "lav-madrid-barcelona"
+          ],
+          "legs": [
+            {
+              "line_id": "valencia-castello-tarragona",
+              "line_name": "Línea convencional Valencia – Castellón – Camp de Tarragona",
+              "from_node_id": "castello-de-la-plana",
+              "from_name": "Castelló de la Plana",
+              "to_node_id": "sagunt",
+              "to_name": "Sagunt",
+              "length_km": 40.2,
+              "time_min": 12,
+              "single_track_km": 0.0
+            },
+            {
+              "line_id": "zaragoza-teruel-sagunt",
+              "line_name": "Línea convencional Zaragoza – Teruel – Sagunt",
+              "from_node_id": "sagunt",
+              "from_name": "Sagunt",
+              "to_node_id": "aguja-cim-zaragoza",
+              "to_name": "Aguja de la CIM de Zaragoza",
+              "length_km": 325.5,
+              "time_min": 138,
+              "single_track_km": 314.2
+            },
+            {
+              "line_id": "enlace-cambiador-zaragoza",
+              "line_name": "Enlace del cambiador de Zaragoza-Delicias",
+              "from_node_id": "aguja-cim-zaragoza",
+              "from_name": "Aguja de la CIM de Zaragoza",
+              "to_node_id": "bif-cambiador-zaragoza",
+              "to_name": "Bifurcación del cambiador de Zaragoza",
+              "length_km": 0.8,
+              "time_min": 2,
+              "single_track_km": 0.8
+            },
+            {
+              "line_id": "lav-madrid-barcelona",
+              "line_name": "Línea de alta velocidad Madrid – Zaragoza – Barcelona",
+              "from_node_id": "bif-cambiador-zaragoza",
+              "from_name": "Bifurcación del cambiador de Zaragoza",
+              "to_node_id": "zaragoza-delicias",
+              "to_name": "Zaragoza-Delicias",
+              "length_km": 1.5,
+              "time_min": 1,
+              "single_track_km": 0.0
+            },
+            {
+              "line_id": "lav-madrid-barcelona",
+              "line_name": "Línea de alta velocidad Madrid – Zaragoza – Barcelona",
+              "from_node_id": "zaragoza-delicias",
+              "from_name": "Zaragoza-Delicias",
+              "to_node_id": "madrid-puerta-de-atocha",
+              "to_name": "Madrid-Puerta de Atocha",
+              "length_km": 306.5,
+              "time_min": 63,
+              "single_track_km": 0.0
+            }
+          ],
+          "via": [
+            "Sagunt",
+            "Segorbe-Ciudad",
+            "Jérica-Viver",
+            "Caudiel",
+            "Barracas",
+            "Rubielos de Mora",
+            "Mora de Rubielos",
+            "Sarrión",
+            "La Puebla de Valverde",
+            "Puerto Escandón",
+            "Teruel",
+            "Cella",
+            "Santa Eulalia del Campo",
+            "Villafranca del Campo",
+            "Monreal del Campo",
+            "Torrijo del Campo",
+            "Caminreal-Fuentes Claras",
+            "Calamocha-Nueva",
+            "Navarrete del Río",
+            "Lechago",
+            "Cuencabuena",
+            "Ferreruela de Huerva",
+            "Villahermosa del Campo",
+            "Badules",
+            "Villadoz",
+            "Villarreal de Huerva",
+            "Encinacorba",
+            "Cariñena",
+            "Longares",
+            "Arañales de Muel",
+            "María de Huerva",
+            "Zaragoza-Delicias",
+            "Calatayud",
+            "Guadalajara-Yebes"
+          ],
+          "node_ids": [
+            "castello-de-la-plana",
+            "almassora",
+            "vila-real",
+            "burriana-alquerias-del-nino-perdido",
+            "nules-la-vilavella",
+            "moncofa",
+            "xilxes",
+            "la-llosa",
+            "almenara",
+            "les-valls",
+            "sagunt",
+            "aguja-sagunt-teruel",
+            "estivella",
+            "segorbe-ciudad",
+            "jerica-viver",
+            "caudiel",
+            "masadas-blancas",
+            "barracas",
+            "rubielos-de-mora",
+            "mora-de-rubielos",
+            "sarrion",
+            "la-puebla-de-valverde",
+            "puerto-escandon",
+            "teruel",
+            "cella",
+            "santa-eulalia-del-campo",
+            "villafranca-del-campo",
+            "monreal-del-campo",
+            "torrijo-del-campo",
+            "caminreal-fuentes-claras",
+            "calamocha-nueva",
+            "navarrete-del-rio",
+            "lechago",
+            "cuencabuena",
+            "ferreruela-de-huerva",
+            "villahermosa-del-campo",
+            "badules",
+            "villadoz",
+            "villarreal-de-huerva",
+            "encinacorba",
+            "carinena",
+            "longares",
+            "aranales-de-muel",
+            "maria-de-huerva",
+            "cuarte-de-huerva",
+            "bif-teruel",
+            "aguja-bif-plaza",
+            "bif-plaza",
+            "aguja-cim-teruel",
+            "aguja-cim-zaragoza",
+            "cambiador-zaragoza-delicias",
+            "bif-cambiador-zaragoza",
+            "zaragoza-delicias",
+            "bif-cambiador-zaragoza",
+            "bif-moncasi",
+            "cambiador-plasencia-de-jalon",
+            "calatayud",
+            "ariza-av",
+            "las-inviernas",
+            "guadalajara-yebes",
+            "bif-vallecas-av",
+            "madrid-puerta-de-atocha"
+          ],
+          "segment_ids": [
+            "valencia-castello-tarragona:almassora:castello-de-la-plana",
+            "valencia-castello-tarragona:vila-real:almassora",
+            "valencia-castello-tarragona:burriana-alquerias-del-nino-perdido:vila-real",
+            "valencia-castello-tarragona:nules-la-vilavella:burriana-alquerias-del-nino-perdido",
+            "valencia-castello-tarragona:moncofa:nules-la-vilavella",
+            "valencia-castello-tarragona:xilxes:moncofa",
+            "valencia-castello-tarragona:la-llosa:xilxes",
+            "valencia-castello-tarragona:almenara:la-llosa",
+            "valencia-castello-tarragona:les-valls:almenara",
+            "valencia-castello-tarragona:sagunt:les-valls",
+            "zaragoza-teruel-sagunt:aguja-sagunt-teruel:sagunt",
+            "zaragoza-teruel-sagunt:estivella:aguja-sagunt-teruel",
+            "zaragoza-teruel-sagunt:segorbe-ciudad:estivella",
+            "zaragoza-teruel-sagunt:jerica-viver:segorbe-ciudad",
+            "zaragoza-teruel-sagunt:caudiel:jerica-viver",
+            "zaragoza-teruel-sagunt:masadas-blancas:caudiel",
+            "zaragoza-teruel-sagunt:barracas:masadas-blancas",
+            "zaragoza-teruel-sagunt:rubielos-de-mora:barracas",
+            "zaragoza-teruel-sagunt:mora-de-rubielos:rubielos-de-mora",
+            "zaragoza-teruel-sagunt:sarrion:mora-de-rubielos",
+            "zaragoza-teruel-sagunt:la-puebla-de-valverde:sarrion",
+            "zaragoza-teruel-sagunt:puerto-escandon:la-puebla-de-valverde",
+            "zaragoza-teruel-sagunt:teruel:puerto-escandon",
+            "zaragoza-teruel-sagunt:cella:teruel",
+            "zaragoza-teruel-sagunt:santa-eulalia-del-campo:cella",
+            "zaragoza-teruel-sagunt:villafranca-del-campo:santa-eulalia-del-campo",
+            "zaragoza-teruel-sagunt:monreal-del-campo:villafranca-del-campo",
+            "zaragoza-teruel-sagunt:torrijo-del-campo:monreal-del-campo",
+            "zaragoza-teruel-sagunt:caminreal-fuentes-claras:torrijo-del-campo",
+            "zaragoza-teruel-sagunt:calamocha-nueva:caminreal-fuentes-claras",
+            "zaragoza-teruel-sagunt:navarrete-del-rio:calamocha-nueva",
+            "zaragoza-teruel-sagunt:lechago:navarrete-del-rio",
+            "zaragoza-teruel-sagunt:cuencabuena:lechago",
+            "zaragoza-teruel-sagunt:ferreruela-de-huerva:cuencabuena",
+            "zaragoza-teruel-sagunt:villahermosa-del-campo:ferreruela-de-huerva",
+            "zaragoza-teruel-sagunt:badules:villahermosa-del-campo",
+            "zaragoza-teruel-sagunt:villadoz:badules",
+            "zaragoza-teruel-sagunt:villarreal-de-huerva:villadoz",
+            "zaragoza-teruel-sagunt:encinacorba:villarreal-de-huerva",
+            "zaragoza-teruel-sagunt:carinena:encinacorba",
+            "zaragoza-teruel-sagunt:longares:carinena",
+            "zaragoza-teruel-sagunt:aranales-de-muel:longares",
+            "zaragoza-teruel-sagunt:maria-de-huerva:aranales-de-muel",
+            "zaragoza-teruel-sagunt:cuarte-de-huerva:maria-de-huerva",
+            "zaragoza-teruel-sagunt:bif-teruel:cuarte-de-huerva",
+            "zaragoza-teruel-sagunt:aguja-bif-plaza:bif-teruel",
+            "zaragoza-teruel-sagunt:bif-plaza:aguja-bif-plaza",
+            "zaragoza-teruel-sagunt:aguja-cim-teruel:bif-plaza",
+            "zaragoza-teruel-sagunt:aguja-cim-zaragoza:aguja-cim-teruel",
+            "enlace-cambiador-zaragoza:cambiador-zaragoza-delicias:aguja-cim-zaragoza",
+            "enlace-cambiador-zaragoza:bif-cambiador-zaragoza:cambiador-zaragoza-delicias",
+            "lav-madrid-barcelona:bif-cambiador-zaragoza:zaragoza-delicias",
+            "lav-madrid-barcelona:bif-cambiador-zaragoza:zaragoza-delicias",
+            "lav-madrid-barcelona:bif-moncasi:bif-cambiador-zaragoza",
+            "lav-madrid-barcelona:cambiador-plasencia-de-jalon:bif-moncasi",
+            "lav-madrid-barcelona:calatayud:cambiador-plasencia-de-jalon",
+            "lav-madrid-barcelona:ariza-av:calatayud",
+            "lav-madrid-barcelona:las-inviernas:ariza-av",
+            "lav-madrid-barcelona:guadalajara-yebes:las-inviernas",
+            "lav-madrid-barcelona:bif-vallecas-av:guadalajara-yebes",
+            "lav-madrid-barcelona:madrid-puerta-de-atocha:bif-vallecas-av"
+          ],
+          "reverse_node_ids": [
+            "zaragoza-delicias"
+          ]
         },
         {
           "from_node_id": "castello-de-la-plana",
@@ -14793,6 +15269,199 @@
       ]
     },
     {
+      "from": "segorbe-ciudad",
+      "to": "pucol",
+      "scenario": "",
+      "max_changes": null,
+      "max_ratio": 2.0,
+      "expected": [
+        {
+          "from_node_id": "segorbe-ciudad",
+          "from_name": "Segorbe-Ciudad",
+          "to_node_id": "pucol",
+          "to_name": "Puçol",
+          "length_km": 38.0,
+          "time_min": 22,
+          "single_track_km": 31.2,
+          "line_ids": [
+            "zaragoza-teruel-sagunt",
+            "valencia-castello-tarragona"
+          ],
+          "legs": [
+            {
+              "line_id": "zaragoza-teruel-sagunt",
+              "line_name": "Línea convencional Zaragoza – Teruel – Sagunt",
+              "from_node_id": "segorbe-ciudad",
+              "from_name": "Segorbe-Ciudad",
+              "to_node_id": "sagunt",
+              "to_name": "Sagunt",
+              "length_km": 31.2,
+              "time_min": 20,
+              "single_track_km": 31.2
+            },
+            {
+              "line_id": "valencia-castello-tarragona",
+              "line_name": "Línea convencional Valencia – Castellón – Camp de Tarragona",
+              "from_node_id": "sagunt",
+              "from_name": "Sagunt",
+              "to_node_id": "pucol",
+              "to_name": "Puçol",
+              "length_km": 6.7,
+              "time_min": 2,
+              "single_track_km": 0.0
+            }
+          ],
+          "via": [
+            "Sagunt"
+          ],
+          "node_ids": [
+            "segorbe-ciudad",
+            "estivella",
+            "aguja-sagunt-teruel",
+            "sagunt",
+            "pucol"
+          ],
+          "segment_ids": [
+            "zaragoza-teruel-sagunt:segorbe-ciudad:estivella",
+            "zaragoza-teruel-sagunt:estivella:aguja-sagunt-teruel",
+            "zaragoza-teruel-sagunt:aguja-sagunt-teruel:sagunt",
+            "valencia-castello-tarragona:pucol:sagunt"
+          ],
+          "reverse_node_ids": [
+            "sagunt"
+          ]
+        }
+      ]
+    },
+    {
+      "from": "pucol",
+      "to": "segorbe-ciudad",
+      "scenario": "",
+      "max_changes": null,
+      "max_ratio": 2.0,
+      "expected": [
+        {
+          "from_node_id": "pucol",
+          "from_name": "Puçol",
+          "to_node_id": "segorbe-ciudad",
+          "to_name": "Segorbe-Ciudad",
+          "length_km": 38.0,
+          "time_min": 22,
+          "single_track_km": 31.2,
+          "line_ids": [
+            "valencia-castello-tarragona",
+            "zaragoza-teruel-sagunt"
+          ],
+          "legs": [
+            {
+              "line_id": "valencia-castello-tarragona",
+              "line_name": "Línea convencional Valencia – Castellón – Camp de Tarragona",
+              "from_node_id": "pucol",
+              "from_name": "Puçol",
+              "to_node_id": "sagunt",
+              "to_name": "Sagunt",
+              "length_km": 6.7,
+              "time_min": 2,
+              "single_track_km": 0.0
+            },
+            {
+              "line_id": "zaragoza-teruel-sagunt",
+              "line_name": "Línea convencional Zaragoza – Teruel – Sagunt",
+              "from_node_id": "sagunt",
+              "from_name": "Sagunt",
+              "to_node_id": "segorbe-ciudad",
+              "to_name": "Segorbe-Ciudad",
+              "length_km": 31.2,
+              "time_min": 20,
+              "single_track_km": 31.2
+            }
+          ],
+          "via": [
+            "Sagunt"
+          ],
+          "node_ids": [
+            "pucol",
+            "sagunt",
+            "aguja-sagunt-teruel",
+            "estivella",
+            "segorbe-ciudad"
+          ],
+          "segment_ids": [
+            "valencia-castello-tarragona:pucol:sagunt",
+            "zaragoza-teruel-sagunt:aguja-sagunt-teruel:sagunt",
+            "zaragoza-teruel-sagunt:estivella:aguja-sagunt-teruel",
+            "zaragoza-teruel-sagunt:segorbe-ciudad:estivella"
+          ],
+          "reverse_node_ids": [
+            "sagunt"
+          ]
+        }
+      ]
+    },
+    {
+      "from": "segorbe-ciudad",
+      "to": "les-valls",
+      "scenario": "",
+      "max_changes": null,
+      "max_ratio": 2.0,
+      "expected": [
+        {
+          "from_node_id": "segorbe-ciudad",
+          "from_name": "Segorbe-Ciudad",
+          "to_node_id": "les-valls",
+          "to_name": "Les Valls",
+          "length_km": 36.8,
+          "time_min": 21,
+          "single_track_km": 31.2,
+          "line_ids": [
+            "zaragoza-teruel-sagunt",
+            "valencia-castello-tarragona"
+          ],
+          "legs": [
+            {
+              "line_id": "zaragoza-teruel-sagunt",
+              "line_name": "Línea convencional Zaragoza – Teruel – Sagunt",
+              "from_node_id": "segorbe-ciudad",
+              "from_name": "Segorbe-Ciudad",
+              "to_node_id": "sagunt",
+              "to_name": "Sagunt",
+              "length_km": 31.2,
+              "time_min": 20,
+              "single_track_km": 31.2
+            },
+            {
+              "line_id": "valencia-castello-tarragona",
+              "line_name": "Línea convencional Valencia – Castellón – Camp de Tarragona",
+              "from_node_id": "sagunt",
+              "from_name": "Sagunt",
+              "to_node_id": "les-valls",
+              "to_name": "Les Valls",
+              "length_km": 5.6,
+              "time_min": 2,
+              "single_track_km": 0.0
+            }
+          ],
+          "via": [
+            "Sagunt"
+          ],
+          "node_ids": [
+            "segorbe-ciudad",
+            "estivella",
+            "aguja-sagunt-teruel",
+            "sagunt",
+            "les-valls"
+          ],
+          "segment_ids": [
+            "zaragoza-teruel-sagunt:segorbe-ciudad:estivella",
+            "zaragoza-teruel-sagunt:estivella:aguja-sagunt-teruel",
+            "zaragoza-teruel-sagunt:aguja-sagunt-teruel:sagunt",
+            "valencia-castello-tarragona:sagunt:les-valls"
+          ],
+          "reverse_node_ids": []
+        }
+      ]
+    },
+    {
       "from": "malaga-maria-zambrano",
       "to": "granada",
       "scenario": "",
@@ -18685,7 +19354,7 @@
             "closed_line_length_km": 343.6
           }
         ],
-        "omitted": 9973
+        "omitted": 10603
       }
     },
     {
@@ -18820,7 +19489,7 @@
             "closed_line_length_km": 440.7
           }
         ],
-        "omitted": 3909
+        "omitted": 4413
       }
     },
     {
@@ -18914,7 +19583,7 @@
             "closed_line_length_km": 64.4
           }
         ],
-        "omitted": 3930
+        "omitted": 4476
       }
     },
     {
@@ -19372,7 +20041,7 @@
             "closed_line_length_km": 358.0
           }
         ],
-        "omitted": 3324
+        "omitted": 3534
       }
     },
     {
@@ -19499,7 +20168,7 @@
             "closed_line_length_km": 173.7
           }
         ],
-        "omitted": 3932
+        "omitted": 4478
       }
     },
     {
@@ -22259,7 +22928,7 @@
             "closed_line_length_km": 515.0
           }
         ],
-        "omitted": 679
+        "omitted": 751
       }
     },
     {
@@ -22309,7 +22978,7 @@
             "closed_line_length_km": 14.3
           }
         ],
-        "omitted": 10584
+        "omitted": 12941
       }
     }
   ]

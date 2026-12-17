@@ -551,7 +551,9 @@ async def _build_index(conn: asyncpg.Connection, tolerance_m: float) -> NetworkI
         lines=await fetch_lines(conn),
         nodes=[
             NodeIndexOut(
-                **n.model_dump(exclude={"description", "details"}), track_groups=n.track_groups
+                **n.model_dump(exclude={"description", "details"}),
+                track_groups=n.track_groups,
+                reversal_pairs=n.reversal_pairs,
             )
             for n in nodes
         ],

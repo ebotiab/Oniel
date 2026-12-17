@@ -32,6 +32,7 @@ interface GraphNode {
   kind: string
   rank: string
   trackGroups?: Record<string, string>
+  reversalPairs?: [string, string][]
 }
 
 /** Un tramo (o un enlace esbozado, con `line_id` nulo) entre dos nodos. */
@@ -186,7 +187,7 @@ export function buildGraph(network: { lines: LineSummary[]; nodes: NodeOut[]; se
   const nodes = new Map<string, GraphNode>()
   const lineKm = new Map<string, Map<string, number>>()
   for (const n of network.nodes) {
-    if (!nodes.has(n.id)) nodes.set(n.id, { id: n.id, name: n.name, kind: n.kind, rank: n.rank, trackGroups: n.track_groups })
+    if (!nodes.has(n.id)) nodes.set(n.id, { id: n.id, name: n.name, kind: n.kind, rank: n.rank, trackGroups: n.track_groups, reversalPairs: n.reversal_pairs })
     let km = lineKm.get(n.line_id)
     if (!km) lineKm.set(n.line_id, (km = new Map()))
     km.set(n.id, n.km)
@@ -592,7 +593,11 @@ function toRoute(graph: Graph, start: string, steps: Step[]): Route {
     segment_ids: edges.map((e) => e.id),
     reverse_node_ids: steps.flatMap(([edge, node], i) => {
       const after = steps[i + 1]?.[0]
-      return after && (after.id === edge.id || linkTurn(graph, node, edge, after) === 'reversal') ? [node] : []
+      if (!after) return []
+      const sameSide = graph.nodes.get(node)?.reversalPairs?.some(
+        ([a, b]) => (a === edge.id && b === after.id) || (a === after.id && b === edge.id),
+      )
+      return sameSide || after.id === edge.id || linkTurn(graph, node, edge, after) === 'reversal' ? [node] : []
     }),
   }
 }

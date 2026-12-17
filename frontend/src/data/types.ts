@@ -101,6 +101,7 @@ export interface NodeOut {
   description: string | null
   /** Solo en estaciones con grupos de vías separados. Por línea, el grupo al que llega. */
   track_groups?: Record<string, string>
+  reversal_pairs?: [string, string][]
   details: { contexto_2026?: string; fuentes?: { title: string; url: string }[] } & Record<string, unknown>
   line_id: string
   km: number
