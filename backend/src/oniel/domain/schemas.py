@@ -96,7 +96,7 @@ class NodeOut(BaseModel):
 
     @property
     def track_groups(self) -> dict[str, str]:
-        """Grupos separados por espacios. Para enlazar dos líneas deben compartir al menos uno."""
+        """Grupos separados por espacios. La regla del tramo tiene prioridad sobre la de la línea."""
         return dict(self.details.get("track_groups", {}))
 
 

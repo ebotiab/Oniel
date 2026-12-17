@@ -123,20 +123,30 @@ _EDICIONES = {
 # El 17501 y el 17050 por Caspe y los regionales de Móra (15308, 15309,
 # 15311) dejan de figurar desde el 7 de enero. El horario regional se queda
 # en Quinto y para una salida ofrece dos versiones. Fuentes y Val de Pilas
-# solo tienen los trenes de Móra. No se conoce un cese del servicio.
+# solo tienen los trenes de Móra. El mismo día falta la continuación del
+# 17052 y el 17503, por Monzón y Binéfar. No consta un cese de servicio.
+# El ramal de Huesca no se ve afectado, aunque comparte Tardienta.
 _SOLO_MORA = {"fuentes-de-ebro", "val-de-pilas"}
-_CASPE_LINEAS = {
+_EJES_ZARAGOZA = {
     "zaragoza-delicias-miraflores",
     "miraflores-caspe-reus",
+    "miraflores-tardienta-lleida",
     "reus-bif-vila-seca",
     "tarragona-barcelona",
     "barcelona-sants-franca",
 }
-_CASPE_PARADAS = {
+_PARADAS_ZARAGOZA = {
     "zaragoza-delicias",
     "zaragoza-portillo",
     "zaragoza-goya",
     "zaragoza-miraflores",
+    "villanueva-de-gallego",
+    "tardienta",
+    "granen",
+    "sarinena",
+    "monzon-rio-cinca",
+    "binefar",
+    "lleida-pirineus",
     "quinto",
     "la-zaida-sastago",
     "la-puebla-de-hijar",
@@ -165,7 +175,7 @@ _CASPE_PARADAS = {
 }
 
 
-def _caspe_incompleto(dataset: DatasetOut, day: dt.date, location: str | None) -> bool:
+def _faltan_regionales_de_zaragoza(dataset: DatasetOut, day: dt.date, location: str | None) -> bool:
     if (
         not location
         or day < dt.date(2027, 1, 7)
@@ -180,9 +190,9 @@ def _caspe_incompleto(dataset: DatasetOut, day: dt.date, location: str | None) -
     # incorporan en la bifurcación de Vila-seca y no pasan por ese primer tramo.
     return (
         location in _SOLO_MORA
-        or location in _CASPE_PARADAS
+        or location in _PARADAS_ZARAGOZA
         or (
-            location.partition(":")[0] in _CASPE_LINEAS
+            location.partition(":")[0] in _EJES_ZARAGOZA
             and location != "tarragona-barcelona:bif-la-feredat:bif-vila-seca"
         )
     )
@@ -215,9 +225,9 @@ def availability(
             missing.append(latest[key])
             continue
         current = active[key]
-        caspe = _caspe_incompleto(current, day, location)
+        regionales = _faltan_regionales_de_zaragoza(current, day, location)
         if (location in _LANZADERAS and _sin_lanzaderas(current, day)) or (
-            caspe and location in _SOLO_MORA
+            regionales and location in _SOLO_MORA
         ):
             missing.append(current)
             continue
@@ -226,7 +236,7 @@ def availability(
                 (partial if limit.kind == "partial" else missing).append(current)
                 break
         else:
-            if (location in _ENLACES and _sin_lanzaderas(current, day)) or caspe:
+            if (location in _ENLACES and _sin_lanzaderas(current, day)) or regionales:
                 partial.append(current)
     return Availability(missing, partial)
 

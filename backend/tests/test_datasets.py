@@ -378,6 +378,7 @@ async def test_a_new_file_keeps_the_previous_dataset(
     passes -= 4  # dos circulaciones por sentido de Huelva usan la 400 y el cambiador de Majarabique
     passes += 56 + 24 + 49  # Valls, La Plana a Reus y el acceso desde Vila-seca
     passes += 270 + 182 + 82  # de Zaragoza a Reus por Caspe
+    passes += 60 + 454 + 28  # la 200 y los regionales de la 070
     assert await _count(conn, "later_segment_passes", FEED_DATASET_ID) == 244 + 4 * 2 + 17 + 17 * 2
     assert await _count(conn, "service_segment_passes", FEED_DATASET_ID) == passes
     assert await _count(conn, "service_segment_passes", NEWER_ID) < passes

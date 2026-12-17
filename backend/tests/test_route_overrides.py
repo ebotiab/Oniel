@@ -744,9 +744,9 @@ def test_validate_reports_the_rules_and_no_problems() -> None:
         SEVILLA_CADIZ_SPEC.name: {"cordoba-por-la-alta-velocidad": 12},
         # la de Barcelona a Figueres no tiene reglas: todos sus trenes paran en Figueres-Vilafant
         LAV_FIGUERES_SPEC.name: {},
-        # los dos ramales tampoco: les basta parar en Toledo, en Tardienta o en Huesca
+        # En la 070 entran también los regionales del tramo de ancho mixto.
         TOLEDO_SPEC.name: {},
-        HUESCA_SPEC.name: {},
+        HUESCA_SPEC.name: {"regional-huesca-miraflores": 5, "regional-huesca-villanueva": 23},
         # la de Barcelona a Portbou tampoco: ningún tren pasa de ella a otra línea
         BARCELONA_PORTBOU_SPEC.name: {},
         # los regionales de Lleida por Valls, que dejan la línea de la costa de Tarragona en Sant
@@ -801,6 +801,7 @@ def test_validate_reports_the_rules_and_no_problems() -> None:
         "reus-bif-vila-seca.json": {},
         "zaragoza-delicias-miraflores.json": {},
         "miraflores-caspe-reus.json": {},
+        "miraflores-tardienta-lleida.json": {},
         LINK_ALJUCEN_SPEC.name: {},
         LINK_MADRID_SPEC.name: {"principe-pio-atocha": 12},
     }
