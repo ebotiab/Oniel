@@ -1,0 +1,123 @@
+{
+  "commit": "f303e7d196ac966d3bc60f5b6e735cdec06618ad",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-17T22:29:42+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-17T21:30:57.784Z",
+    "fin": "2026-12-17T21:31:39.948Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1097,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/enlace-cambiador-burgos",
+        "identificador": "esquema",
+        "t": 2760,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/enlace-cambiador-burgos:cambiador-burgos:salida-iberica-burgos",
+        "identificador": "lista-servicios",
+        "t": 6829,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/burgos-rosa-manzano/miranda-de-ebro",
+        "identificador": "recorrido",
+        "t": 1143,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/miranda-de-ebro/burgos-rosa-manzano",
+        "identificador": "recorrido",
+        "t": 2478,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/enlace-cambiador-burgos:cambiador-burgos:salida-iberica-burgos/cierre/2026-12-18/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 8992,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 2
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 57
+  },
+  "movil": {
+    "inicio": "2026-12-17T21:31:40.302Z",
+    "fin": "2026-12-17T21:32:16.706Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1514,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/enlace-cambiador-burgos",
+        "identificador": "esquema",
+        "t": 1485,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/enlace-cambiador-burgos:cambiador-burgos:salida-iberica-burgos",
+        "identificador": "lista-servicios",
+        "t": 6245,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/burgos-rosa-manzano/miranda-de-ebro",
+        "identificador": "recorrido",
+        "t": 1117,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/miranda-de-ebro/burgos-rosa-manzano",
+        "identificador": "recorrido",
+        "t": 1281,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/enlace-cambiador-burgos:cambiador-burgos:salida-iberica-burgos/cierre/2026-12-18/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 5932,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "tiles.openfreemap.org net::ERR_ABORTED": 1
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 46
+  }
+}

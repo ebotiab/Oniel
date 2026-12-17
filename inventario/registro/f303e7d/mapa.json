@@ -1,0 +1,32 @@
+{
+  "commit": "f303e7d196ac966d3bc60f5b6e735cdec06618ad",
+  "prueba": "En el visor publicado se tomaron tres muestras seguidas tras abrir el esquema del cambiador de Burgos. El enlace acaba en [-3.657524, 42.373148] y llega al km 0,756 en el índice y en la ficha. En cada una se comprobaron al menos 950 píxeles de la tinta oscura de la vía, distribuidos en al menos 12 franjas horizontales y 5 verticales del lienzo. Los tiempos incluyen la carga del mapa base y la captura de la pantalla en la máquina de prueba.",
+  "equipos": [
+    {
+      "vista": "movil",
+      "ruta": "/linea/enlace-cambiador-burgos",
+      "comprobado": "2026-12-17T21:30:20.990Z",
+      "ancho": 413,
+      "alto": 839,
+      "muestras_ms": [
+        12806,
+        13455,
+        14142
+      ],
+      "errores": 0
+    },
+    {
+      "vista": "escritorio",
+      "ruta": "/linea/enlace-cambiador-burgos",
+      "comprobado": "2026-12-17T21:30:32.597Z",
+      "ancho": 1440,
+      "alto": 900,
+      "muestras_ms": [
+        9636,
+        10440,
+        11299
+      ],
+      "errores": 0
+    }
+  ]
+}
