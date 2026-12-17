@@ -280,6 +280,7 @@ async def test_a_new_file_keeps_the_previous_dataset(
         + 6  # los Intercity de Vitoria a San Sebastián que añade Vitoria–Irún
         + 10  # viajes de Albacete hacia Hellín
         + 19  # regresos de Cerbère a Portbou
+        + 10  # los trenes que empiezan o acaban en Cercedilla
     )
     assert (
         await _count(conn, "services", NEWER_ID)
@@ -315,6 +316,7 @@ async def test_a_new_file_keeps_the_previous_dataset(
         + 6  # los Intercity de Vitoria a San Sebastián que añade Vitoria–Irún
         + 10  # viajes de Albacete hacia Hellín
         + 19  # regresos de Cerbère a Portbou
+        + 10  # los trenes que empiezan o acaban en Cercedilla
     )
     # (los 267 de la convencional son los de los trenes de la línea de Extremadura entre
     # Madrid-Atocha Cercanías y la bifurcación Planetario)
@@ -381,6 +383,7 @@ async def test_a_new_file_keeps_the_previous_dataset(
     passes += 270 + 182 + 82  # de Zaragoza a Reus por Caspe
     passes += 60 + 454 + 28  # la 200 y los regionales de la 070
     passes += 12 * 3  # Los dos regionales de Príncipe Pío a Atocha, por el Pasillo Verde
+    passes += 1207 + 185  # de Villalba a Segovia
     passes += 39 + 14 * 16  # la división de la 070 y los dieciséis tramos propios de Canfranc
     # Los catorce regionales de Canfranc vuelven a pasar tras detenerse en Huesca.
     assert (
@@ -758,6 +761,7 @@ async def test_importing_the_same_file_again_duplicates_nothing(
         + 6  # los Intercity de Vitoria a San Sebastián que añade Vitoria–Irún
         + 10  # viajes de Albacete hacia Hellín
         + 19  # regresos de Cerbère a Portbou
+        + 10  # los trenes que empiezan o acaban en Cercedilla
     )
     assert (
         await conn.fetchval("SELECT count(*) FROM services")
@@ -794,6 +798,7 @@ async def test_importing_the_same_file_again_duplicates_nothing(
             + 6  # los Intercity de Vitoria a San Sebastián que añade Vitoria–Irún
             + 10  # viajes de Albacete hacia Hellín
             + 19  # regresos de Cerbère a Portbou
+            + 10  # los trenes que empiezan o acaban en Cercedilla
         )
     )
 
@@ -866,7 +871,8 @@ async def test_import_all_takes_several_files_and_drops_undeclared_datasets(
             + 12  # los regionales de Madrid-Chamartín a Sigüenza, que entran con el túnel de Atocha a Chamartín
             + 6  # los Intercity de Vitoria a San Sebastián
             + 10  # viajes de Albacete hacia Hellín
-            + 19,  # regresos de Cerbère a Portbou
+            + 19  # regresos de Cerbère a Portbou
+            + 10,  # los trenes que empiezan o acaban en Cercedilla
             643
             + 37
             + 555
@@ -896,7 +902,8 @@ async def test_import_all_takes_several_files_and_drops_undeclared_datasets(
             + 12  # los regionales de Madrid-Chamartín a Sigüenza, que entran con el túnel de Atocha a Chamartín
             + 6  # los Intercity de Vitoria a San Sebastián
             + 10  # viajes de Albacete hacia Hellín
-            + 19,  # regresos de Cerbère a Portbou
+            + 19  # regresos de Cerbère a Portbou
+            + 10,  # los trenes que empiezan o acaban en Cercedilla
         ]
     )
     assert result["datasets_removed"] == []
@@ -970,6 +977,7 @@ async def test_import_all_takes_several_files_and_drops_undeclared_datasets(
             + 6  # los Intercity de Vitoria a San Sebastián que añade Vitoria–Irún
             + 10  # viajes de Albacete hacia Hellín
             + 19  # regresos de Cerbère a Portbou
+            + 10  # los trenes que empiezan o acaban en Cercedilla
         )
     )
     assert sorted(p.name for p in (tmp_path / "historico").iterdir()) == sorted(

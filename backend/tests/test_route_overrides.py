@@ -808,6 +808,7 @@ def test_validate_reports_the_rules_and_no_problems() -> None:
         "canfranc-huesca.json": {},
         "zaragoza-teruel-sagunt.json": {},
         "enlace-pasillo-verde.json": {"principe-pio-atocha": 12},
+        "villalba-segovia.json": {},
         "enlace-cambiador-zaragoza.json": {"lleida-tudela-cambiador-zaragoza": 33},
         LINK_ALJUCEN_SPEC.name: {},
         LINK_MADRID_SPEC.name: {"principe-pio-atocha": 12},

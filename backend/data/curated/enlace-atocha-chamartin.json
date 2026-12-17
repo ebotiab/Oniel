@@ -848,71 +848,211 @@
     "12001": {
       "exits": [
         "madrid-chamartin"
+      ],
+      "via": [
+        {
+          "line": "madrid-avila-valladolid",
+          "node": "madrid-chamartin"
+        },
+        {
+          "line": "villalba-segovia",
+          "node": "villalba-de-guadarrama"
+        }
       ]
     },
     "12002": {
       "exits": [
         "madrid-chamartin"
+      ],
+      "via": [
+        {
+          "line": "madrid-avila-valladolid",
+          "node": "madrid-chamartin"
+        },
+        {
+          "line": "villalba-segovia",
+          "node": "villalba-de-guadarrama"
+        }
       ]
     },
     "12004": {
       "exits": [
         "madrid-chamartin"
+      ],
+      "via": [
+        {
+          "line": "madrid-avila-valladolid",
+          "node": "madrid-chamartin"
+        },
+        {
+          "line": "villalba-segovia",
+          "node": "villalba-de-guadarrama"
+        }
       ]
     },
     "12005": {
       "exits": [
         "madrid-chamartin"
+      ],
+      "via": [
+        {
+          "line": "madrid-avila-valladolid",
+          "node": "madrid-chamartin"
+        },
+        {
+          "line": "villalba-segovia",
+          "node": "villalba-de-guadarrama"
+        }
       ]
     },
     "12006": {
       "exits": [
         "madrid-chamartin"
+      ],
+      "via": [
+        {
+          "line": "madrid-avila-valladolid",
+          "node": "madrid-chamartin"
+        },
+        {
+          "line": "villalba-segovia",
+          "node": "villalba-de-guadarrama"
+        }
       ]
     },
     "12007": {
       "exits": [
         "madrid-chamartin"
+      ],
+      "via": [
+        {
+          "line": "madrid-avila-valladolid",
+          "node": "madrid-chamartin"
+        },
+        {
+          "line": "villalba-segovia",
+          "node": "villalba-de-guadarrama"
+        }
       ]
     },
     "12008": {
       "exits": [
         "madrid-chamartin"
+      ],
+      "via": [
+        {
+          "line": "madrid-avila-valladolid",
+          "node": "madrid-chamartin"
+        },
+        {
+          "line": "villalba-segovia",
+          "node": "villalba-de-guadarrama"
+        }
       ]
     },
     "12009": {
       "exits": [
         "madrid-chamartin"
+      ],
+      "via": [
+        {
+          "line": "madrid-avila-valladolid",
+          "node": "madrid-chamartin"
+        },
+        {
+          "line": "villalba-segovia",
+          "node": "villalba-de-guadarrama"
+        }
       ]
     },
     "12010": {
       "exits": [
         "madrid-chamartin"
+      ],
+      "via": [
+        {
+          "line": "madrid-avila-valladolid",
+          "node": "madrid-chamartin"
+        },
+        {
+          "line": "villalba-segovia",
+          "node": "villalba-de-guadarrama"
+        }
       ]
     },
     "12011": {
       "exits": [
         "madrid-chamartin"
+      ],
+      "via": [
+        {
+          "line": "madrid-avila-valladolid",
+          "node": "madrid-chamartin"
+        },
+        {
+          "line": "villalba-segovia",
+          "node": "villalba-de-guadarrama"
+        }
       ]
     },
     "12012": {
       "exits": [
         "madrid-chamartin"
+      ],
+      "via": [
+        {
+          "line": "madrid-avila-valladolid",
+          "node": "madrid-chamartin"
+        },
+        {
+          "line": "villalba-segovia",
+          "node": "villalba-de-guadarrama"
+        }
       ]
     },
     "12013": {
       "exits": [
         "madrid-chamartin"
+      ],
+      "via": [
+        {
+          "line": "madrid-avila-valladolid",
+          "node": "madrid-chamartin"
+        },
+        {
+          "line": "villalba-segovia",
+          "node": "villalba-de-guadarrama"
+        }
       ]
     },
     "12014": {
       "exits": [
         "madrid-chamartin"
+      ],
+      "via": [
+        {
+          "line": "madrid-avila-valladolid",
+          "node": "madrid-chamartin"
+        },
+        {
+          "line": "villalba-segovia",
+          "node": "villalba-de-guadarrama"
+        }
       ]
     },
     "12100": {
       "exits": [
         "madrid-chamartin"
+      ],
+      "via": [
+        {
+          "line": "madrid-avila-valladolid",
+          "node": "madrid-chamartin"
+        },
+        {
+          "line": "villalba-segovia",
+          "node": "villalba-de-guadarrama"
+        }
       ]
     },
     "97100": {

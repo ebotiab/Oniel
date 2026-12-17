@@ -1,0 +1,505 @@
+{
+  "line": {
+    "id": "villalba-segovia",
+    "name": "Línea convencional Villalba – Segovia",
+    "short_name": "110",
+    "sort_order": 83,
+    "zone": "castilla-y-leon",
+    "mode": "ferrocarril",
+    "infrastructure_manager": "adif",
+    "gauge_mm": 1668,
+    "electrification": "3 kV CC",
+    "max_speed_kmh": 100,
+    "tracks": 1,
+    "reference_length_km": 62.674,
+    "status": "disponible",
+    "verification_source_id": "adif-declaracion-red-2026-mapas",
+    "description": "La línea de Segovia se separa de la de Ávila en Villalba de Guadarrama. Sube por Alpedrete y Los Molinos hasta Cercedilla. Desde allí vuelve hacia el suroeste para cruzar la sierra por el túnel de Guadarrama, entre Tablada y Gudillos. Pasado San Rafael gira al norte y baja a Segovia.\n\nHay regionales que hacen todo el viaje desde Madrid-Atocha Cercanías por Chamartín y Villalba. Otros recorren solo el tramo entre Cercedilla y Segovia. La parada en Tablada y en Gudillos depende del tren. El servicio ferroviario entre Cercedilla y Segovia se recuperó el 19 de septiembre de 2026 tras las obras de Adif.\n\nLos trenes terminan en la estación de Segovia. Segovia Guiomar está en la línea de alta velocidad a Valladolid.",
+    "geometry_source": {
+      "source_id": "adif-tramos-v68",
+      "parts": [
+        {
+          "adif_sections": [
+            "011100010",
+            "011100020",
+            "011100030"
+          ],
+          "from": [
+            -4.0081212,
+            40.6263013
+          ],
+          "source_id": "adif-tramos-v68",
+          "to": [
+            -4.1133286,
+            40.9341688
+          ],
+          "trim": true,
+          "file": "raw/adif/tramos_2026-12-16.geojson.gz"
+        }
+      ]
+    }
+  },
+  "operators": [
+    {
+      "id": "adif",
+      "name": "Adif / Adif Alta Velocidad",
+      "role": "administrador_infraestructura",
+      "source_id": "adif-mapa-red"
+    },
+    {
+      "id": "renfe",
+      "name": "Renfe Viajeros",
+      "role": "operador",
+      "source_id": "renfe-gtfs-av-ld-md"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "villalba-de-guadarrama",
+      "name": "Villalba de Guadarrama",
+      "kind": "estacion",
+      "position": {
+        "lon": -4.008181,
+        "lat": 40.626279
+      },
+      "shared": true,
+      "anchor_geometry": true
+    },
+    {
+      "id": "los-negrales",
+      "name": "Los Negrales",
+      "kind": "estacion",
+      "adif_code": "12001",
+      "position": {
+        "lon": -4.02191178,
+        "lat": 40.63856549
+      },
+      "source_id": "adif-dependencias-segovia",
+      "description": "Es la primera parada de los regionales que salen de Villalba hacia la sierra de Guadarrama."
+    },
+    {
+      "id": "alpedrete",
+      "name": "Alpedrete",
+      "kind": "estacion",
+      "adif_code": "12002",
+      "position": {
+        "lon": -4.03512698,
+        "lat": 40.65825063
+      },
+      "source_id": "adif-dependencias-segovia",
+      "description": "Los regionales paran entre Los Negrales y Collado Mediano."
+    },
+    {
+      "id": "collado-mediano",
+      "name": "Collado Mediano",
+      "kind": "estacion",
+      "adif_code": "12004",
+      "position": {
+        "lon": -4.03587686,
+        "lat": 40.69273877
+      },
+      "source_id": "adif-dependencias-segovia",
+      "description": "Aquí la línea deja el rumbo norte y gira hacia Los Molinos."
+    },
+    {
+      "id": "los-molinos-guadarrama",
+      "name": "Los Molinos-Guadarrama",
+      "kind": "estacion",
+      "adif_code": "12005",
+      "position": {
+        "lon": -4.0671916,
+        "lat": 40.70661956
+      },
+      "source_id": "adif-dependencias-segovia",
+      "description": "Última parada antes de Cercedilla en los trenes que suben desde Villalba."
+    },
+    {
+      "id": "cercedilla",
+      "name": "Cercedilla",
+      "kind": "estacion",
+      "adif_code": "12006",
+      "position": {
+        "lon": -4.06647004,
+        "lat": 40.73748713
+      },
+      "source_id": "adif-dependencias-segovia",
+      "description": "Aquí empiezan o terminan algunos regionales de Segovia. Los demás siguen por Villalba hacia Madrid. La vía de ancho métrico a Los Cotos pertenece a otro servicio.",
+      "reference_pk_km": 19.7
+    },
+    {
+      "id": "tablada",
+      "name": "Tablada",
+      "kind": "estacion",
+      "adif_code": "12007",
+      "position": {
+        "lon": -4.12538525,
+        "lat": 40.70564378
+      },
+      "source_id": "adif-dependencias-segovia",
+      "description": "La estación está en el lado madrileño del túnel de Guadarrama. Solo paran algunos regionales.",
+      "reference_pk_km": 26.6
+    },
+    {
+      "id": "gudillos",
+      "name": "Gudillos",
+      "kind": "estacion",
+      "adif_code": "12008",
+      "position": {
+        "lon": -4.15773373,
+        "lat": 40.71690181
+      },
+      "source_id": "adif-dependencias-segovia",
+      "description": "Después del túnel de Guadarrama, la línea entra en la provincia de Segovia. Algunos regionales pasan por el apeadero sin detenerse."
+    },
+    {
+      "id": "san-rafael",
+      "name": "San Rafael",
+      "kind": "estacion",
+      "adif_code": "12009",
+      "position": {
+        "lon": -4.18142498,
+        "lat": 40.71494486
+      },
+      "source_id": "adif-dependencias-segovia",
+      "description": "Los trenes que vienen de Madrid giran aquí hacia el norte, en dirección a El Espinar."
+    },
+    {
+      "id": "el-espinar",
+      "name": "El Espinar",
+      "kind": "estacion",
+      "adif_code": "12010",
+      "position": {
+        "lon": -4.18955081,
+        "lat": 40.74083017
+      },
+      "source_id": "adif-dependencias-segovia",
+      "description": "La estación sirve al núcleo de La Estación de El Espinar. Por el sur la vía llega de San Rafael."
+    },
+    {
+      "id": "los-angeles-de-san-rafael",
+      "name": "Los Ángeles de San Rafael",
+      "kind": "estacion",
+      "adif_code": "12011",
+      "position": {
+        "lon": -4.20740869,
+        "lat": 40.77852488
+      },
+      "source_id": "adif-dependencias-segovia",
+      "description": "La vía sigue la vertiente segoviana de la sierra, entre El Espinar y Otero-Herreros."
+    },
+    {
+      "id": "otero-herreros",
+      "name": "Otero-Herreros",
+      "kind": "estacion",
+      "adif_code": "12012",
+      "position": {
+        "lon": -4.20355662,
+        "lat": 40.80090164
+      },
+      "source_id": "adif-dependencias-segovia",
+      "description": "En este apeadero paran los regionales de Cercedilla y de Madrid."
+    },
+    {
+      "id": "ortigosa-del-monte",
+      "name": "Ortigosa del Monte",
+      "kind": "estacion",
+      "adif_code": "12013",
+      "position": {
+        "lon": -4.16815018,
+        "lat": 40.83270242
+      },
+      "source_id": "adif-dependencias-segovia",
+      "description": "La vía pasa por Ortigosa del Monte antes de llegar a Navas de Riofrío."
+    },
+    {
+      "id": "navas-de-riofrio-la-losa",
+      "name": "Navas de Riofrío-La Losa",
+      "kind": "estacion",
+      "adif_code": "12014",
+      "position": {
+        "lon": -4.14114216,
+        "lat": 40.85664363
+      },
+      "source_id": "adif-dependencias-segovia",
+      "description": "Es la última parada de los regionales antes de Segovia."
+    },
+    {
+      "id": "segovia",
+      "name": "Segovia",
+      "kind": "estacion",
+      "adif_code": "12100",
+      "position": {
+        "lon": -4.11350444,
+        "lat": 40.93422407
+      },
+      "source_id": "adif-dependencias-segovia",
+      "description": "Aquí terminan los regionales que llegan por Cercedilla. Los trenes de alta velocidad y los Avant usan otra estación, Segovia Guiomar.",
+      "reference_pk_km": 62.7
+    }
+  ],
+  "connections": [],
+  "attribute_sections": [
+    {
+      "attribute": "tracks",
+      "from_node": "villalba-de-guadarrama",
+      "to_node": "segovia",
+      "value": 1,
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-17",
+      "note": "Las tres secciones 011100010, 011100020 y 011100030 de Adif figuran como vía única."
+    },
+    {
+      "attribute": "gauge",
+      "from_node": "villalba-de-guadarrama",
+      "to_node": "segovia",
+      "value": "iberico",
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-17",
+      "note": "Adif identifica la 110 como línea de ancho ibérico."
+    },
+    {
+      "attribute": "electrification",
+      "from_node": "villalba-de-guadarrama",
+      "to_node": "segovia",
+      "value": "3 kV CC",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Mapa 4. La vía de ancho ibérico lleva catenaria de corriente continua."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "villalba-de-guadarrama",
+      "to_node": "cercedilla",
+      "value": 90,
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Mapa 3. Velocidad máxima de Villalba a Cercedilla."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "cercedilla",
+      "to_node": "segovia",
+      "value": 100,
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Mapa 3. Velocidad máxima de Cercedilla a Segovia."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "villalba-de-guadarrama",
+      "to_node": "segovia",
+      "value": "bau",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Mapa 4. Bloqueo automático en vía única por Cercedilla."
+    },
+    {
+      "attribute": "mando",
+      "from_node": "villalba-de-guadarrama",
+      "to_node": "segovia",
+      "value": "ctc",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Mapa 4. Control de tráfico centralizado en la línea 110."
+    },
+    {
+      "attribute": "proteccion_tren",
+      "from_node": "villalba-de-guadarrama",
+      "to_node": "segovia",
+      "value": "asfa",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Mapa 4. Sistema ASFA a ambos lados de Cercedilla."
+    }
+  ],
+  "corridor_filter": {
+    "description": "Los regionales de la línea 110 paran en Cercedilla y en Segovia. Algunos empiezan o acaban en Cercedilla.",
+    "consecutive_stop_ids": [
+      [
+        "12014",
+        "12100"
+      ]
+    ],
+    "min_node_stops": 2
+  },
+  "stop_mappings": {
+    "10200": {
+      "node": "villalba-de-guadarrama"
+    },
+    "12001": {
+      "node": "los-negrales"
+    },
+    "12002": {
+      "node": "alpedrete"
+    },
+    "12004": {
+      "node": "collado-mediano"
+    },
+    "12005": {
+      "node": "los-molinos-guadarrama"
+    },
+    "12006": {
+      "node": "cercedilla"
+    },
+    "12007": {
+      "node": "tablada"
+    },
+    "12008": {
+      "node": "gudillos"
+    },
+    "12009": {
+      "node": "san-rafael"
+    },
+    "12010": {
+      "node": "el-espinar"
+    },
+    "12011": {
+      "node": "los-angeles-de-san-rafael"
+    },
+    "12012": {
+      "node": "otero-herreros"
+    },
+    "12013": {
+      "node": "ortigosa-del-monte"
+    },
+    "12014": {
+      "node": "navas-de-riofrio-la-losa"
+    },
+    "12100": {
+      "node": "segovia"
+    },
+    "10100": {
+      "exits": [
+        "villalba-de-guadarrama"
+      ],
+      "via": [
+        {
+          "line": "madrid-avila-valladolid",
+          "node": "villalba-de-guadarrama"
+        }
+      ]
+    },
+    "10101": {
+      "exits": [
+        "villalba-de-guadarrama"
+      ],
+      "via": [
+        {
+          "line": "madrid-avila-valladolid",
+          "node": "villalba-de-guadarrama"
+        }
+      ]
+    },
+    "10103": {
+      "exits": [
+        "villalba-de-guadarrama"
+      ],
+      "via": [
+        {
+          "line": "madrid-avila-valladolid",
+          "node": "villalba-de-guadarrama"
+        }
+      ]
+    },
+    "10104": {
+      "exits": [
+        "villalba-de-guadarrama"
+      ],
+      "via": [
+        {
+          "line": "madrid-avila-valladolid",
+          "node": "villalba-de-guadarrama"
+        }
+      ]
+    },
+    "97100": {
+      "exits": [
+        "villalba-de-guadarrama"
+      ],
+      "via": [
+        {
+          "line": "madrid-avila-valladolid",
+          "node": "villalba-de-guadarrama"
+        }
+      ]
+    },
+    "97200": {
+      "exits": [
+        "villalba-de-guadarrama"
+      ],
+      "via": [
+        {
+          "line": "madrid-avila-valladolid",
+          "node": "villalba-de-guadarrama"
+        }
+      ]
+    },
+    "97201": {
+      "exits": [
+        "villalba-de-guadarrama"
+      ],
+      "via": [
+        {
+          "line": "madrid-avila-valladolid",
+          "node": "villalba-de-guadarrama"
+        }
+      ]
+    },
+    "17000": {
+      "exits": [
+        "villalba-de-guadarrama"
+      ],
+      "via": [
+        {
+          "line": "madrid-avila-valladolid",
+          "node": "villalba-de-guadarrama"
+        }
+      ]
+    },
+    "18000": {
+      "exits": [
+        "villalba-de-guadarrama"
+      ],
+      "via": [
+        {
+          "line": "madrid-avila-valladolid",
+          "node": "villalba-de-guadarrama"
+        },
+        {
+          "line": "enlace-atocha-chamartin",
+          "node": "madrid-chamartin"
+        }
+      ]
+    },
+    "18001": {
+      "exits": [
+        "villalba-de-guadarrama"
+      ],
+      "via": [
+        {
+          "line": "madrid-avila-valladolid",
+          "node": "villalba-de-guadarrama"
+        },
+        {
+          "line": "enlace-atocha-chamartin",
+          "node": "madrid-chamartin"
+        }
+      ]
+    },
+    "18002": {
+      "exits": [
+        "villalba-de-guadarrama"
+      ],
+      "via": [
+        {
+          "line": "madrid-avila-valladolid",
+          "node": "villalba-de-guadarrama"
+        },
+        {
+          "line": "enlace-atocha-chamartin",
+          "node": "madrid-chamartin"
+        }
+      ]
+    }
+  }
+}
