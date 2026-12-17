@@ -85,8 +85,8 @@ test.describe('Elegir línea sin pestañas', () => {
       if (z.ciudades.length > 0) await expect(detalle).toContainText(z.ciudades.join(', '))
     }
     // un caso escrito a mano, de las primeras líneas: las ciudades de Andalucía empiezan por Sevilla y Córdoba,
-    // y la zona avisa de sus líneas con un tramo sin circulación
-    await expect(page.getByTestId('zona-andalucia').locator('.zona-detalle')).toHaveText(/^Sevilla, Córdoba, .*3 líneas con un tramo sin circulación$/)
+    // Tras la reapertura de Urda quedan la convencional de Andalucía y el ramal de Jaén.
+    await expect(page.getByTestId('zona-andalucia').locator('.zona-detalle')).toHaveText(/^Sevilla, Córdoba, .*2 líneas con un tramo sin circulación$/)
     for (const cabecera of await red.locator('.zona-cabecera').all()) await expect(cabecera).toHaveAttribute('aria-expanded', 'false')
     await expect(red.locator('.fila-linea')).toHaveCount(0)
     // desplegadas, cada zona enseña sus líneas: primero la alta velocidad y, en cada tipo, de la más larga
@@ -99,7 +99,7 @@ test.describe('Elegir línea sin pestañas', () => {
       await expect(filas.locator('.fila-linea-km')).toHaveText(z.lineas.map((l) => `${Math.round(l.length_km)} km`))
     }
     // el renglón de una línea: su tipo, su nombre corto, sus kilómetros y, si lo tiene, el tramo sin circulación
-    await expect(page.getByTestId('linea-lav-madrid-sevilla')).toHaveText(/^Alta velocidad: Madrid – Sevilla470 kmun tramo sin circulación$/)
+    await expect(page.getByTestId('linea-lav-madrid-sevilla')).toHaveText(/^Alta velocidad: Madrid – Sevilla470 km$/)
     await expect(page.getByTestId('linea-convencional-madrid-alcazar-cordoba')).toHaveText(/^Línea convencional: Madrid – Córdoba por Alcázar de San Juan441 kmun tramo sin circulación$/)
     await expect(page.getByTestId('linea-manzanares-ciudad-real')).toHaveText(/^Línea convencional: Manzanares – Ciudad Real64 km$/)
     // el tipo de vía ya no agrupa: lo dice la muestra de cada fila, con su clave sobre las zonas
@@ -109,7 +109,7 @@ test.describe('Elegir línea sin pestañas', () => {
     await expect(andalucia.locator('.zona-detalle')).toHaveCount(0)
     await andalucia.locator('.zona-cabecera').click()
     await expect(andalucia.locator('.fila-linea')).toHaveCount(0)
-    await expect(andalucia.locator('.zona-detalle')).toHaveText(new RegExp(`^${zona('andalucia').ciudades.join(', ')}3 líneas con un tramo sin circulación$`))
+    await expect(andalucia.locator('.zona-detalle')).toHaveText(new RegExp(`^${zona('andalucia').ciudades.join(', ')}2 líneas con un tramo sin circulación$`))
     await andalucia.locator('.zona-cabecera').click()
     await expect(andalucia.locator('.fila-linea')).toHaveCount(zona('andalucia').lineas.length)
     // no arranca en ninguna línea: ni esquema ni pestañas, y con ocho líneas aparece ya el filtro de la lista
@@ -182,7 +182,7 @@ test.describe('Elegir línea sin pestañas', () => {
     await expect(lista.locator('.zona-cabecera')).toHaveText(zonas.map((z) => cabeceraDeZona(z, z.zona.id === 'andalucia' ? 60 : 0)))
     await expect(lista.locator('.fila-linea')).toHaveCount(0)
     // plegar no esconde un corte
-    await expect(page.getByTestId('zona-andalucia').locator('.zona-detalle')).toContainText('3 líneas con un tramo sin circulación')
+    await expect(page.getByTestId('zona-andalucia').locator('.zona-detalle')).toContainText('2 líneas con un tramo sin circulación')
     await page.getByTestId('zona-andalucia').locator('.zona-cabecera').click()
     await expect(lista.locator('.fila-linea')).toHaveCount(zona('andalucia').lineas.length + 60)
     const filtro = page.getByTestId('filtro-lineas')
