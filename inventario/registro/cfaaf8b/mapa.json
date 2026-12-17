@@ -1,0 +1,32 @@
+{
+  "commit": "cfaaf8b420cf4ca054673c83b81d372ca8745a2a",
+  "prueba": "En el visor publicado se tomaron tres muestras seguidas tras abrir el esquema del cambiador de Villamuriel. El enlace acaba en [-4.49553, 41.978574] y llega al km 1,751 en el índice y en la ficha. En cada una se comprobaron al menos 950 píxeles de la tinta oscura de la vía, distribuidos en al menos 12 franjas horizontales y 5 verticales del lienzo. Los tiempos incluyen la carga del mapa base y la captura de la pantalla en la máquina de prueba.",
+  "equipos": [
+    {
+      "vista": "movil",
+      "ruta": "/linea/enlace-cambiador-villamuriel",
+      "comprobado": "2026-12-17T21:01:56.882Z",
+      "ancho": 413,
+      "alto": 839,
+      "muestras_ms": [
+        7794,
+        8456,
+        9013
+      ],
+      "errores": 0
+    },
+    {
+      "vista": "escritorio",
+      "ruta": "/linea/enlace-cambiador-villamuriel",
+      "comprobado": "2026-12-17T21:02:05.405Z",
+      "ancho": 1440,
+      "alto": 900,
+      "muestras_ms": [
+        6808,
+        7507,
+        8226
+      ],
+      "errores": 0
+    }
+  ]
+}

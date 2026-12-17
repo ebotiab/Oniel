@@ -1,6 +1,6 @@
 # Tiempo de las entregas y alcance de la previsión
 
-## Corte del 17 de diciembre de 2026 a las 21:23 en Madrid
+## Corte del 17 de diciembre de 2026 a las 22:03 en Madrid
 
 Para el trabajo identificado, si se pueden agrupar las entregas previstas, la estimación provisional es **de 48 a 133 horas naturales**, aproximadamente del **19 al 23 de diciembre** si se mantiene la actividad seguida y se dispone de las fuentes. La confianza es baja. No hay fecha de cierre nacional. Faltan, entre otros datos, horarios reutilizables para Ouigo desde el 13/12. También siguen abiertos el contraste de los regionales autonómicos, los accesos paralelos, los horarios de frontera y la conciliación de la red métrica.
 
@@ -12,7 +12,7 @@ Para el trabajo identificado, si se pueden agrupar las entregas previstas, la es
 
 ### Hipótesis de trabajo
 
-Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se cruzan los [ejes sin correspondencia](revision-40/ejes.tsv) y las [familias de recorridos](preparacion-21/familias.tsv). Se comprueba que cada eje pendiente aparezca una sola vez. La suma incluye el proceso de revisión, asignación, preparación, pruebas, CI, despliegue y verificación. Es un intervalo de planificación. No es un intervalo estadístico ni una fecha de cierre garantizada.
+Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se cruzan los [ejes sin correspondencia](revision-41/ejes.tsv) y las [familias de recorridos](preparacion-22/familias.tsv). Se comprueba que cada eje pendiente aparezca una sola vez. La suma incluye el proceso de revisión, asignación, preparación, pruebas, CI, despliegue y verificación. Es un intervalo de planificación. No es un intervalo estadístico ni una fecha de cierre garantizada.
 
 | Trabajo pendiente | Unidades | Minutos por unidad | Base de cálculo |
 |---|---:|---:|---|
@@ -20,7 +20,7 @@ Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se 
 | Corredores con 4 a 20 tramos | 8 | 55–135 | Intervalo con repetición de CI de #389 y preparación completa de #395 |
 | Más de 20 tramos, otros gestores, fronteras, cambios de ancho o geometría pendiente | 12 | 100–270 | Desde #343 hasta dos trabajos con el tiempo total de #395 |
 | Prolongaciones de corredores con parte ya cargada | 4 | 100–270 | Comprobación de enlaces, estaciones y patrones en tramos extensos |
-| Revisiones de lo publicado, por zonas | 5 | 42–132 | Mediana de los 36 últimos intervalos de datos y tiempo de #366 sin solapar |
+| Revisiones de lo publicado, por zonas | 5 | 42–132 | Mediana de los 37 últimos intervalos de datos y tiempo de #366 sin solapar |
 | Calendarios, desvíos y reaperturas | 2 | 42–132 | #348 y #396 |
 | Contraste y carga autonómica adicional | 3 | 100–270 | #367, #375 y #376 |
 | Auditoría final y repetición del contraste | 1 | 73–132 | Prueba del conjunto y comprobación de producción |
@@ -302,3 +302,9 @@ Van 63 entregas verificadas. La mediana desde la apertura de la PR es de 21 min 
 Desde las 19:08:14 hasta la [verificación en el visor](c67309e/visor.json) a las 21:23:52 transcurrieron 135 min 38 s. El turno de datos empezó a las 20:41:58 y duró 41 min 54 s. La [PR #492](https://github.com/ebotiab/Oniel/pull/492) se abrió a las 20:50:45 y se fusionó a las 21:13:06. El [CI](https://github.com/ebotiab/Oniel/actions/runs/50144759036) y la fusión llevaron 22 min 21 s. El despliegue y su verificación ocuparon 10 min 46 s. En paralelo se ha comprobado el acceso de los trenes que cambian de ancho en Villamuriel.
 
 Van 64 entregas verificadas. La mediana desde la apertura de la PR es de 22 min 07 s en 53 ciclos de servidor. Entre entregas de datos hubo 36 intervalos con una mediana de 42 min 20 s. Quedan 38 ejes sin correspondencia en 25 grupos de trabajo y 4 ampliaciones de ejes con una parte ya contrastada. La vía convencional entre Palencia y León se distingue de la de alta velocidad por la secuencia de paradas. Aporta 122,645 km sobre la 130, incluidos 37 m que se reconocen ya en la referencia inicial de León.
+
+### Cambiador de Villamuriel y enlace de Soto de Cerrato
+
+Desde las 17:42:41 hasta la [verificación en el visor](cfaaf8b/visor.json) a las 22:03:37 transcurrieron 260 min 56 s. El turno de datos empezó a las 21:23:52 y duró 39 min 45 s. La [PR #493](https://github.com/ebotiab/Oniel/pull/493) se abrió a las 21:30:32 y se fusionó a las 21:52:43. El [CI](https://github.com/ebotiab/Oniel/actions/runs/50152680792) y la fusión llevaron 22 min 11 s. El despliegue y su verificación ocuparon 10 min 54 s. En paralelo se ha revisado el acceso de los trenes que cambian de ancho en Burgos.
+
+Van 65 entregas verificadas. La mediana desde la apertura de la PR es de 22 min 07 s en 54 ciclos de servidor. Entre entregas de datos hubo 37 intervalos con una mediana de 42 min 13 s. Quedan 38 ejes sin correspondencia en 25 grupos de trabajo y 4 ampliaciones de ejes con una parte ya contrastada. Hay 1,765 km adicionales entre el acceso de alta velocidad y la vía ibérica. Al revisar las agujas del enlace de Soto de Cerrato se reconocen otros 4,388 km que ya figuraban en el trazado de partida. La comparación se recalcula sobre la nueva referencia.

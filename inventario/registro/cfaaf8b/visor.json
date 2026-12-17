@@ -1,0 +1,122 @@
+{
+  "commit": "cfaaf8b420cf4ca054673c83b81d372ca8745a2a",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-17T22:01:23+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-17T21:02:38.623Z",
+    "fin": "2026-12-17T21:03:09.297Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1496,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/enlace-cambiador-villamuriel",
+        "identificador": "esquema",
+        "t": 1241,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/enlace-cambiador-villamuriel:entrada-cambiador-villamuriel:cambiador-villamuriel",
+        "identificador": "lista-servicios",
+        "t": 3807,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/madrid-chamartin/santander",
+        "identificador": "recorrido",
+        "t": 1506,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/santander/madrid-chamartin",
+        "identificador": "recorrido",
+        "t": 2005,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/enlace-cambiador-villamuriel:entrada-cambiador-villamuriel:cambiador-villamuriel/cierre/2026-12-18/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 4833,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 5,
+      "tiles.openfreemap.org net::ERR_ABORTED": 3
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 80
+  },
+  "movil": {
+    "inicio": "2026-12-17T21:03:09.407Z",
+    "fin": "2026-12-17T21:03:37.415Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1019,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/enlace-cambiador-villamuriel",
+        "identificador": "esquema",
+        "t": 2048,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/enlace-cambiador-villamuriel:entrada-cambiador-villamuriel:cambiador-villamuriel",
+        "identificador": "lista-servicios",
+        "t": 4056,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/madrid-chamartin/santander",
+        "identificador": "recorrido",
+        "t": 911,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/santander/madrid-chamartin",
+        "identificador": "recorrido",
+        "t": 1333,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/enlace-cambiador-villamuriel:entrada-cambiador-villamuriel:cambiador-villamuriel/cierre/2026-12-18/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 4530,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {},
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 81
+  }
+}
