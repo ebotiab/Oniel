@@ -84,7 +84,11 @@ def itinerary(axes, reg, group, calls, operator, via=""):
     if via == "Vilafranca":
         # Hasta contrastar los empalmes de #365, no asignar el recorrido de la costa.
         return (), "sin asignar"
-    if via:
+    if via == "080" and group == "MD" and operator == "renfe":
+        group = "MD-080"
+    elif via == "Valladolid–Burgos por contrastar":
+        return (), "sin asignar"
+    elif via:
         raise ValueError(f"Itinerario desconocido por {via}")
     # La vía normal hasta Portbou no es la de ancho ibérico hasta C7931.
     if (

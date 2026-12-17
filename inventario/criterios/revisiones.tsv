@@ -4,6 +4,7 @@ eje	ámbito	fecha	revisión	intervalos
 048	AV+MD	2026-12-16	Enlace de Monforte. Se separan los trenes que entran en Alacant de los directos de Madrid a Murcia.	-
 080-leon	AV+MD	2026-12-16	Valladolid–León por Venta de Baños y Palencia. El tronco común con Burgos se cuenta una vez.	-
 080-norte	AV	2026-12-16	Rama de Venta de Baños a Burgos por la 080, separada del itinerario por la línea convencional.	-
+080-norte	MD	2026-12-17	Concordancia de Valladolid, Burgos y Miranda en las plazas regionales que comparten los 04167, 04267 y 04257 de ida y los 04086 y 04186 de vuelta. Las observaciones de los dos sentidos en la rama de Burgos se contrastan con los Intercity 00631 y 00632, de la convencional.	-
 010	AV+MD	2026-12-16	Atocha, Ciudad Real, Puertollano, Villanueva de Córdoba, Córdoba y Sevilla. Se retiene para revisión el acceso común con la 050.	-
 030	AV+MD	2026-12-16	Bifurcación Málaga, Puente Genil-Herrera, Antequera-Santa Ana y Málaga. Se separa la rama a Granada.	-
 036	AV+MD	2026-12-16	Antequera-Santa Ana, Antequera AV, Loja y Granada. Se contrasta por separado la 036 frente a la 464 de ancho ibérico.	-
@@ -25,7 +26,10 @@ eje	ámbito	fecha	revisión	intervalos
 300-sur	AV+MD	2026-12-16	València, Xàtiva, La Encina, Villena y Alacant por línea convencional, separado de las líneas 042 y 600.	-
 984	AV+MD	2026-12-16	León, variante de Pajares 984, La Pola, Uviéu y Gijón. Los accesos 130 se cuentan una sola vez. Queda fuera la rampa por La Robla.	-
 190	AV	2026-12-16	Desde Medina AV hacia Arroyo de la Golosa por el cambiador. La ficha de enlace no tiene códigos de estación propios.	-
-100	AV+MD	2026-12-16	De Chamartín por Pinar, Ávila y Medina a Valladolid y de Burgos por Miranda y Vitoria a Irún. No se cuentan las prolongaciones de esas vías entre Valladolid y Burgos.	17000:10600,11014:11600
+100	AV	2026-12-16	De Chamartín por Pinar, Ávila y Medina a Valladolid y de Burgos por Miranda y Vitoria a Irún. No se cuentan las prolongaciones de esas vías entre Valladolid y Burgos.	17000:10600,11014:11600
+100	MD	2026-12-17	La 100 convencional desde Valladolid a Venta de Baños, Magaz y Burgos se comprueba por los regionales 18008 y 18009, que no pasan por Palencia, y por los regionales 37631 y 37632 sin parada intermedia. Las dos secciones de vía única hasta el río Pisuerga y la de la variante de Burgos se distinguen de la 080.	-
+130	MD	2026-12-17	Los regionales que pasan por Venta de Baños y Palencia recorren las dos secciones de vía doble de la 130 y la de vía única desde Palencia-Arroyo de Villalobón. Las posiciones de Renfe de los 18061 y 18063 concuerdan con la entrada por Venta de Baños y la salida por Villamuriel tras invertir la marcha en Palencia.	11000:14100
+164	MD	2026-12-17	Los seis números de regionales que van de Venta de Baños a Burgos por Palencia emplean el ramal, con parada en Magaz o sin ella. Los tramos comunes de las líneas 130 y 164 y la vuelta desde Palencia cuentan una vez en la red.	-
 910	MD	2026-12-16	Príncipe Pío, Aravaca, Pozuelo, Las Rozas y Pinar. Se conservan las diferencias de paradas de Cercanías de la ficha en la tabla de anclajes.	-
 900	AV+MD	2026-12-16	Atocha Cercanías, Recoletos, Nuevos Ministerios y Chamartín. El nodo del visor integra los códigos de Atocha. Solo se contrasta el primer túnel.	-
 120	AV+MD	2026-12-16	Medina del Campo, Campillo, Cantalapiedra, Gomecello, Salamanca y La Alamedilla. Se distingue la ruta de Ávila.	-

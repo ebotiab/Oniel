@@ -25,12 +25,14 @@ eje	línea_oniel
 190	enlace-medina-av-salamanca
 600	valencia-castello-tarragona
 300-sur	valencia-xativa-alicante
-100	madrid-avila-valladolid burgos-miranda-vitoria vitoria-irun
+100	madrid-avila-valladolid valladolid-burgos burgos-miranda-vitoria vitoria-irun
 910	enlace-principe-pio-pinar
 900	enlace-atocha-chamartin
 120	medina-del-campo-salamanca avila-salamanca
 122	avila-salamanca
-130	leon-oviedo-gijon
+130	venta-de-banos-palencia leon-oviedo-gijon
+164	venta-de-banos-palencia ramal-magaz
+158	venta-de-banos-palencia ramal-magaz
 160	palencia-santander
 170	enlace-soto-de-cerrato
 700	zaragoza-castejon-logrono logrono-miranda miranda-bilbao

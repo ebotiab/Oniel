@@ -18,6 +18,22 @@ REAPERTURA = {"08061", "02061", "08260", "08261", "08071", "02067", "02075"}
 ENLACES = {"08072", "05871", "13202", "13203", "18031"}
 DELICIAS = {"00437", "00438", "00530", "00533", "00562", "00563", "00621", "00622"}
 CANFRANC = {"15645", "15640"}
+PISUERGA = {
+    "00631",
+    "00632",
+    "00621",
+    "00622",
+    "04073",
+    "04143",
+    "04142",
+    "04086",
+    "04186",
+    "04167",
+    "18061",
+    "18063",
+    "18012",
+    "18014",
+}
 VILAFRANCA = {"15032", "15035", "17050", "17056", "17501", "17505", "18093", "18096"}
 
 
@@ -37,7 +53,16 @@ def positions(model, base=ROOT):
             trip = update.get("trip", {})
             code = trip.get("tripId", "")
             number = code[:5]
-            if number not in REFUERZOS | VILAFRANCA | REAPERTURA | ENLACES | DELICIAS | CANFRANC:
+            if (
+                number
+                not in REFUERZOS
+                | VILAFRANCA
+                | REAPERTURA
+                | ENLACES
+                | DELICIAS
+                | CANFRANC
+                | PISUERGA
+            ):
                 continue
             row = (meta["consulta"], stamp.isoformat(), key, code)
             if trip.get("scheduleRelationship") == "CANCELED":

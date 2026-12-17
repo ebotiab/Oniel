@@ -34,6 +34,7 @@ from programa import (
     Pattern,
     add_raiano,
     dates_as_ranges,
+    paso_burgos,
     periods,
     rail_portion,
     regional_sections,
@@ -391,6 +392,33 @@ class Infraestructura(unittest.TestCase):
         )
         cls.axes = corridors(cls.network)
         cls.rules = read_rules()
+
+    def test_valladolid_miranda_se_separa_por_numero_en_ambos_sentidos(self):
+        normal = ("10600", "11014", "11200")
+        for paradas in (normal, normal[::-1]):
+            recorridos = {}
+            for n in ("37631", "37632", "37167", "37267", "37086", "37186", "99999"):
+                via = paso_burgos("renfe", "MD", paradas, n)
+                pasos, estado = itinerary(self.axes, self.rules, "MD", paradas, "renfe", via)
+                if n == "99999":
+                    self.assertEqual((pasos, estado), ((), "sin asignar"))
+                    continue
+                self.assertEqual(estado, "asignado")
+                self.assertEqual(
+                    (pasos[0].origin, pasos[-1].destination), (paradas[0], paradas[-1])
+                )
+                puntos = [p.origin for p in pasos]
+                clasica = n in {"37631", "37632"}
+                self.assertEqual("11000" in puntos, clasica)
+                self.assertEqual("08020" in puntos, not clasica)
+                self.assertEqual("B0814" in puntos, not clasica)
+                recorridos[n] = Pattern("renfe", "MD", paradas, via=via).key
+            self.assertEqual(recorridos["37631"], recorridos["37632"])
+            self.assertEqual(recorridos["37167"], recorridos["37086"])
+            self.assertNotEqual(recorridos["37167"], recorridos["37631"])
+        self.assertEqual(paso_burgos("renfe", "AV", normal, "37167"), "")
+        self.assertEqual(paso_burgos("renfe", "MD", normal[:2], "37167"), "")
+        self.assertEqual(paso_burgos("sncf", "MD", normal, "37167"), "")
 
     def test_el_valle_del_jalon_no_da_por_acreditado_el_acceso_del_alvia(self):
         eje = "200-este"

@@ -18,7 +18,7 @@ id	ámbito	corredor	secuencia	contraste
 I001	AV	Límite Adif – frontera del Pertús	04313 I001 LFP-frontera	renfe sncf rfig
 080-sur	AV+MD	Madrid – Segovia – Valladolid	17000 080 10600	renfe
 080-leon	AV+MD	Valladolid – Palencia – León	10600 080 B0814 084 15100	renfe
-080-norte	AV	Venta de Baños – Burgos	B0814 080 11014	renfe
+080-norte	AV+MD	Venta de Baños – Burgos	B0814 080 11014	renfe
 982	AV	Olmedo – Zamora – Ourense	B0740 982 A8250 822 22100	renfe
 082	AV+MD	Ourense – Santiago	22100 822 B0860 082 B0861 822 31400	renfe
 822-norte	AV+MD	Santiago – A Coruña	31400 822 31412	renfe
@@ -42,11 +42,12 @@ I001	AV	Límite Adif – frontera del Pertús	04313 I001 LFP-frontera	renfe sncf
 120	AV+MD	Medina del Campo – Salamanca – La Alamedilla	10500 120 30110	renfe
 122	MD	Ávila – Salamanca	10400 122 30100	renfe
 130	AV+MD	Venta de Baños – Palencia – León – rampa de Pajares – Gijón	11000 130 15410	renfe
-164	AV+MD	Palencia – Villamuriel – Magaz	14100 130 A1500 164 11004	renfe
+164	MD	Palencia – Villamuriel – Magaz	14100 130 A1500 164 11004	renfe
 160	AV+MD	Palencia – Santander	14100 160 14223	renfe
 144	AV	Villabona de Asturias – Avilés	15301 144 16403	renfe
-136	AV	Cambiador de Burgos	11014 136 08020 128 A0825	renfe
-158	AV	Cerrato – cambiador de Villamuriel – Palencia	B0817 158 08201 156 B1401 164 A1500 130 14100	renfe
+136	AV+MD	Cambiador de Burgos	11014 136 08020 128 A0825	renfe
+158	AV+MD	Cerrato – cambiador de Villamuriel – Palencia	B0817 158 08201 156 B1401 164 A1500 130 14100	renfe
+180	AV+MD	León – cambiador de Clasificación – bifurcación de la 800	15100 084 B0824 180 08206 182 B0826 130 B1509 838 15019 836 B1506	renfe
 186	AV	Vilecha – cambiador – León	A0823 186 08205 184 B1507 130 15100	renfe
 800	AV+MD	León – Ponferrada – Monforte de Lemos – Lugo – A Coruña	15100 130 A1510 800 31412	renfe
 804	MD	Betanzos-Infesta – Ferrol	20400 804 21010	renfe
@@ -116,5 +117,5 @@ I001	AV	Límite Adif – frontera del Pertús	04313 I001 LFP-frontera	renfe sncf
 610	MD	Sagunt – Teruel – aguja de la CIM de Zaragoza	65200 610 B7081 214 A7081 284 A7080	renfe
 052	AV	Cambiador de Plasencia de Jalón	B4015 052 70715 282 A7070	renfe
 060	AV	Cambiador de Zaragoza-Delicias	04031 060 70899 290 A7080	renfe
-170	AV	Enlace de Soto de Cerrato hacia el cambiador de Villamuriel	B0815 170 B0817	renfe
+170	AV	Enlace de Soto de Cerrato con la línea de Palencia y León	B0815 170 B0817	renfe
 276-sants	MD	L’Hospitalet de Llobregat – Barcelona-Sants por la 276	72305 276 71801	renfe

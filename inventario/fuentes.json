@@ -2726,5 +2726,465 @@
     "consulta": "2026-12-17T16:10:07+01:00",
     "sha256": "316d7e685c12f70f71a8951ee4f3ded49366c1e652ca1f490e44f668807ac2d8",
     "licencia": "Solo consulta. No se redistribuye el documento."
+  },
+  "posiciones-2026-12-17_090054": {
+    "archivo": "originales/posiciones_renfe_2026-12-17_090054.json.gz",
+    "autor": "Renfe Viajeros",
+    "ficha": "https://data.renfe.com/dataset/posicion-vehiculos-av-ld-md",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
+    "consulta": "2026-12-17T09:00:54+01:00",
+    "sha256": "26f230e20dac5324760134378bf1390cc2fc1b84fd58a3fa618685932349d3df"
+  },
+  "posiciones-2026-12-17_090406": {
+    "archivo": "originales/posiciones_renfe_2026-12-17_090406.json.gz",
+    "autor": "Renfe Viajeros",
+    "ficha": "https://data.renfe.com/dataset/posicion-vehiculos-av-ld-md",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
+    "consulta": "2026-12-17T09:04:06+01:00",
+    "sha256": "7b104e5820ffe07e8c13aea8318a825f0f8d978fab14f71b690f7c86edd89d42"
+  },
+  "posiciones-2026-12-17_090254": {
+    "archivo": "originales/posiciones_renfe_2026-12-17_090254.json.gz",
+    "autor": "Renfe Viajeros",
+    "ficha": "https://data.renfe.com/dataset/posicion-vehiculos-av-ld-md",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
+    "consulta": "2026-12-17T09:02:54+01:00",
+    "sha256": "43790485f98d4c73d74eb5da60d24d6a4c00594af3631c8b8f638d3c3e31db7b"
+  },
+  "posiciones-2026-12-17_091230": {
+    "archivo": "originales/posiciones_renfe_2026-12-17_091230.json.gz",
+    "autor": "Renfe Viajeros",
+    "ficha": "https://data.renfe.com/dataset/posicion-vehiculos-av-ld-md",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
+    "consulta": "2026-12-17T09:12:30+01:00",
+    "sha256": "8115b8c48ffc4bf989dd184c787ad016c8117b13c7041528b85d8b70b1591b22"
+  },
+  "posiciones-2026-12-17_122857": {
+    "archivo": "originales/posiciones_renfe_2026-12-17_122857.json.gz",
+    "autor": "Renfe Viajeros",
+    "ficha": "https://data.renfe.com/dataset/posicion-vehiculos-av-ld-md",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
+    "consulta": "2026-12-17T12:28:57+01:00",
+    "sha256": "3ef0a104448741bc9c8ae54f6b6154bb51755b234409ad8866de7778c72221c2"
+  },
+  "posiciones-2026-12-17_123457": {
+    "archivo": "originales/posiciones_renfe_2026-12-17_123457.json.gz",
+    "autor": "Renfe Viajeros",
+    "ficha": "https://data.renfe.com/dataset/posicion-vehiculos-av-ld-md",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
+    "consulta": "2026-12-17T12:34:57+01:00",
+    "sha256": "e5516b97e6518ae140bdb14d8f74f51082053eafc8537a5e86023c1f56017185"
+  },
+  "posiciones-2026-12-17_124745": {
+    "archivo": "originales/posiciones_renfe_2026-12-17_124745.json.gz",
+    "autor": "Renfe Viajeros",
+    "ficha": "https://data.renfe.com/dataset/posicion-vehiculos-av-ld-md",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
+    "consulta": "2026-12-17T12:47:45+01:00",
+    "sha256": "55a85cee0c26c90ce7576f0c9f7a6000061f68d9db8d0726a2009334b1ac60f4"
+  },
+  "posiciones-2026-12-17_125033": {
+    "archivo": "originales/posiciones_renfe_2026-12-17_125033.json.gz",
+    "autor": "Renfe Viajeros",
+    "ficha": "https://data.renfe.com/dataset/posicion-vehiculos-av-ld-md",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
+    "consulta": "2026-12-17T12:50:33+01:00",
+    "sha256": "28516db466a891525cdaffe2b183ea181012494a50ce3adacccd7dbbdae20117"
+  },
+  "posiciones-2026-12-17_125457": {
+    "archivo": "originales/posiciones_renfe_2026-12-17_125457.json.gz",
+    "autor": "Renfe Viajeros",
+    "ficha": "https://data.renfe.com/dataset/posicion-vehiculos-av-ld-md",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
+    "consulta": "2026-12-17T12:54:57+01:00",
+    "sha256": "293eac83079cf67075d9ba16819a7055730049602e0a6bcfc7b3ded75d3e1f46"
+  },
+  "posiciones-2026-12-17_100959": {
+    "archivo": "originales/posiciones_renfe_2026-12-17_100959.json.gz",
+    "autor": "Renfe Viajeros",
+    "ficha": "https://data.renfe.com/dataset/posicion-vehiculos-av-ld-md",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
+    "consulta": "2026-12-17T10:09:59+01:00",
+    "sha256": "fa1dc29a236b06a701f9ec5cb60351b962de7ab7d79178ca465bbc03cbf0fdd3"
+  },
+  "posiciones-2026-12-17_101425": {
+    "archivo": "originales/posiciones_renfe_2026-12-17_101425.json.gz",
+    "autor": "Renfe Viajeros",
+    "ficha": "https://data.renfe.com/dataset/posicion-vehiculos-av-ld-md",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
+    "consulta": "2026-12-17T10:14:25+01:00",
+    "sha256": "56401ffa2b081370466d6bb69df3585621e0d4a6f3c3df0da21c253f357f43c0"
+  },
+  "posiciones-2026-12-17_104337": {
+    "archivo": "originales/posiciones_renfe_2026-12-17_104337.json.gz",
+    "autor": "Renfe Viajeros",
+    "ficha": "https://data.renfe.com/dataset/posicion-vehiculos-av-ld-md",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
+    "consulta": "2026-12-17T10:43:37+01:00",
+    "sha256": "6acbbe1bcd1433b40ce946c1ec2099c2a4ec5bd02902f49fa36f49fd0e8f73c3"
+  },
+  "posiciones-2026-12-17_123145": {
+    "archivo": "originales/posiciones_renfe_2026-12-17_123145.json.gz",
+    "autor": "Renfe Viajeros",
+    "ficha": "https://data.renfe.com/dataset/posicion-vehiculos-av-ld-md",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
+    "consulta": "2026-12-17T12:31:45+01:00",
+    "sha256": "600bed6f493fda9da92332ed7028f8800a1448d0937c151f24c83b1ee91b59bb"
+  },
+  "posiciones-2026-12-17_132515": {
+    "archivo": "originales/posiciones_renfe_2026-12-17_132515.json.gz",
+    "autor": "Renfe Viajeros",
+    "ficha": "https://data.renfe.com/dataset/posicion-vehiculos-av-ld-md",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
+    "consulta": "2026-12-17T13:25:15+01:00",
+    "sha256": "5cc35bd0e408b486a2b7a01308c0a6bb8e996f1822d55ab1cf081d39d6e7c644"
+  },
+  "posiciones-2026-12-17_132651": {
+    "archivo": "originales/posiciones_renfe_2026-12-17_132651.json.gz",
+    "autor": "Renfe Viajeros",
+    "ficha": "https://data.renfe.com/dataset/posicion-vehiculos-av-ld-md",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
+    "consulta": "2026-12-17T13:26:51+01:00",
+    "sha256": "2f45b95bbf02aaa9eb00614308e0bd2280db367867f2b745fadc6f06b3eafd58"
+  },
+  "posiciones-2026-12-17_134939": {
+    "archivo": "originales/posiciones_renfe_2026-12-17_134939.json.gz",
+    "autor": "Renfe Viajeros",
+    "ficha": "https://data.renfe.com/dataset/posicion-vehiculos-av-ld-md",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
+    "consulta": "2026-12-17T13:49:39+01:00",
+    "sha256": "069908faefa861973cdb3d1334f12fed8d8f6dde82d0833dbc69a4961136610c"
+  },
+  "posiciones-2026-12-17_144412": {
+    "archivo": "originales/posiciones_renfe_2026-12-17_144412.json.gz",
+    "autor": "Renfe Viajeros",
+    "ficha": "https://data.renfe.com/dataset/posicion-vehiculos-av-ld-md",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
+    "consulta": "2026-12-17T14:44:12+01:00",
+    "sha256": "634cdab4d0409c8a31234e6a1554f820810d927955e612237e3676ae599f4489"
+  },
+  "posiciones-2026-12-17_144724": {
+    "archivo": "originales/posiciones_renfe_2026-12-17_144724.json.gz",
+    "autor": "Renfe Viajeros",
+    "ficha": "https://data.renfe.com/dataset/posicion-vehiculos-av-ld-md",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
+    "consulta": "2026-12-17T14:47:24+01:00",
+    "sha256": "39b136871bfbc34dbfff30d43be8591b09fb38f0482bec45cb21f011ba0ca859"
+  },
+  "posiciones-2026-12-17_144924": {
+    "archivo": "originales/posiciones_renfe_2026-12-17_144924.json.gz",
+    "autor": "Renfe Viajeros",
+    "ficha": "https://data.renfe.com/dataset/posicion-vehiculos-av-ld-md",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
+    "consulta": "2026-12-17T14:49:24+01:00",
+    "sha256": "5c8c64783d4aae3326cdad82760270a9c9ade0740fc8bdb2131211ef4b6d6909"
+  },
+  "posiciones-2026-12-17_150212": {
+    "archivo": "originales/posiciones_renfe_2026-12-17_150212.json.gz",
+    "autor": "Renfe Viajeros",
+    "ficha": "https://data.renfe.com/dataset/posicion-vehiculos-av-ld-md",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
+    "consulta": "2026-12-17T15:02:12+01:00",
+    "sha256": "8887a67f3c7afbc9f106f8cac483a5af505dde33e3444f3bc431d4754ae712b5"
+  },
+  "posiciones-2026-12-17_150336": {
+    "archivo": "originales/posiciones_renfe_2026-12-17_150336.json.gz",
+    "autor": "Renfe Viajeros",
+    "ficha": "https://data.renfe.com/dataset/posicion-vehiculos-av-ld-md",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
+    "consulta": "2026-12-17T15:03:36+01:00",
+    "sha256": "17d746fcb295c18b5ff71fdde52a4a584f882a8f3001a41d6d34af895e08f7d1"
+  },
+  "posiciones-2026-12-17_151224": {
+    "archivo": "originales/posiciones_renfe_2026-12-17_151224.json.gz",
+    "autor": "Renfe Viajeros",
+    "ficha": "https://data.renfe.com/dataset/posicion-vehiculos-av-ld-md",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
+    "consulta": "2026-12-17T15:12:24+01:00",
+    "sha256": "446b4b4f009abf611b9b1113ec3196357487a0f47174a0f831cd28c05a486b9b"
+  },
+  "posiciones-2026-12-17_151112": {
+    "archivo": "originales/posiciones_renfe_2026-12-17_151112.json.gz",
+    "autor": "Renfe Viajeros",
+    "ficha": "https://data.renfe.com/dataset/posicion-vehiculos-av-ld-md",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
+    "consulta": "2026-12-17T15:11:12+01:00",
+    "sha256": "2482c09c2138d39f322573b70f53ba879b2af672b4ffe7ac043f34c36125b758"
+  },
+  "posiciones-2026-12-17_151536": {
+    "archivo": "originales/posiciones_renfe_2026-12-17_151536.json.gz",
+    "autor": "Renfe Viajeros",
+    "ficha": "https://data.renfe.com/dataset/posicion-vehiculos-av-ld-md",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
+    "consulta": "2026-12-17T15:15:36+01:00",
+    "sha256": "4fd013c341423d22d32ec040573410878931a590cd109bcab6f5941044ceaa11"
+  },
+  "posiciones-2026-12-17_152449": {
+    "archivo": "originales/posiciones_renfe_2026-12-17_152449.json.gz",
+    "autor": "Renfe Viajeros",
+    "ficha": "https://data.renfe.com/dataset/posicion-vehiculos-av-ld-md",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
+    "consulta": "2026-12-17T15:24:49+01:00",
+    "sha256": "eceae36b916908c476992d1aa0508817a605c3cfcc08a65f56d7c46248a08118"
+  },
+  "posiciones-2026-12-17_152513": {
+    "archivo": "originales/posiciones_renfe_2026-12-17_152513.json.gz",
+    "autor": "Renfe Viajeros",
+    "ficha": "https://data.renfe.com/dataset/posicion-vehiculos-av-ld-md",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
+    "consulta": "2026-12-17T15:25:13+01:00",
+    "sha256": "4a900f6cc5df07777a98acce953e823f976e0bbe63eec51c50a355a5a9914326"
+  },
+  "posiciones-2026-12-17_155425": {
+    "archivo": "originales/posiciones_renfe_2026-12-17_155425.json.gz",
+    "autor": "Renfe Viajeros",
+    "ficha": "https://data.renfe.com/dataset/posicion-vehiculos-av-ld-md",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
+    "consulta": "2026-12-17T15:54:25+01:00",
+    "sha256": "bf8bd57c976e57a3648912b8e17908aed341840a26a9a13129fe965a7e427608"
+  },
+  "posiciones-2026-12-17_160114": {
+    "archivo": "originales/posiciones_renfe_2026-12-17_160114.json.gz",
+    "autor": "Renfe Viajeros",
+    "ficha": "https://data.renfe.com/dataset/posicion-vehiculos-av-ld-md",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
+    "consulta": "2026-12-17T16:01:14+01:00",
+    "sha256": "4ece4282fc3ced22f0f72d1bd005819291298dceab05295434705559f3cb3af5"
+  },
+  "posiciones-2026-12-17_161250": {
+    "archivo": "originales/posiciones_renfe_2026-12-17_161250.json.gz",
+    "autor": "Renfe Viajeros",
+    "ficha": "https://data.renfe.com/dataset/posicion-vehiculos-av-ld-md",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
+    "consulta": "2026-12-17T16:12:50+01:00",
+    "sha256": "40d838b4e90ab0dabbbac964f7846568d315845dddb813289f7febef45151d1c"
+  },
+  "posiciones-2026-12-17_161538": {
+    "archivo": "originales/posiciones_renfe_2026-12-17_161538.json.gz",
+    "autor": "Renfe Viajeros",
+    "ficha": "https://data.renfe.com/dataset/posicion-vehiculos-av-ld-md",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
+    "consulta": "2026-12-17T16:15:38+01:00",
+    "sha256": "2b8e3a241a1f8c561214b4d058b2e72c4091d582af09c84cd253a350f1341355"
+  },
+  "posiciones-2026-12-17_161938": {
+    "archivo": "originales/posiciones_renfe_2026-12-17_161938.json.gz",
+    "autor": "Renfe Viajeros",
+    "ficha": "https://data.renfe.com/dataset/posicion-vehiculos-av-ld-md",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
+    "consulta": "2026-12-17T16:19:38+01:00",
+    "sha256": "70ee9041f38244980526762a25f49df827ddd3e0582d8a8fbba29746e2b88c21"
+  },
+  "posiciones-2026-12-17_160425": {
+    "archivo": "originales/posiciones_renfe_2026-12-17_160425.json.gz",
+    "autor": "Renfe Viajeros",
+    "ficha": "https://data.renfe.com/dataset/posicion-vehiculos-av-ld-md",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
+    "consulta": "2026-12-17T16:04:25+01:00",
+    "sha256": "2ed946c3c5707a7ce924d01d395b040ca79c9b269abb04ca4a904ad40ac3709c"
+  },
+  "posiciones-2026-12-17_161402": {
+    "archivo": "originales/posiciones_renfe_2026-12-17_161402.json.gz",
+    "autor": "Renfe Viajeros",
+    "ficha": "https://data.renfe.com/dataset/posicion-vehiculos-av-ld-md",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
+    "consulta": "2026-12-17T16:14:02+01:00",
+    "sha256": "5b9bbfb2c8c54e5efef3dcbdbce0bfb9a065e48daac301e2102ee063867e4eaa"
+  },
+  "posiciones-2026-12-17_162938": {
+    "archivo": "originales/posiciones_renfe_2026-12-17_162938.json.gz",
+    "autor": "Renfe Viajeros",
+    "ficha": "https://data.renfe.com/dataset/posicion-vehiculos-av-ld-md",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
+    "consulta": "2026-12-17T16:29:38+01:00",
+    "sha256": "a2adabd9ff9854f8a4d11e597f55a5fa0915cf43a4218a74114392e26e6b37b0"
+  },
+  "posiciones-2026-12-17_163138": {
+    "archivo": "originales/posiciones_renfe_2026-12-17_163138.json.gz",
+    "autor": "Renfe Viajeros",
+    "ficha": "https://data.renfe.com/dataset/posicion-vehiculos-av-ld-md",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
+    "consulta": "2026-12-17T16:31:38+01:00",
+    "sha256": "939ee1a89cf9cdcb1463c1fb1a8c58ff36ea68c6b42d401630b5d533f687f6d5"
+  },
+  "posiciones-2026-12-17_163426": {
+    "archivo": "originales/posiciones_renfe_2026-12-17_163426.json.gz",
+    "autor": "Renfe Viajeros",
+    "ficha": "https://data.renfe.com/dataset/posicion-vehiculos-av-ld-md",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
+    "consulta": "2026-12-17T16:34:26+01:00",
+    "sha256": "66870a5eb4dfdea7e96774c13fb49d9b8682371084b68fb41c0b879db79da4d6"
+  },
+  "posiciones-2026-12-17_172054": {
+    "archivo": "originales/posiciones_renfe_2026-12-17_172054.json.gz",
+    "autor": "Renfe Viajeros",
+    "ficha": "https://data.renfe.com/dataset/posicion-vehiculos-av-ld-md",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
+    "consulta": "2026-12-17T17:20:54+01:00",
+    "sha256": "0ff8114b10c895748e06fd428d92817736d131532bd5118e35c606c3e0ed8360"
+  },
+  "posiciones-2026-12-17_173606": {
+    "archivo": "originales/posiciones_renfe_2026-12-17_173606.json.gz",
+    "autor": "Renfe Viajeros",
+    "ficha": "https://data.renfe.com/dataset/posicion-vehiculos-av-ld-md",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
+    "consulta": "2026-12-17T17:36:06+01:00",
+    "sha256": "0fd4bfa8bb9d69af9ef82cb5de92a4a7a2bad69fd8cd42bb3f989f9acd40a710"
+  },
+  "posiciones-2026-12-17_163826": {
+    "archivo": "originales/posiciones_renfe_2026-12-17_163826.json.gz",
+    "autor": "Renfe Viajeros",
+    "ficha": "https://data.renfe.com/dataset/posicion-vehiculos-av-ld-md",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
+    "consulta": "2026-12-17T16:38:26+01:00",
+    "sha256": "a34be1121768f69671c34334b7b76483f3e5ddc0809cedb1f4a8d1cdbe87ad11"
+  },
+  "posiciones-2026-12-17_164738": {
+    "archivo": "originales/posiciones_renfe_2026-12-17_164738.json.gz",
+    "autor": "Renfe Viajeros",
+    "ficha": "https://data.renfe.com/dataset/posicion-vehiculos-av-ld-md",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
+    "consulta": "2026-12-17T16:47:38+01:00",
+    "sha256": "eaaf3166f159331b943cb0cd3a2aa33142bdab2dfa47ac67d40d77dc35f6b1e1"
+  },
+  "posiciones-2026-12-17_182119": {
+    "archivo": "originales/posiciones_renfe_2026-12-17_182119.json.gz",
+    "autor": "Renfe Viajeros",
+    "ficha": "https://data.renfe.com/dataset/posicion-vehiculos-av-ld-md",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
+    "consulta": "2026-12-17T18:21:19+01:00",
+    "sha256": "85b1b7235ab9090c6e44642e4b3c2c16819325cec7475b29d92c055149935431"
+  },
+  "posiciones-2026-12-17_182143": {
+    "archivo": "originales/posiciones_renfe_2026-12-17_182143.json.gz",
+    "autor": "Renfe Viajeros",
+    "ficha": "https://data.renfe.com/dataset/posicion-vehiculos-av-ld-md",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
+    "consulta": "2026-12-17T18:21:43+01:00",
+    "sha256": "1ed319eab0b205664da676645f5640b312684ddb469999297a1100ead1035ebe"
+  },
+  "posiciones-2026-12-16_1910": {
+    "archivo": "originales/posiciones_renfe_2026-12-16_1910.json.gz",
+    "autor": "Renfe Viajeros",
+    "ficha": "https://data.renfe.com/dataset/posicion-vehiculos-av-ld-md",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
+    "consulta": "2026-12-16T19:10:03+01:00",
+    "sha256": "c27ec52f22c3125a7a0def3d8eaa9ecdc849592fd51f372361d97b964a96ca5f"
+  },
+  "posiciones-2026-12-16_1914": {
+    "archivo": "originales/posiciones_renfe_2026-12-16_1914.json.gz",
+    "autor": "Renfe Viajeros",
+    "ficha": "https://data.renfe.com/dataset/posicion-vehiculos-av-ld-md",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
+    "consulta": "2026-12-16T19:13:32+01:00",
+    "sha256": "8edba982c0bba7b0071df856bd3ccfae1d307288c7805cd0b5271ae9aaf13385"
+  },
+  "posiciones-2026-12-16_1935": {
+    "archivo": "originales/posiciones_renfe_2026-12-16_1935.json.gz",
+    "autor": "Renfe Viajeros",
+    "ficha": "https://data.renfe.com/dataset/posicion-vehiculos-av-ld-md",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
+    "consulta": "2026-12-16T19:34:44+01:00",
+    "sha256": "bb351b9c8e413d9f700e94a51dcda1bf3a6eab6d2e2c81c8c04b40f83a93d396"
+  },
+  "posiciones-2026-12-16_2109": {
+    "archivo": "originales/posiciones_renfe_2026-12-16_2109.json.gz",
+    "autor": "Renfe Viajeros",
+    "ficha": "https://data.renfe.com/dataset/posicion-vehiculos-av-ld-md",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
+    "consulta": "2026-12-16T21:09:33+01:00",
+    "sha256": "5985391a31c0438d40d814d2c09b1688646f1af2ac47f51cbe7a42252a7b488b"
   }
 }

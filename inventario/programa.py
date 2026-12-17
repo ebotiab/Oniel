@@ -369,6 +369,20 @@ def check_zafra(grouped: list[Train]):
                     raise ValueError(f"{t.number} {day}: revisar el enlace en Zafra")
 
 
+def paso_burgos(operador, grupo, paradas, numero):
+    """Dos itinerarios sin parada entre Valladolid y Burgos en el mismo regional a Miranda."""
+    if operador != "renfe" or grupo != "MD":
+        return ""
+    orden = ("10600", "11014", "11200")
+    if tuple(paradas) not in (orden, orden[::-1]):
+        return ""
+    if numero in {"37631", "37632"}:
+        return ""
+    if numero in {"37167", "37267", "37086", "37186"}:
+        return "080"
+    return "Valladolid–Burgos por contrastar"
+
+
 def patterns(downloads: Path | None = None):
     catalogue = {}
     audit = {}
@@ -419,6 +433,7 @@ def patterns(downloads: Path | None = None):
             # El 18093 de obras y otros trenes ordinarios tienen las mismas paradas
             # entre Barcelona y Tortosa, pero siguen dos itinerarios distintos.
             via = "Vilafranca" if any(n.startswith("desvío por Vilafranca") for n in notes) else ""
+            via = via or paso_burgos(train.operator, tag, seq, train.number)
             key = (train.operator, tag, seq, via)
             p = catalogue.setdefault(key, Pattern(*key))
             p.add(train, notes)
