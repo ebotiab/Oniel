@@ -96,10 +96,17 @@ def test_the_curated_file_loads_and_every_entry_has_source_and_check_date() -> N
 def test_the_curated_file_keeps_an_ended_interruption_as_a_record() -> None:
     ended = [a for a in load_annotations(ANNOTATIONS) if a.ended_on is not None]
     assert [a.id for a in ended] == [
+        "lav-madrid-andalucia-2026-10-28",
         "lav-madrid-andalucia-2026-01-19",
         "lav-cordoba-malaga-desprendimiento-alora-2026-02-04",
     ]
-    adamuz, alora = ended
+    urda, adamuz, alora = ended
+    assert (urda.status, urda.ended_on) == ("terminada", dt.date(2026, 12, 17))
+    assert urda.active_on(dt.date(2026, 12, 16))
+    assert not urda.active_on(dt.date(2026, 12, 17))
+    assert {"renfe-av-andalucia-2026-12-17", "renfe-avant-puertollano-2026-12-17"} <= set(
+        urda.source_ids
+    )
     # la de Álora: sin trenes entre Antequera-Santa Ana y Málaga hasta la reapertura del 30 de abril
     assert (alora.line_id, alora.status) == ("lav-cordoba-malaga", "terminada")
     assert (alora.from_node, alora.to_node) == ("antequera-santa-ana", "malaga-maria-zambrano")

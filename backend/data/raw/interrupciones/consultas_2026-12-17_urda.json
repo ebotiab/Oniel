@@ -1,0 +1,23 @@
+{
+  "descripcion": "Contraste de los anuncios de reapertura de la línea 010. Resúmenes propios y huellas de los avisos consultados.",
+  "consultas": [
+    {
+      "source_id": "renfe-av-andalucia-2026-12-17",
+      "titulo": "Reanudación de los servicios de alta velocidad y larga distancia entre Madrid y Andalucía",
+      "editor": "Renfe",
+      "url": "https://grupo.renfe.com/es/es/sala-de-prensa/noticias/2026/12/renfe-restablece-servicios-av-andalucia",
+      "consulta": "2026-12-17T05:24:04+01:00",
+      "sha256": "9000e3ea565306d669656c035c31b3f6021b564c8ac4f31603143b4262b1b314",
+      "resumen": "Renfe fija la reapertura para el 17 de diciembre de 2026. Anuncia una recuperación progresiva de la oferta. La fecha corresponde a la circulación ferroviaria. Se comprueba el horario de cada tren por separado."
+    },
+    {
+      "source_id": "renfe-avant-puertollano-2026-12-17",
+      "titulo": "Reanudación de los Avant de Madrid a Ciudad Real y Puertollano",
+      "editor": "Renfe",
+      "url": "https://grupo.renfe.com/es/es/sala-de-prensa/noticias/2026/12/renfe-restablece-totalidad-servicios-avant-ciudad-real-puertollano",
+      "consulta": "2026-12-17T05:24:07+01:00",
+      "sha256": "fc640545f11d7b82503238b0df3fe700f57461c8ca6ad119ecb4d49c59e8a2c7",
+      "resumen": "Renfe da por concluidas las actuaciones y las pruebas de Adif. Anuncia para el 17 de diciembre de 2026 la vuelta de las 22 circulaciones habituales. Se comprueban los dos sentidos y las excepciones de calendario en el horario de Renfe. La oferta es distinta en fin de semana y en varias fechas de Navidad."
+    }
+  ]
+}

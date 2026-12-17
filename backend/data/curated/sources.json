@@ -2279,6 +2279,30 @@
       "file": "raw/interrupciones/consultas_2026-12-16_horarios.json"
     },
     {
+      "id": "renfe-av-andalucia-2026-12-17",
+      "name": "Reanudación de los servicios de alta velocidad y larga distancia entre Madrid y Andalucía",
+      "publisher": "Renfe",
+      "url": "https://grupo.renfe.com/es/es/sala-de-prensa/noticias/2026/12/renfe-restablece-servicios-av-andalucia",
+      "license": "Consulta pública. © Renfe",
+      "license_url": null,
+      "retrieved_on": "2026-12-17",
+      "coverage": "Renfe fija la reapertura para el 17 de diciembre de 2026. Anuncia una recuperación progresiva de la oferta.",
+      "notes": "La fecha corresponde a la circulación ferroviaria. Se comprueba el horario de cada tren por separado.",
+      "file": "raw/interrupciones/consultas_2026-12-17_urda.json"
+    },
+    {
+      "id": "renfe-avant-puertollano-2026-12-17",
+      "name": "Reanudación de los Avant de Madrid a Ciudad Real y Puertollano",
+      "publisher": "Renfe",
+      "url": "https://grupo.renfe.com/es/es/sala-de-prensa/noticias/2026/12/renfe-restablece-totalidad-servicios-avant-ciudad-real-puertollano",
+      "license": "Consulta pública. © Renfe",
+      "license_url": null,
+      "retrieved_on": "2026-12-17",
+      "coverage": "Renfe da por concluidas las actuaciones y las pruebas de Adif. Anuncia para el 17 de diciembre de 2026 la vuelta de las 22 circulaciones habituales.",
+      "notes": "Se comprueban los dos sentidos y las excepciones de calendario en el horario de Renfe. La oferta es distinta en fin de semana y en varias fechas de Navidad.",
+      "file": "raw/interrupciones/consultas_2026-12-17_urda.json"
+    },
+    {
       "id": "renfe-pat-puertollano-2026-12-03",
       "name": "Plan de refuerzo del servicio Avant Madrid–Ciudad Real–Puertollano desde el 3 de diciembre",
       "publisher": "Renfe",
@@ -5917,6 +5941,30 @@
       "coverage": "Estado de los accesos de ancho mixto e ibérico y de la alta velocidad al 30 de diciembre de 2024.",
       "notes": "Las obras del túnel continúan después de abrirse los desvíos. La noticia no determina la posición de las agujas.",
       "file": "raw/adif/desvios_canal_valencia_2024_2026-12-17.json"
+    },
+    {
+      "id": "renfe-010-08061-sur-urda",
+      "name": "Avant 08061 al sur de Urda el 17 de diciembre de 2026",
+      "publisher": "Renfe Viajeros",
+      "url": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
+      "license": "Renfe Viajeros. CC BY 4.0.",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "retrieved_on": "2026-12-17",
+      "coverage": "Posición al sur del puesto de adelantamiento de Urda sobre la línea 010. Consulta de las 06:44:50 en horario peninsular, 39.41111°, -3.8251767°.",
+      "notes": "Consulta en directo a Renfe. Se conserva la cabecera, con una hora de diferencia, y el identificador de viaje de la fuente. La fecha de reanudación procede de los anuncios de Renfe, contrastados con el horario y las posiciones antes y después del paso por Urda.",
+      "file": "raw/renfe/posiciones_renfe_2026-12-17_064450.json"
+    },
+    {
+      "id": "renfe-010-08061-norte-urda",
+      "name": "Avant 08061 al norte de Urda el 17 de diciembre de 2026",
+      "publisher": "Renfe Viajeros",
+      "url": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
+      "license": "Renfe Viajeros. CC BY 4.0.",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "retrieved_on": "2026-12-17",
+      "coverage": "Posición al norte del puesto de adelantamiento de Urda sobre la línea 010. Consulta de las 06:46:31 en horario peninsular, 39.435413°, -3.8158073°.",
+      "notes": "Consulta en directo a Renfe. Se conserva la cabecera, con una hora de diferencia, y el identificador de viaje de la fuente. La fecha de reanudación procede de los anuncios de Renfe, contrastados con el horario y las posiciones antes y después del paso por Urda.",
+      "file": "raw/renfe/posiciones_renfe_2026-12-17_064630.json"
     }
   ]
 }
