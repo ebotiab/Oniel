@@ -1,0 +1,139 @@
+{
+  "commit": "cc4cc89e6864057b4b45e913f56d607375aa80a5",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-17T14:19:47+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-17T13:20:52.778Z",
+    "fin": "2026-12-17T13:21:22.829Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1497,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/enlace-cambiador-zaragoza",
+        "identificador": "esquema",
+        "t": 1299,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/enlace-cambiador-zaragoza:bif-cambiador-zaragoza:cambiador-zaragoza-delicias",
+        "identificador": "lista-servicios",
+        "t": 5211,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/enlace-cambiador-zaragoza:cambiador-zaragoza-delicias:aguja-cim-zaragoza",
+        "identificador": "lista-servicios",
+        "t": 4448,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/lleida-pirineus/tudela-de-navarra",
+        "identificador": "recorrido",
+        "t": 1166,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/tudela-de-navarra/lleida-pirineus",
+        "identificador": "recorrido",
+        "t": 1363,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/enlace-cambiador-zaragoza:bif-cambiador-zaragoza:cambiador-zaragoza-delicias/cierre/2026-12-18/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 2146,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 1,
+      "tiles.openfreemap.org net::ERR_ABORTED": 3
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 53
+  },
+  "movil": {
+    "inicio": "2026-12-17T13:21:22.910Z",
+    "fin": "2026-12-17T13:22:00.687Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1282,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/enlace-cambiador-zaragoza",
+        "identificador": "esquema",
+        "t": 2020,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/enlace-cambiador-zaragoza:bif-cambiador-zaragoza:cambiador-zaragoza-delicias",
+        "identificador": "lista-servicios",
+        "t": 4778,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/enlace-cambiador-zaragoza:cambiador-zaragoza-delicias:aguja-cim-zaragoza",
+        "identificador": "lista-servicios",
+        "t": 3336,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/lleida-pirineus/tudela-de-navarra",
+        "identificador": "recorrido",
+        "t": 801,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/tudela-de-navarra/lleida-pirineus",
+        "identificador": "recorrido",
+        "t": 1044,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/enlace-cambiador-zaragoza:bif-cambiador-zaragoza:cambiador-zaragoza-delicias/cierre/2026-12-18/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 4692,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 2,
+      "tiles.openfreemap.org net::ERR_ABORTED": 6
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 58
+  }
+}

@@ -1,0 +1,559 @@
+{
+  "commit": "cc4cc89e6864057b4b45e913f56d607375aa80a5",
+  "base": "https://oniel.vercel.app/data/",
+  "ficheros": [
+    {
+      "ruta": "coverage.json",
+      "consulta": "2026-12-17T14:20:01+01:00",
+      "bytes": 514998,
+      "sha256": "9e3d2663125abb552b4bf848fa48b2e39bd2160fcf7154cb15790775b9292228",
+      "coincide": true
+    },
+    {
+      "ruta": "index.json",
+      "consulta": "2026-12-17T14:20:02+01:00",
+      "bytes": 1109190,
+      "sha256": "563d0f974f847e79a6c73a5aa87fcea5ec285a76d419fc17275952fd949c3d74",
+      "coincide": true
+    },
+    {
+      "ruta": "alternatives.json",
+      "consulta": "2026-12-17T14:20:03+01:00",
+      "bytes": 1931755,
+      "sha256": "725b69cc2438263fa48b53c50642b2b74e63cd6d4358332ed552fdfda4ea17e7",
+      "coincide": true
+    },
+    {
+      "ruta": "lines/lav-madrid-sevilla.json",
+      "consulta": "2026-12-17T14:20:02+01:00",
+      "bytes": 107665,
+      "sha256": "db7de5a65c7cba1f9160d7cb8ecd9df4a274dc0a8226f198c5c7dcc5c419d244",
+      "coincide": true
+    },
+    {
+      "ruta": "lines/convencional-madrid-alcazar-cordoba.json",
+      "consulta": "2026-12-17T14:20:03+01:00",
+      "bytes": 149137,
+      "sha256": "957dc34362e9530b8635bc834560c3156b2c90e01b0d46ba66e357460e5589e8",
+      "coincide": true
+    },
+    {
+      "ruta": "lines/manzanares-ciudad-real.json",
+      "consulta": "2026-12-17T14:20:02+01:00",
+      "bytes": 14495,
+      "sha256": "1a5dc032cad636ed29eb2fdcda1d4e7584e42d5c2abe739fbf0500fd7646a8c6",
+      "coincide": true
+    },
+    {
+      "ruta": "lines/espeluy-jaen.json",
+      "consulta": "2026-12-17T14:20:03+01:00",
+      "bytes": 20837,
+      "sha256": "1e26f58af864dfae52f556672b99b37c2d6e743f3ae94bb85d346599cc689a28",
+      "coincide": true
+    },
+    {
+      "ruta": "lines/linares-baeza-moreda-granada.json",
+      "consulta": "2026-12-17T14:20:04+01:00",
+      "bytes": 60436,
+      "sha256": "f018ef1d3c2bea3281d5667a7431ba17894f63a9633f1515a40e4308ff9e1c71",
+      "coincide": true
+    },
+    {
+      "ruta": "lines/alcazar-albacete.json",
+      "consulta": "2026-12-17T14:20:04+01:00",
+      "bytes": 60788,
+      "sha256": "480516cc596ae084cad3f974e58ece666c6959ed7f56df4759c07c58f5cf1fec",
+      "coincide": true
+    },
+    {
+      "ruta": "lines/lav-cordoba-malaga.json",
+      "consulta": "2026-12-17T14:20:04+01:00",
+      "bytes": 42601,
+      "sha256": "6d36123e026c7b28cbd9bb6815c62f7cead5905baf5b3e757c3196f1a3fe8f9a",
+      "coincide": true
+    },
+    {
+      "ruta": "lines/lav-antequera-granada.json",
+      "consulta": "2026-12-17T14:20:04+01:00",
+      "bytes": 48434,
+      "sha256": "4623114db8c4da62cb6e422c4a7e48da6a97909212dee17de383dc63a1eda059",
+      "coincide": true
+    },
+    {
+      "ruta": "lines/lav-madrid-barcelona.json",
+      "consulta": "2026-12-17T14:20:04+01:00",
+      "bytes": 140845,
+      "sha256": "ea147a91fdec91ce65d2de27f725b1d689d073b1f9d8f007e8ccf655489a48cc",
+      "coincide": true
+    },
+    {
+      "ruta": "lines/lav-madrid-valencia.json",
+      "consulta": "2026-12-17T14:20:04+01:00",
+      "bytes": 88687,
+      "sha256": "36924339b43c2f537bc0e9f6d72f41aac013f8c6300374b9ce4673e009ed1cf8",
+      "coincide": true
+    },
+    {
+      "ruta": "lines/baipas-zaragoza.json",
+      "consulta": "2026-12-17T14:20:04+01:00",
+      "bytes": 8134,
+      "sha256": "c222384191a2bdf71ac8c48fd68c8bb2274da9dffafd6e1762e46357a6eb890e",
+      "coincide": true
+    },
+    {
+      "ruta": "lines/baipas-lleida.json",
+      "consulta": "2026-12-17T14:20:04+01:00",
+      "bytes": 6581,
+      "sha256": "ca1f18513ae8eea73cc6927647164fd3849856c51d897456370ce28265b411dc",
+      "coincide": true
+    },
+    {
+      "ruta": "lines/lav-albacete-alicante.json",
+      "consulta": "2026-12-17T14:20:04+01:00",
+      "bytes": 66987,
+      "sha256": "d4bc4460a2476e42adece7a1f315a44afb74f75459d0412ccb5df76277204bbb",
+      "coincide": true
+    },
+    {
+      "ruta": "lines/lav-monforte-murcia.json",
+      "consulta": "2026-12-17T14:20:04+01:00",
+      "bytes": 40425,
+      "sha256": "330acf7befea12f009cee37eb167bd74cd774b0faac76679655a5151fce8c240",
+      "coincide": true
+    },
+    {
+      "ruta": "lines/valencia-castello-tarragona.json",
+      "consulta": "2026-12-17T14:20:05+01:00",
+      "bytes": 131872,
+      "sha256": "6039ba62a610b80f737846aa301b998b6fb5b77b7d501ad103754ad19334c4cc",
+      "coincide": true
+    },
+    {
+      "ruta": "lines/enlace-monforte-del-cid.json",
+      "consulta": "2026-12-17T14:20:05+01:00",
+      "bytes": 5833,
+      "sha256": "b75152860ab15a88cec5d9ea958179657b6ae790f17ba802bbb2bd1460b8d4f3",
+      "coincide": true
+    },
+    {
+      "ruta": "lines/lav-madrid-valladolid.json",
+      "consulta": "2026-12-17T14:20:05+01:00",
+      "bytes": 35392,
+      "sha256": "341a8d6408f027e92e14cb53ec61ba4ccefa4ff40cfb450684a245a0a55716e2",
+      "coincide": true
+    },
+    {
+      "ruta": "lines/madrid-plasencia.json",
+      "consulta": "2026-12-17T14:20:05+01:00",
+      "bytes": 65368,
+      "sha256": "a320fa0743a266f314018e33c8af14008b456fa635625ae3794feda451550d5a",
+      "coincide": true
+    },
+    {
+      "ruta": "lines/lav-plasencia-badajoz.json",
+      "consulta": "2026-12-17T14:20:05+01:00",
+      "bytes": 69724,
+      "sha256": "80e476887aec7dfc3e609fd680ffaecd63155062d40b6af9cecd3c88650bcd2c",
+      "coincide": true
+    },
+    {
+      "ruta": "lines/ramal-merida.json",
+      "consulta": "2026-12-17T14:20:05+01:00",
+      "bytes": 10813,
+      "sha256": "02cf7e352cd4858436d221b514352b91e0dc9f0cace1d47ea690ce836679f905",
+      "coincide": true
+    },
+    {
+      "ruta": "lines/monfrague-caceres.json",
+      "consulta": "2026-12-17T14:20:05+01:00",
+      "bytes": 26867,
+      "sha256": "24a8a706c9c5bef7ef4b2a0d63d82e21b48766cede85e282e8e8b60c4fde78de",
+      "coincide": true
+    },
+    {
+      "ruta": "lines/lav-valladolid-leon.json",
+      "consulta": "2026-12-17T14:20:05+01:00",
+      "bytes": 47420,
+      "sha256": "eeadbcd4850063d560a78ac142b07b2ecba9e9eb5e7ef8eac1dd16edf6e10370",
+      "coincide": true
+    },
+    {
+      "ruta": "lines/lav-olmedo-ourense.json",
+      "consulta": "2026-12-17T14:20:05+01:00",
+      "bytes": 97826,
+      "sha256": "6bb78003057d66f5e7ba95b48a581cf8f6033584a4e45fce86e5164246bde6fb",
+      "coincide": true
+    },
+    {
+      "ruta": "lines/lav-venta-de-banos-burgos.json",
+      "consulta": "2026-12-17T14:20:05+01:00",
+      "bytes": 27877,
+      "sha256": "578937b54896b3841ea220bff3e070ba4af0f38be71ddbe28b4bfca706282b05",
+      "coincide": true
+    },
+    {
+      "ruta": "lines/leon-oviedo-gijon.json",
+      "consulta": "2026-12-17T14:20:06+01:00",
+      "bytes": 66726,
+      "sha256": "b8e32b29bca50434ba4f9aed39d181bb840515bc77daff24309a71d3618c1afd",
+      "coincide": true
+    },
+    {
+      "ruta": "lines/burgos-miranda-vitoria.json",
+      "consulta": "2026-12-17T14:20:06+01:00",
+      "bytes": 56583,
+      "sha256": "ecd8842812113edd5218cc49e87fba585aa818c5cd3d3517ff1b9e5a4f5de3fb",
+      "coincide": true
+    },
+    {
+      "ruta": "lines/lav-ourense-santiago.json",
+      "consulta": "2026-12-17T14:20:06+01:00",
+      "bytes": 27863,
+      "sha256": "fa6b8ebe25613ef1f05f2d992524da98037ab8276341092b1efa217fa26d7fbc",
+      "coincide": true
+    },
+    {
+      "ruta": "lines/eje-atlantico.json",
+      "consulta": "2026-12-17T14:20:06+01:00",
+      "bytes": 82406,
+      "sha256": "d0e588a05a598a4f8a4a512f520f77c24dd293473bc976fa6ed743f7777e58a3",
+      "coincide": true
+    },
+    {
+      "ruta": "lines/sevilla-cadiz.json",
+      "consulta": "2026-12-17T14:20:06+01:00",
+      "bytes": 64123,
+      "sha256": "f842ce3ef4a9c825f16ae4425e03387d39944fb8b03035300542cb895b220088",
+      "coincide": true
+    },
+    {
+      "ruta": "lines/lav-barcelona-figueres.json",
+      "consulta": "2026-12-17T14:20:06+01:00",
+      "bytes": 43624,
+      "sha256": "e233a850415b86c06a823276e09bed1177e584a1653aad221506a0ba69c00a4a",
+      "coincide": true
+    },
+    {
+      "ruta": "lines/lav-la-sagra-toledo.json",
+      "consulta": "2026-12-17T14:20:06+01:00",
+      "bytes": 8210,
+      "sha256": "46d2b168a908f1efa09ea992c00d0110e9637e39e65ca4d52e976a0011e0839c",
+      "coincide": true
+    },
+    {
+      "ruta": "lines/lav-zaragoza-huesca.json",
+      "consulta": "2026-12-17T14:20:06+01:00",
+      "bytes": 56981,
+      "sha256": "54c58aaea0cbb989935f8e6bf79d1e7c2a8649bc86c99b7994a37046c97b2b30",
+      "coincide": true
+    },
+    {
+      "ruta": "lines/barcelona-girona-portbou.json",
+      "consulta": "2026-12-17T14:20:06+01:00",
+      "bytes": 102397,
+      "sha256": "e0aba3e7eb1df0516c2ee7641d828d5473b86cac9f38502f6c23ee6a619c4716",
+      "coincide": true
+    },
+    {
+      "ruta": "lines/tarragona-barcelona.json",
+      "consulta": "2026-12-17T14:20:06+01:00",
+      "bytes": 47504,
+      "sha256": "c3987d5ea93c403ec6907db4373f59aad45aaced37ec26e0094699921d4cc47b",
+      "coincide": true
+    },
+    {
+      "ruta": "lines/valencia-xativa-alicante.json",
+      "consulta": "2026-12-17T14:20:07+01:00",
+      "bytes": 101252,
+      "sha256": "fe85b7857d89bde0e2eec7264205893cc2e696c521f886b7e0ec3ddc40f019a5",
+      "coincide": true
+    },
+    {
+      "ruta": "lines/madrid-avila-valladolid.json",
+      "consulta": "2026-12-17T14:20:07+01:00",
+      "bytes": 143781,
+      "sha256": "418aa1113a68b0a6cc1c6caf3a3086603105dfd2156bcf62771694c377dd1387",
+      "coincide": true
+    },
+    {
+      "ruta": "lines/palencia-santander.json",
+      "consulta": "2026-12-17T14:20:07+01:00",
+      "bytes": 122564,
+      "sha256": "739ddd42ddacd15b1e94f5b0b5e9d0f2f1e7ab70a85155a51217cc8b7f7171ea",
+      "coincide": true
+    },
+    {
+      "ruta": "lines/zaragoza-castejon-logrono.json",
+      "consulta": "2026-12-17T14:20:07+01:00",
+      "bytes": 69453,
+      "sha256": "43adadde8e10dcb3a3a1316087f96f3dabfaf2189b0db115320229bdd52ab92c",
+      "coincide": true
+    },
+    {
+      "ruta": "lines/castejon-pamplona.json",
+      "consulta": "2026-12-17T14:20:07+01:00",
+      "bytes": 30285,
+      "sha256": "6df22fee177c29a3a6bc86914c41b06f2fc7560898e6d02950a4c55b9f2b9704",
+      "coincide": true
+    },
+    {
+      "ruta": "lines/miranda-bilbao.json",
+      "consulta": "2026-12-17T14:20:07+01:00",
+      "bytes": 83005,
+      "sha256": "fd36deeb5b35907ac1fa4e633d62aea288a68da7f431bc9f6d96f3805914c877",
+      "coincide": true
+    },
+    {
+      "ruta": "lines/sevilla-huelva.json",
+      "consulta": "2026-12-17T14:20:07+01:00",
+      "bytes": 52953,
+      "sha256": "67f7a76e908c8ec55ef600ff94acae3db12b32ae5ce3d42975d87682e73aeed4",
+      "coincide": true
+    },
+    {
+      "ruta": "lines/enlace-soto-de-cerrato.json",
+      "consulta": "2026-12-17T14:20:07+01:00",
+      "bytes": 6836,
+      "sha256": "78e1ffbfd8ae5a96089121e204bc59972f7e46a8e25db324d91542bae3989244",
+      "coincide": true
+    },
+    {
+      "ruta": "lines/enlace-aljucen-la-garrovilla.json",
+      "consulta": "2026-12-17T14:20:07+01:00",
+      "bytes": 7185,
+      "sha256": "2d31e620c205b87f9e692808d0fb1997d6977cc1dde64d549a2539d9c5f6345d",
+      "coincide": true
+    },
+    {
+      "ruta": "lines/enlace-atocha-chamartin.json",
+      "consulta": "2026-12-17T14:20:07+01:00",
+      "bytes": 13337,
+      "sha256": "d88b95feb68235c8f3f46cb26257ec94c2c3994c50ea2de959c966e23166327d",
+      "coincide": true
+    },
+    {
+      "ruta": "lines/vitoria-irun.json",
+      "consulta": "2026-12-17T14:20:07+01:00",
+      "bytes": 112391,
+      "sha256": "462bbc2d5c96ac71eda14396f044de94ef6ea8b5abc734fadcdda8799e499d0f",
+      "coincide": true
+    },
+    {
+      "ruta": "lines/enlace-la-encina-caudete.json",
+      "consulta": "2026-12-17T14:20:07+01:00",
+      "bytes": 6827,
+      "sha256": "62b1ab18e0d37d03c9426c639e9d9dadd2e2a57a389d0dd4460ba5f202c5109f",
+      "coincide": true
+    },
+    {
+      "ruta": "lines/enlace-principe-pio-pinar.json",
+      "consulta": "2026-12-17T14:20:08+01:00",
+      "bytes": 44184,
+      "sha256": "2e256911f7238d9d906d37754e630a019e600588b45ee71eff4e59ed341a2996",
+      "coincide": true
+    },
+    {
+      "ruta": "lines/avila-salamanca.json",
+      "consulta": "2026-12-17T14:20:08+01:00",
+      "bytes": 75408,
+      "sha256": "eafea8e8aabca801d7dc40439a1486252ccda67985c20d79b0bf07e23e187b66",
+      "coincide": true
+    },
+    {
+      "ruta": "lines/medina-del-campo-salamanca.json",
+      "consulta": "2026-12-17T14:20:08+01:00",
+      "bytes": 47706,
+      "sha256": "5866168e4493f169cff8e24d96fcac5cc2486064273e5ecd0b9d82753f2b6747",
+      "coincide": true
+    },
+    {
+      "ruta": "lines/enlace-medina-av-salamanca.json",
+      "consulta": "2026-12-17T14:20:08+01:00",
+      "bytes": 10440,
+      "sha256": "4f9f7f65ca9e090de0c97ae8c1d2db0f64801e07e00c87deb63115854774d67b",
+      "coincide": true
+    },
+    {
+      "ruta": "lines/logrono-miranda.json",
+      "consulta": "2026-12-17T14:20:08+01:00",
+      "bytes": 36345,
+      "sha256": "e05ab9e5f5b10d42fc7d2bb25547ffc052b09b5db087446d7c763bde325dfa3b",
+      "coincide": true
+    },
+    {
+      "ruta": "lines/enlace-el-chaparral-arroyo-de-la-herrera.json",
+      "consulta": "2026-12-17T14:20:08+01:00",
+      "bytes": 6429,
+      "sha256": "9ff5e2f66dd1c391a8158de2c455af89f534748805300a0ae33b120d97342e92",
+      "coincide": true
+    },
+    {
+      "ruta": "lines/enlace-gobantes-bobadilla.json",
+      "consulta": "2026-12-17T14:20:08+01:00",
+      "bytes": 6545,
+      "sha256": "dcc5aa52111e4951dfac17e5a31b58301afa3c316b05d6ce4d242ae2984b67dc",
+      "coincide": true
+    },
+    {
+      "ruta": "lines/enlace-conxo.json",
+      "consulta": "2026-12-17T14:20:08+01:00",
+      "bytes": 5308,
+      "sha256": "1d8f8288d19f08a81355fea4f56d1338019c3487a9bf95b6754d7894354e4a80",
+      "coincide": true
+    },
+    {
+      "ruta": "lines/pamplona-altsasu.json",
+      "consulta": "2026-12-17T14:20:08+01:00",
+      "bytes": 22496,
+      "sha256": "16f1adae4252d8ff31be38665dc2c7f61bffa877dec3312a30bcfe16b6c9f35e",
+      "coincide": true
+    },
+    {
+      "ruta": "lines/enlace-altsasu-vitoria.json",
+      "consulta": "2026-12-17T14:20:09+01:00",
+      "bytes": 4610,
+      "sha256": "ccfd0da4866e8b64160b1758bc69f46c42f2cdb9dcea6859ad350c70e7acd18d",
+      "coincide": true
+    },
+    {
+      "ruta": "lines/llers-frontera-pertus.json",
+      "consulta": "2026-12-17T14:20:09+01:00",
+      "bytes": 9863,
+      "sha256": "f4202d45752c09e0a239e3c4dd4731d75ed5c7d21ca1643b6d9ae51ce440cf7f",
+      "coincide": true
+    },
+    {
+      "ruta": "lines/tortosa-l-aldea.json",
+      "consulta": "2026-12-17T14:20:09+01:00",
+      "bytes": 13725,
+      "sha256": "0e5f08034e768035d07b2f86ff99e128d5e1488af64a4ac016220f49076e6878",
+      "coincide": true
+    },
+    {
+      "ruta": "lines/salou-tarragona.json",
+      "consulta": "2026-12-17T14:20:09+01:00",
+      "bytes": 10798,
+      "sha256": "57695c02d4f2714e7bf77793b5a80d75a073765dc36c2cd399c72ef7772acf0e",
+      "coincide": true
+    },
+    {
+      "ruta": "lines/portbou-iberico.json",
+      "consulta": "2026-12-17T14:20:09+01:00",
+      "bytes": 5306,
+      "sha256": "518173b025e655250de09d8a42c9d9ce2ff885f513a7b2165641a431289407f9",
+      "coincide": true
+    },
+    {
+      "ruta": "lines/portbou-estandar.json",
+      "consulta": "2026-12-17T14:20:09+01:00",
+      "bytes": 5344,
+      "sha256": "3ee716b166685640082bad3d7d13d599a6009864f78e9b870e9dc5d5d21900b0",
+      "coincide": true
+    },
+    {
+      "ruta": "lines/lleida-la-pobla.json",
+      "consulta": "2026-12-17T14:20:09+01:00",
+      "bytes": 63099,
+      "sha256": "c4e6e65d2bdc80b5edb461130732f56d01d6e422ded02c8120b7cb7d982fa70f",
+      "coincide": true
+    },
+    {
+      "ruta": "lines/badajoz-elvas.json",
+      "consulta": "2026-12-17T14:20:09+01:00",
+      "bytes": 5293,
+      "sha256": "528b792c0756a5b017a915ac3e30bb9e17fcfadb6d5b45368dfedea987b2f619",
+      "coincide": true
+    },
+    {
+      "ruta": "lines/enlace-blancales-yeles.json",
+      "consulta": "2026-12-17T14:20:09+01:00",
+      "bytes": 7902,
+      "sha256": "1b91b45c12df9d8a48fd6a149c69335009e083f897c593032858e648dcf15a1d",
+      "coincide": true
+    },
+    {
+      "ruta": "lines/barcelona-sants-franca.json",
+      "consulta": "2026-12-17T14:20:09+01:00",
+      "bytes": 14853,
+      "sha256": "8c7a0b6e98a445bbd1c574e5f4b3def9f21be9dd164992d90a4c06c50f1d1f43",
+      "coincide": true
+    },
+    {
+      "ruta": "lines/sant-vicenc-vilafranca.json",
+      "consulta": "2026-12-17T14:20:09+01:00",
+      "bytes": 115284,
+      "sha256": "a82d5a19cfbfbd2a7906fa4434726109dbdec1328ec541df0f4f93edfd00c0bb",
+      "coincide": true
+    },
+    {
+      "ruta": "lines/hospitalet-sants.json",
+      "consulta": "2026-12-17T14:20:09+01:00",
+      "bytes": 10390,
+      "sha256": "eee9653e7114907db0b7e473704db8f3ad91f8e413f103ddb0ce3f9f5fda9d7d",
+      "coincide": true
+    },
+    {
+      "ruta": "lines/enlace-perales-del-rio.json",
+      "consulta": "2026-12-17T14:20:09+01:00",
+      "bytes": 5452,
+      "sha256": "923bbbac57b10dd9cb14fdd4a53e711665f88cca6545c750c7d83b3cf18f4e37",
+      "coincide": true
+    },
+    {
+      "ruta": "lines/enlace-jesus-joaquin-sorolla.json",
+      "consulta": "2026-12-17T14:20:10+01:00",
+      "bytes": 7812,
+      "sha256": "ddbdd229564c5abfe64770b33b31bc095143f2d3b4278dac89c74645b9cff5a0",
+      "coincide": true
+    },
+    {
+      "ruta": "lines/lleida-valls-sant-vicenc.json",
+      "consulta": "2026-12-17T14:20:10+01:00",
+      "bytes": 131109,
+      "sha256": "d404e377ffd60bbf4a38c9d1630debbdb0d98a51a3218aa9fc6294457e247c05",
+      "coincide": true
+    },
+    {
+      "ruta": "lines/la-plana-reus.json",
+      "consulta": "2026-12-17T14:20:10+01:00",
+      "bytes": 25362,
+      "sha256": "72e8e6047da5dcc2350a270a0ba8ca494302120fc3a7a5c0f4d0ee6fd900e148",
+      "coincide": true
+    },
+    {
+      "ruta": "lines/reus-bif-vila-seca.json",
+      "consulta": "2026-12-17T14:20:10+01:00",
+      "bytes": 17038,
+      "sha256": "790e368890ff1e56ac0fc2b5599f7b4d777c4acd42297268fb5e7e60e0a359a9",
+      "coincide": true
+    },
+    {
+      "ruta": "lines/zaragoza-delicias-miraflores.json",
+      "consulta": "2026-12-17T14:20:10+01:00",
+      "bytes": 13550,
+      "sha256": "3cebb3d44cfc683487bb28eeee8748a60cfdec052d1988585815ff0b80042566",
+      "coincide": true
+    },
+    {
+      "ruta": "lines/miraflores-caspe-reus.json",
+      "consulta": "2026-12-17T14:20:10+01:00",
+      "bytes": 239204,
+      "sha256": "62ee6ee06adc31440056aba96936d47579af076025153f2d6ebca3b86ceef40d",
+      "coincide": true
+    },
+    {
+      "ruta": "lines/miraflores-tardienta-lleida.json",
+      "consulta": "2026-12-17T14:20:10+01:00",
+      "bytes": 188279,
+      "sha256": "203f8c66c7eeed006d1274a076d06c3785f6b95d10d4e175795d10113b997e7f",
+      "coincide": true
+    },
+    {
+      "ruta": "lines/enlace-cambiador-zaragoza.json",
+      "consulta": "2026-12-17T14:20:10+01:00",
+      "bytes": 9091,
+      "sha256": "c01042d44568ab729ecd760a32c08ea7df5c5105246c7f737df88212fe2d95a3",
+      "coincide": true
+    }
+  ]
+}

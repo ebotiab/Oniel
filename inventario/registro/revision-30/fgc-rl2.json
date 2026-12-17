@@ -1,0 +1,59 @@
+{
+  "consulta": {
+    "archivo": "registro/revision-30/fgc_rl2_2026-12-17_1409.zip",
+    "autor": "Ferrocarrils de la Generalitat de Catalunya",
+    "ficha": "https://dadesobertes.fgc.cat/api/explore/v2.1/catalog/datasets/gtfs_zip",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://www.fgc.cat/google/google_transit.zip",
+    "consulta": "2026-12-17T14:09:02+01:00",
+    "original_sha256": "1ee34c4aaa7c71635c6c4577ab55af3dde0d96d72ac410a4b815874bee9cdda3",
+    "sha256": "8f6fa92027569cb3e1dd9833c713c9bfe8cd9cbf9aff686d0e22cfcaae031d6e"
+  },
+  "origen_de_la_comparación": {
+    "archivo": "originales/fgc_2026-12-16_1608.zip",
+    "autor": "Ferrocarrils de la Generalitat de Catalunya",
+    "ficha": "https://dadesobertes.fgc.cat/api/explore/v2.1/catalog/datasets/gtfs_zip",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://www.fgc.cat/google/google_transit.zip",
+    "consulta": "2026-12-16T16:08:56+01:00",
+    "original_sha256": "d3bb49abb96ef2ff130ee8026b5e6ed229b3acfbb14e714a3a4a37984175e595",
+    "sha256": "b9880e9b8b42950d02e0c6a3a931ba24a1eb49cf46578d5edfc48ee1690c803d"
+  },
+  "comparación": {
+    "anterior": {
+      "desde": "2026-12-15",
+      "hasta": "2027-12-31",
+      "días": 382,
+      "trenes_día": 3240,
+      "sin_servicio": [],
+      "días_por_número_de_trenes": {
+        "4": 50,
+        "6": 70,
+        "10": 262
+      }
+    },
+    "vigente": {
+      "desde": "2026-12-16",
+      "hasta": "2027-12-31",
+      "días": 381,
+      "trenes_día": 3230,
+      "sin_servicio": [],
+      "días_por_número_de_trenes": {
+        "4": 50,
+        "6": 70,
+        "10": 261
+      }
+    },
+    "solapamiento": {
+      "desde": "2026-12-16",
+      "hasta": "2027-12-31",
+      "iguales": 3230,
+      "retirados": 0,
+      "añadidos": 0
+    }
+  },
+  "decisión": "La única fecha retirada es el 15 de diciembre. Se conserva la unión vigente de las dos ediciones del día 16 para mantener disponible el histórico desde el 10 de diciembre. Excluida la RL1 por su carácter de cercanías.",
+  "reproducción": "Recortar con recortar.extract para fgc. Usar rl2.read_days y rl2.compare con los dos archivos identificados en el registro."
+}
