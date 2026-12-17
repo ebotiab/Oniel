@@ -142,7 +142,7 @@ export function SegmentDetail({ notice, segment, network, sources, operators, re
             <p className="sobre">Si este tramo se cortara</p>
             <ul className="lista-grupos">
               {alternativa.groups.map((g) => (
-                <li key={`${g.from_node_id}>${g.to_node_id}>${g.length_km}`}>
+                <li key={`${g.from_node_id}>${g.to_node_id}>${g.line_ids.join('+')}>${g.length_km}`}>
                   {trenes(g.trains)} entre {g.from_name} y {g.to_name}:{' '}
                   {g.alternative ? (
                     <>

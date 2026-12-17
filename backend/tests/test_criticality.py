@@ -254,6 +254,49 @@ def test_corridor_of_a_train_that_leaves_a_terminus_by_a_link_stops_at_the_stati
     assert (start, [e.id for e in path]) == ("alicante-terminal", avant)
 
 
+@pytest.mark.parametrize(
+    ("first", "spurs", "last"),
+    [
+        (
+            "lav-valladolid-leon:aguja-cambiador-vilecha:bif-estadio-municipal",
+            ["lav-valladolid-leon:bif-estadio-municipal:leon"],
+            "enlace-cambiador-clasificacion:bif-estadio-municipal:cambiador-clasificacion",
+        ),
+        (
+            "palencia-leon:bif-rio-bernesga:bif-quintana",
+            [
+                "palencia-leon:bif-quintana:bif-clasificacion",
+                "palencia-leon:bif-clasificacion:entrada-leon",
+                "palencia-leon:entrada-leon:leon",
+            ],
+            "enlace-quintana-raneros:bif-quintana:rio-bernesga",
+        ),
+        (
+            "venta-de-banos-palencia:venta-de-banos:aguja-villalobon",
+            [
+                "venta-de-banos-palencia:aguja-villalobon:palencia-arroyo-de-villalobon",
+                "venta-de-banos-palencia:palencia-arroyo-de-villalobon:palencia",
+            ],
+            "ramal-magaz:aguja-villalobon:bif-villamuriel-de-cerrato",
+        ),
+    ],
+)
+def test_el_cambio_de_sentido_conserva_los_dos_brazos_y_la_visita_a_la_estacion(
+    graph: Graph, first: str, spurs: list[str], last: str
+) -> None:
+    sections = {first, *spurs, last}
+    target = [first, *spurs, *reversed(spurs), last]
+    for through in sections:
+        _, path = corridor(graph, sections, through, return_segments=frozenset(spurs))
+        assert [e.id for e in path] in (target, target[::-1])
+        # Con un regreso sin acreditar no se asigna la inversión al viaje.
+        for missing in spurs:
+            _, partial = corridor(
+                graph, sections, through, return_segments=frozenset(spurs) - {missing}
+            )
+            assert len(partial) < len(target)
+
+
 def test_shared_return_at_huesca_does_not_break_the_journey_at_the_junction(graph: Graph) -> None:
     first = "lav-zaragoza-huesca:tardienta:bif-hoya-de-huesca"
     shared = "lav-zaragoza-huesca:bif-hoya-de-huesca:huesca"
@@ -414,6 +457,9 @@ def test_snapshot_alternatives_add_up_with_the_counts_of_each_line(
         "palencia-leon",
         "enlace-cambiador-villamuriel",
         "enlace-cambiador-burgos",
+        "enlace-cambiador-vilecha",
+        "enlace-cambiador-clasificacion",
+        "enlace-quintana-raneros",
     ]
     coverage = _read("coverage.json")
     assert str(exported.date) == coverage["reference_date"]
@@ -531,7 +577,7 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     # la vía de Casetas sí admite trenes que pasan por el cambiador.
     # La línea convencional ofrece otro camino entre Valladolid y Burgos.
     # En los ramales de Palencia el rodeo depende de la parada anterior y de la siguiente.
-    assert (len(none), len(without)) == (208, 430)
+    assert (len(none), len(without)) == (210, 434)
     # La convencional ofrece un camino físico desde Calatayud, con el corte
     # del Jalón documentado. Los autobuses no son circulaciones por esa vía.
     jalon = [s for s in exported.segments if s.segment_id.startswith("guadalajara-casetas:")]
@@ -654,9 +700,12 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     for linea, esperados in (
         ("valladolid-burgos", [(52, 18)] + [(50, 16)] * 6 + [(5, 0)] + [(11, 0)] * 4),
         ("venta-de-banos-palencia", [(44, 15)] + [(53, 28)] * 2),
-        ("ramal-magaz", [(15, 6), (6, 6)]),
+        ("ramal-magaz", [(15, 0), (6, 0)]),
         ("enlace-cambiador-villamuriel", [(9, 0)] * 4),
         ("enlace-cambiador-burgos", [(16, 2)] * 4),
+        ("enlace-cambiador-vilecha", [(12, 0)] * 2),
+        ("enlace-cambiador-clasificacion", [(8, 0)] * 2),
+        ("enlace-quintana-raneros", [(13, 13)] * 3),
     ):
         assert [
             (s.trains, s.without_alternative)
@@ -665,7 +714,7 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
         ] == esperados
     vitoria = [s for s in exported.segments if s.segment_id.startswith(f"{BURGOS_VITORIA}:")]
     assert [(s.trains, s.with_alternative) for s in vitoria] == (
-        [(13, 13)] + [(29, 15)] * 3 + [(33, 19)] + [(31, 23)] * 4
+        [(13, 13)] + [(29, 21)] * 3 + [(33, 25)] + [(31, 23)] * 4
     )
     for tramo in ("logrono:haro", "haro:aguja-haro-miranda"):
         assert _of(exported.segments, f"logrono-miranda:{tramo}").with_alternative == 4
@@ -743,6 +792,12 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     # El corredor de Pamplona da otro camino a las dos ofertas que usan Soto de Cerrato.
     soto = _of(exported.segments, "enlace-soto-de-cerrato:bif-soto-de-cerrato:aguja-soto-cerrato")
     assert (soto.trains, soto.with_alternative) == (2, 2)
+    (galicia,) = soto.groups
+    assert (galicia.from_node_id, galicia.to_node_id, galicia.length_km) == (
+        "barcelona-sants",
+        "quintana-raneros",
+        927.2,
+    )
     assert none["enlace-aljucen-la-garrovilla:aljucen:garrovilla-las-vegas"] == 16
     assert {k: n for k, n in none.items() if not k.startswith(apart)} == {
         "enlace-jesus-joaquin-sorolla:bif-jesus:cambio-tension-jesus": 4,
@@ -754,7 +809,9 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
         f"{CONV}:alcolea-de-cordoba:rabanales": 25,
         f"{CONV}:rabanales:cordoba": 44,
         "enlace-gobantes-bobadilla:bif-gobantes:bif-bobadilla": 6,
-        "ramal-magaz:bif-villamuriel-de-cerrato:magaz": 6,
+        "enlace-quintana-raneros:bif-quintana:rio-bernesga": 13,
+        "enlace-quintana-raneros:rio-bernesga:bif-leon": 13,
+        "enlace-quintana-raneros:bif-leon:quintana-raneros": 13,
         # Los tres tramos al sur de Gobantes son comunes a los trenes de Málaga.
         f"{LAV_MALAGA}:bif-gobantes:pb-alora": 63,
         f"{LAV_MALAGA}:pb-alora:paet-los-prados": 63,
@@ -770,9 +827,9 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
         *([(70, 51)] * 5),
     ]
     # De Chamartín a Pinar los doce pueden pasar por el Pasillo Verde.
-    # De Pinar a Ávila quedan siete con otro camino, cuatro más por León.
+    # Trece pueden desviarse, incluidos seis por Magaz con la inversión de Palencia.
     assert [(s.trains, s.without_alternative) for s in convencional[:-6]] == (
-        [(12, 0)] * 4 + [(43, 36)] * 4 + [(36, 29)] * 12
+        [(12, 0)] * 4 + [(43, 30)] * 4 + [(36, 23)] * 12
     )
     # desde que Albacete está unida a Madrid por dos caminos, el convencional por Alcázar de San
     # Juan y el de alta velocidad por Cuenca, cada uno es el otro camino del otro: los 13 trenes
@@ -933,7 +990,8 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     ]
     # y la de Valladolid a León, que la continúa: 51 trenes hasta la bifurcación Venta de Baños,
     # donde salen los 18 de Burgos; 35 de la bifurcación Cerrato a Palencia, con los 2 que llegan
-    # de Burgos, y 26 de Palencia a León
+    # de Burgos, y 26 de Palencia hasta la salida de Vilecha. Doce pasan a la
+    # vía ibérica. A los catorce restantes se suman dos desde Clasificación.
     leon = [s for s in exported.segments if s.segment_id.startswith(f"{LAV_LEON}:")]
     assert [(s.trains, s.without_alternative) for s in leon] == [
         (51, 0),
@@ -946,17 +1004,23 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
         (26, 0),
         (26, 0),
         (26, 0),
+        (14, 0),
+        (16, 0),
     ]
     assert all(set(s.by_operator) == {"renfe"} for s in leon)
     # De Palencia a León la LAV y la línea de Sahagún se ofrecen como caminos
     # físicos alternativos. El cálculo no promete un cambio de ancho en estación.
     sahagun = [s for s in exported.segments if s.segment_id.startswith("palencia-leon:")]
-    assert [(s.trains, s.without_alternative) for s in sahagun] == [(8, 0)] * 18
+    assert [(s.trains, s.without_alternative) for s in sahagun] == [(8, 0)] * 14 + [(20, 0)] * 2 + [
+        (33, 27)
+    ] + [(25, 14)] * 2
     par = next(
         g for g in sahagun[0].groups if g.from_node_id == "palencia" and g.to_node_id == "leon"
     )
     assert par.trains == 2 and par.alternative is not None
-    assert par.alternative.line_ids == [LAV_LEON]
+    # La alternativa pasa por Vilecha y vuelve a la vía ibérica antes de León.
+    assert par.alternative.line_ids == [LAV_LEON, "palencia-leon"]
+    assert par.alternative.length_km == 114.7
     # tampoco en la alta velocidad de Barcelona, que solo comparte con las demás la cabecera de
     # Madrid; los tres de Camp de Tarragona a Barcelona-Sants, que solo tenía ella, tienen otro
     # desde que está la línea de Tarragona a Barcelona por la costa

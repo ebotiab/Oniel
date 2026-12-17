@@ -117,6 +117,9 @@ class Settings(BaseSettings):
         "palencia-leon",
         "enlace-cambiador-villamuriel",
         "enlace-cambiador-burgos",
+        "enlace-cambiador-vilecha",
+        "enlace-cambiador-clasificacion",
+        "enlace-quintana-raneros",
     ]
 
 

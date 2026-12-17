@@ -223,9 +223,12 @@ def test_validate_reports_coverage_and_unregistered_sources(tmp_path: Path) -> N
             "valladolid-burgos": 12,
             "venta-de-banos-palencia": 3,
             "ramal-magaz": 2,
-            "palencia-leon": 18,
+            "palencia-leon": 19,
             "enlace-cambiador-villamuriel": 4,
             "enlace-cambiador-burgos": 4,
+            "enlace-cambiador-vilecha": 2,
+            "enlace-cambiador-clasificacion": 2,
+            "enlace-quintana-raneros": 3,
             "guadalajara-casetas": 35,
             "madrid-guadalajara": 6,
             "enlace-cambiador-zaragoza": 2,
@@ -255,9 +258,12 @@ def test_validate_reports_coverage_and_unregistered_sources(tmp_path: Path) -> N
             "valladolid-burgos": 12,
             "venta-de-banos-palencia": 3,
             "ramal-magaz": 2,
-            "palencia-leon": 18,
+            "palencia-leon": 19,
             "enlace-cambiador-villamuriel": 4,
             "enlace-cambiador-burgos": 4,
+            "enlace-cambiador-vilecha": 2,
+            "enlace-cambiador-clasificacion": 2,
+            "enlace-quintana-raneros": 3,
             "guadalajara-casetas": 35,
             "madrid-guadalajara": 6,
             "zaragoza-teruel-sagunt": 40,
@@ -288,9 +294,10 @@ def test_validate_reports_coverage_and_unregistered_sources(tmp_path: Path) -> N
             "valladolid-burgos": 12,
             "venta-de-banos-palencia": 3,
             "ramal-magaz": 2,
-            "palencia-leon": 17,
+            "palencia-leon": 18,
             "enlace-cambiador-villamuriel": 3,
             "enlace-cambiador-burgos": 2,
+            "enlace-quintana-raneros": 3,
             "guadalajara-casetas": 35,
             "madrid-guadalajara": 6,
             "lleida-valls-sant-vicenc": 18,
@@ -413,6 +420,20 @@ def test_every_segment_of_every_loaded_line_has_its_signalling_with_source_and_d
                             "mando": "ctc",
                         }[attribute]
                     )
+                    continue
+                leon = {
+                    "enlace-cambiador-vilecha": ("ertms_n2_asfa", {"504299528", "504299529"}),
+                    "enlace-cambiador-clasificacion": ("asfa", {"610526639", "610526640"}),
+                    "enlace-quintana-raneros": ("asfa", {"61887364"}),
+                }
+                if net.spec.line.id in leon:
+                    assert value.checked_on == dt.date(2026, 12, 17)
+                    if attribute == "proteccion_tren":
+                        proteccion, vias = leon[net.spec.line.id]
+                        assert value.value == proteccion
+                        assert value.source_id in {"osm-nudo-leon-" + v for v in vias}
+                    else:
+                        assert value.value == "sin_dato_publicado" and value.source_id == DR
                     continue
                 if net.spec.line.id == "enlace-cambiador-burgos":
                     assert value.checked_on == dt.date(2026, 12, 17)

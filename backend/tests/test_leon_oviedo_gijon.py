@@ -160,32 +160,43 @@ def test_it_starts_at_the_station_the_high_speed_line_ends_at(line: BuiltNetwork
     assert all("asturias" not in c.id for c in south.connections)
     # hacia el sur, las paradas llevan el camino por las líneas ya cargadas
     spec = line.spec
+    por_vilecha = [
+        ("palencia-leon", "leon"),
+        ("enlace-cambiador-vilecha", "aguja-iberica-vilecha"),
+        ("lav-valladolid-leon", "aguja-cambiador-vilecha"),
+    ]
     for stop_id in ("14100", "10600"):
         assert spec.stop_mappings[stop_id].exits == ["leon"]
-        assert [(v.line, v.node) for v in spec.stop_mappings[stop_id].via] == [
-            ("lav-valladolid-leon", "leon")
-        ]
+        assert [(v.line, v.node) for v in spec.stop_mappings[stop_id].via] == por_vilecha
     assert [(v.line, v.node) for v in spec.stop_mappings["17000"].via] == [
-        ("lav-valladolid-leon", "leon"),
+        *por_vilecha,
         ("lav-madrid-valladolid", "valladolid-campo-grande"),
     ]
     assert [(v.line, v.node) for v in spec.stop_mappings["60911"].via] == [
-        ("lav-valladolid-leon", "leon"),
+        *por_vilecha,
         ("lav-madrid-valladolid", "valladolid-campo-grande"),
         ("lav-madrid-valencia", "madrid-chamartin"),
         ("lav-albacete-alicante", "bif-albacete"),
     ]
     # y al revés: las estaciones de Asturias, desde las líneas por las que llegan sus trenes
     for stop_id in (LENA, MIERES, OVIEDO, GIJON):
-        assert [(v.line, v.node) for v in south.stop_mappings[stop_id].via] == [(LINE, "leon")]
+        hacia_asturias = [
+            ("enlace-cambiador-vilecha", "aguja-cambiador-vilecha"),
+            ("palencia-leon", "aguja-iberica-vilecha"),
+            (LINE, "leon"),
+        ]
+        assert [(v.line, v.node) for v in south.stop_mappings[stop_id].via] == hacia_asturias
         for path in (LAV_VALLADOLID_SPEC, LAV_VALENCIA_SPEC, LAV_ALICANTE_SPEC, LAV_MURCIA_SPEC):
             via = load_network_spec(path).stop_mappings[stop_id].via
-            assert [(v.line, v.node) for v in via][-2:] == [
+            assert [(v.line, v.node) for v in via][-4:] == [
                 ("lav-valladolid-leon", "valladolid-campo-grande"),
-                (LINE, "leon"),
+                *hacia_asturias,
             ]
     # Avilés no es un nodo de esta línea: sigue como salida sin camino
-    assert south.stop_mappings[AVILES].exits == ["leon"] and not south.stop_mappings[AVILES].via
+    assert (
+        south.stop_mappings[AVILES].exits == ["aguja-cambiador-vilecha"]
+        and not south.stop_mappings[AVILES].via
+    )
 
 
 def test_kilometre_points_restart_at_the_variant_and_at_pola_de_lena(line: BuiltNetwork) -> None:

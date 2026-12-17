@@ -1211,12 +1211,22 @@ def shortest_route(
         if steps is None:
             return None
     if not simple(steps):
-        # La búsqueda no impide repetir nodo. Si lo más corto que cumple las reglas lo repite (solo
-        # puede pasar junto al triángulo de un enlace), se recurre a la enumeración.
-        found = find_routes(
-            graph, from_node_id, to_node_id, scenario, max_changes=max_changes, max_ratio=None
+        # Al cerrar un brazo de un enlace, la vuelta más corta puede repetir un nudo.
+        # Entre los caminos simples basta el primero por longitud e identificadores.
+        # Acotar en la mejor distancia conserva los empates sin buscar doce variantes.
+        candidates = _walk(
+            g,
+            from_node_id,
+            lambda n: n == to_node_id,
+            lambda n: True,
+            lambda e: True,
+            max_changes,
+            destination=to_node_id,
+            ratio=1.0,
         )
-        return found[0] if found else None
+        if not candidates:
+            return None
+        steps = min(candidates, key=lambda path: (_raw_length(path), [e.id for e, _ in path]))
     return _route(g, from_node_id, steps)
 
 
@@ -1455,17 +1465,31 @@ def _passages(
             outgoing.append(index[entry])
         paths.append(outgoing)
     required = [-1] * len(paths) + [0]
-    changed = True
-    while changed:
-        changed = False
-        for state in reversed(range(len(paths))):
-            mask = -1
-            for target in paths[state]:
-                mask &= required[target]
-            mask |= bits[states[state][0]]
-            if required[state] != mask:
-                required[state] = mask
-                changed = True
+    # Una rama que solo puede llegar si vuelve por el nudo de partida no
+    # pertenece a ningún camino simple. Al excluirla puede hacerse forzoso
+    # otro nudo más atrás. El filtro solo se aplica tras estabilizar las máscaras.
+    while True:
+        changed = True
+        while changed:
+            changed = False
+            for state in reversed(range(len(paths))):
+                mask = -1
+                for target in paths[state]:
+                    mask &= required[target]
+                mask |= bits[states[state][0]]
+                if required[state] != mask:
+                    required[state] = mask
+                    changed = True
+        removed = False
+        for state, (node, _) in enumerate(states):
+            choices = paths[state]
+            viable = [target for target in choices if not required[target] & bits[node]]
+            if len(viable) != len(choices):
+                paths[state] = viable
+                removed = True
+        if not removed:
+            break
+        required = [-1] * len(paths) + [0]
     return _Passages(index, bits, required)
 
 

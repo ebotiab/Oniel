@@ -214,6 +214,17 @@ function nombrar(recorridos: Recorrido[], graph: Graph, lines: Map<string, LineS
       if (cambiador) r.titulo = `Por el ${cambiador.name.replace(/^Cambiador/, 'cambiador')}`
     }
   }
+  // Las mismas estaciones pueden tener dos accesos de distinto ancho.
+  // Cuando los nombres coinciden, se indica el cambiador que los distingue.
+  const titulos = recorridos.map((r) => r.titulo)
+  recorridos.forEach((r, i) => {
+    const iguales = recorridos.filter((_, j) => j !== i && titulos[i] === titulos[j])
+    if (!iguales.length) return
+    const cambio = r.route.node_ids.find((id) => graph.nodes.get(id)?.kind === 'cambiador'
+      && iguales.every((otro) => !otro.route.node_ids.includes(id)))
+    const nombre = cambio && graph.nodes.get(cambio)?.name
+    if (nombre) r.titulo = 'Por el ' + nombre.replace(/^Cambiador/, 'cambiador')
+  })
   // Dos recorridos con el mismo nombre se distinguen por el tipo de la línea que solo recorre uno.
   for (const r of recorridos) {
     const iguales = recorridos.filter((o) => o !== r && o.titulo === r.titulo)
@@ -345,7 +356,26 @@ export function compararRecorridos(
     alternativa: false,
     tramosClave: tramosClave(graph, route, segments, lines),
   })
-  const recorridos = found.slice(0, RECORRIDOS_A_LA_VISTA).map(presentar)
+  // En León se puede cambiar de ancho dos veces antes de llegar al andén.
+  // Al elegir tres opciones, una combinación así dejaría fuera la vía de
+  // Sahagún. Se conserva el camino más corto y se da prioridad a los que
+  // no encadenan dos cambiadores entre las mismas estaciones.
+  const dobleCambio = (route: Route): boolean => {
+    let cambio = false
+    for (const id of route.node_ids) {
+      const tipo = graph.nodes.get(id)?.kind
+      if (tipo === 'estacion') cambio = false
+      if (tipo !== 'cambiador') continue
+      if (cambio) return true
+      cambio = true
+    }
+    return false
+  }
+  const aplazados = new Set(found.slice(1).filter(dobleCambio))
+  const visibles = found.filter((r) => !aplazados.has(r)).slice(0, RECORRIDOS_A_LA_VISTA)
+  const huecos = RECORRIDOS_A_LA_VISTA - visibles.length
+  const elegidos = new Set([...visibles, ...[...aplazados].slice(0, huecos)])
+  const recorridos = found.filter((r) => elegidos.has(r)).map(presentar)
   let sinPaso = false
   if (recorridos[0]?.cortes.length) {
     let libre = recorridos.find((r) => r.cortes.length === 0)

@@ -64,28 +64,49 @@ class ServicePath:
     segment_ids: frozenset[str]
     #: Tramos compartidos por dos líneas que el tren vuelve a recorrer en sentido contrario.
     shared_returns: frozenset[str] = frozenset()
+    #: Tramos que el tren recorre dos veces en sentidos opuestos, incluidos los de un enlace.
+    return_segments: frozenset[str] = frozenset()
 
 
-def _shared_terminus(
-    graph: Graph, joined: dict[str, Edge], ends: list[str], shared_returns: frozenset[str]
-) -> tuple[str, Edge] | None:
-    """Una estación término al final de un tramo común recorrido en los dos sentidos."""
-    repeated = shared_returns.intersection(joined)
-    if len(ends) != 3 or len(repeated) != 1:
+def _station_visit(
+    graph: Graph,
+    joined: dict[str, Edge],
+    ends: list[str],
+    shared_returns: frozenset[str],
+    return_segments: frozenset[str],
+) -> tuple[str, str, list[Edge]] | None:
+    """Desvío de ida y vuelta desde una aguja a los andenes de una estación.
+
+    Solo se admite si la segunda pasada consta en todos los tramos y el acceso es
+    compartido en una estación término o los otros dos brazos tienen una inversión
+    documentada en ese nudo. Una mera bifurcación no da por hecha la maniobra.
+    """
+    repeated = (return_segments | shared_returns).intersection(joined)
+    if len(ends) != 3 or not repeated:
         return None
-    spur = joined[next(iter(repeated))]
-    terminal = next((n for n in ends if n in (spur.a, spur.b)), None)
-    if (
-        terminal is None
-        or graph.nodes[terminal].kind != "estacion"
-        or len(graph.edges_at(terminal)) != 1
-    ):
+    pending = [edge for key, edge in joined.items() if key in repeated]
+    terminals = [n for n in ends if any(n in (e.a, e.b) for e in pending)]
+    if len(terminals) != 1 or graph.nodes[terminals[0]].kind != "estacion":
         return None
-    # Si hay otra bifurcación, quitar este tramo no basta para tener un solo camino.
-    degree = Counter(n for edge in joined.values() if edge.id != spur.id for n in (edge.a, edge.b))
-    if degree[spur.other(terminal)] != 2 or any(d > 2 for d in degree.values()):
+    terminal = at = terminals[0]
+    back: list[Edge] = []
+    while pending:
+        options = [e for e in pending if at in (e.a, e.b)]
+        if len(options) != 1:
+            return None
+        edge = options[0]
+        pending.remove(edge)
+        back.append(edge)
+        at = edge.other(at)
+    main = [e for key, e in joined.items() if key not in repeated]
+    degree = Counter(n for e in main for n in (e.a, e.b))
+    if degree[at] != 2 or any(d > 2 for d in degree.values()):
         return None
-    return terminal, spur
+    arms = {e.id for e in main if at in (e.a, e.b)}
+    common = len(back) == 1 and back[0].id in shared_returns and len(graph.edges_at(terminal)) == 1
+    if not common and not any(arms == set(pair) for pair in graph.nodes[at].reversal_pairs):
+        return None
+    return terminal, at, [*reversed(back), *back]
 
 
 def corridor(
@@ -94,14 +115,15 @@ def corridor(
     through: str,
     *,
     shared_returns: frozenset[str] = frozenset(),
+    return_segments: frozenset[str] = frozenset(),
 ) -> tuple[str, list[Edge]]:
     """El recorrido seguido de un tren que contiene el tramo ``through``: su origen y sus tramos.
 
     De los tramos del tren se toman los que están unidos al tramo pedido (un tren que sale de las
     líneas cargadas y vuelve a entrar tiene dos trozos sueltos). Si forman un camino sin
     bifurcaciones, ese es el recorrido, del extremo que va antes en la red al otro. Si se bifurcan
-    por un enlace entre dos líneas, se prueba sin los tramos del enlace. Si se entra y sale por el
-    mismo tramo compartido de una estación término, se incluye la ida y vuelta. Si la bifurcación sigue
+    en una inversión acreditada, se añaden la ida y vuelta a la estación. Si se bifurcan
+    por un enlace entre dos líneas, se prueba sin los tramos del enlace. Si la bifurcación sigue
     sin resolverse, el recorrido se queda en el propio tramo.
     """
     asked = graph.edge(through)
@@ -135,20 +157,21 @@ def corridor(
         return joined, ends, len(ends) == 2 and all(d <= 2 for d in degree.values())
 
     joined, ends, simple = joined_to_asked(own)
+    # Antes de quitar enlaces: los de Clasificación y Quintana forman parte del
+    # trayecto del tren que vuelve por la misma vía desde la estación de León.
+    visit = None if simple else _station_visit(graph, joined, ends, shared_returns, return_segments)
+    if visit:
+        terminal, _, excursion = visit
+        ends.remove(terminal)
+        for spur in excursion:
+            joined.pop(spur.id, None)
+        simple = True
     if not simple and asked.line_id not in graph.link_of:
         # Un tren que entra en una estación término y sale de ella por un enlace (los de Madrid a
         # Murcia que paran en Alicante) pasa dos veces por el mismo tramo, y sus tramos se
         # bifurcan donde empieza el enlace. Su recorrido se toma sin el enlace: hasta la estación.
         without_links = {i: e for i, e in own.items() if e.line_id not in graph.link_of}
         joined, ends, simple = joined_to_asked(without_links)
-    # En Huesca hay tres extremos si se cuenta una sola vez el tramo de entrada.
-    # Cuando el tren vuelve por él, se visita la estación y se retoma el camino en el nudo.
-    spur: Edge | None = None
-    if not simple and (visit := _shared_terminus(graph, joined, ends, shared_returns)):
-        terminal, spur = visit
-        ends.remove(terminal)
-        del joined[spur.id]
-        simple = True
     if not simple:
         start = min((asked.a, asked.b), key=lambda n: order[n])
         return start, [asked]
@@ -160,8 +183,8 @@ def corridor(
         del left[edge.id]
         path.append(edge)
         at = edge.other(at)
-        if spur is not None and at in (spur.a, spur.b):
-            path.extend((spur, spur))
+        if visit is not None and at == visit[1]:
+            path.extend(visit[2])
     return ends[0], path
 
 
@@ -213,11 +236,13 @@ def segment_alternatives(
         # Trenes del tramo por recorrido: (origen, tramos en orden) → operadores, uno por tren.
         groups: dict[tuple[str, tuple[str, ...]], list[str]] = {}
         # Muchos trenes recorren los mismos tramos: el recorrido se saca una vez por cada conjunto.
-        corridors: dict[tuple[frozenset[str], frozenset[str]], tuple[str, tuple[str, ...]]] = {}
+        corridors: dict[
+            tuple[frozenset[str], frozenset[str], frozenset[str]], tuple[str, tuple[str, ...]]
+        ] = {}
         for service in services:
             if edge.id not in service.segment_ids:
                 continue
-            visits = (service.segment_ids, service.shared_returns)
+            visits = (service.segment_ids, service.shared_returns, service.return_segments)
             key = corridors.get(visits)
             if key is None:
                 start, path = corridor(
@@ -225,6 +250,7 @@ def segment_alternatives(
                     service.segment_ids,
                     edge.id,
                     shared_returns=service.shared_returns,
+                    return_segments=service.return_segments,
                 )
                 key = corridors[visits] = (start, tuple(e.id for e in path))
             groups.setdefault(key, []).append(service.operator_id)

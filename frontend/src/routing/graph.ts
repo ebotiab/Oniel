@@ -487,8 +487,79 @@ function walk(
     }
     if (first.size === MAX_ROUTES) bound = Math.max(...first.values()) + 1e-9
   }
+  // Si se encadenan muchos enlaces, una rama puede llevar a la meta solo a
+  // costa de volver al mismo nudo. Cada entrada tiene sus propios giros.
+  // Igual que en _passages del servidor, nos quedamos con los nudos que
+  // comparten todas las salidas hasta la meta.
+  const pasosForzosos = () => {
+    type Entrada = { nodo: string; salidas: Continuation[]; marca: bigint; pasos: bigint; destinos: Entrada[] }
+    const entradas = new Map<Continuation[], Entrada>()
+    const marcas = new Map<string, bigint>()
+    const entrada = (nodo: string, tramo?: Edge): Entrada => {
+      const salidas = continuations(nodo, tramo)
+      const previa = entradas.get(salidas)
+      if (previa) return previa
+      const marca = marcas.get(nodo) ?? 1n << BigInt(marcas.size)
+      marcas.set(nodo, marca)
+      const nueva: Entrada = { nodo, salidas, marca, pasos: -1n, destinos: [] }
+      entradas.set(salidas, nueva)
+      return nueva
+    }
+
+    entrada(start)
+    // El iterador incluye las entradas que se van descubriendo.
+    for (const actual of entradas.values()) {
+      if (actual.salidas.some(({ next }) => isGoal(next))) actual.pasos = actual.marca
+      for (const { next, steps } of actual.salidas) {
+        if (!isGoal(next)) actual.destinos.push(entrada(next, steps.at(-1)![0]))
+      }
+    }
+
+    const estados = [...entradas.values()].reverse()
+    const sinMetaDirecta = estados.filter((e) => e.pasos === -1n)
+    let quitar = true
+    while (quitar) {
+      for (const e of sinMetaDirecta) e.pasos = -1n
+      let cambio = true
+      while (cambio) {
+        cambio = false
+        for (const e of sinMetaDirecta) {
+          let comunes = -1n
+          for (const d of e.destinos) comunes &= d.pasos
+          const nuevos = comunes | e.marca
+          if (e.pasos !== nuevos) {
+            e.pasos = nuevos
+            cambio = true
+          }
+        }
+      }
+      // Solo después de estabilizar las marcas se descartan las vueltas
+      // obligadas. Una salida menos puede hacer que otro nudo sea forzoso.
+      quitar = false
+      for (const e of sinMetaDirecta) {
+        const viables = e.destinos.filter((d) => !(d.pasos & e.marca))
+        if (viables.length !== e.destinos.length) {
+          e.destinos = viables
+          quitar = true
+        }
+      }
+    }
+    return (salidas: Continuation[]) => {
+      const e = entradas.get(salidas)!
+      for (const v of visited) {
+        if (v !== e.nodo && (e.pasos & marcas.get(v)!)) return true
+      }
+      return false
+    }
+  }
+
+  let visitas = 0
+  let repite: ReturnType<typeof pasosForzosos> | undefined
   const visit = (node: string, previous: Edge | undefined, changes: number, km: number) => {
-    for (const { next, steps, changes: extra, length, minimum } of continuations(node, previous)) {
+    const opciones = continuations(node, previous)
+    if (++visitas === graph.nodes.size + 1) repite = pasosForzosos()
+    if (repite?.(opciones)) return
+    for (const { next, steps, changes: extra, length, minimum } of opciones) {
       if (km + minimum > bound) break
       const total = changes + extra
       if (visited.has(next) || (maxChanges !== null && total > maxChanges)) continue
