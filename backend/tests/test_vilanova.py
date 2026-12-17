@@ -1,0 +1,136 @@
+"""La oferta de Vilanova se confirma únicamente en los días cubiertos por los dos cuadros."""
+
+import datetime as dt
+import zipfile
+from collections import defaultdict
+
+import pytest
+from conftest import DATA_DIR, SOURCES
+from pydantic import ValidationError
+
+from oniel.gtfs.changes import keep_rail
+from oniel.gtfs.reader import (
+    GtfsStopTime,
+    GtfsTrip,
+    _rows,
+    expand_calendar,
+    parse_gtfs_time,
+    read_feed,
+)
+from oniel.network.spec import ConfirmedDeparture, TripChange, load_feeds
+
+FIRST = dt.date(2026, 12, 22)
+LAST = dt.date(2027, 1, 14)
+PLAN = {FIRST + dt.timedelta(days=i) for i in range(24)}
+
+
+def test_el_18098_es_el_mismo_tren_que_el_18096_desde_la_segunda_visita_a_l_aldea() -> None:
+    with zipfile.ZipFile(DATA_DIR / "raw/renfe/rodalies_2026-12-16.zip") as z:
+        dias = expand_calendar(_rows(z, "calendar.txt"), [])
+        ofertas = {
+            r["trip_id"]: r
+            for r in _rows(z, "trips.txt")
+            if r["trip_id"].endswith(("18096R16", "18098R16"))
+        }
+        llamadas: dict[str, list[tuple[str, int, int]]] = defaultdict(list)
+        for r in _rows(z, "stop_times.txt"):
+            if r["trip_id"] in ofertas:
+                llamadas[r["trip_id"]].append(
+                    (
+                        r["stop_id"],
+                        parse_gtfs_time(r["arrival_time"]),
+                        parse_gtfs_time(r["departure_time"]),
+                    )
+                )
+    fragmentos = {}
+    for id, oferta in ofertas.items():
+        if not id.endswith("18098R16"):
+            continue
+        anterior = id.removesuffix("18098R16") + "18096R16"
+        assert ofertas[anterior]["block_id"] == oferta["block_id"] != ""
+        assert ofertas[anterior]["service_id"] == oferta["service_id"]
+        assert llamadas[id][0] == llamadas[anterior][-1] == ("65402", 76380, 76440)
+        assert len(llamadas[id]) == 14
+        for day in dias[oferta["service_id"]]:
+            assert day not in fragmentos
+            fragmentos[day] = llamadas[id]
+    assert set(fragmentos) == PLAN
+    spec = next(
+        s
+        for s in load_feeds(SOURCES)
+        if s.retrieved_on == dt.date(2026, 12, 17) and s.operator_id == "renfe"
+    )
+    feed = read_feed(
+        DATA_DIR / spec.file, trip_changes=spec.trip_changes, active_from=spec.active_from
+    )
+    vistos = set()
+    for t in feed.trips.values():
+        assert t.train_number != "18098"
+        if t.train_number != "18096":
+            continue
+        stops = [s.stop_id for s in t.stop_times]
+        for d in feed.service_dates[t.service_id]:
+            assert d not in vistos
+            vistos.add(d)
+            if d < FIRST:
+                assert "71700" not in stops
+                continue
+            parada = t.stop_times[stops.index("71700")]
+            assert parada.arrival_s == 82860
+            if d > LAST:
+                assert parada.departure_s == 82860
+                assert stops.count("65402") == 1
+                continue
+            assert parada.departure_s == 82920
+            assert stops.count("65402") == 2 and stops[-14] == "65402"
+            assert [
+                (c.stop_id, c.arrival_s, c.departure_s) for c in t.stop_times[-14:]
+            ] == fragmentos[d]
+            assert all(s.pickup_type == 1 for s in t.stop_times[-3:])
+    assert vistos == {dt.date(2026, 12, 17) + dt.timedelta(days=i) for i in range(39)}
+
+
+def test_solo_se_mueve_la_salida_de_la_parada_y_el_dia_acreditados() -> None:
+    def tren() -> GtfsTrip:
+        calls = [
+            GtfsStopTime(i, n, t, t, 0, 0)
+            for i, (n, t) in enumerate([("a", 30), ("b", 60), ("c", 150)], 1)
+        ]
+        return GtfsTrip("x", "r", "s", "11", "Regional", calls)
+
+    def cambio(stop: str = "b", old: int = 60, value: int = 90) -> TripChange:
+        return TripChange(
+            source_id="horario",
+            trip_ids=["x"],
+            period=(FIRST, FIRST),
+            confirmed_departure=ConfirmedDeparture(
+                stop_id=stop, arrival_s=60, original_s=old, departure_s=value
+            ),
+        )
+
+    trips = {"x": tren()}
+    dates = {"s": {FIRST, LAST}}
+    keep_rail(trips, [cambio()], dates)
+    assert len(trips) == 2
+    for trip in trips.values():
+        dias = dates[trip.service_id]
+        assert len(dias) == 1
+        c = trip.stop_times[1]
+        assert (c.arrival_s, c.departure_s, c.pickup_type, c.drop_off_type) == (
+            60,
+            90 if FIRST in dias else 60,
+            0,
+            0,
+        )
+    assert dates["s"] == {FIRST, LAST}
+    for invalid in [cambio(stop="a"), cambio(stop="d"), cambio(old=61), cambio(value=151)]:
+        with pytest.raises(ValueError):
+            keep_rail({"x": tren()}, [invalid], {"s": {FIRST}})
+    with pytest.raises(ValueError, match="ningún día"):
+        keep_rail({"x": tren()}, [cambio()], {"s": {LAST}})
+    with pytest.raises(ValidationError):
+        cambio(value=59)
+    with pytest.raises(ValidationError):
+        TripChange(
+            source_id="horario", trip_ids=["x"], confirmed_departure=cambio().confirmed_departure
+        )
