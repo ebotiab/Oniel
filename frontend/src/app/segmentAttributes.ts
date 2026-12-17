@@ -58,6 +58,7 @@ const BLOQUEO: Record<string, ValorDicho> = {
   bau: { texto: 'Automático de vía única', termino: 'bloqueo-automatico' },
   bt: { texto: 'Telefónico', termino: 'bloqueo' },
   blau: { texto: 'De liberación automática en vía única', termino: 'bloqueo' },
+  blad: { texto: 'De liberación automática en vía doble', termino: 'bloqueo' },
   // un tramo que cambia de bloqueo donde Oniel no tiene nodo
   bab_bad: { texto: 'Automático: banalizado en una parte y de vía doble en otra', termino: 'bloqueo-automatico' },
   // la alta velocidad cambia de bloqueo a la entrada de Valencia: «BSL» es el de señalización lateral

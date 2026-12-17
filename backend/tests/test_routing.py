@@ -296,6 +296,7 @@ def test_graph_joins_the_lines_at_their_shared_nodes(graph: Graph, network: Red)
             + 39  # el acceso hasta la aguja de la CIM es el de la 200
             + 3  # Príncipe Pío a Atocha por el Pasillo Verde
             + 14  # Villalba a Segovia por Cercedilla
+            + 35  # Guadalajara a Casetas por el valle del Jalón
         )
     )
     # un nodo común a dos líneas es uno solo, con un kilómetro en cada una
@@ -1634,9 +1635,9 @@ def test_a_closed_station_stretch_is_saved_by_its_bypass_and_the_other_way_round
     graph: Graph,
 ) -> None:
     for segment_id, omitted in (
-        (f"{BCN}:bif-moncasi:bif-cambiador-zaragoza", 1237),
-        (f"{BCN}:zaragoza-delicias:bif-huesca", 2716),
-        (f"{BCN}:bif-huesca:bif-canal-imperial", 2716),
+        (f"{BCN}:bif-moncasi:bif-cambiador-zaragoza", 2643),
+        (f"{BCN}:zaragoza-delicias:bif-huesca", 3688),
+        (f"{BCN}:bif-huesca:bif-canal-imperial", 3688),
     ):
         found = closure_detours(graph, segment_id)
         # el baipás y, desde que la línea de València a Camp de Tarragona cierra un anillo, la
@@ -1647,6 +1648,19 @@ def test_a_closed_station_stretch_is_saved_by_its_bypass_and_the_other_way_round
         # Desde Vallecas se llega a València sin entrar en Madrid por la 068 y Torrejón.
         detour, *otros = found.detours
         if segment_id.startswith(f"{BCN}:bif-moncasi:"):
+            por_cambiador, por_casetas, *otros = otros
+            assert [
+                (d.route.from_node_id, d.route.to_node_id, d.route.length_km)
+                for d in (por_cambiador, por_casetas)
+            ] == [
+                ("calatayud", "bif-cambiador-zaragoza", 93.2),
+                ("calatayud", ZARAGOZA, 94.6),
+            ]
+            for opcion in (por_cambiador, por_casetas):
+                assert "casetas" in opcion.route.node_ids and "grisen" in opcion.route.node_ids
+                assert opcion.route.line_ids == ["guadalajara-casetas", "zaragoza-castejon-logrono"]
+            assert "cambiador-zaragoza-delicias" in por_cambiador.route.node_ids
+            assert "cambiador-zaragoza-delicias" not in por_casetas.route.node_ids
             assert any("almansa" in d.route.node_ids for d in otros)
         else:
             # Al este de Delicias hay seis rodeos por el túnel convencional.
@@ -1687,9 +1701,17 @@ def test_a_closed_station_stretch_is_saved_by_its_bypass_and_the_other_way_round
     (detour,) = closure_detours(graph, AROUND_LLEIDA).detours  # los del anillo se omiten
     assert (detour.route.length_km, detour.closed_line_length_km) == (16.2, 14.3)
     assert detour.route.line_ids == [BCN] and detour.route.via == ["Lleida-Pirineus"]
-    # Por Haro se llega al cambiador o al andén de ancho ibérico de Delicias.
+    # Las obras de la 200 se avisan al visitante. Si se cierra esa vía en
+    # el supuesto, reaparecen los rodeos por Haro hasta el cambiador o Delicias.
+    tramo = f"{BCN}:calatayud:cambiador-plasencia-de-jalon"
+    completos = closure_detours(graph, tramo)
+    assert [d.route.length_km for d in completos.detours[:2]] == [93.2, 94.6]
+    assert completos.omitted == 2642
+    obras = Scenario(closures=["guadalajara-casetas:calatayud:embid-de-jalon"])
+    sin_jalon = closure_detours(graph, tramo, obras)
+    assert sin_jalon.omitted == 1236
     via_perales, via_valencia, al_cambiador, via_recoletos, via_haro, por_chamartin, *_ = (
-        closure_detours(graph, f"{BCN}:calatayud:cambiador-plasencia-de-jalon").detours
+        sin_jalon.detours
     )
     assert (al_cambiador.route.from_node_id, al_cambiador.route.to_node_id) == (
         MADRID,

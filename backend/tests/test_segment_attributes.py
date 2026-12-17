@@ -219,6 +219,7 @@ def test_validate_reports_coverage_and_unregistered_sources(tmp_path: Path) -> N
         other = {
             "enlace-pasillo-verde": 3,
             "villalba-segovia": 14,
+            "guadalajara-casetas": 35,
             "enlace-cambiador-zaragoza": 2,
             "lav-antequera-granada": 3,
             "lav-monforte-murcia": 1,
@@ -242,6 +243,7 @@ def test_validate_reports_coverage_and_unregistered_sources(tmp_path: Path) -> N
         wired = {
             "enlace-pasillo-verde": 3,
             "villalba-segovia": 14,
+            "guadalajara-casetas": 35,
             "zaragoza-teruel-sagunt": 40,
             "canfranc-huesca": 1,
             "enlace-cambiador-zaragoza": 2,
@@ -266,6 +268,7 @@ def test_validate_reports_coverage_and_unregistered_sources(tmp_path: Path) -> N
         declared_speed = {
             "enlace-pasillo-verde": 3,
             "villalba-segovia": 14,
+            "guadalajara-casetas": 35,
             "lleida-valls-sant-vicenc": 18,
             "la-plana-reus": 3,
             "reus-bif-vila-seca": 1,
@@ -354,6 +357,14 @@ def test_every_segment_of_every_loaded_line_has_its_signalling_with_source_and_d
                     and segment.from_node.spec.kind == "cambiador"
                 ):
                     source = "fomento-puesta-servicio-188"
+                if net.spec.line.id == "guadalajara-casetas":
+                    assert value.checked_on == dt.date(2026, 12, 17)
+                    assert value.source_id == DR
+                    if attribute == "bloqueo":
+                        assert value.value in {"blad", "bad", "bau", "bab"}
+                    else:
+                        assert value.value == {"proteccion_tren": "asfa", "mando": "ctc"}[attribute]
+                    continue
                 if net.spec.line.id == "villalba-segovia":
                     assert value.checked_on == dt.date(2026, 12, 17)
                     assert value.source_id == DR

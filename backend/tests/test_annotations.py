@@ -49,6 +49,7 @@ SPECS = [
     TARRAGONA_BARCELONA_SPEC,
     DATA_DIR / "curated" / "lleida-valls-sant-vicenc.json",
     DATA_DIR / "curated" / "zaragoza-teruel-sagunt.json",
+    DATA_DIR / "curated" / "guadalajara-casetas.json",
 ]
 
 #: Una línea de juguete, con sus nodos en el orden del kilometraje.

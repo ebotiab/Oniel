@@ -1,0 +1,62 @@
+"""La línea 200 conserva la vía del Jalón y separa los dos planes por carretera."""
+
+from __future__ import annotations
+
+from conftest import DATA_DIR, SOURCES
+
+from oniel.gtfs.reader import read_feed
+from oniel.gtfs.regional import RegionalFiles
+from oniel.gtfs.trips import select_trips_for_spec
+from oniel.network.build import build_network
+from oniel.network.spec import load_feeds, load_network_spec
+
+
+def test_la_linea_del_jalon_se_une_a_la_del_ebro_en_casetas() -> None:
+    linea = load_network_spec(DATA_DIR / "curated/guadalajara-casetas.json")
+    red = build_network(linea, DATA_DIR)
+    assert len(red.segments) == 35
+    assert len(linea.stop_mappings) == 34
+    assert {"70200", "70302", "70600", "70706", "70800"} <= linea.stop_mappings.keys()
+    # Guadalajara-Yebes está en la línea de alta velocidad. La parada de Torralba,
+    # en la línea 202. La 200 comparte con ella la aguja de entrada.
+    assert "04007" not in linea.stop_mappings
+    assert "70400" not in linea.stop_mappings
+    assert [red.segments[j].to_node.spec.id for j in (7, 8, 19, 26, 32, 33, 34)] == [
+        "siguenza",
+        "aguja-torralba",
+        "calatayud",
+        "ricla-la-almunia",
+        "aguja-plasencia-de-jalon",
+        "grisen",
+        "casetas",
+    ]
+
+
+def test_los_planes_del_jalon_y_soria_se_acotan_a_cada_edicion() -> None:
+    linea = load_network_spec(DATA_DIR / "curated/guadalajara-casetas.json")
+    ediciones = {
+        "2026-11-08": (112, 58),
+        "2026-11-12": (92, 40),
+        "2026-11-17": (92, 40),
+        "2026-12-16": (147, 63),
+        "2026-12-17": (147, 63),
+    }
+    regionales = RegionalFiles()
+    for spec in load_feeds(SOURCES):
+        fecha = spec.retrieved_on.isoformat()
+        if spec.operator_id != "renfe" or fecha not in ediciones:
+            continue
+        cambios = {c.source_id: c for c in spec.trip_changes}
+        jalon = cambios["renfe-pat-jalon-2025-04"]
+        soria = cambios["renfe-pat-soria-2025-04"]
+        assert jalon.road == soria.road == "todo"
+        assert set(jalon.trip_ids).isdisjoint(soria.trip_ids)
+        assert (len(set(jalon.trip_ids)), len(set(soria.trip_ids))) == ediciones.pop(fecha)
+        viajes = read_feed(
+            DATA_DIR / spec.file,
+            trip_changes=spec.trip_changes,
+            active_from=spec.active_from,
+            regional_files=regionales,
+        )
+        assert not list(select_trips_for_spec(viajes, linea)), fecha
+    assert not ediciones

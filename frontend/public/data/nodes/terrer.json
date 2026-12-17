@@ -1,0 +1,1 @@
+{"node": {"id": "terrer", "name": "Terrer", "kind": "estacion", "rank": "secundario", "lon": -1.708371, "lat": 41.322078, "adif_code": "70505", "description": "Es la última parada antes de Calatayud viniendo de Ariza.", "details": {}, "line_id": "guadalajara-casetas", "km": 178.754, "reference_pk_km": null, "seq": 20}, "date": "2026-12-18", "calls": [], "destinations": []}

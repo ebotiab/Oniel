@@ -125,10 +125,9 @@ async def test_import_all_skips_when_nothing_changed(capfire: CaptureLogfire) ->
             + 426  # los de la línea de València a Alicante por Xàtiva que no estaban en otra
             + 475  # los de la línea de Madrid a Valladolid por Ávila que no estaban en otra
             + 20  # los regionales de Valladolid a Santander, que no estaban en otra
-            + 84  # los regionales de Zaragoza a Logroño, Pamplona, Vitoria y Calatayud y los de Logroño a Alfaro
+            + 61  # regionales del Ebro y Navarra sin el plan alternativo del Jalón
             + 4  # los Intercity de Miranda de Ebro a Bilbao
             + 42  # los regionales de Huelva que no se cuentan en otras líneas
-            + 12  # los regionales de Madrid-Chamartín a Sigüenza, que entran con el túnel de Atocha a Chamartín
             + 6  # los Intercity de Vitoria a San Sebastián que añade Vitoria–Irún
             + 10  # viajes de Albacete hacia Hellín
             + 19  # regresos de Cerbère a Portbou
