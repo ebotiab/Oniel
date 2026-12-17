@@ -292,6 +292,7 @@ def test_graph_joins_the_lines_at_their_shared_nodes(graph: Graph, network: Red)
             + 23  # de Zaragoza a Reus por Caspe
             + 15  # de Miraflores a Lleida por Monzón
             + 4  # dos tramos del cambiador y una división en cada acceso
+            + 17  # dieciséis de Canfranc y la división de la vía mixta en Hoya de Huesca
         )
     )
     # un nodo común a dos líneas es uno solo, con un kilómetro en cada una
@@ -316,6 +317,10 @@ def test_graph_joins_the_lines_at_their_shared_nodes(graph: Graph, network: Red)
         "zaragoza-delicias-miraflores",
         "miraflores-caspe-reus",
         "miraflores-tardienta-lleida",
+    }
+    assert Counter(e.line_id for e in graph.edges_at("bif-hoya-de-huesca")) == {
+        "lav-zaragoza-huesca": 2,
+        "canfranc-huesca": 1,
     }
     assert Counter(e.line_id for e in graph.edges_at("tardienta")) == {
         "miraflores-tardienta-lleida": 2,
@@ -676,13 +681,15 @@ def test_toledo_and_huesca_are_reached_by_their_branches(graph: Graph) -> None:
     monzon = "miraflores-tardienta-lleida"
     ramal = "lav-zaragoza-huesca"
     assert [r.line_ids for r in from_zaragoza] == [[tunel, monzon, ramal], [BCN, ramal]]
-    assert [r.node_ids[-2:] for r in from_zaragoza] == [["tardienta", "huesca"]] * 2
+    assert [r.node_ids[-3:] for r in from_zaragoza] == [
+        ["tardienta", "bif-hoya-de-huesca", "huesca"]
+    ] * 2
 
 
 def test_tardienta_solo_comparte_el_tramo_de_tres_carriles(graph: Graph) -> None:
     tunel = "zaragoza-delicias-miraflores"
     monzon = "miraflores-tardienta-lleida"
-    mixto = "lav-zaragoza-huesca:tardienta:huesca"
+    mixto = "lav-zaragoza-huesca:bif-hoya-de-huesca:huesca"
     for a, b in [(ZARAGOZA, "lleida-pirineus"), ("lleida-pirineus", ZARAGOZA)]:
         av, regional = find_routes(graph, a, b)
         assert (av.length_km, av.line_ids) == (140.1, [BCN])

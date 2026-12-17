@@ -129,7 +129,12 @@ def test_huesca_geometry_uses_the_five_sections_of_the_070(huesca: BuiltNetwork)
         "120700040",
         "120700055",
     ]
-    assert [n.spec.id for n in huesca.nodes] == ["bif-huesca", "tardienta", "huesca"]
+    assert [n.spec.id for n in huesca.nodes] == [
+        "bif-huesca",
+        "tardienta",
+        "bif-hoya-de-huesca",
+        "huesca",
+    ]
     assert all(n.offset_m < 50 for n in huesca.nodes)
     assert all(n.spec.reference_pk_km is None for n in huesca.nodes)
 
@@ -145,19 +150,21 @@ def test_huesca_hangs_from_the_barcelona_line_without_moving_the_junction(
     for stop_id in (TARDIENTA, HUESCA):
         via = barcelona.stop_mappings[stop_id].via
         assert [(v.line, v.node) for v in via] == [("lav-zaragoza-huesca", "bif-huesca")]
-    assert {c.id: c.node_id for c in huesca.spec.connections} == {
-        "huesca-canfranc": "huesca",
-    }
+    assert not huesca.spec.connections
+    canfranc = load_network_spec(HUESCA_SPEC.with_name("canfranc-huesca.json"))
+    assert [n.id for n in canfranc.nodes[-2:]] == ["bif-hoya-de-huesca", "huesca"]
+    assert canfranc.nodes[-1].segment_owner == huesca.spec.line.id
 
 
 def test_single_track_and_mixed_gauge_from_tardienta(huesca: BuiltNetwork) -> None:
     """Vía única en toda la línea; de ancho estándar hasta Tardienta y de tres carriles de allí a
     Huesca, compartida con los regionales de Canfranc."""
-    first, second = huesca.segments
-    assert first.tracks == 1 and second.tracks == 1
+    first, second, third = huesca.segments
+    assert all(s.tracks == 1 for s in huesca.segments)
     assert "gauge" not in first.attributes
-    assert second.attributes["gauge"].value == "mixto"
-    assert [first.max_speed_kmh, second.max_speed_kmh] == [200, 160]
+    for s in (second, third):
+        assert s.attributes["gauge"].value == "mixto"
+    assert [s.max_speed_kmh for s in huesca.segments] == [200, 160, 160]
     for segment in huesca.segments:
         assert segment.attributes["proteccion_tren"].value == "asfa"
         assert segment.attributes["bloqueo"].value == "blau"
@@ -181,14 +188,15 @@ def test_huesca_counts_the_ave_and_the_regional_trains_only_on_shared_track(
     for trip in trips:
         calls = _stops(trip)
         assert DELICIAS in calls
+        mixta = ["bif-hoya-de-huesca:huesca", "tardienta:bif-hoya-de-huesca"]
         if trip.product == "Regional":
             assert {"70806", "70807", "71100", TARDIENTA, HUESCA} <= set(calls)
-            assert _passes(trip, feed, huesca) == ["tardienta:huesca"]
+            assert _passes(trip, feed, huesca) == mixta
             continue
-        expected = ["bif-huesca:tardienta", "tardienta:huesca"]
+        expected = ["bif-huesca:tardienta", *mixta]
         if HUESCA not in calls:
             expected = expected[:1]
-        assert _passes(trip, feed, huesca) == expected, trip.train_number
+        assert _passes(trip, feed, huesca) == sorted(expected), trip.train_number
 
 
 def test_sources_are_registered() -> None:

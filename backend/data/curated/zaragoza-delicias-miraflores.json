@@ -443,51 +443,191 @@
     "74204": {
       "exits": [
         "zaragoza-miraflores"
+      ],
+      "via": [
+        {
+          "line": "miraflores-tardienta-lleida",
+          "node": "zaragoza-miraflores"
+        },
+        {
+          "line": "lav-zaragoza-huesca",
+          "node": "tardienta"
+        },
+        {
+          "line": "canfranc-huesca",
+          "node": "bif-hoya-de-huesca"
+        }
       ]
     },
     "74206": {
       "exits": [
         "zaragoza-miraflores"
+      ],
+      "via": [
+        {
+          "line": "miraflores-tardienta-lleida",
+          "node": "zaragoza-miraflores"
+        },
+        {
+          "line": "lav-zaragoza-huesca",
+          "node": "tardienta"
+        },
+        {
+          "line": "canfranc-huesca",
+          "node": "bif-hoya-de-huesca"
+        }
       ]
     },
     "74207": {
       "exits": [
         "zaragoza-miraflores"
+      ],
+      "via": [
+        {
+          "line": "miraflores-tardienta-lleida",
+          "node": "zaragoza-miraflores"
+        },
+        {
+          "line": "lav-zaragoza-huesca",
+          "node": "tardienta"
+        },
+        {
+          "line": "canfranc-huesca",
+          "node": "bif-hoya-de-huesca"
+        }
       ]
     },
     "74208": {
       "exits": [
         "zaragoza-miraflores"
+      ],
+      "via": [
+        {
+          "line": "miraflores-tardienta-lleida",
+          "node": "zaragoza-miraflores"
+        },
+        {
+          "line": "lav-zaragoza-huesca",
+          "node": "tardienta"
+        },
+        {
+          "line": "canfranc-huesca",
+          "node": "bif-hoya-de-huesca"
+        }
       ]
     },
     "74209": {
       "exits": [
         "zaragoza-miraflores"
+      ],
+      "via": [
+        {
+          "line": "miraflores-tardienta-lleida",
+          "node": "zaragoza-miraflores"
+        },
+        {
+          "line": "lav-zaragoza-huesca",
+          "node": "tardienta"
+        },
+        {
+          "line": "canfranc-huesca",
+          "node": "bif-hoya-de-huesca"
+        }
       ]
     },
     "74211": {
       "exits": [
         "zaragoza-miraflores"
+      ],
+      "via": [
+        {
+          "line": "miraflores-tardienta-lleida",
+          "node": "zaragoza-miraflores"
+        },
+        {
+          "line": "lav-zaragoza-huesca",
+          "node": "tardienta"
+        },
+        {
+          "line": "canfranc-huesca",
+          "node": "bif-hoya-de-huesca"
+        }
       ]
     },
     "74213": {
       "exits": [
         "zaragoza-miraflores"
+      ],
+      "via": [
+        {
+          "line": "miraflores-tardienta-lleida",
+          "node": "zaragoza-miraflores"
+        },
+        {
+          "line": "lav-zaragoza-huesca",
+          "node": "tardienta"
+        },
+        {
+          "line": "canfranc-huesca",
+          "node": "bif-hoya-de-huesca"
+        }
       ]
     },
     "74214": {
       "exits": [
         "zaragoza-miraflores"
+      ],
+      "via": [
+        {
+          "line": "miraflores-tardienta-lleida",
+          "node": "zaragoza-miraflores"
+        },
+        {
+          "line": "lav-zaragoza-huesca",
+          "node": "tardienta"
+        },
+        {
+          "line": "canfranc-huesca",
+          "node": "bif-hoya-de-huesca"
+        }
       ]
     },
     "74216": {
       "exits": [
         "zaragoza-miraflores"
+      ],
+      "via": [
+        {
+          "line": "miraflores-tardienta-lleida",
+          "node": "zaragoza-miraflores"
+        },
+        {
+          "line": "lav-zaragoza-huesca",
+          "node": "tardienta"
+        },
+        {
+          "line": "canfranc-huesca",
+          "node": "bif-hoya-de-huesca"
+        }
       ]
     },
     "74217": {
       "exits": [
         "zaragoza-miraflores"
+      ],
+      "via": [
+        {
+          "line": "miraflores-tardienta-lleida",
+          "node": "zaragoza-miraflores"
+        },
+        {
+          "line": "lav-zaragoza-huesca",
+          "node": "tardienta"
+        },
+        {
+          "line": "canfranc-huesca",
+          "node": "bif-hoya-de-huesca"
+        }
       ]
     },
     "78005": {
