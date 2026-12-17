@@ -176,7 +176,7 @@ test('la R16 vuelve a parar en el empalme y ofrece una sola salida a cada destin
   }
   for (const [date, trenes, paradas] of [
     ['2026-12-15', 29, 29], ['2026-12-18', 34, 37],
-    ['2026-12-22', 32, 36], ['2027-01-14', 32, 36], ['2027-01-15', 34, 34],
+    ['2026-12-22', 32, 36], ['2027-01-14', 32, 36], ['2027-01-15', 34, 38], ['2027-01-16', 31, 31],
   ] as const) {
     const nudo = await estacion(id, date)
     expect(nudo.calls).toHaveLength(paradas)
@@ -220,7 +220,7 @@ test('el 18096 sigue desde Vilanova una sola vez y con el minuto de cada horario
   }
   for (const [date, hora] of [
     ['2026-12-21', null], ['2026-12-22', '23:02'], ['2027-01-01', '23:02'],
-    ['2027-01-14', '23:02'], ['2027-01-15', '23:01'], ['2027-01-24', '23:01'],
+    ['2027-01-14', '23:02'], ['2027-01-15', '23:02'], ['2027-01-16', '23:01'], ['2027-01-24', '23:01'],
   ] as const) {
     const a = await ficha(origen, date)
     const b = await ficha(destino, date)
@@ -248,4 +248,22 @@ test('el 18096 sigue desde Vilanova una sola vez y con el minuto de cada horario
   await expect(directo).toContainText('23:02')
   await expect(directo).toContainText('23:37')
   await expect(filas.filter({ hasText: '18098' })).toHaveCount(0)
+})
+
+test('el 33573 regional y el 18093 de Renfe salen de Barcelona una sola vez', { tag: '@api' }, async ({ request }) => {
+  test.skip(Boolean(process.env.ONIEL_E2E_STATIC), 'las fechas de ambas ediciones requieren la API')
+  const origen = 'barcelona-estacio-de-franca'
+  const passeig = 'barcelona-passeig-de-gracia'
+  for (const [date, primera, segunda] of [
+    ['2026-12-16', '09:13', '09:24'], ['2026-12-17', '09:15', '09:25'],
+    ['2026-12-21', '09:15', '09:25'], ['2026-12-22', '09:15', '09:26'],
+  ] as const) {
+    for (const [node, hora] of [[origen, primera], [passeig, segunda]]) {
+      const r = await request.get('/api/nodes/' + node + '/services', { params: { date } })
+      expect(r.ok()).toBe(true)
+      const datos = await r.json() as NodeServicesOut
+      const llamadas = datos.calls.filter((c) => ['18093', '33573'].includes(c.train_number))
+      expect(llamadas.map((c) => [c.train_number, c.departure, c.boards, c.alights])).toEqual([['18093', hora, true, false]])
+    }
+  }
 })

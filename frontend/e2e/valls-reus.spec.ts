@@ -46,8 +46,8 @@ test('los regionales por Valls y por Reus llegan a Sant Vicenç por lados distin
 
 test('las fechas sin calendario de la lanzadera se distinguen de un día sin trenes @api', async ({ request, page }) => {
   test.skip(Boolean(process.env.ONIEL_E2E_STATIC), 'Comprueba los días sin calendario en la API.')
-  for (const dia of ['2026-12-16', '2026-12-18', '2026-12-24', '2026-12-25', '2026-12-31', '2027-01-01', '2027-01-15']) {
-    const falta = dia === '2026-12-24' || dia.startsWith('2027-')
+  for (const dia of ['2026-12-16', '2026-12-18', '2026-12-24', '2026-12-25', '2026-12-31', '2027-01-01', '2027-01-14', '2027-01-15', '2027-01-16']) {
+    const falta = dia === '2026-12-24' || (dia.startsWith('2027-') && dia !== '2027-01-15')
     const params = { date: dia }
     const r = await request.get('/api/segments/' + lanzaderas + '/services', { params })
     expect(r.ok()).toBeTruthy()
@@ -61,7 +61,8 @@ test('las fechas sin calendario de la lanzadera se distinguen de un día sin tre
     const b = await request.get('/api/nodes/lleida-pirineus/services', { params })
     expect(b.ok()).toBeTruthy()
     const nudo = await b.json() as NodeServicesOut
-    expect(nudo.partial_operator_ids ?? []).toEqual(falta ? ['renfe'] : [])
+    // En Lleida falta también parte de la oferta por Monzón desde el 7 de enero.
+    expect(nudo.partial_operator_ids ?? []).toEqual(falta || dia >= '2027-01-07' ? ['renfe'] : [])
     expect(nudo.calls.length).toBeGreaterThan(10)
   }
   await page.goto('/tramo/' + lanzaderas + '/cierre/2026-12-24/09:00-10:00')

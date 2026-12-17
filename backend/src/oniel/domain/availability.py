@@ -102,7 +102,7 @@ class Availability:
 
 # El fichero nacional anuncia el viaje combinado de Lleida en las cinco ediciones.
 # Desde el 28/07/2026 se cambia al autobús en Les Borges y al tren en La Plana.
-# El fichero regional del 16/12 concreta el calendario de las lanzaderas (33500 a 33509).
+# El horario del 17/12 incorpora solo el 15 de enero a las lanzaderas 33500 a 33509.
 # Las fechas se contrastan contra el ZIP en test_valls_reus. Una edición nueva
 # necesita su propio cotejo, igual que los recortes de los viajes combinados.
 _VALLS = "lleida-valls-sant-vicenc"
@@ -199,6 +199,8 @@ def _faltan_regionales_de_zaragoza(dataset: DatasetOut, day: dt.date, location: 
 
 
 def _sin_lanzaderas(dataset: DatasetOut, day: dt.date) -> bool:
+    if dataset.id == "renfe-gtfs-av-ld-md-2026-12-17" and day == dt.date(2027, 1, 15):
+        return False
     return dataset.id in _EDICIONES and not (
         dataset.retrieved_on >= dt.date(2026, 12, 16)
         and dt.date(2026, 12, 16) <= day <= dt.date(2026, 12, 31)

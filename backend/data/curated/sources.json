@@ -5947,10 +5947,10 @@
           ]
         },
         {
-          "source_id": "renfe-gtfs-r16-aldea",
+          "source_id": "renfe-regionales-2026-12-17",
           "period": [
             "2026-12-16",
-            "2027-01-14"
+            "2027-01-15"
           ],
           "trip_ids": [
             "1805412026-12-16",
@@ -5970,10 +5970,10 @@
           }
         },
         {
-          "source_id": "renfe-gtfs-r16-aldea",
+          "source_id": "renfe-regionales-2026-12-17",
           "period": [
             "2026-12-16",
-            "2027-01-14"
+            "2027-01-15"
           ],
           "trip_ids": [
             "1805512026-12-16",
@@ -5993,10 +5993,10 @@
           }
         },
         {
-          "source_id": "renfe-gtfs-r16-aldea",
+          "source_id": "renfe-regionales-2026-12-17",
           "period": [
             "2026-12-16",
-            "2027-01-14"
+            "2027-01-15"
           ],
           "trip_ids": [
             "1809312026-12-22",
@@ -6015,10 +6015,10 @@
           }
         },
         {
-          "source_id": "renfe-gtfs-r16-aldea",
+          "source_id": "renfe-regionales-2026-12-17",
           "period": [
             "2026-12-16",
-            "2027-01-14"
+            "2027-01-15"
           ],
           "trip_ids": [
             "3509312026-12-16"
@@ -6036,10 +6036,10 @@
           }
         },
         {
-          "source_id": "renfe-gtfs-r16-aldea",
+          "source_id": "renfe-regionales-2026-12-17",
           "period": [
             "2026-12-16",
-            "2027-01-14"
+            "2027-01-15"
           ],
           "trip_ids": [
             "1809612026-12-16",
@@ -6066,7 +6066,7 @@
           ],
           "period": [
             "2026-12-22",
-            "2027-01-14"
+            "2027-01-15"
           ],
           "confirmed_departure": {
             "stop_id": "71700",
@@ -6798,22 +6798,12 @@
           ]
         },
         {
-          "source_id": "renfe-r11-2026-12",
+          "source_id": "renfe-regionales-2026-12-17",
           "trip_ids": [],
           "regional_offer": {
-            "file": "rodalies_2026-12-16.zip",
+            "file": "rodalies_2026-12-17.zip",
             "route": "R13",
             "trips": [
-              "5149X33500R13",
-              "5149X33501R13",
-              "5149X33502R13",
-              "5149X33503R13",
-              "5149X33504R13",
-              "5149X33505R13",
-              "5149X33506R13",
-              "5149X33507R13",
-              "5149X33508R13",
-              "5149X33509R13",
               "5150J33500R13",
               "5150J33501R13",
               "5150J33502R13",
@@ -6953,7 +6943,17 @@
               "5164J33506R13",
               "5164J33507R13",
               "5164J33508R13",
-              "5164J33509R13"
+              "5164J33509R13",
+              "5179V33500R13",
+              "5179V33501R13",
+              "5179V33502R13",
+              "5179V33503R13",
+              "5179V33504R13",
+              "5179V33505R13",
+              "5179V33506R13",
+              "5179V33507R13",
+              "5179V33508R13",
+              "5179V33509R13"
             ]
           }
         },
@@ -6988,6 +6988,41 @@
             "arrival_s": 32100,
             "original_s": 32100,
             "departure_s": 32160
+          }
+        },
+        {
+          "source_id": "rodalies-pat-r15-2026-12",
+          "period": [
+            "2026-12-15",
+            "2026-12-21"
+          ],
+          "trip_ids": [
+            "1809312026-12-16"
+          ],
+          "confirmed_departure": {
+            "stop_id": "79400",
+            "arrival_s": 33180,
+            "original_s": 33180,
+            "departure_s": 33300,
+            "confirmed_arrival_s": 33300,
+            "at_origin": true
+          }
+        },
+        {
+          "source_id": "rodalies-pat-r15-2026-12",
+          "period": [
+            "2026-12-15",
+            "2026-12-21"
+          ],
+          "trip_ids": [
+            "1809312026-12-16"
+          ],
+          "confirmed_departure": {
+            "stop_id": "71802",
+            "arrival_s": 33780,
+            "original_s": 33840,
+            "departure_s": 33900,
+            "confirmed_arrival_s": 33840
           }
         }
       ]
@@ -10552,6 +10587,18 @@
       "coverage": "Once salidas del 15900 desde Barcelona-Sants a las 6:16 entre el 16 y el 31 de diciembre. Los días concretos se leen de los calendarios del tren en la R11. En la R13, 150 viajes de los trenes 33500 a 33509 en los quince días con calendario propio entre el 16 y el 31 de diciembre de 2026. El 24 no se publica este horario de lanzaderas.",
       "notes": "Extracto de los regionales del GTFS de Rodalies de Catalunya publicado por Renfe Viajeros. El número 15900 continúa con el regreso de Cerbère a Portbou, ya recogido como 30900 en el horario nacional. Solo se toma la ida. Se contrasta el recorrido y se conservan los permisos comerciales del 15900 del horario nacional. Los demás registros de este extracto no se cargan como otro servicio. SHA-256 de la descarga de origen c8ab14b8caccc6e84d98e172eea42eed23f814538adc01ea0fe540d132b000d6.",
       "file": "raw/renfe/rodalies_2026-12-16.zip"
+    },
+    {
+      "id": "renfe-regionales-2026-12-17",
+      "name": "Lanzaderas de Les Borges Blanques y horarios regionales de la R15 y la R16",
+      "publisher": "Renfe Viajeros",
+      "url": "https://data.renfe.com/dataset/horarios-cercanias",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "retrieved_on": "2026-12-17",
+      "coverage": "Renfe publica diez lanzaderas entre Lleida y Les Borges el 15 de enero. Entre el 1 y el 14 no constan estos trenes. La edición llega al 15 de enero y confirma el paso por L’Aldea y la salida de Vilanova del 18096 hasta esa fecha.",
+      "notes": "Selección reproducible de las ofertas regionales de Rodalies de Catalunya. Las circulaciones de Cercanías quedan fuera. Los trenes 33573 y 33558 del plan por Vilafranca coinciden con los servicios 18093 y 18096, con diferencias de paradas y minutos que se detallan en la documentación. Se conserva el fichero del día 16 para su periodo. El original de https://ssl.renfe.com/ftransit/Fichero_CER_FOMENTO/fomento_transit.zip tiene huella SHA-256 0dcc28d135a5116e63db79501881cfca34c21a7b0b226d30e03f9d3de0568303.",
+      "file": "raw/renfe/rodalies_2026-12-17.zip"
     },
     {
       "id": "fgc-rl2",
