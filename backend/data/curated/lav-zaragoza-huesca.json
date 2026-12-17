@@ -82,12 +82,25 @@
         "track_groups": {
           "lav-zaragoza-huesca": "estandar",
           "miraflores-tardienta-lleida": "iberico",
-          "lav-zaragoza-huesca:tardienta:huesca": "estandar iberico"
+          "lav-zaragoza-huesca:tardienta:bif-hoya-de-huesca": "estandar iberico"
         },
         "track_groups_source_id": "adif-declaracion-red-2026-mapas",
         "track_groups_checked_on": "2026-12-17"
       },
       "source_id": "adif-tramos-v68"
+    },
+    {
+      "id": "bif-hoya-de-huesca",
+      "name": "Bifurcación Hoya de Huesca",
+      "kind": "bifurcacion",
+      "adif_code": "B7801",
+      "position": {
+        "lon": -0.418644,
+        "lat": 42.1005803
+      },
+      "source_id": "adif-dependencias-canfranc",
+      "description": "Al sur de Huesca se separa la vía hacia Ayerbe y Canfranc. Los regionales de Zaragoza a Canfranc pasan dos veces por este punto. Primero entran en Huesca y, después de invertir la marcha en la estación, toman el ramal de ancho ibérico.",
+      "rank": "secundario"
     },
     {
       "id": "huesca",
@@ -167,33 +180,7 @@
       "note": "Vías principales del recorrido representado, contrastadas en el mapa 3 de la Declaración sobre la Red 2026; las excepciones y los trechos inferiores a la resolución de nodos se documentan en docs/datos.md."
     }
   ],
-  "connections": [
-    {
-      "id": "huesca-canfranc",
-      "node_id": "huesca",
-      "name": "Línea convencional Huesca – Canfranc",
-      "towards": "Jaca y Canfranc",
-      "status": "no_cargada",
-      "sketch": [
-        [
-          -0.4098509,
-          42.1327508
-        ],
-        [
-          -0.682569,
-          42.27561
-        ],
-        [
-          -0.539231,
-          42.578303
-        ],
-        [
-          -0.514641,
-          42.751471
-        ]
-      ]
-    }
-  ],
+  "connections": [],
   "stop_mappings": {
     "78200": {
       "node": "tardienta"
@@ -236,6 +223,116 @@
         "line": "lav-madrid-barcelona",
         "node": "bif-huesca"
       }
+    },
+    "74204": {
+      "exits": [
+        "bif-hoya-de-huesca"
+      ],
+      "via": [
+        {
+          "line": "canfranc-huesca",
+          "node": "bif-hoya-de-huesca"
+        }
+      ]
+    },
+    "74206": {
+      "exits": [
+        "bif-hoya-de-huesca"
+      ],
+      "via": [
+        {
+          "line": "canfranc-huesca",
+          "node": "bif-hoya-de-huesca"
+        }
+      ]
+    },
+    "74207": {
+      "exits": [
+        "bif-hoya-de-huesca"
+      ],
+      "via": [
+        {
+          "line": "canfranc-huesca",
+          "node": "bif-hoya-de-huesca"
+        }
+      ]
+    },
+    "74208": {
+      "exits": [
+        "bif-hoya-de-huesca"
+      ],
+      "via": [
+        {
+          "line": "canfranc-huesca",
+          "node": "bif-hoya-de-huesca"
+        }
+      ]
+    },
+    "74209": {
+      "exits": [
+        "bif-hoya-de-huesca"
+      ],
+      "via": [
+        {
+          "line": "canfranc-huesca",
+          "node": "bif-hoya-de-huesca"
+        }
+      ]
+    },
+    "74211": {
+      "exits": [
+        "bif-hoya-de-huesca"
+      ],
+      "via": [
+        {
+          "line": "canfranc-huesca",
+          "node": "bif-hoya-de-huesca"
+        }
+      ]
+    },
+    "74213": {
+      "exits": [
+        "bif-hoya-de-huesca"
+      ],
+      "via": [
+        {
+          "line": "canfranc-huesca",
+          "node": "bif-hoya-de-huesca"
+        }
+      ]
+    },
+    "74214": {
+      "exits": [
+        "bif-hoya-de-huesca"
+      ],
+      "via": [
+        {
+          "line": "canfranc-huesca",
+          "node": "bif-hoya-de-huesca"
+        }
+      ]
+    },
+    "74216": {
+      "exits": [
+        "bif-hoya-de-huesca"
+      ],
+      "via": [
+        {
+          "line": "canfranc-huesca",
+          "node": "bif-hoya-de-huesca"
+        }
+      ]
+    },
+    "74217": {
+      "exits": [
+        "bif-hoya-de-huesca"
+      ],
+      "via": [
+        {
+          "line": "canfranc-huesca",
+          "node": "bif-hoya-de-huesca"
+        }
+      ]
     }
   },
   "corridor_filter": {
@@ -256,25 +353,23 @@
   "route_overrides": [
     {
       "id": "regional-huesca-miraflores",
-      "description": "Los regionales que van de Miraflores a Tardienta sin paradas continúan por la vía de tres carriles entre Tardienta y Huesca. Al sur de Tardienta utilizan la línea 200.",
+      "description": "Los regionales que van de Miraflores a Tardienta sin paradas continúan por la vía de tres carriles entre Tardienta y Huesca. Al sur de Tardienta utilizan la línea 200. Si continúan a Ayerbe, tras parar en Huesca vuelven a pasar por la bifurcación Hoya de Huesca.",
       "consecutive_stop_ids": [
         "71100",
         "78200",
         "74200"
       ],
-      "from_stop_id": "78200",
-      "to_stop_id": "74200"
+      "from_stop_id": "78200"
     },
     {
       "id": "regional-huesca-villanueva",
-      "description": "Los regionales que paran en Villanueva de Gállego continúan por la vía de tres carriles entre Tardienta y Huesca. Al sur de Tardienta utilizan la línea 200.",
+      "description": "Los regionales que paran en Villanueva de Gállego continúan por la vía de tres carriles entre Tardienta y Huesca. Al sur de Tardienta utilizan la línea 200. Si continúan a Ayerbe, tras parar en Huesca vuelven a pasar por la bifurcación Hoya de Huesca.",
       "consecutive_stop_ids": [
         "78005",
         "78200",
         "74200"
       ],
-      "from_stop_id": "78200",
-      "to_stop_id": "74200"
+      "from_stop_id": "78200"
     }
   ]
 }

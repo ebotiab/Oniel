@@ -104,6 +104,7 @@ class Settings(BaseSettings):
         "miraflores-caspe-reus",
         "miraflores-tardienta-lleida",
         "enlace-cambiador-zaragoza",
+        "canfranc-huesca",
     ]
 
 

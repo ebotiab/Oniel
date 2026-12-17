@@ -254,6 +254,29 @@ def test_corridor_of_a_train_that_leaves_a_terminus_by_a_link_stops_at_the_stati
     assert (start, [e.id for e in path]) == ("alicante-terminal", avant)
 
 
+def test_shared_return_at_huesca_does_not_break_the_journey_at_the_junction(graph: Graph) -> None:
+    first = "lav-zaragoza-huesca:tardienta:bif-hoya-de-huesca"
+    shared = "lav-zaragoza-huesca:bif-hoya-de-huesca:huesca"
+    last = "canfranc-huesca:aguja-hoya-de-huesca:bif-hoya-de-huesca"
+    sections = frozenset((first, shared, last))
+    for through in sections:
+        # Sin un segundo paso acreditado se mantiene el criterio prudente para una bifurcación.
+        assert [e.id for e in corridor(graph, sections, through)[1]] == [through]
+        start, edges = corridor(graph, sections, through, shared_returns=frozenset([shared]))
+        assert start == "tardienta"
+        assert [e.id for e in edges] == [first, shared, shared, last]
+    services = [
+        ServicePath("con-regreso", "renfe", sections, frozenset([shared])),
+        ServicePath("sin-regreso", "renfe", sections),
+    ]
+    segment = _of(segment_alternatives(graph, services), shared)
+    assert segment.trains == 2
+    assert {frozenset([g.from_node_id, g.to_node_id]) for g in segment.groups} == {
+        frozenset(["tardienta", "aguja-hoya-de-huesca"]),
+        frozenset(["bif-hoya-de-huesca", "huesca"]),
+    }
+
+
 def test_corridor_falls_back_to_the_segment_when_the_stretch_branches(graph: Graph) -> None:
     # tres tramos que salen de Córdoba no forman un camino
     branching = [ADAMUZ_CORDOBA, CORDOBA_BIF_MALAGA, f"{CONV}:rabanales:cordoba"]
@@ -378,6 +401,7 @@ def test_snapshot_alternatives_add_up_with_the_counts_of_each_line(
         "miraflores-caspe-reus",
         "miraflores-tardienta-lleida",
         "enlace-cambiador-zaragoza",
+        "canfranc-huesca",
     ]
     coverage = _read("coverage.json")
     assert str(exported.date) == coverage["reference_date"]
@@ -492,7 +516,19 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     # y los AVE que pasan por allí paran en la terminal antes o después.
     # Los dos haces de Delicias no comunican por Portillo. El acceso desde
     # la vía de Casetas sí admite trenes que pasan por el cambiador.
-    assert (len(none), len(without)) == (201, 410)
+    assert (len(none), len(without)) == (218, 427)
+    # La sección final desde B7801 es compartida y pertenece a la 070.
+    canfranc = [s for s in exported.segments if s.segment_id.startswith("canfranc-huesca:")]
+    assert len(canfranc) == 16
+    assert all(s.trains == s.without_alternative == 4 for s in canfranc)
+    for leg in canfranc:
+        assert len(leg.groups) == 1
+        group = leg.groups[0]
+        assert (group.from_node_id, group.to_node_id, group.length_km) == (
+            "zaragoza-delicias",
+            "canfranc",
+            225.8,
+        )
     # El cambio de ancho se produce fuera de los andenes de Delicias.
     for segment_id, expected in {
         "lav-madrid-barcelona:bif-moncasi:bif-cambiador-zaragoza": (56, 8),
@@ -549,7 +585,8 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     }
     assert ramales == {
         "lav-la-sagra-toledo:bif-la-sagra:toledo": 30,
-        "lav-zaragoza-huesca:tardienta:huesca": 16,
+        "lav-zaragoza-huesca:tardienta:bif-hoya-de-huesca": 16,
+        "lav-zaragoza-huesca:bif-hoya-de-huesca:huesca": 16,
     }
     # El acceso hasta Tardienta tiene una vía paralela. La vía mixta no.
     alta = _of(exported.segments, "lav-zaragoza-huesca:bif-huesca:tardienta")
@@ -616,6 +653,7 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
         "portbou-estandar:",
         "lav-la-sagra-toledo:",
         "lav-zaragoza-huesca:",
+        "canfranc-huesca:",
         "barcelona-girona-portbou:",
         f"{BCN}:",
         f"{LAV_VALENCIA}:",

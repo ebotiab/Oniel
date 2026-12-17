@@ -40,7 +40,7 @@ test.describe('Los ramales de alta velocidad a Toledo y a Huesca', () => {
   })
 
   test('de Tardienta a Huesca la vía es de ancho mixto, de una sola vía', async ({ page }) => {
-    await page.goto('/tramo/lav-zaragoza-huesca:tardienta:huesca')
+    await page.goto('/tramo/lav-zaragoza-huesca:tardienta:bif-hoya-de-huesca')
     await expect(page.getByTestId('detalle-tramo')).toBeVisible()
     const asa = page.getByRole('button', { name: 'Ampliar el panel' })
     if (await asa.isVisible()) await asa.click()

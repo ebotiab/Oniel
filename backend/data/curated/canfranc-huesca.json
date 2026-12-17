@@ -1,0 +1,608 @@
+{
+  "line": {
+    "id": "canfranc-huesca",
+    "name": "Línea convencional Canfranc – Huesca",
+    "short_name": "204",
+    "sort_order": 80,
+    "zone": "aragon-navarra-rioja",
+    "mode": "ferrocarril",
+    "infrastructure_manager": "adif",
+    "gauge_mm": 1668,
+    "electrification": "Sin electrificar",
+    "max_speed_kmh": 160,
+    "tracks": 1,
+    "pk_origin_km": 24.7,
+    "pk_decreasing": true,
+    "pk_restarts": [
+      {
+        "node": "jaca",
+        "pk_km": 110.2,
+        "pk_decreasing": true
+      },
+      {
+        "node": "aguja-hoya-de-huesca",
+        "pk_km": 1.7,
+        "pk_decreasing": true
+      },
+      {
+        "node": "bif-hoya-de-huesca",
+        "pk_km": 18,
+        "pk_decreasing": false
+      }
+    ],
+    "reference_length_km": 141.554,
+    "status": "disponible",
+    "verification_source_id": "adif-declaracion-red-2026-mapas",
+    "description": "Los regionales de Canfranc a Zaragoza bajan por el valle del Aragón hasta Jaca, pasan por Sabiñánigo y siguen el curso del Gállego hacia Ayerbe. Hasta la entrada de Huesca la vía es única, de ancho ibérico y sin electrificar.\n\nPara parar en Huesca los trenes dejan la línea 204 en la aguja de Hoya de Huesca. El enlace de la línea 212 los lleva a la vía de tres carriles que comparten con el AVE. Después de la parada vuelven sobre sus pasos hasta la bifurcación y siguen hacia Tardienta y Zaragoza. Los trenes en dirección a Canfranc hacen la misma maniobra a la inversa.",
+    "geometry_source": {
+      "source_id": "adif-tramos-v68",
+      "parts": [
+        {
+          "adif_sections": [
+            "022040050",
+            "022040040",
+            "022040030",
+            "022040020",
+            "022120010",
+            "120700055"
+          ],
+          "from": [
+            -0.5144094,
+            42.7513006
+          ],
+          "source_id": "adif-tramos-v68",
+          "to": [
+            -0.4096143,
+            42.1332795
+          ],
+          "trim": true,
+          "file": "raw/adif/tramos_2026-12-16.geojson.gz"
+        }
+      ]
+    }
+  },
+  "operators": [
+    {
+      "id": "adif",
+      "name": "Adif / Adif Alta Velocidad",
+      "role": "administrador_infraestructura",
+      "source_id": "adif-mapa-red"
+    },
+    {
+      "id": "renfe",
+      "name": "Renfe Viajeros",
+      "role": "operador",
+      "source_id": "renfe-gtfs-av-ld-md"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "canfranc",
+      "name": "Canfranc",
+      "kind": "estacion",
+      "adif_code": "74217",
+      "position": {
+        "lon": -0.51425145,
+        "lat": 42.75129058
+      },
+      "source_id": "adif-dependencias-canfranc",
+      "description": "Aquí terminan los regionales de Zaragoza, en el valle del Aragón. En sentido sur, la primera parada es Villanúa.",
+      "reference_pk_km": 24.7
+    },
+    {
+      "id": "villanua",
+      "name": "Villanúa",
+      "kind": "estacion",
+      "adif_code": "74216",
+      "position": {
+        "lon": -0.52347423,
+        "lat": 42.6890782
+      },
+      "source_id": "adif-dependencias-canfranc",
+      "description": "Los regionales de Zaragoza a Canfranc paran entre Castiello-Pueblo y la cabecera de la línea."
+    },
+    {
+      "id": "castiello",
+      "name": "Castiello",
+      "kind": "referencia",
+      "adif_code": "74215",
+      "position": {
+        "lon": -0.55551126,
+        "lat": 42.64989091
+      },
+      "source_id": "adif-dependencias-canfranc",
+      "description": "Los trenes pasan sin parar. La parada que figura en el horario de Renfe es Castiello-Pueblo, más cerca de Jaca."
+    },
+    {
+      "id": "castiello-pueblo",
+      "name": "Castiello-Pueblo",
+      "kind": "estacion",
+      "adif_code": "74214",
+      "position": {
+        "lon": -0.54393926,
+        "lat": 42.62560607
+      },
+      "source_id": "adif-dependencias-canfranc",
+      "description": "Es la primera parada después de Jaca en dirección a Canfranc."
+    },
+    {
+      "id": "jaca",
+      "name": "Jaca",
+      "kind": "estacion",
+      "adif_code": "74213",
+      "position": {
+        "lon": -0.538591,
+        "lat": 42.57764326
+      },
+      "source_id": "adif-dependencias-canfranc",
+      "description": "En Jaca la vía cambia de dirección para remontar el valle del Aragón hasta Canfranc. Aquí vuelve a empezar la numeración de los puntos kilométricos.",
+      "reference_pk_km": 0
+    },
+    {
+      "id": "sabinanigo",
+      "name": "Sabiñánigo",
+      "kind": "estacion",
+      "adif_code": "74211",
+      "position": {
+        "lon": -0.37331551,
+        "lat": 42.52034863
+      },
+      "source_id": "adif-dependencias-canfranc",
+      "description": "Entre Jaca y Caldearenas, el regional hace parada en la cabecera del Alto Gállego."
+    },
+    {
+      "id": "orna-de-gallego",
+      "name": "Orna de Gállego",
+      "kind": "referencia",
+      "adif_code": "74210",
+      "position": {
+        "lon": -0.4013798,
+        "lat": 42.4416943
+      },
+      "source_id": "adif-dependencias-canfranc",
+      "description": "Punto de paso entre Sabiñánigo y Caldearenas-Aquilué. En el horario de diciembre no figura parada."
+    },
+    {
+      "id": "caldearenas-aquilue",
+      "name": "Caldearenas-Aquilué",
+      "kind": "estacion",
+      "adif_code": "74209",
+      "position": {
+        "lon": -0.49945156,
+        "lat": 42.39789921
+      },
+      "source_id": "adif-dependencias-canfranc",
+      "description": "Los regionales paran entre Sabiñánigo y Anzánigo, en el valle del Gállego."
+    },
+    {
+      "id": "anzanigo",
+      "name": "Anzánigo",
+      "kind": "estacion",
+      "adif_code": "74208",
+      "position": {
+        "lon": -0.64306467,
+        "lat": 42.40333742
+      },
+      "source_id": "adif-dependencias-canfranc",
+      "description": "Los trenes siguen el curso del Gállego entre Caldearenas y el embalse de La Peña."
+    },
+    {
+      "id": "santa-maria-y-la-pena",
+      "name": "Santa María y la Peña",
+      "kind": "estacion",
+      "adif_code": "74207",
+      "position": {
+        "lon": -0.69586138,
+        "lat": 42.38033211
+      },
+      "source_id": "adif-dependencias-canfranc",
+      "description": "La línea llega desde Anzánigo junto al embalse de La Peña. En dirección a Zaragoza, la siguiente parada es Riglos.",
+      "reference_pk_km": 53.4
+    },
+    {
+      "id": "riglos",
+      "name": "Riglos",
+      "kind": "estacion",
+      "adif_code": "74206",
+      "position": {
+        "lon": -0.73171233,
+        "lat": 42.34469789
+      },
+      "source_id": "adif-dependencias-canfranc",
+      "description": "La parada de Riglos queda al pie de los Mallos, entre Santa María y la Peña y Ayerbe."
+    },
+    {
+      "id": "riglos-concilio",
+      "name": "Riglos-Concilio",
+      "kind": "referencia",
+      "adif_code": "74205",
+      "position": {
+        "lon": -0.72739604,
+        "lat": 42.31620568
+      },
+      "source_id": "adif-dependencias-canfranc",
+      "description": "El horario de los regionales señala parada en Riglos. En Riglos-Concilio, más cerca de Ayerbe, los trenes pasan sin parar."
+    },
+    {
+      "id": "ayerbe",
+      "name": "Ayerbe",
+      "kind": "estacion",
+      "adif_code": "74204",
+      "position": {
+        "lon": -0.68259279,
+        "lat": 42.27555823
+      },
+      "source_id": "adif-dependencias-canfranc",
+      "description": "Desde el sur es la primera parada después de Huesca. A partir de Ayerbe el ferrocarril se acerca al Gállego y sigue hacia Riglos.",
+      "reference_pk_km": 35
+    },
+    {
+      "id": "plasencia-del-monte",
+      "name": "Plasencia del Monte",
+      "kind": "referencia",
+      "adif_code": "74202",
+      "position": {
+        "lon": -0.56091197,
+        "lat": 42.20519252
+      },
+      "source_id": "adif-dependencias-canfranc",
+      "description": "La vía pasa por Plasencia del Monte en el recorrido sin paradas entre Ayerbe y Huesca."
+    },
+    {
+      "id": "hoya-de-huesca",
+      "name": "Hoya de Huesca",
+      "kind": "referencia",
+      "adif_code": "74201",
+      "position": {
+        "lon": -0.44302052,
+        "lat": 42.10667095
+      },
+      "source_id": "adif-dependencias-canfranc",
+      "description": "Los trenes llegan desde Ayerbe y toman poco después el ramal que entra en Huesca."
+    },
+    {
+      "id": "aguja-hoya-de-huesca",
+      "name": "Aguja de Hoya de Huesca",
+      "kind": "referencia",
+      "adif_code": "A7400",
+      "position": {
+        "lon": -0.43478486,
+        "lat": 42.09839943
+      },
+      "source_id": "adif-dependencias-canfranc",
+      "description": "Los regionales de Canfranc entran en Huesca por la línea 212. La vía directa hacia Tardienta deja a un lado la estación de Huesca."
+    },
+    {
+      "id": "bif-hoya-de-huesca",
+      "name": "Bifurcación Hoya de Huesca",
+      "kind": "bifurcacion",
+      "position": {
+        "lon": -0.418644,
+        "lat": 42.1005803
+      },
+      "shared": true,
+      "anchor_geometry": true,
+      "rank": "secundario"
+    },
+    {
+      "id": "huesca",
+      "name": "Huesca",
+      "kind": "estacion",
+      "position": {
+        "lon": -0.40975708,
+        "lat": 42.13330196
+      },
+      "shared": true,
+      "anchor_geometry": true,
+      "segment_owner": "lav-zaragoza-huesca"
+    }
+  ],
+  "connections": [],
+  "attribute_sections": [
+    {
+      "attribute": "tracks",
+      "from_node": "canfranc",
+      "to_node": "huesca",
+      "value": 1,
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-17",
+      "note": "Las seis secciones de las líneas 204, 212 y 070 figuran como vía única en la tramificación V68."
+    },
+    {
+      "attribute": "gauge",
+      "from_node": "bif-hoya-de-huesca",
+      "to_node": "huesca",
+      "value": "mixto",
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-17",
+      "note": "La sección 120700055 es de ancho mixto."
+    },
+    {
+      "attribute": "electrification",
+      "from_node": "bif-hoya-de-huesca",
+      "to_node": "huesca",
+      "value": "25 kV 50 Hz",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Mapa 4. La vía de tres carriles de la 070 está electrificada a 25 kV."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "canfranc",
+      "to_node": "ayerbe",
+      "value": 105,
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Mapa 3. Máxima de 105 km/h de Canfranc a Ayerbe."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "ayerbe",
+      "to_node": "aguja-hoya-de-huesca",
+      "value": 155,
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Mapa 3. Máxima de 155 km/h entre Ayerbe y Hoya de Huesca."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "bif-hoya-de-huesca",
+      "to_node": "huesca",
+      "value": 160,
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Mapa 3. Máxima de 160 km/h en la vía mixta de la 070."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "canfranc",
+      "to_node": "ayerbe",
+      "value": "bt",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Mapa 4. Bloqueo telefónico al norte de Ayerbe."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "ayerbe",
+      "to_node": "aguja-hoya-de-huesca",
+      "value": "blau",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Mapa 4. Bloqueo de liberación automática en vía única entre Ayerbe y Hoya de Huesca."
+    },
+    {
+      "attribute": "mando",
+      "from_node": "canfranc",
+      "to_node": "aguja-hoya-de-huesca",
+      "value": "sin_ctc",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Mapa 4. Los dos tipos de bloqueo de la 204 figuran sin la indicación de CTC."
+    },
+    {
+      "attribute": "proteccion_tren",
+      "from_node": "canfranc",
+      "to_node": "ayerbe",
+      "value": "sin_dato_publicado",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "El mapa 4 no permite precisar la cobertura de ASFA en el tramo al norte de Ayerbe."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "aguja-hoya-de-huesca",
+      "to_node": "bif-hoya-de-huesca",
+      "value": "sin_dato_publicado",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "El mapa 4 no da el detalle del ramal de la 212."
+    },
+    {
+      "attribute": "mando",
+      "from_node": "aguja-hoya-de-huesca",
+      "to_node": "bif-hoya-de-huesca",
+      "value": "sin_dato_publicado",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "El mapa 4 no da el detalle del ramal de la 212."
+    },
+    {
+      "attribute": "proteccion_tren",
+      "from_node": "aguja-hoya-de-huesca",
+      "to_node": "bif-hoya-de-huesca",
+      "value": "asfa",
+      "source_id": "osm-relation-11170077",
+      "checked_on": "2026-12-17",
+      "note": "La vía 325080542 de la 212 lleva la etiqueta railway:asfa=yes."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "bif-hoya-de-huesca",
+      "to_node": "huesca",
+      "value": "blau",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Mapa 4. Vía de tres carriles de la 070. Bloqueo de liberación automática de vía única."
+    },
+    {
+      "attribute": "mando",
+      "from_node": "bif-hoya-de-huesca",
+      "to_node": "huesca",
+      "value": "ctc",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Mapa 4. Vía de tres carriles de la 070. Control de tráfico centralizado."
+    },
+    {
+      "attribute": "proteccion_tren",
+      "from_node": "bif-hoya-de-huesca",
+      "to_node": "huesca",
+      "value": "asfa",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Mapa 4. Vía de tres carriles de la 070. Protección ASFA."
+    },
+    {
+      "attribute": "proteccion_tren",
+      "from_node": "ayerbe",
+      "to_node": "aguja-hoya-de-huesca",
+      "value": "asfa",
+      "source_id": "osm-relation-11800914",
+      "checked_on": "2026-12-17",
+      "note": "En las vías de Ayerbe a la aguja de Hoya de Huesca figura railway:asfa=yes."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "aguja-hoya-de-huesca",
+      "to_node": "bif-hoya-de-huesca",
+      "value": 100,
+      "source_id": "osm-relation-11170077",
+      "checked_on": "2026-12-17",
+      "note": "La vía 325080542 de la 212 indica maxspeed=100."
+    }
+  ],
+  "corridor_filter": {
+    "description": "Los regionales de Canfranc paran en Ayerbe y en Huesca. Entre las dos estaciones entran en la 070 por la bifurcación Hoya de Huesca.",
+    "consecutive_stop_ids": [
+      [
+        "74200",
+        "74204"
+      ]
+    ],
+    "min_node_stops": 2
+  },
+  "stop_mappings": {
+    "74217": {
+      "node": "canfranc"
+    },
+    "74216": {
+      "node": "villanua"
+    },
+    "74214": {
+      "node": "castiello-pueblo"
+    },
+    "74213": {
+      "node": "jaca"
+    },
+    "74211": {
+      "node": "sabinanigo"
+    },
+    "74209": {
+      "node": "caldearenas-aquilue"
+    },
+    "74208": {
+      "node": "anzanigo"
+    },
+    "74207": {
+      "node": "santa-maria-y-la-pena"
+    },
+    "74206": {
+      "node": "riglos"
+    },
+    "74204": {
+      "node": "ayerbe"
+    },
+    "74200": {
+      "node": "huesca"
+    },
+    "78200": {
+      "exits": [
+        "bif-hoya-de-huesca"
+      ],
+      "via": [
+        {
+          "line": "lav-zaragoza-huesca",
+          "node": "bif-hoya-de-huesca"
+        }
+      ]
+    },
+    "78005": {
+      "exits": [
+        "bif-hoya-de-huesca"
+      ],
+      "via": [
+        {
+          "line": "lav-zaragoza-huesca",
+          "node": "bif-hoya-de-huesca"
+        },
+        {
+          "line": "miraflores-tardienta-lleida",
+          "node": "tardienta"
+        }
+      ]
+    },
+    "71100": {
+      "exits": [
+        "bif-hoya-de-huesca"
+      ],
+      "via": [
+        {
+          "line": "lav-zaragoza-huesca",
+          "node": "bif-hoya-de-huesca"
+        },
+        {
+          "line": "miraflores-tardienta-lleida",
+          "node": "tardienta"
+        }
+      ]
+    },
+    "04040": {
+      "exits": [
+        "bif-hoya-de-huesca"
+      ],
+      "via": [
+        {
+          "line": "lav-zaragoza-huesca",
+          "node": "bif-hoya-de-huesca"
+        },
+        {
+          "line": "miraflores-tardienta-lleida",
+          "node": "tardienta"
+        },
+        {
+          "line": "zaragoza-delicias-miraflores",
+          "node": "zaragoza-miraflores"
+        }
+      ]
+    },
+    "70806": {
+      "exits": [
+        "bif-hoya-de-huesca"
+      ],
+      "via": [
+        {
+          "line": "lav-zaragoza-huesca",
+          "node": "bif-hoya-de-huesca"
+        },
+        {
+          "line": "miraflores-tardienta-lleida",
+          "node": "tardienta"
+        },
+        {
+          "line": "zaragoza-delicias-miraflores",
+          "node": "zaragoza-miraflores"
+        }
+      ]
+    },
+    "70807": {
+      "exits": [
+        "bif-hoya-de-huesca"
+      ],
+      "via": [
+        {
+          "line": "lav-zaragoza-huesca",
+          "node": "bif-hoya-de-huesca"
+        },
+        {
+          "line": "miraflores-tardienta-lleida",
+          "node": "tardienta"
+        },
+        {
+          "line": "zaragoza-delicias-miraflores",
+          "node": "zaragoza-miraflores"
+        }
+      ]
+    }
+  }
+}

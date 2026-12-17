@@ -217,7 +217,7 @@ def test_estacion_y_paet_de_l_espluga_no_forman_un_empalme(tmp_path: Path) -> No
     huesca = json.loads(lines[-1].read_text())
     nodo = next(n for n in huesca["nodes"] if n["id"] == "tardienta")
     grupos = nodo["details"]["track_groups"]
-    assert grupos.pop("lav-zaragoza-huesca:tardienta:huesca") == "estandar iberico"
+    assert grupos.pop("lav-zaragoza-huesca:tardienta:bif-hoya-de-huesca") == "estandar iberico"
     grupos["zaragoza-delicias-miraflores:zaragoza-portillo:zaragoza-goya"] = "estandar iberico"
     grupos_ajenos.write_text(json.dumps(huesca))
     problems = validate_turns([*lines[:-1], grupos_ajenos, path], DATA_DIR)["problems"]

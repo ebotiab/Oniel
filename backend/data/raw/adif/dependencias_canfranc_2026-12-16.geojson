@@ -1,0 +1,413 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": 18919,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.443020519599237,
+          42.1066709457139
+        ]
+      },
+      "properties": {
+        "FID": 18919,
+        "NOMBRE": "HOYA DE HUESCA",
+        "COD_DEPEND": "74201",
+        "COD_TRAMO": "022040020",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "221259",
+        "CODIGO_POS": "22004",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4664784.1498,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20106,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.560911965062482,
+          42.2051925224654
+        ]
+      },
+      "properties": {
+        "FID": 20106,
+        "NOMBRE": "PLASENCIA DEL MONTE (APD)",
+        "COD_DEPEND": "74202",
+        "COD_TRAMO": "022040020",
+        "COD_TIPO_D": "D",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "229042",
+        "CODIGO_POS": "22160",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4675439.0295,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19673,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.68259278739052,
+          42.2755582298705
+        ]
+      },
+      "properties": {
+        "FID": 19673,
+        "NOMBRE": "AYERBE",
+        "COD_DEPEND": "74204",
+        "COD_TRAMO": "022040020",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "220396",
+        "CODIGO_POS": "22800",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4682972.3223,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20107,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.727396037371673,
+          42.3162056797229
+        ]
+      },
+      "properties": {
+        "FID": 20107,
+        "NOMBRE": "RIGLOS-CONCILIO (APD)",
+        "COD_DEPEND": "74205",
+        "COD_TRAMO": "022040030",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "221730",
+        "CODIGO_POS": "22808",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4687386.3274,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20108,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.731712330058014,
+          42.344697885098
+        ]
+      },
+      "properties": {
+        "FID": 20108,
+        "NOMBRE": "RIGLOS (APD)",
+        "COD_DEPEND": "74206",
+        "COD_TRAMO": "022040030",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "221730",
+        "CODIGO_POS": "22808",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4690540.7073,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20409,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.695861382255671,
+          42.3803321147716
+        ]
+      },
+      "properties": {
+        "FID": 20409,
+        "NOMBRE": "SANTA MARIA Y LA PEÑA",
+        "COD_DEPEND": "74207",
+        "COD_TRAMO": "022040030",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "221730",
+        "CODIGO_POS": "22808",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4694577.1033,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20182,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.643064666997639,
+          42.4033374236912
+        ]
+      },
+      "properties": {
+        "FID": 20182,
+        "NOMBRE": "ANZANIGO (APD)",
+        "COD_DEPEND": "74208",
+        "COD_TRAMO": "022040040",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "220725",
+        "CODIGO_POS": "22624",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4697250.9724,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20183,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.499451555087264,
+          42.3978992081957
+        ]
+      },
+      "properties": {
+        "FID": 20183,
+        "NOMBRE": "CALDEARENAS-AQUILUE (APD)",
+        "COD_DEPEND": "74209",
+        "COD_TRAMO": "022040040",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "220725",
+        "CODIGO_POS": "22624",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4696985.1383,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20009,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.401379801098744,
+          42.441694296267
+        ]
+      },
+      "properties": {
+        "FID": 20009,
+        "NOMBRE": "ORNA DE GALLEGO (APD)",
+        "COD_DEPEND": "74210",
+        "COD_TRAMO": "022040040",
+        "COD_TIPO_D": "Y",
+        "COD_ESTADO": "FS",
+        "COD_MUNICI": "221992",
+        "CODIGO_POS": "22621",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4702090.8277,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20109,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.37331550886515,
+          42.5203486271819
+        ]
+      },
+      "properties": {
+        "FID": 20109,
+        "NOMBRE": "SABIÑANIGO",
+        "COD_DEPEND": "74211",
+        "COD_TRAMO": "022040040",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "221992",
+        "CODIGO_POS": "22609",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4710896.3637,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19674,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.538590998930014,
+          42.5776432602379
+        ]
+      },
+      "properties": {
+        "FID": 19674,
+        "NOMBRE": "JACA",
+        "COD_DEPEND": "74213",
+        "COD_TRAMO": "022040040",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "221301",
+        "CODIGO_POS": "22700",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4716851.144,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20110,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.543939255515248,
+          42.625606070738
+        ]
+      },
+      "properties": {
+        "FID": 20110,
+        "NOMBRE": "CASTIELLO-PUEBLO (APD)",
+        "COD_DEPEND": "74214",
+        "COD_TRAMO": "022040050",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "220860",
+        "CODIGO_POS": "22710",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4722164.6252,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20111,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.555511263793466,
+          42.6498909121476
+        ]
+      },
+      "properties": {
+        "FID": 20111,
+        "NOMBRE": "CASTIELLO (APD)",
+        "COD_DEPEND": "74215",
+        "COD_TRAMO": "022040050",
+        "COD_TIPO_D": "Y",
+        "COD_ESTADO": "FS",
+        "COD_MUNICI": "220860",
+        "CODIGO_POS": "22710",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4724833.9496,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20112,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.523474228332875,
+          42.6890781975529
+        ]
+      },
+      "properties": {
+        "FID": 20112,
+        "NOMBRE": "VILLANUA (APD)",
+        "COD_DEPEND": "74216",
+        "COD_TRAMO": "022040050",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "222505",
+        "CODIGO_POS": "22870",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4729262.1745,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19675,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.514251452006611,
+          42.7512905825821
+        ]
+      },
+      "properties": {
+        "FID": 19675,
+        "NOMBRE": "CANFRANC",
+        "COD_DEPEND": "74217",
+        "COD_TRAMO": "022040050",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "220784",
+        "CODIGO_POS": "22880",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4736193.1401,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20354,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.434784863619626,
+          42.0983994289361
+        ]
+      },
+      "properties": {
+        "FID": 20354,
+        "NOMBRE": "HOYA DE HUESCA-AGUJA KM. 2,3",
+        "COD_DEPEND": "A7400",
+        "COD_TRAMO": "022120010",
+        "COD_TIPO_D": "B",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "221259",
+        "CODIGO_POS": "22004",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4663886.0859,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20355,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.418644002122498,
+          42.1005803006144
+        ]
+      },
+      "properties": {
+        "FID": 20355,
+        "NOMBRE": "BIF. HOYA DE HUESCA",
+        "COD_DEPEND": "B7801",
+        "COD_TRAMO": "120700040",
+        "COD_TIPO_D": "B",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "221259",
+        "CODIGO_POS": "22005",
+        "COD_TITULA": "AV",
+        "UTM_Y": 4664168.4731,
+        "V_DESDE": 1
+      }
+    }
+  ]
+}

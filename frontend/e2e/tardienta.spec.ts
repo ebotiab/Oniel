@@ -5,7 +5,7 @@ const monzon = 'miraflores-tardienta-lleida'
 const huesca = 'lav-zaragoza-huesca'
 const monegros = monzon + ':tardienta:granen'
 const almacelles = monzon + ':binefar:almacelles'
-const mixta = huesca + ':tardienta:huesca'
+const mixta = huesca + ':tardienta:bif-hoya-de-huesca'
 
 test('los regionales de Lleida y Huesca comparten la ruta por Portillo y se separan en Tardienta', async ({ page }) => {
   await page.clock.setFixedTime(new Date('2026-12-18T10:00:00+01:00'))

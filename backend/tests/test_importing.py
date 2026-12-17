@@ -164,9 +164,10 @@ async def test_import_all_skips_when_nothing_changed(capfire: CaptureLogfire) ->
         assert round_trips["copy_records_to_table"] == 5
         # Las 17 variantes entre Madrid y Castelló invierten la marcha en Joaquín Sorolla.
         # Las 17 de Toledo a Albacete recorren dos tramos dos veces para parar en Atocha.
+        # Los 14 regionales de Canfranc entran y salen por el acceso de Huesca.
         assert (
             await conn.fetchval("SELECT count(*) FROM later_segment_passes")
-            == 244 + 4 * 2 + 17 + 17 * 2
+            == 244 + 4 * 2 + 17 + 17 * 2 + 14
         )
         assert sum(round_trips.values()) < 40 * len(SPECS)
         # y guardan lo mismo: los trenes, con sus días, sus paradas y sus pasos por tramo

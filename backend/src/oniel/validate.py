@@ -94,13 +94,14 @@ def expected_pk_km(net: BuiltNetwork, km: float) -> float:
     numeración vuelve a empezar (``pk_restarts``), pasado el último de ellos se cuenta desde ahí.
     """
     line = net.spec.line
-    expected = km + line.pk_origin_km
+    expected = line.pk_origin_km + (-km if line.pk_decreasing else km)
     restart_km = None
     for restart in line.pk_restarts:
         at = net.node(restart.node).km
         if at < km and (restart_km is None or at > restart_km):
             restart_km = at
-            expected = restart.pk_km + km - at
+            offset = km - at
+            expected = restart.pk_km + (-offset if restart.pk_decreasing else offset)
     return expected
 
 
