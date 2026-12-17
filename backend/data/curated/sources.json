@@ -10480,7 +10480,7 @@
       "license": "© Administrador de infraestructuras ferroviarias. Cualquier uso con la mención de autoría indicada en la ficha",
       "license_url": "https://www.arcgis.com/home/item.html?id=4ec7c0fb3cab42b0b488d65e65eeb7aa",
       "retrieved_on": "2026-12-16",
-      "coverage": "Ejes ferroviarios y extremos de los tramos según la tramificación común. En la línea 050 se toma el interior del túnel del tramo 120500290, entre Girona y Figueres-Vilafant. Las líneas 620 y 630 siguen los tramos 036200010 y 026300010 a 026300030. En la 508 se usa el tramo 045080010 desde Badajoz a la frontera portuguesa. Para la 024, el tramo 130240010, de Blancales a la aguja de Yeles. En Barcelona, los tramos 022000570, 022000575 y 022000585 de la 200 y sus bifurcaciones con las líneas 270 y 276. En la 068, vía doble y longitud de referencia de 5.552 m en el tramo 120680010. El tramo 130440010 identifica la vía única de ancho estándar entre B0323 y A6422. La 200 entre Lleida y Sant Vicenç sigue los tramos 022000415 a 022000470. La 230 sigue el 022300010 y el acceso de Reus a la bifurcación Vila-seca el 022100125 de la 210. La 200 sigue el tramo 022000270 entre Zaragoza-Delicias y Miraflores. Desde allí, la 210 pasa por Caspe y Móra la Nova hasta Reus en los tramos 022100010 a 022100120. Desde Miraflores a Lleida por Tardienta la línea 200 utiliza las secciones 022000280 a 022000400. La 070 se sigue con las secciones 120700010 a 120700055. Las tres últimas son de ancho mixto. Las secciones 120600010 y 022900010 identifican las dos aproximaciones al cambiador de Zaragoza-Delicias. De Canfranc a Huesca se siguen las secciones 022040050 a 022040020 y 022120010, y se comparte la 120700055 con la línea 070. De la aguja de la CIM de Zaragoza a Sagunt se siguen la 284, las secciones 022140020 a 022140040 y las quince secciones de la 610. El tramo entre Delicias y la aguja se mide en la 200. Las secciones 019100030, 019100016 y 019100006 de la línea 910 suman 7,3 km entre Príncipe Pío y Atocha. En el complejo de Atocha las secciones de ancho ibérico 019100006, 039000010 y 033000025 llegan a 18000. Las secciones de ancho estándar 120500004 y 140100010 terminan en otro haz, el 60000. Los accesos de la 300 y de la 910 llegan por el sur, al igual que los de la 050 y la 010.",
+      "coverage": "Ejes ferroviarios y extremos de los tramos según la tramificación común. En la línea 050 se toma el interior del túnel del tramo 120500290, entre Girona y Figueres-Vilafant. Las líneas 620 y 630 siguen los tramos 036200010 y 026300010 a 026300030. En la 508 se usa el tramo 045080010 desde Badajoz a la frontera portuguesa. Para la 024, el tramo 130240010, de Blancales a la aguja de Yeles. En Barcelona, los tramos 022000570, 022000575 y 022000585 de la 200 y sus bifurcaciones con las líneas 270 y 276. En la 068, vía doble y longitud de referencia de 5.552 m en el tramo 120680010. El tramo 130440010 identifica la vía única de ancho estándar entre B0323 y A6422. La 200 entre Lleida y Sant Vicenç sigue los tramos 022000415 a 022000470. La 230 sigue el 022300010 y el acceso de Reus a la bifurcación Vila-seca el 022100125 de la 210. La 200 sigue el tramo 022000270 entre Zaragoza-Delicias y Miraflores. Desde allí, la 210 pasa por Caspe y Móra la Nova hasta Reus en los tramos 022100010 a 022100120. Desde Miraflores a Lleida por Tardienta la línea 200 utiliza las secciones 022000280 a 022000400. La 070 se sigue con las secciones 120700010 a 120700055. Las tres últimas son de ancho mixto. Las secciones 120600010 y 022900010 identifican las dos aproximaciones al cambiador de Zaragoza-Delicias. De Canfranc a Huesca se siguen las secciones 022040050 a 022040020 y 022120010, y se comparte la 120700055 con la línea 070. De la aguja de la CIM de Zaragoza a Sagunt se siguen la 284, las secciones 022140020 a 022140040 y las quince secciones de la 610. El tramo entre Delicias y la aguja se mide en la 200. Las secciones 019100030, 019100016 y 019100006 de la línea 910 suman 7,3 km entre Príncipe Pío y Atocha. En el complejo de Atocha las secciones de ancho ibérico 019100006, 039000010 y 033000025 llegan a 18000. Las secciones de ancho estándar 120500004 y 140100010 terminan en otro haz, el 60000. Los accesos de la 300 y de la 910 llegan por el sur, al igual que los de la 050 y la 010. La línea de Villalba a Segovia sigue las secciones 011100010, 011100020 y 011100030.",
       "notes": "Servicio geográfico de Adif. Se conservan las 1.176 entidades de la consulta en WGS84. La geometría bajo tierra es una referencia cartográfica. No acredita velocidades ni la ubicación de cada una de las vías. Consulta original en https://services7.arcgis.com/XTupIrLX53AjaJqO/arcgis/rest/services/Tramos_en_servicio_Adif_p%C3%BAblico/FeatureServer/0/query?where=1%3D1&outFields=*&orderByFields=FID&returnGeometry=true&outSR=4326&geometryPrecision=7&f=geojson",
       "file": "raw/adif/tramos_2026-12-16.geojson.gz"
     },
@@ -11282,6 +11282,64 @@
       "coverage": "Acceso al corredor de Teruel desde la aguja de la línea 200.",
       "notes": "Las vías 541914268 y 96560258 enlazan las dos agujas. Ambas figuran con límite de 30 km/h, ASFA y electrificación a 3 kV. Se sigue el trazado de la línea 284 en la tramificación V68. En la aguja A7080 el dibujo se ajusta al eje de la 200 que publican los trenes de Casetas. Se unen en él las líneas 290 y 284, a 6 m de la coordenada de la aguja.",
       "file": "raw/osm/via_96560258_linea_284_2026-12-17.json"
+    },
+    {
+      "id": "adif-dependencias-segovia",
+      "name": "Dependencias de Villalba de Guadarrama a Segovia por Cercedilla",
+      "publisher": "© Administrador de infraestructuras ferroviarias",
+      "url": "https://www.arcgis.com/home/item.html?id=b181bd5b69bb40aca11892a6361c39f5",
+      "license": "© Administrador de infraestructuras ferroviarias. Cualquier uso con la mención de autoría indicada en la ficha",
+      "license_url": "https://www.arcgis.com/home/item.html?id=b181bd5b69bb40aca11892a6361c39f5",
+      "retrieved_on": "2026-12-16",
+      "coverage": "Quince estaciones y apeaderos de la línea 110 de Villalba a Segovia.",
+      "notes": "Edición V68. Las paradas comerciales se contrastan con los horarios de Renfe. En Cercedilla se excluye el ramal de vía métrica de Los Cotos.",
+      "file": "raw/adif/dependencias_segovia_2026-12-16.geojson"
+    },
+    {
+      "id": "osm-relation-18367894",
+      "name": "Trazado de Villalba a Segovia (OSM 18367894)",
+      "publisher": "Colaboradores de OpenStreetMap",
+      "url": "https://www.openstreetmap.org/relation/18367894",
+      "license": "ODbL 1.0",
+      "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "retrieved_on": "2026-12-17",
+      "coverage": "Comprobación de la vía única y la electrificación en la línea 110. En Segovia se contrasta la vía principal en vez del apartadero 165266090.",
+      "file": "raw/osm/relation_18367894_linea_110_2026-12-17.json",
+      "notes": "Se compara con los tramos del catálogo V68 de Adif. La geometría del visor procede de ese catálogo."
+    },
+    {
+      "id": "osm-way-1509646457",
+      "name": "Aguja de entrada en Segovia (OSM 1509646457)",
+      "publisher": "Colaboradores de OpenStreetMap",
+      "url": "https://www.openstreetmap.org/way/1509646457",
+      "license": "ODbL 1.0",
+      "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "retrieved_on": "2026-12-17",
+      "coverage": "Enlaza los vértices 11358155279 y 11358139267 del acceso por el sur.",
+      "file": "raw/osm/via_1509646457_linea_110_2026-12-17.json",
+      "notes": "Se compara con los tramos del catálogo V68 de Adif. La geometría del visor procede de ese catálogo."
+    },
+    {
+      "id": "osm-way-451150209",
+      "name": "Vía principal en Segovia (OSM 451150209)",
+      "publisher": "Colaboradores de OpenStreetMap",
+      "url": "https://www.openstreetmap.org/way/451150209",
+      "license": "ODbL 1.0",
+      "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "retrieved_on": "2026-12-17",
+      "coverage": "Continúa desde la aguja hasta el andén de la estación de Segovia.",
+      "file": "raw/osm/via_451150209_linea_110_2026-12-17.json",
+      "notes": "Se compara con los tramos del catálogo V68 de Adif. La geometría del visor procede de ese catálogo."
+    },
+    {
+      "id": "renfe-segovia-reapertura-2026",
+      "name": "Renfe restablece el servicio en tren entre Cercedilla y Segovia tras las obras de Adif",
+      "publisher": "Renfe",
+      "url": "https://grupo.renfe.com/es/es/sala-de-prensa/avisos/2026/septiembre/renfe-restablece-servicio-cercedilla-segovia",
+      "license": "Consulta de hechos. No se redistribuye el aviso.",
+      "retrieved_on": "2026-12-17",
+      "coverage": "Vuelta de los trenes el 19 de septiembre de 2026.",
+      "notes": "Aviso del 18 de septiembre. La alternativa de transporte por carretera entre Cercedilla y Segovia terminó con la reapertura."
     }
   ]
 }

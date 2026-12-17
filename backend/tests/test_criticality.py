@@ -404,6 +404,7 @@ def test_snapshot_alternatives_add_up_with_the_counts_of_each_line(
         "canfranc-huesca",
         "zaragoza-teruel-sagunt",
         "enlace-pasillo-verde",
+        "villalba-segovia",
     ]
     coverage = _read("coverage.json")
     assert str(exported.date) == coverage["reference_date"]
@@ -518,7 +519,10 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     # y los AVE que pasan por allí paran en la terminal antes o después.
     # Los dos haces de Delicias no comunican por Portillo. El acceso desde
     # la vía de Casetas sí admite trenes que pasan por el cambiador.
-    assert (len(none), len(without)) == (199, 425)
+    assert (len(none), len(without)) == (213, 439)
+    # El 17121 empieza en Cercedilla y no baja a Villalba.
+    segovia = [s for s in exported.segments if s.segment_id.startswith("villalba-segovia:")]
+    assert [(s.trains, s.without_alternative) for s in segovia] == [(7, 7)] * 5 + [(8, 8)] * 9
     # Desde Ávila los dos trenes pueden llegar a Chamartín por Ramón y Cajal.
     pasillo = [s for s in exported.segments if s.segment_id.startswith("enlace-pasillo-verde:")]
     assert len(pasillo) == 3
@@ -680,6 +684,7 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
         f"{LAV_VALLADOLID}:",
         f"{LINK}:",
         "madrid-avila-valladolid:",
+        "villalba-segovia:",
         "palencia-santander:",
         "zaragoza-castejon-logrono:",
         "castejon-pamplona:",

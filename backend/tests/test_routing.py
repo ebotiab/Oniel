@@ -295,6 +295,7 @@ def test_graph_joins_the_lines_at_their_shared_nodes(graph: Graph, network: Red)
             + 17  # dieciséis de Canfranc y la división de la vía mixta en Hoya de Huesca
             + 39  # el acceso hasta la aguja de la CIM es el de la 200
             + 3  # Príncipe Pío a Atocha por el Pasillo Verde
+            + 14  # Villalba a Segovia por Cercedilla
         )
     )
     # un nodo común a dos líneas es uno solo, con un kilómetro en cada una

@@ -1,0 +1,365 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": 20457,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.00806871066833,
+          40.6264759745424
+        ]
+      },
+      "properties": {
+        "FID": 20457,
+        "NOMBRE": "VILLALBA DE GUADARRAMA",
+        "COD_DEPEND": "10200",
+        "COD_TRAMO": "011000060",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "280474",
+        "CODIGO_POS": "28400",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4497782.0802,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 18660,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.02191178267421,
+          40.6385654937597
+        ]
+      },
+      "properties": {
+        "FID": 18660,
+        "NOMBRE": "LOS NEGRALES (APD)",
+        "COD_DEPEND": "12001",
+        "COD_TRAMO": "011100010",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "280105",
+        "CODIGO_POS": "28409",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4499137.5848,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 18661,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.03512698026702,
+          40.6582506253164
+        ]
+      },
+      "properties": {
+        "FID": 18661,
+        "NOMBRE": "ALPEDRETE",
+        "COD_DEPEND": "12002",
+        "COD_TRAMO": "011100010",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "280105",
+        "CODIGO_POS": "28439",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4501335.8086,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20041,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.03587686247476,
+          40.69273876675
+        ]
+      },
+      "properties": {
+        "FID": 20041,
+        "NOMBRE": "COLLADO MEDIANO",
+        "COD_DEPEND": "12004",
+        "COD_TRAMO": "011100010",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "280468",
+        "CODIGO_POS": "28450",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4505164.9454,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20042,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.06719160301823,
+          40.7066195554116
+        ]
+      },
+      "properties": {
+        "FID": 20042,
+        "NOMBRE": "LOS MOLINOS-GUADARRAMA",
+        "COD_DEPEND": "12005",
+        "COD_TRAMO": "011100010",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "280875",
+        "CODIGO_POS": "28460",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4506737.4689,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 18817,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.06647004457736,
+          40.7374871277599
+        ]
+      },
+      "properties": {
+        "FID": 18817,
+        "NOMBRE": "CERCEDILLA",
+        "COD_DEPEND": "12006",
+        "COD_TRAMO": "011100010",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "280382",
+        "CODIGO_POS": "28470",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4510163.2459,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 18818,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.12538525298794,
+          40.7056437841402
+        ]
+      },
+      "properties": {
+        "FID": 18818,
+        "NOMBRE": "TABLADA",
+        "COD_DEPEND": "12007",
+        "COD_TRAMO": "011100020",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "280685",
+        "CODIGO_POS": "28440",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4506690.5042,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20043,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.15773372509912,
+          40.7169018074882
+        ]
+      },
+      "properties": {
+        "FID": 20043,
+        "NOMBRE": "GUDILLOS (APD)",
+        "COD_DEPEND": "12008",
+        "COD_TRAMO": "011100030",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "400766",
+        "CODIGO_POS": "40400",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4507975.7406,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20044,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.18142497907655,
+          40.7149448642035
+        ]
+      },
+      "properties": {
+        "FID": 20044,
+        "NOMBRE": "SAN RAFAEL (APD)",
+        "COD_DEPEND": "12009",
+        "COD_TRAMO": "011100030",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "400766",
+        "CODIGO_POS": "40400",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4507785.1543,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20094,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.18955081264135,
+          40.7408301719667
+        ]
+      },
+      "properties": {
+        "FID": 20094,
+        "NOMBRE": "EL ESPINAR",
+        "COD_DEPEND": "12010",
+        "COD_TRAMO": "011100030",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "400766",
+        "CODIGO_POS": "40400",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4510667.891,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 18662,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.20740868553948,
+          40.7785248818101
+        ]
+      },
+      "properties": {
+        "FID": 18662,
+        "NOMBRE": "LOS ANGELES DE SAN R. (APD)",
+        "COD_DEPEND": "12011",
+        "COD_TRAMO": "011100030",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "400766",
+        "CODIGO_POS": "40400",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4514872.9121,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 18663,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.2035566175164,
+          40.8009016350598
+        ]
+      },
+      "properties": {
+        "FID": 18663,
+        "NOMBRE": "OTERO-HERREROS (APD)",
+        "COD_DEPEND": "12012",
+        "COD_TRAMO": "011100030",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "401522",
+        "CODIGO_POS": "40422",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4517352.467,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 18664,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.16815017600797,
+          40.8327024154764
+        ]
+      },
+      "properties": {
+        "FID": 18664,
+        "NOMBRE": "ORTIGOSA DEL MONTE (APD)",
+        "COD_DEPEND": "12013",
+        "COD_TRAMO": "011100030",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "409010",
+        "CODIGO_POS": "40421",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4520842.2518,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 18665,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.14114216069553,
+          40.8566436286423
+        ]
+      },
+      "properties": {
+        "FID": 18665,
+        "NOMBRE": "NAVAS DE RIOFRIO-LA LOSA",
+        "COD_DEPEND": "12014",
+        "COD_TRAMO": "011100030",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "409046",
+        "CODIGO_POS": "40420",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4523469.9488,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 18819,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.11350444487436,
+          40.9342240718932
+        ]
+      },
+      "properties": {
+        "FID": 18819,
+        "NOMBRE": "SEGOVIA",
+        "COD_DEPEND": "12100",
+        "COD_TRAMO": "011100030",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "401945",
+        "CODIGO_POS": "40006",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4532052.2062,
+        "V_DESDE": 1
+      }
+    }
+  ]
+}
