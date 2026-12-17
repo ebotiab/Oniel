@@ -1,0 +1,316 @@
+{
+  "line": {
+    "id": "la-plana-reus",
+    "name": "Línea convencional La Plana-Picamoixons – Reus",
+    "short_name": "230",
+    "sort_order": 74,
+    "zone": "cataluna",
+    "mode": "ferrocarril",
+    "infrastructure_manager": "adif",
+    "gauge_mm": 1668,
+    "electrification": "3 kV CC",
+    "max_speed_kmh": 140,
+    "tracks": 1,
+    "pk_origin_km": 68.6,
+    "reference_length_km": 20.889,
+    "status": "disponible",
+    "verification_source_id": "adif-declaracion-red-2026-mapas",
+    "description": "Los trenes de la R14 dejan en La Plana-Picamoixons la línea de Valls y bajan a Reus por Alcover y La Selva del Camp. En Reus toman la misma vía que los regionales de Caspe para seguir hasta Tarragona.\n\nMientras el tren no llega desde Les Borges Blanques, el viaje por ferrocarril hacia Tarragona empieza en La Plana-Picamoixons. En sentido contrario el tren termina allí.",
+    "geometry_source": {
+      "source_id": "adif-tramos-v68",
+      "parts": [
+        {
+          "adif_sections": [
+            "022300010"
+          ],
+          "from": [
+            1.1942528,
+            41.3066334
+          ],
+          "source_id": "adif-tramos-v68",
+          "to": [
+            1.0999316,
+            41.1606187
+          ],
+          "trim": true,
+          "file": "raw/adif/tramos_2026-12-16.geojson.gz"
+        }
+      ]
+    }
+  },
+  "operators": [
+    {
+      "id": "adif",
+      "name": "Adif / Adif Alta Velocidad",
+      "role": "administrador_infraestructura",
+      "source_id": "adif-mapa-red"
+    },
+    {
+      "id": "renfe",
+      "name": "Renfe Viajeros",
+      "role": "operador",
+      "source_id": "renfe-gtfs-av-ld-md"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "la-plana-picamoixons",
+      "name": "La Plana-Picamoixons",
+      "kind": "estacion",
+      "position": {
+        "lon": 1.1942528,
+        "lat": 41.3066334
+      },
+      "shared": true,
+      "anchor_geometry": true
+    },
+    {
+      "id": "alcover",
+      "name": "Alcover",
+      "kind": "estacion",
+      "adif_code": "73101",
+      "position": {
+        "lon": 1.17416761,
+        "lat": 41.26156346
+      },
+      "source_id": "adif-dependencias-valls-reus",
+      "description": "Primera estación desde La Plana-Picamoixons por la línea de Reus. La R13 sigue el otro itinerario, por Valls."
+    },
+    {
+      "id": "la-selva-del-camp",
+      "name": "La Selva del Camp",
+      "kind": "estacion",
+      "adif_code": "73102",
+      "position": {
+        "lon": 1.14396761,
+        "lat": 41.21126925
+      },
+      "source_id": "adif-dependencias-valls-reus",
+      "description": "Apeadero entre Alcover y Reus. Los trenes de la R14 lo recorren antes de unirse a la línea de Caspe."
+    },
+    {
+      "id": "reus",
+      "name": "Reus",
+      "kind": "estacion",
+      "adif_code": "71400",
+      "position": {
+        "lon": 1.10008182,
+        "lat": 41.16049774
+      },
+      "source_id": "adif-dependencias-valls-reus",
+      "description": "En Reus se encuentran los regionales de la R14, que llegan por La Selva del Camp, y los de la R15, que siguen la línea de Caspe. Para ir a Tarragona unos y otros continúan por Vila-seca."
+    }
+  ],
+  "connections": [],
+  "attribute_sections": [
+    {
+      "attribute": "tracks",
+      "from_node": "la-plana-picamoixons",
+      "to_node": "reus",
+      "value": 1,
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-17",
+      "note": "La tramificación V68 identifica vía única de ancho ibérico."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "la-plana-picamoixons",
+      "to_node": "reus",
+      "value": 140,
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Mapa 3. Máxima de 140 km/h en la línea 230."
+    },
+    {
+      "attribute": "proteccion_tren",
+      "from_node": "la-plana-picamoixons",
+      "to_node": "reus",
+      "value": "asfa",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Mapa 4. ASFA en la línea convencional."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "la-plana-picamoixons",
+      "to_node": "reus",
+      "value": "bau",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Mapa 4. Bloqueo automático de vía única."
+    },
+    {
+      "attribute": "mando",
+      "from_node": "la-plana-picamoixons",
+      "to_node": "reus",
+      "value": "ctc",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Mapa 4. El bloqueo lleva la indicación ctc."
+    }
+  ],
+  "corridor_filter": {
+    "description": "Los trenes de la R14 paran en La Plana-Picamoixons y Reus. Se incluyen también los que terminan en Tarragona.",
+    "required_stop_ids": [
+      "73100",
+      "71400"
+    ]
+  },
+  "stop_mappings": {
+    "73100": {
+      "node": "la-plana-picamoixons"
+    },
+    "73101": {
+      "node": "alcover"
+    },
+    "73102": {
+      "node": "la-selva-del-camp"
+    },
+    "71400": {
+      "node": "reus"
+    },
+    "71401": {
+      "exits": [
+        "reus"
+      ],
+      "via": [
+        {
+          "line": "reus-bif-vila-seca",
+          "node": "reus"
+        },
+        {
+          "line": "tarragona-barcelona",
+          "node": "bif-vila-seca"
+        }
+      ]
+    },
+    "71500": {
+      "exits": [
+        "reus"
+      ],
+      "via": [
+        {
+          "line": "reus-bif-vila-seca",
+          "node": "reus"
+        },
+        {
+          "line": "tarragona-barcelona",
+          "node": "bif-vila-seca"
+        }
+      ]
+    },
+    "71502": {
+      "exits": [
+        "reus"
+      ],
+      "via": [
+        {
+          "line": "reus-bif-vila-seca",
+          "node": "reus"
+        },
+        {
+          "line": "tarragona-barcelona",
+          "node": "bif-vila-seca"
+        }
+      ]
+    },
+    "71503": {
+      "exits": [
+        "reus"
+      ],
+      "via": [
+        {
+          "line": "reus-bif-vila-seca",
+          "node": "reus"
+        },
+        {
+          "line": "tarragona-barcelona",
+          "node": "bif-vila-seca"
+        }
+      ]
+    },
+    "71600": {
+      "exits": [
+        "reus"
+      ],
+      "via": [
+        {
+          "line": "reus-bif-vila-seca",
+          "node": "reus"
+        },
+        {
+          "line": "tarragona-barcelona",
+          "node": "bif-vila-seca"
+        }
+      ]
+    },
+    "71700": {
+      "exits": [
+        "reus"
+      ],
+      "via": [
+        {
+          "line": "reus-bif-vila-seca",
+          "node": "reus"
+        },
+        {
+          "line": "tarragona-barcelona",
+          "node": "bif-vila-seca"
+        }
+      ]
+    },
+    "71801": {
+      "exits": [
+        "reus"
+      ],
+      "via": [
+        {
+          "line": "reus-bif-vila-seca",
+          "node": "reus"
+        },
+        {
+          "line": "tarragona-barcelona",
+          "node": "bif-vila-seca"
+        }
+      ]
+    },
+    "71802": {
+      "exits": [
+        "reus"
+      ],
+      "via": [
+        {
+          "line": "reus-bif-vila-seca",
+          "node": "reus"
+        },
+        {
+          "line": "tarragona-barcelona",
+          "node": "bif-vila-seca"
+        },
+        {
+          "line": "barcelona-sants-franca",
+          "node": "barcelona-sants"
+        }
+      ]
+    },
+    "79400": {
+      "exits": [
+        "reus"
+      ],
+      "via": [
+        {
+          "line": "reus-bif-vila-seca",
+          "node": "reus"
+        },
+        {
+          "line": "tarragona-barcelona",
+          "node": "bif-vila-seca"
+        },
+        {
+          "line": "barcelona-sants-franca",
+          "node": "barcelona-sants"
+        }
+      ]
+    }
+  }
+}

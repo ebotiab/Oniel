@@ -47,6 +47,7 @@ SPECS = [
     VALENCIA_ALICANTE_SPEC,
     LOGRONO_MIRANDA_SPEC,
     TARRAGONA_BARCELONA_SPEC,
+    DATA_DIR / "curated" / "lleida-valls-sant-vicenc.json",
 ]
 
 #: Una línea de juguete, con sus nodos en el orden del kilometraje.

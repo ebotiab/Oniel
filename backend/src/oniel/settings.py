@@ -97,6 +97,9 @@ class Settings(BaseSettings):
         "hospitalet-sants",
         "enlace-perales-del-rio",
         "enlace-jesus-joaquin-sorolla",
+        "lleida-valls-sant-vicenc",
+        "la-plana-reus",
+        "reus-bif-vila-seca",
     ]
 
 

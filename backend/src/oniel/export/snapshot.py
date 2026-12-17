@@ -61,7 +61,9 @@ async def _export_snapshot(
     day = date or coverage.reference_date or dt.date.today()
     _write(out_dir / "coverage.json", coverage.model_dump(mode="json"))
     index = await network_repo.fetch_index(conn)
-    _write(out_dir / "index.json", index.model_dump(mode="json"))
+    # El visor estático ya lee annotations. La API mantiene el alias interruptions
+    # para las versiones antiguas, sin repetir todo el detalle al descargar el índice.
+    _write(out_dir / "index.json", index.model_dump(mode="json", exclude={"interruptions"}))
     # Un fichero por línea; la carpeta se rehace entera para que no queden líneas retiradas.
     lines_dir = out_dir / "lines"
     if lines_dir.exists():
@@ -82,7 +84,6 @@ async def _export_snapshot(
     if history_dir.exists():
         shutil.rmtree(history_dir)
     datasets = await datasets_repo.fetch_datasets(conn)
-    gaps = availability(datasets, day)
     refs = await datasets_repo.reference_dates(conn)
     segments_history = await services_repo.segment_histories(
         conn, [s.id for s in network.segments], refs
@@ -124,7 +125,9 @@ async def _export_snapshot(
             date=day,
             passes=passes,
             counts=kinds,
-            **gaps.warnings(segment_operators(network.lines, segment.line_id, segment.id)),
+            **availability(datasets, day, location=segment.id).warnings(
+                segment_operators(network.lines, segment.line_id, segment.id)
+            ),
             interruptions=[
                 i for i in network.interruptions if segment.id in i.segment_ids and i.active_on(day)
             ],
@@ -145,7 +148,9 @@ async def _export_snapshot(
                     date=day,
                     calls=calls[node.id],
                     destinations=destinations[node.id],
-                    **gaps.warnings(node_operators(network.lines, memberships[node.id])),
+                    **availability(datasets, day, location=node.id).warnings(
+                        node_operators(network.lines, memberships[node.id])
+                    ),
                 ).model_dump(mode="json"),
             )
     # Retira las fichas antiguas después de escribir las nuevas, por ejemplo al dividir un tramo.

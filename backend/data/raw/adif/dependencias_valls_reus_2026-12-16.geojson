@@ -1,0 +1,605 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": 19681,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          1.10008182249597,
+          41.1604977396119
+        ]
+      },
+      "properties": {
+        "FID": 19681,
+        "NOMBRE": "REUS",
+        "COD_DEPEND": "71400",
+        "COD_TRAMO": "022100120",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "431233",
+        "CODIGO_POS": "43203",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4564683.073,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20800,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          1.15033587119736,
+          41.1127896090087
+        ]
+      },
+      "properties": {
+        "FID": 20800,
+        "NOMBRE": "VILA-SECA (APD)",
+        "COD_DEPEND": "71401",
+        "COD_TRAMO": "022100135",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "431711",
+        "CODIGO_POS": "43480",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4559585.2209,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19683,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          1.25319225039648,
+          41.111498727536
+        ]
+      },
+      "properties": {
+        "FID": 19683,
+        "NOMBRE": "TARRAGONA",
+        "COD_DEPEND": "71500",
+        "COD_TRAMO": "022100140",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "431482",
+        "CODIGO_POS": "43004",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4559859.1856,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20196,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          1.52465591222352,
+          41.186152043868
+        ]
+      },
+      "properties": {
+        "FID": 20196,
+        "NOMBRE": "SANT VICENÇ DE CALDERS",
+        "COD_DEPEND": "71600",
+        "COD_TRAMO": "022100150",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "431634",
+        "CODIGO_POS": "43880",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4569300.8089,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20195,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          1.44010964619004,
+          41.1839277347425
+        ]
+      },
+      "properties": {
+        "FID": 20195,
+        "NOMBRE": "RODA DE BARA",
+        "COD_DEPEND": "72100",
+        "COD_TRAMO": "022000460",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "431310",
+        "CODIGO_POS": "43883",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4568687.6063,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 18764,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          1.45518077310437,
+          41.18640893274
+        ]
+      },
+      "properties": {
+        "FID": 18764,
+        "NOMBRE": "RODA DE MAR (APD)",
+        "COD_DEPEND": "72101",
+        "COD_TRAMO": "022000470",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "431310",
+        "CODIGO_POS": "43883",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4569027.9281,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 18721,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          0.733433425549122,
+          41.5536776387661
+        ]
+      },
+      "properties": {
+        "FID": 18721,
+        "NOMBRE": "PUIGVERD DE LLEIDA-ARTESA",
+        "COD_DEPEND": "73001",
+        "COD_TRAMO": "022000415",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "251826",
+        "CODIGO_POS": "25153",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4606957.721,
+        "V_DESDE": 2
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 18998,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          0.825521623405242,
+          41.5439019027374
+        ]
+      },
+      "properties": {
+        "FID": 18998,
+        "NOMBRE": "JUNEDA",
+        "COD_DEPEND": "73002",
+        "COD_TRAMO": "022000430",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "251193",
+        "CODIGO_POS": "25430",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4606208.729,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 18999,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          0.877256747103239,
+          41.5217329209894
+        ]
+      },
+      "properties": {
+        "FID": 18999,
+        "NOMBRE": "LES BORGES BLANQUES",
+        "COD_DEPEND": "73003",
+        "COD_TRAMO": "022000430",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "250582",
+        "CODIGO_POS": "25400",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4603939.554,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19000,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          0.924432041347571,
+          41.5042015149977
+        ]
+      },
+      "properties": {
+        "FID": 19000,
+        "NOMBRE": "LA FLORESTA (APD)",
+        "COD_DEPEND": "73004",
+        "COD_TRAMO": "022000430",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "250925",
+        "CODIGO_POS": "25413",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4602170.6389,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 18722,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          0.970319196896323,
+          41.4250720768205
+        ]
+      },
+      "properties": {
+        "FID": 18722,
+        "NOMBRE": "VINAIXA",
+        "COD_DEPEND": "73005",
+        "COD_TRAMO": "022000430",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "252555",
+        "CODIGO_POS": "25440",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4593558.3617,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19002,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          1.0459843950858,
+          41.4027037867956
+        ]
+      },
+      "properties": {
+        "FID": 19002,
+        "NOMBRE": "VIMBODI I POBLET (APD)",
+        "COD_DEPEND": "73006",
+        "COD_TRAMO": "022000440",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "431763",
+        "CODIGO_POS": "43430",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4591367.5214,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19003,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          1.10331607963559,
+          41.4006197651656
+        ]
+      },
+      "properties": {
+        "FID": 19003,
+        "NOMBRE": "LESPLUGA DE FRANCOLI",
+        "COD_DEPEND": "73007",
+        "COD_TRAMO": "022000440",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "430542",
+        "CODIGO_POS": "43440",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4591361.9289,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19004,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          1.16552859289981,
+          41.3765645479428
+        ]
+      },
+      "properties": {
+        "FID": 19004,
+        "NOMBRE": "MONTBLANC",
+        "COD_DEPEND": "73008",
+        "COD_TRAMO": "022000440",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "430862",
+        "CODIGO_POS": "43400",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4588939.176,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19005,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          1.17647762596275,
+          41.3376496089359
+        ]
+      },
+      "properties": {
+        "FID": 19005,
+        "NOMBRE": "VILAVERD",
+        "COD_DEPEND": "73009",
+        "COD_TRAMO": "022000440",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "431726",
+        "CODIGO_POS": "43490",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4584661.6637,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19006,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          1.18128445391947,
+          41.3184618915728
+        ]
+      },
+      "properties": {
+        "FID": 19006,
+        "NOMBRE": "LA RIBA (APD)",
+        "COD_DEPEND": "73010",
+        "COD_TRAMO": "022000440",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "431248",
+        "CODIGO_POS": "43450",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4582550.2091,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20194,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          1.19492901418267,
+          41.3060957718526
+        ]
+      },
+      "properties": {
+        "FID": 20194,
+        "NOMBRE": "LA PLANA-PICAMOIXONS",
+        "COD_DEPEND": "73100",
+        "COD_TRAMO": "022000440",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "431613",
+        "CODIGO_POS": "43800",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4581232.1339,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19368,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          1.17416760533167,
+          41.2615634637461
+        ]
+      },
+      "properties": {
+        "FID": 19368,
+        "NOMBRE": "ALCOVER",
+        "COD_DEPEND": "73101",
+        "COD_TRAMO": "022300010",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "430056",
+        "CODIGO_POS": "43460",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4576202.7073,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 21154,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          1.14396760865293,
+          41.2112692489063
+        ]
+      },
+      "properties": {
+        "FID": 21154,
+        "NOMBRE": "LA SELVA DEL CAMP (APD)",
+        "COD_DEPEND": "73102",
+        "COD_TRAMO": "022300010",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "431457",
+        "CODIGO_POS": "43470",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4570496.0507,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19009,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          1.37658199451348,
+          41.2234593661871
+        ]
+      },
+      "properties": {
+        "FID": 19009,
+        "NOMBRE": "SALOMO",
+        "COD_DEPEND": "76001",
+        "COD_TRAMO": "022000460",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "431359",
+        "CODIGO_POS": "43885",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4572807.277,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19008,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          1.31746115355388,
+          41.2395423650492
+        ]
+      },
+      "properties": {
+        "FID": 19008,
+        "NOMBRE": "VILABELLA (APD)",
+        "COD_DEPEND": "76002",
+        "COD_TRAMO": "022000460",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "431652",
+        "CODIGO_POS": "43886",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4574345.0533,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19007,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          1.29749376453249,
+          41.2502881213539
+        ]
+      },
+      "properties": {
+        "FID": 19007,
+        "NOMBRE": "NULLES-BRAFIM (APD)",
+        "COD_DEPEND": "76003",
+        "COD_TRAMO": "022000460",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "430982",
+        "CODIGO_POS": "43887",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4575455.3162,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 18723,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          1.25871565652685,
+          41.2895845327525
+        ]
+      },
+      "properties": {
+        "FID": 18723,
+        "NOMBRE": "VALLS",
+        "COD_DEPEND": "76004",
+        "COD_TRAMO": "022000450",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "431613",
+        "CODIGO_POS": "43800",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4579659.0626,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 18720,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          0.632786271791445,
+          41.6208500982781
+        ]
+      },
+      "properties": {
+        "FID": 18720,
+        "NOMBRE": "LLEIDA-PIRINEUS",
+        "COD_DEPEND": "78400",
+        "COD_TRAMO": "120560010",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "251207",
+        "CODIGO_POS": "25007",
+        "COD_TITULA": "AV",
+        "UTM_Y": 4614058.5857,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 21131,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          1.14246443546457,
+          41.119921941089
+        ]
+      },
+      "properties": {
+        "FID": 21131,
+        "NOMBRE": "BIF. VILASECA",
+        "COD_DEPEND": "B7510",
+        "COD_TRAMO": "022100125",
+        "COD_TIPO_D": "B",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": " ",
+        "CODIGO_POS": " ",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4560345.7609,
+        "V_DESDE": 36
+      }
+    }
+  ]
+}

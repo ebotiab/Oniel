@@ -835,6 +835,68 @@
             "1323212026-11-07",
             "1323312026-11-07"
           ]
+        },
+        {
+          "source_id": "rodalies-pat-les-borges-2026-07",
+          "road": [
+            "73008",
+            "73007",
+            "73006",
+            "73005",
+            "73003",
+            "73002",
+            "73001",
+            "78400"
+          ],
+          "trip_ids": [
+            "1504012026-11-07"
+          ],
+          "transfer_stop": "73100"
+        },
+        {
+          "source_id": "rodalies-pat-les-borges-2026-07",
+          "road": [
+            "73008",
+            "73007",
+            "73006",
+            "73005",
+            "73003",
+            "73002",
+            "78400"
+          ],
+          "trip_ids": [
+            "1504112026-11-07",
+            "1504312026-11-07",
+            "1504412026-11-07",
+            "1504612026-11-07",
+            "1504712026-11-07"
+          ],
+          "transfer_stop": "73100"
+        },
+        {
+          "source_id": "rodalies-pat-les-borges-2026-07",
+          "road": [
+            "73010",
+            "73009",
+            "73008",
+            "73007",
+            "73006",
+            "73005",
+            "73004",
+            "73003",
+            "73002",
+            "73001",
+            "78400"
+          ],
+          "trip_ids": [
+            "1504212026-11-07",
+            "1504512026-11-07",
+            "1505112026-11-07",
+            "1505212026-11-07",
+            "1505312026-11-07",
+            "1505412026-11-07"
+          ],
+          "transfer_stop": "73100"
         }
       ]
     },
@@ -1674,6 +1736,68 @@
             "1323212026-11-11",
             "1323312026-11-11"
           ]
+        },
+        {
+          "source_id": "rodalies-pat-les-borges-2026-07",
+          "road": [
+            "73008",
+            "73007",
+            "73006",
+            "73005",
+            "73003",
+            "73002",
+            "73001",
+            "78400"
+          ],
+          "trip_ids": [
+            "1504012026-11-11"
+          ],
+          "transfer_stop": "73100"
+        },
+        {
+          "source_id": "rodalies-pat-les-borges-2026-07",
+          "road": [
+            "73008",
+            "73007",
+            "73006",
+            "73005",
+            "73003",
+            "73002",
+            "78400"
+          ],
+          "trip_ids": [
+            "1504112026-11-11",
+            "1504312026-11-11",
+            "1504412026-11-11",
+            "1504612026-11-11",
+            "1504712026-11-11"
+          ],
+          "transfer_stop": "73100"
+        },
+        {
+          "source_id": "rodalies-pat-les-borges-2026-07",
+          "road": [
+            "73010",
+            "73009",
+            "73008",
+            "73007",
+            "73006",
+            "73005",
+            "73004",
+            "73003",
+            "73002",
+            "73001",
+            "78400"
+          ],
+          "trip_ids": [
+            "1504212026-11-11",
+            "1504512026-11-11",
+            "1505112026-11-11",
+            "1505212026-11-11",
+            "1505312026-11-11",
+            "1505412026-11-11"
+          ],
+          "transfer_stop": "73100"
         }
       ]
     },
@@ -2504,6 +2628,68 @@
             "1323212026-11-16",
             "1323312026-11-16"
           ]
+        },
+        {
+          "source_id": "rodalies-pat-les-borges-2026-07",
+          "road": [
+            "73008",
+            "73007",
+            "73006",
+            "73005",
+            "73003",
+            "73002",
+            "73001",
+            "78400"
+          ],
+          "trip_ids": [
+            "1504012026-11-16"
+          ],
+          "transfer_stop": "73100"
+        },
+        {
+          "source_id": "rodalies-pat-les-borges-2026-07",
+          "road": [
+            "73008",
+            "73007",
+            "73006",
+            "73005",
+            "73003",
+            "73002",
+            "78400"
+          ],
+          "trip_ids": [
+            "1504112026-11-16",
+            "1504312026-11-16",
+            "1504412026-11-16",
+            "1504612026-11-16",
+            "1504712026-11-16"
+          ],
+          "transfer_stop": "73100"
+        },
+        {
+          "source_id": "rodalies-pat-les-borges-2026-07",
+          "road": [
+            "73010",
+            "73009",
+            "73008",
+            "73007",
+            "73006",
+            "73005",
+            "73004",
+            "73003",
+            "73002",
+            "73001",
+            "78400"
+          ],
+          "trip_ids": [
+            "1504212026-11-16",
+            "1504512026-11-16",
+            "1505112026-11-16",
+            "1505212026-11-16",
+            "1505312026-11-16",
+            "1505412026-11-16"
+          ],
+          "transfer_stop": "73100"
         }
       ]
     },
@@ -2803,7 +2989,8 @@
             "1504012026-12-15",
             "1504012026-12-22",
             "1504012027-01-01"
-          ]
+          ],
+          "transfer_stop": "73100"
         },
         {
           "source_id": "rodalies-pat-les-borges-2026-07",
@@ -2831,7 +3018,8 @@
             "1504612027-01-01",
             "1504712026-12-15",
             "1504712027-01-01"
-          ]
+          ],
+          "transfer_stop": "73100"
         },
         {
           "source_id": "rodalies-pat-les-borges-2026-07",
@@ -2865,7 +3053,8 @@
             "1505312027-01-01",
             "1505412026-12-15",
             "1505412027-01-01"
-          ]
+          ],
+          "transfer_stop": "73100"
         },
         {
           "source_id": "rodalies-pat-castelldefels-2026-12",
@@ -2924,7 +3113,184 @@
             "1505312026-12-15",
             "1505512026-12-15",
             "1505512026-12-21"
-          ]
+          ],
+          "terminal": {
+            "stop_id": "71600",
+            "times": {
+              "15000": [
+                22740,
+                22740
+              ],
+              "15001": [
+                28080,
+                28140
+              ],
+              "15002": [
+                24540,
+                24540
+              ],
+              "15003": [
+                31680,
+                31740
+              ],
+              "15004": [
+                33540,
+                33540
+              ],
+              "15005": [
+                38880,
+                38940
+              ],
+              "15006": [
+                37140,
+                37140
+              ],
+              "15007": [
+                42480,
+                42540
+              ],
+              "15009": [
+                49680,
+                49740
+              ],
+              "15010": [
+                47940,
+                47940
+              ],
+              "15011": [
+                55080,
+                55140
+              ],
+              "15012": [
+                51540,
+                51540
+              ],
+              "15013": [
+                58680,
+                58740
+              ],
+              "15014": [
+                56940,
+                56940
+              ],
+              "15015": [
+                64080,
+                64140
+              ],
+              "15016": [
+                62340,
+                62340
+              ],
+              "15017": [
+                69480,
+                69540
+              ],
+              "15018": [
+                64140,
+                64140
+              ],
+              "15019": [
+                74880,
+                74940
+              ],
+              "15020": [
+                67740,
+                67740
+              ],
+              "15021": [
+                80280,
+                80340
+              ],
+              "15022": [
+                73140,
+                73140
+              ],
+              "15023": [
+                82080,
+                82140
+              ],
+              "15024": [
+                78600,
+                78600
+              ],
+              "15030": [
+                29940,
+                29940
+              ],
+              "15031": [
+                26280,
+                26340
+              ],
+              "15033": [
+                53280,
+                53340
+              ],
+              "15034": [
+                35400,
+                35400
+              ],
+              "15036": [
+                44340,
+                44340
+              ],
+              "15038": [
+                69540,
+                69540
+              ],
+              "15039": [
+                71280,
+                71340
+              ],
+              "15040": [
+                26340,
+                26340
+              ],
+              "15041": [
+                29700,
+                29760
+              ],
+              "15042": [
+                35460,
+                35460
+              ],
+              "15043": [
+                56700,
+                56760
+              ],
+              "15044": [
+                62580,
+                62580
+              ],
+              "15045": [
+                65760,
+                65760
+              ],
+              "15046": [
+                71460,
+                71460
+              ],
+              "15047": [
+                72960,
+                72960
+              ],
+              "15050": [
+                28200,
+                28200
+              ],
+              "15052": [
+                55140,
+                55140
+              ],
+              "15053": [
+                46140,
+                46140
+              ],
+              "15055": [
+                76680,
+                76740
+              ]
+            }
+          }
         },
         {
           "source_id": "rodalies-pat-r16-2026-12",
@@ -4269,6 +4635,182 @@
             "1323312026-12-21",
             "1323312027-01-01"
           ]
+        },
+        {
+          "source_id": "renfe-r11-2026-12",
+          "trip_ids": [],
+          "regional_offer": {
+            "file": "rodalies_2026-12-16.zip",
+            "route": "R13",
+            "trips": [
+              "5149X33500R13",
+              "5149X33501R13",
+              "5149X33502R13",
+              "5149X33503R13",
+              "5149X33504R13",
+              "5149X33505R13",
+              "5149X33506R13",
+              "5149X33507R13",
+              "5149X33508R13",
+              "5149X33509R13",
+              "5150J33500R13",
+              "5150J33501R13",
+              "5150J33502R13",
+              "5150J33503R13",
+              "5150J33504R13",
+              "5150J33505R13",
+              "5150J33506R13",
+              "5150J33507R13",
+              "5150J33508R13",
+              "5150J33509R13",
+              "5151V33500R13",
+              "5151V33501R13",
+              "5151V33502R13",
+              "5151V33503R13",
+              "5151V33504R13",
+              "5151V33505R13",
+              "5151V33506R13",
+              "5151V33507R13",
+              "5151V33508R13",
+              "5151V33509R13",
+              "5152S33500R13",
+              "5152S33501R13",
+              "5152S33502R13",
+              "5152S33503R13",
+              "5152S33504R13",
+              "5152S33505R13",
+              "5152S33506R13",
+              "5152S33507R13",
+              "5152S33508R13",
+              "5152S33509R13",
+              "5153D33500R13",
+              "5153D33501R13",
+              "5153D33502R13",
+              "5153D33503R13",
+              "5153D33504R13",
+              "5153D33505R13",
+              "5153D33506R13",
+              "5153D33507R13",
+              "5153D33508R13",
+              "5153D33509R13",
+              "5154L33500R13",
+              "5154L33501R13",
+              "5154L33502R13",
+              "5154L33503R13",
+              "5154L33504R13",
+              "5154L33505R13",
+              "5154L33506R13",
+              "5154L33507R13",
+              "5154L33508R13",
+              "5154L33509R13",
+              "5155M33500R13",
+              "5155M33501R13",
+              "5155M33502R13",
+              "5155M33503R13",
+              "5155M33504R13",
+              "5155M33505R13",
+              "5155M33506R13",
+              "5155M33507R13",
+              "5155M33508R13",
+              "5155M33509R13",
+              "5156X33500R13",
+              "5156X33501R13",
+              "5156X33502R13",
+              "5156X33503R13",
+              "5156X33504R13",
+              "5156X33505R13",
+              "5156X33506R13",
+              "5156X33507R13",
+              "5156X33508R13",
+              "5156X33509R13",
+              "5158V33500R13",
+              "5158V33501R13",
+              "5158V33502R13",
+              "5158V33503R13",
+              "5158V33504R13",
+              "5158V33505R13",
+              "5158V33506R13",
+              "5158V33507R13",
+              "5158V33508R13",
+              "5158V33509R13",
+              "5159S33500R13",
+              "5159S33501R13",
+              "5159S33502R13",
+              "5159S33503R13",
+              "5159S33504R13",
+              "5159S33505R13",
+              "5159S33506R13",
+              "5159S33507R13",
+              "5159S33508R13",
+              "5159S33509R13",
+              "5160D33500R13",
+              "5160D33501R13",
+              "5160D33502R13",
+              "5160D33503R13",
+              "5160D33504R13",
+              "5160D33505R13",
+              "5160D33506R13",
+              "5160D33507R13",
+              "5160D33508R13",
+              "5160D33509R13",
+              "5161L33500R13",
+              "5161L33501R13",
+              "5161L33502R13",
+              "5161L33503R13",
+              "5161L33504R13",
+              "5161L33505R13",
+              "5161L33506R13",
+              "5161L33507R13",
+              "5161L33508R13",
+              "5161L33509R13",
+              "5162M33500R13",
+              "5162M33501R13",
+              "5162M33502R13",
+              "5162M33503R13",
+              "5162M33504R13",
+              "5162M33505R13",
+              "5162M33506R13",
+              "5162M33507R13",
+              "5162M33508R13",
+              "5162M33509R13",
+              "5163X33500R13",
+              "5163X33501R13",
+              "5163X33502R13",
+              "5163X33503R13",
+              "5163X33504R13",
+              "5163X33505R13",
+              "5163X33506R13",
+              "5163X33507R13",
+              "5163X33508R13",
+              "5163X33509R13",
+              "5164J33500R13",
+              "5164J33501R13",
+              "5164J33502R13",
+              "5164J33503R13",
+              "5164J33504R13",
+              "5164J33505R13",
+              "5164J33506R13",
+              "5164J33507R13",
+              "5164J33508R13",
+              "5164J33509R13"
+            ]
+          }
+        },
+        {
+          "source_id": "rodalies-r15-obras-reus-2026-12",
+          "period": [
+            "2026-12-15",
+            "2026-12-21"
+          ],
+          "trip_ids": [
+            "3556912026-12-15"
+          ],
+          "confirmed_departure": {
+            "stop_id": "71503",
+            "arrival_s": 84480,
+            "original_s": 84480,
+            "departure_s": 84540
+          }
         }
       ],
       "stop_id_aliases": {},
@@ -4589,7 +5131,8 @@
             "1504012026-12-16",
             "1504012026-12-22",
             "1504012027-01-01"
-          ]
+          ],
+          "transfer_stop": "73100"
         },
         {
           "source_id": "rodalies-pat-les-borges-2026-07",
@@ -4617,7 +5160,8 @@
             "1504612027-01-01",
             "1504712026-12-16",
             "1504712027-01-01"
-          ]
+          ],
+          "transfer_stop": "73100"
         },
         {
           "source_id": "rodalies-pat-les-borges-2026-07",
@@ -4651,7 +5195,8 @@
             "1505312027-01-01",
             "1505412026-12-16",
             "1505412027-01-01"
-          ]
+          ],
+          "transfer_stop": "73100"
         },
         {
           "source_id": "rodalies-pat-castelldefels-2026-12",
@@ -4710,7 +5255,184 @@
             "1505312026-12-16",
             "1505512026-12-16",
             "1505512026-12-21"
-          ]
+          ],
+          "terminal": {
+            "stop_id": "71600",
+            "times": {
+              "15000": [
+                22740,
+                22740
+              ],
+              "15001": [
+                28080,
+                28140
+              ],
+              "15002": [
+                24540,
+                24540
+              ],
+              "15003": [
+                31680,
+                31740
+              ],
+              "15004": [
+                33540,
+                33540
+              ],
+              "15005": [
+                38880,
+                38940
+              ],
+              "15006": [
+                37140,
+                37140
+              ],
+              "15007": [
+                42480,
+                42540
+              ],
+              "15009": [
+                49680,
+                49740
+              ],
+              "15010": [
+                47940,
+                47940
+              ],
+              "15011": [
+                55080,
+                55140
+              ],
+              "15012": [
+                51540,
+                51540
+              ],
+              "15013": [
+                58680,
+                58740
+              ],
+              "15014": [
+                56940,
+                56940
+              ],
+              "15015": [
+                64080,
+                64140
+              ],
+              "15016": [
+                62340,
+                62340
+              ],
+              "15017": [
+                69480,
+                69540
+              ],
+              "15018": [
+                64140,
+                64140
+              ],
+              "15019": [
+                74880,
+                74940
+              ],
+              "15020": [
+                67740,
+                67740
+              ],
+              "15021": [
+                80280,
+                80340
+              ],
+              "15022": [
+                73140,
+                73140
+              ],
+              "15023": [
+                82080,
+                82140
+              ],
+              "15024": [
+                78600,
+                78600
+              ],
+              "15030": [
+                29940,
+                29940
+              ],
+              "15031": [
+                26280,
+                26340
+              ],
+              "15033": [
+                53280,
+                53340
+              ],
+              "15034": [
+                35400,
+                35400
+              ],
+              "15036": [
+                44340,
+                44340
+              ],
+              "15038": [
+                69540,
+                69540
+              ],
+              "15039": [
+                71280,
+                71340
+              ],
+              "15040": [
+                26340,
+                26340
+              ],
+              "15041": [
+                29700,
+                29760
+              ],
+              "15042": [
+                35460,
+                35460
+              ],
+              "15043": [
+                56700,
+                56760
+              ],
+              "15044": [
+                62580,
+                62580
+              ],
+              "15045": [
+                65760,
+                65760
+              ],
+              "15046": [
+                71460,
+                71460
+              ],
+              "15047": [
+                72960,
+                72960
+              ],
+              "15050": [
+                28200,
+                28200
+              ],
+              "15052": [
+                55140,
+                55140
+              ],
+              "15053": [
+                46140,
+                46140
+              ],
+              "15055": [
+                76680,
+                76740
+              ]
+            }
+          }
         },
         {
           "source_id": "rodalies-pat-r16-2026-12",
@@ -6057,6 +6779,182 @@
             "1323312026-12-21",
             "1323312027-01-01"
           ]
+        },
+        {
+          "source_id": "renfe-r11-2026-12",
+          "trip_ids": [],
+          "regional_offer": {
+            "file": "rodalies_2026-12-16.zip",
+            "route": "R13",
+            "trips": [
+              "5149X33500R13",
+              "5149X33501R13",
+              "5149X33502R13",
+              "5149X33503R13",
+              "5149X33504R13",
+              "5149X33505R13",
+              "5149X33506R13",
+              "5149X33507R13",
+              "5149X33508R13",
+              "5149X33509R13",
+              "5150J33500R13",
+              "5150J33501R13",
+              "5150J33502R13",
+              "5150J33503R13",
+              "5150J33504R13",
+              "5150J33505R13",
+              "5150J33506R13",
+              "5150J33507R13",
+              "5150J33508R13",
+              "5150J33509R13",
+              "5151V33500R13",
+              "5151V33501R13",
+              "5151V33502R13",
+              "5151V33503R13",
+              "5151V33504R13",
+              "5151V33505R13",
+              "5151V33506R13",
+              "5151V33507R13",
+              "5151V33508R13",
+              "5151V33509R13",
+              "5152S33500R13",
+              "5152S33501R13",
+              "5152S33502R13",
+              "5152S33503R13",
+              "5152S33504R13",
+              "5152S33505R13",
+              "5152S33506R13",
+              "5152S33507R13",
+              "5152S33508R13",
+              "5152S33509R13",
+              "5153D33500R13",
+              "5153D33501R13",
+              "5153D33502R13",
+              "5153D33503R13",
+              "5153D33504R13",
+              "5153D33505R13",
+              "5153D33506R13",
+              "5153D33507R13",
+              "5153D33508R13",
+              "5153D33509R13",
+              "5154L33500R13",
+              "5154L33501R13",
+              "5154L33502R13",
+              "5154L33503R13",
+              "5154L33504R13",
+              "5154L33505R13",
+              "5154L33506R13",
+              "5154L33507R13",
+              "5154L33508R13",
+              "5154L33509R13",
+              "5155M33500R13",
+              "5155M33501R13",
+              "5155M33502R13",
+              "5155M33503R13",
+              "5155M33504R13",
+              "5155M33505R13",
+              "5155M33506R13",
+              "5155M33507R13",
+              "5155M33508R13",
+              "5155M33509R13",
+              "5156X33500R13",
+              "5156X33501R13",
+              "5156X33502R13",
+              "5156X33503R13",
+              "5156X33504R13",
+              "5156X33505R13",
+              "5156X33506R13",
+              "5156X33507R13",
+              "5156X33508R13",
+              "5156X33509R13",
+              "5158V33500R13",
+              "5158V33501R13",
+              "5158V33502R13",
+              "5158V33503R13",
+              "5158V33504R13",
+              "5158V33505R13",
+              "5158V33506R13",
+              "5158V33507R13",
+              "5158V33508R13",
+              "5158V33509R13",
+              "5159S33500R13",
+              "5159S33501R13",
+              "5159S33502R13",
+              "5159S33503R13",
+              "5159S33504R13",
+              "5159S33505R13",
+              "5159S33506R13",
+              "5159S33507R13",
+              "5159S33508R13",
+              "5159S33509R13",
+              "5160D33500R13",
+              "5160D33501R13",
+              "5160D33502R13",
+              "5160D33503R13",
+              "5160D33504R13",
+              "5160D33505R13",
+              "5160D33506R13",
+              "5160D33507R13",
+              "5160D33508R13",
+              "5160D33509R13",
+              "5161L33500R13",
+              "5161L33501R13",
+              "5161L33502R13",
+              "5161L33503R13",
+              "5161L33504R13",
+              "5161L33505R13",
+              "5161L33506R13",
+              "5161L33507R13",
+              "5161L33508R13",
+              "5161L33509R13",
+              "5162M33500R13",
+              "5162M33501R13",
+              "5162M33502R13",
+              "5162M33503R13",
+              "5162M33504R13",
+              "5162M33505R13",
+              "5162M33506R13",
+              "5162M33507R13",
+              "5162M33508R13",
+              "5162M33509R13",
+              "5163X33500R13",
+              "5163X33501R13",
+              "5163X33502R13",
+              "5163X33503R13",
+              "5163X33504R13",
+              "5163X33505R13",
+              "5163X33506R13",
+              "5163X33507R13",
+              "5163X33508R13",
+              "5163X33509R13",
+              "5164J33500R13",
+              "5164J33501R13",
+              "5164J33502R13",
+              "5164J33503R13",
+              "5164J33504R13",
+              "5164J33505R13",
+              "5164J33506R13",
+              "5164J33507R13",
+              "5164J33508R13",
+              "5164J33509R13"
+            ]
+          }
+        },
+        {
+          "source_id": "rodalies-r15-obras-reus-2026-12",
+          "period": [
+            "2026-12-15",
+            "2026-12-21"
+          ],
+          "trip_ids": [
+            "3556912026-12-16"
+          ],
+          "confirmed_departure": {
+            "stop_id": "71503",
+            "arrival_s": 84480,
+            "original_s": 84480,
+            "departure_s": 84540
+          }
         }
       ]
     }
@@ -6155,7 +7053,7 @@
       "license_url": null,
       "retrieved_on": "2026-12-16",
       "coverage": "Transbordo por carretera entre Les Borges Blanques y La Plana-Picamoixons en la R13 y la R14. Los trenes de Lleida a Les Borges Blanques son un servicio aparte.",
-      "notes": "Sin fecha de fin publicada en el horario consultado. El recorte de los trenes de Barcelona y Tarragona se limita a los viajes de esta edición, hasta el 24 de enero. No se asigna al tren de enlace el horario del servicio interrumpido.",
+      "notes": "Sin fecha de fin publicada en el horario consultado. La parte del viaje que se hace en tren en las ediciones de noviembre y diciembre termina o comienza en La Plana-Picamoixons. Los trenes de Lleida a Les Borges tienen sus propios números, paradas y calendario.",
       "file": "raw/interrupciones/consultas_2026-12-16_horarios.json"
     },
     {
@@ -9414,7 +10312,7 @@
       "license": "© Administrador de infraestructuras ferroviarias. Cualquier uso con la mención de autoría indicada en la ficha",
       "license_url": "https://www.arcgis.com/home/item.html?id=4ec7c0fb3cab42b0b488d65e65eeb7aa",
       "retrieved_on": "2026-12-16",
-      "coverage": "Ejes ferroviarios y extremos de los tramos según la tramificación común. En la línea 050 se toma el interior del túnel del tramo 120500290, entre Girona y Figueres-Vilafant. Las líneas 620 y 630 siguen los tramos 036200010 y 026300010 a 026300030. En la 508 se usa el tramo 045080010 desde Badajoz a la frontera portuguesa. Para la 024, el tramo 130240010, de Blancales a la aguja de Yeles. En Barcelona, los tramos 022000570, 022000575 y 022000585 de la 200 y sus bifurcaciones con las líneas 270 y 276. En la 068, vía doble y longitud de referencia de 5.552 m en el tramo 120680010. El tramo 130440010 identifica la vía única de ancho estándar entre B0323 y A6422.",
+      "coverage": "Ejes ferroviarios y extremos de los tramos según la tramificación común. En la línea 050 se toma el interior del túnel del tramo 120500290, entre Girona y Figueres-Vilafant. Las líneas 620 y 630 siguen los tramos 036200010 y 026300010 a 026300030. En la 508 se usa el tramo 045080010 desde Badajoz a la frontera portuguesa. Para la 024, el tramo 130240010, de Blancales a la aguja de Yeles. En Barcelona, los tramos 022000570, 022000575 y 022000585 de la 200 y sus bifurcaciones con las líneas 270 y 276. En la 068, vía doble y longitud de referencia de 5.552 m en el tramo 120680010. El tramo 130440010 identifica la vía única de ancho estándar entre B0323 y A6422. La 200 entre Lleida y Sant Vicenç sigue los tramos 022000415 a 022000470. La 230 sigue el 022300010 y el acceso de Reus a la bifurcación Vila-seca el 022100125 de la 210.",
       "notes": "Servicio geográfico de Adif. Se conservan las 1.176 entidades de la consulta en WGS84. La geometría bajo tierra es una referencia cartográfica. No acredita velocidades ni la ubicación de cada una de las vías. Consulta original en https://services7.arcgis.com/XTupIrLX53AjaJqO/arcgis/rest/services/Tramos_en_servicio_Adif_p%C3%BAblico/FeatureServer/0/query?where=1%3D1&outFields=*&orderByFields=FID&returnGeometry=true&outSR=4326&geometryPrecision=7&f=geojson",
       "file": "raw/adif/tramos_2026-12-16.geojson.gz"
     },
@@ -9611,13 +10509,13 @@
     },
     {
       "id": "renfe-r11-2026-12",
-      "name": "Horario regional de la R11 hacia Portbou y Cerbère",
+      "name": "Horario regional de la R11 y de las lanzaderas de Les Borges Blanques",
       "publisher": "Renfe Viajeros",
       "url": "https://data.renfe.com/dataset/horarios-cercanias",
       "license": "CC BY 4.0",
       "license_url": "https://creativecommons.org/licenses/by/4.0/",
       "retrieved_on": "2026-12-16",
-      "coverage": "Once salidas del 15900 desde Barcelona-Sants a las 6:16 entre el 16 y el 31 de diciembre. Los días concretos se leen de los calendarios del tren en la R11.",
+      "coverage": "Once salidas del 15900 desde Barcelona-Sants a las 6:16 entre el 16 y el 31 de diciembre. Los días concretos se leen de los calendarios del tren en la R11. En la R13, 150 viajes de los trenes 33500 a 33509 en los quince días con calendario propio entre el 16 y el 31 de diciembre de 2026. El 24 no se publica este horario de lanzaderas.",
       "notes": "Extracto de los regionales del GTFS de Rodalies de Catalunya publicado por Renfe Viajeros. El número 15900 continúa con el regreso de Cerbère a Portbou, ya recogido como 30900 en el horario nacional. Solo se toma la ida. Se contrasta el recorrido y se conservan los permisos comerciales del 15900 del horario nacional. Los demás registros de este extracto no se cargan como otro servicio. SHA-256 de la descarga de origen c8ab14b8caccc6e84d98e172eea42eed23f814538adc01ea0fe540d132b000d6.",
       "file": "raw/renfe/rodalies_2026-12-16.zip"
     },
@@ -9917,6 +10815,54 @@
       "coverage": "Posición al norte del puesto de adelantamiento de Urda sobre la línea 010. Consulta de las 06:46:31 en horario peninsular, 39.435413°, -3.8158073°.",
       "notes": "Consulta en directo a Renfe. Se conserva la cabecera, con una hora de diferencia, y el identificador de viaje de la fuente. La fecha de reanudación procede de los anuncios de Renfe, contrastados con el horario y las posiciones antes y después del paso por Urda.",
       "file": "raw/renfe/posiciones_renfe_2026-12-17_064630.json"
+    },
+    {
+      "id": "adif-dependencias-valls-reus",
+      "name": "Estaciones de las líneas de Valls y Reus",
+      "publisher": "© Administrador de infraestructuras ferroviarias",
+      "url": "https://www.arcgis.com/home/item.html?id=b181bd5b69bb40aca11892a6361c39f5",
+      "license": "© Administrador de infraestructuras ferroviarias. Cualquier uso con la mención de autoría indicada en la ficha",
+      "license_url": "https://www.arcgis.com/home/item.html?id=b181bd5b69bb40aca11892a6361c39f5",
+      "retrieved_on": "2026-12-16",
+      "coverage": "Dependencias de las líneas 200, 230 y 210, de Lleida a Sant Vicenç de Calders y Tarragona.",
+      "notes": "Veinticinco puntos de la edición V68. Se toma la posición de las estaciones y de la bifurcación de Vila-seca. En Roda de Berà se distingue la estación sin parada comercial del apeadero de Roda de Mar.",
+      "file": "raw/adif/dependencias_valls_reus_2026-12-16.geojson"
+    },
+    {
+      "id": "rodalies-la-plana-lleida-2026",
+      "name": "Trenes entre Lleida y Les Borges Blanques",
+      "publisher": "Generalitat de Catalunya · Rodalies de Catalunya",
+      "url": "https://rodalies.gencat.cat/ca/detalls/article/07_21_PlanaLleida",
+      "license": "Consulta pública. © Generalitat de Catalunya · Rodalies de Catalunya",
+      "license_url": null,
+      "retrieved_on": "2026-12-17",
+      "coverage": "Desde el 28 de julio vuelven los trenes entre Lleida y Les Borges Blanques. Continúa el servicio por carretera entre Les Borges Blanques y La Plana-Picamoixons.",
+      "notes": "Aviso de la R13 y la R14. La fecha de vuelta del tren en el tramo central queda abierta.",
+      "file": "raw/interrupciones/consulta_valls_reus_2026-12-17.json"
+    },
+    {
+      "id": "rodalies-r13-r14-2026-12",
+      "name": "Regionales de Lleida por Valls y por Reus durante las obras de Castelldefels",
+      "publisher": "Generalitat de Catalunya · Rodalies de Catalunya",
+      "url": "https://rodalies.gencat.cat/web/.content/01_Actualitat/2026/12_05_Castelldefels/R13_R14-A3-a-partir-de-15.12.26-PAT-CASTELLDEFELS.pdf",
+      "license": "Consulta pública. © Generalitat de Catalunya · Rodalies de Catalunya",
+      "license_url": null,
+      "retrieved_on": "2026-12-17",
+      "coverage": "El plan del 15 al 21 de diciembre separa las lanzaderas del lado de Lleida de los trenes que salen de La Plana-Picamoixons y de los autobuses intermedios.",
+      "notes": "Las paradas y los días de tren se leen del GTFS de Renfe. La correspondencia por carretera no une los horarios de dos trenes distintos.",
+      "file": "raw/interrupciones/consulta_valls_reus_2026-12-17.json"
+    },
+    {
+      "id": "rodalies-r15-obras-reus-2026-12",
+      "name": "Regionales de Reus de la R15 durante las obras de Castelldefels",
+      "publisher": "Generalitat de Catalunya · Rodalies de Catalunya",
+      "url": "https://rodalies.gencat.cat/web/.content/01_Actualitat/2026/12_05_Castelldefels/R15-A3-a-partir-de-15.12.26-PAT-CASTELLDEFELS.pdf",
+      "license": "Consulta pública. © Generalitat de Catalunya · Rodalies de Catalunya",
+      "license_url": null,
+      "retrieved_on": "2026-12-16",
+      "coverage": "Los trenes 15021, 15022, 15023 y 15024 figuran en la R15 de Reus. Tienen parada en Vila-seca y en Tarragona.",
+      "notes": "Se comprueba el tipo de servicio por el número y el recorrido. El cambio de transporte en Sant Vicenç de Calders se consulta en el plan de obras. El 33569 de la tabla, 35569 en el horario nacional, sale de Torredembarra a las 23:29.",
+      "file": "raw/interrupciones/consulta_valls_reus_2026-12-17.json"
     }
   ]
 }

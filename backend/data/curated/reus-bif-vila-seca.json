@@ -1,0 +1,402 @@
+{
+  "line": {
+    "id": "reus-bif-vila-seca",
+    "name": "Línea convencional Reus – bifurcación Vila-seca",
+    "short_name": "210",
+    "sort_order": 75,
+    "zone": "cataluna",
+    "mode": "ferrocarril",
+    "infrastructure_manager": "adif",
+    "gauge_mm": 1668,
+    "electrification": "3 kV CC",
+    "max_speed_kmh": 135,
+    "tracks": 2,
+    "pk_origin_km": 85.3,
+    "reference_length_km": 7.973,
+    "status": "disponible",
+    "verification_source_id": "adif-declaracion-red-2026-mapas",
+    "description": "Los regionales que salen de Reus hacia Tarragona recorren estos ocho kilómetros antes de llegar a Vila-seca. En la bifurcación se une la vía que viene de Cambrils y L’Aldea.\n\nEn sentido contrario, los trenes procedentes de Tarragona continúan desde Reus por La Selva del Camp hacia La Plana-Picamoixons o por la línea de Móra la Nova y Caspe. Otros terminan en Reus.",
+    "geometry_source": {
+      "source_id": "adif-tramos-v68",
+      "parts": [
+        {
+          "adif_sections": [
+            "022100125"
+          ],
+          "from": [
+            1.0999316,
+            41.1606187
+          ],
+          "source_id": "adif-tramos-v68",
+          "to": [
+            1.1422214,
+            41.1201399
+          ],
+          "trim": true,
+          "file": "raw/adif/tramos_2026-12-16.geojson.gz"
+        }
+      ]
+    }
+  },
+  "operators": [
+    {
+      "id": "adif",
+      "name": "Adif / Adif Alta Velocidad",
+      "role": "administrador_infraestructura",
+      "source_id": "adif-mapa-red"
+    },
+    {
+      "id": "renfe",
+      "name": "Renfe Viajeros",
+      "role": "operador",
+      "source_id": "renfe-gtfs-av-ld-md"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "reus",
+      "name": "Reus",
+      "kind": "estacion",
+      "position": {
+        "lon": 1.10008182,
+        "lat": 41.16049774
+      },
+      "shared": true,
+      "anchor_geometry": true
+    },
+    {
+      "id": "bif-vila-seca",
+      "name": "Bifurcación Vila-seca",
+      "kind": "bifurcacion",
+      "position": {
+        "lon": 1.1422214,
+        "lat": 41.1201399
+      },
+      "shared": true,
+      "anchor_geometry": true
+    }
+  ],
+  "connections": [],
+  "attribute_sections": [
+    {
+      "attribute": "tracks",
+      "from_node": "reus",
+      "to_node": "bif-vila-seca",
+      "value": 2,
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-17",
+      "note": "La tramificación V68 identifica vía doble de ancho ibérico."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "reus",
+      "to_node": "bif-vila-seca",
+      "value": 135,
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Mapa 3. Máxima de 135 km/h en la línea 210."
+    },
+    {
+      "attribute": "proteccion_tren",
+      "from_node": "reus",
+      "to_node": "bif-vila-seca",
+      "value": "asfa",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Mapa 4. ASFA en la línea convencional."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "reus",
+      "to_node": "bif-vila-seca",
+      "value": "bab",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Mapa 4. Bloqueo automático de vía doble banalizada."
+    },
+    {
+      "attribute": "mando",
+      "from_node": "reus",
+      "to_node": "bif-vila-seca",
+      "value": "ctc",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Mapa 4. El bloqueo lleva la indicación ctc."
+    }
+  ],
+  "corridor_filter": {
+    "description": "Los regionales de Reus y los de Caspe o La Plana-Picamoixons utilizan el acceso a Tarragona por Vila-seca. La parada de Tarragona o Vila-seca distingue el sentido de la salida de Reus.",
+    "required_stop_ids": [
+      "71400"
+    ],
+    "any_of_stop_ids": [
+      "71401",
+      "71500"
+    ]
+  },
+  "stop_mappings": {
+    "71400": {
+      "node": "reus"
+    },
+    "71401": {
+      "exits": [
+        "bif-vila-seca"
+      ],
+      "via": [
+        {
+          "line": "tarragona-barcelona",
+          "node": "bif-vila-seca"
+        }
+      ]
+    },
+    "71500": {
+      "exits": [
+        "bif-vila-seca"
+      ],
+      "via": [
+        {
+          "line": "tarragona-barcelona",
+          "node": "bif-vila-seca"
+        }
+      ]
+    },
+    "71502": {
+      "exits": [
+        "bif-vila-seca"
+      ],
+      "via": [
+        {
+          "line": "tarragona-barcelona",
+          "node": "bif-vila-seca"
+        }
+      ]
+    },
+    "71503": {
+      "exits": [
+        "bif-vila-seca"
+      ],
+      "via": [
+        {
+          "line": "tarragona-barcelona",
+          "node": "bif-vila-seca"
+        }
+      ]
+    },
+    "71600": {
+      "exits": [
+        "bif-vila-seca"
+      ],
+      "via": [
+        {
+          "line": "tarragona-barcelona",
+          "node": "bif-vila-seca"
+        }
+      ]
+    },
+    "71700": {
+      "exits": [
+        "bif-vila-seca"
+      ],
+      "via": [
+        {
+          "line": "tarragona-barcelona",
+          "node": "bif-vila-seca"
+        }
+      ]
+    },
+    "71801": {
+      "exits": [
+        "bif-vila-seca"
+      ],
+      "via": [
+        {
+          "line": "tarragona-barcelona",
+          "node": "bif-vila-seca"
+        }
+      ]
+    },
+    "71802": {
+      "exits": [
+        "bif-vila-seca"
+      ],
+      "via": [
+        {
+          "line": "tarragona-barcelona",
+          "node": "bif-vila-seca"
+        },
+        {
+          "line": "barcelona-sants-franca",
+          "node": "barcelona-sants"
+        }
+      ]
+    },
+    "79400": {
+      "exits": [
+        "bif-vila-seca"
+      ],
+      "via": [
+        {
+          "line": "tarragona-barcelona",
+          "node": "bif-vila-seca"
+        },
+        {
+          "line": "barcelona-sants-franca",
+          "node": "barcelona-sants"
+        }
+      ]
+    },
+    "73101": {
+      "exits": [
+        "reus"
+      ],
+      "via": [
+        {
+          "line": "la-plana-reus",
+          "node": "reus"
+        }
+      ]
+    },
+    "73102": {
+      "exits": [
+        "reus"
+      ],
+      "via": [
+        {
+          "line": "la-plana-reus",
+          "node": "reus"
+        }
+      ]
+    },
+    "73100": {
+      "exits": [
+        "reus"
+      ],
+      "via": [
+        {
+          "line": "la-plana-reus",
+          "node": "reus"
+        }
+      ]
+    },
+    "71307": {
+      "exits": [
+        "reus"
+      ]
+    },
+    "71306": {
+      "exits": [
+        "reus"
+      ]
+    },
+    "71305": {
+      "exits": [
+        "reus"
+      ]
+    },
+    "71304": {
+      "exits": [
+        "reus"
+      ]
+    },
+    "71303": {
+      "exits": [
+        "reus"
+      ]
+    },
+    "71302": {
+      "exits": [
+        "reus"
+      ]
+    },
+    "71300": {
+      "exits": [
+        "reus"
+      ]
+    },
+    "71211": {
+      "exits": [
+        "reus"
+      ]
+    },
+    "71210": {
+      "exits": [
+        "reus"
+      ]
+    },
+    "71209": {
+      "exits": [
+        "reus"
+      ]
+    },
+    "71208": {
+      "exits": [
+        "reus"
+      ]
+    },
+    "71207": {
+      "exits": [
+        "reus"
+      ]
+    },
+    "71206": {
+      "exits": [
+        "reus"
+      ]
+    },
+    "71205": {
+      "exits": [
+        "reus"
+      ]
+    },
+    "71204": {
+      "exits": [
+        "reus"
+      ]
+    },
+    "71201": {
+      "exits": [
+        "reus"
+      ]
+    },
+    "71200": {
+      "exits": [
+        "reus"
+      ]
+    },
+    "71108": {
+      "exits": [
+        "reus"
+      ]
+    },
+    "71105": {
+      "exits": [
+        "reus"
+      ]
+    },
+    "71103": {
+      "exits": [
+        "reus"
+      ]
+    },
+    "71100": {
+      "exits": [
+        "reus"
+      ]
+    },
+    "70807": {
+      "exits": [
+        "reus"
+      ]
+    },
+    "70806": {
+      "exits": [
+        "reus"
+      ]
+    },
+    "04040": {
+      "exits": [
+        "reus"
+      ]
+    }
+  }
+}

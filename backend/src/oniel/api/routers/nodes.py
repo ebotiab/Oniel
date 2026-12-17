@@ -31,7 +31,7 @@ async def get_node_services(
         node=node,
         date=day,
         calls=await services_repo.calls_at_node(conn, node_id, day),
-        **availability(await datasets_repo.fetch_datasets(conn), day).warnings(
+        **availability(await datasets_repo.fetch_datasets(conn), day, location=node_id).warnings(
             node_operators(
                 await network_repo.fetch_lines(conn),
                 (n.line_id for n in await network_repo.fetch_nodes(conn) if n.id == node_id),

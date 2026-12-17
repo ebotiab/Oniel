@@ -89,7 +89,7 @@ def test_the_geometry_follows_the_r16_from_la_feredat_to_sants(line: BuiltNetwor
     assert line.line.polyline.length_km == pytest.approx(95.6, abs=0.1)
 
 
-def test_nodes_stations_junctions_and_dashed_lines(line: BuiltNetwork) -> None:
+def test_nodes_stations_junctions_and_connections(line: BuiltNetwork) -> None:
     assert [n.spec.id for n in line.nodes] == NODES
     assert {n.spec.id for n in line.nodes if n.spec.kind == "bifurcacion"} == {
         FEREDAT,
@@ -103,13 +103,8 @@ def test_nodes_stations_junctions_and_dashed_lines(line: BuiltNetwork) -> None:
         "torredembarra",
     }
     assert line.node("tarragona").spec.adif_code == TARRAGONA
-    assert {c.id: c.node_id for c in line.spec.connections} == {
-        "reus-caspe-zaragoza": VILA_SECA_BIF,
-        "sant-vicenc-valls": SANT_VICENC,
-    }
-    for c in line.spec.connections:
-        node = line.node(c.node_id).spec.position
-        assert c.sketch[0] == (node.lon, node.lat) and c.status == "no_cargada"
+    # Los dos itinerarios ya enlazan con tramos de la red.
+    assert not line.spec.connections
     assert all(n.offset_m < 60 for n in line.nodes)
 
 
@@ -248,10 +243,15 @@ def test_lleida_stops_leave_by_reus_or_by_valls(spec: NetworkSpec) -> None:
     Reus; una regla de recorrido saca por Sant Vicenç de Calders a los trenes que pasan por Roda de
     Mar, camino de Valls."""
     sm = spec.stop_mappings
-    for stop_id in (REUS, PICAMOIXONS, LLEIDA, "04040"):
+    for stop_id in (REUS, PICAMOIXONS):
+        assert sm[stop_id].exits == [VILA_SECA_BIF]
+    assert [v.line for v in sm[REUS].via] == ["reus-bif-vila-seca"]
+    assert [v.line for v in sm[PICAMOIXONS].via] == ["reus-bif-vila-seca", "la-plana-reus"]
+    for stop_id in (LLEIDA, "04040"):
         assert sm[stop_id].exits == [VILA_SECA_BIF] and not sm[stop_id].via
     for stop_id in (RODA_DE_MAR, "76004"):
         assert sm[stop_id].exits == [SANT_VICENC]
+        assert [v.line for v in sm[stop_id].via] == ["lleida-valls-sant-vicenc"]
     assert sm[SALOU].exits == ["tarragona"]
     assert sm["79400"].exits == [SANTS] and sm["71802"].exits == [SANTS]
     # Passeig de Gràcia es un nodo de la línea de Portbou: se llega a ella desde Sants
@@ -271,3 +271,4 @@ def test_lleida_stops_leave_by_reus_or_by_valls(spec: NetworkSpec) -> None:
     assert rule.consecutive_stop_ids == [RODA_DE_MAR, "71600"]
     assert rule.stop_mappings[LLEIDA].exits == [SANT_VICENC]
     assert rule.stop_mappings[PICAMOIXONS].exits == [SANT_VICENC]
+    assert [v.line for v in rule.stop_mappings[PICAMOIXONS].via] == ["lleida-valls-sant-vicenc"]

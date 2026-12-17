@@ -549,7 +549,12 @@ async def _build_index(conn: asyncpg.Connection, tolerance_m: float) -> NetworkI
     connections = await fetch_connections(conn)
     return NetworkIndexOut(
         lines=await fetch_lines(conn),
-        nodes=[NodeIndexOut(**n.model_dump(exclude={"description", "details"})) for n in nodes],
+        nodes=[
+            NodeIndexOut(
+                **n.model_dump(exclude={"description", "details"}), track_groups=n.track_groups
+            )
+            for n in nodes
+        ],
         segment_features=FeatureCollection(
             features=[
                 Feature(
@@ -621,7 +626,9 @@ async def fetch_line_detail(
         ],
         annotations=await fetch_annotations(conn, line_id=line_id),
         date=day,
-        **availability(await datasets_repo.fetch_datasets(conn), day).warnings(line.operator_ids),
+        **availability(await datasets_repo.fetch_datasets(conn), day, location=line.id).warnings(
+            line.operator_ids
+        ),
         # Todos los tramos de la línea, también el que no lleva ningún tren ese día: figura con 0.
         counts={s.id: counts.get(s.id, 0) for s, _ in segments} if day else {},
         counts_by_operator={k: v for k, v in by_operator.items() if k in segment_ids},
