@@ -29,6 +29,19 @@
             -3.8164434,
             43.4578983
           ]
+        },
+        {
+          "source_id": "osm-anden-santander-1453569321",
+          "file": "raw/osm/via_1453569321_santander_2026-12-17.json",
+          "way_id": 1453569321,
+          "from": [
+            -3.8164434,
+            43.4578983
+          ],
+          "to": [
+            -3.8118904,
+            43.4592409
+          ]
         }
       ]
     },
@@ -294,7 +307,7 @@
         "lat": 43.4592409
       },
       "reference_pk_km": 514.5,
-      "description": "La estación de Santander, donde acaba la línea. Al lado está la de vía estrecha, de la que salen los trenes a Bilbao y a Oviedo, que no están cargados."
+      "description": "La línea de ancho ibérico que llega de Palencia termina en la estación de Santander. En las vías de ancho métrico contiguas salen trenes hacia Bilbao y Oviedo."
     }
   ],
   "attribute_sections": [
