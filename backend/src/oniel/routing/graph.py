@@ -556,6 +556,9 @@ def _walk(
     may_pass: Callable[[str], bool],
     edge_ok: Callable[[Edge], bool],
     max_changes: int | None,
+    *,
+    destination: str | None = None,
+    ratio: float | None = None,
 ) -> list[list[_Step]]:
     """Caminos desde ``start`` hasta un nodo meta, en profundidad.
 
@@ -611,34 +614,74 @@ def _walk(
             edge = neighbors[1] if neighbors[0] is incoming else neighbors[0]
         return None
 
+    # Para comparar dos nodos tenemos una cota inferior sin restricciones.
+    # Un trayecto ya encontrado da la cota superior. Al quitar un extremo
+    # común la razón entre el largo y el corto nunca disminuye.
+    lower = graph.distances_to(destination) if destination is not None else {}
+    bound = math.inf
+    if destination is not None and start not in lower:
+        return []
+
     @cache
-    def continuations(at: str, incoming: Edge | None) -> list[tuple[str, list[_Step], int]]:
-        return [
-            option
-            for edge in graph.edges_at(at)
-            if (option := follow_chain(at, incoming, edge)) is not None
-        ]
+    def continuations(
+        at: str, incoming: Edge | None
+    ) -> list[tuple[str, list[_Step], int, float, float]]:
+        options = []
+        for edge in graph.edges_at(at):
+            option = follow_chain(at, incoming, edge)
+            if option is not None:
+                nxt, steps, extra = option
+                length = _raw_length(steps)
+                options.append((nxt, steps, extra, length, length + lower.get(nxt, 0)))
+        if destination is not None:
+            options.sort(key=lambda o: o[-1])
+        return options
 
     found: list[list[_Step]] = []
     path: list[_Step] = []
+    first: dict[tuple[str, ...], float] = {}
+    spans = _bypass_spans(graph) if destination is not None and ratio is None else {}
+
+    def record() -> None:
+        nonlocal bound
+        found.append(path.copy())
+        if destination is None:
+            # Para los cierres se necesita también el número exacto de rodeos omitidos.
+            return
+        length = _raw_length(path)
+        if ratio is not None:
+            if ratio >= 1:
+                bound = min(bound, length * ratio + _TIE_KM)
+            return
+        # Sin filtro de rodeos basta con tener doce alternativas distintas más
+        # cortas. Las dos formas de pasar por un baipás cuentan como una sola.
+        key = _bypass_key(graph, start, path, spans)
+        first[key] = min(length, first.get(key, math.inf))
+        if len(first) > MAX_ROUTES:
+            del first[max(first, key=first.__getitem__)]
+        if len(first) == MAX_ROUTES:
+            bound = max(first.values()) + _TIE_KM
+
     # Volver a un nodo interior exigiría repetir uno de los extremos del trecho.
     visited = {start}
 
-    def visit(node: str, previous: Edge | None, changes: int) -> None:
-        for nxt, steps, extra in continuations(node, previous):
+    def visit(node: str, previous: Edge | None, changes: int, km: float) -> None:
+        for nxt, steps, extra, length, minimum in continuations(node, previous):
+            if km + minimum > bound:
+                break
             total = changes + extra
             if nxt in visited or (max_changes is not None and total > max_changes):
                 continue
             path.extend(steps)
             if is_goal(nxt):
-                found.append(path.copy())
+                record()
             else:
                 visited.add(nxt)
-                visit(nxt, steps[-1][0], total)
+                visit(nxt, steps[-1][0], total, km + length)
                 visited.remove(nxt)
             del path[-len(steps) :]
 
-    visit(start, None, 0)
+    visit(start, None, 0, 0.0)
     return found
 
 
@@ -816,16 +859,21 @@ def _bypass_key(
     return tuple(key)
 
 
-def _without_bypass_twins(
-    graph: Graph, ordered: list[tuple[str, list[_Step]]]
-) -> Iterator[tuple[str, list[_Step]]]:
-    """De los caminos que solo cambian un baipás por lo que rodea, el primero (el más corto)."""
-    seen: set[tuple[str, ...]] = set()
+def _bypass_spans(graph: Graph) -> dict[str, list[tuple[str, str, str]]]:
     spans: dict[str, list[tuple[str, str, str]]] = {}
     for parent, a, b in graph.bypass_spans():
         tag = f"~{parent}:{a}:{b}"
         spans.setdefault(a, []).append((parent, b, tag))
         spans.setdefault(b, []).append((parent, a, tag))
+    return spans
+
+
+def _without_bypass_twins(
+    graph: Graph, ordered: list[tuple[str, list[_Step]]]
+) -> Iterator[tuple[str, list[_Step]]]:
+    """De los caminos que solo cambian un baipás por lo que rodea, el primero (el más corto)."""
+    seen: set[tuple[str, ...]] = set()
+    spans = _bypass_spans(graph)
     for start, steps in ordered:
         key = (start, *_bypass_key(graph, start, steps, spans))
         if key not in seen:
@@ -915,7 +963,14 @@ def find_routes(
     found = [
         (from_node_id, steps)
         for steps in _walk(
-            g, from_node_id, lambda n: n == to_node_id, lambda n: True, lambda e: True, max_changes
+            g,
+            from_node_id,
+            lambda n: n == to_node_id,
+            lambda n: True,
+            lambda e: True,
+            max_changes,
+            destination=to_node_id,
+            ratio=max_ratio,
         )
     ]
     kept: list[tuple[str, list[_Step]]] = []

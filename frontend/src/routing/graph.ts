@@ -316,6 +316,34 @@ function excursion(graph: Graph, node: string, previous: Edge, edgeOk: (edge: Ed
   return null
 }
 
+/** Mínimo hasta el destino sin prohibiciones de giro ni cambios de línea. Cada mejora
+ * de distancia se propaga a sus vecinos. Así se obtiene una cota inferior aunque
+ * el recorrido real deba invertir la marcha o pasar por otra estación.
+ */
+function distancesTo(graph: Graph, destination: string): Map<string, number> {
+  const lower = new Map([[destination, 0]])
+  const queue = [destination]
+  const queued = new Set(queue)
+  for (let i = 0; i < queue.length; i++) {
+    const node = queue[i]!
+    queued.delete(node)
+    for (const edge of graph.adjacent.get(node) ?? []) {
+      const next = edge.a === node ? edge.b : edge.a
+      if (!Number.isFinite(edge.length_km) || edge.length_km < 0) {
+        throw new ScenarioError('La longitud de un tramo debe ser finita y no negativa')
+      }
+      const km = lower.get(node)! + edge.length_km
+      if (km >= (lower.get(next) ?? Infinity)) continue
+      lower.set(next, km)
+      if (!queued.has(next)) {
+        queue.push(next)
+        queued.add(next)
+      }
+    }
+  }
+  return lower
+}
+
 /**
  * Caminos desde `start` hasta un nodo meta, en profundidad. Un camino termina al llegar a una meta,
  * no pasa dos veces por el mismo nodo, solo atraviesa los nodos que `mayPass` admite y no cambia de
@@ -333,8 +361,11 @@ function walk(
   mayPass: (node: string) => boolean,
   edgeOk: (edge: Edge) => boolean,
   maxChanges: number | null,
+  comparison?: { destination: string; ratio: number | null },
 ): Step[][] {
-  type Continuation = { next: string; steps: Step[]; changes: number }
+  type Continuation = { next: string; steps: Step[]; changes: number; length: number; minimum: number }
+  const lower = comparison && distancesTo(graph, comparison.destination)
+  if (lower && !lower.has(start)) return []
   // Entre bifurcaciones solo hay una continuación. El origen y las metas también cortan
   // el trecho. Se guardan todos los pasos, con sus giros, para cualquier camino que llegue igual.
   const excursions = new Map<string, Step[] | null>()
@@ -363,7 +394,10 @@ function walk(
       }
       steps.push(...added)
       const neighbors = graph.adjacent.get(next) ?? []
-      if (isGoal(next) || neighbors.length > 2) return { next, steps, changes }
+      if (isGoal(next) || neighbors.length > 2) {
+        const length = rawLength(steps)
+        return { next, steps, changes, length, minimum: length + (lower?.get(next) ?? 0) }
+      }
       if (neighbors.length !== 2) return null
       at = next
       incoming = edge
@@ -386,6 +420,7 @@ function walk(
         const option = followChain(node, previous, edge)
         if (option) options.push(option)
       }
+      if (comparison) options.sort((a, b) => a.minimum - b.minimum)
       byArrival.set(previous, options)
     }
     return options
@@ -394,21 +429,50 @@ function walk(
   const found: Step[][] = []
   const path: Step[] = []
   const visited = new Set([start])
-  const visit = (node: string, previous: Edge | undefined, changes: number) => {
-    for (const { next, steps, changes: extra } of continuations(node, previous)) {
+  const first = new Map<string, number>()
+  const spans = comparison?.ratio === null ? bypassSpans(graph) : []
+  let bound = Infinity
+  const record = () => {
+    found.push([...path])
+    // En los cierres hay que contar también los rodeos que no se muestran.
+    if (!comparison) return
+    const length = rawLength(path)
+    if (comparison.ratio !== null) {
+      // Al quitar la parte común, la razón del largo al corto no disminuye.
+      // La holgura evita perder empates por el orden de las sumas.
+      if (comparison.ratio >= 1) bound = Math.min(bound, length * comparison.ratio + 1e-9)
+      return
+    }
+    // Sin filtro de proporción, solo acotan doce recorridos distintos tras unir baipases.
+    const key = bypassKey(graph, start, path, spans)
+    first.set(key, Math.min(length, first.get(key) ?? Infinity))
+    if (first.size > MAX_ROUTES) {
+      const longest = Math.max(...first.values())
+      for (const [id, km] of first) {
+        if (km === longest) {
+          first.delete(id)
+          break
+        }
+      }
+    }
+    if (first.size === MAX_ROUTES) bound = Math.max(...first.values()) + 1e-9
+  }
+  const visit = (node: string, previous: Edge | undefined, changes: number, km: number) => {
+    for (const { next, steps, changes: extra, length, minimum } of continuations(node, previous)) {
+      if (km + minimum > bound) break
       const total = changes + extra
       if (visited.has(next) || (maxChanges !== null && total > maxChanges)) continue
       path.push(...steps)
-      if (isGoal(next)) found.push([...path])
+      if (isGoal(next)) record()
       else {
         visited.add(next)
-        visit(next, steps.at(-1)![0], total)
+        visit(next, steps.at(-1)![0], total, km + length)
         visited.delete(next)
       }
       path.length -= steps.length
     }
   }
-  visit(start, undefined, 0)
+  visit(start, undefined, 0, 0)
   return found
 }
 
@@ -638,6 +702,7 @@ export function findRoutes(
     () => true,
     () => true,
     maxChanges,
+    { destination: toNodeId, ratio: maxRatio },
   ).map((steps) => ({ start: fromNodeId, steps }))
   const kept: typeof found = []
   for (const candidate of withoutBypassTwins(g, sorted(found))) {
