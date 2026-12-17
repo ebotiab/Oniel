@@ -19,6 +19,8 @@ from typing import Any
 ROUTE_NAME = "Paris - Espagne TGV"
 PORTBOU = "StopPoint:OCETrain TER-71793150"
 CERBERE = "StopPoint:OCETrain TER-87785006"
+PORTBOU_COACH = "StopPoint:OCECar TER-71793150"
+CERBERE_COACH = "StopPoint:OCECar TER-87785006"
 REQUIRED = {"agency.txt", "routes.txt", "trips.txt", "stops.txt", "stop_times.txt"}
 SUPPORTED = REQUIRED | {
     "calendar.txt",
@@ -36,26 +38,38 @@ def rows(archive: zipfile.ZipFile, name: str) -> Iterator[dict[str, str]]:
         yield from csv.DictReader(io.TextIOWrapper(raw, encoding="utf-8-sig"))
 
 
-def _portbou(source: zipfile.ZipFile) -> set[str]:
-    """Localiza viajes por la parada española. Las rutas también tienen trenes en Francia."""
-    ids = set()
+def _portbou(source: zipfile.ZipFile) -> tuple[set[str], set[str]]:
+    """La K8 sirve Portbou en tren y también en autocar bajo el mismo route_type."""
+    rail: set[str] = set()
+    road: set[str] = set()
     for stop in rows(source, "stop_times.txt"):
-        if stop["stop_id"].endswith("-71793150"):
-            if stop["stop_id"] != PORTBOU:
-                raise ValueError(f"Revisar el tipo de transporte en Portbou: {stop['stop_id']}")
-            ids.add(stop["trip_id"])
-    if not ids:
+        point = stop["stop_id"]
+        if point == PORTBOU:
+            rail.add(stop["trip_id"])
+        elif point == PORTBOU_COACH:
+            road.add(stop["trip_id"])
+        elif point.endswith("-71793150"):
+            raise ValueError(f"Revisar el tipo de transporte en Portbou: {point}")
+    if not rail:
         raise ValueError("No hay TER en Portbou")
-    return ids
+    if rail & road:
+        raise ValueError("Un viaje de Portbou mezcla tren y autocar")
+    return rail, road
 
 
-def _check_border(ids: set[str], times: list[dict[str, str]]) -> None:
-    by_trip: dict[str, list[tuple[int, str]]] = {k: [] for k in ids}
+def _check_border(ids: set[str], coaches: set[str], times: list[dict[str, str]]) -> None:
+    by_trip: dict[str, list[tuple[int, str]]] = {k: [] for k in ids | coaches}
     for stop in times:
-        if stop["trip_id"] in ids:
+        if stop["trip_id"] in by_trip:
             by_trip[stop["trip_id"]].append((int(stop["stop_sequence"]), stop["stop_id"]))
     for key, calls in by_trip.items():
         stops = [stop_id for _, stop_id in sorted(calls)]
+        if key in coaches:
+            if stops not in ([PORTBOU_COACH, CERBERE_COACH], [CERBERE_COACH, PORTBOU_COACH]):
+                raise ValueError(f"Revisar el recorrido en autocar de {key}")
+            continue
+        if any(not stop.startswith("StopPoint:OCETrain TER-") for stop in stops):
+            raise ValueError(f"Revisar el tipo de transporte del TER {key}")
         if stops.count(PORTBOU) != 1 or not (
             stops[:2] == [PORTBOU, CERBERE] or stops[-2:] == [CERBERE, PORTBOU]
         ):
@@ -81,12 +95,24 @@ def extract(
         tgv = [r["route_id"] for r in all_routes if r["route_long_name"] == ROUTE_NAME]
         if len(tgv) != 1:
             raise ValueError(f"Se esperaba una ruta {ROUTE_NAME!r}; hay {len(tgv)}")
-        portbou = _portbou(source) if include_portbou else set()
-        trips = [
+        portbou, coaches = _portbou(source) if include_portbou else (set(), set())
+        candidates = [
             r
             for r in rows(source, "trips.txt")
-            if r["route_id"] == tgv[0] or r["trip_id"] in portbou
+            if r["route_id"] == tgv[0] or r["trip_id"] in portbou or r["trip_id"] in coaches
         ]
+        coach_routes = {
+            r["route_id"]
+            for r in all_routes
+            if r.get("route_short_name") == "K8" and r.get("route_type") == "2"
+        }
+        excluded = [r for r in candidates if r["trip_id"] in coaches]
+        if {r["trip_id"] for r in excluded} != coaches or any(
+            r["route_id"] not in coach_routes or not r.get("trip_headsign", "").isdigit()
+            for r in excluded
+        ):
+            raise ValueError("Revisar los autocares de la K8 en Portbou")
+        trips = [r for r in candidates if r["trip_id"] not in coaches]
         route_ids = {r["route_id"] for r in trips}
         routes = [r for r in all_routes if r["route_id"] in route_ids]
         if route_ids != {r["route_id"] for r in routes} or tgv[0] not in route_ids:
@@ -102,11 +128,15 @@ def extract(
         trip_ids = {r["trip_id"] for r in trips}
         services = {r["service_id"] for r in trips}
         shapes = {r["shape_id"] for r in trips if r.get("shape_id")}
-        times = [r for r in rows(source, "stop_times.txt") if r["trip_id"] in trip_ids]
+        to_check = trip_ids | coaches
+        times = [r for r in rows(source, "stop_times.txt") if r["trip_id"] in to_check]
+        if portbou:
+            _check_border(portbou, coaches, times)
+            times = [r for r in times if r["trip_id"] not in coaches]
+        if any(t["stop_id"].startswith("StopPoint:OCECar ") for t in times):
+            raise ValueError("Revisar las paradas de autocar en viajes de tren")
         if {r["trip_id"] for r in times} != trip_ids:
             raise ValueError("Hay viajes sin paradas")
-        if portbou:
-            _check_border(portbou, times)
         stop_ids = {r["stop_id"] for r in times}
         all_stops = {r["stop_id"]: r for r in rows(source, "stops.txt")}
         # Las estaciones padre también son parte del extracto; no se asignan al grafo.
@@ -197,6 +227,7 @@ def extract(
                         "additional_terminal": PORTBOU,
                         "adjacent_stop": CERBERE,
                         "trips_at_terminal": len(portbou),
+                        **({"excluded_coaches": sorted(coaches)} if coaches else {}),
                     }
                     if portbou
                     else {}

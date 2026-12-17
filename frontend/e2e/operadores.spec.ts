@@ -77,7 +77,7 @@ test.describe('Trenes por operador', () => {
     await expect(fgc.getByRole('link', { name: 'CC BY 4.0' })).toBeVisible()
     const sncf = operadores.getByTestId('operador-sncf')
     await expect(sncf).toContainText('SNCF Voyageurs')
-    await expect(sncf).toContainText('Horarios cargados, válidos del 15 de diciembre de 2026 al 31 de mayo de 2027.')
+    await expect(sncf).toContainText('Horarios cargados, válidos del 17 de diciembre de 2026 al 31 de mayo de 2027.')
     await expect(sncf.getByRole('link', { name: 'ODbL 1.0' })).toBeVisible()
     await expect(sncf.getByRole('link', { name: /Horarios de SNCF/ })).toHaveAttribute('href', 'https://transport.data.gouv.fr/datasets/horaires-sncf')
     // los de Iryo salen de una compilación no oficial: lo dice el estado, y la ficha, quién la compila y con qué licencia

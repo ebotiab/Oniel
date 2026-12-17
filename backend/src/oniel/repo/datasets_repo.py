@@ -18,7 +18,7 @@ import datetime as dt
 
 import asyncpg
 
-from oniel.domain.availability import Period, reference_period
+from oniel.domain.availability import Period, reference_day, reference_period
 from oniel.domain.schemas import CalendarLimit, DatasetOut
 from oniel.repo import cache
 
@@ -76,8 +76,9 @@ async def feed_bounds(
 
     De cada fuente se toma el último fichero. Las que ya caducaron al descargar los demás
     se señalan por separado. Sin intersección entre las restantes, no hay referencia.
-    El día de referencia es el laborable con más servicios de
-    los primeros treinta días, sin contar el primero si es anterior a la descarga más reciente:
+    En la vista conjunta se prefieren fechas sin lagunas regionales conocidas.
+    Se toma el laborable con más servicios en los primeros treinta días,
+    sin contar el primero si es anterior a la descarga más reciente:
     ese día ya había pasado al publicarse el fichero y puede venir a medias.
     """
     return await cache.remember(("feed_bounds", dataset_id), lambda: _feed_bounds(conn, dataset_id))
@@ -90,7 +91,7 @@ async def _feed_bounds(
     args = [dataset_id] if dataset_id else []
     rows = await conn.fetch(
         f"""
-        SELECT min(service_date) AS a, max(service_date) AS b, d.retrieved_on, d.calendar_limits
+        SELECT d.id, min(service_date) AS a, max(service_date) AS b, d.retrieved_on, d.calendar_limits
         FROM service_dates JOIN datasets d ON d.id = dataset_id
         WHERE {scope} GROUP BY dataset_id, d.id
         """,
@@ -122,18 +123,22 @@ async def _feed_bounds(
     # otro laborable). Si el fichero empieza el día de la descarga o después, ese día sí cuenta.
     first = start + dt.timedelta(days=1) if start < retrieved < end else start
     n = len(args) + 1
-    ref = await conn.fetchrow(
+    ranked = await conn.fetch(
         f"""
         SELECT service_date FROM service_dates
         WHERE {scope} AND service_date BETWEEN ${n} AND least(${n} + 30, ${n + 1})
           AND extract(isodow FROM service_date) <= 5
-        GROUP BY service_date ORDER BY count(*) DESC, service_date LIMIT 1
+        GROUP BY service_date ORDER BY count(*) DESC, service_date
         """,
         *args,
         first,
         end,
     )
-    return start, end, ref["service_date"] if ref else first
+    if not ranked:
+        return start, end, first
+    # La ficha de un fichero mantiene su propia referencia histórica.
+    editions = [(r["id"], r["retrieved_on"]) for r in rows] if dataset_id is None else []
+    return start, end, reference_day([r["service_date"] for r in ranked], editions)
 
 
 async def reference_dates(conn: asyncpg.Connection) -> dict[str, dt.date]:
