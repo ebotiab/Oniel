@@ -1,0 +1,97 @@
+{
+  "commit": "5b20cc1f0bb8ec08f35de94bbf03e6821eb0135e",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-17T02:14:59+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-17T01:15:24.092Z",
+    "fin": "2026-12-17T01:15:45.656Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1434,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/madrid-puerta-de-atocha/barcelona-sants",
+        "identificador": "recorrido",
+        "t": 1610,
+        "width": 1440,
+        "scroll": 1440,
+        "opciones": [
+          "620,1 km",
+          "648,6 km",
+          "663,8 km"
+        ]
+      },
+      {
+        "ruta": "/recorridos/barcelona-sants/madrid-puerta-de-atocha",
+        "identificador": "recorrido",
+        "t": 2486,
+        "width": 1440,
+        "scroll": 1440,
+        "opciones": [
+          "620,1 km",
+          "648,6 km",
+          "663,8 km"
+        ]
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {},
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 33
+  },
+  "movil": {
+    "inicio": "2026-12-17T01:15:45.845Z",
+    "fin": "2026-12-17T01:16:13.981Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1900,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/madrid-puerta-de-atocha/barcelona-sants",
+        "identificador": "recorrido",
+        "t": 3185,
+        "width": 412,
+        "scroll": 412,
+        "opciones": [
+          "620,1 km",
+          "648,6 km",
+          "663,8 km"
+        ]
+      },
+      {
+        "ruta": "/recorridos/barcelona-sants/madrid-puerta-de-atocha",
+        "identificador": "recorrido",
+        "t": 3739,
+        "width": 412,
+        "scroll": 412,
+        "opciones": [
+          "620,1 km",
+          "648,6 km",
+          "663,8 km"
+        ]
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {},
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 33
+  }
+}

@@ -1,0 +1,207 @@
+{
+  "commit": "5b20cc1f0bb8ec08f35de94bbf03e6821eb0135e",
+  "consultado": "2026-12-17T01:15:23.945Z",
+  "casos": [
+    {
+      "from": "cuenca-fernando-zobel",
+      "to": "ciudad-real",
+      "scenario": "",
+      "max_changes": null,
+      "max_ratio": 2,
+      "longitudes": [
+        296.9,
+        370.3
+      ],
+      "coincide": true
+    },
+    {
+      "from": "ciudad-real",
+      "to": "cuenca-fernando-zobel",
+      "scenario": "",
+      "max_changes": null,
+      "max_ratio": 2,
+      "longitudes": [
+        296.9,
+        370.3
+      ],
+      "coincide": true
+    },
+    {
+      "from": "cuenca-fernando-zobel",
+      "to": "ciudad-real",
+      "scenario": "c~enlace-blancales-yeles:bif-blancales:bif-yeles",
+      "max_changes": null,
+      "max_ratio": 2,
+      "longitudes": [
+        370.3,
+        448.2
+      ],
+      "coincide": true
+    },
+    {
+      "from": "madrid-puerta-de-atocha",
+      "to": "cordoba",
+      "scenario": "",
+      "max_changes": null,
+      "max_ratio": 2,
+      "longitudes": [
+        343.6,
+        433.3,
+        440.7,
+        479.8
+      ],
+      "coincide": true
+    },
+    {
+      "from": "madrid-puerta-de-atocha",
+      "to": "andujar",
+      "scenario": "",
+      "max_changes": null,
+      "max_ratio": 2,
+      "longitudes": [
+        361.9,
+        401,
+        422.4,
+        512.1
+      ],
+      "coincide": true
+    },
+    {
+      "from": "sevilla-santa-justa",
+      "to": "manzanares",
+      "scenario": "",
+      "max_changes": null,
+      "max_ratio": 2,
+      "longitudes": [
+        363.9,
+        371.2
+      ],
+      "coincide": true
+    },
+    {
+      "from": "madrid-puerta-de-atocha",
+      "to": "barcelona-sants",
+      "scenario": "",
+      "max_changes": null,
+      "max_ratio": 2,
+      "longitudes": [
+        620.1,
+        648.6,
+        663.8,
+        734.9,
+        750.1,
+        755.1,
+        829.9,
+        845.2,
+        850.1,
+        865.9,
+        881.1,
+        886
+      ],
+      "coincide": true
+    },
+    {
+      "from": "madrid-puerta-de-atocha",
+      "to": "barcelona-sants",
+      "scenario": "c~baipas-zaragoza:bif-moncasi:bif-canal-imperial",
+      "max_changes": null,
+      "max_ratio": 2,
+      "longitudes": [
+        625,
+        653.5,
+        668.7,
+        734.9,
+        750.1,
+        755.1,
+        829.9,
+        845.2,
+        850.1,
+        865.9,
+        881.1,
+        886
+      ],
+      "coincide": true
+    },
+    {
+      "from": "lleida-pirineus",
+      "to": "madrid-puerta-de-atocha",
+      "scenario": "",
+      "max_changes": null,
+      "max_ratio": 2,
+      "longitudes": [
+        441.6,
+        736,
+        831.1,
+        867
+      ],
+      "coincide": true
+    },
+    {
+      "from": "alicante-terminal",
+      "to": "murcia-del-carmen",
+      "scenario": "",
+      "max_changes": null,
+      "max_ratio": 2,
+      "longitudes": [
+        88.4
+      ],
+      "coincide": true
+    },
+    {
+      "from": "madrid-puerta-de-atocha",
+      "to": "madrid-chamartin",
+      "scenario": "",
+      "max_changes": null,
+      "max_ratio": 2,
+      "longitudes": [
+        7.6
+      ],
+      "coincide": true
+    },
+    {
+      "from": "sevilla-santa-justa",
+      "to": "granada",
+      "scenario": "",
+      "max_changes": null,
+      "max_ratio": 2,
+      "longitudes": [
+        352.1,
+        427.3
+      ],
+      "coincide": true
+    },
+    {
+      "from": "medina-del-campo",
+      "to": "salamanca",
+      "scenario": "",
+      "max_changes": null,
+      "max_ratio": 2,
+      "longitudes": [
+        76.4
+      ],
+      "coincide": true
+    },
+    {
+      "from": "salamanca-la-alamedilla",
+      "to": "medina-del-campo-av",
+      "scenario": "",
+      "max_changes": null,
+      "max_ratio": 2,
+      "longitudes": [
+        74.6
+      ],
+      "coincide": true
+    },
+    {
+      "from": "medina-del-campo-av",
+      "to": "salamanca",
+      "scenario": "c~medina-del-campo-salamanca:medina-del-campo:cambio-tension-medina",
+      "max_changes": null,
+      "max_ratio": 2,
+      "longitudes": [
+        73.8
+      ],
+      "coincide": true
+    }
+  ]
+}
