@@ -1,0 +1,167 @@
+{
+  "commit": "4560ac9c1b912c11c41228634a9f8ff59e7247a8",
+  "alcance": "Mapa, fichas, buscador, destinos, comparador y simulación en la vía mixta entre Tardienta y Huesca. Queda el rendimiento del cierre de Tardienta a Grañén en #461.",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-17T12:06:54+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-17T11:20:04.455Z",
+    "fin": "2026-12-17T11:20:37.895Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1317,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/miraflores-tardienta-lleida",
+        "identificador": "esquema",
+        "t": 1472,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/lav-zaragoza-huesca",
+        "identificador": "esquema",
+        "t": 2034,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/lav-zaragoza-huesca:tardienta:huesca",
+        "identificador": "lista-servicios",
+        "t": 4002,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/miraflores-tardienta-lleida:tardienta:granen",
+        "identificador": "lista-servicios",
+        "t": 4202,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/miraflores-tardienta-lleida:binefar:almacelles",
+        "identificador": "lista-servicios",
+        "t": 2656,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/",
+        "identificador": "mapa",
+        "t": 752,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/zaragoza-delicias/huesca",
+        "identificador": "recorrido",
+        "t": 1260,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/lav-zaragoza-huesca:tardienta:huesca/cierre/2026-12-18/06:20-06:40",
+        "identificador": "sim-resultado",
+        "t": 4278,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 29,
+      "tiles.openfreemap.org net::ERR_ABORTED": 20
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 67
+  },
+  "movil": {
+    "inicio": "2026-12-17T11:20:37.958Z",
+    "fin": "2026-12-17T11:21:17.824Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1133,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/miraflores-tardienta-lleida",
+        "identificador": "esquema",
+        "t": 1326,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/lav-zaragoza-huesca",
+        "identificador": "esquema",
+        "t": 766,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/lav-zaragoza-huesca:tardienta:huesca",
+        "identificador": "lista-servicios",
+        "t": 3896,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/miraflores-tardienta-lleida:tardienta:granen",
+        "identificador": "lista-servicios",
+        "t": 4672,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/miraflores-tardienta-lleida:binefar:almacelles",
+        "identificador": "lista-servicios",
+        "t": 4164,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/",
+        "identificador": "mapa",
+        "t": 1038,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/zaragoza-delicias/huesca",
+        "identificador": "recorrido",
+        "t": 1036,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/lav-zaragoza-huesca:tardienta:huesca/cierre/2026-12-18/06:20-06:40",
+        "identificador": "sim-resultado",
+        "t": 3402,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "tiles.openfreemap.org net::ERR_ABORTED": 5
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 61
+  }
+}

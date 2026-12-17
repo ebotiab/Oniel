@@ -1,0 +1,826 @@
+{
+  "commit": "4560ac9c1b912c11c41228634a9f8ff59e7247a8",
+  "consultado": "2026-12-17T11:09:53.555Z",
+  "dias": [
+    {
+      "date": "2026-12-17",
+      "miraflores": [
+        "15509",
+        "15510",
+        "15640",
+        "15642",
+        "15645",
+        "15646",
+        "15650",
+        "15653",
+        "15657",
+        "15659",
+        "15750",
+        "15751",
+        "15753",
+        "15756",
+        "15758",
+        "15759",
+        "17052",
+        "17503"
+      ],
+      "monzon": [
+        "15509",
+        "15510",
+        "15650",
+        "15657",
+        "17052",
+        "17503"
+      ],
+      "lleida": [
+        "15509",
+        "15510",
+        "17052",
+        "17503"
+      ],
+      "binefar": [
+        "15650",
+        "15657"
+      ],
+      "vel": [
+        "03272",
+        "03393",
+        "10272",
+        "10393"
+      ],
+      "huesca": [
+        "03272",
+        "03393",
+        "10272",
+        "10393",
+        "15640",
+        "15642",
+        "15645",
+        "15646",
+        "15653",
+        "15659",
+        "15750",
+        "15751",
+        "15753",
+        "15756",
+        "15758",
+        "15759"
+      ],
+      "parcial": []
+    },
+    {
+      "date": "2026-12-18",
+      "miraflores": [
+        "15509",
+        "15510",
+        "15640",
+        "15642",
+        "15645",
+        "15646",
+        "15650",
+        "15653",
+        "15657",
+        "15659",
+        "15750",
+        "15751",
+        "15753",
+        "15756",
+        "15758",
+        "15759",
+        "17052",
+        "17503"
+      ],
+      "monzon": [
+        "15509",
+        "15510",
+        "15650",
+        "15657",
+        "17052",
+        "17503"
+      ],
+      "lleida": [
+        "15509",
+        "15510",
+        "17052",
+        "17503"
+      ],
+      "binefar": [
+        "15650",
+        "15657"
+      ],
+      "vel": [
+        "03272",
+        "03393",
+        "10272",
+        "10393"
+      ],
+      "huesca": [
+        "03272",
+        "03393",
+        "10272",
+        "10393",
+        "15640",
+        "15642",
+        "15645",
+        "15646",
+        "15653",
+        "15659",
+        "15750",
+        "15751",
+        "15753",
+        "15756",
+        "15758",
+        "15759"
+      ],
+      "parcial": []
+    },
+    {
+      "date": "2026-12-19",
+      "miraflores": [
+        "15507",
+        "15550",
+        "15642",
+        "15648",
+        "15653",
+        "15655",
+        "15657",
+        "15659",
+        "15750",
+        "15756",
+        "15757",
+        "15758",
+        "15759",
+        "17052"
+      ],
+      "monzon": [
+        "15507",
+        "15550",
+        "15657",
+        "17052"
+      ],
+      "lleida": [
+        "15507",
+        "15550"
+      ],
+      "binefar": [
+        "15657",
+        "17052"
+      ],
+      "vel": [
+        "03272",
+        "03393",
+        "10272",
+        "10393"
+      ],
+      "huesca": [
+        "03272",
+        "03393",
+        "10272",
+        "10393",
+        "15642",
+        "15648",
+        "15653",
+        "15655",
+        "15659",
+        "15750",
+        "15756",
+        "15757",
+        "15758",
+        "15759"
+      ],
+      "parcial": []
+    },
+    {
+      "date": "2026-12-20",
+      "miraflores": [
+        "15506",
+        "15509",
+        "15642",
+        "15648",
+        "15653",
+        "15655",
+        "15657",
+        "15659",
+        "15750",
+        "15756",
+        "15757",
+        "15758",
+        "15759",
+        "17052"
+      ],
+      "monzon": [
+        "15506",
+        "15509",
+        "15657",
+        "17052"
+      ],
+      "lleida": [
+        "15506",
+        "15509",
+        "15657",
+        "17052"
+      ],
+      "binefar": [],
+      "vel": [
+        "03272",
+        "03393",
+        "10272",
+        "10393"
+      ],
+      "huesca": [
+        "03272",
+        "03393",
+        "10272",
+        "10393",
+        "15642",
+        "15648",
+        "15653",
+        "15655",
+        "15659",
+        "15750",
+        "15756",
+        "15757",
+        "15758",
+        "15759"
+      ],
+      "parcial": []
+    },
+    {
+      "date": "2026-12-24",
+      "miraflores": [
+        "15509",
+        "15510",
+        "15640",
+        "15642",
+        "15645",
+        "15646",
+        "15650",
+        "15653",
+        "15657",
+        "15659",
+        "15750",
+        "15751",
+        "15753",
+        "15756",
+        "15759",
+        "17503"
+      ],
+      "monzon": [
+        "15509",
+        "15510",
+        "15650",
+        "15657",
+        "17503"
+      ],
+      "lleida": [
+        "15509",
+        "15510",
+        "17503"
+      ],
+      "binefar": [
+        "15650",
+        "15657"
+      ],
+      "vel": [
+        "03272",
+        "10272"
+      ],
+      "huesca": [
+        "03272",
+        "10272",
+        "15640",
+        "15642",
+        "15645",
+        "15646",
+        "15653",
+        "15659",
+        "15750",
+        "15751",
+        "15753",
+        "15756",
+        "15759"
+      ],
+      "parcial": []
+    },
+    {
+      "date": "2026-12-25",
+      "miraflores": [
+        "15506",
+        "15509",
+        "15510",
+        "15640",
+        "15642",
+        "15653",
+        "15655",
+        "15657",
+        "15659",
+        "15750",
+        "15756",
+        "15758",
+        "15759",
+        "17052"
+      ],
+      "monzon": [
+        "15506",
+        "15509",
+        "15510",
+        "15657",
+        "17052"
+      ],
+      "lleida": [
+        "15506",
+        "15509",
+        "15510",
+        "17052"
+      ],
+      "binefar": [
+        "15657"
+      ],
+      "vel": [
+        "03393",
+        "10393"
+      ],
+      "huesca": [
+        "03393",
+        "10393",
+        "15640",
+        "15642",
+        "15653",
+        "15655",
+        "15659",
+        "15750",
+        "15756",
+        "15758",
+        "15759"
+      ],
+      "parcial": []
+    },
+    {
+      "date": "2027-01-01",
+      "miraflores": [
+        "15506",
+        "15509",
+        "15510",
+        "15640",
+        "15642",
+        "15653",
+        "15655",
+        "15657",
+        "15659",
+        "15750",
+        "15756",
+        "15758",
+        "15759",
+        "17052"
+      ],
+      "monzon": [
+        "15506",
+        "15509",
+        "15510",
+        "15657",
+        "17052"
+      ],
+      "lleida": [
+        "15506",
+        "15509",
+        "15510",
+        "17052"
+      ],
+      "binefar": [
+        "15657"
+      ],
+      "vel": [
+        "03393",
+        "10393"
+      ],
+      "huesca": [
+        "03393",
+        "10393",
+        "15640",
+        "15642",
+        "15653",
+        "15655",
+        "15659",
+        "15750",
+        "15756",
+        "15758",
+        "15759"
+      ],
+      "parcial": []
+    },
+    {
+      "date": "2027-01-06",
+      "miraflores": [
+        "15506",
+        "15509",
+        "15510",
+        "15642",
+        "15648",
+        "15653",
+        "15655",
+        "15657",
+        "15659",
+        "15750",
+        "15756",
+        "15757",
+        "15758",
+        "15759",
+        "17052",
+        "17503"
+      ],
+      "monzon": [
+        "15506",
+        "15509",
+        "15510",
+        "15657",
+        "17052",
+        "17503"
+      ],
+      "lleida": [
+        "15506",
+        "15509",
+        "15510",
+        "15657",
+        "17052",
+        "17503"
+      ],
+      "binefar": [],
+      "vel": [
+        "03272",
+        "03393",
+        "10272",
+        "10393"
+      ],
+      "huesca": [
+        "03272",
+        "03393",
+        "10272",
+        "10393",
+        "15642",
+        "15648",
+        "15653",
+        "15655",
+        "15659",
+        "15750",
+        "15756",
+        "15757",
+        "15758",
+        "15759"
+      ],
+      "parcial": []
+    },
+    {
+      "date": "2027-01-07",
+      "miraflores": [
+        "15509",
+        "15510",
+        "15640",
+        "15642",
+        "15645",
+        "15646",
+        "15650",
+        "15653",
+        "15657",
+        "15659",
+        "15750",
+        "15751",
+        "15753",
+        "15756",
+        "15758",
+        "15759"
+      ],
+      "monzon": [
+        "15509",
+        "15510",
+        "15650",
+        "15657"
+      ],
+      "lleida": [
+        "15509",
+        "15510"
+      ],
+      "binefar": [
+        "15650",
+        "15657"
+      ],
+      "vel": [
+        "03272",
+        "03393",
+        "10272",
+        "10393"
+      ],
+      "huesca": [
+        "03272",
+        "03393",
+        "10272",
+        "10393",
+        "15640",
+        "15642",
+        "15645",
+        "15646",
+        "15653",
+        "15659",
+        "15750",
+        "15751",
+        "15753",
+        "15756",
+        "15758",
+        "15759"
+      ],
+      "parcial": [
+        "renfe"
+      ]
+    },
+    {
+      "date": "2027-01-24",
+      "miraflores": [
+        "15506",
+        "15509",
+        "15642",
+        "15648",
+        "15653",
+        "15655",
+        "15657",
+        "15659",
+        "15750",
+        "15756",
+        "15757",
+        "15758",
+        "15759"
+      ],
+      "monzon": [
+        "15506",
+        "15509",
+        "15657"
+      ],
+      "lleida": [
+        "15506",
+        "15509",
+        "15657"
+      ],
+      "binefar": [],
+      "vel": [
+        "03272",
+        "03393",
+        "10272",
+        "10393"
+      ],
+      "huesca": [
+        "03272",
+        "03393",
+        "10272",
+        "10393",
+        "15642",
+        "15648",
+        "15653",
+        "15655",
+        "15659",
+        "15750",
+        "15756",
+        "15757",
+        "15758",
+        "15759"
+      ],
+      "parcial": [
+        "renfe"
+      ]
+    }
+  ],
+  "tramos": [
+    {
+      "line": "miraflores-tardienta-lleida",
+      "counts": {
+        "miraflores-tardienta-lleida:zaragoza-miraflores:aguja-miraflores": 18,
+        "miraflores-tardienta-lleida:aguja-miraflores:cogullada": 18,
+        "miraflores-tardienta-lleida:cogullada:zaragoza-corbera-alta": 18,
+        "miraflores-tardienta-lleida:zaragoza-corbera-alta:san-juan-de-mozarrifar": 18,
+        "miraflores-tardienta-lleida:san-juan-de-mozarrifar:villanueva-de-gallego": 18,
+        "miraflores-tardienta-lleida:villanueva-de-gallego:zuera": 18,
+        "miraflores-tardienta-lleida:zuera:almudevar": 18,
+        "miraflores-tardienta-lleida:almudevar:tardienta": 18,
+        "miraflores-tardienta-lleida:tardienta:granen": 6,
+        "miraflores-tardienta-lleida:granen:sarinena": 6,
+        "miraflores-tardienta-lleida:sarinena:selgua": 6,
+        "miraflores-tardienta-lleida:selgua:monzon-rio-cinca": 6,
+        "miraflores-tardienta-lleida:monzon-rio-cinca:binefar": 6,
+        "miraflores-tardienta-lleida:binefar:almacelles": 4,
+        "miraflores-tardienta-lleida:almacelles:lleida-pirineus": 4
+      }
+    },
+    {
+      "line": "lav-zaragoza-huesca",
+      "counts": {
+        "lav-zaragoza-huesca:bif-huesca:tardienta": 4,
+        "lav-zaragoza-huesca:tardienta:huesca": 16
+      }
+    },
+    {
+      "line": "zaragoza-delicias-miraflores",
+      "counts": {
+        "zaragoza-delicias-miraflores:zaragoza-delicias:zaragoza-portillo": 42,
+        "zaragoza-delicias-miraflores:zaragoza-portillo:zaragoza-goya": 42,
+        "zaragoza-delicias-miraflores:zaragoza-goya:zaragoza-miraflores": 42
+      }
+    }
+  ],
+  "cierres": [
+    {
+      "segment_id": "miraflores-tardienta-lleida:tardienta:granen",
+      "start": "06:30",
+      "end": "07:30",
+      "date": "2026-12-18",
+      "num": "15650",
+      "total": 6,
+      "parcial": []
+    },
+    {
+      "segment_id": "miraflores-tardienta-lleida:binefar:almacelles",
+      "start": "22:35",
+      "end": "23:05",
+      "date": "2026-12-18",
+      "num": "17052",
+      "total": 4,
+      "parcial": []
+    },
+    {
+      "segment_id": "lav-zaragoza-huesca:tardienta:huesca",
+      "start": "06:20",
+      "end": "06:40",
+      "date": "2026-12-18",
+      "num": "15751",
+      "total": 16,
+      "parcial": []
+    },
+    {
+      "segment_id": "miraflores-tardienta-lleida:tardienta:granen",
+      "start": "06:30",
+      "end": "07:30",
+      "date": "2027-01-07",
+      "num": "15650",
+      "total": 4,
+      "parcial": [
+        "renfe"
+      ]
+    }
+  ],
+  "rutas": [
+    {
+      "from": "zaragoza-delicias",
+      "to": "huesca",
+      "km": 84.2,
+      "tramos": [
+        "zaragoza-delicias-miraflores:zaragoza-delicias:zaragoza-portillo",
+        "zaragoza-delicias-miraflores:zaragoza-portillo:zaragoza-goya",
+        "zaragoza-delicias-miraflores:zaragoza-goya:zaragoza-miraflores",
+        "miraflores-tardienta-lleida:zaragoza-miraflores:aguja-miraflores",
+        "miraflores-tardienta-lleida:aguja-miraflores:cogullada",
+        "miraflores-tardienta-lleida:cogullada:zaragoza-corbera-alta",
+        "miraflores-tardienta-lleida:zaragoza-corbera-alta:san-juan-de-mozarrifar",
+        "miraflores-tardienta-lleida:san-juan-de-mozarrifar:villanueva-de-gallego",
+        "miraflores-tardienta-lleida:villanueva-de-gallego:zuera",
+        "miraflores-tardienta-lleida:zuera:almudevar",
+        "miraflores-tardienta-lleida:almudevar:tardienta",
+        "lav-zaragoza-huesca:tardienta:huesca"
+      ]
+    },
+    {
+      "from": "huesca",
+      "to": "zaragoza-delicias",
+      "km": 84.2,
+      "tramos": [
+        "lav-zaragoza-huesca:tardienta:huesca",
+        "miraflores-tardienta-lleida:almudevar:tardienta",
+        "miraflores-tardienta-lleida:zuera:almudevar",
+        "miraflores-tardienta-lleida:villanueva-de-gallego:zuera",
+        "miraflores-tardienta-lleida:san-juan-de-mozarrifar:villanueva-de-gallego",
+        "miraflores-tardienta-lleida:zaragoza-corbera-alta:san-juan-de-mozarrifar",
+        "miraflores-tardienta-lleida:cogullada:zaragoza-corbera-alta",
+        "miraflores-tardienta-lleida:aguja-miraflores:cogullada",
+        "miraflores-tardienta-lleida:zaragoza-miraflores:aguja-miraflores",
+        "zaragoza-delicias-miraflores:zaragoza-goya:zaragoza-miraflores",
+        "zaragoza-delicias-miraflores:zaragoza-portillo:zaragoza-goya",
+        "zaragoza-delicias-miraflores:zaragoza-delicias:zaragoza-portillo"
+      ]
+    },
+    {
+      "from": "zaragoza-delicias",
+      "to": "lleida-pirineus",
+      "km": 192.2,
+      "tramos": [
+        "zaragoza-delicias-miraflores:zaragoza-delicias:zaragoza-portillo",
+        "zaragoza-delicias-miraflores:zaragoza-portillo:zaragoza-goya",
+        "zaragoza-delicias-miraflores:zaragoza-goya:zaragoza-miraflores",
+        "miraflores-tardienta-lleida:zaragoza-miraflores:aguja-miraflores",
+        "miraflores-tardienta-lleida:aguja-miraflores:cogullada",
+        "miraflores-tardienta-lleida:cogullada:zaragoza-corbera-alta",
+        "miraflores-tardienta-lleida:zaragoza-corbera-alta:san-juan-de-mozarrifar",
+        "miraflores-tardienta-lleida:san-juan-de-mozarrifar:villanueva-de-gallego",
+        "miraflores-tardienta-lleida:villanueva-de-gallego:zuera",
+        "miraflores-tardienta-lleida:zuera:almudevar",
+        "miraflores-tardienta-lleida:almudevar:tardienta",
+        "miraflores-tardienta-lleida:tardienta:granen",
+        "miraflores-tardienta-lleida:granen:sarinena",
+        "miraflores-tardienta-lleida:sarinena:selgua",
+        "miraflores-tardienta-lleida:selgua:monzon-rio-cinca",
+        "miraflores-tardienta-lleida:monzon-rio-cinca:binefar",
+        "miraflores-tardienta-lleida:binefar:almacelles",
+        "miraflores-tardienta-lleida:almacelles:lleida-pirineus"
+      ]
+    },
+    {
+      "from": "lleida-pirineus",
+      "to": "zaragoza-delicias",
+      "km": 192.2,
+      "tramos": [
+        "miraflores-tardienta-lleida:almacelles:lleida-pirineus",
+        "miraflores-tardienta-lleida:binefar:almacelles",
+        "miraflores-tardienta-lleida:monzon-rio-cinca:binefar",
+        "miraflores-tardienta-lleida:selgua:monzon-rio-cinca",
+        "miraflores-tardienta-lleida:sarinena:selgua",
+        "miraflores-tardienta-lleida:granen:sarinena",
+        "miraflores-tardienta-lleida:tardienta:granen",
+        "miraflores-tardienta-lleida:almudevar:tardienta",
+        "miraflores-tardienta-lleida:zuera:almudevar",
+        "miraflores-tardienta-lleida:villanueva-de-gallego:zuera",
+        "miraflores-tardienta-lleida:san-juan-de-mozarrifar:villanueva-de-gallego",
+        "miraflores-tardienta-lleida:zaragoza-corbera-alta:san-juan-de-mozarrifar",
+        "miraflores-tardienta-lleida:cogullada:zaragoza-corbera-alta",
+        "miraflores-tardienta-lleida:aguja-miraflores:cogullada",
+        "miraflores-tardienta-lleida:zaragoza-miraflores:aguja-miraflores",
+        "zaragoza-delicias-miraflores:zaragoza-goya:zaragoza-miraflores",
+        "zaragoza-delicias-miraflores:zaragoza-portillo:zaragoza-goya",
+        "zaragoza-delicias-miraflores:zaragoza-delicias:zaragoza-portillo"
+      ]
+    },
+    {
+      "from": "zaragoza-miraflores",
+      "to": "huesca",
+      "km": 79.2,
+      "tramos": [
+        "miraflores-tardienta-lleida:zaragoza-miraflores:aguja-miraflores",
+        "miraflores-tardienta-lleida:aguja-miraflores:cogullada",
+        "miraflores-tardienta-lleida:cogullada:zaragoza-corbera-alta",
+        "miraflores-tardienta-lleida:zaragoza-corbera-alta:san-juan-de-mozarrifar",
+        "miraflores-tardienta-lleida:san-juan-de-mozarrifar:villanueva-de-gallego",
+        "miraflores-tardienta-lleida:villanueva-de-gallego:zuera",
+        "miraflores-tardienta-lleida:zuera:almudevar",
+        "miraflores-tardienta-lleida:almudevar:tardienta",
+        "lav-zaragoza-huesca:tardienta:huesca"
+      ]
+    },
+    {
+      "from": "huesca",
+      "to": "zaragoza-miraflores",
+      "km": 79.2,
+      "tramos": [
+        "lav-zaragoza-huesca:tardienta:huesca",
+        "miraflores-tardienta-lleida:almudevar:tardienta",
+        "miraflores-tardienta-lleida:zuera:almudevar",
+        "miraflores-tardienta-lleida:villanueva-de-gallego:zuera",
+        "miraflores-tardienta-lleida:san-juan-de-mozarrifar:villanueva-de-gallego",
+        "miraflores-tardienta-lleida:zaragoza-corbera-alta:san-juan-de-mozarrifar",
+        "miraflores-tardienta-lleida:cogullada:zaragoza-corbera-alta",
+        "miraflores-tardienta-lleida:aguja-miraflores:cogullada",
+        "miraflores-tardienta-lleida:zaragoza-miraflores:aguja-miraflores"
+      ]
+    },
+    {
+      "from": "zaragoza-miraflores",
+      "to": "monzon-rio-cinca",
+      "km": 131.2,
+      "tramos": [
+        "miraflores-tardienta-lleida:zaragoza-miraflores:aguja-miraflores",
+        "miraflores-tardienta-lleida:aguja-miraflores:cogullada",
+        "miraflores-tardienta-lleida:cogullada:zaragoza-corbera-alta",
+        "miraflores-tardienta-lleida:zaragoza-corbera-alta:san-juan-de-mozarrifar",
+        "miraflores-tardienta-lleida:san-juan-de-mozarrifar:villanueva-de-gallego",
+        "miraflores-tardienta-lleida:villanueva-de-gallego:zuera",
+        "miraflores-tardienta-lleida:zuera:almudevar",
+        "miraflores-tardienta-lleida:almudevar:tardienta",
+        "miraflores-tardienta-lleida:tardienta:granen",
+        "miraflores-tardienta-lleida:granen:sarinena",
+        "miraflores-tardienta-lleida:sarinena:selgua",
+        "miraflores-tardienta-lleida:selgua:monzon-rio-cinca"
+      ]
+    },
+    {
+      "from": "monzon-rio-cinca",
+      "to": "zaragoza-miraflores",
+      "km": 131.2,
+      "tramos": [
+        "miraflores-tardienta-lleida:selgua:monzon-rio-cinca",
+        "miraflores-tardienta-lleida:sarinena:selgua",
+        "miraflores-tardienta-lleida:granen:sarinena",
+        "miraflores-tardienta-lleida:tardienta:granen",
+        "miraflores-tardienta-lleida:almudevar:tardienta",
+        "miraflores-tardienta-lleida:zuera:almudevar",
+        "miraflores-tardienta-lleida:villanueva-de-gallego:zuera",
+        "miraflores-tardienta-lleida:san-juan-de-mozarrifar:villanueva-de-gallego",
+        "miraflores-tardienta-lleida:zaragoza-corbera-alta:san-juan-de-mozarrifar",
+        "miraflores-tardienta-lleida:cogullada:zaragoza-corbera-alta",
+        "miraflores-tardienta-lleida:aguja-miraflores:cogullada",
+        "miraflores-tardienta-lleida:zaragoza-miraflores:aguja-miraflores"
+      ]
+    }
+  ]
+}
