@@ -290,6 +290,20 @@
     "14100": {
       "exits": [
         "burgos-rosa-manzano"
+      ],
+      "via": [
+        {
+          "line": "valladolid-burgos",
+          "node": "burgos-rosa-manzano"
+        },
+        {
+          "line": "ramal-magaz",
+          "node": "magaz"
+        },
+        {
+          "line": "venta-de-banos-palencia",
+          "node": "aguja-villalobon"
+        }
       ]
     },
     "15100": {
@@ -300,6 +314,20 @@
     "10000": {
       "exits": [
         "burgos-rosa-manzano"
+      ],
+      "via": [
+        {
+          "line": "valladolid-burgos",
+          "node": "burgos-rosa-manzano"
+        },
+        {
+          "line": "madrid-avila-valladolid",
+          "node": "valladolid-campo-grande"
+        },
+        {
+          "line": "enlace-principe-pio-pinar",
+          "node": "pinar-de-las-rozas"
+        }
       ]
     },
     "10200": {
@@ -308,12 +336,8 @@
       ],
       "via": [
         {
-          "line": "lav-venta-de-banos-burgos",
+          "line": "valladolid-burgos",
           "node": "burgos-rosa-manzano"
-        },
-        {
-          "line": "lav-valladolid-leon",
-          "node": "bif-venta-de-banos"
         },
         {
           "line": "madrid-avila-valladolid",
@@ -327,12 +351,8 @@
       ],
       "via": [
         {
-          "line": "lav-venta-de-banos-burgos",
+          "line": "valladolid-burgos",
           "node": "burgos-rosa-manzano"
-        },
-        {
-          "line": "lav-valladolid-leon",
-          "node": "bif-venta-de-banos"
         },
         {
           "line": "madrid-avila-valladolid",
@@ -346,12 +366,8 @@
       ],
       "via": [
         {
-          "line": "lav-venta-de-banos-burgos",
+          "line": "valladolid-burgos",
           "node": "burgos-rosa-manzano"
-        },
-        {
-          "line": "lav-valladolid-leon",
-          "node": "bif-venta-de-banos"
         },
         {
           "line": "madrid-avila-valladolid",
@@ -365,12 +381,8 @@
       ],
       "via": [
         {
-          "line": "lav-venta-de-banos-burgos",
+          "line": "valladolid-burgos",
           "node": "burgos-rosa-manzano"
-        },
-        {
-          "line": "lav-valladolid-leon",
-          "node": "bif-venta-de-banos"
         },
         {
           "line": "madrid-avila-valladolid",
@@ -384,12 +396,8 @@
       ],
       "via": [
         {
-          "line": "lav-venta-de-banos-burgos",
+          "line": "valladolid-burgos",
           "node": "burgos-rosa-manzano"
-        },
-        {
-          "line": "lav-valladolid-leon",
-          "node": "bif-venta-de-banos"
         },
         {
           "line": "madrid-avila-valladolid",
@@ -403,12 +411,8 @@
       ],
       "via": [
         {
-          "line": "lav-venta-de-banos-burgos",
+          "line": "valladolid-burgos",
           "node": "burgos-rosa-manzano"
-        },
-        {
-          "line": "lav-valladolid-leon",
-          "node": "bif-venta-de-banos"
         },
         {
           "line": "madrid-avila-valladolid",
@@ -422,12 +426,8 @@
       ],
       "via": [
         {
-          "line": "lav-venta-de-banos-burgos",
+          "line": "valladolid-burgos",
           "node": "burgos-rosa-manzano"
-        },
-        {
-          "line": "lav-valladolid-leon",
-          "node": "bif-venta-de-banos"
         },
         {
           "line": "madrid-avila-valladolid",
@@ -441,12 +441,8 @@
       ],
       "via": [
         {
-          "line": "lav-venta-de-banos-burgos",
+          "line": "valladolid-burgos",
           "node": "burgos-rosa-manzano"
-        },
-        {
-          "line": "lav-valladolid-leon",
-          "node": "bif-venta-de-banos"
         },
         {
           "line": "madrid-avila-valladolid",
@@ -460,12 +456,8 @@
       ],
       "via": [
         {
-          "line": "lav-venta-de-banos-burgos",
+          "line": "valladolid-burgos",
           "node": "burgos-rosa-manzano"
-        },
-        {
-          "line": "lav-valladolid-leon",
-          "node": "bif-venta-de-banos"
         },
         {
           "line": "madrid-avila-valladolid",
@@ -479,12 +471,8 @@
       ],
       "via": [
         {
-          "line": "lav-venta-de-banos-burgos",
+          "line": "valladolid-burgos",
           "node": "burgos-rosa-manzano"
-        },
-        {
-          "line": "lav-valladolid-leon",
-          "node": "bif-venta-de-banos"
         },
         {
           "line": "madrid-avila-valladolid",
@@ -498,12 +486,8 @@
       ],
       "via": [
         {
-          "line": "lav-venta-de-banos-burgos",
+          "line": "valladolid-burgos",
           "node": "burgos-rosa-manzano"
-        },
-        {
-          "line": "lav-valladolid-leon",
-          "node": "bif-venta-de-banos"
         },
         {
           "line": "madrid-avila-valladolid",
@@ -517,12 +501,8 @@
       ],
       "via": [
         {
-          "line": "lav-venta-de-banos-burgos",
+          "line": "valladolid-burgos",
           "node": "burgos-rosa-manzano"
-        },
-        {
-          "line": "lav-valladolid-leon",
-          "node": "bif-venta-de-banos"
         },
         {
           "line": "madrid-avila-valladolid",
@@ -536,12 +516,8 @@
       ],
       "via": [
         {
-          "line": "lav-venta-de-banos-burgos",
+          "line": "valladolid-burgos",
           "node": "burgos-rosa-manzano"
-        },
-        {
-          "line": "lav-valladolid-leon",
-          "node": "bif-venta-de-banos"
         },
         {
           "line": "madrid-avila-valladolid",
@@ -555,12 +531,8 @@
       ],
       "via": [
         {
-          "line": "lav-venta-de-banos-burgos",
+          "line": "valladolid-burgos",
           "node": "burgos-rosa-manzano"
-        },
-        {
-          "line": "lav-valladolid-leon",
-          "node": "bif-venta-de-banos"
         },
         {
           "line": "madrid-avila-valladolid",
@@ -574,12 +546,8 @@
       ],
       "via": [
         {
-          "line": "lav-venta-de-banos-burgos",
+          "line": "valladolid-burgos",
           "node": "burgos-rosa-manzano"
-        },
-        {
-          "line": "lav-valladolid-leon",
-          "node": "bif-venta-de-banos"
         },
         {
           "line": "madrid-avila-valladolid",
@@ -593,12 +561,8 @@
       ],
       "via": [
         {
-          "line": "lav-venta-de-banos-burgos",
+          "line": "valladolid-burgos",
           "node": "burgos-rosa-manzano"
-        },
-        {
-          "line": "lav-valladolid-leon",
-          "node": "bif-venta-de-banos"
         },
         {
           "line": "madrid-avila-valladolid",
@@ -612,12 +576,8 @@
       ],
       "via": [
         {
-          "line": "lav-venta-de-banos-burgos",
+          "line": "valladolid-burgos",
           "node": "burgos-rosa-manzano"
-        },
-        {
-          "line": "lav-valladolid-leon",
-          "node": "bif-venta-de-banos"
         },
         {
           "line": "madrid-avila-valladolid",
@@ -628,21 +588,45 @@
     "11000": {
       "exits": [
         "burgos-rosa-manzano"
+      ],
+      "via": [
+        {
+          "line": "valladolid-burgos",
+          "node": "burgos-rosa-manzano"
+        }
       ]
     },
     "11004": {
       "exits": [
         "burgos-rosa-manzano"
+      ],
+      "via": [
+        {
+          "line": "valladolid-burgos",
+          "node": "burgos-rosa-manzano"
+        }
       ]
     },
     "11006": {
       "exits": [
         "burgos-rosa-manzano"
+      ],
+      "via": [
+        {
+          "line": "valladolid-burgos",
+          "node": "burgos-rosa-manzano"
+        }
       ]
     },
     "11009": {
       "exits": [
         "burgos-rosa-manzano"
+      ],
+      "via": [
+        {
+          "line": "valladolid-burgos",
+          "node": "burgos-rosa-manzano"
+        }
       ]
     },
     "20100": {
@@ -1187,5 +1171,65 @@
     "description": "Se importan los viajes del GTFS que paran en dos o más estaciones de la línea. Así entran todos los trenes que la recorren, porque todos paran por lo menos en dos de Burgos, Miranda de Ebro y Vitoria, y quedan fuera los que solo usan el acceso común desde Haro. El importador incorpora sus pasos por el acceso al resolver la línea de Logroño a Miranda.",
     "min_node_stops": 2
   },
-  "route_overrides": []
+  "route_overrides": [
+    {
+      "id": "miranda-por-la-convencional-sin-paradas",
+      "description": "En los Intercity de Salamanca y las plazas regionales que no paran entre Valladolid y Burgos se mide la distancia hasta Miranda por la línea convencional.",
+      "train_numbers": [
+        "00631",
+        "00632",
+        "37631",
+        "37632"
+      ],
+      "consecutive_stop_ids": [
+        "10600",
+        "11014",
+        "11200"
+      ],
+      "stop_mappings": {
+        "10600": {
+          "exits": [
+            "burgos-rosa-manzano"
+          ],
+          "via": [
+            {
+              "line": "valladolid-burgos",
+              "node": "burgos-rosa-manzano"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "palencia-burgos-por-soto-de-cerrato",
+      "description": "Los trenes de León a Miranda de Ebro por Palencia y Burgos usan la alta velocidad por Soto de Cerrato. Los regionales de Valladolid por Palencia van por el ramal convencional de Magaz.",
+      "consecutive_stop_ids": [
+        "15100",
+        "14100",
+        "11014",
+        "11200"
+      ],
+      "stop_mappings": {
+        "14100": {
+          "exits": [
+            "burgos-rosa-manzano"
+          ],
+          "via": [
+            {
+              "line": "lav-venta-de-banos-burgos",
+              "node": "burgos-rosa-manzano"
+            },
+            {
+              "line": "enlace-soto-de-cerrato",
+              "node": "bif-soto-de-cerrato"
+            },
+            {
+              "line": "lav-valladolid-leon",
+              "node": "bif-cerrato"
+            }
+          ]
+        }
+      }
+    }
+  ]
 }

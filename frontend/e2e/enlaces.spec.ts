@@ -181,10 +181,15 @@ test.describe('Los enlaces de Soto de Cerrato y de Aljucén y el túnel de Atoch
     await expect(recorridos.first()).not.toContainText('Torrejón de Velasco')
   })
 
-  test('de Mérida a Badajoz y de Palencia a Burgos el comparador va por los enlaces', async ({ page }) => {
+  test('el comparador distingue el ramal de Magaz del enlace de Soto de Cerrato y de la inversión en Venta de Baños', async ({ page }) => {
     await page.goto('/recorridos/merida/badajoz')
     await expect(page.getByTestId('recorrido').first()).toContainText('58,9 km')
     await page.goto('/recorridos/palencia/burgos-rosa-manzano')
-    await expect(page.getByTestId('recorrido').first()).toContainText('93,7 km')
+    const caminos = page.getByTestId('recorrido')
+    await expect(caminos).toHaveCount(3)
+    await expect(caminos.first()).toContainText('91,3 km')
+    await expect(caminos.nth(1)).toContainText('93,7 km')
+    await expect(caminos.nth(2)).toContainText('99,9 km')
+    await expect(caminos.nth(2)).toContainText('Venta de Baños')
   })
 })

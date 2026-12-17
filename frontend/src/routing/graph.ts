@@ -265,6 +265,12 @@ function mustReverse(graph: Graph, node: string, previous: Edge, edge: Edge): bo
   return side !== undefined && side === graph.turns[node]?.[edge.id]
 }
 
+function reversalPair(graph: Graph, node: string, previous: Edge, edge: Edge): boolean {
+  return graph.nodes.get(node)?.reversalPairs?.some(
+    ([a, b]) => (a === previous.id && b === edge.id) || (a === edge.id && b === previous.id),
+  ) ?? false
+}
+
 /** Al cambiar de lado del triángulo solo cabe la inversión declarada entre los dos brazos. */
 function linkTurn(graph: Graph, node: string, previous: Edge, edge: Edge): 'blocked' | 'reversal' | null {
   const groups = graph.nodes.get(node)?.trackGroups
@@ -282,6 +288,8 @@ function linkTurn(graph: Graph, node: string, previous: Edge, edge: Edge): 'bloc
   for (const [link, before] of first) {
     const after = second.get(link)
     if (after === undefined || before === after) continue
+    // En Villalobón la inversión declarada exige ir a la estación de Palencia y volver.
+    if (mustReverse(graph, node, previous, edge) && reversalPair(graph, node, previous, edge)) continue
     if (before === 0 || after === 0 || graph.linkReversalAt.get(link) !== node || graph.nodes.get(node)?.kind !== 'estacion') return 'blocked'
     reversal = true
   }
@@ -404,6 +412,7 @@ function walk(
         if (!excursions.has(key)) excursions.set(key, excursion(graph, at, incoming, edgeOk, mayPass))
         const out = excursions.get(key)
         if (!out || out.some(([, n]) => n === start || isGoal(n))) return null
+        if (linkTurn(graph, at, out[out.length - 1]![0], edge) === 'blocked') return null
         added = [...out, [edge, next]]
       }
       if (maxChanges !== null) {
@@ -594,9 +603,7 @@ function toRoute(graph: Graph, start: string, steps: Step[]): Route {
     reverse_node_ids: steps.flatMap(([edge, node], i) => {
       const after = steps[i + 1]?.[0]
       if (!after) return []
-      const sameSide = graph.nodes.get(node)?.reversalPairs?.some(
-        ([a, b]) => (a === edge.id && b === after.id) || (a === after.id && b === edge.id),
-      )
+      const sameSide = graph.nodes.get(node)?.kind === 'estacion' && reversalPair(graph, node, edge, after)
       return sameSide || after.id === edge.id || linkTurn(graph, node, edge, after) === 'reversal' ? [node] : []
     }),
   }
@@ -663,6 +670,26 @@ function* withoutBypassTwins(graph: Graph, ordered: { start: string; steps: Step
   }
 }
 
+/** Dos brazos con una ida y vuelta a la estación, frente al tercer lado del triángulo. */
+function viaBranchStation(graph: Graph, own: Step[], direct: Step[]): boolean {
+  if (!direct.length || own.length < 4) return false
+  const sides = graph.linkSides
+  for (const [link, side] of sides.get(direct[0]![0].id) ?? []) {
+    if (side === 0 || !direct.every(([edge]) => sides.get(edge.id)?.get(link) === side)) continue
+    const arms = own.flatMap(([edge, at], i) => sides.get(edge.id)?.has(link) ? [{ i, edge, at }] : [])
+    const used = new Set(arms.map(({ edge }) => sides.get(edge.id)!.get(link)))
+    if (used.size !== 2 || !used.has(0) || !used.has(3 - side)) continue
+    for (let k = 1; k < arms.length; k++) {
+      const { i, edge: before, at } = arms[k - 1]!
+      const { i: j, edge: after } = arms[k]!
+      if (j <= i + 2 || own[j - 1]![1] !== at || !reversalPair(graph, at, before, after)) continue
+      const via = own.slice(i + 1, j).map(([edge]) => edge.id)
+      if (arms.length + via.length === own.length && via.length % 2 === 0 && via.every((id, p) => id === via[via.length - 1 - p])) return true
+    }
+  }
+  return false
+}
+
 /** Las partes distintas son exactamente el enlace y el paso por sus dos brazos con inversión. */
 function stationArms(graph: Graph, own: Step[], direct: Step[]): boolean {
   const link = direct[0]?.[0].line_id
@@ -692,7 +719,7 @@ function strays(steps: Step[], shorter: Step[], maxRatio: number, comparisonGrap
   const own = steps.slice(head, steps.length - tail)
   const other = shorter.slice(head, shorter.length - tail)
   if (rawLength(own) <= rawLength(other) * maxRatio) return false
-  if (comparisonGraph && stationArms(comparisonGraph, own, other)) {
+  if (comparisonGraph && (stationArms(comparisonGraph, own, other) || viaBranchStation(comparisonGraph, own, other))) {
     // Al comparar el enlace con su estación, se conserva el tope sobre el viaje completo.
     return rawLength(steps) > rawLength(shorter) * maxRatio
   }

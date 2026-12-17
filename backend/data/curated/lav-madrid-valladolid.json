@@ -123,7 +123,17 @@
         "lat": 41.6421265
       },
       "reference_pk_km": 179.309,
-      "description": "La estación de Valladolid. Aquí acaba la alta velocidad que viene de Madrid por Segovia y empieza la de Palencia y León. Llega también la línea convencional de Madrid por Ávila y Medina del Campo, que sigue hacia Venta de Baños y Burgos."
+      "description": "La estación de Valladolid. Aquí acaba la alta velocidad que viene de Madrid por Segovia y empieza la de Palencia y León. Llega también la línea convencional de Madrid por Ávila y Medina del Campo, que sigue hacia Venta de Baños y Burgos.",
+      "details": {
+        "track_groups": {
+          "lav-madrid-valladolid": "estandar",
+          "lav-valladolid-leon": "estandar",
+          "valladolid-burgos": "iberico",
+          "madrid-avila-valladolid": "iberico"
+        },
+        "track_groups_source_id": "adif-tramos-v68",
+        "track_groups_checked_on": "2026-12-17"
+      }
     }
   ],
   "attribute_sections": [

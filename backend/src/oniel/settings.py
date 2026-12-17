@@ -111,6 +111,9 @@ class Settings(BaseSettings):
         "guadalajara-casetas",
         "madrid-guadalajara",
         "torralba-soria",
+        "valladolid-burgos",
+        "venta-de-banos-palencia",
+        "ramal-magaz",
     ]
 
 

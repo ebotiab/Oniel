@@ -12,7 +12,7 @@ import { compararRecorridos, formatDuracion, fraseTrenesFuera, minutosEntre, tre
 import { lineKind, parseRoute, routePath } from '../src/app/state.ts'
 import { composeNetwork } from '../src/data/network.ts'
 import type { NetworkIndexOut, NodeCall } from '../src/data/types.ts'
-import { buildGraph } from '../src/routing/graph.ts'
+import { buildGraph, findRoutes } from '../src/routing/graph.ts'
 
 const leer = <T>(ruta: string) => JSON.parse(readFileSync(new URL(ruta, import.meta.url), 'utf-8')) as T
 const red = composeNetwork(leer<NetworkIndexOut>('../public/data/index.json'), {})
@@ -134,10 +134,11 @@ test.describe('Comparador de recorridos: qué se enseña', () => {
 
   test('los recorridos no tienen tope de líneas: de Madrid-Puerta de Atocha a Bilbao hay recorrido', () => {
     // Encadenaba siete líneas, y hasta noviembre de 2026 el comparador paraba en seis y decía que no había
-    // ninguno. Con el túnel de Atocha a Chamartín cargado son seis.
+    // ninguno. La convencional continua entre Valladolid y Burgos deja el camino más corto en cinco.
     const c = compararRecorridos(grafo, red, MADRID, 'bilbao-abando', sinCortes)
     expect(c.recorridos.length).toBeGreaterThan(0)
-    expect(c.recorridos[0]!.route.line_ids).toHaveLength(6)
+    expect(c.recorridos[0]!.route.line_ids).toEqual(['enlace-pasillo-verde', 'madrid-avila-valladolid', 'valladolid-burgos', 'burgos-miranda-vitoria', 'miranda-bilbao'])
+    expect(findRoutes(grafo, MADRID, 'bilbao-abando').some(r => r.line_ids.length > 6)).toBe(true)
     expect(c.recorridos[0]!.route.line_ids.at(-1)).toBe('miranda-bilbao')
   })
 

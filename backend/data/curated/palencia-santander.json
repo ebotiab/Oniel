@@ -13,7 +13,7 @@
     "tracks": 1,
     "pk_origin_km": 297.3,
     "status": "disponible",
-    "description": "Une la meseta con la costa de Cantabria: sale de Palencia hacia el norte por Tierra de Campos, sube a Aguilar de Campoo y Reinosa, cruza la cordillera Cantábrica y baja por el valle del Besaya hasta Torrelavega y Santander.\n\nEs la línea 160 de Adif y el único camino de ancho ibérico entre Cantabria y la meseta. El trecho de Alar del Rey a Santander se terminó en 1866 y fue uno de los primeros ferrocarriles de largo recorrido de España. Entre Reinosa y Bárcena, en la montaña, el trazado sigue siendo casi el original, con muchos túneles y curvas cerradas, y los trenes van más despacio.\n\nEn los horarios de Renfe la recorren los Intercity de Madrid a Santander, que llegan por la alta velocidad y cambian de ancho de vía poco antes de Palencia; los de Alicante a Santander, que cruzan Madrid, y los regionales de Valladolid a Santander, que van de Valladolid a Palencia por la línea convencional, que no está cargada, y paran en casi todas las estaciones. Los trenes de Cercanías de Santander a Reinosa usan también sus vías, pero no están en los horarios cargados.\n\nLa alta velocidad de Palencia a Aguilar de Campoo está en obras; mientras no se termine, todos los trenes de Santander van por esta línea.",
+    "description": "Une la meseta con la costa de Cantabria: sale de Palencia hacia el norte por Tierra de Campos, sube a Aguilar de Campoo y Reinosa, cruza la cordillera Cantábrica y baja por el valle del Besaya hasta Torrelavega y Santander.\n\nEs la línea 160 de Adif y el único camino de ancho ibérico entre Cantabria y la meseta. El trecho de Alar del Rey a Santander se terminó en 1866 y fue uno de los primeros ferrocarriles de largo recorrido de España. Entre Reinosa y Bárcena, en la montaña, el trazado sigue siendo casi el original, con muchos túneles y curvas cerradas, y los trenes van más despacio.\n\nEn los horarios de Renfe la recorren los Intercity de Madrid a Santander, que llegan por la alta velocidad y cambian de ancho de vía poco antes de Palencia; los de Alicante a Santander, que cruzan Madrid, y los regionales de Valladolid a Santander, que pasan por Venta de Baños y paran en casi todas las estaciones. Los regionales 37072 y 37193 comparten tren con los servicios de Santander que circulan por la alta velocidad hasta el cambiador de Villamuriel. Los trenes de Cercanías de Santander a Reinosa usan también sus vías, pero no están en los horarios cargados.\n\nLa alta velocidad de Palencia a Aguilar de Campoo está en obras; mientras no se termine, todos los trenes de Santander van por esta línea.",
     "geometry_source": {
       "source_id": "osm-relation-4220975",
       "parts": [
@@ -406,31 +406,87 @@
     "10610": {
       "exits": [
         "palencia"
+      ],
+      "via": [
+        {
+          "line": "venta-de-banos-palencia",
+          "node": "palencia"
+        },
+        {
+          "line": "valladolid-burgos",
+          "node": "venta-de-banos"
+        }
       ]
     },
     "10602": {
       "exits": [
         "palencia"
+      ],
+      "via": [
+        {
+          "line": "venta-de-banos-palencia",
+          "node": "palencia"
+        },
+        {
+          "line": "valladolid-burgos",
+          "node": "venta-de-banos"
+        }
       ]
     },
     "10603": {
       "exits": [
         "palencia"
+      ],
+      "via": [
+        {
+          "line": "venta-de-banos-palencia",
+          "node": "palencia"
+        },
+        {
+          "line": "valladolid-burgos",
+          "node": "venta-de-banos"
+        }
       ]
     },
     "10604": {
       "exits": [
         "palencia"
+      ],
+      "via": [
+        {
+          "line": "venta-de-banos-palencia",
+          "node": "palencia"
+        },
+        {
+          "line": "valladolid-burgos",
+          "node": "venta-de-banos"
+        }
       ]
     },
     "10605": {
       "exits": [
         "palencia"
+      ],
+      "via": [
+        {
+          "line": "venta-de-banos-palencia",
+          "node": "palencia"
+        },
+        {
+          "line": "valladolid-burgos",
+          "node": "venta-de-banos"
+        }
       ]
     },
     "11000": {
       "exits": [
         "palencia"
+      ],
+      "via": [
+        {
+          "line": "venta-de-banos-palencia",
+          "node": "palencia"
+        }
       ]
     },
     "10600": {

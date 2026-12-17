@@ -1,0 +1,420 @@
+{
+  "line": {
+    "id": "ramal-magaz",
+    "name": "Ramal de Magaz",
+    "short_name": "164",
+    "sort_order": 90,
+    "zone": "castilla-y-leon",
+    "mode": "ferrocarril",
+    "infrastructure_manager": "adif",
+    "gauge_mm": 1668,
+    "electrification": "3 kV CC",
+    "max_speed_kmh": 140,
+    "tracks": 2,
+    "reference_length_km": 7.9,
+    "status": "disponible",
+    "verification_source_id": "adif-declaracion-red-2026-mapas",
+    "description": "El ramal une Palencia con la línea de Burgos sin pasar por Venta de Baños. Desde la aguja de Villalobón parte una vía hacia Villamuriel de Cerrato. Allí se separa el acceso al cambiador de ancho y empiezan las dos vías que continúan a Magaz.\n\nLos regionales de Valladolid a Burgos que entran en Palencia vuelven por este ramal a la línea convencional. En sentido contrario lo toman en Magaz y, después de parar en Palencia, siguen a Venta de Baños.",
+    "geometry_source": {
+      "source_id": "adif-tramos-v68",
+      "parts": [
+        {
+          "adif_sections": [
+            "011640003",
+            "011640006"
+          ],
+          "from": [
+            -4.5125382,
+            41.9882141
+          ],
+          "source_id": "adif-tramos-v68",
+          "to": [
+            -4.4320133,
+            41.9765234
+          ],
+          "trim": true,
+          "file": "raw/adif/tramos_2026-12-16.geojson.gz"
+        }
+      ]
+    },
+    "pk_origin_km": 0.6,
+    "link_of": "valladolid-burgos",
+    "link_reversal_at": "venta-de-banos"
+  },
+  "operators": [
+    {
+      "id": "adif",
+      "name": "Adif",
+      "role": "administrador_infraestructura",
+      "source_id": "adif-mapa-red"
+    },
+    {
+      "id": "renfe",
+      "name": "Renfe Viajeros",
+      "role": "operador",
+      "source_id": "renfe-gtfs-av-ld-md"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "aguja-villalobon",
+      "name": "Aguja de Villalobón",
+      "kind": "bifurcacion",
+      "position": {
+        "lon": -4.51253816,
+        "lat": 41.98821408
+      },
+      "shared": true,
+      "anchor_geometry": true,
+      "reference_pk_km": 0.6
+    },
+    {
+      "id": "bif-villamuriel-de-cerrato",
+      "name": "Bifurcación Villamuriel de Cerrato",
+      "kind": "bifurcacion",
+      "adif_code": "B1401",
+      "position": {
+        "lon": -4.49578409,
+        "lat": 41.97866239
+      },
+      "source_id": "adif-dependencias-pisuerga",
+      "description": "La vía que sale del cambiador de ancho se une aquí al ramal de Magaz. Desde Villamuriel a la aguja de Villalobón hay una sola vía.",
+      "reference_pk_km": 2.2,
+      "rank": "principal"
+    },
+    {
+      "id": "magaz",
+      "name": "Magaz",
+      "kind": "estacion",
+      "position": {
+        "lon": -4.43213543,
+        "lat": 41.97657475
+      },
+      "shared": true,
+      "anchor_geometry": true,
+      "reference_pk_km": 8.5
+    }
+  ],
+  "connections": [],
+  "stop_mappings": {
+    "11004": {
+      "node": "magaz"
+    },
+    "10000": {
+      "exits": [
+        "aguja-villalobon"
+      ]
+    },
+    "10200": {
+      "exits": [
+        "aguja-villalobon"
+      ]
+    },
+    "10203": {
+      "exits": [
+        "aguja-villalobon"
+      ]
+    },
+    "10204": {
+      "exits": [
+        "aguja-villalobon"
+      ]
+    },
+    "10205": {
+      "exits": [
+        "aguja-villalobon"
+      ]
+    },
+    "10206": {
+      "exits": [
+        "aguja-villalobon"
+      ]
+    },
+    "10207": {
+      "exits": [
+        "aguja-villalobon"
+      ]
+    },
+    "10208": {
+      "exits": [
+        "aguja-villalobon"
+      ]
+    },
+    "10209": {
+      "exits": [
+        "aguja-villalobon"
+      ]
+    },
+    "10300": {
+      "exits": [
+        "aguja-villalobon"
+      ]
+    },
+    "10302": {
+      "exits": [
+        "aguja-villalobon"
+      ]
+    },
+    "10400": {
+      "exits": [
+        "aguja-villalobon"
+      ]
+    },
+    "10409": {
+      "exits": [
+        "aguja-villalobon"
+      ]
+    },
+    "10500": {
+      "exits": [
+        "aguja-villalobon"
+      ]
+    },
+    "10600": {
+      "exits": [
+        "aguja-villalobon"
+      ]
+    },
+    "11000": {
+      "exits": [
+        "aguja-villalobon"
+      ]
+    },
+    "11006": {
+      "exits": [
+        "magaz"
+      ],
+      "via": [
+        {
+          "line": "valladolid-burgos",
+          "node": "magaz"
+        }
+      ]
+    },
+    "11009": {
+      "exits": [
+        "magaz"
+      ],
+      "via": [
+        {
+          "line": "valladolid-burgos",
+          "node": "magaz"
+        }
+      ]
+    },
+    "11014": {
+      "exits": [
+        "magaz"
+      ],
+      "via": [
+        {
+          "line": "valladolid-burgos",
+          "node": "magaz"
+        }
+      ]
+    },
+    "11109": {
+      "exits": [
+        "magaz"
+      ]
+    },
+    "11111": {
+      "exits": [
+        "magaz"
+      ]
+    },
+    "11200": {
+      "exits": [
+        "magaz"
+      ]
+    },
+    "11208": {
+      "exits": [
+        "magaz"
+      ]
+    },
+    "11210": {
+      "exits": [
+        "magaz"
+      ]
+    },
+    "11212": {
+      "exits": [
+        "magaz"
+      ]
+    },
+    "11213": {
+      "exits": [
+        "magaz"
+      ]
+    },
+    "11300": {
+      "exits": [
+        "magaz"
+      ]
+    },
+    "11306": {
+      "exits": [
+        "magaz"
+      ]
+    },
+    "11400": {
+      "exits": [
+        "magaz"
+      ]
+    },
+    "11404": {
+      "exits": [
+        "magaz"
+      ]
+    },
+    "11405": {
+      "exits": [
+        "magaz"
+      ]
+    },
+    "11500": {
+      "exits": [
+        "magaz"
+      ]
+    },
+    "11503": {
+      "exits": [
+        "magaz"
+      ]
+    },
+    "11504": {
+      "exits": [
+        "magaz"
+      ]
+    },
+    "11507": {
+      "exits": [
+        "magaz"
+      ]
+    },
+    "11511": {
+      "exits": [
+        "magaz"
+      ]
+    },
+    "11515": {
+      "exits": [
+        "magaz"
+      ]
+    },
+    "11516": {
+      "exits": [
+        "magaz"
+      ]
+    },
+    "11600": {
+      "exits": [
+        "magaz"
+      ]
+    },
+    "14100": {
+      "exits": [
+        "aguja-villalobon"
+      ],
+      "via": [
+        {
+          "line": "venta-de-banos-palencia",
+          "node": "aguja-villalobon"
+        }
+      ]
+    }
+  },
+  "corridor_filter": {
+    "required_stop_ids": [
+      "11000",
+      "14100",
+      "11014"
+    ],
+    "description": "Los regionales que paran en Venta de Baños, Palencia y Burgos recorren el ramal completo. Se incluyen también los que pasan sin parar por Magaz. Quedan fuera los trenes de alta velocidad entre León, Palencia y Burgos."
+  },
+  "attribute_sections": [
+    {
+      "attribute": "gauge",
+      "from_node": "aguja-villalobon",
+      "to_node": "magaz",
+      "value": "iberico",
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-17",
+      "note": "Ancho ibérico según los tramos de la edición V68."
+    },
+    {
+      "attribute": "electrification",
+      "from_node": "aguja-villalobon",
+      "to_node": "magaz",
+      "value": "3 kV CC",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Mapa 3. Electrificación a 3.000 V en corriente continua."
+    },
+    {
+      "attribute": "mando",
+      "from_node": "aguja-villalobon",
+      "to_node": "magaz",
+      "value": "ctc",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Mapa 4. Control de tráfico centralizado."
+    },
+    {
+      "attribute": "proteccion_tren",
+      "from_node": "aguja-villalobon",
+      "to_node": "magaz",
+      "value": "asfa",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Mapa 4. ASFA convencional."
+    },
+    {
+      "attribute": "tracks",
+      "from_node": "aguja-villalobon",
+      "to_node": "bif-villamuriel-de-cerrato",
+      "value": 1,
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-17",
+      "note": "El tramo 011640003 que lleva de la aguja de Villalobón a la bifurcación de Villamuriel es de vía única."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "aguja-villalobon",
+      "to_node": "bif-villamuriel-de-cerrato",
+      "value": "bau",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Mapa 4. Bloqueo automático en vía única."
+    },
+    {
+      "attribute": "tracks",
+      "from_node": "bif-villamuriel-de-cerrato",
+      "to_node": "magaz",
+      "value": 2,
+      "source_id": "transportes-acceso-palencia",
+      "checked_on": "2026-12-17",
+      "note": "El estudio de Transportes identifica el tramo de vía doble de Magaz a Villamuriel de Cerrato."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "bif-villamuriel-de-cerrato",
+      "to_node": "magaz",
+      "value": "bab",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Mapa 4. Bloqueo automático de vías banalizadas."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "aguja-villalobon",
+      "to_node": "magaz",
+      "value": 140,
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Mapa 3. La máxima del ramal de Magaz es de 140 km/h."
+    }
+  ],
+  "route_overrides": []
+}

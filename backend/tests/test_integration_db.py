@@ -299,7 +299,11 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
     # Albacete ya estaban en la de Valencia. Los 11 AVE de Huesca ya estaban en la de Barcelona
     trips += 115
     assert gtfs1["lines"][BURGOS_VITORIA]["trips"] == 182
-    assert gtfs1["lines"][BURGOS_VITORIA]["route_overrides"] == {}
+    assert gtfs1["lines"][BURGOS_VITORIA]["route_overrides"] == {
+        "palencia-burgos-por-soto-de-cerrato": 6,
+        "miranda-por-la-convencional-sin-paradas": 12,
+    }
+    trips += 48  # regionales por Venta de Baños que aún no recorrían una línea cargada
     assert gtfs1["lines"]["logrono-miranda"]["trips"] == 40
     # Con las dos de Galicia entran 293: los Avant de Ourense a Santiago y A Coruña y los
     # regionales de A Coruña a Vigo. Los de Madrid ya estaban en la línea de Olmedo a Ourense
@@ -389,6 +393,13 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
     ebro = gtfs1["lines"]["zaragoza-castejon-logrono"]
     assert (ebro["trips"], ebro["train_numbers"]) == (185, 60)
     assert ebro["passes"] == {"publicado": 413, "estimado": 1585}
+    for linea, viajes, numeros, pasos in (
+        ("valladolid-burgos", 224, 58, {"publicado": 467, "estimado": 1180}),
+        ("venta-de-banos-palencia", 187, 48, {"estimado": 561}),
+        ("ramal-magaz", 14, 6, {"estimado": 28}),
+    ):
+        norte = gtfs1["lines"][linea]
+        assert (norte["trips"], norte["train_numbers"], norte["passes"]) == (viajes, numeros, pasos)
     soria = gtfs1["lines"]["torralba-soria"]
     assert (soria["trips"], soria["train_numbers"], soria["passes"]) == (0, 0, {})
     teruel = gtfs1["lines"]["zaragoza-teruel-sagunt"]
@@ -644,6 +655,7 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
         + 1  # Pasillo Verde
         + 1  # Villalba a Segovia
         + 1  # Torralba a Soria
+        + 3  # líneas 100 y 130 y ramal de Magaz
         + 1  # Guadalajara a Casetas
         + 1  # Madrid a Guadalajara
     )
@@ -724,6 +736,7 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
         + 3  # Príncipe Pío a Atocha por el Pasillo Verde
         + 14  # Villalba a Segovia por Cercedilla
         + 6  # Torralba a Soria
+        + 17  # Valladolid a Burgos y las dos entradas de Palencia
         + 35  # Guadalajara a Casetas por el valle del Jalón
         + 6  # Chamartín a Guadalajara por la vía de contorno
     )
@@ -737,6 +750,9 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
     renfe_passes += 3409  # la de Madrid a Valladolid, todos estimados
     renfe_passes += 91  # el enlace de Monforte del Cid
     renfe_passes += 2142  # la de Valladolid a León, todos estimados
+    renfe_passes += (
+        (1180 + 467) + 561 + 28
+    )  # Valladolid – Burgos, Venta de Baños – Palencia y Magaz
     renfe_passes += 2340  # la de Olmedo a Ourense, todos estimados
     renfe_passes += 490  # la de Venta de Baños a Burgos, todos estimados
     renfe_passes += 1311 + 125  # la de León a Gijón
@@ -1005,6 +1021,7 @@ async def test_network_endpoint(client: httpx.AsyncClient) -> None:
         + 3  # Príncipe Pío a Atocha por el Pasillo Verde
         + 14  # Villalba a Segovia por Cercedilla
         + 6  # Torralba a Soria
+        + 17  # Valladolid a Burgos y las dos entradas de Palencia
         + 35  # Guadalajara a Casetas por el valle del Jalón
         + 6  # Chamartín a Guadalajara por la vía de contorno
     )
@@ -1066,6 +1083,9 @@ async def test_network_endpoint(client: httpx.AsyncClient) -> None:
         "zaragoza-teruel-sagunt",
         "villalba-segovia",
         "torralba-soria",
+        "valladolid-burgos",
+        "venta-de-banos-palencia",
+        "ramal-magaz",
         "guadalajara-casetas",
         "pamplona-altsasu",
         "enlace-altsasu-vitoria",
@@ -1117,6 +1137,9 @@ async def test_network_endpoint(client: httpx.AsyncClient) -> None:
     assert sum(1 for s in single if s["line_id"] == "zaragoza-teruel-sagunt") == 36
     assert sum(1 for s in single if s["line_id"] == "villalba-segovia") == 14
     assert sum(1 for s in single if s["line_id"] == "torralba-soria") == 6
+    assert sum(1 for s in single if s["line_id"] == "valladolid-burgos") == 3
+    assert sum(1 for s in single if s["line_id"] == "venta-de-banos-palencia") == 1
+    assert sum(1 for s in single if s["line_id"] == "ramal-magaz") == 1
     assert sum(1 for s in single if s["line_id"] == "guadalajara-casetas") == 7
     henares = [s for s in data["segments"] if s["line_id"] == "madrid-guadalajara"]
     assert [s["tracks"] for s in henares] == [2, 2, 2, 4, 4, 2]
@@ -1239,6 +1262,9 @@ async def test_network_endpoint(client: httpx.AsyncClient) -> None:
         "guadalajara-casetas",
         "madrid-guadalajara",
         "torralba-soria",
+        "valladolid-burgos",
+        "venta-de-banos-palencia",
+        "ramal-magaz",
     ]
     # Los accesos de Planetario y El Chaparral ya tienen vía propia en el índice.
     assert "conv-madrid-extremadura" not in connections
@@ -1384,6 +1410,7 @@ async def test_segments_carry_their_attributes_with_source_and_date(
         + 3  # Príncipe Pío a Atocha por el Pasillo Verde
         + 14  # Villalba a Segovia por Cercedilla
         + 6  # Torralba a Soria
+        + 17  # Valladolid a Burgos y las dos entradas de Palencia
         + 35  # Guadalajara a Casetas por el valle del Jalón
         + 6  # Chamartín a Guadalajara por la vía de contorno
     )
@@ -1407,6 +1434,12 @@ async def test_segments_carry_their_attributes_with_source_and_date(
     assert Counter(jalon_speed.values()) == {160: 22, 155: 6, 140: 7}
     soria_speed = {k: v for k, v in speed.items() if k.startswith("torralba-soria:")}
     assert Counter(soria_speed.values()) == {155: 6}
+    norte_speed = {
+        k: v
+        for k, v in speed.items()
+        if k.startswith(("valladolid-burgos:", "venta-de-banos-palencia:", "ramal-magaz:"))
+    }
+    assert Counter(norte_speed.values()) == {160: 15, 140: 2}
     segovia_speed = {k: v for k, v in speed.items() if k.startswith("villalba-segovia:")}
     assert Counter(segovia_speed.values()) == {90: 5, 100: 9}
     assert segovia_speed["villalba-segovia:los-molinos-guadarrama:cercedilla"] == 90
@@ -1425,6 +1458,7 @@ async def test_segments_carry_their_attributes_with_source_and_date(
         and k not in pasillo_speed
         and k not in segovia_speed
         and k not in soria_speed
+        and k not in norte_speed
         and k not in jalon_speed
         and k not in henares_speed
     } == {
@@ -1623,6 +1657,7 @@ async def test_segments_carry_their_attributes_with_source_and_date(
         **dict.fromkeys(pasillo_speed, "3 kV CC"),
         **dict.fromkeys(segovia_speed, "3 kV CC"),
         **dict.fromkeys(soria_speed, "Sin electrificar"),
+        **dict.fromkeys(norte_speed, "3 kV CC"),
         **dict.fromkeys(jalon_speed, "3 kV CC"),
         **dict.fromkeys(henares_speed, "3 kV CC"),
         f"{MEDITERRANEO}:cambiador-la-boella:camp-de-tarragona": "25 kV 50 Hz",
@@ -1654,7 +1689,14 @@ async def test_segments_carry_their_attributes_with_source_and_date(
         == "iberico"
     )
     assert len(access) == 8 and set(access.values()) == {"iberico"}
-    for segment_id in (*pasillo_speed, *segovia_speed, *jalon_speed, *henares_speed, *soria_speed):
+    for segment_id in (
+        *pasillo_speed,
+        *segovia_speed,
+        *jalon_speed,
+        *henares_speed,
+        *soria_speed,
+        *norte_speed,
+    ):
         assert values[segment_id] == "iberico"
     salamanca = {k: v for k, v in values.items() if k.startswith("avila-salamanca:")}
     assert len(salamanca) == 15 and set(salamanca.values()) == {"iberico"}
@@ -1674,6 +1716,7 @@ async def test_segments_carry_their_attributes_with_source_and_date(
         and s not in pasillo_speed
         and s not in segovia_speed
         and s not in soria_speed
+        and s not in norte_speed
         and s not in jalon_speed
         and s not in henares_speed
     } == {
@@ -2055,7 +2098,7 @@ async def test_closure_of_an_interrupted_segment_says_so(client: httpx.AsyncClie
     # doble: no se listan, se cuentan)
     by_manzanares, alt = res["alternatives"]
     # Incluye los rodeos por Barcelona, por Valls y Reus, por Xàtiva o por Perales del Río.
-    assert res["omitted_alternatives"] == 5774
+    assert res["omitted_alternatives"] == 8690
     assert alt["line_ids"] == ["convencional-madrid-alcazar-cordoba"]
     assert by_manzanares["line_ids"] == [MZCR, CONV]
     assert [i["id"] for i in by_manzanares["interruptions"]] == [WORKS_CUT]
@@ -2079,7 +2122,7 @@ async def test_closure_before_the_interruptions_has_no_notes(client: httpx.Async
     res = r.json()
     assert res["interruptions"] == []
     assert not any("interrupción real" in c for c in res["caveats"])
-    assert (len(res["alternatives"]), res["omitted_alternatives"]) == (2, 5774)
+    assert (len(res["alternatives"]), res["omitted_alternatives"]) == (2, 8690)
     for alt in res["alternatives"]:
         assert alt["interruptions"] == [] and "no está disponible" not in alt["note"]
 
@@ -2211,6 +2254,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
             + 30  # de María de Huerva a Segorbe-Ciudad
             + 14  # de Los Negrales a Segovia
             + 5  # de Torralba a Soria
+            + 9  # de Valladolid Universidad a Villaquirán
             + 32  # de Guadalajara a Grisén, sin repetir Calatayud ni Casetas
             + 1  # Alcalá de Henares
         )
@@ -2273,6 +2317,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
         + 10  # los diez números de regreso de Cerbère en la edición de noviembre
         + 27  # números nuevos de Zaragoza y Caspe
         + 2  # 17121 y 17136 entre Cercedilla y Segovia
+        + 12  # regionales de Valladolid y Palencia
     )
     assert {s["id"] for s in cov["sources"]} >= {
         "renfe-gtfs-av-ld-md",
@@ -2414,6 +2459,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
             + 6  # dependencias de Teruel, horario anterior al corte y vías del acceso
             + 5  # dependencias, reapertura y tres fuentes de la línea 110
             + 2  # paradas de Soria y trazado
+            + 2  # dependencias del Pisuerga y configuración de Palencia
             + 4  # paradas del Jalón, dos relaciones y estudio de Transportes
             + 3  # dependencias y dos anejos del estudio de Hortaleza
         )
@@ -2482,7 +2528,11 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
     assert "la línea convencional Villalba – Segovia" in cov["notice"]
     assert "la línea convencional Guadalajara – Casetas" in cov["notice"]
     assert "la línea convencional Madrid – Guadalajara" in cov["notice"]
-    assert "y la línea convencional Torralba – Soria" in cov["notice"]
+    assert "la línea convencional Torralba – Soria" in cov["notice"]
+    assert (
+        "la línea convencional Valladolid – Burgos y la línea convencional Venta de Baños – Palencia"
+        in cov["notice"]
+    )
     assert [line["id"] for line in cov["lines"]] == [
         LAV,
         CONV,
@@ -2564,6 +2614,9 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
         "guadalajara-casetas",
         "madrid-guadalajara",
         "torralba-soria",
+        "valladolid-burgos",
+        "venta-de-banos-palencia",
+        "ramal-magaz",
     ]
     # la cobertura dice de qué conjunto de datos salen las cifras y el día de referencia
     # un conjunto por fuente de horarios: el de Ouigo y el de Renfe
@@ -2677,6 +2730,9 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
         "enlace-pasillo-verde": ["renfe"],
         "villalba-segovia": ["renfe"],
         "torralba-soria": ["renfe"],
+        "valladolid-burgos": ["renfe"],
+        "venta-de-banos-palencia": ["renfe"],
+        "ramal-magaz": ["renfe"],
         "guadalajara-casetas": ["renfe"],
         "madrid-guadalajara": ["renfe"],
         "logrono-miranda": ["renfe"],
@@ -3218,7 +3274,7 @@ async def test_closure_between_manzanares_and_ciudad_real_affects_the_diverted_t
     # En Atocha, los andenes de ancho ibérico están separados de los de la 010.
     by_cordoba, by_cuenca, by_pio = res["alternatives"]
     assert by_cordoba["line_ids"] == [CONV, LAV]
-    assert res["omitted_alternatives"] == 3390
+    assert res["omitted_alternatives"] == 5098
     for option in res["alternatives"]:
         assert (option["from_node_id"], option["to_node_id"]) == ("manzanares", "ciudad-real")
         assert option["closed_line_length_km"] == 64.4
@@ -3285,7 +3341,7 @@ async def test_closure_hand_case(client: httpx.AsyncClient) -> None:
     # los dos que salen de la bifurcación de Torrejón de Velasco por Cuenca y Albacete y vuelven
     # por Alcázar de San Juan (709,4 y 967,0 km)
     # Incluye los rodeos por Barcelona, por Valls y Reus, por Xàtiva o por Perales del Río.
-    assert res["omitted_alternatives"] == 5774
+    assert res["omitted_alternatives"] == 8690
     assert [a["line_id"] for a in alt] == [CONV]
     assert alt[0]["from_node_id"] == "madrid-puerta-de-atocha" and alt[0]["to_node_id"] == "cordoba"
     assert alt[0]["length_km"] > alt[0]["closed_line_length_km"]
@@ -3355,7 +3411,7 @@ async def test_closure_between_urda_and_ciudad_real_finds_the_detour_through_man
     # la vuelta por Granada hasta la bifurcación de Málaga (698,3 km) no se lista, ni las tres
     # que salen de la bifurcación de Torrejón de Velasco por Cuenca y Albacete
     # con las de Barcelona (Vilanova o Vilafranca) y las que pasan por Xàtiva o por Perales del Río
-    assert r.json()["omitted_alternatives"] == 8659
+    assert r.json()["omitted_alternatives"] == 13033
     assert detour["line_ids"] == [CONV, MZCR]
     assert (detour["from_node_id"], detour["to_node_id"]) == (
         "madrid-puerta-de-atocha",
@@ -3383,7 +3439,7 @@ async def test_closure_with_a_scenario_adds_its_other_changes(client: httpx.Asyn
     assert r.status_code == 200
     assert [a["line_ids"] for a in r.json()["alternatives"]] == [[CONV]]
     # Incluye los rodeos por Barcelona, por Valls y Reus, por Xàtiva o por Perales del Río.
-    assert r.json()["omitted_alternatives"] == 5773
+    assert r.json()["omitted_alternatives"] == 8689
     r = await client.post("/api/simulations/closure", json={**body, "scenario": "c~no:existe"})
     assert r.status_code == 422 and "Escenario no válido" in r.json()["detail"]
 
@@ -3897,6 +3953,9 @@ async def test_alternatives_count_the_trains_of_each_segment(client: httpx.Async
         "guadalajara-casetas",
         "madrid-guadalajara",
         "torralba-soria",
+        "valladolid-burgos",
+        "venta-de-banos-palencia",
+        "ramal-magaz",
     ]
     # ningún operador declarado se queda sin trenes: los de Iryo salen de una compilación no oficial
     assert out["missing_operator_ids"] == []
@@ -4064,6 +4123,9 @@ async def test_snapshot_parts_add_up_to_the_whole_network(
         "guadalajara-casetas",
         "madrid-guadalajara",
         "torralba-soria",
+        "valladolid-burgos",
+        "venta-de-banos-palencia",
+        "ramal-magaz",
     ]
     assert sorted(p.name for p in (tmp_path / "lines").iterdir()) == sorted(
         f"{line}.json" for line in result["lines"]
