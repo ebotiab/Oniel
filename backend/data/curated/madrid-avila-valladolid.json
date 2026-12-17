@@ -171,7 +171,7 @@
         "lat": 40.626382
       },
       "reference_pk_km": 37.9,
-      "description": "Estación de Collado Villalba, al pie de la sierra de Guadarrama. Aquí sale la línea de Cercedilla y Segovia, que no está cargada."
+      "description": "En Collado Villalba se separan las vías de Ávila y de Segovia. Los regionales de Segovia llegan desde Chamartín por Pinar de las Rozas y continúan hacia Los Negrales."
     },
     {
       "id": "san-yago",
@@ -453,35 +453,6 @@
   ],
   "connections": [
     {
-      "id": "conv-villalba-segovia",
-      "node_id": "villalba-de-guadarrama",
-      "name": "Línea convencional Villalba – Segovia",
-      "towards": "Cercedilla y Segovia",
-      "status": "no_cargada",
-      "sketch": [
-        [
-          -4.008153,
-          40.626382
-        ],
-        [
-          -4.022075,
-          40.639063
-        ],
-        [
-          -4.066034,
-          40.737658
-        ],
-        [
-          -4.189518,
-          40.740831
-        ],
-        [
-          -4.11365,
-          40.93403
-        ]
-      ]
-    },
-    {
       "id": "conv-valladolid-venta-de-banos",
       "node_id": "valladolid-campo-grande",
       "name": "Línea convencional Valladolid – Venta de Baños – Burgos",
@@ -677,71 +648,155 @@
     "12001": {
       "exits": [
         "villalba-de-guadarrama"
+      ],
+      "via": [
+        {
+          "line": "villalba-segovia",
+          "node": "villalba-de-guadarrama"
+        }
       ]
     },
     "12002": {
       "exits": [
         "villalba-de-guadarrama"
+      ],
+      "via": [
+        {
+          "line": "villalba-segovia",
+          "node": "villalba-de-guadarrama"
+        }
       ]
     },
     "12004": {
       "exits": [
         "villalba-de-guadarrama"
+      ],
+      "via": [
+        {
+          "line": "villalba-segovia",
+          "node": "villalba-de-guadarrama"
+        }
       ]
     },
     "12005": {
       "exits": [
         "villalba-de-guadarrama"
+      ],
+      "via": [
+        {
+          "line": "villalba-segovia",
+          "node": "villalba-de-guadarrama"
+        }
       ]
     },
     "12006": {
       "exits": [
         "villalba-de-guadarrama"
+      ],
+      "via": [
+        {
+          "line": "villalba-segovia",
+          "node": "villalba-de-guadarrama"
+        }
       ]
     },
     "12007": {
       "exits": [
         "villalba-de-guadarrama"
+      ],
+      "via": [
+        {
+          "line": "villalba-segovia",
+          "node": "villalba-de-guadarrama"
+        }
       ]
     },
     "12008": {
       "exits": [
         "villalba-de-guadarrama"
+      ],
+      "via": [
+        {
+          "line": "villalba-segovia",
+          "node": "villalba-de-guadarrama"
+        }
       ]
     },
     "12009": {
       "exits": [
         "villalba-de-guadarrama"
+      ],
+      "via": [
+        {
+          "line": "villalba-segovia",
+          "node": "villalba-de-guadarrama"
+        }
       ]
     },
     "12010": {
       "exits": [
         "villalba-de-guadarrama"
+      ],
+      "via": [
+        {
+          "line": "villalba-segovia",
+          "node": "villalba-de-guadarrama"
+        }
       ]
     },
     "12011": {
       "exits": [
         "villalba-de-guadarrama"
+      ],
+      "via": [
+        {
+          "line": "villalba-segovia",
+          "node": "villalba-de-guadarrama"
+        }
       ]
     },
     "12012": {
       "exits": [
         "villalba-de-guadarrama"
+      ],
+      "via": [
+        {
+          "line": "villalba-segovia",
+          "node": "villalba-de-guadarrama"
+        }
       ]
     },
     "12013": {
       "exits": [
         "villalba-de-guadarrama"
+      ],
+      "via": [
+        {
+          "line": "villalba-segovia",
+          "node": "villalba-de-guadarrama"
+        }
       ]
     },
     "12014": {
       "exits": [
         "villalba-de-guadarrama"
+      ],
+      "via": [
+        {
+          "line": "villalba-segovia",
+          "node": "villalba-de-guadarrama"
+        }
       ]
     },
     "12100": {
       "exits": [
         "villalba-de-guadarrama"
+      ],
+      "via": [
+        {
+          "line": "villalba-segovia",
+          "node": "villalba-de-guadarrama"
+        }
       ]
     },
     "34002": {

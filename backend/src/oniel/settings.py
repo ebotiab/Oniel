@@ -107,6 +107,7 @@ class Settings(BaseSettings):
         "canfranc-huesca",
         "zaragoza-teruel-sagunt",
         "enlace-pasillo-verde",
+        "villalba-segovia",
     ]
 
 
