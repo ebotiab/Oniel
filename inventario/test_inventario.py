@@ -485,6 +485,29 @@ class Infraestructura(unittest.TestCase):
         pattern.trains["00001"].update(PAT_DAYS)
         self.assertFalse(supported(pattern))
 
+    def test_los_dos_anchos_del_cambiador_de_zaragoza(self):
+        ramal = self.axes["060"]
+        esperado = ["120600010", "022900010"]
+        self.assertEqual([x.part.section.key for x in ramal.cut("04031", "A7080")], esperado)
+        self.assertEqual([x.part.section.key for x in ramal.cut("A7080", "04031")], esperado[::-1])
+        observadas = list(positions(self.network))
+        for numero, muestras in [
+            ("00438", ("110801", "111044")),
+            ("00622", ("113420", "113620")),
+            # En sentido inverso solo se observa el tren antes y después de las agujas.
+            ("00533", ("110249", "112332")),
+        ]:
+            tramos = esperado if numero != "00533" else ["022000250", "120540020"]
+            for hora, seccion in zip(muestras, tramos, strict=True):
+                filas = [
+                    v
+                    for v in observadas
+                    if v[2] == "posiciones-2026-12-17_" + hora and v[3].startswith(numero)
+                ]
+                self.assertTrue(filas)
+                self.assertEqual({v[5] for v in filas}, {seccion})
+                self.assertTrue(all(v[6] < 1 for v in filas))
+
     def test_el_acceso_de_hospitalet_se_distingue_fuera_de_la_playa_de_vias(self):
         rec = {v[2]: v for v in positions(self.network) if v[3][:5] in {"18096", "17050", "15032"}}
         for source, number in [
