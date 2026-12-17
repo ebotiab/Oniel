@@ -13,7 +13,7 @@
     "tracks": 1,
     "status": "disponible",
     "link_of": "lav-venta-de-banos-burgos",
-    "description": "Vía corta que une la línea de alta velocidad de Venta de Baños a Burgos con la de Valladolid a León, cerca de Palencia. La toman los trenes que van de Burgos a Palencia y León, y al revés: así no tienen que bajar hasta la bifurcación Venta de Baños y cambiar de sentido.\n\nSale de la línea de Burgos en la bifurcación Soto de Cerrato y se une a la de León poco antes de la bifurcación Cerrato. Tiene una sola vía y se recorre a 160 km/h.\n\nSus últimos 800 m, hasta la bifurcación Cerrato, son vía de la línea de León: Oniel los cuenta también aquí para que el enlace acabe en un punto de esa línea.",
+    "description": "Vía corta que une la línea de alta velocidad de Venta de Baños a Burgos con la de Valladolid a León, cerca de Palencia. La toman los trenes que van de Burgos a Palencia y León, y al revés: así no tienen que bajar hasta la bifurcación Venta de Baños y cambiar de sentido.\n\nSale de la línea de Burgos en la bifurcación Soto de Cerrato y se une a la de León en la aguja de Soto de Cerrato. Tiene una sola vía y se recorre a 160 km/h.",
     "geometry_source": {
       "source_id": "osm-ramal-soto-de-cerrato",
       "parts": [
@@ -28,19 +28,6 @@
           "to": [
             -4.4771812,
             41.9619892
-          ]
-        },
-        {
-          "source_id": "osm-relation-5546933",
-          "file": "raw/osm/relation_5546933_lav_venta_de_banos_leon_2026-11-14.json",
-          "relation_id": 5546933,
-          "from": [
-            -4.4771812,
-            41.9619892
-          ],
-          "to": [
-            -4.4820799,
-            41.9680494
           ]
         }
       ]
@@ -73,22 +60,22 @@
       }
     },
     {
-      "id": "bif-cerrato",
-      "name": "Bifurcación Cerrato",
+      "id": "aguja-soto-cerrato",
+      "name": "Aguja de Soto de Cerrato",
       "kind": "bifurcacion",
-      "rank": "secundario",
-      "shared": true,
       "position": {
-        "lon": -4.4820799,
-        "lat": 41.9680494
-      }
+        "lon": -4.4771812,
+        "lat": 41.9619892
+      },
+      "rank": "secundario",
+      "shared": true
     }
   ],
   "attribute_sections": [
     {
       "attribute": "proteccion_tren",
       "from_node": "bif-soto-de-cerrato",
-      "to_node": "bif-cerrato",
+      "to_node": "aguja-soto-cerrato",
       "value": "ertms_n2_asfa",
       "source_id": "adif-declaracion-red-2026-mapas",
       "checked_on": "2026-11-23",
@@ -97,7 +84,7 @@
     {
       "attribute": "bloqueo",
       "from_node": "bif-soto-de-cerrato",
-      "to_node": "bif-cerrato",
+      "to_node": "aguja-soto-cerrato",
       "value": "bca",
       "source_id": "adif-declaracion-red-2026-mapas",
       "checked_on": "2026-11-23",
@@ -106,7 +93,7 @@
     {
       "attribute": "mando",
       "from_node": "bif-soto-de-cerrato",
-      "to_node": "bif-cerrato",
+      "to_node": "aguja-soto-cerrato",
       "value": "sin_dato_publicado",
       "source_id": "adif-declaracion-red-2026-mapas",
       "checked_on": "2026-11-23",
@@ -115,7 +102,7 @@
     {
       "attribute": "max_speed_kmh",
       "from_node": "bif-soto-de-cerrato",
-      "to_node": "bif-cerrato",
+      "to_node": "aguja-soto-cerrato",
       "value": 160,
       "source_id": "osm-ramal-soto-de-cerrato",
       "checked_on": "2026-11-23",
@@ -124,7 +111,7 @@
     {
       "attribute": "tracks",
       "from_node": "bif-soto-de-cerrato",
-      "to_node": "bif-cerrato",
+      "to_node": "aguja-soto-cerrato",
       "value": 1,
       "source_id": "osm-ramal-soto-de-cerrato",
       "checked_on": "2026-11-25",
@@ -135,80 +122,80 @@
   "stop_mappings": {
     "08223": {
       "exits": [
-        "bif-cerrato"
+        "aguja-soto-cerrato"
       ]
     },
     "14100": {
       "exits": [
-        "bif-cerrato"
+        "aguja-soto-cerrato"
       ],
       "via": {
         "line": "lav-valladolid-leon",
-        "node": "bif-cerrato"
+        "node": "aguja-soto-cerrato"
       }
     },
     "15100": {
       "exits": [
-        "bif-cerrato"
+        "aguja-soto-cerrato"
       ],
       "via": {
         "line": "lav-valladolid-leon",
-        "node": "bif-cerrato"
+        "node": "aguja-soto-cerrato"
       }
     },
     "20100": {
       "exits": [
-        "bif-cerrato"
+        "aguja-soto-cerrato"
       ]
     },
     "20111": {
       "exits": [
-        "bif-cerrato"
+        "aguja-soto-cerrato"
       ]
     },
     "20200": {
       "exits": [
-        "bif-cerrato"
+        "aguja-soto-cerrato"
       ]
     },
     "20211": {
       "exits": [
-        "bif-cerrato"
+        "aguja-soto-cerrato"
       ]
     },
     "20213": {
       "exits": [
-        "bif-cerrato"
+        "aguja-soto-cerrato"
       ]
     },
     "20216": {
       "exits": [
-        "bif-cerrato"
+        "aguja-soto-cerrato"
       ]
     },
     "20300": {
       "exits": [
-        "bif-cerrato"
+        "aguja-soto-cerrato"
       ]
     },
     "22100": {
       "exits": [
-        "bif-cerrato"
+        "aguja-soto-cerrato"
       ]
     },
     "23004": {
       "exits": [
-        "bif-cerrato"
+        "aguja-soto-cerrato"
       ]
     },
     "23008": {
       "exits": [
-        "bif-cerrato"
+        "aguja-soto-cerrato"
       ]
     },
     "31400": {
       "exits": [
-        "bif-cerrato"
+        "aguja-soto-cerrato"
       ]
     },
     "04040": {

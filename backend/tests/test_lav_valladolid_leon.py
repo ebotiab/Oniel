@@ -58,7 +58,9 @@ CONVENTIONAL = {
 ALL_SEGMENTS = [
     "valladolid-campo-grande:bif-las-pajareras",
     "bif-las-pajareras:bif-venta-de-banos",
-    "bif-venta-de-banos:bif-cerrato",
+    "bif-venta-de-banos:aguja-soto-cerrato",
+    "aguja-soto-cerrato:bif-cambiador-villamuriel",
+    "bif-cambiador-villamuriel:bif-cerrato",
     "bif-cerrato:palencia",
     "palencia:bif-las-barreras",
     "bif-las-barreras:bif-las-arenas",
@@ -125,6 +127,8 @@ def test_nodes_stations_and_junctions(line: BuiltNetwork) -> None:
         "valladolid-campo-grande",
         "bif-las-pajareras",
         "bif-venta-de-banos",
+        "aguja-soto-cerrato",
+        "bif-cambiador-villamuriel",
         "bif-cerrato",
         "palencia",
         "bif-las-barreras",
@@ -141,6 +145,8 @@ def test_nodes_stations_and_junctions(line: BuiltNetwork) -> None:
     # que sale la línea de Burgos, principal
     assert {n.spec.id for n in line.nodes if n.spec.rank == "secundario"} == {
         "bif-las-pajareras",
+        "aguja-soto-cerrato",
+        "bif-cambiador-villamuriel",
         "bif-cerrato",
         "bif-las-barreras",
         "bif-las-arenas",
@@ -216,7 +222,7 @@ def test_single_and_double_track_alternate(line: BuiltNetwork) -> None:
     """Tres trechos de vía única (a la salida de Valladolid, de Cerrato a Las Barreras y de Las
     Arenas a Vilecha) y tres de vía doble, como dice la tabla de puntos kilométricos."""
     assert [s.id.removeprefix(f"{LINE}:") for s in line.segments] == ALL_SEGMENTS
-    assert [s.tracks for s in line.segments] == [1, 2, 2, 1, 1, 2, 1, 2]
+    assert [s.tracks for s in line.segments] == [1, 2, 2, 2, 2, 1, 1, 2, 1, 2]
     single = sum(s.length_km for s in line.segments if s.tracks == 1)
     # 8,051 + 36,469 + 40,654 km de vía única en la fuente
     assert single == pytest.approx(85.174, abs=0.5)
@@ -226,7 +232,18 @@ def test_single_and_double_track_alternate(line: BuiltNetwork) -> None:
                 WIKIPEDIA if section.value == 1 else "adif-declaracion-red-2026-mapas"
             )
     # las vías de OSM traen la velocidad en todos los tramos: ninguno queda sin ella
-    assert [s.max_speed_kmh for s in line.segments] == [200, 300, 190, 150, 300, 300, 300, 300]
+    assert [s.max_speed_kmh for s in line.segments] == [
+        200,
+        300,
+        190,
+        190,
+        150,
+        150,
+        300,
+        300,
+        300,
+        300,
+    ]
     assert sum(s.length_km for s in line.segments) == pytest.approx(
         line.line.polyline.length_km, abs=0.1
     )
@@ -336,13 +353,20 @@ def test_rules_for_the_trains_from_burgos_and_the_non_stop_ones(
     assert rules == {
         "burgos-palencia-leon": [BURGOS, PALENCIA, LEON],
         "madrid-leon-sin-parada": [CHAMARTIN, LEON],
+        "villamuriel-aguilar": [VALLADOLID, PALENCIA, "14114"],
+        "villamuriel-reinosa": [VALLADOLID, PALENCIA, "14202"],
     }
     matched = Counter(
         route.override.id
         for trip in select_trips_for_spec(feed, spec)
         if (route := route_for_trip(spec, trip)) is not None
     )
-    assert matched == {"burgos-palencia-leon": 6, "madrid-leon-sin-parada": 4}
+    assert matched == {
+        "burgos-palencia-leon": 6,
+        "madrid-leon-sin-parada": 4,
+        "villamuriel-aguilar": 28,
+        "villamuriel-reinosa": 17,
+    }
     # los mismos cuatro viajes entran sin parar en la línea de Madrid, por su regla
     madrid = load_network_spec(LAV_VALLADOLID_SPEC)
     theirs = {
@@ -360,7 +384,7 @@ def test_rules_for_the_trains_from_burgos_and_the_non_stop_ones(
 
 def test_each_train_counts_on_the_segments_it_runs(feed: GtfsFeed, line: BuiltNetwork) -> None:
     """Los de Burgos dejan la línea en la bifurcación Venta de Baños; los de Santander, en
-    Palencia; los que llegan de Burgos a Palencia entran junto a la bifurcación Cerrato."""
+    el acceso al cambiador. Los que llegan de Burgos a Palencia entran por la aguja de Soto."""
     trips = select_trips_for_spec(feed, line.spec)
 
     def having(pair: tuple[str, str]) -> list[GtfsTrip]:
@@ -368,7 +392,7 @@ def test_each_train_counts_on_the_segments_it_runs(feed: GtfsFeed, line: BuiltNe
 
     for trip in having((VALLADOLID, BURGOS))[:8]:
         assert _short(_passes(trip, feed, line)) == ALL_SEGMENTS[:2]
-    for trip in having((PALENCIA, "14114"))[:4] + having((PALENCIA, "14202"))[:4]:
+    for trip in having((PALENCIA, "14114")) + having((PALENCIA, "14202")):
         assert _short(_passes(trip, feed, line)) == ALL_SEGMENTS[:4]
     for trip in having((CHAMARTIN, LEON)) + having((VALLADOLID, LEON))[:4]:
         assert _short(_passes(trip, feed, line)) == ALL_SEGMENTS
@@ -382,10 +406,12 @@ def test_stops_beyond_the_line_leave_by_the_right_node(spec: NetworkSpec) -> Non
     for stop_id in (BURGOS, "11200", "11208", "11600", "13200", "81100"):
         assert spec.stop_mappings[stop_id].exits == ["bif-venta-de-banos"]
     for stop_id in ("14114", "14202", "14213", "14223"):
-        assert spec.stop_mappings[stop_id].exits == ["palencia"]
-        # la línea de Santander ya está cargada: siguen por ella desde Palencia
+        assert spec.stop_mappings[stop_id].exits == ["bif-cambiador-villamuriel"]
         assert [(v.line, v.node) for v in spec.stop_mappings[stop_id].via] == [
-            ("palencia-santander", "palencia")
+            ("enlace-cambiador-villamuriel", "bif-cambiador-villamuriel"),
+            ("ramal-magaz", "bif-villamuriel-de-cerrato"),
+            ("venta-de-banos-palencia", "aguja-villalobon"),
+            ("palencia-santander", "palencia"),
         ]
     for stop_id in ("15122", "15211", "15410", "20100", "20200", "22100", "31400"):
         assert spec.stop_mappings[stop_id].exits == ["leon"]
@@ -397,8 +423,8 @@ def test_stops_beyond_the_line_leave_by_the_right_node(spec: NetworkSpec) -> Non
     ]
     rule = next(r for r in spec.route_overrides if r.id == "burgos-palencia-leon")
     assert rule.from_stop_id == BURGOS
-    assert rule.stop_mappings[BURGOS].exits == ["bif-cerrato"]
+    assert rule.stop_mappings[BURGOS].exits == ["aguja-soto-cerrato"]
     assert [(v.line, v.node) for v in rule.stop_mappings[BURGOS].via] == [
-        ("enlace-soto-de-cerrato", "bif-cerrato"),
+        ("enlace-soto-de-cerrato", "aguja-soto-cerrato"),
         ("lav-venta-de-banos-burgos", "bif-soto-de-cerrato"),
     ]

@@ -69,7 +69,7 @@ def test_each_link_hangs_from_one_line_and_ends_on_another(
 ) -> None:
     """Cada enlace va de un nodo de la línea de la que cuelga a un nodo de otra línea cargada."""
     expected = {
-        CERRATO: (LAV_BURGOS_SPEC, "bif-soto-de-cerrato", LAV_LEON_SPEC, "bif-cerrato"),
+        CERRATO: (LAV_BURGOS_SPEC, "bif-soto-de-cerrato", LAV_LEON_SPEC, "aguja-soto-cerrato"),
         ALJUCEN: (LAV_BADAJOZ_SPEC, "garrovilla-las-vegas", RAMAL_MERIDA_SPEC, "aljucen"),
         MADRID: (
             SPEC,
@@ -94,13 +94,12 @@ def test_each_link_hangs_from_one_line_and_ends_on_another(
 
 
 def test_lengths_tracks_and_speeds(nets: dict[str, BuiltNetwork]) -> None:
-    """El de Soto de Cerrato mide 5,2 km (4,4 km de sus vías y 0,8 km de la línea de León hasta
-    la bifurcación Cerrato); el de Aljucén, 7,1 km, y el túnel, 7,7 km en tres tramos."""
+    """El de Soto de Cerrato mide 4,4 km hasta la aguja de la línea de León.
+    El de Aljucén mide 7,1 km y el túnel, 7,7 km en tres tramos."""
     cerrato, aljucen, madrid = nets[CERRATO], nets[ALJUCEN], nets[MADRID]
-    assert cerrato.line.polyline.length_km == pytest.approx(5.17, abs=0.02)
+    assert cerrato.line.polyline.length_km == pytest.approx(4.383, abs=0.002)
     assert [(p.source_id, round(p.km_to, 1)) for p in cerrato.line.part_spans] == [
         ("osm-ramal-soto-de-cerrato", 4.4),
-        ("osm-relation-5546933", 5.2),
     ]
     assert cerrato.line.joins_km == []
     (segment,) = cerrato.segments
@@ -237,7 +236,7 @@ def test_the_neighbours_measure_through_the_links() -> None:
     rules = load_network_spec(LAV_LEON_SPEC).route_overrides
     rule = next(r for r in rules if r.id == "burgos-palencia-leon")
     assert [(v.line, v.node) for v in rule.stop_mappings[BURGOS].via] == [
-        (CERRATO, "bif-cerrato"),
+        (CERRATO, "aguja-soto-cerrato"),
         ("lav-venta-de-banos-burgos", "bif-soto-de-cerrato"),
     ]
     for stop_id in sorted(TOWARDS_BADAJOZ):

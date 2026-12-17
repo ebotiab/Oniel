@@ -34,6 +34,7 @@ def test_las_tres_rutas_de_valladolid_a_burgos_y_los_dos_pasos_por_villalobon() 
             "palencia-santander",
             "madrid-avila-valladolid",
             "burgos-miranda-vitoria",
+            "enlace-cambiador-villamuriel",
         )
     ]
     red = [loaded_line(build_network(q, DATA_DIR)) for q in lineas]
@@ -62,16 +63,49 @@ def test_las_tres_rutas_de_valladolid_a_burgos_y_los_dos_pasos_por_villalobon() 
         por_100, por_130, por_164, por_080, por_084 = (
             {t.trip_id for t in grupo} for grupo in por_linea
         )
-        assert not (por_100 | por_130 | por_164) & (por_080 | por_084)
-        assert por_164 <= por_100 & por_130
+        cambio = list(select_trips_for_spec(feed, lineas[-1]))
+        villamuriel = {t.trip_id for t in cambio}
+        assert (len(cambio), sum(len(feed.service_dates[t.service_id]) for t in cambio)) == {
+            (11, 8): (45, 608),
+            (11, 12): (44, 578),
+            (11, 17): (44, 538),
+            (12, 16): (32, 308),
+            (12, 17): (32, 298),
+        }[clave]
+        assert not por_100 & (por_080 | por_084)
+        assert (por_130 | por_164) & (por_080 | por_084) == villamuriel
+        assert villamuriel == por_130 & por_164 & por_084
+        assert not por_080 & villamuriel
+        if clave == (12, 17):
+            por_dia = {
+                (t.train_number, dia): t.stop_times
+                for t in cambio
+                for dia in feed.service_dates[t.service_id]
+            }
+            # Dos ofertas para el mismo horario entre Valladolid y Santander. Solo
+            # en la terminal de la oferta corta se omite la hora de continuación.
+            for corto, largo in (("37072", "04072"), ("37193", "04193")):
+                dias = {d for n, d in por_dia if n == corto}
+                assert len(dias) == 37
+                for d in dias:
+                    local = por_dia[corto, d]
+                    todo = por_dia[largo, d]
+                    compartido = todo[: len(local)] if corto == "37072" else todo[-len(local) :]
+                    assert [s.stop_id for s in local] == [s.stop_id for s in compartido]
+                    assert [s.departure_s for s in local[:-1]] == [
+                        s.departure_s for s in compartido[:-1]
+                    ]
+                    assert [s.arrival_s for s in local[1:]] == [s.arrival_s for s in compartido[1:]]
+        assert por_164 - villamuriel <= por_100 & por_130
         assert {t.train_number for t in por_linea[0]} >= {"00631", "00632", "37631", "37632"}
         assert {t.train_number for t in por_linea[3]} >= {"37167", "37267", "37086", "37186"}
         for i, grupo in enumerate(por_linea[:3]):
             linea = lineas[i]
             via = red[i]
+            sin_cambio = [t for t in grupo if t.trip_id not in villamuriel]
             assert (
-                len(grupo),
-                sum(len(feed.service_dates[t.service_id]) for t in grupo),
+                len(sin_cambio),
+                sum(len(feed.service_dates[t.service_id]) for t in sin_cambio),
             ) == ediciones[clave][i]
             ids = [s.id for s in via.segments]
             recuento: Counter[str] = Counter()
@@ -87,7 +121,10 @@ def test_las_tres_rutas_de_valladolid_a_burgos_y_los_dos_pasos_por_villalobon() 
                 )
                 assert estado == "completa", tren.trip_id
                 cantidad = {p.segment_id: 1 + len(p.later_passes) for p in pasos}
-                if tren.trip_id in por_164:
+                if tren.trip_id in villamuriel:
+                    assert i in (1, 2)
+                    assert [cantidad.get(k, 0) for k in ids] == ([0, 1, 1] if i == 1 else [1, 0])
+                elif tren.trip_id in por_164:
                     # Desde Valladolid entra por Venta de Baños, vuelve de Palencia y
                     # sale hacia Magaz. La vía directa de Venta a Magaz queda libre.
                     assert [cantidad.get(k, 0) for k in ids] == (
@@ -102,11 +139,11 @@ def test_las_tres_rutas_de_valladolid_a_burgos_y_los_dos_pasos_por_villalobon() 
             if clave == (12, 17):
                 assert [recuento[k] for k in ids] == (
                     [52] + [50] * 6 + [5] + [11] * 4,
-                    [44, 50, 50],
-                    [6, 6],
+                    [44, 59, 59],
+                    [15, 6],
                 )[i]
         if clave == (12, 17):
-            assert {t.train_number for t in por_linea[2]} == {
+            assert {t.train_number for t in por_linea[2] if t.trip_id not in villamuriel} == {
                 "18010",
                 "18012",
                 "18014",

@@ -51,8 +51,10 @@ test.describe('Línea convencional de Palencia a Santander', () => {
 
   test('el comparador lleva de Madrid a Santander por Valladolid y Palencia', () => {
     const [primera] = findRoutes(grafo, CHAMARTIN, 'santander')
-    expect(primera.length_km).toBe(447.2)
-    expect(primera.line_ids).toEqual(['lav-madrid-valladolid', LAV_LEON, LINEA])
+    expect(primera.length_km).toBe(447.1)
+    expect(primera.line_ids).toEqual(['lav-madrid-valladolid', LAV_LEON, 'ramal-magaz', 'venta-de-banos-palencia', LINEA])
+    expect(primera.node_ids).toContain('cambiador-villamuriel')
+    expect(primera.node_ids).not.toContain('magaz')
   })
 
   test('la línea tiene su ficha, con Aguilar de Campoo y Reinosa en el esquema', async ({ page }) => {
@@ -93,7 +95,8 @@ test.describe('Línea convencional de Palencia a Santander', () => {
     await page.goto(`/recorridos/${CHAMARTIN}/santander`)
     const recorrido = page.getByTestId('recorrido').first()
     await expect(recorrido).toBeVisible()
-    await expect(recorrido).toContainText('447,2 km')
+    await expect(recorrido).toContainText('447,1 km')
+    await expect(recorrido.locator('.recorrido-titulo')).toHaveText('Por el cambiador de Villamuriel')
     await expect(recorrido).toContainText('Palencia')
   })
 })

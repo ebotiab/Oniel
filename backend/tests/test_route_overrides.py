@@ -750,6 +750,8 @@ def test_validate_reports_the_rules_and_no_problems() -> None:
         # los que llegan de Burgos a Palencia camino de León y los de Madrid a León sin paradas
         LAV_LEON_SPEC.name: {
             "burgos-palencia-leon": 6,
+            "villamuriel-aguilar": 28,
+            "villamuriel-reinosa": 17,
             "madrid-leon-sin-parada": 4,
         },
         # los mismos seis, en la de Burgos: de Palencia a Burgos, por el ramal de Soto de Cerrato,
@@ -796,7 +798,7 @@ def test_validate_reports_the_rules_and_no_problems() -> None:
             "principe-pio-atocha": 12,
         },
         # la de Palencia a Santander no tiene reglas: todos sus trenes la recorren entera
-        PALENCIA_SANTANDER_SPEC.name: {},
+        PALENCIA_SANTANDER_SPEC.name: {"villamuriel-aguilar": 28, "villamuriel-reinosa": 17},
         # Los trenes que siguen a Miranda por Logroño y los del cambiador de Delicias.
         # Los autobuses del Jalón quedan fuera de los recuentos en Casetas.
         ZARAGOZA_LOGRONO_SPEC.name: {
@@ -833,8 +835,9 @@ def test_validate_reports_the_rules_and_no_problems() -> None:
         "villalba-segovia.json": {},
         "torralba-soria.json": {},
         "valladolid-burgos.json": {"sin-paradas-valladolid-burgos": 12},
-        "venta-de-banos-palencia.json": {},
-        "ramal-magaz.json": {},
+        "venta-de-banos-palencia.json": {"villamuriel-aguilar": 28, "villamuriel-reinosa": 17},
+        "ramal-magaz.json": {"villamuriel-aguilar": 28, "villamuriel-reinosa": 17},
+        "enlace-cambiador-villamuriel.json": {"villamuriel-aguilar": 28, "villamuriel-reinosa": 17},
         "palencia-leon.json": {},
         "guadalajara-casetas.json": {},
         "madrid-guadalajara.json": {},

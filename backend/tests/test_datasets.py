@@ -338,7 +338,7 @@ async def test_a_new_file_keeps_the_previous_dataset(
     passes += 677 + 120  # la de Monforte del Cid a Murcia
     passes += 4169 + 2107  # la de Valencia a Camp de Tarragona
     passes += 3409  # la de Madrid a Valladolid, todos estimados
-    passes += 2142  # la de Valladolid a León, todos estimados
+    passes += 2578  # la de Valladolid a León, todos estimados
     passes += 2340  # la de Olmedo a Ourense, todos estimados
     passes += 490  # la de Venta de Baños a Burgos, todos estimados
     passes += 1311 + 125  # la de León a Gijón
@@ -386,7 +386,9 @@ async def test_a_new_file_keeps_the_previous_dataset(
     passes += 60 + 454 + 28  # la 200 y los regionales de la 070
     passes += 12 * 3  # Los dos regionales de Príncipe Pío a Atocha, por el Pasillo Verde
     passes += 1207 + 185  # de Villalba a Segovia
-    passes += 1180 + 467 + 561 + 28  # de Valladolid a Burgos y las entradas de Palencia
+    passes += (
+        1180 + 467 + 651 + 73 + 180
+    )  # de Valladolid a Burgos, las entradas de Palencia y el cambiador
     passes += 706 + 122  # Palencia a León
     passes += 39 + 14 * 16  # la división de la 070 y los dieciséis tramos propios de Canfranc
     # Los catorce regionales de Canfranc vuelven a pasar tras detenerse en Huesca.

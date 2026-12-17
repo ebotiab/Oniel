@@ -35,7 +35,9 @@ test('la inversión se hace en Palencia y no se puede acortar si se cierra la en
   const grafo = buildGraph(composeNetwork(indice, {}))
   for (const [inicio, fin] of [[valladolid, burgos], [burgos, valladolid]]) {
     const rutas = findRoutes(grafo, inicio, fin)
-    expect(rutas.map(r => r.reverse_node_ids)).toEqual([[], [], ['palencia']])
+    expect(rutas.map(r => r.length_km)).toEqual([124.7, 124.8, 139.8, 142.1, 142.4, 151])
+    expect(rutas.slice(0, 3).map(r => r.reverse_node_ids)).toEqual([[], [], ['palencia']])
+    expect(rutas.slice(3).every(r => r.node_ids.includes('cambiador-villamuriel') && r.reverse_node_ids.includes('palencia'))).toBe(true)
     expect(rutas[2].node_ids.filter(n => n === 'aguja-villalobon')).toHaveLength(2)
     expect(rutas[2].segment_ids.filter(n => n === acceso)).toHaveLength(2)
     expect(rutas[2].segment_ids).toContain(ramal)
@@ -52,7 +54,9 @@ test('cada tren por Magaz recorre dos veces la entrada de Palencia y cuenta una 
     expect(respuesta.ok()).toBe(true)
     return ((await respuesta.json()) as SegmentServicesOut).passes
   }
-  const doble = (await pasos(acceso)).filter(x => x.later_passes?.length)
+  const entrada = await pasos(acceso)
+  expect(entrada).toHaveLength(53)
+  const doble = entrada.filter(x => x.later_passes?.length)
   expect(doble.map(x => x.service.train_number).sort()).toEqual(sentido)
   for (const x of doble) {
     expect(x.later_passes).toHaveLength(1)

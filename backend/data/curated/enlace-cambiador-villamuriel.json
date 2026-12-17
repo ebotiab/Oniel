@@ -1,0 +1,367 @@
+{
+  "line": {
+    "id": "enlace-cambiador-villamuriel",
+    "name": "Enlace del cambiador de Villamuriel",
+    "short_name": "158 y 156",
+    "sort_order": 92,
+    "zone": "castilla-y-leon",
+    "mode": "ferrocarril",
+    "infrastructure_manager": "adif",
+    "link_of": "lav-valladolid-leon",
+    "link_towards": "aguja-soto-cerrato",
+    "tracks": 1,
+    "max_speed_kmh": 150,
+    "verification_source_id": "adif-dependencias-villamuriel",
+    "description": "Une la línea de alta velocidad de Valladolid a León con el ramal de Magaz. Los trenes de Santander cambian de ancho en Villamuriel y entran en Palencia por la línea convencional.\n\nDesde la aguja de la línea de alta velocidad hasta el cambiador la vía es de ancho estándar. Del cambiador a la bifurcación de Villamuriel de Cerrato es de ancho ibérico. Allí se une a la vía por la que llegan los regionales de Burgos.",
+    "geometry_source": {
+      "source_id": "osm-cambiador-villamuriel-687462794",
+      "parts": [
+        {
+          "source_id": "osm-cambiador-villamuriel-687462794",
+          "file": "raw/osm/via_687462794_cambiador_villamuriel_2026-12-17.json",
+          "way_ref": "156",
+          "from": [
+            -4.481312,
+            41.9671616
+          ],
+          "to": [
+            -4.4824054,
+            41.968524
+          ]
+        },
+        {
+          "source_id": "osm-cambiador-villamuriel-165052447",
+          "file": "raw/osm/via_165052447_cambiador_villamuriel_2026-12-17.json",
+          "way_ref": "156",
+          "from": [
+            -4.4824054,
+            41.968524
+          ],
+          "to": [
+            -4.4826345,
+            41.9688177
+          ]
+        },
+        {
+          "source_id": "osm-cambiador-villamuriel-517016203",
+          "file": "raw/osm/via_517016203_cambiador_villamuriel_2026-12-17.json",
+          "way_ref": "156",
+          "from": [
+            -4.4826345,
+            41.9688177
+          ],
+          "to": [
+            -4.4836176,
+            41.9700226
+          ]
+        },
+        {
+          "source_id": "osm-cambiador-villamuriel-517016200",
+          "file": "raw/osm/via_517016200_cambiador_villamuriel_2026-12-17.json",
+          "way_ref": "156",
+          "from": [
+            -4.4836176,
+            41.9700226
+          ],
+          "to": [
+            -4.4837932,
+            41.9702393
+          ]
+        },
+        {
+          "source_id": "osm-cambiador-villamuriel-656101503",
+          "file": "raw/osm/via_656101503_cambiador_villamuriel_2026-12-17.json",
+          "way_ref": "156",
+          "from": [
+            -4.4837932,
+            41.9702393
+          ],
+          "to": [
+            -4.4846374,
+            41.9712069
+          ]
+        },
+        {
+          "source_id": "osm-cambiador-villamuriel-141271662",
+          "file": "raw/osm/via_141271662_cambiador_villamuriel_2026-12-17.json",
+          "way_ref": "156",
+          "from": [
+            -4.4846374,
+            41.9712069
+          ],
+          "to": [
+            -4.4899521,
+            41.9753826
+          ]
+        },
+        {
+          "source_id": "osm-cambiador-villamuriel-330561313",
+          "file": "raw/osm/via_330561313_cambiador_villamuriel_2026-12-17.json",
+          "way_ref": "156",
+          "from": [
+            -4.4899521,
+            41.9753826
+          ],
+          "to": [
+            -4.4914835,
+            41.9762693
+          ]
+        },
+        {
+          "source_id": "osm-cambiador-villamuriel-330561314",
+          "file": "raw/osm/via_330561314_cambiador_villamuriel_2026-12-17.json",
+          "way_ref": "156",
+          "from": [
+            -4.4914835,
+            41.9762693
+          ],
+          "to": [
+            -4.4955297,
+            41.9785738
+          ]
+        }
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "id": "bif-cambiador-villamuriel",
+      "name": "Bifurcación del cambiador de Villamuriel",
+      "kind": "bifurcacion",
+      "position": {
+        "lon": -4.481312,
+        "lat": 41.9671616
+      },
+      "rank": "secundario",
+      "shared": true
+    },
+    {
+      "id": "curva-villamuriel",
+      "name": "Curva de Villamuriel",
+      "kind": "referencia",
+      "position": {
+        "lon": -4.4846374,
+        "lat": 41.9712069
+      },
+      "source_id": "osm-cambiador-villamuriel-141271662",
+      "rank": "secundario",
+      "description": "La velocidad máxima indicada para la vía pasa de 150 a 110 km/h hacia el cambiador."
+    },
+    {
+      "id": "entrada-cambiador-villamuriel",
+      "name": "Entrada al cambiador de Villamuriel",
+      "kind": "referencia",
+      "position": {
+        "lon": -4.4899521,
+        "lat": 41.9753826
+      },
+      "source_id": "osm-cambiador-villamuriel-330561313",
+      "rank": "secundario",
+      "description": "Comienza el acceso por el lado de ancho estándar. La vía sigue junto a la línea de alta velocidad hasta la instalación de cambio de ancho."
+    },
+    {
+      "id": "cambiador-villamuriel",
+      "name": "Cambiador de Villamuriel",
+      "kind": "cambiador",
+      "position": {
+        "lon": -4.4914835,
+        "lat": 41.9762693
+      },
+      "source_id": "osm-cambiador-villamuriel-330561313",
+      "rank": "principal",
+      "description": "Hacia Santander el tren pasa del ancho estándar al ibérico. En sentido contrario se adapta al ancho de la línea de alta velocidad antes de seguir a Valladolid.",
+      "adif_code": "08201"
+    },
+    {
+      "id": "bif-villamuriel-de-cerrato",
+      "name": "Bifurcación Villamuriel de Cerrato",
+      "kind": "bifurcacion",
+      "position": {
+        "lon": -4.49578409,
+        "lat": 41.97866239
+      },
+      "rank": "principal",
+      "shared": true
+    }
+  ],
+  "attribute_sections": [
+    {
+      "attribute": "tracks",
+      "value": 1,
+      "from_node": "bif-cambiador-villamuriel",
+      "to_node": "bif-villamuriel-de-cerrato",
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-17",
+      "note": "La 158 y la 156 tienen una sola vía a cada lado del cambiador."
+    },
+    {
+      "attribute": "gauge",
+      "value": "estandar",
+      "from_node": "bif-cambiador-villamuriel",
+      "to_node": "cambiador-villamuriel",
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-17",
+      "note": "El cambio de ancho separa las secciones 111580010 y 011560010 de Adif."
+    },
+    {
+      "attribute": "electrification",
+      "value": "25 kV 50 Hz",
+      "from_node": "bif-cambiador-villamuriel",
+      "to_node": "cambiador-villamuriel",
+      "source_id": "osm-cambiador-villamuriel-687462794",
+      "checked_on": "2026-12-17",
+      "note": "Tensión y frecuencia de la catenaria en las vías de acceso. El paso por el cambiador requiere una transición entre ambos sistemas."
+    },
+    {
+      "attribute": "proteccion_tren",
+      "value": "ertms_n2_asfa",
+      "from_node": "bif-cambiador-villamuriel",
+      "to_node": "cambiador-villamuriel",
+      "source_id": "osm-cambiador-villamuriel-687462794",
+      "checked_on": "2026-12-17",
+      "note": "Equipamiento indicado en la vía de acceso. La señalización dentro del cambiador no se representa por separado."
+    },
+    {
+      "attribute": "gauge",
+      "value": "iberico",
+      "from_node": "cambiador-villamuriel",
+      "to_node": "bif-villamuriel-de-cerrato",
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-17",
+      "note": "El cambio de ancho separa las secciones 111580010 y 011560010 de Adif."
+    },
+    {
+      "attribute": "electrification",
+      "value": "3 kV CC",
+      "from_node": "cambiador-villamuriel",
+      "to_node": "bif-villamuriel-de-cerrato",
+      "source_id": "osm-cambiador-villamuriel-330561314",
+      "checked_on": "2026-12-17",
+      "note": "Tensión y frecuencia de la catenaria en las vías de acceso. El paso por el cambiador requiere una transición entre ambos sistemas."
+    },
+    {
+      "attribute": "proteccion_tren",
+      "value": "asfa",
+      "from_node": "cambiador-villamuriel",
+      "to_node": "bif-villamuriel-de-cerrato",
+      "source_id": "osm-cambiador-villamuriel-330561314",
+      "checked_on": "2026-12-17",
+      "note": "Equipamiento indicado en la vía de acceso. La señalización dentro del cambiador no se representa por separado."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "value": 150,
+      "from_node": "bif-cambiador-villamuriel",
+      "to_node": "curva-villamuriel",
+      "source_id": "osm-cambiador-villamuriel-687462794",
+      "checked_on": "2026-12-17",
+      "note": "Límite de la vía de ancho estándar que conduce al cambiador según OpenStreetMap. La velocidad efectiva depende del tren."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "value": 110,
+      "from_node": "curva-villamuriel",
+      "to_node": "entrada-cambiador-villamuriel",
+      "source_id": "osm-cambiador-villamuriel-141271662",
+      "checked_on": "2026-12-17",
+      "note": "Límite de la vía de ancho estándar que conduce al cambiador según OpenStreetMap. La velocidad efectiva depende del tren."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "value": 10,
+      "from_node": "entrada-cambiador-villamuriel",
+      "to_node": "cambiador-villamuriel",
+      "source_id": "osm-cambiador-villamuriel-330561313",
+      "checked_on": "2026-12-17",
+      "note": "Límite de la vía de ancho estándar que conduce al cambiador según OpenStreetMap. La velocidad efectiva depende del tren."
+    },
+    {
+      "attribute": "mando",
+      "value": "sin_dato_publicado",
+      "from_node": "bif-cambiador-villamuriel",
+      "to_node": "bif-villamuriel-de-cerrato",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "El mapa 4 no desglosa las condiciones de cada acceso al cambiador."
+    },
+    {
+      "attribute": "bloqueo",
+      "value": "sin_dato_publicado",
+      "from_node": "bif-cambiador-villamuriel",
+      "to_node": "bif-villamuriel-de-cerrato",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "El mapa 4 no desglosa las condiciones de cada acceso al cambiador."
+    }
+  ],
+  "operators": [
+    {
+      "id": "adif",
+      "name": "Adif / Adif Alta Velocidad",
+      "role": "administrador_infraestructura",
+      "source_id": "adif-mapa-red"
+    },
+    {
+      "id": "renfe",
+      "name": "Renfe Viajeros",
+      "role": "operador",
+      "source_id": "renfe-gtfs-av-ld-md"
+    }
+  ],
+  "corridor_filter": {
+    "min_node_stops": 1,
+    "description": "El cambiador no tiene paradas comerciales. Se exigen las secuencias de Valladolid, Palencia y la primera parada hacia Santander, también a la inversa."
+  },
+  "stop_mappings": {
+    "10600": {
+      "exits": [
+        "bif-cambiador-villamuriel"
+      ],
+      "via": [
+        {
+          "line": "lav-valladolid-leon",
+          "node": "bif-cambiador-villamuriel"
+        }
+      ]
+    },
+    "14100": {
+      "exits": [
+        "bif-villamuriel-de-cerrato"
+      ],
+      "via": [
+        {
+          "line": "ramal-magaz",
+          "node": "bif-villamuriel-de-cerrato"
+        },
+        {
+          "line": "venta-de-banos-palencia",
+          "node": "aguja-villalobon"
+        }
+      ]
+    }
+  },
+  "route_overrides": [
+    {
+      "id": "villamuriel-aguilar",
+      "description": "Trenes entre Valladolid y Santander que paran en Palencia sin detenerse en Venta de Baños. El cambio de ancho se hace al sur de Palencia.",
+      "consecutive_stop_ids": [
+        "10600",
+        "14100",
+        "14114"
+      ],
+      "from_stop_id": "10600",
+      "to_stop_id": "14100"
+    },
+    {
+      "id": "villamuriel-reinosa",
+      "description": "Trenes entre Valladolid y Santander que paran en Palencia sin detenerse en Venta de Baños. El cambio de ancho se hace al sur de Palencia.",
+      "consecutive_stop_ids": [
+        "10600",
+        "14100",
+        "14202"
+      ],
+      "from_stop_id": "10600",
+      "to_stop_id": "14100"
+    }
+  ]
+}
