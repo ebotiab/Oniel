@@ -1,0 +1,90 @@
+{
+  "commit": "b73b7cc27459be5eaa00cb61d89233f2b3dc8dbc",
+  "api": "1838890222acce218c51b1a8a7a2f02231276e44",
+  "escritorio": {
+    "inicio": "2026-12-17T00:07:58.000Z",
+    "fin": "2026-12-17T00:08:24.898Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1204,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/sant-vicenc-de-calders/barcelona-sants",
+        "identificador": "recorridos-resumen",
+        "t": 2632,
+        "width": 1440,
+        "scroll": 1440,
+        "texto": "Un solo recorrido con las líneas cargadas. Hay 4 trenes directos en este sentido en el horario del 18 dic."
+      },
+      {
+        "ruta": "/recorridos/barcelona-sants/sant-vicenc-de-calders",
+        "identificador": "recorridos-resumen",
+        "t": 4644,
+        "width": 1440,
+        "scroll": 1440,
+        "texto": "Un solo recorrido con las líneas cargadas. Hay 4 trenes directos en este sentido en el horario del 18 dic."
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {},
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 31
+  },
+  "contraste_de_los_destinos": {
+    "commit": "b73b7cc27459be5eaa00cb61d89233f2b3dc8dbc",
+    "consultado": "2026-12-17T00:07:57.835Z",
+    "date": "2026-12-18",
+    "ida": 4,
+    "vuelta": 4,
+    "tren": "18096",
+    "salida": "22:51",
+    "llegada": "00:01 (+1)"
+  },
+  "movil": {
+    "inicio": "2026-12-17T00:08:25.005Z",
+    "fin": "2026-12-17T00:08:40.891Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1205,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/sant-vicenc-de-calders/barcelona-sants",
+        "identificador": "recorridos-resumen",
+        "t": 2747,
+        "width": 412,
+        "scroll": 412,
+        "texto": "Un solo recorrido con las líneas cargadas. Hay 4 trenes directos en este sentido en el horario del 18 dic."
+      },
+      {
+        "ruta": "/recorridos/barcelona-sants/sant-vicenc-de-calders",
+        "identificador": "recorridos-resumen",
+        "t": 3923,
+        "width": 412,
+        "scroll": 412,
+        "texto": "Un solo recorrido con las líneas cargadas. Hay 4 trenes directos en este sentido en el horario del 18 dic."
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "tiles.openfreemap.org net::ERR_ABORTED": 2
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 27
+  }
+}
