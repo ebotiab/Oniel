@@ -1,0 +1,295 @@
+{
+  "line": {
+    "zone": "castilla-y-leon",
+    "mode": "ferrocarril",
+    "infrastructure_manager": "adif",
+    "tracks": 1,
+    "verification_source_id": "adif-dependencias-enlaces-leon",
+    "id": "enlace-cambiador-clasificacion",
+    "name": "Enlace del cambiador de Clasificación",
+    "short_name": "180 y 182",
+    "link_of": "lav-valladolid-leon",
+    "sort_order": 95,
+    "description": "Los trenes de alta velocidad que siguen hacia Ponferrada cambian de ancho después de invertir la marcha en León. En sentido contrario pasan al ancho estándar antes de entrar en la estación y luego salen por la alta velocidad hacia Palencia.",
+    "geometry_source": {
+      "source_id": "osm-nudo-leon-610526639",
+      "parts": [
+        {
+          "source_id": "osm-nudo-leon-610526639",
+          "file": "raw/osm/via_610526639_cambiadores_leon_2026-12-17.json",
+          "way_id": 610526639,
+          "from": [
+            -5.5793164,
+            42.5851789
+          ],
+          "to": [
+            -5.579633,
+            42.5817003
+          ]
+        },
+        {
+          "source_id": "osm-nudo-leon-1205916925",
+          "file": "raw/osm/via_1205916925_cambiadores_leon_2026-12-17.json",
+          "way_id": 1205916925,
+          "from": [
+            -5.579633,
+            42.5817003
+          ],
+          "to": [
+            -5.5796371,
+            42.5816322
+          ]
+        },
+        {
+          "source_id": "osm-nudo-leon-1205916924",
+          "file": "raw/osm/via_1205916924_cambiadores_leon_2026-12-17.json",
+          "way_id": 1205916924,
+          "from": [
+            -5.5796371,
+            42.5816322
+          ],
+          "to": [
+            -5.5796415,
+            42.5815497
+          ]
+        },
+        {
+          "source_id": "osm-nudo-leon-610526640",
+          "file": "raw/osm/via_610526640_cambiadores_leon_2026-12-17.json",
+          "way_id": 610526640,
+          "from": [
+            -5.5796415,
+            42.5815497
+          ],
+          "to": [
+            -5.5798211,
+            42.578108
+          ]
+        }
+      ]
+    },
+    "link_towards": "leon"
+  },
+  "nodes": [
+    {
+      "id": "bif-estadio-municipal",
+      "name": "Bif. Estadio Municipal",
+      "kind": "bifurcacion",
+      "position": {
+        "lon": -5.5793164,
+        "lat": 42.5851789
+      },
+      "rank": "secundario",
+      "adif_code": "B0824",
+      "shared": true,
+      "anchor_geometry": true
+    },
+    {
+      "id": "cambiador-clasificacion",
+      "name": "Cambiador de Clasificación",
+      "kind": "cambiador",
+      "position": {
+        "lon": -5.57963853661646,
+        "lat": 42.5816102533844
+      },
+      "source_id": "adif-dependencias-enlaces-leon",
+      "rank": "principal",
+      "description": "Los trenes de alta velocidad que siguen hacia Ponferrada cambian de ancho después de invertir la marcha en León. En sentido contrario pasan al ancho estándar antes de entrar en la estación y luego salen por la alta velocidad hacia Palencia.",
+      "adif_code": "08206"
+    },
+    {
+      "id": "bif-clasificacion",
+      "name": "Bif. Clasificación",
+      "kind": "bifurcacion",
+      "position": {
+        "lon": -5.5798211,
+        "lat": 42.578108
+      },
+      "rank": "secundario",
+      "adif_code": "B0826",
+      "shared": true,
+      "anchor_geometry": true
+    }
+  ],
+  "attribute_sections": [
+    {
+      "attribute": "tracks",
+      "value": 1,
+      "from_node": "bif-estadio-municipal",
+      "to_node": "bif-clasificacion",
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-17",
+      "note": "Vía única en cada uno de los tramos del enlace según el catálogo de Adif."
+    },
+    {
+      "attribute": "mando",
+      "value": "sin_dato_publicado",
+      "from_node": "bif-estadio-municipal",
+      "to_node": "bif-clasificacion",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "El mapa 4 no permite distinguir el sistema de cada ramal dentro del nudo de León."
+    },
+    {
+      "attribute": "bloqueo",
+      "value": "sin_dato_publicado",
+      "from_node": "bif-estadio-municipal",
+      "to_node": "bif-clasificacion",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "El mapa 4 no permite distinguir el sistema de cada ramal dentro del nudo de León."
+    },
+    {
+      "attribute": "gauge",
+      "value": "estandar",
+      "from_node": "bif-estadio-municipal",
+      "to_node": "cambiador-clasificacion",
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-17",
+      "note": "El punto de cambio de ancho corresponde a la dependencia 08206 de Adif."
+    },
+    {
+      "attribute": "electrification",
+      "value": "25 kV 50 Hz",
+      "from_node": "bif-estadio-municipal",
+      "to_node": "cambiador-clasificacion",
+      "source_id": "adif-av-declaracion-red-2026-cambiadores-leon",
+      "checked_on": "2026-12-17",
+      "note": "Tensión de la catenaria de acceso según la tabla de anchos y electrificación. El cambio de sistema se representa en el cambiador."
+    },
+    {
+      "attribute": "proteccion_tren",
+      "value": "asfa",
+      "from_node": "bif-estadio-municipal",
+      "to_node": "cambiador-clasificacion",
+      "source_id": "osm-nudo-leon-610526639",
+      "checked_on": "2026-12-17",
+      "note": "Las dos vías de acceso indican ASFA. No se atribuye al cambiador el ERTMS de la línea principal."
+    },
+    {
+      "attribute": "gauge",
+      "value": "iberico",
+      "from_node": "cambiador-clasificacion",
+      "to_node": "bif-clasificacion",
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-17",
+      "note": "El punto de cambio de ancho corresponde a la dependencia 08206 de Adif."
+    },
+    {
+      "attribute": "electrification",
+      "value": "3 kV CC",
+      "from_node": "cambiador-clasificacion",
+      "to_node": "bif-clasificacion",
+      "source_id": "adif-declaracion-red-2026-cambiadores-leon",
+      "checked_on": "2026-12-17",
+      "note": "Tensión de la catenaria de acceso según la tabla de anchos y electrificación. El cambio de sistema se representa en el cambiador."
+    },
+    {
+      "attribute": "proteccion_tren",
+      "value": "asfa",
+      "from_node": "cambiador-clasificacion",
+      "to_node": "bif-clasificacion",
+      "source_id": "osm-nudo-leon-610526640",
+      "checked_on": "2026-12-17",
+      "note": "Las dos vías de acceso indican ASFA. No se atribuye al cambiador el ERTMS de la línea principal."
+    }
+  ],
+  "operators": [
+    {
+      "id": "adif",
+      "name": "Adif / Adif Alta Velocidad",
+      "role": "administrador_infraestructura",
+      "source_id": "adif-mapa-red"
+    },
+    {
+      "id": "renfe",
+      "name": "Renfe Viajeros",
+      "role": "operador",
+      "source_id": "renfe-gtfs-av-ld-md"
+    }
+  ],
+  "corridor_filter": {
+    "min_node_stops": 1,
+    "description": "Se incluyen los viajes que pasan por el cambiador entre dos paradas de las líneas vecinas, en ambos sentidos. Ningún tren tiene aquí parada comercial."
+  },
+  "stop_mappings": {
+    "15100": {
+      "exits": [
+        "bif-estadio-municipal"
+      ],
+      "via": [
+        {
+          "line": "lav-valladolid-leon",
+          "node": "bif-estadio-municipal"
+        }
+      ]
+    },
+    "20005": {
+      "exits": [
+        "bif-clasificacion"
+      ],
+      "via": [
+        {
+          "line": "palencia-leon",
+          "node": "bif-clasificacion"
+        },
+        {
+          "line": "enlace-quintana-raneros",
+          "node": "bif-quintana",
+          "external_exit": "quintana-raneros"
+        }
+      ]
+    },
+    "20100": {
+      "exits": [
+        "bif-clasificacion"
+      ],
+      "via": [
+        {
+          "line": "palencia-leon",
+          "node": "bif-clasificacion"
+        },
+        {
+          "line": "enlace-quintana-raneros",
+          "node": "bif-quintana",
+          "external_exit": "quintana-raneros"
+        }
+      ]
+    }
+  },
+  "route_overrides": [
+    {
+      "id": "clasificacion-veguellina",
+      "description": "Los trenes de Galicia y Ponferrada que continúan por la alta velocidad entran en León por Clasificación. La inversión en la estación separa las dos pasadas por la bifurcación del Estadio Municipal.",
+      "consecutive_stop_ids": [
+        "15100",
+        "20005"
+      ],
+      "from_stop_id": "15100",
+      "to_stop_id": "20005",
+      "train_numbers": [
+        "04088",
+        "04179",
+        "37088",
+        "37179",
+        "37188"
+      ]
+    },
+    {
+      "id": "clasificacion-astorga",
+      "description": "Los trenes de Galicia y Ponferrada que continúan por la alta velocidad entran en León por Clasificación. La inversión en la estación separa las dos pasadas por la bifurcación del Estadio Municipal.",
+      "consecutive_stop_ids": [
+        "15100",
+        "20100"
+      ],
+      "from_stop_id": "15100",
+      "to_stop_id": "20100",
+      "train_numbers": [
+        "00621",
+        "00622",
+        "37621",
+        "37722"
+      ]
+    }
+  ]
+}

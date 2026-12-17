@@ -1,0 +1,332 @@
+{
+  "line": {
+    "zone": "castilla-y-leon",
+    "mode": "ferrocarril",
+    "infrastructure_manager": "adif",
+    "tracks": 1,
+    "verification_source_id": "adif-dependencias-enlaces-leon",
+    "id": "enlace-cambiador-vilecha",
+    "name": "Enlace del cambiador de Vilecha",
+    "short_name": "186 y 184",
+    "link_of": "lav-valladolid-leon",
+    "sort_order": 94,
+    "description": "Los trenes de alta velocidad hacia Asturias pasan aquí al ancho ibérico antes de llegar a León. Así pueden parar en la estación y seguir hacia La Robla sin invertir la marcha. En dirección a Madrid hacen el cambio de ancho al salir de León.",
+    "geometry_source": {
+      "source_id": "osm-nudo-leon-504299529",
+      "parts": [
+        {
+          "source_id": "osm-nudo-leon-504299529",
+          "file": "raw/osm/via_504299529_cambiadores_leon_2026-12-17.json",
+          "way_id": 504299529,
+          "from": [
+            -5.5700343,
+            42.5381598
+          ],
+          "to": [
+            -5.5726247,
+            42.5432316
+          ]
+        },
+        {
+          "source_id": "osm-nudo-leon-543127824",
+          "file": "raw/osm/via_543127824_cambiadores_leon_2026-12-17.json",
+          "way_id": 543127824,
+          "from": [
+            -5.5726247,
+            42.5432316
+          ],
+          "to": [
+            -5.5726558,
+            42.5432985
+          ]
+        },
+        {
+          "source_id": "osm-nudo-leon-543127823",
+          "file": "raw/osm/via_543127823_cambiadores_leon_2026-12-17.json",
+          "way_id": 543127823,
+          "from": [
+            -5.5726558,
+            42.5432985
+          ],
+          "to": [
+            -5.5726909,
+            42.5433964
+          ]
+        },
+        {
+          "source_id": "osm-nudo-leon-504299528",
+          "file": "raw/osm/via_504299528_cambiadores_leon_2026-12-17.json",
+          "way_id": 504299528,
+          "from": [
+            -5.5726909,
+            42.5433964
+          ],
+          "to": [
+            -5.5751059,
+            42.5481908
+          ]
+        }
+      ]
+    },
+    "link_towards": "bif-vilecha"
+  },
+  "nodes": [
+    {
+      "id": "aguja-cambiador-vilecha",
+      "name": "Aguja de Vilecha",
+      "kind": "bifurcacion",
+      "position": {
+        "lon": -5.5700343,
+        "lat": 42.5381598
+      },
+      "rank": "secundario",
+      "adif_code": "A0823",
+      "shared": true,
+      "anchor_geometry": true
+    },
+    {
+      "id": "cambiador-vilecha",
+      "name": "Cambiador de Vilecha",
+      "kind": "cambiador",
+      "position": {
+        "lon": -5.572665075339,
+        "lat": 42.543260866713
+      },
+      "source_id": "adif-dependencias-enlaces-leon",
+      "rank": "principal",
+      "description": "Los trenes de alta velocidad hacia Asturias pasan aquí al ancho ibérico antes de llegar a León. Así pueden parar en la estación y seguir hacia La Robla sin invertir la marcha. En dirección a Madrid hacen el cambio de ancho al salir de León.",
+      "adif_code": "08205"
+    },
+    {
+      "id": "aguja-iberica-vilecha",
+      "name": "Aguja de la vía ibérica de Vilecha",
+      "kind": "bifurcacion",
+      "position": {
+        "lon": -5.5751059,
+        "lat": 42.5481908
+      },
+      "rank": "secundario",
+      "shared": true,
+      "anchor_geometry": true
+    }
+  ],
+  "attribute_sections": [
+    {
+      "attribute": "tracks",
+      "value": 1,
+      "from_node": "aguja-cambiador-vilecha",
+      "to_node": "aguja-iberica-vilecha",
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-17",
+      "note": "Vía única en cada uno de los tramos del enlace según el catálogo de Adif."
+    },
+    {
+      "attribute": "mando",
+      "value": "sin_dato_publicado",
+      "from_node": "aguja-cambiador-vilecha",
+      "to_node": "aguja-iberica-vilecha",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "El mapa 4 no permite distinguir el sistema de cada ramal dentro del nudo de León."
+    },
+    {
+      "attribute": "bloqueo",
+      "value": "sin_dato_publicado",
+      "from_node": "aguja-cambiador-vilecha",
+      "to_node": "aguja-iberica-vilecha",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "El mapa 4 no permite distinguir el sistema de cada ramal dentro del nudo de León."
+    },
+    {
+      "attribute": "gauge",
+      "value": "estandar",
+      "from_node": "aguja-cambiador-vilecha",
+      "to_node": "cambiador-vilecha",
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-17",
+      "note": "El punto de cambio de ancho corresponde a la dependencia 08205 de Adif."
+    },
+    {
+      "attribute": "electrification",
+      "value": "25 kV 50 Hz",
+      "from_node": "aguja-cambiador-vilecha",
+      "to_node": "cambiador-vilecha",
+      "source_id": "adif-av-declaracion-red-2026-cambiadores-leon",
+      "checked_on": "2026-12-17",
+      "note": "Tensión de la catenaria de acceso según la tabla de anchos y electrificación. El cambio de sistema se representa en el cambiador."
+    },
+    {
+      "attribute": "proteccion_tren",
+      "value": "ertms_n2_asfa",
+      "from_node": "aguja-cambiador-vilecha",
+      "to_node": "cambiador-vilecha",
+      "source_id": "osm-nudo-leon-504299529",
+      "checked_on": "2026-12-17",
+      "note": "En las dos vías del acceso constan ASFA y ETCS de nivel 2."
+    },
+    {
+      "attribute": "gauge",
+      "value": "iberico",
+      "from_node": "cambiador-vilecha",
+      "to_node": "aguja-iberica-vilecha",
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-17",
+      "note": "El punto de cambio de ancho corresponde a la dependencia 08205 de Adif."
+    },
+    {
+      "attribute": "electrification",
+      "value": "3 kV CC",
+      "from_node": "cambiador-vilecha",
+      "to_node": "aguja-iberica-vilecha",
+      "source_id": "adif-declaracion-red-2026-cambiadores-leon",
+      "checked_on": "2026-12-17",
+      "note": "Tensión de la catenaria de acceso según la tabla de anchos y electrificación. El cambio de sistema se representa en el cambiador."
+    },
+    {
+      "attribute": "proteccion_tren",
+      "value": "ertms_n2_asfa",
+      "from_node": "cambiador-vilecha",
+      "to_node": "aguja-iberica-vilecha",
+      "source_id": "osm-nudo-leon-504299528",
+      "checked_on": "2026-12-17",
+      "note": "En las dos vías del acceso constan ASFA y ETCS de nivel 2."
+    }
+  ],
+  "operators": [
+    {
+      "id": "adif",
+      "name": "Adif / Adif Alta Velocidad",
+      "role": "administrador_infraestructura",
+      "source_id": "adif-mapa-red"
+    },
+    {
+      "id": "renfe",
+      "name": "Renfe Viajeros",
+      "role": "operador",
+      "source_id": "renfe-gtfs-av-ld-md"
+    }
+  ],
+  "corridor_filter": {
+    "min_node_stops": 1,
+    "description": "Se incluyen los viajes que pasan por el cambiador entre dos paradas de las líneas vecinas, en ambos sentidos. Ningún tren tiene aquí parada comercial."
+  },
+  "stop_mappings": {
+    "15100": {
+      "exits": [
+        "aguja-iberica-vilecha"
+      ],
+      "via": [
+        {
+          "line": "palencia-leon",
+          "node": "aguja-iberica-vilecha"
+        }
+      ]
+    },
+    "14100": {
+      "exits": [
+        "aguja-cambiador-vilecha"
+      ],
+      "via": [
+        {
+          "line": "lav-valladolid-leon",
+          "node": "aguja-cambiador-vilecha"
+        }
+      ]
+    },
+    "10600": {
+      "exits": [
+        "aguja-cambiador-vilecha"
+      ],
+      "via": [
+        {
+          "line": "lav-valladolid-leon",
+          "node": "aguja-cambiador-vilecha"
+        }
+      ]
+    },
+    "17000": {
+      "exits": [
+        "aguja-cambiador-vilecha"
+      ],
+      "via": [
+        {
+          "line": "lav-valladolid-leon",
+          "node": "aguja-cambiador-vilecha"
+        },
+        {
+          "line": "lav-madrid-valladolid",
+          "node": "valladolid-campo-grande"
+        }
+      ]
+    }
+  },
+  "route_overrides": [
+    {
+      "id": "por-vilecha-14100-15122",
+      "description": "Trenes entre la alta velocidad y Asturias. El cambio de ancho se hace por Vilecha antes de la parada en León hacia el norte y después de esa parada hacia el sur.",
+      "consecutive_stop_ids": [
+        "14100",
+        "15100",
+        "15122"
+      ],
+      "from_stop_id": "14100",
+      "to_stop_id": "15100"
+    },
+    {
+      "id": "por-vilecha-14100-15203",
+      "description": "Trenes entre la alta velocidad y Asturias. El cambio de ancho se hace por Vilecha antes de la parada en León hacia el norte y después de esa parada hacia el sur.",
+      "consecutive_stop_ids": [
+        "14100",
+        "15100",
+        "15203"
+      ],
+      "from_stop_id": "14100",
+      "to_stop_id": "15100"
+    },
+    {
+      "id": "por-vilecha-14100-15211",
+      "description": "Trenes entre la alta velocidad y Asturias. El cambio de ancho se hace por Vilecha antes de la parada en León hacia el norte y después de esa parada hacia el sur.",
+      "consecutive_stop_ids": [
+        "14100",
+        "15100",
+        "15211"
+      ],
+      "from_stop_id": "14100",
+      "to_stop_id": "15100"
+    },
+    {
+      "id": "por-vilecha-10600-15211",
+      "description": "Trenes entre la alta velocidad y Asturias. El cambio de ancho se hace por Vilecha antes de la parada en León hacia el norte y después de esa parada hacia el sur.",
+      "consecutive_stop_ids": [
+        "10600",
+        "15100",
+        "15211"
+      ],
+      "from_stop_id": "10600",
+      "to_stop_id": "15100"
+    },
+    {
+      "id": "por-vilecha-10600-15203",
+      "description": "Trenes entre la alta velocidad y Asturias. El cambio de ancho se hace por Vilecha antes de la parada en León hacia el norte y después de esa parada hacia el sur.",
+      "consecutive_stop_ids": [
+        "10600",
+        "15100",
+        "15203"
+      ],
+      "from_stop_id": "10600",
+      "to_stop_id": "15100"
+    },
+    {
+      "id": "por-vilecha-17000-15211",
+      "description": "Trenes entre la alta velocidad y Asturias. El cambio de ancho se hace por Vilecha antes de la parada en León hacia el norte y después de esa parada hacia el sur.",
+      "consecutive_stop_ids": [
+        "17000",
+        "15100",
+        "15211"
+      ],
+      "from_stop_id": "17000",
+      "to_stop_id": "15100"
+    }
+  ]
+}

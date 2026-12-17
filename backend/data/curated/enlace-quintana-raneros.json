@@ -1,0 +1,570 @@
+{
+  "line": {
+    "zone": "castilla-y-leon",
+    "mode": "ferrocarril",
+    "infrastructure_manager": "adif",
+    "tracks": 1,
+    "verification_source_id": "adif-dependencias-enlaces-leon",
+    "id": "enlace-quintana-raneros",
+    "name": "Enlace de León a Quintana-Raneros",
+    "short_name": "838, 836 y 800",
+    "sort_order": 96,
+    "link_of": "palencia-leon",
+    "link_towards": "bif-clasificacion",
+    "gauge_mm": 1668,
+    "electrification": "3 kV CC",
+    "max_speed_kmh": 155,
+    "geometry_source": {
+      "source_id": "osm-nudo-leon-61887364",
+      "parts": [
+        {
+          "source_id": "osm-nudo-leon-61887364",
+          "file": "raw/osm/via_61887364_quintana_2026-12-17.json",
+          "way_id": 61887364,
+          "from": [
+            -5.5804553,
+            42.5637974
+          ],
+          "to": [
+            -5.5811274,
+            42.5594463
+          ]
+        },
+        {
+          "source_id": "osm-nudo-leon-61887378",
+          "file": "raw/osm/via_61887378_quintana_2026-12-17.json",
+          "way_id": 61887378,
+          "from": [
+            -5.5811274,
+            42.5594463
+          ],
+          "to": [
+            -5.583294,
+            42.5573752
+          ]
+        },
+        {
+          "source_id": "osm-nudo-leon-61887400",
+          "file": "raw/osm/via_61887400_quintana_2026-12-17.json",
+          "way_id": 61887400,
+          "from": [
+            -5.583294,
+            42.5573752
+          ],
+          "to": [
+            -5.5841231,
+            42.5570841
+          ]
+        },
+        {
+          "source_id": "osm-nudo-leon-61887367",
+          "file": "raw/osm/via_61887367_quintana_2026-12-17.json",
+          "way_id": 61887367,
+          "from": [
+            -5.5841231,
+            42.5570841
+          ],
+          "to": [
+            -5.5854574,
+            42.5566299
+          ]
+        },
+        {
+          "source_id": "osm-nudo-leon-61887380",
+          "file": "raw/osm/via_61887380_quintana_2026-12-17.json",
+          "way_id": 61887380,
+          "from": [
+            -5.5854574,
+            42.5566299
+          ],
+          "to": [
+            -5.5892072,
+            42.5549737
+          ]
+        },
+        {
+          "source_id": "osm-nudo-leon-207151921",
+          "file": "raw/osm/via_207151921_quintana_2026-12-17.json",
+          "way_id": 207151921,
+          "from": [
+            -5.5892072,
+            42.5549737
+          ],
+          "to": [
+            -5.5895975,
+            42.5546748
+          ]
+        },
+        {
+          "source_id": "osm-nudo-leon-732589960",
+          "file": "raw/osm/via_732589960_quintana_2026-12-17.json",
+          "way_id": 732589960,
+          "from": [
+            -5.5895975,
+            42.5546748
+          ],
+          "to": [
+            -5.5900964,
+            42.5543487
+          ]
+        },
+        {
+          "source_id": "osm-nudo-leon-207151922",
+          "file": "raw/osm/via_207151922_quintana_2026-12-17.json",
+          "way_id": 207151922,
+          "from": [
+            -5.5900964,
+            42.5543487
+          ],
+          "to": [
+            -5.5976387,
+            42.554524
+          ]
+        },
+        {
+          "source_id": "osm-nudo-leon-81371008",
+          "file": "raw/osm/via_81371008_quintana_2026-12-17.json",
+          "way_id": 81371008,
+          "from": [
+            -5.5976387,
+            42.554524
+          ],
+          "to": [
+            -5.5979849,
+            42.554712
+          ]
+        },
+        {
+          "source_id": "osm-nudo-leon-81371007",
+          "file": "raw/osm/via_81371007_quintana_2026-12-17.json",
+          "way_id": 81371007,
+          "from": [
+            -5.5979849,
+            42.554712
+          ],
+          "to": [
+            -5.605428,
+            42.5567011
+          ]
+        },
+        {
+          "source_id": "osm-nudo-leon-199548594",
+          "file": "raw/osm/via_199548594_quintana_2026-12-17.json",
+          "way_id": 199548594,
+          "from": [
+            -5.605428,
+            42.5567011
+          ],
+          "to": [
+            -5.6379358916914,
+            42.5501380368009
+          ],
+          "trim": true
+        }
+      ]
+    },
+    "description": "Los trenes hacia Astorga, Ponferrada y Galicia salen de León hacia el sur. En la bifurcación de Quintana toman el ramal que gira hacia el oeste y enlaza con la línea 800. Los regionales paran en Quintana-Raneros. Los trenes de alta velocidad siguen sin detenerse."
+  },
+  "nodes": [
+    {
+      "id": "bif-quintana",
+      "name": "Bif. Quintana",
+      "kind": "bifurcacion",
+      "position": {
+        "lon": -5.5804553,
+        "lat": 42.5637974
+      },
+      "rank": "secundario",
+      "adif_code": "B1509",
+      "shared": true,
+      "anchor_geometry": true
+    },
+    {
+      "id": "rio-bernesga",
+      "name": "Río Bernesga",
+      "kind": "bifurcacion",
+      "position": {
+        "lon": -5.5896324427808,
+        "lat": 42.5546755297686
+      },
+      "source_id": "adif-dependencias-enlaces-leon",
+      "rank": "secundario",
+      "description": "Aquí la vía procedente de Quintana se une a la que sigue hacia la línea de Galicia.",
+      "adif_code": "15019"
+    },
+    {
+      "id": "bif-leon",
+      "name": "Bif. León",
+      "kind": "bifurcacion",
+      "position": {
+        "lon": -5.605428,
+        "lat": 42.5567011
+      },
+      "source_id": "osm-nudo-leon-81371007",
+      "rank": "secundario",
+      "description": "El ramal se incorpora a la línea 800 en dirección a Astorga. La primera parada de los regionales es Quintana-Raneros.",
+      "adif_code": "B1506"
+    },
+    {
+      "id": "quintana-raneros",
+      "name": "Quintana-Raneros",
+      "kind": "estacion",
+      "position": {
+        "lon": -5.6379358916914,
+        "lat": 42.5501380368009
+      },
+      "source_id": "adif-dependencias-enlaces-leon",
+      "rank": "principal",
+      "description": "Es la primera parada al oeste de León de los regionales que se detienen aquí camino de Ponferrada. Hay otros trenes que siguen directamente hasta Veguellina o Astorga.",
+      "adif_code": "20002"
+    }
+  ],
+  "attribute_sections": [
+    {
+      "attribute": "tracks",
+      "value": 1,
+      "from_node": "bif-quintana",
+      "to_node": "quintana-raneros",
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-17",
+      "note": "Vía única en cada uno de los tramos del enlace según el catálogo de Adif."
+    },
+    {
+      "attribute": "mando",
+      "value": "sin_dato_publicado",
+      "from_node": "bif-quintana",
+      "to_node": "quintana-raneros",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "El mapa 4 no permite distinguir el sistema de cada ramal dentro del nudo de León."
+    },
+    {
+      "attribute": "bloqueo",
+      "value": "sin_dato_publicado",
+      "from_node": "bif-quintana",
+      "to_node": "quintana-raneros",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "El mapa 4 no permite distinguir el sistema de cada ramal dentro del nudo de León."
+    },
+    {
+      "attribute": "gauge",
+      "value": "iberico",
+      "from_node": "bif-quintana",
+      "to_node": "quintana-raneros",
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-17",
+      "note": "Las vías 838, 836 y 800 son de ancho ibérico."
+    },
+    {
+      "attribute": "electrification",
+      "value": "3 kV CC",
+      "from_node": "bif-quintana",
+      "to_node": "quintana-raneros",
+      "source_id": "osm-nudo-leon-61887364",
+      "checked_on": "2026-12-17",
+      "note": "Los once tramos de vía del ramal y su prolongación por la línea 800 comparten esta tensión."
+    },
+    {
+      "attribute": "proteccion_tren",
+      "value": "asfa",
+      "from_node": "bif-quintana",
+      "to_node": "quintana-raneros",
+      "source_id": "osm-nudo-leon-61887364",
+      "checked_on": "2026-12-17",
+      "note": "Las once vías del recorrido indican ASFA."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "value": 90,
+      "from_node": "bif-quintana",
+      "to_node": "bif-leon",
+      "source_id": "osm-nudo-leon-61887364",
+      "checked_on": "2026-12-17",
+      "note": "El límite de 90 km/h se mantiene en las diez vías hasta la bifurcación de León."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "value": 155,
+      "from_node": "bif-leon",
+      "to_node": "quintana-raneros",
+      "source_id": "osm-nudo-leon-199548594",
+      "checked_on": "2026-12-17",
+      "note": "Máxima señalada en el tramo de la línea 800 desde la bifurcación a Quintana-Raneros."
+    }
+  ],
+  "operators": [
+    {
+      "id": "adif",
+      "name": "Adif / Adif Alta Velocidad",
+      "role": "administrador_infraestructura",
+      "source_id": "adif-mapa-red"
+    },
+    {
+      "id": "renfe",
+      "name": "Renfe Viajeros",
+      "role": "operador",
+      "source_id": "renfe-gtfs-av-ld-md"
+    }
+  ],
+  "connections": [
+    {
+      "id": "conv-leon-galicia",
+      "node_id": "quintana-raneros",
+      "name": "Línea convencional León – A Coruña",
+      "towards": "Astorga, Ponferrada y Galicia",
+      "status": "no_cargada",
+      "sketch": [
+        [
+          -5.6379358916914,
+          42.5501380368009
+        ],
+        [
+          -5.88756,
+          42.4335
+        ],
+        [
+          -6.047212,
+          42.459489
+        ]
+      ]
+    }
+  ],
+  "corridor_filter": {
+    "min_node_stops": 1,
+    "description": "Se parte de las secuencias consecutivas entre León y la primera parada hacia Ponferrada. La estación de Quintana-Raneros no tiene parada en los servicios rápidos."
+  },
+  "stop_mappings": {
+    "20002": {
+      "node": "quintana-raneros"
+    },
+    "15100": {
+      "exits": [
+        "bif-quintana"
+      ],
+      "via": [
+        {
+          "line": "palencia-leon",
+          "node": "bif-quintana"
+        }
+      ]
+    },
+    "20005": {
+      "exits": [
+        "quintana-raneros"
+      ]
+    },
+    "20100": {
+      "exits": [
+        "quintana-raneros"
+      ]
+    },
+    "20102": {
+      "exits": [
+        "quintana-raneros"
+      ]
+    },
+    "20104": {
+      "exits": [
+        "quintana-raneros"
+      ]
+    },
+    "20109": {
+      "exits": [
+        "quintana-raneros"
+      ]
+    },
+    "20111": {
+      "exits": [
+        "quintana-raneros"
+      ]
+    },
+    "20113": {
+      "exits": [
+        "quintana-raneros"
+      ]
+    },
+    "20200": {
+      "exits": [
+        "quintana-raneros"
+      ]
+    },
+    "20211": {
+      "exits": [
+        "quintana-raneros"
+      ]
+    },
+    "20213": {
+      "exits": [
+        "quintana-raneros"
+      ]
+    },
+    "20216": {
+      "exits": [
+        "quintana-raneros"
+      ]
+    },
+    "20300": {
+      "exits": [
+        "quintana-raneros"
+      ]
+    },
+    "22100": {
+      "exits": [
+        "quintana-raneros"
+      ]
+    },
+    "23004": {
+      "exits": [
+        "quintana-raneros"
+      ]
+    },
+    "23008": {
+      "exits": [
+        "quintana-raneros"
+      ]
+    },
+    "31400": {
+      "exits": [
+        "quintana-raneros"
+      ]
+    },
+    "08223": {
+      "exits": [
+        "quintana-raneros"
+      ]
+    },
+    "20006": {
+      "exits": [
+        "quintana-raneros"
+      ]
+    },
+    "20007": {
+      "exits": [
+        "quintana-raneros"
+      ]
+    },
+    "20008": {
+      "exits": [
+        "quintana-raneros"
+      ]
+    },
+    "20103": {
+      "exits": [
+        "quintana-raneros"
+      ]
+    },
+    "20106": {
+      "exits": [
+        "quintana-raneros"
+      ]
+    }
+  },
+  "route_overrides": [
+    {
+      "id": "clasificacion-veguellina",
+      "description": "Los trenes de Galicia y Ponferrada que continúan por la alta velocidad entran en León por Clasificación. La inversión en la estación separa las dos pasadas por la bifurcación del Estadio Municipal.",
+      "consecutive_stop_ids": [
+        "15100",
+        "20005"
+      ],
+      "from_stop_id": "15100",
+      "to_stop_id": "20005",
+      "stop_mappings": {
+        "15100": {
+          "exits": [
+            "bif-quintana"
+          ],
+          "via": [
+            {
+              "line": "palencia-leon",
+              "node": "bif-quintana"
+            },
+            {
+              "line": "enlace-cambiador-clasificacion",
+              "node": "bif-clasificacion"
+            },
+            {
+              "line": "lav-valladolid-leon",
+              "node": "bif-estadio-municipal"
+            }
+          ]
+        }
+      },
+      "train_numbers": [
+        "04088",
+        "04179",
+        "37088",
+        "37179",
+        "37188"
+      ]
+    },
+    {
+      "id": "clasificacion-astorga",
+      "description": "Los trenes de Galicia y Ponferrada que continúan por la alta velocidad entran en León por Clasificación. La inversión en la estación separa las dos pasadas por la bifurcación del Estadio Municipal.",
+      "consecutive_stop_ids": [
+        "15100",
+        "20100"
+      ],
+      "from_stop_id": "15100",
+      "to_stop_id": "20100",
+      "stop_mappings": {
+        "15100": {
+          "exits": [
+            "bif-quintana"
+          ],
+          "via": [
+            {
+              "line": "palencia-leon",
+              "node": "bif-quintana"
+            },
+            {
+              "line": "enlace-cambiador-clasificacion",
+              "node": "bif-clasificacion"
+            },
+            {
+              "line": "lav-valladolid-leon",
+              "node": "bif-estadio-municipal"
+            }
+          ]
+        }
+      },
+      "train_numbers": [
+        "00621",
+        "00622",
+        "37621",
+        "37722"
+      ]
+    },
+    {
+      "id": "regional-raneros",
+      "description": "Los regionales entre León y Ponferrada entran por la vía ibérica de Quintana. El que sigue a Valladolid invierte la marcha en León y vuelve por esta vía hasta la bifurcación.",
+      "consecutive_stop_ids": [
+        "15100",
+        "20002"
+      ],
+      "from_stop_id": "15100",
+      "to_stop_id": "20002",
+      "train_numbers": [
+        "12600",
+        "12601",
+        "12602",
+        "12603",
+        "12613"
+      ]
+    },
+    {
+      "id": "regional-veguellina",
+      "description": "Los regionales entre León y Ponferrada entran por la vía ibérica de Quintana. El que sigue a Valladolid invierte la marcha en León y vuelve por esta vía hasta la bifurcación.",
+      "consecutive_stop_ids": [
+        "15100",
+        "20005"
+      ],
+      "from_stop_id": "15100",
+      "to_stop_id": "20005",
+      "train_numbers": [
+        "12604"
+      ]
+    }
+  ]
+}

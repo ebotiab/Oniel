@@ -306,6 +306,7 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
     }
     trips += 48  # regionales por Venta de Baños que aún no recorrían una línea cargada
     trips += 4  # dos variantes por sentido de los regionales de Palencia a León
+    trips += 11 + 3  # cinco regionales por Quintana y el 37188
     assert gtfs1["lines"]["logrono-miranda"]["trips"] == 40
     # Con las dos de Galicia entran 293: los Avant de Ourense a Santiago y A Coruña y los
     # regionales de A Coruña a Vigo. Los de Madrid ya estaban en la línea de Olmedo a Ourense
@@ -401,7 +402,10 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
         ("ramal-magaz", 59, 16, {"estimado": 73}),
         ("enlace-cambiador-villamuriel", 45, 10, {"estimado": 180}),
         ("enlace-cambiador-burgos", 99, 19, {"estimado": 396}),
-        ("palencia-leon", 46, 9, {"estimado": 706, "publicado": 122}),
+        ("palencia-leon", 204, 40, {"estimado": 1364, "publicado": 122}),
+        ("enlace-cambiador-vilecha", 108, 17, {"estimado": 216}),
+        ("enlace-cambiador-clasificacion", 39, 9, {"estimado": 78}),
+        ("enlace-quintana-raneros", 53, 15, {"estimado": 159}),
     ):
         norte = gtfs1["lines"][linea]
         assert (norte["trips"], norte["train_numbers"], norte["passes"]) == (viajes, numeros, pasos)
@@ -439,13 +443,20 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
     assert gtfs1["lines"][MONFRAGUE_CACERES]["passes"] == {"estimado": 26, "publicado": 26}
     assert gtfs1["lines"][RAMAL_MERIDA]["route_overrides"] == {}
     assert gtfs1["lines"][MONFRAGUE_CACERES]["route_overrides"] == {}
-    assert gtfs1["lines"][LAV_LEON]["trips"] == 381
-    assert gtfs1["lines"][LAV_LEON]["passes"] == {"estimado": 2578}
+    assert gtfs1["lines"][LAV_LEON]["trips"] == 390
+    assert gtfs1["lines"][LAV_LEON]["passes"] == {"estimado": 2807}
     assert gtfs1["lines"][LAV_LEON]["route_overrides"] == {
         "burgos-palencia-leon": 6,
+        "por-vilecha-10600-15211": 8,
+        "por-vilecha-14100-15122": 51,
         "villamuriel-aguilar": 28,
+        "por-vilecha-14100-15203": 21,
+        "por-vilecha-14100-15211": 12,
         "villamuriel-reinosa": 17,
-        "madrid-leon-sin-parada": 4,
+        "por-vilecha-17000-15211": 4,
+        "por-vilecha-10600-15203": 12,
+        "clasificacion-veguellina": 3,
+        "clasificacion-astorga": 6,
     }
     assert gtfs1["lines"][LAV_VALENCIA]["route_overrides"] == {
         "madrid-valencia-sin-parada": 62,
@@ -666,6 +677,7 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
         + 1  # línea 130 entre Palencia y León
         + 1  # cambiador de Villamuriel
         + 1  # cambiador de Burgos
+        + 3  # los cambiadores de León y el enlace de Quintana
         + 1  # Guadalajara a Casetas
         + 1  # Madrid a Guadalajara
     )
@@ -750,6 +762,7 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
         + 18  # Palencia a León por Sahagún
         + 6  # cuatro del cambiador y dos agujas en la 084
         + 5  # acceso al cambiador de Burgos y aguja en la 100
+        + 10  # tres agujas y siete tramos de enlace en León
         + 35  # Guadalajara a Casetas por el valle del Jalón
         + 6  # Chamartín a Guadalajara por la vía de contorno
     )
@@ -762,8 +775,8 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
     renfe_passes += (2051 + 582) + (2247 + 134) + 344 + (26 + 26)
     renfe_passes += 3409  # la de Madrid a Valladolid, todos estimados
     renfe_passes += 91  # el enlace de Monforte del Cid
-    renfe_passes += 2578  # la de Valladolid a León, todos estimados
-    renfe_passes += 706 + 122  # la 130 de Palencia a León
+    renfe_passes += 2807  # la de Valladolid a León, todos estimados
+    renfe_passes += 1364 + 122  # la 130 de Palencia a León
     renfe_passes += (
         (1180 + 467) + 651 + 73 + 180
     )  # Valladolid – Burgos, Venta de Baños – Palencia y Magaz
@@ -776,6 +789,7 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
     # Las otras 22 también pasan por el tramo compartido desde la aguja hasta Miranda.
     renfe_passes += 40 - 18
     renfe_passes += 396  # acceso al cambiador de Burgos
+    renfe_passes += 216 + 78 + 159  # Vilecha, Clasificación y Quintana
     renfe_passes += 40 + 40  # Haro: un paso publicado y otro estimado por variante
     renfe_passes += 854 + 288  # Ourense–Santiago, incluido el tramo común hasta la aguja de Conxo
     renfe_passes += 2  # los dos pasos de la 842 acreditados el 17 de noviembre
@@ -1044,6 +1058,7 @@ async def test_network_endpoint(client: httpx.AsyncClient) -> None:
         + 18  # Palencia a León por Sahagún
         + 6  # cuatro del cambiador y dos agujas en la 084
         + 5  # acceso al cambiador de Burgos y aguja en la 100
+        + 10  # tres agujas y siete tramos de enlace en León
         + 35  # Guadalajara a Casetas por el valle del Jalón
         + 6  # Chamartín a Guadalajara por la vía de contorno
     )
@@ -1111,6 +1126,9 @@ async def test_network_endpoint(client: httpx.AsyncClient) -> None:
         "palencia-leon",
         "enlace-cambiador-villamuriel",
         "enlace-cambiador-burgos",
+        "enlace-cambiador-vilecha",
+        "enlace-cambiador-clasificacion",
+        "enlace-quintana-raneros",
         "guadalajara-casetas",
         "pamplona-altsasu",
         "enlace-altsasu-vitoria",
@@ -1168,6 +1186,9 @@ async def test_network_endpoint(client: httpx.AsyncClient) -> None:
     assert sum(1 for s in single if s["line_id"] == "palencia-leon") == 4
     assert sum(1 for s in single if s["line_id"] == "enlace-cambiador-villamuriel") == 4
     assert sum(1 for s in single if s["line_id"] == "enlace-cambiador-burgos") == 4
+    assert sum(1 for s in single if s["line_id"] == "enlace-cambiador-vilecha") == 2
+    assert sum(1 for s in single if s["line_id"] == "enlace-cambiador-clasificacion") == 2
+    assert sum(1 for s in single if s["line_id"] == "enlace-quintana-raneros") == 3
     assert sum(1 for s in single if s["line_id"] == "guadalajara-casetas") == 7
     henares = [s for s in data["segments"] if s["line_id"] == "madrid-guadalajara"]
     assert [s["tracks"] for s in henares] == [2, 2, 2, 4, 4, 2]
@@ -1296,6 +1317,9 @@ async def test_network_endpoint(client: httpx.AsyncClient) -> None:
         "palencia-leon",
         "enlace-cambiador-villamuriel",
         "enlace-cambiador-burgos",
+        "enlace-cambiador-vilecha",
+        "enlace-cambiador-clasificacion",
+        "enlace-quintana-raneros",
     ]
     # Los accesos de Planetario y El Chaparral ya tienen vía propia en el índice.
     assert "conv-madrid-extremadura" not in connections
@@ -1445,6 +1469,7 @@ async def test_segments_carry_their_attributes_with_source_and_date(
         + 18  # Palencia a León por Sahagún
         + 6  # cuatro del cambiador y dos agujas en la 084
         + 5  # acceso al cambiador de Burgos y aguja en la 100
+        + 10  # tres agujas y siete tramos de enlace en León
         + 35  # Guadalajara a Casetas por el valle del Jalón
         + 6  # Chamartín a Guadalajara por la vía de contorno
     )
@@ -1475,7 +1500,18 @@ async def test_segments_carry_their_attributes_with_source_and_date(
     }
     assert Counter(norte_speed.values()) == {160: 15, 140: 2}
     sahagun_speed = {k: v for k, v in speed.items() if k.startswith("palencia-leon:")}
-    assert Counter(sahagun_speed.values()) == {160: 12, 120: 1, 90: 4}
+    assert Counter(sahagun_speed.values()) == {160: 12, 120: 1, 90: 5}
+    quintana = {k: v for k, v in speed.items() if k.startswith("enlace-quintana-raneros:")}
+    assert Counter(quintana.values()) == {90: 2, 155: 1}
+    leon_av = {
+        "enlace-cambiador-vilecha:aguja-cambiador-vilecha:cambiador-vilecha",
+        "enlace-cambiador-clasificacion:bif-estadio-municipal:cambiador-clasificacion",
+    }
+    leon_ib = {
+        "enlace-cambiador-vilecha:cambiador-vilecha:aguja-iberica-vilecha",
+        "enlace-cambiador-clasificacion:cambiador-clasificacion:bif-clasificacion",
+    }
+    assert not (leon_av | leon_ib).intersection(speed)
     anden = "palencia-leon:entrada-leon:leon"
     assert anden not in sahagun_speed
     aguja_av = {k for k in speed if k.startswith("enlace-cambiador-villamuriel:")}
@@ -1512,6 +1548,7 @@ async def test_segments_carry_their_attributes_with_source_and_date(
         and k not in soria_speed
         and k not in norte_speed
         and k not in sahagun_speed
+        and k not in quintana
         and k not in jalon_speed
         and k not in henares_speed
     } == {
@@ -1722,6 +1759,8 @@ async def test_segments_carry_their_attributes_with_source_and_date(
         salida_villamuriel: "3 kV CC",
         **dict.fromkeys(burgos_av, "25 kV 50 Hz"),
         **dict.fromkeys(burgos_ib, "3 kV CC"),
+        **dict.fromkeys(leon_av, "25 kV 50 Hz"),
+        **dict.fromkeys([*leon_ib, *quintana], "3 kV CC"),
         **dict.fromkeys(jalon_speed, "3 kV CC"),
         **dict.fromkeys(henares_speed, "3 kV CC"),
         f"{MEDITERRANEO}:cambiador-la-boella:camp-de-tarragona": "25 kV 50 Hz",
@@ -1757,6 +1796,8 @@ async def test_segments_carry_their_attributes_with_source_and_date(
     assert values[salida_villamuriel] == "iberico"
     assert {values[s] for s in burgos_av} == {"estandar"}
     assert {values[s] for s in burgos_ib} == {"iberico"}
+    assert {values[s] for s in leon_av} == {"estandar"}
+    assert {values[s] for s in leon_ib | set(quintana)} == {"iberico"}
     for segment_id in (
         *pasillo_speed,
         *segovia_speed,
@@ -1796,6 +1837,9 @@ async def test_segments_carry_their_attributes_with_source_and_date(
         salida_villamuriel,
         *burgos_av,
         *burgos_ib,
+        *leon_av,
+        *leon_ib,
+        *quintana,
         f"{LAV_GRANADA}:bif-riofrio:loja",
         f"{LAV_GRANADA}:loja:bif-tocon",
         f"{LAV_GRANADA}:bif-la-chana:granada",
@@ -2332,6 +2376,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
             + 5  # de Torralba a Soria
             + 9  # de Valladolid Universidad a Villaquirán
             + 10  # de Grijota a Palanquinos
+            + 1  # Quintana-Raneros
             + 32  # de Guadalajara a Grisén, sin repetir Calatayud ni Casetas
             + 1  # Alcalá de Henares
         )
@@ -2396,6 +2441,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
         + 2  # 17121 y 17136 entre Cercedilla y Segovia
         + 12  # regionales de Valladolid y Palencia
         + 2  # los 18214 y 18215
+        + 6  # cinco regionales por Quintana y el 37188 en el conjunto activo
     )
     assert {s["id"] for s in cov["sources"]} >= {
         "renfe-gtfs-av-ld-md",
@@ -2542,6 +2588,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
             + 2  # estaciones y límites de la línea 130 entre Palencia y León
             + 9  # dependencias y vías en Villamuriel y Soto de Cerrato
             + 6  # dependencias de Burgos y sus cinco vías de acceso
+            + 22  # León: dependencias, dos declaraciones de red y diecinueve vías
             + 4  # paradas del Jalón, dos relaciones y estudio de Transportes
             + 3  # dependencias y dos anejos del estudio de Hortaleza
         )
@@ -2703,6 +2750,9 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
         "palencia-leon",
         "enlace-cambiador-villamuriel",
         "enlace-cambiador-burgos",
+        "enlace-cambiador-vilecha",
+        "enlace-cambiador-clasificacion",
+        "enlace-quintana-raneros",
     ]
     # la cobertura dice de qué conjunto de datos salen las cifras y el día de referencia
     # un conjunto por fuente de horarios: el de Ouigo y el de Renfe
@@ -2822,6 +2872,9 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
         "palencia-leon": ["renfe"],
         "enlace-cambiador-villamuriel": ["renfe"],
         "enlace-cambiador-burgos": ["renfe"],
+        "enlace-cambiador-vilecha": ["renfe"],
+        "enlace-cambiador-clasificacion": ["renfe"],
+        "enlace-quintana-raneros": ["renfe"],
         "guadalajara-casetas": ["renfe"],
         "madrid-guadalajara": ["renfe"],
         "logrono-miranda": ["renfe"],
@@ -4048,6 +4101,9 @@ async def test_alternatives_count_the_trains_of_each_segment(client: httpx.Async
         "palencia-leon",
         "enlace-cambiador-villamuriel",
         "enlace-cambiador-burgos",
+        "enlace-cambiador-vilecha",
+        "enlace-cambiador-clasificacion",
+        "enlace-quintana-raneros",
     ]
     # ningún operador declarado se queda sin trenes: los de Iryo salen de una compilación no oficial
     assert out["missing_operator_ids"] == []
@@ -4221,6 +4277,9 @@ async def test_snapshot_parts_add_up_to_the_whole_network(
         "palencia-leon",
         "enlace-cambiador-villamuriel",
         "enlace-cambiador-burgos",
+        "enlace-cambiador-vilecha",
+        "enlace-cambiador-clasificacion",
+        "enlace-quintana-raneros",
     ]
     assert sorted(p.name for p in (tmp_path / "lines").iterdir()) == sorted(
         f"{line}.json" for line in result["lines"]

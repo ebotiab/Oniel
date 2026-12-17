@@ -135,6 +135,7 @@ async def test_import_all_skips_when_nothing_changed(capfire: CaptureLogfire) ->
             + 54  # viajes nuevos en el túnel de Zaragoza y la línea de Caspe
             + 48  # Valladolid – Venta de Baños y los dos accesos de Palencia
             + 4  # 18214 y 18215
+            + 14  # regionales por Quintana y 37188
         )
         assert first["gtfs"][0]["trips_imported"] == expected
         # misma huella: se salta sin tocar la base
@@ -162,9 +163,10 @@ async def test_import_all_skips_when_nothing_changed(capfire: CaptureLogfire) ->
         # Las 17 de Toledo a Albacete recorren dos tramos dos veces para parar en Atocha.
         # Los 14 regionales de Canfranc entran y salen por el acceso de Huesca.
         # Otros 14 repiten los dos tramos entre la aguja de Villalobón y Palencia.
+        # En León regresan por Estadio Municipal 30 viajes y por la 130 tres del 12602.
         assert (
             await conn.fetchval("SELECT count(*) FROM later_segment_passes")
-            == 244 + 4 * 2 + 17 + 17 * 2 + 14 + 14 * 2
+            == 244 + 4 * 2 + 17 + 17 * 2 + 14 + 14 * 2 + 30 + 3 * 3
         )
         assert sum(round_trips.values()) < 40 * len(SPECS)
         # y guardan lo mismo: los trenes, con sus días, sus paradas y sus pasos por tramo

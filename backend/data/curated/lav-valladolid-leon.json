@@ -15,7 +15,7 @@
     "reference_length_km": 166.141,
     "pk_origin_km": 179.309,
     "status": "disponible",
-    "description": "Sigue hacia el norte la línea de alta velocidad que llega de Madrid: sale de Valladolid, pasa por Palencia y acaba en León.\n\nSe abrió al público el 30 de septiembre de 2015. Por ella van los trenes de Madrid a Palencia, León, Asturias y Cantabria, y en su primer trecho, hasta Venta de Baños, también los de Burgos y el País Vasco.\n\nCerca de Venta de Baños sale la línea de alta velocidad a Burgos. En León los trenes de Asturias cambian de ancho de vía y siguen por la línea de León a Gijón, que cruza la cordillera por la variante de Pajares. En Palencia dejan la línea los trenes de Santander, que siguen por la línea convencional de Palencia a Santander, y en León, los de Ponferrada y Galicia: de estos últimos Oniel cuenta el paso por esta línea hasta el punto en que la dejan.\n\nLa plataforma se construyó para dos vías, pero en la mitad del recorrido solo hay una: a la salida de Valladolid, de Venta de Baños a pasado Palencia y en los últimos kilómetros antes de León. En los tramos de vía única los trenes de un sentido y de otro no pueden cruzarse.",
+    "description": "Sigue hacia el norte la línea de alta velocidad que llega de Madrid: sale de Valladolid, pasa por Palencia y acaba en León.\n\nSe abrió al público el 30 de septiembre de 2015. Por ella van los trenes de Madrid a Palencia, León, Asturias y Cantabria, y en su primer trecho, hasta Venta de Baños, también los de Burgos y el País Vasco.\n\nCerca de Venta de Baños sale la línea de alta velocidad a Burgos. Los trenes de Asturias pasan por el cambiador de Vilecha antes de llegar a León y siguen por la variante de Pajares. Los que van hacia Ponferrada entran en León en ancho estándar, invierten la marcha y pasan por el cambiador de Clasificación. Los trenes de Santander dejan la alta velocidad al sur de Palencia y cambian de ancho en Villamuriel.\n\nLa plataforma se construyó para dos vías, pero en la mitad del recorrido solo hay una: a la salida de Valladolid, de Venta de Baños a pasado Palencia y en los últimos kilómetros antes de León. En los tramos de vía única los trenes de un sentido y de otro no pueden cruzarse.",
     "geometry_source": {
       "source_id": "osm-relation-5546933",
       "parts": [
@@ -188,7 +188,43 @@
         "lat": 42.5332466
       },
       "reference_pk_km": 338.245,
-      "description": "Punto a unos siete kilómetros de León donde la línea pasa de una vía a dos. De aquí sale además el acceso al cambiador de ancho de Vilecha, por el que un tren puede pasar a la línea convencional sin entrar en la estación de León."
+      "description": "Hacia León, la línea de alta velocidad pasa de una a dos vías. Más adelante sale el acceso al cambiador de Vilecha."
+    },
+    {
+      "id": "aguja-cambiador-vilecha",
+      "name": "Aguja de Vilecha",
+      "kind": "bifurcacion",
+      "position": {
+        "lon": -5.5700343,
+        "lat": 42.5381598
+      },
+      "source_id": "osm-nudo-leon-504299529",
+      "rank": "secundario",
+      "description": "Hacia el norte, los trenes de Asturias dejan aquí la alta velocidad para pasar por el cambiador antes de entrar en León.",
+      "adif_code": "A0823"
+    },
+    {
+      "id": "bif-estadio-municipal",
+      "name": "Bif. Estadio Municipal",
+      "kind": "bifurcacion",
+      "position": {
+        "lon": -5.5793164,
+        "lat": 42.5851789
+      },
+      "source_id": "osm-nudo-leon-610526639",
+      "rank": "secundario",
+      "description": "Los trenes que llegan de Palencia por la alta velocidad y siguen hacia Ponferrada entran en León. Invierten allí la marcha y pasan de nuevo por esta aguja para tomar la vía del cambiador de Clasificación.",
+      "adif_code": "B0824",
+      "details": {
+        "reversal_pairs": [
+          [
+            "lav-valladolid-leon:aguja-cambiador-vilecha:bif-estadio-municipal",
+            "enlace-cambiador-clasificacion:bif-estadio-municipal:cambiador-clasificacion"
+          ]
+        ],
+        "reversal_pairs_source_id": "renfe-gtfs-av-ld-md",
+        "reversal_pairs_checked_on": "2026-12-17"
+      }
     },
     {
       "id": "leon",
@@ -205,7 +241,7 @@
         "track_groups": {
           "lav-valladolid-leon": "estandar",
           "palencia-leon": "iberico",
-          "leon-oviedo-gijon": "iberico estandar"
+          "leon-oviedo-gijon": "iberico"
         },
         "track_groups_source_id": "adif-tramos-v68",
         "track_groups_checked_on": "2026-12-17"
@@ -295,29 +331,7 @@
       "note": "Vías principales del recorrido representado, contrastadas en el mapa 3 de la Declaración sobre la Red 2026; las excepciones y los trechos inferiores a la resolución de nodos se documentan en docs/datos.md."
     }
   ],
-  "connections": [
-    {
-      "id": "conv-leon-galicia",
-      "node_id": "leon",
-      "name": "Línea convencional León – A Coruña",
-      "towards": "Astorga, Ponferrada y Galicia",
-      "status": "no_cargada",
-      "sketch": [
-        [
-          -5.5819405,
-          42.5951002
-        ],
-        [
-          -5.88756,
-          42.4335
-        ],
-        [
-          -6.047212,
-          42.459489
-        ]
-      ]
-    }
-  ],
+  "connections": [],
   "stop_mappings": {
     "10600": {
       "node": "valladolid-campo-grande"
@@ -611,128 +625,423 @@
     },
     "15122": {
       "exits": [
-        "leon"
+        "aguja-cambiador-vilecha"
       ],
-      "via": {
-        "line": "leon-oviedo-gijon",
-        "node": "leon"
-      }
+      "via": [
+        {
+          "line": "enlace-cambiador-vilecha",
+          "node": "aguja-cambiador-vilecha"
+        },
+        {
+          "line": "palencia-leon",
+          "node": "aguja-iberica-vilecha"
+        },
+        {
+          "line": "leon-oviedo-gijon",
+          "node": "leon"
+        }
+      ]
     },
     "15203": {
       "exits": [
-        "leon"
+        "aguja-cambiador-vilecha"
       ],
-      "via": {
-        "line": "leon-oviedo-gijon",
-        "node": "leon"
-      }
+      "via": [
+        {
+          "line": "enlace-cambiador-vilecha",
+          "node": "aguja-cambiador-vilecha"
+        },
+        {
+          "line": "palencia-leon",
+          "node": "aguja-iberica-vilecha"
+        },
+        {
+          "line": "leon-oviedo-gijon",
+          "node": "leon"
+        }
+      ]
     },
     "15211": {
       "exits": [
-        "leon"
+        "aguja-cambiador-vilecha"
       ],
-      "via": {
-        "line": "leon-oviedo-gijon",
-        "node": "leon"
-      }
+      "via": [
+        {
+          "line": "enlace-cambiador-vilecha",
+          "node": "aguja-cambiador-vilecha"
+        },
+        {
+          "line": "palencia-leon",
+          "node": "aguja-iberica-vilecha"
+        },
+        {
+          "line": "leon-oviedo-gijon",
+          "node": "leon"
+        }
+      ]
     },
     "15410": {
       "exits": [
-        "leon"
+        "aguja-cambiador-vilecha"
       ],
-      "via": {
-        "line": "leon-oviedo-gijon",
-        "node": "leon"
-      }
+      "via": [
+        {
+          "line": "enlace-cambiador-vilecha",
+          "node": "aguja-cambiador-vilecha"
+        },
+        {
+          "line": "palencia-leon",
+          "node": "aguja-iberica-vilecha"
+        },
+        {
+          "line": "leon-oviedo-gijon",
+          "node": "leon"
+        }
+      ]
     },
     "16403": {
       "exits": [
-        "leon"
+        "aguja-cambiador-vilecha"
       ]
     },
     "20005": {
       "exits": [
-        "leon"
+        "bif-estadio-municipal"
+      ],
+      "via": [
+        {
+          "line": "enlace-cambiador-clasificacion",
+          "node": "bif-estadio-municipal"
+        },
+        {
+          "line": "palencia-leon",
+          "node": "bif-clasificacion"
+        },
+        {
+          "line": "enlace-quintana-raneros",
+          "node": "bif-quintana",
+          "external_exit": "quintana-raneros"
+        }
       ]
     },
     "20100": {
       "exits": [
-        "leon"
+        "bif-estadio-municipal"
+      ],
+      "via": [
+        {
+          "line": "enlace-cambiador-clasificacion",
+          "node": "bif-estadio-municipal"
+        },
+        {
+          "line": "palencia-leon",
+          "node": "bif-clasificacion"
+        },
+        {
+          "line": "enlace-quintana-raneros",
+          "node": "bif-quintana",
+          "external_exit": "quintana-raneros"
+        }
       ]
     },
     "20102": {
       "exits": [
-        "leon"
+        "bif-estadio-municipal"
+      ],
+      "via": [
+        {
+          "line": "enlace-cambiador-clasificacion",
+          "node": "bif-estadio-municipal"
+        },
+        {
+          "line": "palencia-leon",
+          "node": "bif-clasificacion"
+        },
+        {
+          "line": "enlace-quintana-raneros",
+          "node": "bif-quintana",
+          "external_exit": "quintana-raneros"
+        }
       ]
     },
     "20104": {
       "exits": [
-        "leon"
+        "bif-estadio-municipal"
+      ],
+      "via": [
+        {
+          "line": "enlace-cambiador-clasificacion",
+          "node": "bif-estadio-municipal"
+        },
+        {
+          "line": "palencia-leon",
+          "node": "bif-clasificacion"
+        },
+        {
+          "line": "enlace-quintana-raneros",
+          "node": "bif-quintana",
+          "external_exit": "quintana-raneros"
+        }
       ]
     },
     "20109": {
       "exits": [
-        "leon"
+        "bif-estadio-municipal"
+      ],
+      "via": [
+        {
+          "line": "enlace-cambiador-clasificacion",
+          "node": "bif-estadio-municipal"
+        },
+        {
+          "line": "palencia-leon",
+          "node": "bif-clasificacion"
+        },
+        {
+          "line": "enlace-quintana-raneros",
+          "node": "bif-quintana",
+          "external_exit": "quintana-raneros"
+        }
       ]
     },
     "20111": {
       "exits": [
-        "leon"
+        "bif-estadio-municipal"
+      ],
+      "via": [
+        {
+          "line": "enlace-cambiador-clasificacion",
+          "node": "bif-estadio-municipal"
+        },
+        {
+          "line": "palencia-leon",
+          "node": "bif-clasificacion"
+        },
+        {
+          "line": "enlace-quintana-raneros",
+          "node": "bif-quintana",
+          "external_exit": "quintana-raneros"
+        }
       ]
     },
     "20113": {
       "exits": [
-        "leon"
+        "bif-estadio-municipal"
+      ],
+      "via": [
+        {
+          "line": "enlace-cambiador-clasificacion",
+          "node": "bif-estadio-municipal"
+        },
+        {
+          "line": "palencia-leon",
+          "node": "bif-clasificacion"
+        },
+        {
+          "line": "enlace-quintana-raneros",
+          "node": "bif-quintana",
+          "external_exit": "quintana-raneros"
+        }
       ]
     },
     "20200": {
       "exits": [
-        "leon"
+        "bif-estadio-municipal"
+      ],
+      "via": [
+        {
+          "line": "enlace-cambiador-clasificacion",
+          "node": "bif-estadio-municipal"
+        },
+        {
+          "line": "palencia-leon",
+          "node": "bif-clasificacion"
+        },
+        {
+          "line": "enlace-quintana-raneros",
+          "node": "bif-quintana",
+          "external_exit": "quintana-raneros"
+        }
       ]
     },
     "20211": {
       "exits": [
-        "leon"
+        "bif-estadio-municipal"
+      ],
+      "via": [
+        {
+          "line": "enlace-cambiador-clasificacion",
+          "node": "bif-estadio-municipal"
+        },
+        {
+          "line": "palencia-leon",
+          "node": "bif-clasificacion"
+        },
+        {
+          "line": "enlace-quintana-raneros",
+          "node": "bif-quintana",
+          "external_exit": "quintana-raneros"
+        }
       ]
     },
     "20213": {
       "exits": [
-        "leon"
+        "bif-estadio-municipal"
+      ],
+      "via": [
+        {
+          "line": "enlace-cambiador-clasificacion",
+          "node": "bif-estadio-municipal"
+        },
+        {
+          "line": "palencia-leon",
+          "node": "bif-clasificacion"
+        },
+        {
+          "line": "enlace-quintana-raneros",
+          "node": "bif-quintana",
+          "external_exit": "quintana-raneros"
+        }
       ]
     },
     "20216": {
       "exits": [
-        "leon"
+        "bif-estadio-municipal"
+      ],
+      "via": [
+        {
+          "line": "enlace-cambiador-clasificacion",
+          "node": "bif-estadio-municipal"
+        },
+        {
+          "line": "palencia-leon",
+          "node": "bif-clasificacion"
+        },
+        {
+          "line": "enlace-quintana-raneros",
+          "node": "bif-quintana",
+          "external_exit": "quintana-raneros"
+        }
       ]
     },
     "20300": {
       "exits": [
-        "leon"
+        "bif-estadio-municipal"
+      ],
+      "via": [
+        {
+          "line": "enlace-cambiador-clasificacion",
+          "node": "bif-estadio-municipal"
+        },
+        {
+          "line": "palencia-leon",
+          "node": "bif-clasificacion"
+        },
+        {
+          "line": "enlace-quintana-raneros",
+          "node": "bif-quintana",
+          "external_exit": "quintana-raneros"
+        }
       ]
     },
     "22100": {
       "exits": [
-        "leon"
+        "bif-estadio-municipal"
+      ],
+      "via": [
+        {
+          "line": "enlace-cambiador-clasificacion",
+          "node": "bif-estadio-municipal"
+        },
+        {
+          "line": "palencia-leon",
+          "node": "bif-clasificacion"
+        },
+        {
+          "line": "enlace-quintana-raneros",
+          "node": "bif-quintana",
+          "external_exit": "quintana-raneros"
+        }
       ]
     },
     "23004": {
       "exits": [
-        "leon"
+        "bif-estadio-municipal"
+      ],
+      "via": [
+        {
+          "line": "enlace-cambiador-clasificacion",
+          "node": "bif-estadio-municipal"
+        },
+        {
+          "line": "palencia-leon",
+          "node": "bif-clasificacion"
+        },
+        {
+          "line": "enlace-quintana-raneros",
+          "node": "bif-quintana",
+          "external_exit": "quintana-raneros"
+        }
       ]
     },
     "23008": {
       "exits": [
-        "leon"
+        "bif-estadio-municipal"
+      ],
+      "via": [
+        {
+          "line": "enlace-cambiador-clasificacion",
+          "node": "bif-estadio-municipal"
+        },
+        {
+          "line": "palencia-leon",
+          "node": "bif-clasificacion"
+        },
+        {
+          "line": "enlace-quintana-raneros",
+          "node": "bif-quintana",
+          "external_exit": "quintana-raneros"
+        }
       ]
     },
     "31400": {
       "exits": [
-        "leon"
+        "bif-estadio-municipal"
+      ],
+      "via": [
+        {
+          "line": "enlace-cambiador-clasificacion",
+          "node": "bif-estadio-municipal"
+        },
+        {
+          "line": "palencia-leon",
+          "node": "bif-clasificacion"
+        },
+        {
+          "line": "enlace-quintana-raneros",
+          "node": "bif-quintana",
+          "external_exit": "quintana-raneros"
+        }
       ]
     },
     "08223": {
       "exits": [
-        "leon"
+        "bif-estadio-municipal"
+      ],
+      "via": [
+        {
+          "line": "enlace-cambiador-clasificacion",
+          "node": "bif-estadio-municipal"
+        },
+        {
+          "line": "palencia-leon",
+          "node": "bif-clasificacion"
+        },
+        {
+          "line": "enlace-quintana-raneros",
+          "node": "bif-quintana",
+          "external_exit": "quintana-raneros"
+        }
       ]
     },
     "11014": {
@@ -932,7 +1241,7 @@
     }
   },
   "corridor_filter": {
-    "description": "Se importan los viajes del GTFS que paran en dos de las tres estaciones de la línea (Valladolid, Palencia y León) y en ninguna estación intermedia de las líneas convencionales que van a su lado: entre dos de ellas, sin paradas, solo se va por la alta velocidad. Entran además los que van de Valladolid a Burgos sin paradas, que recorren la línea hasta la bifurcación Venta de Baños. Quedan fuera los que tardan una hora o más de Valladolid a Burgos, que van por la línea convencional (por la alta velocidad se tarda de 36 a 47 minutos): los regionales de Valladolid a Burgos y Miranda de Ebro y los Intercity de Zaragoza a Valladolid y Salamanca, que además paran en Zaragoza; los Alvia de Barcelona a León y Galicia, que también paran en Zaragoza, entran por una regla de recorrido.",
+    "description": "Los trenes sin paradas intermedias entre Valladolid, Palencia y León circulan por la alta velocidad. Los que siguen hacia Asturias la dejan antes de León por Vilecha. Los de Galicia también recorren el tramo entre los andenes de León y la bifurcación del Estadio Municipal. Hacia Burgos se distinguen las dos líneas por la duración y las paradas del viaje.",
     "min_node_stops": 2,
     "exclude_stop_ids": [
       "10610",
@@ -971,6 +1280,169 @@
   },
   "route_overrides": [
     {
+      "id": "por-vilecha-17000-15211",
+      "description": "Trenes entre la alta velocidad y Asturias. El cambio de ancho se hace por Vilecha antes de la parada en León hacia el norte y después de esa parada hacia el sur.",
+      "consecutive_stop_ids": [
+        "17000",
+        "15100",
+        "15211"
+      ],
+      "from_stop_id": "17000",
+      "to_stop_id": "15100",
+      "stop_mappings": {
+        "15100": {
+          "exits": [
+            "aguja-cambiador-vilecha"
+          ],
+          "via": [
+            {
+              "line": "enlace-cambiador-vilecha",
+              "node": "aguja-cambiador-vilecha"
+            },
+            {
+              "line": "palencia-leon",
+              "node": "aguja-iberica-vilecha"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "por-vilecha-10600-15203",
+      "description": "Trenes entre la alta velocidad y Asturias. El cambio de ancho se hace por Vilecha antes de la parada en León hacia el norte y después de esa parada hacia el sur.",
+      "consecutive_stop_ids": [
+        "10600",
+        "15100",
+        "15203"
+      ],
+      "to_stop_id": "15100",
+      "stop_mappings": {
+        "15100": {
+          "exits": [
+            "aguja-cambiador-vilecha"
+          ],
+          "via": [
+            {
+              "line": "enlace-cambiador-vilecha",
+              "node": "aguja-cambiador-vilecha"
+            },
+            {
+              "line": "palencia-leon",
+              "node": "aguja-iberica-vilecha"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "por-vilecha-10600-15211",
+      "description": "Trenes entre la alta velocidad y Asturias. El cambio de ancho se hace por Vilecha antes de la parada en León hacia el norte y después de esa parada hacia el sur.",
+      "consecutive_stop_ids": [
+        "10600",
+        "15100",
+        "15211"
+      ],
+      "to_stop_id": "15100",
+      "stop_mappings": {
+        "15100": {
+          "exits": [
+            "aguja-cambiador-vilecha"
+          ],
+          "via": [
+            {
+              "line": "enlace-cambiador-vilecha",
+              "node": "aguja-cambiador-vilecha"
+            },
+            {
+              "line": "palencia-leon",
+              "node": "aguja-iberica-vilecha"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "por-vilecha-14100-15211",
+      "description": "Trenes entre la alta velocidad y Asturias. El cambio de ancho se hace por Vilecha antes de la parada en León hacia el norte y después de esa parada hacia el sur.",
+      "consecutive_stop_ids": [
+        "14100",
+        "15100",
+        "15211"
+      ],
+      "to_stop_id": "15100",
+      "stop_mappings": {
+        "15100": {
+          "exits": [
+            "aguja-cambiador-vilecha"
+          ],
+          "via": [
+            {
+              "line": "enlace-cambiador-vilecha",
+              "node": "aguja-cambiador-vilecha"
+            },
+            {
+              "line": "palencia-leon",
+              "node": "aguja-iberica-vilecha"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "por-vilecha-14100-15203",
+      "description": "Trenes entre la alta velocidad y Asturias. El cambio de ancho se hace por Vilecha antes de la parada en León hacia el norte y después de esa parada hacia el sur.",
+      "consecutive_stop_ids": [
+        "14100",
+        "15100",
+        "15203"
+      ],
+      "to_stop_id": "15100",
+      "stop_mappings": {
+        "15100": {
+          "exits": [
+            "aguja-cambiador-vilecha"
+          ],
+          "via": [
+            {
+              "line": "enlace-cambiador-vilecha",
+              "node": "aguja-cambiador-vilecha"
+            },
+            {
+              "line": "palencia-leon",
+              "node": "aguja-iberica-vilecha"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "por-vilecha-14100-15122",
+      "description": "Trenes entre la alta velocidad y Asturias. El cambio de ancho se hace por Vilecha antes de la parada en León hacia el norte y después de esa parada hacia el sur.",
+      "consecutive_stop_ids": [
+        "14100",
+        "15100",
+        "15122"
+      ],
+      "to_stop_id": "15100",
+      "stop_mappings": {
+        "15100": {
+          "exits": [
+            "aguja-cambiador-vilecha"
+          ],
+          "via": [
+            {
+              "line": "enlace-cambiador-vilecha",
+              "node": "aguja-cambiador-vilecha"
+            },
+            {
+              "line": "palencia-leon",
+              "node": "aguja-iberica-vilecha"
+            }
+          ]
+        }
+      }
+    },
+    {
       "id": "burgos-palencia-leon",
       "description": "Trenes que llegan de Burgos a Palencia y siguen a León (los Alvia de Barcelona y del País Vasco a León y Galicia): entran en la línea por el ramal de Burgos, junto a la bifurcación Cerrato, sin pasar por Valladolid ni por la bifurcación Venta de Baños.",
       "consecutive_stop_ids": [
@@ -996,15 +1468,6 @@
           ]
         }
       }
-    },
-    {
-      "id": "madrid-leon-sin-parada",
-      "description": "Trenes entre Madrid-Chamartín y León sin paradas intermedias: recorren la línea entera sin parar en Valladolid ni en Palencia.",
-      "consecutive_stop_ids": [
-        "17000",
-        "15100"
-      ],
-      "from_stop_id": "17000"
     },
     {
       "id": "villamuriel-aguilar",
@@ -1067,6 +1530,33 @@
         }
       },
       "to_stop_id": "14100"
+    },
+    {
+      "id": "clasificacion-veguellina",
+      "description": "Los trenes de Galicia y Ponferrada que continúan por la alta velocidad entran en León por Clasificación. La inversión en la estación separa las dos pasadas por la bifurcación del Estadio Municipal.",
+      "consecutive_stop_ids": [
+        "15100",
+        "20005"
+      ],
+      "from_stop_id": "15100",
+      "to_stop_id": "20005",
+      "train_numbers": [
+        "37188"
+      ]
+    },
+    {
+      "id": "clasificacion-astorga",
+      "description": "Los trenes de Galicia y Ponferrada que continúan por la alta velocidad entran en León por Clasificación. La inversión en la estación separa las dos pasadas por la bifurcación del Estadio Municipal.",
+      "consecutive_stop_ids": [
+        "15100",
+        "20100"
+      ],
+      "from_stop_id": "15100",
+      "to_stop_id": "20100",
+      "train_numbers": [
+        "37621",
+        "37722"
+      ]
     }
   ]
 }

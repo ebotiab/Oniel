@@ -282,6 +282,7 @@ async def test_a_new_file_keeps_the_previous_dataset(
         + 10  # los trenes que empiezan o acaban en Cercedilla
         + 48  # Valladolid – Venta de Baños y los dos accesos de Palencia
         + 4  # 18214 y 18215
+        + 14  # regionales por Quintana y 37188
     )
     assert (
         await _count(conn, "services", NEWER_ID)
@@ -319,6 +320,7 @@ async def test_a_new_file_keeps_the_previous_dataset(
         + 10  # los trenes que empiezan o acaban en Cercedilla
         + 48  # Valladolid – Venta de Baños y los dos accesos de Palencia
         + 4  # 18214 y 18215
+        + 14  # regionales por Quintana y 37188
     )
     # (los 267 de la convencional son los de los trenes de la línea de Extremadura entre
     # Madrid-Atocha Cercanías y la bifurcación Planetario)
@@ -338,13 +340,14 @@ async def test_a_new_file_keeps_the_previous_dataset(
     passes += 677 + 120  # la de Monforte del Cid a Murcia
     passes += 4169 + 2107  # la de Valencia a Camp de Tarragona
     passes += 3409  # la de Madrid a Valladolid, todos estimados
-    passes += 2578  # la de Valladolid a León, todos estimados
+    passes += 2807  # la de Valladolid a León, todos estimados
     passes += 2340  # la de Olmedo a Ourense, todos estimados
     passes += 490  # la de Venta de Baños a Burgos, todos estimados
     passes += 1311 + 125  # la de León a Gijón
     passes += 920 + 177  # variantes de la línea de Burgos a Vitoria
     passes += 40 - 18  # las de Haro que faltan en la entrada común de Miranda
     passes += 396  # acceso al cambiador de Burgos
+    passes += 216 + 78 + 159  # Vilecha, Clasificación y Quintana
     passes += 40 + 40  # los dos tramos propios de Haro
     passes += 854 + 288  # Ourense–Santiago, incluido el tramo común hasta la aguja de Conxo
     passes += 2  # los dos pasos de la 842 acreditados el 17 de noviembre
@@ -391,13 +394,15 @@ async def test_a_new_file_keeps_the_previous_dataset(
     passes += (
         1180 + 467 + 651 + 73 + 180
     )  # de Valladolid a Burgos, las entradas de Palencia y el cambiador
-    passes += 706 + 122  # Palencia a León
+    passes += 1364 + 122  # Palencia a León
     passes += 39 + 14 * 16  # la división de la 070 y los dieciséis tramos propios de Canfranc
     # Los catorce regionales de Canfranc vuelven a pasar tras detenerse en Huesca.
     # En los catorce viajes por el ramal de Magaz se repiten dos tramos de Palencia.
+    # En León vuelven por Estadio Municipal 30 viajes y por los tres tramos
+    # de la vía ibérica hasta la bifurcación de Quintana, tres del 12602.
     assert (
         await _count(conn, "later_segment_passes", FEED_DATASET_ID)
-        == 244 + 4 * 2 + 17 + 17 * 2 + 14 + 14 * 2
+        == 244 + 4 * 2 + 17 + 17 * 2 + 14 + 14 * 2 + 30 + 3 * 3
     )
     assert await _count(conn, "service_segment_passes", FEED_DATASET_ID) == passes
     assert await _count(conn, "service_segment_passes", NEWER_ID) < passes
@@ -812,6 +817,7 @@ async def test_importing_the_same_file_again_duplicates_nothing(
         + 10  # los trenes que empiezan o acaban en Cercedilla
         + 48  # Valladolid – Venta de Baños y los dos accesos de Palencia
         + 4  # 18214 y 18215
+        + 14  # regionales por Quintana y 37188
     )
     assert await conn.fetchval("SELECT count(*) FROM services") == 644 + 643 + 2 * (
         37
@@ -845,6 +851,7 @@ async def test_importing_the_same_file_again_duplicates_nothing(
         + 10  # los trenes que empiezan o acaban en Cercedilla
         + 48  # Valladolid – Venta de Baños y los dos accesos de Palencia
         + 4  # 18214 y 18215
+        + 14  # regionales por Quintana y 37188
     )
 
 
@@ -916,7 +923,8 @@ async def test_import_all_takes_several_files_and_drops_undeclared_datasets(
         + 19  # regresos de Cerbère a Portbou
         + 10  # los trenes que empiezan o acaban en Cercedilla
         + 48  # Valladolid – Venta de Baños y los dos accesos de Palencia
-        + 4,  # 18214 y 18215
+        + 4  # 18214 y 18215
+        + 14,  # regionales por Quintana y 37188
         643
         + 37
         + 555
@@ -948,7 +956,8 @@ async def test_import_all_takes_several_files_and_drops_undeclared_datasets(
         + 19  # regresos de Cerbère a Portbou
         + 10  # los trenes que empiezan o acaban en Cercedilla
         + 48  # Valladolid – Venta de Baños y los dos accesos de Palencia
-        + 4,  # 18214 y 18215
+        + 4  # 18214 y 18215
+        + 14,  # regionales por Quintana y 37188
     ]
     assert result["datasets_removed"] == []
     # la instantánea lleva el estado actual (el conjunto activo) y un recuento compacto por conjunto
@@ -1021,6 +1030,7 @@ async def test_import_all_takes_several_files_and_drops_undeclared_datasets(
         + 10  # los trenes que empiezan o acaban en Cercedilla
         + 48  # Valladolid – Venta de Baños y los dos accesos de Palencia
         + 4  # 18214 y 18215
+        + 14  # regionales por Quintana y 37188
     )
     assert sorted(p.name for p in (tmp_path / "historico").iterdir()) == sorted(
         [FEED_DATASET_ID, "nodes", "segments"]
