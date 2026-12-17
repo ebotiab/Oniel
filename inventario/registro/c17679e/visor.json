@@ -1,0 +1,166 @@
+{
+  "commit": "c17679eee6107dbc6c79f76a9c1b0e71d9f0ef26",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-17T07:37:02+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-17T06:37:38.943Z",
+    "fin": "2026-12-17T06:38:46.007Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 2358,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/nodo/figueres",
+        "identificador": "detalle-nodo",
+        "t": 3436,
+        "width": 1440,
+        "scroll": 1440,
+        "parada": "05:41\nRegional 15770 Girona → Barcelona-Sants · Sin subida ni bajada"
+      },
+      {
+        "ruta": "/nodo/flaca",
+        "identificador": "detalle-nodo",
+        "t": 2292,
+        "width": 1440,
+        "scroll": 1440,
+        "parada": "06:00\nRegional 15770 Girona → Barcelona-Sants · Sin subida ni bajada"
+      },
+      {
+        "ruta": "/nodo/girona",
+        "identificador": "detalle-nodo",
+        "t": 5704,
+        "width": 1440,
+        "scroll": 1440,
+        "parada": "06:14\nRegional 15770 Girona → Barcelona-Sants · Renfe Viajeros · Solo subida · llega a las 06:14"
+      },
+      {
+        "ruta": "/nodo/barcelona-sants",
+        "identificador": "detalle-nodo",
+        "t": 5904,
+        "width": 1440,
+        "scroll": 1440,
+        "parada": "07:40\nRegional 15770 Girona → Barcelona-Sants · Renfe Viajeros"
+      },
+      {
+        "ruta": "/recorridos/figueres/barcelona-sants",
+        "identificador": "recorridos-resumen",
+        "t": 10073,
+        "width": 1440,
+        "scroll": 1440,
+        "viajes": "Dos recorridos, del más corto al más largo. Hay 21 trenes directos en este sentido en el horario del 15 ene."
+      },
+      {
+        "ruta": "/recorridos/girona/barcelona-sants",
+        "identificador": "recorridos-resumen",
+        "t": 4427,
+        "width": 1440,
+        "scroll": 1440,
+        "viajes": "Dos recorridos, del más corto al más largo. Hay 48 trenes directos en este sentido en el horario del 15 ene."
+      },
+      {
+        "ruta": "/tramo/lav-barcelona-figueres:girona:figueres-vilafant/cierre/2026-12-24/19:19-19:34",
+        "identificador": "sim-resultado",
+        "t": 11755,
+        "width": 1440,
+        "scroll": 1440,
+        "control": "AVE Euromed 01152"
+      }
+    ],
+    "referencia": "2027-01-15",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 6,
+      "tiles.openfreemap.org net::ERR_ABORTED": 4
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 78
+  },
+  "movil": {
+    "inicio": "2026-12-17T06:38:46.230Z",
+    "fin": "2026-12-17T06:40:14.705Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1055,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/nodo/figueres",
+        "identificador": "detalle-nodo",
+        "t": 6245,
+        "width": 412,
+        "scroll": 412,
+        "parada": "05:41\nRegional 15770 Girona → Barcelona-Sants · Sin subida ni bajada"
+      },
+      {
+        "ruta": "/nodo/flaca",
+        "identificador": "detalle-nodo",
+        "t": 4486,
+        "width": 412,
+        "scroll": 412,
+        "parada": "06:00\nRegional 15770 Girona → Barcelona-Sants · Sin subida ni bajada"
+      },
+      {
+        "ruta": "/nodo/girona",
+        "identificador": "detalle-nodo",
+        "t": 4638,
+        "width": 412,
+        "scroll": 412,
+        "parada": "06:14\nRegional 15770 Girona → Barcelona-Sants · Renfe Viajeros · Solo subida · llega a las 06:14"
+      },
+      {
+        "ruta": "/nodo/barcelona-sants",
+        "identificador": "detalle-nodo",
+        "t": 6166,
+        "width": 412,
+        "scroll": 412,
+        "parada": "07:40\nRegional 15770 Girona → Barcelona-Sants · Renfe Viajeros"
+      },
+      {
+        "ruta": "/recorridos/figueres/barcelona-sants",
+        "identificador": "recorridos-resumen",
+        "t": 6767,
+        "width": 412,
+        "scroll": 412,
+        "viajes": "Dos recorridos, del más corto al más largo. Hay 21 trenes directos en este sentido en el horario del 15 ene."
+      },
+      {
+        "ruta": "/recorridos/girona/barcelona-sants",
+        "identificador": "recorridos-resumen",
+        "t": 8005,
+        "width": 412,
+        "scroll": 412,
+        "viajes": "Dos recorridos, del más corto al más largo. Hay 48 trenes directos en este sentido en el horario del 15 ene."
+      },
+      {
+        "ruta": "/tramo/lav-barcelona-figueres:girona:figueres-vilafant/cierre/2026-12-24/19:19-19:34",
+        "identificador": "sim-resultado",
+        "t": 11403,
+        "width": 412,
+        "scroll": 412,
+        "control": "AVE Euromed 01152"
+      }
+    ],
+    "referencia": "2027-01-15",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "tiles.openfreemap.org net::ERR_ABORTED": 1
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 63
+  }
+}

@@ -1,8 +1,8 @@
 # Tiempo de las entregas y alcance de la previsión
 
-## Corte del 17 de diciembre de 2026 a las 07:09 en Madrid
+## Corte del 17 de diciembre de 2026 a las 07:40 en Madrid
 
-Para el trabajo identificado, si se pueden agrupar las entregas previstas, la estimación provisional es **de 51 a 139 horas naturales**, aproximadamente del **19 al 23 de diciembre** si se mantiene la actividad seguida y se dispone de las fuentes. La confianza es baja. No hay fecha de cierre nacional. Faltan, entre otros datos, horarios reutilizables para Ouigo desde el 13/12. También siguen abiertos el contraste de los regionales autonómicos, los accesos paralelos, los horarios de frontera y la conciliación de la red métrica.
+Para el trabajo identificado, si se pueden agrupar las entregas previstas, la estimación provisional es **de 50 a 137 horas naturales**, aproximadamente del **19 al 23 de diciembre** si se mantiene la actividad seguida y se dispone de las fuentes. La confianza es baja. No hay fecha de cierre nacional. Faltan, entre otros datos, horarios reutilizables para Ouigo desde el 13/12. También siguen abiertos el contraste de los regionales autonómicos, los accesos paralelos, los horarios de frontera y la conciliación de la red métrica.
 
 ### Muestra
 
@@ -19,12 +19,12 @@ Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se 
 | Ramales y accesos con hasta tres tramos | 5 | 42–135 | Turno de datos y tiempo desde la primera investigación del doble ramal #395 |
 | Corredores con 4 a 20 tramos | 14 | 55–135 | Intervalo con repetición de CI de #389 y preparación completa de #395 |
 | Más de 20 tramos, otros gestores, fronteras, cambios de ancho o geometría pendiente | 13 | 100–270 | Desde #343 hasta dos trabajos con el tiempo total de #395 |
-| Revisiones de lo publicado, por zonas | 8 | 45–132 | Mediana de los dieciocho últimos intervalos de datos y tiempo de #366 sin solapar |
-| Calendarios, desvíos y reaperturas | 2 | 45–132 | #348 y #396 |
+| Revisiones de lo publicado, por zonas | 7 | 44–132 | Mediana de los diecinueve últimos intervalos de datos y tiempo de #366 sin solapar |
+| Calendarios, desvíos y reaperturas | 2 | 44–132 | #348 y #396 |
 | Contraste y carga autonómica adicional | 3 | 100–270 | #367, #375 y #376 |
 | Auditoría final y repetición del contraste | 1 | 73–132 | Prueba del conjunto y comprobación de producción |
 
-En total son 3.103–8.337 minutos. El cálculo anterior descontaba únicamente las pruebas y la espera hasta el despliegue. Ahora se cuentan trabajos completos por familia y se mide la cadencia con preparación simultánea. No se vuelve a descontar el tiempo de CI, las pruebas o el ahorro del exportador. La parte baja exige una preparación adelantada y que los recorridos afines puedan compartir controles. Para los casos complejos sin muestra nueva se mantiene un mínimo de 100 minutos. En el extremo alto se reservan dos ciclos completos y puede ser necesario dividir algún grupo. Si aparecen servicios, discrepancias o accesos nuevos se recalculará su efecto.
+En total son 3.049–8.205 minutos. El cálculo anterior descontaba únicamente las pruebas y la espera hasta el despliegue. Ahora se cuentan trabajos completos por familia y se mide la cadencia con preparación simultánea. No se vuelve a descontar el tiempo de CI, las pruebas o el ahorro del exportador. La parte baja exige una preparación adelantada y que los recorridos afines puedan compartir controles. Para los casos complejos sin muestra nueva se mantiene un mínimo de 100 minutos. En el extremo alto se reservan dos ciclos completos y puede ser necesario dividir algún grupo. Si aparecen servicios, discrepancias o accesos nuevos se recalculará su efecto.
 
 ### Entregas compartidas
 
@@ -185,3 +185,11 @@ La [PR #449](https://github.com/ebotiab/Oniel/pull/449) se abrió a las 06:36:02
 Se cuentan 123 min 34 s desde el inicio y 42 min 36 s de turno, de los que 24 min 10 s corresponden a la PR abierta y 9 min 27 s al despliegue y su comprobación. El segundo intento está incluido. La mediana de 32 ciclos desde la apertura es de 19 min 27 s. En 18 intervalos entre entregas de datos, la mediana es de 44 min 36 s. Son 42 entregas verificadas.
 
 Se descuenta la comprobación de los accesos desde Levante. Dentro de las revisiones de lo publicado se contrasta también el uso comercial de las paradas (#439 y #448). Durante el turno se han comprobado las fichas en dos pantallas y las 140 pruebas con API de #448. El ensayo de #444 permite comprobar el efecto de los Avant ordinarios y la reapertura de la 010. Estas pruebas no se suman al tiempo ya transcurrido ni se cuentan como publicación. La muestra sigue incluyendo pocas intervenciones de vía métrica y redes autonómicas.
+
+### Extremos de las paradas comerciales
+
+La [PR #450](https://github.com/ebotiab/Oniel/pull/450) se abrió a las 07:18:07 tras empezar el estudio a las 06:26:16 y el turno de datos a las 07:11:15. El [CI](https://github.com/ebotiab/Oniel/actions/runs/49990785382) terminó bien en el primer intento. La fusión fue a las 07:29:24 y la [verificación en el visor](c17679e/visor.json) a las 07:40:14.
+
+Se cuentan 73 min 58 s desde el inicio y 28 min 59 s de turno, de los que 11 min 17 s corresponden a la PR abierta y 10 min 50 s al despliegue y su comprobación. La mediana de 33 ciclos desde la apertura es de 19 min 32 s. En 19 intervalos entre entregas de datos, la mediana es de 44 min 11 s. Son 43 entregas verificadas.
+
+Se descuenta la revisión comercial de los trayectos de Girona y Figueres, incluida la comprobación de los dos movimientos históricos de Ouigo (#439 y #448). Durante el turno de datos terminaron las 1.003 pruebas de servidor y las 142 de integración de #444. Se cotejaron 1.371 entradas originales de cinco ediciones de Renfe para #445. El tiempo adelantado se mide cuando se publique cada cambio. El cierre sigue condicionado a la disponibilidad de los horarios de Ouigo y a identificar todos los recorridos, especialmente los autonómicos y los de vía métrica.
