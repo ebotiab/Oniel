@@ -320,6 +320,13 @@ export function ComparePanel({ network, comparador, comparacion, elegido, source
   const enlacesConInversion = network.lines.filter(({ id, link_reversal_at }) => link_reversal_at && recorridos.some(
     (r) => r.route.reverse_node_ids.includes(link_reversal_at) || r.route.segment_ids.some((tramo) => tramo.startsWith(`${id}:`)),
   ))
+  // También hay accesos sin inversión que solo se pueden atribuir por tren y día.
+  const porAcreditar = new Set(enlacesConInversion.map((l) => l.id))
+  for (const linea of network.lines) {
+    if (linea.observed_passes_only && recorridos.some((r) => r.route.segment_ids.some((tramo) => tramo.startsWith(linea.id + ':')))) {
+      porAcreditar.add(linea.id)
+    }
+  }
   const lineasConAccesoComun = new Set(network.lines.filter((l) => l.shared_segment_ids?.length).map((l) => l.id))
   const tarjeta = (r: Recorrido, supuesto: boolean) => {
     // Por una vía que no existe no pasa ningún tren: de los supuestos no se cuentan.
@@ -333,11 +340,11 @@ export function ComparePanel({ network, comparador, comparacion, elegido, source
           <p className="suave" data-testid="recorrido-trenes">
             {suyos.length === 0 && (trenes?.faltan.length || trenes?.parciales.length)
               ? `Sin tren directo en los horarios disponibles el ${dia}.`
-              : suyos.length === 0 && enlaces.some((l) => l.link_reversal_at)
+              : suyos.length === 0 && enlaces.some((l) => porAcreditar.has(l.id))
               ? `Ningún tren con paso acreditado el ${dia}.` : trenesTexto(suyos, dia)}
           </p>
         )}
-        {suyos && suyos.length > 0 && (enlacesConInversion.length > 0 || r.route.line_ids.some((id) => lineasConAccesoComun.has(id))) && (
+        {suyos && suyos.length > 0 && (porAcreditar.size > 0 || r.route.line_ids.some((id) => lineasConAccesoComun.has(id))) && (
           <ul className="lista-servicios">
             {suyos.map((t) => <li key={t.service_id}>{t.product} {t.train_number} · {t.departure} → {t.arrival}
               <Itinerario itinerary={t.itinerary} sources={sources} />
@@ -348,7 +355,8 @@ export function ComparePanel({ network, comparador, comparacion, elegido, source
     )
   }
   const pendientes = trenes?.directos.filter((t) => t.itinerary && !t.itinerary.source_id &&
-    enlacesConInversion.some((l) => l.id === t.itinerary?.line_id)) ?? []
+    porAcreditar.has(t.itinerary.line_id) &&
+    !recorridos.some((r) => trenesDelRecorrido(r, [t], trenes.pasos).length > 0)) ?? []
   const fuera = trenes ? fraseTrenesFuera(trenesFueraDeLosRecorridos(recorridos, trenes.directos, trenes.pasos) - pendientes.length, trenes.directos.length, recorridos.length) : null
   const todos = [...recorridos, ...supuestos]
   const lineasUsadas = new Set(todos.flatMap((r) => r.route.line_ids))

@@ -84,6 +84,7 @@ export interface LineSummary {
   link_towards?: string | null
   /** Estación en la que se puede invertir entre los dos brazos del triángulo de este enlace. */
   link_reversal_at?: string | null
+  observed_passes_only?: boolean
   node_count: number
   segment_count: number
   shared_segment_ids?: string[]
@@ -281,6 +282,12 @@ export type NodeIndexOut = Omit<NodeOut, 'description' | 'details' | 'adif_code'
   & Partial<Pick<NodeOut, 'adif_code' | 'reference_pk_km'>>
 
 /** Índice ligero de toda la red: lo que se descarga al arrancar. */
+type CamposNulos = {
+  [K in keyof AnnotationOut]-?: null extends AnnotationOut[K] ? K : never
+}[keyof AnnotationOut]
+
+type AnotacionDeIndice = Omit<AnnotationOut, CamposNulos> & Partial<Pick<AnnotationOut, CamposNulos>>
+
 export interface NetworkIndexOut {
   lines: LineSummary[]
   nodes: NodeIndexOut[]
@@ -289,7 +296,7 @@ export interface NetworkIndexOut {
   connections: ConnectionOut[]
   connection_features: FeatureCollection
   /** Falta en las respuestas de una API anterior a las anotaciones, que solo trae el alias. */
-  annotations?: AnnotationOut[]
+  annotations?: AnotacionDeIndice[]
   /** Alias temporal de las anotaciones de tipo `interrupcion`. */
   interruptions?: LegacyInterruption[]
   simplify_tolerance_m: number

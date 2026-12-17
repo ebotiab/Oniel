@@ -152,6 +152,8 @@ async def _load_lines(conn: asyncpg.Connection) -> list[LineSummary]:
         SELECT l.*, o.id AS op_id, o.name AS op_name, o.role AS op_role,
                z.name AS zone_name, z.sort_order AS zone_order, z.cities AS zone_cities,
                (SELECT count(*) FROM line_nodes ln WHERE ln.line_id = l.id) AS node_count,
+               l.id IN (SELECT d.itinerary_line_id FROM service_dates d
+                        WHERE d.itinerary_line_id IS NOT NULL) AS observed_passes_only,
                (SELECT count(*) FROM segments s WHERE s.line_id = l.id) + cardinality(l.shared_segment_ids) AS segment_count,
                ARRAY(SELECT lo.operator_id FROM line_operators lo
                      WHERE lo.line_id = l.id ORDER BY lo.operator_id) AS operator_ids
@@ -195,6 +197,7 @@ async def _load_lines(conn: asyncpg.Connection) -> list[LineSummary]:
                 link_of=r["link_of"],
                 link_towards=r["link_towards"],
                 link_reversal_at=r["link_reversal_at"],
+                observed_passes_only=r["observed_passes_only"],
                 node_count=r["node_count"],
                 segment_count=r["segment_count"],
                 shared_segment_ids=list(r["shared_segment_ids"]),

@@ -73,9 +73,12 @@ test.describe('La línea de alta velocidad Barcelona – Girona – Figueres', (
     if (await asa.isVisible()) await asa.click()
     await ficha.getByTestId('mas-detalle').locator('summary').click()
     const pie = ficha.getByTestId('pie-fuente').first()
-    // y las tres son de OpenStreetMap: un solo párrafo, con el editor una vez y el trazado de cada línea detrás
-    await expect(pie.locator('p')).toHaveCount(1)
-    await expect(pie).toContainText(/^Fuentes del trazado: Colaboradores de OpenStreetMap/)
+    // Las tres relaciones de OSM siguen agrupadas. La 276 desde L’Hospitalet tiene otra fuente.
+    await expect(pie.locator('p')).toHaveCount(2)
+    const adif = pie.locator('p').filter({ hasText: 'adif-tramos-v68' })
+    await expect(adif).toContainText('Fuente del trazado: © Administrador de infraestructuras ferroviarias')
+    await expect(adif).toContainText('Identificador de la fuente: adif-tramos-v68')
+    await expect(pie.locator('p').filter({ hasText: 'osm-relation-11082425' })).toContainText(/^Fuentes del trazado: Colaboradores de OpenStreetMap/)
     expect((await pie.innerText()).match(/Colaboradores de OpenStreetMap/g)).toHaveLength(1)
     expect((await pie.innerText()).match(/osm-relation-11082425/g)).toHaveLength(1)
   })
