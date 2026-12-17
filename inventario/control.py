@@ -9,6 +9,7 @@ from collections import Counter, defaultdict
 from datetime import date
 from pathlib import Path
 
+import pasillo
 from accesos import REFERENCES, verify_pair
 from catalogo import compare_catalogue
 from cotejo import (
@@ -408,7 +409,7 @@ def suspended_parts(asof, axes, plans, intervals, sources):
     return evidence
 
 
-def measure(axes, compared, seen, ambiguous, suspended=None):
+def measure(axes, compared, seen, ambiguous, suspended=None, one_way=frozenset()):
     suspended = suspended or {}
     validated = {}
     for review in read_table("revisiones"):
@@ -447,7 +448,10 @@ def measure(axes, compared, seen, ambiguous, suspended=None):
                 raise ValueError(
                     f"Hay trenes en un tramo declarado sin servicio en {key} {part} {scope}"
                 )
-            if directions == {-1, 1} or held:
+            one = directions == {-1} and (key, part, scope, -1) in one_way
+            if one:
+                x.setdefault("oferta_en_un_sentido", []).append(scope)
+            if directions == {-1, 1} or held or one:
                 if held:
                     x["suspendido"].append(scope)
                 checked[scope].extend(x["intervalos"])
@@ -506,7 +510,8 @@ def compare(path, asof, output, material, *, local=False):
     held = suspended_parts(
         asof, axes, read_table("suspensiones"), read_table("infraestructura-suspendida"), records
     )
-    totals = measure(axes, results, seen, same_ends, held)
+    reviewed = pasillo.reviewed(asof, manifest, expected)
+    totals = measure(axes, results, seen, same_ends, held, reviewed)
     table(
         output,
         "suspendidos",

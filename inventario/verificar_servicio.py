@@ -18,6 +18,7 @@ from pathlib import Path
 from urllib.parse import quote, urlencode
 from zoneinfo import ZoneInfo
 
+import pasillo
 from contraste_horario import FRENCH_STATIONS, declared, load_services, read_tsv
 from control import dump, table
 from cotejo import verify_release
@@ -270,6 +271,9 @@ def inspect(args):
     )
     api, api_hash = query(base, "/api/coverage")
     aliases = validate_coverage(coverage, api)
+    two_ways = pasillo.verify_routes(
+        lines, coverage["reference_date"], lambda path: query(base, path)
+    )
     day = coverage["reference_date"]
     proofs = []
     ok = Counter()
@@ -334,6 +338,7 @@ def inspect(args):
         "consultas_viaje": len(proofs),
         "peticiones_de_fichas": len(batches) if args.por_fecha else len(proofs),
         "recuentos_por_tramo": n_segments,
+        "pasillo_verde": two_ways,
         "día_de_recuentos": coverage["reference_date"],
         "trenes_día_locales": sum(counts.values()),
         "patrones_sin_diferencias": sorted(set(ok) - bad),
