@@ -184,6 +184,22 @@ function nombrar(recorridos: Recorrido[], graph: Graph, lines: Map<string, LineS
   })
   const estacionesDeInversion = new Set(graph.linkReversalAt.values())
   for (const r of recorridos) {
+    // Si la estación tiene dos anchos, el trayecto puede empezar o acabar en el
+    // acceso al cambiador. En Burgos las dos salidas dan la misma longitud.
+    const nodos = r.route.node_ids
+    const extremos = [[nodos[0], r.route.segment_ids[0]], [nodos.at(-1), r.route.segment_ids.at(-1)]] as const
+    const porCambiador = extremos.some(([id, tramo]) => {
+      if (!id || !tramo) return false
+      const linea = graph.adjacent.get(id)?.find((e) => e.id === tramo)?.line_id
+      return linea && graph.linkOf.has(linea) && recorridos.some((o) => !o.route.segment_ids.includes(tramo))
+    })
+    if (porCambiador) {
+      const cambio = nodos.map((id) => graph.nodes.get(id)).find((n) => n?.kind === 'cambiador')
+      if (cambio) {
+        r.titulo = 'Por el ' + cambio.name.replace(/^Cambiador/, 'cambiador')
+        continue
+      }
+    }
     // El cambiador de Villamuriel desemboca a mitad del ramal de Magaz.
     // Una entrada por ese lado no implica haber pasado por Magaz.
     const tramos = new Set(r.route.segment_ids)

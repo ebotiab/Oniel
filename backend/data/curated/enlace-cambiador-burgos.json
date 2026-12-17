@@ -1,0 +1,283 @@
+{
+  "line": {
+    "id": "enlace-cambiador-burgos",
+    "name": "Enlace del cambiador de Burgos",
+    "short_name": "136 y 128",
+    "sort_order": 93,
+    "zone": "castilla-y-leon",
+    "mode": "ferrocarril",
+    "infrastructure_manager": "adif",
+    "link_of": "lav-venta-de-banos-burgos",
+    "tracks": 1,
+    "max_speed_kmh": 50,
+    "verification_source_id": "adif-dependencias-cambiador-burgos",
+    "description": "Une las vías de alta velocidad de Burgos-Rosa Manzano con la línea convencional de Miranda de Ebro. Los trenes que vienen de Valladolid o de Palencia por la alta velocidad pasan del ancho estándar al ibérico poco después de salir de la estación. En sentido contrario cambian de ancho antes de llegar al andén.\n\nLos trenes que llegan a Burgos por la vía convencional de Venta de Baños ya circulan en ancho ibérico. Continúan hacia Briviesca por una vía paralela al cambiador.",
+    "geometry_source": {
+      "source_id": "adif-tramos-v68",
+      "parts": [
+        {
+          "source_id": "adif-tramos-v68",
+          "file": "raw/adif/tramos_2026-12-16.geojson.gz",
+          "adif_sections": [
+            "111360010",
+            "011280010"
+          ],
+          "from": [
+            -3.66621432588169,
+            42.3709155441124
+          ],
+          "to": [
+            -3.65752430741611,
+            42.3731481203518
+          ]
+        }
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "id": "burgos-rosa-manzano",
+      "name": "Burgos-Rosa Manzano",
+      "kind": "estacion",
+      "position": {
+        "lon": -3.6663219,
+        "lat": 42.3711651
+      },
+      "adif_code": "11014",
+      "shared": true,
+      "anchor_geometry": true
+    },
+    {
+      "id": "salida-estandar-burgos",
+      "name": "Salida de la estación de Burgos",
+      "kind": "referencia",
+      "position": {
+        "lon": -3.6609406,
+        "lat": 42.3723919
+      },
+      "source_id": "osm-cambiador-burgos-1139038769",
+      "rank": "secundario",
+      "description": "La vía de ancho estándar continúa hacia el cambiador. La aguja marca el final de la vía de andén."
+    },
+    {
+      "id": "cambiador-burgos",
+      "name": "Cambiador de Burgos",
+      "kind": "cambiador",
+      "position": {
+        "lon": -3.65947367555673,
+        "lat": 42.3727235635573
+      },
+      "source_id": "adif-dependencias-cambiador-burgos",
+      "rank": "principal",
+      "description": "Los trenes cambian del ancho estándar al ibérico en dirección a Miranda de Ebro y hacen el cambio inverso al entrar en Burgos desde el este.",
+      "adif_code": "08020"
+    },
+    {
+      "id": "salida-iberica-burgos",
+      "name": "Salida del cambiador de Burgos",
+      "kind": "referencia",
+      "position": {
+        "lon": -3.6584185,
+        "lat": 42.3729492
+      },
+      "source_id": "osm-cambiador-burgos-850225382",
+      "rank": "secundario",
+      "description": "Fin de la sección de 15 km/h por el lado de ancho ibérico."
+    },
+    {
+      "id": "aguja-cambiador-burgos",
+      "name": "Aguja del cambiador de Burgos",
+      "kind": "bifurcacion",
+      "position": {
+        "lon": -3.65752430741611,
+        "lat": 42.3731481203518
+      },
+      "rank": "secundario",
+      "shared": true,
+      "anchor_geometry": true
+    }
+  ],
+  "attribute_sections": [
+    {
+      "attribute": "tracks",
+      "value": 1,
+      "from_node": "burgos-rosa-manzano",
+      "to_node": "aguja-cambiador-burgos",
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-17",
+      "note": "Cada uno de los dos accesos al cambiador tiene una vía."
+    },
+    {
+      "attribute": "gauge",
+      "value": "estandar",
+      "from_node": "burgos-rosa-manzano",
+      "to_node": "cambiador-burgos",
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-17",
+      "note": "Las secciones 111360010 y 011280010 de Adif cambian de ancho en la dependencia 08020."
+    },
+    {
+      "attribute": "electrification",
+      "value": "25 kV 50 Hz",
+      "from_node": "burgos-rosa-manzano",
+      "to_node": "cambiador-burgos",
+      "source_id": "osm-cambiador-burgos-517026568",
+      "checked_on": "2026-12-17",
+      "note": "Catenaria de las vías de acceso. La instalación de cambio de ancho separa los dos sistemas."
+    },
+    {
+      "attribute": "gauge",
+      "value": "iberico",
+      "from_node": "cambiador-burgos",
+      "to_node": "aguja-cambiador-burgos",
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-17",
+      "note": "Las secciones 111360010 y 011280010 de Adif cambian de ancho en la dependencia 08020."
+    },
+    {
+      "attribute": "electrification",
+      "value": "3 kV CC",
+      "from_node": "cambiador-burgos",
+      "to_node": "aguja-cambiador-burgos",
+      "source_id": "osm-cambiador-burgos-850225382",
+      "checked_on": "2026-12-17",
+      "note": "Catenaria de las vías de acceso. La instalación de cambio de ancho separa los dos sistemas."
+    },
+    {
+      "attribute": "proteccion_tren",
+      "value": "ertms_n2",
+      "from_node": "burgos-rosa-manzano",
+      "to_node": "cambiador-burgos",
+      "source_id": "osm-cambiador-burgos-517026568",
+      "checked_on": "2026-12-17",
+      "note": "Las tres vías de acceso por el lado de ancho estándar llevan la indicación ETCS nivel 2."
+    },
+    {
+      "attribute": "proteccion_tren",
+      "value": "sin_dato_publicado",
+      "from_node": "cambiador-burgos",
+      "to_node": "aguja-cambiador-burgos",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "El mapa de protección del tren no distingue la vía de ancho ibérico del cambiador de la 100."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "value": 50,
+      "from_node": "burgos-rosa-manzano",
+      "to_node": "salida-estandar-burgos",
+      "source_id": "osm-cambiador-burgos-1139038769",
+      "checked_on": "2026-12-17",
+      "note": "Límite indicado para la vía de andén hasta la aguja de salida. Se deja sin velocidad el tramo de entrada al cambiador."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "value": 15,
+      "from_node": "cambiador-burgos",
+      "to_node": "salida-iberica-burgos",
+      "source_id": "osm-cambiador-burgos-850225382",
+      "checked_on": "2026-12-17",
+      "note": "Límite indicado para la salida de ancho ibérico del cambiador."
+    },
+    {
+      "attribute": "mando",
+      "value": "sin_dato_publicado",
+      "from_node": "burgos-rosa-manzano",
+      "to_node": "aguja-cambiador-burgos",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "El mapa 4 no desglosa las condiciones de cada acceso al cambiador."
+    },
+    {
+      "attribute": "bloqueo",
+      "value": "sin_dato_publicado",
+      "from_node": "burgos-rosa-manzano",
+      "to_node": "aguja-cambiador-burgos",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "El mapa 4 no desglosa las condiciones de cada acceso al cambiador."
+    }
+  ],
+  "operators": [
+    {
+      "id": "adif",
+      "name": "Adif / Adif Alta Velocidad",
+      "role": "administrador_infraestructura",
+      "source_id": "adif-mapa-red"
+    },
+    {
+      "id": "renfe",
+      "name": "Renfe Viajeros",
+      "role": "operador",
+      "source_id": "renfe-gtfs-av-ld-md"
+    }
+  ],
+  "corridor_filter": {
+    "min_node_stops": 2,
+    "description": "Solo se seleccionan los trenes que pasan de la alta velocidad a la vía convencional de Miranda de Ebro, o al revés. Se comprueba cada edición con la línea de Venta de Baños a Burgos."
+  },
+  "stop_mappings": {
+    "11014": {
+      "node": "burgos-rosa-manzano"
+    },
+    "11200": {
+      "exits": [
+        "aguja-cambiador-burgos"
+      ],
+      "via": [
+        {
+          "line": "burgos-miranda-vitoria",
+          "node": "aguja-cambiador-burgos"
+        }
+      ]
+    }
+  },
+  "route_overrides": [
+    {
+      "id": "cambiador-burgos-valladolid",
+      "description": "Trenes que enlazan la vía de alta velocidad con la convencional de Miranda de Ebro a través del cambiador de Burgos.",
+      "consecutive_stop_ids": [
+        "10600",
+        "11014",
+        "11200"
+      ],
+      "train_numbers": [
+        "04056",
+        "04086",
+        "04087",
+        "04166",
+        "04167",
+        "04176",
+        "04186",
+        "04187",
+        "04257",
+        "04267",
+        "04366",
+        "04367",
+        "04687",
+        "04786",
+        "37086",
+        "37167",
+        "37186",
+        "37267"
+      ],
+      "from_stop_id": "11014",
+      "to_stop_id": "11200"
+    },
+    {
+      "id": "cambiador-burgos-palencia",
+      "description": "Trenes que enlazan la vía de alta velocidad con la convencional de Miranda de Ebro a través del cambiador de Burgos.",
+      "consecutive_stop_ids": [
+        "14100",
+        "11014",
+        "11200"
+      ],
+      "train_numbers": [
+        "00621",
+        "00622"
+      ],
+      "from_stop_id": "11014",
+      "to_stop_id": "11200"
+    }
+  ]
+}

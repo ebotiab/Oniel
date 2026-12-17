@@ -13,6 +13,7 @@ const linea = 'logrono-miranda'
 const aguja = 'aguja-haro-miranda'
 const miranda = 'miranda-de-ebro'
 const acceso = `burgos-miranda-vitoria:${aguja}:${miranda}`
+const cambiador = 'enlace-cambiador-burgos:cambiador-burgos:salida-iberica-burgos'
 const pancorbo = `burgos-miranda-vitoria:pancorbo:${aguja}`
 const haro = `${linea}:haro:${aguja}`
 const propio = `${linea}:logrono:haro`
@@ -58,9 +59,9 @@ test('cada oferta sigue su recorrido en el comparador y el cierre afecta a los d
   for (const [origen, destino, km, ida, vuelta, tramos] of [
     ['zaragoza-delicias', miranda, 234.4, '37438', '37437', [propio, acceso]],
     ['barcelona-sants', 'bilbao-abando', 656.9, '00438', '00437', [propio, acceso, orduna]],
-    ['madrid-chamartin', 'logrono', 456.0, '04687', '04786', [pancorbo, acceso, haro]],
-    ['madrid-chamartin', 'bilbao-abando', 491.1, '04187', '04186', [pancorbo, acceso, orduna]],
-    ['burgos-rosa-manzano', 'haro', 103.4, '04687', '04786', [pancorbo, acceso, haro]],
+    ['madrid-chamartin', 'logrono', 456.0, '04687', '04786', [cambiador, pancorbo, acceso, haro]],
+    ['madrid-chamartin', 'bilbao-abando', 491.1, '04187', '04186', [cambiador, pancorbo, acceso, orduna]],
+    ['burgos-rosa-manzano', 'haro', 103.4, '04687', '04786', [cambiador, pancorbo, acceso, haro]],
   ] as const) {
     for (const [from, to, numero] of [[origen, destino, ida], [destino, origen, vuelta]] as const) {
       const directos = trenesDirectos(llamadas(from), llamadas(to))

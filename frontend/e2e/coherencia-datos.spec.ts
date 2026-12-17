@@ -39,7 +39,7 @@ test('la instantánea mantiene máximas, longitudes y fuentes coherentes en toda
 
 for (const caso of [
   { line: 'lav-madrid-barcelona', segment: 'guadalajara-yebes:las-inviernas', speed: 300, power: '25 kV 50 Hz' },
-  { line: 'burgos-miranda-vitoria', segment: 'burgos-rosa-manzano:briviesca', speed: 160, power: '3 kV CC' },
+  { line: 'burgos-miranda-vitoria', segment: 'aguja-cambiador-burgos:briviesca', speed: 160, power: '3 kV CC' },
 ]) {
   test(`${caso.line}: cabecera y tramo corregido con fuente oficial`, async ({ page }) => {
     await page.goto(`/linea/${caso.line}`)

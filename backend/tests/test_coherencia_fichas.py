@@ -94,23 +94,23 @@ def test_validate_rechaza_vias_heredadas_sin_procedencia(tmp_path: Path) -> None
 @pytest.mark.parametrize(
     "line_id,maximum,typical",
     [
-        ("lav-madrid-barcelona", 300, 300),
-        ("burgos-miranda-vitoria", 160, 155),
+        ("lav-madrid-barcelona", 300, [300]),
+        ("burgos-miranda-vitoria", 160, [160, 155]),
     ],
 )
 def test_los_dos_casos_conservan_la_maxima_oficial_y_la_predominante(
-    line_id: str, maximum: int, typical: int
+    line_id: str, maximum: int, typical: list[int]
 ) -> None:
     net = ValidationLine(DATA_DIR / "curated" / f"{line_id}.json", DATA_DIR).network
-    segment = next(
+    segments = [
         s
         for s in net.segments
         if "max_speed_kmh" in s.attributes
         and s.attributes["max_speed_kmh"].source_id == "adif-declaracion-red-2026-mapas"
-    )
+    ]
     assert net.spec.line.max_speed_kmh == max(s.max_speed_kmh or 0 for s in net.segments) == maximum
-    assert segment.max_speed_kmh == maximum
-    assert segment.typical_speed_kmh == typical
+    assert [s.max_speed_kmh for s in segments] == [maximum] * len(typical)
+    assert [s.typical_speed_kmh for s in segments] == typical
 
 
 @pytest.mark.parametrize(

@@ -1,0 +1,77 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": 18552,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -3.66621432588169,
+          42.3709155441124
+        ]
+      },
+      "properties": {
+        "FID": 18552,
+        "NOMBRE": "BURGOS-ROSA MANZANO",
+        "COD_DEPEND": "11014",
+        "COD_TRAMO": "110800150",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "90597",
+        "CODIGO_POS": "9006",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4691174.8119,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20658,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -3.65947367555673,
+          42.3727235635573
+        ]
+      },
+      "properties": {
+        "FID": 20658,
+        "NOMBRE": "CAMB. BURGOS",
+        "COD_DEPEND": "08020",
+        "COD_TRAMO": "111360010",
+        "COD_TIPO_D": "C",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": " ",
+        "CODIGO_POS": " ",
+        "COD_TITULA": "AV",
+        "UTM_Y": 4691371.2413,
+        "V_DESDE": 51
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20661,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -3.65752430741611,
+          42.3731481203518
+        ]
+      },
+      "properties": {
+        "FID": 20661,
+        "NOMBRE": "BURGOS AG. KM. 374,2",
+        "COD_DEPEND": "A0825",
+        "COD_TRAMO": "011000241",
+        "COD_TIPO_D": "B",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": " ",
+        "CODIGO_POS": " ",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4691417.1395,
+        "V_DESDE": 51
+      }
+    }
+  ]
+}

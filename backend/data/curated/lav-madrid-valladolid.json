@@ -406,8 +406,12 @@
           "node": "bif-venta-de-banos"
         },
         {
-          "line": "burgos-miranda-vitoria",
+          "line": "enlace-cambiador-burgos",
           "node": "burgos-rosa-manzano"
+        },
+        {
+          "line": "burgos-miranda-vitoria",
+          "node": "aguja-cambiador-burgos"
         }
       ]
     },
@@ -425,8 +429,12 @@
           "node": "bif-venta-de-banos"
         },
         {
-          "line": "burgos-miranda-vitoria",
+          "line": "enlace-cambiador-burgos",
           "node": "burgos-rosa-manzano"
+        },
+        {
+          "line": "burgos-miranda-vitoria",
+          "node": "aguja-cambiador-burgos"
         }
       ]
     },
@@ -444,8 +452,12 @@
           "node": "bif-venta-de-banos"
         },
         {
-          "line": "burgos-miranda-vitoria",
+          "line": "enlace-cambiador-burgos",
           "node": "burgos-rosa-manzano"
+        },
+        {
+          "line": "burgos-miranda-vitoria",
+          "node": "aguja-cambiador-burgos"
         },
         {
           "line": "vitoria-irun",
@@ -467,8 +479,12 @@
           "node": "bif-venta-de-banos"
         },
         {
-          "line": "burgos-miranda-vitoria",
+          "line": "enlace-cambiador-burgos",
           "node": "burgos-rosa-manzano"
+        },
+        {
+          "line": "burgos-miranda-vitoria",
+          "node": "aguja-cambiador-burgos"
         },
         {
           "line": "vitoria-irun",
@@ -490,8 +506,12 @@
           "node": "bif-venta-de-banos"
         },
         {
-          "line": "burgos-miranda-vitoria",
+          "line": "enlace-cambiador-burgos",
           "node": "burgos-rosa-manzano"
+        },
+        {
+          "line": "burgos-miranda-vitoria",
+          "node": "aguja-cambiador-burgos"
         },
         {
           "line": "vitoria-irun",
@@ -513,8 +533,12 @@
           "node": "bif-venta-de-banos"
         },
         {
-          "line": "burgos-miranda-vitoria",
+          "line": "enlace-cambiador-burgos",
           "node": "burgos-rosa-manzano"
+        },
+        {
+          "line": "burgos-miranda-vitoria",
+          "node": "aguja-cambiador-burgos"
         },
         {
           "line": "vitoria-irun",
@@ -536,8 +560,12 @@
           "node": "bif-venta-de-banos"
         },
         {
-          "line": "burgos-miranda-vitoria",
+          "line": "enlace-cambiador-burgos",
           "node": "burgos-rosa-manzano"
+        },
+        {
+          "line": "burgos-miranda-vitoria",
+          "node": "aguja-cambiador-burgos"
         },
         {
           "line": "miranda-bilbao",
@@ -559,8 +587,12 @@
           "node": "bif-venta-de-banos"
         },
         {
-          "line": "burgos-miranda-vitoria",
+          "line": "enlace-cambiador-burgos",
           "node": "burgos-rosa-manzano"
+        },
+        {
+          "line": "burgos-miranda-vitoria",
+          "node": "aguja-cambiador-burgos"
         },
         {
           "line": "miranda-bilbao",

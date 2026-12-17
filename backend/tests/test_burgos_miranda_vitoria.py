@@ -1,6 +1,6 @@
 """La línea convencional Burgos – Miranda de Ebro – Vitoria (un trecho de la 100 de Adif, Madrid –
 Hendaya): sale de Burgos-Rosa Manzano, donde acaba la alta velocidad de Venta de Baños, y llega a
-Vitoria por Miranda de Ebro. Las ramas de Bilbao, de Logroño y de Altsasu quedan a trazos."""
+Vitoria por Miranda de Ebro. La aguja al este de Burgos incorpora los Alvia que han cambiado de ancho."""
 
 from __future__ import annotations
 
@@ -31,6 +31,7 @@ MAP = "adif-declaracion-red-2026-mapas"
 BURGOS, BRIVIESCA, MIRANDA, VITORIA = "11014", "11109", "11200", "11208"
 NODES = [
     "burgos-rosa-manzano",
+    "aguja-cambiador-burgos",
     "briviesca",
     "pancorbo",
     "aguja-haro-miranda",
@@ -91,6 +92,7 @@ def test_nodes_stations_and_dashed_branches(line: BuiltNetwork) -> None:
     assert [n.spec.id for n in line.nodes] == NODES
     assert line.node("aguja-haro-miranda").spec.kind == "bifurcacion"
     assert {n.spec.id for n in line.nodes if n.spec.rank == "secundario"} == {
+        "aguja-cambiador-burgos",
         "briviesca",
         "pancorbo",
         "aguja-haro-miranda",
@@ -124,7 +126,7 @@ def test_kilometre_points_follow_line_100_after_the_burgos_bypass(line: BuiltNet
     assert line.node("miranda-de-ebro").spec.reference_pk_km == 458.913
     assert line.node("vitoria-gasteiz").spec.reference_pk_km == 492.292
     for node in line.nodes[1:]:
-        if node.spec.id == "aguja-haro-miranda":
+        if node.spec.id in ("aguja-haro-miranda", "aguja-cambiador-burgos"):
             assert node.spec.reference_pk_km is None
             continue
         assert node.spec.reference_pk_km is not None
@@ -137,7 +139,7 @@ def test_double_track_and_speeds_from_the_tracks(line: BuiltNetwork) -> None:
     assert line.spec.line.gauge_mm == 1668 and line.spec.line.electrification == "3 kV CC"
     # las vías de OSM traen la velocidad en todos los tramos; la más baja, el paso de Pancorbo y
     # la llegada a Miranda
-    assert [s.max_speed_kmh for s in line.segments] == [160, 160, 110, 110, 110, 110, 150, 150]
+    assert [s.max_speed_kmh for s in line.segments] == [160, 160, 160, 110, 110, 110, 110, 150, 150]
 
 
 def test_signalling_as_the_map_draws_it(line: BuiltNetwork) -> None:
@@ -191,20 +193,22 @@ def test_the_filter_takes_every_train_that_runs_on_the_line(
 
 
 def test_each_train_counts_on_the_segments_it_runs(feed: GtfsFeed, line: BuiltNetwork) -> None:
-    """Los Alvia de Madrid a Irún recorren la línea entera; los de Logroño y Bilbao la dejan en
-    Miranda de Ebro, y los regionales de Miranda a Altsasu no pasan de Miranda hacia Burgos."""
+    """Los Alvia entran por la aguja del cambiador y los regionales por la 100. Las ramas
+    de Logroño y Bilbao dejan la línea en Miranda. Los de Altsasu a Miranda se quedan al este."""
     trips = select_trips_for_spec(feed, line.spec)
     irun = [t for t in trips if {BURGOS, "11600"} <= set(_stops(t))]
     logrono = [t for t in trips if {BURGOS, "81100"} <= set(_stops(t))]
     bilbao = [t for t in trips if {BURGOS, "13200"} <= set(_stops(t))]
     altsasu = [t for t in trips if BURGOS not in _stops(t) and "11300" in _stops(t)]
     assert irun and logrono and bilbao and altsasu
-    for trip in irun[:10]:
-        assert _short(_passes(trip, feed, line)) == ALL_SEGMENTS
+    assert {t.train_number[:2] for t in irun} == {"04", "18"}
+    for trip in irun:
+        start = 1 if trip.train_number.startswith("04") else 0
+        assert _short(_passes(trip, feed, line)) == ALL_SEGMENTS[start:]
     for trip in logrono + bilbao:
-        assert _short(_passes(trip, feed, line)) == ALL_SEGMENTS[:4]
+        assert _short(_passes(trip, feed, line)) == ALL_SEGMENTS[1:5]
     for trip in altsasu:
-        assert _short(_passes(trip, feed, line)) == ALL_SEGMENTS[4:]
+        assert _short(_passes(trip, feed, line)) == ALL_SEGMENTS[5:]
 
 
 def test_stops_on_each_side_leave_by_the_right_node(spec: NetworkSpec) -> None:
@@ -222,6 +226,7 @@ def test_stops_on_each_side_leave_by_the_right_node(spec: NetworkSpec) -> None:
         assert sm[stop_id].exits == ["vitoria-gasteiz"] and not sm[stop_id].via
     # hacia Valladolid y Madrid, por la alta velocidad de Burgos y la línea de León
     assert [(v.line, v.node) for v in sm["17000"].via] == [
+        ("enlace-cambiador-burgos", "aguja-cambiador-burgos"),
         ("lav-venta-de-banos-burgos", "burgos-rosa-manzano"),
         ("lav-valladolid-leon", "bif-venta-de-banos"),
         ("lav-madrid-valladolid", "valladolid-campo-grande"),
@@ -244,15 +249,20 @@ def test_stops_on_each_side_leave_by_the_right_node(spec: NetworkSpec) -> None:
     ]
     # y al revés: Miranda y Vitoria, desde las líneas de Burgos, León y Madrid
     expected = {
-        LAV_BURGOS_SPEC: [(LINE, "burgos-rosa-manzano")],
+        LAV_BURGOS_SPEC: [
+            ("enlace-cambiador-burgos", "burgos-rosa-manzano"),
+            (LINE, "aguja-cambiador-burgos"),
+        ],
         LAV_LEON_SPEC: [
             ("lav-venta-de-banos-burgos", "bif-venta-de-banos"),
-            (LINE, "burgos-rosa-manzano"),
+            ("enlace-cambiador-burgos", "burgos-rosa-manzano"),
+            (LINE, "aguja-cambiador-burgos"),
         ],
         LAV_VALLADOLID_SPEC: [
             ("lav-valladolid-leon", "valladolid-campo-grande"),
             ("lav-venta-de-banos-burgos", "bif-venta-de-banos"),
-            (LINE, "burgos-rosa-manzano"),
+            ("enlace-cambiador-burgos", "burgos-rosa-manzano"),
+            (LINE, "aguja-cambiador-burgos"),
         ],
     }
     for path, via in expected.items():
