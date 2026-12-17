@@ -1,0 +1,163 @@
+{
+  "commit": "585ac7efc310685f4bcef9b8becd630a57888c58",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-17T14:55:17+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-17T13:56:09.746Z",
+    "fin": "2026-12-17T13:57:31.496Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1259,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/canfranc-huesca",
+        "identificador": "esquema",
+        "t": 3465,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/canfranc-huesca:canfranc:villanua",
+        "identificador": "lista-servicios",
+        "t": 7859,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/canfranc-huesca:aguja-hoya-de-huesca:bif-hoya-de-huesca",
+        "identificador": "lista-servicios",
+        "t": 5955,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/lav-zaragoza-huesca:bif-hoya-de-huesca:huesca",
+        "identificador": "lista-servicios",
+        "t": 3335,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/canfranc/zaragoza-delicias",
+        "identificador": "recorrido",
+        "t": 2697,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/zaragoza-delicias/canfranc",
+        "identificador": "recorrido",
+        "t": 5094,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/lav-zaragoza-huesca:bif-hoya-de-huesca:huesca/cierre/2026-12-18/08:44-08:45",
+        "identificador": "sim-resultado",
+        "t": 7095,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/lav-zaragoza-huesca:bif-hoya-de-huesca:huesca/cierre/2026-12-18/08:51-08:52",
+        "identificador": "sim-resultado",
+        "t": 2561,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 4
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 94
+  },
+  "movil": {
+    "inicio": "2026-12-17T13:57:31.619Z",
+    "fin": "2026-12-17T13:58:44.138Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 2628,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/canfranc-huesca",
+        "identificador": "esquema",
+        "t": 2288,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/canfranc-huesca:canfranc:villanua",
+        "identificador": "lista-servicios",
+        "t": 4175,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/canfranc-huesca:aguja-hoya-de-huesca:bif-hoya-de-huesca",
+        "identificador": "lista-servicios",
+        "t": 7800,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/lav-zaragoza-huesca:bif-hoya-de-huesca:huesca",
+        "identificador": "lista-servicios",
+        "t": 7112,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/canfranc/zaragoza-delicias",
+        "identificador": "recorrido",
+        "t": 2203,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/zaragoza-delicias/canfranc",
+        "identificador": "recorrido",
+        "t": 2239,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/lav-zaragoza-huesca:bif-hoya-de-huesca:huesca/cierre/2026-12-18/08:44-08:45",
+        "identificador": "sim-resultado",
+        "t": 6077,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/lav-zaragoza-huesca:bif-hoya-de-huesca:huesca/cierre/2026-12-18/08:51-08:52",
+        "identificador": "sim-resultado",
+        "t": 5478,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {},
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 68
+  }
+}
