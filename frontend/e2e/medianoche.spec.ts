@@ -4,11 +4,11 @@ import { expect, test, type Page } from '@playwright/test'
 import type { LineDetailOut, SegmentServicesOut } from '../src/data/types.ts'
 import { alternativas } from './instantanea.ts'
 
-// Un tren es del día en que sale. El AVE 02210 entra en este tramo a las 23:09 y su margen de
+// Un tren es del día en que sale. El AVE 02212 entra en este tramo a las 23:47 y su margen de
 // estimación pasa de la medianoche: antes salía dos veces en la lista, la de hoy y la de la víspera,
 // y la lista tenía un tren más que el esquema y que «Tramos sin otro camino».
-const LINEA = 'lav-madrid-sevilla'
-const TRAMO = `${LINEA}:bif-malaga:majarabique`
+const LINEA = 'lav-cordoba-malaga'
+const TRAMO = `${LINEA}:bif-gobantes:pb-alora`
 
 const leer = <T>(ruta: string) => JSON.parse(readFileSync(new URL(`../public/data/${ruta}`, import.meta.url), 'utf-8')) as T
 const servicios = leer<SegmentServicesOut>(`segments/${TRAMO.replaceAll(':', '--')}.json`)
@@ -43,9 +43,12 @@ test.describe('Trenes al filo de la medianoche', () => {
     await expect(ficha).toBeVisible()
     const n = servicios.passes.length
     expect(n).toBe(analisis.trains)
+    const ultimo = servicios.passes.find((p) => p.service.train_number === '02212')!
+    expect(ultimo.exit).toBe('23:53')
+    expect(ultimo.exit_margin_min).toBeGreaterThan(7)
     await expect(ficha.getByRole('heading', { name: /Trenes que lo recorren/ })).toContainText(`· ${n} el `)
     await expect(page.getByTestId('lista-servicios').locator('li')).toHaveCount(n)
-    await expect(page.getByTestId('lista-servicios').locator('li').filter({ hasText: 'AVE 02210' })).toHaveCount(1)
+    await expect(page.getByTestId('lista-servicios').locator('li').filter({ hasText: 'AVE 02212' })).toHaveCount(1)
     // ningún tren para en los dos extremos: todas las horas son calculadas, y la frase lo dice sin ceros
     await expect(page.getByTestId('tramo-hora-de-paso')).toHaveText('Ninguno para en los dos extremos del tramo: la hora a la que pasan está calculada.')
     await expect(page.getByTestId('tramo-alternativa')).toContainText(`${analisis.without_alternative} trenes no tendrían otro camino`)
