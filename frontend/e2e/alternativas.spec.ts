@@ -79,7 +79,7 @@ test.describe('Tramos sin otro camino', () => {
     await abrirPanel(page)
     // lo esencial, a la vista: cuántos trenes, si tienen otro camino y dónde se ha buscado
     await expect(page.getByTestId('tramo-alternativa')).toHaveText(
-      'Si este tramo se cortara, sus 120 trenes tendrían otro camino en las líneas que Oniel tiene cargadas. Para los más numerosos (45, entre Madrid-Puerta de Atocha y Sevilla-Santa Justa), 97 km y 1 h 46 min más.',
+      'Si este tramo se cortara, sus 121 trenes tendrían otro camino en las líneas que Oniel tiene cargadas. Para los más numerosos (45, entre Madrid-Puerta de Atocha y Sevilla-Santa Justa), 97 km y 1 h 46 min más.',
     )
     const detalle = page.getByTestId('tramo-alternativa-detalle')
     await expect(detalle).toBeHidden()
@@ -98,7 +98,7 @@ test.describe('Tramos sin otro camino', () => {
     )
     // para los de Granada el otro camino, por Moreda, es más corto
     await expect(grupos.nth(2)).toContainText('8 trenes entre Madrid-Puerta de Atocha y Cádiz')
-    await expect(grupos.nth(3)).toContainText('6 trenes entre Madrid-Puerta de Atocha y Granada')
+    await expect(grupos.nth(3)).toContainText('7 trenes entre Madrid-Puerta de Atocha y Granada')
     await expect(grupos.nth(3)).toContainText('82 km')
     // Los dos grupos de Intercity desviados por Manzanares ya no circulan en esta fecha.
     await expect(detalle).not.toContainText('7 km y 38 min más')
@@ -187,14 +187,14 @@ test.describe('Tramos sin otro camino', () => {
     // el que más trenes lleva, desde que está cargado el ramal de Toledo: el último de la línea de Sevilla antes
     // de La Sagra, por el que pasan también los Avant de Toledo, que no tienen otro camino
     await expect(otros.first()).toContainText('Bifurcación Yeles – Bifurcación La Sagra')
-    await expect(otros.first()).toContainText('150 trenes')
+    await expect(otros.first()).toContainText('151 trenes')
     await expect(otros.first()).toContainText('30 sin él')
     await expect(otros.first()).toContainText('+90 km · +1 h 8 min')
     // de Córdoba a la bifurcación de Málaga pasan también los que no paran en Madrid. Los que siguen a Sevilla no
     // tienen otro camino: la vuelta por Granada llega a la bifurcación por la línea de Málaga, y para tomar la de
     // Sevilla habría que invertir la marcha en Córdoba, que es lo cortado. Los de Málaga sí lo tienen
     const cordoba = otros.filter({ hasText: 'Córdoba – Bifurcación Málaga-Alta Velocidad' })
-    await expect(cordoba).toContainText('142 trenes')
+    await expect(cordoba).toContainText('143 trenes')
     await expect(cordoba).toContainText('89 sin él')
     await expect(cordoba).toContainText('+140 km · +2 h 21 min')
     await expect(resto).toContainText('no mira si el tren cabe por él')

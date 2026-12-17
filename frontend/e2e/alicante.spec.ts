@@ -1,4 +1,6 @@
 import { expect, test } from '@playwright/test'
+import type { SegmentServicesOut } from '../src/data/types.ts'
+import { cobertura } from './instantanea.ts'
 
 /** El campo del buscador: en escritorio está a la vista; en el móvil lo despliega la lupa. */
 async function abrirBuscador(page: import('@playwright/test').Page) {
@@ -41,7 +43,9 @@ test.describe('La línea de alta velocidad Albacete – Alicante', () => {
     await page.goto('/tramo/lav-albacete-alicante:albacete-los-llanos:chinchilla-av')
     const ficha = page.getByTestId('detalle-tramo')
     await expect(ficha).toBeVisible()
-    await expect(page.getByTestId('tramo-operadores-no-oficiales')).toContainText('Los trenes de Iryo salen de una compilación no oficial')
+    await expect(page.getByTestId('tramo-operadores')).toHaveText('Renfe Viajeros 31')
+    await expect(page.getByTestId('tramo-operadores-no-oficiales')).toHaveCount(0)
+    await expect(ficha.getByTestId('horario-parcial')).toContainText('Horario no disponible para Ouigo España')
     await expect(page.getByTestId('tramo-atributo-proteccion_tren')).toHaveText('Sin dato publicado')
     await expect(page.getByTestId('tramo-atributo-bloqueo')).toHaveText('De control automático')
   })
@@ -70,4 +74,38 @@ test.describe('La línea de alta velocidad Albacete – Alicante', () => {
     await expect(porCuenca).toContainText('Pasa por Cuenca, Albacete y Villena Alta Velocidad.')
     await expect(porCuenca).toContainText('Recorre tres líneas')
   })
+})
+
+test('los tramos conservan sus recuentos del 18 de diciembre y los del 15 de enero', { tag: '@api' }, async ({ request, page }) => {
+  test.skip(Boolean(process.env.ONIEL_E2E_STATIC), 'El contraste por fecha necesita la API.')
+  const tramos = [
+    ['lav-albacete-alicante:albacete-los-llanos:chinchilla-av', 34, 2, 31, 0],
+    ['lav-madrid-valencia:madrid-chamartin:paso-bajo-atocha', 56, 16, 53, 16],
+    ['lav-madrid-valencia:horcajada:cuenca-fernando-zobel', 68, 16, 65, 16],
+    ['baipas-zaragoza:bif-moncasi:bif-canal-imperial', 19, 11, 15, 11],
+    ['lav-madrid-barcelona:bif-moncasi:zaragoza-delicias', 50, 19, 49, 19],
+    ['lav-madrid-barcelona:calatayud:cambiador-plasencia-de-jalon', 81, 30, 76, 30],
+    ['lav-madrid-sevilla:adamuz:cordoba', 68, 28, 93, 28],
+    ['lav-madrid-sevilla:bif-yeles:bif-la-sagra', 98, 28, 123, 28],
+    ['lav-madrid-sevilla:cordoba:bif-malaga', 90, 28, 115, 28],
+  ] as const
+  for (const [id, renfeDic, iryoDic, renfeEne, iryoEne] of tramos) {
+    for (const [date, renfe, iryo] of [['2026-12-18', renfeDic, iryoDic], ['2027-01-15', renfeEne, iryoEne]] as const) {
+      const respuesta = await request.get('/api/segments/' + id + '/services', { params: { date } })
+      expect(respuesta.ok()).toBe(true)
+      const datos = await respuesta.json() as SegmentServicesOut
+      expect(datos.date).toBe(date)
+      const operadores = datos.passes.map((p) => p.service.operator_id)
+      expect(operadores.filter((o) => o === 'renfe')).toHaveLength(renfe)
+      expect(operadores.filter((o) => o === 'iryo')).toHaveLength(iryo)
+      expect(operadores).toHaveLength(renfe + iryo)
+    }
+  }
+  // Se elige en el arranque un viernes en el que también constan dos trenes de Iryo al sur de Albacete.
+  await page.route('**/api/coverage', (route) => route.fulfill({ json: { ...cobertura, reference_date: '2026-12-18' } }))
+  await Promise.all([page.waitForResponse('**/api/lines'), page.waitForResponse('**/api/coverage'), page.goto('/')])
+  await expect(page.getByTestId('vista-red')).toBeVisible()
+  await page.goto(new URL('#/tramo/' + tramos[0][0], page.url()).href)
+  await expect(page.getByTestId('tramo-operadores')).toHaveText('Renfe Viajeros 34 · Iryo 2')
+  await expect(page.getByTestId('tramo-operadores-no-oficiales')).toContainText('Los trenes de Iryo salen de una compilación no oficial')
 })
