@@ -632,6 +632,31 @@ def test_la_276_continua_la_240_en_los_dos_sentidos(graph: Graph) -> None:
             assert [p.segment_ids for p in paths] == [remaining.segment_ids]
 
 
+@pytest.mark.parametrize("order", [("BC", "BD"), ("BD", "BC")])
+def test_dos_enlaces_con_un_brazo_comun(order: tuple[str, str]) -> None:
+    # Los triángulos ABC y ABD comparten AB. Solo entre B y C se puede invertir en A.
+    nodes = {n: GraphNode(n, n, "estacion", "principal") for n in "ABCD"}
+    lines = ("AB", "AC", "AD", *order)
+    network = Graph(
+        nodes,
+        tuple(Edge(s, s, s[0], s[1], 1, 100, 2) for s in lines),
+        {s: s for s in lines},
+        {s: {s[0]: 0.0, s[1]: 1.0} for s in lines},
+        link_of={s: "A" + s[1] for s in order},
+        link_reversal_at={"BC": "A"},
+    )
+    assert network.link_sides()["AB"] == {"BD": 1, "BC": 1}
+    for start, end in [("B", "C"), ("C", "B")]:
+        direct, via = find_routes(network, start, end)
+        assert direct.segment_ids == ["BC"] and not direct.reverse_node_ids
+        assert via.node_ids == [start, "A", end] and via.reverse_node_ids == ["A"]
+        assert find_routes(network, start, end, Scenario(closures=["BC"])) == [via]
+    for start, end in [("B", "D"), ("D", "B")]:
+        (only,) = find_routes(network, start, end)
+        assert only.segment_ids == ["BD"]
+        assert not find_routes(network, start, end, Scenario(closures=["BD"]))
+
+
 def test_no_route_turns_a_corner_of_the_link_triangle(graph: Graph) -> None:
     """El enlace de Monforte del Cid cierra un triángulo con la línea de Alicante y la de Murcia,
     y de un lado a otro solo se pasa invirtiendo la marcha: ningún recorrido lo hace. Lo mismo
@@ -656,13 +681,23 @@ def test_no_route_turns_a_corner_of_the_link_triangle(graph: Graph) -> None:
     side_alicante = f"{LAV_ALICANTE}:bif-murcia:monforte-del-cid-av"
     side_murcia = f"{LAV_MURCIA}:bif-murcia:bif-vinalopo"
     all_sides = graph.link_sides()
-    assert {s: side for s, side in all_sides.items() if side[0] == "enlace-monforte-del-cid"} == {
+    assert {
+        s: (link, n)
+        for s, sides in all_sides.items()
+        for link, n in sides.items()
+        if link == "enlace-monforte-del-cid"
+    } == {
         LINK: ("enlace-monforte-del-cid", 0),
         side_alicante: ("enlace-monforte-del-cid", 1),
         side_murcia: ("enlace-monforte-del-cid", 2),
     }
     tunnel = "enlace-atocha-chamartin"
-    assert {s: n for s, (link, n) in all_sides.items() if link != "enlace-monforte-del-cid"} == {
+    assert {
+        s: n
+        for s, sides in all_sides.items()
+        for link, n in sides.items()
+        if link != "enlace-monforte-del-cid"
+    } == {
         "hospitalet-sants:l-hospitalet-de-llobregat:barcelona-sants": 0,
         "enlace-blancales-yeles:bif-blancales:bif-yeles": 0,
         f"{LAV_VALENCIA}:bif-torrejon-de-velasco:bif-blancales": 2,
