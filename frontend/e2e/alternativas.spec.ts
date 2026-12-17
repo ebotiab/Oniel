@@ -184,12 +184,17 @@ test.describe('Tramos sin otro camino', () => {
     await resto.locator('summary').click()
     const otros = page.getByTestId('lista-con-alternativa').locator('li')
     await expect(otros).toHaveCount(con)
-    // el que más trenes lleva, desde que está cargado el ramal de Toledo: el último de la línea de Sevilla antes
-    // de La Sagra, por el que pasan también los Avant de Toledo, que no tienen otro camino
-    await expect(otros.first()).toContainText('Bifurcación Yeles – Bifurcación La Sagra')
-    await expect(otros.first()).toContainText('151 trenes')
-    await expect(otros.first()).toContainText('30 sin él')
-    await expect(otros.first()).toContainText('+90 km · +1 h 8 min')
+    // Entre Los Gavilanes y Torrejón pasan también los de Levante que entran en Atocha por la 010.
+    const gavilanes = otros.first()
+    await expect(gavilanes).toContainText('Bifurcación Los Gavilanes – Bifurcación Torrejón de Velasco')
+    await expect(gavilanes).toContainText('157 trenes')
+    await expect(gavilanes).toContainText('30 sin él')
+    await expect(gavilanes).toContainText('+90 km · +1 h 8 min')
+    // Los Avant de Toledo siguen hasta La Sagra. Desde Yeles el recuento incluye los que evitan Madrid.
+    const yeles = otros.filter({ hasText: 'Bifurcación Yeles – Bifurcación La Sagra' })
+    await expect(yeles).toContainText('151 trenes')
+    await expect(yeles).toContainText('30 sin él')
+    await expect(yeles).toContainText('+90 km · +1 h 8 min')
     // de Córdoba a la bifurcación de Málaga pasan también los que no paran en Madrid. Los que siguen a Sevilla no
     // tienen otro camino: la vuelta por Granada llega a la bifurcación por la línea de Málaga, y para tomar la de
     // Sevilla habría que invertir la marcha en Córdoba, que es lo cortado. Los de Málaga sí lo tienen
