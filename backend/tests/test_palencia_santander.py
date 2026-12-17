@@ -5,6 +5,7 @@ longitud."""
 
 from __future__ import annotations
 
+import json
 from collections import Counter
 
 import pytest
@@ -19,8 +20,14 @@ from conftest import (
 from oniel.geo import haversine_km
 from oniel.gtfs.reader import GtfsFeed, GtfsTrip
 from oniel.gtfs.trips import calls_for_trip, calls_on_line, route_for_trip, select_trips_for_spec
-from oniel.network.build import BuiltNetwork, build_network
-from oniel.network.spec import NetworkSpec, load_annotations, load_network_spec, load_sources
+from oniel.network.build import BuiltNetwork, build_network, trace_osm_relation
+from oniel.network.spec import (
+    GeometryPart,
+    NetworkSpec,
+    load_annotations,
+    load_network_spec,
+    load_sources,
+)
 from oniel.sim.passes import LineSegment, SegmentPass, resolve_passes
 from oniel.validate import loaded_line
 
@@ -89,17 +96,46 @@ def _short(passes: list[SegmentPass]) -> list[str]:
     )
 
 
-def test_the_geometry_is_one_relation_from_palencia_to_santander(line: BuiltNetwork) -> None:
-    """La relación de servicio de la línea 160 es de una pieza: 217,0 km, lo mismo que da
-    Wikipedia. Acaba a la entrada de la estación de Santander, unos 400 m antes de los andenes."""
+def test_la_linea_160_llega_a_la_parada_de_santander_sin_rebasarla(line: BuiltNetwork) -> None:
+    """La relación acaba a la entrada. El último corte excluye la topera."""
     coords = line.line.polyline.coords
     assert haversine_km(coords[0], (-4.5336556, 42.0158571)) < 0.05
-    assert haversine_km(coords[-1], (-3.8164434, 43.4578983)) < 0.05
-    assert [p.source_id for p in line.line.part_spans] == ["osm-relation-4220975"]
+    assert coords.count((-3.8164434, 43.4578983)) == 1
+    assert coords[-1] == (-3.8118904, 43.4592409)
+    assert [p.source_id for p in line.line.part_spans] == [
+        "osm-relation-4220975",
+        "osm-anden-santander-1453569321",
+    ]
     assert not line.line.gaps_km
-    assert line.line.polyline.length_km == pytest.approx(217.0, abs=0.1)
-    assert all(n.offset_m < 25 for n in line.nodes[:-1])
-    assert line.node("santander").offset_m < 400
+    assert line.line.polyline.length_km == pytest.approx(217.377, abs=0.001)
+    assert all(n.offset_m < 25 for n in line.nodes)
+    assert line.node("santander").offset_m < 1
+    assert line.segments[-1].length_km == pytest.approx(1.421, abs=0.001)
+
+
+def test_la_via_de_anden_se_identifica_sin_inventar_una_etiqueta_ref() -> None:
+    raw = json.loads((DATA_DIR / "raw/osm/via_1453569321_santander_2026-12-17.json").read_bytes())
+    a, b = (-3.8164434, 43.4578983), (-3.8118904, 43.4592409)
+    viaje = trace_osm_relation(raw, None, a, b, way_id=1453569321)
+    vuelta = trace_osm_relation(raw, None, b, a, way_id=1453569321)
+    assert viaje.polyline.coords == vuelta.polyline.coords[::-1]
+    assert viaje.polyline.length_km == pytest.approx(0.398, abs=0.002)
+    with pytest.raises(ValueError, match="de forma unívoca"):
+        trace_osm_relation(raw, None, a, b, way_id=1453569322)
+    raw["elements"] = [x for x in raw["elements"] if x["id"] != 13330330520]
+    with pytest.raises(ValueError, match="Faltan nodos"):
+        trace_osm_relation(raw, None, a, b, way_id=1453569321)
+    with pytest.raises(ValueError, match="way_id"):
+        GeometryPart.model_validate(
+            {
+                "source_id": "prueba",
+                "file": "prueba.json",
+                "way_ref": "160",
+                "way_id": 1453569321,
+                "from": a,
+                "to": b,
+            }
+        )
 
 
 def test_nodes_and_main_stations(line: BuiltNetwork) -> None:

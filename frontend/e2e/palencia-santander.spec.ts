@@ -28,6 +28,8 @@ test.describe('Línea convencional de Palencia a Santander', () => {
     expect(nodos).toHaveLength(22)
     expect(nodos[0].id).toBe('palencia')
     expect(nodos.at(-1)?.id).toBe('santander')
+    expect(nodos.at(-1)?.km).toBe(217.377)
+    expect(findRoutes(grafo, 'santander', 'palencia')[0].length_km).toBe(217.4)
     const lineasDe = (id: string) => red.nodes.filter((n) => n.id === id).map((n) => n.line_id)
     expect(lineasDe('palencia')).toContain(LINEA)
     expect(lineasDe('palencia')).toContain(LAV_LEON)
@@ -49,7 +51,7 @@ test.describe('Línea convencional de Palencia a Santander', () => {
 
   test('el comparador lleva de Madrid a Santander por Valladolid y Palencia', () => {
     const [primera] = findRoutes(grafo, CHAMARTIN, 'santander')
-    expect(primera.length_km).toBe(446.8)
+    expect(primera.length_km).toBe(447.2)
     expect(primera.line_ids).toEqual(['lav-madrid-valladolid', LAV_LEON, LINEA])
   })
 
@@ -91,7 +93,7 @@ test.describe('Línea convencional de Palencia a Santander', () => {
     await page.goto(`/recorridos/${CHAMARTIN}/santander`)
     const recorrido = page.getByTestId('recorrido').first()
     await expect(recorrido).toBeVisible()
-    await expect(recorrido).toContainText('446,8 km')
+    await expect(recorrido).toContainText('447,2 km')
     await expect(recorrido).toContainText('Palencia')
   })
 })

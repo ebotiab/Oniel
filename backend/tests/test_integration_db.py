@@ -2460,11 +2460,13 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
             + 5  # dependencias, reapertura y tres fuentes de la línea 110
             + 2  # paradas de Soria y trazado
             + 2  # dependencias del Pisuerga y configuración de Palencia
+            + 1  # vía hasta el punto de parada de Santander
             + 4  # paradas del Jalón, dos relaciones y estudio de Transportes
             + 3  # dependencias y dos anejos del estudio de Hortaleza
         )
     )
     assert sum(s["id"] == "adif-tramos-v68" for s in cov["sources"]) == 1
+    assert sum(s["id"] == "osm-anden-santander-1453569321" for s in cov["sources"]) == 1
     assert "línea convencional" in cov["notice"]
     assert "la línea convencional Manzanares – Ciudad Real" in cov["notice"]
     assert "la línea convencional Espelúy – Jaén" in cov["notice"]

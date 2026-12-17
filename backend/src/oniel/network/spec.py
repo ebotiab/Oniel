@@ -184,7 +184,7 @@ class GeometryPart(BaseModel):
 
     Las vías son las de una relación (``relation_id``) o, si el fichero no trae ninguna, las que
     llevan una misma etiqueta ``ref`` (``way_ref``; el enlace de Monforte del Cid son las vías con
-    ``ref=048``).
+    ``ref=048``). Una vía de andén sin etiqueta se identifica por su número de OSM (``way_id``).
     """
 
     model_config = ConfigDict(populate_by_name=True)
@@ -193,6 +193,7 @@ class GeometryPart(BaseModel):
     file: str
     relation_id: int | None = None
     way_ref: str | None = None
+    way_id: int | None = Field(default=None, gt=0)
     #: Códigos CODTRAMO de la tramificación común en el orden de recorrido.
     adif_sections: list[str] | None = Field(default=None, min_length=1)
     #: Una línea GeoJSON ya recortada por el gestor o por el proceso de preparación.
@@ -205,10 +206,10 @@ class GeometryPart(BaseModel):
 
     @model_validator(mode="after")
     def _one_of(self) -> GeometryPart:
-        options = (self.relation_id, self.way_ref, self.geojson_id, self.adif_sections)
+        options = (self.relation_id, self.way_ref, self.way_id, self.geojson_id, self.adif_sections)
         if sum(v is not None for v in options) != 1:
             raise ValueError(
-                "una parte de la geometría lleva relation_id, way_ref, geojson_id o adif_sections"
+                "una parte de la geometría lleva relation_id, way_ref, way_id, geojson_id o adif_sections"
             )
         if self.adif_sections is not None:
             if len(set(self.adif_sections)) != len(self.adif_sections):
