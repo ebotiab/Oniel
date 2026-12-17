@@ -5,6 +5,7 @@ from __future__ import annotations
 import datetime as dt
 import hashlib
 import json
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
@@ -28,7 +29,6 @@ def _sha256(path: Path) -> str | None:
 async def upsert_sources(
     conn: asyncpg.Connection, sources: list[SourceSpec], data_dir: Path
 ) -> int:
-    # Una sola ida y vuelta para todas las filas: el registro se repasa con cada línea.
     await conn.executemany(
         """
         INSERT INTO sources (id, name, publisher, url, license, license_url, retrieved_on, coverage, notes, checksum_sha256)
@@ -72,21 +72,42 @@ async def upsert_zones(conn: asyncpg.Connection, zones: list[ZoneSpec]) -> int:
     return len(zones)
 
 
-async def import_network(
-    conn: asyncpg.Connection, spec_path: Path, sources_path: Path, data_dir: Path
-) -> dict[str, Any]:
-    spec = load_network_spec(spec_path)
+@dataclass(frozen=True)
+class ImportedCatalogs:
+    """Referencias de las fuentes y zonas ya escritas en esta transacción."""
+
+    source_urls: dict[str, str | None]
+    zone_ids: frozenset[str]
+
+
+async def import_catalogs(
+    conn: asyncpg.Connection, sources_path: Path, data_dir: Path
+) -> ImportedCatalogs:
     sources = load_sources(sources_path)
     zones = load_zones(data_dir / ZONES_FILE)
-    if spec.line.zone not in {z.id for z in zones}:
-        raise ValueError(
-            f"{spec.line.id} declara la zona {spec.line.zone}, que no está en zonas.json"
-        )
+    await upsert_sources(conn, sources, data_dir)
+    await upsert_zones(conn, zones)
+    return ImportedCatalogs({s.id: s.url for s in sources}, frozenset(z.id for z in zones))
+
+
+async def import_network(
+    conn: asyncpg.Connection,
+    spec_path: Path,
+    sources_path: Path,
+    data_dir: Path,
+    *,
+    catalogs: ImportedCatalogs | None = None,
+) -> dict[str, Any]:
+    spec = load_network_spec(spec_path)
     with logfire.span("import network {line}", line=spec.line.id):
-        net = build_network(spec, data_dir)
         async with conn.transaction():
-            await upsert_sources(conn, sources, data_dir)
-            await upsert_zones(conn, zones)
+            if catalogs is None:
+                catalogs = await import_catalogs(conn, sources_path, data_dir)
+            if spec.line.zone not in catalogs.zone_ids:
+                raise ValueError(
+                    f"{spec.line.id} declara la zona {spec.line.zone}, que no está en zonas.json"
+                )
+            net = build_network(spec, data_dir)
             await conn.executemany(
                 """
                 INSERT INTO operators (id, name, role, source_id, timetable) VALUES ($1,$2,$3,$4,$5)

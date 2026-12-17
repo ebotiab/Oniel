@@ -156,16 +156,24 @@ async def _import_all(
     from oniel.export.snapshot import export_snapshot
     from oniel.gtfs.importer import analyze_passes, import_gtfs
     from oniel.network.annotations import import_annotations
-    from oniel.network.importer import import_network
+    from oniel.network.importer import import_catalogs, import_network
 
     migrations = await migrate(conn)
     fingerprint = import_fingerprint(data_dir, src_dir)
     if if_changed and await last_import_fingerprint(conn) == fingerprint:
         return {"skipped": True, "fingerprint": fingerprint, "migrations": migrations}
 
-    nets = [await import_network(conn, path, sources, data_dir) for path in specs]
+    # Cada fuente se comprueba una vez, aunque la citen varias líneas y anotaciones.
+    catalogs = await import_catalogs(conn, sources, data_dir) if specs else None
+    nets = [
+        await import_network(conn, path, sources, data_dir, catalogs=catalogs) for path in specs
+    ]
     # Las anotaciones se refieren a nodos de las líneas: van después de la red.
-    notes = await import_annotations(conn, annotations, sources, data_dir) if annotations else None
+    notes = (
+        await import_annotations(conn, annotations, sources, data_dir, catalogs=catalogs)
+        if annotations
+        else None
+    )
     # Un conjunto de datos por fichero declarado, del más antiguo al más reciente. La lista es la
     # referencia: reimportar la red borra los pasos por tramo de todos los conjuntos, así que uno
     # que ya no esté declarado se quedaría sin ellos y se retira.

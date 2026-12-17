@@ -17,7 +17,7 @@ from typing import Any
 import asyncpg
 import logfire
 
-from oniel.network.importer import upsert_sources
+from oniel.network.importer import ImportedCatalogs, upsert_sources
 from oniel.network.spec import AnnotationSpec, load_annotations, load_sources
 
 
@@ -65,19 +65,28 @@ def check_annotations(
 
 
 async def import_annotations(
-    conn: asyncpg.Connection, path: Path, sources_path: Path, data_dir: Path
+    conn: asyncpg.Connection,
+    path: Path,
+    sources_path: Path,
+    data_dir: Path,
+    *,
+    catalogs: ImportedCatalogs | None = None,
 ) -> dict[str, Any]:
     """Sustituye las anotaciones de la base por las del fichero. Necesita la red ya importada."""
     annotations = load_annotations(path)
-    sources = load_sources(sources_path)
     with logfire.span("import annotations"):
         async with conn.transaction():
-            await upsert_sources(conn, sources, data_dir)
+            if catalogs is None:
+                sources = load_sources(sources_path)
+                await upsert_sources(conn, sources, data_dir)
+                source_urls = {s.id: s.url for s in sources}
+            else:
+                source_urls = catalogs.source_urls
             rows = await conn.fetch("SELECT line_id, node_id FROM line_nodes ORDER BY line_id, seq")
             line_nodes: dict[str, list[str]] = {}
             for r in rows:
                 line_nodes.setdefault(r["line_id"], []).append(r["node_id"])
-            problems = check_annotations(annotations, line_nodes, {s.id: s.url for s in sources})
+            problems = check_annotations(annotations, line_nodes, source_urls)
             if problems:
                 raise ValueError(
                     f"{path.name} no encaja con la red cargada: " + "; ".join(problems)
