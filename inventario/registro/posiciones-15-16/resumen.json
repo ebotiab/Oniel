@@ -1,0 +1,16 @@
+{
+  "clasificación": {
+    "extremos distintos o varias ofertas": 7234,
+    "fuera del margen": 11,
+    "madrugada": 90,
+    "mismo tramo del catálogo": 29407,
+    "revisar": 1109,
+    "sin asignación": 554,
+    "sin número del ámbito ese día": 4949,
+    "varios tramos a diez metros": 8860
+  },
+  "huella_patrones": "c7c9b59ce1202e33904f9f9a7bce5223bd1ad05eace7f3961b9788f5eb090396",
+  "observaciones": 52214,
+  "sin_itinerario": 46,
+  "tramos_para_revisar": 191
+}

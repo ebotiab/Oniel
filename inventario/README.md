@@ -318,3 +318,13 @@ uv run --locked python ediciones_renfe.py \
   ../backend/data/raw/renfe/google_transit_av_ld_md_2026-12-17.zip \
   --desde 2026-12-17
 ```
+
+### Contraste conjunto de posiciones del 15 y 16 de diciembre
+
+El [primer contraste](registro/posiciones-15-16/resumen.json) usa los patrones de la revisión 18. Se puede repetir desde esa versión de los criterios, después de ejecutar `control.py`, con `uv run --locked python barrido.py`. Cada revisión posterior puede dar otras discrepancias al cambiar las asignaciones. El informe conserva la huella de los patrones. Las cuatro [copias fechadas y verificadas](originales/posiciones-2026-12-15-16/fuentes.json) son de Renfe Viajeros, CC BY 4.0, mediante el [archivo de renfe-tracker](https://github.com/EdenRochmanSharabi/renfe-tracker/blob/c8b5cdee115e9f587f3c010facaec4dfb58cac79/README.md). Son muestras de terceros cada cinco minutos, comprimidas aquí sin cambiar el contenido. La hora de consulta del archivo se convierte de UTC a Madrid y puede diferir del momento en que el tren comunicó la posición.
+
+Se comprueban 52.214 observaciones únicas. Para el cruce automático se exige el mismo número, fecha del calendario, sentido, origen y destino comerciales de un único patrón de Renfe dentro del ámbito. Se aparta la madrugada antes de las tres porque puede corresponder al día anterior. También se separan las capturas sin itinerario, las que quedan fuera del margen de diez metros y las cercanas a varios tramos del catálogo. El [detalle](registro/posiciones-15-16/por-revisar.tsv) contiene 1.109 puntos sobre una sección distinta de las previstas. Otras 29.407 posiciones caen sobre una sección prevista, sin demostrar que la recorran en toda su longitud.
+
+En el [resumen por tramo](registro/posiciones-15-16/por-tramo.tsv) aparecen 191 secciones que conviene revisar, 46 ausentes de los itinerarios provisionales. Hay 18 de esas 46 con observaciones de al menos dos números diferentes a 100 m o más de ambos extremos, medidos a lo largo del eje. Sirve para priorizar la consulta de esquemas y avisos. Las posiciones pueden ser repetidas, estar ajustadas a un eje o corresponder a un desvío temporal. Ninguna da de alta un tramo ni aporta kilómetros por sí sola.
+
+Un caso es la línea 702. Para el 16 se reconocen seis observaciones de cinco números entre Grisén y Cabañas, tres números en un sentido y dos en el inverso. Es motivo para revisar el itinerario provisional por Casetas de esos trenes. La posición dentro de la 702 no resuelve la ubicación de las agujas respecto a los andenes de [Grisén, #310](https://github.com/ebotiab/Oniel/issues/310).

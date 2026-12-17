@@ -1,0 +1,42 @@
+{
+  "gps-2026-12-15": {
+    "autor": "Renfe Viajeros, copia de renfe-tracker",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://raw.githubusercontent.com/EdenRochmanSharabi/renfe-tracker/c8b5cdee115e9f587f3c010facaec4dfb58cac79/gps/2026-12-15.json",
+    "consulta": "2026-12-17T00:03:31+01:00",
+    "fecha_utc": "2026-12-15",
+    "archivo": "gps-2026-12-15.json.gz",
+    "sha256": "bb7ff968a8f87e0298dd4ab9869b2a69efd330601c840285190bc383554d4f8a"
+  },
+  "gps-night-2026-12-15": {
+    "autor": "Renfe Viajeros, copia de renfe-tracker",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://raw.githubusercontent.com/EdenRochmanSharabi/renfe-tracker/c8b5cdee115e9f587f3c010facaec4dfb58cac79/gps-night/2026-12-15.json",
+    "consulta": "2026-12-17T00:03:31+01:00",
+    "fecha_utc": "2026-12-15",
+    "archivo": "gps-night-2026-12-15.json.gz",
+    "sha256": "c17bf79de868cf282f3a1bbae28e286b569e64f682cf23da92e1da7a84c285f6"
+  },
+  "gps-2026-12-16": {
+    "autor": "Renfe Viajeros, copia de renfe-tracker",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://raw.githubusercontent.com/EdenRochmanSharabi/renfe-tracker/c8b5cdee115e9f587f3c010facaec4dfb58cac79/gps/2026-12-16.json",
+    "consulta": "2026-12-17T00:03:31+01:00",
+    "fecha_utc": "2026-12-16",
+    "archivo": "gps-2026-12-16.json.gz",
+    "sha256": "cf989cc7cfb7bb27a934fbfa6639faf5f2e30392c919842a76074e428d939c56"
+  },
+  "gps-night-2026-12-16": {
+    "autor": "Renfe Viajeros, copia de renfe-tracker",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://raw.githubusercontent.com/EdenRochmanSharabi/renfe-tracker/c8b5cdee115e9f587f3c010facaec4dfb58cac79/gps-night/2026-12-16.json",
+    "consulta": "2026-12-17T00:03:31+01:00",
+    "fecha_utc": "2026-12-16",
+    "archivo": "gps-night-2026-12-16.json.gz",
+    "sha256": "356f691b8f30b996928a267a0c48defb77cbdbe4c2c21f35bc2a1320650fc564"
+  }
+}
