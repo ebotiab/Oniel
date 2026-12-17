@@ -116,6 +116,7 @@ class Settings(BaseSettings):
         "ramal-magaz",
         "palencia-leon",
         "enlace-cambiador-villamuriel",
+        "enlace-cambiador-burgos",
     ]
 
 

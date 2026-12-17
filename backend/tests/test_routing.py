@@ -300,6 +300,7 @@ def test_graph_joins_the_lines_at_their_shared_nodes(graph: Graph, network: Red)
             + 17  # Valladolid a Burgos y las dos entradas de Palencia
             + 18  # Palencia a León por Sahagún
             + 6  # cuatro del cambiador y dos agujas en la 084
+            + 5  # cuatro del acceso al cambiador de Burgos y una aguja en la 100
             + 35  # Guadalajara a Casetas por el valle del Jalón
             + 6  # Chamartín a Guadalajara por la vía de contorno
         )
@@ -696,7 +697,7 @@ def test_vitoria_is_reached_from_madrid_through_burgos(graph: Graph) -> None:
         for r in actuales
         if "medina-del-campo-salamanca" not in r.line_ids
     ] == [
-        (420.5, 116),
+        (420.5, None),
         (438.3, None),
         (446.9, None),
         (492.3, 211),
@@ -707,6 +708,20 @@ def test_vitoria_is_reached_from_madrid_through_burgos(graph: Graph) -> None:
         (523.9, None),
     ]
     assert actuales[0].line_ids == lines
+    # El enlace queda dentro de la línea de alta velocidad en la lista de líneas.
+    # No se conoce la velocidad de dos de sus tramos.
+    for r in actuales:
+        por_cambiador = "lav-venta-de-banos-burgos" in r.line_ids
+        assert ("cambiador-burgos" in r.node_ids) == por_cambiador
+        assert sum(seg.startswith("enlace-cambiador-burgos:") for seg in r.segment_ids) == (
+            4 if por_cambiador else 0
+        )
+        if por_cambiador:
+            assert r.time_min is None
+        else:
+            assert (
+                "burgos-miranda-vitoria:burgos-rosa-manzano:aguja-cambiador-burgos" in r.segment_ids
+            )
     # Con el cambiador hay ya doce opciones más cortas que las de Pamplona.
     cerrado = Scenario(closures=[VILLAMURIEL])
     to_vitoria = find_routes(graph, "madrid-chamartin", "vitoria-gasteiz", cerrado)
@@ -741,7 +756,7 @@ def test_vitoria_is_reached_from_madrid_through_burgos(graph: Graph) -> None:
         for r in to_vitoria
         if not {"medina-del-campo-salamanca", "pamplona-altsasu"}.intersection(r.line_ids)
     ] == [
-        (420.5, 116, lines),
+        (420.5, None, lines),
         (492.3, 211, ["madrid-avila-valladolid", "valladolid-burgos", "burgos-miranda-vitoria"]),
         (
             506.6,
@@ -784,7 +799,7 @@ def test_vitoria_is_reached_from_madrid_through_burgos(graph: Graph) -> None:
         for r in desde_madrid
         if "medina-del-campo-salamanca" not in r.line_ids
     ] == [
-        (387.2, 100),
+        (387.2, None),
         (404.9, None),
         (413.5, None),
         (458.9, 196),
@@ -800,7 +815,7 @@ def test_vitoria_is_reached_from_madrid_through_burgos(graph: Graph) -> None:
         for r in to_miranda
         if "medina-del-campo-salamanca" not in r.line_ids
     ] == [
-        (387.2, 100),
+        (387.2, None),
         (458.9, 196),
         (473.2, 209),
         (473.9, 202),
@@ -814,7 +829,14 @@ def test_vitoria_is_reached_from_madrid_through_burgos(graph: Graph) -> None:
         for r in find_routes(graph, MADRID, "miranda-de-ebro")
     )
     from_burgos = find_routes(graph, "burgos-rosa-manzano", "vitoria-gasteiz")
-    assert [(r.length_km, r.line_ids) for r in from_burgos] == [(117.3, lines[3:])]
+    assert [(r.length_km, r.line_ids) for r in from_burgos] == [
+        (117.3, lines[3:]),
+        (117.3, ["enlace-cambiador-burgos", *lines[3:]]),
+    ]
+    assert [r.node_ids[1] for r in from_burgos] == [
+        "aguja-cambiador-burgos",
+        "salida-estandar-burgos",
+    ]
 
 
 def test_santiago_a_coruna_and_vigo_are_reached_from_madrid_through_ourense(graph: Graph) -> None:
@@ -1099,6 +1121,7 @@ def test_no_route_turns_a_corner_of_the_link_triangle(graph: Graph) -> None:
         "enlace-perales-del-rio": BCN,
         "ramal-magaz": "valladolid-burgos",
         "enlace-cambiador-villamuriel": "lav-valladolid-leon",
+        "enlace-cambiador-burgos": "lav-venta-de-banos-burgos",
         "enlace-jesus-joaquin-sorolla": LAV_VALENCIA,
         "hospitalet-sants": "sant-vicenc-vilafranca",
         "enlace-blancales-yeles": LAV_VALENCIA,
@@ -2234,19 +2257,18 @@ def test_the_shortest_route_uses_a_sketched_link_and_knows_when_there_is_none(gr
     )
 
 
-@pytest.mark.parametrize(
-    "destination,km,minutes", [("san-sebastian-donostia", 549.0, 186), ("irun", 565.9, 194)]
-)
+@pytest.mark.parametrize("destination,km", [("san-sebastian-donostia", 549.0), ("irun", 565.9)])
 def test_madrid_san_sebastian_e_irun_en_ambos_sentidos(
-    graph: Graph, destination: str, km: float, minutes: int
+    graph: Graph, destination: str, km: float
 ) -> None:
-    """El itinerario de los trenes de Madrid sigue siendo el más corto, por Vitoria."""
+    """Los trenes de Madrid cambian de ancho en Burgos y siguen por Vitoria."""
     outward = find_routes(graph, "madrid-chamartin", destination)
     backward = find_routes(graph, destination, "madrid-chamartin")
     assert outward and backward
     assert outward[0].length_km == pytest.approx(km, abs=0.1)
     assert backward[0].length_km == outward[0].length_km
-    assert outward[0].time_min == backward[0].time_min == minutes
+    assert "cambiador-burgos" in outward[0].node_ids
+    assert outward[0].time_min is backward[0].time_min is None
     assert backward[0].node_ids == list(reversed(outward[0].node_ids))
     assert outward[0].line_ids[-1] == "vitoria-irun"
     for routes in (outward, backward):

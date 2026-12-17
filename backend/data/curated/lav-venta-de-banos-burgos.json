@@ -106,12 +106,13 @@
         "lat": 42.3711651
       },
       "reference_pk_km": 304.041,
-      "description": "La estación de Burgos, al norte de la ciudad. Aquí acaba la alta velocidad que viene de Venta de Baños y empieza la línea convencional a Miranda de Ebro y Vitoria. Se abrió en 2008 en la variante que sacó el tren del centro de Burgos, y los trenes de alta velocidad llegan a ella desde julio de 2022. Justo al salir de la estación está el cambiador de ancho por el que los trenes que siguen a Miranda de Ebro, Vitoria, Bilbao y San Sebastián pasan a la línea convencional. Por la línea convencional de Venta de Baños llegan los regionales de Valladolid y Madrid y los Intercity de Salamanca a Zaragoza.",
+      "description": "La estación de Burgos, al norte de la ciudad. La comparten la alta velocidad de Venta de Baños y la línea convencional de Valladolid a Miranda de Ebro y Vitoria. Se abrió en 2008 en la variante que sacó el tren del centro de Burgos, y los trenes de alta velocidad llegan a ella desde julio de 2022. Justo al salir de la estación está el cambiador de ancho por el que los trenes que siguen a Miranda de Ebro, Vitoria, Bilbao y San Sebastián pasan a la línea convencional. Por la línea convencional de Venta de Baños llegan los regionales de Valladolid y Madrid y los Intercity de Salamanca a Zaragoza.",
       "details": {
         "track_groups": {
           "lav-venta-de-banos-burgos": "estandar",
           "valladolid-burgos": "iberico",
-          "burgos-miranda-vitoria": "iberico estandar"
+          "burgos-miranda-vitoria": "iberico",
+          "enlace-cambiador-burgos": "estandar"
         },
         "track_groups_source_id": "adif-tramos-v68",
         "track_groups_checked_on": "2026-12-17"
@@ -403,19 +404,31 @@
       "exits": [
         "burgos-rosa-manzano"
       ],
-      "via": {
-        "line": "burgos-miranda-vitoria",
-        "node": "burgos-rosa-manzano"
-      }
+      "via": [
+        {
+          "line": "enlace-cambiador-burgos",
+          "node": "burgos-rosa-manzano"
+        },
+        {
+          "line": "burgos-miranda-vitoria",
+          "node": "aguja-cambiador-burgos"
+        }
+      ]
     },
     "11208": {
       "exits": [
         "burgos-rosa-manzano"
       ],
-      "via": {
-        "line": "burgos-miranda-vitoria",
-        "node": "burgos-rosa-manzano"
-      }
+      "via": [
+        {
+          "line": "enlace-cambiador-burgos",
+          "node": "burgos-rosa-manzano"
+        },
+        {
+          "line": "burgos-miranda-vitoria",
+          "node": "aguja-cambiador-burgos"
+        }
+      ]
     },
     "11400": {
       "exits": [
@@ -423,8 +436,12 @@
       ],
       "via": [
         {
-          "line": "burgos-miranda-vitoria",
+          "line": "enlace-cambiador-burgos",
           "node": "burgos-rosa-manzano"
+        },
+        {
+          "line": "burgos-miranda-vitoria",
+          "node": "aguja-cambiador-burgos"
         },
         {
           "line": "vitoria-irun",
@@ -438,8 +455,12 @@
       ],
       "via": [
         {
-          "line": "burgos-miranda-vitoria",
+          "line": "enlace-cambiador-burgos",
           "node": "burgos-rosa-manzano"
+        },
+        {
+          "line": "burgos-miranda-vitoria",
+          "node": "aguja-cambiador-burgos"
         },
         {
           "line": "vitoria-irun",
@@ -453,8 +474,12 @@
       ],
       "via": [
         {
-          "line": "burgos-miranda-vitoria",
+          "line": "enlace-cambiador-burgos",
           "node": "burgos-rosa-manzano"
+        },
+        {
+          "line": "burgos-miranda-vitoria",
+          "node": "aguja-cambiador-burgos"
         },
         {
           "line": "vitoria-irun",
@@ -468,8 +493,12 @@
       ],
       "via": [
         {
-          "line": "burgos-miranda-vitoria",
+          "line": "enlace-cambiador-burgos",
           "node": "burgos-rosa-manzano"
+        },
+        {
+          "line": "burgos-miranda-vitoria",
+          "node": "aguja-cambiador-burgos"
         },
         {
           "line": "vitoria-irun",
@@ -483,8 +512,12 @@
       ],
       "via": [
         {
-          "line": "burgos-miranda-vitoria",
+          "line": "enlace-cambiador-burgos",
           "node": "burgos-rosa-manzano"
+        },
+        {
+          "line": "burgos-miranda-vitoria",
+          "node": "aguja-cambiador-burgos"
         },
         {
           "line": "miranda-bilbao",
@@ -498,8 +531,12 @@
       ],
       "via": [
         {
-          "line": "burgos-miranda-vitoria",
+          "line": "enlace-cambiador-burgos",
           "node": "burgos-rosa-manzano"
+        },
+        {
+          "line": "burgos-miranda-vitoria",
+          "node": "aguja-cambiador-burgos"
         },
         {
           "line": "miranda-bilbao",
@@ -513,8 +550,12 @@
       ],
       "via": [
         {
-          "line": "burgos-miranda-vitoria",
+          "line": "enlace-cambiador-burgos",
           "node": "burgos-rosa-manzano"
+        },
+        {
+          "line": "burgos-miranda-vitoria",
+          "node": "aguja-cambiador-burgos"
         },
         {
           "line": "logrono-miranda",
@@ -528,8 +569,12 @@
       ],
       "via": [
         {
-          "line": "burgos-miranda-vitoria",
+          "line": "enlace-cambiador-burgos",
           "node": "burgos-rosa-manzano"
+        },
+        {
+          "line": "burgos-miranda-vitoria",
+          "node": "aguja-cambiador-burgos"
         },
         {
           "line": "logrono-miranda",

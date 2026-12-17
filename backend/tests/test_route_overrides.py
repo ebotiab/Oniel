@@ -652,7 +652,10 @@ def test_validate_reports_the_rules_and_no_problems() -> None:
     line_reports, _ = validate_feed(lines, lines, FEED, trip_changes=config.trip_changes)
     reports = {line.path.name: report for line, report in zip(lines, line_reports, strict=True)}
     expected = {
-        "vitoria-irun.json": {"barcelona-san-sebastian-por-altsasu": 9},
+        "vitoria-irun.json": {
+            "barcelona-san-sebastian-por-altsasu": 9,
+            "vitoria-por-venta-de-banos": 6,
+        },
         SPEC.name: RULES | AWAY_RULES | MALAGA_RULES | CADIZ_RULES | TOLEDO_RULES,
         CONV_SPEC.name: RULES | EXTREMADURA_RULES | REFUERZOS_DICIEMBRE,
         MZCR_SPEC.name: RULES | REFUERZOS_DICIEMBRE,
@@ -762,6 +765,7 @@ def test_validate_reports_the_rules_and_no_problems() -> None:
         # ni la de Burgos a Vitoria: todos sus trenes paran en dos de sus estaciones
         BURGOS_VITORIA_SPEC.name: {
             "miranda-por-la-convencional-sin-paradas": 12,
+            "cambiador-burgos-valladolid": 93,
             "palencia-burgos-por-soto-de-cerrato": 6,
         },
         # las dos de Galicia, la de los trenes de Ourense a Vilagarcía que no entran en Santiago
@@ -839,6 +843,10 @@ def test_validate_reports_the_rules_and_no_problems() -> None:
         "ramal-magaz.json": {"villamuriel-aguilar": 28, "villamuriel-reinosa": 17},
         "enlace-cambiador-villamuriel.json": {"villamuriel-aguilar": 28, "villamuriel-reinosa": 17},
         "palencia-leon.json": {},
+        "enlace-cambiador-burgos.json": {
+            "cambiador-burgos-valladolid": 93,
+            "cambiador-burgos-palencia": 6,
+        },
         "guadalajara-casetas.json": {},
         "madrid-guadalajara.json": {},
         "enlace-cambiador-zaragoza.json": {"lleida-tudela-cambiador-zaragoza": 33},

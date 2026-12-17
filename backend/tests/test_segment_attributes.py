@@ -225,6 +225,7 @@ def test_validate_reports_coverage_and_unregistered_sources(tmp_path: Path) -> N
             "ramal-magaz": 2,
             "palencia-leon": 18,
             "enlace-cambiador-villamuriel": 4,
+            "enlace-cambiador-burgos": 4,
             "guadalajara-casetas": 35,
             "madrid-guadalajara": 6,
             "enlace-cambiador-zaragoza": 2,
@@ -256,6 +257,7 @@ def test_validate_reports_coverage_and_unregistered_sources(tmp_path: Path) -> N
             "ramal-magaz": 2,
             "palencia-leon": 18,
             "enlace-cambiador-villamuriel": 4,
+            "enlace-cambiador-burgos": 4,
             "guadalajara-casetas": 35,
             "madrid-guadalajara": 6,
             "zaragoza-teruel-sagunt": 40,
@@ -288,6 +290,7 @@ def test_validate_reports_coverage_and_unregistered_sources(tmp_path: Path) -> N
             "ramal-magaz": 2,
             "palencia-leon": 17,
             "enlace-cambiador-villamuriel": 3,
+            "enlace-cambiador-burgos": 2,
             "guadalajara-casetas": 35,
             "madrid-guadalajara": 6,
             "lleida-valls-sant-vicenc": 18,
@@ -308,7 +311,7 @@ def test_validate_reports_coverage_and_unregistered_sources(tmp_path: Path) -> N
             "enlace-jesus-joaquin-sorolla": 2,
             "llers-frontera-pertus": 2,  # límite comercial de la declaración de red de LFP
             "lav-madrid-barcelona": 4,
-            "burgos-miranda-vitoria": 1,
+            "burgos-miranda-vitoria": 2,
             "logrono-miranda": 2,
             "madrid-plasencia": 1,
             "leon-oviedo-gijon": 1,
@@ -410,6 +413,18 @@ def test_every_segment_of_every_loaded_line_has_its_signalling_with_source_and_d
                             "mando": "ctc",
                         }[attribute]
                     )
+                    continue
+                if net.spec.line.id == "enlace-cambiador-burgos":
+                    assert value.checked_on == dt.date(2026, 12, 17)
+                    lado_estandar = segment.from_node.spec.id in {
+                        "burgos-rosa-manzano",
+                        "salida-estandar-burgos",
+                    }
+                    if attribute == "proteccion_tren" and lado_estandar:
+                        assert value.value == "ertms_n2"
+                        assert value.source_id == "osm-cambiador-burgos-517026568"
+                    else:
+                        assert value.value == "sin_dato_publicado" and value.source_id == DR
                     continue
                 if net.spec.line.id == "enlace-cambiador-villamuriel":
                     assert value.checked_on == dt.date(2026, 12, 17)

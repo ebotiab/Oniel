@@ -182,6 +182,7 @@ def test_stops_beyond_miranda(spec: NetworkSpec) -> None:
     ]
     assert [(v.line, v.node) for v in sm[CHAMARTIN].via] == [
         ("burgos-miranda-vitoria", "miranda-de-ebro"),
+        ("enlace-cambiador-burgos", "aguja-cambiador-burgos"),
         ("lav-venta-de-banos-burgos", "burgos-rosa-manzano"),
         ("lav-valladolid-leon", "bif-venta-de-banos"),
         ("lav-madrid-valladolid", "valladolid-campo-grande"),

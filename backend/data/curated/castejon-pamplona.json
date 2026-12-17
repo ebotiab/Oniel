@@ -776,12 +776,8 @@
           "node": "vitoria-gasteiz"
         },
         {
-          "line": "lav-venta-de-banos-burgos",
+          "line": "valladolid-burgos",
           "node": "burgos-rosa-manzano"
-        },
-        {
-          "line": "lav-valladolid-leon",
-          "node": "bif-venta-de-banos"
         }
       ]
     },
@@ -807,12 +803,8 @@
           "node": "vitoria-gasteiz"
         },
         {
-          "line": "lav-venta-de-banos-burgos",
+          "line": "valladolid-burgos",
           "node": "burgos-rosa-manzano"
-        },
-        {
-          "line": "lav-valladolid-leon",
-          "node": "bif-venta-de-banos"
         },
         {
           "line": "madrid-avila-valladolid",
@@ -842,12 +834,8 @@
           "node": "vitoria-gasteiz"
         },
         {
-          "line": "lav-venta-de-banos-burgos",
+          "line": "valladolid-burgos",
           "node": "burgos-rosa-manzano"
-        },
-        {
-          "line": "lav-valladolid-leon",
-          "node": "bif-venta-de-banos"
         },
         {
           "line": "madrid-avila-valladolid",
@@ -877,12 +865,8 @@
           "node": "vitoria-gasteiz"
         },
         {
-          "line": "lav-venta-de-banos-burgos",
+          "line": "valladolid-burgos",
           "node": "burgos-rosa-manzano"
-        },
-        {
-          "line": "lav-valladolid-leon",
-          "node": "bif-venta-de-banos"
         },
         {
           "line": "madrid-avila-valladolid",
@@ -912,12 +896,8 @@
           "node": "vitoria-gasteiz"
         },
         {
-          "line": "lav-venta-de-banos-burgos",
+          "line": "valladolid-burgos",
           "node": "burgos-rosa-manzano"
-        },
-        {
-          "line": "lav-valladolid-leon",
-          "node": "bif-venta-de-banos"
         },
         {
           "line": "madrid-avila-valladolid",
@@ -947,12 +927,8 @@
           "node": "vitoria-gasteiz"
         },
         {
-          "line": "lav-venta-de-banos-burgos",
+          "line": "valladolid-burgos",
           "node": "burgos-rosa-manzano"
-        },
-        {
-          "line": "lav-valladolid-leon",
-          "node": "bif-venta-de-banos"
         },
         {
           "line": "madrid-avila-valladolid",
