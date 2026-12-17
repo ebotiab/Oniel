@@ -95,10 +95,19 @@ def test_high_speed_filter_also_takes_the_trains_that_do_not_stop_in_madrid(
     filtro) y 20 AVE de Barcelona y de Valencia (por las reglas de recorrido). Y 36 que no paran
     en Córdoba y entran por otras reglas: 13 directos de Madrid a Málaga, 10 AVE sin paradas de
     Madrid a Sevilla y 13 Alvia de Madrid a Cádiz. Y los 132 Avant de Toledo, que van de
-    Madrid-Puerta de Atocha a Toledo sin paradas y entran por la suya."""
+    Madrid-Puerta de Atocha a Toledo sin paradas y entran por la suya. Los 40 de Levante
+    con origen o destino en Atocha usan la línea hasta Torrejón de Velasco. Los que
+    continúan hasta Toledo o vienen de allí ya entraban por la regla de Toledo."""
     trips = select_trips_for_spec(feed, spec)
-    assert len(trips) == 317 + 27 + 20 + 36 + 132
-    assert sum("50500" not in feed.stop_ids_of(t) for t in trips) == 36 + 132
+    assert len(trips) == 317 + 27 + 20 + 36 + 132 + 40
+    assert sum("50500" not in feed.stop_ids_of(t) for t in trips) == 36 + 132 + 40
+    levante = [
+        t
+        for t in trips
+        if "03208" in feed.stop_ids_of(t)
+        and "60000" in {t.stop_times[0].stop_id, t.stop_times[-1].stop_id}
+    ]
+    assert Counter(t.product for t in levante) == {"AVE": 33, "Avant": 7}
     madrid = {"60000", "17000", "18000"}
     away = [t for t in trips if not madrid & {st.stop_id for st in t.stop_times}]
     assert len(away) == 47
@@ -112,7 +121,7 @@ def test_high_speed_filter_also_takes_the_trains_that_do_not_stop_in_madrid(
             "corridor_filter": spec.corridor_filter.model_copy(update={"consecutive_stop_ids": []})
         }
     )
-    assert len(select_trips_for_spec(feed, plain)) == 317 + 20 + 36 + 132
+    assert len(select_trips_for_spec(feed, plain)) == 317 + 20 + 36 + 132 + 40
 
 
 def test_ouigo_trains_run_only_along_the_high_speed_line(

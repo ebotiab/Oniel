@@ -81,3 +81,50 @@ test('Una parada en la terminal, dos pasadas por Jesús y ninguna por la entrada
     }
   }
 })
+
+const atocha = 'madrid-puerta-de-atocha'
+const salidaMadrid = 'lav-madrid-sevilla:madrid-puerta-de-atocha:bif-los-gavilanes'
+const torrejon = 'lav-madrid-sevilla:bif-los-gavilanes:bif-torrejon-de-velasco'
+
+test('Los dos directos pasan por la 010 al salir de Atocha o al llegar a ella', async ({ page }) => {
+  for (const [origen, destino] of [[atocha, castello], [castello, atocha]] as const) {
+    await page.goto(`/recorridos/${origen}/${destino}`)
+    const ruta = page.getByTestId('recorrido').first()
+    await expect(ruta).toContainText('462,6 km')
+    await expect(ruta.getByTestId('recorrido-inversion')).toContainText('Joaquín Sorolla')
+    await expect(ruta.getByTestId('recorrido-trenes')).toContainText('2 trenes directos')
+    await expect(page.getByTestId('recorridos-trenes-fuera')).toHaveCount(0)
+  }
+})
+
+test('Una circulación en la cuenta, dos pasos al invertir en Atocha y el AVE de Murcia solo en sus fechas @api', async ({ request }) => {
+  test.skip(Boolean(process.env.ONIEL_E2E_STATIC), 'Compara las excepciones de calendario y los segundos pasos.')
+  for (const [date, murcia] of [['2027-01-15', null], ['2027-01-21', '10044'], ['2027-01-22', '10405']] as const) {
+    const tramos = await Promise.all([salidaMadrid, torrejon, alterna].map(async tramo => {
+      const r = await request.get(`/api/segments/${tramo}/services`, { params: { date } })
+      expect(r.ok()).toBeTruthy()
+      return (await r.json() as SegmentServicesOut).passes
+    }))
+    const [primero, segundo, jesus] = tramos
+    for (const parte of [primero!, segundo!]) {
+      const de = (n: string) => parte.filter(p => p.service.train_number === n)
+      for (const n of ['08072', '08173']) {
+        expect(de(n)).toHaveLength(1)
+        const p = de(n)[0]!
+        expect(p.km_increasing).toBe(false)
+        expect(p.later_passes).toHaveLength(1)
+        expect(p.later_passes![0]!.km_increasing).toBe(true)
+      }
+      for (const q of jesus!) {
+        const p = parte.filter(t => t.service.id === q.service.id)
+        expect(p).toHaveLength(1)
+        expect(p[0]!.km_increasing).toBe(q.km_increasing)
+      }
+      for (const n of ['10044', '10405']) {
+        expect(de(n)).toHaveLength(n === murcia ? 1 : 0)
+        if (n === murcia) expect(de(n)[0]!.km_increasing).toBe(n === '10044')
+      }
+    }
+    expect(jesus!.map(p => p.service.train_number).sort()).toEqual(numeros)
+  }
+})

@@ -463,13 +463,18 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
     # de Madrid a Málaga y, desde la línea de Sevilla a Cádiz, 10 AVE de Madrid a Sevilla y 13 Alvia
     # de Madrid a Cádiz. Los 132 Avant de Toledo entran por su regla de recorrido y cuentan de Madrid
     # a la bifurcación La Sagra.
-    assert gtfs1["lines"][LAV]["trips"] == 317 + 47 + 36 + 132
+    # Otros 40 de Atocha a Cuenca. Diecisiete de los de Toledo usan dos veces el acceso.
+    assert gtfs1["lines"][LAV]["trips"] == 317 + 47 + 36 + 132 + 40
     assert gtfs1["lines"][CONV]["trips"] == 390 + 42 + 267
     assert gtfs1["lines"][MZCR]["trips"] == 124 + 22
     assert gtfs1["lines"][JAEN]["trips"] == 123
     assert gtfs1["lines"][LAV][
         "route_overrides"
-    ] == RULES | AWAY_RULES | MALAGA_RULES | CADIZ_RULES | {"madrid-toledo": 132}
+    ] == RULES | AWAY_RULES | MALAGA_RULES | CADIZ_RULES | {
+        "madrid-toledo": 115,
+        "cuenca-atocha-toledo": 17,
+        "atocha-cuenca": 40,
+    }
     assert gtfs1["lines"][MZCR]["route_overrides"] == RULES
     assert gtfs1["lines"][CONV]["route_overrides"] == RULES | JAEN_RULES | EXTREMADURA_RULES
     # los 267 de la línea de Extremadura solo cuentan en el primer tramo, con paso estimado
@@ -711,6 +716,7 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
     renfe_passes += 141 + 48 + 36  # Pamplona–Altsasu y su enlace hacia Vitoria
     renfe_passes += 4  # dos variantes por sentido del AVE de Valencia a Sevilla por la 024
     renfe_passes += 8 + 8  # Zaragoza–Córdoba y Zaragoza–Ciudad Real por la 068
+    renfe_passes += 2 * 40  # Atocha a Torrejón en los trenes de Cuenca
     renfe_passes += 2 * 17  # los dos tramos de la 044 en cada variante hacia Castelló
     renfe_passes -= 4  # Intercity de Huelva en Santa Justa por la 400 y el cambiador
     assert (
@@ -2436,15 +2442,15 @@ async def test_segment_counts_are_split_by_operator(client: httpx.AsyncClient) -
     body = (await client.get("/api/segment-counts", params={"date": "2026-11-13"})).json()
     split, totals = body["by_operator"], body["counts"]
     assert {s: sum(by.values()) for s, by in split.items()} == totals
-    # (6 más de Renfe en cada tramo desde la línea de Sevilla a Cádiz: los de Madrid a Sevilla y
-    # a Cádiz que no paran en Córdoba)
+    # Salen o llegan también por aquí los ocho de Cuenca que usan Atocha.
+    # En Torrejón de Velasco dejan la 010 para tomar la 040 o viceversa.
     assert split[f"{LAV}:madrid-puerta-de-atocha:bif-los-gavilanes"] == {
-        "renfe": 110,
+        "renfe": 118,
         "ouigo": 12,
     }
     # en Los Gavilanes se incorporan los 8 AVE de Barcelona que no paran en Madrid, y en Yeles,
     # los 2 de Valencia; hasta La Sagra van además los 30 Avant de Toledo
-    assert split[f"{LAV}:bif-los-gavilanes:bif-torrejon-de-velasco"] == {"renfe": 118, "ouigo": 12}
+    assert split[f"{LAV}:bif-los-gavilanes:bif-torrejon-de-velasco"] == {"renfe": 126, "ouigo": 12}
     assert split[f"{LAV}:bif-yeles:bif-la-sagra"] == {"renfe": 120, "ouigo": 12}
     assert split[f"{LAV}:ciudad-real:puertollano"] == {"renfe": 112, "ouigo": 12}
     # entre Córdoba y la bifurcación de Málaga pasan además los Avant de Sevilla a Málaga y a
