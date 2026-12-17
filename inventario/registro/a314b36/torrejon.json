@@ -1,0 +1,568 @@
+{
+  "commit": "a314b36646a484938e56b8333e7c111d6a874411",
+  "consultado": "2026-12-17T06:08:41.210Z",
+  "dias": [
+    {
+      "date": "2026-11-13",
+      "recuentos": [
+        158,
+        166
+      ],
+      "pasos": [
+        {
+          "tren": "05871",
+          "origen": "Castelló de la Plana",
+          "destino": "Madrid-Puerta de Atocha",
+          "salida": false,
+          "primera": [
+            "09:00",
+            "09:05"
+          ],
+          "segunda": []
+        },
+        {
+          "tren": "05890",
+          "origen": "Madrid-Puerta de Atocha",
+          "destino": "Castelló de la Plana",
+          "salida": true,
+          "primera": [
+            "09:42",
+            "09:46"
+          ],
+          "segunda": []
+        },
+        {
+          "tren": "05951",
+          "origen": "Castelló de la Plana",
+          "destino": "Madrid-Puerta de Atocha",
+          "salida": false,
+          "primera": [
+            "17:12",
+            "17:17"
+          ],
+          "segunda": []
+        },
+        {
+          "tren": "05990",
+          "origen": "Madrid-Puerta de Atocha",
+          "destino": "Castelló de la Plana",
+          "salida": true,
+          "primera": [
+            "19:40",
+            "19:44"
+          ],
+          "segunda": []
+        },
+        {
+          "tren": "08072",
+          "origen": "Albacete-Los Llanos",
+          "destino": "Toledo",
+          "salida": false,
+          "primera": [
+            "07:28",
+            "07:34"
+          ],
+          "segunda": [
+            "07:45",
+            "07:51"
+          ]
+        },
+        {
+          "tren": "08173",
+          "origen": "Toledo",
+          "destino": "Madrid-Puerta de Atocha",
+          "salida": false,
+          "primera": [
+            "17:50",
+            "17:57"
+          ],
+          "segunda": []
+        }
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "recuentos": [
+        160,
+        168
+      ],
+      "pasos": [
+        {
+          "tren": "05871",
+          "origen": "Castelló de la Plana",
+          "destino": "Madrid-Puerta de Atocha",
+          "salida": false,
+          "primera": [
+            "09:00",
+            "09:05"
+          ],
+          "segunda": []
+        },
+        {
+          "tren": "05890",
+          "origen": "Madrid-Puerta de Atocha",
+          "destino": "Castelló de la Plana",
+          "salida": true,
+          "primera": [
+            "09:42",
+            "09:46"
+          ],
+          "segunda": []
+        },
+        {
+          "tren": "05951",
+          "origen": "Castelló de la Plana",
+          "destino": "Madrid-Puerta de Atocha",
+          "salida": false,
+          "primera": [
+            "17:12",
+            "17:17"
+          ],
+          "segunda": []
+        },
+        {
+          "tren": "05990",
+          "origen": "Madrid-Puerta de Atocha",
+          "destino": "Castelló de la Plana",
+          "salida": true,
+          "primera": [
+            "19:40",
+            "19:44"
+          ],
+          "segunda": []
+        },
+        {
+          "tren": "08072",
+          "origen": "Albacete-Los Llanos",
+          "destino": "Toledo",
+          "salida": false,
+          "primera": [
+            "07:28",
+            "07:34"
+          ],
+          "segunda": [
+            "07:45",
+            "07:51"
+          ]
+        },
+        {
+          "tren": "08173",
+          "origen": "Toledo",
+          "destino": "Madrid-Puerta de Atocha",
+          "salida": false,
+          "primera": [
+            "17:50",
+            "17:57"
+          ],
+          "segunda": []
+        }
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "recuentos": [
+        124,
+        132
+      ],
+      "pasos": [
+        {
+          "tren": "05871",
+          "origen": "Castelló de la Plana",
+          "destino": "Madrid-Puerta de Atocha",
+          "salida": false,
+          "primera": [
+            "09:00",
+            "09:05"
+          ],
+          "segunda": []
+        },
+        {
+          "tren": "05890",
+          "origen": "Madrid-Puerta de Atocha",
+          "destino": "Castelló de la Plana",
+          "salida": true,
+          "primera": [
+            "09:42",
+            "09:46"
+          ],
+          "segunda": []
+        },
+        {
+          "tren": "05951",
+          "origen": "Castelló de la Plana",
+          "destino": "Madrid-Puerta de Atocha",
+          "salida": false,
+          "primera": [
+            "17:17",
+            "17:22"
+          ],
+          "segunda": []
+        },
+        {
+          "tren": "05990",
+          "origen": "Madrid-Puerta de Atocha",
+          "destino": "Castelló de la Plana",
+          "salida": true,
+          "primera": [
+            "19:40",
+            "19:44"
+          ],
+          "segunda": []
+        },
+        {
+          "tren": "08072",
+          "origen": "Albacete-Los Llanos",
+          "destino": "Toledo",
+          "salida": false,
+          "primera": [
+            "07:30",
+            "07:36"
+          ],
+          "segunda": [
+            "07:45",
+            "07:51"
+          ]
+        },
+        {
+          "tren": "08173",
+          "origen": "Toledo",
+          "destino": "Albacete-Los Llanos",
+          "salida": false,
+          "primera": [
+            "17:50",
+            "17:57"
+          ],
+          "segunda": [
+            "18:15",
+            "18:19"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-01-15",
+      "recuentos": [
+        149,
+        157
+      ],
+      "pasos": [
+        {
+          "tren": "05871",
+          "origen": "Castelló de la Plana",
+          "destino": "Madrid-Puerta de Atocha",
+          "salida": false,
+          "primera": [
+            "09:00",
+            "09:05"
+          ],
+          "segunda": []
+        },
+        {
+          "tren": "05890",
+          "origen": "Madrid-Puerta de Atocha",
+          "destino": "Castelló de la Plana",
+          "salida": true,
+          "primera": [
+            "09:42",
+            "09:46"
+          ],
+          "segunda": []
+        },
+        {
+          "tren": "05951",
+          "origen": "Castelló de la Plana",
+          "destino": "Madrid-Puerta de Atocha",
+          "salida": false,
+          "primera": [
+            "17:17",
+            "17:22"
+          ],
+          "segunda": []
+        },
+        {
+          "tren": "05990",
+          "origen": "Madrid-Puerta de Atocha",
+          "destino": "Castelló de la Plana",
+          "salida": true,
+          "primera": [
+            "19:40",
+            "19:44"
+          ],
+          "segunda": []
+        },
+        {
+          "tren": "08072",
+          "origen": "Albacete-Los Llanos",
+          "destino": "Toledo",
+          "salida": false,
+          "primera": [
+            "07:30",
+            "07:36"
+          ],
+          "segunda": [
+            "07:45",
+            "07:51"
+          ]
+        },
+        {
+          "tren": "08173",
+          "origen": "Toledo",
+          "destino": "Albacete-Los Llanos",
+          "salida": false,
+          "primera": [
+            "17:50",
+            "17:57"
+          ],
+          "segunda": [
+            "18:15",
+            "18:19"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-01-21",
+      "recuentos": [
+        149,
+        157
+      ],
+      "pasos": [
+        {
+          "tren": "05871",
+          "origen": "Castelló de la Plana",
+          "destino": "Madrid-Puerta de Atocha",
+          "salida": false,
+          "primera": [
+            "09:00",
+            "09:05"
+          ],
+          "segunda": []
+        },
+        {
+          "tren": "05890",
+          "origen": "Madrid-Puerta de Atocha",
+          "destino": "Castelló de la Plana",
+          "salida": true,
+          "primera": [
+            "09:42",
+            "09:46"
+          ],
+          "segunda": []
+        },
+        {
+          "tren": "05951",
+          "origen": "Castelló de la Plana",
+          "destino": "Madrid-Puerta de Atocha",
+          "salida": false,
+          "primera": [
+            "17:17",
+            "17:22"
+          ],
+          "segunda": []
+        },
+        {
+          "tren": "05990",
+          "origen": "Madrid-Puerta de Atocha",
+          "destino": "Castelló de la Plana",
+          "salida": true,
+          "primera": [
+            "19:40",
+            "19:44"
+          ],
+          "segunda": []
+        },
+        {
+          "tren": "08072",
+          "origen": "Albacete-Los Llanos",
+          "destino": "Toledo",
+          "salida": false,
+          "primera": [
+            "07:30",
+            "07:36"
+          ],
+          "segunda": [
+            "07:45",
+            "07:51"
+          ]
+        },
+        {
+          "tren": "08173",
+          "origen": "Toledo",
+          "destino": "Albacete-Los Llanos",
+          "salida": false,
+          "primera": [
+            "17:50",
+            "17:57"
+          ],
+          "segunda": [
+            "18:15",
+            "18:19"
+          ]
+        },
+        {
+          "tren": "10044",
+          "origen": "Madrid-Puerta de Atocha",
+          "destino": "Murcia del Carmen",
+          "salida": true,
+          "primera": [
+            "10:20",
+            "10:24"
+          ],
+          "segunda": []
+        }
+      ]
+    },
+    {
+      "date": "2027-01-22",
+      "recuentos": [
+        150,
+        158
+      ],
+      "pasos": [
+        {
+          "tren": "05871",
+          "origen": "Castelló de la Plana",
+          "destino": "Madrid-Puerta de Atocha",
+          "salida": false,
+          "primera": [
+            "09:00",
+            "09:05"
+          ],
+          "segunda": []
+        },
+        {
+          "tren": "05890",
+          "origen": "Madrid-Puerta de Atocha",
+          "destino": "Castelló de la Plana",
+          "salida": true,
+          "primera": [
+            "09:42",
+            "09:46"
+          ],
+          "segunda": []
+        },
+        {
+          "tren": "05951",
+          "origen": "Castelló de la Plana",
+          "destino": "Madrid-Puerta de Atocha",
+          "salida": false,
+          "primera": [
+            "17:17",
+            "17:22"
+          ],
+          "segunda": []
+        },
+        {
+          "tren": "05990",
+          "origen": "Madrid-Puerta de Atocha",
+          "destino": "Castelló de la Plana",
+          "salida": true,
+          "primera": [
+            "19:40",
+            "19:44"
+          ],
+          "segunda": []
+        },
+        {
+          "tren": "08072",
+          "origen": "Albacete-Los Llanos",
+          "destino": "Toledo",
+          "salida": false,
+          "primera": [
+            "07:30",
+            "07:36"
+          ],
+          "segunda": [
+            "07:45",
+            "07:51"
+          ]
+        },
+        {
+          "tren": "08173",
+          "origen": "Toledo",
+          "destino": "Albacete-Los Llanos",
+          "salida": false,
+          "primera": [
+            "17:50",
+            "17:57"
+          ],
+          "segunda": [
+            "18:15",
+            "18:19"
+          ]
+        },
+        {
+          "tren": "10405",
+          "origen": "Murcia del Carmen",
+          "destino": "Madrid-Puerta de Atocha",
+          "salida": false,
+          "primera": [
+            "19:21",
+            "19:26"
+          ],
+          "segunda": []
+        }
+      ]
+    }
+  ],
+  "cierres": [
+    {
+      "segment_id": "lav-madrid-sevilla:madrid-puerta-de-atocha:bif-los-gavilanes",
+      "date": "2027-01-15",
+      "start": "07:31",
+      "end": "07:33",
+      "tren": "08072",
+      "estados": [
+        "indeterminado"
+      ]
+    },
+    {
+      "segment_id": "lav-madrid-sevilla:madrid-puerta-de-atocha:bif-los-gavilanes",
+      "date": "2027-01-15",
+      "start": "07:46",
+      "end": "07:50",
+      "tren": "08072",
+      "estados": [
+        "afectado_estimado"
+      ]
+    },
+    {
+      "segment_id": "lav-madrid-sevilla:madrid-puerta-de-atocha:bif-los-gavilanes",
+      "date": "2027-01-15",
+      "start": "18:16",
+      "end": "18:18",
+      "tren": "08173",
+      "estados": [
+        "afectado_estimado"
+      ]
+    },
+    {
+      "segment_id": "lav-madrid-sevilla:madrid-puerta-de-atocha:bif-los-gavilanes",
+      "date": "2026-12-11",
+      "start": "18:16",
+      "end": "18:18",
+      "tren": "08173",
+      "estados": [
+        "no_afectado"
+      ]
+    }
+  ],
+  "rutas": [
+    {
+      "from": "madrid-puerta-de-atocha",
+      "to": "castello-de-la-plana",
+      "km": 462.6,
+      "inversiones": [
+        "valencia-joaquin-sorolla"
+      ]
+    },
+    {
+      "from": "castello-de-la-plana",
+      "to": "madrid-puerta-de-atocha",
+      "km": 462.6,
+      "inversiones": [
+        "valencia-joaquin-sorolla"
+      ]
+    }
+  ]
+}

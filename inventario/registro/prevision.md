@@ -1,8 +1,8 @@
 # Tiempo de las entregas y alcance de la previsión
 
-## Corte del 17 de diciembre de 2026 a las 06:25 en Madrid
+## Corte del 17 de diciembre de 2026 a las 07:09 en Madrid
 
-Para el trabajo identificado, si se pueden agrupar las entregas previstas, la estimación provisional es **de 52 a 142 horas naturales**, aproximadamente del **19 al 23 de diciembre** si se mantiene la actividad seguida y se dispone de las fuentes. La confianza es baja. No hay fecha de cierre nacional. Faltan, entre otros datos, horarios reutilizables para Ouigo desde el 13/12. También siguen abiertos el contraste de los regionales autonómicos, los accesos paralelos, los horarios de frontera y la conciliación de la red métrica.
+Para el trabajo identificado, si se pueden agrupar las entregas previstas, la estimación provisional es **de 51 a 139 horas naturales**, aproximadamente del **19 al 23 de diciembre** si se mantiene la actividad seguida y se dispone de las fuentes. La confianza es baja. No hay fecha de cierre nacional. Faltan, entre otros datos, horarios reutilizables para Ouigo desde el 13/12. También siguen abiertos el contraste de los regionales autonómicos, los accesos paralelos, los horarios de frontera y la conciliación de la red métrica.
 
 ### Muestra
 
@@ -19,12 +19,12 @@ Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se 
 | Ramales y accesos con hasta tres tramos | 5 | 42–135 | Turno de datos y tiempo desde la primera investigación del doble ramal #395 |
 | Corredores con 4 a 20 tramos | 14 | 55–135 | Intervalo con repetición de CI de #389 y preparación completa de #395 |
 | Más de 20 tramos, otros gestores, fronteras, cambios de ancho o geometría pendiente | 13 | 100–270 | Desde #343 hasta dos trabajos con el tiempo total de #395 |
-| Revisiones de lo publicado, por zonas | 9 | 45–132 | Mediana de los diecisiete últimos intervalos de datos y tiempo de #366 sin solapar |
+| Revisiones de lo publicado, por zonas | 8 | 45–132 | Mediana de los dieciocho últimos intervalos de datos y tiempo de #366 sin solapar |
 | Calendarios, desvíos y reaperturas | 2 | 45–132 | #348 y #396 |
 | Contraste y carga autonómica adicional | 3 | 100–270 | #367, #375 y #376 |
 | Auditoría final y repetición del contraste | 1 | 73–132 | Prueba del conjunto y comprobación de producción |
 
-En total son 3.148–8.469 minutos. El cálculo anterior descontaba únicamente las pruebas y la espera hasta el despliegue. Ahora se cuentan trabajos completos por familia y se mide la cadencia con preparación simultánea. No se vuelve a descontar el tiempo de CI, las pruebas o el ahorro del exportador. La parte baja exige una preparación adelantada y que los recorridos afines puedan compartir controles. Para los casos complejos sin muestra nueva se mantiene un mínimo de 100 minutos. En el extremo alto se reservan dos ciclos completos y puede ser necesario dividir algún grupo. Si aparecen servicios, discrepancias o accesos nuevos se recalculará su efecto.
+En total son 3.103–8.337 minutos. El cálculo anterior descontaba únicamente las pruebas y la espera hasta el despliegue. Ahora se cuentan trabajos completos por familia y se mide la cadencia con preparación simultánea. No se vuelve a descontar el tiempo de CI, las pruebas o el ahorro del exportador. La parte baja exige una preparación adelantada y que los recorridos afines puedan compartir controles. Para los casos complejos sin muestra nueva se mantiene un mínimo de 100 minutos. En el extremo alto se reservan dos ciclos completos y puede ser necesario dividir algún grupo. Si aparecen servicios, discrepancias o accesos nuevos se recalculará su efecto.
 
 ### Entregas compartidas
 
@@ -177,3 +177,11 @@ La [PR #443](https://github.com/ebotiab/Oniel/pull/443) para #441 se abrió el 1
 La [PR #447](https://github.com/ebotiab/Oniel/pull/447) incorpora los dos accesos a Joaquín Sorolla y distingue la llegada al Nord. Se empezó a las 04:02:25. El turno de datos empezó a las 05:31:22, la PR se abrió a las 06:06:31 y se fusionó a las 06:16:29. La [comprobación del visor](a72381d/visor.json) terminó a las 06:25:28. Se emplearon 143 min 03 s desde el inicio, 54 min 06 s de turno y 18 min 57 s desde la apertura. En ese turno se publicaron también #442 y #443. Solo se cuenta el tiempo transcurrido una vez.
 
 Son 41 entregas verificadas. La mediana de 31 ciclos desde la apertura es de 19 min 22 s. La de 17 intervalos entre entregas de datos es de 45 min 02 s. Quedan 49 ejes sin correspondencia en 32 familias. Las revisiones por zona incluyen la entrada desde Levante a Atocha (#440), los Avant de la 010 (#444) y los trayectos por carretera de los trenes de Jaén (#445). Se reserva un control separado para las demás incidencias de #348 y otro para los regionales de #396. Durante la espera se han comparado las bases de prueba de las dos primeras revisiones. Se descuentan de la previsión al comprobar cada publicación.
+
+### Torrejón y la entrada de Atocha
+
+La [PR #449](https://github.com/ebotiab/Oniel/pull/449) se abrió a las 06:36:02 tras empezar el estudio a las 05:06:05 y el turno de datos a las 06:27:03. La [primera ejecución](https://github.com/ebotiab/Oniel/actions/runs/49984975869) detectó un cambio en el tramo con más trenes de los que tienen alternativa. La [segunda](https://github.com/ebotiab/Oniel/actions/runs/49986923305) terminó bien. La fusión fue a las 07:00:12 y la [verificación en el visor](a314b36/visor.json) a las 07:09:39.
+
+Se cuentan 123 min 34 s desde el inicio y 42 min 36 s de turno, de los que 24 min 10 s corresponden a la PR abierta y 9 min 27 s al despliegue y su comprobación. El segundo intento está incluido. La mediana de 32 ciclos desde la apertura es de 19 min 27 s. En 18 intervalos entre entregas de datos, la mediana es de 44 min 36 s. Son 42 entregas verificadas.
+
+Se descuenta la comprobación de los accesos desde Levante. Dentro de las revisiones de lo publicado se contrasta también el uso comercial de las paradas (#439 y #448). Durante el turno se han comprobado las fichas en dos pantallas y las 140 pruebas con API de #448. El ensayo de #444 permite comprobar el efecto de los Avant ordinarios y la reapertura de la 010. Estas pruebas no se suman al tiempo ya transcurrido ni se cuentan como publicación. La muestra sigue incluyendo pocas intervenciones de vía métrica y redes autonómicas.

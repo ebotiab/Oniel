@@ -1,0 +1,144 @@
+{
+  "commit": "a314b36646a484938e56b8333e7c111d6a874411",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-17T07:08:11+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-17T06:08:41.320Z",
+    "fin": "2026-12-17T06:09:11.798Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1590,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/madrid-puerta-de-atocha/castello-de-la-plana",
+        "identificador": "recorrido",
+        "t": 1782,
+        "width": 1440,
+        "scroll": 1440,
+        "directos": "2 trenes directos en el horario del 15 ene; el más rápido tarda 3 h 3 min."
+      },
+      {
+        "ruta": "/recorridos/castello-de-la-plana/madrid-puerta-de-atocha",
+        "identificador": "recorrido",
+        "t": 997,
+        "width": 1440,
+        "scroll": 1440,
+        "directos": "2 trenes directos en el horario del 15 ene; el más rápido tarda 3 h 5 min."
+      },
+      {
+        "ruta": "/tramo/lav-madrid-sevilla:madrid-puerta-de-atocha:bif-los-gavilanes",
+        "identificador": "detalle-tramo",
+        "t": 1575,
+        "width": 1440,
+        "scroll": 1440,
+        "pasadas": [
+          "Avant 08072 Albacete → Toledo07:30–07:36 Bifurcación Los Gavilanes → Madrid-Puerta de Atochaestimado07:45–07:51 Madrid-Puerta de Atocha → Bifurcación Los Gavilanesestimado",
+          "Avant 08173 Toledo → Albacete17:50–17:57 Bifurcación Los Gavilanes → Madrid-Puerta de Atochaestimado18:15–18:19 Madrid-Puerta de Atocha → Bifurcación Los Gavilanesestimado"
+        ]
+      },
+      {
+        "ruta": "/tramo/lav-madrid-sevilla:bif-los-gavilanes:bif-torrejon-de-velasco",
+        "identificador": "detalle-tramo",
+        "t": 2632,
+        "width": 1440,
+        "scroll": 1440,
+        "pasadas": [
+          "Avant 08072 Albacete → Toledo07:24–07:30 Bifurcación Torrejón de Velasco → Bifurcación Los Gavilanesestimado07:51–07:58 Bifurcación Los Gavilanes → Bifurcación Torrejón de Velascoestimado",
+          "Avant 08173 Toledo → Albacete17:43–17:50 Bifurcación Torrejón de Velasco → Bifurcación Los Gavilanesestimado18:19–18:25 Bifurcación Los Gavilanes → Bifurcación Torrejón de Velascoestimado"
+        ]
+      },
+      {
+        "ruta": "/tramo/lav-madrid-sevilla:madrid-puerta-de-atocha:bif-los-gavilanes/cierre/2027-01-15/07:46-07:50",
+        "identificador": "sim-resultado",
+        "t": 4914,
+        "width": 1440,
+        "scroll": 1440,
+        "segundoPaso": "08072 07:45"
+      }
+    ],
+    "referencia": "2027-01-15",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 14,
+      "tiles.openfreemap.org net::ERR_ABORTED": 5
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 81
+  },
+  "movil": {
+    "inicio": "2026-12-17T06:09:11.901Z",
+    "fin": "2026-12-17T06:09:39.778Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1443,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/madrid-puerta-de-atocha/castello-de-la-plana",
+        "identificador": "recorrido",
+        "t": 876,
+        "width": 412,
+        "scroll": 412,
+        "directos": "2 trenes directos en el horario del 15 ene; el más rápido tarda 3 h 3 min."
+      },
+      {
+        "ruta": "/recorridos/castello-de-la-plana/madrid-puerta-de-atocha",
+        "identificador": "recorrido",
+        "t": 967,
+        "width": 412,
+        "scroll": 412,
+        "directos": "2 trenes directos en el horario del 15 ene; el más rápido tarda 3 h 5 min."
+      },
+      {
+        "ruta": "/tramo/lav-madrid-sevilla:madrid-puerta-de-atocha:bif-los-gavilanes",
+        "identificador": "detalle-tramo",
+        "t": 1151,
+        "width": 412,
+        "scroll": 412,
+        "pasadas": [
+          "Avant 08072 Albacete → Toledo07:30–07:36 Bifurcación Los Gavilanes → Madrid-Puerta de Atochaestimado07:45–07:51 Madrid-Puerta de Atocha → Bifurcación Los Gavilanesestimado",
+          "Avant 08173 Toledo → Albacete17:50–17:57 Bifurcación Los Gavilanes → Madrid-Puerta de Atochaestimado18:15–18:19 Madrid-Puerta de Atocha → Bifurcación Los Gavilanesestimado"
+        ]
+      },
+      {
+        "ruta": "/tramo/lav-madrid-sevilla:bif-los-gavilanes:bif-torrejon-de-velasco",
+        "identificador": "detalle-tramo",
+        "t": 1146,
+        "width": 412,
+        "scroll": 412,
+        "pasadas": [
+          "Avant 08072 Albacete → Toledo07:24–07:30 Bifurcación Torrejón de Velasco → Bifurcación Los Gavilanesestimado07:51–07:58 Bifurcación Los Gavilanes → Bifurcación Torrejón de Velascoestimado",
+          "Avant 08173 Toledo → Albacete17:43–17:50 Bifurcación Torrejón de Velasco → Bifurcación Los Gavilanesestimado18:19–18:25 Bifurcación Los Gavilanes → Bifurcación Torrejón de Velascoestimado"
+        ]
+      },
+      {
+        "ruta": "/tramo/lav-madrid-sevilla:madrid-puerta-de-atocha:bif-los-gavilanes/cierre/2027-01-15/07:46-07:50",
+        "identificador": "sim-resultado",
+        "t": 4945,
+        "width": 412,
+        "scroll": 412,
+        "segundoPaso": "08072 07:45"
+      }
+    ],
+    "referencia": "2027-01-15",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {},
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 90
+  }
+}
