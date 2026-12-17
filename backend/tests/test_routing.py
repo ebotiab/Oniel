@@ -1582,3 +1582,44 @@ def test_desde_navalmoral_se_puede_entrar_en_plasencia_o_evitarla(
         nodos = ruta.node_ids[::-1] if vuelta else ruta.node_ids
         indice = nodos.index(centro[0])
         assert nodos[indice : indice + len(centro)] == centro
+
+
+def test_se_acotan_los_recorridos_sin_perder_empates_ni_el_ultimo_admitido() -> None:
+    # Dieciséis caminos de dos tramos. El que mide justo el doble sigue
+    # dentro. Se prueban ambos sentidos y el orden inverso de las aristas.
+    via = [f"v{i:02d}" for i in range(16)]
+    nodes = {n: GraphNode(n, n, "estacion", "principal") for n in ["a", "b", "c", *via]}
+    lengths = [1.0, 1.2, 2.0, 2.0, 2.01, *[3.0] * 11]
+    edges = tuple(
+        Edge(n + end, None, n, end, length, None, None)
+        for n, length in zip(via, lengths, strict=True)
+        for end in ("a", "b")
+    )
+    for order in (edges, edges[::-1]):
+        g = Graph(nodes, order, {}, {})
+        assert not find_routes(g, "a", "c")
+        for a, b in (("a", "b"), ("b", "a")):
+            bounded = find_routes(g, a, b)
+            assert [r.node_ids[1] for r in bounded] == via[:4]
+            all_ratios = find_routes(g, a, b, max_ratio=None)
+            assert [r.node_ids[1] for r in all_ratios] == via[:MAX_ROUTES]
+            cut = Scenario(closures=["v00a"])
+            assert [r.node_ids[1] for r in find_routes(g, a, b, cut)] == via[1:5]
+            assert not find_routes(g, a, b, max_changes=0)
+
+
+def test_se_evitan_las_continuaciones_que_no_pueden_volver_a_tiempo() -> None:
+    # A-B-C y A-D-C. Sin cota se enumeran las dos. La rama lejana vuelve
+    # a cruzar el límite incluso sin imponer las restricciones de giro.
+    nodes = {n: GraphNode(n, n, "estacion", "principal") for n in "ABCD"}
+    edges = tuple(
+        Edge(a + b, None, a, b, km, None, None)
+        for a, b, km in [("A", "D", 1.0), ("D", "C", 4.0), ("A", "B", 1.0), ("B", "C", 1.0)]
+    )
+    g = Graph(nodes, edges, {}, {})
+    complete = _walk(g, "A", lambda n: n == "C", lambda n: True, lambda e: True, None)
+    reduced = _walk(
+        g, "A", lambda n: n == "C", lambda n: True, lambda e: True, None, destination="C", ratio=2
+    )
+    assert len(complete) == 2
+    assert [[e.id for e, _ in path] for path in reduced] == [["AB", "BC"]]
