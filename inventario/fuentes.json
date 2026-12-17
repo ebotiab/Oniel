@@ -2686,5 +2686,21 @@
     "consulta": "2026-12-17T13:12:07+01:00",
     "sha256": "9563c4d882f2b1eb758f626a88ae594fc9f18edcb3638806ed1b7f489ad1d905",
     "licencia": "Solo consulta. No se redistribuye el documento."
+  },
+  "jalon-2026-12-17": {
+    "autor": "Renfe",
+    "uso": "Revisado el plan de Renfe entre Zaragoza y Guadalajara y el enlace de Baides. Distinguir el corte en la línea hasta Plasencia de Jalón de los trayectos por carretera hasta Zaragoza.",
+    "origen": "https://grupo.renfe.com/es/es/sala-de-prensa/avisos/2025/abril/pat-zaragoza-guadalajara",
+    "consulta": "2026-12-17T16:40:45+01:00",
+    "sha256": "99f9275807c6d854b5c22d7449e25b2014764e0f9de7a4616607e79521494a34",
+    "licencia": "Solo consulta. No se redistribuye el documento."
+  },
+  "transportes-revision-osp-2024": {
+    "autor": "Ministerio de Transportes y Movilidad Sostenible e Ineco",
+    "uso": "Tablas 44 a 46 de la revisión de las obligaciones de servicio público de 26/09/2024. Las paradas de la CR00 se toman de la tabla 45, página 90. ER04, figuras 111 y 112, para las paradas de la línea del Jalón. No se prolongan horarios anteriores a la interrupción.",
+    "origen": "https://cdn.transportes.gob.es/portal-web-drupal/ferroviario/memoria_v-04_comun-2024-09-26.pdf",
+    "consulta": "2026-12-17T16:22:02+01:00",
+    "sha256": "3f59f235b3e0c0d134a4fd84b2210b6f914c9572ec4820a73966a62401b97af8",
+    "licencia": "Solo consulta. No se redistribuye el documento."
   }
 }

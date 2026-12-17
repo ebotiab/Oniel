@@ -49,7 +49,8 @@ eje	ámbito	fecha	revisión	intervalos
 534	AV+MD	2026-12-16	De B3500 a 03500 por la conexión de El Chaparral a Arroyo de la Herrera, sin entrar en Plasencia.	-
 026	AV+MD	2026-12-16	Plasencia, Cáceres, bifurcación de Granja y Badajoz por la vía nueva. Se separa el acceso a Mérida y se contrasta la plataforma de la 026 frente a la 520.	-
 510	AV+MD	2026-12-16	Ramal desde Granja-Las Encinas por Aljucén a Mérida, separado del recorrido directo entre Cáceres y Montijo.	-
-200-este	AV+MD	2026-12-16	De Casetas a Zaragoza por Utebo, en sentido inverso. Se retiene la continuidad por el Jalón.	70800:04040
+200-este	MD	2026-12-17	Los doce tramos de la 200 entre Guadalajara y Casetas conservan el trazado de la MD interrumpida por el corte hasta Plasencia de Jalón. Recorrido de las relaciones OSM 9188086 y 4830814. La vía de Calatayud a Ricla es única. En Casetas se enlaza con la línea del Ebro a Zaragoza por Utebo. El empalme con la 052 y el uso de la 702 siguen en revisión.	70200:04040
+200-este	AV	2026-12-17	Los trenes rápidos que continúan desde el cambiador de Plasencia de Jalón tienen pendiente la comprobación específica de la 702 por Grisén en #310. No se computa para AV el tramo de la vía de los regionales entre A7070 y Casetas. Se conserva el acceso de Casetas hacia Zaragoza donde ya constan servicios en ambos sentidos.	70800:04040
 200-aragon	MD	2026-12-17	Vía de ancho ibérico por Portillo, Goya y Miraflores. La línea 070 utiliza otra vía hasta Tardienta. Los regionales de Binéfar y Lleida siguen por Sariñena y Monzón.	-
 210	MD	2026-12-17	Recorrido de Miraflores a Caspe y Móra la Nova, acceso a Reus, bifurcación de Vila-seca, Tarragona, Altafulla, Torredembarra y Sant Vicenç. Fuentes de Ebro y Val de Pilas tienen parada de los regionales de Móra.	-
 200-costa	MD	2026-12-16	Vía de Vilanova entre Sant Vicenç y Barcelona-Sants. Los servicios directos de las obras por Vilafranca se estudian aparte.	-

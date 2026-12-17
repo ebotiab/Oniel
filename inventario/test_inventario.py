@@ -13,7 +13,7 @@ import numpy as np
 from shapely import LineString, Point
 
 from catalogo import compare_catalogue
-from control import parallels, review_parts, scope_for, suspended_parts
+from control import parallels, review_parts, reviewed_intervals, scope_for, suspended_parts
 from cotejo import (
     LineGeometry,
     geometria_de_rama,
@@ -391,6 +391,23 @@ class Infraestructura(unittest.TestCase):
         )
         cls.axes = corridors(cls.network)
         cls.rules = read_rules()
+
+    def test_el_valle_del_jalon_no_da_por_acreditado_el_acceso_del_alvia(self):
+        eje = "200-este"
+        axis = self.axes[eje]
+        checks = reviewed_intervals(self.axes, read_table("revisiones"))
+        av = checks[eje, "AV"]
+        md = checks[eje, "MD"]
+        self.assertEqual(av, review_parts(axis, "70800:04040"))
+        self.assertEqual(md, review_parts(axis, "70200:04040"))
+        self.assertLess(av, md)
+        self.assertFalse(av & review_parts(axis, "A7070:70800"))
+        self.assertTrue(review_parts(axis, "A7070:70800") <= md)
+        both = {"eje": eje, "ámbito": "AV+MD", "intervalos": "70800:04040"}
+        with self.assertRaisesRegex(ValueError, "duplicada"):
+            reviewed_intervals(self.axes, [both, {**both, "ámbito": "AV"}])
+        with self.assertRaisesRegex(ValueError, "ajeno"):
+            reviewed_intervals(self.axes, [{**both, "ámbito": "Cercanías"}])
 
     def test_transbordos_no_suman_trenes_y_terminan_en_los_puntos_del_aviso(self):
         plans = list(read_table("suspensiones"))

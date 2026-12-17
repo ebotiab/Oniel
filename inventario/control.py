@@ -409,23 +409,31 @@ def suspended_parts(asof, axes, plans, intervals, sources):
     return evidence
 
 
+def reviewed_intervals(axes, reviews):
+    """Una revisión por eje y categoría, incluso cuando comparten parte de la vía."""
+    validated = {}
+    for review in reviews:
+        key = review["eje"]
+        if key not in axes:
+            raise ValueError(f"Eje desconocido {key}")
+        intervals = review_parts(axes[key], review["intervalos"])
+        for scope in review["ámbito"].split("+"):
+            if scope not in axes[key].scope.split("+"):
+                raise ValueError(f"Ámbito de revisión ajeno al eje {key}")
+            if (key, scope) in validated:
+                raise ValueError(f"Revisión duplicada en {key} {scope}")
+            validated[key, scope] = intervals
+    return validated
+
+
 def measure(axes, compared, seen, ambiguous, suspended=None, one_way=frozenset()):
     suspended = suspended or {}
-    validated = {}
-    for review in read_table("revisiones"):
-        key = review["eje"]
-        if key in validated or key not in axes:
-            raise ValueError(f"Revisión duplicada o eje desconocido {key}")
-        allowed = review["ámbito"].split("+")
-        if not set(allowed).issubset(axes[key].scope.split("+")):
-            raise ValueError(f"Ámbito de revisión ajeno al eje {key}")
-        validated[key] = allowed, review_parts(axes[key], review["intervalos"])
+    validated = reviewed_intervals(axes, read_table("revisiones"))
     lengths = defaultdict(list)
     checked = defaultdict(list)
     for x in compared:
         key = x["eje"]
         part = f"{x['sección']}:{x['desde']}-{x['hasta']}"
-        reviewed, extent = validated.get(key, ((), set()))
         accounted = []
         x["suspendido"] = []
         # En un haz paralelo la proximidad por sí sola puede contar dos veces
@@ -433,13 +441,9 @@ def measure(axes, compared, seen, ambiguous, suspended=None, one_way=frozenset()
         x["tramos_con_iguales_extremos"] = ambiguous.get(x["sección"], [])
         for scope in axes[key].scope.split("+"):
             lengths[scope].append((x["sección"], x["desde"], x["hasta"]))
-            if (
-                scope not in reviewed
-                or part not in extent
-                or (
-                    x["tramos_con_iguales_extremos"]
-                    and (len(x["tramos_con_iguales_extremos"]) != 2 or not x.get("identificación"))
-                )
+            if part not in validated.get((key, scope), ()) or (
+                x["tramos_con_iguales_extremos"]
+                and (len(x["tramos_con_iguales_extremos"]) != 2 or not x.get("identificación"))
             ):
                 continue
             directions = {d for group, d in seen[part] if scope in group.split("+")}
