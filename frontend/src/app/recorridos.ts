@@ -89,10 +89,13 @@ export function formatDuracion(minutos: number): string {
   return m === 0 ? `${h} h` : `${h} h ${m} min`
 }
 
-/** Minutos entre dos horas «HH:MM» del mismo día. */
+/** El día de servicio continúa tras medianoche solo si lo indica el horario. */
+function minutoDeServicio(hora: string): number {
+  return Number(hora.slice(0, 2)) * 60 + Number(hora.slice(3, 5)) + (hora.endsWith(' (+1)') ? 24 * 60 : 0)
+}
+
 export function minutosEntre(desde: string, hasta: string): number {
-  const aMinutos = (hora: string) => Number(hora.slice(0, 2)) * 60 + Number(hora.slice(3, 5))
-  return aMinutos(hasta) - aMinutos(desde)
+  return minutoDeServicio(hasta) - minutoDeServicio(desde)
 }
 
 function leerEscenario(code: string | undefined): { scenario: Scenario; ilegible: boolean } {
@@ -453,11 +456,11 @@ export function trenesDirectos(enOrigen: NodeCall[], enDestino: NodeCall[]): Tre
       const minutes = minutosEntre(departure, arrival)
       if (minutes <= 0) continue
       const mejor = trenes.get(c.service_id)
-      if (mejor && (mejor.arrival < arrival || (mejor.arrival === arrival && mejor.minutes <= minutes))) continue
+      if (mejor && (minutoDeServicio(mejor.arrival) < minutoDeServicio(arrival) || (mejor.arrival === arrival && mejor.minutes <= minutes))) continue
       trenes.set(c.service_id, { itinerary: c.itinerary, service_id: c.service_id, train_number: c.train_number, product: c.product, departure, arrival, minutes })
     }
   }
-  return [...trenes.values()].sort((a, b) => (a.departure < b.departure ? -1 : a.departure > b.departure ? 1 : 0))
+  return [...trenes.values()].sort((a, b) => minutoDeServicio(a.departure) - minutoDeServicio(b.departure))
 }
 
 /** De los trenes directos, los que siguen un recorrido: pasan por todos sus tramos clave. */
