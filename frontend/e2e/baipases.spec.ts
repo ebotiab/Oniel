@@ -5,7 +5,7 @@ import { abrirLinea, abrirZona } from './navegar.ts'
 const estatico = Boolean(process.env.ONIEL_E2E_STATIC)
 
 const BAIPAS_ZARAGOZA = 'baipas-zaragoza:bif-moncasi:bif-canal-imperial'
-const ENTRADA_ZARAGOZA = 'lav-madrid-barcelona:bif-moncasi:zaragoza-delicias'
+const ENTRADA_ZARAGOZA = 'lav-madrid-barcelona:bif-moncasi:bif-cambiador-zaragoza'
 
 /** En el móvil la hoja empieza plegada: la despliega para ver la ficha. */
 async function abrirPanel(page: Page) {
@@ -101,7 +101,7 @@ test.describe('Los baipases de Zaragoza y de Lleida', () => {
     const nodo = page.getByTestId('detalle-nodo')
     await expect(nodo).toContainText('Baipás de Zaragoza')
     await expect(nodo.getByRole('button', { name: 'Bifurcación Moncasi – Bifurcación Canal Imperial' })).toBeVisible()
-    await expect(nodo.getByRole('button', { name: 'Bifurcación Moncasi – Zaragoza-Delicias' })).toBeVisible()
+    await expect(nodo.getByRole('button', { name: 'Bifurcación Moncasi – Bifurcación del cambiador de Zaragoza' })).toBeVisible()
     // ya no hay conexión a trazos: el baipás está cargado
     await expect(nodo).not.toContainText('no cargada todavía')
   })

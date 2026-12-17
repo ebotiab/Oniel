@@ -648,6 +648,7 @@ def test_validate_reports_the_rules_and_no_problems() -> None:
         # la alta velocidad de Barcelona: los trenes que la dejan por Plasencia de Jalón, los de
         # Huesca y el Alvia que sale por Camp de Tarragona hacia València y Córdoba
         BCN_SPEC.name: {
+            "delicias-cambiador-tudela": 33,
             "calatayud-tudela-por-plasencia-de-jalon": 24,
             "calatayud-pamplona-por-plasencia-de-jalon": 3,
             "madrid-tudela-por-plasencia-de-jalon": 53,
@@ -777,7 +778,9 @@ def test_validate_reports_the_rules_and_no_problems() -> None:
         ZARAGOZA_LOGRONO_SPEC.name: {
             "regionales-de-calatayud-por-utebo": 9,
             "regionales-de-calatayud-por-casetas": 14,
-            "miranda-por-logrono": 22,
+            "miranda-por-logrono": 12,
+            "tudela-cambiador-delicias": 23,
+            "cambiador-y-miranda-por-logrono": 10,
         },
         CASTEJON_PAMPLONA_SPEC.name: {},
         # la de Miranda de Ebro a Bilbao tampoco: todos sus trenes paran en Miranda y en Bilbao
@@ -802,6 +805,7 @@ def test_validate_reports_the_rules_and_no_problems() -> None:
         "zaragoza-delicias-miraflores.json": {},
         "miraflores-caspe-reus.json": {},
         "miraflores-tardienta-lleida.json": {},
+        "enlace-cambiador-zaragoza.json": {"lleida-tudela-cambiador-zaragoza": 33},
         LINK_ALJUCEN_SPEC.name: {},
         LINK_MADRID_SPEC.name: {"principe-pio-atocha": 12},
     }

@@ -83,6 +83,18 @@
       }
     },
     {
+      "id": "aguja-cim-zaragoza",
+      "name": "Aguja de la CIM de Zaragoza",
+      "kind": "bifurcacion",
+      "position": {
+        "lon": -0.932415,
+        "lat": 41.6706395
+      },
+      "source_id": "osm-acceso-cambiador-zaragoza-144175864",
+      "adif_code": "A7080",
+      "description": "Por esta aguja se incorporan a la línea convencional los trenes que acaban de cambiar de ancho. Los regionales entre Delicias y Casetas siguen por la línea 200 sin pasar por el cambiador."
+    },
+    {
       "id": "utebo",
       "name": "Utebo",
       "kind": "estacion",
@@ -938,6 +950,75 @@
     ]
   },
   "route_overrides": [
+    {
+      "consecutive_stop_ids": [
+        "78400",
+        "04040",
+        "81202",
+        "81200",
+        "81108",
+        "81100",
+        "81002"
+      ],
+      "description": "Los trenes de Barcelona a Bilbao unen Lleida con Tudela por el cambiador de Zaragoza y siguen por Logroño y Haro hasta Miranda. En el regreso se comprueban las mismas paradas en orden inverso.",
+      "id": "cambiador-y-miranda-por-logrono",
+      "from_stop_id": "04040",
+      "stop_mappings": {
+        "04040": {
+          "exits": [
+            "aguja-cim-zaragoza"
+          ],
+          "via": [
+            {
+              "line": "enlace-cambiador-zaragoza",
+              "node": "aguja-cim-zaragoza"
+            },
+            {
+              "line": "lav-madrid-barcelona",
+              "node": "bif-cambiador-zaragoza"
+            }
+          ]
+        },
+        "11200": {
+          "exits": [
+            "logrono"
+          ],
+          "via": [
+            {
+              "line": "logrono-miranda",
+              "node": "logrono"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "consecutive_stop_ids": [
+        "78400",
+        "04040",
+        "81202"
+      ],
+      "description": "Entre Lleida y Tudela, con parada en Zaragoza-Delicias, se cambia de ancho por las líneas 060 y 290. Se comprueba la misma secuencia en sentido inverso.",
+      "id": "tudela-cambiador-delicias",
+      "from_stop_id": "04040",
+      "stop_mappings": {
+        "04040": {
+          "exits": [
+            "aguja-cim-zaragoza"
+          ],
+          "via": [
+            {
+              "line": "enlace-cambiador-zaragoza",
+              "node": "aguja-cim-zaragoza"
+            },
+            {
+              "line": "lav-madrid-barcelona",
+              "node": "bif-cambiador-zaragoza"
+            }
+          ]
+        }
+      }
+    },
     {
       "id": "regionales-de-calatayud-por-utebo",
       "description": "Regionales de Zaragoza a Calatayud que no paran en Casetas: van de Utebo a Grisén, dejan la línea en Casetas y llegan a Calatayud por la línea convencional de Madrid, no por el cambiador de Plasencia de Jalón.",
