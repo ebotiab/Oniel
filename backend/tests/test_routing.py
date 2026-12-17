@@ -120,6 +120,56 @@ def test_dos_caminos_que_confluyen_solo_comprueban_una_vez_la_salida_compartida(
     assert shared_checks == 1
 
 
+@pytest.mark.parametrize("reverse", [False, True])
+@pytest.mark.parametrize("ratio", [None, 1.0, 2.0, 100.0])
+def test_el_recuento_compacto_coincide_con_la_enumeracion_completa(
+    reverse: bool,
+    ratio: float | None,
+) -> None:
+    from oniel.routing.graph import _sorted, _strays, _without_bypass_twins
+
+    # Dos baipases consecutivos y un enlace que usa solo un trozo de cada uno.
+    # Hay un ciclo sin salida, empates y más caminos que plazas en la lista.
+    start, end = ("B", "A") if reverse else ("A", "B")
+    lines = {
+        "corte": [start, end],
+        "principal": list("ACDEFB"),
+        "uno": list("CE"),
+        "dos": list("EB"),
+        "otro": list("DTF"),
+        "ciclo": list("DXYZD"),
+    }
+    lines.update({f"via-{i}": ["A", f"n{i}", "B"] for i in range(25)})
+    nodes = {n: GraphNode(n, n, "estacion", "principal") for line in lines.values() for n in line}
+    edges = tuple(
+        Edge(f"{line}:{a}:{b}", line, a, b, length, 60, 1)
+        for line, ns in lines.items()
+        for length in [float(int(line[4:]) // 2 + 1) if line.startswith("via-") else 1.0]
+        for a, b in zip(ns[:-1], ns[1:], strict=True)
+    )
+    network = Graph(
+        nodes,
+        edges,
+        {line: line for line in lines},
+        {line: {n: float(i) for i, n in enumerate(ns)} for line, ns in lines.items()},
+        bypass_of={"uno": "principal", "dos": "principal"},
+    )
+    paths = _walk(
+        network, start, lambda n: n == end, lambda n: True, lambda e: e.line_id != "corte", None
+    )
+    distinct = list(_without_bypass_twins(network, _sorted([(start, p) for p in paths])))
+    assert len(paths) > len(distinct) > MAX_ROUTES
+    wanted: list[list[tuple[Edge, str]]] = []
+    for _, path in distinct:
+        if ratio is None or not any(_strays(path, previous, ratio) for previous in wanted):
+            wanted.append(path)
+    observed = closure_detours(network, f"corte:{start}:{end}", max_ratio=ratio)
+    assert [r.route.segment_ids for r in observed.detours] == [
+        [e.id for e, _ in p] for p in wanted[:MAX_ROUTES]
+    ]
+    assert observed.omitted == len(distinct) - len(observed.detours)
+
+
 def test_graph_joins_the_lines_at_their_shared_nodes(graph: Graph, network: Red) -> None:
     # los dos de después de la línea de Valencia, los baipases de Zaragoza y de Lleida; los nueve
     # siguientes, la línea de Albacete a Alicante; los ocho de después, la de Monforte del Cid a
