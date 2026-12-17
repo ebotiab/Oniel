@@ -443,13 +443,21 @@
             "1505212026-12-15",
             "1505312026-12-15",
             "1505512026-12-15",
-            "1505512026-12-21",
-            "1506012026-12-15",
-            "1506112026-12-15",
-            "1506212026-12-15",
-            "1506312026-12-15",
-            "1506412026-12-15",
-            "1506512026-12-15",
+            "1505512026-12-21"
+          ]
+        },
+        {
+          "source_id": "rodalies-pat-r16-2026-12",
+          "period": [
+            "2026-12-15",
+            "2026-12-21"
+          ],
+          "road": [
+            "71801",
+            "71802",
+            "79400"
+          ],
+          "trip_ids": [
             "1805412026-12-15",
             "1805512026-12-15",
             "1812012026-12-15",
@@ -468,7 +476,133 @@
             "1813312026-12-15",
             "1813412026-12-15",
             "1813512026-12-15"
-          ]
+          ],
+          "terminal": {
+            "stop_id": "71600",
+            "times": {
+              "18054": [
+                31740,
+                31740
+              ],
+              "18055": [
+                73080,
+                73140
+              ],
+              "18120": [
+                26580,
+                26520
+              ],
+              "18121": [
+                24480,
+                24540
+              ],
+              "18122": [
+                39000,
+                38940
+              ],
+              "18123": [
+                29880,
+                29940
+              ],
+              "18124": [
+                46200,
+                46140
+              ],
+              "18125": [
+                44280,
+                44340
+              ],
+              "18126": [
+                53400,
+                53340
+              ],
+              "18127": [
+                51480,
+                51540
+              ],
+              "18128": [
+                60600,
+                60540
+              ],
+              "18129": [
+                56880,
+                56940
+              ],
+              "18130": [
+                66000,
+                65940
+              ],
+              "18131": [
+                62280,
+                62340
+              ],
+              "18132": [
+                71400,
+                71340
+              ],
+              "18133": [
+                67680,
+                67740
+              ],
+              "18134": [
+                76800,
+                76740
+              ],
+              "18135": [
+                78480,
+                78540
+              ]
+            }
+          }
+        },
+        {
+          "source_id": "rodalies-pat-r17-2026-12",
+          "period": [
+            "2026-12-15",
+            "2026-12-21"
+          ],
+          "road": [
+            "71801",
+            "71802",
+            "79400"
+          ],
+          "trip_ids": [
+            "1506012026-12-15",
+            "1506112026-12-15",
+            "1506212026-12-15",
+            "1506312026-12-15",
+            "1506412026-12-15",
+            "1506512026-12-15"
+          ],
+          "terminal": {
+            "stop_id": "71600",
+            "times": {
+              "15060": [
+                42540,
+                42540
+              ],
+              "15061": [
+                33480,
+                33540
+              ],
+              "15062": [
+                49740,
+                49740
+              ],
+              "15063": [
+                40680,
+                40740
+              ],
+              "15064": [
+                80340,
+                80340
+              ],
+              "15065": [
+                47880,
+                47940
+              ]
+            }
+          }
         },
         {
           "source_id": "rodalies-pat-r16-2026-12",
@@ -1381,13 +1515,21 @@
             "1505212026-12-16",
             "1505312026-12-16",
             "1505512026-12-16",
-            "1505512026-12-21",
-            "1506012026-12-16",
-            "1506112026-12-16",
-            "1506212026-12-16",
-            "1506312026-12-16",
-            "1506412026-12-16",
-            "1506512026-12-16",
+            "1505512026-12-21"
+          ]
+        },
+        {
+          "source_id": "rodalies-pat-r16-2026-12",
+          "period": [
+            "2026-12-15",
+            "2026-12-21"
+          ],
+          "road": [
+            "71801",
+            "71802",
+            "79400"
+          ],
+          "trip_ids": [
             "1805412026-12-16",
             "1805512026-12-16",
             "1812012026-12-16",
@@ -1406,7 +1548,133 @@
             "1813312026-12-16",
             "1813412026-12-16",
             "1813512026-12-16"
-          ]
+          ],
+          "terminal": {
+            "stop_id": "71600",
+            "times": {
+              "18054": [
+                31740,
+                31740
+              ],
+              "18055": [
+                73080,
+                73140
+              ],
+              "18120": [
+                26580,
+                26520
+              ],
+              "18121": [
+                24480,
+                24540
+              ],
+              "18122": [
+                39000,
+                38940
+              ],
+              "18123": [
+                29880,
+                29940
+              ],
+              "18124": [
+                46200,
+                46140
+              ],
+              "18125": [
+                44280,
+                44340
+              ],
+              "18126": [
+                53400,
+                53340
+              ],
+              "18127": [
+                51480,
+                51540
+              ],
+              "18128": [
+                60600,
+                60540
+              ],
+              "18129": [
+                56880,
+                56940
+              ],
+              "18130": [
+                66000,
+                65940
+              ],
+              "18131": [
+                62280,
+                62340
+              ],
+              "18132": [
+                71400,
+                71340
+              ],
+              "18133": [
+                67680,
+                67740
+              ],
+              "18134": [
+                76800,
+                76740
+              ],
+              "18135": [
+                78480,
+                78540
+              ]
+            }
+          }
+        },
+        {
+          "source_id": "rodalies-pat-r17-2026-12",
+          "period": [
+            "2026-12-15",
+            "2026-12-21"
+          ],
+          "road": [
+            "71801",
+            "71802",
+            "79400"
+          ],
+          "trip_ids": [
+            "1506012026-12-16",
+            "1506112026-12-16",
+            "1506212026-12-16",
+            "1506312026-12-16",
+            "1506412026-12-16",
+            "1506512026-12-16"
+          ],
+          "terminal": {
+            "stop_id": "71600",
+            "times": {
+              "15060": [
+                42540,
+                42540
+              ],
+              "15061": [
+                33480,
+                33540
+              ],
+              "15062": [
+                49740,
+                49740
+              ],
+              "15063": [
+                40680,
+                40740
+              ],
+              "15064": [
+                80340,
+                80340
+              ],
+              "15065": [
+                47880,
+                47940
+              ]
+            }
+          }
         },
         {
           "source_id": "rodalies-pat-r16-2026-12",
@@ -1942,7 +2210,7 @@
       "license_url": null,
       "retrieved_on": "2026-12-16",
       "coverage": "Los dos trenes entre València y Barcelona se desvían por Vilafranca. Los servicios 18054 y 18055 cubren el trayecto entre Vinaròs y Sant Vicenç de Calders con parada en Tortosa.",
-      "notes": "Del 15 al 21 de diciembre, los viajes 18084 y 18189 aportan la prolongación de Vinaròs a los del 18054 y 18055. En Tortosa coinciden la salida de las 7:05 y la llegada de las 22:12. El cuadro de la R15 también identifica el 33558 como tren desviado por Vilafranca. No se atribuye parada en Vilanova a los trenes desviados.",
+      "notes": "Del 15 al 21 de diciembre, los viajes 18084 y 18189 aportan la prolongación de Vinaròs a los del 18054 y 18055. En Tortosa coinciden la salida de las 7:05 y la llegada de las 22:12. El cuadro de la R15 también identifica el 33558 como tren desviado por Vilafranca. No se atribuye parada en Vilanova a los trenes desviados. Los minutos del enlace en Sant Vicenç se contrastan con el horario de trenes del fichero regional de Renfe Viajeros (rodalies_2026-12-16.zip, CC BY 4.0).",
       "file": "raw/interrupciones/consultas_2026-12-16_horarios.json"
     },
     {
@@ -5178,7 +5446,7 @@
       "license_url": null,
       "retrieved_on": "2026-12-16",
       "coverage": "Del 15 al 21 de diciembre, los seis Regional Exprés 15060 a 15065 de la R17 enlazan Salou-Port Aventura y Sant Vicenç de Calders. Los dieciséis trenes 15210 a 15225 son de la RT2 entre Tarragona y Salou-Port Aventura.",
-      "notes": "Se usa el cuadro para distinguir los servicios y el límite del recorrido ferroviario. Del 15 al 21 el enlace por carretera hacia Barcelona queda fuera del horario ferroviario.",
+      "notes": "Se usa el cuadro para distinguir los servicios y el límite del recorrido ferroviario. Del 15 al 21 el enlace por carretera hacia Barcelona queda fuera del horario ferroviario. Los minutos del enlace en Sant Vicenç se contrastan con el horario de trenes del fichero regional de Renfe Viajeros (rodalies_2026-12-16.zip, CC BY 4.0). En las tres llegadas desde Salou se conserva el minuto de los dos horarios de Renfe, uno antes que en el cuadro del plan.",
       "file": "raw/interrupciones/consulta_rt2_r17_2026-12-16.json"
     },
     {

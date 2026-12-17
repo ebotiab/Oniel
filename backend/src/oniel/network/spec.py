@@ -599,6 +599,15 @@ class RegionalOffer(BaseModel):
     trips: list[str] = Field(min_length=1)
 
 
+class RailTerminal(BaseModel):
+    """Extremo del tren en un transbordo. Horas de la oferta conjunta y del tren en segundos."""
+
+    model_config = ConfigDict(extra="forbid")
+    stop_id: str = Field(min_length=1)
+    # Número comercial -> (hora del fichero nacional, hora ferroviaria contrastada).
+    times: dict[str, tuple[int, int]] = Field(min_length=1)
+
+
 class TripChange(BaseModel):
     """Excepción documentada para viajes concretos de una edición del GTFS."""
 
@@ -608,6 +617,7 @@ class TripChange(BaseModel):
     # Los extremos se dan en el orden de las paradas o en el contrario.
     # En un traslado completo se escribe «todo» expresamente.
     road: Literal["todo"] | list[str] | None = Field(default=None, min_length=1)
+    terminal: RailTerminal | None = None
     # Si hay desvío, el tren sigue, pero deja de hacer una parada intermedia.
     skipped_stop: str | None = Field(default=None, min_length=1)
     # Cuando el aviso numera con un solo tren dos ofertas que se solapan,
@@ -638,6 +648,10 @@ class TripChange(BaseModel):
             raise ValueError("cada cambio debe indicar un único tipo de excepción")
         if bool(self.join_at) != bool(self.extension_of or self.transfer_to):
             raise ValueError("el enlace requiere el tren y la parada común")
+        if self.terminal and (
+            not isinstance(self.road, list) or not self.period or self.same_rail_as
+        ):
+            raise ValueError("el horario del extremo requiere un transbordo acotado en el tiempo")
         if self.regional_offer and (self.period or len(self.trip_ids) != 1):
             raise ValueError(
                 "la oferta regional exige un viaje de referencia y su propio calendario"
