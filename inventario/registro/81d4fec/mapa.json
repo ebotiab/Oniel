@@ -1,0 +1,42 @@
+{
+  "commit": "81d4fecc7381e1d00d31d0a3f294fd5b9b0fba70",
+  "prueba": "En el visor publicado se tomaron tres muestras seguidas tras abrir el esquema de Guadalajara–Casetas por Calatayud. En cada una se comprobaron al menos 950 píxeles de la tinta oscura de la vía, distribuidos en al menos 12 franjas horizontales y 13 verticales del lienzo. El trazado interrumpido en rojo se distingue del de alta velocidad. Se comprobó también que cada muestra contenía al menos 300 píxeles de ese color. Los tiempos incluyen la carga del mapa base y la captura de la pantalla en la máquina de prueba.",
+  "equipos": [
+    {
+      "vista": "movil",
+      "ruta": "/linea/guadalajara-casetas",
+      "comprobado": "2026-12-17T17:07:20.356Z",
+      "ancho": 413,
+      "alto": 839,
+      "trazado_rojo_px": [
+        389,
+        389,
+        389
+      ],
+      "muestras_ms": [
+        8375,
+        8865,
+        9354
+      ],
+      "errores": 0
+    },
+    {
+      "vista": "escritorio",
+      "ruta": "/linea/guadalajara-casetas",
+      "comprobado": "2026-12-17T17:07:34.427Z",
+      "ancho": 1440,
+      "alto": 900,
+      "trazado_rojo_px": [
+        1671,
+        1671,
+        1671
+      ],
+      "muestras_ms": [
+        12292,
+        12930,
+        13652
+      ],
+      "errores": 0
+    }
+  ]
+}

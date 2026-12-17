@@ -1,0 +1,470 @@
+{
+  "commit": "81d4fecc7381e1d00d31d0a3f294fd5b9b0fba70",
+  "consultado": "2026-12-17T17:07:41.878Z",
+  "dias": [
+    {
+      "date": "2026-11-09",
+      "sid": "guadalajara-casetas:guadalajara:yunquera-de-henares",
+      "interrumpidos": 35,
+      "pasos": 0
+    },
+    {
+      "date": "2026-11-13",
+      "sid": "guadalajara-casetas:jadraque:matillas",
+      "interrumpidos": 35,
+      "pasos": 0
+    },
+    {
+      "date": "2026-11-17",
+      "sid": "guadalajara-casetas:baides:siguenza",
+      "interrumpidos": 35,
+      "pasos": 0
+    },
+    {
+      "date": "2026-12-16",
+      "sid": "guadalajara-casetas:aguja-torralba:medinaceli",
+      "interrumpidos": 35,
+      "pasos": 0
+    },
+    {
+      "date": "2026-12-17",
+      "sid": "guadalajara-casetas:medinaceli:arcos-de-jalon",
+      "interrumpidos": 35,
+      "pasos": 0
+    },
+    {
+      "date": "2026-12-18",
+      "sid": "guadalajara-casetas:ariza:cetina",
+      "interrumpidos": 35,
+      "pasos": 0
+    },
+    {
+      "date": "2026-12-19",
+      "sid": "guadalajara-casetas:terrer:calatayud",
+      "interrumpidos": 35,
+      "pasos": 0
+    },
+    {
+      "date": "2026-12-25",
+      "sid": "guadalajara-casetas:calatayud:embid-de-jalon",
+      "interrumpidos": 35,
+      "pasos": 0
+    },
+    {
+      "date": "2027-01-03",
+      "sid": "guadalajara-casetas:morata-de-jalon:ricla-la-almunia",
+      "interrumpidos": 35,
+      "pasos": 0
+    },
+    {
+      "date": "2027-01-06",
+      "sid": "guadalajara-casetas:epila:rueda-de-jalon-lumpiaque",
+      "interrumpidos": 35,
+      "pasos": 0
+    },
+    {
+      "date": "2027-01-15",
+      "sid": "guadalajara-casetas:plasencia-de-jalon:aguja-plasencia-de-jalon",
+      "interrumpidos": 35,
+      "pasos": 0
+    },
+    {
+      "date": "2027-01-24",
+      "sid": "guadalajara-casetas:grisen:casetas",
+      "interrumpidos": 35,
+      "pasos": 0
+    }
+  ],
+  "cierres": [
+    {
+      "segment_id": "guadalajara-casetas:guadalajara:yunquera-de-henares",
+      "date": "2026-12-18",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": 0,
+      "cortado": true
+    },
+    {
+      "segment_id": "guadalajara-casetas:baides:siguenza",
+      "date": "2026-12-18",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": 0,
+      "cortado": true
+    },
+    {
+      "segment_id": "guadalajara-casetas:aguja-torralba:medinaceli",
+      "date": "2026-12-18",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": 0,
+      "cortado": true
+    },
+    {
+      "segment_id": "guadalajara-casetas:terrer:calatayud",
+      "date": "2026-12-18",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": 0,
+      "cortado": true
+    },
+    {
+      "segment_id": "guadalajara-casetas:calatayud:embid-de-jalon",
+      "date": "2026-12-18",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": 0,
+      "cortado": true
+    },
+    {
+      "segment_id": "guadalajara-casetas:morata-de-jalon:ricla-la-almunia",
+      "date": "2026-12-18",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": 0,
+      "cortado": true
+    },
+    {
+      "segment_id": "guadalajara-casetas:plasencia-de-jalon:aguja-plasencia-de-jalon",
+      "date": "2026-12-18",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": 0,
+      "cortado": true
+    },
+    {
+      "segment_id": "guadalajara-casetas:grisen:casetas",
+      "date": "2026-12-18",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": 0,
+      "cortado": true
+    }
+  ],
+  "rutas": [
+    {
+      "from": "guadalajara",
+      "to": "casetas",
+      "km": 268.3,
+      "nodos": [
+        "guadalajara",
+        "yunquera-de-henares",
+        "humanes-de-mohernando",
+        "espinosa-de-henares",
+        "carrascosa-de-henares",
+        "jadraque",
+        "matillas",
+        "baides",
+        "siguenza",
+        "aguja-torralba",
+        "medinaceli",
+        "arcos-de-jalon",
+        "santa-maria-de-huerta",
+        "monreal-de-ariza",
+        "ariza",
+        "cetina",
+        "alhama-de-aragon",
+        "bubierca",
+        "ateca",
+        "terrer",
+        "calatayud",
+        "embid-de-jalon",
+        "paracuellos-savinan",
+        "savinan",
+        "mores",
+        "purroy",
+        "morata-de-jalon",
+        "ricla-la-almunia",
+        "calatorao",
+        "salillas-de-jalon",
+        "epila",
+        "rueda-de-jalon-lumpiaque",
+        "plasencia-de-jalon",
+        "aguja-plasencia-de-jalon",
+        "grisen",
+        "casetas"
+      ],
+      "cortes": [
+        "jalon-servicio-2025-04-01"
+      ]
+    },
+    {
+      "from": "casetas",
+      "to": "guadalajara",
+      "km": 268.3,
+      "nodos": [
+        "casetas",
+        "grisen",
+        "aguja-plasencia-de-jalon",
+        "plasencia-de-jalon",
+        "rueda-de-jalon-lumpiaque",
+        "epila",
+        "salillas-de-jalon",
+        "calatorao",
+        "ricla-la-almunia",
+        "morata-de-jalon",
+        "purroy",
+        "mores",
+        "savinan",
+        "paracuellos-savinan",
+        "embid-de-jalon",
+        "calatayud",
+        "terrer",
+        "ateca",
+        "bubierca",
+        "alhama-de-aragon",
+        "cetina",
+        "ariza",
+        "monreal-de-ariza",
+        "santa-maria-de-huerta",
+        "arcos-de-jalon",
+        "medinaceli",
+        "aguja-torralba",
+        "siguenza",
+        "baides",
+        "matillas",
+        "jadraque",
+        "carrascosa-de-henares",
+        "espinosa-de-henares",
+        "humanes-de-mohernando",
+        "yunquera-de-henares",
+        "guadalajara"
+      ],
+      "cortes": [
+        "jalon-servicio-2025-04-01"
+      ]
+    },
+    {
+      "from": "guadalajara",
+      "to": "zaragoza-delicias",
+      "km": 279.9,
+      "nodos": [
+        "guadalajara",
+        "yunquera-de-henares",
+        "humanes-de-mohernando",
+        "espinosa-de-henares",
+        "carrascosa-de-henares",
+        "jadraque",
+        "matillas",
+        "baides",
+        "siguenza",
+        "aguja-torralba",
+        "medinaceli",
+        "arcos-de-jalon",
+        "santa-maria-de-huerta",
+        "monreal-de-ariza",
+        "ariza",
+        "cetina",
+        "alhama-de-aragon",
+        "bubierca",
+        "ateca",
+        "terrer",
+        "calatayud",
+        "embid-de-jalon",
+        "paracuellos-savinan",
+        "savinan",
+        "mores",
+        "purroy",
+        "morata-de-jalon",
+        "ricla-la-almunia",
+        "calatorao",
+        "salillas-de-jalon",
+        "epila",
+        "rueda-de-jalon-lumpiaque",
+        "plasencia-de-jalon",
+        "aguja-plasencia-de-jalon",
+        "grisen",
+        "casetas",
+        "utebo",
+        "aguja-cim-zaragoza",
+        "zaragoza-delicias"
+      ],
+      "cortes": [
+        "jalon-servicio-2025-04-01"
+      ]
+    },
+    {
+      "from": "zaragoza-delicias",
+      "to": "guadalajara",
+      "km": 279.9,
+      "nodos": [
+        "zaragoza-delicias",
+        "aguja-cim-zaragoza",
+        "utebo",
+        "casetas",
+        "grisen",
+        "aguja-plasencia-de-jalon",
+        "plasencia-de-jalon",
+        "rueda-de-jalon-lumpiaque",
+        "epila",
+        "salillas-de-jalon",
+        "calatorao",
+        "ricla-la-almunia",
+        "morata-de-jalon",
+        "purroy",
+        "mores",
+        "savinan",
+        "paracuellos-savinan",
+        "embid-de-jalon",
+        "calatayud",
+        "terrer",
+        "ateca",
+        "bubierca",
+        "alhama-de-aragon",
+        "cetina",
+        "ariza",
+        "monreal-de-ariza",
+        "santa-maria-de-huerta",
+        "arcos-de-jalon",
+        "medinaceli",
+        "aguja-torralba",
+        "siguenza",
+        "baides",
+        "matillas",
+        "jadraque",
+        "carrascosa-de-henares",
+        "espinosa-de-henares",
+        "humanes-de-mohernando",
+        "yunquera-de-henares",
+        "guadalajara"
+      ],
+      "cortes": [
+        "jalon-servicio-2025-04-01"
+      ]
+    },
+    {
+      "from": "guadalajara",
+      "to": "calatayud",
+      "km": 185.3,
+      "nodos": [
+        "guadalajara",
+        "yunquera-de-henares",
+        "humanes-de-mohernando",
+        "espinosa-de-henares",
+        "carrascosa-de-henares",
+        "jadraque",
+        "matillas",
+        "baides",
+        "siguenza",
+        "aguja-torralba",
+        "medinaceli",
+        "arcos-de-jalon",
+        "santa-maria-de-huerta",
+        "monreal-de-ariza",
+        "ariza",
+        "cetina",
+        "alhama-de-aragon",
+        "bubierca",
+        "ateca",
+        "terrer",
+        "calatayud"
+      ],
+      "cortes": [
+        "jalon-servicio-2025-04-01"
+      ]
+    },
+    {
+      "from": "calatayud",
+      "to": "guadalajara",
+      "km": 185.3,
+      "nodos": [
+        "calatayud",
+        "terrer",
+        "ateca",
+        "bubierca",
+        "alhama-de-aragon",
+        "cetina",
+        "ariza",
+        "monreal-de-ariza",
+        "santa-maria-de-huerta",
+        "arcos-de-jalon",
+        "medinaceli",
+        "aguja-torralba",
+        "siguenza",
+        "baides",
+        "matillas",
+        "jadraque",
+        "carrascosa-de-henares",
+        "espinosa-de-henares",
+        "humanes-de-mohernando",
+        "yunquera-de-henares",
+        "guadalajara"
+      ],
+      "cortes": [
+        "jalon-servicio-2025-04-01"
+      ]
+    },
+    {
+      "from": "calatayud",
+      "to": "zaragoza-delicias",
+      "km": 94.6,
+      "nodos": [
+        "calatayud",
+        "embid-de-jalon",
+        "paracuellos-savinan",
+        "savinan",
+        "mores",
+        "purroy",
+        "morata-de-jalon",
+        "ricla-la-almunia",
+        "calatorao",
+        "salillas-de-jalon",
+        "epila",
+        "rueda-de-jalon-lumpiaque",
+        "plasencia-de-jalon",
+        "aguja-plasencia-de-jalon",
+        "grisen",
+        "casetas",
+        "utebo",
+        "aguja-cim-zaragoza",
+        "zaragoza-delicias"
+      ],
+      "cortes": [
+        "jalon-servicio-2025-04-01"
+      ]
+    },
+    {
+      "from": "zaragoza-delicias",
+      "to": "calatayud",
+      "km": 94.6,
+      "nodos": [
+        "zaragoza-delicias",
+        "aguja-cim-zaragoza",
+        "utebo",
+        "casetas",
+        "grisen",
+        "aguja-plasencia-de-jalon",
+        "plasencia-de-jalon",
+        "rueda-de-jalon-lumpiaque",
+        "epila",
+        "salillas-de-jalon",
+        "calatorao",
+        "ricla-la-almunia",
+        "morata-de-jalon",
+        "purroy",
+        "mores",
+        "savinan",
+        "paracuellos-savinan",
+        "embid-de-jalon",
+        "calatayud"
+      ],
+      "cortes": [
+        "jalon-servicio-2025-04-01"
+      ]
+    }
+  ],
+  "compartidos": [
+    [
+      "zaragoza-castejon-logrono:zaragoza-delicias:aguja-cim-zaragoza",
+      24
+    ],
+    [
+      "zaragoza-castejon-logrono:aguja-cim-zaragoza:utebo",
+      31
+    ],
+    [
+      "zaragoza-castejon-logrono:utebo:casetas",
+      31
+    ]
+  ]
+}
