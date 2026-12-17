@@ -328,6 +328,32 @@ def check_run(item, seq, stops, signatures, segments):
     return problems
 
 
+def movements(pattern, trace, station_ids):
+    expected = {}
+    physical = json.loads(trace.get("movimientos") or "[]")
+    for move, refs in zip(pattern.get("movimientos", []), physical, strict=True):
+        stops = [station_ids.get(s, "") for s in move["secuencia"]]
+        legs = station_path(refs, stops)
+        for day in expand(move["fechas"]):
+            key = move["tren"], day
+            if key in expected:
+                raise ValueError(f"Varias trazas técnicas para {key}")
+            expected[key] = move["huella"], stops, legs
+    return expected
+
+
+def check_movement(item, movement, seq, stops, fingerprints, segments):
+    """Comprueba la parte comercial y el movimiento íntegro, cada uno con sus extremos."""
+    full_signature, full_stops, full_segments = movement
+    problems = check_run(item, seq, full_stops, fingerprints, full_segments)
+    raw = [(ALIASES.get(c, c), a, d, b, e) for c, a, d, b, e in item["paradas"]]
+    if time_fingerprint(raw) != full_signature:
+        problems.add("movimiento técnico distinto")
+    if not full_segments or not segments or station_path(full_segments, stops) != segments:
+        problems.add("trayecto comercial distinto")
+    return problems
+
+
 def reconcile(patterns, imported, network, station_ids, asof):
     expected = defaultdict(set)
     collisions = Counter()
@@ -335,6 +361,7 @@ def reconcile(patterns, imported, network, station_ids, asof):
     variants = []
     for key, p in patterns.items():
         trace = network[key]
+        extra = movements(p, trace, station_ids)
         problems = Counter()
         stops = [station_ids.get(s, "") for s in p["paradas"]]
         keys = set(trace["tramos_oniel"].split())
@@ -359,7 +386,19 @@ def reconcile(patterns, imported, network, station_ids, asof):
                     problems["varias ofertas" if items else "sin viaje"] += 1
                     continue
                 item = with_reversal(items[0], proof) if proof else items[0]
-                errors = check_run(item, p["paradas"], stops, fingerprints[number, day], segments)
+                if (number, day) in extra:
+                    errors = check_movement(
+                        item,
+                        extra.pop((number, day)),
+                        p["paradas"],
+                        stops,
+                        fingerprints[number, day],
+                        segments,
+                    )
+                else:
+                    errors = check_run(
+                        item, p["paradas"], stops, fingerprints[number, day], segments
+                    )
                 problems.update(errors)
                 if not errors:
                     runs[item["viaje"], number, item["edición"]].add(day)

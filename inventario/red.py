@@ -26,6 +26,7 @@ from horarios import ROOT, rows
 from pertus import perthus
 from portbou import approaches, metres
 from sagrera import alignment, girona, replace_lateral
+from valencia import diversions
 
 TO_GRID = Transformer.from_crs(4326, 25830, always_xy=True).transform
 ALIASES = {
@@ -198,6 +199,13 @@ class Network:
             self.points["04320"],
         )
         changed = {"120500225": south, "120500235": north}
+        changed.update(
+            diversions(
+                lambda name: checked_path(records, name, base),
+                lambda key: project(lines[key]),
+                self.points,
+            )
+        )
         girona(checked_path(records, "ign-girona", base), project(lines["120500290"]))
         for key, r in lines.items():
             p = r["properties"]

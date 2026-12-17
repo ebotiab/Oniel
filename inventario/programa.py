@@ -181,6 +181,24 @@ def schedule(train, stations, sequence):
     return time_fingerprint(subset)
 
 
+def technical(train, stations, public):
+    """Extremos expresos del horario ferroviario sin subida ni bajada de viajeros."""
+    raw = train.calls
+    if not raw or all(c.alighting or c.boarding for c in (raw[0], raw[-1])):
+        return None
+    # Una parada comercial recortada por autobús o frontera no es un paso técnico.
+    full = []
+    for c in raw:
+        code = station_code(train.source, c.stop, stations)
+        labels = rail_codes((code,))
+        if not labels:
+            return None
+        full.append((labels[0], c.arrival, c.departure, c.boarding, c.alighting))
+    if tuple(r[0] for r in full if r[3] or r[4]) != tuple(public):
+        return None
+    return tuple(r[0] for r in full), time_fingerprint(full)
+
+
 @dataclass
 class Pattern:
     operator: str
@@ -190,6 +208,9 @@ class Pattern:
     labels: set[str] = field(default_factory=set)
     sources: set[str] = field(default_factory=set)
     schedules: dict[tuple[str, str, str], set[date]] = field(
+        default_factory=lambda: defaultdict(set)
+    )
+    movements: dict[tuple[str, str, tuple[str, ...], str], set[date]] = field(
         default_factory=lambda: defaultdict(set)
     )
     notices: set[str] = field(default_factory=set)
@@ -376,6 +397,9 @@ def patterns(downloads: Path | None = None):
             key = (train.operator, tag, seq, via)
             p = catalogue.setdefault(key, Pattern(*key))
             p.add(train, notes)
+            movement = technical(train, stations, seq)
+            if movement:
+                p.movements[train.source, train.number, *movement].update(train.dates)
             signature = schedule(train, stations, seq)
             if signature:
                 p.schedules[train.source, train.number, signature].update(train.dates)

@@ -7,7 +7,7 @@ eje	ámbito	fecha	revisión	intervalos
 010	AV+MD	2026-12-16	Atocha, Ciudad Real, Puertollano, Villanueva de Córdoba, Córdoba y Sevilla. Se retiene para revisión el acceso común con la 050.	-
 030	AV+MD	2026-12-16	Bifurcación Málaga, Puente Genil-Herrera, Antequera-Santa Ana y Málaga. Se separa la rama a Granada.	-
 036	AV+MD	2026-12-16	Antequera-Santa Ana, Antequera AV, Loja y Granada. Se contrasta por separado la 036 frente a la 464 de ancho ibérico.	-
-040	AV+MD	2026-12-16	Chamartín, Cuenca, Requena y Joaquín Sorolla. Se separan los ramales de Albacete y de Yeles.	-
+040	AV+MD	2026-12-17	Chamartín, Cuenca, Requena, bifurcación Jesús y Joaquín Sorolla. Se separan los ramales de Albacete y de Yeles.	-
 042	AV+MD	2026-12-16	Bifurcación de Albacete, Albacete, Villena AV y Alacant. Se distingue la vía convencional por La Encina.	-
 046	AV+MD	2026-12-16	Desde la bifurcación de Murcia a El Reguerón y Murcia. Se distingue el enlace de Monforte y se contrastan las dos plataformas de la 046 y la 336.	-
 050-sur	AV+MD	2026-12-16	Atocha, Guadalajara, Calatayud, Zaragoza, Lleida y Camp de Tarragona hasta Barcelona. Los tramos de acceso por las líneas 054 y 056 se separan de los baipases.	-
@@ -21,7 +21,7 @@ eje	ámbito	fecha	revisión	intervalos
 822-norte	AV+MD	2026-12-16	Entre A Coruña y Santiago en orden inverso en la ficha del Eje Atlántico, por Cerceda y Ordes.	-
 850	AV+MD	2026-12-16	Urzáiz, Redondela AV, Pontevedra, Vilagarcía y Santiago. Se distingue la variante de la 828 en Portela.	-
 842	AV	2026-12-16	Enlace de Conxo entre los dos ejes de Galicia, separado de las rutas con parada en Santiago.	-
-600	AV+MD	2026-12-16	Nord, Sagunt, Castelló, costa de Tarragona y enlace con Camp. Se separa el extremo paralelo con la 300.	-
+600	AV+MD	2026-12-17	Nord, bifurcación Joaquín Sorolla UIC, Sagunt, Castelló, costa de Tarragona y enlace con Camp. Se separa el extremo paralelo con la 300.	-
 300-sur	AV+MD	2026-12-16	València, Xàtiva, La Encina, Villena y Alacant por línea convencional, separado de las líneas 042 y 600.	-
 984	AV+MD	2026-12-16	León, variante de Pajares 984, La Pola, Uviéu y Gijón. Los accesos 130 se cuentan una sola vez. Queda fuera la rampa por La Robla.	-
 190	AV	2026-12-16	Desde Medina AV hacia Arroyo de la Golosa por el cambiador. La ficha de enlace no tiene códigos de estación propios.	-
@@ -66,3 +66,4 @@ I001	AV	2026-12-16	Del cambio de gestor de Adif a LFP, en Llers, a la intersecci
 240	MD	2026-12-17	El desvío se confirma por los cuadros de las líneas R15 y R16 en los dos sentidos. Se mide solo la 240 hasta L’Hospitalet de Llobregat.	-
 276-sants	MD	2026-12-17	Paso por la 276 acreditado en dirección Sants. No computa en la cobertura hasta comprobar el otro sentido.	-
 068	AV	2026-12-17	Enlace de Vallecas a Los Gavilanes. Tramo 120680010, intercambia la 050 y la 010 sin pasar por Atocha. La relación sur–noreste la acredita Fomento. El patrón sin parada en Madrid enlaza Zaragoza con Córdoba o Ciudad Real. No hay servicios de Iryo con ese par de paradas consecutivas en la edición vigente.	-
+044	AV	2026-12-17	Entre B0323 y A6422, desde la 040 tras invertir en Joaquín Sorolla hasta la 600 hacia Castelló. Desvíos por las obras del canal de acceso. Se verifica por separado el tramo común hacia La Font y el acceso de Nord.	-

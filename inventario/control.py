@@ -136,6 +136,24 @@ def origin_data(asof, output, downloads=None):
             "asignación": reason,
             "tramos": [[leg.part.key, 1 if leg.origin == leg.part.a else -1] for leg in legs],
         }
+        if p.movements:
+            movements = []
+            for (src, number, full, signature), days in sorted(p.movements.items()):
+                journey, explanation = itinerary(axes, rules, p.group, full, p.operator, p.via)
+                movements.append(
+                    {
+                        "fuente": src,
+                        "tren": number,
+                        "fechas": dates_as_ranges(days),
+                        "secuencia": list(full),
+                        "huella": signature,
+                        "asignación": explanation,
+                        "tramos": [
+                            [leg.part.key, 1 if leg.origin == leg.part.a else -1] for leg in journey
+                        ],
+                    }
+                )
+            expected[p.key]["movimientos"] = movements
         if not current:
             pending.append(("calendario anterior al corte", p.key, max(p.dates)))
         if not legs:
@@ -516,6 +534,23 @@ def compare(path, asof, output, material, *, local=False):
         route = "pendiente de revisión" if keys and not lacking and not unstopped else "incompleto"
         if not keys:
             route = record["asignación"]
+        # Se comprueban aparte, sin sumar el movimiento sin venta a la oferta.
+        physical = []
+        for move in record.get("movimientos", []):
+            full = [k for k, _ in move["tramos"]]
+            complete = all(
+                any(
+                    set(record["ámbito"].split("+")).issubset(x["contrastado"])
+                    and x["medidos"] == x["metros"]
+                    for x in bypart[k]
+                )
+                for k in full
+            )
+            physical.append(
+                sorted({ref for k in full for x in bypart[k] for ref in x["referencias"]})
+                if complete
+                else []
+            )
         cross.append(
             (
                 p.key,
@@ -525,6 +560,7 @@ def compare(path, asof, output, material, *, local=False):
                 " ".join(
                     sorted({ref for k in keys for x in bypart[k] for ref in x["referencias"]})
                 ),
+                json.dumps(physical, ensure_ascii=False) if physical else "",
             )
         )
     table(
@@ -536,7 +572,7 @@ def compare(path, asof, output, material, *, local=False):
     table(
         output,
         "recorridos",
-        "patrón estado paradas_sin_correspondencia tramos_sin_verificar tramos_oniel",
+        "patrón estado paradas_sin_correspondencia tramos_sin_verificar tramos_oniel movimientos",
         cross,
     )
     table(output, "diferencias", "incidencia identificador detalle", mismatches)
