@@ -7,7 +7,7 @@ from collections.abc import Sequence
 from dataclasses import replace
 
 from oniel.gtfs.reader import GtfsStopTime, GtfsTrip
-from oniel.network.spec import AdditionalCall, TripChange
+from oniel.network.spec import AdditionalCall, RailTerminal, TripChange
 
 
 def _covers(train: GtfsTrip, connection: GtfsTrip) -> bool:
@@ -149,6 +149,32 @@ def _insert_call(trip: GtfsTrip, call: AdditionalCall) -> None:
     trip.stop_times = [replace(s, seq=j) for j, s in enumerate([*stops[:i], extra, *stops[i:]], 1)]
 
 
+def _rail_terminal(calls: list[GtfsStopTime], number: str, terminal: RailTerminal) -> None:
+    """En el primer punto solo se sube y en el último solo se baja.
+
+    El billete mixto puede incluir minutos de enlace en ese punto. Exigir la
+    hora original de la edición y conservar solo la hora propia del tren.
+    """
+    starts = calls[0].stop_id == terminal.stop_id
+    if starts == (calls[-1].stop_id == terminal.stop_id) or number not in terminal.times:
+        raise ValueError(f"No se identifica el extremo del tren {number}")
+    original, value = terminal.times[number]
+    if starts:
+        first = calls[0]
+        if (
+            original != first.departure_s
+            or first.pickup_type == 1
+            or not 0 <= value < calls[1].arrival_s
+        ):
+            raise ValueError(f"Revisar la salida del tren {number}")
+        calls[0] = replace(first, arrival_s=value, departure_s=value, drop_off_type=1)
+    else:
+        last = calls[-1]
+        if original != last.arrival_s or last.drop_off_type == 1 or value <= calls[-2].departure_s:
+            raise ValueError(f"Revisar la llegada del tren {number}")
+        calls[-1] = replace(last, arrival_s=value, departure_s=value, pickup_type=1)
+
+
 def _retained_calls(trip: GtfsTrip, change: TripChange) -> list[GtfsStopTime]:
     """La carretera se retira de un extremo. Un desvío solo puede omitir una parada interior."""
     calls = trip.stop_times
@@ -186,6 +212,7 @@ def keep_rail(
     for change in sorted(changes, key=lambda c: c.period is not None):
         if change.additional_call or change.regional_offer:
             continue
+        updated: set[str] = set()
         for original in change.trip_ids:
             key = (original, change.period is not None)
             if original not in trips or key in seen:
@@ -212,7 +239,12 @@ def keep_rail(
             remaining = _retained_calls(trip, change)
             if len(remaining) < 2:
                 raise ValueError(f"El recorte de {code} no deja dos paradas de tren")
+            if change.terminal:
+                _rail_terminal(remaining, trip.train_number, change.terminal)
+                updated.add(trip.train_number)
             trip.stop_times = [replace(s, seq=i) for i, s in enumerate(remaining, 1)]
+        if change.terminal and updated != set(change.terminal.times):
+            raise ValueError("Hay horarios del transbordo sin tren en la edición")
 
     for code, (number, stop) in extensions.items():
         offer = trips[code]

@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import type { SegmentServicesOut } from '../src/data/types.ts'
+import type { NodeServicesOut, SegmentServicesOut } from '../src/data/types.ts'
 import { cobertura } from './instantanea.ts'
 
 const aldea = 'l-aldea-amposta-tortosa'
@@ -93,5 +93,55 @@ test('los trenes de ambos ramales antes y después del plan de obras', { tag: '@
         expect(paso.later_passes?.map((q) => q.km_increasing)).toEqual([true])
       }
     }
+  }
+})
+
+test('la R16 y la R17 solo admiten el viaje en tren en Sant Vicenç durante el plan', { tag: '@api' }, async ({ request }) => {
+  test.skip(Boolean(process.env.ONIEL_E2E_STATIC), 'Las fechas del plan requieren la API.')
+  const salidas: Record<string, string> = {
+    '18121': '06:49', '18123': '08:19', '18125': '12:19', '18127': '14:19', '18129': '15:49',
+    '18131': '17:19', '18133': '18:49', '18055': '20:19', '18135': '21:49',
+    '15061': '09:19', '15063': '11:19', '15065': '13:19',
+  }
+  const llegadas: Record<string, string> = {
+    '18120': '07:22', '18054': '08:49', '18122': '10:49', '18124': '12:49', '18126': '14:49',
+    '18128': '16:49', '18130': '18:19', '18132': '19:49', '18134': '21:19',
+    '15060': '11:49', '15062': '13:49', '15064': '22:19',
+  }
+  const numeros = [...Object.keys(salidas), ...Object.keys(llegadas)].sort()
+  for (let dia = 15; dia <= 22; dia++) {
+    const date = '2026-12-' + dia
+    const res = await request.get('/api/nodes/sant-vicenc-de-calders/services', { params: { date } })
+    expect(res.ok()).toBe(true)
+    const nodo = await res.json() as NodeServicesOut
+    const llamadas = nodo.calls.filter((c) => numeros.includes(c.train_number))
+    expect(llamadas.map((c) => c.train_number).sort()).toEqual(numeros)
+    for (const c of llamadas) {
+      const n = c.train_number
+      if (dia === 22) {
+        expect([c.boards, c.alights]).toEqual([true, true])
+        expect([c.origin_name, c.destination_name]).toContain('Barcelona-Estació de França')
+      } else if (n in salidas) {
+        expect([c.boards, c.alights, c.arrival, c.departure]).toEqual([true, false, null, salidas[n]])
+        expect(c.origin_name).toBe('Sant Vicenç de Calders')
+      } else {
+        expect([c.boards, c.alights, c.arrival, c.departure]).toEqual([false, true, llegadas[n], null])
+        expect(c.destination_name).toBe('Sant Vicenç de Calders')
+      }
+    }
+  }
+})
+
+test('los cierres durante las obras usan la hora del tren en Sant Vicenç', { tag: '@api' }, async ({ page }) => {
+  test.skip(Boolean(process.env.ONIEL_E2E_STATIC), 'La simulación requiere la API.')
+  const tramo = 'tarragona-barcelona:torredembarra:sant-vicenc-de-calders'
+  for (const [fecha, horas, numero, hora] of [
+    ['2026-12-15', '06:45-06:58', '18121', '06:49'],
+    ['2026-12-21', '07:15-07:25', '18120', '07:22'],
+  ] as const) {
+    await page.goto('/tramo/' + tramo + '/cierre/' + fecha + '/' + horas)
+    const tren = page.getByTestId('sim-resultado').locator('li').filter({ hasText: numero })
+    await expect(tren).toHaveCount(1)
+    await expect(tren).toContainText(hora)
   }
 })
