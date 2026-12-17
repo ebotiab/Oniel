@@ -362,7 +362,7 @@
       "kind": "proyecto",
       "status": "en_obras",
       "line_id": "valencia-castello-tarragona",
-      "from_node": "valencia-joaquin-sorolla",
+      "from_node": "bif-joaquin-sorolla-uic",
       "to_node": "castello-de-la-plana",
       "expected_end_text": "2026",
       "title": "Segunda vía de ancho mixto entre València y Castelló",

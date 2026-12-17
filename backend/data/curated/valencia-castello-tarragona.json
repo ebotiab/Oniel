@@ -13,7 +13,7 @@
     "tracks": 2,
     "opened_on": "1868-06-21",
     "status": "disponible",
-    "description": "Sigue la costa de Valencia a Tarragona por Sagunt, Castelló de la Plana y Vinaròs, y junto a Camp de Tarragona enlaza con la alta velocidad de Madrid a Barcelona. Es el camino de los trenes de Valencia a Barcelona y forma parte del Corredor Mediterráneo.\n\nUne dos líneas que salen de Madrid, la de Valencia y la de Barcelona, sin pasar por la capital.\n\nLa vía cambia de ancho dos veces. De Valencia a Castellón una de las dos vías lleva un tercer carril (ancho mixto), y por ella llegan a Castellón los AVE de Madrid. De Castellón al cambiador de La Boella es de ancho ibérico. Los últimos 12 km, de La Boella a Camp de Tarragona, son de ancho estándar y van a 25 kV, como la alta velocidad. Los Euromed e Intercity que siguen a Barcelona son trenes de ancho variable: cambian de ancho en La Boella sin apenas detenerse.\n\nLa línea se completó en 1868. Su trecho más nuevo es la variante de Vandellòs, de L'Ametlla de Mar a La Boella, abierta el 13 de enero de 2020; hasta entonces los trenes seguían por la costa, en vía única, hasta Tarragona.\n\nEn Valencia los trenes de esta línea salen de la Estació del Nord, salvo los AVE de Madrid a Castellón, que paran en València-Joaquín Sorolla. Faltan los trenes de Cercanías de Valencia a Castellón (línea C-6), que el horario cargado no trae.",
+    "description": "Sigue la costa de Valencia a Tarragona por Sagunt, Castelló de la Plana y Vinaròs, y junto a Camp de Tarragona enlaza con la alta velocidad de Madrid a Barcelona. Es el camino de los trenes de Valencia a Barcelona y forma parte del Corredor Mediterráneo.\n\nUne dos líneas que salen de Madrid, la de Valencia y la de Barcelona, sin pasar por la capital.\n\nLos trenes que salen de la Estació del Nord recorren casi dos kilómetros en ancho ibérico hasta la bifurcación Joaquín Sorolla UIC. Allí se incorporan los AVE de Madrid. Una de las dos vías lleva un tercer carril hasta Castellón para que puedan circular trenes de los dos anchos. De Castellón al cambiador de La Boella es de ancho ibérico. Los últimos 12 km, de La Boella a Camp de Tarragona, son de ancho estándar y van a 25 kV, como la alta velocidad. Los Euromed e Intercity que siguen a Barcelona son trenes de ancho variable: cambian de ancho en La Boella sin apenas detenerse.\n\nLa línea se completó en 1868. Su trecho más nuevo es la variante de Vandellòs, de L'Ametlla de Mar a La Boella, abierta el 13 de enero de 2020; hasta entonces los trenes seguían por la costa, en vía única, hasta Tarragona.\n\nLos AVE entre Madrid y Castellón entran en València-Joaquín Sorolla y salen por el mismo lado de la estación. El enlace de Jesús los lleva desde la alta velocidad hasta la vía de la costa.",
     "geometry_source": {
       "source_id": "osm-relation-18368664",
       "parts": [
@@ -29,7 +29,7 @@
   ],
   "nodes": [
     {"id": "valencia-estacio-del-nord", "name": "València-Estació del Nord", "kind": "estacion", "adif_code": "65000", "position": {"lon": -0.3771908, "lat": 39.4669126}, "reference_pk_km": 0.0, "description": "La estación de las líneas convencionales de Valencia: de ella salen la de Castellón y la de Xàtiva y Alicante. Es una estación término: los trenes entran y salen por el mismo lado, y los que siguen viaje, como los Euromed de Barcelona a Alicante, cambian aquí de sentido."},
-    {"id": "valencia-joaquin-sorolla", "name": "València-Joaquín Sorolla", "kind": "estacion", "adif_code": "03216", "shared": true, "position": {"lon": -0.3812078, "lat": 39.4600472}},
+    {"id": "bif-joaquin-sorolla-uic", "name": "Bifurcación Joaquín Sorolla UIC", "kind": "bifurcacion", "rank": "secundario", "source_id": "osm-044-jesus", "position": {"lon": -0.3836375, "lat": 39.4492986}, "reference_pk_km": 2.1, "description": "Aquí se unen las vías de las dos estaciones de Valencia. Los trenes de la Estació del Nord llegan por vía de ancho ibérico. Los AVE que salen de Joaquín Sorolla usan el enlace de ancho estándar. El tercer carril permite que ambos sigan hacia Castellón."},
     {"id": "valencia-la-font-de-sant-lluis", "name": "València-La Font de Sant Lluís", "kind": "estacion", "adif_code": "65002", "rank": "secundario", "position": {"lon": -0.3714612, "lat": 39.441528}, "reference_pk_km": 3.8},
     {"id": "valencia-cabanyal", "name": "València-Cabanyal", "kind": "estacion", "adif_code": "65003", "rank": "secundario", "position": {"lon": -0.3345854, "lat": 39.4701155}},
     {"id": "roca-cuper", "name": "Roca-Cúper", "kind": "estacion", "adif_code": "65001", "rank": "secundario", "position": {"lon": -0.3237147, "lat": 39.5264845}},
@@ -66,7 +66,7 @@
     {"id": "camp-de-tarragona", "name": "Camp de Tarragona", "kind": "estacion", "adif_code": "04104", "shared": true, "position": {"lon": 1.2735682, "lat": 41.1921725}}
   ],
   "attribute_sections": [
-    {"attribute": "gauge", "from_node": "valencia-joaquin-sorolla", "to_node": "castello-de-la-plana", "value": "mixto", "source_id": "osm-relation-18368664", "checked_on": "2026-11-13", "note": "En OSM, gauge=1435;1668 en una de las dos vías desde el km 2,0, al sur de València-Joaquín Sorolla, hasta la estación de Castelló (km 73,8); la otra vía es de ancho ibérico. Coincide con Wikipedia (tercer carril de València-Font de Sant Lluís a Castelló desde 2016) y con el mapa 4 de la Declaración sobre la Red, que dibuja junto a la vía doble de ancho ibérico una vía única de 1.435 mm a 3 kV entre València y Castelló."},
+    {"attribute": "gauge", "from_node": "bif-joaquin-sorolla-uic", "to_node": "castello-de-la-plana", "value": "mixto", "source_id": "osm-relation-18368664", "checked_on": "2026-11-13", "note": "En OSM, gauge=1435;1668 en una de las dos vías desde el km 2,0, al sur de València-Joaquín Sorolla, hasta la estación de Castelló (km 73,8); la otra vía es de ancho ibérico. Coincide con Wikipedia (tercer carril de València-Font de Sant Lluís a Castelló desde 2016) y con el mapa 4 de la Declaración sobre la Red, que dibuja junto a la vía doble de ancho ibérico una vía única de 1.435 mm a 3 kV entre València y Castelló."},
     {"attribute": "gauge", "from_node": "cambiador-la-boella", "to_node": "camp-de-tarragona", "value": "estandar", "source_id": "osm-relation-11088348", "checked_on": "2026-11-13", "note": "Línea 640: en OSM, gauge=1435 y voltage=25000 en las 47 vías de la relación. El mapa 4 de la Declaración sobre la Red la dibuja como vía doble a 25 kV de 1.435 mm."},
     {"attribute": "electrification", "from_node": "cambiador-la-boella", "to_node": "camp-de-tarragona", "value": "25 kV 50 Hz", "source_id": "osm-relation-11088348", "checked_on": "2026-11-13", "note": "Línea 640: voltage=25000 en OSM y vía doble a 25 kV en el mapa 4 de la Declaración sobre la Red. El resto de la línea va a 3 kV en corriente continua, que es el valor de la línea. El visor todavía no enseña este atributo por tramo."},
     {"attribute": "proteccion_tren", "from_node": "valencia-estacio-del-nord", "to_node": "l-ametlla-de-mar", "value": "asfa", "source_id": "adif-declaracion-red-2026-mapas", "checked_on": "2026-11-13", "note": "Mapa 4: símbolos verdes de «Tren tierra y ASFA conv.» junto a la línea entre València y Sagunt, entre Sagunt y Castelló, al norte de Castelló y junto a L'Aldea."},
@@ -90,7 +90,7 @@
   ],
   "stop_mappings": {
     "65000": {"node": "valencia-estacio-del-nord"},
-    "03216": {"node": "valencia-joaquin-sorolla"},
+    "03216": {"exits": ["bif-joaquin-sorolla-uic"], "via": [{"line": "enlace-jesus-joaquin-sorolla", "node": "bif-joaquin-sorolla-uic"}, {"line": "lav-madrid-valencia", "node": "bif-jesus"}]},
     "65002": {"node": "valencia-la-font-de-sant-lluis"},
     "65003": {"node": "valencia-cabanyal"},
     "65001": {"node": "roca-cuper"},
@@ -123,9 +123,9 @@
     "65420": {"node": "l-hospitalet-de-l-infant"},
     "65422": {"node": "cambrils"},
     "04104": {"node": "camp-de-tarragona"},
-    "03213": {"exits": ["valencia-joaquin-sorolla"], "via": {"line": "lav-madrid-valencia", "node": "valencia-joaquin-sorolla"}},
-    "03208": {"exits": ["valencia-joaquin-sorolla"], "via": {"line": "lav-madrid-valencia", "node": "valencia-joaquin-sorolla"}},
-    "60000": {"exits": ["valencia-joaquin-sorolla"], "via": [{"line": "lav-madrid-valencia", "node": "valencia-joaquin-sorolla"}, {"line": "lav-madrid-sevilla", "node": "bif-torrejon-de-velasco"}]},
+    "03213": {"exits": ["bif-joaquin-sorolla-uic"], "via": [{"line": "enlace-jesus-joaquin-sorolla", "node": "bif-joaquin-sorolla-uic"}, {"line": "lav-madrid-valencia", "node": "bif-jesus"}]},
+    "03208": {"exits": ["bif-joaquin-sorolla-uic"], "via": [{"line": "enlace-jesus-joaquin-sorolla", "node": "bif-joaquin-sorolla-uic"}, {"line": "lav-madrid-valencia", "node": "bif-jesus"}]},
+    "60000": {"exits": ["bif-joaquin-sorolla-uic"], "via": [{"line": "enlace-jesus-joaquin-sorolla", "node": "bif-joaquin-sorolla-uic"}, {"line": "lav-madrid-valencia", "node": "bif-jesus"}, {"line": "lav-madrid-sevilla", "node": "bif-torrejon-de-velasco"}]},
     "64100": {"exits": ["valencia-estacio-del-nord"], "via": {"line": "valencia-xativa-alicante", "node": "valencia-estacio-del-nord"}},
     "60600": {"exits": ["valencia-estacio-del-nord"], "via": [{"line": "valencia-xativa-alicante", "node": "valencia-estacio-del-nord"}, {"line": "alcazar-albacete", "node": "bif-la-encina"}]},
     "60500": {"exits": ["valencia-estacio-del-nord"], "via": [{"line": "valencia-xativa-alicante", "node": "valencia-estacio-del-nord"}, {"line": "alcazar-albacete", "node": "bif-la-encina"}]},
@@ -182,9 +182,10 @@
     "04307": {"exits": ["camp-de-tarragona"], "via": [{"line": "lav-madrid-barcelona", "node": "camp-de-tarragona"}, {"line": "lav-barcelona-figueres", "node": "barcelona-sants"}]}
   },
   "corridor_filter": {
-    "description": "Se importan los viajes del GTFS que paran en al menos dos estaciones de la línea: los Euromed, Intercity y Alvia de València a Barcelona, los AVE de Madrid que siguen de València-Joaquín Sorolla a Castelló, los regionales de València a Castelló, Vinaròs y Tortosa, los de Tortosa a Barcelona, que la dejan en la bifurcación La Feredat, y los Media Distancia de València a Teruel y Zaragoza, que la recorren hasta Sagunt. Quedan fuera los trenes que solo tocan la línea en una estación: los de alta velocidad que acaban en València-Joaquín Sorolla o paran en Camp de Tarragona y los que salen de la Estació del Nord hacia el sur.",
+    "description": "Se importan los viajes con paradas consecutivas en València-Joaquín Sorolla y Castelló o en sentido inverso, y los que paran en al menos dos estaciones de la línea: los Euromed, Intercity y Alvia de València a Barcelona, los AVE de Madrid que siguen de València-Joaquín Sorolla a Castelló, los regionales de València a Castelló, Vinaròs y Tortosa, los de Tortosa a Barcelona, que la dejan en la bifurcación La Feredat, y los Media Distancia de València a Teruel y Zaragoza, que la recorren hasta Sagunt. Quedan fuera los trenes que solo tocan la línea en una estación: los de alta velocidad que acaban en València-Joaquín Sorolla o paran en Camp de Tarragona y los que salen de la Estació del Nord hacia el sur.",
     "required_stop_ids": [],
     "any_of_stop_ids": [],
+    "consecutive_stop_ids": [["03216", "65300"]],
     "min_node_stops": 2
   },
   "route_overrides": [

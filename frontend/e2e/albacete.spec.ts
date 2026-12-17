@@ -91,8 +91,8 @@ test.describe('La línea de Alcázar de San Juan a La Encina por Albacete', () =
 const levante = [
   { madrid: 'madrid-puerta-de-atocha', destino: 'alicante-terminal', km: 453.8, minutos: 179, av: 478.4 },
   { madrid: 'madrid-chamartin', destino: 'alicante-terminal', km: 461.3, minutos: 186, av: 486.2 },
-  { madrid: 'madrid-puerta-de-atocha', destino: 'valencia-estacio-del-nord', km: 484, minutos: 190, av: 390.4 },
-  { madrid: 'madrid-chamartin', destino: 'valencia-estacio-del-nord', km: 491.5, minutos: 198, av: 398.2 },
+  { madrid: 'madrid-puerta-de-atocha', destino: 'valencia-estacio-del-nord', km: 484, minutos: 190, av: 396.3 },
+  { madrid: 'madrid-chamartin', destino: 'valencia-estacio-del-nord', km: 491.5, minutos: 198, av: 404 },
 ]
 
 for (const { madrid, destino, km, minutos, av } of levante) {
@@ -132,12 +132,18 @@ test('la API y el visor cuentan los mismos servicios y sitúan la convencional e
     for (const [from, to] of [[madrid, destino], [destino, madrid]] as const) {
       const resp = await request.get('/api/routes', { params: { from, to } })
       expect(resp.ok()).toBe(true)
-      const { routes } = await resp.json() as { routes: { node_ids: string[]; length_km: number; time_min: number }[] }
+      const { routes } = await resp.json() as { routes: { node_ids: string[]; reverse_node_ids: string[]; length_km: number; time_min: number }[] }
       const visibles = routes.slice(0, 3)
       const convencional = visibles.find((r) => r.length_km === km)
       expect(convencional?.node_ids).toEqual(expect.arrayContaining(['alcazar-de-san-juan', 'albacete-los-llanos', 'almansa', 'la-encina']))
       expect(convencional?.time_min).toBe(minutos)
-      expect(visibles.find((r) => r.length_km === av)?.node_ids).toContain('cuenca-fernando-zobel')
+      const altaVelocidad = visibles.find((r) => r.length_km === av)
+      expect(altaVelocidad?.node_ids).toContain('cuenca-fernando-zobel')
+      if (destino === 'valencia-estacio-del-nord') {
+        // La 044 sale de Jesús hacia la costa. Para ir al Nord hay que volver desde la Font.
+        const inversiones = ['valencia-joaquin-sorolla', 'valencia-la-font-de-sant-lluis']
+        expect(altaVelocidad?.reverse_node_ids).toEqual(from === madrid ? inversiones : inversiones.reverse())
+      }
     }
   }
 })

@@ -111,6 +111,7 @@ def test_the_line_starts_at_chamartin_and_meets_the_seville_line_at_torrejon(
         "iniesta",
         "requena-utiel",
         "siete-aguas-av",
+        "bif-jesus",
         "valencia-joaquin-sorolla",
     ]
     stations = [n.spec.id for n in valencia.nodes if n.spec.kind == "estacion"]
@@ -158,6 +159,7 @@ def test_the_line_starts_at_chamartin_and_meets_the_seville_line_at_torrejon(
         ("iniesta", 267.05),
         ("requena-utiel", 327.45),
         ("siete-aguas-av", 345.12),
+        ("bif-jesus", 396.3),
         ("valencia-joaquin-sorolla", 397.55),
     ],
 )
@@ -174,9 +176,9 @@ def test_nodes_sit_on_the_kilometre_points_counted_from_chamartin(
 def test_double_track_at_300_and_the_signalling_of_the_map(valencia: BuiltNetwork) -> None:
     assert all(s.tracks == 2 for s in valencia.segments)
     by_id = {s.id.split(":", 1)[1]: s for s in valencia.segments}
-    assert len(by_id) == 14
+    assert len(by_id) == 15
     # el túnel bajo Madrid, a 100 km/h como mucho, y el acceso hasta Torrejón de Velasco, a 200
-    assert [s.max_speed_kmh for s in valencia.segments] == [100, 200, 285, 285, *[300] * 10]
+    assert [s.max_speed_kmh for s in valencia.segments] == [100, 200, 285, 285, *[300] * 10, 60]
     assert list(by_id)[:2] == [
         "madrid-chamartin:paso-bajo-atocha",
         "paso-bajo-atocha:bif-torrejon-de-velasco",
@@ -188,9 +190,10 @@ def test_double_track_at_300_and_the_signalling_of_the_map(valencia: BuiltNetwor
         assert attributes["mando"].value == "sin_dato_publicado"
         for name in ("proteccion_tren", "bloqueo", "mando"):
             assert attributes[name].source_id == "adif-declaracion-red-2026-mapas"
-    # el bloqueo cambia a la entrada de Valencia, donde no hay nodo
+    # el mapa no permite situar con precisión el cambio de bloqueo a la entrada de Valencia
     blocks = {k: s.attributes["bloqueo"].value for k, s in by_id.items()}
-    assert blocks.pop("siete-aguas-av:valencia-joaquin-sorolla") == "bca_bsl"
+    assert blocks.pop("siete-aguas-av:bif-jesus") == "bca_bsl"
+    assert blocks.pop("bif-jesus:valencia-joaquin-sorolla") == "bca_bsl"
     assert set(blocks.values()) == {"bca"}
 
 
@@ -322,7 +325,7 @@ def test_trains_between_valencia_and_seville_join_at_blancales(
     assert len(trips) == 4
     for trip in trips:
         short = _short(_passes(trip, feed, valencia, lines))
-        assert len(short) == 11 and "bif-torrejon-de-velasco:bif-blancales" not in short
+        assert len(short) == 12 and "bif-torrejon-de-velasco:bif-blancales" not in short
     # Ciudad Real está en la línea de Sevilla: la distancia hasta ella se mide por esa línea
     basis = _passes(trips[0], feed, valencia, lines)[0].basis
     assert "Ciudad Real está en la línea de alta velocidad Madrid – Sevilla" in basis

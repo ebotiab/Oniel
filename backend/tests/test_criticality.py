@@ -370,6 +370,7 @@ def test_snapshot_alternatives_add_up_with_the_counts_of_each_line(
         "sant-vicenc-vilafranca",
         "hospitalet-sants",
         "enlace-perales-del-rio",
+        "enlace-jesus-joaquin-sorolla",
     ]
     coverage = _read("coverage.json")
     assert str(exported.date) == coverage["reference_date"]
@@ -398,6 +399,27 @@ def test_snapshot_alternatives_add_up_with_the_counts_of_each_line(
         assert curve.by_operator == {"renfe": 2}
         perales = _of(exported.segments, "enlace-perales-del-rio:bif-vallecas-av:bif-los-gavilanes")
         assert perales.trains == perales.with_alternative == 8
+        if not en_obras:
+            # Se cruza dos veces la bifurcación Jesús, pero es un solo tren por tramo.
+            acceso = _of(exported.segments, f"{LAV_VALENCIA}:bif-jesus:valencia-joaquin-sorolla")
+            assert acceso.trains == acceso.without_alternative == 58
+            enlace = [
+                s
+                for s in exported.segments
+                if s.segment_id.startswith("enlace-jesus-joaquin-sorolla:")
+            ]
+            assert [(s.trains, s.without_alternative, s.by_operator) for s in enlace] == [
+                (4, 4, {"renfe": 4})
+            ] * 2
+            nord = _of(
+                exported.segments,
+                f"{MEDITERRANEO}:valencia-estacio-del-nord:bif-joaquin-sorolla-uic",
+            )
+            comun = _of(
+                exported.segments,
+                f"{MEDITERRANEO}:bif-joaquin-sorolla-uic:valencia-la-font-de-sant-lluis",
+            )
+            assert (nord.trains, comun.trains) == (48, 52)
         assert perales.by_operator == {"renfe": 8}
         # El 18096 entra en Tortosa antes de seguir a Barcelona. No se le ofrece un
         # recorrido de València a Sant Vicenç que se salte la inversión de marcha.
@@ -460,7 +482,9 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     # Haro y Pamplona cierran dos anillos desde el Ebro.
     # Los dos ramales de Tarragona tienen una sola salida.
     # En Glòries los dos tramos del ramal de Estació de França quedan sin desvío.
-    assert (len(none), len(without)) == (202, 388)
+    # Un único acceso a Joaquín Sorolla. El enlace de Jesús es de vía única
+    # y los AVE que pasan por allí paran en la terminal antes o después.
+    assert (len(none), len(without)) == (205, 391)
     assert none["portbou-iberico:portbou:frontera-portbou-iberico"] == 12
     assert not any(k.startswith("badajoz-elvas:") for k in without)
     assert not any(k.startswith("lleida-la-pobla:") for k in without)
@@ -577,6 +601,8 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     assert (soto.trains, soto.with_alternative) == (2, 2)
     assert none["enlace-aljucen-la-garrovilla:aljucen:garrovilla-las-vegas"] == 16
     assert {k: n for k, n in none.items() if not k.startswith(apart)} == {
+        "enlace-jesus-joaquin-sorolla:bif-jesus:cambio-tension-jesus": 4,
+        "enlace-jesus-joaquin-sorolla:cambio-tension-jesus:bif-joaquin-sorolla-uic": 4,
         "barcelona-sants-franca:bif-arago:bif-glories-clot": 76,
         "barcelona-sants-franca:bif-glories-clot:barcelona-estacio-de-franca": 76,
         f"{LAV}:bif-malaga:majarabique": 89,
@@ -635,10 +661,13 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
         (42, 0),
         (52, 10),
         (52, 10),
+        (52, 52),
     ]
     # los dos tramos de Madrid-Chamartín a Torrejón de Velasco dejaron de estar sin otro camino
     # al cargarse el túnel de Atocha a Chamartín: sus trenes lo tienen por él y la convencional
-    assert {s: n for s, n in none.items() if s.startswith(f"{LAV_VALENCIA}:")} == {}
+    assert {s: n for s, n in none.items() if s.startswith(f"{LAV_VALENCIA}:")} == {
+        f"{LAV_VALENCIA}:bif-jesus:valencia-joaquin-sorolla": 52,
+    }
     assert [(s.trains, s.without_alternative) for s in valencia[:2]] == [(74, 0), (74, 0)]
     # y en la de Albacete a Alicante, los siete que van de Albacete a Alicante: 42 trenes hasta
     # la bifurcación de Murcia, 36 de allí a Monforte del Cid (los 6 de Madrid a Murcia que no
@@ -835,7 +864,7 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     assert after == 89 == stations[f"{BCN}:lleida-pirineus:bif-artesa-de-lleida"] + 42
     # De la línea nueva, el primer tramo, porque a València-Estació del Nord solo se llega por
     # él, y los dieciséis de Castelló a Camp de Tarragona: la vuelta por Madrid mide más del doble
-    # para todos sus trenes. De Joaquín Sorolla a Castelló solo la tienen los 4 AVE de Madrid. Los
+    # para todos sus trenes. De la bifurcación Joaquín Sorolla UIC a Castelló solo la tienen los 4 AVE de Madrid. Los
     # dos de La Feredat a Camp de Tarragona tienen otro desde que está la línea de Tarragona a
     # Barcelona por la costa: quedan quince
     coast_none = {s: n for s, n in none.items() if s.startswith(f"{MEDITERRANEO}:")}
@@ -844,14 +873,14 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     # de Barcelona hacia Albacete, tienen la vuelta por Madrid y la alta velocidad de Albacete
     assert coast_none == {}
     first_coast = _of(
-        exported.segments, f"{MEDITERRANEO}:valencia-estacio-del-nord:valencia-joaquin-sorolla"
+        exported.segments, f"{MEDITERRANEO}:valencia-estacio-del-nord:bif-joaquin-sorolla-uic"
     )
     assert (first_coast.trains, first_coast.without_alternative) == (54, 43)
     assert f"{MEDITERRANEO}:cambiador-la-boella:camp-de-tarragona" not in coast_none
     boella = _of(exported.segments, f"{MEDITERRANEO}:cambiador-la-boella:camp-de-tarragona")
     assert (boella.trains, boella.without_alternative) == (19, 0)
     partly = _of(exported.segments, f"{MEDITERRANEO}:almassora:castello-de-la-plana")
-    assert (partly.trains, partly.without_alternative) == (52, 37)
+    assert (partly.trains, partly.without_alternative) == (52, 41)
     # y la línea nueva: 43 trenes de València a Xàtiva, 27 hasta la bifurcación de La Encina, 17
     # en la variante de Caudete, 21 hasta Villena y 40 de Villena a Alicante. En ninguno se quedan
     # todos sin otro camino: lo tienen los que vienen de Barcelona

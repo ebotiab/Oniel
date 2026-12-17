@@ -161,7 +161,8 @@ async def test_import_all_skips_when_nothing_changed(capfire: CaptureLogfire) ->
         # y vueltas para lo mismo; agrupadas son unas 600 con 25 líneas (unas 20 por línea).
         # La quinta copia corresponde a las pasadas posteriores de los mismos trenes.
         assert round_trips["copy_records_to_table"] == 5
-        assert await conn.fetchval("SELECT count(*) FROM later_segment_passes") == 244 + 4 * 2
+        # Las 17 variantes entre Madrid y Castelló invierten la marcha en Joaquín Sorolla.
+        assert await conn.fetchval("SELECT count(*) FROM later_segment_passes") == 244 + 4 * 2 + 17
         assert sum(round_trips.values()) < 40 * len(SPECS)
         # y guardan lo mismo: los trenes, con sus días, sus paradas y sus pasos por tramo
         trips = first["gtfs"][0]["trips_imported"]
