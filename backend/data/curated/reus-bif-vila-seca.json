@@ -281,121 +281,277 @@
     "71307": {
       "exits": [
         "reus"
+      ],
+      "via": [
+        {
+          "line": "miraflores-caspe-reus",
+          "node": "reus"
+        }
       ]
     },
     "71306": {
       "exits": [
         "reus"
+      ],
+      "via": [
+        {
+          "line": "miraflores-caspe-reus",
+          "node": "reus"
+        }
       ]
     },
     "71305": {
       "exits": [
         "reus"
+      ],
+      "via": [
+        {
+          "line": "miraflores-caspe-reus",
+          "node": "reus"
+        }
       ]
     },
     "71304": {
       "exits": [
         "reus"
+      ],
+      "via": [
+        {
+          "line": "miraflores-caspe-reus",
+          "node": "reus"
+        }
       ]
     },
     "71303": {
       "exits": [
         "reus"
+      ],
+      "via": [
+        {
+          "line": "miraflores-caspe-reus",
+          "node": "reus"
+        }
       ]
     },
     "71302": {
       "exits": [
         "reus"
+      ],
+      "via": [
+        {
+          "line": "miraflores-caspe-reus",
+          "node": "reus"
+        }
       ]
     },
     "71300": {
       "exits": [
         "reus"
+      ],
+      "via": [
+        {
+          "line": "miraflores-caspe-reus",
+          "node": "reus"
+        }
       ]
     },
     "71211": {
       "exits": [
         "reus"
+      ],
+      "via": [
+        {
+          "line": "miraflores-caspe-reus",
+          "node": "reus"
+        }
       ]
     },
     "71210": {
       "exits": [
         "reus"
+      ],
+      "via": [
+        {
+          "line": "miraflores-caspe-reus",
+          "node": "reus"
+        }
       ]
     },
     "71209": {
       "exits": [
         "reus"
+      ],
+      "via": [
+        {
+          "line": "miraflores-caspe-reus",
+          "node": "reus"
+        }
       ]
     },
     "71208": {
       "exits": [
         "reus"
+      ],
+      "via": [
+        {
+          "line": "miraflores-caspe-reus",
+          "node": "reus"
+        }
       ]
     },
     "71207": {
       "exits": [
         "reus"
+      ],
+      "via": [
+        {
+          "line": "miraflores-caspe-reus",
+          "node": "reus"
+        }
       ]
     },
     "71206": {
       "exits": [
         "reus"
+      ],
+      "via": [
+        {
+          "line": "miraflores-caspe-reus",
+          "node": "reus"
+        }
       ]
     },
     "71205": {
       "exits": [
         "reus"
+      ],
+      "via": [
+        {
+          "line": "miraflores-caspe-reus",
+          "node": "reus"
+        }
       ]
     },
     "71204": {
       "exits": [
         "reus"
+      ],
+      "via": [
+        {
+          "line": "miraflores-caspe-reus",
+          "node": "reus"
+        }
       ]
     },
     "71201": {
       "exits": [
         "reus"
+      ],
+      "via": [
+        {
+          "line": "miraflores-caspe-reus",
+          "node": "reus"
+        }
       ]
     },
     "71200": {
       "exits": [
         "reus"
+      ],
+      "via": [
+        {
+          "line": "miraflores-caspe-reus",
+          "node": "reus"
+        }
       ]
     },
     "71108": {
       "exits": [
         "reus"
+      ],
+      "via": [
+        {
+          "line": "miraflores-caspe-reus",
+          "node": "reus"
+        }
       ]
     },
     "71105": {
       "exits": [
         "reus"
+      ],
+      "via": [
+        {
+          "line": "miraflores-caspe-reus",
+          "node": "reus"
+        }
       ]
     },
     "71103": {
       "exits": [
         "reus"
+      ],
+      "via": [
+        {
+          "line": "miraflores-caspe-reus",
+          "node": "reus"
+        }
       ]
     },
     "71100": {
       "exits": [
         "reus"
+      ],
+      "via": [
+        {
+          "line": "miraflores-caspe-reus",
+          "node": "reus"
+        }
       ]
     },
     "70807": {
       "exits": [
         "reus"
+      ],
+      "via": [
+        {
+          "line": "miraflores-caspe-reus",
+          "node": "reus"
+        },
+        {
+          "line": "zaragoza-delicias-miraflores",
+          "node": "zaragoza-miraflores"
+        }
       ]
     },
     "70806": {
       "exits": [
         "reus"
+      ],
+      "via": [
+        {
+          "line": "miraflores-caspe-reus",
+          "node": "reus"
+        },
+        {
+          "line": "zaragoza-delicias-miraflores",
+          "node": "zaragoza-miraflores"
+        }
       ]
     },
     "04040": {
       "exits": [
         "reus"
+      ],
+      "via": [
+        {
+          "line": "miraflores-caspe-reus",
+          "node": "reus"
+        },
+        {
+          "line": "zaragoza-delicias-miraflores",
+          "node": "zaragoza-miraflores"
+        }
       ]
     }
   }

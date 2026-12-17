@@ -4811,6 +4811,23 @@
             "original_s": 84480,
             "departure_s": 84540
           }
+        },
+        {
+          "source_id": "rodalies-r15-ordinario-2026",
+          "period": [
+            "2026-12-22",
+            "2027-01-06"
+          ],
+          "trip_ids": [
+            "1750112026-12-22",
+            "1750112027-01-01"
+          ],
+          "confirmed_departure": {
+            "stop_id": "71802",
+            "arrival_s": 32100,
+            "original_s": 32100,
+            "departure_s": 32160
+          }
         }
       ],
       "stop_id_aliases": {},
@@ -6954,6 +6971,23 @@
             "arrival_s": 84480,
             "original_s": 84480,
             "departure_s": 84540
+          }
+        },
+        {
+          "source_id": "rodalies-r15-ordinario-2026",
+          "period": [
+            "2026-12-22",
+            "2027-01-06"
+          ],
+          "trip_ids": [
+            "1750112026-12-22",
+            "1750112027-01-01"
+          ],
+          "confirmed_departure": {
+            "stop_id": "71802",
+            "arrival_s": 32100,
+            "original_s": 32100,
+            "departure_s": 32160
           }
         }
       ]
@@ -10312,7 +10346,7 @@
       "license": "© Administrador de infraestructuras ferroviarias. Cualquier uso con la mención de autoría indicada en la ficha",
       "license_url": "https://www.arcgis.com/home/item.html?id=4ec7c0fb3cab42b0b488d65e65eeb7aa",
       "retrieved_on": "2026-12-16",
-      "coverage": "Ejes ferroviarios y extremos de los tramos según la tramificación común. En la línea 050 se toma el interior del túnel del tramo 120500290, entre Girona y Figueres-Vilafant. Las líneas 620 y 630 siguen los tramos 036200010 y 026300010 a 026300030. En la 508 se usa el tramo 045080010 desde Badajoz a la frontera portuguesa. Para la 024, el tramo 130240010, de Blancales a la aguja de Yeles. En Barcelona, los tramos 022000570, 022000575 y 022000585 de la 200 y sus bifurcaciones con las líneas 270 y 276. En la 068, vía doble y longitud de referencia de 5.552 m en el tramo 120680010. El tramo 130440010 identifica la vía única de ancho estándar entre B0323 y A6422. La 200 entre Lleida y Sant Vicenç sigue los tramos 022000415 a 022000470. La 230 sigue el 022300010 y el acceso de Reus a la bifurcación Vila-seca el 022100125 de la 210.",
+      "coverage": "Ejes ferroviarios y extremos de los tramos según la tramificación común. En la línea 050 se toma el interior del túnel del tramo 120500290, entre Girona y Figueres-Vilafant. Las líneas 620 y 630 siguen los tramos 036200010 y 026300010 a 026300030. En la 508 se usa el tramo 045080010 desde Badajoz a la frontera portuguesa. Para la 024, el tramo 130240010, de Blancales a la aguja de Yeles. En Barcelona, los tramos 022000570, 022000575 y 022000585 de la 200 y sus bifurcaciones con las líneas 270 y 276. En la 068, vía doble y longitud de referencia de 5.552 m en el tramo 120680010. El tramo 130440010 identifica la vía única de ancho estándar entre B0323 y A6422. La 200 entre Lleida y Sant Vicenç sigue los tramos 022000415 a 022000470. La 230 sigue el 022300010 y el acceso de Reus a la bifurcación Vila-seca el 022100125 de la 210. La 200 sigue el tramo 022000270 entre Zaragoza-Delicias y Miraflores. Desde allí, la 210 pasa por Caspe y Móra la Nova hasta Reus en los tramos 022100010 a 022100120.",
       "notes": "Servicio geográfico de Adif. Se conservan las 1.176 entidades de la consulta en WGS84. La geometría bajo tierra es una referencia cartográfica. No acredita velocidades ni la ubicación de cada una de las vías. Consulta original en https://services7.arcgis.com/XTupIrLX53AjaJqO/arcgis/rest/services/Tramos_en_servicio_Adif_p%C3%BAblico/FeatureServer/0/query?where=1%3D1&outFields=*&orderByFields=FID&returnGeometry=true&outSR=4326&geometryPrecision=7&f=geojson",
       "file": "raw/adif/tramos_2026-12-16.geojson.gz"
     },
@@ -10863,6 +10897,54 @@
       "coverage": "Los trenes 15021, 15022, 15023 y 15024 figuran en la R15 de Reus. Tienen parada en Vila-seca y en Tarragona.",
       "notes": "Se comprueba el tipo de servicio por el número y el recorrido. El cambio de transporte en Sant Vicenç de Calders se consulta en el plan de obras. El 33569 de la tabla, 35569 en el horario nacional, sale de Torredembarra a las 23:29.",
       "file": "raw/interrupciones/consulta_valls_reus_2026-12-17.json"
+    },
+    {
+      "id": "adif-dependencias-caspe",
+      "name": "Dependencias de Zaragoza a Reus por Caspe",
+      "publisher": "© Administrador de infraestructuras ferroviarias",
+      "url": "https://www.arcgis.com/home/item.html?id=b181bd5b69bb40aca11892a6361c39f5",
+      "license": "© Administrador de infraestructuras ferroviarias. Cualquier uso con la mención de autoría indicada en la ficha",
+      "license_url": "https://www.arcgis.com/home/item.html?id=b181bd5b69bb40aca11892a6361c39f5",
+      "retrieved_on": "2026-12-16",
+      "coverage": "El tramo de la 200 entre Zaragoza-Delicias y Miraflores y la 210 entre Miraflores, Caspe, Móra la Nova y Reus.",
+      "notes": "Treinta y cinco puntos de la edición V68. Se cotejan con las paradas de viajeros de Renfe. La Cartuja y Escatrón sirven de referencia en el trazado.",
+      "file": "raw/adif/dependencias_zaragoza_caspe_reus_2026-12-16.geojson"
+    },
+    {
+      "id": "rodalies-r15-ordinario-2026",
+      "name": "R15 de Barcelona a Reus, Móra la Nova y Caspe",
+      "publisher": "Generalitat de Catalunya · Rodalies de Catalunya",
+      "url": "https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/R15.pdf",
+      "license": "Consulta pública. © Generalitat de Catalunya · Rodalies de Catalunya",
+      "license_url": null,
+      "retrieved_on": "2026-12-17",
+      "coverage": "Cuadro ordinario de la R15 fechado el 13 de octubre. El 30501 sale de Barcelona-Estació de França a las 08:45, de Passeig de Gràcia a las 08:56 y de Barcelona-Sants a las 09:03.",
+      "notes": "Corresponde al 17501 de Zaragoza por Caspe. La edición regional de Renfe corrobora las 08:56 al terminar las obras, del 22 de diciembre al 6 de enero. Se mantienen las horas especiales hasta el 21 de diciembre. Para el 17505 y el 17056 coinciden los minutos del horario nacional y los del cuadro ordinario entre Barcelona y Caspe. Desde el 7 de enero el horario nacional deja de incluir los trenes 17501 y 17050. Pendiente de confirmar la continuación.",
+      "file": "raw/interrupciones/consulta_r15_caspe_2026-12-17.json"
+    },
+    {
+      "id": "rodalies-r15-recuperacion-2026",
+      "name": "Recuperación de la R15 en Móra la Nova",
+      "publisher": "Generalitat de Catalunya · Rodalies de Catalunya",
+      "url": "https://rodalies.gencat.cat/es/detalls/article/10_12_Recuperacio_R15",
+      "license": "Consulta pública. © Generalitat de Catalunya · Rodalies de Catalunya",
+      "license_url": null,
+      "retrieved_on": "2026-12-17",
+      "coverage": "El 13 de octubre de 2026 Rodalies anunció el fin del transbordo en Móra la Nova en los trenes de Barcelona a Caspe y Zaragoza. El primer regional hacia Riba-roja del Ebro y el regreso de mediodía siguen acortados en Móra.",
+      "notes": "El aviso confirma la salida de Caspe a Barcelona más tarde de lo habitual. El cuadro de octubre y el horario de Renfe la sitúan a las 08:17.",
+      "file": "raw/interrupciones/consulta_r15_caspe_2026-12-17.json"
+    },
+    {
+      "id": "rodalies-r15-navidad-2025",
+      "name": "R15 en la Navidad de 2025",
+      "publisher": "Generalitat de Catalunya · Rodalies de Catalunya",
+      "url": "https://rodalies.gencat.cat/web/.content/01_Actualitat/2025/12_12_Nadal/R15_2025_NADAL.pdf",
+      "license": "Consulta pública. © Generalitat de Catalunya · Rodalies de Catalunya",
+      "license_url": null,
+      "retrieved_on": "2026-12-17",
+      "coverage": "Horario histórico. La salida de Caspe a las 07:03 y el recorrido de Riba-roja a Caspe de 20:24 a 21:08 son del cuadro de la Navidad anterior.",
+      "notes": "Permite identificar dos fragmentos que vuelven a aparecer en el fichero regional sin respaldo en el cuadro vigente ni en el calendario nacional. No se asigna vigencia al horario de 2025.",
+      "file": "raw/interrupciones/consulta_r15_caspe_2026-12-17.json"
     }
   ]
 }

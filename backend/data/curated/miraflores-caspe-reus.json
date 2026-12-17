@@ -1,0 +1,710 @@
+{
+  "line": {
+    "id": "miraflores-caspe-reus",
+    "name": "Línea convencional Zaragoza-Miraflores – Caspe – Reus",
+    "short_name": "210",
+    "sort_order": 77,
+    "zone": "cataluna",
+    "mode": "ferrocarril",
+    "infrastructure_manager": "adif",
+    "gauge_mm": 1668,
+    "electrification": "3 kV CC",
+    "max_speed_kmh": 140,
+    "tracks": 1,
+    "pk_origin_km": 344.3,
+    "reference_length_km": 232.872,
+    "status": "disponible",
+    "verification_source_id": "adif-declaracion-red-2026-mapas",
+    "description": "Desde Zaragoza, los regionales bajan por el valle del Ebro hasta La Zaida y se apartan del río para pasar por La Puebla de Híjar. Vuelven a encontrarlo en Caspe. La línea entra en Cataluña por la zona del embalse de Riba-roja, cruza el Priorat y baja hacia Reus.\n\nEn Móra la Nova coinciden los regionales que llegan desde Zaragoza y los de la R15 hacia Reus y Barcelona. Hay trenes que recorren la línea entera sin transbordo. En el otro itinerario entre Zaragoza y Cataluña, los trenes pasan por Tardienta y Lleida.\n\nRenfe da horarios hasta el 6 de enero de 2027 para los regionales de Zaragoza a Móra la Nova y para dos trenes entre Zaragoza y Barcelona, el 17501 y el 17050. A partir del día 7 falta confirmar esas circulaciones. En Fuentes de Ebro y Val de Pilas solo paran los regionales de Móra.",
+    "geometry_source": {
+      "source_id": "adif-tramos-v68",
+      "parts": [
+        {
+          "adif_sections": [
+            "022100010",
+            "022100020",
+            "022100030",
+            "022100040",
+            "022100050",
+            "022100060",
+            "022100070",
+            "022100080",
+            "022100090",
+            "022100100",
+            "022100110",
+            "022100120"
+          ],
+          "from": [
+            -0.8668828,
+            41.6323378
+          ],
+          "source_id": "adif-tramos-v68",
+          "to": [
+            1.0999595,
+            41.1605948
+          ],
+          "trim": true,
+          "file": "raw/adif/tramos_2026-12-16.geojson.gz"
+        }
+      ]
+    },
+    "pk_restarts": [
+      {
+        "node": "flix",
+        "pk_km": 511.6
+      }
+    ]
+  },
+  "operators": [
+    {
+      "id": "adif",
+      "name": "Adif / Adif Alta Velocidad",
+      "role": "administrador_infraestructura",
+      "source_id": "adif-mapa-red"
+    },
+    {
+      "id": "renfe",
+      "name": "Renfe Viajeros",
+      "role": "operador",
+      "source_id": "renfe-gtfs-av-ld-md"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "zaragoza-miraflores",
+      "name": "Zaragoza-Miraflores",
+      "kind": "estacion",
+      "position": {
+        "lon": -0.8668278,
+        "lat": 41.6323964
+      },
+      "shared": true,
+      "anchor_geometry": true
+    },
+    {
+      "id": "la-cartuja-zaragoza",
+      "name": "La Cartuja",
+      "kind": "referencia",
+      "adif_code": "71101",
+      "position": {
+        "lon": -0.81976135,
+        "lat": 41.6008423
+      },
+      "source_id": "adif-dependencias-caspe",
+      "description": "Aquí se une a la línea de Caspe el acceso que rodea Zaragoza por el sur. Los regionales llegan desde Miraflores y pasan sin parar.",
+      "reference_pk_km": 349.7
+    },
+    {
+      "id": "fuentes-de-ebro",
+      "name": "Fuentes de Ebro",
+      "kind": "estacion",
+      "adif_code": "71103",
+      "position": {
+        "lon": -0.61867686,
+        "lat": 41.51513893
+      },
+      "source_id": "adif-dependencias-caspe",
+      "description": "Paran los regionales que unen Zaragoza con Móra la Nova. Los trenes directos a Barcelona pasan de largo."
+    },
+    {
+      "id": "quinto",
+      "name": "Quinto",
+      "kind": "estacion",
+      "adif_code": "71105",
+      "position": {
+        "lon": -0.49072185,
+        "lat": 41.41942969
+      },
+      "source_id": "adif-dependencias-caspe",
+      "description": "Los trenes que salen de Zaragoza en dirección a Caspe paran en Quinto antes de llegar a La Zaida-Sástago."
+    },
+    {
+      "id": "la-zaida-sastago",
+      "name": "La Zaida-Sástago",
+      "kind": "estacion",
+      "adif_code": "71108",
+      "position": {
+        "lon": -0.42684181,
+        "lat": 41.32046987
+      },
+      "source_id": "adif-dependencias-caspe",
+      "description": "Después de La Zaida, la vía deja el valle del Ebro para acercarse a La Puebla de Híjar.",
+      "reference_pk_km": 396.8
+    },
+    {
+      "id": "la-puebla-de-hijar",
+      "name": "La Puebla de Híjar",
+      "kind": "estacion",
+      "adif_code": "71200",
+      "position": {
+        "lon": -0.43843368,
+        "lat": 41.22437852
+      },
+      "source_id": "adif-dependencias-caspe",
+      "description": "Estación del Bajo Aragón turolense entre La Zaida-Sástago y Samper.",
+      "reference_pk_km": 412.6
+    },
+    {
+      "id": "samper",
+      "name": "Samper",
+      "kind": "estacion",
+      "adif_code": "71201",
+      "position": {
+        "lon": -0.36844184,
+        "lat": 41.18225491
+      },
+      "source_id": "adif-dependencias-caspe",
+      "description": "La estación de Samper de Calanda precede al tramo en el que la vía vuelve hacia el Ebro en Caspe.",
+      "reference_pk_km": 422.1
+    },
+    {
+      "id": "escatron",
+      "name": "Escatrón",
+      "kind": "referencia",
+      "adif_code": "71202",
+      "position": {
+        "lon": -0.28969344,
+        "lat": 41.21256715
+      },
+      "source_id": "adif-dependencias-caspe",
+      "description": "Punto de paso entre Samper y Caspe. Los regionales del horario de diciembre no paran aquí.",
+      "reference_pk_km": 430.4
+    },
+    {
+      "id": "caspe",
+      "name": "Caspe",
+      "kind": "estacion",
+      "adif_code": "71204",
+      "position": {
+        "lon": -0.0427284,
+        "lat": 41.23983816
+      },
+      "source_id": "adif-dependencias-caspe",
+      "description": "Además de los trenes que cruzan la provincia de Zaragoza, la estación recibe regionales de la R15 que empiezan o terminan aquí su recorrido.",
+      "reference_pk_km": 453
+    },
+    {
+      "id": "val-de-pilas",
+      "name": "Val de Pilas",
+      "kind": "estacion",
+      "adif_code": "71205",
+      "position": {
+        "lon": 0.07610321,
+        "lat": 41.22931741
+      },
+      "source_id": "adif-dependencias-caspe",
+      "description": "Parada entre Caspe y Fabara. La incluyen los regionales que unen Zaragoza y Móra la Nova."
+    },
+    {
+      "id": "fabara",
+      "name": "Fabara",
+      "kind": "estacion",
+      "adif_code": "71206",
+      "position": {
+        "lon": 0.14282769,
+        "lat": 41.23423624
+      },
+      "source_id": "adif-dependencias-caspe",
+      "description": "Algunos regionales pasan de Caspe a Nonaspe sin hacer esta parada."
+    },
+    {
+      "id": "nonaspe",
+      "name": "Nonaspe",
+      "kind": "estacion",
+      "adif_code": "71207",
+      "position": {
+        "lon": 0.2422851,
+        "lat": 41.21350881
+      },
+      "source_id": "adif-dependencias-caspe",
+      "description": "Entre Fabara y Faió-La Pobla de Massaluca, en el último tramo aragonés del recorrido por Caspe."
+    },
+    {
+      "id": "faio-la-pobla-de-massaluca",
+      "name": "Faió-La Pobla de Massaluca",
+      "kind": "estacion",
+      "adif_code": "71208",
+      "position": {
+        "lon": 0.35105708,
+        "lat": 41.22501961
+      },
+      "source_id": "adif-dependencias-caspe",
+      "description": "La estación da servicio a dos municipios, uno de Zaragoza y otro de Tarragona. Los trenes siguen hacia Riba-roja d’Ebre.",
+      "reference_pk_km": 490.2
+    },
+    {
+      "id": "riba-roja-d-ebre",
+      "name": "Riba-roja d’Ebre",
+      "kind": "estacion",
+      "adif_code": "71209",
+      "position": {
+        "lon": 0.4810707,
+        "lat": 41.24855787
+      },
+      "source_id": "adif-dependencias-caspe",
+      "description": "Estación junto al Ebro entre Faió-La Pobla de Massaluca y Flix."
+    },
+    {
+      "id": "flix",
+      "name": "Flix",
+      "kind": "estacion",
+      "adif_code": "71210",
+      "position": {
+        "lon": 0.54006066,
+        "lat": 41.22936398
+      },
+      "source_id": "adif-dependencias-caspe",
+      "description": "Algunos trenes de la R15 comienzan o terminan aquí su recorrido. Para viajar a Caspe hay que elegir uno que siga más allá de Flix."
+    },
+    {
+      "id": "asco",
+      "name": "Ascó",
+      "kind": "estacion",
+      "adif_code": "71211",
+      "position": {
+        "lon": 0.56898484,
+        "lat": 41.18239058
+      },
+      "source_id": "adif-dependencias-caspe",
+      "description": "Estación de la Ribera d’Ebre situada entre Flix y Móra la Nova."
+    },
+    {
+      "id": "mora-la-nova",
+      "name": "Móra la Nova",
+      "kind": "estacion",
+      "adif_code": "71300",
+      "position": {
+        "lon": 0.65320284,
+        "lat": 41.1064994
+      },
+      "source_id": "adif-dependencias-caspe",
+      "description": "Punto de encuentro de los regionales de Zaragoza y de la R15 de Barcelona. Unos trenes terminan aquí y otros siguen hasta Flix, Caspe o Zaragoza.",
+      "reference_pk_km": 531.3
+    },
+    {
+      "id": "capcanes",
+      "name": "Capçanes",
+      "kind": "estacion",
+      "adif_code": "71302",
+      "position": {
+        "lon": 0.78033942,
+        "lat": 41.10207945
+      },
+      "source_id": "adif-dependencias-caspe",
+      "description": "Al salir de Móra la Nova hacia Reus, la línea se aleja del Ebro y entra en el Priorat."
+    },
+    {
+      "id": "marca-falset",
+      "name": "Marçà-Falset",
+      "kind": "estacion",
+      "adif_code": "71303",
+      "position": {
+        "lon": 0.81036183,
+        "lat": 41.13085907
+      },
+      "source_id": "adif-dependencias-caspe",
+      "description": "La estación sirve a Marçà y a la capital del Priorat, Falset. Paran los trenes de Zaragoza y los que salen de Caspe, Flix o Móra la Nova."
+    },
+    {
+      "id": "pradell",
+      "name": "Pradell",
+      "kind": "estacion",
+      "adif_code": "71304",
+      "position": {
+        "lon": 0.85862231,
+        "lat": 41.13330482
+      },
+      "source_id": "adif-dependencias-caspe",
+      "description": "En el tramo que cruza del Priorat al Baix Camp. Algunos regionales van de Marçà-Falset a Les Borges del Camp sin parar aquí."
+    },
+    {
+      "id": "duesaigues-l-argentera",
+      "name": "Duesaigües-L’Argentera",
+      "kind": "estacion",
+      "adif_code": "71305",
+      "position": {
+        "lon": 0.92086134,
+        "lat": 41.14366688
+      },
+      "source_id": "adif-dependencias-caspe",
+      "description": "Apeadero entre Pradell y Riudecanyes-Botarell. Paran los regionales de Móra la Nova y Flix."
+    },
+    {
+      "id": "riudecanyes-botarell",
+      "name": "Riudecanyes-Botarell",
+      "kind": "estacion",
+      "adif_code": "71306",
+      "position": {
+        "lon": 0.97573283,
+        "lat": 41.1400197
+      },
+      "source_id": "adif-dependencias-caspe",
+      "description": "Entre Duesaigües-L’Argentera y Les Borges del Camp. La parada depende del tren."
+    },
+    {
+      "id": "les-borges-del-camp",
+      "name": "Les Borges del Camp",
+      "kind": "estacion",
+      "adif_code": "71307",
+      "position": {
+        "lon": 1.02212768,
+        "lat": 41.16643219
+      },
+      "source_id": "adif-dependencias-caspe",
+      "description": "Última parada antes de Reus al llegar de Móra la Nova. Es distinta de Les Borges Blanques, en la línea de Lleida."
+    },
+    {
+      "id": "reus",
+      "name": "Reus",
+      "kind": "estacion",
+      "position": {
+        "lon": 1.10008182,
+        "lat": 41.16049774
+      },
+      "shared": true,
+      "anchor_geometry": true
+    }
+  ],
+  "connections": [],
+  "attribute_sections": [
+    {
+      "attribute": "tracks",
+      "from_node": "zaragoza-miraflores",
+      "to_node": "reus",
+      "value": 1,
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-17",
+      "note": "La tramificación V68 identifica vía única de ancho ibérico."
+    },
+    {
+      "attribute": "proteccion_tren",
+      "from_node": "zaragoza-miraflores",
+      "to_node": "reus",
+      "value": "asfa",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Mapa 4. ASFA en la línea convencional."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "zaragoza-miraflores",
+      "to_node": "reus",
+      "value": "bau",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Mapa 4. Bloqueo automático de vía única."
+    },
+    {
+      "attribute": "mando",
+      "from_node": "zaragoza-miraflores",
+      "to_node": "reus",
+      "value": "ctc",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Mapa 4. El bloqueo lleva la indicación ctc."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "zaragoza-miraflores",
+      "to_node": "la-cartuja-zaragoza",
+      "value": 110,
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Mapa 3. Miraflores y el acceso a La Cartuja, 110 km/h."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "la-cartuja-zaragoza",
+      "to_node": "mora-la-nova",
+      "value": 140,
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Mapa 3. La Cartuja a Móra la Nova, 140 km/h."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "mora-la-nova",
+      "to_node": "reus",
+      "value": 130,
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Mapa 3. Móra la Nova a Reus, 130 km/h."
+    }
+  ],
+  "corridor_filter": {
+    "description": "Se necesitan dos paradas en la línea y al menos una entre Fuentes de Ebro y Les Borges del Camp. No entran los trenes que solo tocan Reus ni los que salen de Zaragoza por Tardienta.",
+    "min_node_stops": 2,
+    "any_of_stop_ids": [
+      "71103",
+      "71105",
+      "71108",
+      "71200",
+      "71201",
+      "71204",
+      "71205",
+      "71206",
+      "71207",
+      "71208",
+      "71209",
+      "71210",
+      "71211",
+      "71300",
+      "71302",
+      "71303",
+      "71304",
+      "71305",
+      "71306",
+      "71307"
+    ]
+  },
+  "stop_mappings": {
+    "71100": {
+      "node": "zaragoza-miraflores"
+    },
+    "71101": {
+      "node": "la-cartuja-zaragoza"
+    },
+    "71103": {
+      "node": "fuentes-de-ebro"
+    },
+    "71105": {
+      "node": "quinto"
+    },
+    "71108": {
+      "node": "la-zaida-sastago"
+    },
+    "71200": {
+      "node": "la-puebla-de-hijar"
+    },
+    "71201": {
+      "node": "samper"
+    },
+    "71202": {
+      "node": "escatron"
+    },
+    "71204": {
+      "node": "caspe"
+    },
+    "71205": {
+      "node": "val-de-pilas"
+    },
+    "71206": {
+      "node": "fabara"
+    },
+    "71207": {
+      "node": "nonaspe"
+    },
+    "71208": {
+      "node": "faio-la-pobla-de-massaluca"
+    },
+    "71209": {
+      "node": "riba-roja-d-ebre"
+    },
+    "71210": {
+      "node": "flix"
+    },
+    "71211": {
+      "node": "asco"
+    },
+    "71300": {
+      "node": "mora-la-nova"
+    },
+    "71302": {
+      "node": "capcanes"
+    },
+    "71303": {
+      "node": "marca-falset"
+    },
+    "71304": {
+      "node": "pradell"
+    },
+    "71305": {
+      "node": "duesaigues-l-argentera"
+    },
+    "71306": {
+      "node": "riudecanyes-botarell"
+    },
+    "71307": {
+      "node": "les-borges-del-camp"
+    },
+    "71400": {
+      "node": "reus"
+    },
+    "04040": {
+      "exits": [
+        "zaragoza-miraflores"
+      ],
+      "via": [
+        {
+          "line": "zaragoza-delicias-miraflores",
+          "node": "zaragoza-miraflores"
+        }
+      ]
+    },
+    "70806": {
+      "exits": [
+        "zaragoza-miraflores"
+      ],
+      "via": [
+        {
+          "line": "zaragoza-delicias-miraflores",
+          "node": "zaragoza-miraflores"
+        }
+      ]
+    },
+    "70807": {
+      "exits": [
+        "zaragoza-miraflores"
+      ],
+      "via": [
+        {
+          "line": "zaragoza-delicias-miraflores",
+          "node": "zaragoza-miraflores"
+        }
+      ]
+    },
+    "71401": {
+      "exits": [
+        "reus"
+      ],
+      "via": [
+        {
+          "line": "reus-bif-vila-seca",
+          "node": "reus"
+        },
+        {
+          "line": "tarragona-barcelona",
+          "node": "bif-vila-seca"
+        }
+      ]
+    },
+    "71500": {
+      "exits": [
+        "reus"
+      ],
+      "via": [
+        {
+          "line": "reus-bif-vila-seca",
+          "node": "reus"
+        },
+        {
+          "line": "tarragona-barcelona",
+          "node": "bif-vila-seca"
+        }
+      ]
+    },
+    "71502": {
+      "exits": [
+        "reus"
+      ],
+      "via": [
+        {
+          "line": "reus-bif-vila-seca",
+          "node": "reus"
+        },
+        {
+          "line": "tarragona-barcelona",
+          "node": "bif-vila-seca"
+        }
+      ]
+    },
+    "71503": {
+      "exits": [
+        "reus"
+      ],
+      "via": [
+        {
+          "line": "reus-bif-vila-seca",
+          "node": "reus"
+        },
+        {
+          "line": "tarragona-barcelona",
+          "node": "bif-vila-seca"
+        }
+      ]
+    },
+    "71600": {
+      "exits": [
+        "reus"
+      ],
+      "via": [
+        {
+          "line": "reus-bif-vila-seca",
+          "node": "reus"
+        },
+        {
+          "line": "tarragona-barcelona",
+          "node": "bif-vila-seca"
+        }
+      ]
+    },
+    "71700": {
+      "exits": [
+        "reus"
+      ],
+      "via": [
+        {
+          "line": "reus-bif-vila-seca",
+          "node": "reus"
+        },
+        {
+          "line": "tarragona-barcelona",
+          "node": "bif-vila-seca"
+        }
+      ]
+    },
+    "71801": {
+      "exits": [
+        "reus"
+      ],
+      "via": [
+        {
+          "line": "reus-bif-vila-seca",
+          "node": "reus"
+        },
+        {
+          "line": "tarragona-barcelona",
+          "node": "bif-vila-seca"
+        }
+      ]
+    },
+    "71802": {
+      "exits": [
+        "reus"
+      ],
+      "via": [
+        {
+          "line": "reus-bif-vila-seca",
+          "node": "reus"
+        },
+        {
+          "line": "tarragona-barcelona",
+          "node": "bif-vila-seca"
+        },
+        {
+          "line": "barcelona-sants-franca",
+          "node": "barcelona-sants"
+        }
+      ]
+    },
+    "79400": {
+      "exits": [
+        "reus"
+      ],
+      "via": [
+        {
+          "line": "reus-bif-vila-seca",
+          "node": "reus"
+        },
+        {
+          "line": "tarragona-barcelona",
+          "node": "bif-vila-seca"
+        },
+        {
+          "line": "barcelona-sants-franca",
+          "node": "barcelona-sants"
+        }
+      ]
+    }
+  }
+}

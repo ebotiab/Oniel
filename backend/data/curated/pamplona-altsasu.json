@@ -249,16 +249,58 @@
     "70806": {
       "exits": [
         "pamplona"
+      ],
+      "via": [
+        {
+          "line": "castejon-pamplona",
+          "node": "pamplona"
+        },
+        {
+          "line": "zaragoza-castejon-logrono",
+          "node": "castejon-de-ebro"
+        },
+        {
+          "line": "zaragoza-delicias-miraflores",
+          "node": "zaragoza-delicias"
+        }
       ]
     },
     "70807": {
       "exits": [
         "pamplona"
+      ],
+      "via": [
+        {
+          "line": "castejon-pamplona",
+          "node": "pamplona"
+        },
+        {
+          "line": "zaragoza-castejon-logrono",
+          "node": "castejon-de-ebro"
+        },
+        {
+          "line": "zaragoza-delicias-miraflores",
+          "node": "zaragoza-delicias"
+        }
       ]
     },
     "71100": {
       "exits": [
         "pamplona"
+      ],
+      "via": [
+        {
+          "line": "castejon-pamplona",
+          "node": "pamplona"
+        },
+        {
+          "line": "zaragoza-castejon-logrono",
+          "node": "castejon-de-ebro"
+        },
+        {
+          "line": "zaragoza-delicias-miraflores",
+          "node": "zaragoza-delicias"
+        }
       ]
     },
     "71801": {

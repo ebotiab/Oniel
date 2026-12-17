@@ -269,6 +269,7 @@ async def test_a_new_file_keeps_the_previous_dataset(
         + 115
         + 117
         + 63  # los regionales de la costa de Tarragona que no estaban en otra línea
+        + 54  # Zaragoza y Caspe
         + 426
         + 475
         + 20  # los regionales de Valladolid a Santander
@@ -303,6 +304,7 @@ async def test_a_new_file_keeps_the_previous_dataset(
         + 115
         + 117
         + 63  # los regionales de la costa de Tarragona que no estaban en otra línea
+        + 54  # Zaragoza y Caspe
         + 426
         + 475
         + 20  # los regionales de Valladolid a Santander
@@ -375,6 +377,7 @@ async def test_a_new_file_keeps_the_previous_dataset(
     passes += 8 + 8  # Zaragoza–Córdoba y Zaragoza–Ciudad Real por la 068
     passes -= 4  # dos circulaciones por sentido de Huelva usan la 400 y el cambiador de Majarabique
     passes += 56 + 24 + 49  # Valls, La Plana a Reus y el acceso desde Vila-seca
+    passes += 270 + 182 + 82  # de Zaragoza a Reus por Caspe
     assert await _count(conn, "later_segment_passes", FEED_DATASET_ID) == 244 + 4 * 2 + 17 + 17 * 2
     assert await _count(conn, "service_segment_passes", FEED_DATASET_ID) == passes
     assert await _count(conn, "service_segment_passes", NEWER_ID) < passes
@@ -736,6 +739,7 @@ async def test_importing_the_same_file_again_duplicates_nothing(
         + 115
         + 117
         + 63  # los regionales de la costa de Tarragona que no estaban en otra línea
+        + 54  # Zaragoza y Caspe
         + 426
         + 475
         + 20  # los regionales de Valladolid a Santander
@@ -771,6 +775,7 @@ async def test_importing_the_same_file_again_duplicates_nothing(
             + 115
             + 117
             + 63
+            + 54  # Zaragoza y Caspe
             + 426
             + 475
             + 20  # los regionales de Valladolid a Santander
@@ -843,6 +848,7 @@ async def test_import_all_takes_several_files_and_drops_undeclared_datasets(
             + 115
             + 117
             + 63
+            + 54  # Zaragoza y Caspe
             + 426
             + 475
             + 20  # los regionales de Valladolid a Santander
@@ -872,6 +878,7 @@ async def test_import_all_takes_several_files_and_drops_undeclared_datasets(
             + 115
             + 117
             + 63
+            + 54  # Zaragoza y Caspe
             + 426
             + 475
             + 20  # los regionales de Valladolid a Santander
@@ -944,6 +951,7 @@ async def test_import_all_takes_several_files_and_drops_undeclared_datasets(
             + 115
             + 117
             + 63
+            + 54  # Zaragoza y Caspe
             + 426
             + 475
             + 20  # los regionales de Valladolid a Santander

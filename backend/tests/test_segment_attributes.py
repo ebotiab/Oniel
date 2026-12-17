@@ -258,6 +258,8 @@ def test_validate_reports_coverage_and_unregistered_sources(tmp_path: Path) -> N
             "lleida-valls-sant-vicenc": 18,
             "la-plana-reus": 3,
             "reus-bif-vila-seca": 1,
+            "zaragoza-delicias-miraflores": 3,
+            "miraflores-caspe-reus": 23,
             "sant-vicenc-vilafranca": 6,
             "tortosa-l-aldea": 2,
             "salou-tarragona": 1,
@@ -358,6 +360,8 @@ def test_every_segment_of_every_loaded_line_has_its_signalling_with_source_and_d
                     "lleida-valls-sant-vicenc",
                     "la-plana-reus",
                     "reus-bif-vila-seca",
+                    "zaragoza-delicias-miraflores",
+                    "miraflores-caspe-reus",
                 ):
                     assert value.source_id == DR
                     assert value.checked_on == dt.date(2026, 12, 17)

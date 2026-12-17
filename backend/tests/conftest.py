@@ -146,6 +146,8 @@ SPECS = [
     DATA_DIR / "curated" / "lleida-valls-sant-vicenc.json",
     DATA_DIR / "curated" / "la-plana-reus.json",
     DATA_DIR / "curated" / "reus-bif-vila-seca.json",
+    DATA_DIR / "curated" / "zaragoza-delicias-miraflores.json",
+    DATA_DIR / "curated" / "miraflores-caspe-reus.json",
 ]
 SOURCES = DATA_DIR / "curated" / "sources.json"
 #: Fichero de horarios fijo de las pruebas: el del 8 de noviembre de 2026, por su nombre. Los

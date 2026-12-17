@@ -139,6 +139,7 @@ async def test_import_all_skips_when_nothing_changed(capfire: CaptureLogfire) ->
             + 6  # los Intercity de Vitoria a San Sebastián que añade Vitoria–Irún
             + 10  # viajes de Albacete hacia Hellín
             + 19  # regresos de Cerbère a Portbou
+            + 54  # viajes nuevos en el túnel de Zaragoza y la línea de Caspe
         )
         # misma huella: se salta sin tocar la base
         with (
@@ -219,6 +220,7 @@ async def test_import_all_skips_when_nothing_changed(capfire: CaptureLogfire) ->
             + 6  # los Intercity de Vitoria a San Sebastián que añade Vitoria–Irún
             + 10  # viajes de Albacete hacia Hellín
             + 19  # regresos de Cerbère a Portbou
+            + 54  # viajes nuevos en el túnel de Zaragoza y la línea de Caspe
         )
     )
     assert runs[0]["lines"] == len(SPECS) and runs[0]["snapshot_exported"] is False

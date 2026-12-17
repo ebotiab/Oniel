@@ -120,6 +120,74 @@ _EDICIONES = {
 }
 
 
+# El 17501 y el 17050 por Caspe y los regionales de Móra (15308, 15309,
+# 15311) dejan de figurar desde el 7 de enero. El horario regional se queda
+# en Quinto y para una salida ofrece dos versiones. Fuentes y Val de Pilas
+# solo tienen los trenes de Móra. No se conoce un cese del servicio.
+_SOLO_MORA = {"fuentes-de-ebro", "val-de-pilas"}
+_CASPE_LINEAS = {
+    "zaragoza-delicias-miraflores",
+    "miraflores-caspe-reus",
+    "reus-bif-vila-seca",
+    "tarragona-barcelona",
+    "barcelona-sants-franca",
+}
+_CASPE_PARADAS = {
+    "zaragoza-delicias",
+    "zaragoza-portillo",
+    "zaragoza-goya",
+    "zaragoza-miraflores",
+    "quinto",
+    "la-zaida-sastago",
+    "la-puebla-de-hijar",
+    "samper",
+    "caspe",
+    "fabara",
+    "nonaspe",
+    "faio-la-pobla-de-massaluca",
+    "riba-roja-d-ebre",
+    "flix",
+    "asco",
+    "mora-la-nova",
+    "capcanes",
+    "marca-falset",
+    "les-borges-del-camp",
+    "reus",
+    "vila-seca",
+    "tarragona",
+    "altafulla-tamarit",
+    "torredembarra",
+    "sant-vicenc-de-calders",
+    "vilanova-i-la-geltru",
+    "barcelona-sants",
+    "barcelona-passeig-de-gracia",
+    "barcelona-estacio-de-franca",
+}
+
+
+def _caspe_incompleto(dataset: DatasetOut, day: dt.date, location: str | None) -> bool:
+    if (
+        not location
+        or day < dt.date(2027, 1, 7)
+        or dataset.id
+        not in {
+            "renfe-gtfs-av-ld-md-2026-12-16",
+            "renfe-gtfs-av-ld-md-2026-12-17",
+        }
+    ):
+        return False
+    # La línea de la costa empieza en La Feredat. Los regionales de Caspe se
+    # incorporan en la bifurcación de Vila-seca y no pasan por ese primer tramo.
+    return (
+        location in _SOLO_MORA
+        or location in _CASPE_PARADAS
+        or (
+            location.partition(":")[0] in _CASPE_LINEAS
+            and location != "tarragona-barcelona:bif-la-feredat:bif-vila-seca"
+        )
+    )
+
+
 def _sin_lanzaderas(dataset: DatasetOut, day: dt.date) -> bool:
     return dataset.id in _EDICIONES and not (
         dataset.retrieved_on >= dt.date(2026, 12, 16)
@@ -147,7 +215,10 @@ def availability(
             missing.append(latest[key])
             continue
         current = active[key]
-        if location in _LANZADERAS and _sin_lanzaderas(current, day):
+        caspe = _caspe_incompleto(current, day, location)
+        if (location in _LANZADERAS and _sin_lanzaderas(current, day)) or (
+            caspe and location in _SOLO_MORA
+        ):
             missing.append(current)
             continue
         for limit in current.calendar_limits:
@@ -155,7 +226,7 @@ def availability(
                 (partial if limit.kind == "partial" else missing).append(current)
                 break
         else:
-            if location in _ENLACES and _sin_lanzaderas(current, day):
+            if (location in _ENLACES and _sin_lanzaderas(current, day)) or caspe:
                 partial.append(current)
     return Availability(missing, partial)
 

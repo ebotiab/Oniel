@@ -187,7 +187,13 @@ def test_estacion_y_paet_de_l_espluga_no_forman_un_empalme(tmp_path: Path) -> No
         "lleida-la-pobla": "iberico",
         VALLS: "iberico",
     }
-    lines = [other, DATA_DIR / "curated/lleida-la-pobla.json"]
+    # La ficha de la LAV incluye también los grupos de vías de Delicias.
+    lines = [
+        other,
+        DATA_DIR / "curated/lleida-la-pobla.json",
+        DATA_DIR / "curated/zaragoza-delicias-miraflores.json",
+        DATA_DIR / "curated/zaragoza-castejon-logrono.json",
+    ]
     assert not validate_turns([*lines, path], DATA_DIR)["problems"]
     same = tmp_path / "colision.json"
     same.write_text(
@@ -200,5 +206,5 @@ def test_estacion_y_paet_de_l_espluga_no_forman_un_empalme(tmp_path: Path) -> No
     data = next(n for n in spec["nodes"] if n["id"] == "lleida-pirineus")
     del data["details"]["track_groups"][VALLS]
     broken.write_text(json.dumps(spec))
-    problems = validate_turns([broken, lines[1], path], DATA_DIR)["problems"]
+    problems = validate_turns([broken, *lines[1:], path], DATA_DIR)["problems"]
     assert any("lleida-pirineus: los grupos de vías" in p for p in problems)
