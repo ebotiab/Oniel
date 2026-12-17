@@ -23,45 +23,206 @@
           "source_id": "osm-relation-11146315",
           "file": "raw/osm/relation_11146315_lav_albacete_alicante_2026-11-13.json",
           "relation_id": 11146315,
-          "from": [-1.9575915, 39.6091524],
-          "to": [-0.497048, 38.3456685]
+          "from": [
+            -1.9575915,
+            39.6091524
+          ],
+          "to": [
+            -0.497048,
+            38.3456685
+          ]
         }
       ]
     },
     "verification_source_id": "wikipedia-lav-madrid-levante"
   },
   "operators": [
-    {"id": "adif", "name": "Adif / Adif Alta Velocidad", "role": "administrador_infraestructura", "source_id": "adif-mapa-red"},
-    {"id": "renfe", "name": "Renfe Viajeros", "role": "operador", "source_id": "renfe-gtfs-av-ld-md"},
-    {"id": "ouigo", "name": "Ouigo España", "role": "operador", "source_id": "ouigo-gtfs-nap"},
-    {"id": "iryo", "name": "Iryo", "role": "operador", "source_id": "iryo-gtfs-no-oficial", "timetable": "no_oficial"}
+    {
+      "id": "adif",
+      "name": "Adif / Adif Alta Velocidad",
+      "role": "administrador_infraestructura",
+      "source_id": "adif-mapa-red"
+    },
+    {
+      "id": "renfe",
+      "name": "Renfe Viajeros",
+      "role": "operador",
+      "source_id": "renfe-gtfs-av-ld-md"
+    },
+    {
+      "id": "ouigo",
+      "name": "Ouigo España",
+      "role": "operador",
+      "source_id": "ouigo-gtfs-nap"
+    },
+    {
+      "id": "iryo",
+      "name": "Iryo",
+      "role": "operador",
+      "source_id": "iryo-gtfs-no-oficial",
+      "timetable": "no_oficial"
+    }
   ],
   "nodes": [
-    {"id": "bif-albacete", "name": "Bifurcación Albacete", "kind": "bifurcacion", "shared": true, "position": {"lon": -1.957521, "lat": 39.611024}, "reference_pk_km": 248.1},
-    {"id": "pozorrubielos", "name": "Pozorrubielos", "kind": "paet", "rank": "secundario", "position": {"km": 14.3}, "reference_pk_km": 262.4,
-     "description": "Puesto de adelantamiento y estacionamiento de trenes (PAET) entre la bifurcación y Albacete. No tiene servicio de viajeros: permite que un tren adelante a otro o espere en vía apartada."},
-    {"id": "albacete-los-llanos", "name": "Albacete-Los Llanos", "kind": "estacion", "adif_code": "60600", "shared": true, "position": {"lon": -1.84845, "lat": 38.999384}, "reference_pk_km": 321.086},
-    {"id": "chinchilla-av", "name": "Chinchilla", "kind": "paet", "rank": "secundario", "position": {"km": 89.17}, "reference_pk_km": 337.27,
-     "description": "Puesto de adelantamiento y estacionamiento de trenes (PAET) al sur de Albacete. No tiene servicio de viajeros en esta línea."},
-    {"id": "bonete-av", "name": "Bonete", "kind": "paet", "rank": "secundario", "position": {"km": 125.445}, "reference_pk_km": 373.545,
-     "description": "Puesto de adelantamiento y estacionamiento de trenes (PAET) entre Albacete y Villena. No tiene servicio de viajeros en esta línea."},
-    {"id": "las-chozas", "name": "Las Chozas", "kind": "pb", "rank": "secundario", "position": {"km": 159.548}, "reference_pk_km": 407.648,
-     "description": "Puesto de banalización (PB): un punto donde los trenes pueden pasar de una vía a la otra. No tiene servicio de viajeros. Está junto a La Encina, donde la línea cruza la convencional de Albacete a Valencia y Alicante."},
-    {"id": "villena-av", "name": "Villena Alta Velocidad", "kind": "estacion", "adif_code": "03309", "position": {"lon": -0.873295, "lat": 38.585302}, "reference_pk_km": 435.526,
-     "description": "Estación solo de alta velocidad, a unos seis kilómetros de Villena. Se abrió con la línea, en junio de 2013. La estación de Villena de la línea convencional es otra."},
-    {"id": "bif-murcia", "name": "Bifurcación Murcia", "kind": "bifurcacion", "position": {"km": 213.256}, "reference_pk_km": 461.356,
-     "description": "Aquí se separa la línea de alta velocidad a Elche, Orihuela y Murcia. Los trenes de Madrid a Murcia que no entran en Alicante dejan en este punto la línea de Albacete a Alicante."},
-    {"id": "monforte-del-cid-av", "name": "Monforte del Cid", "kind": "paet", "rank": "secundario", "position": {"km": 216.549}, "reference_pk_km": 464.649,
-     "description": "Puesto de adelantamiento y estacionamiento de trenes (PAET), sin servicio de viajeros. Aquí se une el enlace de Monforte del Cid, una vía corta que viene de la línea de Murcia: por él pasan los trenes de Alicante a Elche, Orihuela y Murcia, sin llegar a la bifurcación de Murcia."},
-    {"id": "alicante-terminal", "name": "Alicante/Alacant-Terminal", "kind": "estacion", "adif_code": "60911", "position": {"lon": -0.4955241, "lat": 38.3447127}, "reference_pk_km": 485.925,
-     "description": "La estación de Alicante. Es una estación término: las vías no siguen, y un tren que continúa hacia Murcia tiene que salir por donde entró. A ella llegan la alta velocidad de Albacete y las líneas convencionales de La Encina y de Murcia."}
+    {
+      "id": "bif-albacete",
+      "name": "Bifurcación Albacete",
+      "kind": "bifurcacion",
+      "shared": true,
+      "position": {
+        "lon": -1.957521,
+        "lat": 39.611024
+      },
+      "reference_pk_km": 248.1
+    },
+    {
+      "id": "pozorrubielos",
+      "name": "Pozorrubielos",
+      "kind": "paet",
+      "rank": "secundario",
+      "position": {
+        "km": 14.3
+      },
+      "reference_pk_km": 262.4,
+      "description": "Puesto de adelantamiento y estacionamiento de trenes (PAET) entre la bifurcación y Albacete. No tiene servicio de viajeros: permite que un tren adelante a otro o espere en vía apartada."
+    },
+    {
+      "id": "albacete-los-llanos",
+      "name": "Albacete-Los Llanos",
+      "kind": "estacion",
+      "adif_code": "60600",
+      "shared": true,
+      "position": {
+        "lon": -1.84845,
+        "lat": 38.999384
+      },
+      "reference_pk_km": 321.086
+    },
+    {
+      "id": "chinchilla-av",
+      "name": "Chinchilla",
+      "kind": "paet",
+      "rank": "secundario",
+      "position": {
+        "km": 89.17
+      },
+      "reference_pk_km": 337.27,
+      "description": "Puesto de adelantamiento y estacionamiento de trenes (PAET) al sur de Albacete. No tiene servicio de viajeros en esta línea."
+    },
+    {
+      "id": "bonete-av",
+      "name": "Bonete",
+      "kind": "paet",
+      "rank": "secundario",
+      "position": {
+        "km": 125.445
+      },
+      "reference_pk_km": 373.545,
+      "description": "Puesto de adelantamiento y estacionamiento de trenes (PAET) entre Albacete y Villena. No tiene servicio de viajeros en esta línea."
+    },
+    {
+      "id": "las-chozas",
+      "name": "Las Chozas",
+      "kind": "pb",
+      "rank": "secundario",
+      "position": {
+        "km": 159.548
+      },
+      "reference_pk_km": 407.648,
+      "description": "Puesto de banalización (PB): un punto donde los trenes pueden pasar de una vía a la otra. No tiene servicio de viajeros. Está junto a La Encina, donde la línea cruza la convencional de Albacete a Valencia y Alicante."
+    },
+    {
+      "id": "villena-av",
+      "name": "Villena Alta Velocidad",
+      "kind": "estacion",
+      "adif_code": "03309",
+      "position": {
+        "lon": -0.873295,
+        "lat": 38.585302
+      },
+      "reference_pk_km": 435.526,
+      "description": "Estación solo de alta velocidad, a unos seis kilómetros de Villena. Se abrió con la línea, en junio de 2013. La estación de Villena de la línea convencional es otra."
+    },
+    {
+      "id": "bif-murcia",
+      "name": "Bifurcación Murcia",
+      "kind": "bifurcacion",
+      "position": {
+        "km": 213.256
+      },
+      "reference_pk_km": 461.356,
+      "description": "Aquí se separa la línea de alta velocidad a Elche, Orihuela y Murcia. Los trenes de Madrid a Murcia que no entran en Alicante dejan en este punto la línea de Albacete a Alicante."
+    },
+    {
+      "id": "monforte-del-cid-av",
+      "name": "Monforte del Cid",
+      "kind": "paet",
+      "rank": "secundario",
+      "position": {
+        "km": 216.549
+      },
+      "reference_pk_km": 464.649,
+      "description": "Puesto de adelantamiento y estacionamiento de trenes (PAET), sin servicio de viajeros. Aquí se une el enlace de Monforte del Cid, una vía corta que viene de la línea de Murcia: por él pasan los trenes de Alicante a Elche, Orihuela y Murcia, sin llegar a la bifurcación de Murcia."
+    },
+    {
+      "id": "alicante-terminal",
+      "name": "Alicante/Alacant-Terminal",
+      "kind": "estacion",
+      "adif_code": "60911",
+      "position": {
+        "lon": -0.4955241,
+        "lat": 38.3447127
+      },
+      "reference_pk_km": 485.925,
+      "description": "La estación de Alicante. Es una estación término: las vías no siguen, y un tren que continúa hacia Murcia tiene que salir por donde entró. A ella llegan la alta velocidad de Albacete y las líneas convencionales de La Encina y de Murcia."
+    }
   ],
   "attribute_sections": [
-    {"attribute": "proteccion_tren", "from_node": "bif-albacete", "to_node": "albacete-los-llanos", "value": "ertms_n1_asfa", "source_id": "adif-declaracion-red-2026-mapas", "checked_on": "2026-11-13", "note": "Mapa 4: símbolos «ERTMS N1» y «ASFA - AV» junto a la línea, entre la bifurcación y Albacete."},
-    {"attribute": "proteccion_tren", "from_node": "albacete-los-llanos", "to_node": "las-chozas", "value": "sin_dato_publicado", "source_id": "adif-declaracion-red-2026-mapas", "checked_on": "2026-11-13", "note": "Mapa 4: entre Albacete y La Encina no hay ningún símbolo de sistema junto a la línea. Al norte de Albacete dibuja ERTMS N1 y al sur de La Encina, ERTMS N2; el mapa no dice dónde cambia. El nodo cargado junto a La Encina es el puesto de banalización de Las Chozas."},
-    {"attribute": "proteccion_tren", "from_node": "las-chozas", "to_node": "alicante-terminal", "value": "ertms_n2_asfa", "source_id": "adif-declaracion-red-2026-mapas", "checked_on": "2026-11-13", "note": "Mapa 4: símbolos «ERTMS N2» y «ASFA - AV» junto a la línea, entre La Encina y Villena A.V., y otra vez junto a la bifurcación de Murcia. Las vías de OSM dicen railway:etcs=2 en toda la relación."},
-    {"attribute": "bloqueo", "from_node": "bif-albacete", "to_node": "alicante-terminal", "value": "bca", "source_id": "adif-declaracion-red-2026-mapas", "checked_on": "2026-11-13", "note": "Mapa 4: rótulo «BCA» y trazo rosa a lo largo de toda la línea, de la bifurcación a Alacant Terminal."},
-    {"attribute": "mando", "from_node": "bif-albacete", "to_node": "alicante-terminal", "value": "sin_dato_publicado", "source_id": "adif-declaracion-red-2026-mapas", "checked_on": "2026-11-13", "note": "Mapa 4: junto al BCA no dice nada del mando, como en las demás líneas de alta velocidad."},
+    {
+      "attribute": "proteccion_tren",
+      "from_node": "bif-albacete",
+      "to_node": "albacete-los-llanos",
+      "value": "ertms_n1_asfa",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-11-13",
+      "note": "Mapa 4: símbolos «ERTMS N1» y «ASFA - AV» junto a la línea, entre la bifurcación y Albacete."
+    },
+    {
+      "attribute": "proteccion_tren",
+      "from_node": "albacete-los-llanos",
+      "to_node": "las-chozas",
+      "value": "sin_dato_publicado",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-11-13",
+      "note": "Mapa 4: entre Albacete y La Encina no hay ningún símbolo de sistema junto a la línea. Al norte de Albacete dibuja ERTMS N1 y al sur de La Encina, ERTMS N2; el mapa no dice dónde cambia. El nodo cargado junto a La Encina es el puesto de banalización de Las Chozas."
+    },
+    {
+      "attribute": "proteccion_tren",
+      "from_node": "las-chozas",
+      "to_node": "alicante-terminal",
+      "value": "ertms_n2_asfa",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-11-13",
+      "note": "Mapa 4: símbolos «ERTMS N2» y «ASFA - AV» junto a la línea, entre La Encina y Villena A.V., y otra vez junto a la bifurcación de Murcia. Las vías de OSM dicen railway:etcs=2 en toda la relación."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "bif-albacete",
+      "to_node": "alicante-terminal",
+      "value": "bca",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-11-13",
+      "note": "Mapa 4: rótulo «BCA» y trazo rosa a lo largo de toda la línea, de la bifurcación a Alacant Terminal."
+    },
+    {
+      "attribute": "mando",
+      "from_node": "bif-albacete",
+      "to_node": "alicante-terminal",
+      "value": "sin_dato_publicado",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-11-13",
+      "note": "Mapa 4: junto al BCA no dice nada del mando, como en las demás líneas de alta velocidad."
+    },
     {
       "attribute": "tracks",
       "from_node": "bif-albacete",
@@ -72,48 +233,649 @@
       "note": "Vías principales del recorrido representado, contrastadas en el mapa 3 de la Declaración sobre la Red 2026; las excepciones y los trechos inferiores a la resolución de nodos se documentan en docs/datos.md."
     }
   ],
-  "connections": [
-    
-  ],
+  "connections": [],
   "stop_mappings": {
-    "60600": {"node": "albacete-los-llanos"},
-    "03309": {"node": "villena-av"},
-    "60911": {"node": "alicante-terminal"},
-    "03208": {"exits": ["bif-albacete"], "via": {"line": "lav-madrid-valencia", "node": "bif-albacete"}},
-    "60000": {"exits": ["bif-albacete"], "via": [{"line": "lav-madrid-valencia", "node": "bif-albacete"}, {"line": "lav-madrid-sevilla", "node": "bif-torrejon-de-velasco"}]},
-    "17000": {"exits": ["bif-albacete"], "via": {"line": "lav-madrid-valencia", "node": "bif-albacete"}},
-    "92102": {"exits": ["bif-albacete"]},
-    "08004": {"exits": ["bif-albacete"], "via": [{"line": "lav-madrid-valencia", "node": "bif-albacete"}, {"line": "lav-madrid-valladolid", "node": "madrid-chamartin"}]},
-    "10600": {"exits": ["bif-albacete"], "via": [{"line": "lav-madrid-valencia", "node": "bif-albacete"}, {"line": "lav-madrid-valladolid", "node": "madrid-chamartin"}]},
-    "11014": {"exits": ["bif-albacete"], "via": [{"line": "lav-madrid-valencia", "node": "bif-albacete"}, {"line": "lav-madrid-valladolid", "node": "madrid-chamartin"}, {"line": "lav-valladolid-leon", "node": "valladolid-campo-grande"}, {"line": "lav-venta-de-banos-burgos", "node": "bif-venta-de-banos"}]},
-    "14100": {"exits": ["bif-albacete"], "via": [{"line": "lav-madrid-valencia", "node": "bif-albacete"}, {"line": "lav-madrid-valladolid", "node": "madrid-chamartin"}, {"line": "lav-valladolid-leon", "node": "valladolid-campo-grande"}]},
-    "14114": {"exits": ["bif-albacete"], "via": [{"line": "lav-madrid-valencia", "node": "bif-albacete"}, {"line": "lav-madrid-valladolid", "node": "madrid-chamartin"}, {"line": "lav-valladolid-leon", "node": "valladolid-campo-grande"}, {"line": "palencia-santander", "node": "palencia"}]},
-    "14202": {"exits": ["bif-albacete"], "via": [{"line": "lav-madrid-valencia", "node": "bif-albacete"}, {"line": "lav-madrid-valladolid", "node": "madrid-chamartin"}, {"line": "lav-valladolid-leon", "node": "valladolid-campo-grande"}, {"line": "palencia-santander", "node": "palencia"}]},
-    "14213": {"exits": ["bif-albacete"], "via": [{"line": "lav-madrid-valencia", "node": "bif-albacete"}, {"line": "lav-madrid-valladolid", "node": "madrid-chamartin"}, {"line": "lav-valladolid-leon", "node": "valladolid-campo-grande"}, {"line": "palencia-santander", "node": "palencia"}]},
-    "14223": {"exits": ["bif-albacete"], "via": [{"line": "lav-madrid-valencia", "node": "bif-albacete"}, {"line": "lav-madrid-valladolid", "node": "madrid-chamartin"}, {"line": "lav-valladolid-leon", "node": "valladolid-campo-grande"}, {"line": "palencia-santander", "node": "palencia"}]},
-    "15100": {"exits": ["bif-albacete"], "via": [{"line": "lav-madrid-valencia", "node": "bif-albacete"}, {"line": "lav-madrid-valladolid", "node": "madrid-chamartin"}, {"line": "lav-valladolid-leon", "node": "valladolid-campo-grande"}]},
-    "15122": {"exits": ["bif-albacete"], "via": [{"line": "lav-madrid-valencia", "node": "bif-albacete"}, {"line": "lav-madrid-valladolid", "node": "madrid-chamartin"}, {"line": "lav-valladolid-leon", "node": "valladolid-campo-grande"}, {"line": "leon-oviedo-gijon", "node": "leon"}]},
-    "15203": {"exits": ["bif-albacete"], "via": [{"line": "lav-madrid-valencia", "node": "bif-albacete"}, {"line": "lav-madrid-valladolid", "node": "madrid-chamartin"}, {"line": "lav-valladolid-leon", "node": "valladolid-campo-grande"}, {"line": "leon-oviedo-gijon", "node": "leon"}]},
-    "15211": {"exits": ["bif-albacete"], "via": [{"line": "lav-madrid-valencia", "node": "bif-albacete"}, {"line": "lav-madrid-valladolid", "node": "madrid-chamartin"}, {"line": "lav-valladolid-leon", "node": "valladolid-campo-grande"}, {"line": "leon-oviedo-gijon", "node": "leon"}]},
-    "15410": {"exits": ["bif-albacete"], "via": [{"line": "lav-madrid-valencia", "node": "bif-albacete"}, {"line": "lav-madrid-valladolid", "node": "madrid-chamartin"}, {"line": "lav-valladolid-leon", "node": "valladolid-campo-grande"}, {"line": "leon-oviedo-gijon", "node": "leon"}]},
-    "30200": {"exits": ["bif-albacete"], "via": [{"line": "lav-madrid-valencia", "node": "bif-albacete"}, {"line": "lav-madrid-valladolid", "node": "madrid-chamartin"}, {"line": "lav-olmedo-ourense", "node": "bif-medina"}]},
-    "22100": {"exits": ["bif-albacete"], "via": [{"line": "lav-madrid-valencia", "node": "bif-albacete"}, {"line": "lav-madrid-valladolid", "node": "madrid-chamartin"}, {"line": "lav-olmedo-ourense", "node": "bif-medina"}]},
-    "03410": {"exits": ["monforte-del-cid-av"], "via": [{"line": "enlace-monforte-del-cid", "node": "monforte-del-cid-av"}, {"line": "lav-monforte-murcia", "node": "bif-vinalopo"}]},
-    "03412": {"exits": ["monforte-del-cid-av"], "via": [{"line": "enlace-monforte-del-cid", "node": "monforte-del-cid-av"}, {"line": "lav-monforte-murcia", "node": "bif-vinalopo"}]},
-    "62002": {"exits": ["monforte-del-cid-av"], "via": [{"line": "enlace-monforte-del-cid", "node": "monforte-del-cid-av"}, {"line": "lav-monforte-murcia", "node": "bif-vinalopo"}]},
-    "62001": {"exits": ["monforte-del-cid-av"], "via": [{"line": "enlace-monforte-del-cid", "node": "monforte-del-cid-av"}, {"line": "lav-monforte-murcia", "node": "bif-vinalopo"}]},
-    "61200": {"exits": ["monforte-del-cid-av"], "via": [{"line": "enlace-monforte-del-cid", "node": "monforte-del-cid-av"}, {"line": "lav-monforte-murcia", "node": "bif-vinalopo"}]}
+    "60600": {
+      "node": "albacete-los-llanos"
+    },
+    "03309": {
+      "node": "villena-av"
+    },
+    "60911": {
+      "node": "alicante-terminal"
+    },
+    "03208": {
+      "exits": [
+        "bif-albacete"
+      ],
+      "via": {
+        "line": "lav-madrid-valencia",
+        "node": "bif-albacete"
+      }
+    },
+    "60000": {
+      "exits": [
+        "bif-albacete"
+      ],
+      "via": [
+        {
+          "line": "lav-madrid-valencia",
+          "node": "bif-albacete"
+        },
+        {
+          "line": "lav-madrid-sevilla",
+          "node": "bif-torrejon-de-velasco"
+        }
+      ]
+    },
+    "17000": {
+      "exits": [
+        "bif-albacete"
+      ],
+      "via": {
+        "line": "lav-madrid-valencia",
+        "node": "bif-albacete"
+      }
+    },
+    "92102": {
+      "exits": [
+        "bif-albacete"
+      ]
+    },
+    "08004": {
+      "exits": [
+        "bif-albacete"
+      ],
+      "via": [
+        {
+          "line": "lav-madrid-valencia",
+          "node": "bif-albacete"
+        },
+        {
+          "line": "lav-madrid-valladolid",
+          "node": "madrid-chamartin"
+        }
+      ]
+    },
+    "10600": {
+      "exits": [
+        "bif-albacete"
+      ],
+      "via": [
+        {
+          "line": "lav-madrid-valencia",
+          "node": "bif-albacete"
+        },
+        {
+          "line": "lav-madrid-valladolid",
+          "node": "madrid-chamartin"
+        }
+      ]
+    },
+    "11014": {
+      "exits": [
+        "bif-albacete"
+      ],
+      "via": [
+        {
+          "line": "lav-madrid-valencia",
+          "node": "bif-albacete"
+        },
+        {
+          "line": "lav-madrid-valladolid",
+          "node": "madrid-chamartin"
+        },
+        {
+          "line": "lav-valladolid-leon",
+          "node": "valladolid-campo-grande"
+        },
+        {
+          "line": "lav-venta-de-banos-burgos",
+          "node": "bif-venta-de-banos"
+        }
+      ]
+    },
+    "14100": {
+      "exits": [
+        "bif-albacete"
+      ],
+      "via": [
+        {
+          "line": "lav-madrid-valencia",
+          "node": "bif-albacete"
+        },
+        {
+          "line": "lav-madrid-valladolid",
+          "node": "madrid-chamartin"
+        },
+        {
+          "line": "lav-valladolid-leon",
+          "node": "valladolid-campo-grande"
+        }
+      ]
+    },
+    "14114": {
+      "exits": [
+        "bif-albacete"
+      ],
+      "via": [
+        {
+          "line": "lav-madrid-valencia",
+          "node": "bif-albacete"
+        },
+        {
+          "line": "lav-madrid-valladolid",
+          "node": "madrid-chamartin"
+        },
+        {
+          "line": "lav-valladolid-leon",
+          "node": "valladolid-campo-grande"
+        },
+        {
+          "line": "enlace-cambiador-villamuriel",
+          "node": "bif-cambiador-villamuriel"
+        },
+        {
+          "line": "ramal-magaz",
+          "node": "bif-villamuriel-de-cerrato"
+        },
+        {
+          "line": "venta-de-banos-palencia",
+          "node": "aguja-villalobon"
+        },
+        {
+          "line": "palencia-santander",
+          "node": "palencia"
+        }
+      ]
+    },
+    "14202": {
+      "exits": [
+        "bif-albacete"
+      ],
+      "via": [
+        {
+          "line": "lav-madrid-valencia",
+          "node": "bif-albacete"
+        },
+        {
+          "line": "lav-madrid-valladolid",
+          "node": "madrid-chamartin"
+        },
+        {
+          "line": "lav-valladolid-leon",
+          "node": "valladolid-campo-grande"
+        },
+        {
+          "line": "enlace-cambiador-villamuriel",
+          "node": "bif-cambiador-villamuriel"
+        },
+        {
+          "line": "ramal-magaz",
+          "node": "bif-villamuriel-de-cerrato"
+        },
+        {
+          "line": "venta-de-banos-palencia",
+          "node": "aguja-villalobon"
+        },
+        {
+          "line": "palencia-santander",
+          "node": "palencia"
+        }
+      ]
+    },
+    "14213": {
+      "exits": [
+        "bif-albacete"
+      ],
+      "via": [
+        {
+          "line": "lav-madrid-valencia",
+          "node": "bif-albacete"
+        },
+        {
+          "line": "lav-madrid-valladolid",
+          "node": "madrid-chamartin"
+        },
+        {
+          "line": "lav-valladolid-leon",
+          "node": "valladolid-campo-grande"
+        },
+        {
+          "line": "enlace-cambiador-villamuriel",
+          "node": "bif-cambiador-villamuriel"
+        },
+        {
+          "line": "ramal-magaz",
+          "node": "bif-villamuriel-de-cerrato"
+        },
+        {
+          "line": "venta-de-banos-palencia",
+          "node": "aguja-villalobon"
+        },
+        {
+          "line": "palencia-santander",
+          "node": "palencia"
+        }
+      ]
+    },
+    "14223": {
+      "exits": [
+        "bif-albacete"
+      ],
+      "via": [
+        {
+          "line": "lav-madrid-valencia",
+          "node": "bif-albacete"
+        },
+        {
+          "line": "lav-madrid-valladolid",
+          "node": "madrid-chamartin"
+        },
+        {
+          "line": "lav-valladolid-leon",
+          "node": "valladolid-campo-grande"
+        },
+        {
+          "line": "enlace-cambiador-villamuriel",
+          "node": "bif-cambiador-villamuriel"
+        },
+        {
+          "line": "ramal-magaz",
+          "node": "bif-villamuriel-de-cerrato"
+        },
+        {
+          "line": "venta-de-banos-palencia",
+          "node": "aguja-villalobon"
+        },
+        {
+          "line": "palencia-santander",
+          "node": "palencia"
+        }
+      ]
+    },
+    "15100": {
+      "exits": [
+        "bif-albacete"
+      ],
+      "via": [
+        {
+          "line": "lav-madrid-valencia",
+          "node": "bif-albacete"
+        },
+        {
+          "line": "lav-madrid-valladolid",
+          "node": "madrid-chamartin"
+        },
+        {
+          "line": "lav-valladolid-leon",
+          "node": "valladolid-campo-grande"
+        }
+      ]
+    },
+    "15122": {
+      "exits": [
+        "bif-albacete"
+      ],
+      "via": [
+        {
+          "line": "lav-madrid-valencia",
+          "node": "bif-albacete"
+        },
+        {
+          "line": "lav-madrid-valladolid",
+          "node": "madrid-chamartin"
+        },
+        {
+          "line": "lav-valladolid-leon",
+          "node": "valladolid-campo-grande"
+        },
+        {
+          "line": "leon-oviedo-gijon",
+          "node": "leon"
+        }
+      ]
+    },
+    "15203": {
+      "exits": [
+        "bif-albacete"
+      ],
+      "via": [
+        {
+          "line": "lav-madrid-valencia",
+          "node": "bif-albacete"
+        },
+        {
+          "line": "lav-madrid-valladolid",
+          "node": "madrid-chamartin"
+        },
+        {
+          "line": "lav-valladolid-leon",
+          "node": "valladolid-campo-grande"
+        },
+        {
+          "line": "leon-oviedo-gijon",
+          "node": "leon"
+        }
+      ]
+    },
+    "15211": {
+      "exits": [
+        "bif-albacete"
+      ],
+      "via": [
+        {
+          "line": "lav-madrid-valencia",
+          "node": "bif-albacete"
+        },
+        {
+          "line": "lav-madrid-valladolid",
+          "node": "madrid-chamartin"
+        },
+        {
+          "line": "lav-valladolid-leon",
+          "node": "valladolid-campo-grande"
+        },
+        {
+          "line": "leon-oviedo-gijon",
+          "node": "leon"
+        }
+      ]
+    },
+    "15410": {
+      "exits": [
+        "bif-albacete"
+      ],
+      "via": [
+        {
+          "line": "lav-madrid-valencia",
+          "node": "bif-albacete"
+        },
+        {
+          "line": "lav-madrid-valladolid",
+          "node": "madrid-chamartin"
+        },
+        {
+          "line": "lav-valladolid-leon",
+          "node": "valladolid-campo-grande"
+        },
+        {
+          "line": "leon-oviedo-gijon",
+          "node": "leon"
+        }
+      ]
+    },
+    "30200": {
+      "exits": [
+        "bif-albacete"
+      ],
+      "via": [
+        {
+          "line": "lav-madrid-valencia",
+          "node": "bif-albacete"
+        },
+        {
+          "line": "lav-madrid-valladolid",
+          "node": "madrid-chamartin"
+        },
+        {
+          "line": "lav-olmedo-ourense",
+          "node": "bif-medina"
+        }
+      ]
+    },
+    "22100": {
+      "exits": [
+        "bif-albacete"
+      ],
+      "via": [
+        {
+          "line": "lav-madrid-valencia",
+          "node": "bif-albacete"
+        },
+        {
+          "line": "lav-madrid-valladolid",
+          "node": "madrid-chamartin"
+        },
+        {
+          "line": "lav-olmedo-ourense",
+          "node": "bif-medina"
+        }
+      ]
+    },
+    "03410": {
+      "exits": [
+        "monforte-del-cid-av"
+      ],
+      "via": [
+        {
+          "line": "enlace-monforte-del-cid",
+          "node": "monforte-del-cid-av"
+        },
+        {
+          "line": "lav-monforte-murcia",
+          "node": "bif-vinalopo"
+        }
+      ]
+    },
+    "03412": {
+      "exits": [
+        "monforte-del-cid-av"
+      ],
+      "via": [
+        {
+          "line": "enlace-monforte-del-cid",
+          "node": "monforte-del-cid-av"
+        },
+        {
+          "line": "lav-monforte-murcia",
+          "node": "bif-vinalopo"
+        }
+      ]
+    },
+    "62002": {
+      "exits": [
+        "monforte-del-cid-av"
+      ],
+      "via": [
+        {
+          "line": "enlace-monforte-del-cid",
+          "node": "monforte-del-cid-av"
+        },
+        {
+          "line": "lav-monforte-murcia",
+          "node": "bif-vinalopo"
+        }
+      ]
+    },
+    "62001": {
+      "exits": [
+        "monforte-del-cid-av"
+      ],
+      "via": [
+        {
+          "line": "enlace-monforte-del-cid",
+          "node": "monforte-del-cid-av"
+        },
+        {
+          "line": "lav-monforte-murcia",
+          "node": "bif-vinalopo"
+        }
+      ]
+    },
+    "61200": {
+      "exits": [
+        "monforte-del-cid-av"
+      ],
+      "via": [
+        {
+          "line": "enlace-monforte-del-cid",
+          "node": "monforte-del-cid-av"
+        },
+        {
+          "line": "lav-monforte-murcia",
+          "node": "bif-vinalopo"
+        }
+      ]
+    }
   },
   "corridor_filter": {
     "description": "Se importan los viajes del GTFS que paran en alguna estación de la línea y, además, en Villena Alta Velocidad, en Elche AV o en Cuenca-Fernando Zóbel: estaciones de alta velocidad a las que no llega ningún tren convencional. Así entran los trenes de alta velocidad de Madrid a Albacete, Alicante y Murcia y los Avant de Alicante a Murcia, y quedan fuera los trenes convencionales que paran en Albacete y en Alicante. Los que la recorren sin parar en ninguna de esas tres entran por las reglas de recorrido.",
-    "any_of_stop_ids": ["03309", "03410", "03208"],
+    "any_of_stop_ids": [
+      "03309",
+      "03410",
+      "03208"
+    ],
     "min_node_stops": 1
   },
   "route_overrides": [
-    {"id": "albacete-elche-sin-alicante", "description": "Trenes que van de Albacete a Elche AV sin entrar en Alicante: dejan la línea en la bifurcación de Murcia, así que para estos viajes las paradas de la línea de Murcia son salidas por esa bifurcación y no por Monforte del Cid.", "consecutive_stop_ids": ["60600", "03410"], "stop_mappings": {"03410": {"exits": ["bif-murcia"], "via": {"line": "lav-monforte-murcia", "node": "bif-murcia"}}, "03412": {"exits": ["bif-murcia"], "via": {"line": "lav-monforte-murcia", "node": "bif-murcia"}}, "62002": {"exits": ["bif-murcia"], "via": {"line": "lav-monforte-murcia", "node": "bif-murcia"}}, "62001": {"exits": ["bif-murcia"], "via": {"line": "lav-monforte-murcia", "node": "bif-murcia"}}, "61200": {"exits": ["bif-murcia"], "via": {"line": "lav-monforte-murcia", "node": "bif-murcia"}}}},
-    {"id": "madrid-albacete-sin-cuenca", "description": "Trenes entre Madrid-Chamartín y Albacete sin parada en Cuenca: llegan por la línea de Valencia y recorren esta desde la bifurcación de Albacete.", "consecutive_stop_ids": ["17000", "60600"], "from_stop_id": "17000"},
-    {"id": "madrid-alicante-sin-parada", "description": "Trenes entre Madrid-Chamartín y Alicante sin parada intermedia: recorren la línea entera sin parar en Albacete ni en Villena.", "consecutive_stop_ids": ["17000", "60911"], "from_stop_id": "17000"},
-    {"id": "madrid-elche-sin-parada", "description": "Trenes entre Madrid-Chamartín y Murcia sin parada hasta Elche AV: recorren la línea de la bifurcación de Albacete a la de Murcia sin parar en ella ni entrar en Alicante. Para estos viajes las paradas de la línea de Murcia son salidas por la bifurcación de Murcia y no por Monforte del Cid.", "consecutive_stop_ids": ["17000", "03410"], "from_stop_id": "17000", "stop_mappings": {"03410": {"exits": ["bif-murcia"], "via": {"line": "lav-monforte-murcia", "node": "bif-murcia"}}, "03412": {"exits": ["bif-murcia"], "via": {"line": "lav-monforte-murcia", "node": "bif-murcia"}}, "62002": {"exits": ["bif-murcia"], "via": {"line": "lav-monforte-murcia", "node": "bif-murcia"}}, "62001": {"exits": ["bif-murcia"], "via": {"line": "lav-monforte-murcia", "node": "bif-murcia"}}, "61200": {"exits": ["bif-murcia"], "via": {"line": "lav-monforte-murcia", "node": "bif-murcia"}}}},
-    {"id": "madrid-murcia-sin-parada", "description": "Trenes entre Madrid-Puerta de Atocha y Murcia sin ninguna parada intermedia: recorren la línea de la bifurcación de Albacete a la de Murcia sin parar en ella ni entrar en Alicante, y siguen por la línea de Monforte del Cid a Murcia.", "consecutive_stop_ids": ["60000", "61200"], "stop_mappings": {"61200": {"exits": ["bif-murcia"], "via": {"line": "lav-monforte-murcia", "node": "bif-murcia"}}}}
+    {
+      "id": "albacete-elche-sin-alicante",
+      "description": "Trenes que van de Albacete a Elche AV sin entrar en Alicante: dejan la línea en la bifurcación de Murcia, así que para estos viajes las paradas de la línea de Murcia son salidas por esa bifurcación y no por Monforte del Cid.",
+      "consecutive_stop_ids": [
+        "60600",
+        "03410"
+      ],
+      "stop_mappings": {
+        "03410": {
+          "exits": [
+            "bif-murcia"
+          ],
+          "via": {
+            "line": "lav-monforte-murcia",
+            "node": "bif-murcia"
+          }
+        },
+        "03412": {
+          "exits": [
+            "bif-murcia"
+          ],
+          "via": {
+            "line": "lav-monforte-murcia",
+            "node": "bif-murcia"
+          }
+        },
+        "62002": {
+          "exits": [
+            "bif-murcia"
+          ],
+          "via": {
+            "line": "lav-monforte-murcia",
+            "node": "bif-murcia"
+          }
+        },
+        "62001": {
+          "exits": [
+            "bif-murcia"
+          ],
+          "via": {
+            "line": "lav-monforte-murcia",
+            "node": "bif-murcia"
+          }
+        },
+        "61200": {
+          "exits": [
+            "bif-murcia"
+          ],
+          "via": {
+            "line": "lav-monforte-murcia",
+            "node": "bif-murcia"
+          }
+        }
+      }
+    },
+    {
+      "id": "madrid-albacete-sin-cuenca",
+      "description": "Trenes entre Madrid-Chamartín y Albacete sin parada en Cuenca: llegan por la línea de Valencia y recorren esta desde la bifurcación de Albacete.",
+      "consecutive_stop_ids": [
+        "17000",
+        "60600"
+      ],
+      "from_stop_id": "17000"
+    },
+    {
+      "id": "madrid-alicante-sin-parada",
+      "description": "Trenes entre Madrid-Chamartín y Alicante sin parada intermedia: recorren la línea entera sin parar en Albacete ni en Villena.",
+      "consecutive_stop_ids": [
+        "17000",
+        "60911"
+      ],
+      "from_stop_id": "17000"
+    },
+    {
+      "id": "madrid-elche-sin-parada",
+      "description": "Trenes entre Madrid-Chamartín y Murcia sin parada hasta Elche AV: recorren la línea de la bifurcación de Albacete a la de Murcia sin parar en ella ni entrar en Alicante. Para estos viajes las paradas de la línea de Murcia son salidas por la bifurcación de Murcia y no por Monforte del Cid.",
+      "consecutive_stop_ids": [
+        "17000",
+        "03410"
+      ],
+      "from_stop_id": "17000",
+      "stop_mappings": {
+        "03410": {
+          "exits": [
+            "bif-murcia"
+          ],
+          "via": {
+            "line": "lav-monforte-murcia",
+            "node": "bif-murcia"
+          }
+        },
+        "03412": {
+          "exits": [
+            "bif-murcia"
+          ],
+          "via": {
+            "line": "lav-monforte-murcia",
+            "node": "bif-murcia"
+          }
+        },
+        "62002": {
+          "exits": [
+            "bif-murcia"
+          ],
+          "via": {
+            "line": "lav-monforte-murcia",
+            "node": "bif-murcia"
+          }
+        },
+        "62001": {
+          "exits": [
+            "bif-murcia"
+          ],
+          "via": {
+            "line": "lav-monforte-murcia",
+            "node": "bif-murcia"
+          }
+        },
+        "61200": {
+          "exits": [
+            "bif-murcia"
+          ],
+          "via": {
+            "line": "lav-monforte-murcia",
+            "node": "bif-murcia"
+          }
+        }
+      }
+    },
+    {
+      "id": "madrid-murcia-sin-parada",
+      "description": "Trenes entre Madrid-Puerta de Atocha y Murcia sin ninguna parada intermedia: recorren la línea de la bifurcación de Albacete a la de Murcia sin parar en ella ni entrar en Alicante, y siguen por la línea de Monforte del Cid a Murcia.",
+      "consecutive_stop_ids": [
+        "60000",
+        "61200"
+      ],
+      "stop_mappings": {
+        "61200": {
+          "exits": [
+            "bif-murcia"
+          ],
+          "via": {
+            "line": "lav-monforte-murcia",
+            "node": "bif-murcia"
+          }
+        }
+      }
+    }
   ]
 }

@@ -312,11 +312,11 @@ test.describe('Comparador de recorridos: la vista', () => {
   test('los recorridos se nombran por ciudades y estaciones, nunca por bifurcaciones', async ({ page }) => {
     await page.goto('/recorridos/madrid-chamartin/bilbao-abando')
     const titulos = page.locator('.recorrido-titulo')
-    // Las dos alternativas por Medina y Valladolid ya no necesitan llegar a Ávila.
+    // Dos caminos por el cambiador comparten solo parte del ramal de Magaz.
     await expect(titulos).toHaveCount(3)
     await expect(titulos.nth(0)).toHaveText('Por Segovia, Burgos y Miranda de Ebro y la alta velocidad')
-    await expect(titulos.nth(1)).toHaveText('Por Campillo y Medina del Campo')
-    await expect(titulos.nth(2)).toHaveText('Por el ramal de Magaz')
+    await expect(titulos.nth(1)).toHaveText('Por el ramal de Magaz')
+    await expect(titulos.nth(2)).toHaveText('Por Palencia y Venta de Baños')
     await expect(titulos.nth(0)).toBeVisible()
     await expect(titulos.nth(1)).toBeVisible()
     await expect(titulos.nth(2)).toBeVisible()

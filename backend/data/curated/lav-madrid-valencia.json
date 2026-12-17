@@ -22,77 +22,320 @@
           "source_id": "osm-relation-13488129",
           "file": "raw/osm/relation_13488129_lav_chamartin_torrejon_de_velasco_2026-11-13.json",
           "relation_id": 13488129,
-          "from": [-3.6822622, 40.4720571],
-          "to": [-3.7495403, 40.2002795]
+          "from": [
+            -3.6822622,
+            40.4720571
+          ],
+          "to": [
+            -3.7495403,
+            40.2002795
+          ]
         },
         {
           "source_id": "osm-relation-11146316",
           "file": "raw/osm/relation_11146316_lav_madrid_valencia_2026-11-12.json",
           "relation_id": 11146316,
-          "from": [-3.7495403, 40.2002795],
-          "to": [-0.3812622, 39.459525]
+          "from": [
+            -3.7495403,
+            40.2002795
+          ],
+          "to": [
+            -0.3812622,
+            39.459525
+          ]
         }
       ]
     },
     "verification_source_id": "wikipedia-lav-madrid-levante"
   },
   "operators": [
-    {"id": "adif", "name": "Adif / Adif Alta Velocidad", "role": "administrador_infraestructura", "source_id": "adif-mapa-red"},
-    {"id": "renfe", "name": "Renfe Viajeros", "role": "operador", "source_id": "renfe-gtfs-av-ld-md"},
-    {"id": "ouigo", "name": "Ouigo España", "role": "operador", "source_id": "ouigo-gtfs-nap"},
-    {"id": "iryo", "name": "Iryo", "role": "operador", "source_id": "iryo-gtfs-no-oficial", "timetable": "no_oficial"}
+    {
+      "id": "adif",
+      "name": "Adif / Adif Alta Velocidad",
+      "role": "administrador_infraestructura",
+      "source_id": "adif-mapa-red"
+    },
+    {
+      "id": "renfe",
+      "name": "Renfe Viajeros",
+      "role": "operador",
+      "source_id": "renfe-gtfs-av-ld-md"
+    },
+    {
+      "id": "ouigo",
+      "name": "Ouigo España",
+      "role": "operador",
+      "source_id": "ouigo-gtfs-nap"
+    },
+    {
+      "id": "iryo",
+      "name": "Iryo",
+      "role": "operador",
+      "source_id": "iryo-gtfs-no-oficial",
+      "timetable": "no_oficial"
+    }
   ],
   "nodes": [
-    {"id": "madrid-chamartin", "name": "Madrid-Chamartín", "kind": "estacion", "adif_code": "17000", "position": {"lon": -3.6822622, "lat": 40.4720571}, "reference_pk_km": 0.0,
-     "description": "La estación del norte de Madrid. De aquí salen casi todos los trenes de alta velocidad a Valencia, Albacete, Alicante y Murcia. Hacia el norte salen los de Segovia, Valladolid, Galicia, Asturias, Cantabria y el País Vasco. Algunos llegan del norte y siguen hacia Levante por el túnel de ancho estándar. Pasan bajo Atocha sin parar. Los regionales de ancho ibérico cruzan Madrid por las vías de Recoletos y llegan a Atocha Cercanías. Los andenes de los dos anchos están separados. Desde el 1 de julio de 2022 los trenes de Valencia salen de aquí. El nombre completo de la estación es Madrid-Chamartín-Clara Campoamor.",
-     "details": {
-       "track_groups": {
-         "lav-madrid-valencia": "estandar",
-         "lav-madrid-valladolid": "estandar",
-         "madrid-avila-valladolid": "iberico",
-         "enlace-atocha-chamartin": "iberico",
-         "madrid-guadalajara": "iberico"
-       },
-       "track_groups_source_id": "adif-tramos-v68",
-       "track_groups_checked_on": "2026-12-17"
-     }},
-    {"id": "paso-bajo-atocha", "name": "Paso bajo Madrid-Puerta de Atocha", "kind": "referencia", "rank": "secundario", "position": {"km": 7.3}, "reference_pk_km": 7.3,
-     "description": "El túnel que cruza Madrid pasa aquí por debajo de las vías de la estación de Madrid-Puerta de Atocha. No tiene andén: los trenes de esta línea no paran en Atocha."},
-    {"id": "bif-torrejon-de-velasco", "name": "Bifurcación Torrejón de Velasco", "kind": "bifurcacion", "shared": true, "position": {"lon": -3.75006, "lat": 40.19457}},
-    {"id": "bif-blancales", "name": "Bifurcación Blancales", "kind": "bifurcacion", "rank": "secundario", "source_id": "adif-tramos-v68", "position": {"lon": -3.72344, "lat": 40.162168}, "reference_pk_km": 40.273,
-     "description": "Aquí se une a la línea un enlace corto que viene de la bifurcación Yeles, en la línea de Madrid a Sevilla. Por él pasan de una a otra, sin entrar en Madrid, los trenes de Valencia a Córdoba y Sevilla."},
-    {"id": "valdemoro-av", "name": "Valdemoro", "kind": "paet", "rank": "secundario", "position": {"km": 42.873}, "reference_pk_km": 42.49,
-     "description": "Puesto de adelantamiento y estacionamiento de trenes (PAET) en el término de Valdemoro (Madrid). No tiene servicio de viajeros: permite que un tren adelante a otro o espere en vía apartada."},
-    {"id": "villarrubia-de-santiago-av", "name": "Villarrubia de Santiago", "kind": "paet", "rank": "secundario", "position": {"km": 84.97}, "reference_pk_km": 84.587,
-     "description": "Puesto de adelantamiento y estacionamiento de trenes (PAET) en el término de Villarrubia de Santiago (Toledo). No tiene servicio de viajeros."},
-    {"id": "tarancon-av", "name": "Tarancón", "kind": "paet", "adif_code": "03205", "rank": "secundario", "position": {"lon": -2.9960902, "lat": 39.9771648}, "reference_pk_km": 118.59,
-     "description": "Puesto de adelantamiento y estacionamiento de trenes (PAET) junto a Tarancón (Cuenca). No tiene servicio de viajeros; la estación de Tarancón está en la línea convencional de Aranjuez a Cuenca."},
-    {"id": "horcajada", "name": "Horcajada", "kind": "paet", "rank": "secundario", "position": {"km": 165.143}, "reference_pk_km": 164.76,
-     "description": "Puesto de adelantamiento y estacionamiento de trenes (PAET) en el término de Horcajada de la Torre (Cuenca). No tiene servicio de viajeros."},
-    {"id": "cuenca-fernando-zobel", "name": "Cuenca-Fernando Zóbel", "kind": "estacion", "adif_code": "03208", "position": {"lon": -2.1436891, "lat": 40.0339646}, "reference_pk_km": 195.1,
-     "description": "La estación de alta velocidad de Cuenca, abierta en diciembre de 2010 a unos 5 km del centro. Paran en ella trenes de Madrid a Valencia y de Madrid a Albacete, Alicante y Murcia. Lleva el nombre del pintor Fernando Zóbel."},
-    {"id": "monteagudo-de-las-salinas", "name": "Monteagudo de las Salinas", "kind": "paet", "rank": "secundario", "position": {"km": 225.053}, "reference_pk_km": 224.67,
-     "description": "Puesto de adelantamiento y estacionamiento de trenes (PAET) en el término de Monteagudo de las Salinas (Cuenca). No tiene servicio de viajeros."},
-    {"id": "bif-albacete", "name": "Bifurcación Albacete", "kind": "bifurcacion", "position": {"km": 248.483}, "reference_pk_km": 248.1,
-     "description": "Punto donde se separan los dos caminos de Levante, cerca de Motilla del Palancar (Cuenca): la línea sigue hacia Valencia y de ella sale la de Albacete y Alicante, por la que van también los trenes de Murcia."},
-    {"id": "iniesta", "name": "Iniesta", "kind": "paet", "rank": "secundario", "position": {"km": 267.433}, "reference_pk_km": 267.05,
-     "description": "Puesto de adelantamiento y estacionamiento de trenes (PAET) en el término de Iniesta (Cuenca). No tiene servicio de viajeros."},
-    {"id": "requena-utiel", "name": "Requena-Utiel", "kind": "estacion", "adif_code": "03213", "position": {"lon": -1.1347266, "lat": 39.5217526}, "reference_pk_km": 327.45,
-     "description": "Estación abierta en 2010 para Requena y Utiel (Valencia). Además de trenes de Madrid, tiene trenes Avant que solo van y vuelven de Valencia."},
-    {"id": "siete-aguas-av", "name": "Siete Aguas", "kind": "paet", "rank": "secundario", "position": {"km": 345.503}, "reference_pk_km": 345.12,
-     "description": "Puesto de adelantamiento y estacionamiento de trenes (PAET) en el término de Siete Aguas (Valencia). No tiene servicio de viajeros en esta línea."},
-    {"id": "bif-jesus", "name": "Bifurcación Jesús", "kind": "bifurcacion", "rank": "secundario", "source_id": "osm-044-jesus", "position": {"lon": -0.3833536, "lat": 39.4505885}, "reference_pk_km": 396.3, "description": "Los AVE entre Madrid y Castellón pasan dos veces por esta bifurcación. Hacia Castellón entran primero en València-Joaquín Sorolla, cambian allí de sentido y a la vuelta toman el enlace hacia la costa."},
-    {"id": "valencia-joaquin-sorolla", "name": "València-Joaquín Sorolla", "kind": "estacion", "adif_code": "03216", "position": {"lon": -0.3812078, "lat": 39.4600472}, "reference_pk_km": 397.55,
-     "description": "Final de la alta velocidad de Madrid en Valencia: una estación término abierta en 2010 junto a la Estació del Nord, la de las líneas convencionales; un corredor peatonal las une desde junio de 2025. Los AVE de Madrid a Castellón cambian aquí de sentido. Vuelven a la bifurcación Jesús y toman el enlace hacia la costa."}
+    {
+      "id": "madrid-chamartin",
+      "name": "Madrid-Chamartín",
+      "kind": "estacion",
+      "adif_code": "17000",
+      "position": {
+        "lon": -3.6822622,
+        "lat": 40.4720571
+      },
+      "reference_pk_km": 0.0,
+      "description": "La estación del norte de Madrid. De aquí salen casi todos los trenes de alta velocidad a Valencia, Albacete, Alicante y Murcia. Hacia el norte salen los de Segovia, Valladolid, Galicia, Asturias, Cantabria y el País Vasco. Algunos llegan del norte y siguen hacia Levante por el túnel de ancho estándar. Pasan bajo Atocha sin parar. Los regionales de ancho ibérico cruzan Madrid por las vías de Recoletos y llegan a Atocha Cercanías. Los andenes de los dos anchos están separados. Desde el 1 de julio de 2022 los trenes de Valencia salen de aquí. El nombre completo de la estación es Madrid-Chamartín-Clara Campoamor.",
+      "details": {
+        "track_groups": {
+          "lav-madrid-valencia": "estandar",
+          "lav-madrid-valladolid": "estandar",
+          "madrid-avila-valladolid": "iberico",
+          "enlace-atocha-chamartin": "iberico",
+          "madrid-guadalajara": "iberico"
+        },
+        "track_groups_source_id": "adif-tramos-v68",
+        "track_groups_checked_on": "2026-12-17"
+      }
+    },
+    {
+      "id": "paso-bajo-atocha",
+      "name": "Paso bajo Madrid-Puerta de Atocha",
+      "kind": "referencia",
+      "rank": "secundario",
+      "position": {
+        "km": 7.3
+      },
+      "reference_pk_km": 7.3,
+      "description": "El túnel que cruza Madrid pasa aquí por debajo de las vías de la estación de Madrid-Puerta de Atocha. No tiene andén: los trenes de esta línea no paran en Atocha."
+    },
+    {
+      "id": "bif-torrejon-de-velasco",
+      "name": "Bifurcación Torrejón de Velasco",
+      "kind": "bifurcacion",
+      "shared": true,
+      "position": {
+        "lon": -3.75006,
+        "lat": 40.19457
+      }
+    },
+    {
+      "id": "bif-blancales",
+      "name": "Bifurcación Blancales",
+      "kind": "bifurcacion",
+      "rank": "secundario",
+      "source_id": "adif-tramos-v68",
+      "position": {
+        "lon": -3.72344,
+        "lat": 40.162168
+      },
+      "reference_pk_km": 40.273,
+      "description": "Aquí se une a la línea un enlace corto que viene de la bifurcación Yeles, en la línea de Madrid a Sevilla. Por él pasan de una a otra, sin entrar en Madrid, los trenes de Valencia a Córdoba y Sevilla."
+    },
+    {
+      "id": "valdemoro-av",
+      "name": "Valdemoro",
+      "kind": "paet",
+      "rank": "secundario",
+      "position": {
+        "km": 42.873
+      },
+      "reference_pk_km": 42.49,
+      "description": "Puesto de adelantamiento y estacionamiento de trenes (PAET) en el término de Valdemoro (Madrid). No tiene servicio de viajeros: permite que un tren adelante a otro o espere en vía apartada."
+    },
+    {
+      "id": "villarrubia-de-santiago-av",
+      "name": "Villarrubia de Santiago",
+      "kind": "paet",
+      "rank": "secundario",
+      "position": {
+        "km": 84.97
+      },
+      "reference_pk_km": 84.587,
+      "description": "Puesto de adelantamiento y estacionamiento de trenes (PAET) en el término de Villarrubia de Santiago (Toledo). No tiene servicio de viajeros."
+    },
+    {
+      "id": "tarancon-av",
+      "name": "Tarancón",
+      "kind": "paet",
+      "adif_code": "03205",
+      "rank": "secundario",
+      "position": {
+        "lon": -2.9960902,
+        "lat": 39.9771648
+      },
+      "reference_pk_km": 118.59,
+      "description": "Puesto de adelantamiento y estacionamiento de trenes (PAET) junto a Tarancón (Cuenca). No tiene servicio de viajeros; la estación de Tarancón está en la línea convencional de Aranjuez a Cuenca."
+    },
+    {
+      "id": "horcajada",
+      "name": "Horcajada",
+      "kind": "paet",
+      "rank": "secundario",
+      "position": {
+        "km": 165.143
+      },
+      "reference_pk_km": 164.76,
+      "description": "Puesto de adelantamiento y estacionamiento de trenes (PAET) en el término de Horcajada de la Torre (Cuenca). No tiene servicio de viajeros."
+    },
+    {
+      "id": "cuenca-fernando-zobel",
+      "name": "Cuenca-Fernando Zóbel",
+      "kind": "estacion",
+      "adif_code": "03208",
+      "position": {
+        "lon": -2.1436891,
+        "lat": 40.0339646
+      },
+      "reference_pk_km": 195.1,
+      "description": "La estación de alta velocidad de Cuenca, abierta en diciembre de 2010 a unos 5 km del centro. Paran en ella trenes de Madrid a Valencia y de Madrid a Albacete, Alicante y Murcia. Lleva el nombre del pintor Fernando Zóbel."
+    },
+    {
+      "id": "monteagudo-de-las-salinas",
+      "name": "Monteagudo de las Salinas",
+      "kind": "paet",
+      "rank": "secundario",
+      "position": {
+        "km": 225.053
+      },
+      "reference_pk_km": 224.67,
+      "description": "Puesto de adelantamiento y estacionamiento de trenes (PAET) en el término de Monteagudo de las Salinas (Cuenca). No tiene servicio de viajeros."
+    },
+    {
+      "id": "bif-albacete",
+      "name": "Bifurcación Albacete",
+      "kind": "bifurcacion",
+      "position": {
+        "km": 248.483
+      },
+      "reference_pk_km": 248.1,
+      "description": "Punto donde se separan los dos caminos de Levante, cerca de Motilla del Palancar (Cuenca): la línea sigue hacia Valencia y de ella sale la de Albacete y Alicante, por la que van también los trenes de Murcia."
+    },
+    {
+      "id": "iniesta",
+      "name": "Iniesta",
+      "kind": "paet",
+      "rank": "secundario",
+      "position": {
+        "km": 267.433
+      },
+      "reference_pk_km": 267.05,
+      "description": "Puesto de adelantamiento y estacionamiento de trenes (PAET) en el término de Iniesta (Cuenca). No tiene servicio de viajeros."
+    },
+    {
+      "id": "requena-utiel",
+      "name": "Requena-Utiel",
+      "kind": "estacion",
+      "adif_code": "03213",
+      "position": {
+        "lon": -1.1347266,
+        "lat": 39.5217526
+      },
+      "reference_pk_km": 327.45,
+      "description": "Estación abierta en 2010 para Requena y Utiel (Valencia). Además de trenes de Madrid, tiene trenes Avant que solo van y vuelven de Valencia."
+    },
+    {
+      "id": "siete-aguas-av",
+      "name": "Siete Aguas",
+      "kind": "paet",
+      "rank": "secundario",
+      "position": {
+        "km": 345.503
+      },
+      "reference_pk_km": 345.12,
+      "description": "Puesto de adelantamiento y estacionamiento de trenes (PAET) en el término de Siete Aguas (Valencia). No tiene servicio de viajeros en esta línea."
+    },
+    {
+      "id": "bif-jesus",
+      "name": "Bifurcación Jesús",
+      "kind": "bifurcacion",
+      "rank": "secundario",
+      "source_id": "osm-044-jesus",
+      "position": {
+        "lon": -0.3833536,
+        "lat": 39.4505885
+      },
+      "reference_pk_km": 396.3,
+      "description": "Los AVE entre Madrid y Castellón pasan dos veces por esta bifurcación. Hacia Castellón entran primero en València-Joaquín Sorolla, cambian allí de sentido y a la vuelta toman el enlace hacia la costa."
+    },
+    {
+      "id": "valencia-joaquin-sorolla",
+      "name": "València-Joaquín Sorolla",
+      "kind": "estacion",
+      "adif_code": "03216",
+      "position": {
+        "lon": -0.3812078,
+        "lat": 39.4600472
+      },
+      "reference_pk_km": 397.55,
+      "description": "Final de la alta velocidad de Madrid en Valencia: una estación término abierta en 2010 junto a la Estació del Nord, la de las líneas convencionales; un corredor peatonal las une desde junio de 2025. Los AVE de Madrid a Castellón cambian aquí de sentido. Vuelven a la bifurcación Jesús y toman el enlace hacia la costa."
+    }
   ],
   "attribute_sections": [
-    {"attribute": "proteccion_tren", "from_node": "madrid-chamartin", "to_node": "bif-torrejon-de-velasco", "value": "ertms_n1_asfa", "source_id": "adif-declaracion-red-2026-mapas", "checked_on": "2026-11-13", "note": "Mapa 4: junto a la línea que baja de Madrid hacia Torrejón de Velasco, el símbolo morado oscuro de «ERTMS N1» y el cuadrado amarillo de «ASFA - AV». Entre Chamartín y Atocha el mapa no dibuja un símbolo propio; Wikipedia dice nivel 1 de Madrid-Chamartín a Torrejón de Velasco."},
-    {"attribute": "bloqueo", "from_node": "madrid-chamartin", "to_node": "bif-torrejon-de-velasco", "value": "bca", "source_id": "adif-declaracion-red-2026-mapas", "checked_on": "2026-11-13", "note": "Mapa 4: trazo magenta y rótulo «BCA» entre Madrid-Chamartín y Madrid-Puerta de Atocha y en la línea que sigue hacia el sur."},
-    {"attribute": "mando", "from_node": "madrid-chamartin", "to_node": "bif-torrejon-de-velasco", "value": "sin_dato_publicado", "source_id": "adif-declaracion-red-2026-mapas", "checked_on": "2026-11-13", "note": "El mapa 4 solo dice «ctc» junto a los bloqueos automáticos; junto al BCA no dice nada del mando."},
-    {"attribute": "proteccion_tren", "from_node": "bif-torrejon-de-velasco", "to_node": "valencia-joaquin-sorolla", "value": "ertms_n1_asfa", "source_id": "adif-declaracion-red-2026-mapas", "checked_on": "2026-11-12", "note": "Mapa 4: junto a la línea, entre Aranjuez y Cuenca, entre Cuenca y la bifurcación de Albacete, antes de Requena-Utiel y a la entrada de Valencia, el símbolo morado oscuro de «ERTMS N1» (se comprobó el color con el de la leyenda) y el cuadrado amarillo de «ASFA - AV». Wikipedia dice que la línea tiene ERTMS de niveles 1 y 2; se declara lo que dibuja el mapa."},
-    {"attribute": "bloqueo", "from_node": "bif-torrejon-de-velasco", "to_node": "siete-aguas-av", "value": "bca", "source_id": "adif-declaracion-red-2026-mapas", "checked_on": "2026-11-12", "note": "Mapa 4: trazo magenta y rótulo «BCA» de Madrid a Cuenca, de Cuenca a la bifurcación de Albacete y de allí a Requena-Utiel y Buñol."},
-    {"attribute": "bloqueo", "from_node": "siete-aguas-av", "to_node": "valencia-joaquin-sorolla", "value": "bca_bsl", "source_id": "adif-declaracion-red-2026-mapas", "checked_on": "2026-11-12", "note": "Mapa 4: el trazo magenta de BCA sigue pasado Buñol y, a la entrada de Valencia, cambia al trazo rojo rotulado «BSL» («BSL Alta Velocidad» en la leyenda) hasta València-Joaquín Sorolla. El mapa es un esquema y no dice en qué punto cambia."},
-    {"attribute": "mando", "from_node": "bif-torrejon-de-velasco", "to_node": "valencia-joaquin-sorolla", "value": "sin_dato_publicado", "source_id": "adif-declaracion-red-2026-mapas", "checked_on": "2026-11-12", "note": "El mapa 4 solo dice «ctc» junto a los bloqueos automáticos; junto al BCA y al BSL no dice nada del mando."},
+    {
+      "attribute": "proteccion_tren",
+      "from_node": "madrid-chamartin",
+      "to_node": "bif-torrejon-de-velasco",
+      "value": "ertms_n1_asfa",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-11-13",
+      "note": "Mapa 4: junto a la línea que baja de Madrid hacia Torrejón de Velasco, el símbolo morado oscuro de «ERTMS N1» y el cuadrado amarillo de «ASFA - AV». Entre Chamartín y Atocha el mapa no dibuja un símbolo propio; Wikipedia dice nivel 1 de Madrid-Chamartín a Torrejón de Velasco."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "madrid-chamartin",
+      "to_node": "bif-torrejon-de-velasco",
+      "value": "bca",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-11-13",
+      "note": "Mapa 4: trazo magenta y rótulo «BCA» entre Madrid-Chamartín y Madrid-Puerta de Atocha y en la línea que sigue hacia el sur."
+    },
+    {
+      "attribute": "mando",
+      "from_node": "madrid-chamartin",
+      "to_node": "bif-torrejon-de-velasco",
+      "value": "sin_dato_publicado",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-11-13",
+      "note": "El mapa 4 solo dice «ctc» junto a los bloqueos automáticos; junto al BCA no dice nada del mando."
+    },
+    {
+      "attribute": "proteccion_tren",
+      "from_node": "bif-torrejon-de-velasco",
+      "to_node": "valencia-joaquin-sorolla",
+      "value": "ertms_n1_asfa",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-11-12",
+      "note": "Mapa 4: junto a la línea, entre Aranjuez y Cuenca, entre Cuenca y la bifurcación de Albacete, antes de Requena-Utiel y a la entrada de Valencia, el símbolo morado oscuro de «ERTMS N1» (se comprobó el color con el de la leyenda) y el cuadrado amarillo de «ASFA - AV». Wikipedia dice que la línea tiene ERTMS de niveles 1 y 2; se declara lo que dibuja el mapa."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "bif-torrejon-de-velasco",
+      "to_node": "siete-aguas-av",
+      "value": "bca",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-11-12",
+      "note": "Mapa 4: trazo magenta y rótulo «BCA» de Madrid a Cuenca, de Cuenca a la bifurcación de Albacete y de allí a Requena-Utiel y Buñol."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "siete-aguas-av",
+      "to_node": "valencia-joaquin-sorolla",
+      "value": "bca_bsl",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-11-12",
+      "note": "Mapa 4: el trazo magenta de BCA sigue pasado Buñol y, a la entrada de Valencia, cambia al trazo rojo rotulado «BSL» («BSL Alta Velocidad» en la leyenda) hasta València-Joaquín Sorolla. El mapa es un esquema y no dice en qué punto cambia."
+    },
+    {
+      "attribute": "mando",
+      "from_node": "bif-torrejon-de-velasco",
+      "to_node": "valencia-joaquin-sorolla",
+      "value": "sin_dato_publicado",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-11-12",
+      "note": "El mapa 4 solo dice «ctc» junto a los bloqueos automáticos; junto al BCA y al BSL no dice nada del mando."
+    },
     {
       "attribute": "tracks",
       "from_node": "madrid-chamartin",
@@ -105,72 +348,528 @@
   ],
   "connections": [],
   "stop_mappings": {
-    "03208": {"node": "cuenca-fernando-zobel"},
-    "03213": {"node": "requena-utiel"},
-    "03216": {"node": "valencia-joaquin-sorolla"},
-    "60000": {"exits": ["bif-torrejon-de-velasco"], "via": {"line": "lav-madrid-sevilla", "node": "bif-torrejon-de-velasco"}},
-    "17000": {"node": "madrid-chamartin"},
-    "92102": {"exits": ["bif-torrejon-de-velasco"]},
-    "08004": {"exits": ["madrid-chamartin"], "via": {"line": "lav-madrid-valladolid", "node": "madrid-chamartin"}},
-    "10600": {"exits": ["madrid-chamartin"], "via": {"line": "lav-madrid-valladolid", "node": "madrid-chamartin"}},
-    "11014": {"exits": ["madrid-chamartin"], "via": [{"line": "lav-madrid-valladolid", "node": "madrid-chamartin"}, {"line": "lav-valladolid-leon", "node": "valladolid-campo-grande"}, {"line": "lav-venta-de-banos-burgos", "node": "bif-venta-de-banos"}]},
-    "14100": {"exits": ["madrid-chamartin"], "via": [{"line": "lav-madrid-valladolid", "node": "madrid-chamartin"}, {"line": "lav-valladolid-leon", "node": "valladolid-campo-grande"}]},
-    "14114": {"exits": ["madrid-chamartin"], "via": [{"line": "lav-madrid-valladolid", "node": "madrid-chamartin"}, {"line": "lav-valladolid-leon", "node": "valladolid-campo-grande"}, {"line": "palencia-santander", "node": "palencia"}]},
-    "14202": {"exits": ["madrid-chamartin"], "via": [{"line": "lav-madrid-valladolid", "node": "madrid-chamartin"}, {"line": "lav-valladolid-leon", "node": "valladolid-campo-grande"}, {"line": "palencia-santander", "node": "palencia"}]},
-    "14213": {"exits": ["madrid-chamartin"], "via": [{"line": "lav-madrid-valladolid", "node": "madrid-chamartin"}, {"line": "lav-valladolid-leon", "node": "valladolid-campo-grande"}, {"line": "palencia-santander", "node": "palencia"}]},
-    "14223": {"exits": ["madrid-chamartin"], "via": [{"line": "lav-madrid-valladolid", "node": "madrid-chamartin"}, {"line": "lav-valladolid-leon", "node": "valladolid-campo-grande"}, {"line": "palencia-santander", "node": "palencia"}]},
-    "15100": {"exits": ["madrid-chamartin"], "via": [{"line": "lav-madrid-valladolid", "node": "madrid-chamartin"}, {"line": "lav-valladolid-leon", "node": "valladolid-campo-grande"}]},
-    "15122": {"exits": ["madrid-chamartin"], "via": [{"line": "lav-madrid-valladolid", "node": "madrid-chamartin"}, {"line": "lav-valladolid-leon", "node": "valladolid-campo-grande"}, {"line": "leon-oviedo-gijon", "node": "leon"}]},
-    "15203": {"exits": ["madrid-chamartin"], "via": [{"line": "lav-madrid-valladolid", "node": "madrid-chamartin"}, {"line": "lav-valladolid-leon", "node": "valladolid-campo-grande"}, {"line": "leon-oviedo-gijon", "node": "leon"}]},
-    "15211": {"exits": ["madrid-chamartin"], "via": [{"line": "lav-madrid-valladolid", "node": "madrid-chamartin"}, {"line": "lav-valladolid-leon", "node": "valladolid-campo-grande"}, {"line": "leon-oviedo-gijon", "node": "leon"}]},
-    "15410": {"exits": ["madrid-chamartin"], "via": [{"line": "lav-madrid-valladolid", "node": "madrid-chamartin"}, {"line": "lav-valladolid-leon", "node": "valladolid-campo-grande"}, {"line": "leon-oviedo-gijon", "node": "leon"}]},
-    "30200": {"exits": ["madrid-chamartin"], "via": [{"line": "lav-madrid-valladolid", "node": "madrid-chamartin"}, {"line": "lav-olmedo-ourense", "node": "bif-medina"}]},
-    "22100": {"exits": ["madrid-chamartin"], "via": [{"line": "lav-madrid-valladolid", "node": "madrid-chamartin"}, {"line": "lav-olmedo-ourense", "node": "bif-medina"}]},
-    "37200": {"exits": ["bif-blancales"], "via": [{"line": "enlace-blancales-yeles", "node": "bif-blancales"}, {"line": "lav-madrid-sevilla", "node": "bif-yeles"}]},
-    "37300": {"exits": ["bif-blancales"], "via": [{"line": "enlace-blancales-yeles", "node": "bif-blancales"}, {"line": "lav-madrid-sevilla", "node": "bif-yeles"}]},
-    "50500": {"exits": ["bif-blancales"], "via": [{"line": "enlace-blancales-yeles", "node": "bif-blancales"}, {"line": "lav-madrid-sevilla", "node": "bif-yeles"}]},
-    "51003": {"exits": ["bif-blancales"], "via": [{"line": "enlace-blancales-yeles", "node": "bif-blancales"}, {"line": "lav-madrid-sevilla", "node": "bif-yeles"}]},
-    "60600": {"exits": ["bif-albacete"], "via": {"line": "lav-albacete-alicante", "node": "bif-albacete"}},
-    "03309": {"exits": ["bif-albacete"], "via": {"line": "lav-albacete-alicante", "node": "bif-albacete"}},
-    "60911": {"exits": ["bif-albacete"], "via": {"line": "lav-albacete-alicante", "node": "bif-albacete"}},
-    "03410": {"exits": ["bif-albacete"], "via": [{"line": "lav-albacete-alicante", "node": "bif-albacete"}, {"line": "lav-monforte-murcia", "node": "bif-murcia"}]},
-    "62002": {"exits": ["bif-albacete"], "via": [{"line": "lav-albacete-alicante", "node": "bif-albacete"}, {"line": "lav-monforte-murcia", "node": "bif-murcia"}]},
-    "61200": {"exits": ["bif-albacete"], "via": [{"line": "lav-albacete-alicante", "node": "bif-albacete"}, {"line": "lav-monforte-murcia", "node": "bif-murcia"}]},
-    "65300": {"exits": ["bif-jesus"], "via": [{"line": "enlace-jesus-joaquin-sorolla", "node": "bif-jesus"}, {"line": "valencia-castello-tarragona", "node": "bif-joaquin-sorolla-uic"}]}
+    "03208": {
+      "node": "cuenca-fernando-zobel"
+    },
+    "03213": {
+      "node": "requena-utiel"
+    },
+    "03216": {
+      "node": "valencia-joaquin-sorolla"
+    },
+    "60000": {
+      "exits": [
+        "bif-torrejon-de-velasco"
+      ],
+      "via": {
+        "line": "lav-madrid-sevilla",
+        "node": "bif-torrejon-de-velasco"
+      }
+    },
+    "17000": {
+      "node": "madrid-chamartin"
+    },
+    "92102": {
+      "exits": [
+        "bif-torrejon-de-velasco"
+      ]
+    },
+    "08004": {
+      "exits": [
+        "madrid-chamartin"
+      ],
+      "via": {
+        "line": "lav-madrid-valladolid",
+        "node": "madrid-chamartin"
+      }
+    },
+    "10600": {
+      "exits": [
+        "madrid-chamartin"
+      ],
+      "via": {
+        "line": "lav-madrid-valladolid",
+        "node": "madrid-chamartin"
+      }
+    },
+    "11014": {
+      "exits": [
+        "madrid-chamartin"
+      ],
+      "via": [
+        {
+          "line": "lav-madrid-valladolid",
+          "node": "madrid-chamartin"
+        },
+        {
+          "line": "lav-valladolid-leon",
+          "node": "valladolid-campo-grande"
+        },
+        {
+          "line": "lav-venta-de-banos-burgos",
+          "node": "bif-venta-de-banos"
+        }
+      ]
+    },
+    "14100": {
+      "exits": [
+        "madrid-chamartin"
+      ],
+      "via": [
+        {
+          "line": "lav-madrid-valladolid",
+          "node": "madrid-chamartin"
+        },
+        {
+          "line": "lav-valladolid-leon",
+          "node": "valladolid-campo-grande"
+        }
+      ]
+    },
+    "14114": {
+      "exits": [
+        "madrid-chamartin"
+      ],
+      "via": [
+        {
+          "line": "lav-madrid-valladolid",
+          "node": "madrid-chamartin"
+        },
+        {
+          "line": "lav-valladolid-leon",
+          "node": "valladolid-campo-grande"
+        },
+        {
+          "line": "enlace-cambiador-villamuriel",
+          "node": "bif-cambiador-villamuriel"
+        },
+        {
+          "line": "ramal-magaz",
+          "node": "bif-villamuriel-de-cerrato"
+        },
+        {
+          "line": "venta-de-banos-palencia",
+          "node": "aguja-villalobon"
+        },
+        {
+          "line": "palencia-santander",
+          "node": "palencia"
+        }
+      ]
+    },
+    "14202": {
+      "exits": [
+        "madrid-chamartin"
+      ],
+      "via": [
+        {
+          "line": "lav-madrid-valladolid",
+          "node": "madrid-chamartin"
+        },
+        {
+          "line": "lav-valladolid-leon",
+          "node": "valladolid-campo-grande"
+        },
+        {
+          "line": "enlace-cambiador-villamuriel",
+          "node": "bif-cambiador-villamuriel"
+        },
+        {
+          "line": "ramal-magaz",
+          "node": "bif-villamuriel-de-cerrato"
+        },
+        {
+          "line": "venta-de-banos-palencia",
+          "node": "aguja-villalobon"
+        },
+        {
+          "line": "palencia-santander",
+          "node": "palencia"
+        }
+      ]
+    },
+    "14213": {
+      "exits": [
+        "madrid-chamartin"
+      ],
+      "via": [
+        {
+          "line": "lav-madrid-valladolid",
+          "node": "madrid-chamartin"
+        },
+        {
+          "line": "lav-valladolid-leon",
+          "node": "valladolid-campo-grande"
+        },
+        {
+          "line": "enlace-cambiador-villamuriel",
+          "node": "bif-cambiador-villamuriel"
+        },
+        {
+          "line": "ramal-magaz",
+          "node": "bif-villamuriel-de-cerrato"
+        },
+        {
+          "line": "venta-de-banos-palencia",
+          "node": "aguja-villalobon"
+        },
+        {
+          "line": "palencia-santander",
+          "node": "palencia"
+        }
+      ]
+    },
+    "14223": {
+      "exits": [
+        "madrid-chamartin"
+      ],
+      "via": [
+        {
+          "line": "lav-madrid-valladolid",
+          "node": "madrid-chamartin"
+        },
+        {
+          "line": "lav-valladolid-leon",
+          "node": "valladolid-campo-grande"
+        },
+        {
+          "line": "enlace-cambiador-villamuriel",
+          "node": "bif-cambiador-villamuriel"
+        },
+        {
+          "line": "ramal-magaz",
+          "node": "bif-villamuriel-de-cerrato"
+        },
+        {
+          "line": "venta-de-banos-palencia",
+          "node": "aguja-villalobon"
+        },
+        {
+          "line": "palencia-santander",
+          "node": "palencia"
+        }
+      ]
+    },
+    "15100": {
+      "exits": [
+        "madrid-chamartin"
+      ],
+      "via": [
+        {
+          "line": "lav-madrid-valladolid",
+          "node": "madrid-chamartin"
+        },
+        {
+          "line": "lav-valladolid-leon",
+          "node": "valladolid-campo-grande"
+        }
+      ]
+    },
+    "15122": {
+      "exits": [
+        "madrid-chamartin"
+      ],
+      "via": [
+        {
+          "line": "lav-madrid-valladolid",
+          "node": "madrid-chamartin"
+        },
+        {
+          "line": "lav-valladolid-leon",
+          "node": "valladolid-campo-grande"
+        },
+        {
+          "line": "leon-oviedo-gijon",
+          "node": "leon"
+        }
+      ]
+    },
+    "15203": {
+      "exits": [
+        "madrid-chamartin"
+      ],
+      "via": [
+        {
+          "line": "lav-madrid-valladolid",
+          "node": "madrid-chamartin"
+        },
+        {
+          "line": "lav-valladolid-leon",
+          "node": "valladolid-campo-grande"
+        },
+        {
+          "line": "leon-oviedo-gijon",
+          "node": "leon"
+        }
+      ]
+    },
+    "15211": {
+      "exits": [
+        "madrid-chamartin"
+      ],
+      "via": [
+        {
+          "line": "lav-madrid-valladolid",
+          "node": "madrid-chamartin"
+        },
+        {
+          "line": "lav-valladolid-leon",
+          "node": "valladolid-campo-grande"
+        },
+        {
+          "line": "leon-oviedo-gijon",
+          "node": "leon"
+        }
+      ]
+    },
+    "15410": {
+      "exits": [
+        "madrid-chamartin"
+      ],
+      "via": [
+        {
+          "line": "lav-madrid-valladolid",
+          "node": "madrid-chamartin"
+        },
+        {
+          "line": "lav-valladolid-leon",
+          "node": "valladolid-campo-grande"
+        },
+        {
+          "line": "leon-oviedo-gijon",
+          "node": "leon"
+        }
+      ]
+    },
+    "30200": {
+      "exits": [
+        "madrid-chamartin"
+      ],
+      "via": [
+        {
+          "line": "lav-madrid-valladolid",
+          "node": "madrid-chamartin"
+        },
+        {
+          "line": "lav-olmedo-ourense",
+          "node": "bif-medina"
+        }
+      ]
+    },
+    "22100": {
+      "exits": [
+        "madrid-chamartin"
+      ],
+      "via": [
+        {
+          "line": "lav-madrid-valladolid",
+          "node": "madrid-chamartin"
+        },
+        {
+          "line": "lav-olmedo-ourense",
+          "node": "bif-medina"
+        }
+      ]
+    },
+    "37200": {
+      "exits": [
+        "bif-blancales"
+      ],
+      "via": [
+        {
+          "line": "enlace-blancales-yeles",
+          "node": "bif-blancales"
+        },
+        {
+          "line": "lav-madrid-sevilla",
+          "node": "bif-yeles"
+        }
+      ]
+    },
+    "37300": {
+      "exits": [
+        "bif-blancales"
+      ],
+      "via": [
+        {
+          "line": "enlace-blancales-yeles",
+          "node": "bif-blancales"
+        },
+        {
+          "line": "lav-madrid-sevilla",
+          "node": "bif-yeles"
+        }
+      ]
+    },
+    "50500": {
+      "exits": [
+        "bif-blancales"
+      ],
+      "via": [
+        {
+          "line": "enlace-blancales-yeles",
+          "node": "bif-blancales"
+        },
+        {
+          "line": "lav-madrid-sevilla",
+          "node": "bif-yeles"
+        }
+      ]
+    },
+    "51003": {
+      "exits": [
+        "bif-blancales"
+      ],
+      "via": [
+        {
+          "line": "enlace-blancales-yeles",
+          "node": "bif-blancales"
+        },
+        {
+          "line": "lav-madrid-sevilla",
+          "node": "bif-yeles"
+        }
+      ]
+    },
+    "60600": {
+      "exits": [
+        "bif-albacete"
+      ],
+      "via": {
+        "line": "lav-albacete-alicante",
+        "node": "bif-albacete"
+      }
+    },
+    "03309": {
+      "exits": [
+        "bif-albacete"
+      ],
+      "via": {
+        "line": "lav-albacete-alicante",
+        "node": "bif-albacete"
+      }
+    },
+    "60911": {
+      "exits": [
+        "bif-albacete"
+      ],
+      "via": {
+        "line": "lav-albacete-alicante",
+        "node": "bif-albacete"
+      }
+    },
+    "03410": {
+      "exits": [
+        "bif-albacete"
+      ],
+      "via": [
+        {
+          "line": "lav-albacete-alicante",
+          "node": "bif-albacete"
+        },
+        {
+          "line": "lav-monforte-murcia",
+          "node": "bif-murcia"
+        }
+      ]
+    },
+    "62002": {
+      "exits": [
+        "bif-albacete"
+      ],
+      "via": [
+        {
+          "line": "lav-albacete-alicante",
+          "node": "bif-albacete"
+        },
+        {
+          "line": "lav-monforte-murcia",
+          "node": "bif-murcia"
+        }
+      ]
+    },
+    "61200": {
+      "exits": [
+        "bif-albacete"
+      ],
+      "via": [
+        {
+          "line": "lav-albacete-alicante",
+          "node": "bif-albacete"
+        },
+        {
+          "line": "lav-monforte-murcia",
+          "node": "bif-murcia"
+        }
+      ]
+    },
+    "65300": {
+      "exits": [
+        "bif-jesus"
+      ],
+      "via": [
+        {
+          "line": "enlace-jesus-joaquin-sorolla",
+          "node": "bif-jesus"
+        },
+        {
+          "line": "valencia-castello-tarragona",
+          "node": "bif-joaquin-sorolla-uic"
+        }
+      ]
+    }
   },
   "corridor_filter": {
     "description": "Se importan los viajes del GTFS que paran en Cuenca-Fernando Zóbel o en Requena-Utiel, estaciones a las que solo se llega por esta línea (Madrid-Chamartín no sirve de filtro: paran en ella también los trenes del norte y los convencionales): los trenes de Madrid a Valencia, los de Madrid a Albacete, Alicante y Murcia, que la dejan en la bifurcación de Albacete, los Avant de Requena-Utiel a Valencia y los de Valencia a Sevilla. Los que la recorren sin parar en ninguna de las dos entran por las reglas de recorrido. Quedan fuera los trenes que solo tocan València-Joaquín Sorolla hacia Castelló.",
-    "any_of_stop_ids": ["03208", "03213"]
+    "any_of_stop_ids": [
+      "03208",
+      "03213"
+    ]
   },
   "route_overrides": [
     {
       "id": "madrid-valencia-sin-parada",
       "description": "Trenes de Madrid-Chamartín a Valencia sin parada intermedia: recorren la línea entera, de Madrid-Chamartín a València-Joaquín Sorolla, sin parar en Cuenca ni en Requena-Utiel.",
-      "consecutive_stop_ids": ["17000", "03216"],
+      "consecutive_stop_ids": [
+        "17000",
+        "03216"
+      ],
       "from_stop_id": "17000"
     },
     {
       "id": "madrid-albacete-sin-parada",
       "description": "Trenes de Madrid-Chamartín a Albacete sin parada en Cuenca: recorren la línea de Madrid-Chamartín a la bifurcación de Albacete sin parar en Cuenca.",
-      "consecutive_stop_ids": ["17000", "60600"],
+      "consecutive_stop_ids": [
+        "17000",
+        "60600"
+      ],
       "from_stop_id": "17000"
     },
     {
       "id": "madrid-alicante-sin-parada",
       "description": "Trenes de Madrid-Chamartín a Alicante sin parada en Cuenca ni en Albacete: recorren la línea de Madrid-Chamartín a la bifurcación de Albacete sin parar en Cuenca.",
-      "consecutive_stop_ids": ["17000", "60911"],
+      "consecutive_stop_ids": [
+        "17000",
+        "60911"
+      ],
       "from_stop_id": "17000"
     },
     {
       "id": "madrid-elche-sin-parada",
       "description": "Trenes de Madrid-Chamartín a Murcia sin parada hasta Elche AV: recorren la línea de Madrid-Chamartín a la bifurcación de Albacete sin parar en Cuenca, y siguen por la línea de Albacete a Alicante hasta la bifurcación de Murcia, donde empieza la de Monforte del Cid a Murcia.",
-      "consecutive_stop_ids": ["17000", "03410"],
+      "consecutive_stop_ids": [
+        "17000",
+        "03410"
+      ],
       "from_stop_id": "17000"
     },
     {
       "id": "madrid-murcia-sin-parada",
       "description": "Trenes de Madrid-Puerta de Atocha a Murcia sin ninguna parada intermedia: recorren la línea sin parar en ella, de la bifurcación de Torrejón de Velasco a la de Albacete, y siguen por las líneas de Albacete a Alicante y de Monforte del Cid a Murcia. Por esta línea se resuelven desde Madrid-Puerta de Atocha.",
-      "consecutive_stop_ids": ["60000", "61200"],
+      "consecutive_stop_ids": [
+        "60000",
+        "61200"
+      ],
       "from_stop_id": "60000"
     }
   ]

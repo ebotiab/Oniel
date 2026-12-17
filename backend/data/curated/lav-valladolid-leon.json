@@ -98,6 +98,30 @@
       "description": "Punto cercano a Venta de Baños (Palencia) donde la alta velocidad se divide: a la izquierda sigue la línea de Palencia y León, y a la derecha sale la de Burgos, por la que siguen los trenes de Madrid a Burgos y al País Vasco. No hay estación."
     },
     {
+      "id": "aguja-soto-cerrato",
+      "name": "Aguja de Soto de Cerrato",
+      "kind": "bifurcacion",
+      "position": {
+        "lon": -4.4771812,
+        "lat": 41.9619892
+      },
+      "source_id": "osm-relation-5546933",
+      "rank": "secundario",
+      "description": "Aquí se incorpora la vía que llega de la línea de Burgos por el ramal de Soto de Cerrato."
+    },
+    {
+      "id": "bif-cambiador-villamuriel",
+      "name": "Bifurcación del cambiador de Villamuriel",
+      "kind": "bifurcacion",
+      "position": {
+        "lon": -4.481312,
+        "lat": 41.9671616
+      },
+      "source_id": "osm-cambiador-villamuriel-687462794",
+      "rank": "secundario",
+      "description": "La vía del cambiador sale de la línea de alta velocidad para alcanzar Palencia por la línea convencional. La toman los trenes que van a Santander."
+    },
+    {
       "id": "bif-cerrato",
       "name": "Bifurcación Cerrato",
       "kind": "bifurcacion",
@@ -107,7 +131,7 @@
         "lat": 41.9680494
       },
       "reference_pk_km": 223.53,
-      "description": "Punto donde la línea pasa de dos vías a una, poco antes de Palencia. Algo menos de un kilómetro antes se le une el ramal que viene de la línea de Burgos, desde la bifurcación Soto de Cerrato, por el que llegan los trenes de Barcelona y el País Vasco a Palencia, León y Galicia sin pasar por Valladolid ni por Venta de Baños."
+      "description": "La línea de alta velocidad pasa aquí de dos vías a una hacia Palencia. En sentido contrario empieza el tramo de doble vía hacia Venta de Baños."
     },
     {
       "id": "palencia",
@@ -124,7 +148,7 @@
         "track_groups": {
           "lav-valladolid-leon": "estandar",
           "venta-de-banos-palencia": "iberico",
-          "palencia-santander": "iberico estandar",
+          "palencia-santander": "iberico",
           "palencia-leon": "iberico"
         },
         "track_groups_source_id": "adif-tramos-v68",
@@ -495,9 +519,21 @@
     },
     "14114": {
       "exits": [
-        "palencia"
+        "bif-cambiador-villamuriel"
       ],
       "via": [
+        {
+          "line": "enlace-cambiador-villamuriel",
+          "node": "bif-cambiador-villamuriel"
+        },
+        {
+          "line": "ramal-magaz",
+          "node": "bif-villamuriel-de-cerrato"
+        },
+        {
+          "line": "venta-de-banos-palencia",
+          "node": "aguja-villalobon"
+        },
         {
           "line": "palencia-santander",
           "node": "palencia"
@@ -506,9 +542,21 @@
     },
     "14202": {
       "exits": [
-        "palencia"
+        "bif-cambiador-villamuriel"
       ],
       "via": [
+        {
+          "line": "enlace-cambiador-villamuriel",
+          "node": "bif-cambiador-villamuriel"
+        },
+        {
+          "line": "ramal-magaz",
+          "node": "bif-villamuriel-de-cerrato"
+        },
+        {
+          "line": "venta-de-banos-palencia",
+          "node": "aguja-villalobon"
+        },
         {
           "line": "palencia-santander",
           "node": "palencia"
@@ -517,9 +565,21 @@
     },
     "14213": {
       "exits": [
-        "palencia"
+        "bif-cambiador-villamuriel"
       ],
       "via": [
+        {
+          "line": "enlace-cambiador-villamuriel",
+          "node": "bif-cambiador-villamuriel"
+        },
+        {
+          "line": "ramal-magaz",
+          "node": "bif-villamuriel-de-cerrato"
+        },
+        {
+          "line": "venta-de-banos-palencia",
+          "node": "aguja-villalobon"
+        },
         {
           "line": "palencia-santander",
           "node": "palencia"
@@ -528,9 +588,21 @@
     },
     "14223": {
       "exits": [
-        "palencia"
+        "bif-cambiador-villamuriel"
       ],
       "via": [
+        {
+          "line": "enlace-cambiador-villamuriel",
+          "node": "bif-cambiador-villamuriel"
+        },
+        {
+          "line": "ramal-magaz",
+          "node": "bif-villamuriel-de-cerrato"
+        },
+        {
+          "line": "venta-de-banos-palencia",
+          "node": "aguja-villalobon"
+        },
         {
           "line": "palencia-santander",
           "node": "palencia"
@@ -878,12 +950,12 @@
       "stop_mappings": {
         "11014": {
           "exits": [
-            "bif-cerrato"
+            "aguja-soto-cerrato"
           ],
           "via": [
             {
               "line": "enlace-soto-de-cerrato",
-              "node": "bif-cerrato"
+              "node": "aguja-soto-cerrato"
             },
             {
               "line": "lav-venta-de-banos-burgos",
@@ -901,6 +973,68 @@
         "15100"
       ],
       "from_stop_id": "17000"
+    },
+    {
+      "id": "villamuriel-aguilar",
+      "description": "Trenes entre Valladolid y Santander que paran en Palencia sin detenerse en Venta de Baños. El cambio de ancho se hace al sur de Palencia.",
+      "consecutive_stop_ids": [
+        "10600",
+        "14100",
+        "14114"
+      ],
+      "stop_mappings": {
+        "14100": {
+          "exits": [
+            "bif-cambiador-villamuriel"
+          ],
+          "via": [
+            {
+              "line": "enlace-cambiador-villamuriel",
+              "node": "bif-cambiador-villamuriel"
+            },
+            {
+              "line": "ramal-magaz",
+              "node": "bif-villamuriel-de-cerrato"
+            },
+            {
+              "line": "venta-de-banos-palencia",
+              "node": "aguja-villalobon"
+            }
+          ]
+        }
+      },
+      "to_stop_id": "14100"
+    },
+    {
+      "id": "villamuriel-reinosa",
+      "description": "Trenes entre Valladolid y Santander que paran en Palencia sin detenerse en Venta de Baños. El cambio de ancho se hace al sur de Palencia.",
+      "consecutive_stop_ids": [
+        "10600",
+        "14100",
+        "14202"
+      ],
+      "stop_mappings": {
+        "14100": {
+          "exits": [
+            "bif-cambiador-villamuriel"
+          ],
+          "via": [
+            {
+              "line": "enlace-cambiador-villamuriel",
+              "node": "bif-cambiador-villamuriel"
+            },
+            {
+              "line": "ramal-magaz",
+              "node": "bif-villamuriel-de-cerrato"
+            },
+            {
+              "line": "venta-de-banos-palencia",
+              "node": "aguja-villalobon"
+            }
+          ]
+        }
+      },
+      "to_stop_id": "14100"
     }
   ]
 }

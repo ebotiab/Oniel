@@ -412,6 +412,7 @@ def test_snapshot_alternatives_add_up_with_the_counts_of_each_line(
         "venta-de-banos-palencia",
         "ramal-magaz",
         "palencia-leon",
+        "enlace-cambiador-villamuriel",
     ]
     coverage = _read("coverage.json")
     assert str(exported.date) == coverage["reference_date"]
@@ -528,7 +529,7 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     # la vía de Casetas sí admite trenes que pasan por el cambiador.
     # La línea convencional ofrece otro camino entre Valladolid y Burgos.
     # En los ramales de Palencia el rodeo depende de la parada anterior y de la siguiente.
-    assert (len(none), len(without)) == (209, 438)
+    assert (len(none), len(without)) == (208, 434)
     # La convencional ofrece un camino físico desde Calatayud, con el corte
     # del Jalón documentado. Los autobuses no son circulaciones por esa vía.
     jalon = [s for s in exported.segments if s.segment_id.startswith("guadalajara-casetas:")]
@@ -649,9 +650,10 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
         (6, 2)
     ] * 5 + [(4, 0)] * 2
     for linea, esperados in (
-        ("valladolid-burgos", [(52, 18)] + [(50, 16)] * 6 + [(5, 0)] + [(11, 6)] * 4),
-        ("venta-de-banos-palencia", [(44, 15)] * 3),
-        ("ramal-magaz", [(6, 6)] * 2),
+        ("valladolid-burgos", [(52, 18)] + [(50, 16)] * 6 + [(5, 0)] + [(11, 0)] * 4),
+        ("venta-de-banos-palencia", [(44, 15)] + [(53, 28)] * 2),
+        ("ramal-magaz", [(15, 6), (6, 6)]),
+        ("enlace-cambiador-villamuriel", [(9, 0)] * 4),
     ):
         assert [
             (s.trains, s.without_alternative)
@@ -736,7 +738,7 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
         *extremadura_lines,
     )
     # El corredor de Pamplona da otro camino a las dos ofertas que usan Soto de Cerrato.
-    soto = _of(exported.segments, "enlace-soto-de-cerrato:bif-soto-de-cerrato:bif-cerrato")
+    soto = _of(exported.segments, "enlace-soto-de-cerrato:bif-soto-de-cerrato:aguja-soto-cerrato")
     assert (soto.trains, soto.with_alternative) == (2, 2)
     assert none["enlace-aljucen-la-garrovilla:aljucen:garrovilla-las-vegas"] == 16
     assert {k: n for k, n in none.items() if not k.startswith(apart)} == {
@@ -749,7 +751,6 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
         f"{CONV}:alcolea-de-cordoba:rabanales": 25,
         f"{CONV}:rabanales:cordoba": 44,
         "enlace-gobantes-bobadilla:bif-gobantes:bif-bobadilla": 6,
-        "ramal-magaz:aguja-villalobon:bif-villamuriel-de-cerrato": 6,
         "ramal-magaz:bif-villamuriel-de-cerrato:magaz": 6,
         # Los tres tramos al sur de Gobantes son comunes a los trenes de Málaga.
         f"{LAV_MALAGA}:bif-gobantes:pb-alora": 63,
@@ -936,6 +937,8 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
         (51, 2),
         (33, 0),
         (35, 0),
+        (26, 0),
+        (26, 0),
         (26, 0),
         (26, 0),
         (26, 0),

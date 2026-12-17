@@ -64,7 +64,13 @@ test.describe('La línea de alta velocidad Valladolid – Palencia – León', (
     await expect(recorridos.first().getByTestId('recorrido-trenes')).toContainText(/\d+ trenes directos en el horario del /)
     await page.goto('/recorridos/madrid-chamartin/palencia')
     await expect(recorridos.first()).toBeVisible()
-    await expect(recorridos.first()).toContainText('229,8 km')
+    // Los trenes de Santander dejan la 084 antes de Palencia. Los dos accesos
+    // se comparan por separado y los dos tienen trenes directos desde Madrid.
+    await expect(recorridos.first()).toContainText('229,7 km')
+    await expect(recorridos.first()).toContainText('cambiador de Villamuriel')
+    await expect(recorridos.nth(1)).toContainText('229,8 km')
+    await expect(recorridos.nth(1)).toContainText('Recorre dos líneas')
+    await expect(recorridos.nth(1).getByTestId('recorrido-trenes')).toContainText(/\d+ trenes directos en el horario del /)
     await expect(recorridos.first().getByTestId('recorrido-trenes')).toContainText(/\d+ trenes directos en el horario del /)
   })
 })

@@ -1,0 +1,77 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": 21061,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.49048539839311,
+          41.9758918396607
+        ]
+      },
+      "properties": {
+        "FID": 21061,
+        "NOMBRE": "CAMBIADOR VILLAMURIEL",
+        "COD_DEPEND": "08201",
+        "COD_TRAMO": "111580010",
+        "COD_TIPO_D": "C",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": " ",
+        "CODIGO_POS": " ",
+        "COD_TITULA": "AV",
+        "UTM_Y": 4648173.9004,
+        "V_DESDE": 24
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 21045,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.47955345262086,
+          41.9650059795967
+        ]
+      },
+      "properties": {
+        "FID": 21045,
+        "NOMBRE": "BIF. CERRATO",
+        "COD_DEPEND": "B0817",
+        "COD_TRAMO": "110840010",
+        "COD_TIPO_D": "B",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": " ",
+        "CODIGO_POS": " ",
+        "COD_TITULA": "AV",
+        "UTM_Y": 4646949.5146,
+        "V_DESDE": 24
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 21035,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.49578408568146,
+          41.9786623932618
+        ]
+      },
+      "properties": {
+        "FID": 21035,
+        "NOMBRE": "BIF. VILLAMURIEL DE CERRATO",
+        "COD_DEPEND": "B1401",
+        "COD_TRAMO": "011560010",
+        "COD_TIPO_D": "B",
+        "COD_ESTADO": "FS",
+        "COD_MUNICI": " ",
+        "CODIGO_POS": " ",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4648489.1752,
+        "V_DESDE": 68
+      }
+    }
+  ]
+}

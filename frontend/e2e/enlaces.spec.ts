@@ -123,12 +123,12 @@ test.describe('El enlace de Monforte del Cid', () => {
 test.describe('Los enlaces de Soto de Cerrato y de Aljucén y el túnel de Atocha a Chamartín', () => {
   const TUNEL = 'enlace-atocha-chamartin'
   const ALJUCEN = 'enlace-aljucen-la-garrovilla:aljucen:garrovilla-las-vegas'
-  const CERRATO = 'enlace-soto-de-cerrato:bif-soto-de-cerrato:bif-cerrato'
+  const CERRATO = 'enlace-soto-de-cerrato:bif-soto-de-cerrato:aguja-soto-cerrato'
 
   // Una prueba por enlace: las tres seguidas, con cuatro cargas de la página, no cabían en el
   // minuto que da el CI a cada prueba en el móvil.
   for (const [id, nombre, km] of [
-    ['enlace-soto-de-cerrato', 'Enlace de Soto de Cerrato', '5,2 km'],
+    ['enlace-soto-de-cerrato', 'Enlace de Soto de Cerrato', '4,4 km'],
     ['enlace-aljucen-la-garrovilla', 'Enlace de Aljucén a La Garrovilla', '7,1 km'],
     [TUNEL, 'Túnel de Atocha a Chamartín por Recoletos', '7,6 km'],
   ]) {
@@ -160,7 +160,7 @@ test.describe('Los enlaces de Soto de Cerrato y de Aljucén y el túnel de Atoch
   test('sus tramos llevan los trenes que los recorren', async ({ page }) => {
     for (const [tramo, rotulo, km] of [
       [ALJUCEN, 'Tramo 1 de 1 · Enlace de Aljucén a La Garrovilla', '7,1 km'],
-      [CERRATO, 'Tramo 1 de 1 · Enlace de Soto de Cerrato', '5,2 km'],
+      [CERRATO, 'Tramo 1 de 1 · Enlace de Soto de Cerrato', '4,4 km'],
       [`${TUNEL}:madrid-recoletos:madrid-nuevos-ministerios`, 'Tramo 2 de 3 · Túnel de Atocha a Chamartín por Recoletos', '2,7 km'],
     ]) {
       await page.goto(`/tramo/${tramo}`)
@@ -181,15 +181,15 @@ test.describe('Los enlaces de Soto de Cerrato y de Aljucén y el túnel de Atoch
     await expect(recorridos.first()).not.toContainText('Torrejón de Velasco')
   })
 
-  test('el comparador distingue el ramal de Magaz del enlace de Soto de Cerrato y de la inversión en Venta de Baños', async ({ page }) => {
+  test('el comparador distingue el ramal de Magaz de las dos formas de llegar al enlace de Soto de Cerrato', async ({ page }) => {
     await page.goto('/recorridos/merida/badajoz')
     await expect(page.getByTestId('recorrido').first()).toContainText('58,9 km')
     await page.goto('/recorridos/palencia/burgos-rosa-manzano')
     const caminos = page.getByTestId('recorrido')
     await expect(caminos).toHaveCount(3)
     await expect(caminos.first()).toContainText('91,3 km')
-    await expect(caminos.nth(1)).toContainText('93,7 km')
-    await expect(caminos.nth(2)).toContainText('99,9 km')
-    await expect(caminos.nth(2)).toContainText('Venta de Baños')
+    await expect(caminos.nth(1)).toContainText('93,6 km')
+    await expect(caminos.nth(2)).toContainText('93,7 km')
+    await expect(caminos.locator('.recorrido-titulo')).toHaveText(['Por el ramal de Magaz', 'Por el cambiador de Villamuriel', 'Por la alta velocidad'])
   })
 })
