@@ -175,6 +175,7 @@ async def import_gtfs(
     stop_id_aliases: Mapping[str, str] | None = None,
     train_number_field: str = "trip_short_name",
     trip_changes: Sequence[TripChange] = (),
+    active_from: dt.date | None = None,
     names_stops: bool = True,
     defer_analyze: bool = False,
 ) -> dict[str, Any]:
@@ -206,6 +207,7 @@ async def import_gtfs(
             stop_id_aliases=stop_id_aliases,
             train_number_field=train_number_field,
             trip_changes=trip_changes,
+            active_from=active_from,
         )
         if product:
             for trip in feed.trips.values():

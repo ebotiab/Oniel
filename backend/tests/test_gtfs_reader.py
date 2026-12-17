@@ -1,6 +1,15 @@
 import datetime as dt
 
-from oniel.gtfs.reader import GtfsFeed, expand_calendar, parse_gtfs_time, select_corridor_trips
+import pytest
+from conftest import OUIGO_FEED
+
+from oniel.gtfs.reader import (
+    GtfsFeed,
+    expand_calendar,
+    parse_gtfs_time,
+    read_feed,
+    select_corridor_trips,
+)
 from oniel.network.spec import NetworkSpec
 
 
@@ -42,3 +51,22 @@ def test_feed_has_the_madrid_sevilla_sample(feed: GtfsFeed, spec: NetworkSpec) -
     for t in trips:
         assert t.stop_times == sorted(t.stop_times, key=lambda s: s.seq)
         assert all(s.arrival_s <= s.departure_s for s in t.stop_times)
+
+
+def test_limitar_una_edicion_respeta_las_excepciones_y_el_fin() -> None:
+    original = read_feed(OUIGO_FEED)
+    start = dt.date(2026, 11, 12)
+    newer = read_feed(OUIGO_FEED, active_from=start)
+    assert original.feed_start < newer.feed_start == start
+    assert newer.feed_end == original.feed_end
+    assert newer.daily_numbers() == {
+        day: count for day, count in original.daily_numbers().items() if day >= start
+    }
+    assert all(newer.service_dates[trip.service_id] for trip in newer.trips.values())
+    assert all(day >= start for days in newer.service_dates.values() for day in days)
+    for day in (
+        original.feed_start - dt.timedelta(days=1),
+        original.feed_end + dt.timedelta(days=1),
+    ):
+        with pytest.raises(ValueError, match="fuera del calendario"):
+            read_feed(OUIGO_FEED, active_from=day)

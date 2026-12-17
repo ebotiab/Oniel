@@ -19,7 +19,7 @@ test('los AVE entre Valencia y Sevilla cambian de línea al sur de Madrid', asyn
   if (await panel.isVisible()) await panel.click()
   await expect(page.getByTestId('tramo-tipo')).toHaveText('Alta velocidad')
   await expect(page.getByTestId('detalle-tramo')).toContainText('160 km/h')
-  if (cobertura.reference_date === '2026-12-18') {
+  if (cobertura.reference_date === '2026-12-18' || cobertura.reference_date === '2027-01-15') {
     const pasos = page.getByTestId('trenes-renfe').locator('li')
     await expect(pasos.locator('strong')).toHaveText(['AVE 03982', 'AVE 03981'])
     await expect(pasos.locator('.hora')).toHaveText(['10:54', '19:09'])
@@ -33,7 +33,7 @@ test('la comparación entre Cuenca y Ciudad Real encuentra el enlace en los dos 
     await page.goto('/recorridos/' + par.join('/'))
     const ruta = page.getByTestId('recorrido').first()
     await expect(ruta).toContainText('296,9 km')
-    if (cobertura.reference_date === '2026-12-18') {
+    if (cobertura.reference_date === '2026-12-18' || cobertura.reference_date === '2027-01-15') {
       await expect(ruta.getByTestId('recorrido-trenes')).toContainText('1 tren directo')
     }
     await expect(ruta).not.toContainText('Torrejón de Velasco')

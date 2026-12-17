@@ -244,7 +244,12 @@ def refresh_source(
     result.reason = "contenido"
     if spec_paths:
         specs = [load_network_spec(p) for p in spec_paths]
-        loaded = read_feed(data_dir / current.file, trip_changes=current.trip_changes, **reading)
+        loaded = read_feed(
+            data_dir / current.file,
+            trip_changes=current.trip_changes,
+            active_from=current.active_from,
+            **reading,
+        )
         differ = train_days(feed, specs, today, window_days) ^ train_days(
             loaded, specs, today, window_days
         )
@@ -273,6 +278,7 @@ def refresh_source(
     entry.pop("confirmed_expiry", None)
     # Los viajes y las ventanas del relevo requieren un nuevo contraste.
     entry.pop("trip_changes", None)
+    entry.pop("active_from", None)
     entry.update(file=new_file, retrieved_on=today.isoformat())
     raw["feeds"].append(entry)
     source = next(s for s in raw["sources"] if s["id"] == source_id)
@@ -381,6 +387,7 @@ def expiring_feeds(
             stop_id_aliases=feed.stop_id_aliases,
             train_number_field=feed.train_number_field,
             trip_changes=feed.trip_changes,
+            active_from=feed.active_from,
         ).feed_end
         if (end - today).days <= days:
             out.append(

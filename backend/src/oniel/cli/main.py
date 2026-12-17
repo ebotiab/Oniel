@@ -197,6 +197,7 @@ def import_gtfs_cmd(
                     names_stops=f.names_stops,
                     train_number_field=f.train_number_field,
                     trip_changes=f.trip_changes,
+                    active_from=f.active_from,
                 )
                 for f in _declared_feeds()
             ]
@@ -273,8 +274,8 @@ def validate_cmd(
     by_path = {path: ValidationLine(path, settings.data_dir) for path in all_paths}
     context = list(by_path.values())
     selected = [by_path[path.resolve()] for path in paths]
-    feeds: list[tuple[Path, str | None, dict[str, str], str, list[TripChange]]] = (
-        [(feed, None, {}, "trip_short_name", [])]
+    feeds: list[tuple[Path, str | None, dict[str, str], str, list[TripChange], dt.date | None]] = (
+        [(feed, None, {}, "trip_short_name", [], None)]
         if feed
         else [
             (
@@ -283,6 +284,7 @@ def validate_cmd(
                 f.stop_id_aliases,
                 f.train_number_field,
                 f.trip_changes,
+                f.active_from,
             )
             for f in _declared_feeds(sources)
         ]
@@ -295,7 +297,7 @@ def validate_cmd(
         raise typer.Exit(code=1)
     reports = []
     summaries = {}
-    for feed_path, prefix, aliases, number_field, trip_changes in feeds:
+    for feed_path, prefix, aliases, number_field, trip_changes, active_from in feeds:
         line_reports, summary = validate_feed(
             selected,
             context,
@@ -304,6 +306,7 @@ def validate_cmd(
             stop_id_aliases=aliases,
             train_number_field=number_field,
             trip_changes=trip_changes,
+            active_from=active_from,
             require_rules=False,
         )
         reports.extend(line_reports)

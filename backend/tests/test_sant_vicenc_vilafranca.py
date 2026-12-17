@@ -151,3 +151,27 @@ def test_works_and_observations_are_limited_to_their_dates() -> None:
 def test_historical_feed_is_not_diverted(feed: GtfsFeed) -> None:
     for net in (_build(VILA), _build(ACCESS)):
         assert not select_trips_for_spec(feed, net.spec, include_unconfirmed=True)
+
+
+def test_el_relevo_del_17_conserva_cuarenta_desvios_sin_heredar_accesos() -> None:
+    line, link = _build(VILA), _build(ACCESS)
+    config = next(
+        i for i in load_feeds(SOURCES) if i.file.endswith("google_transit_av_ld_md_2026-12-17.zip")
+    )
+    feed = read_feed(
+        DATA_DIR / config.file, trip_changes=config.trip_changes, active_from=config.active_from
+    )
+    trips = select_trips_for_spec(feed, line.spec)
+    assert {t.train_number for t in trips} == NUMBERS
+    assert not select_trips_for_spec(feed, link.spec)
+    counts: Counter[tuple[dt.date, bool]] = Counter()
+    for t in trips:
+        route = route_for_trip(link.spec, t)
+        assert route
+        days = feed.service_dates[t.service_id]
+        assert not route.observed_sources(t, days, "renfe")
+        counts.update((day, route.reversed) for day in days)
+        _passes(t, feed, line, link)
+    assert counts == {
+        (dt.date(2026, 12, d), reverse): 4 for d in range(17, 22) for reverse in (True, False)
+    }

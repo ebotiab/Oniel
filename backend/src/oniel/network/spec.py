@@ -665,6 +665,8 @@ class FeedSpec(BaseModel):
     source_id: str
     operator_id: str
     retrieved_on: dt.date
+    #: Si el histórico llega incompleto, conservar hasta la víspera la edición anterior.
+    active_from: dt.date | None = None
     #: Último día contrastado al autorizar un refresco parcial. No cambia el calendario.
     confirmed_expiry: dt.date | None = None
     #: Cada recorte solo sirve para los identificadores de esta edición.
