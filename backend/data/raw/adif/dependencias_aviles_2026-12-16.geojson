@@ -1,0 +1,77 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": 20326,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.8263770883789,
+          43.4615125589626
+        ]
+      },
+      "properties": {
+        "FID": 20326,
+        "NOMBRE": "VILLABONA DE ASTURIAS",
+        "COD_DEPEND": "15301",
+        "COD_TRAMO": "061300250",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "330352",
+        "CODIGO_POS": "33480",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4815947.9262,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20336,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.87023227889135,
+          43.5233874226538
+        ]
+      },
+      "properties": {
+        "FID": 20336,
+        "NOMBRE": "NUBLEDO",
+        "COD_DEPEND": "16400",
+        "COD_TRAMO": "061440010",
+        "COD_TIPO_D": "A",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "330208",
+        "CODIGO_POS": "33416",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4822941.5066,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20049,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.92282517875126,
+          43.5612826348082
+        ]
+      },
+      "properties": {
+        "FID": 20049,
+        "NOMBRE": "AVILES",
+        "COD_DEPEND": "16403",
+        "COD_TRAMO": "061440020",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "330045",
+        "CODIGO_POS": "33401",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4827298.4945,
+        "V_DESDE": 1
+      }
+    }
+  ]
+}

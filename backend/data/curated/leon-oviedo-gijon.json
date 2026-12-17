@@ -185,7 +185,7 @@
         "lat": 43.3663632
       },
       "reference_pk_km": 139.138,
-      "description": "La estación principal de Oviedo. Además de esta línea, llegan a ella las de vía estrecha de Asturias y la de cercanías a Avilés, que no están cargadas."
+      "description": "Es la estación principal de Oviedo. Los trenes que llegan de León hacia Gijón y Avilés comparten vía hasta Villabona de Asturias. También llegan a Oviedo trenes de ancho métrico."
     },
     {
       "id": "villabona-de-asturias",
@@ -196,7 +196,8 @@
         "lat": 43.4615126
       },
       "reference_pk_km": 151.917,
-      "description": "Estación entre Oviedo y Gijón de la que sale el ramal a Avilés y San Juan de Nieva, que no está cargado. Por él siguen los trenes de Madrid a Avilés; en el horario cargado ninguno para aquí."
+      "description": "Los trenes que vienen de Oviedo se separan aquí. Unos siguen hacia la estación de Gijón y otros hacia Avilés. Ninguno de los trenes de larga distancia del horario para en Villabona.",
+      "adif_code": "15301"
     },
     {
       "id": "calzada-de-asturias",
@@ -385,28 +386,6 @@
           43.158643
         ]
       ]
-    },
-    {
-      "id": "conv-villabona-san-juan-de-nieva",
-      "node_id": "villabona-de-asturias",
-      "name": "Línea convencional Villabona de Asturias – Avilés",
-      "towards": "Avilés y San Juan de Nieva",
-      "official_name": "Línea Villabona de Asturias – San Juan de Nieva",
-      "status": "no_cargada",
-      "sketch": [
-        [
-          -5.8263369,
-          43.4615126
-        ],
-        [
-          -5.87,
-          43.5
-        ],
-        [
-          -5.9228329,
-          43.561339
-        ]
-      ]
     }
   ],
   "stop_mappings": {
@@ -493,6 +472,12 @@
     "16403": {
       "exits": [
         "villabona-de-asturias"
+      ],
+      "via": [
+        {
+          "line": "villabona-aviles",
+          "node": "villabona-de-asturias"
+        }
       ]
     },
     "14100": {
