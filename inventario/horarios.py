@@ -76,6 +76,7 @@ class Train:
     route: str
     calls: tuple[Call, ...]
     dates: frozenset[date]
+    block: str = ""
 
     @property
     def operator(self):
@@ -163,6 +164,7 @@ def read_trains(source, path):
                     row["route_id"],
                     calls,
                     frozenset(days),
+                    row.get("block_id", "") if source == "rodalies" else "",
                 )
             )
         if times:

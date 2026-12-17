@@ -11,6 +11,7 @@ from pathlib import Path
 
 from castelldefels import ajustar, descontar
 from horarios import Train, category, combine, inputs, national, station_code
+from ordinario import cotejar, resto
 from r11 import comparar as comparar_r11
 from r16 import corregir, regional
 from raiano import expected as raiano_expected
@@ -342,10 +343,13 @@ def patterns(downloads: Path | None = None):
             check_zafra(grouped)
             grouped = corregir(grouped, ficheros["rodalies"][0], issues)
             grouped = ajustar(grouped, ficheros["rodalies"][0], issues)
+            grouped = cotejar(grouped, ficheros["rodalies"][0], issues)
             reference = grouped
         services = (
             regional_sections(
-                comparar_r11(descontar(t for t in grouped if not regional(t)), reference, issues),
+                comparar_r11(
+                    resto(descontar(t for t in grouped if not regional(t))), reference, issues
+                ),
                 reference,
                 issues,
             )

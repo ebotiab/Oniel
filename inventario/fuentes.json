@@ -113,8 +113,8 @@
     "autor": "Comboios de Portugal",
     "uso": "Calendario de cuatro regionales Raiano, sin excepciones en esta edición.",
     "origen": "https://publico.cp.pt/gtfs/gtfs.zip",
-    "consulta": "2026-12-16T11:22:28+01:00",
-    "sha256": "51a83140e2e037d621a1b8320a6c7c86982bbb76a80aaf4edf15c81a770ab560",
+    "consulta": "2026-12-17T04:09:00+01:00",
+    "sha256": "d1e392beff7644224862a3cc7049b12b7c4b4099fdea793061b8cc155744cb92",
     "licencia": "Sem licença - Sem contrato, según el catálogo portugués. Solo se anotan los hechos del servicio transfronterizo.",
     "ficha": "https://nap-portugal.imt-ip.pt/nap/multimodalsupplydetail/176"
   },
@@ -122,7 +122,7 @@
     "autor": "Comboios de Portugal",
     "uso": "Linha do Leste, vigente desde el 13/12/2026. Acredita la estación española.",
     "origen": "https://www.cp.pt/info/documents/d/cp/comboios-regionais-linha-leste-badajoz?download=true",
-    "consulta": "2026-12-16T11:23:48+01:00",
+    "consulta": "2026-12-17T04:09:52+01:00",
     "sha256": "9cd9c07d594740d1acd42118509090dfc15e25d604830086d889eacbd01e68cf",
     "licencia": "Solo consulta. No se redistribuye el documento."
   },
@@ -344,9 +344,9 @@
   },
   "r16-ordinario": {
     "autor": "Generalitat de Catalunya",
-    "uso": "Doble paso de la R16 por L’Aldea en los trenes que entran a Tortosa y salen hacia Ulldecona o Barcelona. Contrastar el cambio de numeración y los avisos temporales.",
+    "uso": "Doble paso de la R16 por L’Aldea en los trenes que entran a Tortosa y salen hacia Ulldecona o Barcelona. Contrastar el cambio de numeración y los avisos temporales. El último regional de València sale de Vilanova a las 23:02. Se contrasta con la segunda parte de la R16 de Renfe en los días de solapamiento.",
     "origen": "https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/R16.pdf",
-    "consulta": "2026-12-16T13:46:06+01:00",
+    "consulta": "2026-12-17T02:22:38+01:00",
     "sha256": "f9c78102c50532bff65cf20e1d4bf1db46fbf150657ba5ca351c71d907586c83",
     "licencia": "Solo consulta. No se redistribuye el documento."
   },
@@ -1287,5 +1287,13 @@
     "descarga": "2026-12-16",
     "consulta": "2026-12-16",
     "sha256": "2040fc11060bfd986908a236873c8acfa74e677b193f75f4f9a82d7cc1fc379b"
+  },
+  "r17-ordinario": {
+    "autor": "Generalitat de Catalunya",
+    "uso": "Separar los seis regionales de la R17 de la RT2 de Cercanías. Fechas de servicio según los dos GTFS de Renfe.",
+    "licencia": "Solo consulta. No se redistribuye el documento.",
+    "origen": "https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/R17RT2.pdf",
+    "consulta": "2026-12-17T02:22:51+01:00",
+    "sha256": "8d2e48e8cb081779bffd42b99328f480ea4524ccdf5f1b84c34632a1261c5677"
   }
 }
