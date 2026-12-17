@@ -1,0 +1,299 @@
+{
+  "line": {
+    "id": "enlace-perales-del-rio",
+    "name": "Enlace de Perales del Río",
+    "short_name": "068",
+    "sort_order": 71,
+    "zone": "cataluna",
+    "mode": "ferrocarril",
+    "infrastructure_manager": "adif",
+    "gauge_mm": 1435,
+    "electrification": "25 kV 50 Hz",
+    "max_speed_kmh": 160,
+    "tracks": 2,
+    "reference_length_km": 5.552,
+    "status": "disponible",
+    "link_of": "lav-madrid-barcelona",
+    "verification_source_id": "adif-av-canones-2026",
+    "description": "Al sur de Madrid hay dos formas de seguir en tren de Barcelona a Andalucía. Algunos trenes entran en Atocha y salen de la estación en sentido contrario. Los AVE directos toman el enlace de Perales del Río.\n\nDesde Zaragoza dejan la línea de Barcelona en la bifurcación de Vallecas y se incorporan a la de Sevilla en Los Gavilanes. En los cinco kilómetros que separan las dos agujas no hay estaciones.",
+    "geometry_source": {
+      "source_id": "osm-068-perales",
+      "parts": [
+        {
+          "source_id": "osm-068-perales",
+          "file": "raw/osm/relation_17684502_perales_2026-12-17.json",
+          "relation_id": 17684502,
+          "from": [
+            -3.6185714,
+            40.3381378
+          ],
+          "to": [
+            -3.6608487,
+            40.3043914
+          ]
+        }
+      ]
+    },
+    "link_reversal_at": "madrid-puerta-de-atocha"
+  },
+  "operators": [
+    {
+      "id": "adif",
+      "name": "Adif / Adif Alta Velocidad",
+      "role": "administrador_infraestructura",
+      "source_id": "adif-mapa-red"
+    },
+    {
+      "id": "renfe",
+      "name": "Renfe Viajeros",
+      "role": "operador",
+      "source_id": "renfe-gtfs-av-ld-md"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "bif-vallecas-av",
+      "name": "Bifurcación de Vallecas",
+      "kind": "bifurcacion",
+      "shared": true,
+      "position": {
+        "lon": -3.618553,
+        "lat": 40.338091
+      },
+      "source_id": "osm-068-perales",
+      "anchor_geometry": true
+    },
+    {
+      "id": "bif-los-gavilanes",
+      "name": "Bifurcación Los Gavilanes",
+      "kind": "bifurcacion",
+      "shared": true,
+      "position": {
+        "lon": -3.6608487,
+        "lat": 40.3043914
+      },
+      "source_id": "osm-068-perales",
+      "anchor_geometry": true,
+      "rank": "secundario"
+    }
+  ],
+  "attribute_sections": [
+    {
+      "attribute": "tracks",
+      "from_node": "bif-vallecas-av",
+      "to_node": "bif-los-gavilanes",
+      "value": 2,
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-17",
+      "note": "El tramo 120680010 figura en servicio, de vía doble en los 5.552 m de la línea 068."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "bif-vallecas-av",
+      "to_node": "bif-los-gavilanes",
+      "value": 160,
+      "source_id": "osm-068-perales",
+      "checked_on": "2026-12-17",
+      "note": "Los diez tramos de las dos vías de la 068 en OpenStreetMap indican 160 km/h. Coincide con el cuadro de velocidades de Adif de 2016 en ambos sentidos."
+    },
+    {
+      "attribute": "proteccion_tren",
+      "from_node": "bif-vallecas-av",
+      "to_node": "bif-los-gavilanes",
+      "value": "sin_dato_publicado",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Mapa 4. Los símbolos de protección junto a las dos líneas que se unen aquí no identifican el equipo propio de la 068."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "bif-vallecas-av",
+      "to_node": "bif-los-gavilanes",
+      "value": "bca",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Mapa 4. El trazo del bloqueo de control automático sigue la curva al sur de Madrid. Figura también en el cuadro de velocidades de Adif para ambos sentidos."
+    },
+    {
+      "attribute": "mando",
+      "from_node": "bif-vallecas-av",
+      "to_node": "bif-los-gavilanes",
+      "value": "sin_dato_publicado",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "El mapa 4 no detalla el mando del enlace."
+    }
+  ],
+  "connections": [],
+  "stop_mappings": {
+    "04040": {
+      "exits": [
+        "bif-vallecas-av"
+      ],
+      "via": {
+        "line": "lav-madrid-barcelona",
+        "node": "bif-vallecas-av"
+      }
+    },
+    "78400": {
+      "exits": [
+        "bif-vallecas-av"
+      ],
+      "via": {
+        "line": "lav-madrid-barcelona",
+        "node": "bif-vallecas-av"
+      }
+    },
+    "04104": {
+      "exits": [
+        "bif-vallecas-av"
+      ],
+      "via": {
+        "line": "lav-madrid-barcelona",
+        "node": "bif-vallecas-av"
+      }
+    },
+    "71801": {
+      "exits": [
+        "bif-vallecas-av"
+      ],
+      "via": {
+        "line": "lav-madrid-barcelona",
+        "node": "bif-vallecas-av"
+      }
+    },
+    "37200": {
+      "exits": [
+        "bif-los-gavilanes"
+      ],
+      "via": {
+        "line": "lav-madrid-sevilla",
+        "node": "bif-los-gavilanes"
+      }
+    },
+    "37300": {
+      "exits": [
+        "bif-los-gavilanes"
+      ],
+      "via": {
+        "line": "lav-madrid-sevilla",
+        "node": "bif-los-gavilanes"
+      }
+    },
+    "50500": {
+      "exits": [
+        "bif-los-gavilanes"
+      ],
+      "via": {
+        "line": "lav-madrid-sevilla",
+        "node": "bif-los-gavilanes"
+      }
+    },
+    "51003": {
+      "exits": [
+        "bif-los-gavilanes"
+      ],
+      "via": {
+        "line": "lav-madrid-sevilla",
+        "node": "bif-los-gavilanes"
+      }
+    },
+    "02002": {
+      "exits": [
+        "bif-los-gavilanes"
+      ],
+      "via": [
+        {
+          "line": "lav-madrid-sevilla",
+          "node": "bif-los-gavilanes"
+        },
+        {
+          "line": "lav-cordoba-malaga",
+          "node": "bif-malaga"
+        }
+      ]
+    },
+    "02003": {
+      "exits": [
+        "bif-los-gavilanes"
+      ],
+      "via": [
+        {
+          "line": "lav-madrid-sevilla",
+          "node": "bif-los-gavilanes"
+        },
+        {
+          "line": "lav-cordoba-malaga",
+          "node": "bif-malaga"
+        }
+      ]
+    },
+    "54413": {
+      "exits": [
+        "bif-los-gavilanes"
+      ],
+      "via": [
+        {
+          "line": "lav-madrid-sevilla",
+          "node": "bif-los-gavilanes"
+        },
+        {
+          "line": "lav-cordoba-malaga",
+          "node": "bif-malaga"
+        }
+      ]
+    },
+    "02030": {
+      "exits": [
+        "bif-los-gavilanes"
+      ],
+      "via": [
+        {
+          "line": "lav-madrid-sevilla",
+          "node": "bif-los-gavilanes"
+        },
+        {
+          "line": "lav-cordoba-malaga",
+          "node": "bif-malaga"
+        },
+        {
+          "line": "lav-antequera-granada",
+          "node": "antequera-santa-ana"
+        }
+      ]
+    },
+    "05000": {
+      "exits": [
+        "bif-los-gavilanes"
+      ],
+      "via": [
+        {
+          "line": "lav-madrid-sevilla",
+          "node": "bif-los-gavilanes"
+        },
+        {
+          "line": "lav-cordoba-malaga",
+          "node": "bif-malaga"
+        },
+        {
+          "line": "lav-antequera-granada",
+          "node": "antequera-santa-ana"
+        }
+      ]
+    }
+  },
+  "corridor_filter": {
+    "description": "La relación directa del noreste con el sur utiliza el baipás de Atocha sur según Fomento. Se comprueba en los AVE de Renfe que tras Zaragoza-Delicias paran en Ciudad Real o Córdoba y en los del sentido contrario. Los que entran en Atocha quedan fuera.",
+    "min_node_stops": 2,
+    "consecutive_stop_ids": [
+      [
+        "04040",
+        "37200"
+      ],
+      [
+        "04040",
+        "50500"
+      ]
+    ]
+  }
+}

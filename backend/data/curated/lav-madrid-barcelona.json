@@ -33,7 +33,7 @@
   ],
   "nodes": [
     {"id": "madrid-puerta-de-atocha", "name": "Madrid-Puerta de Atocha", "kind": "estacion", "adif_code": "60000", "shared": true, "position": {"lon": -3.690886, "lat": 40.406442}, "reference_pk_km": 0.0},
-    {"id": "bif-vallecas-av", "name": "Bifurcación de Vallecas", "kind": "bifurcacion", "position": {"lon": -3.6215531, "lat": 40.3375843}, "reference_pk_km": 12.3,
+    {"id": "bif-vallecas-av", "name": "Bifurcación de Vallecas", "kind": "bifurcacion", "position": {"lon": -3.6185714, "lat": 40.3381378}, "source_id": "osm-068-perales", "reference_pk_km": 12.3,
      "description": "Punto donde se une a la línea el enlace que viene de la alta velocidad de Sevilla por Perales del Río. Por él pasan los trenes de Barcelona a Andalucía que no entran en Madrid-Puerta de Atocha."},
     {"id": "guadalajara-yebes", "name": "Guadalajara-Yebes", "kind": "estacion", "adif_code": "04007", "position": {"lon": -3.1264338, "lat": 40.5863681}, "reference_pk_km": 64.4,
      "description": "Primera parada desde Madrid. Está en el término de Yebes, a unos kilómetros de la ciudad de Guadalajara, que tiene su propia estación en la línea convencional."},
@@ -101,7 +101,6 @@
     }
   ],
   "connections": [
-    {"id": "enlace-vallecas-perales-del-rio", "node_id": "bif-vallecas-av", "name": "Enlace de Perales del Río", "towards": "Córdoba, Sevilla y Málaga sin pasar por Madrid-Puerta de Atocha", "to_node_id": "bif-los-gavilanes", "towards_back": "Zaragoza y Barcelona sin pasar por Madrid-Puerta de Atocha", "status": "no_cargada", "sketch": [[-3.6215531, 40.3375843], [-3.662444, 40.303269]]},
     {"id": "convencional-plasencia-de-jalon-tudela", "node_id": "cambiador-plasencia-de-jalon", "name": "Vía de ancho ibérico por Grisén", "towards": "Cabañas de Ebro, donde se une a la línea de Zaragoza a Castejón y Logroño", "to_node_id": "cabanas-de-ebro", "towards_back": "el cambiador de Plasencia de Jalón, donde empieza la alta velocidad a Madrid", "status": "no_cargada", "sketch": [[-1.2343583, 41.6896227], [-1.1658454, 41.7452588], [-1.1684037, 41.7883119]]}
   ],
   "stop_mappings": {
@@ -220,6 +219,38 @@
       "description": "AVE de Zaragoza a Huesca: solo paran en una estación de la línea, pero la recorren de Zaragoza-Delicias a la bifurcación Huesca. La regla vale también para los Madrid – Huesca, que pasan el filtro por sí solos.",
       "consecutive_stop_ids": ["04040", "78200"],
       "to_stop_id": "78200"
+    },
+    {
+      "id": "barcelona-cordoba-por-perales",
+      "description": "AVE de Barcelona a Andalucía por Perales del Río. Entre Zaragoza y Córdoba pasan por Vallecas y Los Gavilanes sin entrar en Madrid-Puerta de Atocha.",
+      "consecutive_stop_ids": ["04040", "50500"],
+      "stop_mappings": {
+        "37200": {"exits": ["bif-vallecas-av"], "via": [{"line": "enlace-perales-del-rio", "node": "bif-vallecas-av"}, {"line": "lav-madrid-sevilla", "node": "bif-los-gavilanes"}]},
+        "37300": {"exits": ["bif-vallecas-av"], "via": [{"line": "enlace-perales-del-rio", "node": "bif-vallecas-av"}, {"line": "lav-madrid-sevilla", "node": "bif-los-gavilanes"}]},
+        "50500": {"exits": ["bif-vallecas-av"], "via": [{"line": "enlace-perales-del-rio", "node": "bif-vallecas-av"}, {"line": "lav-madrid-sevilla", "node": "bif-los-gavilanes"}]},
+        "51003": {"exits": ["bif-vallecas-av"], "via": [{"line": "enlace-perales-del-rio", "node": "bif-vallecas-av"}, {"line": "lav-madrid-sevilla", "node": "bif-los-gavilanes"}]},
+        "02002": {"exits": ["bif-vallecas-av"], "via": [{"line": "enlace-perales-del-rio", "node": "bif-vallecas-av"}, {"line": "lav-madrid-sevilla", "node": "bif-los-gavilanes"}, {"line": "lav-cordoba-malaga", "node": "bif-malaga"}]},
+        "02003": {"exits": ["bif-vallecas-av"], "via": [{"line": "enlace-perales-del-rio", "node": "bif-vallecas-av"}, {"line": "lav-madrid-sevilla", "node": "bif-los-gavilanes"}, {"line": "lav-cordoba-malaga", "node": "bif-malaga"}]},
+        "54413": {"exits": ["bif-vallecas-av"], "via": [{"line": "enlace-perales-del-rio", "node": "bif-vallecas-av"}, {"line": "lav-madrid-sevilla", "node": "bif-los-gavilanes"}, {"line": "lav-cordoba-malaga", "node": "bif-malaga"}]},
+        "02030": {"exits": ["bif-vallecas-av"], "via": [{"line": "enlace-perales-del-rio", "node": "bif-vallecas-av"}, {"line": "lav-madrid-sevilla", "node": "bif-los-gavilanes"}, {"line": "lav-cordoba-malaga", "node": "bif-malaga"}, {"line": "lav-antequera-granada", "node": "antequera-santa-ana"}]},
+        "05000": {"exits": ["bif-vallecas-av"], "via": [{"line": "enlace-perales-del-rio", "node": "bif-vallecas-av"}, {"line": "lav-madrid-sevilla", "node": "bif-los-gavilanes"}, {"line": "lav-cordoba-malaga", "node": "bif-malaga"}, {"line": "lav-antequera-granada", "node": "antequera-santa-ana"}]}
+      }
+    },
+    {
+      "id": "barcelona-ciudad-real-por-perales",
+      "description": "AVE de Barcelona a Andalucía por Perales del Río. Entre Zaragoza y Ciudad Real pasan por Vallecas y Los Gavilanes sin entrar en Madrid-Puerta de Atocha.",
+      "consecutive_stop_ids": ["04040", "37200"],
+      "stop_mappings": {
+        "37200": {"exits": ["bif-vallecas-av"], "via": [{"line": "enlace-perales-del-rio", "node": "bif-vallecas-av"}, {"line": "lav-madrid-sevilla", "node": "bif-los-gavilanes"}]},
+        "37300": {"exits": ["bif-vallecas-av"], "via": [{"line": "enlace-perales-del-rio", "node": "bif-vallecas-av"}, {"line": "lav-madrid-sevilla", "node": "bif-los-gavilanes"}]},
+        "50500": {"exits": ["bif-vallecas-av"], "via": [{"line": "enlace-perales-del-rio", "node": "bif-vallecas-av"}, {"line": "lav-madrid-sevilla", "node": "bif-los-gavilanes"}]},
+        "51003": {"exits": ["bif-vallecas-av"], "via": [{"line": "enlace-perales-del-rio", "node": "bif-vallecas-av"}, {"line": "lav-madrid-sevilla", "node": "bif-los-gavilanes"}]},
+        "02002": {"exits": ["bif-vallecas-av"], "via": [{"line": "enlace-perales-del-rio", "node": "bif-vallecas-av"}, {"line": "lav-madrid-sevilla", "node": "bif-los-gavilanes"}, {"line": "lav-cordoba-malaga", "node": "bif-malaga"}]},
+        "02003": {"exits": ["bif-vallecas-av"], "via": [{"line": "enlace-perales-del-rio", "node": "bif-vallecas-av"}, {"line": "lav-madrid-sevilla", "node": "bif-los-gavilanes"}, {"line": "lav-cordoba-malaga", "node": "bif-malaga"}]},
+        "54413": {"exits": ["bif-vallecas-av"], "via": [{"line": "enlace-perales-del-rio", "node": "bif-vallecas-av"}, {"line": "lav-madrid-sevilla", "node": "bif-los-gavilanes"}, {"line": "lav-cordoba-malaga", "node": "bif-malaga"}]},
+        "02030": {"exits": ["bif-vallecas-av"], "via": [{"line": "enlace-perales-del-rio", "node": "bif-vallecas-av"}, {"line": "lav-madrid-sevilla", "node": "bif-los-gavilanes"}, {"line": "lav-cordoba-malaga", "node": "bif-malaga"}, {"line": "lav-antequera-granada", "node": "antequera-santa-ana"}]},
+        "05000": {"exits": ["bif-vallecas-av"], "via": [{"line": "enlace-perales-del-rio", "node": "bif-vallecas-av"}, {"line": "lav-madrid-sevilla", "node": "bif-los-gavilanes"}, {"line": "lav-cordoba-malaga", "node": "bif-malaga"}, {"line": "lav-antequera-granada", "node": "antequera-santa-ana"}]}
+      }
     },
     {
       "id": "barcelona-andalucia-con-parada-en-madrid",

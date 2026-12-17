@@ -232,13 +232,13 @@ test.describe('Elegir línea sin pestañas', () => {
     const mapa = page.getByTestId('mapa')
     await expect(page.locator('.maplibregl-canvas')).toBeVisible()
     await expect(mapa).not.toHaveAttribute('data-lineas-resaltadas')
-    // una línea se resalta con sus baipases, que son parte de ella
+    // Al pasar por la línea de Barcelona se iluminan sus dos baipases y el enlace de Perales.
     await abrirZonas(page)
     await page.getByTestId('linea-lav-madrid-barcelona').hover()
-    await expect(mapa).toHaveAttribute('data-lineas-resaltadas', 'lav-madrid-barcelona|baipas-zaragoza|baipas-lleida')
-    await expect.poll(() => resaltadas(page)).toEqual(['baipas-lleida', 'baipas-zaragoza', 'lav-madrid-barcelona'])
+    await expect(mapa).toHaveAttribute('data-lineas-resaltadas', 'lav-madrid-barcelona|baipas-zaragoza|baipas-lleida|enlace-perales-del-rio')
+    await expect.poll(() => resaltadas(page)).toEqual(['baipas-lleida', 'baipas-zaragoza', 'enlace-perales-del-rio', 'lav-madrid-barcelona'])
     await page.getByTestId('zona-madrid-castilla-la-mancha').locator('.zona-cabecera').hover()
-    // las de la zona, con las que llegan a ella desde otra y los baipases de todas, en cualquier orden
+    // las de la zona, con las que llegan a ella desde otra y los baipases y enlaces de todas, en cualquier orden
     const deLaZona = zona('madrid-castilla-la-mancha').lineas.flatMap((l) => [l.id, ...indice.lines.filter((b) => (b.bypass_of ?? b.link_of) === l.id).map((b) => b.id)])
     expect(deLaZona).toEqual(expect.arrayContaining(['alcazar-albacete', 'lav-la-sagra-toledo', 'manzanares-ciudad-real', 'lav-madrid-sevilla']))
     await expect.poll(async () => (await mapa.getAttribute('data-lineas-resaltadas'))?.split('|').sort()).toEqual(deLaZona.sort())

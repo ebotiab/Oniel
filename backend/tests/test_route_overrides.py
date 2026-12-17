@@ -642,6 +642,8 @@ def test_validate_reports_the_rules_and_no_problems() -> None:
             "zaragoza-huesca": 11,
             "barcelona-andalucia-con-parada-en-madrid": 0,
             "barcelona-ciudad-real-por-atocha": 0,
+            "barcelona-cordoba-por-perales": 8,
+            "barcelona-ciudad-real-por-perales": 8,
             "barcelona-cordoba-por-valencia": 14,
         },
         # los trenes que recorren la línea de Valencia sin parar en Cuenca ni en Requena-Utiel
@@ -780,6 +782,7 @@ def test_validate_reports_the_rules_and_no_problems() -> None:
         # llegan a Atocha desde Príncipe Pío
         LINK_CERRATO_SPEC.name: {},
         "enlace-blancales-yeles.json": {},
+        "enlace-perales-del-rio.json": {},
         LINK_ALJUCEN_SPEC.name: {},
         LINK_MADRID_SPEC.name: {"principe-pio-atocha": 12},
     }
