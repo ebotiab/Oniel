@@ -1079,46 +1079,136 @@
     "15001": {
       "exits": [
         "venta-de-banos"
+      ],
+      "via": [
+        {
+          "line": "venta-de-banos-palencia",
+          "node": "venta-de-banos"
+        },
+        {
+          "line": "palencia-leon",
+          "node": "palencia"
+        }
       ]
     },
     "15003": {
       "exits": [
         "venta-de-banos"
+      ],
+      "via": [
+        {
+          "line": "venta-de-banos-palencia",
+          "node": "venta-de-banos"
+        },
+        {
+          "line": "palencia-leon",
+          "node": "palencia"
+        }
       ]
     },
     "15004": {
       "exits": [
         "venta-de-banos"
+      ],
+      "via": [
+        {
+          "line": "venta-de-banos-palencia",
+          "node": "venta-de-banos"
+        },
+        {
+          "line": "palencia-leon",
+          "node": "palencia"
+        }
       ]
     },
     "15007": {
       "exits": [
         "venta-de-banos"
+      ],
+      "via": [
+        {
+          "line": "venta-de-banos-palencia",
+          "node": "venta-de-banos"
+        },
+        {
+          "line": "palencia-leon",
+          "node": "palencia"
+        }
       ]
     },
     "15008": {
       "exits": [
         "venta-de-banos"
+      ],
+      "via": [
+        {
+          "line": "venta-de-banos-palencia",
+          "node": "venta-de-banos"
+        },
+        {
+          "line": "palencia-leon",
+          "node": "palencia"
+        }
       ]
     },
     "15009": {
       "exits": [
         "venta-de-banos"
+      ],
+      "via": [
+        {
+          "line": "venta-de-banos-palencia",
+          "node": "venta-de-banos"
+        },
+        {
+          "line": "palencia-leon",
+          "node": "palencia"
+        }
       ]
     },
     "15012": {
       "exits": [
         "venta-de-banos"
+      ],
+      "via": [
+        {
+          "line": "venta-de-banos-palencia",
+          "node": "venta-de-banos"
+        },
+        {
+          "line": "palencia-leon",
+          "node": "palencia"
+        }
       ]
     },
     "15015": {
       "exits": [
         "venta-de-banos"
+      ],
+      "via": [
+        {
+          "line": "venta-de-banos-palencia",
+          "node": "venta-de-banos"
+        },
+        {
+          "line": "palencia-leon",
+          "node": "palencia"
+        }
       ]
     },
     "15100": {
       "exits": [
         "venta-de-banos"
+      ],
+      "via": [
+        {
+          "line": "venta-de-banos-palencia",
+          "node": "venta-de-banos"
+        },
+        {
+          "line": "palencia-leon",
+          "node": "palencia"
+        }
       ]
     },
     "15106": {

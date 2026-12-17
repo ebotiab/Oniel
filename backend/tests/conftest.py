@@ -160,6 +160,7 @@ SPECS = [
     DATA_DIR / "curated" / "valladolid-burgos.json",
     DATA_DIR / "curated" / "venta-de-banos-palencia.json",
     DATA_DIR / "curated" / "ramal-magaz.json",
+    DATA_DIR / "curated" / "palencia-leon.json",
 ]
 SOURCES = DATA_DIR / "curated" / "sources.json"
 #: Fichero de horarios fijo de las pruebas: el del 8 de noviembre de 2026, por su nombre. Los

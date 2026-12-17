@@ -755,8 +755,8 @@ def test_validate_reports_the_rules_and_no_problems() -> None:
         # los mismos seis, en la de Burgos: de Palencia a Burgos, por el ramal de Soto de Cerrato,
         # y a Miranda de Ebro
         LAV_BURGOS_SPEC.name: {"palencia-burgos-miranda": 6},
-        # la de León a Gijón no tiene reglas: ningún tren la cruza sin parar en ella
-        LEON_GIJON_SPEC.name: {},
+        # Los regionales por La Robla y Palanquinos llegan por la 130 al sur de León.
+        LEON_GIJON_SPEC.name: {"regional-palanquinos": 19},
         # ni la de Burgos a Vitoria: todos sus trenes paran en dos de sus estaciones
         BURGOS_VITORIA_SPEC.name: {
             "miranda-por-la-convencional-sin-paradas": 12,
@@ -835,6 +835,7 @@ def test_validate_reports_the_rules_and_no_problems() -> None:
         "valladolid-burgos.json": {"sin-paradas-valladolid-burgos": 12},
         "venta-de-banos-palencia.json": {},
         "ramal-magaz.json": {},
+        "palencia-leon.json": {},
         "guadalajara-casetas.json": {},
         "madrid-guadalajara.json": {},
         "enlace-cambiador-zaragoza.json": {"lleida-tudela-cambiador-zaragoza": 33},

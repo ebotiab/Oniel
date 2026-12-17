@@ -134,6 +134,7 @@ async def test_import_all_skips_when_nothing_changed(capfire: CaptureLogfire) ->
             + 10  # los trenes que empiezan o acaban en Cercedilla
             + 54  # viajes nuevos en el túnel de Zaragoza y la línea de Caspe
             + 48  # Valladolid – Venta de Baños y los dos accesos de Palencia
+            + 4  # 18214 y 18215
         )
         assert first["gtfs"][0]["trips_imported"] == expected
         # misma huella: se salta sin tocar la base

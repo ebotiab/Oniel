@@ -55,6 +55,7 @@ SPECS = [
     DATA_DIR / "curated" / "valladolid-burgos.json",
     DATA_DIR / "curated" / "venta-de-banos-palencia.json",
     DATA_DIR / "curated" / "ramal-magaz.json",
+    DATA_DIR / "curated" / "palencia-leon.json",
 ]
 
 #: Una línea de juguete, con sus nodos en el orden del kilometraje.
