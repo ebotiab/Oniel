@@ -135,8 +135,20 @@ def regional_sections(trains, reference, issues):
         yield train
 
 
+def avant_puertollano(train):
+    return train.label == "AVANT" and train.sequence in (
+        ("60000", "37200", "37300"),
+        ("37300", "37200", "60000"),
+    )
+
+
 def periods(train):
     """Separa el calendario al cambiar el servicio sin crear días nuevos."""
+    if train.source == "renfe" and avant_puertollano(train):
+        for days in (train.dates & PAT_DAYS, train.dates - PAT_DAYS):
+            if days:
+                yield replace(train, dates=days)
+        return
     if train.source == "renfe" and "71600" in train.sequence and "79400" in train.sequence:
         for days in (train.dates & CASTELLDEFELS, train.dates - CASTELLDEFELS):
             if days:
@@ -265,6 +277,10 @@ def rail_portion(train: Train, stops):
                 return (), ["Zaragoza–Teruel–Sagunt por carretera"]
             if {"70300", "70302", "70403", "70500", "70600", "70700"}.intersection(seq):
                 return (), ["autobús del Jalón o enlace en Cercanías"]
+        # El horario ordinario no acredita trenes de Atocha a Puertollano durante el
+        # plan. Los refuerzos de Atocha Cercanías a Ciudad Real se comprueban aparte.
+        if train.dates and train.dates <= PAT_DAYS and avant_puertollano(train):
+            return (), ["Avant ordinarios suspendidos el 15 y el 16 de diciembre"]
         if train.number == "35800" and train.dates <= PAT_DAYS and seq == ("37200", "37300"):
             return (), ["autobús de las 07:15 desde Ciudad Real"]
         if "05778" in seq:
