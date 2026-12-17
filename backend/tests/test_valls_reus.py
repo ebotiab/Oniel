@@ -188,12 +188,13 @@ def test_estacion_y_paet_de_l_espluga_no_forman_un_empalme(tmp_path: Path) -> No
         VALLS: "iberico",
         "miraflores-tardienta-lleida": "iberico",
     }
-    # La ficha de la LAV incluye también los grupos de vías de Delicias.
+    # La ficha de la LAV incluye también los grupos de vías de Delicias y Calatayud.
     lines = [
         other,
         DATA_DIR / "curated/lleida-la-pobla.json",
         DATA_DIR / "curated/zaragoza-delicias-miraflores.json",
         DATA_DIR / "curated/zaragoza-castejon-logrono.json",
+        DATA_DIR / "curated/guadalajara-casetas.json",
         DATA_DIR / "curated/miraflores-tardienta-lleida.json",
         DATA_DIR / "curated/zaragoza-teruel-sagunt.json",
         DATA_DIR / "curated/valencia-castello-tarragona.json",

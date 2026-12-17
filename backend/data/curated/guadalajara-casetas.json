@@ -1,0 +1,777 @@
+{
+  "line": {
+    "id": "guadalajara-casetas",
+    "name": "Línea convencional Guadalajara – Casetas",
+    "short_name": "200",
+    "sort_order": 85,
+    "zone": "aragon-navarra-rioja",
+    "mode": "ferrocarril",
+    "infrastructure_manager": "adif",
+    "gauge_mm": 1668,
+    "electrification": "3 kV CC",
+    "max_speed_kmh": 160,
+    "tracks": 2,
+    "pk_origin_km": 56.8,
+    "reference_length_km": 268.975,
+    "status": "disponible",
+    "verification_source_id": "adif-declaracion-red-2026-mapas",
+    "description": "Desde Guadalajara la línea remonta el valle del Henares hasta Sigüenza. En Torralba se separa la vía de Soria. Hacia Zaragoza los trenes bajan por el valle del Jalón y pasan por Arcos de Jalón y Calatayud. En Casetas la línea se une a la que viene de Castejón para entrar en Zaragoza.\n\nEntre Calatayud y Ricla-La Almunia hay unos 36 kilómetros de vía única. En Calatayud la línea de alta velocidad tiene sus propias vías de ancho estándar.\n\nEl servicio regional entre Guadalajara y Zaragoza está interrumpido desde el 1 de abril de 2025 por obras entre Guadalajara y Plasencia de Jalón. Renfe cubre el trayecto por carretera.",
+    "geometry_source": {
+      "source_id": "osm-relation-9188086",
+      "parts": [
+        {
+          "relation_id": 9188086,
+          "from": [
+            -3.1823248,
+            40.6442124
+          ],
+          "source_id": "osm-relation-9188086",
+          "to": [
+            -1.0203212,
+            41.7225366
+          ],
+          "trim": true,
+          "file": "raw/osm/relation_9188086_linea_200_2026-12-17.json"
+        }
+      ]
+    },
+    "pk_restarts": [
+      {
+        "node": "arcos-de-jalon",
+        "pk_km": 182,
+        "pk_decreasing": false
+      }
+    ]
+  },
+  "operators": [
+    {
+      "id": "adif",
+      "name": "Adif / Adif Alta Velocidad",
+      "role": "administrador_infraestructura",
+      "source_id": "adif-mapa-red"
+    },
+    {
+      "id": "renfe",
+      "name": "Renfe Viajeros",
+      "role": "operador",
+      "source_id": "renfe-gtfs-av-ld-md"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "guadalajara",
+      "name": "Guadalajara",
+      "kind": "estacion",
+      "adif_code": "70200",
+      "position": {
+        "lon": -3.18217988,
+        "lat": 40.6441293
+      },
+      "source_id": "adif-dependencias-jalon",
+      "description": "La estación de la ciudad está en la línea convencional de Madrid a Zaragoza. La alta velocidad para en Guadalajara-Yebes, en otra línea.",
+      "reference_pk_km": 56.8
+    },
+    {
+      "id": "yunquera-de-henares",
+      "name": "Yunquera de Henares",
+      "kind": "estacion",
+      "adif_code": "70202",
+      "position": {
+        "lon": -3.16314345,
+        "lat": 40.74704229
+      },
+      "source_id": "adif-dependencias-jalon",
+      "description": "La línea de Guadalajara a Sigüenza sigue el valle del Henares hasta Yunquera.",
+      "rank": "secundario"
+    },
+    {
+      "id": "humanes-de-mohernando",
+      "name": "Humanes de Mohernando",
+      "kind": "estacion",
+      "adif_code": "70204",
+      "position": {
+        "lon": -3.13898778,
+        "lat": 40.83114284
+      },
+      "source_id": "adif-dependencias-jalon",
+      "description": "La estación de Humanes de Mohernando se encuentra entre Yunquera y Espinosa, en la provincia de Guadalajara.",
+      "rank": "secundario"
+    },
+    {
+      "id": "espinosa-de-henares",
+      "name": "Espinosa de Henares",
+      "kind": "estacion",
+      "adif_code": "70207",
+      "position": {
+        "lon": -3.07316733,
+        "lat": 40.90970281
+      },
+      "source_id": "adif-dependencias-jalon",
+      "description": "La vía pasa por Espinosa antes de llegar al apeadero de Carrascosa de Henares.",
+      "rank": "secundario"
+    },
+    {
+      "id": "carrascosa-de-henares",
+      "name": "Carrascosa de Henares",
+      "kind": "estacion",
+      "adif_code": "70208",
+      "position": {
+        "lon": -3.0141358,
+        "lat": 40.90588672
+      },
+      "source_id": "adif-dependencias-jalon",
+      "description": "El apeadero se encuentra en el tramo del valle del Henares que va de Espinosa a Jadraque.",
+      "rank": "secundario"
+    },
+    {
+      "id": "jadraque",
+      "name": "Jadraque",
+      "kind": "estacion",
+      "adif_code": "70209",
+      "position": {
+        "lon": -2.93580094,
+        "lat": 40.93001733
+      },
+      "source_id": "adif-dependencias-jalon",
+      "description": "La línea continúa por el valle hacia Matillas y Baides en dirección a Sigüenza.",
+      "rank": "secundario"
+    },
+    {
+      "id": "matillas",
+      "name": "Matillas",
+      "kind": "estacion",
+      "adif_code": "70210",
+      "position": {
+        "lon": -2.84324702,
+        "lat": 40.95383257
+      },
+      "source_id": "adif-dependencias-jalon",
+      "description": "Entre Jadraque y Baides, la estación de Matillas se encuentra junto al Henares.",
+      "rank": "secundario"
+    },
+    {
+      "id": "baides",
+      "name": "Baides",
+      "kind": "estacion",
+      "adif_code": "70300",
+      "position": {
+        "lon": -2.7859248,
+        "lat": 41.00489872
+      },
+      "source_id": "adif-dependencias-jalon",
+      "description": "La estación de Baides está al oeste de Sigüenza. Durante las obras hay un enlace por carretera con los autobuses de Sigüenza.",
+      "reference_pk_km": 123.1,
+      "rank": "secundario"
+    },
+    {
+      "id": "siguenza",
+      "name": "Sigüenza",
+      "kind": "estacion",
+      "adif_code": "70302",
+      "position": {
+        "lon": -2.64644494,
+        "lat": 41.07130702
+      },
+      "source_id": "adif-dependencias-jalon",
+      "description": "Antes de las obras, algunos regionales del corredor del Henares terminaban en Sigüenza. Hacia el este la línea sube hasta la divisoria del Tajo y el Ebro.",
+      "reference_pk_km": 139.7
+    },
+    {
+      "id": "aguja-torralba",
+      "name": "Aguja de Torralba",
+      "kind": "bifurcacion",
+      "position": {
+        "lon": -2.495737,
+        "lat": 41.1351311
+      },
+      "source_id": "adif-tramos-v68",
+      "description": "Desde Guadalajara la vía de Soria se separa aquí de la de Medinaceli y Zaragoza.",
+      "rank": "secundario"
+    },
+    {
+      "id": "medinaceli",
+      "name": "Medinaceli",
+      "kind": "estacion",
+      "adif_code": "70401",
+      "position": {
+        "lon": -2.42122478,
+        "lat": 41.16524263
+      },
+      "source_id": "adif-dependencias-jalon",
+      "description": "Entre Torralba y Arcos de Jalón, la vía baja por el valle del Jalón. La estación está apartada del casco histórico de Medinaceli.",
+      "rank": "secundario"
+    },
+    {
+      "id": "arcos-de-jalon",
+      "name": "Arcos de Jalón",
+      "kind": "estacion",
+      "adif_code": "70403",
+      "position": {
+        "lon": -2.27768472,
+        "lat": 41.21563432
+      },
+      "source_id": "adif-dependencias-jalon",
+      "description": "Antes del corte, en Arcos de Jalón terminaban regionales procedentes de Zaragoza. Adif sitúa la estación en el kilómetro 182 de la línea."
+    },
+    {
+      "id": "santa-maria-de-huerta",
+      "name": "Santa María de Huerta",
+      "kind": "estacion",
+      "adif_code": "70404",
+      "position": {
+        "lon": -2.17799878,
+        "lat": 41.26390872
+      },
+      "source_id": "adif-dependencias-jalon",
+      "description": "Es la última parada de la provincia de Soria antes de entrar en Aragón en dirección a Zaragoza.",
+      "reference_pk_km": 192.1,
+      "rank": "secundario"
+    },
+    {
+      "id": "monreal-de-ariza",
+      "name": "Monreal de Ariza",
+      "kind": "estacion",
+      "adif_code": "70405",
+      "position": {
+        "lon": -2.10987736,
+        "lat": 41.29865841
+      },
+      "source_id": "adif-dependencias-jalon",
+      "description": "El apeadero de Monreal es la primera parada en la provincia de Zaragoza al llegar desde Arcos de Jalón.",
+      "rank": "secundario"
+    },
+    {
+      "id": "ariza",
+      "name": "Ariza",
+      "kind": "estacion",
+      "adif_code": "70500",
+      "position": {
+        "lon": -2.05955005,
+        "lat": 41.30962024
+      },
+      "source_id": "adif-dependencias-jalon",
+      "description": "La línea del Jalón pasa por Ariza antes de continuar hacia Cetina y Alhama de Aragón.",
+      "reference_pk_km": 205.0
+    },
+    {
+      "id": "cetina",
+      "name": "Cetina",
+      "kind": "estacion",
+      "adif_code": "70501",
+      "position": {
+        "lon": -1.9599271,
+        "lat": 41.2958866
+      },
+      "source_id": "adif-dependencias-jalon",
+      "description": "El apeadero de Cetina está entre Ariza y Alhama de Aragón.",
+      "rank": "secundario"
+    },
+    {
+      "id": "alhama-de-aragon",
+      "name": "Alhama de Aragón",
+      "kind": "estacion",
+      "adif_code": "70502",
+      "position": {
+        "lon": -1.90432707,
+        "lat": 41.29432783
+      },
+      "source_id": "adif-dependencias-jalon",
+      "description": "La vía acompaña al Jalón a su paso por Alhama de Aragón y sigue hacia Bubierca.",
+      "rank": "secundario"
+    },
+    {
+      "id": "bubierca",
+      "name": "Bubierca",
+      "kind": "estacion",
+      "adif_code": "70503",
+      "position": {
+        "lon": -1.85584368,
+        "lat": 41.31723736
+      },
+      "source_id": "adif-dependencias-jalon",
+      "description": "El apeadero de Bubierca se encuentra entre Alhama de Aragón y Ateca.",
+      "rank": "secundario"
+    },
+    {
+      "id": "ateca",
+      "name": "Ateca",
+      "kind": "estacion",
+      "adif_code": "70504",
+      "position": {
+        "lon": -1.78519451,
+        "lat": 41.32453733
+      },
+      "source_id": "adif-dependencias-jalon",
+      "description": "De Ateca a Calatayud se pasa por el apeadero de Terrer.",
+      "rank": "secundario"
+    },
+    {
+      "id": "terrer",
+      "name": "Terrer",
+      "kind": "estacion",
+      "adif_code": "70505",
+      "position": {
+        "lon": -1.70843522,
+        "lat": 41.32225266
+      },
+      "source_id": "adif-dependencias-jalon",
+      "description": "Es la última parada antes de Calatayud viniendo de Ariza.",
+      "rank": "secundario"
+    },
+    {
+      "id": "calatayud",
+      "name": "Calatayud",
+      "kind": "estacion",
+      "position": {
+        "lon": -1.6384166,
+        "lat": 41.3463614
+      },
+      "shared": true,
+      "anchor_geometry": true,
+      "reference_pk_km": 244.7
+    },
+    {
+      "id": "embid-de-jalon",
+      "name": "Embid de Jalón",
+      "kind": "estacion",
+      "adif_code": "70602",
+      "position": {
+        "lon": -1.593153,
+        "lat": 41.4213711
+      },
+      "source_id": "adif-dependencias-jalon",
+      "description": "Desde Calatayud la línea sigue el curso del río por vía única. Embid es la primera parada hacia Ricla.",
+      "rank": "secundario"
+    },
+    {
+      "id": "paracuellos-savinan",
+      "name": "Paracuellos-Saviñán",
+      "kind": "estacion",
+      "adif_code": "70603",
+      "position": {
+        "lon": -1.56769392,
+        "lat": 41.42938583
+      },
+      "source_id": "adif-dependencias-jalon",
+      "description": "La estación queda entre los apeaderos de Embid y Saviñán.",
+      "rank": "secundario"
+    },
+    {
+      "id": "savinan",
+      "name": "Saviñán",
+      "kind": "estacion",
+      "adif_code": "70604",
+      "position": {
+        "lon": -1.57114108,
+        "lat": 41.44405885
+      },
+      "source_id": "adif-dependencias-jalon",
+      "description": "El apeadero de Saviñán está entre la estación de Paracuellos-Saviñán y Morés.",
+      "rank": "secundario"
+    },
+    {
+      "id": "mores",
+      "name": "Morés",
+      "kind": "estacion",
+      "adif_code": "70605",
+      "position": {
+        "lon": -1.56618199,
+        "lat": 41.47855337
+      },
+      "source_id": "adif-dependencias-jalon",
+      "description": "La línea sigue por la margen del Jalón hacia Purroy y Morata.",
+      "rank": "secundario"
+    },
+    {
+      "id": "purroy",
+      "name": "Purroy",
+      "kind": "estacion",
+      "adif_code": "70606",
+      "position": {
+        "lon": -1.54018434,
+        "lat": 41.47719582
+      },
+      "source_id": "adif-dependencias-jalon",
+      "description": "El apeadero de Purroy se encuentra entre Morés y Morata de Jalón.",
+      "rank": "secundario"
+    },
+    {
+      "id": "morata-de-jalon",
+      "name": "Morata de Jalón",
+      "kind": "estacion",
+      "adif_code": "70607",
+      "position": {
+        "lon": -1.47856667,
+        "lat": 41.47548952
+      },
+      "source_id": "adif-dependencias-jalon",
+      "description": "De Morata a Ricla quedan unos ocho kilómetros de vía única antes de recuperar la doble vía.",
+      "reference_pk_km": 272.3,
+      "rank": "secundario"
+    },
+    {
+      "id": "ricla-la-almunia",
+      "name": "Ricla-La Almunia",
+      "kind": "estacion",
+      "adif_code": "70700",
+      "position": {
+        "lon": -1.40281007,
+        "lat": 41.50146486
+      },
+      "source_id": "adif-dependencias-jalon",
+      "description": "En Ricla-La Almunia se pasa de la vía única que llega de Calatayud a la doble vía hacia Zaragoza.",
+      "reference_pk_km": 280.4
+    },
+    {
+      "id": "calatorao",
+      "name": "Calatorao",
+      "kind": "estacion",
+      "adif_code": "70701",
+      "position": {
+        "lon": -1.36060844,
+        "lat": 41.52865404
+      },
+      "source_id": "adif-dependencias-jalon",
+      "description": "El apeadero de Calatorao es la primera parada de la doble vía entre Ricla y Casetas.",
+      "rank": "secundario"
+    },
+    {
+      "id": "salillas-de-jalon",
+      "name": "Salillas de Jalón",
+      "kind": "estacion",
+      "adif_code": "70702",
+      "position": {
+        "lon": -1.3254837,
+        "lat": 41.5680951
+      },
+      "source_id": "adif-dependencias-jalon",
+      "description": "En dirección a Zaragoza, el apeadero queda entre Calatorao y Épila.",
+      "rank": "secundario"
+    },
+    {
+      "id": "epila",
+      "name": "Épila",
+      "kind": "estacion",
+      "adif_code": "70703",
+      "position": {
+        "lon": -1.30096767,
+        "lat": 41.6096361
+      },
+      "source_id": "adif-dependencias-jalon",
+      "description": "Entre Épila y Grisén se encuentran los apeaderos de Rueda de Jalón-Lumpiaque y Plasencia de Jalón.",
+      "rank": "secundario"
+    },
+    {
+      "id": "rueda-de-jalon-lumpiaque",
+      "name": "Rueda de Jalón-Lumpiaque",
+      "kind": "estacion",
+      "adif_code": "70704",
+      "position": {
+        "lon": -1.28157692,
+        "lat": 41.63915775
+      },
+      "source_id": "adif-dependencias-jalon",
+      "description": "La vía pasa por el apeadero de Rueda de Jalón-Lumpiaque antes de alcanzar Plasencia de Jalón.",
+      "rank": "secundario"
+    },
+    {
+      "id": "plasencia-de-jalon",
+      "name": "Plasencia de Jalón",
+      "kind": "estacion",
+      "adif_code": "70705",
+      "position": {
+        "lon": -1.23425657,
+        "lat": 41.68947464
+      },
+      "source_id": "adif-dependencias-jalon",
+      "description": "El apeadero está en la línea convencional, al oeste de la aguja que da acceso al cambiador de ancho.",
+      "rank": "secundario"
+    },
+    {
+      "id": "aguja-plasencia-de-jalon",
+      "name": "Aguja de Plasencia de Jalón",
+      "kind": "bifurcacion",
+      "adif_code": "A7070",
+      "position": {
+        "lon": -1.21664356,
+        "lat": 41.70540093
+      },
+      "source_id": "adif-dependencias-jalon",
+      "description": "La línea de ancho ibérico pasa por la aguja que comunica con el cambiador de ancho de Plasencia de Jalón.",
+      "reference_pk_km": 308.6,
+      "rank": "secundario"
+    },
+    {
+      "id": "grisen",
+      "name": "Grisén",
+      "kind": "estacion",
+      "adif_code": "70706",
+      "position": {
+        "lon": -1.16590263,
+        "lat": 41.74519878
+      },
+      "source_id": "adif-dependencias-jalon",
+      "description": "En Grisén la línea deja el valle del Jalón y continúa hacia Casetas, en la entrada a Zaragoza.",
+      "reference_pk_km": 314.6,
+      "rank": "secundario"
+    },
+    {
+      "id": "casetas",
+      "name": "Casetas",
+      "kind": "estacion",
+      "position": {
+        "lon": -1.0204905,
+        "lat": 41.7227337
+      },
+      "shared": true,
+      "anchor_geometry": true,
+      "reference_pk_km": 327.5
+    }
+  ],
+  "connections": [],
+  "attribute_sections": [
+    {
+      "attribute": "tracks",
+      "from_node": "guadalajara",
+      "to_node": "calatayud",
+      "value": 2,
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-17",
+      "note": "Las secciones 022000120 a 022000180 de Adif figuran con vía doble."
+    },
+    {
+      "attribute": "tracks",
+      "from_node": "calatayud",
+      "to_node": "ricla-la-almunia",
+      "value": 1,
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-17",
+      "note": "Las secciones 022000190 y 022000200 están en vía única."
+    },
+    {
+      "attribute": "tracks",
+      "from_node": "ricla-la-almunia",
+      "to_node": "casetas",
+      "value": 2,
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-17",
+      "note": "En la 022000210 vuelve la vía doble y se mantiene hasta Casetas."
+    },
+    {
+      "attribute": "gauge",
+      "from_node": "guadalajara",
+      "to_node": "casetas",
+      "value": "iberico",
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-17",
+      "note": "Ancho ibérico en los doce tramos de la 200."
+    },
+    {
+      "attribute": "electrification",
+      "from_node": "guadalajara",
+      "to_node": "casetas",
+      "value": "3 kV CC",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Mapa 3. Catenaria de corriente continua a 3 kV en la línea convencional. Las doce secciones de Adif están electrificadas."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "guadalajara",
+      "to_node": "ariza",
+      "value": 160,
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Mapa 3. Velocidad máxima de Guadalajara a Ariza por Torralba."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "ariza",
+      "to_node": "calatayud",
+      "value": 155,
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Mapa 3. Velocidad máxima de Ariza a Calatayud."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "calatayud",
+      "to_node": "ricla-la-almunia",
+      "value": 140,
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Mapa 3. Velocidad máxima entre Calatayud y Ricla."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "ricla-la-almunia",
+      "to_node": "casetas",
+      "value": 160,
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Mapa 3. Velocidad máxima de Ricla a Casetas."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "guadalajara",
+      "to_node": "ariza",
+      "value": "blad",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Mapa 4. Bloqueo de liberación automática en vía doble de Guadalajara a Ariza, por Torralba."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "ariza",
+      "to_node": "calatayud",
+      "value": "bad",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Mapa 4. Bloqueo automático de vía doble de Ariza a Calatayud."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "calatayud",
+      "to_node": "ricla-la-almunia",
+      "value": "bau",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Mapa 4. Bloqueo automático de vía única de Calatayud a Ricla."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "ricla-la-almunia",
+      "to_node": "casetas",
+      "value": "bab",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Mapa 4. Bloqueo automático banalizado de Ricla a Casetas."
+    },
+    {
+      "attribute": "mando",
+      "from_node": "guadalajara",
+      "to_node": "casetas",
+      "value": "ctc",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Mapa 4. Control de tráfico centralizado de Guadalajara a Casetas."
+    },
+    {
+      "attribute": "proteccion_tren",
+      "from_node": "guadalajara",
+      "to_node": "casetas",
+      "value": "asfa",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Mapa 4. Tren tierra y ASFA convencional."
+    }
+  ],
+  "corridor_filter": {
+    "description": "El servicio ferroviario entre Guadalajara y Zaragoza por Sigüenza, Arcos de Jalón y Calatayud está suspendido por obras. Se excluyen los desplazamientos por carretera.",
+    "min_node_stops": 2
+  },
+  "stop_mappings": {
+    "70200": {
+      "node": "guadalajara"
+    },
+    "70202": {
+      "node": "yunquera-de-henares"
+    },
+    "70204": {
+      "node": "humanes-de-mohernando"
+    },
+    "70207": {
+      "node": "espinosa-de-henares"
+    },
+    "70208": {
+      "node": "carrascosa-de-henares"
+    },
+    "70209": {
+      "node": "jadraque"
+    },
+    "70210": {
+      "node": "matillas"
+    },
+    "70300": {
+      "node": "baides"
+    },
+    "70302": {
+      "node": "siguenza"
+    },
+    "70401": {
+      "node": "medinaceli"
+    },
+    "70403": {
+      "node": "arcos-de-jalon"
+    },
+    "70404": {
+      "node": "santa-maria-de-huerta"
+    },
+    "70405": {
+      "node": "monreal-de-ariza"
+    },
+    "70500": {
+      "node": "ariza"
+    },
+    "70501": {
+      "node": "cetina"
+    },
+    "70502": {
+      "node": "alhama-de-aragon"
+    },
+    "70503": {
+      "node": "bubierca"
+    },
+    "70504": {
+      "node": "ateca"
+    },
+    "70505": {
+      "node": "terrer"
+    },
+    "70600": {
+      "node": "calatayud"
+    },
+    "70602": {
+      "node": "embid-de-jalon"
+    },
+    "70603": {
+      "node": "paracuellos-savinan"
+    },
+    "70604": {
+      "node": "savinan"
+    },
+    "70605": {
+      "node": "mores"
+    },
+    "70606": {
+      "node": "purroy"
+    },
+    "70607": {
+      "node": "morata-de-jalon"
+    },
+    "70700": {
+      "node": "ricla-la-almunia"
+    },
+    "70701": {
+      "node": "calatorao"
+    },
+    "70702": {
+      "node": "salillas-de-jalon"
+    },
+    "70703": {
+      "node": "epila"
+    },
+    "70704": {
+      "node": "rueda-de-jalon-lumpiaque"
+    },
+    "70705": {
+      "node": "plasencia-de-jalon"
+    },
+    "70706": {
+      "node": "grisen"
+    },
+    "70800": {
+      "node": "casetas"
+    }
+  }
+}

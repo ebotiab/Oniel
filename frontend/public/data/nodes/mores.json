@@ -1,0 +1,1 @@
+{"node": {"id": "mores", "name": "Morés", "kind": "estacion", "rank": "secundario", "lon": -1.566355, "lat": 41.478671, "adif_code": "70605", "description": "La línea sigue por la margen del Jalón hacia Purroy y Morata.", "details": {}, "line_id": "guadalajara-casetas", "km": 204.198, "reference_pk_km": null, "seq": 25}, "date": "2026-12-18", "calls": [], "destinations": []}

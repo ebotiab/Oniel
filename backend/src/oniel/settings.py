@@ -108,6 +108,7 @@ class Settings(BaseSettings):
         "zaragoza-teruel-sagunt",
         "enlace-pasillo-verde",
         "villalba-segovia",
+        "guadalajara-casetas",
     ]
 
 

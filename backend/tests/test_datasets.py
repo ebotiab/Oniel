@@ -273,10 +273,9 @@ async def test_a_new_file_keeps_the_previous_dataset(
         + 426
         + 475
         + 20  # los regionales de Valladolid a Santander
-        + 84  # los regionales de Zaragoza a Logroño, Pamplona, Vitoria y Calatayud y los de Logroño a Alfaro
+        + 61  # regionales del Ebro y Navarra sin el plan alternativo del Jalón
         + 4  # los Intercity de Miranda de Ebro a Bilbao
         + 42  # regionales en la línea de Huelva que no se cuentan en otras líneas
-        + 12  # los regionales de Madrid-Chamartín a Sigüenza, que entran con el túnel de Atocha a Chamartín
         + 6  # los Intercity de Vitoria a San Sebastián que añade Vitoria–Irún
         + 10  # viajes de Albacete hacia Hellín
         + 19  # regresos de Cerbère a Portbou
@@ -309,10 +308,9 @@ async def test_a_new_file_keeps_the_previous_dataset(
         + 426
         + 475
         + 20  # los regionales de Valladolid a Santander
-        + 84  # los regionales de Zaragoza a Logroño, Pamplona, Vitoria y Calatayud y los de Logroño a Alfaro
+        + 61  # regionales del Ebro y Navarra sin el plan alternativo del Jalón
         + 4  # los Intercity de Miranda de Ebro a Bilbao
         + 42  # regionales en la línea de Huelva que no se cuentan en otras líneas
-        + 12  # los regionales de Madrid-Chamartín a Sigüenza, que entran con el túnel de Atocha a Chamartín
         + 6  # los Intercity de Vitoria a San Sebastián que añade Vitoria–Irún
         + 10  # viajes de Albacete hacia Hellín
         + 19  # regresos de Cerbère a Portbou
@@ -361,12 +359,12 @@ async def test_a_new_file_keeps_the_previous_dataset(
     passes += 2028 + 4255  # la de València a Alicante por Xàtiva, publicados y estimados
     passes += 2375 + 3164  # Madrid a Valladolid con el acceso de Ávila
     passes += 372 + 993  # la de Palencia a Santander, publicados y estimados
-    passes += 427 + 1640  # la de Zaragoza a Logroño, publicados y estimados
+    passes += 413 + 1585  # la de Zaragoza a Logroño, publicados y estimados
     passes += 192 + 448  # la de Castejón a Pamplona, publicados y estimados
     passes += 18 + 66  # la de Miranda de Ebro a Bilbao, publicados y estimados
     passes += 48 + 391  # la de Sevilla a Huelva, publicados y estimados
     # los tres enlaces de #260: Soto de Cerrato, Aljucén a La Garrovilla y el túnel de Madrid
-    passes += 6 + 128 + (555 + 423)
+    passes += 6 + 128 + (555 + 387)
     passes += 1427 + 342  # Vitoria–Irún
     passes += 472 + 78  # ampliación a La Encina y enlace a Caudete
     passes += 6  # la 014, sin incorporar viajes
@@ -754,52 +752,44 @@ async def test_importing_the_same_file_again_duplicates_nothing(
         + 426
         + 475
         + 20  # los regionales de Valladolid a Santander
-        + 84  # los regionales de Zaragoza a Logroño, Pamplona, Vitoria y Calatayud y los de Logroño a Alfaro
+        + 61  # regionales del Ebro y Navarra sin el plan alternativo del Jalón
         + 4  # los Intercity de Miranda de Ebro a Bilbao
         + 42  # regionales en la línea de Huelva que no se cuentan en otras líneas
-        + 12  # los regionales de Madrid-Chamartín a Sigüenza, que entran con el túnel de Atocha a Chamartín
         + 6  # los Intercity de Vitoria a San Sebastián que añade Vitoria–Irún
         + 10  # viajes de Albacete hacia Hellín
         + 19  # regresos de Cerbère a Portbou
         + 10  # los trenes que empiezan o acaban en Cercedilla
     )
-    assert (
-        await conn.fetchval("SELECT count(*) FROM services")
-        == 644
-        + 643
-        + 2
-        * (
-            37
-            + 555
-            + 8
-            + 13
-            + 465
-            + 92
-            + 175
-            + 661
-            + 409
-            + 66
-            + 33
-            + 77
-            + 293
-            + 168  # 145 regionales, 13 Alvia y 10 AVE al incorporar Cádiz
-            + 114
-            + 115
-            + 117
-            + 63
-            + 54  # Zaragoza y Caspe
-            + 426
-            + 475
-            + 20  # los regionales de Valladolid a Santander
-            + 84  # los regionales de Zaragoza a Logroño, Pamplona, Vitoria y Calatayud y los de Logroño a Alfaro
-            + 4  # los Intercity de Miranda de Ebro a Bilbao
-            + 42  # regionales en la línea de Huelva que no se cuentan en otras líneas
-            + 12  # los regionales de Madrid-Chamartín a Sigüenza, que entran con el túnel de Atocha a Chamartín
-            + 6  # los Intercity de Vitoria a San Sebastián que añade Vitoria–Irún
-            + 10  # viajes de Albacete hacia Hellín
-            + 19  # regresos de Cerbère a Portbou
-            + 10  # los trenes que empiezan o acaban en Cercedilla
-        )
+    assert await conn.fetchval("SELECT count(*) FROM services") == 644 + 643 + 2 * (
+        37
+        + 555
+        + 8
+        + 13
+        + 465
+        + 92
+        + 175
+        + 661
+        + 409
+        + 66
+        + 33
+        + 77
+        + 293
+        + 168  # 145 regionales, 13 Alvia y 10 AVE al incorporar Cádiz
+        + 114
+        + 115
+        + 117
+        + 63
+        + 54  # Zaragoza y Caspe
+        + 426
+        + 475
+        + 20  # los regionales de Valladolid a Santander
+        + 61  # regionales del Ebro y Navarra sin el plan alternativo del Jalón
+        + 4  # los Intercity de Miranda de Ebro a Bilbao
+        + 42  # regionales en la línea de Huelva que no se cuentan en otras líneas
+        + 6  # los Intercity de Vitoria a San Sebastián que añade Vitoria–Irún
+        + 10  # viajes de Albacete hacia Hellín
+        + 19  # regresos de Cerbère a Portbou
+        + 10  # los trenes que empiezan o acaban en Cercedilla
     )
 
 
@@ -839,73 +829,68 @@ async def test_import_all_takes_several_files_and_drops_undeclared_datasets(
         stats.assert_awaited_once_with(conn)
     assert [g["dataset"]["id"] for g in result["gtfs"]] == [FEED_DATASET_ID, NEWER_ID]
     # los 409 del final son los de las cuatro líneas de Extremadura que no estaban en otra
-    assert (
-        [g["trips_imported"] for g in result["gtfs"]]
-        == [
-            644
-            + 37
-            + 555
-            + 8
-            + 13
-            + 465
-            + 92
-            + 175
-            + 661
-            + 409
-            + 66
-            + 33
-            + 77
-            + 293
-            + 168  # 145 regionales, 13 Alvia y 10 AVE al incorporar Cádiz
-            + 114
-            + 115
-            + 117
-            + 63
-            + 54  # Zaragoza y Caspe
-            + 426
-            + 475
-            + 20  # los regionales de Valladolid a Santander
-            + 84  # los regionales de Zaragoza a Logroño, Pamplona, Vitoria y Calatayud y los de Logroño a Alfaro
-            + 4  # los Intercity de Miranda de Ebro a Bilbao
-            + 42  # regionales en la línea de Huelva que no se cuentan en otras líneas
-            + 12  # los regionales de Madrid-Chamartín a Sigüenza, que entran con el túnel de Atocha a Chamartín
-            + 6  # los Intercity de Vitoria a San Sebastián
-            + 10  # viajes de Albacete hacia Hellín
-            + 19  # regresos de Cerbère a Portbou
-            + 10,  # los trenes que empiezan o acaban en Cercedilla
-            643
-            + 37
-            + 555
-            + 8
-            + 13
-            + 465
-            + 92
-            + 175
-            + 661
-            + 409
-            + 66
-            + 33
-            + 77
-            + 293
-            + 168  # 145 regionales, 13 Alvia y 10 AVE al incorporar Cádiz
-            + 114
-            + 115
-            + 117
-            + 63
-            + 54  # Zaragoza y Caspe
-            + 426
-            + 475
-            + 20  # los regionales de Valladolid a Santander
-            + 84  # los regionales de Zaragoza a Logroño, Pamplona, Vitoria y Calatayud y los de Logroño a Alfaro
-            + 4  # los Intercity de Miranda de Ebro a Bilbao
-            + 42  # regionales en la línea de Huelva que no se cuentan en otras líneas
-            + 12  # los regionales de Madrid-Chamartín a Sigüenza, que entran con el túnel de Atocha a Chamartín
-            + 6  # los Intercity de Vitoria a San Sebastián
-            + 10  # viajes de Albacete hacia Hellín
-            + 19  # regresos de Cerbère a Portbou
-            + 10,  # los trenes que empiezan o acaban en Cercedilla
-        ]
-    )
+    assert [g["trips_imported"] for g in result["gtfs"]] == [
+        644
+        + 37
+        + 555
+        + 8
+        + 13
+        + 465
+        + 92
+        + 175
+        + 661
+        + 409
+        + 66
+        + 33
+        + 77
+        + 293
+        + 168  # 145 regionales, 13 Alvia y 10 AVE al incorporar Cádiz
+        + 114
+        + 115
+        + 117
+        + 63
+        + 54  # Zaragoza y Caspe
+        + 426
+        + 475
+        + 20  # los regionales de Valladolid a Santander
+        + 61  # regionales del Ebro y Navarra sin el plan alternativo del Jalón
+        + 4  # los Intercity de Miranda de Ebro a Bilbao
+        + 42  # regionales en la línea de Huelva que no se cuentan en otras líneas
+        + 6  # los Intercity de Vitoria a San Sebastián
+        + 10  # viajes de Albacete hacia Hellín
+        + 19  # regresos de Cerbère a Portbou
+        + 10,  # los trenes que empiezan o acaban en Cercedilla
+        643
+        + 37
+        + 555
+        + 8
+        + 13
+        + 465
+        + 92
+        + 175
+        + 661
+        + 409
+        + 66
+        + 33
+        + 77
+        + 293
+        + 168  # 145 regionales, 13 Alvia y 10 AVE al incorporar Cádiz
+        + 114
+        + 115
+        + 117
+        + 63
+        + 54  # Zaragoza y Caspe
+        + 426
+        + 475
+        + 20  # los regionales de Valladolid a Santander
+        + 61  # regionales del Ebro y Navarra sin el plan alternativo del Jalón
+        + 4  # los Intercity de Miranda de Ebro a Bilbao
+        + 42  # regionales en la línea de Huelva que no se cuentan en otras líneas
+        + 6  # los Intercity de Vitoria a San Sebastián
+        + 10  # viajes de Albacete hacia Hellín
+        + 19  # regresos de Cerbère a Portbou
+        + 10,  # los trenes que empiezan o acaban en Cercedilla
+    ]
     assert result["datasets_removed"] == []
     # la instantánea lleva el estado actual (el conjunto activo) y un recuento compacto por conjunto
     coverage = json.loads((tmp_path / "coverage.json").read_text(encoding="utf-8"))
@@ -944,41 +929,37 @@ async def test_import_all_takes_several_files_and_drops_undeclared_datasets(
     # un conjunto que deja de estar declarado se retira, también de la instantánea
     result = await run(both[:1], tmp_path)
     assert result["datasets_removed"] == [NEWER_ID]
-    assert (
-        await conn.fetchval("SELECT count(*) FROM services")
-        == (
-            644
-            + 37
-            + 555
-            + 8
-            + 13
-            + 465
-            + 92
-            + 175
-            + 661
-            + 409
-            + 66
-            + 33
-            + 77
-            + 293
-            + 168  # 145 regionales, 13 Alvia y 10 AVE al incorporar Cádiz
-            + 114
-            + 115
-            + 117
-            + 63
-            + 54  # Zaragoza y Caspe
-            + 426
-            + 475
-            + 20  # los regionales de Valladolid a Santander
-            + 84  # los regionales de Zaragoza a Logroño, Pamplona, Vitoria y Calatayud y los de Logroño a Alfaro
-            + 4  # los Intercity de Miranda de Ebro a Bilbao
-            + 42  # regionales en la línea de Huelva que no se cuentan en otras líneas
-            + 12  # los regionales de Madrid-Chamartín a Sigüenza, que entran con el túnel de Atocha a Chamartín
-            + 6  # los Intercity de Vitoria a San Sebastián que añade Vitoria–Irún
-            + 10  # viajes de Albacete hacia Hellín
-            + 19  # regresos de Cerbère a Portbou
-            + 10  # los trenes que empiezan o acaban en Cercedilla
-        )
+    assert await conn.fetchval("SELECT count(*) FROM services") == (
+        644
+        + 37
+        + 555
+        + 8
+        + 13
+        + 465
+        + 92
+        + 175
+        + 661
+        + 409
+        + 66
+        + 33
+        + 77
+        + 293
+        + 168  # 145 regionales, 13 Alvia y 10 AVE al incorporar Cádiz
+        + 114
+        + 115
+        + 117
+        + 63
+        + 54  # Zaragoza y Caspe
+        + 426
+        + 475
+        + 20  # los regionales de Valladolid a Santander
+        + 61  # regionales del Ebro y Navarra sin el plan alternativo del Jalón
+        + 4  # los Intercity de Miranda de Ebro a Bilbao
+        + 42  # regionales en la línea de Huelva que no se cuentan en otras líneas
+        + 6  # los Intercity de Vitoria a San Sebastián que añade Vitoria–Irún
+        + 10  # viajes de Albacete hacia Hellín
+        + 19  # regresos de Cerbère a Portbou
+        + 10  # los trenes que empiezan o acaban en Cercedilla
     )
     assert sorted(p.name for p in (tmp_path / "historico").iterdir()) == sorted(
         [FEED_DATASET_ID, "nodes", "segments"]

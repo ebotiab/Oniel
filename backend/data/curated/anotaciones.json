@@ -124,6 +124,25 @@
       "checked_on": "2026-12-17"
     },
     {
+      "id": "jalon-servicio-2025-04-01",
+      "kind": "interrupcion",
+      "status": "vigente",
+      "line_id": "guadalajara-casetas",
+      "from_node": "guadalajara",
+      "to_node": "casetas",
+      "start_date": "2025-04-01",
+      "expected_end_date": null,
+      "expected_end_text": null,
+      "ended_on": null,
+      "reason": "Las obras entre Guadalajara y Plasencia de Jalón interrumpen los regionales del valle del Jalón.",
+      "note": "Los autobuses de Renfe cubren el viaje entre Guadalajara y Zaragoza, incluido el enlace de Baides con Sigüenza. Desde Casetas a Zaragoza siguen circulando trenes de la línea del Ebro. Renfe no fija la fecha de reanudación.",
+      "source_ids": [
+        "renfe-pat-jalon-2025-04",
+        "transportes-revision-osp-2024"
+      ],
+      "checked_on": "2026-12-17"
+    },
+    {
       "id": "proyecto-lav-mora-alcazar",
       "kind": "proyecto",
       "status": "sin_ejecutar",
