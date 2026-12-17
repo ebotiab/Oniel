@@ -1,0 +1,15 @@
+{
+  "descripcion": "Comprobación de servicios tras las obras de la línea de Huesca.",
+  "consultas": [
+    {
+      "source_id": "renfe-md-tardienta-2026-07",
+      "titulo": "Recuperación de horarios de los regionales de Huesca y del corredor de Lleida",
+      "editor": "Renfe Viajeros",
+      "url": "https://grupo.renfe.com/es/es/sala-de-prensa/avisos/2026/junio/renfe-recupera-horarios-habituales-huesca-zaragoza-lleida",
+      "consulta": "2026-12-17T10:37:30+01:00",
+      "sha256": "1ed8b49f73646911f4b7dc1d6bbd070900aef277f8f376c577716c7f1308d713",
+      "resumen": "El 1 de julio de 2026 se recuperaron los horarios anteriores a las obras. Salidas de Huesca a las 06:23 y de Zaragoza a las 06:24 hacia Huesca y a las 06:10 hacia Lleida.",
+      "alcance": "Las tres horas de salida se mantienen en el calendario del viernes 18 de diciembre. El 15650 de las 06:10 figura solo hasta Binéfar. Se respeta ese destino y se distinguen los días de salida del 15657 desde Binéfar o Lleida. No se prolongan el 17052 y el 17503 más allá del 6 de enero."
+    }
+  ]
+}

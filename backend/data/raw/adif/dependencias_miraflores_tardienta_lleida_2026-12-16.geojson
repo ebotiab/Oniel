@@ -1,0 +1,413 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": 21221,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.866797620975822,
+          41.6324292528794
+        ]
+      },
+      "properties": {
+        "FID": 21221,
+        "NOMBRE": "MIRAFLORES",
+        "COD_DEPEND": "71100",
+        "COD_TRAMO": "022000270",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "502973",
+        "CODIGO_POS": "50013",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4611164.6029,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19291,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.409757081409616,
+          42.1333019602462
+        ]
+      },
+      "properties": {
+        "FID": 19291,
+        "NOMBRE": "HUESCA",
+        "COD_DEPEND": "74200",
+        "COD_TRAMO": "120700055",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "221259",
+        "CODIGO_POS": "22005",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4667824.2261,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 21229,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.843407048782029,
+          41.7216167277251
+        ]
+      },
+      "properties": {
+        "FID": 21229,
+        "NOMBRE": "SAN JUAN DE MOZARRIFAR",
+        "COD_DEPEND": "78004",
+        "COD_TRAMO": "022000310",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "502973",
+        "CODIGO_POS": "50820",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4621115.7321,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19587,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.822166107467999,
+          41.7656450014084
+        ]
+      },
+      "properties": {
+        "FID": 19587,
+        "NOMBRE": "VILLANUEVA DE GALLEGO",
+        "COD_DEPEND": "78005",
+        "COD_TRAMO": "022000320",
+        "COD_TIPO_D": "A",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "502881",
+        "CODIGO_POS": "50830",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4626048.8286,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 21227,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.854603597543871,
+          41.695791899222
+        ]
+      },
+      "properties": {
+        "FID": 21227,
+        "NOMBRE": "ZARAGOZA-CORBERA ALTA",
+        "COD_DEPEND": "78007",
+        "COD_TRAMO": "022000300",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "502973",
+        "CODIGO_POS": "50014",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4618225.0618,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 18914,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.764130748507192,
+          41.8772484654466
+        ]
+      },
+      "properties": {
+        "FID": 18914,
+        "NOMBRE": "ZUERA",
+        "COD_DEPEND": "78100",
+        "COD_TRAMO": "022000320",
+        "COD_TIPO_D": "A",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "502989",
+        "CODIGO_POS": "50800",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4638564.5405,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 21231,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.640068116199973,
+          41.9962811795145
+        ]
+      },
+      "properties": {
+        "FID": 21231,
+        "NOMBRE": "ALMUDEVAR",
+        "COD_DEPEND": "78102",
+        "COD_TRAMO": "022000330",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "220211",
+        "CODIGO_POS": "22270",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4652057.4497,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 18849,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.5383460693623,
+          41.9757659497448
+        ]
+      },
+      "properties": {
+        "FID": 18849,
+        "NOMBRE": "TARDIENTA",
+        "COD_DEPEND": "78200",
+        "COD_TRAMO": "022000340",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "222261",
+        "CODIGO_POS": "22240",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4650016.793,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19589,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.369300215189211,
+          41.9379810094089
+        ]
+      },
+      "properties": {
+        "FID": 19589,
+        "NOMBRE": "GRAÑEN",
+        "COD_DEPEND": "78201",
+        "COD_TRAMO": "022000350",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "221164",
+        "CODIGO_POS": "22260",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4646237.7105,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20660,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.172268373559402,
+          41.8170782222197
+        ]
+      },
+      "properties": {
+        "FID": 20660,
+        "NOMBRE": "SARIÑENA",
+        "COD_DEPEND": "78203",
+        "COD_TRAMO": "022000350",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "222132",
+        "CODIGO_POS": "22200",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4633332.9341,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20663,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          0.148434376885237,
+          41.9061055973609
+        ]
+      },
+      "properties": {
+        "FID": 20663,
+        "NOMBRE": "SELGUA",
+        "COD_DEPEND": "78300",
+        "COD_TRAMO": "022000360",
+        "COD_TIPO_D": "A",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "221587",
+        "CODIGO_POS": "22400",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4644146.1376,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20666,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          0.196873644427663,
+          41.9137201322544
+        ]
+      },
+      "properties": {
+        "FID": 20666,
+        "NOMBRE": "MONZON-RIO CINCA",
+        "COD_DEPEND": "78301",
+        "COD_TRAMO": "022000370",
+        "COD_TIPO_D": "A",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "221587",
+        "CODIGO_POS": "22400",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4645140.4644,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 18719,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          0.291385968771366,
+          41.849754816618
+        ]
+      },
+      "properties": {
+        "FID": 18719,
+        "NOMBRE": "BINEFAR",
+        "COD_DEPEND": "78302",
+        "COD_TRAMO": "022000380",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "220612",
+        "CODIGO_POS": "22500",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4638334.1513,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20669,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          0.444874617638667,
+          41.7303043531162
+        ]
+      },
+      "properties": {
+        "FID": 20669,
+        "NOMBRE": "ALMACELLES",
+        "COD_DEPEND": "78304",
+        "COD_TRAMO": "022000390",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "250194",
+        "CODIGO_POS": "25100",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4625569.876,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 18720,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          0.632786271791445,
+          41.6208500982781
+        ]
+      },
+      "properties": {
+        "FID": 18720,
+        "NOMBRE": "LLEIDA-PIRINEUS",
+        "COD_DEPEND": "78400",
+        "COD_TRAMO": "120560010",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "251207",
+        "CODIGO_POS": "25007",
+        "COD_TITULA": "AV",
+        "UTM_Y": 4614058.5857,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 21225,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.855254037796416,
+          41.675481295347
+        ]
+      },
+      "properties": {
+        "FID": 21225,
+        "NOMBRE": "COGULLADA",
+        "COD_DEPEND": "78902",
+        "COD_TRAMO": "022000290",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "502973",
+        "CODIGO_POS": "50014",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4615968.5888,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 21223,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.857044254758508,
+          41.6299611408587
+        ]
+      },
+      "properties": {
+        "FID": 21223,
+        "NOMBRE": "MIRAFLORES-AGUJA KM. 0,9",
+        "COD_DEPEND": "A7890",
+        "COD_TRAMO": "022880010",
+        "COD_TIPO_D": "B",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "502973",
+        "CODIGO_POS": "50013",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4610910.7171,
+        "V_DESDE": 1
+      }
+    }
+  ]
+}

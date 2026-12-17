@@ -102,6 +102,7 @@ class Settings(BaseSettings):
         "reus-bif-vila-seca",
         "zaragoza-delicias-miraflores",
         "miraflores-caspe-reus",
+        "miraflores-tardienta-lleida",
     ]
 
 

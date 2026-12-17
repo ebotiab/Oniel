@@ -1,4 +1,4 @@
-"""El túnel ibérico de Zaragoza y la 210 comparten trenes, pero tienen calendarios distintos."""
+"""Los trenes del túnel de Zaragoza se reparten entre las líneas de Caspe, Lleida y Huesca."""
 
 from __future__ import annotations
 
@@ -17,6 +17,8 @@ from oniel.network.spec import load_feeds, load_network_spec
 
 TUNEL = "zaragoza-delicias-miraflores"
 CASPE = "miraflores-caspe-reus"
+MONZON = "miraflores-tardienta-lleida"
+HUESCA = "lav-zaragoza-huesca"
 R15 = {
     "15009",
     "15030",
@@ -37,7 +39,19 @@ R15 = {
 
 
 def test_caspe_y_el_tunel_de_zaragoza_en_las_cinco_ediciones() -> None:
-    lines = [load_network_spec(DATA_DIR / f"curated/{key}.json") for key in (TUNEL, CASPE)]
+    lines = [
+        load_network_spec(DATA_DIR / f"curated/{key}.json")
+        for key in (TUNEL, CASPE, MONZON, HUESCA)
+    ]
+    # Trenes-día por Miraflores hacia Tardienta, desde allí a Huesca en ancho
+    # ibérico o en ambos anchos, por Monzón y a la salida de Binéfar hacia Lleida.
+    viajeros = {
+        (11, 8): (606, 408, 634, 198, 142),
+        (11, 12): (542, 365, 575, 177, 126),
+        (11, 17): (460, 309, 499, 151, 108),
+        (12, 16): (652, 461, 617, 191, 129),
+        (12, 17): (610, 434, 582, 176, 117),
+    }
     # Trenes-día antes del recorte de cada edición por la siguiente y paradas
     # comerciales en Fuentes de Ebro y Val de Pilas (solo los regionales de Móra).
     totals = {
@@ -62,12 +76,56 @@ def test_caspe_y_el_tunel_de_zaragoza_en_las_cinco_ediciones() -> None:
         key = day.month, day.day
         seen.add(key)
         trains = [list(select_trips_for_spec(feed, line)) for line in lines]
-        tunnel, caspe = ({t.train_number for t in ts} for ts in trains)
+        tunnel, caspe, monzon, huesca = ({t.train_number for t in ts} for ts in trains)
+        assert len(monzon) == 24 and monzon < tunnel and not monzon & caspe
+        assert len(huesca) == 19 and len(monzon & huesca) == 15
+        assert monzon - huesca == {
+            "15506",
+            "15507",
+            "15509",
+            "15510",
+            "15550",
+            "15650",
+            "15657",
+            "17052",
+            "17503",
+        }
+        by_day: Counter[str] = Counter()
+        expres = {(11, 8): 14, (11, 12): 12}.get(key, 0)
+        assert Counter(t.product for t in trains[2]) == Counter(
+            {"Regional Exprés": expres, "Regional": len(trains[2]) - expres}
+        )
+        for train in trains[2]:
+            ids = {stop.stop_id for stop in train.stop_times}
+            assert {"04040", "70806", "70807", "71100", "78200"} <= ids
+            assert ("78302" in ids) != ("74200" in ids)
+            days = feed.service_dates[train.service_id]
+            for code in ids:
+                by_day[code] += len(days)
+            if day.month == 12:
+                if train.train_number in {"17052", "17503"}:
+                    assert max(days) <= dt.date(2027, 1, 6)
+                if train.train_number == "15650":
+                    assert train.stop_times[-1].stop_id == "78302"
+                if train.train_number == "17052":
+                    assert all(("78400" not in ids) == (d.weekday() == 5) for d in days)
+        assert by_day["78201"] == by_day["78203"] == by_day["78301"] == by_day["78302"]
+        assert by_day["71100"] == by_day["74200"] + by_day["78302"]
+        assert (
+            by_day["71100"],
+            by_day["74200"],
+            sum(len(feed.service_dates[t.service_id]) for t in trains[3]),
+            by_day["78302"],
+            by_day["78400"],
+        ) == viajeros[key]
+        assert {t.trip_id for t in trains[3] if t.product == "Regional"} == {
+            t.trip_id for t in trains[2] if "74200" in {s.stop_id for s in t.stop_times}
+        }
         assert len(tunnel) == 52
         assert caspe == R15
         assert caspe & tunnel == {"15308", "15309", "15311", "17050", "17056", "17501", "17505"}
         assert (
-            tuple(sum(len(feed.service_dates[t.service_id]) for t in ts) for ts in trains)
+            tuple(sum(len(feed.service_dates[t.service_id]) for t in ts) for ts in trains[:2])
             == totals[key][:2]
         )
         for station in ("71103", "71205"):

@@ -50,9 +50,9 @@ test.describe('La lista de zonas', () => {
     await page.goto('/')
     await abrirHoja(page)
     await page.getByTestId('filtro-lineas').fill('lleida')
-    // Lleida está en tres líneas. Cada una debe aparecer una sola vez, aunque se repita entre zonas.
-    await expect(page.getByTestId('lista-lineas').locator('.fila-linea')).toHaveCount(3)
-    for (const id of ['lav-madrid-barcelona', 'lleida-la-pobla', 'lleida-valls-sant-vicenc']) {
+    // Lleida está en cuatro líneas. Cada una debe aparecer una sola vez, aunque se repita entre zonas.
+    await expect(page.getByTestId('lista-lineas').locator('.fila-linea')).toHaveCount(4)
+    for (const id of ['lav-madrid-barcelona', 'lleida-la-pobla', 'lleida-valls-sant-vicenc', 'miraflores-tardienta-lleida']) {
       await expect(page.getByTestId('linea-' + id)).toHaveCount(1)
       await expect(page.getByTestId('linea-' + id)).toBeVisible()
     }

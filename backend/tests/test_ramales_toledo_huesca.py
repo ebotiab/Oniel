@@ -113,15 +113,22 @@ def test_toledo_trains_are_the_avant_and_they_also_run_on_the_sevilla_line(
 # Zaragoza – Huesca
 
 
-def test_huesca_geometry_is_the_070_relation(huesca: BuiltNetwork) -> None:
-    """Un solo trozo de la relación 9277290, del desvío junto a la bifurcación Huesca a la topera
-    de Huesca: 79,3 km, lo que suman los tres tramos que da Wikipedia."""
+def test_huesca_geometry_uses_the_five_sections_of_the_070(huesca: BuiltNetwork) -> None:
+    """De la bifurcación a la cabecera de Huesca. La vía de tres carriles se cuenta una vez."""
     coords = huesca.line.polyline.coords
-    assert haversine_km(coords[0], (-0.8679365, 41.6327802)) < 0.01
-    assert haversine_km(coords[-1], (-0.4097232, 42.1330289)) < 0.01
-    assert [p.source_id for p in huesca.line.part_spans] == ["osm-relation-9277290"]
+    assert haversine_km(coords[0], (-0.8679488, 41.6327813)) < 0.01
+    assert haversine_km(coords[-1], (-0.4096143, 42.1332795)) < 0.01
+    assert [p.source_id for p in huesca.line.part_spans] == ["adif-tramos-v68"] * 5
     assert not huesca.line.gaps_km and not huesca.line.joins_km
     assert huesca.line.polyline.length_km == pytest.approx(79.3, abs=0.1)
+    assert huesca.spec.line.reference_length_km == pytest.approx(78.93)
+    assert list(huesca.spec.line.geometry_source.parts[0].adif_sections or ()) == [
+        "120700010",
+        "120700020",
+        "120700030",
+        "120700040",
+        "120700055",
+    ]
     assert [n.spec.id for n in huesca.nodes] == ["bif-huesca", "tardienta", "huesca"]
     assert all(n.offset_m < 50 for n in huesca.nodes)
     assert all(n.spec.reference_pk_km is None for n in huesca.nodes)
@@ -139,7 +146,6 @@ def test_huesca_hangs_from_the_barcelona_line_without_moving_the_junction(
         via = barcelona.stop_mappings[stop_id].via
         assert [(v.line, v.node) for v in via] == [("lav-zaragoza-huesca", "bif-huesca")]
     assert {c.id: c.node_id for c in huesca.spec.connections} == {
-        "tardienta-lleida": "tardienta",
         "huesca-canfranc": "huesca",
     }
 
@@ -159,15 +165,13 @@ def test_single_track_and_mixed_gauge_from_tardienta(huesca: BuiltNetwork) -> No
     assert huesca.spec.line.zone == "aragon-navarra-rioja"
 
 
-def test_huesca_takes_the_ave_and_leaves_the_regional_trains_out(
+def test_huesca_counts_the_ave_and_the_regional_trains_only_on_shared_track(
     feed: GtfsFeed, ouigo_feed: GtfsFeed, huesca: BuiltNetwork
 ) -> None:
-    """11 AVE en el horario de pruebas, de Madrid y de Zaragoza. Los regionales que paran en
-    Tardienta o en Huesca van de Zaragoza a Tardienta por la línea convencional y paran en
-    alguna estación de ella: quedan fuera."""
+    """Once AVE y veintiocho variantes de Regional en la primera edición."""
     trips = select_trips_for_spec(feed, huesca.spec)
-    assert len(trips) == 11
-    assert Counter(t.product for t in trips) == {"AVE": 11}
+    assert len(trips) == 39
+    assert Counter(t.product for t in trips) == {"AVE": 11, "Regional": 28}
     assert select_trips_for_spec(ouigo_feed, huesca.spec) == []
     selected = {t.trip_id for t in trips}
     for trip in feed.trips.values():
@@ -177,6 +181,10 @@ def test_huesca_takes_the_ave_and_leaves_the_regional_trains_out(
     for trip in trips:
         calls = _stops(trip)
         assert DELICIAS in calls
+        if trip.product == "Regional":
+            assert {"70806", "70807", "71100", TARDIENTA, HUESCA} <= set(calls)
+            assert _passes(trip, feed, huesca) == ["tardienta:huesca"]
+            continue
         expected = ["bif-huesca:tardienta", "tardienta:huesca"]
         if HUESCA not in calls:
             expected = expected[:1]
@@ -189,7 +197,14 @@ def test_sources_are_registered() -> None:
         spec: NetworkSpec = load_network_spec(path)
         for part in spec.line.geometry_source.parts:
             source = sources[part.source_id]
-            assert source.license == "ODbL 1.0"
+            if path == HUESCA_SPEC:
+                assert source.id == "adif-tramos-v68"
+                assert (
+                    source.license
+                    == "© Administrador de infraestructuras ferroviarias. Cualquier uso con la mención de autoría indicada en la ficha"
+                )
+            else:
+                assert source.license == "ODbL 1.0"
             assert source.file == part.file and (DATA_DIR / part.file).exists()
         assert spec.line.verification_source_id in sources
         for section in spec.attribute_sections:

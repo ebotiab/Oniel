@@ -1,0 +1,455 @@
+{
+  "line": {
+    "id": "miraflores-tardienta-lleida",
+    "name": "Línea convencional Zaragoza-Miraflores – Tardienta – Lleida",
+    "short_name": "200",
+    "sort_order": 78,
+    "zone": "aragon-navarra-rioja",
+    "mode": "ferrocarril",
+    "infrastructure_manager": "adif",
+    "gauge_mm": 1668,
+    "electrification": "3 kV CC",
+    "max_speed_kmh": 160,
+    "tracks": 1,
+    "pk_origin_km": 0.0,
+    "reference_length_km": 187.901,
+    "status": "disponible",
+    "verification_source_id": "adif-declaracion-red-2026-mapas",
+    "description": "La línea convencional de Zaragoza a Lleida cruza el Ebro al salir de Miraflores y se dirige al norte por Villanueva de Gállego y Zuera. Hasta Tardienta discurre junto a la línea de alta velocidad de Huesca. Las dos tienen vías distintas, de ancho ibérico para los regionales y de ancho estándar para los AVE.\n\nEn Tardienta los trenes de Huesca y Canfranc dejan la línea de Lleida. Los de Lleida atraviesan Los Monegros, pasan por Sariñena y cruzan el Cinca en Monzón. Algunos regionales de Zaragoza terminan en Binéfar. De Binéfar a Lleida no hay paradas intermedias de viajeros en el horario de diciembre.",
+    "geometry_source": {
+      "source_id": "adif-tramos-v68",
+      "parts": [
+        {
+          "adif_sections": [
+            "022000280",
+            "022000290",
+            "022000300",
+            "022000310",
+            "022000320",
+            "022000330",
+            "022000340",
+            "022000350",
+            "022000360",
+            "022000370",
+            "022000380",
+            "022000390",
+            "022000400"
+          ],
+          "from": [
+            -0.8668278,
+            41.6323964
+          ],
+          "source_id": "adif-tramos-v68",
+          "to": [
+            0.6331005,
+            41.6210839
+          ],
+          "trim": true,
+          "file": "raw/adif/tramos_2026-12-16.geojson.gz"
+        }
+      ]
+    },
+    "pk_restarts": [
+      {
+        "node": "san-juan-de-mozarrifar",
+        "pk_km": 7.3
+      }
+    ]
+  },
+  "operators": [
+    {
+      "id": "adif",
+      "name": "Adif / Adif Alta Velocidad",
+      "role": "administrador_infraestructura",
+      "source_id": "adif-mapa-red"
+    },
+    {
+      "id": "renfe",
+      "name": "Renfe Viajeros",
+      "role": "operador",
+      "source_id": "renfe-gtfs-av-ld-md"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "zaragoza-miraflores",
+      "name": "Zaragoza-Miraflores",
+      "kind": "estacion",
+      "position": {
+        "lon": -0.8668278,
+        "lat": 41.6323964
+      },
+      "shared": true,
+      "anchor_geometry": true
+    },
+    {
+      "id": "aguja-miraflores",
+      "name": "Aguja de Miraflores",
+      "kind": "referencia",
+      "adif_code": "A7890",
+      "position": {
+        "lon": -0.85704425,
+        "lat": 41.62996114
+      },
+      "source_id": "adif-dependencias-tardienta",
+      "description": "Aquí se une la vía que viene del lado de La Cartuja. Los regionales de Tardienta entran y salen por Miraflores.",
+      "reference_pk_km": 0.9
+    },
+    {
+      "id": "cogullada",
+      "name": "Cogullada",
+      "kind": "referencia",
+      "adif_code": "78902",
+      "position": {
+        "lon": -0.85525404,
+        "lat": 41.6754813
+      },
+      "source_id": "adif-dependencias-tardienta",
+      "description": "Punto de paso al norte del Ebro, todavía en Zaragoza. Los regionales de Tardienta pasan sin parar.",
+      "reference_pk_km": 6.1
+    },
+    {
+      "id": "zaragoza-corbera-alta",
+      "name": "Zaragoza-Corbera Alta",
+      "kind": "referencia",
+      "adif_code": "78007",
+      "position": {
+        "lon": -0.8546036,
+        "lat": 41.6957919
+      },
+      "source_id": "adif-dependencias-tardienta",
+      "description": "Entre Cogullada y San Juan de Mozarrifar. En el horario de diciembre los trenes de viajeros pasan sin parar.",
+      "reference_pk_km": 8.5
+    },
+    {
+      "id": "san-juan-de-mozarrifar",
+      "name": "San Juan de Mozarrifar",
+      "kind": "referencia",
+      "adif_code": "78004",
+      "position": {
+        "lon": -0.84340705,
+        "lat": 41.72161673
+      },
+      "source_id": "adif-dependencias-tardienta",
+      "description": "Aquí cambia la cuenta de los kilómetros. Hacia Lleida la numeración vuelve al kilómetro 7,3.",
+      "reference_pk_km": 11.5
+    },
+    {
+      "id": "villanueva-de-gallego",
+      "name": "Villanueva de Gállego",
+      "kind": "estacion",
+      "adif_code": "78005",
+      "position": {
+        "lon": -0.82216611,
+        "lat": 41.765645
+      },
+      "source_id": "adif-dependencias-tardienta",
+      "description": "Paran regionales entre Zaragoza y Huesca, entre ellos los que siguen hacia Jaca y Canfranc. También paran algunos de los trenes de Lleida."
+    },
+    {
+      "id": "zuera",
+      "name": "Zuera",
+      "kind": "referencia",
+      "adif_code": "78100",
+      "position": {
+        "lon": -0.76413075,
+        "lat": 41.87724847
+      },
+      "source_id": "adif-dependencias-tardienta",
+      "description": "Los trenes que llevan viajeros de Zaragoza a Huesca y Lleida pasan por Zuera sin detenerse en el horario de diciembre.",
+      "reference_pk_km": 25.7
+    },
+    {
+      "id": "almudevar",
+      "name": "Almudévar",
+      "kind": "referencia",
+      "adif_code": "78102",
+      "position": {
+        "lon": -0.64006812,
+        "lat": 41.99628118
+      },
+      "source_id": "adif-dependencias-tardienta",
+      "description": "Entre Zuera y Tardienta. Los regionales pasan por aquí antes de separarse los de Huesca de los de Lleida.",
+      "reference_pk_km": 43.8
+    },
+    {
+      "id": "tardienta",
+      "name": "Tardienta",
+      "kind": "estacion",
+      "position": {
+        "lon": -0.5384365,
+        "lat": 41.9756772
+      },
+      "shared": true,
+      "anchor_geometry": true
+    },
+    {
+      "id": "granen",
+      "name": "Grañén",
+      "kind": "estacion",
+      "adif_code": "78201",
+      "position": {
+        "lon": -0.36930022,
+        "lat": 41.93798101
+      },
+      "source_id": "adif-dependencias-tardienta",
+      "description": "Primera parada de viajeros después de Tardienta en dirección a Lleida. Los trenes de Huesca ya han dejado la línea."
+    },
+    {
+      "id": "sarinena",
+      "name": "Sariñena",
+      "kind": "estacion",
+      "adif_code": "78203",
+      "position": {
+        "lon": -0.17226837,
+        "lat": 41.81707822
+      },
+      "source_id": "adif-dependencias-tardienta",
+      "description": "Los regionales de Zaragoza a Binéfar y Lleida paran aquí, entre Grañén y Monzón.",
+      "reference_pk_km": 90.9
+    },
+    {
+      "id": "selgua",
+      "name": "Selgua",
+      "kind": "referencia",
+      "adif_code": "78300",
+      "position": {
+        "lon": 0.14843438,
+        "lat": 41.9061056
+      },
+      "source_id": "adif-dependencias-tardienta",
+      "description": "Al oeste del Cinca. Los regionales de Zaragoza atraviesan Selgua sin detenerse antes de cruzar el río hacia Monzón.",
+      "reference_pk_km": 122.8
+    },
+    {
+      "id": "monzon-rio-cinca",
+      "name": "Monzón-Río Cinca",
+      "kind": "estacion",
+      "adif_code": "78301",
+      "position": {
+        "lon": 0.19687364,
+        "lat": 41.91372013
+      },
+      "source_id": "adif-dependencias-tardienta",
+      "description": "La estación está en Monzón, al este del Cinca. Paran tanto los regionales de Binéfar como los que continúan hasta Lleida.",
+      "reference_pk_km": 127.5
+    },
+    {
+      "id": "binefar",
+      "name": "Binéfar",
+      "kind": "estacion",
+      "adif_code": "78302",
+      "position": {
+        "lon": 0.29138597,
+        "lat": 41.84975482
+      },
+      "source_id": "adif-dependencias-tardienta",
+      "description": "Aquí terminan algunos regionales que salen de Zaragoza y empiezan otros en sentido inverso. Los que llegan a Lleida siguen por Almacelles.",
+      "reference_pk_km": 138.3
+    },
+    {
+      "id": "almacelles",
+      "name": "Almacelles",
+      "kind": "referencia",
+      "adif_code": "78304",
+      "position": {
+        "lon": 0.44487462,
+        "lat": 41.73030435
+      },
+      "source_id": "adif-dependencias-tardienta",
+      "description": "Punto de paso de los regionales en el trayecto entre Binéfar y Lleida. No tienen parada aquí en el horario de diciembre.",
+      "reference_pk_km": 159.3
+    },
+    {
+      "id": "lleida-pirineus",
+      "name": "Lleida-Pirineus",
+      "kind": "estacion",
+      "position": {
+        "lon": 0.6330353,
+        "lat": 41.6207307
+      },
+      "shared": true,
+      "anchor_geometry": true
+    }
+  ],
+  "connections": [],
+  "attribute_sections": [
+    {
+      "attribute": "tracks",
+      "from_node": "zaragoza-miraflores",
+      "to_node": "lleida-pirineus",
+      "value": 1,
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-17",
+      "note": "La tramificación V68 identifica vía única de ancho ibérico."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "zaragoza-miraflores",
+      "to_node": "lleida-pirineus",
+      "value": 160,
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Mapa 3. Máxima de 160 km/h en la línea 200."
+    },
+    {
+      "attribute": "proteccion_tren",
+      "from_node": "zaragoza-miraflores",
+      "to_node": "lleida-pirineus",
+      "value": "asfa",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Mapa 4. ASFA en la línea convencional."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "zaragoza-miraflores",
+      "to_node": "lleida-pirineus",
+      "value": "bau",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Mapa 4. Bloqueo automático de vía única."
+    },
+    {
+      "attribute": "mando",
+      "from_node": "zaragoza-miraflores",
+      "to_node": "lleida-pirineus",
+      "value": "ctc",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Mapa 4. El bloqueo lleva la indicación ctc."
+    }
+  ],
+  "corridor_filter": {
+    "description": "Se exige el paso por Miraflores y Tardienta o una parada intermedia exclusiva de la línea convencional. Un AVE que para en Tardienta o en Lleida no recorre por ello la línea 200.",
+    "min_node_stops": 2,
+    "any_of_stop_ids": [
+      "71100",
+      "78005",
+      "78201",
+      "78203",
+      "78301",
+      "78302"
+    ]
+  },
+  "stop_mappings": {
+    "71100": {
+      "node": "zaragoza-miraflores"
+    },
+    "78005": {
+      "node": "villanueva-de-gallego"
+    },
+    "78200": {
+      "node": "tardienta"
+    },
+    "78201": {
+      "node": "granen"
+    },
+    "78203": {
+      "node": "sarinena"
+    },
+    "78301": {
+      "node": "monzon-rio-cinca"
+    },
+    "78302": {
+      "node": "binefar"
+    },
+    "78400": {
+      "node": "lleida-pirineus"
+    },
+    "04040": {
+      "exits": [
+        "zaragoza-miraflores"
+      ],
+      "via": [
+        {
+          "line": "zaragoza-delicias-miraflores",
+          "node": "zaragoza-miraflores"
+        }
+      ]
+    },
+    "70806": {
+      "exits": [
+        "zaragoza-miraflores"
+      ],
+      "via": [
+        {
+          "line": "zaragoza-delicias-miraflores",
+          "node": "zaragoza-miraflores"
+        }
+      ]
+    },
+    "70807": {
+      "exits": [
+        "zaragoza-miraflores"
+      ],
+      "via": [
+        {
+          "line": "zaragoza-delicias-miraflores",
+          "node": "zaragoza-miraflores"
+        }
+      ]
+    },
+    "74200": {
+      "exits": [
+        "tardienta"
+      ],
+      "via": [
+        {
+          "line": "lav-zaragoza-huesca",
+          "node": "tardienta"
+        }
+      ]
+    },
+    "74204": {
+      "exits": [
+        "tardienta"
+      ]
+    },
+    "74206": {
+      "exits": [
+        "tardienta"
+      ]
+    },
+    "74207": {
+      "exits": [
+        "tardienta"
+      ]
+    },
+    "74208": {
+      "exits": [
+        "tardienta"
+      ]
+    },
+    "74209": {
+      "exits": [
+        "tardienta"
+      ]
+    },
+    "74211": {
+      "exits": [
+        "tardienta"
+      ]
+    },
+    "74213": {
+      "exits": [
+        "tardienta"
+      ]
+    },
+    "74214": {
+      "exits": [
+        "tardienta"
+      ]
+    },
+    "74216": {
+      "exits": [
+        "tardienta"
+      ]
+    },
+    "74217": {
+      "exits": [
+        "tardienta"
+      ]
+    }
+  }
+}

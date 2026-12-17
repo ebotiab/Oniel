@@ -445,8 +445,9 @@ def _link_turn(
     if groups and previous.line_id and edge.line_id:
         # Un acceso puede servir a dos grupos sin conectar los otros dos brazos.
         # En Delicias solo el lado de Casetas tiene acceso al cambiador.
-        before_group = groups.get(previous.line_id, "")
-        after_group = groups.get(edge.line_id, "")
+        # En Tardienta solo un lado de la 070 es de ancho mixto.
+        before_group = groups.get(previous.id, groups.get(previous.line_id, ""))
+        after_group = groups.get(edge.id, groups.get(edge.line_id, ""))
         if before_group != after_group and set(before_group.split()).isdisjoint(
             after_group.split()
         ):

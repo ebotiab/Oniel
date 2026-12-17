@@ -186,6 +186,7 @@ def test_estacion_y_paet_de_l_espluga_no_forman_un_empalme(tmp_path: Path) -> No
         "lav-madrid-barcelona": "estandar",
         "lleida-la-pobla": "iberico",
         VALLS: "iberico",
+        "miraflores-tardienta-lleida": "iberico",
     }
     # La ficha de la LAV incluye también los grupos de vías de Delicias.
     lines = [
@@ -193,6 +194,8 @@ def test_estacion_y_paet_de_l_espluga_no_forman_un_empalme(tmp_path: Path) -> No
         DATA_DIR / "curated/lleida-la-pobla.json",
         DATA_DIR / "curated/zaragoza-delicias-miraflores.json",
         DATA_DIR / "curated/zaragoza-castejon-logrono.json",
+        DATA_DIR / "curated/miraflores-tardienta-lleida.json",
+        DATA_DIR / "curated/lav-zaragoza-huesca.json",
     ]
     assert not validate_turns([*lines, path], DATA_DIR)["problems"]
     same = tmp_path / "colision.json"
@@ -208,3 +211,14 @@ def test_estacion_y_paet_de_l_espluga_no_forman_un_empalme(tmp_path: Path) -> No
     broken.write_text(json.dumps(spec))
     problems = validate_turns([broken, *lines[1:], path], DATA_DIR)["problems"]
     assert any("lleida-pirineus: los grupos de vías" in p for p in problems)
+
+    # La excepción por tramo solo tiene sentido si la vía toca la estación.
+    grupos_ajenos = tmp_path / "ajenos.json"
+    huesca = json.loads(lines[-1].read_text())
+    nodo = next(n for n in huesca["nodes"] if n["id"] == "tardienta")
+    grupos = nodo["details"]["track_groups"]
+    assert grupos.pop("lav-zaragoza-huesca:tardienta:huesca") == "estandar iberico"
+    grupos["zaragoza-delicias-miraflores:zaragoza-portillo:zaragoza-goya"] = "estandar iberico"
+    grupos_ajenos.write_text(json.dumps(huesca))
+    problems = validate_turns([*lines[:-1], grupos_ajenos, path], DATA_DIR)["problems"]
+    assert any("tardienta: los grupos de vías" in p for p in problems)
