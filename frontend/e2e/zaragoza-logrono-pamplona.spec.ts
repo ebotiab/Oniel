@@ -78,9 +78,16 @@ test.describe('Líneas convencionales de Zaragoza a Logroño y de Castejón a Pa
     expect(aPamplona.reverse_node_ids).toEqual(['zaragoza-delicias'])
     expect(aPamplona.node_ids).toContain('cambiador-zaragoza-delicias')
     expect(aPamplona.line_ids).toEqual([LAV, EBRO, NAVARRA])
-    const [porHaro, porZaragoza] = findRoutes(grafo, ATOCHA, 'logrono')
-    expect(porHaro.length_km).toBe(463.6)
-    expect(porHaro.node_ids).toContain('haro')
+    // No se pasa de Recoletos a la alta velocidad en Chamartín.
+    const [porZaragoza, porPio, porRecoletos] = findRoutes(grafo, ATOCHA, 'logrono')
+    expect(porPio.length_km).toBe(534.3)
+    expect(porPio.node_ids).toContain('madrid-principe-pio')
+    expect(porRecoletos.length_km).toBe(535.2)
+    expect(porRecoletos.node_ids).toContain('madrid-chamartin')
+    for (const r of [porPio, porRecoletos]) {
+      expect(r.node_ids).toContain('haro')
+      expect(r.reverse_node_ids).toEqual(['miranda-de-ebro'])
+    }
     expect(porZaragoza.length_km).toBe(472.1)
     expect(porZaragoza.line_ids).toEqual([LAV, EBRO])
     const [desdeZaragoza] = findRoutes(grafo, 'zaragoza-delicias', 'pamplona')

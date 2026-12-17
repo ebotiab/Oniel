@@ -44,7 +44,17 @@
   ],
   "nodes": [
     {"id": "madrid-chamartin", "name": "Madrid-Chamartín", "kind": "estacion", "adif_code": "17000", "position": {"lon": -3.6822622, "lat": 40.4720571}, "reference_pk_km": 0.0,
-     "description": "La estación del norte de Madrid. De aquí salen casi todos los trenes de alta velocidad a Valencia, Albacete, Alicante y Murcia y, hacia el norte, los de Segovia, Valladolid, Galicia, Asturias, Cantabria y el País Vasco; algunos vienen del norte, paran aquí y siguen hacia Levante. Los trenes de Valencia salen de aquí desde el 1 de julio de 2022. Con Madrid-Puerta de Atocha la unen dos túneles: el de alta velocidad, por el que los trenes de Levante pasan bajo Atocha sin parar, y el de Recoletos, por el que cruzan Madrid los regionales. Su nombre completo es Madrid-Chamartín-Clara Campoamor."},
+     "description": "Los trenes de alta velocidad que vienen del norte pueden seguir hacia Levante por el túnel de ancho estándar. Pasan bajo Atocha sin parar. Los regionales de ancho ibérico cruzan Madrid por las vías de Recoletos y llegan a Atocha Cercanías. Los andenes de los dos anchos están separados. Desde el 1 de julio de 2022 los trenes de Valencia salen de aquí. El nombre completo de la estación es Madrid-Chamartín-Clara Campoamor.",
+     "details": {
+       "track_groups": {
+         "lav-madrid-valencia": "estandar",
+         "lav-madrid-valladolid": "estandar",
+         "madrid-avila-valladolid": "iberico",
+         "enlace-atocha-chamartin": "iberico"
+       },
+       "track_groups_source_id": "adif-tramos-v68",
+       "track_groups_checked_on": "2026-12-17"
+     }},
     {"id": "paso-bajo-atocha", "name": "Paso bajo Madrid-Puerta de Atocha", "kind": "referencia", "rank": "secundario", "position": {"km": 7.3}, "reference_pk_km": 7.3,
      "description": "El túnel que cruza Madrid pasa aquí por debajo de las vías de la estación de Madrid-Puerta de Atocha. No tiene andén: los trenes de esta línea no paran en Atocha."},
     {"id": "bif-torrejon-de-velasco", "name": "Bifurcación Torrejón de Velasco", "kind": "bifurcacion", "shared": true, "position": {"lon": -3.75006, "lat": 40.19457}},

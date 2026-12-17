@@ -29,7 +29,12 @@ def test_trazado_y_conexiones_del_acceso() -> None:
     assert net.node(PINAR).spec.shared
     assert net.node(PINAR).spec.position == next(n.position for n in main.nodes if n.id == PINAR)
     assert spec.line.link_of == main.line.id and spec.line.link_towards == "las-matas"
-    assert [c.status for c in spec.connections] == ["no_cargada", "no_cargada"]
+    assert [(c.id, c.status) for c in spec.connections] == [
+        ("ramal-bif-chamartin-bif-principe-pio", "no_cargada")
+    ]
+    pasillo = load_network_spec(DATA_DIR / "curated/enlace-pasillo-verde.json")
+    assert pasillo.nodes[0].id == PP and pasillo.nodes[0].shared
+    assert pasillo.nodes[-1].id == "madrid-puerta-de-atocha" and pasillo.nodes[-1].shared
     assert "conv-pinar-principe-pio" not in {c.id for c in main.connections}
     for code in ("10000", "10001", "10002", "10005"):
         mapping = main.stop_mappings[code]

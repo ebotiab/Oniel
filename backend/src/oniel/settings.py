@@ -106,6 +106,7 @@ class Settings(BaseSettings):
         "enlace-cambiador-zaragoza",
         "canfranc-huesca",
         "zaragoza-teruel-sagunt",
+        "enlace-pasillo-verde",
     ]
 
 

@@ -403,6 +403,7 @@ def test_snapshot_alternatives_add_up_with_the_counts_of_each_line(
         "enlace-cambiador-zaragoza",
         "canfranc-huesca",
         "zaragoza-teruel-sagunt",
+        "enlace-pasillo-verde",
     ]
     coverage = _read("coverage.json")
     assert str(exported.date) == coverage["reference_date"]
@@ -509,7 +510,7 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
         (s.trains, s.without_alternative)
         for s in exported.segments
         if s.segment_id.startswith(f"{LAV_BURGOS}:")
-    ] == [(18, 4)] + [(20, 4)] * 3
+    ] == [(18, 8)] + [(20, 8)] * 3
     # Haro y Pamplona cierran dos anillos desde el Ebro.
     # Los dos ramales de Tarragona tienen una sola salida.
     # En Glòries los dos tramos del ramal de Estació de França quedan sin desvío.
@@ -517,7 +518,20 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     # y los AVE que pasan por allí paran en la terminal antes o después.
     # Los dos haces de Delicias no comunican por Portillo. El acceso desde
     # la vía de Casetas sí admite trenes que pasan por el cambiador.
-    assert (len(none), len(without)) == (218, 427)
+    assert (len(none), len(without)) == (199, 425)
+    # Desde Ávila los dos trenes pueden llegar a Chamartín por Ramón y Cajal.
+    pasillo = [s for s in exported.segments if s.segment_id.startswith("enlace-pasillo-verde:")]
+    assert len(pasillo) == 3
+    for seccion in pasillo:
+        assert (seccion.trains, seccion.with_alternative) == (2, 2)
+        assert len(seccion.groups) == 1
+        desvio = seccion.groups[0].alternative
+        assert desvio is not None
+        assert desvio.line_ids == ["madrid-avila-valladolid"]
+    recoletos = [
+        s for s in exported.segments if s.segment_id.startswith("enlace-atocha-chamartin:")
+    ]
+    assert [(s.trains, s.without_alternative) for s in recoletos] == [(43, 13)] * 3
     # La sección final desde B7801 es compartida y pertenece a la 070.
     canfranc = [s for s in exported.segments if s.segment_id.startswith("canfranc-huesca:")]
     assert len(canfranc) == 16
@@ -535,7 +549,7 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
         "lav-madrid-barcelona:bif-moncasi:bif-cambiador-zaragoza": (56, 8),
         "lav-madrid-barcelona:bif-cambiador-zaragoza:zaragoza-delicias": (63, 8),
         "zaragoza-castejon-logrono:zaragoza-delicias:aguja-cim-zaragoza": (33, 18),
-        "zaragoza-castejon-logrono:aguja-cim-zaragoza:utebo": (40, 32),
+        "zaragoza-castejon-logrono:aguja-cim-zaragoza:utebo": (40, 36),
         "enlace-cambiador-zaragoza:bif-cambiador-zaragoza:cambiador-zaragoza-delicias": (7, 0),
         "enlace-cambiador-zaragoza:cambiador-zaragoza-delicias:aguja-cim-zaragoza": (7, 0),
     }.items():
@@ -586,12 +600,14 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     }
     assert ramales == {
         "lav-la-sagra-toledo:bif-la-sagra:toledo": 30,
+        "lav-zaragoza-huesca:bif-huesca:tardienta": 4,
         "lav-zaragoza-huesca:tardienta:bif-hoya-de-huesca": 16,
         "lav-zaragoza-huesca:bif-hoya-de-huesca:huesca": 16,
     }
-    # El acceso hasta Tardienta tiene una vía paralela. La vía mixta no.
+    # El itinerario hasta la 200 por Burgos y Logroño exigía saltar de
+    # Recoletos a la alta velocidad de Valladolid en Chamartín.
     alta = _of(exported.segments, "lav-zaragoza-huesca:bif-huesca:tardienta")
-    assert alta.trains == alta.with_alternative == 4
+    assert alta.trains == alta.without_alternative == 4
     regionales = [
         s for s in exported.segments if s.segment_id.startswith("miraflores-tardienta-lleida:")
     ]
@@ -600,7 +616,7 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     ] * 5 + [(4, 0)] * 2
     vitoria = [s for s in exported.segments if s.segment_id.startswith(f"{BURGOS_VITORIA}:")]
     assert [(s.trains, s.with_alternative) for s in vitoria] == (
-        [(29, 14)] * 3 + [(33, 18)] + [(31, 20)] * 4
+        [(29, 8)] * 3 + [(33, 12)] + [(31, 20)] * 4
     )
     for tramo in ("logrono:haro", "haro:aguja-haro-miranda"):
         assert _of(exported.segments, f"logrono-miranda:{tramo}").with_alternative == 4
@@ -702,8 +718,11 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
         (19, 0),
         *([(70, 55)] * 5),
     ]
-    assert all(s.trains == s.without_alternative for s in convencional[:-6])
-    assert all(s.trains == 12 for s in convencional[:4])
+    # De Chamartín a Pinar los doce pueden pasar por el Pasillo Verde.
+    # De Pinar a Ávila solo queda la vuelta por Medina para dos servicios.
+    assert [(s.trains, s.without_alternative) for s in convencional[:-6]] == (
+        [(12, 0)] * 4 + [(43, 41)] * 4 + [(36, 34)] * 12
+    )
     # desde que Albacete está unida a Madrid por dos caminos, el convencional por Alcázar de San
     # Juan y el de alta velocidad por Cuenca, cada uno es el otro camino del otro: los 13 trenes
     # de Alcázar de San Juan a Albacete, los 86 de la línea de Valencia hasta la bifurcación de
@@ -870,8 +889,8 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     # de Burgos, y 26 de Palencia a León
     leon = [s for s in exported.segments if s.segment_id.startswith(f"{LAV_LEON}:")]
     assert [(s.trains, s.without_alternative) for s in leon] == [
-        (51, 28),
-        (51, 28),
+        (51, 32),
+        (51, 32),
         (33, 24),
         (35, 35),
         (26, 26),
@@ -892,8 +911,8 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     # los cinco que entran y salen de Zaragoza-Delicias y de Lleida-Pirineus tienen el baipás, y
     # solo llevan los trenes que paran en la estación o salen de la línea por ella. Con la regla
     # de giro, el baipás no vale para los trenes que acaban en la estación o salen de ella hacia
-    # el otro lado. En Zaragoza los cuatro AVE de Huesca tienen ahora el otro acceso
-    # a Tardienta. Los 16 de Lleida disponen de otro itinerario
+    # el otro lado. Para los cuatro AVE de Huesca no hay enlace entre las
+    # dos vías de Delicias. Los 16 de Lleida disponen de otro itinerario
     # entre estaciones por la línea convencional. No obliga a cruzar de ancho en Lleida.
     stations = {
         f"{BCN}:bif-moncasi:bif-cambiador-zaragoza": 56,
@@ -906,7 +925,7 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     without_bypass = {
         f"{BCN}:bif-moncasi:bif-cambiador-zaragoza": 8,
         f"{BCN}:bif-cambiador-zaragoza:zaragoza-delicias": 8,
-        f"{BCN}:zaragoza-delicias:bif-huesca": 0,
+        f"{BCN}:zaragoza-delicias:bif-huesca": 4,
         f"{BCN}:lleida-pirineus:bif-artesa-de-lleida": 0,
     }
     for s in barcelona:
