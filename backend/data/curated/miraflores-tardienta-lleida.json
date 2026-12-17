@@ -404,51 +404,151 @@
     "74204": {
       "exits": [
         "tardienta"
+      ],
+      "via": [
+        {
+          "line": "lav-zaragoza-huesca",
+          "node": "tardienta"
+        },
+        {
+          "line": "canfranc-huesca",
+          "node": "bif-hoya-de-huesca"
+        }
       ]
     },
     "74206": {
       "exits": [
         "tardienta"
+      ],
+      "via": [
+        {
+          "line": "lav-zaragoza-huesca",
+          "node": "tardienta"
+        },
+        {
+          "line": "canfranc-huesca",
+          "node": "bif-hoya-de-huesca"
+        }
       ]
     },
     "74207": {
       "exits": [
         "tardienta"
+      ],
+      "via": [
+        {
+          "line": "lav-zaragoza-huesca",
+          "node": "tardienta"
+        },
+        {
+          "line": "canfranc-huesca",
+          "node": "bif-hoya-de-huesca"
+        }
       ]
     },
     "74208": {
       "exits": [
         "tardienta"
+      ],
+      "via": [
+        {
+          "line": "lav-zaragoza-huesca",
+          "node": "tardienta"
+        },
+        {
+          "line": "canfranc-huesca",
+          "node": "bif-hoya-de-huesca"
+        }
       ]
     },
     "74209": {
       "exits": [
         "tardienta"
+      ],
+      "via": [
+        {
+          "line": "lav-zaragoza-huesca",
+          "node": "tardienta"
+        },
+        {
+          "line": "canfranc-huesca",
+          "node": "bif-hoya-de-huesca"
+        }
       ]
     },
     "74211": {
       "exits": [
         "tardienta"
+      ],
+      "via": [
+        {
+          "line": "lav-zaragoza-huesca",
+          "node": "tardienta"
+        },
+        {
+          "line": "canfranc-huesca",
+          "node": "bif-hoya-de-huesca"
+        }
       ]
     },
     "74213": {
       "exits": [
         "tardienta"
+      ],
+      "via": [
+        {
+          "line": "lav-zaragoza-huesca",
+          "node": "tardienta"
+        },
+        {
+          "line": "canfranc-huesca",
+          "node": "bif-hoya-de-huesca"
+        }
       ]
     },
     "74214": {
       "exits": [
         "tardienta"
+      ],
+      "via": [
+        {
+          "line": "lav-zaragoza-huesca",
+          "node": "tardienta"
+        },
+        {
+          "line": "canfranc-huesca",
+          "node": "bif-hoya-de-huesca"
+        }
       ]
     },
     "74216": {
       "exits": [
         "tardienta"
+      ],
+      "via": [
+        {
+          "line": "lav-zaragoza-huesca",
+          "node": "tardienta"
+        },
+        {
+          "line": "canfranc-huesca",
+          "node": "bif-hoya-de-huesca"
+        }
       ]
     },
     "74217": {
       "exits": [
         "tardienta"
+      ],
+      "via": [
+        {
+          "line": "lav-zaragoza-huesca",
+          "node": "tardienta"
+        },
+        {
+          "line": "canfranc-huesca",
+          "node": "bif-hoya-de-huesca"
+        }
       ]
     }
   }

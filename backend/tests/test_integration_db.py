@@ -355,7 +355,11 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
     assert monzon["passes"] == {"publicado": 60, "estimado": 454}
     huesca = gtfs1["lines"]["lav-zaragoza-huesca"]
     assert (huesca["trips"], huesca["train_numbers"]) == (39, 19)
-    assert huesca["passes"] == {"publicado": 39, "estimado": 11}
+    # Tras la división de la vía mixta, los tiempos en la bifurcación son estimados.
+    assert huesca["passes"] == {"estimado": 39 * 2 + 11}
+    canfranc = gtfs1["lines"]["canfranc-huesca"]
+    assert (canfranc["trips"], canfranc["train_numbers"]) == (14, 6)
+    assert canfranc["passes"] == {"publicado": 84, "estimado": 154}
     caspe = gtfs1["lines"]["miraflores-caspe-reus"]
     assert (caspe["trips"], caspe["train_numbers"]) == (18, 15)
     assert caspe["passes"] == {"publicado": 182, "estimado": 82}
@@ -616,6 +620,7 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
         + 2  # túnel de Zaragoza y línea de Caspe
         + 1  # de Miraflores a Lleida por Tardienta
         + 1  # cambiador de Zaragoza-Delicias
+        + 1  # Canfranc a Huesca
     )
     # los 9 y los 8 son los tramos de la línea de Albacete a Alicante y de la de Monforte del Cid
     # a Murcia; los 35, los de la de Valencia a Camp de Tarragona; los 5, la de Madrid a
@@ -689,6 +694,7 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
         + 23  # de Zaragoza a Reus por Caspe
         + 15  # de Miraflores a Lleida por Tardienta
         + 4  # dos tramos del cambiador y una división en cada acceso
+        + 17  # dieciséis de Canfranc y la división de la vía mixta en Hoya de Huesca
     )
     assert c["services"] == trips + 47 + 22
     # (los 267 de la convencional son los de los trenes de la línea de Extremadura entre
@@ -743,6 +749,7 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
     renfe_passes += 56 + 24 + 49  # Valls, La Plana a Reus y el acceso por Vila-seca
     renfe_passes += 270 + 182 + 82  # de Zaragoza a Reus por Caspe
     renfe_passes += 60 + 454 + 28  # por Monzón y la vía mixta de Huesca
+    renfe_passes += 39 + 14 * 16  # la división de la 070 y los dieciséis tramos propios de Canfranc
     renfe_passes -= 4  # Intercity de Huelva en Santa Justa por la 400 y el cambiador
     assert (
         c["service_segment_passes"] == renfe_passes + 306 + 128 + 435 + 35 + 280 + 86 + 51 + 40 + 5
@@ -960,6 +967,7 @@ async def test_network_endpoint(client: httpx.AsyncClient) -> None:
         + 23  # de Zaragoza a Reus por Caspe
         + 15  # de Miraflores a Lleida por Tardienta
         + 4  # dos tramos del cambiador y una división en cada acceso
+        + 17  # dieciséis de Canfranc y la división de la vía mixta en Hoya de Huesca
     )
     assert data["connection_features"]["features"]
     # la conexión a trazos Manzanares–Ciudad Real desaparece: ahora es una línea cargada, y de
@@ -1013,6 +1021,7 @@ async def test_network_endpoint(client: httpx.AsyncClient) -> None:
         "miraflores-caspe-reus",
         "miraflores-tardienta-lleida",
         "enlace-cambiador-zaragoza",
+        "canfranc-huesca",
         "pamplona-altsasu",
         "enlace-altsasu-vitoria",
         "logrono-miranda",
@@ -1059,6 +1068,7 @@ async def test_network_endpoint(client: httpx.AsyncClient) -> None:
         "enlace-el-chaparral-arroyo-de-la-herrera",
     }
     assert sum(1 for s in single if s["line_id"] == "lleida-la-pobla") == 18
+    assert sum(1 for s in single if s["line_id"] == "canfranc-huesca") == 16
     # en la de Venta de Baños a Burgos, de Soto de Cerrato a Burgos
     assert sum(1 for s in single if s["line_id"] == LAV_BURGOS) == 3
     # en la de Olmedo a Ourense, de Medina del Campo AV a Coreses, la salida de Zamora, de Pedralba
@@ -1169,6 +1179,7 @@ async def test_network_endpoint(client: httpx.AsyncClient) -> None:
         "miraflores-caspe-reus",
         "miraflores-tardienta-lleida",
         "enlace-cambiador-zaragoza",
+        "canfranc-huesca",
     ]
     # Los accesos de Planetario y El Chaparral ya tienen vía propia en el índice.
     assert "conv-madrid-extremadura" not in connections
@@ -1309,6 +1320,7 @@ async def test_segments_carry_their_attributes_with_source_and_date(
         + 23  # de Zaragoza a Reus por Caspe
         + 15  # de Miraflores a Lleida por Tardienta
         + 4  # dos tramos del cambiador y una división en cada acceso
+        + 17  # dieciséis de Canfranc y la división de la vía mixta en Hoya de Huesca
     )
     # la velocidad declarada, solo donde OpenStreetMap no la trae o la trae mal: tres tramos de
     # la alta velocidad de Barcelona, a la salida de Zaragoza y a la entrada y la salida de
@@ -1433,9 +1445,32 @@ async def test_segments_carry_their_attributes_with_source_and_date(
         "miraflores-tardienta-lleida:monzon-rio-cinca:binefar": 160,
         "miraflores-tardienta-lleida:binefar:almacelles": 160,
         "miraflores-tardienta-lleida:almacelles:lleida-pirineus": 160,
-        # Los dos tramos de la 070 se verifican en el mapa 3.
+        # La 204 cambia de velocidad en Ayerbe. Tras la aguja A7400 se toma la 212.
+        **{
+            f"canfranc-huesca:{a}:{b}": 105
+            for a, b in [
+                ("canfranc", "villanua"),
+                ("villanua", "castiello"),
+                ("castiello", "castiello-pueblo"),
+                ("castiello-pueblo", "jaca"),
+                ("jaca", "sabinanigo"),
+                ("sabinanigo", "orna-de-gallego"),
+                ("orna-de-gallego", "caldearenas-aquilue"),
+                ("caldearenas-aquilue", "anzanigo"),
+                ("anzanigo", "santa-maria-y-la-pena"),
+                ("santa-maria-y-la-pena", "riglos"),
+                ("riglos", "riglos-concilio"),
+                ("riglos-concilio", "ayerbe"),
+            ]
+        },
+        "canfranc-huesca:ayerbe:plasencia-del-monte": 155,
+        "canfranc-huesca:plasencia-del-monte:hoya-de-huesca": 155,
+        "canfranc-huesca:hoya-de-huesca:aguja-hoya-de-huesca": 155,
+        "canfranc-huesca:aguja-hoya-de-huesca:bif-hoya-de-huesca": 100,
+        # Los tres tramos de la 070 se verifican en el mapa 3.
         "lav-zaragoza-huesca:bif-huesca:tardienta": 200,
-        "lav-zaragoza-huesca:tardienta:huesca": 160,
+        "lav-zaragoza-huesca:tardienta:bif-hoya-de-huesca": 160,
+        "lav-zaragoza-huesca:bif-hoya-de-huesca:huesca": 160,
         # la de Sevilla a Huelva entera, del mapa 3: OSM da 160 en la línea 400 y de Benacazón a
         # Huelva-Mercancías, y 120 antes
         "sevilla-huelva:sevilla-santa-justa:bif-los-naranjos": 155,
@@ -1536,7 +1571,8 @@ async def test_segments_carry_their_attributes_with_source_and_date(
         "enlace-cambiador-zaragoza:bif-cambiador-zaragoza:cambiador-zaragoza-delicias",
         "enlace-cambiador-zaragoza:cambiador-zaragoza-delicias:aguja-cim-zaragoza",
         # la vía de tres carriles de Tardienta a Huesca
-        "lav-zaragoza-huesca:tardienta:huesca",
+        "lav-zaragoza-huesca:tardienta:bif-hoya-de-huesca",
+        "lav-zaragoza-huesca:bif-hoya-de-huesca:huesca",
         # la vía 1 de la línea de Barcelona a Portbou, con tercer carril de Girona a Vilamalla
         *(
             f"barcelona-girona-portbou:{a}:{b}"
@@ -2051,6 +2087,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
             + 19  # entre Lleida y Sant Vicenç y hacia Reus
             + 23  # de Zaragoza a Reus por Caspe
             + 5  # Villanueva, Grañén, Sariñena, Monzón y Binéfar
+            + 10  # de Canfranc a Ayerbe
         )
     )
     # La cifra anterior de referencia incluye veintidós servicios del plan alternativo
@@ -2247,6 +2284,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
             + 2  # dependencias de Tardienta y recuperación del horario de Huesca
             + 1  # el calendario regional del 17 de diciembre, con lanzaderas en enero
             + 5  # dependencias y cuatro vías del enlace del cambiador de Delicias
+            + 3  # dependencias de Canfranc y vías de la 204 y la 212
         )
     )
     assert sum(s["id"] == "adif-tramos-v68" for s in cov["sources"]) == 1
@@ -2307,7 +2345,8 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
     assert "la línea convencional Reus – bifurcación Vila-seca" in cov["notice"]
     assert "la línea convencional Zaragoza-Delicias – Zaragoza-Miraflores" in cov["notice"]
     assert "la línea convencional Zaragoza-Miraflores – Caspe – Reus" in cov["notice"]
-    assert "y la línea convencional Zaragoza-Miraflores – Tardienta – Lleida" in cov["notice"]
+    assert "la línea convencional Zaragoza-Miraflores – Tardienta – Lleida" in cov["notice"]
+    assert "y la línea convencional Canfranc – Huesca" in cov["notice"]
     assert [line["id"] for line in cov["lines"]] == [
         LAV,
         CONV,
@@ -2382,6 +2421,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
         "miraflores-caspe-reus",
         "miraflores-tardienta-lleida",
         "enlace-cambiador-zaragoza",
+        "canfranc-huesca",
     ]
     # la cobertura dice de qué conjunto de datos salen las cifras y el día de referencia
     # un conjunto por fuente de horarios: el de Ouigo y el de Renfe
@@ -2490,6 +2530,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
         "miraflores-caspe-reus": ["renfe"],
         "miraflores-tardienta-lleida": ["renfe"],
         "enlace-cambiador-zaragoza": ["renfe"],
+        "canfranc-huesca": ["renfe"],
         "logrono-miranda": ["renfe"],
     }
     assert (
@@ -3683,6 +3724,7 @@ async def test_alternatives_count_the_trains_of_each_segment(client: httpx.Async
         "miraflores-caspe-reus",
         "miraflores-tardienta-lleida",
         "enlace-cambiador-zaragoza",
+        "canfranc-huesca",
     ]
     # ningún operador declarado se queda sin trenes: los de Iryo salen de una compilación no oficial
     assert out["missing_operator_ids"] == []
@@ -3843,6 +3885,7 @@ async def test_snapshot_parts_add_up_to_the_whole_network(
         "miraflores-caspe-reus",
         "miraflores-tardienta-lleida",
         "enlace-cambiador-zaragoza",
+        "canfranc-huesca",
     ]
     assert sorted(p.name for p in (tmp_path / "lines").iterdir()) == sorted(
         f"{line}.json" for line in result["lines"]

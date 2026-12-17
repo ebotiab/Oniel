@@ -285,14 +285,15 @@ class PkRestart(BaseModel):
     Una línea de Oniel puede juntar dos líneas de Adif, cada una con su kilometraje (de
     Linares-Baeza a Moreda, el de la línea 410; de Moreda a Granada, el de la 416, que empieza en
     cero en Moreda). Los nodos que siguen a ``node`` comparan su PK de referencia con ``pk_km``
-    más la distancia medida desde ese nodo; el propio nodo conserva el PK de la numeración
-    anterior.
+    más la distancia medida desde ese nodo. Si los PK disminuyen en el sentido de la ficha,
+    se resta la distancia. El propio nodo conserva el PK de la numeración anterior.
     """
 
     model_config = ConfigDict(extra="forbid")
 
     node: str
     pk_km: float = 0.0
+    pk_decreasing: bool = False
 
 
 class ZoneSpec(BaseModel):
@@ -331,6 +332,8 @@ class LineSpec(BaseModel):
     #: PK de referencia del origen de la línea, cuando su numeración no empieza en cero (la de
     #: Manzanares a Ciudad Real continúa la de Madrid: Manzanares es el PK 197,3).
     pk_origin_km: float = 0.0
+    #: Los PK disminuyen cuando la ficha sigue el sentido contrario al de la numeración.
+    pk_decreasing: bool = False
     #: Nodos en los que la numeración vuelve a empezar, si la línea junta varias de Adif.
     pk_restarts: list[PkRestart] = Field(default_factory=list)
     #: Diferencia admitida entre el PK de referencia y el kilómetro medido sobre la geometría.

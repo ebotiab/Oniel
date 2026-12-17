@@ -79,6 +79,7 @@ def test_caspe_y_el_tunel_de_zaragoza_en_las_cinco_ediciones() -> None:
         key = day.month, day.day
         seen.add(key)
         _comprobar_cambiador(feed, key)
+        _comprobar_canfranc(feed, key)
         trains = [list(select_trips_for_spec(feed, line)) for line in lines]
         tunnel, caspe, monzon, huesca = ({t.train_number for t in ts} for ts in trains)
         assert len(monzon) == 24 and monzon < tunnel and not monzon & caspe
@@ -207,3 +208,76 @@ def _comprobar_cambiador(feed: GtfsFeed, key: tuple[int, int]) -> None:
         (12, 16): (10, 10),
         (12, 17): (10, 10),
     }[key]
+
+
+def _comprobar_canfranc(feed: GtfsFeed, key: tuple[int, int]) -> None:
+    canfranc = load_network_spec(DATA_DIR / "curated/canfranc-huesca.json")
+    huesca = load_network_spec(DATA_DIR / f"curated/{HUESCA}.json")
+    mixta = loaded_line(build_network(huesca, DATA_DIR))
+    ramal = loaded_line(build_network(canfranc, DATA_DIR))
+    viajes = select_trips_for_spec(feed, canfranc)
+    seleccion = {t.trip_id for t in select_trips_for_spec(feed, huesca)}
+    paradas = [
+        "04040",
+        "70806",
+        "70807",
+        "71100",
+        "78005",
+        "78200",
+        "74200",
+        "74204",
+        "74206",
+        "74207",
+        "74208",
+        "74209",
+        "74211",
+        "74213",
+        "74214",
+        "74216",
+        "74217",
+    ]
+    assert {t.train_number for t in viajes} == {
+        "15640",
+        "15642",
+        "15645",
+        "15648",
+        "15653",
+        "15655",
+    }
+    dias: Counter[bool] = Counter()
+    for tren in viajes:
+        assert tren.trip_id in seleccion
+        paradas_tren = [p.stop_id for p in tren.stop_times]
+        sube = paradas_tren[0] == "04040"
+        assert paradas_tren == (paradas if sube else paradas[::-1])
+        dias[sube] += len(feed.service_dates[tren.service_id])
+        ruta = route_for_trip(huesca, tren)
+        assert ruta and ruta.override.id == "regional-huesca-villanueva"
+        visitas = calls_for_trip(tren, feed, huesca, route=ruta, nodes=mixta.nodes, others=[ramal])
+        pasos, estado = resolve_passes(calls_on_line(visitas, ruta), mixta.nodes, mixta.segments)
+        assert estado == "completa"
+        por_tramo = {p.segment_id: p for p in pasos}
+        acceso = por_tramo.pop(f"{HUESCA}:tardienta:bif-hoya-de-huesca")
+        assert acceso.km_increasing is sube and not acceso.later_passes
+        comun = f"{HUESCA}:bif-hoya-de-huesca:huesca"
+        llegada, salida = por_tramo.pop(comun).visits
+        assert not por_tramo
+        assert llegada.km_increasing and salida.km_increasing is False
+        parada = next(p for p in tren.stop_times if p.stop_id == "74200")
+        assert llegada.exit_s == parada.arrival_s and salida.enter_s == parada.departure_s
+        llamadas = calls_for_trip(tren, feed, canfranc, nodes=ramal.nodes, others=[mixta])
+        segunda, resolucion = resolve_passes(
+            calls_on_line(llamadas, None), ramal.nodes, ramal.segments
+        )
+        assert resolucion == "completa" and len(segunda) == 17
+        (compartido,) = (t for t in segunda if t.segment_id == comun)
+        ida, vuelta = compartido.visits
+        assert ida.km_increasing and vuelta.km_increasing is False
+        assert ida.exit_s == llegada.exit_s and vuelta.enter_s == salida.enter_s
+        assert all(
+            t.km_increasing is (not sube) and not t.later_passes
+            for t in segunda
+            if t.segment_id != comun
+        )
+    esperado = {(11, 8): 72, (11, 12): 65, (11, 17): 55, (12, 16): 81, (12, 17): 76}[key]
+    assert dias == {True: esperado, False: esperado}

@@ -223,7 +223,8 @@ def test_validate_reports_coverage_and_unregistered_sources(tmp_path: Path) -> N
             "lav-olmedo-ourense": 1,
             "leon-oviedo-gijon": 2,
             "valencia-castello-tarragona": 19,
-            "lav-zaragoza-huesca": 1,
+            "lav-zaragoza-huesca": 2,
+            "canfranc-huesca": 1,
             # el tercer carril de Girona a Vilamalla
             "barcelona-girona-portbou": 7,
             "enlace-principe-pio-pinar": 8,
@@ -237,6 +238,7 @@ def test_validate_reports_coverage_and_unregistered_sources(tmp_path: Path) -> N
         # bifurcación Planetario a Humanes, tres tramos con catenaria en una línea sin electrificar,
         # y los tres de la variante de Pajares, a 25 kV en una línea a 3 kV
         wired = {
+            "canfranc-huesca": 1,
             "enlace-cambiador-zaragoza": 2,
             "valencia-castello-tarragona": 1,
             "enlace-jesus-joaquin-sorolla": 1,
@@ -280,7 +282,8 @@ def test_validate_reports_coverage_and_unregistered_sources(tmp_path: Path) -> N
             "madrid-plasencia": 1,
             "leon-oviedo-gijon": 1,
             "sevilla-cadiz": 6,
-            "lav-zaragoza-huesca": 2,
+            "lav-zaragoza-huesca": 3,
+            "canfranc-huesca": 17,
             # los once de Sevilla a Huelva, del mapa 3
             "sevilla-huelva": 11,
             # los dos enlaces que acaban con unos metros de vía de la línea vecina
@@ -343,6 +346,28 @@ def test_every_segment_of_every_loaded_line_has_its_signalling_with_source_and_d
                     and segment.from_node.spec.kind == "cambiador"
                 ):
                     source = "fomento-puesta-servicio-188"
+                if net.spec.line.id == "canfranc-huesca":
+                    section = segment.from_node.spec.id
+                    assert value.checked_on == dt.date(2026, 12, 17)
+                    if attribute == "proteccion_tren" and section in {
+                        "ayerbe",
+                        "plasencia-del-monte",
+                        "hoya-de-huesca",
+                        "aguja-hoya-de-huesca",
+                    }:
+                        assert value.value == "asfa"
+                        assert value.source_id == (
+                            "osm-relation-11170077"
+                            if section == "aguja-hoya-de-huesca"
+                            else "osm-relation-11800914"
+                        )
+                    else:
+                        assert value.source_id == DR
+                        if section == "aguja-hoya-de-huesca" or (
+                            attribute == "proteccion_tren" and section != "bif-hoya-de-huesca"
+                        ):
+                            assert value.value == "sin_dato_publicado"
+                    continue
                 if net.spec.line.id == "enlace-cambiador-zaragoza":
                     if attribute == "proteccion_tren":
                         way = (
