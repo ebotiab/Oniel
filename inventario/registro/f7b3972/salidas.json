@@ -1,0 +1,75 @@
+{
+  "commit": "f7b39721cce9335f46c4dfbea15952332180d745",
+  "consultado": "2026-12-17T12:54:01.979Z",
+  "date": "2026-12-18",
+  "tramos": 563,
+  "grupos": 3185,
+  "ms": 36293,
+  "sha256JSON": "d177eacc3083e3659518d55b36b7c47928c4f1b433e03c553603fdaacba6f62b",
+  "casos": [
+    {
+      "desde": "badajoz",
+      "hasta": "merida",
+      "cierre": "enlace-aljucen-la-garrovilla:aljucen:garrovilla-las-vegas",
+      "km": 58.9,
+      "abierto": [
+        "badajoz",
+        "bif-san-nicolas",
+        "guadiana",
+        "montijo-el-molino",
+        "montijo",
+        "garrovilla-las-vegas",
+        "aljucen",
+        "merida"
+      ],
+      "conCierre": [],
+      "ms": 607
+    },
+    {
+      "desde": "merida",
+      "hasta": "badajoz",
+      "cierre": "enlace-aljucen-la-garrovilla:aljucen:garrovilla-las-vegas",
+      "km": 58.9,
+      "abierto": [
+        "merida",
+        "aljucen",
+        "garrovilla-las-vegas",
+        "montijo",
+        "montijo-el-molino",
+        "guadiana",
+        "bif-san-nicolas",
+        "badajoz"
+      ],
+      "conCierre": [],
+      "ms": 623
+    },
+    {
+      "desde": "santiago",
+      "hasta": "bif-angueira",
+      "cierre": "eje-atlantico:santiago:bif-rio-sar",
+      "km": 14.4,
+      "abierto": [
+        "santiago",
+        "bif-rio-sar",
+        "osebe",
+        "bif-angueira"
+      ],
+      "conCierre": [],
+      "ms": 1020
+    },
+    {
+      "desde": "bif-angueira",
+      "hasta": "santiago",
+      "cierre": "eje-atlantico:santiago:bif-rio-sar",
+      "km": 14.4,
+      "abierto": [
+        "bif-angueira",
+        "osebe",
+        "bif-rio-sar",
+        "santiago"
+      ],
+      "conCierre": [],
+      "ms": 912
+    }
+  ]
+}

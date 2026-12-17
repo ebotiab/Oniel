@@ -1,0 +1,97 @@
+{
+  "commit": "f7b39721cce9335f46c4dfbea15952332180d745",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-17T13:52:56+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-17T12:54:02.102Z",
+    "fin": "2026-12-17T12:54:25.383Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1704,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/sin-otro-camino",
+        "identificador": "lista-sin-alternativa",
+        "t": 6287,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/badajoz/merida/c~enlace-aljucen-la-garrovilla:aljucen:garrovilla-las-vegas",
+        "identificador": "recorrido",
+        "t": 2064,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/santiago/bif-angueira/c~eje-atlantico:santiago:bif-rio-sar",
+        "identificador": "recorrido",
+        "t": 1121,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 1,
+      "oniel.vercel.app net::ERR_ABORTED": 4,
+      "tiles.openfreemap.org net::ERR_ABORTED": 2
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 21
+  },
+  "movil": {
+    "inicio": "2026-12-17T12:54:25.483Z",
+    "fin": "2026-12-17T12:55:01.455Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 841,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/sin-otro-camino",
+        "identificador": "lista-sin-alternativa",
+        "t": 8290,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/badajoz/merida/c~enlace-aljucen-la-garrovilla:aljucen:garrovilla-las-vegas",
+        "identificador": "recorrido",
+        "t": 2809,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/santiago/bif-angueira/c~eje-atlantico:santiago:bif-rio-sar",
+        "identificador": "recorrido",
+        "t": 2696,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 1
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 25
+  }
+}
