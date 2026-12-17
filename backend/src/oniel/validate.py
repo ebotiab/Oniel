@@ -454,7 +454,7 @@ def validate_turns(spec_paths: Sequence[Path | ValidationLine], data_dir: Path) 
                     group_errors.append(f"{n.id}: fecha de la inversión de marcha inválida")
                 if (
                     n.shared
-                    or n.kind != "estacion"
+                    or n.kind not in ("estacion", "bifurcacion")
                     or not isinstance(pairs, list)
                     or not pairs
                     or any(
@@ -520,6 +520,13 @@ def validate_turns(spec_paths: Sequence[Path | ValidationLine], data_dir: Path) 
                 f"{node_id}: los grupos de vías no coinciden con las líneas de la estación"
             )
     turns, problems = turn_sides(segments, stations, reach)
+    for node_id in reversals.keys() - stations:
+        sides = turns.get(node_id, {})
+        for left, right in reversals[node_id]:
+            if left not in sides or sides[left] != sides.get(right) or len(set(sides.values())) < 2:
+                group_errors.append(
+                    f"{node_id}: la inversión requiere dos brazos del mismo lado y una salida de frente"
+                )
     return {
         "turns": {
             "nodes": len(turns),

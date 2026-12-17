@@ -280,6 +280,7 @@ async def test_a_new_file_keeps_the_previous_dataset(
         + 10  # viajes de Albacete hacia Hellín
         + 19  # regresos de Cerbère a Portbou
         + 10  # los trenes que empiezan o acaban en Cercedilla
+        + 48  # Valladolid – Venta de Baños y los dos accesos de Palencia
     )
     assert (
         await _count(conn, "services", NEWER_ID)
@@ -315,6 +316,7 @@ async def test_a_new_file_keeps_the_previous_dataset(
         + 10  # viajes de Albacete hacia Hellín
         + 19  # regresos de Cerbère a Portbou
         + 10  # los trenes que empiezan o acaban en Cercedilla
+        + 48  # Valladolid – Venta de Baños y los dos accesos de Palencia
     )
     # (los 267 de la convencional son los de los trenes de la línea de Extremadura entre
     # Madrid-Atocha Cercanías y la bifurcación Planetario)
@@ -382,11 +384,13 @@ async def test_a_new_file_keeps_the_previous_dataset(
     passes += 60 + 454 + 28  # la 200 y los regionales de la 070
     passes += 12 * 3  # Los dos regionales de Príncipe Pío a Atocha, por el Pasillo Verde
     passes += 1207 + 185  # de Villalba a Segovia
+    passes += 1180 + 467 + 561 + 28  # de Valladolid a Burgos y las entradas de Palencia
     passes += 39 + 14 * 16  # la división de la 070 y los dieciséis tramos propios de Canfranc
     # Los catorce regionales de Canfranc vuelven a pasar tras detenerse en Huesca.
+    # En los catorce viajes por el ramal de Magaz se repiten dos tramos de Palencia.
     assert (
         await _count(conn, "later_segment_passes", FEED_DATASET_ID)
-        == 244 + 4 * 2 + 17 + 17 * 2 + 14
+        == 244 + 4 * 2 + 17 + 17 * 2 + 14 + 14 * 2
     )
     assert await _count(conn, "service_segment_passes", FEED_DATASET_ID) == passes
     assert await _count(conn, "service_segment_passes", NEWER_ID) < passes
@@ -575,6 +579,46 @@ async def test_the_first_day_does_not_count_if_it_had_passed_when_the_file_was_d
         # se descargó el mismo lunes: es el día más cargado y es el de referencia
         await conn.execute(set_retrieved, FEED_DATASET_ID, monday)
         assert (await datasets_repo.feed_bounds(conn, FEED_DATASET_ID))[2] == monday
+
+        # Dos días parciales antes del lunes no convierten ese lunes en un día
+        # completo a ojos de una edición que se descargó el martes.
+        saturday = monday - dt.timedelta(days=2)
+        sunday = monday - dt.timedelta(days=1)
+        for day in (saturday, sunday):
+            await conn.execute(
+                """
+                INSERT INTO service_dates (dataset_id, service_id, service_date)
+                SELECT dataset_id, id, $2 FROM services
+                WHERE dataset_id = $1 ORDER BY id LIMIT 1
+                """,
+                FEED_DATASET_ID,
+                day,
+            )
+        await conn.execute(
+            "UPDATE datasets SET calendar_limits = $2 WHERE id = $1",
+            FEED_DATASET_ID,
+            [
+                {
+                    "start": saturday.isoformat(),
+                    "end": sunday.isoformat(),
+                    "kind": "partial",
+                    "min_numbers": 1,
+                    "max_numbers": 1,
+                }
+            ],
+        )
+        assert (await datasets_repo.feed_bounds(conn, FEED_DATASET_ID))[2] == monday
+        await conn.execute(set_retrieved, FEED_DATASET_ID, monday + dt.timedelta(days=1))
+        assert (await datasets_repo.feed_bounds(conn, FEED_DATASET_ID))[2] == REFERENCE
+        # La edición y sus fechas parciales se conservan para consultas explícitas.
+        assert (
+            await conn.fetchval(
+                "SELECT count(*) FROM service_dates WHERE dataset_id = $1 AND service_date < $2",
+                FEED_DATASET_ID,
+                monday,
+            )
+            == 2
+        )
     finally:
         await transaction.rollback()
 
@@ -759,6 +803,7 @@ async def test_importing_the_same_file_again_duplicates_nothing(
         + 10  # viajes de Albacete hacia Hellín
         + 19  # regresos de Cerbère a Portbou
         + 10  # los trenes que empiezan o acaban en Cercedilla
+        + 48  # Valladolid – Venta de Baños y los dos accesos de Palencia
     )
     assert await conn.fetchval("SELECT count(*) FROM services") == 644 + 643 + 2 * (
         37
@@ -790,6 +835,7 @@ async def test_importing_the_same_file_again_duplicates_nothing(
         + 10  # viajes de Albacete hacia Hellín
         + 19  # regresos de Cerbère a Portbou
         + 10  # los trenes que empiezan o acaban en Cercedilla
+        + 48  # Valladolid – Venta de Baños y los dos accesos de Palencia
     )
 
 
@@ -859,7 +905,8 @@ async def test_import_all_takes_several_files_and_drops_undeclared_datasets(
         + 6  # los Intercity de Vitoria a San Sebastián
         + 10  # viajes de Albacete hacia Hellín
         + 19  # regresos de Cerbère a Portbou
-        + 10,  # los trenes que empiezan o acaban en Cercedilla
+        + 10  # los trenes que empiezan o acaban en Cercedilla
+        + 48,  # Valladolid – Venta de Baños y los dos accesos de Palencia
         643
         + 37
         + 555
@@ -889,7 +936,8 @@ async def test_import_all_takes_several_files_and_drops_undeclared_datasets(
         + 6  # los Intercity de Vitoria a San Sebastián
         + 10  # viajes de Albacete hacia Hellín
         + 19  # regresos de Cerbère a Portbou
-        + 10,  # los trenes que empiezan o acaban en Cercedilla
+        + 10  # los trenes que empiezan o acaban en Cercedilla
+        + 48,  # Valladolid – Venta de Baños y los dos accesos de Palencia
     ]
     assert result["datasets_removed"] == []
     # la instantánea lleva el estado actual (el conjunto activo) y un recuento compacto por conjunto
@@ -960,6 +1008,7 @@ async def test_import_all_takes_several_files_and_drops_undeclared_datasets(
         + 10  # viajes de Albacete hacia Hellín
         + 19  # regresos de Cerbère a Portbou
         + 10  # los trenes que empiezan o acaban en Cercedilla
+        + 48  # Valladolid – Venta de Baños y los dos accesos de Palencia
     )
     assert sorted(p.name for p in (tmp_path / "historico").iterdir()) == sorted(
         [FEED_DATASET_ID, "nodes", "segments"]

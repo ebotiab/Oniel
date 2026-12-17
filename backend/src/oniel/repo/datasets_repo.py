@@ -108,7 +108,11 @@ async def _feed_bounds(
     if not periods:
         return None, None, None
     # El histórico conserva la referencia individual incluso si se descargó ya caducado.
-    period = periods[0] if dataset_id else reference_period(periods)
+    # En el histórico se excluyen las mismas lagunas y fechas parciales que en
+    # la vista actual. La edición del 16 de diciembre empieza con dos días de
+    # un solo tren. El primero del intervalo continuo es el 15, no el 13.
+    archived = dataset_id is not None and periods[0].end < periods[0].retrieved
+    period = periods[0] if archived else reference_period(periods)
     if period is None:
         return None, None, None
     start, end, retrieved = period.start, period.end, period.retrieved

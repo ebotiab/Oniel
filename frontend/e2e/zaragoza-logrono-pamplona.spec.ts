@@ -85,11 +85,12 @@ test.describe('Líneas convencionales de Zaragoza a Logroño y de Castejón a Pa
     expect(porCasetas.node_ids).toContain('casetas')
     expect(porCasetas.node_ids).not.toContain('zaragoza-delicias')
     expect(porCasetas.reverse_node_ids).toEqual([])
-    expect(porPio.length_km).toBe(534.3)
+    expect(porPio.length_km).toBe(534.4)
     expect(porPio.node_ids).toContain('madrid-principe-pio')
-    expect(porRecoletos.length_km).toBe(535.2)
+    expect(porRecoletos.length_km).toBe(535.3)
     expect(porRecoletos.node_ids).toContain('madrid-chamartin')
     for (const r of [porPio, porRecoletos]) {
+      expect(r.line_ids).toContain('valladolid-burgos')
       expect(r.node_ids).toContain('haro')
       expect(r.reverse_node_ids).toEqual(['miranda-de-ebro'])
     }

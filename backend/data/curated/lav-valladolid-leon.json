@@ -119,7 +119,16 @@
         "lat": 42.0157277
       },
       "reference_pk_km": 230.627,
-      "description": "La estación de Palencia, entre Valladolid y León. La comparten la alta velocidad y las líneas convencionales. Aquí dejan la alta velocidad los trenes de Santander: poco antes de la estación cambian de ancho de vía y siguen por la línea convencional de Palencia a Santander."
+      "description": "La estación de Palencia, entre Valladolid y León. La comparten la alta velocidad y las líneas convencionales. Los trenes de Madrid a Santander cambian de ancho en Villamuriel de Cerrato, antes de llegar a la estación. Los regionales de Valladolid a Burgos que pasan por Palencia cambian de sentido aquí.",
+      "details": {
+        "track_groups": {
+          "lav-valladolid-leon": "estandar",
+          "venta-de-banos-palencia": "iberico",
+          "palencia-santander": "iberico estandar"
+        },
+        "track_groups_source_id": "adif-tramos-v68",
+        "track_groups_checked_on": "2026-12-17"
+      }
     },
     {
       "id": "bif-las-barreras",

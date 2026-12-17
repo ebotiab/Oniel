@@ -1,0 +1,341 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": 21266,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.6513316651653,
+          41.7373060139209
+        ]
+      },
+      "properties": {
+        "FID": 21266,
+        "NOMBRE": "CABEZON DEL PISUERGA",
+        "COD_DEPEND": "10602",
+        "COD_TRAMO": "011000179",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "470278",
+        "CODIGO_POS": "47260",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4621927.8616,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 21294,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.62340998749723,
+          41.766374811608
+        ]
+      },
+      "properties": {
+        "FID": 21294,
+        "NOMBRE": "CORCOS-AGUILAREJO",
+        "COD_DEPEND": "10603",
+        "COD_TRAMO": "011000179",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "470552",
+        "CODIGO_POS": "47280",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4625111.1589,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 18834,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.5796091804198,
+          41.8090210934658
+        ]
+      },
+      "properties": {
+        "FID": 18834,
+        "NOMBRE": "CUBILLAS DE SANTA MARTA (APD)",
+        "COD_DEPEND": "10604",
+        "COD_TRAMO": "011000190",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "470571",
+        "CODIGO_POS": "47290",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4629778.3506,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 18970,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.54083513887282,
+          41.8712673082197
+        ]
+      },
+      "properties": {
+        "FID": 18970,
+        "NOMBRE": "DUEÑAS",
+        "COD_DEPEND": "10605",
+        "COD_TRAMO": "011000200",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "340698",
+        "CODIGO_POS": "34210",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4636631.0781,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19226,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.70410365631526,
+          41.6602319472237
+        ]
+      },
+      "properties": {
+        "FID": 19226,
+        "NOMBRE": "VALLADOLID UNIVERSIDAD (APD)",
+        "COD_DEPEND": "10610",
+        "COD_TRAMO": "011000165",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "471868",
+        "CODIGO_POS": "47011",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4613455.9972,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20844,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.66644607681129,
+          41.7150553886883
+        ]
+      },
+      "properties": {
+        "FID": 20844,
+        "NOMBRE": "RIO PISUERGA",
+        "COD_DEPEND": "10611",
+        "COD_TRAMO": "011000177",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": " ",
+        "CODIGO_POS": " ",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4619481.6309,
+        "V_DESDE": 63
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19559,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.49589429530301,
+          41.9171743078305
+        ]
+      },
+      "properties": {
+        "FID": 19559,
+        "NOMBRE": "VENTA DE BAÑOS",
+        "COD_DEPEND": "11000",
+        "COD_TRAMO": "011000200",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "340231",
+        "CODIGO_POS": "34200",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4641662.1933,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 18549,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.432135425557,
+          41.9765747492271
+        ]
+      },
+      "properties": {
+        "FID": 18549,
+        "NOMBRE": "MAGAZ",
+        "COD_DEPEND": "11004",
+        "COD_TRAMO": "011000210",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "340989",
+        "CODIGO_POS": "34220",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4648167.2422,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19182,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.19859773093497,
+          42.0799648042377
+        ]
+      },
+      "properties": {
+        "FID": 19182,
+        "NOMBRE": "QUINTANA DEL PUENTE",
+        "COD_DEPEND": "11006",
+        "COD_TRAMO": "011000220",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "341415",
+        "CODIGO_POS": "34250",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4659349.6996,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19844,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -3.99954342046459,
+          42.2156295416065
+        ]
+      },
+      "properties": {
+        "FID": 19844,
+        "NOMBRE": "VILLAQUIRAN",
+        "COD_DEPEND": "11009",
+        "COD_TRAMO": "011000230",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "94568",
+        "CODIGO_POS": "9226",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4674201.3326,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19533,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.51334704706774,
+          41.9910326388341
+        ]
+      },
+      "properties": {
+        "FID": 19533,
+        "NOMBRE": "PALENCIA ARROYO VILLALOBON",
+        "COD_DEPEND": "15000",
+        "COD_TRAMO": "061300006",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "341202",
+        "CODIGO_POS": "34004",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4649888.2394,
+        "V_DESDE": 9
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20861,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.5125381582347,
+          41.9882140778672
+        ]
+      },
+      "properties": {
+        "FID": 20861,
+        "NOMBRE": "P.A. VILLALOBON AG. KM 293,217",
+        "COD_DEPEND": "A1500",
+        "COD_TRAMO": "061300004",
+        "COD_TIPO_D": "B",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": " ",
+        "CODIGO_POS": " ",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4649574.1028,
+        "V_DESDE": 68
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 18551,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -3.78781674221555,
+          42.3462738456128
+        ]
+      },
+      "properties": {
+        "FID": 18551,
+        "NOMBRE": "BIF. ARANDA",
+        "COD_DEPEND": "B1111",
+        "COD_TRAMO": "011000230",
+        "COD_TIPO_D": "B",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "94398",
+        "CODIGO_POS": "9196",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4688524.2988,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 21035,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.49578408568146,
+          41.9786623932618
+        ]
+      },
+      "properties": {
+        "FID": 21035,
+        "NOMBRE": "BIF. VILLAMURIEL DE CERRATO",
+        "COD_DEPEND": "B1401",
+        "COD_TRAMO": "011560010",
+        "COD_TIPO_D": "B",
+        "COD_ESTADO": "FS",
+        "COD_MUNICI": " ",
+        "CODIGO_POS": " ",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4648489.1752,
+        "V_DESDE": 68
+      }
+    }
+  ]
+}

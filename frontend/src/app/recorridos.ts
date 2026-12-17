@@ -186,7 +186,7 @@ function nombrar(recorridos: Recorrido[], graph: Graph, lines: Map<string, LineS
   for (const r of recorridos) {
     const enlace = r.route.segment_ids.flatMap((id) => [...(graph.linkSides.get(id) ?? [])]).find(([linea, lado]) => lado === 0 && graph.linkReversalAt.has(linea))
     const nombre = enlace && graph.lineNames.get(enlace[0])
-    if (nombre) r.titulo = `Por el ${nombre.replace(/^Enlace/, 'enlace')}`
+    if (nombre) r.titulo = `Por el ${nombre.replace(/^Enlace/, 'enlace').replace(/^Ramal/, 'ramal')}`
     else if (r.route.reverse_node_ids.some((id) => estacionesDeInversion.has(id))) {
       r.titulo = `Por ${enumerar(r.route.reverse_node_ids.map((id) => shortStop(graph.nodes.get(id)?.name)))}`
     }

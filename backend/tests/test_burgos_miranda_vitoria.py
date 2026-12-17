@@ -226,10 +226,22 @@ def test_stops_on_each_side_leave_by_the_right_node(spec: NetworkSpec) -> None:
         ("lav-valladolid-leon", "bif-venta-de-banos"),
         ("lav-madrid-valladolid", "valladolid-campo-grande"),
     ]
-    # Palencia y León llegan por el ramal de Soto de Cerrato, que no está cargado; la línea
-    # convencional de Venta de Baños a Burgos tampoco
+    # Desde Palencia se toma el ramal de Magaz. La salida hacia León sigue pendiente.
+    via_venta = [("valladolid-burgos", "burgos-rosa-manzano")]
     for stop_id in ("14100", "15100", "11000", "10000"):
-        assert sm[stop_id].exits == ["burgos-rosa-manzano"] and not sm[stop_id].via
+        assert sm[stop_id].exits == ["burgos-rosa-manzano"]
+    assert not sm["15100"].via
+    assert [(v.line, v.node) for v in sm["11000"].via] == via_venta
+    assert [(v.line, v.node) for v in sm["14100"].via] == [
+        *via_venta,
+        ("ramal-magaz", "magaz"),
+        ("venta-de-banos-palencia", "aguja-villalobon"),
+    ]
+    assert [(v.line, v.node) for v in sm["10000"].via] == [
+        *via_venta,
+        ("madrid-avila-valladolid", "valladolid-campo-grande"),
+        ("enlace-principe-pio-pinar", "pinar-de-las-rozas"),
+    ]
     # y al revés: Miranda y Vitoria, desde las líneas de Burgos, León y Madrid
     expected = {
         LAV_BURGOS_SPEC: [(LINE, "burgos-rosa-manzano")],

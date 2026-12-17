@@ -8000,6 +8000,746 @@
       ]
     },
     {
+      "from": "valladolid-campo-grande",
+      "to": "burgos-rosa-manzano",
+      "scenario": "",
+      "max_changes": null,
+      "max_ratio": 2.0,
+      "expected": [
+        {
+          "from_node_id": "valladolid-campo-grande",
+          "from_name": "Valladolid-Campo Grande",
+          "to_node_id": "burgos-rosa-manzano",
+          "to_name": "Burgos-Rosa Manzano",
+          "length_km": 124.7,
+          "time_min": 28,
+          "single_track_km": 89.4,
+          "line_ids": [
+            "lav-valladolid-leon",
+            "lav-venta-de-banos-burgos"
+          ],
+          "legs": [
+            {
+              "line_id": "lav-valladolid-leon",
+              "line_name": "Línea de alta velocidad Valladolid – Palencia – León",
+              "from_node_id": "valladolid-campo-grande",
+              "from_name": "Valladolid-Campo Grande",
+              "to_node_id": "bif-venta-de-banos",
+              "to_name": "Bifurcación Venta de Baños",
+              "length_km": 38.4,
+              "time_min": 9,
+              "single_track_km": 8.1
+            },
+            {
+              "line_id": "lav-venta-de-banos-burgos",
+              "line_name": "Línea de alta velocidad Venta de Baños – Burgos",
+              "from_node_id": "bif-venta-de-banos",
+              "from_name": "Bifurcación Venta de Baños",
+              "to_node_id": "burgos-rosa-manzano",
+              "to_name": "Burgos-Rosa Manzano",
+              "length_km": 86.3,
+              "time_min": 19,
+              "single_track_km": 81.3
+            }
+          ],
+          "via": [],
+          "node_ids": [
+            "valladolid-campo-grande",
+            "bif-las-pajareras",
+            "bif-venta-de-banos",
+            "bif-soto-de-cerrato",
+            "rio-arlanzon",
+            "estepar",
+            "burgos-rosa-manzano"
+          ],
+          "segment_ids": [
+            "lav-valladolid-leon:valladolid-campo-grande:bif-las-pajareras",
+            "lav-valladolid-leon:bif-las-pajareras:bif-venta-de-banos",
+            "lav-venta-de-banos-burgos:bif-venta-de-banos:bif-soto-de-cerrato",
+            "lav-venta-de-banos-burgos:bif-soto-de-cerrato:rio-arlanzon",
+            "lav-venta-de-banos-burgos:rio-arlanzon:estepar",
+            "lav-venta-de-banos-burgos:estepar:burgos-rosa-manzano"
+          ],
+          "reverse_node_ids": []
+        },
+        {
+          "from_node_id": "valladolid-campo-grande",
+          "from_name": "Valladolid-Campo Grande",
+          "to_node_id": "burgos-rosa-manzano",
+          "to_name": "Burgos-Rosa Manzano",
+          "length_km": 124.8,
+          "time_min": 47,
+          "single_track_km": 20.4,
+          "line_ids": [
+            "valladolid-burgos"
+          ],
+          "legs": [
+            {
+              "line_id": "valladolid-burgos",
+              "line_name": "Línea convencional Valladolid – Burgos",
+              "from_node_id": "valladolid-campo-grande",
+              "from_name": "Valladolid-Campo Grande",
+              "to_node_id": "burgos-rosa-manzano",
+              "to_name": "Burgos-Rosa Manzano",
+              "length_km": 124.8,
+              "time_min": 47,
+              "single_track_km": 20.4
+            }
+          ],
+          "via": [
+            "Valladolid Universidad",
+            "Cabezón del Pisuerga",
+            "Corcos-Aguilarejo",
+            "Cubillas de Santa Marta",
+            "Dueñas",
+            "Venta de Baños",
+            "Magaz",
+            "Quintana del Puente",
+            "Villaquirán"
+          ],
+          "node_ids": [
+            "valladolid-campo-grande",
+            "valladolid-universidad",
+            "rio-pisuerga",
+            "cabezon-del-pisuerga",
+            "corcos-aguilarejo",
+            "cubillas-de-santa-marta",
+            "duenas",
+            "venta-de-banos",
+            "magaz",
+            "quintana-del-puente",
+            "villaquiran",
+            "bif-aranda",
+            "burgos-rosa-manzano"
+          ],
+          "segment_ids": [
+            "valladolid-burgos:valladolid-campo-grande:valladolid-universidad",
+            "valladolid-burgos:valladolid-universidad:rio-pisuerga",
+            "valladolid-burgos:rio-pisuerga:cabezon-del-pisuerga",
+            "valladolid-burgos:cabezon-del-pisuerga:corcos-aguilarejo",
+            "valladolid-burgos:corcos-aguilarejo:cubillas-de-santa-marta",
+            "valladolid-burgos:cubillas-de-santa-marta:duenas",
+            "valladolid-burgos:duenas:venta-de-banos",
+            "valladolid-burgos:venta-de-banos:magaz",
+            "valladolid-burgos:magaz:quintana-del-puente",
+            "valladolid-burgos:quintana-del-puente:villaquiran",
+            "valladolid-burgos:villaquiran:bif-aranda",
+            "valladolid-burgos:bif-aranda:burgos-rosa-manzano"
+          ],
+          "reverse_node_ids": []
+        },
+        {
+          "from_node_id": "valladolid-campo-grande",
+          "from_name": "Valladolid-Campo Grande",
+          "to_node_id": "burgos-rosa-manzano",
+          "to_name": "Burgos-Rosa Manzano",
+          "length_km": 139.8,
+          "time_min": 53,
+          "single_track_km": 28.8,
+          "line_ids": [
+            "valladolid-burgos",
+            "venta-de-banos-palencia"
+          ],
+          "legs": [
+            {
+              "line_id": "valladolid-burgos",
+              "line_name": "Línea convencional Valladolid – Burgos",
+              "from_node_id": "valladolid-campo-grande",
+              "from_name": "Valladolid-Campo Grande",
+              "to_node_id": "venta-de-banos",
+              "to_name": "Venta de Baños",
+              "length_km": 36.7,
+              "time_min": 14,
+              "single_track_km": 9.8
+            },
+            {
+              "line_id": "venta-de-banos-palencia",
+              "line_name": "Línea convencional Venta de Baños – Palencia",
+              "from_node_id": "venta-de-banos",
+              "from_name": "Venta de Baños",
+              "to_node_id": "palencia",
+              "to_name": "Palencia",
+              "length_km": 11.8,
+              "time_min": 4,
+              "single_track_km": 3.3
+            },
+            {
+              "line_id": "venta-de-banos-palencia",
+              "line_name": "Línea convencional Venta de Baños – Palencia",
+              "from_node_id": "palencia",
+              "from_name": "Palencia",
+              "to_node_id": "aguja-villalobon",
+              "to_name": "Aguja de Villalobón",
+              "length_km": 3.6,
+              "time_min": 1,
+              "single_track_km": 3.3
+            },
+            {
+              "line_id": "valladolid-burgos",
+              "line_name": "Línea convencional Valladolid – Burgos",
+              "from_node_id": "aguja-villalobon",
+              "from_name": "Aguja de Villalobón",
+              "to_node_id": "burgos-rosa-manzano",
+              "to_name": "Burgos-Rosa Manzano",
+              "length_km": 87.7,
+              "time_min": 33,
+              "single_track_km": 12.4
+            }
+          ],
+          "via": [
+            "Valladolid Universidad",
+            "Cabezón del Pisuerga",
+            "Corcos-Aguilarejo",
+            "Cubillas de Santa Marta",
+            "Dueñas",
+            "Venta de Baños",
+            "Palencia",
+            "Magaz",
+            "Quintana del Puente",
+            "Villaquirán"
+          ],
+          "node_ids": [
+            "valladolid-campo-grande",
+            "valladolid-universidad",
+            "rio-pisuerga",
+            "cabezon-del-pisuerga",
+            "corcos-aguilarejo",
+            "cubillas-de-santa-marta",
+            "duenas",
+            "venta-de-banos",
+            "aguja-villalobon",
+            "palencia-arroyo-de-villalobon",
+            "palencia",
+            "palencia-arroyo-de-villalobon",
+            "aguja-villalobon",
+            "bif-villamuriel-de-cerrato",
+            "magaz",
+            "quintana-del-puente",
+            "villaquiran",
+            "bif-aranda",
+            "burgos-rosa-manzano"
+          ],
+          "segment_ids": [
+            "valladolid-burgos:valladolid-campo-grande:valladolid-universidad",
+            "valladolid-burgos:valladolid-universidad:rio-pisuerga",
+            "valladolid-burgos:rio-pisuerga:cabezon-del-pisuerga",
+            "valladolid-burgos:cabezon-del-pisuerga:corcos-aguilarejo",
+            "valladolid-burgos:corcos-aguilarejo:cubillas-de-santa-marta",
+            "valladolid-burgos:cubillas-de-santa-marta:duenas",
+            "valladolid-burgos:duenas:venta-de-banos",
+            "venta-de-banos-palencia:venta-de-banos:aguja-villalobon",
+            "venta-de-banos-palencia:aguja-villalobon:palencia-arroyo-de-villalobon",
+            "venta-de-banos-palencia:palencia-arroyo-de-villalobon:palencia",
+            "venta-de-banos-palencia:palencia-arroyo-de-villalobon:palencia",
+            "venta-de-banos-palencia:aguja-villalobon:palencia-arroyo-de-villalobon",
+            "ramal-magaz:aguja-villalobon:bif-villamuriel-de-cerrato",
+            "ramal-magaz:bif-villamuriel-de-cerrato:magaz",
+            "valladolid-burgos:magaz:quintana-del-puente",
+            "valladolid-burgos:quintana-del-puente:villaquiran",
+            "valladolid-burgos:villaquiran:bif-aranda",
+            "valladolid-burgos:bif-aranda:burgos-rosa-manzano"
+          ],
+          "reverse_node_ids": [
+            "palencia"
+          ]
+        }
+      ]
+    },
+    {
+      "from": "burgos-rosa-manzano",
+      "to": "valladolid-campo-grande",
+      "scenario": "",
+      "max_changes": null,
+      "max_ratio": 2.0,
+      "expected": [
+        {
+          "from_node_id": "burgos-rosa-manzano",
+          "from_name": "Burgos-Rosa Manzano",
+          "to_node_id": "valladolid-campo-grande",
+          "to_name": "Valladolid-Campo Grande",
+          "length_km": 124.7,
+          "time_min": 28,
+          "single_track_km": 89.4,
+          "line_ids": [
+            "lav-venta-de-banos-burgos",
+            "lav-valladolid-leon"
+          ],
+          "legs": [
+            {
+              "line_id": "lav-venta-de-banos-burgos",
+              "line_name": "Línea de alta velocidad Venta de Baños – Burgos",
+              "from_node_id": "burgos-rosa-manzano",
+              "from_name": "Burgos-Rosa Manzano",
+              "to_node_id": "bif-venta-de-banos",
+              "to_name": "Bifurcación Venta de Baños",
+              "length_km": 86.3,
+              "time_min": 19,
+              "single_track_km": 81.3
+            },
+            {
+              "line_id": "lav-valladolid-leon",
+              "line_name": "Línea de alta velocidad Valladolid – Palencia – León",
+              "from_node_id": "bif-venta-de-banos",
+              "from_name": "Bifurcación Venta de Baños",
+              "to_node_id": "valladolid-campo-grande",
+              "to_name": "Valladolid-Campo Grande",
+              "length_km": 38.4,
+              "time_min": 9,
+              "single_track_km": 8.1
+            }
+          ],
+          "via": [],
+          "node_ids": [
+            "burgos-rosa-manzano",
+            "estepar",
+            "rio-arlanzon",
+            "bif-soto-de-cerrato",
+            "bif-venta-de-banos",
+            "bif-las-pajareras",
+            "valladolid-campo-grande"
+          ],
+          "segment_ids": [
+            "lav-venta-de-banos-burgos:estepar:burgos-rosa-manzano",
+            "lav-venta-de-banos-burgos:rio-arlanzon:estepar",
+            "lav-venta-de-banos-burgos:bif-soto-de-cerrato:rio-arlanzon",
+            "lav-venta-de-banos-burgos:bif-venta-de-banos:bif-soto-de-cerrato",
+            "lav-valladolid-leon:bif-las-pajareras:bif-venta-de-banos",
+            "lav-valladolid-leon:valladolid-campo-grande:bif-las-pajareras"
+          ],
+          "reverse_node_ids": []
+        },
+        {
+          "from_node_id": "burgos-rosa-manzano",
+          "from_name": "Burgos-Rosa Manzano",
+          "to_node_id": "valladolid-campo-grande",
+          "to_name": "Valladolid-Campo Grande",
+          "length_km": 124.8,
+          "time_min": 47,
+          "single_track_km": 20.4,
+          "line_ids": [
+            "valladolid-burgos"
+          ],
+          "legs": [
+            {
+              "line_id": "valladolid-burgos",
+              "line_name": "Línea convencional Valladolid – Burgos",
+              "from_node_id": "burgos-rosa-manzano",
+              "from_name": "Burgos-Rosa Manzano",
+              "to_node_id": "valladolid-campo-grande",
+              "to_name": "Valladolid-Campo Grande",
+              "length_km": 124.8,
+              "time_min": 47,
+              "single_track_km": 20.4
+            }
+          ],
+          "via": [
+            "Villaquirán",
+            "Quintana del Puente",
+            "Magaz",
+            "Venta de Baños",
+            "Dueñas",
+            "Cubillas de Santa Marta",
+            "Corcos-Aguilarejo",
+            "Cabezón del Pisuerga",
+            "Valladolid Universidad"
+          ],
+          "node_ids": [
+            "burgos-rosa-manzano",
+            "bif-aranda",
+            "villaquiran",
+            "quintana-del-puente",
+            "magaz",
+            "venta-de-banos",
+            "duenas",
+            "cubillas-de-santa-marta",
+            "corcos-aguilarejo",
+            "cabezon-del-pisuerga",
+            "rio-pisuerga",
+            "valladolid-universidad",
+            "valladolid-campo-grande"
+          ],
+          "segment_ids": [
+            "valladolid-burgos:bif-aranda:burgos-rosa-manzano",
+            "valladolid-burgos:villaquiran:bif-aranda",
+            "valladolid-burgos:quintana-del-puente:villaquiran",
+            "valladolid-burgos:magaz:quintana-del-puente",
+            "valladolid-burgos:venta-de-banos:magaz",
+            "valladolid-burgos:duenas:venta-de-banos",
+            "valladolid-burgos:cubillas-de-santa-marta:duenas",
+            "valladolid-burgos:corcos-aguilarejo:cubillas-de-santa-marta",
+            "valladolid-burgos:cabezon-del-pisuerga:corcos-aguilarejo",
+            "valladolid-burgos:rio-pisuerga:cabezon-del-pisuerga",
+            "valladolid-burgos:valladolid-universidad:rio-pisuerga",
+            "valladolid-burgos:valladolid-campo-grande:valladolid-universidad"
+          ],
+          "reverse_node_ids": []
+        },
+        {
+          "from_node_id": "burgos-rosa-manzano",
+          "from_name": "Burgos-Rosa Manzano",
+          "to_node_id": "valladolid-campo-grande",
+          "to_name": "Valladolid-Campo Grande",
+          "length_km": 139.8,
+          "time_min": 53,
+          "single_track_km": 28.8,
+          "line_ids": [
+            "valladolid-burgos",
+            "venta-de-banos-palencia"
+          ],
+          "legs": [
+            {
+              "line_id": "valladolid-burgos",
+              "line_name": "Línea convencional Valladolid – Burgos",
+              "from_node_id": "burgos-rosa-manzano",
+              "from_name": "Burgos-Rosa Manzano",
+              "to_node_id": "aguja-villalobon",
+              "to_name": "Aguja de Villalobón",
+              "length_km": 87.7,
+              "time_min": 33,
+              "single_track_km": 12.4
+            },
+            {
+              "line_id": "venta-de-banos-palencia",
+              "line_name": "Línea convencional Venta de Baños – Palencia",
+              "from_node_id": "aguja-villalobon",
+              "from_name": "Aguja de Villalobón",
+              "to_node_id": "palencia",
+              "to_name": "Palencia",
+              "length_km": 3.6,
+              "time_min": 1,
+              "single_track_km": 3.3
+            },
+            {
+              "line_id": "venta-de-banos-palencia",
+              "line_name": "Línea convencional Venta de Baños – Palencia",
+              "from_node_id": "palencia",
+              "from_name": "Palencia",
+              "to_node_id": "venta-de-banos",
+              "to_name": "Venta de Baños",
+              "length_km": 11.8,
+              "time_min": 4,
+              "single_track_km": 3.3
+            },
+            {
+              "line_id": "valladolid-burgos",
+              "line_name": "Línea convencional Valladolid – Burgos",
+              "from_node_id": "venta-de-banos",
+              "from_name": "Venta de Baños",
+              "to_node_id": "valladolid-campo-grande",
+              "to_name": "Valladolid-Campo Grande",
+              "length_km": 36.7,
+              "time_min": 14,
+              "single_track_km": 9.8
+            }
+          ],
+          "via": [
+            "Villaquirán",
+            "Quintana del Puente",
+            "Magaz",
+            "Palencia",
+            "Venta de Baños",
+            "Dueñas",
+            "Cubillas de Santa Marta",
+            "Corcos-Aguilarejo",
+            "Cabezón del Pisuerga",
+            "Valladolid Universidad"
+          ],
+          "node_ids": [
+            "burgos-rosa-manzano",
+            "bif-aranda",
+            "villaquiran",
+            "quintana-del-puente",
+            "magaz",
+            "bif-villamuriel-de-cerrato",
+            "aguja-villalobon",
+            "palencia-arroyo-de-villalobon",
+            "palencia",
+            "palencia-arroyo-de-villalobon",
+            "aguja-villalobon",
+            "venta-de-banos",
+            "duenas",
+            "cubillas-de-santa-marta",
+            "corcos-aguilarejo",
+            "cabezon-del-pisuerga",
+            "rio-pisuerga",
+            "valladolid-universidad",
+            "valladolid-campo-grande"
+          ],
+          "segment_ids": [
+            "valladolid-burgos:bif-aranda:burgos-rosa-manzano",
+            "valladolid-burgos:villaquiran:bif-aranda",
+            "valladolid-burgos:quintana-del-puente:villaquiran",
+            "valladolid-burgos:magaz:quintana-del-puente",
+            "ramal-magaz:bif-villamuriel-de-cerrato:magaz",
+            "ramal-magaz:aguja-villalobon:bif-villamuriel-de-cerrato",
+            "venta-de-banos-palencia:aguja-villalobon:palencia-arroyo-de-villalobon",
+            "venta-de-banos-palencia:palencia-arroyo-de-villalobon:palencia",
+            "venta-de-banos-palencia:palencia-arroyo-de-villalobon:palencia",
+            "venta-de-banos-palencia:aguja-villalobon:palencia-arroyo-de-villalobon",
+            "venta-de-banos-palencia:venta-de-banos:aguja-villalobon",
+            "valladolid-burgos:duenas:venta-de-banos",
+            "valladolid-burgos:cubillas-de-santa-marta:duenas",
+            "valladolid-burgos:corcos-aguilarejo:cubillas-de-santa-marta",
+            "valladolid-burgos:cabezon-del-pisuerga:corcos-aguilarejo",
+            "valladolid-burgos:rio-pisuerga:cabezon-del-pisuerga",
+            "valladolid-burgos:valladolid-universidad:rio-pisuerga",
+            "valladolid-burgos:valladolid-campo-grande:valladolid-universidad"
+          ],
+          "reverse_node_ids": [
+            "palencia"
+          ]
+        }
+      ]
+    },
+    {
+      "from": "valladolid-campo-grande",
+      "to": "burgos-rosa-manzano",
+      "scenario": "c~venta-de-banos-palencia:palencia-arroyo-de-villalobon:palencia",
+      "max_changes": null,
+      "max_ratio": 2.0,
+      "expected": [
+        {
+          "from_node_id": "valladolid-campo-grande",
+          "from_name": "Valladolid-Campo Grande",
+          "to_node_id": "burgos-rosa-manzano",
+          "to_name": "Burgos-Rosa Manzano",
+          "length_km": 124.7,
+          "time_min": 28,
+          "single_track_km": 89.4,
+          "line_ids": [
+            "lav-valladolid-leon",
+            "lav-venta-de-banos-burgos"
+          ],
+          "legs": [
+            {
+              "line_id": "lav-valladolid-leon",
+              "line_name": "Línea de alta velocidad Valladolid – Palencia – León",
+              "from_node_id": "valladolid-campo-grande",
+              "from_name": "Valladolid-Campo Grande",
+              "to_node_id": "bif-venta-de-banos",
+              "to_name": "Bifurcación Venta de Baños",
+              "length_km": 38.4,
+              "time_min": 9,
+              "single_track_km": 8.1
+            },
+            {
+              "line_id": "lav-venta-de-banos-burgos",
+              "line_name": "Línea de alta velocidad Venta de Baños – Burgos",
+              "from_node_id": "bif-venta-de-banos",
+              "from_name": "Bifurcación Venta de Baños",
+              "to_node_id": "burgos-rosa-manzano",
+              "to_name": "Burgos-Rosa Manzano",
+              "length_km": 86.3,
+              "time_min": 19,
+              "single_track_km": 81.3
+            }
+          ],
+          "via": [],
+          "node_ids": [
+            "valladolid-campo-grande",
+            "bif-las-pajareras",
+            "bif-venta-de-banos",
+            "bif-soto-de-cerrato",
+            "rio-arlanzon",
+            "estepar",
+            "burgos-rosa-manzano"
+          ],
+          "segment_ids": [
+            "lav-valladolid-leon:valladolid-campo-grande:bif-las-pajareras",
+            "lav-valladolid-leon:bif-las-pajareras:bif-venta-de-banos",
+            "lav-venta-de-banos-burgos:bif-venta-de-banos:bif-soto-de-cerrato",
+            "lav-venta-de-banos-burgos:bif-soto-de-cerrato:rio-arlanzon",
+            "lav-venta-de-banos-burgos:rio-arlanzon:estepar",
+            "lav-venta-de-banos-burgos:estepar:burgos-rosa-manzano"
+          ],
+          "reverse_node_ids": []
+        },
+        {
+          "from_node_id": "valladolid-campo-grande",
+          "from_name": "Valladolid-Campo Grande",
+          "to_node_id": "burgos-rosa-manzano",
+          "to_name": "Burgos-Rosa Manzano",
+          "length_km": 124.8,
+          "time_min": 47,
+          "single_track_km": 20.4,
+          "line_ids": [
+            "valladolid-burgos"
+          ],
+          "legs": [
+            {
+              "line_id": "valladolid-burgos",
+              "line_name": "Línea convencional Valladolid – Burgos",
+              "from_node_id": "valladolid-campo-grande",
+              "from_name": "Valladolid-Campo Grande",
+              "to_node_id": "burgos-rosa-manzano",
+              "to_name": "Burgos-Rosa Manzano",
+              "length_km": 124.8,
+              "time_min": 47,
+              "single_track_km": 20.4
+            }
+          ],
+          "via": [
+            "Valladolid Universidad",
+            "Cabezón del Pisuerga",
+            "Corcos-Aguilarejo",
+            "Cubillas de Santa Marta",
+            "Dueñas",
+            "Venta de Baños",
+            "Magaz",
+            "Quintana del Puente",
+            "Villaquirán"
+          ],
+          "node_ids": [
+            "valladolid-campo-grande",
+            "valladolid-universidad",
+            "rio-pisuerga",
+            "cabezon-del-pisuerga",
+            "corcos-aguilarejo",
+            "cubillas-de-santa-marta",
+            "duenas",
+            "venta-de-banos",
+            "magaz",
+            "quintana-del-puente",
+            "villaquiran",
+            "bif-aranda",
+            "burgos-rosa-manzano"
+          ],
+          "segment_ids": [
+            "valladolid-burgos:valladolid-campo-grande:valladolid-universidad",
+            "valladolid-burgos:valladolid-universidad:rio-pisuerga",
+            "valladolid-burgos:rio-pisuerga:cabezon-del-pisuerga",
+            "valladolid-burgos:cabezon-del-pisuerga:corcos-aguilarejo",
+            "valladolid-burgos:corcos-aguilarejo:cubillas-de-santa-marta",
+            "valladolid-burgos:cubillas-de-santa-marta:duenas",
+            "valladolid-burgos:duenas:venta-de-banos",
+            "valladolid-burgos:venta-de-banos:magaz",
+            "valladolid-burgos:magaz:quintana-del-puente",
+            "valladolid-burgos:quintana-del-puente:villaquiran",
+            "valladolid-burgos:villaquiran:bif-aranda",
+            "valladolid-burgos:bif-aranda:burgos-rosa-manzano"
+          ],
+          "reverse_node_ids": []
+        }
+      ]
+    },
+    {
+      "from": "magaz",
+      "to": "palencia",
+      "scenario": "",
+      "max_changes": null,
+      "max_ratio": 2.0,
+      "expected": [
+        {
+          "from_node_id": "magaz",
+          "from_name": "Magaz",
+          "to_node_id": "palencia",
+          "to_name": "Palencia",
+          "length_km": 11.8,
+          "time_min": 5,
+          "single_track_km": 5.1,
+          "line_ids": [
+            "ramal-magaz",
+            "venta-de-banos-palencia"
+          ],
+          "legs": [
+            {
+              "line_id": "ramal-magaz",
+              "line_name": "Ramal de Magaz",
+              "from_node_id": "magaz",
+              "from_name": "Magaz",
+              "to_node_id": "aguja-villalobon",
+              "to_name": "Aguja de Villalobón",
+              "length_km": 8.1,
+              "time_min": 3,
+              "single_track_km": 1.8
+            },
+            {
+              "line_id": "venta-de-banos-palencia",
+              "line_name": "Línea convencional Venta de Baños – Palencia",
+              "from_node_id": "aguja-villalobon",
+              "from_name": "Aguja de Villalobón",
+              "to_node_id": "palencia",
+              "to_name": "Palencia",
+              "length_km": 3.6,
+              "time_min": 1,
+              "single_track_km": 3.3
+            }
+          ],
+          "via": [],
+          "node_ids": [
+            "magaz",
+            "bif-villamuriel-de-cerrato",
+            "aguja-villalobon",
+            "palencia-arroyo-de-villalobon",
+            "palencia"
+          ],
+          "segment_ids": [
+            "ramal-magaz:bif-villamuriel-de-cerrato:magaz",
+            "ramal-magaz:aguja-villalobon:bif-villamuriel-de-cerrato",
+            "venta-de-banos-palencia:aguja-villalobon:palencia-arroyo-de-villalobon",
+            "venta-de-banos-palencia:palencia-arroyo-de-villalobon:palencia"
+          ],
+          "reverse_node_ids": []
+        },
+        {
+          "from_node_id": "magaz",
+          "from_name": "Magaz",
+          "to_node_id": "palencia",
+          "to_name": "Palencia",
+          "length_km": 20.4,
+          "time_min": 8,
+          "single_track_km": 3.3,
+          "line_ids": [
+            "valladolid-burgos",
+            "venta-de-banos-palencia"
+          ],
+          "legs": [
+            {
+              "line_id": "valladolid-burgos",
+              "line_name": "Línea convencional Valladolid – Burgos",
+              "from_node_id": "magaz",
+              "from_name": "Magaz",
+              "to_node_id": "venta-de-banos",
+              "to_name": "Venta de Baños",
+              "length_km": 8.5,
+              "time_min": 3,
+              "single_track_km": 0.0
+            },
+            {
+              "line_id": "venta-de-banos-palencia",
+              "line_name": "Línea convencional Venta de Baños – Palencia",
+              "from_node_id": "venta-de-banos",
+              "from_name": "Venta de Baños",
+              "to_node_id": "palencia",
+              "to_name": "Palencia",
+              "length_km": 11.8,
+              "time_min": 4,
+              "single_track_km": 3.3
+            }
+          ],
+          "via": [
+            "Venta de Baños"
+          ],
+          "node_ids": [
+            "magaz",
+            "venta-de-banos",
+            "aguja-villalobon",
+            "palencia-arroyo-de-villalobon",
+            "palencia"
+          ],
+          "segment_ids": [
+            "valladolid-burgos:venta-de-banos:magaz",
+            "venta-de-banos-palencia:venta-de-banos:aguja-villalobon",
+            "venta-de-banos-palencia:aguja-villalobon:palencia-arroyo-de-villalobon",
+            "venta-de-banos-palencia:palencia-arroyo-de-villalobon:palencia"
+          ],
+          "reverse_node_ids": [
+            "venta-de-banos"
+          ]
+        }
+      ]
+    },
+    {
       "from": "sevilla-santa-justa",
       "to": "manzanares",
       "scenario": "",
@@ -23690,7 +24430,7 @@
             "closed_line_length_km": 343.6
           }
         ],
-        "omitted": 8659
+        "omitted": 13033
       }
     },
     {
@@ -23825,7 +24565,7 @@
             "closed_line_length_km": 440.7
           }
         ],
-        "omitted": 3580
+        "omitted": 5414
       }
     },
     {
@@ -24543,7 +25283,7 @@
             "closed_line_length_km": 64.4
           }
         ],
-        "omitted": 3388
+        "omitted": 5096
       }
     },
     {
@@ -25001,7 +25741,7 @@
             "closed_line_length_km": 358.0
           }
         ],
-        "omitted": 2886
+        "omitted": 4344
       }
     },
     {
@@ -25128,7 +25868,7 @@
             "closed_line_length_km": 173.7
           }
         ],
-        "omitted": 3392
+        "omitted": 5100
       }
     },
     {
@@ -27492,7 +28232,7 @@
             "closed_line_length_km": 627.0
           }
         ],
-        "omitted": 2667
+        "omitted": 3399
       }
     },
     {
@@ -27542,7 +28282,7 @@
             "closed_line_length_km": 14.3
           }
         ],
-        "omitted": 8918
+        "omitted": 13310
       }
     }
   ]
