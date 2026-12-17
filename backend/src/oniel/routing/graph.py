@@ -693,8 +693,21 @@ def _walk(
 
     # Volver a un nodo interior exigiría repetir uno de los extremos del trecho.
     visited = {start}
+    visits = 0
+    passages: _Passages | None = None
 
     def visit(node: str, previous: Edge | None, changes: int, km: float) -> None:
+        nonlocal visits, passages
+        visits += 1
+        # En las consultas cortas cuesta menos recorrer directamente las ramas.
+        # Si se visitan más entradas que nodos hay bifurcaciones repetidas.
+        # Vale la pena comprobar si aún se puede llegar sin desandar el camino.
+        if visits == len(graph.nodes) + 1:
+            passages = _passages(start, is_goal, continuations)
+        if passages is not None:
+            required = passages.required[passages.index[node, previous]]
+            if any(n != node and required & passages.bits[n] for n in visited):
+                return
         for nxt, steps, extra, length, minimum in continuations(node, previous):
             if km + minimum > bound:
                 break
@@ -1347,61 +1360,83 @@ class _DetourCodes:
 _Option = tuple[int, str, float, list[int]]
 
 
-def _required_nodes(paths: list[list[_Option]], here: list[int]) -> list[int]:
-    """Bifurcaciones por las que es forzoso pasar para volver a la línea.
+_Entry = tuple[str, Edge | None]
+_Continuations = Callable[[str, Edge | None], list[tuple[str, list[_Step], int, float, float]]]
 
+
+@dataclass
+class _Passages:
+    index: dict[_Entry, int]
+    bits: dict[str, int]
+    required: list[int]
+
+
+def _passages(
+    start: str, is_goal: Callable[[str], bool], continuations: _Continuations
+) -> _Passages:
+    """Bifurcaciones por las que es forzoso pasar para llegar a una meta.
+
+    Cada entrada puede tener giros distintos. Todas las entradas al mismo
+    nodo comparten un bit para que no se vuelva por una rama diferente.
     En cada entrada se cruzan los conjuntos de sus posibles continuaciones.
     La meta no exige pasar por otra bifurcación. Los ciclos sin salida
     conservan todos los bits a uno y se descartan en la primera visita.
     """
+    states: list[_Entry] = [(start, None)]
+    index = {states[0]: 0}
+    paths: list[list[int]] = []
+    bits: dict[str, int] = {}
+    for node, previous in states:
+        bits.setdefault(node, 1 << len(bits))
+        outgoing = []
+        for nxt, steps, _, _, _ in continuations(node, previous):
+            if is_goal(nxt):
+                outgoing.append(-1)
+                continue
+            entry = (nxt, steps[-1][0])
+            if entry not in index:
+                index[entry] = len(states)
+                states.append(entry)
+            outgoing.append(index[entry])
+        paths.append(outgoing)
     required = [-1] * len(paths) + [0]
     changed = True
     while changed:
         changed = False
         for state in reversed(range(len(paths))):
             mask = -1
-            for target, _, _, _ in paths[state]:
+            for target in paths[state]:
                 mask &= required[target]
-            mask |= here[state]
+            mask |= bits[states[state][0]]
             if required[state] != mask:
                 required[state] = mask
                 changed = True
-    return required
+    return _Passages(index, bits, required)
 
 
 def _count_detours(
     graph: Graph,
     start: str,
     is_goal: Callable[[str], bool],
-    continuations: Callable[[str, Edge | None], list[tuple[str, list[_Step], int, float, float]]],
+    continuations: _Continuations,
     tally: _DetourCount,
 ) -> list[list[_Step]]:
     """Cuenta todos los rodeos. Materializa solo los que aún podrían mostrarse."""
     codes = _DetourCodes(graph)
-    # Cada entrada puede tener giros distintos. Todas las entradas al mismo
-    # nodo comparten un bit para que no se vuelva por una rama diferente.
-    states: list[tuple[str, Edge | None]] = [(start, None)]
-    indexes: dict[tuple[str, Edge | None], int] = {(start, None): 0}
+    passages = _passages(start, is_goal, continuations)
     paths: list[list[_Option]] = []
-    bits: dict[str, int] = {}
     here: list[int] = []
-    for node, previous in states:
-        here.append(bits.setdefault(node, 1 << len(bits)))
+    for node, previous in passages.index:
+        here.append(passages.bits[node])
         outgoing: list[_Option] = []
         for nxt, steps, _, length, _ in continuations(node, previous):
-            target = -1
-            if not is_goal(nxt):
-                entry = (nxt, steps[-1][0])
-                if entry not in indexes:
-                    indexes[entry] = len(states)
-                    states.append(entry)
-                target = indexes[entry]
+            target = -1 if is_goal(nxt) else passages.index[nxt, steps[-1][0]]
             chunk = "".join(codes.symbols[s] for s in steps)
             marks = [i for i, c in enumerate(chunk) if c in codes.starts]
             outgoing.append((target, chunk, length, marks))
         outgoing.sort(key=lambda t: t[2])
         paths.append(outgoing)
-    required = _required_nodes(paths, here)
+    required = passages.required
     seen: set[str] = set()
     entries: list[int] = []
     found: list[list[_Step]] = []
