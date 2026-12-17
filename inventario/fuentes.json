@@ -2702,5 +2702,21 @@
     "consulta": "2026-12-17T16:22:02+01:00",
     "sha256": "3f59f235b3e0c0d134a4fd84b2210b6f914c9572ec4820a73966a62401b97af8",
     "licencia": "Solo consulta. No se redistribuye el documento."
+  },
+  "transportes-henares-traficos": {
+    "autor": "Ministerio de Transportes, Movilidad y Agenda Urbana e Ineco",
+    "uso": "Análisis funcional del tramo Hortaleza a San Fernando de Henares, anejo 2. El apéndice de Ineco distingue los tráficos en la tabla 5 (p. 78 del PDF) y la 7 (p. 86). No se atribuye el horario de referencia de ese estudio a los servicios actuales.",
+    "origen": "https://cdn.mitma.gob.es/portal-web-drupal/estudios_en_tramites/hortaleza_san_fernando_de_henares/anejo_2_analisis_funcional.pdf",
+    "consulta": "2026-12-17T17:19:46+01:00",
+    "sha256": "2545f7da6d2db6b25d20fa379431f79702a9372c871e79cfbd108ac3ce647ba0",
+    "licencia": "Consulta de hechos. No se redistribuye el documento."
+  },
+  "transportes-henares-velocidades": {
+    "autor": "Ministerio de Transportes, Movilidad y Agenda Urbana e Ineco",
+    "uso": "Cuadros de velocidad de la infraestructura existente entre Hortaleza y San Fernando en el anejo 6, página 4, para los dos sentidos de la 200. No se incluyen las propuestas de modificación.",
+    "origen": "https://cdn.mitma.gob.es/portal-web-drupal/estudios_en_tramites/hortaleza_san_fernando_de_henares/anejo_6_trazado_y_superestructura.pdf",
+    "consulta": "2026-12-17T17:19:46+01:00",
+    "sha256": "47327d5b4e8900ca614cb14f2dea4a35386c23eed732bed6fb3ecbc82c1f2a1d",
+    "licencia": "Consulta de hechos. No se redistribuye el documento."
   }
 }

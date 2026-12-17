@@ -399,7 +399,9 @@ class Infraestructura(unittest.TestCase):
         av = checks[eje, "AV"]
         md = checks[eje, "MD"]
         self.assertEqual(av, review_parts(axis, "70800:04040"))
-        self.assertEqual(md, review_parts(axis, "70200:04040"))
+        self.assertEqual(md, review_parts(axis, "70101:04040"))
+        self.assertEqual(checks["200-centro", "MD"], review_parts(self.axes["200-centro"], "-"))
+        self.assertNotIn(("930", "MD"), checks)
         self.assertLess(av, md)
         self.assertFalse(av & review_parts(axis, "A7070:70800"))
         self.assertTrue(review_parts(axis, "A7070:70800") <= md)
@@ -420,6 +422,8 @@ class Infraestructura(unittest.TestCase):
             ("402", "03100", "A5031", "MD"),
             ("410", "50300", "56100", "MD"),
             ("610", "65200", "A7080", "MD"),
+            ("200-centro", "17000", "70101", "MD"),
+            ("200-este", "70101", "70800", "MD"),
         ]:
             self.assertEqual(
                 {p for k, p, g in held if k == axis and g == group},
