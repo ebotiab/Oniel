@@ -62,6 +62,7 @@ def estimate() -> None:
         "447",
         "449",
         "450",
+        "451",
     )
     dates = [datetime.fromisoformat(rows[key]["verificación_madrid"]) for key in ids]
     minutes = [(b - a).total_seconds() / 60 for a, b in pairwise(dates)]
@@ -93,7 +94,7 @@ def estimate() -> None:
         ("Ramales y accesos", groups["breve"], quick, gross),
         ("Corredores medios", groups["media"], 55, gross),
         ("Corredores complejos", groups["compleja"], 100, 2 * gross),
-        ("Revisiones", 7, cadence, 132),
+        ("Revisiones", 6, cadence, 132),
         ("Horarios e incidencias", 2, cadence, 132),
         ("Otros operadores", 3, 100, 2 * gross),
         ("Auditoría", 1, 73, 132),

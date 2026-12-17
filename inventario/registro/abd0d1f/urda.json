@@ -1,0 +1,643 @@
+{
+  "commit": "abd0d1fa4fb58ccf2f06cfa6004b4553372b317b",
+  "consultado": "2026-12-17T07:17:53.156Z",
+  "dias": [
+    {
+      "date": "2026-12-16",
+      "vigentes": [
+        "lav-madrid-andalucia-2026-10-28",
+        "convencional-obras-autopista-ferroviaria-2026-09-06",
+        "espeluy-jaen-sin-trenes-2026-09-06",
+        "regionales-castelldefels-2026-12-15"
+      ],
+      "pasos": [
+        {
+          "tramo": "lav-madrid-sevilla:bif-la-sagra:urda",
+          "total": 109,
+          "trenes": [],
+          "ida": 0,
+          "vuelta": 0,
+          "operadoresSinHorario": [
+            "ouigo"
+          ]
+        },
+        {
+          "tramo": "lav-madrid-sevilla:urda:ciudad-real",
+          "total": 109,
+          "trenes": [],
+          "ida": 0,
+          "vuelta": 0,
+          "operadoresSinHorario": [
+            "ouigo"
+          ]
+        },
+        {
+          "tramo": "lav-madrid-sevilla:ciudad-real:puertollano",
+          "total": 109,
+          "trenes": [],
+          "ida": 0,
+          "vuelta": 0,
+          "operadoresSinHorario": [
+            "ouigo"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "vigentes": [
+        "convencional-obras-autopista-ferroviaria-2026-09-06",
+        "espeluy-jaen-sin-trenes-2026-09-06",
+        "regionales-castelldefels-2026-12-15"
+      ],
+      "pasos": [
+        {
+          "tramo": "lav-madrid-sevilla:bif-la-sagra:urda",
+          "total": 117,
+          "trenes": [
+            "08061",
+            "08071",
+            "08080",
+            "08081",
+            "08100",
+            "08101",
+            "08111",
+            "08130",
+            "08140",
+            "08150",
+            "08151",
+            "08161",
+            "08170",
+            "08171",
+            "08180",
+            "08190",
+            "08191",
+            "08200",
+            "08211",
+            "08220",
+            "08260",
+            "08261"
+          ],
+          "ida": 11,
+          "vuelta": 11,
+          "operadoresSinHorario": [
+            "ouigo"
+          ]
+        },
+        {
+          "tramo": "lav-madrid-sevilla:urda:ciudad-real",
+          "total": 117,
+          "trenes": [
+            "08061",
+            "08071",
+            "08080",
+            "08081",
+            "08100",
+            "08101",
+            "08111",
+            "08130",
+            "08140",
+            "08150",
+            "08151",
+            "08161",
+            "08170",
+            "08171",
+            "08180",
+            "08190",
+            "08191",
+            "08200",
+            "08211",
+            "08220",
+            "08260",
+            "08261"
+          ],
+          "ida": 11,
+          "vuelta": 11,
+          "operadoresSinHorario": [
+            "ouigo"
+          ]
+        },
+        {
+          "tramo": "lav-madrid-sevilla:ciudad-real:puertollano",
+          "total": 117,
+          "trenes": [
+            "08061",
+            "08071",
+            "08080",
+            "08081",
+            "08100",
+            "08101",
+            "08111",
+            "08130",
+            "08140",
+            "08150",
+            "08151",
+            "08161",
+            "08170",
+            "08171",
+            "08180",
+            "08190",
+            "08191",
+            "08200",
+            "08211",
+            "08220",
+            "08260",
+            "08261"
+          ],
+          "ida": 11,
+          "vuelta": 11,
+          "operadoresSinHorario": [
+            "ouigo"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-19",
+      "vigentes": [
+        "convencional-obras-autopista-ferroviaria-2026-09-06",
+        "espeluy-jaen-sin-trenes-2026-09-06",
+        "regionales-castelldefels-2026-12-15"
+      ],
+      "pasos": [
+        {
+          "tramo": "lav-madrid-sevilla:bif-la-sagra:urda",
+          "total": 95,
+          "trenes": [
+            "08081",
+            "08100",
+            "08101",
+            "08111",
+            "08130",
+            "08150",
+            "08151",
+            "08170",
+            "08171",
+            "08190",
+            "08191",
+            "08220"
+          ],
+          "ida": 6,
+          "vuelta": 6,
+          "operadoresSinHorario": [
+            "ouigo"
+          ]
+        },
+        {
+          "tramo": "lav-madrid-sevilla:urda:ciudad-real",
+          "total": 95,
+          "trenes": [
+            "08081",
+            "08100",
+            "08101",
+            "08111",
+            "08130",
+            "08150",
+            "08151",
+            "08170",
+            "08171",
+            "08190",
+            "08191",
+            "08220"
+          ],
+          "ida": 6,
+          "vuelta": 6,
+          "operadoresSinHorario": [
+            "ouigo"
+          ]
+        },
+        {
+          "tramo": "lav-madrid-sevilla:ciudad-real:puertollano",
+          "total": 95,
+          "trenes": [
+            "08081",
+            "08100",
+            "08101",
+            "08111",
+            "08130",
+            "08150",
+            "08151",
+            "08170",
+            "08171",
+            "08190",
+            "08191",
+            "08220"
+          ],
+          "ida": 6,
+          "vuelta": 6,
+          "operadoresSinHorario": [
+            "ouigo"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-20",
+      "vigentes": [
+        "convencional-obras-autopista-ferroviaria-2026-09-06",
+        "espeluy-jaen-sin-trenes-2026-09-06",
+        "regionales-castelldefels-2026-12-15"
+      ],
+      "pasos": [
+        {
+          "tramo": "lav-madrid-sevilla:bif-la-sagra:urda",
+          "total": 105,
+          "trenes": [
+            "08081",
+            "08100",
+            "08101",
+            "08111",
+            "08130",
+            "08150",
+            "08170",
+            "08171",
+            "08181",
+            "08190",
+            "08191",
+            "08200",
+            "08211",
+            "08220"
+          ],
+          "ida": 7,
+          "vuelta": 7,
+          "operadoresSinHorario": [
+            "ouigo"
+          ]
+        },
+        {
+          "tramo": "lav-madrid-sevilla:urda:ciudad-real",
+          "total": 105,
+          "trenes": [
+            "08081",
+            "08100",
+            "08101",
+            "08111",
+            "08130",
+            "08150",
+            "08170",
+            "08171",
+            "08181",
+            "08190",
+            "08191",
+            "08200",
+            "08211",
+            "08220"
+          ],
+          "ida": 7,
+          "vuelta": 7,
+          "operadoresSinHorario": [
+            "ouigo"
+          ]
+        },
+        {
+          "tramo": "lav-madrid-sevilla:ciudad-real:puertollano",
+          "total": 105,
+          "trenes": [
+            "08081",
+            "08100",
+            "08101",
+            "08111",
+            "08130",
+            "08150",
+            "08170",
+            "08171",
+            "08181",
+            "08190",
+            "08191",
+            "08200",
+            "08211",
+            "08220"
+          ],
+          "ida": 7,
+          "vuelta": 7,
+          "operadoresSinHorario": [
+            "ouigo"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "vigentes": [
+        "convencional-obras-autopista-ferroviaria-2026-09-06",
+        "espeluy-jaen-sin-trenes-2026-09-06"
+      ],
+      "pasos": [
+        {
+          "tramo": "lav-madrid-sevilla:bif-la-sagra:urda",
+          "total": 124,
+          "trenes": [
+            "08061",
+            "08071",
+            "08080",
+            "08081",
+            "08100",
+            "08101",
+            "08111",
+            "08130",
+            "08140",
+            "08150",
+            "08151",
+            "08161",
+            "08170",
+            "08171",
+            "08180",
+            "08190",
+            "08191",
+            "08260",
+            "08261"
+          ],
+          "ida": 9,
+          "vuelta": 10,
+          "operadoresSinHorario": [
+            "ouigo"
+          ]
+        },
+        {
+          "tramo": "lav-madrid-sevilla:urda:ciudad-real",
+          "total": 124,
+          "trenes": [
+            "08061",
+            "08071",
+            "08080",
+            "08081",
+            "08100",
+            "08101",
+            "08111",
+            "08130",
+            "08140",
+            "08150",
+            "08151",
+            "08161",
+            "08170",
+            "08171",
+            "08180",
+            "08190",
+            "08191",
+            "08260",
+            "08261"
+          ],
+          "ida": 9,
+          "vuelta": 10,
+          "operadoresSinHorario": [
+            "ouigo"
+          ]
+        },
+        {
+          "tramo": "lav-madrid-sevilla:ciudad-real:puertollano",
+          "total": 124,
+          "trenes": [
+            "08061",
+            "08071",
+            "08080",
+            "08081",
+            "08100",
+            "08101",
+            "08111",
+            "08130",
+            "08140",
+            "08150",
+            "08151",
+            "08161",
+            "08170",
+            "08171",
+            "08180",
+            "08190",
+            "08191",
+            "08260",
+            "08261"
+          ],
+          "ida": 9,
+          "vuelta": 10,
+          "operadoresSinHorario": [
+            "ouigo"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "vigentes": [
+        "convencional-obras-autopista-ferroviaria-2026-09-06",
+        "espeluy-jaen-sin-trenes-2026-09-06"
+      ],
+      "pasos": [
+        {
+          "tramo": "lav-madrid-sevilla:bif-la-sagra:urda",
+          "total": 98,
+          "trenes": [
+            "08100",
+            "08101",
+            "08111",
+            "08130",
+            "08150",
+            "08170",
+            "08171",
+            "08190",
+            "08191",
+            "08200",
+            "08211",
+            "08220"
+          ],
+          "ida": 7,
+          "vuelta": 5,
+          "operadoresSinHorario": [
+            "ouigo"
+          ]
+        },
+        {
+          "tramo": "lav-madrid-sevilla:urda:ciudad-real",
+          "total": 98,
+          "trenes": [
+            "08100",
+            "08101",
+            "08111",
+            "08130",
+            "08150",
+            "08170",
+            "08171",
+            "08190",
+            "08191",
+            "08200",
+            "08211",
+            "08220"
+          ],
+          "ida": 7,
+          "vuelta": 5,
+          "operadoresSinHorario": [
+            "ouigo"
+          ]
+        },
+        {
+          "tramo": "lav-madrid-sevilla:ciudad-real:puertollano",
+          "total": 98,
+          "trenes": [
+            "08100",
+            "08101",
+            "08111",
+            "08130",
+            "08150",
+            "08170",
+            "08171",
+            "08190",
+            "08191",
+            "08200",
+            "08211",
+            "08220"
+          ],
+          "ida": 7,
+          "vuelta": 5,
+          "operadoresSinHorario": [
+            "ouigo"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-01-15",
+      "vigentes": [
+        "convencional-obras-autopista-ferroviaria-2026-09-06",
+        "espeluy-jaen-sin-trenes-2026-09-06"
+      ],
+      "pasos": [
+        {
+          "tramo": "lav-madrid-sevilla:bif-la-sagra:urda",
+          "total": 143,
+          "trenes": [
+            "08061",
+            "08071",
+            "08080",
+            "08081",
+            "08100",
+            "08101",
+            "08111",
+            "08130",
+            "08140",
+            "08150",
+            "08151",
+            "08161",
+            "08170",
+            "08171",
+            "08180",
+            "08190",
+            "08191",
+            "08200",
+            "08211",
+            "08220",
+            "08260",
+            "08261"
+          ],
+          "ida": 11,
+          "vuelta": 11,
+          "operadoresSinHorario": [
+            "ouigo"
+          ]
+        },
+        {
+          "tramo": "lav-madrid-sevilla:urda:ciudad-real",
+          "total": 143,
+          "trenes": [
+            "08061",
+            "08071",
+            "08080",
+            "08081",
+            "08100",
+            "08101",
+            "08111",
+            "08130",
+            "08140",
+            "08150",
+            "08151",
+            "08161",
+            "08170",
+            "08171",
+            "08180",
+            "08190",
+            "08191",
+            "08200",
+            "08211",
+            "08220",
+            "08260",
+            "08261"
+          ],
+          "ida": 11,
+          "vuelta": 11,
+          "operadoresSinHorario": [
+            "ouigo"
+          ]
+        },
+        {
+          "tramo": "lav-madrid-sevilla:ciudad-real:puertollano",
+          "total": 143,
+          "trenes": [
+            "08061",
+            "08071",
+            "08080",
+            "08081",
+            "08100",
+            "08101",
+            "08111",
+            "08130",
+            "08140",
+            "08150",
+            "08151",
+            "08161",
+            "08170",
+            "08171",
+            "08180",
+            "08190",
+            "08191",
+            "08200",
+            "08211",
+            "08220",
+            "08260",
+            "08261"
+          ],
+          "ida": 11,
+          "vuelta": 11,
+          "operadoresSinHorario": [
+            "ouigo"
+          ]
+        }
+      ]
+    }
+  ],
+  "cierres": [
+    {
+      "segment_id": "lav-madrid-sevilla:ciudad-real:puertollano",
+      "date": "2026-12-17",
+      "start": "06:08",
+      "end": "06:10",
+      "numero": "08061",
+      "estado": "afectado_publicado"
+    },
+    {
+      "segment_id": "lav-madrid-sevilla:ciudad-real:puertollano",
+      "date": "2026-12-17",
+      "start": "07:34",
+      "end": "07:36",
+      "numero": "08260",
+      "estado": "afectado_publicado"
+    },
+    {
+      "segment_id": "manzanares-ciudad-real:almagro:ciudad-real",
+      "date": "2026-12-16",
+      "start": "12:15",
+      "end": "14:00",
+      "numero": "35816",
+      "estado": "afectado_estimado"
+    }
+  ],
+  "rutas": [
+    {
+      "from": "madrid-puerta-de-atocha",
+      "to": "puertollano",
+      "km": 209.8
+    },
+    {
+      "from": "puertollano",
+      "to": "madrid-puerta-de-atocha",
+      "km": 209.8
+    }
+  ]
+}

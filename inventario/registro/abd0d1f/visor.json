@@ -1,0 +1,181 @@
+{
+  "commit": "abd0d1fa4fb58ccf2f06cfa6004b4553372b317b",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-17T08:17:12+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-17T07:17:53.248Z",
+    "fin": "2026-12-17T07:18:17.991Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1440,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/lav-madrid-sevilla:urda:ciudad-real",
+        "identificador": "detalle-tramo",
+        "t": 3226,
+        "width": 1440,
+        "scroll": 1440,
+        "numeros": [
+          "06:21Avant 08061 Puertollano → Madrid-Puerta de Atochaestimado",
+          "06:51Avant 08261 Puertollano → Madrid-Puerta de Atochaestimado",
+          "07:10Avant 08260 Madrid-Puerta de Atocha → Puertollanoestimado",
+          "07:22Avant 08071 Puertollano → Madrid-Puerta de Atochaestimado",
+          "08:22Avant 08081 Puertollano → Madrid-Puerta de Atochaestimado",
+          "08:50Avant 08080 Madrid-Puerta de Atocha → Puertollanoestimado",
+          "10:21Avant 08101 Puertollano → Madrid-Puerta de Atochaestimado",
+          "10:51Avant 08100 Madrid-Puerta de Atocha → Puertollanoestimado",
+          "12:21Avant 08111 Puertollano → Madrid-Puerta de Atochaestimado",
+          "13:51Avant 08130 Madrid-Puerta de Atocha → Puertollanoestimado",
+          "14:50Avant 08140 Madrid-Puerta de Atocha → Puertollanoestimado",
+          "15:21Avant 08151 Puertollano → Madrid-Puerta de Atochaestimado",
+          "16:21Avant 08150 Madrid-Puerta de Atocha → Puertollanoestimado",
+          "16:46Avant 08161 Puertollano → Madrid-Puerta de Atochaestimado",
+          "17:46Avant 08171 Puertollano → Madrid-Puerta de Atochaestimado",
+          "17:50Avant 08170 Madrid-Puerta de Atocha → Puertollanoestimado",
+          "18:50Avant 08180 Madrid-Puerta de Atocha → Puertollanoestimado",
+          "19:21Avant 08191 Puertollano → Madrid-Puerta de Atochaestimado",
+          "19:51Avant 08190 Madrid-Puerta de Atocha → Puertollanoestimado",
+          "20:51Avant 08200 Madrid-Puerta de Atocha → Puertollanoestimado",
+          "21:48Avant 08211 Puertollano → Madrid-Puerta de Atochaestimado",
+          "22:56Avant 08220 Madrid-Puerta de Atocha → Puertollanoestimado"
+        ],
+        "historia": "interrupción terminada\nBifurcación La Sagra – Córdoba\n\nCirculación suspendida por Adif tras el accidente ferroviario del 28 de octubre de 2026 en el entorno de Urda (Toledo).\n\nDesde el 28 de octubre de 2026. La circulación se reanudó el 17 de diciembre de 2026.\n\nRenfe reanudó los Avant Madrid–Ciudad Real–Puertollano y recupera de forma progresiva los servicios con Andalucía. Sigue cortada la línea convencional entre Almuradiel y Alcolea de Córdoba.\n\nFuentes: Adif · Adif (2) · Renfe · Renfe (2) · Renfe (3). Comprobado el 17 de diciembre de 2026."
+      },
+      {
+        "ruta": "/nodo/ciudad-real",
+        "identificador": "destinos-directos",
+        "t": 2019,
+        "width": 1440,
+        "scroll": 1440,
+        "destino": "Puertollano\nAvant, AVLO, AVE, Iryo, Intercity y Regional · de 07:31 a 23:17 · Renfe Viajeros 24, Iryo 4\n28 trenes"
+      },
+      {
+        "ruta": "/tramo/lav-madrid-sevilla:ciudad-real:puertollano/cierre/2026-12-17/06:08-06:10",
+        "identificador": "sim-resultado",
+        "t": 3835,
+        "width": 1440,
+        "scroll": 1440,
+        "tren": "06:05–06:18\nAvant 08061 Puertollano → Madrid-Puerta de Atocha\nPor qué"
+      },
+      {
+        "ruta": "/tramo/lav-madrid-sevilla:ciudad-real:puertollano/cierre/2026-12-17/07:34-07:36",
+        "identificador": "sim-resultado",
+        "t": 2417,
+        "width": 1440,
+        "scroll": 1440,
+        "tren": "07:31–07:50\nAvant 08260 Madrid-Puerta de Atocha → Puertollano\nPor qué"
+      },
+      {
+        "ruta": "/tramo/manzanares-ciudad-real:almagro:ciudad-real/cierre/2026-12-16/12:15-14:00",
+        "identificador": "sim-resultado",
+        "t": 4526,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2027-01-15",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "tiles.openfreemap.org net::ERR_ABORTED": 10,
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 1
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 33
+  },
+  "movil": {
+    "inicio": "2026-12-17T07:18:18.062Z",
+    "fin": "2026-12-17T07:18:43.263Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1512,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/lav-madrid-sevilla:urda:ciudad-real",
+        "identificador": "detalle-tramo",
+        "t": 2125,
+        "width": 412,
+        "scroll": 412,
+        "numeros": [
+          "06:21Avant 08061 Puertollano → Madrid-Puerta de Atochaestimado",
+          "06:51Avant 08261 Puertollano → Madrid-Puerta de Atochaestimado",
+          "07:10Avant 08260 Madrid-Puerta de Atocha → Puertollanoestimado",
+          "07:22Avant 08071 Puertollano → Madrid-Puerta de Atochaestimado",
+          "08:22Avant 08081 Puertollano → Madrid-Puerta de Atochaestimado",
+          "08:50Avant 08080 Madrid-Puerta de Atocha → Puertollanoestimado",
+          "10:21Avant 08101 Puertollano → Madrid-Puerta de Atochaestimado",
+          "10:51Avant 08100 Madrid-Puerta de Atocha → Puertollanoestimado",
+          "12:21Avant 08111 Puertollano → Madrid-Puerta de Atochaestimado",
+          "13:51Avant 08130 Madrid-Puerta de Atocha → Puertollanoestimado",
+          "14:50Avant 08140 Madrid-Puerta de Atocha → Puertollanoestimado",
+          "15:21Avant 08151 Puertollano → Madrid-Puerta de Atochaestimado",
+          "16:21Avant 08150 Madrid-Puerta de Atocha → Puertollanoestimado",
+          "16:46Avant 08161 Puertollano → Madrid-Puerta de Atochaestimado",
+          "17:46Avant 08171 Puertollano → Madrid-Puerta de Atochaestimado",
+          "17:50Avant 08170 Madrid-Puerta de Atocha → Puertollanoestimado",
+          "18:50Avant 08180 Madrid-Puerta de Atocha → Puertollanoestimado",
+          "19:21Avant 08191 Puertollano → Madrid-Puerta de Atochaestimado",
+          "19:51Avant 08190 Madrid-Puerta de Atocha → Puertollanoestimado",
+          "20:51Avant 08200 Madrid-Puerta de Atocha → Puertollanoestimado",
+          "21:48Avant 08211 Puertollano → Madrid-Puerta de Atochaestimado",
+          "22:56Avant 08220 Madrid-Puerta de Atocha → Puertollanoestimado"
+        ],
+        "historia": "interrupción terminada\nBifurcación La Sagra – Córdoba\n\nCirculación suspendida por Adif tras el accidente ferroviario del 28 de octubre de 2026 en el entorno de Urda (Toledo).\n\nDesde el 28 de octubre de 2026. La circulación se reanudó el 17 de diciembre de 2026.\n\nRenfe reanudó los Avant Madrid–Ciudad Real–Puertollano y recupera de forma progresiva los servicios con Andalucía. Sigue cortada la línea convencional entre Almuradiel y Alcolea de Córdoba.\n\nFuentes: Adif · Adif (2) · Renfe · Renfe (2) · Renfe (3). Comprobado el 17 de diciembre de 2026."
+      },
+      {
+        "ruta": "/nodo/ciudad-real",
+        "identificador": "destinos-directos",
+        "t": 3547,
+        "width": 412,
+        "scroll": 412,
+        "destino": "Puertollano\nAvant, AVLO, AVE, Iryo, Intercity y Regional · de 07:31 a 23:17 · Renfe Viajeros 24, Iryo 4\n28 trenes"
+      },
+      {
+        "ruta": "/tramo/lav-madrid-sevilla:ciudad-real:puertollano/cierre/2026-12-17/06:08-06:10",
+        "identificador": "sim-resultado",
+        "t": 3744,
+        "width": 412,
+        "scroll": 412,
+        "tren": "06:05–06:18\nAvant 08061 Puertollano → Madrid-Puerta de Atocha\nPor qué"
+      },
+      {
+        "ruta": "/tramo/lav-madrid-sevilla:ciudad-real:puertollano/cierre/2026-12-17/07:34-07:36",
+        "identificador": "sim-resultado",
+        "t": 2790,
+        "width": 412,
+        "scroll": 412,
+        "tren": "07:31–07:50\nAvant 08260 Madrid-Puerta de Atocha → Puertollano\nPor qué"
+      },
+      {
+        "ruta": "/tramo/manzanares-ciudad-real:almagro:ciudad-real/cierre/2026-12-16/12:15-14:00",
+        "identificador": "sim-resultado",
+        "t": 4966,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2027-01-15",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 2,
+      "tiles.openfreemap.org net::ERR_ABORTED": 2
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 29
+  }
+}
