@@ -1,0 +1,230 @@
+{
+  "line": {
+    "id": "torralba-soria",
+    "name": "Línea convencional Torralba – Soria",
+    "short_name": "202",
+    "sort_order": 87,
+    "zone": "castilla-y-leon",
+    "mode": "ferrocarril",
+    "infrastructure_manager": "adif",
+    "gauge_mm": 1668,
+    "electrification": "Sin electrificar",
+    "max_speed_kmh": 155,
+    "tracks": 1,
+    "reference_length_km": 92.704,
+    "status": "disponible",
+    "verification_source_id": "adif-declaracion-red-2026-mapas",
+    "description": "La vía de Soria se separa de la de Zaragoza en Torralba, antes de llegar al andén desde Madrid. Cruza el sur de la provincia hasta Coscurita y gira hacia Almazán. Desde allí se dirige a Tardelcuende y Quintana Redonda, en el valle del Izana, y termina en Soria.\n\nEl servicio ferroviario entre Madrid y Soria está interrumpido desde el 1 de abril de 2025 por obras en la línea de Guadalajara a Torralba. Renfe cubre el trayecto por carretera. El corte está en el acceso desde Madrid y no afecta a la continuidad física de la vía de Torralba a Soria.",
+    "geometry_source": {
+      "source_id": "adif-tramos-v68",
+      "parts": [
+        {
+          "adif_sections": [
+            "022020010",
+            "022020020"
+          ],
+          "from": [
+            -2.495737,
+            41.1351311
+          ],
+          "source_id": "adif-tramos-v68",
+          "to": [
+            -2.4756258,
+            41.7553693
+          ],
+          "trim": true,
+          "file": "raw/adif/tramos_2026-12-16.geojson.gz"
+        }
+      ]
+    }
+  },
+  "operators": [
+    {
+      "id": "adif",
+      "name": "Adif / Adif Alta Velocidad",
+      "role": "administrador_infraestructura",
+      "source_id": "adif-mapa-red"
+    },
+    {
+      "id": "renfe",
+      "name": "Renfe Viajeros",
+      "role": "operador",
+      "source_id": "renfe-gtfs-av-ld-md"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "aguja-torralba",
+      "name": "Aguja de Torralba",
+      "kind": "bifurcacion",
+      "position": {
+        "lon": -2.495737,
+        "lat": 41.1351311
+      },
+      "shared": true,
+      "anchor_geometry": true,
+      "reference_pk_km": 0
+    },
+    {
+      "id": "torralba",
+      "name": "Torralba",
+      "kind": "estacion",
+      "adif_code": "70400",
+      "position": {
+        "lon": -2.49300446,
+        "lat": 41.13632279
+      },
+      "source_id": "adif-dependencias-soria",
+      "description": "La estación está en Torralba del Moral. Los regionales de Soria tienen su andén en la vía que gira hacia el norte."
+    },
+    {
+      "id": "coscurita",
+      "name": "Coscurita",
+      "kind": "referencia",
+      "adif_code": "84100",
+      "position": {
+        "lon": -2.46981462,
+        "lat": 41.43992044
+      },
+      "source_id": "adif-dependencias-soria",
+      "description": "Adif separa aquí los tramos de Torralba y de Soria. Los regionales de Madrid a Soria pasaban sin parar.",
+      "reference_pk_km": 42.9
+    },
+    {
+      "id": "almazan-villa",
+      "name": "Almazán-Villa",
+      "kind": "estacion",
+      "adif_code": "84101",
+      "position": {
+        "lon": -2.52544765,
+        "lat": 41.48915367
+      },
+      "source_id": "adif-dependencias-soria",
+      "description": "La estación de la línea de Soria queda al sur del Duero. Algunos servicios empezaban o terminaban aquí."
+    },
+    {
+      "id": "tardelcuende",
+      "name": "Tardelcuende",
+      "kind": "estacion",
+      "adif_code": "84103",
+      "position": {
+        "lon": -2.63937062,
+        "lat": 41.59352157
+      },
+      "source_id": "adif-dependencias-soria",
+      "description": "El apeadero queda entre Almazán-Villa y Quintana Redonda, en el valle del Izana."
+    },
+    {
+      "id": "quintana-redonda",
+      "name": "Quintana Redonda",
+      "kind": "estacion",
+      "adif_code": "84104",
+      "position": {
+        "lon": -2.60963813,
+        "lat": 41.63964994
+      },
+      "source_id": "adif-dependencias-soria",
+      "description": "Es la última parada de los regionales antes de llegar a Soria."
+    },
+    {
+      "id": "soria",
+      "name": "Soria",
+      "kind": "estacion",
+      "adif_code": "82100",
+      "position": {
+        "lon": -2.47549778,
+        "lat": 41.75520686
+      },
+      "source_id": "adif-dependencias-soria",
+      "description": "Los trenes procedentes de Torralba terminan en la estación de Soria, al sur de la ciudad.",
+      "reference_pk_km": 92.7
+    }
+  ],
+  "connections": [],
+  "attribute_sections": [
+    {
+      "attribute": "tracks",
+      "from_node": "aguja-torralba",
+      "to_node": "soria",
+      "value": 1,
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-17",
+      "note": "Las secciones 022020010 y 022020020 de Adif figuran como vía única."
+    },
+    {
+      "attribute": "gauge",
+      "from_node": "aguja-torralba",
+      "to_node": "soria",
+      "value": "iberico",
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-17",
+      "note": "Ancho ibérico en los dos tramos de la 202."
+    },
+    {
+      "attribute": "electrification",
+      "from_node": "aguja-torralba",
+      "to_node": "soria",
+      "value": "Sin electrificar",
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-17",
+      "note": "Adif clasifica los dos tramos de la 202 sin electrificar. La catenaria en la aguja de la línea 200 no continúa hasta Soria."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "aguja-torralba",
+      "to_node": "soria",
+      "value": 155,
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Mapa 3. La máxima de cada uno de los dos tramos separados por Coscurita es de 155 km/h."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "aguja-torralba",
+      "to_node": "soria",
+      "value": "blau",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Mapa 4. Bloqueo de liberación automática en vía única."
+    },
+    {
+      "attribute": "mando",
+      "from_node": "aguja-torralba",
+      "to_node": "soria",
+      "value": "sin_ctc",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Mapa 4. El bloqueo de la 202 figura sin control de tráfico centralizado."
+    },
+    {
+      "attribute": "proteccion_tren",
+      "from_node": "aguja-torralba",
+      "to_node": "soria",
+      "value": "asfa",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Mapa 4. ASFA convencional de Torralba a Soria."
+    }
+  ],
+  "corridor_filter": {
+    "description": "Los regionales de la 202 enlazan Torralba, Almazán-Villa y Soria. Se excluyen todos los servicios sustitutorios por carretera.",
+    "min_node_stops": 2
+  },
+  "stop_mappings": {
+    "70400": {
+      "node": "torralba"
+    },
+    "84101": {
+      "node": "almazan-villa"
+    },
+    "84103": {
+      "node": "tardelcuende"
+    },
+    "84104": {
+      "node": "quintana-redonda"
+    },
+    "82100": {
+      "node": "soria"
+    }
+  }
+}

@@ -110,6 +110,7 @@ class Settings(BaseSettings):
         "villalba-segovia",
         "guadalajara-casetas",
         "madrid-guadalajara",
+        "torralba-soria",
     ]
 
 
