@@ -361,6 +361,7 @@ async def test_a_new_file_keeps_the_previous_dataset(
     passes += 141 + 48 + 36  # Pamplona–Altsasu y su enlace hacia Vitoria
     passes += 117 + 83 * 4  # el nuevo tramo de la 270 y los cuatro de Estació de França
     passes += 4  # los AVE de Valencia a Sevilla y de vuelta pasan por la 024
+    passes += 8 + 8  # Zaragoza–Córdoba y Zaragoza–Ciudad Real por la 068
     passes -= 4  # dos circulaciones por sentido de Huelva usan la 400 y el cambiador de Majarabique
     assert await _count(conn, "later_segment_passes", FEED_DATASET_ID) == 244 + 4 * 2
     assert await _count(conn, "service_segment_passes", FEED_DATASET_ID) == passes

@@ -14,7 +14,7 @@
     "reference_length_km": 5.665,
     "status": "disponible",
     "link_of": "lav-madrid-valencia",
-    "verification_source_id": "adif-av-canones-2025",
+    "verification_source_id": "adif-av-canones-2026",
     "description": "Los AVE que unen Valencia y Sevilla por Cuenca y Ciudad Real pasan de una línea de alta velocidad a otra al sur de Madrid. Así evitan entrar en Atocha y cambiar allí de sentido.\n\nDesde Cuenca, el tren deja la línea de Levante en la bifurcación Blancales. Tras una curva de algo menos de seis kilómetros, se incorpora en Yeles a la línea que va a Andalucía. El enlace tiene dos vías y no hay paradas de viajeros.",
     "geometry_source": {
       "source_id": "adif-tramos-v68",

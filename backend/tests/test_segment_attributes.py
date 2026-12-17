@@ -262,6 +262,7 @@ def test_validate_reports_coverage_and_unregistered_sources(tmp_path: Path) -> N
             "lleida-la-pobla": 11,
             "badajoz-elvas": 1,
             "enlace-blancales-yeles": 1,
+            "enlace-perales-del-rio": 1,
             "llers-frontera-pertus": 2,  # límite comercial de la declaración de red de LFP
             "lav-madrid-barcelona": 4,
             "burgos-miranda-vitoria": 1,
@@ -360,6 +361,10 @@ def test_every_segment_of_every_loaded_line_has_its_signalling_with_source_and_d
                     assert value.checked_on == (
                         dt.date(2026, 11, 18) if shared else dt.date(2026, 12, 16)
                     )
+                    continue
+                if net.spec.line.id == "enlace-perales-del-rio":
+                    assert value.source_id == DR
+                    assert value.checked_on == dt.date(2026, 12, 17)
                     continue
                 if net.spec.line.id == "enlace-blancales-yeles":
                     assert value.source_id == (

@@ -1,0 +1,29 @@
+{
+  "fuente": "adif-av-canones-2026",
+  "consulta": "2026-12-17T03:23:50+01:00",
+  "original": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-25162",
+  "sha256": "3d82b9ce5c4e7caa619cb7a3b200f878b3f9f3c98eaa2e727c8d682329988119",
+  "documento": "BOE-A-2026-25162",
+  "vigencia_desde": "2026-12-01",
+  "datos": {
+    "024": {
+      "extremos": [
+        "A6000",
+        "B0903"
+      ],
+      "itinerario": "Sevilla – Valencia sin pasar por Madrid",
+      "recorrido": "línea completa"
+    },
+    "068": {
+      "extremos": [
+        "B6001",
+        "B3710"
+      ],
+      "dependencias": [
+        "Vallecas AV Aguja km 12,300",
+        "Los Gavilanes Aguja km 13,400"
+      ],
+      "recorrido": "línea completa"
+    }
+  }
+}

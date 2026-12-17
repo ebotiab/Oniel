@@ -201,7 +201,7 @@ Está automatizado en `frontend/e2e/recorridos.spec.ts` (el criterio, los cortes
 
 ## Tramos sin alternativa
 
-El viernes **18 de diciembre de 2026** el análisis incluye 464 tramos. En 460 hay trenes con horario disponible. En 205 ninguno tiene otro camino y en 255 lo tiene al menos uno. En la costa de Tarragona, el 18096 entra en Tortosa y vuelve a L'Aldea. Al incluir esa entrada y salida, sus tramos forman una bifurcación. La regla para recorridos con bifurcaciones deja de ofrecer en los seis tramos de La Feredat a Sant Vicenç el rodeo desde València por Camp de Tarragona que omitía Tortosa. En los dos tramos de Sant Vicenç de Calders a Barcelona por Vilanova no se cuentan los trenes desviados por Vilafranca. En Ciudad Real – Puertollano lo tienen los 120. De Córdoba a la bifurcación de Málaga lo tienen 53 de 142. Las cifras son parciales porque falta el horario de Ouigo. La simulación del 11 de diciembre conserva los trenes de los cuatro operadores. Las comparaciones fechadas que siguen mantienen el horario de cada prueba.
+El viernes **18 de diciembre de 2026** el análisis incluye 497 tramos. En 492 hay trenes con horario disponible. En 222 ninguno tiene otro camino, en 190 solo algunos y en 80 lo tienen todos. En la costa de Tarragona, el 18096 entra en Tortosa y vuelve a L'Aldea. Al incluir esa entrada y salida, sus tramos forman una bifurcación. La regla para recorridos con bifurcaciones deja de ofrecer en los seis tramos de La Feredat a Sant Vicenç el rodeo desde València por Camp de Tarragona que omitía Tortosa. En los dos tramos de Sant Vicenç de Calders a Barcelona por Vilanova no se cuentan los trenes desviados por Vilafranca. En Ciudad Real – Puertollano lo tienen los 96. De Córdoba a la bifurcación de Málaga lo tienen 45 de 118. Las cifras son parciales porque falta el horario de Ouigo. La simulación del 11 de diciembre conserva los trenes de los cuatro operadores. Las comparaciones fechadas que siguen mantienen el horario de cada prueba.
 
 Los ocho tramos de Príncipe Pío a Pinar (31 trenes programados el 11 de diciembre) se consultan mediante cierre entre estaciones. Quedan fuera del análisis de impacto por franja, igual que la ampliación de La Encina. En Pinar el recorrido procedente de Pozuelo solo continúa hacia Las Matas.
 
@@ -256,6 +256,7 @@ Cada tramo se cierra por separado sobre la red completa: las interrupciones vige
 | Sevilla-Santa Justa – Huelva (línea de Sevilla a Huelva, la línea entera, once tramos) | 12 a 38 | Ninguno. A Huelva solo llega esta línea. El primer tramo, de Santa Justa a la bifurcación Los Naranjos, lleva además los regionales de Córdoba, Jaén y Extremadura, que siguen por líneas que no están cargadas (trenes del 20 de noviembre de 2026) |
 | Ourense – bifurcación de Conxo (tres tramos, 11/12/2026) | 45 | Ninguno. Los dos itinerarios comparten la entrada desde Ourense |
 | Conxo – Santiago / Santiago – Río Sar (11/12/2026) | 43 / 53 | Diez en cada brazo pueden rodear el cierre por Conxo |
+| Vallecas – Los Gavilanes, enlace de Perales del Río (18/12/2026) | 8 | Al cerrar la 068, los cuatro AVE entre Barcelona y Sevilla y los dos de Málaga tienen otro camino por Atocha, con inversión. Para los dos de Granada el camino más corto en kilómetros pasa por Moreda, Albacete y València. Son posibilidades del grafo, no desvíos anunciados. |
 | Enlace de Conxo (11/12/2026) | 0 acreditados | El itinerario del 04515 y del 04384 está pendiente ese día |
 | Eje Atlántico, excepto Santiago – Río Sar (catorce tramos, 11/12/2026) | 35 a 64 | Ninguno. Los caminos a Vigo vuelven a unirse en Río Sar |
 | Bifurcación La Sagra – Toledo (ramal de Toledo) | 30 | Ninguno. Toledo es final de línea y solo se llega a ella por el ramal (trenes del 20 de noviembre de 2026) |
@@ -308,7 +309,7 @@ Cada tramo se cierra por separado sobre la red completa: las interrupciones vige
 | Manzanares – Ciudad Real (tres tramos) | 32 | Para los 22 desviados, la alta velocidad directa: 90 km y 1 h 8 min menos |
 | Manzanares – Linares-Baeza (convencional) | 10 | Para los 8 de Madrid a Jaén, por la alta velocidad hasta Córdoba y de vuelta hasta Espelúy: 105 km más y 30 min menos |
 
-En la instantánea del 11/12/2026 se analizan 448 tramos con trenes. En 237, ninguno de sus trenes tiene otro camino. En 133, solo algunos lo tienen, y en 78 todos pueden rodear el cierre. La división de la 822 añade un tramo común. Los dos brazos hacia Santiago tienen alternativa para diez trenes cada uno.
+Con la red actual y el horario del 11/12/2026 se analizan 487 tramos con trenes. En 221, ninguno de sus trenes tiene otro camino. En 186, solo algunos lo tienen, y en 80 todos pueden rodear el cierre. La división de la 822 añade un tramo común. Los dos brazos hacia Santiago tienen alternativa para diez trenes cada uno.
 
 El comparador permite ampliar el límite de rodeo con «Incluir recorridos más largos». La URL conserva `max_ratio=100` al compartir el recorrido o invertir el sentido. El límite habitual sigue siendo 2. Entre Navalmoral y Cáceres la ampliación enseña el recorrido de 146,4 km por Plasencia, incluida la inversión en la estación. La simulación de cierres mantiene su propio límite.
 
