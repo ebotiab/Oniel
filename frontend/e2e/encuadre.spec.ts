@@ -13,7 +13,11 @@ type ConMapa = { __onielMap?: MapLibreMap }
 /** Las cabeceras de una línea, leídas de la instantánea: los nodos que solo tocan un tramo suyo. */
 function cabecerasDe(lineId: string): Cabecera[] {
   const tramos = indice.segment_features.features.filter((f) => f.properties.line_id === lineId).map((f) => ({ from_node_id: String(f.properties.from_node_id), to_node_id: String(f.properties.to_node_id) }))
-  return extremosDeLinea(tramos).map((id) => {
+  return estaciones(extremosDeLinea(tramos))
+}
+
+function estaciones(ids: string[]): Cabecera[] {
+  return ids.map((id) => {
     const n = indice.nodes.find((x) => x.id === id)!
     return { lon: n.lon, lat: n.lat, rotulo: nombreCorto(n.name), estacion: n.kind === 'estacion', secundario: n.rank === 'secundario' }
   })
@@ -79,8 +83,8 @@ for (const p of PANTALLAS) {
 }
 
 /** Las cabeceras de la línea abierta que no se ven enteras en la página: fuera del mapa o debajo de algo. */
-async function cabecerasTapadas(page: Page, lineId: string): Promise<string[] | null> {
-  const cabeceras = cabecerasDe(lineId)
+async function cabecerasTapadas(page: Page, consulta: string | string[]): Promise<string[] | null> {
+  const cabeceras = typeof consulta === 'string' ? cabecerasDe(consulta) : estaciones(consulta)
   const estado = await page.evaluate(() => {
     const map = (globalThis as unknown as ConMapa).__onielMap
     if (!map || map.isMoving() || map.getSource('oniel-segments') === undefined) return null
@@ -141,3 +145,30 @@ for (const linea of ['portbou-iberico', 'portbou-estandar']) {
     await expect.poll(() => distanciaEnPantalla(page, linea)).toBeGreaterThan(150)
   })
 }
+
+for (const [desde, hasta] of [
+  ['sant-vicenc-de-calders', 'barcelona-sants'],
+  ['barcelona-sants', 'sant-vicenc-de-calders'],
+  ['madrid-puerta-de-atocha', 'madrid-chamartin'],
+  ['madrid-puerta-de-atocha', 'barcelona-sants'],
+] as const) {
+  test(`al comparar ${desde} y ${hasta} las dos estaciones quedan a la vista`, async ({ page }) => {
+    await page.goto('/recorridos/' + desde + '/' + hasta)
+    await expect(page.getByTestId('recorridos-resumen')).toBeVisible()
+    await expect.poll(() => cabecerasTapadas(page, [desde, hasta])).toEqual([])
+  })
+}
+
+test('al girar la pantalla el comparador deja sitio para los nombres y la hoja', async ({ page }) => {
+  const extremos = ['sant-vicenc-de-calders', 'barcelona-sants']
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/recorridos/' + extremos.join('/'))
+  await expect(page.getByTestId('recorridos-resumen')).toBeVisible()
+  await expect.poll(() => cabecerasTapadas(page, extremos)).toEqual([])
+  await page.setViewportSize({ width: 844, height: 390 })
+  await expect(page.locator('.movil')).toHaveCount(0)
+  await expect.poll(() => cabecerasTapadas(page, extremos)).toEqual([])
+  await page.setViewportSize({ width: 390, height: 844 })
+  await expect(page.locator('.movil .panel')).toBeVisible()
+  await expect.poll(() => cabecerasTapadas(page, extremos)).toEqual([])
+})
