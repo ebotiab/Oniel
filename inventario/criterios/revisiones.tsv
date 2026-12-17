@@ -34,7 +34,7 @@ eje	ámbito	fecha	revisión	intervalos
 900	AV+MD	2026-12-16	Atocha Cercanías, Recoletos, Nuevos Ministerios y Chamartín. El nodo del visor integra los códigos de Atocha. Solo se contrasta el primer túnel.	-
 120	AV+MD	2026-12-16	Medina del Campo, Campillo, Cantalapiedra, Gomecello, Salamanca y La Alamedilla. Se distingue la ruta de Ávila.	-
 122	MD	2026-12-16	Desde Ávila por Crespos, Peñaranda y Villar de Gallimazo a Salamanca. Las agujas de entrada y La Alamedilla se cotejan aparte.	-
-160	AV+MD	2026-12-16	Palencia, Aguilar, Reinosa, Torrelavega y Santander, 22 códigos concordantes en orden.	-
+160	AV+MD	2026-12-17	Palencia, Aguilar, Reinosa, Torrelavega y Santander, 22 códigos concordantes en orden. Vía OSM 1453569321 desde 33638059 al andén 13330330553 de ancho 1668. Se comprueba el extremo físico y se mide el intervalo con la referencia común de Adif.	-
 700	AV+MD	2026-12-16	Casetas, Castejón, Logroño, Miranda y Bilbao. La salida de Zaragoza por Utebo se contrasta con la 200.	-
 710	AV+MD	2026-12-16	Dos fichas consecutivas entre Castejón y Altsasu, con el mismo código de Pamplona. Se separa la conexión directa a Vitoria.	-
 712	AV+MD	2026-12-16	Enlace de Altsasu entre B1120 y B8000, fuera de la estación. Solo se miden las celdas concordantes con la ficha de enlace.	-
