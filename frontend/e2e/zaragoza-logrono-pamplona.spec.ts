@@ -63,11 +63,11 @@ test.describe('Líneas convencionales de Zaragoza a Logroño y de Castejón a Pa
     expect(aPamplona.every((s) => s.tracks === 1)).toBe(true)
   })
 
-  test('Zaragoza ya no sale a trazos hacia Tudela; quedan a trazos Casetas y Plasencia de Jalón', () => {
+  test('las dos líneas de Casetas están trazadas y queda pendiente el acceso de Plasencia de Jalón', () => {
     const ids = red.connections.map((c) => c.id)
     expect(ids).not.toContain('convencional-zaragoza-norte')
     const de = (nodo: string) => red.connections.filter((c) => c.node_id === nodo).map((c) => c.id)
-    expect(de('casetas')).toEqual(['conv-casetas-calatayud'])
+    expect(de('casetas')).toEqual([])
     expect(de('pamplona')).toEqual([])
     expect(de('cambiador-plasencia-de-jalon')).toEqual(['convencional-plasencia-de-jalon-tudela'])
   })

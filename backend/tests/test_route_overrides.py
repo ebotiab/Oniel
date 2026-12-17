@@ -773,11 +773,9 @@ def test_validate_reports_the_rules_and_no_problems() -> None:
         },
         # la de Palencia a Santander no tiene reglas: todos sus trenes la recorren entera
         PALENCIA_SANTANDER_SPEC.name: {},
-        # en la de Zaragoza a Logroño, los regionales de Calatayud, que dejan la línea en Casetas,
-        # y los trenes que siguen de Logroño a Miranda de Ebro; la de Pamplona no tiene reglas
+        # Los trenes que siguen a Miranda por Logroño y los del cambiador de Delicias.
+        # Los autobuses del Jalón quedan fuera de los recuentos en Casetas.
         ZARAGOZA_LOGRONO_SPEC.name: {
-            "regionales-de-calatayud-por-utebo": 9,
-            "regionales-de-calatayud-por-casetas": 14,
             "miranda-por-logrono": 12,
             "tudela-cambiador-delicias": 23,
             "cambiador-y-miranda-por-logrono": 10,
@@ -809,6 +807,7 @@ def test_validate_reports_the_rules_and_no_problems() -> None:
         "zaragoza-teruel-sagunt.json": {},
         "enlace-pasillo-verde.json": {"principe-pio-atocha": 12},
         "villalba-segovia.json": {},
+        "guadalajara-casetas.json": {},
         "enlace-cambiador-zaragoza.json": {"lleida-tudela-cambiador-zaragoza": 33},
         LINK_ALJUCEN_SPEC.name: {},
         LINK_MADRID_SPEC.name: {"principe-pio-atocha": 12},

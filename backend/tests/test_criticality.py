@@ -405,6 +405,7 @@ def test_snapshot_alternatives_add_up_with_the_counts_of_each_line(
         "zaragoza-teruel-sagunt",
         "enlace-pasillo-verde",
         "villalba-segovia",
+        "guadalajara-casetas",
     ]
     coverage = _read("coverage.json")
     assert str(exported.date) == coverage["reference_date"]
@@ -519,7 +520,17 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     # y los AVE que pasan por allí paran en la terminal antes o después.
     # Los dos haces de Delicias no comunican por Portillo. El acceso desde
     # la vía de Casetas sí admite trenes que pasan por el cambiador.
-    assert (len(none), len(without)) == (213, 439)
+    assert (len(none), len(without)) == (213, 437)
+    # La convencional ofrece un camino físico desde Calatayud, con el corte
+    # del Jalón documentado. Los autobuses no son circulaciones por esa vía.
+    jalon = [s for s in exported.segments if s.segment_id.startswith("guadalajara-casetas:")]
+    assert len(jalon) == 35
+    assert all(s.trains == s.without_alternative == 0 and not s.groups for s in jalon)
+    moncasi = _of(exported.segments, f"{BCN}:bif-moncasi:bif-cambiador-zaragoza")
+    calatayud = next(g for g in moncasi.groups if g.from_node_id == "calatayud")
+    assert (calatayud.trains, calatayud.to_node_id) == (8, "zaragoza-delicias")
+    assert calatayud.alternative is not None
+    assert calatayud.alternative.line_ids == ["guadalajara-casetas", "zaragoza-castejon-logrono"]
     # El 17121 empieza en Cercedilla y no baja a Villalba.
     segovia = [s for s in exported.segments if s.segment_id.startswith("villalba-segovia:")]
     assert [(s.trains, s.without_alternative) for s in segovia] == [(7, 7)] * 5 + [(8, 8)] * 9
@@ -535,7 +546,7 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     recoletos = [
         s for s in exported.segments if s.segment_id.startswith("enlace-atocha-chamartin:")
     ]
-    assert [(s.trains, s.without_alternative) for s in recoletos] == [(43, 13)] * 3
+    assert [(s.trains, s.without_alternative) for s in recoletos] == [(42, 12)] * 3
     # La sección final desde B7801 es compartida y pertenece a la 070.
     canfranc = [s for s in exported.segments if s.segment_id.startswith("canfranc-huesca:")]
     assert len(canfranc) == 16
@@ -550,10 +561,10 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
         )
     # El cambio de ancho se produce fuera de los andenes de Delicias.
     for segment_id, expected in {
-        "lav-madrid-barcelona:bif-moncasi:bif-cambiador-zaragoza": (56, 8),
-        "lav-madrid-barcelona:bif-cambiador-zaragoza:zaragoza-delicias": (63, 8),
-        "zaragoza-castejon-logrono:zaragoza-delicias:aguja-cim-zaragoza": (33, 18),
-        "zaragoza-castejon-logrono:aguja-cim-zaragoza:utebo": (40, 36),
+        "lav-madrid-barcelona:bif-moncasi:bif-cambiador-zaragoza": (56, 0),
+        "lav-madrid-barcelona:bif-cambiador-zaragoza:zaragoza-delicias": (63, 0),
+        "zaragoza-castejon-logrono:zaragoza-delicias:aguja-cim-zaragoza": (24, 18),
+        "zaragoza-castejon-logrono:aguja-cim-zaragoza:utebo": (31, 27),
         "enlace-cambiador-zaragoza:bif-cambiador-zaragoza:cambiador-zaragoza-delicias": (7, 0),
         "enlace-cambiador-zaragoza:cambiador-zaragoza-delicias:aguja-cim-zaragoza": (7, 0),
     }.items():
@@ -928,8 +939,8 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
         f"{BCN}:lleida-pirineus:bif-artesa-de-lleida": 47,
     }
     without_bypass = {
-        f"{BCN}:bif-moncasi:bif-cambiador-zaragoza": 8,
-        f"{BCN}:bif-cambiador-zaragoza:zaragoza-delicias": 8,
+        f"{BCN}:bif-moncasi:bif-cambiador-zaragoza": 0,
+        f"{BCN}:bif-cambiador-zaragoza:zaragoza-delicias": 0,
         f"{BCN}:zaragoza-delicias:bif-huesca": 4,
         f"{BCN}:lleida-pirineus:bif-artesa-de-lleida": 0,
     }

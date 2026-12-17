@@ -1,0 +1,845 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": 18850,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -3.18217988427734,
+          40.6441293021551
+        ]
+      },
+      "properties": {
+        "FID": 18850,
+        "NOMBRE": "GUADALAJARA",
+        "COD_DEPEND": "70200",
+        "COD_TRAMO": "022000110",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "191305",
+        "CODIGO_POS": "19004",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4499269.2124,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19721,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -3.16314344969986,
+          40.7470422852981
+        ]
+      },
+      "properties": {
+        "FID": 19721,
+        "NOMBRE": "YUNQUERA DE HENARES",
+        "COD_DEPEND": "70202",
+        "COD_TRAMO": "022000120",
+        "COD_TIPO_D": "A",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "193310",
+        "CODIGO_POS": "19210",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4510689.7726,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19722,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -3.13898778318243,
+          40.8311428425442
+        ]
+      },
+      "properties": {
+        "FID": 19722,
+        "NOMBRE": "HUMANES DE MOHERNANDO",
+        "COD_DEPEND": "70204",
+        "COD_TRAMO": "022000120",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "191517",
+        "CODIGO_POS": "19220",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4520021.8843,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19723,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -3.07316733407722,
+          40.9097028127947
+        ]
+      },
+      "properties": {
+        "FID": 19723,
+        "NOMBRE": "ESPINOSA DE HENARES",
+        "COD_DEPEND": "70207",
+        "COD_TRAMO": "022000120",
+        "COD_TIPO_D": "A",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "191137",
+        "CODIGO_POS": "19292",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4528735.8727,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19724,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -3.01413579829707,
+          40.9058867186193
+        ]
+      },
+      "properties": {
+        "FID": 19724,
+        "NOMBRE": "CARRASCOSA DE HENARES (APD)",
+        "COD_DEPEND": "70208",
+        "COD_TRAMO": "022000120",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "191137",
+        "CODIGO_POS": "19292",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4528309.7765,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19725,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -2.93580094220735,
+          40.9300173312
+        ]
+      },
+      "properties": {
+        "FID": 19725,
+        "NOMBRE": "JADRAQUE",
+        "COD_DEPEND": "70209",
+        "COD_TRAMO": "022000120",
+        "COD_TIPO_D": "A",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "191569",
+        "CODIGO_POS": "19240",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4530990.3528,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19726,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -2.84324702095648,
+          40.9538325654149
+        ]
+      },
+      "properties": {
+        "FID": 19726,
+        "NOMBRE": "MATILLAS",
+        "COD_DEPEND": "70210",
+        "COD_TRAMO": "022000120",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "191749",
+        "CODIGO_POS": "19294",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4533643.8876,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 18851,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -2.78592480153354,
+          41.0048987165188
+        ]
+      },
+      "properties": {
+        "FID": 18851,
+        "NOMBRE": "BAIDES",
+        "COD_DEPEND": "70300",
+        "COD_TRAMO": "022000120",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "190479",
+        "CODIGO_POS": "19295",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4539322.9328,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 18852,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -2.64644494122201,
+          41.0713070240961
+        ]
+      },
+      "properties": {
+        "FID": 18852,
+        "NOMBRE": "SIGÜENZA",
+        "COD_DEPEND": "70302",
+        "COD_TRAMO": "022000130",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "192574",
+        "CODIGO_POS": "19250",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4546733.0764,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19728,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -2.4212247762902,
+          41.1652426306424
+        ]
+      },
+      "properties": {
+        "FID": 19728,
+        "NOMBRE": "MEDINACELI",
+        "COD_DEPEND": "70401",
+        "COD_TRAMO": "022000150",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "421139",
+        "CODIGO_POS": "42240",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4557262.2506,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 18854,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -2.27768471505016,
+          41.2156343156483
+        ]
+      },
+      "properties": {
+        "FID": 18854,
+        "NOMBRE": "ARCOS DE JALON",
+        "COD_DEPEND": "70403",
+        "COD_TRAMO": "022000150",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "420256",
+        "CODIGO_POS": "42250",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4562946.4519,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 18855,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -2.17799878310744,
+          41.2639087191911
+        ]
+      },
+      "properties": {
+        "FID": 18855,
+        "NOMBRE": "SANTA MARIA DE HUERTA",
+        "COD_DEPEND": "70404",
+        "COD_TRAMO": "022000160",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "421675",
+        "CODIGO_POS": "42260",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4568379.8734,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19729,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -2.10987735803734,
+          41.2986584056698
+        ]
+      },
+      "properties": {
+        "FID": 19729,
+        "NOMBRE": "MONREAL DE ARIZA (APD)",
+        "COD_DEPEND": "70405",
+        "COD_TRAMO": "022000170",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "501725",
+        "CODIGO_POS": "50291",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4572293.9029,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 18856,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -2.05955004812201,
+          41.3096202371493
+        ]
+      },
+      "properties": {
+        "FID": 18856,
+        "NOMBRE": "ARIZA",
+        "COD_DEPEND": "70500",
+        "COD_TRAMO": "022000170",
+        "COD_TIPO_D": "A",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "500346",
+        "CODIGO_POS": "50220",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4573555.2833,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19730,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.95992709819236,
+          41.2958865974881
+        ]
+      },
+      "properties": {
+        "FID": 19730,
+        "NOMBRE": "CETINA (APD)",
+        "COD_DEPEND": "70501",
+        "COD_TRAMO": "022000180",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "500819",
+        "CODIGO_POS": "50292",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4572125.7598,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20059,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.90432706611004,
+          41.2943278331197
+        ]
+      },
+      "properties": {
+        "FID": 20059,
+        "NOMBRE": "ALHAMA DE ARAGON",
+        "COD_DEPEND": "70502",
+        "COD_TRAMO": "022000180",
+        "COD_TIPO_D": "A",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "500205",
+        "CODIGO_POS": "50230",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4572009.9747,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20060,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.85584367852542,
+          41.317237359203
+        ]
+      },
+      "properties": {
+        "FID": 20060,
+        "NOMBRE": "BUBIERCA (APD)",
+        "COD_DEPEND": "70503",
+        "COD_TRAMO": "022000180",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "500589",
+        "CODIGO_POS": "50239",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4574605.7208,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20061,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.78519450705951,
+          41.3245373292392
+        ]
+      },
+      "properties": {
+        "FID": 20061,
+        "NOMBRE": "ATECA (APD)",
+        "COD_DEPEND": "70504",
+        "COD_TRAMO": "022000180",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "500384",
+        "CODIGO_POS": "50200",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4575496.5366,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20062,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.70843521709359,
+          41.3222526595923
+        ]
+      },
+      "properties": {
+        "FID": 20062,
+        "NOMBRE": "TERRER (APD)",
+        "COD_DEPEND": "70505",
+        "COD_TRAMO": "022000180",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "502534",
+        "CODIGO_POS": "50293",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4575335.689,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 18847,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.6386053954201,
+          41.34667517704
+        ]
+      },
+      "properties": {
+        "FID": 18847,
+        "NOMBRE": "CALATAYUD",
+        "COD_DEPEND": "70600",
+        "COD_TRAMO": "120500060",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "500671",
+        "CODIGO_POS": "50300",
+        "COD_TITULA": "AV",
+        "UTM_Y": 4578136.4337,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20064,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.59315299858138,
+          41.4213711019101
+        ]
+      },
+      "properties": {
+        "FID": 20064,
+        "NOMBRE": "EMBID DE JALON (APD)",
+        "COD_DEPEND": "70602",
+        "COD_TRAMO": "022000190",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "500671",
+        "CODIGO_POS": "50300",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4586489.962,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20065,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.56769392264661,
+          41.4293858260935
+        ]
+      },
+      "properties": {
+        "FID": 20065,
+        "NOMBRE": "PARACUELLOS-SAVIÑAN",
+        "COD_DEPEND": "70603",
+        "COD_TRAMO": "022000190",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "502029",
+        "CODIGO_POS": "50299",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4587414.6548,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20066,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.57114107676442,
+          41.4440588461923
+        ]
+      },
+      "properties": {
+        "FID": 20066,
+        "NOMBRE": "SAVIÑAN (APD)",
+        "COD_DEPEND": "70604",
+        "COD_TRAMO": "022000190",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "502416",
+        "CODIGO_POS": "50299",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4589038.9273,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20067,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.56618199055978,
+          41.4785533707355
+        ]
+      },
+      "properties": {
+        "FID": 20067,
+        "NOMBRE": "MORES",
+        "COD_DEPEND": "70605",
+        "COD_TRAMO": "022000190",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "501778",
+        "CODIGO_POS": "50240",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4592875.4561,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20068,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.5401843443023,
+          41.4771958200932
+        ]
+      },
+      "properties": {
+        "FID": 20068,
+        "NOMBRE": "PURROY (APD)",
+        "COD_DEPEND": "70606",
+        "COD_TRAMO": "022000190",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "501778",
+        "CODIGO_POS": "50240",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4592761.0486,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 21214,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.47856667064535,
+          41.4754895230729
+        ]
+      },
+      "properties": {
+        "FID": 21214,
+        "NOMBRE": "MORATA DE JALON",
+        "COD_DEPEND": "70607",
+        "COD_TRAMO": "022000190",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "501759",
+        "CODIGO_POS": "50260",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4592660.2805,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 18848,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.40281007040621,
+          41.5014648613717
+        ]
+      },
+      "properties": {
+        "FID": 18848,
+        "NOMBRE": "RICLA-LA ALMUNIA",
+        "COD_DEPEND": "70700",
+        "COD_TRAMO": "022000200",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "502259",
+        "CODIGO_POS": "50270",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4595658.2174,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20069,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.36060843634854,
+          41.5286540386925
+        ]
+      },
+      "properties": {
+        "FID": 20069,
+        "NOMBRE": "CALATORAO (APD)",
+        "COD_DEPEND": "70701",
+        "COD_TRAMO": "022000210",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "500687",
+        "CODIGO_POS": "50280",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4598742.8391,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 18994,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.32548370276166,
+          41.5680951048532
+        ]
+      },
+      "properties": {
+        "FID": 18994,
+        "NOMBRE": "SALILLAS DE JALON (APD)",
+        "COD_DEPEND": "70702",
+        "COD_TRAMO": "022000210",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "502318",
+        "CODIGO_POS": "50294",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4603178.021,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 18995,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.30096766778804,
+          41.6096360994567
+        ]
+      },
+      "properties": {
+        "FID": 18995,
+        "NOMBRE": "EPILA",
+        "COD_DEPEND": "70703",
+        "COD_TRAMO": "022000210",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "500994",
+        "CODIGO_POS": "50290",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4607830.1245,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19731,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.28157692434029,
+          41.6391577539439
+        ]
+      },
+      "properties": {
+        "FID": 19731,
+        "NOMBRE": "RUEDA DE JALON-LUMPIAQUE (APD)",
+        "COD_DEPEND": "70704",
+        "COD_TRAMO": "022000210",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "502284",
+        "CODIGO_POS": "50295",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4611139.849,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19583,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.23425656944095,
+          41.6894746424247
+        ]
+      },
+      "properties": {
+        "FID": 19583,
+        "NOMBRE": "PLASENCIA DE JALON (APD)",
+        "COD_DEPEND": "70705",
+        "COD_TRAMO": "022000210",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "502112",
+        "CODIGO_POS": "50296",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4616806.1077,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 18913,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.16590263458538,
+          41.745198778135
+        ]
+      },
+      "properties": {
+        "FID": 18913,
+        "NOMBRE": "GRISEN",
+        "COD_DEPEND": "70706",
+        "COD_TRAMO": "022000220",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "501232",
+        "CODIGO_POS": "50297",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4623112.0537,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 18866,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.02025741147714,
+          41.7226387918401
+        ]
+      },
+      "properties": {
+        "FID": 18866,
+        "NOMBRE": "CASETAS",
+        "COD_DEPEND": "70800",
+        "COD_TRAMO": "022000230",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "502973",
+        "CODIGO_POS": "50011",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4620875.6601,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19207,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.21664356346355,
+          41.7054009345817
+        ]
+      },
+      "properties": {
+        "FID": 19207,
+        "NOMBRE": "CAMBIADOR PLASENCIA AG. KM. 308,6",
+        "COD_DEPEND": "A7070",
+        "COD_TRAMO": "022000210",
+        "COD_TIPO_D": "B",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "500444",
+        "CODIGO_POS": "50296",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4618604.5966,
+        "V_DESDE": 1
+      }
+    }
+  ]
+}

@@ -91,6 +91,7 @@ ATTRIBUTE_RULES: dict[str, AttributeRule] = {
                 "bau",
                 "bal_fr",
                 "blau",
+                "blad",
                 "bt",
                 "bab_bad",
                 "bca_bsl",

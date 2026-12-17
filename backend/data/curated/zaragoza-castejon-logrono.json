@@ -118,7 +118,7 @@
         "lon": -1.0204905,
         "lat": 41.7227337
       },
-      "description": "Estación del barrio zaragozano de Casetas. Aquí se separan dos líneas: la de Madrid por Calatayud, que no está cargada, y la que sigue el Ebro hacia Tudela, Castejón y Logroño."
+      "description": "Estación del barrio zaragozano de Casetas. Desde Zaragoza se separan aquí la línea que remonta el Ebro hacia Tudela, Castejón y Logroño y la que se dirige a Calatayud por el valle del Jalón."
     },
     {
       "id": "alagon",
@@ -369,34 +369,7 @@
       "note": "Mapa 4: «ctc» tras el rótulo del bloqueo en toda la línea, «BAB ctc» y «BAU ctc»."
     }
   ],
-  "connections": [
-    {
-      "id": "conv-casetas-calatayud",
-      "node_id": "casetas",
-      "name": "Línea convencional Casetas – Calatayud – Madrid",
-      "towards": "Grisén, Ricla-La Almunia, Calatayud y Madrid",
-      "official_name": "Línea Madrid – Zaragoza",
-      "status": "no_cargada",
-      "sketch": [
-        [
-          -1.0204905,
-          41.7227337
-        ],
-        [
-          -1.1658454,
-          41.7452588
-        ],
-        [
-          -1.2343583,
-          41.6896227
-        ],
-        [
-          -1.2816817,
-          41.639215
-        ]
-      ]
-    }
-  ],
+  "connections": [],
   "stop_mappings": {
     "04040": {
       "node": "zaragoza-delicias"
@@ -1018,36 +991,6 @@
               "line": "lav-madrid-barcelona",
               "node": "bif-cambiador-zaragoza"
             }
-          ]
-        }
-      }
-    },
-    {
-      "id": "regionales-de-calatayud-por-utebo",
-      "description": "Regionales de Zaragoza a Calatayud que no paran en Casetas: van de Utebo a Grisén, dejan la línea en Casetas y llegan a Calatayud por la línea convencional de Madrid, no por el cambiador de Plasencia de Jalón.",
-      "consecutive_stop_ids": [
-        "70801",
-        "70706"
-      ],
-      "stop_mappings": {
-        "70600": {
-          "exits": [
-            "casetas"
-          ]
-        }
-      }
-    },
-    {
-      "id": "regionales-de-calatayud-por-casetas",
-      "description": "Regionales de Zaragoza a Calatayud con parada en Casetas: siguen de allí a Grisén y llegan a Calatayud por la línea convencional de Madrid.",
-      "consecutive_stop_ids": [
-        "70800",
-        "70706"
-      ],
-      "stop_mappings": {
-        "70600": {
-          "exits": [
-            "casetas"
           ]
         }
       }

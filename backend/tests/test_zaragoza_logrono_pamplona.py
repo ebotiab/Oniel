@@ -249,20 +249,19 @@ def test_sources_and_operators_are_registered(ebro: BuiltNetwork, navarra: Built
 
 
 def test_the_filters_take_the_trains_that_run_on_each_line(
-    feed: GtfsFeed, ouigo_feed: GtfsFeed, ebro: BuiltNetwork, navarra: BuiltNetwork
+    trenes_noviembre: GtfsFeed, ouigo_feed: GtfsFeed, ebro: BuiltNetwork, navarra: BuiltNetwork
 ) -> None:
-    """208 viajes de Renfe en la línea del Ebro y 128 en la de Pamplona; ninguno de Ouigo. Los
+    """185 viajes de Renfe en la línea del Ebro y 128 en la de Pamplona; ninguno de Ouigo. Los
     Intercity de Madrid-Chamartín a Logroño por Burgos, que solo tocan Logroño, quedan fuera."""
-    trips = select_trips_for_spec(feed, ebro.spec)
+    trips = select_trips_for_spec(trenes_noviembre, ebro.spec)
     assert Counter(t.product for t in trips) == {
         "Alvia": 97,
         "Regional Exprés": 33,
         "Media Distancia": 33,
-        "Regional": 23,
         "Intercity": 22,
     }
     assert not any(CHAMARTIN in _stops(t) for t in trips)
-    to_pamplona = select_trips_for_spec(feed, navarra.spec)
+    to_pamplona = select_trips_for_spec(trenes_noviembre, navarra.spec)
     assert Counter(t.product for t in to_pamplona) == {
         "Alvia": 77,
         "Intercity": 22,
@@ -278,49 +277,53 @@ def test_the_filters_take_the_trains_that_run_on_each_line(
         assert select_trips_for_spec(ouigo_feed, spec) == []
 
 
-def test_trains_per_segment_on_the_ebro_line(feed: GtfsFeed, ebro: BuiltNetwork) -> None:
-    """De Delicias salen 81 trenes por la 200 y otros 33 pasan primero por el cambiador.
-    Los 23 regionales de Calatayud dejan la línea en Casetas.
+def test_trains_per_segment_on_the_ebro_line(
+    trenes_noviembre: GtfsFeed, ebro: BuiltNetwork
+) -> None:
+    """De Delicias salen 58 trenes por la 200 y otros 33 pasan primero por el cambiador.
+    Los 23 viajes del plan de Calatayud se hacen por carretera.
     En Cabañas de Ebro entran los 80 de Madrid, que vienen del cambiador de Plasencia de Jalón, y
     hasta Castejón son 171. Hacia Alfaro siguen 43, y allí se suman los 13 regionales de Logroño
     que acaban en Alfaro."""
-    counts = _counts(feed, ebro)
+    counts = _counts(trenes_noviembre, ebro)
     names = _segments(EBRO_NODES)
-    expected = [81] + [114] * 2 + [91] * 2 + [171] * 7 + [43] + [56] * 6
+    expected = [58] + [91] * 4 + [171] * 7 + [43] + [56] * 6
     assert [counts[name] for name in names] == expected
 
 
-def test_every_train_runs_the_whole_pamplona_line(feed: GtfsFeed, navarra: BuiltNetwork) -> None:
-    counts = _counts(feed, navarra)
+def test_every_train_runs_the_whole_pamplona_line(
+    trenes_noviembre: GtfsFeed, navarra: BuiltNetwork
+) -> None:
+    counts = _counts(trenes_noviembre, navarra)
     assert [counts[name] for name in _segments(PAMPLONA_NODES)] == [128] * 5
 
 
-def test_madrid_trains_join_at_cabanas_de_ebro(feed: GtfsFeed, ebro: BuiltNetwork) -> None:
+def test_madrid_trains_join_at_cabanas_de_ebro(
+    trenes_noviembre: GtfsFeed, ebro: BuiltNetwork
+) -> None:
     """Madrid, Guadalajara-Yebes y Calatayud salen por Cabañas de Ebro, hacia el cambiador de
-    Plasencia de Jalón de la alta velocidad. Los regionales de Calatayud, en cambio, dejan la
-    línea en Casetas: los distinguen dos reglas, por su parada en Grisén."""
+    Plasencia de Jalón de la alta velocidad. El horario conserva por separado los
+    autobuses de Calatayud, con parada en Grisén."""
     spec = ebro.spec
     for stop_id in (ATOCHA, "04007", CALATAYUD):
         assert spec.stop_mappings[stop_id].exits == ["cabanas-de-ebro"]
         assert _via(spec, stop_id) == [(LAV, "cambiador-plasencia-de-jalon")]
     assert spec.stop_mappings[GRISEN].exits == ["casetas"]
-    rules = {r.id: r for r in spec.route_overrides}
-    for rule_id in ("regionales-de-calatayud-por-utebo", "regionales-de-calatayud-por-casetas"):
-        assert rules[rule_id].stop_mappings[CALATAYUD].exits == ["casetas"]
+    assert all(
+        not rule.id.startswith("regionales-de-calatayud-por-") for rule in spec.route_overrides
+    )
     matched = Counter(
         route.override.id
-        for t in select_trips_for_spec(feed, spec)
+        for t in select_trips_for_spec(trenes_noviembre, spec)
         if (route := route_for_trip(spec, t))
     )
     assert matched == {
-        "regionales-de-calatayud-por-utebo": 9,
-        "regionales-de-calatayud-por-casetas": 14,
         "miranda-por-logrono": 12,
         "cambiador-y-miranda-por-logrono": 10,
         "tudela-cambiador-delicias": 23,
     }
-    regionals = [t for t in select_trips_for_spec(feed, spec) if GRISEN in _stops(t)]
-    assert len(regionals) == 23 and all(t.product == "Regional" for t in regionals)
+    regionals = [t for t in select_trips_for_spec(trenes_noviembre, spec) if GRISEN in _stops(t)]
+    assert regionals == []
 
 
 def test_miranda_is_reached_by_two_ways(ebro: BuiltNetwork) -> None:
@@ -369,10 +372,8 @@ def test_the_high_speed_line_reaches_them_by_zaragoza_or_by_the_gauge_changer() 
 
 
 def test_what_stays_dashed(ebro: BuiltNetwork, navarra: BuiltNetwork) -> None:
-    """Queda a trazos la línea de Madrid desde Casetas."""
-    assert [(c.id, c.node_id) for c in ebro.spec.connections] == [
-        ("conv-casetas-calatayud", "casetas")
-    ]
+    """Las vías de Casetas hacia Calatayud ya forman parte del mapa."""
+    assert not ebro.spec.connections
     assert not navarra.spec.connections
     burgos = load_network_spec(BURGOS_VITORIA_SPEC)
     assert all(c.id != "conv-miranda-logrono" for c in burgos.connections)
