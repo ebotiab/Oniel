@@ -35,6 +35,31 @@ test.describe('Grafo de rutas en el cliente', () => {
     }
   })
 
+  test('el límite incluye empates y respeta el orden aunque los enlaces entren al revés', () => {
+    const longitudes = [1, 1.2, 2, 2, 2.01, ...Array<number>(11).fill(3)]
+    const vias = longitudes.map((_, i) => 'v' + String(i).padStart(2, '0'))
+    const nodes = ['a', 'b', 'c', ...vias].map((id) => ({ ...red.nodes[0]!, id, name: id, kind: 'estacion' as const }))
+    const grafo = buildGraph({ lines: [], segments: [], nodes })
+    const enlaces = vias.flatMap((v, i) => ['a', 'b'].map((end) => ({
+      from_node_id: v, to_node_id: end, length_km: longitudes[i]!, speed_kmh: 100,
+    })))
+    for (const length_km of [-1, Infinity, NaN]) {
+      const link = { from_node_id: 'a', to_node_id: 'b', length_km, speed_kmh: 100 }
+      expect(() => findRoutes(grafo, 'a', 'b', { ...scenarioFromCode(''), links: [link] })).toThrow(ScenarioError)
+    }
+    for (const links of [enlaces, enlaces.toReversed()]) {
+      const plan = { ...scenarioFromCode(''), links }
+      expect(findRoutes(grafo, 'a', 'c', plan)).toEqual([])
+      for (const [a, b] of [['a', 'b'], ['b', 'a']] as const) {
+        expect(findRoutes(grafo, a, b, plan).map((r) => r.node_ids[1])).toEqual(vias.slice(0, 4))
+        expect(findRoutes(grafo, a, b, plan, null, null).map((r) => r.node_ids[1])).toEqual(vias.slice(0, 12))
+        expect(findRoutes(grafo, a, b, plan, 0)).toEqual([])
+        const sinPrimero = { ...plan, links: links.filter((l) => l.from_node_id !== 'v00') }
+        expect(findRoutes(grafo, a, b, sinPrimero).map((r) => r.node_ids[1])).toEqual(vias.slice(1, 5))
+      }
+    }
+  })
+
   test('Madrid – Córdoba tiene cuatro recorridos y Madrid – Ciudad Real, dos, uno por Manzanares', () => {
     const grafo = buildGraph(red)
     // sin tope útil de líneas entra el de los Alvia desviados (433,3 km por tres líneas)
