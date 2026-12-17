@@ -2470,5 +2470,205 @@
     "origen": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
     "consulta": "2026-12-17T11:36:20+01:00",
     "sha256": "25652a0cf4ef8355a3ed0ac81bf8f59e7909d51ecb23aab5838eb7bbab939c56"
+  },
+  "posiciones-2026-12-17_084206": {
+    "archivo": "originales/posiciones_renfe_2026-12-17_084206.json.gz",
+    "autor": "Renfe Viajeros",
+    "ficha": "https://data.renfe.com/dataset/posicion-vehiculos-av-ld-md",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
+    "consulta": "2026-12-17T08:42:06+01:00",
+    "sha256": "ed59b535bfa3997063abe468d79051d590d7ae05efc770aa91b74dc62e61fa27"
+  },
+  "incidencias-2026-12-17_084206": {
+    "archivo": "originales/incidencias_renfe_2026-12-17_084206.json.gz",
+    "autor": "Renfe Viajeros",
+    "ficha": "https://data.renfe.com/dataset/horarios-viaje-alta-velocidad-larga-media-distancia",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://gtfsrt.renfe.com/trip_updates_LD.json",
+    "consulta": "2026-12-17T08:42:06+01:00",
+    "sha256": "26c9a56dd39c0c10ee48bcfb9ab0c6301de1a926930559bf099f731ae33c84b1"
+  },
+  "posiciones-2026-12-17_084318": {
+    "archivo": "originales/posiciones_renfe_2026-12-17_084318.json.gz",
+    "autor": "Renfe Viajeros",
+    "ficha": "https://data.renfe.com/dataset/posicion-vehiculos-av-ld-md",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
+    "consulta": "2026-12-17T08:43:18+01:00",
+    "sha256": "3dd4eeb0303e834a1229d8ae302de243b8fa486ece289d19898665614e0f4311"
+  },
+  "incidencias-2026-12-17_084318": {
+    "archivo": "originales/incidencias_renfe_2026-12-17_084318.json.gz",
+    "autor": "Renfe Viajeros",
+    "ficha": "https://data.renfe.com/dataset/horarios-viaje-alta-velocidad-larga-media-distancia",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://gtfsrt.renfe.com/trip_updates_LD.json",
+    "consulta": "2026-12-17T08:43:18+01:00",
+    "sha256": "62026ee5d3884d0c2d84e0502e470c98f6a5e7b6b77c339f4f5324a4f3dcb21a"
+  },
+  "posiciones-2026-12-17_084606": {
+    "archivo": "originales/posiciones_renfe_2026-12-17_084606.json.gz",
+    "autor": "Renfe Viajeros",
+    "ficha": "https://data.renfe.com/dataset/posicion-vehiculos-av-ld-md",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
+    "consulta": "2026-12-17T08:46:06+01:00",
+    "sha256": "38d4c3bd12de1a23ac134af870ef971ebceab94c200a8bad6bee7e15853c4382"
+  },
+  "incidencias-2026-12-17_084606": {
+    "archivo": "originales/incidencias_renfe_2026-12-17_084606.json.gz",
+    "autor": "Renfe Viajeros",
+    "ficha": "https://data.renfe.com/dataset/horarios-viaje-alta-velocidad-larga-media-distancia",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://gtfsrt.renfe.com/trip_updates_LD.json",
+    "consulta": "2026-12-17T08:46:06+01:00",
+    "sha256": "b1ac6c38318062d5240ea3246305e0019123306941f2904aa5c47e34b66887d2"
+  },
+  "posiciones-2026-12-17_085118": {
+    "archivo": "originales/posiciones_renfe_2026-12-17_085118.json.gz",
+    "autor": "Renfe Viajeros",
+    "ficha": "https://data.renfe.com/dataset/posicion-vehiculos-av-ld-md",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
+    "consulta": "2026-12-17T08:51:18+01:00",
+    "sha256": "11539f3676432d8b559c1b20549602d9018e34e05dc0598e74ae0132a7045915"
+  },
+  "incidencias-2026-12-17_085118": {
+    "archivo": "originales/incidencias_renfe_2026-12-17_085118.json.gz",
+    "autor": "Renfe Viajeros",
+    "ficha": "https://data.renfe.com/dataset/horarios-viaje-alta-velocidad-larga-media-distancia",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://gtfsrt.renfe.com/trip_updates_LD.json",
+    "consulta": "2026-12-17T08:51:18+01:00",
+    "sha256": "d78de032d57442c6efd6362f5ae9dc39b99c8484160d22189d3aa5b7f0a2c252"
+  },
+  "posiciones-2026-12-17_085718": {
+    "archivo": "originales/posiciones_renfe_2026-12-17_085718.json.gz",
+    "autor": "Renfe Viajeros",
+    "ficha": "https://data.renfe.com/dataset/posicion-vehiculos-av-ld-md",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
+    "consulta": "2026-12-17T08:57:18+01:00",
+    "sha256": "c72a797eb728443aee0c6235f847a45113865d800ff113df9a2df261aebb2067"
+  },
+  "incidencias-2026-12-17_085718": {
+    "archivo": "originales/incidencias_renfe_2026-12-17_085718.json.gz",
+    "autor": "Renfe Viajeros",
+    "ficha": "https://data.renfe.com/dataset/horarios-viaje-alta-velocidad-larga-media-distancia",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://gtfsrt.renfe.com/trip_updates_LD.json",
+    "consulta": "2026-12-17T08:57:18+01:00",
+    "sha256": "3a5d36276c704ca7ad834442ca195b8eecbe57b6c3df17532e20aa54056ef636"
+  },
+  "posiciones-2026-12-17_085918": {
+    "archivo": "originales/posiciones_renfe_2026-12-17_085918.json.gz",
+    "autor": "Renfe Viajeros",
+    "ficha": "https://data.renfe.com/dataset/posicion-vehiculos-av-ld-md",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
+    "consulta": "2026-12-17T08:59:18+01:00",
+    "sha256": "067e4f0c68c3058a6df12809eb64d67c585a7a234658e63532b97b318fa96e56"
+  },
+  "incidencias-2026-12-17_085918": {
+    "archivo": "originales/incidencias_renfe_2026-12-17_085918.json.gz",
+    "autor": "Renfe Viajeros",
+    "ficha": "https://data.renfe.com/dataset/horarios-viaje-alta-velocidad-larga-media-distancia",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://gtfsrt.renfe.com/trip_updates_LD.json",
+    "consulta": "2026-12-17T08:59:18+01:00",
+    "sha256": "3f7f9c42c5cda1a3c47d043754d454a3350f45240ce8c960705196ceb8c1a067"
+  },
+  "posiciones-2026-12-17_095959": {
+    "archivo": "originales/posiciones_renfe_2026-12-17_095959.json.gz",
+    "autor": "Renfe Viajeros",
+    "ficha": "https://data.renfe.com/dataset/posicion-vehiculos-av-ld-md",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
+    "consulta": "2026-12-17T09:59:59+01:00",
+    "sha256": "b0ec4d1723d21c5253da2aca7eb6c16161ae420d3b6bd6c3cd32efee8bbeb5c0"
+  },
+  "incidencias-2026-12-17_095959": {
+    "archivo": "originales/incidencias_renfe_2026-12-17_095959.json.gz",
+    "autor": "Renfe Viajeros",
+    "ficha": "https://data.renfe.com/dataset/horarios-viaje-alta-velocidad-larga-media-distancia",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://gtfsrt.renfe.com/trip_updates_LD.json",
+    "consulta": "2026-12-17T09:59:59+01:00",
+    "sha256": "e4b9b61a940253cb7cef2582fa230cbd1943bd6e66fb0d8851592d1d18735b8b"
+  },
+  "posiciones-2026-12-17_100111": {
+    "archivo": "originales/posiciones_renfe_2026-12-17_100111.json.gz",
+    "autor": "Renfe Viajeros",
+    "ficha": "https://data.renfe.com/dataset/posicion-vehiculos-av-ld-md",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
+    "consulta": "2026-12-17T10:01:11+01:00",
+    "sha256": "1cfa9910cf74477fb5d5871e3554a25aa14c67e987d0b4ec45e8fe8895c9d0d7"
+  },
+  "incidencias-2026-12-17_100111": {
+    "archivo": "originales/incidencias_renfe_2026-12-17_100111.json.gz",
+    "autor": "Renfe Viajeros",
+    "ficha": "https://data.renfe.com/dataset/horarios-viaje-alta-velocidad-larga-media-distancia",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://gtfsrt.renfe.com/trip_updates_LD.json",
+    "consulta": "2026-12-17T10:01:11+01:00",
+    "sha256": "bf4aefb3b207f536dcd923bcfc69b422fd792a5cfaa402eeadcffa507de8895e"
+  },
+  "posiciones-2026-12-17_100511": {
+    "archivo": "originales/posiciones_renfe_2026-12-17_100511.json.gz",
+    "autor": "Renfe Viajeros",
+    "ficha": "https://data.renfe.com/dataset/posicion-vehiculos-av-ld-md",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
+    "consulta": "2026-12-17T10:05:11+01:00",
+    "sha256": "f56b7dbc38553c563fc158a4295fca2fdd09ed47f3e656bd7538bc6a59484892"
+  },
+  "incidencias-2026-12-17_100511": {
+    "archivo": "originales/incidencias_renfe_2026-12-17_100511.json.gz",
+    "autor": "Renfe Viajeros",
+    "ficha": "https://data.renfe.com/dataset/horarios-viaje-alta-velocidad-larga-media-distancia",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://gtfsrt.renfe.com/trip_updates_LD.json",
+    "consulta": "2026-12-17T10:05:11+01:00",
+    "sha256": "84b67743b1e5448c7c5750e1141207e2bfcace4c2725002e757e9934b813f5ae"
+  },
+  "posiciones-2026-12-17_100559": {
+    "archivo": "originales/posiciones_renfe_2026-12-17_100559.json.gz",
+    "autor": "Renfe Viajeros",
+    "ficha": "https://data.renfe.com/dataset/posicion-vehiculos-av-ld-md",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
+    "consulta": "2026-12-17T10:05:59+01:00",
+    "sha256": "5cd4a6fbe1842d7e4811d225530603abcd54894e2a7fbb2ad984afec984375ca"
+  },
+  "incidencias-2026-12-17_100559": {
+    "archivo": "originales/incidencias_renfe_2026-12-17_100559.json.gz",
+    "autor": "Renfe Viajeros",
+    "ficha": "https://data.renfe.com/dataset/horarios-viaje-alta-velocidad-larga-media-distancia",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://gtfsrt.renfe.com/trip_updates_LD.json",
+    "consulta": "2026-12-17T10:05:59+01:00",
+    "sha256": "01524d5d4759764a510de2c177f1fbae94cc775489a42c1278e72a0aeb165554"
   }
 }

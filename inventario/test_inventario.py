@@ -485,6 +485,37 @@ class Infraestructura(unittest.TestCase):
         pattern.trains["00001"].update(PAT_DAYS)
         self.assertFalse(supported(pattern))
 
+    def test_canfranc_usa_la_212_en_los_dos_sentidos_y_vuelve_por_la_070(self):
+        ramal = self.axes["204"]
+        esperado = ["120700055", "022120010", "022040020", "022040030", "022040040", "022040050"]
+        for a, b, claves in [("74200", "74217", esperado), ("74217", "74200", esperado[::-1])]:
+            self.assertEqual([x.part.section.key for x in ramal.cut(a, b)], claves)
+        self.assertEqual(
+            [x.part.section.key for x in self.axes["204-directa"].cut("B7800", "A7400")],
+            ["022040010"],
+        )
+        observadas = list(positions(self.network))
+        for numero, muestras, tramos in [
+            (
+                "15645",
+                ("084206", "084318", "084606", "085118", "085718", "085918"),
+                ("022040020", "022120010", "120700055", "120700055", "120700055", "120700040"),
+            ),
+            (
+                "15640",
+                ("095959", "100111", "100511", "100559"),
+                ("120700055", "120700055", "022120010", "022040020"),
+            ),
+        ]:
+            for hora, seccion in zip(muestras, tramos, strict=True):
+                filas = [
+                    v
+                    for v in observadas
+                    if v[2] == "posiciones-2026-12-17_" + hora and v[3].startswith(numero)
+                ]
+                self.assertTrue(filas, (hora, numero))
+                self.assertEqual({v[5] for v in filas}, {seccion})
+
     def test_los_dos_anchos_del_cambiador_de_zaragoza(self):
         ramal = self.axes["060"]
         esperado = ["120600010", "022900010"]
