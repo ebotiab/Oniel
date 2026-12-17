@@ -436,31 +436,9 @@ export function MapView({ network, selection, hoverId, closedSegmentId, annotate
     const caja = map.getContainer()
     const lienzo = map.getCanvas()
     if (caja.clientWidth !== lienzo.clientWidth || caja.clientHeight !== lienzo.clientHeight) map.resize()
-    if (!selection && recorridosKey !== null) {
-      // Comparando recorridos, el mapa encuadra los que se enseñan; mientras se eligen estaciones, no se mueve.
-      const ids = new Set(stateRef.current.recorridos?.encuadre ?? stateRef.current.recorridos?.todos)
-      if (!ids.size || framedRef.current === `recorridos:${recorridosKey}`) return
-      framedRef.current = `recorridos:${recorridosKey}`
-      const b = new LngLatBounds()
-      for (const f of network.segment_features.features)
-        if (ids.has(f.id) && f.geometry.type === 'LineString') for (const c of f.geometry.coordinates) b.extend([c[0]!, c[1]!])
-      if (!b.isEmpty()) map.fitBounds(b, { padding: pad, maxZoom: 10, duration: reduced ? 0 : 700 })
-      return
-    }
-    if (!selection) {
-      const key = lineId ? `linea:${lineId}` : 'red'
-      if (framedRef.current === key) return
-      framedRef.current = key
-      const b = new LngLatBounds()
-      const shared = network.lines.find((line) => line.id === lineId)?.shared_segment_ids
-      const tramos = lineId ? network.segment_features.features.filter((f) => f.properties.line_id === lineId || shared?.includes(f.id)) : []
-      for (const f of tramos) if (f.geometry.type === 'LineString') for (const c of f.geometry.coordinates) b.extend([c[0]!, c[1]!])
-      if (b.isEmpty()) {
-        map.fitBounds(SPAIN_BOUNDS, { padding: pad, maxZoom: 10, duration: reduced ? 0 : 700 })
-        return
-      }
-      // Una línea se encuadra con sus cabeceras y sus rótulos enteros, fuera de la cabecera de la página,
-      // de la leyenda y de los controles (docs/diseno.md, «Encuadre»): lo que estorba se mide en la página.
+    const encuadrar = (b: LngLatBounds, extremos: string[]) => {
+      // Tanto al abrir una línea como al comparar dos estaciones, dejar sus nombres fuera del panel,
+      // de la cabecera, la leyenda y los controles (docs/diseno.md, «Encuadre»): lo que estorba se mide en la página.
       const marco = caja.getBoundingClientRect()
       const estrecho = padding.left === 0
       const borde = estrecho ? 10 : 16
@@ -478,7 +456,7 @@ export function MapView({ network, selection, hoverId, closedSegmentId, annotate
         .map((el) => el.getBoundingClientRect())
         .filter((r) => r.width > 0 && r.height > 0)
         .map((r) => ({ left: r.left - marco.left - 6, top: r.top - marco.top - 6, right: r.right - marco.left + 6, bottom: r.bottom - marco.top + 6 }))
-      const cabeceras: Cabecera[] = extremosDeLinea(tramos.map((f) => ({ from_node_id: String(f.properties.from_node_id), to_node_id: String(f.properties.to_node_id) }))).flatMap((id) => {
+      const cabeceras: Cabecera[] = extremos.flatMap((id) => {
         const n = network.nodes.find((x) => x.id === id)
         return n ? [{ lon: n.lon, lat: n.lat, rotulo: nombreCorto(n.name), estacion: n.kind === 'estacion', secundario: n.rank === 'secundario' }] : []
       })
@@ -495,6 +473,35 @@ export function MapView({ network, selection, hoverId, closedSegmentId, annotate
         zoomMax: zoomDeTrazado(trazado),
       })
       map.easeTo({ ...vista, duration: reduced ? 0 : 700 })
+    }
+    if (!selection && recorridosKey !== null) {
+      // Comparando recorridos, el mapa encuadra los que se enseñan; mientras se eligen estaciones, no se mueve.
+      const ids = new Set(stateRef.current.recorridos?.encuadre ?? stateRef.current.recorridos?.todos)
+      const extremos = stateRef.current.recorridos?.extremos ?? []
+      const key = `recorridos:${recorridosKey}:${padding.left}:${padding.bottom}`
+      if (!ids.size || framedRef.current === key) return
+      framedRef.current = key
+      const b = new LngLatBounds()
+      for (const f of network.segment_features.features)
+        if (ids.has(f.id) && f.geometry.type === 'LineString') for (const c of f.geometry.coordinates) b.extend([c[0]!, c[1]!])
+      if (b.isEmpty()) return
+      if (extremos.length === 2) encuadrar(b, extremos)
+      else map.fitBounds(b, { padding: pad, maxZoom: 10, duration: reduced ? 0 : 700 })
+      return
+    }
+    if (!selection) {
+      const key = lineId ? `linea:${lineId}` : 'red'
+      if (framedRef.current === key) return
+      framedRef.current = key
+      const b = new LngLatBounds()
+      const shared = network.lines.find((line) => line.id === lineId)?.shared_segment_ids
+      const tramos = lineId ? network.segment_features.features.filter((f) => f.properties.line_id === lineId || shared?.includes(f.id)) : []
+      for (const f of tramos) if (f.geometry.type === 'LineString') for (const c of f.geometry.coordinates) b.extend([c[0]!, c[1]!])
+      if (b.isEmpty()) {
+        map.fitBounds(SPAIN_BOUNDS, { padding: pad, maxZoom: 10, duration: reduced ? 0 : 700 })
+        return
+      }
+      encuadrar(b, extremosDeLinea(tramos.map((f) => ({ from_node_id: String(f.properties.from_node_id), to_node_id: String(f.properties.to_node_id) }))))
       return
     }
     framedRef.current = `${selection.type}:${selection.id}`
