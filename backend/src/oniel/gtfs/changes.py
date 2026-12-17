@@ -7,7 +7,7 @@ from collections.abc import Sequence
 from dataclasses import replace
 
 from oniel.gtfs.reader import GtfsStopTime, GtfsTrip
-from oniel.network.spec import AdditionalCall, RailTerminal, TripChange
+from oniel.network.spec import AdditionalCall, ConfirmedDeparture, RailTerminal, TripChange
 
 
 def _covers(train: GtfsTrip, connection: GtfsTrip) -> bool:
@@ -149,6 +149,27 @@ def _insert_call(trip: GtfsTrip, call: AdditionalCall) -> None:
     trip.stop_times = [replace(s, seq=j) for j, s in enumerate([*stops[:i], extra, *stops[i:]], 1)]
 
 
+def _confirm_departure(trip: GtfsTrip, departure: ConfirmedDeparture) -> None:
+    """Una única llamada con las dos horas originales. El resto del viaje no cambia."""
+    calls = trip.stop_times
+    matches = [i for i, c in enumerate(calls) if c.stop_id == departure.stop_id]
+    if len(matches) != 1 or matches[0] in (0, len(calls) - 1):
+        raise ValueError(f"Revisar la parada de la salida de {trip.trip_id}")
+    i = matches[0]
+    current = calls[i]
+    if (current.arrival_s, current.departure_s) != (
+        departure.arrival_s,
+        departure.original_s,
+    ) or departure.departure_s >= calls[i + 1].arrival_s:
+        raise ValueError(f"Horario incompatible al confirmar la salida de {trip.trip_id}")
+    # Al separar el calendario las variantes pueden compartir la lista de paradas.
+    trip.stop_times = [
+        *calls[:i],
+        replace(current, departure_s=departure.departure_s),
+        *calls[i + 1 :],
+    ]
+
+
 def _rail_terminal(calls: list[GtfsStopTime], number: str, terminal: RailTerminal) -> None:
     """En el primer punto solo se sube y en el último solo se baja.
 
@@ -210,7 +231,7 @@ def keep_rail(
     extensions: dict[str, tuple[str, str]] = {}
     transfers: dict[str, tuple[str, str]] = {}
     for change in sorted(changes, key=lambda c: c.period is not None):
-        if change.additional_call or change.regional_offer:
+        if change.additional_call or change.confirmed_departure or change.regional_offer:
             continue
         updated: set[str] = set()
         for original in change.trip_ids:
@@ -278,6 +299,7 @@ def keep_rail(
 
     # Las paradas del cuadro regional se cotejan sobre el tren resultante,
     # después de descartar las ofertas duplicadas y de unir las prolongaciones.
+    variants: dict[str, set[str]] = {}
     for change in changes:
         if change.additional_call and change.period:
             for original in change.trip_ids:
@@ -285,3 +307,24 @@ def keep_rail(
                     raise ValueError(f"Falta el tren de la parada adicional de {original}")
                 code = _split_period(trips, dates, original, change.period)
                 _insert_call(trips[code], change.additional_call)
+                variants.setdefault(original, {original}).add(code)
+
+    # Una salida confirmada puede caer en la variante que ya lleva una
+    # parada adicional. Acotar solo la intersección de los dos calendarios.
+    for change in changes:
+        if not change.confirmed_departure or not change.period:
+            continue
+        start, end = change.period
+        for original in change.trip_ids:
+            if original not in trips or dates is None:
+                raise ValueError(f"Falta el viaje o el calendario de {original}")
+            updated_trip = False
+            for candidate in sorted(variants.get(original, {original})):
+                days = dates.get(trips[candidate].service_id, set())
+                if any(start <= day <= end for day in days):
+                    code = _split_period(trips, dates, candidate, change.period)
+                    _confirm_departure(trips[code], change.confirmed_departure)
+                    variants.setdefault(original, {original}).add(code)
+                    updated_trip = True
+            if not updated_trip:
+                raise ValueError(f"La salida no afecta a ningún día de {original}")

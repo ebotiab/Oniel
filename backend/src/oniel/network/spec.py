@@ -608,6 +608,25 @@ class RailTerminal(BaseModel):
     times: dict[str, tuple[int, int]] = Field(min_length=1)
 
 
+class ConfirmedDeparture(BaseModel):
+    """Salida de una parada intermedia cotejada con otro cuadro en la misma fecha."""
+
+    model_config = ConfigDict(extra="forbid")
+    stop_id: str = Field(min_length=1)
+    arrival_s: int = Field(ge=0)
+    original_s: int = Field(ge=0)
+    departure_s: int = Field(ge=0)
+
+    @model_validator(mode="after")
+    def _consistent(self) -> ConfirmedDeparture:
+        if (
+            self.arrival_s > min(self.original_s, self.departure_s)
+            or self.original_s == self.departure_s
+        ):
+            raise ValueError("salida confirmada incoherente")
+        return self
+
+
 class TripChange(BaseModel):
     """Excepción documentada para viajes concretos de una edición del GTFS."""
 
@@ -628,6 +647,7 @@ class TripChange(BaseModel):
     # solo si las llegadas restantes coinciden con las del segundo tren.
     transfer_to: str | None = Field(default=None, min_length=1)
     additional_call: AdditionalCall | None = None
+    confirmed_departure: ConfirmedDeparture | None = None
     regional_offer: RegionalOffer | None = None
     # Se puede acotar a parte de los días del viaje, incluidos ambos extremos.
     period: tuple[dt.date, dt.date] | None = None
@@ -642,6 +662,7 @@ class TripChange(BaseModel):
             self.skipped_stop or self.transfer_to,
             self.extension_of,
             self.additional_call,
+            self.confirmed_departure,
             self.regional_offer,
         )
         if sum(x is not None for x in actions) != 1:
@@ -656,6 +677,8 @@ class TripChange(BaseModel):
             raise ValueError(
                 "la oferta regional exige un viaje de referencia y su propio calendario"
             )
+        if self.confirmed_departure and not self.period:
+            raise ValueError("la salida confirmada necesita su vigencia")
         if self.additional_call and not self.period:
             raise ValueError("la parada adicional necesita su vigencia")
         if self.same_rail_as and (self.road is None or self.road == "todo"):

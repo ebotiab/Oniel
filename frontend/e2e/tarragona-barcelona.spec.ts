@@ -205,3 +205,47 @@ test('la R16 vuelve a parar en el empalme y ofrece una sola salida a cada destin
   const actual = historico.points.find((p) => p.dataset_id === 'renfe-gtfs-av-ld-md-2026-12-16')
   expect(actual).toMatchObject({ date: '2026-12-15', trains: 29 })
 })
+
+test('el 18096 sigue desde Vilanova una sola vez y con el minuto de cada horario', { tag: '@api' }, async ({ request, page }) => {
+  test.skip(Boolean(process.env.ONIEL_E2E_STATIC), 'la comparación de fechas requiere la API')
+  const origen = 'vilanova-i-la-geltru'
+  const destino = 'barcelona-sants'
+  const ficha = async (id: string, date: string) => {
+    const r = await request.get('/api/nodes/' + id + '/services', { params: { date } })
+    expect(r.ok()).toBe(true)
+    const datos = await r.json() as NodeServicesOut
+    expect(datos.date).toBe(date)
+    expect(datos.calls.some((c) => c.train_number === '18098')).toBe(false)
+    return datos
+  }
+  for (const [date, hora] of [
+    ['2026-12-21', null], ['2026-12-22', '23:02'], ['2027-01-01', '23:02'],
+    ['2027-01-14', '23:02'], ['2027-01-15', '23:01'], ['2027-01-24', '23:01'],
+  ] as const) {
+    const a = await ficha(origen, date)
+    const b = await ficha(destino, date)
+    const nudo = await ficha('l-aldea-amposta-tortosa', date)
+    const paradas = a.calls.filter((c) => c.train_number === '18096')
+    const directos = trenesDirectos(a.calls, b.calls).filter((c) => c.train_number === '18096')
+    expect(nudo.calls.filter((c) => c.train_number === '18096')).toHaveLength(hora === '23:01' ? 1 : 2)
+    expect(paradas.map((c) => [c.arrival, c.departure, c.boards, c.alights])).toEqual(hora ? [['23:01', hora, true, true]] : [])
+    expect(directos.map((t) => [t.departure, t.arrival])).toEqual(hora ? [[hora, '23:37']] : [])
+  }
+  await page.route('**/api/coverage', (r) => r.fulfill({ json: { ...cobertura, reference_date: '2026-12-22' } }))
+  await Promise.all([page.waitForResponse('**/api/lines'), page.waitForResponse('**/api/coverage'), page.goto('/')])
+  await expect(page.getByTestId('vista-red')).toBeVisible()
+  await page.goto(new URL('#/nodo/' + origen, page.url()).href)
+  const tren = page.getByTestId('detalle-nodo').locator('.lista-servicios > li').filter({ hasText: '18096' })
+  await expect(tren).toHaveCount(1)
+  await expect(tren).toContainText('23:02')
+  await page.goto(new URL('#/recorridos/' + origen + '/' + destino, page.url()).href)
+  await expect(page.getByTestId('recorridos-resumen')).toContainText('Hay 23 trenes directos en este sentido en el horario del 22 dic')
+  await expect(page.getByTestId('recorrido-trenes')).toHaveText('23 trenes directos en el horario del 22 dic; el más rápido tarda 35 min.')
+  await page.goto('/tramo/tarragona-barcelona:vilanova-i-la-geltru:barcelona-sants/cierre/2026-12-22/22:59-23:18')
+  const filas = page.getByTestId('sim-resultado').locator('li')
+  const directo = filas.filter({ hasText: '18096' })
+  await expect(directo).toHaveCount(1)
+  await expect(directo).toContainText('23:02')
+  await expect(directo).toContainText('23:37')
+  await expect(filas.filter({ hasText: '18098' })).toHaveCount(0)
+})

@@ -2124,6 +2124,23 @@
             "pickup_type": 0,
             "drop_off_type": 0
           }
+        },
+        {
+          "source_id": "rodalies-r16-ordinario-2026",
+          "trip_ids": [
+            "1809612026-12-22",
+            "1809612027-01-01"
+          ],
+          "period": [
+            "2026-12-22",
+            "2027-01-14"
+          ],
+          "confirmed_departure": {
+            "stop_id": "71700",
+            "arrival_s": 82860,
+            "original_s": 82860,
+            "departure_s": 82920
+          }
         }
       ]
     }
@@ -2221,8 +2238,8 @@
       "license": "Consulta pública. © Generalitat de Catalunya · Rodalies de Catalunya",
       "license_url": null,
       "retrieved_on": "2026-12-16",
-      "coverage": "El único regional que sale de Vinaròs a las 6:14 sigue por Ulldecona, L'Aldea, Tortosa y Campredó hacia Barcelona. Sale de Tortosa a las 7:05. El de vuelta llega allí a las 22:12, sale a las 22:20 y llega a Vinaròs a las 23:03.",
-      "notes": "El cuadro da el 18052 de ida y el 18055 de vuelta. En el fichero de los regionales la ida se numera 18052 y 18054. La vuelta incluye el 18056 tras Tortosa. En el de Media Distancia se conservan los números 18054 y 18055, que ofrecen la parada de Campredó. Las prolongaciones 18084 y 18189 aportan la parte de Vinaròs.",
+      "coverage": "El único regional que sale de Vinaròs a las 6:14 sigue por Ulldecona, L'Aldea, Tortosa y Campredó hacia Barcelona. Sale de Tortosa a las 7:05. El de vuelta llega allí a las 22:12, sale a las 22:20 y llega a Vinaròs a las 23:03. El 18096 sale de Vilanova i la Geltrú a las 23:02 y llega a Barcelona-Estació de França a las 23:54.",
+      "notes": "El cuadro da el 18052 de ida y el 18055 de vuelta. En el fichero de los regionales la ida se numera 18052 y 18054. La vuelta incluye el 18056 tras Tortosa. En el de Media Distancia se conservan los números 18054 y 18055, que ofrecen la parada de Campredó. Las prolongaciones 18084 y 18189 aportan la parte de Vinaròs. Del 22/12/2026 al 14/01/2027 el GTFS regional de Renfe Viajeros (rodalies_2026-12-16.zip, CC BY 4.0) desdobla la oferta en L’Aldea. El 18098 comparte el bloque del 18096 desde la segunda visita. Coinciden la llegada a Vilanova de las 23:01 y la salida de las 23:02 con el minuto de salida del cuadro. El horario nacional repite las 23:01 como salida.",
       "file": "raw/interrupciones/consulta_r16_2026-12-16.json"
     },
     {
