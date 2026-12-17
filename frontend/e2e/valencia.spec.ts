@@ -54,6 +54,8 @@ test.describe('La línea de alta velocidad Madrid – Cuenca – Valencia', () =
     const ficha = page.getByTestId('detalle-nodo')
     await expect(ficha.getByRole('heading', { name: 'Madrid-Chamartín' })).toBeVisible()
     await expect(ficha).toContainText('La estación del norte de Madrid')
+    await expect(ficha).toContainText('Los andenes de los dos anchos están separados')
+    await expect(ficha).toContainText('por las vías de Recoletos')
     // destinos directos del día de referencia: Valencia por Cuenca, y Albacete y Alicante
     await expect(ficha).toContainText('València-Joaquín Sorolla')
     await expect(ficha).toContainText('Cuenca-Fernando Zóbel')

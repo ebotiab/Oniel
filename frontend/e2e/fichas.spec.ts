@@ -137,7 +137,12 @@ test.describe('Fichas: lo esencial primero y el detalle plegado', () => {
       await expect(detalle.locator('dt').filter({ hasText: `PK de referencia en ${linea}` }).locator('+ dd')).toHaveText(referencia)
     }
     await page.goto('/nodo/madrid-principe-pio')
-    await expect(detalle.getByText('Distancia desde el inicio del trazado')).toBeVisible()
+    for (const destino of ['Pinar de las Rozas', 'Madrid-Atocha por el Pasillo Verde']) {
+      const texto = 'Distancia desde el inicio del trazado en Enlace Madrid-Príncipe Pío – ' + destino
+      const rotulo = detalle.getByText(texto, { exact: true })
+      await expect(rotulo).toBeVisible()
+      await expect(rotulo.locator('+ dd')).toHaveText('km 0,0')
+    }
     await expect(detalle.getByRole('button', { name: 'PK de referencia' })).toHaveCount(0)
   })
 
