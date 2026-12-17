@@ -79,9 +79,17 @@ test.describe('Línea de València a Camp de Tarragona: une la alta velocidad de
     const valls = [AV, LINEA, 'tarragona-barcelona', 'reus-bif-vila-seca', 'la-plana-reus', 'lleida-valls-sant-vicenc']
     expect(costa[3].line_ids).toEqual(valls)
     expect(costa[4].line_ids).toEqual([...valls, 'sant-vicenc-vilafranca'])
-    // sin el tope de los rodeos aparece: mide 2,9 veces lo que el camino de la costa
+    // Sin el filtro de rodeos, los dos por Caspe y Monzón entran antes del límite de 12.
     const todos = findRoutes(grafo, SOROLLA, 'barcelona-sants', undefined, null, null)
-    expect(todos.some(r => r.length_km === 1009.7)).toBe(true)
+    expect(todos.slice(5, 7).map(r => r.length_km)).toEqual([845.3, 860.5])
+    for (const r of todos.slice(5, 7)) {
+      expect(r.node_ids).toContain('caspe')
+      expect(r.node_ids).toContain('monzon-rio-cinca')
+    }
+    // Con dos cambios de línea caben tanto la costa como la vuelta por Atocha.
+    const dosCambios = findRoutes(grafo, SOROLLA, 'barcelona-sants', undefined, 2, null)
+    expect(dosCambios.find(r => r.length_km === 1009.7)?.node_ids).toContain('madrid-puerta-de-atocha')
+    expect(findRoutes(grafo, SOROLLA, 'barcelona-sants', undefined, 2).map(r => r.length_km)).toEqual([345.2, 365.4])
     expect(findRoutes(grafo, NORD, 'castello-de-la-plana').map((r) => r.length_km)).toEqual([73.7])
     // y de Madrid a Barcelona hay ya otros caminos por València, por Cuenca o por Albacete, que acaban por la
     // alta velocidad, por Vilafranca o por la costa de Tarragona, y uno que deja la alta velocidad en Camp de Tarragona
