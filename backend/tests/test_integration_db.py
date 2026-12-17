@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import datetime as dt
 import json
+import threading
 from collections import Counter
 from collections.abc import AsyncIterator, Iterator
 from pathlib import Path
@@ -2991,6 +2992,34 @@ async def test_closure_between_manzanares_and_ciudad_real_affects_the_diverted_t
         "Ciudad Real",
     ]
     assert by_cordoba["length_km"] == 417.4
+
+
+async def test_el_calculo_de_rodeos_deja_libre_el_hilo_de_la_api(
+    client: httpx.AsyncClient, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from oniel.sim import service
+    from oniel.sim.closure import alternatives
+
+    origin = threading.get_ident()
+    workers: list[int] = []
+
+    def observe(*args: Any, **kwargs: Any) -> Any:
+        workers.append(threading.get_ident())
+        return alternatives(*args, **kwargs)
+
+    monkeypatch.setattr(service, "alternatives", observe)
+    response = await client.post(
+        "/api/simulations/closure",
+        json={
+            "segment_id": "miraflores-tardienta-lleida:tardienta:granen",
+            "date": "2026-11-13",
+            "start": "06:30",
+            "end": "07:30",
+        },
+    )
+    assert response.status_code == 200
+    assert len(workers) == 1 and workers[0] != origin
+    assert response.json()["alternatives"]
 
 
 async def test_closure_hand_case(client: httpx.AsyncClient) -> None:

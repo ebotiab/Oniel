@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import asyncio
 import datetime as dt
+import threading
 from collections import Counter
 from typing import Any
 
@@ -11,6 +13,7 @@ import logfire
 
 from oniel.domain.availability import availability, missing_ids, segment_operators
 from oniel.domain.schemas import (
+    ClosureAlternative,
     ClosureRequest,
     ClosureResult,
     ClosureResultItem,
@@ -30,6 +33,10 @@ from oniel.repo.services_repo import DatedPass, fmt_time, passes_on_segment
 from oniel.routing import Scenario
 from oniel.sim.closure import DAY_S, STATUS_ORDER, ClosureWindow, alternatives, classify_visits
 from oniel.sim.passes import SegmentPass
+
+# Cada enumeración usa memoria temporal. Una a la vez, fuera del hilo
+# que atiende la API. Una petición cancelada no adelanta el turno.
+_detour_lock = threading.Lock()
 
 METHOD = (
     "Para cada tren que recorre el tramo ese día comparamos el cierre con cada intervalo de"
@@ -151,9 +158,14 @@ async def simulate_closure(
         )
         # El cierre es un escenario de una modificación sobre el grafo de todas las líneas.
         active = await fetch_interruptions(conn, day=req.date)
-        detours, omitted = alternatives(
-            await fetch_graph(conn), segment.id, active, Scenario.from_code(req.scenario)
-        )
+        graph = await fetch_graph(conn)
+        scenario = Scenario.from_code(req.scenario)
+
+        def calculate() -> tuple[list[ClosureAlternative], int]:
+            with _detour_lock:
+                return alternatives(graph, segment.id, active, scenario)
+
+        detours, omitted = await asyncio.to_thread(calculate)
         interruptions = [i for i in active if segment.id in i.segment_ids]
         timed_items: list[tuple[float, ClosureResultItem]] = []
         counts: Counter[str] = Counter()

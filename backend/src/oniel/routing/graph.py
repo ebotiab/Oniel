@@ -581,6 +581,7 @@ def _walk(
     may_pass: Callable[[str], bool],
     edge_ok: Callable[[Edge], bool],
     max_changes: int | None,
+    detours: _DetourCount | None = None,
     *,
     destination: str | None = None,
     ratio: float | None = None,
@@ -661,6 +662,9 @@ def _walk(
         if destination is not None:
             options.sort(key=lambda o: o[-1])
         return options
+
+    if detours is not None:
+        return _count_detours(graph, start, is_goal, continuations, detours)
 
     found: list[list[_Step]] = []
     path: list[_Step] = []
@@ -1263,6 +1267,171 @@ def closure_detours(
     )
 
 
+@dataclass
+class _DetourCount:
+    """Límites comunes a todas las salidas posibles de la línea cerrada."""
+
+    limit: float | None
+    line_length: float
+    total: int = 0
+    shortest: float = math.inf
+    bound: float = math.inf
+    first: list[float] = field(default_factory=list)
+
+    def consider(self, km: float, new: bool) -> bool:
+        if new:
+            self.total += 1
+        if km > self.bound:
+            return False
+        self.shortest = min(self.shortest, km)
+        if new:
+            if len(self.first) < MAX_ROUTES:
+                heapq.heappush(self.first, -km)
+            elif km < -self.first[0]:
+                heapq.heapreplace(self.first, -km)
+        if len(self.first) == MAX_ROUTES:
+            # El más corto siempre se conserva. Al completar las rutas hasta
+            # los mismos extremos, solo puede crecer en la longitud de la línea.
+            # Quitar un prefijo o sufijo compartido solo aumenta la razón.
+            # Se guardan también los doce primeros para la vista sin filtro.
+            upper = (
+                0.0
+                if self.limit is None
+                else max(1.0, self.limit) * (self.shortest + self.line_length)
+            )
+            # Los trechos se suman por grupos. En el margen se compara de
+            # nuevo tramo a tramo con el mismo orden y precisión de siempre.
+            bound = max(-self.first[0], upper)
+            self.bound = bound + max(1.0, bound) * _TIE_KM
+        return True
+
+
+# Un carácter identifica un paso dirigido, incluidos los que vuelven por la
+# misma vía. Se puede concatenar un trecho entero sin copiar la lista de tramos.
+class _DetourCodes:
+    def __init__(self, graph: Graph):
+        self.steps = [(e, n) for e in graph.edges for n in (e.a, e.b)]
+        self.symbols = {step: chr(i) for i, step in enumerate(self.steps)}
+        spans = _bypass_spans(graph)
+        self.starts: dict[str, list[tuple[str, str]]] = {}
+        tags: dict[str, str] = {}
+        for (edge, nxt), symbol in self.symbols.items():
+            for parent, far, tag in spans.get(edge.other(nxt), ()):
+                if graph.line_key(edge) == parent:
+                    token = tags.setdefault(tag, chr(len(self.steps) + len(tags)))
+                    self.starts.setdefault(symbol, []).append((far, token))
+
+    def twin(self, path: str, entries: list[int]) -> str:
+        """La misma clave que en _bypass_key. Solo guarda las que sustituyen un paso completo."""
+        key = ""
+        after = 0
+        for i in entries:
+            if i < after:
+                continue
+            line = self.steps[ord(path[i])][0].line_id
+            for far, token in self.starts[path[i]]:
+                for j in range(i, len(path)):
+                    edge, node = self.steps[ord(path[j])]
+                    if edge.line_id != line:
+                        break
+                    if node == far:
+                        key += path[after:i] + token
+                        after = j + 1
+                        break
+                if after > i:
+                    break
+        return key + path[after:] if after else ""
+
+
+# Índice de llegada (−1 para una meta), pasos, longitud y entradas de baipás.
+_Option = tuple[int, str, float, list[int]]
+
+
+def _required_nodes(paths: list[list[_Option]], here: list[int]) -> list[int]:
+    """Bifurcaciones por las que es forzoso pasar para volver a la línea.
+
+    En cada entrada se cruzan los conjuntos de sus posibles continuaciones.
+    La meta no exige pasar por otra bifurcación. Los ciclos sin salida
+    conservan todos los bits a uno y se descartan en la primera visita.
+    """
+    required = [-1] * len(paths) + [0]
+    changed = True
+    while changed:
+        changed = False
+        for state in reversed(range(len(paths))):
+            mask = -1
+            for target, _, _, _ in paths[state]:
+                mask &= required[target]
+            mask |= here[state]
+            if required[state] != mask:
+                required[state] = mask
+                changed = True
+    return required
+
+
+def _count_detours(
+    graph: Graph,
+    start: str,
+    is_goal: Callable[[str], bool],
+    continuations: Callable[[str, Edge | None], list[tuple[str, list[_Step], int, float, float]]],
+    tally: _DetourCount,
+) -> list[list[_Step]]:
+    """Cuenta todos los rodeos. Materializa solo los que aún podrían mostrarse."""
+    codes = _DetourCodes(graph)
+    # Cada entrada puede tener giros distintos. Todas las entradas al mismo
+    # nodo comparten un bit para que no se vuelva por una rama diferente.
+    states: list[tuple[str, Edge | None]] = [(start, None)]
+    indexes: dict[tuple[str, Edge | None], int] = {(start, None): 0}
+    paths: list[list[_Option]] = []
+    bits: dict[str, int] = {}
+    here: list[int] = []
+    for node, previous in states:
+        here.append(bits.setdefault(node, 1 << len(bits)))
+        outgoing: list[_Option] = []
+        for nxt, steps, _, length, _ in continuations(node, previous):
+            target = -1
+            if not is_goal(nxt):
+                entry = (nxt, steps[-1][0])
+                if entry not in indexes:
+                    indexes[entry] = len(states)
+                    states.append(entry)
+                target = indexes[entry]
+            chunk = "".join(codes.symbols[s] for s in steps)
+            marks = [i for i, c in enumerate(chunk) if c in codes.starts]
+            outgoing.append((target, chunk, length, marks))
+        outgoing.sort(key=lambda t: t[2])
+        paths.append(outgoing)
+    required = _required_nodes(paths, here)
+    seen: set[str] = set()
+    entries: list[int] = []
+    found: list[list[_Step]] = []
+
+    def visit(state: int, used: int, km: float, path: str) -> None:
+        used |= here[state]
+        for target, chunk, length, marks in paths[state]:
+            if used & required[target]:
+                continue
+            if marks:
+                for index in marks:
+                    entries.append(len(path) + index)
+            if target == -1:
+                raw = path + chunk
+                # Sin un baipás completo cada secuencia de ramas es única.
+                key = codes.twin(raw, entries) if entries else ""
+                new = not key or key not in seen
+                if key:
+                    seen.add(key)
+                if tally.consider(km + length, new):
+                    found.append([codes.steps[ord(c)] for c in raw])
+            else:
+                visit(target, used, km + length, path + chunk)
+            if marks:
+                del entries[-len(marks) :]
+
+    visit(0, 0, 0.0, "")
+    return found
+
+
 def _select_detours(
     graph: Graph,
     g: Graph,
@@ -1274,6 +1443,7 @@ def _select_detours(
     max_ratio: float | None,
 ) -> _DetourSelection:
     km = graph.line_km[line_id]
+    tally = _DetourCount(max_ratio, sum(e.length_km for e in graph.edges if e.line_id == line_id))
     found = [
         (start, steps)
         for start in before
@@ -1284,6 +1454,7 @@ def _select_detours(
             lambda n: n in outside,
             lambda e: e.line_id != line_id,
             None,
+            tally,
         )
     ]
     found = list(_without_bypass_twins(g, _sorted(found)))
@@ -1318,6 +1489,8 @@ def _select_detours(
                     break
             if not strays:
                 kept.append((start, steps))
+                if len(kept) == MAX_ROUTES:
+                    break
         ordered = kept
     return _DetourSelection(
         line_id,
@@ -1327,5 +1500,5 @@ def _select_detours(
         max_ratio,
         ordered[:MAX_ROUTES],
         found[:MAX_ROUTES],
-        len(found),
+        tally.total,
     )
