@@ -4,6 +4,7 @@ import unittest
 from datetime import date
 
 from ediciones_sncf import audit, compare
+from recortar import french_mode
 
 
 class Editions(unittest.TestCase):
@@ -14,6 +15,23 @@ class Editions(unittest.TestCase):
         self.assertEqual(actual["cambios"], {})
         self.assertEqual(actual["altas"], {})
         self.assertTrue(actual["mismas_paradas"])
+
+    def test_cambio_del_18_en_portbou(self):
+        report = audit("sncf")
+        self.assertEqual(report["coincidencias"], 2932)
+        self.assertEqual(report["bajas"], {"2026-12-15": 18, "2026-12-16": 18, "2026-12-18": 2})
+        self.assertTrue(report["mismas_paradas"])
+        self.assertFalse(report["altas"] or report["cambios"])
+
+    def test_autocares_en_ruta_ferroviaria(self):
+        stops = ["StopPoint:OCECar TER-71793150", "StopPoint:OCECar TER-87785006"]
+        for points in (stops, stops[::-1]):
+            self.assertEqual(french_mode(points), "autobús")
+        rail = [s.replace("OCECar", "OCETrain") for s in stops]
+        self.assertEqual(french_mode(rail), "tren internacional")
+        for mixed in ([stops[0], rail[1]], [rail[0], stops[1]], [*stops, "otro"]):
+            with self.assertRaises(ValueError):
+                french_mode(mixed)
 
     def test_fecha_cambiada_o_servicio_nuevo(self):
         key = date(2026, 12, 20), "12345"

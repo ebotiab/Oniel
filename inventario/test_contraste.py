@@ -197,7 +197,11 @@ class Contraste(unittest.TestCase):
             read([row, row])
 
     def test_un_viaje_puede_repetirse_si_las_ediciones_se_relevan(self):
-        key = "renfe-gtfs-av-ld-md"
+        for key, operator in [("renfe-gtfs-av-ld-md", "renfe"), ("sncf-horarios-abiertos", "sncf")]:
+            with self.subTest(key=key):
+                self.check_daily(key, operator)
+
+    def check_daily(self, key, operator):
         a, b = key + "-2026-12-16", key + "-2026-12-17"
         dates = ["2026-12-16", "2026-12-17"]
         latest = {a: "hash", b: "nueva"}
@@ -208,9 +212,12 @@ class Contraste(unittest.TestCase):
             "días_originales": dates,
         }
         after = source() | {"edición": b, "fuente": key, "sha256": "nueva", "días": dates[1:]}
+        before["operador"] = after["operador"] = operator
         offers, errors = read([before, after], latest)
         self.assertFalse(errors)
-        self.assertEqual([r["edición"] for d in dates for r in offers["renfe", "12345", d]], [a, b])
+        self.assertEqual(
+            [r["edición"] for d in dates for r in offers[operator, "12345", d]], [a, b]
+        )
         for invalid in (
             [before],
             [before | {"días": dates}, after],

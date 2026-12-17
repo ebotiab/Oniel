@@ -1,0 +1,46 @@
+{
+  "original": "cc80993abb0f16d85422cddc34b7839af1db92e08e0c8eb2c536178a83a2f0a0",
+  "extracto": "f9cf7beaae2e34a896d1a9da87f49715e734dd2d94c86a3d3236bd01fd76e25d",
+  "selección": [
+    {
+      "criterio": "autobús",
+      "servicio": "K8",
+      "viajes": 2
+    },
+    {
+      "criterio": "autobús",
+      "servicio": "otras",
+      "viajes": 1603
+    },
+    {
+      "criterio": "fuera de España",
+      "servicio": "otras",
+      "viajes": 42937
+    },
+    {
+      "criterio": "otro modo",
+      "servicio": "otras",
+      "viajes": 388
+    },
+    {
+      "criterio": "tren internacional",
+      "servicio": "802A",
+      "viajes": 74
+    },
+    {
+      "criterio": "tren internacional",
+      "servicio": "K3",
+      "viajes": 15
+    },
+    {
+      "criterio": "tren internacional",
+      "servicio": "K8",
+      "viajes": 13
+    },
+    {
+      "criterio": "tren internacional",
+      "servicio": "P13",
+      "viajes": 5
+    }
+  ]
+}

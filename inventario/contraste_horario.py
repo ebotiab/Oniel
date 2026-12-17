@@ -216,6 +216,22 @@ def declared(coverage):
         ):
             raise ValueError("Revisar la vigencia de la edición de Renfe")
         result["renfe-gtfs-av-ld-md-2026-12-16"] = records["renfe-20261216"]["sha256"]
+    sncf = editions.get("sncf-horarios-abiertos")
+    if sncf and sncf["retrieved_on"] > "2026-12-16":
+        # Los dos recortes de cada original de SNCF son independientes.
+        # Se exige el mismo original, aunque difieran los ZIP derivados.
+        records = json.loads((ROOT / "fuentes.json").read_text())
+        copies = json.loads((ROOT / "ediciones_visor_sncf.json").read_text())
+        if (
+            sncf["valid_from"] != records["sncf"]["desde"]
+            or copies["2026-12-17"]["extracto_visor"] != sncf["sha256"]
+            or sncf["id"] != "sncf-horarios-abiertos-2026-12-17"
+        ):
+            raise ValueError("Revisar la vigencia de la edición de SNCF")
+        for label, edition_date in [("sncf", "2026-12-17"), ("sncf-20261216", "2026-12-16")]:
+            if copies[edition_date]["original"] != records[label]["original_sha256"]:
+                raise ValueError("El visor y el inventario parten de distintos originales de SNCF")
+        result["sncf-horarios-abiertos-2026-12-16"] = copies["2026-12-16"]["extracto_visor"]
     return result
 
 
@@ -240,9 +256,10 @@ def load_services(path, latest):
         if len(set(obj["días"])) != len(obj["días"]):
             raise ValueError(f"Fechas duplicadas en {key}")
         whole = obj.get("días_originales")
-        family = "renfe-gtfs-av-ld-md"
-        if edition.startswith(family + "-") and family + "-2026-12-17" in latest:
-            if obj.get("fuente") != family or operator != "renfe":
+        family = edition.removesuffix("-2026-12-17").removesuffix("-2026-12-16")
+        shared = {"renfe-gtfs-av-ld-md": "renfe", "sncf-horarios-abiertos": "sncf"}
+        if family in shared and family + "-2026-12-17" in latest:
+            if obj.get("fuente") != family or operator != shared[family]:
                 raise ValueError(f"Fuente errónea en el relevo {key}")
             if edition == family + "-2026-12-16" and not whole:
                 raise ValueError(f"Falta el calendario original {key}")
@@ -252,8 +269,9 @@ def load_services(path, latest):
             if len(set(whole)) != len(whole) or not set(obj["días"]) <= set(whole):
                 raise ValueError(f"Calendario original incoherente {key}")
             if (
-                edition == "renfe-gtfs-av-ld-md-2026-12-16"
-                and "renfe-gtfs-av-ld-md-2026-12-17" in latest
+                family in shared
+                and edition == family + "-2026-12-16"
+                and family + "-2026-12-17" in latest
             ):
                 if [d for d in whole if d < "2026-12-17"] != obj["días"]:
                     raise ValueError(f"Fechas mal asignadas al relevo {key}")

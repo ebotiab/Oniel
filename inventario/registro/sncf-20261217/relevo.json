@@ -1,0 +1,18 @@
+{
+  "consulta": "2026-12-17T22:10:04+01:00",
+  "original_sha256": "cc80993abb0f16d85422cddc34b7839af1db92e08e0c8eb2c536178a83a2f0a0",
+  "fuente": "sncf",
+  "mismas_paradas": true,
+  "trenes_día_antes": 2970,
+  "trenes_día_después": 2932,
+  "altas": {},
+  "bajas": {
+    "2026-12-15": 18,
+    "2026-12-16": 18,
+    "2026-12-18": 2
+  },
+  "cambios": {},
+  "desde": "2026-12-17",
+  "hasta": "2027-05-31",
+  "coincidencias": 2932
+}

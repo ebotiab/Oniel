@@ -45,9 +45,9 @@ def compare(older, newer):
     return report
 
 
-def audit(key, base=ROOT):
+def audit(key, base=ROOT, previous="sncf-20261216"):
     sources = json.loads((base / "fuentes.json").read_text())
-    old, stops = expand(checked_path(sources, "sncf", base))
+    old, stops = expand(checked_path(sources, previous, base))
     new, next_stops = expand(checked_path(sources, key, base))
     return {
         "consulta": sources[key]["consulta"],
@@ -65,4 +65,6 @@ if __name__ == "__main__":
 
     cli = ArgumentParser(description=__doc__)
     cli.add_argument("edición")
-    print(json.dumps(audit(cli.parse_args().edición), indent=2, ensure_ascii=False))
+    cli.add_argument("--anterior", default="sncf-20261216")
+    args = cli.parse_args()
+    print(json.dumps(audit(args.edición, previous=args.anterior), indent=2, ensure_ascii=False))

@@ -11,7 +11,7 @@ import csv
 import hashlib
 import io
 import json
-from collections import Counter
+from collections import Counter, defaultdict
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
@@ -63,6 +63,20 @@ def write(z: ZipFile, table: str, items: list[dict[str, str]]) -> None:
     z.writestr(ZipInfo(table + ".txt"), data.getvalue().encode(), ZIP_DEFLATED, 9)
 
 
+def french_mode(stops):
+    """Un mismo servicio K8 puede contener autocares y trenes."""
+    if len(stops) == 2 and set(stops) == {
+        "StopPoint:OCECar TER-71793150",
+        "StopPoint:OCECar TER-87785006",
+    }:
+        return "autobús"
+    if stops and all(
+        s.startswith(("StopPoint:OCETrain TER-", "StopPoint:OCETGV INOUI-")) for s in stops
+    ):
+        return "tren internacional"
+    raise ValueError(f"Revisar modos de transporte en el viaje internacional {stops}")
+
+
 def extract(source: str, original: Path, target: Path) -> dict:
     if source not in {"rodalies", "fgc", "sncf"}:
         raise ValueError(source)
@@ -78,6 +92,10 @@ def extract(source: str, original: Path, target: Path) -> dict:
                 if r["parent_station"].startswith("StopArea:OCE71")
             }
             in_spain = {r["trip_id"] for r in rows(z, "stop_times") if r["stop_id"] in spanish}
+            calls = defaultdict(list)
+            for stop in rows(z, "stop_times"):
+                if stop["trip_id"] in in_spain:
+                    calls[stop["trip_id"]].append(stop["stop_id"])
         trips = []
         breakdown = Counter()
         for row in rows(z, "trips"):
@@ -85,7 +103,11 @@ def extract(source: str, original: Path, target: Path) -> dict:
             short = route["route_short_name"]
             decision = kind(source, short, route["route_type"])
             if decision == "comprobar frontera":
-                decision = "tren internacional" if row["trip_id"] in in_spain else "fuera de España"
+                decision = (
+                    french_mode(calls[row["trip_id"]])
+                    if row["trip_id"] in in_spain
+                    else "fuera de España"
+                )
             breakdown[
                 decision, short if source != "sncf" or row["trip_id"] in in_spain else "otras"
             ] += 1

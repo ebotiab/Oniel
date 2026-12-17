@@ -218,7 +218,7 @@ def inputs(base=ROOT, downloads=None):
             raise ValueError(f"{source}: la huella no coincide con la de la descarga comprobada")
         trains, stops, issues = read_trains(source, path)
         last = source + "-20261216"
-        if source in {"renfe", "rodalies"} and last in data:
+        if source in {"renfe", "rodalies", "sncf"} and last in data:
             previous = data[last]
             old = base / previous["archivo"]
             if downloads and (downloads / old.name).is_file():
