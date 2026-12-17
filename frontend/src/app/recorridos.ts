@@ -44,6 +44,8 @@ export interface Comparacion {
   recorridos: Recorrido[]
   /** Los que el grafo encuentra y no se enseñan por pasar de `RECORRIDOS_A_LA_VISTA`. */
   ocultos: number
+  /** Todos los omitidos miden más que cualquiera de los visibles. */
+  ocultosMasLargos: boolean
   /** Todos los recorridos a la vista están cortados y no hay otro que no lo esté. */
   sinPaso: boolean
   /** El escenario de la URL no se entiende o no encaja con la red: se ha ignorado. */
@@ -416,7 +418,13 @@ export function compararRecorridos(
     nombrar(supuestos, graph, lines)
     return { ...hoy, escenarioIlegible: ilegible, escenario, supuestos }
   }
-  return { recorridos, ocultos: Math.max(0, found.length - RECORRIDOS_A_LA_VISTA), sinPaso, escenarioIlegible: ilegible, escenario, supuestos: [] }
+  // Un desvío abierto puede haber entrado después de la selección inicial.
+  // Al priorizar la vía sin dos cambios de ancho, también puede quedar fuera un camino más corto.
+  const mostrados = new Set(recorridos.map((r) => r.key))
+  const omitidos = found.filter((r) => !elegidos.has(r) && !mostrados.has(r.segment_ids.join('|')))
+  const mayor = recorridos.at(-1)?.route.length_km ?? 0
+  const ocultosMasLargos = omitidos.length > 0 && omitidos.every((r) => r.length_km > mayor)
+  return { recorridos, ocultos: omitidos.length, ocultosMasLargos, sinPaso, escenarioIlegible: ilegible, escenario, supuestos: [] }
 }
 
 /**

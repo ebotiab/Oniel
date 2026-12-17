@@ -28,6 +28,10 @@ test('de Palencia a León se puede ir por Sahagún en ambos sentidos', async ({ 
     await expect(rutas.nth(1)).toContainText('Por la alta velocidad')
     await expect(rutas.nth(2)).toContainText('122,2 km')
     await expect(rutas.nth(2)).toContainText('Sahagún')
+    const detalle = page.getByTestId('mas-detalle')
+    await detalle.locator('summary').click()
+    await expect(detalle).toContainText('2 más que no se enseñan')
+    await expect(detalle).not.toContainText('más largos, que no se enseñan')
   }
 })
 

@@ -315,6 +315,9 @@ export function ComparePanel({ network, comparador, comparacion, elegido, source
     return { ...comparador, escenario: code || undefined }
   }
   const masLargo = Math.max(1, ...[...recorridos, ...supuestos].map((r) => r.route.length_km))
+  const ocultos = comparacion?.ocultos ?? 0
+  const longitud = comparacion?.ocultosMasLargos ? (ocultos === 1 ? ', más largo,' : ', más largos,') : ''
+  const omitidos = ocultos === 1 ? `uno más${longitud} que no se enseña` : `${ocultos} más${longitud} que no se enseñan`
   const diferencia = supuestos.length > 0 ? diferenciaConSupuesto(recorridos, supuestos) : null
   // Si dos caminos se distinguen por una inversión, se identifican los servicios de cada uno.
   const enlacesConInversion = network.lines.filter(({ id, link_reversal_at }) => link_reversal_at && recorridos.some(
@@ -520,7 +523,7 @@ export function ComparePanel({ network, comparador, comparacion, elegido, source
             ))}
             <p className="suave">
               Oniel une todas las líneas cargadas en una sola red y tiene en cuenta dónde se puede cambiar de sentido. Enseña hasta tres recorridos. Incluye el más corto y da prioridad a los que evitan dos cambios de ancho seguidos entre estaciones. Descarta los que, en la parte en que se separan, dan un rodeo de más {comparador.maxRatio && comparador.maxRatio !== 2 ? `de ${comparador.maxRatio} veces el camino más corto` : 'del doble del camino más corto'}
-              {comparacion.ocultos > 0 ? ` (aquí hay ${comparacion.ocultos === 1 ? 'uno más que no se enseña' : `${comparacion.ocultos} más que no se enseñan`})` : ''}. {enlacesConInversion.length > 0 && 'Al comparar el enlace con la entrada y el cambio de sentido en la estación, se aplica ese límite al recorrido completo. '}Los kilómetros se miden por cada línea.
+              {ocultos > 0 ? ` (aquí hay ${omitidos})` : ''}. {enlacesConInversion.length > 0 && 'Al comparar el enlace con la entrada y el cambio de sentido en la estación, se aplica ese límite al recorrido completo. '}Los kilómetros se miden por cada línea.
             </p>
             <p className="suave">
               El tiempo es el de recorrer cada tramo a su velocidad habitual, sin parar, sin acelerar ni frenar y sin esperar a otro tren donde solo hay una vía. Un tren real tarda más.
