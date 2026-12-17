@@ -14,7 +14,15 @@ from uuid import uuid4
 import asyncpg
 import pytest
 import pytest_asyncio
-from conftest import CONV_SPEC, DATA_DIR, SOURCES, SPEC, database_url_for_tests, requires_db
+from conftest import (
+    CONV_SPEC,
+    DATA_DIR,
+    MADRID_AVILA_VALLADOLID_SPEC,
+    SOURCES,
+    SPEC,
+    database_url_for_tests,
+    requires_db,
+)
 
 from oniel.db.pool import connect
 from oniel.importing import last_import_fingerprint, run_import_all
@@ -155,3 +163,82 @@ async def test_la_segunda_linea_tambien_comprueba_su_zona(
     changed.write_text(json.dumps(line), encoding="utf-8")
     with pytest.raises(ValueError, match="declara la zona zona-desconocida"):
         await _run(writer, [SPEC, changed])
+
+
+async def test_una_referencia_deja_de_ser_parada_solo_al_actualizar_toda_la_red(
+    connections: tuple[asyncpg.Connection, asyncpg.Connection],
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+) -> None:
+    writer, reader = connections
+    acceso = DATA_DIR / "curated" / "enlace-principe-pio-pinar.json"
+    linea = MADRID_AVILA_VALLADOLID_SPEC
+    anterior = json.loads(acceso.read_text(encoding="utf-8"))
+    referencias = {"10007": "majadahonda", "10010": "el-barrial-centro-comercial-pozuelo"}
+    for code, node in referencias.items():
+        anterior["stop_mappings"][code] = {"node": node}
+        next(n for n in anterior["nodes"] if n["id"] == node)["kind"] = "estacion"
+    old = tmp_path / acceso.name
+    old.write_text(json.dumps(anterior), encoding="utf-8")
+    codes = "SELECT stop_id, node_id, exit_node_ids FROM stop_mappings ORDER BY stop_id"
+    monkeypatch.setenv("RENDER_GIT_COMMIT", "antes")
+    await _run(writer, [linea, old])
+    original = await reader.fetch(codes)
+    assert {
+        r["stop_id"]: r["node_id"] for r in original if r["stop_id"] in referencias
+    } == referencias
+
+    # Una sola ficha no puede retirar las paradas de la otra, ni degradar una estación a salida.
+    monkeypatch.setenv("RENDER_GIT_COMMIT", "parcial")
+    await _run(writer, [acceso])
+    assert await reader.fetch(codes) == original
+    monkeypatch.setenv("RENDER_GIT_COMMIT", "completa")
+    fallo = tmp_path / "instantanea"
+    fallo.touch()
+    with pytest.raises(FileExistsError):
+        await _run(writer, [linea, acceso], fallo)
+    assert await reader.fetch(codes) == original
+
+    await _run(writer, [linea, acceso])
+    final = await reader.fetch(codes)
+    assert final == [r for r in original if r["stop_id"] not in referencias]
+    assert (
+        await reader.fetchval(
+            "SELECT count(*) FROM nodes WHERE id=ANY($1::text[])", list(referencias.values())
+        )
+        == 2
+    )
+    assert (await _run(writer, [linea, acceso]))["skipped"]
+    monkeypatch.setenv("RENDER_GIT_COMMIT", "otra")
+    await _run(writer, [acceso, linea])
+    assert await reader.fetch(codes) == final
+    assert (
+        await reader.fetchval("SELECT node_id FROM stop_mappings WHERE stop_id='10200'")
+        == "villalba-de-guadarrama"
+    )
+
+
+async def test_una_parada_puede_pasar_a_ser_solo_una_salida(
+    connections: tuple[asyncpg.Connection, asyncpg.Connection],
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+) -> None:
+    writer, reader = connections
+    ficha = json.loads(SPEC.read_text(encoding="utf-8"))
+    ficha["stop_mappings"]["PRUEBA"] = {"node": "ciudad-real"}
+    path = tmp_path / SPEC.name
+    path.write_text(json.dumps(ficha), encoding="utf-8")
+    monkeypatch.setenv("RENDER_GIT_COMMIT", "origen")
+    await _run(writer, [path])
+    await writer.execute(
+        "UPDATE stop_mappings SET stop_name='Nombre del fichero' WHERE stop_id='PRUEBA'"
+    )
+    ficha["stop_mappings"]["PRUEBA"] = {"exits": ["puertollano"]}
+    path.write_text(json.dumps(ficha), encoding="utf-8")
+    monkeypatch.setenv("RENDER_GIT_COMMIT", "destino")
+    await _run(writer, [path])
+    row = await reader.fetchrow(
+        "SELECT node_id, exit_node_ids, stop_name FROM stop_mappings WHERE stop_id='PRUEBA'"
+    )
+    assert row is not None
+    assert tuple(row) == (None, ["puertollano"], "Nombre del fichero")
