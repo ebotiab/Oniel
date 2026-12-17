@@ -1,0 +1,125 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": 18846,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -3.53402633870592,
+          40.4426625624173
+        ]
+      },
+      "properties": {
+        "FID": 18846,
+        "NOMBRE": "SAN FERNANDO DE HENARES",
+        "COD_DEPEND": "70101",
+        "COD_TRAMO": "029300050",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "280493",
+        "CODIGO_POS": "28823",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4477027.2292,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 18651,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -3.47990968158213,
+          40.4547272316873
+        ]
+      },
+      "properties": {
+        "FID": 18651,
+        "NOMBRE": "TORREJON DE ARDOZ",
+        "COD_DEPEND": "70102",
+        "COD_TRAMO": "022000060",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "281489",
+        "CODIGO_POS": "28850",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4478340.0582,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 18652,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -3.3661120782616,
+          40.4889786761592
+        ]
+      },
+      "properties": {
+        "FID": 18652,
+        "NOMBRE": "ALCALA DE HENARES",
+        "COD_DEPEND": "70103",
+        "COD_TRAMO": "022000075",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "280053",
+        "CODIGO_POS": "28807",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4482095.7333,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 18650,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -3.65034726683337,
+          40.4829281767821
+        ]
+      },
+      "properties": {
+        "FID": 18650,
+        "NOMBRE": "HORTALEZA",
+        "COD_DEPEND": "98001",
+        "COD_TRAMO": "022000015",
+        "COD_TIPO_D": "A",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "280796",
+        "CODIGO_POS": "28050",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4481562.8647,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 18909,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -3.58923861769277,
+          40.4425026829408
+        ]
+      },
+      "properties": {
+        "FID": 18909,
+        "NOMBRE": "ODONNELL",
+        "COD_DEPEND": "98100",
+        "COD_TRAMO": "022000030",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "280796",
+        "CODIGO_POS": "28022",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4477039.2571,
+        "V_DESDE": 1
+      }
+    }
+  ]
+}

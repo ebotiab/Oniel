@@ -109,6 +109,7 @@ class Settings(BaseSettings):
         "enlace-pasillo-verde",
         "villalba-segovia",
         "guadalajara-casetas",
+        "madrid-guadalajara",
     ]
 
 

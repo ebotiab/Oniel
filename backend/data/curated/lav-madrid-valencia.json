@@ -50,7 +50,8 @@
          "lav-madrid-valencia": "estandar",
          "lav-madrid-valladolid": "estandar",
          "madrid-avila-valladolid": "iberico",
-         "enlace-atocha-chamartin": "iberico"
+         "enlace-atocha-chamartin": "iberico",
+         "madrid-guadalajara": "iberico"
        },
        "track_groups_source_id": "adif-tramos-v68",
        "track_groups_checked_on": "2026-12-17"
