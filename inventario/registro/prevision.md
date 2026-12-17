@@ -1,8 +1,8 @@
 # Tiempo de las entregas y alcance de la previsión
 
-## Corte del 17 de diciembre de 2026 a las 08:54 en Madrid
+## Corte del 17 de diciembre de 2026 a las 10:33 en Madrid
 
-Para el trabajo identificado, si se pueden agrupar las entregas previstas, la estimación provisional es **de 49 a 133 horas naturales**, aproximadamente del **19 al 22 de diciembre** si se mantiene la actividad seguida y se dispone de las fuentes. La confianza es baja. No hay fecha de cierre nacional. Faltan, entre otros datos, horarios reutilizables para Ouigo desde el 13/12. También siguen abiertos el contraste de los regionales autonómicos, los accesos paralelos, los horarios de frontera y la conciliación de la red métrica.
+Para el trabajo identificado, si se pueden agrupar las entregas previstas, la estimación provisional es **de 60 a 162 horas naturales**, aproximadamente del **19 al 24 de diciembre** si se mantiene la actividad seguida y se dispone de las fuentes. La confianza es baja. No hay fecha de cierre nacional. Faltan, entre otros datos, horarios reutilizables para Ouigo desde el 13/12. También siguen abiertos el contraste de los regionales autonómicos, los accesos paralelos, los horarios de frontera y la conciliación de la red métrica.
 
 ### Muestra
 
@@ -12,19 +12,20 @@ Para el trabajo identificado, si se pueden agrupar las entregas previstas, la es
 
 ### Hipótesis de trabajo
 
-Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se cruzan los [ejes sin correspondencia](revision-25/ejes.tsv) y las [familias de recorridos](preparacion-7/familias.tsv). Se comprueba que cada eje pendiente aparezca una sola vez. La suma incluye el proceso de revisión, asignación, preparación, pruebas, CI, despliegue y verificación. Es un intervalo de planificación. No es un intervalo estadístico ni una fecha de cierre garantizada.
+Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se cruzan los [ejes sin correspondencia](revision-26/ejes.tsv) y las [familias de recorridos](preparacion-8/familias.tsv). Se comprueba que cada eje pendiente aparezca una sola vez. La suma incluye el proceso de revisión, asignación, preparación, pruebas, CI, despliegue y verificación. Es un intervalo de planificación. No es un intervalo estadístico ni una fecha de cierre garantizada.
 
 | Trabajo pendiente | Unidades | Minutos por unidad | Base de cálculo |
 |---|---:|---:|---|
 | Ramales y accesos con hasta tres tramos | 5 | 42–135 | Turno de datos y tiempo desde la primera investigación del doble ramal #395 |
-| Corredores con 4 a 20 tramos | 14 | 55–135 | Intervalo con repetición de CI de #389 y preparación completa de #395 |
+| Corredores con 4 a 20 tramos | 13 | 55–135 | Intervalo con repetición de CI de #389 y preparación completa de #395 |
 | Más de 20 tramos, otros gestores, fronteras, cambios de ancho o geometría pendiente | 13 | 100–270 | Desde #343 hasta dos trabajos con el tiempo total de #395 |
-| Revisiones de lo publicado, por zonas | 5 | 44–132 | Mediana de los veintiún últimos intervalos de datos y tiempo de #366 sin solapar |
+| Prolongaciones de corredores con parte ya cargada | 7 | 100–270 | Comprobación de enlaces, estaciones y patrones en tramos extensos |
+| Revisiones de lo publicado, por zonas | 5 | 44–132 | Mediana de los veintidós últimos intervalos de datos y tiempo de #366 sin solapar |
 | Calendarios, desvíos y reaperturas | 2 | 44–132 | #348 y #396 |
 | Contraste y carga autonómica adicional | 3 | 100–270 | #367, #375 y #376 |
 | Auditoría final y repetición del contraste | 1 | 73–132 | Prueba del conjunto y comprobación de producción |
 
-En total son 2.961–7.941 minutos. El cálculo anterior descontaba únicamente las pruebas y la espera hasta el despliegue. Ahora se cuentan trabajos completos por familia y se mide la cadencia con preparación simultánea. No se vuelve a descontar el tiempo de CI, las pruebas o el ahorro del exportador. La parte baja exige una preparación adelantada y que los recorridos afines puedan compartir controles. Para los casos complejos sin muestra nueva se mantiene un mínimo de 100 minutos. En el extremo alto se reservan dos ciclos completos y puede ser necesario dividir algún grupo. Si aparecen servicios, discrepancias o accesos nuevos se recalculará su efecto.
+En total son 3.606–9.696 minutos. El cálculo anterior descontaba únicamente las pruebas y la espera hasta el despliegue. Ahora se cuentan trabajos completos por familia y se mide la cadencia con preparación simultánea. No se vuelve a descontar el tiempo de CI, las pruebas o el ahorro del exportador. La parte baja exige una preparación adelantada y que los recorridos afines puedan compartir controles. Para los casos complejos sin muestra nueva se mantiene un mínimo de 100 minutos. En el extremo alto se reservan dos ciclos completos y puede ser necesario dividir algún grupo. Si aparecen servicios, discrepancias o accesos nuevos se recalculará su efecto.
 
 ### Entregas compartidas
 
@@ -209,3 +210,11 @@ La [PR #452](https://github.com/ebotiab/Oniel/pull/452) se abrió a las 08:24:37
 Han transcurrido 176 min 13 s desde la primera consulta y 34 min 00 s desde el inicio del turno. Se incluyen 18 min 49 s de PR abierta y 10 min 49 s hasta verificar el despliegue. La mediana de 35 ciclos de servidor desde la apertura es de 19 min 34 s. En 21 intervalos consecutivos entre entregas de datos la mediana es de 44 min 04 s. Se han verificado 45 entregas.
 
 Se descuenta la revisión de las circulaciones afectadas por los transbordos de Andalucía. La preparación de las tres líneas de #446 se ha solapado con las comprobaciones de #445. Hasta verificar el visor no se descuenta del tiempo restante. La renovación del calendario de Ouigo sigue sin fecha confirmada.
+
+### Los dos caminos desde La Plana y el acceso de Reus a Vila-seca
+
+La [PR #454](https://github.com/ebotiab/Oniel/pull/454) se abrió a las 10:01:00. La investigación empezó a las 06:03:10 y el turno de datos a las 08:56:13. La [primera ejecución](https://github.com/ebotiab/Oniel/actions/runs/50015918643) detectó pruebas que aún contaban con los trenes del 15 de enero y las rutas anteriores. Tras contrastar los nuevos recuentos pasaron las pruebas de las dos pantallas y el [segundo CI](https://github.com/ebotiab/Oniel/actions/runs/50018132429). La fusión fue a las 10:22:51 y la [comprobación del visor](db8f6f8/visor.json) a las 10:33:29.
+
+Se midieron 270 min 19 s desde el inicio de la investigación y 97 min 16 s de turno, con 21 min 51 s de integración y 10 min 38 s hasta verificar el despliegue. La mediana de 36 ciclos desde la apertura es de 19 min 40 s. En 22 intervalos consecutivos entre entregas de datos la mediana es de 44 min 08 s. Hay 46 entregas verificadas.
+
+La 200 por Valls y la 230 salen juntas de las familias sin correspondencia. Quedan 47 ejes en 31 grupos. La estimación anterior incluía los ejes parciales en la revisión por zonas. El trabajo de Caspe demuestra que esa previsión se quedaba corta. En la 210 ya se contaban los tramos de Tarragona a Sant Vicenç, aunque faltaba el trayecto entre Reus y Zaragoza. Se añaden 7 turnos de ampliación sobre los ejes donde faltan 30 km o más de correspondencia. En Asturias se agrupan la 130 y la 984 para contrastar sus tramos comunes una sola vez. También se prevén la 100, la 400, la 410, la 520, la 200 al este de San Fernando y la 210. Es una clasificación del trabajo, no una medición de lo que falta en el mapa. Las diferencias menores y las pruebas sobre lo existente continúan agrupadas por zonas. La disponibilidad del horario de Ouigo y el cierre del inventario siguen condicionando el plazo total.

@@ -1,0 +1,372 @@
+{
+  "commit": "db8f6f827ef2a536704f6057e067f9900afa60bb",
+  "consultado": "2026-12-17T09:32:07.129Z",
+  "dias": [
+    {
+      "date": "2026-11-13",
+      "lanzaderas": [],
+      "interrupcion": "les-borges-la-plana-2026-07-28",
+      "faltan": [
+        "renfe"
+      ],
+      "Lleida": 47,
+      "parcial": [
+        "renfe"
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "lanzaderas": [
+        "33500",
+        "33501",
+        "33502",
+        "33503",
+        "33504",
+        "33505",
+        "33506",
+        "33507",
+        "33508",
+        "33509"
+      ],
+      "interrupcion": "les-borges-la-plana-2026-07-28",
+      "faltan": [],
+      "Lleida": 66,
+      "parcial": []
+    },
+    {
+      "date": "2026-12-18",
+      "lanzaderas": [
+        "33500",
+        "33501",
+        "33502",
+        "33503",
+        "33504",
+        "33505",
+        "33506",
+        "33507",
+        "33508",
+        "33509"
+      ],
+      "interrupcion": "les-borges-la-plana-2026-07-28",
+      "faltan": [],
+      "Lleida": 68,
+      "parcial": []
+    },
+    {
+      "date": "2026-12-24",
+      "lanzaderas": [],
+      "interrupcion": "les-borges-la-plana-2026-07-28",
+      "faltan": [
+        "renfe"
+      ],
+      "Lleida": 54,
+      "parcial": [
+        "renfe"
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "lanzaderas": [
+        "33500",
+        "33501",
+        "33502",
+        "33503",
+        "33504",
+        "33505",
+        "33506",
+        "33507",
+        "33508",
+        "33509"
+      ],
+      "interrupcion": "les-borges-la-plana-2026-07-28",
+      "faltan": [],
+      "Lleida": 52,
+      "parcial": []
+    },
+    {
+      "date": "2026-12-31",
+      "lanzaderas": [
+        "33500",
+        "33501",
+        "33502",
+        "33503",
+        "33504",
+        "33505",
+        "33506",
+        "33507",
+        "33508",
+        "33509"
+      ],
+      "interrupcion": "les-borges-la-plana-2026-07-28",
+      "faltan": [],
+      "Lleida": 64,
+      "parcial": []
+    },
+    {
+      "date": "2027-01-01",
+      "lanzaderas": [],
+      "interrupcion": "les-borges-la-plana-2026-07-28",
+      "faltan": [
+        "renfe"
+      ],
+      "Lleida": 45,
+      "parcial": [
+        "renfe"
+      ]
+    },
+    {
+      "date": "2027-01-15",
+      "lanzaderas": [],
+      "interrupcion": "les-borges-la-plana-2026-07-28",
+      "faltan": [
+        "renfe"
+      ],
+      "Lleida": 57,
+      "parcial": [
+        "renfe"
+      ]
+    }
+  ],
+  "r13": [
+    "15040",
+    "15041",
+    "15042",
+    "15043",
+    "15044",
+    "15045",
+    "15046",
+    "15047"
+  ],
+  "r14": [
+    "15050",
+    "15051",
+    "15052",
+    "15053",
+    "15054",
+    "15055"
+  ],
+  "reus": [
+    "15000",
+    "15001",
+    "15002",
+    "15003",
+    "15004",
+    "15005",
+    "15006",
+    "15007",
+    "15009",
+    "15010",
+    "15011",
+    "15012",
+    "15013",
+    "15014",
+    "15015",
+    "15016",
+    "15017",
+    "15018",
+    "15019",
+    "15020",
+    "15021",
+    "15022",
+    "15023",
+    "15024",
+    "15030",
+    "15031",
+    "15032",
+    "15033",
+    "15034",
+    "15035",
+    "15036",
+    "15038",
+    "15039",
+    "15050",
+    "15051",
+    "15052",
+    "15053",
+    "15054",
+    "15055",
+    "17050",
+    "17056",
+    "17501",
+    "17505",
+    "35561",
+    "35562",
+    "35563",
+    "35564",
+    "35565",
+    "35567",
+    "35568",
+    "35569"
+  ],
+  "torredembarra": {
+    "service_id": "3556912026-12-16",
+    "operator_id": "renfe",
+    "train_number": "35569",
+    "product": "Regional",
+    "origin_name": "Sant Vicenç de Calders",
+    "destination_name": "Reus",
+    "arrival": "23:28",
+    "departure": "23:29",
+    "boards": true,
+    "alights": true
+  },
+  "altafulla": {
+    "service_id": "3556912026-12-16",
+    "operator_id": "renfe",
+    "train_number": "35569",
+    "product": "Regional",
+    "origin_name": "Sant Vicenç de Calders",
+    "destination_name": "Reus",
+    "arrival": "23:32",
+    "departure": "23:32",
+    "boards": true,
+    "alights": true
+  },
+  "tramos": [
+    {
+      "line": "lleida-valls-sant-vicenc",
+      "n": 18,
+      "counts": {
+        "lleida-valls-sant-vicenc:lleida-pirineus:puigverd-de-lleida-artesa": 10,
+        "lleida-valls-sant-vicenc:puigverd-de-lleida-artesa:juneda": 10,
+        "lleida-valls-sant-vicenc:juneda:les-borges-blanques": 10,
+        "lleida-valls-sant-vicenc:les-borges-blanques:la-floresta-les-garrigues": 0,
+        "lleida-valls-sant-vicenc:la-floresta-les-garrigues:vinaixa": 0,
+        "lleida-valls-sant-vicenc:vinaixa:vimbodi-i-poblet": 0,
+        "lleida-valls-sant-vicenc:vimbodi-i-poblet:l-espluga-de-francoli-estacion": 0,
+        "lleida-valls-sant-vicenc:l-espluga-de-francoli-estacion:montblanc": 0,
+        "lleida-valls-sant-vicenc:montblanc:vilaverd": 0,
+        "lleida-valls-sant-vicenc:vilaverd:la-riba": 0,
+        "lleida-valls-sant-vicenc:la-riba:la-plana-picamoixons": 0,
+        "lleida-valls-sant-vicenc:la-plana-picamoixons:valls": 8,
+        "lleida-valls-sant-vicenc:valls:nulles-brafim": 8,
+        "lleida-valls-sant-vicenc:nulles-brafim:vilabella": 8,
+        "lleida-valls-sant-vicenc:vilabella:salomo": 8,
+        "lleida-valls-sant-vicenc:salomo:roda-de-bera": 8,
+        "lleida-valls-sant-vicenc:roda-de-bera:roda-de-mar": 8,
+        "lleida-valls-sant-vicenc:roda-de-mar:sant-vicenc-de-calders": 8
+      }
+    },
+    {
+      "line": "la-plana-reus",
+      "n": 3,
+      "counts": {
+        "la-plana-reus:la-plana-picamoixons:alcover": 6,
+        "la-plana-reus:alcover:la-selva-del-camp": 6,
+        "la-plana-reus:la-selva-del-camp:reus": 6
+      }
+    },
+    {
+      "line": "reus-bif-vila-seca",
+      "n": 1,
+      "counts": {
+        "reus-bif-vila-seca:reus:bif-vila-seca": 51
+      }
+    }
+  ],
+  "cierres": [
+    {
+      "segment_id": "lleida-valls-sant-vicenc:juneda:les-borges-blanques",
+      "start": "08:24",
+      "end": "08:27",
+      "date": "2026-12-18",
+      "num": "33500",
+      "total": 10,
+      "faltan": []
+    },
+    {
+      "segment_id": "lleida-valls-sant-vicenc:la-plana-picamoixons:valls",
+      "start": "06:43",
+      "end": "06:46",
+      "date": "2026-12-18",
+      "num": "15040",
+      "total": 8,
+      "faltan": []
+    },
+    {
+      "segment_id": "la-plana-reus:la-plana-picamoixons:alcover",
+      "start": "06:32",
+      "end": "06:35",
+      "date": "2026-12-18",
+      "num": "15051",
+      "total": 6,
+      "faltan": []
+    },
+    {
+      "segment_id": "lleida-valls-sant-vicenc:les-borges-blanques:la-floresta-les-garrigues",
+      "start": "06:00",
+      "end": "21:00",
+      "date": "2026-12-18",
+      "num": null,
+      "total": 0,
+      "faltan": []
+    },
+    {
+      "segment_id": "lleida-valls-sant-vicenc:juneda:les-borges-blanques",
+      "start": "08:24",
+      "end": "08:27",
+      "date": "2026-12-24",
+      "num": null,
+      "total": 0,
+      "faltan": [
+        "renfe"
+      ]
+    }
+  ],
+  "rutas": [
+    {
+      "from": "valls",
+      "to": "la-plana-picamoixons",
+      "km": 6.2,
+      "tramos": [
+        "lleida-valls-sant-vicenc:la-plana-picamoixons:valls"
+      ]
+    },
+    {
+      "from": "la-plana-picamoixons",
+      "to": "valls",
+      "km": 6.2,
+      "tramos": [
+        "lleida-valls-sant-vicenc:la-plana-picamoixons:valls"
+      ]
+    },
+    {
+      "from": "reus",
+      "to": "la-plana-picamoixons",
+      "km": 21,
+      "tramos": [
+        "la-plana-reus:la-selva-del-camp:reus",
+        "la-plana-reus:alcover:la-selva-del-camp",
+        "la-plana-reus:la-plana-picamoixons:alcover"
+      ]
+    },
+    {
+      "from": "la-plana-picamoixons",
+      "to": "reus",
+      "km": 21,
+      "tramos": [
+        "la-plana-reus:la-plana-picamoixons:alcover",
+        "la-plana-reus:alcover:la-selva-del-camp",
+        "la-plana-reus:la-selva-del-camp:reus"
+      ]
+    },
+    {
+      "from": "reus",
+      "to": "vila-seca",
+      "km": 9,
+      "tramos": [
+        "reus-bif-vila-seca:reus:bif-vila-seca",
+        "tarragona-barcelona:bif-vila-seca:vila-seca"
+      ]
+    },
+    {
+      "from": "vila-seca",
+      "to": "reus",
+      "km": 9,
+      "tramos": [
+        "tarragona-barcelona:bif-vila-seca:vila-seca",
+        "reus-bif-vila-seca:reus:bif-vila-seca"
+      ]
+    }
+  ]
+}

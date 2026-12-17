@@ -16,6 +16,7 @@ from catalogo import compare_catalogue
 from control import parallels, review_parts, scope_for, suspended_parts
 from cotejo import (
     LineGeometry,
+    geometria_de_rama,
     intervals,
     local_snapshot,
     matches,
@@ -50,6 +51,21 @@ def trip(number, sequence, *, product="Regional", days=PAT_DAYS):
 
 
 class Publicacion(unittest.TestCase):
+    def test_los_ultimos_metros_de_reus_exigen_la_ficha_del_ramal(self):
+        costa = "tarragona-barcelona"
+        rama = "reus-bif-vila-seca"
+        # Incluso si la vía de Tarragona se aproxima a la 210, su polilínea no
+        # acredita el brazo de Reus en una publicación anterior.
+        eje = LineGeometry([])
+        for codigo in ("022100120", "022100125"):
+            self.assertIsNone(geometria_de_rama(codigo, [costa], {}, eje))
+        self.assertIsNone(geometria_de_rama("022100120", [rama, costa], {}, eje))
+        self.assertIs(geometria_de_rama("022100140", [costa], {}, eje), eje)
+        doc = {"segments": [], "segment_features": {"features": []}}
+        local = geometria_de_rama("022100125", [rama, costa], {f"lines/{rama}.json": doc}, eje)
+        self.assertIsInstance(local, LineGeometry)
+        self.assertIsNot(local, eje)
+
     def test_solo_metros_de_una_plataforma_distinguible(self):
         from shapely import STRtree
 

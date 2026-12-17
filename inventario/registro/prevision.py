@@ -20,8 +20,8 @@ def read(path: str) -> list[dict[str, str]]:
 
 
 def estimate() -> None:
-    families = read("preparacion-7/familias.tsv")
-    pending = {row["id"] for row in read("revision-25/ejes.tsv") if int(row["coincidencia_m"]) == 0}
+    families = read("preparacion-8/familias.tsv")
+    pending = {row["id"] for row in read("revision-26/ejes.tsv") if int(row["coincidencia_m"]) == 0}
     seen: set[str] = set()
     groups: Counter[str] = Counter()
     for family in families:
@@ -40,6 +40,17 @@ def estimate() -> None:
             groups["media"] += 1
     if seen != pending:
         raise ValueError(f"Sin grupo para {pending - seen}")
+    # Una primera coincidencia no cubre el resto de un corredor. Se asigna un
+    # turno propio a las prolongaciones grandes, aparte de los ajustes locales.
+    # Se contrasta el acceso común asturiano en el estudio de la rampa de Pajares.
+    extensions = {
+        row["id"]
+        for row in read("revision-26/ejes.tsv")
+        if int(row["coincidencia_m"]) > 0
+        and int(row["referencia_m"]) - int(row["coincidencia_m"]) >= 30_000
+    }
+    extra = {"130" if code == "984" else code for code in extensions}
+    print("Prolongaciones", len(extra), sorted(extensions))
     rows = {r["pr"]: r for r in read("entregas.tsv")}
     ids = (
         "382",
@@ -64,6 +75,7 @@ def estimate() -> None:
         "450",
         "451",
         "452",
+        "454",
     )
     dates = [datetime.fromisoformat(rows[key]["verificación_madrid"]) for key in ids]
     minutes = [(b - a).total_seconds() / 60 for a, b in pairwise(dates)]
@@ -95,6 +107,7 @@ def estimate() -> None:
         ("Ramales y accesos", groups["breve"], quick, gross),
         ("Corredores medios", groups["media"], 55, gross),
         ("Corredores complejos", groups["compleja"], 100, 2 * gross),
+        ("Ampliaciones", len(extra), 100, 2 * gross),
         ("Revisiones", 5, cadence, 132),
         ("Horarios e incidencias", 2, cadence, 132),
         ("Otros operadores", 3, 100, 2 * gross),

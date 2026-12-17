@@ -1,0 +1,19 @@
+{
+  "nodos_por_revisar": 639,
+  "pares_de_paradas_de_enlace": 154,
+  "pasos_sin_parada_por_eje": 41,
+  "partes_sin_paralelas": 37,
+  "ejes_sin_coincidencia": 47,
+  "familias_de_trabajo": 31,
+  "ejes_con_lectura_en_ambos_sentidos": 44,
+  "requieren_revisión_del_trazado": {
+    "158": "El enlace entra y sale por el mismo extremo de 011560010",
+    "430-sur": "Empalme discontinuo entre 044300120 y 044360005 (453.7 m)",
+    "762": "Dependencias discontinuas entre 087620005 y 087600015"
+  },
+  "ejes_por_grupo": {
+    "2": 12,
+    "1": 17,
+    "3": 2
+  }
+}

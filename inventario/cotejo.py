@@ -356,6 +356,25 @@ def vallecas_junction(entry, previous, start):
     )
 
 
+# Los extremos de las fichas pueden quedar dentro del margen de una vía vecina.
+# El trazado de La Feredat se acerca a la 210 antes de la bifurcación, y la
+# estación de Reus queda a menos de 40 m del comienzo del tramo de Móra.
+RAMAS_210 = {
+    "022100120": "miraflores-caspe-reus",
+    "022100125": "reus-bif-vila-seca",
+    "022100135": "tarragona-barcelona",
+}
+
+
+def geometria_de_rama(section, lines, manifest, default):
+    name = RAMAS_210.get(section)
+    if name is None:
+        return default
+    if name not in lines:
+        return None
+    return LineGeometry([manifest[f"lines/{name}.json"]])
+
+
 def contrast(axes, manifest, links, identified=None, pairs=None, sections=None):
     pinned = identified or {}
     unknown = set(links) - set(axes)
@@ -369,7 +388,7 @@ def contrast(axes, manifest, links, identified=None, pairs=None, sections=None):
         geo = LineGeometry([manifest[f"lines/{line}.json"] for line in lines]) if lines else None
         for step in axis.steps:
             part = step.part
-            local = geo
+            local = geometria_de_rama(part.section.key, lines, manifest, geo)
             platforms = {
                 "022000570": (sants_platform, "barcelona-girona-portbou", "tarragona-barcelona"),
                 "022400010": (calders_platform, "sant-vicenc-vilafranca", "tarragona-barcelona"),

@@ -1,0 +1,180 @@
+{
+  "commit": "db8f6f827ef2a536704f6057e067f9900afa60bb",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-17T10:30:54+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-17T09:32:07.204Z",
+    "fin": "2026-12-17T09:32:43.977Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1262,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/lleida-valls-sant-vicenc",
+        "identificador": "esquema",
+        "t": 1736,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/la-plana-reus",
+        "identificador": "esquema",
+        "t": 1468,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/reus-bif-vila-seca",
+        "identificador": "esquema",
+        "t": 1948,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/lleida-valls-sant-vicenc:les-borges-blanques:la-floresta-les-garrigues",
+        "identificador": "interrupcion",
+        "t": 1741,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/lleida-valls-sant-vicenc:juneda:les-borges-blanques",
+        "identificador": "lista-servicios",
+        "t": 3002,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/",
+        "identificador": "mapa",
+        "t": 619,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/reus/la-plana-picamoixons",
+        "identificador": "recorrido",
+        "t": 1222,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/lleida-valls-sant-vicenc:juneda:les-borges-blanques/cierre/2026-12-18/08:24-08:27",
+        "identificador": "sim-resultado",
+        "t": 3306,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/lleida-valls-sant-vicenc:juneda:les-borges-blanques/cierre/2026-12-24/09:00-10:00",
+        "identificador": "sim-resultado",
+        "t": 3891,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 13,
+      "tiles.openfreemap.org net::ERR_ABORTED": 13
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 81
+  },
+  "movil": {
+    "inicio": "2026-12-17T09:32:44.159Z",
+    "fin": "2026-12-17T09:33:29.294Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 871,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/lleida-valls-sant-vicenc",
+        "identificador": "esquema",
+        "t": 1613,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/la-plana-reus",
+        "identificador": "esquema",
+        "t": 1429,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/reus-bif-vila-seca",
+        "identificador": "esquema",
+        "t": 1361,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/lleida-valls-sant-vicenc:les-borges-blanques:la-floresta-les-garrigues",
+        "identificador": "interrupcion",
+        "t": 1835,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/lleida-valls-sant-vicenc:juneda:les-borges-blanques",
+        "identificador": "lista-servicios",
+        "t": 3532,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/",
+        "identificador": "mapa",
+        "t": 1332,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/reus/la-plana-picamoixons",
+        "identificador": "recorrido",
+        "t": 956,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/lleida-valls-sant-vicenc:juneda:les-borges-blanques/cierre/2026-12-18/08:24-08:27",
+        "identificador": "sim-resultado",
+        "t": 3934,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/lleida-valls-sant-vicenc:juneda:les-borges-blanques/cierre/2026-12-24/09:00-10:00",
+        "identificador": "sim-resultado",
+        "t": 3843,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 4
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 69
+  }
+}
