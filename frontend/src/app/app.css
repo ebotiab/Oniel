@@ -1170,6 +1170,24 @@
   display: none;
 }
 
+/* Al comparar, un lienzo que siguiera hasta el fondo obligaría a MapLibre a reservar
+   también el territorio oculto por la hoja. Dejar solo el borde bajo sus esquinas. */
+.movil.hoja-abierta:has(.mapa[data-comparando]) {
+  --alto-comparador: clamp(45vh, 100vh - 360px, 66vh);
+}
+
+.movil.hoja-abierta:has(.mapa[data-comparando]) .panel {
+  height: var(--alto-comparador);
+}
+
+.movil.hoja-abierta .mapa[data-comparando] {
+  bottom: calc(var(--alto-comparador) - 18px);
+}
+
+.movil.hoja-abierta .mapa[data-comparando] .maplibregl-ctrl-bottom-right {
+  bottom: 22px;
+}
+
 /* Recorrido alternativo en la simulación */
 .alternativa {
   margin-top: 12px;

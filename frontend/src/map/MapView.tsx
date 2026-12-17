@@ -19,7 +19,7 @@ import type { Selection } from '../app/state'
 import { lineKind } from '../app/state'
 import { IBERIA_BOUNDS, IBERIA_BOUNDS_MOVIL, SPAIN_BOUNDS } from './bounds'
 import { type Cabecera, type Rect, encuadrarLinea, extremosDeLinea, nombreCorto, zoomDeTrazado } from './encuadre'
-import { CAPAS_DE_VIA, LAYER, OPACIDAD_LISTA, OPACIDAD_RECORRIDOS, SRC, TIPO_ALTA_VELOCIDAD, TIPO_CONVENCIONAL, onielLayers, opacidadDeVia, type Trazo } from './layers'
+import { CAPAS_DE_VIA, LAYER, OPACIDAD_LISTA, OPACIDAD_RECORRIDOS, SRC, TIPO_ALTA_VELOCIDAD, TIPO_CONVENCIONAL, onielLayers, opacidadDeVia, rotulosDeExtremos, type Trazo } from './layers'
 import baseStyle from './style/oniel-base.json'
 
 interface Props {
@@ -126,6 +126,7 @@ export function MapView({ network, selection, hoverId, closedSegmentId, annotate
   const mapRef = useRef<MapLibreMap | null>(null)
   const idsRef = useRef<{ segments: Map<string, number>; nodes: Map<string, number>; annotations: Map<string, number> }>({ segments: new Map(), nodes: new Map(), annotations: new Map() })
   const readyRef = useRef(false)
+  const izquierdaRef = useRef<string | undefined>(undefined)
   // Lo último que encuadró el mapa: 'red', una línea o una selección. De entrada, la red.
   const framedRef = useRef('red')
   const callbacks = useRef({ onSelect, onHover, onNearLines })
@@ -308,6 +309,7 @@ export function MapView({ network, selection, hoverId, closedSegmentId, annotate
       }
     }
 
+    if (stateRef.current.recorridos?.extremos.length) rotulosDeExtremos(map, stateRef.current.recorridos.extremos, izquierdaRef.current)
     const pick = (features: MapGeoJSONFeature[]): string | null => {
       const f = features[0]
       return f ? String(f.properties.oniel_id) : null
@@ -395,6 +397,14 @@ export function MapView({ network, selection, hoverId, closedSegmentId, annotate
     }
   }
 
+  // Cambiar los filtros solo al elegir otros extremos, nunca al pasar el ratón por la vía.
+  const desde = recorridos?.extremos[0]
+  const hasta = recorridos?.extremos[1]
+  useEffect(() => {
+    const map = mapRef.current
+    if (map?.getLayer(LAYER.endpointLabels)) rotulosDeExtremos(map, [desde, hasta].filter((id): id is string => !!id), izquierdaRef.current)
+  }, [desde, hasta])
+
   // Estados visuales
   useEffect(() => {
     const map = mapRef.current
@@ -436,7 +446,7 @@ export function MapView({ network, selection, hoverId, closedSegmentId, annotate
     const caja = map.getContainer()
     const lienzo = map.getCanvas()
     if (caja.clientWidth !== lienzo.clientWidth || caja.clientHeight !== lienzo.clientHeight) map.resize()
-    const encuadrar = (b: LngLatBounds, extremos: string[]) => {
+    const encuadrar = (b: LngLatBounds, extremos: string[], comparar = false) => {
       // Tanto al abrir una línea como al comparar dos estaciones, dejar sus nombres fuera del panel,
       // de la cabecera, la leyenda y los controles (docs/diseno.md, «Encuadre»): lo que estorba se mide en la página.
       const marco = caja.getBoundingClientRect()
@@ -445,12 +455,15 @@ export function MapView({ network, selection, hoverId, closedSegmentId, annotate
       const rect = (sel: string) => document.querySelector(sel)?.getBoundingClientRect()
       // Abajo a la derecha van la escala y la atribución, que se despliega sola al cargar y en el móvil sube la
       // escala a un segundo renglón: se reserva la franja entera, uno o dos renglones, y no lo que midan ahora.
-      const pie = (rect('.maplibregl-ctrl-bottom-right')?.bottom ?? marco.bottom) - marco.top - (estrecho ? 76 : 40)
+      const hoja = comparar && estrecho ? rect('.panel') : undefined
+      const dosFilas = estrecho && !(hoja && caja.closest('.hoja-abierta'))
+      const pie = (rect('.maplibregl-ctrl-bottom-right')?.bottom ?? marco.bottom) - marco.top - (dosFilas ? 76 : 40)
+      const fin = hoja ? hoja.top - marco.top : marco.height - padding.bottom
       const libre: Rect = {
         left: padding.left + borde,
         top: (rect('.cabecera')?.bottom ?? marco.top) - marco.top + borde,
         right: marco.width - borde,
-        bottom: Math.min(marco.height - padding.bottom - borde, pie),
+        bottom: Math.min(fin - borde, pie),
       }
       const estorbos: Rect[] = [...document.querySelectorAll('.leyenda, .maplibregl-ctrl-top-right .maplibregl-ctrl')]
         .map((el) => el.getBoundingClientRect())
@@ -458,7 +471,7 @@ export function MapView({ network, selection, hoverId, closedSegmentId, annotate
         .map((r) => ({ left: r.left - marco.left - 6, top: r.top - marco.top - 6, right: r.right - marco.left + 6, bottom: r.bottom - marco.top + 6 }))
       const cabeceras: Cabecera[] = extremos.flatMap((id) => {
         const n = network.nodes.find((x) => x.id === id)
-        return n ? [{ lon: n.lon, lat: n.lat, rotulo: nombreCorto(n.name), estacion: n.kind === 'estacion', secundario: n.rank === 'secundario' }] : []
+        return n ? [{ lon: n.lon, lat: n.lat, rotulo: nombreCorto(n.name), estacion: n.kind === 'estacion', secundario: !comparar && n.rank === 'secundario', comparar }] : []
       })
       const trazado = b.toArray() as [[number, number], [number, number]]
       const vista = encuadrarLinea({
@@ -472,7 +485,14 @@ export function MapView({ network, selection, hoverId, closedSegmentId, annotate
         zoomMin: map.getMinZoom(),
         zoomMax: zoomDeTrazado(trazado),
       })
-      map.easeTo({ ...vista, duration: reduced ? 0 : 700 })
+      if (comparar) {
+        const izquierda = vista.izquierda === undefined ? undefined : extremos[vista.izquierda]
+        if (izquierdaRef.current !== izquierda) {
+          izquierdaRef.current = izquierda
+          if (map.getLayer(LAYER.endpointLabels)) rotulosDeExtremos(map, extremos, izquierda)
+        }
+      }
+      map.easeTo({ center: vista.center, zoom: vista.zoom, duration: reduced ? 0 : 700 })
     }
     if (!selection && recorridosKey !== null) {
       // Comparando recorridos, el mapa encuadra los que se enseñan; mientras se eligen estaciones, no se mueve.
@@ -485,7 +505,7 @@ export function MapView({ network, selection, hoverId, closedSegmentId, annotate
       for (const f of network.segment_features.features)
         if (ids.has(f.id) && f.geometry.type === 'LineString') for (const c of f.geometry.coordinates) b.extend([c[0]!, c[1]!])
       if (b.isEmpty()) return
-      if (extremos.length === 2) encuadrar(b, extremos)
+      if (extremos.length === 2) encuadrar(b, extremos, true)
       else map.fitBounds(b, { padding: pad, maxZoom: 10, duration: reduced ? 0 : 700 })
       return
     }
@@ -565,7 +585,7 @@ export function MapView({ network, selection, hoverId, closedSegmentId, annotate
 
   if (sinWebgl) return <SinWebgl padding={padding} />
 
-  return <div ref={containerRef} className="mapa" role="region" aria-label="Mapa de la red ferroviaria" data-testid="mapa" data-resaltado={highlight ?? undefined} data-lineas-resaltadas={lineasKey ?? undefined} data-recorrido-elegido={recorridos?.elegido.length || undefined} data-vias-supuestas={recorridos?.supuestas?.length || undefined} />
+  return <div ref={containerRef} className="mapa" role="region" aria-label="Mapa de la red ferroviaria" data-testid="mapa" data-comparando={(!selection && recorridos?.extremos.length === 2 && recorridos.todos.length > 0) || undefined} data-resaltado={highlight ?? undefined} data-lineas-resaltadas={lineasKey ?? undefined} data-recorrido-elegido={recorridos?.elegido.length || undefined} data-vias-supuestas={recorridos?.supuestas?.length || undefined} />
 }
 
 /**
