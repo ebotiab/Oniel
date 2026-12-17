@@ -1,0 +1,93 @@
+{
+  "commit": "47d53cc756647d3210acec9295813b265b51ca50",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-17T02:53:54+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-17T01:54:28.457Z",
+    "fin": "2026-12-17T01:54:46.561Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1142,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/lav-madrid-sevilla:ciudad-real:puertollano",
+        "identificador": "detalle-tramo",
+        "t": 695,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/portbou-iberico:portbou:frontera-portbou-iberico",
+        "identificador": "detalle-tramo",
+        "t": 896,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/lav-madrid-sevilla:ciudad-real:puertollano/cierre/2027-05-01/09:00-10:00",
+        "identificador": "sim-resultado",
+        "t": 4225,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2027-01-15",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "tiles.openfreemap.org net::ERR_ABORTED": 10
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 22
+  },
+  "movil": {
+    "inicio": "2026-12-17T01:54:46.645Z",
+    "fin": "2026-12-17T01:55:04.458Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 957,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/lav-madrid-sevilla:ciudad-real:puertollano",
+        "identificador": "detalle-tramo",
+        "t": 914,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/portbou-iberico:portbou:frontera-portbou-iberico",
+        "identificador": "detalle-tramo",
+        "t": 1267,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/lav-madrid-sevilla:ciudad-real:puertollano/cierre/2027-05-01/09:00-10:00",
+        "identificador": "sim-resultado",
+        "t": 3182,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2027-01-15",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {},
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 24
+  }
+}

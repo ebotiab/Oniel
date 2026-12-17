@@ -192,6 +192,19 @@ def earlier_runs(older, current):
     return result
 
 
+def relevo(older: list[Train], newer: list[Train], start: date) -> list[Train]:
+    """Una sola edición por día, incluso si la nueva aún arrastra fragmentos de ayer."""
+    if not any(start in t.dates for t in newer):
+        raise ValueError(f"Relevo fuera del calendario disponible el {start}")
+    result = []
+    for services, current in ((older, False), (newer, True)):
+        for train in services:
+            days = frozenset(day for day in train.dates if (day >= start) == current)
+            if days:
+                result.append(replace(train, dates=days))
+    return result
+
+
 def inputs(base=ROOT, downloads=None):
     data = json.loads((base / "fuentes.json").read_text(encoding="utf-8"))
     for source in SOURCES:
@@ -202,6 +215,19 @@ def inputs(base=ROOT, downloads=None):
         if hashlib.sha256(path.read_bytes()).hexdigest() != record["sha256"]:
             raise ValueError(f"{source}: la huella no coincide con la de la descarga comprobada")
         trains, stops, issues = read_trains(source, path)
+        if source == "renfe" and "renfe-20261216" in data:
+            previous = data["renfe-20261216"]
+            old = base / previous["archivo"]
+            if downloads and (downloads / old.name).is_file():
+                old = downloads / old.name
+            if hashlib.sha256(old.read_bytes()).hexdigest() != previous["sha256"]:
+                raise ValueError("La huella de la edición de Renfe del 16 no coincide")
+            older, stations, problems = read_trains(source, old)
+            if any(stops[k] != stations[k] for k in stops.keys() & stations.keys()):
+                raise ValueError("Revisar los cambios de paradas de Renfe")
+            stops = stations | stops
+            issues.update(problems)
+            trains = relevo(older, trains, date.fromisoformat(record["desde"]))
         if source == "fgc" and "fgc-1041" in data:
             previous = data["fgc-1041"]
             old = base / previous["archivo"]

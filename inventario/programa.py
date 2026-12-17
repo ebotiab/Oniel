@@ -45,6 +45,24 @@ LOCAL = {
 }
 
 
+def es_rl3_1917(train: Train) -> bool:
+    return oferta_rl3_1917(
+        train.number,
+        train.sequence,
+        tuple(c.departure if i < 8 else c.arrival for i, c in enumerate(train.calls)),
+    )
+
+
+def oferta_rl3_1917(number, seq, times):
+    """El cuadro de Generalitat lo rotula como RL3 33541. Exigir la secuencia y las nueve horas."""
+    return (
+        number == "15639"
+        and tuple(seq) == tuple("78500 78408 78407 78406 78405 78404 78403 78402 78400".split())
+        and tuple(times)
+        == tuple(m * 60 for m in (1157, 1167, 1171, 1176, 1180, 1184, 1189, 1197, 1208))
+    )
+
+
 def commuter(number, seq):
     if len(seq) < 2:
         return None
@@ -199,6 +217,10 @@ def rail_portion(train: Train, stops):
     seq = national(train, stops)
     notes = []
     if train.source == "renfe":
+        if es_rl3_1917(train):
+            return (), [
+                "servicio de Cercanías contrastado RL3, 15639 en Renfe y 33541 en el cuadro"
+            ]
         if line := commuter(train.number, seq):
             return (), [f"servicio de Cercanías contrastado {line}"]
         if "73100" in seq and "78400" in seq:

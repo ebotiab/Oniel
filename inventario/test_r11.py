@@ -1,11 +1,12 @@
 """Cruce independiente de los dos GTFS de Renfe en la frontera de Portbou."""
 
+import json
 import unittest
 from collections import Counter
 from dataclasses import replace
 from datetime import date
 
-from horarios import combine, inputs
+from horarios import ROOT, combine, inputs, read_trains
 from r11 import comparar, en_frontera
 
 
@@ -20,25 +21,33 @@ class RegionalPortbou(unittest.TestCase):
         assert source == "rodalies"
         cls.regional = [t for t in combine(raw, issues) if en_frontera(t)]
 
+    def test_el_horario_del_16_requeria_once_idas_regionales(self):
+        anterior = json.loads((ROOT / "fuentes.json").read_text())["renfe-20261216"]
+        raw, _, issues = read_trains("renfe", ROOT / anterior["archivo"])
+        self.comprobar(combine(raw, issues), (16, 17, 18, 21, 22, 23, 24, 28, 29, 30, 31), 82)
+
     def test_la_vuelta_no_se_duplica(self):
+        self.comprobar(self.national, (16,), 92)
+
+    def comprobar(self, oferta, dias_solo_regional, iguales):
         observations = Counter()
-        new = list(comparar(self.regional, self.national, observations))
+        new = list(comparar(self.regional, oferta, observations))
         self.assertEqual(
             observations,
             {
-                "15900 con ida solo en el regional hasta Cerbère": 11,
+                "15900 con ida solo en el regional hasta Cerbère": len(dias_solo_regional),
                 "15904 tiene distinta hora en 79315": 19,
                 "15916 tiene distinta hora en 79315": 19,
                 "15918 termina en Portbou en un solo horario": 2,
                 "15918 tiene distinta hora en 79316": 28,
-                "R11 con ambas ofertas de ida y tiempos iguales": 82,
+                "R11 con ambas ofertas de ida y tiempos iguales": iguales,
                 "vuelta de la R11 comprobada por las dos paradas, los permisos y las horas": 159,
             },
         )
         self.assertEqual({t.number for t in new}, {"15900", "15918"})
         self.assertEqual(
             {day for t in new if t.number == "15900" for day in t.dates},
-            {date(2026, 12, d) for d in (16, 17, 18, 21, 22, 23, 24, 28, 29, 30, 31)},
+            {date(2026, 12, d) for d in dias_solo_regional},
         )
         self.assertEqual(
             {day for t in new if t.number == "15918" for day in t.dates},

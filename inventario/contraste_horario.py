@@ -15,7 +15,7 @@ import networkx as nx
 from control import FORBIDDEN, dump, table
 from horarios import FRANCE, ROOT
 from itinerarios import ordered
-from programa import commuter, time_fingerprint
+from programa import commuter, oferta_rl3_1917, time_fingerprint
 from red import ALIASES
 
 
@@ -204,12 +204,25 @@ def declared(coverage):
             previous["id"],
         ):
             editions[e["source_id"]] = e
-    return {entry["id"]: entry["sha256"] for entry in editions.values()}
+    result = {entry["id"]: entry["sha256"] for entry in editions.values()}
+    renfe = editions.get("renfe-gtfs-av-ld-md")
+    if renfe and renfe["retrieved_on"] > "2026-12-16":
+        # El visor solo lista la última edición. Para reconocer la anterior
+        # se exige la huella del original registrada independientemente.
+        records = json.loads((ROOT / "fuentes.json").read_text())
+        if (
+            records["renfe"]["sha256"] != renfe["sha256"]
+            or renfe["valid_from"] != records["renfe"]["desde"]
+        ):
+            raise ValueError("Revisar la vigencia de la edición de Renfe")
+        result["renfe-gtfs-av-ld-md-2026-12-16"] = records["renfe-20261216"]["sha256"]
+    return result
 
 
 def load_services(path, latest):
     by_key = defaultdict(list)
     ids = set()
+    source_days = {}
     editions = {}
     issues = Counter()
     for line in path.read_text().splitlines():
@@ -226,6 +239,24 @@ def load_services(path, latest):
         ids.add(key)
         if len(set(obj["días"])) != len(obj["días"]):
             raise ValueError(f"Fechas duplicadas en {key}")
+        whole = obj.get("días_originales")
+        family = "renfe-gtfs-av-ld-md"
+        if edition.startswith(family + "-") and family + "-2026-12-17" in latest:
+            if obj.get("fuente") != family or operator != "renfe":
+                raise ValueError(f"Fuente errónea en el relevo {key}")
+            if edition == family + "-2026-12-16" and not whole:
+                raise ValueError(f"Falta el calendario original {key}")
+            if edition == family + "-2026-12-17" and min(obj["días"]) < "2026-12-17":
+                raise ValueError(f"Edición anticipada {key}")
+        if whole is not None:
+            if len(set(whole)) != len(whole) or not set(obj["días"]) <= set(whole):
+                raise ValueError(f"Calendario original incoherente {key}")
+            if (
+                edition == "renfe-gtfs-av-ld-md-2026-12-16"
+                and "renfe-gtfs-av-ld-md-2026-12-17" in latest
+            ):
+                if [d for d in whole if d < "2026-12-17"] != obj["días"]:
+                    raise ValueError(f"Fechas mal asignadas al relevo {key}")
         if operator == "fgc":
             # La RL2 publica un identificador técnico, no un número de tren.
             # El visor rotula por salida. El cotejo exige los dos identificadores.
@@ -245,7 +276,13 @@ def load_services(path, latest):
         obj["firma"] = time_fingerprint(calls)
         obj["nodos"] = canonical_path(obj["pasos"] or [])
         if obj["producto"].upper() in FORBIDDEN or (
-            operator == "renfe" and commuter(number, sequence)
+            operator == "renfe"
+            and (
+                commuter(number, sequence)
+                or oferta_rl3_1917(
+                    number, sequence, (c[2] if i < 8 else c[1] for i, c in enumerate(calls))
+                )
+            )
         ):
             issues["servicio de Cercanías importado", operator, number, obj["viaje"]] += len(
                 obj["días"]
@@ -255,6 +292,9 @@ def load_services(path, latest):
             raise ValueError(f"Itinerario fuera del calendario {key}")
         variants = {}
         for day in obj["días"]:
+            source = obj.get("fuente")
+            if source and source_days.setdefault((source, day), edition) != edition:
+                raise ValueError(f"Dos ediciones activas de {source} el {day}")
             if (link := missing.get(day)) is not None:
                 if link not in variants:
                     valid = [p for p in (obj["pasos"] or []) if p[0].split(":")[0] != link]
@@ -322,7 +362,7 @@ def reconcile(patterns, imported, network, station_ids, asof):
                 errors = check_run(item, p["paradas"], stops, fingerprints[number, day], segments)
                 problems.update(errors)
                 if not errors:
-                    runs[item["viaje"], number].add(day)
+                    runs[item["viaje"], number, item["edición"]].add(day)
                     matches += 1
         status = "pendiente de comprobar en producción"
         if not dates or max(dates) < asof:
@@ -336,7 +376,7 @@ def reconcile(patterns, imported, network, station_ids, asof):
         elif p["observaciones"]:
             status = "revisar incidencias"
         elif matches:
-            for (service, number), days in runs.items():
+            for (service, number, _edition), days in runs.items():
                 variants.append((key, p["operador"], number, service, sorted(days)))
         results.append(
             (

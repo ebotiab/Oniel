@@ -21,7 +21,7 @@ def read(path: str) -> list[dict[str, str]]:
 
 def estimate() -> None:
     families = read("preparacion-6/familias.tsv")
-    pending = {row["id"] for row in read("revision-19/ejes.tsv") if int(row["coincidencia_m"]) == 0}
+    pending = {row["id"] for row in read("revision-20/ejes.tsv") if int(row["coincidencia_m"]) == 0}
     seen: set[str] = set()
     groups: Counter[str] = Counter()
     for family in families:
@@ -55,6 +55,7 @@ def estimate() -> None:
         "416",
         "418",
         "423",
+        "426",
     )
     dates = [datetime.fromisoformat(rows[key]["verificación_madrid"]) for key in ids]
     minutes = [(b - a).total_seconds() / 60 for a, b in pairwise(dates)]
@@ -87,7 +88,7 @@ def estimate() -> None:
         ("Corredores medios", groups["media"], 55, gross),
         ("Corredores complejos", groups["compleja"], 100, 2 * gross),
         ("Revisiones", 9, cadence, 132),
-        ("Horarios e incidencias", 5, cadence, 132),
+        ("Horarios e incidencias", 4, cadence, 132),
         ("Otros operadores", 3, 100, 2 * gross),
         ("Auditoría", 1, 73, 132),
     ]

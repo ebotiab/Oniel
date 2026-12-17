@@ -37,11 +37,11 @@ def source():
     }
 
 
-def read(rows):
+def read(rows, editions=None):
     with tempfile.TemporaryDirectory() as tmp:
         path = Path(tmp) / "muestra.jsonl"
         path.write_text("".join(json.dumps(x) + "\n" for x in rows))
-        return load_services(path, {"fecha": "hash"})
+        return load_services(path, editions or {"fecha": "hash"})
 
 
 def contrast(rows):
@@ -196,6 +196,41 @@ class Contraste(unittest.TestCase):
         with self.assertRaises(ValueError):
             read([row, row])
 
+    def test_un_viaje_puede_repetirse_si_las_ediciones_se_relevan(self):
+        key = "renfe-gtfs-av-ld-md"
+        a, b = key + "-2026-12-16", key + "-2026-12-17"
+        dates = ["2026-12-16", "2026-12-17"]
+        latest = {a: "hash", b: "nueva"}
+        before = source() | {
+            "edición": a,
+            "fuente": key,
+            "días": dates[:1],
+            "días_originales": dates,
+        }
+        after = source() | {"edición": b, "fuente": key, "sha256": "nueva", "días": dates[1:]}
+        offers, errors = read([before, after], latest)
+        self.assertFalse(errors)
+        self.assertEqual([r["edición"] for d in dates for r in offers["renfe", "12345", d]], [a, b])
+        for invalid in (
+            [before],
+            [before | {"días": dates}, after],
+            [before | {"días_originales": None}, after],
+            [before | {"días_originales": dates[1:]}, after],
+            [before | {"días_originales": dates * 2}, after],
+            [before | {"días_originales": ["2026-12-15", *dates]}, after],
+            [before, after | {"días": dates}],
+            [before, after | {"días": ["2026-12-15"]}],
+            [before, after | {"fuente": "otra"}],
+        ):
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                read(invalid, latest)
+
+    def test_dos_ediciones_de_una_fuente_el_mismo_dia_aunque_cambie_el_tren(self):
+        old = source() | {"fuente": "s"}
+        new = old | {"edición": "fecha2", "viaje": "otro", "número": "45678"}
+        with self.assertRaisesRegex(ValueError, "Dos ediciones"):
+            read([old, new], {"fecha": "hash", "fecha2": "hash"})
+
     def test_la_api_puede_distinguir_dos_descargas_de_un_dia_con_su_huella(self):
         d = {
             "id": "origen-2026-12-16",
@@ -272,6 +307,9 @@ class Contraste(unittest.TestCase):
             ],
         }
         self.assertEqual(verify_trip(detail, s), "coincide")
+        previous = s | {"días_originales": s["días"], "días": s["días"][:1]}
+        self.assertEqual(verify_trip(detail, previous), "coincide")
+        self.assertIn("límites", verify_trip(detail | {"valid_to": "2026-12-18"}, previous))
         detail["stops"][0]["drop_off_type"] = 0
         self.assertIn("permisos", verify_trip(detail, s))
 

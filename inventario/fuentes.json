@@ -30,15 +30,16 @@
     "sha256": "4b200aea56984f06e73b67de87712c8eb9587944dd19ce115cc80ad636dbb0db"
   },
   "renfe": {
-    "archivo": "../backend/data/raw/renfe/google_transit_av_ld_md_2026-12-16.zip",
+    "archivo": "../backend/data/raw/renfe/google_transit_av_ld_md_2026-12-17.zip",
     "autor": "Renfe Viajeros",
     "ficha": "https://data.renfe.com/dataset/horarios-de-alta-velocidad-larga-distancia-y-media-distancia",
     "licencia": "CC BY 4.0",
     "condiciones": "https://creativecommons.org/licenses/by/4.0/",
     "origen": "https://ssl.renfe.com/gtransit/Fichero_AV_LD/google_transit.zip",
-    "descarga": "2026-12-16",
-    "consulta": "2026-12-16",
-    "sha256": "2040fc11060bfd986908a236873c8acfa74e677b193f75f4f9a82d7cc1fc379b"
+    "descarga": "2026-12-17",
+    "consulta": "2026-12-17T01:09:09+01:00",
+    "sha256": "7deeab21910fdd003def6161705eae845727f3648d5777777510d1c5f2f67346",
+    "desde": "2026-12-17"
   },
   "ouigo": {
     "archivo": "../backend/data/raw/ouigo/gtfs_ouigo_2026-11-12.zip",
@@ -255,9 +256,9 @@
   },
   "rl34": {
     "autor": "Generalitat de Catalunya",
-    "uso": "Cuadro de servicios de las líneas RL3 y RL4.",
+    "uso": "Cuadro de servicios de las líneas RL3 y RL4. El Regional 15639 de Renfe coincide en nueve paradas y minutos con el 33541 de la RL3 de Cervera (19.17) a Lleida (20.08). Se clasifica por su servicio pese a la discrepancia de numeración.",
     "origen": "https://rodalies.gencat.cat/web/.content/02_Horaris/horaris/RL3RL4.pdf",
-    "consulta": "2026-12-16T12:29:37+01:00",
+    "consulta": "2026-12-17T01:21:42+01:00",
     "sha256": "9128943cecf9cf5d5ac8c5b1a45a3df452f55735692d42b98b2a8db5badfc3ef",
     "licencia": "Solo consulta. No se redistribuye el documento."
   },
@@ -1275,5 +1276,16 @@
     "sha256": "723607df6853c5b10282d7a0dc7203eca024bafff95e43b9a84fbc83be4bf801",
     "sha256_original": "1893194c90de56ba4162dc19bea0b5546c61031f7f0c371e0732edf172e70ee5",
     "selección": "Hora del fichero y ocho primeras columnas del registro del tren 15032. Se omiten otros trenes y datos meteorológicos."
+  },
+  "renfe-20261216": {
+    "archivo": "../backend/data/raw/renfe/google_transit_av_ld_md_2026-12-16.zip",
+    "autor": "Renfe Viajeros",
+    "ficha": "https://data.renfe.com/dataset/horarios-de-alta-velocidad-larga-distancia-y-media-distancia",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://ssl.renfe.com/gtransit/Fichero_AV_LD/google_transit.zip",
+    "descarga": "2026-12-16",
+    "consulta": "2026-12-16",
+    "sha256": "2040fc11060bfd986908a236873c8acfa74e677b193f75f4f9a82d7cc1fc379b"
   }
 }

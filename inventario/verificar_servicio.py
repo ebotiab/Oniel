@@ -68,7 +68,10 @@ def verify_trip(obj, item):
         != target
     ):
         return "identificación o producto"
-    if (obj["valid_from"], obj["valid_to"]) != (min(item["días"]), max(item["días"])):
+    # Las fechas efectivas se cotejan por viaje y día. La ficha histórica
+    # tiene que dar, además, los extremos sin recortar de la propia edición.
+    original = item.get("días_originales") or item["días"]
+    if (obj["valid_from"], obj["valid_to"]) != (min(original), max(original)):
         return "límites del calendario"
     actual = obj["stops"]
     if len(actual) != len(item["paradas"]):
@@ -252,9 +255,9 @@ def inspect(args):
         matches = compiled[operator, number, selected]
         if len(matches) != 1 or matches[0]["viaje"] != service:
             raise ValueError(f"No se reconoce el viaje de {key}")
-        if (operator, service, key) in seen:
+        if (operator, service, key, matches[0]["edición"]) in seen:
             raise ValueError(f"Viaje repetido de {key}")
-        seen.add((operator, service, key))
+        seen.add((operator, service, key, matches[0]["edición"]))
         if not set(days) <= set(matches[0]["días"]):
             raise ValueError(f"Días sin respaldo para {key}")
         route = f"/api/services/{quote(service, safe='')}?date={selected}"
