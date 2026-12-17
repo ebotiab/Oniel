@@ -124,7 +124,8 @@
         "track_groups": {
           "lav-valladolid-leon": "estandar",
           "venta-de-banos-palencia": "iberico",
-          "palencia-santander": "iberico estandar"
+          "palencia-santander": "iberico estandar",
+          "palencia-leon": "iberico"
         },
         "track_groups_source_id": "adif-tramos-v68",
         "track_groups_checked_on": "2026-12-17"
@@ -175,7 +176,16 @@
         "lat": 42.5951002
       },
       "reference_pk_km": 345.45,
-      "description": "La estación de León, donde acaba la línea de alta velocidad que viene de Valladolid y empieza la de Oviedo y Gijón, por la variante de Pajares. Los trenes de Madrid a Asturias cambian aquí de ancho de vía. De León salen también los trenes de Ponferrada y Galicia, por una línea convencional que no está cargada."
+      "description": "En León terminan las líneas de Palencia por Sahagún y de alta velocidad de Valladolid. Hacia Asturias se puede seguir por el puerto de Pajares o por la variante. De aquí salen también trenes hacia Ponferrada y Galicia.",
+      "details": {
+        "track_groups": {
+          "lav-valladolid-leon": "estandar",
+          "palencia-leon": "iberico",
+          "leon-oviedo-gijon": "iberico estandar"
+        },
+        "track_groups_source_id": "adif-tramos-v68",
+        "track_groups_checked_on": "2026-12-17"
+      }
     }
   ],
   "attribute_sections": [

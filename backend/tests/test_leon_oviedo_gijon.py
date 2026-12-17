@@ -298,7 +298,13 @@ def test_the_filter_takes_every_train_with_two_stops_on_the_line(
     """Entran 141 viajes de Renfe y ninguno de Ouigo. Quedan fuera los de vía estrecha, que de
     esta línea solo tocan Oviedo."""
     assert spec.corridor_filter.min_node_stops == 2
-    assert not spec.corridor_filter.exclude_stop_ids and not spec.route_overrides
+    assert not spec.corridor_filter.exclude_stop_ids
+    (regional,) = spec.route_overrides
+    assert regional.consecutive_stop_ids == ["15015", LEON, "15106"]
+    assert set(regional.stop_mappings) == {"14100"}
+    assert [(v.line, v.node) for v in regional.stop_mappings["14100"].via] == [
+        ("palencia-leon", "leon")
+    ]
     trips = select_trips_for_spec(feed, spec)
     assert len(trips) == 141
     assert Counter(t.product for t in trips) == {

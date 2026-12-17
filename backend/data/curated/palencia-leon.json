@@ -1,0 +1,933 @@
+{
+  "line": {
+    "id": "palencia-leon",
+    "name": "Línea convencional Palencia – León",
+    "short_name": "130",
+    "sort_order": 91,
+    "zone": "castilla-y-leon",
+    "mode": "ferrocarril",
+    "infrastructure_manager": "adif",
+    "gauge_mm": 1668,
+    "electrification": "3 kV CC",
+    "max_speed_kmh": 160,
+    "tracks": 2,
+    "reference_length_km": 122.645,
+    "status": "disponible",
+    "verification_source_id": "adif-declaracion-red-2026-mapas",
+    "description": "Los regionales que van de Madrid a León por Ávila atraviesan Tierra de Campos. Entre Palencia y León paran en Paredes de Nava, Villada y Sahagún. Otros regionales se detienen en las diez estaciones intermedias.\n\nDesde Valladolid se puede seguir por esta línea hasta Asturias. Al salir de León los regionales toman la línea del puerto de Pajares y los trenes de alta velocidad, la variante.",
+    "geometry_source": {
+      "source_id": "adif-tramos-v68",
+      "parts": [
+        {
+          "adif_sections": [
+            "061300030",
+            "061300035",
+            "061300045",
+            "061300050",
+            "061300060",
+            "061300070",
+            "061300080",
+            "061300093",
+            "061300097"
+          ],
+          "from": [
+            -4.5338077,
+            42.0157894
+          ],
+          "source_id": "adif-tramos-v68",
+          "to": [
+            -5.5819434,
+            42.5950619
+          ],
+          "trim": true,
+          "file": "raw/adif/tramos_2026-12-16.geojson.gz"
+        }
+      ]
+    }
+  },
+  "operators": [
+    {
+      "id": "adif",
+      "name": "Adif",
+      "role": "administrador_infraestructura",
+      "source_id": "adif-mapa-red"
+    },
+    {
+      "id": "renfe",
+      "name": "Renfe Viajeros",
+      "role": "operador",
+      "source_id": "renfe-gtfs-av-ld-md"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "palencia",
+      "name": "Palencia",
+      "kind": "estacion",
+      "position": {
+        "lon": -4.5338617,
+        "lat": 42.0157277
+      },
+      "shared": true,
+      "anchor_geometry": true,
+      "reference_pk_km": 0
+    },
+    {
+      "id": "salida-palencia",
+      "name": "Salida de Palencia",
+      "kind": "referencia",
+      "rank": "secundario",
+      "position": {
+        "lon": -4.538531,
+        "lat": 42.0195313
+      },
+      "source_id": "osm-130-sahagun",
+      "description": "Al salir de la estación hacia Grijota la velocidad máxima de la línea pasa de 120 a 160 km/h."
+    },
+    {
+      "id": "grijota",
+      "name": "Grijota",
+      "kind": "estacion",
+      "adif_code": "15001",
+      "position": {
+        "lon": -4.58484497,
+        "lat": 42.04992403
+      },
+      "source_id": "adif-dependencias-sahagun",
+      "description": "Es la primera parada de los regionales que salen de Palencia y paran en todas las estaciones hasta León."
+    },
+    {
+      "id": "becerril",
+      "name": "Becerril",
+      "kind": "estacion",
+      "adif_code": "15003",
+      "position": {
+        "lon": -4.64713239,
+        "lat": 42.10474459
+      },
+      "source_id": "adif-dependencias-sahagun",
+      "description": "Está entre Grijota y Paredes de Nava. Tiene parada el regional que viene de Gijón hacia Valladolid."
+    },
+    {
+      "id": "paredes-de-nava",
+      "name": "Paredes de Nava",
+      "kind": "estacion",
+      "adif_code": "15004",
+      "position": {
+        "lon": -4.69751389,
+        "lat": 42.15069751
+      },
+      "source_id": "adif-dependencias-sahagun",
+      "description": "Aquí paran tanto los regionales de Palencia como los que unen Madrid-Príncipe Pío y León por Ávila."
+    },
+    {
+      "id": "cisneros",
+      "name": "Cisneros",
+      "kind": "estacion",
+      "adif_code": "15006",
+      "position": {
+        "lon": -4.85023346,
+        "lat": 42.19108421
+      },
+      "source_id": "adif-dependencias-sahagun",
+      "description": "Los regionales que unen Palencia y León con parada en todas las estaciones paran aquí. Los de Madrid siguen hasta Villada."
+    },
+    {
+      "id": "villada",
+      "name": "Villada",
+      "kind": "estacion",
+      "adif_code": "15007",
+      "position": {
+        "lon": -4.97055572,
+        "lat": 42.2452072
+      },
+      "source_id": "adif-dependencias-sahagun",
+      "description": "Es una de las tres paradas entre Palencia y León de los regionales de Madrid, junto a Paredes de Nava y Sahagún.",
+      "reference_pk_km": 46
+    },
+    {
+      "id": "grajal",
+      "name": "Grajal",
+      "kind": "estacion",
+      "adif_code": "15008",
+      "position": {
+        "lon": -5.01342108,
+        "lat": 42.32323112
+      },
+      "source_id": "adif-dependencias-sahagun",
+      "description": "Es la primera parada de la provincia de León para los trenes que vienen de Palencia. La siguiente es Sahagún."
+    },
+    {
+      "id": "sahagun",
+      "name": "Sahagún",
+      "kind": "estacion",
+      "adif_code": "15009",
+      "position": {
+        "lon": -5.02265498,
+        "lat": 42.36935242
+      },
+      "source_id": "adif-dependencias-sahagun",
+      "description": "Queda a medio camino entre Palencia y León. Paran los regionales de Madrid por Ávila y los que unen Valladolid y Asturias por el puerto de Pajares.",
+      "reference_pk_km": 61
+    },
+    {
+      "id": "el-burgo-ranero",
+      "name": "El Burgo Ranero",
+      "kind": "estacion",
+      "adif_code": "15012",
+      "position": {
+        "lon": -5.20850321,
+        "lat": 42.42572735
+      },
+      "source_id": "adif-dependencias-sahagun",
+      "description": "Entre Sahagún y Santas Martas, recibe los regionales que recorren toda la línea y los que siguen hacia Asturias."
+    },
+    {
+      "id": "santas-martas",
+      "name": "Santas Martas",
+      "kind": "estacion",
+      "adif_code": "15014",
+      "position": {
+        "lon": -5.38667546,
+        "lat": 42.45997712
+      },
+      "source_id": "adif-dependencias-sahagun",
+      "description": "Los trenes que paran en todas las estaciones entre Palencia y León también se detienen aquí."
+    },
+    {
+      "id": "palanquinos",
+      "name": "Palanquinos",
+      "kind": "estacion",
+      "adif_code": "15015",
+      "position": {
+        "lon": -5.49746427,
+        "lat": 42.46063609
+      },
+      "source_id": "adif-dependencias-sahagun",
+      "description": "Es la última parada de los regionales antes de llegar a León. Los trenes que vienen de Madrid por Ávila pasan sin parar.",
+      "reference_pk_km": 105
+    },
+    {
+      "id": "torneros",
+      "name": "Torneros",
+      "kind": "referencia",
+      "adif_code": "15017",
+      "position": {
+        "lon": -5.55991495,
+        "lat": 42.51727256
+      },
+      "source_id": "adif-dependencias-sahagun",
+      "description": "Punto de la línea convencional a la entrada de León. Los regionales pasan por aquí sin parar.",
+      "reference_pk_km": 113.6,
+      "rank": "secundario"
+    },
+    {
+      "id": "entrada-vilecha",
+      "name": "Acceso por Vilecha",
+      "kind": "referencia",
+      "rank": "secundario",
+      "position": {
+        "lon": -5.5698443,
+        "lat": 42.5373277
+      },
+      "source_id": "osm-130-sahagun",
+      "description": "La velocidad máxima baja a 90 km/h en la entrada a León. Junto a la línea convencional discurre la de alta velocidad."
+    },
+    {
+      "id": "bif-rio-bernesga",
+      "name": "Bif. Río Bernesga",
+      "kind": "bifurcacion",
+      "adif_code": "B1507",
+      "position": {
+        "lon": -5.57579649,
+        "lat": 42.54963493
+      },
+      "source_id": "adif-dependencias-sahagun",
+      "description": "La línea de Palencia se reúne con la vía del cambiador de Vilecha. Desde aquí hasta León queda una vía de ancho ibérico.",
+      "reference_pk_km": 117.4,
+      "rank": "secundario"
+    },
+    {
+      "id": "bif-quintana",
+      "name": "Bif. Quintana",
+      "kind": "bifurcacion",
+      "adif_code": "B1509",
+      "position": {
+        "lon": -5.58045026,
+        "lat": 42.56402592
+      },
+      "source_id": "adif-dependencias-sahagun",
+      "description": "Desde esta bifurcación sale una de las vías que enlazan con la línea de Galicia sin pasar por la estación de León.",
+      "reference_pk_km": 119,
+      "rank": "secundario"
+    },
+    {
+      "id": "bif-clasificacion",
+      "name": "Bif. Clasificación",
+      "kind": "bifurcacion",
+      "adif_code": "B0826",
+      "position": {
+        "lon": -5.57970652,
+        "lat": 42.57852972
+      },
+      "source_id": "adif-dependencias-sahagun",
+      "description": "Aquí se une a la convencional el acceso al cambiador de Clasificación. La línea de alta velocidad sigue por su propia vía hasta León.",
+      "reference_pk_km": 120.6,
+      "rank": "secundario"
+    },
+    {
+      "id": "entrada-leon",
+      "name": "Entrada a León",
+      "kind": "referencia",
+      "rank": "secundario",
+      "position": {
+        "lon": -5.5791272,
+        "lat": 42.5880112
+      },
+      "source_id": "osm-130-sahagun",
+      "description": "Aquí comienza el acceso a los andenes de ancho ibérico de la estación de León."
+    },
+    {
+      "id": "leon",
+      "name": "León",
+      "kind": "estacion",
+      "position": {
+        "lon": -5.5819405,
+        "lat": 42.5951002
+      },
+      "shared": true,
+      "anchor_geometry": true,
+      "reference_pk_km": 122.6
+    }
+  ],
+  "connections": [],
+  "stop_mappings": {
+    "15001": {
+      "node": "grijota"
+    },
+    "15003": {
+      "node": "becerril"
+    },
+    "15004": {
+      "node": "paredes-de-nava"
+    },
+    "15006": {
+      "node": "cisneros"
+    },
+    "15007": {
+      "node": "villada"
+    },
+    "15008": {
+      "node": "grajal"
+    },
+    "15009": {
+      "node": "sahagun"
+    },
+    "15012": {
+      "node": "el-burgo-ranero"
+    },
+    "15014": {
+      "node": "santas-martas"
+    },
+    "15015": {
+      "node": "palanquinos"
+    },
+    "14100": {
+      "node": "palencia"
+    },
+    "15100": {
+      "node": "leon"
+    },
+    "10000": {
+      "exits": [
+        "palencia"
+      ],
+      "via": [
+        {
+          "line": "venta-de-banos-palencia",
+          "node": "palencia"
+        },
+        {
+          "line": "valladolid-burgos",
+          "node": "venta-de-banos"
+        },
+        {
+          "line": "madrid-avila-valladolid",
+          "node": "valladolid-campo-grande"
+        },
+        {
+          "line": "enlace-principe-pio-pinar",
+          "node": "pinar-de-las-rozas"
+        }
+      ]
+    },
+    "10200": {
+      "exits": [
+        "palencia"
+      ],
+      "via": [
+        {
+          "line": "venta-de-banos-palencia",
+          "node": "palencia"
+        },
+        {
+          "line": "valladolid-burgos",
+          "node": "venta-de-banos"
+        },
+        {
+          "line": "madrid-avila-valladolid",
+          "node": "valladolid-campo-grande"
+        }
+      ]
+    },
+    "10203": {
+      "exits": [
+        "palencia"
+      ],
+      "via": [
+        {
+          "line": "venta-de-banos-palencia",
+          "node": "palencia"
+        },
+        {
+          "line": "valladolid-burgos",
+          "node": "venta-de-banos"
+        },
+        {
+          "line": "madrid-avila-valladolid",
+          "node": "valladolid-campo-grande"
+        }
+      ]
+    },
+    "10204": {
+      "exits": [
+        "palencia"
+      ],
+      "via": [
+        {
+          "line": "venta-de-banos-palencia",
+          "node": "palencia"
+        },
+        {
+          "line": "valladolid-burgos",
+          "node": "venta-de-banos"
+        },
+        {
+          "line": "madrid-avila-valladolid",
+          "node": "valladolid-campo-grande"
+        }
+      ]
+    },
+    "10205": {
+      "exits": [
+        "palencia"
+      ],
+      "via": [
+        {
+          "line": "venta-de-banos-palencia",
+          "node": "palencia"
+        },
+        {
+          "line": "valladolid-burgos",
+          "node": "venta-de-banos"
+        },
+        {
+          "line": "madrid-avila-valladolid",
+          "node": "valladolid-campo-grande"
+        }
+      ]
+    },
+    "10206": {
+      "exits": [
+        "palencia"
+      ],
+      "via": [
+        {
+          "line": "venta-de-banos-palencia",
+          "node": "palencia"
+        },
+        {
+          "line": "valladolid-burgos",
+          "node": "venta-de-banos"
+        },
+        {
+          "line": "madrid-avila-valladolid",
+          "node": "valladolid-campo-grande"
+        }
+      ]
+    },
+    "10207": {
+      "exits": [
+        "palencia"
+      ],
+      "via": [
+        {
+          "line": "venta-de-banos-palencia",
+          "node": "palencia"
+        },
+        {
+          "line": "valladolid-burgos",
+          "node": "venta-de-banos"
+        },
+        {
+          "line": "madrid-avila-valladolid",
+          "node": "valladolid-campo-grande"
+        }
+      ]
+    },
+    "10208": {
+      "exits": [
+        "palencia"
+      ],
+      "via": [
+        {
+          "line": "venta-de-banos-palencia",
+          "node": "palencia"
+        },
+        {
+          "line": "valladolid-burgos",
+          "node": "venta-de-banos"
+        },
+        {
+          "line": "madrid-avila-valladolid",
+          "node": "valladolid-campo-grande"
+        }
+      ]
+    },
+    "10300": {
+      "exits": [
+        "palencia"
+      ],
+      "via": [
+        {
+          "line": "venta-de-banos-palencia",
+          "node": "palencia"
+        },
+        {
+          "line": "valladolid-burgos",
+          "node": "venta-de-banos"
+        },
+        {
+          "line": "madrid-avila-valladolid",
+          "node": "valladolid-campo-grande"
+        }
+      ]
+    },
+    "10400": {
+      "exits": [
+        "palencia"
+      ],
+      "via": [
+        {
+          "line": "venta-de-banos-palencia",
+          "node": "palencia"
+        },
+        {
+          "line": "valladolid-burgos",
+          "node": "venta-de-banos"
+        },
+        {
+          "line": "madrid-avila-valladolid",
+          "node": "valladolid-campo-grande"
+        }
+      ]
+    },
+    "10409": {
+      "exits": [
+        "palencia"
+      ],
+      "via": [
+        {
+          "line": "venta-de-banos-palencia",
+          "node": "palencia"
+        },
+        {
+          "line": "valladolid-burgos",
+          "node": "venta-de-banos"
+        },
+        {
+          "line": "madrid-avila-valladolid",
+          "node": "valladolid-campo-grande"
+        }
+      ]
+    },
+    "10500": {
+      "exits": [
+        "palencia"
+      ],
+      "via": [
+        {
+          "line": "venta-de-banos-palencia",
+          "node": "palencia"
+        },
+        {
+          "line": "valladolid-burgos",
+          "node": "venta-de-banos"
+        },
+        {
+          "line": "madrid-avila-valladolid",
+          "node": "valladolid-campo-grande"
+        }
+      ]
+    },
+    "10600": {
+      "exits": [
+        "palencia"
+      ],
+      "via": [
+        {
+          "line": "venta-de-banos-palencia",
+          "node": "palencia"
+        },
+        {
+          "line": "valladolid-burgos",
+          "node": "venta-de-banos"
+        }
+      ]
+    },
+    "10602": {
+      "exits": [
+        "palencia"
+      ],
+      "via": [
+        {
+          "line": "venta-de-banos-palencia",
+          "node": "palencia"
+        },
+        {
+          "line": "valladolid-burgos",
+          "node": "venta-de-banos"
+        }
+      ]
+    },
+    "10603": {
+      "exits": [
+        "palencia"
+      ],
+      "via": [
+        {
+          "line": "venta-de-banos-palencia",
+          "node": "palencia"
+        },
+        {
+          "line": "valladolid-burgos",
+          "node": "venta-de-banos"
+        }
+      ]
+    },
+    "10604": {
+      "exits": [
+        "palencia"
+      ],
+      "via": [
+        {
+          "line": "venta-de-banos-palencia",
+          "node": "palencia"
+        },
+        {
+          "line": "valladolid-burgos",
+          "node": "venta-de-banos"
+        }
+      ]
+    },
+    "10605": {
+      "exits": [
+        "palencia"
+      ],
+      "via": [
+        {
+          "line": "venta-de-banos-palencia",
+          "node": "palencia"
+        },
+        {
+          "line": "valladolid-burgos",
+          "node": "venta-de-banos"
+        }
+      ]
+    },
+    "10610": {
+      "exits": [
+        "palencia"
+      ],
+      "via": [
+        {
+          "line": "venta-de-banos-palencia",
+          "node": "palencia"
+        },
+        {
+          "line": "valladolid-burgos",
+          "node": "venta-de-banos"
+        }
+      ]
+    },
+    "11000": {
+      "exits": [
+        "palencia"
+      ],
+      "via": [
+        {
+          "line": "venta-de-banos-palencia",
+          "node": "palencia"
+        }
+      ]
+    },
+    "15106": {
+      "exits": [
+        "leon"
+      ]
+    },
+    "15108": {
+      "exits": [
+        "leon"
+      ]
+    },
+    "15109": {
+      "exits": [
+        "leon"
+      ]
+    },
+    "15112": {
+      "exits": [
+        "leon"
+      ]
+    },
+    "15113": {
+      "exits": [
+        "leon"
+      ]
+    },
+    "15116": {
+      "exits": [
+        "leon"
+      ]
+    },
+    "15118": {
+      "exits": [
+        "leon"
+      ]
+    },
+    "15120": {
+      "exits": [
+        "leon"
+      ]
+    },
+    "15122": {
+      "exits": [
+        "leon"
+      ]
+    },
+    "15200": {
+      "exits": [
+        "leon"
+      ]
+    },
+    "15203": {
+      "exits": [
+        "leon"
+      ]
+    },
+    "15211": {
+      "exits": [
+        "leon"
+      ]
+    },
+    "15218": {
+      "exits": [
+        "leon"
+      ]
+    },
+    "15401": {
+      "exits": [
+        "leon"
+      ]
+    },
+    "15410": {
+      "exits": [
+        "leon"
+      ]
+    },
+    "20002": {
+      "exits": [
+        "leon"
+      ]
+    },
+    "20005": {
+      "exits": [
+        "leon"
+      ]
+    },
+    "20006": {
+      "exits": [
+        "leon"
+      ]
+    },
+    "20007": {
+      "exits": [
+        "leon"
+      ]
+    },
+    "20008": {
+      "exits": [
+        "leon"
+      ]
+    },
+    "20100": {
+      "exits": [
+        "leon"
+      ]
+    },
+    "20102": {
+      "exits": [
+        "leon"
+      ]
+    },
+    "20103": {
+      "exits": [
+        "leon"
+      ]
+    },
+    "20104": {
+      "exits": [
+        "leon"
+      ]
+    },
+    "20106": {
+      "exits": [
+        "leon"
+      ]
+    },
+    "20111": {
+      "exits": [
+        "leon"
+      ]
+    },
+    "20113": {
+      "exits": [
+        "leon"
+      ]
+    },
+    "20200": {
+      "exits": [
+        "leon"
+      ]
+    }
+  },
+  "corridor_filter": {
+    "min_node_stops": 2,
+    "any_of_stop_ids": [
+      "15001",
+      "15003",
+      "15004",
+      "15006",
+      "15007",
+      "15008",
+      "15009",
+      "15012",
+      "15014",
+      "15015"
+    ],
+    "description": "Los regionales que paran entre Palencia y León por Sahagún recorren la línea 130. Se incluyen los de Madrid por Ávila y los de Valladolid hacia Asturias o desde Galicia. Los trenes sin paradas entre Palencia y León se contrastan con los de la línea de alta velocidad."
+  },
+  "attribute_sections": [
+    {
+      "attribute": "gauge",
+      "from_node": "palencia",
+      "to_node": "leon",
+      "value": "iberico",
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-17",
+      "note": "Ancho ibérico según los tramos de la edición V68."
+    },
+    {
+      "attribute": "electrification",
+      "from_node": "palencia",
+      "to_node": "leon",
+      "value": "3 kV CC",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Mapa 3. Electrificación a 3.000 V en corriente continua."
+    },
+    {
+      "attribute": "mando",
+      "from_node": "palencia",
+      "to_node": "leon",
+      "value": "ctc",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Mapa 4. Control de tráfico centralizado."
+    },
+    {
+      "attribute": "proteccion_tren",
+      "from_node": "palencia",
+      "to_node": "leon",
+      "value": "asfa",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Mapa 4. ASFA convencional."
+    },
+    {
+      "attribute": "tracks",
+      "from_node": "palencia",
+      "to_node": "bif-rio-bernesga",
+      "value": 2,
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-17",
+      "note": "Los seis tramos 061300030 a 061300070 son de vía doble. El mapa 4 indica BAB con control centralizado."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "palencia",
+      "to_node": "bif-rio-bernesga",
+      "value": "bab",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Mapa 4. Bloqueo automático de vías banalizadas."
+    },
+    {
+      "attribute": "tracks",
+      "from_node": "bif-rio-bernesga",
+      "to_node": "leon",
+      "value": 1,
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-17",
+      "note": "Las tres secciones 061300080, 061300093 y 061300097 son de vía única hasta León. La línea de alta velocidad que corre a su lado usa otro ancho."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "bif-rio-bernesga",
+      "to_node": "leon",
+      "value": "bau",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Mapa 4. Bloqueo automático en vía única."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "palencia",
+      "to_node": "salida-palencia",
+      "value": 120,
+      "source_id": "osm-130-sahagun",
+      "checked_on": "2026-12-17",
+      "note": "La vía 759190046 sale de Palencia con un límite de 120 km/h."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "salida-palencia",
+      "to_node": "entrada-vilecha",
+      "value": 160,
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Mapa 3. Velocidad máxima de la línea convencional. Las vías de OpenStreetMap cambian de límite al salir de Palencia y en Vilecha."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "entrada-vilecha",
+      "to_node": "entrada-leon",
+      "value": 90,
+      "source_id": "osm-130-sahagun",
+      "checked_on": "2026-12-17",
+      "note": "De la vía 1139021445 a la 229985979 la entrada por Vilecha lleva un límite de 90 km/h."
+    }
+  ],
+  "route_overrides": []
+}

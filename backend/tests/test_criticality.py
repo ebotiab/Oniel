@@ -411,6 +411,7 @@ def test_snapshot_alternatives_add_up_with_the_counts_of_each_line(
         "valladolid-burgos",
         "venta-de-banos-palencia",
         "ramal-magaz",
+        "palencia-leon",
     ]
     coverage = _read("coverage.json")
     assert str(exported.date) == coverage["reference_date"]
@@ -527,7 +528,7 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     # la vía de Casetas sí admite trenes que pasan por el cambiador.
     # La línea convencional ofrece otro camino entre Valladolid y Burgos.
     # En los ramales de Palencia el rodeo depende de la parada anterior y de la siguiente.
-    assert (len(none), len(without)) == (213, 445)
+    assert (len(none), len(without)) == (209, 438)
     # La convencional ofrece un camino físico desde Calatayud, con el corte
     # del Jalón documentado. Los autobuses no son circulaciones por esa vía.
     jalon = [s for s in exported.segments if s.segment_id.startswith("guadalajara-casetas:")]
@@ -765,9 +766,9 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
         *([(70, 51)] * 5),
     ]
     # De Chamartín a Pinar los doce pueden pasar por el Pasillo Verde.
-    # De Pinar a Ávila quedan tres servicios con otro camino.
+    # De Pinar a Ávila quedan siete con otro camino, cuatro más por León.
     assert [(s.trains, s.without_alternative) for s in convencional[:-6]] == (
-        [(12, 0)] * 4 + [(43, 40)] * 4 + [(36, 33)] * 12
+        [(12, 0)] * 4 + [(43, 36)] * 4 + [(36, 29)] * 12
     )
     # desde que Albacete está unida a Madrid por dos caminos, el convencional por Alcázar de San
     # Juan y el de alta velocidad por Cuenca, cada uno es el otro camino del otro: los 13 trenes
@@ -916,31 +917,40 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     assert (shared.trains, shared.without_alternative) == (41 + 34, 34)
     # De la alta velocidad de Barcelona solo quedan los tres tramos de Camp de Tarragona a
     # Barcelona-Sants, fuera del anillo, con sus 108 trenes
-    # En Valladolid no se cambia de ancho en los andenes. Trece de los 81
-    # trenes que llegan desde la bifurcación Medina no tienen otro camino.
+    # En Valladolid no se cambia de ancho en los andenes. Con la convencional de León,
+    # los 81 trenes que llegan desde la bifurcación Medina tienen otro camino físico.
     valladolid = [s for s in exported.segments if s.segment_id.startswith(f"{LAV_VALLADOLID}:")]
     assert [(s.trains, s.without_alternative) for s in valladolid] == [
         (122, 13),
         (122, 13),
-        (111, 15),
-        (111, 15),
-        (81, 13),
+        (111, 2),
+        (111, 2),
+        (81, 0),
     ]
     # y la de Valladolid a León, que la continúa: 51 trenes hasta la bifurcación Venta de Baños,
     # donde salen los 18 de Burgos; 35 de la bifurcación Cerrato a Palencia, con los 2 que llegan
     # de Burgos, y 26 de Palencia a León
     leon = [s for s in exported.segments if s.segment_id.startswith(f"{LAV_LEON}:")]
     assert [(s.trains, s.without_alternative) for s in leon] == [
-        (51, 19),
-        (51, 19),
-        (33, 17),
-        (35, 26),
-        (26, 26),
-        (26, 26),
-        (26, 26),
-        (26, 26),
+        (51, 2),
+        (51, 2),
+        (33, 0),
+        (35, 0),
+        (26, 0),
+        (26, 0),
+        (26, 0),
+        (26, 0),
     ]
     assert all(set(s.by_operator) == {"renfe"} for s in leon)
+    # De Palencia a León la LAV y la línea de Sahagún se ofrecen como caminos
+    # físicos alternativos. El cálculo no promete un cambio de ancho en estación.
+    sahagun = [s for s in exported.segments if s.segment_id.startswith("palencia-leon:")]
+    assert [(s.trains, s.without_alternative) for s in sahagun] == [(8, 0)] * 18
+    par = next(
+        g for g in sahagun[0].groups if g.from_node_id == "palencia" and g.to_node_id == "leon"
+    )
+    assert par.trains == 2 and par.alternative is not None
+    assert par.alternative.line_ids == [LAV_LEON]
     # tampoco en la alta velocidad de Barcelona, que solo comparte con las demás la cabecera de
     # Madrid; los tres de Camp de Tarragona a Barcelona-Sants, que solo tenía ella, tienen otro
     # desde que está la línea de Tarragona a Barcelona por la costa
