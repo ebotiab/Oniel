@@ -10005,8 +10005,8 @@
       "license": "ODbL 1.0",
       "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
       "retrieved_on": "2026-11-19",
-      "coverage": "Trazado de la línea entera, de la estación de Palencia a la de Santander; velocidad máxima por tramo.",
-      "notes": "Descargada por la API de OpenStreetMap (api.openstreetmap.org, relation/4220975/full.json) el 19 de noviembre de 2026. Es una relación de servicio (route=train, «Línea Palencia-Santander», ref=160) y no de infraestructura, pero recorre la línea entera de una pieza, con sus 287 vías en orden, de Palencia a Santander; no se encontró una relación de infraestructura que pase por Frómista. Todas sus vías llevan gauge=1668, electrified=contact_line y voltage=3000; maxspeed en todas menos una, de 80 a 155 km/h; passenger_lines solo en dos.",
+      "coverage": "Línea 160 desde Palencia hasta la entrada de Santander y velocidades de las vías.",
+      "notes": "Descargada por la API de OpenStreetMap (api.openstreetmap.org, relation/4220975/full.json) el 19 de noviembre de 2026. Es una relación de servicio (route=train, «Línea Palencia-Santander», ref=160) y no de infraestructura, pero enlaza de una pieza Palencia y la entrada de Santander con sus 287 vías en orden; no se encontró una relación de infraestructura que pase por Frómista. Todas sus vías llevan gauge=1668, electrified=contact_line y voltage=3000; maxspeed en todas menos una, de 80 a 155 km/h; passenger_lines solo en dos.",
       "file": "raw/osm/relation_4220975_linea_160_palencia_santander_2026-11-19.json"
     },
     {
@@ -10018,7 +10018,7 @@
       "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
       "retrieved_on": "2026-11-19",
       "coverage": "Coordenadas de las estaciones de la línea, de Monzón de Campos a Santander.",
-      "notes": "Nodos, vías y relaciones con railway=station, halt, junction, service_station o yard del recuadro 42,0–43,48 N × 4,6–3,78 O, pedidos el 19 de noviembre de 2026 al servidor de Overpass overpass-api.de con out center, porque algunas estaciones están dibujadas como áreas. El recuadro trae también las estaciones de vía estrecha de Cantabria, que no se usan. Los nodos no llevan los códigos de Adif: las estaciones se identifican por el nombre con las paradas del GTFS de Renfe. Maliaño es un área y se usa su centro. La relación de la línea acaba a la entrada de la estación de Santander, unos 400 m antes de los andenes; la estación se sitúa en el punto de parada de OSM (nodo 13330330553), que está en la vía que sigue hasta las toperas (vía 1453569321, guardada en raw/osm/via_entrada_santander_2026-11-19.json), y el trazado no incluye esos 400 m.",
+      "notes": "Nodos, vías y relaciones con railway=station, halt, junction, service_station o yard del recuadro 42,0–43,48 N × 4,6–3,78 O, pedidos el 19 de noviembre de 2026 al servidor de Overpass overpass-api.de con out center, porque algunas estaciones están dibujadas como áreas. El recuadro trae también las estaciones de vía estrecha de Cantabria, que no se usan. Los nodos no llevan los códigos de Adif: las estaciones se identifican por el nombre con las paradas del GTFS de Renfe. Maliaño es un área y se usa su centro. La relación de la línea acaba a la entrada de la estación de Santander, unos 400 m antes de los andenes; la estación se sitúa en el punto de parada de OSM (nodo 13330330553), que está en la vía que sigue hasta las toperas (vía 1453569321, guardada en raw/osm/via_entrada_santander_2026-11-19.json), y el trazado se completa con la versión del 17 de diciembre de esa vía hasta el mismo punto de parada.",
       "file": "raw/osm/instalaciones_palencia_santander_2026-11-19.json"
     },
     {
@@ -11934,6 +11934,18 @@
       "retrieved_on": "2026-12-17",
       "coverage": "Accesos a la estación de Palencia y ramal de Magaz. La doble vía convencional se reduce a una en Palencia-Arroyo de Villalobón y la del ramal, en Villamuriel de Cerrato.",
       "notes": "Se consulta la descripción de las líneas existentes. Las propuestas de modificación del estudio quedan fuera."
+    },
+    {
+      "id": "osm-anden-santander-1453569321",
+      "name": "Vía de acceso a la parada de Santander en ancho ibérico",
+      "url": "https://api.openstreetmap.org/api/0.6/way/1453569321/full.json",
+      "publisher": "Colaboradores de OpenStreetMap",
+      "license": "ODbL 1.0",
+      "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "retrieved_on": "2026-12-17",
+      "coverage": "Desde el nodo 33638059 al punto de parada 13330330553.",
+      "notes": "Vía 1453569321 de ancho ibérico. No se prolonga hasta la topera y se dejan fuera las vías de ancho métrico. La velocidad etiquetada en la vía no es la de llegada a la estación.",
+      "file": "raw/osm/via_1453569321_santander_2026-12-17.json"
     }
   ]
 }

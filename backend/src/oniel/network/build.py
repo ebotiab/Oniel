@@ -175,6 +175,7 @@ def trace_osm_relation(
     end: Coord,
     *,
     way_ref: str | None = None,
+    way_id: int | None = None,
 ) -> ChainedLine:
     """Camino más corto por las vías de una relación OSM entre dos puntos.
 
@@ -185,6 +186,20 @@ def trace_osm_relation(
     if relation_id is not None:
         members, nodes = _relation_ways(raw, relation_id)
         what = f"la relación {relation_id}"
+    elif way_id is not None:
+        what = f"la vía {way_id}"
+        members = [
+            r
+            for r in raw["elements"]
+            if r["type"] == "way"
+            and r["id"] == way_id
+            and r.get("tags", {}).get("railway") == "rail"
+        ]
+        if len(members) != 1:
+            raise ValueError(f"No se identifica {what} de forma unívoca")
+        nodes = {r["id"]: (r["lon"], r["lat"]) for r in raw["elements"] if r["type"] == "node"}
+        if not set(members[0]["nodes"]) <= nodes.keys():
+            raise ValueError(f"Faltan nodos de {what}")
     else:
         assert way_ref is not None
         members, nodes = _ref_ways(raw, way_ref)
@@ -476,7 +491,12 @@ def build_line_geometry(spec: NetworkSpec, data_dir: Path) -> ChainedLine:
                 continue
             raw = json.loads((data_dir / part.file).read_text(encoding="utf-8"))
             traced = trace_osm_relation(
-                raw, part.relation_id, part.from_point, part.to_point, way_ref=part.way_ref
+                raw,
+                part.relation_id,
+                part.from_point,
+                part.to_point,
+                way_ref=part.way_ref,
+                way_id=part.way_id,
             )
             if part.trim:
                 traced = _trimmed(traced, part.from_point, part.to_point)
