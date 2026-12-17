@@ -5,7 +5,7 @@ import { TimetableNotice } from './TimetableNotice'
 import { AtlasLink } from '../app/AtlasLink'
 import { capasDe } from '../app/annotationLayers'
 import type { Selection } from '../app/state'
-import { formatDate, formatDayShort, formatKm, gaugeLabel, listaEs, sinVigencia } from '../app/state'
+import { formatDate, formatDayShort, formatLength, gaugeLabel, listaEs, sinVigencia } from '../app/state'
 import { fuentesDelTramo } from '../app/fuentes'
 import { PieFuente, Plegable } from './Plegable'
 import { ClaveEsquema } from './ClaveEsquema'
@@ -45,7 +45,7 @@ export function LineOverview({ notice, network, coverage, detail, lineId, onShow
   const numero = line.short_name
   const ancho = gaugeLabel(line.gauge_mm).replace(/^ancho /, '') + (line.gauge_mm ? ` (${line.gauge_mm.toLocaleString('es-ES', { useGrouping: 'always' })} mm)` : '')
   // Lo que entiende cualquiera, a la vista; el ancho, la electrificación y el número de línea, en el detalle.
-  const ficha = [`${formatKm(line.length_km)} km`, line.max_speed_kmh ? `hasta ${line.max_speed_kmh} km/h` : null].filter((d): d is string => Boolean(d))
+  const ficha = [`${formatLength(line.length_km)}`, line.max_speed_kmh ? `hasta ${line.max_speed_kmh} km/h` : null].filter((d): d is string => Boolean(d))
   // En el móvil la cabecera no lleva la frase de entrada: la descripción entera va en el detalle.
   const parrafos = compact ? [entrada, ...resto].filter((p): p is string => Boolean(p)) : resto
   const cuts = annotations.filter((a) => a.line_id === line.id && a.segment_ids.length > 0)

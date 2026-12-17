@@ -6,7 +6,7 @@ import type { ClosureResult, ClosureStatus, InterruptionOut, Operator, RouteLeg,
 import { TimetableNotice } from './TimetableNotice'
 import { formatDateLong, mainSourceLabel } from '../app/annotations'
 import type { Franja } from '../app/meta'
-import { horarioIncompleto, formatKm, shortStop, todayIso } from '../app/state'
+import { horarioIncompleto, formatLength, shortStop, todayIso } from '../app/state'
 import { StatusBadge } from './KindBadge'
 import { StationClosureLinks } from './StationClosureLinks'
 import { STATUS } from './labels'
@@ -103,7 +103,7 @@ function TimedSimulation({ segment, operators, referenceDate, feedStart, feedEnd
         ← Volver al tramo
       </button>
       <p className="sobre">
-        <Termino id="cierre-hipotetico">Cierre hipotético</Termino> · {formatKm(segment.length_km)} km
+        <Termino id="cierre-hipotetico">Cierre hipotético</Termino> · {formatLength(segment.length_km)}
       </p>
       <h2 id="sim-titulo" className="titulo">
         {segment.from_name} – {segment.to_name}
@@ -188,10 +188,10 @@ function TimedSimulation({ segment, operators, referenceDate, feedStart, feedEnd
                     : a.legs?.[0] && !a.legs[0].line_id
                       ? 'el escenario añade un enlace esbozado'
                       : `existe otra línea: ${lowerFirst(a.line_name)}${a.via.length ? `, por ${a.via.join(', ')}` : ''}`}
-                  . Son {formatKm(a.length_km)} km frente a {formatKm(a.closed_line_length_km)} km por la línea cerrada
+                  . Son {formatLength(a.length_km)} frente a {formatLength(a.closed_line_length_km)} por la línea cerrada
                   {a.single_track_km > 0 && (
                     <>
-                      , con {formatKm(a.single_track_km)} km de <Termino id="via-unica">vía única</Termino>
+                      , con {formatLength(a.single_track_km)} de <Termino id="via-unica">vía única</Termino>
                     </>
                   )}
                   . Oniel no reasigna los trenes afectados; solo señala que la alternativa existe.
