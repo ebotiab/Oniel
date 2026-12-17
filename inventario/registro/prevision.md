@@ -1,8 +1,8 @@
 # Tiempo de las entregas y alcance de la previsión
 
-## Corte del 17 de diciembre de 2026 a las 01:57 en Madrid
+## Corte del 17 de diciembre de 2026 a las 03:05 en Madrid
 
-Para el trabajo identificado, si se pueden agrupar las entregas previstas, la estimación provisional es **de 55 a 153 horas naturales**, aproximadamente del **19 al 23 de diciembre** si se mantiene la actividad seguida y se dispone de las fuentes. La confianza es baja. No hay fecha de cierre nacional. Faltan, entre otros datos, horarios reutilizables para Ouigo desde el 13/12. También siguen abiertos el contraste de los regionales autonómicos, los accesos paralelos, los horarios de frontera y la conciliación de la red métrica.
+Para el trabajo identificado, si se pueden agrupar las entregas previstas, la estimación provisional es **de 54 a 151 horas naturales**, aproximadamente del **19 al 23 de diciembre** si se mantiene la actividad seguida y se dispone de las fuentes. La confianza es baja. No hay fecha de cierre nacional. Faltan, entre otros datos, horarios reutilizables para Ouigo desde el 13/12. También siguen abiertos el contraste de los regionales autonómicos, los accesos paralelos, los horarios de frontera y la conciliación de la red métrica.
 
 ### Muestra
 
@@ -12,19 +12,19 @@ Para el trabajo identificado, si se pueden agrupar las entregas previstas, la es
 
 ### Hipótesis de trabajo
 
-Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se cruzan los [ejes sin correspondencia](revision-19/ejes.tsv) y las [familias de recorridos](preparacion-6/familias.tsv). Se comprueba que cada eje pendiente aparezca una sola vez. La suma incluye el proceso de revisión, asignación, preparación, pruebas, CI, despliegue y verificación. Es un intervalo de planificación. No es un intervalo estadístico ni una fecha de cierre garantizada.
+Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se cruzan los [ejes sin correspondencia](revision-20/ejes.tsv) y las [familias de recorridos](preparacion-6/familias.tsv). Se comprueba que cada eje pendiente aparezca una sola vez. La suma incluye el proceso de revisión, asignación, preparación, pruebas, CI, despliegue y verificación. Es un intervalo de planificación. No es un intervalo estadístico ni una fecha de cierre garantizada.
 
 | Trabajo pendiente | Unidades | Minutos por unidad | Base de cálculo |
 |---|---:|---:|---|
 | Ramales y accesos con hasta tres tramos | 7 | 42–135 | Turno de datos y tiempo desde la primera investigación del doble ramal #395 |
 | Corredores con 4 a 20 tramos | 14 | 55–135 | Intervalo con repetición de CI de #389 y preparación completa de #395 |
 | Más de 20 tramos, otros gestores, fronteras, cambios de ancho o geometría pendiente | 13 | 100–270 | Desde #343 hasta dos trabajos con el tiempo total de #395 |
-| Revisiones de lo publicado, por zonas | 9 | 41–132 | Mediana de los doce últimos intervalos de datos y tiempo de #366 sin solapar |
-| Calendarios, desvíos y reaperturas | 5 | 41–132 | #348, #394, #396, #415 y #422 |
+| Revisiones de lo publicado, por zonas | 9 | 42–132 | Mediana de los trece últimos intervalos de datos y tiempo de #366 sin solapar |
+| Calendarios, desvíos y reaperturas | 4 | 42–132 | #348, #394, #396 y #415 |
 | Contraste y carga autonómica adicional | 3 | 100–270 | #367, #375 y #376 |
 | Auditoría final y repetición del contraste | 1 | 73–132 | Prueba del conjunto y comprobación de producción |
 
-En total son 3.311–9.135 minutos. El cálculo anterior descontaba únicamente las pruebas y la espera hasta el despliegue. Ahora se cuentan trabajos completos por familia y se mide la cadencia con preparación simultánea. No se vuelve a descontar el tiempo de CI, las pruebas o el ahorro del exportador. La parte baja exige una preparación adelantada y que los recorridos afines puedan compartir controles. Para los casos complejos sin muestra nueva se mantiene un mínimo de 100 minutos. En el extremo alto se reservan dos ciclos completos y puede ser necesario dividir algún grupo. Si aparecen servicios, discrepancias o accesos nuevos se recalculará su efecto.
+En total son 3.283–9.003 minutos. El cálculo anterior descontaba únicamente las pruebas y la espera hasta el despliegue. Ahora se cuentan trabajos completos por familia y se mide la cadencia con preparación simultánea. No se vuelve a descontar el tiempo de CI, las pruebas o el ahorro del exportador. La parte baja exige una preparación adelantada y que los recorridos afines puedan compartir controles. Para los casos complejos sin muestra nueva se mantiene un mínimo de 100 minutos. En el extremo alto se reservan dos ciclos completos y puede ser necesario dividir algún grupo. Si aparecen servicios, discrepancias o accesos nuevos se recalculará su efecto.
 
 ### Entregas compartidas
 
@@ -118,3 +118,9 @@ El [ensayo de 91 consultas](5b20cc1/README.md) dio las mismas respuestas con men
 Se detectó el cambio el 17/12 a las 01:09:09. El turno de #422 empezó a las 01:58:18, la [PR #426](https://github.com/ebotiab/Oniel/pull/426) se abrió a las 02:20:58 y se fusionó a las 02:45:43. La [comprobación del visor](47d53cc/visor.json) terminó a las 02:55:04, 105 min 55 s desde la descarga y 56 min 46 s de turno. De los 34 min 06 s desde la apertura, 24 min 45 s corresponden al CI y la fusión, con una repetición para contrastar las cifras de diciembre y de enero. Los [781 contrastes de horarios](47d53cc/servicios.json) acabaron a las 02:56:28, en paralelo con la preparación de #394.
 
 Hay 31 entregas verificadas, 24 ciclos de servidor con una mediana de 19 min 18,5 s desde la apertura y 13 intervalos consecutivos de datos con mediana de 42 min 13 s. Entre las comprobaciones de #423 y #426 pasaron 57 min 16 s. Quedan cuatro grupos de horarios e incidencias en esta estimación. La proyección para el trabajo identificado es de 54 a 151 horas naturales, del 19 al 23 de diciembre. Confianza baja. La siguiente revisión medirá el efecto de preparar en paralelo #394 y #415. El acceso al relevo de Ouigo sigue sin fecha.
+
+### Encuadre del comparador en el móvil
+
+La [PR #427](https://github.com/ebotiab/Oniel/pull/427) comenzó a la 01:57:48. Se abrió a las 02:48:34, se fusionó a las 02:59:39 y se comprobó en [escritorio y móvil](98137cf/margenes.json) a las 03:05:28. Transcurrieron 67 min 40 s desde el comienzo y 16 min 54 s desde la apertura. Es la entrega 32, simultánea a las pruebas de #394. Se repitió el control al distinguir la vista con panel abierto, en la que la escala se oculta, de la vista con panel plegado, en la que reaparece.
+
+Los dos puntos quedan dentro del mapa y el nombre de Barcelona-Sants cabe en ambas direcciones. La prioridad entre rótulos sigue pendiente en [#429](https://github.com/ebotiab/Oniel/issues/429). En la vista de móvil con el panel abierto, el texto de Camp de Tarragona puede impedir que se dibuje el de Sant Vicenç. Se conserva la previsión de 54 a 151 horas. El cambio solo afecta al visor y no se añade a los intervalos entre entregas de datos.
