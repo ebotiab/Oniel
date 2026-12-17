@@ -388,10 +388,62 @@ class Infraestructura(unittest.TestCase):
                 "60000",
                 "92102",
                 "B4043",
+                "14114",
             }
         )
         cls.axes = corridors(cls.network)
         cls.rules = read_rules()
+
+    def test_el_04193_sale_de_la_084_hacia_la_164_sin_ocultar_las_paralelas(self):
+        # Se conserva la hora de cabecera de Renfe separada de la hora de descarga.
+        # Durante la maniobra hay puntos próximos a dos vías y otro fuera del margen.
+        muestras = {
+            fila[2][-6:]: fila[4:]
+            for fila in positions(self.network)
+            if fila[3] == "0419312026-12-17" and fila[2].startswith("posiciones-2026-12-17_203")
+        }
+        for clave, tramo, otros in (
+            ("203201", "110840010", ""),
+            ("203449", "111580010", "110840020"),
+            ("203625", "111580010", "110840020"),
+            ("203801", "011640006", ""),
+        ):
+            estado, via, distancia, paralela = muestras[clave]
+            self.assertEqual((estado, via, paralela), ("posición", tramo, otros))
+            self.assertLess(distancia, 1)
+        self.assertEqual(muestras["203713"], ("fuera del margen", "", "", ""))
+
+    def test_los_enlaces_de_cerrato_se_miden_entre_agujas(self):
+        vias = self.network.sections
+        soto = vias["111700010"]
+        estandar = vias["111580010"]
+        iberico = vias["011560010"]
+        self.assertEqual((soto.origin, soto.destination), ("aguja-170", "aguja-170-este"))
+        self.assertEqual(soto.length, 4388)
+        self.assertEqual((estandar.origin, estandar.destination), ("aguja-158", "08201"))
+        self.assertEqual((iberico.origin, iberico.destination), ("08201", "B1401"))
+        self.assertNotEqual(estandar.gauge, iberico.gauge)
+        self.assertEqual(estandar.path.coords[-1], iberico.path.coords[0])
+        self.assertTrue(1320 < estandar.path.length < 1340)
+        self.assertTrue(410 < iberico.path.length < 430)
+        self.assertNotEqual(iberico.path, vias["011640003"].path)
+
+    def test_santander_por_venta_de_banos_y_por_el_cambiador(self):
+        for escala in (True, False):
+            via = ("11000",) if escala else ()
+            ida = ("10600", *via, "14100", "14114", "14202", "14213", "14223")
+            for paradas in (ida, ida[::-1]):
+                pasos, estado = itinerary(self.axes, self.rules, "MD", paradas, "renfe", "")
+                self.assertEqual(estado, "asignado")
+                self.assertEqual(
+                    (pasos[0].origin, pasos[-1].destination), (paradas[0], paradas[-1])
+                )
+                puntos = [p.origin for p in pasos]
+                self.assertEqual("11000" in puntos, escala)
+                self.assertEqual(puntos.count("08201"), int(not escala))
+                self.assertEqual(puntos.count("B1401"), int(not escala))
+                self.assertEqual(puntos.count("A1500"), 1)
+                self.assertNotIn("aguja-170-este", puntos)
 
     def test_valladolid_miranda_se_separa_por_numero_en_ambos_sentidos(self):
         normal = ("10600", "11014", "11200")

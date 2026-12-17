@@ -22,6 +22,7 @@ from shapely import LineString, Point
 from shapely.ops import substring
 
 from accesos import cadiz_stop, city_stop
+from cerrato import BURGOS, RAMAL, SOTO, approach
 from horarios import ROOT, rows
 from pertus import perthus
 from portbou import approaches, metres
@@ -207,12 +208,32 @@ class Network:
             )
         )
         girona(checked_path(records, "ign-girona", base), project(lines["120500290"]))
+        changed.update(
+            approach(
+                lambda name: checked_path(records, name, base),
+                lambda key: project(lines[key]),
+                self.points,
+                via,
+                TO_GRID,
+            )
+        )
+        self.names[SOTO] = "Aguja de Soto de Cerrato"
+        self.names[BURGOS] = "Bifurcación Soto de Cerrato, lado de Burgos"
+        self.names[RAMAL] = "Aguja del cambiador de Villamuriel"
         for key, r in lines.items():
             p = r["properties"]
             a, b = p["DEPORIGEN"], p["DEPDESTINO"]
             path = changed[key] if key in changed else project(r)
             if p["COD_ESTADO"] != "EX" or a == b or a not in deps or b not in deps:
                 raise ValueError(f"Tramo incoherente {key}")
+            if key in {"111580010", "111700010"}:
+                if a != "B0817":
+                    raise ValueError(f"Revisar dependencia de Cerrato en {key}")
+                a = RAMAL if key == "111580010" else SOTO
+                if key == "111700010":
+                    if b != "B0815":
+                        raise ValueError("Revisar extremo de la 170")
+                    b = BURGOS
             if Point(path.coords[0]).distance(self.points[a]) > Point(path.coords[-1]).distance(
                 self.points[a]
             ):
@@ -236,6 +257,14 @@ class Network:
                 path,
                 p["COD_TIPO_R"],
             )
+            if key == "111700010":
+                # Solo la plataforma entre las dos agujas. V68 sigue al este
+                # sobre la 080 y al oeste sobre la 084.
+                section = replace(section, length=round(path.length))
+            if key == "111580010":
+                # V68 extiende la geometría hasta B1401 y el origen cae
+                # en el tramo común de la 084. Medir solo la rama UIC.
+                section = replace(section, length=round(path.length))
             if key == "045220030":
                 # V68 termina en el fondo de la estación. La parada de viajeros
                 # está antes. Conservar todo el catálogo, incluido el sobrante.
