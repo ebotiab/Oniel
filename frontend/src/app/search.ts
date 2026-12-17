@@ -146,7 +146,9 @@ export function search(index: SearchEntry[], raw: string, limit = 8): SearchHit[
       a.score - b.score ||
       a.hit.entry.weight - b.hit.entry.weight ||
       TYPE_ORDER[a.hit.entry.target.type] - TYPE_ORDER[b.hit.entry.target.type] ||
-      a.hit.entry.name.localeCompare(b.hit.entry.name, 'es'),
+      // El guion de «Valladolid-Campo Grande» y el espacio de «Valladolid Universidad»
+      // separan palabras por igual al ordenar por el nombre de la estación.
+      a.hit.entry.name.localeCompare(b.hit.entry.name, 'es', { ignorePunctuation: true }),
   )
   return hits.slice(0, limit).map((h) => h.hit)
 }

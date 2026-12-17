@@ -312,8 +312,14 @@ test.describe('Comparador de recorridos: la vista', () => {
   test('los recorridos se nombran por ciudades y estaciones, nunca por bifurcaciones', async ({ page }) => {
     await page.goto('/recorridos/madrid-chamartin/bilbao-abando')
     const titulos = page.locator('.recorrido-titulo')
-    await expect(titulos.filter({ hasText: /^Por Segovia$/ })).toBeVisible()
-    await expect(titulos.filter({ hasText: /^Por Ávila$/ })).toBeVisible()
+    // Las dos alternativas por Medina y Valladolid ya no necesitan llegar a Ávila.
+    await expect(titulos).toHaveCount(3)
+    await expect(titulos.nth(0)).toHaveText('Por Segovia, Burgos y Miranda de Ebro y la alta velocidad')
+    await expect(titulos.nth(1)).toHaveText('Por Campillo y Medina del Campo')
+    await expect(titulos.nth(2)).toHaveText('Por el ramal de Magaz')
+    await expect(titulos.nth(0)).toBeVisible()
+    await expect(titulos.nth(1)).toBeVisible()
+    await expect(titulos.nth(2)).toBeVisible()
     for (const ruta of ['/recorridos/caceres/madrid-puerta-de-atocha', '/recorridos/valencia-joaquin-sorolla/barcelona-sants', '/recorridos/merida/sevilla-santa-justa']) {
       await page.goto(ruta)
       await expect(page.getByTestId('recorrido').first()).toBeVisible()
@@ -334,10 +340,14 @@ test.describe('Comparador de recorridos: la vista', () => {
     await expect(page.getByTestId('recorridos-trenes-fuera')).toHaveCount(0)
   })
 
-  test('de Madrid-Puerta de Atocha a Bilbao hay recorrido, aunque encadene seis líneas', async ({ page }) => {
-    // eran siete hasta que se cargó el túnel de Atocha a Chamartín, que cuenta como parte de la línea de Sevilla
+  test('de Madrid-Puerta de Atocha a Bilbao el recorrido más corto encadena cinco líneas', async ({ page }) => {
+    // El Pasillo Verde, la convencional por Ávila, Valladolid–Burgos, Burgos–Vitoria hasta Miranda y Miranda–Bilbao.
     await page.goto('/recorridos/madrid-puerta-de-atocha/bilbao-abando')
-    await expect(page.getByTestId('recorrido').first()).toContainText('Recorre seis líneas')
+    const corto = page.getByTestId('recorrido').first()
+    await expect(corto.locator('.recorrido-titulo')).toHaveText('Por Ávila, Burgos y Miranda de Ebro')
+    await expect(corto).toContainText('Recorre cinco líneas')
+    await expect(corto).toContainText('569,6 km')
+    await expect(corto).toContainText('Madrid-Príncipe Pío')
     await expect(page.getByTestId('comparador')).not.toContainText('No hay ningún recorrido')
   })
 
