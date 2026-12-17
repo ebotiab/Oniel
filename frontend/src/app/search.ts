@@ -146,9 +146,9 @@ export function search(index: SearchEntry[], raw: string, limit = 8): SearchHit[
       a.score - b.score ||
       a.hit.entry.weight - b.hit.entry.weight ||
       TYPE_ORDER[a.hit.entry.target.type] - TYPE_ORDER[b.hit.entry.target.type] ||
-      // El guion de «Valladolid-Campo Grande» y el espacio de «Valladolid Universidad»
-      // separan palabras por igual al ordenar por el nombre de la estación.
-      a.hit.entry.name.localeCompare(b.hit.entry.name, 'es', { ignorePunctuation: true }),
+      // El índice trata los guiones como espacios. Al conservar esa separación,
+      // «Cuenca-Fernando Zóbel» precede a «Cuencabuena» y Campo Grande a Universidad.
+      a.hit.entry.text.localeCompare(b.hit.entry.text, 'es'),
   )
   return hits.slice(0, limit).map((h) => h.hit)
 }
