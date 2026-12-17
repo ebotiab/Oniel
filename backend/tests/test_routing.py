@@ -121,6 +121,51 @@ def test_dos_caminos_que_confluyen_solo_comprueban_una_vez_la_salida_compartida(
 
 
 @pytest.mark.parametrize("reverse", [False, True])
+@pytest.mark.parametrize("changes", [None, 1])
+def test_las_salidas_obligadas_conservan_los_desvios_validos(
+    monkeypatch: pytest.MonkeyPatch, reverse: bool, changes: int | None
+) -> None:
+    from itertools import product
+
+    from oniel.routing import graph as routing
+
+    # Tres decisiones de cuatro ramales. Para salir del lazo en H habría
+    # que volver a H. En cambio, llegar a H por otra rama sí da un camino.
+    points = "AHKZ"
+    pairs = [
+        (a, b, f"{i}-{j}", str(j % 2))
+        for i, (a, b) in enumerate(zip(points[:-1], points[1:], strict=True))
+        for j in range(4)
+    ]
+    edges = tuple(
+        Edge(x + y, line, x, y, 1, None, None)
+        for a, b, mid, line in pairs
+        for x, y in [(a, mid), (mid, b)]
+    ) + tuple(Edge(a + b, "0", a, b, 1, None, None) for a, b in ("HB", "BC", "CH", "BD", "DC"))
+    nodes = {n: GraphNode(n, n, "estacion", "principal") for e in edges for n in (e.a, e.b)}
+    g = Graph(nodes, edges, {}, {})
+    origin, goal = ("Z", "A") if reverse else ("A", "Z")
+    expected = []
+    for x, y, z in product(range(4), repeat=3):
+        if changes is not None and x % 2 != y % 2 and y % 2 != z % 2:
+            continue
+        path = ["A", f"0-{x}", "H", f"1-{y}", "K", f"2-{z}", "Z"]
+        expected.append(list(reversed(path)) if reverse else path)
+    calls = 0
+    original = routing._passages
+
+    def track(*args: Any, **kwargs: Any) -> Any:
+        nonlocal calls
+        calls += 1
+        return original(*args, **kwargs)
+
+    monkeypatch.setattr(routing, "_passages", track)
+    paths = _walk(g, origin, lambda n: n == goal, lambda n: True, lambda e: True, changes)
+    assert sorted([[origin, *(n for _, n in steps)] for steps in paths]) == sorted(expected)
+    assert calls == 1
+
+
+@pytest.mark.parametrize("reverse", [False, True])
 @pytest.mark.parametrize("ratio", [None, 1.0, 2.0, 100.0])
 def test_el_recuento_compacto_coincide_con_la_enumeracion_completa(
     reverse: bool,
