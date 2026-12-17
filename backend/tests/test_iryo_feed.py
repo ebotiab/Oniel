@@ -102,6 +102,8 @@ def test_a_feed_that_counts_stops_from_zero_is_read_like_the_others(iryo_feed: G
             "departure_s": 37440,
             "seq": seq,
             "first_seq": 0,
+            "first_board": 0,
+            "last_alight": 1,
             "last_seq": 1,
             "pickup_type": pickup,
             "drop_off_type": drop,
