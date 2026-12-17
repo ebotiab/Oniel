@@ -1,0 +1,222 @@
+{
+  "commit": "da5a306e6f481df4c3725e3932056d8991bc8f5b",
+  "consultado": "2026-12-17T00:56:34.789Z",
+  "checks": [
+    {
+      "date": "2026-12-11",
+      "comun": [],
+      "acceso": [],
+      "costa": 77
+    },
+    {
+      "date": "2026-12-15",
+      "comun": [
+        "15032",
+        "15035",
+        "17050",
+        "17056",
+        "17501",
+        "17505",
+        "18093",
+        "18096"
+      ],
+      "acceso": [
+        "17050",
+        "18096"
+      ],
+      "costa": 0
+    },
+    {
+      "date": "2026-12-16",
+      "comun": [
+        "15032",
+        "15035",
+        "17050",
+        "17056",
+        "17501",
+        "17505",
+        "18093",
+        "18096"
+      ],
+      "acceso": [
+        "17050",
+        "17056",
+        "18096"
+      ],
+      "costa": 0
+    },
+    {
+      "date": "2026-12-17",
+      "comun": [
+        "15032",
+        "15035",
+        "17050",
+        "17056",
+        "17501",
+        "17505",
+        "18093",
+        "18096"
+      ],
+      "acceso": [],
+      "costa": 0
+    },
+    {
+      "date": "2026-12-18",
+      "comun": [
+        "15032",
+        "15035",
+        "17050",
+        "17056",
+        "17501",
+        "17505",
+        "18093",
+        "18096"
+      ],
+      "acceso": [],
+      "costa": 0
+    },
+    {
+      "date": "2026-12-19",
+      "comun": [
+        "15032",
+        "15035",
+        "17050",
+        "17056",
+        "17501",
+        "17505",
+        "18093",
+        "18096"
+      ],
+      "acceso": [],
+      "costa": 0
+    },
+    {
+      "date": "2026-12-20",
+      "comun": [
+        "15032",
+        "15035",
+        "17050",
+        "17056",
+        "17501",
+        "17505",
+        "18093",
+        "18096"
+      ],
+      "acceso": [],
+      "costa": 0
+    },
+    {
+      "date": "2026-12-21",
+      "comun": [
+        "15032",
+        "15035",
+        "17050",
+        "17056",
+        "17501",
+        "17505",
+        "18093",
+        "18096"
+      ],
+      "acceso": [],
+      "costa": 0
+    },
+    {
+      "date": "2026-12-22",
+      "comun": [],
+      "acceso": [],
+      "costa": 75
+    }
+  ],
+  "cierres": [
+    {
+      "date": "2026-12-16",
+      "start": "00:00",
+      "end": "23:59",
+      "segment_id": "sant-vicenc-vilafranca:martorell-central:castellbisbal",
+      "afectados": [
+        "1503212026-12-15",
+        "1503512026-12-15",
+        "1705012026-12-15",
+        "1705612026-12-15",
+        "1750112026-12-15",
+        "1750512026-12-15",
+        "1809312026-12-15",
+        "1809612026-12-15@2026-12-16"
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "start": "16:00",
+      "end": "00:55",
+      "segment_id": "hospitalet-sants:l-hospitalet-de-llobregat:barcelona-sants",
+      "afectados": [
+        "1705012026-12-15",
+        "1705612026-12-15",
+        "1809612026-12-15@2026-12-16"
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "start": "00:00",
+      "end": "23:59",
+      "segment_id": "sant-vicenc-vilafranca:martorell-central:castellbisbal",
+      "afectados": [
+        "1503212026-12-15",
+        "1503512026-12-15",
+        "1705012026-12-15",
+        "1705612026-12-15",
+        "1750112026-12-15",
+        "1750512026-12-15",
+        "1809312026-12-15",
+        "1809612026-12-15@2026-12-16"
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "start": "16:00",
+      "end": "00:55",
+      "segment_id": "hospitalet-sants:l-hospitalet-de-llobregat:barcelona-sants",
+      "afectados": []
+    }
+  ],
+  "routes": [
+    {
+      "from": "sant-vicenc-de-calders",
+      "to": "barcelona-sants",
+      "caminos": [
+        [
+          "tarragona-barcelona:sant-vicenc-de-calders:vilanova-i-la-geltru",
+          "tarragona-barcelona:vilanova-i-la-geltru:barcelona-sants"
+        ],
+        [
+          "sant-vicenc-vilafranca:sant-vicenc-de-calders:vilafranca-del-penedes-convencional",
+          "sant-vicenc-vilafranca:vilafranca-del-penedes-convencional:martorell-central",
+          "sant-vicenc-vilafranca:martorell-central:castellbisbal",
+          "sant-vicenc-vilafranca:castellbisbal:castellbisbal-agujas-rubi",
+          "sant-vicenc-vilafranca:castellbisbal-agujas-rubi:castellbisbal-agujas-molins",
+          "sant-vicenc-vilafranca:castellbisbal-agujas-molins:l-hospitalet-de-llobregat",
+          "hospitalet-sants:l-hospitalet-de-llobregat:barcelona-sants"
+        ]
+      ]
+    },
+    {
+      "from": "barcelona-sants",
+      "to": "sant-vicenc-de-calders",
+      "caminos": [
+        [
+          "tarragona-barcelona:vilanova-i-la-geltru:barcelona-sants",
+          "tarragona-barcelona:sant-vicenc-de-calders:vilanova-i-la-geltru"
+        ],
+        [
+          "hospitalet-sants:l-hospitalet-de-llobregat:barcelona-sants",
+          "sant-vicenc-vilafranca:castellbisbal-agujas-molins:l-hospitalet-de-llobregat",
+          "sant-vicenc-vilafranca:castellbisbal-agujas-rubi:castellbisbal-agujas-molins",
+          "sant-vicenc-vilafranca:castellbisbal:castellbisbal-agujas-rubi",
+          "sant-vicenc-vilafranca:martorell-central:castellbisbal",
+          "sant-vicenc-vilafranca:vilafranca-del-penedes-convencional:martorell-central",
+          "sant-vicenc-vilafranca:sant-vicenc-de-calders:vilafranca-del-penedes-convencional"
+        ]
+      ]
+    }
+  ]
+}

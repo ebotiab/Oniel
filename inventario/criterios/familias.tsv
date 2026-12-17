@@ -2,7 +2,7 @@ familia	ejes	control
 Tarragona. Ramales de los regionales del litoral	620 630	R16 y R17. Separar RT2 y autobuses, comprobar el enlace con la línea de la costa en L’Aldea y Tarragona. #385
 Portbou. Los dos accesos a la frontera	270-fr 677000	Separar anchos, andenes, R11 y TER. #368
 Barcelona. Regionales por el centro	200-centre	Passeig de Gràcia ya figura en la 270. Revisar la coincidencia del túnel y Estació de França.
-Vilafranca	240	Confirmar los dos accesos de Sants con posiciones y avisos. #365
+Vilafranca	240 276-sants	Confirmar los dos accesos de Sants con posiciones y avisos. #365
 Lleida. Regionales por Valls y Reus	200-valls 230	Separar el transbordo por carretera en La Plana y comprobar R13 y R14.
 Lleida. La Pobla de Segur	206	Enlazar a FGC sin duplicar la 206 de Adif. Excluir RL1. #381
 Badajoz. Elvas	508	Verificar frontera y horarios de CP. #362

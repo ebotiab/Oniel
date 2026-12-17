@@ -1,0 +1,147 @@
+{
+  "commit": "da5a306e6f481df4c3725e3932056d8991bc8f5b",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-17T01:55:28+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-17T00:56:34.907Z",
+    "fin": "2026-12-17T00:57:16.703Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1826,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/sant-vicenc-vilafranca",
+        "identificador": "esquema",
+        "t": 1113,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/hospitalet-sants:l-hospitalet-de-llobregat:barcelona-sants",
+        "identificador": "detalle-tramo",
+        "t": 2182,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/sant-vicenc-de-calders/barcelona-sants",
+        "identificador": "recorridos-resumen",
+        "t": 2453,
+        "width": 1440,
+        "scroll": 1440,
+        "pendientes": [
+          "Regional 15032 · 11:20 → 12:49 · itinerario pendiente de confirmar",
+          "Regional 17050 · 16:20 → 17:51 · itinerario pendiente de confirmar",
+          "Regional 17056 · 20:50 → 22:21 · itinerario pendiente de confirmar",
+          "Regional 18096 · 22:51 → 00:01 (+1) · itinerario pendiente de confirmar"
+        ]
+      },
+      {
+        "ruta": "/recorridos/barcelona-sants/sant-vicenc-de-calders",
+        "identificador": "recorridos-resumen",
+        "t": 7389,
+        "width": 1440,
+        "scroll": 1440,
+        "pendientes": [
+          "Regional 17501 · 09:01 → 10:30 · itinerario pendiente de confirmar",
+          "Regional 18093 · 09:31 → 11:00 · itinerario pendiente de confirmar",
+          "Regional 17505 · 16:01 → 17:30 · itinerario pendiente de confirmar",
+          "Regional 15035 · 17:31 → 18:58 · itinerario pendiente de confirmar"
+        ]
+      },
+      {
+        "ruta": "/tramo/sant-vicenc-vilafranca:martorell-central:castellbisbal/cierre/2026-12-18/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 6229,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "tiles.openfreemap.org net::ERR_ABORTED": 3
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 68
+  },
+  "movil": {
+    "inicio": "2026-12-17T00:57:16.798Z",
+    "fin": "2026-12-17T00:57:48.827Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1257,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/sant-vicenc-vilafranca",
+        "identificador": "esquema",
+        "t": 1031,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/hospitalet-sants:l-hospitalet-de-llobregat:barcelona-sants",
+        "identificador": "detalle-tramo",
+        "t": 3881,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/sant-vicenc-de-calders/barcelona-sants",
+        "identificador": "recorridos-resumen",
+        "t": 3711,
+        "width": 412,
+        "scroll": 412,
+        "pendientes": [
+          "Regional 15032 · 11:20 → 12:49 · itinerario pendiente de confirmar",
+          "Regional 17050 · 16:20 → 17:51 · itinerario pendiente de confirmar",
+          "Regional 17056 · 20:50 → 22:21 · itinerario pendiente de confirmar",
+          "Regional 18096 · 22:51 → 00:01 (+1) · itinerario pendiente de confirmar"
+        ]
+      },
+      {
+        "ruta": "/recorridos/barcelona-sants/sant-vicenc-de-calders",
+        "identificador": "recorridos-resumen",
+        "t": 3521,
+        "width": 412,
+        "scroll": 412,
+        "pendientes": [
+          "Regional 17501 · 09:01 → 10:30 · itinerario pendiente de confirmar",
+          "Regional 18093 · 09:31 → 11:00 · itinerario pendiente de confirmar",
+          "Regional 17505 · 16:01 → 17:30 · itinerario pendiente de confirmar",
+          "Regional 15035 · 17:31 → 18:58 · itinerario pendiente de confirmar"
+        ]
+      },
+      {
+        "ruta": "/tramo/sant-vicenc-vilafranca:martorell-central:castellbisbal/cierre/2026-12-18/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 4320,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "tiles.openfreemap.org net::ERR_ABORTED": 2
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 55
+  }
+}

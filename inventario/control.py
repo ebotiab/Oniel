@@ -27,6 +27,7 @@ from itinerarios import itinerary, read_rules
 from posiciones import positions, supported
 from programa import INITIAL_DATE, dates_as_ranges, patterns
 from red import ALIASES, TO_GRID, Network, checked_path
+from vilafranca import diversion, passages
 
 CATEGORIES = ("AV", "MD", "total")
 FORBIDDEN = {
@@ -83,11 +84,14 @@ def origin_data(asof, output, downloads=None):
     if len(services) != len({p.key for p in services}):
         raise ValueError("Patrones de servicio duplicados")
     g = Network.read(calls)
+    observations = tuple(positions(g))
+    confirmed = passages(observations)
+    by_date = []
     table(
         output,
         "observaciones",
         "consulta cabecera fuente viaje estado tramo distancia_m otros_a_10_m",
-        positions(g),
+        observations,
     )
     axes = corridors(g)
     rules = read_rules()
@@ -105,6 +109,15 @@ def origin_data(asof, output, downloads=None):
         if not supported(p):
             legs, reason = (), "desvío fuera del periodo o de los trenes confirmados"
         current = any(d >= asof for d in p.dates)
+        if p.via == "Vilafranca":
+            common, access, records, resolved = diversion(p, axes, rules, confirmed)
+            by_date.extend(records)
+            for portion in (common, access):
+                if any(row[2] >= asof and (portion == common or row[5]) for row in records):
+                    for leg in portion:
+                        parts[leg.part.key].add(("MD", 1 if leg.origin == leg.part.a else -1))
+            if resolved:
+                legs, reason = resolved, "asignado"
         scope = scope_for(p.group, legs)
         expected[p.key] = {
             "operador": p.operator,
@@ -137,6 +150,11 @@ def origin_data(asof, output, downloads=None):
         "línea referencia_legal km_publicados tramos_gestor metros_gestor ejes partes_con_viajes revisión",
         compare_catalogue(g, members, parts),
     )
+    if len({(r[1], r[2]) for r in by_date}) != len(by_date):
+        raise ValueError("Tren y fecha repetidos en el paso por Vilafranca")
+    if set(confirmed) - {(r[1], r[2], r[3]) for r in by_date}:
+        raise ValueError("Observación de L’Hospitalet sin viaje y sentido correspondientes")
+    table(output, "vilafranca", "patrón número salida desde común acceso fuentes", sorted(by_date))
     dump(output, "patrones", expected)
     dump(output, "calendarios", sources)
     table(

@@ -291,18 +291,15 @@ def parallel_rules(sections, same_ends, links):
     return rules
 
 
-def sants_platform(entry, previous, start):
-    """Solo el trozo del andén entre el origen de Adif y la parada de la vía 13."""
+def platform(entry, previous, start, incoming, outgoing, coords, limit):
+    """Solo el trozo de vía común entre el origen de Adif y la parada del andén."""
     if not entry or not previous:
         return None
-    incoming = "tarragona-barcelona:vilanova-i-la-geltru:barcelona-sants"
-    outgoing = "barcelona-girona-portbou:barcelona-sants:barcelona-passeig-de-gracia"
     a = segment_lines(previous).get(incoming)
     b = segment_lines(entry).get(outgoing)
     if a is None or b is None:
         return None
-    # Nodo de parada 1305698373 en las relaciones de la R11 y la R16.
-    stop = Point(TO_GRID(2.1406683, 41.3788044))
+    stop = Point(TO_GRID(*coords))
     if (
         Point(a.coords[-1]).distance(stop) > 1
         or Point(b.coords[0]).distance(stop) > 1
@@ -310,9 +307,36 @@ def sants_platform(entry, previous, start):
     ):
         return None
     projected = a.project(start)
-    if a.distance(start) > 40 or not 0 < a.length - projected < 60:
+    if a.distance(start) > 40 or not 0 < a.length - projected < limit:
         return None
     return incoming, substring(a, projected, a.length)
+
+
+def sants_platform(entry, previous, start):
+    # Nodo de parada 1305698373 en las relaciones de la R11 y la R16.
+    return platform(
+        entry,
+        previous,
+        start,
+        "tarragona-barcelona:vilanova-i-la-geltru:barcelona-sants",
+        "barcelona-girona-portbou:barcelona-sants:barcelona-passeig-de-gracia",
+        (2.1406683, 41.3788044),
+        60,
+    )
+
+
+def calders_platform(entry, previous, start):
+    # La proyección de la parada de Sant Vicenç sobre la R16 queda 93 m
+    # después del origen de la 240 de Adif. Exigir geometrías contiguas.
+    return platform(
+        entry,
+        previous,
+        start,
+        "tarragona-barcelona:torredembarra:sant-vicenc-de-calders",
+        "sant-vicenc-vilafranca:sant-vicenc-de-calders:vilafranca-del-penedes-convencional",
+        (1.525808924972836, 41.18601696499857),
+        95,
+    )
 
 
 def contrast(axes, manifest, links, identified=None, pairs=None, sections=None):
@@ -329,18 +353,23 @@ def contrast(axes, manifest, links, identified=None, pairs=None, sections=None):
         for step in axis.steps:
             part = step.part
             local = geo
-            if part.section.key == "022000570" and not part.start and local is not None:
-                # La referencia de Adif cae antes de la parada en el sentido de França.
+            platforms = {
+                "022000570": (sants_platform, "barcelona-girona-portbou"),
+                "022400010": (calders_platform, "sant-vicenc-vilafranca"),
+            }
+            if part.section.key in platforms and not part.start and local is not None:
+                # La referencia de Adif cae antes del nodo de parada.
                 # No se extiende el umbral ni se crea una vía entre extremos inconexos.
-                platform = sants_platform(
-                    manifest.get("lines/barcelona-girona-portbou.json"),
+                check, exit_line = platforms[part.section.key]
+                common = check(
+                    manifest.get(f"lines/{exit_line}.json"),
                     manifest.get("lines/tarragona-barcelona.json"),
                     Point(part.geometry.coords[0]),
                 )
-                if platform:
+                if common:
                     local = LineGeometry(
                         [manifest[f"lines/{line}.json"] for line in lines],
-                        continuation=platform,
+                        continuation=common,
                     )
             reference = pinned.get(part.section.key)
             if reference:

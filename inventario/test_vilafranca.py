@@ -1,0 +1,111 @@
+"""El acceso a Sants se comprueba por fecha y sentido, incluido el paso de medianoche."""
+
+import tempfile
+import unittest
+from collections import Counter
+from datetime import date
+from pathlib import Path
+
+from shapely import Point
+
+from cotejo import calders_platform
+from ejes import corridors, read_table
+from horarios import combine, inputs
+from itinerarios import read_rules
+from posiciones import positions
+from programa import CASTELLDEFELS, DIVERTED, Pattern, periods, rail_portion
+from r16 import corregir
+from red import TO_GRID, Network
+from test_sants import sample
+from vilafranca import diversion, passages
+
+
+class Vilafranca(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        codes = {s for rec in read_table("ejes") for s in rec["secuencia"].split()[::2]}
+        files = inputs()
+        _, (raw, stations, issues) = next(files)
+        _, (regional, _, _) = next(files)
+        trains = corregir(combine(raw, issues), regional, issues)
+        cls.cases = {}
+        for t in trains:
+            if t.number not in DIVERTED:
+                continue
+            for train in periods(t):
+                seq, notes = rail_portion(train, stations)
+                if not any(n.startswith("desvío por Vilafranca") for n in notes):
+                    continue
+                p = cls.cases.setdefault(seq, Pattern("renfe", "MD", seq, "Vilafranca"))
+                p.add(train, notes)
+        codes.update(code for seq in cls.cases for code in seq)
+        model = Network.read(
+            codes | {"37200", "37700", "04040", "78400", "71801", "60000", "92102", "B4043"}
+        )
+        cls.axes = corridors(model)
+        cls.rules = read_rules()
+        cls.observations = tuple(positions(model))
+        cls.confirmed = passages(cls.observations)
+
+    def test_cuatro_por_sentido_y_dia_sin_atribuir_los_dos_accesos(self):
+        days = Counter()
+        approved = set()
+        pending = set()
+        full = []
+        for p in self.cases.values():
+            legs, access, records, complete = diversion(p, self.axes, self.rules, self.confirmed)
+            self.assertEqual(sum(leg.part.length for leg in legs), 70979)
+            self.assertEqual(sum(leg.part.length for leg in access), 3964)
+            self.assertEqual(len(legs), 12)
+            self.assertEqual(len(access), 1)
+            if complete:
+                full.append(p)
+                self.assertIn(access[0], complete)
+            for _, train, day, station, common, line, sources in records:
+                self.assertEqual(common, "240")
+                self.assertEqual(line, "276" if sources else "")
+                days[day, station] += 1
+                (approved if sources else pending).add((train, day))
+        self.assertEqual(days, {(d, s): 4 for d in CASTELLDEFELS for s in ("71600", "71801")})
+        self.assertEqual((len(approved), len(pending)), (5, 51))
+        self.assertTrue(approved.isdisjoint(pending))
+        self.assertEqual(approved | pending, {(n, d) for n in DIVERTED for d in CASTELLDEFELS})
+        self.assertIn(("18096", date(2026, 12, 16)), approved)
+        self.assertIn(("18096", date(2026, 12, 17)), pending)
+        self.assertEqual(len(full), 1)
+        self.assertEqual(full[0].dates, {date(2026, 12, 15)})
+
+    def test_no_prolonga_la_observacion_a_la_salida_siguiente(self):
+        header = "número\tsalida\tdesde\tfuente\n"
+        entry = "18096\t2026-12-16\t71600\tposiciones-2026-12-17_0011\n"
+        with tempfile.TemporaryDirectory() as tmp:
+            directory = Path(tmp)
+            (directory / "criterios").mkdir()
+            f = directory / "criterios" / "pasos-hospitalet.tsv"
+            for text in (
+                entry * 2,
+                entry.replace("2026-12-16", "2026-12-17"),
+                entry.replace("2026-12-16", "2026-12-22"),
+                entry.replace("_0011", "_0010"),
+            ):
+                f.write_text(header + text)
+                with self.assertRaises(ValueError):
+                    passages(self.observations, directory)
+
+    def test_no_descuenta_el_mismo_anden_dos_veces(self):
+        first = (1.5246987, 41.1859748)
+        stop = (1.525809, 41.186017)
+        arrival = "tarragona-barcelona:torredembarra:sant-vicenc-de-calders"
+        departure = (
+            "sant-vicenc-vilafranca:sant-vicenc-de-calders:vilafranca-del-penedes-convencional"
+        )
+        origin = Point(TO_GRID(*first))
+        coast = sample(arrival, [(1.524, 41.1858), stop])
+        inland = sample(departure, [stop, (1.5265683, 41.1862321)])
+        key, piece = calders_platform(inland, coast, origin)
+        self.assertEqual(key, arrival)
+        self.assertLess(piece.length, 95)
+        self.assertIsNone(calders_platform(inland, None, origin))
+        self.assertIsNone(calders_platform(inland, coast, Point(TO_GRID(1.524, 41.1858))))
+        gap = sample(arrival, [first, (1.5257932, 41.1860822)])
+        self.assertIsNone(calders_platform(inland, gap, origin))
