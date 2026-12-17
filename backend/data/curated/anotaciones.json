@@ -3,22 +3,24 @@
     {
       "id": "lav-madrid-andalucia-2026-10-28",
       "kind": "interrupcion",
-      "status": "vigente",
+      "status": "terminada",
       "line_id": "lav-madrid-sevilla",
       "from_node": "bif-la-sagra",
       "to_node": "cordoba",
       "start_date": "2026-10-28",
       "expected_end_date": null,
       "expected_end_text": null,
-      "ended_on": null,
+      "ended_on": "2026-12-17",
       "reason": "Circulación suspendida por Adif tras el accidente ferroviario del 28 de octubre de 2026 en el entorno de Urda (Toledo).",
-      "note": "Adif mantiene el 25 de noviembre de 2026 la suspensión de la alta velocidad Madrid–Andalucía y el servicio en Madrid–Toledo y Málaga–Sevilla, sin fecha de reanudación. El plan de Renfe vigente desde el 14 de noviembre ofrece autobuses y una combinación de tren y autobús por sentido entre Madrid, Ciudad Real y Puertollano, sin identificar el tramo ferroviario. Los Avant observados ese día en las llegadas de Ciudad Real y Puertollano figuran como BUS. Estas fuentes no confirman una reapertura de la alta velocidad entre ambas estaciones.",
+      "note": "Renfe reanudó los Avant Madrid–Ciudad Real–Puertollano y recupera de forma progresiva los servicios con Andalucía. Sigue cortada la línea convencional entre Almuradiel y Alcolea de Córdoba.",
       "source_ids": [
         "adif-estado-de-la-red",
         "adif-salidas-y-llegadas",
-        "renfe-pat-madrid-puertollano-2026-11-14"
+        "renfe-pat-madrid-puertollano-2026-11-14",
+        "renfe-av-andalucia-2026-12-17",
+        "renfe-avant-puertollano-2026-12-17"
       ],
-      "checked_on": "2026-11-25"
+      "checked_on": "2026-12-17"
     },
     {
       "id": "convencional-obras-autopista-ferroviaria-2026-09-06",

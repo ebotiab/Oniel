@@ -121,10 +121,13 @@
     "51405": {"exits": ["sevilla-santa-justa"], "via": {"line": "sevilla-cadiz", "node": "sevilla-santa-justa"}}
   },
   "corridor_filter": {
-    "description": "Se importan los viajes del GTFS que paran en Córdoba y en alguna estación de Madrid: son los que recorren el corredor de la línea 010. Entran además los que van de Sevilla-Santa Justa a Córdoba sin paradas intermedias aunque no lleguen a Madrid (los Avant de Sevilla a Córdoba, a Málaga y a Granada): solo la alta velocidad une las dos estaciones sin parar, porque los Media Distancia de la línea convencional paran en Lora del Río o en Posadas. Los AVE de Barcelona y de Valencia que no paran en Madrid entran por las reglas de route_overrides, y los directos entre Madrid y Málaga, que no paran en Córdoba, por otra.",
+    "description": "Se importan los viajes del GTFS que paran en Córdoba y en alguna estación de Madrid: son los que recorren el corredor de la línea 010. Entran además los que van de Sevilla-Santa Justa a Córdoba sin paradas intermedias aunque no lleguen a Madrid (los Avant de Sevilla a Córdoba, a Málaga y a Granada): solo la alta velocidad une las dos estaciones sin parar, porque los Media Distancia de la línea convencional paran en Lora del Río o en Posadas. Los AVE de Barcelona y de Valencia que no paran en Madrid entran por las reglas de route_overrides, y los directos entre Madrid y Málaga, que no paran en Córdoba, por otra. Desde el relevo del 17 de diciembre de 2026 se incorporan los Avant entre Puerta de Atocha, Ciudad Real y Puertollano en ambos sentidos.",
     "required_stop_ids": ["50500"],
     "any_of_stop_ids": ["60000", "17000", "18000"],
-    "consecutive_stop_ids": [["51003", "50500"]]
+    "consecutive_stop_ids": [["51003", "50500"]],
+    "resumed_services": [
+      {"product": "Avant", "stop_ids": ["60000", "37200", "37300"], "since": "2026-12-17"}
+    ]
   },
   "route_overrides": [
     {

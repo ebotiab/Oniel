@@ -375,6 +375,21 @@ class SlowRun(BaseModel):
     min_minutes: int = Field(gt=0)
 
 
+class ResumedService(BaseModel):
+    """Servicio íntegro en ambos sentidos a partir de la edición de la reapertura."""
+
+    model_config = ConfigDict(extra="forbid")
+    product: str = Field(min_length=1)
+    stop_ids: list[str] = Field(min_length=2)
+    since: dt.date
+
+    @model_validator(mode="after")
+    def _distinct(self) -> ResumedService:
+        if len(set(self.stop_ids)) != len(self.stop_ids):
+            raise ValueError("una parada repetida en el servicio restablecido")
+        return self
+
+
 class CorridorFilter(BaseModel):
     description: str = ""
     required_stop_ids: list[str] = Field(default_factory=list)
@@ -392,6 +407,9 @@ class CorridorFilter(BaseModel):
     #: ``consecutive_stop_ids``; una regla de recorrido manda sobre ello, como sobre las paradas
     #: excluidas.
     slow_runs: list[SlowRun] = Field(default_factory=list)
+    #: Una edición anterior puede anunciar el horario ordinario mientras rige el plan
+    #: sustitutivo. El relevo se fija con active_from, sin prolongar ningún calendario.
+    resumed_services: list[ResumedService] = Field(default_factory=list)
 
     @model_validator(mode="after")
     def _runs_have_two_stops(self) -> CorridorFilter:

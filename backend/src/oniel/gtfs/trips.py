@@ -136,7 +136,15 @@ def select_trips_for_spec(
         exclude_stop_ids=f.exclude_stop_ids,
     )
     selected = [t for t in selected if not takes_parallel_track(f.slow_runs, t)]
-    if spec.route_overrides or f.consecutive_stop_ids:
+    # Solo la edición que entra en uso tras la reapertura acredita el servicio.
+    # read_feed ya ha aplicado active_from y las excepciones al calcular sus fechas.
+    resumed = {
+        (run.product, tuple(sequence))
+        for run in f.resumed_services
+        if feed.feed_start >= run.since
+        for sequence in (run.stop_ids, run.stop_ids[::-1])
+    }
+    if spec.route_overrides or f.consecutive_stop_ids or resumed:
         chosen = {t.trip_id for t in selected}
         excluded = set(f.exclude_stop_ids)
         for trip in feed.trips.values():
@@ -145,7 +153,10 @@ def select_trips_for_spec(
             stop_ids = [st.stop_id for st in trip.stop_times]
             in_a_row = (
                 not excluded.intersection(stop_ids)
-                and any(match_run(run, stop_ids) is not None for run in f.consecutive_stop_ids)
+                and (
+                    (trip.product, tuple(stop_ids)) in resumed
+                    or any(match_run(run, stop_ids) is not None for run in f.consecutive_stop_ids)
+                )
                 and not takes_parallel_track(f.slow_runs, trip)
             )
             if in_a_row or route_for_trip(spec, trip) is not None:

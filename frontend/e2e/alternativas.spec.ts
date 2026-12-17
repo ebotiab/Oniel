@@ -187,12 +187,12 @@ test.describe('Tramos sin otro camino', () => {
     // Entre Los Gavilanes y Torrejón pasan también los de Levante que entran en Atocha por la 010.
     const gavilanes = otros.first()
     await expect(gavilanes).toContainText('Bifurcación Los Gavilanes – Bifurcación Torrejón de Velasco')
-    await expect(gavilanes).toContainText('157 trenes')
+    await expect(gavilanes).toContainText('179 trenes')
     await expect(gavilanes).toContainText('30 sin él')
     await expect(gavilanes).toContainText('+90 km · +1 h 8 min')
     // Los Avant de Toledo siguen hasta La Sagra. Desde Yeles el recuento incluye los que evitan Madrid.
     const yeles = otros.filter({ hasText: 'Bifurcación Yeles – Bifurcación La Sagra' })
-    await expect(yeles).toContainText('151 trenes')
+    await expect(yeles).toContainText('173 trenes')
     await expect(yeles).toContainText('30 sin él')
     await expect(yeles).toContainText('+90 km · +1 h 8 min')
     // de Córdoba a la bifurcación de Málaga pasan también los que no paran en Madrid. Los que siguen a Sevilla no
