@@ -156,7 +156,8 @@ async def _import_all(
     from oniel.export.snapshot import export_snapshot
     from oniel.gtfs.importer import analyze_passes, import_gtfs
     from oniel.network.annotations import import_annotations
-    from oniel.network.importer import import_catalogs, import_network
+    from oniel.network.importer import import_catalogs, import_network, write_stop_mappings
+    from oniel.network.spec import StopMapping
 
     migrations = await migrate(conn)
     fingerprint = import_fingerprint(data_dir, src_dir)
@@ -165,9 +166,13 @@ async def _import_all(
 
     # Cada fuente se comprueba una vez, aunque la citen varias líneas y anotaciones.
     catalogs = await import_catalogs(conn, sources, data_dir) if specs else None
+    stops: dict[str, StopMapping] = {}
     nets = [
-        await import_network(conn, path, sources, data_dir, catalogs=catalogs) for path in specs
+        await import_network(conn, path, sources, data_dir, catalogs=catalogs, batch_stops=stops)
+        for path in specs
     ]
+    if nets:
+        await write_stop_mappings(conn, stops, line_ids=[net["line_id"] for net in nets])
     # Las anotaciones se refieren a nodos de las líneas: van después de la red.
     notes = (
         await import_annotations(conn, annotations, sources, data_dir, catalogs=catalogs)

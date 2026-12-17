@@ -13,7 +13,14 @@ import asyncpg
 import logfire
 
 from oniel.network.build import BuiltNetwork, build_network, round_coords
-from oniel.network.spec import SourceSpec, ZoneSpec, load_network_spec, load_sources, load_zones
+from oniel.network.spec import (
+    SourceSpec,
+    StopMapping,
+    ZoneSpec,
+    load_network_spec,
+    load_sources,
+    load_zones,
+)
 
 
 def _sha256(path: Path) -> str | None:
@@ -97,6 +104,7 @@ async def import_network(
     data_dir: Path,
     *,
     catalogs: ImportedCatalogs | None = None,
+    batch_stops: dict[str, StopMapping] | None = None,
 ) -> dict[str, Any]:
     spec = load_network_spec(spec_path)
     with logfire.span("import network {line}", line=spec.line.id):
@@ -146,7 +154,14 @@ async def import_network(
                 shared_ids,
             )
             await _replace_connections(conn, net)
-            await _upsert_stop_mappings(conn, net)
+            if batch_stops is None:
+                await write_stop_mappings(conn, spec.stop_mappings)
+            else:
+                # Un nodo de otra línea tiene prioridad sobre una salida en esta, en cualquier orden.
+                for stop_id, mapping in spec.stop_mappings.items():
+                    previous = batch_stops.get(stop_id)
+                    if previous is None or previous.node is None or mapping.node is not None:
+                        batch_stops[stop_id] = mapping
         stats: dict[str, Any] = {
             "line_id": spec.line.id,
             "length_km": round(net.length_km, 3),
@@ -355,19 +370,29 @@ async def _replace_connections(conn: asyncpg.Connection, net: BuiltNetwork) -> N
         )
 
 
-async def _upsert_stop_mappings(conn: asyncpg.Connection, net: BuiltNetwork) -> None:
-    # La tabla es común a todas las líneas y sirve para listar los trenes que paran en un nodo.
-    # Si una parada ya está asignada a un nodo por otra línea, una asignación «de salida» no la
-    # degrada: una estación compartida sigue siendo estación.
+async def write_stop_mappings(
+    conn: asyncpg.Connection,
+    mappings: dict[str, StopMapping],
+    *,
+    line_ids: list[str] | None = None,
+) -> None:
+    """Solo quien ha cargado todas las líneas puede retirar una correspondencia."""
+    complete = bool(line_ids) and not await conn.fetchval(
+        "SELECT EXISTS (SELECT 1 FROM lines WHERE id <> ALL($1::text[]))", line_ids
+    )
+    if complete:
+        # La tabla describe la red actual. El histórico conserva sus códigos en service_stops.
+        await conn.execute(
+            "DELETE FROM stop_mappings WHERE stop_id <> ALL($1::text[])", list(mappings)
+        )
     await conn.executemany(
         """
         INSERT INTO stop_mappings (stop_id, node_id, exit_node_ids) VALUES ($1,$2,$3)
         ON CONFLICT (stop_id) DO UPDATE SET
-          node_id = COALESCE(EXCLUDED.node_id, stop_mappings.node_id),
-          exit_node_ids = CASE WHEN COALESCE(EXCLUDED.node_id, stop_mappings.node_id) IS NULL
-                               THEN EXCLUDED.exit_node_ids ELSE '{}'::text[] END
+          node_id = EXCLUDED.node_id, exit_node_ids = EXCLUDED.exit_node_ids
+        WHERE $4::boolean OR EXCLUDED.node_id IS NOT NULL OR stop_mappings.node_id IS NULL
         """,
-        [(stop_id, m.node, m.exits) for stop_id, m in net.spec.stop_mappings.items()],
+        [(stop_id, m.node, m.exits, complete) for stop_id, m in mappings.items()],
     )
 
 
