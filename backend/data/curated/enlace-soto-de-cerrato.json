@@ -227,8 +227,12 @@
           "node": "bif-soto-de-cerrato"
         },
         {
-          "line": "burgos-miranda-vitoria",
+          "line": "enlace-cambiador-burgos",
           "node": "burgos-rosa-manzano"
+        },
+        {
+          "line": "burgos-miranda-vitoria",
+          "node": "aguja-cambiador-burgos"
         }
       ]
     },
@@ -242,8 +246,12 @@
           "node": "bif-soto-de-cerrato"
         },
         {
-          "line": "burgos-miranda-vitoria",
+          "line": "enlace-cambiador-burgos",
           "node": "burgos-rosa-manzano"
+        },
+        {
+          "line": "burgos-miranda-vitoria",
+          "node": "aguja-cambiador-burgos"
         }
       ]
     },

@@ -183,6 +183,10 @@
           "node": "miranda-de-ebro"
         },
         {
+          "line": "enlace-cambiador-burgos",
+          "node": "aguja-cambiador-burgos"
+        },
+        {
           "line": "lav-venta-de-banos-burgos",
           "node": "burgos-rosa-manzano"
         },
@@ -200,6 +204,10 @@
         {
           "line": "burgos-miranda-vitoria",
           "node": "miranda-de-ebro"
+        },
+        {
+          "line": "enlace-cambiador-burgos",
+          "node": "aguja-cambiador-burgos"
         },
         {
           "line": "lav-venta-de-banos-burgos",
@@ -223,6 +231,10 @@
         {
           "line": "burgos-miranda-vitoria",
           "node": "miranda-de-ebro"
+        },
+        {
+          "line": "enlace-cambiador-burgos",
+          "node": "aguja-cambiador-burgos"
         },
         {
           "line": "lav-venta-de-banos-burgos",

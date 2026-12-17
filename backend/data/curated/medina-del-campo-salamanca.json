@@ -434,12 +434,8 @@
           "node": "medina-del-campo"
         },
         {
-          "line": "lav-valladolid-leon",
+          "line": "valladolid-burgos",
           "node": "valladolid-campo-grande"
-        },
-        {
-          "line": "lav-venta-de-banos-burgos",
-          "node": "bif-venta-de-banos"
         }
       ]
     },
@@ -453,12 +449,8 @@
           "node": "medina-del-campo"
         },
         {
-          "line": "lav-valladolid-leon",
+          "line": "valladolid-burgos",
           "node": "valladolid-campo-grande"
-        },
-        {
-          "line": "lav-venta-de-banos-burgos",
-          "node": "bif-venta-de-banos"
         },
         {
           "line": "burgos-miranda-vitoria",
@@ -476,12 +468,8 @@
           "node": "medina-del-campo"
         },
         {
-          "line": "lav-valladolid-leon",
+          "line": "valladolid-burgos",
           "node": "valladolid-campo-grande"
-        },
-        {
-          "line": "lav-venta-de-banos-burgos",
-          "node": "bif-venta-de-banos"
         },
         {
           "line": "burgos-miranda-vitoria",

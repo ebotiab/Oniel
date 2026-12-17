@@ -13,7 +13,7 @@
     "tracks": 2,
     "pk_origin_km": 374.9,
     "status": "disponible",
-    "description": "Une Burgos con Vitoria por Miranda de Ebro. Es el camino de los trenes de Madrid al País Vasco mientras no esté la alta velocidad entre Burgos y Vitoria.\n\nEs un trecho de la línea de Madrid a Hendaya, abierta en 1862. Por ella van los Intercity de Madrid a Vitoria, San Sebastián e Irún, a Bilbao y a Logroño, que llegan a Burgos por la alta velocidad y cambian allí de ancho de vía; los que unen Barcelona, Zaragoza y Pamplona con Burgos, León, Galicia y Salamanca, y los regionales de Madrid-Príncipe Pío a Vitoria, San Sebastián e Irún por Ávila y Valladolid. En Briviesca y Pancorbo solo paran algunos de estos últimos.\n\nSale de Burgos hacia el noreste, cruza el desfiladero de Pancorbo y llega a Miranda de Ebro, donde se cruza con la línea de Casetas (Zaragoza) a Bilbao por Logroño: por el norte sale la línea de Bilbao, y por el mismo acceso que la vía de Pancorbo la rama de Haro, Logroño y Zaragoza. De Miranda a Vitoria la acompaña el río Zadorra, y entre las dos ciudades circulan además los trenes regionales que siguen a Altsasu y Pamplona.\n\nDesde Vitoria está cargada la continuación por Altsasu, San Sebastián e Irún. En Miranda se enlaza con la línea hacia Haro y Logroño. La salida hacia Pamplona desde Altsasu sigue a trazos.",
+    "description": "Une Burgos con Vitoria por Miranda de Ebro. Es el camino de los trenes de Madrid al País Vasco mientras no esté la alta velocidad entre Burgos y Vitoria.\n\nEs un trecho de la línea de Madrid a Hendaya, abierta en 1862. Por ella van los Intercity de Madrid a Vitoria, San Sebastián e Irún, a Bilbao y a Logroño, que llegan a Burgos por la alta velocidad y cambian allí de ancho de vía; los que unen Barcelona, Zaragoza y Pamplona con Burgos, León, Galicia y Salamanca, y los regionales de Madrid-Príncipe Pío a Vitoria, San Sebastián e Irún por Ávila y Valladolid. En Briviesca y Pancorbo solo paran algunos de estos últimos.\n\nSale de Burgos hacia el noreste, cruza el desfiladero de Pancorbo y llega a Miranda de Ebro, donde se cruza con la línea de Casetas (Zaragoza) a Bilbao por Logroño: por el norte sale la línea de Bilbao, y por el mismo acceso que la vía de Pancorbo la rama de Haro, Logroño y Zaragoza. De Miranda a Vitoria la acompaña el río Zadorra, y entre las dos ciudades circulan además los trenes regionales que siguen a Altsasu y Pamplona.\n\nDesde Vitoria está cargada la continuación por Altsasu, San Sebastián e Irún. En Miranda se enlaza con la línea hacia Haro y Logroño. En el nudo de Altsasu se puede seguir hacia Pamplona.",
     "geometry_source": {
       "source_id": "osm-relation-18347132",
       "parts": [
@@ -58,7 +58,20 @@
       "position": {
         "lon": -3.6663219,
         "lat": 42.3711651
-      }
+      },
+      "anchor_geometry": true
+    },
+    {
+      "id": "aguja-cambiador-burgos",
+      "name": "Aguja del cambiador de Burgos",
+      "kind": "bifurcacion",
+      "position": {
+        "lon": -3.65752430741611,
+        "lat": 42.3731481203518
+      },
+      "source_id": "adif-dependencias-cambiador-burgos",
+      "rank": "secundario",
+      "description": "Aquí se une la vía de ancho ibérico del cambiador a la línea convencional. Las dos siguen juntas hacia Briviesca y Miranda de Ebro."
     },
     {
       "id": "briviesca",
@@ -158,7 +171,7 @@
         "lat": 42.841303
       },
       "reference_pk_km": 492.292,
-      "description": "La estación de Vitoria une el camino de Burgos y Miranda de Ebro con el de Altsasu, San Sebastián e Irún. Los trenes hacia Pamplona y Zaragoza dejan este último en el nudo de Altsasu; la continuación desde allí a Pamplona no está cargada."
+      "description": "La estación de Vitoria une el camino de Burgos y Miranda de Ebro con el de Altsasu, San Sebastián e Irún. Los trenes hacia Pamplona y Zaragoza dejan este último en el nudo de Altsasu; en el nudo se toma el enlace hacia Pamplona."
     }
   ],
   "attribute_sections": [
@@ -240,20 +253,20 @@
       ],
       "via": [
         {
-          "line": "lav-venta-de-banos-burgos",
+          "line": "valladolid-burgos",
           "node": "burgos-rosa-manzano"
-        },
-        {
-          "line": "lav-valladolid-leon",
-          "node": "bif-venta-de-banos"
         }
       ]
     },
     "17000": {
       "exits": [
-        "burgos-rosa-manzano"
+        "aguja-cambiador-burgos"
       ],
       "via": [
+        {
+          "line": "enlace-cambiador-burgos",
+          "node": "aguja-cambiador-burgos"
+        },
         {
           "line": "lav-venta-de-banos-burgos",
           "node": "burgos-rosa-manzano"
@@ -270,9 +283,13 @@
     },
     "08004": {
       "exits": [
-        "burgos-rosa-manzano"
+        "aguja-cambiador-burgos"
       ],
       "via": [
+        {
+          "line": "enlace-cambiador-burgos",
+          "node": "aguja-cambiador-burgos"
+        },
         {
           "line": "lav-venta-de-banos-burgos",
           "node": "burgos-rosa-manzano"
@@ -1212,9 +1229,13 @@
       "stop_mappings": {
         "14100": {
           "exits": [
-            "burgos-rosa-manzano"
+            "aguja-cambiador-burgos"
           ],
           "via": [
+            {
+              "line": "enlace-cambiador-burgos",
+              "node": "aguja-cambiador-burgos"
+            },
             {
               "line": "lav-venta-de-banos-burgos",
               "node": "burgos-rosa-manzano"
@@ -1228,8 +1249,82 @@
               "node": "aguja-soto-cerrato"
             }
           ]
+        },
+        "11014": {
+          "exits": [
+            "aguja-cambiador-burgos"
+          ],
+          "via": [
+            {
+              "line": "enlace-cambiador-burgos",
+              "node": "aguja-cambiador-burgos"
+            }
+          ]
         }
-      }
+      },
+      "from_stop_id": "11014"
+    },
+    {
+      "id": "cambiador-burgos-valladolid",
+      "description": "Trenes que enlazan la vía de alta velocidad con la convencional de Miranda de Ebro a través del cambiador de Burgos.",
+      "consecutive_stop_ids": [
+        "10600",
+        "11014",
+        "11200"
+      ],
+      "train_numbers": [
+        "04056",
+        "04086",
+        "04087",
+        "04166",
+        "04167",
+        "04176",
+        "04186",
+        "04187",
+        "04257",
+        "04267",
+        "04366",
+        "04367",
+        "04687",
+        "04786",
+        "37086",
+        "37167",
+        "37186",
+        "37267"
+      ],
+      "stop_mappings": {
+        "11014": {
+          "exits": [
+            "aguja-cambiador-burgos"
+          ],
+          "via": [
+            {
+              "line": "enlace-cambiador-burgos",
+              "node": "aguja-cambiador-burgos"
+            }
+          ]
+        },
+        "10600": {
+          "exits": [
+            "aguja-cambiador-burgos"
+          ],
+          "via": [
+            {
+              "line": "enlace-cambiador-burgos",
+              "node": "aguja-cambiador-burgos"
+            },
+            {
+              "line": "lav-venta-de-banos-burgos",
+              "node": "burgos-rosa-manzano"
+            },
+            {
+              "line": "lav-valladolid-leon",
+              "node": "bif-venta-de-banos"
+            }
+          ]
+        }
+      },
+      "from_stop_id": "11014"
     }
   ]
 }

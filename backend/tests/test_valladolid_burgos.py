@@ -34,6 +34,7 @@ def test_las_tres_rutas_de_valladolid_a_burgos_y_los_dos_pasos_por_villalobon() 
             "palencia-santander",
             "madrid-avila-valladolid",
             "burgos-miranda-vitoria",
+            "enlace-cambiador-burgos",
             "enlace-cambiador-villamuriel",
         )
     ]
@@ -63,6 +64,56 @@ def test_las_tres_rutas_de_valladolid_a_burgos_y_los_dos_pasos_por_villalobon() 
         por_100, por_130, por_164, por_080, por_084 = (
             {t.trip_id for t in grupo} for grupo in por_linea
         )
+        # La 136 solo une los trenes que usan tanto la 080 como el acceso a Miranda.
+        # Los de la convencional de Valladolid ya llegan en ancho ibérico.
+        hacia_miranda = list(select_trips_for_spec(feed, lineas[7]))
+        por_burgos = list(select_trips_for_spec(feed, lineas[-2]))
+        ids_cambio = {t.trip_id for t in por_burgos}
+        assert ids_cambio == por_080.intersection(t.trip_id for t in hacia_miranda)
+        assert not ids_cambio.intersection(por_100)
+        assert (
+            len(por_burgos),
+            len({t.train_number for t in por_burgos}),
+            sum(len(feed.service_dates[t.service_id]) for t in por_burgos),
+        ) == {
+            (11, 8): (99, 19, 1141),
+            (11, 12): (96, 19, 1080),
+            (11, 17): (94, 19, 1008),
+            (12, 16): (68, 20, 588),
+            (12, 17): (68, 20, 568),
+        }[clave]
+        for j, trenes in ((7, hacia_miranda), (-2, por_burgos)):
+            principal = red[j]
+            segmentos = [s.id for s in principal.segments]
+            cuenta: Counter[str] = Counter()
+            for tren in trenes:
+                ruta = route_for_trip(lineas[j], tren)
+                llamadas = calls_for_trip(
+                    tren, feed, lineas[j], nodes=principal.nodes, others=red, route=ruta
+                )
+                pasos, estado = resolve_passes(
+                    calls_on_line(llamadas, ruta),
+                    principal.nodes,
+                    principal.segments,
+                    (),
+                    link_far_node(principal, red),
+                )
+                assert estado == "completa", tren.trip_id
+                segmentos_usados = {p.segment_id for p in pasos}
+                if j == -2:
+                    assert segmentos_usados == set(segmentos)
+                    assert len(segmentos) == 4
+                elif tren.trip_id in ids_cambio:
+                    assert segmentos[0] not in segmentos_usados
+                    assert segmentos[1] in segmentos_usados
+                elif tren.trip_id in por_100:
+                    assert segmentos[0] in segmentos_usados
+                if referencia in feed.service_dates[tren.service_id]:
+                    cuenta.update(segmentos_usados)
+            if clave == (12, 17):
+                assert [cuenta[s] for s in segmentos] == (
+                    [16] * 4 if j == -2 else [13] + [29] * 4 + [31] * 4
+                )
         cambio = list(select_trips_for_spec(feed, lineas[-1]))
         villamuriel = {t.trip_id for t in cambio}
         assert (len(cambio), sum(len(feed.service_dates[t.service_id]) for t in cambio)) == {

@@ -302,24 +302,28 @@ def test_stops_on_each_side_leave_by_the_right_node(spec: NetworkSpec) -> None:
     for stop_id in (MIRANDA, "11208"):
         assert sm[stop_id].exits == ["burgos-rosa-manzano"]
         assert [(v.line, v.node) for v in sm[stop_id].via] == [
-            ("burgos-miranda-vitoria", "burgos-rosa-manzano")
+            ("enlace-cambiador-burgos", "burgos-rosa-manzano"),
+            ("burgos-miranda-vitoria", "aguja-cambiador-burgos"),
         ]
     for stop_id in ("13106", "13200"):
         assert sm[stop_id].exits == ["burgos-rosa-manzano"]
         assert [(v.line, v.node) for v in sm[stop_id].via] == [
-            ("burgos-miranda-vitoria", "burgos-rosa-manzano"),
+            ("enlace-cambiador-burgos", "burgos-rosa-manzano"),
+            ("burgos-miranda-vitoria", "aguja-cambiador-burgos"),
             ("miranda-bilbao", "miranda-de-ebro"),
         ]
     for stop_id in ("11511", "11600"):
         assert sm[stop_id].exits == ["burgos-rosa-manzano"]
         assert [(v.line, v.node) for v in sm[stop_id].via] == [
-            ("burgos-miranda-vitoria", "burgos-rosa-manzano"),
+            ("enlace-cambiador-burgos", "burgos-rosa-manzano"),
+            ("burgos-miranda-vitoria", "aguja-cambiador-burgos"),
             ("vitoria-irun", "vitoria-gasteiz"),
         ]
     for stop_id in ("81002", "81100"):
         assert sm[stop_id].exits == ["burgos-rosa-manzano"]
         assert [(v.line, v.node) for v in sm[stop_id].via] == [
-            ("burgos-miranda-vitoria", "burgos-rosa-manzano"),
+            ("enlace-cambiador-burgos", "burgos-rosa-manzano"),
+            ("burgos-miranda-vitoria", "aguja-cambiador-burgos"),
             ("logrono-miranda", "miranda-de-ebro"),
         ]
     # hacia Valladolid y Madrid, por la bifurcación Venta de Baños y la línea de León
