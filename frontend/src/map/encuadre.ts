@@ -19,11 +19,16 @@ export interface Cabecera {
   estacion: boolean
   /** De rango secundario: su rótulo es más pequeño y solo sale de cerca. */
   secundario: boolean
+  /** Al comparar dos estaciones se reservan sus nombres en todos los niveles de zoom. */
+  comparar?: boolean
+  izquierda?: boolean
 }
 
 export interface Encuadre {
   center: [number, number]
   zoom: number
+  /** Índice del extremo que coloca el nombre a la izquierda, si hace falta. */
+  izquierda?: number
 }
 
 interface Peticion {
@@ -76,9 +81,10 @@ export function tamanoRotulo(zoom: number, c: Pick<Cabecera, 'estacion' | 'secun
  * lejos que el nodo no lleva rótulo, solo cuenta el círculo.
  */
 export function huecoCabecera(c: Cabecera, zoom: number): Rect {
-  if (zoom < zoomDeRotulo(c)) return { left: -10, top: -10, right: 10, bottom: 10 }
+  if (!c.comparar && zoom < zoomDeRotulo(c)) return { left: -10, top: -10, right: 10, bottom: 10 }
   const cuerpo = tamanoRotulo(zoom, c)
-  return { left: -10, top: -cuerpo * 0.8, right: cuerpo * 0.9 + c.rotulo.length * cuerpo * 0.62 + 4, bottom: cuerpo * 0.8 }
+  const ancho = cuerpo * 0.9 + c.rotulo.length * cuerpo * 0.62 + 4
+  return { left: c.izquierda ? -ancho : -10, top: -cuerpo * 0.8, right: c.izquierda ? 10 : ancho, bottom: cuerpo * 0.8 }
 }
 
 const seTocan = (a: Rect, b: Rect) => a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top
@@ -152,7 +158,15 @@ export function encuadrarLinea(p: Peticion): Encuadre {
       return vista
     }
   }
-  // No cabe ni con el zoom mínimo (no debería ocurrir con la red cargada): lo más lejano, centrado.
+  // En un móvil alto y estrecho el límite sur del mapa puede impedir alejarse lo suficiente.
+  // Antes de desistir se prueba con el nombre del extremo oriental hacia dentro del mapa.
+  const [a, b] = p.cabeceras
+  if (a?.comparar && b?.comparar && !a.izquierda && !b.izquierda) {
+    const izquierda = a.lon > b.lon ? 0 : 1
+    const cabeceras = p.cabeceras.map((c, i) => ({ ...c, izquierda: i === izquierda }))
+    return { ...encuadrarLinea({ ...p, cabeceras }), izquierda }
+  }
+  // No cabe ni con el zoom mínimo.
   return ultimo ?? { center: [(p.caja[0][0] + p.caja[1][0]) / 2, (p.caja[0][1] + p.caja[1][1]) / 2], zoom: p.zoomMin }
 }
 

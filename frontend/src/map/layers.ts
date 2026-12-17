@@ -2,7 +2,7 @@
 // El dibujo y el grosor del trazo dicen qué vía es: alta velocidad (gruesa, con un filete claro en el
 // centro), convencional (trazos blancos) y vía única (fina, con los trazos más espaciados).
 
-import type { ExpressionSpecification, LayerSpecification } from 'maplibre-gl'
+import type { ExpressionSpecification, LayerSpecification, Map as MapLibreMap, SymbolLayerSpecification } from 'maplibre-gl'
 
 import { CAPAS_CON_TRAZO } from '../app/annotationLayers'
 import { AZUL, PAPEL, ROJA, TINTA, TINTA_3 } from './colors'
@@ -38,6 +38,8 @@ export const LAYER = {
   nodesMinor: 'oniel-nodes-minor',
   nodesStations: 'oniel-nodes-stations',
   nodeLabels: 'oniel-node-labels',
+  endpointLabels: 'oniel-endpoint-labels',
+  endpointLeft: 'oniel-endpoint-left',
   nodeLabelsSecondary: 'oniel-node-labels-secondary',
 } as const
 
@@ -137,6 +139,26 @@ export const OPACIDAD_RECORRIDOS: ExpressionSpecification = ['case', ['boolean',
 export const OPACIDAD_LISTA: ExpressionSpecification = ['case', ['boolean', ['feature-state', 'resaltado'], false], 1, 0.18]
 
 export function onielLayers(): LayerSpecification[] {
+  const labels: SymbolLayerSpecification = {
+    id: LAYER.nodeLabels,
+    type: 'symbol',
+    source: SRC.nodes,
+    layout: {
+      'text-field': ['get', 'short_name'],
+      'text-font': ['case', isStation, ['literal', ['Noto Sans Bold']], ['literal', ['Noto Sans Regular']]],
+      'text-size': ['interpolate', ['linear'], ['zoom'], 5, ['case', isStation, 11.5, 10.5], 10, ['case', isStation, 14, 11.5]],
+      'text-offset': [0.9, 0],
+      'text-anchor': 'left',
+      'text-justify': 'left',
+      'text-optional': true,
+      'symbol-sort-key': ['case', isStation, 0, 1],
+    },
+    paint: {
+      'text-color': ['case', isStation, TINTA, '#4B5551'],
+      'text-halo-color': PAPEL,
+      'text-halo-width': 1.8,
+    },
+  }
   return [
     {
       id: LAYER.connections,
@@ -353,27 +375,24 @@ export function onielLayers(): LayerSpecification[] {
         'text-halo-width': 1.6,
       },
     },
+    { ...labels, minzoom: 5.5, filter: ['!', isSecondary] },
+    // Por encima del resto para reservar primero el sitio del origen y el destino.
+    { ...labels, id: LAYER.endpointLabels, filter: ['literal', false] },
     {
-      id: LAYER.nodeLabels,
-      type: 'symbol',
-      source: SRC.nodes,
-      filter: ['!', isSecondary],
-      layout: {
-        'text-field': ['get', 'short_name'],
-        'text-font': ['case', isStation, ['literal', ['Noto Sans Bold']], ['literal', ['Noto Sans Regular']]],
-        'text-size': ['interpolate', ['linear'], ['zoom'], 5, ['case', isStation, 11.5, 10.5], 10, ['case', isStation, 14, 11.5]],
-        'text-offset': [0.9, 0],
-        'text-anchor': 'left',
-        'text-justify': 'left',
-        'text-optional': true,
-        'symbol-sort-key': ['case', isStation, 0, 1],
-      },
-      minzoom: 5.5,
-      paint: {
-        'text-color': ['case', isStation, TINTA, '#4B5551'],
-        'text-halo-color': PAPEL,
-        'text-halo-width': 1.8,
-      },
+      ...labels,
+      id: LAYER.endpointLeft,
+      filter: ['literal', false],
+      layout: { ...labels.layout, 'text-offset': [-0.9, 0], 'text-anchor': 'right', 'text-justify': 'right' },
     },
   ]
+}
+
+/** Al cambiar la comparación, pasar solo esos dos nombres a la capa superior. */
+export function rotulosDeExtremos(map: MapLibreMap, ids: string[], izquierda?: string) {
+  const extremos: ExpressionSpecification = ['in', ['get', 'oniel_id'], ['literal', ids]]
+  const haciaDentro: ExpressionSpecification = ['==', ['get', 'oniel_id'], izquierda ?? '']
+  map.setFilter(LAYER.endpointLeft, ['all', extremos, haciaDentro])
+  map.setFilter(LAYER.endpointLabels, ['all', extremos, ['!', haciaDentro]])
+  map.setFilter(LAYER.nodeLabels, ['all', ['!', isSecondary], ['!', extremos]])
+  map.setFilter(LAYER.nodeLabelsSecondary, ['all', isSecondary, ['!', extremos]])
 }

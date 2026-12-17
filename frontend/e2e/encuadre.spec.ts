@@ -16,10 +16,10 @@ function cabecerasDe(lineId: string): Cabecera[] {
   return estaciones(extremosDeLinea(tramos))
 }
 
-function estaciones(ids: string[]): Cabecera[] {
+function estaciones(ids: string[], comparar = false): Cabecera[] {
   return ids.map((id) => {
     const n = indice.nodes.find((x) => x.id === id)!
-    return { lon: n.lon, lat: n.lat, rotulo: nombreCorto(n.name), estacion: n.kind === 'estacion', secundario: n.rank === 'secundario' }
+    return { lon: n.lon, lat: n.lat, rotulo: nombreCorto(n.name), estacion: n.kind === 'estacion', secundario: !comparar && n.rank === 'secundario', comparar }
   })
 }
 
@@ -84,10 +84,16 @@ for (const p of PANTALLAS) {
 
 /** Las cabeceras de la línea abierta que no se ven enteras en la página: fuera del mapa o debajo de algo. */
 async function cabecerasTapadas(page: Page, consulta: string | string[]): Promise<string[] | null> {
-  const cabeceras = typeof consulta === 'string' ? cabecerasDe(consulta) : estaciones(consulta)
-  const estado = await page.evaluate(() => {
+  const cabeceras = typeof consulta === 'string' ? cabecerasDe(consulta) : estaciones(consulta, true)
+  const estado = await page.evaluate((extremos) => {
     const map = (globalThis as unknown as ConMapa).__onielMap
     if (!map || map.isMoving() || map.getSource('oniel-segments') === undefined) return null
+    let idIzquierda: string | undefined
+    if (extremos.length) {
+      const visibles = map.queryRenderedFeatures({ layers: ['oniel-endpoint-labels', 'oniel-endpoint-left'] })
+      idIzquierda = visibles.find((f) => f.layer.id === 'oniel-endpoint-left')?.properties.oniel_id
+      if (extremos.some((id) => !visibles.some((f) => f.properties.oniel_id === id))) return null
+    }
     const rects = (sel: string) =>
       [...map.getContainer().ownerDocument.querySelectorAll(sel)]
         .map((el) => el.getBoundingClientRect())
@@ -95,14 +101,16 @@ async function cabecerasTapadas(page: Page, consulta: string | string[]): Promis
         .map((r) => ({ left: r.left, top: r.top, right: r.right, bottom: r.bottom }))
     const marco = map.getContainer().getBoundingClientRect()
     return {
+      idIzquierda,
       center: map.getCenter().toArray() as [number, number],
       zoom: map.getZoom(),
       ancho: marco.width,
       alto: marco.height,
       encima: rects('.cabecera, .panel, .leyenda, .maplibregl-ctrl-top-right .maplibregl-ctrl, .maplibregl-ctrl-bottom-right .maplibregl-ctrl'),
     }
-  })
+  }, typeof consulta === 'string' ? [] : consulta)
   if (!estado) return null
+  if (Array.isArray(consulta)) cabeceras.forEach((c, i) => { c.izquierda = estado.idIzquierda === consulta[i] })
   return cabecerasEnLienzo(cabeceras, estado, estado.ancho, estado.alto).flatMap((r, i) => {
     const fuera = r.left < 0 || r.top < 0 || r.right > estado.ancho || r.bottom > estado.alto
     return fuera || estado.encima.some((e) => seTocan(r, e)) ? [cabeceras[i]!.rotulo] : []
@@ -151,6 +159,8 @@ for (const [desde, hasta] of [
   ['barcelona-sants', 'sant-vicenc-de-calders'],
   ['madrid-puerta-de-atocha', 'madrid-chamartin'],
   ['madrid-puerta-de-atocha', 'barcelona-sants'],
+  ['sevilla-santa-justa', 'a-coruna'],
+  ['malaga-maria-zambrano', 'bilbao-abando'],
 ] as const) {
   test(`al comparar ${desde} y ${hasta} las dos estaciones quedan a la vista`, async ({ page }) => {
     await page.goto('/recorridos/' + desde + '/' + hasta)
@@ -171,4 +181,25 @@ test('al girar la pantalla el comparador deja sitio para los nombres y la hoja',
   await page.setViewportSize({ width: 390, height: 844 })
   await expect(page.locator('.movil .panel')).toBeVisible()
   await expect.poll(() => cabecerasTapadas(page, extremos)).toEqual([])
+})
+
+test('al invertir el sentido y volver a la red se actualizan los rótulos prioritarios', async ({ page }) => {
+  const extremos = ['madrid-puerta-de-atocha', 'barcelona-sants']
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/recorridos/' + extremos.join('/'))
+  await expect(page.getByTestId('recorridos-resumen')).toBeVisible()
+  await expect.poll(() => cabecerasTapadas(page, extremos)).toEqual([])
+  await page.getByTestId('recorridos-invertir').click()
+  await expect(page.getByTestId('recorridos-desde')).toContainText('Barcelona-Sants')
+  await expect.poll(() => cabecerasTapadas(page, extremos)).toEqual([])
+  await page.getByRole('button', { name: 'Reducir el panel' }).click()
+  await expect.poll(() => cabecerasTapadas(page, extremos)).toEqual([])
+  await page.getByRole('button', { name: 'Ampliar el panel' }).click()
+  await page.getByTestId('volver-red').click()
+  await expect(page.getByTestId('comparador')).toHaveCount(0)
+  await expect.poll(async () => page.evaluate(() => {
+    const map = (globalThis as unknown as ConMapa).__onielMap
+    if (!map || map.isMoving()) return null
+    return map.queryRenderedFeatures({ layers: ['oniel-endpoint-labels', 'oniel-endpoint-left'] }).length
+  })).toBe(0)
 })
