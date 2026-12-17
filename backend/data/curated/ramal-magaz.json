@@ -416,5 +416,62 @@
       "note": "Mapa 3. La máxima del ramal de Magaz es de 140 km/h."
     }
   ],
-  "route_overrides": []
+  "route_overrides": [
+    {
+      "id": "villamuriel-aguilar",
+      "description": "Trenes entre Valladolid y Santander que paran en Palencia sin detenerse en Venta de Baños. El cambio de ancho se hace al sur de Palencia.",
+      "consecutive_stop_ids": [
+        "10600",
+        "14100",
+        "14114"
+      ],
+      "from_stop_id": "10600",
+      "to_stop_id": "14100",
+      "stop_mappings": {
+        "10600": {
+          "exits": [
+            "bif-villamuriel-de-cerrato"
+          ],
+          "via": [
+            {
+              "line": "enlace-cambiador-villamuriel",
+              "node": "bif-villamuriel-de-cerrato"
+            },
+            {
+              "line": "lav-valladolid-leon",
+              "node": "bif-cambiador-villamuriel"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "villamuriel-reinosa",
+      "description": "Trenes entre Valladolid y Santander que paran en Palencia sin detenerse en Venta de Baños. El cambio de ancho se hace al sur de Palencia.",
+      "consecutive_stop_ids": [
+        "10600",
+        "14100",
+        "14202"
+      ],
+      "from_stop_id": "10600",
+      "to_stop_id": "14100",
+      "stop_mappings": {
+        "10600": {
+          "exits": [
+            "bif-villamuriel-de-cerrato"
+          ],
+          "via": [
+            {
+              "line": "enlace-cambiador-villamuriel",
+              "node": "bif-villamuriel-de-cerrato"
+            },
+            {
+              "line": "lav-valladolid-leon",
+              "node": "bif-cambiador-villamuriel"
+            }
+          ]
+        }
+      }
+    }
+  ]
 }

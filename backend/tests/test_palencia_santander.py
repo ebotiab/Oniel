@@ -239,16 +239,26 @@ def test_each_train_counts_from_palencia(feed: GtfsFeed, line: BuiltNetwork) -> 
         assert _short(_passes(trip, feed, line)) == ALL_SEGMENTS
 
 
-def test_stops_beyond_palencia_go_through_the_high_speed_line(spec: NetworkSpec) -> None:
-    """Valladolid y lo que hay más allá se alcanzan por la alta velocidad de León.
-    Para Venta de Baños se toma la línea convencional 130 en Palencia."""
+def test_el_acceso_a_palencia_cambia_segun_las_paradas(spec: NetworkSpec) -> None:
     sm = spec.stop_mappings
-    assert [(v.line, v.node) for v in sm[VALLADOLID].via] == [("lav-valladolid-leon", "palencia")]
+    assert [(v.line, v.node) for v in sm[VALLADOLID].via] == [
+        ("venta-de-banos-palencia", "palencia"),
+        ("valladolid-burgos", "venta-de-banos"),
+    ]
+    entrada = [
+        ("venta-de-banos-palencia", "palencia"),
+        ("ramal-magaz", "aguja-villalobon"),
+        ("enlace-cambiador-villamuriel", "bif-villamuriel-de-cerrato"),
+        ("lav-valladolid-leon", "bif-cambiador-villamuriel"),
+    ]
     assert [(v.line, v.node) for v in sm[CHAMARTIN].via] == [
-        ("lav-valladolid-leon", "palencia"),
+        *entrada,
         ("lav-madrid-valladolid", "valladolid-campo-grande"),
     ]
-    assert [(v.line, v.node) for v in sm[ALICANTE].via][0] == ("lav-valladolid-leon", "palencia")
+    assert [(v.line, v.node) for v in sm[ALICANTE].via][:4] == entrada
+    assert len(spec.route_overrides) == 2
+    for regla in spec.route_overrides:
+        assert [(v.line, v.node) for v in regla.stop_mappings[VALLADOLID].via] == entrada
     assert sm[VENTA_DE_BANOS].exits == ["palencia"]
     assert [(v.line, v.node) for v in sm[VENTA_DE_BANOS].via] == [
         ("venta-de-banos-palencia", "palencia")
@@ -260,6 +270,9 @@ def test_the_madrid_line_reaches_santander_through_palencia() -> None:
     for stop_id in (AGUILAR, REINOSA, TORRELAVEGA, SANTANDER):
         assert [(v.line, v.node) for v in other[stop_id].via] == [
             ("lav-valladolid-leon", "valladolid-campo-grande"),
+            ("enlace-cambiador-villamuriel", "bif-cambiador-villamuriel"),
+            ("ramal-magaz", "bif-villamuriel-de-cerrato"),
+            ("venta-de-banos-palencia", "aguja-villalobon"),
             (LINE, "palencia"),
         ]
 

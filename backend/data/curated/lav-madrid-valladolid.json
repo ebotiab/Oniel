@@ -578,6 +578,18 @@
           "node": "valladolid-campo-grande"
         },
         {
+          "line": "enlace-cambiador-villamuriel",
+          "node": "bif-cambiador-villamuriel"
+        },
+        {
+          "line": "ramal-magaz",
+          "node": "bif-villamuriel-de-cerrato"
+        },
+        {
+          "line": "venta-de-banos-palencia",
+          "node": "aguja-villalobon"
+        },
+        {
           "line": "palencia-santander",
           "node": "palencia"
         }
@@ -591,6 +603,18 @@
         {
           "line": "lav-valladolid-leon",
           "node": "valladolid-campo-grande"
+        },
+        {
+          "line": "enlace-cambiador-villamuriel",
+          "node": "bif-cambiador-villamuriel"
+        },
+        {
+          "line": "ramal-magaz",
+          "node": "bif-villamuriel-de-cerrato"
+        },
+        {
+          "line": "venta-de-banos-palencia",
+          "node": "aguja-villalobon"
         },
         {
           "line": "palencia-santander",
@@ -608,6 +632,18 @@
           "node": "valladolid-campo-grande"
         },
         {
+          "line": "enlace-cambiador-villamuriel",
+          "node": "bif-cambiador-villamuriel"
+        },
+        {
+          "line": "ramal-magaz",
+          "node": "bif-villamuriel-de-cerrato"
+        },
+        {
+          "line": "venta-de-banos-palencia",
+          "node": "aguja-villalobon"
+        },
+        {
           "line": "palencia-santander",
           "node": "palencia"
         }
@@ -621,6 +657,18 @@
         {
           "line": "lav-valladolid-leon",
           "node": "valladolid-campo-grande"
+        },
+        {
+          "line": "enlace-cambiador-villamuriel",
+          "node": "bif-cambiador-villamuriel"
+        },
+        {
+          "line": "ramal-magaz",
+          "node": "bif-villamuriel-de-cerrato"
+        },
+        {
+          "line": "venta-de-banos-palencia",
+          "node": "aguja-villalobon"
         },
         {
           "line": "palencia-santander",

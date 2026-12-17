@@ -508,8 +508,12 @@
       ],
       "via": [
         {
-          "line": "lav-valladolid-leon",
+          "line": "venta-de-banos-palencia",
           "node": "palencia"
+        },
+        {
+          "line": "valladolid-burgos",
+          "node": "venta-de-banos"
         }
       ]
     },
@@ -519,8 +523,20 @@
       ],
       "via": [
         {
-          "line": "lav-valladolid-leon",
+          "line": "venta-de-banos-palencia",
           "node": "palencia"
+        },
+        {
+          "line": "ramal-magaz",
+          "node": "aguja-villalobon"
+        },
+        {
+          "line": "enlace-cambiador-villamuriel",
+          "node": "bif-villamuriel-de-cerrato"
+        },
+        {
+          "line": "lav-valladolid-leon",
+          "node": "bif-cambiador-villamuriel"
         },
         {
           "line": "lav-madrid-valladolid",
@@ -534,8 +550,20 @@
       ],
       "via": [
         {
-          "line": "lav-valladolid-leon",
+          "line": "venta-de-banos-palencia",
           "node": "palencia"
+        },
+        {
+          "line": "ramal-magaz",
+          "node": "aguja-villalobon"
+        },
+        {
+          "line": "enlace-cambiador-villamuriel",
+          "node": "bif-villamuriel-de-cerrato"
+        },
+        {
+          "line": "lav-valladolid-leon",
+          "node": "bif-cambiador-villamuriel"
         },
         {
           "line": "lav-madrid-valladolid",
@@ -549,8 +577,20 @@
       ],
       "via": [
         {
-          "line": "lav-valladolid-leon",
+          "line": "venta-de-banos-palencia",
           "node": "palencia"
+        },
+        {
+          "line": "ramal-magaz",
+          "node": "aguja-villalobon"
+        },
+        {
+          "line": "enlace-cambiador-villamuriel",
+          "node": "bif-villamuriel-de-cerrato"
+        },
+        {
+          "line": "lav-valladolid-leon",
+          "node": "bif-cambiador-villamuriel"
         },
         {
           "line": "lav-madrid-valladolid",
@@ -568,8 +608,20 @@
       ],
       "via": [
         {
-          "line": "lav-valladolid-leon",
+          "line": "venta-de-banos-palencia",
           "node": "palencia"
+        },
+        {
+          "line": "ramal-magaz",
+          "node": "aguja-villalobon"
+        },
+        {
+          "line": "enlace-cambiador-villamuriel",
+          "node": "bif-villamuriel-de-cerrato"
+        },
+        {
+          "line": "lav-valladolid-leon",
+          "node": "bif-cambiador-villamuriel"
         },
         {
           "line": "lav-madrid-valladolid",
@@ -591,8 +643,20 @@
       ],
       "via": [
         {
-          "line": "lav-valladolid-leon",
+          "line": "venta-de-banos-palencia",
           "node": "palencia"
+        },
+        {
+          "line": "ramal-magaz",
+          "node": "aguja-villalobon"
+        },
+        {
+          "line": "enlace-cambiador-villamuriel",
+          "node": "bif-villamuriel-de-cerrato"
+        },
+        {
+          "line": "lav-valladolid-leon",
+          "node": "bif-cambiador-villamuriel"
         },
         {
           "line": "lav-madrid-valladolid",
@@ -614,8 +678,20 @@
       ],
       "via": [
         {
-          "line": "lav-valladolid-leon",
+          "line": "venta-de-banos-palencia",
           "node": "palencia"
+        },
+        {
+          "line": "ramal-magaz",
+          "node": "aguja-villalobon"
+        },
+        {
+          "line": "enlace-cambiador-villamuriel",
+          "node": "bif-villamuriel-de-cerrato"
+        },
+        {
+          "line": "lav-valladolid-leon",
+          "node": "bif-cambiador-villamuriel"
         },
         {
           "line": "lav-madrid-valladolid",
@@ -658,5 +734,75 @@
       "14223"
     ],
     "min_node_stops": 2
-  }
+  },
+  "route_overrides": [
+    {
+      "id": "villamuriel-aguilar",
+      "description": "El tren pasa por el cambiador de Villamuriel al sur de Palencia. Entre Palencia y Valladolid no hace paradas.",
+      "consecutive_stop_ids": [
+        "10600",
+        "14100",
+        "14114"
+      ],
+      "stop_mappings": {
+        "10600": {
+          "exits": [
+            "palencia"
+          ],
+          "via": [
+            {
+              "line": "venta-de-banos-palencia",
+              "node": "palencia"
+            },
+            {
+              "line": "ramal-magaz",
+              "node": "aguja-villalobon"
+            },
+            {
+              "line": "enlace-cambiador-villamuriel",
+              "node": "bif-villamuriel-de-cerrato"
+            },
+            {
+              "line": "lav-valladolid-leon",
+              "node": "bif-cambiador-villamuriel"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "villamuriel-reinosa",
+      "description": "El tren pasa por el cambiador de Villamuriel al sur de Palencia. Entre Palencia y Valladolid no hace paradas.",
+      "consecutive_stop_ids": [
+        "10600",
+        "14100",
+        "14202"
+      ],
+      "stop_mappings": {
+        "10600": {
+          "exits": [
+            "palencia"
+          ],
+          "via": [
+            {
+              "line": "venta-de-banos-palencia",
+              "node": "palencia"
+            },
+            {
+              "line": "ramal-magaz",
+              "node": "aguja-villalobon"
+            },
+            {
+              "line": "enlace-cambiador-villamuriel",
+              "node": "bif-villamuriel-de-cerrato"
+            },
+            {
+              "line": "lav-valladolid-leon",
+              "node": "bif-cambiador-villamuriel"
+            }
+          ]
+        }
+      }
+    }
+  ]
 }

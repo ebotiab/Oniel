@@ -115,6 +115,7 @@ class Settings(BaseSettings):
         "venta-de-banos-palencia",
         "ramal-magaz",
         "palencia-leon",
+        "enlace-cambiador-villamuriel",
     ]
 
 

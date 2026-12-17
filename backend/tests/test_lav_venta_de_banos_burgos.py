@@ -140,10 +140,10 @@ def test_it_starts_at_the_junction_the_leon_line_defines(line: BuiltNetwork) -> 
     ours = line.node("bif-venta-de-banos").spec
     assert not theirs.shared and ours.position == theirs.position
     assert all("burgos" not in c.id for c in leon.connections)
-    cerrato = next(n for n in leon.nodes if n.id == "bif-cerrato").position
+    cerrato = next(n for n in leon.nodes if n.id == "aguja-soto-cerrato").position
     link = load_network_spec(LINK_CERRATO_SPEC)
     assert link.line.link_of == LINE
-    assert [n.id for n in link.nodes] == ["bif-soto-de-cerrato", "bif-cerrato"]
+    assert [n.id for n in link.nodes] == ["bif-soto-de-cerrato", "aguja-soto-cerrato"]
     assert link.nodes[-1].position == cerrato
 
 
@@ -336,7 +336,7 @@ def test_stops_on_each_side_leave_by_the_right_node(spec: NetworkSpec) -> None:
         assert sm[stop_id].exits == ["bif-soto-de-cerrato"]
         assert [(v.line, v.node) for v in sm[stop_id].via] == [
             ("enlace-soto-de-cerrato", "bif-soto-de-cerrato"),
-            ("lav-valladolid-leon", "bif-cerrato"),
+            ("lav-valladolid-leon", "aguja-soto-cerrato"),
         ]
     for stop_id in ("20200", "22100", "31400", "08223"):
         assert sm[stop_id].exits == ["bif-soto-de-cerrato"] and not sm[stop_id].via
