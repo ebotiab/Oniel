@@ -24,24 +24,35 @@ class RegionalPortbou(unittest.TestCase):
     def test_el_horario_del_16_requeria_once_idas_regionales(self):
         anterior = json.loads((ROOT / "fuentes.json").read_text())["renfe-20261216"]
         raw, _, issues = read_trains("renfe", ROOT / anterior["archivo"])
-        self.comprobar(combine(raw, issues), (16, 17, 18, 21, 22, 23, 24, 28, 29, 30, 31), 82)
+        anterior_regional = json.loads((ROOT / "fuentes.json").read_text())["rodalies-20261216"]
+        trenes, _, avisos = read_trains("rodalies", ROOT / anterior_regional["archivo"])
+        frontera = [t for t in combine(trenes, avisos) if en_frontera(t)]
+        self.comprobar(
+            frontera,
+            combine(raw, issues),
+            (16, 17, 18, 21, 22, 23, 24, 28, 29, 30, 31),
+            82,
+            19,
+            28,
+            159,
+        )
 
     def test_la_vuelta_no_se_duplica(self):
-        self.comprobar(self.national, (16,), 92)
+        self.comprobar(self.regional, self.national, (16,), 95, 20, 29, 165)
 
-    def comprobar(self, oferta, dias_solo_regional, iguales):
+    def comprobar(self, regional, oferta, dias_solo_regional, iguales, portbou, cerbere, vueltas):
         observations = Counter()
-        new = list(comparar(self.regional, oferta, observations))
+        new = list(comparar(regional, oferta, observations))
         self.assertEqual(
             observations,
             {
                 "15900 con ida solo en el regional hasta Cerbère": len(dias_solo_regional),
-                "15904 tiene distinta hora en 79315": 19,
-                "15916 tiene distinta hora en 79315": 19,
+                "15904 tiene distinta hora en 79315": portbou,
+                "15916 tiene distinta hora en 79315": portbou,
                 "15918 termina en Portbou en un solo horario": 2,
-                "15918 tiene distinta hora en 79316": 28,
+                "15918 tiene distinta hora en 79316": cerbere,
                 "R11 con ambas ofertas de ida y tiempos iguales": iguales,
-                "vuelta de la R11 comprobada por las dos paradas, los permisos y las horas": 159,
+                "vuelta de la R11 comprobada por las dos paradas, los permisos y las horas": vueltas,
             },
         )
         self.assertEqual({t.number for t in new}, {"15900", "15918"})

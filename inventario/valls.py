@@ -36,6 +36,10 @@ ALIAS = {
     "30550": "17050",
     "30556": "17056",
     "33537": "15035",
+    "33550": "17050",
+    "33554": "17056",
+    "33571": "17501",
+    "33575": "17505",
     "15037": "15035",
     **{f"3356{i}": f"3556{i}" for i in (1, 2, 3, 4, 5, 7, 8, 9)},
 }
@@ -174,6 +178,11 @@ def fragmento(t, r):
         if (
             j
             and a.arrival != b.arrival
+            and not (
+                r.number == "33575"
+                and a.stop == "71204"
+                and (a.arrival, b.arrival, a.departure, b.departure) == (74520, 74580, 74580, 74580)
+            )
             and (a.arrival - b.arrival) not in {m * 60 for m in LLEGADA.get(a.stop, ())}
         ):
             raise ValueError(f"Revisar {r.number} en {a.stop} a la llegada")
@@ -224,7 +233,7 @@ def separar(trenes, nacionales, incidencias, comprobados):
             f = na.get((d, n))
             if (
                 f is None
-                and date(2027, 1, 7) <= d <= date(2027, 1, 14)
+                and date(2027, 1, 7) <= d <= date(2027, 1, 15)
                 and t.number in {"17501", "30501", "30550"}
             ):
                 vistos["R15 de Zaragoza sin oferta nacional desde el 7 de enero"] += 1

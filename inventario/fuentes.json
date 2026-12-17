@@ -75,15 +75,16 @@
     "sha256": "b9880e9b8b42950d02e0c6a3a931ba24a1eb49cf46578d5edfc48ee1690c803d"
   },
   "rodalies": {
-    "archivo": "originales/rodalies_2026-12-16.zip",
+    "archivo": "originales/rodalies_2026-12-17.zip",
     "autor": "Renfe Viajeros",
     "ficha": "https://data.renfe.com/dataset/horarios-cercanias",
     "licencia": "CC BY 4.0",
     "condiciones": "https://creativecommons.org/licenses/by/4.0/",
     "origen": "https://ssl.renfe.com/ftransit/Fichero_CER_FOMENTO/fomento_transit.zip",
-    "consulta": "2026-12-16T10:41:42+01:00",
-    "original_sha256": "c8ab14b8caccc6e84d98e172eea42eed23f814538adc01ea0fe540d132b000d6",
-    "sha256": "a53c3581df117fddb748e694b9188af38be16d2c9287ab103046f2bbbcbe28e2"
+    "consulta": "2026-12-17T11:09:02+01:00",
+    "original_sha256": "0dcc28d135a5116e63db79501881cfca34c21a7b0b226d30e03f9d3de0568303",
+    "sha256": "7fc69065e06bc2691755757b7571228cdd7fec95a0120ebe679f9c5c7961b370",
+    "desde": "2026-12-17"
   },
   "sncf": {
     "archivo": "originales/sncf_2026-12-16.zip",
@@ -2398,5 +2399,16 @@
     "consulta": "2026-12-17T06:02:21+01:00",
     "sha256": "c369662e2a4caea97d664bb34d16a162c3fc84bc0581c492d3c688ce941717db",
     "licencia": "Solo consulta. No se redistribuye el documento."
+  },
+  "rodalies-20261216": {
+    "archivo": "originales/rodalies_2026-12-16.zip",
+    "autor": "Renfe Viajeros",
+    "ficha": "https://data.renfe.com/dataset/horarios-cercanias",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://ssl.renfe.com/ftransit/Fichero_CER_FOMENTO/fomento_transit.zip",
+    "consulta": "2026-12-16T10:41:42+01:00",
+    "original_sha256": "c8ab14b8caccc6e84d98e172eea42eed23f814538adc01ea0fe540d132b000d6",
+    "sha256": "a53c3581df117fddb748e694b9188af38be16d2c9287ab103046f2bbbcbe28e2"
   }
 }

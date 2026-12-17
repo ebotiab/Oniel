@@ -6,7 +6,7 @@ from datetime import date, timedelta
 from castelldefels import HORAS, PLAN
 from r16 import por_fecha
 
-FECHAS = frozenset(date(2026, 12, 22) + timedelta(days=i) for i in range(24))
+FECHAS = frozenset(date(2026, 12, 22) + timedelta(days=i) for i in range(25))
 COMPLETOS = set(HORAS) - {"18054", "18055"}
 VILANOVA = "71700"
 FRAGMENTO = "18098"

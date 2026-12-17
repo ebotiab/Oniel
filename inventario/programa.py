@@ -14,7 +14,7 @@ from guadalquivir import contrastar as contrastar_jaen
 from horarios import Train, category, combine, inputs, national, station_code
 from ordinario import cotejar, resto
 from r11 import comparar as comparar_r11
-from r16 import corregir, regional
+from r16 import DESVIOS, corregir, regional
 from raiano import expected as raiano_expected
 from raiano import facts as raiano_facts
 from red import rail_codes
@@ -389,7 +389,11 @@ def patterns(downloads: Path | None = None):
         services = (
             regional_sections(
                 comparar_r11(
-                    resto(descontar(t for t in grouped if not regional(t))), reference, issues
+                    resto(
+                        descontar(t for t in grouped if not regional(t) and t.number not in DESVIOS)
+                    ),
+                    reference,
+                    issues,
                 ),
                 reference,
                 issues,

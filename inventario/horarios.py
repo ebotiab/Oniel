@@ -217,16 +217,17 @@ def inputs(base=ROOT, downloads=None):
         if hashlib.sha256(path.read_bytes()).hexdigest() != record["sha256"]:
             raise ValueError(f"{source}: la huella no coincide con la de la descarga comprobada")
         trains, stops, issues = read_trains(source, path)
-        if source == "renfe" and "renfe-20261216" in data:
-            previous = data["renfe-20261216"]
+        last = source + "-20261216"
+        if source in {"renfe", "rodalies"} and last in data:
+            previous = data[last]
             old = base / previous["archivo"]
             if downloads and (downloads / old.name).is_file():
                 old = downloads / old.name
             if hashlib.sha256(old.read_bytes()).hexdigest() != previous["sha256"]:
-                raise ValueError("La huella de la edición de Renfe del 16 no coincide")
+                raise ValueError(f"La huella de la edición de {source} del 16 no coincide")
             older, stations, problems = read_trains(source, old)
             if any(stops[k] != stations[k] for k in stops.keys() & stations.keys()):
-                raise ValueError("Revisar los cambios de paradas de Renfe")
+                raise ValueError(f"Revisar los cambios de paradas de {source}")
             stops = stations | stops
             issues.update(problems)
             trains = relevo(older, trains, date.fromisoformat(record["desde"]))

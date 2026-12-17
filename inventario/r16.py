@@ -132,9 +132,61 @@ def verificar_parcial(short, calls, obras):
         raise ValueError(f"Hora discordante en {short.trip} {a.stop}")
 
 
+DESVIOS = {"33573": "18093", "33558": "18096"}
+
+
+def comprobar_desvio(calls, regional, dia, idx):
+    """El plan por Vilafranca comparte tren aunque las dos tablas usen números distintos."""
+    num = regional.number
+    if not date(2026, 12, 17) <= dia <= OBRAS[1] or regional.label != "R16":
+        raise ValueError(f"Vigencia a revisar del {num}")
+    if num == "33573":
+        # El cuadro por Vilafranca confirma la salida de França a las 9:15.
+        candidatos = calls
+        extras = {"65403": (747, 748), "65401": (761, 762)}
+        desacuerdos = {"79400": (553, 553, 555, 555), "71802": (563, 564, 564, 565)}
+    else:
+        tramo = idx[dia, "18096"]
+        if (
+            not regional.block
+            or regional.block != tramo.block
+            or regional.calls[0] != tramo.calls[-1]
+        ):
+            raise ValueError("El 33558 no continúa el 18096 en L’Aldea")
+        candidatos = calls[-14:]
+        extras = {}
+        # El cuadro de obras publica las 00:04 en Sants.
+        desacuerdos = {"71801": (1441, 1444, 1440, 1442)}
+    if [(c.stop, c.boarding, c.alighting) for c in candidatos if c.stop == "71700"] != [
+        ("71700", False, False)
+    ]:
+        raise ValueError("Revisar el paso sin servicio por Vilanova")
+    if [(c.stop, c.arrival, c.departure) for c in regional.calls if c.stop in extras] != [
+        (k, a * 60, b * 60) for k, (a, b) in extras.items()
+    ]:
+        raise ValueError("Cambian las paradas de la R16 en el acceso a Tortosa")
+    nacional = [c for c in candidatos if c.stop != "71700"]
+    local = [c for c in regional.calls if c.stop not in extras]
+    vistos = set()
+    for a, b in zip(nacional, local, strict=True):
+        if a.stop != b.stop or not (b.boarding and b.alighting):
+            raise ValueError(f"Parada o permisos discordantes del {num}")
+        if (a.arrival, a.departure) != (b.arrival, b.departure):
+            if (a.arrival, a.departure, b.arrival, b.departure) != tuple(
+                60 * m for m in desacuerdos.get(a.stop, ())
+            ):
+                raise ValueError(f"Cambio de hora del {num} en {a.stop}")
+            vistos.add(a.stop)
+    if vistos != set(desacuerdos):
+        raise ValueError(f"Revisar los minutos del {num} en Barcelona")
+
+
 def corregir(trains: list[Train], regionales: list[Train], issues: Counter):
     nacionales = por_fecha(t for t in trains if t.number in TRONCO | EXTREMOS | {"14022"})
     locales = por_fecha(t for t in regionales if regional(t))
+    piezas = por_fecha(t for t in regionales if t.number in DESVIOS)
+    if set(piezas) != {(date(2026, 12, d), n) for d in range(17, 22) for n in DESVIOS}:
+        raise ValueError("Comprobar el calendario de los directos de la R16")
     variantes = defaultdict(set)
     usados = set()
     prolongaciones = set()
@@ -170,7 +222,26 @@ def corregir(trains: list[Train], regionales: list[Train], issues: Counter):
                     # en el GTFS regional y a las 21:02 en la oferta de extremo a extremo.
                     verificar_parcial(fragmento, calls, obras)
                     usados.add((day, piece))
+        for nuevo, anterior in DESVIOS.items():
+            if num == anterior and (day, nuevo) in piezas:
+                comprobar_desvio(calls, piezas.pop((day, nuevo)), day, locales)
+                issues[f"R16, fragmento {nuevo} del {num} por Vilafranca"] += 1
+                if nuevo == "33573":
+                    # La última página del cuadro R15 por Vilafranca coincide con
+                    # el 33573 en las salidas de França, Passeig y Sants.
+                    if tuple(c.stop for c in calls[:3]) != ("79400", "71802", "71801"):
+                        raise ValueError("Revisar el inicio del 18093")
+                    calls = (
+                        replace(calls[0], arrival=555 * 60, departure=555 * 60),
+                        replace(calls[1], arrival=564 * 60, departure=565 * 60),
+                        *calls[2:],
+                    )
+                    issues["18093, Camarles y Campredó solo en una de las ofertas"] += 1
+                else:
+                    issues["18096, salida de Sants a las 00:04 en dos de las tres ofertas"] += 1
         variantes[tren, tuple(calls)].add(day)
+    if piezas:
+        raise ValueError("Falta la oferta nacional de un regional por Vilafranca")
     if usados != set(locales) or prolongaciones != {k for k in nacionales if k[1] in EXTREMOS}:
         raise ValueError("Han cambiado las correspondencias de las ofertas de la R16")
     issues["prolongaciones de Vinaròs en las ofertas 18084 y 18189"] += len(prolongaciones)
