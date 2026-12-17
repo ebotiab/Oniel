@@ -5,7 +5,7 @@ from __future__ import annotations
 import datetime as dt
 from typing import Any, Literal
 
-from pydantic import BaseModel, Field, computed_field
+from pydantic import BaseModel, Field, computed_field, field_serializer
 
 from oniel.domain.annotations import INTERRUPTION
 from oniel.domain.station_closures import StationClosure
@@ -72,6 +72,8 @@ class LineSummary(BaseModel):
     link_towards: str | None = Field(default=None, exclude_if=lambda v: v is None)
     #: Estación en la que se puede invertir entre los dos brazos del triángulo de este enlace.
     link_reversal_at: str | None = Field(default=None, exclude_if=lambda v: v is None)
+    #: Solo se atribuyen al itinerario las circulaciones con fuente para la fecha de salida.
+    observed_passes_only: bool = Field(default=False, exclude_if=lambda v: not v)
     node_count: int
     segment_count: int
     shared_segment_ids: list[str] = Field(default_factory=list, exclude_if=lambda v: not v)
@@ -287,6 +289,11 @@ class NetworkIndexOut(WithAnnotations):
     #: dos del mismo lado no se pueden encadenar allí. Se calcula con la geometría completa
     #: (``oniel.routing.turns``) y viaja aquí para que el visor no tenga que medir ángulos.
     turns: dict[str, dict[str, int]] = Field(default_factory=dict)
+
+    @field_serializer("annotations", when_used="json")
+    def _index_annotations(self, notes: list[AnnotationOut]) -> list[dict[str, Any]]:
+        """Los proyectos del índice omiten solo nulos. El alias de cortes sigue íntegro."""
+        return [a.model_dump(mode="json", exclude_none=a.kind == "proyecto") for a in notes]
 
 
 class LineDetailOut(WithAnnotations):

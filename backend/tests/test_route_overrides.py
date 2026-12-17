@@ -792,6 +792,8 @@ def test_validate_reports_the_rules_and_no_problems() -> None:
         "badajoz-elvas.json": ["raiano-badajoz-elvas"],
         # El desvío del 15 al 21 de diciembre aún no existía en el GTFS del 8 de noviembre.
         TARRAGONA_BARCELONA_SPEC.name: ["por-vilafranca-diciembre-2026"],
+        "sant-vicenc-vilafranca.json": ["trenes-desviados-por-vilafranca"],
+        "hospitalet-sants.json": ["paso-acreditado-por-la-276"],
         CONV_SPEC.name: list(REFUERZOS_DICIEMBRE),
         MZCR_SPEC.name: list(REFUERZOS_DICIEMBRE),
         BCN_SPEC.name: [
@@ -802,6 +804,8 @@ def test_validate_reports_the_rules_and_no_problems() -> None:
         LAV_ALICANTE_SPEC.name: ["albacete-elche-sin-alicante", "madrid-murcia-sin-parada"],
         LAV_MURCIA_SPEC.name: ["albacete-elche-sin-alicante", "madrid-murcia-sin-parada"],
     }
+    expected["sant-vicenc-vilafranca.json"] = {"trenes-desviados-por-vilafranca": 0}
+    expected["hospitalet-sants.json"] = {"paso-acreditado-por-la-276": 0}
     expected["barcelona-sants-franca.json"] = {"tunel-de-arago-hasta-franca": 83}
     expected["logrono-miranda.json"] = {}
     expected["pamplona-altsasu.json"] = {}

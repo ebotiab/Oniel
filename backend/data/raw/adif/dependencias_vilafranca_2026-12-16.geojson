@@ -1,0 +1,155 @@
+{
+  "type": "FeatureCollection",
+  "crs": {
+    "type": "name",
+    "properties": {
+      "name": "EPSG:4326"
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "id": 18712,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          1.70316422917794,
+          41.3447226901838
+        ]
+      },
+      "properties": {
+        "FID": 18712,
+        "NOMBRE": "VILAFRANCA DEL PENEDES",
+        "COD_DEPEND": "72204",
+        "COD_TRAMO": "022400020",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "83054",
+        "CODIGO_POS": "8720",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4587708.1527,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 21391,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          1.92629332630734,
+          41.4787576531709
+        ]
+      },
+      "properties": {
+        "FID": 21391,
+        "NOMBRE": "MARTORELL CENTRAL",
+        "COD_DEPEND": "72209",
+        "COD_TRAMO": "022400060",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "81141",
+        "CODIGO_POS": "8760",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4603634.4486,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19155,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          1.9677408803652,
+          41.4733762259796
+        ]
+      },
+      "properties": {
+        "FID": 19155,
+        "NOMBRE": "CASTELLBISBAL",
+        "COD_DEPEND": "72210",
+        "COD_TRAMO": "022400070",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "80543",
+        "CODIGO_POS": "8755",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4603235.2164,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19888,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          1.98237545972924,
+          41.4532716483576
+        ]
+      },
+      "properties": {
+        "FID": 19888,
+        "NOMBRE": "CASTELLBISBAL-AGUJAS RUBI",
+        "COD_DEPEND": "A7220",
+        "COD_TRAMO": "022400075",
+        "COD_TIPO_D": "B",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "80543",
+        "CODIGO_POS": "8755",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4601072.6745,
+        "V_DESDE": 5
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20390,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          1.99299938506089,
+          41.4438970400872
+        ]
+      },
+      "properties": {
+        "FID": 20390,
+        "NOMBRE": "CASTELLBISBAL-AGUJAS MOLINS",
+        "COD_DEPEND": "A7229",
+        "COD_TRAMO": "022380015",
+        "COD_TIPO_D": "B",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "80543",
+        "CODIGO_POS": "8755",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4600082.7233,
+        "V_DESDE": 5
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20570,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.10091765980881,
+          41.3641946221843
+        ]
+      },
+      "properties": {
+        "FID": 20570,
+        "NOMBRE": "LHOSPITALET DE LLOBREGAT",
+        "COD_DEPEND": "72305",
+        "COD_TRAMO": "022760200",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "81017",
+        "CODIGO_POS": "8901",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4591757.1971,
+        "V_DESDE": 1
+      }
+    }
+  ]
+}

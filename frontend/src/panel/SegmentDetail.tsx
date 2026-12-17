@@ -40,6 +40,7 @@ export function SegmentDetail({ notice, segment, network, sources, operators, re
   const [alternativas, setAlternativas] = useState<AlternativesOut | null>(null)
   const apiAvailable = useApiStatus() === 'disponible'
   const line = network.lines.find((l) => l.id === segment.line_id)
+  const soloAcreditados = line?.observed_passes_only || line?.link_reversal_at
 
   const analysisDay = referenceDate ?? services?.date
   // Si el tramo se cortara: va aparte de la lista de trenes y, si no llega, la ficha sigue entera.
@@ -191,7 +192,7 @@ export function SegmentDetail({ notice, segment, network, sources, operators, re
         {services && (services.passes.length > 0 || !horarioIncompleto(services)) && (
           <span className="datos suave">
             {' '}
-            · {services.passes.length} el {formatDate(services.date)}
+            · {soloAcreditados ? `${services.passes.length} con paso acreditado` : services.passes.length} el {formatDate(services.date)}
           </span>
         )}
       </h3>
@@ -231,7 +232,7 @@ export function SegmentDetail({ notice, segment, network, sources, operators, re
           {/* un tramo puede no llevar ningún tren de los horarios: se dice, en vez de un recuento a cero */}
           {services.passes.length === 0 && horarioIncompleto(services) ? null : services.passes.length === 0 ? (
             <p className="suave" data-testid="tramo-sin-trenes">
-              {line?.link_reversal_at ? 'Ningún tren tiene un paso acreditado por este enlace ese día. Consulta la ficha de' : 'Ningún tren de los horarios cargados recorre este tramo ese día. Por dónde van los que pasan cerca está en la ficha de'}{' '}
+              {soloAcreditados ? 'Ningún tren tiene un paso acreditado por este enlace ese día. Consulta la ficha de' : 'Ningún tren de los horarios cargados recorre este tramo ese día. Por dónde van los que pasan cerca está en la ficha de'}{' '}
               <button type="button" className="enlace-nodo" onClick={() => onSelectNode(segment.from_node_id)}>
                 {segment.from_name}
               </button>{' '}

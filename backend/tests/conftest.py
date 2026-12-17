@@ -139,6 +139,8 @@ SPECS = [
     DATA_DIR / "curated" / "badajoz-elvas.json",
     DATA_DIR / "curated" / "enlace-blancales-yeles.json",
     DATA_DIR / "curated" / "barcelona-sants-franca.json",
+    DATA_DIR / "curated" / "sant-vicenc-vilafranca.json",
+    DATA_DIR / "curated" / "hospitalet-sants.json",
 ]
 SOURCES = DATA_DIR / "curated" / "sources.json"
 #: Fichero de horarios fijo de las pruebas: el del 8 de noviembre de 2026, por su nombre. Los

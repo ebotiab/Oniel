@@ -16,6 +16,7 @@ from conftest import (
     MEDITERRANEO_SPEC,
     SOURCES,
     SPEC,
+    TARRAGONA_BARCELONA_SPEC,
     VALENCIA_ALICANTE_SPEC,
 )
 from pydantic import ValidationError
@@ -45,6 +46,7 @@ SPECS = [
     MEDITERRANEO_SPEC,
     VALENCIA_ALICANTE_SPEC,
     LOGRONO_MIRANDA_SPEC,
+    TARRAGONA_BARCELONA_SPEC,
 ]
 
 #: Una línea de juguete, con sus nodos en el orden del kilometraje.

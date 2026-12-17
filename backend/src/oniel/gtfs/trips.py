@@ -369,7 +369,11 @@ def _via_other_lines(
     if isinstance(legs, str) or not legs:
         return {}, None  # el camino no se puede seguir en esta ejecución: línea recta
     first, last = legs[0], legs[-1]
-    note: str | None = f"está en {last.line_with_article}"
+    # Una distancia de referencia permite repartir el tiempo entre paradas.
+    # Por sí sola no identifica el acceso utilizado por el tren.
+    note: str | None = (
+        "queda fuera de esta línea" if last.distance_only else f"está en {last.line_with_article}"
+    )
     by_lines = sum(leg.km for leg in legs)
     if by_lines == 0:
         return {}, note
@@ -382,7 +386,12 @@ def _via_other_lines(
         tail = haversine_km((last.end.lon, last.end.lat), stop_coord)
         note = None
     exits = [own[e] for e in mapping.exits if e in own]
-    if note is not None and len(legs) == 1 and any(e.id != first.join.id for e in exits):
+    if (
+        note is not None
+        and len(legs) == 1
+        and not first.distance_only
+        and any(e.id != first.join.id for e in exits)
+    ):
         note += f", con la que este tren enlaza en {first.join.label}"
     distances = {}
     for exit_node in exits:
@@ -391,7 +400,7 @@ def _via_other_lines(
         if exit_node.id != first.join.id:
             link = haversine_km((exit_node.lon, exit_node.lat), (first.join.lon, first.join.lat))
             parts.append(f"{link:.0f} km en línea recta hasta {first.join.label}")
-        if len(legs) == 1 and not external:
+        if len(legs) == 1 and not external and not first.distance_only:
             parts.append(f"{first.km:.0f} km por esa línea hasta {stop_name}")
         else:
             parts.extend(

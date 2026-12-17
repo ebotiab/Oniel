@@ -26,6 +26,19 @@ test.describe('Anotaciones de red: datos y registro de capas', () => {
     }
   })
 
+  test('los proyectos conservan fechas y geometrías al reponer los nulos del índice', () => {
+    const proyectos = indice.annotations!.filter((a) => a.kind === 'proyecto')
+    expect(proyectos.length).toBeGreaterThan(0)
+    for (const p of proyectos) {
+      expect(p).not.toHaveProperty('schedule_note')
+      const ficha = red.annotations.find((a) => a.id === p.id)!
+      expect(ficha.schedule_note).toBeNull()
+      expect(ficha.geometry).toEqual(p.geometry ?? null)
+      expect(ficha.expected_end_date).toEqual(p.expected_end_date ?? null)
+      expect(Object.fromEntries(Object.entries(ficha).filter(([, v]) => v !== null))).toEqual(p)
+    }
+  })
+
   test('cada tipo que trae la instantánea tiene su capa en el registro', () => {
     for (const a of red.annotations) expect(annotationLayer(a.kind), a.kind).toBeDefined()
     // sin tipos repetidos ni propiedades de trazo repetidas: cada capa marca sus tramos con la suya

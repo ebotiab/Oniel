@@ -41,22 +41,26 @@ test.describe('Línea de València a Camp de Tarragona: une la alta velocidad de
     expect(red.lines.find((l) => l.id === LINEA)?.gauge_mm).toBe(1668)
   })
 
-  test('de València a Barcelona hay dos recorridos, por la costa de Tarragona o por Camp de Tarragona; la vuelta por Madrid se descarta por larga', () => {
+  test('de València a Barcelona hay tres recorridos por la costa, Vilafranca o Camp de Tarragona y se descarta la vuelta por Madrid', () => {
     const costa = findRoutes(grafo, SOROLLA, 'barcelona-sants')
-    expect(costa.map((r) => r.length_km)).toEqual([345.2, 365.4])
+    expect(costa.map((r) => r.length_km)).toEqual([345.2, 360.5, 365.4])
     expect(costa[0].line_ids).toEqual([LINEA, 'tarragona-barcelona'])
-    expect(costa[1].line_ids).toEqual([LINEA, 'lav-madrid-barcelona'])
+    expect(costa[1].line_ids).toEqual([LINEA, 'tarragona-barcelona', 'sant-vicenc-vilafranca'])
+    expect(costa[1].segment_ids.at(-1)).toBe('hospitalet-sants:l-hospitalet-de-llobregat:barcelona-sants')
+    expect(costa[2].line_ids).toEqual([LINEA, 'lav-madrid-barcelona'])
     // sin el tope de los rodeos aparece: mide 2,9 veces lo que el camino de la costa
     const todos = findRoutes(grafo, SOROLLA, 'barcelona-sants', undefined, null, null)
     expect(todos.some(r => r.length_km === 1009.7)).toBe(true)
     expect(findRoutes(grafo, NORD, 'castello-de-la-plana').map((r) => r.length_km)).toEqual([73.7])
     // y de Madrid a Barcelona hay ya otros caminos por València, por Cuenca o por Albacete, que acaban por la
-    // alta velocidad o por la costa de Tarragona, y uno que deja la alta velocidad en Camp de Tarragona
+    // alta velocidad, por Vilafranca o por la costa de Tarragona, y uno que deja la alta velocidad en Camp de Tarragona
     const aBarcelona = findRoutes(grafo, 'madrid-puerta-de-atocha', 'barcelona-sants')
     // y, desde la línea de València a Alicante por Xàtiva, dos más: por Albacete, Alicante y Xàtiva
     // por la costa de Tarragona hay que invertir la marcha en Cambrils (648,6 km; sin la regla de giro, 632,0), y los
     // dos que iban por Albacete a València ya no salen: giraban en la bifurcación de Albacete
-    expect(aBarcelona.slice(0, 4).map((r) => r.length_km)).toEqual([620.1, 648.6, 734.9, 755.1])
+    expect(aBarcelona.slice(0, 6).map((r) => r.length_km)).toEqual([620.1, 648.6, 663.8, 734.9, 750.1, 755.1])
+    expect(aBarcelona[2].node_ids).toContain('vilafranca-del-penedes-convencional')
+    expect(aBarcelona[4].node_ids).toContain('vilafranca-del-penedes-convencional')
     expect(aBarcelona.some(r => r.node_ids.includes('almansa') && r.length_km === 829.9)).toBe(true)
     expect(aBarcelona[1].reverse_node_ids).toEqual(['cambrils'])
   })

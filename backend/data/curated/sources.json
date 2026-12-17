@@ -4675,6 +4675,78 @@
       "coverage": "Ocho tramos de vía con la referencia 24 que forman las dos vías de la curva entre las líneas de Levante y Andalucía.",
       "notes": "De la respuesta de la API se conservan los identificadores, las versiones y las etiquetas de infraestructura. La geometría y la longitud son de Adif. ETCS figura con el nivel 2 en los ocho tramos. El mapa 4 de Adif reúne en la zona símbolos de las líneas que se unen aquí.",
       "file": "raw/osm/atributos_024_2026-12-16.json"
+    },
+    {
+      "id": "adif-dependencias-vilafranca",
+      "name": "Dependencias de Adif en la línea de Vilafranca del Penedès",
+      "publisher": "© Administrador de infraestructuras ferroviarias",
+      "url": "https://www.arcgis.com/home/item.html?id=b181bd5b69bb40aca11892a6361c39f5",
+      "license": "© Administrador de infraestructuras ferroviarias. Cualquier uso con la mención de autoría indicada en la ficha",
+      "license_url": "https://www.arcgis.com/home/item.html?id=b181bd5b69bb40aca11892a6361c39f5",
+      "retrieved_on": "2026-12-16",
+      "coverage": "Puntos de paso de la 240 y unión con la 276 en L’Hospitalet.",
+      "notes": "Selección de seis entidades de la edición V68. Las dos agujas de Castellbisbal sitúan las bifurcaciones. Los otros cuatro puntos son referencias de paso para los regionales.",
+      "file": "raw/adif/dependencias_vilafranca_2026-12-16.geojson"
+    },
+    {
+      "id": "renfe-276-15-17050",
+      "name": "Paso del 17050 hacia Sants por la línea 276, salida del 15/12/2026",
+      "publisher": "Renfe Viajeros, copia en renfe-tracker de EdenRochmanSharabi",
+      "url": "https://raw.githubusercontent.com/EdenRochmanSharabi/renfe-tracker/c8b5cdee115e9f587f3c010facaec4dfb58cac79/extra/2026-12-15/17-20.json",
+      "license": "Renfe Viajeros. CC BY 4.0.",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "retrieved_on": "2026-12-17",
+      "coverage": "Posición del regional 17050 a las 18:20:12 del 15 de diciembre en 41.36769°, 2.11533°.",
+      "notes": "Selección de la hora y las ocho primeras columnas de la posición de este tren. Se usa la hora de la posición en Madrid. El archivo está fechado en UTC.",
+      "file": "raw/renfe/renfe_archivo_2026-12-15-17-20.json"
+    },
+    {
+      "id": "renfe-276-15-18096",
+      "name": "Paso del 18096 hacia Sants por la línea 276, salida del 15/12/2026",
+      "publisher": "Renfe Viajeros, copia en renfe-tracker de EdenRochmanSharabi",
+      "url": "https://raw.githubusercontent.com/EdenRochmanSharabi/renfe-tracker/c8b5cdee115e9f587f3c010facaec4dfb58cac79/extra/2026-12-15/23-12.json",
+      "license": "Renfe Viajeros. CC BY 4.0.",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "retrieved_on": "2026-12-17",
+      "coverage": "Posición del regional 18096 a las 00:11:56 del 16 de diciembre en 41.36809°, 2.11724°.",
+      "notes": "Selección de la hora y las ocho primeras columnas de la posición de este tren. Se usa la hora de la posición en Madrid. El archivo está fechado en UTC.",
+      "file": "raw/renfe/renfe_archivo_2026-12-15-23-12.json"
+    },
+    {
+      "id": "renfe-276-16-17050",
+      "name": "Paso del 17050 hacia Sants por la línea 276, salida del 16/12/2026",
+      "publisher": "Renfe Viajeros",
+      "url": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
+      "license": "Renfe Viajeros. CC BY 4.0.",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "retrieved_on": "2026-12-16",
+      "coverage": "Posición del regional 17050 a las 17:51:22 del 16 de diciembre en 41.367695°, 2.1153288°.",
+      "notes": "Hora local de consulta del fichero de Renfe. La cabecera de las posiciones se conserva como fue recibida, con una hora de diferencia. Se comprueba la posición frente a todas las líneas de Adif en el entorno de L’Hospitalet.",
+      "file": "raw/renfe/posiciones_renfe_2026-12-16_1751.json"
+    },
+    {
+      "id": "renfe-276-16-17056",
+      "name": "Paso del 17056 hacia Sants por la línea 276, salida del 16/12/2026",
+      "publisher": "Renfe Viajeros",
+      "url": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
+      "license": "Renfe Viajeros. CC BY 4.0.",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "retrieved_on": "2026-12-16",
+      "coverage": "Posición del regional 17056 a las 22:26:32 del 16 de diciembre en 41.36772°, 2.1154191°.",
+      "notes": "Hora local de consulta del fichero de Renfe. La cabecera de las posiciones se conserva como fue recibida, con una hora de diferencia. Se comprueba la posición frente a todas las líneas de Adif en el entorno de L’Hospitalet.",
+      "file": "raw/renfe/posiciones_renfe_2026-12-16_2226.json"
+    },
+    {
+      "id": "renfe-276-16-18096",
+      "name": "Paso del 18096 hacia Sants por la línea 276, salida del 16/12/2026",
+      "publisher": "Renfe Viajeros",
+      "url": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
+      "license": "Renfe Viajeros. CC BY 4.0.",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "retrieved_on": "2026-12-17",
+      "coverage": "Posición del regional 18096 a las 00:11:33 del 17 de diciembre en 41.367275°, 2.1140645°.",
+      "notes": "Hora local de consulta del fichero de Renfe. La cabecera de las posiciones se conserva como fue recibida, con una hora de diferencia. Se comprueba la posición frente a todas las líneas de Adif en el entorno de L’Hospitalet.",
+      "file": "raw/renfe/posiciones_renfe_2026-12-17_0011.json"
     }
   ]
 }
