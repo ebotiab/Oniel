@@ -1,0 +1,102 @@
+{
+  "gps-2026-10-18": {
+    "autor": "Renfe Viajeros, copia de renfe-tracker",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://raw.githubusercontent.com/EdenRochmanSharabi/renfe-tracker/c8b5cdee115e9f587f3c010facaec4dfb58cac79/gps/2026-10-18.json",
+    "consulta": "2026-12-17T04:19:23+01:00",
+    "fecha_utc": "2026-10-18",
+    "archivo": "gps-2026-10-18.json.gz",
+    "sha256": "530455909a3cc8bf22cbd7fe5813a857ea4847e7a4d019d359784db24da04c99"
+  },
+  "gps-2026-10-19": {
+    "autor": "Renfe Viajeros, copia de renfe-tracker",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://raw.githubusercontent.com/EdenRochmanSharabi/renfe-tracker/c8b5cdee115e9f587f3c010facaec4dfb58cac79/gps/2026-10-19.json",
+    "consulta": "2026-12-17T04:19:23+01:00",
+    "fecha_utc": "2026-10-19",
+    "archivo": "gps-2026-10-19.json.gz",
+    "sha256": "c5438651e411d6bd8347e45617f6aecc918cce01676ba7e67a55a0152353c4e0"
+  },
+  "gps-2026-10-20": {
+    "autor": "Renfe Viajeros, copia de renfe-tracker",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://raw.githubusercontent.com/EdenRochmanSharabi/renfe-tracker/c8b5cdee115e9f587f3c010facaec4dfb58cac79/gps/2026-10-20.json",
+    "consulta": "2026-12-17T00:05:34+01:00",
+    "fecha_utc": "2026-10-20",
+    "archivo": "gps-2026-10-20.json.gz",
+    "sha256": "9743d57d48f701f28d3a8aaf18c84d129ade3e9d23f243f8e0ebb6cb4039ab02"
+  },
+  "gps-2026-10-21": {
+    "autor": "Renfe Viajeros, copia de renfe-tracker",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://raw.githubusercontent.com/EdenRochmanSharabi/renfe-tracker/c8b5cdee115e9f587f3c010facaec4dfb58cac79/gps/2026-10-21.json",
+    "consulta": "2026-12-17T04:19:23+01:00",
+    "fecha_utc": "2026-10-21",
+    "archivo": "gps-2026-10-21.json.gz",
+    "sha256": "7e79ce0db1af99ec02e4e1cd54e40000306ac00280bbce633833746d3bd9f96d"
+  },
+  "gps-2026-10-22": {
+    "autor": "Renfe Viajeros, copia de renfe-tracker",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://raw.githubusercontent.com/EdenRochmanSharabi/renfe-tracker/c8b5cdee115e9f587f3c010facaec4dfb58cac79/gps/2026-10-22.json",
+    "consulta": "2026-12-17T04:19:23+01:00",
+    "fecha_utc": "2026-10-22",
+    "archivo": "gps-2026-10-22.json.gz",
+    "sha256": "07d2b1aeeeac285569037a75c84ba2f5aed505f3ee366995d6bbdd02181a985e"
+  },
+  "gps-2026-10-23": {
+    "autor": "Renfe Viajeros, copia de renfe-tracker",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://raw.githubusercontent.com/EdenRochmanSharabi/renfe-tracker/c8b5cdee115e9f587f3c010facaec4dfb58cac79/gps/2026-10-23.json",
+    "consulta": "2026-12-17T04:19:23+01:00",
+    "fecha_utc": "2026-10-23",
+    "archivo": "gps-2026-10-23.json.gz",
+    "sha256": "487326e5fb968938c719a82502b498bebb8ed912c8579f273f6bdb7ac16c8e0a"
+  },
+  "gps-2026-10-24": {
+    "autor": "Renfe Viajeros, copia de renfe-tracker",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://raw.githubusercontent.com/EdenRochmanSharabi/renfe-tracker/c8b5cdee115e9f587f3c010facaec4dfb58cac79/gps/2026-10-24.json",
+    "consulta": "2026-12-17T04:19:25+01:00",
+    "fecha_utc": "2026-10-24",
+    "archivo": "gps-2026-10-24.json.gz",
+    "sha256": "810d4da2a75e561ca917c31adacaf81314f48d7d9d279797a8dba775ab7c42ff"
+  },
+  "gps-2026-10-25": {
+    "autor": "Renfe Viajeros, copia de renfe-tracker",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://raw.githubusercontent.com/EdenRochmanSharabi/renfe-tracker/c8b5cdee115e9f587f3c010facaec4dfb58cac79/gps/2026-10-25.json",
+    "consulta": "2026-12-17T00:05:34+01:00",
+    "fecha_utc": "2026-10-25",
+    "archivo": "gps-2026-10-25.json.gz",
+    "sha256": "d0cc50480a2f3b375e6d273c2a7ad4034e6dd3ce27c09a3f2e256298b889c932"
+  },
+  "gps-2026-10-26": {
+    "autor": "Renfe Viajeros, copia de renfe-tracker",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://raw.githubusercontent.com/EdenRochmanSharabi/renfe-tracker/c8b5cdee115e9f587f3c010facaec4dfb58cac79/gps/2026-10-26.json",
+    "consulta": "2026-12-17T04:19:25+01:00",
+    "fecha_utc": "2026-10-26",
+    "archivo": "gps-2026-10-26.json.gz",
+    "sha256": "9c51149ba6bcb97ab68801b37e3fc4986f3eacd96225c8dd3723a97a8fe54eed"
+  },
+  "gps-2026-10-27": {
+    "autor": "Renfe Viajeros, copia de renfe-tracker",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://raw.githubusercontent.com/EdenRochmanSharabi/renfe-tracker/c8b5cdee115e9f587f3c010facaec4dfb58cac79/gps/2026-10-27.json",
+    "consulta": "2026-12-17T04:19:25+01:00",
+    "fecha_utc": "2026-10-27",
+    "archivo": "gps-2026-10-27.json.gz",
+    "sha256": "3316ef5d1358379fa2723960a422807f67a45751d872e959408553eb2202d47c"
+  }
+}

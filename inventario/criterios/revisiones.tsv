@@ -65,3 +65,4 @@ I001	AV	2026-12-16	Del cambio de gestor de Adif a LFP, en Llers, a la intersecci
 200-centre	MD	2026-12-16	Túnel de Aragó compartido hasta B7181. De allí a B7183 y 79400 por el ramal de Glòries. Los regionales que paran en Passeig de Gràcia y Estació de França no pasan por El Clot.	-
 240	MD	2026-12-17	El desvío se confirma por los cuadros de las líneas R15 y R16 en los dos sentidos. Se mide solo la 240 hasta L’Hospitalet de Llobregat.	-
 276-sants	MD	2026-12-17	Paso por la 276 acreditado en dirección Sants. No computa en la cobertura hasta comprobar el otro sentido.	-
+068	AV	2026-12-17	Enlace de Vallecas a Los Gavilanes. Tramo 120680010, intercambia la 050 y la 010 sin pasar por Atocha. La relación sur–noreste la acredita Fomento. El patrón sin parada en Madrid enlaza Zaragoza con Córdoba o Ciudad Real. No hay servicios de Iryo con ese par de paradas consecutivas en la edición vigente.	-

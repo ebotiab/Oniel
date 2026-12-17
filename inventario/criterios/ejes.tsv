@@ -12,7 +12,7 @@ id	ámbito	corredor	secuencia	contraste
 050-sur	AV+MD	Madrid – Calatayud – Zaragoza – Lleida – Barcelona	60000 050 B4030 054 B4043 050 B4054 056 B4100 050 71801	renfe iryo ouigo
 050-z	AV	Directa de Zaragoza	B4030 050 B4043	renfe iryo ouigo
 050-l	AV	Directa de Lleida	B4054 050 B4100	renfe iryo ouigo
-068	AV	Vallecas – Los Gavilanes	B6001 068 B3710	renfe iryo
+068	AV	Vallecas – Los Gavilanes	B6001 068 B3710	renfe
 070	AV+MD	Zaragoza – Tardienta – Huesca	B4041 070 74200	renfe
 050-norte	AV+MD	Barcelona – Girona – Figueres – límite LFP	71801 050 04313	renfe sncf
 I001	AV	Límite Adif – frontera del Pertús	04313 I001 LFP-frontera	renfe sncf rfig

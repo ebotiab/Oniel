@@ -291,14 +291,16 @@ def parallel_rules(sections, same_ends, links):
     return rules
 
 
-def platform(entry, previous, start, incoming, outgoing, coords, limit):
-    """Solo el trozo de vía común entre el origen de Adif y la parada del andén."""
+def platform(entry, previous, start, incoming, outgoing, coords, limit, *, reverse=False):
+    """Solo el trozo común entre el origen de Adif y el nodo donde cambia la línea."""
     if not entry or not previous:
         return None
     a = segment_lines(previous).get(incoming)
     b = segment_lines(entry).get(outgoing)
     if a is None or b is None:
         return None
+    if reverse:
+        a = a.reverse()
     stop = Point(TO_GRID(*coords))
     if (
         Point(a.coords[-1]).distance(stop) > 1
@@ -339,6 +341,21 @@ def calders_platform(entry, previous, start):
     )
 
 
+def vallecas_junction(entry, previous, start):
+    # B6001 es el origen común de 120500020 y 120680010. Desde Guadalajara
+    # se recorre la 050 en sentido decreciente hasta la aguja de la 068.
+    return platform(
+        entry,
+        previous,
+        start,
+        "lav-madrid-barcelona:bif-vallecas-av:guadalajara-yebes",
+        "enlace-perales-del-rio:bif-vallecas-av:bif-los-gavilanes",
+        (-3.618553, 40.338091),
+        80,
+        reverse=True,
+    )
+
+
 def contrast(axes, manifest, links, identified=None, pairs=None, sections=None):
     pinned = identified or {}
     unknown = set(links) - set(axes)
@@ -354,16 +371,17 @@ def contrast(axes, manifest, links, identified=None, pairs=None, sections=None):
             part = step.part
             local = geo
             platforms = {
-                "022000570": (sants_platform, "barcelona-girona-portbou"),
-                "022400010": (calders_platform, "sant-vicenc-vilafranca"),
+                "022000570": (sants_platform, "barcelona-girona-portbou", "tarragona-barcelona"),
+                "022400010": (calders_platform, "sant-vicenc-vilafranca", "tarragona-barcelona"),
+                "120680010": (vallecas_junction, "enlace-perales-del-rio", "lav-madrid-barcelona"),
             }
             if part.section.key in platforms and not part.start and local is not None:
-                # La referencia de Adif cae antes del nodo de parada.
+                # La referencia de Adif cae antes del nodo común.
                 # No se extiende el umbral ni se crea una vía entre extremos inconexos.
-                check, exit_line = platforms[part.section.key]
+                check, exit_line, approach = platforms[part.section.key]
                 common = check(
                     manifest.get(f"lines/{exit_line}.json"),
-                    manifest.get("lines/tarragona-barcelona.json"),
+                    manifest.get(f"lines/{approach}.json"),
                     Point(part.geometry.coords[0]),
                 )
                 if common:
