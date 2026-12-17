@@ -1,0 +1,193 @@
+{
+  "commit": "e7da567ec452026a526c538644f0cb63d773e29a",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-17T03:49:30+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-17T02:49:57.527Z",
+    "fin": "2026-12-17T02:50:42.123Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1399,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/madrid-chamartin/murcia-del-carmen",
+        "identificador": "recorrido",
+        "t": 2405,
+        "width": 1440,
+        "scroll": 1440,
+        "opciones": [
+          "493,4 km",
+          "529,5 km",
+          "549,7 km"
+        ]
+      },
+      {
+        "ruta": "/recorridos/murcia-del-carmen/madrid-chamartin",
+        "identificador": "recorrido",
+        "t": 2094,
+        "width": 1440,
+        "scroll": 1440,
+        "opciones": [
+          "493,4 km",
+          "529,5 km",
+          "549,7 km"
+        ]
+      },
+      {
+        "ruta": "/recorridos/ourense/alicante-terminal",
+        "identificador": "recorrido",
+        "t": 2100,
+        "width": 1440,
+        "scroll": 1440,
+        "opciones": [
+          "911,4 km",
+          "922,7 km",
+          "947,5 km"
+        ]
+      },
+      {
+        "ruta": "/recorridos/alicante-terminal/ourense",
+        "identificador": "recorrido",
+        "t": 1784,
+        "width": 1440,
+        "scroll": 1440,
+        "opciones": [
+          "911,4 km",
+          "922,7 km",
+          "947,5 km"
+        ]
+      },
+      {
+        "ruta": "/recorridos/madrid-chamartin/vigo-urzaiz",
+        "identificador": "recorrido",
+        "t": 2656,
+        "width": 1440,
+        "scroll": 1440,
+        "opciones": [
+          "639,8 km",
+          "643,0 km",
+          "713,8 km"
+        ]
+      },
+      {
+        "ruta": "/recorridos/vigo-urzaiz/madrid-chamartin",
+        "identificador": "recorrido",
+        "t": 2078,
+        "width": 1440,
+        "scroll": 1440,
+        "opciones": [
+          "639,8 km",
+          "643,0 km",
+          "713,8 km"
+        ]
+      }
+    ],
+    "referencia": "2027-01-15",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {},
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 135
+  },
+  "movil": {
+    "inicio": "2026-12-17T02:50:42.254Z",
+    "fin": "2026-12-17T02:51:35.612Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 2061,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/madrid-chamartin/murcia-del-carmen",
+        "identificador": "recorrido",
+        "t": 3233,
+        "width": 412,
+        "scroll": 412,
+        "opciones": [
+          "493,4 km",
+          "529,5 km",
+          "549,7 km"
+        ]
+      },
+      {
+        "ruta": "/recorridos/murcia-del-carmen/madrid-chamartin",
+        "identificador": "recorrido",
+        "t": 2709,
+        "width": 412,
+        "scroll": 412,
+        "opciones": [
+          "493,4 km",
+          "529,5 km",
+          "549,7 km"
+        ]
+      },
+      {
+        "ruta": "/recorridos/ourense/alicante-terminal",
+        "identificador": "recorrido",
+        "t": 2435,
+        "width": 412,
+        "scroll": 412,
+        "opciones": [
+          "911,4 km",
+          "922,7 km",
+          "947,5 km"
+        ]
+      },
+      {
+        "ruta": "/recorridos/alicante-terminal/ourense",
+        "identificador": "recorrido",
+        "t": 1635,
+        "width": 412,
+        "scroll": 412,
+        "opciones": [
+          "911,4 km",
+          "922,7 km",
+          "947,5 km"
+        ]
+      },
+      {
+        "ruta": "/recorridos/madrid-chamartin/vigo-urzaiz",
+        "identificador": "recorrido",
+        "t": 3221,
+        "width": 412,
+        "scroll": 412,
+        "opciones": [
+          "639,8 km",
+          "643,0 km",
+          "713,8 km"
+        ]
+      },
+      {
+        "ruta": "/recorridos/vigo-urzaiz/madrid-chamartin",
+        "identificador": "recorrido",
+        "t": 2114,
+        "width": 412,
+        "scroll": 412,
+        "opciones": [
+          "639,8 km",
+          "643,0 km",
+          "713,8 km"
+        ]
+      }
+    ],
+    "referencia": "2027-01-15",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {},
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 135
+  }
+}
