@@ -28,9 +28,9 @@ test('de Delicias a Reus por Caspe se sigue el túnel de Portillo y Goya', async
 })
 
 test('los trenes de Móra y Caspe se distinguen del resto en Zaragoza y no se prolongan en enero @api', async ({ request, page }) => {
-  test.skip(Boolean(process.env.ONIEL_E2E_STATIC), 'Contrasta los calendarios de dos fechas en la API.')
-  for (const [date, total] of [['2026-12-18', 42], ['2027-01-06', 41], ['2027-01-07', 34]] as const) {
-    const parcial = date === '2027-01-07'
+  test.skip(Boolean(process.env.ONIEL_E2E_STATIC), 'Contrasta los calendarios de cuatro fechas en la API.')
+  for (const [date, total] of [['2026-12-18', 42], ['2027-01-06', 41], ['2027-01-07', 34], ['2027-01-15', 36]] as const) {
+    const parcial = date >= '2027-01-07'
     const pasos = async (id: string) => {
       const r = await request.get('/api/segments/' + id + '/services', { params: { date } })
       expect(r.ok()).toBeTruthy()

@@ -236,6 +236,10 @@ Para cada tramo, Oniel dice cuántos trenes lo recorren un día y si, con el tra
 
 Cada tramo se cierra por separado sobre la red completa: las interrupciones vigentes no se aplican. Hoy, con la alta velocidad y la convencional interrumpidas a la vez, varios de los «otros caminos» están también cortados; el comparador de recorridos es el que cruza cortes reales con caminos.
 
+**Portbou y la fecha de referencia.** Tras la [actualización de SNCF](horarios-sncf.md#renovación-del-17-de-diciembre-de-2026), el viernes 18 de diciembre de 2026 se cuentan 19.163 pasos en 733 tramos. Hay otro camino en la red cargada para 10.358 pasos y quedan 8.805 sin alternativa. Un tren puede cruzar muchos tramos. Las comparaciones históricas de abajo conservan sus fechas.
+
+Un cierre de todo el día en el tramo de ancho estándar de Portbou a la frontera afecta a 14 TER el 17 de diciembre, a 12 el día 18 y a 14 el 15 de enero. El día 18 quedan fuera los autocares de la K8. Los regionales de la R11 usan la otra vía y los TGV van por el Pertús.
+
 **Lo que sale** con los trenes del 13 de noviembre de 2026, el día de referencia (312 tramos, con los dos de los baipases, el del ramal de Toledo, los dos de la línea de Huesca, el del enlace de Monforte del Cid, los cinco de la línea de Madrid a Valladolid, los ocho de la de Valladolid a León, los trece de la de Olmedo a Ourense, los cuatro de la de Venta de Baños a Burgos, los once de la de León a Gijón, los siete de la de Burgos a Vitoria, los tres de la de Ourense a Santiago, los quince de la de A Coruña a Vigo, los dieciséis de la de Sevilla a Cádiz, los siete de la de Barcelona a Figueres, los veintiséis de la convencional de Barcelona a Portbou y los 33 de las cuatro líneas de Extremadura; un tren por número y día, `docs/datos.md`, «Trenes repetidos en el horario de Renfe»):
 
 | Tramos | Trenes al día | Otro camino en las líneas cargadas |

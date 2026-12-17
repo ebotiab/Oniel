@@ -2,6 +2,22 @@
 
 Los TGV de SNCF Voyageurs entre París y Barcelona recorren la línea de Barcelona a Figueres (#230) y el tramo español de la sección internacional hasta la frontera del Pertús (#360). Perpiñán sigue siendo un destino exterior.
 
+## Renovación del 17 de diciembre de 2026
+
+El [horario de SNCF Voyageurs](https://transport.data.gouv.fr/datasets/horaires-sncf) publicado el 17 de diciembre a las 21:00 UTC se descargó a las 22:10 en Madrid. El [extracto de España](../backend/data/raw/sncf/gtfs_sncf_espagne_2026-12-17.zip), bajo ODbL 1.0, ocupa 20.538 bytes. La [ficha de extracción](../backend/data/raw/sncf/gtfs_sncf_espagne_2026-12-17.json) conserva las huellas, el identificador de cada autocar excluido y los recuentos. La edición anterior sigue dando servicio a las consultas del 15 y el 16 de diciembre.
+
+El viernes 18 cambian dos viajes de la K8. El TER 86960 no sale de Portbou y el 86989 no llega desde Cerbère por ferrocarril. SNCF recoge en su lugar los autocares 459960 y 459989, con salida a las 20:21 de Portbou y a las 20:49 de Cerbère. No se atribuye el cambio a una causa que el fichero no indica. Ese día se mantienen cinco salidas en tren hacia Francia y siete llegadas. La R11 utiliza la vía de ancho ibérico.
+
+La K8 figura como ferroviaria en `routes.txt` incluso para esas dos circulaciones. Se examinan las paradas de cada viaje. Solo se apartan como autocares los viajes directos entre `StopPoint:OCECar TER-71793150` y `StopPoint:OCECar TER-87785006`, en cualquier sentido. Una mezcla de modos, otra parada intermedia en el autocar o un modo desconocido en Portbou detienen la extracción para revisar el original. El aviso figura en la ficha de la línea. No se registra un corte de vía, que anularía también los doce trenes que sí circulan.
+
+| Del 17 de diciembre de 2026 al 31 de mayo de 2027 | Variantes | Circulaciones |
+|---|---:|---:|
+| TGV por el Pertús | 74 | 664 |
+| TER por Portbou | 33 | 2.268 |
+| Total en 166 fechas | 107 | 2.932 |
+
+En el periodo común, las 2.932 circulaciones conservan los horarios, las paradas y los permisos de la edición anterior. En Portbou se cuentan 1.235 llegadas y 1.033 salidas. Por el Pertús siguen pasando dos TGV en cada sentido todos los días. Los dos TER del día 18 son las únicas bajas en fechas comunes.
+
 ## Renovación del 16 de diciembre de 2026
 
 El [Point d’Accès National de Francia](https://transport.data.gouv.fr/datasets/horaires-sncf) publica el GTFS de SNCF Voyageurs con licencia [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). El [original archivado](https://transport-data-gouv-fr-resource-history-prod.cellar-c2.services.clever-cloud.com/83582/83582.20261216.003105.338462.zip) coincide byte a byte con la descarga de la fuente del 16 de diciembre a las 10:40 y con la segunda comprobación a las 14:27, hora peninsular. El fichero de 4.780.117 bytes tiene fecha del 15 de diciembre a las 20:41:51 UTC. Las huellas, la fecha de consulta, el origen y los recuentos se conservan en el [manifiesto del extracto](../backend/data/raw/sncf/gtfs_sncf_paris_espagne_2026-12-16.json).

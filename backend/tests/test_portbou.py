@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import datetime as dt
 import hashlib
+import json
 import zipfile
 from collections import Counter
 from pathlib import Path
@@ -11,9 +12,10 @@ from pathlib import Path
 import pytest
 from conftest import DATA_DIR, SOURCES
 
-from oniel.gtfs.reader import GtfsFeed, read_feed
+from oniel.domain.availability import reference_day
+from oniel.gtfs.reader import GtfsFeed, GtfsStopTime, read_feed
 from oniel.gtfs.regional import supplement
-from oniel.gtfs.sncf_extract import CERBERE, PORTBOU, extract, rows
+from oniel.gtfs.sncf_extract import CERBERE, CERBERE_COACH, PORTBOU, PORTBOU_COACH, extract, rows
 from oniel.gtfs.trips import select_trips_for_spec
 from oniel.network.spec import FeedSpec, load_feeds, load_network_spec
 
@@ -100,31 +102,97 @@ def test_dos_anchos_dos_sentidos_sin_confundir_los_tgv(renfe: GtfsFeed) -> None:
         assert pairs == {(terminal, "79315"): inbound, ("79315", terminal): outbound}
 
 
+def test_la_referencia_no_pierde_regionales_por_un_tren_mas() -> None:
+    # Tras el cambio de la K8, 1.259 el 15 de enero frente a 1.258 el 18 de diciembre.
+    first = dt.date(2027, 1, 15)
+    second = dt.date(2026, 12, 18)
+    third = dt.date(2026, 12, 17)
+    editions = [("renfe-gtfs-av-ld-md-2026-12-17", third)]
+    assert reference_day([first, second, third], editions) == second
+    assert reference_day([dt.date(2026, 12, 24), second], editions) == second
+    assert reference_day([first, dt.date(2027, 1, 8)], editions) == first
+    assert reference_day([first, second], []) == first
+    assert reference_day([first, second], [("sncf-horarios-abiertos-2026-12-17", third)]) == first
+
+
+def test_cambian_solo_dos_ter_el_18_de_diciembre() -> None:
+    earlier = _read(_definition("sncf"))
+    definition = next(
+        f
+        for f in load_feeds(SOURCES)
+        if f.operator_id == "sncf" and f.retrieved_on == dt.date(2026, 12, 17)
+    )
+    path = DATA_DIR / definition.file
+    current = _read(definition)
+    manifest = json.loads(path.with_suffix(".json").read_text())
+    assert manifest["extract"]["sha256"] == hashlib.sha256(path.read_bytes()).hexdigest()
+    assert manifest["criterion"]["trips_at_terminal"] == 33
+    assert len(manifest["criterion"]["excluded_coaches"]) == 2
+    assert (current.feed_start, current.feed_end) == (dt.date(2026, 12, 17), dt.date(2027, 5, 31))
+    assert len(current.trips) == 107
+
+    def services(feed: GtfsFeed) -> dict[tuple[dt.date, str], tuple[GtfsStopTime, ...]]:
+        result = {}
+        for t in feed.trips.values():
+            for day in feed.service_dates[t.service_id]:
+                if day < current.feed_start:
+                    continue
+                key = day, t.train_number
+                assert key not in result
+                result[key] = tuple(t.stop_times)
+        return result
+
+    expected = services(earlier)
+    for number in ("86960", "86989"):
+        expected.pop((dt.date(2026, 12, 18), number))
+    actual = services(current)
+    assert len(actual) == 2932
+    assert expected == actual
+    assert not {n for _, n in actual} & {"459960", "459989"}
+    tgv = Counter(day for day, n in actual if n in {"9704", "9708", "9711", "9715"})
+    assert len(tgv) == 166 and set(tgv.values()) == {4}
+    assert Counter(
+        stops[0].stop_id == "79315" for (_, n), stops in actual.items() if n.startswith("86")
+    ) == {True: 1033, False: 1235}
+
+
 def test_extracto_no_toma_toda_la_ruta_francesa(tmp_path: Path) -> None:
     original = tmp_path / "nacional.zip"
     out = tmp_path / "frontera.zip"
 
-    def prepare(adjacent: str = CERBERE, kind: int = 2) -> dict[str, str]:
+    def prepare(
+        adjacent: str = CERBERE,
+        kind: int = 2,
+        connection: str = CERBERE_COACH,
+        coach_kind: int = 2,
+        tgv_origin: str = "Sants",
+    ) -> dict[str, str]:
         with zipfile.ZipFile(original, "w") as archive:
             archive.writestr("agency.txt", "agency_id\n1187\n")
             archive.writestr(
                 "routes.txt",
                 "route_id,route_long_name,route_short_name,route_type,agency_id\n"
                 "A,Paris - Espagne TGV,802A,2,1187\n"
-                f"B,Occitanie,K3,{kind},1187\n",
+                f"B,Occitanie,K3,{kind},1187\n"
+                f"C,Occitanie,K8,{coach_kind},1187\n",
             )
             archive.writestr(
                 "trips.txt",
                 "trip_id,route_id,trip_headsign,service_id\n"
-                "tgv,A,9706,x\nter,B,86960,x\ninterior,B,23456,y\n",
+                "tgv,A,9706,x\nter,B,86960,x\ninterior,B,23456,y\n"
+                "autocar,C,459960,y\n",
             )
-            archive.writestr("stops.txt", f"stop_id\n{PORTBOU}\n{CERBERE}\nFrancia\nSants\n")
+            archive.writestr(
+                "stops.txt",
+                f"stop_id\n{PORTBOU}\n{CERBERE}\n{PORTBOU_COACH}\n{CERBERE_COACH}\nStopPoint:OCETrain TER-11111111\nSants\n",
+            )
             archive.writestr(
                 "stop_times.txt",
                 "trip_id,stop_id,stop_sequence\n"
-                "tgv,Sants,1\ntgv,Francia,2\n"
-                f"ter,Francia,1\nter,{adjacent},2\nter,{PORTBOU},3\n"
-                f"interior,Francia,1\ninterior,{CERBERE},2\n",
+                f"tgv,{tgv_origin},1\ntgv,StopPoint:OCETrain TER-11111111,2\n"
+                f"ter,StopPoint:OCETrain TER-11111111,1\nter,{adjacent},2\nter,{PORTBOU},3\n"
+                f"interior,StopPoint:OCETrain TER-11111111,1\ninterior,{CERBERE},2\n"
+                f"autocar,{PORTBOU_COACH},1\nautocar,{connection},2\n",
             )
             archive.writestr(
                 "calendar_dates.txt",
@@ -136,10 +204,24 @@ def test_extracto_no_toma_toda_la_ruta_francesa(tmp_path: Path) -> None:
     first = extract(original, out, provenance, include_portbou=True)
     again = extract(original, out, provenance, include_portbou=True)
     assert first == again
+    assert first["criterion"]["excluded_coaches"] == ["autocar"]
     with zipfile.ZipFile(out) as archive:
         assert {t["trip_id"] for t in rows(archive, "trips.txt")} == {"tgv", "ter"}
+        assert {s["stop_id"] for s in rows(archive, "stops.txt")}.isdisjoint(
+            {PORTBOU_COACH, CERBERE_COACH}
+        )
         assert [d["service_id"] for d in rows(archive, "calendar_dates.txt")] == ["x"]
     with pytest.raises(ValueError, match="paso entre Portbou y Cerbère"):
-        extract(original, out, prepare("Francia"), include_portbou=True)
+        extract(original, out, prepare("StopPoint:OCETrain TER-11111111"), include_portbou=True)
+    with pytest.raises(ValueError, match="autocares de la K8"):
+        extract(original, out, prepare(coach_kind=3), include_portbou=True)
     with pytest.raises(ValueError, match="tipo de transporte"):
         extract(original, out, prepare(kind=3), include_portbou=True)
+    with pytest.raises(ValueError, match="paradas de autocar"):
+        extract(original, out, prepare(tgv_origin=CERBERE_COACH), include_portbou=True)
+    with pytest.raises(ValueError, match="tipo de transporte"):
+        extract(original, out, prepare(CERBERE_COACH), include_portbou=True)
+    with pytest.raises(ValueError, match="recorrido en autocar"):
+        extract(original, out, prepare(connection=CERBERE), include_portbou=True)
+    with pytest.raises(ValueError, match="tipo de transporte"):
+        extract(original, out, prepare("StopPoint:Otro-71793150"), include_portbou=True)
