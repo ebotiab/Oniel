@@ -10,8 +10,9 @@ petición (:func:`session`, desde ``oniel.api.deps``): si es la misma, lo guarda
 cambiado, se tira todo y se vuelve a leer. No se supone que los datos no cambian mientras el
 proceso vive: se comprueba en cada petición, con una consulta en lugar de diez.
 
-Fuera de una petición (la importación, la exportación de la instantánea, las pruebas que llaman al
-repositorio directamente) no hay versión leída y :func:`remember` no guarda nada: lee siempre.
+La exportación de cada instantánea reutiliza las lecturas dentro de esa operación. El almacén
+es privado y se descarta al terminar, incluso si la importación aún no se ha confirmado. Fuera
+de ese bloque y de las peticiones de la API se lee siempre de la base.
 
 Lo guardado se comparte entre peticiones: quien lo recibe no lo modifica.
 """
@@ -33,16 +34,17 @@ from oniel.db.pool import fetch_int
 #: tiempo sin usarse. Así pedir muchos días distintos no hace crecer la memoria sin fin.
 MAX_ENTRIES = 128
 
-#: Versión de los datos leída para la petición en curso; ``None`` fuera de una petición.
-_current: ContextVar[int | None] = ContextVar("oniel_data_version", default=None)
+# La versión leída por la API o las entradas privadas de una única exportación.
+type _Entries = OrderedDict[Hashable, Any]
+_current: ContextVar[int | _Entries | None] = ContextVar("oniel_data_version", default=None)
 
 
 class _Store:
     def __init__(self) -> None:
         self.version: int | None = None
-        self.entries: OrderedDict[Hashable, Any] = OrderedDict()
+        self.entries: _Entries = OrderedDict()
 
-    def at(self, version: int) -> OrderedDict[Hashable, Any]:
+    def at(self, version: int) -> _Entries:
         """Las entradas de esa versión; las de cualquier otra se tiran."""
         if self.version != version:
             self.entries.clear()
@@ -66,6 +68,16 @@ async def data_version(conn: asyncpg.Connection) -> int | None:
 
 
 @contextmanager
+def isolated_reads() -> Generator[None]:
+    """Reutiliza lecturas de una única base dentro de un bloque sin escrituras."""
+    token = _current.set(OrderedDict())
+    try:
+        yield
+    finally:
+        _current.reset(token)
+
+
+@contextmanager
 def session(version: int) -> Generator[None]:
     """Dentro de este bloque, :func:`remember` guarda y reutiliza lo leído con esa versión."""
     token = _current.set(version)
@@ -85,23 +97,23 @@ def begin(version: int | None) -> None:
 
 
 def active() -> bool:
-    """Si hay una versión leída, es decir, si :func:`remember` va a guardar lo que lea."""
+    """Si :func:`remember` va a guardar lo que lea."""
     return _current.get() is not None
 
 
 async def remember[T](key: Hashable, load: Callable[[], Awaitable[T]]) -> T:
     """Lo guardado con esa clave para la versión en curso o, si no está, lo que devuelva ``load``."""
-    version = _current.get()
-    if version is None:
+    scope = _current.get()
+    if scope is None:
         return await load()
-    entries = _store.at(version)
+    entries = _store.at(scope) if isinstance(scope, int) else scope
     if key in entries:
         entries.move_to_end(key)
         return cast(T, entries[key])
     value = await load()
     # Mientras se leía, otra petición puede haber visto una versión nueva y vaciado lo guardado:
     # lo de esta ya no se guarda.
-    if _store.version == version:
+    if not isinstance(scope, int) or _store.version == scope:
         entries[key] = value
         entries.move_to_end(key)
         while len(entries) > MAX_ENTRIES:

@@ -349,7 +349,10 @@ def export_snapshot_cmd(
     from oniel.export.snapshot import export_snapshot
 
     async def go() -> dict[str, Any]:
-        async with connect(settings.database_url) as conn:
+        async with (
+            connect(settings.database_url) as conn,
+            conn.transaction(isolation="repeatable_read", readonly=True),
+        ):
             return await export_snapshot(conn, out, dt.date.fromisoformat(date) if date else None)
 
     _echo_json(_run(go))

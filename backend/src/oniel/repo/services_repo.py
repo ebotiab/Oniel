@@ -73,8 +73,8 @@ def _pass(r: asyncpg.Record) -> SegmentPass:
     )
 
 
-#: Pasos por un tramo ($1) un día ($2), leídos de los conjuntos de datos activos ese día.
-PASS_SQL = f"""
+#: Pasos del día $2. Cada consulta concreta el tramo o los tramos del parámetro $1.
+PASSES_SQL = f"""
     SELECT p.*, s.id, s.operator_id, s.train_number, s.product, s.origin_name, s.destination_name,
            s.resolution, s.valid_from, s.valid_to,
            ARRAY(SELECT l FROM later_segment_passes l
@@ -83,8 +83,9 @@ PASS_SQL = f"""
                  ORDER BY l.ordinal) AS later_passes
     FROM dated_segment_passes p
     JOIN services s ON s.dataset_id = p.dataset_id AND s.id = p.service_id
-    WHERE p.service_date = $2 AND p.segment_id = $1 AND p.dataset_id IN {active_ids_sql("$2")}
+    WHERE p.service_date = $2 AND p.dataset_id IN {active_ids_sql("$2")}
 """
+PASS_SQL = PASSES_SQL + " AND p.segment_id = $1"
 
 
 # Las consultas de los días contiguos incluyen las filas cuyo primer
@@ -95,6 +96,32 @@ HAS_LATER_PASS = """
             WHERE (l.dataset_id, l.service_id, l.segment_id) =
                   (p.dataset_id, p.service_id, p.segment_id))
 """
+
+
+def _sort_passes(out: list[DatedPass]) -> None:
+    out.sort(
+        key=lambda d: (
+            (d.segment_pass.enter_s if d.segment_pass.enter_s is not None else 1e9)
+            + 86_400 * d.day_offset,
+            d.service.train_number,
+            d.service.id,
+        )
+    )
+
+
+async def passes_on_segments(
+    conn: asyncpg.Connection, segment_ids: list[str], date: dt.date
+) -> dict[str, list[DatedPass]]:
+    """Los pasos del día de salida, agrupados para exportar las fichas de varios tramos."""
+    grouped: dict[str, list[DatedPass]] = {key: [] for key in segment_ids}
+    if not segment_ids:
+        return grouped
+    rows = await conn.fetch(PASSES_SQL + " AND p.segment_id = ANY($1::text[])", segment_ids, date)
+    for row in rows:
+        grouped[row["segment_id"]].append(DatedPass(_service(row), _pass(row), row["dataset_id"]))
+    for out in grouped.values():
+        _sort_passes(out)
+    return grouped
 
 
 async def passes_on_segment(
@@ -145,14 +172,7 @@ async def passes_on_segment(
             if early:
                 first = replace(early[0], later_passes=tuple(early[1:]))
                 out.append(DatedPass(_service(r), first, r["dataset_id"], 1))
-    out.sort(
-        key=lambda d: (
-            (d.segment_pass.enter_s if d.segment_pass.enter_s is not None else 1e9)
-            + 86_400 * d.day_offset,
-            d.service.train_number,
-            d.service.id,
-        )
-    )
+    _sort_passes(out)
     return out
 
 
