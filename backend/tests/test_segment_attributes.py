@@ -260,6 +260,7 @@ def test_validate_reports_coverage_and_unregistered_sources(tmp_path: Path) -> N
             "reus-bif-vila-seca": 1,
             "zaragoza-delicias-miraflores": 3,
             "miraflores-caspe-reus": 23,
+            "miraflores-tardienta-lleida": 15,
             "sant-vicenc-vilafranca": 6,
             "tortosa-l-aldea": 2,
             "salou-tarragona": 1,
@@ -277,7 +278,7 @@ def test_validate_reports_coverage_and_unregistered_sources(tmp_path: Path) -> N
             "madrid-plasencia": 1,
             "leon-oviedo-gijon": 1,
             "sevilla-cadiz": 6,
-            "lav-zaragoza-huesca": 1,
+            "lav-zaragoza-huesca": 2,
             # los once de Sevilla a Huelva, del mapa 3
             "sevilla-huelva": 11,
             # los dos enlaces que acaban con unos metros de vía de la línea vecina
@@ -362,6 +363,7 @@ def test_every_segment_of_every_loaded_line_has_its_signalling_with_source_and_d
                     "reus-bif-vila-seca",
                     "zaragoza-delicias-miraflores",
                     "miraflores-caspe-reus",
+                    "miraflores-tardienta-lleida",
                 ):
                     assert value.source_id == DR
                     assert value.checked_on == dt.date(2026, 12, 17)

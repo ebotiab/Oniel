@@ -192,6 +192,7 @@ test.describe('Elegir línea sin pestañas', () => {
     // el filtro busca también en las estaciones por las que pasa cada línea, sin acentos
     await filtro.fill('lleida')
     await expect(lista.locator('.fila-linea')).toHaveText([
+      /Zaragoza-Miraflores – Lleida por Tardienta187 km$/,
       /Madrid – Barcelona por Zaragoza627 kmpasa por Lleida-Pirineus$/,
       /Lleida – Sant Vicenç de Calders por Valls105 kmun tramo sin circulación$/,
       /Lleida a La Pobla de Segur89 km$/,

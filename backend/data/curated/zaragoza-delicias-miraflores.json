@@ -428,6 +428,16 @@
     "74200": {
       "exits": [
         "zaragoza-miraflores"
+      ],
+      "via": [
+        {
+          "line": "miraflores-tardienta-lleida",
+          "node": "zaragoza-miraflores"
+        },
+        {
+          "line": "lav-zaragoza-huesca",
+          "node": "tardienta"
+        }
       ]
     },
     "74204": {
@@ -483,36 +493,78 @@
     "78005": {
       "exits": [
         "zaragoza-miraflores"
+      ],
+      "via": [
+        {
+          "line": "miraflores-tardienta-lleida",
+          "node": "zaragoza-miraflores"
+        }
       ]
     },
     "78200": {
       "exits": [
         "zaragoza-miraflores"
+      ],
+      "via": [
+        {
+          "line": "miraflores-tardienta-lleida",
+          "node": "zaragoza-miraflores"
+        }
       ]
     },
     "78201": {
       "exits": [
         "zaragoza-miraflores"
+      ],
+      "via": [
+        {
+          "line": "miraflores-tardienta-lleida",
+          "node": "zaragoza-miraflores"
+        }
       ]
     },
     "78203": {
       "exits": [
         "zaragoza-miraflores"
+      ],
+      "via": [
+        {
+          "line": "miraflores-tardienta-lleida",
+          "node": "zaragoza-miraflores"
+        }
       ]
     },
     "78301": {
       "exits": [
         "zaragoza-miraflores"
+      ],
+      "via": [
+        {
+          "line": "miraflores-tardienta-lleida",
+          "node": "zaragoza-miraflores"
+        }
       ]
     },
     "78302": {
       "exits": [
         "zaragoza-miraflores"
+      ],
+      "via": [
+        {
+          "line": "miraflores-tardienta-lleida",
+          "node": "zaragoza-miraflores"
+        }
       ]
     },
     "78400": {
       "exits": [
         "zaragoza-miraflores"
+      ],
+      "via": [
+        {
+          "line": "miraflores-tardienta-lleida",
+          "node": "zaragoza-miraflores"
+        }
       ]
     },
     "80001": {

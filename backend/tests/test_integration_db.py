@@ -347,6 +347,13 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
     tunel = gtfs1["lines"]["zaragoza-delicias-miraflores"]
     assert (tunel["trips"], tunel["train_numbers"]) == (90, 52)
     assert tunel["passes"] == {"publicado": 270}
+    # Los trenes de Tardienta ya pasaban por el túnel de Zaragoza.
+    monzon = gtfs1["lines"]["miraflores-tardienta-lleida"]
+    assert (monzon["trips"], monzon["train_numbers"]) == (48, 24)
+    assert monzon["passes"] == {"publicado": 60, "estimado": 454}
+    huesca = gtfs1["lines"]["lav-zaragoza-huesca"]
+    assert (huesca["trips"], huesca["train_numbers"]) == (39, 19)
+    assert huesca["passes"] == {"publicado": 39, "estimado": 11}
     caspe = gtfs1["lines"]["miraflores-caspe-reus"]
     assert (caspe["trips"], caspe["train_numbers"]) == (18, 15)
     assert caspe["passes"] == {"publicado": 182, "estimado": 82}
@@ -605,6 +612,7 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
         + 1  # enlace de Jesús a Joaquín Sorolla UIC
         + 3  # Valls, La Plana a Reus y el acceso por Vila-seca
         + 2  # túnel de Zaragoza y línea de Caspe
+        + 1  # de Miraflores a Lleida por Tardienta
     )
     # los 9 y los 8 son los tramos de la línea de Albacete a Alicante y de la de Monforte del Cid
     # a Murcia; los 35, los de la de Valencia a Camp de Tarragona; los 5, la de Madrid a
@@ -676,6 +684,7 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
         + 1  # Valls, La Plana a Reus y el acceso por Vila-seca
         + 3
         + 23  # de Zaragoza a Reus por Caspe
+        + 15  # de Miraflores a Lleida por Tardienta
     )
     assert c["services"] == trips + 47 + 22
     # (los 267 de la convencional son los de los trenes de la línea de Extremadura entre
@@ -728,6 +737,7 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
     renfe_passes += 2 * 17  # los dos tramos de la 044 en cada variante hacia Castelló
     renfe_passes += 56 + 24 + 49  # Valls, La Plana a Reus y el acceso por Vila-seca
     renfe_passes += 270 + 182 + 82  # de Zaragoza a Reus por Caspe
+    renfe_passes += 60 + 454 + 28  # por Monzón y la vía mixta de Huesca
     renfe_passes -= 4  # Intercity de Huelva en Santa Justa por la 400 y el cambiador
     assert (
         c["service_segment_passes"] == renfe_passes + 306 + 128 + 420 + 35 + 280 + 86 + 51 + 40 + 5
@@ -943,6 +953,7 @@ async def test_network_endpoint(client: httpx.AsyncClient) -> None:
         + 1  # Valls, La Plana a Reus y el acceso por Vila-seca
         + 3
         + 23  # de Zaragoza a Reus por Caspe
+        + 15  # de Miraflores a Lleida por Tardienta
     )
     assert data["connection_features"]["features"]
     # la conexión a trazos Manzanares–Ciudad Real desaparece: ahora es una línea cargada, y de
@@ -994,6 +1005,7 @@ async def test_network_endpoint(client: httpx.AsyncClient) -> None:
         "la-plana-reus",
         "zaragoza-delicias-miraflores",
         "miraflores-caspe-reus",
+        "miraflores-tardienta-lleida",
         "pamplona-altsasu",
         "enlace-altsasu-vitoria",
         "logrono-miranda",
@@ -1148,6 +1160,7 @@ async def test_network_endpoint(client: httpx.AsyncClient) -> None:
         "reus-bif-vila-seca",
         "zaragoza-delicias-miraflores",
         "miraflores-caspe-reus",
+        "miraflores-tardienta-lleida",
     ]
     # Los accesos de Planetario y El Chaparral ya tienen vía propia en el índice.
     assert "conv-madrid-extremadura" not in connections
@@ -1286,6 +1299,7 @@ async def test_segments_carry_their_attributes_with_source_and_date(
         + 1  # Valls, La Plana a Reus y el acceso por Vila-seca
         + 3
         + 23  # de Zaragoza a Reus por Caspe
+        + 15  # de Miraflores a Lleida por Tardienta
     )
     # la velocidad declarada, solo donde OpenStreetMap no la trae o la trae mal: tres tramos de
     # la alta velocidad de Barcelona, a la salida de Zaragoza y a la entrada y la salida de
@@ -1395,7 +1409,23 @@ async def test_segments_carry_their_attributes_with_source_and_date(
             ]
         },
         f"{SEVILLA_CADIZ}:bif-utrera:utrera": 140,
-        # de Tardienta a Huesca: un trozo de vía de ancho estándar trae 200 km/h
+        "miraflores-tardienta-lleida:zaragoza-miraflores:aguja-miraflores": 160,
+        "miraflores-tardienta-lleida:aguja-miraflores:cogullada": 160,
+        "miraflores-tardienta-lleida:cogullada:zaragoza-corbera-alta": 160,
+        "miraflores-tardienta-lleida:zaragoza-corbera-alta:san-juan-de-mozarrifar": 160,
+        "miraflores-tardienta-lleida:san-juan-de-mozarrifar:villanueva-de-gallego": 160,
+        "miraflores-tardienta-lleida:villanueva-de-gallego:zuera": 160,
+        "miraflores-tardienta-lleida:zuera:almudevar": 160,
+        "miraflores-tardienta-lleida:almudevar:tardienta": 160,
+        "miraflores-tardienta-lleida:tardienta:granen": 160,
+        "miraflores-tardienta-lleida:granen:sarinena": 160,
+        "miraflores-tardienta-lleida:sarinena:selgua": 160,
+        "miraflores-tardienta-lleida:selgua:monzon-rio-cinca": 160,
+        "miraflores-tardienta-lleida:monzon-rio-cinca:binefar": 160,
+        "miraflores-tardienta-lleida:binefar:almacelles": 160,
+        "miraflores-tardienta-lleida:almacelles:lleida-pirineus": 160,
+        # Los dos tramos de la 070 se verifican en el mapa 3.
+        "lav-zaragoza-huesca:bif-huesca:tardienta": 200,
         "lav-zaragoza-huesca:tardienta:huesca": 160,
         # la de Sevilla a Huelva entera, del mapa 3: OSM da 160 en la línea 400 y de Benacazón a
         # Huelva-Mercancías, y 120 antes
@@ -1848,7 +1878,7 @@ async def test_closure_of_an_interrupted_segment_says_so(client: httpx.AsyncClie
     # doble: no se listan, se cuentan)
     by_manzanares, alt = res["alternatives"]
     # Incluye los rodeos por Barcelona, por Valls y Reus, por Xàtiva o por Perales del Río.
-    assert res["omitted_alternatives"] == 4106
+    assert res["omitted_alternatives"] == 6650
     assert alt["line_ids"] == ["convencional-madrid-alcazar-cordoba"]
     assert by_manzanares["line_ids"] == [MZCR, CONV]
     assert [i["id"] for i in by_manzanares["interruptions"]] == [WORKS_CUT]
@@ -1872,7 +1902,7 @@ async def test_closure_before_the_interruptions_has_no_notes(client: httpx.Async
     res = r.json()
     assert res["interruptions"] == []
     assert not any("interrupción real" in c for c in res["caveats"])
-    assert (len(res["alternatives"]), res["omitted_alternatives"]) == (2, 4106)
+    assert (len(res["alternatives"]), res["omitted_alternatives"]) == (2, 6650)
     for alt in res["alternatives"]:
         assert alt["interruptions"] == [] and "no está disponible" not in alt["note"]
 
@@ -1999,6 +2029,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
             + 1  # Estació de França, Sants y Passeig ya estaban en la 270
             + 19  # entre Lleida y Sant Vicenç y hacia Reus
             + 23  # de Zaragoza a Reus por Caspe
+            + 5  # Villanueva, Grañén, Sariñena, Monzón y Binéfar
         )
     )
     # La cifra anterior de referencia incluye veintidós servicios del plan alternativo
@@ -2191,6 +2222,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
             + 3  # transbordos en Almuradiel, Córdoba y el Valle del Guadalquivir
             + 4  # dependencias, aviso y cuadros de la R13 y la R14
             + 4  # dependencias de Zaragoza y Caspe, aviso de Móra y dos cuadros de la R15
+            + 2  # dependencias de Tardienta y recuperación del horario de Huesca
         )
     )
     assert sum(s["id"] == "adif-tramos-v68" for s in cov["sources"]) == 1
@@ -2250,7 +2282,8 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
     assert "la línea convencional La Plana-Picamoixons – Reus" in cov["notice"]
     assert "la línea convencional Reus – bifurcación Vila-seca" in cov["notice"]
     assert "la línea convencional Zaragoza-Delicias – Zaragoza-Miraflores" in cov["notice"]
-    assert "y la línea convencional Zaragoza-Miraflores – Caspe – Reus" in cov["notice"]
+    assert "la línea convencional Zaragoza-Miraflores – Caspe – Reus" in cov["notice"]
+    assert "y la línea convencional Zaragoza-Miraflores – Tardienta – Lleida" in cov["notice"]
     assert [line["id"] for line in cov["lines"]] == [
         LAV,
         CONV,
@@ -2323,6 +2356,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
         "reus-bif-vila-seca",
         "zaragoza-delicias-miraflores",
         "miraflores-caspe-reus",
+        "miraflores-tardienta-lleida",
     ]
     # la cobertura dice de qué conjunto de datos salen las cifras y el día de referencia
     # un conjunto por fuente de horarios: el de Ouigo y el de Renfe
@@ -2429,6 +2463,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
         "reus-bif-vila-seca": ["renfe"],
         "zaragoza-delicias-miraflores": ["renfe"],
         "miraflores-caspe-reus": ["renfe"],
+        "miraflores-tardienta-lleida": ["renfe"],
         "logrono-miranda": ["renfe"],
     }
     assert (
@@ -2948,7 +2983,7 @@ async def test_closure_between_manzanares_and_ciudad_real_affects_the_diverted_t
     # Córdoba, y la que va por Alcázar de San Juan, Albacete y Cuenca (606,9 km), respecto al de
     # Madrid, y también las que suben a Barcelona y bajan por Valencia, por Camp de Tarragona o por
     # la costa de Tarragona o Vilafranca y las que pasan por Xàtiva o por Perales del Río
-    assert res["omitted_alternatives"] == 2401
+    assert res["omitted_alternatives"] == 3931
     assert (by_madrid["from_node_id"], by_madrid["to_node_id"]) == ("manzanares", "ciudad-real")
     assert (by_madrid["length_km"], by_madrid["closed_line_length_km"]) == (366.9, 64.4)
     assert [leg["to_name"] for leg in by_madrid["legs"]] == [
@@ -2987,7 +3022,7 @@ async def test_closure_hand_case(client: httpx.AsyncClient) -> None:
     # los dos que salen de la bifurcación de Torrejón de Velasco por Cuenca y Albacete y vuelven
     # por Alcázar de San Juan (709,4 y 967,0 km)
     # Incluye los rodeos por Barcelona, por Valls y Reus, por Xàtiva o por Perales del Río.
-    assert res["omitted_alternatives"] == 4106
+    assert res["omitted_alternatives"] == 6650
     assert [a["line_id"] for a in alt] == [CONV]
     assert alt[0]["from_node_id"] == "madrid-puerta-de-atocha" and alt[0]["to_node_id"] == "cordoba"
     assert alt[0]["length_km"] > alt[0]["closed_line_length_km"]
@@ -3057,7 +3092,7 @@ async def test_closure_between_urda_and_ciudad_real_finds_the_detour_through_man
     # la vuelta por Granada hasta la bifurcación de Málaga (698,3 km) no se lista, ni las tres
     # que salen de la bifurcación de Torrejón de Velasco por Cuenca y Albacete
     # con las de Barcelona (Vilanova o Vilafranca) y las que pasan por Xàtiva o por Perales del Río
-    assert r.json()["omitted_alternatives"] == 6157
+    assert r.json()["omitted_alternatives"] == 9973
     assert detour["line_ids"] == [CONV, MZCR]
     assert (detour["from_node_id"], detour["to_node_id"]) == (
         "madrid-puerta-de-atocha",
@@ -3085,7 +3120,7 @@ async def test_closure_with_a_scenario_adds_its_other_changes(client: httpx.Asyn
     assert r.status_code == 200
     assert [a["line_ids"] for a in r.json()["alternatives"]] == [[CONV]]
     # Incluye los rodeos por Barcelona, por Valls y Reus, por Xàtiva o por Perales del Río.
-    assert r.json()["omitted_alternatives"] == 4105
+    assert r.json()["omitted_alternatives"] == 6649
     r = await client.post("/api/simulations/closure", json={**body, "scenario": "c~no:existe"})
     assert r.status_code == 422 and "Escenario no válido" in r.json()["detail"]
 
@@ -3591,6 +3626,7 @@ async def test_alternatives_count_the_trains_of_each_segment(client: httpx.Async
         "reus-bif-vila-seca",
         "zaragoza-delicias-miraflores",
         "miraflores-caspe-reus",
+        "miraflores-tardienta-lleida",
     ]
     # ningún operador declarado se queda sin trenes: los de Iryo salen de una compilación no oficial
     assert out["missing_operator_ids"] == []
@@ -3749,6 +3785,7 @@ async def test_snapshot_parts_add_up_to_the_whole_network(
         "reus-bif-vila-seca",
         "zaragoza-delicias-miraflores",
         "miraflores-caspe-reus",
+        "miraflores-tardienta-lleida",
     ]
     assert sorted(p.name for p in (tmp_path / "lines").iterdir()) == sorted(
         f"{line}.json" for line in result["lines"]

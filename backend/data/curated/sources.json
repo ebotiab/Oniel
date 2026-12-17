@@ -10346,7 +10346,7 @@
       "license": "© Administrador de infraestructuras ferroviarias. Cualquier uso con la mención de autoría indicada en la ficha",
       "license_url": "https://www.arcgis.com/home/item.html?id=4ec7c0fb3cab42b0b488d65e65eeb7aa",
       "retrieved_on": "2026-12-16",
-      "coverage": "Ejes ferroviarios y extremos de los tramos según la tramificación común. En la línea 050 se toma el interior del túnel del tramo 120500290, entre Girona y Figueres-Vilafant. Las líneas 620 y 630 siguen los tramos 036200010 y 026300010 a 026300030. En la 508 se usa el tramo 045080010 desde Badajoz a la frontera portuguesa. Para la 024, el tramo 130240010, de Blancales a la aguja de Yeles. En Barcelona, los tramos 022000570, 022000575 y 022000585 de la 200 y sus bifurcaciones con las líneas 270 y 276. En la 068, vía doble y longitud de referencia de 5.552 m en el tramo 120680010. El tramo 130440010 identifica la vía única de ancho estándar entre B0323 y A6422. La 200 entre Lleida y Sant Vicenç sigue los tramos 022000415 a 022000470. La 230 sigue el 022300010 y el acceso de Reus a la bifurcación Vila-seca el 022100125 de la 210. La 200 sigue el tramo 022000270 entre Zaragoza-Delicias y Miraflores. Desde allí, la 210 pasa por Caspe y Móra la Nova hasta Reus en los tramos 022100010 a 022100120.",
+      "coverage": "Ejes ferroviarios y extremos de los tramos según la tramificación común. En la línea 050 se toma el interior del túnel del tramo 120500290, entre Girona y Figueres-Vilafant. Las líneas 620 y 630 siguen los tramos 036200010 y 026300010 a 026300030. En la 508 se usa el tramo 045080010 desde Badajoz a la frontera portuguesa. Para la 024, el tramo 130240010, de Blancales a la aguja de Yeles. En Barcelona, los tramos 022000570, 022000575 y 022000585 de la 200 y sus bifurcaciones con las líneas 270 y 276. En la 068, vía doble y longitud de referencia de 5.552 m en el tramo 120680010. El tramo 130440010 identifica la vía única de ancho estándar entre B0323 y A6422. La 200 entre Lleida y Sant Vicenç sigue los tramos 022000415 a 022000470. La 230 sigue el 022300010 y el acceso de Reus a la bifurcación Vila-seca el 022100125 de la 210. La 200 sigue el tramo 022000270 entre Zaragoza-Delicias y Miraflores. Desde allí, la 210 pasa por Caspe y Móra la Nova hasta Reus en los tramos 022100010 a 022100120. Desde Miraflores a Lleida por Tardienta la línea 200 utiliza las secciones 022000280 a 022000400. La 070 se sigue con las secciones 120700010 a 120700055. Las tres últimas son de ancho mixto.",
       "notes": "Servicio geográfico de Adif. Se conservan las 1.176 entidades de la consulta en WGS84. La geometría bajo tierra es una referencia cartográfica. No acredita velocidades ni la ubicación de cada una de las vías. Consulta original en https://services7.arcgis.com/XTupIrLX53AjaJqO/arcgis/rest/services/Tramos_en_servicio_Adif_p%C3%BAblico/FeatureServer/0/query?where=1%3D1&outFields=*&orderByFields=FID&returnGeometry=true&outSR=4326&geometryPrecision=7&f=geojson",
       "file": "raw/adif/tramos_2026-12-16.geojson.gz"
     },
@@ -10945,6 +10945,30 @@
       "coverage": "Horario histórico. La salida de Caspe a las 07:03 y el recorrido de Riba-roja a Caspe de 20:24 a 21:08 son del cuadro de la Navidad anterior.",
       "notes": "Permite identificar dos fragmentos que vuelven a aparecer en el fichero regional sin respaldo en el cuadro vigente ni en el calendario nacional. No se asigna vigencia al horario de 2025.",
       "file": "raw/interrupciones/consulta_r15_caspe_2026-12-17.json"
+    },
+    {
+      "id": "adif-dependencias-tardienta",
+      "name": "Dependencias de Miraflores a Lleida y Huesca por Tardienta",
+      "publisher": "© Administrador de infraestructuras ferroviarias",
+      "url": "https://www.arcgis.com/home/item.html?id=b181bd5b69bb40aca11892a6361c39f5",
+      "license": "© Administrador de infraestructuras ferroviarias. Cualquier uso con la mención de autoría indicada en la ficha",
+      "license_url": "https://www.arcgis.com/home/item.html?id=b181bd5b69bb40aca11892a6361c39f5",
+      "retrieved_on": "2026-12-16",
+      "coverage": "La línea 200 entre Zaragoza-Miraflores y Lleida-Pirineus por Tardienta, Sariñena y Monzón y la estación de Huesca.",
+      "notes": "Diecisiete dependencias de la edición V68, incluidas las agujas y los cambios de sección. Los puntos sin servicio de viajeros en los horarios de Renfe solo sirven de referencia.",
+      "file": "raw/adif/dependencias_miraflores_tardienta_lleida_2026-12-16.geojson"
+    },
+    {
+      "id": "renfe-md-tardienta-2026-07",
+      "name": "Recuperación de horarios de los regionales de Huesca y del corredor de Lleida",
+      "publisher": "Renfe Viajeros",
+      "url": "https://grupo.renfe.com/es/es/sala-de-prensa/avisos/2026/junio/renfe-recupera-horarios-habituales-huesca-zaragoza-lleida",
+      "license": "Consulta pública. © Renfe Viajeros",
+      "license_url": null,
+      "retrieved_on": "2026-12-17",
+      "coverage": "El 1 de julio de 2026 se recuperaron los horarios anteriores a las obras. Salidas de Huesca a las 06:23 y de Zaragoza a las 06:24 hacia Huesca y a las 06:10 hacia Lleida.",
+      "notes": "Las tres horas de salida se mantienen en el calendario del viernes 18 de diciembre. El 15650 de las 06:10 figura solo hasta Binéfar. Se respeta ese destino y se distinguen los días de salida del 15657 desde Binéfar o Lleida. No se prolongan el 17052 y el 17503 más allá del 6 de enero.",
+      "file": "raw/interrupciones/consulta_tardienta_2026-12-17.json"
     }
   ]
 }

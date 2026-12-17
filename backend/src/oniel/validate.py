@@ -477,7 +477,12 @@ def validate_turns(spec_paths: Sequence[Path | ValidationLine], data_dir: Path) 
             if not s.to_node.spec.segment_owner
         )
     for node_id, assignment in groups.items():
-        if set(assignment) != serving[node_id]:
+        # La excepción por tramo solo es válida si ese tramo llega a la estación.
+        # Sigue haciendo falta la asignación general de cada una de las líneas.
+        incident = {
+            edge.id for edge, _ in segments if node_id in (edge.from_node_id, edge.to_node_id)
+        }
+        if set(assignment) - incident != serving[node_id]:
             group_errors.append(
                 f"{node_id}: los grupos de vías no coinciden con las líneas de la estación"
             )

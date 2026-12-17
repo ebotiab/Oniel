@@ -269,8 +269,9 @@ function linkTurn(graph: Graph, node: string, previous: Edge, edge: Edge): 'bloc
   const groups = graph.nodes.get(node)?.trackGroups
   if (groups && previous.line_id && edge.line_id) {
     // Solo se puede pasar de un brazo al otro si comparten al menos un grupo de vías.
-    const before = groups[previous.line_id] ?? ''
-    const after = groups[edge.line_id] ?? ''
+    // En Tardienta la vía de tres carriles empieza en el lado de Huesca.
+    const before = groups[previous.id] ?? groups[previous.line_id] ?? ''
+    const after = groups[edge.id] ?? groups[edge.line_id] ?? ''
     if (before !== after && !before.split(/\s+/).some((k) => after.split(/\s+/).includes(k))) return 'blocked'
   }
   const first = graph.linkSides.get(previous.id)
