@@ -1,0 +1,1270 @@
+{
+  "commit": "a72381d271ecb8093efd3673ea398c08d88c897f",
+  "consultado": "2026-12-17T05:26:08.567Z",
+  "datos": [
+    {
+      "date": "2026-12-24",
+      "n": "01152",
+      "fichas": [
+        {
+          "nodo": "valencia-estacio-del-nord",
+          "tren": [
+            {
+              "service_id": "0115222026-12-24+0115212026-12-16",
+              "operator_id": "renfe",
+              "train_number": "01152",
+              "product": "AVE Euromed",
+              "origin_name": "València-Estació del Nord",
+              "destination_name": "Figueres-Vilafant",
+              "arrival": null,
+              "departure": "15:02",
+              "boards": true,
+              "alights": false
+            }
+          ],
+          "destinos": [
+            {
+              "node_id": "barcelona-sants",
+              "stop_id": "71801",
+              "name": "Barcelona-Sants",
+              "trains": 9,
+              "products": [
+                "AVE Euromed",
+                "Intercity",
+                "Regional"
+              ],
+              "operators": [
+                {
+                  "operator_id": "renfe",
+                  "trains": 9
+                }
+              ],
+              "first_departure": "06:30",
+              "last_departure": "18:42"
+            }
+          ]
+        },
+        {
+          "nodo": "barcelona-sants",
+          "tren": [
+            {
+              "service_id": "0115222026-12-24+0115212026-12-16",
+              "operator_id": "renfe",
+              "train_number": "01152",
+              "product": "AVE Euromed",
+              "origin_name": "València-Estació del Nord",
+              "destination_name": "Figueres-Vilafant",
+              "arrival": "18:19",
+              "departure": "18:29",
+              "boards": true,
+              "alights": true
+            }
+          ],
+          "destinos": [
+            {
+              "node_id": "girona",
+              "stop_id": "79300",
+              "name": "Girona",
+              "trains": 43,
+              "products": [
+                "Regional",
+                "Avant",
+                "AVE"
+              ],
+              "operators": [
+                {
+                  "operator_id": "renfe",
+                  "trains": 43
+                }
+              ],
+              "first_departure": "05:56",
+              "last_departure": "23:05"
+            },
+            {
+              "node_id": "figueres-vilafant",
+              "stop_id": "04307",
+              "name": "Figueres-Vilafant",
+              "trains": 19,
+              "products": [
+                "Avant",
+                "AVE"
+              ],
+              "operators": [
+                {
+                  "operator_id": "renfe",
+                  "trains": 19
+                }
+              ],
+              "first_departure": "06:40",
+              "last_departure": "23:05"
+            },
+            {
+              "node_id": "valencia-estacio-del-nord",
+              "stop_id": "65000",
+              "name": "València-Estació del Nord",
+              "trains": 9,
+              "products": [
+                "AVE Euromed",
+                "Intercity",
+                "Regional"
+              ],
+              "operators": [
+                {
+                  "operator_id": "renfe",
+                  "trains": 9
+                }
+              ],
+              "first_departure": "07:15",
+              "last_departure": "20:15"
+            }
+          ]
+        },
+        {
+          "nodo": "girona",
+          "tren": [
+            {
+              "service_id": "0115222026-12-24+0115212026-12-16",
+              "operator_id": "renfe",
+              "train_number": "01152",
+              "product": "AVE Euromed",
+              "origin_name": "València-Estació del Nord",
+              "destination_name": "Figueres-Vilafant",
+              "arrival": "19:18",
+              "departure": "19:20",
+              "boards": false,
+              "alights": false
+            }
+          ],
+          "destinos": [
+            {
+              "node_id": "barcelona-sants",
+              "stop_id": "71801",
+              "name": "Barcelona-Sants",
+              "trains": 47,
+              "products": [
+                "Regional",
+                "Avant",
+                "AVE",
+                "AVE Euromed"
+              ],
+              "operators": [
+                {
+                  "operator_id": "renfe",
+                  "trains": 47
+                }
+              ],
+              "first_departure": "05:44",
+              "last_departure": "21:19"
+            },
+            {
+              "node_id": "figueres-vilafant",
+              "stop_id": "04307",
+              "name": "Figueres-Vilafant",
+              "trains": 19,
+              "products": [
+                "Avant",
+                "AVE"
+              ],
+              "operators": [
+                {
+                  "operator_id": "renfe",
+                  "trains": 19
+                }
+              ],
+              "first_departure": "07:23",
+              "last_departure": "23:45"
+            },
+            {
+              "node_id": "valencia-estacio-del-nord",
+              "stop_id": "65000",
+              "name": "València-Estació del Nord",
+              "trains": 2,
+              "products": [
+                "AVE Euromed"
+              ],
+              "operators": [
+                {
+                  "operator_id": "renfe",
+                  "trains": 2
+                }
+              ],
+              "first_departure": "07:23",
+              "last_departure": "09:25"
+            }
+          ]
+        },
+        {
+          "nodo": "figueres-vilafant",
+          "tren": [
+            {
+              "service_id": "0115222026-12-24+0115212026-12-16",
+              "operator_id": "renfe",
+              "train_number": "01152",
+              "product": "AVE Euromed",
+              "origin_name": "València-Estació del Nord",
+              "destination_name": "Figueres-Vilafant",
+              "arrival": "19:34",
+              "departure": null,
+              "boards": false,
+              "alights": false
+            }
+          ],
+          "destinos": [
+            {
+              "node_id": "barcelona-sants",
+              "stop_id": "71801",
+              "name": "Barcelona-Sants",
+              "trains": 23,
+              "products": [
+                "Avant",
+                "AVE",
+                "AVE Euromed"
+              ],
+              "operators": [
+                {
+                  "operator_id": "renfe",
+                  "trains": 23
+                }
+              ],
+              "first_departure": "05:28",
+              "last_departure": "19:35"
+            },
+            {
+              "node_id": "girona",
+              "stop_id": "79300",
+              "name": "Girona",
+              "trains": 23,
+              "products": [
+                "Avant",
+                "AVE",
+                "AVE Euromed"
+              ],
+              "operators": [
+                {
+                  "operator_id": "renfe",
+                  "trains": 23
+                }
+              ],
+              "first_departure": "05:28",
+              "last_departure": "19:35"
+            },
+            {
+              "node_id": "valencia-estacio-del-nord",
+              "stop_id": "65000",
+              "name": "València-Estació del Nord",
+              "trains": 2,
+              "products": [
+                "AVE Euromed"
+              ],
+              "operators": [
+                {
+                  "operator_id": "renfe",
+                  "trains": 2
+                }
+              ],
+              "first_departure": "07:07",
+              "last_departure": "09:09"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-01-15",
+      "n": "15770",
+      "fichas": [
+        {
+          "nodo": "figueres",
+          "tren": [
+            {
+              "service_id": "1577012027-01-11",
+              "operator_id": "renfe",
+              "train_number": "15770",
+              "product": "Regional",
+              "origin_name": "Figueres",
+              "destination_name": "Barcelona-Sants",
+              "arrival": null,
+              "departure": "05:41",
+              "boards": false,
+              "alights": false
+            }
+          ],
+          "destinos": [
+            {
+              "node_id": "barcelona-sants",
+              "stop_id": "71801",
+              "name": "Barcelona-Sants",
+              "trains": 21,
+              "products": [
+                "Regional"
+              ],
+              "operators": [
+                {
+                  "operator_id": "renfe",
+                  "trains": 21
+                }
+              ],
+              "first_departure": "05:52",
+              "last_departure": "20:46"
+            },
+            {
+              "node_id": "flaca",
+              "stop_id": "79303",
+              "name": "Flaçà",
+              "trains": 21,
+              "products": [
+                "Regional"
+              ],
+              "operators": [
+                {
+                  "operator_id": "renfe",
+                  "trains": 21
+                }
+              ],
+              "first_departure": "05:52",
+              "last_departure": "20:46"
+            },
+            {
+              "node_id": "girona",
+              "stop_id": "79300",
+              "name": "Girona",
+              "trains": 21,
+              "products": [
+                "Regional"
+              ],
+              "operators": [
+                {
+                  "operator_id": "renfe",
+                  "trains": 21
+                }
+              ],
+              "first_departure": "05:52",
+              "last_departure": "20:46"
+            }
+          ]
+        },
+        {
+          "nodo": "flaca",
+          "tren": [
+            {
+              "service_id": "1577012027-01-11",
+              "operator_id": "renfe",
+              "train_number": "15770",
+              "product": "Regional",
+              "origin_name": "Figueres",
+              "destination_name": "Barcelona-Sants",
+              "arrival": "06:00",
+              "departure": "06:00",
+              "boards": false,
+              "alights": false
+            }
+          ],
+          "destinos": [
+            {
+              "node_id": "barcelona-sants",
+              "stop_id": "71801",
+              "name": "Barcelona-Sants",
+              "trains": 21,
+              "products": [
+                "Regional"
+              ],
+              "operators": [
+                {
+                  "operator_id": "renfe",
+                  "trains": 21
+                }
+              ],
+              "first_departure": "06:12",
+              "last_departure": "21:05"
+            },
+            {
+              "node_id": "figueres",
+              "stop_id": "79309",
+              "name": "Figueres",
+              "trains": 21,
+              "products": [
+                "Regional"
+              ],
+              "operators": [
+                {
+                  "operator_id": "renfe",
+                  "trains": 21
+                }
+              ],
+              "first_departure": "07:30",
+              "last_departure": "22:26"
+            },
+            {
+              "node_id": "girona",
+              "stop_id": "79300",
+              "name": "Girona",
+              "trains": 21,
+              "products": [
+                "Regional"
+              ],
+              "operators": [
+                {
+                  "operator_id": "renfe",
+                  "trains": 21
+                }
+              ],
+              "first_departure": "06:12",
+              "last_departure": "21:05"
+            }
+          ]
+        },
+        {
+          "nodo": "girona",
+          "tren": [
+            {
+              "service_id": "1577012027-01-11",
+              "operator_id": "renfe",
+              "train_number": "15770",
+              "product": "Regional",
+              "origin_name": "Figueres",
+              "destination_name": "Barcelona-Sants",
+              "arrival": "06:14",
+              "departure": "06:14",
+              "boards": true,
+              "alights": true
+            }
+          ],
+          "destinos": [
+            {
+              "node_id": "barcelona-sants",
+              "stop_id": "71801",
+              "name": "Barcelona-Sants",
+              "trains": 48,
+              "products": [
+                "Regional",
+                "Avant",
+                "AVE",
+                "AVE Euromed"
+              ],
+              "operators": [
+                {
+                  "operator_id": "renfe",
+                  "trains": 48
+                }
+              ],
+              "first_departure": "05:44",
+              "last_departure": "21:19"
+            },
+            {
+              "node_id": "figueres",
+              "stop_id": "79309",
+              "name": "Figueres",
+              "trains": 21,
+              "products": [
+                "Regional"
+              ],
+              "operators": [
+                {
+                  "operator_id": "renfe",
+                  "trains": 21
+                }
+              ],
+              "first_departure": "07:17",
+              "last_departure": "22:13"
+            },
+            {
+              "node_id": "flaca",
+              "stop_id": "79303",
+              "name": "Flaçà",
+              "trains": 21,
+              "products": [
+                "Regional"
+              ],
+              "operators": [
+                {
+                  "operator_id": "renfe",
+                  "trains": 21
+                }
+              ],
+              "first_departure": "07:17",
+              "last_departure": "22:13"
+            }
+          ]
+        },
+        {
+          "nodo": "barcelona-sants",
+          "tren": [
+            {
+              "service_id": "1577012027-01-11",
+              "operator_id": "renfe",
+              "train_number": "15770",
+              "product": "Regional",
+              "origin_name": "Figueres",
+              "destination_name": "Barcelona-Sants",
+              "arrival": "07:40",
+              "departure": null,
+              "boards": false,
+              "alights": true
+            }
+          ],
+          "destinos": [
+            {
+              "node_id": "girona",
+              "stop_id": "79300",
+              "name": "Girona",
+              "trains": 43,
+              "products": [
+                "Regional",
+                "Avant",
+                "AVE"
+              ],
+              "operators": [
+                {
+                  "operator_id": "renfe",
+                  "trains": 43
+                }
+              ],
+              "first_departure": "05:56",
+              "last_departure": "23:05"
+            },
+            {
+              "node_id": "figueres",
+              "stop_id": "79309",
+              "name": "Figueres",
+              "trains": 21,
+              "products": [
+                "Regional"
+              ],
+              "operators": [
+                {
+                  "operator_id": "renfe",
+                  "trains": 21
+                }
+              ],
+              "first_departure": "05:56",
+              "last_departure": "20:46"
+            },
+            {
+              "node_id": "flaca",
+              "stop_id": "79303",
+              "name": "Flaçà",
+              "trains": 21,
+              "products": [
+                "Regional"
+              ],
+              "operators": [
+                {
+                  "operator_id": "renfe",
+                  "trains": 21
+                }
+              ],
+              "first_departure": "05:56",
+              "last_departure": "20:46"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-07-03",
+      "n": "6420",
+      "fichas": [
+        {
+          "nodo": "barcelona-sants",
+          "tren": [
+            {
+              "service_id": "39",
+              "operator_id": "ouigo",
+              "train_number": "6420",
+              "product": "Ouigo",
+              "origin_name": "Barcelona-Sants",
+              "destination_name": "Málaga-María Zambrano",
+              "arrival": null,
+              "departure": "07:35",
+              "boards": false,
+              "alights": false
+            }
+          ],
+          "destinos": [
+            {
+              "node_id": "madrid-puerta-de-atocha",
+              "stop_id": "60000",
+              "name": "Madrid-Puerta de Atocha",
+              "trains": 4,
+              "products": [
+                "Ouigo"
+              ],
+              "operators": [
+                {
+                  "operator_id": "ouigo",
+                  "trains": 4
+                }
+              ],
+              "first_departure": "10:40",
+              "last_departure": "20:20"
+            },
+            {
+              "node_id": "zaragoza-delicias",
+              "stop_id": "04040",
+              "name": "Zaragoza-Delicias",
+              "trains": 2,
+              "products": [
+                "Ouigo"
+              ],
+              "operators": [
+                {
+                  "operator_id": "ouigo",
+                  "trains": 2
+                }
+              ],
+              "first_departure": "10:40",
+              "last_departure": "20:20"
+            }
+          ]
+        },
+        {
+          "nodo": "zaragoza-delicias",
+          "tren": [
+            {
+              "service_id": "39",
+              "operator_id": "ouigo",
+              "train_number": "6420",
+              "product": "Ouigo",
+              "origin_name": "Barcelona-Sants",
+              "destination_name": "Málaga-María Zambrano",
+              "arrival": "09:07",
+              "departure": "09:10",
+              "boards": false,
+              "alights": false
+            }
+          ],
+          "destinos": [
+            {
+              "node_id": "barcelona-sants",
+              "stop_id": "71801",
+              "name": "Barcelona-Sants",
+              "trains": 3,
+              "products": [
+                "Ouigo"
+              ],
+              "operators": [
+                {
+                  "operator_id": "ouigo",
+                  "trains": 3
+                }
+              ],
+              "first_departure": "08:04",
+              "last_departure": "21:50"
+            },
+            {
+              "node_id": "madrid-puerta-de-atocha",
+              "stop_id": "60000",
+              "name": "Madrid-Puerta de Atocha",
+              "trains": 2,
+              "products": [
+                "Ouigo"
+              ],
+              "operators": [
+                {
+                  "operator_id": "ouigo",
+                  "trains": 2
+                }
+              ],
+              "first_departure": "12:09",
+              "last_departure": "21:59"
+            }
+          ]
+        },
+        {
+          "nodo": "madrid-puerta-de-atocha",
+          "tren": [
+            {
+              "service_id": "39",
+              "operator_id": "ouigo",
+              "train_number": "6420",
+              "product": "Ouigo",
+              "origin_name": "Barcelona-Sants",
+              "destination_name": "Málaga-María Zambrano",
+              "arrival": "11:05",
+              "departure": "11:40",
+              "boards": true,
+              "alights": false
+            }
+          ],
+          "destinos": [
+            {
+              "node_id": "barcelona-sants",
+              "stop_id": "71801",
+              "name": "Barcelona-Sants",
+              "trains": 5,
+              "products": [
+                "Ouigo"
+              ],
+              "operators": [
+                {
+                  "operator_id": "ouigo",
+                  "trains": 5
+                }
+              ],
+              "first_departure": "06:22",
+              "last_departure": "20:10"
+            },
+            {
+              "node_id": "malaga-maria-zambrano",
+              "stop_id": "54413",
+              "name": "Málaga-María Zambrano",
+              "trains": 4,
+              "products": [
+                "Ouigo"
+              ],
+              "operators": [
+                {
+                  "operator_id": "ouigo",
+                  "trains": 4
+                }
+              ],
+              "first_departure": "09:55",
+              "last_departure": "20:30"
+            },
+            {
+              "node_id": "zaragoza-delicias",
+              "stop_id": "04040",
+              "name": "Zaragoza-Delicias",
+              "trains": 3,
+              "products": [
+                "Ouigo"
+              ],
+              "operators": [
+                {
+                  "operator_id": "ouigo",
+                  "trains": 3
+                }
+              ],
+              "first_departure": "06:22",
+              "last_departure": "20:10"
+            }
+          ]
+        },
+        {
+          "nodo": "malaga-maria-zambrano",
+          "tren": [
+            {
+              "service_id": "39",
+              "operator_id": "ouigo",
+              "train_number": "6420",
+              "product": "Ouigo",
+              "origin_name": "Barcelona-Sants",
+              "destination_name": "Málaga-María Zambrano",
+              "arrival": "14:26",
+              "departure": null,
+              "boards": false,
+              "alights": true
+            }
+          ],
+          "destinos": [
+            {
+              "node_id": "madrid-puerta-de-atocha",
+              "stop_id": "60000",
+              "name": "Madrid-Puerta de Atocha",
+              "trains": 3,
+              "products": [
+                "Ouigo"
+              ],
+              "operators": [
+                {
+                  "operator_id": "ouigo",
+                  "trains": 3
+                }
+              ],
+              "first_departure": "06:14",
+              "last_departure": "21:00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-07-03",
+      "n": "6425",
+      "fichas": [
+        {
+          "nodo": "malaga-maria-zambrano",
+          "tren": [
+            {
+              "service_id": "47",
+              "operator_id": "ouigo",
+              "train_number": "6425",
+              "product": "Ouigo",
+              "origin_name": "Málaga-María Zambrano",
+              "destination_name": "Barcelona-Sants",
+              "arrival": null,
+              "departure": "16:55",
+              "boards": false,
+              "alights": false
+            }
+          ],
+          "destinos": [
+            {
+              "node_id": "cordoba",
+              "stop_id": "50500",
+              "name": "Córdoba",
+              "trains": 3,
+              "products": [
+                "Ouigo"
+              ],
+              "operators": [
+                {
+                  "operator_id": "ouigo",
+                  "trains": 3
+                }
+              ],
+              "first_departure": "06:14",
+              "last_departure": "21:00"
+            }
+          ]
+        },
+        {
+          "nodo": "cordoba",
+          "tren": [
+            {
+              "service_id": "47",
+              "operator_id": "ouigo",
+              "train_number": "6425",
+              "product": "Ouigo",
+              "origin_name": "Málaga-María Zambrano",
+              "destination_name": "Barcelona-Sants",
+              "arrival": "17:44",
+              "departure": "17:47",
+              "boards": true,
+              "alights": false
+            }
+          ],
+          "destinos": [
+            {
+              "node_id": "malaga-maria-zambrano",
+              "stop_id": "54413",
+              "name": "Málaga-María Zambrano",
+              "trains": 3,
+              "products": [
+                "Ouigo"
+              ],
+              "operators": [
+                {
+                  "operator_id": "ouigo",
+                  "trains": 3
+                }
+              ],
+              "first_departure": "11:43",
+              "last_departure": "22:18"
+            },
+            {
+              "node_id": "barcelona-sants",
+              "stop_id": "71801",
+              "name": "Barcelona-Sants",
+              "trains": 1,
+              "products": [
+                "Ouigo"
+              ],
+              "operators": [
+                {
+                  "operator_id": "ouigo",
+                  "trains": 1
+                }
+              ],
+              "first_departure": "17:47",
+              "last_departure": "17:47"
+            }
+          ]
+        },
+        {
+          "nodo": "barcelona-sants",
+          "tren": [
+            {
+              "service_id": "47",
+              "operator_id": "ouigo",
+              "train_number": "6425",
+              "product": "Ouigo",
+              "origin_name": "Málaga-María Zambrano",
+              "destination_name": "Barcelona-Sants",
+              "arrival": "23:28",
+              "departure": null,
+              "boards": false,
+              "alights": true
+            }
+          ],
+          "destinos": []
+        }
+      ]
+    }
+  ],
+  "cierres": [
+    {
+      "n": "01152",
+      "date": "2026-12-24",
+      "segment_id": "lav-barcelona-figueres:girona:figueres-vilafant",
+      "start": "19:19",
+      "end": "19:34",
+      "p": [
+        {
+          "service": {
+            "id": "0115222026-12-24+0115212026-12-16",
+            "operator_id": "renfe",
+            "train_number": "01152",
+            "product": "AVE Euromed",
+            "origin_name": "València-Estació del Nord",
+            "destination_name": "Figueres-Vilafant",
+            "resolution": "completa",
+            "valid_from": "2026-12-24",
+            "valid_to": "2026-12-24"
+          },
+          "kind": "publicado",
+          "enter": "19:20",
+          "exit": "19:34",
+          "enter_margin_min": 0,
+          "exit_margin_min": 0,
+          "km_increasing": true,
+          "direction_label": "Girona → Figueres-Vilafant",
+          "basis": "Horario publicado: sale de Girona a las 19:20 y llega a Figueres-Vilafant a las 19:34."
+        }
+      ],
+      "items": [
+        {
+          "service": {
+            "id": "0115222026-12-24+0115212026-12-16",
+            "operator_id": "renfe",
+            "train_number": "01152",
+            "product": "AVE Euromed",
+            "origin_name": "València-Estació del Nord",
+            "destination_name": "Figueres-Vilafant",
+            "resolution": "completa",
+            "valid_from": "2026-12-24",
+            "valid_to": "2026-12-24"
+          },
+          "status": "afectado_publicado",
+          "kind": "publicado",
+          "enter": "19:20",
+          "exit": "19:34",
+          "direction_label": "Girona → Figueres-Vilafant",
+          "explanation": "Ocupa el tramo entre 19:20 y 19:34, dentro de la ventana. Horario publicado: sale de Girona a las 19:20 y llega a Figueres-Vilafant a las 19:34.",
+          "from_previous_day": false,
+          "from_next_day": false
+        }
+      ]
+    },
+    {
+      "n": "15770",
+      "date": "2027-01-15",
+      "segment_id": "barcelona-girona-portbou:vilamalla:figueres",
+      "start": "05:41",
+      "end": "05:50",
+      "p": [
+        {
+          "service": {
+            "id": "1577012027-01-11",
+            "operator_id": "renfe",
+            "train_number": "15770",
+            "product": "Regional",
+            "origin_name": "Figueres",
+            "destination_name": "Barcelona-Sants",
+            "resolution": "completa",
+            "valid_from": "2027-01-11",
+            "valid_to": "2027-01-22"
+          },
+          "kind": "estimado",
+          "enter": "05:41",
+          "exit": "05:45",
+          "enter_margin_min": 0,
+          "exit_margin_min": 3,
+          "km_increasing": false,
+          "direction_label": "Figueres → Vilamalla",
+          "basis": "Estimado repartiendo los 00:19 h entre Figueres (05:41) y Flaçà (06:00) en proporción a la distancia; margen de ±3 min."
+        }
+      ],
+      "items": [
+        {
+          "service": {
+            "id": "1577012027-01-11",
+            "operator_id": "renfe",
+            "train_number": "15770",
+            "product": "Regional",
+            "origin_name": "Figueres",
+            "destination_name": "Barcelona-Sants",
+            "resolution": "completa",
+            "valid_from": "2027-01-11",
+            "valid_to": "2027-01-22"
+          },
+          "status": "afectado_estimado",
+          "kind": "estimado",
+          "enter": "05:41",
+          "exit": "05:45",
+          "direction_label": "Figueres → Vilamalla",
+          "explanation": "Ocupa el tramo entre 05:41 y 05:45, dentro de la ventana. Estimado repartiendo los 00:19 h entre Figueres (05:41) y Flaçà (06:00) en proporción a la distancia; margen de ±3 min.",
+          "from_previous_day": false,
+          "from_next_day": false
+        }
+      ]
+    },
+    {
+      "n": "6420",
+      "date": "2026-07-03",
+      "segment_id": "lav-madrid-barcelona:vilafranca-del-penedes:barcelona-sants",
+      "start": "07:35",
+      "end": "07:45",
+      "p": [
+        {
+          "service": {
+            "id": "39",
+            "operator_id": "ouigo",
+            "train_number": "6420",
+            "product": "Ouigo",
+            "origin_name": "Barcelona-Sants",
+            "destination_name": "Málaga-María Zambrano",
+            "resolution": "completa",
+            "valid_from": "2026-07-03",
+            "valid_to": "2026-09-06"
+          },
+          "kind": "estimado",
+          "enter": "07:35",
+          "exit": "07:50",
+          "enter_margin_min": 0,
+          "exit_margin_min": 13.8,
+          "km_increasing": false,
+          "direction_label": "Barcelona-Sants → Vilafranca del Penedès",
+          "basis": "Estimado repartiendo los 01:32 h entre Barcelona-Sants (07:35) y Zaragoza-Delicias (09:07) en proporción a la distancia; margen de ±13 min."
+        }
+      ],
+      "items": [
+        {
+          "service": {
+            "id": "39",
+            "operator_id": "ouigo",
+            "train_number": "6420",
+            "product": "Ouigo",
+            "origin_name": "Barcelona-Sants",
+            "destination_name": "Málaga-María Zambrano",
+            "resolution": "completa",
+            "valid_from": "2026-07-03",
+            "valid_to": "2026-09-06"
+          },
+          "status": "afectado_estimado",
+          "kind": "estimado",
+          "enter": "07:35",
+          "exit": "07:50",
+          "direction_label": "Barcelona-Sants → Vilafranca del Penedès",
+          "explanation": "Ocupa el tramo entre 07:35 y 07:50, dentro de la ventana. Estimado repartiendo los 01:32 h entre Barcelona-Sants (07:35) y Zaragoza-Delicias (09:07) en proporción a la distancia; margen de ±13 min.",
+          "from_previous_day": false,
+          "from_next_day": false
+        }
+      ]
+    },
+    {
+      "n": "6425",
+      "date": "2026-07-03",
+      "segment_id": "lav-cordoba-malaga:paet-los-prados:malaga-maria-zambrano",
+      "start": "16:55",
+      "end": "17:00",
+      "p": [
+        {
+          "service": {
+            "id": "47",
+            "operator_id": "ouigo",
+            "train_number": "6425",
+            "product": "Ouigo",
+            "origin_name": "Málaga-María Zambrano",
+            "destination_name": "Barcelona-Sants",
+            "resolution": "completa",
+            "valid_from": "2026-06-29",
+            "valid_to": "2026-09-06"
+          },
+          "kind": "estimado",
+          "enter": "16:55",
+          "exit": "16:56",
+          "enter_margin_min": 0,
+          "exit_margin_min": 13.4,
+          "km_increasing": false,
+          "direction_label": "Málaga-María Zambrano → Los Prados",
+          "basis": "Estimado: Córdoba está en la línea de alta velocidad Madrid – Sevilla; el tren sale de esta línea por Bifurcación Málaga-Alta Velocidad. El reparto entre Málaga-María Zambrano (16:55) y Córdoba (17:44) usa 155 km por la línea y, desde Bifurcación Málaga-Alta Velocidad, 14 km por esa línea hasta Córdoba; margen de ±13 min."
+        }
+      ],
+      "items": [
+        {
+          "service": {
+            "id": "47",
+            "operator_id": "ouigo",
+            "train_number": "6425",
+            "product": "Ouigo",
+            "origin_name": "Málaga-María Zambrano",
+            "destination_name": "Barcelona-Sants",
+            "resolution": "completa",
+            "valid_from": "2026-06-29",
+            "valid_to": "2026-09-06"
+          },
+          "status": "afectado_estimado",
+          "kind": "estimado",
+          "enter": "16:55",
+          "exit": "16:56",
+          "direction_label": "Málaga-María Zambrano → Los Prados",
+          "explanation": "Ocupa el tramo entre 16:55 y 16:56, dentro de la ventana. Estimado: Córdoba está en la línea de alta velocidad Madrid – Sevilla; el tren sale de esta línea por Bifurcación Málaga-Alta Velocidad. El reparto entre Málaga-María Zambrano (16:55) y Córdoba (17:44) usa 155 km por la línea y, desde Bifurcación Málaga-Alta Velocidad, 14 km por esa línea hasta Córdoba; margen de ±13 min.",
+          "from_previous_day": false,
+          "from_next_day": false
+        }
+      ]
+    }
+  ],
+  "visor": {
+    "escritorio": {
+      "inicio": "2026-12-17T05:26:08.731Z",
+      "fin": "2026-12-17T05:26:35.159Z",
+      "visitas": [
+        {
+          "ruta": "/cobertura",
+          "identificador": "pagina-cobertura",
+          "t": 812,
+          "width": 1440,
+          "scroll": 1440
+        },
+        {
+          "ruta": "/nodo/figueres",
+          "identificador": "detalle-nodo",
+          "t": 2504,
+          "width": 1440,
+          "scroll": 1440,
+          "parada": "05:41\nRegional 15770 Figueres → Barcelona-Sants"
+        },
+        {
+          "ruta": "/nodo/flaca",
+          "identificador": "detalle-nodo",
+          "t": 2434,
+          "width": 1440,
+          "scroll": 1440,
+          "parada": "06:00\nRegional 15770 Figueres → Barcelona-Sants · Sin subida ni bajada"
+        },
+        {
+          "ruta": "/nodo/girona",
+          "identificador": "detalle-nodo",
+          "t": 2727,
+          "width": 1440,
+          "scroll": 1440,
+          "parada": "06:14\nRegional 15770 Figueres → Barcelona-Sants · Renfe Viajeros"
+        },
+        {
+          "ruta": "/nodo/barcelona-sants",
+          "identificador": "detalle-nodo",
+          "t": 3086,
+          "width": 1440,
+          "scroll": 1440,
+          "parada": "07:40\nRegional 15770 Figueres → Barcelona-Sants · Renfe Viajeros"
+        },
+        {
+          "ruta": "/recorridos/figueres/barcelona-sants",
+          "identificador": "recorridos-resumen",
+          "t": 3443,
+          "width": 1440,
+          "scroll": 1440,
+          "viajes": "Dos recorridos, del más corto al más largo. Hay 21 trenes directos en este sentido en el horario del 15 ene."
+        },
+        {
+          "ruta": "/recorridos/girona/barcelona-sants",
+          "identificador": "recorridos-resumen",
+          "t": 3199,
+          "width": 1440,
+          "scroll": 1440,
+          "viajes": "Dos recorridos, del más corto al más largo. Hay 48 trenes directos en este sentido en el horario del 15 ene."
+        },
+        {
+          "ruta": "/tramo/lav-barcelona-figueres:girona:figueres-vilafant/cierre/2026-12-24/19:19-19:34",
+          "identificador": "sim-resultado",
+          "t": 3064,
+          "width": 1440,
+          "scroll": 1440,
+          "control": "AVE Euromed 01152"
+        }
+      ],
+      "referencia": "2027-01-15",
+      "faltan": [
+        "ouigo-gtfs-nap"
+      ],
+      "fallos": {
+        "tiles.openfreemap.org net::ERR_ABORTED": 9,
+        "oniel-api-5e63.onrender.com net::ERR_ABORTED": 1
+      },
+      "errores": [],
+      "ok": true,
+      "peticiones_api": 83
+    },
+    "movil": {
+      "inicio": "2026-12-17T05:26:35.255Z",
+      "fin": "2026-12-17T05:27:00.337Z",
+      "visitas": [
+        {
+          "ruta": "/cobertura",
+          "identificador": "pagina-cobertura",
+          "t": 1419,
+          "width": 412,
+          "scroll": 412
+        },
+        {
+          "ruta": "/nodo/figueres",
+          "identificador": "detalle-nodo",
+          "t": 1906,
+          "width": 412,
+          "scroll": 412,
+          "parada": "05:41\nRegional 15770 Figueres → Barcelona-Sants"
+        },
+        {
+          "ruta": "/nodo/flaca",
+          "identificador": "detalle-nodo",
+          "t": 2153,
+          "width": 412,
+          "scroll": 412,
+          "parada": "06:00\nRegional 15770 Figueres → Barcelona-Sants · Sin subida ni bajada"
+        },
+        {
+          "ruta": "/nodo/girona",
+          "identificador": "detalle-nodo",
+          "t": 2645,
+          "width": 412,
+          "scroll": 412,
+          "parada": "06:14\nRegional 15770 Figueres → Barcelona-Sants · Renfe Viajeros"
+        },
+        {
+          "ruta": "/nodo/barcelona-sants",
+          "identificador": "detalle-nodo",
+          "t": 2643,
+          "width": 412,
+          "scroll": 412,
+          "parada": "07:40\nRegional 15770 Figueres → Barcelona-Sants · Renfe Viajeros"
+        },
+        {
+          "ruta": "/recorridos/figueres/barcelona-sants",
+          "identificador": "recorridos-resumen",
+          "t": 2353,
+          "width": 412,
+          "scroll": 412,
+          "viajes": "Dos recorridos, del más corto al más largo. Hay 21 trenes directos en este sentido en el horario del 15 ene."
+        },
+        {
+          "ruta": "/recorridos/girona/barcelona-sants",
+          "identificador": "recorridos-resumen",
+          "t": 2667,
+          "width": 412,
+          "scroll": 412,
+          "viajes": "Dos recorridos, del más corto al más largo. Hay 48 trenes directos en este sentido en el horario del 15 ene."
+        },
+        {
+          "ruta": "/tramo/lav-barcelona-figueres:girona:figueres-vilafant/cierre/2026-12-24/19:19-19:34",
+          "identificador": "sim-resultado",
+          "t": 2914,
+          "width": 412,
+          "scroll": 412,
+          "control": "AVE Euromed 01152"
+        }
+      ],
+      "referencia": "2027-01-15",
+      "faltan": [
+        "ouigo-gtfs-nap"
+      ],
+      "fallos": {
+        "oniel-api-5e63.onrender.com net::ERR_ABORTED": 1
+      },
+      "errores": [],
+      "ok": true,
+      "peticiones_api": 59
+    }
+  }
+}

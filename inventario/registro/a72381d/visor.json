@@ -1,0 +1,168 @@
+{
+  "commit": "a72381d271ecb8093efd3673ea398c08d88c897f",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-17T06:23:53+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-17T05:24:31.691Z",
+    "fin": "2026-12-17T05:24:59.801Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1550,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/enlace-jesus-joaquin-sorolla:bif-jesus:cambio-tension-jesus",
+        "identificador": "detalle-tramo",
+        "t": 1003,
+        "width": 1440,
+        "scroll": 1440,
+        "electrificacion": "25 kV 50 Hz",
+        "renfe": [
+          "06:46AVE 05871 Castelló de la Plana → Madrid-Puerta de Atochaestimado",
+          "11:55AVE 05890 Madrid-Puerta de Atocha → Castelló de la Planaestimado",
+          "15:02AVE 05951 Castelló de la Plana → Madrid-Puerta de Atochaestimado",
+          "21:52AVE 05990 Madrid-Puerta de Atocha → Castelló de la Planaestimado"
+        ]
+      },
+      {
+        "ruta": "/tramo/enlace-jesus-joaquin-sorolla:cambio-tension-jesus:bif-joaquin-sorolla-uic",
+        "identificador": "detalle-tramo",
+        "t": 1432,
+        "width": 1440,
+        "scroll": 1440,
+        "electrificacion": "3 kV CC",
+        "renfe": [
+          "06:46AVE 05871 Castelló de la Plana → Madrid-Puerta de Atochaestimado",
+          "11:55AVE 05890 Madrid-Puerta de Atocha → Castelló de la Planaestimado",
+          "15:02AVE 05951 Castelló de la Plana → Madrid-Puerta de Atochaestimado",
+          "21:52AVE 05990 Madrid-Puerta de Atocha → Castelló de la Planaestimado"
+        ]
+      },
+      {
+        "ruta": "/recorridos/cuenca-fernando-zobel/castello-de-la-plana",
+        "identificador": "recorrido",
+        "t": 1742,
+        "width": 1440,
+        "scroll": 1440,
+        "directos": "2 trenes directos en el horario del 15 ene; el más rápido tarda 2 h 3 min."
+      },
+      {
+        "ruta": "/recorridos/castello-de-la-plana/cuenca-fernando-zobel",
+        "identificador": "recorrido",
+        "t": 1025,
+        "width": 1440,
+        "scroll": 1440,
+        "directos": "2 trenes directos en el horario del 15 ene; el más rápido tarda 1 h 59 min."
+      },
+      {
+        "ruta": "/tramo/enlace-jesus-joaquin-sorolla:bif-jesus:cambio-tension-jesus/cierre/2026-12-18/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 3184,
+        "width": 1440,
+        "scroll": 1440,
+        "afectados": [
+          "05871",
+          "05890",
+          "05951",
+          "05990"
+        ]
+      }
+    ],
+    "referencia": "2027-01-15",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "tiles.openfreemap.org net::ERR_ABORTED": 11,
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 4
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 57
+  },
+  "movil": {
+    "inicio": "2026-12-17T05:24:59.858Z",
+    "fin": "2026-12-17T05:25:28.805Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 678,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/enlace-jesus-joaquin-sorolla:bif-jesus:cambio-tension-jesus",
+        "identificador": "detalle-tramo",
+        "t": 1111,
+        "width": 412,
+        "scroll": 412,
+        "electrificacion": "25 kV 50 Hz",
+        "renfe": [
+          "06:46AVE 05871 Castelló de la Plana → Madrid-Puerta de Atochaestimado",
+          "11:55AVE 05890 Madrid-Puerta de Atocha → Castelló de la Planaestimado",
+          "15:02AVE 05951 Castelló de la Plana → Madrid-Puerta de Atochaestimado",
+          "21:52AVE 05990 Madrid-Puerta de Atocha → Castelló de la Planaestimado"
+        ]
+      },
+      {
+        "ruta": "/tramo/enlace-jesus-joaquin-sorolla:cambio-tension-jesus:bif-joaquin-sorolla-uic",
+        "identificador": "detalle-tramo",
+        "t": 1732,
+        "width": 412,
+        "scroll": 412,
+        "electrificacion": "3 kV CC",
+        "renfe": [
+          "06:46AVE 05871 Castelló de la Plana → Madrid-Puerta de Atochaestimado",
+          "11:55AVE 05890 Madrid-Puerta de Atocha → Castelló de la Planaestimado",
+          "15:02AVE 05951 Castelló de la Plana → Madrid-Puerta de Atochaestimado",
+          "21:52AVE 05990 Madrid-Puerta de Atocha → Castelló de la Planaestimado"
+        ]
+      },
+      {
+        "ruta": "/recorridos/cuenca-fernando-zobel/castello-de-la-plana",
+        "identificador": "recorrido",
+        "t": 602,
+        "width": 412,
+        "scroll": 412,
+        "directos": "2 trenes directos en el horario del 15 ene; el más rápido tarda 2 h 3 min."
+      },
+      {
+        "ruta": "/recorridos/castello-de-la-plana/cuenca-fernando-zobel",
+        "identificador": "recorrido",
+        "t": 631,
+        "width": 412,
+        "scroll": 412,
+        "directos": "2 trenes directos en el horario del 15 ene; el más rápido tarda 1 h 59 min."
+      },
+      {
+        "ruta": "/tramo/enlace-jesus-joaquin-sorolla:bif-jesus:cambio-tension-jesus/cierre/2026-12-18/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 3514,
+        "width": 412,
+        "scroll": 412,
+        "afectados": [
+          "05871",
+          "05890",
+          "05951",
+          "05990"
+        ]
+      }
+    ],
+    "referencia": "2027-01-15",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "tiles.openfreemap.org net::ERR_ABORTED": 7
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 61
+  }
+}

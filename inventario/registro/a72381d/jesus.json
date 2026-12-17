@@ -1,0 +1,362 @@
+{
+  "commit": "a72381d271ecb8093efd3673ea398c08d88c897f",
+  "consultado": "2026-12-17T05:24:31.624Z",
+  "pasos": [
+    {
+      "fecha": "2026-12-11",
+      "número": "05871",
+      "haciaCastelló": false,
+      "terminal": [
+        "06:47",
+        "06:55"
+      ],
+      "tramos044": [
+        [
+          "06:46",
+          "06:46"
+        ],
+        [
+          "06:46",
+          "06:46"
+        ]
+      ],
+      "total": 66
+    },
+    {
+      "fecha": "2026-12-11",
+      "número": "05890",
+      "haciaCastelló": true,
+      "terminal": [
+        "11:43",
+        "11:55"
+      ],
+      "tramos044": [
+        [
+          "11:55",
+          "11:55"
+        ],
+        [
+          "11:55",
+          "11:55"
+        ]
+      ],
+      "total": 66
+    },
+    {
+      "fecha": "2026-12-11",
+      "número": "05951",
+      "haciaCastelló": false,
+      "terminal": [
+        "14:57",
+        "15:09"
+      ],
+      "tramos044": [
+        [
+          "14:56",
+          "14:56"
+        ],
+        [
+          "14:56",
+          "14:56"
+        ]
+      ],
+      "total": 66
+    },
+    {
+      "fecha": "2026-12-11",
+      "número": "05990",
+      "haciaCastelló": true,
+      "terminal": [
+        "21:40",
+        "21:52"
+      ],
+      "tramos044": [
+        [
+          "21:52",
+          "21:52"
+        ],
+        [
+          "21:52",
+          "21:52"
+        ]
+      ],
+      "total": 66
+    },
+    {
+      "fecha": "2026-12-18",
+      "número": "05871",
+      "haciaCastelló": false,
+      "terminal": [
+        "06:47",
+        "06:57"
+      ],
+      "tramos044": [
+        [
+          "06:46",
+          "06:46"
+        ],
+        [
+          "06:46",
+          "06:46"
+        ]
+      ],
+      "total": 56
+    },
+    {
+      "fecha": "2026-12-18",
+      "número": "05890",
+      "haciaCastelló": true,
+      "terminal": [
+        "11:43",
+        "11:55"
+      ],
+      "tramos044": [
+        [
+          "11:55",
+          "11:55"
+        ],
+        [
+          "11:55",
+          "11:55"
+        ]
+      ],
+      "total": 56
+    },
+    {
+      "fecha": "2026-12-18",
+      "número": "05951",
+      "haciaCastelló": false,
+      "terminal": [
+        "15:03",
+        "15:14"
+      ],
+      "tramos044": [
+        [
+          "15:02",
+          "15:02"
+        ],
+        [
+          "15:02",
+          "15:02"
+        ]
+      ],
+      "total": 56
+    },
+    {
+      "fecha": "2026-12-18",
+      "número": "05990",
+      "haciaCastelló": true,
+      "terminal": [
+        "21:40",
+        "21:52"
+      ],
+      "tramos044": [
+        [
+          "21:52",
+          "21:52"
+        ],
+        [
+          "21:52",
+          "21:52"
+        ]
+      ],
+      "total": 56
+    },
+    {
+      "fecha": "2027-01-15",
+      "número": "05871",
+      "haciaCastelló": false,
+      "terminal": [
+        "06:47",
+        "06:57"
+      ],
+      "tramos044": [
+        [
+          "06:46",
+          "06:46"
+        ],
+        [
+          "06:46",
+          "06:46"
+        ]
+      ],
+      "total": 58
+    },
+    {
+      "fecha": "2027-01-15",
+      "número": "05890",
+      "haciaCastelló": true,
+      "terminal": [
+        "11:43",
+        "11:55"
+      ],
+      "tramos044": [
+        [
+          "11:55",
+          "11:55"
+        ],
+        [
+          "11:55",
+          "11:55"
+        ]
+      ],
+      "total": 58
+    },
+    {
+      "fecha": "2027-01-15",
+      "número": "05951",
+      "haciaCastelló": false,
+      "terminal": [
+        "15:03",
+        "15:14"
+      ],
+      "tramos044": [
+        [
+          "15:02",
+          "15:02"
+        ],
+        [
+          "15:02",
+          "15:02"
+        ]
+      ],
+      "total": 58
+    },
+    {
+      "fecha": "2027-01-15",
+      "número": "05990",
+      "haciaCastelló": true,
+      "terminal": [
+        "21:40",
+        "21:52"
+      ],
+      "tramos044": [
+        [
+          "21:52",
+          "21:52"
+        ],
+        [
+          "21:52",
+          "21:52"
+        ]
+      ],
+      "total": 58
+    }
+  ],
+  "cierres": [
+    {
+      "date": "2026-12-11",
+      "start": "00:00",
+      "end": "23:59",
+      "segment_id": "enlace-jesus-joaquin-sorolla:bif-jesus:cambio-tension-jesus",
+      "afectados": [
+        "05871",
+        "05890",
+        "05951",
+        "05990"
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "start": "00:00",
+      "end": "23:59",
+      "segment_id": "enlace-jesus-joaquin-sorolla:cambio-tension-jesus:bif-joaquin-sorolla-uic",
+      "afectados": [
+        "05871",
+        "05890",
+        "05951",
+        "05990"
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "start": "00:00",
+      "end": "23:59",
+      "segment_id": "enlace-jesus-joaquin-sorolla:bif-jesus:cambio-tension-jesus",
+      "afectados": [
+        "05871",
+        "05890",
+        "05951",
+        "05990"
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "start": "00:00",
+      "end": "23:59",
+      "segment_id": "enlace-jesus-joaquin-sorolla:cambio-tension-jesus:bif-joaquin-sorolla-uic",
+      "afectados": [
+        "05871",
+        "05890",
+        "05951",
+        "05990"
+      ]
+    },
+    {
+      "date": "2027-01-15",
+      "start": "00:00",
+      "end": "23:59",
+      "segment_id": "enlace-jesus-joaquin-sorolla:bif-jesus:cambio-tension-jesus",
+      "afectados": [
+        "05871",
+        "05890",
+        "05951",
+        "05990"
+      ]
+    },
+    {
+      "date": "2027-01-15",
+      "start": "00:00",
+      "end": "23:59",
+      "segment_id": "enlace-jesus-joaquin-sorolla:cambio-tension-jesus:bif-joaquin-sorolla-uic",
+      "afectados": [
+        "05871",
+        "05890",
+        "05951",
+        "05990"
+      ]
+    }
+  ],
+  "rutas": [
+    {
+      "from": "cuenca-fernando-zobel",
+      "to": "castello-de-la-plana",
+      "km": 274.9,
+      "inversiones": [
+        "valencia-joaquin-sorolla"
+      ]
+    },
+    {
+      "from": "castello-de-la-plana",
+      "to": "cuenca-fernando-zobel",
+      "km": 274.9,
+      "inversiones": [
+        "valencia-joaquin-sorolla"
+      ]
+    },
+    {
+      "from": "valencia-joaquin-sorolla",
+      "to": "castello-de-la-plana",
+      "km": 72.9,
+      "inversiones": []
+    },
+    {
+      "from": "castello-de-la-plana",
+      "to": "valencia-joaquin-sorolla",
+      "km": 72.9,
+      "inversiones": []
+    },
+    {
+      "from": "valencia-estacio-del-nord",
+      "to": "castello-de-la-plana",
+      "km": 73.7,
+      "inversiones": []
+    },
+    {
+      "from": "castello-de-la-plana",
+      "to": "valencia-estacio-del-nord",
+      "km": 73.7,
+      "inversiones": []
+    }
+  ]
+}
