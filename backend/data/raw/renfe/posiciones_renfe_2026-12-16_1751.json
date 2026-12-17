@@ -1,0 +1,3634 @@
+{
+  "header": {
+    "gtfsRealtimeVersion": "2.0",
+    "timestamp": "1797436271"
+  },
+  "entity": [{
+    "id": "VP_15816",
+    "vehicle": {
+      "trip": {
+        "tripId": "1581612026-12-15"
+      },
+      "position": {
+        "latitude": 41.43611,
+        "longitude": 2.1937256
+      },
+      "currentStatus": "STOPPED_AT",
+      "stopId": "79100",
+      "vehicle": {
+        "id": "15816",
+        "label": "15816"
+      }
+    }
+  }, {
+    "id": "VP_15818",
+    "vehicle": {
+      "trip": {
+        "tripId": "1581812026-12-15"
+      },
+      "position": {
+        "latitude": 41.37036,
+        "longitude": 2.130658
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "stopId": "71802",
+      "vehicle": {
+        "id": "15818",
+        "label": "15818"
+      }
+    }
+  }, {
+    "id": "VP_15864",
+    "vehicle": {
+      "trip": {
+        "tripId": "1586412026-12-15"
+      },
+      "position": {
+        "latitude": 41.752613,
+        "longitude": 2.6589515
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "stopId": "79104",
+      "vehicle": {
+        "id": "15864",
+        "label": "15864"
+      }
+    }
+  }, {
+    "id": "VP_04179",
+    "vehicle": {
+      "trip": {
+        "tripId": "0417912026-12-16"
+      },
+      "position": {
+        "latitude": 40.77713,
+        "longitude": -3.7747748
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "stopId": "08004",
+      "vehicle": {
+        "id": "04179",
+        "label": "04179"
+      }
+    }
+  }, {
+    "id": "VP_04179",
+    "vehicle": {
+      "trip": {
+        "tripId": "0417922026-12-16"
+      },
+      "position": {
+        "latitude": 40.77713,
+        "longitude": -3.7747748
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "stopId": "08004",
+      "vehicle": {
+        "id": "04179",
+        "label": "04179"
+      }
+    }
+  }, {
+    "id": "VP_15866",
+    "vehicle": {
+      "trip": {
+        "tripId": "1586612026-12-15"
+      },
+      "position": {
+        "latitude": 41.392258,
+        "longitude": 2.1649666
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "stopId": "71802",
+      "vehicle": {
+        "id": "15866",
+        "label": "15866"
+      }
+    }
+  }, {
+    "id": "VP_15868",
+    "vehicle": {
+      "trip": {
+        "tripId": "1586822026-12-15"
+      },
+      "position": {
+        "latitude": 41.43758,
+        "longitude": 2.193937
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "stopId": "79009",
+      "vehicle": {
+        "id": "15868",
+        "label": "15868"
+      }
+    }
+  }, {
+    "id": "VP_04565",
+    "vehicle": {
+      "trip": {
+        "tripId": "0456512026-12-15"
+      },
+      "position": {
+        "latitude": 42.256123,
+        "longitude": -7.813745
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "stopId": "22100",
+      "vehicle": {
+        "id": "04565",
+        "label": "04565"
+      }
+    }
+  }, {
+    "id": "VP_15870",
+    "vehicle": {
+      "trip": {
+        "tripId": "1587012026-12-15"
+      },
+      "position": {
+        "latitude": 41.726498,
+        "longitude": 2.5686986
+      },
+      "currentStatus": "STOPPED_AT",
+      "stopId": "79105",
+      "vehicle": {
+        "id": "15870",
+        "label": "15870"
+      }
+    }
+  }, {
+    "id": "VP_04176",
+    "vehicle": {
+      "trip": {
+        "tripId": "0417612026-12-16"
+      },
+      "position": {
+        "latitude": 43.068867,
+        "longitude": -2.3316
+      },
+      "currentStatus": "STOPPED_AT",
+      "stopId": "11208",
+      "vehicle": {
+        "id": "04176",
+        "label": "04176"
+      }
+    }
+  }, {
+    "id": "VP_15918",
+    "vehicle": {
+      "trip": {
+        "tripId": "1591812026-12-15"
+      },
+      "position": {
+        "latitude": 42.21638,
+        "longitude": 2.9780045
+      },
+      "currentStatus": "STOPPED_AT",
+      "stopId": "79309",
+      "vehicle": {
+        "id": "15918",
+        "label": "15918"
+      }
+    }
+  }, {
+    "id": "VP_04375",
+    "vehicle": {
+      "trip": {
+        "tripId": "0437512026-12-15"
+      },
+      "position": {
+        "latitude": 41.23325,
+        "longitude": -4.6203947
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "stopId": "30200",
+      "vehicle": {
+        "id": "04375",
+        "label": "04375"
+      }
+    }
+  }, {
+    "id": "VP_04375",
+    "vehicle": {
+      "trip": {
+        "tripId": "0437522026-12-15"
+      },
+      "position": {
+        "latitude": 41.23325,
+        "longitude": -4.6203947
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "stopId": "30200",
+      "vehicle": {
+        "id": "04375",
+        "label": "04375"
+      }
+    }
+  }, {
+    "id": "VP_17012",
+    "vehicle": {
+      "trip": {
+        "tripId": "1701212026-12-15"
+      },
+      "position": {
+        "latitude": 40.02223,
+        "longitude": -6.0996203
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "stopId": "35400",
+      "vehicle": {
+        "id": "17012",
+        "label": "17012"
+      }
+    }
+  }, {
+    "id": "VP_04254",
+    "vehicle": {
+      "trip": {
+        "tripId": "0425412026-12-15"
+      },
+      "position": {
+        "latitude": 40.484985,
+        "longitude": -3.6757083
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "stopId": "17000",
+      "vehicle": {
+        "id": "04254",
+        "label": "04254"
+      }
+    }
+  }, {
+    "id": "VP_17029",
+    "vehicle": {
+      "trip": {
+        "tripId": "1702912026-12-15"
+      },
+      "position": {
+        "latitude": 39.393227,
+        "longitude": -6.8363094
+      },
+      "currentStatus": "STOPPED_AT",
+      "stopId": "35402",
+      "vehicle": {
+        "id": "17029",
+        "label": "17029"
+      }
+    }
+  }, {
+    "id": "VP_17041",
+    "vehicle": {
+      "trip": {
+        "tripId": "1704112026-12-15"
+      },
+      "position": {
+        "latitude": 40.435917,
+        "longitude": -3.6930683
+      },
+      "currentStatus": "STOPPED_AT",
+      "stopId": "17000",
+      "vehicle": {
+        "id": "17041",
+        "label": "17041"
+      }
+    }
+  }, {
+    "id": "VP_17702",
+    "vehicle": {
+      "trip": {
+        "tripId": "1770212026-12-15"
+      },
+      "position": {
+        "latitude": 40.266724,
+        "longitude": -3.8181493
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "stopId": "35005",
+      "vehicle": {
+        "id": "17702",
+        "label": "17702"
+      }
+    }
+  }, {
+    "id": "VP_04334",
+    "vehicle": {
+      "trip": {
+        "tripId": "0433412026-12-15"
+      },
+      "position": {
+        "latitude": 42.172523,
+        "longitude": -7.59685
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "stopId": "08251",
+      "vehicle": {
+        "id": "04334",
+        "label": "04334"
+      }
+    }
+  }, {
+    "id": "VP_04334",
+    "vehicle": {
+      "trip": {
+        "tripId": "0433422026-12-15"
+      },
+      "position": {
+        "latitude": 42.172523,
+        "longitude": -7.59685
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "stopId": "08251",
+      "vehicle": {
+        "id": "04334",
+        "label": "04334"
+      }
+    }
+  }, {
+    "id": "VP_17810",
+    "vehicle": {
+      "trip": {
+        "tripId": "1781012026-12-15"
+      },
+      "position": {
+        "latitude": 38.89697,
+        "longitude": -6.1290045
+      },
+      "currentStatus": "STOPPED_AT",
+      "stopId": "37500",
+      "vehicle": {
+        "id": "17810",
+        "label": "17810"
+      }
+    }
+  }, {
+    "id": "VP_04384",
+    "vehicle": {
+      "trip": {
+        "tripId": "0438412026-12-15"
+      },
+      "position": {
+        "latitude": 42.470222,
+        "longitude": -8.647362
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "stopId": "23008",
+      "vehicle": {
+        "id": "04384",
+        "label": "04384"
+      }
+    }
+  }, {
+    "id": "VP_04786",
+    "vehicle": {
+      "trip": {
+        "tripId": "0478612026-12-16"
+      },
+      "position": {
+        "latitude": 42.69027,
+        "longitude": -2.943439
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "stopId": "11014",
+      "vehicle": {
+        "id": "04786",
+        "label": "04786"
+      }
+    }
+  }, {
+    "id": "VP_13089",
+    "vehicle": {
+      "trip": {
+        "tripId": "1308912026-12-15"
+      },
+      "position": {
+        "latitude": 37.787148,
+        "longitude": -6.8739295
+      },
+      "currentStatus": "STOPPED_AT",
+      "stopId": "42009",
+      "vehicle": {
+        "id": "13089",
+        "label": "13089"
+      }
+    }
+  }, {
+    "id": "VP_05160",
+    "vehicle": {
+      "trip": {
+        "tripId": "0516012026-12-15"
+      },
+      "position": {
+        "latitude": 39.530407,
+        "longitude": -1.5426496
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "stopId": "03216",
+      "vehicle": {
+        "id": "05160",
+        "label": "05160"
+      }
+    }
+  }, {
+    "id": "VP_05162",
+    "vehicle": {
+      "trip": {
+        "tripId": "0516212026-12-15"
+      },
+      "position": {
+        "latitude": 38.924347,
+        "longitude": -1.5688784
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "stopId": "03309",
+      "vehicle": {
+        "id": "05162",
+        "label": "05162"
+      }
+    }
+  }, {
+    "id": "VP_17907",
+    "vehicle": {
+      "trip": {
+        "tripId": "1790712026-12-15"
+      },
+      "position": {
+        "latitude": 39.89499,
+        "longitude": -5.545679
+      },
+      "currentStatus": "STOPPED_AT",
+      "stopId": "35203",
+      "vehicle": {
+        "id": "17907",
+        "label": "17907"
+      }
+    }
+  }, {
+    "id": "VP_05170",
+    "vehicle": {
+      "trip": {
+        "tripId": "0517012026-12-15"
+      },
+      "position": {
+        "latitude": 40.31366,
+        "longitude": -3.6517358
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "stopId": "03208",
+      "vehicle": {
+        "id": "05170",
+        "label": "05170"
+      }
+    }
+  }, {
+    "id": "VP_18003",
+    "vehicle": {
+      "trip": {
+        "tripId": "1800312026-12-15"
+      },
+      "position": {
+        "latitude": 40.611973,
+        "longitude": -4.5488815
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "stopId": "10400",
+      "vehicle": {
+        "id": "18003",
+        "label": "18003"
+      }
+    }
+  }, {
+    "id": "VP_05178",
+    "vehicle": {
+      "trip": {
+        "tripId": "0517812026-12-15"
+      },
+      "position": {
+        "latitude": 40.02227,
+        "longitude": -2.6646752
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "stopId": "03208",
+      "vehicle": {
+        "id": "05178",
+        "label": "05178"
+      }
+    }
+  }, {
+    "id": "VP_18012",
+    "vehicle": {
+      "trip": {
+        "tripId": "1801212026-12-15"
+      },
+      "position": {
+        "latitude": 40.657207,
+        "longitude": -4.6831155
+      },
+      "currentStatus": "STOPPED_AT",
+      "stopId": "10203",
+      "vehicle": {
+        "id": "18012",
+        "label": "18012"
+      }
+    }
+  }, {
+    "id": "VP_18014",
+    "vehicle": {
+      "trip": {
+        "tripId": "1801412026-12-15"
+      },
+      "position": {
+        "latitude": 42.371,
+        "longitude": -3.6662495
+      },
+      "currentStatus": "STOPPED_AT",
+      "stopId": "14100",
+      "vehicle": {
+        "id": "18014",
+        "label": "18014"
+      }
+    }
+  }, {
+    "id": "VP_18023",
+    "vehicle": {
+      "trip": {
+        "tripId": "1802312026-12-15"
+      },
+      "position": {
+        "latitude": 42.059517,
+        "longitude": -1.5976725
+      },
+      "currentStatus": "STOPPED_AT",
+      "stopId": "81200",
+      "vehicle": {
+        "id": "18023",
+        "label": "18023"
+      }
+    }
+  }, {
+    "id": "VP_18027",
+    "vehicle": {
+      "trip": {
+        "tripId": "1802712026-12-15"
+      },
+      "position": {
+        "latitude": 38.91128,
+        "longitude": -0.68540925
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "stopId": "60900",
+      "vehicle": {
+        "id": "18027",
+        "label": "18027"
+      }
+    }
+  }, {
+    "id": "VP_05183",
+    "vehicle": {
+      "trip": {
+        "tripId": "0518312026-12-15"
+      },
+      "position": {
+        "latitude": 38.38349,
+        "longitude": -0.62199485
+      },
+      "currentStatus": "STOPPED_AT",
+      "stopId": "60600",
+      "vehicle": {
+        "id": "05183",
+        "label": "05183"
+      }
+    }
+  }, {
+    "id": "VP_05183",
+    "vehicle": {
+      "trip": {
+        "tripId": "0518322026-12-15"
+      },
+      "position": {
+        "latitude": 38.38349,
+        "longitude": -0.62199485
+      },
+      "currentStatus": "STOPPED_AT",
+      "stopId": "60600",
+      "vehicle": {
+        "id": "05183",
+        "label": "05183"
+      }
+    }
+  }, {
+    "id": "VP_05183",
+    "vehicle": {
+      "trip": {
+        "tripId": "0518332026-12-15"
+      },
+      "position": {
+        "latitude": 38.38349,
+        "longitude": -0.62199485
+      },
+      "currentStatus": "STOPPED_AT",
+      "vehicle": {
+        "id": "05183",
+        "label": "05183"
+      }
+    }
+  }, {
+    "id": "VP_18029",
+    "vehicle": {
+      "trip": {
+        "tripId": "1802912026-12-15"
+      },
+      "position": {
+        "latitude": 42.280663,
+        "longitude": -1.7454163
+      },
+      "currentStatus": "STOPPED_AT",
+      "stopId": "81200",
+      "vehicle": {
+        "id": "18029",
+        "label": "18029"
+      }
+    }
+  }, {
+    "id": "VP_12604",
+    "vehicle": {
+      "trip": {
+        "tripId": "1260412026-12-15"
+      },
+      "position": {
+        "latitude": 42.545635,
+        "longitude": -6.6020417
+      },
+      "currentStatus": "STOPPED_AT",
+      "stopId": "20113",
+      "vehicle": {
+        "id": "12604",
+        "label": "12604"
+      }
+    }
+  }, {
+    "id": "VP_12607",
+    "vehicle": {
+      "trip": {
+        "tripId": "1260712026-12-15"
+      },
+      "position": {
+        "latitude": 42.521862,
+        "longitude": -7.374367
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "stopId": "20300",
+      "vehicle": {
+        "id": "12607",
+        "label": "12607"
+      }
+    }
+  }, {
+    "id": "VP_05171",
+    "vehicle": {
+      "trip": {
+        "tripId": "0517112026-12-15"
+      },
+      "position": {
+        "latitude": 39.448685,
+        "longitude": -0.51960605
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "stopId": "17000",
+      "vehicle": {
+        "id": "05171",
+        "label": "05171"
+      }
+    }
+  }, {
+    "id": "VP_05171",
+    "vehicle": {
+      "trip": {
+        "tripId": "0517122026-12-15"
+      },
+      "position": {
+        "latitude": 39.448685,
+        "longitude": -0.51960605
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "stopId": "17000",
+      "vehicle": {
+        "id": "05171",
+        "label": "05171"
+      }
+    }
+  }, {
+    "id": "VP_05171",
+    "vehicle": {
+      "trip": {
+        "tripId": "0517132026-12-15"
+      },
+      "position": {
+        "latitude": 39.448685,
+        "longitude": -0.51960605
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "vehicle": {
+        "id": "05171",
+        "label": "05171"
+      }
+    }
+  }, {
+    "id": "VP_05382",
+    "vehicle": {
+      "trip": {
+        "tripId": "0538212026-12-15"
+      },
+      "position": {
+        "latitude": 41.531784,
+        "longitude": -5.5616417
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "stopId": "17000",
+      "vehicle": {
+        "id": "05382",
+        "label": "05382"
+      }
+    }
+  }, {
+    "id": "VP_12960",
+    "vehicle": {
+      "trip": {
+        "tripId": "1296012026-12-15"
+      },
+      "position": {
+        "latitude": 42.67796,
+        "longitude": -8.179955
+      },
+      "currentStatus": "STOPPED_AT",
+      "stopId": "31400",
+      "vehicle": {
+        "id": "12960",
+        "label": "12960"
+      }
+    }
+  }, {
+    "id": "VP_13014",
+    "vehicle": {
+      "trip": {
+        "tripId": "1301412026-12-15"
+      },
+      "position": {
+        "latitude": 36.749393,
+        "longitude": -6.068037
+      },
+      "currentStatus": "STOPPED_AT",
+      "stopId": "51300",
+      "vehicle": {
+        "id": "13014",
+        "label": "13014"
+      }
+    }
+  }, {
+    "id": "VP_05742",
+    "vehicle": {
+      "trip": {
+        "tripId": "0574212026-12-15"
+      },
+      "position": {
+        "latitude": 38.246025,
+        "longitude": -0.76696855
+      },
+      "currentStatus": "STOPPED_AT",
+      "stopId": "62002",
+      "vehicle": {
+        "id": "05742",
+        "label": "05742"
+      }
+    }
+  }, {
+    "id": "VP_05742",
+    "vehicle": {
+      "trip": {
+        "tripId": "0574222026-12-15"
+      },
+      "position": {
+        "latitude": 38.246025,
+        "longitude": -0.76696855
+      },
+      "currentStatus": "STOPPED_AT",
+      "vehicle": {
+        "id": "05742",
+        "label": "05742"
+      }
+    }
+  }, {
+    "id": "VP_13017",
+    "vehicle": {
+      "trip": {
+        "tripId": "1301712026-12-15"
+      },
+      "position": {
+        "latitude": 36.603714,
+        "longitude": -6.2178817
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "stopId": "51400",
+      "vehicle": {
+        "id": "13017",
+        "label": "13017"
+      }
+    }
+  }, {
+    "id": "VP_13015",
+    "vehicle": {
+      "trip": {
+        "tripId": "1301512026-12-15"
+      },
+      "position": {
+        "latitude": 37.430878,
+        "longitude": -5.9535193
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "stopId": "50600",
+      "vehicle": {
+        "id": "13015",
+        "label": "13015"
+      }
+    }
+  }, {
+    "id": "VP_13039",
+    "vehicle": {
+      "trip": {
+        "tripId": "1303912026-12-15"
+      },
+      "position": {
+        "latitude": 37.402946,
+        "longitude": -6.12365
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "stopId": "43005",
+      "vehicle": {
+        "id": "13039",
+        "label": "13039"
+      }
+    }
+  }, {
+    "id": "VP_05792",
+    "vehicle": {
+      "trip": {
+        "tripId": "0579212026-12-15"
+      },
+      "position": {
+        "latitude": 41.70221,
+        "longitude": -4.6753116
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "stopId": "10600",
+      "vehicle": {
+        "id": "05792",
+        "label": "05792"
+      }
+    }
+  }, {
+    "id": "VP_05792",
+    "vehicle": {
+      "trip": {
+        "tripId": "0579222026-12-15"
+      },
+      "position": {
+        "latitude": 41.70221,
+        "longitude": -4.6753116
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "stopId": "10600",
+      "vehicle": {
+        "id": "05792",
+        "label": "05792"
+      }
+    }
+  }, {
+    "id": "VP_05792",
+    "vehicle": {
+      "trip": {
+        "tripId": "0579232026-12-15"
+      },
+      "position": {
+        "latitude": 41.70221,
+        "longitude": -4.6753116
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "vehicle": {
+        "id": "05792",
+        "label": "05792"
+      }
+    }
+  }, {
+    "id": "VP_13217",
+    "vehicle": {
+      "trip": {
+        "tripId": "1321712026-12-15"
+      },
+      "position": {
+        "latitude": 37.86798,
+        "longitude": -4.847559
+      },
+      "currentStatus": "STOPPED_AT",
+      "stopId": "50500",
+      "vehicle": {
+        "id": "13217",
+        "label": "13217"
+      }
+    }
+  }, {
+    "id": "VP_13909",
+    "vehicle": {
+      "trip": {
+        "tripId": "1390912026-12-15"
+      },
+      "position": {
+        "latitude": 36.79674,
+        "longitude": -4.7129335
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "stopId": "54405",
+      "vehicle": {
+        "id": "13909",
+        "label": "13909"
+      }
+    }
+  }, {
+    "id": "VP_05863",
+    "vehicle": {
+      "trip": {
+        "tripId": "0586312026-12-15"
+      },
+      "position": {
+        "latitude": 39.29808,
+        "longitude": -2.0193934
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "stopId": "03208",
+      "vehicle": {
+        "id": "05863",
+        "label": "05863"
+      }
+    }
+  }, {
+    "id": "VP_05863",
+    "vehicle": {
+      "trip": {
+        "tripId": "0586322026-12-15"
+      },
+      "position": {
+        "latitude": 39.29808,
+        "longitude": -2.0193934
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "stopId": "03208",
+      "vehicle": {
+        "id": "05863",
+        "label": "05863"
+      }
+    }
+  }, {
+    "id": "VP_14003",
+    "vehicle": {
+      "trip": {
+        "tripId": "1400312026-12-15"
+      },
+      "position": {
+        "latitude": 38.40455,
+        "longitude": -0.63036394
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "stopId": "60914",
+      "vehicle": {
+        "id": "14003",
+        "label": "14003"
+      }
+    }
+  }, {
+    "id": "VP_14202",
+    "vehicle": {
+      "trip": {
+        "tripId": "1420212026-12-15"
+      },
+      "position": {
+        "latitude": 38.143085,
+        "longitude": -0.85960096
+      },
+      "currentStatus": "STOPPED_AT",
+      "stopId": "62100",
+      "vehicle": {
+        "id": "14202",
+        "label": "14202"
+      }
+    }
+  }, {
+    "id": "VP_14202",
+    "vehicle": {
+      "trip": {
+        "tripId": "1420222026-12-15"
+      },
+      "position": {
+        "latitude": 38.143085,
+        "longitude": -0.85960096
+      },
+      "currentStatus": "STOPPED_AT",
+      "stopId": "62100",
+      "vehicle": {
+        "id": "14202",
+        "label": "14202"
+      }
+    }
+  }, {
+    "id": "VP_14202",
+    "vehicle": {
+      "trip": {
+        "tripId": "1420232026-12-15"
+      },
+      "position": {
+        "latitude": 38.143085,
+        "longitude": -0.85960096
+      },
+      "currentStatus": "STOPPED_AT",
+      "vehicle": {
+        "id": "14202",
+        "label": "14202"
+      }
+    }
+  }, {
+    "id": "VP_35623",
+    "vehicle": {
+      "trip": {
+        "tripId": "3562312026-12-15"
+      },
+      "position": {
+        "latitude": 38.78734,
+        "longitude": -0.8960437
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "stopId": "60902",
+      "vehicle": {
+        "id": "35623",
+        "label": "35623"
+      }
+    }
+  }, {
+    "id": "VP_35623",
+    "vehicle": {
+      "trip": {
+        "tripId": "3562322026-12-15"
+      },
+      "position": {
+        "latitude": 38.78734,
+        "longitude": -0.8960437
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "stopId": "60902",
+      "vehicle": {
+        "id": "35623",
+        "label": "35623"
+      }
+    }
+  }, {
+    "id": "VP_35623",
+    "vehicle": {
+      "trip": {
+        "tripId": "3562332026-12-15"
+      },
+      "position": {
+        "latitude": 38.78734,
+        "longitude": -0.8960437
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "vehicle": {
+        "id": "35623",
+        "label": "35623"
+      }
+    }
+  }, {
+    "id": "VP_14406",
+    "vehicle": {
+      "trip": {
+        "tripId": "1440612026-12-15"
+      },
+      "position": {
+        "latitude": 38.765854,
+        "longitude": -0.954463
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "stopId": "64100",
+      "vehicle": {
+        "id": "14406",
+        "label": "14406"
+      }
+    }
+  }, {
+    "id": "VP_08172",
+    "vehicle": {
+      "trip": {
+        "tripId": "0817212026-12-15"
+      },
+      "position": {
+        "latitude": 40.402,
+        "longitude": -3.6847994
+      },
+      "currentStatus": "STOPPED_AT",
+      "stopId": "92102",
+      "vehicle": {
+        "id": "08172",
+        "label": "08172"
+      }
+    }
+  }, {
+    "id": "VP_08175",
+    "vehicle": {
+      "trip": {
+        "tripId": "0817512026-12-15"
+      },
+      "position": {
+        "latitude": 37.846043,
+        "longitude": -4.9207115
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "stopId": "02002",
+      "vehicle": {
+        "id": "08175",
+        "label": "08175"
+      }
+    }
+  }, {
+    "id": "VP_14547",
+    "vehicle": {
+      "trip": {
+        "tripId": "1454712026-12-15"
+      },
+      "position": {
+        "latitude": 37.818768,
+        "longitude": -0.95074505
+      },
+      "currentStatus": "STOPPED_AT",
+      "stopId": "61200",
+      "vehicle": {
+        "id": "14547",
+        "label": "14547"
+      }
+    }
+  }, {
+    "id": "VP_15018",
+    "vehicle": {
+      "trip": {
+        "tripId": "1501812026-12-15"
+      },
+      "position": {
+        "latitude": 41.142723,
+        "longitude": 1.4057415
+      },
+      "currentStatus": "STOPPED_AT",
+      "stopId": "71600",
+      "vehicle": {
+        "id": "15018",
+        "label": "15018"
+      }
+    }
+  }, {
+    "id": "VP_08179",
+    "vehicle": {
+      "trip": {
+        "tripId": "0817912026-12-15"
+      },
+      "position": {
+        "latitude": 41.293354,
+        "longitude": -4.705742
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "stopId": "10600",
+      "vehicle": {
+        "id": "08179",
+        "label": "08179"
+      }
+    }
+  }, {
+    "id": "VP_15218",
+    "vehicle": {
+      "trip": {
+        "tripId": "1521812026-12-15"
+      },
+      "position": {
+        "latitude": 41.107918,
+        "longitude": 1.2113302
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "stopId": "71500",
+      "vehicle": {
+        "id": "15218",
+        "label": "15218"
+      }
+    }
+  }, {
+    "id": "VP_08377",
+    "vehicle": {
+      "trip": {
+        "tripId": "0837712026-12-15"
+      },
+      "position": {
+        "latitude": 41.97965,
+        "longitude": 2.8161008
+      },
+      "currentStatus": "STOPPED_AT",
+      "stopId": "04307",
+      "vehicle": {
+        "id": "08377",
+        "label": "08377"
+      }
+    }
+  }, {
+    "id": "VP_15642",
+    "vehicle": {
+      "trip": {
+        "tripId": "1564212026-12-15"
+      },
+      "position": {
+        "latitude": 41.980423,
+        "longitude": -0.51282775
+      },
+      "currentStatus": "STOPPED_AT",
+      "stopId": "74200",
+      "vehicle": {
+        "id": "15642",
+        "label": "15642"
+      }
+    }
+  }, {
+    "id": "VP_08575",
+    "vehicle": {
+      "trip": {
+        "tripId": "0857512026-12-15"
+      },
+      "position": {
+        "latitude": 37.4791,
+        "longitude": -4.87157
+      },
+      "currentStatus": "STOPPED_AT",
+      "stopId": "50500",
+      "vehicle": {
+        "id": "08575",
+        "label": "08575"
+      }
+    }
+  }, {
+    "id": "VP_15657",
+    "vehicle": {
+      "trip": {
+        "tripId": "1565712026-12-15"
+      },
+      "position": {
+        "latitude": 41.65716,
+        "longitude": -0.90344995
+      },
+      "currentStatus": "STOPPED_AT",
+      "stopId": "04040",
+      "vehicle": {
+        "id": "15657",
+        "label": "15657"
+      }
+    }
+  }, {
+    "id": "VP_08764",
+    "vehicle": {
+      "trip": {
+        "tripId": "0876412026-12-15"
+      },
+      "position": {
+        "latitude": 37.812996,
+        "longitude": -5.072582
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "stopId": "51003",
+      "vehicle": {
+        "id": "08764",
+        "label": "08764"
+      }
+    }
+  }, {
+    "id": "VP_15726",
+    "vehicle": {
+      "trip": {
+        "tripId": "1572612026-12-15"
+      },
+      "position": {
+        "latitude": 41.752613,
+        "longitude": 2.6589515
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "stopId": "79200",
+      "vehicle": {
+        "id": "15726",
+        "label": "15726"
+      }
+    }
+  }, {
+    "id": "VP_08835",
+    "vehicle": {
+      "trip": {
+        "tripId": "0883512026-12-15"
+      },
+      "position": {
+        "latitude": 37.252865,
+        "longitude": -3.7847557
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "stopId": "05000",
+      "vehicle": {
+        "id": "08835",
+        "label": "08835"
+      }
+    }
+  }, {
+    "id": "VP_15812",
+    "vehicle": {
+      "trip": {
+        "tripId": "1581222026-12-15"
+      },
+      "position": {
+        "latitude": 41.791748,
+        "longitude": 2.6901138
+      },
+      "currentStatus": "STOPPED_AT",
+      "stopId": "79202",
+      "vehicle": {
+        "id": "15812",
+        "label": "15812"
+      }
+    }
+  }, {
+    "id": "VP_09160",
+    "vehicle": {
+      "trip": {
+        "tripId": "0916012026-12-15"
+      },
+      "position": {
+        "latitude": 43.336502,
+        "longitude": -8.425138
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "stopId": "31412",
+      "vehicle": {
+        "id": "09160",
+        "label": "09160"
+      }
+    }
+  }, {
+    "id": "VP_09162",
+    "vehicle": {
+      "trip": {
+        "tripId": "0916212026-12-15"
+      },
+      "position": {
+        "latitude": 43.302998,
+        "longitude": -8.450529
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "stopId": "31412",
+      "vehicle": {
+        "id": "09162",
+        "label": "09162"
+      }
+    }
+  }, {
+    "id": "VP_15038",
+    "vehicle": {
+      "trip": {
+        "tripId": "1503812026-12-15"
+      },
+      "position": {
+        "latitude": 41.106117,
+        "longitude": 0.7866801
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "stopId": "71303",
+      "vehicle": {
+        "id": "15038",
+        "label": "15038"
+      }
+    }
+  }, {
+    "id": "VP_09171",
+    "vehicle": {
+      "trip": {
+        "tripId": "0917112026-12-15"
+      },
+      "position": {
+        "latitude": 42.87945,
+        "longitude": -8.520098
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "stopId": "22100",
+      "vehicle": {
+        "id": "09171",
+        "label": "09171"
+      }
+    }
+  }, {
+    "id": "VP_09172",
+    "vehicle": {
+      "trip": {
+        "tripId": "0917212026-12-15"
+      },
+      "position": {
+        "latitude": 42.41062,
+        "longitude": -8.637921
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "stopId": "23004",
+      "vehicle": {
+        "id": "09172",
+        "label": "09172"
+      }
+    }
+  }, {
+    "id": "VP_18330",
+    "vehicle": {
+      "trip": {
+        "tripId": "1833012026-12-15"
+      },
+      "position": {
+        "latitude": 38.716106,
+        "longitude": -4.636363
+      },
+      "currentStatus": "STOPPED_AT",
+      "stopId": "37305",
+      "vehicle": {
+        "id": "18330",
+        "label": "18330"
+      }
+    }
+  }, {
+    "id": "VP_17050",
+    "vehicle": {
+      "trip": {
+        "tripId": "1705012026-12-15"
+      },
+      "position": {
+        "latitude": 41.367695,
+        "longitude": 2.1153288
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "stopId": "71801",
+      "vehicle": {
+        "id": "17050",
+        "label": "17050"
+      }
+    }
+  }, {
+    "id": "VP_09173",
+    "vehicle": {
+      "trip": {
+        "tripId": "0917312026-12-15"
+      },
+      "position": {
+        "latitude": 42.82045,
+        "longitude": -8.616835
+      },
+      "currentStatus": "STOPPED_AT",
+      "stopId": "23008",
+      "vehicle": {
+        "id": "09173",
+        "label": "09173"
+      }
+    }
+  }, {
+    "id": "VP_17056",
+    "vehicle": {
+      "trip": {
+        "tripId": "1705612026-12-15"
+      },
+      "position": {
+        "latitude": 41.240013,
+        "longitude": -0.042713903
+      },
+      "currentStatus": "STOPPED_AT",
+      "stopId": "71206",
+      "vehicle": {
+        "id": "17056",
+        "label": "17056"
+      }
+    }
+  }, {
+    "id": "VP_09175",
+    "vehicle": {
+      "trip": {
+        "tripId": "0917512026-12-15"
+      },
+      "position": {
+        "latitude": 38.082092,
+        "longitude": -0.93795323
+      },
+      "currentStatus": "STOPPED_AT",
+      "stopId": "62002",
+      "vehicle": {
+        "id": "09175",
+        "label": "09175"
+      }
+    }
+  }, {
+    "id": "VP_35565",
+    "vehicle": {
+      "trip": {
+        "tripId": "3556512026-12-15"
+      },
+      "position": {
+        "latitude": 41.15031,
+        "longitude": 1.1172417
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "stopId": "71400",
+      "vehicle": {
+        "id": "35565",
+        "label": "35565"
+      }
+    }
+  }, {
+    "id": "VP_08575",
+    "vehicle": {
+      "trip": {
+        "tripId": "0857512026-12-15"
+      },
+      "position": {
+        "latitude": 41.142723,
+        "longitude": 1.4057415
+      },
+      "currentStatus": "STOPPED_AT",
+      "vehicle": {
+        "id": "08575",
+        "label": "08575"
+      }
+    }
+  }, {
+    "id": "VP_18055",
+    "vehicle": {
+      "trip": {
+        "tripId": "1805512026-12-15"
+      },
+      "position": {
+        "latitude": 41.40995,
+        "longitude": 2.0208838
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "stopId": "71600",
+      "vehicle": {
+        "id": "18055",
+        "label": "18055"
+      }
+    }
+  }, {
+    "id": "VP_12608",
+    "vehicle": {
+      "trip": {
+        "tripId": "1260812026-12-15"
+      },
+      "position": {
+        "latitude": 42.53366,
+        "longitude": -7.4002213
+      },
+      "currentStatus": "STOPPED_AT",
+      "stopId": "20216",
+      "vehicle": {
+        "id": "12608",
+        "label": "12608"
+      }
+    }
+  }, {
+    "id": "VP_18777",
+    "vehicle": {
+      "trip": {
+        "tripId": "1877712026-12-15"
+      },
+      "position": {
+        "latitude": 38.724117,
+        "longitude": -5.22668
+      },
+      "currentStatus": "STOPPED_AT",
+      "stopId": "37308",
+      "vehicle": {
+        "id": "18777",
+        "label": "18777"
+      }
+    }
+  }, {
+    "id": "VP_09742",
+    "vehicle": {
+      "trip": {
+        "tripId": "0974212026-12-15"
+      },
+      "position": {
+        "latitude": 42.744358,
+        "longitude": 2.877775
+      },
+      "currentStatus": "STOPPED_AT",
+      "stopId": "04307",
+      "vehicle": {
+        "id": "09742",
+        "label": "09742"
+      }
+    }
+  }, {
+    "id": "VP_09742",
+    "vehicle": {
+      "trip": {
+        "tripId": "0974222026-12-15"
+      },
+      "position": {
+        "latitude": 42.744358,
+        "longitude": 2.877775
+      },
+      "currentStatus": "STOPPED_AT",
+      "stopId": "04307",
+      "vehicle": {
+        "id": "09742",
+        "label": "09742"
+      }
+    }
+  }, {
+    "id": "VP_35822",
+    "vehicle": {
+      "trip": {
+        "tripId": "3582212026-12-15"
+      },
+      "position": {
+        "latitude": 39.390034,
+        "longitude": -3.1957974
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "stopId": "37200",
+      "vehicle": {
+        "id": "35822",
+        "label": "35822"
+      }
+    }
+  }, {
+    "id": "VP_35832",
+    "vehicle": {
+      "trip": {
+        "tripId": "3583212026-12-15"
+      },
+      "position": {
+        "latitude": 40.031235,
+        "longitude": -3.619636
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "stopId": "37200",
+      "vehicle": {
+        "id": "35832",
+        "label": "35832"
+      }
+    }
+  }, {
+    "id": "VP_04345",
+    "vehicle": {
+      "trip": {
+        "tripId": "0434512026-12-15"
+      },
+      "position": {
+        "latitude": 42.350533,
+        "longitude": -7.872692
+      },
+      "currentStatus": "STOPPED_AT",
+      "stopId": "31400",
+      "vehicle": {
+        "id": "04345",
+        "label": "04345"
+      }
+    }
+  }, {
+    "id": "VP_04345",
+    "vehicle": {
+      "trip": {
+        "tripId": "0434522026-12-15"
+      },
+      "position": {
+        "latitude": 42.350533,
+        "longitude": -7.872692
+      },
+      "currentStatus": "STOPPED_AT",
+      "vehicle": {
+        "id": "04345",
+        "label": "04345"
+      }
+    }
+  }, {
+    "id": "VP_00694",
+    "vehicle": {
+      "trip": {
+        "tripId": "0069412026-12-16"
+      },
+      "position": {
+        "latitude": 39.800587,
+        "longitude": -0.17538649
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "stopId": "65300",
+      "vehicle": {
+        "id": "00694",
+        "label": "00694"
+      }
+    }
+  }, {
+    "id": "VP_13083",
+    "vehicle": {
+      "trip": {
+        "tripId": "1308312026-12-15"
+      },
+      "position": {
+        "latitude": 37.583603,
+        "longitude": -5.683692
+      },
+      "currentStatus": "STOPPED_AT",
+      "stopId": "51003",
+      "vehicle": {
+        "id": "13083",
+        "label": "13083"
+      }
+    }
+  }, {
+    "id": "VP_13083",
+    "vehicle": {
+      "trip": {
+        "tripId": "1308322026-12-15"
+      },
+      "position": {
+        "latitude": 37.583603,
+        "longitude": -5.683692
+      },
+      "currentStatus": "STOPPED_AT",
+      "stopId": "51003",
+      "vehicle": {
+        "id": "13083",
+        "label": "13083"
+      }
+    }
+  }, {
+    "id": "VP_09480",
+    "vehicle": {
+      "trip": {
+        "tripId": "0948012026-12-15"
+      },
+      "position": {
+        "latitude": 42.262737,
+        "longitude": -8.614527
+      },
+      "currentStatus": "STOPPED_AT",
+      "stopId": "31400",
+      "vehicle": {
+        "id": "09480",
+        "label": "09480"
+      }
+    }
+  }, {
+    "id": "VP_12100",
+    "vehicle": {
+      "trip": {
+        "tripId": "1210012026-12-15"
+      },
+      "position": {
+        "latitude": 42.595158,
+        "longitude": -5.5812473
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "stopId": "15015",
+      "vehicle": {
+        "id": "12100",
+        "label": "12100"
+      }
+    }
+  }, {
+    "id": "VP_71802",
+    "vehicle": {
+      "trip": {
+        "tripId": "7180212026-12-15"
+      },
+      "position": {
+        "latitude": 43.546093,
+        "longitude": -8.078065
+      },
+      "currentStatus": "STOPPED_AT",
+      "stopId": "05113",
+      "vehicle": {
+        "id": "71802",
+        "label": "71802"
+      }
+    }
+  }, {
+    "id": "VP_12431",
+    "vehicle": {
+      "trip": {
+        "tripId": "1243112026-12-15"
+      },
+      "position": {
+        "latitude": 42.38846,
+        "longitude": -8.633718
+      },
+      "currentStatus": "STOPPED_AT",
+      "stopId": "23002",
+      "vehicle": {
+        "id": "12431",
+        "label": "12431"
+      }
+    }
+  }, {
+    "id": "VP_12484",
+    "vehicle": {
+      "trip": {
+        "tripId": "1248412026-12-15"
+      },
+      "position": {
+        "latitude": 42.594585,
+        "longitude": -8.744505
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "stopId": "23010",
+      "vehicle": {
+        "id": "12484",
+        "label": "12484"
+      }
+    }
+  }, {
+    "id": "VP_71813",
+    "vehicle": {
+      "trip": {
+        "tripId": "7181312026-12-15"
+      },
+      "position": {
+        "latitude": 43.657055,
+        "longitude": -7.6001716
+      },
+      "currentStatus": "STOPPED_AT",
+      "stopId": "05156",
+      "vehicle": {
+        "id": "71813",
+        "label": "71813"
+      }
+    }
+  }, {
+    "id": "VP_71822",
+    "vehicle": {
+      "trip": {
+        "tripId": "7182212026-12-15"
+      },
+      "position": {
+        "latitude": 43.379597,
+        "longitude": -5.7921753
+      },
+      "currentStatus": "STOPPED_AT",
+      "stopId": "05504",
+      "vehicle": {
+        "id": "71822",
+        "label": "71822"
+      }
+    }
+  }, {
+    "id": "VP_12538",
+    "vehicle": {
+      "trip": {
+        "tripId": "1253812026-12-15"
+      },
+      "position": {
+        "latitude": 43.29754,
+        "longitude": -8.444202
+      },
+      "currentStatus": "STOPPED_AT",
+      "stopId": "31412",
+      "vehicle": {
+        "id": "12538",
+        "label": "12538"
+      }
+    }
+  }, {
+    "id": "VP_71832",
+    "vehicle": {
+      "trip": {
+        "tripId": "7183212026-12-15"
+      },
+      "position": {
+        "latitude": 43.550995,
+        "longitude": -6.152206
+      },
+      "currentStatus": "STOPPED_AT",
+      "stopId": "05247",
+      "vehicle": {
+        "id": "71832",
+        "label": "71832"
+      }
+    }
+  }, {
+    "id": "VP_00192",
+    "vehicle": {
+      "trip": {
+        "tripId": "0019212026-12-16"
+      },
+      "position": {
+        "latitude": 39.97906,
+        "longitude": -4.2848163
+      },
+      "currentStatus": "STOPPED_AT",
+      "stopId": "35200",
+      "vehicle": {
+        "id": "00192",
+        "label": "00192"
+      }
+    }
+  }, {
+    "id": "VP_00192",
+    "vehicle": {
+      "trip": {
+        "tripId": "0019222026-12-16"
+      },
+      "position": {
+        "latitude": 39.97906,
+        "longitude": -4.2848163
+      },
+      "currentStatus": "STOPPED_AT",
+      "stopId": "35200",
+      "vehicle": {
+        "id": "00192",
+        "label": "00192"
+      }
+    }
+  }, {
+    "id": "VP_71852",
+    "vehicle": {
+      "trip": {
+        "tripId": "7185212026-12-15"
+      },
+      "position": {
+        "latitude": 43.42085,
+        "longitude": -4.758936
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "stopId": "05569",
+      "vehicle": {
+        "id": "71852",
+        "label": "71852"
+      }
+    }
+  }, {
+    "id": "VP_00295",
+    "vehicle": {
+      "trip": {
+        "tripId": "0029512026-12-16"
+      },
+      "position": {
+        "latitude": 38.930904,
+        "longitude": -6.7703834
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "stopId": "37603",
+      "vehicle": {
+        "id": "00295",
+        "label": "00295"
+      }
+    }
+  }, {
+    "id": "VP_00295",
+    "vehicle": {
+      "trip": {
+        "tripId": "0029522026-12-16"
+      },
+      "position": {
+        "latitude": 38.930904,
+        "longitude": -6.7703834
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "stopId": "37603",
+      "vehicle": {
+        "id": "00295",
+        "label": "00295"
+      }
+    }
+  }, {
+    "id": "VP_71876",
+    "vehicle": {
+      "trip": {
+        "tripId": "7187612026-12-15"
+      },
+      "position": {
+        "latitude": 43.166653,
+        "longitude": -3.2277377
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "stopId": "05721",
+      "vehicle": {
+        "id": "71876",
+        "label": "71876"
+      }
+    }
+  }, {
+    "id": "VP_00280",
+    "vehicle": {
+      "trip": {
+        "tripId": "0028012026-12-16"
+      },
+      "position": {
+        "latitude": 43.142227,
+        "longitude": -2.9605296
+      },
+      "currentStatus": "STOPPED_AT",
+      "stopId": "13200",
+      "vehicle": {
+        "id": "00280",
+        "label": "00280"
+      }
+    }
+  }, {
+    "id": "VP_71891",
+    "vehicle": {
+      "trip": {
+        "tripId": "7189112026-12-15"
+      },
+      "position": {
+        "latitude": 42.78768,
+        "longitude": -4.8449335
+      },
+      "currentStatus": "STOPPED_AT",
+      "stopId": "05752",
+      "vehicle": {
+        "id": "71891",
+        "label": "71891"
+      }
+    }
+  }, {
+    "id": "VP_92752",
+    "vehicle": {
+      "trip": {
+        "tripId": "SPECIAL_9275220261216"
+      },
+      "position": {
+        "latitude": 43.379597,
+        "longitude": -5.7921753
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "vehicle": {
+        "id": "92752",
+        "label": "92752"
+      }
+    }
+  }, {
+    "id": "VP_00460",
+    "vehicle": {
+      "trip": {
+        "tripId": "0046012026-12-16"
+      },
+      "position": {
+        "latitude": 39.6033,
+        "longitude": -0.30900875
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "stopId": "65300",
+      "vehicle": {
+        "id": "00460",
+        "label": "00460"
+      }
+    }
+  }, {
+    "id": "VP_01463",
+    "vehicle": {
+      "trip": {
+        "tripId": "0146312026-12-16"
+      },
+      "position": {
+        "latitude": 38.345467,
+        "longitude": -0.49562812
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "stopId": "62103",
+      "vehicle": {
+        "id": "01463",
+        "label": "01463"
+      }
+    }
+  }, {
+    "id": "VP_01463",
+    "vehicle": {
+      "trip": {
+        "tripId": "0146322026-12-16"
+      },
+      "position": {
+        "latitude": 38.345467,
+        "longitude": -0.49562812
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "stopId": "62103",
+      "vehicle": {
+        "id": "01463",
+        "label": "01463"
+      }
+    }
+  }, {
+    "id": "VP_01463",
+    "vehicle": {
+      "trip": {
+        "tripId": "0146332026-12-16"
+      },
+      "position": {
+        "latitude": 38.345467,
+        "longitude": -0.49562812
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "stopId": "62103",
+      "vehicle": {
+        "id": "01463",
+        "label": "01463"
+      }
+    }
+  }, {
+    "id": "VP_18032",
+    "vehicle": {
+      "trip": {
+        "tripId": "1803212026-12-15"
+      },
+      "position": {
+        "latitude": 39.268227,
+        "longitude": -3.2090204
+      },
+      "currentStatus": "STOPPED_AT",
+      "stopId": "50002",
+      "vehicle": {
+        "id": "18032",
+        "label": "18032"
+      }
+    }
+  }, {
+    "id": "VP_18032",
+    "vehicle": {
+      "trip": {
+        "tripId": "1803222026-12-15"
+      },
+      "position": {
+        "latitude": 39.268227,
+        "longitude": -3.2090204
+      },
+      "currentStatus": "STOPPED_AT",
+      "stopId": "50002",
+      "vehicle": {
+        "id": "18032",
+        "label": "18032"
+      }
+    }
+  }, {
+    "id": "VP_18032",
+    "vehicle": {
+      "trip": {
+        "tripId": "1803232026-12-15"
+      },
+      "position": {
+        "latitude": 39.268227,
+        "longitude": -3.2090204
+      },
+      "currentStatus": "STOPPED_AT",
+      "vehicle": {
+        "id": "18032",
+        "label": "18032"
+      }
+    }
+  }, {
+    "id": "VP_18032",
+    "vehicle": {
+      "trip": {
+        "tripId": "1803242026-12-15"
+      },
+      "position": {
+        "latitude": 39.268227,
+        "longitude": -3.2090204
+      },
+      "currentStatus": "STOPPED_AT",
+      "vehicle": {
+        "id": "18032",
+        "label": "18032"
+      }
+    }
+  }, {
+    "id": "VP_00530",
+    "vehicle": {
+      "trip": {
+        "tripId": "0053012026-12-16"
+      },
+      "position": {
+        "latitude": 42.140274,
+        "longitude": -1.6268717
+      },
+      "currentStatus": "STOPPED_AT",
+      "stopId": "81200",
+      "vehicle": {
+        "id": "00530",
+        "label": "00530"
+      }
+    }
+  }, {
+    "id": "VP_00530",
+    "vehicle": {
+      "trip": {
+        "tripId": "0053022026-12-16"
+      },
+      "position": {
+        "latitude": 42.140274,
+        "longitude": -1.6268717
+      },
+      "currentStatus": "STOPPED_AT",
+      "stopId": "81200",
+      "vehicle": {
+        "id": "00530",
+        "label": "00530"
+      }
+    }
+  }, {
+    "id": "VP_18034",
+    "vehicle": {
+      "trip": {
+        "tripId": "1803412026-12-15"
+      },
+      "position": {
+        "latitude": 40.406128,
+        "longitude": -3.689053
+      },
+      "currentStatus": "STOPPED_AT",
+      "stopId": "60400",
+      "vehicle": {
+        "id": "18034",
+        "label": "18034"
+      }
+    }
+  }, {
+    "id": "VP_18034",
+    "vehicle": {
+      "trip": {
+        "tripId": "1803422026-12-15"
+      },
+      "position": {
+        "latitude": 40.406128,
+        "longitude": -3.689053
+      },
+      "currentStatus": "STOPPED_AT",
+      "stopId": "60400",
+      "vehicle": {
+        "id": "18034",
+        "label": "18034"
+      }
+    }
+  }, {
+    "id": "VP_18034",
+    "vehicle": {
+      "trip": {
+        "tripId": "1803432026-12-15"
+      },
+      "position": {
+        "latitude": 40.406128,
+        "longitude": -3.689053
+      },
+      "currentStatus": "STOPPED_AT",
+      "vehicle": {
+        "id": "18034",
+        "label": "18034"
+      }
+    }
+  }, {
+    "id": "VP_00437",
+    "vehicle": {
+      "trip": {
+        "tripId": "0043712026-12-16"
+      },
+      "position": {
+        "latitude": 42.51628,
+        "longitude": -2.7211401
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "stopId": "81100",
+      "vehicle": {
+        "id": "00437",
+        "label": "00437"
+      }
+    }
+  }, {
+    "id": "VP_00437",
+    "vehicle": {
+      "trip": {
+        "tripId": "0043722026-12-16"
+      },
+      "position": {
+        "latitude": 42.51628,
+        "longitude": -2.7211401
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "vehicle": {
+        "id": "00437",
+        "label": "00437"
+      }
+    }
+  }, {
+    "id": "VP_00437",
+    "vehicle": {
+      "trip": {
+        "tripId": "0043732026-12-16"
+      },
+      "position": {
+        "latitude": 42.51628,
+        "longitude": -2.7211401
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "vehicle": {
+        "id": "00437",
+        "label": "00437"
+      }
+    }
+  }, {
+    "id": "VP_04325",
+    "vehicle": {
+      "trip": {
+        "tripId": "0432512026-12-16"
+      },
+      "position": {
+        "latitude": 42.9283,
+        "longitude": -7.4687185
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "stopId": "20309",
+      "vehicle": {
+        "id": "04325",
+        "label": "04325"
+      }
+    }
+  }, {
+    "id": "VP_04325",
+    "vehicle": {
+      "trip": {
+        "tripId": "0432522026-12-16"
+      },
+      "position": {
+        "latitude": 42.9283,
+        "longitude": -7.4687185
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "vehicle": {
+        "id": "04325",
+        "label": "04325"
+      }
+    }
+  }, {
+    "id": "VP_00606",
+    "vehicle": {
+      "trip": {
+        "tripId": "0060612026-12-16"
+      },
+      "position": {
+        "latitude": 41.11335,
+        "longitude": -2.3595119
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "stopId": "60000",
+      "vehicle": {
+        "id": "00606",
+        "label": "00606"
+      }
+    }
+  }, {
+    "id": "VP_18035",
+    "vehicle": {
+      "trip": {
+        "tripId": "1803512026-12-15"
+      },
+      "position": {
+        "latitude": 39.395874,
+        "longitude": -3.2055266
+      },
+      "currentStatus": "STOPPED_AT",
+      "stopId": "60300",
+      "vehicle": {
+        "id": "18035",
+        "label": "18035"
+      }
+    }
+  }, {
+    "id": "VP_18035",
+    "vehicle": {
+      "trip": {
+        "tripId": "1803522026-12-15"
+      },
+      "position": {
+        "latitude": 39.395874,
+        "longitude": -3.2055266
+      },
+      "currentStatus": "STOPPED_AT",
+      "stopId": "60300",
+      "vehicle": {
+        "id": "18035",
+        "label": "18035"
+      }
+    }
+  }, {
+    "id": "VP_18035",
+    "vehicle": {
+      "trip": {
+        "tripId": "1803532026-12-15"
+      },
+      "position": {
+        "latitude": 39.395874,
+        "longitude": -3.2055266
+      },
+      "currentStatus": "STOPPED_AT",
+      "vehicle": {
+        "id": "18035",
+        "label": "18035"
+      }
+    }
+  }, {
+    "id": "VP_18035",
+    "vehicle": {
+      "trip": {
+        "tripId": "1803542026-12-15"
+      },
+      "position": {
+        "latitude": 39.395874,
+        "longitude": -3.2055266
+      },
+      "currentStatus": "STOPPED_AT",
+      "vehicle": {
+        "id": "18035",
+        "label": "18035"
+      }
+    }
+  }, {
+    "id": "VP_00609",
+    "vehicle": {
+      "trip": {
+        "tripId": "0060912026-12-16"
+      },
+      "position": {
+        "latitude": 42.352234,
+        "longitude": -1.6917377
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "stopId": "80108",
+      "vehicle": {
+        "id": "00609",
+        "label": "00609"
+      }
+    }
+  }, {
+    "id": "VP_18043",
+    "vehicle": {
+      "trip": {
+        "tripId": "1804312026-12-15"
+      },
+      "position": {
+        "latitude": 39.098545,
+        "longitude": -1.9849828
+      },
+      "currentStatus": "STOPPED_AT",
+      "stopId": "60507",
+      "vehicle": {
+        "id": "18043",
+        "label": "18043"
+      }
+    }
+  }, {
+    "id": "VP_18063",
+    "vehicle": {
+      "trip": {
+        "tripId": "1806312026-12-15"
+      },
+      "position": {
+        "latitude": 42.417652,
+        "longitude": -3.4336443
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "stopId": "11109",
+      "vehicle": {
+        "id": "18063",
+        "label": "18063"
+      }
+    }
+  }, {
+    "id": "VP_18075",
+    "vehicle": {
+      "trip": {
+        "tripId": "1807512026-12-15"
+      },
+      "position": {
+        "latitude": 41.632397,
+        "longitude": -0.8668278
+      },
+      "currentStatus": "STOPPED_AT",
+      "stopId": "70807",
+      "vehicle": {
+        "id": "18075",
+        "label": "18075"
+      }
+    }
+  }, {
+    "id": "VP_18083",
+    "vehicle": {
+      "trip": {
+        "tripId": "1808312026-12-15"
+      },
+      "position": {
+        "latitude": 38.710476,
+        "longitude": -0.94781893
+      },
+      "currentStatus": "STOPPED_AT",
+      "stopId": "60901",
+      "vehicle": {
+        "id": "18083",
+        "label": "18083"
+      }
+    }
+  }, {
+    "id": "VP_18083",
+    "vehicle": {
+      "trip": {
+        "tripId": "1808332026-12-15"
+      },
+      "position": {
+        "latitude": 38.710476,
+        "longitude": -0.94781893
+      },
+      "currentStatus": "STOPPED_AT",
+      "stopId": "60901",
+      "vehicle": {
+        "id": "18083",
+        "label": "18083"
+      }
+    }
+  }, {
+    "id": "VP_18096",
+    "vehicle": {
+      "trip": {
+        "tripId": "1809612026-12-15"
+      },
+      "position": {
+        "latitude": 39.466072,
+        "longitude": -0.37742963
+      },
+      "currentStatus": "STOPPED_AT",
+      "stopId": "65003",
+      "vehicle": {
+        "id": "18096",
+        "label": "18096"
+      }
+    }
+  }, {
+    "id": "VP_00621",
+    "vehicle": {
+      "trip": {
+        "tripId": "0062112026-12-16"
+      },
+      "position": {
+        "latitude": 42.82562,
+        "longitude": -1.6599317
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "stopId": "80100",
+      "vehicle": {
+        "id": "00621",
+        "label": "00621"
+      }
+    }
+  }, {
+    "id": "VP_00621",
+    "vehicle": {
+      "trip": {
+        "tripId": "0062122026-12-16"
+      },
+      "position": {
+        "latitude": 42.82562,
+        "longitude": -1.6599317
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "stopId": "80100",
+      "vehicle": {
+        "id": "00621",
+        "label": "00621"
+      }
+    }
+  }, {
+    "id": "VP_00621",
+    "vehicle": {
+      "trip": {
+        "tripId": "0062132026-12-16"
+      },
+      "position": {
+        "latitude": 42.82562,
+        "longitude": -1.6599317
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "vehicle": {
+        "id": "00621",
+        "label": "00621"
+      }
+    }
+  }, {
+    "id": "VP_00621",
+    "vehicle": {
+      "trip": {
+        "tripId": "0062142026-12-16"
+      },
+      "position": {
+        "latitude": 42.82562,
+        "longitude": -1.6599317
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "stopId": "80100",
+      "vehicle": {
+        "id": "00621",
+        "label": "00621"
+      }
+    }
+  }, {
+    "id": "VP_00621",
+    "vehicle": {
+      "trip": {
+        "tripId": "0062152026-12-16"
+      },
+      "position": {
+        "latitude": 42.82562,
+        "longitude": -1.6599317
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "vehicle": {
+        "id": "00621",
+        "label": "00621"
+      }
+    }
+  }, {
+    "id": "VP_18006",
+    "vehicle": {
+      "trip": {
+        "tripId": "1800612026-12-15"
+      },
+      "position": {
+        "latitude": 41.578518,
+        "longitude": -4.758237
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "stopId": "10500",
+      "vehicle": {
+        "id": "18006",
+        "label": "18006"
+      }
+    }
+  }, {
+    "id": "VP_18130",
+    "vehicle": {
+      "trip": {
+        "tripId": "1813012026-12-15"
+      },
+      "position": {
+        "latitude": 41.11299,
+        "longitude": 1.1505345
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "stopId": "71401",
+      "vehicle": {
+        "id": "18130",
+        "label": "18130"
+      }
+    }
+  }, {
+    "id": "VP_18131",
+    "vehicle": {
+      "trip": {
+        "tripId": "1813112026-12-15"
+      },
+      "position": {
+        "latitude": 41.11086,
+        "longitude": 1.2292895
+      },
+      "currentStatus": "STOPPED_AT",
+      "stopId": "71401",
+      "vehicle": {
+        "id": "18131",
+        "label": "18131"
+      }
+    }
+  }, {
+    "id": "VP_00622",
+    "vehicle": {
+      "trip": {
+        "tripId": "0062212026-12-16"
+      },
+      "position": {
+        "latitude": 42.554188,
+        "longitude": -5.6712804
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "stopId": "20100",
+      "vehicle": {
+        "id": "00622",
+        "label": "00622"
+      }
+    }
+  }, {
+    "id": "VP_00622",
+    "vehicle": {
+      "trip": {
+        "tripId": "0062222026-12-16"
+      },
+      "position": {
+        "latitude": 42.554188,
+        "longitude": -5.6712804
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "stopId": "20100",
+      "vehicle": {
+        "id": "00622",
+        "label": "00622"
+      }
+    }
+  }, {
+    "id": "VP_00622",
+    "vehicle": {
+      "trip": {
+        "tripId": "0062232026-12-16"
+      },
+      "position": {
+        "latitude": 42.554188,
+        "longitude": -5.6712804
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "stopId": "20100",
+      "vehicle": {
+        "id": "00622",
+        "label": "00622"
+      }
+    }
+  }, {
+    "id": "VP_00622",
+    "vehicle": {
+      "trip": {
+        "tripId": "0062242026-12-16"
+      },
+      "position": {
+        "latitude": 42.554188,
+        "longitude": -5.6712804
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "vehicle": {
+        "id": "00622",
+        "label": "00622"
+      }
+    }
+  }, {
+    "id": "VP_00622",
+    "vehicle": {
+      "trip": {
+        "tripId": "0062252026-12-16"
+      },
+      "position": {
+        "latitude": 42.554188,
+        "longitude": -5.6712804
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "vehicle": {
+        "id": "00622",
+        "label": "00622"
+      }
+    }
+  }, {
+    "id": "VP_00622",
+    "vehicle": {
+      "trip": {
+        "tripId": "0062262026-12-16"
+      },
+      "position": {
+        "latitude": 42.554188,
+        "longitude": -5.6712804
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "vehicle": {
+        "id": "00622",
+        "label": "00622"
+      }
+    }
+  }, {
+    "id": "VP_18181",
+    "vehicle": {
+      "trip": {
+        "tripId": "1818112026-12-15"
+      },
+      "position": {
+        "latitude": 39.395874,
+        "longitude": -3.2055266
+      },
+      "currentStatus": "STOPPED_AT",
+      "stopId": "60402",
+      "vehicle": {
+        "id": "18181",
+        "label": "18181"
+      }
+    }
+  }, {
+    "id": "VP_18181",
+    "vehicle": {
+      "trip": {
+        "tripId": "1818132026-12-15"
+      },
+      "position": {
+        "latitude": 39.395874,
+        "longitude": -3.2055266
+      },
+      "currentStatus": "STOPPED_AT",
+      "stopId": "60402",
+      "vehicle": {
+        "id": "18181",
+        "label": "18181"
+      }
+    }
+  }, {
+    "id": "VP_18316",
+    "vehicle": {
+      "trip": {
+        "tripId": "1831612026-12-15"
+      },
+      "position": {
+        "latitude": 41.11492,
+        "longitude": -5.3199177
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "stopId": "30100",
+      "vehicle": {
+        "id": "18316",
+        "label": "18316"
+      }
+    }
+  }, {
+    "id": "VP_18322",
+    "vehicle": {
+      "trip": {
+        "tripId": "1832212026-12-15"
+      },
+      "position": {
+        "latitude": 41.641468,
+        "longitude": -4.7277775
+      },
+      "currentStatus": "STOPPED_AT",
+      "stopId": "10504",
+      "vehicle": {
+        "id": "18322",
+        "label": "18322"
+      }
+    }
+  }, {
+    "id": "VP_00632",
+    "vehicle": {
+      "trip": {
+        "tripId": "0063212026-12-16"
+      },
+      "position": {
+        "latitude": 42.81697,
+        "longitude": -1.6867195
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "stopId": "11208",
+      "vehicle": {
+        "id": "00632",
+        "label": "00632"
+      }
+    }
+  }, {
+    "id": "VP_00632",
+    "vehicle": {
+      "trip": {
+        "tripId": "0063222026-12-16"
+      },
+      "position": {
+        "latitude": 42.81697,
+        "longitude": -1.6867195
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "stopId": "11208",
+      "vehicle": {
+        "id": "00632",
+        "label": "00632"
+      }
+    }
+  }, {
+    "id": "VP_00632",
+    "vehicle": {
+      "trip": {
+        "tripId": "0063232026-12-16"
+      },
+      "position": {
+        "latitude": 42.81697,
+        "longitude": -1.6867195
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "vehicle": {
+        "id": "00632",
+        "label": "00632"
+      }
+    }
+  }, {
+    "id": "VP_00632",
+    "vehicle": {
+      "trip": {
+        "tripId": "0063242026-12-16"
+      },
+      "position": {
+        "latitude": 42.81697,
+        "longitude": -1.6867195
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "stopId": "11208",
+      "vehicle": {
+        "id": "00632",
+        "label": "00632"
+      }
+    }
+  }, {
+    "id": "VP_18779",
+    "vehicle": {
+      "trip": {
+        "tripId": "1877912026-12-15"
+      },
+      "position": {
+        "latitude": 37.661713,
+        "longitude": -5.7119646
+      },
+      "currentStatus": "STOPPED_AT",
+      "stopId": "40115",
+      "vehicle": {
+        "id": "18779",
+        "label": "18779"
+      }
+    }
+  }, {
+    "id": "VP_18907",
+    "vehicle": {
+      "trip": {
+        "tripId": "1890712026-12-15"
+      },
+      "position": {
+        "latitude": 40.85733,
+        "longitude": -4.946303
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "stopId": "34010",
+      "vehicle": {
+        "id": "18907",
+        "label": "18907"
+      }
+    }
+  }, {
+    "id": "VP_01152",
+    "vehicle": {
+      "trip": {
+        "tripId": "0115212026-12-15"
+      },
+      "position": {
+        "latitude": 41.191936,
+        "longitude": 1.2717242
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "stopId": "04104",
+      "vehicle": {
+        "id": "01152",
+        "label": "01152"
+      }
+    }
+  }, {
+    "id": "VP_01152",
+    "vehicle": {
+      "trip": {
+        "tripId": "0115222026-12-15"
+      },
+      "position": {
+        "latitude": 41.191936,
+        "longitude": 1.2717242
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "stopId": "04104",
+      "vehicle": {
+        "id": "01152",
+        "label": "01152"
+      }
+    }
+  }, {
+    "id": "VP_18904",
+    "vehicle": {
+      "trip": {
+        "tripId": "1890412026-12-15"
+      },
+      "position": {
+        "latitude": 40.80397,
+        "longitude": -4.871476
+      },
+      "currentStatus": "STOPPED_AT",
+      "stopId": "34002",
+      "vehicle": {
+        "id": "18904",
+        "label": "18904"
+      }
+    }
+  }, {
+    "id": "VP_01161",
+    "vehicle": {
+      "trip": {
+        "tripId": "0116112026-12-15"
+      },
+      "position": {
+        "latitude": 40.303555,
+        "longitude": 0.22846189
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "stopId": "65300",
+      "vehicle": {
+        "id": "01161",
+        "label": "01161"
+      }
+    }
+  }, {
+    "id": "VP_14463",
+    "vehicle": {
+      "trip": {
+        "tripId": "1446312026-12-15"
+      },
+      "position": {
+        "latitude": 40.272858,
+        "longitude": 0.24524394
+      },
+      "currentStatus": "STOPPED_AT",
+      "stopId": "65306",
+      "vehicle": {
+        "id": "14463",
+        "label": "14463"
+      }
+    }
+  }, {
+    "id": "VP_01162",
+    "vehicle": {
+      "trip": {
+        "tripId": "0116212026-12-15"
+      },
+      "position": {
+        "latitude": 40.989502,
+        "longitude": 0.9021083
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "stopId": "04104",
+      "vehicle": {
+        "id": "01162",
+        "label": "01162"
+      }
+    }
+  }, {
+    "id": "VP_01181",
+    "vehicle": {
+      "trip": {
+        "tripId": "0118112026-12-15"
+      },
+      "position": {
+        "latitude": 41.503246,
+        "longitude": 2.1987517
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "vehicle": {
+        "id": "01181",
+        "label": "01181"
+      }
+    }
+  }, {
+    "id": "VP_01192",
+    "vehicle": {
+      "trip": {
+        "tripId": "0119212026-12-15"
+      },
+      "position": {
+        "latitude": 38.794525,
+        "longitude": -0.89192396
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "stopId": "65000",
+      "vehicle": {
+        "id": "01192",
+        "label": "01192"
+      }
+    }
+  }, {
+    "id": "VP_14450",
+    "vehicle": {
+      "trip": {
+        "tripId": "1445012026-12-15"
+      },
+      "position": {
+        "latitude": 40.38458,
+        "longitude": 0.33451083
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "stopId": "65311",
+      "vehicle": {
+        "id": "14450",
+        "label": "14450"
+      }
+    }
+  }, {
+    "id": "VP_03143",
+    "vehicle": {
+      "trip": {
+        "tripId": "0314312026-12-15"
+      },
+      "position": {
+        "latitude": 41.33847,
+        "longitude": 2.0565853
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "stopId": "71801",
+      "vehicle": {
+        "id": "03143",
+        "label": "03143"
+      }
+    }
+  }, {
+    "id": "VP_03143",
+    "vehicle": {
+      "trip": {
+        "tripId": "0314322026-12-15"
+      },
+      "position": {
+        "latitude": 41.33847,
+        "longitude": 2.0565853
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "stopId": "71801",
+      "vehicle": {
+        "id": "03143",
+        "label": "03143"
+      }
+    }
+  }, {
+    "id": "VP_03143",
+    "vehicle": {
+      "trip": {
+        "tripId": "0314332026-12-15"
+      },
+      "position": {
+        "latitude": 41.33847,
+        "longitude": 2.0565853
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "vehicle": {
+        "id": "03143",
+        "label": "03143"
+      }
+    }
+  }, {
+    "id": "VP_03143",
+    "vehicle": {
+      "trip": {
+        "tripId": "0314342026-12-15"
+      },
+      "position": {
+        "latitude": 41.33847,
+        "longitude": 2.0565853
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "stopId": "71801",
+      "vehicle": {
+        "id": "03143",
+        "label": "03143"
+      }
+    }
+  }, {
+    "id": "VP_03150",
+    "vehicle": {
+      "trip": {
+        "tripId": "0315012026-12-15"
+      },
+      "position": {
+        "latitude": 40.836662,
+        "longitude": -2.870435
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "stopId": "60000",
+      "vehicle": {
+        "id": "03150",
+        "label": "03150"
+      }
+    }
+  }, {
+    "id": "VP_03152",
+    "vehicle": {
+      "trip": {
+        "tripId": "0315212026-12-15"
+      },
+      "position": {
+        "latitude": 40.505856,
+        "longitude": -3.2258813
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "stopId": "60000",
+      "vehicle": {
+        "id": "03152",
+        "label": "03152"
+      }
+    }
+  }, {
+    "id": "VP_03153",
+    "vehicle": {
+      "trip": {
+        "tripId": "0315312026-12-15"
+      },
+      "position": {
+        "latitude": 41.52514,
+        "longitude": -0.01857709
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "stopId": "78400",
+      "vehicle": {
+        "id": "03153",
+        "label": "03153"
+      }
+    }
+  }, {
+    "id": "VP_03153",
+    "vehicle": {
+      "trip": {
+        "tripId": "0315322026-12-15"
+      },
+      "position": {
+        "latitude": 41.52514,
+        "longitude": -0.01857709
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "vehicle": {
+        "id": "03153",
+        "label": "03153"
+      }
+    }
+  }, {
+    "id": "VP_03153",
+    "vehicle": {
+      "trip": {
+        "tripId": "0315332026-12-15"
+      },
+      "position": {
+        "latitude": 41.52514,
+        "longitude": -0.01857709
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "stopId": "78400",
+      "vehicle": {
+        "id": "03153",
+        "label": "03153"
+      }
+    }
+  }, {
+    "id": "VP_03160",
+    "vehicle": {
+      "trip": {
+        "tripId": "0316012026-12-15"
+      },
+      "position": {
+        "latitude": 41.527866,
+        "longitude": -0.5470536
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "stopId": "60000",
+      "vehicle": {
+        "id": "03160",
+        "label": "03160"
+      }
+    }
+  }, {
+    "id": "VP_03161",
+    "vehicle": {
+      "trip": {
+        "tripId": "0316112026-12-15"
+      },
+      "position": {
+        "latitude": 41.531384,
+        "longitude": -0.3351731
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "stopId": "71801",
+      "vehicle": {
+        "id": "03161",
+        "label": "03161"
+      }
+    }
+  }, {
+    "id": "VP_03162",
+    "vehicle": {
+      "trip": {
+        "tripId": "0316212026-12-15"
+      },
+      "position": {
+        "latitude": 41.635376,
+        "longitude": -0.8727221
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "stopId": "04040",
+      "vehicle": {
+        "id": "03162",
+        "label": "03162"
+      }
+    }
+  }, {
+    "id": "VP_03162",
+    "vehicle": {
+      "trip": {
+        "tripId": "0316222026-12-15"
+      },
+      "position": {
+        "latitude": 41.635376,
+        "longitude": -0.8727221
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "stopId": "04040",
+      "vehicle": {
+        "id": "03162",
+        "label": "03162"
+      }
+    }
+  }, {
+    "id": "VP_03162",
+    "vehicle": {
+      "trip": {
+        "tripId": "0316232026-12-15"
+      },
+      "position": {
+        "latitude": 41.635376,
+        "longitude": -0.8727221
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "vehicle": {
+        "id": "03162",
+        "label": "03162"
+      }
+    }
+  }, {
+    "id": "VP_03162",
+    "vehicle": {
+      "trip": {
+        "tripId": "0316242026-12-15"
+      },
+      "position": {
+        "latitude": 41.635376,
+        "longitude": -0.8727221
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "stopId": "04040",
+      "vehicle": {
+        "id": "03162",
+        "label": "03162"
+      }
+    }
+  }, {
+    "id": "VP_03163",
+    "vehicle": {
+      "trip": {
+        "tripId": "0316312026-12-15"
+      },
+      "position": {
+        "latitude": 41.53755,
+        "longitude": -1.3653114
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "stopId": "04040",
+      "vehicle": {
+        "id": "03163",
+        "label": "03163"
+      }
+    }
+  }, {
+    "id": "VP_03163",
+    "vehicle": {
+      "trip": {
+        "tripId": "0316322026-12-15"
+      },
+      "position": {
+        "latitude": 41.53755,
+        "longitude": -1.3653114
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "stopId": "04040",
+      "vehicle": {
+        "id": "03163",
+        "label": "03163"
+      }
+    }
+  }, {
+    "id": "VP_03170",
+    "vehicle": {
+      "trip": {
+        "tripId": "0317012026-12-15"
+      },
+      "position": {
+        "latitude": 41.23255,
+        "longitude": 1.5406506
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "stopId": "60000",
+      "vehicle": {
+        "id": "03170",
+        "label": "03170"
+      }
+    }
+  }, {
+    "id": "VP_03171",
+    "vehicle": {
+      "trip": {
+        "tripId": "0317112026-12-15"
+      },
+      "position": {
+        "latitude": 41.089306,
+        "longitude": -2.4000964
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "stopId": "71801",
+      "vehicle": {
+        "id": "03171",
+        "label": "03171"
+      }
+    }
+  }, {
+    "id": "VP_03172",
+    "vehicle": {
+      "trip": {
+        "tripId": "0317212026-12-15"
+      },
+      "position": {
+        "latitude": 41.524334,
+        "longitude": 0.8078405
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "stopId": "04040",
+      "vehicle": {
+        "id": "03172",
+        "label": "03172"
+      }
+    }
+  }, {
+    "id": "VP_03173",
+    "vehicle": {
+      "trip": {
+        "tripId": "0317312026-12-15"
+      },
+      "position": {
+        "latitude": 40.514923,
+        "longitude": -3.216961
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "stopId": "04007",
+      "vehicle": {
+        "id": "03173",
+        "label": "03173"
+      }
+    }
+  }, {
+    "id": "VP_04151",
+    "vehicle": {
+      "trip": {
+        "tripId": "0415112026-12-15"
+      },
+      "position": {
+        "latitude": 42.674866,
+        "longitude": -5.630742
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "stopId": "15211",
+      "vehicle": {
+        "id": "04151",
+        "label": "04151"
+      }
+    }
+  }, {
+    "id": "VP_04142",
+    "vehicle": {
+      "trip": {
+        "tripId": "0414212026-12-16"
+      },
+      "position": {
+        "latitude": 40.76261,
+        "longitude": -3.7575805
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "stopId": "17000",
+      "vehicle": {
+        "id": "04142",
+        "label": "04142"
+      }
+    }
+  }, {
+    "id": "VP_04143",
+    "vehicle": {
+      "trip": {
+        "tripId": "0414312026-12-16"
+      },
+      "position": {
+        "latitude": 43.435467,
+        "longitude": -3.850683
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "stopId": "14223",
+      "vehicle": {
+        "id": "04143",
+        "label": "04143"
+      }
+    }
+  }, {
+    "id": "VP_04140",
+    "vehicle": {
+      "trip": {
+        "tripId": "0414012026-12-16"
+      },
+      "position": {
+        "latitude": 42.53991,
+        "longitude": -5.5710654
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "stopId": "14100",
+      "vehicle": {
+        "id": "04140",
+        "label": "04140"
+      }
+    }
+  }, {
+    "id": "VP_04257",
+    "vehicle": {
+      "trip": {
+        "tripId": "0425712026-12-16"
+      },
+      "position": {
+        "latitude": 42.623333,
+        "longitude": -3.1319532
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "stopId": "11200",
+      "vehicle": {
+        "id": "04257",
+        "label": "04257"
+      }
+    }
+  }, {
+    "id": "VP_04161",
+    "vehicle": {
+      "trip": {
+        "tripId": "0416112026-12-15"
+      },
+      "position": {
+        "latitude": 41.946556,
+        "longitude": -4.469756
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "stopId": "15100",
+      "vehicle": {
+        "id": "04161",
+        "label": "04161"
+      }
+    }
+  }, {
+    "id": "VP_04170",
+    "vehicle": {
+      "trip": {
+        "tripId": "0417012026-12-16"
+      },
+      "position": {
+        "latitude": 43.310474,
+        "longitude": -5.8694606
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "stopId": "15122",
+      "vehicle": {
+        "id": "04170",
+        "label": "04170"
+      }
+    }
+  }, {
+    "id": "VP_04176",
+    "vehicle": {
+      "trip": {
+        "tripId": "0417612026-12-16"
+      },
+      "position": {
+        "latitude": 43.164753,
+        "longitude": -2.9200418
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "vehicle": {
+        "id": "04176",
+        "label": "04176"
+      }
+    }
+  }, {
+    "id": "VP_04167",
+    "vehicle": {
+      "trip": {
+        "tripId": "0416712026-12-16"
+      },
+      "position": {
+        "latitude": 40.642532,
+        "longitude": -3.7223032
+      },
+      "currentStatus": "IN_TRANSIT_TO",
+      "stopId": "08004",
+      "vehicle": {
+        "id": "04167",
+        "label": "04167"
+      }
+    }
+  }]
+}

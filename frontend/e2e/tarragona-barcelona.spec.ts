@@ -65,7 +65,7 @@ test.describe('La línea Tarragona – Vilanova i la Geltrú – Barcelona', () 
     await expect(ficha).toContainText('Tarragona – Vilanova i la Geltrú – Barcelona')
   })
 
-  test('de Sant Vicenç de Calders salen a trazos las líneas de Valls y de Vilafranca', async ({ page }) => {
+  test('de Sant Vicenç de Calders se va a Vilafranca y sigue a trazos la salida a Valls', async ({ page }) => {
     await page.goto('/nodo/sant-vicenc-de-calders')
     const ficha = page.getByTestId('detalle-nodo')
     await expect(ficha.getByRole('heading', { name: 'Sant Vicenç de Calders' })).toBeVisible()

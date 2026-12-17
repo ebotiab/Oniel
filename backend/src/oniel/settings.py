@@ -93,6 +93,8 @@ class Settings(BaseSettings):
         "badajoz-elvas",
         "enlace-blancales-yeles",
         "barcelona-sants-franca",
+        "sant-vicenc-vilafranca",
+        "hospitalet-sants",
     ]
 
 

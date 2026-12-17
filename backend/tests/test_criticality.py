@@ -367,6 +367,8 @@ def test_snapshot_alternatives_add_up_with_the_counts_of_each_line(
         "badajoz-elvas",
         "enlace-blancales-yeles",
         "barcelona-sants-franca",
+        "sant-vicenc-vilafranca",
+        "hospitalet-sants",
     ]
     coverage = _read("coverage.json")
     assert str(exported.date) == coverage["reference_date"]
@@ -396,7 +398,16 @@ def test_snapshot_alternatives_add_up_with_the_counts_of_each_line(
         # recorrido de València a Sant Vicenç que se salte la inversión de marcha.
         costa = [s for s in exported.segments if s.segment_id.startswith("tarragona-barcelona:")]
         assert [s.trains for s in costa] == [20, 71, 71, 75, 75, 75, 0, 0]
-        assert all(s.with_alternative == 0 for s in costa)
+        # El interior cierra un anillo. El 18096 que invierte en Tortosa sigue sin rodeo.
+        assert [s.with_alternative for s in costa] == [1, 7, 7, 7, 7, 7, 0, 0]
+        interior = [
+            s for s in exported.segments if s.segment_id.startswith("sant-vicenc-vilafranca:")
+        ]
+        assert [(s.trains, s.with_alternative) for s in interior] == [(8, 7)] * 6
+        acceso = _of(
+            exported.segments, "hospitalet-sants:l-hospitalet-de-llobregat:barcelona-sants"
+        )
+        assert acceso.trains == 0
         for prefix, expected in (
             ("tortosa-l-aldea:", [29, 29]),
             ("salou-tarragona:", [6]),

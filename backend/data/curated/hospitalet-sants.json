@@ -1,0 +1,199 @@
+{
+  "line": {
+    "id": "hospitalet-sants",
+    "name": "Acceso a Barcelona-Sants desde L’Hospitalet",
+    "short_name": "276",
+    "sort_order": 70,
+    "zone": "cataluna",
+    "mode": "ferrocarril",
+    "infrastructure_manager": "adif",
+    "gauge_mm": 1668,
+    "electrification": "3 kV CC",
+    "tracks": 2,
+    "pk_origin_km": 95.2,
+    "reference_length_km": 3.964,
+    "status": "disponible",
+    "verification_source_id": "adif-tramos-v68",
+    "description": "Este tramo une el final de la línea de Vilafranca con Barcelona-Sants. En L’Hospitalet también se puede seguir por el enlace de Bellvitge.\n\nEl horario de los regionales desviados por Vilafranca no distingue los dos accesos. Aquí solo se cuentan las circulaciones que Renfe situó en este tramo el día del viaje. Un tren sin confirmación conserva su horario en las estaciones.",
+    "geometry_source": {
+      "source_id": "adif-tramos-v68",
+      "parts": [
+        {
+          "source_id": "adif-tramos-v68",
+          "adif_sections": [
+            "022760200"
+          ],
+          "from": [
+            2.100874,
+            41.3643094
+          ],
+          "to": [
+            2.1399628,
+            41.3788439
+          ],
+          "trim": false,
+          "file": "raw/adif/tramos_2026-12-16.geojson.gz"
+        }
+      ]
+    },
+    "link_of": "sant-vicenc-vilafranca",
+    "link_towards": "castellbisbal-agujas-molins"
+  },
+  "operators": [
+    {
+      "id": "adif",
+      "name": "Adif / Adif Alta Velocidad",
+      "role": "administrador_infraestructura",
+      "source_id": "adif-mapa-red"
+    },
+    {
+      "id": "renfe",
+      "name": "Renfe Viajeros",
+      "role": "operador",
+      "source_id": "renfe-gtfs-av-ld-md"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "l-hospitalet-de-llobregat",
+      "name": "L’Hospitalet de Llobregat",
+      "kind": "referencia",
+      "adif_code": "72305",
+      "position": {
+        "lon": 2.100873665659165,
+        "lat": 41.364309327768076
+      },
+      "shared": true,
+      "anchor_geometry": true
+    },
+    {
+      "id": "barcelona-sants",
+      "name": "Barcelona-Sants",
+      "kind": "estacion",
+      "adif_code": "71801",
+      "position": {
+        "lon": 2.1406683,
+        "lat": 41.3788044
+      },
+      "shared": true,
+      "anchor_geometry": true
+    }
+  ],
+  "attribute_sections": [
+    {
+      "attribute": "tracks",
+      "from_node": "l-hospitalet-de-llobregat",
+      "to_node": "barcelona-sants",
+      "value": 2,
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-17",
+      "note": "La tramificación V68 indica vía doble de ancho ibérico en todos los tramos."
+    },
+    {
+      "attribute": "proteccion_tren",
+      "from_node": "l-hospitalet-de-llobregat",
+      "to_node": "barcelona-sants",
+      "value": "asfa",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Mapa 4. Tren tierra y ASFA convencional en el acceso de L’Hospitalet."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "l-hospitalet-de-llobregat",
+      "to_node": "barcelona-sants",
+      "value": "bab",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Mapa 4. Bloqueo automático banalizado en el acceso de L’Hospitalet."
+    },
+    {
+      "attribute": "mando",
+      "from_node": "l-hospitalet-de-llobregat",
+      "to_node": "barcelona-sants",
+      "value": "ctc",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Mapa 4. El rótulo BAB ctc se mantiene en el acceso a Barcelona."
+    }
+  ],
+  "connections": [],
+  "stop_mappings": {
+    "71600": {
+      "exits": [
+        "l-hospitalet-de-llobregat"
+      ],
+      "via": {
+        "line": "sant-vicenc-vilafranca",
+        "node": "l-hospitalet-de-llobregat"
+      }
+    },
+    "71801": {
+      "node": "barcelona-sants"
+    }
+  },
+  "corridor_filter": {
+    "description": "La línea tiene una sola parada del horario. Solo se toman los viajes identificados por la regla de recorrido.",
+    "min_node_stops": 2
+  },
+  "route_overrides": [
+    {
+      "id": "paso-acreditado-por-la-276",
+      "description": "Se toma solo el día de salida y sentido en que se ha observado cada tren en la 276, lejos del enlace de Bellvitge.",
+      "trip_ids": [
+        "1503212026-12-15",
+        "1503512026-12-15",
+        "1705012026-12-15",
+        "1705612026-12-15",
+        "1750112026-12-15",
+        "1750512026-12-15",
+        "1809312026-12-15",
+        "1809612026-12-15",
+        "1809612026-12-15@2026-12-16"
+      ],
+      "consecutive_stop_ids": [
+        "71600",
+        "71801"
+      ],
+      "from_stop_id": "71600",
+      "to_stop_id": "71801",
+      "observations": [
+        {
+          "operator_id": "renfe",
+          "train_number": "17050",
+          "date": "2026-12-15",
+          "from_stop_id": "71600",
+          "source_id": "renfe-276-15-17050"
+        },
+        {
+          "operator_id": "renfe",
+          "train_number": "18096",
+          "date": "2026-12-15",
+          "from_stop_id": "71600",
+          "source_id": "renfe-276-15-18096"
+        },
+        {
+          "operator_id": "renfe",
+          "train_number": "17050",
+          "date": "2026-12-16",
+          "from_stop_id": "71600",
+          "source_id": "renfe-276-16-17050"
+        },
+        {
+          "operator_id": "renfe",
+          "train_number": "17056",
+          "date": "2026-12-16",
+          "from_stop_id": "71600",
+          "source_id": "renfe-276-16-17056"
+        },
+        {
+          "operator_id": "renfe",
+          "train_number": "18096",
+          "date": "2026-12-16",
+          "from_stop_id": "71600",
+          "source_id": "renfe-276-16-18096"
+        }
+      ]
+    }
+  ]
+}

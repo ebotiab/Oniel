@@ -661,6 +661,24 @@
         "renfe-aviso-autobuses-logrono-miranda"
       ],
       "checked_on": "2026-11-28"
+    },
+    {
+      "id": "regionales-castelldefels-2026-12-15",
+      "kind": "interrupcion",
+      "status": "programada",
+      "line_id": "tarragona-barcelona",
+      "from_node": "sant-vicenc-de-calders",
+      "to_node": "barcelona-sants",
+      "start_date": "2026-12-15",
+      "expected_end_date": "2026-12-22",
+      "reason": "Las obras de Castelldefels interrumpen los regionales por la costa entre Sant Vicenç de Calders y Barcelona.",
+      "note": "Del 15 al 21 de diciembre los trenes directos se desvían por Vilafranca del Penedès. Para los demás, hay autobús entre Sant Vicenç y El Prat y enlace allí con Rodalies. El aviso se refiere al servicio regional.",
+      "source_ids": [
+        "rodalies-pat-castelldefels-2026-12",
+        "rodalies-pat-r15-2026-12",
+        "rodalies-pat-r16-2026-12"
+      ],
+      "checked_on": "2026-12-16"
     }
   ]
 }

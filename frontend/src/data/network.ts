@@ -11,7 +11,13 @@ export type LineDetails = Readonly<Record<string, LineDetailOut | null>>
  * anotaciones de ese tipo, para que el visor nuevo funcione mientras la API se actualiza.
  */
 function annotationsOf(index: NetworkIndexOut): AnnotationOut[] {
-  if (index.annotations) return index.annotations
+  if (index.annotations) return index.annotations.map((a) => ({
+    line_id: null, from_node_id: null, to_node_id: null, from_name: null, to_name: null,
+    km_from: null, km_to: null, node_id: null, node_name: null, geometry: null,
+    start_date: null, expected_end_date: null, expected_end_text: null, ended_on: null,
+    title: null, reason: null, note: null, schedule_note: null,
+    ...a,
+  }))
   return (index.interruptions ?? []).map((i) => ({
     ...i,
     kind: 'interrupcion',

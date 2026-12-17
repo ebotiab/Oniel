@@ -1,0 +1,248 @@
+{
+  "line": {
+    "id": "sant-vicenc-vilafranca",
+    "name": "Línea convencional Sant Vicenç de Calders – Vilafranca del Penedès – L’Hospitalet",
+    "short_name": "240",
+    "sort_order": 69,
+    "zone": "cataluna",
+    "mode": "ferrocarril",
+    "infrastructure_manager": "adif",
+    "gauge_mm": 1668,
+    "electrification": "3 kV CC",
+    "tracks": 2,
+    "pk_origin_km": 24.1,
+    "reference_length_km": 70.979,
+    "status": "disponible",
+    "verification_source_id": "adif-tramos-v68",
+    "description": "Desde Sant Vicenç de Calders esta línea se aparta de la costa. Cruza el Penedès por Vilafranca y llega a Martorell. Después sigue el valle del Llobregat por Castellbisbal y Molins de Rei hasta L’Hospitalet.\n\nDel 15 al 21 de diciembre de 2026, las obras de Castelldefels desvían por aquí seis regionales de la R15 y dos de la R16. Pasan sin parar entre Sant Vicenç y Barcelona-Sants. Las horas intermedias son estimaciones. Los autobuses del servicio alternativo circulan entre Sant Vicenç y El Prat.",
+    "geometry_source": {
+      "source_id": "adif-tramos-v68",
+      "parts": [
+        {
+          "source_id": "adif-tramos-v68",
+          "adif_sections": [
+            "022400010",
+            "022400020",
+            "022400030",
+            "022400040",
+            "022400050",
+            "022400060",
+            "022400070",
+            "022400075",
+            "022400085",
+            "022400095",
+            "022400120",
+            "022400130"
+          ],
+          "from": [
+            1.5257932,
+            41.1860822
+          ],
+          "to": [
+            2.100874,
+            41.3643094
+          ],
+          "trim": true,
+          "file": "raw/adif/tramos_2026-12-16.geojson.gz"
+        }
+      ]
+    },
+    "max_speed_kmh": 140
+  },
+  "operators": [
+    {
+      "id": "adif",
+      "name": "Adif / Adif Alta Velocidad",
+      "role": "administrador_infraestructura",
+      "source_id": "adif-mapa-red"
+    },
+    {
+      "id": "renfe",
+      "name": "Renfe Viajeros",
+      "role": "operador",
+      "source_id": "renfe-gtfs-av-ld-md"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "sant-vicenc-de-calders",
+      "name": "Sant Vicenç de Calders",
+      "kind": "estacion",
+      "adif_code": "71600",
+      "position": {
+        "lon": 1.525808924972836,
+        "lat": 41.18601696499857
+      },
+      "shared": true,
+      "anchor_geometry": true
+    },
+    {
+      "id": "vilafranca-del-penedes-convencional",
+      "name": "Vilafranca del Penedès",
+      "kind": "referencia",
+      "adif_code": "72204",
+      "source_id": "adif-dependencias-vilafranca",
+      "rank": "principal",
+      "position": {
+        "lon": 1.70316422917794,
+        "lat": 41.3447226901838
+      },
+      "description": "Por aquí pasan los regionales cuando se desvían al interior. No tienen parada en Vilafranca. La línea de alta velocidad pasa por otra plataforma."
+    },
+    {
+      "id": "martorell-central",
+      "name": "Martorell Central",
+      "kind": "referencia",
+      "adif_code": "72209",
+      "source_id": "adif-dependencias-vilafranca",
+      "rank": "secundario",
+      "position": {
+        "lon": 1.92629332630734,
+        "lat": 41.4787576531709
+      },
+      "description": "El desvío de los regionales deja atrás el Penedès y sigue el valle del Llobregat. Estos trenes no paran en Martorell."
+    },
+    {
+      "id": "castellbisbal",
+      "name": "Castellbisbal",
+      "kind": "referencia",
+      "adif_code": "72210",
+      "source_id": "adif-dependencias-vilafranca",
+      "rank": "secundario",
+      "position": {
+        "lon": 1.9677408803652,
+        "lat": 41.4733762259796
+      },
+      "description": "Entre Martorell y El Papiol. Los regionales desviados pasan sin detenerse."
+    },
+    {
+      "id": "castellbisbal-agujas-rubi",
+      "name": "Castellbisbal, agujas de Rubí",
+      "kind": "bifurcacion",
+      "adif_code": "A7220",
+      "source_id": "adif-dependencias-vilafranca",
+      "rank": "secundario",
+      "position": {
+        "lon": 1.98237545972924,
+        "lat": 41.4532716483576
+      },
+      "description": "Los regionales que van hacia Barcelona siguen hacia El Papiol."
+    },
+    {
+      "id": "castellbisbal-agujas-molins",
+      "name": "Castellbisbal, agujas de Molins",
+      "kind": "bifurcacion",
+      "adif_code": "A7229",
+      "source_id": "adif-dependencias-vilafranca",
+      "rank": "secundario",
+      "position": {
+        "lon": 1.99299938506089,
+        "lat": 41.4438970400872
+      },
+      "description": "Los regionales se mantienen en la línea de Molins de Rei y dejan a un lado el ramal hacia Can Tunis."
+    },
+    {
+      "id": "l-hospitalet-de-llobregat",
+      "name": "L’Hospitalet de Llobregat",
+      "kind": "referencia",
+      "adif_code": "72305",
+      "source_id": "adif-dependencias-vilafranca",
+      "rank": "principal",
+      "position": {
+        "lon": 2.10091765980881,
+        "lat": 41.3641946221843
+      },
+      "description": "Aquí termina la línea que viene de Vilafranca. Los regionales desviados siguen hasta Barcelona sin parada comercial en L’Hospitalet. Desde aquí se comprueba por separado el acceso de cada tren a Sants."
+    }
+  ],
+  "attribute_sections": [
+    {
+      "attribute": "tracks",
+      "from_node": "sant-vicenc-de-calders",
+      "to_node": "l-hospitalet-de-llobregat",
+      "value": 2,
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-17",
+      "note": "La tramificación V68 indica vía doble de ancho ibérico en todos los tramos."
+    },
+    {
+      "attribute": "proteccion_tren",
+      "from_node": "sant-vicenc-de-calders",
+      "to_node": "l-hospitalet-de-llobregat",
+      "value": "asfa",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Mapa 4. Tren tierra y ASFA convencional en el recorrido por Castellbisbal."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "sant-vicenc-de-calders",
+      "to_node": "l-hospitalet-de-llobregat",
+      "value": "bab",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Mapa 4. Bloqueo automático banalizado en el recorrido por Castellbisbal."
+    },
+    {
+      "attribute": "mando",
+      "from_node": "sant-vicenc-de-calders",
+      "to_node": "l-hospitalet-de-llobregat",
+      "value": "ctc",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Mapa 4. El rótulo BAB ctc se mantiene a ambos lados de Castellbisbal."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "sant-vicenc-de-calders",
+      "to_node": "l-hospitalet-de-llobregat",
+      "value": 140,
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Mapa 3. Máxima de 140 km/h en la línea de Sant Vicenç por el interior. No se extiende al acceso de la 276."
+    }
+  ],
+  "connections": [],
+  "stop_mappings": {
+    "71600": {
+      "node": "sant-vicenc-de-calders"
+    },
+    "71801": {
+      "exits": [
+        "l-hospitalet-de-llobregat"
+      ],
+      "via": {
+        "line": "hospitalet-sants",
+        "node": "l-hospitalet-de-llobregat",
+        "distance_only": true
+      }
+    }
+  },
+  "corridor_filter": {
+    "description": "La línea tiene una sola parada del horario. Solo se toman los viajes identificados por la regla de recorrido.",
+    "min_node_stops": 2
+  },
+  "route_overrides": [
+    {
+      "id": "trenes-desviados-por-vilafranca",
+      "description": "Los cuadros de las líneas R15 y R16 desvían ocho trenes por Vilafranca del 15 al 21 de diciembre de 2026. El acceso desde L’Hospitalet se estima por la 276 para calcular las horas y se atribuye por separado si hay evidencia.",
+      "trip_ids": [
+        "1503212026-12-15",
+        "1503512026-12-15",
+        "1705012026-12-15",
+        "1705612026-12-15",
+        "1750112026-12-15",
+        "1750512026-12-15",
+        "1809312026-12-15",
+        "1809612026-12-15",
+        "1809612026-12-15@2026-12-16"
+      ],
+      "consecutive_stop_ids": [
+        "71600",
+        "71801"
+      ],
+      "from_stop_id": "71600",
+      "to_stop_id": "71801"
+    }
+  ]
+}
