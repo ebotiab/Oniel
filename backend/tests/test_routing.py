@@ -193,6 +193,8 @@ def test_graph_joins_the_lines_at_their_shared_nodes(graph: Graph, network: Red)
             + 18
             + 3
             + 1  # Valls, La Plana a Reus y el acceso por Vila-seca
+            + 3
+            + 23  # de Zaragoza a Reus por Caspe
         )
     )
     # un nodo común a dos líneas es uno solo, con un kilómetro en cada una
@@ -206,6 +208,15 @@ def test_graph_joins_the_lines_at_their_shared_nodes(graph: Graph, network: Red)
         "lav-madrid-barcelona",
         "lleida-la-pobla",
         "lleida-valls-sant-vicenc",
+    }
+    assert {e.line_id for e in graph.edges_at("zaragoza-delicias")} == {
+        BCN,
+        "zaragoza-castejon-logrono",
+        "zaragoza-delicias-miraflores",
+    }
+    assert {e.line_id for e in graph.edges_at("zaragoza-miraflores")} == {
+        "zaragoza-delicias-miraflores",
+        "miraflores-caspe-reus",
     }
     assert [e.line_id for e in graph.edges_at("la-pobla-de-segur")] == ["lleida-la-pobla"]
     assert Counter(e.line_id for e in graph.edges_at("bif-arago")) == {
@@ -902,6 +913,23 @@ def test_from_sevilla_to_malaga_the_train_reverses_in_cordoba(graph: Graph) -> N
     assert shortest_route(graph, sevilla, malaga) == route
 
 
+def test_solo_el_lado_de_casetas_comunica_los_dos_anchos_de_delicias(graph: Graph) -> None:
+    portillo = "zaragoza-portillo"
+    for first in ("bif-moncasi", "bif-huesca"):
+        for origen, destino in [(first, portillo), (portillo, first)]:
+            route = shortest_route(graph, origen, destino)
+            assert route and route.node_ids != [origen, ZARAGOZA, destino]
+        # El regional y la alta velocidad sí tienen acceso al lado de Casetas.
+        for terminal in (portillo, first):
+            route = shortest_route(graph, "utebo", terminal)
+            assert route and route.node_ids == ["utebo", ZARAGOZA, terminal]
+    for origen, destino in [(ZARAGOZA, "reus"), ("reus", ZARAGOZA)]:
+        route = shortest_route(graph, origen, destino)
+        assert route and len(route.segment_ids) == 26
+        assert route.length_km == 237.8
+        assert {"zaragoza-portillo", "caspe", "mora-la-nova"} <= set(route.node_ids)
+
+
 def test_no_route_turns_where_the_tracks_do_not_let_it(graph: Graph) -> None:
     """Entre las estaciones principales que son nudo o cabecera, ninguna pareja se queda sin recorrido y
     ningún recorrido encadena, en un nodo que no es estación, dos tramos que salen de él por el
@@ -1088,8 +1116,8 @@ def test_detours_of_a_closure_between_madrid_and_ciudad_real(graph: Graph) -> No
     assert (long.route.length_km, long.closed_line_length_km) == (440.7, 343.6)
     # Haro, el Penedès y el paso por Valls y Reus añaden rodeos largos. Sin filtrar por proporción
     # se muestran los doce más cortos de todos los candidatos.
-    assert found.omitted == 3889
-    assert closure_detours(graph, URDA_CIUDAD_REAL, max_ratio=None).omitted == 3879
+    assert found.omitted == 6157
+    assert closure_detours(graph, URDA_CIUDAD_REAL, max_ratio=None).omitted == 6147
     everything = closure_detours(graph, URDA_CIUDAD_REAL, max_ratio=None).detours
     assert [d.route.length_km for d in everything] == [
         260.5,
@@ -1170,7 +1198,7 @@ def test_closure_between_almagro_and_ciudad_real_goes_round_through_madrid(graph
     assert "Madrid-Puerta de Atocha" in by_madrid.route.via
     assert by_cordoba.route.length_km == 417.4 and "Córdoba" in by_cordoba.route.via
     # La vuelta por Granada y Córdoba y el anillo por Haro quedan entre los rodeos omitidos.
-    assert found.omitted == 1393
+    assert found.omitted == 2401
     everything = closure_detours(graph, f"{MZCR}:almagro:ciudad-real", max_ratio=None).detours
     assert [d.route.length_km for d in everything] == [
         366.9,
@@ -1200,7 +1228,7 @@ def test_other_closures_of_the_scenario_also_cut_the_detours(graph: Graph) -> No
     assert conventional.route.line_ids == [CONV]
     # la vuelta por Granada, las dos que salen de Torrejón de Velasco por Cuenca y Albacete y
     # las cuatro que dan la vuelta por Barcelona y la costa, por Camp de Tarragona o por Tarragona
-    assert found.omitted == 2593
+    assert found.omitted == 4105
 
 
 def test_alternatives_of_a_closure_keep_the_single_line_wording(graph: Graph) -> None:
@@ -1210,7 +1238,7 @@ def test_alternatives_of_a_closure_keep_the_single_line_wording(graph: Graph) ->
     # no se listan las dos vueltas por Granada hasta la bifurcación de Málaga ni las dos que
     # salen de Torrejón de Velasco por Cuenca y Albacete, ni las dos que dan la vuelta por
     # Barcelona y la costa, por Camp de Tarragona o por Tarragona
-    assert omitted == 2594
+    assert omitted == 4106
     assert (one_line.line_id, one_line.line_ids) == (CONV, [CONV])
     assert (one_line.from_node_id, one_line.to_node_id) == (MADRID, CORDOBA)
     assert (one_line.length_km, one_line.closed_line_length_km) == (440.7, 343.6)
@@ -1344,7 +1372,22 @@ def test_a_bypass_counts_as_part_of_its_line(graph: Graph) -> None:
     (to_zaragoza,) = find_routes(graph, MADRID, ZARAGOZA)
     assert (to_zaragoza.length_km, to_zaragoza.line_ids) == (306.5, [BCN])
     # (y desde que está la línea de la costa de Tarragona, por Camp de Tarragona y La Feredat)
-    onwards, by_coast, by_inland, reus, reus_inland = find_routes(graph, ZARAGOZA, BARCELONA)
+    options = find_routes(graph, ZARAGOZA, BARCELONA)
+    caspe = [r for r in options if "caspe" in r.node_ids]
+    assert [r.length_km for r in caspe] == [339.8, 354.3, 355.0, 369.5, 381.6]
+    assert all(
+        r.node_ids[1:4] == ["zaragoza-portillo", "zaragoza-goya", "zaragoza-miraflores"]
+        for r in caspe
+    )
+    assert caspe[0].line_ids == [
+        "zaragoza-delicias-miraflores",
+        "miraflores-caspe-reus",
+        "reus-bif-vila-seca",
+        COSTA,
+    ]
+    onwards, by_coast, by_inland, reus, reus_inland = (
+        r for r in options if "caspe" not in r.node_ids
+    )
     assert (reus.length_km, reus_inland.length_km) == (379.4, 394.6)
     assert reus.line_ids == valls.line_ids
     assert reus_inland.line_ids == [*reus.line_ids, "sant-vicenc-vilafranca"]
@@ -1367,9 +1410,9 @@ def test_a_closed_station_stretch_is_saved_by_its_bypass_and_the_other_way_round
     graph: Graph,
 ) -> None:
     for segment_id, omitted in (
-        (f"{BCN}:bif-moncasi:zaragoza-delicias", 388),
-        (f"{BCN}:zaragoza-delicias:bif-huesca", 2005),
-        (f"{BCN}:bif-huesca:bif-canal-imperial", 2005),
+        (f"{BCN}:bif-moncasi:zaragoza-delicias", 460),
+        (f"{BCN}:zaragoza-delicias:bif-huesca", 2013),
+        (f"{BCN}:bif-huesca:bif-canal-imperial", 2013),
     ):
         found = closure_detours(graph, segment_id)
         # el baipás y, desde que la línea de València a Camp de Tarragona cierra un anillo, la
@@ -1378,7 +1421,22 @@ def test_a_closed_station_stretch_is_saved_by_its_bypass_and_the_other_way_round
         # costa, por Cuenca o por Albacete. Entre los rodeos omitidos aparecen los del anillo de
         # Pamplona.
         # Desde Vallecas se llega a València sin entrar en Madrid por la 068 y Torrejón.
-        detour, perales, ring, perales_costa, by_coast, *_ = found.detours
+        detour, *otros = found.detours
+        if segment_id.startswith(f"{BCN}:bif-moncasi:"):
+            assert any("almansa" in d.route.node_ids for d in otros)
+        else:
+            # Al este de Delicias hay cinco rodeos más entre los doce primeros.
+            # Todos salen por el túnel convencional, sin cruzar de una vía a la otra.
+            caspe, otros = otros[:5], otros[5:]
+            assert [d.route.length_km for d in caspe] == [281.8, 339.8, 354.3, 355.0, 369.5]
+            assert all(
+                d.route.from_node_id == ZARAGOZA and "caspe" in d.route.node_ids for d in caspe
+            )
+            # Si se cierra también la 210 vuelve a entrar el rodeo por Almansa.
+            escenario = Scenario(closures=["miraflores-caspe-reus:samper:escatron"])
+            sin_caspe = closure_detours(graph, segment_id, escenario)
+            assert any("almansa" in d.route.node_ids for d in sin_caspe.detours)
+        perales, ring, perales_costa, by_coast, *_ = otros
         for d, km in [(perales, 647.5), (perales_costa, 727.0)]:
             assert d.route.from_node_id == "bif-vallecas-av"
             assert (
@@ -1386,7 +1444,6 @@ def test_a_closed_station_stretch_is_saved_by_its_bypass_and_the_other_way_round
             )
             assert d.route.length_km == km
         assert found.omitted == omitted
-        assert any("almansa" in d.route.node_ids for d in found.detours)
         assert (by_coast.route.to_node_id, by_coast.route.length_km) == (BARCELONA, 734.8)
         assert (ring.route.from_node_id, ring.route.to_node_id) == (MADRID, "camp-de-tarragona")
         assert ring.route.length_km == 655.3

@@ -1,0 +1,845 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": 21219,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.910774357726336,
+          41.65868288919
+        ]
+      },
+      "properties": {
+        "FID": 21219,
+        "NOMBRE": "ZARAGOZA DELICIAS",
+        "COD_DEPEND": "04040",
+        "COD_TRAMO": "120540020",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "502973",
+        "CODIGO_POS": "50004",
+        "COD_TITULA": "AV",
+        "UTM_Y": 4613989.8478,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19586,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.89590964044887,
+          41.6527616090073
+        ]
+      },
+      "properties": {
+        "FID": 19586,
+        "NOMBRE": "ZARAGOZA-PORTILLO",
+        "COD_DEPEND": "70806",
+        "COD_TRAMO": "022000270",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "502973",
+        "CODIGO_POS": "50004",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4613362.521,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20312,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.891151137836598,
+          41.6439065322056
+        ]
+      },
+      "properties": {
+        "FID": 20312,
+        "NOMBRE": "ZARAGOZA-GOYA (APD)",
+        "COD_DEPEND": "70807",
+        "COD_TRAMO": "022000270",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "502973",
+        "CODIGO_POS": "50006",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4612389.0201,
+        "V_DESDE": 7
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 21221,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.866797620975822,
+          41.6324292528794
+        ]
+      },
+      "properties": {
+        "FID": 21221,
+        "NOMBRE": "MIRAFLORES",
+        "COD_DEPEND": "71100",
+        "COD_TRAMO": "022000270",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "502973",
+        "CODIGO_POS": "50013",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4611164.6029,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 21086,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.819761354012356,
+          41.6008422953634
+        ]
+      },
+      "properties": {
+        "FID": 21086,
+        "NOMBRE": "LA CARTUJA",
+        "COD_DEPEND": "71101",
+        "COD_TRAMO": "022100020",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "502973",
+        "CODIGO_POS": "50720",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4607755.4983,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20015,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.739588303980652,
+          41.5663983801896
+        ]
+      },
+      "properties": {
+        "FID": 20015,
+        "NOMBRE": "EL BURGO DE EBRO (APD)",
+        "COD_DEPEND": "71102",
+        "COD_TRAMO": "022100040",
+        "COD_TIPO_D": "Y",
+        "COD_ESTADO": "FS",
+        "COD_MUNICI": "500628",
+        "CODIGO_POS": "50730",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4604103.1475,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19327,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.6186768557288,
+          41.5151389273467
+        ]
+      },
+      "properties": {
+        "FID": 19327,
+        "NOMBRE": "FUENTES DE EBRO",
+        "COD_DEPEND": "71103",
+        "COD_TRAMO": "022100040",
+        "COD_TIPO_D": "A",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "501152",
+        "CODIGO_POS": "50740",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4598682.8436,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19281,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.557191174945612,
+          41.4801186936767
+        ]
+      },
+      "properties": {
+        "FID": 19281,
+        "NOMBRE": "PINA (APD)",
+        "COD_DEPEND": "71104",
+        "COD_TRAMO": "022100040",
+        "COD_TIPO_D": "Y",
+        "COD_ESTADO": "FS",
+        "COD_MUNICI": "502088",
+        "CODIGO_POS": "50750",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4594937.7537,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 21453,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.490721847894647,
+          41.4194296879987
+        ]
+      },
+      "properties": {
+        "FID": 21453,
+        "NOMBRE": "QUINTO",
+        "COD_DEPEND": "71105",
+        "COD_TRAMO": "022100040",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "502225",
+        "CODIGO_POS": "50770",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4588358.3249,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20758,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.476701632152093,
+          41.3982533550699
+        ]
+      },
+      "properties": {
+        "FID": 20758,
+        "NOMBRE": "KM.  386.7 (GELSA)",
+        "COD_DEPEND": "71106",
+        "COD_TRAMO": "022100040",
+        "COD_TIPO_D": "K",
+        "COD_ESTADO": "FS",
+        "COD_MUNICI": "502225",
+        "CODIGO_POS": "50770",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4586041.1614,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19884,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.447270942185188,
+          41.3625176073764
+        ]
+      },
+      "properties": {
+        "FID": 19884,
+        "NOMBRE": "VELILLA DE EBRO",
+        "COD_DEPEND": "71107",
+        "COD_TRAMO": "022100040",
+        "COD_TIPO_D": "Y",
+        "COD_ESTADO": "FS",
+        "COD_MUNICI": "502783",
+        "CODIGO_POS": "50760",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4582145.5118,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19677,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.426841812593159,
+          41.3204698663188
+        ]
+      },
+      "properties": {
+        "FID": 19677,
+        "NOMBRE": "LA ZAIDA-SASTAGO",
+        "COD_DEPEND": "71108",
+        "COD_TRAMO": "022100040",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "502967",
+        "CODIGO_POS": "50784",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4577527.4768,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 21094,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.438433679362872,
+          41.224378524667
+        ]
+      },
+      "properties": {
+        "FID": 21094,
+        "NOMBRE": "LA PUEBLA DE HIJAR",
+        "COD_DEPEND": "71200",
+        "COD_TRAMO": "022100050",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "441912",
+        "CODIGO_POS": "44510",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4566829.7926,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 21092,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.368441841809914,
+          41.1822549074692
+        ]
+      },
+      "properties": {
+        "FID": 21092,
+        "NOMBRE": "SAMPER",
+        "COD_DEPEND": "71201",
+        "COD_TRAMO": "022100060",
+        "COD_TIPO_D": "A",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "442059",
+        "CODIGO_POS": "44520",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4562328.1932,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 21090,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.289693443146404,
+          41.2125671477335
+        ]
+      },
+      "properties": {
+        "FID": 21090,
+        "NOMBRE": "ESCATRON",
+        "COD_DEPEND": "71202",
+        "COD_TRAMO": "022100070",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "442059",
+        "CODIGO_POS": "44520",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4565896.6648,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20764,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.155572728137814,
+          41.2315078702829
+        ]
+      },
+      "properties": {
+        "FID": 20764,
+        "NOMBRE": "CHIPRANA",
+        "COD_DEPEND": "71203",
+        "COD_TRAMO": "022100080",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "500747",
+        "CODIGO_POS": "50700",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4568359.1175,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 21088,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.0427284025843205,
+          41.2398381646123
+        ]
+      },
+      "properties": {
+        "FID": 21088,
+        "NOMBRE": "CASPE",
+        "COD_DEPEND": "71204",
+        "COD_TRAMO": "022100080",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "500747",
+        "CODIGO_POS": "50700",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4569599.9691,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20767,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          0.0761032087844099,
+          41.2293174130765
+        ]
+      },
+      "properties": {
+        "FID": 20767,
+        "NOMBRE": "VAL DE PILAS",
+        "COD_DEPEND": "71205",
+        "COD_TRAMO": "022100090",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "500747",
+        "CODIGO_POS": "50700",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4568777.7918,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20770,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          0.142827688911358,
+          41.234236242113
+        ]
+      },
+      "properties": {
+        "FID": 20770,
+        "NOMBRE": "FABARA",
+        "COD_DEPEND": "71206",
+        "COD_TRAMO": "022100090",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "501020",
+        "CODIGO_POS": "50793",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4569524.2174,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20773,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          0.24228510103172,
+          41.2135088088928
+        ]
+      },
+      "properties": {
+        "FID": 20773,
+        "NOMBRE": "NONASPE",
+        "COD_DEPEND": "71207",
+        "COD_TRAMO": "022100090",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "501895",
+        "CODIGO_POS": "50794",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4567529.1977,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19678,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          0.351057080642304,
+          41.2250196132748
+        ]
+      },
+      "properties": {
+        "FID": 19678,
+        "NOMBRE": "FAIO-LA POBLA DE MASSALUCA",
+        "COD_DEPEND": "71208",
+        "COD_TRAMO": "022100090",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "431107",
+        "CODIGO_POS": "43783",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4569153.479,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20776,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          0.481070704476704,
+          41.2485578661757
+        ]
+      },
+      "properties": {
+        "FID": 20776,
+        "NOMBRE": "RIBA-ROJA DEBRE",
+        "COD_DEPEND": "71209",
+        "COD_TRAMO": "022100100",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "431251",
+        "CODIGO_POS": "43790",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4572195.9713,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19679,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          0.540060658542652,
+          41.2293639830964
+        ]
+      },
+      "properties": {
+        "FID": 19679,
+        "NOMBRE": "FLIX",
+        "COD_DEPEND": "71210",
+        "COD_TRAMO": "022100100",
+        "COD_TIPO_D": "A",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "430607",
+        "CODIGO_POS": "43750",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4570264.6066,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20779,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          0.568984837473097,
+          41.1823905778749
+        ]
+      },
+      "properties": {
+        "FID": 20779,
+        "NOMBRE": "ASCO",
+        "COD_DEPEND": "71211",
+        "COD_TRAMO": "022100110",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "430192",
+        "CODIGO_POS": "43791",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4565147.8472,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19680,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          0.653202838785835,
+          41.1064994036648
+        ]
+      },
+      "properties": {
+        "FID": 19680,
+        "NOMBRE": "MORA LA NOVA",
+        "COD_DEPEND": "71300",
+        "COD_TRAMO": "022100110",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "430944",
+        "CODIGO_POS": "43770",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4557014.2696,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20785,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          0.747696907842158,
+          41.0959136681804
+        ]
+      },
+      "properties": {
+        "FID": 20785,
+        "NOMBRE": "ELS GUIAMETS",
+        "COD_DEPEND": "71301",
+        "COD_TRAMO": "022100120",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "430705",
+        "CODIGO_POS": "43777",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4556176.2631,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20788,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          0.780339416939987,
+          41.102079447245
+        ]
+      },
+      "properties": {
+        "FID": 20788,
+        "NOMBRE": "CAPÇANES (APD)",
+        "COD_DEPEND": "71302",
+        "COD_TRAMO": "022100120",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "430402",
+        "CODIGO_POS": "43776",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4556979.5217,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20791,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          0.810361830179087,
+          41.1308590652861
+        ]
+      },
+      "properties": {
+        "FID": 20791,
+        "NOMBRE": "MARÇA-FALSET",
+        "COD_DEPEND": "71303",
+        "COD_TRAMO": "022100120",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "430764",
+        "CODIGO_POS": "43775",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4560285.3392,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20794,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          0.858622314330726,
+          41.1333048159024
+        ]
+      },
+      "properties": {
+        "FID": 20794,
+        "NOMBRE": "PRADELL",
+        "COD_DEPEND": "71304",
+        "COD_TRAMO": "022100120",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "431153",
+        "CODIGO_POS": "43774",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4560735.5738,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20797,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          0.920861336270135,
+          41.1436668825563
+        ]
+      },
+      "properties": {
+        "FID": 20797,
+        "NOMBRE": "DUESAIGÜES-LARGENTERA (APD)",
+        "COD_DEPEND": "71305",
+        "COD_TRAMO": "022100120",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "430173",
+        "CODIGO_POS": "43773",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4562119.9756,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 18702,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          0.975732831375801,
+          41.1400196994146
+        ]
+      },
+      "properties": {
+        "FID": 18702,
+        "NOMBRE": "RIUDECANYES-BOTARELL",
+        "COD_DEPEND": "71306",
+        "COD_TRAMO": "022100120",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "431270",
+        "CODIGO_POS": "43771",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4561924.1403,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 18703,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          1.02212768401236,
+          41.1664321938069
+        ]
+      },
+      "properties": {
+        "FID": 18703,
+        "NOMBRE": "LES BORGES DEL CAMP",
+        "COD_DEPEND": "71307",
+        "COD_TRAMO": "022100120",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "430311",
+        "CODIGO_POS": "43350",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4565036.3691,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19681,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          1.10008182249597,
+          41.1604977396119
+        ]
+      },
+      "properties": {
+        "FID": 19681,
+        "NOMBRE": "REUS",
+        "COD_DEPEND": "71400",
+        "COD_TRAMO": "022100120",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "431233",
+        "CODIGO_POS": "43203",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4564683.073,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 21084,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.802817869144382,
+          41.5957124978813
+        ]
+      },
+      "properties": {
+        "FID": 21084,
+        "NOMBRE": "LA CARTUJA-AGUJA KM. 351,1",
+        "COD_DEPEND": "A7110",
+        "COD_TRAMO": "022860010",
+        "COD_TIPO_D": "B",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "502973",
+        "CODIGO_POS": "50013",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4607221.7638,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 21082,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.855207468916274,
+          41.6235832063048
+        ]
+      },
+      "properties": {
+        "FID": 21082,
+        "NOMBRE": "MIRAFLORES-AGUJA KM. 345,6",
+        "COD_DEPEND": "A7111",
+        "COD_TRAMO": "022100010",
+        "COD_TIPO_D": "B",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "502973",
+        "CODIGO_POS": "50013",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4610206.3745,
+        "V_DESDE": 1
+      }
+    }
+  ]
+}

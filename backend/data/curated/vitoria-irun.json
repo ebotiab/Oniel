@@ -1163,16 +1163,82 @@
     "70806": {
       "exits": [
         "bif-altsasu"
+      ],
+      "via": [
+        {
+          "line": "enlace-altsasu-vitoria",
+          "node": "bif-altsasu"
+        },
+        {
+          "line": "pamplona-altsasu",
+          "node": "bif-km-231-5"
+        },
+        {
+          "line": "castejon-pamplona",
+          "node": "pamplona"
+        },
+        {
+          "line": "zaragoza-castejon-logrono",
+          "node": "castejon-de-ebro"
+        },
+        {
+          "line": "zaragoza-delicias-miraflores",
+          "node": "zaragoza-delicias"
+        }
       ]
     },
     "70807": {
       "exits": [
         "bif-altsasu"
+      ],
+      "via": [
+        {
+          "line": "enlace-altsasu-vitoria",
+          "node": "bif-altsasu"
+        },
+        {
+          "line": "pamplona-altsasu",
+          "node": "bif-km-231-5"
+        },
+        {
+          "line": "castejon-pamplona",
+          "node": "pamplona"
+        },
+        {
+          "line": "zaragoza-castejon-logrono",
+          "node": "castejon-de-ebro"
+        },
+        {
+          "line": "zaragoza-delicias-miraflores",
+          "node": "zaragoza-delicias"
+        }
       ]
     },
     "71100": {
       "exits": [
         "bif-altsasu"
+      ],
+      "via": [
+        {
+          "line": "enlace-altsasu-vitoria",
+          "node": "bif-altsasu"
+        },
+        {
+          "line": "pamplona-altsasu",
+          "node": "bif-km-231-5"
+        },
+        {
+          "line": "castejon-pamplona",
+          "node": "pamplona"
+        },
+        {
+          "line": "zaragoza-castejon-logrono",
+          "node": "castejon-de-ebro"
+        },
+        {
+          "line": "zaragoza-delicias-miraflores",
+          "node": "zaragoza-delicias"
+        }
       ]
     },
     "71801": {

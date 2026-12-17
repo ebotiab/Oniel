@@ -451,7 +451,12 @@ def validate_turns(spec_paths: Sequence[Path | ValidationLine], data_dir: Path) 
                 n.shared
                 or n.kind != "estacion"
                 or not isinstance(declared, dict)
-                or any(not isinstance(g, str) or not g.strip() for g in declared.values())
+                or any(
+                    not isinstance(g, str)
+                    or not g.strip()
+                    or g != " ".join(dict.fromkeys(g.split()))
+                    for g in declared.values()
+                )
                 or len(set(declared.values())) < 2
                 or not n.details.get("track_groups_source_id")
                 or not n.details.get("track_groups_checked_on")

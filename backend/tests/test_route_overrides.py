@@ -799,6 +799,8 @@ def test_validate_reports_the_rules_and_no_problems() -> None:
         "lleida-valls-sant-vicenc.json": {},
         "la-plana-reus.json": {},
         "reus-bif-vila-seca.json": {},
+        "zaragoza-delicias-miraflores.json": {},
+        "miraflores-caspe-reus.json": {},
         LINK_ALJUCEN_SPEC.name: {},
         LINK_MADRID_SPEC.name: {"principe-pio-atocha": 12},
     }

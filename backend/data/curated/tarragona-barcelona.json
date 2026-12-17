@@ -484,121 +484,373 @@
     "71307": {
       "exits": [
         "bif-vila-seca"
+      ],
+      "via": [
+        {
+          "line": "reus-bif-vila-seca",
+          "node": "bif-vila-seca"
+        },
+        {
+          "line": "miraflores-caspe-reus",
+          "node": "reus"
+        }
       ]
     },
     "71306": {
       "exits": [
         "bif-vila-seca"
+      ],
+      "via": [
+        {
+          "line": "reus-bif-vila-seca",
+          "node": "bif-vila-seca"
+        },
+        {
+          "line": "miraflores-caspe-reus",
+          "node": "reus"
+        }
       ]
     },
     "71305": {
       "exits": [
         "bif-vila-seca"
+      ],
+      "via": [
+        {
+          "line": "reus-bif-vila-seca",
+          "node": "bif-vila-seca"
+        },
+        {
+          "line": "miraflores-caspe-reus",
+          "node": "reus"
+        }
       ]
     },
     "71304": {
       "exits": [
         "bif-vila-seca"
+      ],
+      "via": [
+        {
+          "line": "reus-bif-vila-seca",
+          "node": "bif-vila-seca"
+        },
+        {
+          "line": "miraflores-caspe-reus",
+          "node": "reus"
+        }
       ]
     },
     "71303": {
       "exits": [
         "bif-vila-seca"
+      ],
+      "via": [
+        {
+          "line": "reus-bif-vila-seca",
+          "node": "bif-vila-seca"
+        },
+        {
+          "line": "miraflores-caspe-reus",
+          "node": "reus"
+        }
       ]
     },
     "71302": {
       "exits": [
         "bif-vila-seca"
+      ],
+      "via": [
+        {
+          "line": "reus-bif-vila-seca",
+          "node": "bif-vila-seca"
+        },
+        {
+          "line": "miraflores-caspe-reus",
+          "node": "reus"
+        }
       ]
     },
     "71300": {
       "exits": [
         "bif-vila-seca"
+      ],
+      "via": [
+        {
+          "line": "reus-bif-vila-seca",
+          "node": "bif-vila-seca"
+        },
+        {
+          "line": "miraflores-caspe-reus",
+          "node": "reus"
+        }
       ]
     },
     "71211": {
       "exits": [
         "bif-vila-seca"
+      ],
+      "via": [
+        {
+          "line": "reus-bif-vila-seca",
+          "node": "bif-vila-seca"
+        },
+        {
+          "line": "miraflores-caspe-reus",
+          "node": "reus"
+        }
       ]
     },
     "71210": {
       "exits": [
         "bif-vila-seca"
+      ],
+      "via": [
+        {
+          "line": "reus-bif-vila-seca",
+          "node": "bif-vila-seca"
+        },
+        {
+          "line": "miraflores-caspe-reus",
+          "node": "reus"
+        }
       ]
     },
     "71209": {
       "exits": [
         "bif-vila-seca"
+      ],
+      "via": [
+        {
+          "line": "reus-bif-vila-seca",
+          "node": "bif-vila-seca"
+        },
+        {
+          "line": "miraflores-caspe-reus",
+          "node": "reus"
+        }
       ]
     },
     "71208": {
       "exits": [
         "bif-vila-seca"
+      ],
+      "via": [
+        {
+          "line": "reus-bif-vila-seca",
+          "node": "bif-vila-seca"
+        },
+        {
+          "line": "miraflores-caspe-reus",
+          "node": "reus"
+        }
       ]
     },
     "71207": {
       "exits": [
         "bif-vila-seca"
+      ],
+      "via": [
+        {
+          "line": "reus-bif-vila-seca",
+          "node": "bif-vila-seca"
+        },
+        {
+          "line": "miraflores-caspe-reus",
+          "node": "reus"
+        }
       ]
     },
     "71206": {
       "exits": [
         "bif-vila-seca"
+      ],
+      "via": [
+        {
+          "line": "reus-bif-vila-seca",
+          "node": "bif-vila-seca"
+        },
+        {
+          "line": "miraflores-caspe-reus",
+          "node": "reus"
+        }
       ]
     },
     "71205": {
       "exits": [
         "bif-vila-seca"
+      ],
+      "via": [
+        {
+          "line": "reus-bif-vila-seca",
+          "node": "bif-vila-seca"
+        },
+        {
+          "line": "miraflores-caspe-reus",
+          "node": "reus"
+        }
       ]
     },
     "71204": {
       "exits": [
         "bif-vila-seca"
+      ],
+      "via": [
+        {
+          "line": "reus-bif-vila-seca",
+          "node": "bif-vila-seca"
+        },
+        {
+          "line": "miraflores-caspe-reus",
+          "node": "reus"
+        }
       ]
     },
     "71201": {
       "exits": [
         "bif-vila-seca"
+      ],
+      "via": [
+        {
+          "line": "reus-bif-vila-seca",
+          "node": "bif-vila-seca"
+        },
+        {
+          "line": "miraflores-caspe-reus",
+          "node": "reus"
+        }
       ]
     },
     "71200": {
       "exits": [
         "bif-vila-seca"
+      ],
+      "via": [
+        {
+          "line": "reus-bif-vila-seca",
+          "node": "bif-vila-seca"
+        },
+        {
+          "line": "miraflores-caspe-reus",
+          "node": "reus"
+        }
       ]
     },
     "71108": {
       "exits": [
         "bif-vila-seca"
+      ],
+      "via": [
+        {
+          "line": "reus-bif-vila-seca",
+          "node": "bif-vila-seca"
+        },
+        {
+          "line": "miraflores-caspe-reus",
+          "node": "reus"
+        }
       ]
     },
     "71105": {
       "exits": [
         "bif-vila-seca"
+      ],
+      "via": [
+        {
+          "line": "reus-bif-vila-seca",
+          "node": "bif-vila-seca"
+        },
+        {
+          "line": "miraflores-caspe-reus",
+          "node": "reus"
+        }
       ]
     },
     "71103": {
       "exits": [
         "bif-vila-seca"
+      ],
+      "via": [
+        {
+          "line": "reus-bif-vila-seca",
+          "node": "bif-vila-seca"
+        },
+        {
+          "line": "miraflores-caspe-reus",
+          "node": "reus"
+        }
       ]
     },
     "71100": {
       "exits": [
         "bif-vila-seca"
+      ],
+      "via": [
+        {
+          "line": "reus-bif-vila-seca",
+          "node": "bif-vila-seca"
+        },
+        {
+          "line": "miraflores-caspe-reus",
+          "node": "reus"
+        }
       ]
     },
     "70807": {
       "exits": [
         "bif-vila-seca"
+      ],
+      "via": [
+        {
+          "line": "reus-bif-vila-seca",
+          "node": "bif-vila-seca"
+        },
+        {
+          "line": "miraflores-caspe-reus",
+          "node": "reus"
+        },
+        {
+          "line": "zaragoza-delicias-miraflores",
+          "node": "zaragoza-miraflores"
+        }
       ]
     },
     "70806": {
       "exits": [
         "bif-vila-seca"
+      ],
+      "via": [
+        {
+          "line": "reus-bif-vila-seca",
+          "node": "bif-vila-seca"
+        },
+        {
+          "line": "miraflores-caspe-reus",
+          "node": "reus"
+        },
+        {
+          "line": "zaragoza-delicias-miraflores",
+          "node": "zaragoza-miraflores"
+        }
       ]
     },
     "04040": {
       "exits": [
         "bif-vila-seca"
+      ],
+      "via": [
+        {
+          "line": "reus-bif-vila-seca",
+          "node": "bif-vila-seca"
+        },
+        {
+          "line": "miraflores-caspe-reus",
+          "node": "reus"
+        },
+        {
+          "line": "zaragoza-delicias-miraflores",
+          "node": "zaragoza-miraflores"
+        }
       ]
     },
     "73101": {

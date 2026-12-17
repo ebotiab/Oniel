@@ -402,16 +402,46 @@
     "70806": {
       "exits": [
         "castejon-de-ebro"
+      ],
+      "via": [
+        {
+          "line": "zaragoza-castejon-logrono",
+          "node": "castejon-de-ebro"
+        },
+        {
+          "line": "zaragoza-delicias-miraflores",
+          "node": "zaragoza-delicias"
+        }
       ]
     },
     "70807": {
       "exits": [
         "castejon-de-ebro"
+      ],
+      "via": [
+        {
+          "line": "zaragoza-castejon-logrono",
+          "node": "castejon-de-ebro"
+        },
+        {
+          "line": "zaragoza-delicias-miraflores",
+          "node": "zaragoza-delicias"
+        }
       ]
     },
     "71100": {
       "exits": [
         "castejon-de-ebro"
+      ],
+      "via": [
+        {
+          "line": "zaragoza-castejon-logrono",
+          "node": "castejon-de-ebro"
+        },
+        {
+          "line": "zaragoza-delicias-miraflores",
+          "node": "zaragoza-delicias"
+        }
       ]
     },
     "60000": {

@@ -374,6 +374,8 @@ def test_snapshot_alternatives_add_up_with_the_counts_of_each_line(
         "lleida-valls-sant-vicenc",
         "la-plana-reus",
         "reus-bif-vila-seca",
+        "zaragoza-delicias-miraflores",
+        "miraflores-caspe-reus",
     ]
     coverage = _read("coverage.json")
     assert str(exported.date) == coverage["reference_date"]
@@ -486,7 +488,9 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     # En Glòries los dos tramos del ramal de Estació de França quedan sin desvío.
     # Un único acceso a Joaquín Sorolla. El enlace de Jesús es de vía única
     # y los AVE que pasan por allí paran en la terminal antes o después.
-    assert (len(none), len(without)) == (202, 384)
+    # Los dos haces de Delicias no comunican por Portillo. El acceso desde
+    # la vía de Casetas sí admite trenes que pasan por el cambiador.
+    assert (len(none), len(without)) == (202, 397)
     for section in (
         f"{JAEN}:espeluy:mengibar-artichuela",
         f"{JAEN}:mengibar-artichuela:jaen",

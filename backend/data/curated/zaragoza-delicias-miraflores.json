@@ -1,0 +1,1259 @@
+{
+  "line": {
+    "id": "zaragoza-delicias-miraflores",
+    "name": "Línea convencional Zaragoza-Delicias – Zaragoza-Miraflores",
+    "short_name": "200",
+    "sort_order": 76,
+    "zone": "aragon-navarra-rioja",
+    "mode": "ferrocarril",
+    "infrastructure_manager": "adif",
+    "gauge_mm": 1668,
+    "electrification": "3 kV CC",
+    "max_speed_kmh": 110,
+    "tracks": 1,
+    "pk_origin_km": 339.4,
+    "reference_length_km": 4.974,
+    "status": "disponible",
+    "verification_source_id": "adif-declaracion-red-2026-mapas",
+    "description": "Los regionales cruzan Zaragoza de oeste a este por el túnel que une Delicias y Miraflores. Entre las dos estaciones paran en Portillo y Goya. En Miraflores se separan las líneas de Caspe y de Tardienta.\n\nAlgunos trenes que llegan a Delicias desde Navarra o La Rioja terminan en Miraflores. Este tramo de ancho ibérico lo comparten con Cercanías. Aquí se pueden consultar los horarios de los regionales.",
+    "geometry_source": {
+      "source_id": "adif-tramos-v68",
+      "parts": [
+        {
+          "adif_sections": [
+            "022000270"
+          ],
+          "from": [
+            -0.9107285,
+            41.6587764
+          ],
+          "source_id": "adif-tramos-v68",
+          "to": [
+            -0.8668278,
+            41.6323964
+          ],
+          "trim": true,
+          "file": "raw/adif/tramos_2026-12-16.geojson.gz"
+        }
+      ]
+    }
+  },
+  "operators": [
+    {
+      "id": "adif",
+      "name": "Adif / Adif Alta Velocidad",
+      "role": "administrador_infraestructura",
+      "source_id": "adif-mapa-red"
+    },
+    {
+      "id": "renfe",
+      "name": "Renfe Viajeros",
+      "role": "operador",
+      "source_id": "renfe-gtfs-av-ld-md"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "zaragoza-delicias",
+      "name": "Zaragoza-Delicias",
+      "kind": "estacion",
+      "position": {
+        "lon": -0.9113881,
+        "lat": 41.6585732
+      },
+      "shared": true,
+      "anchor_geometry": true
+    },
+    {
+      "id": "zaragoza-portillo",
+      "name": "Zaragoza-Portillo",
+      "kind": "estacion",
+      "adif_code": "70806",
+      "position": {
+        "lon": -0.89590964,
+        "lat": 41.65276161
+      },
+      "source_id": "adif-dependencias-caspe",
+      "description": "Primera parada de los regionales desde Delicias hacia Miraflores. Los trenes de Caspe la utilizan en los dos sentidos."
+    },
+    {
+      "id": "zaragoza-goya",
+      "name": "Zaragoza-Goya",
+      "kind": "estacion",
+      "adif_code": "70807",
+      "position": {
+        "lon": -0.89115114,
+        "lat": 41.64390653
+      },
+      "source_id": "adif-dependencias-caspe",
+      "description": "Entre Portillo y Miraflores. Paran tanto los regionales que cruzan la ciudad como los que terminan en Miraflores."
+    },
+    {
+      "id": "zaragoza-miraflores",
+      "name": "Zaragoza-Miraflores",
+      "kind": "estacion",
+      "adif_code": "71100",
+      "position": {
+        "lon": -0.8668278,
+        "lat": 41.6323964
+      },
+      "source_id": "adif-tramos-v68",
+      "description": "Al este de Zaragoza se separan dos itinerarios. Uno se dirige a Caspe por la línea de La Cartuja y el otro a Tardienta, donde se puede seguir hacia Huesca o Lleida.",
+      "reference_pk_km": 344.3
+    }
+  ],
+  "connections": [],
+  "attribute_sections": [
+    {
+      "attribute": "tracks",
+      "from_node": "zaragoza-delicias",
+      "to_node": "zaragoza-miraflores",
+      "value": 1,
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-17",
+      "note": "La tramificación V68 identifica vía única de ancho ibérico."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "zaragoza-delicias",
+      "to_node": "zaragoza-miraflores",
+      "value": 110,
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Mapa 3. Máxima de 110 km/h en la línea 200."
+    },
+    {
+      "attribute": "proteccion_tren",
+      "from_node": "zaragoza-delicias",
+      "to_node": "zaragoza-miraflores",
+      "value": "asfa",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Mapa 4. ASFA en la línea convencional."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "zaragoza-delicias",
+      "to_node": "zaragoza-miraflores",
+      "value": "bau",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Mapa 4. Bloqueo automático de vía única."
+    },
+    {
+      "attribute": "mando",
+      "from_node": "zaragoza-delicias",
+      "to_node": "zaragoza-miraflores",
+      "value": "ctc",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Mapa 4. El bloqueo lleva la indicación ctc."
+    }
+  ],
+  "corridor_filter": {
+    "description": "Se exige el paso por Portillo o Goya y al menos dos paradas en la línea convencional. Los trenes de alta velocidad que salen de Delicias hacia Barcelona o Huesca no paran en esos apeaderos.",
+    "min_node_stops": 2,
+    "any_of_stop_ids": [
+      "70806",
+      "70807"
+    ]
+  },
+  "stop_mappings": {
+    "04040": {
+      "node": "zaragoza-delicias"
+    },
+    "70806": {
+      "node": "zaragoza-portillo"
+    },
+    "70807": {
+      "node": "zaragoza-goya"
+    },
+    "71100": {
+      "node": "zaragoza-miraflores"
+    },
+    "11200": {
+      "exits": [
+        "zaragoza-delicias"
+      ],
+      "via": [
+        {
+          "line": "zaragoza-castejon-logrono",
+          "node": "zaragoza-delicias"
+        },
+        {
+          "line": "castejon-pamplona",
+          "node": "castejon-de-ebro"
+        },
+        {
+          "line": "pamplona-altsasu",
+          "node": "pamplona"
+        },
+        {
+          "line": "enlace-altsasu-vitoria",
+          "node": "bif-km-231-5"
+        },
+        {
+          "line": "vitoria-irun",
+          "node": "bif-altsasu"
+        },
+        {
+          "line": "burgos-miranda-vitoria",
+          "node": "vitoria-gasteiz"
+        }
+      ]
+    },
+    "11203": {
+      "exits": [
+        "zaragoza-delicias"
+      ],
+      "via": [
+        {
+          "line": "zaragoza-castejon-logrono",
+          "node": "zaragoza-delicias"
+        },
+        {
+          "line": "castejon-pamplona",
+          "node": "castejon-de-ebro"
+        },
+        {
+          "line": "pamplona-altsasu",
+          "node": "pamplona"
+        },
+        {
+          "line": "enlace-altsasu-vitoria",
+          "node": "bif-km-231-5"
+        },
+        {
+          "line": "vitoria-irun",
+          "node": "bif-altsasu"
+        },
+        {
+          "line": "burgos-miranda-vitoria",
+          "node": "vitoria-gasteiz"
+        }
+      ]
+    },
+    "11204": {
+      "exits": [
+        "zaragoza-delicias"
+      ],
+      "via": [
+        {
+          "line": "zaragoza-castejon-logrono",
+          "node": "zaragoza-delicias"
+        },
+        {
+          "line": "castejon-pamplona",
+          "node": "castejon-de-ebro"
+        },
+        {
+          "line": "pamplona-altsasu",
+          "node": "pamplona"
+        },
+        {
+          "line": "enlace-altsasu-vitoria",
+          "node": "bif-km-231-5"
+        },
+        {
+          "line": "vitoria-irun",
+          "node": "bif-altsasu"
+        },
+        {
+          "line": "burgos-miranda-vitoria",
+          "node": "vitoria-gasteiz"
+        }
+      ]
+    },
+    "11205": {
+      "exits": [
+        "zaragoza-delicias"
+      ],
+      "via": [
+        {
+          "line": "zaragoza-castejon-logrono",
+          "node": "zaragoza-delicias"
+        },
+        {
+          "line": "castejon-pamplona",
+          "node": "castejon-de-ebro"
+        },
+        {
+          "line": "pamplona-altsasu",
+          "node": "pamplona"
+        },
+        {
+          "line": "enlace-altsasu-vitoria",
+          "node": "bif-km-231-5"
+        },
+        {
+          "line": "vitoria-irun",
+          "node": "bif-altsasu"
+        },
+        {
+          "line": "burgos-miranda-vitoria",
+          "node": "vitoria-gasteiz"
+        }
+      ]
+    },
+    "11208": {
+      "exits": [
+        "zaragoza-delicias"
+      ],
+      "via": [
+        {
+          "line": "zaragoza-castejon-logrono",
+          "node": "zaragoza-delicias"
+        },
+        {
+          "line": "castejon-pamplona",
+          "node": "castejon-de-ebro"
+        },
+        {
+          "line": "pamplona-altsasu",
+          "node": "pamplona"
+        },
+        {
+          "line": "enlace-altsasu-vitoria",
+          "node": "bif-km-231-5"
+        },
+        {
+          "line": "vitoria-irun",
+          "node": "bif-altsasu"
+        }
+      ]
+    },
+    "11210": {
+      "exits": [
+        "zaragoza-delicias"
+      ],
+      "via": [
+        {
+          "line": "zaragoza-castejon-logrono",
+          "node": "zaragoza-delicias"
+        },
+        {
+          "line": "castejon-pamplona",
+          "node": "castejon-de-ebro"
+        },
+        {
+          "line": "pamplona-altsasu",
+          "node": "pamplona"
+        },
+        {
+          "line": "enlace-altsasu-vitoria",
+          "node": "bif-km-231-5"
+        },
+        {
+          "line": "vitoria-irun",
+          "node": "bif-altsasu"
+        }
+      ]
+    },
+    "11212": {
+      "exits": [
+        "zaragoza-delicias"
+      ],
+      "via": [
+        {
+          "line": "zaragoza-castejon-logrono",
+          "node": "zaragoza-delicias"
+        },
+        {
+          "line": "castejon-pamplona",
+          "node": "castejon-de-ebro"
+        },
+        {
+          "line": "pamplona-altsasu",
+          "node": "pamplona"
+        },
+        {
+          "line": "enlace-altsasu-vitoria",
+          "node": "bif-km-231-5"
+        },
+        {
+          "line": "vitoria-irun",
+          "node": "bif-altsasu"
+        }
+      ]
+    },
+    "11213": {
+      "exits": [
+        "zaragoza-delicias"
+      ],
+      "via": [
+        {
+          "line": "zaragoza-castejon-logrono",
+          "node": "zaragoza-delicias"
+        },
+        {
+          "line": "castejon-pamplona",
+          "node": "castejon-de-ebro"
+        },
+        {
+          "line": "pamplona-altsasu",
+          "node": "pamplona"
+        },
+        {
+          "line": "enlace-altsasu-vitoria",
+          "node": "bif-km-231-5"
+        },
+        {
+          "line": "vitoria-irun",
+          "node": "bif-altsasu"
+        }
+      ]
+    },
+    "70800": {
+      "exits": [
+        "zaragoza-delicias"
+      ],
+      "via": [
+        {
+          "line": "zaragoza-castejon-logrono",
+          "node": "zaragoza-delicias"
+        }
+      ]
+    },
+    "70801": {
+      "exits": [
+        "zaragoza-delicias"
+      ],
+      "via": [
+        {
+          "line": "zaragoza-castejon-logrono",
+          "node": "zaragoza-delicias"
+        }
+      ]
+    },
+    "74200": {
+      "exits": [
+        "zaragoza-miraflores"
+      ]
+    },
+    "74204": {
+      "exits": [
+        "zaragoza-miraflores"
+      ]
+    },
+    "74206": {
+      "exits": [
+        "zaragoza-miraflores"
+      ]
+    },
+    "74207": {
+      "exits": [
+        "zaragoza-miraflores"
+      ]
+    },
+    "74208": {
+      "exits": [
+        "zaragoza-miraflores"
+      ]
+    },
+    "74209": {
+      "exits": [
+        "zaragoza-miraflores"
+      ]
+    },
+    "74211": {
+      "exits": [
+        "zaragoza-miraflores"
+      ]
+    },
+    "74213": {
+      "exits": [
+        "zaragoza-miraflores"
+      ]
+    },
+    "74214": {
+      "exits": [
+        "zaragoza-miraflores"
+      ]
+    },
+    "74216": {
+      "exits": [
+        "zaragoza-miraflores"
+      ]
+    },
+    "74217": {
+      "exits": [
+        "zaragoza-miraflores"
+      ]
+    },
+    "78005": {
+      "exits": [
+        "zaragoza-miraflores"
+      ]
+    },
+    "78200": {
+      "exits": [
+        "zaragoza-miraflores"
+      ]
+    },
+    "78201": {
+      "exits": [
+        "zaragoza-miraflores"
+      ]
+    },
+    "78203": {
+      "exits": [
+        "zaragoza-miraflores"
+      ]
+    },
+    "78301": {
+      "exits": [
+        "zaragoza-miraflores"
+      ]
+    },
+    "78302": {
+      "exits": [
+        "zaragoza-miraflores"
+      ]
+    },
+    "78400": {
+      "exits": [
+        "zaragoza-miraflores"
+      ]
+    },
+    "80001": {
+      "exits": [
+        "zaragoza-delicias"
+      ],
+      "via": [
+        {
+          "line": "zaragoza-castejon-logrono",
+          "node": "zaragoza-delicias"
+        },
+        {
+          "line": "castejon-pamplona",
+          "node": "castejon-de-ebro"
+        },
+        {
+          "line": "pamplona-altsasu",
+          "node": "pamplona"
+        }
+      ]
+    },
+    "80003": {
+      "exits": [
+        "zaragoza-delicias"
+      ],
+      "via": [
+        {
+          "line": "zaragoza-castejon-logrono",
+          "node": "zaragoza-delicias"
+        },
+        {
+          "line": "castejon-pamplona",
+          "node": "castejon-de-ebro"
+        },
+        {
+          "line": "pamplona-altsasu",
+          "node": "pamplona"
+        }
+      ]
+    },
+    "80005": {
+      "exits": [
+        "zaragoza-delicias"
+      ],
+      "via": [
+        {
+          "line": "zaragoza-castejon-logrono",
+          "node": "zaragoza-delicias"
+        },
+        {
+          "line": "castejon-pamplona",
+          "node": "castejon-de-ebro"
+        },
+        {
+          "line": "pamplona-altsasu",
+          "node": "pamplona"
+        }
+      ]
+    },
+    "80100": {
+      "exits": [
+        "zaragoza-delicias"
+      ],
+      "via": [
+        {
+          "line": "zaragoza-castejon-logrono",
+          "node": "zaragoza-delicias"
+        },
+        {
+          "line": "castejon-pamplona",
+          "node": "castejon-de-ebro"
+        }
+      ]
+    },
+    "80108": {
+      "exits": [
+        "zaragoza-delicias"
+      ],
+      "via": [
+        {
+          "line": "zaragoza-castejon-logrono",
+          "node": "zaragoza-delicias"
+        },
+        {
+          "line": "castejon-pamplona",
+          "node": "castejon-de-ebro"
+        }
+      ]
+    },
+    "80109": {
+      "exits": [
+        "zaragoza-delicias"
+      ],
+      "via": [
+        {
+          "line": "zaragoza-castejon-logrono",
+          "node": "zaragoza-delicias"
+        },
+        {
+          "line": "castejon-pamplona",
+          "node": "castejon-de-ebro"
+        }
+      ]
+    },
+    "80114": {
+      "exits": [
+        "zaragoza-delicias"
+      ],
+      "via": [
+        {
+          "line": "zaragoza-castejon-logrono",
+          "node": "zaragoza-delicias"
+        },
+        {
+          "line": "castejon-pamplona",
+          "node": "castejon-de-ebro"
+        }
+      ]
+    },
+    "80115": {
+      "exits": [
+        "zaragoza-delicias"
+      ],
+      "via": [
+        {
+          "line": "zaragoza-castejon-logrono",
+          "node": "zaragoza-delicias"
+        },
+        {
+          "line": "castejon-pamplona",
+          "node": "castejon-de-ebro"
+        }
+      ]
+    },
+    "81100": {
+      "exits": [
+        "zaragoza-delicias"
+      ],
+      "via": [
+        {
+          "line": "zaragoza-castejon-logrono",
+          "node": "zaragoza-delicias"
+        }
+      ]
+    },
+    "81102": {
+      "exits": [
+        "zaragoza-delicias"
+      ],
+      "via": [
+        {
+          "line": "zaragoza-castejon-logrono",
+          "node": "zaragoza-delicias"
+        }
+      ]
+    },
+    "81105": {
+      "exits": [
+        "zaragoza-delicias"
+      ],
+      "via": [
+        {
+          "line": "zaragoza-castejon-logrono",
+          "node": "zaragoza-delicias"
+        }
+      ]
+    },
+    "81106": {
+      "exits": [
+        "zaragoza-delicias"
+      ],
+      "via": [
+        {
+          "line": "zaragoza-castejon-logrono",
+          "node": "zaragoza-delicias"
+        }
+      ]
+    },
+    "81108": {
+      "exits": [
+        "zaragoza-delicias"
+      ],
+      "via": [
+        {
+          "line": "zaragoza-castejon-logrono",
+          "node": "zaragoza-delicias"
+        }
+      ]
+    },
+    "81109": {
+      "exits": [
+        "zaragoza-delicias"
+      ],
+      "via": [
+        {
+          "line": "zaragoza-castejon-logrono",
+          "node": "zaragoza-delicias"
+        }
+      ]
+    },
+    "81110": {
+      "exits": [
+        "zaragoza-delicias"
+      ],
+      "via": [
+        {
+          "line": "zaragoza-castejon-logrono",
+          "node": "zaragoza-delicias"
+        }
+      ]
+    },
+    "81200": {
+      "exits": [
+        "zaragoza-delicias"
+      ],
+      "via": [
+        {
+          "line": "zaragoza-castejon-logrono",
+          "node": "zaragoza-delicias"
+        }
+      ]
+    },
+    "81202": {
+      "exits": [
+        "zaragoza-delicias"
+      ],
+      "via": [
+        {
+          "line": "zaragoza-castejon-logrono",
+          "node": "zaragoza-delicias"
+        }
+      ]
+    },
+    "81203": {
+      "exits": [
+        "zaragoza-delicias"
+      ],
+      "via": [
+        {
+          "line": "zaragoza-castejon-logrono",
+          "node": "zaragoza-delicias"
+        }
+      ]
+    },
+    "81205": {
+      "exits": [
+        "zaragoza-delicias"
+      ],
+      "via": [
+        {
+          "line": "zaragoza-castejon-logrono",
+          "node": "zaragoza-delicias"
+        }
+      ]
+    },
+    "81206": {
+      "exits": [
+        "zaragoza-delicias"
+      ],
+      "via": [
+        {
+          "line": "zaragoza-castejon-logrono",
+          "node": "zaragoza-delicias"
+        }
+      ]
+    },
+    "81207": {
+      "exits": [
+        "zaragoza-delicias"
+      ],
+      "via": [
+        {
+          "line": "zaragoza-castejon-logrono",
+          "node": "zaragoza-delicias"
+        }
+      ]
+    },
+    "81208": {
+      "exits": [
+        "zaragoza-delicias"
+      ],
+      "via": [
+        {
+          "line": "zaragoza-castejon-logrono",
+          "node": "zaragoza-delicias"
+        }
+      ]
+    },
+    "81209": {
+      "exits": [
+        "zaragoza-delicias"
+      ],
+      "via": [
+        {
+          "line": "zaragoza-castejon-logrono",
+          "node": "zaragoza-delicias"
+        }
+      ]
+    },
+    "81210": {
+      "exits": [
+        "zaragoza-delicias"
+      ],
+      "via": [
+        {
+          "line": "zaragoza-castejon-logrono",
+          "node": "zaragoza-delicias"
+        }
+      ]
+    },
+    "71101": {
+      "exits": [
+        "zaragoza-miraflores"
+      ],
+      "via": [
+        {
+          "line": "miraflores-caspe-reus",
+          "node": "zaragoza-miraflores"
+        }
+      ]
+    },
+    "71103": {
+      "exits": [
+        "zaragoza-miraflores"
+      ],
+      "via": [
+        {
+          "line": "miraflores-caspe-reus",
+          "node": "zaragoza-miraflores"
+        }
+      ]
+    },
+    "71105": {
+      "exits": [
+        "zaragoza-miraflores"
+      ],
+      "via": [
+        {
+          "line": "miraflores-caspe-reus",
+          "node": "zaragoza-miraflores"
+        }
+      ]
+    },
+    "71108": {
+      "exits": [
+        "zaragoza-miraflores"
+      ],
+      "via": [
+        {
+          "line": "miraflores-caspe-reus",
+          "node": "zaragoza-miraflores"
+        }
+      ]
+    },
+    "71200": {
+      "exits": [
+        "zaragoza-miraflores"
+      ],
+      "via": [
+        {
+          "line": "miraflores-caspe-reus",
+          "node": "zaragoza-miraflores"
+        }
+      ]
+    },
+    "71201": {
+      "exits": [
+        "zaragoza-miraflores"
+      ],
+      "via": [
+        {
+          "line": "miraflores-caspe-reus",
+          "node": "zaragoza-miraflores"
+        }
+      ]
+    },
+    "71202": {
+      "exits": [
+        "zaragoza-miraflores"
+      ],
+      "via": [
+        {
+          "line": "miraflores-caspe-reus",
+          "node": "zaragoza-miraflores"
+        }
+      ]
+    },
+    "71204": {
+      "exits": [
+        "zaragoza-miraflores"
+      ],
+      "via": [
+        {
+          "line": "miraflores-caspe-reus",
+          "node": "zaragoza-miraflores"
+        }
+      ]
+    },
+    "71205": {
+      "exits": [
+        "zaragoza-miraflores"
+      ],
+      "via": [
+        {
+          "line": "miraflores-caspe-reus",
+          "node": "zaragoza-miraflores"
+        }
+      ]
+    },
+    "71206": {
+      "exits": [
+        "zaragoza-miraflores"
+      ],
+      "via": [
+        {
+          "line": "miraflores-caspe-reus",
+          "node": "zaragoza-miraflores"
+        }
+      ]
+    },
+    "71207": {
+      "exits": [
+        "zaragoza-miraflores"
+      ],
+      "via": [
+        {
+          "line": "miraflores-caspe-reus",
+          "node": "zaragoza-miraflores"
+        }
+      ]
+    },
+    "71208": {
+      "exits": [
+        "zaragoza-miraflores"
+      ],
+      "via": [
+        {
+          "line": "miraflores-caspe-reus",
+          "node": "zaragoza-miraflores"
+        }
+      ]
+    },
+    "71209": {
+      "exits": [
+        "zaragoza-miraflores"
+      ],
+      "via": [
+        {
+          "line": "miraflores-caspe-reus",
+          "node": "zaragoza-miraflores"
+        }
+      ]
+    },
+    "71210": {
+      "exits": [
+        "zaragoza-miraflores"
+      ],
+      "via": [
+        {
+          "line": "miraflores-caspe-reus",
+          "node": "zaragoza-miraflores"
+        }
+      ]
+    },
+    "71211": {
+      "exits": [
+        "zaragoza-miraflores"
+      ],
+      "via": [
+        {
+          "line": "miraflores-caspe-reus",
+          "node": "zaragoza-miraflores"
+        }
+      ]
+    },
+    "71300": {
+      "exits": [
+        "zaragoza-miraflores"
+      ],
+      "via": [
+        {
+          "line": "miraflores-caspe-reus",
+          "node": "zaragoza-miraflores"
+        }
+      ]
+    },
+    "71302": {
+      "exits": [
+        "zaragoza-miraflores"
+      ],
+      "via": [
+        {
+          "line": "miraflores-caspe-reus",
+          "node": "zaragoza-miraflores"
+        }
+      ]
+    },
+    "71303": {
+      "exits": [
+        "zaragoza-miraflores"
+      ],
+      "via": [
+        {
+          "line": "miraflores-caspe-reus",
+          "node": "zaragoza-miraflores"
+        }
+      ]
+    },
+    "71304": {
+      "exits": [
+        "zaragoza-miraflores"
+      ],
+      "via": [
+        {
+          "line": "miraflores-caspe-reus",
+          "node": "zaragoza-miraflores"
+        }
+      ]
+    },
+    "71305": {
+      "exits": [
+        "zaragoza-miraflores"
+      ],
+      "via": [
+        {
+          "line": "miraflores-caspe-reus",
+          "node": "zaragoza-miraflores"
+        }
+      ]
+    },
+    "71306": {
+      "exits": [
+        "zaragoza-miraflores"
+      ],
+      "via": [
+        {
+          "line": "miraflores-caspe-reus",
+          "node": "zaragoza-miraflores"
+        }
+      ]
+    },
+    "71307": {
+      "exits": [
+        "zaragoza-miraflores"
+      ],
+      "via": [
+        {
+          "line": "miraflores-caspe-reus",
+          "node": "zaragoza-miraflores"
+        }
+      ]
+    },
+    "71400": {
+      "exits": [
+        "zaragoza-miraflores"
+      ],
+      "via": [
+        {
+          "line": "miraflores-caspe-reus",
+          "node": "zaragoza-miraflores"
+        }
+      ]
+    },
+    "71401": {
+      "exits": [
+        "zaragoza-miraflores"
+      ],
+      "via": [
+        {
+          "line": "miraflores-caspe-reus",
+          "node": "zaragoza-miraflores"
+        },
+        {
+          "line": "reus-bif-vila-seca",
+          "node": "reus"
+        },
+        {
+          "line": "tarragona-barcelona",
+          "node": "bif-vila-seca"
+        }
+      ]
+    },
+    "71500": {
+      "exits": [
+        "zaragoza-miraflores"
+      ],
+      "via": [
+        {
+          "line": "miraflores-caspe-reus",
+          "node": "zaragoza-miraflores"
+        },
+        {
+          "line": "reus-bif-vila-seca",
+          "node": "reus"
+        },
+        {
+          "line": "tarragona-barcelona",
+          "node": "bif-vila-seca"
+        }
+      ]
+    },
+    "71502": {
+      "exits": [
+        "zaragoza-miraflores"
+      ],
+      "via": [
+        {
+          "line": "miraflores-caspe-reus",
+          "node": "zaragoza-miraflores"
+        },
+        {
+          "line": "reus-bif-vila-seca",
+          "node": "reus"
+        },
+        {
+          "line": "tarragona-barcelona",
+          "node": "bif-vila-seca"
+        }
+      ]
+    },
+    "71503": {
+      "exits": [
+        "zaragoza-miraflores"
+      ],
+      "via": [
+        {
+          "line": "miraflores-caspe-reus",
+          "node": "zaragoza-miraflores"
+        },
+        {
+          "line": "reus-bif-vila-seca",
+          "node": "reus"
+        },
+        {
+          "line": "tarragona-barcelona",
+          "node": "bif-vila-seca"
+        }
+      ]
+    },
+    "71600": {
+      "exits": [
+        "zaragoza-miraflores"
+      ],
+      "via": [
+        {
+          "line": "miraflores-caspe-reus",
+          "node": "zaragoza-miraflores"
+        },
+        {
+          "line": "reus-bif-vila-seca",
+          "node": "reus"
+        },
+        {
+          "line": "tarragona-barcelona",
+          "node": "bif-vila-seca"
+        }
+      ]
+    },
+    "71700": {
+      "exits": [
+        "zaragoza-miraflores"
+      ],
+      "via": [
+        {
+          "line": "miraflores-caspe-reus",
+          "node": "zaragoza-miraflores"
+        },
+        {
+          "line": "reus-bif-vila-seca",
+          "node": "reus"
+        },
+        {
+          "line": "tarragona-barcelona",
+          "node": "bif-vila-seca"
+        }
+      ]
+    },
+    "71801": {
+      "exits": [
+        "zaragoza-miraflores"
+      ],
+      "via": [
+        {
+          "line": "miraflores-caspe-reus",
+          "node": "zaragoza-miraflores"
+        },
+        {
+          "line": "reus-bif-vila-seca",
+          "node": "reus"
+        },
+        {
+          "line": "tarragona-barcelona",
+          "node": "bif-vila-seca"
+        }
+      ]
+    },
+    "71802": {
+      "exits": [
+        "zaragoza-miraflores"
+      ],
+      "via": [
+        {
+          "line": "miraflores-caspe-reus",
+          "node": "zaragoza-miraflores"
+        },
+        {
+          "line": "reus-bif-vila-seca",
+          "node": "reus"
+        },
+        {
+          "line": "tarragona-barcelona",
+          "node": "bif-vila-seca"
+        },
+        {
+          "line": "barcelona-sants-franca",
+          "node": "barcelona-sants"
+        }
+      ]
+    },
+    "79400": {
+      "exits": [
+        "zaragoza-miraflores"
+      ],
+      "via": [
+        {
+          "line": "miraflores-caspe-reus",
+          "node": "zaragoza-miraflores"
+        },
+        {
+          "line": "reus-bif-vila-seca",
+          "node": "reus"
+        },
+        {
+          "line": "tarragona-barcelona",
+          "node": "bif-vila-seca"
+        },
+        {
+          "line": "barcelona-sants-franca",
+          "node": "barcelona-sants"
+        }
+      ]
+    }
+  }
+}

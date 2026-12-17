@@ -267,7 +267,12 @@ function mustReverse(graph: Graph, node: string, previous: Edge, edge: Edge): bo
 /** Al cambiar de lado del triángulo solo cabe la inversión declarada entre los dos brazos. */
 function linkTurn(graph: Graph, node: string, previous: Edge, edge: Edge): 'blocked' | 'reversal' | null {
   const groups = graph.nodes.get(node)?.trackGroups
-  if (groups && previous.line_id && edge.line_id && groups[previous.line_id] !== groups[edge.line_id]) return 'blocked'
+  if (groups && previous.line_id && edge.line_id) {
+    // Solo se puede pasar de un brazo al otro si comparten al menos un grupo de vías.
+    const before = groups[previous.line_id] ?? ''
+    const after = groups[edge.line_id] ?? ''
+    if (before !== after && !before.split(/\s+/).some((k) => after.split(/\s+/).includes(k))) return 'blocked'
+  }
   const first = graph.linkSides.get(previous.id)
   const second = graph.linkSides.get(edge.id)
   if (!first || !second) return null

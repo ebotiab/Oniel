@@ -100,6 +100,8 @@ class Settings(BaseSettings):
         "lleida-valls-sant-vicenc",
         "la-plana-reus",
         "reus-bif-vila-seca",
+        "zaragoza-delicias-miraflores",
+        "miraflores-caspe-reus",
     ]
 
 
