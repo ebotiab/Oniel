@@ -1411,16 +1411,58 @@
     "15004": {
       "exits": [
         "valladolid-campo-grande"
+      ],
+      "via": [
+        {
+          "line": "valladolid-burgos",
+          "node": "valladolid-campo-grande"
+        },
+        {
+          "line": "venta-de-banos-palencia",
+          "node": "venta-de-banos"
+        },
+        {
+          "line": "palencia-leon",
+          "node": "palencia"
+        }
       ]
     },
     "15007": {
       "exits": [
         "valladolid-campo-grande"
+      ],
+      "via": [
+        {
+          "line": "valladolid-burgos",
+          "node": "valladolid-campo-grande"
+        },
+        {
+          "line": "venta-de-banos-palencia",
+          "node": "venta-de-banos"
+        },
+        {
+          "line": "palencia-leon",
+          "node": "palencia"
+        }
       ]
     },
     "15009": {
       "exits": [
         "valladolid-campo-grande"
+      ],
+      "via": [
+        {
+          "line": "valladolid-burgos",
+          "node": "valladolid-campo-grande"
+        },
+        {
+          "line": "venta-de-banos-palencia",
+          "node": "venta-de-banos"
+        },
+        {
+          "line": "palencia-leon",
+          "node": "palencia"
+        }
       ]
     },
     "80100": {
@@ -1456,6 +1498,20 @@
     "15100": {
       "exits": [
         "valladolid-campo-grande"
+      ],
+      "via": [
+        {
+          "line": "valladolid-burgos",
+          "node": "valladolid-campo-grande"
+        },
+        {
+          "line": "venta-de-banos-palencia",
+          "node": "venta-de-banos"
+        },
+        {
+          "line": "palencia-leon",
+          "node": "palencia"
+        }
       ]
     },
     "11014": {

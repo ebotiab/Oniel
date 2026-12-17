@@ -298,6 +298,7 @@ def test_graph_joins_the_lines_at_their_shared_nodes(graph: Graph, network: Red)
             + 14  # Villalba a Segovia por Cercedilla
             + 6  # Torralba a Soria
             + 17  # Valladolid a Burgos y las dos entradas de Palencia
+            + 18  # Palencia a León por Sahagún
             + 35  # Guadalajara a Casetas por el valle del Jalón
             + 6  # Chamartín a Guadalajara por la vía de contorno
         )
@@ -844,8 +845,16 @@ def test_tardienta_solo_comparte_el_tramo_de_tres_carriles(graph: Graph) -> None
 
 def test_oviedo_and_gijon_are_reached_from_madrid(graph: Graph) -> None:
     """El camino a Asturias: de Madrid-Chamartín a Valladolid, de allí a León y, desde León, por
-    la línea de Oviedo y Gijón. La vía antigua del puerto de Pajares no está cargada; hasta
-    Valladolid hay otro camino, por la línea convencional de Ávila."""
+    la línea de Oviedo y Gijón. Los itinerarios convencionales por Ávila y Sahagún se
+    unen en Madrid. En Asturias solo está cargada la variante de Pajares."""
+    avila = [
+        "madrid-avila-valladolid",
+        "valladolid-burgos",
+        "venta-de-banos-palencia",
+        "palencia-leon",
+        "leon-oviedo-gijon",
+    ]
+    pasillo = ["enlace-atocha-chamartin", "enlace-pasillo-verde", *avila]
     lines = ["lav-madrid-valladolid", "lav-valladolid-leon", "leon-oviedo-gijon"]
     to_oviedo = find_routes(graph, "madrid-chamartin", "oviedo")
     assert [
@@ -854,6 +863,8 @@ def test_oviedo_and_gijon_are_reached_from_madrid(graph: Graph) -> None:
         if "medina-del-campo-salamanca" not in r.line_ids
     ] == [
         (445.5, 118, lines),
+        (521.8, None, avila),
+        (536.1, None, pasillo),
     ]
     to_gijon = find_routes(graph, "madrid-chamartin", "gijon-sanz-crespo")
     assert [
@@ -862,6 +873,8 @@ def test_oviedo_and_gijon_are_reached_from_madrid(graph: Graph) -> None:
         if "medina-del-campo-salamanca" not in r.line_ids
     ] == [
         (477.1, 134, lines),
+        (553.4, None, avila),
+        (567.7, None, pasillo),
     ]
     assert [(leg.from_node_id, leg.to_node_id) for leg in to_gijon[0].legs] == [
         ("madrid-chamartin", "valladolid-campo-grande"),
@@ -870,7 +883,7 @@ def test_oviedo_and_gijon_are_reached_from_madrid(graph: Graph) -> None:
     ]
     from_leon = find_routes(graph, "leon", "oviedo")
     assert [(r.length_km, r.time_min, r.line_ids) for r in from_leon] == [(100.9, 41, lines[2:])]
-    assert {e.line_id for e in graph.edges_at("leon")} == set(lines[1:])
+    assert {e.line_id for e in graph.edges_at("leon")} == {*lines[1:], "palencia-leon"}
 
 
 def test_ourense_and_zamora_are_reached_from_madrid(graph: Graph) -> None:

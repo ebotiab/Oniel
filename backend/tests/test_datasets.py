@@ -281,6 +281,7 @@ async def test_a_new_file_keeps_the_previous_dataset(
         + 19  # regresos de Cerbère a Portbou
         + 10  # los trenes que empiezan o acaban en Cercedilla
         + 48  # Valladolid – Venta de Baños y los dos accesos de Palencia
+        + 4  # 18214 y 18215
     )
     assert (
         await _count(conn, "services", NEWER_ID)
@@ -317,6 +318,7 @@ async def test_a_new_file_keeps_the_previous_dataset(
         + 19  # regresos de Cerbère a Portbou
         + 10  # los trenes que empiezan o acaban en Cercedilla
         + 48  # Valladolid – Venta de Baños y los dos accesos de Palencia
+        + 4  # 18214 y 18215
     )
     # (los 267 de la convencional son los de los trenes de la línea de Extremadura entre
     # Madrid-Atocha Cercanías y la bifurcación Planetario)
@@ -385,6 +387,7 @@ async def test_a_new_file_keeps_the_previous_dataset(
     passes += 12 * 3  # Los dos regionales de Príncipe Pío a Atocha, por el Pasillo Verde
     passes += 1207 + 185  # de Villalba a Segovia
     passes += 1180 + 467 + 561 + 28  # de Valladolid a Burgos y las entradas de Palencia
+    passes += 706 + 122  # Palencia a León
     passes += 39 + 14 * 16  # la división de la 070 y los dieciséis tramos propios de Canfranc
     # Los catorce regionales de Canfranc vuelven a pasar tras detenerse en Huesca.
     # En los catorce viajes por el ramal de Magaz se repiten dos tramos de Palencia.
@@ -804,6 +807,7 @@ async def test_importing_the_same_file_again_duplicates_nothing(
         + 19  # regresos de Cerbère a Portbou
         + 10  # los trenes que empiezan o acaban en Cercedilla
         + 48  # Valladolid – Venta de Baños y los dos accesos de Palencia
+        + 4  # 18214 y 18215
     )
     assert await conn.fetchval("SELECT count(*) FROM services") == 644 + 643 + 2 * (
         37
@@ -836,6 +840,7 @@ async def test_importing_the_same_file_again_duplicates_nothing(
         + 19  # regresos de Cerbère a Portbou
         + 10  # los trenes que empiezan o acaban en Cercedilla
         + 48  # Valladolid – Venta de Baños y los dos accesos de Palencia
+        + 4  # 18214 y 18215
     )
 
 
@@ -906,7 +911,8 @@ async def test_import_all_takes_several_files_and_drops_undeclared_datasets(
         + 10  # viajes de Albacete hacia Hellín
         + 19  # regresos de Cerbère a Portbou
         + 10  # los trenes que empiezan o acaban en Cercedilla
-        + 48,  # Valladolid – Venta de Baños y los dos accesos de Palencia
+        + 48  # Valladolid – Venta de Baños y los dos accesos de Palencia
+        + 4,  # 18214 y 18215
         643
         + 37
         + 555
@@ -937,7 +943,8 @@ async def test_import_all_takes_several_files_and_drops_undeclared_datasets(
         + 10  # viajes de Albacete hacia Hellín
         + 19  # regresos de Cerbère a Portbou
         + 10  # los trenes que empiezan o acaban en Cercedilla
-        + 48,  # Valladolid – Venta de Baños y los dos accesos de Palencia
+        + 48  # Valladolid – Venta de Baños y los dos accesos de Palencia
+        + 4,  # 18214 y 18215
     ]
     assert result["datasets_removed"] == []
     # la instantánea lleva el estado actual (el conjunto activo) y un recuento compacto por conjunto
@@ -1009,6 +1016,7 @@ async def test_import_all_takes_several_files_and_drops_undeclared_datasets(
         + 19  # regresos de Cerbère a Portbou
         + 10  # los trenes que empiezan o acaban en Cercedilla
         + 48  # Valladolid – Venta de Baños y los dos accesos de Palencia
+        + 4  # 18214 y 18215
     )
     assert sorted(p.name for p in (tmp_path / "historico").iterdir()) == sorted(
         [FEED_DATASET_ID, "nodes", "segments"]

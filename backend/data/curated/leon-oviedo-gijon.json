@@ -638,41 +638,89 @@
     "15015": {
       "exits": [
         "leon"
+      ],
+      "via": [
+        {
+          "line": "palencia-leon",
+          "node": "leon"
+        }
       ]
     },
     "15012": {
       "exits": [
         "leon"
+      ],
+      "via": [
+        {
+          "line": "palencia-leon",
+          "node": "leon"
+        }
       ]
     },
     "15009": {
       "exits": [
         "leon"
+      ],
+      "via": [
+        {
+          "line": "palencia-leon",
+          "node": "leon"
+        }
       ]
     },
     "15008": {
       "exits": [
         "leon"
+      ],
+      "via": [
+        {
+          "line": "palencia-leon",
+          "node": "leon"
+        }
       ]
     },
     "15007": {
       "exits": [
         "leon"
+      ],
+      "via": [
+        {
+          "line": "palencia-leon",
+          "node": "leon"
+        }
       ]
     },
     "15004": {
       "exits": [
         "leon"
+      ],
+      "via": [
+        {
+          "line": "palencia-leon",
+          "node": "leon"
+        }
       ]
     },
     "15003": {
       "exits": [
         "leon"
+      ],
+      "via": [
+        {
+          "line": "palencia-leon",
+          "node": "leon"
+        }
       ]
     },
     "15001": {
       "exits": [
         "leon"
+      ],
+      "via": [
+        {
+          "line": "palencia-leon",
+          "node": "leon"
+        }
       ]
     },
     "11000": {
@@ -710,5 +758,28 @@
     "description": "Se importan los viajes del GTFS que paran en dos o más estaciones de la línea. Así entran los trenes de Madrid a Oviedo, Gijón y Avilés y los regionales de León a Gijón, y quedan fuera los de vía estrecha, que de esta línea solo tocan Oviedo.",
     "min_node_stops": 2
   },
-  "route_overrides": []
+  "route_overrides": [
+    {
+      "id": "regional-palanquinos",
+      "description": "Los regionales que paran en Palanquinos y La Robla recorren la línea 130 al sur y al norte de León. La línea de alta velocidad no tiene parada en Palanquinos.",
+      "consecutive_stop_ids": [
+        "15015",
+        "15100",
+        "15106"
+      ],
+      "stop_mappings": {
+        "14100": {
+          "exits": [
+            "leon"
+          ],
+          "via": [
+            {
+              "line": "palencia-leon",
+              "node": "leon"
+            }
+          ]
+        }
+      }
+    }
+  ]
 }

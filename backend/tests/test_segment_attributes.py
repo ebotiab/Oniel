@@ -223,6 +223,7 @@ def test_validate_reports_coverage_and_unregistered_sources(tmp_path: Path) -> N
             "valladolid-burgos": 12,
             "venta-de-banos-palencia": 3,
             "ramal-magaz": 2,
+            "palencia-leon": 18,
             "guadalajara-casetas": 35,
             "madrid-guadalajara": 6,
             "enlace-cambiador-zaragoza": 2,
@@ -252,6 +253,7 @@ def test_validate_reports_coverage_and_unregistered_sources(tmp_path: Path) -> N
             "valladolid-burgos": 12,
             "venta-de-banos-palencia": 3,
             "ramal-magaz": 2,
+            "palencia-leon": 18,
             "guadalajara-casetas": 35,
             "madrid-guadalajara": 6,
             "zaragoza-teruel-sagunt": 40,
@@ -282,6 +284,7 @@ def test_validate_reports_coverage_and_unregistered_sources(tmp_path: Path) -> N
             "valladolid-burgos": 12,
             "venta-de-banos-palencia": 3,
             "ramal-magaz": 2,
+            "palencia-leon": 17,
             "guadalajara-casetas": 35,
             "madrid-guadalajara": 6,
             "lleida-valls-sant-vicenc": 18,
@@ -392,6 +395,7 @@ def test_every_segment_of_every_loaded_line_has_its_signalling_with_source_and_d
                     "valladolid-burgos",
                     "venta-de-banos-palencia",
                     "ramal-magaz",
+                    "palencia-leon",
                 }:
                     assert value.checked_on == dt.date(2026, 12, 17)
                     assert value.source_id == DR

@@ -114,6 +114,7 @@ class Settings(BaseSettings):
         "valladolid-burgos",
         "venta-de-banos-palencia",
         "ramal-magaz",
+        "palencia-leon",
     ]
 
 

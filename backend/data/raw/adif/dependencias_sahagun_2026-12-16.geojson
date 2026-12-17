@@ -1,0 +1,341 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": 18976,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.58484496695666,
+          42.049924026652
+        ]
+      },
+      "properties": {
+        "FID": 18976,
+        "NOMBRE": "GRIJOTA (APD)",
+        "COD_DEPEND": "15001",
+        "COD_TRAMO": "061300030",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "340796",
+        "CODIGO_POS": "34192",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4656534.3204,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19790,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.64713239028236,
+          42.1047445885684
+        ]
+      },
+      "properties": {
+        "FID": 19790,
+        "NOMBRE": "BECERRIL",
+        "COD_DEPEND": "15003",
+        "COD_TRAMO": "061300030",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "340297",
+        "CODIGO_POS": "34310",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4662718.7288,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19789,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.69751389450544,
+          42.1506975064874
+        ]
+      },
+      "properties": {
+        "FID": 19789,
+        "NOMBRE": "PAREDES DE NAVA",
+        "COD_DEPEND": "15004",
+        "COD_TRAMO": "061300030",
+        "COD_TIPO_D": "A",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "341230",
+        "CODIGO_POS": "34300",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4667902.7186,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19787,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.85023346091054,
+          42.191084210686
+        ]
+      },
+      "properties": {
+        "FID": 19787,
+        "NOMBRE": "CISNEROS (APD)",
+        "COD_DEPEND": "15006",
+        "COD_TRAMO": "061300030",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "340590",
+        "CODIGO_POS": "34320",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4672649.4339,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19781,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.97055572422086,
+          42.2452071975619
+        ]
+      },
+      "properties": {
+        "FID": 19781,
+        "NOMBRE": "VILLADA",
+        "COD_DEPEND": "15007",
+        "COD_TRAMO": "061300030",
+        "COD_TIPO_D": "A",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "342064",
+        "CODIGO_POS": "34340",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4678881.7968,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19791,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.01342108021282,
+          42.3232311179375
+        ]
+      },
+      "properties": {
+        "FID": 19791,
+        "NOMBRE": "GRAJAL (APD)",
+        "COD_DEPEND": "15008",
+        "COD_TRAMO": "061300045",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "240802",
+        "CODIGO_POS": "24340",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4687628.346,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19782,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.02265498408918,
+          42.3693524237636
+        ]
+      },
+      "properties": {
+        "FID": 19782,
+        "NOMBRE": "SAHAGUN",
+        "COD_DEPEND": "15009",
+        "COD_TRAMO": "061300045",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "241396",
+        "CODIGO_POS": "24320",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4692767.8047,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19792,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.20850321105846,
+          42.4257273455705
+        ]
+      },
+      "properties": {
+        "FID": 19792,
+        "NOMBRE": "EL BURGO RANERO",
+        "COD_DEPEND": "15012",
+        "COD_TRAMO": "061300050",
+        "COD_TIPO_D": "A",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "240248",
+        "CODIGO_POS": "24343",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4699408.8791,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19793,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.38667546197041,
+          42.459977122165
+        ]
+      },
+      "properties": {
+        "FID": 19793,
+        "NOMBRE": "SANTAS MARTAS",
+        "COD_DEPEND": "15014",
+        "COD_TRAMO": "061300050",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "241605",
+        "CODIGO_POS": "24330",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4703608.9492,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19784,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.49746427401948,
+          42.460636091889
+        ]
+      },
+      "properties": {
+        "FID": 19784,
+        "NOMBRE": "PALANQUINOS (APD-CGD)",
+        "COD_DEPEND": "15015",
+        "COD_TRAMO": "061300050",
+        "COD_TIPO_D": "D",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "242186",
+        "CODIGO_POS": "24225",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4703944.3989,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19783,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.55991495314448,
+          42.5172725577028
+        ]
+      },
+      "properties": {
+        "FID": 19783,
+        "NOMBRE": "TORNEROS",
+        "COD_DEPEND": "15017",
+        "COD_TRAMO": "061300060",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "241054",
+        "CODIGO_POS": "24231",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4710386.8706,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 21039,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.57970652031144,
+          42.5785297209357
+        ]
+      },
+      "properties": {
+        "FID": 21039,
+        "NOMBRE": "BIF. CLASIFICACION",
+        "COD_DEPEND": "B0826",
+        "COD_TRAMO": "061300093",
+        "COD_TIPO_D": "B",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": " ",
+        "CODIGO_POS": " ",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4717238.7514,
+        "V_DESDE": 24
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19705,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.57579649232101,
+          42.5496349269458
+        ]
+      },
+      "properties": {
+        "FID": 19705,
+        "NOMBRE": "BIF. RIO BERNESGA",
+        "COD_DEPEND": "B1507",
+        "COD_TRAMO": "061300070",
+        "COD_TIPO_D": "B",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "241054",
+        "CODIGO_POS": "24231",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4714020.2237,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 18986,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.58045026254201,
+          42.5640259169559
+        ]
+      },
+      "properties": {
+        "FID": 18986,
+        "NOMBRE": "BIF. QUINTANA",
+        "COD_DEPEND": "B1509",
+        "COD_TRAMO": "061300080",
+        "COD_TIPO_D": "B",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "240896",
+        "CODIGO_POS": "24009",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4715629.9699,
+        "V_DESDE": 1
+      }
+    }
+  ]
+}
