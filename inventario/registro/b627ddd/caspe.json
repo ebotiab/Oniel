@@ -1,0 +1,638 @@
+{
+  "commit": "b627ddd52673046390ae4de00923e343049bee4e",
+  "consultado": "2026-12-17T10:26:34.215Z",
+  "dias": [
+    {
+      "date": "2026-11-13",
+      "portillo": 42,
+      "samper": [
+        "15308",
+        "15309",
+        "17050",
+        "17056",
+        "17501",
+        "17505"
+      ],
+      "caspe": [
+        "15032",
+        "15035",
+        "15308",
+        "15309",
+        "17050",
+        "17056",
+        "17501",
+        "17505"
+      ],
+      "reus": [
+        "15009",
+        "15030",
+        "15031",
+        "15032",
+        "15035",
+        "15036",
+        "15038",
+        "15039",
+        "17050",
+        "17056",
+        "17501",
+        "17505"
+      ],
+      "parcial": [],
+      "paradas": {
+        "fuentes-de-ebro": [
+          "15308",
+          "15309"
+        ],
+        "val-de-pilas": [
+          "15308",
+          "15309"
+        ],
+        "caspe": [
+          "15032",
+          "15035",
+          "15308",
+          "15309",
+          "17050",
+          "17056",
+          "17501",
+          "17505"
+        ]
+      }
+    },
+    {
+      "date": "2026-12-16",
+      "portillo": 40,
+      "samper": [
+        "15308",
+        "15309",
+        "17050",
+        "17056",
+        "17501",
+        "17505"
+      ],
+      "caspe": [
+        "15032",
+        "15035",
+        "15308",
+        "15309",
+        "17050",
+        "17056",
+        "17501",
+        "17505"
+      ],
+      "reus": [
+        "15009",
+        "15030",
+        "15031",
+        "15032",
+        "15035",
+        "15036",
+        "15038",
+        "15039",
+        "17050",
+        "17056",
+        "17501",
+        "17505"
+      ],
+      "parcial": [],
+      "paradas": {
+        "fuentes-de-ebro": [
+          "15308",
+          "15309"
+        ],
+        "val-de-pilas": [
+          "15308",
+          "15309"
+        ],
+        "caspe": [
+          "15032",
+          "15035",
+          "15308",
+          "15309",
+          "17050",
+          "17056",
+          "17501",
+          "17505"
+        ]
+      }
+    },
+    {
+      "date": "2026-12-18",
+      "portillo": 42,
+      "samper": [
+        "15308",
+        "15309",
+        "17050",
+        "17056",
+        "17501",
+        "17505"
+      ],
+      "caspe": [
+        "15032",
+        "15035",
+        "15308",
+        "15309",
+        "17050",
+        "17056",
+        "17501",
+        "17505"
+      ],
+      "reus": [
+        "15009",
+        "15030",
+        "15031",
+        "15032",
+        "15035",
+        "15036",
+        "15038",
+        "15039",
+        "17050",
+        "17056",
+        "17501",
+        "17505"
+      ],
+      "parcial": [],
+      "paradas": {
+        "fuentes-de-ebro": [
+          "15308",
+          "15309"
+        ],
+        "val-de-pilas": [
+          "15308",
+          "15309"
+        ],
+        "caspe": [
+          "15032",
+          "15035",
+          "15308",
+          "15309",
+          "17050",
+          "17056",
+          "17501",
+          "17505"
+        ]
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "portillo": 32,
+      "samper": [
+        "15308",
+        "15311",
+        "17050",
+        "17056",
+        "17501",
+        "17505"
+      ],
+      "caspe": [
+        "15032",
+        "15035",
+        "15308",
+        "15311",
+        "17050",
+        "17056",
+        "17501",
+        "17505"
+      ],
+      "reus": [
+        "15009",
+        "15030",
+        "15031",
+        "15032",
+        "15035",
+        "15036",
+        "15038",
+        "15039",
+        "17050",
+        "17056",
+        "17501",
+        "17505"
+      ],
+      "parcial": [],
+      "paradas": {
+        "fuentes-de-ebro": [
+          "15308",
+          "15311"
+        ],
+        "val-de-pilas": [
+          "15308",
+          "15311"
+        ],
+        "caspe": [
+          "15032",
+          "15035",
+          "15308",
+          "15311",
+          "17050",
+          "17056",
+          "17501",
+          "17505"
+        ]
+      }
+    },
+    {
+      "date": "2026-12-24",
+      "portillo": 36,
+      "samper": [
+        "15309",
+        "17050",
+        "17056",
+        "17501",
+        "17505"
+      ],
+      "caspe": [
+        "15032",
+        "15035",
+        "15309",
+        "17050",
+        "17056",
+        "17501",
+        "17505"
+      ],
+      "reus": [
+        "15009",
+        "15030",
+        "15031",
+        "15032",
+        "15035",
+        "15036",
+        "15038",
+        "15039",
+        "17050",
+        "17056",
+        "17501",
+        "17505"
+      ],
+      "parcial": [],
+      "paradas": {
+        "fuentes-de-ebro": [
+          "15309"
+        ],
+        "val-de-pilas": [
+          "15309"
+        ],
+        "caspe": [
+          "15032",
+          "15035",
+          "15309",
+          "17050",
+          "17056",
+          "17501",
+          "17505"
+        ]
+      }
+    },
+    {
+      "date": "2027-01-06",
+      "portillo": 41,
+      "samper": [
+        "15308",
+        "15311",
+        "17050",
+        "17056",
+        "17501",
+        "17505"
+      ],
+      "caspe": [
+        "15032",
+        "15035",
+        "15308",
+        "15311",
+        "17050",
+        "17056",
+        "17501",
+        "17505"
+      ],
+      "reus": [
+        "15009",
+        "15030",
+        "15031",
+        "15032",
+        "15035",
+        "15036",
+        "15038",
+        "15039",
+        "17050",
+        "17056",
+        "17501",
+        "17505"
+      ],
+      "parcial": [],
+      "paradas": {
+        "fuentes-de-ebro": [
+          "15308",
+          "15311"
+        ],
+        "val-de-pilas": [
+          "15308",
+          "15311"
+        ],
+        "caspe": [
+          "15032",
+          "15035",
+          "15308",
+          "15311",
+          "17050",
+          "17056",
+          "17501",
+          "17505"
+        ]
+      }
+    },
+    {
+      "date": "2027-01-07",
+      "portillo": 34,
+      "samper": [
+        "17056",
+        "17505"
+      ],
+      "caspe": [
+        "15032",
+        "15035",
+        "17056",
+        "17505"
+      ],
+      "reus": [
+        "15009",
+        "15030",
+        "15031",
+        "15032",
+        "15035",
+        "15036",
+        "15038",
+        "15039",
+        "17056",
+        "17505"
+      ],
+      "parcial": [
+        "renfe"
+      ],
+      "paradas": {
+        "fuentes-de-ebro": [],
+        "val-de-pilas": [],
+        "caspe": [
+          "15032",
+          "15035",
+          "17056",
+          "17505"
+        ]
+      }
+    },
+    {
+      "date": "2027-01-15",
+      "portillo": 36,
+      "samper": [
+        "17056",
+        "17505"
+      ],
+      "caspe": [
+        "15032",
+        "15035",
+        "17056",
+        "17505"
+      ],
+      "reus": [
+        "15009",
+        "15030",
+        "15031",
+        "15032",
+        "15035",
+        "15036",
+        "15038",
+        "15039",
+        "17056",
+        "17505"
+      ],
+      "parcial": [
+        "renfe"
+      ],
+      "paradas": {
+        "fuentes-de-ebro": [],
+        "val-de-pilas": [],
+        "caspe": [
+          "15032",
+          "15035",
+          "17056",
+          "17505"
+        ]
+      }
+    }
+  ],
+  "passeig": [
+    {
+      "date": "2026-12-21",
+      "arrival": "08:54",
+      "departure": "08:55"
+    },
+    {
+      "date": "2026-12-22",
+      "arrival": "08:55",
+      "departure": "08:56"
+    },
+    {
+      "date": "2027-01-06",
+      "arrival": "08:55",
+      "departure": "08:56"
+    }
+  ],
+  "tramos": [
+    {
+      "line": "zaragoza-delicias-miraflores",
+      "n": 3,
+      "counts": {
+        "zaragoza-delicias-miraflores:zaragoza-delicias:zaragoza-portillo": 42,
+        "zaragoza-delicias-miraflores:zaragoza-portillo:zaragoza-goya": 42,
+        "zaragoza-delicias-miraflores:zaragoza-goya:zaragoza-miraflores": 42
+      }
+    },
+    {
+      "line": "miraflores-caspe-reus",
+      "n": 23,
+      "counts": {
+        "miraflores-caspe-reus:zaragoza-miraflores:la-cartuja-zaragoza": 6,
+        "miraflores-caspe-reus:la-cartuja-zaragoza:fuentes-de-ebro": 6,
+        "miraflores-caspe-reus:fuentes-de-ebro:quinto": 6,
+        "miraflores-caspe-reus:quinto:la-zaida-sastago": 6,
+        "miraflores-caspe-reus:la-zaida-sastago:la-puebla-de-hijar": 6,
+        "miraflores-caspe-reus:la-puebla-de-hijar:samper": 6,
+        "miraflores-caspe-reus:samper:escatron": 6,
+        "miraflores-caspe-reus:escatron:caspe": 6,
+        "miraflores-caspe-reus:caspe:val-de-pilas": 8,
+        "miraflores-caspe-reus:val-de-pilas:fabara": 8,
+        "miraflores-caspe-reus:fabara:nonaspe": 8,
+        "miraflores-caspe-reus:nonaspe:faio-la-pobla-de-massaluca": 8,
+        "miraflores-caspe-reus:faio-la-pobla-de-massaluca:riba-roja-d-ebre": 8,
+        "miraflores-caspe-reus:riba-roja-d-ebre:flix": 8,
+        "miraflores-caspe-reus:flix:asco": 10,
+        "miraflores-caspe-reus:asco:mora-la-nova": 10,
+        "miraflores-caspe-reus:mora-la-nova:capcanes": 12,
+        "miraflores-caspe-reus:capcanes:marca-falset": 12,
+        "miraflores-caspe-reus:marca-falset:pradell": 12,
+        "miraflores-caspe-reus:pradell:duesaigues-l-argentera": 12,
+        "miraflores-caspe-reus:duesaigues-l-argentera:riudecanyes-botarell": 12,
+        "miraflores-caspe-reus:riudecanyes-botarell:les-borges-del-camp": 12,
+        "miraflores-caspe-reus:les-borges-del-camp:reus": 12
+      }
+    }
+  ],
+  "cierres": [
+    {
+      "segment_id": "miraflores-caspe-reus:caspe:val-de-pilas",
+      "start": "08:18",
+      "end": "08:26",
+      "date": "2026-12-18",
+      "num": "15032",
+      "total": 8,
+      "parcial": []
+    },
+    {
+      "segment_id": "miraflores-caspe-reus:samper:escatron",
+      "start": "13:57",
+      "end": "14:00",
+      "date": "2026-12-18",
+      "num": "17501",
+      "total": 6,
+      "parcial": []
+    },
+    {
+      "segment_id": "zaragoza-delicias-miraflores:zaragoza-delicias:zaragoza-portillo",
+      "start": "11:46",
+      "end": "11:48",
+      "date": "2026-12-18",
+      "num": "17050",
+      "total": 42,
+      "parcial": []
+    },
+    {
+      "segment_id": "miraflores-caspe-reus:samper:escatron",
+      "start": "17:00",
+      "end": "18:00",
+      "date": "2027-01-07",
+      "num": "17056",
+      "total": 2,
+      "parcial": [
+        "renfe"
+      ]
+    }
+  ],
+  "rutas": [
+    {
+      "from": "zaragoza-delicias",
+      "to": "reus",
+      "km": 237.8,
+      "tramos": [
+        "zaragoza-delicias-miraflores:zaragoza-delicias:zaragoza-portillo",
+        "zaragoza-delicias-miraflores:zaragoza-portillo:zaragoza-goya",
+        "zaragoza-delicias-miraflores:zaragoza-goya:zaragoza-miraflores",
+        "miraflores-caspe-reus:zaragoza-miraflores:la-cartuja-zaragoza",
+        "miraflores-caspe-reus:la-cartuja-zaragoza:fuentes-de-ebro",
+        "miraflores-caspe-reus:fuentes-de-ebro:quinto",
+        "miraflores-caspe-reus:quinto:la-zaida-sastago",
+        "miraflores-caspe-reus:la-zaida-sastago:la-puebla-de-hijar",
+        "miraflores-caspe-reus:la-puebla-de-hijar:samper",
+        "miraflores-caspe-reus:samper:escatron",
+        "miraflores-caspe-reus:escatron:caspe",
+        "miraflores-caspe-reus:caspe:val-de-pilas",
+        "miraflores-caspe-reus:val-de-pilas:fabara",
+        "miraflores-caspe-reus:fabara:nonaspe",
+        "miraflores-caspe-reus:nonaspe:faio-la-pobla-de-massaluca",
+        "miraflores-caspe-reus:faio-la-pobla-de-massaluca:riba-roja-d-ebre",
+        "miraflores-caspe-reus:riba-roja-d-ebre:flix",
+        "miraflores-caspe-reus:flix:asco",
+        "miraflores-caspe-reus:asco:mora-la-nova",
+        "miraflores-caspe-reus:mora-la-nova:capcanes",
+        "miraflores-caspe-reus:capcanes:marca-falset",
+        "miraflores-caspe-reus:marca-falset:pradell",
+        "miraflores-caspe-reus:pradell:duesaigues-l-argentera",
+        "miraflores-caspe-reus:duesaigues-l-argentera:riudecanyes-botarell",
+        "miraflores-caspe-reus:riudecanyes-botarell:les-borges-del-camp",
+        "miraflores-caspe-reus:les-borges-del-camp:reus"
+      ]
+    },
+    {
+      "from": "reus",
+      "to": "zaragoza-delicias",
+      "km": 237.8,
+      "tramos": [
+        "miraflores-caspe-reus:les-borges-del-camp:reus",
+        "miraflores-caspe-reus:riudecanyes-botarell:les-borges-del-camp",
+        "miraflores-caspe-reus:duesaigues-l-argentera:riudecanyes-botarell",
+        "miraflores-caspe-reus:pradell:duesaigues-l-argentera",
+        "miraflores-caspe-reus:marca-falset:pradell",
+        "miraflores-caspe-reus:capcanes:marca-falset",
+        "miraflores-caspe-reus:mora-la-nova:capcanes",
+        "miraflores-caspe-reus:asco:mora-la-nova",
+        "miraflores-caspe-reus:flix:asco",
+        "miraflores-caspe-reus:riba-roja-d-ebre:flix",
+        "miraflores-caspe-reus:faio-la-pobla-de-massaluca:riba-roja-d-ebre",
+        "miraflores-caspe-reus:nonaspe:faio-la-pobla-de-massaluca",
+        "miraflores-caspe-reus:fabara:nonaspe",
+        "miraflores-caspe-reus:val-de-pilas:fabara",
+        "miraflores-caspe-reus:caspe:val-de-pilas",
+        "miraflores-caspe-reus:escatron:caspe",
+        "miraflores-caspe-reus:samper:escatron",
+        "miraflores-caspe-reus:la-puebla-de-hijar:samper",
+        "miraflores-caspe-reus:la-zaida-sastago:la-puebla-de-hijar",
+        "miraflores-caspe-reus:quinto:la-zaida-sastago",
+        "miraflores-caspe-reus:fuentes-de-ebro:quinto",
+        "miraflores-caspe-reus:la-cartuja-zaragoza:fuentes-de-ebro",
+        "miraflores-caspe-reus:zaragoza-miraflores:la-cartuja-zaragoza",
+        "zaragoza-delicias-miraflores:zaragoza-goya:zaragoza-miraflores",
+        "zaragoza-delicias-miraflores:zaragoza-portillo:zaragoza-goya",
+        "zaragoza-delicias-miraflores:zaragoza-delicias:zaragoza-portillo"
+      ]
+    },
+    {
+      "from": "zaragoza-goya",
+      "to": "caspe",
+      "km": 111.2,
+      "tramos": [
+        "zaragoza-delicias-miraflores:zaragoza-goya:zaragoza-miraflores",
+        "miraflores-caspe-reus:zaragoza-miraflores:la-cartuja-zaragoza",
+        "miraflores-caspe-reus:la-cartuja-zaragoza:fuentes-de-ebro",
+        "miraflores-caspe-reus:fuentes-de-ebro:quinto",
+        "miraflores-caspe-reus:quinto:la-zaida-sastago",
+        "miraflores-caspe-reus:la-zaida-sastago:la-puebla-de-hijar",
+        "miraflores-caspe-reus:la-puebla-de-hijar:samper",
+        "miraflores-caspe-reus:samper:escatron",
+        "miraflores-caspe-reus:escatron:caspe"
+      ]
+    },
+    {
+      "from": "caspe",
+      "to": "zaragoza-goya",
+      "km": 111.2,
+      "tramos": [
+        "miraflores-caspe-reus:escatron:caspe",
+        "miraflores-caspe-reus:samper:escatron",
+        "miraflores-caspe-reus:la-puebla-de-hijar:samper",
+        "miraflores-caspe-reus:la-zaida-sastago:la-puebla-de-hijar",
+        "miraflores-caspe-reus:quinto:la-zaida-sastago",
+        "miraflores-caspe-reus:fuentes-de-ebro:quinto",
+        "miraflores-caspe-reus:la-cartuja-zaragoza:fuentes-de-ebro",
+        "miraflores-caspe-reus:zaragoza-miraflores:la-cartuja-zaragoza",
+        "zaragoza-delicias-miraflores:zaragoza-goya:zaragoza-miraflores"
+      ]
+    },
+    {
+      "from": "casetas",
+      "to": "zaragoza-portillo",
+      "km": 13,
+      "tramos": [
+        "zaragoza-castejon-logrono:utebo:casetas",
+        "zaragoza-castejon-logrono:zaragoza-delicias:utebo",
+        "zaragoza-delicias-miraflores:zaragoza-delicias:zaragoza-portillo"
+      ]
+    },
+    {
+      "from": "zaragoza-portillo",
+      "to": "casetas",
+      "km": 13,
+      "tramos": [
+        "zaragoza-delicias-miraflores:zaragoza-delicias:zaragoza-portillo",
+        "zaragoza-castejon-logrono:zaragoza-delicias:utebo",
+        "zaragoza-castejon-logrono:utebo:casetas"
+      ]
+    }
+  ]
+}

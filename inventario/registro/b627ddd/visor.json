@@ -1,0 +1,147 @@
+{
+  "commit": "b627ddd52673046390ae4de00923e343049bee4e",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-17T11:24:54+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-17T10:26:34.316Z",
+    "fin": "2026-12-17T10:27:56.234Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 2866,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/zaragoza-delicias-miraflores",
+        "identificador": "esquema",
+        "t": 2602,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/miraflores-caspe-reus",
+        "identificador": "esquema",
+        "t": 2415,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/miraflores-caspe-reus:caspe:val-de-pilas",
+        "identificador": "lista-servicios",
+        "t": 5139,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/",
+        "identificador": "mapa",
+        "t": 1570,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/zaragoza-delicias/reus",
+        "identificador": "recorrido",
+        "t": 2250,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/miraflores-caspe-reus:samper:escatron/cierre/2026-12-18/13:57-14:00",
+        "identificador": "sim-resultado",
+        "t": 8286,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/miraflores-caspe-reus:samper:escatron/cierre/2027-01-07/17:00-18:00",
+        "identificador": "sim-resultado",
+        "t": 4030,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {},
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 94
+  },
+  "movil": {
+    "inicio": "2026-12-17T10:27:56.407Z",
+    "fin": "2026-12-17T10:29:02.036Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1496,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/zaragoza-delicias-miraflores",
+        "identificador": "esquema",
+        "t": 2044,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/miraflores-caspe-reus",
+        "identificador": "esquema",
+        "t": 2805,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/miraflores-caspe-reus:caspe:val-de-pilas",
+        "identificador": "lista-servicios",
+        "t": 7074,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/",
+        "identificador": "mapa",
+        "t": 1687,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/zaragoza-delicias/reus",
+        "identificador": "recorrido",
+        "t": 1659,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/miraflores-caspe-reus:samper:escatron/cierre/2026-12-18/13:57-14:00",
+        "identificador": "sim-resultado",
+        "t": 5205,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/miraflores-caspe-reus:samper:escatron/cierre/2027-01-07/17:00-18:00",
+        "identificador": "sim-resultado",
+        "t": 7498,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {},
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 53
+  }
+}
