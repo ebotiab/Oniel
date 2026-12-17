@@ -193,6 +193,7 @@ test.describe('Elegir línea sin pestañas', () => {
     await filtro.fill('lleida')
     await expect(lista.locator('.fila-linea')).toHaveText([
       /Madrid – Barcelona por Zaragoza627 kmpasa por Lleida-Pirineus$/,
+      /Lleida – Sant Vicenç de Calders por Valls105 kmun tramo sin circulación$/,
       /Lleida a La Pobla de Segur89 km$/,
     ])
     await filtro.fill('almagro')

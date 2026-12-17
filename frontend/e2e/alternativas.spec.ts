@@ -28,7 +28,7 @@ test.describe('Tramos sin otro camino', () => {
     await page.goto('/sin-otro-camino')
     await expect(page.getByTestId('lista-sin-alternativa').locator('> li')).toHaveCount(sinOtroCamino.lineas.length)
     await page.goto('/tramo/lav-madrid-sevilla:bif-malaga:majarabique')
-    await expect(page.getByTestId('tramo-alternativa')).toContainText('sus 89 trenes no tendrían otro camino')
+    await expect(page.getByTestId('tramo-alternativa')).toContainText('sus 73 trenes no tendrían otro camino')
     expect(pedidas).toBe(0)
   })
 
@@ -79,7 +79,7 @@ test.describe('Tramos sin otro camino', () => {
     await abrirPanel(page)
     // lo esencial, a la vista: cuántos trenes, si tienen otro camino y dónde se ha buscado
     await expect(page.getByTestId('tramo-alternativa')).toHaveText(
-      'Si este tramo se cortara, sus 121 trenes tendrían otro camino en las líneas que Oniel tiene cargadas. Para los más numerosos (45, entre Madrid-Puerta de Atocha y Sevilla-Santa Justa), 97 km y 1 h 46 min más.',
+      'Si este tramo se cortara, sus 96 trenes tendrían otro camino en las líneas que Oniel tiene cargadas. Para los más numerosos (32, entre Madrid-Puerta de Atocha y Sevilla-Santa Justa), 97 km y 1 h 46 min más.',
     )
     const detalle = page.getByTestId('tramo-alternativa-detalle')
     await expect(detalle).toBeHidden()
@@ -89,17 +89,16 @@ test.describe('Tramos sin otro camino', () => {
     // los de Málaga, los de Algeciras, los de Granada y los de Almería son grupos distintos: unos
     // llegan a Málaga, otros dejan la red cargada en Antequera-Santa Ana y los demás llegan a
     // Granada o siguen hacia Moreda; los de Cádiz siguen por la línea de Sevilla a Cádiz
-    // Los cuatro de Huelva dejan la vía de alta velocidad en Majarabique,
-    // también los dos que paran en Santa Justa antes de seguir a Huelva.
+    // Los tres de Huelva del viernes 18 dejan la alta velocidad en Majarabique.
     await expect(grupos).toHaveCount(13)
-    await expect(grupos.filter({ hasText: '4 trenes entre Madrid-Puerta de Atocha y Cambiador de Majarabique' })).toHaveCount(1)
+    await expect(grupos.filter({ hasText: '3 trenes entre Madrid-Puerta de Atocha y Cambiador de Majarabique' })).toHaveCount(1)
     await expect(grupos.first()).toHaveText(
-      '45 trenes entre Madrid-Puerta de Atocha y Sevilla-Santa Justa: otro camino por la línea convencional Madrid – Alcázar de San Juan – Córdoba y la línea de alta velocidad Madrid – Sevilla, 97 km y 1 h 46 min más (567,3 km en vez de 470,3).',
+      '32 trenes entre Madrid-Puerta de Atocha y Sevilla-Santa Justa: otro camino por la línea convencional Madrid – Alcázar de San Juan – Córdoba y la línea de alta velocidad Madrid – Sevilla, 97 km y 1 h 46 min más (567,3 km en vez de 470,3).',
     )
     // para los de Granada el otro camino, por Moreda, es más corto
-    await expect(grupos.nth(2)).toContainText('8 trenes entre Madrid-Puerta de Atocha y Cádiz')
-    await expect(grupos.nth(3)).toContainText('7 trenes entre Madrid-Puerta de Atocha y Granada')
-    await expect(grupos.nth(3)).toContainText('82 km')
+    await expect(grupos.nth(3)).toContainText('6 trenes entre Madrid-Puerta de Atocha y Cádiz')
+    await expect(grupos.nth(2)).toContainText('7 trenes entre Madrid-Puerta de Atocha y Granada')
+    await expect(grupos.nth(2)).toContainText('82 km')
     // Los dos grupos de Intercity desviados por Manzanares ya no circulan en esta fecha.
     await expect(detalle).not.toContainText('7 km y 38 min más')
     // el detalle dice qué significa y qué no mira el cálculo
@@ -112,7 +111,7 @@ test.describe('Tramos sin otro camino', () => {
     await page.goto('/tramo/lav-madrid-sevilla:bif-malaga:majarabique')
     await abrirPanel(page)
     await expect(page.getByTestId('tramo-alternativa')).toHaveText(
-      'Si este tramo se cortara, sus 89 trenes no tendrían otro camino en las líneas que Oniel tiene cargadas. No quiere decir que no exista en la red real.',
+      'Si este tramo se cortara, sus 73 trenes no tendrían otro camino en las líneas que Oniel tiene cargadas. No quiere decir que no exista en la red real.',
     )
     // Iryo también pasa por aquí y sus trenes salen de una compilación no oficial: la ficha lo dice junto al recuento
     await expect(page.getByTestId('tramo-operadores-no-oficiales')).toContainText('Iryo')
@@ -121,7 +120,7 @@ test.describe('Tramos sin otro camino', () => {
     // Los dos Intercity que paran en Santa Justa cambian de ancho en el mismo
     // punto que los que siguen a Huelva sin entrar en la estación.
     await expect(grupos).toHaveCount(8)
-    await expect(grupos.filter({ hasText: '4 trenes entre Madrid-Puerta de Atocha y Cambiador de Majarabique' })).toHaveCount(1)
+    await expect(grupos.filter({ hasText: '3 trenes entre Madrid-Puerta de Atocha y Cambiador de Majarabique' })).toHaveCount(1)
     for (const grupo of await grupos.all()) await expect(grupo).toContainText('sin otro camino en las líneas cargadas.')
   })
 
@@ -187,20 +186,20 @@ test.describe('Tramos sin otro camino', () => {
     // Entre Los Gavilanes y Torrejón pasan también los de Levante que entran en Atocha por la 010.
     const gavilanes = otros.first()
     await expect(gavilanes).toContainText('Bifurcación Los Gavilanes – Bifurcación Torrejón de Velasco')
-    await expect(gavilanes).toContainText('179 trenes')
+    await expect(gavilanes).toContainText('154 trenes')
     await expect(gavilanes).toContainText('30 sin él')
     await expect(gavilanes).toContainText('+90 km · +1 h 8 min')
     // Los Avant de Toledo siguen hasta La Sagra. Desde Yeles el recuento incluye los que evitan Madrid.
     const yeles = otros.filter({ hasText: 'Bifurcación Yeles – Bifurcación La Sagra' })
-    await expect(yeles).toContainText('173 trenes')
+    await expect(yeles).toContainText('148 trenes')
     await expect(yeles).toContainText('30 sin él')
     await expect(yeles).toContainText('+90 km · +1 h 8 min')
     // de Córdoba a la bifurcación de Málaga pasan también los que no paran en Madrid. Los que siguen a Sevilla no
     // tienen otro camino: la vuelta por Granada llega a la bifurcación por la línea de Málaga, y para tomar la de
     // Sevilla habría que invertir la marcha en Córdoba, que es lo cortado. Los de Málaga sí lo tienen
     const cordoba = otros.filter({ hasText: 'Córdoba – Bifurcación Málaga-Alta Velocidad' })
-    await expect(cordoba).toContainText('143 trenes')
-    await expect(cordoba).toContainText('89 sin él')
+    await expect(cordoba).toContainText('118 trenes')
+    await expect(cordoba).toContainText('73 sin él')
     await expect(cordoba).toContainText('+140 km · +2 h 21 min')
     await expect(resto).toContainText('no mira si el tren cabe por él')
     // entre la estación de Moreda y la bifurcación no pasa ningún tren: no está en ninguna lista
@@ -222,9 +221,9 @@ test.describe('Tramos sin otro camino', () => {
     const tramos = linea.locator('ol > li')
     await expect(tramos).toHaveCount(2)
     await expect(tramos.nth(0)).toContainText('Bifurcación Málaga-Alta Velocidad – Cambiador de Majarabique')
-    await expect(tramos.nth(0)).toContainText('89 trenes')
+    await expect(tramos.nth(0)).toContainText('73 trenes')
     await expect(tramos.nth(1)).toContainText('Cambiador de Majarabique – Sevilla-Santa Justa')
-    await expect(tramos.nth(1)).toContainText('85 trenes')
+    await expect(tramos.nth(1)).toContainText('70 trenes')
     // al elegir un tramo se pinta en azul en el mapa y se despliega en el sitio
     const tramo = page.getByTestId('tramo-lav-madrid-sevilla:bif-malaga:majarabique')
     await tramo.click()

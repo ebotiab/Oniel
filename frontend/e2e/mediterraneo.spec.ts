@@ -69,13 +69,16 @@ test.describe('Línea de València a Camp de Tarragona: une la alta velocidad de
     }
   })
 
-  test('de València a Barcelona hay tres recorridos por la costa, Vilafranca o Camp de Tarragona y se descarta la vuelta por Madrid', () => {
+  test('de València a Barcelona hay cinco recorridos por la costa, Vilafranca, Valls o Camp de Tarragona y se descarta la vuelta por Madrid', () => {
     const costa = findRoutes(grafo, SOROLLA, 'barcelona-sants')
-    expect(costa.map((r) => r.length_km)).toEqual([345.2, 360.4, 365.4])
+    expect(costa.map((r) => r.length_km)).toEqual([345.2, 360.4, 365.4, 377.6, 392.8])
     expect(costa[0].line_ids).toEqual([AV, LINEA, 'tarragona-barcelona'])
     expect(costa[1].line_ids).toEqual([AV, LINEA, 'tarragona-barcelona', 'sant-vicenc-vilafranca'])
     expect(costa[1].segment_ids.at(-1)).toBe('hospitalet-sants:l-hospitalet-de-llobregat:barcelona-sants')
     expect(costa[2].line_ids).toEqual([AV, LINEA, 'lav-madrid-barcelona'])
+    const valls = [AV, LINEA, 'tarragona-barcelona', 'reus-bif-vila-seca', 'la-plana-reus', 'lleida-valls-sant-vicenc']
+    expect(costa[3].line_ids).toEqual(valls)
+    expect(costa[4].line_ids).toEqual([...valls, 'sant-vicenc-vilafranca'])
     // sin el tope de los rodeos aparece: mide 2,9 veces lo que el camino de la costa
     const todos = findRoutes(grafo, SOROLLA, 'barcelona-sants', undefined, null, null)
     expect(todos.some(r => r.length_km === 1009.7)).toBe(true)
@@ -86,9 +89,11 @@ test.describe('Línea de València a Camp de Tarragona: une la alta velocidad de
     // y, desde la línea de València a Alicante por Xàtiva, dos más: por Albacete, Alicante y Xàtiva
     // por la costa de Tarragona hay que invertir la marcha en Cambrils (648,6 km; sin la regla de giro, 632,0), y los
     // dos que iban por Albacete a València ya no salen: giraban en la bifurcación de Albacete
-    expect(aBarcelona.slice(0, 6).map((r) => r.length_km)).toEqual([620.1, 648.6, 663.8, 734.8, 750.1, 755.0])
+    expect(aBarcelona.slice(0, 8).map((r) => r.length_km)).toEqual([620.1, 648.6, 663.8, 680.9, 696.2, 734.8, 750.1, 755.0])
     expect(aBarcelona[2].node_ids).toContain('vilafranca-del-penedes-convencional')
+    expect(aBarcelona[3].node_ids).toContain('valls')
     expect(aBarcelona[4].node_ids).toContain('vilafranca-del-penedes-convencional')
+    expect(aBarcelona[6].node_ids).toContain('vilafranca-del-penedes-convencional')
     expect(aBarcelona.some(r => r.node_ids.includes('almansa') && r.length_km === 829.9)).toBe(true)
     expect(aBarcelona[1].reverse_node_ids).toEqual(['cambrils'])
   })

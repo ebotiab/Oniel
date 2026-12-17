@@ -14,6 +14,7 @@ from typing import Any
 from oniel.domain.availability import Period, calendar_limits, reference_period
 from oniel.geo import haversine_km
 from oniel.gtfs.reader import GtfsFeed, read_feed
+from oniel.gtfs.regional import RegionalFiles
 from oniel.gtfs.trips import (
     LoadedLine,
     bypasses_of,
@@ -425,12 +426,39 @@ def validate_turns(spec_paths: Sequence[Path | ValidationLine], data_dir: Path) 
     segments: list[tuple[Leaving, dict[str, Any]]] = []
     stations: set[str] = set()
     reach: dict[str, float] = {}
+    groups: dict[str, dict[str, str]] = {}
+    serving: dict[str, set[str]] = {}
+    group_errors: list[str] = []
+    owners: dict[str, str] = {}
     for line in _lines(spec_paths, data_dir):
         spec = line.spec
         try:
             net = line.network
         except ValueError:
             continue
+        for n in spec.nodes:
+            serving.setdefault(n.id, set()).add(spec.line.id)
+            if not n.shared:
+                owner = owners.setdefault(n.id, spec.line.id)
+                if owner != spec.line.id:
+                    group_errors.append(
+                        f"{n.id}: lo definen {owner} y {spec.line.id}. Separar sus identificadores o declarar un único propietario si es un nodo común."
+                    )
+            if "track_groups" not in n.details:
+                continue
+            declared = n.details["track_groups"]
+            if (
+                n.shared
+                or n.kind != "estacion"
+                or not isinstance(declared, dict)
+                or any(not isinstance(g, str) or not g.strip() for g in declared.values())
+                or len(set(declared.values())) < 2
+                or not n.details.get("track_groups_source_id")
+                or not n.details.get("track_groups_checked_on")
+            ):
+                group_errors.append(f"{n.id}: revisar los grupos de vías y su fuente")
+            else:
+                groups[n.id] = declared
         reach.update(
             {n.id: n.details["turn_reach_m"] for n in spec.nodes if "turn_reach_m" in n.details}
         )
@@ -443,13 +471,19 @@ def validate_turns(spec_paths: Sequence[Path | ValidationLine], data_dir: Path) 
             for s in net.segments
             if not s.to_node.spec.segment_owner
         )
+    for node_id, assignment in groups.items():
+        if set(assignment) != serving[node_id]:
+            group_errors.append(
+                f"{node_id}: los grupos de vías no coinciden con las líneas de la estación"
+            )
     turns, problems = turn_sides(segments, stations, reach)
     return {
         "turns": {
             "nodes": len(turns),
             "junctions": sum(1 for sides in turns.values() if len(sides) > 2),
         },
-        "problems": [f"{p.node_id}: no se sabe qué giros permite ({p.detail})" for p in problems],
+        "problems": group_errors
+        + [f"{p.node_id}: no se sabe qué giros permite ({p.detail})" for p in problems],
     }
 
 
@@ -607,6 +641,7 @@ def validate_feed(
     trip_changes: Sequence[TripChange] = (),
     active_from: dt.date | None = None,
     require_rules: bool = True,
+    regional_files: RegionalFiles | None = None,
 ) -> tuple[list[dict[str, Any]], FeedSummary]:
     """Devuelve los informes y el resumen del horario sin retener sus viajes para el siguiente."""
     feed = read_feed(
@@ -615,6 +650,7 @@ def validate_feed(
         stop_id_aliases=stop_id_aliases,
         train_number_field=train_number_field,
         trip_changes=trip_changes,
+        regional_files=regional_files,
         active_from=active_from,
     )
     reports = [

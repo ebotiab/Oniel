@@ -310,6 +310,10 @@ def keep_rail(
             code = (
                 _split_period(trips, dates, original, change.period) if change.period else original
             )
+            if code != original and original in transfers_at:
+                # El plan temporal del otro extremo puede partir un viaje que
+                # ya tenía transbordo. Ambas variantes conservan el primero.
+                transfers_at[code] = transfers_at[original]
             if change.extension_of and change.join_at:
                 extensions[code] = (change.extension_of, change.join_at)
                 continue

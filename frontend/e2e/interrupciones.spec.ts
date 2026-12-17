@@ -122,7 +122,7 @@ test.describe('Interrupciones del servicio', () => {
   })
 
   test('antes de que empiece una interrupción no se marca nada', async ({ page }) => {
-    await page.clock.setFixedTime(new Date('2026-08-01T12:00:00'))
+    await page.clock.setFixedTime(new Date('2026-07-27T12:00:00'))
     await abrirLineaConvencional(page)
     await expect(page.getByTestId('esquema-tramo-16')).not.toHaveAttribute('data-interrumpido')
     await expect(page.getByTestId('cortes-linea')).toHaveCount(0)
@@ -163,7 +163,8 @@ test.describe('Interrupciones del servicio', () => {
     await expect(page.getByTestId('detalle-nodo').locator('.lista-simple .senal.roja')).toHaveCount(2)
     await page.goto('/cobertura')
     const cobertura = page.getByTestId('cobertura-interrupciones')
-    await expect(cobertura.getByTestId('interrupcion')).toHaveCount(3)
+    await expect(cobertura.getByTestId('interrupcion')).toHaveCount(4)
+    await expect(cobertura).toContainText('Les Borges Blanques – La Plana-Picamoixons')
     await expect(cobertura).toContainText('Bifurcación La Sagra – Córdoba')
     await expect(cobertura).toContainText('Almuradiel-Viso del Marqués – Alcolea de Córdoba')
     await expect(cobertura).toContainText('Espelúy – Jaén')

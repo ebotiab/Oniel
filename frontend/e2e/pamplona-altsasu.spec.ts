@@ -116,12 +116,12 @@ test('las fichas conservan las ofertas y las paradas del plan antes y después d
         expect(publicada?.arrival).toBe(llegada)
         const actual = llamadas(id).find((c) => c.train_number === numero)
         expect(actual).toBeDefined()
-        if (date === '2027-01-15') {
+        if (date === '2026-12-18') {
           expect(publicada).toEqual(actual)
         } else if (irun) {
           const viaje = numero === '00530' || numero === '00533'
-            ? `${numero}12026-12-17+${numero}22026-12-17`
-            : numero + '12026-12-16'
+            ? `${numero}12027-01-01+${numero}22027-01-01`
+            : numero + '12027-01-01'
           expect(publicada).toEqual({ ...actual, service_id: viaje })
         } else if (numero === '00533') {
           expect(publicada).toEqual({ ...actual, service_id: '0053312026-11-17+0053322026-11-17', origin_name: 'San Sebastián-Donostia', arrival: '08:20', departure: '08:21' })

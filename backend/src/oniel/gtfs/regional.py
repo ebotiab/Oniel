@@ -1,14 +1,21 @@
-"""Circulaciones de la R11 publicadas solo en el horario regional de Renfe."""
+"""Circulaciones de la R11 y la R13 publicadas solo en el horario regional de Renfe."""
 
 from __future__ import annotations
 
 import datetime as dt
 import zipfile
 from collections import defaultdict
-from dataclasses import replace
+from dataclasses import dataclass, replace
 from pathlib import Path
 
-from oniel.gtfs.reader import GtfsFeed, GtfsTrip, _rows, expand_calendar, parse_gtfs_time
+from oniel.gtfs.reader import (
+    GtfsFeed,
+    GtfsStopTime,
+    GtfsTrip,
+    _rows,
+    expand_calendar,
+    parse_gtfs_time,
+)
 from oniel.network.spec import RegionalOffer
 
 
@@ -34,34 +41,134 @@ def _check_times(trip: GtfsTrip, rows: list[dict[str, str]]) -> None:
         raise ValueError("El trayecto regional no coincide con las paradas y horas del nacional")
 
 
-def supplement(feed: GtfsFeed, path: Path, code: str, offer: RegionalOffer) -> None:
-    """Lee los días del fichero regional sin modificar ningún calendario del nacional."""
-    trip = feed.trips.get(code)
-    if not trip or trip.product != "Regional" or offer.route != "R11":
-        raise ValueError("Revisar el tren de referencia de la R11")
-    with zipfile.ZipFile(path.with_name(offer.file)) as archive:
+def _shuttles(
+    feed: GtfsFeed,
+    routes: set[str],
+    matches: list[dict[str, str]],
+    stops: dict[str, list[dict[str, str]]],
+    days: dict[str, set[dt.date]],
+) -> None:
+    """Lanzaderas de Les Borges. No hay un viaje equivalente en el fichero nacional."""
+    used = {
+        (t.train_number, day)
+        for t in feed.trips.values()
+        if t.train_number.startswith("3350")
+        for day in feed.service_dates[t.service_id]
+    }
+    # El fichero regional da una clave distinta por día. Solo se juntan horarios idénticos.
+    combined: dict[tuple[str, str, tuple[GtfsStopTime, ...]], set[dt.date]] = defaultdict(set)
+    for row in matches:
+        key, service = row["trip_id"], row["service_id"]
+        number = key.removeprefix(service).removesuffix("R13")
+        if (
+            row["route_id"] not in routes
+            or key != service + number + "R13"
+            or number not in {f"3350{i}" for i in range(10)}
+            or row.get("block_id") != service + number
+        ):
+            raise ValueError(f"Revisar el número y la línea de la lanzadera {key}")
+        calls: list[GtfsStopTime] = []
+        for i, r in enumerate(sorted(stops[key], key=lambda st: int(st["stop_sequence"])), 1):
+            arr, dep = parse_gtfs_time(r["arrival_time"]), parse_gtfs_time(r["departure_time"])
+            if (
+                r["stop_id"] not in feed.stops
+                or int(r["stop_sequence"]) != i
+                or r.get("pickup_type")
+                or r.get("drop_off_type")
+                or arr > dep
+                or (calls and calls[-1].departure_s >= arr)
+            ):
+                raise ValueError(f"Revisar la parada de la lanzadera {key}")
+            calls.append(GtfsStopTime(i, r["stop_id"], arr, dep, None, None))
+        ids = [c.stop_id for c in calls]
+        if ids and ids[0] == "73003":
+            ids.reverse()
+        if ids not in (["78400", "73001", "73002", "73003"], ["78400", "73002", "73003"]):
+            raise ValueError(f"Revisar el trayecto de la lanzadera {key}")
+        dates = days.get(service)
+        if (
+            not dates
+            or min(dates) < feed.feed_start
+            or max(dates) > feed.feed_end
+            or any((number, d) in used for d in dates)
+        ):
+            raise ValueError(f"Viaje de la R13 repetido o fuera del calendario en {key}")
+        used.update((number, d) for d in dates)
+        combined[(number, row["route_id"], tuple(calls))].update(dates)
+    for (number, route, times), dates in combined.items():
+        name = f"{number}@R13-{min(dates)}"
+        if name in feed.trips or name in feed.service_dates:
+            raise ValueError(f"Viaje regional duplicado {name}")
+        feed.trips[name] = GtfsTrip(name, route, name, number, "Regional", list(times))
+        feed.service_dates[name] = dates
+
+
+@dataclass
+class _Tables:
+    dates: dict[str, set[dt.date]]
+    routes: dict[str, set[str]]
+    trips: list[dict[str, str]]
+    stops: dict[str, list[dict[str, str]]]
+
+
+def _read(path: Path) -> _Tables:
+    with zipfile.ZipFile(path) as archive:
         tables = set(archive.namelist())
         days = expand_calendar(
             _rows(archive, "calendar.txt") if "calendar.txt" in tables else [],
             _rows(archive, "calendar_dates.txt") if "calendar_dates.txt" in tables else [],
         )
-        routes = {
-            r["route_id"]
-            for r in _rows(archive, "routes.txt")
-            if r["route_short_name"] == offer.route and r["route_type"] == "2"
-        }
-        wanted = set(offer.trips)
-        matches = [r for r in _rows(archive, "trips.txt") if r["trip_id"] in wanted]
-        stops = defaultdict(list)
+        routes: dict[str, set[str]] = defaultdict(set)
+        for row in _rows(archive, "routes.txt"):
+            if row["route_type"] == "2" and row["route_short_name"] in ("R11", "R13"):
+                routes[row["route_short_name"]].add(row["route_id"])
+        trips = list(_rows(archive, "trips.txt"))
+        allowed = {code for group in routes.values() for code in group}
+        wanted = {r["trip_id"] for r in trips if r["route_id"] in allowed}
+        stops: dict[str, list[dict[str, str]]] = defaultdict(list)
         for row in _rows(archive, "stop_times.txt"):
             if row["trip_id"] in wanted:
                 stops[row["trip_id"]].append(row)
+    return _Tables(days, routes, trips, stops)
+
+
+class RegionalFiles:
+    """Una lectura por fichero regional, aunque se use en varias ediciones nacionales."""
+
+    def __init__(self) -> None:
+        self._files: dict[Path, _Tables] = {}
+
+    def load(self, path: Path) -> _Tables:
+        if path not in self._files:
+            self._files[path] = _read(path)
+        return self._files[path]
+
+
+def supplement(
+    feed: GtfsFeed,
+    path: Path,
+    code: str | None,
+    offer: RegionalOffer,
+    files: RegionalFiles | None = None,
+) -> None:
+    """Lee los días del fichero regional sin modificar ningún calendario del nacional."""
+    data = (files or RegionalFiles()).load(path.with_name(offer.file))
+    routes = data.routes.get(offer.route, set())
+    days, stops = data.dates, data.stops
+    wanted = set(offer.trips)
+    matches = [r for r in data.trips if r["trip_id"] in wanted]
     if (
         len(matches) != len(offer.trips)
         or {r["trip_id"] for r in matches} != wanted
         or len(offer.trips) != len(wanted)
     ):
         raise ValueError("Falta un viaje regional o está repetido")
+    if code is None and offer.route == "R13":
+        _shuttles(feed, routes, matches, stops, days)
+        return
+    trip = feed.trips.get(code) if code is not None else None
+    if not trip or trip.product != "Regional" or offer.route != "R11":
+        raise ValueError("Revisar el tren de referencia de la R11")
     existing = {
         day
         for other in feed.trips.values()

@@ -371,6 +371,9 @@ def test_snapshot_alternatives_add_up_with_the_counts_of_each_line(
         "hospitalet-sants",
         "enlace-perales-del-rio",
         "enlace-jesus-joaquin-sorolla",
+        "lleida-valls-sant-vicenc",
+        "la-plana-reus",
+        "reus-bif-vila-seca",
     ]
     coverage = _read("coverage.json")
     assert str(exported.date) == coverage["reference_date"]
@@ -427,10 +430,10 @@ def test_snapshot_alternatives_add_up_with_the_counts_of_each_line(
         if en_obras:
             assert [s.trains for s in costa] == [20, 71, 71, 75, 75, 75, 0, 0]
             # El interior cierra un anillo. El 18096 que invierte en Tortosa sigue sin rodeo.
-            assert [s.with_alternative for s in costa] == [1, 7, 7, 7, 7, 7, 0, 0]
+            assert [s.with_alternative for s in costa] == [1, 52, 68, 66, 66, 66, 0, 0]
         else:
             assert [s.trains for s in costa] == [21, 62, 62, 66, 66, 66, 74, 74]
-            assert [s.with_alternative for s in costa] == [17, 56, 56, 62, 62, 62, 70, 70]
+            assert [s.with_alternative for s in costa] == [17, 58, 58, 62, 62, 62, 70, 70]
         interior = [
             s for s in exported.segments if s.segment_id.startswith("sant-vicenc-vilafranca:")
         ]
@@ -483,7 +486,7 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     # En Glòries los dos tramos del ramal de Estació de França quedan sin desvío.
     # Un único acceso a Joaquín Sorolla. El enlace de Jesús es de vía única
     # y los AVE que pasan por allí paran en la terminal antes o después.
-    assert (len(none), len(without)) == (202, 385)
+    assert (len(none), len(without)) == (202, 384)
     for section in (
         f"{JAEN}:espeluy:mengibar-artichuela",
         f"{JAEN}:mengibar-artichuela:jaen",
@@ -821,8 +824,8 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     # los cinco que entran y salen de Zaragoza-Delicias y de Lleida-Pirineus tienen el baipás, y
     # solo llevan los trenes que paran en la estación o salen de la línea por ella. Con la regla
     # de giro, el baipás no vale para los trenes que acaban en la estación o salen de ella hacia
-    # el otro lado: desde el baipás no se entra en ella sin invertir la marcha. Son 8 y 4 en la
-    # entrada a Zaragoza-Delicias y 16 en la salida de Lleida-Pirineus
+    # el otro lado. En Zaragoza son 8 y 4. Los 16 de Lleida disponen de otro itinerario
+    # entre estaciones por la línea convencional. No obliga a cruzar de ancho en Lleida.
     stations = {
         f"{BCN}:bif-moncasi:zaragoza-delicias": 56,
         f"{BCN}:zaragoza-delicias:bif-huesca": 55,
@@ -833,7 +836,7 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     without_bypass = {
         f"{BCN}:bif-moncasi:zaragoza-delicias": 8,
         f"{BCN}:zaragoza-delicias:bif-huesca": 4,
-        f"{BCN}:lleida-pirineus:bif-artesa-de-lleida": 16,
+        f"{BCN}:lleida-pirineus:bif-artesa-de-lleida": 0,
     }
     for s in barcelona:
         if s.segment_id in stations:
@@ -841,6 +844,11 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
                 stations[s.segment_id],
                 without_bypass.get(s.segment_id, 0),
             )
+    lleida = _of(exported.segments, f"{BCN}:lleida-pirineus:bif-artesa-de-lleida")
+    regional = next(g for g in lleida.groups if g.from_node_id == "lleida-pirineus")
+    assert (regional.trains, regional.to_node_id) == (16, "barcelona-sants")
+    assert regional.alternative is not None
+    assert regional.alternative.line_ids == ["lleida-valls-sant-vicenc", "tarragona-barcelona"]
     # los baipases llevan los que no paran: 22 el de Zaragoza y 42 el de Lleida. Con el baipás
     # cortado entrarían en la estación, 4,9 km y 6 minutos más en Zaragoza
     around_zaragoza = _of(exported.segments, "baipas-zaragoza:bif-moncasi:bif-canal-imperial")

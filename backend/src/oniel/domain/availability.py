@@ -100,7 +100,37 @@ class Availability:
         )
 
 
-def availability(datasets: Sequence[DatasetOut], day: dt.date | None) -> Availability:
+# El fichero nacional anuncia el viaje combinado de Lleida en las cinco ediciones.
+# Desde el 28/07/2026 se cambia al autobús en Les Borges y al tren en La Plana.
+# El fichero regional del 16/12 concreta el calendario de las lanzaderas (33500 a 33509).
+# Las fechas se contrastan contra el ZIP en test_valls_reus. Una edición nueva
+# necesita su propio cotejo, igual que los recortes de los viajes combinados.
+_VALLS = "lleida-valls-sant-vicenc"
+_LANZADERAS = {
+    "puigverd-de-lleida-artesa",
+    "juneda",
+    "les-borges-blanques",
+    f"{_VALLS}:lleida-pirineus:puigverd-de-lleida-artesa",
+    f"{_VALLS}:puigverd-de-lleida-artesa:juneda",
+    f"{_VALLS}:juneda:les-borges-blanques",
+}
+_ENLACES = {"lleida-pirineus", _VALLS}
+_EDICIONES = {
+    f"renfe-gtfs-av-ld-md-2026-{day}" for day in ("11-08", "11-12", "11-17", "12-16", "12-17")
+}
+
+
+def _sin_lanzaderas(dataset: DatasetOut, day: dt.date) -> bool:
+    return dataset.id in _EDICIONES and not (
+        dataset.retrieved_on >= dt.date(2026, 12, 16)
+        and dt.date(2026, 12, 16) <= day <= dt.date(2026, 12, 31)
+        and day != dt.date(2026, 12, 24)
+    )
+
+
+def availability(
+    datasets: Sequence[DatasetOut], day: dt.date | None, *, location: str | None = None
+) -> Availability:
     """Misma preferencia por edición que active_ids_sql, también dentro de una laguna."""
     if day is None:
         return Availability([], [])
@@ -117,10 +147,16 @@ def availability(datasets: Sequence[DatasetOut], day: dt.date | None) -> Availab
             missing.append(latest[key])
             continue
         current = active[key]
+        if location in _LANZADERAS and _sin_lanzaderas(current, day):
+            missing.append(current)
+            continue
         for limit in current.calendar_limits:
             if limit.start <= day <= limit.end:
                 (partial if limit.kind == "partial" else missing).append(current)
                 break
+        else:
+            if location in _ENLACES and _sin_lanzaderas(current, day):
+                partial.append(current)
     return Availability(missing, partial)
 
 

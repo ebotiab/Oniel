@@ -57,7 +57,7 @@ async def get_segment_services(
         date=day,
         passes=passes,
         counts=counts,
-        **availability(await datasets_repo.fetch_datasets(conn), day).warnings(
+        **availability(await datasets_repo.fetch_datasets(conn), day, location=segment.id).warnings(
             segment_operators(await network_repo.fetch_lines(conn), segment.line_id, segment.id),
         ),
         interruptions=await network_repo.fetch_interruptions(conn, day=day, segment_id=segment.id),
