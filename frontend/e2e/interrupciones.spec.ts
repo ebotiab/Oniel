@@ -121,8 +121,8 @@ test.describe('Interrupciones del servicio', () => {
     }
   })
 
-  test('antes de que empiece una interrupción no se marca nada', async ({ page }) => {
-    await page.clock.setFixedTime(new Date('2026-07-27T12:00:00'))
+  test('antes del primer corte de la red no se marca nada', async ({ page }) => {
+    await page.clock.setFixedTime(new Date('2025-02-16T12:00:00+01:00'))
     await abrirLineaConvencional(page)
     await expect(page.getByTestId('esquema-tramo-16')).not.toHaveAttribute('data-interrumpido')
     await expect(page.getByTestId('cortes-linea')).toHaveCount(0)
@@ -130,6 +130,30 @@ test.describe('Interrupciones del servicio', () => {
     await page.goto(`/tramo/${TRAMO_CORTADO}`)
     await expect(page.getByTestId('detalle-tramo')).toBeVisible()
     await expect(page.getByTestId('interrupcion')).toHaveCount(0)
+  })
+
+  test('en julio solo figura el corte de Teruel y la línea de Manzanares sigue abierta', async ({ page, isMobile }) => {
+    await page.clock.setFixedTime(new Date('2026-07-27T12:00:00+02:00'))
+    await abrirLineaConvencional(page)
+    await expect(page.getByTestId('esquema-tramo-16')).not.toHaveAttribute('data-interrumpido')
+    await expect(page.getByTestId('cortes-linea')).toHaveCount(0)
+    // La leyenda general solo aparece en escritorio. El mapa y la cobertura son comunes.
+    await expect(page.getByTestId('leyenda-interrupcion')).toHaveCount(isMobile ? 0 : 1)
+    await page.waitForFunction(() => (globalThis as unknown as ConMapa).__onielMap?.getSource('oniel-segments') !== undefined)
+    const lineas = await page.evaluate(async () => {
+      const map = (globalThis as unknown as ConMapa).__onielMap!
+      const data = (await (map.getSource('oniel-segments') as GeoJSONSource).getData()) as FeatureCollection
+      const cortes = data.features.filter((f) => f.properties?.interrumpido)
+      return [...new Set(cortes.map((f) => String(f.properties?.oniel_id).split(':')[0]))]
+    })
+    expect(lineas).toEqual(['zaragoza-teruel-sagunt'])
+    await page.goto(`/tramo/${TRAMO_CORTADO}`)
+    await expect(page.getByTestId('detalle-tramo')).toBeVisible()
+    await expect(page.getByTestId('interrupcion')).toHaveCount(0)
+    await page.goto('/cobertura')
+    const cortes = page.getByTestId('cobertura-interrupciones').getByTestId('interrupcion')
+    await expect(cortes).toHaveCount(1)
+    await expect(cortes).toContainText('Aguja de la CIM de Zaragoza – Sagunt')
   })
 
   test('simular un cierre en un tramo ya interrumpido lo indica', async ({ page }) => {
@@ -163,7 +187,8 @@ test.describe('Interrupciones del servicio', () => {
     await expect(page.getByTestId('detalle-nodo').locator('.lista-simple .senal.roja')).toHaveCount(2)
     await page.goto('/cobertura')
     const cobertura = page.getByTestId('cobertura-interrupciones')
-    await expect(cobertura.getByTestId('interrupcion')).toHaveCount(4)
+    await expect(cobertura.getByTestId('interrupcion')).toHaveCount(5)
+    await expect(cobertura).toContainText('Aguja de la CIM de Zaragoza – Sagunt')
     await expect(cobertura).toContainText('Les Borges Blanques – La Plana-Picamoixons')
     await expect(cobertura).toContainText('Bifurcación La Sagra – Córdoba')
     await expect(cobertura).toContainText('Almuradiel-Viso del Marqués – Alcolea de Córdoba')

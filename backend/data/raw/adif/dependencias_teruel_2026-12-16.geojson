@@ -1,0 +1,917 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": 21411,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.947259695856201,
+          41.59234749022
+        ]
+      },
+      "properties": {
+        "FID": 21411,
+        "NOMBRE": "CUARTE DE HUERVA",
+        "COD_DEPEND": "67002",
+        "COD_TRAMO": "026100010",
+        "COD_TIPO_D": "A",
+        "COD_ESTADO": "FS",
+        "COD_MUNICI": "502973",
+        "CODIGO_POS": "50012",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4606551.6015,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 21413,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.997451118397665,
+          41.5401111749471
+        ]
+      },
+      "properties": {
+        "FID": 21413,
+        "NOMBRE": "MARIA DE HUERVA (APD-CGD)",
+        "COD_DEPEND": "67004",
+        "COD_TRAMO": "026100020",
+        "COD_TIPO_D": "A",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "501633",
+        "CODIGO_POS": "50430",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4600653.5523,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19370,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.08607190549963,
+          41.4690390782733
+        ]
+      },
+      "properties": {
+        "FID": 19370,
+        "NOMBRE": "ARAÑALES DE MUEL",
+        "COD_DEPEND": "67007",
+        "COD_TRAMO": "026100030",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "501818",
+        "CODIGO_POS": "50450",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4592595.0227,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19371,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.15885944986837,
+          41.4044503262887
+        ]
+      },
+      "properties": {
+        "FID": 19371,
+        "NOMBRE": "LONGARES (APD)",
+        "COD_DEPEND": "67009",
+        "COD_TRAMO": "026100030",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "501438",
+        "CODIGO_POS": "50460",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4585292.0974,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 21415,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.22855832178979,
+          41.3355827248851
+        ]
+      },
+      "properties": {
+        "FID": 21415,
+        "NOMBRE": "CARIÑENA",
+        "COD_DEPEND": "67010",
+        "COD_TRAMO": "026100030",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "500732",
+        "CODIGO_POS": "50400",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4577524.6615,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19372,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.27849183630311,
+          41.2889489011467
+        ]
+      },
+      "properties": {
+        "FID": 19372,
+        "NOMBRE": "ENCINACORBA",
+        "COD_DEPEND": "67011",
+        "COD_TRAMO": "026100040",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "500981",
+        "CODIGO_POS": "50470",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4572263.1326,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19377,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.28699115927496,
+          41.1961316865283
+        ]
+      },
+      "properties": {
+        "FID": 19377,
+        "NOMBRE": "VILLARREAL DE HUERVA",
+        "COD_DEPEND": "67013",
+        "COD_TRAMO": "026100040",
+        "COD_TIPO_D": "A",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "502920",
+        "CODIGO_POS": "50490",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4561944.4148,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19422,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.27874091292919,
+          41.1654855131966
+        ]
+      },
+      "properties": {
+        "FID": 19422,
+        "NOMBRE": "VILLADOZ (APD)",
+        "COD_DEPEND": "67014",
+        "COD_TRAMO": "026100040",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "502838",
+        "CODIGO_POS": "50490",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4558555.7451,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 21417,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.25155299697906,
+          41.1394710495652
+        ]
+      },
+      "properties": {
+        "FID": 21417,
+        "NOMBRE": "BADULES (APD)",
+        "COD_DEPEND": "67015",
+        "COD_TRAMO": "026100040",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "500401",
+        "CODIGO_POS": "50491",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4555713.1085,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 21160,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.23983996017811,
+          41.1085203617508
+        ]
+      },
+      "properties": {
+        "FID": 21160,
+        "NOMBRE": "VILLAHERMOSA (APD)",
+        "COD_DEPEND": "67016",
+        "COD_TRAMO": "026100050",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "442524",
+        "CODIGO_POS": "44494",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4552296.8013,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19423,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.23792554136174,
+          41.0634666828234
+        ]
+      },
+      "properties": {
+        "FID": 19423,
+        "NOMBRE": "FERRERUELA",
+        "COD_DEPEND": "67017",
+        "COD_TRAMO": "026100050",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "441011",
+        "CODIGO_POS": "44490",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4547298.2636,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19424,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.25429055756485,
+          41.00885983864
+        ]
+      },
+      "properties": {
+        "FID": 19424,
+        "NOMBRE": "CUENCABUENA (APD)",
+        "COD_DEPEND": "67018",
+        "COD_TRAMO": "026100050",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "440504",
+        "CODIGO_POS": "44200",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4541208.2946,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19378,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.26909258186212,
+          40.9575704752258
+        ]
+      },
+      "properties": {
+        "FID": 19378,
+        "NOMBRE": "LECHAGO (APD)",
+        "COD_DEPEND": "67019",
+        "COD_TRAMO": "026100050",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "440504",
+        "CODIGO_POS": "44200",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4535489.5484,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 21419,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.26118002545732,
+          40.9365408971816
+        ]
+      },
+      "properties": {
+        "FID": 21419,
+        "NOMBRE": "NAVARRETE",
+        "COD_DEPEND": "67020",
+        "COD_TRAMO": "026100050",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "440504",
+        "CODIGO_POS": "44200",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4533168.1549,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19379,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.30037276454036,
+          40.9034420160005
+        ]
+      },
+      "properties": {
+        "FID": 19379,
+        "NOMBRE": "CALAMOCHA (APD)",
+        "COD_DEPEND": "67021",
+        "COD_TRAMO": "026100060",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "440504",
+        "CODIGO_POS": "44200",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4529428.7927,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 21421,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.33843640468749,
+          40.850706508855
+        ]
+      },
+      "properties": {
+        "FID": 21421,
+        "NOMBRE": "CAMINREAL-FUENTES CLARAS",
+        "COD_DEPEND": "67100",
+        "COD_TRAMO": "026100060",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "440563",
+        "CODIGO_POS": "44350",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4523512.8242,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19391,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.34047064401207,
+          40.8260224279683
+        ]
+      },
+      "properties": {
+        "FID": 19391,
+        "NOMBRE": "TORRIJO DEL CAMPO (APD)",
+        "COD_DEPEND": "67101",
+        "COD_TRAMO": "026100070",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "442329",
+        "CODIGO_POS": "44393",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4520769.3138,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 21166,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.35822807212259,
+          40.6841204745129
+        ]
+      },
+      "properties": {
+        "FID": 21166,
+        "NOMBRE": "VILLAFRANCA DEL CAMPO",
+        "COD_DEPEND": "67103",
+        "COD_TRAMO": "026100070",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "442519",
+        "CODIGO_POS": "44394",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4504988.3427,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19363,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.31300118434893,
+          40.5729044111934
+        ]
+      },
+      "properties": {
+        "FID": 19363,
+        "NOMBRE": "SANTA EULALIA DEL CAMPO",
+        "COD_DEPEND": "67105",
+        "COD_TRAMO": "026100070",
+        "COD_TIPO_D": "A",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "442097",
+        "CODIGO_POS": "44360",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4492714.6743,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 18590,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.24478181003421,
+          40.4553095643806
+        ]
+      },
+      "properties": {
+        "FID": 18590,
+        "NOMBRE": "CELLA",
+        "COD_DEPEND": "67107",
+        "COD_TRAMO": "026100080",
+        "COD_TIPO_D": "A",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "440769",
+        "CODIGO_POS": "44370",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4479773.5236,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 21164,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.36077498372636,
+          40.7822954542433
+        ]
+      },
+      "properties": {
+        "FID": 21164,
+        "NOMBRE": "MONREAL DEL CAMPO ( APD )",
+        "COD_DEPEND": "67113",
+        "COD_TRAMO": "026100070",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "441531",
+        "CODIGO_POS": "44300",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4515882.8436,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 18929,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.11025906592959,
+          40.3410118628835
+        ]
+      },
+      "properties": {
+        "FID": 18929,
+        "NOMBRE": "TERUEL",
+        "COD_DEPEND": "67200",
+        "COD_TRAMO": "026100080",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "442160",
+        "CODIGO_POS": "44001",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4467321.1146,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19392,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.985089472420995,
+          40.2732423070826
+        ]
+      },
+      "properties": {
+        "FID": 19392,
+        "NOMBRE": "PUERTO ESCANDON",
+        "COD_DEPEND": "67202",
+        "COD_TRAMO": "026100090",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "441927",
+        "CODIGO_POS": "44450",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4460032.7995,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20419,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.944616776658834,
+          40.2134335244929
+        ]
+      },
+      "properties": {
+        "FID": 20419,
+        "NOMBRE": "PUEBLA DE VALVERDE",
+        "COD_DEPEND": "67203",
+        "COD_TRAMO": "026100090",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "441927",
+        "CODIGO_POS": "44450",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4453472.6653,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20421,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.823414874718275,
+          40.1462382080793
+        ]
+      },
+      "properties": {
+        "FID": 20421,
+        "NOMBRE": "SARRION",
+        "COD_DEPEND": "67205",
+        "COD_TRAMO": "026100090",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "442101",
+        "CODIGO_POS": "44460",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4446259.5531,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20422,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.773381539805655,
+          40.1179371921987
+        ]
+      },
+      "properties": {
+        "FID": 20422,
+        "NOMBRE": "MORA DE RUBIELOS (APT-CGD)",
+        "COD_DEPEND": "67206",
+        "COD_TRAMO": "026100090",
+        "COD_TIPO_D": "A",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "440103",
+        "CODIGO_POS": "44470",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4443223.5859,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20702,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.740852450527032,
+          40.1106355960522
+        ]
+      },
+      "properties": {
+        "FID": 20702,
+        "NOMBRE": "RUBIELOS DE MORA (APD)",
+        "COD_DEPEND": "67207",
+        "COD_TRAMO": "026100090",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "440103",
+        "CODIGO_POS": "44477",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4442483.0194,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 18930,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.696280384188073,
+          40.0117166678718
+        ]
+      },
+      "properties": {
+        "FID": 18930,
+        "NOMBRE": "BARRACAS",
+        "COD_DEPEND": "67208",
+        "COD_TRAMO": "026100090",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "120206",
+        "CODIGO_POS": "12420",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4431599.8408,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20708,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.636845392981954,
+          39.9647337566111
+        ]
+      },
+      "properties": {
+        "FID": 20708,
+        "NOMBRE": "MASADAS BLANCAS",
+        "COD_DEPEND": "67210",
+        "COD_TRAMO": "026100100",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "121401",
+        "CODIGO_POS": "12460",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4426517.3417,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 21423,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.572026802135731,
+          39.9473050882947
+        ]
+      },
+      "properties": {
+        "FID": 21423,
+        "NOMBRE": "CAUDIEL",
+        "COD_DEPEND": "67211",
+        "COD_TRAMO": "026100100",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "120430",
+        "CODIGO_POS": "12440",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4424731.4127,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20711,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.56939049223712,
+          39.9149670254258
+        ]
+      },
+      "properties": {
+        "FID": 20711,
+        "NOMBRE": "JERICA-VIVER",
+        "COD_DEPEND": "67212",
+        "COD_TRAMO": "026100110",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "120712",
+        "CODIGO_POS": "12450",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4421147.8077,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20720,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.482348633518054,
+          39.8470995278196
+        ]
+      },
+      "properties": {
+        "FID": 20720,
+        "NOMBRE": "SEGORBE-CIUDAD",
+        "COD_DEPEND": "67215",
+        "COD_TRAMO": "026100110",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "121042",
+        "CODIGO_POS": "12400",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4413820.3098,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 18932,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.348211352113844,
+          39.7062813521384
+        ]
+      },
+      "properties": {
+        "FID": 18932,
+        "NOMBRE": "ESTIVELLA-ALBALAT DELS TARONGERS",
+        "COD_DEPEND": "67221",
+        "COD_TRAMO": "026100120",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "461206",
+        "CODIGO_POS": "46590",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4398520.3915,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19684,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.93855168756875,
+          41.6700760982479
+        ]
+      },
+      "properties": {
+        "FID": 19684,
+        "NOMBRE": "CIM AGUJA KM. 0,7",
+        "COD_DEPEND": "A7081",
+        "COD_TRAMO": "022140010",
+        "COD_TIPO_D": "B",
+        "COD_ESTADO": "FS",
+        "COD_MUNICI": "502973",
+        "CODIGO_POS": "50011",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4615199.1354,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20356,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.985493261798117,
+          41.6230362787156
+        ]
+      },
+      "properties": {
+        "FID": 20356,
+        "NOMBRE": "BIF.PLAZA-AG.KM.8,9",
+        "COD_DEPEND": "A7086",
+        "COD_TRAMO": "022140030",
+        "COD_TIPO_D": "B",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "502973",
+        "CODIGO_POS": "50012",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4609883.8446,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20934,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.279331588720972,
+          39.6717062429985
+        ]
+      },
+      "properties": {
+        "FID": 20934,
+        "NOMBRE": "SAGUNT-AGUJA KM. 268,8.",
+        "COD_DEPEND": "B6722",
+        "COD_TRAMO": "026100140",
+        "COD_TIPO_D": "B",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "462205",
+        "CODIGO_POS": "46500",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4394856.1081,
+        "V_DESDE": 67
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20357,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.948980666361058,
+          41.6142106500419
+        ]
+      },
+      "properties": {
+        "FID": 20357,
+        "NOMBRE": "BIF. TERUEL",
+        "COD_DEPEND": "B7081",
+        "COD_TRAMO": "022140040",
+        "COD_TIPO_D": "B",
+        "COD_ESTADO": "FS",
+        "COD_MUNICI": "502973",
+        "CODIGO_POS": "50012",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4608975.6501,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19685,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.995208699014259,
+          41.6343480102021
+        ]
+      },
+      "properties": {
+        "FID": 19685,
+        "NOMBRE": "BIF. PLAZA",
+        "COD_DEPEND": "B7082",
+        "COD_TRAMO": "022140020",
+        "COD_TIPO_D": "B",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "502973",
+        "CODIGO_POS": "50197",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4611120.9184,
+        "V_DESDE": 1
+      }
+    }
+  ]
+}

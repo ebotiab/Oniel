@@ -428,6 +428,7 @@ def validate_turns(spec_paths: Sequence[Path | ValidationLine], data_dir: Path) 
     stations: set[str] = set()
     reach: dict[str, float] = {}
     groups: dict[str, dict[str, str]] = {}
+    reversals: dict[str, list[list[str]]] = {}
     serving: dict[str, set[str]] = {}
     group_errors: list[str] = []
     owners: dict[str, str] = {}
@@ -445,6 +446,31 @@ def validate_turns(spec_paths: Sequence[Path | ValidationLine], data_dir: Path) 
                     group_errors.append(
                         f"{n.id}: lo definen {owner} y {spec.line.id}. Separar sus identificadores o declarar un único propietario si es un nodo común."
                     )
+            if "reversal_pairs" in n.details:
+                pairs = n.details["reversal_pairs"]
+                try:
+                    dt.date.fromisoformat(str(n.details.get("reversal_pairs_checked_on")))
+                except ValueError:
+                    group_errors.append(f"{n.id}: fecha de la inversión de marcha inválida")
+                if (
+                    n.shared
+                    or n.kind != "estacion"
+                    or not isinstance(pairs, list)
+                    or not pairs
+                    or any(
+                        not isinstance(pair, list)
+                        or len(pair) != 2
+                        or not all(isinstance(s, str) for s in pair)
+                        or pair[0] == pair[1]
+                        for pair in pairs
+                    )
+                    or len({frozenset(pair) for pair in pairs}) != len(pairs)
+                    or n.details.get("reversal_pairs_source_id")
+                    not in [source.id for source in load_sources(data_dir / "curated/sources.json")]
+                ):
+                    group_errors.append(f"{n.id}: revisar las inversiones de marcha y su fuente")
+                else:
+                    reversals[n.id] = pairs
             if "track_groups" not in n.details:
                 continue
             declared = n.details["track_groups"]
@@ -477,6 +503,12 @@ def validate_turns(spec_paths: Sequence[Path | ValidationLine], data_dir: Path) 
             for s in net.segments
             if not s.to_node.spec.segment_owner
         )
+    for node_id, pairs in reversals.items():
+        incident = {
+            edge.id for edge, _ in segments if node_id in (edge.from_node_id, edge.to_node_id)
+        }
+        if any(s not in incident for pair in pairs for s in pair):
+            group_errors.append(f"{node_id}: un tramo de la inversión no llega a la estación")
     for node_id, assignment in groups.items():
         # La excepción por tramo solo es válida si ese tramo llega a la estación.
         # Sigue haciendo falta la asignación general de cada una de las líneas.

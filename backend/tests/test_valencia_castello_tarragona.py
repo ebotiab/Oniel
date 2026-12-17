@@ -42,7 +42,7 @@ SHAPES = {
     (JOIN, CASTELLO): 17,
     # Intercity y regionales de València a Barcelona por Tarragona ciudad
     (FEREDAT, NORD): 8,
-    # Media Distancia de València a Teruel y Zaragoza: hasta Sagunt
+    # El GTFS sin corregir aún incluye seis autobuses de Teruel hasta Sagunt.
     ("sagunt", NORD): 6,
     (FEREDAT, "vinaros"): 2,
     # Avant Exprés de Tortosa a Barcelona por la alta velocidad
@@ -155,10 +155,9 @@ def test_camp_and_the_link_from_jesus_meet_the_coast(coast: BuiltNetwork) -> Non
     assert coast.spec.stop_mappings["03216"].node is None
     assert coast.spec.stop_mappings["03216"].exits == [JOIN]
 
-    # lo que sigue sin cargar sale a trazos; hacia el sur ya está la línea de Xàtiva y Alicante
-    assert {c.id: c.node_id for c in coast.spec.connections} == {
-        "sagunt-teruel": "sagunt",
-    }
+    # En Sagunt ya enlaza el trazado por Teruel. Los autobuses no son servicios del tramo.
+    assert not coast.spec.connections
+    assert coast.spec.stop_mappings["67215"].exits == ["sagunt"]
 
 
 def test_gauge_and_signalling_change_along_the_line(coast: BuiltNetwork) -> None:

@@ -95,6 +95,11 @@ class NodeOut(BaseModel):
     seq: int
 
     @property
+    def reversal_pairs(self) -> list[tuple[str, str]]:
+        """Tramos que salen por el mismo lado de la estación, en cualquier orden."""
+        return [tuple(pair) for pair in self.details.get("reversal_pairs", [])]
+
+    @property
     def track_groups(self) -> dict[str, str]:
         """Grupos separados por espacios. La regla del tramo tiene prioridad sobre la de la línea."""
         return dict(self.details.get("track_groups", {}))
@@ -273,6 +278,7 @@ class NodeIndexOut(BaseModel):
     km: float
     reference_pk_km: float | None = Field(default=None, exclude_if=lambda v: v is None)
     seq: int
+    reversal_pairs: list[tuple[str, str]] = Field(default_factory=list, exclude_if=lambda v: not v)
     track_groups: dict[str, str] = Field(default_factory=dict, exclude_if=lambda v: not v)
 
 

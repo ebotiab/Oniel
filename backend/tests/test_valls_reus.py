@@ -195,6 +195,8 @@ def test_estacion_y_paet_de_l_espluga_no_forman_un_empalme(tmp_path: Path) -> No
         DATA_DIR / "curated/zaragoza-delicias-miraflores.json",
         DATA_DIR / "curated/zaragoza-castejon-logrono.json",
         DATA_DIR / "curated/miraflores-tardienta-lleida.json",
+        DATA_DIR / "curated/zaragoza-teruel-sagunt.json",
+        DATA_DIR / "curated/valencia-castello-tarragona.json",
         DATA_DIR / "curated/lav-zaragoza-huesca.json",
     ]
     assert not validate_turns([*lines, path], DATA_DIR)["problems"]

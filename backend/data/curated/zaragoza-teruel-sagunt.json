@@ -1,0 +1,1038 @@
+{
+  "line": {
+    "id": "zaragoza-teruel-sagunt",
+    "name": "Línea convencional Zaragoza – Teruel – Sagunt",
+    "short_name": "610",
+    "sort_order": 81,
+    "zone": "aragon-navarra-rioja",
+    "mode": "ferrocarril",
+    "infrastructure_manager": "adif",
+    "gauge_mm": 1668,
+    "electrification": "Sin electrificar",
+    "max_speed_kmh": 200,
+    "tracks": 1,
+    "pk_origin_km": 339.4,
+    "pk_decreasing": true,
+    "pk_restarts": [
+      {
+        "node": "aguja-cim-zaragoza",
+        "pk_km": 0,
+        "pk_decreasing": false
+      },
+      {
+        "node": "bif-teruel",
+        "pk_km": 113.6,
+        "pk_decreasing": true
+      },
+      {
+        "node": "caminreal-fuentes-claras",
+        "pk_km": 68.3,
+        "pk_decreasing": false
+      }
+    ],
+    "reference_length_km": 329.184,
+    "status": "disponible",
+    "verification_source_id": "adif-declaracion-red-2026-mapas",
+    "description": "Desde Zaragoza-Delicias la línea sale hacia Casetas y gira al sur en la aguja de la CIM. Rodea la ciudad por la doble vía de La Cartuja y, en la bifurcación Teruel, toma la vía única de Cariñena. Por el valle del Jiloca llega a Teruel.\n\nAl sur de Teruel la vía sube al puerto de Escandón. Pasa por Barracas y desciende por el valle del Palancia hasta Sagunt. Los trenes que seguían a València entraban en la estación de Sagunt y volvían hacia el sur por la línea de la costa.\n\nDesde el 17 de febrero de 2025 Renfe presta por carretera los servicios regionales de este corredor. Las paradas del mapa son las del tren antes de las obras.",
+    "geometry_source": {
+      "source_id": "adif-tramos-v68",
+      "parts": [
+        {
+          "source_id": "osm-relation-6205861",
+          "file": "raw/osm/relation_6205861_cercanias_c1_casetas_miraflores_2026-11-20.json",
+          "relation_id": 6205861,
+          "from": [
+            -0.9113881,
+            41.6585732
+          ],
+          "to": [
+            -0.932415,
+            41.6706395
+          ]
+        },
+        {
+          "adif_sections": [
+            "022840010",
+            "022140020",
+            "022140030",
+            "022140040",
+            "026100010",
+            "026100020",
+            "026100030",
+            "026100040",
+            "026100050",
+            "026100060",
+            "026100070",
+            "026100080",
+            "026100090",
+            "026100100",
+            "026100110",
+            "026100120",
+            "026100130",
+            "026100140",
+            "026100150"
+          ],
+          "from": [
+            -0.932415,
+            41.6706395
+          ],
+          "source_id": "adif-tramos-v68",
+          "to": [
+            -0.2717827,
+            39.6754131
+          ],
+          "trim": true,
+          "file": "raw/adif/tramos_2026-12-16.geojson.gz"
+        }
+      ]
+    }
+  },
+  "operators": [
+    {
+      "id": "adif",
+      "name": "Adif / Adif Alta Velocidad",
+      "role": "administrador_infraestructura",
+      "source_id": "adif-mapa-red"
+    },
+    {
+      "id": "renfe",
+      "name": "Renfe Viajeros",
+      "role": "operador",
+      "source_id": "renfe-gtfs-av-ld-md"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "zaragoza-delicias",
+      "name": "Zaragoza-Delicias",
+      "kind": "estacion",
+      "position": {
+        "lon": -0.9113881,
+        "lat": 41.6585732
+      },
+      "shared": true,
+      "anchor_geometry": true,
+      "adif_code": "04040"
+    },
+    {
+      "id": "aguja-cim-zaragoza",
+      "name": "Aguja de la CIM de Zaragoza",
+      "kind": "bifurcacion",
+      "position": {
+        "lon": -0.932369,
+        "lat": 41.670681
+      },
+      "shared": true,
+      "anchor_geometry": true,
+      "segment_owner": "zaragoza-castejon-logrono",
+      "rank": "secundario"
+    },
+    {
+      "id": "aguja-cim-teruel",
+      "name": "Aguja de la CIM de la línea 214",
+      "kind": "referencia",
+      "adif_code": "A7081",
+      "position": {
+        "lon": -0.93855169,
+        "lat": 41.6700761
+      },
+      "source_id": "adif-dependencias-teruel",
+      "description": "El ramal que viene de Delicias se incorpora a la doble vía que rodea Zaragoza por el sur.",
+      "reference_pk_km": 0.7
+    },
+    {
+      "id": "bif-plaza",
+      "name": "Bifurcación Plaza",
+      "kind": "referencia",
+      "adif_code": "B7082",
+      "position": {
+        "lon": -0.9952087,
+        "lat": 41.63434801
+      },
+      "source_id": "adif-dependencias-teruel",
+      "description": "La vía hacia Teruel deja a un lado el acceso a la terminal de mercancías de Zaragoza-Plaza.",
+      "reference_pk_km": 7.3
+    },
+    {
+      "id": "aguja-bif-plaza",
+      "name": "Aguja de la bifurcación Plaza",
+      "kind": "referencia",
+      "adif_code": "A7086",
+      "position": {
+        "lon": -0.98549326,
+        "lat": 41.62303628
+      },
+      "source_id": "adif-dependencias-teruel",
+      "description": "La vía que sale de Zaragoza-Plaza se une al recorrido hacia Teruel.",
+      "reference_pk_km": 8.9
+    },
+    {
+      "id": "bif-teruel",
+      "name": "Bifurcación Teruel",
+      "kind": "referencia",
+      "adif_code": "B7081",
+      "position": {
+        "lon": -0.94898067,
+        "lat": 41.61421065
+      },
+      "source_id": "adif-dependencias-teruel",
+      "description": "La línea de Teruel se separa aquí de la que sigue por el sur de Zaragoza hacia La Cartuja."
+    },
+    {
+      "id": "cuarte-de-huerva",
+      "name": "Cuarte de Huerva",
+      "kind": "referencia",
+      "adif_code": "67002",
+      "position": {
+        "lon": -0.9472597,
+        "lat": 41.59234749
+      },
+      "source_id": "adif-dependencias-teruel",
+      "description": "Al sur de la bifurcación Teruel, en Cuarte cambia el sistema de bloqueo. Los trenes regionales pasaban sin parar.",
+      "reference_pk_km": 110.1
+    },
+    {
+      "id": "maria-de-huerva",
+      "name": "María de Huerva",
+      "kind": "estacion",
+      "adif_code": "67004",
+      "position": {
+        "lon": -0.99745112,
+        "lat": 41.54011117
+      },
+      "source_id": "adif-dependencias-teruel",
+      "description": "Primera parada después de Zaragoza-Delicias en el regional que sigue a Teruel. Queda al sur de Cuarte de Huerva.",
+      "reference_pk_km": 102.9
+    },
+    {
+      "id": "aranales-de-muel",
+      "name": "Arañales de Muel",
+      "kind": "estacion",
+      "adif_code": "67007",
+      "position": {
+        "lon": -1.08607191,
+        "lat": 41.46903908
+      },
+      "source_id": "adif-dependencias-teruel",
+      "description": "En el valle del Huerva, entre María de Huerva y Longares. El horario anterior a las obras distinguía los trenes con parada en Muel de los que seguían hasta Cariñena."
+    },
+    {
+      "id": "longares",
+      "name": "Longares",
+      "kind": "estacion",
+      "adif_code": "67009",
+      "position": {
+        "lon": -1.15885945,
+        "lat": 41.40445033
+      },
+      "source_id": "adif-dependencias-teruel",
+      "description": "El regional de última hora de Zaragoza a Teruel y el de primera hora de vuelta paraban en Longares antes del corte."
+    },
+    {
+      "id": "carinena",
+      "name": "Cariñena",
+      "kind": "estacion",
+      "adif_code": "67010",
+      "position": {
+        "lon": -1.22855832,
+        "lat": 41.33558272
+      },
+      "source_id": "adif-dependencias-teruel",
+      "description": "Al sur de Cariñena la vía sube hacia Encinacorba. Durante el corte hay enlaces por carretera hacia Calamocha y Encinacorba.",
+      "reference_pk_km": 70.7
+    },
+    {
+      "id": "encinacorba",
+      "name": "Encinacorba",
+      "kind": "estacion",
+      "adif_code": "67011",
+      "position": {
+        "lon": -1.27849184,
+        "lat": 41.2889489
+      },
+      "source_id": "adif-dependencias-teruel",
+      "description": "Última parada antes de cruzar el puerto de Encinacorba camino de Villarreal de Huerva."
+    },
+    {
+      "id": "villarreal-de-huerva",
+      "name": "Villarreal de Huerva",
+      "kind": "estacion",
+      "adif_code": "67013",
+      "position": {
+        "lon": -1.28699116,
+        "lat": 41.19613169
+      },
+      "source_id": "adif-dependencias-teruel",
+      "description": "Entre Encinacorba y Villadoz, en el tramo en el que el tren vuelve al valle del Huerva."
+    },
+    {
+      "id": "villadoz",
+      "name": "Villadoz",
+      "kind": "estacion",
+      "adif_code": "67014",
+      "position": {
+        "lon": -1.27874091,
+        "lat": 41.16548551
+      },
+      "source_id": "adif-dependencias-teruel",
+      "description": "En el recorrido de Zaragoza a Teruel, el apeadero queda entre Villarreal de Huerva y Badules."
+    },
+    {
+      "id": "badules",
+      "name": "Badules",
+      "kind": "estacion",
+      "adif_code": "67015",
+      "position": {
+        "lon": -1.251553,
+        "lat": 41.13947105
+      },
+      "source_id": "adif-dependencias-teruel",
+      "description": "Última parada en la provincia de Zaragoza. Hacia Teruel la vía sigue por Villahermosa del Campo.",
+      "reference_pk_km": 38.2
+    },
+    {
+      "id": "villahermosa-del-campo",
+      "name": "Villahermosa del Campo",
+      "kind": "estacion",
+      "adif_code": "67016",
+      "position": {
+        "lon": -1.23983996,
+        "lat": 41.10852036
+      },
+      "source_id": "adif-dependencias-teruel",
+      "description": "Primera parada en la provincia de Teruel desde Zaragoza. La vía llega desde Badules y continúa a Ferreruela."
+    },
+    {
+      "id": "ferreruela-de-huerva",
+      "name": "Ferreruela de Huerva",
+      "kind": "estacion",
+      "adif_code": "67017",
+      "position": {
+        "lon": -1.23792554,
+        "lat": 41.06346668
+      },
+      "source_id": "adif-dependencias-teruel",
+      "description": "El ferrocarril deja el valle del Huerva camino de Cuencabuena y el Jiloca."
+    },
+    {
+      "id": "cuencabuena",
+      "name": "Cuencabuena",
+      "kind": "estacion",
+      "adif_code": "67018",
+      "position": {
+        "lon": -1.25429056,
+        "lat": 41.00885984
+      },
+      "source_id": "adif-dependencias-teruel",
+      "description": "El apeadero queda en el tramo entre Ferreruela de Huerva y Lechago, al norte de Calamocha."
+    },
+    {
+      "id": "lechago",
+      "name": "Lechago",
+      "kind": "estacion",
+      "adif_code": "67019",
+      "position": {
+        "lon": -1.26909258,
+        "lat": 40.95757048
+      },
+      "source_id": "adif-dependencias-teruel",
+      "description": "La vía pasa por Lechago y sigue hacia Navarrete antes de llegar a Calamocha."
+    },
+    {
+      "id": "navarrete-del-rio",
+      "name": "Navarrete del Río",
+      "kind": "estacion",
+      "adif_code": "67020",
+      "position": {
+        "lon": -1.26118003,
+        "lat": 40.9365409
+      },
+      "source_id": "adif-dependencias-teruel",
+      "description": "Entre Lechago y Calamocha-Nueva. Desde aquí el ferrocarril se dirige al valle del Jiloca.",
+      "reference_pk_km": 13.1
+    },
+    {
+      "id": "calamocha-nueva",
+      "name": "Calamocha-Nueva",
+      "kind": "estacion",
+      "adif_code": "67021",
+      "position": {
+        "lon": -1.30037276,
+        "lat": 40.90344202
+      },
+      "source_id": "adif-dependencias-teruel",
+      "description": "Parada de Calamocha en la línea de Zaragoza a Teruel. Hacia el sur la vía continúa a Caminreal."
+    },
+    {
+      "id": "caminreal-fuentes-claras",
+      "name": "Caminreal-Fuentes Claras",
+      "kind": "estacion",
+      "adif_code": "67100",
+      "position": {
+        "lon": -1.3384364,
+        "lat": 40.85070651
+      },
+      "source_id": "adif-dependencias-teruel",
+      "description": "Aquí cambia la referencia kilométrica. Los puntos kilométricos bajan desde Zaragoza hasta Caminreal y vuelven a subir hacia Teruel."
+    },
+    {
+      "id": "torrijo-del-campo",
+      "name": "Torrijo del Campo",
+      "kind": "estacion",
+      "adif_code": "67101",
+      "position": {
+        "lon": -1.34047064,
+        "lat": 40.82602243
+      },
+      "source_id": "adif-dependencias-teruel",
+      "description": "En el valle del Jiloca, entre Caminreal-Fuentes Claras y Monreal del Campo."
+    },
+    {
+      "id": "monreal-del-campo",
+      "name": "Monreal del Campo",
+      "kind": "estacion",
+      "adif_code": "67113",
+      "position": {
+        "lon": -1.36077498,
+        "lat": 40.78229545
+      },
+      "source_id": "adif-dependencias-teruel",
+      "description": "El apeadero de Monreal del Campo queda en la línea de Teruel entre Torrijo y Villafranca del Campo."
+    },
+    {
+      "id": "villafranca-del-campo",
+      "name": "Villafranca del Campo",
+      "kind": "estacion",
+      "adif_code": "67103",
+      "position": {
+        "lon": -1.35822807,
+        "lat": 40.68412047
+      },
+      "source_id": "adif-dependencias-teruel",
+      "description": "Los regionales que paraban aquí entraban por Monreal del Campo desde Zaragoza y por Santa Eulalia desde Teruel."
+    },
+    {
+      "id": "santa-eulalia-del-campo",
+      "name": "Santa Eulalia del Campo",
+      "kind": "estacion",
+      "adif_code": "67105",
+      "position": {
+        "lon": -1.31300118,
+        "lat": 40.57290441
+      },
+      "source_id": "adif-dependencias-teruel",
+      "description": "Al sur de Villafranca del Campo, la línea continúa por el valle del Jiloca hacia Cella.",
+      "reference_pk_km": 100
+    },
+    {
+      "id": "cella",
+      "name": "Cella",
+      "kind": "estacion",
+      "adif_code": "67107",
+      "position": {
+        "lon": -1.24478181,
+        "lat": 40.45530956
+      },
+      "source_id": "adif-dependencias-teruel",
+      "description": "Última parada del horario regional antes de Teruel en el viaje desde Zaragoza."
+    },
+    {
+      "id": "teruel",
+      "name": "Teruel",
+      "kind": "estacion",
+      "adif_code": "67200",
+      "position": {
+        "lon": -1.11025907,
+        "lat": 40.34101186
+      },
+      "source_id": "adif-dependencias-teruel",
+      "description": "La estación queda junto al río Turia, al pie del centro histórico. Desde aquí los trenes hacia Sagunt suben al puerto de Escandón. Los regionales de recorrido más corto terminan en Teruel.",
+      "reference_pk_km": 132.2
+    },
+    {
+      "id": "puerto-escandon",
+      "name": "Puerto Escandón",
+      "kind": "estacion",
+      "adif_code": "67202",
+      "position": {
+        "lon": -0.98508947,
+        "lat": 40.27324231
+      },
+      "source_id": "adif-dependencias-teruel",
+      "description": "En el alto entre Teruel y La Puebla de Valverde. Antes de las obras paraban un tren de mañana hacia València y otro en sentido contrario."
+    },
+    {
+      "id": "la-puebla-de-valverde",
+      "name": "La Puebla de Valverde",
+      "kind": "estacion",
+      "adif_code": "67203",
+      "position": {
+        "lon": -0.94461678,
+        "lat": 40.21343352
+      },
+      "source_id": "adif-dependencias-teruel",
+      "description": "Al sur del puerto de Escandón, la vía baja hacia Sarrión."
+    },
+    {
+      "id": "sarrion",
+      "name": "Sarrión",
+      "kind": "estacion",
+      "adif_code": "67205",
+      "position": {
+        "lon": -0.82341487,
+        "lat": 40.14623821
+      },
+      "source_id": "adif-dependencias-teruel",
+      "description": "Parada de la línea de Teruel a Sagunt entre La Puebla de Valverde y Mora de Rubielos."
+    },
+    {
+      "id": "mora-de-rubielos",
+      "name": "Mora de Rubielos",
+      "kind": "estacion",
+      "adif_code": "67206",
+      "position": {
+        "lon": -0.77338154,
+        "lat": 40.11793719
+      },
+      "source_id": "adif-dependencias-teruel",
+      "description": "Los trenes de Teruel llegan primero a Mora de Rubielos y después a Rubielos de Mora. Son dos paradas distintas."
+    },
+    {
+      "id": "rubielos-de-mora",
+      "name": "Rubielos de Mora",
+      "kind": "estacion",
+      "adif_code": "67207",
+      "position": {
+        "lon": -0.74085245,
+        "lat": 40.1106356
+      },
+      "source_id": "adif-dependencias-teruel",
+      "description": "Entre Mora de Rubielos y Barracas. Es la última parada en Aragón del horario anterior al corte."
+    },
+    {
+      "id": "barracas",
+      "name": "Barracas",
+      "kind": "estacion",
+      "adif_code": "67208",
+      "position": {
+        "lon": -0.69628038,
+        "lat": 40.01171667
+      },
+      "source_id": "adif-dependencias-teruel",
+      "description": "Primera parada en la provincia de Castellón desde Teruel. La línea sigue hacia el valle del Palancia.",
+      "reference_pk_km": 195
+    },
+    {
+      "id": "masadas-blancas",
+      "name": "Masadas Blancas",
+      "kind": "referencia",
+      "adif_code": "67210",
+      "position": {
+        "lon": -0.63684539,
+        "lat": 39.96473376
+      },
+      "source_id": "adif-dependencias-teruel",
+      "description": "Por aquí la vía desciende desde Barracas hacia Caudiel. Cambia el sistema de bloqueo."
+    },
+    {
+      "id": "caudiel",
+      "name": "Caudiel",
+      "kind": "estacion",
+      "adif_code": "67211",
+      "position": {
+        "lon": -0.5720268,
+        "lat": 39.94730509
+      },
+      "source_id": "adif-dependencias-teruel",
+      "description": "Al norte de Jérica-Viver. Antes del corte, parte de los trenes regionales de Teruel paraban en Caudiel y otros seguían hasta Segorbe.",
+      "reference_pk_km": 218.1
+    },
+    {
+      "id": "jerica-viver",
+      "name": "Jérica-Viver",
+      "kind": "estacion",
+      "adif_code": "67212",
+      "position": {
+        "lon": -0.56939049,
+        "lat": 39.91496703
+      },
+      "source_id": "adif-dependencias-teruel",
+      "description": "Parada entre Caudiel y Segorbe-Ciudad en el trayecto de los regionales por el valle del Palancia."
+    },
+    {
+      "id": "segorbe-ciudad",
+      "name": "Segorbe-Ciudad",
+      "kind": "estacion",
+      "adif_code": "67215",
+      "position": {
+        "lon": -0.48234863,
+        "lat": 39.84709953
+      },
+      "source_id": "adif-dependencias-teruel",
+      "description": "La parada de los trenes de Teruel en Segorbe es la de Ciudad. Desde aquí el horario regional llegaba a Sagunt sin paradas intermedias."
+    },
+    {
+      "id": "estivella",
+      "name": "Estivella",
+      "kind": "referencia",
+      "adif_code": "67221",
+      "position": {
+        "lon": -0.34821135,
+        "lat": 39.70628135
+      },
+      "source_id": "adif-dependencias-teruel",
+      "description": "Referencia del cambio de control de la circulación en el tramo final del recorrido del Palancia. Los regionales seguían de Segorbe a Sagunt sin parar.",
+      "reference_pk_km": 261.1
+    },
+    {
+      "id": "aguja-sagunt-teruel",
+      "name": "Aguja de Sagunt",
+      "kind": "referencia",
+      "adif_code": "B6722",
+      "position": {
+        "lon": -0.27933159,
+        "lat": 39.67170624
+      },
+      "source_id": "adif-dependencias-teruel",
+      "description": "Los trenes de Teruel entran en la estación de Sagunt por la línea 610. El ramal de la 612 queda fuera del recorrido de viajeros.",
+      "reference_pk_km": 268.8
+    },
+    {
+      "id": "sagunt",
+      "name": "Sagunt",
+      "kind": "estacion",
+      "position": {
+        "lon": -0.2714149,
+        "lat": 39.6756707
+      },
+      "shared": true,
+      "anchor_geometry": true,
+      "adif_code": "65200",
+      "reference_pk_km": 270
+    }
+  ],
+  "connections": [],
+  "attribute_sections": [
+    {
+      "attribute": "tracks",
+      "from_node": "zaragoza-delicias",
+      "to_node": "aguja-cim-zaragoza",
+      "value": 2,
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-17",
+      "note": "La salida de Delicias por la 200 es de vía doble. El tramo se comparte con los trenes que siguen a Casetas."
+    },
+    {
+      "attribute": "tracks",
+      "from_node": "aguja-cim-zaragoza",
+      "to_node": "aguja-cim-teruel",
+      "value": 1,
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-17",
+      "note": "El ramal 284 es de vía única."
+    },
+    {
+      "attribute": "tracks",
+      "from_node": "aguja-cim-teruel",
+      "to_node": "bif-teruel",
+      "value": 2,
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-17",
+      "note": "La 214 es de vía doble entre la aguja del km 0,7 y la bifurcación Teruel."
+    },
+    {
+      "attribute": "tracks",
+      "from_node": "bif-teruel",
+      "to_node": "sagunt",
+      "value": 1,
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-17",
+      "note": "Las quince secciones de la línea 610 figuran con vía única en la tramificación V68."
+    },
+    {
+      "attribute": "electrification",
+      "from_node": "zaragoza-delicias",
+      "to_node": "bif-teruel",
+      "value": "3 kV CC",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Mapa 3. Salida de Delicias en corriente continua y enlace por la vía de circunvalación hasta la bifurcación Teruel."
+    },
+    {
+      "attribute": "electrification",
+      "from_node": "bif-teruel",
+      "to_node": "sagunt",
+      "value": "Sin electrificar",
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-17",
+      "note": "Se mantiene la situación de la línea 610 anterior a las obras. La instalación de la catenaria no acredita su puesta en servicio."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "zaragoza-delicias",
+      "to_node": "aguja-cim-zaragoza",
+      "value": 160,
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Mapa 3. Tramo compartido de la línea 200 en la salida de Delicias."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "aguja-cim-zaragoza",
+      "to_node": "aguja-cim-teruel",
+      "value": 30,
+      "source_id": "osm-way-96560258",
+      "checked_on": "2026-12-17",
+      "note": "Las vías 541914268 y 96560258 figuran con un límite de 30 km/h en el enlace entre las dos agujas."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "aguja-cim-teruel",
+      "to_node": "bif-teruel",
+      "value": 160,
+      "source_id": "osm-relation-11168142",
+      "checked_on": "2026-12-17",
+      "note": "Máxima de 160 km/h en la doble vía de la línea 214 entre la aguja y la bifurcación Teruel."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "bif-teruel",
+      "to_node": "cuarte-de-huerva",
+      "value": 160,
+      "source_id": "osm-relation-11805649",
+      "checked_on": "2026-12-17",
+      "note": "En la salida de la bifurcación Teruel la vía 116825361 figura con un límite de 160 km/h."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "cuarte-de-huerva",
+      "to_node": "teruel",
+      "value": 200,
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Mapa 3. Máxima de la infraestructura entre Cuarte y Teruel. La línea está cortada por obras."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "teruel",
+      "to_node": "mora-de-rubielos",
+      "value": 100,
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Mapa 3. Máxima de 100 km/h en el tramo del puerto de Escandón."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "mora-de-rubielos",
+      "to_node": "masadas-blancas",
+      "value": 140,
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Mapa 3. Máxima de 140 km/h entre Mora de Rubielos y Masadas Blancas."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "masadas-blancas",
+      "to_node": "estivella",
+      "value": 95,
+      "source_id": "osm-relation-11805649",
+      "checked_on": "2026-12-17",
+      "note": "Entre Caudiel y Estivella figuran tramos de hasta 95 km/h."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "estivella",
+      "to_node": "sagunt",
+      "value": 95,
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Mapa 3. Máxima de 95 km/h de Estivella a Sagunt."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "zaragoza-delicias",
+      "to_node": "aguja-cim-zaragoza",
+      "value": "bab",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Mapa 4. Tramo de la línea 200 entre Zaragoza-Delicias y la aguja de la CIM."
+    },
+    {
+      "attribute": "mando",
+      "from_node": "zaragoza-delicias",
+      "to_node": "aguja-cim-zaragoza",
+      "value": "ctc",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Mapa 4. Tramo de la línea 200 entre Zaragoza-Delicias y la aguja de la CIM."
+    },
+    {
+      "attribute": "proteccion_tren",
+      "from_node": "zaragoza-delicias",
+      "to_node": "aguja-cim-zaragoza",
+      "value": "asfa",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Mapa 4. Tramo de la línea 200 entre Zaragoza-Delicias y la aguja de la CIM."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "aguja-cim-zaragoza",
+      "to_node": "aguja-cim-teruel",
+      "value": "sin_dato_publicado",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "El mapa 4 no separa el ramal de la 284 del resto de las vías de la CIM."
+    },
+    {
+      "attribute": "mando",
+      "from_node": "aguja-cim-zaragoza",
+      "to_node": "aguja-cim-teruel",
+      "value": "sin_dato_publicado",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "El mapa 4 no separa el ramal de la 284 del resto de las vías de la CIM."
+    },
+    {
+      "attribute": "proteccion_tren",
+      "from_node": "aguja-cim-zaragoza",
+      "to_node": "aguja-cim-teruel",
+      "value": "asfa",
+      "source_id": "osm-way-96560258",
+      "checked_on": "2026-12-17",
+      "note": "Las vías 541914268 y 96560258 figuran con ASFA."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "aguja-cim-teruel",
+      "to_node": "bif-teruel",
+      "value": "bab",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Mapa 4. Doble vía de la circunvalación de Zaragoza hasta la bifurcación Teruel."
+    },
+    {
+      "attribute": "mando",
+      "from_node": "aguja-cim-teruel",
+      "to_node": "bif-teruel",
+      "value": "ctc",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Mapa 4. Doble vía de la circunvalación de Zaragoza hasta la bifurcación Teruel."
+    },
+    {
+      "attribute": "proteccion_tren",
+      "from_node": "aguja-cim-teruel",
+      "to_node": "bif-teruel",
+      "value": "asfa",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Mapa 4. Doble vía de la circunvalación de Zaragoza hasta la bifurcación Teruel."
+    },
+    {
+      "attribute": "proteccion_tren",
+      "from_node": "bif-teruel",
+      "to_node": "sagunt",
+      "value": "asfa",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Mapa 4. Protección ASFA en el recorrido por Teruel."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "bif-teruel",
+      "to_node": "cuarte-de-huerva",
+      "value": "bau",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Mapa 4. Bifurcación Teruel a Cuarte de Huerva."
+    },
+    {
+      "attribute": "mando",
+      "from_node": "bif-teruel",
+      "to_node": "cuarte-de-huerva",
+      "value": "ctc",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Mapa 4. Bifurcación Teruel a Cuarte de Huerva."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "cuarte-de-huerva",
+      "to_node": "masadas-blancas",
+      "value": "blau",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Mapa 4. Cuarte de Huerva a Masadas Blancas."
+    },
+    {
+      "attribute": "mando",
+      "from_node": "cuarte-de-huerva",
+      "to_node": "masadas-blancas",
+      "value": "ctc",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Mapa 4. Cuarte de Huerva a Masadas Blancas."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "masadas-blancas",
+      "to_node": "estivella",
+      "value": "bau",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Mapa 4. Masadas Blancas a Estivella."
+    },
+    {
+      "attribute": "mando",
+      "from_node": "masadas-blancas",
+      "to_node": "estivella",
+      "value": "sin_ctc",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Mapa 4. Masadas Blancas a Estivella."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "estivella",
+      "to_node": "sagunt",
+      "value": "bau",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Mapa 4. Estivella a Sagunt."
+    },
+    {
+      "attribute": "mando",
+      "from_node": "estivella",
+      "to_node": "sagunt",
+      "value": "ctc",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Mapa 4. Estivella a Sagunt."
+    }
+  ],
+  "corridor_filter": {
+    "description": "Los regionales de Teruel se identifican por sus paradas entre Zaragoza y Sagunt. Mientras dure el plan de transporte por carretera se excluyen los autobuses.",
+    "min_node_stops": 2
+  },
+  "stop_mappings": {
+    "04040": {
+      "node": "zaragoza-delicias"
+    },
+    "67004": {
+      "node": "maria-de-huerva"
+    },
+    "67007": {
+      "node": "aranales-de-muel"
+    },
+    "67009": {
+      "node": "longares"
+    },
+    "67010": {
+      "node": "carinena"
+    },
+    "67011": {
+      "node": "encinacorba"
+    },
+    "67013": {
+      "node": "villarreal-de-huerva"
+    },
+    "67014": {
+      "node": "villadoz"
+    },
+    "67015": {
+      "node": "badules"
+    },
+    "67016": {
+      "node": "villahermosa-del-campo"
+    },
+    "67017": {
+      "node": "ferreruela-de-huerva"
+    },
+    "67018": {
+      "node": "cuencabuena"
+    },
+    "67019": {
+      "node": "lechago"
+    },
+    "67020": {
+      "node": "navarrete-del-rio"
+    },
+    "67021": {
+      "node": "calamocha-nueva"
+    },
+    "67100": {
+      "node": "caminreal-fuentes-claras"
+    },
+    "67101": {
+      "node": "torrijo-del-campo"
+    },
+    "67113": {
+      "node": "monreal-del-campo"
+    },
+    "67103": {
+      "node": "villafranca-del-campo"
+    },
+    "67105": {
+      "node": "santa-eulalia-del-campo"
+    },
+    "67107": {
+      "node": "cella"
+    },
+    "67200": {
+      "node": "teruel"
+    },
+    "67202": {
+      "node": "puerto-escandon"
+    },
+    "67203": {
+      "node": "la-puebla-de-valverde"
+    },
+    "67205": {
+      "node": "sarrion"
+    },
+    "67206": {
+      "node": "mora-de-rubielos"
+    },
+    "67207": {
+      "node": "rubielos-de-mora"
+    },
+    "67208": {
+      "node": "barracas"
+    },
+    "67211": {
+      "node": "caudiel"
+    },
+    "67212": {
+      "node": "jerica-viver"
+    },
+    "67215": {
+      "node": "segorbe-ciudad"
+    },
+    "65200": {
+      "node": "sagunt"
+    },
+    "65000": {
+      "exits": [
+        "sagunt"
+      ],
+      "via": [
+        {
+          "line": "valencia-castello-tarragona",
+          "node": "sagunt"
+        }
+      ]
+    },
+    "65003": {
+      "exits": [
+        "sagunt"
+      ],
+      "via": [
+        {
+          "line": "valencia-castello-tarragona",
+          "node": "sagunt"
+        }
+      ]
+    }
+  }
+}

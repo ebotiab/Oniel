@@ -402,6 +402,7 @@ def test_snapshot_alternatives_add_up_with_the_counts_of_each_line(
         "miraflores-tardienta-lleida",
         "enlace-cambiador-zaragoza",
         "canfranc-huesca",
+        "zaragoza-teruel-sagunt",
     ]
     coverage = _read("coverage.json")
     assert str(exported.date) == coverage["reference_date"]
@@ -955,12 +956,25 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     first_coast = _of(
         exported.segments, f"{MEDITERRANEO}:valencia-estacio-del-nord:bif-joaquin-sorolla-uic"
     )
-    assert (first_coast.trains, first_coast.without_alternative) == (54, 43)
+    # Los seis servicios de carretera de Teruel tampoco pasan por la salida del Nord.
+    assert (first_coast.trains, first_coast.without_alternative) == (48, 37)
     assert f"{MEDITERRANEO}:cambiador-la-boella:camp-de-tarragona" not in coast_none
     boella = _of(exported.segments, f"{MEDITERRANEO}:cambiador-la-boella:camp-de-tarragona")
     assert (boella.trains, boella.without_alternative) == (19, 0)
     partly = _of(exported.segments, f"{MEDITERRANEO}:almassora:castello-de-la-plana")
-    assert (partly.trains, partly.without_alternative) == (52, 41)
+    # El análisis topológico permite el rodeo por Teruel a seis trenes desde Barcelona
+    # a València y a uno de València a Figueres. La simulación del día advierte del corte.
+    assert (partly.trains, partly.without_alternative) == (52, 34)
+    assert (
+        sum(
+            group.trains
+            for group in partly.groups
+            if group.alternative is not None
+            and "zaragoza-teruel-sagunt" in group.alternative.line_ids
+            and "valencia-estacio-del-nord" in (group.from_node_id, group.to_node_id)
+        )
+        == 7
+    )
     # y la línea nueva: 43 trenes de València a Xàtiva, 27 hasta la bifurcación de La Encina, 17
     # en la variante de Caudete, 21 hasta Villena y 40 de Villena a Alicante. En ninguno se quedan
     # todos sin otro camino: lo tienen los que vienen de Barcelona
