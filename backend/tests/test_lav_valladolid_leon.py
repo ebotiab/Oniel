@@ -65,7 +65,9 @@ ALL_SEGMENTS = [
     "palencia:bif-las-barreras",
     "bif-las-barreras:bif-las-arenas",
     "bif-las-arenas:bif-vilecha",
-    "bif-vilecha:leon",
+    "bif-vilecha:aguja-cambiador-vilecha",
+    "aguja-cambiador-vilecha:bif-estadio-municipal",
+    "bif-estadio-municipal:leon",
 ]
 
 
@@ -134,6 +136,8 @@ def test_nodes_stations_and_junctions(line: BuiltNetwork) -> None:
         "bif-las-barreras",
         "bif-las-arenas",
         "bif-vilecha",
+        "aguja-cambiador-vilecha",
+        "bif-estadio-municipal",
         "leon",
     ]
     assert {n.spec.id: n.spec.adif_code for n in line.nodes if n.spec.kind == "estacion"} == {
@@ -151,13 +155,14 @@ def test_nodes_stations_and_junctions(line: BuiltNetwork) -> None:
         "bif-las-barreras",
         "bif-las-arenas",
         "bif-vilecha",
+        "aguja-cambiador-vilecha",
+        "bif-estadio-municipal",
     }
     assert line.node("bif-venta-de-banos").spec.kind == "bifurcacion"
     assert line.node("bif-venta-de-banos").spec.rank == "principal"
     # las líneas de Burgos y de Santander ya están cargadas: dejan de salir a trazos
-    assert {c.id: c.node_id for c in line.spec.connections} == {
-        "conv-leon-galicia": "leon",
-    }
+    # La continuación a Galicia se dibuja a partir de Quintana-Raneros.
+    assert not line.spec.connections
     assert all(n.offset_m < 100 for n in line.nodes)
 
 
@@ -222,7 +227,7 @@ def test_single_and_double_track_alternate(line: BuiltNetwork) -> None:
     """Tres trechos de vía única (a la salida de Valladolid, de Cerrato a Las Barreras y de Las
     Arenas a Vilecha) y tres de vía doble, como dice la tabla de puntos kilométricos."""
     assert [s.id.removeprefix(f"{LINE}:") for s in line.segments] == ALL_SEGMENTS
-    assert [s.tracks for s in line.segments] == [1, 2, 2, 2, 2, 1, 1, 2, 1, 2]
+    assert [s.tracks for s in line.segments] == [1, 2, 2, 2, 2, 1, 1, 2, 1, 2, 2, 2]
     single = sum(s.length_km for s in line.segments if s.tracks == 1)
     # 8,051 + 36,469 + 40,654 km de vía única en la fuente
     assert single == pytest.approx(85.174, abs=0.5)
@@ -243,6 +248,8 @@ def test_single_and_double_track_alternate(line: BuiltNetwork) -> None:
         300,
         300,
         300,
+        160,
+        60,
     ]
     assert sum(s.length_km for s in line.segments) == pytest.approx(
         line.line.polyline.length_km, abs=0.1
@@ -290,7 +297,7 @@ def _minutes(trip: GtfsTrip, a: str, b: str) -> int:
 def test_the_filter_takes_the_high_speed_trains_and_leaves_the_conventional_ones(
     feed: GtfsFeed, ouigo_feed: GtfsFeed, spec: NetworkSpec
 ) -> None:
-    """Entran 381 viajes de Renfe y ninguno de Ouigo. Las tres estaciones son también de las
+    """Entran 390 viajes de Renfe y ninguno de Ouigo. Las tres estaciones son también de las
     líneas convencionales: el filtro deja fuera a los trenes que paran en alguna estación
     intermedia de esas líneas."""
     assert set(spec.corridor_filter.exclude_stop_ids) == CONVENTIONAL | {"04040"}
@@ -299,12 +306,12 @@ def test_the_filter_takes_the_high_speed_trains_and_leaves_the_conventional_ones
     (slow,) = spec.corridor_filter.slow_runs
     assert (set(slow.stop_ids), slow.min_minutes) == ({VALLADOLID, BURGOS}, 60)
     trips = select_trips_for_spec(feed, spec)
-    assert len(trips) == 381
+    assert len(trips) == 390
     assert Counter(t.product for t in trips) == {
         "Alvia": 116,
         "AVE": 114,
         "Intercity": 75,
-        "Media Distancia": 60,
+        "Media Distancia": 69,
         "AVLO": 16,
     }
     selected = {t.trip_id for t in trips}
@@ -352,7 +359,14 @@ def test_rules_for_the_trains_from_burgos_and_the_non_stop_ones(
     rules = {r.id: r.consecutive_stop_ids for r in spec.route_overrides}
     assert rules == {
         "burgos-palencia-leon": [BURGOS, PALENCIA, LEON],
-        "madrid-leon-sin-parada": [CHAMARTIN, LEON],
+        "por-vilecha-17000-15211": [CHAMARTIN, LEON, "15211"],
+        "por-vilecha-10600-15203": [VALLADOLID, LEON, "15203"],
+        "por-vilecha-10600-15211": [VALLADOLID, LEON, "15211"],
+        "por-vilecha-14100-15211": [PALENCIA, LEON, "15211"],
+        "por-vilecha-14100-15203": [PALENCIA, LEON, "15203"],
+        "por-vilecha-14100-15122": [PALENCIA, LEON, "15122"],
+        "clasificacion-veguellina": [LEON, "20005"],
+        "clasificacion-astorga": [LEON, "20100"],
         "villamuriel-aguilar": [VALLADOLID, PALENCIA, "14114"],
         "villamuriel-reinosa": [VALLADOLID, PALENCIA, "14202"],
     }
@@ -363,7 +377,14 @@ def test_rules_for_the_trains_from_burgos_and_the_non_stop_ones(
     )
     assert matched == {
         "burgos-palencia-leon": 6,
-        "madrid-leon-sin-parada": 4,
+        "por-vilecha-17000-15211": 4,
+        "por-vilecha-10600-15203": 12,
+        "por-vilecha-10600-15211": 8,
+        "por-vilecha-14100-15211": 12,
+        "por-vilecha-14100-15203": 21,
+        "por-vilecha-14100-15122": 51,
+        "clasificacion-veguellina": 3,
+        "clasificacion-astorga": 6,
         "villamuriel-aguilar": 28,
         "villamuriel-reinosa": 17,
     }
@@ -377,7 +398,7 @@ def test_rules_for_the_trains_from_burgos_and_the_non_stop_ones(
     ours = {
         t.trip_id
         for t in select_trips_for_spec(feed, spec)
-        if (route := route_for_trip(spec, t)) and route.override.id == "madrid-leon-sin-parada"
+        if (route := route_for_trip(spec, t)) and route.override.id == "por-vilecha-17000-15211"
     }
     assert ours == theirs and len(ours) == 4
 
@@ -394,8 +415,11 @@ def test_each_train_counts_on_the_segments_it_runs(feed: GtfsFeed, line: BuiltNe
         assert _short(_passes(trip, feed, line)) == ALL_SEGMENTS[:2]
     for trip in having((PALENCIA, "14114")) + having((PALENCIA, "14202")):
         assert _short(_passes(trip, feed, line)) == ALL_SEGMENTS[:4]
-    for trip in having((CHAMARTIN, LEON)) + having((VALLADOLID, LEON))[:4]:
-        assert _short(_passes(trip, feed, line)) == ALL_SEGMENTS
+    for trip in having((CHAMARTIN, LEON)) + having((VALLADOLID, LEON)):
+        asturias = any(s in _stops(trip) for s in ("15122", "15203", "15211"))
+        assert _short(_passes(trip, feed, line)) == (
+            ALL_SEGMENTS[:-2] if asturias else ALL_SEGMENTS
+        )
     from_burgos = having((BURGOS, PALENCIA))
     assert len(from_burgos) == 6
     for trip in from_burgos:
@@ -413,8 +437,20 @@ def test_stops_beyond_the_line_leave_by_the_right_node(spec: NetworkSpec) -> Non
             ("venta-de-banos-palencia", "aguja-villalobon"),
             ("palencia-santander", "palencia"),
         ]
-    for stop_id in ("15122", "15211", "15410", "20100", "20200", "22100", "31400"):
-        assert spec.stop_mappings[stop_id].exits == ["leon"]
+    for stop_id in ("15122", "15203", "15211", "15410"):
+        assert spec.stop_mappings[stop_id].exits == ["aguja-cambiador-vilecha"]
+        assert [s.line for s in spec.stop_mappings[stop_id].via] == [
+            "enlace-cambiador-vilecha",
+            "palencia-leon",
+            "leon-oviedo-gijon",
+        ]
+    for stop_id in ("20100", "20200", "22100", "31400"):
+        assert spec.stop_mappings[stop_id].exits == ["bif-estadio-municipal"]
+        assert [s.line for s in spec.stop_mappings[stop_id].via] == [
+            "enlace-cambiador-clasificacion",
+            "palencia-leon",
+            "enlace-quintana-raneros",
+        ]
     # Burgos es ya una estación cargada: los de Madrid llegan a ella por la bifurcación Venta de
     # Baños y los que vienen de Palencia, por el ramal que se une a la línea de Burgos en Soto de
     # Cerrato

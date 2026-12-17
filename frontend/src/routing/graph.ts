@@ -373,6 +373,34 @@ function distancesTo(graph: Graph, destination: string): Map<string, number> {
   return lower
 }
 
+/** Hasta dónde puede alargarse un recorrido que ya se ha separado del más corto.
+ * Si comparten p km al principio, strays compara el resto con (corto − p) × razón.
+ * Quitar también un final común solo reduce el límite. En los triángulos de enlace
+ * puede regir la longitud total y un baipás puede cambiar el representante elegido.
+ * En esos casos se deja la decisión para el recorrido completo.
+ */
+function limitePorInicio(graph: Graph, start: string, corto: Step[], razon: number) {
+  const extremos = new Set(bypassSpans(graph).flatMap(({ a, b }) => [a, b]))
+  const longitud = rawLength(corto)
+  const limites: number[] = []
+  let comun = 0
+  let nodo = start
+  for (const [tramo, siguiente] of corto) {
+    if (extremos.has(nodo)) break
+    const enlace = graph.linkSides.has(tramo.id) || (tramo.line_id !== null && graph.linkReversalAt.has(tramo.line_id))
+    limites.push(enlace ? Infinity : comun + (longitud - comun) * razon + 1e-9)
+    comun += tramo.length_km
+    nodo = siguiente
+  }
+  return (camino: Step[]) => {
+    const n = Math.min(camino.length, limites.length)
+    for (let i = 0; i < n; i++) {
+      if (camino[i]![0] !== corto[i]![0]) return limites[i]!
+    }
+    return Infinity
+  }
+}
+
 /**
  * Caminos desde `start` hasta un nodo meta, en profundidad. Un camino termina al llegar a una meta,
  * no pasa dos veces por el mismo nodo, solo atraviesa los nodos que `mayPass` admite y no cambia de
@@ -487,9 +515,91 @@ function walk(
     }
     if (first.size === MAX_ROUTES) bound = Math.max(...first.values()) + 1e-9
   }
+  // Si se encadenan muchos enlaces, una rama puede llevar a la meta solo a
+  // costa de volver al mismo nudo. Cada entrada tiene sus propios giros.
+  // Igual que en _passages del servidor, nos quedamos con los nudos que
+  // comparten todas las salidas hasta la meta.
+  const pasosForzosos = () => {
+    type Entrada = { nodo: string; salidas: Continuation[]; marca: bigint; pasos: bigint; destinos: Entrada[] }
+    const entradas = new Map<Continuation[], Entrada>()
+    const marcas = new Map<string, bigint>()
+    const entrada = (nodo: string, tramo?: Edge): Entrada => {
+      const salidas = continuations(nodo, tramo)
+      const previa = entradas.get(salidas)
+      if (previa) return previa
+      const marca = marcas.get(nodo) ?? 1n << BigInt(marcas.size)
+      marcas.set(nodo, marca)
+      const nueva: Entrada = { nodo, salidas, marca, pasos: -1n, destinos: [] }
+      entradas.set(salidas, nueva)
+      return nueva
+    }
+
+    entrada(start)
+    // El iterador incluye las entradas que se van descubriendo.
+    for (const actual of entradas.values()) {
+      if (actual.salidas.some(({ next }) => isGoal(next))) actual.pasos = actual.marca
+      for (const { next, steps } of actual.salidas) {
+        if (!isGoal(next)) actual.destinos.push(entrada(next, steps.at(-1)![0]))
+      }
+    }
+
+    const estados = [...entradas.values()].reverse()
+    const sinMetaDirecta = estados.filter((e) => e.pasos === -1n)
+    let quitar = true
+    while (quitar) {
+      for (const e of sinMetaDirecta) e.pasos = -1n
+      let cambio = true
+      while (cambio) {
+        cambio = false
+        for (const e of sinMetaDirecta) {
+          let comunes = -1n
+          for (const d of e.destinos) comunes &= d.pasos
+          const nuevos = comunes | e.marca
+          if (e.pasos !== nuevos) {
+            e.pasos = nuevos
+            cambio = true
+          }
+        }
+      }
+      // Solo después de estabilizar las marcas se descartan las vueltas
+      // obligadas. Una salida menos puede hacer que otro nudo sea forzoso.
+      quitar = false
+      for (const e of sinMetaDirecta) {
+        const viables = e.destinos.filter((d) => !(d.pasos & e.marca))
+        if (viables.length !== e.destinos.length) {
+          e.destinos = viables
+          quitar = true
+        }
+      }
+    }
+    return (salidas: Continuation[]) => {
+      const e = entradas.get(salidas)!
+      for (const v of visited) {
+        if (v !== e.nodo && (e.pasos & marcas.get(v)!)) return true
+      }
+      return false
+    }
+  }
+
+  let visitas = 0
+  let limite: ReturnType<typeof limitePorInicio> | undefined
+  let repite: ReturnType<typeof pasosForzosos> | undefined
   const visit = (node: string, previous: Edge | undefined, changes: number, km: number) => {
-    for (const { next, steps, changes: extra, length, minimum } of continuations(node, previous)) {
-      if (km + minimum > bound) break
+    const opciones = continuations(node, previous)
+    if (++visitas === graph.nodes.size + 1) {
+      repite = pasosForzosos()
+      // Solo merece otra búsqueda si se acumulan ramas. Con razón uno se
+      // conservan los empates del mínimo y nunca se vuelve a entrar aquí.
+      if (comparison?.ratio != null && comparison.ratio > 1) {
+        const caminos = walk(graph, start, isGoal, mayPass, edgeOk, maxChanges, { ...comparison, ratio: 1 })
+        const corto = sorted(caminos.map((steps) => ({ start, steps })))[0]
+        if (corto) limite = limitePorInicio(graph, start, corto.steps, comparison.ratio)
+      }
+    }
+    if (repite?.(opciones)) return
+    const tope = limite?.(path) ?? Infinity
+    for (const { next, steps, changes: extra, length, minimum } of opciones) {
+      if (km + minimum > Math.min(bound, tope)) break
       const total = changes + extra
       if (visited.has(next) || (maxChanges !== null && total > maxChanges)) continue
       path.push(...steps)

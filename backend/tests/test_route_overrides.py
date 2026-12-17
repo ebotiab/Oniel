@@ -750,12 +750,19 @@ def test_validate_reports_the_rules_and_no_problems() -> None:
         },
         # el enlace de Monforte del Cid tampoco: le basta su filtro
         LINK_MONFORTE_SPEC.name: {},
-        # los que llegan de Burgos a Palencia camino de León y los de Madrid a León sin paradas
+        # En León se distinguen las dos salidas hacia la vía ibérica.
         LAV_LEON_SPEC.name: {
             "burgos-palencia-leon": 6,
+            "por-vilecha-10600-15211": 8,
+            "por-vilecha-14100-15122": 51,
             "villamuriel-aguilar": 28,
+            "por-vilecha-14100-15203": 21,
+            "por-vilecha-14100-15211": 12,
             "villamuriel-reinosa": 17,
-            "madrid-leon-sin-parada": 4,
+            "por-vilecha-17000-15211": 4,
+            "por-vilecha-10600-15203": 12,
+            "clasificacion-veguellina": 3,
+            "clasificacion-astorga": 6,
         },
         # los mismos seis, en la de Burgos: de Palencia a Burgos, por el ramal de Soto de Cerrato,
         # y a Miranda de Ebro
@@ -842,7 +849,36 @@ def test_validate_reports_the_rules_and_no_problems() -> None:
         "venta-de-banos-palencia.json": {"villamuriel-aguilar": 28, "villamuriel-reinosa": 17},
         "ramal-magaz.json": {"villamuriel-aguilar": 28, "villamuriel-reinosa": 17},
         "enlace-cambiador-villamuriel.json": {"villamuriel-aguilar": 28, "villamuriel-reinosa": 17},
-        "palencia-leon.json": {},
+        "palencia-leon.json": {
+            "clasificacion-astorga": 12,
+            "por-vilecha-10600-15211": 8,
+            "por-vilecha-14100-15122": 51,
+            "por-vilecha-14100-15203": 21,
+            "clasificacion-veguellina": 27,
+            "por-vilecha-14100-15211": 12,
+            "por-vilecha-17000-15211": 4,
+            "por-vilecha-10600-15203": 12,
+            "regional-raneros": 12,
+            "regional-veguellina": 2,
+        },
+        "enlace-cambiador-vilecha.json": {
+            "por-vilecha-10600-15211": 8,
+            "por-vilecha-14100-15122": 51,
+            "por-vilecha-14100-15203": 21,
+            "por-vilecha-14100-15211": 12,
+            "por-vilecha-17000-15211": 4,
+            "por-vilecha-10600-15203": 12,
+        },
+        "enlace-cambiador-clasificacion.json": {
+            "clasificacion-astorga": 12,
+            "clasificacion-veguellina": 27,
+        },
+        "enlace-quintana-raneros.json": {
+            "clasificacion-astorga": 12,
+            "clasificacion-veguellina": 27,
+            "regional-raneros": 12,
+            "regional-veguellina": 2,
+        },
         "enlace-cambiador-burgos.json": {
             "cambiador-burgos-valladolid": 93,
             "cambiador-burgos-palencia": 6,

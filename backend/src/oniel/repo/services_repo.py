@@ -238,17 +238,19 @@ async def service_paths(conn: asyncpg.Connection, date: dt.date) -> list[Service
     """Los trenes de un día con los tramos que recorre cada uno; de los conjuntos activos ese día.
 
     Cuenta los mismos pasos que :func:`daily_counts`: un tren por cada tramo que recorre.
-    En los tramos comunes a dos líneas se conserva qué trenes volvieron por la misma vía.
+    Se conservan los regresos en sentido contrario. Se distingue el caso en que dos
+    líneas comparten el acceso a una estación término.
     """
     rows = await conn.fetch(
         f"""
         SELECT p.service_id, s.operator_id, array_agg(p.segment_id ORDER BY p.segment_id) AS ids,
-               array_agg(p.segment_id) FILTER (WHERE l.km_increasing <> p.km_increasing) AS returns
+               array_agg(p.segment_id) FILTER (WHERE l.km_increasing <> p.km_increasing) AS returns,
+               array_agg(p.segment_id) FILTER (WHERE l.km_increasing <> p.km_increasing
+                   AND l.segment_id IN (SELECT unnest(shared_segment_ids) FROM lines)) AS shared
         FROM dated_segment_passes p
         JOIN services s ON s.dataset_id = p.dataset_id AND s.id = p.service_id
         LEFT JOIN later_segment_passes l ON l.dataset_id = p.dataset_id AND l.service_id = p.service_id
             AND l.segment_id = p.segment_id AND l.ordinal = 2
-            AND l.segment_id IN (SELECT unnest(shared_segment_ids) FROM lines)
         WHERE p.service_date = $1 AND p.dataset_id IN {active_ids_sql("$1")}
         GROUP BY p.dataset_id, p.service_id, s.operator_id ORDER BY p.service_id
         """,
@@ -256,7 +258,11 @@ async def service_paths(conn: asyncpg.Connection, date: dt.date) -> list[Service
     )
     return [
         ServicePath(
-            r["service_id"], r["operator_id"], frozenset(r["ids"]), frozenset(r["returns"] or ())
+            r["service_id"],
+            r["operator_id"],
+            frozenset(r["ids"]),
+            frozenset(r["shared"] or ()),
+            frozenset(r["returns"] or ()),
         )
         for r in rows
     ]

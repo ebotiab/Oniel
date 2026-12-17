@@ -531,6 +531,14 @@
           "node": "valladolid-campo-grande"
         },
         {
+          "line": "enlace-cambiador-vilecha",
+          "node": "aguja-cambiador-vilecha"
+        },
+        {
+          "line": "palencia-leon",
+          "node": "aguja-iberica-vilecha"
+        },
+        {
           "line": "leon-oviedo-gijon",
           "node": "leon"
         }
@@ -552,6 +560,14 @@
         {
           "line": "lav-valladolid-leon",
           "node": "valladolid-campo-grande"
+        },
+        {
+          "line": "enlace-cambiador-vilecha",
+          "node": "aguja-cambiador-vilecha"
+        },
+        {
+          "line": "palencia-leon",
+          "node": "aguja-iberica-vilecha"
         },
         {
           "line": "leon-oviedo-gijon",
@@ -577,6 +593,14 @@
           "node": "valladolid-campo-grande"
         },
         {
+          "line": "enlace-cambiador-vilecha",
+          "node": "aguja-cambiador-vilecha"
+        },
+        {
+          "line": "palencia-leon",
+          "node": "aguja-iberica-vilecha"
+        },
+        {
           "line": "leon-oviedo-gijon",
           "node": "leon"
         }
@@ -598,6 +622,14 @@
         {
           "line": "lav-valladolid-leon",
           "node": "valladolid-campo-grande"
+        },
+        {
+          "line": "enlace-cambiador-vilecha",
+          "node": "aguja-cambiador-vilecha"
+        },
+        {
+          "line": "palencia-leon",
+          "node": "aguja-iberica-vilecha"
         },
         {
           "line": "leon-oviedo-gijon",

@@ -22,7 +22,7 @@
         "pk_km": 108.119
       }
     ],
-    "description": "Une León con Oviedo y Gijón. Cruza la cordillera Cantábrica por la variante de Pajares, un trazado nuevo cuyo túnel principal mide casi 25 km.\n\nLa variante se inauguró el 29 de noviembre de 2023. Hasta entonces todos los trenes subían el puerto de Pajares por una vía única de 1884, llena de curvas y túneles, que sigue en servicio: por ella van hoy los trenes regionales, que paran en los pueblos del puerto. La variante acorta el camino entre La Robla y Pola de Lena en 34 km.\n\nPor esta línea van los trenes de Madrid a Oviedo y Gijón, algunos de ellos desde Alicante, y los que siguen de Oviedo a Avilés. Llegan a León por la línea de alta velocidad, que es de ancho estándar, y allí cambian de ancho: de León a Gijón circulan por vía de ancho ibérico.\n\nLa línea tiene tres partes. De León a la bifurcación Pajares, cerca de La Robla, es la línea convencional de siempre. De allí a Pola de Lena, la variante: de sus dos vías, una es de ancho ibérico y la otra tiene tres carriles, para trenes de los dos anchos, hasta el cambiador de Campomanes. Y de Pola de Lena a Gijón vuelve a ser la línea convencional, que comparte con los trenes de cercanías de Asturias.\n\nLos regionales de León a Gijón dejan esta línea en la bifurcación Pajares y vuelven a ella en Pola de Lena: entre las dos van por el puerto, que Oniel dibuja a trazos porque no está cargado.",
+    "description": "Une León con Oviedo y Gijón. Cruza la cordillera Cantábrica por la variante de Pajares, un trazado nuevo cuyo túnel principal mide casi 25 km.\n\nLa variante se inauguró el 29 de noviembre de 2023. Hasta entonces todos los trenes subían el puerto de Pajares por una vía única de 1884, llena de curvas y túneles, que sigue en servicio: por ella van hoy los trenes regionales, que paran en los pueblos del puerto. La variante acorta el camino entre La Robla y Pola de Lena en 34 km.\n\nPor esta línea van los trenes de Madrid a Oviedo y Gijón, algunos de ellos desde Alicante, y los que siguen de Oviedo a Avilés. Pasan de la alta velocidad a la vía de ancho ibérico en el cambiador de Vilecha, al sur de León. Paran en la estación y siguen hacia Asturias sin invertir la marcha.\n\nLa línea tiene tres partes. De León a la bifurcación Pajares, cerca de La Robla, es la línea convencional de siempre. De allí a Pola de Lena, la variante: de sus dos vías, una es de ancho ibérico y la otra tiene tres carriles, para trenes de los dos anchos, hasta el cambiador de Campomanes. Y de Pola de Lena a Gijón vuelve a ser la línea convencional, que comparte con los trenes de cercanías de Asturias.\n\nLos regionales de León a Gijón dejan esta línea en la bifurcación Pajares y vuelven a ella en Pola de Lena: entre las dos van por el puerto, que Oniel dibuja a trazos porque no está cargado.",
     "geometry_source": {
       "source_id": "osm-relation-18343947",
       "parts": [
@@ -501,8 +501,16 @@
       ],
       "via": [
         {
-          "line": "lav-valladolid-leon",
+          "line": "palencia-leon",
           "node": "leon"
+        },
+        {
+          "line": "enlace-cambiador-vilecha",
+          "node": "aguja-iberica-vilecha"
+        },
+        {
+          "line": "lav-valladolid-leon",
+          "node": "aguja-cambiador-vilecha"
         }
       ]
     },
@@ -512,8 +520,16 @@
       ],
       "via": [
         {
-          "line": "lav-valladolid-leon",
+          "line": "palencia-leon",
           "node": "leon"
+        },
+        {
+          "line": "enlace-cambiador-vilecha",
+          "node": "aguja-iberica-vilecha"
+        },
+        {
+          "line": "lav-valladolid-leon",
+          "node": "aguja-cambiador-vilecha"
         }
       ]
     },
@@ -523,8 +539,16 @@
       ],
       "via": [
         {
-          "line": "lav-valladolid-leon",
+          "line": "palencia-leon",
           "node": "leon"
+        },
+        {
+          "line": "enlace-cambiador-vilecha",
+          "node": "aguja-iberica-vilecha"
+        },
+        {
+          "line": "lav-valladolid-leon",
+          "node": "aguja-cambiador-vilecha"
         },
         {
           "line": "lav-madrid-valladolid",
@@ -538,8 +562,16 @@
       ],
       "via": [
         {
-          "line": "lav-valladolid-leon",
+          "line": "palencia-leon",
           "node": "leon"
+        },
+        {
+          "line": "enlace-cambiador-vilecha",
+          "node": "aguja-iberica-vilecha"
+        },
+        {
+          "line": "lav-valladolid-leon",
+          "node": "aguja-cambiador-vilecha"
         },
         {
           "line": "lav-madrid-valladolid",
@@ -553,8 +585,16 @@
       ],
       "via": [
         {
-          "line": "lav-valladolid-leon",
+          "line": "palencia-leon",
           "node": "leon"
+        },
+        {
+          "line": "enlace-cambiador-vilecha",
+          "node": "aguja-iberica-vilecha"
+        },
+        {
+          "line": "lav-valladolid-leon",
+          "node": "aguja-cambiador-vilecha"
         },
         {
           "line": "lav-madrid-valladolid",
@@ -572,8 +612,16 @@
       ],
       "via": [
         {
-          "line": "lav-valladolid-leon",
+          "line": "palencia-leon",
           "node": "leon"
+        },
+        {
+          "line": "enlace-cambiador-vilecha",
+          "node": "aguja-iberica-vilecha"
+        },
+        {
+          "line": "lav-valladolid-leon",
+          "node": "aguja-cambiador-vilecha"
         },
         {
           "line": "lav-madrid-valladolid",
@@ -595,8 +643,16 @@
       ],
       "via": [
         {
-          "line": "lav-valladolid-leon",
+          "line": "palencia-leon",
           "node": "leon"
+        },
+        {
+          "line": "enlace-cambiador-vilecha",
+          "node": "aguja-iberica-vilecha"
+        },
+        {
+          "line": "lav-valladolid-leon",
+          "node": "aguja-cambiador-vilecha"
         },
         {
           "line": "lav-madrid-valladolid",
@@ -618,8 +674,16 @@
       ],
       "via": [
         {
-          "line": "lav-valladolid-leon",
+          "line": "palencia-leon",
           "node": "leon"
+        },
+        {
+          "line": "enlace-cambiador-vilecha",
+          "node": "aguja-iberica-vilecha"
+        },
+        {
+          "line": "lav-valladolid-leon",
+          "node": "aguja-cambiador-vilecha"
         },
         {
           "line": "lav-madrid-valladolid",

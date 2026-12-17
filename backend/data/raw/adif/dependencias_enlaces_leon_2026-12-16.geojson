@@ -1,0 +1,173 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": 21055,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.56942379935913,
+          42.5370039679519
+        ]
+      },
+      "properties": {
+        "FID": 21055,
+        "NOMBRE": "BIF. CAMB. VILECHA",
+        "COD_DEPEND": "A0823",
+        "COD_TRAMO": "110840065",
+        "COD_TIPO_D": "B",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": " ",
+        "CODIGO_POS": " ",
+        "COD_TITULA": "AV",
+        "UTM_Y": 4712601.6683,
+        "V_DESDE": 64
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 21057,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.57950472135008,
+          42.5832798982423
+        ]
+      },
+      "properties": {
+        "FID": 21057,
+        "NOMBRE": "BIF. ESTADIO MUNICIPAL",
+        "COD_DEPEND": "B0824",
+        "COD_TRAMO": "110840080",
+        "COD_TIPO_D": "B",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": " ",
+        "CODIGO_POS": " ",
+        "COD_TITULA": "AV",
+        "UTM_Y": 4717765.7528,
+        "V_DESDE": 48
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 21063,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.572665075339,
+          42.543260866713
+        ]
+      },
+      "properties": {
+        "FID": 21063,
+        "NOMBRE": "CAMBIADOR VILECHA",
+        "COD_DEPEND": "08205",
+        "COD_TRAMO": "111860010",
+        "COD_TIPO_D": "C",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": " ",
+        "CODIGO_POS": " ",
+        "COD_TITULA": "AV",
+        "UTM_Y": 4713304.5723,
+        "V_DESDE": 24
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 21065,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.57963853661646,
+          42.5816102533844
+        ]
+      },
+      "properties": {
+        "FID": 21065,
+        "NOMBRE": "CAMBIADOR CLASIFICACION",
+        "COD_DEPEND": "08206",
+        "COD_TRAMO": "111800010",
+        "COD_TIPO_D": "C",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": " ",
+        "CODIGO_POS": " ",
+        "COD_TITULA": "AV",
+        "UTM_Y": 4717580.6738,
+        "V_DESDE": 24
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19338,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.5896324427808,
+          42.5546755297686
+        ]
+      },
+      "properties": {
+        "FID": 19338,
+        "NOMBRE": "RIO BERNESGA",
+        "COD_DEPEND": "15019",
+        "COD_TRAMO": "068360010",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "241627",
+        "CODIGO_POS": "24391",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4714614.6327,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 18746,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.60544760255994,
+          42.5567031570348
+        ]
+      },
+      "properties": {
+        "FID": 18746,
+        "NOMBRE": "BIF. LEON",
+        "COD_DEPEND": "B1506",
+        "COD_TRAMO": "068360020",
+        "COD_TIPO_D": "B",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "241627",
+        "CODIGO_POS": "24391",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4714879.6382,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20899,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.6379358916914,
+          42.5501380368009
+        ]
+      },
+      "properties": {
+        "FID": 20899,
+        "NOMBRE": "QUINTANA-RANEROS",
+        "COD_DEPEND": "20002",
+        "COD_TRAMO": "068000040",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "241627",
+        "CODIGO_POS": "24391",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4714233.1832,
+        "V_DESDE": 1
+      }
+    }
+  ]
+}

@@ -301,6 +301,7 @@ def test_graph_joins_the_lines_at_their_shared_nodes(graph: Graph, network: Red)
             + 18  # Palencia a León por Sahagún
             + 6  # cuatro del cambiador y dos agujas en la 084
             + 5  # cuatro del acceso al cambiador de Burgos y una aguja en la 100
+            + 10  # dos por cambiador en León, tres a Quintana y tres cortes de la 084 y la 130
             + 35  # Guadalajara a Casetas por el valle del Jalón
             + 6  # Chamartín a Guadalajara por la vía de contorno
         )
@@ -944,7 +945,7 @@ def test_oviedo_and_gijon_are_reached_from_madrid(graph: Graph) -> None:
         "leon-oviedo-gijon",
     ]
     pasillo = ["enlace-atocha-chamartin", "enlace-pasillo-verde", *avila]
-    lines = ["lav-madrid-valladolid", "lav-valladolid-leon", "leon-oviedo-gijon"]
+    lines = ["lav-madrid-valladolid", "lav-valladolid-leon", "palencia-leon", "leon-oviedo-gijon"]
     por_cambiador = [
         *lines[:2],
         "ramal-magaz",
@@ -958,7 +959,7 @@ def test_oviedo_and_gijon_are_reached_from_madrid(graph: Graph) -> None:
         for r in to_oviedo
         if "medina-del-campo-salamanca" not in r.line_ids
     ] == [
-        (445.5, 118, lines),
+        (445.4, None, lines),
         (452.8, None, por_cambiador),
         (521.8, None, avila),
         (536.1, None, pasillo),
@@ -969,19 +970,20 @@ def test_oviedo_and_gijon_are_reached_from_madrid(graph: Graph) -> None:
         for r in to_gijon
         if "medina-del-campo-salamanca" not in r.line_ids
     ] == [
-        (477.1, 134, lines),
+        (477.1, None, lines),
         (484.4, None, por_cambiador),
         (553.4, None, avila),
         (567.7, None, pasillo),
     ]
     assert [(leg.from_node_id, leg.to_node_id) for leg in to_gijon[0].legs] == [
         ("madrid-chamartin", "valladolid-campo-grande"),
-        ("valladolid-campo-grande", "leon"),
+        ("valladolid-campo-grande", "aguja-iberica-vilecha"),
+        ("aguja-iberica-vilecha", "leon"),
         ("leon", "gijon-sanz-crespo"),
     ]
     from_leon = find_routes(graph, "leon", "oviedo")
-    assert [(r.length_km, r.time_min, r.line_ids) for r in from_leon] == [(100.9, 41, lines[2:])]
-    assert {e.line_id for e in graph.edges_at("leon")} == {*lines[1:], "palencia-leon"}
+    assert [(r.length_km, r.time_min, r.line_ids) for r in from_leon] == [(100.9, 41, lines[3:])]
+    assert {e.line_id for e in graph.edges_at("leon")} == set(lines[1:])
 
 
 def test_ourense_and_zamora_are_reached_from_madrid(graph: Graph) -> None:
@@ -1122,6 +1124,9 @@ def test_no_route_turns_a_corner_of_the_link_triangle(graph: Graph) -> None:
         "ramal-magaz": "valladolid-burgos",
         "enlace-cambiador-villamuriel": "lav-valladolid-leon",
         "enlace-cambiador-burgos": "lav-venta-de-banos-burgos",
+        "enlace-cambiador-vilecha": "lav-valladolid-leon",
+        "enlace-cambiador-clasificacion": "lav-valladolid-leon",
+        "enlace-quintana-raneros": "palencia-leon",
         "enlace-jesus-joaquin-sorolla": LAV_VALENCIA,
         "hospitalet-sants": "sant-vicenc-vilafranca",
         "enlace-blancales-yeles": LAV_VALENCIA,
@@ -1152,6 +1157,11 @@ def test_no_route_turns_a_corner_of_the_link_triangle(graph: Graph) -> None:
         side_alicante: ("enlace-monforte-del-cid", 1),
         side_murcia: ("enlace-monforte-del-cid", 2),
     }
+    # La misma vía de la 084 queda entre las dos salidas a los cambiadores de León.
+    assert all_sides["lav-valladolid-leon:aguja-cambiador-vilecha:bif-estadio-municipal"] == {
+        "enlace-cambiador-vilecha": 1,
+        "enlace-cambiador-clasificacion": 1,
+    }
     tunnel = "enlace-atocha-chamartin"
     perales = "enlace-perales-del-rio"
     assert all_sides[f"{LAV}:{MADRID}:bif-los-gavilanes"] == {tunnel: 2, perales: 1}
@@ -1167,6 +1177,11 @@ def test_no_route_turns_a_corner_of_the_link_triangle(graph: Graph) -> None:
         if link not in ("enlace-monforte-del-cid", perales)
     } == {
         "hospitalet-sants:l-hospitalet-de-llobregat:barcelona-sants": 0,
+        "enlace-cambiador-clasificacion:bif-estadio-municipal:cambiador-clasificacion": 0,
+        "enlace-cambiador-vilecha:aguja-cambiador-vilecha:cambiador-vilecha": 0,
+        "enlace-quintana-raneros:bif-quintana:rio-bernesga": 0,
+        "lav-valladolid-leon:aguja-cambiador-vilecha:bif-estadio-municipal": 1,
+        "palencia-leon:bif-rio-bernesga:bif-quintana": 1,
         "ramal-magaz:aguja-villalobon:bif-villamuriel-de-cerrato": 0,
         "ramal-magaz:bif-villamuriel-de-cerrato:magaz": 0,
         "venta-de-banos-palencia:venta-de-banos:aguja-villalobon": 1,
@@ -2464,3 +2479,45 @@ def test_agrupacion_de_andenes_en_los_dos_extremos_del_tunel(graph: Graph) -> No
             for second in estandar:
                 assert _link_turn(graph, station, arms[first], arms[second]) == "blocked"
                 assert _link_turn(graph, station, arms[second], arms[first]) == "blocked"
+
+
+@pytest.mark.parametrize(
+    "origen", ["alicante-terminal", "madrid-chamartin", "valladolid-campo-grande"]
+)
+def test_un_corte_antes_de_palencia_no_se_puede_saltar_con_un_bucle(
+    graph: Graph,
+    origen: str,
+) -> None:
+    # El acceso de la 084 a la 160 por el cambiador también necesita estos
+    # tramos. La vía estándar de Palencia no comunica con los andenes ibéricos.
+    for tramo in [
+        "venta-de-banos-palencia:aguja-villalobon:palencia-arroyo-de-villalobon",
+        "venta-de-banos-palencia:palencia-arroyo-de-villalobon:palencia",
+    ]:
+        cierre = Scenario(closures=[tramo])
+        for a, b in ((origen, "santander"), ("santander", origen)):
+            assert shortest_route(graph, a, b, cierre) is None
+            assert not find_routes(graph, a, b, cierre, max_ratio=None)
+            assert shortest_route(graph, a, b) is not None
+
+
+def test_los_dos_cambiadores_de_leon_y_la_inversion_se_distinguen(graph: Graph) -> None:
+    for a, b in (("palencia", "leon"), ("leon", "palencia")):
+        opciones = find_routes(graph, a, b)
+        assert [(r.length_km, r.time_min) for r in opciones] == [
+            (114.7, None),
+            (114.7, 26),
+            (114.7, None),
+            (122.2, None),
+            (122.2, None),
+        ]
+        assert [
+            ("cambiador-vilecha" in r.node_ids, "cambiador-clasificacion" in r.node_ids)
+            for r in opciones
+        ] == [(True, False), (False, False), (True, True), (False, False), (False, True)]
+    for a, b in (("palencia", "quintana-raneros"), ("quintana-raneros", "palencia")):
+        directos = find_routes(graph, a, b)
+        assert len(directos) == 3
+        assert all(r.reverse_node_ids == ["leon"] for r in directos)
+        regional = next(r for r in directos if "sahagun" in r.node_ids)
+        assert regional.segment_ids.count("palencia-leon:entrada-leon:leon") == 2

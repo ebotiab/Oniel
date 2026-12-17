@@ -234,6 +234,18 @@
       "description": "La velocidad máxima baja a 90 km/h en la entrada a León. Junto a la línea convencional discurre la de alta velocidad."
     },
     {
+      "id": "aguja-iberica-vilecha",
+      "name": "Aguja de la vía ibérica de Vilecha",
+      "kind": "bifurcacion",
+      "position": {
+        "lon": -5.5751059,
+        "lat": 42.5481908
+      },
+      "source_id": "osm-nudo-leon-504299528",
+      "rank": "secundario",
+      "description": "La vía del cambiador se incorpora a la línea convencional que viene de Sahagún, poco antes de la bifurcación del río Bernesga."
+    },
+    {
       "id": "bif-rio-bernesga",
       "name": "Bif. Río Bernesga",
       "kind": "bifurcacion",
@@ -243,7 +255,7 @@
         "lat": 42.54963493
       },
       "source_id": "adif-dependencias-sahagun",
-      "description": "La línea de Palencia se reúne con la vía del cambiador de Vilecha. Desde aquí hasta León queda una vía de ancho ibérico.",
+      "description": "La 130 queda aquí con una vía de ancho ibérico hasta León. La vía de Vilecha se ha incorporado unos metros antes.",
       "reference_pk_km": 117.4,
       "rank": "secundario"
     },
@@ -253,13 +265,23 @@
       "kind": "bifurcacion",
       "adif_code": "B1509",
       "position": {
-        "lon": -5.58045026,
-        "lat": 42.56402592
+        "lon": -5.5804553,
+        "lat": 42.5637974
       },
-      "source_id": "adif-dependencias-sahagun",
-      "description": "Desde esta bifurcación sale una de las vías que enlazan con la línea de Galicia sin pasar por la estación de León.",
+      "source_id": "osm-nudo-leon-61887364",
+      "description": "Los trenes entre León y Ponferrada se separan aquí de la línea de Sahagún para dirigirse al oeste, por Río Bernesga y Quintana-Raneros.",
       "reference_pk_km": 119,
-      "rank": "secundario"
+      "rank": "secundario",
+      "details": {
+        "reversal_pairs": [
+          [
+            "palencia-leon:bif-rio-bernesga:bif-quintana",
+            "enlace-quintana-raneros:bif-quintana:rio-bernesga"
+          ]
+        ],
+        "reversal_pairs_source_id": "renfe-gtfs-av-ld-md",
+        "reversal_pairs_checked_on": "2026-12-17"
+      }
     },
     {
       "id": "bif-clasificacion",
@@ -267,10 +289,10 @@
       "kind": "bifurcacion",
       "adif_code": "B0826",
       "position": {
-        "lon": -5.57970652,
-        "lat": 42.57852972
+        "lon": -5.5798211,
+        "lat": 42.578108
       },
-      "source_id": "adif-dependencias-sahagun",
+      "source_id": "osm-nudo-leon-610526640",
       "description": "Aquí se une a la convencional el acceso al cambiador de Clasificación. La línea de alta velocidad sigue por su propia vía hasta León.",
       "reference_pk_km": 120.6,
       "rank": "secundario"
@@ -748,67 +770,157 @@
     },
     "20002": {
       "exits": [
-        "leon"
+        "bif-quintana"
+      ],
+      "via": [
+        {
+          "line": "enlace-quintana-raneros",
+          "node": "bif-quintana"
+        }
       ]
     },
     "20005": {
       "exits": [
-        "leon"
+        "bif-quintana"
+      ],
+      "via": [
+        {
+          "line": "enlace-quintana-raneros",
+          "node": "bif-quintana",
+          "external_exit": "quintana-raneros"
+        }
       ]
     },
     "20006": {
       "exits": [
-        "leon"
+        "bif-quintana"
+      ],
+      "via": [
+        {
+          "line": "enlace-quintana-raneros",
+          "node": "bif-quintana",
+          "external_exit": "quintana-raneros"
+        }
       ]
     },
     "20007": {
       "exits": [
-        "leon"
+        "bif-quintana"
+      ],
+      "via": [
+        {
+          "line": "enlace-quintana-raneros",
+          "node": "bif-quintana",
+          "external_exit": "quintana-raneros"
+        }
       ]
     },
     "20008": {
       "exits": [
-        "leon"
+        "bif-quintana"
+      ],
+      "via": [
+        {
+          "line": "enlace-quintana-raneros",
+          "node": "bif-quintana",
+          "external_exit": "quintana-raneros"
+        }
       ]
     },
     "20100": {
       "exits": [
-        "leon"
+        "bif-quintana"
+      ],
+      "via": [
+        {
+          "line": "enlace-quintana-raneros",
+          "node": "bif-quintana",
+          "external_exit": "quintana-raneros"
+        }
       ]
     },
     "20102": {
       "exits": [
-        "leon"
+        "bif-quintana"
+      ],
+      "via": [
+        {
+          "line": "enlace-quintana-raneros",
+          "node": "bif-quintana",
+          "external_exit": "quintana-raneros"
+        }
       ]
     },
     "20103": {
       "exits": [
-        "leon"
+        "bif-quintana"
+      ],
+      "via": [
+        {
+          "line": "enlace-quintana-raneros",
+          "node": "bif-quintana",
+          "external_exit": "quintana-raneros"
+        }
       ]
     },
     "20104": {
       "exits": [
-        "leon"
+        "bif-quintana"
+      ],
+      "via": [
+        {
+          "line": "enlace-quintana-raneros",
+          "node": "bif-quintana",
+          "external_exit": "quintana-raneros"
+        }
       ]
     },
     "20106": {
       "exits": [
-        "leon"
+        "bif-quintana"
+      ],
+      "via": [
+        {
+          "line": "enlace-quintana-raneros",
+          "node": "bif-quintana",
+          "external_exit": "quintana-raneros"
+        }
       ]
     },
     "20111": {
       "exits": [
-        "leon"
+        "bif-quintana"
+      ],
+      "via": [
+        {
+          "line": "enlace-quintana-raneros",
+          "node": "bif-quintana",
+          "external_exit": "quintana-raneros"
+        }
       ]
     },
     "20113": {
       "exits": [
-        "leon"
+        "bif-quintana"
+      ],
+      "via": [
+        {
+          "line": "enlace-quintana-raneros",
+          "node": "bif-quintana",
+          "external_exit": "quintana-raneros"
+        }
       ]
     },
     "20200": {
       "exits": [
-        "leon"
+        "bif-quintana"
+      ],
+      "via": [
+        {
+          "line": "enlace-quintana-raneros",
+          "node": "bif-quintana",
+          "external_exit": "quintana-raneros"
+        }
       ]
     }
   },
@@ -826,7 +938,7 @@
       "15014",
       "15015"
     ],
-    "description": "Los regionales que paran entre Palencia y León por Sahagún recorren la línea 130. Se incluyen los de Madrid por Ávila y los de Valladolid hacia Asturias o desde Galicia. Los trenes sin paradas entre Palencia y León se contrastan con los de la línea de alta velocidad."
+    "description": "Se incluyen los servicios con parada intermedia en la línea de Sahagún. La parte final también la recorren los trenes que entran por Vilecha o se desvían por Quintana hacia Ponferrada."
   },
   "attribute_sections": [
     {
@@ -929,5 +1041,273 @@
       "note": "De la vía 1139021445 a la 229985979 la entrada por Vilecha lleva un límite de 90 km/h."
     }
   ],
-  "route_overrides": []
+  "route_overrides": [
+    {
+      "id": "por-vilecha-14100-15122",
+      "description": "Trenes entre la alta velocidad y Asturias. El cambio de ancho se hace por Vilecha antes de la parada en León hacia el norte y después de esa parada hacia el sur.",
+      "consecutive_stop_ids": [
+        "14100",
+        "15100",
+        "15122"
+      ],
+      "from_stop_id": "14100",
+      "to_stop_id": "15100",
+      "stop_mappings": {
+        "14100": {
+          "exits": [
+            "aguja-iberica-vilecha"
+          ],
+          "via": [
+            {
+              "line": "enlace-cambiador-vilecha",
+              "node": "aguja-iberica-vilecha"
+            },
+            {
+              "line": "lav-valladolid-leon",
+              "node": "aguja-cambiador-vilecha"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "por-vilecha-14100-15203",
+      "description": "Trenes entre la alta velocidad y Asturias. El cambio de ancho se hace por Vilecha antes de la parada en León hacia el norte y después de esa parada hacia el sur.",
+      "consecutive_stop_ids": [
+        "14100",
+        "15100",
+        "15203"
+      ],
+      "from_stop_id": "14100",
+      "to_stop_id": "15100",
+      "stop_mappings": {
+        "14100": {
+          "exits": [
+            "aguja-iberica-vilecha"
+          ],
+          "via": [
+            {
+              "line": "enlace-cambiador-vilecha",
+              "node": "aguja-iberica-vilecha"
+            },
+            {
+              "line": "lav-valladolid-leon",
+              "node": "aguja-cambiador-vilecha"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "por-vilecha-14100-15211",
+      "description": "Trenes entre la alta velocidad y Asturias. El cambio de ancho se hace por Vilecha antes de la parada en León hacia el norte y después de esa parada hacia el sur.",
+      "consecutive_stop_ids": [
+        "14100",
+        "15100",
+        "15211"
+      ],
+      "from_stop_id": "14100",
+      "to_stop_id": "15100",
+      "stop_mappings": {
+        "14100": {
+          "exits": [
+            "aguja-iberica-vilecha"
+          ],
+          "via": [
+            {
+              "line": "enlace-cambiador-vilecha",
+              "node": "aguja-iberica-vilecha"
+            },
+            {
+              "line": "lav-valladolid-leon",
+              "node": "aguja-cambiador-vilecha"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "por-vilecha-10600-15211",
+      "description": "Trenes entre la alta velocidad y Asturias. El cambio de ancho se hace por Vilecha antes de la parada en León hacia el norte y después de esa parada hacia el sur.",
+      "consecutive_stop_ids": [
+        "10600",
+        "15100",
+        "15211"
+      ],
+      "from_stop_id": "10600",
+      "to_stop_id": "15100",
+      "stop_mappings": {
+        "10600": {
+          "exits": [
+            "aguja-iberica-vilecha"
+          ],
+          "via": [
+            {
+              "line": "enlace-cambiador-vilecha",
+              "node": "aguja-iberica-vilecha"
+            },
+            {
+              "line": "lav-valladolid-leon",
+              "node": "aguja-cambiador-vilecha"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "por-vilecha-10600-15203",
+      "description": "Trenes entre la alta velocidad y Asturias. El cambio de ancho se hace por Vilecha antes de la parada en León hacia el norte y después de esa parada hacia el sur.",
+      "consecutive_stop_ids": [
+        "10600",
+        "15100",
+        "15203"
+      ],
+      "from_stop_id": "10600",
+      "to_stop_id": "15100",
+      "stop_mappings": {
+        "10600": {
+          "exits": [
+            "aguja-iberica-vilecha"
+          ],
+          "via": [
+            {
+              "line": "enlace-cambiador-vilecha",
+              "node": "aguja-iberica-vilecha"
+            },
+            {
+              "line": "lav-valladolid-leon",
+              "node": "aguja-cambiador-vilecha"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "por-vilecha-17000-15211",
+      "description": "Trenes entre la alta velocidad y Asturias. El cambio de ancho se hace por Vilecha antes de la parada en León hacia el norte y después de esa parada hacia el sur.",
+      "consecutive_stop_ids": [
+        "17000",
+        "15100",
+        "15211"
+      ],
+      "from_stop_id": "17000",
+      "to_stop_id": "15100",
+      "stop_mappings": {
+        "17000": {
+          "exits": [
+            "aguja-iberica-vilecha"
+          ],
+          "via": [
+            {
+              "line": "enlace-cambiador-vilecha",
+              "node": "aguja-iberica-vilecha"
+            },
+            {
+              "line": "lav-valladolid-leon",
+              "node": "aguja-cambiador-vilecha"
+            },
+            {
+              "line": "lav-madrid-valladolid",
+              "node": "valladolid-campo-grande"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "clasificacion-veguellina",
+      "description": "Los trenes de Galicia y Ponferrada que continúan por la alta velocidad entran en León por Clasificación. La inversión en la estación separa las dos pasadas por la bifurcación del Estadio Municipal.",
+      "consecutive_stop_ids": [
+        "15100",
+        "20005"
+      ],
+      "from_stop_id": "15100",
+      "to_stop_id": "20005",
+      "stop_mappings": {
+        "15100": {
+          "exits": [
+            "bif-clasificacion"
+          ],
+          "via": [
+            {
+              "line": "enlace-cambiador-clasificacion",
+              "node": "bif-clasificacion"
+            },
+            {
+              "line": "lav-valladolid-leon",
+              "node": "bif-estadio-municipal"
+            }
+          ]
+        }
+      },
+      "train_numbers": [
+        "04088",
+        "04179",
+        "37088",
+        "37179",
+        "37188"
+      ]
+    },
+    {
+      "id": "clasificacion-astorga",
+      "description": "Los trenes de Galicia y Ponferrada que continúan por la alta velocidad entran en León por Clasificación. La inversión en la estación separa las dos pasadas por la bifurcación del Estadio Municipal.",
+      "consecutive_stop_ids": [
+        "15100",
+        "20100"
+      ],
+      "from_stop_id": "15100",
+      "to_stop_id": "20100",
+      "stop_mappings": {
+        "15100": {
+          "exits": [
+            "bif-clasificacion"
+          ],
+          "via": [
+            {
+              "line": "enlace-cambiador-clasificacion",
+              "node": "bif-clasificacion"
+            },
+            {
+              "line": "lav-valladolid-leon",
+              "node": "bif-estadio-municipal"
+            }
+          ]
+        }
+      },
+      "train_numbers": [
+        "00621",
+        "00622",
+        "37621",
+        "37722"
+      ]
+    },
+    {
+      "id": "regional-raneros",
+      "description": "Los regionales entre León y Ponferrada entran por la vía ibérica de Quintana. El que sigue a Valladolid invierte la marcha en León y vuelve por esta vía hasta la bifurcación.",
+      "consecutive_stop_ids": [
+        "15100",
+        "20002"
+      ],
+      "to_stop_id": "20002",
+      "train_numbers": [
+        "12600",
+        "12601",
+        "12602",
+        "12603",
+        "12613"
+      ]
+    },
+    {
+      "id": "regional-veguellina",
+      "description": "Los regionales entre León y Ponferrada entran por la vía ibérica de Quintana. El que sigue a Valladolid invierte la marcha en León y vuelve por esta vía hasta la bifurcación.",
+      "consecutive_stop_ids": [
+        "15100",
+        "20005"
+      ],
+      "to_stop_id": "20005",
+      "train_numbers": [
+        "12604"
+      ]
+    }
+  ]
 }

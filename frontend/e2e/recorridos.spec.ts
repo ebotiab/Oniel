@@ -59,6 +59,7 @@ test.describe('Comparador de recorridos: qué se enseña', () => {
     expect(c.recorridos.map((r) => r.titulo)).toEqual(['Por la alta velocidad', 'Por Manzanares y Ciudad Real', 'Por la línea convencional'])
     expect(c.recorridos.map((r) => r.lineas)).toEqual([null, 'Recorre tres líneas', null])
     expect(c.ocultos).toBe(1)
+    expect(c.ocultosMasLargos).toBe(true)
     expect(c.recorridos.every((r) => r.cortes.length === 0 && !r.alternativa)).toBe(true)
     // primer y último tramo de cada línea que recorre
     expect(c.recorridos[0]!.tramosClave).toEqual([`lav-madrid-sevilla:${MADRID}:bif-los-gavilanes`, 'lav-madrid-sevilla:adamuz:cordoba'])
@@ -70,6 +71,7 @@ test.describe('Comparador de recorridos: qué se enseña', () => {
     // el que sube de Ciudad Real a Madrid para volver (666,4 km) ya no aparece
     expect(c.recorridos.map((r) => r.route.length_km)).toEqual([363.9, 371.2])
     expect(c.ocultos).toBe(0)
+    expect(c.ocultosMasLargos).toBe(false)
     // los dos pasan por Córdoba: el que cambia allí de línea dice además cuál toma
     expect(c.recorridos.map((r) => r.titulo)).toEqual(['Por Ciudad Real', 'Por Córdoba y la línea convencional'])
     const vuelta = compararRecorridos(grafo, red, 'manzanares', 'sevilla-santa-justa', sinCortes)
