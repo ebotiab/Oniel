@@ -96,7 +96,12 @@ REFUERZOS_DICIEMBRE = {"refuerzos-ciudad-real-diciembre-2026": 0}
 #: paran en Córdoba: 10 AVE y 8 Alvia sin paradas hasta Santa Justa, y 5 Alvia hasta Jerez.
 CADIZ_RULES = {"madrid-sevilla-sin-paradas": 18, "madrid-jerez-sin-paradas": 5}
 #: Y la de los Avant de Madrid a Toledo, que solo paran en Madrid-Puerta de Atocha.
-TOLEDO_RULES = {"madrid-toledo": 132}
+TOLEDO_RULES = {
+    "madrid-toledo": 115,
+    "cuenca-atocha-toledo": 17,
+    "atocha-cuenca": 40,
+    "atocha-murcia": 0,
+}
 #: La convencional tiene además la regla de los trenes de Jaén que solo paran una vez en ella.
 JAEN_RULES = {"cordoba-jaen-sin-paradas": 42}
 #: Y las de los trenes de la línea de Extremadura, que solo la recorren de Madrid-Atocha Cercanías
@@ -304,7 +309,7 @@ def test_the_diverted_trains_enter_the_three_lines(
     mzcr_trips = select_trips_for_spec(feed, mzcr_spec)
     # 317 ya entraban por el filtro; 47 no paran en Madrid y 36 no paran en Córdoba: 13 van
     # directos a Málaga, 10 a Sevilla y 13 a Cádiz; 132 son los Avant de Toledo
-    assert len(lav_trips) == 317 + 47 + 36 + 132
+    assert len(lav_trips) == 317 + 47 + 36 + 132 + 40
     # los 22, los 42 de Jaén y los 267 de la línea de Extremadura entran por las reglas
     assert len(conv_trips) == 368 + 22 + 42 + 267
     assert len(mzcr_trips) == 124 + 22  # no paran en la línea: también por las reglas
@@ -789,9 +794,10 @@ def test_validate_reports_the_rules_and_no_problems() -> None:
     }
     # la regla de los Ouigo de Barcelona a Andalucía y la de los Ouigo de Albacete a Elche no
     # encajan con ningún viaje de Renfe, y la del AVE de Madrid-Puerta de Atocha a Murcia sin
-    # paradas solo circula en el fichero del 12 de noviembre: lo dice el informe de este fichero,
+    # paradas aparece desde el fichero del 12 de noviembre: lo dice el informe de este fichero,
     # y el de todos los ficheros juntos ya no (validate de la CLI)
     not_in_this_feed = {
+        SPEC.name: ["atocha-murcia"],
         "portbou-estandar.json": ["portbou-cerbere-estandar"],
         "badajoz-elvas.json": ["raiano-badajoz-elvas"],
         # El desvío del 15 al 21 de diciembre aún no existía en el GTFS del 8 de noviembre.
@@ -842,7 +848,7 @@ def test_validate_reports_the_rules_and_no_problems() -> None:
     granada = reports[LBMG_SPEC.name]["gtfs"]
     assert granada["trips"] == 38 and granada["passes"] == {"publicado": 18, "estimado": 62}
     assert reports[CONV_SPEC.name]["gtfs"]["trips"] == 432 + 267
-    assert reports[SPEC.name]["gtfs"]["trips"] == 317 + 47 + 36 + 132
+    assert reports[SPEC.name]["gtfs"]["trips"] == 317 + 47 + 36 + 132 + 40
     assert reports[MZCR_SPEC.name]["gtfs"]["trips"] == 146
     assert reports[BCN_SPEC.name]["gtfs"]["trips"] == 571
     assert reports[MADRID_PLASENCIA_SPEC.name]["gtfs"]["trips"] == 267

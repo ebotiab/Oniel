@@ -137,8 +137,32 @@
       }
     },
     {
+      "id": "cuenca-atocha-toledo",
+      "description": "El Avant de Albacete a Toledo entra en Atocha desde Cuenca y cambia de sentido. Pasa dos veces entre Torrejón y Atocha y sigue por La Sagra. Al regreso hace lo mismo en sentido contrario.",
+      "consecutive_stop_ids": ["03208", "60000", "92102"],
+      "from_stop_id": "03208",
+      "to_stop_id": "92102",
+      "stop_mappings": {"03208": {"exits": ["bif-torrejon-de-velasco"], "via": {"line": "lav-madrid-valencia", "node": "bif-torrejon-de-velasco"}}}
+    },
+    {
+      "id": "atocha-cuenca",
+      "description": "Con parada en Atocha y en Cuenca, se comparte la línea de Sevilla hasta Torrejón de Velasco y allí se toma la 040. Desde Chamartín se llega por las otras vías.",
+      "consecutive_stop_ids": ["60000", "03208"],
+      "from_stop_id": "60000",
+      "to_stop_id": "03208",
+      "stop_mappings": {"03208": {"exits": ["bif-torrejon-de-velasco"], "via": {"line": "lav-madrid-valencia", "node": "bif-torrejon-de-velasco"}}}
+    },
+    {
+      "id": "atocha-murcia",
+      "description": "Los AVE sin parada entre Puerta de Atocha y Murcia del Carmen toman la 040 en Torrejón de Velasco, por las bifurcaciones de Albacete y de Murcia.",
+      "consecutive_stop_ids": ["60000", "61200"],
+      "from_stop_id": "60000",
+      "to_stop_id": "61200",
+      "stop_mappings": {"61200": {"exits": ["bif-torrejon-de-velasco"], "via": [{"line": "lav-madrid-valencia", "node": "bif-torrejon-de-velasco"}, {"line": "lav-albacete-alicante", "node": "bif-albacete"}, {"line": "lav-monforte-murcia", "node": "bif-murcia"}]}}
+    },
+    {
       "id": "madrid-toledo",
-      "description": "Avant entre Madrid-Puerta de Atocha y Toledo: no paran en ninguna otra estación de la línea, así que no pasan el filtro de corredor, pero la recorren de Madrid a la bifurcación La Sagra y siguen por el ramal de Toledo. La regla vale también para el Avant que sigue de Madrid a Cuenca y Albacete: por esta línea se resuelve solo entre Madrid y Toledo.",
+      "description": "Avant entre Madrid-Puerta de Atocha y Toledo: no paran en ninguna otra estación de la línea, así que no pasan el filtro de corredor, pero la recorren de Madrid a la bifurcación La Sagra y siguen por el ramal de Toledo. El Avant a Albacete se resuelve en la regla de Cuenca y Toledo.",
       "consecutive_stop_ids": ["60000", "92102"],
       "from_stop_id": "60000"
     },

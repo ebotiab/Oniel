@@ -316,6 +316,7 @@ async def test_a_new_file_keeps_the_previous_dataset(
     # la de Madrid a Valencia, todos estimados: eran 4.314 antes de cargar el trecho de
     # Madrid-Chamartín a Torrejón de Velasco, que añade dos tramos a los 367 viajes de Chamartín
     passes += 5302  # otros 254 entre la bifurcación Jesús y la terminal
+    passes += 40 * 2  # Atocha a Torrejón en los trenes de Cuenca
     passes += 17 * 2  # los dos tramos de la 044 para seguir a Castelló o volver de allí
     passes += 1979  # la de Albacete a Alicante, todos estimados
     passes += 677 + 120  # la de Monforte del Cid a Murcia
@@ -364,7 +365,7 @@ async def test_a_new_file_keeps_the_previous_dataset(
     passes += 4  # los AVE de Valencia a Sevilla y de vuelta pasan por la 024
     passes += 8 + 8  # Zaragoza–Córdoba y Zaragoza–Ciudad Real por la 068
     passes -= 4  # dos circulaciones por sentido de Huelva usan la 400 y el cambiador de Majarabique
-    assert await _count(conn, "later_segment_passes", FEED_DATASET_ID) == 244 + 4 * 2 + 17
+    assert await _count(conn, "later_segment_passes", FEED_DATASET_ID) == 244 + 4 * 2 + 17 + 17 * 2
     assert await _count(conn, "service_segment_passes", FEED_DATASET_ID) == passes
     assert await _count(conn, "service_segment_passes", NEWER_ID) < passes
 
