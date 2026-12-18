@@ -1,0 +1,180 @@
+{
+  "commit": "2083d9bd1e65dba133b8a9fc77a09f32eae4bf6a",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-18T13:44:13+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-18T12:47:06.607Z",
+    "fin": "2026-12-18T12:48:18.649Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 2404,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/cordoba-sevilla-convencional",
+        "identificador": "esquema",
+        "t": 1090,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/cordoba-sevilla-convencional:el-higueron:villarrubia-de-cordoba",
+        "identificador": "lista-servicios",
+        "t": 6306,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/cordoba-sevilla-convencional:posadas:palma-del-rio",
+        "identificador": "lista-servicios",
+        "t": 5408,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/cordoba-sevilla-convencional:penaflor:lora-del-rio",
+        "identificador": "lista-servicios",
+        "t": 4376,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/cordoba-sevilla-convencional:aguja-los-rosales:majarabique-estacion",
+        "identificador": "lista-servicios",
+        "t": 4294,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/nodo/palma-del-rio",
+        "identificador": "lista-destinos",
+        "t": 5512,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/cordoba/sevilla-santa-justa",
+        "identificador": "recorrido",
+        "t": 1738,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/sevilla-santa-justa/cordoba",
+        "identificador": "recorrido",
+        "t": 1516,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/cordoba-sevilla-convencional:posadas:palma-del-rio/cierre/2026-12-25/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 6565,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 2,
+      "tiles.openfreemap.org net::ERR_ABORTED": 6
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 92
+  },
+  "movil": {
+    "inicio": "2026-12-18T12:48:18.790Z",
+    "fin": "2026-12-18T12:49:19.485Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1347,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/cordoba-sevilla-convencional",
+        "identificador": "esquema",
+        "t": 1501,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/cordoba-sevilla-convencional:el-higueron:villarrubia-de-cordoba",
+        "identificador": "lista-servicios",
+        "t": 6953,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/cordoba-sevilla-convencional:posadas:palma-del-rio",
+        "identificador": "lista-servicios",
+        "t": 6191,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/cordoba-sevilla-convencional:penaflor:lora-del-rio",
+        "identificador": "lista-servicios",
+        "t": 2581,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/cordoba-sevilla-convencional:aguja-los-rosales:majarabique-estacion",
+        "identificador": "lista-servicios",
+        "t": 7323,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/nodo/palma-del-rio",
+        "identificador": "lista-destinos",
+        "t": 3580,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/cordoba/sevilla-santa-justa",
+        "identificador": "recorrido",
+        "t": 1283,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/sevilla-santa-justa/cordoba",
+        "identificador": "recorrido",
+        "t": 1401,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/cordoba-sevilla-convencional:posadas:palma-del-rio/cierre/2026-12-25/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 5186,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 2
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 67
+  }
+}
