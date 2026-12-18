@@ -21,7 +21,7 @@ Burgos. Cambiador	136	Comprobar el punto de enlace con la vía de Irún.
 León. Clasificación y Vilecha	180 186	Distinguir la entrada de Galicia por las secciones 068360020 y 068380010, los dos cambiadores y la línea 130. #485
 Avilés	144	Comprobar la bifurcación y los trenes de larga distancia con origen en Madrid.
 Galicia. Acceso por León y ramal de Ferrol	800 804	Distinguir Monforte, Betanzos y los servicios que no paran en el enlace.
-Galicia. Vigo y frontera del Miño	810 814	Revisar el Celta, el estado de la vía y los transbordos por carretera.
+Galicia. Vigo y frontera del Miño	810 810-mino 814 816	Separar el Celta por el enlace, el tren de Ourense a Guillarei y el autobús. #508
 Galicia. Variantes del eje atlántico	818 824 828	Compartir tramos con el eje actual y distinguir las variantes convencionales.
 Sanabria	820	Separar estaciones y vías convencionales de la alta velocidad de Galicia.
 Galicia. O Carballiño	822-ant	Revisar la continuidad del regional por el trazado anterior.

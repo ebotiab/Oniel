@@ -487,6 +487,33 @@ class Infraestructura(unittest.TestCase):
         self.assertNotIn("21006", cuatro.stations)
         self.assertNotIn("21011", cuatro.stations)
 
+    def test_el_celta_usa_el_enlace_sin_pasar_por_la_estacion_de_guillarei(self):
+        mino = self.axes["810-mino"]
+        self.assertEqual(mino.scope, "MD")
+        self.assertEqual(self.axes["810"].scope, "AV+MD")
+        self.assertEqual(sum(s.part.length for s in mino.steps), 129949)
+        celta = [
+            *mino.cut("22308", "A2220"),
+            *self.axes["816"].cut("A2220", "A2240"),
+            *self.axes["814"].cut("A2240", "22403"),
+        ]
+        self.assertEqual(
+            [s.part.section.key for s in celta],
+            ["068120010", "068100070", "068100060", "068160010", "068140020", "068140025"],
+        )
+        self.assertNotIn("22200", [s.origin for s in celta])
+        self.assertEqual(sum(s.part.length for s in celta[-3:]), 988 + 1942 + 2700)
+
+    def test_el_mino_termina_el_tren_en_guillarei_en_ambos_sentidos(self):
+        paradas = ("20200", "20300", "22100", "22102", "22200")
+        for seq in (paradas, paradas[::-1]):
+            route = itinerary(self.axes, self.rules, "MD", seq, "renfe")[0]
+            self.assertTrue(route)
+            self.assertNotIn("068100050", {s.part.section.key for s in route})
+            self.assertEqual(
+                sum(s.part.length for s in route), 156101 + 26780 + 50008 + 2200 + 15234
+            )
+
     def test_el_sil_cambia_de_linea_en_monforte_sin_solapar_tramos(self):
         p = [s.part for s in self.axes["800"].cut("20200", "20300")]
         o = [s.part for s in self.axes["810"].cut("20300", "22100")]

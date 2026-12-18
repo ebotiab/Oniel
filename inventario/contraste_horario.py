@@ -387,6 +387,51 @@ def check_movement(item, movement, seq, stops, fingerprints, segments):
     return problems
 
 
+def checked_mino_train(pattern, days, segments):
+    """Comprueba la parte ferroviaria del plan de Vigo, sin acreditar el autobús.
+
+    Se aplica después del control por día de horas, permisos, paradas y pasos.
+    El aviso de Renfe empieza el 7 de abril. Los calendarios cotejados hasta
+    el 24 de enero terminan o empiezan en Guillarei. Si cambian las fechas,
+    el extremo o el plan, el patrón queda de nuevo para revisión.
+    """
+    if (
+        pattern["observaciones"]
+        != ["autobús Vigo–Guillarei, solo se cuenta el tren desde Guillarei"]
+        or pattern["operador"] != "renfe"
+        or pattern["ámbito"] != "MD"
+        or pattern.get("servicios") != ["Regional"]
+        or len(pattern["calendario"]) != 1
+        or not segments
+        or not days
+    ):
+        return False
+    terminals = {
+        "12607": ("20200", "22200"),
+        "12608": ("22200", "20200"),
+        "12614": ("22200", "20200"),
+        "12623": ("22100", "22200"),
+    }
+    stops = pattern["paradas"]
+    if not stops or (stops[0], stops[-1]) != terminals.get(next(iter(pattern["calendario"]))):
+        return False
+    plan = read_tsv(ROOT / "criterios" / "suspensiones.tsv", "tramo")["22308 22200"]
+    return (
+        plan["referencia"] == "miño"
+        and plan["operador"] == "renfe"
+        and plan["inicio"] <= min(days) <= max(days) <= "2027-01-24"
+        and "22100" in stops
+        and set(stops).isdisjoint({"22308", "22300", "22201", "22202", "22203", "22401", "22402"})
+        and "ourense-vigo-guixar:caldelas:guillarei" in segments
+        and "ourense-vigo-guixar:ourense:barbantes" in segments
+        and all(
+            not s.startswith(("enlace-guillarei:", "guillarei-tui:"))
+            and not {"aguja-guillarei-norte", "redondela", "vigo-guixar"}.intersection(s.split(":"))
+            for s in segments
+        )
+    )
+
+
 def reconcile(patterns, imported, network, station_ids, asof):
     expected = defaultdict(set)
     collisions = Counter()
@@ -445,7 +490,7 @@ def reconcile(patterns, imported, network, station_ids, asof):
             status = "geografía pendiente"
         elif problems or matches != count:
             status = "discrepancias"
-        elif p["observaciones"]:
+        elif p["observaciones"] and not checked_mino_train(p, dates, segments):
             status = "revisar incidencias"
         elif matches:
             for (service, number, _edition), days in runs.items():

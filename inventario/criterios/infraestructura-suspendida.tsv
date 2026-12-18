@@ -9,3 +9,6 @@ plan	eje	ámbito	de	a	referencia	servicio
 17000 70200 70302 70600 70700 04040	200-este	MD	70101	70800	jalon-2026-12-17 transportes-revision-osp-2024	Regionales del Jalón entre San Fernando y Casetas
 17000 70200 70302 70600 70700 04040	200-centro	MD	17000	70101	jalon-2026-12-17 transportes-revision-osp-2024 transportes-henares-traficos	Regionales por la vía de contorno en ambos sentidos
 17000 70400 82100	202	MD	70400	82100	soria-2026-12-17 transportes-revision-osp-2024	Servicio Madrid–Soria, entre la aguja de Torralba y Soria
+22308 22200	810-mino	MD	22200	22300	miño	Regionales del Miño, transbordo entre Guillarei y Vigo. En Redondela se incorporan los de Pontevedra.
+22308 22403	816	MD	A2220	A2240	celta-dic horario-celta-dic	Enlace del Celta de Vigo a Tui
+22308 22403	814	MD	A2240	22403	celta-dic horario-celta-dic	Celta desde la aguja hasta la frontera internacional del Miño

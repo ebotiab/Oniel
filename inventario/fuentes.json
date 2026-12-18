@@ -144,7 +144,7 @@
     "autor": "Renfe",
     "uso": "Servicio de Vigo-Guixar desde el 7 de abril de 2026.",
     "origen": "https://grupo.renfe.com/es/es/sala-de-prensa/avisos/2026/marzo/modificacion-servicio-vigo-guixar",
-    "consulta": "2026-12-16T11:35:31+01:00",
+    "consulta": "2026-12-18T02:25:09+01:00",
     "sha256": "adbef073bf01feecb950276aa2eb1b9bc6bcc5afe242a7bd94ee95a33ca50a34",
     "licencia": "Solo consulta. No se redistribuye el documento."
   },
@@ -3886,5 +3886,31 @@
     "sha256_descarga": "d7da17eaf0203eaffe34dee6228d5de240aefbaa1c65435ef2a5ecddd2dca963",
     "sha256": "9e02459d1c12ea2411859bea82bfe7187038c1eb49faf3226f58e6019bc2d62f",
     "archivo": "originales/osm-804-inversion_2026-12-18.json.gz"
+  },
+  "celta-dic": {
+    "autor": "Comboios de Portugal",
+    "uso": "Transbordo en el Celta. Se contrasta con el aviso de Renfe.",
+    "origen": "https://www.cp.pt/info/w/transbordo-celta-2026-2027",
+    "consulta": "2026-12-18T02:25:09+01:00",
+    "sha256": "4eae0ba378d764750bac490c9e6e48e37aa4dfe540c93519873f0c5e17bf3284",
+    "licencia": "Solo consulta. No se redistribuye el documento."
+  },
+  "horario-celta-dic": {
+    "autor": "Comboios de Portugal",
+    "uso": "Horario internacional vigente desde el 13/12/2026. Dos frecuencias por sentido. El aviso de transbordo afecta a los cuatro servicios.",
+    "origen": "https://www.cp.pt/info/documents/20117/595707/comboio-celta.pdf/781ca0c8-db46-cef9-e83d-013a3fe10e67?download=true&t=1797009366408&version=3.0",
+    "consulta": "2026-12-18T02:25:09+01:00",
+    "sha256": "d685f3cd6b12bc7e4777875afb33598811c9d504b16b70b350efa40deee6995f",
+    "licencia": "Solo consulta. No se redistribuye el documento."
+  },
+  "rtc-noroeste-2027": {
+    "autor": "Adif",
+    "uso": "Restricciones previstas entre Redondela, Guillarei y Vigo-Guixar. Declaración sobre la Red 2027 v.0 de 26/11/2026, páginas 23 y 24. La huella se refiere a la ficha de consulta de Oniel. El PDF se consultó en el visor público.",
+    "origen": "https://www.adif.es/documents/d/adif/20261125_adif_2027_rtc",
+    "contraste": "https://www.adif.es/documents/20124/0/20262611_07_ADIF_2026_RTC_val.pdf/e2e7089e-1955-ff0f-17da-ca304b6362b6?download=true&version=1.1",
+    "consulta": "2026-12-18",
+    "licencia": "Solo consulta. Sin redistribuir el documento.",
+    "archivo": "originales/consulta_mino_2026-12-18.json",
+    "sha256": "772f14bb73e2ed6d1b3a619554fdfa442341e17b017d3f3455c4a6570fa32178"
   }
 }

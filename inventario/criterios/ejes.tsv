@@ -51,8 +51,10 @@ I001	AV	Límite Adif – frontera del Pertús	04313 I001 LFP-frontera	renfe sncf
 186	AV+MD	Vilecha – cambiador – León	A0823 186 08205 184 aguja-184 130 15100	renfe
 800	AV+MD	León – Ponferrada – Monforte de Lemos – Lugo – A Coruña	15100 130 B1509 838 15019 836 B1506 800 31412	renfe
 804	MD	Betanzos-Infesta – Ferrol	20400 800 aguja-804 804 21010	renfe
-810	AV+MD	Monforte – Ourense – Guillarei – Vigo-Guixar	20300 810 A2230 812 22308	renfe
-814	MD	Guillarei – Tui – frontera del Miño	22200 814 22403	renfe
+810	AV+MD	Monforte – Ourense	20300 810 22100	renfe
+810-mino	MD	Ourense – Guillarei – Redondela – Vigo-Guixar	22100 810 A2230 812 22308	renfe
+814	MD	Aguja de la 814 – Tui – frontera del Miño	A2240 814 22403	renfe
+816	MD	Enlace de Guillarei de la 810 hacia Tui	A2220 816 A2240	renfe
 818	MD	Vilagarcía de Arousa – Padrón – A Angueira	23008 818 B2302	renfe
 820	MD	Medina del Campo – Zamora – Puebla de Sanabria	10500 820 B3019 982 B3021 822 31200	renfe
 822-ant	MD	Ourense – O Carballiño – Santiago	22100 822 31400	renfe
