@@ -12,7 +12,7 @@ from __future__ import annotations
 
 import datetime as dt
 from collections.abc import Mapping, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from itertools import pairwise
 
 from oniel.geo import Coord, haversine_km
@@ -115,6 +115,46 @@ def takes_parallel_track(runs: Sequence[SlowRun], trip: GtfsTrip) -> bool:
         if limit is not None and b.arrival_s - a.departure_s >= limit:
             return True
     return False
+
+
+class TripsByStop:
+    """Descarta viajes imposibles antes de aplicar el filtro completo de cada línea.
+
+    El índice solo vive durante la importación de un fichero, tras resolver alias y cambios.
+    Una regla de recorrido puede recoger un tren sin paradas en la propia línea.
+    """
+
+    def __init__(self, feed: GtfsFeed) -> None:
+        self.feed = feed
+        self.by_stop: dict[str, set[str]] = {}
+        for key, trip in feed.trips.items():
+            for stop in trip.stop_times:
+                self.by_stop.setdefault(stop.stop_id, set()).add(key)
+
+    def candidates(self, spec: NetworkSpec) -> GtfsFeed:
+        f = spec.corridor_filter
+
+        def fewest(stops: Sequence[str]) -> str:
+            return min(stops, key=lambda s: len(self.by_stop.get(s, ())))
+
+        if f.required_stop_ids:
+            stops = {fewest(f.required_stop_ids)}
+        elif f.any_of_stop_ids:
+            stops = set(f.any_of_stop_ids)
+        elif f.min_node_stops > 0:
+            stops = set(spec.node_stop_ids)
+        else:
+            return self.feed  # Por ejemplo, un filtro que solo excluye paradas.
+
+        # Cada vía de entrada adicional exige todas las paradas de su serie, en ambos
+        # sentidos. Con una basta para incluir a todos sus candidatos, aunque haya bucles.
+        stops.update(fewest(run) for run in f.consecutive_stop_ids)
+        stops.update(fewest(run.stop_ids) for run in f.resumed_services)
+        stops.update(fewest(rule.consecutive_stop_ids) for rule in spec.route_overrides)
+        keys: set[str] = set()
+        for stop_id in stops:
+            keys.update(self.by_stop.get(stop_id, ()))
+        return replace(self.feed, trips={k: self.feed.trips[k] for k in keys})
 
 
 def select_trips_for_spec(
