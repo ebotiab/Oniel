@@ -6,7 +6,7 @@ const puente = 'guillarei-tui:tui:frontera-tui'
 test('la vía del Miño y la frontera se mantienen visibles durante el transbordo', async ({ page }) => {
   await page.goto('/linea/' + mino)
   const esquema = page.getByTestId('esquema')
-  await expect(esquema.getByRole('button', { name: /^Tramo / })).toHaveCount(20)
+  await expect(esquema.getByRole('button', { name: /^Tramo / })).toHaveCount(21)
   for (const nombre of ['Ribadavia', 'Guillarei', 'O Porriño', 'Redondela', 'Vigo-Guixar']) {
     await expect(esquema).toContainText(nombre)
   }
@@ -36,10 +36,12 @@ test('los trenes del Miño no se prolongan por el recorrido de los autobuses @ap
     return passes.map(p => p.service.train_number).sort()
   }
   expect(await trenes(mino + ':caldelas:guillarei')).toEqual(['12607', '12608', '12614', '12623'])
-  expect(await trenes(mino + ':louredo-valos:redondela')).toEqual([])
+  expect(await trenes(mino + ':louredo-valos:aguja-redondela')).toEqual([])
   expect(await trenes(puente)).toEqual([])
   const guixar = mino + ':bif-chapela:vigo-guixar'
   expect(await trenes(guixar)).toHaveLength(15)
+  expect(await trenes(mino + ':aguja-redondela:redondela')).toEqual(await trenes(guixar))
+  expect(await trenes('arcade-redondela:bif-arcade:cesantes')).toEqual(await trenes(guixar))
   expect(await trenes(guixar, '2027-01-11')).toHaveLength(13)
   expect(await trenes(guixar, '2027-01-12')).toEqual([])
 })

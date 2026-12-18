@@ -469,6 +469,9 @@ def test_snapshot_alternatives_add_up_with_the_counts_of_each_line(
         "ourense-vigo-guixar",
         "guillarei-tui",
         "enlace-guillarei",
+        "angueira-vilagarcia",
+        "faxil-san-amaro",
+        "arcade-redondela",
     ]
     coverage = _read("coverage.json")
     assert str(exported.date) == coverage["reference_date"]
@@ -590,8 +593,8 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     # El recorrido por Monforte comunica la 800 con el eje de Zamora en Ourense.
     # El enlace por Lugo da otra salida a siete tramos de Ourense y A Coruña.
     # Los diez tramos de la 804 son imprescindibles y la aguja subdivide la 800.
-    # En el Miño quedan sin otro recorrido los trece tramos hasta Guillarei y los dos de Guixar.
-    assert (len(none), len(without)) == (220, 507)
+    # Cesantes une el eje con el Miño. El acceso común a Redondela se cuenta una vez.
+    assert (len(none), len(without)) == (200, 513)
     # La convencional ofrece un camino físico desde Calatayud, con el corte
     # del Jalón documentado. Los autobuses no son circulaciones por esa vía.
     jalon = [s for s in exported.segments if s.segment_id.startswith("guadalajara-casetas:")]
@@ -673,10 +676,10 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     # Se conserva la otra salida por Conxo para los pasantes del Eje Atlántico.
     assert not any(k.startswith(f"{LAV_SANTIAGO}:") for k in none)
     eje = {k: n for k, n in none.items() if k.startswith(f"{EJE_ATLANTICO}:")}
-    assert len(eje) == 10 and sorted(set(eje.values())) == [35, 36, 51, 55]
+    assert len(eje) == 2 and set(eje.values()) == {36}
     norte = [s for s in exported.segments if s.segment_id.startswith(f"{EJE_ATLANTICO}:")][:4]
     assert [(s.trains, s.without_alternative) for s in norte] == [(64, 32)] * 4
-    assert _of(exported.segments, f"{EJE_ATLANTICO}:santiago:bif-rio-sar").with_alternative == 10
+    assert _of(exported.segments, f"{EJE_ATLANTICO}:santiago:bif-rio-sar").with_alternative == 42
     cadiz = {k: n for k, n in none.items() if k.startswith(f"{SEVILLA_CADIZ}:")}
     # la de Sevilla a Cádiz, entera: 48 trenes hasta la bifurcación Utrera y 34 desde allí
     assert len(cadiz) == 16 and sorted(set(cadiz.values())) == [34, 48]
@@ -724,11 +727,14 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
         ("villabona-aviles", [(2, 2)] * 4),
         ("astorga-ponferrada", [(13, 5)] * 13),
         ("ponferrada-monforte", [(8, 4)] * 15),
-        ("monforte-ourense", [(18, 10)] * 7),
+        ("monforte-ourense", [(18, 7)] * 7),
         (LAV_SANTIAGO, [(45, 1)] * 3 + [(43, 1)]),
         ("monforte-lugo-coruna", [(12, 6)] * 8 + [(4, 0)] * 11 + [(14, 10)] * 10),
         ("betanzos-ferrol", [(10, 10)] * 10),
-        ("ourense-vigo-guixar", [(4, 4)] * 13 + [(0, 0)] * 5 + [(15, 15)] * 2),
+        ("ourense-vigo-guixar", [(4, 1)] * 13 + [(0, 0)] * 5 + [(15, 15)] * 3),
+        ("angueira-vilagarcia", [(20, 0)] * 5),
+        ("faxil-san-amaro", [(2, 0)] * 2),
+        ("arcade-redondela", [(15, 6)] * 6),
         ("guillarei-tui", [(0, 0)] * 3),
         ("enlace-guillarei", [(0, 0)]),
     ):
@@ -848,19 +854,7 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
         "betanzos-ferrol:barallobre:perlio": 10,
         "betanzos-ferrol:perlio:neda": 10,
         "betanzos-ferrol:neda:ferrol": 10,
-        "ourense-vigo-guixar:ourense:barbantes": 4,
-        "ourense-vigo-guixar:barbantes:ribadavia": 4,
-        "ourense-vigo-guixar:ribadavia:filgueira": 4,
-        "ourense-vigo-guixar:filgueira:frieira": 4,
-        "ourense-vigo-guixar:frieira:pousa-crecente": 4,
-        "ourense-vigo-guixar:pousa-crecente:arbo": 4,
-        "ourense-vigo-guixar:arbo:sela": 4,
-        "ourense-vigo-guixar:sela:as-neves": 4,
-        "ourense-vigo-guixar:as-neves:plisan-este": 4,
-        "ourense-vigo-guixar:plisan-este:plisan-oeste": 4,
-        "ourense-vigo-guixar:plisan-oeste:salvaterra": 4,
-        "ourense-vigo-guixar:salvaterra:caldelas": 4,
-        "ourense-vigo-guixar:caldelas:guillarei": 4,
+        "ourense-vigo-guixar:aguja-redondela:redondela": 15,
         "ourense-vigo-guixar:redondela:bif-chapela": 15,
         "ourense-vigo-guixar:bif-chapela:vigo-guixar": 15,
         # Los tres tramos al sur de Gobantes son comunes a los trenes de Málaga.

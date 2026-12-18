@@ -1,0 +1,15 @@
+{
+  "consulta": "2026-12-18",
+  "url": "https://www.adif.es/documents/20124/26593593/20240223%2B01_DR_Adif_Libro_2024_V1.pdf/4aa800a4-4080-a96a-3f5f-8b8a77ccd7c5#page=68",
+  "contraste": "https://www.adif.es/documents/20124/36108865/20241101_01_DR_Adif_Libro_2024%2BV2.pdf/9f38413f-177d-6e79-47ff-5e394db1438b?t=1771343752583#page=68",
+  "apartado": "2.6.2. Actualización de activos de la RFIG titularidad de Adif",
+  "titular": "Adif",
+  "inicio_ertms_n1": "2023-08-30",
+  "linea": "828",
+  "entre": [
+    "Bif. San Amaro",
+    "Faxil"
+  ],
+  "longitud_m": 4100,
+  "observacion": "Se registran los hechos contrastados en la página 68 de las versiones 1 y 2 del libro de 2024. El mapa 4 de la edición de 2026 no desglosa el bloqueo ni el mando de esta vía."
+}

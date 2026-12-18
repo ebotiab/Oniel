@@ -1,0 +1,382 @@
+{
+  "line": {
+    "id": "angueira-vilagarcia",
+    "name": "Línea convencional Angueira – Padrón – Vilagarcía de Arousa",
+    "short_name": "818",
+    "sort_order": 106,
+    "zone": "galicia",
+    "mode": "ferrocarril",
+    "infrastructure_manager": "adif",
+    "gauge_mm": 1668,
+    "electrification": "Sin electrificar",
+    "max_speed_kmh": 135,
+    "tracks": 1,
+    "reference_length_km": 27.9,
+    "status": "disponible",
+    "verification_source_id": "adif-declaracion-red-2026-mapas",
+    "description": "Los trenes que paran en Padrón y Pontecesures llegan a Vilagarcía por Catoira, junto al Ulla y la ría de Arousa. Al norte de Padrón toman la vía convencional en la bifurcación de Angueira.\n\nLos trenes más rápidos cruzan el Ulla por el viaducto de la doble vía. La estación de Padrón-Barbanza está en ese otro recorrido.",
+    "geometry_source": {
+      "source_id": "osm-vias-padron-vigo",
+      "parts": [
+        {
+          "source_id": "osm-vias-padron-vigo",
+          "file": "raw/osm/vias_padron_vigo_2026-11-18.json",
+          "trim": true,
+          "way_ref": "818",
+          "from": [
+            -8.6414185,
+            42.7950344
+          ],
+          "to": [
+            -8.762067,
+            42.6020318
+          ]
+        }
+      ]
+    }
+  },
+  "operators": [
+    {
+      "id": "adif",
+      "name": "Adif / Adif Alta Velocidad",
+      "role": "administrador_infraestructura",
+      "source_id": "adif-mapa-red"
+    },
+    {
+      "id": "renfe",
+      "name": "Renfe Viajeros",
+      "role": "operador",
+      "source_id": "renfe-gtfs-av-ld-md"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "bif-angueira",
+      "name": "Bifurcación Angueira",
+      "kind": "bifurcacion",
+      "position": {
+        "lon": -8.6413588,
+        "lat": 42.7949727
+      },
+      "shared": true,
+      "anchor_geometry": true,
+      "rank": "secundario"
+    },
+    {
+      "id": "padron",
+      "name": "Padrón",
+      "kind": "estacion",
+      "adif_code": "23011",
+      "source_id": "adif-dependencias-variantes-atlantico",
+      "position": {
+        "lon": -8.65259776561994,
+        "lat": 42.7389844213297
+      },
+      "description": "La estación está junto al casco urbano, en la vía que baja a Pontecesures. Los trenes de la variante del Ulla paran en Padrón-Barbanza, al otro lado del río Sar."
+    },
+    {
+      "id": "pontecesures",
+      "name": "Pontecesures",
+      "kind": "estacion",
+      "adif_code": "23010",
+      "source_id": "adif-dependencias-variantes-atlantico",
+      "position": {
+        "lon": -8.65215276050665,
+        "lat": 42.7229312458091
+      },
+      "description": "La vía de Padrón cruza el Ulla a la entrada de Pontecesures y sigue la orilla del río hacia Catoira."
+    },
+    {
+      "id": "catoira",
+      "name": "Catoira",
+      "kind": "estacion",
+      "adif_code": "23009",
+      "source_id": "adif-dependencias-variantes-atlantico",
+      "position": {
+        "lon": -8.7253601901551,
+        "lat": 42.6722155524745
+      },
+      "description": "Desde aquí los regionales siguen la ría hasta Vilagarcía de Arousa. El viaducto de la línea de alta velocidad cruza el Ulla aguas arriba."
+    },
+    {
+      "id": "catenaria-vilagarcia",
+      "name": "Entrada electrificada de Vilagarcía",
+      "kind": "referencia",
+      "rank": "secundario",
+      "source_id": "osm-vias-padron-vigo",
+      "position": {
+        "lon": -8.7629135,
+        "lat": 42.603672
+      },
+      "description": "La catenaria de la estación de Vilagarcía alcanza la entrada de la línea de Padrón. Hacia Catoira no hay electrificación."
+    },
+    {
+      "id": "vilagarcia-de-arousa",
+      "name": "Vilagarcía de Arousa",
+      "kind": "estacion",
+      "position": {
+        "lon": -8.762284,
+        "lat": 42.6019723
+      },
+      "shared": true,
+      "anchor_geometry": true
+    }
+  ],
+  "connections": [],
+  "attribute_sections": [
+    {
+      "attribute": "tracks",
+      "from_node": "bif-angueira",
+      "to_node": "vilagarcia-de-arousa",
+      "value": 1,
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-18",
+      "note": "La línea 818 figura con vía única en la edición V68 de Adif."
+    },
+    {
+      "attribute": "gauge",
+      "from_node": "bif-angueira",
+      "to_node": "vilagarcia-de-arousa",
+      "value": "iberico",
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-18",
+      "note": "Ancho ibérico en el inventario V68 de Adif."
+    },
+    {
+      "attribute": "electrification",
+      "from_node": "bif-angueira",
+      "to_node": "catenaria-vilagarcia",
+      "value": "Sin electrificar",
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-18",
+      "note": "La 818 figura sin electrificar en los tramos 068180010 y 068180020. Se distingue la entrada a la estación de Vilagarcía."
+    },
+    {
+      "attribute": "electrification",
+      "from_node": "catenaria-vilagarcia",
+      "to_node": "vilagarcia-de-arousa",
+      "value": "25 kV 50 Hz",
+      "source_id": "osm-vias-padron-vigo",
+      "checked_on": "2026-12-18",
+      "note": "La vía 296849469 de entrada a la estación lleva catenaria de 25 kV."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "bif-angueira",
+      "to_node": "catenaria-vilagarcia",
+      "value": 135,
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-18",
+      "note": "El mapa 3 de Adif indica 135 km/h en la vía de Padrón."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "catenaria-vilagarcia",
+      "to_node": "vilagarcia-de-arousa",
+      "value": 80,
+      "source_id": "osm-vias-padron-vigo",
+      "checked_on": "2026-12-18",
+      "note": "En la entrada a Vilagarcía la vía 296849469 indica 80 km/h."
+    },
+    {
+      "attribute": "proteccion_tren",
+      "from_node": "bif-angueira",
+      "to_node": "vilagarcia-de-arousa",
+      "value": "asfa",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-18",
+      "note": "ASFA en la vía convencional, sin el ERTMS de la línea de alta velocidad."
+    },
+    {
+      "attribute": "mando",
+      "from_node": "bif-angueira",
+      "to_node": "vilagarcia-de-arousa",
+      "value": "ctc",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-18",
+      "note": "Control de tráfico centralizado en el mapa 4 de Adif."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "bif-angueira",
+      "to_node": "vilagarcia-de-arousa",
+      "value": "bau",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-18",
+      "note": "Bloqueo automático de vía única en el mapa 4 de Adif."
+    }
+  ],
+  "corridor_filter": {
+    "description": "Regionales con parada en la vía convencional.",
+    "any_of_stop_ids": [
+      "23011",
+      "23010",
+      "23009"
+    ]
+  },
+  "stop_mappings": {
+    "23011": {
+      "node": "padron"
+    },
+    "23010": {
+      "node": "pontecesures"
+    },
+    "23009": {
+      "node": "catoira"
+    },
+    "23008": {
+      "node": "vilagarcia-de-arousa"
+    },
+    "31400": {
+      "exits": [
+        "bif-angueira"
+      ],
+      "via": [
+        {
+          "line": "eje-atlantico",
+          "node": "bif-angueira"
+        }
+      ]
+    },
+    "31411": {
+      "exits": [
+        "bif-angueira"
+      ],
+      "via": [
+        {
+          "line": "eje-atlantico",
+          "node": "bif-angueira"
+        }
+      ]
+    },
+    "31412": {
+      "exits": [
+        "bif-angueira"
+      ],
+      "via": [
+        {
+          "line": "eje-atlantico",
+          "node": "bif-angueira"
+        }
+      ]
+    },
+    "31415": {
+      "exits": [
+        "bif-angueira"
+      ],
+      "via": [
+        {
+          "line": "eje-atlantico",
+          "node": "bif-angueira"
+        }
+      ]
+    },
+    "31416": {
+      "exits": [
+        "bif-angueira"
+      ],
+      "via": [
+        {
+          "line": "eje-atlantico",
+          "node": "bif-angueira"
+        }
+      ]
+    },
+    "23013": {
+      "exits": [
+        "bif-angueira"
+      ],
+      "via": [
+        {
+          "line": "eje-atlantico",
+          "node": "bif-angueira"
+        }
+      ]
+    },
+    "99159": {
+      "exits": [
+        "bif-angueira"
+      ]
+    },
+    "23004": {
+      "exits": [
+        "vilagarcia-de-arousa"
+      ],
+      "via": [
+        {
+          "line": "eje-atlantico",
+          "node": "vilagarcia-de-arousa"
+        }
+      ]
+    },
+    "23002": {
+      "exits": [
+        "vilagarcia-de-arousa"
+      ],
+      "via": [
+        {
+          "line": "eje-atlantico",
+          "node": "vilagarcia-de-arousa"
+        }
+      ]
+    },
+    "23018": {
+      "exits": [
+        "vilagarcia-de-arousa"
+      ],
+      "via": [
+        {
+          "line": "eje-atlantico",
+          "node": "vilagarcia-de-arousa"
+        }
+      ]
+    },
+    "08223": {
+      "exits": [
+        "vilagarcia-de-arousa"
+      ],
+      "via": [
+        {
+          "line": "eje-atlantico",
+          "node": "vilagarcia-de-arousa"
+        }
+      ]
+    },
+    "08224": {
+      "exits": [
+        "vilagarcia-de-arousa"
+      ],
+      "via": [
+        {
+          "line": "eje-atlantico",
+          "node": "vilagarcia-de-arousa"
+        }
+      ]
+    },
+    "23000": {
+      "exits": [
+        "vilagarcia-de-arousa"
+      ]
+    },
+    "23001": {
+      "exits": [
+        "vilagarcia-de-arousa"
+      ]
+    },
+    "22300": {
+      "exits": [
+        "vilagarcia-de-arousa"
+      ]
+    },
+    "22308": {
+      "exits": [
+        "vilagarcia-de-arousa"
+      ]
+    },
+    "23005": {
+      "exits": [
+        "vilagarcia-de-arousa"
+      ]
+    }
+  }
+}

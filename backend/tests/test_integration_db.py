@@ -415,7 +415,10 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
         ("monforte-ourense", 48, 18, {"estimado": 322, "publicado": 14}),
         ("monforte-lugo-coruna", 54, 22, {"estimado": 498, "publicado": 58}),
         ("betanzos-ferrol", 20, 10, {"estimado": 155, "publicado": 45}),
-        ("ourense-vigo-guixar", 53, 19, {"estimado": 122, "publicado": 28}),
+        ("ourense-vigo-guixar", 53, 19, {"estimado": 171, "publicado": 28}),
+        ("angueira-vilagarcia", 66, 20, {"estimado": 212, "publicado": 118}),
+        ("faxil-san-amaro", 6, 2, {"estimado": 12}),
+        ("arcade-redondela", 49, 15, {"estimado": 294}),
         ("guillarei-tui", 0, 0, {}),
         ("enlace-guillarei", 0, 0, {}),
     ):
@@ -696,6 +699,7 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
         + 1  # la 800 por Lugo y Betanzos
         + 1  # la 804 a Ferrol
         + 3  # el Miño, el acceso a Tui y el enlace de Guillarei
+        + 3  # Padrón, Portela y Cesantes
         + 1  # Guadalajara a Casetas
         + 1  # Madrid a Guadalajara
     )
@@ -730,7 +734,7 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
         + 11  # la de León a Gijón
         + 8  # la de Burgos a Vitoria, incluido el acceso común
         + 3  # la de Ourense a Santiago
-        + 15  # la de A Coruña a Vigo
+        + 17  # la de A Coruña a Vigo, con las agujas de Faxil, San Amaro y Arcade
         + 16  # la de Sevilla a Cádiz
         + 7  # la de Barcelona a Figueres
         + 1  # el ramal de Toledo
@@ -789,6 +793,10 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
         + 20
         + 3
         + 1  # Ourense–Guixar, Guillarei–Tui y enlace
+        + 1
+        + 5
+        + 2
+        + 6  # aguja de Redondela, Padrón, Portela y Cesantes
         + 35  # Guadalajara a Casetas por el valle del Jalón
         + 6  # Chamartín a Guadalajara por la vía de contorno
     )
@@ -822,10 +830,13 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
     renfe_passes += 30 * 8 + 4 * 29 + 20 * 10  # Lugo, toda la línea o solo Betanzos y A Coruña
     renfe_passes += 20 * 10  # la 804, tras invertir en Betanzos-Infesta
     renfe_passes += 4 * 13 + 49 * 2  # hasta Guillarei o entre Redondela y Guixar
+    renfe_passes += 66 * 5 + 6 * 2 + 49 * 7  # incluye la aguja compartida de Redondela
     renfe_passes += 40 + 40  # Haro: un paso publicado y otro estimado por variante
     renfe_passes += 854 + 288  # Ourense–Santiago, incluido el tramo común hasta la aguja de Conxo
     renfe_passes += 2  # los dos pasos de la 842 acreditados el 17 de noviembre
-    renfe_passes += 3035 + 281  # la de A Coruña a Vigo
+    renfe_passes += (
+        3452 + 248
+    )  # la de A Coruña a Vigo, sin contar por la directa los trenes de Portela
     renfe_passes += 1463 + 839  # la de Sevilla a Cádiz
     renfe_passes += 1094 + 208  # la de Barcelona a Figueres
     renfe_passes += 2 * 54  # dos tramos de la I001 para los internacionales
@@ -1040,7 +1051,7 @@ async def test_network_endpoint(client: httpx.AsyncClient) -> None:
         + 11  # la de León a Gijón
         + 8  # la de Burgos a Vitoria, incluido el acceso común
         + 3  # la de Ourense a Santiago
-        + 15  # la de A Coruña a Vigo
+        + 17  # la de A Coruña a Vigo, con las agujas de Faxil, San Amaro y Arcade
         + 16  # la de Sevilla a Cádiz
         + 7  # la de Barcelona a Figueres
         + 1  # el ramal de Toledo
@@ -1099,6 +1110,10 @@ async def test_network_endpoint(client: httpx.AsyncClient) -> None:
         + 20
         + 3
         + 1  # Ourense–Guixar, Guillarei–Tui y enlace
+        + 1
+        + 5
+        + 2
+        + 6  # aguja de Redondela, Padrón, Portela y Cesantes
         + 35  # Guadalajara a Casetas por el valle del Jalón
         + 6  # Chamartín a Guadalajara por la vía de contorno
     )
@@ -1178,6 +1193,9 @@ async def test_network_endpoint(client: httpx.AsyncClient) -> None:
         "ourense-vigo-guixar",
         "guillarei-tui",
         "enlace-guillarei",
+        "angueira-vilagarcia",
+        "faxil-san-amaro",
+        "arcade-redondela",
         "guadalajara-casetas",
         "pamplona-altsasu",
         "enlace-altsasu-vitoria",
@@ -1243,9 +1261,12 @@ async def test_network_endpoint(client: httpx.AsyncClient) -> None:
     assert sum(1 for s in single if s["line_id"] == "monforte-ourense") == 7
     assert sum(1 for s in single if s["line_id"] == "monforte-lugo-coruna") == 29
     assert sum(1 for s in single if s["line_id"] == "betanzos-ferrol") == 10
-    assert sum(1 for s in single if s["line_id"] == "ourense-vigo-guixar") == 19
+    assert sum(1 for s in single if s["line_id"] == "ourense-vigo-guixar") == 20
     assert sum(1 for s in single if s["line_id"] == "guillarei-tui") == 3
     assert sum(1 for s in single if s["line_id"] == "enlace-guillarei") == 1
+    assert sum(1 for s in single if s["line_id"] == "angueira-vilagarcia") == 5
+    assert sum(1 for s in single if s["line_id"] == "faxil-san-amaro") == 2
+    assert sum(1 for s in single if s["line_id"] == "arcade-redondela") == 6
     assert [s["tracks"] for s in data["segments"] if s["line_id"] == "villabona-aviles"] == [
         2,
         2,
@@ -1392,6 +1413,9 @@ async def test_network_endpoint(client: httpx.AsyncClient) -> None:
         "ourense-vigo-guixar",
         "guillarei-tui",
         "enlace-guillarei",
+        "angueira-vilagarcia",
+        "faxil-san-amaro",
+        "arcade-redondela",
     ]
     # Los accesos de Planetario y El Chaparral ya tienen vía propia en el índice.
     assert "conv-madrid-extremadura" not in connections
@@ -1491,7 +1515,7 @@ async def test_segments_carry_their_attributes_with_source_and_date(
         + 11  # la de León a Gijón
         + 8  # la de Burgos a Vitoria, incluido el acceso común
         + 3  # la de Ourense a Santiago
-        + 15  # la de A Coruña a Vigo
+        + 17  # la de A Coruña a Vigo, con las agujas de Faxil, San Amaro y Arcade
         + 16  # la de Sevilla a Cádiz
         + 7  # la de Barcelona a Figueres
         + 1  # el ramal de Toledo
@@ -1550,6 +1574,10 @@ async def test_segments_carry_their_attributes_with_source_and_date(
         + 20
         + 3
         + 1  # Ourense–Guixar, Guillarei–Tui y enlace
+        + 1
+        + 5
+        + 2
+        + 6  # aguja de Redondela, Padrón, Portela y Cesantes
         + 35  # Guadalajara a Casetas por el valle del Jalón
         + 6  # Chamartín a Guadalajara por la vía de contorno
     )
@@ -1602,7 +1630,13 @@ async def test_segments_carry_their_attributes_with_source_and_date(
         for k, v in speed.items()
         if k.startswith(("ourense-vigo-guixar:", "guillarei-tui:", "enlace-guillarei:"))
     }
-    assert Counter(mino.values()) == {160: 5, 155: 13, 105: 2, 90: 3, 85: 1}
+    assert Counter(mino.values()) == {160: 6, 155: 13, 105: 2, 90: 3, 85: 1}
+    variantes = {
+        k: v
+        for k, v in speed.items()
+        if k.startswith(("angueira-vilagarcia:", "faxil-san-amaro:", "arcade-redondela:"))
+    }
+    assert Counter(variantes.values()) == {135: 4, 105: 5, 85: 2, 80: 2}
     leon_av = {
         "enlace-cambiador-vilecha:aguja-cambiador-vilecha:cambiador-vilecha",
         "enlace-cambiador-clasificacion:bif-estadio-municipal:cambiador-clasificacion",
@@ -1655,6 +1689,7 @@ async def test_segments_carry_their_attributes_with_source_and_date(
         and k not in lugo
         and k not in ferrol
         and k not in mino
+        and k not in variantes
         and k not in jalon_speed
         and k not in henares_speed
     } == {
@@ -1873,6 +1908,12 @@ async def test_segments_carry_their_attributes_with_source_and_date(
         **dict.fromkeys(lugo, "Sin electrificar"),
         **dict.fromkeys(ferrol, "Sin electrificar"),
         **dict.fromkeys(mino, "3 kV CC"),
+        **dict.fromkeys(variantes, "Sin electrificar"),
+        "angueira-vilagarcia:catenaria-vilagarcia:vilagarcia-de-arousa": "25 kV 50 Hz",
+        "arcade-redondela:catenaria-cesantes:bif-redondela": "25 kV 50 Hz",
+        "arcade-redondela:bif-redondela:seccion-neutra-redondela": "25 kV 50 Hz",
+        "arcade-redondela:seccion-neutra-redondela:redondela-picota": "3 kV CC",
+        "arcade-redondela:redondela-picota:aguja-redondela": "3 kV CC",
         "monforte-lugo-coruna:monforte-de-lemos:salida-monforte-lugo": "3 kV CC",
         "monforte-lugo-coruna:entrada-coruna-betanzos:a-coruna": "25 kV 50 Hz",
         **dict.fromkeys(jalon_speed, "3 kV CC"),
@@ -1918,6 +1959,7 @@ async def test_segments_carry_their_attributes_with_source_and_date(
     assert {values[s] for s in lugo} == {"iberico"}
     assert {values[s] for s in ferrol} == {"iberico"}
     assert {values[s] for s in mino} == {"iberico"}
+    assert {values[s] for s in variantes} == {"iberico"}
     for segment_id in (
         *pasillo_speed,
         *segovia_speed,
@@ -1966,6 +2008,7 @@ async def test_segments_carry_their_attributes_with_source_and_date(
         *lugo,
         *ferrol,
         *mino,
+        *variantes,
         f"{LAV_GRANADA}:bif-riofrio:loja",
         f"{LAV_GRANADA}:loja:bif-tocon",
         f"{LAV_GRANADA}:bif-la-chana:granada",
@@ -2347,7 +2390,7 @@ async def test_closure_of_an_interrupted_segment_says_so(client: httpx.AsyncClie
     # doble: no se listan, se cuentan)
     by_manzanares, alt = res["alternatives"]
     # Incluye los rodeos por Barcelona, por Valls y Reus, por Xàtiva o por Perales del Río.
-    assert res["omitted_alternatives"] == 40766
+    assert res["omitted_alternatives"] == 89366
     assert alt["line_ids"] == ["convencional-madrid-alcazar-cordoba"]
     assert by_manzanares["line_ids"] == [MZCR, CONV]
     assert [i["id"] for i in by_manzanares["interruptions"]] == [WORKS_CUT]
@@ -2371,7 +2414,7 @@ async def test_closure_before_the_interruptions_has_no_notes(client: httpx.Async
     res = r.json()
     assert res["interruptions"] == []
     assert not any("interrupción real" in c for c in res["caveats"])
-    assert (len(res["alternatives"]), res["omitted_alternatives"]) == (2, 40766)
+    assert (len(res["alternatives"]), res["omitted_alternatives"]) == (2, 89366)
     for alt in res["alternatives"]:
         assert alt["interruptions"] == [] and "no está disponible" not in alt["note"]
 
@@ -2512,6 +2555,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
             + 17  # de Sarria a Elviña, sin repetir Monforte ni A Coruña
             + 9  # de Betanzos-Cidade a Ferrol, sin repetir Infesta
             + 17  # el Miño y Tui, sin repetir Ourense ni contar las agujas
+            + 5  # Padrón, Pontecesures, Catoira, Cesantes y Redondela-Picota. Portela cambia de vía.
             + 32  # de Guadalajara a Grisén, sin repetir Calatayud ni Casetas
             + 1  # Alcalá de Henares
         )
@@ -2733,6 +2777,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
             + 11  # dependencias, dos relaciones y ocho consultas de Lugo y Betanzos
             + 3  # dependencias de Adif y dos relaciones de la 804
             + 11  # avisos, mapas, dependencias y trazados del Miño
+            + 3  # dependencias atlánticas, protección de la 828 y memoria de Redondela
             + 4  # paradas del Jalón, dos relaciones y estudio de Transportes
             + 3  # dependencias y dos anejos del estudio de Hortaleza
         )
@@ -2804,7 +2849,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
     assert "la línea convencional Madrid – Guadalajara" in cov["notice"]
     assert "la línea convencional Torralba – Soria" in cov["notice"]
     assert (
-        "la línea convencional Valladolid – Burgos, la línea convencional Venta de Baños – Palencia, la línea convencional Palencia – León, la línea convencional Villabona de Asturias – Avilés, la línea convencional Quintana-Raneros – Ponferrada, la línea convencional Ponferrada – Monforte de Lemos, la línea convencional Monforte de Lemos – Ourense, la línea convencional Monforte de Lemos – Lugo – A Coruña, la línea convencional Betanzos-Infesta – Ferrol, la línea convencional Ourense – Vigo-Guixar y la línea convencional Guillarei – Tui – Frontera portuguesa"
+        "la línea convencional Valladolid – Burgos, la línea convencional Venta de Baños – Palencia, la línea convencional Palencia – León, la línea convencional Villabona de Asturias – Avilés, la línea convencional Quintana-Raneros – Ponferrada, la línea convencional Ponferrada – Monforte de Lemos, la línea convencional Monforte de Lemos – Ourense, la línea convencional Monforte de Lemos – Lugo – A Coruña, la línea convencional Betanzos-Infesta – Ferrol, la línea convencional Ourense – Vigo-Guixar, la línea convencional Guillarei – Tui – Frontera portuguesa, la línea convencional Angueira – Padrón – Vilagarcía de Arousa, la línea convencional Faxil – Portela – San Amaro y la línea convencional Arcade – Cesantes – Redondela"
         in cov["notice"]
     )
     assert [line["id"] for line in cov["lines"]] == [
@@ -2906,6 +2951,9 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
         "ourense-vigo-guixar",
         "guillarei-tui",
         "enlace-guillarei",
+        "angueira-vilagarcia",
+        "faxil-san-amaro",
+        "arcade-redondela",
     ]
     # la cobertura dice de qué conjunto de datos salen las cifras y el día de referencia
     # un conjunto por fuente de horarios: el de Ouigo y el de Renfe
@@ -3037,6 +3085,9 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
         "ourense-vigo-guixar": ["renfe"],
         "guillarei-tui": ["renfe"],
         "enlace-guillarei": ["renfe"],
+        "angueira-vilagarcia": ["renfe"],
+        "faxil-san-amaro": ["renfe"],
+        "arcade-redondela": ["renfe"],
         "guadalajara-casetas": ["renfe"],
         "madrid-guadalajara": ["renfe"],
         "logrono-miranda": ["renfe"],
@@ -3578,7 +3629,7 @@ async def test_closure_between_manzanares_and_ciudad_real_affects_the_diverted_t
     # En Atocha, los andenes de ancho ibérico están separados de los de la 010.
     by_cordoba, by_cuenca, by_pio = res["alternatives"]
     assert by_cordoba["line_ids"] == [CONV, LAV]
-    assert res["omitted_alternatives"] == 24428
+    assert res["omitted_alternatives"] == 53800
     for option in res["alternatives"]:
         assert (option["from_node_id"], option["to_node_id"]) == ("manzanares", "ciudad-real")
         assert option["closed_line_length_km"] == 64.4
@@ -3645,7 +3696,7 @@ async def test_closure_hand_case(client: httpx.AsyncClient) -> None:
     # los dos que salen de la bifurcación de Torrejón de Velasco por Cuenca y Albacete y vuelven
     # por Alcázar de San Juan (709,4 y 967,0 km)
     # Incluye los rodeos por Barcelona, por Valls y Reus, por Xàtiva o por Perales del Río.
-    assert res["omitted_alternatives"] == 40766
+    assert res["omitted_alternatives"] == 89366
     assert [a["line_id"] for a in alt] == [CONV]
     assert alt[0]["from_node_id"] == "madrid-puerta-de-atocha" and alt[0]["to_node_id"] == "cordoba"
     assert alt[0]["length_km"] > alt[0]["closed_line_length_km"]
@@ -3715,7 +3766,7 @@ async def test_closure_between_urda_and_ciudad_real_finds_the_detour_through_man
     # la vuelta por Granada hasta la bifurcación de Málaga (698,3 km) no se lista, ni las tres
     # que salen de la bifurcación de Torrejón de Velasco por Cuenca y Albacete
     # con las de Barcelona (Vilanova o Vilafranca) y las que pasan por Xàtiva o por Perales del Río
-    assert r.json()["omitted_alternatives"] == 61147
+    assert r.json()["omitted_alternatives"] == 134047
     assert detour["line_ids"] == [CONV, MZCR]
     assert (detour["from_node_id"], detour["to_node_id"]) == (
         "madrid-puerta-de-atocha",
@@ -3743,7 +3794,7 @@ async def test_closure_with_a_scenario_adds_its_other_changes(client: httpx.Asyn
     assert r.status_code == 200
     assert [a["line_ids"] for a in r.json()["alternatives"]] == [[CONV]]
     # Incluye los rodeos por Barcelona, por Valls y Reus, por Xàtiva o por Perales del Río.
-    assert r.json()["omitted_alternatives"] == 40765
+    assert r.json()["omitted_alternatives"] == 89365
     r = await client.post("/api/simulations/closure", json={**body, "scenario": "c~no:existe"})
     assert r.status_code == 422 and "Escenario no válido" in r.json()["detail"]
 
@@ -4275,6 +4326,9 @@ async def test_alternatives_count_the_trains_of_each_segment(client: httpx.Async
         "ourense-vigo-guixar",
         "guillarei-tui",
         "enlace-guillarei",
+        "angueira-vilagarcia",
+        "faxil-san-amaro",
+        "arcade-redondela",
     ]
     # ningún operador declarado se queda sin trenes: los de Iryo salen de una compilación no oficial
     assert out["missing_operator_ids"] == []
@@ -4460,6 +4514,9 @@ async def test_snapshot_parts_add_up_to_the_whole_network(
         "ourense-vigo-guixar",
         "guillarei-tui",
         "enlace-guillarei",
+        "angueira-vilagarcia",
+        "faxil-san-amaro",
+        "arcade-redondela",
     ]
     assert sorted(p.name for p in (tmp_path / "lines").iterdir()) == sorted(
         f"{line}.json" for line in result["lines"]
