@@ -561,21 +561,45 @@
     "54403": {
       "exits": [
         "bobadilla"
+      ],
+      "via": [
+        {
+          "line": "bobadilla-el-chorro-malaga",
+          "node": "bobadilla"
+        }
       ]
     },
     "54404": {
       "exits": [
         "bobadilla"
+      ],
+      "via": [
+        {
+          "line": "bobadilla-el-chorro-malaga",
+          "node": "bobadilla"
+        }
       ]
     },
     "54405": {
       "exits": [
         "bobadilla"
+      ],
+      "via": [
+        {
+          "line": "bobadilla-el-chorro-malaga",
+          "node": "bobadilla"
+        }
       ]
     },
     "54413": {
       "exits": [
         "bobadilla"
+      ],
+      "via": [
+        {
+          "line": "bobadilla-el-chorro-malaga",
+          "node": "bobadilla"
+        }
       ]
     }
   }

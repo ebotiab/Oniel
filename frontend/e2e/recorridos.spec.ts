@@ -323,12 +323,17 @@ test.describe('Comparador de recorridos: la vista', () => {
     await expect(page.getByTestId('comparador')).not.toContainText('65,2')
   })
 
-  test('de Sevilla a Málaga el recorrido invierte la marcha en Córdoba, y lo dice', async ({ page }) => {
-    await page.goto('/recorridos/sevilla-santa-justa/malaga-maria-zambrano')
-    const corto = page.getByTestId('recorrido').first()
-    await expect(corto.locator('.recorrido-titulo')).toHaveText('Por Córdoba')
-    await expect(corto).toContainText('295,8 km')
-    await expect(corto.getByTestId('recorrido-inversion')).toHaveText('Invierte la marcha en Córdoba.')
+  test('de Sevilla a Málaga por Osuna o con inversión de marcha en Córdoba', async ({ page }) => {
+    for (const [de, a] of [['sevilla-santa-justa', 'malaga-maria-zambrano'], ['malaga-maria-zambrano', 'sevilla-santa-justa']]) {
+      await page.goto('/recorridos/' + de + '/' + a)
+      const rutas = page.getByTestId('recorrido')
+      await expect(rutas).toHaveCount(2)
+      await expect(rutas.first()).toContainText('219,7 km')
+      await expect(rutas.first().getByTestId('recorrido-inversion')).toHaveCount(0)
+      await expect(rutas.last().locator('.recorrido-titulo')).toHaveText('Por Córdoba')
+      await expect(rutas.last()).toContainText('295,8 km')
+      await expect(rutas.last().getByTestId('recorrido-inversion')).toHaveText('Invierte la marcha en Córdoba.')
+    }
     // donde no hace falta invertirla, la frase no sale
     await page.goto('/recorridos/madrid-puerta-de-atocha/cordoba')
     await expect(page.getByTestId('recorrido').first()).toContainText('343,6 km')

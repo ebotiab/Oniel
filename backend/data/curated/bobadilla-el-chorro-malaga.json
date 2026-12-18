@@ -1,0 +1,498 @@
+{
+  "line": {
+    "id": "bobadilla-el-chorro-malaga",
+    "name": "Línea convencional Bobadilla – Málaga por El Chorro",
+    "short_name": "430 y 436",
+    "sort_order": 117,
+    "zone": "andalucia",
+    "mode": "ferrocarril",
+    "infrastructure_manager": "adif",
+    "gauge_mm": 1668,
+    "electrification": "3 kV CC",
+    "max_speed_kmh": 160,
+    "tracks": null,
+    "reference_length_km": 69.77,
+    "status": "disponible",
+    "verification_source_id": "adif-tramos-v68",
+    "description": "Los regionales que vienen de Sevilla por Osuna pasan por el desfiladero de los Gaitanes y bajan a Málaga por el valle del Guadalhorce. Algunos recorren el tramo de Bobadilla a Málaga sin paradas. Otros paran en El Chorro, Las Mellizas o Álora. En Málaga-María Zambrano terminan en las vías de ancho ibérico de la superficie.",
+    "geometry_source": {
+      "source_id": "osm-relation-11149219",
+      "parts": [
+        {
+          "file": "raw/osm/relation_11149219_cordoba_bobadilla_malaga_2026-12-18.json",
+          "source_id": "osm-relation-11149219",
+          "trim": true,
+          "relation_id": 11149219,
+          "from": [
+            -4.7279197,
+            37.0376298
+          ],
+          "to": [
+            -4.7454536,
+            36.967802
+          ]
+        },
+        {
+          "source_id": "adif-tramos-v68",
+          "file": "raw/adif/tramos_2026-12-16.geojson.gz",
+          "adif_sections": [
+            "044300110"
+          ],
+          "from": [
+            -4.7454536,
+            36.967802
+          ],
+          "to": [
+            -4.7922041,
+            36.939352
+          ],
+          "trim": true
+        },
+        {
+          "file": "raw/osm/relation_11149219_cordoba_bobadilla_malaga_2026-12-18.json",
+          "source_id": "osm-relation-11149219",
+          "trim": true,
+          "relation_id": 11149219,
+          "from": [
+            -4.7922041,
+            36.939352
+          ],
+          "to": [
+            -4.7651806,
+            36.9129708
+          ]
+        },
+        {
+          "source_id": "adif-tramos-v68",
+          "file": "raw/adif/tramos_2026-12-16.geojson.gz",
+          "adif_sections": [
+            "044300110"
+          ],
+          "from": [
+            -4.7651806,
+            36.9129708
+          ],
+          "to": [
+            -4.758914,
+            36.9081043
+          ],
+          "trim": true
+        },
+        {
+          "file": "raw/osm/relation_11149219_cordoba_bobadilla_malaga_2026-12-18.json",
+          "source_id": "osm-relation-11149219",
+          "trim": true,
+          "relation_id": 11149219,
+          "from": [
+            -4.758914,
+            36.9081043
+          ],
+          "to": [
+            -4.4659479,
+            36.6959993
+          ]
+        },
+        {
+          "file": "raw/osm/relation_11155171_prados_malaga_2026-12-18.json",
+          "source_id": "osm-relation-11155171",
+          "trim": true,
+          "relation_id": 11155171,
+          "from": [
+            -4.4659479,
+            36.6959993
+          ],
+          "to": [
+            -4.4391832,
+            36.7084056
+          ]
+        },
+        {
+          "file": "raw/osm/way_23161428_acceso_malaga_superficie_2026-12-18.json",
+          "source_id": "osm-way-23161428",
+          "trim": true,
+          "way_id": 23161428,
+          "from": [
+            -4.4391832,
+            36.7084056
+          ],
+          "to": [
+            -4.4376121,
+            36.7091368
+          ]
+        },
+        {
+          "file": "raw/osm/way_184367863_cabecera_malaga_iberica_2026-12-18.json",
+          "source_id": "osm-way-184367863",
+          "trim": true,
+          "way_id": 184367863,
+          "from": [
+            -4.4376121,
+            36.7091368
+          ],
+          "to": [
+            -4.4363943,
+            36.7095308
+          ]
+        },
+        {
+          "file": "raw/osm/way_185127043_anden_malaga_iberico_2026-12-18.json",
+          "source_id": "osm-way-185127043",
+          "trim": true,
+          "way_id": 185127043,
+          "from": [
+            -4.4363943,
+            36.7095308
+          ],
+          "to": [
+            -4.4331899,
+            36.7109921
+          ]
+        }
+      ]
+    }
+  },
+  "operators": [
+    {
+      "id": "adif",
+      "name": "Adif / Adif Alta Velocidad",
+      "role": "administrador_infraestructura",
+      "source_id": "adif-mapa-red"
+    },
+    {
+      "id": "renfe",
+      "name": "Renfe Viajeros",
+      "role": "operador",
+      "source_id": "renfe-gtfs-av-ld-md"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "bobadilla",
+      "name": "Bobadilla",
+      "kind": "estacion",
+      "position": {
+        "lon": -4.727911734025972,
+        "lat": 37.03764000697127
+      },
+      "shared": true,
+      "anchor_geometry": true
+    },
+    {
+      "id": "el-chorro-caminito-del-rey",
+      "name": "El Chorro-Caminito del Rey",
+      "kind": "estacion",
+      "adif_code": "54403",
+      "source_id": "adif-dependencias-chorro",
+      "position": {
+        "lon": -4.75927816216187,
+        "lat": 36.9072783802158
+      },
+      "description": "La estación está junto a la salida del Caminito del Rey, en el desfiladero de los Gaitanes. Aquí paran algunos de los regionales entre Sevilla y Málaga."
+    },
+    {
+      "id": "las-mellizas",
+      "name": "Las Mellizas",
+      "kind": "estacion",
+      "adif_code": "54404",
+      "source_id": "adif-dependencias-chorro",
+      "position": {
+        "lon": -4.71942783430022,
+        "lat": 36.8732843074413
+      },
+      "description": "Entre El Chorro y Álora. Los regionales que paran aquí lo hacen también en El Chorro."
+    },
+    {
+      "id": "alora",
+      "name": "Álora",
+      "kind": "estacion",
+      "adif_code": "54405",
+      "source_id": "adif-dependencias-chorro",
+      "position": {
+        "lon": -4.6996548759559,
+        "lat": 36.8198149157075
+      },
+      "description": "Los trenes que bajan desde Bobadilla siguen el valle del Guadalhorce hasta Málaga. Desde Álora comparten la vía con los Cercanías."
+    },
+    {
+      "id": "enlace-los-prados",
+      "name": "Enlace de Los Prados",
+      "kind": "bifurcacion",
+      "rank": "secundario",
+      "source_id": "osm-relation-11149219",
+      "position": {
+        "lon": -4.4659479,
+        "lat": 36.6959993
+      },
+      "description": "Aquí se unen la línea de Bobadilla y la de Fuengirola. Los regionales continúan hacia Málaga sin parada en Los Prados."
+    },
+    {
+      "id": "acceso-malaga-superficie",
+      "name": "Acceso a las vías de superficie de Málaga",
+      "kind": "bifurcacion",
+      "rank": "secundario",
+      "source_id": "osm-relation-11155171",
+      "position": {
+        "lon": -4.4391832,
+        "lat": 36.7084056
+      },
+      "description": "Los regionales se separan del itinerario subterráneo que continúa hacia Málaga-Centro Alameda."
+    },
+    {
+      "id": "malaga-maria-zambrano",
+      "name": "Málaga-María Zambrano",
+      "kind": "estacion",
+      "position": {
+        "lon": -4.4323605,
+        "lat": 36.7116198
+      },
+      "shared": true
+    }
+  ],
+  "connections": [],
+  "attribute_sections": [
+    {
+      "attribute": "tracks",
+      "from_node": "bobadilla",
+      "to_node": "enlace-los-prados",
+      "value": 1,
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-18",
+      "note": "Los tramos 044300110 y 044300120 figuran con vía única desde Bobadilla hasta Los Prados."
+    },
+    {
+      "attribute": "tracks",
+      "from_node": "enlace-los-prados",
+      "to_node": "malaga-maria-zambrano",
+      "value": 2,
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-18",
+      "note": "El tramo 044360005 figura con vía doble entre Los Prados y Málaga-María Zambrano."
+    },
+    {
+      "attribute": "gauge",
+      "from_node": "bobadilla",
+      "to_node": "malaga-maria-zambrano",
+      "value": "iberico",
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-18",
+      "note": "La 430 y el acceso de la 436 figuran en ancho ibérico en los tres tramos de la edición V68."
+    },
+    {
+      "attribute": "proteccion_tren",
+      "from_node": "bobadilla",
+      "to_node": "malaga-maria-zambrano",
+      "value": "asfa",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-18",
+      "note": "El mapa 4 indica ASFA en el itinerario convencional entre Bobadilla y Málaga."
+    },
+    {
+      "attribute": "mando",
+      "from_node": "bobadilla",
+      "to_node": "malaga-maria-zambrano",
+      "value": "ctc",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-18",
+      "note": "El mapa 4 indica control centralizado tanto en el tramo de vía única como en el de vía doble."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "bobadilla",
+      "to_node": "enlace-los-prados",
+      "value": "bau",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-18",
+      "note": "El mapa 4 identifica el bloqueo automático en vía única desde Bobadilla hacia Málaga."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "enlace-los-prados",
+      "to_node": "malaga-maria-zambrano",
+      "value": "bab",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-18",
+      "note": "El mapa 4 representa el bloqueo automático banalizado en la entrada de la línea de Fuengirola a Málaga."
+    },
+    {
+      "attribute": "electrification",
+      "from_node": "bobadilla",
+      "to_node": "malaga-maria-zambrano",
+      "value": "3 kV CC",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-18",
+      "note": "La 430 y la 436 figuran con catenaria de 3 kV en el mapa 3. Los tres tramos V68 están electrificados en toda su longitud."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "bobadilla",
+      "to_node": "enlace-los-prados",
+      "value": 160,
+      "source_id": "osm-relation-11149219",
+      "checked_on": "2026-12-18",
+      "note": "La velocidad máxima de referencia en las vías de la 430 que llevan límite en la relación es de 160 km/h."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "enlace-los-prados",
+      "to_node": "acceso-malaga-superficie",
+      "value": 50,
+      "source_id": "osm-relation-11155171",
+      "checked_on": "2026-12-18",
+      "note": "Las vías de la 436 entre las agujas 893403921 y 4029077130 figuran a 50 km/h."
+    }
+  ],
+  "corridor_filter": {
+    "description": "Regionales entre Sevilla y Málaga por Osuna. La parada en Bobadilla distingue estos trenes de los de alta velocidad. Las prolongaciones de la C2 y las plazas de Proximidad de los mismos regionales no añaden circulaciones.",
+    "required_stop_ids": [
+      "54400",
+      "54413"
+    ]
+  },
+  "stop_mappings": {
+    "54403": {
+      "node": "el-chorro-caminito-del-rey"
+    },
+    "54404": {
+      "node": "las-mellizas"
+    },
+    "54405": {
+      "node": "alora"
+    },
+    "54400": {
+      "node": "bobadilla"
+    },
+    "54413": {
+      "node": "malaga-maria-zambrano"
+    },
+    "51003": {
+      "exits": [
+        "bobadilla"
+      ],
+      "via": [
+        {
+          "line": "utrera-osuna-bobadilla",
+          "node": "bobadilla"
+        },
+        {
+          "line": "sevilla-cadiz",
+          "node": "bif-utrera"
+        }
+      ]
+    },
+    "51100": {
+      "exits": [
+        "bobadilla"
+      ],
+      "via": [
+        {
+          "line": "utrera-osuna-bobadilla",
+          "node": "bobadilla"
+        },
+        {
+          "line": "sevilla-cadiz",
+          "node": "bif-utrera"
+        }
+      ]
+    },
+    "51110": {
+      "exits": [
+        "bobadilla"
+      ],
+      "via": [
+        {
+          "line": "utrera-osuna-bobadilla",
+          "node": "bobadilla"
+        },
+        {
+          "line": "sevilla-cadiz",
+          "node": "bif-utrera"
+        }
+      ]
+    },
+    "51111": {
+      "exits": [
+        "bobadilla"
+      ],
+      "via": [
+        {
+          "line": "utrera-osuna-bobadilla",
+          "node": "bobadilla"
+        },
+        {
+          "line": "sevilla-cadiz",
+          "node": "bif-utrera"
+        }
+      ]
+    },
+    "51103": {
+      "exits": [
+        "bobadilla"
+      ],
+      "via": [
+        {
+          "line": "utrera-osuna-bobadilla",
+          "node": "bobadilla"
+        },
+        {
+          "line": "sevilla-cadiz",
+          "node": "bif-utrera"
+        }
+      ]
+    },
+    "01003": {
+      "exits": [
+        "bobadilla"
+      ],
+      "via": [
+        {
+          "line": "utrera-osuna-bobadilla",
+          "node": "bobadilla"
+        }
+      ]
+    },
+    "01005": {
+      "exits": [
+        "bobadilla"
+      ],
+      "via": [
+        {
+          "line": "utrera-osuna-bobadilla",
+          "node": "bobadilla"
+        }
+      ]
+    },
+    "01007": {
+      "exits": [
+        "bobadilla"
+      ],
+      "via": [
+        {
+          "line": "utrera-osuna-bobadilla",
+          "node": "bobadilla"
+        }
+      ]
+    },
+    "01009": {
+      "exits": [
+        "bobadilla"
+      ],
+      "via": [
+        {
+          "line": "utrera-osuna-bobadilla",
+          "node": "bobadilla"
+        }
+      ]
+    },
+    "02003": {
+      "exits": [
+        "bobadilla"
+      ],
+      "via": [
+        {
+          "line": "utrera-osuna-bobadilla",
+          "node": "bobadilla"
+        }
+      ]
+    }
+  }
+}

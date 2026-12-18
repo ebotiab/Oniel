@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 
 import { expect, test, type Page } from '@playwright/test'
 import type { LineDetailOut, SegmentServicesOut } from '../src/data/types.ts'
-import { alternativas } from './instantanea.ts'
+import { alternativas, fraseOtroCamino } from './instantanea.ts'
 
 // Un tren es del día en que sale. El AVE 02212 entra en este tramo a las 23:47 y su margen de
 // estimación pasa de la medianoche: antes salía dos veces en la lista, la de hoy y la de la víspera,
@@ -51,8 +51,14 @@ test.describe('Trenes al filo de la medianoche', () => {
     await expect(page.getByTestId('lista-servicios').locator('li').filter({ hasText: 'AVE 02212' })).toHaveCount(1)
     // ningún tren para en los dos extremos: todas las horas son calculadas, y la frase lo dice sin ceros
     await expect(page.getByTestId('tramo-hora-de-paso')).toHaveText('Ninguno para en los dos extremos del tramo: la hora a la que pasan está calculada.')
-    await expect(page.getByTestId('tramo-alternativa')).toContainText(`${analisis.without_alternative} trenes no tendrían otro camino`)
-    expect(analisis.without_alternative).toBe(n)
+    // Con el acceso por El Chorro, parte de los trenes puede llegar a Málaga por Bobadilla.
+    // El total de la frase sigue contando una sola vez el AVE de la medianoche.
+    expect(analisis.without_alternative + analisis.with_alternative).toBe(n)
+    expect(analisis.without_alternative).toBeGreaterThan(0)
+    expect(analisis.with_alternative).toBeGreaterThan(0)
+    const porBobadilla = analisis.groups.filter((g) => g.alternative?.line_ids.includes('bobadilla-el-chorro-malaga'))
+    expect(porBobadilla.reduce((suma, g) => suma + g.trains, 0)).toBe(analisis.with_alternative)
+    await expect(page.getByTestId('tramo-alternativa')).toContainText(fraseOtroCamino(TRAMO))
     // React avisa en la consola cuando dos renglones de una lista llevan la misma clave
     expect(avisos.filter((a) => /same key/i.test(a))).toEqual([])
   })

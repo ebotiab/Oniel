@@ -23,8 +23,14 @@ test.describe('La alta velocidad Córdoba – Málaga, entera', () => {
     await expect(page).toHaveURL(/\/nodo\/malaga-maria-zambrano$/)
     const ficha = page.getByTestId('detalle-nodo')
     await expect(ficha.getByRole('heading', { name: 'Málaga-María Zambrano' })).toBeVisible()
-    await expect(ficha).toContainText('final de la línea')
-    // destinos directos del día de referencia: Madrid, Córdoba y, por el enlace directo, Granada
+    // La ficha se comparte entre los dos anchos y se puede abrir desde las dos líneas.
+    const lineas = ficha.getByTestId('nodo-lineas')
+    await expect(lineas.getByTestId('nodo-linea-lav-cordoba-malaga')).toBeVisible()
+    await expect(lineas.getByTestId('nodo-linea-bobadilla-el-chorro-malaga')).toBeVisible()
+    await expect(ficha).toContainText('Los regionales que vienen por Bobadilla terminan en las vías de ancho ibérico')
+    await expect(ficha).toContainText('Las vías de alta velocidad son de ancho estándar')
+    await expect(ficha).toContainText('23 de diciembre de 2007')
+    // Mantiene los destinos directos de la alta velocidad.
     await expect(ficha).toContainText('Madrid-Puerta de Atocha')
     await expect(ficha).toContainText('Córdoba')
   })

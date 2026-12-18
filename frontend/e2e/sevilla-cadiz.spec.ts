@@ -51,11 +51,17 @@ test.describe('La línea Sevilla – Cádiz', () => {
     await expect(page.getByTestId('mas-detalle')).toContainText('3 kV CC')
   })
 
-  test('a Cádiz no hay otro camino: la línea entera figura entre los tramos sin otro camino', async ({ page }) => {
+  test('desde la bifurcación Utrera hasta Cádiz hay once tramos sin otro camino', async ({ page }) => {
     await page.goto('/sin-otro-camino')
     const fila = page.getByTestId('sin-camino-linea-sevilla-cadiz')
     await expect(fila).toContainText('Sevilla – Cádiz')
-    await expect(fila).toContainText('Toda la línea, 16 tramos')
+    // Los doce regionales de Málaga ya tienen otro recorrido físico por Córdoba.
+    await expect(fila).toContainText('11 de sus 16 tramos')
+    await fila.locator('button[aria-expanded]').click()
+    const tramos = fila.locator('ol > li')
+    await expect(tramos).toHaveCount(11)
+    await expect(tramos.first()).toContainText('Bifurcación Utrera – Utrera')
+    await expect(tramos.last()).toContainText('Segunda Aguada – Cádiz')
   })
 
   test('el comparador encuentra Madrid – Cádiz y Sevilla – Cádiz', async ({ page }) => {
