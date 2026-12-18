@@ -1,0 +1,245 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": 19252,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.21586195281506,
+          43.2841568452132
+        ]
+      },
+      "properties": {
+        "FID": 19252,
+        "NOMBRE": "BETANZOS-CIDADE",
+        "COD_DEPEND": "21001",
+        "COD_TRAMO": "068040010",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "150098",
+        "CODIGO_POS": "15300",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4805596.7781,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19249,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.20540383376266,
+          43.3423025260796
+        ]
+      },
+      "properties": {
+        "FID": 19249,
+        "NOMBRE": "MIÑO (APD)",
+        "COD_DEPEND": "21002",
+        "COD_TRAMO": "068040010",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "150487",
+        "CODIGO_POS": "15630",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4812002.6122,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19253,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.201086030998,
+          43.3781787790827
+        ]
+      },
+      "properties": {
+        "FID": 19253,
+        "NOMBRE": "PERBES (APD)",
+        "COD_DEPEND": "21003",
+        "COD_TRAMO": "068040010",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "150487",
+        "CODIGO_POS": "15630",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4815965.9181,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19250,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.18037843534816,
+          43.4117674964786
+        ]
+      },
+      "properties": {
+        "FID": 19250,
+        "NOMBRE": "PONTEDEUME",
+        "COD_DEPEND": "21004",
+        "COD_TRAMO": "068040010",
+        "COD_TIPO_D": "A",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "150695",
+        "CODIGO_POS": "15600",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4819592.312,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19254,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.168830289607,
+          43.4156178558517
+        ]
+      },
+      "properties": {
+        "FID": 19254,
+        "NOMBRE": "CABANAS (APD)",
+        "COD_DEPEND": "21005",
+        "COD_TRAMO": "068040010",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "150158",
+        "CODIGO_POS": "15621",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4819961.8125,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20595,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.19759697675612,
+          43.4383304954738
+        ]
+      },
+      "properties": {
+        "FID": 20595,
+        "NOMBRE": "FRANZA (APD)",
+        "COD_DEPEND": "21006",
+        "COD_TRAMO": "068040010",
+        "COD_TIPO_D": "Y",
+        "COD_ESTADO": "FS",
+        "COD_MUNICI": "150510",
+        "CODIGO_POS": "15500",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4822629.9972,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20389,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.18861629302514,
+          43.4628811301127
+        ]
+      },
+      "properties": {
+        "FID": 20389,
+        "NOMBRE": "BARALLOBRE (APD)",
+        "COD_DEPEND": "21007",
+        "COD_TRAMO": "068040010",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "150354",
+        "CODIGO_POS": "15500",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4825311.6944,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19255,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.17503268256897,
+          43.4722971631501
+        ]
+      },
+      "properties": {
+        "FID": 19255,
+        "NOMBRE": "PERLIO (APD)",
+        "COD_DEPEND": "21008",
+        "COD_TRAMO": "068040010",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "150354",
+        "CODIGO_POS": "15500",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4826289.0785,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19251,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.16098591215673,
+          43.4953855251594
+        ]
+      },
+      "properties": {
+        "FID": 19251,
+        "NOMBRE": "NEDA",
+        "COD_DEPEND": "21009",
+        "COD_TRAMO": "068040010",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "150559",
+        "CODIGO_POS": "15510",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4828783.0561,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19552,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.23103273358555,
+          43.4880342215553
+        ]
+      },
+      "properties": {
+        "FID": 19552,
+        "NOMBRE": "FERROL",
+        "COD_DEPEND": "21010",
+        "COD_TRAMO": "068040010",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "150367",
+        "CODIGO_POS": "15407",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4828321.015,
+        "V_DESDE": 1
+      }
+    }
+  ]
+}

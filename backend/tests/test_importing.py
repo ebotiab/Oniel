@@ -166,9 +166,10 @@ async def test_import_all_skips_when_nothing_changed(capfire: CaptureLogfire) ->
         # Los 14 regionales de Canfranc entran y salen por el acceso de Huesca.
         # Otros 14 repiten los dos tramos entre la aguja de Villalobón y Palencia.
         # En León regresan por Estadio Municipal 30 viajes y por la 130 tres del 12602.
+        # Veinte viajes de la 804 entran y salen por el acceso de Betanzos-Infesta.
         assert (
             await conn.fetchval("SELECT count(*) FROM later_segment_passes")
-            == 244 + 4 * 2 + 17 + 17 * 2 + 14 + 14 * 2 + 30 + 3 * 3
+            == 244 + 4 * 2 + 17 + 17 * 2 + 14 + 14 * 2 + 30 + 3 * 3 + 20
         )
         assert sum(round_trips.values()) < 40 * len(SPECS)
         # y guardan lo mismo: los trenes, con sus días, sus paradas y sus pasos por tramo
