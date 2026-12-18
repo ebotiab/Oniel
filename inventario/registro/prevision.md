@@ -1,8 +1,8 @@
 # Tiempo de las entregas y alcance de la previsión
 
-## Corte del 18 de diciembre de 2026 a las 04:09 en Madrid
+## Corte del 18 de diciembre de 2026 a las 05:01 en Madrid
 
-Para el trabajo identificado, si se pueden agrupar las entregas previstas, la estimación provisional es **de 43 a 119 horas naturales**, aproximadamente del **19 al 23 de diciembre** si se mantiene la actividad seguida y se dispone de las fuentes. La confianza es baja. No hay fecha de cierre nacional. Faltan, entre otros datos, horarios reutilizables para Ouigo desde el 13/12. También siguen abiertos el contraste de los regionales autonómicos, los accesos paralelos, los horarios de frontera y la conciliación de la red métrica.
+Para el trabajo identificado, si se pueden agrupar las entregas previstas, la estimación provisional es **de 43 a 119 horas naturales**, aproximadamente del **20 al 23 de diciembre** si se mantiene la actividad seguida y se dispone de las fuentes. La confianza es baja. No hay fecha de cierre nacional. Faltan, entre otros datos, horarios reutilizables para Ouigo desde el 13/12. También siguen abiertos el contraste de los regionales autonómicos, los accesos paralelos, los horarios de frontera y la conciliación de la red métrica.
 
 ### Muestra
 
@@ -12,7 +12,7 @@ Para el trabajo identificado, si se pueden agrupar las entregas previstas, la es
 
 ### Hipótesis de trabajo
 
-Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se cruzan los [ejes sin correspondencia](revision-49/ejes.tsv) y las [familias de recorridos](preparacion-30/familias.tsv). Se comprueba que cada eje pendiente aparezca una sola vez. La suma incluye el proceso de revisión, asignación, preparación, pruebas, CI, despliegue y verificación. Es un intervalo de planificación. No es un intervalo estadístico ni una fecha de cierre garantizada.
+Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se cruzan los [ejes sin correspondencia](revision-50/ejes.tsv) y las [familias de recorridos](preparacion-31/familias.tsv). Se comprueba que cada eje pendiente aparezca una sola vez. La suma incluye el proceso de revisión, asignación, preparación, pruebas, CI, despliegue y verificación. Es un intervalo de planificación. No es un intervalo estadístico ni una fecha de cierre garantizada.
 
 | Trabajo pendiente | Unidades | Minutos por unidad | Base de cálculo |
 |---|---:|---:|---|
@@ -20,7 +20,7 @@ Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se 
 | Corredores con 4 a 20 tramos | 8 | 55–135 | Intervalo con repetición de CI de #389 y preparación completa de #395 |
 | Más de 20 tramos, otros gestores, fronteras, cambios de ancho o geometría pendiente | 8 | 100–270 | Desde #343 hasta dos trabajos con el tiempo total de #395 |
 | Prolongaciones de corredores con parte ya cargada | 5 | 100–270 | Comprobación de enlaces, estaciones y patrones en tramos extensos |
-| Revisiones de lo publicado, por zonas | 5 | 42–132 | Mediana de los 45 últimos intervalos de datos y tiempo de #366 sin solapar |
+| Revisiones de lo publicado, por zonas | 5 | 42–132 | Mediana de los 46 últimos intervalos de datos y tiempo de #366 sin solapar |
 | Calendarios, desvíos y reaperturas | 2 | 42–132 | #348 y #396 |
 | Contraste y carga autonómica adicional | 3 | 100–270 | #367, #375 y #376 |
 | Auditoría final y repetición del contraste | 1 | 73–132 | Prueba del conjunto y comprobación de producción |
@@ -356,3 +356,9 @@ Van 73 entregas verificadas. La mediana desde la apertura de la PR es de 23 min 
 Desde las 00:28:17 hasta la [verificación en el visor](e5067a4/visor.json) a las 04:09:44 transcurrieron 221 min 27 s. El turno de datos empezó a las 03:18:18 y duró 51 min 26 s. La [PR #512](https://github.com/ebotiab/Oniel/pull/512) se abrió a las 03:30:16 y se fusionó a las 03:54:44. El [CI](https://github.com/ebotiab/Oniel/actions/runs/50211786450) y la fusión llevaron 24 min 28 s. El despliegue y su verificación ocuparon 15 min 00 s. En paralelo se cotejaron los originales de los horarios y los planes de transporte del Miño.
 
 Van 74 entregas verificadas. La mediana desde la apertura de la PR es de 23 min 18 s en 62 ciclos de servidor. Entre entregas de datos hubo 45 intervalos con una mediana de 42 min 11 s. Quedan 31 ejes sin correspondencia en 21 grupos de trabajo y 5 ampliaciones de ejes con una parte ya contrastada. La 804 añade 42,451 km. Se descuentan del inventario los 370 m iniciales que comparte con la 800. El trazado distingue el paso dos veces por la aguja y el cambio de sentido de los regionales de A Coruña en Betanzos-Infesta. Se comprueba también la llegada del 12692 después de medianoche.
+
+### Horario de Renfe del 18 de diciembre
+
+Desde las 01:11:52 hasta la [verificación en el visor](242588a/visor.json) a las 05:01:41 transcurrieron 229 min 49 s. El turno de datos empezó a las 04:09:44 y duró 51 min 57 s. La [PR #514](https://github.com/ebotiab/Oniel/pull/514) se abrió a las 04:21:40 y se fusionó a las 04:48:49. El [CI](https://github.com/ebotiab/Oniel/actions/runs/50216555210) y la fusión llevaron 27 min 09 s. El despliegue y su verificación ocuparon 12 min 52 s. También se compararon los avisos de Adif, Renfe y CP en torno al Miño y las variantes de la costa atlántica.
+
+Van 75 entregas verificadas. La mediana desde la apertura de la PR es de 23 min 23 s en 63 ciclos de servidor. Entre entregas de datos hubo 46 intervalos con una mediana de 42 min 12 s. Quedan 31 ejes sin correspondencia en 21 grupos de trabajo y 5 ampliaciones de ejes con una parte ya contrastada. El relevo de Renfe conserva la longitud de los trazados. Se contrastan 29 números que cambian respecto al día anterior, los pasos por Vilafranca y el histórico de los días 16 y 17.

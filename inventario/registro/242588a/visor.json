@@ -1,0 +1,107 @@
+{
+  "commit": "242588a5f7dd5f7de2db8b672d99af165911c3d5",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-18T04:59:18+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-18T04:00:21.855Z",
+    "fin": "2026-12-18T04:00:58.285Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1243,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/cobertura",
+        "identificador": "cobertura-operadores",
+        "t": 1663,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/lav-madrid-sevilla:ciudad-real:puertollano",
+        "identificador": "lista-servicios",
+        "t": 5445,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/sant-vicenc-vilafranca:martorell-central:castellbisbal",
+        "identificador": "lista-servicios",
+        "t": 4566,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/lav-madrid-sevilla:ciudad-real:puertollano/cierre/2026-12-23/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 9449,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "tiles.openfreemap.org net::ERR_ABORTED": 8
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 26
+  },
+  "movil": {
+    "inicio": "2026-12-18T04:00:58.408Z",
+    "fin": "2026-12-18T04:01:41.878Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 2277,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/cobertura",
+        "identificador": "cobertura-operadores",
+        "t": 3069,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/lav-madrid-sevilla:ciudad-real:puertollano",
+        "identificador": "lista-servicios",
+        "t": 9401,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/sant-vicenc-vilafranca:martorell-central:castellbisbal",
+        "identificador": "lista-servicios",
+        "t": 6729,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/lav-madrid-sevilla:ciudad-real:puertollano/cierre/2026-12-23/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 6411,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {},
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 24
+  }
+}
