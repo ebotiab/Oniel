@@ -154,7 +154,7 @@ async def _import_all(
     # Importaciones perezosas, como en la CLI: la red y el GTFS cargan dependencias pesadas.
     from oniel.db.migrate import migrate
     from oniel.export.snapshot import export_snapshot
-    from oniel.gtfs.importer import analyze_passes, import_gtfs
+    from oniel.gtfs.importer import analyze_passes, import_gtfs, load_gtfs_network
     from oniel.network.annotations import import_annotations
     from oniel.network.importer import import_catalogs, import_network, write_stop_mappings
     from oniel.network.spec import StopMapping
@@ -182,11 +182,12 @@ async def _import_all(
     # Un conjunto de datos por fichero declarado, del más antiguo al más reciente. La lista es la
     # referencia: reimportar la red borra los pasos por tramo de todos los conjuntos, así que uno
     # que ya no esté declarado se quedaría sin ellos y se retira.
+    network = await load_gtfs_network(conn, specs if feeds else ())
     gtfs = [
         await import_gtfs(
             conn,
             data_dir / feed.file,
-            specs,
+            network,
             source_id=feed.source_id,
             operator_id=feed.operator_id,
             retrieved_on=feed.retrieved_on,
