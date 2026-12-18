@@ -216,7 +216,15 @@
         "lon": -4.165059,
         "lat": 42.871206
       },
-      "description": "Estación de Mataporquera, ya en Cantabria. Junto a ella cruza la línea de vía estrecha de Bilbao a León, cuyos trenes paran en la misma estación; esa línea no está cargada."
+      "description": "En Mataporquera se cruzan dos líneas de distinto ancho. Los regionales de León a Bilbao paran en las vías de ancho métrico y los de Palencia a Santander en las de ancho ibérico.",
+      "details": {
+        "track_groups": {
+          "palencia-santander": "iberico",
+          "asuncion-aranguren": "metrico"
+        },
+        "track_groups_source_id": "adif-tramos-v68",
+        "track_groups_checked_on": "2026-12-18"
+      }
     },
     {
       "id": "reinosa",

@@ -444,6 +444,7 @@ def test_graph_joins_the_lines_at_their_shared_nodes(graph: Graph, network: Red)
             + 9  # de Oviedo al andén de Trubia
             + 53  # de Oviedo a Llanes y Santander
             + 38  # de Santander a Bilbao La Concordia
+            + 50  # de La Asunción Universidad a Aranguren
             + 24  # la vía del Miño, la de Tui y el enlace de Guillarei
             + 16  # trece tramos de las variantes y tres divisiones en la 810 y la 824
             + 7  # entre Coto da Torre y A Grandeira
@@ -1352,6 +1353,27 @@ def test_tardienta_solo_comparte_el_tramo_de_tres_carriles(graph: Graph) -> None
             )
 
 
+def test_el_regional_de_leon_sigue_a_bilbao_sin_salto_en_mataporquera(graph: Graph) -> None:
+    for a, b in [
+        ("la-asuncion-universidad", "bilbao-la-concordia"),
+        ("bilbao-la-concordia", "la-asuncion-universidad"),
+    ]:
+        (ruta,) = find_routes(graph, a, b)
+        assert {"aranguren", "aranguren-apeadero", "mataporquera", "cistierna", "balmaseda"} <= set(
+            ruta.node_ids
+        )
+        assert ruta.node_ids.count("aranguren") == ruta.node_ids.count("mataporquera") == 1
+        assert ruta.reverse_node_ids == []
+        assert len(ruta.segment_ids) == 50 + 13
+    for a, b in [
+        ("cistierna", "palencia"),
+        ("guardo", "torrelavega"),
+        ("la-asuncion-universidad", "leon"),
+    ]:
+        assert not find_routes(graph, a, b)
+        assert not find_routes(graph, b, a)
+
+
 def test_por_santander_a_bilbao_sin_salto_de_ancho(graph: Graph) -> None:
     for a, b in [("bilbao-la-concordia", "ferrol"), ("ferrol", "bilbao-la-concordia")]:
         (ruta,) = find_routes(graph, a, b)
@@ -1914,7 +1936,14 @@ def test_no_route_turns_where_the_tracks_do_not_let_it(graph: Graph) -> None:
     assert len(cities) > 40
     # En Ferrol, Oviedo y Santander se puede empezar o acabar en cualquiera de los dos
     # anchos, pero los trenes no pasan de una red a otra en estas estaciones.
-    metrica = {"ribadeo", "pravia", "trubia", "bilbao-la-concordia"}
+    metrica = {
+        "ribadeo",
+        "pravia",
+        "trubia",
+        "aranguren",
+        "bilbao-la-concordia",
+        "la-asuncion-universidad",
+    }
     ambas = {"ferrol", "oviedo", "santander"}
     assert metrica | ambas | {"a-coruna", "leon"} <= set(cities)
     reversing = 0
