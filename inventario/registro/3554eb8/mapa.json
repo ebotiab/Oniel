@@ -1,0 +1,84 @@
+{
+  "commit": "3554eb8b78774e4ba0a19817152ca8dec486526c",
+  "prueba": "En el visor publicado se tomaron tres muestras seguidas al abrir por separado las tres líneas de Ribadeo a Oviedo por Pravia y Trubia en el móvil y en el escritorio. Se cotejaron en el índice y en la ficha las posiciones de Pravia, de la aguja de Trubia y de Trubia y las longitudes de 122,940, 28,338 y 12,070 km. Se comprobaron al menos 950 píxeles de la tinta oscura de la vía, distribuidos en al menos 5 franjas horizontales y 12 verticales del lienzo. Los tiempos incluyen la carga del mapa base y la captura de la pantalla en la máquina de prueba.",
+  "equipos": [
+    {
+      "vista": "movil",
+      "ruta": "/linea/ribadeo-pravia",
+      "comprobado": "2026-12-18T18:47:14.387Z",
+      "ancho": 413,
+      "alto": 839,
+      "muestras_ms": [
+        10300,
+        14802,
+        15394
+      ],
+      "errores": 0
+    },
+    {
+      "vista": "movil",
+      "ruta": "/linea/pravia-trubia",
+      "comprobado": "2026-12-18T18:47:27.909Z",
+      "ancho": 413,
+      "alto": 839,
+      "muestras_ms": [
+        12242,
+        12800,
+        13355
+      ],
+      "errores": 0
+    },
+    {
+      "vista": "movil",
+      "ruta": "/linea/oviedo-trubia",
+      "comprobado": "2026-12-18T18:47:39.342Z",
+      "ancho": 413,
+      "alto": 839,
+      "muestras_ms": [
+        9994,
+        10595,
+        11240
+      ],
+      "errores": 0
+    },
+    {
+      "vista": "escritorio",
+      "ruta": "/linea/ribadeo-pravia",
+      "comprobado": "2026-12-18T18:47:51.030Z",
+      "ancho": 1440,
+      "alto": 900,
+      "muestras_ms": [
+        9356,
+        10263,
+        11337
+      ],
+      "errores": 0
+    },
+    {
+      "vista": "escritorio",
+      "ruta": "/linea/pravia-trubia",
+      "comprobado": "2026-12-18T18:48:04.829Z",
+      "ancho": 1440,
+      "alto": 900,
+      "muestras_ms": [
+        11672,
+        12510,
+        13396
+      ],
+      "errores": 0
+    },
+    {
+      "vista": "escritorio",
+      "ruta": "/linea/oviedo-trubia",
+      "comprobado": "2026-12-18T18:48:14.740Z",
+      "ancho": 1440,
+      "alto": 900,
+      "muestras_ms": [
+        4441,
+        8695,
+        9534
+      ],
+      "errores": 0
+    }
+  ]
+}

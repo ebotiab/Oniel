@@ -1,6 +1,6 @@
 # Tiempo de las entregas y alcance de la previsión
 
-## Corte del 18 de diciembre de 2026 a las 19:23 en Madrid
+## Corte del 18 de diciembre de 2026 a las 19:53 en Madrid
 
 Para el trabajo identificado, si se pueden agrupar las entregas previstas, la estimación provisional es **de 27 a 77 horas naturales**, aproximadamente del **19 al 22 de diciembre** si se mantiene la actividad seguida y se dispone de las fuentes. La confianza es baja. No hay fecha de cierre nacional. Faltan, entre otros datos, horarios reutilizables para Ouigo desde el 13/12. También siguen abiertos el contraste de los regionales autonómicos, los accesos paralelos, los horarios de frontera y la conciliación de la red métrica.
 
@@ -12,7 +12,7 @@ Para el trabajo identificado, si se pueden agrupar las entregas previstas, la es
 
 ### Hipótesis de trabajo
 
-Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se cruzan los [ejes sin correspondencia](revision-67/ejes.tsv) y las [familias de recorridos](preparacion-48/familias.tsv). Se comprueba que cada eje pendiente aparezca una sola vez. La suma incluye el proceso de revisión, asignación, preparación, pruebas, CI, despliegue y verificación. Es un intervalo de planificación. No es un intervalo estadístico ni una fecha de cierre garantizada.
+Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se cruzan los [ejes sin correspondencia](revision-68/ejes.tsv) y las [familias de recorridos](preparacion-49/familias.tsv). Se comprueba que cada eje pendiente aparezca una sola vez. La suma incluye el proceso de revisión, asignación, preparación, pruebas, CI, despliegue y verificación. Es un intervalo de planificación. No es un intervalo estadístico ni una fecha de cierre garantizada.
 
 | Trabajo pendiente | Unidades | Minutos por unidad | Base de cálculo |
 |---|---:|---:|---|
@@ -20,7 +20,7 @@ Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se 
 | Corredores con 4 a 20 tramos | 4 | 55–135 | Intervalo con repetición de CI de #389 y preparación completa de #395 |
 | Más de 20 tramos, otros gestores, fronteras, cambios de ancho o geometría pendiente | 4 | 100–270 | Desde #343 hasta dos trabajos con el tiempo total de #395 |
 | Prolongaciones de corredores con parte ya cargada | 2 | 100–270 | Comprobación de enlaces, estaciones y patrones en tramos extensos |
-| Revisiones de lo publicado, por zonas | 5 | 42–132 | Mediana de los 63 últimos intervalos de datos y tiempo de #366 sin solapar |
+| Revisiones de lo publicado, por zonas | 5 | 42–132 | Mediana de los 64 últimos intervalos de datos y tiempo de #366 sin solapar |
 | Calendarios, desvíos y reaperturas | 2 | 42–132 | #348 y #396 |
 | Contraste y carga autonómica adicional | 3 | 100–270 | #367, #375 y #376 |
 | Auditoría final y repetición del contraste | 1 | 73–132 | Prueba del conjunto y comprobación de producción |
@@ -464,3 +464,9 @@ Van 94 entregas verificadas. La mediana desde la apertura de la PR es de 26 min 
 Desde las 15:37:34 hasta la [verificación en el visor](7a7b88a/visor.json) a las 19:23:01 transcurrieron 225 min 27 s. El turno de datos empezó a las 18:36:38 y duró 46 min 23 s. La [PR #560](https://github.com/ebotiab/Oniel/pull/560) se abrió a las 18:44:41 y se fusionó a las 19:04:19. El [CI](https://github.com/ebotiab/Oniel/actions/runs/50354421112) y la fusión llevaron 19 min 38 s. El despliegue y su verificación ocuparon 18 min 42 s. En paralelo se contrastan los transbordos de Antequera y Algeciras (#541), la 770 entre Oviedo y Santander (#556) y las vías paralelas de Montijo (#540).
 
 Van 95 entregas verificadas. La mediana desde la apertura de la PR es de 26 min 48 s en 80 ciclos de servidor. Entre entregas de datos hubo 63 intervalos con una mediana de 42 min 13 s. Quedan 17 ejes sin correspondencia en 12 grupos de trabajo y 2 ampliaciones de ejes con una parte ya contrastada. Al separar la 762 y la 760 se cuenta una sola vez la vía de acceso a Trubia. La longitud del catálogo en estudio baja 315 m por la superposición retirada. Entran 163,369 km únicos contrastados. En la 740 quedan 5 m de referencia sin verificar. La atención comercial de Cercanías entre Pravia y Oviedo se distingue de los regionales de la costa. Se comprueban 53 tramos, la vuelta por la misma aguja en Trubia y las cuatro fechas de Navidad y Año Nuevo en las que dos trenes se quedan en Ribadeo.
+
+### rendimiento de la carga de horarios
+
+Desde las 16:35:05 hasta la [verificación en el visor](3554eb8/visor.json) a las 19:53:13 transcurrieron 198 min 08 s. El turno de datos empezó a las 19:23:01 y duró 30 min 12 s. La [PR #562](https://github.com/ebotiab/Oniel/pull/562) se abrió a las 19:29:15 y se fusionó a las 19:36:56. El [CI](https://github.com/ebotiab/Oniel/actions/runs/50360952256) y la fusión llevaron 7 min 41 s. El despliegue y su verificación ocuparon 16 min 17 s. Se siguen investigando Montijo (#540), los autobuses a Algeciras (#541) y las restricciones de la 740 (#348).
+
+Van 96 entregas verificadas. La mediana desde la apertura de la PR es de 26 min 39 s en 81 ciclos de servidor. Entre entregas de datos hubo 64 intervalos con una mediana de 42 min 13 s. Quedan 17 ejes sin correspondencia en 12 grupos de trabajo y 2 ampliaciones de ejes con una parte ya contrastada. La prueba de control de #554 con la red de #553 y los 13 ficheros en la base aislada bajó de 78,5 a 56,4 segundos de CPU del importador. Coinciden todos los viajes y la instantánea antes y después con la red ampliada de #552. En la primera comparación en producción con las mismas 117 archivos de red y 13 ficheros de horarios, la importación bajó de 647 a 495 s (23,5 %). Dentro de ese tiempo, los horarios pasaron de 539 a 395 s. El despliegue del servidor se redujo de 11 min 34 s a 9 min 08 s. Es una pareja de mediciones, sin extrapolarla al plazo nacional. Se mantienen los 13 ficheros de horarios y las reglas de cada recorrido. El índice de viajes se crea de nuevo con cada fichero. Los modelos de las líneas se leen una vez por importación.
