@@ -1,0 +1,1220 @@
+{
+  "line": {
+    "id": "ferrol-ribadeo",
+    "name": "Línea de ancho métrico Ferrol – Ribadeo",
+    "short_name": "740",
+    "sort_order": 118,
+    "zone": "galicia",
+    "mode": "ferrocarril",
+    "infrastructure_manager": "adif",
+    "gauge_mm": 1000,
+    "electrification": "Sin electrificar",
+    "max_speed_kmh": 80,
+    "tracks": 1,
+    "reference_length_km": 146.31,
+    "status": "disponible",
+    "verification_source_id": "adif-tramos-v68",
+    "description": "El tren sale de Ferrol por Narón y remonta el valle del río Grande de Xuvia. Al otro lado de Cerdido vuelve a la costa por la ría de Ortigueira. Entre O Barqueiro y O Vicedo cruza el Sor y entra en la provincia de Lugo. Desde Viveiro sigue la costa de A Mariña hasta Ribadeo.\n\nAlgunos regionales terminan en Ribadeo. Otros siguen por la orilla de la ría del Eo hacia Vegadeo y continúan hasta Oviedo.",
+    "geometry_source": {
+      "source_id": "adif-tramos-v68",
+      "parts": [
+        {
+          "adif_sections": [
+            "087400010",
+            "087400020",
+            "087400030",
+            "087400040",
+            "087400050",
+            "087400060",
+            "087400070"
+          ],
+          "source_id": "adif-tramos-v68",
+          "file": "raw/adif/tramos_2026-12-16.geojson.gz",
+          "trim": true,
+          "from": [
+            -8.2311336,
+            43.4882636
+          ],
+          "to": [
+            -7.0558001,
+            43.536003
+          ]
+        }
+      ]
+    },
+    "pk_origin_km": 0.0
+  },
+  "operators": [
+    {
+      "id": "adif",
+      "name": "Adif / Adif Alta Velocidad",
+      "role": "administrador_infraestructura",
+      "source_id": "adif-mapa-red"
+    },
+    {
+      "id": "renfe",
+      "name": "Renfe Viajeros",
+      "role": "operador",
+      "source_id": "renfe-gtfs-av-ld-md"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "ferrol",
+      "name": "Ferrol",
+      "kind": "estacion",
+      "position": {
+        "lon": -8.23103273358555,
+        "lat": 43.4880342215553
+      },
+      "shared": true,
+      "anchor_geometry": true
+    },
+    {
+      "id": "san-xoan",
+      "name": "San Xoán",
+      "kind": "estacion",
+      "adif_code": "05102",
+      "source_id": "adif-dependencias-ferrol-ribadeo",
+      "position": {
+        "lon": -8.21416111169344,
+        "lat": 43.4945083333882
+      }
+    },
+    {
+      "id": "virxe-do-mar",
+      "name": "Virxe do Mar",
+      "kind": "estacion",
+      "adif_code": "05104",
+      "source_id": "adif-dependencias-ferrol-ribadeo",
+      "position": {
+        "lon": -8.20493611094806,
+        "lat": 43.4965083327719
+      }
+    },
+    {
+      "id": "santa-icia",
+      "name": "Santa Icía",
+      "kind": "estacion",
+      "adif_code": "05103",
+      "source_id": "adif-dependencias-ferrol-ribadeo",
+      "position": {
+        "lon": -8.20008333303892,
+        "lat": 43.4997444445401
+      }
+    },
+    {
+      "id": "o-alto-do-castineiro",
+      "name": "O Alto do Castiñeiro",
+      "kind": "estacion",
+      "adif_code": "05108",
+      "source_id": "adif-dependencias-ferrol-ribadeo",
+      "position": {
+        "lon": -8.19562499974333,
+        "lat": 43.5031416671142
+      }
+    },
+    {
+      "id": "pineiros",
+      "name": "Piñeiros",
+      "kind": "estacion",
+      "adif_code": "05105",
+      "source_id": "adif-dependencias-ferrol-ribadeo",
+      "position": {
+        "lon": -8.18391388931955,
+        "lat": 43.5094916668764
+      }
+    },
+    {
+      "id": "o-ponto",
+      "name": "O Ponto",
+      "kind": "estacion",
+      "adif_code": "05106",
+      "source_id": "adif-dependencias-ferrol-ribadeo",
+      "position": {
+        "lon": -8.17742222183385,
+        "lat": 43.5147861115197
+      }
+    },
+    {
+      "id": "xuvia",
+      "name": "Xuvia",
+      "kind": "estacion",
+      "adif_code": "05107",
+      "source_id": "adif-dependencias-ferrol-ribadeo",
+      "position": {
+        "lon": -8.16141111199992,
+        "lat": 43.5172388885906
+      }
+    },
+    {
+      "id": "ferrerias",
+      "name": "Ferrerías",
+      "kind": "estacion",
+      "adif_code": "05109",
+      "source_id": "adif-dependencias-ferrol-ribadeo",
+      "position": {
+        "lon": -8.15044444478415,
+        "lat": 43.5279250001455
+      }
+    },
+    {
+      "id": "sedes",
+      "name": "Sedes",
+      "kind": "estacion",
+      "adif_code": "05111",
+      "source_id": "adif-dependencias-ferrol-ribadeo",
+      "position": {
+        "lon": -8.14020277774518,
+        "lat": 43.542630555382
+      }
+    },
+    {
+      "id": "pedroso-de-naron",
+      "name": "Pedroso de Narón",
+      "kind": "estacion",
+      "adif_code": "05113",
+      "source_id": "adif-dependencias-ferrol-ribadeo",
+      "position": {
+        "lon": -8.10922499945489,
+        "lat": 43.5366388885053
+      }
+    },
+    {
+      "id": "san-sadurnino",
+      "name": "San Sadurniño",
+      "kind": "estacion",
+      "adif_code": "05115",
+      "source_id": "adif-dependencias-ferrol-ribadeo",
+      "position": {
+        "lon": -8.07809444438822,
+        "lat": 43.5460972219389
+      }
+    },
+    {
+      "id": "lamas",
+      "name": "Lamas",
+      "kind": "estacion",
+      "adif_code": "05117",
+      "source_id": "adif-dependencias-ferrol-ribadeo",
+      "position": {
+        "lon": -8.0490888891905,
+        "lat": 43.5473416663224
+      }
+    },
+    {
+      "id": "apalla",
+      "name": "Apalla",
+      "kind": "estacion",
+      "adif_code": "05119",
+      "source_id": "adif-dependencias-ferrol-ribadeo",
+      "position": {
+        "lon": -8.01872222238879,
+        "lat": 43.5504999997217
+      }
+    },
+    {
+      "id": "moeche",
+      "name": "Moeche",
+      "kind": "estacion",
+      "adif_code": "05121",
+      "source_id": "adif-dependencias-ferrol-ribadeo",
+      "position": {
+        "lon": -8.00271388898556,
+        "lat": 43.5621222218904
+      }
+    },
+    {
+      "id": "labacengos",
+      "name": "Labacengos",
+      "kind": "estacion",
+      "adif_code": "05123",
+      "source_id": "adif-dependencias-ferrol-ribadeo",
+      "position": {
+        "lon": -7.9802583340423,
+        "lat": 43.5653138886788
+      }
+    },
+    {
+      "id": "entrambarrias",
+      "name": "Entrambarrías",
+      "kind": "estacion",
+      "adif_code": "05125",
+      "source_id": "adif-dependencias-ferrol-ribadeo",
+      "position": {
+        "lon": -7.95423611068788,
+        "lat": 43.5770888888542
+      }
+    },
+    {
+      "id": "cerdido",
+      "name": "Cerdido",
+      "kind": "estacion",
+      "adif_code": "05127",
+      "source_id": "adif-dependencias-ferrol-ribadeo",
+      "position": {
+        "lon": -7.9344944446074,
+        "lat": 43.5870638891545
+      }
+    },
+    {
+      "id": "a-cuqueira",
+      "name": "A Cuqueira",
+      "kind": "estacion",
+      "adif_code": "05129",
+      "source_id": "adif-dependencias-ferrol-ribadeo",
+      "position": {
+        "lon": -7.92186666655553,
+        "lat": 43.6078805550008
+      }
+    },
+    {
+      "id": "santa-maria-de-mera",
+      "name": "Santa María de Mera",
+      "kind": "estacion",
+      "adif_code": "05131",
+      "source_id": "adif-dependencias-ferrol-ribadeo",
+      "position": {
+        "lon": -7.91623055481097,
+        "lat": 43.6409416665984
+      }
+    },
+    {
+      "id": "ponte-mera",
+      "name": "Ponte Mera",
+      "kind": "estacion",
+      "adif_code": "05133",
+      "source_id": "adif-dependencias-ferrol-ribadeo",
+      "position": {
+        "lon": -7.9024638893212,
+        "lat": 43.6659666664792
+      }
+    },
+    {
+      "id": "san-clodio",
+      "name": "San Clodio",
+      "kind": "estacion",
+      "adif_code": "05135",
+      "source_id": "adif-dependencias-ferrol-ribadeo",
+      "position": {
+        "lon": -7.87349722252766,
+        "lat": 43.6609694448173
+      }
+    },
+    {
+      "id": "senra",
+      "name": "Senra",
+      "kind": "estacion",
+      "adif_code": "05137",
+      "source_id": "adif-dependencias-ferrol-ribadeo",
+      "position": {
+        "lon": -7.85451111079262,
+        "lat": 43.6688000003292
+      }
+    },
+    {
+      "id": "ortigueira",
+      "name": "Ortigueira",
+      "kind": "estacion",
+      "adif_code": "05139",
+      "source_id": "adif-dependencias-ferrol-ribadeo",
+      "position": {
+        "lon": -7.84965277787444,
+        "lat": 43.6863499997366
+      },
+      "description": "En Ortigueira cambia el sistema de bloqueo. Hacia Ferrol es automático y hacia Ribadeo es telefónico."
+    },
+    {
+      "id": "espasante",
+      "name": "Espasante",
+      "kind": "estacion",
+      "adif_code": "05141",
+      "source_id": "adif-dependencias-ferrol-ribadeo",
+      "position": {
+        "lon": -7.80478611189984,
+        "lat": 43.708736111823
+      }
+    },
+    {
+      "id": "loiba",
+      "name": "Loiba",
+      "kind": "estacion",
+      "adif_code": "05143",
+      "source_id": "adif-dependencias-ferrol-ribadeo",
+      "position": {
+        "lon": -7.75000277831835,
+        "lat": 43.7303472222745
+      }
+    },
+    {
+      "id": "o-barqueiro",
+      "name": "O Barqueiro",
+      "kind": "estacion",
+      "adif_code": "05145",
+      "source_id": "adif-dependencias-ferrol-ribadeo",
+      "position": {
+        "lon": -7.7027222225686,
+        "lat": 43.735683333679
+      }
+    },
+    {
+      "id": "o-vicedo",
+      "name": "O Vicedo",
+      "kind": "estacion",
+      "adif_code": "05147",
+      "source_id": "adif-dependencias-ferrol-ribadeo",
+      "position": {
+        "lon": -7.67298055516224,
+        "lat": 43.7309833334106
+      }
+    },
+    {
+      "id": "mosende",
+      "name": "Mosende",
+      "kind": "estacion",
+      "adif_code": "05149",
+      "source_id": "adif-dependencias-ferrol-ribadeo",
+      "position": {
+        "lon": -7.6362055558538,
+        "lat": 43.7060861102795
+      }
+    },
+    {
+      "id": "folgueiro",
+      "name": "Folgueiro",
+      "kind": "estacion",
+      "adif_code": "05151",
+      "source_id": "adif-dependencias-ferrol-ribadeo",
+      "position": {
+        "lon": -7.63498055497887,
+        "lat": 43.692749999802
+      }
+    },
+    {
+      "id": "covas-de-viveiro",
+      "name": "Covas de Viveiro",
+      "kind": "estacion",
+      "adif_code": "05153",
+      "source_id": "adif-dependencias-ferrol-ribadeo",
+      "position": {
+        "lon": -7.61463611149646,
+        "lat": 43.6701444443083
+      }
+    },
+    {
+      "id": "viveiro",
+      "name": "Viveiro",
+      "kind": "estacion",
+      "adif_code": "05155",
+      "source_id": "adif-dependencias-ferrol-ribadeo",
+      "position": {
+        "lon": -7.60016666724305,
+        "lat": 43.6571222227102
+      },
+      "description": "De las dos paradas que llevan el nombre de Viveiro, esta es la estación. Hacia Ribadeo le sigue el apeadero."
+    },
+    {
+      "id": "viveiro-apeadero",
+      "name": "Viveiro Apeadero",
+      "kind": "estacion",
+      "adif_code": "05156",
+      "source_id": "adif-dependencias-ferrol-ribadeo",
+      "position": {
+        "lon": -7.59213055505856,
+        "lat": 43.6630916663096
+      },
+      "description": "Es la segunda parada de Viveiro en dirección a Ribadeo. La anterior es la estación de Viveiro."
+    },
+    {
+      "id": "xuances",
+      "name": "Xuances",
+      "kind": "estacion",
+      "adif_code": "05157",
+      "source_id": "adif-dependencias-ferrol-ribadeo",
+      "position": {
+        "lon": -7.55393055572898,
+        "lat": 43.6880638889836
+      }
+    },
+    {
+      "id": "xove-pobo",
+      "name": "Xove Pobo",
+      "kind": "estacion",
+      "adif_code": "05159",
+      "source_id": "adif-dependencias-ferrol-ribadeo",
+      "position": {
+        "lon": -7.51096111045532,
+        "lat": 43.6835138889571
+      }
+    },
+    {
+      "id": "xove",
+      "name": "Xove",
+      "kind": "estacion",
+      "adif_code": "05161",
+      "source_id": "adif-dependencias-ferrol-ribadeo",
+      "position": {
+        "lon": -7.49551111159644,
+        "lat": 43.6809416669666
+      }
+    },
+    {
+      "id": "lago",
+      "name": "Lago",
+      "kind": "estacion",
+      "adif_code": "05163",
+      "source_id": "adif-dependencias-ferrol-ribadeo",
+      "position": {
+        "lon": -7.48191111163509,
+        "lat": 43.6870472215551
+      }
+    },
+    {
+      "id": "bidueiros",
+      "name": "Bidueiros",
+      "kind": "estacion",
+      "adif_code": "05165",
+      "source_id": "adif-dependencias-ferrol-ribadeo",
+      "position": {
+        "lon": -7.46889722247773,
+        "lat": 43.6967305549277
+      }
+    },
+    {
+      "id": "san-cibrao",
+      "name": "San Cibrao",
+      "kind": "estacion",
+      "adif_code": "05167",
+      "source_id": "adif-dependencias-ferrol-ribadeo",
+      "position": {
+        "lon": -7.44159999987659,
+        "lat": 43.692172222801
+      }
+    },
+    {
+      "id": "madeiro",
+      "name": "Madeiro",
+      "kind": "estacion",
+      "adif_code": "05169",
+      "source_id": "adif-dependencias-ferrol-ribadeo",
+      "position": {
+        "lon": -7.41260833372094,
+        "lat": 43.686199999977
+      }
+    },
+    {
+      "id": "burela",
+      "name": "Burela",
+      "kind": "estacion",
+      "adif_code": "05171",
+      "source_id": "adif-dependencias-ferrol-ribadeo",
+      "position": {
+        "lon": -7.3608416672345,
+        "lat": 43.6602000001265
+      }
+    },
+    {
+      "id": "cangas-de-foz",
+      "name": "Cangas de Foz",
+      "kind": "estacion",
+      "adif_code": "05173",
+      "source_id": "adif-dependencias-ferrol-ribadeo",
+      "position": {
+        "lon": -7.33335555614611,
+        "lat": 43.6260750004189
+      }
+    },
+    {
+      "id": "nois",
+      "name": "Nois",
+      "kind": "estacion",
+      "adif_code": "05175",
+      "source_id": "adif-dependencias-ferrol-ribadeo",
+      "position": {
+        "lon": -7.31224722200927,
+        "lat": 43.6102944445099
+      }
+    },
+    {
+      "id": "fazouro",
+      "name": "Fazouro",
+      "kind": "estacion",
+      "adif_code": "05177",
+      "source_id": "adif-dependencias-ferrol-ribadeo",
+      "position": {
+        "lon": -7.29982222294013,
+        "lat": 43.6008388886114
+      }
+    },
+    {
+      "id": "marzan",
+      "name": "Marzán",
+      "kind": "estacion",
+      "adif_code": "05179",
+      "source_id": "adif-dependencias-ferrol-ribadeo",
+      "position": {
+        "lon": -7.26941666658963,
+        "lat": 43.5746916669952
+      }
+    },
+    {
+      "id": "foz",
+      "name": "Foz",
+      "kind": "estacion",
+      "adif_code": "05181",
+      "source_id": "adif-dependencias-ferrol-ribadeo",
+      "position": {
+        "lon": -7.27223333327029,
+        "lat": 43.5609638891439
+      }
+    },
+    {
+      "id": "barreiros",
+      "name": "Barreiros",
+      "kind": "estacion",
+      "adif_code": "05183",
+      "source_id": "adif-dependencias-ferrol-ribadeo",
+      "position": {
+        "lon": -7.22530555583861,
+        "lat": 43.5474361112021
+      }
+    },
+    {
+      "id": "reinante",
+      "name": "Reinante",
+      "kind": "estacion",
+      "adif_code": "05185",
+      "source_id": "adif-dependencias-ferrol-ribadeo",
+      "position": {
+        "lon": -7.17426666691676,
+        "lat": 43.5498361115817
+      }
+    },
+    {
+      "id": "esteiro",
+      "name": "Esteiro",
+      "kind": "estacion",
+      "adif_code": "05187",
+      "source_id": "adif-dependencias-ferrol-ribadeo",
+      "position": {
+        "lon": -7.13492777813511,
+        "lat": 43.5517777774646
+      }
+    },
+    {
+      "id": "os-castros",
+      "name": "Os Castros",
+      "kind": "estacion",
+      "adif_code": "05189",
+      "source_id": "adif-dependencias-ferrol-ribadeo",
+      "position": {
+        "lon": -7.13073888865283,
+        "lat": 43.5515305555555
+      }
+    },
+    {
+      "id": "rinlo",
+      "name": "Rinlo",
+      "kind": "estacion",
+      "adif_code": "05191",
+      "source_id": "adif-dependencias-ferrol-ribadeo",
+      "position": {
+        "lon": -7.10853333312822,
+        "lat": 43.5497388894497
+      }
+    },
+    {
+      "id": "ribadeo",
+      "name": "Ribadeo",
+      "kind": "estacion",
+      "adif_code": "05193",
+      "source_id": "adif-dependencias-ferrol-ribadeo",
+      "position": {
+        "lon": -7.05590277723372,
+        "lat": 43.5359916663108
+      },
+      "description": "Los regionales que vienen de Ferrol pueden terminar aquí o continuar por Asturias hasta Oviedo."
+    }
+  ],
+  "connections": [],
+  "attribute_sections": [
+    {
+      "attribute": "tracks",
+      "from_node": "ferrol",
+      "to_node": "ribadeo",
+      "value": 1,
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-18",
+      "note": "Vía única en los siete tramos del 087400010 al 087400070."
+    },
+    {
+      "attribute": "gauge",
+      "from_node": "ferrol",
+      "to_node": "ribadeo",
+      "value": "metrico",
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-18",
+      "note": "Ancho métrico en los siete tramos de la 740 hasta Ribadeo."
+    },
+    {
+      "attribute": "electrification",
+      "from_node": "ferrol",
+      "to_node": "ribadeo",
+      "value": "Sin electrificar",
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-18",
+      "note": "Los siete tramos figuran sin electrificar."
+    },
+    {
+      "attribute": "proteccion_tren",
+      "from_node": "ferrol",
+      "to_node": "ortigueira",
+      "value": "asfa",
+      "source_id": "adif-primera-fase-ferrol",
+      "checked_on": "2026-12-18",
+      "note": "Adif identifica el ASFA en la primera fase de la automatización."
+    },
+    {
+      "attribute": "proteccion_tren",
+      "from_node": "ortigueira",
+      "to_node": "ribadeo",
+      "value": "asfa",
+      "source_id": "adif-seguridad-ortigueira-ribadeo",
+      "checked_on": "2026-12-18",
+      "note": "Adif documenta el ASFA instalado en el tramo pendiente de automatizar."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "ferrol",
+      "to_node": "ortigueira",
+      "value": "bau",
+      "source_id": "adif-automatizacion-ferrol-ortigueira",
+      "checked_on": "2026-12-18",
+      "note": "Bloqueo automático en vía única en servicio desde el 9 de mayo de 2023."
+    },
+    {
+      "attribute": "mando",
+      "from_node": "ferrol",
+      "to_node": "ortigueira",
+      "value": "ctc",
+      "source_id": "adif-automatizacion-ferrol-ortigueira",
+      "checked_on": "2026-12-18",
+      "note": "Control de tráfico centralizado desde el puesto de mando de El Berrón."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "ortigueira",
+      "to_node": "ribadeo",
+      "value": "bt",
+      "source_id": "adif-seguridad-ortigueira-ribadeo",
+      "checked_on": "2026-12-18",
+      "note": "Bloqueo telefónico entre estaciones hasta la puesta en servicio del automático."
+    },
+    {
+      "attribute": "mando",
+      "from_node": "ortigueira",
+      "to_node": "ribadeo",
+      "value": "sin_ctc",
+      "source_id": "adif-seguridad-ortigueira-ribadeo",
+      "checked_on": "2026-12-18",
+      "note": "La entrada en el control centralizado de El Berrón está prevista con la sustitución del bloqueo telefónico."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "ferrol",
+      "to_node": "moeche",
+      "value": 80,
+      "source_id": "osm-relation-18396298",
+      "checked_on": "2026-12-18",
+      "note": "Máxima de 80 km/h entre las vías con velocidad indicada en la relación 18396298. Se ha comprobado el valor entre cada par de paradas."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "moeche",
+      "to_node": "cerdido",
+      "value": 70,
+      "source_id": "osm-relation-18396298",
+      "checked_on": "2026-12-18",
+      "note": "Máxima de 70 km/h entre las vías con velocidad indicada en la relación 18396298. Se ha comprobado el valor entre cada par de paradas."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "cerdido",
+      "to_node": "santa-maria-de-mera",
+      "value": 60,
+      "source_id": "osm-relation-18396298",
+      "checked_on": "2026-12-18",
+      "note": "Máxima de 60 km/h entre las vías con velocidad indicada en la relación 18396298. Se ha comprobado el valor entre cada par de paradas."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "santa-maria-de-mera",
+      "to_node": "espasante",
+      "value": 80,
+      "source_id": "osm-relation-18396298",
+      "checked_on": "2026-12-18",
+      "note": "Máxima de 80 km/h entre las vías con velocidad indicada en la relación 18396298. Se ha comprobado el valor entre cada par de paradas."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "espasante",
+      "to_node": "viveiro",
+      "value": 70,
+      "source_id": "osm-relation-18396298",
+      "checked_on": "2026-12-18",
+      "note": "Máxima de 70 km/h entre las vías con velocidad indicada en la relación 18396298. Se ha comprobado el valor entre cada par de paradas."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "viveiro",
+      "to_node": "xuances",
+      "value": 60,
+      "source_id": "osm-relation-18396298",
+      "checked_on": "2026-12-18",
+      "note": "Máxima de 60 km/h entre las vías con velocidad indicada en la relación 18396298. Se ha comprobado el valor entre cada par de paradas."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "xuances",
+      "to_node": "san-cibrao",
+      "value": 70,
+      "source_id": "osm-relation-18396298",
+      "checked_on": "2026-12-18",
+      "note": "Máxima de 70 km/h entre las vías con velocidad indicada en la relación 18396298. Se ha comprobado el valor entre cada par de paradas."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "san-cibrao",
+      "to_node": "ribadeo",
+      "value": 80,
+      "source_id": "osm-relation-18396298",
+      "checked_on": "2026-12-18",
+      "note": "Máxima de 80 km/h entre las vías con velocidad indicada en la relación 18396298. Se ha comprobado el valor entre cada par de paradas."
+    }
+  ],
+  "corridor_filter": {
+    "description": "Los regionales entre Ferrol y Ribadeo, incluidos los que continúan a Oviedo, en ambos sentidos. El 71800 del 1 de enero se limita al recorrido de la C1 entre Ortigueira y Ferrol, con las mismas horas y las mismas paradas, y se excluye.",
+    "required_stop_ids": [
+      "21010",
+      "05193"
+    ]
+  },
+  "stop_mappings": {
+    "21010": {
+      "node": "ferrol"
+    },
+    "05102": {
+      "node": "san-xoan"
+    },
+    "05104": {
+      "node": "virxe-do-mar"
+    },
+    "05103": {
+      "node": "santa-icia"
+    },
+    "05108": {
+      "node": "o-alto-do-castineiro"
+    },
+    "05105": {
+      "node": "pineiros"
+    },
+    "05106": {
+      "node": "o-ponto"
+    },
+    "05107": {
+      "node": "xuvia"
+    },
+    "05109": {
+      "node": "ferrerias"
+    },
+    "05111": {
+      "node": "sedes"
+    },
+    "05113": {
+      "node": "pedroso-de-naron"
+    },
+    "05115": {
+      "node": "san-sadurnino"
+    },
+    "05117": {
+      "node": "lamas"
+    },
+    "05119": {
+      "node": "apalla"
+    },
+    "05121": {
+      "node": "moeche"
+    },
+    "05123": {
+      "node": "labacengos"
+    },
+    "05125": {
+      "node": "entrambarrias"
+    },
+    "05127": {
+      "node": "cerdido"
+    },
+    "05129": {
+      "node": "a-cuqueira"
+    },
+    "05131": {
+      "node": "santa-maria-de-mera"
+    },
+    "05133": {
+      "node": "ponte-mera"
+    },
+    "05135": {
+      "node": "san-clodio"
+    },
+    "05137": {
+      "node": "senra"
+    },
+    "05139": {
+      "node": "ortigueira"
+    },
+    "05141": {
+      "node": "espasante"
+    },
+    "05143": {
+      "node": "loiba"
+    },
+    "05145": {
+      "node": "o-barqueiro"
+    },
+    "05147": {
+      "node": "o-vicedo"
+    },
+    "05149": {
+      "node": "mosende"
+    },
+    "05151": {
+      "node": "folgueiro"
+    },
+    "05153": {
+      "node": "covas-de-viveiro"
+    },
+    "05155": {
+      "node": "viveiro"
+    },
+    "05156": {
+      "node": "viveiro-apeadero"
+    },
+    "05157": {
+      "node": "xuances"
+    },
+    "05159": {
+      "node": "xove-pobo"
+    },
+    "05161": {
+      "node": "xove"
+    },
+    "05163": {
+      "node": "lago"
+    },
+    "05165": {
+      "node": "bidueiros"
+    },
+    "05167": {
+      "node": "san-cibrao"
+    },
+    "05169": {
+      "node": "madeiro"
+    },
+    "05171": {
+      "node": "burela"
+    },
+    "05173": {
+      "node": "cangas-de-foz"
+    },
+    "05175": {
+      "node": "nois"
+    },
+    "05177": {
+      "node": "fazouro"
+    },
+    "05179": {
+      "node": "marzan"
+    },
+    "05181": {
+      "node": "foz"
+    },
+    "05183": {
+      "node": "barreiros"
+    },
+    "05185": {
+      "node": "reinante"
+    },
+    "05187": {
+      "node": "esteiro"
+    },
+    "05189": {
+      "node": "os-castros"
+    },
+    "05191": {
+      "node": "rinlo"
+    },
+    "05193": {
+      "node": "ribadeo"
+    },
+    "05197": {
+      "exits": [
+        "ribadeo"
+      ]
+    },
+    "05199": {
+      "exits": [
+        "ribadeo"
+      ]
+    },
+    "05299": {
+      "exits": [
+        "ribadeo"
+      ]
+    },
+    "05297": {
+      "exits": [
+        "ribadeo"
+      ]
+    },
+    "05295": {
+      "exits": [
+        "ribadeo"
+      ]
+    },
+    "05293": {
+      "exits": [
+        "ribadeo"
+      ]
+    },
+    "05291": {
+      "exits": [
+        "ribadeo"
+      ]
+    },
+    "05289": {
+      "exits": [
+        "ribadeo"
+      ]
+    },
+    "05287": {
+      "exits": [
+        "ribadeo"
+      ]
+    },
+    "05285": {
+      "exits": [
+        "ribadeo"
+      ]
+    },
+    "05283": {
+      "exits": [
+        "ribadeo"
+      ]
+    },
+    "05281": {
+      "exits": [
+        "ribadeo"
+      ]
+    },
+    "05279": {
+      "exits": [
+        "ribadeo"
+      ]
+    },
+    "05277": {
+      "exits": [
+        "ribadeo"
+      ]
+    },
+    "05275": {
+      "exits": [
+        "ribadeo"
+      ]
+    },
+    "05273": {
+      "exits": [
+        "ribadeo"
+      ]
+    },
+    "05271": {
+      "exits": [
+        "ribadeo"
+      ]
+    },
+    "05269": {
+      "exits": [
+        "ribadeo"
+      ]
+    },
+    "05267": {
+      "exits": [
+        "ribadeo"
+      ]
+    },
+    "05265": {
+      "exits": [
+        "ribadeo"
+      ]
+    },
+    "05263": {
+      "exits": [
+        "ribadeo"
+      ]
+    },
+    "05261": {
+      "exits": [
+        "ribadeo"
+      ]
+    },
+    "05259": {
+      "exits": [
+        "ribadeo"
+      ]
+    },
+    "05257": {
+      "exits": [
+        "ribadeo"
+      ]
+    },
+    "05255": {
+      "exits": [
+        "ribadeo"
+      ]
+    },
+    "05253": {
+      "exits": [
+        "ribadeo"
+      ]
+    },
+    "05251": {
+      "exits": [
+        "ribadeo"
+      ]
+    },
+    "05249": {
+      "exits": [
+        "ribadeo"
+      ]
+    },
+    "05247": {
+      "exits": [
+        "ribadeo"
+      ]
+    },
+    "05245": {
+      "exits": [
+        "ribadeo"
+      ]
+    },
+    "05244": {
+      "exits": [
+        "ribadeo"
+      ]
+    },
+    "05243": {
+      "exits": [
+        "ribadeo"
+      ]
+    },
+    "05241": {
+      "exits": [
+        "ribadeo"
+      ]
+    },
+    "05239": {
+      "exits": [
+        "ribadeo"
+      ]
+    },
+    "05325": {
+      "exits": [
+        "ribadeo"
+      ]
+    },
+    "05323": {
+      "exits": [
+        "ribadeo"
+      ]
+    },
+    "05321": {
+      "exits": [
+        "ribadeo"
+      ]
+    },
+    "05320": {
+      "exits": [
+        "ribadeo"
+      ]
+    },
+    "05319": {
+      "exits": [
+        "ribadeo"
+      ]
+    },
+    "05317": {
+      "exits": [
+        "ribadeo"
+      ]
+    },
+    "05316": {
+      "exits": [
+        "ribadeo"
+      ]
+    },
+    "05315": {
+      "exits": [
+        "ribadeo"
+      ]
+    },
+    "05313": {
+      "exits": [
+        "ribadeo"
+      ]
+    },
+    "05311": {
+      "exits": [
+        "ribadeo"
+      ]
+    },
+    "05308": {
+      "exits": [
+        "ribadeo"
+      ]
+    },
+    "05306": {
+      "exits": [
+        "ribadeo"
+      ]
+    },
+    "05304": {
+      "exits": [
+        "ribadeo"
+      ]
+    },
+    "05303": {
+      "exits": [
+        "ribadeo"
+      ]
+    },
+    "05302": {
+      "exits": [
+        "ribadeo"
+      ]
+    },
+    "05301": {
+      "exits": [
+        "ribadeo"
+      ]
+    },
+    "05300": {
+      "exits": [
+        "ribadeo"
+      ]
+    },
+    "15211": {
+      "exits": [
+        "ribadeo"
+      ]
+    }
+  }
+}

@@ -499,6 +499,7 @@ def test_snapshot_alternatives_add_up_with_the_counts_of_each_line(
         "ciudad-real-puertollano-merida",
         "utrera-osuna-bobadilla",
         "bobadilla-el-chorro-malaga",
+        "ferrol-ribadeo",
     ]
     coverage = _read("coverage.json")
     assert str(exported.date) == coverage["reference_date"]
@@ -633,7 +634,13 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     # de ancho ibérico y las de alta velocidad están separadas.
     # La salida por El Chorro da otro camino físico a los doce Sevilla–Málaga.
     # En el cálculo topológico no se exige compatibilidad de ancho o de tracción.
-    assert (len(none), len(without)) == (203, 588)
+    # Los dos anchos de Ferrol impiden rodear un corte de la 740 por Betanzos.
+    assert (len(none), len(without)) == (254, 639)
+    assert [
+        (s.trains, s.without_alternative)
+        for s in exported.segments
+        if s.segment_id.startswith("ferrol-ribadeo:")
+    ] == [(8, 8)] * 51
     assert [
         (s.trains, s.without_alternative)
         for s in exported.segments
@@ -867,6 +874,7 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
         "ciudad-real-puertollano-merida:",
         "utrera-osuna-bobadilla:",
         "bobadilla-el-chorro-malaga:",
+        "ferrol-ribadeo:",
         f"{LAV_OURENSE}:",
         f"{LAV_BURGOS}:",
         f"{LEON_GIJON}:",
