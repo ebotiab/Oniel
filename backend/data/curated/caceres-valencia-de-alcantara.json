@@ -1,0 +1,200 @@
+{
+  "line": {
+    "id": "caceres-valencia-de-alcantara",
+    "name": "Línea convencional Cáceres – Valencia de Alcántara",
+    "short_name": "502",
+    "sort_order": 111,
+    "zone": "extremadura",
+    "mode": "ferrocarril",
+    "infrastructure_manager": "adif",
+    "gauge_mm": 1668,
+    "electrification": null,
+    "max_speed_kmh": 90,
+    "tracks": 1,
+    "reference_length_km": 87.2,
+    "status": "disponible",
+    "verification_source_id": "adif-tramos-v68",
+    "description": "Desde Cáceres el regional se dirige al oeste por una vía única. Para en Arroyo de Malpartida y San Vicente de Alcántara antes de llegar a Valencia de Alcántara. Allí termina el servicio, a unos ocho kilómetros y medio de la frontera portuguesa.",
+    "geometry_source": {
+      "source_id": "osm-relation-6759732",
+      "parts": [
+        {
+          "file": "raw/osm/relation_6759732_caceres_valencia_alcantara_2026-12-18.json",
+          "relation_id": 6759732,
+          "source_id": "osm-relation-6759732",
+          "from": [
+            -6.385902149785641,
+            39.46116612974233
+          ],
+          "to": [
+            -7.23069914716867,
+            39.4268935128801
+          ],
+          "trim": true
+        }
+      ]
+    }
+  },
+  "operators": [
+    {
+      "id": "adif",
+      "name": "Adif / Adif Alta Velocidad",
+      "role": "administrador_infraestructura",
+      "source_id": "adif-mapa-red"
+    },
+    {
+      "id": "renfe",
+      "name": "Renfe Viajeros",
+      "role": "operador",
+      "source_id": "renfe-gtfs-av-ld-md"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "caceres",
+      "name": "Cáceres",
+      "kind": "estacion",
+      "position": {
+        "lon": -6.385902149785641,
+        "lat": 39.46116612974233
+      },
+      "shared": true,
+      "anchor_geometry": true
+    },
+    {
+      "id": "fin-catenaria-caceres",
+      "name": "Fin de la catenaria de Cáceres",
+      "kind": "referencia",
+      "rank": "secundario",
+      "source_id": "osm-relation-6759732",
+      "position": {
+        "lon": -6.3854405,
+        "lat": 39.4552306
+      },
+      "description": "Aquí termina la catenaria que cubre la salida de la estación. El regional sigue hacia Arroyo de Malpartida por vía sin electrificar."
+    },
+    {
+      "id": "arroyo-de-malpartida",
+      "name": "Arroyo de Malpartida",
+      "kind": "estacion",
+      "adif_code": "35402",
+      "source_id": "adif-dependencias-alcantara",
+      "position": {
+        "lon": -6.53441962332364,
+        "lat": 39.468073595583
+      },
+      "description": "Es la primera parada del regional que sale de Cáceres. Entre aquí y San Vicente de Alcántara hay casi una hora de viaje sin paradas."
+    },
+    {
+      "id": "san-vicente-de-alcantara",
+      "name": "San Vicente de Alcántara",
+      "kind": "estacion",
+      "adif_code": "35405",
+      "source_id": "adif-dependencias-alcantara",
+      "position": {
+        "lon": -7.11706531117024,
+        "lat": 39.3815261388488
+      },
+      "description": "El regional para aquí en los dos sentidos. La siguiente estación hacia el oeste es Valencia de Alcántara, donde termina el viaje."
+    },
+    {
+      "id": "valencia-de-alcantara",
+      "name": "Valencia de Alcántara",
+      "kind": "estacion",
+      "adif_code": "35406",
+      "source_id": "adif-dependencias-alcantara",
+      "position": {
+        "lon": -7.23069914716867,
+        "lat": 39.4268935128801
+      },
+      "description": "Aquí termina el regional que viene de Cáceres y comienza el de vuelta. La línea de Adif continúa hasta la frontera. El regional no cruza a Portugal."
+    }
+  ],
+  "connections": [],
+  "attribute_sections": [
+    {
+      "attribute": "tracks",
+      "from_node": "caceres",
+      "to_node": "valencia-de-alcantara",
+      "value": 1,
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-18",
+      "note": "La línea 502 figura con vía única en la edición V68 de Adif."
+    },
+    {
+      "attribute": "gauge",
+      "from_node": "caceres",
+      "to_node": "valencia-de-alcantara",
+      "value": "iberico",
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-18",
+      "note": "Ancho ibérico en el inventario V68 de Adif."
+    },
+    {
+      "attribute": "electrification",
+      "from_node": "caceres",
+      "to_node": "fin-catenaria-caceres",
+      "value": "25 kV 50 Hz",
+      "source_id": "osm-relation-6759732",
+      "checked_on": "2026-12-18",
+      "note": "La catenaria de 25 kV llega al nodo 12771755555, al final de la vía 1379268135 de OpenStreetMap."
+    },
+    {
+      "attribute": "electrification",
+      "from_node": "fin-catenaria-caceres",
+      "to_node": "valencia-de-alcantara",
+      "value": "Sin electrificar",
+      "source_id": "osm-relation-6759732",
+      "checked_on": "2026-12-18",
+      "note": "Desde la vía 388290680 hasta Valencia de Alcántara las vías figuran sin catenaria."
+    },
+    {
+      "attribute": "proteccion_tren",
+      "from_node": "caceres",
+      "to_node": "valencia-de-alcantara",
+      "value": "asfa",
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-18",
+      "note": "ASFA en las secciones 055020004 y 055020006 del catálogo V68 de Adif."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "caceres",
+      "to_node": "valencia-de-alcantara",
+      "value": "bt",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-18",
+      "note": "El mapa 4 recoge el bloqueo telefónico entre Cáceres y Valencia de Alcántara."
+    },
+    {
+      "attribute": "mando",
+      "from_node": "caceres",
+      "to_node": "valencia-de-alcantara",
+      "value": "sin_ctc",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-18",
+      "note": "El mapa 4 recoge la línea sin control de tráfico centralizado. Se mantiene hasta que se confirme la puesta en servicio del nuevo bloqueo."
+    }
+  ],
+  "corridor_filter": {
+    "description": "Regionales de la 502 que unen Cáceres y Valencia de Alcántara con parada en Arroyo de Malpartida y San Vicente de Alcántara.",
+    "required_stop_ids": [
+      "35400",
+      "35406"
+    ]
+  },
+  "stop_mappings": {
+    "35402": {
+      "node": "arroyo-de-malpartida"
+    },
+    "35405": {
+      "node": "san-vicente-de-alcantara"
+    },
+    "35406": {
+      "node": "valencia-de-alcantara"
+    },
+    "35400": {
+      "node": "caceres"
+    }
+  }
+}
