@@ -1,0 +1,1223 @@
+{
+  "commit": "d2c8c52c78ddcd051e23b3ad7ccd5f0262badcb1",
+  "consultado": "2026-12-18T01:03:36.924Z",
+  "dias": [
+    {
+      "date": "2026-12-17",
+      "ponferrada": [
+        "00622",
+        "04179",
+        "12601",
+        "12613",
+        "37179",
+        "37722"
+      ],
+      "leon": [
+        "00621",
+        "04088",
+        "12600",
+        "12604",
+        "37088",
+        "37621"
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "ponferrada": [
+        "00622",
+        "04179",
+        "12601",
+        "12603",
+        "12613",
+        "37179",
+        "37722"
+      ],
+      "leon": [
+        "00621",
+        "04088",
+        "12600",
+        "12604",
+        "37088",
+        "37621"
+      ]
+    },
+    {
+      "date": "2026-12-19",
+      "ponferrada": [
+        "00622",
+        "12601",
+        "12613",
+        "37722"
+      ],
+      "leon": [
+        "00621",
+        "04088",
+        "12600",
+        "12604",
+        "37188",
+        "37621"
+      ]
+    },
+    {
+      "date": "2026-12-20",
+      "ponferrada": [
+        "00622",
+        "04179",
+        "12601",
+        "12613",
+        "37179",
+        "37722"
+      ],
+      "leon": [
+        "00621",
+        "12600",
+        "12602",
+        "12604",
+        "37621"
+      ]
+    },
+    {
+      "date": "2026-12-21",
+      "ponferrada": [
+        "00622",
+        "04179",
+        "12601",
+        "12613",
+        "37179",
+        "37722"
+      ],
+      "leon": [
+        "00621",
+        "04088",
+        "12600",
+        "12604",
+        "37088",
+        "37621"
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "ponferrada": [
+        "00622",
+        "04179",
+        "12601",
+        "12613",
+        "37179",
+        "37722"
+      ],
+      "leon": [
+        "00621",
+        "04088",
+        "12600",
+        "12604",
+        "37088",
+        "37621"
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "ponferrada": [
+        "00622",
+        "04179",
+        "12601",
+        "12613",
+        "37179",
+        "37722"
+      ],
+      "leon": [
+        "00621",
+        "04088",
+        "12600",
+        "12604",
+        "37088",
+        "37621"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "ponferrada": [
+        "00622",
+        "12601",
+        "12613",
+        "37722"
+      ],
+      "leon": [
+        "00621",
+        "04088",
+        "12600",
+        "12604",
+        "37088",
+        "37621"
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "ponferrada": [
+        "00622",
+        "04179",
+        "12601",
+        "12613",
+        "37179",
+        "37722"
+      ],
+      "leon": [
+        "00621",
+        "12600",
+        "12604",
+        "37621"
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "ponferrada": [
+        "00622",
+        "12601",
+        "12613",
+        "37722"
+      ],
+      "leon": [
+        "00621",
+        "04088",
+        "12600",
+        "12604",
+        "37188",
+        "37621"
+      ]
+    },
+    {
+      "date": "2026-12-27",
+      "ponferrada": [
+        "00622",
+        "04179",
+        "12601",
+        "12613",
+        "37179",
+        "37722"
+      ],
+      "leon": [
+        "00621",
+        "12600",
+        "12602",
+        "12604",
+        "37621"
+      ]
+    },
+    {
+      "date": "2026-12-28",
+      "ponferrada": [
+        "00622",
+        "04179",
+        "12601",
+        "12613",
+        "37179",
+        "37722"
+      ],
+      "leon": [
+        "00621",
+        "04088",
+        "12600",
+        "12604",
+        "37088",
+        "37621"
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "ponferrada": [
+        "00622",
+        "04179",
+        "12601",
+        "12613",
+        "37179",
+        "37722"
+      ],
+      "leon": [
+        "00621",
+        "04088",
+        "12600",
+        "12604",
+        "37088",
+        "37621"
+      ]
+    },
+    {
+      "date": "2026-12-30",
+      "ponferrada": [
+        "00622",
+        "04179",
+        "12601",
+        "12613",
+        "37179",
+        "37722"
+      ],
+      "leon": [
+        "00621",
+        "04088",
+        "12600",
+        "12604",
+        "37088",
+        "37621"
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "ponferrada": [
+        "00622",
+        "12601",
+        "12613",
+        "37722"
+      ],
+      "leon": [
+        "00621",
+        "04088",
+        "12600",
+        "12604",
+        "37088",
+        "37621"
+      ]
+    },
+    {
+      "date": "2027-01-01",
+      "ponferrada": [
+        "00622",
+        "04179",
+        "12601",
+        "12613",
+        "37179",
+        "37722"
+      ],
+      "leon": [
+        "00621",
+        "12600",
+        "12604",
+        "37621"
+      ]
+    },
+    {
+      "date": "2027-01-02",
+      "ponferrada": [
+        "00622",
+        "12601",
+        "12613",
+        "37722"
+      ],
+      "leon": [
+        "00621",
+        "04088",
+        "12600",
+        "12604",
+        "37188",
+        "37621"
+      ]
+    },
+    {
+      "date": "2027-01-03",
+      "ponferrada": [
+        "00622",
+        "04179",
+        "12601",
+        "12613",
+        "37179",
+        "37722"
+      ],
+      "leon": [
+        "00621",
+        "12600",
+        "12602",
+        "12604",
+        "37621"
+      ]
+    },
+    {
+      "date": "2027-01-04",
+      "ponferrada": [
+        "00622",
+        "04179",
+        "12601",
+        "12613",
+        "37179",
+        "37722"
+      ],
+      "leon": [
+        "00621",
+        "04088",
+        "12600",
+        "12604",
+        "37088",
+        "37621"
+      ]
+    },
+    {
+      "date": "2027-01-05",
+      "ponferrada": [
+        "00622",
+        "04179",
+        "12601",
+        "12613",
+        "37179",
+        "37722"
+      ],
+      "leon": [
+        "00621",
+        "04088",
+        "12600",
+        "12604",
+        "37088",
+        "37621"
+      ]
+    },
+    {
+      "date": "2027-01-06",
+      "ponferrada": [
+        "00622",
+        "04179",
+        "12601",
+        "12613",
+        "37179",
+        "37722"
+      ],
+      "leon": [
+        "00621",
+        "04088",
+        "12600",
+        "12604",
+        "37088",
+        "37621"
+      ]
+    },
+    {
+      "date": "2027-01-07",
+      "ponferrada": [
+        "00622",
+        "04179",
+        "12601",
+        "12613",
+        "37179",
+        "37722"
+      ],
+      "leon": [
+        "00621",
+        "04088",
+        "12600",
+        "12604",
+        "37088",
+        "37621"
+      ]
+    },
+    {
+      "date": "2027-01-08",
+      "ponferrada": [
+        "00622",
+        "04179",
+        "12601",
+        "12603",
+        "12613",
+        "37179",
+        "37722"
+      ],
+      "leon": [
+        "00621",
+        "04088",
+        "12600",
+        "12604",
+        "37088",
+        "37621"
+      ]
+    },
+    {
+      "date": "2027-01-09",
+      "ponferrada": [
+        "00622",
+        "12601",
+        "12613",
+        "37722"
+      ],
+      "leon": [
+        "00621",
+        "04088",
+        "12600",
+        "12604",
+        "37188",
+        "37621"
+      ]
+    },
+    {
+      "date": "2027-01-10",
+      "ponferrada": [
+        "00622",
+        "04179",
+        "12601",
+        "12613",
+        "37179",
+        "37722"
+      ],
+      "leon": [
+        "00621",
+        "12600",
+        "12602",
+        "12604",
+        "37621"
+      ]
+    },
+    {
+      "date": "2027-01-11",
+      "ponferrada": [
+        "00622",
+        "04179",
+        "12601",
+        "12613",
+        "37179",
+        "37722"
+      ],
+      "leon": [
+        "00621",
+        "04088",
+        "12600",
+        "12604",
+        "37088",
+        "37621"
+      ]
+    },
+    {
+      "date": "2027-01-12",
+      "ponferrada": [
+        "00622",
+        "04179",
+        "12601",
+        "12613",
+        "37179",
+        "37722"
+      ],
+      "leon": [
+        "00621",
+        "04088",
+        "12600",
+        "12604",
+        "37088",
+        "37621"
+      ]
+    },
+    {
+      "date": "2027-01-13",
+      "ponferrada": [
+        "00622",
+        "04179",
+        "12601",
+        "12613",
+        "37179",
+        "37722"
+      ],
+      "leon": [
+        "00621",
+        "04088",
+        "12600",
+        "12604",
+        "37088",
+        "37621"
+      ]
+    },
+    {
+      "date": "2027-01-14",
+      "ponferrada": [
+        "00622",
+        "04179",
+        "12601",
+        "12613",
+        "37179",
+        "37722"
+      ],
+      "leon": [
+        "00621",
+        "04088",
+        "12600",
+        "12604",
+        "37088",
+        "37621"
+      ]
+    },
+    {
+      "date": "2027-01-15",
+      "ponferrada": [
+        "00622",
+        "04179",
+        "12601",
+        "12603",
+        "12613",
+        "37179",
+        "37722"
+      ],
+      "leon": [
+        "00621",
+        "04088",
+        "12600",
+        "12604",
+        "37088",
+        "37621"
+      ]
+    },
+    {
+      "date": "2027-01-16",
+      "ponferrada": [
+        "00622",
+        "12601",
+        "12613",
+        "37722"
+      ],
+      "leon": [
+        "00621",
+        "04088",
+        "12600",
+        "12604",
+        "37188",
+        "37621"
+      ]
+    },
+    {
+      "date": "2027-01-17",
+      "ponferrada": [
+        "00622",
+        "04179",
+        "12601",
+        "12613",
+        "37179",
+        "37722"
+      ],
+      "leon": [
+        "00621",
+        "12600",
+        "12602",
+        "12604",
+        "37621"
+      ]
+    },
+    {
+      "date": "2027-01-18",
+      "ponferrada": [
+        "00622",
+        "04179",
+        "12601",
+        "12613",
+        "37179",
+        "37722"
+      ],
+      "leon": [
+        "00621",
+        "04088",
+        "12600",
+        "12604",
+        "37088",
+        "37621"
+      ]
+    },
+    {
+      "date": "2027-01-19",
+      "ponferrada": [
+        "00622",
+        "04179",
+        "12601",
+        "12613",
+        "37179",
+        "37722"
+      ],
+      "leon": [
+        "00621",
+        "04088",
+        "12600",
+        "12604",
+        "37088",
+        "37621"
+      ]
+    },
+    {
+      "date": "2027-01-20",
+      "ponferrada": [
+        "00622",
+        "04179",
+        "12601",
+        "12613",
+        "37179",
+        "37722"
+      ],
+      "leon": [
+        "00621",
+        "04088",
+        "12600",
+        "12604",
+        "37088",
+        "37621"
+      ]
+    },
+    {
+      "date": "2027-01-21",
+      "ponferrada": [
+        "00622",
+        "04179",
+        "12601",
+        "12613",
+        "37179",
+        "37722"
+      ],
+      "leon": [
+        "00621",
+        "04088",
+        "12600",
+        "12604",
+        "37088",
+        "37621"
+      ]
+    },
+    {
+      "date": "2027-01-22",
+      "ponferrada": [
+        "00622",
+        "04179",
+        "12601",
+        "12603",
+        "12613",
+        "37179",
+        "37722"
+      ],
+      "leon": [
+        "00621",
+        "04088",
+        "12600",
+        "12604",
+        "37088",
+        "37621"
+      ]
+    },
+    {
+      "date": "2027-01-23",
+      "ponferrada": [
+        "00622",
+        "12601",
+        "12613",
+        "37722"
+      ],
+      "leon": [
+        "00621",
+        "04088",
+        "12600",
+        "12604",
+        "37188",
+        "37621"
+      ]
+    },
+    {
+      "date": "2027-01-24",
+      "ponferrada": [
+        "00622",
+        "04179",
+        "12601",
+        "12613",
+        "37179",
+        "37722"
+      ],
+      "leon": [
+        "00621",
+        "12600",
+        "12602",
+        "12604",
+        "37621"
+      ]
+    }
+  ],
+  "anteriores": [
+    "00621",
+    "00622",
+    "04088",
+    "04179",
+    "12600",
+    "12601",
+    "12603",
+    "12604",
+    "12613",
+    "37088",
+    "37179",
+    "37621",
+    "37722"
+  ],
+  "rutas": [
+    {
+      "from": "leon",
+      "to": "ponferrada",
+      "km": 128.4,
+      "nodos": [
+        "leon",
+        "entrada-leon",
+        "bif-clasificacion",
+        "bif-quintana",
+        "rio-bernesga",
+        "bif-leon",
+        "quintana-raneros",
+        "villavante",
+        "veguellina",
+        "barrientos",
+        "nistal",
+        "astorga",
+        "vega-magaz",
+        "porqueros",
+        "branuelas",
+        "la-granja-de-san-vicente",
+        "torre-del-bierzo",
+        "bembibre",
+        "san-miguel-de-las-duenas",
+        "ponferrada"
+      ]
+    },
+    {
+      "from": "ponferrada",
+      "to": "leon",
+      "km": 128.4,
+      "nodos": [
+        "ponferrada",
+        "san-miguel-de-las-duenas",
+        "bembibre",
+        "torre-del-bierzo",
+        "la-granja-de-san-vicente",
+        "branuelas",
+        "porqueros",
+        "vega-magaz",
+        "astorga",
+        "nistal",
+        "barrientos",
+        "veguellina",
+        "villavante",
+        "quintana-raneros",
+        "bif-leon",
+        "rio-bernesga",
+        "bif-quintana",
+        "bif-clasificacion",
+        "entrada-leon",
+        "leon"
+      ]
+    },
+    {
+      "from": "astorga",
+      "to": "ponferrada",
+      "km": 76.5,
+      "nodos": [
+        "astorga",
+        "vega-magaz",
+        "porqueros",
+        "branuelas",
+        "la-granja-de-san-vicente",
+        "torre-del-bierzo",
+        "bembibre",
+        "san-miguel-de-las-duenas",
+        "ponferrada"
+      ]
+    },
+    {
+      "from": "ponferrada",
+      "to": "astorga",
+      "km": 76.5,
+      "nodos": [
+        "ponferrada",
+        "san-miguel-de-las-duenas",
+        "bembibre",
+        "torre-del-bierzo",
+        "la-granja-de-san-vicente",
+        "branuelas",
+        "porqueros",
+        "vega-magaz",
+        "astorga"
+      ]
+    },
+    {
+      "from": "palencia",
+      "to": "ponferrada",
+      "km": 243.1,
+      "nodos": [
+        "palencia",
+        "bif-las-barreras",
+        "bif-las-arenas",
+        "bif-vilecha",
+        "aguja-cambiador-vilecha",
+        "cambiador-vilecha",
+        "aguja-iberica-vilecha",
+        "bif-rio-bernesga",
+        "bif-quintana",
+        "bif-clasificacion",
+        "entrada-leon",
+        "leon",
+        "entrada-leon",
+        "bif-clasificacion",
+        "bif-quintana",
+        "rio-bernesga",
+        "bif-leon",
+        "quintana-raneros",
+        "villavante",
+        "veguellina",
+        "barrientos",
+        "nistal",
+        "astorga",
+        "vega-magaz",
+        "porqueros",
+        "branuelas",
+        "la-granja-de-san-vicente",
+        "torre-del-bierzo",
+        "bembibre",
+        "san-miguel-de-las-duenas",
+        "ponferrada"
+      ]
+    },
+    {
+      "from": "ponferrada",
+      "to": "palencia",
+      "km": 243.1,
+      "nodos": [
+        "ponferrada",
+        "san-miguel-de-las-duenas",
+        "bembibre",
+        "torre-del-bierzo",
+        "la-granja-de-san-vicente",
+        "branuelas",
+        "porqueros",
+        "vega-magaz",
+        "astorga",
+        "nistal",
+        "barrientos",
+        "veguellina",
+        "villavante",
+        "quintana-raneros",
+        "bif-leon",
+        "rio-bernesga",
+        "bif-quintana",
+        "bif-clasificacion",
+        "entrada-leon",
+        "leon",
+        "entrada-leon",
+        "bif-clasificacion",
+        "bif-quintana",
+        "bif-rio-bernesga",
+        "aguja-iberica-vilecha",
+        "cambiador-vilecha",
+        "aguja-cambiador-vilecha",
+        "bif-vilecha",
+        "bif-las-arenas",
+        "bif-las-barreras",
+        "palencia"
+      ]
+    },
+    {
+      "from": "madrid-chamartin",
+      "to": "ponferrada",
+      "km": 472.9,
+      "nodos": [
+        "madrid-chamartin",
+        "soto-del-real",
+        "segovia-guiomar",
+        "garcillan",
+        "bif-medina",
+        "valladolid-campo-grande",
+        "bif-las-pajareras",
+        "bif-venta-de-banos",
+        "aguja-soto-cerrato",
+        "bif-cambiador-villamuriel",
+        "bif-cerrato",
+        "palencia",
+        "bif-las-barreras",
+        "bif-las-arenas",
+        "bif-vilecha",
+        "aguja-cambiador-vilecha",
+        "bif-estadio-municipal",
+        "leon",
+        "bif-estadio-municipal",
+        "cambiador-clasificacion",
+        "bif-clasificacion",
+        "bif-quintana",
+        "rio-bernesga",
+        "bif-leon",
+        "quintana-raneros",
+        "villavante",
+        "veguellina",
+        "barrientos",
+        "nistal",
+        "astorga",
+        "vega-magaz",
+        "porqueros",
+        "branuelas",
+        "la-granja-de-san-vicente",
+        "torre-del-bierzo",
+        "bembibre",
+        "san-miguel-de-las-duenas",
+        "ponferrada"
+      ]
+    },
+    {
+      "from": "ponferrada",
+      "to": "madrid-chamartin",
+      "km": 472.9,
+      "nodos": [
+        "ponferrada",
+        "san-miguel-de-las-duenas",
+        "bembibre",
+        "torre-del-bierzo",
+        "la-granja-de-san-vicente",
+        "branuelas",
+        "porqueros",
+        "vega-magaz",
+        "astorga",
+        "nistal",
+        "barrientos",
+        "veguellina",
+        "villavante",
+        "quintana-raneros",
+        "bif-leon",
+        "rio-bernesga",
+        "bif-quintana",
+        "bif-clasificacion",
+        "cambiador-clasificacion",
+        "bif-estadio-municipal",
+        "leon",
+        "bif-estadio-municipal",
+        "aguja-cambiador-vilecha",
+        "bif-vilecha",
+        "bif-las-arenas",
+        "bif-las-barreras",
+        "palencia",
+        "bif-cerrato",
+        "bif-cambiador-villamuriel",
+        "aguja-soto-cerrato",
+        "bif-venta-de-banos",
+        "bif-las-pajareras",
+        "valladolid-campo-grande",
+        "bif-medina",
+        "garcillan",
+        "segovia-guiomar",
+        "soto-del-real",
+        "madrid-chamartin"
+      ]
+    },
+    {
+      "from": "bembibre",
+      "to": "ponferrada",
+      "km": 18.8,
+      "nodos": [
+        "bembibre",
+        "san-miguel-de-las-duenas",
+        "ponferrada"
+      ]
+    },
+    {
+      "from": "ponferrada",
+      "to": "bembibre",
+      "km": 18.8,
+      "nodos": [
+        "ponferrada",
+        "san-miguel-de-las-duenas",
+        "bembibre"
+      ]
+    },
+    {
+      "from": "quintana-raneros",
+      "to": "ponferrada",
+      "km": 118.4,
+      "nodos": [
+        "quintana-raneros",
+        "villavante",
+        "veguellina",
+        "barrientos",
+        "nistal",
+        "astorga",
+        "vega-magaz",
+        "porqueros",
+        "branuelas",
+        "la-granja-de-san-vicente",
+        "torre-del-bierzo",
+        "bembibre",
+        "san-miguel-de-las-duenas",
+        "ponferrada"
+      ]
+    },
+    {
+      "from": "ponferrada",
+      "to": "quintana-raneros",
+      "km": 118.4,
+      "nodos": [
+        "ponferrada",
+        "san-miguel-de-las-duenas",
+        "bembibre",
+        "torre-del-bierzo",
+        "la-granja-de-san-vicente",
+        "branuelas",
+        "porqueros",
+        "vega-magaz",
+        "astorga",
+        "nistal",
+        "barrientos",
+        "veguellina",
+        "villavante",
+        "quintana-raneros"
+      ]
+    },
+    {
+      "from": "la-granja-de-san-vicente",
+      "to": "ponferrada",
+      "km": 37.5,
+      "nodos": [
+        "la-granja-de-san-vicente",
+        "torre-del-bierzo",
+        "bembibre",
+        "san-miguel-de-las-duenas",
+        "ponferrada"
+      ]
+    },
+    {
+      "from": "ponferrada",
+      "to": "la-granja-de-san-vicente",
+      "km": 37.5,
+      "nodos": [
+        "ponferrada",
+        "san-miguel-de-las-duenas",
+        "bembibre",
+        "torre-del-bierzo",
+        "la-granja-de-san-vicente"
+      ]
+    }
+  ],
+  "cierres": [
+    {
+      "segment_id": "astorga-ponferrada:quintana-raneros:villavante",
+      "date": "2026-12-18",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [
+        "00621",
+        "00622",
+        "04088",
+        "04179",
+        "12600",
+        "12601",
+        "12603",
+        "12604",
+        "12613",
+        "37088",
+        "37179",
+        "37621",
+        "37722"
+      ]
+    },
+    {
+      "segment_id": "astorga-ponferrada:nistal:astorga",
+      "date": "2026-12-18",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [
+        "00621",
+        "00622",
+        "04088",
+        "04179",
+        "12600",
+        "12601",
+        "12603",
+        "12604",
+        "12613",
+        "37088",
+        "37179",
+        "37621",
+        "37722"
+      ]
+    },
+    {
+      "segment_id": "astorga-ponferrada:branuelas:la-granja-de-san-vicente",
+      "date": "2026-12-18",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [
+        "00621",
+        "00622",
+        "04088",
+        "04179",
+        "12600",
+        "12601",
+        "12603",
+        "12604",
+        "12613",
+        "37088",
+        "37179",
+        "37621",
+        "37722"
+      ]
+    },
+    {
+      "segment_id": "astorga-ponferrada:la-granja-de-san-vicente:torre-del-bierzo",
+      "date": "2026-12-18",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [
+        "00621",
+        "00622",
+        "04088",
+        "04179",
+        "12600",
+        "12601",
+        "12603",
+        "12604",
+        "12613",
+        "37088",
+        "37179",
+        "37621",
+        "37722"
+      ]
+    },
+    {
+      "segment_id": "astorga-ponferrada:san-miguel-de-las-duenas:ponferrada",
+      "date": "2026-12-18",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [
+        "00621",
+        "00622",
+        "04088",
+        "04179",
+        "12600",
+        "12601",
+        "12603",
+        "12604",
+        "12613",
+        "37088",
+        "37179",
+        "37621",
+        "37722"
+      ]
+    }
+  ],
+  "destinos": [
+    "astorga",
+    "barcelona-sants",
+    "barrientos",
+    "bembibre",
+    "branuelas",
+    "burgos-rosa-manzano",
+    "camp-de-tarragona",
+    "castejon-de-ebro",
+    "la-granja-de-san-vicente",
+    "leon",
+    "lleida-pirineus",
+    "madrid-chamartin",
+    "miranda-de-ebro",
+    "nistal",
+    "ourense",
+    "palencia",
+    "pamplona",
+    "pontevedra",
+    "porqueros",
+    "quintana-raneros",
+    "san-miguel-de-las-duenas",
+    "santiago",
+    "segovia-guiomar",
+    "tafalla",
+    "torre-del-bierzo",
+    "tudela-de-navarra",
+    "valladolid-campo-grande",
+    "vega-magaz",
+    "veguellina",
+    "vigo-urzaiz",
+    "vilagarcia-de-arousa",
+    "villavante",
+    "vitoria-gasteiz",
+    "zaragoza-delicias"
+  ]
+}

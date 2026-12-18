@@ -1,0 +1,136 @@
+{
+  "commit": "d2c8c52c78ddcd051e23b3ad7ccd5f0262badcb1",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-18T02:01:22+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-18T01:03:37.118Z",
+    "fin": "2026-12-18T01:04:16.416Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 2187,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/astorga-ponferrada",
+        "identificador": "esquema",
+        "t": 2129,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/astorga-ponferrada:branuelas:la-granja-de-san-vicente",
+        "identificador": "lista-servicios",
+        "t": 4901,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/nodo/ponferrada",
+        "identificador": "lista-destinos",
+        "t": 2008,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/leon/ponferrada",
+        "identificador": "recorrido",
+        "t": 4678,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/ponferrada/leon",
+        "identificador": "recorrido",
+        "t": 1761,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/astorga-ponferrada:branuelas:la-granja-de-san-vicente/cierre/2026-12-18/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 5211,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "tiles.openfreemap.org net::ERR_ABORTED": 4,
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 11
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 59
+  },
+  "movil": {
+    "inicio": "2026-12-18T01:04:16.549Z",
+    "fin": "2026-12-18T01:05:03.851Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 969,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/astorga-ponferrada",
+        "identificador": "esquema",
+        "t": 2948,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/astorga-ponferrada:branuelas:la-granja-de-san-vicente",
+        "identificador": "lista-servicios",
+        "t": 6520,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/nodo/ponferrada",
+        "identificador": "lista-destinos",
+        "t": 6771,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/leon/ponferrada",
+        "identificador": "recorrido",
+        "t": 833,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/ponferrada/leon",
+        "identificador": "recorrido",
+        "t": 1988,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/astorga-ponferrada:branuelas:la-granja-de-san-vicente/cierre/2026-12-18/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 5738,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {},
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 47
+  }
+}

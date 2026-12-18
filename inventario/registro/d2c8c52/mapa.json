@@ -1,0 +1,32 @@
+{
+  "commit": "d2c8c52c78ddcd051e23b3ad7ccd5f0262badcb1",
+  "prueba": "En el visor publicado se tomaron tres muestras seguidas tras abrir el esquema de la línea 800 entre Quintana-Raneros y Ponferrada. La línea acaba en [-6.602026, 42.545625] y llega al km 118,351 en el índice y en la ficha. En cada una se comprobaron al menos 950 píxeles de la tinta oscura de la vía, distribuidos en al menos 12 franjas horizontales y 5 verticales del lienzo. Los tiempos incluyen la carga del mapa base y la captura de la pantalla en la máquina de prueba.",
+  "equipos": [
+    {
+      "vista": "movil",
+      "ruta": "/linea/astorga-ponferrada",
+      "comprobado": "2026-12-18T01:02:02.903Z",
+      "ancho": 413,
+      "alto": 839,
+      "muestras_ms": [
+        14570,
+        15144,
+        15842
+      ],
+      "errores": 0
+    },
+    {
+      "vista": "escritorio",
+      "ruta": "/linea/astorga-ponferrada",
+      "comprobado": "2026-12-18T01:02:21.843Z",
+      "ancho": 1440,
+      "alto": 900,
+      "muestras_ms": [
+        17223,
+        17919,
+        18629
+      ],
+      "errores": 0
+    }
+  ]
+}

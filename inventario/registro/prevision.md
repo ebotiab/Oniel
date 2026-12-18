@@ -1,6 +1,6 @@
 # Tiempo de las entregas y alcance de la previsión
 
-## Corte del 18 de diciembre de 2026 a las 01:28 en Madrid
+## Corte del 18 de diciembre de 2026 a las 02:05 en Madrid
 
 Para el trabajo identificado, si se pueden agrupar las entregas previstas, la estimación provisional es **de 45 a 124 horas naturales**, aproximadamente del **19 al 23 de diciembre** si se mantiene la actividad seguida y se dispone de las fuentes. La confianza es baja. No hay fecha de cierre nacional. Faltan, entre otros datos, horarios reutilizables para Ouigo desde el 13/12. También siguen abiertos el contraste de los regionales autonómicos, los accesos paralelos, los horarios de frontera y la conciliación de la red métrica.
 
@@ -12,7 +12,7 @@ Para el trabajo identificado, si se pueden agrupar las entregas previstas, la es
 
 ### Hipótesis de trabajo
 
-Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se cruzan los [ejes sin correspondencia](revision-45/ejes.tsv) y las [familias de recorridos](preparacion-26/familias.tsv). Se comprueba que cada eje pendiente aparezca una sola vez. La suma incluye el proceso de revisión, asignación, preparación, pruebas, CI, despliegue y verificación. Es un intervalo de planificación. No es un intervalo estadístico ni una fecha de cierre garantizada.
+Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se cruzan los [ejes sin correspondencia](revision-46/ejes.tsv) y las [familias de recorridos](preparacion-27/familias.tsv). Se comprueba que cada eje pendiente aparezca una sola vez. La suma incluye el proceso de revisión, asignación, preparación, pruebas, CI, despliegue y verificación. Es un intervalo de planificación. No es un intervalo estadístico ni una fecha de cierre garantizada.
 
 | Trabajo pendiente | Unidades | Minutos por unidad | Base de cálculo |
 |---|---:|---:|---|
@@ -20,7 +20,7 @@ Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se 
 | Corredores con 4 a 20 tramos | 9 | 55–135 | Intervalo con repetición de CI de #389 y preparación completa de #395 |
 | Más de 20 tramos, otros gestores, fronteras, cambios de ancho o geometría pendiente | 9 | 100–270 | Desde #343 hasta dos trabajos con el tiempo total de #395 |
 | Prolongaciones de corredores con parte ya cargada | 5 | 100–270 | Comprobación de enlaces, estaciones y patrones en tramos extensos |
-| Revisiones de lo publicado, por zonas | 5 | 42–132 | Mediana de los 41 últimos intervalos de datos y tiempo de #366 sin solapar |
+| Revisiones de lo publicado, por zonas | 5 | 42–132 | Mediana de los 42 últimos intervalos de datos y tiempo de #366 sin solapar |
 | Calendarios, desvíos y reaperturas | 2 | 42–132 | #348 y #396 |
 | Contraste y carga autonómica adicional | 3 | 100–270 | #367, #375 y #376 |
 | Auditoría final y repetición del contraste | 1 | 73–132 | Prueba del conjunto y comprobación de producción |
@@ -332,3 +332,9 @@ Van 68 entregas verificadas. La mediana desde la apertura de la PR es de 22 min 
 Desde las 21:54:50 hasta la [verificación en el visor](86c6141/visor.json) a las 01:28:56 transcurrieron 214 min 06 s. El turno de datos empezó a las 00:46:45 y duró 42 min 11 s. La [PR #503](https://github.com/ebotiab/Oniel/pull/503) se abrió a las 00:54:24 y se fusionó a las 01:15:15. El [CI](https://github.com/ebotiab/Oniel/actions/runs/50187429651) y la fusión llevaron 20 min 51 s. El despliegue y su verificación ocuparon 13 min 41 s. Se cotejó en paralelo la 800 hacia Ponferrada.
 
 Van 69 entregas verificadas. La mediana desde la apertura de la PR es de 22 min 40 s en 58 ciclos de servidor. Entre entregas de datos hubo 41 intervalos con una mediana de 42 min 13 s. Quedan 33 ejes sin correspondencia en 22 grupos de trabajo y 5 ampliaciones de ejes con una parte ya contrastada. El ramal añade 17,448 km comprobados tras descontar los 252 m de la entrada compartida en Villabona. Se comprobó qué trenes admiten viajeros entre Oviedo y Avilés y qué trenes siguen por Asturias sin atender ese trayecto local.
+
+### Quintana-Raneros – Ponferrada por Astorga
+
+Desde las 23:01:35 hasta la [verificación en el visor](d2c8c52/visor.json) a las 02:05:03 transcurrieron 183 min 28 s. El turno de datos empezó a las 01:28:56 y duró 36 min 07 s. La [PR #507](https://github.com/ebotiab/Oniel/pull/507) se abrió a las 01:38:49 y se fusionó a las 01:51:40. El [CI](https://github.com/ebotiab/Oniel/actions/runs/50194217187) y la fusión llevaron 12 min 51 s. El despliegue y su verificación ocuparon 13 min 23 s. Se cotejó en paralelo el recorrido de Ponferrada a Ourense y la salida hacia Lugo.
+
+Van 71 entregas verificadas. La mediana desde la apertura de la PR es de 23 min 14 s en 59 ciclos de servidor. Entre entregas de datos hubo 42 intervalos con una mediana de 42 min 12 s. Quedan 33 ejes sin correspondencia en 22 grupos de trabajo y 5 ampliaciones de ejes con una parte ya contrastada. La 800 añade 118,465 km comprobados de Quintana-Raneros a Ponferrada. Se han contrastado los trece tramos de la 800 por Astorga y el paso del lazo de Brañuelas en sentidos opuestos.
