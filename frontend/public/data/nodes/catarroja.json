@@ -1,1 +1,0 @@
-{"node": {"id": "catarroja", "name": "Catarroja", "kind": "estacion", "rank": "secundario", "lon": -0.399075, "lat": 39.400008, "adif_code": "64201", "description": null, "details": {}, "line_id": "valencia-xativa-alicante", "km": 7.512, "reference_pk_km": null, "seq": 4}, "date": "2026-12-18", "calls": [], "destinations": []}

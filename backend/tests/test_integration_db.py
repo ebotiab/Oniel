@@ -785,7 +785,7 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
         + 2  # de Aragó a Estació de França, sin duplicar el túnel de Sants
         + (6 + 1)  # la 240 y el enlace por la 276
         + 8  # la de Tarragona a Barcelona por la costa
-        + 20  # la de València a Alicante por Xàtiva
+        + 11  # la de València a Alicante por Xàtiva
         + 27  # la de Madrid a Valladolid por Ávila
         + 21  # la de Palencia a Santander
         + (18 + 5)  # las de Zaragoza a Logroño y de Castejón a Pamplona
@@ -916,7 +916,7 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
     renfe_passes += 1720 + 1165  # la de Barcelona a Portbou con un paso más por tren
     renfe_passes += 249 + 83  # regionales del sur desde Sants hasta Estació de França
     renfe_passes += 209 + 394  # la de Tarragona a Barcelona por la costa
-    renfe_passes += 719 + 4255  # València a Alicante, sin los enlaces de la C2
+    renfe_passes += 739 + 2480  # València a Alicante, sin los enlaces de la C2
     renfe_passes += 2375 + 3164  # la de Madrid a Valladolid, con el acceso compartido en Ávila
     renfe_passes += 372 + 993  # la de Palencia a Santander
     renfe_passes += 413 + 1585  # la de Zaragoza a Logroño
@@ -1139,7 +1139,7 @@ async def test_network_endpoint(client: httpx.AsyncClient) -> None:
         + 2  # de Aragó a Estació de França, sin duplicar el túnel de Sants
         + (6 + 1)  # la 240 y el enlace por la 276
         + 8  # la de Tarragona a Barcelona por la costa
-        + 20  # la de València a Alicante por Xàtiva
+        + 11  # la de València a Alicante por Xàtiva
         + 27  # la de Madrid a Valladolid por Ávila
         + 21  # la de Palencia a Santander
         + (18 + 5)  # las de Zaragoza a Logroño y de Castejón a Pamplona
@@ -1695,7 +1695,7 @@ async def test_segments_carry_their_attributes_with_source_and_date(
         + 2  # de Aragó a Estació de França, sin duplicar el túnel de Sants
         + (6 + 1)  # la 240 y el enlace por la 276
         + 8  # la de Tarragona a Barcelona por la costa
-        + 20  # la de València a Alicante por Xàtiva
+        + 11  # la de València a Alicante por Xàtiva
         + 27  # la de Madrid a Valladolid por Ávila
         + 21  # la de Palencia a Santander
         + (18 + 5)  # las de Zaragoza a Logroño y de Castejón a Pamplona
@@ -3127,6 +3127,33 @@ async def test_closure_of_an_open_segment_warns_when_the_alternative_is_interrup
     assert [i["id"] for i in alt["interruptions"]] == [LAV_CUT]
 
 
+async def test_la_cobertura_excluye_estaciones_retiradas_y_cuenta_una_vez_las_compartidas(
+    dsn: str,
+) -> None:
+    from oniel.db.pool import connect
+    from oniel.repo import cache, network_repo
+
+    async with connect(dsn) as conn:
+        tr = conn.transaction()
+        await tr.start()
+        try:
+            await conn.execute(
+                """INSERT INTO nodes (id, name, kind, lon, lat)
+                   VALUES ('retirada', 'Estación retirada', 'estacion', -1, 40)"""
+            )
+            with cache.isolated_reads():
+                stations = [
+                    n.id for n in await network_repo.fetch_nodes(conn) if n.kind == "estacion"
+                ]
+                assert stations.count("xativa") == 2
+                assert "silla" in stations
+                assert "retirada" not in stations
+                assert await network_repo.fetch_node(conn, "retirada") is None
+                assert (await network_repo.fetch_coverage(conn)).station_count == len(set(stations))
+        finally:
+            await tr.rollback()
+
+
 async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
     r = await client.get("/api/coverage")
     assert r.status_code == 200
@@ -3170,92 +3197,89 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
     # y la de Barcelona a Portbou, 25: de Passeig de Gràcia a Portbou, salvo Girona
     # y la de Tarragona a Barcelona, 6: Vila-seca, Tarragona, Altafulla-Tamarit, Torredembarra,
     # Sant Vicenç de Calders y Vilanova i la Geltrú
-    assert (
-        cov["station_count"]
-        == (
-            6
-            + 22
-            + 2
-            + 2
-            + 5
-            + 7
-            + 4
-            + 6
-            + 1
-            + 3
-            + 2
-            + 11
-            + 7
-            + 1
-            + 3
-            + 1
-            + 5
-            + 32
-            + 2
-            + 2
-            + 5
-            + 1
-            + 8
-            + 7
-            + 14
-            + 15
-            + 2
-            + 3
-            + 25
-            + 6  # la de Tarragona a Barcelona: de Vila-seca a Vilanova i la Geltrú
-            + 18  # la de València a Alicante por Xàtiva: de Alfafar-Benetússer a Universidad de Alicante
-            + 26  # la de Madrid a Valladolid por Ávila: de Madrid-Ramón y Cajal a Viana
-            + 21  # la de Palencia a Santander: de Monzón de Campos a Santander
-            + (18 + 5)  # las de Zaragoza a Logroño y de Castejón a Pamplona
-            + 2  # Llodio y Bilbao-Abando. Orduña solo delimita tramos.
-            + 8  # la de Sevilla a Huelva: de Benacazón a Huelva
-            + 2  # el túnel de Atocha a Chamartín: Recoletos y Nuevos Ministerios
-            + 19  # Vitoria–Irún reutiliza Vitoria
-            + 2  # Almansa y La Encina
-            + 4  # Príncipe Pío, Aravaca, Pozuelo y Las Rozas. Pinar ya estaba en la red
-            + 11  # nueve paradas interiores, Salamanca y La Alamedilla
-            + 8  # de Campillo a Moriscos
-            + 1  # Haro
-            + 3  # Uharte-Arakil, Etxarri-Aranatz y Altsasu-Pueblo
-            + 3  # Tortosa, Campredó y Salou-Port Aventura
-            + 17  # la RL2 ya comparte Lleida-Pirineus
-            + 1  # Estació de França, Sants y Passeig ya estaban en la 270
-            + 19  # entre Lleida y Sant Vicenç y hacia Reus
-            + 23  # de Zaragoza a Reus por Caspe
-            + 5  # Villanueva, Grañén, Sariñena, Monzón y Binéfar
-            + 10  # de Canfranc a Ayerbe
-            + 30  # de María de Huerva a Segorbe-Ciudad
-            + 14  # de Los Negrales a Segovia
-            + 5  # de Torralba a Soria
-            + 9  # de Valladolid Universidad a Villaquirán
-            + 10  # de Grijota a Palanquinos
-            + 1  # Quintana-Raneros
-            + 1  # Avilés
-            + 13  # estaciones de la 800 desde Villavante a Ponferrada
-            + 18  # de Villadepalos a Barra de Miño, sin repetir Monforte
-            + 17  # de Sarria a Elviña, sin repetir Monforte ni A Coruña
-            + 9  # de Betanzos-Cidade a Ferrol, sin repetir Infesta
-            + 17  # el Miño y Tui, sin repetir Ourense ni contar las agujas
-            + 5  # Padrón, Pontecesures, Catoira, Cesantes y Redondela-Picota. Portela cambia de vía.
-            + 4  # A Friela-Maside, O Carballiño, O Irixo y Lalín
-            + 12  # de Nava del Rey a Puebla, sin repetir Medina del Campo ni Zamora
-            + 3  # Arroyo de Malpartida, San Vicente y Valencia de Alcántara
-            + 14  # de Calamonte a Los Rosales, sin repetir Mérida
-            + 11  # de Fregenal a Gibraleón, sin repetir Zafra ni Huelva
-            + 6  # de El Higuerón a Lora del Río, seis estaciones de viajeros
-            + 11  # de Brazatortas-Veredas a Guareña
-            + 6  # Arahal, Marchena, Osuna, Pedrera, Fuente de Piedra y Bobadilla
-            + 3  # El Chorro-Caminito del Rey, Las Mellizas y Álora
-            + 51  # de San Xoán a Ribadeo, sin duplicar Ferrol
-            + 51  # de Vegadeo a Trubia, sin la aguja ni las tres estaciones compartidas
-            + 52  # La Corredoria a Torrelavega Centro
-            + 37  # la referencia de La Cantábrica no es una estación
-            + 48  # La Calzada marca el comienzo de la catenaria
-            + 11  # El Genovés a Alcoi
-            + 15  # Campillos a Algeciras
-            + 32  # de Guadalajara a Grisén, sin repetir Calatayud ni Casetas
-            + 1  # Alcalá de Henares
-        )
+    assert cov["station_count"] == (
+        6
+        + 22
+        + 2
+        + 2
+        + 5
+        + 7
+        + 4
+        + 6
+        + 1
+        + 3
+        + 2
+        + 11
+        + 7
+        + 1
+        + 3
+        + 1
+        + 5
+        + 32
+        + 2
+        + 2
+        + 5
+        + 1
+        + 8
+        + 7
+        + 14
+        + 15
+        + 2
+        + 3
+        + 25
+        + 6  # la de Tarragona a Barcelona: de Vila-seca a Vilanova i la Geltrú
+        + 9  # la de València a Alicante por Xàtiva: de Silla a Universidad de Alicante
+        + 26  # la de Madrid a Valladolid por Ávila: de Madrid-Ramón y Cajal a Viana
+        + 21  # la de Palencia a Santander: de Monzón de Campos a Santander
+        + (18 + 5)  # las de Zaragoza a Logroño y de Castejón a Pamplona
+        + 2  # Llodio y Bilbao-Abando. Orduña solo delimita tramos.
+        + 8  # la de Sevilla a Huelva: de Benacazón a Huelva
+        + 2  # el túnel de Atocha a Chamartín: Recoletos y Nuevos Ministerios
+        + 19  # Vitoria–Irún reutiliza Vitoria
+        + 2  # Almansa y La Encina
+        + 4  # Príncipe Pío, Aravaca, Pozuelo y Las Rozas. Pinar ya estaba en la red
+        + 11  # nueve paradas interiores, Salamanca y La Alamedilla
+        + 8  # de Campillo a Moriscos
+        + 1  # Haro
+        + 3  # Uharte-Arakil, Etxarri-Aranatz y Altsasu-Pueblo
+        + 3  # Tortosa, Campredó y Salou-Port Aventura
+        + 17  # la RL2 ya comparte Lleida-Pirineus
+        + 1  # Estació de França, Sants y Passeig ya estaban en la 270
+        + 19  # entre Lleida y Sant Vicenç y hacia Reus
+        + 23  # de Zaragoza a Reus por Caspe
+        + 5  # Villanueva, Grañén, Sariñena, Monzón y Binéfar
+        + 10  # de Canfranc a Ayerbe
+        + 30  # de María de Huerva a Segorbe-Ciudad
+        + 14  # de Los Negrales a Segovia
+        + 5  # de Torralba a Soria
+        + 9  # de Valladolid Universidad a Villaquirán
+        + 10  # de Grijota a Palanquinos
+        + 1  # Quintana-Raneros
+        + 1  # Avilés
+        + 13  # estaciones de la 800 desde Villavante a Ponferrada
+        + 18  # de Villadepalos a Barra de Miño, sin repetir Monforte
+        + 17  # de Sarria a Elviña, sin repetir Monforte ni A Coruña
+        + 9  # de Betanzos-Cidade a Ferrol, sin repetir Infesta
+        + 17  # el Miño y Tui, sin repetir Ourense ni contar las agujas
+        + 5  # Padrón, Pontecesures, Catoira, Cesantes y Redondela-Picota. Portela cambia de vía.
+        + 4  # A Friela-Maside, O Carballiño, O Irixo y Lalín
+        + 12  # de Nava del Rey a Puebla, sin repetir Medina del Campo ni Zamora
+        + 3  # Arroyo de Malpartida, San Vicente y Valencia de Alcántara
+        + 14  # de Calamonte a Los Rosales, sin repetir Mérida
+        + 11  # de Fregenal a Gibraleón, sin repetir Zafra ni Huelva
+        + 6  # de El Higuerón a Lora del Río, seis estaciones de viajeros
+        + 11  # de Brazatortas-Veredas a Guareña
+        + 6  # Arahal, Marchena, Osuna, Pedrera, Fuente de Piedra y Bobadilla
+        + 3  # El Chorro-Caminito del Rey, Las Mellizas y Álora
+        + 51  # de San Xoán a Ribadeo, sin duplicar Ferrol
+        + 51  # de Vegadeo a Trubia, sin la aguja ni las tres estaciones compartidas
+        + 52  # La Corredoria a Torrelavega Centro
+        + 37  # la referencia de La Cantábrica no es una estación
+        + 48  # La Calzada marca el comienzo de la catenaria
+        + 11  # El Genovés a Alcoi
+        + 15  # Campillos a Algeciras
+        + 32  # de Guadalajara a Grisén, sin repetir Calatayud ni Casetas
+        + 1  # Alcalá de Henares
     )
     # La cifra anterior de referencia incluye veintidós servicios del plan alternativo
     # que eran autobuses o compartían el tramo en tren con otro número el viernes 13.
