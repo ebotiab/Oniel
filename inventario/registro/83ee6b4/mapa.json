@@ -1,0 +1,58 @@
+{
+  "commit": "83ee6b4a5eebd9adadd61bde4cc65237c95f076d",
+  "prueba": "En el visor publicado se tomaron tres muestras seguidas al abrir por separado Ponferrada – Monforte de Lemos y Monforte de Lemos – Ourense. Se cotejó en el índice y en cada ficha la posición del último nodo y la longitud acumulada de 110,079 y 46,142 km respectivamente. En móvil se comprobó también que el valle del Sil ocupa la pantalla a lo ancho al abrirlo y después se alejó un nivel para ver el entorno. En cada una se comprobaron al menos 950 píxeles de la tinta oscura de la vía, distribuidos en al menos 12 franjas horizontales y 5 verticales del lienzo. Los tiempos incluyen la carga del mapa base y la captura de la pantalla en la máquina de prueba.",
+  "equipos": [
+    {
+      "vista": "movil",
+      "ruta": "/linea/ponferrada-monforte",
+      "comprobado": "2026-12-18T01:40:25.708Z",
+      "ancho": 413,
+      "alto": 839,
+      "muestras_ms": [
+        20117,
+        20647,
+        21202
+      ],
+      "errores": 0
+    },
+    {
+      "vista": "movil",
+      "ruta": "/linea/monforte-ourense",
+      "comprobado": "2026-12-18T01:40:42.117Z",
+      "ancho": 413,
+      "alto": 839,
+      "muestras_ms": [
+        10423,
+        12686,
+        16188
+      ],
+      "errores": 0
+    },
+    {
+      "vista": "escritorio",
+      "ruta": "/linea/ponferrada-monforte",
+      "comprobado": "2026-12-18T01:40:59.122Z",
+      "ancho": 1440,
+      "alto": 900,
+      "muestras_ms": [
+        14993,
+        15996,
+        16707
+      ],
+      "errores": 0
+    },
+    {
+      "vista": "escritorio",
+      "ruta": "/linea/monforte-ourense",
+      "comprobado": "2026-12-18T01:41:08.492Z",
+      "ancho": 1440,
+      "alto": 900,
+      "muestras_ms": [
+        7163,
+        8349,
+        9087
+      ],
+      "errores": 0
+    }
+  ]
+}

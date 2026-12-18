@@ -1,0 +1,165 @@
+{
+  "commit": "83ee6b4a5eebd9adadd61bde4cc65237c95f076d",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-18T02:37:52+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-18T01:41:06.538Z",
+    "fin": "2026-12-18T01:41:58.845Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 994,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/ponferrada-monforte",
+        "identificador": "esquema",
+        "t": 2750,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/monforte-ourense",
+        "identificador": "esquema",
+        "t": 1213,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/ponferrada-monforte:freixeiro:a-pobra-do-brollon",
+        "identificador": "lista-servicios",
+        "t": 7294,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/monforte-ourense:canaval:areas",
+        "identificador": "lista-servicios",
+        "t": 5097,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/nodo/a-pobra-do-brollon",
+        "identificador": "lista-destinos",
+        "t": 3010,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/ponferrada/ourense",
+        "identificador": "recorrido",
+        "t": 2113,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/ourense/ponferrada",
+        "identificador": "recorrido",
+        "t": 2128,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/monforte-ourense:canaval:areas/cierre/2026-12-18/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 4607,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 13
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 70
+  },
+  "movil": {
+    "inicio": "2026-12-18T01:41:59.009Z",
+    "fin": "2026-12-18T01:43:02.789Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1627,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/ponferrada-monforte",
+        "identificador": "esquema",
+        "t": 1933,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/monforte-ourense",
+        "identificador": "esquema",
+        "t": 1825,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/ponferrada-monforte:freixeiro:a-pobra-do-brollon",
+        "identificador": "lista-servicios",
+        "t": 5322,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/monforte-ourense:canaval:areas",
+        "identificador": "lista-servicios",
+        "t": 5300,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/nodo/a-pobra-do-brollon",
+        "identificador": "lista-destinos",
+        "t": 5897,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/ponferrada/ourense",
+        "identificador": "recorrido",
+        "t": 1821,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/ourense/ponferrada",
+        "identificador": "recorrido",
+        "t": 2590,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/monforte-ourense:canaval:areas/cierre/2026-12-18/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 6438,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "tiles.openfreemap.org net::ERR_ABORTED": 6
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 54
+  }
+}
