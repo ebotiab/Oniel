@@ -1,0 +1,32 @@
+{
+  "commit": "e5067a4dc4027360f4c3626dbd2b35dc7ab42439",
+  "prueba": "En el visor publicado se tomaron tres muestras seguidas al abrir Betanzos-Infesta – Ferrol. Se cotejó en el índice y en la ficha la posición del último nodo y la longitud acumulada de 42,364 km. Se comprobaron al menos 950 píxeles de la tinta oscura de la vía, distribuidos en al menos 12 franjas horizontales y 5 verticales del lienzo. Los tiempos incluyen la carga del mapa base y la captura de la pantalla en la máquina de prueba.",
+  "equipos": [
+    {
+      "vista": "movil",
+      "ruta": "/linea/betanzos-ferrol",
+      "comprobado": "2026-12-18T03:05:50.587Z",
+      "ancho": 413,
+      "alto": 839,
+      "muestras_ms": [
+        16115,
+        16717,
+        17282
+      ],
+      "errores": 0
+    },
+    {
+      "vista": "escritorio",
+      "ruta": "/linea/betanzos-ferrol",
+      "comprobado": "2026-12-18T03:06:09.181Z",
+      "ancho": 1440,
+      "alto": 900,
+      "muestras_ms": [
+        15710,
+        17240,
+        18041
+      ],
+      "errores": 0
+    }
+  ]
+}

@@ -1,0 +1,136 @@
+{
+  "commit": "e5067a4dc4027360f4c3626dbd2b35dc7ab42439",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-18T04:04:56+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-18T03:08:17.822Z",
+    "fin": "2026-12-18T03:08:56.538Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 2619,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/betanzos-ferrol",
+        "identificador": "esquema",
+        "t": 1877,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/betanzos-ferrol:neda:ferrol",
+        "identificador": "lista-servicios",
+        "t": 5452,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/nodo/ferrol",
+        "identificador": "lista-destinos",
+        "t": 3620,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/ferrol/a-coruna",
+        "identificador": "recorrido",
+        "t": 1106,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/a-coruna/ferrol",
+        "identificador": "recorrido",
+        "t": 1984,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/betanzos-ferrol:neda:ferrol/cierre/2026-12-19/00:05-00:14",
+        "identificador": "sim-resultado",
+        "t": 5243,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "tiles.openfreemap.org net::ERR_ABORTED": 5,
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 3
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 50
+  },
+  "movil": {
+    "inicio": "2026-12-18T03:08:56.615Z",
+    "fin": "2026-12-18T03:09:44.912Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1221,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/betanzos-ferrol",
+        "identificador": "esquema",
+        "t": 1773,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/betanzos-ferrol:neda:ferrol",
+        "identificador": "lista-servicios",
+        "t": 5704,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/nodo/ferrol",
+        "identificador": "lista-destinos",
+        "t": 4416,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/ferrol/a-coruna",
+        "identificador": "recorrido",
+        "t": 1850,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/a-coruna/ferrol",
+        "identificador": "recorrido",
+        "t": 1069,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/betanzos-ferrol:neda:ferrol/cierre/2026-12-19/00:05-00:14",
+        "identificador": "sim-resultado",
+        "t": 6422,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {},
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 49
+  }
+}

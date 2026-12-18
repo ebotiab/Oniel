@@ -1,8 +1,8 @@
 # Tiempo de las entregas y alcance de la previsión
 
-## Corte del 18 de diciembre de 2026 a las 03:18 en Madrid
+## Corte del 18 de diciembre de 2026 a las 04:09 en Madrid
 
-Para el trabajo identificado, si se pueden agrupar las entregas previstas, la estimación provisional es **de 44 a 122 horas naturales**, aproximadamente del **19 al 23 de diciembre** si se mantiene la actividad seguida y se dispone de las fuentes. La confianza es baja. No hay fecha de cierre nacional. Faltan, entre otros datos, horarios reutilizables para Ouigo desde el 13/12. También siguen abiertos el contraste de los regionales autonómicos, los accesos paralelos, los horarios de frontera y la conciliación de la red métrica.
+Para el trabajo identificado, si se pueden agrupar las entregas previstas, la estimación provisional es **de 43 a 119 horas naturales**, aproximadamente del **19 al 23 de diciembre** si se mantiene la actividad seguida y se dispone de las fuentes. La confianza es baja. No hay fecha de cierre nacional. Faltan, entre otros datos, horarios reutilizables para Ouigo desde el 13/12. También siguen abiertos el contraste de los regionales autonómicos, los accesos paralelos, los horarios de frontera y la conciliación de la red métrica.
 
 ### Muestra
 
@@ -12,20 +12,20 @@ Para el trabajo identificado, si se pueden agrupar las entregas previstas, la es
 
 ### Hipótesis de trabajo
 
-Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se cruzan los [ejes sin correspondencia](revision-48/ejes.tsv) y las [familias de recorridos](preparacion-29/familias.tsv). Se comprueba que cada eje pendiente aparezca una sola vez. La suma incluye el proceso de revisión, asignación, preparación, pruebas, CI, despliegue y verificación. Es un intervalo de planificación. No es un intervalo estadístico ni una fecha de cierre garantizada.
+Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se cruzan los [ejes sin correspondencia](revision-49/ejes.tsv) y las [familias de recorridos](preparacion-30/familias.tsv). Se comprueba que cada eje pendiente aparezca una sola vez. La suma incluye el proceso de revisión, asignación, preparación, pruebas, CI, despliegue y verificación. Es un intervalo de planificación. No es un intervalo estadístico ni una fecha de cierre garantizada.
 
 | Trabajo pendiente | Unidades | Minutos por unidad | Base de cálculo |
 |---|---:|---:|---|
 | Ramales y accesos con hasta tres tramos | 5 | 42–135 | Turno de datos y tiempo desde la primera investigación del doble ramal #395 |
-| Corredores con 4 a 20 tramos | 9 | 55–135 | Intervalo con repetición de CI de #389 y preparación completa de #395 |
+| Corredores con 4 a 20 tramos | 8 | 55–135 | Intervalo con repetición de CI de #389 y preparación completa de #395 |
 | Más de 20 tramos, otros gestores, fronteras, cambios de ancho o geometría pendiente | 8 | 100–270 | Desde #343 hasta dos trabajos con el tiempo total de #395 |
 | Prolongaciones de corredores con parte ya cargada | 5 | 100–270 | Comprobación de enlaces, estaciones y patrones en tramos extensos |
-| Revisiones de lo publicado, por zonas | 5 | 42–132 | Mediana de los 44 últimos intervalos de datos y tiempo de #366 sin solapar |
+| Revisiones de lo publicado, por zonas | 5 | 42–132 | Mediana de los 45 últimos intervalos de datos y tiempo de #366 sin solapar |
 | Calendarios, desvíos y reaperturas | 2 | 42–132 | #348 y #396 |
 | Contraste y carga autonómica adicional | 3 | 100–270 | #367, #375 y #376 |
 | Auditoría final y repetición del contraste | 1 | 73–132 | Prueba del conjunto y comprobación de producción |
 
-En total son 2.672–7.266 minutos. El cálculo anterior descontaba únicamente las pruebas y la espera hasta el despliegue. Ahora se cuentan trabajos completos por familia y se mide la cadencia con preparación simultánea. No se vuelve a descontar el tiempo de CI, las pruebas o el ahorro del exportador. La parte baja exige una preparación adelantada y que los recorridos afines puedan compartir controles. Para los casos complejos sin muestra nueva se mantiene un mínimo de 100 minutos. En el extremo alto se reservan dos ciclos completos y puede ser necesario dividir algún grupo. Si aparecen servicios, discrepancias o accesos nuevos se recalculará su efecto.
+En total son 2.617–7.131 minutos. El cálculo anterior descontaba únicamente las pruebas y la espera hasta el despliegue. Ahora se cuentan trabajos completos por familia y se mide la cadencia con preparación simultánea. No se vuelve a descontar el tiempo de CI, las pruebas o el ahorro del exportador. La parte baja exige una preparación adelantada y que los recorridos afines puedan compartir controles. Para los casos complejos sin muestra nueva se mantiene un mínimo de 100 minutos. En el extremo alto se reservan dos ciclos completos y puede ser necesario dividir algún grupo. Si aparecen servicios, discrepancias o accesos nuevos se recalculará su efecto.
 
 ### Entregas compartidas
 
@@ -350,3 +350,9 @@ Van 72 entregas verificadas. La mediana desde la apertura de la PR es de 23 min 
 Desde las 00:08:44 hasta la [verificación en el visor](cf289ec/visor.json) a las 03:18:18 transcurrieron 189 min 34 s. El turno de datos empezó a las 02:43:02 y duró 35 min 16 s. La [PR #511](https://github.com/ebotiab/Oniel/pull/511) se abrió a las 02:51:40 y se fusionó a las 03:03:18. El [CI](https://github.com/ebotiab/Oniel/actions/runs/50204655883) y la fusión llevaron 11 min 38 s. El despliegue y su verificación ocuparon 15 min 00 s. En paralelo se estudió el ramal de Ferrol y la actualización de Renfe del día 18.
 
 Van 73 entregas verificadas. La mediana desde la apertura de la PR es de 23 min 14 s en 61 ciclos de servidor. Entre entregas de datos hubo 44 intervalos con una mediana de 42 min 02 s. Quedan 32 ejes sin correspondencia en 22 grupos de trabajo y 5 ampliaciones de ejes con una parte ya contrastada. La vía hasta A Coruña añade 187,768 km. El inventario descuenta en A Coruña 229 m de referencia que rebasan las dos toperas. Se han contrastado las circulaciones por Sarria y Lugo, los trenes sin parada entre Betanzos-Infesta y A Coruña y las inversiones de marcha en A Coruña.
+
+### De Betanzos-Infesta a Ferrol
+
+Desde las 00:28:17 hasta la [verificación en el visor](e5067a4/visor.json) a las 04:09:44 transcurrieron 221 min 27 s. El turno de datos empezó a las 03:18:18 y duró 51 min 26 s. La [PR #512](https://github.com/ebotiab/Oniel/pull/512) se abrió a las 03:30:16 y se fusionó a las 03:54:44. El [CI](https://github.com/ebotiab/Oniel/actions/runs/50211786450) y la fusión llevaron 24 min 28 s. El despliegue y su verificación ocuparon 15 min 00 s. En paralelo se cotejaron los originales de los horarios y los planes de transporte del Miño.
+
+Van 74 entregas verificadas. La mediana desde la apertura de la PR es de 23 min 18 s en 62 ciclos de servidor. Entre entregas de datos hubo 45 intervalos con una mediana de 42 min 11 s. Quedan 31 ejes sin correspondencia en 21 grupos de trabajo y 5 ampliaciones de ejes con una parte ya contrastada. La 804 añade 42,451 km. Se descuentan del inventario los 370 m iniciales que comparte con la 800. El trazado distingue el paso dos veces por la aguja y el cambio de sentido de los regionales de A Coruña en Betanzos-Infesta. Se comprueba también la llegada del 12692 después de medianoche.
