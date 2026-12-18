@@ -31,7 +31,8 @@ interface Props {
    */
   memoria?: string
   testId?: string
-  children: ReactNode
+  /** Con una función se prepara el contenido solo al desplegarlo. */
+  children: ReactNode | (() => ReactNode)
 }
 
 /**
@@ -52,7 +53,7 @@ export function Plegable({ rotulo = 'Más detalle', memoria = 'detalle', testId 
       }}
     >
       <summary>{rotulo}</summary>
-      <div className="plegable-contenido">{children}</div>
+      <div className="plegable-contenido">{typeof children === 'function' ? (abierto ? children() : null) : children}</div>
     </details>
   )
 }
