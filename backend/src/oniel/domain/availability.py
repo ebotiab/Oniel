@@ -100,9 +100,9 @@ class Availability:
         )
 
 
-# El fichero nacional anuncia el viaje combinado de Lleida en las cinco ediciones.
+# El fichero nacional anuncia el viaje combinado de Lleida en las seis ediciones.
 # Desde el 28/07/2026 se cambia al autobús en Les Borges y al tren en La Plana.
-# El horario del 17/12 incorpora solo el 15 de enero a las lanzaderas 33500 a 33509.
+# Los horarios del 17 y el 18/12 incorporan solo el 15 de enero a las lanzaderas 33500 a 33509.
 # Las fechas se contrastan contra el ZIP en test_valls_reus. Una edición nueva
 # necesita su propio cotejo, igual que los recortes de los viajes combinados.
 _VALLS = "lleida-valls-sant-vicenc"
@@ -116,7 +116,8 @@ _LANZADERAS = {
 }
 _ENLACES = {"lleida-pirineus", _VALLS}
 _EDICIONES = {
-    f"renfe-gtfs-av-ld-md-2026-{day}" for day in ("11-08", "11-12", "11-17", "12-16", "12-17")
+    f"renfe-gtfs-av-ld-md-2026-{day}"
+    for day in ("11-08", "11-12", "11-17", "12-16", "12-17", "12-18")
 }
 
 
@@ -179,6 +180,7 @@ def _sin_regionales_zaragoza(dataset_id: str, day: dt.date) -> bool:
     return day >= dt.date(2027, 1, 7) and dataset_id in {
         "renfe-gtfs-av-ld-md-2026-12-16",
         "renfe-gtfs-av-ld-md-2026-12-17",
+        "renfe-gtfs-av-ld-md-2026-12-18",
     }
 
 
@@ -198,7 +200,10 @@ def _faltan_regionales_de_zaragoza(dataset: DatasetOut, day: dt.date, location: 
 
 
 def _sin_lanzaderas(dataset_id: str, retrieved: dt.date, day: dt.date) -> bool:
-    if dataset_id == "renfe-gtfs-av-ld-md-2026-12-17" and day == dt.date(2027, 1, 15):
+    if day == dt.date(2027, 1, 15) and dataset_id in {
+        "renfe-gtfs-av-ld-md-2026-12-17",
+        "renfe-gtfs-av-ld-md-2026-12-18",
+    }:
         return False
     return dataset_id in _EDICIONES and not (
         retrieved >= dt.date(2026, 12, 16)

@@ -265,13 +265,13 @@ def test_lleida_stops_leave_by_reus_or_by_valls(spec: NetworkSpec) -> None:
     diversion, rule = spec.route_overrides
     assert diversion.consecutive_stop_ids == ["71600", SANTS_STOP]
     assert diversion.to_stop_id == "71600"
-    # Las dos ediciones identifican los mismos ocho trenes con días de origen
+    # Las tres ediciones identifican los mismos ocho trenes con días de origen
     # distintos. El 18096 de la primera lleva la parada adicional desde el 16.
     numbers = {"15032", "15035", "17050", "17056", "17501", "17505", "18093", "18096"}
-    days = ("2026-12-15", "2026-12-16")
+    days = ("2026-12-15", "2026-12-16", "2026-12-17")
     expected = {f"{n}1{day}" for n in numbers for day in days}
     expected.add("1809612026-12-15@2026-12-16")
-    assert diversion.trip_ids and len(diversion.trip_ids) == len(expected) == 17
+    assert diversion.trip_ids and len(diversion.trip_ids) == len(expected) == 25
     assert set(diversion.trip_ids) == expected
     assert rule.consecutive_stop_ids == [RODA_DE_MAR, "71600"]
     assert rule.stop_mappings[LLEIDA].exits == [SANT_VICENC]

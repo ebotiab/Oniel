@@ -85,9 +85,11 @@ test('los tramos conservan sus recuentos del 18 de diciembre y los del 15 de ene
     ['baipas-zaragoza:bif-moncasi:bif-canal-imperial', 19, 11, 15, 11],
     ['lav-madrid-barcelona:bif-moncasi:bif-cambiador-zaragoza', 50, 19, 49, 19],
     ['lav-madrid-barcelona:calatayud:cambiador-plasencia-de-jalon', 81, 30, 76, 30],
-    ['lav-madrid-sevilla:adamuz:cordoba', 68, 28, 93, 28],
-    ['lav-madrid-sevilla:bif-yeles:bif-la-sagra', 120, 28, 145, 28],
-    ['lav-madrid-sevilla:cordoba:bif-malaga', 90, 28, 115, 28],
+    // El fichero del 18 retira catorce circulaciones del 15 de enero
+    // entre Madrid y Andalucía. Se conservan los dos días de comparación.
+    ['lav-madrid-sevilla:adamuz:cordoba', 68, 28, 79, 28],
+    ['lav-madrid-sevilla:bif-yeles:bif-la-sagra', 120, 28, 131, 28],
+    ['lav-madrid-sevilla:cordoba:bif-malaga', 90, 28, 101, 28],
   ] as const
   for (const [id, renfeDic, iryoDic, renfeEne, iryoEne] of tramos) {
     for (const [date, renfe, iryo] of [['2026-12-18', renfeDic, iryoDic], ['2027-01-15', renfeEne, iryoEne]] as const) {
