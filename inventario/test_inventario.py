@@ -389,6 +389,7 @@ class Infraestructura(unittest.TestCase):
                 "92102",
                 "B4043",
                 "14114",
+                *"23005 23009 23010 23011 23000 23001".split(),
             }
         )
         cls.axes = corridors(cls.network)
@@ -499,10 +500,55 @@ class Infraestructura(unittest.TestCase):
         ]
         self.assertEqual(
             [s.part.section.key for s in celta],
-            ["068120010", "068100070", "068100060", "068160010", "068140020", "068140025"],
+            [
+                "068120010",
+                "068100070",
+                "068100060",
+                "068100060",
+                "068160010",
+                "068140020",
+                "068140025",
+            ],
         )
         self.assertNotIn("22200", [s.origin for s in celta])
         self.assertEqual(sum(s.part.length for s in celta[-3:]), 988 + 1942 + 2700)
+
+    def test_desde_redondela_comparten_la_aguja_el_mino_y_la_824(self):
+        mino = self.axes["810-mino"].cut("22300", "A2220")
+        arcade = self.axes["824"].cut("22300", "B2300")
+        self.assertEqual(arcade[0].part, mino[0].part)
+        self.assertEqual((arcade[0].destination, arcade[0].part.length), ("aguja-824", 334))
+        self.assertEqual(sum(s.part.length for s in arcade[1:]), 1648 + 5800)
+        self.assertEqual(sum(s.part.length for s in mino), 24230)
+        self.assertEqual(
+            {s.part.key for s in arcade} & {s.part.key for s in mino}, {mino[0].part.key}
+        )
+        self.assertEqual(
+            self.axes["824"].cut("B2300", "31400"), self.axes["850"].cut("B2300", "31400")
+        )
+
+    def test_portela_y_padron_distinguen_tres_itinerarios_en_ambos_sentidos(self):
+        for salida in ("22308", "08223"):
+            for llamadas, portela, padron in (
+                (("23005", "23009", "23010", "23011"), True, True),
+                (("23009", "23010", "23011"), False, True),
+                ((), False, False),
+            ):
+                viaje = (salida, "23004", *llamadas, "31400")
+                ida, vuelta = [
+                    itinerary(self.axes, self.rules, "MD", seq, "renfe")[0]
+                    for seq in (viaje, viaje[::-1])
+                ]
+                self.assertTrue(ida, viaje)
+                self.assertEqual(tuple(s.reverse() for s in ida[::-1]), vuelta)
+                claves = {s.part.section.key for s in ida}
+                self.assertEqual("068240004" in claves, salida == "22308")
+                self.assertEqual("068500020" in claves, salida == "08223")
+                self.assertEqual("068280003" in claves, portela)
+                self.assertEqual("068240027" in claves, not portela)
+                self.assertEqual("068180020" in claves, padron)
+                self.assertEqual("068240042" in claves, not padron)
+                self.assertEqual(len({s.part.key for s in ida}), len(ida))
 
     def test_el_mino_termina_el_tren_en_guillarei_en_ambos_sentidos(self):
         paradas = ("20200", "20300", "22100", "22102", "22200")
@@ -658,6 +704,7 @@ class Infraestructura(unittest.TestCase):
             ("610", "65200", "A7080", "MD"),
             ("200-centro", "17000", "70101", "MD"),
             ("200-este", "70101", "70800", "MD"),
+            ("810-mino", "22200", "aguja-824", "MD"),
         ]:
             self.assertEqual(
                 {p for k, p, g in held if k == axis and g == group},

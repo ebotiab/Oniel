@@ -58,7 +58,7 @@ I001	AV	Límite Adif – frontera del Pertús	04313 I001 LFP-frontera	renfe sncf
 818	MD	Vilagarcía de Arousa – Padrón – A Angueira	23008 818 B2302	renfe
 820	MD	Medina del Campo – Zamora – Puebla de Sanabria	10500 820 B3019 982 B3021 822 31200	renfe
 822-ant	MD	Ourense – O Carballiño – Santiago	22100 822 31400	renfe
-824	MD	Redondela – Pontevedra – Vilagarcía – Santiago	22300 824 31400	renfe
+824	MD	Redondela – Pontevedra – Vilagarcía – Santiago	22300 810 aguja-824 824 31400	renfe
 828	MD	San Amaro – Portela – Faxil	B2301 828 23015	renfe
 740	MD	Ferrol – Ribadeo – Pravia	21010 740 05325	renfe
 762	MD	Pravia – Trubia – Oviedo	05325 762 05311 760 15211	renfe

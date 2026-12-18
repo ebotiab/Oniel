@@ -22,6 +22,7 @@ from shapely import LineString, Point
 from shapely.ops import substring
 
 from accesos import cadiz_stop, city_stop
+from atlantico import redondela
 from cerrato import BURGOS, RAMAL, SOTO, approach
 from horarios import ROOT, rows
 from leon import VILECHA, junctions
@@ -245,6 +246,16 @@ class Network:
         self.names[aguja] = "Aguja de Betanzos"
         self.points[aguja] = pos
         via["068000180"][aguja] = pos
+        red = "aguja-824"
+        pos, shared824 = redondela(
+            checked_path(records, "osm-variantes-atlantico", base),
+            project(lines["068100060"]),
+            project(lines["068240004"]),
+            TO_GRID,
+        )
+        self.names[red] = "Aguja de entrada a Redondela"
+        self.points[red] = pos
+        via["068100060"][red] = pos
         for key, r in lines.items():
             p = r["properties"]
             a, b = p["DEPORIGEN"], p["DEPDESTINO"]
@@ -275,6 +286,12 @@ class Network:
                 common_metres = round(p["LONGITUD"] * shared804 / path.length)
                 path = substring(path, shared804, path.length)
                 a = aguja
+            if key == "068240004":
+                if (a, b) != ("22300", "B2230"):
+                    raise ValueError("Revisar las vías que llegan a Redondela")
+                common_metres = round(p["LONGITUD"] * shared824 / path.length)
+                path = substring(path, shared824, path.length)
+                a = red
             if key == "061840010":
                 if (a, b) != ("08205", "B1507"):
                     raise ValueError("Revisar el acceso de Vilecha")
@@ -312,7 +329,7 @@ class Network:
                 path,
                 p["COD_TIPO_R"],
             )
-            if key in {"061440010", "068040010"}:
+            if key in {"061440010", "068040010", "068240004"}:
                 section = replace(section, length=section.length - common_metres)
             if key == "111700010":
                 # Solo la plataforma entre las dos agujas. V68 sigue al este

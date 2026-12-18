@@ -3912,5 +3912,17 @@
     "licencia": "Solo consulta. Sin redistribuir el documento.",
     "archivo": "originales/consulta_mino_2026-12-18.json",
     "sha256": "772f14bb73e2ed6d1b3a619554fdfa442341e17b017d3f3455c4a6570fa32178"
+  },
+  "osm-variantes-atlantico": {
+    "autor": "© OpenStreetMap contributors",
+    "licencia": "ODbL 1.0",
+    "condiciones": "https://www.openstreetmap.org/copyright",
+    "ficha": "https://www.openstreetmap.org/node/1452260209",
+    "uso": "Agujas del Eje Atlántico y entrada a Redondela. Extracto de vías con etiqueta railway=rail entre Padrón y Vigo. Base del 18 de noviembre a las 09:19:06 UTC, revisada el 18 de diciembre.",
+    "origen": "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+    "consulta": "2026-11-18",
+    "sha256_descarga": "e3d8d066b9c2cab4afb6a998f4d60724fa30a082ed53559568b2d28415dd0f6f",
+    "sha256": "e3d8d066b9c2cab4afb6a998f4d60724fa30a082ed53559568b2d28415dd0f6f",
+    "archivo": "originales/osm-variantes-atlantico_2026-11-18.json.gz"
   }
 }
