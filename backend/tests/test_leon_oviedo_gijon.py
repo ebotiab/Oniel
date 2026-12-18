@@ -125,7 +125,7 @@ def test_nodes_stations_and_junctions(line: BuiltNetwork) -> None:
         "mieres-puente": MIERES,
         "llamaquique": "15218",
         "oviedo": OVIEDO,
-        "villabona-de-asturias": None,
+        "villabona-de-asturias": "15301",
         "calzada-de-asturias": "15401",
         "gijon-sanz-crespo": GIJON,
     }
@@ -140,10 +140,9 @@ def test_nodes_stations_and_junctions(line: BuiltNetwork) -> None:
         "llamaquique",
         "calzada-de-asturias",
     }
-    # el puerto de Pajares y el ramal de Avilés quedan a trazos
+    # El ramal de Avilés ya tiene trazado. El puerto de Pajares sigue a trazos.
     assert {c.id: c.node_id for c in line.spec.connections} == {
         "conv-rampa-de-pajares": "bif-pajares",
-        "conv-villabona-san-juan-de-nieva": "villabona-de-asturias",
     }
     assert all(n.offset_m < 100 for n in line.nodes)
 
@@ -192,11 +191,15 @@ def test_it_starts_at_the_station_the_high_speed_line_ends_at(line: BuiltNetwork
                 ("lav-valladolid-leon", "valladolid-campo-grande"),
                 *hacia_asturias,
             ]
-    # Avilés no es un nodo de esta línea: sigue como salida sin camino
-    assert (
-        south.stop_mappings[AVILES].exits == ["aguja-cambiador-vilecha"]
-        and not south.stop_mappings[AVILES].via
-    )
+    # Los trenes de Avilés cambian de ancho en Vilecha y dejan la 130 en Villabona.
+    assert south.stop_mappings[AVILES].exits == ["aguja-cambiador-vilecha"] and [
+        (q.line, q.node) for q in south.stop_mappings[AVILES].via
+    ] == [
+        ("enlace-cambiador-vilecha", "aguja-cambiador-vilecha"),
+        ("palencia-leon", "aguja-iberica-vilecha"),
+        ("leon-oviedo-gijon", "leon"),
+        ("villabona-aviles", "villabona-de-asturias"),
+    ]
 
 
 def test_kilometre_points_restart_at_the_variant_and_at_pola_de_lena(line: BuiltNetwork) -> None:

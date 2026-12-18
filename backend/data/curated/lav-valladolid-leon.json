@@ -702,6 +702,24 @@
     "16403": {
       "exits": [
         "aguja-cambiador-vilecha"
+      ],
+      "via": [
+        {
+          "line": "enlace-cambiador-vilecha",
+          "node": "aguja-cambiador-vilecha"
+        },
+        {
+          "line": "palencia-leon",
+          "node": "aguja-iberica-vilecha"
+        },
+        {
+          "line": "leon-oviedo-gijon",
+          "node": "leon"
+        },
+        {
+          "line": "villabona-aviles",
+          "node": "villabona-de-asturias"
+        }
       ]
     },
     "20005": {

@@ -120,6 +120,7 @@ class Settings(BaseSettings):
         "enlace-cambiador-vilecha",
         "enlace-cambiador-clasificacion",
         "enlace-quintana-raneros",
+        "villabona-aviles",
     ]
 
 
