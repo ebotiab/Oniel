@@ -1,0 +1,788 @@
+{
+  "commit": "a9c57884a42413b3db7130ab7e344cb49653327a",
+  "consultado": "2026-12-18T08:59:39.796Z",
+  "dias": [
+    {
+      "date": "2026-12-16",
+      "par": [
+        [
+          "17028",
+          true
+        ],
+        [
+          "17029",
+          false
+        ]
+      ],
+      "cuenta": [
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "par": [],
+      "cuenta": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "par": [
+        [
+          "17028",
+          true
+        ],
+        [
+          "17029",
+          false
+        ]
+      ],
+      "cuenta": [
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "date": "2026-12-19",
+      "par": [],
+      "cuenta": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "date": "2026-12-20",
+      "par": [
+        [
+          "17028",
+          true
+        ],
+        [
+          "17029",
+          false
+        ]
+      ],
+      "cuenta": [
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "date": "2026-12-21",
+      "par": [],
+      "cuenta": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "par": [],
+      "cuenta": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "par": [
+        [
+          "17028",
+          true
+        ],
+        [
+          "17029",
+          false
+        ]
+      ],
+      "cuenta": [
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "par": [],
+      "cuenta": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "par": [
+        [
+          "17028",
+          true
+        ],
+        [
+          "17029",
+          false
+        ]
+      ],
+      "cuenta": [
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "par": [],
+      "cuenta": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "date": "2026-12-27",
+      "par": [
+        [
+          "17028",
+          true
+        ],
+        [
+          "17029",
+          false
+        ]
+      ],
+      "cuenta": [
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "date": "2026-12-28",
+      "par": [],
+      "cuenta": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "par": [],
+      "cuenta": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "date": "2026-12-30",
+      "par": [
+        [
+          "17028",
+          true
+        ],
+        [
+          "17029",
+          false
+        ]
+      ],
+      "cuenta": [
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "par": [],
+      "cuenta": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "date": "2027-01-01",
+      "par": [
+        [
+          "17028",
+          true
+        ],
+        [
+          "17029",
+          false
+        ]
+      ],
+      "cuenta": [
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "date": "2027-01-02",
+      "par": [],
+      "cuenta": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "date": "2027-01-03",
+      "par": [
+        [
+          "17028",
+          true
+        ],
+        [
+          "17029",
+          false
+        ]
+      ],
+      "cuenta": [
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "date": "2027-01-04",
+      "par": [],
+      "cuenta": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "date": "2027-01-05",
+      "par": [],
+      "cuenta": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "date": "2027-01-06",
+      "par": [
+        [
+          "17028",
+          true
+        ],
+        [
+          "17029",
+          false
+        ]
+      ],
+      "cuenta": [
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "date": "2027-01-07",
+      "par": [],
+      "cuenta": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "date": "2027-01-08",
+      "par": [
+        [
+          "17028",
+          true
+        ],
+        [
+          "17029",
+          false
+        ]
+      ],
+      "cuenta": [
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "date": "2027-01-09",
+      "par": [],
+      "cuenta": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "date": "2027-01-10",
+      "par": [
+        [
+          "17028",
+          true
+        ],
+        [
+          "17029",
+          false
+        ]
+      ],
+      "cuenta": [
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "date": "2027-01-11",
+      "par": [],
+      "cuenta": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "date": "2027-01-12",
+      "par": [],
+      "cuenta": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "date": "2027-01-13",
+      "par": [
+        [
+          "17028",
+          true
+        ],
+        [
+          "17029",
+          false
+        ]
+      ],
+      "cuenta": [
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "date": "2027-01-14",
+      "par": [],
+      "cuenta": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "date": "2027-01-15",
+      "par": [
+        [
+          "17028",
+          true
+        ],
+        [
+          "17029",
+          false
+        ]
+      ],
+      "cuenta": [
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "date": "2027-01-16",
+      "par": [],
+      "cuenta": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "date": "2027-01-17",
+      "par": [
+        [
+          "17028",
+          true
+        ],
+        [
+          "17029",
+          false
+        ]
+      ],
+      "cuenta": [
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "date": "2027-01-18",
+      "par": [],
+      "cuenta": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "date": "2027-01-19",
+      "par": [],
+      "cuenta": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "date": "2027-01-20",
+      "par": [
+        [
+          "17028",
+          true
+        ],
+        [
+          "17029",
+          false
+        ]
+      ],
+      "cuenta": [
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "date": "2027-01-21",
+      "par": [],
+      "cuenta": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "date": "2027-01-22",
+      "par": [
+        [
+          "17028",
+          true
+        ],
+        [
+          "17029",
+          false
+        ]
+      ],
+      "cuenta": [
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "date": "2027-01-23",
+      "par": [],
+      "cuenta": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "date": "2027-01-24",
+      "par": [
+        [
+          "17028",
+          true
+        ],
+        [
+          "17029",
+          false
+        ]
+      ],
+      "cuenta": [
+        2,
+        2,
+        2,
+        2
+      ]
+    }
+  ],
+  "cierres": [
+    {
+      "segment_id": "caceres-valencia-de-alcantara:caceres:fin-catenaria-caceres",
+      "date": "2026-12-18",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [
+        "17028",
+        "17029"
+      ]
+    },
+    {
+      "segment_id": "caceres-valencia-de-alcantara:fin-catenaria-caceres:arroyo-de-malpartida",
+      "date": "2026-12-18",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [
+        "17028",
+        "17029"
+      ]
+    },
+    {
+      "segment_id": "caceres-valencia-de-alcantara:arroyo-de-malpartida:san-vicente-de-alcantara",
+      "date": "2026-12-18",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [
+        "17028",
+        "17029"
+      ]
+    },
+    {
+      "segment_id": "caceres-valencia-de-alcantara:san-vicente-de-alcantara:valencia-de-alcantara",
+      "date": "2026-12-18",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [
+        "17028",
+        "17029"
+      ]
+    },
+    {
+      "segment_id": "caceres-valencia-de-alcantara:arroyo-de-malpartida:san-vicente-de-alcantara",
+      "date": "2026-12-19",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": []
+    },
+    {
+      "segment_id": "caceres-valencia-de-alcantara:arroyo-de-malpartida:san-vicente-de-alcantara",
+      "date": "2026-12-25",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [
+        "17028",
+        "17029"
+      ]
+    },
+    {
+      "segment_id": "caceres-valencia-de-alcantara:san-vicente-de-alcantara:valencia-de-alcantara",
+      "date": "2027-01-01",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [
+        "17028",
+        "17029"
+      ]
+    },
+    {
+      "segment_id": "caceres-valencia-de-alcantara:caceres:fin-catenaria-caceres",
+      "date": "2027-01-24",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [
+        "17028",
+        "17029"
+      ]
+    }
+  ],
+  "rutas": [
+    {
+      "from": "caceres",
+      "to": "valencia-de-alcantara",
+      "km": 87.5,
+      "nodos": [
+        "caceres",
+        "fin-catenaria-caceres",
+        "arroyo-de-malpartida",
+        "san-vicente-de-alcantara",
+        "valencia-de-alcantara"
+      ]
+    },
+    {
+      "from": "valencia-de-alcantara",
+      "to": "caceres",
+      "km": 87.5,
+      "nodos": [
+        "valencia-de-alcantara",
+        "san-vicente-de-alcantara",
+        "arroyo-de-malpartida",
+        "fin-catenaria-caceres",
+        "caceres"
+      ]
+    },
+    {
+      "from": "caceres",
+      "to": "arroyo-de-malpartida",
+      "km": 15.9,
+      "nodos": [
+        "caceres",
+        "fin-catenaria-caceres",
+        "arroyo-de-malpartida"
+      ]
+    },
+    {
+      "from": "arroyo-de-malpartida",
+      "to": "caceres",
+      "km": 15.9,
+      "nodos": [
+        "arroyo-de-malpartida",
+        "fin-catenaria-caceres",
+        "caceres"
+      ]
+    },
+    {
+      "from": "caceres",
+      "to": "san-vicente-de-alcantara",
+      "km": 75.3,
+      "nodos": [
+        "caceres",
+        "fin-catenaria-caceres",
+        "arroyo-de-malpartida",
+        "san-vicente-de-alcantara"
+      ]
+    },
+    {
+      "from": "san-vicente-de-alcantara",
+      "to": "caceres",
+      "km": 75.3,
+      "nodos": [
+        "san-vicente-de-alcantara",
+        "arroyo-de-malpartida",
+        "fin-catenaria-caceres",
+        "caceres"
+      ]
+    },
+    {
+      "from": "arroyo-de-malpartida",
+      "to": "valencia-de-alcantara",
+      "km": 71.5,
+      "nodos": [
+        "arroyo-de-malpartida",
+        "san-vicente-de-alcantara",
+        "valencia-de-alcantara"
+      ]
+    },
+    {
+      "from": "valencia-de-alcantara",
+      "to": "arroyo-de-malpartida",
+      "km": 71.5,
+      "nodos": [
+        "valencia-de-alcantara",
+        "san-vicente-de-alcantara",
+        "arroyo-de-malpartida"
+      ]
+    },
+    {
+      "from": "arroyo-de-malpartida",
+      "to": "san-vicente-de-alcantara",
+      "km": 59.4,
+      "nodos": [
+        "arroyo-de-malpartida",
+        "san-vicente-de-alcantara"
+      ]
+    },
+    {
+      "from": "san-vicente-de-alcantara",
+      "to": "arroyo-de-malpartida",
+      "km": 59.4,
+      "nodos": [
+        "san-vicente-de-alcantara",
+        "arroyo-de-malpartida"
+      ]
+    },
+    {
+      "from": "san-vicente-de-alcantara",
+      "to": "valencia-de-alcantara",
+      "km": 12.2,
+      "nodos": [
+        "san-vicente-de-alcantara",
+        "valencia-de-alcantara"
+      ]
+    },
+    {
+      "from": "valencia-de-alcantara",
+      "to": "san-vicente-de-alcantara",
+      "km": 12.2,
+      "nodos": [
+        "valencia-de-alcantara",
+        "san-vicente-de-alcantara"
+      ]
+    }
+  ],
+  "destinos": {
+    "arroyo-de-malpartida": [
+      "caceres",
+      "san-vicente-de-alcantara",
+      "valencia-de-alcantara"
+    ],
+    "san-vicente-de-alcantara": [
+      "arroyo-de-malpartida",
+      "caceres",
+      "valencia-de-alcantara"
+    ],
+    "valencia-de-alcantara": [
+      "arroyo-de-malpartida",
+      "caceres",
+      "san-vicente-de-alcantara"
+    ]
+  }
+}

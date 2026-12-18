@@ -1,0 +1,165 @@
+{
+  "commit": "a9c57884a42413b3db7130ab7e344cb49653327a",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-18T09:58:15+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-18T08:59:39.984Z",
+    "fin": "2026-12-18T09:01:01.745Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 914,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/caceres-valencia-de-alcantara",
+        "identificador": "esquema",
+        "t": 2098,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/caceres-valencia-de-alcantara:caceres:fin-catenaria-caceres",
+        "identificador": "lista-servicios",
+        "t": 7658,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/caceres-valencia-de-alcantara:arroyo-de-malpartida:san-vicente-de-alcantara",
+        "identificador": "lista-servicios",
+        "t": 7876,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/caceres-valencia-de-alcantara:san-vicente-de-alcantara:valencia-de-alcantara",
+        "identificador": "lista-servicios",
+        "t": 4073,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/nodo/arroyo-de-malpartida",
+        "identificador": "lista-destinos",
+        "t": 5590,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/caceres/valencia-de-alcantara",
+        "identificador": "recorrido",
+        "t": 8715,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/valencia-de-alcantara/caceres",
+        "identificador": "recorrido",
+        "t": 3590,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/caceres-valencia-de-alcantara:arroyo-de-malpartida:san-vicente-de-alcantara/cierre/2026-12-25/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 6462,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "tiles.openfreemap.org net::ERR_ABORTED": 4
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 62
+  },
+  "movil": {
+    "inicio": "2026-12-18T09:01:01.833Z",
+    "fin": "2026-12-18T09:01:52.033Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1151,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/caceres-valencia-de-alcantara",
+        "identificador": "esquema",
+        "t": 2230,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/caceres-valencia-de-alcantara:caceres:fin-catenaria-caceres",
+        "identificador": "lista-servicios",
+        "t": 4306,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/caceres-valencia-de-alcantara:arroyo-de-malpartida:san-vicente-de-alcantara",
+        "identificador": "lista-servicios",
+        "t": 6195,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/caceres-valencia-de-alcantara:san-vicente-de-alcantara:valencia-de-alcantara",
+        "identificador": "lista-servicios",
+        "t": 4059,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/nodo/arroyo-de-malpartida",
+        "identificador": "lista-destinos",
+        "t": 4472,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/caceres/valencia-de-alcantara",
+        "identificador": "recorrido",
+        "t": 4498,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/valencia-de-alcantara/caceres",
+        "identificador": "recorrido",
+        "t": 2952,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/caceres-valencia-de-alcantara:arroyo-de-malpartida:san-vicente-de-alcantara/cierre/2026-12-25/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 4314,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "tiles.openfreemap.org net::ERR_ABORTED": 2
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 54
+  }
+}
