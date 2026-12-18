@@ -55,7 +55,13 @@ SELECT json_build_object(
         WHERE (dataset_id, service_id) = (d.id, s.id)
     ),
     'pasos', (
+        -- La exportación normal conserva la terna original para el contraste
+        -- de recorridos. La auditoría temporal añade ambos extremos en segundos.
+\if :{?con_horas}
+        SELECT json_agg(json_build_array(segment_id, km_increasing, kind, enter_s, exit_s)
+\else
         SELECT json_agg(json_build_array(segment_id, km_increasing, kind)
+\endif
                         ORDER BY enter_s, exit_s, segment_id)
         FROM pasos
         WHERE (dataset_id, service_id) = (d.id, s.id)

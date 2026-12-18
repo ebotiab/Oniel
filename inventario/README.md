@@ -481,3 +481,16 @@ En las ediciones del 16 y el 17 de diciembre se cotejan 298 combinaciones de nú
 Las [observaciones de Renfe](fuentes.json) se cruzan con las secciones de Adif mediante [posiciones.py](posiciones.py). Las horas de consulta y de cabecera se conservan separadas porque en el fichero de posiciones difieren en torno a una hora. En los regionales por Palencia se distingue el paso por la 164 de la vía directa Venta de Baños–Magaz. El 17 de diciembre el 18061 se sitúa en la sección 011640006 a las 12:50 y el 18063 en la 011640003 a las 16:12 y en la 011640006 a las 16:15, por hora de consulta. Al volver hacia Valladolid los 18012 y 18014 aparecen sobre la vía directa en una muestra y junto a la bifurcación de Villamuriel 24 segundos después. Se conservan esas muestras en conflicto. No se asigna un segundo paso por Venta de Baños a partir de ese salto. Los horarios sitúan la parada en Palencia entre Magaz y Venta de Baños.
 
 La rama de Burgos por alta velocidad y la de Valladolid a Palencia también sirven a la Media Distancia. Se repite el cálculo del mapa inicial con esa asignación. En Burgos los trenes que usan el cambiador dejan de justificar 800 m de vía convencional como alta velocidad. La revisión de los accesos por León incorpora la línea 180 al estudio. Los tramos comunes se cuentan una vez en el total.
+
+## Horas de paso al cambiar de línea
+
+La comprobación de [#545](https://github.com/ebotiab/Oniel/issues/545) utiliza la misma base aislada que la importación y el índice de su instantánea. Conserva los segundos de entrada y salida de cada tramo. Los horarios de las paradas comerciales siguen siendo los de la edición del operador.
+
+```sh
+psql "$ONIEL_DATABASE_URL" -XAtq -v ON_ERROR_STOP=1 -v con_horas=1 -f horarios_cargados.sql > salida/viajes-con-horas.jsonl
+uv run python horas_enlaces.py --desde 2026-12-16 --viajes salida/viajes-con-horas.jsonl --indice ../frontend/public/data/index.json --salida salida/cruces
+```
+
+Se cuenta una vez cada combinación de edición, viaje y nodo donde se encuentran dos líneas. El control distingue el paso continuo de la parada con llegada y salida coincidentes con el horario. Señala por separado solapes, intervalos sin justificar, sentidos dudosos, pasos sin hora y varias visitas al mismo nodo. El orden de los tramos en el fichero no determina el orden del viaje. Un tiempo estimado de llegada a una bifurcación no equivale a una hora comercial.
+
+`resumen.json` conserva las huellas de la importación y el índice. En `pendientes.json` se pueden consultar los dos tramos, el número y los días afectados. Para rechazar cualquier cruce pendiente, ejecutar el mismo comando con `--exigir-continuidad`. Las incidencias no cambian los recuentos de trenes ni los kilómetros. La revisión de los pasos repetidos y de los cambios de sentido exige contrastar el itinerario y las paradas antes de atribuir una espera o un solape.
