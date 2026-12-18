@@ -176,7 +176,16 @@ async def test_import_all_skips_when_nothing_changed(capfire: CaptureLogfire) ->
         # Veinte viajes de la 804 entran y salen por el acceso de Betanzos-Infesta.
         assert (
             await conn.fetchval("SELECT count(*) FROM later_segment_passes")
-            == 244 + 4 * 2 + 17 + 17 * 2 + 14 + 14 * 2 + 30 + 3 * 3 + 20
+            == 244
+            + 4 * 2
+            + 17
+            + 17 * 2
+            + 14
+            + 14 * 2
+            + 30
+            + 3 * 3
+            + 20
+            + 4  # la segunda pasada en Trubia
         )
         assert sum(round_trips.values()) < 40 * len(SPECS)
         # y guardan lo mismo: los trenes, con sus días, sus paradas y sus pasos por tramo

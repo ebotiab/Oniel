@@ -185,7 +185,15 @@
         "lat": 43.3663632
       },
       "reference_pk_km": 139.138,
-      "description": "Es la estación principal de Oviedo. Los trenes que llegan de León hacia Gijón y Avilés comparten vía hasta Villabona de Asturias. También llegan a Oviedo trenes de ancho métrico."
+      "description": "Los trenes de León hacia Gijón y Avilés comparten vía hasta Villabona de Asturias. Los regionales de Ferrol entran por San Claudio y Vallobín. Sus vías son de ancho métrico y están separadas de las de ancho ibérico.",
+      "details": {
+        "track_groups": {
+          "leon-oviedo-gijon": "iberico",
+          "oviedo-trubia": "metrico"
+        },
+        "track_groups_source_id": "adif-tramos-v68",
+        "track_groups_checked_on": "2026-12-18"
+      }
     },
     {
       "id": "villabona-de-asturias",

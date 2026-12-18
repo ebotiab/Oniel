@@ -32,9 +32,24 @@ test('la instantánea mantiene máximas, longitudes y fuentes coherentes en toda
       const power = segment.attributes?.electrification?.value ?? line.electrification
       // La vía de SNCF hasta Portbou conserva la tensión francesa al cruzar la frontera.
       if (line.id === 'portbou-estandar') expect(power, segment.id).toBe('1,5 kV CC')
+      else if (line.gauge_mm === 1000) expect(['Sin electrificar', '1,5 kV CC'], segment.id).toContain(power)
       else if (power !== null) expect(['Sin electrificar', '3 kV CC', '25 kV 50 Hz'], segment.id).toContain(power)
     }
   }
+})
+
+test('la catenaria de vía métrica empieza en Cudillero y continúa hasta Oviedo', () => {
+  const costa = indice.segment_features.features.filter((f) => f.properties.line_id === 'ribadeo-pravia')
+  expect(costa).toHaveLength(35)
+  expect(costa[30]?.id).toBe('ribadeo-pravia:cudillero:el-pito-pinera')
+  for (const [i, tramo] of costa.entries()) {
+    expect(tramo.properties.attributes?.electrification?.value, String(tramo.id))
+      .toBe(i < 30 ? 'Sin electrificar' : '1,5 kV CC')
+  }
+  for (const id of ['pravia-trubia', 'oviedo-trubia']) {
+    expect(indice.lines.find((l) => l.id === id)?.electrification, id).toBe('1,5 kV CC')
+  }
+  expect(indice.lines.find((l) => l.id === 'ferrol-ribadeo')?.electrification).toBe('Sin electrificar')
 })
 
 for (const caso of [

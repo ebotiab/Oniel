@@ -500,6 +500,9 @@ def test_snapshot_alternatives_add_up_with_the_counts_of_each_line(
         "utrera-osuna-bobadilla",
         "bobadilla-el-chorro-malaga",
         "ferrol-ribadeo",
+        "ribadeo-pravia",
+        "pravia-trubia",
+        "oviedo-trubia",
     ]
     coverage = _read("coverage.json")
     assert str(exported.date) == coverage["reference_date"]
@@ -634,13 +637,31 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     # de ancho ibérico y las de alta velocidad están separadas.
     # La salida por El Chorro da otro camino físico a los doce Sevilla–Málaga.
     # En el cálculo topológico no se exige compatibilidad de ancho o de tracción.
-    # Los dos anchos de Ferrol impiden rodear un corte de la 740 por Betanzos.
-    assert (len(none), len(without)) == (254, 639)
+    # Ferrol y Oviedo son los extremos del viaje. El comparador permite salir de
+    # una cabecera por otro ancho. El camino por León mide menos del doble.
+    # Los cuatro regionales de Ribadeo siguen sin rodeo. Pasar de un ancho al
+    # otro en una estación intermedia sigue estando prohibido.
+    assert (len(none), len(without)) == (203, 639)
+    assert [
+        (s.trains, s.without_alternative)
+        for s in exported.segments
+        if s.segment_id.startswith(("ribadeo-pravia:", "pravia-trubia:", "oviedo-trubia:"))
+    ] == [(4, 0)] * 53
     assert [
         (s.trains, s.without_alternative)
         for s in exported.segments
         if s.segment_id.startswith("ferrol-ribadeo:")
-    ] == [(8, 8)] * 51
+    ] == [(8, 4)] * 51
+    comun = _of(exported.segments, "oviedo-trubia:aguja-trubia:trubia")
+    # El comparador agrupa ambos sentidos entre el mismo par de cabeceras.
+    assert len(comun.groups) == 1
+    grupo = comun.groups[0]
+    assert {grupo.from_name, grupo.to_name} == {"Ferrol", "Oviedo"}
+    assert (grupo.trains, grupo.by_operator, grupo.length_km) == (4, {"renfe": 4}, 309.2)
+    for g in comun.groups:
+        assert g.alternative is not None
+        assert {"leon-oviedo-gijon", "betanzos-ferrol"} <= set(g.alternative.line_ids)
+        assert "oviedo-trubia" not in g.alternative.line_ids
     assert [
         (s.trains, s.without_alternative)
         for s in exported.segments
@@ -875,6 +896,9 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
         "utrera-osuna-bobadilla:",
         "bobadilla-el-chorro-malaga:",
         "ferrol-ribadeo:",
+        "ribadeo-pravia:",
+        "pravia-trubia:",
+        "oviedo-trubia:",
         f"{LAV_OURENSE}:",
         f"{LAV_BURGOS}:",
         f"{LEON_GIJON}:",

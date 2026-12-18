@@ -250,6 +250,9 @@ def test_validate_reports_coverage_and_unregistered_sources(tmp_path: Path) -> N
             "utrera-osuna-bobadilla": 14,
             "bobadilla-el-chorro-malaga": 6,
             "ferrol-ribadeo": 51,
+            "ribadeo-pravia": 35,
+            "pravia-trubia": 9,
+            "oviedo-trubia": 9,
             "guillarei-tui": 3,
             "enlace-guillarei": 1,
             "guadalajara-casetas": 35,
@@ -307,6 +310,9 @@ def test_validate_reports_coverage_and_unregistered_sources(tmp_path: Path) -> N
             "utrera-osuna-bobadilla": 14,
             "bobadilla-el-chorro-malaga": 6,
             "ferrol-ribadeo": 51,
+            "ribadeo-pravia": 35,
+            "pravia-trubia": 9,
+            "oviedo-trubia": 9,
             "lav-olmedo-ourense": 1,
             "guillarei-tui": 3,
             "enlace-guillarei": 1,
@@ -394,6 +400,9 @@ def test_validate_reports_coverage_and_unregistered_sources(tmp_path: Path) -> N
             "utrera-osuna-bobadilla": 11,
             "bobadilla-el-chorro-malaga": 5,
             "ferrol-ribadeo": 51,
+            "ribadeo-pravia": 35,
+            "pravia-trubia": 9,
+            "oviedo-trubia": 8,
             # los dos enlaces que acaban con unos metros de vía de la línea vecina
             "enlace-soto-de-cerrato": 1,
             "enlace-aljucen-la-garrovilla": 1,
@@ -527,6 +536,21 @@ def test_every_segment_of_every_loaded_line_has_its_signalling_with_source_and_d
                             "bloqueo": "sin_dato_publicado" if portela else "bau",
                         }[attribute]
                     )
+                    continue
+                if net.spec.line.id in {"ribadeo-pravia", "pravia-trubia", "oviedo-trubia"}:
+                    assert value.checked_on == dt.date(2026, 12, 18)
+                    if attribute == PROTECCION_TREN:
+                        assert value.value == "asfa"
+                        assert value.source_id == "osm-relation-2063423"
+                    elif (
+                        net.spec.line.id == "ribadeo-pravia"
+                        and segment.km_from < net.node("cudillero").km
+                    ):
+                        assert value.source_id == "adif-seguridad-ribadeo-cudillero"
+                        assert value.value == {BLOQUEO: "bt", MANDO: "sin_ctc"}[attribute]
+                    else:
+                        assert value.value == "sin_dato_publicado"
+                        assert value.source_id == "adif-mapa-7-ancho-metrico"
                     continue
                 if net.spec.line.id == "ferrol-ribadeo":
                     assert value.checked_on == dt.date(2026, 12, 18)
