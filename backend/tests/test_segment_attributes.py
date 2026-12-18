@@ -254,6 +254,7 @@ def test_validate_reports_coverage_and_unregistered_sources(tmp_path: Path) -> N
             "pravia-trubia": 9,
             "oviedo-trubia": 9,
             "oviedo-llanes-santander": 53,
+            "santander-bilbao-concordia": 38,
             "guillarei-tui": 3,
             "enlace-guillarei": 1,
             "guadalajara-casetas": 35,
@@ -315,6 +316,7 @@ def test_validate_reports_coverage_and_unregistered_sources(tmp_path: Path) -> N
             "pravia-trubia": 9,
             "oviedo-trubia": 9,
             "oviedo-llanes-santander": 53,
+            "santander-bilbao-concordia": 38,
             "lav-olmedo-ourense": 1,
             "guillarei-tui": 3,
             "enlace-guillarei": 1,
@@ -406,6 +408,7 @@ def test_validate_reports_coverage_and_unregistered_sources(tmp_path: Path) -> N
             "pravia-trubia": 9,
             "oviedo-trubia": 8,
             "oviedo-llanes-santander": 53,
+            "santander-bilbao-concordia": 38,
             # los dos enlaces que acaban con unos metros de vía de la línea vecina
             "enlace-soto-de-cerrato": 1,
             "enlace-aljucen-la-garrovilla": 1,
@@ -539,6 +542,20 @@ def test_every_segment_of_every_loaded_line_has_its_signalling_with_source_and_d
                             "bloqueo": "sin_dato_publicado" if portela else "bau",
                         }[attribute]
                     )
+                    continue
+                if net.spec.line.id == "santander-bilbao-concordia":
+                    assert value.checked_on == dt.date(2026, 12, 18)
+                    if attribute == PROTECCION_TREN:
+                        assert (value.value, value.source_id) == (
+                            "asfa",
+                            "adif-asfa-santander-bilbao",
+                        )
+                    else:
+                        assert attribute in {BLOQUEO, MANDO}
+                        assert (value.value, value.source_id) == (
+                            "sin_dato_publicado",
+                            "adif-mapa-7-ancho-metrico",
+                        )
                     continue
                 if net.spec.line.id == "oviedo-llanes-santander":
                     assert value.checked_on == dt.date(2026, 12, 18)

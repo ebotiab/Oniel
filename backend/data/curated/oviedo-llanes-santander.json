@@ -664,11 +664,10 @@
       "name": "Santander",
       "kind": "estacion",
       "position": {
-        "lon": -3.8118904,
-        "lat": 43.4592409
+        "lon": -3.8111582,
+        "lat": 43.4582243
       },
-      "shared": true,
-      "anchor_geometry": true
+      "shared": true
     }
   ],
   "connections": [],

@@ -311,7 +311,8 @@
       "details": {
         "track_groups": {
           "palencia-santander": "iberico",
-          "oviedo-llanes-santander": "metrico"
+          "oviedo-llanes-santander": "metrico",
+          "santander-bilbao-concordia": "metrico"
         },
         "track_groups_source_id": "adif-tramos-v68",
         "track_groups_checked_on": "2026-12-18"

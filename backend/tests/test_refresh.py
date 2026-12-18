@@ -241,7 +241,9 @@ def test_el_recorte_de_jaen_no_se_extiende_a_otra_edicion(data_dir: Path, tmp_pa
         # simétrica cuenta las circulaciones originales y las recortadas en Guillarei.
         # Seis números de Proximidad duplican 143 circulaciones de Media
         # Distancia entre Córdoba y Sevilla en las cuatro semanas de prueba.
-        1738 + 552 + 184 + 115 + 732 + 2 * 4 * 28 + 143,
+        # La lanzadera entre León y La Asunción afecta a los dos sentidos
+        # durante 24 días. Cuentan el viaje publicado y el recortado.
+        1738 + 552 + 184 + 115 + 732 + 2 * 4 * 28 + 143 + 2 * 2 * 24,
     )
     editions = [f for f in load_feeds(path) if f.source_id == FEED_SOURCE_ID]
     assert any(c.source_id == "renfe-md-almuradiel-2026-12-17" for c in editions[0].trip_changes)
@@ -255,6 +257,7 @@ def test_el_recorte_de_jaen_no_se_extiende_a_otra_edicion(data_dir: Path, tmp_pa
         assert isinstance(cambio.road, list)
         transbordos.add(tuple(cambio.road))
     assert transbordos == {("22308",), ("22308", "22300", "22201")}
+    assert changes["renfe-lanzadera-asuncion"].road == ["05778"]
     assert editions[-1].trip_changes == []
 
 
