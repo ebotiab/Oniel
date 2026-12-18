@@ -420,6 +420,43 @@ function limitePorInicio(graph: Graph, start: string, corto: Step[], razon: numb
 // los que podrían aparecer entre los doce visibles, pero se cuentan todos.
 // Las dos rutas de un baipás completo comparten clave, incluso si el rodeo
 // más corto se descubre después. Cada salida guarda sus propias claves.
+// Una rama por primer paso, con una hoja para el recorrido vacío.
+// Unir continuaciones idénticas cuenta el baipás y su rodeo una sola vez.
+function lenguajesDeDesvios() {
+  type Ramas = [string, number][]
+  const ramas: Ramas[] = [[], [['', 1]]]
+  const cantidades = [0, 1]
+  const existentes = new Map<string, number>()
+  const uniones = new Map<string, number>()
+  const guardar = (opciones: Ramas) => {
+    const clave = JSON.stringify(opciones)
+    const id = existentes.get(clave)
+    if (id !== undefined) return id
+    const nuevo = ramas.length
+    existentes.set(clave, nuevo)
+    ramas.push(opciones)
+    cantidades.push(opciones.reduce((n, [, hijo]) => n + cantidades[hijo]!, 0))
+    return nuevo
+  }
+  const unir = (a: number, b: number): number => {
+    if (!a || a === b) return b
+    if (!b) return a
+    const clave = a < b ? a + ':' + b : b + ':' + a
+    const anterior = uniones.get(clave)
+    if (anterior !== undefined) return anterior
+    const opciones = new Map(ramas[a])
+    for (const [paso, hijo] of ramas[b]!) opciones.set(paso, unir(opciones.get(paso) ?? 0, hijo))
+    const resultado = guardar([...opciones].sort(([x], [y]) => x < y ? -1 : x > y ? 1 : 0))
+    uniones.set(clave, resultado)
+    return resultado
+  }
+  const anteponer = (pasos: string[], resto: number) => {
+    for (let i = pasos.length - 1; i >= 0; i--) resto = guardar([[pasos[i]!, resto]])
+    return resto
+  }
+  return { unir, anteponer, cantidades }
+}
+
 function detourCounter(graph: Graph, lineLength: number, ratio: number | null) {
   const spans = bypassSpans(graph)
   // La clave de cada trecho se calcula una vez. Todos los códigos tienen
@@ -471,13 +508,46 @@ function detourCounter(graph: Graph, lineLength: number, ratio: number | null) {
     }
     return after ? key + raw.slice(after * width) : ''
   }
+  // Una entrada al baipás puede quedar a la espera de la salida en
+  // el siguiente trecho. Se conserva el orden de las marcas de bypassKey.
+  function emit(steps: Step[], final: boolean) {
+    const prefix: string[] = []
+    let i = 0
+    while (i < steps.length) {
+      const first = steps[i]!
+      const line = first[0].line_id
+      let matched = false
+      for (const { far, token } of entrances.get(first) ?? []) {
+        let j = i
+        while (j < steps.length && steps[j]![0].line_id === line && steps[j]![1] !== far) j++
+        if (!final && j === steps.length) return { prefix, pending: steps.slice(i) }
+        if (j < steps.length && steps[j]![0].line_id === line) {
+          prefix.push(token)
+          i = j + 1
+          matched = true
+          break
+        }
+      }
+      if (!matched) {
+        prefix.push(codes.get(first[0].id)!)
+        i++
+      }
+    }
+    return { prefix, pending: [] as Step[] }
+  }
+
+  function pendingKey(steps: Step[]) {
+    return steps.map(([edge, next]) => codes.get(edge.id)! + (edge.a === next ? '-' : '+')).join('')
+  }
   const shortest: number[] = []
   let minimum = Infinity
   let bound = Infinity
   let total = 0
+  const choices: { min: number; collect: () => { start: string; steps: Step[] }[] }[] = []
   return {
+    choices,
     get total() { return total },
-    encode,
+    encode, emit, pendingKey,
     get bound() { return bound },
     add(n: number) { total += n },
     from() {
@@ -491,7 +561,6 @@ function detourCounter(graph: Graph, lineLength: number, ratio: number | null) {
             seen.add(key)
           }
         }
-        if (fresh) total++
         if (length > bound) return false
         minimum = Math.min(minimum, length)
         if (fresh && (shortest.length < MAX_ROUTES || length < shortest.at(-1)!)) {
@@ -690,25 +759,26 @@ function walk(
     return { entradas, marcas }
   }
 
-  // En un cierre interesa también el número de caminos descartados. Al
-  // llegar por la misma vía se pueden sumar de una vez los que ya exceden
-  // el límite, si los nudos que deciden la continuación siguen igual de
-  // ocupados. Si ya se pasó por un extremo de baipás se compara la clave
-  // completa. El recuento no se comparte entre salidas de la línea.
+  // Para contar los desvíos se reúnen las continuaciones comunes. Dos
+  // prefijos que entran por la misma vía pueden compartir las salidas si
+  // coinciden en los nudos que las impiden. La distancia se aplica después.
   if (counter) {
     const { entradas } = pasosForzosos()
     const count = counter.from()
     const entries: number[] = []
+    type Paso = { steps: Step[]; length: number; marks: number[]; text: string }
     type Llegada = {
       marca: bigint; pasos: bigint; bloqueada: bigint
-      consultados: bigint; ocupados: bigint; cantidad: number
-      opciones: { steps: Step[]; length: number; destino: Llegada | undefined; marks: number[]; text: string }[]
+      memorias: { mascara: bigint; valor: bigint; indice: number }[]
+      combinaciones: Map<string, number>
+      opciones: (Paso & { destino: Llegada | undefined })[]
     }
+    type Salida = Paso & { hijo: number; minimo: number }
     const estados = new Map<Continuation[], Llegada>()
     for (const e of entradas.values()) {
       estados.set(e.salidas, {
         marca: e.marca, pasos: e.pasos, bloqueada: -1n,
-        consultados: 0n, ocupados: -1n, cantidad: 0, opciones: [],
+        memorias: [], combinaciones: new Map(), opciones: [],
       })
     }
     for (const { salidas } of entradas.values()) {
@@ -717,58 +787,101 @@ function walk(
         const destino = isGoal(next) ? undefined : estados.get(continuations(next, steps.at(-1)![0]))!
         e.opciones.push({ steps, length, destino, ...counter.encode(steps) })
       }
-      e.opciones.sort((a, b) => a.length - b.length)
     }
-    const recorrer = (e: Llegada, previos: bigint, km: number, raw: string): bigint => {
+    // El índice -1 es la meta y el 0 indica que no hay salida.
+    const grupos: Salida[][] = [[]]
+    function construir(e: Llegada, previos: bigint): [bigint, number] {
       const usados = previos | e.marca
-      const antes = counter.total
+      for (const { mascara, valor, indice } of e.memorias) {
+        if ((usados & mascara) === valor) return [mascara, indice]
+      }
       let necesarios = 0n
+      const hijos: number[] = []
       let viable = false
-      for (const { destino, steps, length, text, marks } of e.opciones) {
-        const coste = km + length
+      for (const { destino } of e.opciones) {
+        let hijo = -1
         if (destino) {
           const bloqueados = usados & destino.pasos
           if (bloqueados) {
-            necesarios |= bloqueados
-            continue
-          }
-          if ((usados & destino.bloqueada) === destino.bloqueada) {
+            necesarios |= bloqueados & -bloqueados
+            hijo = 0
+          } else if ((usados & destino.bloqueada) === destino.bloqueada) {
             necesarios |= destino.bloqueada
-            continue
-          }
-          if (!entries.length && !marks.length && coste > counter.bound && (usados & destino.consultados) === destino.ocupados) {
-            counter.add(destino.cantidad)
-            necesarios |= destino.consultados | destino.pasos
-            viable = true
-            continue
+            hijo = 0
+          } else {
+            const [consultados, indice] = construir(destino, usados)
+            hijo = indice
+            necesarios |= consultados
+            if (hijo) necesarios |= destino.pasos
           }
         }
+        hijos.push(hijo)
+        if (hijo) viable = true
+      }
+      necesarios &= ~e.marca
+      if (!viable) {
+        e.bloqueada = necesarios
+        return [necesarios, 0]
+      }
+      const clave = hijos.join(',')
+      let indice = e.combinaciones.get(clave)
+      if (indice === undefined) {
+        indice = grupos.length
+        e.combinaciones.set(clave, indice)
+        const opciones: Salida[] = []
+        for (const [i, hijo] of hijos.entries()) {
+          if (!hijo) continue
+          const { steps, length, text, marks } = e.opciones[i]!
+          const minimo = length + (hijo === -1 ? 0 : grupos[hijo]![0]!.minimo)
+          opciones.push({ hijo, steps, length, text, marks, minimo })
+        }
+        grupos.push(opciones.sort((a, b) => a.minimo - b.minimo))
+      }
+      e.memorias.unshift({ mascara: necesarios, valor: usados & necesarios, indice })
+      if (e.memorias.length > 12) e.memorias.pop()
+      return [necesarios, indice]
+    }
+    const [, raiz] = construir(estados.get(continuations(start, undefined))!, 0n)
+    if (!raiz) return []
+    const { anteponer, unir, cantidades } = lenguajesDeDesvios()
+    const contados = new Map<string, number>()
+    const contar = (grupo: number, pendientes: Step[]): number => {
+      const clave = grupo + ':' + counter.pendingKey(pendientes)
+      const previo = contados.get(clave)
+      if (previo !== undefined) return previo
+      let resultado = 0
+      for (const { hijo, steps } of grupos[grupo]!) {
+        const { prefix, pending } = counter.emit(pendientes.length ? [...pendientes, ...steps] : steps, hijo === -1)
+        const resto = hijo === -1 ? 1 : contar(hijo, pending)
+        resultado = unir(resultado, anteponer(prefix, resto))
+      }
+      contados.set(clave, resultado)
+      return resultado
+    }
+    counter.add(cantidades[contar(raiz, [])]!)
+    const recorrer = (grupo: number, km: number, raw: string) => {
+      for (const { hijo, steps, length, text, marks, minimo } of grupos[grupo]!) {
+        if (km + minimo > counter.bound) break
+        const coste = km + length
         for (const i of marks) entries.push(path.length + i)
         path.push(...steps)
-        if (!destino) {
+        if (hijo === -1) {
           if (count(path, coste, raw + text, entries)) found.push([...path])
-          viable = true
         } else {
-          necesarios |= recorrer(destino, usados, coste, raw + text)
-          if ((usados & destino.bloqueada) !== destino.bloqueada) {
-            viable = true
-            necesarios |= destino.pasos
-          }
+          recorrer(hijo, coste, raw + text)
         }
         path.length -= steps.length
         entries.length -= marks.length
       }
-      necesarios &= ~e.marca
-      if (!viable) e.bloqueada = necesarios
-      else if (!entries.length) {
-        e.consultados = necesarios
-        e.ocupados = usados & necesarios
-        e.cantidad = counter.total - antes
-      }
-      return necesarios
     }
-    recorrer(estados.get(continuations(start, undefined))!, 0n, 0, '')
-    return found
+    counter.choices.push({
+      min: grupos[raiz]![0]!.minimo,
+      collect() {
+        recorrer(raiz, 0, '')
+        return found.map((steps) => ({ start, steps }))
+      },
+    })
+    return []
   }
 
   let visitas = 0
@@ -1130,7 +1243,7 @@ export function closureDetours(
   const before = onLine.filter((n) => km.get(n)! <= lo).sort((x, y) => km.get(y)! - km.get(x)!)
   const after = new Set(onLine.filter((n) => km.get(n)! >= hi))
   const counter = detourCounter(g, Math.max(...km.values()) - Math.min(...km.values()), maxRatio)
-  const found = before.flatMap((start) =>
+  for (const start of before) {
     walk(
       g,
       start,
@@ -1140,8 +1253,10 @@ export function closureDetours(
       null,
       undefined,
       counter,
-    ).map((steps) => ({ start, steps })),
-  )
+    )
+  }
+  // Se comienza por la salida con el desvío más corto, aunque quede lejos del cierre.
+  const found = counter.choices.sort((a, b) => a.min - b.min).flatMap(({ collect }) => collect())
   const unique = [...withoutBypassTwins(g, sorted(found))]
   let ordered = unique
   if (maxRatio !== null) {
