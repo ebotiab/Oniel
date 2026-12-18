@@ -332,6 +332,28 @@
       "reference_pk_km": 524.512
     },
     {
+      "id": "aguja-betanzos",
+      "name": "Aguja de Betanzos",
+      "kind": "bifurcacion",
+      "position": {
+        "lon": -8.2273266,
+        "lat": 43.2741827
+      },
+      "source_id": "osm-804-ferrol",
+      "description": "Aquí se separa la vía de Ferrol de la de A Coruña. Los regionales entre ambas ciudades pasan dos veces por la aguja, antes y después de parar en Betanzos-Infesta.",
+      "details": {
+        "reversal_pairs": [
+          [
+            "monforte-lugo-coruna:aguja-betanzos:cecebre",
+            "betanzos-ferrol:aguja-betanzos:betanzos-cidade"
+          ]
+        ],
+        "reversal_pairs_source_id": "transportes-betanzos-2024",
+        "reversal_pairs_checked_on": "2026-12-18",
+        "turn_reach_m": 100
+      }
+    },
+    {
       "id": "cecebre",
       "name": "Cecebre",
       "kind": "estacion",
@@ -615,47 +637,101 @@
     },
     "21001": {
       "exits": [
-        "betanzos-infesta"
+        "aguja-betanzos"
+      ],
+      "via": [
+        {
+          "line": "betanzos-ferrol",
+          "node": "aguja-betanzos"
+        }
       ]
     },
     "21002": {
       "exits": [
-        "betanzos-infesta"
+        "aguja-betanzos"
+      ],
+      "via": [
+        {
+          "line": "betanzos-ferrol",
+          "node": "aguja-betanzos"
+        }
       ]
     },
     "21003": {
       "exits": [
-        "betanzos-infesta"
+        "aguja-betanzos"
+      ],
+      "via": [
+        {
+          "line": "betanzos-ferrol",
+          "node": "aguja-betanzos"
+        }
       ]
     },
     "21004": {
       "exits": [
-        "betanzos-infesta"
+        "aguja-betanzos"
+      ],
+      "via": [
+        {
+          "line": "betanzos-ferrol",
+          "node": "aguja-betanzos"
+        }
       ]
     },
     "21005": {
       "exits": [
-        "betanzos-infesta"
+        "aguja-betanzos"
+      ],
+      "via": [
+        {
+          "line": "betanzos-ferrol",
+          "node": "aguja-betanzos"
+        }
       ]
     },
     "21007": {
       "exits": [
-        "betanzos-infesta"
+        "aguja-betanzos"
+      ],
+      "via": [
+        {
+          "line": "betanzos-ferrol",
+          "node": "aguja-betanzos"
+        }
       ]
     },
     "21008": {
       "exits": [
-        "betanzos-infesta"
+        "aguja-betanzos"
+      ],
+      "via": [
+        {
+          "line": "betanzos-ferrol",
+          "node": "aguja-betanzos"
+        }
       ]
     },
     "21009": {
       "exits": [
-        "betanzos-infesta"
+        "aguja-betanzos"
+      ],
+      "via": [
+        {
+          "line": "betanzos-ferrol",
+          "node": "aguja-betanzos"
+        }
       ]
     },
     "21010": {
       "exits": [
-        "betanzos-infesta"
+        "aguja-betanzos"
+      ],
+      "via": [
+        {
+          "line": "betanzos-ferrol",
+          "node": "aguja-betanzos"
+        }
       ]
     },
     "22100": {
