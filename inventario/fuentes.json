@@ -4002,5 +4002,37 @@
     "sha256_descarga": "304c753254dc58cd05db986cce397e68081725fc33463551d4550865b2d82122",
     "sha256": "304c753254dc58cd05db986cce397e68081725fc33463551d4550865b2d82122",
     "archivo": "originales/osm-440-huelva_2026-12-18.json.gz"
+  },
+  "osm-516-rosales": {
+    "autor": "© OpenStreetMap contributors",
+    "licencia": "ODbL 1.0",
+    "condiciones": "https://www.openstreetmap.org/copyright",
+    "ficha": "https://www.openstreetmap.org/relation/11381925",
+    "uso": "Andén de los regionales de Extremadura y aguja de salida hacia Sevilla en Los Rosales.",
+    "origen": "https://api.openstreetmap.org/api/0.6/relation/11381925/full.json",
+    "consulta": "2026-12-18",
+    "sha256_descarga": "ddf8ff847eacf94fea74dc52ed014cd331e8cba99427209d99a70790f56db3fa",
+    "sha256": "ddf8ff847eacf94fea74dc52ed014cd331e8cba99427209d99a70790f56db3fa",
+    "archivo": "originales/osm-516-rosales_2026-12-18.json.gz"
+  },
+  "osm-400-rosales": {
+    "autor": "© OpenStreetMap contributors",
+    "licencia": "ODbL 1.0",
+    "condiciones": "https://www.openstreetmap.org/copyright",
+    "ficha": "https://www.openstreetmap.org/relation/11351144",
+    "uso": "Unión de la línea 516 con la 400 al sur del andén de Los Rosales.",
+    "origen": "https://api.openstreetmap.org/api/0.6/relation/11351144/full.json",
+    "consulta": "2026-12-18",
+    "sha256_descarga": "90811fe099491cc710a2ca2e3e29953f600e62880b78b93947ea788c6cdee9ec",
+    "sha256": "90811fe099491cc710a2ca2e3e29953f600e62880b78b93947ea788c6cdee9ec",
+    "archivo": "originales/osm-400-rosales_2026-12-18.json.gz"
+  },
+  "boe-proximidad-cordoba": {
+    "autor": "Secretaría General de Transportes y Movilidad",
+    "uso": "Resolución de 13 de febrero de 2023, apartado primero. La oferta de Proximidad reúne servicios existentes de Media Distancia Convencional, incluidos Villarrubia – Córdoba – Alcolea y Córdoba – Universidad de Rabanales. Los horarios se comprueban con Renfe.",
+    "origen": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2023-4625",
+    "consulta": "2026-12-18T10:34:47+01:00",
+    "sha256": "881b01950b978caf202cb1780cf3fa678c66b864625cbe7c425d74e80b15c961",
+    "licencia": "Consulta del BOE. No se redistribuye el documento."
   }
 }

@@ -29,6 +29,7 @@ from leon import VILECHA, junctions
 from lugo import betanzos, coruna, pobra
 from pertus import perthus
 from portbou import approaches, metres
+from rosales import enlace as enlace_rosales
 from sagrera import alignment, girona, replace_lateral
 from valencia import diversions
 from zafra import bifurcacion as salida_zafra
@@ -258,6 +259,25 @@ class Network:
         self.names[red] = "Aguja de entrada a Redondela"
         self.points[red] = pos
         via["068100060"][red] = pos
+        # Adif usa 50700 para el extremo de tres tramos. La parada
+        # comercial de los trenes de Extremadura se encuentra en la 516.
+        # Llegan a la 400 al sur de los andenes, por la aguja 3841128625.
+        rosales = "aguja-rosales"
+        lora = "rosales-400"
+        aguja_sur, anden = enlace_rosales(
+            checked_path(records, "osm-516-rosales", base),
+            checked_path(records, "osm-400-rosales", base),
+            project(lines["045160070"]),
+            project(lines["044000200"]),
+            TO_GRID,
+        )
+        self.names[rosales] = "Aguja de Los Rosales"
+        self.names[lora] = "Los Rosales en la línea 400"
+        self.points[lora] = self.points["50700"]
+        self.points[rosales] = aguja_sur
+        self.points["50700"] = anden
+        via["044000200"][rosales] = aguja_sur
+        via["045160070"]["50700"] = anden
         zafra = "aguja-512"
         pos = salida_zafra(
             checked_path(records, "osm-512-zafra", base),
@@ -334,6 +354,22 @@ class Network:
                 common_metres = round(p["LONGITUD"] * shared824 / path.length)
                 path = substring(path, shared824, path.length)
                 a = red
+            if key in {"044000190", "044000200", "045160070"}:
+                if (a, b) != {
+                    "044000190": ("50600", "50700"),
+                    "044000200": ("50700", "50709"),
+                    "045160070": ("40119", "50700"),
+                }[key]:
+                    raise ValueError(f"Revisar el extremo de Los Rosales en {key}")
+                if key == "044000190":
+                    b = lora
+                elif key == "044000200":
+                    a = lora
+                else:
+                    # El extremo dibujado cae 22 m después de la aguja.
+                    # Ajustamos el punto de unión y conservamos LONGITUD.
+                    b = rosales
+                    path = substring(path, 0, path.project(aguja_sur))
             if key == "045120060":
                 if (a, b) != ("42020", "43023"):
                     raise ValueError("Revisar el extremo de la 512 en Huelva")

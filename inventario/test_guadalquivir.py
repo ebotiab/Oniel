@@ -42,7 +42,8 @@ class Transbordos(unittest.TestCase):
         )
         self.assertFalse(any(CORTE.intersection(t.sequence) for t in self.trenes))
         self.assertEqual(
-            sum(len(t.dates) for t in self.todos) - sum(len(t.dates) for t in self.trenes), 710
+            sum(len(t.dates) for t in self.todos) - sum(len(t.dates) for t in self.trenes),
+            710 + 215,
         )
         for lugar, numeros in (
             ("50202", ("18031", "18032", "00694", "00697", "18034")),
@@ -60,6 +61,17 @@ class Transbordos(unittest.TestCase):
         for n, m in (("00694", 753), ("00697", 978), ("18034", 1204)):
             train = en_tren(self.numeros[n])
             self.assertEqual(train.calls[train.sequence.index("50202")].arrival, 60 * m)
+
+    def test_palma_del_rio_y_cordoba_con_el_billete_del_valle(self):
+        self.assertEqual(self.cuentas["billete del Valle en el mismo regional de Cádiz"], 215)
+        for numero in ("38015", "38030", "38031", "38032", "38103", "38120"):
+            self.assertFalse(any(t.number == numero for t in self.trenes))
+            principal = "130" + numero[-2:]
+            self.assertTrue(any(t.number == principal for t in self.trenes))
+        # Si faltara el regional un día, no se puede retirar una tarifa por su número.
+        raw, _, _ = dict(inputs())["renfe"]
+        with self.assertRaisesRegex(ValueError, "38015"):
+            contrastar([t for t in raw if t.number != "13015"], Counter())
 
     def test_solo_con_la_misma_oferta_y_el_mismo_dia(self):
         copia = self.numeros["38079"]

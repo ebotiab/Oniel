@@ -22,6 +22,11 @@ OFERTAS = frozenset(
 )
 
 
+# El cuadro del Valle de Renfe del 13/10 incluye también ofertas sin
+# autobús entre Palma y Córdoba. No son otro tren en la línea 400.
+VALLE = frozenset("38015 38030 38031 38032 38103 38120".split())
+
+
 def en_tren(t: Train):
     if not CORTE.intersection(t.sequence):
         return t
@@ -133,6 +138,11 @@ def contrastar(originales, incidencias):
             if not all((t.number, d) in recortados for d in t.dates):
                 raise ValueError(f"Cambio de oferta de {t.number}")
             ofertas.append(t)
+        elif t.number in VALLE and t.sequence in (
+            ("50506", "50504", "50500"),
+            ("50500", "50504", "50506"),
+        ):
+            ofertas.append(t)
         else:
             if t.number.startswith("130"):
                 for dia in t.dates:
@@ -150,5 +160,10 @@ def contrastar(originales, incidencias):
             tren = principales.get((numero, dia))
             if tren is None or not mismo_tren(oferta, tren):
                 raise ValueError(f"Revisar el enlace de {oferta.number} con {numero} el {dia}")
-        incidencias["tarifa con tramo común en el mismo regional de Andalucía"] += len(oferta.dates)
+        if any((oferta.number, d) in recortados for d in oferta.dates):
+            incidencias["tarifa con tramo común en el mismo regional de Andalucía"] += len(
+                oferta.dates
+            )
+        else:
+            incidencias["billete del Valle en el mismo regional de Cádiz"] += len(oferta.dates)
     return salida

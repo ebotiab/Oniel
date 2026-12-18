@@ -391,6 +391,7 @@ class Infraestructura(unittest.TestCase):
                 "14114",
                 *"23005 23009 23010 23011 23000 23001 31303 31304 31306 31308".split(),
                 *"10504 10503 10502 10501 31002 31006 31104 31106 31107 31108 31109 31112".split(),
+                *"50500 50504 50506 50507 50600".split(),
                 *"35400 35402 35405 35406".split(),
                 *"42005 42006 42008 42009 42012 42013 42015 42016 42018 42019 42020 43019".split(),
                 *"30002 37500 40002 40004 40005 40006 40008 40100 40105 40107 40108 40113 40115 40119 40122 50700 51003".split(),
@@ -644,7 +645,10 @@ class Infraestructura(unittest.TestCase):
             self.assertEqual({s.part.section.key for s in ruta}, {"045160010"})
         for origen in (("30002", "35400"), ("35400",)):
             tren = origen + norte + sur + ("51003",)
-            for seq, desde, hasta in ((tren, "37500", "50700"), (tren[::-1], "50700", "37500")):
+            for seq, desde, hasta in (
+                (tren, "37500", "aguja-rosales"),
+                (tren[::-1], "aguja-rosales", "37500"),
+            ):
                 ruta, estado = itinerary(self.axes, self.rules, "MD", seq, "renfe")
                 self.assertEqual(estado, "asignado")
                 tramos = tuple(s for s in ruta if s.part.section.key.startswith("04516"))
@@ -652,6 +656,22 @@ class Infraestructura(unittest.TestCase):
                 self.assertEqual(sum(s.part.length for s in tramos), 204_300)
                 self.assertEqual(len({s.part.section.key for s in tramos}), 7)
                 self.assertEqual(len(tramos), len({s.part.key for s in tramos}))
+
+    def test_por_lora_no_se_cruza_el_anden_de_los_trenes_de_extremadura(self):
+        tren = tuple("50500 50504 50506 50507 50600 51003".split())
+        eje = self.axes["400"]
+        acceso = eje.cut("aguja-rosales", "B5101")
+        self.assertEqual(sum(x.part.length for x in acceso), 27959)
+        self.assertEqual(sum(x.part.length for x in eje.cut("50500", "B5101")), 122874)
+        for seq in (tren, tren[::-1]):
+            ruta, estado = itinerary(self.axes, self.rules, "MD", seq, "renfe")
+            self.assertEqual(estado, "asignado")
+            self.assertEqual(ruta, eje.cut(seq[0], seq[-1]))
+            nodos = {s.destination for s in ruta}
+            self.assertIn("rosales-400", nodos)
+            self.assertIn("aguja-rosales", nodos)
+            self.assertNotIn("50700", nodos)
+            self.assertEqual(len(ruta), len({s.part.key for s in ruta}))
 
     def test_los_regionales_de_caceres_terminan_antes_de_la_frontera(self):
         paradas = ("35400", "35402", "35405", "35406")
