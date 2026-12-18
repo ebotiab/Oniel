@@ -4034,5 +4034,30 @@
     "consulta": "2026-12-18T10:34:47+01:00",
     "sha256": "881b01950b978caf202cb1780cf3fa678c66b864625cbe7c425d74e80b15c961",
     "licencia": "Consulta del BOE. No se redistribuye el documento."
+  },
+  "osm-ciudad-real-520": {
+    "autor": "© OpenStreetMap contributors",
+    "licencia": "ODbL 1.0",
+    "condiciones": "https://www.openstreetmap.org/copyright",
+    "ficha": "https://www.openstreetmap.org/way/89616326/history",
+    "uso": "Parada 9421330544 y topera 1038684153 sobre la vía de ancho ibérico de la 520 en Ciudad Real. Extracto sin datos de colaboradores.",
+    "consulta": "2026-12-18T11:25:56+01:00",
+    "descargas": [
+      {
+        "origen": "https://api.openstreetmap.org/api/0.6/map.json?bbox=-3.9161,38.9769,-3.907,38.9882",
+        "consulta": "2026-12-18T11:25:56+01:00",
+        "sha256_descarga": "514a5c88e43c1843758975747714dca2dad3d33adfa4f09c6b56b66fc619fddb"
+      }
+    ],
+    "archivo": "originales/osm-ciudad-real-520_2026-12-18.json.gz",
+    "sha256": "75ff98c199c07f70e3cb010048aa6859677a4b427ad4fda7b7f0410c0b8e89be"
+  },
+  "fcmaf-520": {
+    "autor": "Federación Castellano Manchega de Amigos del Ferrocarril",
+    "origen": "https://fcmaf.es/Ferrocarriles/520.htm",
+    "licencia": "Consulta pública. No se redistribuye la página.",
+    "consulta": "2026-12-18T11:26:07+01:00",
+    "sha256": "c6b98197691e936dfadbbb9486308c71fdeb27978edf4d5343c9769df81a525d",
+    "uso": "En la línea 520 los PK de la topera y la estación de Ciudad Real son 174,066 y 174,235. La parada está 169 m después del origen."
   }
 }

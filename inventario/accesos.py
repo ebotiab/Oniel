@@ -72,6 +72,39 @@ def city_stop(path, track):
     return p
 
 
+def salida_ciudad_real(path, track):
+    """Inicio comercial de la 520 en la vía contigua a la 522."""
+    data = objects(path)
+    way = data["way", 89616326]
+    call = data["node", 9421330544]
+    stop = data["node", 1038684153]
+    if (
+        way["tags"]["ref"] != "520"
+        or way["tags"]["gauge"] != "1668"
+        or call["tags"]["public_transport"] != "stop_position"
+        or call["tags"]["name"] != "Ciudad Real"
+        or call["id"] not in way["nodes"]
+        or stop["tags"]["railway"] != "buffer_stop"
+        or way["nodes"][-1] != stop["id"]
+    ):
+        raise ValueError("No se confirma la vía de salida de la línea 520")
+    axis = LineString([xy(data["node", k]) for k in way["nodes"]])
+    p, end = Point(xy(call)), Point(xy(stop))
+    # PK 174,066 y 174,235 de la FCMAF. El eje V68 comienza unos 17 m
+    # después de la topera. Comparar la porción común de las dos trazas.
+    length = axis.length - axis.project(p)
+    origin = Point(track.coords[0])
+    if (
+        abs(length - (174235 - 174066)) > 10
+        or track.distance(p) > 1
+        or origin.distance(end) > 20
+        or axis.distance(origin) > 2
+        or abs(track.project(p) - (axis.project(origin) - axis.project(p))) > 2
+    ):
+        raise ValueError("Cambió la parada o el origen de la 520 en Ciudad Real")
+    return p
+
+
 def cadiz_stop(path, track):
     """Proyecta las seis paradas en la 400, antes de la nave antigua."""
     data = objects(path)

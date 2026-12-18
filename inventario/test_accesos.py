@@ -5,7 +5,7 @@ import unittest
 
 from shapely import LineString, Point
 
-from accesos import REFERENCES, cadiz_stop, city_stop, identify, tracks
+from accesos import REFERENCES, cadiz_stop, city_stop, identify, salida_ciudad_real, tracks
 from ejes import path
 from horarios import ROOT
 from red import Network, checked_path
@@ -43,6 +43,24 @@ class AccessTests(unittest.TestCase):
         self.assertLess(
             Point(leg.part.geometry.coords[-1]).distance(city_stop(way, leg.part.section.path)), 1
         )
+
+    def test_ciudad_real_sale_del_otro_anden_sin_recorrer_el_fondo_de_saco(self):
+        model = Network.read({"37200", "B4005", "94005"})
+        (head,) = path(model, "tope-520", "520", "37200")
+        (leg,) = path(model, "37200", "520", "B4005")
+        (other,) = path(model, "94005", "522", "37200")
+        self.assertEqual(head.part.length + leg.part.length, 1202)
+        self.assertEqual(head.part.end, leg.part.start)
+        # Distancia de referencia de la sección, repartida por proyección.
+        self.assertEqual(head.part.length, 109)
+        records = json.loads((ROOT / "fuentes.json").read_text())
+        way = checked_path(records, "osm-ciudad-real-520")
+        p = salida_ciudad_real(way, leg.part.section.path)
+        self.assertLess(p.distance(Point(leg.part.geometry.coords[0])), 1)
+        self.assertGreater(p.distance(other.part.geometry), 3)
+        for wrong in (leg.part.section.path.reverse(), other.part.section.path.reverse()):
+            with self.assertRaises(ValueError):
+                salida_ciudad_real(way, wrong)
 
     def test_cadiz_se_detiene_antes_de_las_toperas_y_de_la_nave_antigua(self):
         model = Network.read({"51407", "51409", "51404", "51405"})

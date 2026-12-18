@@ -21,7 +21,7 @@ from pyproj import Transformer
 from shapely import LineString, Point
 from shapely.ops import substring
 
-from accesos import cadiz_stop, city_stop
+from accesos import cadiz_stop, city_stop, salida_ciudad_real
 from atlantico import redondela
 from cerrato import BURGOS, RAMAL, SOTO, approach
 from horarios import ROOT, rows
@@ -442,6 +442,23 @@ class Network:
                         key,
                         section.length
                         - round(section.length * path.project(place, normalized=True)),
+                    )
+                )
+            if key == "045200010":
+                if (a, b) != ("37200", "B4005"):
+                    raise ValueError("Se necesita revisar la salida de Ciudad Real")
+                origin = "tope-520"
+                self.names[origin] = "Topera de Ciudad Real, línea 520"
+                self.points[origin] = Point(path.coords[0])
+                place = salida_ciudad_real(checked_path(records, "osm-ciudad-real-520", base), path)
+                via[key][a] = place
+                section = replace(section, origin=origin)
+                self.issues.append(
+                    (
+                        "desde la topera hasta la parada",
+                        a,
+                        key,
+                        round(section.length * path.project(place, normalized=True)),
                     )
                 )
             if key == "045220030":
