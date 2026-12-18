@@ -1,0 +1,377 @@
+{
+  "line": {
+    "id": "villabona-aviles",
+    "name": "Línea convencional Villabona de Asturias – Avilés",
+    "short_name": "144",
+    "sort_order": 97,
+    "zone": "cantabrico",
+    "mode": "ferrocarril",
+    "infrastructure_manager": "adif",
+    "gauge_mm": 1668,
+    "electrification": "3 kV CC",
+    "max_speed_kmh": 85,
+    "tracks": 2,
+    "reference_length_km": 17.7,
+    "status": "disponible",
+    "verification_source_id": "transportes-villabona-2026",
+    "description": "La línea sale de Villabona de Asturias hacia el noroeste y lleva a Avilés los trenes que llegan desde Madrid por León y Oviedo. Hasta Nubledo hay dos vías y desde allí una sola.\n\nLos trenes de Madrid terminan en Avilés. En el viaje a Madrid paran en Oviedo para recoger viajeros. En el sentido contrario se puede bajar en Oviedo. La vía continúa al norte de Avilés hacia San Juan de Nieva.",
+    "geometry_source": {
+      "source_id": "adif-tramos-v68",
+      "parts": [
+        {
+          "adif_sections": [
+            "061440010",
+            "061440020"
+          ],
+          "from": [
+            -5.8263369,
+            43.4615126
+          ],
+          "source_id": "adif-tramos-v68",
+          "to": [
+            -5.9226784,
+            43.5613351
+          ],
+          "trim": true,
+          "file": "raw/adif/tramos_2026-12-16.geojson.gz"
+        }
+      ]
+    }
+  },
+  "operators": [
+    {
+      "id": "adif",
+      "name": "Adif / Adif Alta Velocidad",
+      "role": "administrador_infraestructura",
+      "source_id": "adif-mapa-red"
+    },
+    {
+      "id": "renfe",
+      "name": "Renfe Viajeros",
+      "role": "operador",
+      "source_id": "renfe-gtfs-av-ld-md"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "villabona-de-asturias",
+      "name": "Villabona de Asturias",
+      "kind": "estacion",
+      "position": {
+        "lon": -5.826379061491244,
+        "lat": 43.46138864235477
+      },
+      "shared": true,
+      "anchor_geometry": true,
+      "reference_pk_km": 0
+    },
+    {
+      "id": "salida-villabona",
+      "name": "Salida de Villabona",
+      "kind": "referencia",
+      "rank": "secundario",
+      "position": {
+        "lon": -5.8269581,
+        "lat": 43.4617722
+      },
+      "source_id": "osm-144-aviles",
+      "description": "En la curva de salida hacia Avilés las dos vías tienen un límite de 80 km/h."
+    },
+    {
+      "id": "fin-curva-villabona",
+      "name": "Fin de la curva de Villabona",
+      "kind": "referencia",
+      "rank": "secundario",
+      "position": {
+        "lon": -5.8302361,
+        "lat": 43.4640783
+      },
+      "source_id": "osm-144-aviles",
+      "description": "Desde aquí hacia Nubledo la velocidad máxima vuelve a ser de 85 km/h."
+    },
+    {
+      "id": "nubledo",
+      "name": "Nubledo",
+      "kind": "referencia",
+      "rank": "secundario",
+      "position": {
+        "lon": -5.8700381,
+        "lat": 43.5234678
+      },
+      "source_id": "adif-tramos-v68",
+      "reference_pk_km": 10.7,
+      "description": "Las dos vías que llegan de Villabona pasan a ser una sola hacia Avilés. Los trenes de Madrid atraviesan Nubledo sin detenerse."
+    },
+    {
+      "id": "aviles",
+      "name": "Avilés",
+      "kind": "estacion",
+      "adif_code": "16403",
+      "position": {
+        "lon": -5.92282518,
+        "lat": 43.56128263
+      },
+      "source_id": "adif-dependencias-aviles",
+      "reference_pk_km": 17.7,
+      "description": "Es la última parada de los trenes que vienen de Madrid por Oviedo. La estación también tiene vías de ancho métrico."
+    }
+  ],
+  "connections": [],
+  "attribute_sections": [
+    {
+      "attribute": "tracks",
+      "from_node": "villabona-de-asturias",
+      "to_node": "nubledo",
+      "value": 2,
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-17",
+      "note": "Sección 061440010 de Adif de doble vía."
+    },
+    {
+      "attribute": "tracks",
+      "from_node": "nubledo",
+      "to_node": "aviles",
+      "value": 1,
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-17",
+      "note": "Sección 061440020 de Adif de vía única."
+    },
+    {
+      "attribute": "gauge",
+      "from_node": "villabona-de-asturias",
+      "to_node": "aviles",
+      "value": "iberico",
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-17",
+      "note": "Las dos secciones de la 144 son de ancho ibérico."
+    },
+    {
+      "attribute": "electrification",
+      "from_node": "villabona-de-asturias",
+      "to_node": "aviles",
+      "value": "3 kV CC",
+      "source_id": "transportes-villabona-2026",
+      "checked_on": "2026-12-17",
+      "note": "El estudio de Villabona y las vías de la relación 18364319 coinciden en la alimentación de 3 kV."
+    },
+    {
+      "attribute": "proteccion_tren",
+      "from_node": "villabona-de-asturias",
+      "to_node": "aviles",
+      "value": "asfa",
+      "source_id": "transportes-villabona-2026",
+      "checked_on": "2026-12-17",
+      "note": "El estudio de Villabona identifica ASFA en la línea 144, en concordancia con el mapa 4 de la Declaración sobre la Red."
+    },
+    {
+      "attribute": "mando",
+      "from_node": "villabona-de-asturias",
+      "to_node": "aviles",
+      "value": "ctc",
+      "source_id": "transportes-villabona-2026",
+      "checked_on": "2026-12-17",
+      "note": "El estudio describe el control centralizado a ambos lados de Nubledo."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "villabona-de-asturias",
+      "to_node": "nubledo",
+      "value": "bab",
+      "source_id": "transportes-villabona-2026",
+      "checked_on": "2026-12-17",
+      "note": "Bloqueo automático banalizado en el tramo de doble vía, según la memoria de Villabona."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "nubledo",
+      "to_node": "aviles",
+      "value": "bau",
+      "source_id": "transportes-villabona-2026",
+      "checked_on": "2026-12-17",
+      "note": "Bloqueo automático en vía única a partir de Nubledo."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "villabona-de-asturias",
+      "to_node": "salida-villabona",
+      "value": 85,
+      "source_id": "principado-pima-aviles",
+      "checked_on": "2026-12-17",
+      "note": "Entre Villabona y Avilés el cuadro del Principado indica 85 km/h de máxima."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "salida-villabona",
+      "to_node": "fin-curva-villabona",
+      "value": 80,
+      "source_id": "osm-144-aviles",
+      "checked_on": "2026-12-17",
+      "note": "Las vías 4762346 y 365235059 tienen el mismo límite en este tramo."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "fin-curva-villabona",
+      "to_node": "aviles",
+      "value": 85,
+      "source_id": "principado-pima-aviles",
+      "checked_on": "2026-12-17",
+      "note": "En el cuadro se separan los tramos hasta Avilés del que continúa hacia San Juan de Nieva."
+    }
+  ],
+  "corridor_filter": {
+    "description": "Los trenes entre Madrid y Avilés enlazan con Oviedo. La línea 144 solo se utiliza al oeste de Villabona de Asturias.",
+    "required_stop_ids": [
+      "16403",
+      "15211"
+    ]
+  },
+  "stop_mappings": {
+    "16403": {
+      "node": "aviles"
+    },
+    "17000": {
+      "exits": [
+        "villabona-de-asturias"
+      ],
+      "via": [
+        {
+          "line": "leon-oviedo-gijon",
+          "node": "villabona-de-asturias"
+        },
+        {
+          "line": "palencia-leon",
+          "node": "leon"
+        },
+        {
+          "line": "enlace-cambiador-vilecha",
+          "node": "aguja-iberica-vilecha"
+        },
+        {
+          "line": "lav-valladolid-leon",
+          "node": "aguja-cambiador-vilecha"
+        },
+        {
+          "line": "lav-madrid-valladolid",
+          "node": "valladolid-campo-grande"
+        }
+      ]
+    },
+    "08004": {
+      "exits": [
+        "villabona-de-asturias"
+      ],
+      "via": [
+        {
+          "line": "leon-oviedo-gijon",
+          "node": "villabona-de-asturias"
+        },
+        {
+          "line": "palencia-leon",
+          "node": "leon"
+        },
+        {
+          "line": "enlace-cambiador-vilecha",
+          "node": "aguja-iberica-vilecha"
+        },
+        {
+          "line": "lav-valladolid-leon",
+          "node": "aguja-cambiador-vilecha"
+        },
+        {
+          "line": "lav-madrid-valladolid",
+          "node": "valladolid-campo-grande"
+        }
+      ]
+    },
+    "10600": {
+      "exits": [
+        "villabona-de-asturias"
+      ],
+      "via": [
+        {
+          "line": "leon-oviedo-gijon",
+          "node": "villabona-de-asturias"
+        },
+        {
+          "line": "palencia-leon",
+          "node": "leon"
+        },
+        {
+          "line": "enlace-cambiador-vilecha",
+          "node": "aguja-iberica-vilecha"
+        },
+        {
+          "line": "lav-valladolid-leon",
+          "node": "aguja-cambiador-vilecha"
+        }
+      ]
+    },
+    "14100": {
+      "exits": [
+        "villabona-de-asturias"
+      ],
+      "via": [
+        {
+          "line": "leon-oviedo-gijon",
+          "node": "villabona-de-asturias"
+        },
+        {
+          "line": "palencia-leon",
+          "node": "leon"
+        },
+        {
+          "line": "enlace-cambiador-vilecha",
+          "node": "aguja-iberica-vilecha"
+        },
+        {
+          "line": "lav-valladolid-leon",
+          "node": "aguja-cambiador-vilecha"
+        }
+      ]
+    },
+    "15100": {
+      "exits": [
+        "villabona-de-asturias"
+      ],
+      "via": [
+        {
+          "line": "leon-oviedo-gijon",
+          "node": "villabona-de-asturias"
+        }
+      ]
+    },
+    "15122": {
+      "exits": [
+        "villabona-de-asturias"
+      ],
+      "via": [
+        {
+          "line": "leon-oviedo-gijon",
+          "node": "villabona-de-asturias"
+        }
+      ]
+    },
+    "15203": {
+      "exits": [
+        "villabona-de-asturias"
+      ],
+      "via": [
+        {
+          "line": "leon-oviedo-gijon",
+          "node": "villabona-de-asturias"
+        }
+      ]
+    },
+    "15211": {
+      "exits": [
+        "villabona-de-asturias"
+      ],
+      "via": [
+        {
+          "line": "leon-oviedo-gijon",
+          "node": "villabona-de-asturias"
+        }
+      ]
+    }
+  }
+}

@@ -12469,6 +12469,52 @@
       "coverage": "Vía entre los nodos 948229121 y 672783167. Trazado, ancho y equipamiento.",
       "notes": "Versión 16 del 2026-11-30. Se toma solo el recorrido hasta la estación de Quintana-Raneros.",
       "file": "raw/osm/via_199548594_quintana_2026-12-17.json"
+    },
+    {
+      "id": "adif-dependencias-aviles",
+      "name": "Dependencias de la línea 144 en Asturias",
+      "publisher": "© Administrador de infraestructuras ferroviarias",
+      "license": "© Administrador de infraestructuras ferroviarias. Cualquier uso con la mención de autoría indicada en la ficha",
+      "license_url": "https://www.arcgis.com/home/item.html?id=b181bd5b69bb40aca11892a6361c39f5",
+      "url": "https://www.arcgis.com/home/item.html?id=b181bd5b69bb40aca11892a6361c39f5",
+      "retrieved_on": "2026-12-16",
+      "coverage": "Villabona de Asturias, Nubledo y Avilés.",
+      "notes": "Edición V68. Nubledo identifica el cambio de vía doble a única.",
+      "file": "raw/adif/dependencias_aviles_2026-12-16.geojson"
+    },
+    {
+      "id": "osm-144-aviles",
+      "name": "Vías de Villabona de Asturias a Avilés",
+      "publisher": "Colaboradores de OpenStreetMap",
+      "license": "ODbL 1.0",
+      "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "url": "https://www.openstreetmap.org/relation/18364319",
+      "retrieved_on": "2026-12-17",
+      "coverage": "Relación 18364319 y vías 4762346 y 365235059.",
+      "notes": "Comprobación de la geometría de la línea y límite de 80 km/h en ambas vías a la salida de Villabona.",
+      "file": "raw/osm/relation_18364319_linea_144_2026-12-17.json"
+    },
+    {
+      "id": "transportes-villabona-2026",
+      "name": "Estudio informativo de la variante de Villabona. Memoria, página 16",
+      "publisher": "Ministerio de Transportes y Movilidad Sostenible",
+      "license": "Consulta pública del texto, sin redistribución",
+      "license_url": null,
+      "url": "https://cdn.transportes.gob.es/portal-web-transportes/ferroviario/estudios_planificacion/variante-villabona-linea-venta-banos-gijon-sanz-crespo/memoria/0_memoria_ei_variante_villabona.pdf#page=16",
+      "retrieved_on": "2026-12-17",
+      "coverage": "Características de la infraestructura actual, línea 144.",
+      "notes": "Descripción del trazado en uso. El proyecto de variante no forma parte de la línea. La línea de ancho ibérico está electrificada a 3 kV. El bloqueo cambia en Nubledo."
+    },
+    {
+      "id": "principado-pima-aviles",
+      "name": "Plan de Infraestructuras para la Movilidad de Asturias. Anexo 5, páginas 15 y 16",
+      "publisher": "Principado de Asturias",
+      "license": "Consulta pública del texto, sin redistribución",
+      "license_url": "https://www.asturias.es/aviso-legal",
+      "url": "https://www.asturias.es/documents/4911212/4919702/Anexo_5.pdf/7548acd6-c6f8-2919-df97-2bbb782724e4?t=1744716788505#page=15",
+      "retrieved_on": "2026-12-17",
+      "coverage": "Velocidades por tramo de la línea Villabona de Asturias – San Juan de Nieva.",
+      "notes": "La tabla separa los 85 km/h hasta Avilés de la velocidad al norte de la estación. Se consulta la infraestructura, sin incorporar horarios de Cercanías."
     }
   ]
 }

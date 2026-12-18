@@ -348,6 +348,7 @@ async def test_a_new_file_keeps_the_previous_dataset(
     passes += 40 - 18  # las de Haro que faltan en la entrada común de Miranda
     passes += 396  # acceso al cambiador de Burgos
     passes += 216 + 78 + 159  # Vilecha, Clasificación y Quintana
+    passes += 20 * 4  # los Alvia a Avilés siguen más allá de Villabona
     passes += 40 + 40  # los dos tramos propios de Haro
     passes += 854 + 288  # Ourense–Santiago, incluido el tramo común hasta la aguja de Conxo
     passes += 2  # los dos pasos de la 842 acreditados el 17 de noviembre

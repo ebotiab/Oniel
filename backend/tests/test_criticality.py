@@ -460,6 +460,7 @@ def test_snapshot_alternatives_add_up_with_the_counts_of_each_line(
         "enlace-cambiador-vilecha",
         "enlace-cambiador-clasificacion",
         "enlace-quintana-raneros",
+        "villabona-aviles",
     ]
     coverage = _read("coverage.json")
     assert str(exported.date) == coverage["reference_date"]
@@ -577,7 +578,8 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     # la vía de Casetas sí admite trenes que pasan por el cambiador.
     # La línea convencional ofrece otro camino entre Valladolid y Burgos.
     # En los ramales de Palencia el rodeo depende de la parada anterior y de la siguiente.
-    assert (len(none), len(without)) == (210, 434)
+    # Los cuatro tramos entre Villabona y Avilés carecen de desvío.
+    assert (len(none), len(without)) == (214, 438)
     # La convencional ofrece un camino físico desde Calatayud, con el corte
     # del Jalón documentado. Los autobuses no son circulaciones por esa vía.
     jalon = [s for s in exported.segments if s.segment_id.startswith("guadalajara-casetas:")]
@@ -706,6 +708,7 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
         ("enlace-cambiador-vilecha", [(12, 0)] * 2),
         ("enlace-cambiador-clasificacion", [(8, 0)] * 2),
         ("enlace-quintana-raneros", [(13, 13)] * 3),
+        ("villabona-aviles", [(2, 2)] * 4),
     ):
         assert [
             (s.trains, s.without_alternative)
@@ -811,6 +814,10 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
         "enlace-gobantes-bobadilla:bif-gobantes:bif-bobadilla": 6,
         "enlace-quintana-raneros:bif-quintana:rio-bernesga": 13,
         "enlace-quintana-raneros:rio-bernesga:bif-leon": 13,
+        "villabona-aviles:villabona-de-asturias:salida-villabona": 2,
+        "villabona-aviles:salida-villabona:fin-curva-villabona": 2,
+        "villabona-aviles:fin-curva-villabona:nubledo": 2,
+        "villabona-aviles:nubledo:aviles": 2,
         "enlace-quintana-raneros:bif-leon:quintana-raneros": 13,
         # Los tres tramos al sur de Gobantes son comunes a los trenes de Málaga.
         f"{LAV_MALAGA}:bif-gobantes:pb-alora": 63,

@@ -61,6 +61,7 @@ SPECS = [
     DATA_DIR / "curated" / "enlace-cambiador-vilecha.json",
     DATA_DIR / "curated" / "enlace-cambiador-clasificacion.json",
     DATA_DIR / "curated" / "enlace-quintana-raneros.json",
+    DATA_DIR / "curated" / "villabona-aviles.json",
 ]
 
 #: Una línea de juguete, con sus nodos en el orden del kilometraje.

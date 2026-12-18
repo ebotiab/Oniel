@@ -302,6 +302,7 @@ def test_graph_joins_the_lines_at_their_shared_nodes(graph: Graph, network: Red)
             + 6  # cuatro del cambiador y dos agujas en la 084
             + 5  # cuatro del acceso al cambiador de Burgos y una aguja en la 100
             + 10  # dos por cambiador en León, tres a Quintana y tres cortes de la 084 y la 130
+            + 4  # de Villabona de Asturias a Avilés
             + 35  # Guadalajara a Casetas por el valle del Jalón
             + 6  # Chamartín a Guadalajara por la vía de contorno
         )
@@ -328,6 +329,10 @@ def test_graph_joins_the_lines_at_their_shared_nodes(graph: Graph, network: Red)
         "zaragoza-delicias-miraflores",
         "miraflores-caspe-reus",
         "miraflores-tardienta-lleida",
+    }
+    assert Counter(e.line_id for e in graph.edges_at("villabona-de-asturias")) == {
+        "leon-oviedo-gijon": 2,
+        "villabona-aviles": 1,
     }
     assert Counter(e.line_id for e in graph.edges_at("bif-hoya-de-huesca")) == {
         "lav-zaragoza-huesca": 2,

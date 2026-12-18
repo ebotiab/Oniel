@@ -229,6 +229,7 @@ def test_validate_reports_coverage_and_unregistered_sources(tmp_path: Path) -> N
             "enlace-cambiador-vilecha": 2,
             "enlace-cambiador-clasificacion": 2,
             "enlace-quintana-raneros": 3,
+            "villabona-aviles": 4,
             "guadalajara-casetas": 35,
             "madrid-guadalajara": 6,
             "enlace-cambiador-zaragoza": 2,
@@ -264,6 +265,7 @@ def test_validate_reports_coverage_and_unregistered_sources(tmp_path: Path) -> N
             "enlace-cambiador-vilecha": 2,
             "enlace-cambiador-clasificacion": 2,
             "enlace-quintana-raneros": 3,
+            "villabona-aviles": 4,
             "guadalajara-casetas": 35,
             "madrid-guadalajara": 6,
             "zaragoza-teruel-sagunt": 40,
@@ -298,6 +300,7 @@ def test_validate_reports_coverage_and_unregistered_sources(tmp_path: Path) -> N
             "enlace-cambiador-villamuriel": 3,
             "enlace-cambiador-burgos": 2,
             "enlace-quintana-raneros": 3,
+            "villabona-aviles": 4,
             "guadalajara-casetas": 35,
             "madrid-guadalajara": 6,
             "lleida-valls-sant-vicenc": 18,
@@ -412,6 +415,18 @@ def test_every_segment_of_every_loaded_line_has_its_signalling_with_source_and_d
                 }:
                     assert value.checked_on == dt.date(2026, 12, 17)
                     assert value.source_id == DR
+                    assert (
+                        value.value
+                        == {
+                            "proteccion_tren": "asfa",
+                            "bloqueo": "bau" if segment.tracks == 1 else "bab",
+                            "mando": "ctc",
+                        }[attribute]
+                    )
+                    continue
+                if net.spec.line.id == "villabona-aviles":
+                    assert value.checked_on == dt.date(2026, 12, 17)
+                    assert value.source_id == "transportes-villabona-2026"
                     assert (
                         value.value
                         == {
