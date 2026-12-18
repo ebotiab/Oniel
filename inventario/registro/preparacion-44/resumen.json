@@ -1,0 +1,18 @@
+{
+  "nodos_por_revisar": 349,
+  "pares_de_paradas_de_enlace": 41,
+  "pasos_sin_parada_por_eje": 31,
+  "partes_sin_paralelas": 15,
+  "ejes_sin_coincidencia": 20,
+  "familias_de_trabajo": 14,
+  "ejes_con_lectura_en_ambos_sentidos": 18,
+  "requieren_revisión_del_trazado": {
+    "430-sur": "Empalme discontinuo entre 044300120 y 044360005 (453.7 m)",
+    "762": "Dependencias discontinuas entre 087620005 y 087600015"
+  },
+  "ejes_por_grupo": {
+    "1": 9,
+    "2": 4,
+    "3": 1
+  }
+}

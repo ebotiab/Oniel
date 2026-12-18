@@ -1,0 +1,195 @@
+{
+  "commit": "78b32fcb067f121822c80d060112b85d1700d91c",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-18T16:34:43+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-18T15:37:25.306Z",
+    "fin": "2026-12-18T15:38:09.509Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 2268,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/utrera-osuna-bobadilla",
+        "identificador": "esquema",
+        "t": 1404,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/utrera-osuna-bobadilla:marchena:osuna",
+        "identificador": "lista-servicios",
+        "t": 3819,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/utrera-osuna-bobadilla:osuna:salida-osuna",
+        "identificador": "lista-servicios",
+        "t": 3106,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/utrera-osuna-bobadilla:aguja-antequera-norte:antequera-santa-ana",
+        "identificador": "lista-servicios",
+        "t": 2855,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/nodo/osuna",
+        "identificador": "lista-destinos",
+        "t": 5338,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/sevilla-santa-justa/antequera-santa-ana",
+        "identificador": "recorrido",
+        "t": 982,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/antequera-santa-ana/sevilla-santa-justa",
+        "identificador": "recorrido",
+        "t": 1044,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/sevilla-santa-justa/bobadilla",
+        "identificador": "recorrido",
+        "t": 1074,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/bobadilla/sevilla-santa-justa",
+        "identificador": "recorrido",
+        "t": 850,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/utrera-osuna-bobadilla:osuna:salida-osuna/cierre/2026-12-25/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 6850,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 21,
+      "tiles.openfreemap.org net::ERR_ABORTED": 12
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 50
+  },
+  "movil": {
+    "inicio": "2026-12-18T15:38:09.580Z",
+    "fin": "2026-12-18T15:38:50.042Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1374,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/utrera-osuna-bobadilla",
+        "identificador": "esquema",
+        "t": 1365,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/utrera-osuna-bobadilla:marchena:osuna",
+        "identificador": "lista-servicios",
+        "t": 4143,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/utrera-osuna-bobadilla:osuna:salida-osuna",
+        "identificador": "lista-servicios",
+        "t": 2479,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/utrera-osuna-bobadilla:aguja-antequera-norte:antequera-santa-ana",
+        "identificador": "lista-servicios",
+        "t": 3728,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/nodo/osuna",
+        "identificador": "lista-destinos",
+        "t": 1469,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/sevilla-santa-justa/antequera-santa-ana",
+        "identificador": "recorrido",
+        "t": 736,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/antequera-santa-ana/sevilla-santa-justa",
+        "identificador": "recorrido",
+        "t": 785,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/sevilla-santa-justa/bobadilla",
+        "identificador": "recorrido",
+        "t": 727,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/bobadilla/sevilla-santa-justa",
+        "identificador": "recorrido",
+        "t": 1757,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/utrera-osuna-bobadilla:osuna:salida-osuna/cierre/2026-12-25/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 5659,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 28,
+      "tiles.openfreemap.org net::ERR_ABORTED": 6
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 33
+  }
+}

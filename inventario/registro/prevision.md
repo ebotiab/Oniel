@@ -1,8 +1,8 @@
 # Tiempo de las entregas y alcance de la previsión
 
-## Corte del 18 de diciembre de 2026 a las 16:02 en Madrid
+## Corte del 18 de diciembre de 2026 a las 16:38 en Madrid
 
-Para el trabajo identificado, si se pueden agrupar las entregas previstas, la estimación provisional es **de 31 a 88 horas naturales**, aproximadamente del **19 al 22 de diciembre** si se mantiene la actividad seguida y se dispone de las fuentes. La confianza es baja. No hay fecha de cierre nacional. Faltan, entre otros datos, horarios reutilizables para Ouigo desde el 13/12. También siguen abiertos el contraste de los regionales autonómicos, los accesos paralelos, los horarios de frontera y la conciliación de la red métrica.
+Para el trabajo identificado, si se pueden agrupar las entregas previstas, la estimación provisional es **de 30 a 86 horas naturales**, aproximadamente del **19 al 22 de diciembre** si se mantiene la actividad seguida y se dispone de las fuentes. La confianza es baja. No hay fecha de cierre nacional. Faltan, entre otros datos, horarios reutilizables para Ouigo desde el 13/12. También siguen abiertos el contraste de los regionales autonómicos, los accesos paralelos, los horarios de frontera y la conciliación de la red métrica.
 
 ### Muestra
 
@@ -12,20 +12,20 @@ Para el trabajo identificado, si se pueden agrupar las entregas previstas, la es
 
 ### Hipótesis de trabajo
 
-Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se cruzan los [ejes sin correspondencia](revision-62/ejes.tsv) y las [familias de recorridos](preparacion-43/familias.tsv). Se comprueba que cada eje pendiente aparezca una sola vez. La suma incluye el proceso de revisión, asignación, preparación, pruebas, CI, despliegue y verificación. Es un intervalo de planificación. No es un intervalo estadístico ni una fecha de cierre garantizada.
+Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se cruzan los [ejes sin correspondencia](revision-63/ejes.tsv) y las [familias de recorridos](preparacion-44/familias.tsv). Se comprueba que cada eje pendiente aparezca una sola vez. La suma incluye el proceso de revisión, asignación, preparación, pruebas, CI, despliegue y verificación. Es un intervalo de planificación. No es un intervalo estadístico ni una fecha de cierre garantizada.
 
 | Trabajo pendiente | Unidades | Minutos por unidad | Base de cálculo |
 |---|---:|---:|---|
 | Ramales y accesos con hasta tres tramos | 4 | 42–135 | Turno de datos y tiempo desde la primera investigación del doble ramal #395 |
-| Corredores con 4 a 20 tramos | 5 | 55–135 | Intervalo con repetición de CI de #389 y preparación completa de #395 |
+| Corredores con 4 a 20 tramos | 4 | 55–135 | Intervalo con repetición de CI de #389 y preparación completa de #395 |
 | Más de 20 tramos, otros gestores, fronteras, cambios de ancho o geometría pendiente | 6 | 100–270 | Desde #343 hasta dos trabajos con el tiempo total de #395 |
 | Prolongaciones de corredores con parte ya cargada | 2 | 100–270 | Comprobación de enlaces, estaciones y patrones en tramos extensos |
-| Revisiones de lo publicado, por zonas | 5 | 42–132 | Mediana de los 58 últimos intervalos de datos y tiempo de #366 sin solapar |
+| Revisiones de lo publicado, por zonas | 5 | 42–132 | Mediana de los 59 últimos intervalos de datos y tiempo de #366 sin solapar |
 | Calendarios, desvíos y reaperturas | 2 | 42–132 | #348 y #396 |
 | Contraste y carga autonómica adicional | 3 | 100–270 | #367, #375 y #376 |
 | Auditoría final y repetición del contraste | 1 | 73–132 | Prueba del conjunto y comprobación de producción |
 
-En total son 1.910–5.241 minutos. El cálculo anterior descontaba únicamente las pruebas y la espera hasta el despliegue. Ahora se cuentan trabajos completos por familia y se mide la cadencia con preparación simultánea. No se vuelve a descontar el tiempo de CI, las pruebas o el ahorro del exportador. La parte baja exige una preparación adelantada y que los recorridos afines puedan compartir controles. Para los casos complejos sin muestra nueva se mantiene un mínimo de 100 minutos. En el extremo alto se reservan dos ciclos completos y puede ser necesario dividir algún grupo. Si aparecen servicios, discrepancias o accesos nuevos se recalculará su efecto.
+En total son 1.855–5.106 minutos. El cálculo anterior descontaba únicamente las pruebas y la espera hasta el despliegue. Ahora se cuentan trabajos completos por familia y se mide la cadencia con preparación simultánea. No se vuelve a descontar el tiempo de CI, las pruebas o el ahorro del exportador. La parte baja exige una preparación adelantada y que los recorridos afines puedan compartir controles. Para los casos complejos sin muestra nueva se mantiene un mínimo de 100 minutos. En el extremo alto se reservan dos ciclos completos y puede ser necesario dividir algún grupo. Si aparecen servicios, discrepancias o accesos nuevos se recalculará su efecto.
 
 ### Entregas compartidas
 
@@ -434,3 +434,9 @@ Van 89 entregas verificadas. La mediana desde la apertura de la PR es de 26 min 
 Desde las 12:27:43 hasta la [verificación en el visor](3812902/visor.json) a las 16:02:59 transcurrieron 215 min 16 s. El turno de datos empezó a las 15:20:45 y duró 42 min 14 s. La [PR #551](https://github.com/ebotiab/Oniel/pull/551) se abrió a las 15:30:26 y se fusionó a las 15:49:34. El [CI](https://github.com/ebotiab/Oniel/actions/runs/50315983788) y la fusión llevaron 19 min 08 s. El despliegue y su verificación ocuparon 13 min 25 s. Se contrastan también los servicios de El Chorro (#543) y los autobuses de Algeciras (#541).
 
 Van 90 entregas verificadas. La mediana desde la apertura de la PR es de 26 min 39 s en 75 ciclos de servidor. Entre entregas de datos hubo 58 intervalos con una mediana de 42 min 14 s. Quedan 22 ejes sin correspondencia en 15 grupos de trabajo y 2 ampliaciones de ejes con una parte ya contrastada. Se revisan dos velocidades en líneas ya medidas. No cambian la longitud de los tramos ni el número de viajes. Se evita atribuir la velocidad de la vía vecina a un tramo que acaba justo en la aguja.
+
+### Utrera – Bobadilla por Osuna
+
+Desde las 11:24:12 hasta la [verificación en el visor](78b32fc/visor.json) a las 16:38:50 transcurrieron 314 min 38 s. El turno de datos empezó a las 16:02:59 y duró 35 min 51 s. La [PR #553](https://github.com/ebotiab/Oniel/pull/553) se abrió a las 16:13:05 y se fusionó a las 16:22:30. El [CI](https://github.com/ebotiab/Oniel/actions/runs/50323916422) y la fusión llevaron 9 min 25 s. El despliegue y su verificación ocuparon 16 min 20 s. Se comprueban también los transbordos de Algeciras (#541), las vías de Montijo (#540) y las horas de paso en los enlaces (#545).
+
+Van 91 entregas verificadas. La mediana desde la apertura de la PR es de 26 min 38 s en 76 ciclos de servidor. Entre entregas de datos hubo 59 intervalos con una mediana de 42 min 13 s. Quedan 20 ejes sin correspondencia en 14 grupos de trabajo y 2 ampliaciones de ejes con una parte ya contrastada. Las líneas 422, 460, 418 y 430 hasta Bobadilla aportan 122,932 km de referencia. Se usa el origen B5103 de Adif, 54 m antes del aparato de vía, y se comprueba la continuidad de la plataforma con la 400. Los regionales salen de la línea de Cádiz en la bifurcación Utrera. Se distinguen los de Osuna de los que siguen por Antequera-Santa Ana y Bobadilla.
