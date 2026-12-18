@@ -136,6 +136,7 @@ class Settings(BaseSettings):
         "medina-zamora-sanabria",
         "caceres-valencia-de-alcantara",
         "merida-zafra-los-rosales",
+        "zafra-huelva",
     ]
 
 

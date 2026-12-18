@@ -490,6 +490,29 @@
       ],
       "from_stop_id": "37500",
       "to_stop_id": "40100"
+    },
+    {
+      "id": "regionales-de-zafra-a-huelva",
+      "description": "Los regionales de Huelva salen del andén de Zafra por la vía de Los Rosales y se desvían hacia Fregenal en la primera bifurcación.",
+      "consecutive_stop_ids": [
+        "40100",
+        "42005"
+      ],
+      "from_stop_id": "40100",
+      "to_stop_id": "42005",
+      "stop_mappings": {
+        "42005": {
+          "exits": [
+            "bif-zafra"
+          ],
+          "via": [
+            {
+              "line": "zafra-huelva",
+              "node": "bif-zafra"
+            }
+          ]
+        }
+      }
     }
   ]
 }
