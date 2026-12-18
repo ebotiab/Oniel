@@ -202,7 +202,7 @@ El comparador del visor (`/recorridos/<desde>/<hasta>`) responde a «¿cómo se 
 | Ourense ↔ Vigo-Urzáiz | 146,0 km por el Miño y Cesantes, 178,4 km por Conxo y 181,6 km por Santiago | La primera opción requiere invertir la marcha en Redondela y Arcade y atraviesa el corte del Miño. El comparador distingue Conxo de la inversión en Santiago antes de repetir una de las dos opciones por Padrón o Portela. |
 | Santiago ↔ Vigo-Urzáiz | 93,8 km por la directa, 94,0 km por Portela, 95,7 km por Padrón y 95,9 km por ambas | El grafo y la API distinguen las cuatro combinaciones. El comparador enseña las tres primeras y avisa en el detalle de que hay otra más larga. |
 | Málaga-María Zambrano ↔ Granada | 165,0 km por Gobantes – Bobadilla, 49 min y once tramos, sin inversión | El recorrido previo a la carga medía 171,9 km por Santa Ana |
-| Sevilla-Santa Justa ↔ Granada | 352,1 km por Santa Ana con inversión en Córdoba, 427,3 km por Linares-Baeza sin inversión | — |
+| Sevilla-Santa Justa ↔ Granada | 352,1 km por Santa Ana con inversión en Córdoba, 429,9 km por Palma del Río, Córdoba y Linares-Baeza sin inversión | — |
 | Manzanares – Ciudad Real | 64,4 km | El rodeo más corto, de 602,7 km por Cuenca, supera el doble |
 | Sevilla – Manzanares | 363,9 km por Ciudad Real y 373,8 km por Palma del Río y Córdoba | La vuelta por Madrid supera el límite |
 | Córdoba – Sevilla | 126,6 km por la alta velocidad y 129,3 km por la convencional | Ambas llegan a Santa Justa, por accesos distintos |
