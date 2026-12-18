@@ -1,0 +1,35 @@
+{
+  "fuente_c1": "https://ssl.renfe.com/ftransit/Fichero_CER_FOMENTO/fomento_transit.zip",
+  "huella_c1": "a3c68e10b67f1ce9b55b3dff6196d25f7bbe0aac11ae308746495c961de9c6cb",
+  "huella_regionales": "557056acfe29f3ae0d8b90e1c12294fcccc3ac4baf5970e641f8118adfec6514",
+  "desde": "2026-12-18",
+  "hasta": "2027-01-16",
+  "solo_c1": [
+    [
+      "71800",
+      "2026-12-25"
+    ]
+  ],
+  "coincidencias_completas": [
+    [
+      "71800",
+      "2027-01-01",
+      "7180022027-01-01"
+    ]
+  ],
+  "regionales_hasta_ribadeo_o_mas": {
+    "71800": 28,
+    "71801": 30,
+    "71802": 30,
+    "71803": 28,
+    "71811": 30,
+    "71813": 30,
+    "71830": 30,
+    "71832": 30
+  },
+  "diferencias_en_salidas_de_la_oferta_local": {
+    "71830 05107 120 s": 30,
+    "71830 05127 120 s": 30,
+    "71832 05139 60 s": 30
+  }
+}

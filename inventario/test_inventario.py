@@ -480,6 +480,20 @@ class Infraestructura(unittest.TestCase):
             self.assertEqual((a.b, b.a, b.b, b.length), ("31412", "31412", f"fondo-{code}", metres))
             self.assertEqual(a.length + b.length, a.section.length)
 
+    def test_el_ferrocarril_de_la_costa_no_comparte_via_con_la_linea_de_betanzos(self):
+        costa = self.axes["740"]
+        ferrol = costa.cut("21010", "05193")
+        self.assertEqual(
+            [s.part.section.key for s in ferrol], [f"0874000{i}0" for i in range(1, 8)]
+        )
+        self.assertEqual(sum(s.part.length for s in ferrol), 146310)
+        self.assertEqual(sum(s.part.length for s in costa.cut("05139", "21010")), 52592)
+        self.assertEqual(
+            [s.part.key for s in costa.cut("05193", "21010")], [s.part.key for s in ferrol[::-1]]
+        )
+        otros = [*self.axes["804"].steps, *costa.cut("05193", "05325")]
+        self.assertTrue({s.part.key for s in ferrol}.isdisjoint(s.part.key for s in otros))
+
     def test_betanzos_una_via_dos_pasos_por_el_acceso_a_la_estacion(self):
         ocho = self.axes["800"]
         cuatro = self.axes["804"]

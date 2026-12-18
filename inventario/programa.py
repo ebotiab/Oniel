@@ -38,6 +38,7 @@ DIVERTED = frozenset("15032 15035 17050 17056 17501 17505 18093 18096".split())
 # El inventario guarda las claves de identificación, sin el horario de Cercanías.
 LOCAL = {
     ("54403", "54413"): ("C2 de Málaga", set(C2)),
+    ("05139", "21010"): ("C1 de Ferrol", {"71800"}),
     ("65411", "71500"): ("RT2", {str(i) for i in range(15210, 15226)}),
     ("78400", "78500"): (
         "RL3/RL4",
