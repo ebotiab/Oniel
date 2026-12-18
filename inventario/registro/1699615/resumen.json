@@ -1,0 +1,41 @@
+{
+  "catálogo_en_estudio": {
+    "AV": {
+      "metros_contrastados": 6821845,
+      "metros_de_ejes_en_estudio": 9096833
+    },
+    "MD": {
+      "metros_contrastados": 10194207,
+      "metros_de_ejes_en_estudio": 12834631
+    },
+    "total": {
+      "metros_contrastados": 11505503,
+      "metros_de_ejes_en_estudio": 13266989
+    }
+  },
+  "cobertura_nacional": null,
+  "commit": "169961586b9f423f02b6fbd43c44098548bfa51e",
+  "comprobaciones_de_integridad_fallidas": 0,
+  "con_última_fecha_anterior": 39,
+  "corte": "2026-12-16",
+  "diferencias": {
+    "fuente caducada en la aplicación": 1,
+    "parada conservada durante el transbordo": 86,
+    "parada del visor sin patrón esperado": 8,
+    "parada o límite sin código en el visor": 242,
+    "tramo publicado sin correspondencia revisada": 1
+  },
+  "día_del_visor": "2026-12-18",
+  "ejes_con_algún_intervalo": 103,
+  "estado_de_la_asignación": {
+    "asignado": 875,
+    "sin asignar": 8
+  },
+  "patrones": 883,
+  "ámbitos": {
+    "AV": 284,
+    "AV+MD": 42,
+    "MD": 542,
+    "otra LD en estudio": 15
+  }
+}

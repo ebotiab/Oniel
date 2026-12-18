@@ -1,0 +1,225 @@
+{
+  "commit": "169961586b9f423f02b6fbd43c44098548bfa51e",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-18T18:29:57+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-18T17:33:50.523Z",
+    "fin": "2026-12-18T17:35:15.685Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 3065,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/ferrol-ribadeo",
+        "identificador": "esquema",
+        "t": 2199,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/nodo/ferrol",
+        "identificador": "nodo-lineas",
+        "t": 1967,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/ferrol-ribadeo:ferrol:san-xoan",
+        "identificador": "lista-servicios",
+        "t": 7597,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/ferrol-ribadeo:o-barqueiro:o-vicedo",
+        "identificador": "lista-servicios",
+        "t": 8263,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/ferrol-ribadeo:rinlo:ribadeo",
+        "identificador": "lista-servicios",
+        "t": 7042,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/nodo/viveiro",
+        "identificador": "lista-destinos",
+        "t": 2811,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/ferrol/ribadeo",
+        "identificador": "recorrido",
+        "t": 1049,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/ribadeo/ferrol",
+        "identificador": "recorrido",
+        "t": 2557,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/ortigueira/ribadeo",
+        "identificador": "recorrido",
+        "t": 1985,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/ribadeo/ortigueira",
+        "identificador": "recorrido",
+        "t": 2538,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/ferrol-ribadeo:o-barqueiro:o-vicedo/cierre/2027-01-01/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 4878,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/ferrol-ribadeo:o-barqueiro:o-vicedo/cierre/2027-01-12/00:00-23:59",
+        "identificador": "sim-resultado-interrumpido",
+        "t": 4080,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 12,
+      "oniel.vercel.app net::ERR_ABORTED": 5,
+      "tiles.openfreemap.org net::ERR_ABORTED": 14
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 78
+  },
+  "movil": {
+    "inicio": "2026-12-18T17:35:15.831Z",
+    "fin": "2026-12-18T17:36:38.692Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1401,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/ferrol-ribadeo",
+        "identificador": "esquema",
+        "t": 2315,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/nodo/ferrol",
+        "identificador": "nodo-lineas",
+        "t": 1219,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/ferrol-ribadeo:ferrol:san-xoan",
+        "identificador": "lista-servicios",
+        "t": 8489,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/ferrol-ribadeo:o-barqueiro:o-vicedo",
+        "identificador": "lista-servicios",
+        "t": 4468,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/ferrol-ribadeo:rinlo:ribadeo",
+        "identificador": "lista-servicios",
+        "t": 5240,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/nodo/viveiro",
+        "identificador": "lista-destinos",
+        "t": 5829,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/ferrol/ribadeo",
+        "identificador": "recorrido",
+        "t": 890,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/ribadeo/ferrol",
+        "identificador": "recorrido",
+        "t": 1649,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/ortigueira/ribadeo",
+        "identificador": "recorrido",
+        "t": 1488,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/ribadeo/ortigueira",
+        "identificador": "recorrido",
+        "t": 1842,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/ferrol-ribadeo:o-barqueiro:o-vicedo/cierre/2027-01-01/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 5553,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/ferrol-ribadeo:o-barqueiro:o-vicedo/cierre/2027-01-12/00:00-23:59",
+        "identificador": "sim-resultado-interrumpido",
+        "t": 4221,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "tiles.openfreemap.org net::ERR_ABORTED": 10,
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 4,
+      "oniel.vercel.app net::ERR_ABORTED": 6
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 75
+  }
+}
