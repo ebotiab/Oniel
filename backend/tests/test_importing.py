@@ -136,6 +136,7 @@ async def test_import_all_skips_when_nothing_changed(capfire: CaptureLogfire) ->
             + 48  # Valladolid – Venta de Baños y los dos accesos de Palencia
             + 4  # 18214 y 18215
             + 14  # regionales por Quintana y 37188
+            + 28  # viajes nuevos por Monforte de Lemos
         )
         assert first["gtfs"][0]["trips_imported"] == expected
         # misma huella: se salta sin tocar la base

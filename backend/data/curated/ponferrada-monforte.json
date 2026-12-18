@@ -1,0 +1,578 @@
+{
+  "line": {
+    "id": "ponferrada-monforte",
+    "name": "Línea convencional Ponferrada – Monforte de Lemos",
+    "short_name": "800",
+    "sort_order": 99,
+    "zone": "galicia",
+    "mode": "ferrocarril",
+    "infrastructure_manager": "adif",
+    "gauge_mm": 1668,
+    "electrification": "3 kV CC",
+    "max_speed_kmh": 160,
+    "tracks": 1,
+    "reference_length_km": 110.101,
+    "status": "disponible",
+    "verification_source_id": "adif-declaracion-red-2026-mapas",
+    "description": "La línea sale del Bierzo por Toral de los Vados y entra en Galicia junto al embalse de Peñarrubia. Sigue el Sil por Valdeorras y, pasado San Clodio-Quiroga, se separa del río para subir hacia A Pobra do Brollón y Monforte de Lemos.",
+    "geometry_source": {
+      "source_id": "adif-tramos-v68",
+      "parts": [
+        {
+          "adif_sections": [
+            "068000085",
+            "068000095",
+            "068000105",
+            "068000120"
+          ],
+          "source_id": "adif-tramos-v68",
+          "file": "raw/adif/tramos_2026-12-16.geojson.gz",
+          "trim": true,
+          "from": [
+            -6.6020261,
+            42.5456245
+          ],
+          "to": [
+            -7.5031968,
+            42.5295549
+          ]
+        }
+      ]
+    }
+  },
+  "operators": [
+    {
+      "id": "adif",
+      "name": "Adif / Adif Alta Velocidad",
+      "role": "administrador_infraestructura",
+      "source_id": "adif-mapa-red"
+    },
+    {
+      "id": "renfe",
+      "name": "Renfe Viajeros",
+      "role": "operador",
+      "source_id": "renfe-gtfs-av-ld-md"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "ponferrada",
+      "name": "Ponferrada",
+      "kind": "estacion",
+      "position": {
+        "lon": -6.6020261,
+        "lat": 42.5456245
+      },
+      "shared": true,
+      "anchor_geometry": true
+    },
+    {
+      "id": "dehesas",
+      "name": "Dehesas",
+      "kind": "referencia",
+      "adif_code": "20201",
+      "position": {
+        "lon": -6.68611711923243,
+        "lat": 42.5437643081802
+      },
+      "source_id": "adif-dependencias-sil",
+      "rank": "secundario",
+      "description": "Los trenes de viajeros del horario consultado pasan por aquí sin parar."
+    },
+    {
+      "id": "villadepalos",
+      "name": "Villadepalos",
+      "kind": "estacion",
+      "adif_code": "20203",
+      "position": {
+        "lon": -6.75114010898662,
+        "lat": 42.5368607082541
+      },
+      "source_id": "adif-dependencias-sil"
+    },
+    {
+      "id": "toral-de-los-vados",
+      "name": "Toral de los Vados",
+      "kind": "estacion",
+      "adif_code": "20204",
+      "position": {
+        "lon": -6.77661235874011,
+        "lat": 42.5410593853899
+      },
+      "source_id": "adif-dependencias-sil"
+    },
+    {
+      "id": "covas",
+      "name": "Covas",
+      "kind": "estacion",
+      "adif_code": "20207",
+      "position": {
+        "lon": -6.83084760571245,
+        "lat": 42.4752575181476
+      },
+      "source_id": "adif-dependencias-sil"
+    },
+    {
+      "id": "quereno",
+      "name": "Quereño",
+      "kind": "estacion",
+      "adif_code": "20208",
+      "position": {
+        "lon": -6.82957245455474,
+        "lat": 42.4206746938938
+      },
+      "source_id": "adif-dependencias-sil"
+    },
+    {
+      "id": "sobradelo",
+      "name": "Sobradelo",
+      "kind": "estacion",
+      "adif_code": "20210",
+      "position": {
+        "lon": -6.91194986838515,
+        "lat": 42.4148280592562
+      },
+      "source_id": "adif-dependencias-sil"
+    },
+    {
+      "id": "o-barco-de-valdeorras",
+      "name": "O Barco de Valdeorras",
+      "kind": "estacion",
+      "adif_code": "20211",
+      "position": {
+        "lon": -6.98508194508469,
+        "lat": 42.4182345449611
+      },
+      "source_id": "adif-dependencias-sil"
+    },
+    {
+      "id": "vilamartin-de-valdeorras",
+      "name": "Vilamartín de Valdeorras",
+      "kind": "estacion",
+      "adif_code": "20212",
+      "position": {
+        "lon": -7.06146433589769,
+        "lat": 42.4115576252749
+      },
+      "source_id": "adif-dependencias-sil"
+    },
+    {
+      "id": "a-rua-petin",
+      "name": "A Rúa-Petín",
+      "kind": "estacion",
+      "adif_code": "20213",
+      "position": {
+        "lon": -7.11329593582565,
+        "lat": 42.3926608964959
+      },
+      "source_id": "adif-dependencias-sil"
+    },
+    {
+      "id": "montefurado",
+      "name": "Montefurado",
+      "kind": "estacion",
+      "adif_code": "20214",
+      "position": {
+        "lon": -7.19457219556097,
+        "lat": 42.3937428695906
+      },
+      "source_id": "adif-dependencias-sil"
+    },
+    {
+      "id": "soldon-sequeiros",
+      "name": "Soldón-Sequeiros",
+      "kind": "referencia",
+      "adif_code": "20215",
+      "position": {
+        "lon": -7.22755719085711,
+        "lat": 42.4454623782648
+      },
+      "source_id": "adif-dependencias-sil",
+      "rank": "secundario",
+      "description": "Los trenes de viajeros del horario consultado pasan por aquí sin parar."
+    },
+    {
+      "id": "san-clodio-quiroga",
+      "name": "San Clodio-Quiroga",
+      "kind": "estacion",
+      "adif_code": "20216",
+      "position": {
+        "lon": -7.28719605059863,
+        "lat": 42.4652210346261
+      },
+      "source_id": "adif-dependencias-sil"
+    },
+    {
+      "id": "freixeiro",
+      "name": "Freixeiro",
+      "kind": "referencia",
+      "adif_code": "20217",
+      "position": {
+        "lon": -7.34436771202323,
+        "lat": 42.4833360020017
+      },
+      "source_id": "adif-dependencias-sil",
+      "rank": "secundario",
+      "description": "Los trenes de viajeros del horario consultado pasan por aquí sin parar."
+    },
+    {
+      "id": "a-pobra-do-brollon",
+      "name": "A Pobra do Brollón",
+      "kind": "estacion",
+      "adif_code": "20218",
+      "position": {
+        "lon": -7.40008652342181,
+        "lat": 42.5337353427541
+      },
+      "source_id": "adif-dependencias-sil",
+      "description": "El regional que viene de Ourense para aquí camino de Ponferrada. En sentido contrario pasa sin detenerse."
+    },
+    {
+      "id": "monforte-de-lemos",
+      "name": "Monforte de Lemos",
+      "kind": "estacion",
+      "adif_code": "20300",
+      "position": {
+        "lon": -7.50347904359973,
+        "lat": 42.529591346398
+      },
+      "source_id": "adif-dependencias-sil",
+      "description": "Las líneas de Ponferrada y de Ourense llegan a la estación por el mismo lado. Para pasar de una a otra, los trenes cambian aquí de sentido. Por el extremo opuesto la vía continúa hacia Lugo.",
+      "details": {
+        "reversal_pairs": [
+          [
+            "ponferrada-monforte:a-pobra-do-brollon:monforte-de-lemos",
+            "monforte-ourense:monforte-de-lemos:canaval"
+          ]
+        ],
+        "reversal_pairs_source_id": "adif-tramos-v68",
+        "reversal_pairs_checked_on": "2026-12-18"
+      }
+    }
+  ],
+  "connections": [],
+  "attribute_sections": [
+    {
+      "attribute": "tracks",
+      "from_node": "ponferrada",
+      "to_node": "monforte-de-lemos",
+      "value": 1,
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-17",
+      "note": "Vía única en los tramos de la línea 800 del catálogo V68."
+    },
+    {
+      "attribute": "gauge",
+      "from_node": "ponferrada",
+      "to_node": "monforte-de-lemos",
+      "value": "iberico",
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-17",
+      "note": "Ancho ibérico en todo el recorrido, también en las estaciones de enlace."
+    },
+    {
+      "attribute": "electrification",
+      "from_node": "ponferrada",
+      "to_node": "monforte-de-lemos",
+      "value": "3 kV CC",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "El mapa 3 de Adif representa el tramo en ancho ibérico con electrificación de 3 kV."
+    },
+    {
+      "attribute": "proteccion_tren",
+      "from_node": "ponferrada",
+      "to_node": "monforte-de-lemos",
+      "value": "asfa",
+      "source_id": "osm-800-sil",
+      "checked_on": "2026-12-17",
+      "note": "Las vías entre las dos estaciones llevan ASFA en la relación ferroviaria de OpenStreetMap."
+    },
+    {
+      "attribute": "mando",
+      "from_node": "ponferrada",
+      "to_node": "monforte-de-lemos",
+      "value": "ctc",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Control de tráfico centralizado en el mapa 4 de Adif."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "ponferrada",
+      "to_node": "monforte-de-lemos",
+      "value": "bau",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Bloqueo automático en vía única en el mapa 4 de Adif."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "ponferrada",
+      "to_node": "toral-de-los-vados",
+      "value": 160,
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Máxima del tramo de Ponferrada a Toral de los Vados en el mapa 3 de Adif."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "toral-de-los-vados",
+      "to_node": "monforte-de-lemos",
+      "value": 120,
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Máxima del tramo de Toral de los Vados a Monforte de Lemos en el mapa 3 de Adif."
+    }
+  ],
+  "corridor_filter": {
+    "description": "Todos los trenes del horario consultado paran en los extremos de este tramo de la línea 800.",
+    "min_node_stops": 2
+  },
+  "stop_mappings": {
+    "20200": {
+      "node": "ponferrada"
+    },
+    "20203": {
+      "node": "villadepalos"
+    },
+    "20204": {
+      "node": "toral-de-los-vados"
+    },
+    "20207": {
+      "node": "covas"
+    },
+    "20208": {
+      "node": "quereno"
+    },
+    "20210": {
+      "node": "sobradelo"
+    },
+    "20211": {
+      "node": "o-barco-de-valdeorras"
+    },
+    "20212": {
+      "node": "vilamartin-de-valdeorras"
+    },
+    "20213": {
+      "node": "a-rua-petin"
+    },
+    "20214": {
+      "node": "montefurado"
+    },
+    "20216": {
+      "node": "san-clodio-quiroga"
+    },
+    "20218": {
+      "node": "a-pobra-do-brollon"
+    },
+    "20300": {
+      "node": "monforte-de-lemos"
+    },
+    "04040": {
+      "exits": [
+        "ponferrada"
+      ]
+    },
+    "04104": {
+      "exits": [
+        "ponferrada"
+      ]
+    },
+    "08223": {
+      "exits": [
+        "monforte-de-lemos"
+      ]
+    },
+    "11014": {
+      "exits": [
+        "ponferrada"
+      ]
+    },
+    "11200": {
+      "exits": [
+        "ponferrada"
+      ]
+    },
+    "11208": {
+      "exits": [
+        "ponferrada"
+      ]
+    },
+    "14100": {
+      "exits": [
+        "ponferrada"
+      ]
+    },
+    "15100": {
+      "exits": [
+        "ponferrada"
+      ]
+    },
+    "20100": {
+      "exits": [
+        "ponferrada"
+      ]
+    },
+    "20111": {
+      "exits": [
+        "ponferrada"
+      ]
+    },
+    "22001": {
+      "exits": [
+        "monforte-de-lemos"
+      ]
+    },
+    "22002": {
+      "exits": [
+        "monforte-de-lemos"
+      ]
+    },
+    "22003": {
+      "exits": [
+        "monforte-de-lemos"
+      ]
+    },
+    "22004": {
+      "exits": [
+        "monforte-de-lemos"
+      ]
+    },
+    "22005": {
+      "exits": [
+        "monforte-de-lemos"
+      ]
+    },
+    "22006": {
+      "exits": [
+        "monforte-de-lemos"
+      ]
+    },
+    "22100": {
+      "exits": [
+        "monforte-de-lemos"
+      ]
+    },
+    "22101": {
+      "exits": [
+        "monforte-de-lemos"
+      ]
+    },
+    "22102": {
+      "exits": [
+        "monforte-de-lemos"
+      ]
+    },
+    "22103": {
+      "exits": [
+        "monforte-de-lemos"
+      ]
+    },
+    "22104": {
+      "exits": [
+        "monforte-de-lemos"
+      ]
+    },
+    "22105": {
+      "exits": [
+        "monforte-de-lemos"
+      ]
+    },
+    "22106": {
+      "exits": [
+        "monforte-de-lemos"
+      ]
+    },
+    "22107": {
+      "exits": [
+        "monforte-de-lemos"
+      ]
+    },
+    "22108": {
+      "exits": [
+        "monforte-de-lemos"
+      ]
+    },
+    "22109": {
+      "exits": [
+        "monforte-de-lemos"
+      ]
+    },
+    "22110": {
+      "exits": [
+        "monforte-de-lemos"
+      ]
+    },
+    "22200": {
+      "exits": [
+        "monforte-de-lemos"
+      ]
+    },
+    "22201": {
+      "exits": [
+        "monforte-de-lemos"
+      ]
+    },
+    "22300": {
+      "exits": [
+        "monforte-de-lemos"
+      ]
+    },
+    "22308": {
+      "exits": [
+        "monforte-de-lemos"
+      ]
+    },
+    "23004": {
+      "exits": [
+        "monforte-de-lemos"
+      ]
+    },
+    "23008": {
+      "exits": [
+        "monforte-de-lemos"
+      ]
+    },
+    "31400": {
+      "exits": [
+        "monforte-de-lemos"
+      ]
+    },
+    "71801": {
+      "exits": [
+        "ponferrada"
+      ]
+    },
+    "78400": {
+      "exits": [
+        "ponferrada"
+      ]
+    },
+    "80100": {
+      "exits": [
+        "ponferrada"
+      ]
+    },
+    "80108": {
+      "exits": [
+        "ponferrada"
+      ]
+    },
+    "81200": {
+      "exits": [
+        "ponferrada"
+      ]
+    },
+    "81202": {
+      "exits": [
+        "ponferrada"
+      ]
+    },
+    "99117": {
+      "exits": [
+        "monforte-de-lemos"
+      ]
+    }
+  }
+}

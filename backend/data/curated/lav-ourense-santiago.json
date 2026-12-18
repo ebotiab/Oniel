@@ -70,10 +70,11 @@
       "adif_code": "22100",
       "shared": true,
       "position": {
-        "lon": -7.872551,
-        "lat": 42.350692
+        "lon": -7.872567785752494,
+        "lat": 42.3506432393801
       },
-      "reference_pk_km": 0.0
+      "reference_pk_km": 0.0,
+      "anchor_geometry": true
     },
     {
       "id": "bif-coto-da-torre",

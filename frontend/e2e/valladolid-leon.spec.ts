@@ -41,15 +41,14 @@ test.describe('La línea de alta velocidad Valladolid – Palencia – León', (
     await expect(ficha).toContainText('Oviedo')
     await ficha.getByRole('button', { name: /Ver los .* destinos restantes/ }).click()
     await expect(ficha.getByRole('button', { name: 'Quintana-Raneros' })).toBeVisible()
-    // La conexión a trazos queda al oeste de Ponferrada.
+    // El tramo por Astorga enlaza con la continuación por el Sil.
     await page.goto('/nodo/quintana-raneros')
     await expect(ficha).toContainText('Astorga')
     await expect(ficha).toContainText('Ponferrada')
     await expect(ficha).not.toContainText('no cargada todavía')
     await page.goto('/nodo/ponferrada')
-    const galicia = ficha.getByRole('listitem').filter({ hasText: 'Línea convencional hacia Monforte de Lemos' })
-    await expect(galicia).toContainText('Toral de los Vados y O Barco de Valdeorras')
-    await expect(galicia).toContainText('no cargada todavía')
+    await expect(ficha).toContainText('Monforte de Lemos')
+    await expect(ficha).not.toContainText('no cargada todavía')
   })
 
   test('un tramo de vía única lo dice, con sus trenes y su señalización', async ({ page }) => {
