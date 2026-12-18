@@ -185,11 +185,12 @@
         "lat": 43.3663632
       },
       "reference_pk_km": 139.138,
-      "description": "Los trenes de León hacia Gijón y Avilés comparten vía hasta Villabona de Asturias. Los regionales de Ferrol entran por San Claudio y Vallobín. Sus vías son de ancho métrico y están separadas de las de ancho ibérico.",
+      "description": "Por las vías de ancho ibérico pasan los trenes de León a Gijón y Avilés. Los regionales de Ferrol entran por San Claudio y Vallobín y los de Llanes y Santander por La Corredoria. Ambos recorridos usan vías de ancho métrico.",
       "details": {
         "track_groups": {
           "leon-oviedo-gijon": "iberico",
-          "oviedo-trubia": "metrico"
+          "oviedo-trubia": "metrico",
+          "oviedo-llanes-santander": "metrico"
         },
         "track_groups_source_id": "adif-tramos-v68",
         "track_groups_checked_on": "2026-12-18"

@@ -503,6 +503,7 @@ def test_snapshot_alternatives_add_up_with_the_counts_of_each_line(
         "ribadeo-pravia",
         "pravia-trubia",
         "oviedo-trubia",
+        "oviedo-llanes-santander",
     ]
     coverage = _read("coverage.json")
     assert str(exported.date) == coverage["reference_date"]
@@ -641,7 +642,8 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     # una cabecera por otro ancho. El camino por León mide menos del doble.
     # Los cuatro regionales de Ribadeo siguen sin rodeo. Pasar de un ancho al
     # otro en una estación intermedia sigue estando prohibido.
-    assert (len(none), len(without)) == (203, 639)
+    # El rodeo de Oviedo a Santander por Palencia supera el doble del recorrido.
+    assert (len(none), len(without)) == (256, 692)
     assert [
         (s.trains, s.without_alternative)
         for s in exported.segments
@@ -899,6 +901,7 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
         "ribadeo-pravia:",
         "pravia-trubia:",
         "oviedo-trubia:",
+        "oviedo-llanes-santander:",
         f"{LAV_OURENSE}:",
         f"{LAV_BURGOS}:",
         f"{LEON_GIJON}:",

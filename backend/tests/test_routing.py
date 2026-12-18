@@ -442,6 +442,7 @@ def test_graph_joins_the_lines_at_their_shared_nodes(graph: Graph, network: Red)
             + 35  # de Ribadeo a Pravia
             + 9  # del Nalón hasta la aguja de Trubia
             + 9  # de Oviedo al andén de Trubia
+            + 53  # de Oviedo a Llanes y Santander
             + 24  # la vía del Miño, la de Tui y el enlace de Guillarei
             + 16  # trece tramos de las variantes y tres divisiones en la 810 y la 824
             + 7  # entre Coto da Torre y A Grandeira
@@ -512,6 +513,10 @@ def test_graph_joins_the_lines_at_their_shared_nodes(graph: Graph, network: Red)
         "ponferrada-monforte": 1,
         "monforte-ourense": 1,
         "monforte-lugo-coruna": 1,
+    }
+    assert Counter(e.line_id for e in graph.edges_at("santander")) == {
+        "palencia-santander": 1,
+        "oviedo-llanes-santander": 1,
     }
     assert Counter(e.line_id for e in graph.edges_at("ribadeo")) == {
         "ferrol-ribadeo": 1,
@@ -1345,6 +1350,29 @@ def test_tardienta_solo_comparte_el_tramo_de_tres_carriles(graph: Graph) -> None
             )
 
 
+def test_por_la_costa_solo_en_via_metrica(graph: Graph) -> None:
+    for a, b in [("santander", "ferrol"), ("ferrol", "santander")]:
+        (ruta,) = [r for r in find_routes(graph, a, b) if "llanes" in r.node_ids]
+        assert {
+            "oviedo",
+            "ribadesella",
+            "llanes",
+            "cabezon-de-la-sal",
+            "torrelavega-centro",
+        } <= set(ruta.node_ids)
+        assert "torrelavega" not in ruta.node_ids
+        assert ruta.reverse_node_ids == ["trubia"]
+        assert len(ruta.segment_ids) == 53 + 51 + 35 + 9 + 9 + 1
+    for a, b in [
+        ("llanes", "torrelavega"),
+        ("infiesto", "leon"),
+        ("soto-udrion", "palencia"),
+        ("torrelavega-centro", "torrelavega"),
+    ]:
+        assert not find_routes(graph, a, b)
+        assert not find_routes(graph, b, a)
+
+
 def test_por_la_costa_se_invierte_en_trubia_y_no_en_la_aguja(graph: Graph) -> None:
     acceso = "oviedo-trubia:aguja-trubia:trubia"
     for origen, destino in (("ferrol", "oviedo"), ("oviedo", "ferrol")):
@@ -1868,10 +1896,10 @@ def test_no_route_turns_where_the_tracks_do_not_let_it(graph: Graph) -> None:
         )
     )
     assert len(cities) > 40
-    # En Ferrol y Oviedo se puede empezar o acabar en cualquiera de los dos
+    # En Ferrol, Oviedo y Santander se puede empezar o acabar en cualquiera de los dos
     # anchos, pero los trenes no pasan de una red a otra en estas estaciones.
     metrica = {"ribadeo", "pravia", "trubia"}
-    ambas = {"ferrol", "oviedo"}
+    ambas = {"ferrol", "oviedo", "santander"}
     assert metrica | ambas | {"a-coruna", "leon"} <= set(cities)
     reversing = 0
     for i, start in enumerate(cities):

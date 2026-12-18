@@ -53,7 +53,11 @@ def test_del_eo_al_nalon_y_la_entrada_comun_en_trubia(redes: dict[str, BuiltNetw
     assert Counter(t.max_speed_kmh for t in costa.segments) == {60: 12, 70: 22, 80: 1}
     assert capital.nodes[0].spec.id == "oviedo" and capital.nodes[0].spec.shared
     estacion = next(n.spec for n in redes["leon-oviedo-gijon"].nodes if n.spec.id == "oviedo")
-    assert estacion.details["track_groups"] == {CAPITAL: "metrico", "leon-oviedo-gijon": "iberico"}
+    assert estacion.details["track_groups"] == {
+        CAPITAL: "metrico",
+        "oviedo-llanes-santander": "metrico",
+        "leon-oviedo-gijon": "iberico",
+    }
     assert nalon.nodes[-1].spec.shared
     assert nalon.nodes[-1].spec.id == capital.nodes[-2].spec.id == "aguja-trubia"
     assert capital.nodes[-1].spec.id == "trubia"
