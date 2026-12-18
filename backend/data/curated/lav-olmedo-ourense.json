@@ -157,7 +157,59 @@
         "lat": 41.5160013
       },
       "reference_pk_km": 232.463,
-      "description": "La estación de Zamora, que comparten la alta velocidad y la línea convencional de Medina del Campo a Ourense. La alta velocidad llegó en diciembre de 2015."
+      "description": "En Zamora paran los trenes de alta velocidad que van a Galicia y el regional de Valladolid a Puebla de Sanabria. Al salir hacia el oeste, una aguja reúne la vía de ancho estándar y la de ancho ibérico en una de tres carriles hasta Valorio.",
+      "details": {
+        "track_groups": {
+          "lav-olmedo-ourense": "estandar",
+          "medina-zamora-sanabria": "iberico"
+        },
+        "track_groups_source_id": "adif-tramos-v68",
+        "track_groups_checked_on": "2026-12-18"
+      }
+    },
+    {
+      "id": "aguja-zamora",
+      "name": "Aguja de Zamora",
+      "kind": "bifurcacion",
+      "rank": "secundario",
+      "adif_code": "B3019",
+      "source_id": "adif-dependencias-sanabria",
+      "position": {
+        "lon": -5.7447669,
+        "lat": 41.5139161
+      },
+      "description": "Aquí se juntan las dos salidas de la estación hacia Valorio. En la vía que comparten, cada tren sigue por su ancho.",
+      "details": {
+        "track_groups": {
+          "lav-olmedo-ourense": "estandar",
+          "medina-zamora-sanabria": "iberico",
+          "lav-olmedo-ourense:aguja-zamora:bif-valorio": "estandar iberico"
+        },
+        "track_groups_source_id": "adif-tramos-v68",
+        "track_groups_checked_on": "2026-12-18"
+      }
+    },
+    {
+      "id": "bif-valorio",
+      "name": "Bifurcación Valorio",
+      "kind": "bifurcacion",
+      "rank": "secundario",
+      "adif_code": "B3021",
+      "source_id": "adif-dependencias-sanabria",
+      "position": {
+        "lon": -5.7699913,
+        "lat": 41.5159911
+      },
+      "description": "Desde Zamora, los regionales siguen por la línea de ancho ibérico hacia Carbajales de Alba y Puebla de Sanabria. Los trenes de alta velocidad continúan hacia Sanabria AV.",
+      "details": {
+        "track_groups": {
+          "lav-olmedo-ourense": "estandar",
+          "medina-zamora-sanabria": "iberico",
+          "lav-olmedo-ourense:aguja-zamora:bif-valorio": "estandar iberico"
+        },
+        "track_groups_source_id": "adif-tramos-v68",
+        "track_groups_checked_on": "2026-12-18"
+      }
     },
     {
       "id": "bif-los-conforcos",
@@ -387,54 +439,27 @@
       "source_id": "adif-declaracion-red-2026-mapas",
       "checked_on": "2026-11-25",
       "note": "Vías principales del recorrido representado, contrastadas en el mapa 3 de la Declaración sobre la Red 2026; las excepciones y los trechos inferiores a la resolución de nodos se documentan en docs/datos.md."
-    }
-  ],
-  "connections": [
-    {
-      "id": "conv-zamora-medina-del-campo",
-      "node_id": "zamora",
-      "name": "Línea convencional Zamora – Medina del Campo",
-      "towards": "Toro y Medina del Campo",
-      "to_node_id": "medina-del-campo",
-      "towards_back": "Toro y Zamora",
-      "status": "no_cargada",
-      "sketch": [
-        [
-          -5.7397823,
-          41.5160013
-        ],
-        [
-          -5.384953,
-          41.512201
-        ],
-        [
-          -4.910032,
-          41.317327
-        ]
-      ]
     },
     {
-      "id": "conv-zamora-ourense",
-      "node_id": "zamora",
-      "name": "Línea convencional Zamora – Ourense",
-      "towards": "Puebla de Sanabria",
-      "status": "no_cargada",
-      "sketch": [
-        [
-          -5.7397823,
-          41.5160013
-        ],
-        [
-          -5.9718457,
-          41.6817198
-        ],
-        [
-          -6.626848,
-          42.045763
-        ]
-      ]
+      "attribute": "gauge",
+      "from_node": "aguja-zamora",
+      "to_node": "bif-valorio",
+      "value": "mixto",
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-18",
+      "note": "Tramo 169820065 del catálogo V68 de Adif. Los trenes de la 982 y los de la 822 comparten 2.405 metros de vía de tres carriles. A los dos lados las vías se separan por ancho."
+    },
+    {
+      "attribute": "electrification",
+      "from_node": "aguja-zamora",
+      "to_node": "bif-valorio",
+      "value": "25 kV 50 Hz",
+      "source_id": "osm-relation-6016396",
+      "checked_on": "2026-12-18",
+      "note": "La sección de la 982 que usan los dos anchos conserva la catenaria de 25 kV."
     }
   ],
+  "connections": [],
   "stop_mappings": {
     "08240": {
       "node": "medina-del-campo-av"

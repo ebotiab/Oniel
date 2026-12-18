@@ -1,0 +1,389 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": 21210,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.90963384015345,
+          41.3172681821548
+        ]
+      },
+      "properties": {
+        "FID": 21210,
+        "NOMBRE": "MEDINA DEL CAMPO",
+        "COD_DEPEND": "10500",
+        "COD_TRAMO": "011000130",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "470856",
+        "CODIGO_POS": "47400",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4575736.7399,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19482,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.07676541188843,
+          41.3347561939828
+        ]
+      },
+      "properties": {
+        "FID": 19482,
+        "NOMBRE": "NAVA DEL REY",
+        "COD_DEPEND": "31002",
+        "COD_TRAMO": "068200005",
+        "COD_TIPO_D": "A",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "471013",
+        "CODIGO_POS": "47500",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4577999.7918,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19481,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.24289619919535,
+          41.4024801711786
+        ]
+      },
+      "properties": {
+        "FID": 19481,
+        "NOMBRE": "CASTRONUÑO",
+        "COD_DEPEND": "31004",
+        "COD_TRAMO": "068200005",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "471013",
+        "CODIGO_POS": "47520",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4585865.3015,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19948,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.38333244470227,
+          41.5118236741763
+        ]
+      },
+      "properties": {
+        "FID": 19948,
+        "NOMBRE": "TORO",
+        "COD_DEPEND": "31006",
+        "COD_TRAMO": "068200005",
+        "COD_TIPO_D": "A",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "470856",
+        "CODIGO_POS": "49800",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4598319.3708,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19480,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.50454632232731,
+          41.507991344683
+        ]
+      },
+      "properties": {
+        "FID": 19480,
+        "NOMBRE": "MONTE LA REINA",
+        "COD_DEPEND": "31007",
+        "COD_TRAMO": "068200015",
+        "COD_TIPO_D": "A",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "492196",
+        "CODIGO_POS": "49800",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4598180.0212,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 21280,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.73973966197153,
+          41.5159168427828
+        ]
+      },
+      "properties": {
+        "FID": 21280,
+        "NOMBRE": "ZAMORA",
+        "COD_DEPEND": "30200",
+        "COD_TRAMO": "169820040",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "492755",
+        "CODIGO_POS": "49010",
+        "COD_TITULA": "AV",
+        "UTM_Y": 4599655.819,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20718,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.74427067221938,
+          41.5141255010868
+        ]
+      },
+      "properties": {
+        "FID": 20718,
+        "NOMBRE": "ZAMORA AG. KM. 233,0",
+        "COD_DEPEND": "B3019",
+        "COD_TRAMO": "169820050",
+        "COD_TIPO_D": "B",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": " ",
+        "CODIGO_POS": " ",
+        "COD_TITULA": "AV",
+        "UTM_Y": 4599468.9211,
+        "V_DESDE": 43
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20721,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.76985409064206,
+          41.5159226072523
+        ]
+      },
+      "properties": {
+        "FID": 20721,
+        "NOMBRE": "BIF. VALORIO",
+        "COD_DEPEND": "B3021",
+        "COD_TRAMO": "169820065",
+        "COD_TIPO_D": "B",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": " ",
+        "CODIGO_POS": " ",
+        "COD_TITULA": "AV",
+        "UTM_Y": 4599736.6135,
+        "V_DESDE": 43
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20583,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.9720144888583,
+          41.681556011638
+        ]
+      },
+      "properties": {
+        "FID": 20583,
+        "NOMBRE": "CARBAJALES DE ALBA",
+        "COD_DEPEND": "31104",
+        "COD_TRAMO": "068220015",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "490369",
+        "CODIGO_POS": "49160",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4618689.1913,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 21211,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -6.07389651505911,
+          41.7641151430248
+        ]
+      },
+      "properties": {
+        "FID": 21211,
+        "NOMBRE": "FERRERUELA DE TABARA (APD)",
+        "COD_DEPEND": "31106",
+        "COD_TRAMO": "068220015",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "490684",
+        "CODIGO_POS": "49550",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4628154.5519,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20582,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -6.14183493291901,
+          41.8093936890124
+        ]
+      },
+      "properties": {
+        "FID": 20582,
+        "NOMBRE": "ABEJERA (APD)",
+        "COD_DEPEND": "31107",
+        "COD_TRAMO": "068220015",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "491769",
+        "CODIGO_POS": "49591",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4633386.7111,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 21330,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -6.20509391833007,
+          41.8482688288525
+        ]
+      },
+      "properties": {
+        "FID": 21330,
+        "NOMBRE": "SARRACIN DE ALISTE",
+        "COD_DEPEND": "31108",
+        "COD_TRAMO": "068220015",
+        "COD_TIPO_D": "A",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "491769",
+        "CODIGO_POS": "49591",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4637897.8538,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20271,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -6.24633449960927,
+          41.8545939307614
+        ]
+      },
+      "properties": {
+        "FID": 20271,
+        "NOMBRE": "CABAÑAS DE ALISTE (APD)",
+        "COD_DEPEND": "31109",
+        "COD_TRAMO": "068220020",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "491769",
+        "CODIGO_POS": "49591",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4638728.9799,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20317,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -6.37986691857041,
+          41.90912229569
+        ]
+      },
+      "properties": {
+        "FID": 20317,
+        "NOMBRE": "S. PEDRO DE LAS HERRERIAS",
+        "COD_DEPEND": "31111",
+        "COD_TRAMO": "068220020",
+        "COD_TIPO_D": "A",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "491048",
+        "CODIGO_POS": "49522",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4645212.4471,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20270,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -6.48461167595274,
+          41.946958595172
+        ]
+      },
+      "properties": {
+        "FID": 20270,
+        "NOMBRE": "LINAREJOS-PEDROSO",
+        "COD_DEPEND": "31112",
+        "COD_TRAMO": "068220020",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "491103",
+        "CODIGO_POS": "49594",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4649762.2367,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19898,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -6.62664950882082,
+          42.0456407932735
+        ]
+      },
+      "properties": {
+        "FID": 19898,
+        "NOMBRE": "PUEBLA DE SANABRIA",
+        "COD_DEPEND": "31200",
+        "COD_TRAMO": "068220020",
+        "COD_TIPO_D": "A",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "491661",
+        "CODIGO_POS": "49300",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4661210.2219,
+        "V_DESDE": 1
+      }
+    }
+  ]
+}

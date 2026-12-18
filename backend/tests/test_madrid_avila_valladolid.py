@@ -268,8 +268,11 @@ def test_salamanca_leaves_by_avila_or_by_medina(spec: NetworkSpec) -> None:
         rule = rules[f"salamanca-por-medina-{prev}"]
         assert rule.consecutive_stop_ids == [prev, MEDINA]
         assert rule.stop_mappings[SALAMANCA].exits == ["medina-del-campo"]
-    # Zamora es nodo de la alta velocidad, pero estos trenes llegan por la convencional
-    assert sm["30200"].exits == ["medina-del-campo"] and not sm["30200"].via
+    # Los regionales de Zamora llegan por la convencional de Toro, sin pasar por la LAV.
+    assert sm["30200"].exits == ["medina-del-campo"]
+    assert [(v.line, v.node) for v in sm["30200"].via] == [
+        ("medina-zamora-sanabria", "medina-del-campo")
+    ]
 
 
 def test_the_burgos_line_now_reaches_these_stations_through_valladolid() -> None:

@@ -349,7 +349,8 @@ async def test_a_new_file_keeps_the_previous_dataset(
     passes += 4169 + 2107  # la de Valencia a Camp de Tarragona
     passes += 3409  # la de Madrid a Valladolid, todos estimados
     passes += 2807  # la de Valladolid a León, todos estimados
-    passes += 2340  # la de Olmedo a Ourense, todos estimados
+    passes += 2340 + 2 * 160  # dos cortes en la salida de Zamora hacia Galicia
+    passes += 16 * 16  # regionales de Puebla de Sanabria, ya cargados entre Valladolid y Medina
     passes += 490  # la de Venta de Baños a Burgos, todos estimados
     passes += 1311 + 125  # la de León a Gijón
     passes += 920 + 177  # variantes de la línea de Burgos a Vitoria

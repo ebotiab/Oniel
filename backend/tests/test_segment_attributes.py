@@ -240,6 +240,7 @@ def test_validate_reports_coverage_and_unregistered_sources(tmp_path: Path) -> N
             "faxil-san-amaro": 2,
             "arcade-redondela": 6,
             "conv-ourense-santiago": 7,
+            "medina-zamora-sanabria": 1,
             "guillarei-tui": 3,
             "enlace-guillarei": 1,
             "guadalajara-casetas": 35,
@@ -247,7 +248,7 @@ def test_validate_reports_coverage_and_unregistered_sources(tmp_path: Path) -> N
             "enlace-cambiador-zaragoza": 2,
             "lav-antequera-granada": 3,
             "lav-monforte-murcia": 1,
-            "lav-olmedo-ourense": 1,
+            "lav-olmedo-ourense": 2,
             "leon-oviedo-gijon": 2,
             "valencia-castello-tarragona": 19,
             "lav-zaragoza-huesca": 2,
@@ -288,6 +289,8 @@ def test_validate_reports_coverage_and_unregistered_sources(tmp_path: Path) -> N
             "faxil-san-amaro": 2,
             "arcade-redondela": 6,
             "conv-ourense-santiago": 7,
+            "medina-zamora-sanabria": 16,
+            "lav-olmedo-ourense": 1,
             "guillarei-tui": 3,
             "enlace-guillarei": 1,
             "guadalajara-casetas": 35,
@@ -335,6 +338,7 @@ def test_validate_reports_coverage_and_unregistered_sources(tmp_path: Path) -> N
             "faxil-san-amaro": 2,
             "arcade-redondela": 6,
             "conv-ourense-santiago": 7,
+            "medina-zamora-sanabria": 1,
             "guillarei-tui": 3,
             "enlace-guillarei": 1,
             "guadalajara-casetas": 35,
@@ -491,6 +495,23 @@ def test_every_segment_of_every_loaded_line_has_its_signalling_with_source_and_d
                             "proteccion_tren": "ertms_n1" if portela else "asfa",
                             "mando": "sin_dato_publicado" if portela else "ctc",
                             "bloqueo": "sin_dato_publicado" if portela else "bau",
+                        }[attribute]
+                    )
+                    continue
+                if net.spec.line.id == "medina-zamora-sanabria":
+                    mixto = segment.id == "lav-olmedo-ourense:aguja-zamora:bif-valorio"
+                    # La sección común conserva la señalización de la 982.
+                    fecha = dt.date(2026, 11, 14) if mixto else dt.date(2026, 12, 18)
+                    assert value.checked_on == fecha
+                    assert value.source_id == (
+                        "osm-relation-6016396" if not mixto and attribute == PROTECCION_TREN else DR
+                    )
+                    assert (
+                        value.value
+                        == {
+                            PROTECCION_TREN: "ertms_n2_asfa" if mixto else "asfa",
+                            BLOQUEO: "bca" if mixto else "blau",
+                            MANDO: "sin_dato_publicado" if mixto else "ctc",
                         }[attribute]
                     )
                     continue
