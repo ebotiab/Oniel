@@ -1,0 +1,66 @@
+{
+  "commit": "22e632d77bb18e9d235f97ac9ed8d48db7fdcfdf",
+  "prueba": "En el visor publicado se tomaron tres muestras seguidas al abrir por separado Ourense – Vigo-Guixar y Guillarei – Frontera de Tui. Se cotejó en el índice y en cada ficha la posición del último nodo y la longitud acumulada de 130,677 y 5,255 km respectivamente. En la vista del Miño se comprobaron al menos 950 píxeles de tinta oscura. En la de Tui, suspendida, la prueba inicial de tinta oscura midió solo nueve franjas horizontales en el móvil. Se comprobó el rojo de interrupción de servicio, con al menos 650 píxeles rojos y 1.500 entre rojo y tinta oscura. Para cada color comprobado se exigen al menos 12 franjas horizontales y 5 verticales. Los tiempos incluyen la carga del mapa base y la captura de la pantalla en la máquina de prueba.",
+  "equipos": [
+    {
+      "vista": "movil",
+      "ruta": "/linea/ourense-vigo-guixar",
+      "comprobado": "2026-12-18T04:45:07.986Z",
+      "ancho": 413,
+      "alto": 839,
+      "rojo": 50,
+      "tinta": 5301,
+      "muestras_ms": [
+        10243,
+        10754,
+        12397
+      ],
+      "errores": 0
+    },
+    {
+      "vista": "movil",
+      "ruta": "/linea/guillarei-tui",
+      "comprobado": "2026-12-18T04:45:19.949Z",
+      "ancho": 413,
+      "alto": 839,
+      "rojo": 879,
+      "tinta": 978,
+      "muestras_ms": [
+        10308,
+        10880,
+        11782
+      ],
+      "errores": 0
+    },
+    {
+      "vista": "escritorio",
+      "ruta": "/linea/ourense-vigo-guixar",
+      "comprobado": "2026-12-18T04:45:32.609Z",
+      "ancho": 1440,
+      "alto": 900,
+      "rojo": 346,
+      "tinta": 8852,
+      "muestras_ms": [
+        10350,
+        11418,
+        12222
+      ],
+      "errores": 0
+    },
+    {
+      "vista": "escritorio",
+      "ruta": "/linea/guillarei-tui",
+      "comprobado": "2026-12-18T04:45:44.044Z",
+      "ancho": 1440,
+      "alto": 900,
+      "rojo": 1274,
+      "tinta": 3644,
+      "muestras_ms": [
+        9286,
+        10412,
+        11090
+      ],
+      "errores": 0
+    }
+  ]
+}
