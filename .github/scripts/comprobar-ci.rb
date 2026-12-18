@@ -18,9 +18,21 @@ comprobar(imagenes.first.scan(/'([^']+postgres:\d+|postgres:\d+)'/).flatten.sort
   ["mirror.gcr.io/library/postgres:17", "postgres:17"],
   "PostgreSQL debe proceder de la misma imagen oficial en ambos registros.")
 
-fragmentos = jobs.fetch("frontend-e2e").fetch("strategy").fetch("matrix").fetch("fragmento")
-comprobar(!fragmentos.empty? && fragmentos.sort == (1..fragmentos.size).to_a,
-  "Los fragmentos de Playwright deben cubrir la matriz desde 1, sin huecos ni duplicados.")
+%w[frontend-e2e integracion-api].each do |nombre|
+  estrategia = jobs.fetch(nombre).fetch("strategy")
+  fragmentos = estrategia.fetch("matrix").fetch("fragmento")
+  comprobar(!fragmentos.empty? && fragmentos.sort == (1..fragmentos.size).to_a,
+    "Los fragmentos de #{nombre} deben cubrir la matriz desde 1, sin huecos ni duplicados.")
+  comprobar(estrategia.fetch("fail-fast") == false, "Un fallo en #{nombre} no debe cancelar otros fragmentos.")
+end
+
+pasos = jobs.fetch("integracion-api").fetch("steps")
+prueba = pasos.find { |p| p["run"] == ".github/scripts/integracion-api.sh" }
+comprobar(prueba.fetch("env").fetch("ONIEL_FRAGMENTO_API") == '${{ matrix.fragmento }}/${{ strategy.job-total }}',
+  "La integración debe probar el fragmento de la matriz que le corresponde.")
+informe = pasos.find { |p| p["uses"]&.start_with?("actions/upload-artifact@") }
+comprobar(informe.fetch("with").fetch("name") == 'integracion-api-${{ matrix.fragmento }}',
+  "Cada fragmento necesita un informe distinto.")
 
 # Las tres salidas son independientes: tocar la API no repite la batería estática.
 {
