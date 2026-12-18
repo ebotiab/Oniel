@@ -1,0 +1,152 @@
+{
+  "commit": "86c61413524ca5aaee060b2387cbd7fefb6b0cae",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-18T01:24:36+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-18T00:27:06.243Z",
+    "fin": "2026-12-18T00:28:06.408Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 2443,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/villabona-aviles",
+        "identificador": "esquema",
+        "t": 2040,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/villabona-aviles:nubledo:aviles",
+        "identificador": "lista-servicios",
+        "t": 6960,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/nodo/aviles",
+        "identificador": "lista-destinos",
+        "t": 9094,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/oviedo/aviles",
+        "identificador": "recorrido",
+        "t": 1454,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/aviles/oviedo",
+        "identificador": "recorrido",
+        "t": 1512,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/villabona-aviles:nubledo:aviles/cierre/2026-12-18/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 6614,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/villabona-aviles:nubledo:aviles/cierre/2026-12-25/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 6522,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "tiles.openfreemap.org net::ERR_ABORTED": 12,
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 2
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 50
+  },
+  "movil": {
+    "inicio": "2026-12-18T00:28:06.524Z",
+    "fin": "2026-12-18T00:28:56.451Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1704,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/villabona-aviles",
+        "identificador": "esquema",
+        "t": 3314,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/villabona-aviles:nubledo:aviles",
+        "identificador": "lista-servicios",
+        "t": 4756,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/nodo/aviles",
+        "identificador": "lista-destinos",
+        "t": 5443,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/oviedo/aviles",
+        "identificador": "recorrido",
+        "t": 1933,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/aviles/oviedo",
+        "identificador": "recorrido",
+        "t": 2359,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/villabona-aviles:nubledo:aviles/cierre/2026-12-18/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 5196,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/villabona-aviles:nubledo:aviles/cierre/2026-12-25/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 5239,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "tiles.openfreemap.org net::ERR_ABORTED": 6
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 53
+  }
+}

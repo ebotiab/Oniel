@@ -1,0 +1,587 @@
+{
+  "commit": "86c61413524ca5aaee060b2387cbd7fefb6b0cae",
+  "consultado": "2026-12-18T00:27:05.989Z",
+  "dias": [
+    {
+      "date": "2026-12-17",
+      "aviles": [
+        "04091"
+      ],
+      "oviedo": [
+        "04170"
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "aviles": [
+        "04091"
+      ],
+      "oviedo": [
+        "04170"
+      ]
+    },
+    {
+      "date": "2026-12-19",
+      "aviles": [],
+      "oviedo": []
+    },
+    {
+      "date": "2026-12-20",
+      "aviles": [
+        "04091"
+      ],
+      "oviedo": [
+        "04170"
+      ]
+    },
+    {
+      "date": "2026-12-21",
+      "aviles": [
+        "04091"
+      ],
+      "oviedo": [
+        "04170"
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "aviles": [
+        "04091"
+      ],
+      "oviedo": [
+        "04170"
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "aviles": [
+        "04091"
+      ],
+      "oviedo": [
+        "04170"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "aviles": [
+        "04091"
+      ],
+      "oviedo": []
+    },
+    {
+      "date": "2026-12-25",
+      "aviles": [
+        "04221"
+      ],
+      "oviedo": [
+        "04170"
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "aviles": [],
+      "oviedo": []
+    },
+    {
+      "date": "2026-12-27",
+      "aviles": [
+        "04091"
+      ],
+      "oviedo": [
+        "04170"
+      ]
+    },
+    {
+      "date": "2026-12-28",
+      "aviles": [
+        "04091"
+      ],
+      "oviedo": [
+        "04170"
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "aviles": [
+        "04091"
+      ],
+      "oviedo": [
+        "04170"
+      ]
+    },
+    {
+      "date": "2026-12-30",
+      "aviles": [
+        "04091"
+      ],
+      "oviedo": [
+        "04170"
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "aviles": [
+        "04091"
+      ],
+      "oviedo": []
+    },
+    {
+      "date": "2027-01-01",
+      "aviles": [
+        "04221"
+      ],
+      "oviedo": [
+        "04170"
+      ]
+    },
+    {
+      "date": "2027-01-02",
+      "aviles": [],
+      "oviedo": []
+    },
+    {
+      "date": "2027-01-03",
+      "aviles": [
+        "04091"
+      ],
+      "oviedo": [
+        "04170"
+      ]
+    },
+    {
+      "date": "2027-01-04",
+      "aviles": [
+        "04091"
+      ],
+      "oviedo": [
+        "04170"
+      ]
+    },
+    {
+      "date": "2027-01-05",
+      "aviles": [
+        "04091"
+      ],
+      "oviedo": []
+    },
+    {
+      "date": "2027-01-06",
+      "aviles": [],
+      "oviedo": [
+        "04170"
+      ]
+    },
+    {
+      "date": "2027-01-07",
+      "aviles": [
+        "04091"
+      ],
+      "oviedo": [
+        "04170"
+      ]
+    },
+    {
+      "date": "2027-01-08",
+      "aviles": [
+        "04091"
+      ],
+      "oviedo": [
+        "04170"
+      ]
+    },
+    {
+      "date": "2027-01-09",
+      "aviles": [],
+      "oviedo": []
+    },
+    {
+      "date": "2027-01-10",
+      "aviles": [
+        "04091"
+      ],
+      "oviedo": [
+        "04170"
+      ]
+    },
+    {
+      "date": "2027-01-11",
+      "aviles": [
+        "04091"
+      ],
+      "oviedo": [
+        "04170"
+      ]
+    },
+    {
+      "date": "2027-01-12",
+      "aviles": [
+        "04091"
+      ],
+      "oviedo": [
+        "04170"
+      ]
+    },
+    {
+      "date": "2027-01-13",
+      "aviles": [
+        "04091"
+      ],
+      "oviedo": [
+        "04170"
+      ]
+    },
+    {
+      "date": "2027-01-14",
+      "aviles": [
+        "04091"
+      ],
+      "oviedo": [
+        "04170"
+      ]
+    },
+    {
+      "date": "2027-01-15",
+      "aviles": [
+        "04091"
+      ],
+      "oviedo": [
+        "04170"
+      ]
+    },
+    {
+      "date": "2027-01-16",
+      "aviles": [],
+      "oviedo": []
+    },
+    {
+      "date": "2027-01-17",
+      "aviles": [
+        "04091"
+      ],
+      "oviedo": [
+        "04170"
+      ]
+    },
+    {
+      "date": "2027-01-18",
+      "aviles": [
+        "04091"
+      ],
+      "oviedo": [
+        "04170"
+      ]
+    },
+    {
+      "date": "2027-01-19",
+      "aviles": [
+        "04091"
+      ],
+      "oviedo": [
+        "04170"
+      ]
+    },
+    {
+      "date": "2027-01-20",
+      "aviles": [
+        "04091"
+      ],
+      "oviedo": [
+        "04170"
+      ]
+    },
+    {
+      "date": "2027-01-21",
+      "aviles": [
+        "04091"
+      ],
+      "oviedo": [
+        "04170"
+      ]
+    },
+    {
+      "date": "2027-01-22",
+      "aviles": [
+        "04091"
+      ],
+      "oviedo": [
+        "04170"
+      ]
+    },
+    {
+      "date": "2027-01-23",
+      "aviles": [],
+      "oviedo": []
+    },
+    {
+      "date": "2027-01-24",
+      "aviles": [
+        "04091"
+      ],
+      "oviedo": [
+        "04170"
+      ]
+    }
+  ],
+  "antes": [
+    "04060",
+    "04080",
+    "04091",
+    "04110",
+    "04121",
+    "04140",
+    "04151",
+    "04161",
+    "04170",
+    "04181",
+    "04190",
+    "04261",
+    "12100",
+    "12101",
+    "37121",
+    "37190"
+  ],
+  "despues": [
+    "04060",
+    "04080",
+    "04110",
+    "04121",
+    "04140",
+    "04151",
+    "04161",
+    "04181",
+    "04190",
+    "04261",
+    "12100",
+    "12101",
+    "37121",
+    "37190"
+  ],
+  "rutas": [
+    {
+      "from": "villabona-de-asturias",
+      "to": "aviles",
+      "km": 17.4,
+      "nodos": [
+        "villabona-de-asturias",
+        "salida-villabona",
+        "fin-curva-villabona",
+        "nubledo",
+        "aviles"
+      ]
+    },
+    {
+      "from": "aviles",
+      "to": "villabona-de-asturias",
+      "km": 17.4,
+      "nodos": [
+        "aviles",
+        "nubledo",
+        "fin-curva-villabona",
+        "salida-villabona",
+        "villabona-de-asturias"
+      ]
+    },
+    {
+      "from": "oviedo",
+      "to": "aviles",
+      "km": 30.1,
+      "nodos": [
+        "oviedo",
+        "villabona-de-asturias",
+        "salida-villabona",
+        "fin-curva-villabona",
+        "nubledo",
+        "aviles"
+      ]
+    },
+    {
+      "from": "aviles",
+      "to": "oviedo",
+      "km": 30.1,
+      "nodos": [
+        "aviles",
+        "nubledo",
+        "fin-curva-villabona",
+        "salida-villabona",
+        "villabona-de-asturias",
+        "oviedo"
+      ]
+    },
+    {
+      "from": "leon",
+      "to": "aviles",
+      "km": 131,
+      "nodos": [
+        "leon",
+        "bif-pajares",
+        "la-robla-av",
+        "campomanes-av",
+        "pola-de-lena",
+        "ujo",
+        "mieres-puente",
+        "llamaquique",
+        "oviedo",
+        "villabona-de-asturias",
+        "salida-villabona",
+        "fin-curva-villabona",
+        "nubledo",
+        "aviles"
+      ]
+    },
+    {
+      "from": "aviles",
+      "to": "leon",
+      "km": 131,
+      "nodos": [
+        "aviles",
+        "nubledo",
+        "fin-curva-villabona",
+        "salida-villabona",
+        "villabona-de-asturias",
+        "oviedo",
+        "llamaquique",
+        "mieres-puente",
+        "ujo",
+        "pola-de-lena",
+        "campomanes-av",
+        "la-robla-av",
+        "bif-pajares",
+        "leon"
+      ]
+    },
+    {
+      "from": "madrid-chamartin",
+      "to": "aviles",
+      "km": 475.6,
+      "nodos": [
+        "madrid-chamartin",
+        "soto-del-real",
+        "segovia-guiomar",
+        "garcillan",
+        "bif-medina",
+        "valladolid-campo-grande",
+        "bif-las-pajareras",
+        "bif-venta-de-banos",
+        "aguja-soto-cerrato",
+        "bif-cambiador-villamuriel",
+        "bif-cerrato",
+        "palencia",
+        "bif-las-barreras",
+        "bif-las-arenas",
+        "bif-vilecha",
+        "aguja-cambiador-vilecha",
+        "cambiador-vilecha",
+        "aguja-iberica-vilecha",
+        "bif-rio-bernesga",
+        "bif-quintana",
+        "bif-clasificacion",
+        "entrada-leon",
+        "leon",
+        "bif-pajares",
+        "la-robla-av",
+        "campomanes-av",
+        "pola-de-lena",
+        "ujo",
+        "mieres-puente",
+        "llamaquique",
+        "oviedo",
+        "villabona-de-asturias",
+        "salida-villabona",
+        "fin-curva-villabona",
+        "nubledo",
+        "aviles"
+      ]
+    },
+    {
+      "from": "aviles",
+      "to": "madrid-chamartin",
+      "km": 475.6,
+      "nodos": [
+        "aviles",
+        "nubledo",
+        "fin-curva-villabona",
+        "salida-villabona",
+        "villabona-de-asturias",
+        "oviedo",
+        "llamaquique",
+        "mieres-puente",
+        "ujo",
+        "pola-de-lena",
+        "campomanes-av",
+        "la-robla-av",
+        "bif-pajares",
+        "leon",
+        "entrada-leon",
+        "bif-clasificacion",
+        "bif-quintana",
+        "bif-rio-bernesga",
+        "aguja-iberica-vilecha",
+        "cambiador-vilecha",
+        "aguja-cambiador-vilecha",
+        "bif-vilecha",
+        "bif-las-arenas",
+        "bif-las-barreras",
+        "palencia",
+        "bif-cerrato",
+        "bif-cambiador-villamuriel",
+        "aguja-soto-cerrato",
+        "bif-venta-de-banos",
+        "bif-las-pajareras",
+        "valladolid-campo-grande",
+        "bif-medina",
+        "garcillan",
+        "segovia-guiomar",
+        "soto-del-real",
+        "madrid-chamartin"
+      ]
+    }
+  ],
+  "cierres": [
+    {
+      "segment_id": "villabona-aviles:villabona-de-asturias:salida-villabona",
+      "date": "2026-12-18",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [
+        "04091",
+        "04170"
+      ]
+    },
+    {
+      "segment_id": "villabona-aviles:salida-villabona:fin-curva-villabona",
+      "date": "2026-12-18",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [
+        "04091",
+        "04170"
+      ]
+    },
+    {
+      "segment_id": "villabona-aviles:fin-curva-villabona:nubledo",
+      "date": "2026-12-18",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [
+        "04091",
+        "04170"
+      ]
+    },
+    {
+      "segment_id": "villabona-aviles:nubledo:aviles",
+      "date": "2026-12-18",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [
+        "04091",
+        "04170"
+      ]
+    }
+  ],
+  "venta": [
+    "leon",
+    "madrid-chamartin",
+    "palencia",
+    "valladolid-campo-grande"
+  ]
+}

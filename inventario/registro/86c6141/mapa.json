@@ -1,0 +1,32 @@
+{
+  "commit": "86c61413524ca5aaee060b2387cbd7fefb6b0cae",
+  "prueba": "En el visor publicado se tomaron tres muestras seguidas tras abrir el esquema de la línea 144 entre Villabona de Asturias y Avilés. La línea acaba en [-5.922678, 43.561335] y llega al km 17,378 en el índice y en la ficha. En cada una se comprobaron al menos 950 píxeles de la tinta oscura de la vía, distribuidos en al menos 12 franjas horizontales y 5 verticales del lienzo. Los tiempos incluyen la carga del mapa base y la captura de la pantalla en la máquina de prueba.",
+  "equipos": [
+    {
+      "vista": "movil",
+      "ruta": "/linea/villabona-aviles",
+      "comprobado": "2026-12-18T00:25:48.690Z",
+      "ancho": 413,
+      "alto": 839,
+      "muestras_ms": [
+        13713,
+        14391,
+        15189
+      ],
+      "errores": 0
+    },
+    {
+      "vista": "escritorio",
+      "ruta": "/linea/villabona-aviles",
+      "comprobado": "2026-12-18T00:26:03.723Z",
+      "ancho": 1440,
+      "alto": 900,
+      "muestras_ms": [
+        12818,
+        13668,
+        14410
+      ],
+      "errores": 0
+    }
+  ]
+}

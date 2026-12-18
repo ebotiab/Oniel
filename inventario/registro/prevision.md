@@ -1,8 +1,8 @@
 # Tiempo de las entregas y alcance de la previsión
 
-## Corte del 18 de diciembre de 2026 a las 00:46 en Madrid
+## Corte del 18 de diciembre de 2026 a las 01:28 en Madrid
 
-Para el trabajo identificado, si se pueden agrupar las entregas previstas, la estimación provisional es **de 46 a 126 horas naturales**, aproximadamente del **19 al 23 de diciembre** si se mantiene la actividad seguida y se dispone de las fuentes. La confianza es baja. No hay fecha de cierre nacional. Faltan, entre otros datos, horarios reutilizables para Ouigo desde el 13/12. También siguen abiertos el contraste de los regionales autonómicos, los accesos paralelos, los horarios de frontera y la conciliación de la red métrica.
+Para el trabajo identificado, si se pueden agrupar las entregas previstas, la estimación provisional es **de 45 a 124 horas naturales**, aproximadamente del **19 al 23 de diciembre** si se mantiene la actividad seguida y se dispone de las fuentes. La confianza es baja. No hay fecha de cierre nacional. Faltan, entre otros datos, horarios reutilizables para Ouigo desde el 13/12. También siguen abiertos el contraste de los regionales autonómicos, los accesos paralelos, los horarios de frontera y la conciliación de la red métrica.
 
 ### Muestra
 
@@ -12,20 +12,20 @@ Para el trabajo identificado, si se pueden agrupar las entregas previstas, la es
 
 ### Hipótesis de trabajo
 
-Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se cruzan los [ejes sin correspondencia](revision-44/ejes.tsv) y las [familias de recorridos](preparacion-25/familias.tsv). Se comprueba que cada eje pendiente aparezca una sola vez. La suma incluye el proceso de revisión, asignación, preparación, pruebas, CI, despliegue y verificación. Es un intervalo de planificación. No es un intervalo estadístico ni una fecha de cierre garantizada.
+Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se cruzan los [ejes sin correspondencia](revision-45/ejes.tsv) y las [familias de recorridos](preparacion-26/familias.tsv). Se comprueba que cada eje pendiente aparezca una sola vez. La suma incluye el proceso de revisión, asignación, preparación, pruebas, CI, despliegue y verificación. Es un intervalo de planificación. No es un intervalo estadístico ni una fecha de cierre garantizada.
 
 | Trabajo pendiente | Unidades | Minutos por unidad | Base de cálculo |
 |---|---:|---:|---|
-| Ramales y accesos con hasta tres tramos | 5 | 42–135 | Turno de datos y tiempo desde la primera investigación del doble ramal #395 |
+| Ramales y accesos con hasta tres tramos | 4 | 42–135 | Turno de datos y tiempo desde la primera investigación del doble ramal #395 |
 | Corredores con 4 a 20 tramos | 9 | 55–135 | Intervalo con repetición de CI de #389 y preparación completa de #395 |
 | Más de 20 tramos, otros gestores, fronteras, cambios de ancho o geometría pendiente | 9 | 100–270 | Desde #343 hasta dos trabajos con el tiempo total de #395 |
 | Prolongaciones de corredores con parte ya cargada | 5 | 100–270 | Comprobación de enlaces, estaciones y patrones en tramos extensos |
-| Revisiones de lo publicado, por zonas | 5 | 42–132 | Mediana de los 40 últimos intervalos de datos y tiempo de #366 sin solapar |
+| Revisiones de lo publicado, por zonas | 5 | 42–132 | Mediana de los 41 últimos intervalos de datos y tiempo de #366 sin solapar |
 | Calendarios, desvíos y reaperturas | 2 | 42–132 | #348 y #396 |
 | Contraste y carga autonómica adicional | 3 | 100–270 | #367, #375 y #376 |
 | Auditoría final y repetición del contraste | 1 | 73–132 | Prueba del conjunto y comprobación de producción |
 
-En total son 2.772–7.536 minutos. El cálculo anterior descontaba únicamente las pruebas y la espera hasta el despliegue. Ahora se cuentan trabajos completos por familia y se mide la cadencia con preparación simultánea. No se vuelve a descontar el tiempo de CI, las pruebas o el ahorro del exportador. La parte baja exige una preparación adelantada y que los recorridos afines puedan compartir controles. Para los casos complejos sin muestra nueva se mantiene un mínimo de 100 minutos. En el extremo alto se reservan dos ciclos completos y puede ser necesario dividir algún grupo. Si aparecen servicios, discrepancias o accesos nuevos se recalculará su efecto.
+En total son 2.730–7.401 minutos. El cálculo anterior descontaba únicamente las pruebas y la espera hasta el despliegue. Ahora se cuentan trabajos completos por familia y se mide la cadencia con preparación simultánea. No se vuelve a descontar el tiempo de CI, las pruebas o el ahorro del exportador. La parte baja exige una preparación adelantada y que los recorridos afines puedan compartir controles. Para los casos complejos sin muestra nueva se mantiene un mínimo de 100 minutos. En el extremo alto se reservan dos ciclos completos y puede ser necesario dividir algún grupo. Si aparecen servicios, discrepancias o accesos nuevos se recalculará su efecto.
 
 ### Entregas compartidas
 
@@ -326,3 +326,9 @@ Van 67 entregas verificadas. La mediana desde la apertura de la PR es de 22 min 
 Desde las 18:09:48 hasta la [verificación en el visor](4249aad/visor.json) a las 00:46:45 transcurrieron 396 min 57 s. El turno de datos empezó a las 23:44:43 y duró 62 min 02 s. La [PR #500](https://github.com/ebotiab/Oniel/pull/500) se abrió a las 23:53:34 y se fusionó a las 00:31:36. El [CI](https://github.com/ebotiab/Oniel/actions/runs/50181999995) y la fusión llevaron 38 min 02 s. El despliegue y su verificación ocuparon 15 min 09 s. Se preparó a la vez el acceso a Avilés desde Villabona de Asturias.
 
 Van 68 entregas verificadas. La mediana desde la apertura de la PR es de 22 min 07 s en 57 ciclos de servidor. Entre entregas de datos hubo 40 intervalos con una mediana de 42 min 20 s. Quedan 34 ejes sin correspondencia en 23 grupos de trabajo y 5 ampliaciones de ejes con una parte ya contrastada. La revisión del acceso de León descuenta 37 m en la medida de partida y corrige la llegada por la 800. Se verifican 8,644 km adicionales, manteniendo una sola vez el acceso a los andenes. Al resolver los desvíos se descartan antes los caminos que obligarían a volver por el mismo nudo. En el ensayo de 3.913 búsquedas del trazado de León el tiempo pasó de 89,4 a 5,9 segundos, con salida idéntica.
+
+### Villabona de Asturias – Avilés
+
+Desde las 21:54:50 hasta la [verificación en el visor](86c6141/visor.json) a las 01:28:56 transcurrieron 214 min 06 s. El turno de datos empezó a las 00:46:45 y duró 42 min 11 s. La [PR #503](https://github.com/ebotiab/Oniel/pull/503) se abrió a las 00:54:24 y se fusionó a las 01:15:15. El [CI](https://github.com/ebotiab/Oniel/actions/runs/50187429651) y la fusión llevaron 20 min 51 s. El despliegue y su verificación ocuparon 13 min 41 s. Se cotejó en paralelo la 800 hacia Ponferrada.
+
+Van 69 entregas verificadas. La mediana desde la apertura de la PR es de 22 min 40 s en 58 ciclos de servidor. Entre entregas de datos hubo 41 intervalos con una mediana de 42 min 13 s. Quedan 33 ejes sin correspondencia en 22 grupos de trabajo y 5 ampliaciones de ejes con una parte ya contrastada. El ramal añade 17,448 km comprobados tras descontar los 252 m de la entrada compartida en Villabona. Se comprobó qué trenes admiten viajeros entre Oviedo y Avilés y qué trenes siguen por Asturias sin atender ese trayecto local.
