@@ -180,6 +180,8 @@ test.describe('Tramos sin otro camino', () => {
     const resto = page.getByTestId('tramos-con-alternativa')
     await expect(resto.locator('summary')).toHaveText(`Los otros ${con} tramos tienen otro camino`)
     await expect(page.getByTestId('lista-con-alternativa')).toBeHidden()
+    // El listado puede tener cientos de filas. No se construye hasta que se pide.
+    await expect(page.getByTestId('lista-con-alternativa')).toHaveCount(0)
     await resto.locator('summary').click()
     const otros = page.getByTestId('lista-con-alternativa').locator('li')
     await expect(otros).toHaveCount(con)
@@ -210,7 +212,7 @@ test.describe('Tramos sin otro camino', () => {
     await expect(page.getByTestId('detalle-tramo')).toBeVisible()
   })
 
-  test('al abrir una línea salen sus tramos en orden, y un tramo lleva a su ficha o a simular su cierre', async ({ page }) => {
+  test('al abrir una línea salen sus tramos en orden y se puede simular un cierre', async ({ page }) => {
     await page.goto('/sin-otro-camino')
     const linea = page.getByTestId('sin-camino-linea-lav-madrid-sevilla')
     const boton = linea.getByRole('button', { name: /Madrid – Sevilla/ })
@@ -239,17 +241,39 @@ test.describe('Tramos sin otro camino', () => {
     await simular.click()
     await expect(page).toHaveURL(/\/tramo\/lav-madrid-sevilla:bif-malaga:majarabique\/cierre$/)
     await expect(page.getByTestId('panel-simulacion')).toBeVisible()
+  })
 
-    // y su ficha
+  test('desde el detalle de una línea se abre la ficha del tramo elegido', async ({ page }) => {
     await page.goto('/sin-otro-camino')
+    const linea = page.getByTestId('sin-camino-linea-lav-madrid-sevilla')
+    const boton = linea.getByRole('button', { name: /Madrid – Sevilla/ })
+    const tramo = page.getByTestId('tramo-lav-madrid-sevilla:bif-malaga:majarabique')
     // El ramal de Jaén se mantiene en el mapa, pero hoy no tiene trenes que desviar.
     await expect(linea).toBeVisible()
     await expect(page.getByTestId('sin-camino-linea-espeluy-jaen')).toHaveCount(0)
     await boton.click()
+    await expect(boton).toHaveAttribute('aria-expanded', 'true')
     await tramo.click()
+    await expect(tramo).toHaveAttribute('aria-pressed', 'true')
     await page.getByTestId('sin-camino-ficha').click()
     await expect(page).toHaveURL(/\/tramo\/lav-madrid-sevilla:bif-malaga:majarabique$/)
     await expect(page.getByTestId('detalle-tramo')).toBeVisible()
+  })
+
+  test('los tramos con alternativa se preparan al abrirlos con el teclado y se recuerda la elección', async ({ page }) => {
+    await page.goto('/sin-otro-camino')
+    const resumen = page.getByTestId('tramos-con-alternativa').locator('summary')
+    const lista = page.getByTestId('lista-con-alternativa')
+    await expect(resumen).toBeVisible()
+    await expect(lista).toHaveCount(0)
+    await resumen.press('Enter')
+    await expect(lista.locator('li')).toHaveCount(sinOtroCamino.con)
+    await page.reload()
+    await expect(lista).toBeVisible()
+    await expect(lista.locator('li')).toHaveCount(sinOtroCamino.con)
+    await resumen.press('Space')
+    await expect(lista).toHaveCount(0)
+    await expect(resumen).toBeFocused()
   })
 
   test('«Cobertura y fuentes» ya no lleva la lista: enlaza con la vista', async ({ page }) => {
