@@ -217,20 +217,37 @@ def inputs(base=ROOT, downloads=None):
         if hashlib.sha256(path.read_bytes()).hexdigest() != record["sha256"]:
             raise ValueError(f"{source}: la huella no coincide con la de la descarga comprobada")
         trains, stops, issues = read_trains(source, path)
-        last = source + "-20261216"
-        if source in {"renfe", "rodalies", "sncf"} and last in data:
+        # De la edición más reciente a la más antigua. Cada relevo respeta
+        # la fecha de entrada efectiva, aunque el fichero incluya el día anterior.
+        historic = sorted(
+            (
+                name
+                for name in data
+                if name.startswith(source + "-")
+                and len(name) == len(source) + 9
+                and name[-8:].isdigit()
+                and source in {"renfe", "rodalies", "sncf"}
+            ),
+            reverse=True,
+        )
+        current = record
+        for last in historic:
             previous = data[last]
+            start = date.fromisoformat(current["desde"])
+            if date.fromisoformat(last[-8:]) >= start:
+                raise ValueError(f"Edición anterior fuera de orden {last}")
             old = base / previous["archivo"]
             if downloads and (downloads / old.name).is_file():
                 old = downloads / old.name
             if hashlib.sha256(old.read_bytes()).hexdigest() != previous["sha256"]:
-                raise ValueError(f"La huella de la edición de {source} del 16 no coincide")
+                raise ValueError(f"La huella de {last} no coincide")
             older, stations, problems = read_trains(source, old)
             if any(stops[k] != stations[k] for k in stops.keys() & stations.keys()):
                 raise ValueError(f"Revisar los cambios de paradas de {source}")
             stops = stations | stops
             issues.update(problems)
-            trains = relevo(older, trains, date.fromisoformat(record["desde"]))
+            trains = relevo(older, trains, start)
+            current = previous
         if source == "fgc" and "fgc-1041" in data:
             previous = data["fgc-1041"]
             old = base / previous["archivo"]

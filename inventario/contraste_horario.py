@@ -215,7 +215,12 @@ def declared(coverage):
             or renfe["valid_from"] != records["renfe"]["desde"]
         ):
             raise ValueError("Revisar la vigencia de la edición de Renfe")
-        result["renfe-gtfs-av-ld-md-2026-12-16"] = records["renfe-20261216"]["sha256"]
+        for label, record in records.items():
+            if label.startswith("renfe-") and len(label) == 14 and label[-8:].isdigit():
+                edition_date = date.fromisoformat(label[-8:]).isoformat()
+                if edition_date >= renfe["retrieved_on"]:
+                    raise ValueError(f"Fecha de relevo incorrecta en {label}")
+                result[f"renfe-gtfs-av-ld-md-{edition_date}"] = record["sha256"]
     sncf = editions.get("sncf-horarios-abiertos")
     if sncf and sncf["retrieved_on"] > "2026-12-16":
         # Los dos recortes de cada original de SNCF son independientes.
@@ -241,6 +246,20 @@ def load_services(path, latest):
     source_days = {}
     editions = {}
     issues = Counter()
+    shared = {"renfe-gtfs-av-ld-md": "renfe", "sncf-horarios-abiertos": "sncf"}
+    windows = {}
+    for family in shared:
+        days = sorted(e.removeprefix(family + "-") for e in latest if e.startswith(family + "-"))
+        if len(days) < 2:
+            continue
+        for i, day in enumerate(days):
+            # Se incluye todo el histórico de la primera edición. El día de
+            # un relevo ya pertenece por completo al fichero nuevo.
+            windows[family + "-" + day] = (
+                family,
+                day if i else None,
+                days[i + 1] if i + 1 < len(days) else None,
+            )
     for line in path.read_text().splitlines():
         obj = json.loads(line)
         operator = obj["operador"]
@@ -256,24 +275,20 @@ def load_services(path, latest):
         if len(set(obj["días"])) != len(obj["días"]):
             raise ValueError(f"Fechas duplicadas en {key}")
         whole = obj.get("días_originales")
-        family = edition.removesuffix("-2026-12-17").removesuffix("-2026-12-16")
-        shared = {"renfe-gtfs-av-ld-md": "renfe", "sncf-horarios-abiertos": "sncf"}
-        if family in shared and family + "-2026-12-17" in latest:
-            if obj.get("fuente") != family or operator != shared[family]:
-                raise ValueError(f"Fuente errónea en el relevo {key}")
-            if edition == family + "-2026-12-16" and not whole:
-                raise ValueError(f"Falta el calendario original {key}")
-            if edition == family + "-2026-12-17" and min(obj["días"]) < "2026-12-17":
-                raise ValueError(f"Edición anticipada {key}")
         if whole is not None:
             if len(set(whole)) != len(whole) or not set(obj["días"]) <= set(whole):
                 raise ValueError(f"Calendario original incoherente {key}")
-            if (
-                family in shared
-                and edition == family + "-2026-12-16"
-                and family + "-2026-12-17" in latest
-            ):
-                if [d for d in whole if d < "2026-12-17"] != obj["días"]:
+        if edition in windows:
+            family, start, end = windows[edition]
+            if obj.get("fuente") != family or operator != shared[family]:
+                raise ValueError(f"Fuente errónea en el relevo {key}")
+            if end and not whole:
+                raise ValueError(f"Falta el calendario original {key}")
+            if start and min(obj["días"]) < start:
+                raise ValueError(f"Edición anticipada {key}")
+            if whole is not None:
+                expected = [d for d in whole if (not start or d >= start) and (not end or d < end)]
+                if expected != obj["días"]:
                     raise ValueError(f"Fechas mal asignadas al relevo {key}")
         if operator == "fgc":
             # La RL2 publica un identificador técnico, no un número de tren.

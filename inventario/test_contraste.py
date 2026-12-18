@@ -232,6 +232,37 @@ class Contraste(unittest.TestCase):
             with self.subTest(invalid=invalid), self.assertRaises(ValueError):
                 read(invalid, latest)
 
+    def test_el_relevo_intermedio_no_invade_el_dia_anterior_ni_el_siguiente(self):
+        key = "renfe-gtfs-av-ld-md"
+        dates = ["2026-12-16", "2026-12-17", "2026-12-18"]
+        versions = {key + "-" + d: "sha" + d for d in dates}
+        rows = [
+            source()
+            | {
+                "fuente": key,
+                "operador": "renfe",
+                "edición": key + "-" + d,
+                "sha256": "sha" + d,
+                "días": [d],
+                "días_originales": dates if d != dates[-1] else None,
+            }
+            for d in dates
+        ]
+        offers, errors = read(rows, versions)
+        self.assertFalse(errors)
+        self.assertEqual(
+            [r["edición"] for d in dates for r in offers["renfe", "12345", d]], list(versions)
+        )
+        for bad in [
+            {"días": dates[:2]},
+            {"días": dates[1:]},
+            {"días_originales": None},
+            {"días_originales": dates[::2]},
+            {"fuente": "otra"},
+        ]:
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                read([rows[0], rows[1] | bad, rows[2]], versions)
+
     def test_dos_ediciones_de_una_fuente_el_mismo_dia_aunque_cambie_el_tren(self):
         old = source() | {"fuente": "s"}
         new = old | {"edición": "fecha2", "viaje": "otro", "número": "45678"}
