@@ -1,8 +1,8 @@
 # Tiempo de las entregas y alcance de la previsión
 
-## Corte del 18 de diciembre de 2026 a las 08:28 en Madrid
+## Corte del 18 de diciembre de 2026 a las 09:20 en Madrid
 
-Para el trabajo identificado, si se pueden agrupar las entregas previstas, la estimación provisional es **de 38 a 106 horas naturales**, aproximadamente del **19 al 22 de diciembre** si se mantiene la actividad seguida y se dispone de las fuentes. La confianza es baja. No hay fecha de cierre nacional. Faltan, entre otros datos, horarios reutilizables para Ouigo desde el 13/12. También siguen abiertos el contraste de los regionales autonómicos, los accesos paralelos, los horarios de frontera y la conciliación de la red métrica.
+Para el trabajo identificado, si se pueden agrupar las entregas previstas, la estimación provisional es **de 37 a 104 horas naturales**, aproximadamente del **19 al 22 de diciembre** si se mantiene la actividad seguida y se dispone de las fuentes. La confianza es baja. No hay fecha de cierre nacional. Faltan, entre otros datos, horarios reutilizables para Ouigo desde el 13/12. También siguen abiertos el contraste de los regionales autonómicos, los accesos paralelos, los horarios de frontera y la conciliación de la red métrica.
 
 ### Muestra
 
@@ -12,20 +12,20 @@ Para el trabajo identificado, si se pueden agrupar las entregas previstas, la es
 
 ### Hipótesis de trabajo
 
-Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se cruzan los [ejes sin correspondencia](revision-54/ejes.tsv) y las [familias de recorridos](preparacion-35/familias.tsv). Se comprueba que cada eje pendiente aparezca una sola vez. La suma incluye el proceso de revisión, asignación, preparación, pruebas, CI, despliegue y verificación. Es un intervalo de planificación. No es un intervalo estadístico ni una fecha de cierre garantizada.
+Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se cruzan los [ejes sin correspondencia](revision-55/ejes.tsv) y las [familias de recorridos](preparacion-36/familias.tsv). Se comprueba que cada eje pendiente aparezca una sola vez. La suma incluye el proceso de revisión, asignación, preparación, pruebas, CI, despliegue y verificación. Es un intervalo de planificación. No es un intervalo estadístico ni una fecha de cierre garantizada.
 
 | Trabajo pendiente | Unidades | Minutos por unidad | Base de cálculo |
 |---|---:|---:|---|
 | Ramales y accesos con hasta tres tramos | 4 | 42–135 | Turno de datos y tiempo desde la primera investigación del doble ramal #395 |
-| Corredores con 4 a 20 tramos | 7 | 55–135 | Intervalo con repetición de CI de #389 y preparación completa de #395 |
+| Corredores con 4 a 20 tramos | 6 | 55–135 | Intervalo con repetición de CI de #389 y preparación completa de #395 |
 | Más de 20 tramos, otros gestores, fronteras, cambios de ancho o geometría pendiente | 7 | 100–270 | Desde #343 hasta dos trabajos con el tiempo total de #395 |
 | Prolongaciones de corredores con parte ya cargada | 4 | 100–270 | Comprobación de enlaces, estaciones y patrones en tramos extensos |
-| Revisiones de lo publicado, por zonas | 5 | 42–132 | Mediana de los 50 últimos intervalos de datos y tiempo de #366 sin solapar |
+| Revisiones de lo publicado, por zonas | 5 | 42–132 | Mediana de los 51 últimos intervalos de datos y tiempo de #366 sin solapar |
 | Calendarios, desvíos y reaperturas | 2 | 42–132 | #348 y #396 |
 | Contraste y carga autonómica adicional | 3 | 100–270 | #367, #375 y #376 |
 | Auditoría final y repetición del contraste | 1 | 73–132 | Prueba del conjunto y comprobación de producción |
 
-En total son 2.320–6.321 minutos. El cálculo anterior descontaba únicamente las pruebas y la espera hasta el despliegue. Ahora se cuentan trabajos completos por familia y se mide la cadencia con preparación simultánea. No se vuelve a descontar el tiempo de CI, las pruebas o el ahorro del exportador. La parte baja exige una preparación adelantada y que los recorridos afines puedan compartir controles. Para los casos complejos sin muestra nueva se mantiene un mínimo de 100 minutos. En el extremo alto se reservan dos ciclos completos y puede ser necesario dividir algún grupo. Si aparecen servicios, discrepancias o accesos nuevos se recalculará su efecto.
+En total son 2.265–6.186 minutos. El cálculo anterior descontaba únicamente las pruebas y la espera hasta el despliegue. Ahora se cuentan trabajos completos por familia y se mide la cadencia con preparación simultánea. No se vuelve a descontar el tiempo de CI, las pruebas o el ahorro del exportador. La parte baja exige una preparación adelantada y que los recorridos afines puedan compartir controles. Para los casos complejos sin muestra nueva se mantiene un mínimo de 100 minutos. En el extremo alto se reservan dos ciclos completos y puede ser necesario dividir algún grupo. Si aparecen servicios, discrepancias o accesos nuevos se recalculará su efecto.
 
 ### Entregas compartidas
 
@@ -386,3 +386,9 @@ Van 79 entregas verificadas. La mediana desde la apertura de la PR es de 24 min 
 Desde las 05:13:24 hasta la [verificación en el visor](18b5b34/visor.json) a las 08:28:50 transcurrieron 195 min 26 s. El turno de datos empezó a las 07:46:37 y duró 42 min 13 s. La [PR #526](https://github.com/ebotiab/Oniel/pull/526) se abrió a las 08:02:11 y se fusionó a las 08:13:57. El [CI](https://github.com/ebotiab/Oniel/actions/runs/50244766294) y la fusión llevaron 11 min 46 s. El despliegue y su verificación ocuparon 14 min 53 s. En paralelo se han comprobado los cambios de ancho entre Zamora y Valorio y el trazado de la 502 desde Cáceres.
 
 Van 80 entregas verificadas. La mediana desde la apertura de la PR es de 24 min 55 s en 67 ciclos de servidor. Entre entregas de datos hubo 50 intervalos con una mediana de 42 min 13 s. Quedan 26 ejes sin correspondencia en 18 grupos de trabajo y 4 ampliaciones de ejes con una parte ya contrastada. El cambio de horario conserva la longitud de los trazados. Se incorporan 117 combinaciones de número y fecha el sábado 16 de enero. Se distinguen los trenes regionales de las líneas de Cercanías.
+
+### De Medina del Campo a Puebla de Sanabria por Zamora
+
+Desde las 04:29:00 hasta la [verificación en el visor](00558cd/visor.json) a las 09:20:09 transcurrieron 291 min 09 s. El turno de datos empezó a las 08:28:50 y duró 51 min 19 s. La [PR #527](https://github.com/ebotiab/Oniel/pull/527) se abrió a las 08:43:30 y se fusionó a las 09:01:51. El [CI](https://github.com/ebotiab/Oniel/actions/runs/50250481647) y la fusión llevaron 18 min 21 s. El despliegue y su verificación ocuparon 18 min 18 s. Se estudia también la vía por Zafra hacia Huelva y Los Rosales.
+
+Van 81 entregas verificadas. La mediana desde la apertura de la PR es de 25 min 34 s en 68 ciclos de servidor. Entre entregas de datos hubo 51 intervalos con una mediana de 42 min 13 s. Quedan 25 ejes sin correspondencia en 17 grupos de trabajo y 4 ampliaciones de ejes con una parte ya contrastada. La línea suma 188,440 km únicos. Media Distancia suma además los 2,405 km que usa también la alta velocidad en la salida de Zamora. Se conserva la diferencia pendiente con la referencia de Adif. Se distingue la salida de Zamora por la vía mixta hasta Valorio y la de la línea de alta velocidad hacia Galicia. Los dos regionales unen Valladolid y Puebla de Sanabria. Tres estaciones técnicas del trayecto solo registran el paso del tren.

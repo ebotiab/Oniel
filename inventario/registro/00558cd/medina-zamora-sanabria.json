@@ -1,0 +1,1859 @@
+{
+  "commit": "00558cdf62074dabc61baf2c0990be6cbcd14b91",
+  "consultado": "2026-12-18T08:18:11.883Z",
+  "dias": [
+    {
+      "date": "2026-12-16",
+      "par": [
+        [
+          "18321",
+          false
+        ],
+        [
+          "18322",
+          true
+        ]
+      ],
+      "cuenta": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        24,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "par": [
+        [
+          "18321",
+          false
+        ],
+        [
+          "18322",
+          true
+        ]
+      ],
+      "cuenta": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        24,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "par": [
+        [
+          "18321",
+          false
+        ],
+        [
+          "18322",
+          true
+        ]
+      ],
+      "cuenta": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        24,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "date": "2026-12-19",
+      "par": [
+        [
+          "18321",
+          false
+        ],
+        [
+          "18322",
+          true
+        ]
+      ],
+      "cuenta": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        16,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "date": "2026-12-20",
+      "par": [
+        [
+          "18321",
+          false
+        ],
+        [
+          "18322",
+          true
+        ]
+      ],
+      "cuenta": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        18,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "date": "2026-12-21",
+      "par": [
+        [
+          "18321",
+          false
+        ],
+        [
+          "18322",
+          true
+        ]
+      ],
+      "cuenta": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        24,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "par": [
+        [
+          "18321",
+          false
+        ],
+        [
+          "18322",
+          true
+        ]
+      ],
+      "cuenta": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        24,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "par": [
+        [
+          "18321",
+          false
+        ],
+        [
+          "18322",
+          true
+        ]
+      ],
+      "cuenta": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        24,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "par": [
+        [
+          "18321",
+          false
+        ]
+      ],
+      "cuenta": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        15,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "par": [
+        [
+          "18322",
+          true
+        ]
+      ],
+      "cuenta": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        15,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "par": [
+        [
+          "18321",
+          false
+        ],
+        [
+          "18322",
+          true
+        ]
+      ],
+      "cuenta": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        16,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "date": "2026-12-27",
+      "par": [
+        [
+          "18321",
+          false
+        ],
+        [
+          "18322",
+          true
+        ]
+      ],
+      "cuenta": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        18,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "date": "2026-12-28",
+      "par": [
+        [
+          "18321",
+          false
+        ],
+        [
+          "18322",
+          true
+        ]
+      ],
+      "cuenta": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        24,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "par": [
+        [
+          "18321",
+          false
+        ],
+        [
+          "18322",
+          true
+        ]
+      ],
+      "cuenta": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        24,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "date": "2026-12-30",
+      "par": [
+        [
+          "18321",
+          false
+        ],
+        [
+          "18322",
+          true
+        ]
+      ],
+      "cuenta": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        24,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "par": [
+        [
+          "18321",
+          false
+        ]
+      ],
+      "cuenta": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        15,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "date": "2027-01-01",
+      "par": [
+        [
+          "18322",
+          true
+        ]
+      ],
+      "cuenta": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        15,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "date": "2027-01-02",
+      "par": [
+        [
+          "18321",
+          false
+        ],
+        [
+          "18322",
+          true
+        ]
+      ],
+      "cuenta": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        16,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "date": "2027-01-03",
+      "par": [
+        [
+          "18321",
+          false
+        ],
+        [
+          "18322",
+          true
+        ]
+      ],
+      "cuenta": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        18,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "date": "2027-01-04",
+      "par": [
+        [
+          "18321",
+          false
+        ],
+        [
+          "18322",
+          true
+        ]
+      ],
+      "cuenta": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        24,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "date": "2027-01-05",
+      "par": [
+        [
+          "18321",
+          false
+        ],
+        [
+          "18322",
+          true
+        ]
+      ],
+      "cuenta": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        16,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "date": "2027-01-06",
+      "par": [
+        [
+          "18321",
+          false
+        ],
+        [
+          "18322",
+          true
+        ]
+      ],
+      "cuenta": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        18,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "date": "2027-01-07",
+      "par": [
+        [
+          "18321",
+          false
+        ],
+        [
+          "18322",
+          true
+        ]
+      ],
+      "cuenta": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        24,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "date": "2027-01-08",
+      "par": [
+        [
+          "18321",
+          false
+        ],
+        [
+          "18322",
+          true
+        ]
+      ],
+      "cuenta": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        24,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "date": "2027-01-09",
+      "par": [
+        [
+          "18321",
+          false
+        ],
+        [
+          "18322",
+          true
+        ]
+      ],
+      "cuenta": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        16,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "date": "2027-01-10",
+      "par": [
+        [
+          "18321",
+          false
+        ],
+        [
+          "18322",
+          true
+        ]
+      ],
+      "cuenta": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        18,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "date": "2027-01-11",
+      "par": [
+        [
+          "18321",
+          false
+        ],
+        [
+          "18322",
+          true
+        ]
+      ],
+      "cuenta": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        24,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "date": "2027-01-12",
+      "par": [
+        [
+          "18321",
+          false
+        ],
+        [
+          "18322",
+          true
+        ]
+      ],
+      "cuenta": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        24,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "date": "2027-01-13",
+      "par": [
+        [
+          "18321",
+          false
+        ],
+        [
+          "18322",
+          true
+        ]
+      ],
+      "cuenta": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        24,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "date": "2027-01-14",
+      "par": [
+        [
+          "18321",
+          false
+        ],
+        [
+          "18322",
+          true
+        ]
+      ],
+      "cuenta": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        24,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "date": "2027-01-15",
+      "par": [
+        [
+          "18321",
+          false
+        ],
+        [
+          "18322",
+          true
+        ]
+      ],
+      "cuenta": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        24,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "date": "2027-01-16",
+      "par": [
+        [
+          "18321",
+          false
+        ],
+        [
+          "18322",
+          true
+        ]
+      ],
+      "cuenta": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        16,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "date": "2027-01-17",
+      "par": [
+        [
+          "18321",
+          false
+        ],
+        [
+          "18322",
+          true
+        ]
+      ],
+      "cuenta": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        18,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "date": "2027-01-18",
+      "par": [
+        [
+          "18321",
+          false
+        ],
+        [
+          "18322",
+          true
+        ]
+      ],
+      "cuenta": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        24,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "date": "2027-01-19",
+      "par": [
+        [
+          "18321",
+          false
+        ],
+        [
+          "18322",
+          true
+        ]
+      ],
+      "cuenta": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        24,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "date": "2027-01-20",
+      "par": [
+        [
+          "18321",
+          false
+        ],
+        [
+          "18322",
+          true
+        ]
+      ],
+      "cuenta": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        24,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "date": "2027-01-21",
+      "par": [
+        [
+          "18321",
+          false
+        ],
+        [
+          "18322",
+          true
+        ]
+      ],
+      "cuenta": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        24,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "date": "2027-01-22",
+      "par": [
+        [
+          "18321",
+          false
+        ],
+        [
+          "18322",
+          true
+        ]
+      ],
+      "cuenta": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        24,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "date": "2027-01-23",
+      "par": [
+        [
+          "18321",
+          false
+        ],
+        [
+          "18322",
+          true
+        ]
+      ],
+      "cuenta": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        16,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "date": "2027-01-24",
+      "par": [
+        [
+          "18321",
+          false
+        ],
+        [
+          "18322",
+          true
+        ]
+      ],
+      "cuenta": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        18,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    }
+  ],
+  "cierres": [
+    {
+      "segment_id": "medina-zamora-sanabria:medina-del-campo:fin-catenaria-medina-zamora",
+      "date": "2026-12-18",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [
+        "18321",
+        "18322"
+      ]
+    },
+    {
+      "segment_id": "medina-zamora-sanabria:castronuno:toro",
+      "date": "2026-12-18",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [
+        "18321",
+        "18322"
+      ]
+    },
+    {
+      "segment_id": "medina-zamora-sanabria:zamora:aguja-zamora",
+      "date": "2026-12-18",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [
+        "18321",
+        "18322"
+      ]
+    },
+    {
+      "segment_id": "lav-olmedo-ourense:aguja-zamora:bif-valorio",
+      "date": "2026-12-18",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [
+        "04114",
+        "04154",
+        "04254",
+        "04295",
+        "04314",
+        "04325",
+        "04334",
+        "04345",
+        "04364",
+        "04375",
+        "04384",
+        "04395",
+        "04404",
+        "04405",
+        "04464",
+        "04475",
+        "04494",
+        "04515",
+        "04565",
+        "04975",
+        "05273",
+        "05382",
+        "18321",
+        "18322"
+      ]
+    },
+    {
+      "segment_id": "medina-zamora-sanabria:bif-valorio:carbajales-de-alba",
+      "date": "2026-12-18",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [
+        "18321",
+        "18322"
+      ]
+    },
+    {
+      "segment_id": "medina-zamora-sanabria:linarejos-pedroso:puebla-de-sanabria",
+      "date": "2026-12-18",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [
+        "18321",
+        "18322"
+      ]
+    },
+    {
+      "segment_id": "medina-zamora-sanabria:castronuno:toro",
+      "date": "2026-12-24",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [
+        "18321"
+      ]
+    },
+    {
+      "segment_id": "medina-zamora-sanabria:linarejos-pedroso:puebla-de-sanabria",
+      "date": "2026-12-25",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [
+        "18322"
+      ]
+    },
+    {
+      "segment_id": "lav-olmedo-ourense:aguja-zamora:bif-valorio",
+      "date": "2027-01-01",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [
+        "04254",
+        "04314",
+        "04334",
+        "04345",
+        "04375",
+        "04384",
+        "04395",
+        "04404",
+        "04405",
+        "04494",
+        "04505",
+        "04565",
+        "04975",
+        "05382",
+        "18322"
+      ]
+    },
+    {
+      "segment_id": "medina-zamora-sanabria:medina-del-campo:fin-catenaria-medina-zamora",
+      "date": "2027-01-24",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [
+        "18321",
+        "18322"
+      ]
+    }
+  ],
+  "rutas": [
+    {
+      "from": "valladolid-campo-grande",
+      "to": "puebla-de-sanabria",
+      "km": 238.2,
+      "nodos": [
+        "valladolid-campo-grande",
+        "viana",
+        "valdestillas",
+        "matapozuelos",
+        "pozaldez",
+        "medina-del-campo",
+        "fin-catenaria-medina-zamora",
+        "nava-del-rey",
+        "castronuno",
+        "toro",
+        "monte-la-reina",
+        "zamora",
+        "aguja-zamora",
+        "bif-valorio",
+        "carbajales-de-alba",
+        "ferreruela-de-tabara",
+        "abejera",
+        "sarracin-de-aliste",
+        "cabanas-de-aliste",
+        "san-pedro-de-las-herrerias",
+        "linarejos-pedroso",
+        "puebla-de-sanabria"
+      ],
+      "distancias": [
+        238.2
+      ]
+    },
+    {
+      "from": "puebla-de-sanabria",
+      "to": "valladolid-campo-grande",
+      "km": 238.2,
+      "nodos": [
+        "puebla-de-sanabria",
+        "linarejos-pedroso",
+        "san-pedro-de-las-herrerias",
+        "cabanas-de-aliste",
+        "sarracin-de-aliste",
+        "abejera",
+        "ferreruela-de-tabara",
+        "carbajales-de-alba",
+        "bif-valorio",
+        "aguja-zamora",
+        "zamora",
+        "monte-la-reina",
+        "toro",
+        "castronuno",
+        "nava-del-rey",
+        "fin-catenaria-medina-zamora",
+        "medina-del-campo",
+        "pozaldez",
+        "matapozuelos",
+        "valdestillas",
+        "viana",
+        "valladolid-campo-grande"
+      ],
+      "distancias": [
+        238.2
+      ]
+    },
+    {
+      "from": "medina-del-campo",
+      "to": "puebla-de-sanabria",
+      "km": 195.8,
+      "nodos": [
+        "medina-del-campo",
+        "fin-catenaria-medina-zamora",
+        "nava-del-rey",
+        "castronuno",
+        "toro",
+        "monte-la-reina",
+        "zamora",
+        "aguja-zamora",
+        "bif-valorio",
+        "carbajales-de-alba",
+        "ferreruela-de-tabara",
+        "abejera",
+        "sarracin-de-aliste",
+        "cabanas-de-aliste",
+        "san-pedro-de-las-herrerias",
+        "linarejos-pedroso",
+        "puebla-de-sanabria"
+      ],
+      "distancias": [
+        195.8
+      ]
+    },
+    {
+      "from": "puebla-de-sanabria",
+      "to": "medina-del-campo",
+      "km": 195.8,
+      "nodos": [
+        "puebla-de-sanabria",
+        "linarejos-pedroso",
+        "san-pedro-de-las-herrerias",
+        "cabanas-de-aliste",
+        "sarracin-de-aliste",
+        "abejera",
+        "ferreruela-de-tabara",
+        "carbajales-de-alba",
+        "bif-valorio",
+        "aguja-zamora",
+        "zamora",
+        "monte-la-reina",
+        "toro",
+        "castronuno",
+        "nava-del-rey",
+        "fin-catenaria-medina-zamora",
+        "medina-del-campo"
+      ],
+      "distancias": [
+        195.8
+      ]
+    },
+    {
+      "from": "toro",
+      "to": "puebla-de-sanabria",
+      "km": 138.5,
+      "nodos": [
+        "toro",
+        "monte-la-reina",
+        "zamora",
+        "aguja-zamora",
+        "bif-valorio",
+        "carbajales-de-alba",
+        "ferreruela-de-tabara",
+        "abejera",
+        "sarracin-de-aliste",
+        "cabanas-de-aliste",
+        "san-pedro-de-las-herrerias",
+        "linarejos-pedroso",
+        "puebla-de-sanabria"
+      ],
+      "distancias": [
+        138.5
+      ]
+    },
+    {
+      "from": "puebla-de-sanabria",
+      "to": "toro",
+      "km": 138.5,
+      "nodos": [
+        "puebla-de-sanabria",
+        "linarejos-pedroso",
+        "san-pedro-de-las-herrerias",
+        "cabanas-de-aliste",
+        "sarracin-de-aliste",
+        "abejera",
+        "ferreruela-de-tabara",
+        "carbajales-de-alba",
+        "bif-valorio",
+        "aguja-zamora",
+        "zamora",
+        "monte-la-reina",
+        "toro"
+      ],
+      "distancias": [
+        138.5
+      ]
+    },
+    {
+      "from": "zamora",
+      "to": "puebla-de-sanabria",
+      "km": 106.4,
+      "nodos": [
+        "zamora",
+        "aguja-zamora",
+        "bif-valorio",
+        "carbajales-de-alba",
+        "ferreruela-de-tabara",
+        "abejera",
+        "sarracin-de-aliste",
+        "cabanas-de-aliste",
+        "san-pedro-de-las-herrerias",
+        "linarejos-pedroso",
+        "puebla-de-sanabria"
+      ],
+      "distancias": [
+        106.4
+      ]
+    },
+    {
+      "from": "puebla-de-sanabria",
+      "to": "zamora",
+      "km": 106.4,
+      "nodos": [
+        "puebla-de-sanabria",
+        "linarejos-pedroso",
+        "san-pedro-de-las-herrerias",
+        "cabanas-de-aliste",
+        "sarracin-de-aliste",
+        "abejera",
+        "ferreruela-de-tabara",
+        "carbajales-de-alba",
+        "bif-valorio",
+        "aguja-zamora",
+        "zamora"
+      ],
+      "distancias": [
+        106.4
+      ]
+    },
+    {
+      "from": "medina-del-campo",
+      "to": "zamora",
+      "km": 89.4,
+      "nodos": [
+        "medina-del-campo",
+        "fin-catenaria-medina-zamora",
+        "nava-del-rey",
+        "castronuno",
+        "toro",
+        "monte-la-reina",
+        "zamora"
+      ],
+      "distancias": [
+        89.4,
+        97.7
+      ]
+    },
+    {
+      "from": "zamora",
+      "to": "medina-del-campo",
+      "km": 89.4,
+      "nodos": [
+        "zamora",
+        "monte-la-reina",
+        "toro",
+        "castronuno",
+        "nava-del-rey",
+        "fin-catenaria-medina-zamora",
+        "medina-del-campo"
+      ],
+      "distancias": [
+        89.4,
+        97.7
+      ]
+    },
+    {
+      "from": "medina-del-campo",
+      "to": "toro",
+      "km": 57.3,
+      "nodos": [
+        "medina-del-campo",
+        "fin-catenaria-medina-zamora",
+        "nava-del-rey",
+        "castronuno",
+        "toro"
+      ],
+      "distancias": [
+        57.3
+      ]
+    },
+    {
+      "from": "toro",
+      "to": "medina-del-campo",
+      "km": 57.3,
+      "nodos": [
+        "toro",
+        "castronuno",
+        "nava-del-rey",
+        "fin-catenaria-medina-zamora",
+        "medina-del-campo"
+      ],
+      "distancias": [
+        57.3
+      ]
+    },
+    {
+      "from": "toro",
+      "to": "zamora",
+      "km": 32.1,
+      "nodos": [
+        "toro",
+        "monte-la-reina",
+        "zamora"
+      ],
+      "distancias": [
+        32.1
+      ]
+    },
+    {
+      "from": "zamora",
+      "to": "toro",
+      "km": 32.1,
+      "nodos": [
+        "zamora",
+        "monte-la-reina",
+        "toro"
+      ],
+      "distancias": [
+        32.1
+      ]
+    },
+    {
+      "from": "carbajales-de-alba",
+      "to": "puebla-de-sanabria",
+      "km": 76.6,
+      "nodos": [
+        "carbajales-de-alba",
+        "ferreruela-de-tabara",
+        "abejera",
+        "sarracin-de-aliste",
+        "cabanas-de-aliste",
+        "san-pedro-de-las-herrerias",
+        "linarejos-pedroso",
+        "puebla-de-sanabria"
+      ],
+      "distancias": [
+        76.6
+      ]
+    },
+    {
+      "from": "puebla-de-sanabria",
+      "to": "carbajales-de-alba",
+      "km": 76.6,
+      "nodos": [
+        "puebla-de-sanabria",
+        "linarejos-pedroso",
+        "san-pedro-de-las-herrerias",
+        "cabanas-de-aliste",
+        "sarracin-de-aliste",
+        "abejera",
+        "ferreruela-de-tabara",
+        "carbajales-de-alba"
+      ],
+      "distancias": [
+        76.6
+      ]
+    }
+  ],
+  "destinos": {
+    "nava-del-rey": [
+      "abejera",
+      "cabanas-de-aliste",
+      "carbajales-de-alba",
+      "ferreruela-de-tabara",
+      "linarejos-pedroso",
+      "matapozuelos",
+      "medina-del-campo",
+      "pozaldez",
+      "puebla-de-sanabria",
+      "sarracin-de-aliste",
+      "toro",
+      "valdestillas",
+      "valladolid-campo-grande",
+      "viana",
+      "zamora"
+    ],
+    "toro": [
+      "abejera",
+      "cabanas-de-aliste",
+      "carbajales-de-alba",
+      "ferreruela-de-tabara",
+      "linarejos-pedroso",
+      "matapozuelos",
+      "medina-del-campo",
+      "nava-del-rey",
+      "pozaldez",
+      "puebla-de-sanabria",
+      "sarracin-de-aliste",
+      "valdestillas",
+      "valladolid-campo-grande",
+      "viana",
+      "zamora"
+    ],
+    "carbajales-de-alba": [
+      "abejera",
+      "cabanas-de-aliste",
+      "ferreruela-de-tabara",
+      "linarejos-pedroso",
+      "matapozuelos",
+      "medina-del-campo",
+      "nava-del-rey",
+      "pozaldez",
+      "puebla-de-sanabria",
+      "sarracin-de-aliste",
+      "toro",
+      "valdestillas",
+      "valladolid-campo-grande",
+      "viana",
+      "zamora"
+    ],
+    "ferreruela-de-tabara": [
+      "abejera",
+      "cabanas-de-aliste",
+      "carbajales-de-alba",
+      "linarejos-pedroso",
+      "matapozuelos",
+      "medina-del-campo",
+      "nava-del-rey",
+      "pozaldez",
+      "puebla-de-sanabria",
+      "sarracin-de-aliste",
+      "toro",
+      "valdestillas",
+      "valladolid-campo-grande",
+      "viana",
+      "zamora"
+    ],
+    "abejera": [
+      "cabanas-de-aliste",
+      "carbajales-de-alba",
+      "ferreruela-de-tabara",
+      "linarejos-pedroso",
+      "matapozuelos",
+      "medina-del-campo",
+      "nava-del-rey",
+      "pozaldez",
+      "puebla-de-sanabria",
+      "sarracin-de-aliste",
+      "toro",
+      "valdestillas",
+      "valladolid-campo-grande",
+      "viana",
+      "zamora"
+    ],
+    "sarracin-de-aliste": [
+      "abejera",
+      "cabanas-de-aliste",
+      "carbajales-de-alba",
+      "ferreruela-de-tabara",
+      "linarejos-pedroso",
+      "matapozuelos",
+      "medina-del-campo",
+      "nava-del-rey",
+      "pozaldez",
+      "puebla-de-sanabria",
+      "toro",
+      "valdestillas",
+      "valladolid-campo-grande",
+      "viana",
+      "zamora"
+    ],
+    "cabanas-de-aliste": [
+      "abejera",
+      "carbajales-de-alba",
+      "ferreruela-de-tabara",
+      "linarejos-pedroso",
+      "matapozuelos",
+      "medina-del-campo",
+      "nava-del-rey",
+      "pozaldez",
+      "puebla-de-sanabria",
+      "sarracin-de-aliste",
+      "toro",
+      "valdestillas",
+      "valladolid-campo-grande",
+      "viana",
+      "zamora"
+    ],
+    "linarejos-pedroso": [
+      "abejera",
+      "cabanas-de-aliste",
+      "carbajales-de-alba",
+      "ferreruela-de-tabara",
+      "matapozuelos",
+      "medina-del-campo",
+      "nava-del-rey",
+      "pozaldez",
+      "puebla-de-sanabria",
+      "sarracin-de-aliste",
+      "toro",
+      "valdestillas",
+      "valladolid-campo-grande",
+      "viana",
+      "zamora"
+    ],
+    "puebla-de-sanabria": [
+      "abejera",
+      "cabanas-de-aliste",
+      "carbajales-de-alba",
+      "ferreruela-de-tabara",
+      "linarejos-pedroso",
+      "matapozuelos",
+      "medina-del-campo",
+      "nava-del-rey",
+      "pozaldez",
+      "sarracin-de-aliste",
+      "toro",
+      "valdestillas",
+      "valladolid-campo-grande",
+      "viana",
+      "zamora"
+    ],
+    "castronuno": [],
+    "monte-la-reina": [],
+    "san-pedro-de-las-herrerias": []
+  }
+}

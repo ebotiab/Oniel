@@ -1,0 +1,32 @@
+{
+  "commit": "00558cdf62074dabc61baf2c0990be6cbcd14b91",
+  "prueba": "En el visor publicado se tomaron tres muestras seguidas al abrir por separado la línea de Medina del Campo a Puebla de Sanabria en el móvil y en el escritorio. Se cotejaron en el índice y en la ficha la posición de Puebla y la longitud de 195,815 km. Se comprobaron al menos 950 píxeles de la tinta oscura de la vía, distribuidos en al menos 12 franjas horizontales y 5 verticales del lienzo. Los tiempos incluyen la carga del mapa base y la captura de la pantalla en la máquina de prueba.",
+  "equipos": [
+    {
+      "vista": "movil",
+      "ruta": "/linea/medina-zamora-sanabria",
+      "comprobado": "2026-12-18T08:15:10.736Z",
+      "ancho": 413,
+      "alto": 839,
+      "muestras_ms": [
+        19079,
+        19827,
+        20343
+      ],
+      "errores": 0
+    },
+    {
+      "vista": "escritorio",
+      "ruta": "/linea/medina-zamora-sanabria",
+      "comprobado": "2026-12-18T08:15:34.929Z",
+      "ancho": 1440,
+      "alto": 900,
+      "muestras_ms": [
+        21789,
+        22612,
+        23570
+      ],
+      "errores": 0
+    }
+  ]
+}

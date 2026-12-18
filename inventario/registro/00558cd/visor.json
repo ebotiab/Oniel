@@ -1,0 +1,182 @@
+{
+  "commit": "00558cdf62074dabc61baf2c0990be6cbcd14b91",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-18T09:14:22+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-18T08:18:12.046Z",
+    "fin": "2026-12-18T08:19:12.241Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 2131,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/medina-zamora-sanabria",
+        "identificador": "esquema",
+        "t": 1151,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/medina-zamora-sanabria:castronuno:toro",
+        "identificador": "lista-servicios",
+        "t": 6495,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/lav-olmedo-ourense:aguja-zamora:bif-valorio",
+        "identificador": "lista-servicios",
+        "t": 3514,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/medina-zamora-sanabria:linarejos-pedroso:puebla-de-sanabria",
+        "identificador": "lista-servicios",
+        "t": 4184,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/nodo/toro",
+        "identificador": "lista-destinos",
+        "t": 5050,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/puebla-de-sanabria/valladolid-campo-grande",
+        "identificador": "recorrido",
+        "t": 5351,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/valladolid-campo-grande/puebla-de-sanabria",
+        "identificador": "recorrido",
+        "t": 6260,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/medina-zamora-sanabria:castronuno:toro/cierre/2026-12-24/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 4349,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/medina-zamora-sanabria:castronuno:toro/cierre/2026-12-25/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 3886,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "oniel.vercel.app net::ERR_ABORTED": 1,
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 11,
+      "tiles.openfreemap.org net::ERR_ABORTED": 18
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 122
+  },
+  "movil": {
+    "inicio": "2026-12-18T08:19:12.340Z",
+    "fin": "2026-12-18T08:20:09.495Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 820,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/medina-zamora-sanabria",
+        "identificador": "esquema",
+        "t": 1843,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/medina-zamora-sanabria:castronuno:toro",
+        "identificador": "lista-servicios",
+        "t": 5387,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/lav-olmedo-ourense:aguja-zamora:bif-valorio",
+        "identificador": "lista-servicios",
+        "t": 3981,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/medina-zamora-sanabria:linarejos-pedroso:puebla-de-sanabria",
+        "identificador": "lista-servicios",
+        "t": 5214,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/nodo/toro",
+        "identificador": "lista-destinos",
+        "t": 4815,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/puebla-de-sanabria/valladolid-campo-grande",
+        "identificador": "recorrido",
+        "t": 5211,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/valladolid-campo-grande/puebla-de-sanabria",
+        "identificador": "recorrido",
+        "t": 5088,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/medina-zamora-sanabria:castronuno:toro/cierre/2026-12-24/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 4665,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/medina-zamora-sanabria:castronuno:toro/cierre/2026-12-25/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 3242,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 1,
+      "tiles.openfreemap.org net::ERR_ABORTED": 4
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 68
+  }
+}

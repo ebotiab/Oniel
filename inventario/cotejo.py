@@ -361,6 +361,15 @@ def vallecas_junction(entry, previous, start):
 # estación de Reus queda a menos de 40 m del comienzo del tramo de Móra.
 # En Miraflores el final del túnel tampoco acredita el primer tramo hacia Tardienta.
 RAMAS_DE_EMPALME = {
+    # Las dos plataformas se aproximan en Toro y Coreses, pero solo comparten
+    # la vía mixta entre la aguja de Zamora y Valorio. La ficha de la LAV ya
+    # existía en la primera captura y no acredita los demás tramos del regional.
+    "068200005": "medina-zamora-sanabria",
+    "068200015": "medina-zamora-sanabria",
+    "068200025": "medina-zamora-sanabria",
+    "169820065": "lav-olmedo-ourense",
+    "068220015": "medina-zamora-sanabria",
+    "068220020": "medina-zamora-sanabria",
     # Cerca de León caben hasta tres vías en el margen cartográfico. La alta
     # velocidad por sí sola no acredita ni la 130 ni ninguno de los cambiadores.
     "110840090": "lav-valladolid-leon",

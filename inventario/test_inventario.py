@@ -561,6 +561,11 @@ class Infraestructura(unittest.TestCase):
                 sum(s.part.length for s in route), 156101 + 26780 + 50008 + 2200 + 15234
             )
 
+    def test_la_lav_sola_no_acredita_los_tramos_convencionales_de_toro_y_coreses(self):
+        for section in ("068200005", "068200015", "068200025", "068220015", "068220020"):
+            self.assertIsNone(geometria_de_rama(section, ["lav-olmedo-ourense"], {}, object()))
+        self.assertIsNone(geometria_de_rama("169820065", ["medina-zamora-sanabria"], {}, object()))
+
     def test_zamora_tiene_dos_salidas_y_una_sola_via_mixta_hasta_valorio(self):
         regional, av = self.axes["820"], self.axes["982"]
         for axis, key, metros in [(regional, "068200025", 490), (av, "169820050", 475)]:
