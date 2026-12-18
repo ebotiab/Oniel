@@ -309,9 +309,9 @@
       "from_node": "merida",
       "to_node": "zafra",
       "value": "asfa",
-      "source_id": "adif-tramos-v68",
+      "source_id": "adif-declaracion-red-2026-mapas",
       "checked_on": "2026-12-18",
-      "note": "ASFA en la sección 045160010 de Adif V68."
+      "note": "El mapa 4 de la Declaración sobre la Red de 2026 identifica con un círculo verde las instalaciones con tren tierra y ASFA entre Mérida y Zafra."
     },
     {
       "attribute": "proteccion_tren",

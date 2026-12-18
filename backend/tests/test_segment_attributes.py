@@ -15,6 +15,7 @@ from oniel.domain.attributes import (
     ATTRIBUTE_RULES,
     BLOQUEO,
     MANDO,
+    MAX_SPEED,
     PROTECCION_TREN,
     SIN_DATO_PUBLICADO,
     AttributeValue,
@@ -415,6 +416,13 @@ def test_validate_reports_coverage_and_unregistered_sources(tmp_path: Path) -> N
     assert any("«tracks» no cubre el tramo" in p for p in problems)
 
 
+def test_la_tramificacion_no_es_fuente_de_velocidad_ni_de_senalizacion() -> None:
+    for path in SPECS:
+        for section in load_network_spec(path).attribute_sections:
+            if section.attribute in (*SIGNALLING, MAX_SPEED):
+                assert section.source_id != "adif-tramos-v68", (path.name, section)
+
+
 def test_every_segment_of_every_loaded_line_has_its_signalling_with_source_and_date() -> None:
     for path in SPECS:
         net = build_network(load_network_spec(path), DATA_DIR)
@@ -555,9 +563,7 @@ def test_every_segment_of_every_loaded_line_has_its_signalling_with_source_and_d
                 if net.spec.line.id == "merida-zafra-los-rosales":
                     hasta_zafra = segment.km_to <= net.node("zafra").km
                     assert value.checked_on == dt.date(2026, 12, 18)
-                    assert value.source_id == (
-                        "adif-tramos-v68" if attribute == PROTECCION_TREN and hasta_zafra else DR
-                    )
+                    assert value.source_id == DR
                     assert (
                         value.value
                         == {
@@ -569,9 +575,7 @@ def test_every_segment_of_every_loaded_line_has_its_signalling_with_source_and_d
                     continue
                 if net.spec.line.id == "caceres-valencia-de-alcantara":
                     assert value.checked_on == dt.date(2026, 12, 18)
-                    assert value.source_id == (
-                        "adif-tramos-v68" if attribute == PROTECCION_TREN else DR
-                    )
+                    assert value.source_id == DR
                     assert (
                         value.value
                         == {
