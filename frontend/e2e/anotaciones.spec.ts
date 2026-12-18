@@ -38,7 +38,14 @@ test.describe('Anotaciones de red: datos y registro de capas', () => {
       expect(ficha.schedule_note).toBeNull()
       expect(ficha.geometry).toEqual(p.geometry ?? null)
       expect(ficha.expected_end_date).toEqual(p.expected_end_date ?? null)
-      expect(Object.fromEntries(Object.entries(ficha).filter(([, v]) => v !== null))).toEqual(p)
+      // La comparación incluye todos los campos al volver a compactar las filas.
+      const fuentes = ficha.sources.map(({ id, name, publisher, url }) => [id, name, publisher, url])
+      const hitos = ficha.milestones!.map(({ date, text, source_id }) => [date, text, source_id])
+      const compacto = { ...ficha, sources: fuentes, milestones: hitos }
+      expect(Object.fromEntries(Object.entries(compacto).filter(([, v]) => v !== null))).toEqual(p)
+      // El índice de la API sigue enviando objetos y debe dar exactamente la misma ficha.
+      const indiceApi = { ...indice, annotations: [ficha] }
+      expect(composeNetwork(indiceApi, {}).annotations).toEqual([ficha])
     }
   })
 

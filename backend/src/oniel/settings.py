@@ -126,6 +126,9 @@ class Settings(BaseSettings):
         "monforte-ourense",
         "monforte-lugo-coruna",
         "betanzos-ferrol",
+        "ourense-vigo-guixar",
+        "guillarei-tui",
+        "enlace-guillarei",
     ]
 
 

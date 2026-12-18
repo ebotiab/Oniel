@@ -466,6 +466,9 @@ def test_snapshot_alternatives_add_up_with_the_counts_of_each_line(
         "monforte-ourense",
         "monforte-lugo-coruna",
         "betanzos-ferrol",
+        "ourense-vigo-guixar",
+        "guillarei-tui",
+        "enlace-guillarei",
     ]
     coverage = _read("coverage.json")
     assert str(exported.date) == coverage["reference_date"]
@@ -587,7 +590,8 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     # El recorrido por Monforte comunica la 800 con el eje de Zamora en Ourense.
     # El enlace por Lugo da otra salida a siete tramos de Ourense y A Coruña.
     # Los diez tramos de la 804 son imprescindibles y la aguja subdivide la 800.
-    assert (len(none), len(without)) == (205, 492)
+    # En el Miño quedan sin otro recorrido los trece tramos hasta Guillarei y los dos de Guixar.
+    assert (len(none), len(without)) == (220, 507)
     # La convencional ofrece un camino físico desde Calatayud, con el corte
     # del Jalón documentado. Los autobuses no son circulaciones por esa vía.
     jalon = [s for s in exported.segments if s.segment_id.startswith("guadalajara-casetas:")]
@@ -724,6 +728,9 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
         (LAV_SANTIAGO, [(45, 1)] * 3 + [(43, 1)]),
         ("monforte-lugo-coruna", [(12, 6)] * 8 + [(4, 0)] * 11 + [(14, 10)] * 10),
         ("betanzos-ferrol", [(10, 10)] * 10),
+        ("ourense-vigo-guixar", [(4, 4)] * 13 + [(0, 0)] * 5 + [(15, 15)] * 2),
+        ("guillarei-tui", [(0, 0)] * 3),
+        ("enlace-guillarei", [(0, 0)]),
     ):
         assert [
             (s.trains, s.without_alternative)
@@ -841,6 +848,21 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
         "betanzos-ferrol:barallobre:perlio": 10,
         "betanzos-ferrol:perlio:neda": 10,
         "betanzos-ferrol:neda:ferrol": 10,
+        "ourense-vigo-guixar:ourense:barbantes": 4,
+        "ourense-vigo-guixar:barbantes:ribadavia": 4,
+        "ourense-vigo-guixar:ribadavia:filgueira": 4,
+        "ourense-vigo-guixar:filgueira:frieira": 4,
+        "ourense-vigo-guixar:frieira:pousa-crecente": 4,
+        "ourense-vigo-guixar:pousa-crecente:arbo": 4,
+        "ourense-vigo-guixar:arbo:sela": 4,
+        "ourense-vigo-guixar:sela:as-neves": 4,
+        "ourense-vigo-guixar:as-neves:plisan-este": 4,
+        "ourense-vigo-guixar:plisan-este:plisan-oeste": 4,
+        "ourense-vigo-guixar:plisan-oeste:salvaterra": 4,
+        "ourense-vigo-guixar:salvaterra:caldelas": 4,
+        "ourense-vigo-guixar:caldelas:guillarei": 4,
+        "ourense-vigo-guixar:redondela:bif-chapela": 15,
+        "ourense-vigo-guixar:bif-chapela:vigo-guixar": 15,
         # Los tres tramos al sur de Gobantes son comunes a los trenes de Málaga.
         f"{LAV_MALAGA}:bif-gobantes:pb-alora": 63,
         f"{LAV_MALAGA}:pb-alora:paet-los-prados": 63,
