@@ -1,0 +1,2728 @@
+{
+  "commit": "6c078bfdb215cda6bab0ea5dee7024d0da6f8578",
+  "consultado": "2026-12-18T11:30:34.795Z",
+  "dias": [
+    {
+      "date": "2026-12-16",
+      "norte": [],
+      "sur": [
+        [
+          "13084",
+          true
+        ],
+        [
+          "13089",
+          false
+        ]
+      ],
+      "cuenta": [
+        0,
+        0,
+        0,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "accesos": [
+        {
+          "entrada": "merida-zafra-los-rosales:zafra:bif-zafra",
+          "a": []
+        },
+        {
+          "entrada": "sevilla-huelva:aguja-huelva:huelva",
+          "a": [
+            [
+              "13084",
+              true
+            ],
+            [
+              "13089",
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "norte": [],
+      "sur": [
+        [
+          "13084",
+          true
+        ],
+        [
+          "13089",
+          false
+        ]
+      ],
+      "cuenta": [
+        0,
+        0,
+        0,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "accesos": [
+        {
+          "entrada": "merida-zafra-los-rosales:zafra:bif-zafra",
+          "a": []
+        },
+        {
+          "entrada": "sevilla-huelva:aguja-huelva:huelva",
+          "a": [
+            [
+              "13084",
+              true
+            ],
+            [
+              "13089",
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "norte": [
+        [
+          "13086",
+          true
+        ],
+        [
+          "13089",
+          false
+        ]
+      ],
+      "sur": [
+        [
+          "13084",
+          true
+        ],
+        [
+          "13086",
+          true
+        ],
+        [
+          "13089",
+          false
+        ]
+      ],
+      "cuenta": [
+        2,
+        2,
+        2,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "accesos": [
+        {
+          "entrada": "merida-zafra-los-rosales:zafra:bif-zafra",
+          "a": [
+            [
+              "13086",
+              true
+            ],
+            [
+              "13089",
+              false
+            ]
+          ]
+        },
+        {
+          "entrada": "sevilla-huelva:aguja-huelva:huelva",
+          "a": [
+            [
+              "13084",
+              true
+            ],
+            [
+              "13086",
+              true
+            ],
+            [
+              "13089",
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-19",
+      "norte": [
+        [
+          "13086",
+          true
+        ],
+        [
+          "13087",
+          false
+        ]
+      ],
+      "sur": [
+        [
+          "13086",
+          true
+        ],
+        [
+          "13087",
+          false
+        ],
+        [
+          "13089",
+          false
+        ]
+      ],
+      "cuenta": [
+        2,
+        2,
+        2,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "accesos": [
+        {
+          "entrada": "merida-zafra-los-rosales:zafra:bif-zafra",
+          "a": [
+            [
+              "13086",
+              true
+            ],
+            [
+              "13087",
+              false
+            ]
+          ]
+        },
+        {
+          "entrada": "sevilla-huelva:aguja-huelva:huelva",
+          "a": [
+            [
+              "13086",
+              true
+            ],
+            [
+              "13087",
+              false
+            ],
+            [
+              "13089",
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-20",
+      "norte": [
+        [
+          "13086",
+          true
+        ],
+        [
+          "13087",
+          false
+        ]
+      ],
+      "sur": [
+        [
+          "13084",
+          true
+        ],
+        [
+          "13086",
+          true
+        ],
+        [
+          "13087",
+          false
+        ],
+        [
+          "13089",
+          false
+        ]
+      ],
+      "cuenta": [
+        2,
+        2,
+        2,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "accesos": [
+        {
+          "entrada": "merida-zafra-los-rosales:zafra:bif-zafra",
+          "a": [
+            [
+              "13086",
+              true
+            ],
+            [
+              "13087",
+              false
+            ]
+          ]
+        },
+        {
+          "entrada": "sevilla-huelva:aguja-huelva:huelva",
+          "a": [
+            [
+              "13084",
+              true
+            ],
+            [
+              "13086",
+              true
+            ],
+            [
+              "13087",
+              false
+            ],
+            [
+              "13089",
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-21",
+      "norte": [],
+      "sur": [
+        [
+          "13084",
+          true
+        ],
+        [
+          "13089",
+          false
+        ]
+      ],
+      "cuenta": [
+        0,
+        0,
+        0,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "accesos": [
+        {
+          "entrada": "merida-zafra-los-rosales:zafra:bif-zafra",
+          "a": []
+        },
+        {
+          "entrada": "sevilla-huelva:aguja-huelva:huelva",
+          "a": [
+            [
+              "13084",
+              true
+            ],
+            [
+              "13089",
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "norte": [],
+      "sur": [
+        [
+          "13084",
+          true
+        ],
+        [
+          "13089",
+          false
+        ]
+      ],
+      "cuenta": [
+        0,
+        0,
+        0,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "accesos": [
+        {
+          "entrada": "merida-zafra-los-rosales:zafra:bif-zafra",
+          "a": []
+        },
+        {
+          "entrada": "sevilla-huelva:aguja-huelva:huelva",
+          "a": [
+            [
+              "13084",
+              true
+            ],
+            [
+              "13089",
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "norte": [],
+      "sur": [
+        [
+          "13084",
+          true
+        ],
+        [
+          "13089",
+          false
+        ]
+      ],
+      "cuenta": [
+        0,
+        0,
+        0,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "accesos": [
+        {
+          "entrada": "merida-zafra-los-rosales:zafra:bif-zafra",
+          "a": []
+        },
+        {
+          "entrada": "sevilla-huelva:aguja-huelva:huelva",
+          "a": [
+            [
+              "13084",
+              true
+            ],
+            [
+              "13089",
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "norte": [],
+      "sur": [
+        [
+          "13084",
+          true
+        ],
+        [
+          "13089",
+          false
+        ]
+      ],
+      "cuenta": [
+        0,
+        0,
+        0,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "accesos": [
+        {
+          "entrada": "merida-zafra-los-rosales:zafra:bif-zafra",
+          "a": []
+        },
+        {
+          "entrada": "sevilla-huelva:aguja-huelva:huelva",
+          "a": [
+            [
+              "13084",
+              true
+            ],
+            [
+              "13089",
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "norte": [
+        [
+          "13086",
+          true
+        ],
+        [
+          "13089",
+          false
+        ]
+      ],
+      "sur": [
+        [
+          "13086",
+          true
+        ],
+        [
+          "13089",
+          false
+        ]
+      ],
+      "cuenta": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "accesos": [
+        {
+          "entrada": "merida-zafra-los-rosales:zafra:bif-zafra",
+          "a": [
+            [
+              "13086",
+              true
+            ],
+            [
+              "13089",
+              false
+            ]
+          ]
+        },
+        {
+          "entrada": "sevilla-huelva:aguja-huelva:huelva",
+          "a": [
+            [
+              "13086",
+              true
+            ],
+            [
+              "13089",
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "norte": [
+        [
+          "13086",
+          true
+        ],
+        [
+          "13087",
+          false
+        ]
+      ],
+      "sur": [
+        [
+          "13086",
+          true
+        ],
+        [
+          "13087",
+          false
+        ],
+        [
+          "13089",
+          false
+        ]
+      ],
+      "cuenta": [
+        2,
+        2,
+        2,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "accesos": [
+        {
+          "entrada": "merida-zafra-los-rosales:zafra:bif-zafra",
+          "a": [
+            [
+              "13086",
+              true
+            ],
+            [
+              "13087",
+              false
+            ]
+          ]
+        },
+        {
+          "entrada": "sevilla-huelva:aguja-huelva:huelva",
+          "a": [
+            [
+              "13086",
+              true
+            ],
+            [
+              "13087",
+              false
+            ],
+            [
+              "13089",
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-27",
+      "norte": [
+        [
+          "13086",
+          true
+        ],
+        [
+          "13087",
+          false
+        ]
+      ],
+      "sur": [
+        [
+          "13084",
+          true
+        ],
+        [
+          "13086",
+          true
+        ],
+        [
+          "13087",
+          false
+        ],
+        [
+          "13089",
+          false
+        ]
+      ],
+      "cuenta": [
+        2,
+        2,
+        2,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "accesos": [
+        {
+          "entrada": "merida-zafra-los-rosales:zafra:bif-zafra",
+          "a": [
+            [
+              "13086",
+              true
+            ],
+            [
+              "13087",
+              false
+            ]
+          ]
+        },
+        {
+          "entrada": "sevilla-huelva:aguja-huelva:huelva",
+          "a": [
+            [
+              "13084",
+              true
+            ],
+            [
+              "13086",
+              true
+            ],
+            [
+              "13087",
+              false
+            ],
+            [
+              "13089",
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-28",
+      "norte": [],
+      "sur": [
+        [
+          "13084",
+          true
+        ],
+        [
+          "13089",
+          false
+        ]
+      ],
+      "cuenta": [
+        0,
+        0,
+        0,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "accesos": [
+        {
+          "entrada": "merida-zafra-los-rosales:zafra:bif-zafra",
+          "a": []
+        },
+        {
+          "entrada": "sevilla-huelva:aguja-huelva:huelva",
+          "a": [
+            [
+              "13084",
+              true
+            ],
+            [
+              "13089",
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "norte": [],
+      "sur": [
+        [
+          "13084",
+          true
+        ],
+        [
+          "13089",
+          false
+        ]
+      ],
+      "cuenta": [
+        0,
+        0,
+        0,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "accesos": [
+        {
+          "entrada": "merida-zafra-los-rosales:zafra:bif-zafra",
+          "a": []
+        },
+        {
+          "entrada": "sevilla-huelva:aguja-huelva:huelva",
+          "a": [
+            [
+              "13084",
+              true
+            ],
+            [
+              "13089",
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-30",
+      "norte": [],
+      "sur": [
+        [
+          "13084",
+          true
+        ],
+        [
+          "13089",
+          false
+        ]
+      ],
+      "cuenta": [
+        0,
+        0,
+        0,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "accesos": [
+        {
+          "entrada": "merida-zafra-los-rosales:zafra:bif-zafra",
+          "a": []
+        },
+        {
+          "entrada": "sevilla-huelva:aguja-huelva:huelva",
+          "a": [
+            [
+              "13084",
+              true
+            ],
+            [
+              "13089",
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "norte": [],
+      "sur": [
+        [
+          "13084",
+          true
+        ],
+        [
+          "13089",
+          false
+        ]
+      ],
+      "cuenta": [
+        0,
+        0,
+        0,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "accesos": [
+        {
+          "entrada": "merida-zafra-los-rosales:zafra:bif-zafra",
+          "a": []
+        },
+        {
+          "entrada": "sevilla-huelva:aguja-huelva:huelva",
+          "a": [
+            [
+              "13084",
+              true
+            ],
+            [
+              "13089",
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-01-01",
+      "norte": [
+        [
+          "13086",
+          true
+        ],
+        [
+          "13089",
+          false
+        ]
+      ],
+      "sur": [
+        [
+          "13086",
+          true
+        ],
+        [
+          "13089",
+          false
+        ]
+      ],
+      "cuenta": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "accesos": [
+        {
+          "entrada": "merida-zafra-los-rosales:zafra:bif-zafra",
+          "a": [
+            [
+              "13086",
+              true
+            ],
+            [
+              "13089",
+              false
+            ]
+          ]
+        },
+        {
+          "entrada": "sevilla-huelva:aguja-huelva:huelva",
+          "a": [
+            [
+              "13086",
+              true
+            ],
+            [
+              "13089",
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-01-02",
+      "norte": [
+        [
+          "13086",
+          true
+        ],
+        [
+          "13087",
+          false
+        ]
+      ],
+      "sur": [
+        [
+          "13086",
+          true
+        ],
+        [
+          "13087",
+          false
+        ],
+        [
+          "13089",
+          false
+        ]
+      ],
+      "cuenta": [
+        2,
+        2,
+        2,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "accesos": [
+        {
+          "entrada": "merida-zafra-los-rosales:zafra:bif-zafra",
+          "a": [
+            [
+              "13086",
+              true
+            ],
+            [
+              "13087",
+              false
+            ]
+          ]
+        },
+        {
+          "entrada": "sevilla-huelva:aguja-huelva:huelva",
+          "a": [
+            [
+              "13086",
+              true
+            ],
+            [
+              "13087",
+              false
+            ],
+            [
+              "13089",
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-01-03",
+      "norte": [
+        [
+          "13086",
+          true
+        ],
+        [
+          "13087",
+          false
+        ]
+      ],
+      "sur": [
+        [
+          "13084",
+          true
+        ],
+        [
+          "13086",
+          true
+        ],
+        [
+          "13087",
+          false
+        ],
+        [
+          "13089",
+          false
+        ]
+      ],
+      "cuenta": [
+        2,
+        2,
+        2,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "accesos": [
+        {
+          "entrada": "merida-zafra-los-rosales:zafra:bif-zafra",
+          "a": [
+            [
+              "13086",
+              true
+            ],
+            [
+              "13087",
+              false
+            ]
+          ]
+        },
+        {
+          "entrada": "sevilla-huelva:aguja-huelva:huelva",
+          "a": [
+            [
+              "13084",
+              true
+            ],
+            [
+              "13086",
+              true
+            ],
+            [
+              "13087",
+              false
+            ],
+            [
+              "13089",
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-01-04",
+      "norte": [],
+      "sur": [
+        [
+          "13084",
+          true
+        ],
+        [
+          "13089",
+          false
+        ]
+      ],
+      "cuenta": [
+        0,
+        0,
+        0,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "accesos": [
+        {
+          "entrada": "merida-zafra-los-rosales:zafra:bif-zafra",
+          "a": []
+        },
+        {
+          "entrada": "sevilla-huelva:aguja-huelva:huelva",
+          "a": [
+            [
+              "13084",
+              true
+            ],
+            [
+              "13089",
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-01-05",
+      "norte": [],
+      "sur": [
+        [
+          "13084",
+          true
+        ],
+        [
+          "13089",
+          false
+        ]
+      ],
+      "cuenta": [
+        0,
+        0,
+        0,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "accesos": [
+        {
+          "entrada": "merida-zafra-los-rosales:zafra:bif-zafra",
+          "a": []
+        },
+        {
+          "entrada": "sevilla-huelva:aguja-huelva:huelva",
+          "a": [
+            [
+              "13084",
+              true
+            ],
+            [
+              "13089",
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-01-06",
+      "norte": [],
+      "sur": [
+        [
+          "13084",
+          true
+        ],
+        [
+          "13089",
+          false
+        ]
+      ],
+      "cuenta": [
+        0,
+        0,
+        0,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "accesos": [
+        {
+          "entrada": "merida-zafra-los-rosales:zafra:bif-zafra",
+          "a": []
+        },
+        {
+          "entrada": "sevilla-huelva:aguja-huelva:huelva",
+          "a": [
+            [
+              "13084",
+              true
+            ],
+            [
+              "13089",
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-01-07",
+      "norte": [],
+      "sur": [
+        [
+          "13084",
+          true
+        ],
+        [
+          "13089",
+          false
+        ]
+      ],
+      "cuenta": [
+        0,
+        0,
+        0,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "accesos": [
+        {
+          "entrada": "merida-zafra-los-rosales:zafra:bif-zafra",
+          "a": []
+        },
+        {
+          "entrada": "sevilla-huelva:aguja-huelva:huelva",
+          "a": [
+            [
+              "13084",
+              true
+            ],
+            [
+              "13089",
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-01-08",
+      "norte": [
+        [
+          "13086",
+          true
+        ],
+        [
+          "13089",
+          false
+        ]
+      ],
+      "sur": [
+        [
+          "13084",
+          true
+        ],
+        [
+          "13086",
+          true
+        ],
+        [
+          "13089",
+          false
+        ]
+      ],
+      "cuenta": [
+        2,
+        2,
+        2,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "accesos": [
+        {
+          "entrada": "merida-zafra-los-rosales:zafra:bif-zafra",
+          "a": [
+            [
+              "13086",
+              true
+            ],
+            [
+              "13089",
+              false
+            ]
+          ]
+        },
+        {
+          "entrada": "sevilla-huelva:aguja-huelva:huelva",
+          "a": [
+            [
+              "13084",
+              true
+            ],
+            [
+              "13086",
+              true
+            ],
+            [
+              "13089",
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-01-09",
+      "norte": [
+        [
+          "13086",
+          true
+        ],
+        [
+          "13087",
+          false
+        ]
+      ],
+      "sur": [
+        [
+          "13086",
+          true
+        ],
+        [
+          "13087",
+          false
+        ],
+        [
+          "13089",
+          false
+        ]
+      ],
+      "cuenta": [
+        2,
+        2,
+        2,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "accesos": [
+        {
+          "entrada": "merida-zafra-los-rosales:zafra:bif-zafra",
+          "a": [
+            [
+              "13086",
+              true
+            ],
+            [
+              "13087",
+              false
+            ]
+          ]
+        },
+        {
+          "entrada": "sevilla-huelva:aguja-huelva:huelva",
+          "a": [
+            [
+              "13086",
+              true
+            ],
+            [
+              "13087",
+              false
+            ],
+            [
+              "13089",
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-01-10",
+      "norte": [
+        [
+          "13086",
+          true
+        ],
+        [
+          "13087",
+          false
+        ]
+      ],
+      "sur": [
+        [
+          "13084",
+          true
+        ],
+        [
+          "13086",
+          true
+        ],
+        [
+          "13087",
+          false
+        ],
+        [
+          "13089",
+          false
+        ]
+      ],
+      "cuenta": [
+        2,
+        2,
+        2,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "accesos": [
+        {
+          "entrada": "merida-zafra-los-rosales:zafra:bif-zafra",
+          "a": [
+            [
+              "13086",
+              true
+            ],
+            [
+              "13087",
+              false
+            ]
+          ]
+        },
+        {
+          "entrada": "sevilla-huelva:aguja-huelva:huelva",
+          "a": [
+            [
+              "13084",
+              true
+            ],
+            [
+              "13086",
+              true
+            ],
+            [
+              "13087",
+              false
+            ],
+            [
+              "13089",
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-01-11",
+      "norte": [],
+      "sur": [
+        [
+          "13084",
+          true
+        ],
+        [
+          "13089",
+          false
+        ]
+      ],
+      "cuenta": [
+        0,
+        0,
+        0,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "accesos": [
+        {
+          "entrada": "merida-zafra-los-rosales:zafra:bif-zafra",
+          "a": []
+        },
+        {
+          "entrada": "sevilla-huelva:aguja-huelva:huelva",
+          "a": [
+            [
+              "13084",
+              true
+            ],
+            [
+              "13089",
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-01-12",
+      "norte": [],
+      "sur": [
+        [
+          "13084",
+          true
+        ],
+        [
+          "13089",
+          false
+        ]
+      ],
+      "cuenta": [
+        0,
+        0,
+        0,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "accesos": [
+        {
+          "entrada": "merida-zafra-los-rosales:zafra:bif-zafra",
+          "a": []
+        },
+        {
+          "entrada": "sevilla-huelva:aguja-huelva:huelva",
+          "a": [
+            [
+              "13084",
+              true
+            ],
+            [
+              "13089",
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-01-13",
+      "norte": [],
+      "sur": [
+        [
+          "13084",
+          true
+        ],
+        [
+          "13089",
+          false
+        ]
+      ],
+      "cuenta": [
+        0,
+        0,
+        0,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "accesos": [
+        {
+          "entrada": "merida-zafra-los-rosales:zafra:bif-zafra",
+          "a": []
+        },
+        {
+          "entrada": "sevilla-huelva:aguja-huelva:huelva",
+          "a": [
+            [
+              "13084",
+              true
+            ],
+            [
+              "13089",
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-01-14",
+      "norte": [],
+      "sur": [
+        [
+          "13084",
+          true
+        ],
+        [
+          "13089",
+          false
+        ]
+      ],
+      "cuenta": [
+        0,
+        0,
+        0,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "accesos": [
+        {
+          "entrada": "merida-zafra-los-rosales:zafra:bif-zafra",
+          "a": []
+        },
+        {
+          "entrada": "sevilla-huelva:aguja-huelva:huelva",
+          "a": [
+            [
+              "13084",
+              true
+            ],
+            [
+              "13089",
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-01-15",
+      "norte": [
+        [
+          "13086",
+          true
+        ],
+        [
+          "13089",
+          false
+        ]
+      ],
+      "sur": [
+        [
+          "13084",
+          true
+        ],
+        [
+          "13086",
+          true
+        ],
+        [
+          "13089",
+          false
+        ]
+      ],
+      "cuenta": [
+        2,
+        2,
+        2,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "accesos": [
+        {
+          "entrada": "merida-zafra-los-rosales:zafra:bif-zafra",
+          "a": [
+            [
+              "13086",
+              true
+            ],
+            [
+              "13089",
+              false
+            ]
+          ]
+        },
+        {
+          "entrada": "sevilla-huelva:aguja-huelva:huelva",
+          "a": [
+            [
+              "13084",
+              true
+            ],
+            [
+              "13086",
+              true
+            ],
+            [
+              "13089",
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-01-16",
+      "norte": [
+        [
+          "13086",
+          true
+        ],
+        [
+          "13087",
+          false
+        ]
+      ],
+      "sur": [
+        [
+          "13086",
+          true
+        ],
+        [
+          "13087",
+          false
+        ],
+        [
+          "13089",
+          false
+        ]
+      ],
+      "cuenta": [
+        2,
+        2,
+        2,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "accesos": [
+        {
+          "entrada": "merida-zafra-los-rosales:zafra:bif-zafra",
+          "a": [
+            [
+              "13086",
+              true
+            ],
+            [
+              "13087",
+              false
+            ]
+          ]
+        },
+        {
+          "entrada": "sevilla-huelva:aguja-huelva:huelva",
+          "a": [
+            [
+              "13086",
+              true
+            ],
+            [
+              "13087",
+              false
+            ],
+            [
+              "13089",
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-01-17",
+      "norte": [
+        [
+          "13086",
+          true
+        ],
+        [
+          "13087",
+          false
+        ]
+      ],
+      "sur": [
+        [
+          "13084",
+          true
+        ],
+        [
+          "13086",
+          true
+        ],
+        [
+          "13087",
+          false
+        ],
+        [
+          "13089",
+          false
+        ]
+      ],
+      "cuenta": [
+        2,
+        2,
+        2,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "accesos": [
+        {
+          "entrada": "merida-zafra-los-rosales:zafra:bif-zafra",
+          "a": [
+            [
+              "13086",
+              true
+            ],
+            [
+              "13087",
+              false
+            ]
+          ]
+        },
+        {
+          "entrada": "sevilla-huelva:aguja-huelva:huelva",
+          "a": [
+            [
+              "13084",
+              true
+            ],
+            [
+              "13086",
+              true
+            ],
+            [
+              "13087",
+              false
+            ],
+            [
+              "13089",
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-01-18",
+      "norte": [],
+      "sur": [
+        [
+          "13084",
+          true
+        ],
+        [
+          "13089",
+          false
+        ]
+      ],
+      "cuenta": [
+        0,
+        0,
+        0,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "accesos": [
+        {
+          "entrada": "merida-zafra-los-rosales:zafra:bif-zafra",
+          "a": []
+        },
+        {
+          "entrada": "sevilla-huelva:aguja-huelva:huelva",
+          "a": [
+            [
+              "13084",
+              true
+            ],
+            [
+              "13089",
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-01-19",
+      "norte": [],
+      "sur": [
+        [
+          "13084",
+          true
+        ],
+        [
+          "13089",
+          false
+        ]
+      ],
+      "cuenta": [
+        0,
+        0,
+        0,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "accesos": [
+        {
+          "entrada": "merida-zafra-los-rosales:zafra:bif-zafra",
+          "a": []
+        },
+        {
+          "entrada": "sevilla-huelva:aguja-huelva:huelva",
+          "a": [
+            [
+              "13084",
+              true
+            ],
+            [
+              "13089",
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-01-20",
+      "norte": [],
+      "sur": [
+        [
+          "13084",
+          true
+        ],
+        [
+          "13089",
+          false
+        ]
+      ],
+      "cuenta": [
+        0,
+        0,
+        0,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "accesos": [
+        {
+          "entrada": "merida-zafra-los-rosales:zafra:bif-zafra",
+          "a": []
+        },
+        {
+          "entrada": "sevilla-huelva:aguja-huelva:huelva",
+          "a": [
+            [
+              "13084",
+              true
+            ],
+            [
+              "13089",
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-01-21",
+      "norte": [],
+      "sur": [
+        [
+          "13084",
+          true
+        ],
+        [
+          "13089",
+          false
+        ]
+      ],
+      "cuenta": [
+        0,
+        0,
+        0,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "accesos": [
+        {
+          "entrada": "merida-zafra-los-rosales:zafra:bif-zafra",
+          "a": []
+        },
+        {
+          "entrada": "sevilla-huelva:aguja-huelva:huelva",
+          "a": [
+            [
+              "13084",
+              true
+            ],
+            [
+              "13089",
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-01-22",
+      "norte": [
+        [
+          "13086",
+          true
+        ],
+        [
+          "13089",
+          false
+        ]
+      ],
+      "sur": [
+        [
+          "13084",
+          true
+        ],
+        [
+          "13086",
+          true
+        ],
+        [
+          "13089",
+          false
+        ]
+      ],
+      "cuenta": [
+        2,
+        2,
+        2,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "accesos": [
+        {
+          "entrada": "merida-zafra-los-rosales:zafra:bif-zafra",
+          "a": [
+            [
+              "13086",
+              true
+            ],
+            [
+              "13089",
+              false
+            ]
+          ]
+        },
+        {
+          "entrada": "sevilla-huelva:aguja-huelva:huelva",
+          "a": [
+            [
+              "13084",
+              true
+            ],
+            [
+              "13086",
+              true
+            ],
+            [
+              "13089",
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-01-23",
+      "norte": [
+        [
+          "13086",
+          true
+        ],
+        [
+          "13087",
+          false
+        ]
+      ],
+      "sur": [
+        [
+          "13086",
+          true
+        ],
+        [
+          "13087",
+          false
+        ],
+        [
+          "13089",
+          false
+        ]
+      ],
+      "cuenta": [
+        2,
+        2,
+        2,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "accesos": [
+        {
+          "entrada": "merida-zafra-los-rosales:zafra:bif-zafra",
+          "a": [
+            [
+              "13086",
+              true
+            ],
+            [
+              "13087",
+              false
+            ]
+          ]
+        },
+        {
+          "entrada": "sevilla-huelva:aguja-huelva:huelva",
+          "a": [
+            [
+              "13086",
+              true
+            ],
+            [
+              "13087",
+              false
+            ],
+            [
+              "13089",
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-01-24",
+      "norte": [
+        [
+          "13086",
+          true
+        ],
+        [
+          "13087",
+          false
+        ]
+      ],
+      "sur": [
+        [
+          "13084",
+          true
+        ],
+        [
+          "13086",
+          true
+        ],
+        [
+          "13087",
+          false
+        ],
+        [
+          "13089",
+          false
+        ]
+      ],
+      "cuenta": [
+        2,
+        2,
+        2,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "accesos": [
+        {
+          "entrada": "merida-zafra-los-rosales:zafra:bif-zafra",
+          "a": [
+            [
+              "13086",
+              true
+            ],
+            [
+              "13087",
+              false
+            ]
+          ]
+        },
+        {
+          "entrada": "sevilla-huelva:aguja-huelva:huelva",
+          "a": [
+            [
+              "13084",
+              true
+            ],
+            [
+              "13086",
+              true
+            ],
+            [
+              "13087",
+              false
+            ],
+            [
+              "13089",
+              false
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "cierres": [
+    {
+      "segment_id": "zafra-huelva:bif-zafra:fregenal-de-la-sierra",
+      "date": "2026-12-18",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [
+        "13086",
+        "13089"
+      ]
+    },
+    {
+      "segment_id": "zafra-huelva:cumbres-mayores:jabugo-galaroza",
+      "date": "2026-12-18",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [
+        "13086",
+        "13089"
+      ]
+    },
+    {
+      "segment_id": "zafra-huelva:jabugo-galaroza:almonaster-cortegana",
+      "date": "2026-12-18",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [
+        "13084",
+        "13086",
+        "13089"
+      ]
+    },
+    {
+      "segment_id": "zafra-huelva:calanas:los-milanos",
+      "date": "2026-12-18",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [
+        "13084",
+        "13086",
+        "13089"
+      ]
+    },
+    {
+      "segment_id": "zafra-huelva:gibraleon:aguja-huelva",
+      "date": "2026-12-18",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [
+        "13084",
+        "13086",
+        "13089"
+      ]
+    },
+    {
+      "segment_id": "zafra-huelva:cumbres-mayores:jabugo-galaroza",
+      "date": "2026-12-19",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [
+        "13086",
+        "13087"
+      ]
+    },
+    {
+      "segment_id": "zafra-huelva:el-tamujoso:calanas",
+      "date": "2026-12-25",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [
+        "13086",
+        "13089"
+      ]
+    },
+    {
+      "segment_id": "zafra-huelva:fregenal-de-la-sierra:cumbres-mayores",
+      "date": "2027-01-01",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [
+        "13086",
+        "13089"
+      ]
+    },
+    {
+      "segment_id": "zafra-huelva:el-cobujon:belmonte",
+      "date": "2027-01-06",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [
+        "13084",
+        "13089"
+      ]
+    },
+    {
+      "segment_id": "zafra-huelva:bif-zafra:fregenal-de-la-sierra",
+      "date": "2027-01-24",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [
+        "13086",
+        "13087"
+      ]
+    }
+  ],
+  "rutas": [
+    {
+      "from": "zafra",
+      "to": "fregenal-de-la-sierra",
+      "km": 47.4,
+      "nodos": [
+        "zafra",
+        "bif-zafra",
+        "fregenal-de-la-sierra"
+      ]
+    },
+    {
+      "from": "fregenal-de-la-sierra",
+      "to": "zafra",
+      "km": 47.4,
+      "nodos": [
+        "fregenal-de-la-sierra",
+        "bif-zafra",
+        "zafra"
+      ]
+    },
+    {
+      "from": "zafra",
+      "to": "jabugo-galaroza",
+      "km": 87.9,
+      "nodos": [
+        "zafra",
+        "bif-zafra",
+        "fregenal-de-la-sierra",
+        "cumbres-mayores",
+        "jabugo-galaroza"
+      ]
+    },
+    {
+      "from": "jabugo-galaroza",
+      "to": "zafra",
+      "km": 87.9,
+      "nodos": [
+        "jabugo-galaroza",
+        "cumbres-mayores",
+        "fregenal-de-la-sierra",
+        "bif-zafra",
+        "zafra"
+      ]
+    },
+    {
+      "from": "zafra",
+      "to": "huelva",
+      "km": 185.5,
+      "nodos": [
+        "zafra",
+        "bif-zafra",
+        "fregenal-de-la-sierra",
+        "cumbres-mayores",
+        "jabugo-galaroza",
+        "almonaster-cortegana",
+        "valdelamusa",
+        "el-tamujoso",
+        "calanas",
+        "los-milanos",
+        "el-cobujon",
+        "belmonte",
+        "gibraleon",
+        "aguja-huelva",
+        "huelva"
+      ]
+    },
+    {
+      "from": "huelva",
+      "to": "zafra",
+      "km": 185.5,
+      "nodos": [
+        "huelva",
+        "aguja-huelva",
+        "gibraleon",
+        "belmonte",
+        "el-cobujon",
+        "los-milanos",
+        "calanas",
+        "el-tamujoso",
+        "valdelamusa",
+        "almonaster-cortegana",
+        "jabugo-galaroza",
+        "cumbres-mayores",
+        "fregenal-de-la-sierra",
+        "bif-zafra",
+        "zafra"
+      ]
+    },
+    {
+      "from": "fregenal-de-la-sierra",
+      "to": "jabugo-galaroza",
+      "km": 40.5,
+      "nodos": [
+        "fregenal-de-la-sierra",
+        "cumbres-mayores",
+        "jabugo-galaroza"
+      ]
+    },
+    {
+      "from": "jabugo-galaroza",
+      "to": "fregenal-de-la-sierra",
+      "km": 40.5,
+      "nodos": [
+        "jabugo-galaroza",
+        "cumbres-mayores",
+        "fregenal-de-la-sierra"
+      ]
+    },
+    {
+      "from": "fregenal-de-la-sierra",
+      "to": "huelva",
+      "km": 138.1,
+      "nodos": [
+        "fregenal-de-la-sierra",
+        "cumbres-mayores",
+        "jabugo-galaroza",
+        "almonaster-cortegana",
+        "valdelamusa",
+        "el-tamujoso",
+        "calanas",
+        "los-milanos",
+        "el-cobujon",
+        "belmonte",
+        "gibraleon",
+        "aguja-huelva",
+        "huelva"
+      ]
+    },
+    {
+      "from": "huelva",
+      "to": "fregenal-de-la-sierra",
+      "km": 138.1,
+      "nodos": [
+        "huelva",
+        "aguja-huelva",
+        "gibraleon",
+        "belmonte",
+        "el-cobujon",
+        "los-milanos",
+        "calanas",
+        "el-tamujoso",
+        "valdelamusa",
+        "almonaster-cortegana",
+        "jabugo-galaroza",
+        "cumbres-mayores",
+        "fregenal-de-la-sierra"
+      ]
+    },
+    {
+      "from": "jabugo-galaroza",
+      "to": "huelva",
+      "km": 97.6,
+      "nodos": [
+        "jabugo-galaroza",
+        "almonaster-cortegana",
+        "valdelamusa",
+        "el-tamujoso",
+        "calanas",
+        "los-milanos",
+        "el-cobujon",
+        "belmonte",
+        "gibraleon",
+        "aguja-huelva",
+        "huelva"
+      ]
+    },
+    {
+      "from": "huelva",
+      "to": "jabugo-galaroza",
+      "km": 97.6,
+      "nodos": [
+        "huelva",
+        "aguja-huelva",
+        "gibraleon",
+        "belmonte",
+        "el-cobujon",
+        "los-milanos",
+        "calanas",
+        "el-tamujoso",
+        "valdelamusa",
+        "almonaster-cortegana",
+        "jabugo-galaroza"
+      ]
+    }
+  ],
+  "destinos": {
+    "fregenal-de-la-sierra": [
+      "almonaster-cortegana",
+      "calanas",
+      "cumbres-mayores",
+      "el-tamujoso",
+      "gibraleon",
+      "huelva",
+      "jabugo-galaroza",
+      "valdelamusa",
+      "zafra"
+    ],
+    "jabugo-galaroza": [
+      "almonaster-cortegana",
+      "belmonte",
+      "calanas",
+      "cumbres-mayores",
+      "el-cobujon",
+      "el-tamujoso",
+      "fregenal-de-la-sierra",
+      "gibraleon",
+      "huelva",
+      "los-milanos",
+      "valdelamusa",
+      "zafra"
+    ],
+    "huelva": [
+      "almonaster-cortegana",
+      "belmonte",
+      "benacazon",
+      "calanas",
+      "carrion-de-los-cespedes",
+      "cordoba",
+      "cumbres-mayores",
+      "el-cobujon",
+      "el-tamujoso",
+      "escacena",
+      "fregenal-de-la-sierra",
+      "gibraleon",
+      "jabugo-galaroza",
+      "la-palma-del-condado",
+      "los-milanos",
+      "madrid-puerta-de-atocha",
+      "niebla-puerta-del-buey",
+      "san-juan-del-puerto",
+      "sevilla-santa-justa",
+      "valdelamusa",
+      "villarrasa",
+      "zafra"
+    ]
+  }
+}

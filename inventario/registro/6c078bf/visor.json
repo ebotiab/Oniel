@@ -1,0 +1,164 @@
+{
+  "commit": "6c078bfdb215cda6bab0ea5dee7024d0da6f8578",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-18T12:27:22+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-18T11:30:35.187Z",
+    "fin": "2026-12-18T11:31:19.387Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 2617,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/zafra-huelva",
+        "identificador": "esquema",
+        "t": 2052,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/zafra-huelva:bif-zafra:fregenal-de-la-sierra",
+        "identificador": "lista-servicios",
+        "t": 4513,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/zafra-huelva:jabugo-galaroza:almonaster-cortegana",
+        "identificador": "lista-servicios",
+        "t": 3193,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/zafra-huelva:gibraleon:aguja-huelva",
+        "identificador": "lista-servicios",
+        "t": 3590,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/nodo/jabugo-galaroza",
+        "identificador": "lista-destinos",
+        "t": 3179,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/zafra/huelva",
+        "identificador": "recorrido",
+        "t": 4015,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/huelva/zafra",
+        "identificador": "recorrido",
+        "t": 3423,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/zafra-huelva:bif-zafra:fregenal-de-la-sierra/cierre/2026-12-19/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 3944,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 8,
+      "tiles.openfreemap.org net::ERR_ABORTED": 3
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 57
+  },
+  "movil": {
+    "inicio": "2026-12-18T11:31:19.493Z",
+    "fin": "2026-12-18T11:32:16.023Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1389,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/zafra-huelva",
+        "identificador": "esquema",
+        "t": 1800,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/zafra-huelva:bif-zafra:fregenal-de-la-sierra",
+        "identificador": "lista-servicios",
+        "t": 3941,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/zafra-huelva:jabugo-galaroza:almonaster-cortegana",
+        "identificador": "lista-servicios",
+        "t": 5265,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/zafra-huelva:gibraleon:aguja-huelva",
+        "identificador": "lista-servicios",
+        "t": 4416,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/nodo/jabugo-galaroza",
+        "identificador": "lista-destinos",
+        "t": 6769,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/zafra/huelva",
+        "identificador": "recorrido",
+        "t": 5549,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/huelva/zafra",
+        "identificador": "recorrido",
+        "t": 4598,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/zafra-huelva:bif-zafra:fregenal-de-la-sierra/cierre/2026-12-19/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 4817,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {},
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 53
+  }
+}

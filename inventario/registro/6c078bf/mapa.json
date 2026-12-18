@@ -1,0 +1,32 @@
+{
+  "commit": "6c078bfdb215cda6bab0ea5dee7024d0da6f8578",
+  "prueba": "En el visor publicado se tomaron tres muestras seguidas al abrir por separado la línea de Zafra a Huelva por Jabugo en el móvil y en el escritorio. Se cotejaron en el índice y en la ficha la posición de la aguja de Huelva-Mercancías y la longitud de 182,499 km. Se comprobaron al menos 950 píxeles de la tinta oscura de la vía, distribuidos en al menos 12 franjas horizontales y 5 verticales del lienzo. Los tiempos incluyen la carga del mapa base y la captura de la pantalla en la máquina de prueba.",
+  "equipos": [
+    {
+      "vista": "movil",
+      "ruta": "/linea/zafra-huelva",
+      "comprobado": "2026-12-18T11:28:03.913Z",
+      "ancho": 413,
+      "alto": 839,
+      "muestras_ms": [
+        14726,
+        15301,
+        15944
+      ],
+      "errores": 0
+    },
+    {
+      "vista": "escritorio",
+      "ruta": "/linea/zafra-huelva",
+      "comprobado": "2026-12-18T11:28:26.483Z",
+      "ancho": 1440,
+      "alto": 900,
+      "muestras_ms": [
+        20038,
+        21438,
+        22205
+      ],
+      "errores": 0
+    }
+  ]
+}

@@ -1,8 +1,8 @@
 # Tiempo de las entregas y alcance de la previsión
 
-## Corte del 18 de diciembre de 2026 a las 10:42 en Madrid
+## Corte del 18 de diciembre de 2026 a las 12:32 en Madrid
 
-Para el trabajo identificado, si se pueden agrupar las entregas previstas, la estimación provisional es **de 36 a 99 horas naturales**, aproximadamente del **19 al 22 de diciembre** si se mantiene la actividad seguida y se dispone de las fuentes. La confianza es baja. No hay fecha de cierre nacional. Faltan, entre otros datos, horarios reutilizables para Ouigo desde el 13/12. También siguen abiertos el contraste de los regionales autonómicos, los accesos paralelos, los horarios de frontera y la conciliación de la red métrica.
+Para el trabajo identificado, si se pueden agrupar las entregas previstas, la estimación provisional es **de 35 a 97 horas naturales**, aproximadamente del **19 al 22 de diciembre** si se mantiene la actividad seguida y se dispone de las fuentes. La confianza es baja. No hay fecha de cierre nacional. Faltan, entre otros datos, horarios reutilizables para Ouigo desde el 13/12. También siguen abiertos el contraste de los regionales autonómicos, los accesos paralelos, los horarios de frontera y la conciliación de la red métrica.
 
 ### Muestra
 
@@ -12,20 +12,20 @@ Para el trabajo identificado, si se pueden agrupar las entregas previstas, la es
 
 ### Hipótesis de trabajo
 
-Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se cruzan los [ejes sin correspondencia](revision-57/ejes.tsv) y las [familias de recorridos](preparacion-38/familias.tsv). Se comprueba que cada eje pendiente aparezca una sola vez. La suma incluye el proceso de revisión, asignación, preparación, pruebas, CI, despliegue y verificación. Es un intervalo de planificación. No es un intervalo estadístico ni una fecha de cierre garantizada.
+Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se cruzan los [ejes sin correspondencia](revision-58/ejes.tsv) y las [familias de recorridos](preparacion-39/familias.tsv). Se comprueba que cada eje pendiente aparezca una sola vez. La suma incluye el proceso de revisión, asignación, preparación, pruebas, CI, despliegue y verificación. Es un intervalo de planificación. No es un intervalo estadístico ni una fecha de cierre garantizada.
 
 | Trabajo pendiente | Unidades | Minutos por unidad | Base de cálculo |
 |---|---:|---:|---|
 | Ramales y accesos con hasta tres tramos | 4 | 42–135 | Turno de datos y tiempo desde la primera investigación del doble ramal #395 |
-| Corredores con 4 a 20 tramos | 6 | 55–135 | Intervalo con repetición de CI de #389 y preparación completa de #395 |
+| Corredores con 4 a 20 tramos | 5 | 55–135 | Intervalo con repetición de CI de #389 y preparación completa de #395 |
 | Más de 20 tramos, otros gestores, fronteras, cambios de ancho o geometría pendiente | 6 | 100–270 | Desde #343 hasta dos trabajos con el tiempo total de #395 |
 | Prolongaciones de corredores con parte ya cargada | 4 | 100–270 | Comprobación de enlaces, estaciones y patrones en tramos extensos |
-| Revisiones de lo publicado, por zonas | 5 | 42–132 | Mediana de los 53 últimos intervalos de datos y tiempo de #366 sin solapar |
+| Revisiones de lo publicado, por zonas | 5 | 42–132 | Mediana de los 54 últimos intervalos de datos y tiempo de #366 sin solapar |
 | Calendarios, desvíos y reaperturas | 2 | 42–132 | #348 y #396 |
 | Contraste y carga autonómica adicional | 3 | 100–270 | #367, #375 y #376 |
 | Auditoría final y repetición del contraste | 1 | 73–132 | Prueba del conjunto y comprobación de producción |
 
-En total son 2.165–5.916 minutos. El cálculo anterior descontaba únicamente las pruebas y la espera hasta el despliegue. Ahora se cuentan trabajos completos por familia y se mide la cadencia con preparación simultánea. No se vuelve a descontar el tiempo de CI, las pruebas o el ahorro del exportador. La parte baja exige una preparación adelantada y que los recorridos afines puedan compartir controles. Para los casos complejos sin muestra nueva se mantiene un mínimo de 100 minutos. En el extremo alto se reservan dos ciclos completos y puede ser necesario dividir algún grupo. Si aparecen servicios, discrepancias o accesos nuevos se recalculará su efecto.
+En total son 2.110–5.781 minutos. El cálculo anterior descontaba únicamente las pruebas y la espera hasta el despliegue. Ahora se cuentan trabajos completos por familia y se mide la cadencia con preparación simultánea. No se vuelve a descontar el tiempo de CI, las pruebas o el ahorro del exportador. La parte baja exige una preparación adelantada y que los recorridos afines puedan compartir controles. Para los casos complejos sin muestra nueva se mantiene un mínimo de 100 minutos. En el extremo alto se reservan dos ciclos completos y puede ser necesario dividir algún grupo. Si aparecen servicios, discrepancias o accesos nuevos se recalculará su efecto.
 
 ### Entregas compartidas
 
@@ -404,3 +404,9 @@ Van 82 entregas verificadas. La mediana desde la apertura de la PR es de 26 min 
 Desde las 06:55:23 hasta la [verificación en el visor](3e02413/visor.json) a las 10:42:33 transcurrieron 227 min 10 s. El turno de datos empezó a las 10:01:52 y duró 40 min 41 s. La [PR #534](https://github.com/ebotiab/Oniel/pull/534) se abrió a las 10:15:36 y se fusionó a las 10:28:21. El [CI](https://github.com/ebotiab/Oniel/actions/runs/50264435355) y la fusión llevaron 12 min 45 s. El despliegue y su verificación ocuparon 14 min 12 s. Continúa el análisis del tramo convencional de Córdoba a Sevilla por Palma del Río y la entrada de Los Rosales.
 
 Van 83 entregas verificadas. La mediana desde la apertura de la PR es de 26 min 26 s en 70 ciclos de servidor. Entre entregas de datos hubo 53 intervalos con una mediana de 42 min 13 s. Quedan 23 ejes sin correspondencia en 16 grupos de trabajo y 4 ampliaciones de ejes con una parte ya contrastada. Los siete tramos de la línea 516 suman 204,300 km de referencia. Se distinguen la salida electrificada de Mérida, la bifurcación de Zafra y el andén de la vía de Extremadura en Los Rosales. Los trenes de Sevilla siguen por Llerena y la Sierra Norte. Los de Madrid terminan su trayecto ferroviario en Zafra. Se separan las combinaciones por carretera.
+
+### Zafra – Huelva por Jabugo
+
+Desde las 06:55:30 hasta la [verificación en el visor](6c078bf/visor.json) a las 12:32:16 transcurrieron 336 min 46 s. El turno de datos empezó a las 10:42:33 y duró 109 min 43 s. La [PR #539](https://github.com/ebotiab/Oniel/pull/539) se abrió a las 11:39:51 y se fusionó a las 12:15:11. El [CI](https://github.com/ebotiab/Oniel/actions/runs/50280027750) y la fusión llevaron 35 min 20 s. El despliegue y su verificación ocuparon 17 min 05 s. Se estudia también la salida de Ciudad Real hacia Puertollano y Mérida.
+
+Van 86 entregas verificadas. La mediana desde la apertura de la PR es de 26 min 38 s en 71 ciclos de servidor. Entre entregas de datos hubo 54 intervalos con una mediana de 42 min 13 s. Quedan 22 ejes sin correspondencia en 15 grupos de trabajo y 4 ampliaciones de ejes con una parte ya contrastada. Los seis tramos de referencia de la 512 y su continuación por la vía general hasta la aguja de Huelva suman 182,072 km únicos. Las vías comunes con la 516 y la 440 ya se habían medido. Se distinguen los trenes que solo llegan a Jabugo de los que continúan hasta Zafra. En Huelva se separa la entrada por Gibraleón de la que viene de Sevilla.
