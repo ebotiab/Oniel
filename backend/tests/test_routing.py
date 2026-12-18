@@ -388,7 +388,7 @@ def test_graph_joins_the_lines_at_their_shared_nodes(graph: Graph, network: Red)
             + 2  # desde la bifurcación hasta Estació de França
             + (6 + 1)  # Sant Vicenç por el interior y el acceso a Sants
             + 8  # la de Tarragona a Barcelona por la costa
-            + 20  # la línea de València a Alicante por Xàtiva
+            + 11  # la línea de València a Alicante por Xàtiva
             + 27  # la línea de Madrid a Valladolid por Ávila
             + 21  # la línea de Palencia a Santander
             + (18 + 5)  # las de Zaragoza a Logroño y de Castejón a Pamplona
@@ -749,7 +749,7 @@ def test_madrid_to_albacete_goes_two_ways_and_alicante_is_reached(graph: Graph) 
         (453.8, 179),  # convencional por Almansa
         (478.4, 102),
         (489.7, 138),
-        (579.4, 169),  # por València y Xàtiva, desde que esa línea está cargada
+        (579.4, 165),  # por València y Xàtiva, desde que esa línea está cargada
     ]
     # el más corto junta la línea convencional hasta Albacete con la alta velocidad desde allí: el
     # comparador une líneas sin mirar el ancho de vía. El segundo pasa por Almansa y el tercero por Cuenca.
@@ -773,7 +773,7 @@ def test_murcia_is_reached_from_madrid_and_from_alicante(graph: Graph) -> None:
         (521.7, 118),
         (542.2, 204),
         (578.1, 163),
-        (667.8, 195),  # por València, Xàtiva y Alicante
+        (667.8, 191),  # por València, Xàtiva y Alicante
     ]
     # como a Alicante, el más corto junta la línea convencional hasta Albacete con la alta
     # velocidad desde allí; el de alta velocidad entero es el segundo
@@ -1412,7 +1412,9 @@ def test_el_camino_de_valencia_a_alcoi_usa_una_sola_estacion_en_xativa(graph: Gr
         assert {"xativa", "beniganim", "ontinyent", "cocentaina"} <= set(ruta.node_ids)
         assert ruta.node_ids.count("xativa") == 1
         assert ruta.reverse_node_ids == []
-        assert len(ruta.segment_ids) == 11 + 11
+        assert len(ruta.segment_ids) == 2 + 11
+        assert "silla" in ruta.node_ids
+        assert "alzira" not in ruta.node_ids
 
 
 def test_el_regional_de_leon_sigue_a_bilbao_sin_salto_en_mataporquera(graph: Graph) -> None:

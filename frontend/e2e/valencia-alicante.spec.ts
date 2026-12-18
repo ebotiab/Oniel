@@ -15,7 +15,7 @@ const LINEA = 'valencia-xativa-alicante'
 const NORD = 'valencia-estacio-del-nord'
 const ALICANTE = 'alicante-terminal'
 const XATIVA_BIF = `${LINEA}:xativa:bif-la-encina`
-const ALZIRA_CARCAIXENT = `${LINEA}:alzira:carcaixent`
+const SILLA_XATIVA = `${LINEA}:silla:xativa`
 
 /** El campo del buscador: en escritorio está a la vista; en el móvil lo despliega la lupa. */
 async function abrirBuscador(page: import('@playwright/test').Page) {
@@ -27,7 +27,8 @@ async function abrirBuscador(page: import('@playwright/test').Page) {
 test.describe('Línea de València a Alicante por Xàtiva', () => {
   test('va de la Estació del Nord a Alicante/Alacant-Terminal, dos estaciones que ya definían otras líneas', () => {
     const nodos = red.nodes.filter((n) => n.line_id === LINEA).sort((a, b) => a.km - b.km)
-    expect(nodos).toHaveLength(21)
+    expect(nodos).toHaveLength(12)
+    expect(nodos.slice(0, 3).map((n) => n.id)).toEqual([NORD, 'silla', 'xativa'])
     expect(nodos[0].id).toBe(NORD)
     expect(nodos.at(-1)?.id).toBe(ALICANTE)
     const lineasDe = (id: string) => red.nodes.filter((n) => n.id === id).map((n) => n.line_id).sort()
@@ -38,8 +39,8 @@ test.describe('Línea de València a Alicante por Xàtiva', () => {
 
   test('toda la línea es de ancho ibérico: dos vías hasta Xàtiva y una desde allí', () => {
     const tramos = red.segments.filter((s) => s.line_id === LINEA).sort((a, b) => a.km_from - b.km_from)
-    expect(tramos).toHaveLength(20)
-    expect(tramos.map((s) => s.tracks)).toEqual([...Array(11).fill(2), ...Array(9).fill(1)])
+    expect(tramos).toHaveLength(11)
+    expect(tramos.map((s) => s.tracks)).toEqual([...Array(2).fill(2), ...Array(9).fill(1)])
     expect(tramos.filter((s) => s.attributes?.gauge)).toEqual([])
     expect(red.lines.find((l) => l.id === LINEA)?.gauge_mm).toBe(1668)
   })
@@ -67,16 +68,26 @@ test.describe('Línea de València a Alicante por Xàtiva', () => {
     expect([carril.line_id, carril.from_node_id, carril.to_node_id]).toEqual([LINEA, 'bif-la-encina', ALICANTE])
   })
 
-  test('la línea tiene su ficha, con Xàtiva y Villena en el esquema', async ({ page }) => {
+  test('la línea tiene su ficha, con Xàtiva y Villena en el esquema', async ({ page, isMobile }) => {
     await page.goto(`/linea/${LINEA}`)
     await expect(page.getByRole('heading', { name: 'Línea convencional Valencia – Xàtiva – Alicante' })).toBeVisible()
     await expect(page.locator('body')).toContainText('Une Valencia con Alicante por el interior')
     const esquema = page.getByTestId('esquema')
     await expect(esquema).toContainText('València-Estació del Nord')
+    // El esquema compacto conserva el botón de cada parada secundaria sin rotularla.
+    const silla = esquema.getByTestId('esquema-nodo-silla')
+    await expect(silla).toBeVisible()
+    await expect(silla).toHaveAccessibleName(/^Silla, kilómetro /)
+    if (!isMobile) await expect(esquema).toContainText('Silla')
+    await expect(esquema.getByRole('button', { name: /^Alzira,/ })).toHaveCount(0)
+    await expect(esquema).not.toContainText('Alzira')
     await expect(esquema).toContainText('Xàtiva')
     await expect(esquema).toContainText('La Encina')
     await expect(esquema).toContainText('Villena')
     await expect(esquema).toContainText('Alicante/Alacant-Terminal')
+    await silla.focus()
+    await page.keyboard.press('Enter')
+    await expect(page.getByTestId('detalle-nodo')).toContainText('Silla')
   })
 
   test('el buscador lleva a Xàtiva', async ({ page }) => {
@@ -100,7 +111,7 @@ test.describe('Línea de València a Alicante por Xàtiva', () => {
     await expect(page.getByTestId('tramo-vias')).toHaveText('Vía única')
     await expect(page.getByTestId('tramo-atributo-proteccion_tren')).toHaveText('ASFA')
     await expect(page.getByTestId('tramo-atributo-gauge')).toHaveCount(0)
-    await page.goto(`/tramo/${ALZIRA_CARCAIXENT}`)
+    await page.goto(`/tramo/${SILLA_XATIVA}`)
     await expect(page.getByTestId('detalle-tramo')).toBeVisible()
     await expect(page.getByTestId('tramo-vias')).toHaveText('Vía doble')
   })

@@ -102,6 +102,12 @@ def test_el_plan_de_alcoi_se_acota_a_los_cuatro_patrones_de_venta() -> None:
             active_from=spec.active_from,
             regional_files=regionales,
         )
+        # Si un tren acaba parando en alguna de las nueve, revisar su exclusión.
+        exclusivas = set(C2[1:-1]) - {"64200"}
+        assert all(
+            p.stop_id not in exclusivas for t in vigentes.trips.values() for p in t.stop_times
+        )
+        assert any(p.stop_id == "64200" for t in vigentes.trips.values() for p in t.stop_times)
         assert billetes.isdisjoint(vigentes.trips)
         assert not select_trips_for_spec(vigentes, linea)
     assert not ediciones
