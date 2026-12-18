@@ -1,0 +1,252 @@
+{
+  "commit": "7a7b88a4c9f40eab9f09acbe0d604689993b7043",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-18T19:15:59+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-18T18:20:02.690Z",
+    "fin": "2026-12-18T18:21:26.120Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1830,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/ribadeo-pravia",
+        "identificador": "esquema",
+        "t": 1116,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/pravia-trubia",
+        "identificador": "esquema",
+        "t": 2094,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/oviedo-trubia",
+        "identificador": "esquema",
+        "t": 1591,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/nodo/pravia",
+        "identificador": "nodo-lineas",
+        "t": 1594,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/nodo/oviedo",
+        "identificador": "nodo-lineas",
+        "t": 1088,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/ribadeo-pravia:ribadeo:vegadeo-pueblo",
+        "identificador": "lista-servicios",
+        "t": 5330,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/pravia-trubia:pravia:beifar",
+        "identificador": "lista-servicios",
+        "t": 4874,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/oviedo-trubia:aguja-trubia:trubia",
+        "identificador": "lista-servicios",
+        "t": 5267,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/nodo/trubia",
+        "identificador": "lista-destinos",
+        "t": 5683,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/ferrol/oviedo",
+        "identificador": "recorrido",
+        "t": 1804,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/oviedo/ferrol",
+        "identificador": "recorrido",
+        "t": 2017,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/ribadeo/oviedo",
+        "identificador": "recorrido",
+        "t": 3035,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/oviedo/ribadeo",
+        "identificador": "recorrido",
+        "t": 1571,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/oviedo-trubia:aguja-trubia:trubia/cierre/2026-12-25/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 5175,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "tiles.openfreemap.org net::ERR_ABORTED": 20,
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 34,
+      "oniel.vercel.app net::ERR_ABORTED": 6
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 143
+  },
+  "movil": {
+    "inicio": "2026-12-18T18:21:26.207Z",
+    "fin": "2026-12-18T18:23:01.057Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 906,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/ribadeo-pravia",
+        "identificador": "esquema",
+        "t": 2360,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/pravia-trubia",
+        "identificador": "esquema",
+        "t": 1800,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/oviedo-trubia",
+        "identificador": "esquema",
+        "t": 2137,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/nodo/pravia",
+        "identificador": "nodo-lineas",
+        "t": 1262,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/nodo/oviedo",
+        "identificador": "nodo-lineas",
+        "t": 899,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/ribadeo-pravia:ribadeo:vegadeo-pueblo",
+        "identificador": "lista-servicios",
+        "t": 4346,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/pravia-trubia:pravia:beifar",
+        "identificador": "lista-servicios",
+        "t": 5009,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/oviedo-trubia:aguja-trubia:trubia",
+        "identificador": "lista-servicios",
+        "t": 5056,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/nodo/trubia",
+        "identificador": "lista-destinos",
+        "t": 5449,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/ferrol/oviedo",
+        "identificador": "recorrido",
+        "t": 1579,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/oviedo/ferrol",
+        "identificador": "recorrido",
+        "t": 1561,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/ribadeo/oviedo",
+        "identificador": "recorrido",
+        "t": 1153,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/oviedo/ribadeo",
+        "identificador": "recorrido",
+        "t": 1584,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/oviedo-trubia:aguja-trubia:trubia/cierre/2026-12-25/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 5414,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "tiles.openfreemap.org net::ERR_ABORTED": 14,
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 5
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 147
+  }
+}
