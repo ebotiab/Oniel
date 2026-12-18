@@ -1,0 +1,653 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": 20161,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -7.50347904359973,
+          42.529591346398
+        ]
+      },
+      "properties": {
+        "FID": 20161,
+        "NOMBRE": "MONFORTE DE LEMOS",
+        "COD_DEPEND": "20300",
+        "COD_TRAMO": "068000120",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "270312",
+        "CODIGO_POS": "27400",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4718415.9999,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 21365,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -7.48490058817093,
+          42.6490615088528
+        ]
+      },
+      "properties": {
+        "FID": 21365,
+        "NOMBRE": "RUBIAN",
+        "COD_DEPEND": "20303",
+        "COD_TRAMO": "068000130",
+        "COD_TIPO_D": "A",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "270082",
+        "CODIGO_POS": "27340",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4731604.3508,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 21363,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -7.44776828612176,
+          42.7218293441104
+        ]
+      },
+      "properties": {
+        "FID": 21363,
+        "NOMBRE": "OURAL",
+        "COD_DEPEND": "20304",
+        "COD_TRAMO": "068000130",
+        "COD_TIPO_D": "A",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "270575",
+        "CODIGO_POS": "27392",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4739525.5084,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 18825,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -7.41889123279086,
+          42.7840754863816
+        ]
+      },
+      "properties": {
+        "FID": 18825,
+        "NOMBRE": "SARRIA",
+        "COD_DEPEND": "20305",
+        "COD_TRAMO": "068000130",
+        "COD_TIPO_D": "A",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "270575",
+        "CODIGO_POS": "27600",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4746314.765,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 18519,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -7.39336405571797,
+          42.8329033590605
+        ]
+      },
+      "properties": {
+        "FID": 18519,
+        "NOMBRE": "PEDRELO-CELTIGOS (APD)",
+        "COD_DEPEND": "20306",
+        "COD_TRAMO": "068000140",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "270575",
+        "CODIGO_POS": "27600",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4751628.7576,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 21375,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -7.48168198798028,
+          42.9577863317801
+        ]
+      },
+      "properties": {
+        "FID": 21375,
+        "NOMBRE": "LAXOSA",
+        "COD_DEPEND": "20308",
+        "COD_TRAMO": "068000140",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "270142",
+        "CODIGO_POS": "27163",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4765880.6023,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 18915,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -7.55211180683068,
+          43.0150923597967
+        ]
+      },
+      "properties": {
+        "FID": 18915,
+        "NOMBRE": "LUGO",
+        "COD_DEPEND": "20309",
+        "COD_TRAMO": "068000140",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "270288",
+        "CODIGO_POS": "27003",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4772555.0689,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19013,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -7.6247502668753,
+          43.1213631512776
+        ]
+      },
+      "properties": {
+        "FID": 19013,
+        "NOMBRE": "RABADE",
+        "COD_DEPEND": "20310",
+        "COD_TRAMO": "068000160",
+        "COD_TIPO_D": "A",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "270569",
+        "CODIGO_POS": "27370",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4784683.1519,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19567,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -7.75630417907509,
+          43.1733779620582
+        ]
+      },
+      "properties": {
+        "FID": 19567,
+        "NOMBRE": "BAAMONDE",
+        "COD_DEPEND": "20312",
+        "COD_TRAMO": "068000160",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "270076",
+        "CODIGO_POS": "27371",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4791061.0777,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 21377,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -7.83735029433497,
+          43.1636210569931
+        ]
+      },
+      "properties": {
+        "FID": 21377,
+        "NOMBRE": "PARGA (APD-CGD)",
+        "COD_DEPEND": "20313",
+        "COD_TRAMO": "068000160",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "270229",
+        "CODIGO_POS": "27380",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4790355.6214,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20427,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -7.89512707438157,
+          43.1790694077496
+        ]
+      },
+      "properties": {
+        "FID": 20427,
+        "NOMBRE": "GUITIRIZ",
+        "COD_DEPEND": "20314",
+        "COD_TRAMO": "068000160",
+        "COD_TIPO_D": "A",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "270229",
+        "CODIGO_POS": "27300",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4792345.1968,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19176,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.03766585909861,
+          43.1413770760054
+        ]
+      },
+      "properties": {
+        "FID": 19176,
+        "NOMBRE": "TEIXEIRO",
+        "COD_DEPEND": "20316",
+        "COD_TRAMO": "068000170",
+        "COD_TIPO_D": "A",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "150320",
+        "CODIGO_POS": "15310",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4788847.3767,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19174,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.14317692986532,
+          43.1271998684664
+        ]
+      },
+      "properties": {
+        "FID": 19174,
+        "NOMBRE": "CURTIS",
+        "COD_DEPEND": "20317",
+        "COD_TRAMO": "068000170",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "150320",
+        "CODIGO_POS": "15358",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4787795.3599,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19016,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.19120504512202,
+          43.1453011212837
+        ]
+      },
+      "properties": {
+        "FID": 19016,
+        "NOMBRE": "PIÑOI (APD)",
+        "COD_DEPEND": "20318",
+        "COD_TRAMO": "068000170",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "150269",
+        "CODIGO_POS": "15391",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4790047.6301,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19014,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.20053159580426,
+          43.1730339934117
+        ]
+      },
+      "properties": {
+        "FID": 19014,
+        "NOMBRE": "CESURAS",
+        "COD_DEPEND": "20319",
+        "COD_TRAMO": "068000170",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "150269",
+        "CODIGO_POS": "15391",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4793175.3927,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19175,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.18700387153356,
+          43.2187000526033
+        ]
+      },
+      "properties": {
+        "FID": 19175,
+        "NOMBRE": "OZA DOS RIOS",
+        "COD_DEPEND": "20320",
+        "COD_TRAMO": "068000170",
+        "COD_TIPO_D": "A",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "150639",
+        "CODIGO_POS": "15388",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4798179.6105,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 18831,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -7.55603580527161,
+          43.0476112960218
+        ]
+      },
+      "properties": {
+        "FID": 18831,
+        "NOMBRE": "LUGO MERCANCIAS",
+        "COD_DEPEND": "20323",
+        "COD_TRAMO": "068000150",
+        "COD_TIPO_D": "A",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "270288",
+        "CODIGO_POS": "27003",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4776184.4289,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 21127,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -7.45510486380146,
+          42.8701758699157
+        ]
+      },
+      "properties": {
+        "FID": 21127,
+        "NOMBRE": "POBRA DE SAN XIAN",
+        "COD_DEPEND": "20324",
+        "COD_TRAMO": "068000140",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "270431",
+        "CODIGO_POS": " ",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4756034.1352,
+        "V_DESDE": 35
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19553,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.22584362011427,
+          43.2707463431881
+        ]
+      },
+      "properties": {
+        "FID": 19553,
+        "NOMBRE": "BETANZOS-INFESTA",
+        "COD_DEPEND": "20400",
+        "COD_TRAMO": "068000170",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "150098",
+        "CODIGO_POS": "15300",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4804157.868,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19109,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.30775416258557,
+          43.2879181763335
+        ]
+      },
+      "properties": {
+        "FID": 19109,
+        "NOMBRE": "CECEBRE (APD)",
+        "COD_DEPEND": "20402",
+        "COD_TRAMO": "068000180",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "150177",
+        "CODIGO_POS": "15650",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4806485.4677,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19113,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.35211172800329,
+          43.2905000434385
+        ]
+      },
+      "properties": {
+        "FID": 19113,
+        "NOMBRE": "CAMBRE",
+        "COD_DEPEND": "20403",
+        "COD_TRAMO": "068000180",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "150177",
+        "CODIGO_POS": "15660",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4807002.5278,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19111,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.36864979280139,
+          43.3178745506442
+        ]
+      },
+      "properties": {
+        "FID": 19111,
+        "NOMBRE": "O BURGO-SANTIAGO",
+        "COD_DEPEND": "20404",
+        "COD_TRAMO": "068000180",
+        "COD_TIPO_D": "A",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "150315",
+        "CODIGO_POS": "15189",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4810129.7116,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19115,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.4130049993646,
+          43.3352281765358
+        ]
+      },
+      "properties": {
+        "FID": 19115,
+        "NOMBRE": "EL VIÑA-UNIVERSIDADE (APD)",
+        "COD_DEPEND": "20410",
+        "COD_TRAMO": "068000200",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "150308",
+        "CODIGO_POS": "15008",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4812290.3206,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20246,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.40950765042964,
+          43.3528672199097
+        ]
+      },
+      "properties": {
+        "FID": 20246,
+        "NOMBRE": "A CORUÑA",
+        "COD_DEPEND": "31412",
+        "COD_TRAMO": "068220150",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "150308",
+        "CODIGO_POS": "15007",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4814231.2914,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19555,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.38753715873692,
+          43.3474618175254
+        ]
+      },
+      "properties": {
+        "FID": 19555,
+        "NOMBRE": "BIF. EL BURGO",
+        "COD_DEPEND": "B2041",
+        "COD_TRAMO": "068000180",
+        "COD_TIPO_D": "B",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "150308",
+        "CODIGO_POS": "15006",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4813515.3016,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19556,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.39238633665971,
+          43.3487336453813
+        ]
+      },
+      "properties": {
+        "FID": 19556,
+        "NOMBRE": "BIF. SAN DIEGO",
+        "COD_DEPEND": "B2051",
+        "COD_TRAMO": "068000190",
+        "COD_TIPO_D": "B",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "150308",
+        "CODIGO_POS": "15009",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4813682.0407,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19146,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.4173483936067,
+          43.3362803368695
+        ]
+      },
+      "properties": {
+        "FID": 19146,
+        "NOMBRE": "BIF. SAN CRISTOBAL",
+        "COD_DEPEND": "B2052",
+        "COD_TRAMO": "068000200",
+        "COD_TIPO_D": "B",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "150308",
+        "CODIGO_POS": "15008",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4812430.1098,
+        "V_DESDE": 1
+      }
+    }
+  ]
+}

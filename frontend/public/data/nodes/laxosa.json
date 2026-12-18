@@ -1,0 +1,1 @@
+{"node": {"id": "laxosa", "name": "Laxosa", "kind": "referencia", "rank": "secundario", "lon": -7.481824, "lat": 42.957772, "adif_code": "20308", "description": "Los trenes de viajeros del horario consultado pasan sin parar.", "details": {}, "line_id": "monforte-lugo-coruna", "km": 59.101, "reference_pk_km": null, "seq": 8}, "date": "2026-12-18", "calls": [], "destinations": []}

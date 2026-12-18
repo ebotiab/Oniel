@@ -92,10 +92,19 @@ test('el corte del acceso ibérico de Palencia no permite volver por la misma ag
     const sil = 'monforte-ourense:canaval:areas'
     const rodeos = findRoutes(grafo, inicio, fin, { closures: [tramo], speeds: [], links: [] })
     expect(rodeos[0].length_km).toBe(1571.7)
+    const lugo = 'monforte-lugo-coruna:guitiriz:teixeiro'
     for (const ruta of rodeos) {
-      expect(ruta.segment_ids).toContain(sil)
+      expect(ruta.segment_ids.includes(sil)).not.toBe(ruta.segment_ids.includes(lugo))
       expect(ruta.segment_ids).not.toContain(tramo)
     }
-    expect(findRoutes(grafo, inicio, fin, { closures: [tramo, sil], speeds: [], links: [] })).toEqual([])
+    const porLugo = findRoutes(grafo, inicio, fin, { closures: [tramo, sil], speeds: [], links: [] })
+    expect(porLugo[0].length_km).toBe(1862.1)
+    expect(porLugo[0].reverse_node_ids).toContain('a-coruna')
+    for (const ruta of porLugo) {
+      expect(ruta.segment_ids).toContain(lugo)
+      expect(ruta.segment_ids).not.toContain(sil)
+      expect(ruta.segment_ids).not.toContain(tramo)
+    }
+    expect(findRoutes(grafo, inicio, fin, { closures: [tramo, sil, lugo], speeds: [], links: [] })).toEqual([])
   }
 })

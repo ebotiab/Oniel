@@ -374,7 +374,7 @@ def test_stops_beyond_the_line_leave_by_the_right_node(spec: NetworkSpec) -> Non
     """Madrid y Segovia, por la bifurcación Medina; Salamanca, por Medina del Campo AV, donde sale
     su enlace; Santiago, A Coruña, Vigo y Lugo, por Ourense. Santiago sigue por la línea de alta
     velocidad de Ourense a Santiago, y A Coruña, Vilagarcía, Pontevedra y Vigo, además, por la
-    de A Coruña a Vigo; la línea de Lugo no está cargada."""
+    de A Coruña a Vigo; la de Lugo parte de Monforte de Lemos."""
     assert spec.stop_mappings[SALAMANCA].exits == ["bif-medina-av-salamanca"]
     assert [v.line for v in spec.stop_mappings[SALAMANCA].via] == [
         "enlace-medina-av-salamanca",

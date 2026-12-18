@@ -1,0 +1,43 @@
+{
+  "consulta": "2026-12-18",
+  "documentos": [
+    {
+      "url": "https://www.adif.es/w/adif-finaliza-nuevo-tunel-oural-corredor-ourense-monforte-lugo",
+      "fecha": "2025-09-08",
+      "nuevo_tunel": "Oural",
+      "apertura": "2025-09-23",
+      "uso_anterior": "galería de evacuación"
+    },
+    {
+      "url": "https://www.adif.es/w/adif-pone-explotacion-prolongacion-variante-pobra-san-xiao-tramo-monforte-lemos-lugo",
+      "fecha": "2026-04-28",
+      "variante": "A Pobra de San Xiao",
+      "ampliacion_km": 1.6,
+      "en_servicio": true,
+      "confirma_oural": true
+    },
+    {
+      "url": "https://www.adif.es/w/lugo",
+      "estacion": "Lugo",
+      "vias": 1,
+      "electrificada": false
+    },
+    {
+      "url": "https://grupo.renfe.com/es/es/sala-de-prensa/noticias/2026/10/renfe-modifica-temporalmente-servicio-a-coruna",
+      "tramo": "A Coruña – Betanzos-Infesta",
+      "inicio": "2026-11-05",
+      "fin": "2026-11-12",
+      "modo_temporal": "autobús"
+    },
+    {
+      "url": "https://cdn.transportes.gob.es/portal-web-transportes/ministerio/actividades_y_servicios/estudios-planificacion/memoria-y-anejos/01._memoria.pdf",
+      "pagina": 9,
+      "sha256_descarga": "29c652bcada690d1d69ca2cc5cfe1331802a77eadab00a085bf20d9f9289a758",
+      "estacion": "Betanzos-Infesta",
+      "pk_km": 524.512,
+      "procedencia": "A Coruña",
+      "destino": "Ferrol",
+      "inversion_ambos_sentidos": true
+    }
+  ]
+}
