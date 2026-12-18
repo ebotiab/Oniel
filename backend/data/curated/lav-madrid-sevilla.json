@@ -66,9 +66,26 @@
        ]
      }},
     {"id": "ciudad-real", "name": "Ciudad Real", "kind": "estacion", "adif_code": "37200", "position": {"lon": -3.913633, "lat": 38.9853}, "reference_pk_km": 170.7,
-     "description": "Primera estación con parada comercial al sur de Madrid. Da servicio a Castilla-La Mancha con AVE, AVLO e Intercity. También llega aquí la línea convencional desde Manzanares, que sigue hacia Puertollano, Mérida y Badajoz."},
+     "description": "Primera estación con parada comercial al sur de Madrid. Da servicio a Castilla-La Mancha con AVE, AVLO e Intercity. También llega aquí la línea convencional desde Manzanares, que sigue hacia Puertollano, Mérida y Badajoz.",
+     "details": {
+       "track_groups": {
+         "lav-madrid-sevilla": "estandar",
+         "manzanares-ciudad-real": "iberico",
+         "ciudad-real-puertollano-merida": "iberico"
+       },
+       "track_groups_source_id": "adif-tramos-v68",
+       "track_groups_checked_on": "2026-12-18"
+     }},
     {"id": "puertollano", "name": "Puertollano", "kind": "estacion", "adif_code": "37300", "position": {"lon": -4.111655, "lat": 38.69128}, "reference_pk_km": 209.4,
-     "description": "Estación en el límite sur de la meseta, antes de que la línea cruce Sierra Morena."},
+     "description": "Los trenes de alta velocidad siguen hacia Sierra Morena. En las vías de ancho ibérico paran los regionales que unen Ciudad Real y Mérida.",
+     "details": {
+       "track_groups": {
+         "lav-madrid-sevilla": "estandar",
+         "ciudad-real-puertollano-merida": "iberico"
+       },
+       "track_groups_source_id": "adif-tramos-v68",
+       "track_groups_checked_on": "2026-12-18"
+     }},
     {"id": "villanueva-de-cordoba", "name": "Villanueva de Córdoba-Los Pedroches", "kind": "estacion", "adif_code": "37704", "position": {"lon": -4.570952, "lat": 38.2554}, "reference_pk_km": 285.2,
      "description": "Estación abierta en 2014 en el valle de Los Pedroches, en pleno tramo de Sierra Morena."},
     {"id": "adamuz", "name": "Adamuz", "kind": "pb", "position": {"km": 317.8}, "reference_pk_km": 317.8,

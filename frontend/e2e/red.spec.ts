@@ -161,14 +161,21 @@ test.describe('Elegir línea sin pestañas', () => {
     await expect(page).toHaveURL(/\/$/)
   })
 
-  test('una estación común a dos líneas deja saltar a cada una', async ({ page }) => {
-    await page.goto('/nodo/ciudad-real')
-    const lineas = page.getByTestId('nodo-lineas')
-    await expect(lineas).toContainText('2 líneas')
-    await expect(lineas.getByRole('button')).toHaveText(['Madrid – Sevilla', 'Manzanares – Ciudad Real'])
-    await page.getByTestId('nodo-linea-manzanares-ciudad-real').click()
-    await expect(page).toHaveURL(/\/linea\/manzanares-ciudad-real$/)
-    await expect(page.getByRole('heading', { name: 'Línea convencional Manzanares – Ciudad Real' })).toBeVisible()
+  test('desde Ciudad Real se puede abrir cada una de sus tres líneas', async ({ page }) => {
+    const opciones = [
+      ['lav-madrid-sevilla', 'Madrid – Sevilla', 'Línea de alta velocidad'],
+      ['manzanares-ciudad-real', 'Manzanares – Ciudad Real', 'Línea convencional'],
+      ['ciudad-real-puertollano-merida', 'Ciudad Real – Mérida por Puertollano', 'Línea convencional'],
+    ] as const
+    for (const [id, nombre, tipo] of opciones) {
+      await page.goto('/nodo/ciudad-real')
+      const lineas = page.getByTestId('nodo-lineas')
+      await expect(lineas).toContainText('3 líneas')
+      await expect(lineas.getByRole('button')).toHaveText(opciones.map(([, titulo]) => titulo))
+      await page.getByTestId('nodo-linea-' + id).click()
+      await expect(page).toHaveURL('/linea/' + id)
+      await expect(page.getByRole('heading', { name: tipo + ' ' + nombre, exact: true })).toBeVisible()
+    }
   })
 
   test('con muchas líneas las zonas empiezan plegadas, la lista se filtra y la cabecera no crece', async ({ page }) => {

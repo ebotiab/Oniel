@@ -40,7 +40,7 @@ test.describe('Grafo de rutas en el cliente', () => {
       expect(findRoutes(grafo, desde, hasta, closureScenario(rosales)).map((r) => r.length_km)).toEqual([367.7])
       // Al cortar las dos salidas y la vía de Lora reaparecen los rodeos con un largo inicio común.
       const rutas = findRoutes(grafo, desde, hasta, scenarioFromCode(`c~${sierra};c~${rosales};c~${lora}`))
-      expect(rutas.map((ruta) => ruta.length_km)).toEqual([959.1, 959.8, 1255.6, 1284.3, 1361.4, 1416.1])
+      expect(rutas.map((ruta) => ruta.length_km)).toEqual([986.4, 1238.5, 1239.2, 1267.2, 1267.9, 1344.3, 1345, 1399, 1399.7, 1705.1])
     }
   })
 
@@ -243,10 +243,11 @@ test.describe('Grafo de rutas en el cliente', () => {
     }
   })
 
-  test('Madrid – Córdoba tiene cuatro recorridos y Madrid – Ciudad Real, dos, uno por Manzanares', () => {
+  test('Madrid – Córdoba tiene dos recorridos y Madrid – Ciudad Real, dos, uno por Manzanares', () => {
     const grafo = buildGraph(red)
-    // sin tope útil de líneas entra el de los Alvia desviados (433,3 km por tres líneas)
-    expect(findRoutes(grafo, MADRID, 'cordoba').map((r) => r.length_km)).toEqual([343.6, 433.3, 440.7, 479.8])
+    // En Ciudad Real y Puertollano la vía ibérica y la de alta velocidad quedan separadas.
+    expect(findRoutes(grafo, MADRID, 'cordoba').map((r) => r.length_km)).toEqual([343.6, 440.7])
+    expect(findRoutes(grafo, MADRID, 'puertollano').map((r) => r.length_km)).toEqual([209.8, 299.9])
     const aCiudadReal = findRoutes(grafo, MADRID, 'ciudad-real')
     // tampoco sin límite de distancia se enlazan andenes de distinto ancho en Córdoba
     expect(aCiudadReal.map((r) => r.length_km)).toEqual([170.8, 260.5])

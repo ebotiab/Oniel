@@ -1,0 +1,533 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": 18903,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -3.91334273363955,
+          38.9850863917295
+        ]
+      },
+      "properties": {
+        "FID": 18903,
+        "NOMBRE": "CIUDAD REAL",
+        "COD_DEPEND": "37200",
+        "COD_TRAMO": "140100080",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "130343",
+        "CODIGO_POS": "13005",
+        "COD_TITULA": "AV",
+        "UTM_Y": 4315518.285,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19575,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -3.90876494350563,
+          38.9714092887978
+        ]
+      },
+      "properties": {
+        "FID": 19575,
+        "NOMBRE": "BIF. POBLETE",
+        "COD_DEPEND": "B4005",
+        "COD_TRAMO": "045240010",
+        "COD_TIPO_D": "B",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "130564",
+        "CODIGO_POS": "13170",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4313996.5209,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19576,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -3.99935965964736,
+          38.8665190855773
+        ]
+      },
+      "properties": {
+        "FID": 19576,
+        "NOMBRE": "CAÑADA DE CALATRAVA",
+        "COD_DEPEND": "37202",
+        "COD_TRAMO": "045200020",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "130343",
+        "CODIGO_POS": "13005",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4302438.7259,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 18967,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.07036082228868,
+          38.8036971962758
+        ]
+      },
+      "properties": {
+        "FID": 18967,
+        "NOMBRE": "CALATRAVA",
+        "COD_DEPEND": "37205",
+        "COD_TRAMO": "045200030",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "130914",
+        "CODIGO_POS": "13595",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4295537.0709,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 18968,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.11161241485793,
+          38.69141485943
+        ]
+      },
+      "properties": {
+        "FID": 18968,
+        "NOMBRE": "PUERTOLLANO",
+        "COD_DEPEND": "37300",
+        "COD_TRAMO": "140100100",
+        "COD_TIPO_D": "Y",
+        "COD_ESTADO": "FS",
+        "COD_MUNICI": "130718",
+        "CODIGO_POS": "13500",
+        "COD_TITULA": "AV",
+        "UTM_Y": 4283119.7532,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 21025,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.11161241485793,
+          38.69141485943
+        ]
+      },
+      "properties": {
+        "FID": 21025,
+        "NOMBRE": "PUERTOLLANO",
+        "COD_DEPEND": "37700",
+        "COD_TRAMO": "140100095",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "130718",
+        "CODIGO_POS": "13500",
+        "COD_TITULA": "AV",
+        "UTM_Y": 4283119.7532,
+        "V_DESDE": 22
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19137,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.11813372837,
+          38.6835155094224
+        ]
+      },
+      "properties": {
+        "FID": 19137,
+        "NOMBRE": "ACCESO PUERTOLLANO REFINERÍA",
+        "COD_DEPEND": "B3730",
+        "COD_TRAMO": "045200043",
+        "COD_TIPO_D": "B",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": " ",
+        "CODIGO_POS": " ",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4282250.0637,
+        "V_DESDE": 63
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 18969,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.14417983768878,
+          38.6777751146829
+        ]
+      },
+      "properties": {
+        "FID": 18969,
+        "NOMBRE": "PUERTOLLANO-MERCANCÍAS",
+        "COD_DEPEND": "37301",
+        "COD_TRAMO": "045200047",
+        "COD_TIPO_D": "G",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "130718",
+        "CODIGO_POS": "13500",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4281641.0111,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19641,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.3166117557983,
+          38.6688168993505
+        ]
+      },
+      "properties": {
+        "FID": 19641,
+        "NOMBRE": "BRAZATORTAS-VEREDAS",
+        "COD_DEPEND": "37302",
+        "COD_TRAMO": "045200060",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "130245",
+        "CODIGO_POS": "13450",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4280848.2334,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 18923,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.47477575525481,
+          38.7050087046182
+        ]
+      },
+      "properties": {
+        "FID": 18923,
+        "NOMBRE": "CARACOLLERA",
+        "COD_DEPEND": "37303",
+        "COD_TRAMO": "045200060",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "130150",
+        "CODIGO_POS": "13471",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4285074.0305,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19642,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.73030845557197,
+          38.7405505299058
+        ]
+      },
+      "properties": {
+        "FID": 19642,
+        "NOMBRE": "ALMADENEJOS-ALMADEN",
+        "COD_DEPEND": "37305",
+        "COD_TRAMO": "045200070",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "130126",
+        "CODIGO_POS": "13480",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4289407.0861,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 18924,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.92954506040963,
+          38.6992183404027
+        ]
+      },
+      "properties": {
+        "FID": 18924,
+        "NOMBRE": "GUADALMEZ-LOS PEDROCHES",
+        "COD_DEPEND": "37308",
+        "COD_TRAMO": "045200070",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "130467",
+        "CODIGO_POS": "13490",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4285166.2882,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19156,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.22661294475715,
+          38.7240140703678
+        ]
+      },
+      "properties": {
+        "FID": 19156,
+        "NOMBRE": "CABEZA DEL BUEY",
+        "COD_DEPEND": "37311",
+        "COD_TRAMO": "045200080",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "60233",
+        "CODIGO_POS": "6600",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4288504.3531,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19157,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.2904191096938,
+          38.6965995854468
+        ]
+      },
+      "properties": {
+        "FID": 19157,
+        "NOMBRE": "ALMORCHON",
+        "COD_DEPEND": "37400",
+        "COD_TRAMO": "045200090",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "60233",
+        "CODIGO_POS": "6614",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4285598.6207,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19644,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.54180377138101,
+          38.734960470062
+        ]
+      },
+      "properties": {
+        "FID": 19644,
+        "NOMBRE": "CASTUERA",
+        "COD_DEPEND": "37402",
+        "COD_TRAMO": "045200100",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "60362",
+        "CODIGO_POS": "6420",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4290433.07,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19645,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.64181744664114,
+          38.8540906786506
+        ]
+      },
+      "properties": {
+        "FID": 19645,
+        "NOMBRE": "CAMPANARIO",
+        "COD_DEPEND": "37404",
+        "COD_TRAMO": "045200100",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "60286",
+        "CODIGO_POS": "6460",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4303901.926,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 18925,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.7964135945581,
+          38.9688064115969
+        ]
+      },
+      "properties": {
+        "FID": 18925,
+        "NOMBRE": "VILLANUEVA DE LA SERENA",
+        "COD_DEPEND": "37406",
+        "COD_TRAMO": "045200100",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "61535",
+        "CODIGO_POS": "6700",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4317034.8556,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19646,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.86287275023276,
+          38.9669836008639
+        ]
+      },
+      "properties": {
+        "FID": 19646,
+        "NOMBRE": "DON BENITO",
+        "COD_DEPEND": "37407",
+        "COD_TRAMO": "045200110",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "60444",
+        "CODIGO_POS": "6400",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4317011.5346,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19647,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -6.06939149867853,
+          38.9133366741762
+        ]
+      },
+      "properties": {
+        "FID": 19647,
+        "NOMBRE": "VALDETORRES (APD)",
+        "COD_DEPEND": "37409",
+        "COD_TRAMO": "045200110",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "61383",
+        "CODIGO_POS": "6474",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4311639.6821,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19986,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -6.09489877109144,
+          38.9083112090949
+        ]
+      },
+      "properties": {
+        "FID": 19986,
+        "NOMBRE": "BIOENERGETICA EXTREMEÑA",
+        "COD_DEPEND": "37414",
+        "COD_TRAMO": "045200110",
+        "COD_TIPO_D": "A",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "61383",
+        "CODIGO_POS": "6474",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4311156.6558,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20699,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -6.12894973346764,
+          38.8968744070127
+        ]
+      },
+      "properties": {
+        "FID": 20699,
+        "NOMBRE": "GUAREÑA",
+        "COD_DEPEND": "37410",
+        "COD_TRAMO": "045200120",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "60606",
+        "CODIGO_POS": "6470",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4309987.9637,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20230,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -6.34307284956129,
+          38.9213910993284
+        ]
+      },
+      "properties": {
+        "FID": 20230,
+        "NOMBRE": "MERIDA",
+        "COD_DEPEND": "37500",
+        "COD_TRAMO": "045200120",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "60830",
+        "CODIGO_POS": "6800",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4313368.9907,
+        "V_DESDE": 1
+      }
+    }
+  ]
+}

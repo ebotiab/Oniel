@@ -92,14 +92,15 @@ test.describe('Explorar la red', () => {
     expect(errores).toEqual([])
   })
 
-  test('Manzanares y Ciudad Real unen la línea nueva con las otras dos', async ({ page }) => {
+  test('la línea de Manzanares llega a las dos vías de Ciudad Real', async ({ page }) => {
     await page.goto('/nodo/ciudad-real')
     await expect(page.getByRole('heading', { name: 'Ciudad Real' })).toBeVisible()
-    await expect(page.getByTestId('nodo-lineas')).toContainText('2 líneas')
+    await expect(page.getByTestId('nodo-lineas')).toContainText('3 líneas')
     await expect(page.getByTestId('nodo-lineas')).toContainText(/Madrid – Sevilla\s*alta velocidad\s*Manzanares – Ciudad Real\s*convencional/)
     await expect(page.getByRole('button', { name: 'Almagro – Ciudad Real' })).toBeVisible()
     await expect(page.getByRole('button', { name: 'Ciudad Real – Puertollano' })).toBeVisible()
-    await expect(page.getByText(/Línea convencional Ciudad Real – Mérida hacia Puertollano/)).toBeVisible()
+    await expect(page.getByTestId('nodo-lineas')).toContainText('Ciudad Real – Mérida por Puertollano')
+    await expect(page.getByText(/Línea convencional Ciudad Real – Mérida hacia Puertollano/)).toHaveCount(0)
     await page.goto('/nodo/manzanares')
     await expect(page.getByRole('heading', { name: 'Manzanares' })).toBeVisible()
     await expect(page.getByTestId('nodo-lineas')).toContainText('2 líneas')

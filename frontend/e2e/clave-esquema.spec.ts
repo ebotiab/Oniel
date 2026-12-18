@@ -27,7 +27,10 @@ test.describe('Clave del esquema: cada símbolo dice qué es', () => {
   test('solo salen los símbolos que tiene la línea', async ({ page }) => {
     await page.goto('/linea/manzanares-ciudad-real')
     await expect(page.getByTestId('esquema')).toBeVisible()
-    await expect(page.getByTestId('clave-esquema').getByRole('listitem')).toHaveText(['Estación', 'Conexión con otra línea'])
+    // La conexión a trazos de Ciudad Real a Mérida ya se recorre por tramos.
+    await expect(page.getByTestId('clave-esquema').getByRole('listitem')).toHaveText(['Estación'])
+    await page.goto('/linea/ciudad-real-puertollano-merida')
+    await expect(page.getByTestId('clave-esquema').getByRole('listitem')).toHaveText(['Estación', 'Punto de referencia', 'Bifurcación', 'Conexión con otra línea'])
     await page.goto('/linea/convencional-madrid-alcazar-cordoba')
     await expect(page.getByTestId('clave-esquema').getByRole('listitem')).toHaveText(['Estación', 'Punto de referencia', 'Bifurcación', 'Conexión con otra línea'])
   })

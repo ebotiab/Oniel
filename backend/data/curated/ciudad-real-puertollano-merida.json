@@ -1,0 +1,680 @@
+{
+  "line": {
+    "id": "ciudad-real-puertollano-merida",
+    "name": "Línea convencional Ciudad Real – Mérida por Puertollano",
+    "short_name": "520",
+    "sort_order": 115,
+    "zone": "extremadura",
+    "mode": "ferrocarril",
+    "infrastructure_manager": "adif",
+    "gauge_mm": 1668,
+    "electrification": null,
+    "max_speed_kmh": 160,
+    "tracks": 1,
+    "reference_length_km": 278.025,
+    "status": "disponible",
+    "verification_source_id": "adif-tramos-v68",
+    "description": "De Ciudad Real a Puertollano los regionales van por la vía de ancho ibérico, paralela a la de alta velocidad. Siguen por el valle de Alcudia, Cabeza del Buey y las Vegas Altas del Guadiana hasta Mérida. Algunos trenes empiezan en Alcázar de San Juan y otros continúan hasta Badajoz.",
+    "geometry_source": {
+      "source_id": "osm-relation-6759901-ciudad-real-merida",
+      "parts": [
+        {
+          "file": "raw/osm/relation_6759901_ciudad_real_merida_2026-12-18.json",
+          "relation_id": 6759901,
+          "source_id": "osm-relation-6759901-ciudad-real-merida",
+          "trim": true,
+          "from": [
+            -3.913633,
+            38.9853
+          ],
+          "to": [
+            -6.3431187,
+            38.9215152
+          ]
+        }
+      ]
+    }
+  },
+  "operators": [
+    {
+      "id": "adif",
+      "name": "Adif / Adif Alta Velocidad",
+      "role": "administrador_infraestructura",
+      "source_id": "adif-mapa-red"
+    },
+    {
+      "id": "renfe",
+      "name": "Renfe Viajeros",
+      "role": "operador",
+      "source_id": "renfe-gtfs-av-ld-md"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "ciudad-real",
+      "name": "Ciudad Real",
+      "kind": "estacion",
+      "position": {
+        "lon": -3.913633,
+        "lat": 38.9853
+      },
+      "shared": true
+    },
+    {
+      "id": "bif-poblete",
+      "name": "Bifurcación Poblete",
+      "kind": "bifurcacion",
+      "source_id": "adif-dependencias-puertollano",
+      "position": {
+        "lon": -3.90876494350563,
+        "lat": 38.9714092887978
+      },
+      "description": "Aquí se une a la vía de Puertollano el ramal que viene de la línea de Manzanares sin entrar en la estación de Ciudad Real.",
+      "rank": "secundario"
+    },
+    {
+      "id": "canada-de-calatrava",
+      "name": "Cañada de Calatrava",
+      "kind": "referencia",
+      "source_id": "adif-dependencias-puertollano",
+      "position": {
+        "lon": -3.99935965964736,
+        "lat": 38.8665190855773
+      },
+      "description": "Entre Ciudad Real y Puertollano los regionales pasan por Cañada de Calatrava sin parada comercial.",
+      "rank": "secundario"
+    },
+    {
+      "id": "calatrava",
+      "name": "Calatrava",
+      "kind": "referencia",
+      "source_id": "adif-dependencias-puertollano",
+      "position": {
+        "lon": -4.07036082228868,
+        "lat": 38.8036971962758
+      },
+      "description": "Los regionales siguen hacia Puertollano sin hacer parada comercial aquí.",
+      "rank": "secundario"
+    },
+    {
+      "id": "puertollano",
+      "name": "Puertollano",
+      "kind": "estacion",
+      "position": {
+        "lon": -4.111655,
+        "lat": 38.69128
+      },
+      "shared": true
+    },
+    {
+      "id": "acceso-refineria-puertollano",
+      "name": "Acceso a la refinería de Puertollano",
+      "kind": "bifurcacion",
+      "source_id": "adif-dependencias-puertollano",
+      "position": {
+        "lon": -4.11813372837,
+        "lat": 38.6835155094224
+      },
+      "description": "La vía de la refinería se separa de la que siguen los regionales hacia Brazatortas.",
+      "rank": "secundario"
+    },
+    {
+      "id": "puertollano-mercancias",
+      "name": "Puertollano-Mercancías",
+      "kind": "referencia",
+      "source_id": "adif-dependencias-puertollano",
+      "position": {
+        "lon": -4.14417983768878,
+        "lat": 38.6777751146829
+      },
+      "description": "Los viajeros suben y bajan en la estación de Puertollano, al norte de esta terminal.",
+      "rank": "secundario"
+    },
+    {
+      "id": "fin-catenaria-puertollano",
+      "name": "Fin de la catenaria de Puertollano",
+      "kind": "referencia",
+      "rank": "secundario",
+      "source_id": "osm-relation-6759901-ciudad-real-merida",
+      "position": {
+        "lon": -4.150932,
+        "lat": 38.6749599
+      },
+      "description": "La electrificación a 3 kV termina al salir de la zona de mercancías, antes de Brazatortas."
+    },
+    {
+      "id": "brazatortas-veredas",
+      "name": "Brazatortas-Veredas",
+      "kind": "estacion",
+      "adif_code": "37302",
+      "source_id": "adif-dependencias-puertollano",
+      "position": {
+        "lon": -4.3166117557983,
+        "lat": 38.6688168993505
+      },
+      "description": "Primera parada de los regionales que salen de Puertollano hacia Extremadura."
+    },
+    {
+      "id": "caracollera",
+      "name": "Caracollera",
+      "kind": "referencia",
+      "source_id": "adif-dependencias-puertollano",
+      "position": {
+        "lon": -4.47477575525481,
+        "lat": 38.7050087046182
+      },
+      "description": "En el valle de Alcudia, entre las paradas de Brazatortas y Almadenejos.",
+      "rank": "secundario"
+    },
+    {
+      "id": "almadenejos-almaden",
+      "name": "Almadenejos-Almadén",
+      "kind": "estacion",
+      "adif_code": "37305",
+      "source_id": "adif-dependencias-puertollano",
+      "position": {
+        "lon": -4.73030845557197,
+        "lat": 38.7405505299058
+      },
+      "description": "La estación que da servicio a Almadén se encuentra en Almadenejos."
+    },
+    {
+      "id": "guadalmez-los-pedroches",
+      "name": "Guadalmez-Los Pedroches",
+      "kind": "estacion",
+      "adif_code": "37308",
+      "source_id": "adif-dependencias-puertollano",
+      "position": {
+        "lon": -4.92954506040963,
+        "lat": 38.6992183404027
+      },
+      "description": "Última parada en la provincia de Ciudad Real antes de entrar en la de Badajoz."
+    },
+    {
+      "id": "cabeza-del-buey",
+      "name": "Cabeza del Buey",
+      "kind": "estacion",
+      "adif_code": "37311",
+      "source_id": "adif-dependencias-puertollano",
+      "position": {
+        "lon": -5.22661294475715,
+        "lat": 38.7240140703678
+      },
+      "description": "Aquí empiezan o terminan algunos regionales de Badajoz. Otros continúan hasta Puertollano y Ciudad Real."
+    },
+    {
+      "id": "almorchon",
+      "name": "Almorchón",
+      "kind": "estacion",
+      "adif_code": "37400",
+      "source_id": "adif-dependencias-puertollano",
+      "position": {
+        "lon": -5.2904191096938,
+        "lat": 38.6965995854468
+      },
+      "description": "En este nudo los trenes de viajeros siguen por la línea de Castuera y Don Benito."
+    },
+    {
+      "id": "castuera",
+      "name": "Castuera",
+      "kind": "estacion",
+      "adif_code": "37402",
+      "source_id": "adif-dependencias-puertollano",
+      "position": {
+        "lon": -5.54180377138101,
+        "lat": 38.734960470062
+      },
+      "description": "En el viaje hacia Mérida es la primera parada después de Almorchón."
+    },
+    {
+      "id": "campanario",
+      "name": "Campanario",
+      "kind": "estacion",
+      "adif_code": "37404",
+      "source_id": "adif-dependencias-puertollano",
+      "position": {
+        "lon": -5.64181744664114,
+        "lat": 38.8540906786506
+      },
+      "description": "Los regionales paran aquí entre Castuera y Villanueva de la Serena."
+    },
+    {
+      "id": "villanueva-de-la-serena",
+      "name": "Villanueva de la Serena",
+      "kind": "estacion",
+      "adif_code": "37406",
+      "source_id": "adif-dependencias-puertollano",
+      "position": {
+        "lon": -5.7964135945581,
+        "lat": 38.9688064115969
+      },
+      "description": "Además de los trenes de Ciudad Real y Cabeza del Buey, paran los regionales que empiezan o terminan aquí su viaje por Mérida y Badajoz."
+    },
+    {
+      "id": "don-benito",
+      "name": "Don Benito",
+      "kind": "estacion",
+      "adif_code": "37407",
+      "source_id": "adif-dependencias-puertollano",
+      "position": {
+        "lon": -5.86287275023276,
+        "lat": 38.9669836008639
+      },
+      "description": "La estación está a unos seis kilómetros por tren de la de Villanueva de la Serena."
+    },
+    {
+      "id": "valdetorres",
+      "name": "Valdetorres",
+      "kind": "estacion",
+      "adif_code": "37409",
+      "source_id": "adif-dependencias-puertollano",
+      "position": {
+        "lon": -6.06939149867853,
+        "lat": 38.9133366741762
+      },
+      "description": "Los regionales de las Vegas Altas del Guadiana paran aquí entre Don Benito y Guareña."
+    },
+    {
+      "id": "bioenergetica-extremena",
+      "name": "Bioenergética Extremeña",
+      "kind": "bifurcacion",
+      "source_id": "adif-dependencias-puertollano",
+      "position": {
+        "lon": -6.09489877109144,
+        "lat": 38.9083112090949
+      },
+      "description": "Entre Valdetorres y Guareña está el acceso a la instalación de mercancías.",
+      "rank": "secundario"
+    },
+    {
+      "id": "guarena",
+      "name": "Guareña",
+      "kind": "estacion",
+      "adif_code": "37410",
+      "source_id": "adif-dependencias-puertollano",
+      "position": {
+        "lon": -6.12894973346764,
+        "lat": 38.8968744070127
+      },
+      "description": "Última parada antes de Mérida para los regionales que vienen de Don Benito."
+    },
+    {
+      "id": "inicio-catenaria-merida",
+      "name": "Inicio de la catenaria de Mérida",
+      "kind": "referencia",
+      "rank": "secundario",
+      "source_id": "osm-relation-6759901-ciudad-real-merida",
+      "position": {
+        "lon": -6.3360093,
+        "lat": 38.9201632
+      },
+      "description": "Al entrar en Mérida desde Guareña empieza la electrificación a 25 kV."
+    },
+    {
+      "id": "merida",
+      "name": "Mérida",
+      "kind": "estacion",
+      "position": {
+        "lon": -6.3431187,
+        "lat": 38.9215152
+      },
+      "shared": true,
+      "anchor_geometry": true
+    }
+  ],
+  "connections": [],
+  "attribute_sections": [
+    {
+      "attribute": "tracks",
+      "from_node": "ciudad-real",
+      "to_node": "merida",
+      "value": 1,
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-18",
+      "note": "La línea 520 figura con vía única en la edición V68 de Adif."
+    },
+    {
+      "attribute": "gauge",
+      "from_node": "ciudad-real",
+      "to_node": "merida",
+      "value": "iberico",
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-18",
+      "note": "Ancho ibérico en el inventario V68 de Adif."
+    },
+    {
+      "attribute": "proteccion_tren",
+      "from_node": "ciudad-real",
+      "to_node": "merida",
+      "value": "asfa",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-18",
+      "note": "En el mapa 4 el ASFA convencional figura con tren tierra en los extremos y con símbolo propio en Brazatortas, Almorchón y Villanueva de la Serena."
+    },
+    {
+      "attribute": "mando",
+      "from_node": "ciudad-real",
+      "to_node": "brazatortas-veredas",
+      "value": "ctc",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-18",
+      "note": "El mapa 4 indica control de tráfico centralizado desde Ciudad Real hasta Brazatortas."
+    },
+    {
+      "attribute": "mando",
+      "from_node": "brazatortas-veredas",
+      "to_node": "villanueva-de-la-serena",
+      "value": "sin_ctc",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-18",
+      "note": "Bloqueo telefónico sin control centralizado entre Brazatortas y Villanueva de la Serena según el mapa 4."
+    },
+    {
+      "attribute": "mando",
+      "from_node": "villanueva-de-la-serena",
+      "to_node": "merida",
+      "value": "ctc",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-18",
+      "note": "Control centralizado en la entrada a Mérida según el mapa 4."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "ciudad-real",
+      "to_node": "bif-poblete",
+      "value": "bau",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-18",
+      "note": "El trazo naranja del mapa 4 llega hasta la bifurcación de Poblete."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "bif-poblete",
+      "to_node": "brazatortas-veredas",
+      "value": "blau",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-18",
+      "note": "El mapa 4 identifica el bloqueo de liberación automática en vía única hasta Brazatortas."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "brazatortas-veredas",
+      "to_node": "villanueva-de-la-serena",
+      "value": "bt",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-18",
+      "note": "Bloqueo telefónico en los dos tramos a ambos lados de Almorchón según el mapa 4."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "villanueva-de-la-serena",
+      "to_node": "merida",
+      "value": "blau",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-18",
+      "note": "El bloqueo de liberación automática en vía única vuelve desde Villanueva de la Serena según el mapa 4."
+    },
+    {
+      "attribute": "electrification",
+      "from_node": "ciudad-real",
+      "to_node": "fin-catenaria-puertollano",
+      "value": "3 kV CC",
+      "source_id": "osm-relation-6759901-ciudad-real-merida",
+      "checked_on": "2026-12-18",
+      "note": "El hilo de contacto a 3 kV termina al oeste de Puertollano-Mercancías en el nodo 1864096018. El mapa 3 de Adif sitúa el límite en Puertollano."
+    },
+    {
+      "attribute": "electrification",
+      "from_node": "fin-catenaria-puertollano",
+      "to_node": "inicio-catenaria-merida",
+      "value": "Sin electrificar",
+      "source_id": "osm-relation-6759901-ciudad-real-merida",
+      "checked_on": "2026-12-18",
+      "note": "Entre los nodos 1864096018 y 444095911 la vía convencional carece de catenaria. El mapa 3 recoge el mismo tramo a escala de estaciones."
+    },
+    {
+      "attribute": "electrification",
+      "from_node": "inicio-catenaria-merida",
+      "to_node": "merida",
+      "value": "25 kV 50 Hz",
+      "source_id": "osm-relation-6759901-ciudad-real-merida",
+      "checked_on": "2026-12-18",
+      "note": "La catenaria de la entrada a Mérida alcanza el nodo 444095911 por la vía de Guareña."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "ciudad-real",
+      "to_node": "puertollano",
+      "value": 140,
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-18",
+      "note": "El mapa 3 señala 140 km/h por la vía convencional de Ciudad Real a Puertollano."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "puertollano",
+      "to_node": "brazatortas-veredas",
+      "value": 135,
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-18",
+      "note": "El mapa 3 indica 135 km/h entre Puertollano y Brazatortas."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "brazatortas-veredas",
+      "to_node": "almorchon",
+      "value": 125,
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-18",
+      "note": "Hasta Almorchón se sigue el rótulo de 125 km/h del mapa 3."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "almorchon",
+      "to_node": "merida",
+      "value": 160,
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-18",
+      "note": "El mapa 3 rotula 160 km/h a ambos lados de Villanueva de la Serena."
+    }
+  ],
+  "corridor_filter": {
+    "description": "Regionales entre el valle de Alcudia y las Vegas Altas del Guadiana. Se exige una parada de la vía convencional al oeste de Puertollano para distinguir los Avant de la línea 010.",
+    "any_of_stop_ids": [
+      "37302",
+      "37305",
+      "37308",
+      "37311",
+      "37400",
+      "37402",
+      "37404",
+      "37406",
+      "37407",
+      "37409",
+      "37410"
+    ]
+  },
+  "stop_mappings": {
+    "37302": {
+      "node": "brazatortas-veredas"
+    },
+    "37305": {
+      "node": "almadenejos-almaden"
+    },
+    "37308": {
+      "node": "guadalmez-los-pedroches"
+    },
+    "37311": {
+      "node": "cabeza-del-buey"
+    },
+    "37400": {
+      "node": "almorchon"
+    },
+    "37402": {
+      "node": "castuera"
+    },
+    "37404": {
+      "node": "campanario"
+    },
+    "37406": {
+      "node": "villanueva-de-la-serena"
+    },
+    "37407": {
+      "node": "don-benito"
+    },
+    "37409": {
+      "node": "valdetorres"
+    },
+    "37410": {
+      "node": "guarena"
+    },
+    "37200": {
+      "node": "ciudad-real"
+    },
+    "37300": {
+      "node": "puertollano"
+    },
+    "37500": {
+      "node": "merida"
+    },
+    "94004": {
+      "exits": [
+        "ciudad-real"
+      ],
+      "via": [
+        {
+          "line": "manzanares-ciudad-real",
+          "node": "ciudad-real"
+        }
+      ]
+    },
+    "94002": {
+      "exits": [
+        "ciudad-real"
+      ],
+      "via": [
+        {
+          "line": "manzanares-ciudad-real",
+          "node": "ciudad-real"
+        }
+      ]
+    },
+    "50100": {
+      "exits": [
+        "ciudad-real"
+      ],
+      "via": [
+        {
+          "line": "manzanares-ciudad-real",
+          "node": "ciudad-real"
+        }
+      ]
+    },
+    "60400": {
+      "exits": [
+        "ciudad-real"
+      ],
+      "via": [
+        {
+          "line": "manzanares-ciudad-real",
+          "node": "ciudad-real"
+        },
+        {
+          "line": "convencional-madrid-alcazar-cordoba",
+          "node": "manzanares"
+        }
+      ]
+    },
+    "37611": {
+      "exits": [
+        "merida"
+      ],
+      "via": [
+        {
+          "line": "ramal-merida",
+          "node": "merida"
+        },
+        {
+          "line": "enlace-aljucen-la-garrovilla",
+          "node": "aljucen"
+        }
+      ]
+    },
+    "37608": {
+      "exits": [
+        "merida"
+      ],
+      "via": [
+        {
+          "line": "ramal-merida",
+          "node": "merida"
+        },
+        {
+          "line": "enlace-aljucen-la-garrovilla",
+          "node": "aljucen"
+        },
+        {
+          "line": "lav-plasencia-badajoz",
+          "node": "garrovilla-las-vegas"
+        }
+      ]
+    },
+    "37604": {
+      "exits": [
+        "merida"
+      ],
+      "via": [
+        {
+          "line": "ramal-merida",
+          "node": "merida"
+        },
+        {
+          "line": "enlace-aljucen-la-garrovilla",
+          "node": "aljucen"
+        },
+        {
+          "line": "lav-plasencia-badajoz",
+          "node": "garrovilla-las-vegas"
+        }
+      ]
+    },
+    "37603": {
+      "exits": [
+        "merida"
+      ],
+      "via": [
+        {
+          "line": "ramal-merida",
+          "node": "merida"
+        },
+        {
+          "line": "enlace-aljucen-la-garrovilla",
+          "node": "aljucen"
+        },
+        {
+          "line": "lav-plasencia-badajoz",
+          "node": "garrovilla-las-vegas"
+        }
+      ]
+    },
+    "37606": {
+      "exits": [
+        "merida"
+      ],
+      "via": [
+        {
+          "line": "ramal-merida",
+          "node": "merida"
+        },
+        {
+          "line": "enlace-aljucen-la-garrovilla",
+          "node": "aljucen"
+        },
+        {
+          "line": "lav-plasencia-badajoz",
+          "node": "garrovilla-las-vegas"
+        }
+      ]
+    }
+  }
+}

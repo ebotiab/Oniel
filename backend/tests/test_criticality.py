@@ -195,24 +195,31 @@ def test_another_way_counts_however_many_lines_it_chains(graph: Graph) -> None:
 
 
 def test_trains_are_grouped_by_their_way_through_the_loaded_lines(graph: Graph) -> None:
-    direct = _path(graph, MADRID, CORDOBA)
-    # los desviados: convencional hasta Manzanares, Manzanares – Ciudad Real y alta velocidad
-    diverted = _path(graph, MADRID, CORDOBA, nth=1)
+    direct = _path(graph, MADRID, "merida")
+    # Dos por Plasencia sin entrar en la estación y uno por Manzanares y Puertollano.
+    diverted = _path(graph, MADRID, "merida", nth=2)
     assert ALMAGRO_CIUDAD_REAL in diverted
     trains = [
-        ServicePath("ave-1", "renfe", direct),
-        ServicePath("ave-2", "renfe", direct),
-        ServicePath("alvia-1", "renfe", diverted),
+        ServicePath("md-1", "renfe", direct),
+        ServicePath("md-2", "renfe", direct),
+        ServicePath("md-3", "renfe", diverted),
     ]
-    segment = _of(segment_alternatives(graph, trains), ADAMUZ_CORDOBA)
-    assert [(g.trains, g.length_km) for g in segment.groups] == [(2, 343.6), (1, 433.3)]
-    assert [g.alternative.extra_km for g in segment.groups if g.alternative] == [97.1, 7.4]
-    # para los desviados, el otro camino de Manzanares a Ciudad Real es la alta velocidad: más corto
+    segment = _of(
+        segment_alternatives(graph, trains), f"{CONV}:madrid-puerta-de-atocha:bif-planetario"
+    )
+    assert [(g.trains, g.length_km) for g in segment.groups] == [(2, 399.2), (1, 539.2)]
+    assert [g.alternative.extra_km for g in segment.groups if g.alternative] == [310.0, 170.0]
+    # Solo el de Puertollano pasa por Almagro. Al desviarlo por Cáceres se acorta el viaje.
     detour = _of(segment_alternatives(graph, trains), ALMAGRO_CIUDAD_REAL)
     [group] = detour.groups
     assert group.alternative is not None
-    assert group.alternative.line_ids == [LAV]
-    assert group.alternative.extra_km == -89.7
+    assert group.alternative.line_ids == [
+        CONV,
+        "madrid-plasencia",
+        "lav-plasencia-badajoz",
+        "ramal-merida",
+    ]
+    assert group.alternative.extra_km == -140.0
 
 
 def test_every_segment_is_listed_even_without_trains(graph: Graph) -> None:
@@ -489,6 +496,7 @@ def test_snapshot_alternatives_add_up_with_the_counts_of_each_line(
         "merida-zafra-los-rosales",
         "zafra-huelva",
         "cordoba-sevilla-convencional",
+        "ciudad-real-puertollano-merida",
     ]
     coverage = _read("coverage.json")
     assert str(exported.date) == coverage["reference_date"]
@@ -618,7 +626,13 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     # La 502 añade cuatro tramos sin otro camino para los dos regionales.
     # La 400 completa un circuito por la 516 y la 512. El rodeo por Huelva
     # exige llegar a la estación antes de invertir la marcha.
-    assert (len(none), len(without)) == (225, 558)
+    # Por Puertollano se abre una segunda salida de Extremadura hacia Madrid.
+    assert (len(none), len(without)) == (211, 583)
+    assert [
+        (s.trains, s.without_alternative)
+        for s in exported.segments
+        if s.segment_id.startswith("ciudad-real-puertollano-merida:")
+    ] == [(4, 0)] * 12 + [(6, 2)] * 4 + [(8, 4)] * 6
     # La convencional ofrece un camino físico desde Calatayud, con el corte
     # del Jalón documentado. Los autobuses no son circulaciones por esa vía.
     jalon = [s for s in exported.segments if s.segment_id.startswith("guadalajara-casetas:")]
@@ -644,7 +658,7 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     recoletos = [
         s for s in exported.segments if s.segment_id.startswith("enlace-atocha-chamartin:")
     ]
-    assert [(s.trains, s.without_alternative) for s in recoletos] == [(42, 12)] * 3
+    assert [(s.trains, s.without_alternative) for s in recoletos] == [(42, 22)] * 3
     # La sección final desde B7801 es compartida y pertenece a la 070.
     canfranc = [s for s in exported.segments if s.segment_id.startswith("canfranc-huesca:")]
     assert len(canfranc) == 16
@@ -824,6 +838,7 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
         "merida-zafra-los-rosales:",
         "zafra-huelva:",
         "cordoba-sevilla-convencional:",
+        "ciudad-real-puertollano-merida:",
         f"{LAV_OURENSE}:",
         f"{LAV_BURGOS}:",
         f"{LEON_GIJON}:",
@@ -869,7 +884,8 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
         "vigo-urzaiz",
         1383.4,
     )
-    assert none["enlace-aljucen-la-garrovilla:aljucen:garrovilla-las-vegas"] == 16
+    garrovilla = _of(exported.segments, "enlace-aljucen-la-garrovilla:aljucen:garrovilla-las-vegas")
+    assert (garrovilla.trains, garrovilla.without_alternative) == (16, 14)
     assert {k: n for k, n in none.items() if not k.startswith(apart)} == {
         "enlace-jesus-joaquin-sorolla:bif-jesus:cambio-tension-jesus": 4,
         "enlace-jesus-joaquin-sorolla:cambio-tension-jesus:bif-joaquin-sorolla-uic": 4,
@@ -911,9 +927,9 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
         *([(70, 49)] * 5),
     ]
     # De Chamartín a Pinar los doce pueden pasar por el Pasillo Verde.
-    # Trece pueden desviarse, incluidos seis por Magaz con la inversión de Palencia.
+    # Quedan nueve con un desvío compatible con los grupos de vías de Ciudad Real.
     assert [(s.trains, s.without_alternative) for s in convencional[:-6]] == (
-        [(12, 0)] * 4 + [(43, 30)] * 4 + [(36, 23)] * 12
+        [(12, 0)] * 4 + [(43, 34)] * 4 + [(36, 27)] * 12
     )
     # desde que Albacete está unida a Madrid por dos caminos, el convencional por Alcázar de San
     # Juan y el de alta velocidad por Cuenca, cada uno es el otro camino del otro: los 13 trenes
@@ -986,24 +1002,26 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     link = _of(exported.segments, f"{LINK}:monforte-del-cid-av:bif-vinalopo")
     assert (link.trains, link.without_alternative) == (30, 30)
     assert link.by_operator == {"ouigo": 4, "renfe": 26}
-    # ni en Extremadura, adonde solo se llega por la convencional de Madrid: sus 34 trenes hasta
-    # Illescas, 24 hasta Talavera de la Reina y 20 hasta Monfragüe no tienen otro camino. Tampoco
-    # la entrada a Plasencia, el paso por Cáceres, la línea nueva de allí a Badajoz ni el ramal
-    # de Mérida, que acaban en estaciones a las que no llega otra línea cargada
+    # Cuatro trenes de la línea de Talavera ganan un rodeo por Ciudad Real.
+    # Solo la entrada a Plasencia deja a todos sin desvío en esa línea.
     extremadura = {s: n for s, n in none.items() if s.startswith(extremadura_lines)}
-    assert len(extremadura) == 12 + 11 + 2 + 4
-    assert {s: n for s, n in extremadura.items() if s.startswith(extremadura_lines[0])} == {
-        f"{MADRID_PLASENCIA}:bif-planetario:leganes": 34,
-        f"{MADRID_PLASENCIA}:leganes:fuenlabrada": 34,
-        f"{MADRID_PLASENCIA}:fuenlabrada:humanes": 34,
-        f"{MADRID_PLASENCIA}:humanes:illescas": 34,
-        f"{MADRID_PLASENCIA}:illescas:torrijos": 24,
-        f"{MADRID_PLASENCIA}:torrijos:montearagon": 24,
-        f"{MADRID_PLASENCIA}:montearagon:talavera-de-la-reina": 24,
-        f"{MADRID_PLASENCIA}:talavera-de-la-reina:oropesa-de-toledo": 20,
-        f"{MADRID_PLASENCIA}:oropesa-de-toledo:navalmoral-de-la-mata": 20,
-        f"{MADRID_PLASENCIA}:navalmoral-de-la-mata:casatejada": 20,
-        f"{MADRID_PLASENCIA}:casatejada:monfrague": 20,
+    assert len(extremadura) == 1 + 10 + 1 + 4
+    assert [s for s in extremadura if s.startswith(extremadura_lines[0])] == [
+        f"{MADRID_PLASENCIA}:bif-el-chaparral:bif-san-esteban",
+    ]
+    assert {s: n for s, n in without.items() if s.startswith(extremadura_lines[0])} == {
+        f"{MADRID_PLASENCIA}:bif-planetario:leganes": 30,
+        f"{MADRID_PLASENCIA}:leganes:fuenlabrada": 30,
+        f"{MADRID_PLASENCIA}:fuenlabrada:humanes": 30,
+        f"{MADRID_PLASENCIA}:humanes:illescas": 30,
+        f"{MADRID_PLASENCIA}:illescas:torrijos": 20,
+        f"{MADRID_PLASENCIA}:torrijos:montearagon": 20,
+        f"{MADRID_PLASENCIA}:montearagon:talavera-de-la-reina": 20,
+        f"{MADRID_PLASENCIA}:talavera-de-la-reina:oropesa-de-toledo": 16,
+        f"{MADRID_PLASENCIA}:oropesa-de-toledo:navalmoral-de-la-mata": 16,
+        f"{MADRID_PLASENCIA}:navalmoral-de-la-mata:casatejada": 16,
+        f"{MADRID_PLASENCIA}:casatejada:monfrague": 16,
+        f"{MADRID_PLASENCIA}:monfrague:bif-el-chaparral": 12,
         # los 12 que entran en Plasencia: la vuelta por Cañaveral y la línea nueva mide mucho
         # más del doble que los 2,6 km de este tramo, que es todo su recorrido por esta línea
         # desde la bifurcación
@@ -1011,8 +1029,8 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     }
     lav_badajoz = {s: n for s, n in extremadura.items() if s.startswith(extremadura_lines[1])}
     assert lav_badajoz.pop(f"{LAV_BADAJOZ}:plasencia:bif-san-esteban") == 14
-    # la entrada a Cáceres: los 20 de la línea nueva y los 2 regionales que llegan por Cañaveral
-    assert lav_badajoz.pop(f"{LAV_BADAJOZ}:bif-casa-de-la-torre:caceres") == 20 + 2
+    caceres = _of(exported.segments, f"{LAV_BADAJOZ}:bif-casa-de-la-torre:caceres")
+    assert (caceres.trains, caceres.without_alternative) == (20 + 2, 18)
     # de Cáceres a Badajoz, nueve tramos: 8 trenes en el de la bifurcación Granja-Las Encinas a
     # Garrovilla-Las Vegas, por el que solo pasan los que van de Cáceres a Badajoz sin entrar en
     # Mérida (los 16 que entran salen por la bifurcación y vuelven por Garrovilla-Las Vegas), y
@@ -1023,8 +1041,9 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     assert f"{LAV_BADAJOZ}:bif-san-nicolas:badajoz" in lav_badajoz
     assert {s: n for s, n in extremadura.items() if s.startswith(extremadura_lines[2])} == {
         f"{RAMAL_MERIDA}:bif-granja-las-encinas:aljucen": 16,
-        f"{RAMAL_MERIDA}:aljucen:merida": 24,
     }
+    aljucen = _of(exported.segments, f"{RAMAL_MERIDA}:aljucen:merida")
+    assert (aljucen.trains, aljucen.without_alternative) == (24, 22)
     # entre Monfragüe y Cáceres hay dos caminos, la línea nueva y el trazado antiguo, y cada uno
     # es el otro camino del otro mientras no pase del doble del recorrido del tren. En el tramo
     # largo de la línea nueva ahora pueden rodear el cierre también por la 534.
@@ -1053,13 +1072,10 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
         f"{MONFRAGUE_CACERES}:casas-de-millan:canaveral": 2,
         f"{MONFRAGUE_CACERES}:canaveral:bif-casa-de-la-torre": 2,
     }
-    # Los 34 de la salida de Madrid cuentan también en el primer tramo de la convencional de
-    # Andalucía, de Madrid-Puerta de Atocha a la bifurcación Planetario, por dos reglas de
-    # recorrido: 33 tienen Leganés como parada siguiente y el Regional 17703, que no para allí,
-    # Fuenlabrada. Con los 41 que ya llevaba el tramo son 75. Esos 34 no tienen otro camino: la
-    # vuelta por Córdoba para volver a la bifurcación Planetario no cuenta. Los otros 41, sí
+    # La salida de Madrid por Planetario la comparten 41 trenes de la 400 y 34 hacia
+    # Leganés y Fuenlabrada. En este tramo se quedan sin desvío 46 de los 75 trenes.
     shared = _of(exported.segments, f"{CONV}:madrid-puerta-de-atocha:bif-planetario")
-    assert (shared.trains, shared.without_alternative) == (41 + 34, 34)
+    assert (shared.trains, shared.without_alternative) == (41 + 34, 46)
     # De la alta velocidad de Barcelona solo quedan los tres tramos de Camp de Tarragona a
     # Barcelona-Sants, fuera del anillo, con sus 108 trenes
     # En Valladolid no se cambia de ancho en los andenes. Con la convencional de León,
