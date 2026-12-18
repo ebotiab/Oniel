@@ -389,7 +389,7 @@ class Infraestructura(unittest.TestCase):
                 "92102",
                 "B4043",
                 "14114",
-                *"23005 23009 23010 23011 23000 23001".split(),
+                *"23005 23009 23010 23011 23000 23001 31303 31304 31306 31308".split(),
             }
         )
         cls.axes = corridors(cls.network)
@@ -559,6 +559,28 @@ class Infraestructura(unittest.TestCase):
             self.assertEqual(
                 sum(s.part.length for s in route), 156101 + 26780 + 50008 + 2200 + 15234
             )
+
+    def test_de_ourense_a_santiago_los_accesos_son_comunes_a_las_dos_plataformas(self):
+        antigua = self.axes["822-ant"]
+        rapida = self.axes["082"]
+        for origen, destino in (("22100", "B0860"), ("B0861", "31400")):
+            self.assertEqual(antigua.cut(origen, destino), rapida.cut(origen, destino))
+        ramal = antigua.cut("B0860", "B0861")
+        self.assertEqual(sum(s.part.length for s in ramal), 125671)
+        self.assertEqual(
+            {s.part.section.key for s in ramal},
+            {"068220083", "068220090", "068220100", "068220111"},
+        )
+        self.assertTrue(
+            {s.part.key for s in ramal}.isdisjoint(s.part.key for s in rapida.cut("22100", "31400"))
+        )
+        for stops in (("22100", "31304"), ("22100", "31303", "31304", "31306", "31308", "31400")):
+            for seq in (stops, stops[::-1]):
+                route = itinerary(self.axes, self.rules, "MD", seq, "renfe")[0]
+                self.assertEqual(tuple(route), tuple(antigua.cut(seq[0], seq[-1])))
+                if len(stops) == 2:
+                    self.assertNotIn("068220111", {s.part.section.key for s in route})
+        self.assertNotEqual(antigua.cut("22100", "31400"), rapida.cut("22100", "31400"))
 
     def test_el_sil_cambia_de_linea_en_monforte_sin_solapar_tramos(self):
         p = [s.part for s in self.axes["800"].cut("20200", "20300")]
