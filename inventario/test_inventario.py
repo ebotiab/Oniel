@@ -978,6 +978,23 @@ class Infraestructura(unittest.TestCase):
         held = suspended_parts(date(2026, 12, 17), self.axes, plans, rows, sources)
         self.assertEqual(set(held), {("610", s.part.key, "MD") for s in axis.steps})
 
+    def test_antequera_separa_el_plan_a_ronda_de_los_trenes_de_osuna(self):
+        rows = [r for r in read_table("infraestructura-suspendida") if r["eje"] in {"468", "428"}]
+        held = suspended_parts(
+            date(2026, 12, 18),
+            self.axes,
+            list(read_table("suspensiones")),
+            rows,
+            json.loads((ROOT / "fuentes.json").read_text()),
+        )
+        self.assertEqual(
+            set(held),
+            {("468", s.part.key, "MD") for s in self.axes["468"].cut("02030", "A0427")}
+            | {("428", s.part.key, "AV") for s in self.axes["428"].steps},
+        )
+        self.assertNotIn(("468", "044180020:0-1000", "MD"), held)
+        self.assertIn(("428", "044300100:0-2706", "AV"), held)
+
     def test_almuradiel_en_ambos_sentidos_sin_bajar_a_andalucia(self):
         for group, numbers, label in [
             ("MD", "17000 18000 60400 50100 50102 50202", "MD"),
