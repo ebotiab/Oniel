@@ -1,0 +1,148 @@
+{
+  "fuente": "https://ssl.renfe.com/ftransit/Fichero_CER_FOMENTO/fomento_transit.zip",
+  "huella_cercanias": "a3c68e10b67f1ce9b55b3dff6196d25f7bbe0aac11ae308746495c961de9c6cb",
+  "huella_regionales": "557056acfe29f3ae0d8b90e1c12294fcccc3ac4baf5970e641f8118adfec6514",
+  "desde": "2026-12-18",
+  "hasta": "2027-01-16",
+  "regionales_por_numero_y_dia": 208,
+  "registros_locales": 324,
+  "servicios_compartidos": [
+    {
+      "numero": "71820",
+      "linea": "C6",
+      "paradas": 20,
+      "dias": 28
+    },
+    {
+      "numero": "71821",
+      "linea": "C6",
+      "paradas": 20,
+      "dias": 18
+    },
+    {
+      "numero": "71822",
+      "linea": "C6",
+      "paradas": 20,
+      "dias": 18
+    },
+    {
+      "numero": "71823",
+      "linea": "C6",
+      "paradas": 20,
+      "dias": 28
+    },
+    {
+      "numero": "71831",
+      "linea": "C2",
+      "paradas": 10,
+      "dias": 28
+    },
+    {
+      "numero": "71831",
+      "linea": "C6",
+      "paradas": 12,
+      "dias": 28
+    },
+    {
+      "numero": "71833",
+      "linea": "C2",
+      "paradas": 10,
+      "dias": 30
+    },
+    {
+      "numero": "71833",
+      "linea": "C6",
+      "paradas": 12,
+      "dias": 30
+    },
+    {
+      "numero": "71850",
+      "linea": "C2",
+      "paradas": 10,
+      "dias": 28
+    },
+    {
+      "numero": "71850",
+      "linea": "C6",
+      "paradas": 12,
+      "dias": 28
+    },
+    {
+      "numero": "71852",
+      "linea": "C2",
+      "paradas": 10,
+      "dias": 30
+    },
+    {
+      "numero": "71852",
+      "linea": "C6",
+      "paradas": 12,
+      "dias": 30
+    }
+  ],
+  "diferencias_de_hora": [
+    {
+      "numero": "71831",
+      "linea": "C2",
+      "parada": "05644",
+      "tipo": "salida",
+      "segundos_locales": 42900,
+      "segundos_regionales": 42960,
+      "dias": 28
+    },
+    {
+      "numero": "71833",
+      "linea": "C2",
+      "parada": "05643",
+      "tipo": "llegada",
+      "segundos_locales": 68100,
+      "segundos_regionales": 67860,
+      "dias": 30
+    },
+    {
+      "numero": "71833",
+      "linea": "C2",
+      "parada": "05643",
+      "tipo": "salida",
+      "segundos_locales": 68100,
+      "segundos_regionales": 68160,
+      "dias": 30
+    },
+    {
+      "numero": "71850",
+      "linea": "C2",
+      "parada": "05643",
+      "tipo": "salida",
+      "segundos_locales": 35400,
+      "segundos_regionales": 35460,
+      "dias": 28
+    },
+    {
+      "numero": "71850",
+      "linea": "C2",
+      "parada": "05644",
+      "tipo": "salida",
+      "segundos_locales": 35760,
+      "segundos_regionales": 35820,
+      "dias": 28
+    },
+    {
+      "numero": "71852",
+      "linea": "C2",
+      "parada": "05643",
+      "tipo": "salida",
+      "segundos_locales": 60660,
+      "segundos_regionales": 60720,
+      "dias": 30
+    },
+    {
+      "numero": "71852",
+      "linea": "C2",
+      "parada": "05644",
+      "tipo": "salida",
+      "segundos_locales": 61020,
+      "segundos_regionales": 61080,
+      "dias": 30
+    }
+  ]
+}

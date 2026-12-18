@@ -78,6 +78,38 @@ class Publicacion(unittest.TestCase):
         self.assertIsInstance(local, LineGeometry)
         self.assertIsNot(local, eje)
 
+    def test_no_atribuye_los_dos_accesos_metricos_a_santander_por_el_ancho(self):
+        from types import SimpleNamespace
+        from unittest.mock import patch
+
+        from cotejo import parallel_rules
+
+        a = "087700155"
+        b = "087800005"
+        linea = "oviedo-llanes-santander"
+        secciones = {k: SimpleNamespace(gauge="ME") for k in (a, b)}
+        regla = {
+            "sección": a,
+            "alternativa": b,
+            "ejes": "770",
+            "línea_oniel": linea,
+            "ancho_mm": "1000",
+            "contraste": "Por Torrelavega",
+        }
+
+        def reglas():
+            return parallel_rules(secciones, {a: [a, b]}, {"770": [linea]})
+
+        with patch("cotejo.read_table", return_value=[regla]):
+            self.assertEqual(reglas(), {("770", a): regla})
+            regla["ancho_mm"] = "1668"
+            with self.assertRaisesRegex(ValueError, "Revisar el par"):
+                reglas()
+            regla["ancho_mm"] = "1000"
+            regla["línea_oniel"] = "santander-bilbao"
+            with self.assertRaisesRegex(ValueError, "correspondencia exclusiva"):
+                reglas()
+
     def test_solo_metros_de_una_plataforma_distinguible(self):
         from shapely import STRtree
 
@@ -370,7 +402,7 @@ class Infraestructura(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         codes = {s for rec in read_table("ejes") for s in rec["secuencia"].split()[::2]}
-        codes.update(("05299", "05297"))
+        codes.update(("05299", "05297", "15217"))
         codes.update(
             "50100 50102 04104 65422 65402 65312 65311 65300 65000 64100 60600 60500 60406".split()
         )
@@ -517,6 +549,20 @@ class Infraestructura(unittest.TestCase):
             [s.reverse() for s in reversed(via_pravia.steps)],
             list(via_pravia.cut("05311", "05325")),
         )
+
+    def test_oviedo_santander_por_llanes_y_la_corredoria(self):
+        costa = self.axes["770"]
+        cantabria = self.axes["780"]
+        tren = costa.cut("15211", "14223")
+        self.assertEqual(sum(s.part.length for s in tren), 216929)
+        self.assertEqual([s.reverse() for s in reversed(tren)], list(costa.cut("14223", "15211")))
+        self.assertEqual(
+            [s.part.key for s in tren],
+            [s.part.key for s in (*costa.cut("15211", "05571"), *costa.cut("05571", "14223"))],
+        )
+        self.assertIn("15217", costa.stations)
+        self.assertIn("05621", costa.stations)
+        self.assertTrue({s.part.key for s in tren}.isdisjoint(s.part.key for s in cantabria.steps))
 
     def test_betanzos_una_via_dos_pasos_por_el_acceso_a_la_estacion(self):
         ocho = self.axes["800"]

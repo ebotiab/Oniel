@@ -271,7 +271,7 @@ def parallel_intervals(geometry, length, line, other, tolerance=40):
 
 
 def parallel_rules(sections, same_ends, links):
-    allowed = {"U": 1435, "I": 1668}
+    allowed = {"U": 1435, "I": 1668, "ME": 1000}
     rules = {}
     for row in read_table("paralelas"):
         k, other = row["sección"], row["alternativa"]
