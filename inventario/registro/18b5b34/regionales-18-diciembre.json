@@ -1,0 +1,727 @@
+{
+  "commit": "18b5b3443afc58d6d1c394529357ef640e5a1f44",
+  "consultado": "2026-12-18T07:27:00.892Z",
+  "fuente": "renfe-regionales-2026-12-18",
+  "dias": [
+    {
+      "date": "2026-12-16",
+      "consultas": {
+        "barcelona-estacio-de-franca:18093": [
+          null,
+          "09:13",
+          true,
+          false
+        ],
+        "barcelona-passeig-de-gracia:18093": [
+          "09:23",
+          "09:24",
+          true,
+          false
+        ],
+        "sants:18093": [
+          "09:29",
+          "09:31",
+          true,
+          false
+        ],
+        "sants:18096": [
+          "00:01 (+1)",
+          "00:04 (+1)",
+          false,
+          true
+        ],
+        "aldea": [
+          "20:26",
+          "21:14"
+        ],
+        "vilafranca": [
+          "15032",
+          "15035",
+          "17050",
+          "17056",
+          "17501",
+          "17505",
+          "18093",
+          "18096"
+        ],
+        "costa": []
+      },
+      "lanzaderas": [
+        "33500",
+        "33501",
+        "33502",
+        "33503",
+        "33504",
+        "33505",
+        "33506",
+        "33507",
+        "33508",
+        "33509"
+      ],
+      "lesBorges": [],
+      "lleida": [],
+      "trenesLleida": 70
+    },
+    {
+      "date": "2026-12-17",
+      "consultas": {
+        "barcelona-estacio-de-franca:18093": [
+          null,
+          "09:15",
+          true,
+          false
+        ],
+        "barcelona-passeig-de-gracia:18093": [
+          "09:24",
+          "09:25",
+          true,
+          false
+        ],
+        "sants:18093": [
+          "09:29",
+          "09:31",
+          true,
+          false
+        ],
+        "sants:18096": [
+          "00:01 (+1)",
+          "00:04 (+1)",
+          false,
+          true
+        ],
+        "aldea": [
+          "20:26",
+          "21:14"
+        ],
+        "vilafranca": [
+          "15032",
+          "15035",
+          "17050",
+          "17056",
+          "17501",
+          "17505",
+          "18093",
+          "18096"
+        ],
+        "costa": []
+      },
+      "lanzaderas": [
+        "33500",
+        "33501",
+        "33502",
+        "33503",
+        "33504",
+        "33505",
+        "33506",
+        "33507",
+        "33508",
+        "33509"
+      ],
+      "lesBorges": [],
+      "lleida": [],
+      "trenesLleida": 71
+    },
+    {
+      "date": "2026-12-18",
+      "consultas": {
+        "barcelona-estacio-de-franca:18093": [
+          null,
+          "09:15",
+          true,
+          false
+        ],
+        "barcelona-passeig-de-gracia:18093": [
+          "09:24",
+          "09:25",
+          true,
+          false
+        ],
+        "sants:18093": [
+          "09:29",
+          "09:31",
+          true,
+          false
+        ],
+        "sants:18096": [
+          "00:01 (+1)",
+          "00:04 (+1)",
+          false,
+          true
+        ],
+        "aldea": [
+          "20:26",
+          "21:14"
+        ],
+        "vilafranca": [
+          "15032",
+          "15035",
+          "17050",
+          "17056",
+          "17501",
+          "17505",
+          "18093",
+          "18096"
+        ],
+        "costa": []
+      },
+      "lanzaderas": [
+        "33500",
+        "33501",
+        "33502",
+        "33503",
+        "33504",
+        "33505",
+        "33506",
+        "33507",
+        "33508",
+        "33509"
+      ],
+      "lesBorges": [],
+      "lleida": [],
+      "trenesLleida": 72
+    },
+    {
+      "date": "2026-12-19",
+      "consultas": {
+        "barcelona-estacio-de-franca:18093": [
+          null,
+          "09:15",
+          true,
+          false
+        ],
+        "barcelona-passeig-de-gracia:18093": [
+          "09:24",
+          "09:25",
+          true,
+          false
+        ],
+        "sants:18093": [
+          "09:29",
+          "09:31",
+          true,
+          false
+        ],
+        "sants:18096": [
+          "00:01 (+1)",
+          "00:04 (+1)",
+          false,
+          true
+        ],
+        "aldea": [
+          "20:26",
+          "21:14"
+        ],
+        "vilafranca": [
+          "15032",
+          "15035",
+          "17050",
+          "17056",
+          "17501",
+          "17505",
+          "18093",
+          "18096"
+        ],
+        "costa": []
+      },
+      "lanzaderas": [
+        "33500",
+        "33501",
+        "33502",
+        "33503",
+        "33504",
+        "33505",
+        "33506",
+        "33507",
+        "33508",
+        "33509"
+      ],
+      "lesBorges": [],
+      "lleida": [],
+      "trenesLleida": 57
+    },
+    {
+      "date": "2026-12-20",
+      "consultas": {
+        "barcelona-estacio-de-franca:18093": [
+          null,
+          "09:15",
+          true,
+          false
+        ],
+        "barcelona-passeig-de-gracia:18093": [
+          "09:24",
+          "09:25",
+          true,
+          false
+        ],
+        "sants:18093": [
+          "09:29",
+          "09:31",
+          true,
+          false
+        ],
+        "sants:18096": [
+          "00:01 (+1)",
+          "00:04 (+1)",
+          false,
+          true
+        ],
+        "aldea": [
+          "20:26",
+          "21:14"
+        ],
+        "vilafranca": [
+          "15032",
+          "15035",
+          "17050",
+          "17056",
+          "17501",
+          "17505",
+          "18093",
+          "18096"
+        ],
+        "costa": []
+      },
+      "lanzaderas": [
+        "33500",
+        "33501",
+        "33502",
+        "33503",
+        "33504",
+        "33505",
+        "33506",
+        "33507",
+        "33508",
+        "33509"
+      ],
+      "lesBorges": [],
+      "lleida": [],
+      "trenesLleida": 60
+    },
+    {
+      "date": "2026-12-21",
+      "consultas": {
+        "barcelona-estacio-de-franca:18093": [
+          null,
+          "09:15",
+          true,
+          false
+        ],
+        "barcelona-passeig-de-gracia:18093": [
+          "09:24",
+          "09:25",
+          true,
+          false
+        ],
+        "sants:18093": [
+          "09:29",
+          "09:31",
+          true,
+          false
+        ],
+        "sants:18096": [
+          "00:01 (+1)",
+          "00:04 (+1)",
+          false,
+          true
+        ],
+        "aldea": [
+          "20:26",
+          "21:14"
+        ],
+        "vilafranca": [
+          "15032",
+          "15035",
+          "17050",
+          "17056",
+          "17501",
+          "17505",
+          "18093",
+          "18096"
+        ],
+        "costa": []
+      },
+      "lanzaderas": [
+        "33500",
+        "33501",
+        "33502",
+        "33503",
+        "33504",
+        "33505",
+        "33506",
+        "33507",
+        "33508",
+        "33509"
+      ],
+      "lesBorges": [],
+      "lleida": [],
+      "trenesLleida": 70
+    },
+    {
+      "date": "2026-12-22",
+      "consultas": {
+        "barcelona-estacio-de-franca:18093": [
+          null,
+          "09:15",
+          true,
+          false
+        ],
+        "barcelona-passeig-de-gracia:18093": [
+          "09:25",
+          "09:26",
+          true,
+          false
+        ],
+        "sants:18093": [
+          "09:31",
+          "09:33",
+          true,
+          false
+        ],
+        "sants:18096": [
+          "23:37",
+          "23:39",
+          false,
+          true
+        ],
+        "aldea": [
+          "20:26",
+          "21:14"
+        ],
+        "vilanova-i-la-geltru:18096": [
+          "23:01",
+          "23:02",
+          true,
+          true
+        ]
+      },
+      "lanzaderas": [
+        "33500",
+        "33501",
+        "33502",
+        "33503",
+        "33504",
+        "33505",
+        "33506",
+        "33507",
+        "33508",
+        "33509"
+      ],
+      "lesBorges": [],
+      "lleida": [],
+      "trenesLleida": 70
+    },
+    {
+      "date": "2026-12-24",
+      "consultas": {
+        "barcelona-estacio-de-franca:18093": [
+          null,
+          "09:15",
+          true,
+          false
+        ],
+        "barcelona-passeig-de-gracia:18093": [
+          "09:25",
+          "09:26",
+          true,
+          false
+        ],
+        "sants:18093": [
+          "09:31",
+          "09:33",
+          true,
+          false
+        ],
+        "sants:18096": [
+          "23:37",
+          "23:39",
+          false,
+          true
+        ],
+        "aldea": [
+          "20:26",
+          "21:14"
+        ],
+        "vilanova-i-la-geltru:18096": [
+          "23:01",
+          "23:02",
+          true,
+          true
+        ]
+      },
+      "lanzaderas": [],
+      "lesBorges": [
+        "renfe"
+      ],
+      "lleida": [
+        "renfe"
+      ],
+      "trenesLleida": 57
+    },
+    {
+      "date": "2027-01-14",
+      "consultas": {
+        "barcelona-estacio-de-franca:18093": [
+          null,
+          "09:15",
+          true,
+          false
+        ],
+        "barcelona-passeig-de-gracia:18093": [
+          "09:25",
+          "09:26",
+          true,
+          false
+        ],
+        "sants:18093": [
+          "09:31",
+          "09:33",
+          true,
+          false
+        ],
+        "sants:18096": [
+          "23:37",
+          "23:39",
+          false,
+          true
+        ],
+        "aldea": [
+          "20:26",
+          "21:14"
+        ],
+        "vilanova-i-la-geltru:18096": [
+          "23:01",
+          "23:02",
+          true,
+          true
+        ]
+      },
+      "lanzaderas": [],
+      "lesBorges": [
+        "renfe"
+      ],
+      "lleida": [
+        "renfe"
+      ],
+      "trenesLleida": 58
+    },
+    {
+      "date": "2027-01-15",
+      "consultas": {
+        "barcelona-estacio-de-franca:18093": [
+          null,
+          "09:15",
+          true,
+          false
+        ],
+        "barcelona-passeig-de-gracia:18093": [
+          "09:25",
+          "09:26",
+          true,
+          false
+        ],
+        "sants:18093": [
+          "09:31",
+          "09:33",
+          true,
+          false
+        ],
+        "sants:18096": [
+          "23:37",
+          "23:39",
+          false,
+          true
+        ],
+        "aldea": [
+          "20:26",
+          "21:14"
+        ],
+        "vilanova-i-la-geltru:18096": [
+          "23:01",
+          "23:02",
+          true,
+          true
+        ]
+      },
+      "lanzaderas": [
+        "33500",
+        "33501",
+        "33502",
+        "33503",
+        "33504",
+        "33505",
+        "33506",
+        "33507",
+        "33508",
+        "33509"
+      ],
+      "lesBorges": [],
+      "lleida": [
+        "renfe"
+      ],
+      "trenesLleida": 69
+    },
+    {
+      "date": "2027-01-16",
+      "consultas": {
+        "barcelona-estacio-de-franca:18093": [
+          null,
+          "09:15",
+          true,
+          false
+        ],
+        "barcelona-passeig-de-gracia:18093": [
+          "09:25",
+          "09:26",
+          true,
+          false
+        ],
+        "sants:18093": [
+          "09:31",
+          "09:33",
+          true,
+          false
+        ],
+        "sants:18096": [
+          "23:37",
+          "23:39",
+          false,
+          true
+        ],
+        "aldea": [
+          "20:26",
+          "21:14"
+        ],
+        "vilanova-i-la-geltru:18096": [
+          "23:01",
+          "23:02",
+          true,
+          true
+        ]
+      },
+      "lanzaderas": [
+        "33500",
+        "33501",
+        "33502",
+        "33503",
+        "33504",
+        "33505",
+        "33506",
+        "33507",
+        "33508",
+        "33509"
+      ],
+      "lesBorges": [],
+      "lleida": [
+        "renfe"
+      ],
+      "trenesLleida": 57
+    },
+    {
+      "date": "2027-01-17",
+      "consultas": {
+        "barcelona-estacio-de-franca:18093": [
+          null,
+          "09:15",
+          true,
+          false
+        ],
+        "barcelona-passeig-de-gracia:18093": [
+          "09:25",
+          "09:26",
+          true,
+          false
+        ],
+        "sants:18093": [
+          "09:31",
+          "09:33",
+          true,
+          false
+        ],
+        "sants:18096": [
+          "23:37",
+          "23:39",
+          false,
+          true
+        ],
+        "aldea": [
+          "21:14"
+        ],
+        "vilanova-i-la-geltru:18096": [
+          "23:01",
+          "23:01",
+          true,
+          true
+        ]
+      },
+      "lanzaderas": [],
+      "lesBorges": [
+        "renfe"
+      ],
+      "lleida": [
+        "renfe"
+      ],
+      "trenesLleida": 49
+    }
+  ],
+  "cierres": [
+    {
+      "segment_id": "lleida-valls-sant-vicenc:juneda:les-borges-blanques",
+      "date": "2027-01-14",
+      "start": "06:00",
+      "end": "22:00",
+      "trenes": [],
+      "sinHorario": [
+        "renfe"
+      ]
+    },
+    {
+      "segment_id": "lleida-valls-sant-vicenc:juneda:les-borges-blanques",
+      "date": "2027-01-15",
+      "start": "06:00",
+      "end": "22:00",
+      "trenes": [
+        "33500",
+        "33501",
+        "33502",
+        "33503",
+        "33504",
+        "33505",
+        "33506",
+        "33507",
+        "33508",
+        "33509"
+      ],
+      "sinHorario": []
+    },
+    {
+      "segment_id": "lleida-valls-sant-vicenc:juneda:les-borges-blanques",
+      "date": "2027-01-16",
+      "start": "06:00",
+      "end": "22:00",
+      "trenes": [
+        "33500",
+        "33501",
+        "33502",
+        "33503",
+        "33504",
+        "33505",
+        "33506",
+        "33507",
+        "33508",
+        "33509"
+      ],
+      "sinHorario": []
+    },
+    {
+      "segment_id": "lleida-valls-sant-vicenc:juneda:les-borges-blanques",
+      "date": "2027-01-17",
+      "start": "06:00",
+      "end": "22:00",
+      "trenes": [],
+      "sinHorario": [
+        "renfe"
+      ]
+    }
+  ]
+}

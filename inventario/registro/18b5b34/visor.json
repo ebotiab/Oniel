@@ -1,0 +1,133 @@
+{
+  "commit": "18b5b3443afc58d6d1c394529357ef640e5a1f44",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-18T08:25:05+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-18T07:27:01.298Z",
+    "fin": "2026-12-18T07:27:57.916Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1840,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/nodo/barcelona-estacio-de-franca",
+        "identificador": "detalle-nodo",
+        "t": 3936,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/lleida-valls-sant-vicenc:juneda:les-borges-blanques",
+        "identificador": "lista-servicios",
+        "t": 5984,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/lleida-valls-sant-vicenc:juneda:les-borges-blanques/cierre/2027-01-14/06:00-22:00",
+        "identificador": "sim-resultado",
+        "t": 5033,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/lleida-valls-sant-vicenc:juneda:les-borges-blanques/cierre/2027-01-15/06:00-22:00",
+        "identificador": "sim-resultado",
+        "t": 5719,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/lleida-valls-sant-vicenc:juneda:les-borges-blanques/cierre/2027-01-16/06:00-22:00",
+        "identificador": "sim-resultado",
+        "t": 5704,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/lleida-valls-sant-vicenc:juneda:les-borges-blanques/cierre/2027-01-17/06:00-22:00",
+        "identificador": "sim-resultado",
+        "t": 2946,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {},
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 60
+  },
+  "movil": {
+    "inicio": "2026-12-18T07:27:58.038Z",
+    "fin": "2026-12-18T07:28:50.980Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 2183,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/nodo/barcelona-estacio-de-franca",
+        "identificador": "detalle-nodo",
+        "t": 4800,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/lleida-valls-sant-vicenc:juneda:les-borges-blanques",
+        "identificador": "lista-servicios",
+        "t": 4858,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/lleida-valls-sant-vicenc:juneda:les-borges-blanques/cierre/2027-01-14/06:00-22:00",
+        "identificador": "sim-resultado",
+        "t": 5933,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/lleida-valls-sant-vicenc:juneda:les-borges-blanques/cierre/2027-01-15/06:00-22:00",
+        "identificador": "sim-resultado",
+        "t": 4487,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/lleida-valls-sant-vicenc:juneda:les-borges-blanques/cierre/2027-01-16/06:00-22:00",
+        "identificador": "sim-resultado",
+        "t": 4667,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/lleida-valls-sant-vicenc:juneda:les-borges-blanques/cierre/2027-01-17/06:00-22:00",
+        "identificador": "sim-resultado",
+        "t": 5370,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {},
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 44
+  }
+}
