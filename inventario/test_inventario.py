@@ -392,6 +392,7 @@ class Infraestructura(unittest.TestCase):
                 *"23005 23009 23010 23011 23000 23001 31303 31304 31306 31308".split(),
                 *"10504 10503 10502 10501 31002 31006 31104 31106 31107 31108 31109 31112".split(),
                 *"35400 35402 35405 35406".split(),
+                *"30002 37500 40002 40004 40005 40006 40008 40100 40105 40107 40108 40113 40115 40119 40122 50700 51003".split(),
             }
         )
         cls.axes = corridors(cls.network)
@@ -606,6 +607,27 @@ class Infraestructura(unittest.TestCase):
             self.assertEqual(sum(s.part.length for s in rec), 196250)
             self.assertNotIn("169820050", {s.part.section.key for s in route})
             self.assertEqual(len(rec), len({s.part.key for s in rec}))
+
+    def test_los_regionales_de_extremadura_se_separan_en_zafra(self):
+        norte = tuple("37500 40002 40004 40005 40006 40008 40100".split())
+        sur = tuple("40105 40107 40108 40113 40115 40119 40122 50700".split())
+        eje = self.axes["516"]
+        for seq in (norte, norte[::-1]):
+            ruta, estado = itinerary(self.axes, self.rules, "MD", seq, "renfe")
+            self.assertEqual(estado, "asignado")
+            self.assertEqual(ruta, eje.cut(seq[0], seq[-1]))
+            self.assertEqual(sum(s.part.length for s in ruta), 65_190)
+            self.assertEqual({s.part.section.key for s in ruta}, {"045160010"})
+        for origen in (("30002", "35400"), ("35400",)):
+            tren = origen + norte + sur + ("51003",)
+            for seq, desde, hasta in ((tren, "37500", "50700"), (tren[::-1], "50700", "37500")):
+                ruta, estado = itinerary(self.axes, self.rules, "MD", seq, "renfe")
+                self.assertEqual(estado, "asignado")
+                tramos = tuple(s for s in ruta if s.part.section.key.startswith("04516"))
+                self.assertEqual(tuple(eje.cut(desde, hasta)), tramos)
+                self.assertEqual(sum(s.part.length for s in tramos), 204_300)
+                self.assertEqual(len({s.part.section.key for s in tramos}), 7)
+                self.assertEqual(len(tramos), len({s.part.key for s in tramos}))
 
     def test_los_regionales_de_caceres_terminan_antes_de_la_frontera(self):
         paradas = ("35400", "35402", "35405", "35406")
