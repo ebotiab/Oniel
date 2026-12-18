@@ -247,6 +247,7 @@ def test_validate_reports_coverage_and_unregistered_sources(tmp_path: Path) -> N
             "zafra-huelva": 12,
             "cordoba-sevilla-convencional": 11,
             "ciudad-real-puertollano-merida": 22,
+            "utrera-osuna-bobadilla": 14,
             "guillarei-tui": 3,
             "enlace-guillarei": 1,
             "guadalajara-casetas": 35,
@@ -301,6 +302,7 @@ def test_validate_reports_coverage_and_unregistered_sources(tmp_path: Path) -> N
             "zafra-huelva": 12,
             "cordoba-sevilla-convencional": 11,
             "ciudad-real-puertollano-merida": 22,
+            "utrera-osuna-bobadilla": 14,
             "lav-olmedo-ourense": 1,
             "guillarei-tui": 3,
             "enlace-guillarei": 1,
@@ -385,6 +387,7 @@ def test_validate_reports_coverage_and_unregistered_sources(tmp_path: Path) -> N
             "zafra-huelva": 12,
             "cordoba-sevilla-convencional": 11,
             "ciudad-real-puertollano-merida": 22,
+            "utrera-osuna-bobadilla": 11,
             # los dos enlaces que acaban con unos metros de vía de la línea vecina
             "enlace-soto-de-cerrato": 1,
             "enlace-aljucen-la-garrovilla": 1,
@@ -516,6 +519,21 @@ def test_every_segment_of_every_loaded_line_has_its_signalling_with_source_and_d
                             "proteccion_tren": "ertms_n1" if portela else "asfa",
                             "mando": "sin_dato_publicado" if portela else "ctc",
                             "bloqueo": "sin_dato_publicado" if portela else "bau",
+                        }[attribute]
+                    )
+                    continue
+                if net.spec.line.id == "utrera-osuna-bobadilla":
+                    assert value.checked_on == dt.date(2026, 12, 18)
+                    assert value.source_id == DR
+                    interior = (
+                        net.node("arahal").km <= segment.km_from < net.node("fuente-de-piedra").km
+                    )
+                    assert (
+                        value.value
+                        == {
+                            PROTECCION_TREN: "asfa",
+                            BLOQUEO: "blau" if interior else "bau",
+                            MANDO: "sin_ctc" if interior else "ctc",
                         }[attribute]
                     )
                     continue
