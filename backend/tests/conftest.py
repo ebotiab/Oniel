@@ -183,6 +183,7 @@ SPECS = [
     DATA_DIR / "curated" / "caceres-valencia-de-alcantara.json",
     DATA_DIR / "curated" / "merida-zafra-los-rosales.json",
     DATA_DIR / "curated" / "zafra-huelva.json",
+    DATA_DIR / "curated" / "cordoba-sevilla-convencional.json",
 ]
 SOURCES = DATA_DIR / "curated" / "sources.json"
 #: Fichero de horarios fijo de las pruebas: el del 8 de noviembre de 2026, por su nombre. Los

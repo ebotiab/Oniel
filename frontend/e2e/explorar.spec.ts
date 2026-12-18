@@ -136,8 +136,9 @@ test.describe('Explorar la red', () => {
     await expect(page.getByText(/Tramos que salen de aquí/)).toBeVisible()
     await expect(page.getByText(/Trenes que paran aquí/)).toBeVisible()
     await expect(page.getByText(/Bifurcación Málaga/).first()).toBeVisible()
-    // Córdoba es común a las dos líneas: llega también la convencional desde Rabanales
-    await expect(page.getByTestId('nodo-lineas')).toContainText('2 líneas')
+    // La 400 entra en Córdoba por Rabanales y sigue hasta El Higuerón.
+    await expect(page.getByTestId('nodo-lineas')).toContainText('3 líneas')
+    await expect(page.getByRole('button', { name: /Córdoba – Bifurcación Córdoba Mercancías/ })).toBeVisible()
     await expect(page.getByRole('button', { name: /Rabanales – Córdoba/ })).toBeVisible()
   })
 

@@ -364,7 +364,7 @@
   "route_overrides": [
     {
       "id": "regionales-por-lora-del-rio",
-      "description": "Regionales de Sevilla a Córdoba y Jaén, y de Cádiz a Córdoba y Jaén, que paran en Santa Justa y en Lora del Río: de Santa Justa a la bifurcación Los Naranjos van por esta línea y siguen por la línea convencional de Córdoba, que no está cargada.",
+      "description": "Entre Lora del Río y Santa Justa los regionales de Córdoba recorren la línea 400. El tramo desde Los Naranjos hasta Santa Justa está en esta ficha porque se comparte con los trenes de Huelva.",
       "consecutive_stop_ids": [
         "51003",
         "50600"
@@ -375,13 +375,19 @@
         "50600": {
           "exits": [
             "bif-los-naranjos"
+          ],
+          "via": [
+            {
+              "line": "cordoba-sevilla-convencional",
+              "node": "bif-los-naranjos"
+            }
           ]
         }
       }
     },
     {
       "id": "regionales-por-los-rosales",
-      "description": "Regionales de Sevilla a Mérida, Cáceres y Madrid por Zafra, que paran en Santa Justa y en Los Rosales: de Santa Justa a la bifurcación Los Naranjos van por esta línea y siguen por la línea de Córdoba hasta Los Rosales, donde toman la de Mérida; ninguna de las dos está cargada.",
+      "description": "La parada de los regionales de Extremadura está en la vía de Zafra. Tras la aguja de Los Rosales siguen por la 400 y comparten con los trenes de Huelva el acceso a Santa Justa. Se retiran antes las conexiones con Cercanías.",
       "consecutive_stop_ids": [
         "51003",
         "50700"
@@ -392,13 +398,23 @@
         "50700": {
           "exits": [
             "bif-los-naranjos"
+          ],
+          "via": [
+            {
+              "line": "cordoba-sevilla-convencional",
+              "node": "bif-los-naranjos"
+            },
+            {
+              "line": "merida-zafra-los-rosales",
+              "node": "aguja-los-rosales"
+            }
           ]
         }
       }
     },
     {
       "id": "regionales-de-zafra-por-los-rosales",
-      "description": "Regionales de Sevilla a Zafra que van de Santa Justa a Zafra sin parar en Los Rosales: salen igual por la bifurcación Los Naranjos.",
+      "description": "Detección de la oferta de Madrid a Sevilla con enlace en Zafra. Se aplica el corte por carretera en Zafra antes de asignar los pasos de tren.",
       "consecutive_stop_ids": [
         "51003",
         "40100"

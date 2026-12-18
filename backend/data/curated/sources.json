@@ -1138,6 +1138,73 @@
             "1261412026-11-07",
             "1262312026-11-07"
           ]
+        },
+        {
+          "source_id": "renfe-proximidad-valle-2026-10-13",
+          "shared_section": {
+            "train_number": "13015"
+          },
+          "trip_ids": [
+            "3801512026-11-07"
+          ]
+        },
+        {
+          "source_id": "renfe-proximidad-valle-2026-10-13",
+          "shared_section": {
+            "train_number": "13030"
+          },
+          "trip_ids": [
+            "3803012026-11-09",
+            "3803012026-12-07",
+            "3803012026-12-14",
+            "3803012026-12-21",
+            "3803012027-01-04",
+            "3803012027-01-11"
+          ]
+        },
+        {
+          "source_id": "renfe-proximidad-valle-2026-10-13",
+          "shared_section": {
+            "train_number": "13031"
+          },
+          "trip_ids": [
+            "3803112026-11-07",
+            "3803112026-12-13"
+          ]
+        },
+        {
+          "source_id": "renfe-proximidad-valle-2026-10-13",
+          "shared_section": {
+            "train_number": "13032"
+          },
+          "trip_ids": [
+            "3803212026-11-07",
+            "3803212026-12-13"
+          ]
+        },
+        {
+          "source_id": "renfe-proximidad-valle-2026-10-13",
+          "shared_section": {
+            "train_number": "13003"
+          },
+          "trip_ids": [
+            "3810322026-11-09",
+            "3810322026-12-07",
+            "3810322026-12-14",
+            "3810322026-12-21",
+            "3810322027-01-04",
+            "3810322027-01-11"
+          ]
+        },
+        {
+          "source_id": "renfe-proximidad-valle-2026-10-13",
+          "shared_section": {
+            "train_number": "13020"
+          },
+          "trip_ids": [
+            "3812012026-11-07",
+            "3812012026-12-13"
+          ]
         }
       ]
     },
@@ -2242,6 +2309,73 @@
             "1261412026-11-11",
             "1262312026-11-11"
           ]
+        },
+        {
+          "source_id": "renfe-proximidad-valle-2026-10-13",
+          "shared_section": {
+            "train_number": "13015"
+          },
+          "trip_ids": [
+            "3801512026-11-11"
+          ]
+        },
+        {
+          "source_id": "renfe-proximidad-valle-2026-10-13",
+          "shared_section": {
+            "train_number": "13030"
+          },
+          "trip_ids": [
+            "3803012026-11-11",
+            "3803012026-12-07",
+            "3803012026-12-14",
+            "3803012026-12-21",
+            "3803012027-01-04",
+            "3803012027-01-11"
+          ]
+        },
+        {
+          "source_id": "renfe-proximidad-valle-2026-10-13",
+          "shared_section": {
+            "train_number": "13031"
+          },
+          "trip_ids": [
+            "3803112026-11-11",
+            "3803112026-12-13"
+          ]
+        },
+        {
+          "source_id": "renfe-proximidad-valle-2026-10-13",
+          "shared_section": {
+            "train_number": "13032"
+          },
+          "trip_ids": [
+            "3803212026-11-11",
+            "3803212026-12-13"
+          ]
+        },
+        {
+          "source_id": "renfe-proximidad-valle-2026-10-13",
+          "shared_section": {
+            "train_number": "13003"
+          },
+          "trip_ids": [
+            "3810322026-11-11",
+            "3810322026-12-07",
+            "3810322026-12-14",
+            "3810322026-12-21",
+            "3810322027-01-04",
+            "3810322027-01-11"
+          ]
+        },
+        {
+          "source_id": "renfe-proximidad-valle-2026-10-13",
+          "shared_section": {
+            "train_number": "13020"
+          },
+          "trip_ids": [
+            "3812012026-11-11",
+            "3812012026-12-13"
+          ]
         }
       ]
     },
@@ -3336,6 +3470,73 @@
             "1260812026-11-16",
             "1261412026-11-16",
             "1262312026-11-16"
+          ]
+        },
+        {
+          "source_id": "renfe-proximidad-valle-2026-10-13",
+          "shared_section": {
+            "train_number": "13015"
+          },
+          "trip_ids": [
+            "3801512026-11-16"
+          ]
+        },
+        {
+          "source_id": "renfe-proximidad-valle-2026-10-13",
+          "shared_section": {
+            "train_number": "13030"
+          },
+          "trip_ids": [
+            "3803012026-11-16",
+            "3803012026-12-07",
+            "3803012026-12-14",
+            "3803012026-12-21",
+            "3803012027-01-04",
+            "3803012027-01-11"
+          ]
+        },
+        {
+          "source_id": "renfe-proximidad-valle-2026-10-13",
+          "shared_section": {
+            "train_number": "13031"
+          },
+          "trip_ids": [
+            "3803112026-11-16",
+            "3803112026-12-13"
+          ]
+        },
+        {
+          "source_id": "renfe-proximidad-valle-2026-10-13",
+          "shared_section": {
+            "train_number": "13032"
+          },
+          "trip_ids": [
+            "3803212026-11-16",
+            "3803212026-12-13"
+          ]
+        },
+        {
+          "source_id": "renfe-proximidad-valle-2026-10-13",
+          "shared_section": {
+            "train_number": "13003"
+          },
+          "trip_ids": [
+            "3810322026-11-16",
+            "3810322026-12-07",
+            "3810322026-12-14",
+            "3810322026-12-21",
+            "3810322027-01-04",
+            "3810322027-01-11"
+          ]
+        },
+        {
+          "source_id": "renfe-proximidad-valle-2026-10-13",
+          "shared_section": {
+            "train_number": "13020"
+          },
+          "trip_ids": [
+            "3812012026-11-16",
+            "3812012026-12-13"
           ]
         }
       ]
@@ -5475,6 +5676,66 @@
             "original_s": 32100,
             "departure_s": 32160
           }
+        },
+        {
+          "source_id": "renfe-proximidad-valle-2026-10-13",
+          "shared_section": {
+            "train_number": "13015"
+          },
+          "trip_ids": [
+            "3801512026-12-15"
+          ]
+        },
+        {
+          "source_id": "renfe-proximidad-valle-2026-10-13",
+          "shared_section": {
+            "train_number": "13030"
+          },
+          "trip_ids": [
+            "3803012026-12-15",
+            "3803012026-12-21",
+            "3803012027-01-04",
+            "3803012027-01-11"
+          ]
+        },
+        {
+          "source_id": "renfe-proximidad-valle-2026-10-13",
+          "shared_section": {
+            "train_number": "13031"
+          },
+          "trip_ids": [
+            "3803112026-12-15"
+          ]
+        },
+        {
+          "source_id": "renfe-proximidad-valle-2026-10-13",
+          "shared_section": {
+            "train_number": "13032"
+          },
+          "trip_ids": [
+            "3803212026-12-15"
+          ]
+        },
+        {
+          "source_id": "renfe-proximidad-valle-2026-10-13",
+          "shared_section": {
+            "train_number": "13003"
+          },
+          "trip_ids": [
+            "3810322026-12-15",
+            "3810322026-12-21",
+            "3810322027-01-04",
+            "3810322027-01-11"
+          ]
+        },
+        {
+          "source_id": "renfe-proximidad-valle-2026-10-13",
+          "shared_section": {
+            "train_number": "13020"
+          },
+          "trip_ids": [
+            "3812012026-12-15"
+          ]
         }
       ],
       "stop_id_aliases": {},
@@ -7671,6 +7932,70 @@
             "departure_s": 33900,
             "confirmed_arrival_s": 33840
           }
+        },
+        {
+          "source_id": "renfe-proximidad-valle-2026-10-13",
+          "shared_section": {
+            "train_number": "13015"
+          },
+          "trip_ids": [
+            "3801512026-12-16",
+            "3801512027-01-01"
+          ]
+        },
+        {
+          "source_id": "renfe-proximidad-valle-2026-10-13",
+          "shared_section": {
+            "train_number": "13030"
+          },
+          "trip_ids": [
+            "3803012026-12-16",
+            "3803012026-12-21",
+            "3803012027-01-04",
+            "3803012027-01-11"
+          ]
+        },
+        {
+          "source_id": "renfe-proximidad-valle-2026-10-13",
+          "shared_section": {
+            "train_number": "13031"
+          },
+          "trip_ids": [
+            "3803112026-12-16",
+            "3803112027-01-01"
+          ]
+        },
+        {
+          "source_id": "renfe-proximidad-valle-2026-10-13",
+          "shared_section": {
+            "train_number": "13032"
+          },
+          "trip_ids": [
+            "3803212026-12-16",
+            "3803212027-01-01"
+          ]
+        },
+        {
+          "source_id": "renfe-proximidad-valle-2026-10-13",
+          "shared_section": {
+            "train_number": "13003"
+          },
+          "trip_ids": [
+            "3810322026-12-16",
+            "3810322026-12-21",
+            "3810322027-01-04",
+            "3810322027-01-11"
+          ]
+        },
+        {
+          "source_id": "renfe-proximidad-valle-2026-10-13",
+          "shared_section": {
+            "train_number": "13020"
+          },
+          "trip_ids": [
+            "3812012026-12-16",
+            "3812012027-01-01"
+          ]
         }
       ]
     },
@@ -9798,6 +10123,70 @@
             "departure_s": 33900,
             "confirmed_arrival_s": 33840
           }
+        },
+        {
+          "source_id": "renfe-proximidad-valle-2026-10-13",
+          "shared_section": {
+            "train_number": "13015"
+          },
+          "trip_ids": [
+            "3801512026-12-17",
+            "3801512027-01-01"
+          ]
+        },
+        {
+          "source_id": "renfe-proximidad-valle-2026-10-13",
+          "shared_section": {
+            "train_number": "13030"
+          },
+          "trip_ids": [
+            "3803012026-12-17",
+            "3803012026-12-21",
+            "3803012027-01-04",
+            "3803012027-01-11"
+          ]
+        },
+        {
+          "source_id": "renfe-proximidad-valle-2026-10-13",
+          "shared_section": {
+            "train_number": "13031"
+          },
+          "trip_ids": [
+            "3803112026-12-17",
+            "3803112027-01-01"
+          ]
+        },
+        {
+          "source_id": "renfe-proximidad-valle-2026-10-13",
+          "shared_section": {
+            "train_number": "13032"
+          },
+          "trip_ids": [
+            "3803212026-12-17",
+            "3803212027-01-01"
+          ]
+        },
+        {
+          "source_id": "renfe-proximidad-valle-2026-10-13",
+          "shared_section": {
+            "train_number": "13003"
+          },
+          "trip_ids": [
+            "3810322026-12-17",
+            "3810322026-12-21",
+            "3810322027-01-04",
+            "3810322027-01-11"
+          ]
+        },
+        {
+          "source_id": "renfe-proximidad-valle-2026-10-13",
+          "shared_section": {
+            "train_number": "13020"
+          },
+          "trip_ids": [
+            "3812012026-12-17",
+            "3812012027-01-01"
+          ]
         }
       ]
     }
@@ -15198,6 +15587,41 @@
       "coverage": "Unión de la línea de Zafra con la de Sevilla en Huelva-Mercancías.",
       "notes": "Vía 195670797, versión 6. Descarga de https://api.openstreetmap.org/api/0.6/way/195670797/full.json. Une el nodo 2060961147 con la aguja 2060961206 de la vía 181752297 de la 440.",
       "file": "raw/osm/way_195670797_aguja_huelva_2026-12-18.json"
+    },
+    {
+      "id": "adif-dependencias-palma",
+      "name": "Dependencias de la línea 400 entre Córdoba y Los Naranjos",
+      "publisher": "© Administrador de infraestructuras ferroviarias",
+      "license": "© Administrador de infraestructuras ferroviarias. Cualquier uso con la mención de autoría indicada en la ficha",
+      "license_url": "https://www.arcgis.com/home/item.html?id=b181bd5b69bb40aca11892a6361c39f5",
+      "url": "https://www.arcgis.com/home/item.html?id=b181bd5b69bb40aca11892a6361c39f5",
+      "retrieved_on": "2026-12-16",
+      "coverage": "Estaciones, apeaderos y bifurcaciones de la vía convencional de Córdoba a Sevilla.",
+      "notes": "Extracto de diez dependencias de la edición V68. Para las paradas se contrasta su posición con los andenes de viajeros y los puntos de parada de OpenStreetMap. La dependencia 50700 corresponde a Los Rosales y tiene vías de dos líneas.",
+      "file": "raw/adif/dependencias_cordoba_sevilla_2026-12-16.geojson"
+    },
+    {
+      "id": "osm-relation-11351144-cordoba-sevilla",
+      "name": "Vía convencional entre Córdoba y Sevilla por Palma del Río (relación OSM 11351144)",
+      "publisher": "Colaboradores de OpenStreetMap",
+      "url": "https://www.openstreetmap.org/relation/11351144",
+      "license": "ODbL 1.0",
+      "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "retrieved_on": "2026-12-18",
+      "coverage": "Línea 400 entre Córdoba, Lora del Río y la bifurcación Los Naranjos. Incluye la aguja donde se une la vía de Zafra.",
+      "notes": "Relación 11351144, versión 47. Descarga de https://api.openstreetmap.org/api/0.6/relation/11351144/full.json. Se recorta a la entrada de Córdoba y a la bifurcación Los Naranjos. El resto del recorrido hasta Santa Justa se comparte con los trenes de Huelva.",
+      "file": "raw/osm/relation_11351144_cordoba_sevilla_2026-12-18.json"
+    },
+    {
+      "id": "renfe-proximidad-valle-2026-10-13",
+      "name": "Tren del Valle del Guadalquivir. Horarios desde el 13 de octubre de 2026",
+      "publisher": "Renfe · Universidad de Córdoba",
+      "url": "https://www.uco.es/servicios/sepa/images/documentos/movilidad_sostenible/horarios_proximidad_cordoba_desde_20261013.pdf",
+      "license": "Consulta pública. © Renfe",
+      "license_url": null,
+      "retrieved_on": "2026-12-18",
+      "coverage": "Paradas y horarios de Palma del Río a Córdoba, en ambos sentidos. El cuadro distingue los trenes que proceden de Cádiz o Sevilla y los que continúan hacia ellas.",
+      "notes": "Los billetes 38015, 38030, 38031, 38032, 38103 y 38120 para el tramo de Palma del Río se venden también en regionales de Cádiz. Se comprueban las paradas de Posadas y los dos extremos con las horas del GTFS en cada fecha. Las ofertas con enlace por carretera se cotejan aparte. En las ediciones de noviembre se conserva la oferta del 38015 desde el 13 de diciembre, para la que no aparece el 13015."
     }
   ]
 }

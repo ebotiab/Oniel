@@ -80,7 +80,16 @@
        ]
      }},
     {"id": "cordoba", "name": "Córdoba", "kind": "estacion", "adif_code": "50500", "position": {"lon": -4.789453, "lat": 37.888291}, "reference_pk_km": 343.7,
-     "description": "Nudo de la alta velocidad andaluza: aquí paran los trenes a Sevilla, Málaga, Granada, Huelva y Cádiz. También llega la línea convencional desde Madrid por Alcázar de San Juan, Despeñaperros y Linares-Baeza, y sigue la convencional hacia Sevilla. Denominada Córdoba-Julio Anguita desde 2025."},
+     "description": "Nudo de la alta velocidad andaluza: aquí paran los trenes a Sevilla, Málaga, Granada, Huelva y Cádiz. También llega la línea convencional desde Madrid por Alcázar de San Juan, Despeñaperros y Linares-Baeza, y sigue la convencional hacia Sevilla. Denominada Córdoba-Julio Anguita desde 2025.",
+     "details": {
+       "track_groups": {
+         "lav-madrid-sevilla": "estandar",
+         "convencional-madrid-alcazar-cordoba": "iberico",
+         "cordoba-sevilla-convencional": "iberico"
+       },
+       "track_groups_source_id": "adif-tramos-v68",
+       "track_groups_checked_on": "2026-12-18"
+     }},
     {"id": "bif-malaga", "name": "Bifurcación Málaga-Alta Velocidad", "kind": "bifurcacion", "position": {"lon": -4.94165, "lat": 37.8399}, "reference_pk_km": 358.0,
      "description": "Punto donde la línea de alta velocidad de Córdoba a Málaga, por la que van también los trenes a Granada y Almería, se separa de la de Sevilla."},
     {"id": "majarabique", "name": "Cambiador de Majarabique", "kind": "cambiador", "position": {"km": 462.5}, "reference_pk_km": 462.5,

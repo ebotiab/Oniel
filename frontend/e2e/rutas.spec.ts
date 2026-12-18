@@ -25,18 +25,22 @@ const MADRID = 'madrid-puerta-de-atocha'
 const URDA_CIUDAD_REAL = 'lav-madrid-sevilla:urda:ciudad-real'
 
 test.describe('Grafo de rutas en el cliente', () => {
-  test('de Mérida a Sevilla por Huelva y, si se cierra la 512, con un largo inicio común en ambos sentidos', () => {
+  test('Mérida – Sevilla por Los Rosales o con inversión en Huelva en ambos sentidos', () => {
     const grafo = buildGraph(red)
-    // Muchos caminos comparten los primeros 399 km hasta Madrid. La proporción
-    // del rodeo se aplica a la parte en que los caminos se separan.
+    const sierra = 'zafra-huelva:bif-zafra:fregenal-de-la-sierra'
+    const rosales = 'cordoba-sevilla-convencional:aguja-los-rosales:majarabique-estacion'
+    const lora = 'cordoba-sevilla-convencional:lora-del-rio:rosales-400'
     for (const [desde, hasta] of [['merida', 'sevilla-santa-justa'], ['sevilla-santa-justa', 'merida']] as const) {
-      const porHuelva = findRoutes(grafo, desde, hasta)
-      expect(porHuelva.map((r) => r.length_km)).toEqual([367.7])
-      expect(porHuelva[0]!.reverse_node_ids).toEqual(['huelva'])
-      const rutas = findRoutes(grafo, desde, hasta, closureScenario('zafra-huelva:bif-zafra:fregenal-de-la-sierra'))
-      expect(rutas.map((ruta) => ruta.length_km)).toEqual([
-        959.1, 959.8, 966.5, 967.1, 1255.6, 1284.3, 1361.4, 1416.1, 1420.4,
-      ])
+      const ambas = findRoutes(grafo, desde, hasta)
+      expect(ambas.map((r) => r.length_km)).toEqual([239, 367.7])
+      expect(ambas[0]!.node_ids).toContain('los-rosales')
+      expect(ambas[0]!.reverse_node_ids).toEqual([])
+      expect(ambas[1]!.reverse_node_ids).toEqual(['huelva'])
+      expect(findRoutes(grafo, desde, hasta, closureScenario(sierra)).map((r) => r.length_km)).toEqual([239])
+      expect(findRoutes(grafo, desde, hasta, closureScenario(rosales)).map((r) => r.length_km)).toEqual([367.7])
+      // Al cortar las dos salidas y la vía de Lora reaparecen los rodeos con un largo inicio común.
+      const rutas = findRoutes(grafo, desde, hasta, scenarioFromCode(`c~${sierra};c~${rosales};c~${lora}`))
+      expect(rutas.map((ruta) => ruta.length_km)).toEqual([959.1, 959.8, 1255.6, 1284.3, 1361.4, 1416.1])
     }
   })
 
@@ -244,10 +248,10 @@ test.describe('Grafo de rutas en el cliente', () => {
     // sin tope útil de líneas entra el de los Alvia desviados (433,3 km por tres líneas)
     expect(findRoutes(grafo, MADRID, 'cordoba').map((r) => r.length_km)).toEqual([343.6, 433.3, 440.7, 479.8])
     const aCiudadReal = findRoutes(grafo, MADRID, 'ciudad-real')
-    // la vuelta por Córdoba (613,5 km) pasa del doble del más corto y se descarta
+    // tampoco sin límite de distancia se enlazan andenes de distinto ancho en Córdoba
     expect(aCiudadReal.map((r) => r.length_km)).toEqual([170.8, 260.5])
     expect(aCiudadReal[1]?.line_ids).toEqual(['convencional-madrid-alcazar-cordoba', 'manzanares-ciudad-real'])
-    expect(findRoutes(grafo, MADRID, 'ciudad-real', undefined, 1, null).map((r) => r.length_km)).toEqual([170.8, 260.5, 613.5])
+    expect(findRoutes(grafo, MADRID, 'ciudad-real', undefined, 1, null).map((r) => r.length_km)).toEqual([170.8, 260.5])
     // con Urda – Ciudad Real cerrado desaparece el recorrido directo
     expect(findRoutes(grafo, MADRID, 'ciudad-real', closureScenario(URDA_CIUDAD_REAL)).map((r) => r.length_km)).toEqual([260.5])
   })

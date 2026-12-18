@@ -244,6 +244,7 @@ def test_validate_reports_coverage_and_unregistered_sources(tmp_path: Path) -> N
             "caceres-valencia-de-alcantara": 4,
             "merida-zafra-los-rosales": 17,
             "zafra-huelva": 12,
+            "cordoba-sevilla-convencional": 11,
             "guillarei-tui": 3,
             "enlace-guillarei": 1,
             "guadalajara-casetas": 35,
@@ -296,6 +297,7 @@ def test_validate_reports_coverage_and_unregistered_sources(tmp_path: Path) -> N
             "caceres-valencia-de-alcantara": 4,
             "merida-zafra-los-rosales": 17,
             "zafra-huelva": 12,
+            "cordoba-sevilla-convencional": 11,
             "lav-olmedo-ourense": 1,
             "guillarei-tui": 3,
             "enlace-guillarei": 1,
@@ -378,6 +380,7 @@ def test_validate_reports_coverage_and_unregistered_sources(tmp_path: Path) -> N
             # mapa 3, incluidas las dos entradas en Huelva-Mercancías
             "sevilla-huelva": 12,
             "zafra-huelva": 12,
+            "cordoba-sevilla-convencional": 11,
             # los dos enlaces que acaban con unos metros de vía de la línea vecina
             "enlace-soto-de-cerrato": 1,
             "enlace-aljucen-la-garrovilla": 1,
@@ -502,6 +505,19 @@ def test_every_segment_of_every_loaded_line_has_its_signalling_with_source_and_d
                             "proteccion_tren": "ertms_n1" if portela else "asfa",
                             "mando": "sin_dato_publicado" if portela else "ctc",
                             "bloqueo": "sin_dato_publicado" if portela else "bau",
+                        }[attribute]
+                    )
+                    continue
+                if net.spec.line.id == "cordoba-sevilla-convencional":
+                    assert value.checked_on == dt.date(2026, 12, 18)
+                    assert value.source_id == DR
+                    por_lora = segment.km_to <= net.node("lora-del-rio").km
+                    assert (
+                        value.value
+                        == {
+                            PROTECCION_TREN: "asfa",
+                            BLOQUEO: "bau" if por_lora else "bab",
+                            MANDO: "ctc",
                         }[attribute]
                     )
                     continue
