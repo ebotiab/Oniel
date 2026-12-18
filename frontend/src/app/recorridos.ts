@@ -381,12 +381,13 @@ export function compararRecorridos(
   const visibles = preferidos.slice(0, RECORRIDOS_A_LA_VISTA)
   if (preferidos.length > visibles.length) {
     for (const [enlace, estacion] of graph.linkReversalAt) {
-      // Hay caminos que usan solo un brazo del ramal y también invierten
-      // la marcha (Magaz y Venta de Baños). No son dos accesos alternativos.
-      const usaEnlace = (r: Route) => r.segment_ids.some((id) => segments.get(id)?.line_id === enlace)
+      // Hacia el cambiador de Villamuriel se usa solo un brazo de Magaz.
+      // Ese recorrido no repite el acceso que atraviesa todo el ramal.
+      const tramos = network.segments.filter((s) => s.line_id === enlace)
+      if (!tramos.length) continue
       const invierte = (r: Route) => r.reverse_node_ids.includes(estacion)
-      const directo = (r: Route) => usaEnlace(r) && !invierte(r)
-      const porEstacion = (r: Route) => invierte(r) && !usaEnlace(r)
+      const directo = (r: Route) => !invierte(r) && tramos.every((s) => r.segment_ids.includes(s.id))
+      const porEstacion = (r: Route) => invierte(r) && !tramos.some((s) => r.segment_ids.includes(s.id))
       for (const [via, otra] of [[directo, porEstacion], [porEstacion, directo]] as const) {
         if (visibles.some(otra) || visibles.filter(via).length < 2) continue
         const alternativa = preferidos.find(otra)
