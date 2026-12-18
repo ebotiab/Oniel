@@ -10,6 +10,8 @@ from datetime import date
 from pathlib import Path
 
 from castelldefels import ajustar, descontar
+from el_chorro import C2
+from el_chorro import contrastar as contrastar_chorro
 from guadalquivir import contrastar as contrastar_jaen
 from horarios import Train, category, combine, inputs, national, station_code
 from ordinario import cotejar, resto
@@ -35,6 +37,7 @@ DIVERTED = frozenset("15032 15035 17050 17056 17501 17505 18093 18096".split())
 # No se deduce el tipo de tren del nombre del fichero ni de una estación.
 # El inventario guarda las claves de identificación, sin el horario de Cercanías.
 LOCAL = {
+    ("54403", "54413"): ("C2 de Málaga", set(C2)),
     ("65411", "71500"): ("RT2", {str(i) for i in range(15210, 15226)}),
     ("78400", "78500"): (
         "RL3/RL4",
@@ -393,6 +396,7 @@ def patterns(downloads: Path | None = None):
     for source, (raw, stations, issues) in ficheros.items():
         grouped = contrastar_jaen(raw, issues) if source == "renfe" else combine(raw, issues)
         if source == "renfe":
+            grouped = contrastar_chorro(grouped, issues)
             check_zafra(grouped)
             grouped = corregir(grouped, ficheros["rodalies"][0], issues)
             grouped = ajustar(grouped, ficheros["rodalies"][0], issues)

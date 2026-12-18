@@ -4059,5 +4059,22 @@
     "consulta": "2026-12-18T11:26:07+01:00",
     "sha256": "c6b98197691e936dfadbbb9486308c71fdeb27978edf4d5343c9769df81a525d",
     "uso": "En la línea 520 los PK de la topera y la estación de Ciudad Real son 174,066 y 174,235. La parada está 169 m después del origen."
+  },
+  "osm-malaga-436": {
+    "autor": "© OpenStreetMap contributors",
+    "licencia": "ODbL 1.0",
+    "condiciones": "https://www.openstreetmap.org/copyright",
+    "ficha": "https://www.openstreetmap.org/node/1956972632/history",
+    "uso": "Mediana de las progresivas de parada en las vías de superficie 6, 7 y 8 de Málaga-María Zambrano. Extracto de las tres vías sin datos de colaboradores.",
+    "consulta": "2026-12-18T14:55:24+01:00",
+    "descargas": [
+      {
+        "origen": "https://api.openstreetmap.org/api/0.6/map.json?bbox=-4.4368,36.7098,-4.4316,36.7121",
+        "consulta": "2026-12-18T14:55:24+01:00",
+        "sha256_descarga": "ecc69479e4ada75438ecc9ebeb12e1708a4369fa5746cdc3bc878d8a6e61c3ff"
+      }
+    ],
+    "archivo": "originales/osm-malaga-436_2026-12-18.json.gz",
+    "sha256": "7421e71d23d3a7bd422caad8bdd57b1c06ef4eacca8c4d7eb2bb8755fd3a51bf"
   }
 }

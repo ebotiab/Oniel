@@ -78,7 +78,7 @@ I001	AV	Límite Adif – frontera del Pertús	04313 I001 LFP-frontera	renfe sncf
 414	AV+MD	Baipás de Moreda hacia Almería	B5701 414 B5601	renfe
 420	AV+MD	Las Maravillas – Bobadilla – Ronda – Algeciras	B0103 420 55020	renfe
 422	MD	Bifurcación Utrera – Osuna – Fuente de Piedra	B5103 422 54301	renfe
-430-sur	MD	Bobadilla – El Chorro – Los Prados – Málaga	54400 430 54412 436 54413	renfe
+430-sur	MD	Bobadilla – El Chorro – Los Prados – Málaga	54400 430 enlace-430-436 436 54413	renfe
 440	AV+MD	Bifurcación Los Naranjos – La Palma del Condado – Huelva	B5101 440 43019	renfe
 442	AV	Majarabique – cambiador – Los Naranjos	37803 016 37805 442 B5101	renfe
 454	AV	Enlace del cambiador de Majarabique hacia Huelva	37805 454 B5073	renfe

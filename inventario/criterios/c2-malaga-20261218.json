@@ -1,0 +1,116 @@
+{
+  "huella_cercanias": "a3c68e10b67f1ce9b55b3dff6196d25f7bbe0aac11ae308746495c961de9c6cb",
+  "huella_av_ld_md": "557056acfe29f3ae0d8b90e1c12294fcccc3ac4baf5970e641f8118adfec6514",
+  "contraste": [
+    {
+      "oferta": "10303",
+      "viaje_c2": "23157C2",
+      "primero": "2026-12-18",
+      "ultimo": "2027-01-10",
+      "dias": 24
+    },
+    {
+      "oferta": "10312",
+      "viaje_c2": "23156C2",
+      "primero": "2026-12-18",
+      "ultimo": "2027-01-10",
+      "dias": 24
+    },
+    {
+      "oferta": "10403",
+      "viaje_c2": "23167C2",
+      "primero": "2026-12-18",
+      "ultimo": "2027-01-10",
+      "dias": 24
+    },
+    {
+      "oferta": "10412",
+      "viaje_c2": "23166C2",
+      "primero": "2026-12-18",
+      "ultimo": "2027-01-10",
+      "dias": 24
+    }
+  ],
+  "autor": "Renfe Viajeros",
+  "licencia": "CC BY 4.0",
+  "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+  "consulta": "2026-12-18T12:58:20+01:00",
+  "ficha": "https://data.renfe.com/dataset/horarios-cercanias",
+  "origen": "https://ssl.renfe.com/ftransit/Fichero_CER_FOMENTO/fomento_transit.zip",
+  "resolucion": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2023-4625",
+  "horario_renfe": "https://www.renfe.com/content/dam/renfe/es/Comunicaci%C3%B3n-y-renfe-al-dia/sala-de-prensa/Local-Delegacion-Sur/PDF-y-otros/HORARIO%20Proximidad%20M%C3%A1laga%20desde%2012-8-2023.pdf",
+  "criterio": "La resolución distingue la Media Distancia y las dos prolongaciones diarias de la C2 por sentido. La cabecera de Málaga María Zambrano se codifica como 54500 en la C2. La oferta rotulada Intercity usa 54413 y solo muestra Las Mellizas entre Málaga y El Chorro. Se cotejan días, sentidos, la hora de paso por Málaga y la continuidad en Álora. En el sentido de vuelta la secuencia de la C2 comienza en la tercera parada, Álora. Las dos estaciones anteriores siguen en el otro fichero. Se cotejaron las tres ediciones. Cada día se cuenta una vez tras aplicar los relevos del 17 y el 18 de diciembre. Las cuatro correspondencias cubren 26 días por oferta desde el 16 de diciembre hasta el 10 de enero. No se publica el horario de Cercanías.",
+  "reproducir": "python el_chorro.py fomento_transit.zip",
+  "ediciones_anteriores": [
+    {
+      "huella_cercanias": "c8ab14b8caccc6e84d98e172eea42eed23f814538adc01ea0fe540d132b000d6",
+      "huella_av_ld_md": "2040fc11060bfd986908a236873c8acfa74e677b193f75f4f9a82d7cc1fc379b",
+      "contraste": [
+        {
+          "oferta": "10303",
+          "viaje_c2": "23157C2",
+          "primero": "2026-12-16",
+          "ultimo": "2027-01-10",
+          "dias": 26
+        },
+        {
+          "oferta": "10312",
+          "viaje_c2": "23156C2",
+          "primero": "2026-12-16",
+          "ultimo": "2027-01-10",
+          "dias": 26
+        },
+        {
+          "oferta": "10403",
+          "viaje_c2": "23167C2",
+          "primero": "2026-12-16",
+          "ultimo": "2027-01-10",
+          "dias": 26
+        },
+        {
+          "oferta": "10412",
+          "viaje_c2": "23166C2",
+          "primero": "2026-12-16",
+          "ultimo": "2027-01-10",
+          "dias": 26
+        }
+      ],
+      "consulta": "2026-12-16T16:08:56+01:00"
+    },
+    {
+      "huella_cercanias": "0dcc28d135a5116e63db79501881cfca34c21a7b0b226d30e03f9d3de0568303",
+      "huella_av_ld_md": "7deeab21910fdd003def6161705eae845727f3648d5777777510d1c5f2f67346",
+      "contraste": [
+        {
+          "oferta": "10303",
+          "viaje_c2": "23157C2",
+          "primero": "2026-12-17",
+          "ultimo": "2027-01-10",
+          "dias": 25
+        },
+        {
+          "oferta": "10312",
+          "viaje_c2": "23156C2",
+          "primero": "2026-12-17",
+          "ultimo": "2027-01-10",
+          "dias": 25
+        },
+        {
+          "oferta": "10403",
+          "viaje_c2": "23167C2",
+          "primero": "2026-12-17",
+          "ultimo": "2027-01-10",
+          "dias": 25
+        },
+        {
+          "oferta": "10412",
+          "viaje_c2": "23166C2",
+          "primero": "2026-12-17",
+          "ultimo": "2027-01-10",
+          "dias": 25
+        }
+      ],
+      "consulta": "2026-12-17T11:09:02+01:00"
+    }
+  ]
+}

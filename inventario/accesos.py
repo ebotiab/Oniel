@@ -141,6 +141,46 @@ def cadiz_stop(path, track):
     return track.interpolate(float(np.median(offsets)))
 
 
+def andenes_malaga(path, track):
+    """La 436 de Adif empieza en la cabecera, más allá de las tres paradas ibéricas."""
+    data = objects(path)
+    offsets = []
+    for ref, way, point in (
+        ("6", 191501885, 2020721438),
+        ("7", 185127043, 1956972632),
+        ("8", 185127045, 1956972629),
+    ):
+        entry = data["way", way]
+        call = data["node", point]
+        tags = call["tags"]
+        if (
+            point not in entry["nodes"][1:-1]
+            or entry["tags"]["gauge"] != "1668"
+            or entry["tags"]["railway"] != "rail"
+            or tags["name"] != "Málaga María Zambrano"
+            or tags["local_ref"] != ref
+            or tags["public_transport"] != "stop_position"
+            or tags["train"] != "yes"
+        ):
+            raise ValueError(f"Cambió la parada de la vía {ref} de Málaga")
+        place = Point(xy(call))
+        pos = track.project(place)
+        if not 80 < pos < 83 or track.distance(place) > 18:
+            raise ValueError("Revisar la posición de las paradas en la 436")
+        offsets.append(pos)
+    if max(offsets) - min(offsets) > 1:
+        raise ValueError("Difieren las progresivas de las tres vías ibéricas")
+    return track.interpolate(float(np.median(offsets)))
+
+
+def enlace_los_prados(alora, malaga):
+    """En V68 los dos extremos rotulados 54412 están en puntos distintos."""
+    point = Point(alora.coords[-1])
+    if malaga.distance(point) > 0.1 or not 458 < malaga.length - malaga.project(point) < 461:
+        raise ValueError("Revisar el enlace de la 430 con la 436 en Los Prados")
+    return point
+
+
 def tracks(path, code):
     data = objects(path)
     relation = data["relation", REFERENCES[code][0]]

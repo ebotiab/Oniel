@@ -5,7 +5,16 @@ import unittest
 
 from shapely import LineString, Point
 
-from accesos import REFERENCES, cadiz_stop, city_stop, identify, salida_ciudad_real, tracks
+from accesos import (
+    REFERENCES,
+    andenes_malaga,
+    cadiz_stop,
+    city_stop,
+    enlace_los_prados,
+    identify,
+    salida_ciudad_real,
+    tracks,
+)
 from ejes import path
 from horarios import ROOT
 from red import Network, checked_path
@@ -61,6 +70,32 @@ class AccessTests(unittest.TestCase):
         for wrong in (leg.part.section.path.reverse(), other.part.section.path.reverse()):
             with self.assertRaises(ValueError):
                 salida_ciudad_real(way, wrong)
+
+    def test_desde_alora_no_hay_que_volver_a_los_prados_ni_pasar_del_anden(self):
+        model = Network.read({"54405", "54412", "54413"})
+        join = "enlace-430-436"
+        (north,) = path(model, "54405", "430", join)
+        (train,) = path(model, join, "436", "54413")
+        (unused,) = path(model, "54412", "436", join)
+        (head,) = path(model, "54413", "436", "extremo-436")
+        self.assertEqual(north.part.length, 33502)
+        self.assertEqual(train.part.key, "044360005:82-3632")
+        self.assertEqual((unused.part.length, head.part.length), (466, 82))
+        self.assertEqual(train.part.start, head.part.end)
+        self.assertEqual(train.part.end, unused.part.start)
+        self.assertEqual(sum(s.part.length for s in (head, train, unused)), 4098)
+        crossing = Point(north.part.geometry.coords[-1])
+        self.assertLess(crossing.distance(Point(train.part.geometry.coords[-1])), 1)
+        records = json.loads((ROOT / "fuentes.json").read_text())
+        way = checked_path(records, "osm-malaga-436")
+        line = train.part.section.path
+        self.assertLess(andenes_malaga(way, line).distance(Point(train.part.geometry.coords[0])), 1)
+        with self.assertRaisesRegex(ValueError, "posición"):
+            andenes_malaga(way, line.reverse())
+        with self.assertRaisesRegex(ValueError, "enlace"):
+            enlace_los_prados(north.part.geometry.reverse(), line)
+        with self.assertRaisesRegex(ValueError, "enlace"):
+            enlace_los_prados(north.part.geometry, line.reverse())
 
     def test_cadiz_se_detiene_antes_de_las_toperas_y_de_la_nave_antigua(self):
         model = Network.read({"51407", "51409", "51404", "51405"})

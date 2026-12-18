@@ -21,7 +21,7 @@ from pyproj import Transformer
 from shapely import LineString, Point
 from shapely.ops import substring
 
-from accesos import cadiz_stop, city_stop, salida_ciudad_real
+from accesos import andenes_malaga, cadiz_stop, city_stop, enlace_los_prados, salida_ciudad_real
 from atlantico import redondela
 from cerrato import BURGOS, RAMAL, SOTO, approach
 from horarios import ROOT, rows
@@ -444,6 +444,45 @@ class Network:
                         - round(section.length * path.project(place, normalized=True)),
                     )
                 )
+            if key in {"044300120", "044360005"}:
+                # Las dos fichas de Los Prados están separadas. Desde Álora se
+                # entra en la 436 por el extremo de la 430. La cola de la 436
+                # hacia la estación queda disponible en el grafo, fuera del eje.
+                join = "enlace-430-436"
+                point = enlace_los_prados(project(lines["044300120"]), project(lines["044360005"]))
+                self.names[join] = "Enlace de la 430 con la 436, Los Prados"
+                self.points[join] = point
+                if key == "044300120":
+                    if (a, b) != ("54405", "54412"):
+                        raise ValueError("Revisar la 430 desde Álora")
+                    section = replace(section, destination=join)
+                else:
+                    if (a, b) != ("54413", "54412"):
+                        raise ValueError("Revisar la 436 en Málaga")
+                    end = "extremo-436"
+                    self.names[end] = "Extremo de la referencia de la 436 en Málaga"
+                    self.points[end] = Point(path.coords[0])
+                    call = andenes_malaga(checked_path(records, "osm-malaga-436", base), path)
+                    section = replace(section, origin=end)
+                    via[key][a] = call
+                    via[key][join] = point
+                    self.issues.extend(
+                        [
+                            (
+                                "desde el origen de la 436 hasta las paradas",
+                                a,
+                                key,
+                                round(section.length * path.project(call, normalized=True)),
+                            ),
+                            (
+                                "de la unión de la 430 a Los Prados, lado de Fuengirola",
+                                b,
+                                key,
+                                section.length
+                                - round(section.length * path.project(point, normalized=True)),
+                            ),
+                        ]
+                    )
             if key == "045200010":
                 if (a, b) != ("37200", "B4005"):
                     raise ValueError("Se necesita revisar la salida de Ciudad Real")
