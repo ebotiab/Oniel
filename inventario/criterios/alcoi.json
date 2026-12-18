@@ -1,0 +1,44 @@
+{
+  "fuente": "https://ssl.renfe.com/ftransit/Fichero_CER_FOMENTO/fomento_transit.zip",
+  "consulta": "2026-12-18",
+  "licencia": "Renfe Viajeros. CC BY 4.0",
+  "huella_c2": "a3c68e10b67f1ce9b55b3dff6196d25f7bbe0aac11ae308746495c961de9c6cb",
+  "huella_regionales": "557056acfe29f3ae0d8b90e1c12294fcccc3ac4baf5970e641f8118adfec6514",
+  "calendario_c2": [
+    "2026-12-18",
+    "2027-01-16"
+  ],
+  "dias_comerciales": 600,
+  "numeros": [
+    "14410",
+    "14411",
+    "14412",
+    "14413",
+    "14414",
+    "14415",
+    "14416",
+    "14417",
+    "14418",
+    "14419",
+    "14420",
+    "14421",
+    "35410",
+    "35411",
+    "35412",
+    "35413",
+    "35414",
+    "35415",
+    "35416",
+    "35417",
+    "35418",
+    "35419",
+    "35420",
+    "35421"
+  ],
+  "variantes_por_dia": {
+    "fuera del calendario de la C2": 153,
+    "hasta un minuto de diferencia": 178,
+    "mismas horas en las paradas comunes": 270,
+    "parada 64210 solo en la C2": 358
+  }
+}

@@ -4112,5 +4112,13 @@
     "consulta": "2026-12-18T18:54:53+01:00",
     "sha256": "2a5230fdfe3a6efec1eec02ce8779195a2c1198e653280de9bbbc1f338832ab3",
     "licencia": "Solo consulta. No se redistribuye el documento."
+  },
+  "renfe-plan-alcoi-2025-03": {
+    "autor": "Renfe",
+    "uso": "El plan de transporte desde el 24 de marzo de 2025 relaciona los números 14410 a 14421 y 35410 a 35421 con las combinaciones de tren de Cercanías y autobús. Sus horas de 2025 no se trasladan a 2026. Para los calendarios con excepciones se cotejan las ediciones del horario nacional y la C2. La ficha de Alcoi de Adif confirma el 18 de diciembre de 2026 el reparto entre autobús y Cercanías.",
+    "origen": "https://www.renfe.com/content/dam/renfe/es/comunicacion/sala-de-prensa/avisos/pdf/horarios-bus-xativa-alcoi.pdf",
+    "consulta": "2026-12-18T19:32:08+01:00",
+    "sha256": "ee07535f36f8732fd7cadcd3ebb769c2a7a014f36e35121fc601e4929ce277c3",
+    "licencia": "Solo consulta. No se redistribuye el documento."
   }
 }

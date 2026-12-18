@@ -16,3 +16,4 @@ plan	eje	ámbito	de	a	referencia	servicio
 02030 02003 54400 55007 55020	468	MD	02030	02003	renfe-md-antequera-algeciras-2026-03	Acceso en ancho ibérico entre las dos estaciones de Antequera
 02003 55007 55018 55020	420	AV	54400	55020	renfe-madrid-algeciras-2026-04	Alvia desde Bobadilla hasta Algeciras
 02003 55007 55018 55020	428	AV	02003	54400	renfe-madrid-algeciras-2026-04	Enlace habitual entre Antequera-Santa Ana y Bobadilla. Los AVE a Málaga no usan el cambiador.
+64100 69008 69011	342	MD	64100	69011	renfe-plan-alcoi-2025-03	Regional de Xàtiva a Alcoi en los dos sentidos durante la renovación. El tramo de València a Xàtiva sigue en servicio para otros trenes.
