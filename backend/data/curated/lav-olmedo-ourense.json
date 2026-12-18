@@ -258,7 +258,7 @@
         "lat": 42.3506432393801
       },
       "reference_pk_km": 462.533,
-      "description": "En Ourense termina la línea de alta velocidad de Zamora y empieza la de Santiago de Compostela, por la que siguen los trenes de A Coruña y de Vigo. Hacia el este, la línea convencional remonta el Miño hasta Os Peares y continúa por el Sil hacia Monforte de Lemos."
+      "description": "En Ourense termina la línea de alta velocidad de Zamora y empieza la de Santiago de Compostela, por la que siguen los trenes de A Coruña y de Vigo. Hacia el este, la línea convencional remonta el Miño hasta Os Peares y continúa por el Sil hacia Monforte de Lemos. Hacia el oeste, la línea del Miño sigue hasta Guillarei por Ribadavia."
     }
   ],
   "attribute_sections": [
@@ -431,27 +431,6 @@
         [
           -6.626848,
           42.045763
-        ]
-      ]
-    },
-    {
-      "id": "conv-ourense-vigo",
-      "node_id": "ourense",
-      "name": "Línea convencional Ourense – Vigo",
-      "towards": "Ribadavia y Vigo",
-      "status": "no_cargada",
-      "sketch": [
-        [
-          -7.872551,
-          42.350692
-        ],
-        [
-          -8.139261,
-          42.2931
-        ],
-        [
-          -8.7146089,
-          42.2392656
         ]
       ]
     }

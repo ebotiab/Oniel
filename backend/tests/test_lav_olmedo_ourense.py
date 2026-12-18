@@ -163,7 +163,6 @@ def test_nodes_stations_and_what_hangs_from_them(line: BuiltNetwork) -> None:
     assert {c.id: c.node_id for c in line.spec.connections} == {
         "conv-zamora-medina-del-campo": "zamora",
         "conv-zamora-ourense": "zamora",
-        "conv-ourense-vigo": "ourense",
     }
 
 

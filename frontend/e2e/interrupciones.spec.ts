@@ -132,7 +132,7 @@ test.describe('Interrupciones del servicio', () => {
     await expect(page.getByTestId('interrupcion')).toHaveCount(0)
   })
 
-  test('en julio se muestran los cortes de Teruel, el Henares, el Jalón y Soria. Manzanares sigue abierta', async ({ page, isMobile }) => {
+  test('en julio se muestran los cortes de Teruel, el Henares, el Jalón, Soria y el Miño. Manzanares sigue abierta', async ({ page, isMobile }) => {
     await page.clock.setFixedTime(new Date('2026-07-27T12:00:00+02:00'))
     await abrirLineaConvencional(page)
     await expect(page.getByTestId('esquema-tramo-16')).not.toHaveAttribute('data-interrumpido')
@@ -146,14 +146,14 @@ test.describe('Interrupciones del servicio', () => {
       const cortes = data.features.filter((f) => f.properties?.interrumpido)
       return [...new Set(cortes.map((f) => String(f.properties?.oniel_id).split(':')[0]))]
     })
-    expect(lineas.sort()).toEqual(['guadalajara-casetas', 'madrid-guadalajara', 'torralba-soria', 'zaragoza-teruel-sagunt'])
+    expect(lineas.sort()).toEqual(['enlace-guillarei', 'guadalajara-casetas', 'guillarei-tui', 'madrid-guadalajara', 'ourense-vigo-guixar', 'torralba-soria', 'zaragoza-teruel-sagunt'])
     await page.goto(`/tramo/${TRAMO_CORTADO}`)
     await expect(page.getByTestId('detalle-tramo')).toBeVisible()
     await expect(page.getByTestId('interrupcion')).toHaveCount(0)
     await page.goto('/cobertura')
     const cortes = page.getByTestId('cobertura-interrupciones').getByTestId('interrupcion')
-    await expect(cortes).toHaveCount(4)
-    for (const tramo of ['Aguja de la CIM de Zaragoza – Sagunt', 'Guadalajara – Casetas', 'Madrid-Chamartín – Guadalajara', 'Aguja de Torralba – Soria']) {
+    await expect(cortes).toHaveCount(7)
+    for (const tramo of ['Aguja de la CIM de Zaragoza – Sagunt', 'Guadalajara – Casetas', 'Madrid-Chamartín – Guadalajara', 'Aguja de Torralba – Soria', 'Guillarei – Redondela', 'Aguja de Guillarei hacia Tui – Frontera de Tui', 'Aguja norte de Guillarei – Aguja de Guillarei hacia Tui']) {
       await expect(cortes.filter({ hasText: tramo })).toHaveCount(1)
     }
   })
@@ -189,7 +189,7 @@ test.describe('Interrupciones del servicio', () => {
     await expect(page.getByTestId('detalle-nodo').locator('.lista-simple .senal.roja')).toHaveCount(2)
     await page.goto('/cobertura')
     const cobertura = page.getByTestId('cobertura-interrupciones')
-    await expect(cobertura.getByTestId('interrupcion')).toHaveCount(8)
+    await expect(cobertura.getByTestId('interrupcion')).toHaveCount(11)
     await expect(cobertura).toContainText('Aguja de Torralba – Soria')
     await expect(cobertura).toContainText('Madrid-Chamartín – Guadalajara')
     await expect(cobertura).toContainText('Guadalajara – Casetas')
@@ -198,5 +198,8 @@ test.describe('Interrupciones del servicio', () => {
     await expect(cobertura).toContainText('Bifurcación La Sagra – Córdoba')
     await expect(cobertura).toContainText('Almuradiel-Viso del Marqués – Alcolea de Córdoba')
     await expect(cobertura).toContainText('Espelúy – Jaén')
+    await expect(cobertura).toContainText('Guillarei – Redondela')
+    await expect(cobertura).toContainText('Aguja de Guillarei hacia Tui – Frontera de Tui')
+    await expect(cobertura).toContainText('Aguja norte de Guillarei – Aguja de Guillarei hacia Tui')
   })
 })

@@ -172,6 +172,9 @@ SPECS = [
     DATA_DIR / "curated" / "monforte-ourense.json",
     DATA_DIR / "curated" / "monforte-lugo-coruna.json",
     DATA_DIR / "curated" / "betanzos-ferrol.json",
+    DATA_DIR / "curated" / "ourense-vigo-guixar.json",
+    DATA_DIR / "curated" / "guillarei-tui.json",
+    DATA_DIR / "curated" / "enlace-guillarei.json",
 ]
 SOURCES = DATA_DIR / "curated" / "sources.json"
 #: Fichero de horarios fijo de las pruebas: el del 8 de noviembre de 2026, por su nombre. Los

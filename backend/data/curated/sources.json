@@ -1112,6 +1112,32 @@
             "3585612026-11-09",
             "3585612026-12-07"
           ]
+        },
+        {
+          "source_id": "renfe-pat-mino-2026-04",
+          "road": [
+            "22308"
+          ],
+          "trip_ids": [
+            "0042012026-11-07",
+            "0042112026-11-07",
+            "0042212026-11-07",
+            "0042312026-11-07"
+          ]
+        },
+        {
+          "source_id": "renfe-pat-mino-2026-04",
+          "road": [
+            "22308",
+            "22300",
+            "22201"
+          ],
+          "trip_ids": [
+            "1260712026-11-07",
+            "1260812026-11-07",
+            "1261412026-11-07",
+            "1262312026-11-07"
+          ]
         }
       ]
     },
@@ -2190,6 +2216,32 @@
             "3585612026-11-11",
             "3585612026-12-07"
           ]
+        },
+        {
+          "source_id": "renfe-pat-mino-2026-04",
+          "road": [
+            "22308"
+          ],
+          "trip_ids": [
+            "0042012026-11-11",
+            "0042112026-11-11",
+            "0042212026-11-11",
+            "0042312026-11-11"
+          ]
+        },
+        {
+          "source_id": "renfe-pat-mino-2026-04",
+          "road": [
+            "22308",
+            "22300",
+            "22201"
+          ],
+          "trip_ids": [
+            "1260712026-11-11",
+            "1260812026-11-11",
+            "1261412026-11-11",
+            "1262312026-11-11"
+          ]
         }
       ]
     },
@@ -3258,6 +3310,32 @@
             "3585522026-11-16",
             "3585612026-11-16",
             "3585612026-12-07"
+          ]
+        },
+        {
+          "source_id": "renfe-pat-mino-2026-04",
+          "road": [
+            "22308"
+          ],
+          "trip_ids": [
+            "0042012026-11-16",
+            "0042112026-11-16",
+            "0042212026-11-16",
+            "0042312026-11-16"
+          ]
+        },
+        {
+          "source_id": "renfe-pat-mino-2026-04",
+          "road": [
+            "22308",
+            "22300",
+            "22201"
+          ],
+          "trip_ids": [
+            "1260712026-11-16",
+            "1260812026-11-16",
+            "1261412026-11-16",
+            "1262312026-11-16"
           ]
         }
       ]
@@ -14820,6 +14898,138 @@
       "coverage": "Aguja de salida de Betanzos-Infesta y vía hacia Ferrol.",
       "notes": "Contraste del cambio de sentido en Betanzos-Infesta. La relación recorre dos veces la vía 454457586 entre la aguja y la estación.",
       "file": "raw/osm/relation_2123393_ferrol_2026-12-18.json"
+    },
+    {
+      "id": "adif-dependencias-mino",
+      "name": "Dependencias de la línea del Miño y los accesos a Vigo y Tui",
+      "publisher": "© Administrador de infraestructuras ferroviarias",
+      "license": "© Administrador de infraestructuras ferroviarias. Cualquier uso con la mención de autoría indicada en la ficha",
+      "license_url": "https://www.arcgis.com/home/item.html?id=b181bd5b69bb40aca11892a6361c39f5",
+      "url": "https://www.arcgis.com/home/item.html?id=b181bd5b69bb40aca11892a6361c39f5",
+      "retrieved_on": "2026-12-16",
+      "coverage": "Estaciones, apeaderos y agujas de las líneas 810, 812, 814 y 816.",
+      "notes": "Selección de dependencias en servicio de la edición V68 de Adif, incluidas las agujas A2220 y A2240 del enlace de Guillarei. Se excluyen los cargaderos y los antiguos apeaderos fuera de servicio.",
+      "file": "raw/adif/dependencias_mino_2026-12-16.geojson"
+    },
+    {
+      "id": "osm-814-tui",
+      "name": "Línea 814 de Guillarei a la frontera de Tui",
+      "publisher": "Colaboradores de OpenStreetMap",
+      "license": "ODbL 1.0",
+      "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "url": "https://www.openstreetmap.org/relation/18360705",
+      "retrieved_on": "2026-12-18",
+      "coverage": "Línea de Tui y enlace de Guillarei.",
+      "notes": "Contraste de la vía de ancho ibérico y la línea de contacto en el lado español. No se extiende la tensión indicada a la vía portuguesa.",
+      "file": "raw/osm/relation_18360705_mino_2026-12-18.json"
+    },
+    {
+      "id": "osm-celta-vigo-porto",
+      "name": "Celta de Vigo-Guixar a Porto-Campanhã",
+      "publisher": "Colaboradores de OpenStreetMap",
+      "license": "ODbL 1.0",
+      "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "url": "https://www.openstreetmap.org/relation/15463939",
+      "retrieved_on": "2026-12-18",
+      "coverage": "Línea de Tui y enlace de Guillarei.",
+      "notes": "En el sentido de salida hacia Portugal se reconocen las vías de la 816 entre las dos agujas de Guillarei. La relación identifica el itinerario y no da fe de circulación en fechas de obras.",
+      "file": "raw/osm/relation_15463939_mino_2026-12-18.json"
+    },
+    {
+      "id": "osm-celta-porto-vigo",
+      "name": "Celta de Porto-Campanhã a Vigo-Guixar",
+      "publisher": "Colaboradores de OpenStreetMap",
+      "license": "ODbL 1.0",
+      "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "url": "https://www.openstreetmap.org/relation/9604871",
+      "retrieved_on": "2026-12-18",
+      "coverage": "Línea de Tui y enlace de Guillarei.",
+      "notes": "La relación recorre la 816 en sentido contrario. Las vías 143489525, 30641153, 30641157 y 1339503316 indican 85 km/h en el enlace de Guillarei.",
+      "file": "raw/osm/relation_9604871_mino_2026-12-18.json"
+    },
+    {
+      "id": "adif-tui-tension-2020",
+      "name": "Puesta en tensión entre Guillarei, Tui y la frontera portuguesa",
+      "publisher": "Adif",
+      "url": "https://www.adif.es/-/adif-efect%C3%BAa-la-puesta-en-tensi%C3%B3n-de-la-catenaria-del-tramo-guillarei-tui-frontera-portuguesa-de-la-l%C3%ADnea-f%C3%A9rrea-guillarei-valen%C3%A7a-do-minho",
+      "retrieved_on": "2026-12-18",
+      "license": "Consulta pública. © Adif",
+      "license_url": null,
+      "coverage": "Catenaria de la línea 814 en España.",
+      "notes": "Anuncio del 14 de julio de 2020 para la puesta en tensión del 27 de julio. No acredita el tipo de tracción de los trenes ni la disponibilidad actual de la instalación.",
+      "file": "raw/adif/consulta_mino_2026-12-18.json"
+    },
+    {
+      "id": "eixo-atlantico-mapa-2021",
+      "name": "Mapa ferroviario de Galicia",
+      "publisher": "Eixo Atlántico do Noroeste Peninsular",
+      "url": "https://www.eixoatlantico.com/images/publicaciones/mapa-ferroviario-de-galicia-es.pdf",
+      "retrieved_on": "2026-12-18",
+      "license": "Consulta pública. © Eixo Atlántico do Noroeste Peninsular",
+      "license_url": null,
+      "coverage": "Tensión de la catenaria española de la 814 y enlace directo de la 816.",
+      "notes": "La ficha de la 814 indica 3 kV en corriente continua. La descripción de la 816 confirma que el enlace evita invertir en Guillarei. Para el bloqueo actual se consulta el mapa 4 de Adif.",
+      "file": "raw/adif/consulta_mino_2026-12-18.json"
+    },
+    {
+      "id": "cp-celta-2026-04",
+      "name": "Transbordo por carretera del Celta en 2026 y 2027",
+      "publisher": "CP – Comboios de Portugal",
+      "url": "https://www.cp.pt/info/w/transbordo-celta-2026-2027",
+      "retrieved_on": "2026-12-18",
+      "license": "Consulta pública. © CP – Comboios de Portugal",
+      "license_url": null,
+      "coverage": "Plan de transporte alternativo entre Valença y Vigo-Guixar en ambos sentidos.",
+      "notes": "CP fija el periodo del 6 de abril de 2026 al 7 de abril de 2027. El aviso español parte del 7 de abril y prevé aproximadamente un año de obras. La fecha final es una previsión.",
+      "file": "raw/adif/consulta_mino_2026-12-18.json"
+    },
+    {
+      "id": "telice-guillarei-2024",
+      "name": "Instalaciones de seguridad de Guillarei y Tui",
+      "publisher": "Telice",
+      "url": "https://telice.com/telice-protagonista-mejora-ferroviaria-tramo-guillarei-tui/",
+      "retrieved_on": "2026-12-18",
+      "license": "Consulta pública. © Telice",
+      "license_url": null,
+      "coverage": "Señalización del tramo de Guillarei a Tui.",
+      "notes": "El instalador confirma la instalación de ASFA digital, los enclavamientos electrónicos y su incorporación al CTC de Ourense. No se extiende la confirmación de ASFA hasta el puente.",
+      "file": "raw/adif/consulta_mino_2026-12-18.json"
+    },
+    {
+      "id": "eixo-vigo-tui",
+      "name": "Segundo paquete de infraestructuras del Eixo Atlántico",
+      "publisher": "Eixo Atlántico do Noroeste Peninsular",
+      "url": "https://www.eixoatlantico.com/images/informes/secretaria_general/segundo-paquete-de-infraestruturas-del-eixo-atl%C3%A1ntico-1.pdf",
+      "retrieved_on": "2026-12-18",
+      "license": "Consulta pública. © Eixo Atlántico do Noroeste Peninsular",
+      "license_url": null,
+      "coverage": "Protección de los trenes entre Vigo y Tui.",
+      "notes": "La página 84 identifica ASFA entre Vigo y Tui. Para el bloqueo al sur de Tui se utiliza el mapa 4 de Adif, posterior a este estudio.",
+      "file": "raw/adif/consulta_mino_2026-12-18.json"
+    },
+    {
+      "id": "cp-celta-horario-2026-12",
+      "name": "Horario del Celta desde el 13 de diciembre de 2026",
+      "publisher": "CP – Comboios de Portugal",
+      "url": "https://www.cp.pt/info/documents/20117/595707/comboio-celta.pdf/781ca0c8-db46-cef9-e83d-013a3fe10e67?download=true&t=1797009366408&version=3.0",
+      "retrieved_on": "2026-12-18",
+      "license": "Consulta pública. © CP – Comboios de Portugal",
+      "license_url": null,
+      "coverage": "Porto-Campanhã – Valença – Vigo-Guixar en ambos sentidos.",
+      "notes": "Dos servicios diarios por sentido. Ni Tui ni Guillarei figuran como paradas. El aviso de transbordo de CP aclara que los viajeros cruzan la frontera en autobús durante las obras.",
+      "file": "raw/adif/consulta_mino_2026-12-18.json"
+    },
+    {
+      "id": "adif-rtc-noroeste-2027",
+      "name": "Restricciones temporales de capacidad en la red de Adif de 2027",
+      "publisher": "Adif",
+      "url": "https://www.adif.es/documents/d/adif/20261125_adif_2027_rtc",
+      "retrieved_on": "2026-12-18",
+      "license": "Consulta pública. © Adif",
+      "license_url": null,
+      "coverage": "Área territorial noroeste. Redondela, Guillarei, bifurcación de Chapela y Vigo-Guixar.",
+      "notes": "Declaración sobre la Red 2027, versión 0 de 26 de noviembre de 2026, páginas 23 y 24. Obras y restricciones previstas. La oferta de trenes se contrasta con el horario de Renfe.",
+      "file": "raw/adif/consulta_mino_2026-12-18.json"
     }
   ]
 }

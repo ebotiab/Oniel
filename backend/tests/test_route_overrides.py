@@ -890,6 +890,9 @@ def test_validate_reports_the_rules_and_no_problems() -> None:
         "monforte-ourense.json": {},
         "monforte-lugo-coruna.json": {},
         "betanzos-ferrol.json": {},
+        "ourense-vigo-guixar.json": {},
+        "guillarei-tui.json": {},
+        "enlace-guillarei.json": {},
         "enlace-cambiador-burgos.json": {
             "cambiador-burgos-valladolid": 93,
             "cambiador-burgos-palencia": 6,

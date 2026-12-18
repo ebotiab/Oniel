@@ -14,7 +14,7 @@
     "opened_on": "2015-03-29",
     "reference_length_km": 155.6,
     "status": "disponible",
-    "description": "Es el Eje Atlántico: une A Coruña, Santiago de Compostela, Vilagarcía de Arousa, Pontevedra y Vigo, cuatro de las siete ciudades mayores de Galicia, y es la línea con más viajeros de la comunidad.\n\nAdif la llama de alta velocidad, pero es distinta de las demás: su velocidad máxima es de 200 km/h y la comparten los trenes de Madrid con los regionales que paran en los pueblos. Es de vía doble y de ancho ibérico, el de la red convencional.\n\nNo es una línea nueva de un extremo a otro, sino la línea antigua rehecha por partes entre 2003 y 2015, con variantes que acortan el recorrido. Las dos mayores son el paso de la ría de Arousa por el viaducto del Ulla, entre Padrón y Vilagarcía, y la llegada a Vigo por un túnel hasta la estación de Urzáiz. En esos dos trechos la vía antigua sigue en servicio para los trenes regionales: la de Padrón, Pontecesures y Catoira, y la de Redondela a la otra estación de Vigo, Vigo-Guixar. Ninguna de las dos está cargada.\n\nEn Santiago se junta con la línea de Ourense, por la que llegan los trenes de Madrid. Unos siguen hacia A Coruña y otros hacia Vigo.\n\nLa recorren los trenes regionales de A Coruña a Vigo, los Avant de A Coruña a Ourense y los trenes de Madrid a A Coruña y a Vigo.",
+    "description": "Es el Eje Atlántico: une A Coruña, Santiago de Compostela, Vilagarcía de Arousa, Pontevedra y Vigo, cuatro de las siete ciudades mayores de Galicia, y es la línea con más viajeros de la comunidad.\n\nAdif la llama de alta velocidad, pero es distinta de las demás: su velocidad máxima es de 200 km/h y la comparten los trenes de Madrid con los regionales que paran en los pueblos. Es de vía doble y de ancho ibérico, el de la red convencional.\n\nNo es una línea nueva de un extremo a otro, sino la línea antigua rehecha por partes entre 2003 y 2015, con variantes que acortan el recorrido. Las dos mayores son el paso de la ría de Arousa por el viaducto del Ulla, entre Padrón y Vilagarcía, y la llegada a Vigo por un túnel hasta la estación de Urzáiz. En esos dos trechos la vía antigua sigue en servicio para los trenes regionales: la de Padrón, Pontecesures y Catoira, y la de Redondela a la otra estación de Vigo, Vigo-Guixar. El mapa recoge el acceso de Redondela a Vigo-Guixar. Quedan pendientes la vía por Padrón y el tramo de Arcade a Redondela por Cesantes.\n\nEn Santiago se junta con la línea de Ourense, por la que llegan los trenes de Madrid. Unos siguen hacia A Coruña y otros hacia Vigo.\n\nLa recorren los trenes regionales de A Coruña a Vigo, los Avant de A Coruña a Ourense y los trenes de Madrid a A Coruña y a Vigo.",
     "geometry_source": {
       "source_id": "osm-relation-1941090",
       "parts": [
@@ -321,10 +321,10 @@
       ]
     },
     {
-      "id": "conv-arcade-vigo-guixar",
+      "id": "conv-arcade-redondela",
       "node_id": "arcade",
-      "name": "Vía antigua por Redondela a Vigo-Guixar",
-      "towards": "Redondela, Vigo-Guixar y Portugal",
+      "name": "Vía antigua de Arcade a Redondela",
+      "towards": "Cesantes y Redondela",
       "status": "no_cargada",
       "sketch": [
         [
@@ -336,14 +336,12 @@
           42.310205
         ],
         [
-          -8.619422,
-          42.286025
-        ],
-        [
-          -8.712074,
-          42.23926
+          -8.61942561115803,
+          42.2860241739863
         ]
-      ]
+      ],
+      "to_node_id": "redondela",
+      "towards_back": "Cesantes y Arcade"
     }
   ],
   "stop_mappings": {

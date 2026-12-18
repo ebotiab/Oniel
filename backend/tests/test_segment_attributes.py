@@ -235,6 +235,9 @@ def test_validate_reports_coverage_and_unregistered_sources(tmp_path: Path) -> N
             "monforte-ourense": 7,
             "monforte-lugo-coruna": 29,
             "betanzos-ferrol": 10,
+            "ourense-vigo-guixar": 20,
+            "guillarei-tui": 3,
+            "enlace-guillarei": 1,
             "guadalajara-casetas": 35,
             "madrid-guadalajara": 6,
             "enlace-cambiador-zaragoza": 2,
@@ -276,6 +279,9 @@ def test_validate_reports_coverage_and_unregistered_sources(tmp_path: Path) -> N
             "monforte-ourense": 7,
             "monforte-lugo-coruna": 29,
             "betanzos-ferrol": 10,
+            "ourense-vigo-guixar": 20,
+            "guillarei-tui": 3,
+            "enlace-guillarei": 1,
             "guadalajara-casetas": 35,
             "madrid-guadalajara": 6,
             "zaragoza-teruel-sagunt": 40,
@@ -316,6 +322,9 @@ def test_validate_reports_coverage_and_unregistered_sources(tmp_path: Path) -> N
             "monforte-ourense": 7,
             "monforte-lugo-coruna": 29,
             "betanzos-ferrol": 10,
+            "ourense-vigo-guixar": 20,
+            "guillarei-tui": 3,
+            "enlace-guillarei": 1,
             "guadalajara-casetas": 35,
             "madrid-guadalajara": 6,
             "lleida-valls-sant-vicenc": 18,
@@ -449,6 +458,30 @@ def test_every_segment_of_every_loaded_line_has_its_signalling_with_source_and_d
                             "bloqueo": "bau" if segment.tracks == 1 else "bab",
                             "mando": "ctc",
                         }[attribute]
+                    )
+                    continue
+                if net.spec.line.id in {"ourense-vigo-guixar", "guillarei-tui", "enlace-guillarei"}:
+                    assert value.checked_on == dt.date(2026, 12, 18)
+                    source_id = DR
+                    protection = "asfa"
+                    block = "bau" if segment.tracks == 1 else "bab"
+                    control = "ctc"
+                    if net.spec.line.id == "guillarei-tui":
+                        if segment.from_node.spec.id == "tui":
+                            protection = "sin_dato_publicado"
+                            block = "blau"
+                        elif attribute == "proteccion_tren":
+                            source_id = "telice-guillarei-2024"
+                    elif net.spec.line.id == "enlace-guillarei":
+                        if attribute == "proteccion_tren":
+                            source_id = "eixo-vigo-tui"
+                        block = control = "sin_dato_publicado"
+                    assert value.source_id == source_id
+                    assert (
+                        value.value
+                        == {"proteccion_tren": protection, "bloqueo": block, "mando": control}[
+                            attribute
+                        ]
                     )
                     continue
                 if net.spec.line.id in {"monforte-lugo-coruna", "betanzos-ferrol"}:

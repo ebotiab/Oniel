@@ -1,0 +1,1 @@
+{"node": {"id": "louredo-valos", "name": "Louredo-Valos", "kind": "estacion", "rank": "principal", "lon": -8.59689, "lat": 42.234403, "adif_code": "22202", "description": null, "details": {}, "line_id": "ourense-vigo-guixar", "km": 113.318, "reference_pk_km": null, "seq": 18}, "date": "2026-12-18", "calls": [], "destinations": []}
