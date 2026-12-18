@@ -134,6 +134,7 @@ class Settings(BaseSettings):
         "santander-bilbao-concordia",
         "asuncion-aranguren",
         "xativa-alcoi",
+        "bobadilla-ronda-algeciras",
         "ourense-vigo-guixar",
         "guillarei-tui",
         "enlace-guillarei",

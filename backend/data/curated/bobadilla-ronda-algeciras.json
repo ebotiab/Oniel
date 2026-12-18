@@ -1,0 +1,371 @@
+{
+  "line": {
+    "id": "bobadilla-ronda-algeciras",
+    "name": "Línea convencional Bobadilla – Ronda – Algeciras",
+    "short_name": "420",
+    "sort_order": 126,
+    "zone": "andalucia",
+    "mode": "ferrocarril",
+    "infrastructure_manager": "adif",
+    "gauge_mm": 1668,
+    "max_speed_kmh": null,
+    "tracks": 1,
+    "reference_length_km": 176.538,
+    "status": "disponible",
+    "verification_source_id": "adif-tramos-v68",
+    "description": "La línea sale de Bobadilla hacia Campillos y Almargen. Desde Setenil baja hacia Ronda. A la salida de Ronda la vía vuelve hacia el norte hasta Arriate, donde gira al suroeste. Sigue el valle del Guadiaro por Benaoján, Jimera de Líbar y Cortes de la Frontera. En la provincia de Cádiz pasa por Jimena de la Frontera y se acerca a la bahía de Algeciras por San Roque y Los Barrios.\n\nLas obras interrumpen el servicio de viajeros. Renfe cubre en autobús el recorrido regional entre Antequera AV y Algeciras. Los viajeros de Madrid cambian entre tren y autobús en Antequera-Santa Ana para ir a Ronda y en Málaga para ir a San Roque o Algeciras.",
+    "geometry_source": {
+      "source_id": "adif-tramos-v68",
+      "parts": [
+        {
+          "adif_sections": [
+            "044200020",
+            "044200030",
+            "044200040",
+            "044200050",
+            "044200060"
+          ],
+          "source_id": "adif-tramos-v68",
+          "file": "raw/adif/tramos_2026-12-16.geojson.gz",
+          "trim": false,
+          "from": [
+            -4.7280038,
+            37.0376876
+          ],
+          "to": [
+            -5.449198,
+            36.1265267
+          ]
+        }
+      ]
+    },
+    "pk_origin_km": 0
+  },
+  "operators": [
+    {
+      "id": "adif",
+      "name": "Adif / Adif Alta Velocidad",
+      "role": "administrador_infraestructura",
+      "source_id": "adif-mapa-red"
+    },
+    {
+      "id": "renfe",
+      "name": "Renfe Viajeros",
+      "role": "operador",
+      "source_id": "renfe-gtfs-av-ld-md"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "bobadilla",
+      "name": "Bobadilla",
+      "kind": "estacion",
+      "position": {
+        "lon": -4.72774821090879,
+        "lat": 37.0375586885324
+      },
+      "shared": true,
+      "anchor_geometry": true
+    },
+    {
+      "id": "campillos",
+      "name": "Campillos",
+      "kind": "estacion",
+      "adif_code": "55001",
+      "source_id": "adif-dependencias-bobadilla-ronda-algeciras",
+      "position": {
+        "lon": -4.86351165250712,
+        "lat": 37.0321883086903
+      }
+    },
+    {
+      "id": "almargen-canete-la-real",
+      "name": "Almargen-Cañete la Real",
+      "kind": "estacion",
+      "adif_code": "55003",
+      "source_id": "adif-dependencias-bobadilla-ronda-algeciras",
+      "position": {
+        "lon": -5.02010932811717,
+        "lat": 37.0010242568699
+      },
+      "description": "La estación de Almargen-Cañete la Real queda entre Campillos y Setenil. Desde aquí la vía cambia de dirección hacia la serranía de Ronda."
+    },
+    {
+      "id": "setenil",
+      "name": "Setenil",
+      "kind": "estacion",
+      "adif_code": "55005",
+      "source_id": "adif-dependencias-bobadilla-ronda-algeciras",
+      "position": {
+        "lon": -5.12111402228989,
+        "lat": 36.8624474515066
+      }
+    },
+    {
+      "id": "ronda",
+      "name": "Ronda",
+      "kind": "estacion",
+      "adif_code": "55007",
+      "source_id": "adif-dependencias-bobadilla-ronda-algeciras",
+      "position": {
+        "lon": -5.16195843632561,
+        "lat": 36.7484192301692
+      },
+      "description": "Ronda queda entre Setenil y Arriate. Desde la estación, los trenes hacia Algeciras salen en dirección norte antes de bajar al valle del Guadiaro. Aquí cambia el sistema de bloqueo de la línea."
+    },
+    {
+      "id": "arriate",
+      "name": "Arriate",
+      "kind": "estacion",
+      "adif_code": "55008",
+      "source_id": "adif-dependencias-bobadilla-ronda-algeciras",
+      "position": {
+        "lon": -5.14018835639608,
+        "lat": 36.7910613209097
+      },
+      "description": "Aunque Arriate queda al norte de Ronda, al viajar desde Bobadilla se pasa primero por Ronda y después por Arriate."
+    },
+    {
+      "id": "benaojan-montejaque",
+      "name": "Benaoján-Montejaque",
+      "kind": "estacion",
+      "adif_code": "55010",
+      "source_id": "adif-dependencias-bobadilla-ronda-algeciras",
+      "position": {
+        "lon": -5.24640150105862,
+        "lat": 36.7137657440758
+      }
+    },
+    {
+      "id": "jimera-de-libar",
+      "name": "Jimera de Líbar",
+      "kind": "estacion",
+      "adif_code": "55011",
+      "source_id": "adif-dependencias-bobadilla-ronda-algeciras",
+      "position": {
+        "lon": -5.28149924615756,
+        "lat": 36.6607306818909
+      }
+    },
+    {
+      "id": "cortes-de-la-frontera",
+      "name": "Cortes de la Frontera",
+      "kind": "estacion",
+      "adif_code": "55012",
+      "source_id": "adif-dependencias-bobadilla-ronda-algeciras",
+      "position": {
+        "lon": -5.33280122190367,
+        "lat": 36.5973703102506
+      }
+    },
+    {
+      "id": "gaucin",
+      "name": "Gaucín",
+      "kind": "estacion",
+      "adif_code": "55013",
+      "source_id": "adif-dependencias-bobadilla-ronda-algeciras",
+      "position": {
+        "lon": -5.38686916449091,
+        "lat": 36.5403639516137
+      },
+      "description": "Entre Cortes de la Frontera y San Pablo, la vía pasa por la estación de Gaucín, a orillas del Guadiaro."
+    },
+    {
+      "id": "san-pablo",
+      "name": "San Pablo",
+      "kind": "estacion",
+      "adif_code": "55014",
+      "source_id": "adif-dependencias-bobadilla-ronda-algeciras",
+      "position": {
+        "lon": -5.41899993893302,
+        "lat": 36.46792556018
+      }
+    },
+    {
+      "id": "jimena-de-la-frontera",
+      "name": "Jimena de la Frontera",
+      "kind": "estacion",
+      "adif_code": "55015",
+      "source_id": "adif-dependencias-bobadilla-ronda-algeciras",
+      "position": {
+        "lon": -5.43427161128744,
+        "lat": 36.4242941084425
+      }
+    },
+    {
+      "id": "almoraima",
+      "name": "Almoraima",
+      "kind": "estacion",
+      "adif_code": "55017",
+      "source_id": "adif-dependencias-bobadilla-ronda-algeciras",
+      "position": {
+        "lon": -5.43010071183032,
+        "lat": 36.2767345967462
+      }
+    },
+    {
+      "id": "san-roque-la-linea",
+      "name": "San Roque-La Línea",
+      "kind": "estacion",
+      "adif_code": "55018",
+      "source_id": "adif-dependencias-bobadilla-ronda-algeciras",
+      "position": {
+        "lon": -5.4319614244668,
+        "lat": 36.2136100554238
+      },
+      "description": "San Roque-La Línea es el extremo sur del corte de vía por las obras entre Bobadilla y San Roque. El servicio alternativo de viajeros llega hasta Algeciras."
+    },
+    {
+      "id": "los-barrios",
+      "name": "Los Barrios",
+      "kind": "estacion",
+      "adif_code": "55019",
+      "source_id": "adif-dependencias-bobadilla-ronda-algeciras",
+      "position": {
+        "lon": -5.46078235692753,
+        "lat": 36.1738779283627
+      }
+    },
+    {
+      "id": "algeciras",
+      "name": "Algeciras",
+      "kind": "estacion",
+      "adif_code": "55020",
+      "source_id": "adif-dependencias-bobadilla-ronda-algeciras",
+      "position": {
+        "lon": -5.44896892607038,
+        "lat": 36.1264519370657
+      },
+      "description": "Los trenes de viajeros de la línea de Bobadilla por Ronda terminan en Algeciras. Durante las obras, el viaje regional hasta Antequera AV se hace en autobús."
+    }
+  ],
+  "connections": [],
+  "attribute_sections": [
+    {
+      "attribute": "gauge",
+      "from_node": "bobadilla",
+      "to_node": "algeciras",
+      "value": "iberico",
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-18",
+      "note": "Ancho ibérico en los cinco tramos de la línea 420 entre Bobadilla y Algeciras."
+    },
+    {
+      "attribute": "tracks",
+      "from_node": "bobadilla",
+      "to_node": "algeciras",
+      "value": 1,
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-18",
+      "note": "Vía única en los cinco tramos."
+    },
+    {
+      "attribute": "electrification",
+      "from_node": "bobadilla",
+      "to_node": "algeciras",
+      "value": "Sin electrificar",
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-18",
+      "note": "Sin catenaria en servicio entre Bobadilla y Algeciras."
+    },
+    {
+      "attribute": "proteccion_tren",
+      "from_node": "bobadilla",
+      "to_node": "algeciras",
+      "value": "asfa",
+      "source_id": "transportes-equipamiento-420",
+      "checked_on": "2026-12-18",
+      "note": "La memoria del Ministerio recoge ASFA en la descripción de la línea existente."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "bobadilla",
+      "to_node": "ronda",
+      "value": "bt",
+      "source_id": "adif-bloqueo-bobadilla-ronda",
+      "checked_on": "2026-12-18",
+      "note": "Bloqueo telefónico hasta Ronda. Adif sitúa el bloqueo automático en fase de instalación."
+    },
+    {
+      "attribute": "mando",
+      "from_node": "bobadilla",
+      "to_node": "ronda",
+      "value": "sin_ctc",
+      "source_id": "adif-bloqueo-bobadilla-ronda",
+      "checked_on": "2026-12-18",
+      "note": "El control centralizado corresponde al nuevo bloqueo, todavía en obras."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "ronda",
+      "to_node": "algeciras",
+      "value": "bau",
+      "source_id": "transportes-equipamiento-420",
+      "checked_on": "2026-12-18",
+      "note": "Bloqueo automático en vía única de Ronda a Algeciras."
+    },
+    {
+      "attribute": "mando",
+      "from_node": "ronda",
+      "to_node": "algeciras",
+      "value": "ctc",
+      "source_id": "transportes-equipamiento-420",
+      "checked_on": "2026-12-18",
+      "note": "Control de tráfico centralizado desde Ronda hasta Algeciras."
+    }
+  ],
+  "corridor_filter": {
+    "description": "Servicios de la línea 420 con dos o más paradas entre Bobadilla y Algeciras. Se excluyen los autobuses de Media Distancia y los billetes que enlazan con ellos durante las obras.",
+    "min_node_stops": 2
+  },
+  "stop_mappings": {
+    "54400": {
+      "node": "bobadilla"
+    },
+    "55001": {
+      "node": "campillos"
+    },
+    "55003": {
+      "node": "almargen-canete-la-real"
+    },
+    "55005": {
+      "node": "setenil"
+    },
+    "55007": {
+      "node": "ronda"
+    },
+    "55008": {
+      "node": "arriate"
+    },
+    "55010": {
+      "node": "benaojan-montejaque"
+    },
+    "55011": {
+      "node": "jimera-de-libar"
+    },
+    "55012": {
+      "node": "cortes-de-la-frontera"
+    },
+    "55013": {
+      "node": "gaucin"
+    },
+    "55014": {
+      "node": "san-pablo"
+    },
+    "55015": {
+      "node": "jimena-de-la-frontera"
+    },
+    "55017": {
+      "node": "almoraima"
+    },
+    "55018": {
+      "node": "san-roque-la-linea"
+    },
+    "55019": {
+      "node": "los-barrios"
+    },
+    "55020": {
+      "node": "algeciras"
+    }
+  }
+}

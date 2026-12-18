@@ -101,7 +101,10 @@ test('el último viernes con los cuatro horarios conserva los trenes de Ouigo en
   const dia = await respuesta.json() as SegmentServicesOut
   expect(dia.date).toBe('2026-12-11')
   expect(dia.missing_operator_ids ?? []).toEqual([])
-  expect(dia.passes).toHaveLength(132)
+  expect(dia.passes).toHaveLength(130)
+  // Los billetes de Algeciras comparten el tramo con estos dos AVE.
+  const oferta = dia.passes.map((p) => p.service.train_number)
+  expect(oferta.filter((n) => ['02082', '02193', '09331', '09366'].includes(n)).sort()).toEqual(['02082', '02193'])
   const ouigo = dia.passes.filter((p) => p.service.operator_id === 'ouigo')
   expect(ouigo).toHaveLength(12)
   expect(ouigo[0]?.service.train_number).toBe('6476')
@@ -117,8 +120,8 @@ test('el último viernes con los cuatro horarios conserva los trenes de Ouigo en
   expect(await (await peticion).json()).toEqual(dia)
   const asa = page.getByRole('button', { name: 'Ampliar el panel' })
   if (await asa.isVisible()) await asa.click()
-  await expect(page.getByTestId('tramo-operadores')).toHaveText('Renfe Viajeros 92 · Iryo 28 · Ouigo España 12')
-  await expect(page.getByTestId('lista-servicios').getByRole('heading')).toHaveText(['Renfe Viajeros · 92', 'Iryo · 28', 'Ouigo España · 12'])
+  await expect(page.getByTestId('tramo-operadores')).toHaveText('Renfe Viajeros 90 · Iryo 28 · Ouigo España 12')
+  await expect(page.getByTestId('lista-servicios').getByRole('heading')).toHaveText(['Renfe Viajeros · 90', 'Iryo · 28', 'Ouigo España · 12'])
   await expect(page.getByTestId('trenes-ouigo').locator('li')).toHaveCount(12)
   await expect(page.getByTestId('trenes-ouigo').locator('li').first()).toContainText('Ouigo 6476')
   await expect(page.getByTestId('trenes-ouigo')).toContainText('Madrid-Puerta de Atocha → Málaga-María Zambrano')

@@ -248,7 +248,7 @@ async def test_a_new_file_keeps_the_previous_dataset(
     # alta velocidad
     assert (
         await _count(conn, "services", FEED_DATASET_ID)
-        == 607
+        == 601
         + 22
         + 15
         + 37
@@ -296,7 +296,7 @@ async def test_a_new_file_keeps_the_previous_dataset(
     )
     assert (
         await _count(conn, "services", NEWER_ID)
-        == 606
+        == 600
         + 22
         + 15
         + 37
@@ -344,8 +344,8 @@ async def test_a_new_file_keeps_the_previous_dataset(
     )
     # (los 267 de la convencional son los de los trenes de la línea de Extremadura entre
     # Madrid-Atocha Cercanías y la bifurcación Planetario)
-    passes = (4295 + 121) + (1165 + 267 + 414) + (66 + 372) + (62 + 6) + (478 + 516)
-    passes += (1250 + 68) + 498  # las dos líneas de alta velocidad a Málaga y a Granada
+    passes = (4241 + 121) + (1143 + 267 + 414) + (60 + 372) + (62 + 6) + (478 + 516)
+    passes += (1226 + 68) + 498  # las dos líneas de alta velocidad a Málaga y a Granada
     # la alta velocidad de Barcelona, todos estimados: 7.148 en la línea y 97 y 224 en los
     # baipases de Zaragoza y de Lleida. Serían 7.984 si el tren que no para figuraba por la
     # estación: el que rodea Zaragoza deja tres tramos y gana uno; el que rodea Lleida, dos y uno
@@ -836,7 +836,7 @@ async def test_importing_the_same_file_again_duplicates_nothing(
     # 409 del final, los de las cuatro líneas de Extremadura
     assert (
         await _count(conn, "services", NEWER_ID)
-        == 643
+        == 637
         + 37
         + 555
         + 8
@@ -880,7 +880,7 @@ async def test_importing_the_same_file_again_duplicates_nothing(
         + 8  # seis de Santander y dos de León en la 780
         + 1  # de Ourense a Guillarei
     )
-    assert await conn.fetchval("SELECT count(*) FROM services") == 644 + 643 + 2 * (
+    assert await conn.fetchval("SELECT count(*) FROM services") == 638 + 637 + 2 * (
         37
         + 555
         + 8
@@ -967,7 +967,7 @@ async def test_import_all_takes_several_files_and_drops_undeclared_datasets(
     assert [g["dataset"]["id"] for g in result["gtfs"]] == [FEED_DATASET_ID, NEWER_ID]
     # los 409 del final son los de las cuatro líneas de Extremadura que no estaban en otra
     assert [g["trips_imported"] for g in result["gtfs"]] == [
-        644
+        638
         + 37
         + 555
         + 8
@@ -1010,7 +1010,7 @@ async def test_import_all_takes_several_files_and_drops_undeclared_datasets(
         + 10  # seis viajes de Llanes y cuatro de Santander en la 770
         + 8  # seis de Santander y dos de León en la 780
         + 1,  # de Ourense a Guillarei
-        643
+        637
         + 37
         + 555
         + 8
@@ -1093,7 +1093,7 @@ async def test_import_all_takes_several_files_and_drops_undeclared_datasets(
     result = await run(both[:1], tmp_path)
     assert result["datasets_removed"] == [NEWER_ID]
     assert await conn.fetchval("SELECT count(*) FROM services") == (
-        644
+        638
         + 37
         + 555
         + 8

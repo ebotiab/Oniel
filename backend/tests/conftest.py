@@ -180,6 +180,7 @@ SPECS = [
     DATA_DIR / "curated" / "santander-bilbao-concordia.json",
     DATA_DIR / "curated" / "asuncion-aranguren.json",
     DATA_DIR / "curated" / "xativa-alcoi.json",
+    DATA_DIR / "curated" / "bobadilla-ronda-algeciras.json",
     DATA_DIR / "curated" / "ourense-vigo-guixar.json",
     DATA_DIR / "curated" / "guillarei-tui.json",
     DATA_DIR / "curated" / "enlace-guillarei.json",
