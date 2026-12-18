@@ -451,6 +451,25 @@ class Infraestructura(unittest.TestCase):
         self.assertEqual(sum(i.length for i in parts), 3780)
         self.assertTrue(any(i.a == "aguja-184" and i.b == "B1507" for i in parts))
 
+    def test_la_800_por_lugo_cuenta_solo_una_vez_los_trenes_de_ferrol_desde_betanzos(self):
+        linea = self.axes["800"]
+        partes = [s.part for s in linea.cut("20300", "31412")]
+        self.assertEqual([v.section.key for v in partes], [f"068000{i}0" for i in range(13, 22)])
+        self.assertEqual(
+            [v.length for v in partes], [35057, 34538, 4062, 37217, 51210, 20338, 400, 2800, 2186]
+        )
+        self.assertEqual(sum(v.length for v in partes), 187808)
+        self.assertEqual([s.part for s in linea.cut("20400", "31412")], partes[-4:])
+        self.assertEqual(partes[-4].a, "20400")
+        self.assertEqual(partes[-1].b, "31412")
+        self.assertEqual(sum(v.length for v in partes[-4:]), 25724)
+        for code, section, metres in [("800", "068000210", 114), ("822", "068220150", 115)]:
+            tramos = [v for v in self.network.parts.values() if v.section.key == section]
+            self.assertEqual(len(tramos), 2)
+            a, b = sorted(tramos, key=lambda v: v.start)
+            self.assertEqual((a.b, b.a, b.b, b.length), ("31412", "31412", f"fondo-{code}", metres))
+            self.assertEqual(a.length + b.length, a.section.length)
+
     def test_el_sil_cambia_de_linea_en_monforte_sin_solapar_tramos(self):
         p = [s.part for s in self.axes["800"].cut("20200", "20300")]
         o = [s.part for s in self.axes["810"].cut("20300", "22100")]

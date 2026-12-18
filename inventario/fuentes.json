@@ -3811,5 +3811,44 @@
     "sha256": "9175fa217d2ba27ed8d7863501f9b8289b3dfbb1a63ab919ed970e4b55c4476b",
     "archivo": "originales/osm-810-sil_2026-12-17.json.gz",
     "sha256_gz": "783a9b84e76aedf6cb1f2e9c7b700ecd46789258cbcccd50f459bd3cb63cfa93"
+  },
+  "osm-800-lugo": {
+    "autor": "© OpenStreetMap contributors",
+    "licencia": "ODbL 1.0",
+    "condiciones": "https://www.openstreetmap.org/copyright",
+    "ficha": "https://www.openstreetmap.org/relation/2123392/history",
+    "uso": "Monforte de Lemos, túnel nuevo de Oural y prolongación de la variante de A Pobra de San Xiao hasta Lugo. Se conserva el extracto sin datos de las cuentas.",
+    "origen": "https://api.openstreetmap.org/api/0.6/relation/2123392/full.json",
+    "consulta": "2026-12-17T23:41:29+01:00",
+    "sha256_descarga": "442af2241453262f818c0b262ac395d28cc5bd2a6b7e0bd31a2cfdc92dc8f6d6",
+    "sha256": "70aa1e677d94e23670888dbf0ff013208a48ab1f31c6525c9a7cd205e0e9c8b8",
+    "archivo": "originales/osm-800-lugo_2026-12-17.json.gz",
+    "sha256_gz": "a541744efe261bfd12ee6d8ed33794a5dfcb5f0352176e40daf131a74d91d091"
+  },
+  "osm-800-lugo-vuelta": {
+    "autor": "© OpenStreetMap contributors",
+    "licencia": "ODbL 1.0",
+    "condiciones": "https://www.openstreetmap.org/copyright",
+    "ficha": "https://www.openstreetmap.org/relation/6721399/history",
+    "uso": "Contraste de las vías de la línea 800 en sentido contrario por Betanzos-Infesta y Sarria. Se conserva el extracto sin datos de las cuentas. Para el tramo de la variante y el túnel da Torrente se verifica la vía principal entre dos empalmes con V68. Adif documenta la entrada en servicio el 28 de abril de 2026 en https://www.adif.es/w/adif-pone-explotacion-prolongacion-variante-pobra-san-xiao-tramo-monforte-lemos-lugo.",
+    "origen": "https://api.openstreetmap.org/api/0.6/relation/6721399/full.json",
+    "consulta": "2026-12-17T23:41:29+01:00",
+    "sha256_descarga": "98f7027aa3acd871efaf83a52a35c53d0b67a71a80f1d475af4794739079487a",
+    "sha256": "0c02637f4970adf8145d642f1226978073dad72cb49195c528edddadb0265697",
+    "archivo": "originales/osm-800-lugo-vuelta_2026-12-17.json.gz",
+    "sha256_gz": "774fddb68cc71d359e0a742b8e4fc5ab353ea385740b8ad726687b4271cf7f22"
+  },
+  "osm-coruna": {
+    "autor": "© OpenStreetMap contributors",
+    "licencia": "ODbL 1.0",
+    "condiciones": "https://www.openstreetmap.org/copyright",
+    "ficha": "https://www.openstreetmap.org/way/158959884/history",
+    "uso": "Topera de las vías 2 y 3 de la 800 y de la vía 6 de la 822 en A Coruña. Extracto de las tres vías y sus nodos sin datos de las cuentas.",
+    "origen": "https://api.openstreetmap.org/api/0.6/map.json?bbox=-8.4145,43.3491,-8.4090,43.3531",
+    "consulta": "2026-12-18T00:39:06+01:00",
+    "sha256_descarga": "31dd0ab8ad4cb27144d60ff50e4e250671878a00f893e6829644abf6bd52f357",
+    "sha256": "58c4c9e1f3eb270b481826e2f092d781efb201b2ef5c7afbd7df3d17ad5be73a",
+    "archivo": "originales/osm-coruna_2026-12-18.json.gz",
+    "sha256_gz": "fb29cbd04e5f9953dad18400a45ba9df5e3acb6c7e72633ffdf9995f106125cf"
   }
 }

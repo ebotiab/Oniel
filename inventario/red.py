@@ -25,6 +25,7 @@ from accesos import cadiz_stop, city_stop
 from cerrato import BURGOS, RAMAL, SOTO, approach
 from horarios import ROOT, rows
 from leon import VILECHA, junctions
+from lugo import coruna, pobra
 from pertus import perthus
 from portbou import approaches, metres
 from sagrera import alignment, girona, replace_lateral
@@ -271,6 +272,8 @@ class Network:
                 self.points[a]
             ):
                 path = path.reverse()
+            if key == "068000140":
+                path = pobra(checked_path(records, "osm-800-lugo-vuelta", base), path, TO_GRID)
             for place, point in [
                 (a, Point(path.coords[0])),
                 (b, Point(path.coords[-1])),
@@ -300,6 +303,25 @@ class Network:
                 # V68 extiende la geometría hasta B1401 y el origen cae
                 # en el tramo común de la 084. Medir solo la rama UIC.
                 section = replace(section, length=round(path.length))
+            if key in {"068000210", "068220150"}:
+                if b != "31412" or a != {"068000210": "B2052", "068220150": "B3141"}[key]:
+                    raise ValueError("Revisar los extremos en A Coruña")
+                code = p["COD_LINEA"][:3]
+                place = coruna(checked_path(records, "osm-coruna", base), path, code, TO_GRID)
+                end = f"fondo-{code}"
+                self.names[end] = f"Extremo cartográfico de la {code} en A Coruña"
+                self.points[end] = Point(path.coords[-1])
+                via[key][b] = place
+                section = replace(section, destination=end)
+                self.issues.append(
+                    (
+                        "desde la topera hasta la referencia de Adif",
+                        b,
+                        key,
+                        section.length
+                        - round(section.length * path.project(place, normalized=True)),
+                    )
+                )
             if key == "045220030":
                 # V68 termina en el fondo de la estación. La parada de viajeros
                 # está antes. Conservar todo el catálogo, incluido el sobrante.
