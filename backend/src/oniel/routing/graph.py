@@ -624,6 +624,12 @@ def _main_nodes(start: str, steps: Sequence[_Step]) -> list[str]:
     return nodes
 
 
+@dataclass
+class _Radius:
+    km: float
+    exceeded: bool = False
+
+
 def _walk(
     graph: Graph,
     start: str,
@@ -635,6 +641,7 @@ def _walk(
     *,
     destination: str | None = None,
     ratio: float | None = None,
+    radius: _Radius | None = None,
 ) -> list[list[_Step]]:
     """Caminos desde ``start`` hasta un nodo meta, en profundidad.
 
@@ -782,6 +789,9 @@ def _walk(
         needed = 0
         for nxt, steps, extra, length, minimum in continuations(node, previous):
             if km + minimum > bound:
+                break
+            if radius is not None and km + minimum > radius.km + _TIE_KM:
+                radius.exceeded = True
                 break
             total = changes + extra
             if max_changes is not None and total > max_changes:
@@ -1121,27 +1131,47 @@ def find_routes(
     if from_node_id == to_node_id:
         return []
     g = graph.apply(scenario) if scenario is not None else graph
-    found = [
-        (from_node_id, steps)
-        for steps in _walk(
-            g,
-            from_node_id,
-            lambda n: n == to_node_id,
-            lambda n: True,
-            lambda e: True,
-            max_changes,
-            destination=to_node_id,
-            ratio=max_ratio,
-        )
-    ]
-    kept: list[tuple[str, list[_Step]]] = []
-    for start, steps in _without_bypass_twins(g, _sorted(found)):
-        if max_ratio is not None and any(_strays(steps, other, max_ratio, g) for _, other in kept):
-            continue
-        kept.append((start, steps))
-        # Un candidato posterior solo se compara con los anteriores. Ya no puede cambiar la lista.
-        if len(kept) == MAX_ROUTES:
+    # Empezar cerca evita que una primera rama muy larga consuma toda la memoria.
+    # Cada pasada enumera todos los candidatos hasta el radio, incluidos los empates.
+    # Los posteriores no afectan a los ya aceptados. Si faltan, ampliamos sin tope.
+    lower = g.distances_to(to_node_id)
+    radius = _Radius(max(1.0, lower.get(from_node_id, 0.0) * 2))
+    while True:
+        radius.exceeded = False
+        found = [
+            (from_node_id, steps)
+            for steps in _walk(
+                g,
+                from_node_id,
+                lambda n: n == to_node_id,
+                lambda n: True,
+                lambda e: True,
+                max_changes,
+                destination=to_node_id,
+                ratio=max_ratio,
+                radius=radius,
+            )
+        ]
+        kept: list[tuple[str, list[_Step]]] = []
+        for start, steps in _without_bypass_twins(g, _sorted(found)):
+            if max_ratio is not None and any(
+                _strays(steps, other, max_ratio, g) for _, other in kept
+            ):
+                continue
+            kept.append((start, steps))
+            # Un candidato posterior solo se compara con los anteriores. Ya no puede cambiar la lista.
+            if len(kept) == MAX_ROUTES:
+                break
+        if not radius.exceeded or len(kept) == MAX_ROUTES:
             break
+        if (
+            kept
+            and max_ratio is not None
+            and max_ratio >= 1
+            and _raw_length(kept[0][1]) * max_ratio <= radius.km
+        ):
+            break
+        radius.km *= 2
     return [_route(g, start, steps) for start, steps in kept]
 
 
