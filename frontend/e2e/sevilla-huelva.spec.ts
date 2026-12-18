@@ -26,18 +26,24 @@ async function abrirBuscador(page: import('@playwright/test').Page) {
 test.describe('Línea convencional de Sevilla a Huelva', () => {
   test('sale de Santa Justa, pasa por la bifurcación Los Naranjos y acaba en Huelva', () => {
     const nodos = red.nodes.filter((n) => n.line_id === LINEA).sort((a, b) => a.km - b.km)
-    expect(nodos).toHaveLength(12)
+    expect(nodos).toHaveLength(13)
     expect(nodos.map((n) => n.id).slice(0, 2)).toEqual([SANTA_JUSTA, 'bif-los-naranjos'])
-    expect(nodos.at(-1)?.id).toBe('huelva')
+    expect(nodos.slice(-3).map((n) => n.id)).toEqual(['huelva-mercancias', 'aguja-huelva', 'huelva'])
     const lineasDe = (id: string) => red.nodes.filter((n) => n.id === id).map((n) => n.line_id)
     expect(lineasDe(SANTA_JUSTA)).toContain(LINEA)
     expect(lineasDe(SANTA_JUSTA)).toContain(LAV_SEVILLA)
+    expect(lineasDe('aguja-huelva')).toEqual([LINEA, 'zafra-huelva'])
     expect(lineasDe('huelva')).toEqual([LINEA])
   })
 
   test('es de vía doble hasta la bifurcación de Cartuja y de vía única desde allí', () => {
     const tramos = red.segments.filter((s) => s.line_id === LINEA)
-    expect(tramos).toHaveLength(11)
+    expect(tramos).toHaveLength(12)
+    const entrada = tramos.filter((s) => s.id.includes(':aguja-huelva'))
+    expect(entrada.map((s) => [s.id, s.tracks])).toEqual([
+      [LINEA + ':huelva-mercancias:aguja-huelva', 1],
+      [LINEA + ':aguja-huelva:huelva', 1],
+    ])
     expect(tramos.filter((s) => s.tracks === 2).map((s) => s.id)).toEqual([
       `${LINEA}:${SANTA_JUSTA}:bif-los-naranjos`,
       `${LINEA}:bif-los-naranjos:bif-cartuja`,

@@ -32,6 +32,7 @@ NODES = [
     "niebla-puerta-del-buey",
     "san-juan-del-puerto",
     "huelva-mercancias",
+    "aguja-huelva",
     "huelva",
 ]
 ALL_SEGMENTS = [f"{a}:{b}" for a, b in zip(NODES, NODES[1:], strict=False)]
@@ -87,7 +88,7 @@ def test_the_geometry_is_one_relation_from_santa_justa_to_huelva(line: BuiltNetw
 def test_nodes_and_main_stations(line: BuiltNetwork) -> None:
     assert [n.spec.id for n in line.nodes] == NODES
     junctions = {n.spec.id for n in line.nodes if n.spec.kind == "bifurcacion"}
-    assert junctions == {"bif-los-naranjos", "bif-cartuja", "huelva-mercancias"}
+    assert junctions == {"bif-los-naranjos", "bif-cartuja", "aguja-huelva"}
     principal = {n.spec.id for n in line.nodes if n.spec.rank == "principal"}
     assert principal == {
         "sevilla-santa-justa",
@@ -97,9 +98,9 @@ def test_nodes_and_main_stations(line: BuiltNetwork) -> None:
     }
     assert line.node("huelva").spec.adif_code == HUELVA
     assert line.node("la-palma-del-condado").spec.adif_code == LA_PALMA
-    assert {c.id: c.node_id for c in line.spec.connections} == {
-        "conv-huelva-zafra": "huelva-mercancias",
-    }
+    assert not line.spec.connections
+    assert line.node("huelva-mercancias").spec.kind == "referencia"
+    assert line.node("huelva-mercancias").km < line.node("aguja-huelva").km
 
 
 def test_santa_justa_is_the_high_speed_node() -> None:
@@ -125,7 +126,7 @@ def test_kilometre_points_start_after_the_junction(line: BuiltNetwork) -> None:
     assert [(r.node, r.pk_km) for r in line.spec.line.pk_restarts] == [("bif-los-naranjos", -2.2)]
     origin = line.node("bif-los-naranjos").km
     with_pk = [n for n in line.nodes if n.spec.reference_pk_km is not None]
-    assert [n.spec.id for n in with_pk] == NODES[2:]
+    assert [n.spec.id for n in with_pk] == [n for n in NODES[2:] if n != "aguja-huelva"]
     for node in with_pk[1:]:
         assert node.km - origin - 2.2 == pytest.approx(node.spec.reference_pk_km, abs=0.25)
     cartuja = line.node("bif-cartuja")
@@ -134,9 +135,9 @@ def test_kilometre_points_start_after_the_junction(line: BuiltNetwork) -> None:
 
 def test_double_track_to_cartuja_and_speeds_from_the_map(line: BuiltNetwork) -> None:
     assert [s.id.removeprefix(f"{LINE}:") for s in line.segments] == ALL_SEGMENTS
-    assert [s.tracks for s in line.segments] == [2, 2] + [1] * 9
+    assert [s.tracks for s in line.segments] == [2, 2] + [1] * 10
     assert line.spec.line.gauge_mm == 1668 and line.spec.line.electrification == "3 kV CC"
-    assert [s.max_speed_kmh for s in line.segments] == [155] + [140] * 9 + [90]
+    assert [s.max_speed_kmh for s in line.segments] == [155] + [140] * 9 + [90, 90]
 
 
 def test_signalling_as_the_map_draws_it(line: BuiltNetwork) -> None:
@@ -144,7 +145,7 @@ def test_signalling_as_the_map_draws_it(line: BuiltNetwork) -> None:
     Aznalcázar, que no es un nodo y se lleva a Benacazón; de liberación automática hasta
     Huelva-Mercancías, y otra vez de vía única hasta Huelva."""
     blocks = [s.attributes["bloqueo"].value for s in line.segments]
-    assert blocks == ["bab", "bab", "bau"] + ["blau"] * 7 + ["bau"]
+    assert blocks == ["bab", "bab", "bau"] + ["blau"] * 7 + ["bau", "bau"]
     for segment in line.segments:
         assert segment.attributes["proteccion_tren"].value == "asfa"
         assert segment.attributes["mando"].value == "ctc"
@@ -212,7 +213,7 @@ def test_each_family_counts_where_it_runs(feed: GtfsFeed, line: BuiltNetwork) ->
             assert passes == ALL_SEGMENTS[1:], trip.train_number
             seen["por Los Naranjos"] += 1
         elif GIBRALEON in stops:
-            assert passes == ["huelva-mercancias:huelva"], trip.train_number
+            assert passes == ["aguja-huelva:huelva"], trip.train_number
             seen["Zafra y Jabugo"] += 1
         else:
             assert SANTA_JUSTA in stops and LA_PALMA not in stops
@@ -253,4 +254,4 @@ def test_rules_only_map_their_own_exit(spec: NetworkSpec) -> None:
         assert rule.stop_mappings[stop_id].exits == ["bif-los-naranjos"]
     zafra = rules["regionales-de-zafra-y-jabugo"]
     assert (zafra.from_stop_id, zafra.to_stop_id) == (HUELVA, GIBRALEON)
-    assert zafra.stop_mappings[GIBRALEON].exits == ["huelva-mercancias"]
+    assert zafra.stop_mappings[GIBRALEON].exits == ["aguja-huelva"]

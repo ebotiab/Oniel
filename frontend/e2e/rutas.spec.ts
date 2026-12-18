@@ -25,12 +25,15 @@ const MADRID = 'madrid-puerta-de-atocha'
 const URDA_CIUDAD_REAL = 'lav-madrid-sevilla:urda:ciudad-real'
 
 test.describe('Grafo de rutas en el cliente', () => {
-  test('de Mérida a Sevilla se conservan los recorridos con un largo inicio común en ambos sentidos', () => {
+  test('de Mérida a Sevilla por Huelva y, si se cierra la 512, con un largo inicio común en ambos sentidos', () => {
     const grafo = buildGraph(red)
     // Muchos caminos comparten los primeros 399 km hasta Madrid. La proporción
     // del rodeo se aplica a la parte en que los caminos se separan.
     for (const [desde, hasta] of [['merida', 'sevilla-santa-justa'], ['sevilla-santa-justa', 'merida']] as const) {
-      const rutas = findRoutes(grafo, desde, hasta)
+      const porHuelva = findRoutes(grafo, desde, hasta)
+      expect(porHuelva.map((r) => r.length_km)).toEqual([367.7])
+      expect(porHuelva[0]!.reverse_node_ids).toEqual(['huelva'])
+      const rutas = findRoutes(grafo, desde, hasta, closureScenario('zafra-huelva:bif-zafra:fregenal-de-la-sierra'))
       expect(rutas.map((ruta) => ruta.length_km)).toEqual([
         959.1, 959.8, 966.5, 967.1, 1255.6, 1284.3, 1361.4, 1416.1, 1420.4,
       ])

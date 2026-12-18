@@ -88,11 +88,15 @@ test.describe('Comparador de recorridos: qué se enseña', () => {
     expect(c.sinPaso).toBe(false)
   })
 
-  test('con las interrupciones del 11 de noviembre de 2026, Madrid – Córdoba no tiene paso y Madrid – Ciudad Real sí', () => {
+  test('con los cortes del 11 de noviembre de 2026 se puede ir de Madrid a Córdoba por Huelva salvo que se cierre también la 512', () => {
     const cortes = bySegment(activeInterruptions(red, '2026-11-11'))
     const aCordoba = compararRecorridos(grafo, red, MADRID, 'cordoba', cortes)
-    expect(aCordoba.recorridos.map((r) => r.cortes.length > 0)).toEqual([true, true, true])
-    expect(aCordoba.sinPaso).toBe(true)
+    expect(aCordoba.recorridos.map((r) => r.cortes.length > 0)).toEqual([true, true, true, false])
+    expect(aCordoba.sinPaso).toBe(false)
+    expect(aCordoba.recorridos[3]!.route.node_ids).toContain('huelva')
+    const sinSierra = compararRecorridos(grafo, red, MADRID, 'cordoba', cortes, 'c~zafra-huelva:bif-zafra:fregenal-de-la-sierra')
+    expect(sinSierra.recorridos.map((r) => r.cortes.length > 0)).toEqual([true, true, true])
+    expect(sinSierra.sinPaso).toBe(true)
     const aCiudadReal = compararRecorridos(grafo, red, MADRID, 'ciudad-real', cortes)
     expect(aCiudadReal.recorridos.map((r) => r.alternativa)).toEqual([false, true])
     // si el único recorrido a la vista está cortado, se añade el más corto que no lo está, mida lo que mida
@@ -335,7 +339,7 @@ test.describe('Comparador de recorridos: la vista', () => {
   test('el comparador de Mérida a Sevilla distingue los trenes que quedan fuera de sus recorridos', async ({ page }) => {
     await page.goto('/recorridos/merida/sevilla-santa-justa')
     await expect(page.getByTestId('recorridos-resumen')).toContainText(`Hay 1 tren directo en este sentido en el horario del ${referenciaBreve}.`)
-    await expect(page.getByTestId('recorridos-trenes-fuera')).toHaveText('No va por ninguno de estos recorridos.')
+    await expect(page.getByTestId('recorridos-trenes-fuera')).toHaveText('No va por este recorrido.')
     // donde todos los trenes directos siguen algún recorrido, la frase no sale
     await page.goto('/recorridos/madrid-puerta-de-atocha/cordoba')
     await expect(page.getByTestId('recorridos-resumen')).toContainText(/Hay \d+ trenes directos en este sentido/)

@@ -1,0 +1,269 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": 18790,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -6.6377993549396,
+          38.1676869159114
+        ]
+      },
+      "properties": {
+        "FID": 18790,
+        "NOMBRE": "FREGENAL DE LA SIERRA",
+        "COD_DEPEND": "42005",
+        "COD_TRAMO": "045120010",
+        "COD_TIPO_D": "A",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "60508",
+        "CODIGO_POS": "6340",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4230677.6507,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19197,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -6.63100775859713,
+          38.0532714899812
+        ]
+      },
+      "properties": {
+        "FID": 19197,
+        "NOMBRE": "CUMBRES MAYORES",
+        "COD_DEPEND": "42006",
+        "COD_TRAMO": "045120020",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "210293",
+        "CODIGO_POS": "21380",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4217953.3005,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19838,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -6.77304442864878,
+          37.9279548149329
+        ]
+      },
+      "properties": {
+        "FID": 19838,
+        "NOMBRE": "JABUGO-GALAROZA",
+        "COD_DEPEND": "42008",
+        "COD_TRAMO": "045120020",
+        "COD_TIPO_D": "A",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "210433",
+        "CODIGO_POS": "21360",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4204539.0664,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19198,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -6.79732867400764,
+          37.9012212716681
+        ]
+      },
+      "properties": {
+        "FID": 19198,
+        "NOMBRE": "ALMONASTER-CORTEGANA (APD)",
+        "COD_DEPEND": "42009",
+        "COD_TRAMO": "045120030",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "210046",
+        "CODIGO_POS": "21342",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4201658.1984,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19839,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -6.87373067466033,
+          37.7871247093668
+        ]
+      },
+      "properties": {
+        "FID": 19839,
+        "NOMBRE": "VALDELAMUSA",
+        "COD_DEPEND": "42012",
+        "COD_TRAMO": "045120030",
+        "COD_TIPO_D": "A",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "210255",
+        "CODIGO_POS": "21230",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4189268.868,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19199,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -6.90053923491517,
+          37.7203199339685
+        ]
+      },
+      "properties": {
+        "FID": 19199,
+        "NOMBRE": "EL TAMUJOSO (APD)",
+        "COD_DEPEND": "42013",
+        "COD_TRAMO": "045120040",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "210237",
+        "CODIGO_POS": "21320",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4181951.0553,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20229,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -6.87648814999393,
+          37.6519666591313
+        ]
+      },
+      "properties": {
+        "FID": 20229,
+        "NOMBRE": "CALAÑAS",
+        "COD_DEPEND": "42015",
+        "COD_TRAMO": "045120040",
+        "COD_TIPO_D": "A",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "210176",
+        "CODIGO_POS": "21300",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4174274.9097,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19842,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -6.91984550673822,
+          37.5861858443314
+        ]
+      },
+      "properties": {
+        "FID": 19842,
+        "NOMBRE": "LOS MILANOS (APD)",
+        "COD_DEPEND": "42016",
+        "COD_TRAMO": "045120050",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "210176",
+        "CODIGO_POS": "21300",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4167131.7756,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19200,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -6.95339912391811,
+          37.5165007548461
+        ]
+      },
+      "properties": {
+        "FID": 19200,
+        "NOMBRE": "EL COBUJON (APD)",
+        "COD_DEPEND": "42018",
+        "COD_TRAMO": "045120050",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "210176",
+        "CODIGO_POS": "21300",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4159520.3168,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 18878,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -6.94754973394167,
+          37.4618416952825
+        ]
+      },
+      "properties": {
+        "FID": 18878,
+        "NOMBRE": "BELMONTE (APD)",
+        "COD_DEPEND": "42019",
+        "COD_TRAMO": "045120050",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "210353",
+        "CODIGO_POS": "21500",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4153430.7978,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19840,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -6.96232238436878,
+          37.3679113663781
+        ]
+      },
+      "properties": {
+        "FID": 19840,
+        "NOMBRE": "GIBRALEON",
+        "COD_DEPEND": "42020",
+        "COD_TRAMO": "045120050",
+        "COD_TIPO_D": "A",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "210353",
+        "CODIGO_POS": "21500",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4143058.474,
+        "V_DESDE": 1
+      }
+    }
+  ]
+}

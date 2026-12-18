@@ -38,7 +38,7 @@ PARADAS = [
 def redes() -> dict[str, BuiltNetwork]:
     return {
         k: build_network(load_network_spec(DATA_DIR / "curated" / f"{k}.json"), DATA_DIR)
-        for k in (LINEA, RAMAL)
+        for k in (LINEA, RAMAL, "zafra-huelva")
     }
 
 
@@ -82,20 +82,37 @@ def test_el_enlace_de_madrid_termina_en_zafra_y_los_regionales_llegan_en_tren_a_
     viajes = select_trips_for_spec(f, regional.spec)
     tramos = [LineSegment(s.id, s.km_from, s.km_to) for s in regional.segments]
     numeros = {t.train_number for t in viajes}
-    assert numeros == {"17815", "17817", "17823", "17902", "17907", "18773", "18775", "18779"}
+    a_huelva = {"13086", "13087", "13089"}
+    assert numeros == a_huelva | {
+        "17815",
+        "17817",
+        "17823",
+        "17902",
+        "17907",
+        "18773",
+        "18775",
+        "18779",
+    }
     hacia_sevilla = {"17823", "17902", "18773", "18775"}
     completos = {"18773", "18775", "18779"}
     for t in viajes:
         numero = t.train_number
-        ida = numero in hacia_sevilla
+        ida = numero in hacia_sevilla or numero == "13086"
         regla = route_for_trip(regional.spec, t)
-        assert (regla is not None) == (numero in {"17902", "17907"})
+        assert (regla is not None) == (numero in ({"17902", "17907"} | a_huelva))
         llamadas = calls_for_trip(
-            t, f, regional.spec, nodes=red.nodes, others=[loaded_line(redes[RAMAL])], route=regla
+            t,
+            f,
+            regional.spec,
+            nodes=red.nodes,
+            others=[loaded_line(redes[k]) for k in (RAMAL, "zafra-huelva")],
+            route=regla,
         )
         pasos, estado = resolve_passes(calls_on_line(llamadas, regla), red.nodes, tramos)
         assert estado == "completa"
         esperados = regional.segments if numero in completos else regional.segments[:7]
+        if numero in a_huelva:
+            esperados = regional.segments[7:8]
         assert Counter(p.segment_id for p in pasos) == Counter(s.id for s in esperados)
         assert all(p.km_increasing is ida for p in pasos)
     if edicion == "2026-12-18":
@@ -106,4 +123,4 @@ def test_el_enlace_de_madrid_termina_en_zafra_y_los_regionales_llegan_en_tren_a_
             assert activos["17902"] == activos["17907"] == 1
             assert activos["18773"] + activos["18775"] == activos["18779"] == 1
             if d in {date(2026, 12, 25), date(2027, 1, 1)}:
-                assert activos == Counter(["17902", "17907", "18775", "18779"])
+                assert activos == Counter(["13086", "13089", "17902", "17907", "18775", "18779"])

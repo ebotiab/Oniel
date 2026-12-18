@@ -18,7 +18,7 @@
       }
     ],
     "status": "disponible",
-    "description": "Une Sevilla con Huelva: sale de Sevilla-Santa Justa hacia el norte, cruza el Guadalquivir y sigue hacia el oeste por el Aljarafe y el Condado, por Benacazón, La Palma del Condado y Niebla, hasta la estación de Huelva.\n\nEs la línea 440 de Adif, que empieza en la bifurcación Los Naranjos, al norte de Sevilla. Los primeros 6 km, de Santa Justa a esa bifurcación, son de la línea de Córdoba a Sevilla, y por ellos pasan también los regionales de Córdoba, Jaén y Extremadura. Pasada la bifurcación de Cartuja es de vía única hasta Huelva. Se abrió en 1880, y desde 2018 acaba en la estación nueva de Huelva, que sustituyó a la antigua de Huelva-Término.\n\nEn los horarios de Renfe la recorren los regionales de Sevilla a Huelva, que paran en casi todas sus estaciones, y los Intercity de Madrid a Huelva, que llegan por la alta velocidad y paran en La Palma del Condado. Casi todos cambian de ancho de vía en Majarabique y entran en la línea por la bifurcación Los Naranjos sin pasar por Santa Justa. Los regionales de Zafra a Huelva solo recorren los últimos kilómetros, desde Huelva-Mercancías. Los trenes de Cercanías de Sevilla que usan sus vías hasta Benacazón no están en los horarios cargados.",
+    "description": "Une Sevilla con Huelva: sale de Sevilla-Santa Justa hacia el norte, cruza el Guadalquivir y sigue hacia el oeste por el Aljarafe y el Condado, por Benacazón, La Palma del Condado y Niebla, hasta la estación de Huelva.\n\nEs la línea 440 de Adif, que empieza en la bifurcación Los Naranjos, al norte de Sevilla. Los primeros 6 km, de Santa Justa a esa bifurcación, son de la línea de Córdoba a Sevilla, y por ellos pasan también los regionales de Córdoba, Jaén y Extremadura. Pasada la bifurcación de Cartuja es de vía única hasta Huelva. Se abrió en 1880, y desde 2018 acaba en la estación nueva de Huelva, que sustituyó a la antigua de Huelva-Término.\n\nEn los horarios de Renfe la recorren los regionales de Sevilla a Huelva, que paran en casi todas sus estaciones, y los Intercity de Madrid a Huelva, que llegan por la alta velocidad y paran en La Palma del Condado. Casi todos cambian de ancho de vía en Majarabique y entran en la línea por la bifurcación Los Naranjos sin pasar por Santa Justa. Los regionales de Zafra a Huelva solo recorren los últimos kilómetros, desde la aguja de Huelva-Mercancías. Los trenes de Cercanías de Sevilla que usan sus vías hasta Benacazón no están en los horarios cargados.",
     "geometry_source": {
       "source_id": "osm-relation-2424191",
       "parts": [
@@ -174,14 +174,26 @@
     {
       "id": "huelva-mercancias",
       "name": "Huelva-Mercancías",
-      "kind": "bifurcacion",
+      "kind": "referencia",
       "rank": "secundario",
       "position": {
         "lon": -6.9118783,
         "lat": 37.2665928
       },
       "reference_pk_km": 104.7,
-      "description": "Estación de mercancías de Huelva, sin viajeros. Aquí se une la línea de Zafra a Huelva, que no está cargada: los regionales de Zafra y de Jabugo siguen desde aquí hasta la estación de Huelva."
+      "description": "Estación de mercancías, sin parada de viajeros. La vía de Sevilla y la de Zafra siguen separadas por la playa de vías hasta la aguja del lado de Huelva."
+    },
+    {
+      "id": "aguja-huelva",
+      "name": "Aguja de Huelva-Mercancías",
+      "kind": "bifurcacion",
+      "rank": "secundario",
+      "source_id": "osm-way-195670797",
+      "position": {
+        "lon": -6.9190974,
+        "lat": 37.2594135
+      },
+      "description": "Aquí se reúnen la vía de Gibraleón y la de San Juan del Puerto. Los regionales de Zafra y Jabugo comparten desde esta aguja la entrada en Huelva con los trenes de Sevilla."
     },
     {
       "id": "huelva",
@@ -297,30 +309,7 @@
       "note": "Vías principales del recorrido representado, contrastadas en el mapa 3 de la Declaración sobre la Red 2026; las excepciones y los trechos inferiores a la resolución de nodos se documentan en docs/datos.md."
     }
   ],
-  "connections": [
-    {
-      "id": "conv-huelva-zafra",
-      "node_id": "huelva-mercancias",
-      "name": "Línea convencional Huelva – Zafra",
-      "towards": "Gibraleón, Calañas, Jabugo y Zafra",
-      "official_name": "Línea Zafra – Huelva",
-      "status": "no_cargada",
-      "sketch": [
-        [
-          -6.9118783,
-          37.2665928
-        ],
-        [
-          -6.96207,
-          37.36852
-        ],
-        [
-          -6.875841,
-          37.652007
-        ]
-      ]
-    }
-  ],
+  "connections": [],
   "stop_mappings": {
     "51003": {
       "node": "sevilla-santa-justa"
@@ -369,7 +358,7 @@
     }
   },
   "corridor_filter": {
-    "description": "Se importan los viajes del GTFS que paran en dos estaciones de la línea o más: los regionales de Sevilla a Huelva y los Intercity de Madrid a Huelva. Quedan fuera los que solo paran en una, Sevilla-Santa Justa o Huelva; de ellos, cuatro reglas de recorrido recogen a los que recorren un trecho de la línea: los regionales de Córdoba, Jaén, Cádiz y Extremadura, de Santa Justa a la bifurcación Los Naranjos, y los de Zafra y Jabugo, de Huelva-Mercancías a Huelva.",
+    "description": "Se importan los viajes del GTFS que paran en dos estaciones de la línea o más: los regionales de Sevilla a Huelva y los Intercity de Madrid a Huelva. Quedan fuera los que solo paran en una, Sevilla-Santa Justa o Huelva; de ellos, cuatro reglas de recorrido recogen a los que recorren un trecho de la línea: los regionales de Córdoba, Jaén, Cádiz y Extremadura, de Santa Justa a la bifurcación Los Naranjos, y los de Zafra y Jabugo, desde la aguja de Huelva-Mercancías hasta la estación de viajeros.",
     "min_node_stops": 2
   },
   "route_overrides": [
@@ -426,7 +415,7 @@
     },
     {
       "id": "regionales-de-zafra-y-jabugo",
-      "description": "Regionales de Huelva a Zafra y a Jabugo-Galaroza, que paran en Huelva y en Gibraleón: de Huelva a Huelva-Mercancías van por esta línea y siguen por la de Zafra a Huelva, que no está cargada.",
+      "description": "Los regionales de Zafra y Jabugo comparten con los de Sevilla el acceso a Huelva desde la aguja de Huelva-Mercancías. En la vía de Zafra su siguiente parada es Gibraleón.",
       "consecutive_stop_ids": [
         "43019",
         "42020"
@@ -436,7 +425,13 @@
       "stop_mappings": {
         "42020": {
           "exits": [
-            "huelva-mercancias"
+            "aguja-huelva"
+          ],
+          "via": [
+            {
+              "line": "zafra-huelva",
+              "node": "aguja-huelva"
+            }
           ]
         }
       }

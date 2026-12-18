@@ -115,7 +115,11 @@ test('los Avant de refuerzo del 16 de diciembre pasan por Almagro sin llegar en 
     await expect(desvio).toContainText(/encadena 2 líneas: línea convencional Madrid – Alcázar de San Juan – Córdoba hasta Manzanares y línea convencional Manzanares – Ciudad Real hasta Ciudad Real/)
     await expect(desvio).toContainText(/260,5 km frente a 170,8 km por la línea cerrada, con 64,4 km de vía única/)
     // la convencional entera, de Madrid a Córdoba, sigue apareciendo como antes
-    await expect(alternativa.locator('p.texto:not(.suave)')).toHaveCount(2)
+    await expect(alternativa.locator('p.texto:not(.suave)')).toHaveCount(4)
+    // Entran también dos rodeos por Extremadura con inversión en Huelva.
+    await expect(alternativa).toContainText('766,9 km')
+    await expect(alternativa).toContainText('767,6 km')
+    await expect(alternativa).toContainText('Huelva')
     await expect(alternativa.locator('p.texto').nth(1)).toContainText(/existe otra línea: línea convencional Madrid – Alcázar de San Juan – Córdoba, por Aranjuez/)
     // la vuelta por Granada hasta la bifurcación de Málaga (698 km frente a 358) y las tres que salen de
     // Torrejón de Velasco por Cuenca y Albacete existen, pero no se listan
