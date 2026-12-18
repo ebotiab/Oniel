@@ -138,6 +138,7 @@ class Settings(BaseSettings):
         "merida-zafra-los-rosales",
         "zafra-huelva",
         "cordoba-sevilla-convencional",
+        "ciudad-real-puertollano-merida",
     ]
 
 

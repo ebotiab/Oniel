@@ -426,6 +426,7 @@ def test_graph_joins_the_lines_at_their_shared_nodes(graph: Graph, network: Red)
             + 2  # quince tramos de Sanabria y dos divisiones al salir de Zamora
             + 4  # de Cáceres a Valencia de Alcántara
             + 17  # Mérida – Zafra – Los Rosales
+            + 22  # Ciudad Real – Puertollano – Mérida
             + 35  # Guadalajara a Casetas por el valle del Jalón
             + 6  # Chamartín a Guadalajara por la vía de contorno
         )
@@ -544,7 +545,11 @@ def test_graph_joins_the_lines_at_their_shared_nodes(graph: Graph, network: Red)
         "llers-frontera-pertus",
     }
     assert {e.line_id for e in graph.edges_at(MANZANARES)} == {CONV, MZCR}
-    assert {e.line_id for e in graph.edges_at(CIUDAD_REAL)} == {LAV, MZCR}
+    assert {e.line_id for e in graph.edges_at(CIUDAD_REAL)} == {
+        LAV,
+        MZCR,
+        "ciudad-real-puertollano-merida",
+    }
     assert graph.line_km[MZCR][MANZANARES] == 0 and graph.line_km[CONV][MANZANARES] > 196
     # Extremadura cuelga de la convencional en la bifurcación Planetario, y sus cuatro líneas se
     # unen en la bifurcación San Esteban, Monfragüe, Casa de la Torre y Granja-Las Encinas
@@ -590,29 +595,31 @@ def test_madrid_ciudad_real_has_two_routes_one_of_them_through_manzanares(
     assert all(CORDOBA not in route.node_ids for route in (direct, detour))
 
 
-def test_more_line_changes_find_the_route_of_the_diverted_alvia(graph: Graph) -> None:
-    """Con dos cambios de línea aparece Madrid – Manzanares – Ciudad Real – Córdoba (433,3 km)."""
-    routes = find_routes(graph, MADRID, CORDOBA, max_changes=2)
-    assert [r.length_km for r in routes] == [343.6, 433.3, 440.7, 479.8]
-    assert routes[1].line_ids == [CONV, MZCR, LAV]
-    assert [r.length_km for r in find_routes(graph, MADRID, CORDOBA, max_changes=None)] == [
-        343.6,
-        433.3,
-        440.7,
-        479.8,
-    ]
-    assert [r.line_ids for r in find_routes(graph, MADRID, CORDOBA, max_changes=0)] == [
-        [LAV],
-        [CONV],
-    ]
+def test_los_trenes_de_manzanares_siguen_hacia_merida_por_las_vias_ibericas(graph: Graph) -> None:
+    """En Ciudad Real y Puertollano las dos líneas comparten estación, con vías de distinto ancho."""
+    regional = "ciudad-real-puertollano-merida"
+    for a, b in [(MADRID, "puertollano"), ("puertollano", MADRID)]:
+        routes = find_routes(graph, a, b, max_changes=2)
+        assert [r.length_km for r in routes] == [209.8, 299.9]
+        assert routes[0].line_ids == [LAV]
+        camino = [CONV, MZCR, regional]
+        assert routes[1].line_ids == (camino if a == MADRID else camino[::-1])
+        assert [r.line_ids for r in find_routes(graph, a, b, max_changes=0)] == [[LAV]]
+    for cap in (None, 2, 0):
+        a_cordoba = find_routes(graph, MADRID, CORDOBA, max_changes=cap)
+        assert [r.length_km for r in a_cordoba] == [343.6, 440.7]
+        assert [r.line_ids for r in a_cordoba] == [[LAV], [CONV]]
+    for a, b in [(CIUDAD_REAL, "puertollano"), ("puertollano", CIUDAD_REAL)]:
+        opciones = find_routes(graph, a, b)
+        assert [(r.length_km, r.line_ids) for r in opciones] == [(39.0, [LAV]), (39.4, [regional])]
 
 
 def test_by_default_routes_are_not_capped_by_lines_but_by_length(graph: Graph) -> None:
     """El criterio del comparador: sin tope útil de líneas y sin rodeos de más del doble."""
-    # Madrid – Córdoba: entra el recorrido de los Alvia desviados, por tres líneas
+    # La estación de Ciudad Real carece de paso directo entre los dos anchos.
     to_cordoba = find_routes(graph, MADRID, CORDOBA)
-    assert [r.length_km for r in to_cordoba] == [343.6, 433.3, 440.7, 479.8]
-    assert [len(r.legs) for r in to_cordoba] == [1, 3, 1, 3]
+    assert [r.length_km for r in to_cordoba] == [343.6, 440.7]
+    assert [len(r.legs) for r in to_cordoba] == [1, 1]
     # Madrid – Ciudad Real: la vuelta por Córdoba (613,5 km frente a 170,8 km) se descarta
     assert [r.length_km for r in find_routes(graph, MADRID, CIUDAD_REAL)] == [170.8, 260.5]
     assert [r.length_km for r in find_routes(graph, MADRID, CIUDAD_REAL, max_ratio=None)] == [
@@ -621,13 +628,13 @@ def test_by_default_routes_are_not_capped_by_lines_but_by_length(graph: Graph) -
         558.0,  # por Cuenca hasta Albacete y vuelta por Alcázar de San Juan y Manzanares
         568.6,  # por el Pasillo Verde y el enlace de Medina, con inversión en Campillo
         645.7,  # por Salamanca y el enlace de Medina
+        677.8,  # por Mérida y Cabeza del Buey
+        678.5,  # por la convencional de Cañaveral
+        694.9,  # con inversión en Plasencia
         700.4,  # por Alcázar, Albacete y la curva de Yeles
         847.0,  # con inversión en Joaquín Sorolla y La Font
         885.6,  # por Linares-Baeza, Moreda, Granada, Antequera y Córdoba
         937.6,  # por la línea de Zafra y el enlace de Los Rosales
-        938.3,
-        954.7,
-        955.7,  # por el Pasillo Verde, Medina, Albacete y Alcázar
     ]
     # La convencional por Ávila da continuidad hasta Burgos, sin cambiar de ancho.
     to_bilbao = find_routes(graph, MADRID, "bilbao-abando")
@@ -643,8 +650,8 @@ def test_by_default_routes_are_not_capped_by_lines_but_by_length(graph: Graph) -
     assert "haro" in limitado[2].node_ids
     # Un tren hacia Andújar no puede pasar de la 010 a la 400 en Córdoba.
     to_andujar = find_routes(graph, MADRID, "andujar")
-    assert [r.length_km for r in to_andujar] == [361.9, 401.0]
-    assert [leg.line_id for leg in to_andujar[1].legs] == [LAV, MZCR, CONV]
+    assert [r.length_km for r in to_andujar] == [361.9]
+    assert to_andujar[0].line_ids == [CONV]
     assert all(CORDOBA not in r.node_ids for r in to_andujar)
     # la proporción se mide contra el más corto de los que quedan en el escenario
     closed = Scenario(closures=[URDA_CIUDAD_REAL])
@@ -662,8 +669,8 @@ def test_madrid_to_albacete_goes_two_ways_and_alicante_is_reached(graph: Graph) 
     assert high_speed.line_ids == [LAV, LAV_VALENCIA, LAV_ALICANTE]
     assert (high_speed.length_km, high_speed.time_min) == (313.6, 65)
     assert high_speed.via == ["Cuenca-Fernando Zóbel"]
-    # queda un tercero, por Ciudad Real y Manzanares hasta Alcázar: 415,2 km, menos del doble
-    assert [r.length_km for r in others] == [415.2]
+    # La vía de Manzanares queda separada de la 010 en Ciudad Real.
+    assert not others
     to_alicante = find_routes(graph, MADRID, "alicante-terminal")
     assert [(r.length_km, r.time_min) for r in to_alicante] == [
         (442.5, 143),
@@ -671,8 +678,6 @@ def test_madrid_to_albacete_goes_two_ways_and_alicante_is_reached(graph: Graph) 
         (478.4, 102),
         (489.7, 138),
         (579.4, 169),  # por València y Xàtiva, desde que esa línea está cargada
-        (580.0, 167),
-        (591.3, 203),
     ]
     # el más corto junta la línea convencional hasta Albacete con la alta velocidad desde allí: el
     # comparador une líneas sin mirar el ancho de vía. El segundo pasa por Almansa y el tercero por Cuenca.
@@ -696,9 +701,7 @@ def test_murcia_is_reached_from_madrid_and_from_alicante(graph: Graph) -> None:
         (521.7, 118),
         (542.2, 204),
         (578.1, 163),
-        (623.3, 183),
         (667.8, 195),  # por València, Xàtiva y Alicante
-        (679.7, 229),
     ]
     # como a Alicante, el más corto junta la línea convencional hasta Albacete con la alta
     # velocidad desde allí; el de alta velocidad entero es el segundo
@@ -1941,7 +1944,7 @@ def test_detours_of_a_closure_between_madrid_and_ciudad_real(graph: Graph) -> No
     """Cierre de Urda – Ciudad Real: el rodeo por Manzanares (dos líneas) y la convencional entera."""
     found = closure_detours(graph, URDA_CIUDAD_REAL)
     short, long, por_rosales, por_plasencia, directa, monfrague = found.detours
-    assert found.omitted == 152274
+    assert found.omitted == 152277
     for via, length in ((por_rosales, 638.1), (por_plasencia, 638.8)):
         assert (via.route.length_km, via.closed_line_length_km) == (length, 470.3)
         assert via.route.line_ids[-3:] == [
@@ -1968,46 +1971,47 @@ def test_detours_of_a_closure_between_madrid_and_ciudad_real(graph: Graph) -> No
     # El Eje Atlántico, Lugo, el Sil, Haro, el Penedès, Reus, Monzón y Teruel añaden rodeos largos. Sin filtrar por proporción
     # se muestran los doce más cortos de todos los candidatos.
     todos = closure_detours(graph, URDA_CIUDAD_REAL, max_ratio=None)
-    assert todos.omitted == 152268
+    assert todos.omitted == 152271
     assert [d.route.length_km for d in todos.detours] == [
         260.5,
         440.7,
         529.2,
         530.6,
         638.1,
+        638.5,
         638.8,
+        639.2,
         655.2,
+        655.5,
         698.3,
         709.4,
-        710.7,
-        766.9,
-        767.6,
     ]
     # Sin la entrada por Los Rosales quedan los caminos por Huelva.
     por_huelva = Scenario(
         closures=["cordoba-sevilla-convencional:aguja-los-rosales:majarabique-estacion"]
     )
     reducida = closure_detours(graph, URDA_CIUDAD_REAL, por_huelva)
-    assert reducida.omitted == 152273 and reducida.detours == [short, long, directa, monfrague]
+    assert reducida.omitted == 152276 and reducida.detours == [short, long, directa, monfrague]
     todos = closure_detours(graph, URDA_CIUDAD_REAL, por_huelva, max_ratio=None)
-    assert todos.omitted == 152265
+    assert todos.omitted == 152268
     assert [d.route.length_km for d in todos.detours] == [
         260.5,
         440.7,
         529.2,
         530.6,
+        638.5,
+        639.2,
+        655.5,
         698.3,
         709.4,
         710.7,
         766.9,
         767.6,
-        783.9,
-        818.3,
-        819.6,
     ]
-    # Al interrumpir las dos salidas al sur se recupera la lista de la red anterior.
+    # Al interrumpir los accesos a Extremadura por el sur y por Puertollano se recupera la lista de la red anterior.
     sin_sierra = Scenario(
         closures=[
+            "ciudad-real-puertollano-merida:puertollano:acceso-refineria-puertollano",
             "zafra-huelva:bif-zafra:fregenal-de-la-sierra",
             "cordoba-sevilla-convencional:aguja-los-rosales:majarabique-estacion",
             "cordoba-sevilla-convencional:lora-del-rio:rosales-400",
@@ -2081,10 +2085,16 @@ def test_el_rodeo_hacia_sevilla_invierte_en_huelva_y_el_de_malaga_va_por_granada
 ) -> None:
     """La vía de Los Rosales evita la inversión en la terminal de Huelva."""
     sur = closure_detours(graph, f"{LAV}:bif-malaga:majarabique")
-    assert (len(sur.detours), sur.omitted) == (5, 2)
-    assert [d.route.length_km for d in sur.detours] == [129.3, 638.1, 638.8, 766.9, 767.6]
+    assert (len(sur.detours), sur.omitted) == (6, 3)
+    assert [d.route.length_km for d in sur.detours] == [129.3, 478.3, 638.1, 638.8, 766.9, 767.6]
     assert "lora-del-rio" in sur.detours[0].route.node_ids
-    for desvio in sur.detours[3:]:
+    por_merida = sur.detours[1].route
+    assert (por_merida.from_node_id, por_merida.to_node_id) == (
+        "puertollano",
+        "sevilla-santa-justa",
+    )
+    assert "cabeza-del-buey" in por_merida.node_ids and "huelva" not in por_merida.node_ids
+    for desvio in sur.detours[4:]:
         ruta = desvio.route
         assert ruta.line_ids[-3:] == ["merida-zafra-los-rosales", "zafra-huelva", "sevilla-huelva"]
         i = ruta.node_ids.index("huelva")
@@ -2095,7 +2105,8 @@ def test_el_rodeo_hacia_sevilla_invierte_en_huelva_y_el_de_malaga_va_por_granada
     )
     assert (final.detours, final.omitted) == ([], 0)
     opciones = closure_detours(graph, f"{LAV}:cordoba:bif-malaga", max_ratio=None)
-    por_lora, first, *_ = opciones.detours
+    por_lora, por_puertollano, first, *_ = opciones.detours
+    assert por_puertollano.route == por_merida
     assert por_lora.route.length_km == 129.3
     assert por_lora.route.line_ids == ["cordoba-sevilla-convencional", "sevilla-huelva"]
     assert first.route.line_ids == BY_GRANADA
@@ -2115,37 +2126,44 @@ def test_closure_between_almagro_and_ciudad_real_cannot_change_gauge_in_madrid(
         689.5,
         764.7,
         841.8,
+        873.9,
+        874.6,
+        891.5,
+        1020.2,
         1133.7,
         1134.4,
     ]
     assert all(r.closed_line_length_km == 64.4 for r in found.detours)
     assert "granada" in via_granada.route.node_ids
-    assert "los-rosales" in resto[1].route.node_ids
+    assert "cabeza-del-buey" in resto[1].route.node_ids
+    assert "los-rosales" in resto[3].route.node_ids
     assert (
         by_cuenca.route.length_km == 602.7 and "cuenca-fernando-zobel" in by_cuenca.route.node_ids
     )
     assert by_pio.route.length_km == 764.7 and "madrid-principe-pio" in by_pio.route.node_ids
     assert by_pio.route.reverse_node_ids == [MADRID, "campillo"]
-    assert found.omitted == 1221491
+    assert found.omitted == 1434803
     todos = closure_detours(graph, f"{MZCR}:almagro:ciudad-real", max_ratio=None)
-    assert todos.omitted == 1221485
+    assert todos.omitted == 1434801
     assert [r.route.length_km for r in todos.detours] == [
         602.7,
         689.5,
         764.7,
         841.8,
+        873.9,
+        874.6,
+        891.0,
+        891.5,
         891.7,
+        1020.2,
         1033.4,
         1133.7,
-        1134.4,
-        1150.8,
-        1204.7,
-        1224.8,
-        1262.4,
     ]
-    assert "huelva" in todos.detours[-1].route.reverse_node_ids
+    assert "huelva" in todos.detours[9].route.reverse_node_ids
+    assert "cabeza-del-buey" in todos.detours[9].route.node_ids
     sin_sierra = Scenario(
         closures=[
+            "ciudad-real-puertollano-merida:puertollano:acceso-refineria-puertollano",
             "zafra-huelva:bif-zafra:fregenal-de-la-sierra",
             "cordoba-sevilla-convencional:aguja-los-rosales:majarabique-estacion",
             "cordoba-sevilla-convencional:lora-del-rio:rosales-400",
@@ -2156,7 +2174,8 @@ def test_closure_between_almagro_and_ciudad_real_cannot_change_gauge_in_madrid(
     sin_limite = closure_detours(graph, f"{MZCR}:almagro:ciudad-real", sin_sierra, max_ratio=None)
     assert sin_limite.omitted == 61133
     everything = sin_limite.detours
-    assert todos.detours[:6] == everything[:6]
+    assert todos.detours[:4] == everything[:4]
+    assert [todos.detours[8], todos.detours[10]] == everything[4:6]
     assert [d.route.length_km for d in everything] == [
         602.7,
         689.5,
@@ -2183,19 +2202,27 @@ def test_closure_between_almagro_and_ciudad_real_cannot_change_gauge_in_madrid(
 def test_other_closures_of_the_scenario_also_cut_the_detours(graph: Graph) -> None:
     scenario = Scenario(closures=[f"{MZCR}:daimiel:almagro"])
     found = closure_detours(graph, URDA_CIUDAD_REAL, scenario)
-    conventional, por_rosales, via_plasencia, directa, monfrague = found.detours
+    conventional, por_rosales, via_plasencia, cabeza, directa, monfrague = found.detours
+    assert cabeza.route.length_km == 655.5 and "cabeza-del-buey" in cabeza.route.node_ids
     assert [d.route.length_km for d in (por_rosales, via_plasencia)] == [638.1, 638.8]
     assert conventional.route.line_ids == [CONV]
     assert [d.route.length_km for d in (directa, monfrague)] == [766.9, 767.6]
     # la vuelta por Granada, las dos que salen de Torrejón de Velasco por Cuenca y Albacete y
     # las cuatro que dan la vuelta por Barcelona y la costa, por Camp de Tarragona o por Tarragona
-    assert found.omitted == 101517
+    assert found.omitted == 101519
 
 
 def test_alternatives_of_a_closure_keep_the_single_line_wording(graph: Graph) -> None:
     """La alternativa de una sola línea se describe como antes de pasar por el grafo."""
     listed, omitted = alternatives(graph, f"{LAV}:villanueva-de-cordoba:adamuz")
-    two_lines, one_line, por_rosales, via_plasencia, directa, monfrague = listed
+    two_lines, one_line, por_merida, por_huelva, por_rosales, via_plasencia, directa, monfrague = (
+        listed
+    )
+    assert [v.length_km for v in (por_merida, por_huelva)] == [478.3, 607.0]
+    assert all(
+        x.from_node_id == "puertollano" and x.to_node_id == "sevilla-santa-justa"
+        for x in (por_merida, por_huelva)
+    )
     assert [d.length_km for d in (por_rosales, via_plasencia)] == [638.1, 638.8]
     assert [d.length_km for d in (directa, monfrague)] == [766.9, 767.6]
     # no se listan las dos vueltas por Granada hasta la bifurcación de Málaga ni las dos que
@@ -2226,22 +2253,18 @@ def test_a_route_that_strays_far_from_a_shorter_one_is_dropped(graph: Graph) -> 
     Ya no se puede volver por los andenes de otro ancho en Atocha.
     """
     sevilla = "sevilla-santa-justa"
-    assert [r.length_km for r in find_routes(graph, sevilla, MANZANARES)] == [363.9, 373.8]
+    rutas = find_routes(graph, sevilla, MANZANARES)
+    assert [r.length_km for r in rutas] == [373.8, 582.1, 710.8]
     unfiltered = find_routes(graph, sevilla, MANZANARES, max_ratio=None)
-    assert [r.length_km for r in unfiltered][:4] == [363.9, 373.8, 643.3, 834.2]
+    assert [r.length_km for r in unfiltered][:5] == [373.8, 582.1, 643.3, 710.8, 834.2]
     assert "granada" in unfiltered[2].node_ids
     assert unfiltered[2].reverse_node_ids == [CORDOBA]
-    assert all(r.length_km != 666.4 for r in unfiltered)
-    assert unfiltered[3].reverse_node_ids == [MADRID] and "zafra" in unfiltered[3].node_ids
-    assert "lora-del-rio" in unfiltered[1].node_ids and "cordoba" in unfiltered[1].node_ids
-    assert all(r.length_km != 371.2 for r in unfiltered)
-    # los dos caminos que se apartan en Córdoba se conservan: 244,6 km frente a 237,2 km
-    assert [r.length_km for r in find_routes(graph, MADRID, CORDOBA)] == [
-        343.6,
-        433.3,
-        440.7,
-        479.8,
-    ]
+    assert all(r.length_km not in (363.9, 371.2, 666.4) for r in unfiltered)
+    assert unfiltered[4].reverse_node_ids == [MADRID] and "zafra" in unfiltered[4].node_ids
+    assert "lora-del-rio" in rutas[0].node_ids and "cordoba" in rutas[0].node_ids
+    assert "cabeza-del-buey" in rutas[1].node_ids
+    assert rutas[2].reverse_node_ids == ["huelva"]
+    assert [r.length_km for r in find_routes(graph, MADRID, CORDOBA)] == [343.6, 440.7]
 
 
 def test_a_bypass_counts_as_part_of_its_line(graph: Graph) -> None:
@@ -2436,9 +2459,9 @@ def test_a_closed_station_stretch_is_saved_by_its_bypass_and_the_other_way_round
 ) -> None:
     sin_sierra = Scenario(closures=["zafra-huelva:bif-zafra:fregenal-de-la-sierra"])
     for segment_id, omitted, anterior in (
-        (f"{BCN}:bif-moncasi:bif-cambiador-zaragoza", 45780, 35574),
-        (f"{BCN}:zaragoza-delicias:bif-huesca", 38005, 37519),
-        (f"{BCN}:bif-huesca:bif-canal-imperial", 38005, 37519),
+        (f"{BCN}:bif-moncasi:bif-cambiador-zaragoza", 31860, 25965),
+        (f"{BCN}:zaragoza-delicias:bif-huesca", 25261, 25018),
+        (f"{BCN}:bif-huesca:bif-canal-imperial", 25261, 25018),
     ):
         found = closure_detours(graph, segment_id)
         # Por Extremadura y Huelva hay más rodeos, todos fuera de los visibles.
@@ -2510,13 +2533,13 @@ def test_a_closed_station_stretch_is_saved_by_its_bypass_and_the_other_way_round
     tramo = f"{BCN}:calatayud:cambiador-plasencia-de-jalon"
     completos = closure_detours(graph, tramo)
     assert [d.route.length_km for d in completos.detours[:2]] == [93.2, 94.6]
-    assert completos.omitted == 45779
-    assert closure_detours(graph, tramo, sin_sierra).omitted == 35573
+    assert completos.omitted == 31859
+    assert closure_detours(graph, tramo, sin_sierra).omitted == 25964
     obras = Scenario(closures=["guadalajara-casetas:calatayud:embid-de-jalon"])
     sin_jalon = closure_detours(graph, tramo, obras)
-    assert sin_jalon.omitted == 30333
+    assert sin_jalon.omitted == 21561
     sin_jalon_ni_sierra = Scenario(closures=obras.closures + sin_sierra.closures)
-    assert closure_detours(graph, tramo, sin_jalon_ni_sierra).omitted == 20127
+    assert closure_detours(graph, tramo, sin_jalon_ni_sierra).omitted == 15666
     via_perales, via_valencia, al_cambiador, via_recoletos, via_haro, por_chamartin, *_ = (
         sin_jalon.detours
     )
@@ -2793,14 +2816,18 @@ def test_the_shortest_route_is_the_first_of_the_enumeration(graph: Graph) -> Non
 
 def test_the_shortest_route_respects_the_cap_on_line_changes(graph: Graph) -> None:
     """Con tope, el más corto es el más corto de los que lo cumplen, aunque haya otro más corto."""
-    free = shortest_route(graph, MADRID, CORDOBA, Scenario(closures=[URDA_CIUDAD_REAL]))
-    assert free is not None and len(free.legs) > 1
-    capped = shortest_route(
-        graph, MADRID, CORDOBA, Scenario(closures=[URDA_CIUDAD_REAL]), max_changes=0
-    )
-    assert capped == _first(graph, MADRID, CORDOBA, Scenario(closures=[URDA_CIUDAD_REAL]), 0)
-    assert capped is not None and len(capped.legs) == 1
+    cierre = Scenario(closures=[URDA_CIUDAD_REAL])
+    free = shortest_route(graph, MADRID, "merida", cierre)
+    assert free is not None and len(free.legs) == 4 and free.length_km == 399.2
+    capped = shortest_route(graph, MADRID, "merida", cierre, max_changes=2)
+    assert capped == _first(graph, MADRID, "merida", cierre, 2)
+    assert capped is not None and len(capped.legs) == 3 and capped.length_km == 539.2
+    assert "cabeza-del-buey" in capped.node_ids
     assert capped.length_km > free.length_km
+    assert shortest_route(graph, MADRID, "merida", cierre, max_changes=1) is None
+    convencional = shortest_route(graph, MADRID, CORDOBA, cierre, max_changes=0)
+    assert convencional == _first(graph, MADRID, CORDOBA, cierre, 0)
+    assert convencional is not None and convencional.line_ids == [CONV]
 
 
 def test_the_shortest_route_uses_a_sketched_link_and_knows_when_there_is_none(graph: Graph) -> None:
@@ -2908,11 +2935,13 @@ def test_desde_navalmoral_se_puede_entrar_en_plasencia_o_evitarla(
     )
     directo, antigua, estacion, *otros = find_routes(graph, *extremos, max_ratio=100)
     assert len(otros) == MAX_ROUTES - 3
-    assert [r.length_km for r in otros[:4]] == [1068.8, 1078.7, 1197.6, 1207.5]
-    assert all("zafra" in r.node_ids for r in otros)
-    assert ["huelva" in r.node_ids for r in otros[:4]] == [False, False, True, True]
+    assert [r.length_km for r in otros[:4]] == [809.0, 1078.7, 1207.5, 1348.2]
+    assert all(("zafra" in r.node_ids) != ("cabeza-del-buey" in r.node_ids) for r in otros)
+    assert "puertollano" in otros[0].node_ids and "cabeza-del-buey" in otros[0].node_ids
+    assert ["huelva" in r.node_ids for r in otros[:4]] == [False, False, True, False]
     sin_sierra = Scenario(
         closures=[
+            "ciudad-real-puertollano-merida:puertollano:acceso-refineria-puertollano",
             "zafra-huelva:bif-zafra:fregenal-de-la-sierra",
             "cordoba-sevilla-convencional:aguja-los-rosales:majarabique-estacion",
             "cordoba-sevilla-convencional:lora-del-rio:rosales-400",
