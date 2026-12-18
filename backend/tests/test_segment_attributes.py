@@ -243,6 +243,7 @@ def test_validate_reports_coverage_and_unregistered_sources(tmp_path: Path) -> N
             "medina-zamora-sanabria": 1,
             "caceres-valencia-de-alcantara": 4,
             "merida-zafra-los-rosales": 17,
+            "zafra-huelva": 12,
             "guillarei-tui": 3,
             "enlace-guillarei": 1,
             "guadalajara-casetas": 35,
@@ -294,6 +295,7 @@ def test_validate_reports_coverage_and_unregistered_sources(tmp_path: Path) -> N
             "medina-zamora-sanabria": 16,
             "caceres-valencia-de-alcantara": 4,
             "merida-zafra-los-rosales": 17,
+            "zafra-huelva": 12,
             "lav-olmedo-ourense": 1,
             "guillarei-tui": 3,
             "enlace-guillarei": 1,
@@ -373,8 +375,9 @@ def test_validate_reports_coverage_and_unregistered_sources(tmp_path: Path) -> N
             "lav-zaragoza-huesca": 3,
             "canfranc-huesca": 17,
             "zaragoza-teruel-sagunt": 40,
-            # los once de Sevilla a Huelva, del mapa 3
-            "sevilla-huelva": 11,
+            # mapa 3, incluidas las dos entradas en Huelva-Mercancías
+            "sevilla-huelva": 12,
+            "zafra-huelva": 12,
             # los dos enlaces que acaban con unos metros de vía de la línea vecina
             "enlace-soto-de-cerrato": 1,
             "enlace-aljucen-la-garrovilla": 1,
@@ -500,6 +503,16 @@ def test_every_segment_of_every_loaded_line_has_its_signalling_with_source_and_d
                             "mando": "sin_dato_publicado" if portela else "ctc",
                             "bloqueo": "sin_dato_publicado" if portela else "bau",
                         }[attribute]
+                    )
+                    continue
+                if net.spec.line.id == "zafra-huelva":
+                    assert value.checked_on == dt.date(2026, 12, 18)
+                    assert value.source_id == DR
+                    assert (
+                        value.value
+                        == {PROTECCION_TREN: "sin_dato_publicado", BLOQUEO: "bt", MANDO: "sin_ctc"}[
+                            attribute
+                        ]
                     )
                     continue
                 if net.spec.line.id == "merida-zafra-los-rosales":

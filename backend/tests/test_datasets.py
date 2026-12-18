@@ -394,7 +394,8 @@ async def test_a_new_file_keeps_the_previous_dataset(
     passes += 413 + 1585  # la de Zaragoza a Logroño, publicados y estimados
     passes += 192 + 448  # la de Castejón a Pamplona, publicados y estimados
     passes += 18 + 66  # la de Miranda de Ebro a Bilbao, publicados y estimados
-    passes += 48 + 391  # la de Sevilla a Huelva, publicados y estimados
+    passes += 48 + 419  # Sevilla a Huelva, incluida la aguja donde entra la vía de Zafra
+    passes += 6 + 100 + 35  # el tramo compartido de la 516 y los de la 512
     # los tres enlaces de #260: Soto de Cerrato, Aljucén a La Garrovilla y el túnel de Madrid
     passes += 6 + 128 + (555 + 387)
     passes += 1427 + 342  # Vitoria–Irún

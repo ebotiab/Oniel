@@ -34,7 +34,9 @@ test('los regionales a Sevilla figuran en el comparador sin los enlaces por carr
     const lista = page.getByTestId('lista-servicios')
     await expect(lista).toContainText(tren)
     await expect(lista).not.toContainText(/17902|17907|35807|35902/)
-    await expect(lista.locator('li')).toHaveCount(2)
+    await expect(lista.locator('li')).toHaveCount(4)
+    await expect(lista).toContainText('13086')
+    await expect(lista).toContainText('13089')
   }
 })
 
@@ -55,6 +57,8 @@ test('solo los regionales que cruzan la Sierra Norte continúan al sur de Zafra 
       const { passes } = await r.json() as { passes: { service: { train_number: string } }[] }
       const regionales = [ida, '18779']
       if (lado === 'zafra-feria:zafra') regionales.push('17902', '17907', ...cortos)
+      else if (['2026-12-18', '2026-12-25', '2027-01-01'].includes(date)) regionales.push('13086', '13089')
+      else if (['2026-12-19', '2027-01-24'].includes(date)) regionales.push('13086', '13087')
       expect(passes.map(p => p.service.train_number).sort()).toEqual(regionales.sort())
     }
   }

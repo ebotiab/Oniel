@@ -137,19 +137,29 @@ def test_the_conventional_line_is_the_alternative_to_high_speed_between_madrid_a
     assert alternative.via[:2] == ["Aranjuez", "Alcázar de San Juan"]
 
 
-def test_towards_sevilla_there_is_no_other_way_in_the_loaded_lines(graph: Graph) -> None:
+def test_hacia_sevilla_hay_otro_camino_por_huelva_para_los_trenes_largos(graph: Graph) -> None:
     trains = [ServicePath("ave-1", "renfe", _path(graph, MADRID, SEVILLA))]
     result = segment_alternatives(graph, trains)
     south = _of(result, f"{LAV}:bif-malaga:majarabique")
-    assert (south.trains, south.with_alternative, south.without_alternative) == (1, 0, 1)
-    assert south.groups[0].alternative is None
-    # entre Córdoba y la bifurcación de Málaga tampoco. Existe la vuelta por Linares-Baeza,
-    # Moreda, Granada y Antequera, pero llega a la bifurcación de Málaga por la línea de Málaga,
-    # que sale de ella hacia el mismo lado que la de Sevilla: para seguir a Sevilla habría que
-    # llegar a Córdoba e invertir la marcha, y ese es el tramo cerrado
     first = _of(result, CORDOBA_BIF_MALAGA)
-    assert (first.with_alternative, first.without_alternative) == (0, 1)
-    assert first.groups[0].alternative is None
+    for tramo in (south, first):
+        assert (tramo.trains, tramo.with_alternative, tramo.without_alternative) == (1, 1, 0)
+        camino = tramo.groups[0].alternative
+        assert camino is not None
+        assert camino.line_ids[-3:] == [
+            "merida-zafra-los-rosales",
+            "zafra-huelva",
+            "sevilla-huelva",
+        ]
+        assert "Huelva" in camino.via
+    # El mismo corte deja sin desvío a un viajero que solo recorre Córdoba–Sevilla.
+    corto = segment_alternatives(
+        graph, [ServicePath("avant-1", "renfe", _path(graph, "cordoba", SEVILLA))]
+    )
+    for tramo_id in (f"{LAV}:bif-malaga:majarabique", CORDOBA_BIF_MALAGA):
+        sin = _of(corto, tramo_id)
+        assert (sin.trains, sin.with_alternative, sin.without_alternative) == (1, 0, 1)
+        assert sin.groups[0].alternative is None
     # un tren a Málaga sí la tiene: llega a su línea sin pasar por la bifurcación hacia Sevilla
     to_malaga = [ServicePath("ave-2", "renfe", _path(graph, MADRID, "malaga-maria-zambrano"))]
     by_granada = _of(segment_alternatives(graph, to_malaga), CORDOBA_BIF_MALAGA)
@@ -476,6 +486,7 @@ def test_snapshot_alternatives_add_up_with_the_counts_of_each_line(
         "medina-zamora-sanabria",
         "caceres-valencia-de-alcantara",
         "merida-zafra-los-rosales",
+        "zafra-huelva",
     ]
     coverage = _read("coverage.json")
     assert str(exported.date) == coverage["reference_date"]
@@ -603,8 +614,9 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     # Los dos regionales de Puebla recorren quince tramos propios y uno de ancho mixto.
     # Solo en ese último comparten vía con trenes que sí disponen de desvío.
     # La 502 añade cuatro tramos sin otro camino para los dos regionales.
-    # Seis trenes hasta Zafra y dos hasta Los Rosales carecen de otro camino.
-    assert (len(none), len(without)) == (236, 552)
+    # La 512 y la separación de las vías en Huelva-Mercancías añaden trece tramos.
+    # Por Huelva hay un rodeo para parte de los trenes de dos tramos de la 010.
+    assert (len(none), len(without)) == (247, 565)
     # La convencional ofrece un camino físico desde Calatayud, con el corte
     # del Jalón documentado. Los autobuses no son circulaciones por esa vía.
     jalon = [s for s in exported.segments if s.segment_id.startswith("guadalajara-casetas:")]
@@ -742,7 +754,8 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
         ("conv-ourense-santiago", [(6, 4)] * 3 + [(2, 0)] * 4),
         ("medina-zamora-sanabria", [(2, 2)] * 15),
         ("caceres-valencia-de-alcantara", [(2, 2)] * 4),
-        ("merida-zafra-los-rosales", [(6, 6)] * 7 + [(2, 2)] * 10),
+        ("merida-zafra-los-rosales", [(6, 6)] * 7 + [(4, 4)] + [(2, 2)] * 9),
+        ("zafra-huelva", [(2, 2)] * 3 + [(3, 3)] * 9),
         ("monforte-lugo-coruna", [(12, 6)] * 8 + [(4, 0)] * 11 + [(14, 10)] * 10),
         ("betanzos-ferrol", [(10, 10)] * 10),
         ("ourense-vigo-guixar", [(4, 1)] * 13 + [(0, 0)] * 5 + [(15, 15)] * 3),
@@ -787,9 +800,9 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     # recorren de punta a punta
     bilbao = {k: n for k, n in none.items() if k.startswith("miranda-bilbao:")}
     assert len(bilbao) == 3 and set(bilbao.values()) == {8}
-    # la de Sevilla a Huelva, entera: a Huelva solo llega ella
+    # El rodeo por Extremadura no cumple los límites del recorrido alternativo.
     huelva = {k: n for k, n in none.items() if k.startswith("sevilla-huelva:")}
-    assert len(huelva) == 11
+    assert len(huelva) == 12
     irun = {k: n for k, n in none.items() if k.startswith("vitoria-irun:")}
     assert len(irun) == 15 and set(irun.values()) == {12, 17}
     extremadura_lines = (
@@ -803,6 +816,7 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
         "medina-zamora-sanabria:",
         "caceres-valencia-de-alcantara:",
         "merida-zafra-los-rosales:",
+        "zafra-huelva:",
         f"{LAV_OURENSE}:",
         f"{LAV_BURGOS}:",
         f"{LEON_GIJON}:",
@@ -854,8 +868,6 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
         "enlace-jesus-joaquin-sorolla:cambio-tension-jesus:bif-joaquin-sorolla-uic": 4,
         "barcelona-sants-franca:bif-arago:bif-glories-clot": 76,
         "barcelona-sants-franca:bif-glories-clot:barcelona-estacio-de-franca": 76,
-        f"{LAV}:bif-malaga:majarabique": 89,
-        f"{LAV}:majarabique:sevilla-santa-justa": 85,
         f"{CONV}:alcolea-de-cordoba:rabanales": 25,
         f"{CONV}:rabanales:cordoba": 44,
         "enlace-gobantes-bobadilla:bif-gobantes:bif-bobadilla": 6,
@@ -1197,15 +1209,16 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     )
     assert (regional.trains, regional.length_km) == (22, 151.0)
     assert regional.alternative is None
-    # Granada queda unida por los dos lados (la convencional de Moreda y la alta velocidad de
-    # Antequera), así que ni la alta velocidad de Granada ni Córdoba – bifurcación de Málaga
-    # figuran ya: sus trenes de largo recorrido tienen otro camino, aunque sea por una línea de
-    # otro ancho. Los de recorrido corto (los Avant de Sevilla, Málaga y Granada), no. Y desde
-    # la regla de giro, tampoco los que siguen de Córdoba a Sevilla: la vuelta por Granada llega
-    # a la bifurcación de Málaga por la línea de Málaga, y para tomar la de Sevilla habría que
-    # invertir la marcha en Córdoba
+    # En la 010, los trenes de largo recorrido pueden rodear el corte por
+    # Extremadura y Huelva. Se mantienen los 22 sin alternativa en los tres tramos.
+    for tramo_sur, trenes in (
+        ("bif-malaga:majarabique", 89),
+        ("majarabique:sevilla-santa-justa", 85),
+    ):
+        tr = _of(exported.segments, f"{LAV}:{tramo_sur}")
+        assert (tr.trains, tr.without_alternative) == (trenes, 22)
     first = _of(exported.segments, CORDOBA_BIF_MALAGA)
-    assert (first.trains, first.without_alternative) == (146, 89)
+    assert (first.trains, first.without_alternative) == (146, 22)
     loja = _of(exported.segments, f"{LAV_GRANADA}:loja:bif-tocon")
     assert (loja.trains, loja.without_alternative) == (24, 14)
     # para los 6 trenes de Madrid a Granada (los dos Alvia que siguen a Almería cuentan con

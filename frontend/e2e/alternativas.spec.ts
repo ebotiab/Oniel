@@ -28,7 +28,7 @@ test.describe('Tramos sin otro camino', () => {
     await page.goto('/sin-otro-camino')
     await expect(page.getByTestId('lista-sin-alternativa').locator('> li')).toHaveCount(sinOtroCamino.lineas.length)
     await page.goto('/tramo/lav-madrid-sevilla:bif-malaga:majarabique')
-    await expect(page.getByTestId('tramo-alternativa')).toContainText('sus 73 trenes no tendrían otro camino')
+    await expect(page.getByTestId('tramo-alternativa')).toContainText(fraseOtroCamino('lav-madrid-sevilla:bif-malaga:majarabique'))
     expect(pedidas).toBe(0)
   })
 
@@ -107,12 +107,12 @@ test.describe('Tramos sin otro camino', () => {
     await expect(page.getByTestId('detalle-tramo')).not.toContainText(/criticidad/i)
   })
 
-  test('hacia Sevilla, el tramo dice que sus trenes no tienen otro camino en las líneas cargadas', async ({ page }) => {
+  test('hacia Sevilla, la ficha separa los trenes con otro camino por Huelva y los que no lo tienen', async ({ page }) => {
     await page.goto('/tramo/lav-madrid-sevilla:bif-malaga:majarabique')
     await abrirPanel(page)
-    await expect(page.getByTestId('tramo-alternativa')).toHaveText(
-      'Si este tramo se cortara, sus 73 trenes no tendrían otro camino en las líneas que Oniel tiene cargadas. No quiere decir que no exista en la red real.',
-    )
+    const resumen = page.getByTestId('tramo-alternativa')
+    await expect(resumen).toContainText('22 de sus 73 trenes no tendrían otro camino')
+    await expect(resumen).toContainText('32, entre Madrid-Puerta de Atocha y Sevilla-Santa Justa), 297 km más')
     // Iryo también pasa por aquí y sus trenes salen de una compilación no oficial: la ficha lo dice junto al recuento
     await expect(page.getByTestId('tramo-operadores-no-oficiales')).toContainText('Iryo')
     await page.getByTestId('mas-detalle').locator('summary').click()
@@ -121,7 +121,9 @@ test.describe('Tramos sin otro camino', () => {
     // punto que los que siguen a Huelva sin entrar en la estación.
     await expect(grupos).toHaveCount(8)
     await expect(grupos.filter({ hasText: '3 trenes entre Madrid-Puerta de Atocha y Cambiador de Majarabique' })).toHaveCount(1)
-    for (const grupo of await grupos.all()) await expect(grupo).toContainText('sin otro camino en las líneas cargadas.')
+    await expect(grupos.filter({ hasText: 'sin otro camino en las líneas cargadas.' })).toHaveCount(2)
+    await expect(grupos.filter({ hasText: 'otro camino por' })).toHaveCount(6)
+    await expect(grupos.first()).toContainText('Zafra – Huelva')
   })
 
   test('los regionales de Manzanares a Ciudad Real conservan sus alternativas tras terminar los desvíos', async ({ page }) => {
@@ -166,10 +168,11 @@ test.describe('Tramos sin otro camino', () => {
       await expect(fila.locator('.cuantos')).toHaveText(l.min === l.max ? (l.max === 1 ? '1 tren' : `${l.max} trenes`) : `de ${l.min} a ${l.max} trenes`)
       await expect(fila).toContainText(l.tramos === l.total ? `Toda la línea, ${l.tramos} tramos` : l.tramos === 1 ? `1 de sus ${l.total} tramos` : `${l.tramos} de sus ${l.total} tramos`)
     }
-    // un renglón escrito a mano, de la primera línea: los dos tramos que llevan a Sevilla desde la bifurcación de Málaga
-    const sevilla = page.getByTestId('sin-camino-linea-lav-madrid-sevilla')
-    await expect(sevilla).toContainText('Madrid – Sevilla')
-    await expect(sevilla).toContainText('2 de sus 13 tramos')
+    // Ambos tramos de este ramal siguen sin desvío aunque Mérida tenga otra salida.
+    const ramal = page.getByTestId('sin-camino-linea-ramal-merida')
+    await expect(ramal).toContainText('Aljucén – Mérida')
+    await expect(ramal).toContainText('Toda la línea, 2 tramos')
+    await expect(page.getByTestId('sin-camino-linea-lav-madrid-sevilla')).toHaveCount(0)
     // una línea con otro camino en todos sus tramos no figura (por ejemplo, la de Alcázar de San Juan a Albacete): la lista tiene solo los renglones de arriba
     await expect(vista).toContainText(`Trenes del ${fechaReferencia}`)
     await expect(vista).not.toContainText(/criticidad/i)
@@ -196,13 +199,11 @@ test.describe('Tramos sin otro camino', () => {
     await expect(yeles).toContainText('148 trenes')
     await expect(yeles).toContainText('30 sin él')
     await expect(yeles).toContainText('+90 km · +1 h 8 min')
-    // de Córdoba a la bifurcación de Málaga pasan también los que no paran en Madrid. Los que siguen a Sevilla no
-    // tienen otro camino: la vuelta por Granada llega a la bifurcación por la línea de Málaga, y para tomar la de
-    // Sevilla habría que invertir la marcha en Córdoba, que es lo cortado. Los de Málaga sí lo tienen
+    // Los trenes largos pueden rodear el corte por Zafra y Huelva.
     const cordoba = otros.filter({ hasText: 'Córdoba – Bifurcación Málaga-Alta Velocidad' })
     await expect(cordoba).toContainText('118 trenes')
-    await expect(cordoba).toContainText('73 sin él')
-    await expect(cordoba).toContainText('+140 km · +2 h 21 min')
+    await expect(cordoba).toContainText('22 sin él')
+    await expect(cordoba).toContainText('+297 km')
     await expect(resto).toContainText('no mira si el tren cabe por él')
     // entre la estación de Moreda y la bifurcación no pasa ningún tren: no está en ninguna lista
     await expect(vista).not.toContainText('Moreda – Bifurcación Almería')
@@ -214,40 +215,40 @@ test.describe('Tramos sin otro camino', () => {
 
   test('al abrir una línea salen sus tramos en orden y se puede simular un cierre', async ({ page }) => {
     await page.goto('/sin-otro-camino')
-    const linea = page.getByTestId('sin-camino-linea-lav-madrid-sevilla')
-    const boton = linea.getByRole('button', { name: /Madrid – Sevilla/ })
+    const linea = page.getByTestId('sin-camino-linea-ramal-merida')
+    const boton = linea.getByRole('button', { name: /Aljucén – Mérida/ }).and(linea.locator('[aria-expanded]'))
     await expect(boton).toHaveAttribute('aria-expanded', 'false')
     await boton.click()
     await expect(boton).toHaveAttribute('aria-expanded', 'true')
     // en el orden en que se recorre la línea, no por trenes
     const tramos = linea.locator('ol > li')
     await expect(tramos).toHaveCount(2)
-    await expect(tramos.nth(0)).toContainText('Bifurcación Málaga-Alta Velocidad – Cambiador de Majarabique')
-    await expect(tramos.nth(0)).toContainText('73 trenes')
-    await expect(tramos.nth(1)).toContainText('Cambiador de Majarabique – Sevilla-Santa Justa')
-    await expect(tramos.nth(1)).toContainText('70 trenes')
+    await expect(tramos.nth(0)).toContainText('Bifurcación Granja-Las Encinas – Aljucén')
+    await expect(tramos.nth(0)).toContainText('14 trenes')
+    await expect(tramos.nth(1)).toContainText('Aljucén – Mérida')
+    await expect(tramos.nth(1)).toContainText('22 trenes')
     // al elegir un tramo se pinta en azul en el mapa y se despliega en el sitio
-    const tramo = page.getByTestId('tramo-lav-madrid-sevilla:bif-malaga:majarabique')
+    const tramo = page.getByTestId('tramo-ramal-merida:bif-granja-las-encinas:aljucen')
     await tramo.click()
     await expect(tramo).toHaveAttribute('aria-pressed', 'true')
     await expect(page.getByTestId('mapa')).toHaveAttribute('data-recorrido-elegido', '1')
     const detalle = page.getByTestId('sin-camino-detalle')
-    await expect(detalle).toContainText(/Los más numerosos \(\d+\) van entre .+ y Sevilla-Santa Justa\./)
-    await expect(page.getByTestId('sin-camino-ficha')).toHaveAttribute('href', '/tramo/lav-madrid-sevilla:bif-malaga:majarabique')
+    await expect(detalle).toContainText(/Los más numerosos \(\d+\) van entre .+ y Mérida\./)
+    await expect(page.getByTestId('sin-camino-ficha')).toHaveAttribute('href', '/tramo/ramal-merida:bif-granja-las-encinas:aljucen')
     const simular = page.getByTestId('sin-camino-simular')
     await expect(simular).toHaveText('Simular su cierre')
-    await expect(simular).toHaveAttribute('href', '/tramo/lav-madrid-sevilla:bif-malaga:majarabique/cierre')
+    await expect(simular).toHaveAttribute('href', '/tramo/ramal-merida:bif-granja-las-encinas:aljucen/cierre')
     // la simulación del cierre de ese tramo, a un toque
     await simular.click()
-    await expect(page).toHaveURL(/\/tramo\/lav-madrid-sevilla:bif-malaga:majarabique\/cierre$/)
+    await expect(page).toHaveURL(/\/tramo\/ramal-merida:bif-granja-las-encinas:aljucen\/cierre$/)
     await expect(page.getByTestId('panel-simulacion')).toBeVisible()
   })
 
   test('desde el detalle de una línea se abre la ficha del tramo elegido', async ({ page }) => {
     await page.goto('/sin-otro-camino')
-    const linea = page.getByTestId('sin-camino-linea-lav-madrid-sevilla')
-    const boton = linea.getByRole('button', { name: /Madrid – Sevilla/ })
-    const tramo = page.getByTestId('tramo-lav-madrid-sevilla:bif-malaga:majarabique')
+    const linea = page.getByTestId('sin-camino-linea-ramal-merida')
+    const boton = linea.getByRole('button', { name: /Aljucén – Mérida/ }).and(linea.locator('[aria-expanded]'))
+    const tramo = page.getByTestId('tramo-ramal-merida:bif-granja-las-encinas:aljucen')
     // El ramal de Jaén se mantiene en el mapa, pero hoy no tiene trenes que desviar.
     await expect(linea).toBeVisible()
     await expect(page.getByTestId('sin-camino-linea-espeluy-jaen')).toHaveCount(0)
@@ -256,7 +257,7 @@ test.describe('Tramos sin otro camino', () => {
     await tramo.click()
     await expect(tramo).toHaveAttribute('aria-pressed', 'true')
     await page.getByTestId('sin-camino-ficha').click()
-    await expect(page).toHaveURL(/\/tramo\/lav-madrid-sevilla:bif-malaga:majarabique$/)
+    await expect(page).toHaveURL(/\/tramo\/ramal-merida:bif-granja-las-encinas:aljucen$/)
     await expect(page.getByTestId('detalle-tramo')).toBeVisible()
   })
 

@@ -1,0 +1,401 @@
+{
+  "line": {
+    "id": "zafra-huelva",
+    "name": "Línea convencional Zafra – Huelva",
+    "short_name": "512",
+    "sort_order": 113,
+    "zone": "andalucia",
+    "mode": "ferrocarril",
+    "infrastructure_manager": "adif",
+    "gauge_mm": 1668,
+    "electrification": "Sin electrificar",
+    "max_speed_kmh": 120,
+    "tracks": 1,
+    "reference_length_km": 180.774,
+    "status": "disponible",
+    "verification_source_id": "adif-tramos-v68",
+    "description": "Los trenes de Zafra comparten los primeros metros con la línea de Los Rosales. Se separan de ella para cruzar la sierra por Fregenal, Cumbres Mayores y Jabugo. En Huelva-Mercancías se incorporan a la línea de Sevilla. Algunos regionales solo hacen el trayecto entre Jabugo y Huelva.",
+    "geometry_source": {
+      "source_id": "osm-relation-2424051",
+      "parts": [
+        {
+          "file": "raw/osm/relation_2424051_zafra_huelva_2026-12-18.json",
+          "relation_id": 2424051,
+          "source_id": "osm-relation-2424051",
+          "trim": true,
+          "from": [
+            -6.4021784,
+            38.4108894
+          ],
+          "to": [
+            -6.7992164,
+            37.9008261
+          ]
+        },
+        {
+          "source_id": "adif-tramos-v68",
+          "file": "raw/adif/tramos_2026-12-16.geojson.gz",
+          "adif_sections": [
+            "045120030"
+          ],
+          "trim": true,
+          "from": [
+            -6.7992164,
+            37.9008261
+          ],
+          "to": [
+            -6.8059918,
+            37.8898946
+          ]
+        },
+        {
+          "file": "raw/osm/relation_2424051_zafra_huelva_2026-12-18.json",
+          "relation_id": 2424051,
+          "source_id": "osm-relation-2424051",
+          "trim": true,
+          "from": [
+            -6.8059918,
+            37.8898946
+          ],
+          "to": [
+            -6.916968,
+            37.2610823
+          ]
+        },
+        {
+          "file": "raw/osm/way_195670797_aguja_huelva_2026-12-18.json",
+          "way_id": 195670797,
+          "source_id": "osm-way-195670797",
+          "from": [
+            -6.916968,
+            37.2610823
+          ],
+          "to": [
+            -6.9190974,
+            37.2594135
+          ]
+        }
+      ]
+    }
+  },
+  "operators": [
+    {
+      "id": "adif",
+      "name": "Adif / Adif Alta Velocidad",
+      "role": "administrador_infraestructura",
+      "source_id": "adif-mapa-red"
+    },
+    {
+      "id": "renfe",
+      "name": "Renfe Viajeros",
+      "role": "operador",
+      "source_id": "renfe-gtfs-av-ld-md"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "bif-zafra",
+      "name": "Bifurcación de Zafra",
+      "kind": "bifurcacion",
+      "position": {
+        "lon": -6.4021784,
+        "lat": 38.4108894
+      },
+      "shared": true,
+      "anchor_geometry": true,
+      "rank": "secundario"
+    },
+    {
+      "id": "fregenal-de-la-sierra",
+      "name": "Fregenal de la Sierra",
+      "kind": "estacion",
+      "adif_code": "42005",
+      "source_id": "adif-dependencias-jabugo",
+      "position": {
+        "lon": -6.6377993549396,
+        "lat": 38.1676869159114
+      },
+      "description": "Primera parada desde Zafra. Antes de llegar, el regional pasa por Valencia del Ventoso sin detenerse."
+    },
+    {
+      "id": "cumbres-mayores",
+      "name": "Cumbres Mayores",
+      "kind": "estacion",
+      "adif_code": "42006",
+      "source_id": "adif-dependencias-jabugo",
+      "position": {
+        "lon": -6.63100775859713,
+        "lat": 38.0532714899812
+      },
+      "description": "Entre Fregenal de la Sierra y Jabugo, es la primera parada de la provincia de Huelva viniendo de Zafra."
+    },
+    {
+      "id": "jabugo-galaroza",
+      "name": "Jabugo-Galaroza",
+      "kind": "estacion",
+      "adif_code": "42008",
+      "source_id": "adif-dependencias-jabugo",
+      "position": {
+        "lon": -6.77304442864878,
+        "lat": 37.9279548149329
+      },
+      "description": "Aquí empiezan y terminan los regionales que solo hacen el trayecto de la sierra a Huelva. Los de Zafra siguen por Cumbres Mayores."
+    },
+    {
+      "id": "almonaster-cortegana",
+      "name": "Almonaster-Cortegana",
+      "kind": "estacion",
+      "adif_code": "42009",
+      "source_id": "adif-dependencias-jabugo",
+      "position": {
+        "lon": -6.79732867400764,
+        "lat": 37.9012212716681
+      },
+      "description": "Los trenes de Huelva a la sierra paran aquí antes de llegar a Jabugo-Galaroza."
+    },
+    {
+      "id": "valdelamusa",
+      "name": "Valdelamusa",
+      "kind": "estacion",
+      "adif_code": "42012",
+      "source_id": "adif-dependencias-jabugo",
+      "position": {
+        "lon": -6.87373067466033,
+        "lat": 37.7871247093668
+      },
+      "description": "Se encuentra entre Almonaster-Cortegana y el apeadero de El Tamujoso, en el trayecto de Jabugo a Huelva."
+    },
+    {
+      "id": "el-tamujoso",
+      "name": "El Tamujoso",
+      "kind": "estacion",
+      "adif_code": "42013",
+      "source_id": "adif-dependencias-jabugo",
+      "position": {
+        "lon": -6.90053923491517,
+        "lat": 37.7203199339685
+      },
+      "description": "El regional para en este apeadero antes de llegar a Calañas desde Valdelamusa."
+    },
+    {
+      "id": "calanas",
+      "name": "Calañas",
+      "kind": "estacion",
+      "adif_code": "42015",
+      "source_id": "adif-dependencias-jabugo",
+      "position": {
+        "lon": -6.87648814999393,
+        "lat": 37.6519666591313
+      },
+      "description": "Los regionales de Zafra y Jabugo coinciden aquí. Hacia Huelva, unos paran en los tres apeaderos siguientes y otros van directamente a Gibraleón."
+    },
+    {
+      "id": "los-milanos",
+      "name": "Los Milanos",
+      "kind": "estacion",
+      "adif_code": "42016",
+      "source_id": "adif-dependencias-jabugo",
+      "position": {
+        "lon": -6.91984550673822,
+        "lat": 37.5861858443314
+      },
+      "description": "Primero de los tres apeaderos entre Calañas y Gibraleón. La parada depende del tren."
+    },
+    {
+      "id": "el-cobujon",
+      "name": "El Cobujón",
+      "kind": "estacion",
+      "adif_code": "42018",
+      "source_id": "adif-dependencias-jabugo",
+      "position": {
+        "lon": -6.95339912391811,
+        "lat": 37.5165007548461
+      },
+      "description": "Apeadero entre Los Milanos y Belmonte. Paran aquí los regionales que hacen las tres paradas entre Calañas y Gibraleón."
+    },
+    {
+      "id": "belmonte",
+      "name": "Belmonte",
+      "kind": "estacion",
+      "adif_code": "42019",
+      "source_id": "adif-dependencias-jabugo",
+      "position": {
+        "lon": -6.94754973394167,
+        "lat": 37.4618416952825
+      },
+      "description": "Último apeadero antes de Gibraleón en el trayecto desde Calañas. Los trenes que van directos de una a otra pasan sin parar."
+    },
+    {
+      "id": "gibraleon",
+      "name": "Gibraleón",
+      "kind": "estacion",
+      "adif_code": "42020",
+      "source_id": "adif-dependencias-jabugo",
+      "position": {
+        "lon": -6.96232238436878,
+        "lat": 37.3679113663781
+      },
+      "description": "Última parada antes de Huelva. La vía procedente de Calañas alcanza la de Sevilla en Huelva-Mercancías."
+    },
+    {
+      "id": "aguja-huelva",
+      "name": "Aguja de Huelva-Mercancías",
+      "kind": "bifurcacion",
+      "position": {
+        "lon": -6.9190974,
+        "lat": 37.2594135
+      },
+      "shared": true,
+      "anchor_geometry": true,
+      "rank": "secundario"
+    }
+  ],
+  "connections": [],
+  "attribute_sections": [
+    {
+      "attribute": "tracks",
+      "from_node": "bif-zafra",
+      "to_node": "aguja-huelva",
+      "value": 1,
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-18",
+      "note": "La línea 512 figura con vía única en la edición V68 de Adif."
+    },
+    {
+      "attribute": "gauge",
+      "from_node": "bif-zafra",
+      "to_node": "aguja-huelva",
+      "value": "iberico",
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-18",
+      "note": "Ancho ibérico en el inventario V68 de Adif."
+    },
+    {
+      "attribute": "electrification",
+      "from_node": "bif-zafra",
+      "to_node": "aguja-huelva",
+      "value": "Sin electrificar",
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-18",
+      "note": "Las seis secciones de la línea 512 carecen de electrificación. La vía general hasta la aguja de Huelva-Mercancías figura también sin catenaria en OpenStreetMap."
+    },
+    {
+      "attribute": "proteccion_tren",
+      "from_node": "bif-zafra",
+      "to_node": "aguja-huelva",
+      "value": "sin_dato_publicado",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-18",
+      "note": "El mapa 4 no indica ASFA en todo el recorrido. La renovación incluye nuevas balizas. Queda por confirmar su entrada en servicio."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "bif-zafra",
+      "to_node": "aguja-huelva",
+      "value": "bt",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-18",
+      "note": "El mapa 4 identifica el bloqueo telefónico. Adif ha anunciado su sustitución por bloqueo de liberación automática de vía única."
+    },
+    {
+      "attribute": "mando",
+      "from_node": "bif-zafra",
+      "to_node": "aguja-huelva",
+      "value": "sin_ctc",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-18",
+      "note": "El mapa 4 indica bloqueo sin control de tráfico centralizado. El telemando desde Sevilla está previsto en la renovación."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "bif-zafra",
+      "to_node": "fregenal-de-la-sierra",
+      "value": 120,
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-18",
+      "note": "Máxima de 120 km/h entre Zafra y Fregenal de la Sierra en el mapa 3."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "fregenal-de-la-sierra",
+      "to_node": "calanas",
+      "value": 100,
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-18",
+      "note": "Máxima de 100 km/h entre Fregenal de la Sierra y Calañas en el mapa 3."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "calanas",
+      "to_node": "aguja-huelva",
+      "value": 115,
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-18",
+      "note": "Máxima de 115 km/h entre Calañas y Huelva-Mercancías en el mapa 3."
+    }
+  ],
+  "corridor_filter": {
+    "description": "Regionales de Zafra y de Jabugo que circulan entre la sierra y Huelva.",
+    "required_stop_ids": [
+      "42008",
+      "42020"
+    ]
+  },
+  "stop_mappings": {
+    "42005": {
+      "node": "fregenal-de-la-sierra"
+    },
+    "42006": {
+      "node": "cumbres-mayores"
+    },
+    "42008": {
+      "node": "jabugo-galaroza"
+    },
+    "42009": {
+      "node": "almonaster-cortegana"
+    },
+    "42012": {
+      "node": "valdelamusa"
+    },
+    "42013": {
+      "node": "el-tamujoso"
+    },
+    "42015": {
+      "node": "calanas"
+    },
+    "42016": {
+      "node": "los-milanos"
+    },
+    "42018": {
+      "node": "el-cobujon"
+    },
+    "42019": {
+      "node": "belmonte"
+    },
+    "42020": {
+      "node": "gibraleon"
+    },
+    "40100": {
+      "exits": [
+        "bif-zafra"
+      ],
+      "via": [
+        {
+          "line": "merida-zafra-los-rosales",
+          "node": "bif-zafra"
+        }
+      ]
+    },
+    "43019": {
+      "exits": [
+        "aguja-huelva"
+      ],
+      "via": [
+        {
+          "line": "sevilla-huelva",
+          "node": "aguja-huelva"
+        }
+      ]
+    }
+  }
+}
