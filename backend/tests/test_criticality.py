@@ -505,6 +505,7 @@ def test_snapshot_alternatives_add_up_with_the_counts_of_each_line(
         "oviedo-trubia",
         "oviedo-llanes-santander",
         "santander-bilbao-concordia",
+        "asuncion-aranguren",
     ]
     coverage = _read("coverage.json")
     assert str(exported.date) == coverage["reference_date"]
@@ -646,7 +647,14 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     # El rodeo de Oviedo a Santander por Palencia supera el doble del recorrido.
     # A Bilbao La Concordia solo se llega por Aranguren. A partir de ese
     # enlace también pasan los dos regionales de la línea de León.
-    assert (len(none), len(without)) == (294, 730)
+    # En Mataporquera un regional de vía estrecha no puede desviarse al
+    # corredor de ancho ibérico de Palencia a Santander.
+    assert (len(none), len(without)) == (344, 780)
+    assert [
+        (s.trains, s.without_alternative)
+        for s in exported.segments
+        if s.segment_id.startswith("asuncion-aranguren:")
+    ] == [(2, 2)] * 50
     assert (
         sorted(
             (s.trains, s.without_alternative)
@@ -914,6 +922,7 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
         "oviedo-trubia:",
         "oviedo-llanes-santander:",
         "santander-bilbao-concordia:",
+        "asuncion-aranguren:",
         f"{LAV_OURENSE}:",
         f"{LAV_BURGOS}:",
         f"{LEON_GIJON}:",
