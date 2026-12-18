@@ -154,3 +154,45 @@ test('el 20 de noviembre las horas y permisos se conservan hasta las terminales 
     )
   }
 })
+
+const tramoEnlace = 'lav-cordoba-malaga:puente-genil-herrera:antequera-santa-ana'
+
+test('los enlaces de Ronda, San Roque y Algeciras se hacen en estaciones distintas', async ({ page }) => {
+  for (const [estacion, texto] of [
+    ['antequera-av', 'entre Antequera AV y Algeciras se hacen en autobús'],
+    ['antequera-santa-ana', 'entre Madrid y Ronda cambian aquí del AVE al autobús'],
+    [malaga, 'San Roque-La Línea y Algeciras continúan en autobús desde Málaga'],
+  ]) {
+    await page.goto('/nodo/' + estacion)
+    const ficha = page.getByTestId('detalle-nodo')
+    await expect(ficha).toContainText(texto)
+    await expect(ficha).toContainText('revisado el 18 de diciembre')
+    const filas = ficha.locator('.lista-servicios li')
+    await expect(filas.filter({ hasText: /09331|09366|1306[2-5]|1307[67]|3506[245]|35077/ })).toHaveCount(0)
+    if (estacion !== 'antequera-av') {
+      for (const numero of ['02082', '02193']) {
+        await expect(filas.filter({ hasText: 'AVE ' + numero })).toHaveCount(1)
+      }
+    }
+  }
+})
+
+test('cada billete a Algeciras deja un único AVE y conserva Puente Genil en las tres ediciones @api', async ({ request }) => {
+  test.skip(Boolean(process.env.ONIEL_E2E_STATIC), 'Compara varias fechas en la API.')
+  for (const date of ['2026-12-16', '2026-12-17', '2026-12-18', '2026-12-24', '2026-12-31', '2027-01-01', '2027-01-24']) {
+    const params = { date }
+    const resp = await request.get('/api/segments/' + tramoEnlace + '/services', { params })
+    expect(resp.ok()).toBe(true)
+    const datos = await resp.json() as SegmentServicesOut
+    const numeros = datos.passes.map((p) => p.service.train_number)
+    const coinciden = numeros.filter((n) => ['09331', '09366', '02082', '02193', '02197'].includes(n)).sort()
+    expect(coinciden).toEqual(['2026-12-24', '2026-12-31'].includes(date) ? ['02082', '02193'] : ['02082', '02193', '02197'])
+    const norte = datos.passes.find((p) => p.service.train_number === '02193')
+    expect(norte?.kind).toBe('publicado')
+    expect(norte?.exit).toBe(date === '2026-12-16' ? '19:26' : '19:31')
+    const detalle = await request.get('/api/services/' + norte?.service.id, { params })
+    expect(detalle.ok()).toBe(true)
+    const viaje = await detalle.json() as { stops: { stop_id: string }[] }
+    expect(viaje.stops.map((s) => s.stop_id)).toEqual(['54413', '02003', '02002', '50500', '60000'])
+  }
+})
