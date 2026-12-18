@@ -255,11 +255,15 @@ jobs:
 
   # Solo los casos @api existentes: el resto sigue en los fragmentos estáticos.
   integracion-api:
-    name: Integración · visor y API local
+    name: Integración · visor y API local ${{ matrix.fragmento }}/${{ strategy.job-total }}
     needs: cambios
     if: needs.cambios.outputs.integracion == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 14
+    strategy:
+      fail-fast: false
+      matrix:
+        fragmento: [1, 2]
     services:
       postgres:
         # La caché pública de Google sirve la imagen oficial de Docker Hub.
@@ -315,12 +319,13 @@ jobs:
         run: .github/scripts/integracion-api.sh
         env:
           ONIEL_DATABASE_URL: postgresql://oniel@127.0.0.1:5432/oniel_integracion
+          ONIEL_FRAGMENTO_API: ${{ matrix.fragmento }}/${{ strategy.job-total }}
 
       - name: Conservar importación, API, informe, trazas y capturas
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: integracion-api
+          name: integracion-api-${{ matrix.fragmento }}
           path: |
             ${{ runner.temp }}/oniel-integracion
             frontend/test-results

@@ -61,7 +61,10 @@ done
 [ "$lista" = true ] || { echo '::error::La API local no arrancó a tiempo.'; cat "$registros/api.log"; exit 1; }
 
 cd frontend
-timeout --kill-after=10s 8m npx playwright test --config ../.github/scripts/playwright-integracion.config.mts --reporter=list,json
+# En local se ejecutan todos los casos. En Actions cada máquina recibe su fracción.
+timeout --kill-after=10s 8m npx playwright test \
+  --config ../.github/scripts/playwright-integracion.config.mts \
+  --shard="${ONIEL_FRAGMENTO_API:-1/1}" --reporter=list,json
 # No basta con verde si accidentalmente se han omitido los casos que este trabajo debe cubrir.
 node --input-type=module - <<'JS'
 import { readFileSync } from 'node:fs'
