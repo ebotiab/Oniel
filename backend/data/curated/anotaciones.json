@@ -1264,6 +1264,26 @@
         "adif-rtc-ortigueira-ribadeo"
       ],
       "checked_on": "2026-12-18"
+    },
+    {
+      "id": "xativa-alcoi-2025-03-24",
+      "kind": "interrupcion",
+      "status": "vigente",
+      "line_id": "xativa-alcoi",
+      "from_node": "xativa",
+      "to_node": "alcoi",
+      "start_date": "2025-03-24",
+      "expected_end_date": null,
+      "expected_end_text": "Adif prevé obras hasta septiembre de 2027. La fecha de reanudación está pendiente de confirmación.",
+      "ended_on": null,
+      "reason": "Las obras de renovación de la vía interrumpen los trenes entre Xàtiva y Alcoi.",
+      "note": "Renfe cubre el viaje entre Xàtiva y Alcoi en autobús. Para ir a Valencia o volver de allí hay que cambiar en Xàtiva a la línea C2 de Cercanías.",
+      "source_ids": [
+        "adif-aviso-alcoi-2025-03",
+        "renfe-plan-alcoi-2025-03",
+        "adif-rtc-xativa-alcoi"
+      ],
+      "checked_on": "2026-12-18"
     }
   ]
 }

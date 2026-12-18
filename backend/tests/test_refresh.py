@@ -243,7 +243,9 @@ def test_el_recorte_de_jaen_no_se_extiende_a_otra_edicion(data_dir: Path, tmp_pa
         # Distancia entre Córdoba y Sevilla en las cuatro semanas de prueba.
         # La lanzadera entre León y La Asunción afecta a los dos sentidos
         # durante 24 días. Cuentan el viaje publicado y el recortado.
-        1738 + 552 + 184 + 115 + 732 + 2 * 4 * 28 + 143 + 2 * 2 * 24,
+        # Otros 431 billetes de la C2 con enlace en autobús a Alcoi
+        # aparecen solo en el fichero sin los ajustes de esta edición.
+        1738 + 552 + 184 + 115 + 732 + 2 * 4 * 28 + 143 + 2 * 2 * 24 + 431,
     )
     editions = [f for f in load_feeds(path) if f.source_id == FEED_SOURCE_ID]
     assert any(c.source_id == "renfe-md-almuradiel-2026-12-17" for c in editions[0].trip_changes)
@@ -258,6 +260,7 @@ def test_el_recorte_de_jaen_no_se_extiende_a_otra_edicion(data_dir: Path, tmp_pa
         transbordos.add(tuple(cambio.road))
     assert transbordos == {("22308",), ("22308", "22300", "22201")}
     assert changes["renfe-lanzadera-asuncion"].road == ["05778"]
+    assert len(changes["renfe-plan-alcoi-2025-03"].trip_ids) == 118
     assert editions[-1].trip_changes == []
 
 

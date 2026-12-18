@@ -33,7 +33,7 @@ test.describe('Línea de València a Alicante por Xàtiva', () => {
     const lineasDe = (id: string) => red.nodes.filter((n) => n.id === id).map((n) => n.line_id).sort()
     expect(lineasDe(NORD)).toEqual(['valencia-castello-tarragona', LINEA])
     expect(lineasDe(ALICANTE)).toEqual(['lav-albacete-alicante', LINEA])
-    expect(lineasDe('xativa')).toEqual([LINEA])
+    expect(lineasDe('xativa')).toEqual([LINEA, 'xativa-alcoi'])
   })
 
   test('toda la línea es de ancho ibérico: dos vías hasta Xàtiva y una desde allí', () => {
