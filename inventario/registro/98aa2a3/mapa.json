@@ -1,0 +1,78 @@
+{
+  "commit": "98aa2a399ca0f7a4e5a2ddd4aeac0058f175347d",
+  "prueba": "En el visor publicado se tomaron tres muestras seguidas al abrir la línea 420 en el móvil y en el escritorio. Se cotejaron en el índice y en la ficha la posición del final de vía de Algeciras y el kilómetro 176,143 de la geometría de la línea. Se comprobaron al menos 620 píxeles del trazo rojo del corte a la resolución del dispositivo. Se exigen al menos 16 franjas horizontales y 10 verticales ocupadas. El Pixel 7 deja solo 604 píxeles rojos puros al reducir la captura a escala CSS. Se conservó la resolución del dispositivo para no perder partes del trazo por el suavizado. Los tiempos incluyen la carga del mapa base y la captura de la pantalla en la máquina de prueba.",
+  "equipos": [
+    {
+      "vista": "movil",
+      "ruta": "/linea/bobadilla-ronda-algeciras",
+      "comprobado": "2026-12-18T22:51:59.097Z",
+      "ancho": 412,
+      "alto": 839,
+      "rojos": [
+        4546,
+        4546,
+        4546
+      ],
+      "franjas": [
+        [
+          22,
+          30
+        ],
+        [
+          22,
+          30
+        ],
+        [
+          22,
+          30
+        ]
+      ],
+      "resolución_px": [
+        1084,
+        2202
+      ],
+      "muestras_ms": [
+        13106,
+        14544,
+        15638
+      ],
+      "errores": 0
+    },
+    {
+      "vista": "escritorio",
+      "ruta": "/linea/bobadilla-ronda-algeciras",
+      "comprobado": "2026-12-18T22:52:11.426Z",
+      "ancho": 1440,
+      "alto": 900,
+      "rojos": [
+        1240,
+        1240,
+        1240
+      ],
+      "franjas": [
+        [
+          28,
+          15
+        ],
+        [
+          28,
+          15
+        ],
+        [
+          28,
+          15
+        ]
+      ],
+      "resolución_px": [
+        1440,
+        900
+      ],
+      "muestras_ms": [
+        9999,
+        10732,
+        11790
+      ],
+      "errores": 0
+    }
+  ]
+}

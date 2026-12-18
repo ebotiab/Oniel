@@ -1,0 +1,1027 @@
+{
+  "commit": "98aa2a399ca0f7a4e5a2ddd4aeac0058f175347d",
+  "consultado": "2026-12-18T22:51:44.682Z",
+  "dias": [
+    {
+      "date": "2026-12-16",
+      "trenes": [
+        "13900",
+        "13901",
+        "13902",
+        "13903",
+        "13904",
+        "13905",
+        "13908",
+        "13909",
+        "13910",
+        "13911"
+      ],
+      "segmento": "bobadilla-ronda-algeciras:bobadilla:campillos",
+      "sin_trenes": 15
+    },
+    {
+      "date": "2026-12-17",
+      "trenes": [
+        "13900",
+        "13901",
+        "13902",
+        "13903",
+        "13904",
+        "13905",
+        "13908",
+        "13909",
+        "13910",
+        "13911"
+      ],
+      "segmento": "bobadilla-ronda-algeciras:campillos:almargen-canete-la-real",
+      "sin_trenes": 15
+    },
+    {
+      "date": "2026-12-18",
+      "trenes": [
+        "13900",
+        "13901",
+        "13902",
+        "13903",
+        "13904",
+        "13905",
+        "13906",
+        "13907",
+        "13908",
+        "13909",
+        "13910",
+        "13911"
+      ],
+      "segmento": "bobadilla-ronda-algeciras:almargen-canete-la-real:setenil",
+      "sin_trenes": 15
+    },
+    {
+      "date": "2026-12-19",
+      "trenes": [
+        "13900",
+        "13901",
+        "13902",
+        "13903",
+        "13904",
+        "13905",
+        "13908",
+        "13909",
+        "13910",
+        "13911"
+      ],
+      "segmento": "bobadilla-ronda-algeciras:setenil:ronda",
+      "sin_trenes": 15
+    },
+    {
+      "date": "2026-12-20",
+      "trenes": [
+        "13900",
+        "13901",
+        "13902",
+        "13903",
+        "13904",
+        "13905",
+        "13906",
+        "13907",
+        "13908",
+        "13909",
+        "13910",
+        "13911"
+      ],
+      "segmento": "bobadilla-ronda-algeciras:ronda:arriate",
+      "sin_trenes": 15
+    },
+    {
+      "date": "2026-12-21",
+      "trenes": [
+        "13900",
+        "13901",
+        "13902",
+        "13903",
+        "13904",
+        "13905",
+        "13908",
+        "13909",
+        "13910",
+        "13911"
+      ],
+      "segmento": "bobadilla-ronda-algeciras:arriate:benaojan-montejaque",
+      "sin_trenes": 15
+    },
+    {
+      "date": "2026-12-22",
+      "trenes": [
+        "13900",
+        "13901",
+        "13902",
+        "13903",
+        "13904",
+        "13905",
+        "13908",
+        "13909",
+        "13910",
+        "13911"
+      ],
+      "segmento": "bobadilla-ronda-algeciras:benaojan-montejaque:jimera-de-libar",
+      "sin_trenes": 15
+    },
+    {
+      "date": "2026-12-23",
+      "trenes": [
+        "13900",
+        "13901",
+        "13902",
+        "13903",
+        "13904",
+        "13905",
+        "13908",
+        "13909",
+        "13910",
+        "13911"
+      ],
+      "segmento": "bobadilla-ronda-algeciras:jimera-de-libar:cortes-de-la-frontera",
+      "sin_trenes": 15
+    },
+    {
+      "date": "2026-12-24",
+      "trenes": [
+        "13900",
+        "13901",
+        "13902",
+        "13903",
+        "13904",
+        "13905",
+        "13906",
+        "13907",
+        "13908",
+        "13909"
+      ],
+      "segmento": "bobadilla-ronda-algeciras:cortes-de-la-frontera:gaucin",
+      "sin_trenes": 15
+    },
+    {
+      "date": "2026-12-25",
+      "trenes": [
+        "13902",
+        "13903",
+        "13904",
+        "13905",
+        "13908",
+        "13909",
+        "13910",
+        "13911"
+      ],
+      "segmento": "bobadilla-ronda-algeciras:gaucin:san-pablo",
+      "sin_trenes": 15
+    },
+    {
+      "date": "2026-12-26",
+      "trenes": [
+        "13900",
+        "13901",
+        "13902",
+        "13903",
+        "13904",
+        "13905",
+        "13908",
+        "13909",
+        "13910",
+        "13911"
+      ],
+      "segmento": "bobadilla-ronda-algeciras:san-pablo:jimena-de-la-frontera",
+      "sin_trenes": 15
+    },
+    {
+      "date": "2026-12-27",
+      "trenes": [
+        "13900",
+        "13901",
+        "13902",
+        "13903",
+        "13904",
+        "13905",
+        "13906",
+        "13907",
+        "13908",
+        "13909",
+        "13910",
+        "13911"
+      ],
+      "segmento": "bobadilla-ronda-algeciras:jimena-de-la-frontera:almoraima",
+      "sin_trenes": 15
+    },
+    {
+      "date": "2026-12-28",
+      "trenes": [
+        "13900",
+        "13901",
+        "13902",
+        "13903",
+        "13904",
+        "13905",
+        "13908",
+        "13909",
+        "13910",
+        "13911"
+      ],
+      "segmento": "bobadilla-ronda-algeciras:almoraima:san-roque-la-linea",
+      "sin_trenes": 15
+    },
+    {
+      "date": "2026-12-29",
+      "trenes": [
+        "13900",
+        "13901",
+        "13902",
+        "13903",
+        "13904",
+        "13905",
+        "13908",
+        "13909",
+        "13910",
+        "13911"
+      ],
+      "segmento": "bobadilla-ronda-algeciras:san-roque-la-linea:los-barrios",
+      "sin_trenes": 15
+    },
+    {
+      "date": "2026-12-30",
+      "trenes": [
+        "13900",
+        "13901",
+        "13902",
+        "13903",
+        "13904",
+        "13905",
+        "13908",
+        "13909",
+        "13910",
+        "13911"
+      ],
+      "segmento": "bobadilla-ronda-algeciras:los-barrios:algeciras",
+      "sin_trenes": 15
+    },
+    {
+      "date": "2026-12-31",
+      "trenes": [
+        "13900",
+        "13901",
+        "13902",
+        "13903",
+        "13904",
+        "13905",
+        "13906",
+        "13907",
+        "13908",
+        "13909"
+      ],
+      "segmento": "bobadilla-ronda-algeciras:bobadilla:campillos",
+      "sin_trenes": 15
+    },
+    {
+      "date": "2027-01-01",
+      "trenes": [
+        "13902",
+        "13903",
+        "13904",
+        "13905",
+        "13908",
+        "13909",
+        "13910",
+        "13911"
+      ],
+      "segmento": "bobadilla-ronda-algeciras:campillos:almargen-canete-la-real",
+      "sin_trenes": 15
+    },
+    {
+      "date": "2027-01-02",
+      "trenes": [
+        "13900",
+        "13901",
+        "13902",
+        "13903",
+        "13904",
+        "13905",
+        "13908",
+        "13909",
+        "13910",
+        "13911"
+      ],
+      "segmento": "bobadilla-ronda-algeciras:almargen-canete-la-real:setenil",
+      "sin_trenes": 15
+    },
+    {
+      "date": "2027-01-03",
+      "trenes": [
+        "13900",
+        "13901",
+        "13902",
+        "13903",
+        "13904",
+        "13905",
+        "13906",
+        "13907",
+        "13908",
+        "13909",
+        "13910",
+        "13911"
+      ],
+      "segmento": "bobadilla-ronda-algeciras:setenil:ronda",
+      "sin_trenes": 15
+    },
+    {
+      "date": "2027-01-04",
+      "trenes": [
+        "13900",
+        "13901",
+        "13902",
+        "13903",
+        "13904",
+        "13905",
+        "13908",
+        "13909",
+        "13910",
+        "13911"
+      ],
+      "segmento": "bobadilla-ronda-algeciras:ronda:arriate",
+      "sin_trenes": 15
+    },
+    {
+      "date": "2027-01-05",
+      "trenes": [
+        "13900",
+        "13901",
+        "13902",
+        "13903",
+        "13904",
+        "13905",
+        "13908",
+        "13909",
+        "13910",
+        "13911"
+      ],
+      "segmento": "bobadilla-ronda-algeciras:arriate:benaojan-montejaque",
+      "sin_trenes": 15
+    },
+    {
+      "date": "2027-01-06",
+      "trenes": [
+        "13900",
+        "13901",
+        "13902",
+        "13903",
+        "13904",
+        "13905",
+        "13908",
+        "13909",
+        "13910",
+        "13911"
+      ],
+      "segmento": "bobadilla-ronda-algeciras:benaojan-montejaque:jimera-de-libar",
+      "sin_trenes": 15
+    },
+    {
+      "date": "2027-01-07",
+      "trenes": [
+        "13900",
+        "13901",
+        "13902",
+        "13903",
+        "13904",
+        "13905",
+        "13908",
+        "13909",
+        "13910",
+        "13911"
+      ],
+      "segmento": "bobadilla-ronda-algeciras:jimera-de-libar:cortes-de-la-frontera",
+      "sin_trenes": 15
+    },
+    {
+      "date": "2027-01-08",
+      "trenes": [
+        "13900",
+        "13901",
+        "13902",
+        "13903",
+        "13904",
+        "13905",
+        "13906",
+        "13907",
+        "13908",
+        "13909",
+        "13910",
+        "13911"
+      ],
+      "segmento": "bobadilla-ronda-algeciras:cortes-de-la-frontera:gaucin",
+      "sin_trenes": 15
+    },
+    {
+      "date": "2027-01-09",
+      "trenes": [
+        "13900",
+        "13901",
+        "13902",
+        "13903",
+        "13904",
+        "13905",
+        "13908",
+        "13909",
+        "13910",
+        "13911"
+      ],
+      "segmento": "bobadilla-ronda-algeciras:gaucin:san-pablo",
+      "sin_trenes": 15
+    },
+    {
+      "date": "2027-01-10",
+      "trenes": [
+        "13900",
+        "13901",
+        "13902",
+        "13903",
+        "13904",
+        "13905",
+        "13906",
+        "13907",
+        "13908",
+        "13909",
+        "13910",
+        "13911"
+      ],
+      "segmento": "bobadilla-ronda-algeciras:san-pablo:jimena-de-la-frontera",
+      "sin_trenes": 15
+    },
+    {
+      "date": "2027-01-11",
+      "trenes": [
+        "13900",
+        "13901",
+        "13902",
+        "13903",
+        "13904",
+        "13905",
+        "13908",
+        "13909",
+        "13910",
+        "13911"
+      ],
+      "segmento": "bobadilla-ronda-algeciras:jimena-de-la-frontera:almoraima",
+      "sin_trenes": 15
+    },
+    {
+      "date": "2027-01-12",
+      "trenes": [
+        "13900",
+        "13901",
+        "13902",
+        "13903",
+        "13904",
+        "13905",
+        "13908",
+        "13909",
+        "13910",
+        "13911"
+      ],
+      "segmento": "bobadilla-ronda-algeciras:almoraima:san-roque-la-linea",
+      "sin_trenes": 15
+    },
+    {
+      "date": "2027-01-13",
+      "trenes": [
+        "13900",
+        "13901",
+        "13902",
+        "13903",
+        "13904",
+        "13905",
+        "13908",
+        "13909",
+        "13910",
+        "13911"
+      ],
+      "segmento": "bobadilla-ronda-algeciras:san-roque-la-linea:los-barrios",
+      "sin_trenes": 15
+    },
+    {
+      "date": "2027-01-14",
+      "trenes": [
+        "13900",
+        "13901",
+        "13902",
+        "13903",
+        "13904",
+        "13905",
+        "13908",
+        "13909",
+        "13910",
+        "13911"
+      ],
+      "segmento": "bobadilla-ronda-algeciras:los-barrios:algeciras",
+      "sin_trenes": 15
+    },
+    {
+      "date": "2027-01-15",
+      "trenes": [
+        "13900",
+        "13901",
+        "13902",
+        "13903",
+        "13904",
+        "13905",
+        "13906",
+        "13907",
+        "13908",
+        "13909",
+        "13910",
+        "13911"
+      ],
+      "segmento": "bobadilla-ronda-algeciras:bobadilla:campillos",
+      "sin_trenes": 15
+    },
+    {
+      "date": "2027-01-16",
+      "trenes": [
+        "13900",
+        "13901",
+        "13902",
+        "13903",
+        "13904",
+        "13905",
+        "13908",
+        "13909",
+        "13910",
+        "13911"
+      ],
+      "segmento": "bobadilla-ronda-algeciras:campillos:almargen-canete-la-real",
+      "sin_trenes": 15
+    },
+    {
+      "date": "2027-01-17",
+      "trenes": [
+        "13900",
+        "13901",
+        "13902",
+        "13903",
+        "13904",
+        "13905",
+        "13906",
+        "13907",
+        "13908",
+        "13909",
+        "13910",
+        "13911"
+      ],
+      "segmento": "bobadilla-ronda-algeciras:almargen-canete-la-real:setenil",
+      "sin_trenes": 15
+    },
+    {
+      "date": "2027-01-18",
+      "trenes": [
+        "13900",
+        "13901",
+        "13902",
+        "13903",
+        "13904",
+        "13905",
+        "13908",
+        "13909",
+        "13910",
+        "13911"
+      ],
+      "segmento": "bobadilla-ronda-algeciras:setenil:ronda",
+      "sin_trenes": 15
+    },
+    {
+      "date": "2027-01-19",
+      "trenes": [
+        "13900",
+        "13901",
+        "13902",
+        "13903",
+        "13904",
+        "13905",
+        "13908",
+        "13909",
+        "13910",
+        "13911"
+      ],
+      "segmento": "bobadilla-ronda-algeciras:ronda:arriate",
+      "sin_trenes": 15
+    },
+    {
+      "date": "2027-01-20",
+      "trenes": [
+        "13900",
+        "13901",
+        "13902",
+        "13903",
+        "13904",
+        "13905",
+        "13908",
+        "13909",
+        "13910",
+        "13911"
+      ],
+      "segmento": "bobadilla-ronda-algeciras:arriate:benaojan-montejaque",
+      "sin_trenes": 15
+    },
+    {
+      "date": "2027-01-21",
+      "trenes": [
+        "13900",
+        "13901",
+        "13902",
+        "13903",
+        "13904",
+        "13905",
+        "13908",
+        "13909",
+        "13910",
+        "13911"
+      ],
+      "segmento": "bobadilla-ronda-algeciras:benaojan-montejaque:jimera-de-libar",
+      "sin_trenes": 15
+    },
+    {
+      "date": "2027-01-22",
+      "trenes": [
+        "13900",
+        "13901",
+        "13902",
+        "13903",
+        "13904",
+        "13905",
+        "13906",
+        "13907",
+        "13908",
+        "13909",
+        "13910",
+        "13911"
+      ],
+      "segmento": "bobadilla-ronda-algeciras:jimera-de-libar:cortes-de-la-frontera",
+      "sin_trenes": 15
+    },
+    {
+      "date": "2027-01-23",
+      "trenes": [
+        "13900",
+        "13901",
+        "13902",
+        "13903",
+        "13904",
+        "13905",
+        "13908",
+        "13909",
+        "13910",
+        "13911"
+      ],
+      "segmento": "bobadilla-ronda-algeciras:cortes-de-la-frontera:gaucin",
+      "sin_trenes": 15
+    },
+    {
+      "date": "2027-01-24",
+      "trenes": [
+        "13900",
+        "13901",
+        "13902",
+        "13903",
+        "13904",
+        "13905",
+        "13906",
+        "13907",
+        "13908",
+        "13909",
+        "13910",
+        "13911"
+      ],
+      "segmento": "bobadilla-ronda-algeciras:gaucin:san-pablo",
+      "sin_trenes": 15
+    }
+  ],
+  "cierres": [
+    {
+      "date": "2026-12-18",
+      "segment_id": "bobadilla-ronda-algeciras:bobadilla:campillos",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [],
+      "interrupcion": "bobadilla-algeciras-2026-03-16"
+    },
+    {
+      "date": "2026-12-25",
+      "segment_id": "bobadilla-ronda-algeciras:campillos:almargen-canete-la-real",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [],
+      "interrupcion": "bobadilla-algeciras-2026-03-16"
+    },
+    {
+      "date": "2027-01-01",
+      "segment_id": "bobadilla-ronda-algeciras:almargen-canete-la-real:setenil",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [],
+      "interrupcion": "bobadilla-algeciras-2026-03-16"
+    },
+    {
+      "date": "2027-01-24",
+      "segment_id": "bobadilla-ronda-algeciras:setenil:ronda",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [],
+      "interrupcion": "bobadilla-algeciras-2026-03-16"
+    },
+    {
+      "date": "2026-12-18",
+      "segment_id": "bobadilla-ronda-algeciras:ronda:arriate",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [],
+      "interrupcion": "bobadilla-algeciras-2026-03-16"
+    },
+    {
+      "date": "2026-12-25",
+      "segment_id": "bobadilla-ronda-algeciras:arriate:benaojan-montejaque",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [],
+      "interrupcion": "bobadilla-algeciras-2026-03-16"
+    },
+    {
+      "date": "2027-01-01",
+      "segment_id": "bobadilla-ronda-algeciras:benaojan-montejaque:jimera-de-libar",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [],
+      "interrupcion": "bobadilla-algeciras-2026-03-16"
+    },
+    {
+      "date": "2027-01-24",
+      "segment_id": "bobadilla-ronda-algeciras:jimera-de-libar:cortes-de-la-frontera",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [],
+      "interrupcion": "bobadilla-algeciras-2026-03-16"
+    },
+    {
+      "date": "2026-12-18",
+      "segment_id": "bobadilla-ronda-algeciras:cortes-de-la-frontera:gaucin",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [],
+      "interrupcion": "bobadilla-algeciras-2026-03-16"
+    },
+    {
+      "date": "2026-12-25",
+      "segment_id": "bobadilla-ronda-algeciras:gaucin:san-pablo",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [],
+      "interrupcion": "bobadilla-algeciras-2026-03-16"
+    },
+    {
+      "date": "2027-01-01",
+      "segment_id": "bobadilla-ronda-algeciras:san-pablo:jimena-de-la-frontera",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [],
+      "interrupcion": "bobadilla-algeciras-2026-03-16"
+    },
+    {
+      "date": "2027-01-24",
+      "segment_id": "bobadilla-ronda-algeciras:jimena-de-la-frontera:almoraima",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [],
+      "interrupcion": "bobadilla-algeciras-2026-03-16"
+    },
+    {
+      "date": "2026-12-18",
+      "segment_id": "bobadilla-ronda-algeciras:almoraima:san-roque-la-linea",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [],
+      "interrupcion": "bobadilla-algeciras-2026-03-16"
+    },
+    {
+      "date": "2026-12-25",
+      "segment_id": "bobadilla-ronda-algeciras:san-roque-la-linea:los-barrios",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [],
+      "interrupcion": "bobadilla-algeciras-2026-03-16"
+    },
+    {
+      "date": "2027-01-01",
+      "segment_id": "bobadilla-ronda-algeciras:los-barrios:algeciras",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [],
+      "interrupcion": "bobadilla-algeciras-2026-03-16"
+    }
+  ],
+  "rutas": [
+    {
+      "from": "bobadilla",
+      "to": "algeciras",
+      "km": 176.1,
+      "nodos": [
+        "bobadilla",
+        "campillos",
+        "almargen-canete-la-real",
+        "setenil",
+        "ronda",
+        "arriate",
+        "benaojan-montejaque",
+        "jimera-de-libar",
+        "cortes-de-la-frontera",
+        "gaucin",
+        "san-pablo",
+        "jimena-de-la-frontera",
+        "almoraima",
+        "san-roque-la-linea",
+        "los-barrios",
+        "algeciras"
+      ]
+    },
+    {
+      "from": "algeciras",
+      "to": "bobadilla",
+      "km": 176.1,
+      "nodos": [
+        "algeciras",
+        "los-barrios",
+        "san-roque-la-linea",
+        "almoraima",
+        "jimena-de-la-frontera",
+        "san-pablo",
+        "gaucin",
+        "cortes-de-la-frontera",
+        "jimera-de-libar",
+        "benaojan-montejaque",
+        "arriate",
+        "ronda",
+        "setenil",
+        "almargen-canete-la-real",
+        "campillos",
+        "bobadilla"
+      ]
+    },
+    {
+      "from": "osuna",
+      "to": "algeciras",
+      "km": 228.1,
+      "nodos": [
+        "osuna",
+        "salida-osuna",
+        "pedrera",
+        "pk-98-5-pedrera",
+        "inicio-catenaria-fuente-de-piedra",
+        "fuente-de-piedra",
+        "aguja-antequera-norte",
+        "antequera-santa-ana",
+        "aguja-antequera-sur",
+        "bobadilla",
+        "campillos",
+        "almargen-canete-la-real",
+        "setenil",
+        "ronda",
+        "arriate",
+        "benaojan-montejaque",
+        "jimera-de-libar",
+        "cortes-de-la-frontera",
+        "gaucin",
+        "san-pablo",
+        "jimena-de-la-frontera",
+        "almoraima",
+        "san-roque-la-linea",
+        "los-barrios",
+        "algeciras"
+      ]
+    },
+    {
+      "from": "algeciras",
+      "to": "osuna",
+      "km": 228.1,
+      "nodos": [
+        "algeciras",
+        "los-barrios",
+        "san-roque-la-linea",
+        "almoraima",
+        "jimena-de-la-frontera",
+        "san-pablo",
+        "gaucin",
+        "cortes-de-la-frontera",
+        "jimera-de-libar",
+        "benaojan-montejaque",
+        "arriate",
+        "ronda",
+        "setenil",
+        "almargen-canete-la-real",
+        "campillos",
+        "bobadilla",
+        "aguja-antequera-sur",
+        "antequera-santa-ana",
+        "aguja-antequera-norte",
+        "fuente-de-piedra",
+        "inicio-catenaria-fuente-de-piedra",
+        "pk-98-5-pedrera",
+        "pedrera",
+        "salida-osuna",
+        "osuna"
+      ]
+    },
+    {
+      "from": "ronda",
+      "to": "algeciras",
+      "km": 106.1,
+      "nodos": [
+        "ronda",
+        "arriate",
+        "benaojan-montejaque",
+        "jimera-de-libar",
+        "cortes-de-la-frontera",
+        "gaucin",
+        "san-pablo",
+        "jimena-de-la-frontera",
+        "almoraima",
+        "san-roque-la-linea",
+        "los-barrios",
+        "algeciras"
+      ]
+    },
+    {
+      "from": "algeciras",
+      "to": "ronda",
+      "km": 106.1,
+      "nodos": [
+        "algeciras",
+        "los-barrios",
+        "san-roque-la-linea",
+        "almoraima",
+        "jimena-de-la-frontera",
+        "san-pablo",
+        "gaucin",
+        "cortes-de-la-frontera",
+        "jimera-de-libar",
+        "benaojan-montejaque",
+        "arriate",
+        "ronda"
+      ]
+    },
+    {
+      "from": "san-roque-la-linea",
+      "to": "algeciras",
+      "km": 13.8,
+      "nodos": [
+        "san-roque-la-linea",
+        "los-barrios",
+        "algeciras"
+      ]
+    },
+    {
+      "from": "algeciras",
+      "to": "san-roque-la-linea",
+      "km": 13.8,
+      "nodos": [
+        "algeciras",
+        "los-barrios",
+        "san-roque-la-linea"
+      ]
+    }
+  ],
+  "destinos": {
+    "bobadilla": [
+      "antequera-santa-ana",
+      "arahal",
+      "dos-hermanas",
+      "marchena",
+      "malaga-maria-zambrano",
+      "osuna",
+      "pedrera",
+      "san-bernardo",
+      "sevilla-santa-justa",
+      "el-chorro-caminito-del-rey",
+      "alora",
+      "bellavista",
+      "las-mellizas",
+      "virgen-del-rocio"
+    ],
+    "campillos": [],
+    "almargen-canete-la-real": [],
+    "setenil": [],
+    "ronda": [],
+    "arriate": [],
+    "benaojan-montejaque": [],
+    "jimera-de-libar": [],
+    "cortes-de-la-frontera": [],
+    "gaucin": [],
+    "san-pablo": [],
+    "jimena-de-la-frontera": [],
+    "almoraima": [],
+    "san-roque-la-linea": [],
+    "los-barrios": [],
+    "algeciras": []
+  }
+}

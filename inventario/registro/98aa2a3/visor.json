@@ -1,0 +1,210 @@
+{
+  "commit": "98aa2a399ca0f7a4e5a2ddd4aeac0058f175347d",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-18T23:49:43+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-18T22:50:06.756Z",
+    "fin": "2026-12-18T22:51:15.998Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1170,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/bobadilla-ronda-algeciras",
+        "identificador": "esquema",
+        "t": 2356,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/nodo/bobadilla",
+        "identificador": "nodo-lineas",
+        "t": 1542,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/bobadilla-ronda-algeciras:bobadilla:campillos",
+        "identificador": "interrupcion",
+        "t": 2612,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/bobadilla-ronda-algeciras:ronda:arriate",
+        "identificador": "interrupcion",
+        "t": 2775,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/bobadilla-ronda-algeciras:los-barrios:algeciras",
+        "identificador": "interrupcion",
+        "t": 2371,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/ronda/algeciras",
+        "identificador": "recorrido",
+        "t": 1196,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/algeciras/ronda",
+        "identificador": "recorrido",
+        "t": 1557,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/bobadilla/algeciras",
+        "identificador": "recorrido",
+        "t": 1987,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/algeciras/bobadilla",
+        "identificador": "recorrido",
+        "t": 1678,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/bobadilla-el-chorro-malaga:bobadilla:el-chorro-caminito-del-rey",
+        "identificador": "lista-servicios",
+        "t": 5995,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/bobadilla-ronda-algeciras:ronda:arriate/cierre/2026-12-25/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 5510,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 21,
+      "tiles.openfreemap.org net::ERR_ABORTED": 21,
+      "oniel.vercel.app net::ERR_ABORTED": 7
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 81
+  },
+  "movil": {
+    "inicio": "2026-12-18T22:51:16.098Z",
+    "fin": "2026-12-18T22:52:23.752Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 826,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/bobadilla-ronda-algeciras",
+        "identificador": "esquema",
+        "t": 1978,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/nodo/bobadilla",
+        "identificador": "nodo-lineas",
+        "t": 2942,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/bobadilla-ronda-algeciras:bobadilla:campillos",
+        "identificador": "interrupcion",
+        "t": 2001,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/bobadilla-ronda-algeciras:ronda:arriate",
+        "identificador": "interrupcion",
+        "t": 3503,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/bobadilla-ronda-algeciras:los-barrios:algeciras",
+        "identificador": "interrupcion",
+        "t": 3041,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/ronda/algeciras",
+        "identificador": "recorrido",
+        "t": 1927,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/algeciras/ronda",
+        "identificador": "recorrido",
+        "t": 2511,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/bobadilla/algeciras",
+        "identificador": "recorrido",
+        "t": 1790,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/algeciras/bobadilla",
+        "identificador": "recorrido",
+        "t": 1774,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/bobadilla-el-chorro-malaga:bobadilla:el-chorro-caminito-del-rey",
+        "identificador": "lista-servicios",
+        "t": 6172,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/bobadilla-ronda-algeciras:ronda:arriate/cierre/2026-12-25/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 6074,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 13,
+      "tiles.openfreemap.org net::ERR_ABORTED": 10
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 78
+  }
+}
