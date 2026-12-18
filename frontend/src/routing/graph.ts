@@ -530,7 +530,7 @@ function walk(
   mayPass: (node: string) => boolean,
   edgeOk: (edge: Edge) => boolean,
   maxChanges: number | null,
-  comparison?: { destination: string; ratio: number | null },
+  comparison?: { destination: string; ratio: number | null; km: number; exceeded: boolean },
   counter?: ReturnType<typeof detourCounter>,
 ): Step[][] {
   type Continuation = { next: string; steps: Step[]; changes: number; length: number; minimum: number }
@@ -795,6 +795,10 @@ function walk(
     const tope = limite?.(path) ?? Infinity
     for (const { next, steps, changes: extra, length, minimum } of opciones) {
       if (km + minimum > Math.min(bound, tope)) break
+      if (comparison && km + minimum > comparison.km + 1e-9) {
+        comparison.exceeded = true
+        break
+      }
       const total = changes + extra
       if (visited.has(next) || (maxChanges !== null && total > maxChanges)) continue
       path.push(...steps)
@@ -1052,23 +1056,37 @@ export function findRoutes(
   }
   if (fromNodeId === toNodeId) return []
   const g = scenario ? applyScenario(graph, scenario) : graph
-  const found = walk(
-    g,
-    fromNodeId,
-    (n) => n === toNodeId,
-    () => true,
-    () => true,
-    maxChanges,
-    { destination: toNodeId, ratio: maxRatio },
-  ).map((steps) => ({ start: fromNodeId, steps }))
-  const kept: typeof found = []
-  for (const candidate of withoutBypassTwins(g, sorted(found))) {
-    if (maxRatio !== null && kept.some((shorter) => strays(candidate.steps, shorter.steps, maxRatio, g))) continue
-    kept.push(candidate)
-    // Un candidato posterior ya no puede cambiar los primeros recorridos aceptados.
-    if (kept.length === MAX_ROUTES) break
+  // Por orden de longitud, una ruta más larga no puede desplazar a las ya
+  // aceptadas. Si faltan rutas, se amplía la distancia y se incluyen los empates.
+  const lower = distancesTo(g, toNodeId).get(fromNodeId) ?? 0
+  const comparison = { destination: toNodeId, ratio: maxRatio, km: Math.max(1, lower * 2), exceeded: false }
+  for (;;) {
+    comparison.exceeded = false
+    const found = walk(
+      g,
+      fromNodeId,
+      (n) => n === toNodeId,
+      () => true,
+      () => true,
+      maxChanges,
+      comparison,
+    ).map((steps) => ({ start: fromNodeId, steps }))
+    const kept: typeof found = []
+    for (const candidate of withoutBypassTwins(g, sorted(found))) {
+      if (maxRatio !== null && kept.some((shorter) => strays(candidate.steps, shorter.steps, maxRatio, g))) continue
+      kept.push(candidate)
+      // Un candidato posterior ya no puede cambiar los primeros recorridos aceptados.
+      if (kept.length === MAX_ROUTES) break
+    }
+    const shortest = kept[0]
+    if (
+      !comparison.exceeded || kept.length === MAX_ROUTES ||
+      (shortest && maxRatio !== null && maxRatio >= 1 && rawLength(shortest.steps) * maxRatio <= comparison.km)
+    ) {
+      return kept.map((f) => toRoute(g, f.start, f.steps))
+    }
+    comparison.km *= 2
   }
-  return kept.map((f) => toRoute(g, f.start, f.steps))
 }
 
 /** Los tramos de la línea entre dos de sus nodos, en el sentido en que crecen sus kilómetros. */

@@ -141,6 +141,35 @@ test.describe('Grafo de rutas en el cliente', () => {
     }
   })
 
+  test('el límite de cambios puede descartar el atajo y exigir varios aumentos del radio de búsqueda', () => {
+    // Mismo grafo que test_busqueda_por_distancia.py. Los empates llegan en orden inverso.
+    const tramos: [string, string, string, number][] = [['inicio', 'a', 'x', 0.5], ['fin', 'x', 'b', 0.5]]
+    for (const [via, km] of [['larga', 64], ['zeta', 63], ['alfa', 63], ['media', 17]] as const) {
+      tramos.push([via, 'a', via, km / 2], [via, via, 'b', km / 2])
+    }
+    const ids = [...new Set(tramos.map(([id]) => id))]
+    const lines = ids.map((id) => ({ ...red.lines[0]!, id, name: id, bypass_of: null, link_of: null, link_towards: null, link_reversal_at: null }))
+    const nodes = ids.flatMap((line_id) => {
+      const partes = tramos.filter(([id]) => id === line_id)
+      return [partes[0]![1], ...partes.map((t) => t[2])].map((id, i) => ({
+        ...red.nodes[0]!, id, name: id, line_id, km: i * partes[0]![3], kind: 'estacion' as const,
+      }))
+    })
+    const segments = tramos.map(([line_id, from_node_id, to_node_id, length_km]) => ({
+      ...red.segments[0]!, id: line_id + ':' + from_node_id, line_id, from_node_id, to_node_id, length_km, status: 'disponible' as const,
+    }))
+    const g = buildGraph({ lines, nodes, segments })
+    for (const [a, b] of [['a', 'b'], ['b', 'a']] as const) {
+      const vias = (cambios: number | null, razon: number | null) =>
+        findRoutes(g, a, b, undefined, cambios, razon).map((r) => r.node_ids[1])
+      expect(vias(null, 2)).toEqual(['x'])
+      expect(vias(0, 2)).toEqual(['media'])
+      expect(vias(0, 63 / 17)).toEqual(['media', 'alfa', 'zeta'])
+      expect(vias(null, 100)).toEqual(['x', 'media', 'alfa', 'zeta', 'larga'])
+      expect(vias(0, null)).toEqual(['media', 'alfa', 'zeta', 'larga'])
+    }
+  })
+
   test('el límite incluye empates y respeta el orden aunque los enlaces entren al revés', () => {
     const longitudes = [1, 1.2, 2, 2, 2.01, ...Array<number>(11).fill(3)]
     const vias = longitudes.map((_, i) => 'v' + String(i).padStart(2, '0'))
