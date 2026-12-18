@@ -67,11 +67,14 @@ class Vilafranca(unittest.TestCase):
                 days[day, station] += 1
                 (approved if sources else pending).add((train, day))
         self.assertEqual(days, {(d, s): 4 for d in CASTELLDEFELS for s in ("71600", "71801")})
-        self.assertEqual((len(approved), len(pending)), (5, 51))
+        self.assertEqual((len(approved), len(pending)), (8, 48))
         self.assertTrue(approved.isdisjoint(pending))
         self.assertEqual(approved | pending, {(n, d) for n in DIVERTED for d in CASTELLDEFELS})
         self.assertIn(("18096", date(2026, 12, 16)), approved)
-        self.assertIn(("18096", date(2026, 12, 17)), pending)
+        # El paso del 18096 ya es del 18, la salida fue el 17.
+        for numero in ("17050", "17056", "18096"):
+            self.assertIn((numero, date(2026, 12, 17)), approved)
+            self.assertIn((numero, date(2026, 12, 18)), pending)
         self.assertEqual(len(full), 1)
         self.assertEqual(full[0].dates, {date(2026, 12, 15)})
 
