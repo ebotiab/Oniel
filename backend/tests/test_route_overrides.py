@@ -909,6 +909,7 @@ def test_validate_reports_the_rules_and_no_problems() -> None:
         "ribadeo-pravia.json": {},
         "pravia-trubia.json": {},
         "oviedo-trubia.json": {},
+        "oviedo-llanes-santander.json": {},
         "enlace-cambiador-burgos.json": {
             "cambiador-burgos-valladolid": 93,
             "cambiador-burgos-palencia": 6,

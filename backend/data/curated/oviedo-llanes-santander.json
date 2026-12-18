@@ -1,0 +1,1079 @@
+{
+  "line": {
+    "id": "oviedo-llanes-santander",
+    "name": "Línea de ancho métrico Oviedo – Llanes – Santander",
+    "short_name": "770",
+    "sort_order": 122,
+    "zone": "cantabrico",
+    "mode": "ferrocarril",
+    "infrastructure_manager": "adif",
+    "gauge_mm": 1000,
+    "max_speed_kmh": 100,
+    "tracks": 2,
+    "reference_length_km": 216.929,
+    "status": "disponible",
+    "verification_source_id": "adif-tramos-v68",
+    "description": "Los regionales que salen de Oviedo hacia la costa oriental recorren los valles del Piloña y del Sella. En Ribadesella el tren deja el río y sigue la costa hasta Llanes.\n\nAlgunos trenes terminan en Llanes. Los que van a Santander cruzan el Deva en Unquera, pasan por Cabezón de la Sal y entran en Torrelavega por la estación del centro. En Santander llegan a las vías de ancho métrico, junto a las de la línea de Palencia.",
+    "geometry_source": {
+      "source_id": "adif-tramos-v68",
+      "parts": [
+        {
+          "adif_sections": [
+            "087700010",
+            "087700020",
+            "087700030",
+            "087700040",
+            "087700050",
+            "087700060",
+            "087700070",
+            "087700080",
+            "087700090",
+            "087700100",
+            "087700110",
+            "087700120",
+            "087700130",
+            "087700140",
+            "087700145",
+            "087700155"
+          ],
+          "source_id": "adif-tramos-v68",
+          "file": "raw/adif/tramos_2026-12-16.geojson.gz",
+          "trim": false,
+          "from": [
+            -5.8552502,
+            43.3665362
+          ],
+          "to": [
+            -3.8111582,
+            43.4582243
+          ]
+        }
+      ]
+    },
+    "pk_origin_km": 313.8
+  },
+  "operators": [
+    {
+      "id": "adif",
+      "name": "Adif / Adif Alta Velocidad",
+      "role": "administrador_infraestructura",
+      "source_id": "adif-mapa-red"
+    },
+    {
+      "id": "renfe",
+      "name": "Renfe Viajeros",
+      "role": "operador",
+      "source_id": "renfe-gtfs-av-ld-md"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "oviedo",
+      "name": "Oviedo",
+      "kind": "estacion",
+      "position": {
+        "lon": -5.8548667,
+        "lat": 43.3663632
+      },
+      "shared": true,
+      "anchor_geometry": true
+    },
+    {
+      "id": "la-corredoria",
+      "name": "La Corredoria",
+      "kind": "estacion",
+      "adif_code": "15217",
+      "source_id": "adif-dependencias-oviedo-santander",
+      "position": {
+        "lon": -5.82713809226474,
+        "lat": 43.3881961091943
+      },
+      "description": "Los regionales que van a Llanes paran en las vías de ancho métrico. Los de Santander pasan por aquí sin parar."
+    },
+    {
+      "id": "parque-principado",
+      "name": "Parque Principado",
+      "kind": "estacion",
+      "adif_code": "05504",
+      "source_id": "adif-dependencias-oviedo-santander",
+      "position": {
+        "lon": -5.80893333346393,
+        "lat": 43.3865805552305
+      }
+    },
+    {
+      "id": "colloto",
+      "name": "Colloto",
+      "kind": "estacion",
+      "adif_code": "05505",
+      "source_id": "adif-dependencias-oviedo-santander",
+      "position": {
+        "lon": -5.79218888937334,
+        "lat": 43.3795833333084
+      }
+    },
+    {
+      "id": "meres",
+      "name": "Meres",
+      "kind": "estacion",
+      "adif_code": "05507",
+      "source_id": "adif-dependencias-oviedo-santander",
+      "position": {
+        "lon": -5.7485305559653,
+        "lat": 43.3810222228055
+      }
+    },
+    {
+      "id": "fonciello",
+      "name": "Fonciello",
+      "kind": "estacion",
+      "adif_code": "05508",
+      "source_id": "adif-dependencias-oviedo-santander",
+      "position": {
+        "lon": -5.72973055533749,
+        "lat": 43.3817611112089
+      }
+    },
+    {
+      "id": "el-berron",
+      "name": "El Berrón",
+      "kind": "estacion",
+      "adif_code": "05509",
+      "source_id": "adif-dependencias-oviedo-santander",
+      "position": {
+        "lon": -5.70355555518183,
+        "lat": 43.3822555556666
+      },
+      "description": "La línea de Oviedo a Santander cruza aquí la de Gijón a Laviana."
+    },
+    {
+      "id": "la-carrera-de-siero",
+      "name": "La Carrera de Siero",
+      "kind": "estacion",
+      "adif_code": "05511",
+      "source_id": "adif-dependencias-oviedo-santander",
+      "position": {
+        "lon": -5.67535555505182,
+        "lat": 43.3869722220768
+      },
+      "description": "En dirección a Pola de Siero termina aquí la doble vía desde Oviedo. La duplicación hasta Pola de Siero figura en obras en la declaración de Adif de diciembre de 2026."
+    },
+    {
+      "id": "pola-de-siero",
+      "name": "Pola de Siero",
+      "kind": "estacion",
+      "adif_code": "05513",
+      "source_id": "adif-dependencias-oviedo-santander",
+      "position": {
+        "lon": -5.66492222306583,
+        "lat": 43.3880361109098
+      }
+    },
+    {
+      "id": "los-corros",
+      "name": "Los Corros",
+      "kind": "estacion",
+      "adif_code": "05515",
+      "source_id": "adif-dependencias-oviedo-santander",
+      "position": {
+        "lon": -5.60155285520391,
+        "lat": 43.3768303272724
+      }
+    },
+    {
+      "id": "lieres",
+      "name": "Lieres",
+      "kind": "estacion",
+      "adif_code": "05517",
+      "source_id": "adif-dependencias-oviedo-santander",
+      "position": {
+        "lon": -5.58260000055078,
+        "lat": 43.3804916668287
+      }
+    },
+    {
+      "id": "el-remedio",
+      "name": "El Remedio",
+      "kind": "estacion",
+      "adif_code": "05521",
+      "source_id": "adif-dependencias-oviedo-santander",
+      "position": {
+        "lon": -5.54623888912139,
+        "lat": 43.3750277784515
+      }
+    },
+    {
+      "id": "llames",
+      "name": "Llames",
+      "kind": "estacion",
+      "adif_code": "05522",
+      "source_id": "adif-dependencias-oviedo-santander",
+      "position": {
+        "lon": -5.52519166727561,
+        "lat": 43.3688055560494
+      }
+    },
+    {
+      "id": "nava",
+      "name": "Nava",
+      "kind": "estacion",
+      "adif_code": "05523",
+      "source_id": "adif-dependencias-oviedo-santander",
+      "position": {
+        "lon": -5.50906111052154,
+        "lat": 43.3612750000528
+      }
+    },
+    {
+      "id": "fuente-santa-de-nava",
+      "name": "Fuente Santa de Nava",
+      "kind": "estacion",
+      "adif_code": "05525",
+      "source_id": "adif-dependencias-oviedo-santander",
+      "position": {
+        "lon": -5.47838333321831,
+        "lat": 43.3556027783019
+      }
+    },
+    {
+      "id": "ceceda",
+      "name": "Ceceda",
+      "kind": "estacion",
+      "adif_code": "05527",
+      "source_id": "adif-dependencias-oviedo-santander",
+      "position": {
+        "lon": -5.45109722278141,
+        "lat": 43.3561472224381
+      }
+    },
+    {
+      "id": "carancos",
+      "name": "Carancos",
+      "kind": "estacion",
+      "adif_code": "05529",
+      "source_id": "adif-dependencias-oviedo-santander",
+      "position": {
+        "lon": -5.43436111149213,
+        "lat": 43.3554694445037
+      }
+    },
+    {
+      "id": "pintueles",
+      "name": "Pintueles",
+      "kind": "estacion",
+      "adif_code": "05531",
+      "source_id": "adif-dependencias-oviedo-santander",
+      "position": {
+        "lon": -5.38417499991278,
+        "lat": 43.3598750004598
+      }
+    },
+    {
+      "id": "infiesto",
+      "name": "Infiesto",
+      "kind": "estacion",
+      "adif_code": "05533",
+      "source_id": "adif-dependencias-oviedo-santander",
+      "position": {
+        "lon": -5.36910833348897,
+        "lat": 43.3518611106481
+      },
+      "description": "Al salir hacia Arriondas, la siguiente parada en la misma localidad es Infiesto Apeadero."
+    },
+    {
+      "id": "infiesto-apeadero",
+      "name": "Infiesto Apeadero",
+      "kind": "estacion",
+      "adif_code": "05534",
+      "source_id": "adif-dependencias-oviedo-santander",
+      "position": {
+        "lon": -5.36066944373056,
+        "lat": 43.3439944441103
+      },
+      "description": "Los regionales que salen de Infiesto hacia Arriondas paran por segunda vez en la localidad antes de seguir por el valle del Piloña."
+    },
+    {
+      "id": "villamayor",
+      "name": "Villamayor",
+      "kind": "estacion",
+      "adif_code": "05535",
+      "source_id": "adif-dependencias-oviedo-santander",
+      "position": {
+        "lon": -5.30243055595129,
+        "lat": 43.3630805550275
+      }
+    },
+    {
+      "id": "sebares",
+      "name": "Sebares",
+      "kind": "estacion",
+      "adif_code": "05537",
+      "source_id": "adif-dependencias-oviedo-santander",
+      "position": {
+        "lon": -5.25701388935539,
+        "lat": 43.3624027777877
+      }
+    },
+    {
+      "id": "soto-de-duenas",
+      "name": "Soto de Dueñas",
+      "kind": "estacion",
+      "adif_code": "05539",
+      "source_id": "adif-dependencias-oviedo-santander",
+      "position": {
+        "lon": -5.22674444372444,
+        "lat": 43.3581333337015
+      }
+    },
+    {
+      "id": "ozanes",
+      "name": "Ozanes",
+      "kind": "estacion",
+      "adif_code": "05541",
+      "source_id": "adif-dependencias-oviedo-santander",
+      "position": {
+        "lon": -5.18513333389043,
+        "lat": 43.3683750003976
+      }
+    },
+    {
+      "id": "policlinico",
+      "name": "Policlínico",
+      "kind": "estacion",
+      "adif_code": "05542",
+      "source_id": "adif-dependencias-oviedo-santander",
+      "position": {
+        "lon": -5.18618611180143,
+        "lat": 43.3788694444027
+      }
+    },
+    {
+      "id": "arriondas",
+      "name": "Arriondas",
+      "kind": "estacion",
+      "adif_code": "05543",
+      "source_id": "adif-dependencias-oviedo-santander",
+      "position": {
+        "lon": -5.18841111052452,
+        "lat": 43.387488888444
+      }
+    },
+    {
+      "id": "fuentes",
+      "name": "Fuentes",
+      "kind": "estacion",
+      "adif_code": "05545",
+      "source_id": "adif-dependencias-oviedo-santander",
+      "position": {
+        "lon": -5.14285277772757,
+        "lat": 43.4015472224779
+      }
+    },
+    {
+      "id": "torano",
+      "name": "Toraño",
+      "kind": "estacion",
+      "adif_code": "05547",
+      "source_id": "adif-dependencias-oviedo-santander",
+      "position": {
+        "lon": -5.1178361113192,
+        "lat": 43.4122027772691
+      }
+    },
+    {
+      "id": "cuevas",
+      "name": "Cuevas",
+      "kind": "estacion",
+      "adif_code": "05549",
+      "source_id": "adif-dependencias-oviedo-santander",
+      "position": {
+        "lon": -5.07327500043394,
+        "lat": 43.4313527783872
+      }
+    },
+    {
+      "id": "llovio",
+      "name": "Llovio",
+      "kind": "estacion",
+      "adif_code": "05551",
+      "source_id": "adif-dependencias-oviedo-santander",
+      "position": {
+        "lon": -5.05585555621409,
+        "lat": 43.440572221888
+      }
+    },
+    {
+      "id": "ribadesella",
+      "name": "Ribadesella",
+      "kind": "estacion",
+      "adif_code": "05553",
+      "source_id": "adif-dependencias-oviedo-santander",
+      "position": {
+        "lon": -5.0546861112714,
+        "lat": 43.4593388891521
+      },
+      "description": "Entre Ribadesella y Cabezón de la Sal la línea de ancho métrico no está electrificada."
+    },
+    {
+      "id": "camango",
+      "name": "Camango",
+      "kind": "estacion",
+      "adif_code": "05555",
+      "source_id": "adif-dependencias-oviedo-santander",
+      "position": {
+        "lon": -5.01896944489896,
+        "lat": 43.4483583333541
+      }
+    },
+    {
+      "id": "belmonte-de-pria",
+      "name": "Belmonte de Pría",
+      "kind": "estacion",
+      "adif_code": "05557",
+      "source_id": "adif-dependencias-oviedo-santander",
+      "position": {
+        "lon": -4.98220555537693,
+        "lat": 43.4398111103177
+      }
+    },
+    {
+      "id": "nueva",
+      "name": "Nueva",
+      "kind": "estacion",
+      "adif_code": "05559",
+      "source_id": "adif-dependencias-oviedo-santander",
+      "position": {
+        "lon": -4.93545833255734,
+        "lat": 43.4405583328163
+      }
+    },
+    {
+      "id": "villahormes",
+      "name": "Villahormes",
+      "kind": "estacion",
+      "adif_code": "05561",
+      "source_id": "adif-dependencias-oviedo-santander",
+      "position": {
+        "lon": -4.90369444404473,
+        "lat": 43.4419527777534
+      }
+    },
+    {
+      "id": "posada",
+      "name": "Posada",
+      "kind": "estacion",
+      "adif_code": "05563",
+      "source_id": "adif-dependencias-oviedo-santander",
+      "position": {
+        "lon": -4.86496388896143,
+        "lat": 43.4249888882213
+      }
+    },
+    {
+      "id": "balmori",
+      "name": "Balmori",
+      "kind": "estacion",
+      "adif_code": "05565",
+      "source_id": "adif-dependencias-oviedo-santander",
+      "position": {
+        "lon": -4.83571388933486,
+        "lat": 43.4214555556605
+      }
+    },
+    {
+      "id": "celorio",
+      "name": "Celorio",
+      "kind": "estacion",
+      "adif_code": "05567",
+      "source_id": "adif-dependencias-oviedo-santander",
+      "position": {
+        "lon": -4.81128055605243,
+        "lat": 43.4247694444385
+      }
+    },
+    {
+      "id": "poo",
+      "name": "Poo",
+      "kind": "estacion",
+      "adif_code": "05569",
+      "source_id": "adif-dependencias-oviedo-santander",
+      "position": {
+        "lon": -4.78243888958305,
+        "lat": 43.4241277781727
+      }
+    },
+    {
+      "id": "llanes",
+      "name": "Llanes",
+      "kind": "estacion",
+      "adif_code": "05571",
+      "source_id": "adif-dependencias-oviedo-santander",
+      "position": {
+        "lon": -4.75899999933253,
+        "lat": 43.4207611107111
+      },
+      "description": "Algunos regionales de Oviedo terminan aquí. Los regionales entre Oviedo y Santander siguen por San Roque del Acebal y Unquera."
+    },
+    {
+      "id": "san-roque-del-acebal",
+      "name": "San Roque del Acebal",
+      "kind": "estacion",
+      "adif_code": "05573",
+      "source_id": "adif-dependencias-oviedo-santander",
+      "position": {
+        "lon": -4.72997222192377,
+        "lat": 43.3947305548877
+      }
+    },
+    {
+      "id": "vidiago",
+      "name": "Vidiago",
+      "kind": "estacion",
+      "adif_code": "05575",
+      "source_id": "adif-dependencias-oviedo-santander",
+      "position": {
+        "lon": -4.6727305560301,
+        "lat": 43.3966277777872
+      }
+    },
+    {
+      "id": "pendueles",
+      "name": "Pendueles",
+      "kind": "estacion",
+      "adif_code": "05577",
+      "source_id": "adif-dependencias-oviedo-santander",
+      "position": {
+        "lon": -4.63006111084862,
+        "lat": 43.3927222225822
+      }
+    },
+    {
+      "id": "colombres",
+      "name": "Colombres",
+      "kind": "estacion",
+      "adif_code": "05579",
+      "source_id": "adif-dependencias-oviedo-santander",
+      "position": {
+        "lon": -4.55683333252966,
+        "lat": 43.3828388895337
+      }
+    },
+    {
+      "id": "unquera",
+      "name": "Unquera",
+      "kind": "estacion",
+      "adif_code": "05649",
+      "source_id": "adif-dependencias-oviedo-santander",
+      "position": {
+        "lon": -4.51455555613193,
+        "lat": 43.3749138889101
+      }
+    },
+    {
+      "id": "pesues",
+      "name": "Pesués",
+      "kind": "estacion",
+      "adif_code": "05647",
+      "source_id": "adif-dependencias-oviedo-santander",
+      "position": {
+        "lon": -4.48013888839453,
+        "lat": 43.3703111106052
+      }
+    },
+    {
+      "id": "san-vicente-de-la-barquera",
+      "name": "San Vicente de la Barquera",
+      "kind": "estacion",
+      "adif_code": "05645",
+      "source_id": "adif-dependencias-oviedo-santander",
+      "position": {
+        "lon": -4.4044999993145,
+        "lat": 43.3677388885194
+      }
+    },
+    {
+      "id": "el-barcenal",
+      "name": "El Barcenal",
+      "kind": "estacion",
+      "adif_code": "05644",
+      "source_id": "adif-dependencias-oviedo-santander",
+      "position": {
+        "lon": -4.38374722219804,
+        "lat": 43.3409416664397
+      }
+    },
+    {
+      "id": "roiz",
+      "name": "Roiz",
+      "kind": "estacion",
+      "adif_code": "05643",
+      "source_id": "adif-dependencias-oviedo-santander",
+      "position": {
+        "lon": -4.34918333255814,
+        "lat": 43.3283166658597
+      }
+    },
+    {
+      "id": "treceno",
+      "name": "Treceño",
+      "kind": "estacion",
+      "adif_code": "05641",
+      "source_id": "adif-dependencias-oviedo-santander",
+      "position": {
+        "lon": -4.30887222226449,
+        "lat": 43.3184111113154
+      }
+    },
+    {
+      "id": "cabezon-de-la-sal",
+      "name": "Cabezón de la Sal",
+      "kind": "estacion",
+      "adif_code": "05637",
+      "source_id": "adif-dependencias-oviedo-santander",
+      "position": {
+        "lon": -4.23181666606349,
+        "lat": 43.3078027779797
+      },
+      "description": "Aquí empieza el tramo con catenaria hacia Santander. Hacia Asturias, el tren circula sin ella hasta Ribadesella."
+    },
+    {
+      "id": "puente-san-miguel",
+      "name": "Puente San Miguel",
+      "kind": "estacion",
+      "adif_code": "05623",
+      "source_id": "adif-dependencias-oviedo-santander",
+      "position": {
+        "lon": -4.08761944443786,
+        "lat": 43.3587222221247
+      }
+    },
+    {
+      "id": "torrelavega-centro",
+      "name": "Torrelavega-Centro",
+      "kind": "estacion",
+      "adif_code": "05621",
+      "source_id": "adif-dependencias-oviedo-santander",
+      "position": {
+        "lon": -4.05123055549949,
+        "lat": 43.3511666670161
+      },
+      "description": "Esta es la estación de ancho métrico en el centro de Torrelavega. Los trenes de la línea de Palencia paran en otra estación, en Tanos."
+    },
+    {
+      "id": "santander",
+      "name": "Santander",
+      "kind": "estacion",
+      "position": {
+        "lon": -3.8118904,
+        "lat": 43.4592409
+      },
+      "shared": true,
+      "anchor_geometry": true
+    }
+  ],
+  "connections": [],
+  "attribute_sections": [
+    {
+      "attribute": "gauge",
+      "from_node": "oviedo",
+      "to_node": "santander",
+      "value": "metrico",
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-18",
+      "note": "Ancho métrico en los dieciséis tramos de la 770."
+    },
+    {
+      "attribute": "tracks",
+      "from_node": "oviedo",
+      "to_node": "la-carrera-de-siero",
+      "value": 2,
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-18",
+      "note": "Vía doble hasta La Carrera de Siero en los tramos 087700010 y 087700020."
+    },
+    {
+      "attribute": "tracks",
+      "from_node": "la-carrera-de-siero",
+      "to_node": "pola-de-siero",
+      "value": 1,
+      "source_id": "adif-dr-2026-actuaciones",
+      "checked_on": "2026-12-18",
+      "note": "La V68 señala doble vía en el tramo 087700030. Adif todavía incluye la duplicación entre las obras de 2026. Se conserva la vía única hasta que conste la apertura."
+    },
+    {
+      "attribute": "tracks",
+      "from_node": "pola-de-siero",
+      "to_node": "torrelavega-centro",
+      "value": 1,
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-18",
+      "note": "Vía única desde Pola de Siero hasta Torrelavega Centro en los tramos 087700040 a 087700130."
+    },
+    {
+      "attribute": "tracks",
+      "from_node": "torrelavega-centro",
+      "to_node": "santander",
+      "value": 2,
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-18",
+      "note": "Vía doble desde Torrelavega Centro en los tramos 087700140, 087700145 y 087700155."
+    },
+    {
+      "attribute": "electrification",
+      "from_node": "oviedo",
+      "to_node": "ribadesella",
+      "value": "1,5 kV CC",
+      "source_id": "osm-relation-226696",
+      "checked_on": "2026-12-18",
+      "note": "Las vías de la relación 226696 hasta Ribadesella tienen catenaria de 1.500 V en corriente continua. La V68 incluye el tramo de Llovio a Ribadesella."
+    },
+    {
+      "attribute": "electrification",
+      "from_node": "ribadesella",
+      "to_node": "cabezon-de-la-sal",
+      "value": "Sin electrificar",
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-18",
+      "note": "Sin electrificar en los tramos 087700090, 087700100 y 087700110."
+    },
+    {
+      "attribute": "electrification",
+      "from_node": "cabezon-de-la-sal",
+      "to_node": "santander",
+      "value": "1,5 kV CC",
+      "source_id": "osm-relation-226696",
+      "checked_on": "2026-12-18",
+      "note": "Las vías de la relación 226696 de Cabezón de la Sal a Santander tienen catenaria de 1.500 V en corriente continua."
+    },
+    {
+      "attribute": "proteccion_tren",
+      "from_node": "oviedo",
+      "to_node": "santander",
+      "value": "asfa",
+      "source_id": "adif-asfa-oviedo-santander",
+      "checked_on": "2026-12-18",
+      "note": "Adif anunció la instalación de ASFA Digital para los regionales de Oviedo a Santander en mayo de 2022."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "infiesto-apeadero",
+      "to_node": "cabezon-de-la-sal",
+      "value": "bt",
+      "source_id": "adif-bloqueo-infiesto-cabezon",
+      "checked_on": "2026-12-18",
+      "note": "Bloqueo telefónico desde Infiesto. La declaración de Adif de diciembre de 2026 aún sitúa en obras el bloqueo automático."
+    },
+    {
+      "attribute": "mando",
+      "from_node": "infiesto-apeadero",
+      "to_node": "cabezon-de-la-sal",
+      "value": "sin_ctc",
+      "source_id": "adif-bloqueo-infiesto-cabezon",
+      "checked_on": "2026-12-18",
+      "note": "El telemando desde El Berrón y Santander está previsto con el nuevo bloqueo."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "puente-san-miguel",
+      "to_node": "torrelavega-centro",
+      "value": "bau",
+      "source_id": "transportes-telemandos-torrelavega",
+      "checked_on": "2026-12-18",
+      "note": "El estudio de Torrelavega identifica el bloqueo automático en vía única entre Torrelavega y Puente San Miguel."
+    },
+    {
+      "attribute": "mando",
+      "from_node": "puente-san-miguel",
+      "to_node": "torrelavega-centro",
+      "value": "ctc",
+      "source_id": "transportes-telemandos-torrelavega",
+      "checked_on": "2026-12-18",
+      "note": "El puesto de mando es el de Santander."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "oviedo",
+      "to_node": "infiesto-apeadero",
+      "value": "sin_dato_publicado",
+      "source_id": "adif-mapa-7-ancho-metrico",
+      "checked_on": "2026-12-18",
+      "note": "La versión de texto del mapa 7 de Adif no permite distinguir el color del tramo. Se deja sin determinar hasta contrastarlo."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "cabezon-de-la-sal",
+      "to_node": "puente-san-miguel",
+      "value": "sin_dato_publicado",
+      "source_id": "adif-seguridad-cabezon-torrelavega",
+      "checked_on": "2026-12-18",
+      "note": "Las fuentes consultadas no permiten precisar el tipo de bloqueo para todo el tramo."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "torrelavega-centro",
+      "to_node": "santander",
+      "value": "sin_dato_publicado",
+      "source_id": "adif-mapa-7-ancho-metrico",
+      "checked_on": "2026-12-18",
+      "note": "La versión de texto del mapa 7 de Adif no permite distinguir el color del tramo. Se deja sin determinar hasta contrastarlo."
+    },
+    {
+      "attribute": "mando",
+      "from_node": "oviedo",
+      "to_node": "infiesto-apeadero",
+      "value": "sin_dato_publicado",
+      "source_id": "adif-mapa-7-ancho-metrico",
+      "checked_on": "2026-12-18",
+      "note": "La versión de texto del mapa 7 de Adif no permite distinguir el color del tramo. Se deja sin determinar hasta contrastarlo."
+    },
+    {
+      "attribute": "mando",
+      "from_node": "cabezon-de-la-sal",
+      "to_node": "puente-san-miguel",
+      "value": "sin_dato_publicado",
+      "source_id": "adif-seguridad-cabezon-torrelavega",
+      "checked_on": "2026-12-18",
+      "note": "Las fuentes consultadas no permiten precisar el mando de la circulación para todo el tramo."
+    },
+    {
+      "attribute": "mando",
+      "from_node": "torrelavega-centro",
+      "to_node": "santander",
+      "value": "sin_dato_publicado",
+      "source_id": "adif-mapa-7-ancho-metrico",
+      "checked_on": "2026-12-18",
+      "note": "La versión de texto del mapa 7 de Adif no permite distinguir el color del tramo. Se deja sin determinar hasta contrastarlo."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "oviedo",
+      "to_node": "el-berron",
+      "value": 100,
+      "source_id": "osm-relation-226696",
+      "checked_on": "2026-12-18",
+      "note": "Máxima de 100 km/h en las vías con límite indicado en cada tramo de la relación 226696."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "el-berron",
+      "to_node": "sebares",
+      "value": 80,
+      "source_id": "osm-relation-226696",
+      "checked_on": "2026-12-18",
+      "note": "Máxima de 80 km/h en las vías con límite indicado en cada tramo de la relación 226696."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "sebares",
+      "to_node": "camango",
+      "value": 60,
+      "source_id": "osm-relation-226696",
+      "checked_on": "2026-12-18",
+      "note": "Máxima de 60 km/h en las vías con límite indicado en cada tramo de la relación 226696. En Toraño se descartan las dos vías abandonadas."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "camango",
+      "to_node": "llanes",
+      "value": 70,
+      "source_id": "osm-relation-226696",
+      "checked_on": "2026-12-18",
+      "note": "Máxima de 70 km/h en las vías con límite indicado en cada tramo de la relación 226696."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "llanes",
+      "to_node": "san-vicente-de-la-barquera",
+      "value": 80,
+      "source_id": "osm-relation-226696",
+      "checked_on": "2026-12-18",
+      "note": "Máxima de 80 km/h en las vías con límite indicado en cada tramo de la relación 226696."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "san-vicente-de-la-barquera",
+      "to_node": "cabezon-de-la-sal",
+      "value": 70,
+      "source_id": "osm-relation-226696",
+      "checked_on": "2026-12-18",
+      "note": "Máxima de 70 km/h en las vías con límite indicado en cada tramo de la relación 226696."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "cabezon-de-la-sal",
+      "to_node": "santander",
+      "value": 100,
+      "source_id": "osm-relation-226696",
+      "checked_on": "2026-12-18",
+      "note": "Máxima de 100 km/h en las vías con límite indicado en cada tramo de la relación 226696."
+    }
+  ],
+  "corridor_filter": {
+    "description": "Los regionales entre Oviedo y Llanes y entre Oviedo y Santander en los dos sentidos.",
+    "min_node_stops": 2
+  },
+  "stop_mappings": {
+    "15211": {
+      "node": "oviedo"
+    },
+    "15217": {
+      "node": "la-corredoria"
+    },
+    "05504": {
+      "node": "parque-principado"
+    },
+    "05505": {
+      "node": "colloto"
+    },
+    "05507": {
+      "node": "meres"
+    },
+    "05508": {
+      "node": "fonciello"
+    },
+    "05509": {
+      "node": "el-berron"
+    },
+    "05511": {
+      "node": "la-carrera-de-siero"
+    },
+    "05513": {
+      "node": "pola-de-siero"
+    },
+    "05515": {
+      "node": "los-corros"
+    },
+    "05517": {
+      "node": "lieres"
+    },
+    "05521": {
+      "node": "el-remedio"
+    },
+    "05522": {
+      "node": "llames"
+    },
+    "05523": {
+      "node": "nava"
+    },
+    "05525": {
+      "node": "fuente-santa-de-nava"
+    },
+    "05527": {
+      "node": "ceceda"
+    },
+    "05529": {
+      "node": "carancos"
+    },
+    "05531": {
+      "node": "pintueles"
+    },
+    "05533": {
+      "node": "infiesto"
+    },
+    "05534": {
+      "node": "infiesto-apeadero"
+    },
+    "05535": {
+      "node": "villamayor"
+    },
+    "05537": {
+      "node": "sebares"
+    },
+    "05539": {
+      "node": "soto-de-duenas"
+    },
+    "05541": {
+      "node": "ozanes"
+    },
+    "05542": {
+      "node": "policlinico"
+    },
+    "05543": {
+      "node": "arriondas"
+    },
+    "05545": {
+      "node": "fuentes"
+    },
+    "05547": {
+      "node": "torano"
+    },
+    "05549": {
+      "node": "cuevas"
+    },
+    "05551": {
+      "node": "llovio"
+    },
+    "05553": {
+      "node": "ribadesella"
+    },
+    "05555": {
+      "node": "camango"
+    },
+    "05557": {
+      "node": "belmonte-de-pria"
+    },
+    "05559": {
+      "node": "nueva"
+    },
+    "05561": {
+      "node": "villahormes"
+    },
+    "05563": {
+      "node": "posada"
+    },
+    "05565": {
+      "node": "balmori"
+    },
+    "05567": {
+      "node": "celorio"
+    },
+    "05569": {
+      "node": "poo"
+    },
+    "05571": {
+      "node": "llanes"
+    },
+    "05573": {
+      "node": "san-roque-del-acebal"
+    },
+    "05575": {
+      "node": "vidiago"
+    },
+    "05577": {
+      "node": "pendueles"
+    },
+    "05579": {
+      "node": "colombres"
+    },
+    "05649": {
+      "node": "unquera"
+    },
+    "05647": {
+      "node": "pesues"
+    },
+    "05645": {
+      "node": "san-vicente-de-la-barquera"
+    },
+    "05644": {
+      "node": "el-barcenal"
+    },
+    "05643": {
+      "node": "roiz"
+    },
+    "05641": {
+      "node": "treceno"
+    },
+    "05637": {
+      "node": "cabezon-de-la-sal"
+    },
+    "05623": {
+      "node": "puente-san-miguel"
+    },
+    "05621": {
+      "node": "torrelavega-centro"
+    },
+    "14223": {
+      "node": "santander"
+    }
+  }
+}

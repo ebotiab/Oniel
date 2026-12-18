@@ -176,6 +176,7 @@ SPECS = [
     DATA_DIR / "curated" / "ribadeo-pravia.json",
     DATA_DIR / "curated" / "pravia-trubia.json",
     DATA_DIR / "curated" / "oviedo-trubia.json",
+    DATA_DIR / "curated" / "oviedo-llanes-santander.json",
     DATA_DIR / "curated" / "ourense-vigo-guixar.json",
     DATA_DIR / "curated" / "guillarei-tui.json",
     DATA_DIR / "curated" / "enlace-guillarei.json",
