@@ -15138,6 +15138,30 @@
       "coverage": "Geometría, velocidades de las vías y final de la catenaria en la salida de Cáceres.",
       "notes": "Relación 6759732, versión 13. Descarga de la relación completa en https://api.openstreetmap.org/api/0.6/relation/6759732/full.json. Las vías de estación paralelas se recorren una sola vez. El regional termina antes de la frontera.",
       "file": "raw/osm/relation_6759732_caceres_valencia_alcantara_2026-12-18.json"
+    },
+    {
+      "id": "adif-dependencias-rosales",
+      "name": "Dependencias entre Mérida, Zafra y Los Rosales",
+      "publisher": "© Administrador de infraestructuras ferroviarias",
+      "license": "© Administrador de infraestructuras ferroviarias. Cualquier uso con la mención de autoría indicada en la ficha",
+      "license_url": "https://www.arcgis.com/home/item.html?id=b181bd5b69bb40aca11892a6361c39f5",
+      "url": "https://www.arcgis.com/home/item.html?id=b181bd5b69bb40aca11892a6361c39f5",
+      "retrieved_on": "2026-12-16",
+      "coverage": "Estaciones y apeaderos de los regionales de la línea 516, de Mérida a Los Rosales.",
+      "notes": "Quince dependencias de la edición V68 que tienen parada en el horario de Media Distancia. Las coordenadas de la estación de Los Rosales corresponden al conjunto de las instalaciones. La parada de la línea de Zafra se sitúa sobre su andén.",
+      "file": "raw/adif/dependencias_merida_los_rosales_2026-12-16.geojson"
+    },
+    {
+      "id": "osm-relation-11381925",
+      "name": "Trazado de Mérida a Los Rosales por Zafra (relación OSM 11381925)",
+      "publisher": "Colaboradores de OpenStreetMap",
+      "url": "https://www.openstreetmap.org/relation/11381925",
+      "license": "ODbL 1.0",
+      "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "retrieved_on": "2026-12-18",
+      "coverage": "Geometría de la línea 516. Velocidades, posición de los enlaces, andén de Los Rosales, final de la catenaria de Mérida y señalización.",
+      "notes": "Relación 11381925, versión 15. Descarga de la relación completa en https://api.openstreetmap.org/api/0.6/relation/11381925/full.json. Comparada con el recorrido regional 6759900, versión 27. La 516 llega a la aguja 3841128625 donde se incorpora a la 400. La parada de viajeros de esta rama está en el nodo 7758141441.",
+      "file": "raw/osm/relation_11381925_merida_zafra_los_rosales_2026-12-18.json"
     }
   ]
 }

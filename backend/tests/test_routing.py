@@ -423,6 +423,7 @@ def test_graph_joins_the_lines_at_their_shared_nodes(graph: Graph, network: Red)
             + 15
             + 2  # quince tramos de Sanabria y dos divisiones al salir de Zamora
             + 4  # de Cáceres a Valencia de Alcántara
+            + 17  # Mérida – Zafra – Los Rosales
             + 35  # Guadalajara a Casetas por el valle del Jalón
             + 6  # Chamartín a Guadalajara por la vía de contorno
         )
@@ -2532,6 +2533,11 @@ def _parity_cases(graph: Graph) -> dict[str, Any]:
         {"from": "valencia-de-alcantara", "to": "caceres", "scenario": "", **DEFAULTS},
         {"from": "merida", "to": "san-vicente-de-alcantara", "scenario": "", **DEFAULTS},
         {"from": "san-vicente-de-alcantara", "to": "merida", "scenario": "", **DEFAULTS},
+        # La 516 llega a Los Rosales y enlaza con el ramal de Aljucén en Mérida.
+        {"from": "merida", "to": "los-rosales", "scenario": "", **DEFAULTS},
+        {"from": "los-rosales", "to": "merida", "scenario": "", **DEFAULTS},
+        {"from": "caceres", "to": "llerena", "scenario": "", **DEFAULTS},
+        {"from": "llerena", "to": "caceres", "scenario": "", **DEFAULTS},
     ]
     detours: list[dict[str, Any]] = [
         {"segment_id": URDA_CIUDAD_REAL, "scenario": ""},

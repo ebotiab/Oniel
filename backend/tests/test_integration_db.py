@@ -316,6 +316,7 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
     trips += 293
     trips += 6  # entre Ourense y O Carballiño o Santiago por la 822
     trips += 4  # regionales a Valencia de Alcántara
+    trips += 16  # tres regionales entre Mérida y Zafra
     assert gtfs1["lines"][LAV_SANTIAGO]["trips"] == 294
     assert gtfs1["lines"][EJE_ATLANTICO]["trips"] == 432
     for line_id in (LAV_SANTIAGO, EJE_ATLANTICO):
@@ -424,6 +425,7 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
         ("conv-ourense-santiago", 6, 6, {"estimado": 20, "publicado": 6}),
         ("medina-zamora-sanabria", 16, 2, {"estimado": 176, "publicado": 80}),
         ("caceres-valencia-de-alcantara", 4, 2, {"estimado": 8, "publicado": 8}),
+        ("merida-zafra-los-rosales", 57, 8, {"estimado": 186, "publicado": 453}),
         ("guillarei-tui", 0, 0, {}),
         ("enlace-guillarei", 0, 0, {}),
     ):
@@ -708,6 +710,7 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
         + 1  # Ourense – Santiago por O Carballiño
         + 1  # Medina del Campo – Zamora – Puebla de Sanabria
         + 1  # Cáceres – Valencia de Alcántara
+        + 1  # Mérida – Zafra – Los Rosales
         + 1  # Guadalajara a Casetas
         + 1  # Madrid a Guadalajara
     )
@@ -809,6 +812,7 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
         + 2
         + 15  # aguja de Zamora, Valorio y los tramos propios de la 820 y la 822
         + 4  # de Cáceres a Valencia de Alcántara
+        + 17  # desde Mérida hasta la aguja de Los Rosales
         + 35  # Guadalajara a Casetas por el valle del Jalón
         + 6  # Chamartín a Guadalajara por la vía de contorno
     )
@@ -848,6 +852,7 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
     renfe_passes += 66 * 5 + 6 * 2 + 49 * 7  # incluye la aguja compartida de Redondela
     renfe_passes += 4 * 3 + 2 * 7  # regionales por O Carballiño, dos de ellos hasta Santiago
     renfe_passes += 4 * 4  # de Cáceres a Valencia de Alcántara
+    renfe_passes += 33 * 7 + 24 * 17  # Zafra y Los Rosales
     renfe_passes += 40 + 40  # Haro: un paso publicado y otro estimado por variante
     renfe_passes += 854 + 288 + 6 + 2 * 2  # accesos de Ourense y Santiago compartidos con la 822
     renfe_passes += 2  # los dos pasos de la 842 acreditados el 17 de noviembre
@@ -1135,6 +1140,7 @@ async def test_network_endpoint(client: httpx.AsyncClient) -> None:
         + 2
         + 15  # aguja de Zamora, Valorio y los tramos propios de la 820 y la 822
         + 4  # de Cáceres a Valencia de Alcántara
+        + 17  # desde Mérida hasta la aguja de Los Rosales
         + 35  # Guadalajara a Casetas por el valle del Jalón
         + 6  # Chamartín a Guadalajara por la vía de contorno
     )
@@ -1220,6 +1226,7 @@ async def test_network_endpoint(client: httpx.AsyncClient) -> None:
         "conv-ourense-santiago",
         "medina-zamora-sanabria",
         "caceres-valencia-de-alcantara",
+        "merida-zafra-los-rosales",
         "guadalajara-casetas",
         "pamplona-altsasu",
         "enlace-altsasu-vitoria",
@@ -1294,6 +1301,7 @@ async def test_network_endpoint(client: httpx.AsyncClient) -> None:
     assert sum(1 for s in single if s["line_id"] == "conv-ourense-santiago") == 7
     assert sum(1 for s in single if s["line_id"] == "medina-zamora-sanabria") == 15
     assert sum(1 for s in single if s["line_id"] == "caceres-valencia-de-alcantara") == 4
+    assert sum(1 for s in single if s["line_id"] == "merida-zafra-los-rosales") == 17
     assert [s["tracks"] for s in data["segments"] if s["line_id"] == "villabona-aviles"] == [
         2,
         2,
@@ -1446,6 +1454,7 @@ async def test_network_endpoint(client: httpx.AsyncClient) -> None:
         "conv-ourense-santiago",
         "medina-zamora-sanabria",
         "caceres-valencia-de-alcantara",
+        "merida-zafra-los-rosales",
     ]
     # Los accesos de Planetario y El Chaparral ya tienen vía propia en el índice.
     assert "conv-madrid-extremadura" not in connections
@@ -1615,6 +1624,7 @@ async def test_segments_carry_their_attributes_with_source_and_date(
         + 2
         + 15  # aguja de Zamora, Valorio y los tramos propios de la 820 y la 822
         + 4  # de Cáceres a Valencia de Alcántara
+        + 17  # desde Mérida hasta la aguja de Los Rosales
         + 35  # Guadalajara a Casetas por el valle del Jalón
         + 6  # Chamartín a Guadalajara por la vía de contorno
     )
@@ -1692,6 +1702,13 @@ async def test_segments_carry_their_attributes_with_source_and_date(
         and s["segment_id"].startswith("caceres-valencia-de-alcantara:")
     }
     assert len(alcantara) == 4 and salida_caceres in alcantara
+    salida_merida = "merida-zafra-los-rosales:merida:fin-catenaria-merida"
+    zafra = {
+        s["segment_id"]
+        for s in rows
+        if s["attribute"] == "tracks" and s["segment_id"].startswith("merida-zafra-los-rosales:")
+    }
+    assert len(zafra) == 17 and salida_merida in zafra
 
     leon_av = {
         "enlace-cambiador-vilecha:aguja-cambiador-vilecha:cambiador-vilecha",
@@ -1973,6 +1990,8 @@ async def test_segments_carry_their_attributes_with_source_and_date(
         valorio: "25 kV 50 Hz",
         salida_caceres: "25 kV 50 Hz",
         **dict.fromkeys(alcantara - {salida_caceres}, "Sin electrificar"),
+        salida_merida: "25 kV 50 Hz",
+        **dict.fromkeys(zafra - {salida_merida}, "Sin electrificar"),
         "angueira-vilagarcia:catenaria-vilagarcia:vilagarcia-de-arousa": "25 kV 50 Hz",
         "arcade-redondela:catenaria-cesantes:bif-redondela": "25 kV 50 Hz",
         "arcade-redondela:bif-redondela:seccion-neutra-redondela": "25 kV 50 Hz",
@@ -2028,6 +2047,7 @@ async def test_segments_carry_their_attributes_with_source_and_date(
     assert ancho_sanabria == 1668 and sanabria.isdisjoint(values)
     assert values[valorio] == "mixto"
     assert {values[s] for s in alcantara} == {"iberico"}
+    assert {values[s] for s in zafra} == {"iberico"}
     for segment_id in (
         *pasillo_speed,
         *segovia_speed,
@@ -2079,6 +2099,7 @@ async def test_segments_carry_their_attributes_with_source_and_date(
         *variantes,
         *carballino,
         *alcantara,
+        *zafra,
         valorio,
         f"{LAV_GRANADA}:bif-riofrio:loja",
         f"{LAV_GRANADA}:loja:bif-tocon",
@@ -2630,6 +2651,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
             + 4  # A Friela-Maside, O Carballiño, O Irixo y Lalín
             + 12  # de Nava del Rey a Puebla, sin repetir Medina del Campo ni Zamora
             + 3  # Arroyo de Malpartida, San Vicente y Valencia de Alcántara
+            + 14  # de Calamonte a Los Rosales, sin repetir Mérida
             + 32  # de Guadalajara a Grisén, sin repetir Calatayud ni Casetas
             + 1  # Alcalá de Henares
         )
@@ -2700,6 +2722,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
         + 1  # Ourense a Guillarei
         + 6  # cuatro regionales de O Carballiño y dos por Lalín
         + 2  # regionales de Cáceres a Valencia de Alcántara
+        + 3  # los que solo recorren la 516
     )
     assert {s["id"] for s in cov["sources"]} >= {
         "renfe-gtfs-av-ld-md",
@@ -2859,6 +2882,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
             + 1  # dependencias de la vía de O Carballiño
             + 2  # dependencias y relación de la línea a Puebla de Sanabria
             + 2  # dependencias de Adif y trazado de los regionales de la 502
+            + 2  # dependencias y relación de la 516
             + 4  # paradas del Jalón, dos relaciones y estudio de Transportes
             + 3  # dependencias y dos anejos del estudio de Hortaleza
         )
@@ -2930,7 +2954,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
     assert "la línea convencional Madrid – Guadalajara" in cov["notice"]
     assert "la línea convencional Torralba – Soria" in cov["notice"]
     assert (
-        "la línea convencional Valladolid – Burgos, la línea convencional Venta de Baños – Palencia, la línea convencional Palencia – León, la línea convencional Villabona de Asturias – Avilés, la línea convencional Quintana-Raneros – Ponferrada, la línea convencional Ponferrada – Monforte de Lemos, la línea convencional Monforte de Lemos – Ourense, la línea convencional Monforte de Lemos – Lugo – A Coruña, la línea convencional Betanzos-Infesta – Ferrol, la línea convencional Ourense – Vigo-Guixar, la línea convencional Guillarei – Tui – Frontera portuguesa, la línea convencional Angueira – Padrón – Vilagarcía de Arousa, la línea convencional Faxil – Portela – San Amaro, la línea convencional Arcade – Cesantes – Redondela, la línea convencional Ourense – O Carballiño – Santiago de Compostela, la línea convencional Medina del Campo – Zamora – Puebla de Sanabria y la línea convencional Cáceres – Valencia de Alcántara"
+        "la línea convencional Valladolid – Burgos, la línea convencional Venta de Baños – Palencia, la línea convencional Palencia – León, la línea convencional Villabona de Asturias – Avilés, la línea convencional Quintana-Raneros – Ponferrada, la línea convencional Ponferrada – Monforte de Lemos, la línea convencional Monforte de Lemos – Ourense, la línea convencional Monforte de Lemos – Lugo – A Coruña, la línea convencional Betanzos-Infesta – Ferrol, la línea convencional Ourense – Vigo-Guixar, la línea convencional Guillarei – Tui – Frontera portuguesa, la línea convencional Angueira – Padrón – Vilagarcía de Arousa, la línea convencional Faxil – Portela – San Amaro, la línea convencional Arcade – Cesantes – Redondela, la línea convencional Ourense – O Carballiño – Santiago de Compostela, la línea convencional Medina del Campo – Zamora – Puebla de Sanabria, la línea convencional Cáceres – Valencia de Alcántara y la línea convencional Mérida – Zafra – Los Rosales"
         in cov["notice"]
     )
     assert [line["id"] for line in cov["lines"]] == [
@@ -3038,6 +3062,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
         "conv-ourense-santiago",
         "medina-zamora-sanabria",
         "caceres-valencia-de-alcantara",
+        "merida-zafra-los-rosales",
     ]
     # la cobertura dice de qué conjunto de datos salen las cifras y el día de referencia
     # un conjunto por fuente de horarios: el de Ouigo y el de Renfe
@@ -3175,6 +3200,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
         "conv-ourense-santiago": ["renfe"],
         "medina-zamora-sanabria": ["renfe"],
         "caceres-valencia-de-alcantara": ["renfe"],
+        "merida-zafra-los-rosales": ["renfe"],
         "guadalajara-casetas": ["renfe"],
         "madrid-guadalajara": ["renfe"],
         "logrono-miranda": ["renfe"],
@@ -4419,6 +4445,7 @@ async def test_alternatives_count_the_trains_of_each_segment(client: httpx.Async
         "conv-ourense-santiago",
         "medina-zamora-sanabria",
         "caceres-valencia-de-alcantara",
+        "merida-zafra-los-rosales",
     ]
     # ningún operador declarado se queda sin trenes: los de Iryo salen de una compilación no oficial
     assert out["missing_operator_ids"] == []
@@ -4610,6 +4637,7 @@ async def test_snapshot_parts_add_up_to_the_whole_network(
         "conv-ourense-santiago",
         "medina-zamora-sanabria",
         "caceres-valencia-de-alcantara",
+        "merida-zafra-los-rosales",
     ]
     assert sorted(p.name for p in (tmp_path / "lines").iterdir()) == sorted(
         f"{line}.json" for line in result["lines"]

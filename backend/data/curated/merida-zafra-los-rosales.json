@@ -1,0 +1,495 @@
+{
+  "line": {
+    "id": "merida-zafra-los-rosales",
+    "name": "Línea convencional Mérida – Zafra – Los Rosales",
+    "short_name": "516",
+    "sort_order": 112,
+    "zone": "extremadura",
+    "mode": "ferrocarril",
+    "infrastructure_manager": "adif",
+    "gauge_mm": 1668,
+    "electrification": null,
+    "max_speed_kmh": 155,
+    "tracks": 1,
+    "reference_length_km": 204.3,
+    "status": "disponible",
+    "verification_source_id": "adif-tramos-v68",
+    "description": "Desde Mérida el tren cruza el Guadiana y recorre Tierra de Barros hasta Zafra. Los regionales que van a Sevilla continúan por Llerena y la Sierra Norte. Pasado el andén de Los Rosales se incorporan a la vía de Córdoba.",
+    "geometry_source": {
+      "source_id": "osm-relation-11381925",
+      "parts": [
+        {
+          "file": "raw/osm/relation_11381925_merida_zafra_los_rosales_2026-12-18.json",
+          "relation_id": 11381925,
+          "source_id": "osm-relation-11381925",
+          "from": [
+            -6.3431187,
+            38.9215152
+          ],
+          "to": [
+            -5.7315454,
+            37.5889614
+          ],
+          "trim": true
+        }
+      ]
+    }
+  },
+  "operators": [
+    {
+      "id": "adif",
+      "name": "Adif / Adif Alta Velocidad",
+      "role": "administrador_infraestructura",
+      "source_id": "adif-mapa-red"
+    },
+    {
+      "id": "renfe",
+      "name": "Renfe Viajeros",
+      "role": "operador",
+      "source_id": "renfe-gtfs-av-ld-md"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "merida",
+      "name": "Mérida",
+      "kind": "estacion",
+      "position": {
+        "lon": -6.3431187,
+        "lat": 38.9215152
+      },
+      "shared": true,
+      "anchor_geometry": true
+    },
+    {
+      "id": "fin-catenaria-merida",
+      "name": "Fin de la catenaria de Mérida",
+      "kind": "referencia",
+      "rank": "secundario",
+      "source_id": "osm-relation-11381925",
+      "position": {
+        "lon": -6.3486453,
+        "lat": 38.9225672
+      },
+      "description": "La catenaria de 25 kV llega hasta aquí. La vía de Zafra cruza después el Guadiana sin electrificar."
+    },
+    {
+      "id": "calamonte",
+      "name": "Calamonte",
+      "kind": "estacion",
+      "adif_code": "40002",
+      "source_id": "adif-dependencias-rosales",
+      "position": {
+        "lon": -6.38295568925206,
+        "lat": 38.8868942041712
+      },
+      "description": "Primera parada en dirección a Zafra tras cruzar el Guadiana a la salida de Mérida."
+    },
+    {
+      "id": "almendralejo",
+      "name": "Almendralejo",
+      "kind": "estacion",
+      "adif_code": "40004",
+      "source_id": "adif-dependencias-rosales",
+      "position": {
+        "lon": -6.39978803521779,
+        "lat": 38.6846478979947
+      },
+      "description": "El regional atraviesa Tierra de Barros. Entre Calamonte y Villafranca de los Barros para aquí en ambos sentidos."
+    },
+    {
+      "id": "villafranca-de-los-barros",
+      "name": "Villafranca de los Barros",
+      "kind": "estacion",
+      "adif_code": "40005",
+      "source_id": "adif-dependencias-rosales",
+      "position": {
+        "lon": -6.35207825254244,
+        "lat": 38.5644769775985
+      },
+      "description": "El regional hacia Mérida para después en Almendralejo. Hacia Zafra la próxima parada es Los Santos de Maimona."
+    },
+    {
+      "id": "los-santos-de-maimona",
+      "name": "Los Santos de Maimona",
+      "kind": "estacion",
+      "adif_code": "40006",
+      "source_id": "adif-dependencias-rosales",
+      "position": {
+        "lon": -6.36165570143099,
+        "lat": 38.4496014573187
+      },
+      "description": "La primera de las dos paradas de Zafra queda al sur, a pocos kilómetros de esta estación."
+    },
+    {
+      "id": "zafra-feria",
+      "name": "Zafra Feria",
+      "kind": "estacion",
+      "adif_code": "40008",
+      "source_id": "adif-dependencias-rosales",
+      "position": {
+        "lon": -6.40975451205202,
+        "lat": 38.4245746060027
+      },
+      "description": "Es la primera parada de Zafra para quien viaja desde Mérida. Después viene la estación de Zafra, donde se separan los trenes de Sevilla y Huelva."
+    },
+    {
+      "id": "zafra",
+      "name": "Zafra",
+      "kind": "estacion",
+      "adif_code": "40100",
+      "source_id": "osm-relation-11381925",
+      "position": {
+        "lon": -6.4052641,
+        "lat": 38.4138989
+      },
+      "description": "Los regionales de Mérida y los de Madrid tienen aquí su cabecera. Los de Plasencia y Cáceres continúan por Llerena hacia Sevilla. También salen trenes hacia Huelva por Jabugo."
+    },
+    {
+      "id": "bif-zafra",
+      "name": "Bifurcación de Zafra",
+      "kind": "bifurcacion",
+      "rank": "secundario",
+      "source_id": "osm-relation-11381925",
+      "position": {
+        "lon": -6.4021784,
+        "lat": 38.4108894
+      },
+      "description": "Aquí se separan las vías de Llerena y de Fregenal de la Sierra, después de la salida común de la estación de Zafra."
+    },
+    {
+      "id": "llerena",
+      "name": "Llerena",
+      "kind": "estacion",
+      "adif_code": "40105",
+      "source_id": "adif-dependencias-rosales",
+      "position": {
+        "lon": -6.00980158314342,
+        "lat": 38.2376630101653
+      },
+      "description": "Primera parada tras salir de Zafra hacia Sevilla. El tren deja al oeste la línea de Huelva."
+    },
+    {
+      "id": "fuente-del-arco",
+      "name": "Fuente del Arco",
+      "kind": "estacion",
+      "adif_code": "40107",
+      "source_id": "adif-dependencias-rosales",
+      "position": {
+        "lon": -5.90053485073336,
+        "lat": 38.1635428735927
+      },
+      "description": "Última parada en la provincia de Badajoz antes de entrar en la de Sevilla camino de Guadalcanal."
+    },
+    {
+      "id": "guadalcanal",
+      "name": "Guadalcanal",
+      "kind": "estacion",
+      "adif_code": "40108",
+      "source_id": "adif-dependencias-rosales",
+      "position": {
+        "lon": -5.80347146736119,
+        "lat": 38.0902596498712
+      },
+      "description": "En el viaje desde Extremadura es la primera parada de la provincia de Sevilla. Le sigue Cazalla-Constantina."
+    },
+    {
+      "id": "cazalla-constantina",
+      "name": "Cazalla-Constantina",
+      "kind": "estacion",
+      "adif_code": "40113",
+      "source_id": "adif-dependencias-rosales",
+      "position": {
+        "lon": -5.70440523649654,
+        "lat": 37.932786360772
+      },
+      "description": "La estación sirve a Cazalla de la Sierra y Constantina. Los regionales que vienen de Extremadura prosiguen hacia El Pedroso."
+    },
+    {
+      "id": "el-pedroso",
+      "name": "El Pedroso",
+      "kind": "estacion",
+      "adif_code": "40115",
+      "source_id": "adif-dependencias-rosales",
+      "position": {
+        "lon": -5.76242971971498,
+        "lat": 37.8373131460297
+      },
+      "description": "Entre Cazalla-Constantina y Villanueva del Río y Minas los regionales de Extremadura paran aquí."
+    },
+    {
+      "id": "villanueva-del-rio-y-minas",
+      "name": "Villanueva del Río y Minas",
+      "kind": "estacion",
+      "adif_code": "40119",
+      "source_id": "adif-dependencias-rosales",
+      "position": {
+        "lon": -5.71217508311236,
+        "lat": 37.6616364961306
+      },
+      "description": "Hacia la estación de Los Rosales el regional continúa por el apeadero de Tocina."
+    },
+    {
+      "id": "tocina",
+      "name": "Tocina",
+      "kind": "estacion",
+      "adif_code": "40122",
+      "source_id": "adif-dependencias-rosales",
+      "position": {
+        "lon": -5.73138801990445,
+        "lat": 37.6103403296944
+      },
+      "description": "Última parada antes de Los Rosales en el recorrido que viene de Extremadura."
+    },
+    {
+      "id": "los-rosales",
+      "name": "Los Rosales",
+      "kind": "estacion",
+      "adif_code": "50700",
+      "source_id": "osm-relation-11381925",
+      "position": {
+        "lon": -5.7282079,
+        "lat": 37.5903189
+      },
+      "description": "El regional de Zafra utiliza el andén de la vía de Mérida. Después se incorpora a la línea de Córdoba en dirección a Sevilla."
+    },
+    {
+      "id": "aguja-los-rosales",
+      "name": "Aguja de Los Rosales",
+      "kind": "bifurcacion",
+      "rank": "secundario",
+      "source_id": "osm-relation-11381925",
+      "position": {
+        "lon": -5.7315454,
+        "lat": 37.5889614
+      },
+      "description": "La vía de Mérida se incorpora aquí a la de Córdoba, al oeste de los andenes de Los Rosales."
+    }
+  ],
+  "connections": [],
+  "attribute_sections": [
+    {
+      "attribute": "tracks",
+      "from_node": "merida",
+      "to_node": "aguja-los-rosales",
+      "value": 1,
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-18",
+      "note": "La línea 516 figura con vía única en la edición V68 de Adif."
+    },
+    {
+      "attribute": "gauge",
+      "from_node": "merida",
+      "to_node": "aguja-los-rosales",
+      "value": "iberico",
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-18",
+      "note": "Ancho ibérico en el inventario V68 de Adif."
+    },
+    {
+      "attribute": "electrification",
+      "from_node": "merida",
+      "to_node": "fin-catenaria-merida",
+      "value": "25 kV 50 Hz",
+      "source_id": "osm-relation-11381925",
+      "checked_on": "2026-12-18",
+      "note": "Las vías 570285240 y 570285241 de la salida de Mérida están electrificadas hasta el nodo 451095101."
+    },
+    {
+      "attribute": "electrification",
+      "from_node": "fin-catenaria-merida",
+      "to_node": "aguja-los-rosales",
+      "value": "Sin electrificar",
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-18",
+      "note": "Adif V68 da las siete secciones de la 516 sin electrificación. Se distingue la catenaria de la propia estación de Mérida."
+    },
+    {
+      "attribute": "proteccion_tren",
+      "from_node": "merida",
+      "to_node": "zafra",
+      "value": "asfa",
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-18",
+      "note": "ASFA en la sección 045160010 de Adif V68."
+    },
+    {
+      "attribute": "proteccion_tren",
+      "from_node": "zafra",
+      "to_node": "aguja-los-rosales",
+      "value": "sin_dato_publicado",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-18",
+      "note": "El mapa 4 no señala ASFA entre Zafra y Los Rosales. La instalación de nuevas balizas figura en el proyecto para sustituir el bloqueo telefónico."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "merida",
+      "to_node": "zafra",
+      "value": "blau",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-18",
+      "note": "El mapa 4 indica bloqueo de liberación automática en vía única entre Mérida y Zafra."
+    },
+    {
+      "attribute": "mando",
+      "from_node": "merida",
+      "to_node": "zafra",
+      "value": "ctc",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-18",
+      "note": "Control de tráfico centralizado entre Mérida y Zafra en el mapa 4."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "zafra",
+      "to_node": "aguja-los-rosales",
+      "value": "bt",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-18",
+      "note": "El mapa 4 mantiene el bloqueo telefónico hasta Los Rosales."
+    },
+    {
+      "attribute": "mando",
+      "from_node": "zafra",
+      "to_node": "aguja-los-rosales",
+      "value": "sin_ctc",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-18",
+      "note": "El mapa 4 muestra la línea sin CTC entre Zafra y Los Rosales."
+    }
+  ],
+  "corridor_filter": {
+    "description": "Los regionales de Mérida y Zafra y los que continúan por Llerena hacia Sevilla. Para los de Madrid se comprueba aparte hasta dónde llega el tren.",
+    "required_stop_ids": [
+      "37500",
+      "40100"
+    ],
+    "exclude_stop_ids": [
+      "18000"
+    ]
+  },
+  "stop_mappings": {
+    "40002": {
+      "node": "calamonte"
+    },
+    "40004": {
+      "node": "almendralejo"
+    },
+    "40005": {
+      "node": "villafranca-de-los-barros"
+    },
+    "40006": {
+      "node": "los-santos-de-maimona"
+    },
+    "40008": {
+      "node": "zafra-feria"
+    },
+    "40100": {
+      "node": "zafra"
+    },
+    "40105": {
+      "node": "llerena"
+    },
+    "40107": {
+      "node": "fuente-del-arco"
+    },
+    "40108": {
+      "node": "guadalcanal"
+    },
+    "40113": {
+      "node": "cazalla-constantina"
+    },
+    "40115": {
+      "node": "el-pedroso"
+    },
+    "40119": {
+      "node": "villanueva-del-rio-y-minas"
+    },
+    "40122": {
+      "node": "tocina"
+    },
+    "50700": {
+      "node": "los-rosales"
+    },
+    "37500": {
+      "node": "merida"
+    },
+    "51003": {
+      "exits": [
+        "aguja-los-rosales"
+      ]
+    },
+    "35400": {
+      "exits": [
+        "merida"
+      ]
+    },
+    "30002": {
+      "exits": [
+        "merida"
+      ]
+    },
+    "30000": {
+      "exits": [
+        "merida"
+      ]
+    },
+    "35206": {
+      "exits": [
+        "merida"
+      ]
+    },
+    "35203": {
+      "exits": [
+        "merida"
+      ]
+    },
+    "35200": {
+      "exits": [
+        "merida"
+      ]
+    },
+    "35105": {
+      "exits": [
+        "merida"
+      ]
+    },
+    "35005": {
+      "exits": [
+        "merida"
+      ]
+    },
+    "35001": {
+      "exits": [
+        "merida"
+      ]
+    },
+    "18000": {
+      "exits": [
+        "merida"
+      ]
+    }
+  },
+  "route_overrides": [
+    {
+      "id": "madrid-zafra",
+      "description": "Los 17902 y 17907 cubren la 516 entre Mérida y Zafra. El transporte alternativo enlaza allí con Sevilla. En las ediciones históricas se descarta también la otra oferta del mismo tren (35807 y 35902), que incluye un enlace de Cercanías.",
+      "consecutive_stop_ids": [
+        "37500",
+        "40002",
+        "40004",
+        "40005",
+        "40006",
+        "40008",
+        "40100"
+      ],
+      "train_numbers": [
+        "17902",
+        "17907"
+      ],
+      "from_stop_id": "37500",
+      "to_stop_id": "40100"
+    }
+  ]
+}
