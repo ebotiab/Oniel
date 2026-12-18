@@ -23,6 +23,22 @@ async function abrirDetalle(page: Page, tramo: string) {
 }
 
 test.describe('Señalización: protección del tren, bloqueo y mando de cada tramo', () => {
+  test('el ASFA de Extremadura cita el mapa de señalización y distingue el límite de Zafra', async ({ page }) => {
+    const casos = [
+      ['caceres-valencia-de-alcantara:san-vicente-de-alcantara:valencia-de-alcantara', 'ASFA'],
+      ['merida-zafra-los-rosales:zafra-feria:zafra', 'ASFA'],
+      ['merida-zafra-los-rosales:zafra:bif-zafra', 'Sin dato publicado'],
+    ]
+    for (const [id, valor] of casos) {
+      await abrirDetalle(page, id)
+      await expect(page.getByTestId('tramo-atributo-proteccion_tren')).toHaveText(valor)
+      const fuente = page.getByTestId('atributos-fuente').locator('p').filter({ hasText: 'Protección del tren' })
+      await expect(fuente).toContainText(FUENTE)
+      await expect(fuente).toContainText('Declaración sobre la Red 2026')
+      await expect(fuente).toContainText('18 de diciembre de 2026')
+    }
+  })
+
   test('todos los tramos de la instantánea traen los tres, con la fuente y la fecha', () => {
     // Los tramos compartidos cuentan en cada línea y aparecen una sola vez en la red.
     expect(red.segments).toHaveLength(red.lines.reduce(
