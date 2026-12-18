@@ -108,6 +108,9 @@ class ViaLine(BaseModel):
     distance_only: bool = False
     #: La vía cargada llega solo hasta esta salida, antes de la parada exterior.
     external_exit: str | None = Field(default=None, min_length=1)
+    #: Referencia a una conexión a trazos. Solo para repartir el tiempo
+    #: entre las líneas contiguas, sin atribuir tramos a la parte sin cargar.
+    connection_after: str | None = Field(default=None, min_length=1)
 
 
 class StopMapping(BaseModel):
@@ -119,6 +122,9 @@ class StopMapping(BaseModel):
     #: repartir el tiempo con la distancia por esas líneas en vez de la línea recta, y explicar
     #: en el visor por dónde sigue el tren.
     via: list[ViaLine] = Field(default_factory=list)
+    #: Una parada exterior puede alcanzarse por dos ramas. Cada cadena empieza
+    #: en su propia salida y termina en la misma parada de la otra línea.
+    via_by_exit: dict[str, list[ViaLine]] = Field(default_factory=dict)
     #: Solo con ``exits`` y sin ``via``: kilómetros de vía desde la salida hasta la parada, cuando
     #: una fuente los da y el camino no está cargado (de la bifurcación de Albacete a Elche AV,
     #: por los puntos kilométricos de la línea). El reparto del tiempo los usa en vez de la línea
@@ -150,7 +156,19 @@ class StopMapping(BaseModel):
             )
         if self.aside and len(self.exits) < 2:
             raise ValueError("«aside» solo tiene sentido en una parada con dos salidas o más")
+        if self.via_by_exit:
+            if self.via or self.track_km is not None:
+                raise ValueError("«via_by_exit» no admite «via» ni «track_km»")
+            if len(self.via_by_exit) < 2 or sorted(self.exits) != sorted(self.via_by_exit):
+                raise ValueError("«via_by_exit» debe cubrir todas las salidas, sin repetirlas")
+            for node, hops in self.via_by_exit.items():
+                if not hops or hops[0].node != node:
+                    raise ValueError(f"el camino por {node} debe empezar en esa misma salida")
+            # Comprobar también la cadena completa de cada rama con las reglas de «via».
+            self.paths()
         for i, hop in enumerate(self.via):
+            if hop.connection_after and (i + 1 == len(self.via) or hop.external_exit):
+                raise ValueError("la conexión necesita una línea a continuación")
             if hop.external_exit is not None and (
                 i != len(self.via) - 1 or hop.external_exit == hop.node or hop.distance_only
             ):
@@ -161,6 +179,12 @@ class StopMapping(BaseModel):
         if any(a == b for a, b in zip(lines, lines[1:], strict=False)):
             raise ValueError("«via» repite la misma línea en dos trechos seguidos")
         return self
+
+    def paths(self) -> list[StopMapping]:
+        """Asignaciones de una sola cadena, en el orden de las salidas."""
+        if self.via_by_exit:
+            return [StopMapping(exits=[node], via=self.via_by_exit[node]) for node in self.exits]
+        return [self] if self.via else []
 
 
 class OperatorSpec(BaseModel):
@@ -575,7 +599,7 @@ class NetworkSpec(BaseModel):
             for ref in [m.node, *m.exits]:
                 if ref is not None and ref not in ids:
                     raise ValueError(f"{what} {stop_id} apunta a un nodo desconocido {ref}")
-            if any(v.line == self.line.id for v in m.via):
+            if any(v.line == self.line.id for path in m.paths() for v in path.via):
                 raise ValueError(f"{what} {stop_id}: «via» apunta a esta misma línea")
 
     @property

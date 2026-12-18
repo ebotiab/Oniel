@@ -759,7 +759,24 @@
         "magaz"
       ],
       "aside": true,
-      "track_km": 12.0
+      "via_by_exit": {
+        "venta-de-banos": [
+          {
+            "line": "venta-de-banos-palencia",
+            "node": "venta-de-banos"
+          }
+        ],
+        "magaz": [
+          {
+            "line": "ramal-magaz",
+            "node": "magaz"
+          },
+          {
+            "line": "venta-de-banos-palencia",
+            "node": "aguja-villalobon"
+          }
+        ]
+      }
     },
     "14101": {
       "exits": [

@@ -44,7 +44,10 @@ from oniel.geo import haversine_km
 
 PassKind = Literal["publicado", "estimado", "indeterminado"]
 
-KM_TOLERANCE = 0.05
+# Los extremos y las paradas se toman del mismo kilometraje de la línea.
+# Solo hay que absorber errores de coma flotante. A 34 m de Altsasu-Pueblo
+# ya hay otro tramo y en Jesús el cambio de tensión queda a 35 m.
+KM_TOLERANCE = 1e-9
 IN_NETWORK_MARGIN_RATIO = 0.15
 IN_NETWORK_MARGIN_MIN_S = 180.0
 EXIT_MARGIN_RATIO = 0.30
@@ -116,6 +119,8 @@ class ExitDistance:
     #: Cómo se compone, para explicarlo («47 km en línea recta hasta Ciudad Real y 173 km por esa
     #: línea hasta Córdoba»).
     how: str
+    #: Parte de la referencia que no sigue una vía cargada.
+    straight_km: float = 0.0
 
 
 @dataclass(frozen=True)
@@ -144,6 +149,9 @@ class StopCall:
     #: Dónde está la parada cuando no es de esta línea pero sí de otra cargada, para explicarlo
     #: («está en la línea de alta velocidad Madrid – Sevilla, con la que enlaza en Ciudad Real»).
     exit_note: str | None = None
+    #: La fila del horario repite la misma parada sin admitir viajeros.
+    #: Se mantiene en el viaje pero no abre un segundo intervalo de paso.
+    repeats_previous: bool = False
 
 
 @dataclass(frozen=True)
@@ -529,6 +537,16 @@ def _crossing_basis(a: _Anchor, b: _Anchor, on_line_km: float, margin: float) ->
     )
     before = "" if a.along_loaded_lines else " en línea recta"
     after = "" if b.along_loaded_lines else " en línea recta"
+    straight = sum(
+        d.straight_km
+        for x in (a, b)
+        if x.exit_node is not None and (d := x.call.exit_distances.get(x.exit_node.id))
+    )
+    gap = (
+        f" De esa distancia se han calculado {straight:.0f} km en línea recta en la parte sin trazar."
+        if straight >= 0.5
+        else ""
+    )
     return (
         f"Estimado: este tren recorre la línea sin parar en ella; entra por {a.exit_node.label}"
         f" y sale por {b.exit_node.label}.{f' {where}.' if where else ''}"
@@ -536,5 +554,5 @@ def _crossing_basis(a: _Anchor, b: _Anchor, on_line_km: float, margin: float) ->
         f" {a.call.stop_name} ({t0}) y"
         f" {b.call.stop_name} ({t1}) usa {a.extra_km:.0f} km{before} antes de"
         f" {a.exit_node.label}, {on_line_km:.0f} km por la línea y {b.extra_km:.0f} km{after}"
-        f" después de {b.exit_node.label}; margen de ±{int(margin // 60)} min."
+        f" después de {b.exit_node.label}; margen de ±{int(margin // 60)} min.{gap}"
     )

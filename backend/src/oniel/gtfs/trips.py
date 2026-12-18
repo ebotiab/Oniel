@@ -232,6 +232,11 @@ def link_far_node(line: LoadedLine, others: Sequence[LoadedLine]) -> str | None:
     return far[0] if len(far) == 1 else None
 
 
+# En estas parejas el segundo código identifica un registro «Turístico»
+# sin movimiento de viajeros, tras la misma estación comercial de Renfe.
+_REPEATED_STATIONS = {"99117": "22100", "99159": "31400", "99161": "23004", "99143": "31412"}
+
+
 def calls_for_trip(
     trip: GtfsTrip,
     feed: GtfsFeed,
@@ -248,7 +253,7 @@ def calls_for_trip(
     explica y, si se conocen los nodos de las líneas del camino, la distancia por ellas.
     """
     general = spec.stop_mappings
-    calls = []
+    calls: list[StopCall] = []
     for st in trip.stop_times:
         stop = feed.stops.get(st.stop_id)
         mapping = (
@@ -258,26 +263,54 @@ def calls_for_trip(
         )
         distances: dict[str, ExitDistance] = {}
         note = None
-        if mapping is not None and mapping.via:
-            distances, note = _via_other_lines(
-                st.stop_id,
-                stop.name if stop else st.stop_id,
-                mapping,
-                nodes or {},
-                others,
-                (stop.lon, stop.lat)
-                if stop and stop.lon is not None and stop.lat is not None
-                else None,
-            )
+        if mapping is not None and (mapping.via or mapping.via_by_exit):
+            notes = set()
+            for path in mapping.paths():
+                values, info = _via_other_lines(
+                    st.stop_id,
+                    stop.name if stop else st.stop_id,
+                    path,
+                    nodes or {},
+                    others,
+                    (stop.lon, stop.lat)
+                    if stop and stop.lon is not None and stop.lat is not None
+                    else None,
+                )
+                distances.update(values)
+                notes.add(info)
+            if len(notes) == 1:
+                note = notes.pop()
+            elif notes:
+                note = "queda fuera de esta línea"
         elif mapping is not None and mapping.track_km is not None:
             # distancia por vía que da una fuente, hasta una parada a la que no llega ninguna
             # línea cargada: vale para todas las salidas de la asignación
             name = stop.name if stop else st.stop_id
             how = f"{_km(mapping.track_km)} km de vía hasta {name}"
             distances = {e: ExitDistance(mapping.track_km, how) for e in mapping.exits}
+        previous = calls[-1] if calls else None
+        repeated = (
+            previous is not None
+            and _REPEATED_STATIONS.get(st.stop_id) == previous.stop_id
+            and st.pickup_type == st.drop_off_type == 1
+            and stop is not None
+            and st.arrival_s == st.departure_s
+            and st.arrival_s >= previous.departure_s
+            and (
+                (stop.lon, stop.lat) == (previous.lon, previous.lat)
+                # En las seis ediciones contrastadas, el segundo código de
+                # A Coruña figura con otra posición, un minuto tras la salida.
+                or (
+                    st.stop_id == "99143"
+                    and len(calls) == 1
+                    and st.arrival_s - previous.departure_s == 60
+                )
+            )
+        )
         calls.append(
             StopCall(
                 seq=st.seq,
+                repeats_previous=repeated,
                 stop_id=st.stop_id,
                 stop_name=stop.name if stop else st.stop_id,
                 arrival_s=st.arrival_s,
@@ -341,7 +374,32 @@ def via_legs(
         if join is None:
             return f"{hop.node} no es un nodo de la línea {hop.line}"
         if i + 1 < len(mapping.via):
-            next_node = mapping.via[i + 1].node
+            following = mapping.via[i + 1]
+            next_node = following.node
+            if hop.connection_after:
+                # La ficha de la conexión identifica los extremos. El croquis no
+                # acredita qué vía ni qué andén tomó el tren.
+                other = next((o for o in others if o.line_id == following.line), None)
+                if other is None:
+                    return f"no se ha cargado la línea {following.line}"
+                matches = [
+                    c
+                    for side in [line, other]
+                    for c in side.spec.connections
+                    if c.id == hop.connection_after
+                    and c.status == "no_cargada"
+                    and c.to_node_id
+                    and next_node in (c.node_id, c.to_node_id)
+                ]
+                if len(matches) != 1:
+                    return f"no se puede enlazar con {next_node} por {hop.connection_after}"
+                connection = matches[0]
+                exit_id = (
+                    connection.to_node_id if connection.node_id == next_node else connection.node_id
+                )
+                if not exit_id or exit_id == hop.node:
+                    return f"extremo no válido de {hop.connection_after}"
+                next_node = exit_id
             end = line.nodes.get(next_node)
             if end is None:
                 return f"{next_node} no es un nodo de la línea {hop.line}"
@@ -353,6 +411,7 @@ def via_legs(
                 or outside is None
                 or outside.exits != [hop.external_exit]
                 or outside.via
+                or outside.via_by_exit
                 or outside.track_km is not None
             ):
                 return f"{hop.external_exit} no es la salida directa de {hop.line} hacia {stop_id}"
@@ -387,7 +446,14 @@ def _via_other_lines(
     note: str | None = (
         "queda fuera de esta línea" if last.distance_only else f"está en {last.line_with_article}"
     )
-    by_lines = sum(leg.km for leg in legs)
+    # En las dos líneas se usa la misma referencia entre los extremos
+    # de un enlace aún sin trazar. No se usa la longitud de su croquis.
+    gaps = {
+        i: haversine_km((a.end.lon, a.end.lat), (b.join.lon, b.join.lat))
+        for i, (a, b) in enumerate(pairwise(legs))
+        if a.end.id != b.join.id
+    }
+    by_lines = sum(leg.km for leg in legs) + sum(gaps.values())
     if by_lines == 0:
         return {}, note
     external = mapping.via[-1].external_exit is not None
@@ -416,26 +482,35 @@ def _via_other_lines(
         if len(legs) == 1 and not external and not first.distance_only:
             parts.append(f"{first.km:.0f} km por esa línea hasta {stop_name}")
         else:
-            parts.extend(
-                f"{leg.km:.0f} km de referencia entre {leg.join.label} y {leg.end.label}"
-                if leg.distance_only
-                else f"{leg.km:.0f} km por {leg.line_with_article} hasta"
-                f" {stop_name if leg is last and not external else leg.end.label}"
-                for leg in legs
-            )
+            for i, leg in enumerate(legs):
+                parts.append(
+                    f"{leg.km:.0f} km de referencia entre {leg.join.label} y {leg.end.label}"
+                    if leg.distance_only
+                    else f"{leg.km:.0f} km por {leg.line_with_article} hasta"
+                    f" {stop_name if leg is last and not external else leg.end.label}"
+                )
+                if i in gaps:
+                    parts.append(
+                        f"{gaps[i]:.0f} km en línea recta hasta {legs[i + 1].join.label}"
+                        " por la conexión sin trazar"
+                    )
         if external:
             parts.append(f"{tail:.0f} km en línea recta hasta {stop_name}")
         how = ", ".join(parts[:-1]) + f" y {parts[-1]}" if len(parts) > 1 else parts[0]
-        distances[exit_node.id] = ExitDistance(link + by_lines + tail, how)
+        distances[exit_node.id] = ExitDistance(
+            link + by_lines + tail, how, link + sum(gaps.values()) + tail
+        )
     return distances, note
 
 
 def calls_on_line(calls: Sequence[StopCall], route: MatchedRoute | None) -> list[StopCall]:
     """Las paradas con las que se resuelve esta línea: todas, o el tramo que marca la regla."""
     ordered = sorted(calls, key=lambda c: c.seq)
-    if route is None:
-        return ordered
-    ids = [c.stop_id for c in ordered]
-    start = ids.index(route.first_stop_id) if route.first_stop_id is not None else 0
-    end = ids.index(route.last_stop_id) if route.last_stop_id is not None else len(ids) - 1
-    return ordered[start : end + 1]
+    if route is not None:
+        ids = [c.stop_id for c in ordered]
+        start = ids.index(route.first_stop_id) if route.first_stop_id is not None else 0
+        end = ids.index(route.last_stop_id) if route.last_stop_id is not None else len(ids) - 1
+        ordered = ordered[start : end + 1]
+    # Si una regla recortó el viaje antes de la fila repetida, no perder
+    # el extremo. La llamada anterior debe estar dentro del mismo intervalo.
+    return [c for i, c in enumerate(ordered) if not i or not c.repeats_previous]
