@@ -46,11 +46,12 @@ def test_separacion_en_utrera_y_acceso_a_los_andenes_de_antequera(
         155,
         None,
         None,
+        155,
         160,
     ]
     assert [t.attributes["bloqueo"].value for t in tramos] == ["bau"] * 3 + ["blau"] * 7 + [
         "bau"
-    ] * 4
+    ] * 5
     assert all(t.attributes["gauge"].value == "iberico" for t in tramos)
     # Hilo de contacto en la entrada de Fuente de Piedra. La 460 hasta la aguja de
     # la 418 figura sin electrificar en el mapa 3 y la tramificación de Adif.
@@ -58,11 +59,12 @@ def test_separacion_en_utrera_y_acceso_a_los_andenes_de_antequera(
         *(["Sin electrificar"] * 9),
         "3 kV CC",
         "Sin electrificar",
-        *(["3 kV CC"] * 3),
+        *(["3 kV CC"] * 4),
     ]
     assert tramos[10].attributes["electrification"].source_id == "adif-declaracion-red-2026-mapas"
 
-    assert tramos[-3].source_id == tramos[-2].source_id == "osm-relation-11149219"
+    assert tramos[-4].source_id == tramos[-3].source_id == "osm-relation-11149219"
+    assert tramos[-2].source_id == "osm-relation-20962536"
     assert "osm-way-227757224" in tramos[-1].other_geometry_source_ids
 
 
@@ -89,7 +91,7 @@ def test_solo_los_de_malaga_siguen_desde_osuna_y_pasan_por_fuente_de_piedra(
         llamadas = calls_for_trip(t, f, regional.spec, nodes=red.nodes, others=otros)
         pasos, estado = resolve_passes(calls_on_line(llamadas, None), red.nodes, tramos)
         assert estado == "completa"
-        cuenta = 5 if numero in OSUNA else 14
+        cuenta = 5 if numero in OSUNA else 15
         assert Counter(p.segment_id for p in pasos) == Counter(
             s.id for s in regional.segments[:cuenta]
         )

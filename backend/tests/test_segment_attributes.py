@@ -247,7 +247,7 @@ def test_validate_reports_coverage_and_unregistered_sources(tmp_path: Path) -> N
             "zafra-huelva": 12,
             "cordoba-sevilla-convencional": 11,
             "ciudad-real-puertollano-merida": 22,
-            "utrera-osuna-bobadilla": 14,
+            "utrera-osuna-bobadilla": 15,
             "bobadilla-el-chorro-malaga": 6,
             "ferrol-ribadeo": 51,
             "ribadeo-pravia": 35,
@@ -258,6 +258,8 @@ def test_validate_reports_coverage_and_unregistered_sources(tmp_path: Path) -> N
             "asuncion-aranguren": 50,
             "xativa-alcoi": 11,
             "bobadilla-ronda-algeciras": 15,
+            "antequera-av-las-maravillas": 6,
+            "enlace-cambiador-antequera": 2,
             "guillarei-tui": 3,
             "enlace-guillarei": 1,
             "guadalajara-casetas": 35,
@@ -312,7 +314,7 @@ def test_validate_reports_coverage_and_unregistered_sources(tmp_path: Path) -> N
             "zafra-huelva": 12,
             "cordoba-sevilla-convencional": 11,
             "ciudad-real-puertollano-merida": 22,
-            "utrera-osuna-bobadilla": 14,
+            "utrera-osuna-bobadilla": 15,
             "bobadilla-el-chorro-malaga": 6,
             "ferrol-ribadeo": 51,
             "ribadeo-pravia": 35,
@@ -323,6 +325,8 @@ def test_validate_reports_coverage_and_unregistered_sources(tmp_path: Path) -> N
             "asuncion-aranguren": 50,
             "xativa-alcoi": 11,
             "bobadilla-ronda-algeciras": 15,
+            "antequera-av-las-maravillas": 6,
+            "enlace-cambiador-antequera": 2,
             "lav-olmedo-ourense": 1,
             "guillarei-tui": 3,
             "enlace-guillarei": 1,
@@ -408,6 +412,8 @@ def test_validate_reports_coverage_and_unregistered_sources(tmp_path: Path) -> N
             "cordoba-sevilla-convencional": 11,
             "ciudad-real-puertollano-merida": 22,
             "utrera-osuna-bobadilla": 11,
+            # El límite de 155 km/h del tramo común se declara en la línea de Osuna.
+            "antequera-av-las-maravillas": 3,
             "bobadilla-el-chorro-malaga": 5,
             "ferrol-ribadeo": 51,
             "ribadeo-pravia": 35,
@@ -674,6 +680,19 @@ def test_every_segment_of_every_loaded_line_has_its_signalling_with_source_and_d
                             BLOQUEO: "bau" if via_unica else "bab",
                             MANDO: "ctc",
                         }[attribute]
+                    )
+                    continue
+                if net.spec.line.id == "enlace-cambiador-antequera":
+                    assert value.checked_on == dt.date(2026, 12, 18)
+                    assert (value.value, value.source_id) == ("sin_dato_publicado", DR)
+                    continue
+                if net.spec.line.id == "antequera-av-las-maravillas":
+                    assert value.checked_on == dt.date(2026, 12, 18)
+                    nuevo = segment.km_from >= net.node("bif-las-maravillas").km
+                    assert value.source_id == ("adif-puesta-servicio-468" if nuevo else DR)
+                    assert (
+                        value.value
+                        == {PROTECCION_TREN: "asfa", BLOQUEO: "bau", MANDO: "ctc"}[attribute]
                     )
                     continue
                 if net.spec.line.id == "utrera-osuna-bobadilla":

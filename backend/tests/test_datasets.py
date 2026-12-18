@@ -406,7 +406,7 @@ async def test_a_new_file_keeps_the_previous_dataset(
     passes += 6 + 100 + 35  # el tramo compartido de la 516 y los de la 512
     passes += 301 + 724  # Córdoba a Los Naranjos por Palma del Río
     passes += 300 + 428  # de Ciudad Real a Mérida por Cabeza del Buey
-    passes += 76 + 348  # de la bifurcación Utrera a Bobadilla por Osuna
+    passes += 76 + 374  # de la bifurcación Utrera a Bobadilla por Osuna
     passes += 35 + 121  # de Bobadilla a Málaga por El Chorro
     passes += 8 * 51  # de Ferrol a Ribadeo
     passes += 4 * (35 + 9 + 9)  # de Ribadeo a Oviedo por Trubia

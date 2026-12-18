@@ -1,0 +1,182 @@
+{
+  "line": {
+    "id": "enlace-cambiador-antequera",
+    "name": "Enlace del cambiador de Antequera",
+    "short_name": "032 y 428",
+    "sort_order": 128,
+    "zone": "andalucia",
+    "mode": "ferrocarril",
+    "infrastructure_manager": "adif",
+    "link_of": "lav-cordoba-malaga",
+    "link_towards": "puente-genil-herrera",
+    "tracks": 1,
+    "reference_length_km": 0.999,
+    "verification_source_id": "adif-dependencias-las-maravillas",
+    "description": "Al sur de los andenes de Antequera-Santa Ana, el cambiador une la línea de alta velocidad de Córdoba con la vía de ancho ibérico que baja a Bobadilla. Los trenes de ancho variable lo utilizan en los dos sentidos. Durante las obras de la línea de Ronda, quienes viajan entre Madrid y Algeciras siguen por carretera desde Málaga.",
+    "geometry_source": {
+      "source_id": "adif-tramos-v68",
+      "parts": [
+        {
+          "adif_sections": [
+            "140320010",
+            "044280010"
+          ],
+          "source_id": "adif-tramos-v68",
+          "file": "raw/adif/tramos_2026-12-16.geojson.gz",
+          "trim": false,
+          "from": [
+            -4.7196997,
+            37.070344
+          ],
+          "to": [
+            -4.720823,
+            37.0618959
+          ]
+        }
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "id": "antequera-santa-ana",
+      "name": "Antequera-Santa Ana",
+      "kind": "estacion",
+      "position": {
+        "lon": -4.7197084,
+        "lat": 37.0701682
+      },
+      "shared": true,
+      "anchor_geometry": true
+    },
+    {
+      "id": "cambiador-antequera",
+      "name": "Cambiador de Antequera",
+      "kind": "cambiador",
+      "adif_code": "02020",
+      "source_id": "adif-dependencias-las-maravillas",
+      "position": {
+        "lon": -4.72045243559479,
+        "lat": 37.0665148312473
+      },
+      "description": "Los trenes pasan del ancho estándar al ibérico al salir hacia Bobadilla. En dirección a Córdoba el cambio es el inverso."
+    },
+    {
+      "id": "aguja-antequera-sur",
+      "name": "Aguja sur de Antequera-Santa Ana",
+      "kind": "bifurcacion",
+      "position": {
+        "lon": -4.7210205,
+        "lat": 37.0624795
+      },
+      "shared": true,
+      "anchor_geometry": true,
+      "rank": "secundario"
+    }
+  ],
+  "attribute_sections": [
+    {
+      "attribute": "tracks",
+      "from_node": "antequera-santa-ana",
+      "to_node": "aguja-antequera-sur",
+      "value": 1,
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-18",
+      "note": "Adif identifica las dos partes del enlace como vía única."
+    },
+    {
+      "attribute": "gauge",
+      "from_node": "antequera-santa-ana",
+      "to_node": "cambiador-antequera",
+      "value": "estandar",
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-18",
+      "note": "La línea 032 llega al cambiador desde el lado de alta velocidad."
+    },
+    {
+      "attribute": "gauge",
+      "from_node": "cambiador-antequera",
+      "to_node": "aguja-antequera-sur",
+      "value": "iberico",
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-18",
+      "note": "La 428 enlaza el cambiador con la aguja del km 50,4 en ancho ibérico."
+    },
+    {
+      "attribute": "electrification",
+      "from_node": "antequera-santa-ana",
+      "to_node": "cambiador-antequera",
+      "value": "25 kV 50 Hz",
+      "source_id": "osm-cambiador-antequera",
+      "checked_on": "2026-12-18",
+      "note": "Las vías 152910486 y 177596926 de acceso desde la estación figuran a 25 kV y 50 Hz."
+    },
+    {
+      "attribute": "electrification",
+      "from_node": "cambiador-antequera",
+      "to_node": "aguja-antequera-sur",
+      "value": "3 kV CC",
+      "source_id": "osm-cambiador-antequera",
+      "checked_on": "2026-12-18",
+      "note": "Las vías 1083268617, 177596925 y 1218997533 figuran con hilo de contacto de 3 kV en continua. Adif V68 no asigna metros electrificados al tramo 044280010. Se describe la catenaria del acceso, sin presuponer alimentación en el interior del cambiador."
+    },
+    {
+      "attribute": "proteccion_tren",
+      "from_node": "antequera-santa-ana",
+      "to_node": "aguja-antequera-sur",
+      "value": "sin_dato_publicado",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-18",
+      "note": "El mapa 4 de la Declaración sobre la Red no individualiza los sistemas de la 032 y la 428 en la zona de cambio de ancho."
+    },
+    {
+      "attribute": "mando",
+      "from_node": "antequera-santa-ana",
+      "to_node": "aguja-antequera-sur",
+      "value": "sin_dato_publicado",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-18",
+      "note": "El mapa 4 de la Declaración sobre la Red no individualiza los sistemas de la 032 y la 428 en la zona de cambio de ancho."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "antequera-santa-ana",
+      "to_node": "aguja-antequera-sur",
+      "value": "sin_dato_publicado",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-18",
+      "note": "El mapa 4 de la Declaración sobre la Red no individualiza los sistemas de la 032 y la 428 en la zona de cambio de ancho."
+    }
+  ],
+  "operators": [
+    {
+      "id": "adif",
+      "name": "Adif / Adif Alta Velocidad",
+      "role": "administrador_infraestructura",
+      "source_id": "adif-mapa-red"
+    },
+    {
+      "id": "renfe",
+      "name": "Renfe Viajeros",
+      "role": "operador",
+      "source_id": "renfe-gtfs-av-ld-md"
+    }
+  ],
+  "corridor_filter": {
+    "description": "Viajes entre la alta velocidad de Córdoba y la línea de Ronda que pasan por Antequera-Santa Ana. Los billetes de enlace con el autobús y los AVE a Málaga quedan fuera.",
+    "required_stop_ids": [
+      "02003"
+    ],
+    "any_of_stop_ids": [
+      "55007",
+      "55018",
+      "55020"
+    ],
+    "min_node_stops": 1
+  },
+  "stop_mappings": {
+    "02003": {
+      "node": "antequera-santa-ana"
+    }
+  },
+  "route_overrides": []
+}

@@ -549,10 +549,12 @@ def _excursion(
     línea tampoco para invertir la marcha.
     """
     side = graph.turns[node_id][previous.id]
-    queue: list[tuple[float, tuple[str, ...], str, str]] = [(0.0, (), node_id, "")]
+    # A igual distancia al andén, se evitan dos pasos innecesarios por el
+    # cambiador. En Antequera los dos accesos miden 893 m desde la aguja sur.
+    queue: list[tuple[float, int, tuple[str, ...], str, str]] = [(0.0, 0, (), node_id, "")]
     settled: set[tuple[str, str | None, str]] = set()
     while queue:
-        length, ids, at, group = heapq.heappop(queue)
+        length, changes, ids, at, group = heapq.heappop(queue)
         last = graph.edge(ids[-1]) if ids else None
         if group and last is not None:
             last = replace(last, arrival_group=group)
@@ -589,9 +591,17 @@ def _excursion(
                 continue
             if node_ok(edge.other(at)):
                 taken = _arrival(graph, at, last or previous, edge)
+                nxt = edge.other(at)
+                changes_here = int(graph.nodes[nxt].kind == "cambiador")
                 heapq.heappush(
                     queue,
-                    (length + edge.length_km, (*ids, edge.id), edge.other(at), taken.arrival_group),
+                    (
+                        length + edge.length_km,
+                        changes + changes_here,
+                        (*ids, edge.id),
+                        nxt,
+                        taken.arrival_group,
+                    ),
                 )
     return None
 

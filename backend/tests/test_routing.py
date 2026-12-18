@@ -447,6 +447,8 @@ def test_graph_joins_the_lines_at_their_shared_nodes(graph: Graph, network: Red)
             + 50  # de La Asunción Universidad a Aranguren
             + 11  # de Xàtiva a Alcoi
             + 15  # de Bobadilla a Algeciras
+            + 4
+            + 2  # de la aguja de Las Maravillas a Antequera AV y el cambiador
             + 24  # la vía del Miño, la de Tui y el enlace de Guillarei
             + 16  # trece tramos de las variantes y tres divisiones en la 810 y la 824
             + 7  # entre Coto da Torre y A Grandeira
@@ -455,7 +457,7 @@ def test_graph_joins_the_lines_at_their_shared_nodes(graph: Graph, network: Red)
             + 4  # de Cáceres a Valencia de Alcántara
             + 17  # Mérida – Zafra – Los Rosales
             + 22  # Ciudad Real – Puertollano – Mérida
-            + 14  # Bifurcación Utrera – Bobadilla por Osuna
+            + 15  # Bifurcación Utrera – Bobadilla por Osuna
             + 6  # de Bobadilla a Málaga por El Chorro
             + 35  # Guadalajara a Casetas por el valle del Jalón
             + 6  # Chamartín a Guadalajara por la vía de contorno
@@ -471,6 +473,7 @@ def test_graph_joins_the_lines_at_their_shared_nodes(graph: Graph, network: Red)
         "lav-cordoba-malaga",
         "lav-antequera-granada",
         "utrera-osuna-bobadilla",
+        "enlace-cambiador-antequera",
     }
     assert {e.line_id for e in graph.edges_at("bobadilla")} == {
         "utrera-osuna-bobadilla",
@@ -1356,6 +1359,44 @@ def test_tardienta_solo_comparte_el_tramo_de_tres_carriles(graph: Graph) -> None
             )
 
 
+def test_maravillas_invierte_en_el_anden_iberico_sin_entrar_al_cambiador(graph: Graph) -> None:
+    central = "antequera-av"
+    ana = "antequera-santa-ana"
+    cambio = "cambiador-antequera"
+    aguja = "aguja-antequera-sur"
+    for a, b in [(central, "ronda"), ("ronda", central)]:
+        rutas = find_routes(graph, a, b)
+        (md,) = [r for r in rutas if "bif-las-maravillas" in r.node_ids]
+        assert md.reverse_node_ids == [ana]
+        i = md.node_ids.index(ana)
+        assert md.node_ids[i - 1 : i + 2] == [aguja, ana, aguja]
+        assert cambio not in md.node_ids and md.node_ids.count("bobadilla") == 1
+        assert md.length_km == 90.7
+        assert md.segment_ids[i - 1] == md.segment_ids[i]
+    for a, b in [("puente-genil-herrera", "ronda"), ("ronda", "puente-genil-herrera")]:
+        ruta = find_routes(graph, a, b)[0]
+        assert ruta.node_ids.count(cambio) == 1
+        assert ruta.reverse_node_ids == [] and ruta.node_ids.count(ana) == 1
+        assert "bif-las-maravillas" not in ruta.node_ids
+
+
+def test_las_dos_vias_de_antequera_comparten_estaciones_y_no_andenes(graph: Graph) -> None:
+    ana = "antequera-santa-ana"
+    centro = "antequera-av"
+    for a, b in [(ana, centro), (centro, ana)]:
+        rutas = find_routes(graph, a, b)
+        (ib,) = [
+            r
+            for r in rutas
+            if "bif-las-maravillas" in r.node_ids and "cambiador-antequera" not in r.node_ids
+        ]
+        (av,) = [r for r in rutas if "bif-bobadilla" in r.node_ids]
+        assert (ib.length_km, av.length_km) == (16.7, 16.6)
+        assert not set(ib.segment_ids) & set(av.segment_ids)
+        assert "bobadilla" not in ib.node_ids
+        assert ib.node_ids.count("aguja-las-maravillas") == 1
+
+
 def test_el_camino_a_algeciras_pasa_una_sola_vez_por_bobadilla(graph: Graph) -> None:
     for a, b in [("osuna", "algeciras"), ("algeciras", "osuna")]:
         ruta = find_routes(graph, a, b)[0]
@@ -1695,6 +1736,7 @@ def test_no_route_turns_a_corner_of_the_link_triangle(graph: Graph) -> None:
         "enlace-pasillo-verde": "convencional-madrid-alcazar-cordoba",
         "enlace-medina-av-salamanca": "lav-olmedo-ourense",
         "enlace-el-chaparral-arroyo-de-la-herrera": "lav-plasencia-badajoz",
+        "enlace-cambiador-antequera": LAV_MALAGA,
     }
     side_alicante = f"{LAV_ALICANTE}:bif-murcia:monforte-del-cid-av"
     side_murcia = f"{LAV_MURCIA}:bif-murcia:bif-vinalopo"
@@ -1729,6 +1771,7 @@ def test_no_route_turns_a_corner_of_the_link_triangle(graph: Graph) -> None:
         if link not in ("enlace-monforte-del-cid", perales)
     } == {
         "hospitalet-sants:l-hospitalet-de-llobregat:barcelona-sants": 0,
+        "enlace-cambiador-antequera:antequera-santa-ana:cambiador-antequera": 0,
         "enlace-cambiador-clasificacion:bif-estadio-municipal:cambiador-clasificacion": 0,
         "enlace-cambiador-vilecha:aguja-cambiador-vilecha:cambiador-vilecha": 0,
         "enlace-quintana-raneros:bif-quintana:rio-bernesga": 0,
@@ -1866,7 +1909,18 @@ def test_de_sevilla_a_malaga_por_el_chorro_o_por_cordoba(graph: Graph) -> None:
     Por la alta velocidad sí se invierte la marcha en Córdoba.
     """
     sevilla, malaga = "sevilla-santa-justa", "malaga-maria-zambrano"
-    via, route = find_routes(graph, sevilla, malaga)
+    via, route, mixto = find_routes(graph, sevilla, malaga)
+    # Con el cambiador también se puede volver al ancho ibérico para bajar por El Chorro.
+    assert (mixto.length_km, mixto.reverse_node_ids) == (311.0, [CORDOBA])
+    assert mixto.line_ids == [
+        LAV,
+        LAV_MALAGA,
+        "utrera-osuna-bobadilla",
+        "bobadilla-el-chorro-malaga",
+    ]
+    assert mixto.node_ids.count("cambiador-antequera") == 1
+    assert "el-chorro-caminito-del-rey" in mixto.node_ids
+    assert "cambiador-antequera" not in via.node_ids + route.node_ids
     assert (via.length_km, via.reverse_node_ids) == (219.7, [])
     assert via.line_ids == ["sevilla-cadiz", "utrera-osuna-bobadilla", "bobadilla-el-chorro-malaga"]
     assert via.segment_ids[-6] == "bobadilla-el-chorro-malaga:bobadilla:el-chorro-caminito-del-rey"
@@ -1886,7 +1940,9 @@ def test_de_sevilla_a_malaga_por_el_chorro_o_por_cordoba(graph: Graph) -> None:
     between = f"{LAV}:cordoba:bif-malaga"
     assert route.segment_ids.count(between) == 2 and route.via.count("Córdoba") == 1
     # en sentido contrario, lo mismo
-    regreso, back = find_routes(graph, malaga, sevilla)
+    regreso, back, vuelta_mixta = find_routes(graph, malaga, sevilla)
+    assert vuelta_mixta.segment_ids == mixto.segment_ids[::-1]
+    assert vuelta_mixta.reverse_node_ids == [CORDOBA]
     assert regreso.segment_ids == via.segment_ids[::-1]
     assert regreso.reverse_node_ids == []
     assert (back.length_km, back.reverse_node_ids) == (295.8, [CORDOBA])

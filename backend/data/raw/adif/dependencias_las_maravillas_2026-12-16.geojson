@@ -1,0 +1,77 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": 19118,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.58361811612515,
+          37.0339278515872
+        ]
+      },
+      "properties": {
+        "FID": 19118,
+        "NOMBRE": "BIFURCACION LA VERONICA",
+        "COD_DEPEND": "B0104",
+        "COD_TRAMO": "044680010",
+        "COD_TIPO_D": "B",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": " ",
+        "CODIGO_POS": " ",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4099808.6037,
+        "V_DESDE": 59
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 21311,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.69477220387205,
+          37.0437579273146
+        ]
+      },
+      "properties": {
+        "FID": 21311,
+        "NOMBRE": "BIF. LAS MARAVILLAS",
+        "COD_DEPEND": "B0103",
+        "COD_TRAMO": "044680010",
+        "COD_TIPO_D": "B",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "290154",
+        "CODIGO_POS": "29200",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4101069.6319,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 18808,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.72045243559479,
+          37.0665148312473
+        ]
+      },
+      "properties": {
+        "FID": 18808,
+        "NOMBRE": "CAMBIADOR ANTEQUERA",
+        "COD_DEPEND": "02020",
+        "COD_TRAMO": "140320010",
+        "COD_TIPO_D": "C",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "290154",
+        "CODIGO_POS": "29200",
+        "COD_TITULA": "AV",
+        "UTM_Y": 4103635.4854,
+        "V_DESDE": 1
+      }
+    }
+  ]
+}
