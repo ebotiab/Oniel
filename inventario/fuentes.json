@@ -3785,5 +3785,31 @@
     "sha256_descarga": "f36408312e56aa3b17c9d3c930a0907a3847f1bc2ec156a5554441819f6839ac",
     "sha256": "55b66176b428eddffc35f326e4df595e721cbd53f4f59b5f50d215e0be8f0c7f",
     "archivo": "originales/osm-800-astorga-vuelta_2026-12-17.json.gz"
+  },
+  "osm-800-sil": {
+    "autor": "© OpenStreetMap contributors",
+    "licencia": "ODbL 1.0",
+    "condiciones": "https://www.openstreetmap.org/copyright",
+    "ficha": "https://www.openstreetmap.org/relation/1878689/history",
+    "uso": "Contraste entre Ponferrada y Monforte por Toral de los Vados. La relación empieza en Ponferrada y termina en Monforte pese a su rótulo. Se conserva el extracto sin datos de las cuentas.",
+    "origen": "https://api.openstreetmap.org/api/0.6/relation/1878689/full.json",
+    "consulta": "2026-12-17T22:53:17+01:00",
+    "sha256_descarga": "152b3f020980e61b8f89f7b8afc5b08c68a7f5d34c3912553c90559c120eeb34",
+    "sha256": "91939b4f94e63de83f8b728639838d675734ec3a93f44218f089a1843dd8999f",
+    "archivo": "originales/osm-800-sil_2026-12-17.json.gz",
+    "sha256_gz": "26f96aa95ab02f7c855f9096d8c5df4cd8abb6e51f7014c0b8a8df0b7f10eb7c"
+  },
+  "osm-810-sil": {
+    "autor": "© OpenStreetMap contributors",
+    "licencia": "ODbL 1.0",
+    "condiciones": "https://www.openstreetmap.org/copyright",
+    "ficha": "https://www.openstreetmap.org/relation/1943588/history",
+    "uso": "Contraste de la vía por Os Peares. Se siguen las 98 primeras vías hasta Ourense. En 87 vías figura electrified=no, en desacuerdo con el mapa 3 de Adif. Se sigue a Adif para ese dato. Se conserva el extracto sin datos de las cuentas.",
+    "origen": "https://api.openstreetmap.org/api/0.6/relation/1943588/full.json",
+    "consulta": "2026-12-17T23:41:29+01:00",
+    "sha256_descarga": "284bc7db1c42c232161caf7d7e3a7a76b0c22de03d72dba1abd3ac53abe16a05",
+    "sha256": "9175fa217d2ba27ed8d7863501f9b8289b3dfbb1a63ab919ed970e4b55c4476b",
+    "archivo": "originales/osm-810-sil_2026-12-17.json.gz",
+    "sha256_gz": "783a9b84e76aedf6cb1f2e9c7b700ecd46789258cbcccd50f459bd3cb63cfa93"
   }
 }

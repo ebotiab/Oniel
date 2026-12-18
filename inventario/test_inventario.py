@@ -451,6 +451,19 @@ class Infraestructura(unittest.TestCase):
         self.assertEqual(sum(i.length for i in parts), 3780)
         self.assertTrue(any(i.a == "aguja-184" and i.b == "B1507" for i in parts))
 
+    def test_el_sil_cambia_de_linea_en_monforte_sin_solapar_tramos(self):
+        p = [s.part for s in self.axes["800"].cut("20200", "20300")]
+        o = [s.part for s in self.axes["810"].cut("20300", "22100")]
+        self.assertEqual(
+            [s.section.key for s in p], ["068000085", "068000095", "068000105", "068000120"]
+        )
+        self.assertEqual([s.section.key for s in o], ["068100010", "068100020"])
+        self.assertEqual([v.length for v in p], [14771, 7577, 36314, 51439])
+        self.assertEqual([v.length for v in o], [28183, 17817])
+        self.assertEqual(sum(v.length for v in p + o), 156101)
+        self.assertEqual(p[-1].b, o[0].a)
+        self.assertEqual(p[-1].b, "20300")
+
     def test_la_800_de_quintana_raneros_a_ponferrada_pasa_por_astorga_y_folgoso(self):
         steps = self.axes["800"].steps
         tramo = [
