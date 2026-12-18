@@ -11842,14 +11842,14 @@
     },
     {
       "id": "osm-vias-padron-vigo",
-      "name": "Vías de OpenStreetMap entre Padrón y Vigo: dónde se separan del Eje Atlántico las vías antiguas",
+      "name": "Vías de OpenStreetMap entre Padrón y Vigo por Padrón, Portela y Cesantes",
       "publisher": "Colaboradores de OpenStreetMap",
       "url": "https://www.openstreetmap.org/",
       "license": "ODbL 1.0",
       "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
       "retrieved_on": "2026-11-18",
-      "coverage": "Dónde dejan la línea y vuelven a ella las vías antiguas que siguen en servicio: la de Padrón, Pontecesures y Catoira (ref=818, 28,6 km, sin electrificar), de la bifurcación Angueira a la salida sur de la estación de Vilagarcía de Arousa; la de Portas a la bifurcación San Amaro por A Portela (ref=828, 13 km, sin electrificar), y la de Arcade a Redondela (ref=824), que sigue hacia Vigo-Guixar (ref=810).",
-      "notes": "Descargado por la API Overpass (maps.mail.ru, porque overpass-api.de respondía 502) el 18 de noviembre de 2026: las vías railway=rail del rectángulo 42,22–42,81° N, 8,78–8,59° O. En el fichero la vía 828 no llega a unirse a la línea en Portas: acaba en las vías de la estación. Los trenes que paran en Portela tardan 9 o 10 minutos desde Vilagarcía y 10 a 12 hasta Pontevedra, lo mismo que los demás regionales, y Oniel sitúa el apeadero en la línea.",
+      "coverage": "Geometría de las vías convencionales 818 por Padrón, 828 por Portela y 824 por Redondela-Picota. Agujas de enlace con la línea principal y extremos de la catenaria.",
+      "notes": "Descargado por la API Overpass (maps.mail.ru, porque overpass-api.de respondía 502) el 18 de noviembre de 2026: las vías railway=rail del rectángulo 42,22–42,81° N, 8,78–8,59° O. El enlace de Portela se hace por la aguja de Faxil y la vía 296849482, antes de llegar a Portas. La 818 entra en Vilagarcía por otra vía de la misma estación. La 824 alcanza la vía de Ourense junto a la aguja 1452260209. En la 824 el tramo neutro separa las vías 30650358 y 1164879680, con tensiones diferentes.",
       "file": "raw/osm/vias_padron_vigo_2026-11-18.json"
     },
     {
@@ -15030,6 +15030,42 @@
       "coverage": "Área territorial noroeste. Redondela, Guillarei, bifurcación de Chapela y Vigo-Guixar.",
       "notes": "Declaración sobre la Red 2027, versión 0 de 26 de noviembre de 2026, páginas 23 y 24. Obras y restricciones previstas. La oferta de trenes se contrasta con el horario de Renfe.",
       "file": "raw/adif/consulta_mino_2026-12-18.json"
+    },
+    {
+      "id": "adif-dependencias-variantes-atlantico",
+      "name": "Dependencias de las variantes del Eje Atlántico",
+      "publisher": "© Administrador de infraestructuras ferroviarias",
+      "license": "© Administrador de infraestructuras ferroviarias. Cualquier uso con la mención de autoría indicada en la ficha",
+      "license_url": "https://www.arcgis.com/home/item.html?id=b181bd5b69bb40aca11892a6361c39f5",
+      "url": "https://www.arcgis.com/home/item.html?id=b181bd5b69bb40aca11892a6361c39f5",
+      "retrieved_on": "2026-12-16",
+      "coverage": "Estaciones de la 818, la 824 y la 828 y bifurcaciones de Angueira, Faxil, San Amaro, Arcade y Redondela.",
+      "notes": "Selección de doce dependencias de la edición V68. Las coordenadas de las bifurcaciones corresponden al inventario de explotación. Los extremos del trazado se fijan en las agujas que comparten las vías.",
+      "file": "raw/adif/dependencias_variantes_atlantico_2026-12-16.geojson"
+    },
+    {
+      "id": "ministerio-estado-redondela",
+      "name": "Estudio del baipás de Redondela. Situación de las vías existentes",
+      "publisher": "Ministerio de Transportes y Movilidad Sostenible",
+      "url": "https://cdn.transportes.gob.es/portal-web-transportes/ferroviario/estudios_planificacion/Monforte-de-Lemos%E2%80%93Bifurcacion-Chapela/ei_baipas_redondela_memoria.pdf",
+      "retrieved_on": "2026-12-18",
+      "license": "Documento público de consulta. Se registran la referencia y los hechos contrastados.",
+      "license_url": null,
+      "coverage": "Memoria, apartados 3.1.4 y 3.1.5. Conexión de los talleres y cambio de tensión en la 824.",
+      "notes": "La línea 848 enlaza los talleres con la alta velocidad. Se describe la sección neutra en la 824 entre 25 kV en corriente alterna y 3 kV en continua. El baipás objeto del estudio queda fuera de las vías abiertas al tráfico.",
+      "file": "raw/ministerio/consulta_redondela_2026-12-18.json"
+    },
+    {
+      "id": "adif-828-puesta-ertms",
+      "name": "Puesta en servicio de ERTMS en el Eje Atlántico",
+      "publisher": "Adif",
+      "url": "https://www.adif.es/documents/20124/26593593/20240223%2B01_DR_Adif_Libro_2024_V1.pdf/4aa800a4-4080-a96a-3f5f-8b8a77ccd7c5#page=68",
+      "license": "Declaración sobre la Red de Adif. Documento de consulta pública.",
+      "license_url": null,
+      "retrieved_on": "2026-12-18",
+      "coverage": "Apartado 2.6.2 del libro de la Declaración sobre la Red 2024. Puesta en servicio del sistema europeo de protección el 30 de agosto de 2023.",
+      "notes": "Adif cita los 4,100 kilómetros entre la bifurcación de San Amaro y Faxil, en la línea 828. El mapa 4 de la declaración de 2026 agrupa las vías en este punto.",
+      "file": "raw/adif/consulta_ertms_828_2026-12-18.json"
     }
   ]
 }

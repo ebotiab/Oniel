@@ -129,6 +129,9 @@ class Settings(BaseSettings):
         "ourense-vigo-guixar",
         "guillarei-tui",
         "enlace-guillarei",
+        "angueira-vilagarcia",
+        "faxil-san-amaro",
+        "arcade-redondela",
     ]
 
 

@@ -522,7 +522,7 @@ export function ComparePanel({ network, comparador, comparacion, elegido, source
               </div>
             ))}
             <p className="suave">
-              Oniel une todas las líneas cargadas en una sola red y tiene en cuenta dónde se puede cambiar de sentido. Enseña hasta tres recorridos. Incluye el más corto y da prioridad a los que evitan dos cambios de ancho seguidos entre estaciones. Descarta los que, en la parte en que se separan, dan un rodeo de más {comparador.maxRatio && comparador.maxRatio !== 2 ? `de ${comparador.maxRatio} veces el camino más corto` : 'del doble del camino más corto'}
+              Oniel une todas las líneas cargadas en una sola red y tiene en cuenta dónde se puede cambiar de sentido. Enseña hasta tres recorridos. Incluye el más corto y da prioridad a los que evitan dos cambios de ancho seguidos entre estaciones. Si hay un enlace y otro camino que exige cambiar de sentido en la estación, da prioridad a enseñar ambos. Descarta los que, en la parte en que se separan, dan un rodeo de más {comparador.maxRatio && comparador.maxRatio !== 2 ? `de ${comparador.maxRatio} veces el camino más corto` : 'del doble del camino más corto'}
               {ocultos > 0 ? ` (aquí hay ${omitidos})` : ''}. {enlacesConInversion.length > 0 && 'Al comparar el enlace con la entrada y el cambio de sentido en la estación, se aplica ese límite al recorrido completo. '}Los kilómetros se miden por cada línea.
             </p>
             <p className="suave">

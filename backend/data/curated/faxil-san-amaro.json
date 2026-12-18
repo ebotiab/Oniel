@@ -1,0 +1,353 @@
+{
+  "line": {
+    "id": "faxil-san-amaro",
+    "name": "Línea convencional Faxil – Portela – San Amaro",
+    "short_name": "828",
+    "sort_order": 107,
+    "zone": "galicia",
+    "mode": "ferrocarril",
+    "infrastructure_manager": "adif",
+    "gauge_mm": 1668,
+    "electrification": "Sin electrificar",
+    "max_speed_kmh": 85,
+    "tracks": 1,
+    "reference_length_km": 4.1,
+    "status": "disponible",
+    "verification_source_id": "osm-vias-padron-vigo",
+    "description": "La línea de Portas conserva un tramo de viajeros entre Faxil y San Amaro. Los regionales que paran en Portela toman la vía única entre estos dos desvíos al norte de Pontevedra. Los demás trenes siguen por la doble vía del Eje Atlántico.\n\nAl norte de Faxil la vía antigua continúa hasta Portas. Ese tramo se utiliza para mercancías.",
+    "geometry_source": {
+      "source_id": "osm-vias-padron-vigo",
+      "parts": [
+        {
+          "source_id": "osm-vias-padron-vigo",
+          "file": "raw/osm/vias_padron_vigo_2026-11-18.json",
+          "trim": true,
+          "way_id": 296849482,
+          "from": [
+            -8.6493436,
+            42.524244
+          ],
+          "to": [
+            -8.6502744,
+            42.5224001
+          ]
+        },
+        {
+          "source_id": "osm-vias-padron-vigo",
+          "file": "raw/osm/vias_padron_vigo_2026-11-18.json",
+          "trim": true,
+          "way_ref": "828",
+          "from": [
+            -8.6502744,
+            42.5224001
+          ],
+          "to": [
+            -8.6491423,
+            42.4884808
+          ]
+        }
+      ]
+    }
+  },
+  "operators": [
+    {
+      "id": "adif",
+      "name": "Adif / Adif Alta Velocidad",
+      "role": "administrador_infraestructura",
+      "source_id": "adif-mapa-red"
+    },
+    {
+      "id": "renfe",
+      "name": "Renfe Viajeros",
+      "role": "operador",
+      "source_id": "renfe-gtfs-av-ld-md"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "bif-faxil",
+      "name": "Bifurcación de Faxil",
+      "kind": "bifurcacion",
+      "position": {
+        "lon": -8.6493436,
+        "lat": 42.524244
+      },
+      "shared": true,
+      "anchor_geometry": true,
+      "rank": "secundario"
+    },
+    {
+      "id": "portela",
+      "name": "Portela",
+      "kind": "estacion",
+      "adif_code": "23005",
+      "source_id": "adif-dependencias-variantes-atlantico",
+      "position": {
+        "lon": -8.65453923966004,
+        "lat": 42.5177564589106
+      },
+      "description": "El apeadero de Portela se encuentra en el municipio de Barro, en la vía que une Faxil y San Amaro. Los regionales que paran aquí se separan de la vía doble y después vuelven a ella."
+    },
+    {
+      "id": "bif-san-amaro",
+      "name": "Bifurcación de San Amaro",
+      "kind": "bifurcacion",
+      "position": {
+        "lon": -8.6491423,
+        "lat": 42.4884808
+      },
+      "shared": true,
+      "anchor_geometry": true,
+      "rank": "secundario"
+    }
+  ],
+  "connections": [],
+  "attribute_sections": [
+    {
+      "attribute": "tracks",
+      "from_node": "bif-faxil",
+      "to_node": "bif-san-amaro",
+      "value": 1,
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-18",
+      "note": "La línea 828 figura con vía única en la edición V68 de Adif."
+    },
+    {
+      "attribute": "gauge",
+      "from_node": "bif-faxil",
+      "to_node": "bif-san-amaro",
+      "value": "iberico",
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-18",
+      "note": "Ancho ibérico en el inventario V68 de Adif."
+    },
+    {
+      "attribute": "electrification",
+      "from_node": "bif-faxil",
+      "to_node": "bif-san-amaro",
+      "value": "Sin electrificar",
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-18",
+      "note": "El tramo 068280003 figura sin electrificar. El Mapa ferroviario de Galicia y las vías de OpenStreetMap coinciden."
+    },
+    {
+      "attribute": "proteccion_tren",
+      "from_node": "bif-faxil",
+      "to_node": "bif-san-amaro",
+      "value": "ertms_n1",
+      "source_id": "adif-828-puesta-ertms",
+      "checked_on": "2026-12-18",
+      "note": "Adif enumera los 4,1 km entre San Amaro y Faxil en la relación de tramos con ERTMS de nivel 1 en servicio desde agosto de 2023."
+    },
+    {
+      "attribute": "mando",
+      "from_node": "bif-faxil",
+      "to_node": "bif-san-amaro",
+      "value": "sin_dato_publicado",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-18",
+      "note": "El mapa 4 no distingue el mando en la 828 del de las vías directas de la 824."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "bif-faxil",
+      "to_node": "bif-san-amaro",
+      "value": "sin_dato_publicado",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-18",
+      "note": "El mapa 4 agrupa las vías entre Vilagarcía y Pontevedra. No identifica el bloqueo de la vía de Portela por separado."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "bif-faxil",
+      "to_node": "bif-san-amaro",
+      "value": 85,
+      "source_id": "osm-vias-padron-vigo",
+      "checked_on": "2026-12-18",
+      "note": "Las vías 766753690 y 766753691 de la 828 señalan una máxima de 85 km/h junto a Portela. Las vías de los desvíos indican velocidades inferiores."
+    }
+  ],
+  "corridor_filter": {
+    "description": "Regionales con parada en la vía convencional.",
+    "any_of_stop_ids": [
+      "23005"
+    ]
+  },
+  "stop_mappings": {
+    "23005": {
+      "node": "portela"
+    },
+    "31400": {
+      "exits": [
+        "bif-faxil"
+      ],
+      "via": [
+        {
+          "line": "eje-atlantico",
+          "node": "bif-faxil"
+        }
+      ]
+    },
+    "31411": {
+      "exits": [
+        "bif-faxil"
+      ],
+      "via": [
+        {
+          "line": "eje-atlantico",
+          "node": "bif-faxil"
+        }
+      ]
+    },
+    "31412": {
+      "exits": [
+        "bif-faxil"
+      ],
+      "via": [
+        {
+          "line": "eje-atlantico",
+          "node": "bif-faxil"
+        }
+      ]
+    },
+    "31415": {
+      "exits": [
+        "bif-faxil"
+      ],
+      "via": [
+        {
+          "line": "eje-atlantico",
+          "node": "bif-faxil"
+        }
+      ]
+    },
+    "31416": {
+      "exits": [
+        "bif-faxil"
+      ],
+      "via": [
+        {
+          "line": "eje-atlantico",
+          "node": "bif-faxil"
+        }
+      ]
+    },
+    "23013": {
+      "exits": [
+        "bif-faxil"
+      ],
+      "via": [
+        {
+          "line": "eje-atlantico",
+          "node": "bif-faxil"
+        }
+      ]
+    },
+    "23008": {
+      "exits": [
+        "bif-faxil"
+      ],
+      "via": [
+        {
+          "line": "eje-atlantico",
+          "node": "bif-faxil"
+        }
+      ]
+    },
+    "23009": {
+      "exits": [
+        "bif-faxil"
+      ]
+    },
+    "23010": {
+      "exits": [
+        "bif-faxil"
+      ]
+    },
+    "23011": {
+      "exits": [
+        "bif-faxil"
+      ]
+    },
+    "99159": {
+      "exits": [
+        "bif-faxil"
+      ]
+    },
+    "08223": {
+      "exits": [
+        "bif-san-amaro"
+      ],
+      "via": [
+        {
+          "line": "eje-atlantico",
+          "node": "bif-san-amaro"
+        }
+      ]
+    },
+    "08224": {
+      "exits": [
+        "bif-san-amaro"
+      ],
+      "via": [
+        {
+          "line": "eje-atlantico",
+          "node": "bif-san-amaro"
+        }
+      ]
+    },
+    "23002": {
+      "exits": [
+        "bif-san-amaro"
+      ],
+      "via": [
+        {
+          "line": "eje-atlantico",
+          "node": "bif-san-amaro"
+        }
+      ]
+    },
+    "23004": {
+      "exits": [
+        "bif-san-amaro"
+      ],
+      "via": [
+        {
+          "line": "eje-atlantico",
+          "node": "bif-san-amaro"
+        }
+      ]
+    },
+    "23018": {
+      "exits": [
+        "bif-san-amaro"
+      ],
+      "via": [
+        {
+          "line": "eje-atlantico",
+          "node": "bif-san-amaro"
+        }
+      ]
+    },
+    "22300": {
+      "exits": [
+        "bif-san-amaro"
+      ]
+    },
+    "22308": {
+      "exits": [
+        "bif-san-amaro"
+      ]
+    },
+    "23000": {
+      "exits": [
+        "bif-san-amaro"
+      ]
+    },
+    "23001": {
+      "exits": [
+        "bif-san-amaro"
+      ]
+    }
+  }
+}

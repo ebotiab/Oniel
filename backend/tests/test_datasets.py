@@ -360,10 +360,11 @@ async def test_a_new_file_keeps_the_previous_dataset(
     passes += 30 * 8 + 4 * 29 + 20 * 10  # Lugo, toda la línea o solo Betanzos y A Coruña
     passes += 20 * 10  # la 804, tras invertir en Betanzos-Infesta
     passes += 4 * 13 + 49 * 2  # hasta Guillarei o entre Redondela y Guixar
+    passes += 66 * 5 + 6 * 2 + 49 * 7  # incluye la aguja compartida de Redondela
     passes += 40 + 40  # los dos tramos propios de Haro
     passes += 854 + 288  # Ourense–Santiago, incluido el tramo común hasta la aguja de Conxo
     passes += 2  # los dos pasos de la 842 acreditados el 17 de noviembre
-    passes += 3035 + 281  # la de A Coruña a Vigo
+    passes += 3452 + 248  # la de A Coruña a Vigo, sin contar por la directa los trenes de Portela
     passes += 1463 + 839  # la de Sevilla a Cádiz
     passes += 1094 + 208  # la de Barcelona a Figueres: publicados, de Girona a Figueres-Vilafant
     passes += 2 * 54  # dos tramos de la I001 para los internacionales

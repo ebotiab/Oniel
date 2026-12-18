@@ -21,9 +21,9 @@ def network(name: str) -> BuiltNetwork:
 def test_810_812_814_y_816_comparten_las_dos_agujas_sin_mezclar_los_accesos_a_vigo() -> None:
     mino, tui, curva = (network(n) for n in (MINO, TUI, ENLACE))
     assert not any(n.line.gaps_km for n in (mino, tui, curva))
-    assert [len(line.segments) for line in (mino, tui, curva)] == [20, 3, 1]
-    assert [s.tracks for s in mino.segments] == [1] * 18 + [2, 1]
-    assert [s.max_speed_kmh for s in mino.segments] == [155] * 13 + [160] * 5 + [105] * 2
+    assert [len(line.segments) for line in (mino, tui, curva)] == [21, 3, 1]
+    assert [s.tracks for s in mino.segments] == [1] * 19 + [2, 1]
+    assert [s.max_speed_kmh for s in mino.segments] == [155] * 13 + [160] * 6 + [105] * 2
     assert [s.max_speed_kmh for s in tui.segments] == [90] * 3
     assert curva.segments[0].max_speed_kmh == 85
     assert curva.spec.line.link_of == MINO

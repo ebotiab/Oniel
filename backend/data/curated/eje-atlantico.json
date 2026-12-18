@@ -14,7 +14,7 @@
     "opened_on": "2015-03-29",
     "reference_length_km": 155.6,
     "status": "disponible",
-    "description": "Es el Eje Atlántico: une A Coruña, Santiago de Compostela, Vilagarcía de Arousa, Pontevedra y Vigo, cuatro de las siete ciudades mayores de Galicia, y es la línea con más viajeros de la comunidad.\n\nAdif la llama de alta velocidad, pero es distinta de las demás: su velocidad máxima es de 200 km/h y la comparten los trenes de Madrid con los regionales que paran en los pueblos. Es de vía doble y de ancho ibérico, el de la red convencional.\n\nNo es una línea nueva de un extremo a otro, sino la línea antigua rehecha por partes entre 2003 y 2015, con variantes que acortan el recorrido. Las dos mayores son el paso de la ría de Arousa por el viaducto del Ulla, entre Padrón y Vilagarcía, y la llegada a Vigo por un túnel hasta la estación de Urzáiz. En esos dos trechos la vía antigua sigue en servicio para los trenes regionales: la de Padrón, Pontecesures y Catoira, y la de Redondela a la otra estación de Vigo, Vigo-Guixar. El mapa recoge el acceso de Redondela a Vigo-Guixar. Quedan pendientes la vía por Padrón y el tramo de Arcade a Redondela por Cesantes.\n\nEn Santiago se junta con la línea de Ourense, por la que llegan los trenes de Madrid. Unos siguen hacia A Coruña y otros hacia Vigo.\n\nLa recorren los trenes regionales de A Coruña a Vigo, los Avant de A Coruña a Ourense y los trenes de Madrid a A Coruña y a Vigo.",
+    "description": "Es el Eje Atlántico: une A Coruña, Santiago de Compostela, Vilagarcía de Arousa, Pontevedra y Vigo, cuatro de las siete ciudades mayores de Galicia, y es la línea con más viajeros de la comunidad.\n\nAdif la llama de alta velocidad, pero es distinta de las demás: su velocidad máxima es de 200 km/h y la comparten los trenes de Madrid con los regionales que paran en los pueblos. Es de vía doble y de ancho ibérico, el de la red convencional.\n\nNo es una línea nueva de un extremo a otro, sino la línea antigua rehecha por partes entre 2003 y 2015, con variantes que acortan el recorrido. Las dos mayores son el paso de la ría de Arousa por el viaducto del Ulla, entre Padrón y Vilagarcía, y la llegada a Vigo por un túnel hasta la estación de Urzáiz. En esos dos trechos la vía antigua sigue en servicio para los trenes regionales: la de Padrón, Pontecesures y Catoira, y la de Redondela a la otra estación de Vigo, Vigo-Guixar. Entre Vilagarcía y Pontevedra, algunos regionales toman también la vía que pasa por Portela y vuelven a la doble vía en San Amaro.\n\nEn Santiago se junta con la línea de Ourense, por la que llegan los trenes de Madrid. Unos siguen hacia A Coruña y otros hacia Vigo.\n\nLa recorren los trenes regionales de A Coruña a Vigo, los Avant de A Coruña a Ourense y los trenes de Madrid a A Coruña y a Vigo.",
     "geometry_source": {
       "source_id": "osm-relation-1941090",
       "parts": [
@@ -180,16 +180,28 @@
       "description": "La estación de Vilagarcía de Arousa. Aquí vuelve a la línea la vía antigua de Padrón y Catoira, por la que llegan los trenes regionales que paran en esos pueblos."
     },
     {
-      "id": "portela",
-      "name": "Portela",
-      "kind": "estacion",
-      "adif_code": "23005",
+      "id": "bif-faxil",
+      "name": "Bifurcación de Faxil",
+      "kind": "bifurcacion",
       "rank": "secundario",
+      "source_id": "osm-vias-padron-vigo",
       "position": {
-        "lon": -8.654353,
-        "lat": 42.5177
+        "lon": -8.6493436,
+        "lat": 42.524244
       },
-      "description": "Apeadero de Portela, en el municipio de Barro, en el que paran unos pocos trenes regionales."
+      "description": "El desvío comunica la vía doble del Eje Atlántico con la vía de Portela. La antigua línea continúa al norte hacia Portas."
+    },
+    {
+      "id": "bif-san-amaro",
+      "name": "Bifurcación de San Amaro",
+      "kind": "bifurcacion",
+      "rank": "secundario",
+      "source_id": "osm-vias-padron-vigo",
+      "position": {
+        "lon": -8.6491423,
+        "lat": 42.4884808
+      },
+      "description": "La vía de Portela se une de nuevo al Eje Atlántico al norte de Pontevedra."
     },
     {
       "id": "pontevedra-universidade",
@@ -225,6 +237,21 @@
         "lat": 42.3404114
       },
       "description": "Estación de Arcade, en el municipio de Soutomaior. Justo después, hacia el sur, se separan el trazado nuevo a Vigo-Urzáiz y la vía antigua, que sigue por Redondela hasta la otra estación de Vigo, Vigo-Guixar."
+    },
+    {
+      "id": "bif-arcade",
+      "name": "Bifurcación de Arcade",
+      "kind": "bifurcacion",
+      "rank": "secundario",
+      "source_id": "osm-vias-padron-vigo",
+      "position": {
+        "lon": -8.6104431,
+        "lat": 42.3393339
+      },
+      "description": "Al sur de Arcade los trenes de Vigo-Urzáiz siguen por la línea de alta velocidad. Los de Vigo-Guixar toman la vía de Cesantes.",
+      "details": {
+        "turn_reach_m": 100
+      }
     },
     {
       "id": "redondela-av",
@@ -286,62 +313,6 @@
       "source_id": "adif-declaracion-red-2026-mapas",
       "checked_on": "2026-11-25",
       "note": "Vías principales del recorrido representado, contrastadas en el mapa 3 de la Declaración sobre la Red 2026; las excepciones y los trechos inferiores a la resolución de nodos se documentan en docs/datos.md."
-    }
-  ],
-  "connections": [
-    {
-      "id": "conv-padron-catoira",
-      "node_id": "bif-angueira",
-      "name": "Vía antigua por Padrón y Catoira",
-      "towards": "Padrón, Pontecesures y Catoira",
-      "to_node_id": "vilagarcia-de-arousa",
-      "towards_back": "Catoira, Pontecesures y Padrón",
-      "status": "no_cargada",
-      "sketch": [
-        [
-          -8.6413588,
-          42.7949727
-        ],
-        [
-          -8.652412,
-          42.738977
-        ],
-        [
-          -8.652153,
-          42.722949
-        ],
-        [
-          -8.725358,
-          42.672265
-        ],
-        [
-          -8.761994,
-          42.602051
-        ]
-      ]
-    },
-    {
-      "id": "conv-arcade-redondela",
-      "node_id": "arcade",
-      "name": "Vía antigua de Arcade a Redondela",
-      "towards": "Cesantes y Redondela",
-      "status": "no_cargada",
-      "sketch": [
-        [
-          -8.6103019,
-          42.3382601
-        ],
-        [
-          -8.616439,
-          42.310205
-        ],
-        [
-          -8.61942561115803,
-          42.2860241739863
-        ]
-      ],
-      "to_node_id": "redondela",
-      "towards_back": "Cesantes y Arcade"
     }
   ],
   "stop_mappings": {
@@ -515,22 +486,54 @@
     },
     "22300": {
       "exits": [
-        "arcade"
+        "bif-arcade"
+      ],
+      "via": [
+        {
+          "line": "arcade-redondela",
+          "node": "bif-arcade"
+        },
+        {
+          "line": "ourense-vigo-guixar",
+          "node": "aguja-redondela"
+        }
       ]
     },
     "22308": {
       "exits": [
-        "arcade"
+        "bif-arcade"
+      ],
+      "via": [
+        {
+          "line": "arcade-redondela",
+          "node": "bif-arcade"
+        },
+        {
+          "line": "ourense-vigo-guixar",
+          "node": "aguja-redondela"
+        }
       ]
     },
     "23000": {
       "exits": [
-        "arcade"
+        "bif-arcade"
+      ],
+      "via": [
+        {
+          "line": "arcade-redondela",
+          "node": "bif-arcade"
+        }
       ]
     },
     "23001": {
       "exits": [
-        "arcade"
+        "bif-arcade"
+      ],
+      "via": [
+        {
+          "line": "arcade-redondela",
+          "node": "bif-arcade"
+        }
       ]
     },
     "23002": {
@@ -540,7 +543,11 @@
       "node": "pontevedra"
     },
     "23005": {
-      "node": "portela"
+      "exits": [
+        "bif-faxil",
+        "bif-san-amaro"
+      ],
+      "aside": true
     },
     "23008": {
       "node": "vilagarcia-de-arousa"

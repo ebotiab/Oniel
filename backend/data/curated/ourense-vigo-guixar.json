@@ -288,6 +288,21 @@
       "adif_code": "22202"
     },
     {
+      "id": "aguja-redondela",
+      "name": "Aguja de entrada a Redondela",
+      "kind": "bifurcacion",
+      "rank": "secundario",
+      "source_id": "osm-vias-padron-vigo",
+      "position": {
+        "lon": -8.6155069,
+        "lat": 42.2852035
+      },
+      "description": "Se juntan las vías que llegan desde O Porriño y desde Cesantes. Los regionales de Pontevedra entran por aquí para continuar hacia Vigo-Guixar.",
+      "details": {
+        "turn_reach_m": 100
+      }
+    },
+    {
       "id": "redondela",
       "name": "Redondela",
       "kind": "estacion",
@@ -762,87 +777,149 @@
     },
     "23000": {
       "exits": [
-        "redondela"
+        "aguja-redondela"
+      ],
+      "via": [
+        {
+          "line": "arcade-redondela",
+          "node": "aguja-redondela"
+        }
       ]
     },
     "23001": {
       "exits": [
-        "redondela"
+        "aguja-redondela"
+      ],
+      "via": [
+        {
+          "line": "arcade-redondela",
+          "node": "aguja-redondela"
+        }
       ]
     },
     "23002": {
       "exits": [
-        "redondela"
+        "aguja-redondela"
+      ],
+      "via": [
+        {
+          "line": "arcade-redondela",
+          "node": "aguja-redondela"
+        },
+        {
+          "line": "eje-atlantico",
+          "node": "bif-arcade"
+        }
       ]
     },
     "23004": {
       "exits": [
-        "redondela"
+        "aguja-redondela"
+      ],
+      "via": [
+        {
+          "line": "arcade-redondela",
+          "node": "aguja-redondela"
+        },
+        {
+          "line": "eje-atlantico",
+          "node": "bif-arcade"
+        }
       ]
     },
     "23005": {
       "exits": [
-        "redondela"
+        "aguja-redondela"
       ]
     },
     "23008": {
       "exits": [
-        "redondela"
+        "aguja-redondela"
+      ],
+      "via": [
+        {
+          "line": "arcade-redondela",
+          "node": "aguja-redondela"
+        },
+        {
+          "line": "eje-atlantico",
+          "node": "bif-arcade"
+        }
       ]
     },
     "23009": {
       "exits": [
-        "redondela"
+        "aguja-redondela"
       ]
     },
     "23010": {
       "exits": [
-        "redondela"
+        "aguja-redondela"
       ]
     },
     "23011": {
       "exits": [
-        "redondela"
+        "aguja-redondela"
       ]
     },
     "23013": {
       "exits": [
-        "redondela"
+        "aguja-redondela"
+      ],
+      "via": [
+        {
+          "line": "arcade-redondela",
+          "node": "aguja-redondela"
+        },
+        {
+          "line": "eje-atlantico",
+          "node": "bif-arcade"
+        }
       ]
     },
     "23018": {
       "exits": [
-        "redondela"
+        "aguja-redondela"
+      ],
+      "via": [
+        {
+          "line": "arcade-redondela",
+          "node": "aguja-redondela"
+        },
+        {
+          "line": "eje-atlantico",
+          "node": "bif-arcade"
+        }
       ]
     },
     "31400": {
       "exits": [
-        "redondela"
+        "aguja-redondela"
       ]
     },
     "31411": {
       "exits": [
-        "redondela"
+        "aguja-redondela"
       ]
     },
     "31412": {
       "exits": [
-        "redondela"
+        "aguja-redondela"
       ]
     },
     "31415": {
       "exits": [
-        "redondela"
+        "aguja-redondela"
       ]
     },
     "31416": {
       "exits": [
-        "redondela"
+        "aguja-redondela"
       ]
     },
     "99159": {
       "exits": [
-        "redondela"
+        "aguja-redondela"
       ]
     }
   }

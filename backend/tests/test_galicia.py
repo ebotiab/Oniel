@@ -59,10 +59,12 @@ EJE_NODES = [
     "bif-angueira",
     "padron-barbanza",
     "vilagarcia-de-arousa",
-    "portela",
+    "bif-faxil",
+    "bif-san-amaro",
     "pontevedra-universidade",
     "pontevedra",
     "arcade",
+    "bif-arcade",
     "redondela-av",
     "vigo-urzaiz",
 ]
@@ -316,6 +318,9 @@ def test_eje_nodes_stations_and_what_hangs_from_them(eje: BuiltNetwork) -> None:
     assert {n.spec.id for n in eje.nodes if n.spec.kind == "bifurcacion"} == {
         "bif-rio-sar",
         "bif-angueira",
+        "bif-arcade",
+        "bif-faxil",
+        "bif-san-amaro",
     }
     assert {n.spec.adif_code for n in eje.nodes if n.spec.kind == "estacion"} == {
         CORUNA,
@@ -326,21 +331,16 @@ def test_eje_nodes_stations_and_what_hangs_from_them(eje: BuiltNetwork) -> None:
         "23013",
         "23021",
         VILAGARCIA,
-        "23005",
         "23018",
         PONTEVEDRA,
         "23002",
         "08224",
         URZAIZ,
     }
-    # el apeadero de Portela queda a 250 m del trazado en OSM; los demás nodos, a menos de 100
-    assert {n.spec.id for n in eje.nodes if n.offset_m >= 100} == {"portela"}
-    # ninguna fuente da los puntos kilométricos de la línea
+    # Portela está en la vía única 828. Ya no hay ningún apeadero proyectado en la doble vía.
+    assert all(n.offset_m < 100 for n in eje.nodes)
     assert all(n.spec.reference_pk_km is None for n in eje.nodes)
-    assert {c.id: c.node_id for c in eje.spec.connections} == {
-        "conv-padron-catoira": "bif-angueira",
-        "conv-arcade-redondela": "arcade",
-    }
+    assert eje.spec.connections == []
 
 
 def test_santiago_is_the_same_node_in_both_lines(
@@ -437,10 +437,16 @@ def test_old_tracks_are_stops_to_one_side(feed: GtfsFeed, eje: BuiltNetwork) -> 
         assert mapping.exits == ["bif-angueira", "vilagarcia-de-arousa"] and mapping.aside
     for stop_id in (GUIXAR, "22300", "23000", "23001"):
         mapping = eje.spec.stop_mappings[stop_id]
-        assert mapping.exits == ["arcade"] and not mapping.via
+        assert mapping.exits == ["bif-arcade"]
+        path = ["arcade-redondela"]
+        if stop_id in {GUIXAR, "22300"}:
+            path.append("ourense-vigo-guixar")
+        assert [part.line for part in mapping.via] == path
+    portela = eje.spec.stop_mappings["23005"]
+    assert portela.exits == ["bif-faxil", "bif-san-amaro"] and portela.aside
     trips = select_trips_for_spec(feed, eje.spec)
     new_track = set(EJE_SEGMENTS[7:9])
-    after_arcade = set(EJE_SEGMENTS[13:])
+    after_arcade = set(EJE_SEGMENTS[15:])
     by_old_track = [t for t in trips if {PADRON, PONTECESURES, CATOIRA} & set(_stops(t))]
     to_guixar = [t for t in trips if GUIXAR in _stops(t)]
     assert len(by_old_track) == 66 and len(to_guixar) == 49
@@ -450,8 +456,15 @@ def test_old_tracks_are_stops_to_one_side(feed: GtfsFeed, eje: BuiltNetwork) -> 
         assert not after_arcade & set(_segments(trip, feed, eje))
     counts = Counter(s for t in trips for s in _segments(t, feed, eje))
     assert [counts[s] for s in EJE_SEGMENTS] == [339] * 4 + [196, 206, 206, 140, 140] + [
-        195
-    ] * 4 + [146, 146]
+        195,
+        189,
+        195,
+        195,
+        195,
+        195,
+        146,
+        146,
+    ]
 
 
 def test_sources_and_operators_are_registered(
