@@ -83,8 +83,8 @@ test('La API y el visor estático coinciden en ambos sentidos y en cada cierre d
 })
 
 test('Solo el día observado acredita el paso aunque el 04384 conserve su identidad @api', async ({ request }) => {
-  test.skip(estatico, 'Contrasta las dos ediciones de diciembre, enero y el día observado con las fichas publicadas.')
-  for (const date of ['2026-11-17', '2026-12-11', '2026-12-16', diciembre, enero]) {
+  test.skip(estatico, 'Contrasta las tres ediciones de diciembre, enero y el día observado con las fichas publicadas.')
+  for (const date of ['2026-11-17', '2026-12-11', '2026-12-16', '2026-12-17', diciembre, enero]) {
     const confirmado = date === '2026-11-17'
     const fichas = await Promise.all([enlace, ...brazos].map(async (id) => {
       const respuesta = await request.get(`/api/segments/${id}/services`, { params: { date } })
@@ -117,7 +117,8 @@ test('Solo el día observado acredita el paso aunque el 04384 conserve su identi
           '2026-11-17': numero + '12026-11-16',
           '2026-12-11': numero === '04384' ? '0438412026-11-16' : '0451512026-12-09',
           '2026-12-16': numero + '12026-12-15',
-          [diciembre]: numero + '12026-12-16',
+          '2026-12-17': numero + '12026-12-16',
+          [diciembre]: numero + '12026-12-17',
           [enero]: numero === '04384' ? '0438412027-01-01' : '0451512027-01-07',
         }
         const id = viajes[date]!
