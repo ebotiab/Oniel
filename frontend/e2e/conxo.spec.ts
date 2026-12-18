@@ -77,7 +77,17 @@ test('La API y el visor estático coinciden en ambos sentidos y en cada cierre d
       expect(cuerpo.routes.map(({ interruptions: _avisos, ...r }) => r)).toEqual(local)
       const porConxo = tramo === enlace ? [] : [178.4, 178.6, 180.3, 180.5]
       const porSantiago = brazos.includes(tramo) ? [] : [181.6, 181.9, 183.5, 183.7]
-      expect(local.map((r) => r.length_km)).toEqual([146, ...porConxo, ...porSantiago])
+      // La vía de O Carballiño se incorpora en A Grandeira antes de la bifurcación.
+      // Sin cierre, el límite de doce alternativas corta la última combinación.
+      const porCarballino = [
+        ...(tramo === enlace ? [] : [219.9, 220.1, 221.7, 221.9]),
+        ...(brazos.includes(tramo) ? [] : [223.1, 223.3, 225, 225.2]),
+      ]
+      expect(local.map((r) => r.length_km)).toEqual([146, ...porConxo, ...porSantiago, ...porCarballino].slice(0, 12))
+      for (const r of local.slice(1 + porConxo.length + porSantiago.length)) {
+        expect(r.line_ids).toContain('conv-ourense-santiago')
+        expect(r.node_ids).toContain('o-carballino')
+      }
       const mino = local[0]!
       expect(mino.reverse_node_ids).toEqual(origen === 'ourense' ? ['redondela', 'arcade'] : ['arcade', 'redondela'])
       expect(mino.line_ids).toContain('arcade-redondela')

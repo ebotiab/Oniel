@@ -82,11 +82,14 @@
       "kind": "bifurcacion",
       "rank": "secundario",
       "position": {
-        "lon": -7.883657,
-        "lat": 42.356114
+        "lon": -7.8823136,
+        "lat": 42.3560561
       },
       "reference_pk_km": 1.041,
-      "description": "Bifurcación (el punto donde una vía se separa de otra) a un kilómetro de la estación de Ourense. Aquí la vía nueva a Santiago, de vía doble, se separa de la línea antigua, que sigue por O Carballiño y Lalín. Hasta aquí los trenes vienen de la estación por la vía única de la línea antigua."
+      "description": "Bifurcación (el punto donde una vía se separa de otra) a un kilómetro de la estación de Ourense. Aquí la vía nueva a Santiago, de vía doble, se separa de la línea antigua, que sigue por O Carballiño y Lalín. Hasta aquí los trenes vienen de la estación por la vía única de la línea antigua.",
+      "details": {
+        "turn_reach_m": 100
+      }
     },
     {
       "id": "bif-a-grandeira",
@@ -184,35 +187,7 @@
       "note": "Vías principales del recorrido representado, contrastadas en el mapa 3 de la Declaración sobre la Red 2026; las excepciones y los trechos inferiores a la resolución de nodos se documentan en docs/datos.md."
     }
   ],
-  "connections": [
-    {
-      "id": "conv-ourense-santiago",
-      "node_id": "bif-a-grandeira",
-      "name": "Línea convencional Santiago – Lalín – Ourense",
-      "towards": "Lalín, O Carballiño y Ourense",
-      "to_node_id": "bif-coto-da-torre",
-      "towards_back": "O Carballiño, Lalín y Santiago de Compostela",
-      "status": "no_cargada",
-      "sketch": [
-        [
-          -8.5334143,
-          42.8574666
-        ],
-        [
-          -8.14286,
-          42.632437
-        ],
-        [
-          -8.068658,
-          42.431524
-        ],
-        [
-          -7.883657,
-          42.356114
-        ]
-      ]
-    }
-  ],
+  "connections": [],
   "stop_mappings": {
     "04040": {
       "exits": [
@@ -438,19 +413,44 @@
         "santiago"
       ],
       "track_km": 0.1
+    },
+    "31303": {
+      "exits": [
+        "bif-coto-da-torre",
+        "bif-a-grandeira"
+      ],
+      "aside": true
+    },
+    "31304": {
+      "exits": [
+        "bif-coto-da-torre",
+        "bif-a-grandeira"
+      ],
+      "aside": true
+    },
+    "31306": {
+      "exits": [
+        "bif-coto-da-torre",
+        "bif-a-grandeira"
+      ],
+      "aside": true
+    },
+    "31308": {
+      "exits": [
+        "bif-coto-da-torre",
+        "bif-a-grandeira"
+      ],
+      "aside": true
     }
   },
   "corridor_filter": {
-    "description": "Se importan los viajes del GTFS que paran en Ourense y en Santiago de Compostela y en ninguna estación de la línea antigua (A Friela-Maside, O Carballiño, O Irixo y Lalín), por la que van los regionales que sí paran en ellas. Los trenes de Madrid a Vigo que no paran en Santiago entran por una regla de recorrido.",
+    "description": "Viajes por la vía rápida y regionales de O Carballiño en los accesos comunes de Ourense y Santiago de Compostela. La regla por Conxo identifica los trenes de Madrid que no paran en Santiago.",
     "required_stop_ids": [
-      "22100",
-      "31400"
+      "22100"
     ],
-    "exclude_stop_ids": [
-      "31303",
-      "31304",
-      "31306",
-      "31308"
+    "any_of_stop_ids": [
+      "31400",
+      "31304"
     ]
   },
   "route_overrides": [

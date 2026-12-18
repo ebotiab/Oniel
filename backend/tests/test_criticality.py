@@ -472,6 +472,7 @@ def test_snapshot_alternatives_add_up_with_the_counts_of_each_line(
         "angueira-vilagarcia",
         "faxil-san-amaro",
         "arcade-redondela",
+        "conv-ourense-santiago",
     ]
     coverage = _read("coverage.json")
     assert str(exported.date) == coverage["reference_date"]
@@ -594,7 +595,9 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     # El enlace por Lugo da otra salida a siete tramos de Ourense y A Coruña.
     # Los diez tramos de la 804 son imprescindibles y la aguja subdivide la 800.
     # Cesantes une el eje con el Miño. El acceso común a Redondela se cuenta una vez.
-    assert (len(none), len(without)) == (200, 513)
+    # Tres tramos hasta O Carballiño sin desvío para los cuatro regionales cortos.
+    # La línea del interior da una alternativa más entre Coto da Torre y A Grandeira.
+    assert (len(none), len(without)) == (200, 515)
     # La convencional ofrece un camino físico desde Calatayud, con el corte
     # del Jalón documentado. Los autobuses no son circulaciones por esa vía.
     jalon = [s for s in exported.segments if s.segment_id.startswith("guadalajara-casetas:")]
@@ -728,7 +731,8 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
         ("astorga-ponferrada", [(13, 5)] * 13),
         ("ponferrada-monforte", [(8, 4)] * 15),
         ("monforte-ourense", [(18, 7)] * 7),
-        (LAV_SANTIAGO, [(45, 1)] * 3 + [(43, 1)]),
+        (LAV_SANTIAGO, [(51, 5), (45, 0), (47, 1), (45, 1)]),
+        ("conv-ourense-santiago", [(6, 4)] * 3 + [(2, 0)] * 4),
         ("monforte-lugo-coruna", [(12, 6)] * 8 + [(4, 0)] * 11 + [(14, 10)] * 10),
         ("betanzos-ferrol", [(10, 10)] * 10),
         ("ourense-vigo-guixar", [(4, 1)] * 13 + [(0, 0)] * 5 + [(15, 15)] * 3),

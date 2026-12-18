@@ -132,6 +132,7 @@ class Settings(BaseSettings):
         "angueira-vilagarcia",
         "faxil-san-amaro",
         "arcade-redondela",
+        "conv-ourense-santiago",
     ]
 
 
