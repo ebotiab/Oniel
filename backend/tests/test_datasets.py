@@ -412,6 +412,7 @@ async def test_a_new_file_keeps_the_previous_dataset(
     passes += 4 * (35 + 9 + 9)  # de Ribadeo a Oviedo por Trubia
     passes += 6 * 39 + 4 * 53  # hasta Llanes o hasta Santander
     passes += 6 * 38 + 2 * 13  # Santander y el acceso a Bilbao desde Aranguren
+    passes += 2 * 50  # los dos trenes de León ya están contados en la 780
     # los tres enlaces de #260: Soto de Cerrato, Aljucén a La Garrovilla y el túnel de Madrid
     passes += 6 + 128 + (555 + 387)
     passes += 1427 + 342  # Vitoria–Irún

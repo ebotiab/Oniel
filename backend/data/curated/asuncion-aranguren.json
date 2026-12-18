@@ -1,0 +1,1067 @@
+{
+  "line": {
+    "id": "asuncion-aranguren",
+    "name": "Línea de ancho métrico La Asunción Universidad – Aranguren",
+    "short_name": "790",
+    "sort_order": 124,
+    "zone": "cantabrico",
+    "mode": "ferrocarril",
+    "infrastructure_manager": "adif",
+    "gauge_mm": 1000,
+    "max_speed_kmh": 80,
+    "tracks": 1,
+    "reference_length_km": 309.337,
+    "status": "disponible",
+    "verification_source_id": "adif-tramos-v68",
+    "description": "El regional de León a Bilbao sale de La Asunción Universidad y se acerca a la montaña por el valle del Torío. Desde La Vecilla sigue hacia el este por Boñar, Cistierna y Guardo. En Mataporquera cruza la línea de Palencia a Santander.\n\nLa vía bordea el embalse del Ebro y atraviesa las Merindades. Luego baja por el valle del Cadagua hasta Balmaseda y Zalla. En Aranguren se une a la línea de Santander y los trenes siguen hasta Bilbao La Concordia.",
+    "geometry_source": {
+      "source_id": "adif-tramos-v68",
+      "parts": [
+        {
+          "adif_sections": [
+            "087900010",
+            "087900020",
+            "087900030",
+            "087900040",
+            "087900050",
+            "087900060",
+            "087900070",
+            "087900080",
+            "087900090",
+            "087900100",
+            "087900110"
+          ],
+          "source_id": "adif-tramos-v68",
+          "file": "raw/adif/tramos_2026-12-16.geojson.gz",
+          "trim": false,
+          "from": [
+            -5.5660154,
+            42.6162036
+          ],
+          "to": [
+            -3.109464,
+            43.2104432
+          ]
+        }
+      ]
+    },
+    "pk_origin_km": 2
+  },
+  "operators": [
+    {
+      "id": "adif",
+      "name": "Adif / Adif Alta Velocidad",
+      "role": "administrador_infraestructura",
+      "source_id": "adif-mapa-red"
+    },
+    {
+      "id": "renfe",
+      "name": "Renfe Viajeros",
+      "role": "operador",
+      "source_id": "renfe-gtfs-av-ld-md"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "la-asuncion-universidad",
+      "name": "La Asunción Universidad",
+      "kind": "estacion",
+      "adif_code": "05803",
+      "source_id": "adif-dependencias-asuncion-aranguren",
+      "position": {
+        "lon": -5.56601388866614,
+        "lat": 42.6162222219839
+      },
+      "description": "El regional de León a Bilbao empieza y termina el viaje en tren en La Asunción Universidad. El enlace con el centro de León se hace en autobús."
+    },
+    {
+      "id": "san-feliz",
+      "name": "San Feliz",
+      "kind": "estacion",
+      "adif_code": "05776",
+      "source_id": "adif-dependencias-asuncion-aranguren",
+      "position": {
+        "lon": -5.53802777759744,
+        "lat": 42.6824444446058
+      }
+    },
+    {
+      "id": "matallana",
+      "name": "Matallana",
+      "kind": "estacion",
+      "adif_code": "05770",
+      "source_id": "adif-dependencias-asuncion-aranguren",
+      "position": {
+        "lon": -5.52210277850843,
+        "lat": 42.8412111105141
+      }
+    },
+    {
+      "id": "la-vecilla",
+      "name": "La Vecilla",
+      "kind": "estacion",
+      "adif_code": "05767",
+      "source_id": "adif-dependencias-asuncion-aranguren",
+      "position": {
+        "lon": -5.41208333276331,
+        "lat": 42.8550750001226
+      }
+    },
+    {
+      "id": "bonar",
+      "name": "Boñar",
+      "kind": "estacion",
+      "adif_code": "05766",
+      "source_id": "adif-dependencias-asuncion-aranguren",
+      "position": {
+        "lon": -5.32860555617694,
+        "lat": 42.8626916667819
+      }
+    },
+    {
+      "id": "la-ercina",
+      "name": "La Ercina",
+      "kind": "estacion",
+      "adif_code": "05763",
+      "source_id": "adif-dependencias-asuncion-aranguren",
+      "position": {
+        "lon": -5.21395277827022,
+        "lat": 42.808911111368
+      }
+    },
+    {
+      "id": "cistierna",
+      "name": "Cistierna",
+      "kind": "estacion",
+      "adif_code": "05761",
+      "source_id": "adif-dependencias-asuncion-aranguren",
+      "position": {
+        "lon": -5.13089444353652,
+        "lat": 42.8031638885248
+      },
+      "description": "Aquí el tren deja el valle del Esla y toma el camino de Puente Almuhey y Guardo."
+    },
+    {
+      "id": "sorriba",
+      "name": "Sorriba",
+      "kind": "estacion",
+      "adif_code": "05790",
+      "source_id": "adif-dependencias-asuncion-aranguren",
+      "position": {
+        "lon": -5.12756666624723,
+        "lat": 42.7862611113985
+      }
+    },
+    {
+      "id": "valle-de-las-casas",
+      "name": "Valle de las Casas",
+      "kind": "estacion",
+      "adif_code": "05760",
+      "source_id": "adif-dependencias-asuncion-aranguren",
+      "position": {
+        "lon": -5.07105833264551,
+        "lat": 42.7678833334793
+      }
+    },
+    {
+      "id": "la-llama-de-la-guzpena",
+      "name": "La Llama de la Guzpeña",
+      "kind": "estacion",
+      "adif_code": "05755",
+      "source_id": "adif-dependencias-asuncion-aranguren",
+      "position": {
+        "lon": -5.04132222137849,
+        "lat": 42.7701555558854
+      }
+    },
+    {
+      "id": "prado-de-la-guzpena",
+      "name": "Prado de la Guzpeña",
+      "kind": "estacion",
+      "adif_code": "05759",
+      "source_id": "adif-dependencias-asuncion-aranguren",
+      "position": {
+        "lon": -5.02716666653307,
+        "lat": 42.7832388888312
+      }
+    },
+    {
+      "id": "cerezal-de-la-guzpena",
+      "name": "Cerezal de la Guzpeña",
+      "kind": "estacion",
+      "adif_code": "05799",
+      "source_id": "adif-dependencias-asuncion-aranguren",
+      "position": {
+        "lon": -5.0056388890082,
+        "lat": 42.7798194443576
+      }
+    },
+    {
+      "id": "puente-almuhey",
+      "name": "Puente Almuhey",
+      "kind": "estacion",
+      "adif_code": "05758",
+      "source_id": "adif-dependencias-asuncion-aranguren",
+      "position": {
+        "lon": -4.97180833314421,
+        "lat": 42.7877722220564
+      }
+    },
+    {
+      "id": "valcuende",
+      "name": "Valcuende",
+      "kind": "estacion",
+      "adif_code": "05757",
+      "source_id": "adif-dependencias-asuncion-aranguren",
+      "position": {
+        "lon": -4.92961666647237,
+        "lat": 42.7653638895876
+      }
+    },
+    {
+      "id": "la-espina",
+      "name": "La Espina",
+      "kind": "estacion",
+      "adif_code": "05756",
+      "source_id": "adif-dependencias-asuncion-aranguren",
+      "position": {
+        "lon": -4.90535555549509,
+        "lat": 42.7868249999832
+      }
+    },
+    {
+      "id": "guardo",
+      "name": "Guardo",
+      "kind": "estacion",
+      "adif_code": "05754",
+      "source_id": "adif-dependencias-asuncion-aranguren",
+      "position": {
+        "lon": -4.85186388917985,
+        "lat": 42.7909166669666
+      },
+      "description": "La estación de Guardo y el apeadero son dos paradas distintas del regional. Desde aquí la vía sigue hacia Santibáñez de la Peña."
+    },
+    {
+      "id": "guardo-apeadero",
+      "name": "Guardo Apeadero",
+      "kind": "estacion",
+      "adif_code": "05753",
+      "source_id": "adif-dependencias-asuncion-aranguren",
+      "position": {
+        "lon": -4.84493333355961,
+        "lat": 42.7876805547914
+      },
+      "description": "Hacia León, el tren para primero en el apeadero y después en la estación de Guardo."
+    },
+    {
+      "id": "santibanez-de-la-pena",
+      "name": "Santibáñez de la Peña",
+      "kind": "estacion",
+      "adif_code": "05752",
+      "source_id": "adif-dependencias-asuncion-aranguren",
+      "position": {
+        "lon": -4.74161944457802,
+        "lat": 42.8020666667653
+      }
+    },
+    {
+      "id": "villaverde-tarilonte",
+      "name": "Villaverde-Tarilonte",
+      "kind": "estacion",
+      "adif_code": "05751",
+      "source_id": "adif-dependencias-asuncion-aranguren",
+      "position": {
+        "lon": -4.68562500066893,
+        "lat": 42.8183249996343
+      }
+    },
+    {
+      "id": "castrejon-de-la-pena",
+      "name": "Castrejón de la Peña",
+      "kind": "estacion",
+      "adif_code": "05750",
+      "source_id": "adif-dependencias-asuncion-aranguren",
+      "position": {
+        "lon": -4.60200000049054,
+        "lat": 42.8121111115835
+      }
+    },
+    {
+      "id": "vado-cervera",
+      "name": "Vado-Cervera",
+      "kind": "estacion",
+      "adif_code": "05749",
+      "source_id": "adif-dependencias-asuncion-aranguren",
+      "position": {
+        "lon": -4.49435833316654,
+        "lat": 42.8392833335065
+      },
+      "description": "Los trenes de León a Bilbao paran en Vado, al sur de Cervera de Pisuerga."
+    },
+    {
+      "id": "salinas-de-pisuerga",
+      "name": "Salinas de Pisuerga",
+      "kind": "estacion",
+      "adif_code": "05748",
+      "source_id": "adif-dependencias-asuncion-aranguren",
+      "position": {
+        "lon": -4.38606111066982,
+        "lat": 42.8513388888338
+      }
+    },
+    {
+      "id": "cillamayor",
+      "name": "Cillamayor",
+      "kind": "estacion",
+      "adif_code": "05747",
+      "source_id": "adif-dependencias-asuncion-aranguren",
+      "position": {
+        "lon": -4.27906666587427,
+        "lat": 42.8576277780555
+      }
+    },
+    {
+      "id": "mataporquera",
+      "name": "Mataporquera",
+      "kind": "estacion",
+      "position": {
+        "lon": -4.165059,
+        "lat": 42.871206
+      },
+      "shared": true,
+      "rank": "secundario"
+    },
+    {
+      "id": "los-carabeos",
+      "name": "Los Carabeos",
+      "kind": "estacion",
+      "adif_code": "05744",
+      "source_id": "adif-dependencias-asuncion-aranguren",
+      "position": {
+        "lon": -4.07522500081939,
+        "lat": 42.9102555555961
+      }
+    },
+    {
+      "id": "montes-claros",
+      "name": "Montes Claros",
+      "kind": "estacion",
+      "adif_code": "05743",
+      "source_id": "adif-dependencias-asuncion-aranguren",
+      "position": {
+        "lon": -4.04238055630204,
+        "lat": 42.9320805556128
+      }
+    },
+    {
+      "id": "las-rozas-de-valdearroyo",
+      "name": "Las Rozas de Valdearroyo",
+      "kind": "estacion",
+      "adif_code": "05742",
+      "source_id": "adif-dependencias-asuncion-aranguren",
+      "position": {
+        "lon": -4.02982222286479,
+        "lat": 42.9736194441599
+      }
+    },
+    {
+      "id": "llano-valdearroyo",
+      "name": "Llano",
+      "kind": "estacion",
+      "adif_code": "05741",
+      "source_id": "adif-dependencias-asuncion-aranguren",
+      "position": {
+        "lon": -3.98165277800761,
+        "lat": 42.9883944450924
+      }
+    },
+    {
+      "id": "arija",
+      "name": "Arija",
+      "kind": "estacion",
+      "adif_code": "05740",
+      "source_id": "adif-dependencias-asuncion-aranguren",
+      "position": {
+        "lon": -3.94459166728821,
+        "lat": 42.9912083336591
+      },
+      "description": "La vía llega a Arija por la orilla sur del embalse del Ebro y sigue hacia las Merindades."
+    },
+    {
+      "id": "cabanas-de-virtus",
+      "name": "Cabañas de Virtus",
+      "kind": "estacion",
+      "adif_code": "05739",
+      "source_id": "adif-dependencias-asuncion-aranguren",
+      "position": {
+        "lon": -3.85836666622247,
+        "lat": 42.9963916667629
+      }
+    },
+    {
+      "id": "soncillo",
+      "name": "Soncillo",
+      "kind": "estacion",
+      "adif_code": "05738",
+      "source_id": "adif-dependencias-asuncion-aranguren",
+      "position": {
+        "lon": -3.84476944460244,
+        "lat": 43.0058222219522
+      }
+    },
+    {
+      "id": "robredo-ahedo",
+      "name": "Robredo-Ahedo",
+      "kind": "estacion",
+      "adif_code": "05737",
+      "source_id": "adif-dependencias-asuncion-aranguren",
+      "position": {
+        "lon": -3.80931111097382,
+        "lat": 43.0190194441975
+      }
+    },
+    {
+      "id": "dosante-cidad",
+      "name": "Dosante-Cidad",
+      "kind": "estacion",
+      "adif_code": "05736",
+      "source_id": "adif-dependencias-asuncion-aranguren",
+      "position": {
+        "lon": -3.75589166725623,
+        "lat": 43.0112861107735
+      }
+    },
+    {
+      "id": "pedrosa-merindad",
+      "name": "Pedrosa",
+      "kind": "estacion",
+      "adif_code": "05735",
+      "source_id": "adif-dependencias-asuncion-aranguren",
+      "position": {
+        "lon": -3.73784166695613,
+        "lat": 43.0123305556304
+      }
+    },
+    {
+      "id": "sotoscueva",
+      "name": "Sotoscueva",
+      "kind": "estacion",
+      "adif_code": "05734",
+      "source_id": "adif-dependencias-asuncion-aranguren",
+      "position": {
+        "lon": -3.68830833372339,
+        "lat": 43.0452083336546
+      }
+    },
+    {
+      "id": "redondo",
+      "name": "Redondo",
+      "kind": "estacion",
+      "adif_code": "05733",
+      "source_id": "adif-dependencias-asuncion-aranguren",
+      "position": {
+        "lon": -3.61966944451176,
+        "lat": 43.0605555551166
+      }
+    },
+    {
+      "id": "espinosa-de-los-monteros",
+      "name": "Espinosa de los Monteros",
+      "kind": "estacion",
+      "adif_code": "05732",
+      "source_id": "adif-dependencias-asuncion-aranguren",
+      "position": {
+        "lon": -3.53732222161544,
+        "lat": 43.0742888897547
+      },
+      "description": "Desde Espinosa de los Monteros el regional sigue hacia Bilbao por Quintana de los Prados y Bercedo-Montija."
+    },
+    {
+      "id": "quintana-de-los-prados",
+      "name": "Quintana de los Prados",
+      "kind": "estacion",
+      "adif_code": "05731",
+      "source_id": "adif-dependencias-asuncion-aranguren",
+      "position": {
+        "lon": -3.51132500030691,
+        "lat": 43.0799722226449
+      }
+    },
+    {
+      "id": "bercedo-montija",
+      "name": "Bercedo-Montija",
+      "kind": "estacion",
+      "adif_code": "05730",
+      "source_id": "adif-dependencias-asuncion-aranguren",
+      "position": {
+        "lon": -3.45724166693256,
+        "lat": 43.0884555548523
+      }
+    },
+    {
+      "id": "cadagua",
+      "name": "Cadagua",
+      "kind": "estacion",
+      "adif_code": "05727",
+      "source_id": "adif-dependencias-asuncion-aranguren",
+      "position": {
+        "lon": -3.34744166635014,
+        "lat": 43.068000000691
+      }
+    },
+    {
+      "id": "mercadillo-villasana",
+      "name": "Mercadillo-Villasana",
+      "kind": "estacion",
+      "adif_code": "05724",
+      "source_id": "adif-dependencias-asuncion-aranguren",
+      "position": {
+        "lon": -3.26287777808551,
+        "lat": 43.1055138884475
+      }
+    },
+    {
+      "id": "ungo-nava",
+      "name": "Ungo-Nava",
+      "kind": "estacion",
+      "adif_code": "05722",
+      "source_id": "adif-dependencias-asuncion-aranguren",
+      "position": {
+        "lon": -3.26624722207892,
+        "lat": 43.1515999998706
+      }
+    },
+    {
+      "id": "arla-berron",
+      "name": "Arla-Berrón",
+      "kind": "estacion",
+      "adif_code": "05721",
+      "source_id": "adif-dependencias-asuncion-aranguren",
+      "position": {
+        "lon": -3.22774722204464,
+        "lat": 43.1666583333959
+      }
+    },
+    {
+      "id": "la-calzada-balmaseda",
+      "name": "La Calzada",
+      "kind": "referencia",
+      "rank": "secundario",
+      "source_id": "adif-dependencias-asuncion-aranguren",
+      "position": {
+        "lon": -3.19750833424193,
+        "lat": 43.1899916660988
+      },
+      "description": "La catenaria llega desde Bilbao hasta La Calzada. El regional pasa sin parar y sigue hacia León por una vía sin electrificar."
+    },
+    {
+      "id": "balmaseda",
+      "name": "Balmaseda",
+      "kind": "estacion",
+      "adif_code": "05483",
+      "source_id": "adif-dependencias-asuncion-aranguren",
+      "position": {
+        "lon": -3.18996944412598,
+        "lat": 43.1964416673733
+      },
+      "description": "El tren sigue el valle del Cadagua por Zalla y Aranguren. En Aranguren se une a la vía de Santander."
+    },
+    {
+      "id": "la-herrera-zalla",
+      "name": "La Herrera",
+      "kind": "estacion",
+      "adif_code": "05481",
+      "source_id": "adif-dependencias-asuncion-aranguren",
+      "position": {
+        "lon": -3.17050833278894,
+        "lat": 43.2033166663994
+      }
+    },
+    {
+      "id": "ibarra",
+      "name": "Ibarra",
+      "kind": "estacion",
+      "adif_code": "05479",
+      "source_id": "adif-dependencias-asuncion-aranguren",
+      "position": {
+        "lon": -3.14507777729185,
+        "lat": 43.2036500002821
+      }
+    },
+    {
+      "id": "colegio-zalla",
+      "name": "Colegio",
+      "kind": "estacion",
+      "adif_code": "05477",
+      "source_id": "adif-dependencias-asuncion-aranguren",
+      "position": {
+        "lon": -3.13868055483635,
+        "lat": 43.2108527777324
+      }
+    },
+    {
+      "id": "zalla",
+      "name": "Zalla",
+      "kind": "estacion",
+      "adif_code": "05475",
+      "source_id": "adif-dependencias-asuncion-aranguren",
+      "position": {
+        "lon": -3.13315555564302,
+        "lat": 43.2128666661799
+      }
+    },
+    {
+      "id": "aranguren-apeadero",
+      "name": "Aranguren Apeadero",
+      "kind": "estacion",
+      "adif_code": "05474",
+      "source_id": "adif-dependencias-asuncion-aranguren",
+      "position": {
+        "lon": -3.1140444441259,
+        "lat": 43.2102944444175
+      },
+      "description": "El apeadero y la estación de Aranguren son dos paradas distintas. La vía de Santander se incorpora en la estación."
+    },
+    {
+      "id": "aranguren",
+      "name": "Aranguren",
+      "kind": "estacion",
+      "position": {
+        "lon": -3.10947777848638,
+        "lat": 43.2104416669384
+      },
+      "shared": true
+    }
+  ],
+  "connections": [],
+  "attribute_sections": [
+    {
+      "attribute": "gauge",
+      "from_node": "la-asuncion-universidad",
+      "to_node": "aranguren",
+      "value": "metrico",
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-18",
+      "note": "Ancho métrico en los once tramos de la línea 790."
+    },
+    {
+      "attribute": "tracks",
+      "from_node": "la-asuncion-universidad",
+      "to_node": "aranguren",
+      "value": 1,
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-18",
+      "note": "Vía única de La Asunción Universidad a Aranguren en los once tramos de Adif."
+    },
+    {
+      "attribute": "electrification",
+      "from_node": "la-asuncion-universidad",
+      "to_node": "la-calzada-balmaseda",
+      "value": "Sin electrificar",
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-18",
+      "note": "La línea carece de electrificación hasta La Calzada."
+    },
+    {
+      "attribute": "electrification",
+      "from_node": "la-calzada-balmaseda",
+      "to_node": "aranguren",
+      "value": "1,5 kV CC",
+      "source_id": "osm-relation-8394573",
+      "checked_on": "2026-12-18",
+      "note": "Catenaria de 1.500 V en corriente continua desde La Calzada hasta Aranguren. La electrificación también figura en los tramos de Adif."
+    },
+    {
+      "attribute": "proteccion_tren",
+      "from_node": "la-asuncion-universidad",
+      "to_node": "aranguren",
+      "value": "asfa",
+      "source_id": "adif-asfa-santander-bilbao",
+      "checked_on": "2026-12-18",
+      "note": "El 29 de junio de 2022 Adif y Renfe confirmaron que el ASFA Digital llegaba a la última línea de Media Distancia de la red de ancho métrico."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "la-asuncion-universidad",
+      "to_node": "cistierna",
+      "value": "bau",
+      "source_id": "adif-bloqueo-leon-guardo",
+      "checked_on": "2026-12-18",
+      "note": "Adif describe el bloqueo automático de vía única hasta Cistierna. La Declaración sobre la Red 2027 da por terminada la sustitución del bloqueo telefónico en este tramo en 2026."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "cistierna",
+      "to_node": "guardo",
+      "value": "blau",
+      "source_id": "adif-bloqueo-leon-guardo",
+      "checked_on": "2026-12-18",
+      "note": "Bloqueo de liberación automática de vía única desde Cistierna hasta Guardo. La Declaración sobre la Red 2027 recoge en servicio la actuación de León a Guardo en 2026."
+    },
+    {
+      "attribute": "mando",
+      "from_node": "la-asuncion-universidad",
+      "to_node": "guardo",
+      "value": "ctc",
+      "source_id": "adif-bloqueo-leon-guardo",
+      "checked_on": "2026-12-18",
+      "note": "Control de tráfico centralizado entre La Asunción Universidad y Guardo tras la sustitución del bloqueo telefónico."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "guardo",
+      "to_node": "balmaseda",
+      "value": "bt",
+      "source_id": "adif-790-actuaciones-2027",
+      "checked_on": "2026-12-18",
+      "note": "Adif indica que en 2026 sigue en obras la sustitución del bloqueo telefónico de Guardo a Arija y de Arija a Balmaseda."
+    },
+    {
+      "attribute": "mando",
+      "from_node": "guardo",
+      "to_node": "balmaseda",
+      "value": "sin_ctc",
+      "source_id": "adif-790-actuaciones-2027",
+      "checked_on": "2026-12-18",
+      "note": "La extensión del control centralizado entre Guardo y Balmaseda figura en obras en 2026."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "balmaseda",
+      "to_node": "aranguren",
+      "value": "sin_dato_publicado",
+      "source_id": "adif-mapa-7-ancho-metrico",
+      "checked_on": "2026-12-18",
+      "note": "No se ha confirmado el sistema de bloqueo entre Balmaseda y Aranguren."
+    },
+    {
+      "attribute": "mando",
+      "from_node": "balmaseda",
+      "to_node": "aranguren",
+      "value": "sin_dato_publicado",
+      "source_id": "adif-mapa-7-ancho-metrico",
+      "checked_on": "2026-12-18",
+      "note": "No se ha podido confirmar el mando de este tramo."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "la-espina",
+      "to_node": "guardo-apeadero",
+      "value": 40,
+      "source_id": "osm-relation-8394573",
+      "checked_on": "2026-12-18",
+      "note": "Máxima de 40 km/h entre las vías con límite indicado en cada tramo de la relación 8394573. No hay límites publicados en toda la longitud."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "guardo-apeadero",
+      "to_node": "cillamayor",
+      "value": 70,
+      "source_id": "osm-relation-8394573",
+      "checked_on": "2026-12-18",
+      "note": "Máxima de 70 km/h entre las vías con límite indicado en cada tramo de la relación 8394573. No hay límites publicados en toda la longitud."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "cillamayor",
+      "to_node": "los-carabeos",
+      "value": 60,
+      "source_id": "osm-relation-8394573",
+      "checked_on": "2026-12-18",
+      "note": "Máxima de 60 km/h entre las vías con límite indicado en cada tramo de la relación 8394573. No hay límites publicados en toda la longitud."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "los-carabeos",
+      "to_node": "montes-claros",
+      "value": 50,
+      "source_id": "osm-relation-8394573",
+      "checked_on": "2026-12-18",
+      "note": "Máxima de 50 km/h entre las vías con límite indicado en cada tramo de la relación 8394573. No hay límites publicados en toda la longitud."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "montes-claros",
+      "to_node": "cabanas-de-virtus",
+      "value": 70,
+      "source_id": "osm-relation-8394573",
+      "checked_on": "2026-12-18",
+      "note": "Máxima de 70 km/h entre las vías con límite indicado en cada tramo de la relación 8394573. No hay límites publicados en toda la longitud."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "cabanas-de-virtus",
+      "to_node": "espinosa-de-los-monteros",
+      "value": 50,
+      "source_id": "osm-relation-8394573",
+      "checked_on": "2026-12-18",
+      "note": "Máxima de 50 km/h entre las vías con límite indicado en cada tramo de la relación 8394573. No hay límites publicados en toda la longitud."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "espinosa-de-los-monteros",
+      "to_node": "bercedo-montija",
+      "value": 60,
+      "source_id": "osm-relation-8394573",
+      "checked_on": "2026-12-18",
+      "note": "Máxima de 60 km/h entre las vías con límite indicado en cada tramo de la relación 8394573. No hay límites publicados en toda la longitud."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "bercedo-montija",
+      "to_node": "balmaseda",
+      "value": 50,
+      "source_id": "osm-relation-8394573",
+      "checked_on": "2026-12-18",
+      "note": "Máxima de 50 km/h entre las vías con límite indicado en cada tramo de la relación 8394573. No hay límites publicados en toda la longitud."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "ibarra",
+      "to_node": "colegio-zalla",
+      "value": 80,
+      "source_id": "osm-relation-8394573",
+      "checked_on": "2026-12-18",
+      "note": "Máxima de 80 km/h entre las vías con límite indicado en cada tramo de la relación 8394573. No hay límites publicados en toda la longitud."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "colegio-zalla",
+      "to_node": "aranguren-apeadero",
+      "value": 70,
+      "source_id": "osm-relation-8394573",
+      "checked_on": "2026-12-18",
+      "note": "Máxima de 70 km/h entre las vías con límite indicado en cada tramo de la relación 8394573. No hay límites publicados en toda la longitud."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "aranguren-apeadero",
+      "to_node": "aranguren",
+      "value": 80,
+      "source_id": "osm-relation-8394573",
+      "checked_on": "2026-12-18",
+      "note": "Máxima de 80 km/h entre las vías con límite indicado en cada tramo de la relación 8394573. No hay límites publicados en toda la longitud."
+    }
+  ],
+  "corridor_filter": {
+    "description": "Los regionales entre La Asunción Universidad y Bilbao La Concordia por Cistierna, Mataporquera y Balmaseda.",
+    "min_node_stops": 2
+  },
+  "stop_mappings": {
+    "05803": {
+      "node": "la-asuncion-universidad"
+    },
+    "05776": {
+      "node": "san-feliz"
+    },
+    "05770": {
+      "node": "matallana"
+    },
+    "05767": {
+      "node": "la-vecilla"
+    },
+    "05766": {
+      "node": "bonar"
+    },
+    "05763": {
+      "node": "la-ercina"
+    },
+    "05761": {
+      "node": "cistierna"
+    },
+    "05790": {
+      "node": "sorriba"
+    },
+    "05760": {
+      "node": "valle-de-las-casas"
+    },
+    "05755": {
+      "node": "la-llama-de-la-guzpena"
+    },
+    "05759": {
+      "node": "prado-de-la-guzpena"
+    },
+    "05799": {
+      "node": "cerezal-de-la-guzpena"
+    },
+    "05758": {
+      "node": "puente-almuhey"
+    },
+    "05757": {
+      "node": "valcuende"
+    },
+    "05756": {
+      "node": "la-espina"
+    },
+    "05754": {
+      "node": "guardo"
+    },
+    "05753": {
+      "node": "guardo-apeadero"
+    },
+    "05752": {
+      "node": "santibanez-de-la-pena"
+    },
+    "05751": {
+      "node": "villaverde-tarilonte"
+    },
+    "05750": {
+      "node": "castrejon-de-la-pena"
+    },
+    "05749": {
+      "node": "vado-cervera"
+    },
+    "05748": {
+      "node": "salinas-de-pisuerga"
+    },
+    "05747": {
+      "node": "cillamayor"
+    },
+    "14200": {
+      "node": "mataporquera"
+    },
+    "05744": {
+      "node": "los-carabeos"
+    },
+    "05743": {
+      "node": "montes-claros"
+    },
+    "05742": {
+      "node": "las-rozas-de-valdearroyo"
+    },
+    "05741": {
+      "node": "llano-valdearroyo"
+    },
+    "05740": {
+      "node": "arija"
+    },
+    "05739": {
+      "node": "cabanas-de-virtus"
+    },
+    "05738": {
+      "node": "soncillo"
+    },
+    "05737": {
+      "node": "robredo-ahedo"
+    },
+    "05736": {
+      "node": "dosante-cidad"
+    },
+    "05735": {
+      "node": "pedrosa-merindad"
+    },
+    "05734": {
+      "node": "sotoscueva"
+    },
+    "05733": {
+      "node": "redondo"
+    },
+    "05732": {
+      "node": "espinosa-de-los-monteros"
+    },
+    "05731": {
+      "node": "quintana-de-los-prados"
+    },
+    "05730": {
+      "node": "bercedo-montija"
+    },
+    "05727": {
+      "node": "cadagua"
+    },
+    "05724": {
+      "node": "mercadillo-villasana"
+    },
+    "05722": {
+      "node": "ungo-nava"
+    },
+    "05721": {
+      "node": "arla-berron"
+    },
+    "05483": {
+      "node": "balmaseda"
+    },
+    "05481": {
+      "node": "la-herrera-zalla"
+    },
+    "05479": {
+      "node": "ibarra"
+    },
+    "05477": {
+      "node": "colegio-zalla"
+    },
+    "05475": {
+      "node": "zalla"
+    },
+    "05474": {
+      "node": "aranguren-apeadero"
+    },
+    "05473": {
+      "node": "aranguren"
+    },
+    "05451": {
+      "exits": [
+        "aranguren"
+      ]
+    },
+    "05455": {
+      "exits": [
+        "aranguren"
+      ]
+    },
+    "05457": {
+      "exits": [
+        "aranguren"
+      ]
+    },
+    "05459": {
+      "exits": [
+        "aranguren"
+      ]
+    },
+    "05460": {
+      "exits": [
+        "aranguren"
+      ]
+    },
+    "05461": {
+      "exits": [
+        "aranguren"
+      ]
+    },
+    "05463": {
+      "exits": [
+        "aranguren"
+      ]
+    },
+    "05465": {
+      "exits": [
+        "aranguren"
+      ]
+    },
+    "05467": {
+      "exits": [
+        "aranguren"
+      ]
+    },
+    "05469": {
+      "exits": [
+        "aranguren"
+      ]
+    },
+    "05470": {
+      "exits": [
+        "aranguren"
+      ]
+    },
+    "05471": {
+      "exits": [
+        "aranguren"
+      ]
+    },
+    "13206": {
+      "exits": [
+        "aranguren"
+      ]
+    }
+  }
+}
