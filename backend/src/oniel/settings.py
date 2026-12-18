@@ -135,6 +135,7 @@ class Settings(BaseSettings):
         "conv-ourense-santiago",
         "medina-zamora-sanabria",
         "caceres-valencia-de-alcantara",
+        "merida-zafra-los-rosales",
     ]
 
 

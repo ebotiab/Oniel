@@ -1,0 +1,365 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": 20230,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -6.34307284956129,
+          38.9213910993284
+        ]
+      },
+      "properties": {
+        "FID": 20230,
+        "NOMBRE": "MERIDA",
+        "COD_DEPEND": "37500",
+        "COD_TRAMO": "045200120",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "60830",
+        "CODIGO_POS": "6800",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4313368.9907,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20684,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -6.38295568925206,
+          38.8868942041712
+        ]
+      },
+      "properties": {
+        "FID": 20684,
+        "NOMBRE": "CALAMONTE",
+        "COD_DEPEND": "40002",
+        "COD_TRAMO": "045160010",
+        "COD_TIPO_D": "A",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "60251",
+        "CODIGO_POS": "6810",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4309667.1617,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20687,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -6.39978803521779,
+          38.6846478979947
+        ]
+      },
+      "properties": {
+        "FID": 20687,
+        "NOMBRE": "ALMENDRALEJO",
+        "COD_DEPEND": "40004",
+        "COD_TRAMO": "045160010",
+        "COD_TIPO_D": "A",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "60114",
+        "CODIGO_POS": "6200",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4287270.254,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20690,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -6.35207825254244,
+          38.5644769775985
+        ]
+      },
+      "properties": {
+        "FID": 20690,
+        "NOMBRE": "VILLAFRANCA DE LOS BARROS",
+        "COD_DEPEND": "40005",
+        "COD_TRAMO": "045160010",
+        "COD_TIPO_D": "A",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "61494",
+        "CODIGO_POS": "6220",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4273777.4826,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20693,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -6.36165570143099,
+          38.4496014573187
+        ]
+      },
+      "properties": {
+        "FID": 20693,
+        "NOMBRE": "LOS SANTOS DE MAIMONA",
+        "COD_DEPEND": "40006",
+        "COD_TRAMO": "045160010",
+        "COD_TIPO_D": "A",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "61226",
+        "CODIGO_POS": "6230",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4261056.2514,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 21212,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -6.40975451205202,
+          38.4245746060027
+        ]
+      },
+      "properties": {
+        "FID": 21212,
+        "NOMBRE": "ZAFRA FERIA (APD)",
+        "COD_DEPEND": "40008",
+        "COD_TRAMO": "045160010",
+        "COD_TIPO_D": "D",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "61588",
+        "CODIGO_POS": "6300",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4258432.5988,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 18789,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -6.40542913256598,
+          38.4138726653217
+        ]
+      },
+      "properties": {
+        "FID": 18789,
+        "NOMBRE": "ZAFRA",
+        "COD_DEPEND": "40100",
+        "COD_TRAMO": "045160010",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "61588",
+        "CODIGO_POS": "6300",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4257230.6522,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20423,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -6.00980158314342,
+          38.2376630101653
+        ]
+      },
+      "properties": {
+        "FID": 20423,
+        "NOMBRE": "LLERENA",
+        "COD_DEPEND": "40105",
+        "COD_TRAMO": "045160020",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "60747",
+        "CODIGO_POS": "6900",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4236469.3252,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20424,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.90053485073336,
+          38.1635428735927
+        ]
+      },
+      "properties": {
+        "FID": 20424,
+        "NOMBRE": "FUENTE DEL ARCO (APD)",
+        "COD_DEPEND": "40107",
+        "COD_TRAMO": "045160030",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "60536",
+        "CODIGO_POS": "6980",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4227937.1392,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20341,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.80347146736119,
+          38.0902596498712
+        ]
+      },
+      "properties": {
+        "FID": 20341,
+        "NOMBRE": "GUADALCANAL",
+        "COD_DEPEND": "40108",
+        "COD_TRAMO": "045160040",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "410482",
+        "CODIGO_POS": "41390",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4219541.8787,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19201,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.70440523649654,
+          37.932786360772
+        ]
+      },
+      "properties": {
+        "FID": 19201,
+        "NOMBRE": "CAZALLA-CONSTANTINA",
+        "COD_DEPEND": "40113",
+        "COD_TRAMO": "045160040",
+        "COD_TIPO_D": "A",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "410331",
+        "CODIGO_POS": "41450",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4201807.2546,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20425,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.76242971971498,
+          37.8373131460297
+        ]
+      },
+      "properties": {
+        "FID": 20425,
+        "NOMBRE": "PEDROSO",
+        "COD_DEPEND": "40115",
+        "COD_TRAMO": "045160050",
+        "COD_TIPO_D": "A",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "410732",
+        "CODIGO_POS": "41360",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4191361.1548,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20426,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.71217508311236,
+          37.6616364961306
+        ]
+      },
+      "properties": {
+        "FID": 20426,
+        "NOMBRE": "VILLANUEVA DEL RIO-MINAS",
+        "COD_DEPEND": "40119",
+        "COD_TRAMO": "045160060",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "410994",
+        "CODIGO_POS": "41350",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4171735.0534,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19640,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.73138801990445,
+          37.6103403296944
+        ]
+      },
+      "properties": {
+        "FID": 19640,
+        "NOMBRE": "TOCINA (APD)",
+        "COD_DEPEND": "40122",
+        "COD_TRAMO": "045160070",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "410922",
+        "CODIGO_POS": "41340",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4166091.5672,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 18685,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.72521561494362,
+          37.589846688529
+        ]
+      },
+      "properties": {
+        "FID": 18685,
+        "NOMBRE": "LOS ROSALES",
+        "COD_DEPEND": "50700",
+        "COD_TRAMO": "044000190",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "410922",
+        "CODIGO_POS": "41330",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4163801.3989,
+        "V_DESDE": 1
+      }
+    }
+  ]
+}

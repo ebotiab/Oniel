@@ -53,7 +53,7 @@
   "nodes": [
     {"id": "bif-granja-las-encinas", "name": "Bifurcación Granja-Las Encinas", "kind": "bifurcacion", "shared": true, "position": {"lon": -6.417012, "lat": 38.9439081}},
     {"id": "aljucen", "name": "Aljucén", "kind": "bifurcacion", "rank": "secundario", "position": {"lon": -6.4041086, "lat": 38.9356355}, "description": "Punto en el que el enlace que baja de la línea de alta velocidad se une a la línea convencional de Ciudad Real a Badajoz, junto a la estación de Aljucén, que no tiene servicio de viajeros. Hacia el oeste, esa línea sigue a La Garrovilla y Badajoz."},
-    {"id": "merida", "name": "Mérida", "kind": "estacion", "adif_code": "37500", "position": {"lon": -6.3430521, "lat": 38.9215856}, "description": "La estación de Mérida. No está sobre la línea nueva: los trenes de Cáceres y de Badajoz entran por Aljucén y salen por donde han venido. De aquí salen también las líneas de Zafra y Sevilla y de Ciudad Real, que no están cargadas."}
+    {"id": "merida", "name": "Mérida", "kind": "estacion", "adif_code": "37500", "position": {"lon": -6.3430521, "lat": 38.9215856}, "description": "Los trenes de Cáceres y Badajoz entran en Mérida por Aljucén y salen por donde han venido. Para ir a Zafra hay que cruzar el Guadiana por la vía de Calamonte. Hacia el este sale la línea de Ciudad Real."}
   ],
   "attribute_sections": [
     {"attribute": "proteccion_tren", "from_node": "bif-granja-las-encinas", "to_node": "merida", "value": "asfa", "source_id": "adif-declaracion-red-2026-mapas", "checked_on": "2026-11-13", "note": "Mapa 4: cuadrado de «ASFA - Convencional» y triángulo de GSM-R junto a Mérida."},
@@ -69,9 +69,7 @@
       "note": "Vías principales del recorrido representado, contrastadas en el mapa 3 de la Declaración sobre la Red 2026; las excepciones y los trechos inferiores a la resolución de nodos se documentan en docs/datos.md."
     }
   ],
-  "connections": [
-    {"id": "merida-zafra-sevilla", "node_id": "merida", "name": "Línea convencional Mérida – Zafra – Sevilla", "towards": "Almendralejo, Zafra y Sevilla", "official_name": "Línea Mérida – Los Rosales", "status": "no_cargada", "sketch": [[-6.3430521, 38.9215856], [-6.3644, 38.9173], [-6.383, 38.8869], [-6.3998, 38.6847], [-6.352, 38.5644], [-6.4051, 38.4136]]}
-  ],
+  "connections": [],
   "stop_mappings": {
     "37500": {"node": "merida"},
     "35400": {"exits": ["bif-granja-las-encinas"], "via": {"line": "lav-plasencia-badajoz", "node": "bif-granja-las-encinas"}},
