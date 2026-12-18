@@ -38,9 +38,19 @@ class RegionalPortbou(unittest.TestCase):
         )
 
     def test_la_vuelta_no_se_duplica(self):
-        self.comprobar(self.regional, self.national, (16,), 95, 20, 29, 165)
+        self.comprobar(self.regional, self.national, (16,), 99, 20, 29, 169, (13, 14, 16))
 
-    def comprobar(self, regional, oferta, dias_solo_regional, iguales, portbou, cerbere, vueltas):
+    def comprobar(
+        self,
+        regional,
+        oferta,
+        dias_solo_regional,
+        iguales,
+        portbou,
+        cerbere,
+        vueltas,
+        sin_cruce=(13, 14),
+    ):
         observations = Counter()
         new = list(comparar(regional, oferta, observations))
         self.assertEqual(
@@ -49,7 +59,7 @@ class RegionalPortbou(unittest.TestCase):
                 "15900 con ida solo en el regional hasta Cerbère": len(dias_solo_regional),
                 "15904 tiene distinta hora en 79315": portbou,
                 "15916 tiene distinta hora en 79315": portbou,
-                "15918 termina en Portbou en un solo horario": 2,
+                "15918 termina en Portbou en un solo horario": len(sin_cruce),
                 "15918 tiene distinta hora en 79316": cerbere,
                 "R11 con ambas ofertas de ida y tiempos iguales": iguales,
                 "vuelta de la R11 comprobada por las dos paradas, los permisos y las horas": vueltas,
@@ -62,7 +72,7 @@ class RegionalPortbou(unittest.TestCase):
         )
         self.assertEqual(
             {day for t in new if t.number == "15918" for day in t.dates},
-            {date(2027, 1, 13), date(2027, 1, 14)},
+            {date(2027, 1, d) for d in sin_cruce},
         )
         for trip in new:
             if trip.number == "15900":

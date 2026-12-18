@@ -27,10 +27,10 @@ class Ordinario(TestCase):
         )
 
     def test_mismo_servicio_sin_extender_las_fechas(self):
-        self.assertEqual(len(FECHAS), 25)
-        self.assertEqual(sum(1 for d, n in self.casos if d in FECHAS and n in COMPLETOS), 550)
+        self.assertEqual(len(FECHAS), 26)
+        self.assertEqual(sum(1 for d, n in self.casos if d in FECHAS and n in COMPLETOS), 572)
         self.assertEqual(
-            self.issues["18098, continuación del 18096 con salida de Vilanova a las 23:02"], 25
+            self.issues["18098, continuación del 18096 con salida de Vilanova a las 23:02"], 26
         )
         self.assertFalse(
             any(
@@ -38,8 +38,8 @@ class Ordinario(TestCase):
                 for t in resto(self.regionales)
             )
         )
-        self.assertEqual(max(FECHAS), date(2027, 1, 15))
-        for dia in FECHAS | {date(2027, 1, 16), date(2027, 1, 24)}:
+        self.assertEqual(max(FECHAS), date(2027, 1, 16))
+        for dia in FECHAS | {date(2027, 1, 17), date(2027, 1, 24)}:
             t = self.casos[dia, "18096"]
             self.assertEqual(t.sequence.count("65402"), 2 if dia in FECHAS else 1)
             c = t.calls[t.sequence.index("71700")]

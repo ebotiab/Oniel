@@ -87,16 +87,16 @@
     "sha256": "b9880e9b8b42950d02e0c6a3a931ba24a1eb49cf46578d5edfc48ee1690c803d"
   },
   "rodalies": {
-    "archivo": "originales/rodalies_2026-12-17.zip",
+    "archivo": "originales/rodalies_2026-12-18.zip",
     "autor": "Renfe Viajeros",
     "ficha": "https://data.renfe.com/dataset/horarios-cercanias",
     "licencia": "CC BY 4.0",
     "condiciones": "https://creativecommons.org/licenses/by/4.0/",
     "origen": "https://ssl.renfe.com/ftransit/Fichero_CER_FOMENTO/fomento_transit.zip",
-    "consulta": "2026-12-17T11:09:02+01:00",
-    "original_sha256": "0dcc28d135a5116e63db79501881cfca34c21a7b0b226d30e03f9d3de0568303",
-    "sha256": "7fc69065e06bc2691755757b7571228cdd7fec95a0120ebe679f9c5c7961b370",
-    "desde": "2026-12-17"
+    "consulta": "2026-12-18T05:10:02+01:00",
+    "original_sha256": "a3c68e10b67f1ce9b55b3dff6196d25f7bbe0aac11ae308746495c961de9c6cb",
+    "sha256": "900f48a050bcb5bcbf40df970713af0d8274a442d5cc564ebbe16d44d0919711",
+    "desde": "2026-12-18"
   },
   "sncf": {
     "archivo": "originales/sncf_2026-12-17.zip",
@@ -3924,5 +3924,17 @@
     "sha256_descarga": "e3d8d066b9c2cab4afb6a998f4d60724fa30a082ed53559568b2d28415dd0f6f",
     "sha256": "e3d8d066b9c2cab4afb6a998f4d60724fa30a082ed53559568b2d28415dd0f6f",
     "archivo": "originales/osm-variantes-atlantico_2026-11-18.json.gz"
+  },
+  "rodalies-20261217": {
+    "archivo": "originales/rodalies_2026-12-17.zip",
+    "autor": "Renfe Viajeros",
+    "ficha": "https://data.renfe.com/dataset/horarios-cercanias",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://ssl.renfe.com/ftransit/Fichero_CER_FOMENTO/fomento_transit.zip",
+    "consulta": "2026-12-17T11:09:02+01:00",
+    "original_sha256": "0dcc28d135a5116e63db79501881cfca34c21a7b0b226d30e03f9d3de0568303",
+    "sha256": "7fc69065e06bc2691755757b7571228cdd7fec95a0120ebe679f9c5c7961b370",
+    "desde": "2026-12-17"
   }
 }

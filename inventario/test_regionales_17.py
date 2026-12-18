@@ -17,7 +17,7 @@ class RegionalesDiciembre(TestCase):
         feeds = json.loads((ROOT / "fuentes.json").read_text())
         old, new = (
             read_trains("rodalies", ROOT / feeds[key]["archivo"])
-            for key in ("rodalies-20261216", "rodalies")
+            for key in ("rodalies-20261216", "rodalies-20261217")
         )
         self.assertEqual(old[2], new[2])
         self.assertEqual(
