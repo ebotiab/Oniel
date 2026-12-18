@@ -171,7 +171,8 @@ test.describe('Tramos sin otro camino', () => {
     // Ambos tramos de este ramal siguen sin desvío aunque Mérida tenga otra salida.
     const ramal = page.getByTestId('sin-camino-linea-ramal-merida')
     await expect(ramal).toContainText('Aljucén – Mérida')
-    await expect(ramal).toContainText('Toda la línea, 2 tramos')
+    await expect(ramal).toContainText('1 de sus 2 tramos')
+    await expect(page.getByTestId('sin-camino-linea-caceres-valencia-de-alcantara')).toContainText('Toda la línea, 4 tramos')
     await expect(page.getByTestId('sin-camino-linea-lav-madrid-sevilla')).toHaveCount(0)
     // una línea con otro camino en todos sus tramos no figura (por ejemplo, la de Alcázar de San Juan a Albacete): la lista tiene solo los renglones de arriba
     await expect(vista).toContainText(`Trenes del ${fechaReferencia}`)
@@ -189,16 +190,17 @@ test.describe('Tramos sin otro camino', () => {
     const otros = page.getByTestId('lista-con-alternativa').locator('li')
     await expect(otros).toHaveCount(con)
     // Entre Los Gavilanes y Torrejón pasan también los de Levante que entran en Atocha por la 010.
+    // El grupo más numeroso de los dos tramos llega a Sevilla y podría pasar por Palma del Río.
     const gavilanes = otros.first()
     await expect(gavilanes).toContainText('Bifurcación Los Gavilanes – Bifurcación Torrejón de Velasco')
     await expect(gavilanes).toContainText('154 trenes')
     await expect(gavilanes).toContainText('30 sin él')
-    await expect(gavilanes).toContainText('+90 km · +1 h 8 min')
+    await expect(gavilanes).toContainText('+100 km · +2 h 4 min')
     // Los Avant de Toledo siguen hasta La Sagra. Desde Yeles el recuento incluye los que evitan Madrid.
     const yeles = otros.filter({ hasText: 'Bifurcación Yeles – Bifurcación La Sagra' })
     await expect(yeles).toContainText('148 trenes')
     await expect(yeles).toContainText('30 sin él')
-    await expect(yeles).toContainText('+90 km · +1 h 8 min')
+    await expect(yeles).toContainText('+100 km · +2 h 4 min')
     // Los trenes largos pueden rodear el corte por Palma del Río.
     const cordoba = otros.filter({ hasText: 'Córdoba – Bifurcación Málaga-Alta Velocidad' })
     await expect(cordoba).toContainText('118 trenes')
@@ -213,20 +215,31 @@ test.describe('Tramos sin otro camino', () => {
     await expect(page.getByTestId('detalle-tramo')).toBeVisible()
   })
 
-  test('al abrir una línea salen sus tramos en orden y se puede simular un cierre', async ({ page }) => {
+  test('los tramos sin otro camino aparecen en el orden de la línea', async ({ page }) => {
+    await page.goto('/sin-otro-camino')
+    const linea = page.getByTestId('sin-camino-linea-caceres-valencia-de-alcantara')
+    await linea.locator('button[aria-expanded]').click()
+    const tramos = linea.locator('ol > li')
+    await expect(tramos).toHaveCount(4)
+    await expect(tramos.nth(0)).toContainText('Cáceres –')
+    await expect(tramos.nth(1)).toContainText('– Arroyo de Malpartida')
+    await expect(tramos.nth(2)).toContainText('Arroyo de Malpartida – San Vicente de Alcántara')
+    await expect(tramos.nth(3)).toContainText('San Vicente de Alcántara – Valencia de Alcántara')
+  })
+
+  test('el ramal de Mérida enseña el tramo sin alternativa y permite simular su cierre', async ({ page }) => {
     await page.goto('/sin-otro-camino')
     const linea = page.getByTestId('sin-camino-linea-ramal-merida')
     const boton = linea.getByRole('button', { name: /Aljucén – Mérida/ }).and(linea.locator('[aria-expanded]'))
     await expect(boton).toHaveAttribute('aria-expanded', 'false')
     await boton.click()
     await expect(boton).toHaveAttribute('aria-expanded', 'true')
-    // en el orden en que se recorre la línea, no por trenes
+    // Dos trenes pueden esquivar el tramo de Aljucén a Mérida por la 520.
     const tramos = linea.locator('ol > li')
-    await expect(tramos).toHaveCount(2)
+    await expect(tramos).toHaveCount(1)
     await expect(tramos.nth(0)).toContainText('Bifurcación Granja-Las Encinas – Aljucén')
     await expect(tramos.nth(0)).toContainText('14 trenes')
-    await expect(tramos.nth(1)).toContainText('Aljucén – Mérida')
-    await expect(tramos.nth(1)).toContainText('22 trenes')
+    await expect(page.getByTestId('tramo-ramal-merida:aljucen:merida')).toHaveCount(0)
     // al elegir un tramo se pinta en azul en el mapa y se despliega en el sitio
     const tramo = page.getByTestId('tramo-ramal-merida:bif-granja-las-encinas:aljucen')
     await tramo.click()

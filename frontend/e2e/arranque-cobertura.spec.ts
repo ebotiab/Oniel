@@ -32,7 +32,7 @@ test.describe('Arranque sin esperar a la cobertura', () => {
           const lupa = page.getByTestId('buscador-abrir')
           if (await lupa.isVisible()) await lupa.click()
           await page.getByRole('combobox', { name: 'Buscar una estación o una línea' }).fill('Puertollano')
-          await page.getByRole('option', { name: /Puertollano/ }).click()
+          await page.getByRole('option', { name: /^Puertollano Estación/ }).click()
         }
         await expect(page.getByRole('heading', { name: 'Puertollano', exact: true })).toBeVisible({ timeout: 5_000 })
         await expect(page.getByTestId('detalle-nodo')).toContainText('Tramos que salen de aquí')

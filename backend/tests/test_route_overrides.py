@@ -902,6 +902,7 @@ def test_validate_reports_the_rules_and_no_problems() -> None:
         "merida-zafra-los-rosales.json": {"madrid-zafra": 17, "regionales-de-zafra-a-huelva": 6},
         "zafra-huelva.json": {},
         "cordoba-sevilla-convencional.json": {"regionales-entre-los-rosales-y-sevilla": 24},
+        "ciudad-real-puertollano-merida.json": {},
         "enlace-cambiador-burgos.json": {
             "cambiador-burgos-valladolid": 93,
             "cambiador-burgos-palencia": 6,

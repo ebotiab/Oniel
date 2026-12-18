@@ -15622,6 +15622,30 @@
       "retrieved_on": "2026-12-18",
       "coverage": "Paradas y horarios de Palma del Río a Córdoba, en ambos sentidos. El cuadro distingue los trenes que proceden de Cádiz o Sevilla y los que continúan hacia ellas.",
       "notes": "Los billetes 38015, 38030, 38031, 38032, 38103 y 38120 para el tramo de Palma del Río se venden también en regionales de Cádiz. Se comprueban las paradas de Posadas y los dos extremos con las horas del GTFS en cada fecha. Las ofertas con enlace por carretera se cotejan aparte. En las ediciones de noviembre se conserva la oferta del 38015 desde el 13 de diciembre, para la que no aparece el 13015."
+    },
+    {
+      "id": "adif-dependencias-puertollano",
+      "name": "Dependencias de la 520 entre Ciudad Real y Mérida",
+      "publisher": "© Administrador de infraestructuras ferroviarias",
+      "license": "© Administrador de infraestructuras ferroviarias. Cualquier uso con la mención de autoría indicada en la ficha",
+      "license_url": "https://www.arcgis.com/home/item.html?id=b181bd5b69bb40aca11892a6361c39f5",
+      "url": "https://www.arcgis.com/home/item.html?id=b181bd5b69bb40aca11892a6361c39f5",
+      "retrieved_on": "2026-12-16",
+      "coverage": "Estaciones, apeaderos y bifurcaciones de Ciudad Real, el valle de Alcudia y las vegas del Guadiana.",
+      "notes": "Extracto de la edición V68. En Puertollano la dependencia en explotación es la 37700. La ficha 37300 está fuera de servicio, pero Renfe sigue usando ese código para la parada de viajeros de la estación. En el mapa hay una sola estación de Puertollano.",
+      "file": "raw/adif/dependencias_ciudad_real_merida_2026-12-16.geojson"
+    },
+    {
+      "id": "osm-relation-6759901-ciudad-real-merida",
+      "name": "Ciudad Real a Mérida por Puertollano (relación OSM 6759901)",
+      "publisher": "Colaboradores de OpenStreetMap",
+      "url": "https://www.openstreetmap.org/relation/6759901",
+      "license": "ODbL 1.0",
+      "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "retrieved_on": "2026-12-18",
+      "coverage": "La parte de la línea 520 que une Ciudad Real y Mérida. Se separan las entradas electrificadas de Puertollano y Mérida.",
+      "notes": "Relación 6759901, versión 43, descargada de https://api.openstreetmap.org/api/0.6/relation/6759901/full.json. El tramo entre ambas estaciones coincide con la geometría del original del 10 de noviembre. En las vías 956299154 y 175850190 la catenaria termina en el nodo 1864096018. En las vías 37859107 y 37859106 comienza en el nodo 444095911.",
+      "file": "raw/osm/relation_6759901_ciudad_real_merida_2026-12-18.json"
     }
   ]
 }
