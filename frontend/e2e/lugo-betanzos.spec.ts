@@ -64,6 +64,12 @@ test('el 12692 sigue hacia Ferrol después de medianoche sin duplicar el servici
   await expect(destinos).not.toContainText('Lugo')
   await page.goto('/tramo/betanzos-ferrol:neda:ferrol/cierre/2026-12-19/00:05-00:14')
   const cierre = page.getByTestId('sim-resultado')
+  if (process.env.ONIEL_E2E_STATIC) {
+    const panel = page.getByTestId('panel-simulacion')
+    await expect(panel.getByRole('alert')).toContainText('La simulación necesita el servidor de Oniel')
+    await expect(cierre).toHaveCount(0)
+    return
+  }
   await expect(cierre).toContainText('12692')
   await expect(cierre).not.toContainText('12689')
 })
