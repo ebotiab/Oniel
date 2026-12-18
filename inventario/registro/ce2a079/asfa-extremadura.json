@@ -1,0 +1,174 @@
+{
+  "commit": "ce2a079fd3f6f546dc40156da29332c25c0d18ac",
+  "consultado": "2026-12-18T14:19:38.192Z",
+  "tramos": [
+    {
+      "id": "caceres-valencia-de-alcantara:caceres:fin-catenaria-caceres",
+      "proteccion": {
+        "value": "asfa",
+        "source_id": "adif-declaracion-red-2026-mapas",
+        "checked_on": "2026-12-18"
+      }
+    },
+    {
+      "id": "caceres-valencia-de-alcantara:fin-catenaria-caceres:arroyo-de-malpartida",
+      "proteccion": {
+        "value": "asfa",
+        "source_id": "adif-declaracion-red-2026-mapas",
+        "checked_on": "2026-12-18"
+      }
+    },
+    {
+      "id": "caceres-valencia-de-alcantara:arroyo-de-malpartida:san-vicente-de-alcantara",
+      "proteccion": {
+        "value": "asfa",
+        "source_id": "adif-declaracion-red-2026-mapas",
+        "checked_on": "2026-12-18"
+      }
+    },
+    {
+      "id": "caceres-valencia-de-alcantara:san-vicente-de-alcantara:valencia-de-alcantara",
+      "proteccion": {
+        "value": "asfa",
+        "source_id": "adif-declaracion-red-2026-mapas",
+        "checked_on": "2026-12-18"
+      }
+    },
+    {
+      "id": "merida-zafra-los-rosales:merida:fin-catenaria-merida",
+      "proteccion": {
+        "value": "asfa",
+        "source_id": "adif-declaracion-red-2026-mapas",
+        "checked_on": "2026-12-18"
+      }
+    },
+    {
+      "id": "merida-zafra-los-rosales:fin-catenaria-merida:calamonte",
+      "proteccion": {
+        "value": "asfa",
+        "source_id": "adif-declaracion-red-2026-mapas",
+        "checked_on": "2026-12-18"
+      }
+    },
+    {
+      "id": "merida-zafra-los-rosales:calamonte:almendralejo",
+      "proteccion": {
+        "value": "asfa",
+        "source_id": "adif-declaracion-red-2026-mapas",
+        "checked_on": "2026-12-18"
+      }
+    },
+    {
+      "id": "merida-zafra-los-rosales:almendralejo:villafranca-de-los-barros",
+      "proteccion": {
+        "value": "asfa",
+        "source_id": "adif-declaracion-red-2026-mapas",
+        "checked_on": "2026-12-18"
+      }
+    },
+    {
+      "id": "merida-zafra-los-rosales:villafranca-de-los-barros:los-santos-de-maimona",
+      "proteccion": {
+        "value": "asfa",
+        "source_id": "adif-declaracion-red-2026-mapas",
+        "checked_on": "2026-12-18"
+      }
+    },
+    {
+      "id": "merida-zafra-los-rosales:los-santos-de-maimona:zafra-feria",
+      "proteccion": {
+        "value": "asfa",
+        "source_id": "adif-declaracion-red-2026-mapas",
+        "checked_on": "2026-12-18"
+      }
+    },
+    {
+      "id": "merida-zafra-los-rosales:zafra-feria:zafra",
+      "proteccion": {
+        "value": "asfa",
+        "source_id": "adif-declaracion-red-2026-mapas",
+        "checked_on": "2026-12-18"
+      }
+    },
+    {
+      "id": "merida-zafra-los-rosales:zafra:bif-zafra",
+      "proteccion": {
+        "value": "sin_dato_publicado",
+        "source_id": "adif-declaracion-red-2026-mapas",
+        "checked_on": "2026-12-18"
+      }
+    },
+    {
+      "id": "merida-zafra-los-rosales:bif-zafra:llerena",
+      "proteccion": {
+        "value": "sin_dato_publicado",
+        "source_id": "adif-declaracion-red-2026-mapas",
+        "checked_on": "2026-12-18"
+      }
+    },
+    {
+      "id": "merida-zafra-los-rosales:llerena:fuente-del-arco",
+      "proteccion": {
+        "value": "sin_dato_publicado",
+        "source_id": "adif-declaracion-red-2026-mapas",
+        "checked_on": "2026-12-18"
+      }
+    },
+    {
+      "id": "merida-zafra-los-rosales:fuente-del-arco:guadalcanal",
+      "proteccion": {
+        "value": "sin_dato_publicado",
+        "source_id": "adif-declaracion-red-2026-mapas",
+        "checked_on": "2026-12-18"
+      }
+    },
+    {
+      "id": "merida-zafra-los-rosales:guadalcanal:cazalla-constantina",
+      "proteccion": {
+        "value": "sin_dato_publicado",
+        "source_id": "adif-declaracion-red-2026-mapas",
+        "checked_on": "2026-12-18"
+      }
+    },
+    {
+      "id": "merida-zafra-los-rosales:cazalla-constantina:el-pedroso",
+      "proteccion": {
+        "value": "sin_dato_publicado",
+        "source_id": "adif-declaracion-red-2026-mapas",
+        "checked_on": "2026-12-18"
+      }
+    },
+    {
+      "id": "merida-zafra-los-rosales:el-pedroso:villanueva-del-rio-y-minas",
+      "proteccion": {
+        "value": "sin_dato_publicado",
+        "source_id": "adif-declaracion-red-2026-mapas",
+        "checked_on": "2026-12-18"
+      }
+    },
+    {
+      "id": "merida-zafra-los-rosales:villanueva-del-rio-y-minas:tocina",
+      "proteccion": {
+        "value": "sin_dato_publicado",
+        "source_id": "adif-declaracion-red-2026-mapas",
+        "checked_on": "2026-12-18"
+      }
+    },
+    {
+      "id": "merida-zafra-los-rosales:tocina:los-rosales",
+      "proteccion": {
+        "value": "sin_dato_publicado",
+        "source_id": "adif-declaracion-red-2026-mapas",
+        "checked_on": "2026-12-18"
+      }
+    },
+    {
+      "id": "merida-zafra-los-rosales:los-rosales:aguja-los-rosales",
+      "proteccion": {
+        "value": "sin_dato_publicado",
+        "source_id": "adif-declaracion-red-2026-mapas",
+        "checked_on": "2026-12-18"
+      }
+    }
+  ]
+}

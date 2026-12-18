@@ -1,0 +1,94 @@
+{
+  "commit": "ce2a079fd3f6f546dc40156da29332c25c0d18ac",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-18T15:19:08+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-18T14:19:38.427Z",
+    "fin": "2026-12-18T14:20:12.290Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1354,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/caceres-valencia-de-alcantara:san-vicente-de-alcantara:valencia-de-alcantara",
+        "identificador": "detalle-tramo",
+        "t": 3505,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/merida-zafra-los-rosales:zafra-feria:zafra",
+        "identificador": "detalle-tramo",
+        "t": 1987,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/merida-zafra-los-rosales:zafra:bif-zafra",
+        "identificador": "detalle-tramo",
+        "t": 1914,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 6,
+      "oniel.vercel.app net::ERR_ABORTED": 1
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 15
+  },
+  "movil": {
+    "inicio": "2026-12-18T14:20:12.425Z",
+    "fin": "2026-12-18T14:20:45.322Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1392,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/caceres-valencia-de-alcantara:san-vicente-de-alcantara:valencia-de-alcantara",
+        "identificador": "detalle-tramo",
+        "t": 2371,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/merida-zafra-los-rosales:zafra-feria:zafra",
+        "identificador": "detalle-tramo",
+        "t": 2599,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/merida-zafra-los-rosales:zafra:bif-zafra",
+        "identificador": "detalle-tramo",
+        "t": 1705,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {},
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 20
+  }
+}
