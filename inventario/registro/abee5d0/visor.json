@@ -1,0 +1,253 @@
+{
+  "commit": "abee5d0ac897946a1cfc3dece7b47d4c197974e9",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-18T21:43:49+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-18T20:47:42.300Z",
+    "fin": "2026-12-18T20:48:59.645Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 2396,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/santander-bilbao-concordia",
+        "identificador": "esquema",
+        "t": 1350,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/nodo/santander",
+        "identificador": "nodo-lineas",
+        "t": 2672,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/santander-bilbao-concordia:nueva-montana:valle-real",
+        "identificador": "lista-servicios",
+        "t": 5305,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/santander-bilbao-concordia:orejo:puente-aguero",
+        "identificador": "lista-servicios",
+        "t": 4803,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/santander-bilbao-concordia:gibaja:karrantza",
+        "identificador": "lista-servicios",
+        "t": 3453,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/santander-bilbao-concordia:aranguren:guenes",
+        "identificador": "lista-servicios",
+        "t": 3744,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/santander-bilbao-concordia:ametzola:bilbao-la-concordia",
+        "identificador": "lista-servicios",
+        "t": 4102,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/nodo/valle-real",
+        "identificador": "lista-destinos",
+        "t": 3065,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/santander/bilbao-la-concordia",
+        "identificador": "recorrido",
+        "t": 2922,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/bilbao-la-concordia/santander",
+        "identificador": "recorrido",
+        "t": 2208,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/aranguren/bilbao-la-concordia",
+        "identificador": "recorrido",
+        "t": 1508,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/santander/marron",
+        "identificador": "recorrido",
+        "t": 1773,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/marron/bilbao-la-concordia",
+        "identificador": "recorrido",
+        "t": 1261,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/santander-bilbao-concordia:marron:udalla/cierre/2026-12-24/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 4555,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "tiles.openfreemap.org net::ERR_ABORTED": 43,
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 12,
+      "oniel.vercel.app net::ERR_ABORTED": 2
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 92
+  },
+  "movil": {
+    "inicio": "2026-12-18T20:48:59.743Z",
+    "fin": "2026-12-18T20:50:51.419Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 985,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/santander-bilbao-concordia",
+        "identificador": "esquema",
+        "t": 3318,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/nodo/santander",
+        "identificador": "nodo-lineas",
+        "t": 2067,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/santander-bilbao-concordia:nueva-montana:valle-real",
+        "identificador": "lista-servicios",
+        "t": 3617,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/santander-bilbao-concordia:orejo:puente-aguero",
+        "identificador": "lista-servicios",
+        "t": 4659,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/santander-bilbao-concordia:gibaja:karrantza",
+        "identificador": "lista-servicios",
+        "t": 4780,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/santander-bilbao-concordia:aranguren:guenes",
+        "identificador": "lista-servicios",
+        "t": 4936,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/santander-bilbao-concordia:ametzola:bilbao-la-concordia",
+        "identificador": "lista-servicios",
+        "t": 6628,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/nodo/valle-real",
+        "identificador": "lista-destinos",
+        "t": 6086,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/santander/bilbao-la-concordia",
+        "identificador": "recorrido",
+        "t": 1989,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/bilbao-la-concordia/santander",
+        "identificador": "recorrido",
+        "t": 2657,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/aranguren/bilbao-la-concordia",
+        "identificador": "recorrido",
+        "t": 1850,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/santander/marron",
+        "identificador": "recorrido",
+        "t": 2608,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/marron/bilbao-la-concordia",
+        "identificador": "recorrido",
+        "t": 1986,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/santander-bilbao-concordia:marron:udalla/cierre/2026-12-24/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 6193,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "oniel.vercel.app net::ERR_ABORTED": 1,
+      "tiles.openfreemap.org net::ERR_ABORTED": 21,
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 4
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 95
+  }
+}
