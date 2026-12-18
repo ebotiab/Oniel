@@ -47,6 +47,37 @@ test.describe('Grafo de rutas en el cliente', () => {
     }
   })
 
+  test('una vía mixta conserva el ancho de llegada hasta la bifurcación de salida', () => {
+    const tramos = [
+      ['ax', 'alta', 'a', 'x'], ['bx', 'regional', 'b', 'x'], ['mixta', 'alta', 'x', 'y'],
+      ['yc', 'alta', 'y', 'c'], ['yd', 'regional', 'y', 'd'],
+    ] as const
+    const grupos = { alta: 'estandar', regional: 'iberico', mixta: 'estandar iberico' }
+    for (const orden of [tramos, [...tramos].reverse()]) {
+      const grafo = buildGraph({
+        lines: ['alta', 'regional'].map((id) => ({
+          ...red.lines[0]!, id, name: id, bypass_of: null, link_of: null, link_towards: null, link_reversal_at: null,
+        })),
+        nodes: ['alta', 'regional'].flatMap((line_id) => (line_id === 'alta' ? ['a', 'x', 'y', 'c'] : ['b', 'x', 'y', 'd']).map((id, km) => ({
+          ...red.nodes[0]!, id, name: id, line_id, km,
+          kind: id === 'x' || id === 'y' ? 'bifurcacion' as const : 'estacion' as const,
+          track_groups: id === 'x' || id === 'y' ? grupos : {},
+        }))),
+        segments: orden.map(([id, line_id, a, b]) => ({
+          ...red.segments[0]!, id, line_id, from_node_id: a, to_node_id: b, length_km: 1,
+        })),
+      })
+      for (const [a, b, posible] of [['a', 'c', true], ['b', 'd', true], ['x', 'd', true], ['b', 'y', true], ['a', 'd', false], ['b', 'c', false]] as const) {
+        for (const [desde, hasta] of [[a, b], [b, a]] as const) {
+          const rutas = findRoutes(grafo, desde, hasta)
+          expect(rutas).toHaveLength(posible ? 1 : 0)
+          if (posible) expect(rutas[0]!.segment_ids).toContain('mixta')
+          expect(findRoutes(grafo, desde, hasta, closureScenario('mixta'))).toEqual([])
+        }
+      }
+    }
+  })
+
   test('un rodeo por un baipás cuenta una sola vez y conserva el orden de los empates', () => {
     const tramos = [0, 1, 2].flatMap((i) => [0, 1, 2, 3, 4].map((j) => ({
       id: `r${i}${j}`, a: `n${i}`, b: `n${i + 1}`, km: j || 5, rodea: j === 1 ? `r${i}0` : null,

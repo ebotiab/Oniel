@@ -45,6 +45,8 @@ interface Edge {
   /** Velocidad habitual; la máxima si no hay habitual; nula si no se conoce ninguna. */
   speed_kmh: number | null
   tracks: number | null
+  /** Grupo de vías por el que el recorrido ha entrado en el tramo mixto. */
+  arrivalGroup?: string
 }
 
 export interface Graph {
@@ -271,13 +273,26 @@ function reversalPair(graph: Graph, node: string, previous: Edge, edge: Edge): b
   ) ?? false
 }
 
+/** Conserva el ancho de llegada cuando ambos extremos declaran el mismo tramo de tres carriles. */
+function arrival(graph: Graph, at: string, previous: Edge | undefined, edge: Edge): Edge {
+  if (!previous?.line_id) return edge
+  const groups = graph.nodes.get(at)?.trackGroups
+  const shared = groups?.[edge.id]
+  if (!groups || !shared?.includes(' ')) return edge
+  const other = graph.nodes.get(edge.a === at ? edge.b : edge.a)?.trackGroups?.[edge.id]
+  if (!other || shared.split(' ').sort().join(' ') !== other.split(' ').sort().join(' ')) return edge
+  const before = previous.arrivalGroup ?? groups[previous.id] ?? groups[previous.line_id] ?? ''
+  const selected = shared.split(' ').filter((k) => before.split(' ').includes(k)).join(' ')
+  return selected === shared ? edge : { ...edge, arrivalGroup: selected }
+}
+
 /** Al cambiar de lado del triángulo solo cabe la inversión declarada entre los dos brazos. */
 function linkTurn(graph: Graph, node: string, previous: Edge, edge: Edge): 'blocked' | 'reversal' | null {
   const groups = graph.nodes.get(node)?.trackGroups
   if (groups && previous.line_id && edge.line_id) {
     // Solo se puede pasar de un brazo al otro si comparten al menos un grupo de vías.
     // En Tardienta la vía de tres carriles empieza en el lado de Huesca.
-    const before = groups[previous.id] ?? groups[previous.line_id] ?? ''
+    const before = previous.arrivalGroup ?? groups[previous.id] ?? groups[previous.line_id] ?? ''
     const after = groups[edge.id] ?? groups[edge.line_id] ?? ''
     if (before !== after && !before.split(/\s+/).some((k) => after.split(/\s+/).includes(k))) return 'blocked'
   }
@@ -322,7 +337,7 @@ function excursion(graph: Graph, node: string, previous: Edge, edgeOk: (edge: Ed
     for (let i = 1; i < queue.length; i++) if (before(queue[i]!, queue[first]!)) first = i
     const [{ length, ids, steps, at }] = queue.splice(first, 1) as [(typeof queue)[number]]
     const last = steps.at(-1)?.[0]
-    const state = `${at}|${last?.id ?? ''}`
+    const state = `${at}|${last?.id ?? ''}|${last?.arrivalGroup ?? ''}`
     if (settled.has(state)) continue
     settled.add(state)
     if (last && graph.nodes.get(at)?.kind === 'estacion') {
@@ -339,7 +354,7 @@ function excursion(graph: Graph, node: string, previous: Edge, edgeOk: (edge: Ed
       const next = edge.a === at ? edge.b : edge.a
       // Solo por los nodos que admite quien la pide: el rodeo de un cierre no toca su línea tampoco para invertir la marcha.
       if (!nodeOk(next)) continue
-      queue.push({ length: length + edge.length_km, ids: [...ids, edge.id], steps: [...steps, [edge, next]], at: next })
+      queue.push({ length: length + edge.length_km, ids: [...ids, edge.id], steps: [...steps, [arrival(graph, at, last ?? previous, edge), next]], at: next })
     }
   }
   return null
@@ -528,13 +543,14 @@ function walk(
     let edge = first
     const steps: Step[] = []
     let changes = 0
-    while (edge !== incoming && edgeOk(edge)) {
+    while (edge.id !== incoming?.id && edgeOk(edge)) {
       if (incoming && linkTurn(graph, at, incoming, edge) === 'blocked') return null
       const next = edge.a === at ? edge.b : edge.a
       if (next === start || !(isGoal(next) || mayPass(next))) return null
+      edge = arrival(graph, at, incoming, edge)
       let added: Step[] = [[edge, next]]
       if (incoming && mustReverse(graph, at, incoming, edge)) {
-        const key = `${at}|${incoming.id}`
+        const key = `${at}|${incoming.id}|${incoming.arrivalGroup ?? ''}`
         if (!excursions.has(key)) excursions.set(key, excursion(graph, at, incoming, edgeOk, mayPass))
         const out = excursions.get(key)
         if (!out || out.some(([, n]) => n === start || isGoal(n))) return null
@@ -557,19 +573,20 @@ function walk(
       if (neighbors.length !== 2) return null
       at = next
       incoming = edge
-      edge = neighbors[0] === incoming ? neighbors[1]! : neighbors[0]!
+      edge = neighbors[0]!.id === incoming.id ? neighbors[1]! : neighbors[0]!
     }
     return null
   }
 
-  const available = new Map<string, Map<Edge | undefined, Continuation[]>>()
+  const available = new Map<string, Map<string, Continuation[]>>()
   const continuations = (node: string, previous: Edge | undefined): Continuation[] => {
     let byArrival = available.get(node)
     if (!byArrival) {
       byArrival = new Map()
       available.set(node, byArrival)
     }
-    let options = byArrival.get(previous)
+    const key = previous ? `${previous.id}|${previous.arrivalGroup ?? ''}` : ''
+    let options = byArrival.get(key)
     if (!options) {
       options = []
       for (const edge of graph.adjacent.get(node) ?? []) {
@@ -577,7 +594,7 @@ function walk(
         if (option) options.push(option)
       }
       if (comparison) options.sort((a, b) => a.minimum - b.minimum)
-      byArrival.set(previous, options)
+      byArrival.set(key, options)
     }
     return options
   }

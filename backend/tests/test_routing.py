@@ -420,6 +420,8 @@ def test_graph_joins_the_lines_at_their_shared_nodes(graph: Graph, network: Red)
             + 24  # la vía del Miño, la de Tui y el enlace de Guillarei
             + 16  # trece tramos de las variantes y tres divisiones en la 810 y la 824
             + 7  # entre Coto da Torre y A Grandeira
+            + 15
+            + 2  # quince tramos de Sanabria y dos divisiones al salir de Zamora
             + 35  # Guadalajara a Casetas por el valle del Jalón
             + 6  # Chamartín a Guadalajara por la vía de contorno
         )
@@ -1019,9 +1021,9 @@ def test_santiago_a_coruna_and_vigo_are_reached_from_madrid_through_ourense(grap
     interior = "conv-ourense-santiago"
     abiertas = find_routes(graph, "madrid-chamartin", "santiago")
     assert [(r.length_km, r.time_min) for r in abiertas if interior in r.line_ids] == [
-        (590.6, 168),
-        (664.7, 241),
-        (679.0, 254),
+        (590.6, 169),
+        (664.7, 242),
+        (679.0, 255),
         (741.8, None),
         (758.4, None),
     ]
@@ -1076,17 +1078,17 @@ def test_santiago_a_coruna_and_vigo_are_reached_from_madrid_through_ourense(grap
     todas = find_routes(graph, "madrid-chamartin", "a-coruna", sin_interior)
     assert len(todas) == MAX_ROUTES
     assert [(r.length_km, r.time_min) for r in todas if "monforte-lugo-coruna" in r.line_ids] == [
-        (694.9, 197),
-        (768.9, 270),
+        (694.9, 198),
+        (768.9, 271),
         (770.4, None),
         (770.4, None),
         (777.7, None),
-        (783.2, 283),
+        (783.2, 284),
     ]
     assert [(r.length_km, r.time_min) for r in todas if "lav-ourense-santiago" in r.line_ids] == [
-        (610.6, 143),
-        (684.6, 216),
-        (698.9, 229),
+        (610.6, 144),
+        (684.6, 217),
+        (698.9, 230),
         (761.8, None),
         (778.4, None),
         (778.4, None),
@@ -1104,7 +1106,7 @@ def test_santiago_a_coruna_and_vigo_are_reached_from_madrid_through_ourense(grap
         for r in to_coruna
         if "medina-del-campo-salamanca" not in r.line_ids
         and "ponferrada-monforte" not in r.line_ids
-    ] == [(610.6, 143, lines)]
+    ] == [(610.6, 144, lines)]
     assert [r.length_km for r in to_coruna if "ponferrada-monforte" in r.line_ids] == [
         778.4,
         778.4,
@@ -1117,7 +1119,7 @@ def test_santiago_a_coruna_and_vigo_are_reached_from_madrid_through_ourense(grap
     assert len(to_vigo) == MAX_ROUTES
     assert (to_vigo[0].length_km, to_vigo[0].time_min, to_vigo[0].reverse_node_ids) == (
         607.4,
-        160,
+        161,
         ["redondela", "arcade"],
     )
     variantes = ["angueira-vilagarcia", "faxil-san-amaro"]
@@ -1129,16 +1131,16 @@ def test_santiago_a_coruna_and_vigo_are_reached_from_madrid_through_ourense(grap
         r for r in to_vigo if r.line_ids[:3] == lines[:3] and "santiago" in r.reverse_node_ids
     ]
     assert [(r.length_km, r.time_min) for r in por_conxo] == [
-        (639.8, 155),
+        (639.8, 156),
         (640, 157),
-        (641.6, 159),
-        (641.8, 161),
+        (641.6, 160),
+        (641.8, 162),
     ]
     assert [(r.length_km, r.time_min) for r in por_santiago] == [
-        (643, 158),
+        (643, 159),
         (643.2, 160),
-        (644.8, 162),
-        (645.1, 164),
+        (644.8, 163),
+        (645.1, 165),
     ]
     along = find_routes(graph, "a-coruna", "vigo-urzaiz")
     assert [(r.length_km, r.time_min) for r in along] == [
@@ -1160,8 +1162,8 @@ def test_santiago_a_coruna_and_vigo_are_reached_from_madrid_through_ourense(grap
     )
     sin_variantes = find_routes(graph, "madrid-chamartin", "vigo-urzaiz", solo_eje)
     assert [(r.length_km, r.time_min, r.line_ids) for r in sin_variantes[:2]] == [
-        (639.8, 155, lines),
-        (643, 158, lines),
+        (639.8, 156, lines),
+        (643, 159, lines),
     ]
     assert [r.length_km for r in sin_variantes if "ponferrada-monforte" in r.line_ids] == [
         807.5,
@@ -1207,6 +1209,45 @@ def test_toledo_and_huesca_are_reached_by_their_branches(graph: Graph) -> None:
     assert [r.node_ids[-3:] for r in from_zaragoza] == [
         ["tardienta", "bif-hoya-de-huesca", "huesca"]
     ] * 2
+
+
+def test_una_via_mixta_no_sirve_de_cambiador_entre_bifurcaciones() -> None:
+    # Dos accesos paralelos en cada extremo. Al salir hay que conservar el ancho de entrada.
+    groups = {"alta": "estandar", "regional": "iberico", "mixta": "estandar iberico"}
+    nodes = {
+        n: GraphNode(
+            n,
+            n,
+            "bifurcacion" if n in ("x", "y") else "estacion",
+            "local",
+            groups if n in ("x", "y") else {},
+        )
+        for n in "abxycd"
+    }
+    edges = (
+        Edge("ax", "alta", "a", "x", 1, 100, 1),
+        Edge("bx", "regional", "b", "x", 2, 100, 1),
+        Edge("mixta", "alta", "x", "y", 3, 100, 1),
+        Edge("yc", "alta", "y", "c", 1, 100, 1),
+        Edge("yd", "regional", "y", "d", 2, 100, 1),
+    )
+    lines = {"alta": "Alta velocidad", "regional": "Regional"}
+    km: dict[str, dict[str, float]] = {
+        "alta": {"a": 0, "x": 1, "y": 4, "c": 5},
+        "regional": {"b": 0, "x": 2, "y": 5, "d": 7},
+    }
+    for order in [edges, tuple(reversed(edges))]:
+        g = Graph(nodes, order, lines, km)
+        for a, b in [("a", "c"), ("b", "d"), ("x", "d"), ("b", "y")]:
+            for origin, destination in [(a, b), (b, a)]:
+                (route,) = find_routes(g, origin, destination)
+                assert route == shortest_route(g, origin, destination)
+                assert route.segment_ids.count("mixta") == 1
+                assert not find_routes(g, origin, destination, Scenario(closures=["mixta"]))
+        for a, b in [("a", "d"), ("b", "c")]:
+            for origin, destination in [(a, b), (b, a)]:
+                assert not find_routes(g, origin, destination)
+                assert shortest_route(g, origin, destination) is None
 
 
 def test_tardienta_solo_comparte_el_tramo_de_tres_carriles(graph: Graph) -> None:
@@ -1331,11 +1372,16 @@ def test_ourense_and_zamora_are_reached_from_madrid(graph: Graph) -> None:
         for r in por_leon
     )
     to_zamora = find_routes(graph, "madrid-chamartin", "zamora")
+    por_avila = ["madrid-avila-valladolid", "medina-zamora-sanabria"]
     assert [
         (r.length_km, r.time_min, r.line_ids)
         for r in to_zamora
         if "medina-del-campo-salamanca" not in r.line_ids
-    ] == [(231.5, 49, lines)]
+    ] == [
+        (231.5, 49, lines),
+        (297.2, 135, por_avila),
+        (311.5, 148, ["enlace-atocha-chamartin", "enlace-pasillo-verde", *por_avila]),
+    ]
     assert [(leg.from_node_id, leg.to_node_id) for leg in to_ourense[0].legs] == [
         ("madrid-chamartin", "bif-medina"),
         ("bif-medina", "ourense"),
@@ -1349,7 +1395,7 @@ def test_ourense_and_zamora_are_reached_from_madrid(graph: Graph) -> None:
         assert "madrid-puerta-de-atocha" not in routes[0].node_ids
         assert "paso-bajo-atocha" in routes[0].node_ids
         assert "enlace-atocha-chamartin" not in routes[0].line_ids
-        assert routes[0].time_min == 211
+        assert routes[0].time_min == 212
     assert graph.edges_at("bif-medina") and {
         e.line_id for e in graph.edges_at("bif-medina")
     } == set(lines)
@@ -2475,6 +2521,11 @@ def _parity_cases(graph: Graph) -> dict[str, Any]:
         {"from": "a-coruna", "to": "ferrol", "scenario": "", **DEFAULTS},
         {"from": "ferrol", "to": "lugo", "scenario": "", **DEFAULTS},
         {"from": "lugo", "to": "ferrol", "scenario": "", **DEFAULTS},
+        # La vía de tres carriles de Valorio figura una sola vez en ambos recorridos.
+        {"from": "valladolid-campo-grande", "to": "puebla-de-sanabria", "scenario": "", **DEFAULTS},
+        {"from": "puebla-de-sanabria", "to": "valladolid-campo-grande", "scenario": "", **DEFAULTS},
+        {"from": "toro-av", "to": "sanabria-av", "scenario": "", **DEFAULTS},
+        {"from": "sanabria-av", "to": "toro-av", "scenario": "", **DEFAULTS},
     ]
     detours: list[dict[str, Any]] = [
         {"segment_id": URDA_CIUDAD_REAL, "scenario": ""},

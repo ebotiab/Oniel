@@ -1,0 +1,508 @@
+{
+  "line": {
+    "id": "medina-zamora-sanabria",
+    "name": "Línea convencional Medina del Campo – Zamora – Puebla de Sanabria",
+    "short_name": "820 y 822",
+    "sort_order": 110,
+    "zone": "castilla-y-leon",
+    "mode": "ferrocarril",
+    "infrastructure_manager": "adif",
+    "gauge_mm": 1668,
+    "max_speed_kmh": 165,
+    "tracks": 1,
+    "reference_length_km": 196.25,
+    "status": "disponible",
+    "verification_source_id": "adif-tramos-v68",
+    "description": "El regional de Valladolid deja la línea de Madrid en Medina del Campo. Sigue por Nava del Rey y Toro hasta Zamora. Al salir de Zamora comparte una vía de tres carriles con los trenes de alta velocidad hasta la bifurcación Valorio.\n\nDesde Valorio continúa por Aliste hasta la estación de Puebla de Sanabria. Los trenes de alta velocidad usan otra estación, Sanabria AV.\n\nLos 165 km/h corresponden a la vía que comparte con la alta velocidad. En los tramos de ancho ibérico, Adif señala hasta 140 km/h entre Medina y Zamora y hasta 145 km/h después de Valorio.",
+    "geometry_source": {
+      "source_id": "osm-relation-6016396",
+      "parts": [
+        {
+          "file": "raw/osm/relation_6016396_medina_zamora_puebla_2026-12-18.json",
+          "relation_id": 6016396,
+          "source_id": "osm-relation-6016396",
+          "from": [
+            -4.91003216156359,
+            41.3173265314473
+          ],
+          "to": [
+            -5.7447669,
+            41.5139161
+          ],
+          "trim": true
+        },
+        {
+          "file": "raw/osm/relation_6016396_medina_zamora_puebla_2026-12-18.json",
+          "relation_id": 6016396,
+          "source_id": "osm-relation-6016396",
+          "from": [
+            -5.7447669,
+            41.5139161
+          ],
+          "to": [
+            -6.62664950882082,
+            42.0456407932735
+          ],
+          "trim": true
+        }
+      ]
+    }
+  },
+  "operators": [
+    {
+      "id": "adif",
+      "name": "Adif / Adif Alta Velocidad",
+      "role": "administrador_infraestructura",
+      "source_id": "adif-mapa-red"
+    },
+    {
+      "id": "renfe",
+      "name": "Renfe Viajeros",
+      "role": "operador",
+      "source_id": "renfe-gtfs-av-ld-md"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "medina-del-campo",
+      "name": "Medina del Campo",
+      "kind": "estacion",
+      "position": {
+        "lon": -4.91003216156359,
+        "lat": 41.3173265314473
+      },
+      "shared": true,
+      "anchor_geometry": true
+    },
+    {
+      "id": "fin-catenaria-medina-zamora",
+      "name": "Fin de la catenaria de Medina",
+      "kind": "referencia",
+      "rank": "secundario",
+      "source_id": "osm-relation-6016396",
+      "position": {
+        "lon": -4.918777,
+        "lat": 41.3132138
+      },
+      "description": "Desde este punto la línea hacia Nava del Rey y Toro continúa sin electrificar."
+    },
+    {
+      "id": "nava-del-rey",
+      "name": "Nava del Rey",
+      "kind": "estacion",
+      "adif_code": "31002",
+      "source_id": "adif-dependencias-sanabria",
+      "position": {
+        "lon": -5.07676541188843,
+        "lat": 41.3347561939828
+      },
+      "description": "Primera parada del regional hacia Puebla de Sanabria después de salir de Medina del Campo."
+    },
+    {
+      "id": "castronuno",
+      "name": "Castronuño",
+      "kind": "estacion",
+      "adif_code": "31004",
+      "source_id": "adif-dependencias-sanabria",
+      "position": {
+        "lon": -5.24289619919535,
+        "lat": 41.4024801711786
+      },
+      "description": "Los regionales de Valladolid a Puebla de Sanabria pasan por aquí sin parada comercial en los horarios de diciembre de 2026.",
+      "rank": "secundario"
+    },
+    {
+      "id": "toro",
+      "name": "Toro",
+      "kind": "estacion",
+      "adif_code": "31006",
+      "source_id": "adif-dependencias-sanabria",
+      "position": {
+        "lon": -5.38333244470227,
+        "lat": 41.5118236741763
+      },
+      "description": "La estación de la línea convencional da servicio a Toro. Los trenes de alta velocidad pasan por otra vía, sin parada en la localidad."
+    },
+    {
+      "id": "monte-la-reina",
+      "name": "Monte la Reina",
+      "kind": "estacion",
+      "adif_code": "31007",
+      "source_id": "adif-dependencias-sanabria",
+      "position": {
+        "lon": -5.50454632232731,
+        "lat": 41.507991344683
+      },
+      "description": "Los regionales de Valladolid a Puebla de Sanabria pasan por aquí sin parada comercial en los horarios de diciembre de 2026.",
+      "rank": "secundario"
+    },
+    {
+      "id": "zamora",
+      "name": "Zamora",
+      "kind": "estacion",
+      "position": {
+        "lon": -5.739933778642605,
+        "lat": 41.51618175492466
+      },
+      "shared": true,
+      "anchor_geometry": true
+    },
+    {
+      "id": "aguja-zamora",
+      "name": "Aguja de Zamora",
+      "kind": "bifurcacion",
+      "position": {
+        "lon": -5.7447669,
+        "lat": 41.5139161
+      },
+      "shared": true,
+      "anchor_geometry": true,
+      "rank": "secundario"
+    },
+    {
+      "id": "bif-valorio",
+      "name": "Bifurcación Valorio",
+      "kind": "bifurcacion",
+      "position": {
+        "lon": -5.7699913,
+        "lat": 41.5159911
+      },
+      "shared": true,
+      "anchor_geometry": true,
+      "rank": "secundario",
+      "segment_owner": "lav-olmedo-ourense"
+    },
+    {
+      "id": "carbajales-de-alba",
+      "name": "Carbajales de Alba",
+      "kind": "estacion",
+      "adif_code": "31104",
+      "source_id": "adif-dependencias-sanabria",
+      "position": {
+        "lon": -5.9720144888583,
+        "lat": 41.681556011638
+      },
+      "description": "Primera parada del regional después de salir de Zamora hacia Puebla de Sanabria."
+    },
+    {
+      "id": "ferreruela-de-tabara",
+      "name": "Ferreruela de Tábara",
+      "kind": "estacion",
+      "adif_code": "31106",
+      "source_id": "adif-dependencias-sanabria",
+      "position": {
+        "lon": -6.07389651505911,
+        "lat": 41.7641151430248
+      },
+      "description": "El regional para en este apeadero entre Carbajales de Alba y Abejera."
+    },
+    {
+      "id": "abejera",
+      "name": "Abejera",
+      "kind": "estacion",
+      "adif_code": "31107",
+      "source_id": "adif-dependencias-sanabria",
+      "position": {
+        "lon": -6.14183493291901,
+        "lat": 41.8093936890124
+      },
+      "description": "Apeadero de la línea de Zamora a Puebla de Sanabria, entre Ferreruela de Tábara y Sarracín de Aliste."
+    },
+    {
+      "id": "sarracin-de-aliste",
+      "name": "Sarracín de Aliste",
+      "kind": "estacion",
+      "adif_code": "31108",
+      "source_id": "adif-dependencias-sanabria",
+      "position": {
+        "lon": -6.20509391833007,
+        "lat": 41.8482688288525
+      },
+      "description": "La estación está entre los apeaderos de Abejera y Cabañas de Aliste."
+    },
+    {
+      "id": "cabanas-de-aliste",
+      "name": "Cabañas de Aliste",
+      "kind": "estacion",
+      "adif_code": "31109",
+      "source_id": "adif-dependencias-sanabria",
+      "position": {
+        "lon": -6.24633449960927,
+        "lat": 41.8545939307614
+      },
+      "description": "Apeadero de la línea convencional a Puebla de Sanabria. El regional tiene parada en ambos sentidos."
+    },
+    {
+      "id": "san-pedro-de-las-herrerias",
+      "name": "San Pedro de las Herrerías",
+      "kind": "estacion",
+      "adif_code": "31111",
+      "source_id": "adif-dependencias-sanabria",
+      "position": {
+        "lon": -6.37986691857041,
+        "lat": 41.90912229569
+      },
+      "description": "Los regionales de Valladolid a Puebla de Sanabria pasan por aquí sin parada comercial en los horarios de diciembre de 2026.",
+      "rank": "secundario"
+    },
+    {
+      "id": "linarejos-pedroso",
+      "name": "Linarejos-Pedroso",
+      "kind": "estacion",
+      "adif_code": "31112",
+      "source_id": "adif-dependencias-sanabria",
+      "position": {
+        "lon": -6.48461167595274,
+        "lat": 41.946958595172
+      },
+      "description": "Última parada del regional antes de llegar a Puebla de Sanabria."
+    },
+    {
+      "id": "puebla-de-sanabria",
+      "name": "Puebla de Sanabria",
+      "kind": "estacion",
+      "adif_code": "31200",
+      "source_id": "adif-dependencias-sanabria",
+      "position": {
+        "lon": -6.62664950882082,
+        "lat": 42.0456407932735
+      },
+      "description": "Aquí termina el regional que viene de Valladolid por Medina del Campo y Zamora. La estación de alta velocidad, Sanabria AV, está en otra línea."
+    }
+  ],
+  "connections": [],
+  "attribute_sections": [
+    {
+      "attribute": "tracks",
+      "from_node": "medina-del-campo",
+      "to_node": "puebla-de-sanabria",
+      "value": 1,
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-18",
+      "note": "Vía única en las líneas 820 y 822 y en la sección de ancho mixto de la 982, según la edición V68 de Adif."
+    },
+    {
+      "attribute": "gauge",
+      "from_node": "aguja-zamora",
+      "to_node": "bif-valorio",
+      "value": "mixto",
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-18",
+      "note": "Tramo 169820065 del catálogo V68 de Adif. Los trenes de la 982 y los de la 822 comparten 2.405 metros de vía de tres carriles. A los dos lados las vías se separan por ancho. Las vías 62334603 y 682008403 de OpenStreetMap indican 165 km/h en parte de este tramo de la 982."
+    },
+    {
+      "attribute": "electrification",
+      "from_node": "medina-del-campo",
+      "to_node": "fin-catenaria-medina-zamora",
+      "value": "3 kV CC",
+      "source_id": "osm-relation-6016396",
+      "checked_on": "2026-12-18",
+      "note": "OpenStreetMap señala 3.000 V en la salida de Medina del Campo hasta el nodo 6951793219."
+    },
+    {
+      "attribute": "electrification",
+      "from_node": "fin-catenaria-medina-zamora",
+      "to_node": "aguja-zamora",
+      "value": "Sin electrificar",
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-18",
+      "note": "La línea 820 figura sin electrificación en V68. Se separa el extremo con catenaria de la estación de Medina del Campo."
+    },
+    {
+      "attribute": "electrification",
+      "from_node": "aguja-zamora",
+      "to_node": "bif-valorio",
+      "value": "25 kV 50 Hz",
+      "source_id": "osm-relation-6016396",
+      "checked_on": "2026-12-18",
+      "note": "La sección de la 982 que usan los dos anchos conserva la catenaria de 25 kV."
+    },
+    {
+      "attribute": "electrification",
+      "from_node": "bif-valorio",
+      "to_node": "puebla-de-sanabria",
+      "value": "Sin electrificar",
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-18",
+      "note": "V68 indica que las secciones 068220015 y 068220020 carecen de electrificación."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "medina-del-campo",
+      "to_node": "fin-catenaria-medina-zamora",
+      "value": 50,
+      "source_id": "osm-relation-6016396",
+      "checked_on": "2026-12-18",
+      "note": "El límite de las vías de salida de Medina con dato de velocidad es de 50 km/h."
+    },
+    {
+      "attribute": "proteccion_tren",
+      "from_node": "medina-del-campo",
+      "to_node": "aguja-zamora",
+      "value": "asfa",
+      "source_id": "osm-relation-6016396",
+      "checked_on": "2026-12-18",
+      "note": "Las vías de ancho ibérico de la relación 6016396 figuran con ASFA."
+    },
+    {
+      "attribute": "mando",
+      "from_node": "medina-del-campo",
+      "to_node": "aguja-zamora",
+      "value": "ctc",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-18",
+      "note": "Mapa 4 de la Declaración sobre la Red de Adif. Control de tráfico centralizado."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "medina-del-campo",
+      "to_node": "aguja-zamora",
+      "value": "blau",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-18",
+      "note": "Mapa 4 de Adif. Bloqueo de liberación automática de vía única con CTC."
+    },
+    {
+      "attribute": "proteccion_tren",
+      "from_node": "bif-valorio",
+      "to_node": "puebla-de-sanabria",
+      "value": "asfa",
+      "source_id": "osm-relation-6016396",
+      "checked_on": "2026-12-18",
+      "note": "Las vías de ancho ibérico de la relación 6016396 figuran con ASFA."
+    },
+    {
+      "attribute": "mando",
+      "from_node": "bif-valorio",
+      "to_node": "puebla-de-sanabria",
+      "value": "ctc",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-18",
+      "note": "Mapa 4 de la Declaración sobre la Red de Adif. Control de tráfico centralizado."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "bif-valorio",
+      "to_node": "puebla-de-sanabria",
+      "value": "blau",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-18",
+      "note": "Mapa 4 de Adif. Bloqueo de liberación automática de vía única con CTC."
+    },
+    {
+      "attribute": "proteccion_tren",
+      "from_node": "aguja-zamora",
+      "to_node": "bif-valorio",
+      "value": "ertms_n2_asfa",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-11-14",
+      "note": "Mapa 4: el símbolo rojo de «ERTMS N2» con el de «ASFA - AV» junto a la línea entre Medina del Campo AV y Zamora, a los dos lados de Sanabria AV y antes de Taboadela. Entre la bifurcación Medina y Medina del Campo AV y junto a Ourense el símbolo de ERTMS N2 va con el cuadrado de «ASFA - Convencional»; el valor es el mismo. Las vías de OSM dicen railway:etcs=2 en casi todo el trazado."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "aguja-zamora",
+      "to_node": "bif-valorio",
+      "value": "bca",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-11-14",
+      "note": "Mapa 4: rótulo «BCA» y trazo rosa a lo largo de la línea, de la bifurcación Medina a Taboadela AV."
+    },
+    {
+      "attribute": "mando",
+      "from_node": "aguja-zamora",
+      "to_node": "bif-valorio",
+      "value": "sin_dato_publicado",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-11-14",
+      "note": "Mapa 4: junto al BCA no dice nada del mando, como en las demás líneas de alta velocidad."
+    }
+  ],
+  "corridor_filter": {
+    "description": "Regionales entre Valladolid y Puebla de Sanabria que pasan por Medina del Campo y Zamora. Los trenes de alta velocidad usan las estaciones de Medina del Campo AV y Sanabria AV.",
+    "required_stop_ids": [
+      "10500",
+      "30200",
+      "31200"
+    ]
+  },
+  "stop_mappings": {
+    "31002": {
+      "node": "nava-del-rey"
+    },
+    "31006": {
+      "node": "toro"
+    },
+    "31104": {
+      "node": "carbajales-de-alba"
+    },
+    "31106": {
+      "node": "ferreruela-de-tabara"
+    },
+    "31107": {
+      "node": "abejera"
+    },
+    "31108": {
+      "node": "sarracin-de-aliste"
+    },
+    "31109": {
+      "node": "cabanas-de-aliste"
+    },
+    "31112": {
+      "node": "linarejos-pedroso"
+    },
+    "31200": {
+      "node": "puebla-de-sanabria"
+    },
+    "10500": {
+      "node": "medina-del-campo"
+    },
+    "30200": {
+      "node": "zamora"
+    },
+    "10501": {
+      "exits": [
+        "medina-del-campo"
+      ],
+      "via": {
+        "line": "madrid-avila-valladolid",
+        "node": "medina-del-campo"
+      }
+    },
+    "10502": {
+      "exits": [
+        "medina-del-campo"
+      ],
+      "via": {
+        "line": "madrid-avila-valladolid",
+        "node": "medina-del-campo"
+      }
+    },
+    "10503": {
+      "exits": [
+        "medina-del-campo"
+      ],
+      "via": {
+        "line": "madrid-avila-valladolid",
+        "node": "medina-del-campo"
+      }
+    },
+    "10504": {
+      "exits": [
+        "medina-del-campo"
+      ],
+      "via": {
+        "line": "madrid-avila-valladolid",
+        "node": "medina-del-campo"
+      }
+    },
+    "10600": {
+      "exits": [
+        "medina-del-campo"
+      ],
+      "via": {
+        "line": "madrid-avila-valladolid",
+        "node": "medina-del-campo"
+      }
+    }
+  }
+}
