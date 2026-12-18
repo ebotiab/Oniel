@@ -1,0 +1,53 @@
+{
+  "commit": "571f88752dc0fc85a27dc46eeb5f1a171d7c914e",
+  "consultado": "2026-12-18T10:28:05.852Z",
+  "cierres": [
+    {
+      "segment_id": "miraflores-caspe-reus:samper:escatron",
+      "date": "2026-12-18",
+      "start": "08:00",
+      "end": "09:00",
+      "distancias": [
+        276.9
+      ],
+      "omitidos": 98821,
+      "trenes": 6
+    },
+    {
+      "segment_id": "manzanares-ciudad-real:almagro:ciudad-real",
+      "date": "2026-12-18",
+      "start": "08:00",
+      "end": "09:00",
+      "distancias": [
+        417.4,
+        602.7,
+        764.7
+      ],
+      "omitidos": 61143,
+      "trenes": 10
+    },
+    {
+      "segment_id": "lav-madrid-sevilla:urda:ciudad-real",
+      "date": "2026-12-18",
+      "start": "08:00",
+      "end": "09:00",
+      "distancias": [
+        260.5,
+        440.7
+      ],
+      "omitidos": 152272,
+      "trenes": 118
+    },
+    {
+      "segment_id": "baipas-lleida:bif-les-torres-de-sanui:bif-artesa-de-lleida",
+      "date": "2026-12-18",
+      "start": "08:00",
+      "end": "09:00",
+      "distancias": [
+        16.2
+      ],
+      "omitidos": 161558,
+      "trenes": 62
+    }
+  ]
+}

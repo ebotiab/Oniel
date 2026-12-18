@@ -1,0 +1,105 @@
+{
+  "commit": "571f88752dc0fc85a27dc46eeb5f1a171d7c914e",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-18T11:27:32+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-18T10:28:06.016Z",
+    "fin": "2026-12-18T10:28:46.537Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1060,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/miraflores-caspe-reus:samper:escatron/cierre/2026-12-18/08:00-09:00",
+        "identificador": "sim-alternativa",
+        "t": 5571,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/manzanares-ciudad-real:almagro:ciudad-real/cierre/2026-12-18/08:00-09:00",
+        "identificador": "sim-alternativa",
+        "t": 9360,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/lav-madrid-sevilla:urda:ciudad-real/cierre/2026-12-18/08:00-09:00",
+        "identificador": "sim-alternativa",
+        "t": 4741,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/baipas-lleida:bif-les-torres-de-sanui:bif-artesa-de-lleida/cierre/2026-12-18/08:00-09:00",
+        "identificador": "sim-alternativa",
+        "t": 4670,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {},
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 29
+  },
+  "movil": {
+    "inicio": "2026-12-18T10:28:46.655Z",
+    "fin": "2026-12-18T10:29:27.078Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 953,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/miraflores-caspe-reus:samper:escatron/cierre/2026-12-18/08:00-09:00",
+        "identificador": "sim-alternativa",
+        "t": 4681,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/manzanares-ciudad-real:almagro:ciudad-real/cierre/2026-12-18/08:00-09:00",
+        "identificador": "sim-alternativa",
+        "t": 4634,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/lav-madrid-sevilla:urda:ciudad-real/cierre/2026-12-18/08:00-09:00",
+        "identificador": "sim-alternativa",
+        "t": 6909,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/baipas-lleida:bif-les-torres-de-sanui:bif-artesa-de-lleida/cierre/2026-12-18/08:00-09:00",
+        "identificador": "sim-alternativa",
+        "t": 4581,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {},
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 29
+  }
+}
