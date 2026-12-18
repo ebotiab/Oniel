@@ -391,6 +391,7 @@ class Infraestructura(unittest.TestCase):
                 "14114",
                 *"23005 23009 23010 23011 23000 23001 31303 31304 31306 31308".split(),
                 *"10504 10503 10502 10501 31002 31006 31104 31106 31107 31108 31109 31112".split(),
+                *"35400 35402 35405 35406".split(),
             }
         )
         cls.axes = corridors(cls.network)
@@ -605,6 +606,17 @@ class Infraestructura(unittest.TestCase):
             self.assertEqual(sum(s.part.length for s in rec), 196250)
             self.assertNotIn("169820050", {s.part.section.key for s in route})
             self.assertEqual(len(rec), len({s.part.key for s in rec}))
+
+    def test_los_regionales_de_caceres_terminan_antes_de_la_frontera(self):
+        paradas = ("35400", "35402", "35405", "35406")
+        for seq in (paradas, paradas[::-1]):
+            ruta, estado = itinerary(self.axes, self.rules, "MD", seq, "renfe")
+            self.assertEqual(estado, "asignado")
+            self.assertEqual(ruta, self.axes["502"].cut(seq[0], seq[-1]))
+            self.assertEqual(sum(s.part.length for s in ruta), 87_200)
+            self.assertEqual({s.part.section.key for s in ruta}, {"055020004", "055020006"})
+            self.assertEqual(len(ruta), len({s.part.key for s in ruta}))
+            self.assertNotIn("35407", {s.destination for s in ruta})
 
     def test_de_ourense_a_santiago_los_accesos_son_comunes_a_las_dos_plataformas(self):
         antigua = self.axes["822-ant"]
