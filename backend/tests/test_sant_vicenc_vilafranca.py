@@ -153,10 +153,13 @@ def test_historical_feed_is_not_diverted(feed: GtfsFeed) -> None:
         assert not select_trips_for_spec(feed, net.spec, include_unconfirmed=True)
 
 
-def test_el_relevo_del_17_conserva_cuarenta_desvios_sin_heredar_accesos() -> None:
+@pytest.mark.parametrize("first", [17, 18])
+def test_cada_relevo_conserva_los_desvios_sin_heredar_accesos(first: int) -> None:
     line, link = _build(VILA), _build(ACCESS)
     config = next(
-        i for i in load_feeds(SOURCES) if i.file.endswith("google_transit_av_ld_md_2026-12-17.zip")
+        i
+        for i in load_feeds(SOURCES)
+        if i.file.endswith(f"google_transit_av_ld_md_2026-12-{first}.zip")
     )
     feed = read_feed(
         DATA_DIR / config.file, trip_changes=config.trip_changes, active_from=config.active_from
@@ -173,5 +176,5 @@ def test_el_relevo_del_17_conserva_cuarenta_desvios_sin_heredar_accesos() -> Non
         counts.update((day, route.reversed) for day in days)
         _passes(t, feed, line, link)
     assert counts == {
-        (dt.date(2026, 12, d), reverse): 4 for d in range(17, 22) for reverse in (True, False)
+        (dt.date(2026, 12, d), reverse): 4 for d in range(first, 22) for reverse in (True, False)
     }

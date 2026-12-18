@@ -43,7 +43,7 @@ R15 = {
 }
 
 
-def test_caspe_y_el_tunel_de_zaragoza_en_las_cinco_ediciones() -> None:
+def test_caspe_y_el_tunel_de_zaragoza_en_las_seis_ediciones() -> None:
     lines = [
         load_network_spec(DATA_DIR / f"curated/{key}.json")
         for key in (TUNEL, CASPE, MONZON, HUESCA)
@@ -57,6 +57,7 @@ def test_caspe_y_el_tunel_de_zaragoza_en_las_cinco_ediciones() -> None:
         (11, 17): (460, 309, 499, 151, 108),
         (12, 16): (652, 461, 617, 191, 129),
         (12, 17): (610, 434, 582, 176, 117),
+        (12, 18): (592, 422, 566, 170, 113),
     }
     # Trenes-día antes del recorte de cada edición por la siguiente y paradas
     # comerciales en Fuentes de Ebro y Val de Pilas (solo los regionales de Móra).
@@ -66,12 +67,13 @@ def test_caspe_y_el_tunel_de_zaragoza_en_las_cinco_ediciones() -> None:
         (11, 17): (1044, 379, 55),
         (12, 16): (1443, 499, 43),
         (12, 17): (1351, 470, 38),
+        (12, 18): (1311, 456, 36),
     }
     files = RegionalFiles()
     seen = set()
     for spec in load_feeds(SOURCES):
         day = spec.retrieved_on
-        if spec.operator_id != "renfe" or day > dt.date(2026, 12, 17):
+        if spec.operator_id != "renfe" or day > dt.date(2026, 12, 18):
             continue
         feed = read_feed(
             DATA_DIR / spec.file,
@@ -221,6 +223,7 @@ def _comprobar_cambiador(feed: GtfsFeed, key: tuple[int, int]) -> None:
         (11, 17): (11, 17),
         (12, 16): (10, 10),
         (12, 17): (10, 10),
+        (12, 18): (10, 10),
     }[key]
 
 
@@ -293,7 +296,9 @@ def _comprobar_canfranc(feed: GtfsFeed, key: tuple[int, int]) -> None:
             for t in segunda
             if t.segment_id != comun
         )
-    esperado = {(11, 8): 72, (11, 12): 65, (11, 17): 55, (12, 16): 81, (12, 17): 76}[key]
+    esperado = {(11, 8): 72, (11, 12): 65, (11, 17): 55, (12, 16): 81, (12, 17): 76, (12, 18): 74}[
+        key
+    ]
     assert dias == {True: esperado, False: esperado}
 
 

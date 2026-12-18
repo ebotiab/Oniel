@@ -54,7 +54,7 @@ test.describe('Trenes por operador', () => {
     const operadores = page.getByTestId('cobertura-operadores')
     // el estado, en una frase; debajo, la ficha de la fuente: quién la publica, la licencia y el día de la descarga
     const renfe = operadores.getByTestId('operador-renfe')
-    await expect(renfe).toContainText('Horarios cargados con lagunas. El calendario va del 17 de diciembre de 2026 al 29 de septiembre de 2027.')
+    await expect(renfe).toContainText('Horarios cargados con lagunas. El calendario va del 18 de diciembre de 2026 al 29 de septiembre de 2027.')
     const lagunas = renfe.getByTestId('lagunas-calendario')
     await expect(lagunas.getByRole('listitem')).toHaveText([
       'Horario parcial del 25 de enero de 2027 al 30 de abril de 2027. El fichero solo recoge entre 1 y 2 números de tren por día.',
@@ -124,7 +124,7 @@ test('el último viernes con los cuatro horarios conserva los trenes de Ouigo en
   await expect(page.getByTestId('trenes-ouigo')).toContainText('Madrid-Puerta de Atocha → Málaga-María Zambrano')
 })
 
-test('la edición de Renfe del 17 respeta los días anteriores y el cambio de oferta en Andalucía', { tag: '@api' }, async ({ request }) => {
+test('la edición de Renfe del 18 respeta los días anteriores y el cambio de oferta en Andalucía', { tag: '@api' }, async ({ request }) => {
   test.skip(Boolean(process.env.ONIEL_E2E_STATIC), 'las fechas del relevo se consultan en la API')
   const tramo = 'lav-madrid-sevilla:ciudad-real:puertollano'
   for (const [fecha, total, primero, segundo] of [
@@ -132,8 +132,8 @@ test('la edición de Renfe del 17 respeta los días anteriores y el cambio de of
     ['2026-12-17', 89, false, true],
     ['2026-12-18', 90, false, true],
     ['2026-12-22', 87, false, true],
-    ['2026-12-23', 107, true, true],
-    ['2027-01-15', 115, true, true],
+    ['2026-12-23', 96, false, true],
+    ['2027-01-15', 101, false, true],
   ] as const) {
     const respuesta = await request.get('/api/segments/' + tramo + '/services', { params: { date: fecha } })
     expect(respuesta.ok()).toBe(true)

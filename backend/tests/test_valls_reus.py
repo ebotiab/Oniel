@@ -39,20 +39,20 @@ def services() -> dict[dt.date, tuple[FeedSpec, GtfsFeed]]:
             ),
         )
         for s in load_feeds(SOURCES)
-        if s.operator_id == "renfe" and s.retrieved_on <= dt.date(2026, 12, 17)
+        if s.operator_id == "renfe" and s.retrieved_on <= dt.date(2026, 12, 18)
     }
 
 
 def test_las_lanzaderas_estan_en_el_cuadro_regional_con_sus_dias_y_sus_horas(
     services: dict[dt.date, tuple[FeedSpec, GtfsFeed]],
 ) -> None:
-    for first in (16, 17):
+    for first in (16, 17, 18):
         spec, feed = services[dt.date(2026, 12, first)]
         shuttles = [t for t in feed.trips.values() if t.train_number in SHUTTLE]
         assert len(shuttles) == 10
         assert {t.train_number for t in shuttles} == SHUTTLE
         days = {dt.date(2026, 12, n) for n in range(first, 32) if n != 24}
-        if first == 17:
+        if first >= 17:
             days.add(dt.date(2027, 1, 15))
         assert all(feed.service_dates[t.service_id] == days for t in shuttles)
         assert all(t.product == "Regional" for t in shuttles)
@@ -72,9 +72,12 @@ def test_las_lanzaderas_estan_en_el_cuadro_regional_con_sus_dias_y_sus_horas(
             for c in spec.trip_changes
             if c.regional_offer and c.regional_offer.route == "R13"
         )
-        assert offer.file == f"rodalies_2026-12-{first}.zip"
+        # El 18 sigue publicado el mismo original de Rodalies del día 17.
+        assert offer.file == f"rodalies_2026-12-{16 if first == 16 else 17}.zip"
         assert len(offer.trips) == 150
-        assert sum(len(feed.service_dates[t.service_id]) for t in shuttles) == 150
+        assert sum(len(feed.service_dates[t.service_id]) for t in shuttles) == (
+            140 if first == 18 else 150
+        )
         files = RegionalFiles()
         for update, msg in (
             ({}, "repetido"),
@@ -99,6 +102,7 @@ def test_valls_y_reus_desde_el_inicio_del_historico(
         (11, 17): (216, 146, 1070),
         (12, 16): (478, 218, 1675),
         (12, 17): (462, 206, 1573),
+        (12, 18): (444, 200, 1522),
     }
     assert {(d.month, d.day) for d in services} == totals.keys()
     for day, (_, feed) in services.items():

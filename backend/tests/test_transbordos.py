@@ -398,8 +398,14 @@ def test_parada_adicional_ajustada_al_horario_en_ambos_extremos() -> None:
     assert [(s.seq, s.stop_id) for s in trip.stop_times] == [(1, "x"), (2, "y"), (3, "z")]
 
 
-def test_el_relevo_del_17_no_reescribe_el_16_ni_duplica_el_regional_de_portbou() -> None:
-    start = dt.date(2026, 12, 17)
+@pytest.mark.parametrize(
+    ("first", "raw", "kept", "number_count"),
+    [(17, 6015, 5123 - 65 + 10, 1303 - 18 + 10), (18, 5971, 5020, 1317)],
+)
+def test_el_relevo_conserva_el_dia_anterior_y_no_duplica_el_regional_de_portbou(
+    first: int, raw: int, kept: int, number_count: int
+) -> None:
+    start = dt.date(2026, 12, first)
     spec = next(
         s for s in load_feeds(SOURCES) if s.operator_id == "renfe" and s.retrieved_on == start
     )
@@ -407,10 +413,10 @@ def test_el_relevo_del_17_no_reescribe_el_16_ni_duplica_el_regional_de_portbou()
     feed = read_feed(
         DATA_DIR / spec.file, trip_changes=spec.trip_changes, active_from=spec.active_from
     )
-    assert (feed.trips_in_file, len(feed.trips)) == (6015, 5123 - 65 + 10)
+    assert (feed.trips_in_file, len(feed.trips)) == (raw, kept)
     assert feed.feed_start == start and feed.feed_end == dt.date(2027, 9, 29)
     assert min(feed.daily_numbers()) == start
-    assert feed.daily_numbers()[start] == 1303 - 18 + 10
+    assert feed.daily_numbers()[start] == number_count
     assert [c.regional_offer.route for c in spec.trip_changes if c.regional_offer] == ["R13"]
     numbers = {t.train_number for t in feed.trips.values()}
     assert (
@@ -430,7 +436,7 @@ def test_el_relevo_del_17_no_reescribe_el_16_ni_duplica_el_regional_de_portbou()
         }
         & numbers
     )
-    for day in (start, dt.date(2026, 12, 18), dt.date(2027, 1, 15)):
+    for day in {start, dt.date(2026, 12, 18), dt.date(2027, 1, 15)}:
         runs = [t for t in feed.trips.values() if day in feed.service_dates[t.service_id]]
         stops = {t.train_number: [s.stop_id for s in t.stop_times] for t in runs}
         assert len(stops) == len(runs)
