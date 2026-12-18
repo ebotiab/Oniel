@@ -271,7 +271,9 @@ def test_lleida_stops_leave_by_reus_or_by_valls(spec: NetworkSpec) -> None:
     days = ("2026-12-15", "2026-12-16", "2026-12-17")
     expected = {f"{n}1{day}" for n in numbers for day in days}
     expected.add("1809612026-12-15@2026-12-16")
-    assert diversion.trip_ids and len(diversion.trip_ids) == len(expected) == 25
+    # La edición del 18 añade la parada regional a los viajes del 18 al 21.
+    expected.add("1809612026-12-17@2026-12-18")
+    assert diversion.trip_ids and len(diversion.trip_ids) == len(expected) == 26
     assert set(diversion.trip_ids) == expected
     assert rule.consecutive_stop_ids == [RODA_DE_MAR, "71600"]
     assert rule.stop_mappings[LLEIDA].exits == [SANT_VICENC]

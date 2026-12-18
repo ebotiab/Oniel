@@ -8723,10 +8723,10 @@
           ]
         },
         {
-          "source_id": "renfe-regionales-2026-12-17",
+          "source_id": "renfe-regionales-2026-12-18",
           "period": [
-            "2026-12-16",
-            "2027-01-15"
+            "2026-12-18",
+            "2027-01-16"
           ],
           "trip_ids": [
             "1805412026-12-17",
@@ -8746,10 +8746,10 @@
           }
         },
         {
-          "source_id": "renfe-regionales-2026-12-17",
+          "source_id": "renfe-regionales-2026-12-18",
           "period": [
-            "2026-12-16",
-            "2027-01-15"
+            "2026-12-18",
+            "2027-01-16"
           ],
           "trip_ids": [
             "1805512026-12-17",
@@ -8769,10 +8769,10 @@
           }
         },
         {
-          "source_id": "renfe-regionales-2026-12-17",
+          "source_id": "renfe-regionales-2026-12-18",
           "period": [
-            "2026-12-16",
-            "2027-01-15"
+            "2026-12-18",
+            "2027-01-16"
           ],
           "trip_ids": [
             "1809312026-12-22",
@@ -8791,10 +8791,10 @@
           }
         },
         {
-          "source_id": "renfe-regionales-2026-12-17",
+          "source_id": "renfe-regionales-2026-12-18",
           "period": [
-            "2026-12-16",
-            "2027-01-15"
+            "2026-12-18",
+            "2027-01-16"
           ],
           "trip_ids": [
             "3509312026-12-17"
@@ -8812,10 +8812,10 @@
           }
         },
         {
-          "source_id": "renfe-regionales-2026-12-17",
+          "source_id": "renfe-regionales-2026-12-18",
           "period": [
-            "2026-12-16",
-            "2027-01-15"
+            "2026-12-18",
+            "2027-01-16"
           ],
           "trip_ids": [
             "1809612026-12-17",
@@ -8842,7 +8842,7 @@
           ],
           "period": [
             "2026-12-22",
-            "2027-01-15"
+            "2027-01-16"
           ],
           "confirmed_departure": {
             "stop_id": "71700",
@@ -9572,22 +9572,12 @@
           ]
         },
         {
-          "source_id": "renfe-regionales-2026-12-17",
+          "source_id": "renfe-regionales-2026-12-18",
           "trip_ids": [],
           "regional_offer": {
-            "file": "rodalies_2026-12-17.zip",
+            "file": "rodalies_2026-12-18.zip",
             "route": "R13",
             "trips": [
-              "5150J33500R13",
-              "5150J33501R13",
-              "5150J33502R13",
-              "5150J33503R13",
-              "5150J33504R13",
-              "5150J33505R13",
-              "5150J33506R13",
-              "5150J33507R13",
-              "5150J33508R13",
-              "5150J33509R13",
               "5151V33500R13",
               "5151V33501R13",
               "5151V33502R13",
@@ -9727,7 +9717,17 @@
               "5179V33506R13",
               "5179V33507R13",
               "5179V33508R13",
-              "5179V33509R13"
+              "5179V33509R13",
+              "5180S33500R13",
+              "5180S33501R13",
+              "5180S33502R13",
+              "5180S33503R13",
+              "5180S33504R13",
+              "5180S33505R13",
+              "5180S33506R13",
+              "5180S33507R13",
+              "5180S33508R13",
+              "5180S33509R13"
             ]
           }
         },
@@ -13373,6 +13373,18 @@
       "coverage": "Renfe publica diez lanzaderas entre Lleida y Les Borges el 15 de enero. Entre el 1 y el 14 no constan estos trenes. La edición llega al 15 de enero y confirma el paso por L’Aldea y la salida de Vilanova del 18096 hasta esa fecha.",
       "notes": "Selección reproducible de las ofertas regionales de Rodalies de Catalunya. Las circulaciones de Cercanías quedan fuera. Los trenes 33573 y 33558 del plan por Vilafranca coinciden con los servicios 18093 y 18096, con diferencias de paradas y minutos que se detallan en la documentación. Se conserva el fichero del día 16 para su periodo. El original de https://ssl.renfe.com/ftransit/Fichero_CER_FOMENTO/fomento_transit.zip tiene huella SHA-256 0dcc28d135a5116e63db79501881cfca34c21a7b0b226d30e03f9d3de0568303.",
       "file": "raw/renfe/rodalies_2026-12-17.zip"
+    },
+    {
+      "id": "renfe-regionales-2026-12-18",
+      "name": "Lanzaderas de Les Borges Blanques y paradas de la R16 en enero",
+      "publisher": "Renfe Viajeros",
+      "url": "https://data.renfe.com/dataset/horarios-cercanias",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "retrieved_on": "2026-12-18",
+      "coverage": "Del 18 de diciembre al 16 de enero. Se confirma una jornada más para las diez lanzaderas entre Lleida y Les Borges, el paso por L’Aldea de los regionales de Tortosa y la salida del 18096 de Vilanova i la Geltrú.",
+      "notes": "La oferta regional de Catalunya añade 117 combinaciones de número y fecha el sábado 16 de enero. Los demás días comunes coinciden con la edición anterior. Los servicios de cercanías y los transbordos en autobús quedan fuera. Se conserva el extracto de las seis familias de regionales y se contrastan sus fragmentos con el horario nacional. El original de https://ssl.renfe.com/ftransit/Fichero_CER_FOMENTO/fomento_transit.zip tiene huella SHA-256 a3c68e10b67f1ce9b55b3dff6196d25f7bbe0aac11ae308746495c961de9c6cb.",
+      "file": "raw/renfe/rodalies_2026-12-18.zip"
     },
     {
       "id": "fgc-rl2",

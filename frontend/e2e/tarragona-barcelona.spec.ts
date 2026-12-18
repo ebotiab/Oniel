@@ -108,7 +108,7 @@ test.describe('La línea Tarragona – Vilanova i la Geltrú – Barcelona', () 
 test('en las obras no se asignan los trenes de Vilafranca a la vía de Vilanova', { tag: '@api' }, async ({ request }) => {
   test.skip(Boolean(process.env.ONIEL_E2E_STATIC), 'el contraste de cinco fechas necesita la API')
   const numeros = ['15032', '15035', '17050', '17056', '17501', '17505', '18093', '18096']
-  for (const date of ['2026-12-11', '2026-12-15', '2026-12-18', '2026-12-21', '2026-12-22']) {
+  for (const date of ['2026-12-11', '2026-12-15', '2026-12-18', '2026-12-19', '2026-12-20', '2026-12-21', '2026-12-22']) {
     const params = { date }
     const respuesta = await request.get('/api/nodes/vilanova-i-la-geltru/services', { params })
     expect(respuesta.ok()).toBe(true)
@@ -128,6 +128,10 @@ test('en las obras no se asignan los trenes de Vilafranca a la vía de Vilanova'
       expect(estacion.calls).toEqual([])
       expect(estacion.destinations).toEqual([])
       expect(costa.passes).toEqual([])
+      const desvio = await request.get('/api/segments/sant-vicenc-vilafranca:martorell-central:castellbisbal/services', { params })
+      expect(desvio.ok()).toBe(true)
+      const interior = await desvio.json() as SegmentServicesOut
+      expect(interior.passes.map((p) => p.service.train_number).sort()).toEqual(numeros)
       const consulta = await request.get('/api/nodes/sant-vicenc-de-calders/services', { params })
       expect(consulta.ok()).toBe(true)
       const nudo = await consulta.json() as NodeServicesOut
@@ -176,7 +180,7 @@ test('la R16 vuelve a parar en el empalme y ofrece una sola salida a cada destin
   }
   for (const [date, trenes, paradas] of [
     ['2026-12-15', 29, 29], ['2026-12-18', 34, 37],
-    ['2026-12-22', 32, 36], ['2027-01-14', 32, 36], ['2027-01-15', 34, 38], ['2027-01-16', 31, 31],
+    ['2026-12-22', 32, 36], ['2027-01-14', 32, 36], ['2027-01-15', 34, 38], ['2027-01-16', 31, 35],
   ] as const) {
     const nudo = await estacion(id, date)
     expect(nudo.calls).toHaveLength(paradas)
@@ -220,7 +224,7 @@ test('el 18096 sigue desde Vilanova una sola vez y con el minuto de cada horario
   }
   for (const [date, hora] of [
     ['2026-12-21', null], ['2026-12-22', '23:02'], ['2027-01-01', '23:02'],
-    ['2027-01-14', '23:02'], ['2027-01-15', '23:02'], ['2027-01-16', '23:01'], ['2027-01-24', '23:01'],
+    ['2027-01-14', '23:02'], ['2027-01-15', '23:02'], ['2027-01-16', '23:02'], ['2027-01-17', '23:01'], ['2027-01-24', '23:01'],
   ] as const) {
     const a = await ficha(origen, date)
     const b = await ficha(destino, date)
