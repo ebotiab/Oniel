@@ -308,6 +308,7 @@ Un cierre de todo el día en el tramo de ancho estándar de Portbou a la fronter
 | Pravia – Trubia (9 tramos) | 4 el 18/12 | La línea llega a la aguja que da acceso al andén |
 | Oviedo – Trubia (9 tramos) | 4 el 18/12 | Un cierre entre la aguja y el andén puede afectar a la entrada y a la salida del mismo tren |
 | Oviedo – Llanes – Santander (53 tramos) | 8 hasta Llanes y 4 desde allí a Santander el 18/12 | En La Corredoria se cuentan los ocho pasos aunque solo cuatro trenes paran |
+| Santander – Bilbao La Concordia (38 tramos) | 6 hasta Aranguren y 8 desde allí a Bilbao el 18/12 | El 24 y el 31 solo cruzan de Marrón a Karrantza cuatro regionales |
 | Ourense – Vigo-Guixar | 19 el 18/12 | Cuatro regionales entre Ourense y Guillarei y quince entre Redondela y Guixar. Los cinco tramos de Guillarei a la aguja de Redondela se mantienen en el mapa mientras dura el transbordo. En el acceso común a Redondela desde la aguja pasan los quince trenes de Pontevedra. |
 | Tui y enlace de Guillarei | Transbordo el 18/12 | Se conserva la vía hasta la frontera. El autobús del Celta queda fuera de los recuentos y del cálculo de alternativas. |
 | A Angueira – Vilagarcía | 20 por Padrón y 35 por Padrón-Barbanza el 18/12 | Por las dos vías se alcanza Vilagarcía. Poder rodear el corte no garantiza que se conserven las paradas intermedias. |
