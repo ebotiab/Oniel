@@ -31,6 +31,8 @@ from pertus import perthus
 from portbou import approaches, metres
 from sagrera import alignment, girona, replace_lateral
 from valencia import diversions
+from zafra import bifurcacion as salida_zafra
+from zafra import huelva as acceso_huelva
 
 TO_GRID = Transformer.from_crs(4326, 25830, always_xy=True).transform
 ALIASES = {
@@ -256,6 +258,46 @@ class Network:
         self.names[red] = "Aguja de entrada a Redondela"
         self.points[red] = pos
         via["068100060"][red] = pos
+        zafra = "aguja-512"
+        pos = salida_zafra(
+            checked_path(records, "osm-512-zafra", base),
+            project(lines["045160020"]),
+            project(lines["045120010"]),
+            TO_GRID,
+        )
+        self.names[zafra] = "Bifurcación de Zafra"
+        self.points[zafra] = pos
+        via["045160020"][zafra] = pos
+        sur = "aguja-huelva"
+        limite = "limite-512"
+        enlace, cola = acceso_huelva(
+            checked_path(records, "osm-512-zafra", base),
+            checked_path(records, "osm-512-huelva", base),
+            checked_path(records, "osm-440-huelva", base),
+            project(lines["045120060"]),
+            project(lines["044400090"]),
+            TO_GRID,
+        )
+        self.names[sur] = "Aguja de Huelva Mercancías"
+        self.names[limite] = "Fin cartográfico de la 512 en Huelva Mercancías"
+        self.points[sur] = enlace
+        self.points[limite] = Point(cola.coords[0])
+        via["044400090"][sur] = enlace
+        self.add(
+            Section(
+                "osm-512-huelva",
+                "OSM-512-HU",
+                "512",
+                limite,
+                sur,
+                round(cola.length),
+                "I",
+                cola,
+                "E",
+            ),
+            {},
+        )
+
         for key, r in lines.items():
             p = r["properties"]
             a, b = p["DEPORIGEN"], p["DEPDESTINO"]
@@ -292,6 +334,14 @@ class Network:
                 common_metres = round(p["LONGITUD"] * shared824 / path.length)
                 path = substring(path, shared824, path.length)
                 a = red
+            if key == "045120060":
+                if (a, b) != ("42020", "43023"):
+                    raise ValueError("Revisar el extremo de la 512 en Huelva")
+                b = limite
+            if key == "045120010":
+                if (a, b) != ("40100", "42005"):
+                    raise ValueError("Revisar la primera sección de la línea de Huelva")
+                a = zafra
             if key == "061840010":
                 if (a, b) != ("08205", "B1507"):
                     raise ValueError("Revisar el acceso de Vilecha")

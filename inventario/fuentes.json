@@ -3966,5 +3966,41 @@
     "origen": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
     "consulta": "2026-12-18T00:14:57+01:00",
     "sha256": "cf8b27ec27f379279f5bd5db6df6edc9dcb2c5f7a4a9bf28bcb785bbeb0538d6"
+  },
+  "osm-512-zafra": {
+    "autor": "© OpenStreetMap contributors",
+    "licencia": "ODbL 1.0",
+    "condiciones": "https://www.openstreetmap.org/copyright",
+    "ficha": "https://www.openstreetmap.org/relation/2424051",
+    "uso": "Aguja de salida hacia Huelva. Los dos primeros elementos ferroviarios de la relación son de la 516.",
+    "origen": "https://api.openstreetmap.org/api/0.6/relation/2424051/full.json",
+    "consulta": "2026-12-18",
+    "sha256_descarga": "f048d5bb9ed920e45bf89dce3f3d88a5dd9f05381ff060697473d41fc799dc97",
+    "sha256": "f048d5bb9ed920e45bf89dce3f3d88a5dd9f05381ff060697473d41fc799dc97",
+    "archivo": "originales/osm-512-zafra_2026-12-18.json.gz"
+  },
+  "osm-512-huelva": {
+    "autor": "© OpenStreetMap contributors",
+    "licencia": "ODbL 1.0",
+    "condiciones": "https://www.openstreetmap.org/copyright",
+    "ficha": "https://www.openstreetmap.org/way/195670797",
+    "uso": "Último tramo de la vía general de Zafra hasta la aguja 2060961206, sin entrar en las vías de apartado.",
+    "origen": "https://api.openstreetmap.org/api/0.6/way/195670797/full.json",
+    "consulta": "2026-12-18",
+    "sha256_descarga": "13efdd94a7a2fee0cee4034344825cddb955fa6dd7fd3945064d16b9f1b86d5b",
+    "sha256": "13efdd94a7a2fee0cee4034344825cddb955fa6dd7fd3945064d16b9f1b86d5b",
+    "archivo": "originales/osm-512-huelva_2026-12-18.json.gz"
+  },
+  "osm-440-huelva": {
+    "autor": "© OpenStreetMap contributors",
+    "licencia": "ODbL 1.0",
+    "condiciones": "https://www.openstreetmap.org/copyright",
+    "ficha": "https://www.openstreetmap.org/way/181752297",
+    "uso": "Posición de la aguja donde se reúnen las vías de Zafra y Sevilla hacia Huelva.",
+    "origen": "https://api.openstreetmap.org/api/0.6/way/181752297/full.json",
+    "consulta": "2026-12-18",
+    "sha256_descarga": "304c753254dc58cd05db986cce397e68081725fc33463551d4550865b2d82122",
+    "sha256": "304c753254dc58cd05db986cce397e68081725fc33463551d4550865b2d82122",
+    "archivo": "originales/osm-440-huelva_2026-12-18.json.gz"
   }
 }

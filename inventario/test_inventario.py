@@ -392,6 +392,7 @@ class Infraestructura(unittest.TestCase):
                 *"23005 23009 23010 23011 23000 23001 31303 31304 31306 31308".split(),
                 *"10504 10503 10502 10501 31002 31006 31104 31106 31107 31108 31109 31112".split(),
                 *"35400 35402 35405 35406".split(),
+                *"42005 42006 42008 42009 42012 42013 42015 42016 42018 42019 42020 43019".split(),
                 *"30002 37500 40002 40004 40005 40006 40008 40100 40105 40107 40108 40113 40115 40119 40122 50700 51003".split(),
             }
         )
@@ -607,6 +608,29 @@ class Infraestructura(unittest.TestCase):
             self.assertEqual(sum(s.part.length for s in rec), 196250)
             self.assertNotIn("169820050", {s.part.section.key for s in route})
             self.assertEqual(len(rec), len({s.part.key for s in rec}))
+
+    def test_las_dos_salidas_de_zafra_comparten_la_via_hasta_la_aguja(self):
+        eje = self.axes["512"]
+        (comun,) = eje.cut("40100", "aguja-512")
+        self.assertEqual(comun, self.axes["516"].cut("40100", "aguja-512")[0])
+        self.assertEqual(comun.part.length, 436)
+        self.assertEqual(sum(s.part.length for s in eje.cut("aguja-512", "limite-512")), 180_774)
+        (paralela,) = eje.cut("limite-512", "aguja-huelva")
+        self.assertEqual(paralela.part.length, 1298)
+        acceso = self.axes["440"]
+        self.assertEqual(sum(t.part.length for t in acceso.cut("43023", "aguja-huelva")), 1275)
+        self.assertEqual(sum(t.part.length for t in acceso.cut("aguja-huelva", "43019")), 2519)
+        for cabecera in ("40100 42005 42006 42008", "42008"):
+            viajeros = tuple((cabecera + " 42009 42012 42013 42015 42020 43019").split())
+            trayecto = (*eje.cut(viajeros[0], "aguja-huelva"), *acceso.cut("aguja-huelva", "43019"))
+            for seq in (viajeros, viajeros[::-1]):
+                ruta, estado = itinerary(self.axes, self.rules, "MD", seq, "renfe")
+                self.assertEqual(estado, "asignado")
+                self.assertEqual(
+                    [s.part.key for s in ruta],
+                    [s.part.key for s in (trayecto if seq == viajeros else trayecto[::-1])],
+                )
+                self.assertEqual(len(ruta), len({s.part.key for s in ruta}))
 
     def test_los_regionales_de_extremadura_se_separan_en_zafra(self):
         norte = tuple("37500 40002 40004 40005 40006 40008 40100".split())
