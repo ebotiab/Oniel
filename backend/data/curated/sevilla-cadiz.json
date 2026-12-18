@@ -504,8 +504,11 @@
       "via": [
         {
           "line": "utrera-osuna-bobadilla",
-          "node": "bif-utrera",
-          "external_exit": "bobadilla"
+          "node": "bif-utrera"
+        },
+        {
+          "line": "bobadilla-el-chorro-malaga",
+          "node": "bobadilla"
         }
       ]
     },
@@ -516,8 +519,11 @@
       "via": [
         {
           "line": "utrera-osuna-bobadilla",
-          "node": "bif-utrera",
-          "external_exit": "bobadilla"
+          "node": "bif-utrera"
+        },
+        {
+          "line": "bobadilla-el-chorro-malaga",
+          "node": "bobadilla"
         }
       ]
     },
@@ -528,8 +534,11 @@
       "via": [
         {
           "line": "utrera-osuna-bobadilla",
-          "node": "bif-utrera",
-          "external_exit": "bobadilla"
+          "node": "bif-utrera"
+        },
+        {
+          "line": "bobadilla-el-chorro-malaga",
+          "node": "bobadilla"
         }
       ]
     },
@@ -540,8 +549,11 @@
       "via": [
         {
           "line": "utrera-osuna-bobadilla",
-          "node": "bif-utrera",
-          "external_exit": "bobadilla"
+          "node": "bif-utrera"
+        },
+        {
+          "line": "bobadilla-el-chorro-malaga",
+          "node": "bobadilla"
         }
       ]
     }

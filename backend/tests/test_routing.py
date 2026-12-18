@@ -447,6 +447,7 @@ def test_graph_joins_the_lines_at_their_shared_nodes(graph: Graph, network: Red)
             + 17  # Mérida – Zafra – Los Rosales
             + 22  # Ciudad Real – Puertollano – Mérida
             + 14  # Bifurcación Utrera – Bobadilla por Osuna
+            + 6  # de Bobadilla a Málaga por El Chorro
             + 35  # Guadalajara a Casetas por el valle del Jalón
             + 6  # Chamartín a Guadalajara por la vía de contorno
         )
@@ -461,6 +462,14 @@ def test_graph_joins_the_lines_at_their_shared_nodes(graph: Graph, network: Red)
         "lav-cordoba-malaga",
         "lav-antequera-granada",
         "utrera-osuna-bobadilla",
+    }
+    assert {e.line_id for e in graph.edges_at("bobadilla")} == {
+        "utrera-osuna-bobadilla",
+        "bobadilla-el-chorro-malaga",
+    }
+    assert {e.line_id for e in graph.edges_at("malaga-maria-zambrano")} == {
+        LAV_MALAGA,
+        "bobadilla-el-chorro-malaga",
     }
     assert {e.line_id for e in graph.edges_at("badajoz")} == {
         "lav-plasencia-badajoz",
@@ -1727,12 +1736,18 @@ def test_the_network_tells_which_way_each_segment_leaves_every_junction(graph: G
     assert sides[from_atocha] == sides[from_chamartin]
 
 
-def test_from_sevilla_to_malaga_the_train_reverses_in_cordoba(graph: Graph) -> None:
-    """En la bifurcación de Málaga no se puede pasar de la línea de Sevilla a la de Málaga: el
-    recorrido sigue hasta Córdoba, invierte la marcha y vuelve (295,8 km, no los 266,9 que daba
-    el giro). Es lo que hacen los trenes."""
+def test_de_sevilla_a_malaga_por_el_chorro_o_por_cordoba(graph: Graph) -> None:
+    """El regional sigue la 422 hacia los andenes ibéricos de Santa Ana.
+    Por la alta velocidad sí se invierte la marcha en Córdoba.
+    """
     sevilla, malaga = "sevilla-santa-justa", "malaga-maria-zambrano"
-    route = find_routes(graph, sevilla, malaga)[0]
+    via, route = find_routes(graph, sevilla, malaga)
+    assert (via.length_km, via.reverse_node_ids) == (219.7, [])
+    assert via.line_ids == ["sevilla-cadiz", "utrera-osuna-bobadilla", "bobadilla-el-chorro-malaga"]
+    assert via.segment_ids[-6] == "bobadilla-el-chorro-malaga:bobadilla:el-chorro-caminito-del-rey"
+    assert "bif-utrera" in via.node_ids and "utrera" not in via.node_ids
+    assert "bobadilla" in via.node_ids and "el-chorro-caminito-del-rey" in via.node_ids
+    assert CORDOBA not in via.node_ids
     assert (route.length_km, route.reverse_node_ids) == (295.8, [CORDOBA])
     assert route.line_ids == [LAV, LAV_MALAGA]
     # tres trechos: hasta Córdoba, de vuelta a la bifurcación y la línea de Málaga
@@ -1746,13 +1761,19 @@ def test_from_sevilla_to_malaga_the_train_reverses_in_cordoba(graph: Graph) -> N
     between = f"{LAV}:cordoba:bif-malaga"
     assert route.segment_ids.count(between) == 2 and route.via.count("Córdoba") == 1
     # en sentido contrario, lo mismo
-    back = find_routes(graph, malaga, sevilla)[0]
+    regreso, back = find_routes(graph, malaga, sevilla)
+    assert regreso.segment_ids == via.segment_ids[::-1]
+    assert regreso.reverse_node_ids == []
     assert (back.length_km, back.reverse_node_ids) == (295.8, [CORDOBA])
     assert back.segment_ids == route.segment_ids[::-1]
-    # con el tramo hasta Córdoba cerrado no hay dónde invertir la marcha: no hay recorrido corto
+    # Al cerrar la entrada a Córdoba se conserva el recorrido de vía ibérica.
     closed = find_routes(graph, sevilla, malaga, Scenario(closures=[between]))
-    assert all(r.length_km > 2 * 295.8 for r in closed)
-    assert shortest_route(graph, sevilla, malaga) == route
+    assert closed == [via]
+    assert shortest_route(graph, sevilla, malaga) == via
+    # Si se cierra el desfiladero de los Gaitanes, queda la alta velocidad.
+    corte = Scenario(closures=[via.segment_ids[-5]])
+    assert find_routes(graph, sevilla, malaga, corte) == [route]
+    assert shortest_route(graph, sevilla, malaga, corte) == route
 
 
 def test_el_cambiador_comunica_los_dos_anchos_de_delicias(graph: Graph) -> None:

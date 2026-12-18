@@ -401,6 +401,7 @@ async def test_a_new_file_keeps_the_previous_dataset(
     passes += 301 + 724  # Córdoba a Los Naranjos por Palma del Río
     passes += 300 + 428  # de Ciudad Real a Mérida por Cabeza del Buey
     passes += 76 + 348  # de la bifurcación Utrera a Bobadilla por Osuna
+    passes += 35 + 121  # de Bobadilla a Málaga por El Chorro
     # los tres enlaces de #260: Soto de Cerrato, Aljucén a La Garrovilla y el túnel de Madrid
     passes += 6 + 128 + (555 + 387)
     passes += 1427 + 342  # Vitoria–Irún
