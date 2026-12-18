@@ -1,0 +1,196 @@
+{
+  "commit": "44c7958e4b555916296cfa1b5bc20f3a7e7587f5",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-18T14:41:39+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-18T13:44:37.307Z",
+    "fin": "2026-12-18T13:45:19.499Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 2336,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/ciudad-real-puertollano-merida",
+        "identificador": "esquema",
+        "t": 874,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/ciudad-real-puertollano-merida:almadenejos-almaden:guadalmez-los-pedroches",
+        "identificador": "lista-servicios",
+        "t": 3400,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/ciudad-real-puertollano-merida:cabeza-del-buey:almorchon",
+        "identificador": "lista-servicios",
+        "t": 2407,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/ciudad-real-puertollano-merida:villanueva-de-la-serena:don-benito",
+        "identificador": "lista-servicios",
+        "t": 3458,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/nodo/cabeza-del-buey",
+        "identificador": "lista-destinos",
+        "t": 3421,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/ciudad-real/puertollano",
+        "identificador": "recorrido",
+        "t": 1555,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/puertollano/ciudad-real",
+        "identificador": "recorrido",
+        "t": 1371,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/ciudad-real/merida",
+        "identificador": "recorrido",
+        "t": 1984,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/merida/ciudad-real",
+        "identificador": "recorrido",
+        "t": 909,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/ciudad-real-puertollano-merida:villanueva-de-la-serena:don-benito/cierre/2026-12-25/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 2959,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 4,
+      "tiles.openfreemap.org net::ERR_ABORTED": 10
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 78
+  },
+  "movil": {
+    "inicio": "2026-12-18T13:45:19.612Z",
+    "fin": "2026-12-18T13:46:02.640Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 864,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/ciudad-real-puertollano-merida",
+        "identificador": "esquema",
+        "t": 2490,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/ciudad-real-puertollano-merida:almadenejos-almaden:guadalmez-los-pedroches",
+        "identificador": "lista-servicios",
+        "t": 3997,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/ciudad-real-puertollano-merida:cabeza-del-buey:almorchon",
+        "identificador": "lista-servicios",
+        "t": 3173,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/ciudad-real-puertollano-merida:villanueva-de-la-serena:don-benito",
+        "identificador": "lista-servicios",
+        "t": 3420,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/nodo/cabeza-del-buey",
+        "identificador": "lista-destinos",
+        "t": 2697,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/ciudad-real/puertollano",
+        "identificador": "recorrido",
+        "t": 698,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/puertollano/ciudad-real",
+        "identificador": "recorrido",
+        "t": 883,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/ciudad-real/merida",
+        "identificador": "recorrido",
+        "t": 1110,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/merida/ciudad-real",
+        "identificador": "recorrido",
+        "t": 1277,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/ciudad-real-puertollano-merida:villanueva-de-la-serena:don-benito/cierre/2026-12-25/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 3443,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 5,
+      "tiles.openfreemap.org net::ERR_ABORTED": 2,
+      "oniel.vercel.app net::ERR_ABORTED": 3
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 73
+  }
+}
