@@ -1284,6 +1284,26 @@
         "adif-rtc-xativa-alcoi"
       ],
       "checked_on": "2026-12-18"
+    },
+    {
+      "id": "bobadilla-algeciras-2026-03-16",
+      "kind": "interrupcion",
+      "status": "vigente",
+      "line_id": "bobadilla-ronda-algeciras",
+      "from_node": "bobadilla",
+      "to_node": "algeciras",
+      "start_date": "2026-03-16",
+      "expected_end_date": null,
+      "expected_end_text": "Adif prevé el corte de la vía entre Bobadilla y San Roque hasta el 30 de septiembre de 2027. Renfe aún no ha confirmado la fecha de vuelta de los trenes de viajeros.",
+      "ended_on": null,
+      "reason": "Las obras de renovación de la vía y de ampliación de los túneles interrumpen el servicio ferroviario de viajeros.",
+      "note": "El plan de Media Distancia del 16 de marzo cubre en autobús el viaje entre Antequera AV y Algeciras. Para viajar a Madrid o desde allí se cambia entre tren y autobús en Antequera-Santa Ana para Ronda y en Málaga para San Roque y Algeciras. El corte total de la vía desde el 22 de septiembre afecta al tramo entre Bobadilla y San Roque, con ambas estaciones fuera del corte.",
+      "source_ids": [
+        "renfe-md-antequera-algeciras-2026-03",
+        "renfe-madrid-algeciras-2026-04",
+        "adif-rtc-bobadilla-san-roque"
+      ],
+      "checked_on": "2026-12-18"
     }
   ]
 }

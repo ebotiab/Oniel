@@ -446,6 +446,7 @@ def test_graph_joins_the_lines_at_their_shared_nodes(graph: Graph, network: Red)
             + 38  # de Santander a Bilbao La Concordia
             + 50  # de La Asunción Universidad a Aranguren
             + 11  # de Xàtiva a Alcoi
+            + 15  # de Bobadilla a Algeciras
             + 24  # la vía del Miño, la de Tui y el enlace de Guillarei
             + 16  # trece tramos de las variantes y tres divisiones en la 810 y la 824
             + 7  # entre Coto da Torre y A Grandeira
@@ -474,6 +475,7 @@ def test_graph_joins_the_lines_at_their_shared_nodes(graph: Graph, network: Red)
     assert {e.line_id for e in graph.edges_at("bobadilla")} == {
         "utrera-osuna-bobadilla",
         "bobadilla-el-chorro-malaga",
+        "bobadilla-ronda-algeciras",
     }
     assert {e.line_id for e in graph.edges_at("malaga-maria-zambrano")} == {
         LAV_MALAGA,
@@ -1352,6 +1354,15 @@ def test_tardienta_solo_comparte_el_tramo_de_tres_carriles(graph: Graph) -> None
                 )
                 for r in rutas
             )
+
+
+def test_el_camino_a_algeciras_pasa_una_sola_vez_por_bobadilla(graph: Graph) -> None:
+    for a, b in [("osuna", "algeciras"), ("algeciras", "osuna")]:
+        ruta = find_routes(graph, a, b)[0]
+        assert {"campillos", "ronda", "gaucin", "san-roque-la-linea"} <= set(ruta.node_ids)
+        assert ruta.node_ids.count("bobadilla") == 1
+        assert "el-chorro" not in ruta.node_ids
+        assert sum(i.startswith("bobadilla-ronda-algeciras:") for i in ruta.segment_ids) == 15
 
 
 def test_el_camino_de_valencia_a_alcoi_usa_una_sola_estacion_en_xativa(graph: Graph) -> None:

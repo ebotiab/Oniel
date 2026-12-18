@@ -1,0 +1,8 @@
+{
+  "consulta": "2026-12-18",
+  "url": "https://cdn.transportes.gob.es/portal-web-transportes/ferroviario/estudios_planificacion/maravillas-algeciras-ramal/fase-B/00-memoria_ei_algeciras_rev1.pdf#page=9",
+  "referencia": "Estudio informativo de la línea Bifurcación Las Maravillas – Algeciras. Ramal de acceso al puerto. Fase B, memoria, páginas 4 y 5, hojas 8 y 9 del PDF.",
+  "tramo": "Ancho ibérico y ASFA en la línea actual. Bloqueo automático con CTC de Ronda a Algeciras.",
+  "comprobacion": "Se emplean los datos de la línea en explotación, previos al proyecto del ramal portuario. La memoria identifica los dos tipos de bloqueo. El cuadro de velocidades de la entrada en Algeciras solo muestra un sentido y distingue tipos de tren.",
+  "sha256_original": "80444a43a4ccd994abc8a8315d2b12f5e1b830a114e625337df4bdd39d4d8e69"
+}

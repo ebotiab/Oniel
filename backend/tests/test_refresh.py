@@ -245,7 +245,9 @@ def test_el_recorte_de_jaen_no_se_extiende_a_otra_edicion(data_dir: Path, tmp_pa
         # durante 24 días. Cuentan el viaje publicado y el recortado.
         # Otros 431 billetes de la C2 con enlace en autobús a Alcoi
         # aparecen solo en el fichero sin los ajustes de esta edición.
-        1738 + 552 + 184 + 115 + 732 + 2 * 4 * 28 + 143 + 2 * 2 * 24 + 431,
+        # Diez autobuses a Algeciras y dos ofertas que comparten el tren
+        # de Málaga figuran cada día de la ventana solo en el original.
+        1738 + 552 + 184 + 115 + 732 + 2 * 4 * 28 + 143 + 2 * 2 * 24 + 431 + 12 * 28,
     )
     editions = [f for f in load_feeds(path) if f.source_id == FEED_SOURCE_ID]
     assert any(c.source_id == "renfe-md-almuradiel-2026-12-17" for c in editions[0].trip_changes)

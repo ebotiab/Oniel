@@ -39,9 +39,11 @@ def test_conventional_filter_selects_the_trains_that_use_the_line(
     # Leganés y entran por la regla de los que tienen Fuenlabrada como primera parada
     assert products["Media Distancia"] == 195 + 92 and products["Proximidad"] == 73 + 64
     assert (products["Regional Exprés"], products["Regional"]) == (14 + 26, 30)
-    # 8 Alvia Barcelona–Almuradiel por el filtro de corredor; 2 Alvia y 20 Intercity Madrid-Atocha
-    # Cercanías–Andalucía por las reglas de recorrido (van por esta línea hasta Manzanares)
-    assert products["Alvia"] == 8 + 2 + 55 and products["Intercity"] == 20
+    # Los 8 Alvia de Barcelona entran por el filtro. Se cuentan los Intercity de Madrid
+    # hasta Manzanares una vez, sin volver a añadir los billetes combinados de Algeciras.
+    assert products["Alvia"] == 8 + 55 and products["Intercity"] == 20
+    assert {t.train_number for t in trips}.isdisjoint({"09331", "09366"})
+    assert {"10182", "11393"} <= {t.train_number for t in trips if t.product == "Intercity"}
     assert "AVE" not in products and "AVLO" not in products
     names = {
         _stop_names(feed, t.trip_id)[0] + " → " + _stop_names(feed, t.trip_id)[-1] for t in trips

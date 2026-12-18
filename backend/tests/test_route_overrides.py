@@ -92,7 +92,6 @@ LAV, CONV, MZCR = (
 )
 RULES = {
     "atocha-cercanias-ciudad-real-por-manzanares": 20,
-    "atocha-cercanias-cordoba-por-manzanares": 2,
 }
 #: La alta velocidad de Sevilla tiene además la de los directos de Madrid a Málaga, que no paran
 #: en Córdoba y no pasan su filtro de corredor.
@@ -335,12 +334,12 @@ def test_the_diverted_trains_enter_the_three_lines(
     lav_trips = select_trips_for_spec(feed, spec)
     conv_trips = select_trips_for_spec(feed, conv_spec)
     mzcr_trips = select_trips_for_spec(feed, mzcr_spec)
-    # 317 ya entraban por el filtro; 47 no paran en Madrid y 36 no paran en Córdoba: 13 van
+    # 311 ya entraban por el filtro; 47 no paran en Madrid y 36 no paran en Córdoba: 13 van
     # directos a Málaga, 10 a Sevilla y 13 a Cádiz; 132 son los Avant de Toledo
-    assert len(lav_trips) == 317 + 47 + 36 + 132 + 40
-    # los 22 desviados y los 267 de la línea de Extremadura entran por las reglas
-    assert len(conv_trips) == 290 + 22 + 267
-    assert len(mzcr_trips) == 124 + 22  # no paran en la línea: también por las reglas
+    assert len(lav_trips) == 311 + 47 + 36 + 132 + 40
+    # los 20 desviados y los 267 de la línea de Extremadura entran por las reglas
+    assert len(conv_trips) == 290 + 20 + 267
+    assert len(mzcr_trips) == 124 + 20  # los desviados entran por la regla de Ciudad Real
     for line_spec, trips in ((spec, lav_trips), (conv_spec, conv_trips), (mzcr_spec, mzcr_trips)):
         matched = [route_for_trip(line_spec, t) for t in trips]
         by_rule = {
@@ -358,8 +357,11 @@ def test_the_diverted_trains_enter_the_three_lines(
         & {t.trip_id for t in lav_trips}
         & {t.trip_id for t in mzcr_trips}
     )
-    assert len(diverted) == 22
-    assert {feed.trips[t].product for t in diverted} == {"Intercity", "Alvia"}
+    assert len(diverted) == 20
+    assert {feed.trips[t].product for t in diverted} == {"Intercity"}
+    numeros = {feed.trips[t].train_number for t in diverted}
+    assert {"10182", "11393"} <= numeros
+    assert {"09331", "09366"}.isdisjoint(numeros)
 
 
 def test_intercity_10270_runs_madrid_manzanares_on_the_conventional_line(
@@ -471,10 +473,69 @@ def test_the_return_trip_is_resolved_mirrored(feed: GtfsFeed, lines: Lines) -> N
     assert all(p.km_increasing is False for p in lav.values())
 
 
-def test_alvia_without_ciudad_real_stop_is_measured_along_the_three_lines(
-    feed: GtfsFeed, lines: Lines
+# Las ofertas 09331 y 09366 omiten Ciudad Real. El tren real sí para allí.
+# El caso sin parada sigue probando un paso por tres líneas, sin asignar
+# los billetes combinados a un segundo tren en los datos de explotación.
+SIN_PARADA = {
+    "lav-madrid-sevilla": {
+        "id": "atocha-cercanias-cordoba-por-manzanares",
+        "description": "Caso de prueba de un tren que cruza Ciudad Real sin parar.",
+        "consecutive_stop_ids": ["18000", "50500"],
+        "stop_mappings": {
+            "18000": {
+                "exits": ["ciudad-real"],
+                "via": [
+                    {"line": "manzanares-ciudad-real", "node": "ciudad-real"},
+                    {"line": "convencional-madrid-alcazar-cordoba", "node": "manzanares"},
+                ],
+            }
+        },
+    },
+    "convencional-madrid-alcazar-cordoba": {
+        "id": "atocha-cercanias-cordoba-por-manzanares",
+        "description": "Caso de prueba de un tren que cruza Ciudad Real sin parar.",
+        "consecutive_stop_ids": ["18000", "50500"],
+        "to_stop_id": "50500",
+        "stop_mappings": {
+            "50500": {
+                "exits": ["manzanares"],
+                "via": [
+                    {"line": "manzanares-ciudad-real", "node": "manzanares"},
+                    {"line": "lav-madrid-sevilla", "node": "ciudad-real"},
+                ],
+            }
+        },
+    },
+    "manzanares-ciudad-real": {
+        "id": "atocha-cercanias-cordoba-por-manzanares",
+        "description": "Caso de prueba de un tren que cruza Ciudad Real sin parar.",
+        "consecutive_stop_ids": ["18000", "50500"],
+        "to_stop_id": "50500",
+        "stop_mappings": {
+            "50500": {
+                "exits": ["ciudad-real"],
+                "via": {"line": "lav-madrid-sevilla", "node": "ciudad-real"},
+            }
+        },
+    },
+}
+
+
+@pytest.fixture
+def sin_parada(lines: Lines) -> Lines:
+    copia = {}
+    for key, (net, _) in lines.items():
+        variante = net.spec.model_copy(deep=True)
+        variante.route_overrides.append(RouteOverride.model_validate(SIN_PARADA[key]))
+        red = build_network(variante, DATA_DIR)
+        copia[key] = (red, loaded_line(red))
+    return copia
+
+
+def test_oferta_sin_parada_en_ciudad_real_por_tres_lineas(
+    feed: GtfsFeed, sin_parada: Lines
 ) -> None:
-    """Alvia 09366: Madrid-Atocha Cercanías 6:00 → Córdoba 9:45/10:05 → Antequera → Ronda → Algeciras.
+    """Billete 09366: Madrid-Atocha Cercanías 6:00 → Córdoba 9:45/10:05 → Antequera → Ronda → Algeciras.
 
     Sin parada en Ciudad Real, las 3 h 45 se reparten entre las tres líneas: 196,1 km por la
     convencional hasta Manzanares, 64,4 km por la de Manzanares a Ciudad Real y 172,9 km por la
@@ -482,6 +543,7 @@ def test_alvia_without_ciudad_real_stop_is_measured_along_the_three_lines(
     LAV, Madrid-Atocha Cercanías es una salida por Ciudad Real, y en los dos casos el camino cruza
     la tercera línea. En esta, el tren pasa de largo: las dos paradas están en las otras.
     """
+    lines = sin_parada
     trip = trip_named(feed, "09366", "18000", "55020")  # termina en Algeciras
     lav_nodes, conv_nodes = lines[LAV][1].nodes, lines[CONV][1].nodes
     mzcr_km = lines[MZCR][0].line.polyline.length_km
@@ -542,9 +604,11 @@ def test_alvia_without_ciudad_real_stop_is_measured_along_the_three_lines(
 
 
 def test_no_diverted_train_is_explained_with_a_straight_line(
-    feed: GtfsFeed, spec: NetworkSpec, lines: Lines
+    feed: GtfsFeed, sin_parada: Lines
 ) -> None:
-    """Entre Madrid y Córdoba los 22 viajes se miden por las líneas cargadas, nunca en línea recta."""
+    """Las 22 ofertas originales se miden por las líneas cargadas, nunca en línea recta."""
+    lines = sin_parada
+    spec = lines[LAV][0].spec
     # (las otras reglas de la línea son las de los AVE de Barcelona y Valencia que no paran en Madrid)
     diverted = [
         t
@@ -913,6 +977,7 @@ def test_validate_reports_the_rules_and_no_problems() -> None:
         "santander-bilbao-concordia.json": {},
         "asuncion-aranguren.json": {},
         "xativa-alcoi.json": {},
+        "bobadilla-ronda-algeciras.json": {},
         "enlace-cambiador-burgos.json": {
             "cambiador-burgos-valladolid": 93,
             "cambiador-burgos-palencia": 6,
@@ -978,9 +1043,9 @@ def test_validate_reports_the_rules_and_no_problems() -> None:
         assert "indeterminado" not in r["gtfs"]["passes"]
     granada = reports[LBMG_SPEC.name]["gtfs"]
     assert granada["trips"] == 34 and granada["passes"] == {"publicado": 6, "estimado": 62}
-    assert reports[CONV_SPEC.name]["gtfs"]["trips"] == 290 + 22 + 267
-    assert reports[SPEC.name]["gtfs"]["trips"] == 317 + 47 + 36 + 132 + 40
-    assert reports[MZCR_SPEC.name]["gtfs"]["trips"] == 146
+    assert reports[CONV_SPEC.name]["gtfs"]["trips"] == 290 + 20 + 267
+    assert reports[SPEC.name]["gtfs"]["trips"] == 311 + 47 + 36 + 132 + 40
+    assert reports[MZCR_SPEC.name]["gtfs"]["trips"] == 144
     assert reports[BCN_SPEC.name]["gtfs"]["trips"] == 571
     assert reports[MADRID_PLASENCIA_SPEC.name]["gtfs"]["trips"] == 267
     assert reports[LAV_BADAJOZ_SPEC.name]["gtfs"]["trips"] == 330
@@ -988,15 +1053,14 @@ def test_validate_reports_the_rules_and_no_problems() -> None:
     assert reports[MONFRAGUE_CACERES_SPEC.name]["gtfs"]["trips"] == 13
     assert reports[BYPASS_ZARAGOZA_SPEC.name]["gtfs"]["trips"] == 97
     assert reports[BYPASS_LLEIDA_SPEC.name]["gtfs"]["trips"] == 224
-    assert reports[MZCR_SPEC.name]["gtfs"]["passes"] == {"publicado": 124 * 3, "estimado": 22 * 3}
+    assert reports[MZCR_SPEC.name]["gtfs"]["passes"] == {"publicado": 124 * 3, "estimado": 20 * 3}
 
 
 def test_validate_reports_a_via_that_cannot_be_followed(tmp_path: Path) -> None:
     """Un «via» mal encadenado volvería a la línea recta sin avisar: validate lo señala."""
     raw = json.loads(CONV_SPEC.read_text(encoding="utf-8"))
-    rule = next(
-        r for r in raw["route_overrides"] if r["id"] == "atocha-cercanias-cordoba-por-manzanares"
-    )
+    rule = json.loads(json.dumps(SIN_PARADA[CONV]))
+    raw["route_overrides"].append(rule)
     rule["stop_mappings"]["50500"]["via"] = [
         {"line": MZCR, "node": "manzanares"},
         {"line": LAV, "node": "cordoba"},

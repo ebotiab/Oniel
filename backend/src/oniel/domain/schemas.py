@@ -5,7 +5,14 @@ from __future__ import annotations
 import datetime as dt
 from typing import Any, Literal
 
-from pydantic import BaseModel, Field, computed_field, field_serializer, field_validator
+from pydantic import (
+    BaseModel,
+    Field,
+    computed_field,
+    field_serializer,
+    field_validator,
+    model_validator,
+)
 
 from oniel.domain.annotations import INTERRUPTION
 from oniel.domain.station_closures import StationClosure
@@ -307,6 +314,34 @@ class NetworkIndexOut(WithAnnotations):
     #: dos del mismo lado no se pueden encadenar allí. Se calcula con la geometría completa
     #: (``oniel.routing.turns``) y viaja aquí para que el visor no tenga que medir ángulos.
     turns: dict[str, dict[str, int]] = Field(default_factory=dict)
+
+    @model_validator(mode="before")
+    @classmethod
+    def _read_annotation_segments(cls, raw: Any) -> Any:
+        """El índice estático cita tramos por posición. La API conserva sus identificadores."""
+        if not isinstance(raw, dict) or not isinstance(raw.get("annotations"), list):
+            return raw
+        notes = []
+        for annotation in raw["annotations"]:
+            if not isinstance(annotation, dict) or not isinstance(
+                annotation.get("segment_ids"), list
+            ):
+                notes.append(annotation)
+                continue
+            refs = annotation["segment_ids"]
+            if not refs or isinstance(refs[0], str):
+                notes.append(annotation)
+                continue
+            collection = raw.get("segment_features")
+            if not isinstance(collection, dict) or not isinstance(collection.get("features"), list):
+                raise ValueError("Faltan los tramos del índice")
+            features = collection["features"]
+            if not all(type(i) is int and 0 <= i < len(features) for i in refs):
+                raise ValueError("Posición de tramo fuera del índice")
+            if not all(isinstance(features[i], dict) and "id" in features[i] for i in refs):
+                raise ValueError("Falta el identificador de un tramo del índice")
+            notes.append({**annotation, "segment_ids": [features[i]["id"] for i in refs]})
+        return {**raw, "annotations": notes}
 
     @field_validator("annotations", mode="before")
     @classmethod

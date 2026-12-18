@@ -292,8 +292,10 @@ type CamposNulos = {
 // En los proyectos del índice estático se omiten las claves repetidas de cada fila.
 type FuenteDeIndice = [id: string, name: string, publisher: string, url: string | null]
 type HitoDeIndice = [date: string, text: string, source_id: string]
-type AnotacionDeIndice = Omit<AnnotationOut, CamposNulos | 'sources' | 'milestones'>
+type AnotacionDeIndice = Omit<AnnotationOut, CamposNulos | 'sources' | 'milestones' | 'segment_ids'>
   & Partial<Pick<AnnotationOut, CamposNulos>> & {
+    /** El índice estático usa posiciones en segment_features. La API envía los identificadores. */
+    segment_ids: string[] | number[]
     sources: (SourceRef | FuenteDeIndice)[]
     milestones?: (Milestone | HitoDeIndice)[]
   }

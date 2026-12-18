@@ -40,13 +40,17 @@ def _write(path: Path, payload: Any) -> None:
     path.write_text(json.dumps(payload, ensure_ascii=False, default=str), encoding="utf-8")
 
 
-def _compact_annotations(notes: list[dict[str, Any]]) -> None:
-    """En el índice estático se omiten nulos y los proyectos usan columnas.
+def _compact_annotations(notes: list[dict[str, Any]], features: list[dict[str, Any]]) -> None:
+    """Los tramos se citan por su posición en el mismo fichero, sin repetir el identificador.
 
     Solo se modifica la copia JSON. La API y
     las fichas de línea mantienen sus objetos. El visor lee los dos formatos.
     """
+    positions = {feature["id"]: i for i, feature in enumerate(features)}
+    if len(positions) != len(features):
+        raise ValueError("Tramos repetidos en el índice de la red")
     for note in notes:
+        note["segment_ids"] = [positions[segment] for segment in note["segment_ids"]]
         if note["kind"] == "interrupcion":
             # El visor y AnnotationOut reponen los campos opcionales a null.
             # Conservar los valores falsos, los ceros y las listas vacías.
@@ -92,7 +96,7 @@ async def _export_snapshot(
     # El visor estático ya lee annotations. La API mantiene el alias interruptions
     # para las versiones antiguas, sin repetir todo el detalle al descargar el índice.
     contents = index.model_dump(mode="json", exclude={"interruptions"})
-    _compact_annotations(contents["annotations"])
+    _compact_annotations(contents["annotations"], contents["segment_features"]["features"])
     _write(out_dir / "index.json", contents)
     # Un fichero por línea; la carpeta se rehace entera para que no queden líneas retiradas.
     lines_dir = out_dir / "lines"

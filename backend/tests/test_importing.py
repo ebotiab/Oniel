@@ -99,7 +99,7 @@ async def test_import_all_skips_when_nothing_changed(capfire: CaptureLogfire) ->
         # final, los de la línea de Barcelona a Figueres: los Avant de Barcelona a Figueres y los
         # AVE de Barcelona a Lyon
         expected = (
-            317
+            311  # el 8 de noviembre se descartan seis billetes de enlace a Algeciras
             + 312  # los trenes de la convencional tras aplicar los transbordos de Almuradiel
             - 22
             + 22  # los regionales de Manzanares que añaden viajes
