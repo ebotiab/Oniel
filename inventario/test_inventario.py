@@ -125,6 +125,16 @@ class Publicacion(unittest.TestCase):
         self.assertEqual(parallel_intervals(ref, 100, line(1), other)[0], [(0, 100)])
         for y in [4, 5, 8, 10, 42]:
             self.assertEqual(parallel_intervals(ref, 100, line(y), other)[0], [])
+        # A 3,2 m, comprobar la décima de metro da una cota suficiente.
+        # Un trazado intermedio, superpuesto o a menos de 3 m sigue fuera.
+        paralela = LineString([(0, 3.2), (100, 3.2)])
+        self.assertEqual(parallel_intervals(ref, 100, line(0), paralela)[0], [])
+        self.assertEqual(parallel_intervals(ref, 100, line(0), paralela, fine=True)[0], [(0, 100)])
+        for y in (0.16, 1.6, 3.2):
+            self.assertEqual(parallel_intervals(ref, 100, line(y), paralela, fine=True)[0], [])
+        for d in (0, 2.98, 3.0):
+            vecino = LineString([(0, d), (100, d)])
+            self.assertEqual(parallel_intervals(ref, 100, line(0), vecino, fine=True)[0], [])
         mixto = LineString([(0, 10), (40, 10), (50, 1), (100, 1)])
         parte, ids, _, metrics = parallel_intervals(ref, 100, line(1), mixto)
         self.assertEqual(ids, ["eje:a:b"])

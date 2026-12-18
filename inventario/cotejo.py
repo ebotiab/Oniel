@@ -225,17 +225,20 @@ def total(spans):
     return result
 
 
-def parallel_intervals(geometry, length, line, other, tolerance=40):
+def parallel_intervals(geometry, length, line, other, tolerance=40, *, fine=False):
     """Solo acepta las celdas que se distinguen también del trazado vecino.
 
-    Para cada metro de geometría, P es el punto del visor más próximo al
+    Para cada celda, P es el punto del visor más próximo al
     centro de la celda. La distancia a P desde cualquier punto de la celda se
     acota por la distancia central más el semilargo. Se exige que la otra
     plataforma quede al menos tres metros más lejos de P que esa cota.
     """
     if geometry is None or line is None or other is None:
         return [], [], None, None
-    n = max(1, int(np.ceil(geometry.length)))
+    # Las dos entradas de Santander apenas superan los tres metros de
+    # separación. Las celdas de 10 cm acotan mejor la distancia sin cambiar
+    # el margen exigido ni el redondeo hacia dentro a metros completos.
+    n = max(1, int(np.ceil(geometry.length * (10 if fine else 1))))
     centers = shapely.line_interpolate_point(geometry, (np.arange(n) + 0.5) / n, normalized=True)
     pair, ds = line.index.query_nearest(centers, return_distance=True, all_matches=False)
     if len(pair[0]) != n or len(set(pair[0])) != n:
@@ -483,7 +486,11 @@ def contrast(axes, manifest, links, identified=None, pairs=None, sections=None):
                     raise ValueError(f"Ancho de línea distinto en {name}")
                 alt = sections[rule["alternativa"]]
                 spans, ids, max_d, reference = parallel_intervals(
-                    part.geometry, part.length, LineGeometry([model]), alt.path
+                    part.geometry,
+                    part.length,
+                    LineGeometry([model]),
+                    alt.path,
+                    fine=part.section.gauge == "ME",
                 )
                 if reference:
                     reference.update(alternativa=alt.key, ancho_mm=int(rule["ancho_mm"]))

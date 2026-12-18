@@ -1,0 +1,609 @@
+{
+  "fuente": "https://ssl.renfe.com/ftransit/Fichero_CER_FOMENTO/fomento_transit.zip",
+  "huella_cercanias": "a3c68e10b67f1ce9b55b3dff6196d25f7bbe0aac11ae308746495c961de9c6cb",
+  "huella_regionales": "557056acfe29f3ae0d8b90e1c12294fcccc3ac4baf5970e641f8118adfec6514",
+  "desde": "2026-12-18",
+  "hasta": "2027-01-16",
+  "regionales_por_numero_y_dia": 236,
+  "registros_locales": 472,
+  "sin_paradas": [
+    {
+      "numero": "71855",
+      "linea": "C5",
+      "dia": "2026-12-24"
+    },
+    {
+      "numero": "71855",
+      "linea": "C5",
+      "dia": "2026-12-31"
+    },
+    {
+      "numero": "71874",
+      "linea": "C3",
+      "dia": "2026-12-24"
+    },
+    {
+      "numero": "71874",
+      "linea": "C3",
+      "dia": "2026-12-31"
+    }
+  ],
+  "servicios_compartidos": [
+    {
+      "numero": "71851",
+      "linea": "C3",
+      "paradas": 18,
+      "dias": 28
+    },
+    {
+      "numero": "71851",
+      "linea": "C5",
+      "paradas": 13,
+      "dias": 28
+    },
+    {
+      "numero": "71853",
+      "linea": "C3",
+      "paradas": 19,
+      "dias": 30
+    },
+    {
+      "numero": "71853",
+      "linea": "C5",
+      "paradas": 13,
+      "dias": 30
+    },
+    {
+      "numero": "71855",
+      "linea": "C3",
+      "paradas": 17,
+      "dias": 2
+    },
+    {
+      "numero": "71855",
+      "linea": "C3",
+      "paradas": 19,
+      "dias": 28
+    },
+    {
+      "numero": "71855",
+      "linea": "C5",
+      "paradas": 13,
+      "dias": 28
+    },
+    {
+      "numero": "71870",
+      "linea": "C3",
+      "paradas": 19,
+      "dias": 28
+    },
+    {
+      "numero": "71870",
+      "linea": "C5",
+      "paradas": 13,
+      "dias": 28
+    },
+    {
+      "numero": "71872",
+      "linea": "C3",
+      "paradas": 19,
+      "dias": 30
+    },
+    {
+      "numero": "71872",
+      "linea": "C5",
+      "paradas": 13,
+      "dias": 30
+    },
+    {
+      "numero": "71874",
+      "linea": "C3",
+      "paradas": 19,
+      "dias": 28
+    },
+    {
+      "numero": "71874",
+      "linea": "C5",
+      "paradas": 13,
+      "dias": 30
+    },
+    {
+      "numero": "71876",
+      "linea": "C1",
+      "paradas": 17,
+      "dias": 30
+    },
+    {
+      "numero": "71876",
+      "linea": "C4",
+      "paradas": 63,
+      "dias": 30
+    },
+    {
+      "numero": "71891",
+      "linea": "C1",
+      "paradas": 17,
+      "dias": 30
+    },
+    {
+      "numero": "71891",
+      "linea": "C4",
+      "paradas": 54,
+      "dias": 30
+    }
+  ],
+  "diferencias_de_hora": [
+    {
+      "numero": "71851",
+      "linea": "C3",
+      "parada": "05657",
+      "tipo": "llegada",
+      "desfase_s": -120,
+      "dias": 28
+    },
+    {
+      "numero": "71851",
+      "linea": "C3",
+      "parada": "05672",
+      "tipo": "llegada",
+      "desfase_s": -60,
+      "dias": 28
+    },
+    {
+      "numero": "71851",
+      "linea": "C3",
+      "parada": "05672",
+      "tipo": "salida",
+      "desfase_s": -60,
+      "dias": 28
+    },
+    {
+      "numero": "71851",
+      "linea": "C3",
+      "parada": "05673",
+      "tipo": "llegada",
+      "desfase_s": -60,
+      "dias": 28
+    },
+    {
+      "numero": "71851",
+      "linea": "C3",
+      "parada": "05673",
+      "tipo": "salida",
+      "desfase_s": -60,
+      "dias": 28
+    },
+    {
+      "numero": "71851",
+      "linea": "C3",
+      "parada": "05675",
+      "tipo": "llegada",
+      "desfase_s": -60,
+      "dias": 28
+    },
+    {
+      "numero": "71851",
+      "linea": "C3",
+      "parada": "05677",
+      "tipo": "llegada",
+      "desfase_s": -60,
+      "dias": 28
+    },
+    {
+      "numero": "71851",
+      "linea": "C3",
+      "parada": "05679",
+      "tipo": "llegada",
+      "desfase_s": -60,
+      "dias": 28
+    },
+    {
+      "numero": "71851",
+      "linea": "C3",
+      "parada": "05681",
+      "tipo": "llegada",
+      "desfase_s": -60,
+      "dias": 28
+    },
+    {
+      "numero": "71851",
+      "linea": "C3",
+      "parada": "05681",
+      "tipo": "salida",
+      "desfase_s": -60,
+      "dias": 28
+    },
+    {
+      "numero": "71851",
+      "linea": "C3",
+      "parada": "05683",
+      "tipo": "llegada",
+      "desfase_s": -60,
+      "dias": 28
+    },
+    {
+      "numero": "71851",
+      "linea": "C3",
+      "parada": "05687",
+      "tipo": "llegada",
+      "desfase_s": -60,
+      "dias": 28
+    },
+    {
+      "numero": "71851",
+      "linea": "C3",
+      "parada": "05691",
+      "tipo": "llegada",
+      "desfase_s": -60,
+      "dias": 28
+    },
+    {
+      "numero": "71851",
+      "linea": "C5",
+      "parada": "05455",
+      "tipo": "llegada",
+      "desfase_s": -60,
+      "dias": 28
+    },
+    {
+      "numero": "71851",
+      "linea": "C5",
+      "parada": "05463",
+      "tipo": "llegada",
+      "desfase_s": -60,
+      "dias": 28
+    },
+    {
+      "numero": "71851",
+      "linea": "C5",
+      "parada": "05467",
+      "tipo": "llegada",
+      "desfase_s": -180,
+      "dias": 28
+    },
+    {
+      "numero": "71851",
+      "linea": "C5",
+      "parada": "05497",
+      "tipo": "llegada",
+      "desfase_s": -540,
+      "dias": 28
+    },
+    {
+      "numero": "71853",
+      "linea": "C3",
+      "parada": "05687",
+      "tipo": "llegada",
+      "desfase_s": -180,
+      "dias": 30
+    },
+    {
+      "numero": "71855",
+      "linea": "C3",
+      "parada": "05675",
+      "tipo": "llegada",
+      "desfase_s": -60,
+      "dias": 30
+    },
+    {
+      "numero": "71855",
+      "linea": "C3",
+      "parada": "05677",
+      "tipo": "llegada",
+      "desfase_s": -60,
+      "dias": 30
+    },
+    {
+      "numero": "71855",
+      "linea": "C3",
+      "parada": "05679",
+      "tipo": "llegada",
+      "desfase_s": -60,
+      "dias": 30
+    },
+    {
+      "numero": "71855",
+      "linea": "C3",
+      "parada": "05683",
+      "tipo": "llegada",
+      "desfase_s": -60,
+      "dias": 30
+    },
+    {
+      "numero": "71855",
+      "linea": "C3",
+      "parada": "05687",
+      "tipo": "llegada",
+      "desfase_s": -60,
+      "dias": 30
+    },
+    {
+      "numero": "71855",
+      "linea": "C3",
+      "parada": "05687",
+      "tipo": "salida",
+      "desfase_s": -60,
+      "dias": 2
+    },
+    {
+      "numero": "71855",
+      "linea": "C3",
+      "parada": "05689",
+      "tipo": "llegada",
+      "desfase_s": -60,
+      "dias": 28
+    },
+    {
+      "numero": "71855",
+      "linea": "C3",
+      "parada": "05689",
+      "tipo": "salida",
+      "desfase_s": -60,
+      "dias": 28
+    },
+    {
+      "numero": "71855",
+      "linea": "C3",
+      "parada": "05691",
+      "tipo": "llegada",
+      "desfase_s": -540,
+      "dias": 28
+    },
+    {
+      "numero": "71855",
+      "linea": "C5",
+      "parada": "05467",
+      "tipo": "llegada",
+      "desfase_s": -60,
+      "dias": 28
+    },
+    {
+      "numero": "71855",
+      "linea": "C5",
+      "parada": "05473",
+      "tipo": "llegada",
+      "desfase_s": -420,
+      "dias": 28
+    },
+    {
+      "numero": "71855",
+      "linea": "C5",
+      "parada": "05487",
+      "tipo": "llegada",
+      "desfase_s": -60,
+      "dias": 28
+    },
+    {
+      "numero": "71855",
+      "linea": "C5",
+      "parada": "05497",
+      "tipo": "llegada",
+      "desfase_s": -60,
+      "dias": 28
+    },
+    {
+      "numero": "71870",
+      "linea": "C3",
+      "parada": "05657",
+      "tipo": "llegada",
+      "desfase_s": -120,
+      "dias": 28
+    },
+    {
+      "numero": "71870",
+      "linea": "C3",
+      "parada": "05661",
+      "tipo": "llegada",
+      "desfase_s": -60,
+      "dias": 28
+    },
+    {
+      "numero": "71870",
+      "linea": "C3",
+      "parada": "05661",
+      "tipo": "salida",
+      "desfase_s": -60,
+      "dias": 28
+    },
+    {
+      "numero": "71870",
+      "linea": "C3",
+      "parada": "05663",
+      "tipo": "llegada",
+      "desfase_s": -180,
+      "dias": 28
+    },
+    {
+      "numero": "71870",
+      "linea": "C5",
+      "parada": "05463",
+      "tipo": "llegada",
+      "desfase_s": -180,
+      "dias": 28
+    },
+    {
+      "numero": "71870",
+      "linea": "C5",
+      "parada": "05497",
+      "tipo": "llegada",
+      "desfase_s": -360,
+      "dias": 28
+    },
+    {
+      "numero": "71872",
+      "linea": "C3",
+      "parada": "05655",
+      "tipo": "llegada",
+      "desfase_s": -60,
+      "dias": 30
+    },
+    {
+      "numero": "71872",
+      "linea": "C3",
+      "parada": "05657",
+      "tipo": "llegada",
+      "desfase_s": -120,
+      "dias": 30
+    },
+    {
+      "numero": "71872",
+      "linea": "C3",
+      "parada": "05687",
+      "tipo": "llegada",
+      "desfase_s": -420,
+      "dias": 30
+    },
+    {
+      "numero": "71872",
+      "linea": "C3",
+      "parada": "05691",
+      "tipo": "llegada",
+      "desfase_s": -60,
+      "dias": 30
+    },
+    {
+      "numero": "71872",
+      "linea": "C5",
+      "parada": "05497",
+      "tipo": "llegada",
+      "desfase_s": -60,
+      "dias": 30
+    },
+    {
+      "numero": "71874",
+      "linea": "C3",
+      "parada": "05675",
+      "tipo": "llegada",
+      "desfase_s": -60,
+      "dias": 28
+    },
+    {
+      "numero": "71874",
+      "linea": "C3",
+      "parada": "05691",
+      "tipo": "llegada",
+      "desfase_s": -300,
+      "dias": 28
+    },
+    {
+      "numero": "71874",
+      "linea": "C5",
+      "parada": "05455",
+      "tipo": "llegada",
+      "desfase_s": -60,
+      "dias": 30
+    },
+    {
+      "numero": "71874",
+      "linea": "C5",
+      "parada": "05457",
+      "tipo": "llegada",
+      "desfase_s": -60,
+      "dias": 30
+    },
+    {
+      "numero": "71874",
+      "linea": "C5",
+      "parada": "05461",
+      "tipo": "llegada",
+      "desfase_s": -60,
+      "dias": 30
+    },
+    {
+      "numero": "71874",
+      "linea": "C5",
+      "parada": "05463",
+      "tipo": "llegada",
+      "desfase_s": -60,
+      "dias": 30
+    },
+    {
+      "numero": "71874",
+      "linea": "C5",
+      "parada": "05467",
+      "tipo": "llegada",
+      "desfase_s": -60,
+      "dias": 30
+    },
+    {
+      "numero": "71874",
+      "linea": "C5",
+      "parada": "05473",
+      "tipo": "llegada",
+      "desfase_s": -480,
+      "dias": 30
+    },
+    {
+      "numero": "71874",
+      "linea": "C5",
+      "parada": "05487",
+      "tipo": "llegada",
+      "desfase_s": -60,
+      "dias": 30
+    },
+    {
+      "numero": "71876",
+      "linea": "C4",
+      "parada": "05475",
+      "tipo": "llegada",
+      "desfase_s": -180,
+      "dias": 30
+    },
+    {
+      "numero": "71876",
+      "linea": "C4",
+      "parada": "05483",
+      "tipo": "llegada",
+      "desfase_s": -180,
+      "dias": 30
+    },
+    {
+      "numero": "71876",
+      "linea": "C4",
+      "parada": "05740",
+      "tipo": "llegada",
+      "desfase_s": -60,
+      "dias": 30
+    },
+    {
+      "numero": "71876",
+      "linea": "C4",
+      "parada": "05752",
+      "tipo": "salida",
+      "desfase_s": -60,
+      "dias": 30
+    },
+    {
+      "numero": "71876",
+      "linea": "C4",
+      "parada": "14200",
+      "tipo": "llegada",
+      "desfase_s": 240,
+      "dias": 30
+    },
+    {
+      "numero": "71891",
+      "linea": "C1",
+      "parada": "05776",
+      "tipo": "llegada",
+      "desfase_s": -60,
+      "dias": 30
+    },
+    {
+      "numero": "71891",
+      "linea": "C4",
+      "parada": "05740",
+      "tipo": "salida",
+      "desfase_s": 60,
+      "dias": 30
+    },
+    {
+      "numero": "71891",
+      "linea": "C4",
+      "parada": "05776",
+      "tipo": "llegada",
+      "desfase_s": -60,
+      "dias": 30
+    }
+  ]
+}

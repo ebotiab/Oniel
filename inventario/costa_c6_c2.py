@@ -13,19 +13,19 @@ from recortar import rows
 NUMEROS = set("71820 71821 71822 71823 71831 71833 71850 71852".split())
 
 
-def cotejo(cercanias: Path, regionales: Path):
+def leer_ofertas(cercanias: Path, regionales: Path, numeros, corredores):
     locales = {}
     with ZipFile(cercanias) as z:
         calendario = calendars(rows(z, "calendar"), rows(z, "calendar_dates"))
         lineas = {
-            r["route_id"]
+            r["route_id"]: r["route_short_name"]
             for r in rows(z, "routes")
-            if (r["route_id"][:2], r["route_short_name"]) in {("20", "C6"), ("62", "C2")}
+            if (r["route_id"][:2], r["route_short_name"]) in corredores
         }
         viajes = {
-            r["trip_id"]: (r["block_id"].strip()[-5:], r["service_id"], r["route_id"][:2])
+            r["trip_id"]: (r["block_id"].strip()[-5:], r["service_id"], lineas[r["route_id"]])
             for r in rows(z, "trips")
-            if r["route_id"] in lineas and r["block_id"].strip()[-5:] in NUMEROS
+            if r["route_id"] in lineas and r["block_id"].strip()[-5:] in numeros
         }
         paradas = defaultdict(list)
         for r in rows(z, "stop_times"):
@@ -49,7 +49,7 @@ def cotejo(cercanias: Path, regionales: Path):
     fin = max(f for n, f, _ in locales)
     regionales_por_dia = {}
     for tren in read_trains("renfe", regionales)[0]:
-        if tren.number not in NUMEROS:
+        if tren.number not in numeros:
             continue
         for dia in tren.dates:
             if not inicio <= dia <= fin:
@@ -59,15 +59,21 @@ def cotejo(cercanias: Path, regionales: Path):
                 raise ValueError(f"Dos regionales para {clave}")
             regionales_por_dia[clave] = tren
 
+    return locales, regionales_por_dia, inicio, fin
+
+
+def cotejo(cercanias: Path, regionales: Path):
+    locales, regionales_por_dia, inicio, fin = leer_ofertas(
+        cercanias, regionales, NUMEROS, {("20", "C6"), ("62", "C2")}
+    )
     comparados = Counter()
     diferencias = Counter()
     vistos = set()
-    for (n, d, zona), secuencia in sorted(locales.items()):
-        local = {"20": "C6", "62": "C2"}[zona]
+    for (n, d, local), secuencia in sorted(locales.items()):
         t = regionales_por_dia.get((n, d))
         if t is None or not secuencia:
             raise ValueError(f"Sin pareja de trenes para {n} {d} {local}")
-        cabecera = "15211" if zona == "20" else "14223"
+        cabecera = "15211" if local == "C6" else "14223"
         if cabecera not in {t.sequence[0], t.sequence[-1]}:
             raise ValueError(f"Revisar la cabecera de {n} {d} {local}")
         tramo = (
