@@ -12714,6 +12714,42 @@
       "coverage": "Punto kilométrico de Parga en la línea de León a A Coruña.",
       "notes": "Referencia secundaria entre las dependencias de Lugo Mercancías y Guitiriz del catálogo V68. Se conserva el dato numérico y el enlace a la revisión consultada.",
       "file": "raw/consulta_pk_parga_2026-12-18.json"
+    },
+    {
+      "id": "adif-dependencias-ferrol",
+      "name": "Dependencias de la línea 804 entre Betanzos-Infesta y Ferrol",
+      "publisher": "© Administrador de infraestructuras ferroviarias",
+      "license": "© Administrador de infraestructuras ferroviarias. Cualquier uso con la mención de autoría indicada en la ficha",
+      "license_url": "https://www.arcgis.com/home/item.html?id=b181bd5b69bb40aca11892a6361c39f5",
+      "url": "https://www.arcgis.com/home/item.html?id=b181bd5b69bb40aca11892a6361c39f5",
+      "retrieved_on": "2026-12-16",
+      "coverage": "Estaciones y apeaderos de la 804.",
+      "notes": "Extracto de la edición V68 de Adif. Franza (21006) figura fuera de servicio, por lo que no se ofrece como parada de viajeros.",
+      "file": "raw/adif/dependencias_ferrol_2026-12-16.geojson"
+    },
+    {
+      "id": "osm-804-ferrol",
+      "name": "Línea 804 de Betanzos-Infesta a Ferrol",
+      "publisher": "Colaboradores de OpenStreetMap",
+      "license": "ODbL 1.0",
+      "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "url": "https://www.openstreetmap.org/relation/13849702",
+      "retrieved_on": "2026-12-18",
+      "coverage": "Aguja de salida de Betanzos-Infesta y vía hacia Ferrol.",
+      "notes": "Aguja 29784691, común a las vías 454457586 y 1035116971. El trazado de Adif de la 804 y el de la 800 coinciden hasta este punto. Para la velocidad máxima se utiliza el mapa 3 de Adif.",
+      "file": "raw/osm/relation_13849702_ferrol_2026-12-18.json"
+    },
+    {
+      "id": "osm-804-ferrol-md",
+      "name": "Media Distancia A Coruña – Ferrol",
+      "publisher": "Colaboradores de OpenStreetMap",
+      "license": "ODbL 1.0",
+      "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "url": "https://www.openstreetmap.org/relation/2123393",
+      "retrieved_on": "2026-12-18",
+      "coverage": "Aguja de salida de Betanzos-Infesta y vía hacia Ferrol.",
+      "notes": "Contraste del cambio de sentido en Betanzos-Infesta. La relación recorre dos veces la vía 454457586 entre la aguja y la estación.",
+      "file": "raw/osm/relation_2123393_ferrol_2026-12-18.json"
     }
   ]
 }

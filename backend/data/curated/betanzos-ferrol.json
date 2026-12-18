@@ -1,0 +1,318 @@
+{
+  "line": {
+    "id": "betanzos-ferrol",
+    "name": "Línea convencional Betanzos-Infesta – Ferrol",
+    "short_name": "804",
+    "sort_order": 102,
+    "zone": "galicia",
+    "mode": "ferrocarril",
+    "infrastructure_manager": "adif",
+    "gauge_mm": 1668,
+    "electrification": "Sin electrificar",
+    "max_speed_kmh": 90,
+    "tracks": 1,
+    "reference_length_km": 42.451,
+    "status": "disponible",
+    "verification_source_id": "adif-declaracion-red-2026-mapas",
+    "description": "La vía de Ferrol se separa de la de A Coruña a la salida de Betanzos-Infesta. Baja hasta Betanzos-Cidade y sigue la costa por Miño y Perbes. Después de Pontedeume cruza la ría del Eume y rodea la de Ferrol por Neda.\n\nLos trenes de A Coruña entran en Betanzos-Infesta y salen por el mismo lado hacia Ferrol. En sentido contrario hacen la misma maniobra.",
+    "geometry_source": {
+      "source_id": "adif-tramos-v68",
+      "parts": [
+        {
+          "adif_sections": [
+            "068040010"
+          ],
+          "source_id": "adif-tramos-v68",
+          "file": "raw/adif/tramos_2026-12-16.geojson.gz",
+          "trim": true,
+          "from": [
+            -8.2273266,
+            43.2741827
+          ],
+          "to": [
+            -8.2307186,
+            43.4881013
+          ]
+        }
+      ]
+    },
+    "pk_origin_km": 0.37
+  },
+  "operators": [
+    {
+      "id": "adif",
+      "name": "Adif / Adif Alta Velocidad",
+      "role": "administrador_infraestructura",
+      "source_id": "adif-mapa-red"
+    },
+    {
+      "id": "renfe",
+      "name": "Renfe Viajeros",
+      "role": "operador",
+      "source_id": "renfe-gtfs-av-ld-md"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "aguja-betanzos",
+      "name": "Aguja de Betanzos",
+      "kind": "bifurcacion",
+      "position": {
+        "lon": -8.227326911490652,
+        "lat": 43.27418262831822
+      },
+      "shared": true,
+      "anchor_geometry": true,
+      "reference_pk_km": 0.37
+    },
+    {
+      "id": "betanzos-cidade",
+      "name": "Betanzos-Cidade",
+      "kind": "estacion",
+      "adif_code": "21001",
+      "position": {
+        "lon": -8.21586195281506,
+        "lat": 43.2841568452132
+      },
+      "source_id": "adif-dependencias-ferrol",
+      "description": "Los regionales de la línea de Ferrol paran aquí y en Betanzos-Infesta. Los de Lugo pasan por Betanzos-Infesta, sin entrar en Betanzos-Cidade."
+    },
+    {
+      "id": "mino",
+      "name": "Miño",
+      "kind": "estacion",
+      "adif_code": "21002",
+      "position": {
+        "lon": -8.20540383376266,
+        "lat": 43.3423025260796
+      },
+      "source_id": "adif-dependencias-ferrol"
+    },
+    {
+      "id": "perbes",
+      "name": "Perbes",
+      "kind": "estacion",
+      "adif_code": "21003",
+      "position": {
+        "lon": -8.201086030998,
+        "lat": 43.3781787790827
+      },
+      "source_id": "adif-dependencias-ferrol"
+    },
+    {
+      "id": "pontedeume",
+      "name": "Pontedeume",
+      "kind": "estacion",
+      "adif_code": "21004",
+      "position": {
+        "lon": -8.18037843534816,
+        "lat": 43.4117674964786
+      },
+      "source_id": "adif-dependencias-ferrol"
+    },
+    {
+      "id": "cabanas",
+      "name": "Cabanas",
+      "kind": "estacion",
+      "adif_code": "21005",
+      "position": {
+        "lon": -8.168830289607,
+        "lat": 43.4156178558517
+      },
+      "source_id": "adif-dependencias-ferrol"
+    },
+    {
+      "id": "franza",
+      "name": "Franza",
+      "kind": "referencia",
+      "adif_code": "21006",
+      "position": {
+        "lon": -8.19759697675612,
+        "lat": 43.4383304954738
+      },
+      "source_id": "adif-dependencias-ferrol",
+      "rank": "secundario",
+      "description": "El apeadero de Franza está fuera de servicio según el inventario de Adif de diciembre de 2026."
+    },
+    {
+      "id": "barallobre",
+      "name": "Barallobre",
+      "kind": "estacion",
+      "adif_code": "21007",
+      "position": {
+        "lon": -8.18861629302514,
+        "lat": 43.4628811301127
+      },
+      "source_id": "adif-dependencias-ferrol"
+    },
+    {
+      "id": "perlio",
+      "name": "Perlío",
+      "kind": "estacion",
+      "adif_code": "21008",
+      "position": {
+        "lon": -8.17503268256897,
+        "lat": 43.4722971631501
+      },
+      "source_id": "adif-dependencias-ferrol"
+    },
+    {
+      "id": "neda",
+      "name": "Neda",
+      "kind": "estacion",
+      "adif_code": "21009",
+      "position": {
+        "lon": -8.16098591215673,
+        "lat": 43.4953855251594
+      },
+      "source_id": "adif-dependencias-ferrol"
+    },
+    {
+      "id": "ferrol",
+      "name": "Ferrol",
+      "kind": "estacion",
+      "adif_code": "21010",
+      "position": {
+        "lon": -8.23103273358555,
+        "lat": 43.4880342215553
+      },
+      "source_id": "adif-dependencias-ferrol",
+      "description": "Los regionales de A Coruña terminan aquí. Los trenes de la costa hacia Ortigueira utilizan vías de ancho métrico."
+    }
+  ],
+  "connections": [],
+  "attribute_sections": [
+    {
+      "attribute": "tracks",
+      "from_node": "aguja-betanzos",
+      "to_node": "ferrol",
+      "value": 1,
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-18",
+      "note": "Vía única en el tramo 068040010."
+    },
+    {
+      "attribute": "gauge",
+      "from_node": "aguja-betanzos",
+      "to_node": "ferrol",
+      "value": "iberico",
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-18",
+      "note": "La línea 804 es de ancho ibérico. En Ferrol se distingue de la línea de ancho métrico."
+    },
+    {
+      "attribute": "electrification",
+      "from_node": "aguja-betanzos",
+      "to_node": "ferrol",
+      "value": "Sin electrificar",
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-18",
+      "note": "El tramo de la 804 no tiene catenaria según la edición V68 y el mapa 3 de Adif."
+    },
+    {
+      "attribute": "proteccion_tren",
+      "from_node": "aguja-betanzos",
+      "to_node": "ferrol",
+      "value": "asfa",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-18",
+      "note": "El mapa 4 de Adif identifica la protección ASFA entre Betanzos-Infesta y Ferrol."
+    },
+    {
+      "attribute": "mando",
+      "from_node": "aguja-betanzos",
+      "to_node": "ferrol",
+      "value": "ctc",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-18",
+      "note": "Control de tráfico centralizado en el mapa 4 de Adif."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "aguja-betanzos",
+      "to_node": "ferrol",
+      "value": "blau",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-18",
+      "note": "Bloqueo de liberación automática en vía única en el mapa 4 de Adif."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "aguja-betanzos",
+      "to_node": "ferrol",
+      "value": 90,
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-18",
+      "note": "El mapa 3 de Adif da una máxima de 90 km/h entre Betanzos-Infesta y Ferrol. Prevalece sobre los 95 km/h de algunos tramos en OpenStreetMap."
+    }
+  ],
+  "corridor_filter": {
+    "description": "Los regionales de A Coruña a Ferrol y de Ferrol a A Coruña pasan por Betanzos-Infesta. Los de ancho métrico también paran en Ferrol, pero siguen otra línea.",
+    "min_node_stops": 2
+  },
+  "stop_mappings": {
+    "21001": {
+      "node": "betanzos-cidade"
+    },
+    "21002": {
+      "node": "mino"
+    },
+    "21003": {
+      "node": "perbes"
+    },
+    "21004": {
+      "node": "pontedeume"
+    },
+    "21005": {
+      "node": "cabanas"
+    },
+    "21007": {
+      "node": "barallobre"
+    },
+    "21008": {
+      "node": "perlio"
+    },
+    "21009": {
+      "node": "neda"
+    },
+    "21010": {
+      "node": "ferrol"
+    },
+    "20400": {
+      "exits": [
+        "aguja-betanzos"
+      ],
+      "via": [
+        {
+          "line": "monforte-lugo-coruna",
+          "node": "aguja-betanzos"
+        }
+      ]
+    },
+    "20402": {
+      "exits": [
+        "aguja-betanzos"
+      ]
+    },
+    "20403": {
+      "exits": [
+        "aguja-betanzos"
+      ]
+    },
+    "20404": {
+      "exits": [
+        "aguja-betanzos"
+      ]
+    },
+    "20410": {
+      "exits": [
+        "aguja-betanzos"
+      ]
+    },
+    "31412": {
+      "exits": [
+        "aguja-betanzos"
+      ]
+    }
+  }
+}

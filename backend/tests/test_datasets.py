@@ -355,7 +355,8 @@ async def test_a_new_file_keeps_the_previous_dataset(
     passes += 20 * 4  # los Alvia a Avilés siguen más allá de Villabona
     passes += 53 * 13  # los mismos trenes de Quintana llegan a Ponferrada
     passes += 16 * 15 + 48 * 7  # de Ponferrada a Monforte y de allí a Ourense
-    passes += 30 * 8 + 4 * 28 + 20 * 9  # Lugo, toda la línea o solo Betanzos y A Coruña
+    passes += 30 * 8 + 4 * 29 + 20 * 10  # Lugo, toda la línea o solo Betanzos y A Coruña
+    passes += 20 * 10  # la 804, tras invertir en Betanzos-Infesta
     passes += 40 + 40  # los dos tramos propios de Haro
     passes += 854 + 288  # Ourense–Santiago, incluido el tramo común hasta la aguja de Conxo
     passes += 2  # los dos pasos de la 842 acreditados el 17 de noviembre
@@ -408,9 +409,10 @@ async def test_a_new_file_keeps_the_previous_dataset(
     # En los catorce viajes por el ramal de Magaz se repiten dos tramos de Palencia.
     # En León vuelven por Estadio Municipal 30 viajes y por los tres tramos
     # de la vía ibérica hasta la bifurcación de Quintana, tres del 12602.
+    # Los veinte viajes de Ferrol repiten el acceso hasta Betanzos-Infesta.
     assert (
         await _count(conn, "later_segment_passes", FEED_DATASET_ID)
-        == 244 + 4 * 2 + 17 + 17 * 2 + 14 + 14 * 2 + 30 + 3 * 3
+        == 244 + 4 * 2 + 17 + 17 * 2 + 14 + 14 * 2 + 30 + 3 * 3 + 20
     )
     assert await _count(conn, "service_segment_passes", FEED_DATASET_ID) == passes
     assert await _count(conn, "service_segment_passes", NEWER_ID) < passes

@@ -415,7 +415,8 @@ def test_graph_joins_the_lines_at_their_shared_nodes(graph: Graph, network: Red)
             + 4  # de Villabona de Asturias a Avilés
             + 13  # de Quintana-Raneros a Ponferrada
             + 22  # de Ponferrada a Ourense por Monforte de Lemos
-            + 28  # de Monforte de Lemos a A Coruña
+            + 29  # de Monforte de Lemos a A Coruña
+            + 10  # de la aguja de Betanzos a Ferrol
             + 35  # Guadalajara a Casetas por el valle del Jalón
             + 6  # Chamartín a Guadalajara por la vía de contorno
         )
@@ -459,6 +460,13 @@ def test_graph_joins_the_lines_at_their_shared_nodes(graph: Graph, network: Red)
         "ponferrada-monforte": 1,
         "monforte-ourense": 1,
         "monforte-lugo-coruna": 1,
+    }
+    assert Counter(e.line_id for e in graph.edges_at("betanzos-infesta")) == {
+        "monforte-lugo-coruna": 2,
+    }
+    assert Counter(e.line_id for e in graph.edges_at("aguja-betanzos")) == {
+        "monforte-lugo-coruna": 2,
+        "betanzos-ferrol": 1,
     }
     assert Counter(e.line_id for e in graph.edges_at("bif-hoya-de-huesca")) == {
         "lav-zaragoza-huesca": 2,
@@ -2351,6 +2359,11 @@ def _parity_cases(graph: Graph) -> dict[str, Any]:
         {"from": "aranjuez", "to": "madrid-principe-pio", "scenario": "", **DEFAULTS},
         {"from": "madrid-chamartin", "to": "avila", "scenario": "", **DEFAULTS},
         {"from": "segorbe-ciudad", "to": "les-valls", "scenario": "", **DEFAULTS},
+        # Para ir a A Coruña se pisa dos veces la aguja de Betanzos. Hacia Lugo basta una.
+        {"from": "ferrol", "to": "a-coruna", "scenario": "", **DEFAULTS},
+        {"from": "a-coruna", "to": "ferrol", "scenario": "", **DEFAULTS},
+        {"from": "ferrol", "to": "lugo", "scenario": "", **DEFAULTS},
+        {"from": "lugo", "to": "ferrol", "scenario": "", **DEFAULTS},
     ]
     detours: list[dict[str, Any]] = [
         {"segment_id": URDA_CIUDAD_REAL, "scenario": ""},

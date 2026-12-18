@@ -465,6 +465,7 @@ def test_snapshot_alternatives_add_up_with_the_counts_of_each_line(
         "ponferrada-monforte",
         "monforte-ourense",
         "monforte-lugo-coruna",
+        "betanzos-ferrol",
     ]
     coverage = _read("coverage.json")
     assert str(exported.date) == coverage["reference_date"]
@@ -585,7 +586,8 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     # Los cuatro tramos entre Villabona y Avilés carecen de desvío.
     # El recorrido por Monforte comunica la 800 con el eje de Zamora en Ourense.
     # El enlace por Lugo da otra salida a siete tramos de Ourense y A Coruña.
-    assert (len(none), len(without)) == (195, 481)
+    # Los diez tramos de la 804 son imprescindibles y la aguja subdivide la 800.
+    assert (len(none), len(without)) == (205, 492)
     # La convencional ofrece un camino físico desde Calatayud, con el corte
     # del Jalón documentado. Los autobuses no son circulaciones por esa vía.
     jalon = [s for s in exported.segments if s.segment_id.startswith("guadalajara-casetas:")]
@@ -720,7 +722,8 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
         ("ponferrada-monforte", [(8, 4)] * 15),
         ("monforte-ourense", [(18, 10)] * 7),
         (LAV_SANTIAGO, [(45, 1)] * 3 + [(43, 1)]),
-        ("monforte-lugo-coruna", [(12, 6)] * 8 + [(4, 0)] * 11 + [(14, 10)] * 9),
+        ("monforte-lugo-coruna", [(12, 6)] * 8 + [(4, 0)] * 11 + [(14, 10)] * 10),
+        ("betanzos-ferrol", [(10, 10)] * 10),
     ):
         assert [
             (s.trains, s.without_alternative)
@@ -828,6 +831,16 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
         "villabona-aviles:salida-villabona:fin-curva-villabona": 2,
         "villabona-aviles:fin-curva-villabona:nubledo": 2,
         "villabona-aviles:nubledo:aviles": 2,
+        "betanzos-ferrol:aguja-betanzos:betanzos-cidade": 10,
+        "betanzos-ferrol:betanzos-cidade:mino": 10,
+        "betanzos-ferrol:mino:perbes": 10,
+        "betanzos-ferrol:perbes:pontedeume": 10,
+        "betanzos-ferrol:pontedeume:cabanas": 10,
+        "betanzos-ferrol:cabanas:franza": 10,
+        "betanzos-ferrol:franza:barallobre": 10,
+        "betanzos-ferrol:barallobre:perlio": 10,
+        "betanzos-ferrol:perlio:neda": 10,
+        "betanzos-ferrol:neda:ferrol": 10,
         # Los tres tramos al sur de Gobantes son comunes a los trenes de Málaga.
         f"{LAV_MALAGA}:bif-gobantes:pb-alora": 63,
         f"{LAV_MALAGA}:pb-alora:paet-los-prados": 63,

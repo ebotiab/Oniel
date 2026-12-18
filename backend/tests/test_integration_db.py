@@ -412,7 +412,8 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
         ("astorga-ponferrada", 53, 15, {"estimado": 493, "publicado": 196}),
         ("ponferrada-monforte", 16, 8, {"estimado": 213, "publicado": 27}),
         ("monforte-ourense", 48, 18, {"estimado": 322, "publicado": 14}),
-        ("monforte-lugo-coruna", 54, 22, {"estimado": 465, "publicado": 67}),
+        ("monforte-lugo-coruna", 54, 22, {"estimado": 498, "publicado": 58}),
+        ("betanzos-ferrol", 20, 10, {"estimado": 155, "publicado": 45}),
     ):
         norte = gtfs1["lines"][linea]
         assert (norte["trips"], norte["train_numbers"], norte["passes"]) == (viajes, numeros, pasos)
@@ -689,6 +690,7 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
         + 1  # de Quintana-Raneros a Ponferrada
         + 2  # por Monforte de Lemos hasta Ourense
         + 1  # la 800 por Lugo y Betanzos
+        + 1  # la 804 a Ferrol
         + 1  # Guadalajara a Casetas
         + 1  # Madrid a Guadalajara
     )
@@ -777,7 +779,8 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
         + 4  # de Villabona a Avilés por Nubledo
         + 13  # de Quintana-Raneros a Ponferrada
         + 22  # por el Sil y el Miño hasta Ourense
-        + 28  # de Monforte de Lemos a A Coruña
+        + 29  # de Monforte de Lemos a A Coruña
+        + 10  # de la aguja de Betanzos a Ferrol
         + 35  # Guadalajara a Casetas por el valle del Jalón
         + 6  # Chamartín a Guadalajara por la vía de contorno
     )
@@ -808,7 +811,8 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
     renfe_passes += 20 * 4  # los Alvia a Avilés siguen más allá de Villabona
     renfe_passes += 53 * 13  # los mismos trenes de Quintana llegan a Ponferrada
     renfe_passes += 16 * 15 + 48 * 7  # de Ponferrada a Monforte y de allí a Ourense
-    renfe_passes += 30 * 8 + 4 * 28 + 20 * 9  # Lugo, toda la línea o solo Betanzos y A Coruña
+    renfe_passes += 30 * 8 + 4 * 29 + 20 * 10  # Lugo, toda la línea o solo Betanzos y A Coruña
+    renfe_passes += 20 * 10  # la 804, tras invertir en Betanzos-Infesta
     renfe_passes += 40 + 40  # Haro: un paso publicado y otro estimado por variante
     renfe_passes += 854 + 288  # Ourense–Santiago, incluido el tramo común hasta la aguja de Conxo
     renfe_passes += 2  # los dos pasos de la 842 acreditados el 17 de noviembre
@@ -1081,7 +1085,8 @@ async def test_network_endpoint(client: httpx.AsyncClient) -> None:
         + 4  # de Villabona a Avilés por Nubledo
         + 13  # de Quintana-Raneros a Ponferrada
         + 22  # por el Sil y el Miño hasta Ourense
-        + 28  # de Monforte de Lemos a A Coruña
+        + 29  # de Monforte de Lemos a A Coruña
+        + 10  # de la aguja de Betanzos a Ferrol
         + 35  # Guadalajara a Casetas por el valle del Jalón
         + 6  # Chamartín a Guadalajara por la vía de contorno
     )
@@ -1157,6 +1162,7 @@ async def test_network_endpoint(client: httpx.AsyncClient) -> None:
         "ponferrada-monforte",
         "monforte-ourense",
         "monforte-lugo-coruna",
+        "betanzos-ferrol",
         "guadalajara-casetas",
         "pamplona-altsasu",
         "enlace-altsasu-vitoria",
@@ -1220,7 +1226,8 @@ async def test_network_endpoint(client: httpx.AsyncClient) -> None:
     assert sum(1 for s in single if s["line_id"] == "astorga-ponferrada") == 13
     assert sum(1 for s in single if s["line_id"] == "ponferrada-monforte") == 15
     assert sum(1 for s in single if s["line_id"] == "monforte-ourense") == 7
-    assert sum(1 for s in single if s["line_id"] == "monforte-lugo-coruna") == 28
+    assert sum(1 for s in single if s["line_id"] == "monforte-lugo-coruna") == 29
+    assert sum(1 for s in single if s["line_id"] == "betanzos-ferrol") == 10
     assert [s["tracks"] for s in data["segments"] if s["line_id"] == "villabona-aviles"] == [
         2,
         2,
@@ -1363,6 +1370,7 @@ async def test_network_endpoint(client: httpx.AsyncClient) -> None:
         "ponferrada-monforte",
         "monforte-ourense",
         "monforte-lugo-coruna",
+        "betanzos-ferrol",
     ]
     # Los accesos de Planetario y El Chaparral ya tienen vía propia en el índice.
     assert "conv-madrid-extremadura" not in connections
@@ -1516,7 +1524,8 @@ async def test_segments_carry_their_attributes_with_source_and_date(
         + 4  # de Villabona a Avilés por Nubledo
         + 13  # de Quintana-Raneros a Ponferrada
         + 22  # por el Sil y el Miño hasta Ourense
-        + 28  # de Monforte de Lemos a A Coruña
+        + 29  # de Monforte de Lemos a A Coruña
+        + 10  # de la aguja de Betanzos a Ferrol
         + 35  # Guadalajara a Casetas por el valle del Jalón
         + 6  # Chamartín a Guadalajara por la vía de contorno
     )
@@ -1561,7 +1570,9 @@ async def test_segments_carry_their_attributes_with_source_and_date(
     }
     assert Counter(sil.values()) == {160: 3, 120: 12, 155: 7}
     lugo = {k: v for k, v in speed.items() if k.startswith("monforte-lugo-coruna:")}
-    assert Counter(lugo.values()) == {160: 19, 105: 9}
+    assert Counter(lugo.values()) == {160: 19, 105: 10}
+    ferrol = {k: v for k, v in speed.items() if k.startswith("betanzos-ferrol:")}
+    assert Counter(ferrol.values()) == {90: 10}
     leon_av = {
         "enlace-cambiador-vilecha:aguja-cambiador-vilecha:cambiador-vilecha",
         "enlace-cambiador-clasificacion:bif-estadio-municipal:cambiador-clasificacion",
@@ -1612,6 +1623,7 @@ async def test_segments_carry_their_attributes_with_source_and_date(
         and k not in bierzo
         and k not in sil
         and k not in lugo
+        and k not in ferrol
         and k not in jalon_speed
         and k not in henares_speed
     } == {
@@ -1828,6 +1840,7 @@ async def test_segments_carry_their_attributes_with_source_and_date(
         **dict.fromkeys(bierzo, "3 kV CC"),
         **dict.fromkeys(sil, "3 kV CC"),
         **dict.fromkeys(lugo, "Sin electrificar"),
+        **dict.fromkeys(ferrol, "Sin electrificar"),
         "monforte-lugo-coruna:monforte-de-lemos:salida-monforte-lugo": "3 kV CC",
         "monforte-lugo-coruna:entrada-coruna-betanzos:a-coruna": "25 kV 50 Hz",
         **dict.fromkeys(jalon_speed, "3 kV CC"),
@@ -1871,6 +1884,7 @@ async def test_segments_carry_their_attributes_with_source_and_date(
     assert {values[s] for s in bierzo} == {"iberico"}
     assert {values[s] for s in sil} == {"iberico"}
     assert {values[s] for s in lugo} == {"iberico"}
+    assert {values[s] for s in ferrol} == {"iberico"}
     for segment_id in (
         *pasillo_speed,
         *segovia_speed,
@@ -1917,6 +1931,7 @@ async def test_segments_carry_their_attributes_with_source_and_date(
         *bierzo,
         *sil,
         *lugo,
+        *ferrol,
         f"{LAV_GRANADA}:bif-riofrio:loja",
         f"{LAV_GRANADA}:loja:bif-tocon",
         f"{LAV_GRANADA}:bif-la-chana:granada",
@@ -2458,6 +2473,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
             + 13  # estaciones de la 800 desde Villavante a Ponferrada
             + 18  # de Villadepalos a Barra de Miño, sin repetir Monforte
             + 17  # de Sarria a Elviña, sin repetir Monforte ni A Coruña
+            + 9  # de Betanzos-Cidade a Ferrol, sin repetir Infesta
             + 32  # de Guadalajara a Grisén, sin repetir Calatayud ni Casetas
             + 1  # Alcalá de Henares
         )
@@ -2676,6 +2692,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
             + 3  # dependencias de Adif y dos relaciones hasta Ponferrada
             + 3  # dependencias de Adif y dos relaciones del Sil
             + 11  # dependencias, dos relaciones y ocho consultas de Lugo y Betanzos
+            + 3  # dependencias de Adif y dos relaciones de la 804
             + 4  # paradas del Jalón, dos relaciones y estudio de Transportes
             + 3  # dependencias y dos anejos del estudio de Hortaleza
         )
@@ -2747,7 +2764,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
     assert "la línea convencional Madrid – Guadalajara" in cov["notice"]
     assert "la línea convencional Torralba – Soria" in cov["notice"]
     assert (
-        "la línea convencional Valladolid – Burgos, la línea convencional Venta de Baños – Palencia, la línea convencional Palencia – León, la línea convencional Villabona de Asturias – Avilés, la línea convencional Quintana-Raneros – Ponferrada, la línea convencional Ponferrada – Monforte de Lemos, la línea convencional Monforte de Lemos – Ourense y la línea convencional Monforte de Lemos – Lugo – A Coruña"
+        "la línea convencional Valladolid – Burgos, la línea convencional Venta de Baños – Palencia, la línea convencional Palencia – León, la línea convencional Villabona de Asturias – Avilés, la línea convencional Quintana-Raneros – Ponferrada, la línea convencional Ponferrada – Monforte de Lemos, la línea convencional Monforte de Lemos – Ourense, la línea convencional Monforte de Lemos – Lugo – A Coruña y la línea convencional Betanzos-Infesta – Ferrol"
         in cov["notice"]
     )
     assert [line["id"] for line in cov["lines"]] == [
@@ -2845,6 +2862,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
         "ponferrada-monforte",
         "monforte-ourense",
         "monforte-lugo-coruna",
+        "betanzos-ferrol",
     ]
     # la cobertura dice de qué conjunto de datos salen las cifras y el día de referencia
     # un conjunto por fuente de horarios: el de Ouigo y el de Renfe
@@ -2972,6 +2990,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
         "ponferrada-monforte": ["renfe"],
         "monforte-ourense": ["renfe"],
         "monforte-lugo-coruna": ["renfe"],
+        "betanzos-ferrol": ["renfe"],
         "guadalajara-casetas": ["renfe"],
         "madrid-guadalajara": ["renfe"],
         "logrono-miranda": ["renfe"],
@@ -4206,6 +4225,7 @@ async def test_alternatives_count_the_trains_of_each_segment(client: httpx.Async
         "ponferrada-monforte",
         "monforte-ourense",
         "monforte-lugo-coruna",
+        "betanzos-ferrol",
     ]
     # ningún operador declarado se queda sin trenes: los de Iryo salen de una compilación no oficial
     assert out["missing_operator_ids"] == []
@@ -4387,6 +4407,7 @@ async def test_snapshot_parts_add_up_to_the_whole_network(
         "ponferrada-monforte",
         "monforte-ourense",
         "monforte-lugo-coruna",
+        "betanzos-ferrol",
     ]
     assert sorted(p.name for p in (tmp_path / "lines").iterdir()) == sorted(
         f"{line}.json" for line in result["lines"]

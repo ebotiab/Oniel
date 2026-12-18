@@ -125,6 +125,7 @@ class Settings(BaseSettings):
         "ponferrada-monforte",
         "monforte-ourense",
         "monforte-lugo-coruna",
+        "betanzos-ferrol",
     ]
 
 
