@@ -1,0 +1,76 @@
+{
+  "commit": "1fc5ae7cd31dd0c4b2acd7fcff3cee30c8bacff7",
+  "escritorio": {
+    "inicio": "2026-12-18T00:41:49.623Z",
+    "fin": "2026-12-18T00:42:33.303Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1760,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/sin-otro-camino",
+        "identificador": "vista-sin-otro-camino",
+        "t": 1194,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/sin-otro-camino",
+        "identificador": "vista-sin-otro-camino",
+        "t": 1090,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "tiles.openfreemap.org net::ERR_ABORTED": 7,
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 1
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 21
+  },
+  "movil": {
+    "inicio": "2026-12-18T00:42:33.398Z",
+    "fin": "2026-12-18T00:43:16.405Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1435,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/sin-otro-camino",
+        "identificador": "vista-sin-otro-camino",
+        "t": 1237,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/sin-otro-camino",
+        "identificador": "vista-sin-otro-camino",
+        "t": 1936,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {},
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 16
+  }
+}
