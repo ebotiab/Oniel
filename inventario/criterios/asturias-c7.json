@@ -1,0 +1,38 @@
+{
+  "fuente": "https://ssl.renfe.com/ftransit/Fichero_CER_FOMENTO/fomento_transit.zip",
+  "huella_c7": "a3c68e10b67f1ce9b55b3dff6196d25f7bbe0aac11ae308746495c961de9c6cb",
+  "huella_regionales": "557056acfe29f3ae0d8b90e1c12294fcccc3ac4baf5970e641f8118adfec6514",
+  "desde": "2026-12-18",
+  "hasta": "2027-01-16",
+  "servicios_compartidos": [
+    {
+      "numero": "71811",
+      "paradas": 20,
+      "dias": 28
+    },
+    {
+      "numero": "71830",
+      "paradas": 20,
+      "dias": 28
+    }
+  ],
+  "diferencias_de_hora": {},
+  "registros_locales_sin_paradas_con_regional_limitado_a_ribadeo": [
+    [
+      "71811",
+      "2026-12-25"
+    ],
+    [
+      "71811",
+      "2027-01-01"
+    ],
+    [
+      "71830",
+      "2026-12-25"
+    ],
+    [
+      "71830",
+      "2027-01-01"
+    ]
+  ]
+}

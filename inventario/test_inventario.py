@@ -370,6 +370,7 @@ class Infraestructura(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         codes = {s for rec in read_table("ejes") for s in rec["secuencia"].split()[::2]}
+        codes.update(("05299", "05297"))
         codes.update(
             "50100 50102 04104 65422 65402 65312 65311 65300 65000 64100 60600 60500 60406".split()
         )
@@ -493,6 +494,29 @@ class Infraestructura(unittest.TestCase):
         )
         otros = [*self.axes["804"].steps, *costa.cut("05193", "05325")]
         self.assertTrue({s.part.key for s in ferrol}.isdisjoint(s.part.key for s in otros))
+
+    def test_la_costa_de_lugo_a_asturias_y_la_inversion_en_trubia(self):
+        costa = self.axes["740"].cut("05193", "05325")
+        self.assertEqual(sum(s.part.length for s in costa), 122982)
+        self.assertIn(("05299", "05297"), [(s.origin, s.destination) for s in costa])
+        self.assertGreater(self.axes["740"].cut("05299", "05297")[0].part.length, 3000)
+        via_pravia = self.axes["762"]
+        via_oviedo = self.axes["760"]
+        self.assertNotIn("05308", via_pravia.stations)
+        self.assertIn("paso-762-soto", via_pravia.stations)
+        self.assertIn("05308", via_oviedo.stations)
+        viaje = [*via_pravia.cut("05325", "05311"), *via_oviedo.cut("05311", "15211")]
+        (acceso,) = via_oviedo.cut("aguja-trubia", "05311")
+        self.assertEqual(acceso.part.length, 291)
+        self.assertEqual(
+            [s.origin for s in viaje if s.part == acceso.part], ["aguja-trubia", "05311"]
+        )
+        self.assertEqual(sum(s.part.length for s in viaje), 28574 + 12109)
+        self.assertEqual(sum({s.part.key: s.part.length for s in viaje}.values()), 40392)
+        self.assertEqual(
+            [s.reverse() for s in reversed(via_pravia.steps)],
+            list(via_pravia.cut("05311", "05325")),
+        )
 
     def test_betanzos_una_via_dos_pasos_por_el_acceso_a_la_estacion(self):
         ocho = self.axes["800"]

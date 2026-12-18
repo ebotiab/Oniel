@@ -61,7 +61,8 @@ I001	AV	Límite Adif – frontera del Pertús	04313 I001 LFP-frontera	renfe sncf
 824	MD	Redondela – Pontevedra – Vilagarcía – Santiago	22300 810 aguja-824 824 31400	renfe
 828	MD	San Amaro – Portela – Faxil	B2301 828 23015	renfe
 740	MD	Ferrol – Ribadeo – Pravia	21010 740 05325	renfe
-762	MD	Pravia – Trubia – Oviedo	05325 762 05311 760 15211	renfe
+762	MD	Pravia – Trubia	05325 762 aguja-trubia 760 05311	renfe
+760	MD	Oviedo – Trubia	15211 760 05311	renfe
 770	MD	Oviedo – Llanes – Santander	15211 770 14223	renfe
 780	MD	Santander – Karrantza – Bilbao-La Concordia	14223 780 05451	renfe
 790	MD	Aranguren – Mataporquera – La Asunción Universidad	05473 790 05803	renfe

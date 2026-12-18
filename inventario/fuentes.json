@@ -4076,5 +4076,17 @@
     ],
     "archivo": "originales/osm-malaga-436_2026-12-18.json.gz",
     "sha256": "7421e71d23d3a7bd422caad8bdd57b1c06ef4eacca8c4d7eb2bb8755fd3a51bf"
+  },
+  "osm-trubia": {
+    "autor": "© OpenStreetMap contributors",
+    "licencia": "ODbL 1.0",
+    "condiciones": "https://www.openstreetmap.org/copyright",
+    "ficha": "https://www.openstreetmap.org/relation/2063423/history",
+    "uso": "Punto de parada de Castropol y acceso común a Trubia. Secuencia completa de la relación, vías de Soto Udrión a Trubia a ambos lados de la aguja y coordenadas necesarias. Extracto sin información de colaboradores.",
+    "origen": "https://api.openstreetmap.org/api/0.6/relation/2063423/full.json",
+    "consulta": "2026-12-18T15:39:34+01:00",
+    "sha256_descarga": "0079a8b775fc27a6ef2bc00f463f1928b42bc757fe3ac8b539ef30c3d45e2b92",
+    "sha256": "6a267b65a6f78ef8fba125da8539969908d434344a86d8052884a2395113fa92",
+    "archivo": "originales/osm-trubia_2026-12-18.json.gz"
   }
 }

@@ -31,6 +31,9 @@ from pertus import perthus
 from portbou import approaches, metres
 from rosales import enlace as enlace_rosales
 from sagrera import alignment, girona, replace_lateral
+from trubia import AGUJA as TRUBIA
+from trubia import PASO as SOTO_762
+from trubia import contraste as acceso_trubia
 from valencia import diversions
 from zafra import bifurcacion as salida_zafra
 from zafra import huelva as acceso_huelva
@@ -164,6 +167,19 @@ class Network:
         for key, d in deps.items():
             self.names[key] = d["properties"]["NOMBRE"]
             self.points[key] = project(d)
+        trubia, shared762, soto762, castropol = acceso_trubia(
+            checked_path(records, "osm-trubia", base),
+            project(lines["087400090"]),
+            project(lines["087620005"]),
+            project(lines["087600015"]),
+            self.points["05308"],
+            TO_GRID,
+        )
+        self.names[TRUBIA] = "Aguja de Trubia"
+        self.points[TRUBIA] = trubia
+        self.names[SOTO_762] = "Paso por Soto Udrión en la 762"
+        self.points[SOTO_762] = soto762
+        via["087600015"][TRUBIA] = trubia
         ends = {r["properties"][k] for r in lines.values() for k in ("DEPORIGEN", "DEPDESTINO")}
         for key in sorted(stations - ends):
             if key not in deps:
@@ -173,11 +189,11 @@ class Network:
             if d["COD_ESTADO"] != "EX" or code not in lines:
                 self.issues.append(("dependencia sin servicio", key, code))
                 continue
-            # V68 da exactamente la misma posición a Las Campas (05297)
-            # y Castropol. Para la segunda se usa stops.txt de Renfe (16/12).
+            # V68 sitúa Castropol en Las Campas. El punto de Renfe dista
+            # 119 m del eje. Se usa el punto de parada en la vía de la 740.
             if key == "05299":
-                self.points[key] = Point(TO_GRID(-7.0147697, 43.5095861))
-                self.issues.append(("coordenada de Renfe en lugar de la duplicada", key, code))
+                self.points[key] = castropol
+                self.issues.append(("parada de OSM en lugar de la coordenada duplicada", key, code))
             # Las dos fuentes dan Güeñes entre Aranguren e Irauregui. La
             # referencia 070 acaba en Aranguren, a más de un km de la parada.
             if key == "05471" and code == "087800070":
@@ -342,6 +358,16 @@ class Network:
                     )
                 common_metres = round(p["LONGITUD"] * shared / path.length)
                 path = substring(path, shared, path.length)
+            if key == "087620005":
+                if (a, b) != ("05311", "05308"):
+                    raise ValueError("Revisar la salida de Trubia hacia Pravia")
+                common_metres = round(p["LONGITUD"] * shared762 / path.length)
+                path = substring(path, shared762, path.length)
+                a, b = TRUBIA, SOTO_762
+            if key == "087620010":
+                if (a, b) != ("05308", "05325"):
+                    raise ValueError("Revisar el paso por Soto de la vía hacia Pravia")
+                a = SOTO_762
             if key == "068040010":
                 if (a, b) != ("20400", "21010"):
                     raise ValueError("Revisar la línea de Ferrol")
@@ -415,7 +441,7 @@ class Network:
                 path,
                 p["COD_TIPO_R"],
             )
-            if key in {"061440010", "068040010", "068240004"}:
+            if key in {"061440010", "068040010", "068240004", "087620005"}:
                 section = replace(section, length=section.length - common_metres)
             if key == "111700010":
                 # Solo la plataforma entre las dos agujas. V68 sigue al este
