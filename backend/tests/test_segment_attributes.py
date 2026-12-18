@@ -257,6 +257,7 @@ def test_validate_reports_coverage_and_unregistered_sources(tmp_path: Path) -> N
             "santander-bilbao-concordia": 38,
             "asuncion-aranguren": 50,
             "xativa-alcoi": 11,
+            "bobadilla-ronda-algeciras": 15,
             "guillarei-tui": 3,
             "enlace-guillarei": 1,
             "guadalajara-casetas": 35,
@@ -321,6 +322,7 @@ def test_validate_reports_coverage_and_unregistered_sources(tmp_path: Path) -> N
             "santander-bilbao-concordia": 38,
             "asuncion-aranguren": 50,
             "xativa-alcoi": 11,
+            "bobadilla-ronda-algeciras": 15,
             "lav-olmedo-ourense": 1,
             "guillarei-tui": 3,
             "enlace-guillarei": 1,
@@ -547,6 +549,22 @@ def test_every_segment_of_every_loaded_line_has_its_signalling_with_source_and_d
                             "bloqueo": "sin_dato_publicado" if portela else "bau",
                         }[attribute]
                     )
+                    continue
+                if net.spec.line.id == "bobadilla-ronda-algeciras":
+                    assert value.checked_on == dt.date(2026, 12, 18)
+                    norte = segment.from_node.spec.id in {
+                        "bobadilla",
+                        "campillos",
+                        "almargen-canete-la-real",
+                        "setenil",
+                    }
+                    ministerio = "transportes-equipamiento-420"
+                    control = "adif-bloqueo-bobadilla-ronda" if norte else ministerio
+                    assert (value.value, value.source_id) == {
+                        PROTECCION_TREN: ("asfa", ministerio),
+                        BLOQUEO: ("bt" if norte else "bau", control),
+                        MANDO: ("sin_ctc" if norte else "ctc", control),
+                    }[attribute]
                     continue
                 if net.spec.line.id == "xativa-alcoi":
                     assert value.checked_on == dt.date(2026, 12, 18)

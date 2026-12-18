@@ -237,14 +237,6 @@
       "from_stop_id": "37200"
     },
     {
-      "id": "atocha-cercanias-cordoba-por-manzanares",
-      "description": "Intercity y Alvia Madrid-Atocha Cercanías – Andalucía con horarios válidos del 8 al 15 de noviembre de 2026, los publicados por Renfe tras la interrupción de la alta velocidad en Urda. Sin parada en Ciudad Real (Alvia Madrid – Córdoba – Antequera – Ronda/Algeciras): entran en esta línea en Ciudad Real, adonde llegan por la convencional hasta Manzanares y por la línea Manzanares – Ciudad Real, así que para estos viajes Madrid-Atocha Cercanías se trata como salida por Ciudad Real.",
-      "consecutive_stop_ids": ["18000", "50500"],
-      "stop_mappings": {
-        "18000": {"exits": ["ciudad-real"], "via": [{"line": "manzanares-ciudad-real", "node": "ciudad-real"}, {"line": "convencional-madrid-alcazar-cordoba", "node": "manzanares"}]}
-      }
-    },
-    {
       "id": "barcelona-cordoba-sin-parar-en-madrid",
       "description": "AVE entre Barcelona y Andalucía que no paran en Madrid: llegan de Zaragoza por la conexión de Perales y se incorporan a esta línea en la bifurcación Los Gavilanes, así que para estos viajes las paradas de la línea de Barcelona son salidas por esa bifurcación. Los que paran primero en Córdoba.",
       "consecutive_stop_ids": ["04040", "50500"],

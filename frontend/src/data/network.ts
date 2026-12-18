@@ -17,6 +17,12 @@ function annotationsOf(index: NetworkIndexOut): AnnotationOut[] {
     start_date: null, expected_end_date: null, expected_end_text: null, ended_on: null,
     title: null, reason: null, note: null, schedule_note: null,
     ...a,
+    segment_ids: a.segment_ids.map((id) => {
+      if (typeof id === 'string') return id
+      const feature = index.segment_features.features[id]
+      if (!feature) throw new Error(`Tramo desconocido en la anotación ${a.id}: ${id}`)
+      return feature.id
+    }),
     sources: a.sources.map((s) => Array.isArray(s)
       ? { id: s[0], name: s[1], publisher: s[2], url: s[3] }
       : s),

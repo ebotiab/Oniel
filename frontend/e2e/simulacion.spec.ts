@@ -155,7 +155,7 @@ test('los Avant de refuerzo del 16 de diciembre pasan por Almagro sin llegar en 
     await page.getByTestId('sim-fin').fill('04:00')
     await page.getByTestId('sim-calcular').click()
     const resultado = page.getByTestId('sim-resultado')
-    await expect(resultado).toContainText(/^0 trenes afectados de 132 considerados/)
+    await expect(resultado).toContainText(/^0 trenes afectados de 130 considerados/)
     await expect(resultado.getByTestId('horario-parcial')).toHaveCount(0)
     expect(cobertura.reference_date).toBe('2026-12-18')
     for (const [fecha, trenes] of [[cobertura.reference_date, 116], ['2027-01-15', 127]] as const) {

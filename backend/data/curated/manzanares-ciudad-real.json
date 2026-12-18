@@ -118,15 +118,6 @@
       "description": "Intercity y Alvia Madrid-Atocha Cercanías – Andalucía con horarios válidos del 8 al 15 de noviembre de 2026, los publicados por Renfe tras la interrupción de la alta velocidad en Urda. Con parada en Ciudad Real: llegan de Madrid por la línea convencional hasta Manzanares, recorren esta línea entera sin parar en Daimiel ni en Almagro y siguen desde Ciudad Real por la alta velocidad. Por esta línea se resuelven entre Madrid y Ciudad Real, entrando por Manzanares.",
       "consecutive_stop_ids": ["18000", "37200", "50500"],
       "to_stop_id": "37200"
-    },
-    {
-      "id": "atocha-cercanias-cordoba-por-manzanares",
-      "description": "Intercity y Alvia Madrid-Atocha Cercanías – Andalucía con horarios válidos del 8 al 15 de noviembre de 2026, los publicados por Renfe tras la interrupción de la alta velocidad en Urda. Sin parada en Ciudad Real (Alvia Madrid – Córdoba – Antequera – Ronda/Algeciras): tardan las mismas 3 h 45 entre Madrid y Córdoba que los Intercity anteriores, así que se resuelven igual. Cruzan esta línea sin parar en ella: entran por Manzanares y, para estos viajes, Córdoba es una salida por Ciudad Real hacia la alta velocidad.",
-      "consecutive_stop_ids": ["18000", "50500"],
-      "to_stop_id": "50500",
-      "stop_mappings": {
-        "50500": {"exits": ["ciudad-real"], "via": {"line": "lav-madrid-sevilla", "node": "ciudad-real"}}
-      }
     }
   ]
 }

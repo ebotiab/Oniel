@@ -1339,6 +1339,164 @@
             "3542112026-12-21",
             "3542112027-01-04"
           ]
+        },
+        {
+          "source_id": "renfe-md-antequera-algeciras-2026-03",
+          "road": "todo",
+          "trip_ids": [
+            "1306212026-11-07",
+            "1306312026-11-07",
+            "1306312026-12-21",
+            "1306312027-01-04",
+            "1306412026-11-07",
+            "1306512026-11-07",
+            "1307612026-11-07",
+            "1307612026-12-21",
+            "1307612027-01-04",
+            "1307712026-11-07",
+            "3506212026-11-07",
+            "3506412026-11-07",
+            "3506512026-11-07",
+            "3507712026-11-07"
+          ]
+        },
+        {
+          "source_id": "renfe-madrid-algeciras-2026-04",
+          "road": [
+            "55007"
+          ],
+          "shared_section": {
+            "train_number": "02193",
+            "train_only_stop": [
+              "02002",
+              69960,
+              70020
+            ]
+          },
+          "trip_ids": [
+            "0933122026-11-16",
+            "0933122026-12-13"
+          ]
+        },
+        {
+          "source_id": "renfe-madrid-algeciras-2026-04",
+          "road": [
+            "55020",
+            "55018",
+            "55007"
+          ],
+          "shared_section": {
+            "train_number": "02193",
+            "train_only_stop": [
+              "02002",
+              69960,
+              70020
+            ]
+          },
+          "trip_ids": [
+            "0933112026-11-16",
+            "0933112026-12-13"
+          ]
+        },
+        {
+          "source_id": "renfe-madrid-algeciras-2026-04",
+          "road": [
+            "55007"
+          ],
+          "shared_section": {
+            "train_number": "11393",
+            "train_only_stop": [
+              "37200",
+              75240,
+              76140
+            ]
+          },
+          "trip_ids": [
+            "0933122026-11-08"
+          ]
+        },
+        {
+          "source_id": "renfe-madrid-algeciras-2026-04",
+          "road": [
+            "55020",
+            "55018",
+            "55007"
+          ],
+          "shared_section": {
+            "train_number": "11393",
+            "train_only_stop": [
+              "37200",
+              75240,
+              76140
+            ]
+          },
+          "trip_ids": [
+            "0933112026-11-08"
+          ]
+        },
+        {
+          "source_id": "renfe-madrid-algeciras-2026-04",
+          "road": [
+            "55007"
+          ],
+          "shared_section": {
+            "train_number": "02082"
+          },
+          "trip_ids": [
+            "0936622026-11-16",
+            "0936622026-12-13"
+          ]
+        },
+        {
+          "source_id": "renfe-madrid-algeciras-2026-04",
+          "road": [
+            "55007",
+            "55018",
+            "55020"
+          ],
+          "shared_section": {
+            "train_number": "02082"
+          },
+          "trip_ids": [
+            "0936612026-11-16",
+            "0936612026-12-13"
+          ]
+        },
+        {
+          "source_id": "renfe-madrid-algeciras-2026-04",
+          "road": [
+            "55007"
+          ],
+          "shared_section": {
+            "train_number": "10182",
+            "train_only_stop": [
+              "37200",
+              30900,
+              31800
+            ]
+          },
+          "trip_ids": [
+            "0936622026-11-08"
+          ]
+        },
+        {
+          "source_id": "renfe-madrid-algeciras-2026-04",
+          "road": [
+            "55007",
+            "55018",
+            "55020"
+          ],
+          "shared_section": {
+            "train_number": "10182",
+            "train_only_stop": [
+              "37200",
+              30900,
+              31800
+            ]
+          },
+          "trip_ids": [
+            "0936612026-11-08"
+          ]
         }
       ]
     },
@@ -2644,6 +2802,164 @@
             "3542112026-12-21",
             "3542112027-01-04"
           ]
+        },
+        {
+          "source_id": "renfe-md-antequera-algeciras-2026-03",
+          "road": "todo",
+          "trip_ids": [
+            "1306212026-11-11",
+            "1306312026-11-11",
+            "1306312026-12-21",
+            "1306312027-01-04",
+            "1306412026-11-11",
+            "1306512026-11-11",
+            "1307612026-11-11",
+            "1307612026-12-21",
+            "1307612027-01-04",
+            "1307712026-11-11",
+            "3506212026-11-11",
+            "3506412026-11-11",
+            "3506512026-11-11",
+            "3507712026-11-11"
+          ]
+        },
+        {
+          "source_id": "renfe-madrid-algeciras-2026-04",
+          "road": [
+            "55007"
+          ],
+          "shared_section": {
+            "train_number": "02193",
+            "train_only_stop": [
+              "02002",
+              69960,
+              70020
+            ]
+          },
+          "trip_ids": [
+            "0933122026-11-16",
+            "0933122026-12-13"
+          ]
+        },
+        {
+          "source_id": "renfe-madrid-algeciras-2026-04",
+          "road": [
+            "55020",
+            "55018",
+            "55007"
+          ],
+          "shared_section": {
+            "train_number": "02193",
+            "train_only_stop": [
+              "02002",
+              69960,
+              70020
+            ]
+          },
+          "trip_ids": [
+            "0933112026-11-16",
+            "0933112026-12-13"
+          ]
+        },
+        {
+          "source_id": "renfe-madrid-algeciras-2026-04",
+          "road": [
+            "55007"
+          ],
+          "shared_section": {
+            "train_number": "11393",
+            "train_only_stop": [
+              "37200",
+              75240,
+              76140
+            ]
+          },
+          "trip_ids": [
+            "0933122026-11-12"
+          ]
+        },
+        {
+          "source_id": "renfe-madrid-algeciras-2026-04",
+          "road": [
+            "55020",
+            "55018",
+            "55007"
+          ],
+          "shared_section": {
+            "train_number": "11393",
+            "train_only_stop": [
+              "37200",
+              75240,
+              76140
+            ]
+          },
+          "trip_ids": [
+            "0933112026-11-12"
+          ]
+        },
+        {
+          "source_id": "renfe-madrid-algeciras-2026-04",
+          "road": [
+            "55007"
+          ],
+          "shared_section": {
+            "train_number": "02082"
+          },
+          "trip_ids": [
+            "0936622026-11-16",
+            "0936622026-12-13"
+          ]
+        },
+        {
+          "source_id": "renfe-madrid-algeciras-2026-04",
+          "road": [
+            "55007",
+            "55018",
+            "55020"
+          ],
+          "shared_section": {
+            "train_number": "02082"
+          },
+          "trip_ids": [
+            "0936612026-11-16",
+            "0936612026-12-13"
+          ]
+        },
+        {
+          "source_id": "renfe-madrid-algeciras-2026-04",
+          "road": [
+            "55007"
+          ],
+          "shared_section": {
+            "train_number": "10182",
+            "train_only_stop": [
+              "37200",
+              30900,
+              31800
+            ]
+          },
+          "trip_ids": [
+            "0936622026-11-12"
+          ]
+        },
+        {
+          "source_id": "renfe-madrid-algeciras-2026-04",
+          "road": [
+            "55007",
+            "55018",
+            "55020"
+          ],
+          "shared_section": {
+            "train_number": "10182",
+            "train_only_stop": [
+              "37200",
+              30900,
+              31800
+            ]
+          },
+          "trip_ids": [
+            "0936612026-11-12"
+          ]
         }
       ]
     },
@@ -3914,6 +4230,92 @@
             "3542112026-12-13",
             "3542112026-12-21",
             "3542112027-01-04"
+          ]
+        },
+        {
+          "source_id": "renfe-md-antequera-algeciras-2026-03",
+          "road": "todo",
+          "trip_ids": [
+            "1306212026-11-16",
+            "1306312026-11-16",
+            "1306312026-12-21",
+            "1306312027-01-04",
+            "1306412026-11-16",
+            "1306512026-11-16",
+            "1307612026-11-16",
+            "1307612026-12-21",
+            "1307612027-01-04",
+            "1307712026-11-16",
+            "3506212026-11-16",
+            "3506412026-11-16",
+            "3506512026-11-16",
+            "3507712026-11-16"
+          ]
+        },
+        {
+          "source_id": "renfe-madrid-algeciras-2026-04",
+          "road": [
+            "55007"
+          ],
+          "shared_section": {
+            "train_number": "02193",
+            "train_only_stop": [
+              "02002",
+              69960,
+              70020
+            ]
+          },
+          "trip_ids": [
+            "0933122026-11-17",
+            "0933122026-12-13"
+          ]
+        },
+        {
+          "source_id": "renfe-madrid-algeciras-2026-04",
+          "road": [
+            "55020",
+            "55018",
+            "55007"
+          ],
+          "shared_section": {
+            "train_number": "02193",
+            "train_only_stop": [
+              "02002",
+              69960,
+              70020
+            ]
+          },
+          "trip_ids": [
+            "0933112026-11-17",
+            "0933112026-12-13"
+          ]
+        },
+        {
+          "source_id": "renfe-madrid-algeciras-2026-04",
+          "road": [
+            "55007"
+          ],
+          "shared_section": {
+            "train_number": "02082"
+          },
+          "trip_ids": [
+            "0936622026-11-17",
+            "0936622026-12-13"
+          ]
+        },
+        {
+          "source_id": "renfe-madrid-algeciras-2026-04",
+          "road": [
+            "55007",
+            "55018",
+            "55020"
+          ],
+          "shared_section": {
+            "train_number": "02082"
+          },
+          "trip_ids": [
+            "0936612026-11-17",
+            "0936612026-12-13"
           ]
         }
       ]
@@ -14529,7 +14931,7 @@
       "license": "© Administrador de infraestructuras ferroviarias. Cualquier uso con la mención de autoría indicada en la ficha",
       "license_url": "https://www.arcgis.com/home/item.html?id=4ec7c0fb3cab42b0b488d65e65eeb7aa",
       "retrieved_on": "2026-12-16",
-      "coverage": "Ejes ferroviarios y extremos de los tramos según la tramificación común. En la línea 050 se toma el interior del túnel del tramo 120500290, entre Girona y Figueres-Vilafant. Las líneas 620 y 630 siguen los tramos 036200010 y 026300010 a 026300030. En la 508 se usa el tramo 045080010 desde Badajoz a la frontera portuguesa. Para la 024, el tramo 130240010, de Blancales a la aguja de Yeles. En Barcelona, los tramos 022000570, 022000575 y 022000585 de la 200 y sus bifurcaciones con las líneas 270 y 276. En la 068, vía doble y longitud de referencia de 5.552 m en el tramo 120680010. El tramo 130440010 identifica la vía única de ancho estándar entre B0323 y A6422. La 200 entre Lleida y Sant Vicenç sigue los tramos 022000415 a 022000470. La 230 sigue el 022300010 y el acceso de Reus a la bifurcación Vila-seca el 022100125 de la 210. La 200 sigue el tramo 022000270 entre Zaragoza-Delicias y Miraflores. Desde allí, la 210 pasa por Caspe y Móra la Nova hasta Reus en los tramos 022100010 a 022100120. Desde Miraflores a Lleida por Tardienta la línea 200 utiliza las secciones 022000280 a 022000400. La 070 se sigue con las secciones 120700010 a 120700055. Las tres últimas son de ancho mixto. Las secciones 120600010 y 022900010 identifican las dos aproximaciones al cambiador de Zaragoza-Delicias. De Canfranc a Huesca se siguen las secciones 022040050 a 022040020 y 022120010, y se comparte la 120700055 con la línea 070. De la aguja de la CIM de Zaragoza a Sagunt se siguen la 284, las secciones 022140020 a 022140040 y las quince secciones de la 610. El tramo entre Delicias y la aguja se mide en la 200. Las secciones 019100030, 019100016 y 019100006 de la línea 910 suman 7,3 km entre Príncipe Pío y Atocha. En el complejo de Atocha las secciones de ancho ibérico 019100006, 039000010 y 033000025 llegan a 18000. Las secciones de ancho estándar 120500004 y 140100010 terminan en otro haz, el 60000. Los accesos de la 300 y de la 910 llegan por el sur, al igual que los de la 050 y la 010. La línea de Villalba a Segovia sigue las secciones 011100010, 011100020 y 011100030. La línea 200 entre Guadalajara y Casetas recorre las doce secciones de la 022000120 a la 022000230. La vía de contorno y el corredor del Henares desde Madrid-Chamartín hasta Guadalajara corresponden a los diez primeros tramos de la 200. La línea de Torralba a Soria comprende las secciones 022020010 y 022020020. La línea 100 de Valladolid a Burgos sigue diez tramos de 011000165 a 011000240. La entrada a Palencia desde Venta de Baños comprende 061300004, 061300006 y 061300015. El ramal de Magaz comprende 011640003 y 011640006. La línea 130 entre Palencia y León comprende los nueve tramos de 061300030 a 061300097. Las secciones 111580010 y 011560010 identifican los dos accesos al cambiador de Villamuriel. Se contrastan sus extremos con las agujas y con la línea 164. Las secciones 111360010 y 011280010 identifican las vías de ancho estándar e ibérico a cada lado del cambiador de Burgos. Se contrastan también los tramos 111800010, 061820010, 111860010, 061840010, 068380010, 068360020 y 068000040 al sur de León. Entre Bobadilla y El Chorro se siguen dos sectores del tramo 044300110 bajo tierra. La primera parte enlaza junto a las bocas de la vía 198044091 de OpenStreetMap, en los nodos 1853709655 y 9384588778. La segunda va de boca a boca de la vía 75909840. En la 740, del tramo 087400010 al 087400070 de Ferrol a Ribadeo, con vía única sin electrificar y ancho métrico. De Ribadeo a Pravia por la 740, de Pravia a Trubia por la 762 y de Trubia a Oviedo por la 760. Línea 770 entre Oviedo y Santander. Línea 780 entre Santander y Bilbao La Concordia. Línea 790 de La Asunción Universidad a Aranguren. Línea 342 de Xàtiva a Alcoi por Ontinyent.",
+      "coverage": "Ejes ferroviarios y extremos de los tramos según la tramificación común. En la línea 050 se toma el interior del túnel del tramo 120500290, entre Girona y Figueres-Vilafant. Las líneas 620 y 630 siguen los tramos 036200010 y 026300010 a 026300030. En la 508 se usa el tramo 045080010 desde Badajoz a la frontera portuguesa. Para la 024, el tramo 130240010, de Blancales a la aguja de Yeles. En Barcelona, los tramos 022000570, 022000575 y 022000585 de la 200 y sus bifurcaciones con las líneas 270 y 276. En la 068, vía doble y longitud de referencia de 5.552 m en el tramo 120680010. El tramo 130440010 identifica la vía única de ancho estándar entre B0323 y A6422. La 200 entre Lleida y Sant Vicenç sigue los tramos 022000415 a 022000470. La 230 sigue el 022300010 y el acceso de Reus a la bifurcación Vila-seca el 022100125 de la 210. La 200 sigue el tramo 022000270 entre Zaragoza-Delicias y Miraflores. Desde allí, la 210 pasa por Caspe y Móra la Nova hasta Reus en los tramos 022100010 a 022100120. Desde Miraflores a Lleida por Tardienta la línea 200 utiliza las secciones 022000280 a 022000400. La 070 se sigue con las secciones 120700010 a 120700055. Las tres últimas son de ancho mixto. Las secciones 120600010 y 022900010 identifican las dos aproximaciones al cambiador de Zaragoza-Delicias. De Canfranc a Huesca se siguen las secciones 022040050 a 022040020 y 022120010, y se comparte la 120700055 con la línea 070. De la aguja de la CIM de Zaragoza a Sagunt se siguen la 284, las secciones 022140020 a 022140040 y las quince secciones de la 610. El tramo entre Delicias y la aguja se mide en la 200. Las secciones 019100030, 019100016 y 019100006 de la línea 910 suman 7,3 km entre Príncipe Pío y Atocha. En el complejo de Atocha las secciones de ancho ibérico 019100006, 039000010 y 033000025 llegan a 18000. Las secciones de ancho estándar 120500004 y 140100010 terminan en otro haz, el 60000. Los accesos de la 300 y de la 910 llegan por el sur, al igual que los de la 050 y la 010. La línea de Villalba a Segovia sigue las secciones 011100010, 011100020 y 011100030. La línea 200 entre Guadalajara y Casetas recorre las doce secciones de la 022000120 a la 022000230. La vía de contorno y el corredor del Henares desde Madrid-Chamartín hasta Guadalajara corresponden a los diez primeros tramos de la 200. La línea de Torralba a Soria comprende las secciones 022020010 y 022020020. La línea 100 de Valladolid a Burgos sigue diez tramos de 011000165 a 011000240. La entrada a Palencia desde Venta de Baños comprende 061300004, 061300006 y 061300015. El ramal de Magaz comprende 011640003 y 011640006. La línea 130 entre Palencia y León comprende los nueve tramos de 061300030 a 061300097. Las secciones 111580010 y 011560010 identifican los dos accesos al cambiador de Villamuriel. Se contrastan sus extremos con las agujas y con la línea 164. Las secciones 111360010 y 011280010 identifican las vías de ancho estándar e ibérico a cada lado del cambiador de Burgos. Se contrastan también los tramos 111800010, 061820010, 111860010, 061840010, 068380010, 068360020 y 068000040 al sur de León. Entre Bobadilla y El Chorro se siguen dos sectores del tramo 044300110 bajo tierra. La primera parte enlaza junto a las bocas de la vía 198044091 de OpenStreetMap, en los nodos 1853709655 y 9384588778. La segunda va de boca a boca de la vía 75909840. En la 740, del tramo 087400010 al 087400070 de Ferrol a Ribadeo, con vía única sin electrificar y ancho métrico. De Ribadeo a Pravia por la 740, de Pravia a Trubia por la 762 y de Trubia a Oviedo por la 760. Línea 770 entre Oviedo y Santander. Línea 780 entre Santander y Bilbao La Concordia. Línea 790 de La Asunción Universidad a Aranguren. Línea 342 de Xàtiva a Alcoi por Ontinyent. Línea 420 entre Bobadilla y Algeciras por Ronda.",
       "notes": "Servicio geográfico de Adif. Se conservan las 1.176 entidades de la consulta en WGS84. La geometría bajo tierra es una referencia cartográfica. No acredita velocidades ni la ubicación de cada una de las vías. Consulta original en https://services7.arcgis.com/XTupIrLX53AjaJqO/arcgis/rest/services/Tramos_en_servicio_Adif_p%C3%BAblico/FeatureServer/0/query?where=1%3D1&outFields=*&orderByFields=FID&returnGeometry=true&outSR=4326&geometryPrecision=7&f=geojson",
       "file": "raw/adif/tramos_2026-12-16.geojson.gz"
     },
@@ -16977,7 +17379,7 @@
       "license_url": null,
       "retrieved_on": "2026-12-18",
       "coverage": "Renfe organiza todos los viajes de Media Distancia entre Algeciras y Antequera AV por carretera desde el 16 de marzo. Hay seis servicios rápidos y cuatro con paradas intermedias.",
-      "notes": "Los diez números del plan se cotejan por viaje, incluidas las variantes de fin de año. No se trasladan al mapa como trenes.",
+      "notes": "Los diez números del plan se cotejan por viaje, incluidas las variantes de fin de año. No se trasladan al mapa como trenes. Se revisan también las tres ediciones de noviembre. Los diez números corresponden al mismo plan en autobús.",
       "file": "raw/interrupciones/consultas_algeciras_2026-12-18.json"
     },
     {
@@ -16989,7 +17391,7 @@
       "license_url": null,
       "retrieved_on": "2026-12-18",
       "coverage": "Renfe mantiene el viaje combinado en ambos sentidos hasta el fin de los trabajos. Para Algeciras y San Roque el cambio entre AVE y autobús se hace en Málaga. Para Ronda se hace en Antequera-Santa Ana.",
-      "notes": "Las horas de salida de Madrid y Algeciras coinciden con las ofertas 09366 y 09331. Se conservan los AVE 02082 y 02193 con su calendario y todas sus paradas. No se interpreta como un tren directo la parte del billete hasta Algeciras.",
+      "notes": "Las horas de salida de Madrid y Algeciras coinciden con las ofertas 09366 y 09331. Se conservan los AVE 02082 y 02193 con su calendario y todas sus paradas. No se interpreta como un tren directo la parte del billete hasta Algeciras. Las ediciones de noviembre recogen el enlace en Antequera-Santa Ana. Hasta el día 15 coinciden con los trenes 10182 y 11393, que paran en Ciudad Real. A partir del 16 comparten las circulaciones 02082 y 02193. Se conservan las paradas exclusivas de los trenes.",
       "file": "raw/interrupciones/consultas_algeciras_2026-12-18.json"
     },
     {
@@ -17183,6 +17585,54 @@
       "coverage": "Protección del tren en el proyecto de bloqueo de la línea 342.",
       "notes": "Balizas ASFA de las instalaciones del bloqueo que entró en servicio en septiembre de 2023. No se asigna una versión concreta.",
       "file": "raw/adif/consulta_adif_asfa_xativa_alcoi_2026-12-18.json"
+    },
+    {
+      "id": "adif-dependencias-bobadilla-ronda-algeciras",
+      "name": "Dependencias de la línea de Bobadilla a Algeciras",
+      "publisher": "© Administrador de infraestructuras ferroviarias",
+      "license": "© Administrador de infraestructuras ferroviarias. Cualquier uso con la mención de autoría indicada en la ficha",
+      "license_url": "https://www.arcgis.com/home/item.html?id=b181bd5b69bb40aca11892a6361c39f5",
+      "url": "https://www.arcgis.com/home/item.html?id=b181bd5b69bb40aca11892a6361c39f5",
+      "retrieved_on": "2026-12-16",
+      "coverage": "Quince estaciones y apeaderos de Campillos a Algeciras.",
+      "notes": "Extracto del catálogo de Adif V68 para las paradas de viajeros de la línea 420. Bobadilla conserva la posición de la línea de Osuna. Se distinguen las estaciones de las paradas provisionales de autobús.",
+      "file": "raw/adif/dependencias_bobadilla_algeciras_2026-12-16.geojson"
+    },
+    {
+      "id": "transportes-equipamiento-420",
+      "name": "Equipamiento de la línea 420 de Bobadilla a Algeciras",
+      "publisher": "Ministerio de Transportes y Movilidad Sostenible",
+      "url": "https://cdn.transportes.gob.es/portal-web-transportes/ferroviario/estudios_planificacion/maravillas-algeciras-ramal/fase-B/00-memoria_ei_algeciras_rev1.pdf#page=9",
+      "license": "Consulta pública. © Ministerio de Transportes y Movilidad Sostenible",
+      "license_url": null,
+      "retrieved_on": "2026-12-18",
+      "coverage": "Ancho ibérico y ASFA en la línea actual. Bloqueo automático con CTC de Ronda a Algeciras.",
+      "notes": "Se emplean los datos de la línea en explotación, previos al proyecto del ramal portuario. La memoria identifica los dos tipos de bloqueo. El cuadro de velocidades de la entrada en Algeciras solo muestra un sentido y distingue tipos de tren.",
+      "file": "raw/ministerio/consulta_transportes_equipamiento_420_2026-12-18.json"
+    },
+    {
+      "id": "adif-bloqueo-bobadilla-ronda",
+      "name": "Estado del bloqueo entre Bobadilla y Ronda",
+      "publisher": "Adif",
+      "url": "https://www.adif.es/w/adjudica-instalacion-protecciones-acusticas-vibratorias-bobadilla-ronda",
+      "license": "Consulta pública. © Adif",
+      "license_url": null,
+      "retrieved_on": "2026-12-18",
+      "coverage": "En la línea 420 el cambio del bloqueo telefónico al automático queda pendiente entre Bobadilla y Ronda. Adif ya lo ha completado de Ronda a Algeciras.",
+      "notes": "El tramo hasta Ronda conserva el bloqueo telefónico sin CTC. No se adelantan la puesta en servicio del nuevo bloqueo ni la electrificación.",
+      "file": "raw/adif/consulta_adif_bloqueo_bobadilla_ronda_2026-12-18.json"
+    },
+    {
+      "id": "adif-rtc-bobadilla-san-roque",
+      "name": "Restricciones temporales de capacidad entre Bobadilla y San Roque",
+      "publisher": "Adif",
+      "url": "https://www.adif.es/documents/20124/0/20262611_07_ADIF_2026_RTC_val.pdf/e2e7089e-1955-ff0f-17da-ca304b6362b6?download=true&version=1.1#page=87",
+      "license": "Consulta pública. © Adif",
+      "license_url": null,
+      "retrieved_on": "2026-12-18",
+      "coverage": "Corte total entre Bobadilla y San Roque del 22 de septiembre de 2026 al 30 de septiembre de 2027. Las dos estaciones quedan fuera del corte.",
+      "notes": "Renovación de vía, estabilización de la ladera de Almargen y ampliación de gálibos. El corte de infraestructura no se extiende hasta Algeciras. Los planes de Renfe para viajeros sí alcanzan Algeciras.",
+      "file": "raw/adif/consulta_adif_rtc_bobadilla_san_roque_2026-12-18.json"
     }
   ]
 }

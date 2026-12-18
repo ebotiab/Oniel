@@ -124,6 +124,14 @@ export function zona(id: string): ZonaDeLista {
   return z
 }
 
+/** Una línea con varios cortes cuenta una sola vez en cada zona donde aparece. */
+export function lineasConCorte(id: string) {
+  const cortadas = new Set((indice.annotations ?? [])
+    .filter((a) => a.kind === 'interrupcion' && a.status === 'vigente')
+    .map((a) => a.line_id))
+  return zona(id).lineas.filter((l) => cortadas.has(l.id)).map((l) => l.id)
+}
+
 /** La zona en la que la lista enseña una línea; la de un baipás o un enlace es la de la línea de la que cuelga. */
 export function zonaDeLinea(lineId: string): string {
   const linea = indice.lines.find((l) => l.id === lineId)

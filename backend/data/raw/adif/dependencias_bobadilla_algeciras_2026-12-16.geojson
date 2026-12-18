@@ -1,0 +1,365 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": 20372,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.86351165250712,
+          37.0321883086903
+        ]
+      },
+      "properties": {
+        "FID": 20372,
+        "NOMBRE": "CAMPILLOS",
+        "COD_DEPEND": "55001",
+        "COD_TRAMO": "044200020",
+        "COD_TIPO_D": "A",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "290326",
+        "CODIGO_POS": "29320",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4100066.802,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19738,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.02010932811717,
+          37.0010242568699
+        ]
+      },
+      "properties": {
+        "FID": 19738,
+        "NOMBRE": "ALMARGEN-CAÑETE LA REAL",
+        "COD_DEPEND": "55003",
+        "COD_TRAMO": "044200020",
+        "COD_TIPO_D": "A",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "290108",
+        "CODIGO_POS": "29330",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4096893.5014,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20374,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.12111402228989,
+          36.8624474515066
+        ]
+      },
+      "properties": {
+        "FID": 20374,
+        "NOMBRE": "SETENIL",
+        "COD_DEPEND": "55005",
+        "COD_TRAMO": "044200030",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "110342",
+        "CODIGO_POS": "11692",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4081713.5303,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19739,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.16195843632561,
+          36.7484192301692
+        ]
+      },
+      "properties": {
+        "FID": 19739,
+        "NOMBRE": "RONDA",
+        "COD_DEPEND": "55007",
+        "COD_TRAMO": "044200030",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "290846",
+        "CODIGO_POS": "29400",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4069143.5479,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19499,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.14018835639608,
+          36.7910613209097
+        ]
+      },
+      "properties": {
+        "FID": 19499,
+        "NOMBRE": "ARRIATE",
+        "COD_DEPEND": "55008",
+        "COD_TRAMO": "044200040",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "290206",
+        "CODIGO_POS": "29350",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4073831.0512,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20375,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.24640150105862,
+          36.7137657440758
+        ]
+      },
+      "properties": {
+        "FID": 20375,
+        "NOMBRE": "BENAOJAN-MONTEJAQUE",
+        "COD_DEPEND": "55010",
+        "COD_TRAMO": "044200040",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "290287",
+        "CODIGO_POS": "29370",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4065472.276,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19501,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.28149924615756,
+          36.6607306818909
+        ]
+      },
+      "properties": {
+        "FID": 19501,
+        "NOMBRE": "JIMERA DE LIBAR",
+        "COD_DEPEND": "55011",
+        "COD_TRAMO": "044200040",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "290635",
+        "CODIGO_POS": "29392",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4059661.9868,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20362,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.33280122190367,
+          36.5973703102506
+        ]
+      },
+      "properties": {
+        "FID": 20362,
+        "NOMBRE": "CORTES DE LA FRONTERA",
+        "COD_DEPEND": "55012",
+        "COD_TRAMO": "044200040",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "290461",
+        "CODIGO_POS": "29391",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4052742.2794,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19536,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.38686916449091,
+          36.5403639516137
+        ]
+      },
+      "properties": {
+        "FID": 19536,
+        "NOMBRE": "GAUCIN",
+        "COD_DEPEND": "55013",
+        "COD_TRAMO": "044200040",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "290461",
+        "CODIGO_POS": "29380",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4046536.0784,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19502,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.41899993893302,
+          36.46792556018
+        ]
+      },
+      "properties": {
+        "FID": 19502,
+        "NOMBRE": "SAN PABLO (APD)",
+        "COD_DEPEND": "55014",
+        "COD_TRAMO": "044200050",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "110218",
+        "CODIGO_POS": "11330",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4038570.6871,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19535,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.43427161128744,
+          36.4242941084425
+        ]
+      },
+      "properties": {
+        "FID": 19535,
+        "NOMBRE": "JIMENA DE LA FRONTERA",
+        "COD_DEPEND": "55015",
+        "COD_TRAMO": "044200050",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "110218",
+        "CODIGO_POS": "11339",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4033764.1364,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20162,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.43010071183032,
+          36.2767345967462
+        ]
+      },
+      "properties": {
+        "FID": 20162,
+        "NOMBRE": "ALMORAIMA",
+        "COD_DEPEND": "55017",
+        "COD_TRAMO": "044200050",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "110131",
+        "CODIGO_POS": "11350",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4017382.8221,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19537,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.4319614244668,
+          36.2136100554238
+        ]
+      },
+      "properties": {
+        "FID": 19537,
+        "NOMBRE": "SAN ROQUE-LA LINEA",
+        "COD_DEPEND": "55018",
+        "COD_TRAMO": "044200050",
+        "COD_TIPO_D": "A",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "110337",
+        "CODIGO_POS": "11368",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4010383.3858,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20163,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.46078235692753,
+          36.1738779283627
+        ]
+      },
+      "properties": {
+        "FID": 20163,
+        "NOMBRE": "LOS BARRIOS",
+        "COD_DEPEND": "55019",
+        "COD_TRAMO": "044200060",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "110086",
+        "CODIGO_POS": "11370",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4006040.5347,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19538,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.44896892607038,
+          36.1264519370657
+        ]
+      },
+      "properties": {
+        "FID": 19538,
+        "NOMBRE": "ALGECIRAS",
+        "COD_DEPEND": "55020",
+        "COD_TRAMO": "044200060",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "110048",
+        "CODIGO_POS": "11207",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4000751.803,
+        "V_DESDE": 1
+      }
+    }
+  ]
+}

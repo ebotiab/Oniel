@@ -507,6 +507,7 @@ def test_snapshot_alternatives_add_up_with_the_counts_of_each_line(
         "santander-bilbao-concordia",
         "asuncion-aranguren",
         "xativa-alcoi",
+        "bobadilla-ronda-algeciras",
     ]
     coverage = _read("coverage.json")
     assert str(exported.date) == coverage["reference_date"]
@@ -651,6 +652,11 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     # En Mataporquera un regional de vía estrecha no puede desviarse al
     # corredor de ancho ibérico de Palencia a Santander.
     assert (len(none), len(without)) == (344, 780)
+    assert [
+        (s.trains, s.without_alternative)
+        for s in exported.segments
+        if s.segment_id.startswith("bobadilla-ronda-algeciras:")
+    ] == [(0, 0)] * 15
     assert [
         (s.trains, s.without_alternative)
         for s in exported.segments
@@ -930,6 +936,7 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
         "santander-bilbao-concordia:",
         "asuncion-aranguren:",
         "xativa-alcoi:",
+        "bobadilla-ronda-algeciras:",
         f"{LAV_OURENSE}:",
         f"{LAV_BURGOS}:",
         f"{LEON_GIJON}:",
@@ -1159,10 +1166,10 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
         f"{MONFRAGUE_CACERES}:casas-de-millan:canaveral": 2,
         f"{MONFRAGUE_CACERES}:canaveral:bif-casa-de-la-torre": 2,
     }
-    # La salida de Madrid por Planetario la comparten 41 trenes de la 400 y 34 hacia
-    # Leganés y Fuenlabrada. En este tramo se quedan sin desvío 46 de los 75 trenes.
+    # La salida de Madrid por Planetario la comparten 39 trenes de la 400 y 34 hacia
+    # Leganés y Fuenlabrada. En este tramo se quedan sin desvío 46 de los 73 trenes.
     shared = _of(exported.segments, f"{CONV}:madrid-puerta-de-atocha:bif-planetario")
-    assert (shared.trains, shared.without_alternative) == (41 + 34, 46)
+    assert (shared.trains, shared.without_alternative) == (39 + 34, 46)
     # De la alta velocidad de Barcelona solo quedan los tres tramos de Camp de Tarragona a
     # Barcelona-Sants, fuera del anillo, con sus 108 trenes
     # En Valladolid no se cambia de ancho en los andenes. Con la convencional de León,
@@ -1327,7 +1334,7 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
         tr = _of(exported.segments, f"{LAV}:{tramo_sur}")
         assert (tr.trains, tr.without_alternative) == (trenes, 20)
     first = _of(exported.segments, CORDOBA_BIF_MALAGA)
-    assert (first.trains, first.without_alternative) == (146, 20)
+    assert (first.trains, first.without_alternative) == (144, 20)
     loja = _of(exported.segments, f"{LAV_GRANADA}:loja:bif-tocon")
     assert (loja.trains, loja.without_alternative) == (24, 14)
     # para los 6 trenes de Madrid a Granada (los dos Alvia que siguen a Almería cuentan con
@@ -1338,7 +1345,7 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     assert to_granada.trains == 6 and to_granada.alternative is not None
     assert to_granada.alternative.line_ids == [CONV, LBMG]
     assert to_granada.alternative.extra_km == -81.7
-    assert _of(exported.segments, f"{LAV_MALAGA}:bif-malaga:la-marota").trains == 77
+    assert _of(exported.segments, f"{LAV_MALAGA}:bif-malaga:la-marota").trains == 75
     # entre la estación de Moreda y la bifurcación no pasa ningún tren de los horarios
     assert _of(exported.segments, f"{LBMG}:moreda:bif-almeria").trains == 0
     # el grupo más numeroso de Adamuz – Córdoba: los 37 trenes entre Madrid y Sevilla (eran 41,

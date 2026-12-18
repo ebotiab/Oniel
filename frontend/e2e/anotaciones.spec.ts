@@ -23,12 +23,18 @@ test.describe('Anotaciones de red: datos y registro de capas', () => {
     expect(cortes.map((a) => a.id)).toContain('les-borges-la-plana-2026-07-28')
     const completos = red.annotations.filter((a) => a.kind === 'interrupcion')
     for (const corte of cortes) expect(Object.values(corte)).not.toContain(null)
+    for (const a of indice.annotations!) {
+      expect(a.segment_ids.every(Number.isInteger)).toBe(true)
+      const tramos = a.segment_ids.map((i) => indice.segment_features.features[Number(i)].id)
+      expect(red.annotations.find((n) => n.id === a.id)!.segment_ids).toEqual(tramos)
+    }
     expect(completos).toEqual(cortes.map((corte) => ({
       line_id: null, from_node_id: null, to_node_id: null, from_name: null, to_name: null,
       km_from: null, km_to: null, node_id: null, node_name: null, geometry: null,
       start_date: null, expected_end_date: null, expected_end_text: null, ended_on: null,
       title: null, reason: null, note: null, schedule_note: null,
       ...corte,
+      segment_ids: corte.segment_ids.map((i) => indice.segment_features.features[Number(i)].id),
     })))
     const anteriores = composeNetwork({ ...indice, annotations: completos }, {})
     expect(anteriores.annotations).toEqual(completos)
@@ -36,6 +42,14 @@ test.describe('Anotaciones de red: datos y registro de capas', () => {
       expect(a.status, a.id).toBeTruthy()
       expect(a.sources.length, a.id).toBeGreaterThan(0)
       expect(a.checked_on, a.id).toMatch(/^\d{4}-\d{2}-\d{2}$/)
+    }
+  })
+
+  test('una posición fuera del índice no puede pasar por un tramo válido', () => {
+    const corte = indice.annotations!.find((a) => a.kind === 'interrupcion')!
+    for (const i of [-1, 0.5, indice.segment_features.features.length]) {
+      const annotations = [{ ...corte, segment_ids: [i] }]
+      expect(() => composeNetwork({ ...indice, annotations }, {})).toThrow(/Tramo desconocido/)
     }
   })
 
@@ -51,7 +65,8 @@ test.describe('Anotaciones de red: datos y registro de capas', () => {
       // La comparación incluye todos los campos al volver a compactar las filas.
       const fuentes = ficha.sources.map(({ id, name, publisher, url }) => [id, name, publisher, url])
       const hitos = ficha.milestones!.map(({ date, text, source_id }) => [date, text, source_id])
-      const compacto = { ...ficha, sources: fuentes, milestones: hitos }
+      const tramos = ficha.segment_ids.map((id) => indice.segment_features.features.findIndex((f) => f.id === id))
+      const compacto = { ...ficha, segment_ids: tramos, sources: fuentes, milestones: hitos }
       expect(Object.fromEntries(Object.entries(compacto).filter(([, v]) => v !== null))).toEqual(p)
       // El índice de la API sigue enviando objetos y debe dar exactamente la misma ficha.
       const indiceApi = { ...indice, annotations: [ficha] }
