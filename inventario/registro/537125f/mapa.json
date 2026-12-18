@@ -1,0 +1,32 @@
+{
+  "commit": "537125f8c2e8cab2f21d2f1a2903da3e32eca64f",
+  "prueba": "En el visor publicado se tomaron tres muestras seguidas al abrir la línea de Oviedo a Santander por Llanes en el móvil y en el escritorio. Se cotejaron en el índice y en la ficha la posición de Santander y la longitud de 215,089 km. Se comprobaron al menos 950 píxeles de la tinta oscura de la vía, distribuidos en al menos 5 franjas horizontales y 12 verticales del lienzo. Los tiempos incluyen la carga del mapa base y la captura de la pantalla en la máquina de prueba.",
+  "equipos": [
+    {
+      "vista": "movil",
+      "ruta": "/linea/oviedo-llanes-santander",
+      "comprobado": "2026-12-18T19:27:54.194Z",
+      "ancho": 413,
+      "alto": 839,
+      "muestras_ms": [
+        8346,
+        8862,
+        9455
+      ],
+      "errores": 0
+    },
+    {
+      "vista": "escritorio",
+      "ruta": "/linea/oviedo-llanes-santander",
+      "comprobado": "2026-12-18T19:28:11.013Z",
+      "ancho": 1440,
+      "alto": 900,
+      "muestras_ms": [
+        14678,
+        15739,
+        16499
+      ],
+      "errores": 0
+    }
+  ]
+}

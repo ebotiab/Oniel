@@ -1,0 +1,252 @@
+{
+  "commit": "537125f8c2e8cab2f21d2f1a2903da3e32eca64f",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-18T20:27:21+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-18T19:31:17.529Z",
+    "fin": "2026-12-18T19:32:37.394Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1710,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/oviedo-llanes-santander",
+        "identificador": "esquema",
+        "t": 1948,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/nodo/oviedo",
+        "identificador": "nodo-lineas",
+        "t": 1598,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/nodo/santander",
+        "identificador": "nodo-lineas",
+        "t": 1138,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/oviedo-llanes-santander:oviedo:la-corredoria",
+        "identificador": "lista-servicios",
+        "t": 4749,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/oviedo-llanes-santander:ribadesella:camango",
+        "identificador": "lista-servicios",
+        "t": 4483,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/oviedo-llanes-santander:colombres:unquera",
+        "identificador": "lista-servicios",
+        "t": 4257,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/oviedo-llanes-santander:torrelavega-centro:santander",
+        "identificador": "lista-servicios",
+        "t": 2881,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/nodo/la-corredoria",
+        "identificador": "lista-destinos",
+        "t": 7012,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/oviedo/santander",
+        "identificador": "recorrido",
+        "t": 1267,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/santander/oviedo",
+        "identificador": "recorrido",
+        "t": 2550,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/llanes/santander",
+        "identificador": "recorrido",
+        "t": 1970,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/santander/llanes",
+        "identificador": "recorrido",
+        "t": 1956,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/torrelavega-centro/santander",
+        "identificador": "recorrido",
+        "t": 1805,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/oviedo-llanes-santander:colombres:unquera/cierre/2026-12-25/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 4788,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 31,
+      "oniel.vercel.app net::ERR_ABORTED": 7,
+      "tiles.openfreemap.org net::ERR_ABORTED": 13
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 85
+  },
+  "movil": {
+    "inicio": "2026-12-18T19:32:37.503Z",
+    "fin": "2026-12-18T19:33:58.551Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 842,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/oviedo-llanes-santander",
+        "identificador": "esquema",
+        "t": 1435,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/nodo/oviedo",
+        "identificador": "nodo-lineas",
+        "t": 1123,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/nodo/santander",
+        "identificador": "nodo-lineas",
+        "t": 1977,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/oviedo-llanes-santander:oviedo:la-corredoria",
+        "identificador": "lista-servicios",
+        "t": 5196,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/oviedo-llanes-santander:ribadesella:camango",
+        "identificador": "lista-servicios",
+        "t": 6044,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/oviedo-llanes-santander:colombres:unquera",
+        "identificador": "lista-servicios",
+        "t": 3401,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/oviedo-llanes-santander:torrelavega-centro:santander",
+        "identificador": "lista-servicios",
+        "t": 4161,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/nodo/la-corredoria",
+        "identificador": "lista-destinos",
+        "t": 6068,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/oviedo/santander",
+        "identificador": "recorrido",
+        "t": 1300,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/santander/oviedo",
+        "identificador": "recorrido",
+        "t": 1024,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/llanes/santander",
+        "identificador": "recorrido",
+        "t": 928,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/santander/llanes",
+        "identificador": "recorrido",
+        "t": 1789,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/torrelavega-centro/santander",
+        "identificador": "recorrido",
+        "t": 1650,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/oviedo-llanes-santander:colombres:unquera/cierre/2026-12-25/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 4344,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 10,
+      "tiles.openfreemap.org net::ERR_ABORTED": 13
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 84
+  }
+}

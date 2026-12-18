@@ -1,8 +1,8 @@
 # Tiempo de las entregas y alcance de la previsión
 
-## Corte del 18 de diciembre de 2026 a las 19:53 en Madrid
+## Corte del 18 de diciembre de 2026 a las 20:33 en Madrid
 
-Para el trabajo identificado, si se pueden agrupar las entregas previstas, la estimación provisional es **de 27 a 77 horas naturales**, aproximadamente del **19 al 22 de diciembre** si se mantiene la actividad seguida y se dispone de las fuentes. La confianza es baja. No hay fecha de cierre nacional. Faltan, entre otros datos, horarios reutilizables para Ouigo desde el 13/12. También siguen abiertos el contraste de los regionales autonómicos, los accesos paralelos, los horarios de frontera y la conciliación de la red métrica.
+Para el trabajo identificado, si se pueden agrupar las entregas previstas, la estimación provisional es **de 25 a 72 horas naturales**, aproximadamente del **19 al 21 de diciembre** si se mantiene la actividad seguida y se dispone de las fuentes. La confianza es baja. No hay fecha de cierre nacional. Faltan, entre otros datos, horarios reutilizables para Ouigo desde el 13/12. También siguen abiertos el contraste de los regionales autonómicos, los accesos paralelos, los horarios de frontera y la conciliación de la red métrica.
 
 ### Muestra
 
@@ -12,20 +12,20 @@ Para el trabajo identificado, si se pueden agrupar las entregas previstas, la es
 
 ### Hipótesis de trabajo
 
-Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se cruzan los [ejes sin correspondencia](revision-68/ejes.tsv) y las [familias de recorridos](preparacion-49/familias.tsv). Se comprueba que cada eje pendiente aparezca una sola vez. La suma incluye el proceso de revisión, asignación, preparación, pruebas, CI, despliegue y verificación. Es un intervalo de planificación. No es un intervalo estadístico ni una fecha de cierre garantizada.
+Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se cruzan los [ejes sin correspondencia](revision-69/ejes.tsv) y las [familias de recorridos](preparacion-50/familias.tsv). Se comprueba que cada eje pendiente aparezca una sola vez. La suma incluye el proceso de revisión, asignación, preparación, pruebas, CI, despliegue y verificación. Es un intervalo de planificación. No es un intervalo estadístico ni una fecha de cierre garantizada.
 
 | Trabajo pendiente | Unidades | Minutos por unidad | Base de cálculo |
 |---|---:|---:|---|
 | Ramales y accesos con hasta tres tramos | 4 | 42–135 | Turno de datos y tiempo desde la primera investigación del doble ramal #395 |
 | Corredores con 4 a 20 tramos | 4 | 55–135 | Intervalo con repetición de CI de #389 y preparación completa de #395 |
-| Más de 20 tramos, otros gestores, fronteras, cambios de ancho o geometría pendiente | 4 | 100–270 | Desde #343 hasta dos trabajos con el tiempo total de #395 |
+| Más de 20 tramos, otros gestores, fronteras, cambios de ancho o geometría pendiente | 3 | 100–270 | Desde #343 hasta dos trabajos con el tiempo total de #395 |
 | Prolongaciones de corredores con parte ya cargada | 2 | 100–270 | Comprobación de enlaces, estaciones y patrones en tramos extensos |
-| Revisiones de lo publicado, por zonas | 5 | 42–132 | Mediana de los 64 últimos intervalos de datos y tiempo de #366 sin solapar |
+| Revisiones de lo publicado, por zonas | 5 | 42–132 | Mediana de los 65 últimos intervalos de datos y tiempo de #366 sin solapar |
 | Calendarios, desvíos y reaperturas | 2 | 42–132 | #348 y #396 |
 | Contraste y carga autonómica adicional | 3 | 100–270 | #367, #375 y #376 |
 | Auditoría final y repetición del contraste | 1 | 73–132 | Prueba del conjunto y comprobación de producción |
 
-En total son 1.655–4.566 minutos. El cálculo anterior descontaba únicamente las pruebas y la espera hasta el despliegue. Ahora se cuentan trabajos completos por familia y se mide la cadencia con preparación simultánea. No se vuelve a descontar el tiempo de CI, las pruebas o el ahorro del exportador. La parte baja exige una preparación adelantada y que los recorridos afines puedan compartir controles. Para los casos complejos sin muestra nueva se mantiene un mínimo de 100 minutos. En el extremo alto se reservan dos ciclos completos y puede ser necesario dividir algún grupo. Si aparecen servicios, discrepancias o accesos nuevos se recalculará su efecto.
+En total son 1.555–4.296 minutos. El cálculo anterior descontaba únicamente las pruebas y la espera hasta el despliegue. Ahora se cuentan trabajos completos por familia y se mide la cadencia con preparación simultánea. No se vuelve a descontar el tiempo de CI, las pruebas o el ahorro del exportador. La parte baja exige una preparación adelantada y que los recorridos afines puedan compartir controles. Para los casos complejos sin muestra nueva se mantiene un mínimo de 100 minutos. En el extremo alto se reservan dos ciclos completos y puede ser necesario dividir algún grupo. Si aparecen servicios, discrepancias o accesos nuevos se recalculará su efecto.
 
 ### Entregas compartidas
 
@@ -470,3 +470,9 @@ Van 95 entregas verificadas. La mediana desde la apertura de la PR es de 26 min 
 Desde las 16:35:05 hasta la [verificación en el visor](3554eb8/visor.json) a las 19:53:13 transcurrieron 198 min 08 s. El turno de datos empezó a las 19:23:01 y duró 30 min 12 s. La [PR #562](https://github.com/ebotiab/Oniel/pull/562) se abrió a las 19:29:15 y se fusionó a las 19:36:56. El [CI](https://github.com/ebotiab/Oniel/actions/runs/50360952256) y la fusión llevaron 7 min 41 s. El despliegue y su verificación ocuparon 16 min 17 s. Se siguen investigando Montijo (#540), los autobuses a Algeciras (#541) y las restricciones de la 740 (#348).
 
 Van 96 entregas verificadas. La mediana desde la apertura de la PR es de 26 min 39 s en 81 ciclos de servidor. Entre entregas de datos hubo 64 intervalos con una mediana de 42 min 13 s. Quedan 17 ejes sin correspondencia en 12 grupos de trabajo y 2 ampliaciones de ejes con una parte ya contrastada. La prueba de control de #554 con la red de #553 y los 13 ficheros en la base aislada bajó de 78,5 a 56,4 segundos de CPU del importador. Coinciden todos los viajes y la instantánea antes y después con la red ampliada de #552. En la primera comparación en producción con las mismas 117 archivos de red y 13 ficheros de horarios, la importación bajó de 647 a 495 s (23,5 %). Dentro de ese tiempo, los horarios pasaron de 539 a 395 s. El despliegue del servidor se redujo de 11 min 34 s a 9 min 08 s. Es una pareja de mediciones, sin extrapolarla al plazo nacional. Se mantienen los 13 ficheros de horarios y las reglas de cada recorrido. El índice de viajes se crea de nuevo con cada fichero. Los modelos de las líneas se leen una vez por importación.
+
+### Oviedo – Llanes – Santander
+
+Desde las 17:02:37 hasta la [verificación en el visor](537125f/visor.json) a las 20:33:58 transcurrieron 211 min 21 s. El turno de datos empezó a las 19:53:13 y duró 40 min 45 s. La [PR #565](https://github.com/ebotiab/Oniel/pull/565) se abrió a las 20:00:39 y se fusionó a las 20:18:26. El [CI](https://github.com/ebotiab/Oniel/actions/runs/50366635194) y la fusión llevaron 17 min 47 s. El despliegue y su verificación ocuparon 15 min 32 s. En paralelo se contrastan el acceso de vía métrica de Santander a Bilbao (#559) y las vías paralelas entre Montijo y Guadiana (#540).
+
+Van 97 entregas verificadas. La mediana desde la apertura de la PR es de 26 min 48 s en 82 ciclos de servidor. Entre entregas de datos hubo 65 intervalos con una mediana de 42 min 13 s. Quedan 16 ejes sin correspondencia en 11 grupos de trabajo y 2 ampliaciones de ejes con una parte ya contrastada. La 770 añade 216,764 km únicos verificados. Se distinguen las plataformas paralelas de la 770 y la 780 en Santander. Se dejan fuera de la suma 165 m pendientes de contraste en la llegada a la terminal, por lo que los dos patrones con horario verificado que se añaden son los de Llanes. Se comprueban los 53 tramos, los trenes que terminan en Llanes y los que siguen a Santander, con las reducciones del 25 de diciembre y el 1 de enero.
