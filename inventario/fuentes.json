@@ -3850,5 +3850,29 @@
     "sha256": "58c4c9e1f3eb270b481826e2f092d781efb201b2ef5c7afbd7df3d17ad5be73a",
     "archivo": "originales/osm-coruna_2026-12-18.json.gz",
     "sha256_gz": "fb29cbd04e5f9953dad18400a45ba9df5e3acb6c7e72633ffdf9995f106125cf"
+  },
+  "osm-804-betanzos": {
+    "autor": "© OpenStreetMap contributors",
+    "licencia": "ODbL 1.0",
+    "condiciones": "https://www.openstreetmap.org/copyright",
+    "ficha": "https://www.openstreetmap.org/relation/13849702/history",
+    "uso": "Aguja del lado de Ferrol de Betanzos-Infesta. Se conserva el extracto sin datos de las cuentas.",
+    "origen": "https://api.openstreetmap.org/api/0.6/relation/13849702/full.json",
+    "consulta": "2026-12-18T00:54:52+01:00",
+    "sha256_descarga": "0594303d23d15c48d1bdce4de31cded17c02330e54df59112aec8341903f6665",
+    "sha256": "b14ff8bdc9c0eb0af37e54f9cbd5716ecfe2063fcfb639199eb39358c8a82e8f",
+    "archivo": "originales/osm-804-betanzos_2026-12-18.json.gz"
+  },
+  "osm-804-inversion": {
+    "autor": "© OpenStreetMap contributors",
+    "licencia": "ODbL 1.0",
+    "condiciones": "https://www.openstreetmap.org/copyright",
+    "ficha": "https://www.openstreetmap.org/relation/2123393/history",
+    "uso": "Contraste del doble paso de los regionales por la aguja de Betanzos-Infesta. Se conserva el extracto sin datos de las cuentas.",
+    "origen": "https://api.openstreetmap.org/api/0.6/relation/2123393/full.json",
+    "consulta": "2026-12-18T00:54:53+01:00",
+    "sha256_descarga": "d7da17eaf0203eaffe34dee6228d5de240aefbaa1c65435ef2a5ecddd2dca963",
+    "sha256": "9e02459d1c12ea2411859bea82bfe7187038c1eb49faf3226f58e6019bc2d62f",
+    "archivo": "originales/osm-804-inversion_2026-12-18.json.gz"
   }
 }

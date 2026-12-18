@@ -1,4 +1,4 @@
-"""La variante de A Pobra de San Xiao y las toperas de A Coruña.
+"""A Pobra de San Xiao, la inversión de Betanzos-Infesta y las toperas de A Coruña.
 
 Las coordenadas proceden de los originales de las fuentes. Se mantienen las
 longitudes oficiales de las secciones y se prorratean los intervalos a ese eje.
@@ -99,3 +99,29 @@ def coruna(path, track, line, to_grid):
     if abs(track.project(places[-1]) - track.project(places[0])) > 1:
         raise ValueError("No coinciden los extremos de las dos vías de la 800")
     return places[0]
+
+
+def betanzos(infrastructure, service, main, branch, to_grid):
+    """La vía 454457586 se recorre dos veces en el viaje y cuenta una en el mapa."""
+    data = elements(infrastructure)
+    train = elements(service)
+    root = way(data, 454457586, "800")
+    towards = way(data, 1035116971, "804")
+    common = set(root) & set(towards) & set(way(train, 90154799, "800"))
+    if common != {29784691}:
+        raise ValueError("Revisar la aguja al norte de Betanzos-Infesta")
+    passage = [w["ref"] for w in train["relation", 2123393]["members"] if w["type"] == "way"]
+    index = passage.index(454457586)
+    if passage[index - 1 : index + 3] != [90154799, 454457586, 454457586, 1035116971]:
+        raise ValueError("Revisar la inversión de marcha de A Coruña a Ferrol")
+    pos = point(data, 29784691, to_grid)
+    cut = branch.project(pos)
+    if (
+        pos.distance(main) > 2
+        or pos.distance(branch) > 8
+        or not 360 < cut < 380
+        or not 390 < main.project(pos) < 410
+        or any(main.distance(branch.interpolate(i)) > 9 for i in range(0, round(cut) + 1, 5))
+    ):
+        raise ValueError("Revisar la plataforma común de la 800 y la 804")
+    return pos, cut

@@ -25,7 +25,7 @@ from accesos import cadiz_stop, city_stop
 from cerrato import BURGOS, RAMAL, SOTO, approach
 from horarios import ROOT, rows
 from leon import VILECHA, junctions
-from lugo import coruna, pobra
+from lugo import betanzos, coruna, pobra
 from pertus import perthus
 from portbou import approaches, metres
 from sagrera import alignment, girona, replace_lateral
@@ -232,6 +232,19 @@ class Network:
         self.names[SOTO] = "Aguja de Soto de Cerrato"
         self.names[BURGOS] = "Bifurcación Soto de Cerrato, lado de Burgos"
         self.names[RAMAL] = "Aguja del cambiador de Villamuriel"
+        # El origen cartográfico de la 804 está en la estación, sobre la
+        # plataforma de la 800. Medir sólo una vez el acceso a los andenes.
+        aguja = "aguja-804"
+        pos, shared804 = betanzos(
+            checked_path(records, "osm-804-betanzos", base),
+            checked_path(records, "osm-804-inversion", base),
+            project(lines["068000180"]),
+            project(lines["068040010"]),
+            TO_GRID,
+        )
+        self.names[aguja] = "Aguja de Betanzos"
+        self.points[aguja] = pos
+        via["068000180"][aguja] = pos
         for key, r in lines.items():
             p = r["properties"]
             a, b = p["DEPORIGEN"], p["DEPDESTINO"]
@@ -256,6 +269,12 @@ class Network:
                     )
                 common_metres = round(p["LONGITUD"] * shared / path.length)
                 path = substring(path, shared, path.length)
+            if key == "068040010":
+                if (a, b) != ("20400", "21010"):
+                    raise ValueError("Revisar la línea de Ferrol")
+                common_metres = round(p["LONGITUD"] * shared804 / path.length)
+                path = substring(path, shared804, path.length)
+                a = aguja
             if key == "061840010":
                 if (a, b) != ("08205", "B1507"):
                     raise ValueError("Revisar el acceso de Vilecha")
@@ -293,7 +312,7 @@ class Network:
                 path,
                 p["COD_TIPO_R"],
             )
-            if key == "061440010":
+            if key in {"061440010", "068040010"}:
                 section = replace(section, length=section.length - common_metres)
             if key == "111700010":
                 # Solo la plataforma entre las dos agujas. V68 sigue al este
