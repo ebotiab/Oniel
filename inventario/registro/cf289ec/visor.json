@@ -1,0 +1,164 @@
+{
+  "commit": "cf289ecfc85604b5af2629c95846a1c4f5e65858",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-18T03:12:38+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-18T02:16:03.756Z",
+    "fin": "2026-12-18T02:17:07.488Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 2224,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/monforte-lugo-coruna",
+        "identificador": "esquema",
+        "t": 2102,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/monforte-lugo-coruna:sarria:pedrelo-celtigos",
+        "identificador": "lista-servicios",
+        "t": 4023,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/monforte-lugo-coruna:guitiriz:teixeiro",
+        "identificador": "lista-servicios",
+        "t": 2432,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/monforte-lugo-coruna:betanzos-infesta:cecebre",
+        "identificador": "lista-servicios",
+        "t": 3192,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/nodo/lugo",
+        "identificador": "lista-destinos",
+        "t": 3852,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/lugo/santiago",
+        "identificador": "recorrido",
+        "t": 3588,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/santiago/lugo",
+        "identificador": "recorrido",
+        "t": 2253,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/monforte-lugo-coruna:betanzos-infesta:cecebre/cierre/2026-12-18/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 9557,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "tiles.openfreemap.org net::ERR_ABORTED": 23,
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 12
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 86
+  },
+  "movil": {
+    "inicio": "2026-12-18T02:17:07.694Z",
+    "fin": "2026-12-18T02:18:18.279Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 2205,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/monforte-lugo-coruna",
+        "identificador": "esquema",
+        "t": 3141,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/monforte-lugo-coruna:sarria:pedrelo-celtigos",
+        "identificador": "lista-servicios",
+        "t": 8340,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/monforte-lugo-coruna:guitiriz:teixeiro",
+        "identificador": "lista-servicios",
+        "t": 2876,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/monforte-lugo-coruna:betanzos-infesta:cecebre",
+        "identificador": "lista-servicios",
+        "t": 7255,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/nodo/lugo",
+        "identificador": "lista-destinos",
+        "t": 8635,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/lugo/santiago",
+        "identificador": "recorrido",
+        "t": 1819,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/santiago/lugo",
+        "identificador": "recorrido",
+        "t": 948,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/monforte-lugo-coruna:betanzos-infesta:cecebre/cierre/2026-12-18/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 6018,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {},
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 66
+  }
+}
