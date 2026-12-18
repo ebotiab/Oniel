@@ -1248,6 +1248,22 @@
         "adif-rtc-noroeste-2027"
       ],
       "checked_on": "2026-12-18"
+    },
+    {
+      "id": "ortigueira-ribadeo-2027-01-11",
+      "kind": "interrupcion",
+      "status": "programada",
+      "line_id": "ferrol-ribadeo",
+      "from_node": "ortigueira",
+      "to_node": "ribadeo",
+      "start_date": "2027-01-11",
+      "expected_end_date": "2027-04-05",
+      "reason": "Corte previsto por obras en la vía entre Ortigueira y Ribadeo.",
+      "note": "Adif prevé cerrar también las estaciones de Ortigueira y Ribadeo del 1 al 5 de febrero. El horario de Renfe aún incluye trenes por este tramo del 11 al 24 de enero. Conviene consultar el viaje con Renfe antes de salir.",
+      "source_ids": [
+        "adif-rtc-ortigueira-ribadeo"
+      ],
+      "checked_on": "2026-12-18"
     }
   ]
 }

@@ -438,6 +438,7 @@ def test_graph_joins_the_lines_at_their_shared_nodes(graph: Graph, network: Red)
             + 22  # de Ponferrada a Ourense por Monforte de Lemos
             + 29  # de Monforte de Lemos a A Coruña
             + 10  # de la aguja de Betanzos a Ferrol
+            + 51  # de Ferrol a Ribadeo por la costa
             + 24  # la vía del Miño, la de Tui y el enlace de Guillarei
             + 16  # trece tramos de las variantes y tres divisiones en la 810 y la 824
             + 7  # entre Coto da Torre y A Grandeira
@@ -508,6 +509,10 @@ def test_graph_joins_the_lines_at_their_shared_nodes(graph: Graph, network: Red)
         "ponferrada-monforte": 1,
         "monforte-ourense": 1,
         "monforte-lugo-coruna": 1,
+    }
+    assert Counter(e.line_id for e in graph.edges_at("ferrol")) == {
+        "betanzos-ferrol": 1,
+        "ferrol-ribadeo": 1,
     }
     assert Counter(e.line_id for e in graph.edges_at("betanzos-infesta")) == {
         "monforte-lugo-coruna": 2,
@@ -1814,7 +1819,7 @@ def test_el_cambiador_comunica_los_dos_anchos_de_delicias(graph: Graph) -> None:
 
 
 def test_no_route_turns_where_the_tracks_do_not_let_it(graph: Graph) -> None:
-    """Entre las estaciones principales que son nudo o cabecera, ninguna pareja se queda sin recorrido y
+    """Entre nudos y cabeceras principales de la misma red siempre hay un recorrido y
     ningún recorrido encadena, en un nodo que no es estación, dos tramos que salen de él por el
     mismo lado: o salen por lados opuestos, o es el mismo tramo y el nodo es la estación en la
     que se invierte la marcha."""
@@ -1830,10 +1835,17 @@ def test_no_route_turns_where_the_tracks_do_not_let_it(graph: Graph) -> None:
         )
     )
     assert len(cities) > 40
+    assert {"ferrol", "ribadeo", "a-coruna"} <= set(cities)
     reversing = 0
     for i, start in enumerate(cities):
         for end in cities[i + 1 :]:
             route = shortest_route(graph, start, end)
+            # En Ferrol hay que cambiar de tren. Una estación compartida no
+            # da continuidad física a la vía métrica y la de ancho ibérico.
+            if "ribadeo" in (start, end) and "ferrol" not in (start, end):
+                assert route is None, (start, end)
+                assert shortest_route(graph, end, start) is None, (end, start)
+                continue
             assert route is not None, (start, end)
             reversing += bool(route.reverse_node_ids)
             for node_id, before, after in _turns_made(graph, route):

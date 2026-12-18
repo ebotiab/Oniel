@@ -40,13 +40,18 @@ def _write(path: Path, payload: Any) -> None:
     path.write_text(json.dumps(payload, ensure_ascii=False, default=str), encoding="utf-8")
 
 
-def _project_rows(notes: list[dict[str, Any]]) -> None:
-    """En el índice estático las fuentes y los hitos de proyecto viajan por columnas.
+def _compact_annotations(notes: list[dict[str, Any]]) -> None:
+    """En el índice estático se omiten nulos y los proyectos usan columnas.
 
-    Solo se modifica la copia JSON. La API, el resto de las anotaciones y
+    Solo se modifica la copia JSON. La API y
     las fichas de línea mantienen sus objetos. El visor lee los dos formatos.
     """
     for note in notes:
+        if note["kind"] == "interrupcion":
+            # El visor y AnnotationOut reponen los campos opcionales a null.
+            # Conservar los valores falsos, los ceros y las listas vacías.
+            for key in [k for k, value in note.items() if value is None]:
+                del note[key]
         if note["kind"] != "proyecto":
             continue
         for name, columns in PROJECT_COLUMNS:
@@ -87,7 +92,7 @@ async def _export_snapshot(
     # El visor estático ya lee annotations. La API mantiene el alias interruptions
     # para las versiones antiguas, sin repetir todo el detalle al descargar el índice.
     contents = index.model_dump(mode="json", exclude={"interruptions"})
-    _project_rows(contents["annotations"])
+    _compact_annotations(contents["annotations"])
     _write(out_dir / "index.json", contents)
     # Un fichero por línea; la carpeta se rehace entera para que no queden líneas retiradas.
     lines_dir = out_dir / "lines"

@@ -21,7 +21,17 @@ test.describe('Anotaciones de red: datos y registro de capas', () => {
     expect(indice.interruptions).toBeUndefined()
     const cortes = indice.annotations!.filter((a) => a.kind === 'interrupcion')
     expect(cortes.map((a) => a.id)).toContain('les-borges-la-plana-2026-07-28')
-    expect(red.annotations.filter((a) => a.kind === 'interrupcion')).toEqual(cortes)
+    const completos = red.annotations.filter((a) => a.kind === 'interrupcion')
+    for (const corte of cortes) expect(Object.values(corte)).not.toContain(null)
+    expect(completos).toEqual(cortes.map((corte) => ({
+      line_id: null, from_node_id: null, to_node_id: null, from_name: null, to_name: null,
+      km_from: null, km_to: null, node_id: null, node_name: null, geometry: null,
+      start_date: null, expected_end_date: null, expected_end_text: null, ended_on: null,
+      title: null, reason: null, note: null, schedule_note: null,
+      ...corte,
+    })))
+    const anteriores = composeNetwork({ ...indice, annotations: completos }, {})
+    expect(anteriores.annotations).toEqual(completos)
     for (const a of indice.annotations!) {
       expect(a.status, a.id).toBeTruthy()
       expect(a.sources.length, a.id).toBeGreaterThan(0)

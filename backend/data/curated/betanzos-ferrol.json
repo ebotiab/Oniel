@@ -177,7 +177,15 @@
         "lat": 43.4880342215553
       },
       "source_id": "adif-dependencias-ferrol",
-      "description": "Los regionales de A Coruña terminan aquí. Los trenes de la costa hacia Ortigueira utilizan vías de ancho métrico."
+      "description": "Los trenes de Betanzos-Infesta llegan por vía de ancho ibérico. Para seguir por la costa hacia Ortigueira y Ribadeo hay que cambiar a un tren de ancho métrico en la misma estación.",
+      "details": {
+        "track_groups": {
+          "betanzos-ferrol": "iberico",
+          "ferrol-ribadeo": "metrico"
+        },
+        "track_groups_source_id": "adif-tramos-v68",
+        "track_groups_checked_on": "2026-12-18"
+      }
     }
   ],
   "connections": [],

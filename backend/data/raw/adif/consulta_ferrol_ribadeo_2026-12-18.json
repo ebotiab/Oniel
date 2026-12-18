@@ -1,0 +1,43 @@
+{
+  "consulta": "2026-12-18",
+  "documentos": [
+    {
+      "url": "https://www.adif.es/w/adif-adjudica-por-13-74-m%E2%82%AC-la-automatizaci%C3%B3n-de-la-l%C3%ADnea-de-ancho-m%C3%A9trico-ferrol-ortigueira-galicia-",
+      "publicado": "2020-11-25",
+      "tramo": "Ferrol – Ortigueira",
+      "proteccion": "ASFA"
+    },
+    {
+      "url": "https://www.adif.es/w/adif-concluye-obras-automatizacion-tramo-ferrol-ortigueira",
+      "publicado": "2023-05-08",
+      "tramo": "Ferrol – Ortigueira",
+      "puesta_en_servicio": "2023-05-09",
+      "bloqueo": "BAU",
+      "ctc": "El Berrón"
+    },
+    {
+      "url": "https://www.adif.es/w/adif-automatiza-toda-red-ancho-metrico-galicia-con-supresion-bloqueo-telefonico-ortigueira-ribadeo",
+      "publicado": "2022-12-02",
+      "tramo": "Ortigueira – Ribadeo",
+      "proteccion": "ASFA",
+      "bloqueo": "BT"
+    },
+    {
+      "url": "https://www.adif.es/documents/d/adif/20261125_adif_2027_rtc#page=78",
+      "publicado": "2026-11-26",
+      "referencia": "2023-2-002",
+      "pagina": 78,
+      "desde": "2027-01-11",
+      "hasta_previsto": "2027-04-05",
+      "tramo": "Ortigueira – Ribadeo",
+      "incluye_ambas_estaciones": [
+        "2027-02-01",
+        "2027-02-05"
+      ],
+      "actuaciones": [
+        "Plataforma y talud",
+        "Supresión del bloqueo telefónico"
+      ]
+    }
+  ]
+}
