@@ -237,7 +237,9 @@ def test_el_recorte_de_jaen_no_se_extiende_a_otra_edicion(data_dir: Path, tmp_pa
     assert (result.changed, result.reason, result.train_days_changed) == (
         True,
         "trenes",
-        1738 + 552 + 184 + 115 + 732,  # Teruel, Soria y el Jalón tienen planes por carretera
+        # En el Miño cuatro regionales cambian de cabecera cada día. La diferencia
+        # simétrica cuenta las circulaciones originales y las recortadas en Guillarei.
+        1738 + 552 + 184 + 115 + 732 + 2 * 4 * 28,
     )
     editions = [f for f in load_feeds(path) if f.source_id == FEED_SOURCE_ID]
     assert any(c.source_id == "renfe-md-almuradiel-2026-12-17" for c in editions[0].trip_changes)
@@ -245,6 +247,12 @@ def test_el_recorte_de_jaen_no_se_extiende_a_otra_edicion(data_dir: Path, tmp_pa
     assert "renfe-pat-teruel-2025-02" in changes
     assert len(changes["renfe-pat-soria-2025-04"].trip_ids) == 58
     assert len(changes["renfe-pat-jalon-2025-04"].trip_ids) == 112
+    mino = [c for c in editions[0].trip_changes if c.source_id == "renfe-pat-mino-2026-04"]
+    transbordos = set()
+    for cambio in mino:
+        assert isinstance(cambio.road, list)
+        transbordos.add(tuple(cambio.road))
+    assert transbordos == {("22308",), ("22308", "22300", "22201")}
     assert editions[-1].trip_changes == []
 
 

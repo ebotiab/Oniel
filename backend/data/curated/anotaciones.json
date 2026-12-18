@@ -1158,6 +1158,96 @@
         "rodalies-r13-r14-2026-12"
       ],
       "checked_on": "2026-12-17"
+    },
+    {
+      "id": "guillarei-redondela-2026-04-07",
+      "kind": "interrupcion",
+      "status": "vigente",
+      "line_id": "ourense-vigo-guixar",
+      "from_node": "guillarei",
+      "to_node": "redondela",
+      "start_date": "2026-04-07",
+      "expected_end_date": "2027-04-07",
+      "expected_end_text": null,
+      "ended_on": null,
+      "reason": "Obras de modernización en la línea del Miño.",
+      "note": "Los regionales de Ourense y Ponferrada terminan o empiezan en Guillarei. El autobús cubre el recorrido entre Guillarei y Vigo-Guixar. Adif prevé cortes de circulación y de tensión en el tramo de O Porriño hasta el 7 de abril de 2027. Los regionales de Pontevedra siguen otro camino para llegar a Vigo.",
+      "source_ids": [
+        "renfe-pat-mino-2026-04",
+        "adif-rtc-noroeste-2027"
+      ],
+      "checked_on": "2026-12-18"
+    },
+    {
+      "id": "celta-guillarei-2026-04-06",
+      "kind": "interrupcion",
+      "status": "vigente",
+      "line_id": "enlace-guillarei",
+      "from_node": "aguja-guillarei-norte",
+      "to_node": "aguja-guillarei-tui",
+      "start_date": "2026-04-06",
+      "expected_end_date": "2027-04-07",
+      "expected_end_text": null,
+      "ended_on": null,
+      "reason": "Las obras en la línea del Miño interrumpen el servicio del Celta.",
+      "note": "El Celta comunica Vigo-Guixar con Valença en autobús. Durante las obras los viajeros no recorren en tren el enlace de Guillarei. CP prevé mantener el transbordo hasta el 7 de abril de 2027.",
+      "source_ids": [
+        "cp-celta-2026-04",
+        "renfe-pat-mino-2026-04"
+      ],
+      "checked_on": "2026-12-18"
+    },
+    {
+      "id": "celta-tui-2026-04-06",
+      "kind": "interrupcion",
+      "status": "vigente",
+      "line_id": "guillarei-tui",
+      "from_node": "aguja-guillarei-tui",
+      "to_node": "frontera-tui",
+      "start_date": "2026-04-06",
+      "expected_end_date": "2027-04-07",
+      "expected_end_text": null,
+      "ended_on": null,
+      "reason": "Transbordo por carretera del Celta entre Vigo-Guixar y Valença.",
+      "note": "El autobús sustituye al tren en el lado español y hasta la estación portuguesa de Valença. El resto del viaje a Porto se realiza en tren. CP sitúa el inicio del transbordo el 6 de abril y Renfe anuncia las obras desde el día 7.",
+      "source_ids": [
+        "cp-celta-2026-04",
+        "renfe-pat-mino-2026-04"
+      ],
+      "checked_on": "2026-12-18"
+    },
+    {
+      "id": "vigo-guixar-2027-01-12",
+      "kind": "interrupcion",
+      "status": "programada",
+      "line_id": "ourense-vigo-guixar",
+      "from_node": "bif-chapela",
+      "to_node": "vigo-guixar",
+      "start_date": "2027-01-12",
+      "expected_end_date": "2027-02-23",
+      "reason": "Obras en el acceso a Vigo-Guixar y en las vías de la estación.",
+      "note": "Adif prevé dos cortes de la vía de Chapela. Entre ambos, la estación se queda sin vías con andén. En el horario publicado hasta el 24 de enero los regionales de Pontevedra pasan a Vigo-Urzáiz. Los trenes 12459 y 12461 cambian de estación ya el día 11. El 23 de febrero es una previsión de fin de esta fase.",
+      "source_ids": [
+        "adif-rtc-noroeste-2027",
+        "renfe-gtfs-av-ld-md"
+      ],
+      "checked_on": "2026-12-18"
+    },
+    {
+      "id": "vigo-guixar-2027-04-10",
+      "kind": "interrupcion",
+      "status": "programada",
+      "line_id": "ourense-vigo-guixar",
+      "from_node": "bif-chapela",
+      "to_node": "vigo-guixar",
+      "start_date": "2027-04-10",
+      "expected_end_date": "2027-04-12",
+      "reason": "Corte previsto en el acceso a Vigo-Guixar por Chapela.",
+      "note": "Adif prevé interrumpir la circulación durante las obras de la estación. El aviso se refiere a Vigo-Guixar. La entrada a Vigo-Urzáiz utiliza otro trazado.",
+      "source_ids": [
+        "adif-rtc-noroeste-2027"
+      ],
+      "checked_on": "2026-12-18"
     }
   ]
 }

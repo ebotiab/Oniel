@@ -17,6 +17,12 @@ function annotationsOf(index: NetworkIndexOut): AnnotationOut[] {
     start_date: null, expected_end_date: null, expected_end_text: null, ended_on: null,
     title: null, reason: null, note: null, schedule_note: null,
     ...a,
+    sources: a.sources.map((s) => Array.isArray(s)
+      ? { id: s[0], name: s[1], publisher: s[2], url: s[3] }
+      : s),
+    milestones: a.milestones?.map((m) => Array.isArray(m)
+      ? { date: m[0], text: m[1], source_id: m[2] }
+      : m),
   }))
   return (index.interruptions ?? []).map((i) => ({
     ...i,

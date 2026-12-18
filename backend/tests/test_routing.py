@@ -417,6 +417,7 @@ def test_graph_joins_the_lines_at_their_shared_nodes(graph: Graph, network: Red)
             + 22  # de Ponferrada a Ourense por Monforte de Lemos
             + 29  # de Monforte de Lemos a A Coruña
             + 10  # de la aguja de Betanzos a Ferrol
+            + 24  # la vía del Miño, la de Tui y el enlace de Guillarei
             + 35  # Guadalajara a Casetas por el valle del Jalón
             + 6  # Chamartín a Guadalajara por la vía de contorno
         )
@@ -467,6 +468,18 @@ def test_graph_joins_the_lines_at_their_shared_nodes(graph: Graph, network: Red)
     assert Counter(e.line_id for e in graph.edges_at("aguja-betanzos")) == {
         "monforte-lugo-coruna": 2,
         "betanzos-ferrol": 1,
+    }
+    assert Counter(e.line_id for e in graph.edges_at("guillarei")) == {
+        "ourense-vigo-guixar": 2,
+        "guillarei-tui": 1,
+    }
+    assert Counter(e.line_id for e in graph.edges_at("aguja-guillarei-norte")) == {
+        "ourense-vigo-guixar": 2,
+        "enlace-guillarei": 1,
+    }
+    assert Counter(e.line_id for e in graph.edges_at("aguja-guillarei-tui")) == {
+        "guillarei-tui": 2,
+        "enlace-guillarei": 1,
     }
     assert Counter(e.line_id for e in graph.edges_at("bif-hoya-de-huesca")) == {
         "lav-zaragoza-huesca": 2,
@@ -1358,6 +1371,7 @@ def test_no_route_turns_a_corner_of_the_link_triangle(graph: Graph) -> None:
         "hospitalet-sants": "sant-vicenc-vilafranca",
         "enlace-blancales-yeles": LAV_VALENCIA,
         "enlace-conxo": "eje-atlantico",
+        "enlace-guillarei": "ourense-vigo-guixar",
         "enlace-altsasu-vitoria": "pamplona-altsasu",
         "enlace-cambiador-zaragoza": "zaragoza-castejon-logrono",
         "enlace-gobantes-bobadilla": LAV_GRANADA,
@@ -1422,6 +1436,9 @@ def test_no_route_turns_a_corner_of_the_link_triangle(graph: Graph) -> None:
         "vitoria-irun:bif-altsasu:altsasu": 1,
         "pamplona-altsasu:bif-km-231-5:altsasu": 2,
         "enlace-conxo:bif-conxo:bif-rio-sar": 0,
+        "enlace-guillarei:aguja-guillarei-norte:aguja-guillarei-tui": 0,
+        "ourense-vigo-guixar:guillarei:aguja-guillarei-norte": 2,
+        "guillarei-tui:guillarei:aguja-guillarei-tui": 1,
         "lav-ourense-santiago:bif-conxo:santiago": 1,
         "eje-atlantico:santiago:bif-rio-sar": 2,
         "enlace-gobantes-bobadilla:bif-gobantes:bif-bobadilla": 0,

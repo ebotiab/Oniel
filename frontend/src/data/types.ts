@@ -289,7 +289,14 @@ type CamposNulos = {
   [K in keyof AnnotationOut]-?: null extends AnnotationOut[K] ? K : never
 }[keyof AnnotationOut]
 
-type AnotacionDeIndice = Omit<AnnotationOut, CamposNulos> & Partial<Pick<AnnotationOut, CamposNulos>>
+// En los proyectos del índice estático se omiten las claves repetidas de cada fila.
+type FuenteDeIndice = [id: string, name: string, publisher: string, url: string | null]
+type HitoDeIndice = [date: string, text: string, source_id: string]
+type AnotacionDeIndice = Omit<AnnotationOut, CamposNulos | 'sources' | 'milestones'>
+  & Partial<Pick<AnnotationOut, CamposNulos>> & {
+    sources: (SourceRef | FuenteDeIndice)[]
+    milestones?: (Milestone | HitoDeIndice)[]
+  }
 
 export interface NetworkIndexOut {
   lines: LineSummary[]

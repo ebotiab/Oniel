@@ -1,0 +1,849 @@
+{
+  "line": {
+    "id": "ourense-vigo-guixar",
+    "name": "Línea convencional Ourense – Vigo-Guixar",
+    "short_name": "810 y 812",
+    "sort_order": 103,
+    "zone": "galicia",
+    "mode": "ferrocarril",
+    "infrastructure_manager": "adif",
+    "gauge_mm": 1668,
+    "electrification": "3 kV CC",
+    "max_speed_kmh": 160,
+    "tracks": 1,
+    "reference_length_km": 129.949,
+    "status": "disponible",
+    "verification_source_id": "adif-declaracion-red-2026-mapas",
+    "description": "Desde Ourense la vía sigue el Miño por Ribadavia y Arbo. A la salida de Guillarei se separa el ramal de Tui y Portugal. La línea de Vigo se dirige al norte por O Porriño hasta Redondela, donde se une a la vía de Pontevedra.\n\nEntre Redondela y la bifurcación de Chapela hay dos vías. Desde la bifurcación, la línea 812 conduce a Vigo-Guixar junto a la ría. La entrada a Vigo-Urzáiz discurre por otro trazado.",
+    "geometry_source": {
+      "source_id": "adif-tramos-v68",
+      "parts": [
+        {
+          "adif_sections": [
+            "068100030",
+            "068100035",
+            "068100042",
+            "068100045",
+            "068100050",
+            "068100060",
+            "068100070"
+          ],
+          "source_id": "adif-tramos-v68",
+          "file": "raw/adif/tramos_2026-12-16.geojson.gz",
+          "trim": true,
+          "from": [
+            -7.8726925,
+            42.3505315
+          ],
+          "to": [
+            -8.6649023,
+            42.2797675
+          ]
+        },
+        {
+          "adif_sections": [
+            "068120010"
+          ],
+          "source_id": "adif-tramos-v68",
+          "file": "raw/adif/tramos_2026-12-16.geojson.gz",
+          "trim": true,
+          "from": [
+            -8.6649184,
+            42.2797975
+          ],
+          "to": [
+            -8.7114424,
+            42.2403717
+          ]
+        }
+      ]
+    },
+    "pk_origin_km": 46,
+    "pk_restarts": [
+      {
+        "node": "bif-chapela",
+        "pk_km": 4.3,
+        "pk_decreasing": false
+      }
+    ]
+  },
+  "operators": [
+    {
+      "id": "adif",
+      "name": "Adif / Adif Alta Velocidad",
+      "role": "administrador_infraestructura",
+      "source_id": "adif-mapa-red"
+    },
+    {
+      "id": "renfe",
+      "name": "Renfe Viajeros",
+      "role": "operador",
+      "source_id": "renfe-gtfs-av-ld-md"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "ourense",
+      "name": "Ourense",
+      "kind": "estacion",
+      "position": {
+        "lon": -7.872567785752494,
+        "lat": 42.3506432393801
+      },
+      "shared": true,
+      "anchor_geometry": true,
+      "reference_pk_km": 46
+    },
+    {
+      "id": "barbantes",
+      "name": "Barbantes",
+      "kind": "estacion",
+      "position": {
+        "lon": -8.0115933796479,
+        "lat": 42.3385462685228
+      },
+      "source_id": "adif-dependencias-mino",
+      "adif_code": "22101"
+    },
+    {
+      "id": "ribadavia",
+      "name": "Ribadavia",
+      "kind": "estacion",
+      "position": {
+        "lon": -8.13918716091075,
+        "lat": 42.2930644225645
+      },
+      "source_id": "adif-dependencias-mino",
+      "adif_code": "22102"
+    },
+    {
+      "id": "filgueira",
+      "name": "Filgueira",
+      "kind": "estacion",
+      "position": {
+        "lon": -8.18479219476023,
+        "lat": 42.2199248153649
+      },
+      "source_id": "adif-dependencias-mino",
+      "adif_code": "22103"
+    },
+    {
+      "id": "frieira",
+      "name": "Frieira",
+      "kind": "estacion",
+      "position": {
+        "lon": -8.2010382807622,
+        "lat": 42.1548724603615
+      },
+      "source_id": "adif-dependencias-mino",
+      "adif_code": "22104"
+    },
+    {
+      "id": "pousa-crecente",
+      "name": "Pousa-Crecente",
+      "kind": "estacion",
+      "position": {
+        "lon": -8.23491295663729,
+        "lat": 42.1366713028804
+      },
+      "source_id": "adif-dependencias-mino",
+      "adif_code": "22105"
+    },
+    {
+      "id": "arbo",
+      "name": "Arbo",
+      "kind": "estacion",
+      "position": {
+        "lon": -8.30020542940331,
+        "lat": 42.1070011751459
+      },
+      "source_id": "adif-dependencias-mino",
+      "adif_code": "22106"
+    },
+    {
+      "id": "sela",
+      "name": "Sela",
+      "kind": "estacion",
+      "position": {
+        "lon": -8.35598992580336,
+        "lat": 42.0920415993558
+      },
+      "source_id": "adif-dependencias-mino",
+      "adif_code": "22107"
+    },
+    {
+      "id": "as-neves",
+      "name": "As Neves",
+      "kind": "estacion",
+      "position": {
+        "lon": -8.42011033299789,
+        "lat": 42.0754460733044
+      },
+      "source_id": "adif-dependencias-mino",
+      "adif_code": "22108"
+    },
+    {
+      "id": "plisan-este",
+      "name": "Acceso este de la PLISAN",
+      "kind": "bifurcacion",
+      "position": {
+        "lon": -8.44392888588972,
+        "lat": 42.0838271702351
+      },
+      "source_id": "adif-dependencias-mino",
+      "rank": "secundario",
+      "description": "Aquí se separa de la línea del Miño la entrada oriental a la plataforma logística de Salvaterra y As Neves."
+    },
+    {
+      "id": "plisan-oeste",
+      "name": "Acceso oeste de la PLISAN",
+      "kind": "bifurcacion",
+      "position": {
+        "lon": -8.47066378334315,
+        "lat": 42.0835122648011
+      },
+      "source_id": "adif-dependencias-mino",
+      "rank": "secundario",
+      "description": "Es el acceso a la plataforma logística por el lado de Salvaterra."
+    },
+    {
+      "id": "salvaterra",
+      "name": "Salvaterra",
+      "kind": "estacion",
+      "position": {
+        "lon": -8.49521972420112,
+        "lat": 42.0816024745733
+      },
+      "source_id": "adif-dependencias-mino",
+      "adif_code": "22109"
+    },
+    {
+      "id": "caldelas",
+      "name": "Caldelas",
+      "kind": "estacion",
+      "position": {
+        "lon": -8.56638998027809,
+        "lat": 42.0558051744078
+      },
+      "source_id": "adif-dependencias-mino",
+      "adif_code": "22110"
+    },
+    {
+      "id": "guillarei",
+      "name": "Guillarei",
+      "kind": "estacion",
+      "position": {
+        "lon": -8.62253425859123,
+        "lat": 42.0656620192489
+      },
+      "source_id": "adif-dependencias-mino",
+      "adif_code": "22200",
+      "description": "Aquí termina el viaje en tren desde Ourense durante las obras de la línea del Miño. El recorrido hasta Vigo-Guixar se hace por carretera. La vía portuguesa se separa de la de Vigo por el lado oeste de la estación.",
+      "reference_pk_km": 140.5
+    },
+    {
+      "id": "aguja-guillarei-norte",
+      "name": "Aguja norte de Guillarei",
+      "kind": "bifurcacion",
+      "position": {
+        "lon": -8.62120269669557,
+        "lat": 42.0750705086067
+      },
+      "source_id": "adif-dependencias-mino",
+      "rank": "secundario",
+      "description": "El enlace permite a los trenes de Vigo tomar la vía de Tui sin invertir la marcha en Guillarei.",
+      "reference_pk_km": 141.6
+    },
+    {
+      "id": "as-gandaras",
+      "name": "As Gándaras",
+      "kind": "estacion",
+      "position": {
+        "lon": -8.62239306179703,
+        "lat": 42.1101465964625
+      },
+      "source_id": "adif-dependencias-mino",
+      "adif_code": "22203"
+    },
+    {
+      "id": "o-porrino",
+      "name": "O Porriño",
+      "kind": "estacion",
+      "position": {
+        "lon": -8.62199331258832,
+        "lat": 42.1640735621258
+      },
+      "source_id": "adif-dependencias-mino",
+      "adif_code": "22201"
+    },
+    {
+      "id": "louredo-valos",
+      "name": "Louredo-Valos",
+      "kind": "estacion",
+      "position": {
+        "lon": -8.59673382670591,
+        "lat": 42.234370417792
+      },
+      "source_id": "adif-dependencias-mino",
+      "adif_code": "22202"
+    },
+    {
+      "id": "redondela",
+      "name": "Redondela",
+      "kind": "estacion",
+      "position": {
+        "lon": -8.61942561115803,
+        "lat": 42.2860241739863
+      },
+      "source_id": "adif-dependencias-mino",
+      "adif_code": "22300",
+      "description": "Se encuentran aquí la vía de Guillarei y la de Pontevedra. La estación de Redondela AV pertenece a otro trazado.",
+      "reference_pk_km": 166.8
+    },
+    {
+      "id": "bif-chapela",
+      "name": "Bifurcación de Chapela",
+      "kind": "bifurcacion",
+      "position": {
+        "lon": -8.6649023323343,
+        "lat": 42.279767493682
+      },
+      "source_id": "adif-dependencias-mino",
+      "rank": "secundario",
+      "description": "La vía a Vigo-Guixar toma el número 812. La antigua entrada en superficie a Vigo por el apeadero de Chapela está fuera de servicio.",
+      "reference_pk_km": 171
+    },
+    {
+      "id": "vigo-guixar",
+      "name": "Vigo-Guixar",
+      "kind": "estacion",
+      "position": {
+        "lon": -8.71134877157268,
+        "lat": 42.24027445977
+      },
+      "source_id": "adif-dependencias-mino",
+      "adif_code": "22308",
+      "description": "Los regionales de Santiago y A Coruña llegan junto a la ría. Los trenes del Eje Atlántico que entran en Vigo-Urzáiz siguen otro camino.",
+      "reference_pk_km": 10.5
+    }
+  ],
+  "connections": [],
+  "attribute_sections": [
+    {
+      "attribute": "tracks",
+      "from_node": "ourense",
+      "to_node": "redondela",
+      "value": 1,
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-18",
+      "note": "La línea 810 tiene una sola vía desde Ourense hasta Redondela."
+    },
+    {
+      "attribute": "tracks",
+      "from_node": "redondela",
+      "to_node": "bif-chapela",
+      "value": 2,
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-18",
+      "note": "El tramo 068100070 figura como vía doble."
+    },
+    {
+      "attribute": "tracks",
+      "from_node": "bif-chapela",
+      "to_node": "vigo-guixar",
+      "value": 1,
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-18",
+      "note": "La línea 812 tiene una sola vía entre Chapela y Vigo-Guixar."
+    },
+    {
+      "attribute": "proteccion_tren",
+      "from_node": "ourense",
+      "to_node": "vigo-guixar",
+      "value": "asfa",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-18",
+      "note": "Protección ASFA según el mapa 4 de Adif."
+    },
+    {
+      "attribute": "mando",
+      "from_node": "ourense",
+      "to_node": "vigo-guixar",
+      "value": "ctc",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-18",
+      "note": "Control de tráfico centralizado en el mapa 4 de Adif."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "ourense",
+      "to_node": "redondela",
+      "value": "bau",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-18",
+      "note": "Bloqueo automático en vía única hasta Redondela."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "redondela",
+      "to_node": "bif-chapela",
+      "value": "bab",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-18",
+      "note": "Bloqueo automático en vía doble banalizada hasta Chapela."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "bif-chapela",
+      "to_node": "vigo-guixar",
+      "value": "bau",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-18",
+      "note": "Bloqueo automático de vía única en la 812."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "ourense",
+      "to_node": "guillarei",
+      "value": 155,
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-18",
+      "note": "El mapa 3 de Adif marca 155 km/h entre Ourense y Guillarei."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "guillarei",
+      "to_node": "redondela",
+      "value": 160,
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-18",
+      "note": "El mapa 3 marca 160 km/h de Guillarei a Redondela."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "redondela",
+      "to_node": "vigo-guixar",
+      "value": 105,
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-18",
+      "note": "El acceso desde Redondela a Vigo-Guixar admite 105 km/h en el mapa 3."
+    },
+    {
+      "attribute": "gauge",
+      "from_node": "ourense",
+      "to_node": "vigo-guixar",
+      "value": "iberico",
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-18",
+      "note": "Ancho ibérico en la tramificación de Adif V68."
+    },
+    {
+      "attribute": "electrification",
+      "from_node": "ourense",
+      "to_node": "vigo-guixar",
+      "value": "3 kV CC",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-18",
+      "note": "Línea aérea de contacto de 3 kV en corriente continua hasta Vigo-Guixar."
+    }
+  ],
+  "corridor_filter": {
+    "description": "Se incluyen los regionales entre Ourense y Guillarei y los trenes de Pontevedra que usan el acceso de Redondela a Vigo-Guixar. Se descartan los transbordos por carretera.",
+    "min_node_stops": 2
+  },
+  "stop_mappings": {
+    "20200": {
+      "exits": [
+        "ourense"
+      ],
+      "via": [
+        {
+          "line": "monforte-ourense",
+          "node": "ourense"
+        },
+        {
+          "line": "ponferrada-monforte",
+          "node": "monforte-de-lemos"
+        }
+      ]
+    },
+    "20203": {
+      "exits": [
+        "ourense"
+      ],
+      "via": [
+        {
+          "line": "monforte-ourense",
+          "node": "ourense"
+        },
+        {
+          "line": "ponferrada-monforte",
+          "node": "monforte-de-lemos"
+        }
+      ]
+    },
+    "20204": {
+      "exits": [
+        "ourense"
+      ],
+      "via": [
+        {
+          "line": "monforte-ourense",
+          "node": "ourense"
+        },
+        {
+          "line": "ponferrada-monforte",
+          "node": "monforte-de-lemos"
+        }
+      ]
+    },
+    "20207": {
+      "exits": [
+        "ourense"
+      ],
+      "via": [
+        {
+          "line": "monforte-ourense",
+          "node": "ourense"
+        },
+        {
+          "line": "ponferrada-monforte",
+          "node": "monforte-de-lemos"
+        }
+      ]
+    },
+    "20208": {
+      "exits": [
+        "ourense"
+      ],
+      "via": [
+        {
+          "line": "monforte-ourense",
+          "node": "ourense"
+        },
+        {
+          "line": "ponferrada-monforte",
+          "node": "monforte-de-lemos"
+        }
+      ]
+    },
+    "20210": {
+      "exits": [
+        "ourense"
+      ],
+      "via": [
+        {
+          "line": "monforte-ourense",
+          "node": "ourense"
+        },
+        {
+          "line": "ponferrada-monforte",
+          "node": "monforte-de-lemos"
+        }
+      ]
+    },
+    "20211": {
+      "exits": [
+        "ourense"
+      ],
+      "via": [
+        {
+          "line": "monforte-ourense",
+          "node": "ourense"
+        },
+        {
+          "line": "ponferrada-monforte",
+          "node": "monforte-de-lemos"
+        }
+      ]
+    },
+    "20212": {
+      "exits": [
+        "ourense"
+      ],
+      "via": [
+        {
+          "line": "monforte-ourense",
+          "node": "ourense"
+        },
+        {
+          "line": "ponferrada-monforte",
+          "node": "monforte-de-lemos"
+        }
+      ]
+    },
+    "20213": {
+      "exits": [
+        "ourense"
+      ],
+      "via": [
+        {
+          "line": "monforte-ourense",
+          "node": "ourense"
+        },
+        {
+          "line": "ponferrada-monforte",
+          "node": "monforte-de-lemos"
+        }
+      ]
+    },
+    "20214": {
+      "exits": [
+        "ourense"
+      ],
+      "via": [
+        {
+          "line": "monforte-ourense",
+          "node": "ourense"
+        },
+        {
+          "line": "ponferrada-monforte",
+          "node": "monforte-de-lemos"
+        }
+      ]
+    },
+    "20216": {
+      "exits": [
+        "ourense"
+      ],
+      "via": [
+        {
+          "line": "monforte-ourense",
+          "node": "ourense"
+        },
+        {
+          "line": "ponferrada-monforte",
+          "node": "monforte-de-lemos"
+        }
+      ]
+    },
+    "20218": {
+      "exits": [
+        "ourense"
+      ],
+      "via": [
+        {
+          "line": "monforte-ourense",
+          "node": "ourense"
+        },
+        {
+          "line": "ponferrada-monforte",
+          "node": "monforte-de-lemos"
+        }
+      ]
+    },
+    "20300": {
+      "exits": [
+        "ourense"
+      ],
+      "via": [
+        {
+          "line": "monforte-ourense",
+          "node": "ourense"
+        }
+      ]
+    },
+    "22001": {
+      "exits": [
+        "ourense"
+      ],
+      "via": [
+        {
+          "line": "monforte-ourense",
+          "node": "ourense"
+        }
+      ]
+    },
+    "22002": {
+      "exits": [
+        "ourense"
+      ],
+      "via": [
+        {
+          "line": "monforte-ourense",
+          "node": "ourense"
+        }
+      ]
+    },
+    "22003": {
+      "exits": [
+        "ourense"
+      ],
+      "via": [
+        {
+          "line": "monforte-ourense",
+          "node": "ourense"
+        }
+      ]
+    },
+    "22004": {
+      "exits": [
+        "ourense"
+      ],
+      "via": [
+        {
+          "line": "monforte-ourense",
+          "node": "ourense"
+        }
+      ]
+    },
+    "22005": {
+      "exits": [
+        "ourense"
+      ],
+      "via": [
+        {
+          "line": "monforte-ourense",
+          "node": "ourense"
+        }
+      ]
+    },
+    "22006": {
+      "exits": [
+        "ourense"
+      ],
+      "via": [
+        {
+          "line": "monforte-ourense",
+          "node": "ourense"
+        }
+      ]
+    },
+    "22100": {
+      "node": "ourense"
+    },
+    "22101": {
+      "node": "barbantes"
+    },
+    "22102": {
+      "node": "ribadavia"
+    },
+    "22103": {
+      "node": "filgueira"
+    },
+    "22104": {
+      "node": "frieira"
+    },
+    "22105": {
+      "node": "pousa-crecente"
+    },
+    "22106": {
+      "node": "arbo"
+    },
+    "22107": {
+      "node": "sela"
+    },
+    "22108": {
+      "node": "as-neves"
+    },
+    "22109": {
+      "node": "salvaterra"
+    },
+    "22110": {
+      "node": "caldelas"
+    },
+    "22200": {
+      "node": "guillarei"
+    },
+    "22201": {
+      "node": "o-porrino"
+    },
+    "22202": {
+      "node": "louredo-valos"
+    },
+    "22203": {
+      "node": "as-gandaras"
+    },
+    "22300": {
+      "node": "redondela"
+    },
+    "22308": {
+      "node": "vigo-guixar"
+    },
+    "23000": {
+      "exits": [
+        "redondela"
+      ]
+    },
+    "23001": {
+      "exits": [
+        "redondela"
+      ]
+    },
+    "23002": {
+      "exits": [
+        "redondela"
+      ]
+    },
+    "23004": {
+      "exits": [
+        "redondela"
+      ]
+    },
+    "23005": {
+      "exits": [
+        "redondela"
+      ]
+    },
+    "23008": {
+      "exits": [
+        "redondela"
+      ]
+    },
+    "23009": {
+      "exits": [
+        "redondela"
+      ]
+    },
+    "23010": {
+      "exits": [
+        "redondela"
+      ]
+    },
+    "23011": {
+      "exits": [
+        "redondela"
+      ]
+    },
+    "23013": {
+      "exits": [
+        "redondela"
+      ]
+    },
+    "23018": {
+      "exits": [
+        "redondela"
+      ]
+    },
+    "31400": {
+      "exits": [
+        "redondela"
+      ]
+    },
+    "31411": {
+      "exits": [
+        "redondela"
+      ]
+    },
+    "31412": {
+      "exits": [
+        "redondela"
+      ]
+    },
+    "31415": {
+      "exits": [
+        "redondela"
+      ]
+    },
+    "31416": {
+      "exits": [
+        "redondela"
+      ]
+    },
+    "99159": {
+      "exits": [
+        "redondela"
+      ]
+    }
+  }
+}

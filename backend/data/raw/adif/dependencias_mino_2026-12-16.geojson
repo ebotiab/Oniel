@@ -1,0 +1,581 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": 20248,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -7.87276441096287,
+          42.3503138562747
+        ]
+      },
+      "properties": {
+        "FID": 20248,
+        "NOMBRE": "OURENSE",
+        "COD_DEPEND": "22100",
+        "COD_TRAMO": "068220070",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "320548",
+        "CODIGO_POS": "32001",
+        "COD_TITULA": "AV",
+        "UTM_Y": 4700184.7851,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19247,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.0115933796479,
+          42.3385462685228
+        ]
+      },
+      "properties": {
+        "FID": 19247,
+        "NOMBRE": "BARBANTES",
+        "COD_DEPEND": "22101",
+        "COD_TRAMO": "068100030",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "320258",
+        "CODIGO_POS": "32450",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4699544.0152,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20249,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.13918716091075,
+          42.2930644225645
+        ]
+      },
+      "properties": {
+        "FID": 20249,
+        "NOMBRE": "RIBADAVIA",
+        "COD_DEPEND": "22102",
+        "COD_TRAMO": "068100030",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "320697",
+        "CODIGO_POS": "32400",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4695121.0069,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20380,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.18479219476023,
+          42.2199248153649
+        ]
+      },
+      "properties": {
+        "FID": 20380,
+        "NOMBRE": "FILGUEIRA",
+        "COD_DEPEND": "22103",
+        "COD_TRAMO": "068100035",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "360144",
+        "CODIGO_POS": "36420",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4687225.488,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20383,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.2010382807622,
+          42.1548724603615
+        ]
+      },
+      "properties": {
+        "FID": 20383,
+        "NOMBRE": "FRIEIRA",
+        "COD_DEPEND": "22104",
+        "COD_TRAMO": "068100035",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "360144",
+        "CODIGO_POS": "36420",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4680081.5617,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20379,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.23491295663729,
+          42.1366713028804
+        ]
+      },
+      "properties": {
+        "FID": 20379,
+        "NOMBRE": "POUSA-CRECENTE (APD)",
+        "COD_DEPEND": "22105",
+        "COD_TRAMO": "068100035",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "360144",
+        "CODIGO_POS": "36420",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4678231.4184,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20382,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.30020542940331,
+          42.1070011751459
+        ]
+      },
+      "properties": {
+        "FID": 20382,
+        "NOMBRE": "ARBO",
+        "COD_DEPEND": "22106",
+        "COD_TRAMO": "068100035",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "360010",
+        "CODIGO_POS": "36438",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4675269.5936,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20378,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.35598992580336,
+          42.0920415993558
+        ]
+      },
+      "properties": {
+        "FID": 20378,
+        "NOMBRE": "SELA (APD)",
+        "COD_DEPEND": "22107",
+        "COD_TRAMO": "068100035",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "360010",
+        "CODIGO_POS": "36494",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4673896.4347,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20381,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.42011033299789,
+          42.0754460733044
+        ]
+      },
+      "properties": {
+        "FID": 20381,
+        "NOMBRE": "AS NEVES",
+        "COD_DEPEND": "22108",
+        "COD_TRAMO": "068100035",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "360340",
+        "CODIGO_POS": "36440",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4672388.394,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20377,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.49521972420112,
+          42.0816024745733
+        ]
+      },
+      "properties": {
+        "FID": 20377,
+        "NOMBRE": "SALVATERRA",
+        "COD_DEPEND": "22109",
+        "COD_TRAMO": "068100045",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "360502",
+        "CODIGO_POS": "36450",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4673470.2382,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19248,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.56638998027809,
+          42.0558051744078
+        ]
+      },
+      "properties": {
+        "FID": 19248,
+        "NOMBRE": "CALDELAS (APD)",
+        "COD_DEPEND": "22110",
+        "COD_TRAMO": "068100045",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "360558",
+        "CODIGO_POS": "36700",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4670986.7832,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19707,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.62253425859123,
+          42.0656620192489
+        ]
+      },
+      "properties": {
+        "FID": 19707,
+        "NOMBRE": "GUILLAREI",
+        "COD_DEPEND": "22200",
+        "COD_TRAMO": "068100045",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "360558",
+        "CODIGO_POS": "36700",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4672386.7055,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20385,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.62199331258832,
+          42.1640735621258
+        ]
+      },
+      "properties": {
+        "FID": 20385,
+        "NOMBRE": "O PORRIÑO",
+        "COD_DEPEND": "22201",
+        "COD_TRAMO": "068100060",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "360391",
+        "CODIGO_POS": "36408",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4683315.7708,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20386,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.59673382670591,
+          42.234370417792
+        ]
+      },
+      "properties": {
+        "FID": 20386,
+        "NOMBRE": "LOUREDO-VALOS",
+        "COD_DEPEND": "22202",
+        "COD_TRAMO": "068100060",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "360335",
+        "CODIGO_POS": "36415",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4690987.02,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20384,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.62239306179703,
+          42.1101465964625
+        ]
+      },
+      "properties": {
+        "FID": 20384,
+        "NOMBRE": "AS GANDARAS",
+        "COD_DEPEND": "22203",
+        "COD_TRAMO": "068100060",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "360391",
+        "CODIGO_POS": "36408",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4677327.4908,
+        "V_DESDE": 51
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19150,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.61942561115803,
+          42.2860241739863
+        ]
+      },
+      "properties": {
+        "FID": 19150,
+        "NOMBRE": "REDONDELA",
+        "COD_DEPEND": "22300",
+        "COD_TRAMO": "068100060",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "360451",
+        "CODIGO_POS": "36812",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4696848.6057,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 18581,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.71134877157268,
+          42.24027445977
+        ]
+      },
+      "properties": {
+        "FID": 18581,
+        "NOMBRE": "VIGO-GUIXAR",
+        "COD_DEPEND": "22308",
+        "COD_TRAMO": "068120010",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "360577",
+        "CODIGO_POS": "36201",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4692272.5313,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19944,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.64302814475868,
+          42.0565799231279
+        ]
+      },
+      "properties": {
+        "FID": 19944,
+        "NOMBRE": "TUI",
+        "COD_DEPEND": "22401",
+        "COD_TRAMO": "068140020",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "360558",
+        "CODIGO_POS": "36700",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4671489.9157,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20914,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.64892643750032,
+          42.0379582141496
+        ]
+      },
+      "properties": {
+        "FID": 20914,
+        "NOMBRE": "TUI-FRONTERA",
+        "COD_DEPEND": "22403",
+        "COD_TRAMO": "068140025",
+        "COD_TIPO_D": "K",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "360558",
+        "CODIGO_POS": "36700",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4669441.7721,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19592,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.44392888588972,
+          42.0838271702351
+        ]
+      },
+      "properties": {
+        "FID": 19592,
+        "NOMBRE": "SALVATERRA(PLISAN ACCESO ESTE)",
+        "COD_DEPEND": "A2210",
+        "COD_TRAMO": "068100035",
+        "COD_TIPO_D": "B",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": " ",
+        "CODIGO_POS": " ",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4673444.9863,
+        "V_DESDE": 67
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19594,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.47066378334315,
+          42.0835122648011
+        ]
+      },
+      "properties": {
+        "FID": 19594,
+        "NOMBRE": "SALVATERRA(PLISAN ACCESO OESTE)",
+        "COD_DEPEND": "A2211",
+        "COD_TRAMO": "068100042",
+        "COD_TIPO_D": "B",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": " ",
+        "CODIGO_POS": " ",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4673551.6588,
+        "V_DESDE": 67
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19148,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.62120269669557,
+          42.0750705086067
+        ]
+      },
+      "properties": {
+        "FID": 19148,
+        "NOMBRE": "GUILLAREI-AG. KM. 141,6",
+        "COD_DEPEND": "A2220",
+        "COD_TRAMO": "068100050",
+        "COD_TIPO_D": "B",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "360558",
+        "CODIGO_POS": "36700",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4673424.5754,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20250,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.6649023323343,
+          42.279767493682
+        ]
+      },
+      "properties": {
+        "FID": 20250,
+        "NOMBRE": "BIF. CHAPELA",
+        "COD_DEPEND": "A2230",
+        "COD_TRAMO": "068100070",
+        "COD_TIPO_D": "B",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "360451",
+        "CODIGO_POS": "36800",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4696402.9239,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19708,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.62909931114097,
+          42.0688148138322
+        ]
+      },
+      "properties": {
+        "FID": 19708,
+        "NOMBRE": "GUILLAREI-AG. KM. 0,9",
+        "COD_DEPEND": "A2240",
+        "COD_TRAMO": "068160010",
+        "COD_TIPO_D": "B",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "360558",
+        "CODIGO_POS": "36700",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4672772.7973,
+        "V_DESDE": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "consulta": "2026-12-18",
+  "documentos": [
+    {
+      "url": "https://www.adif.es/-/adif-efect%C3%BAa-la-puesta-en-tensi%C3%B3n-de-la-catenaria-del-tramo-guillarei-tui-frontera-portuguesa-de-la-l%C3%ADnea-f%C3%A9rrea-guillarei-valen%C3%A7a-do-minho",
+      "publicado": "2020-07-14",
+      "puesta_en_tension": "2020-07-27",
+      "tramo": "Guillarei – Tui – frontera portuguesa"
+    },
+    {
+      "url": "https://www.eixoatlantico.com/images/publicaciones/mapa-ferroviario-de-galicia-es.pdf",
+      "lineas": [
+        "814",
+        "816"
+      ],
+      "tension_en_espana": "3 kV CC",
+      "enlace_sin_inversion": [
+        "A2220",
+        "A2240"
+      ]
+    },
+    {
+      "url": "https://www.cp.pt/info/w/transbordo-celta-2026-2027",
+      "desde": "2026-04-06",
+      "prevision": "2027-04-07",
+      "autobus": [
+        "Vigo-Guixar",
+        "Valença do Minho"
+      ]
+    },
+    {
+      "url": "https://grupo.renfe.com/es/es/sala-de-prensa/avisos/2026/marzo/modificacion-servicio-vigo-guixar",
+      "desde": "2026-04-07",
+      "prevision": "aproximadamente un año",
+      "autobus_desde_vigo_guixar": [
+        "Guillarei",
+        "Valença do Minho"
+      ],
+      "periodo_santiago": "un mes"
+    },
+    {
+      "url": "https://telice.com/telice-protagonista-mejora-ferroviaria-tramo-guillarei-tui/",
+      "uso": "Señalización del tramo de Guillarei a Tui.",
+      "hechos": "El instalador confirma la instalación de ASFA digital, los enclavamientos electrónicos y su incorporación al CTC de Ourense. No se extiende la confirmación de ASFA hasta el puente."
+    },
+    {
+      "url": "https://www.eixoatlantico.com/images/informes/secretaria_general/segundo-paquete-de-infraestruturas-del-eixo-atl%C3%A1ntico-1.pdf",
+      "uso": "Protección de los trenes entre Vigo y Tui.",
+      "hechos": "La página 84 identifica ASFA entre Vigo y Tui. Para el bloqueo al sur de Tui se utiliza el mapa 4 de Adif, posterior a este estudio."
+    },
+    {
+      "url": "https://www.cp.pt/info/documents/20117/595707/comboio-celta.pdf/781ca0c8-db46-cef9-e83d-013a3fe10e67?download=true&t=1797009366408&version=3.0",
+      "desde": "2026-12-13",
+      "editor": "CP",
+      "observación": "Horario comercial del Celta en ambos sentidos. Sin paradas intermedias entre Vigo-Guixar y Valença. El aviso de transbordo indica cómo se presta el servicio.",
+      "sha256": "d685f3cd6b12bc7e4777875afb33598811c9d504b16b70b350efa40deee6995f"
+    },
+    {
+      "url": "https://www.adif.es/documents/d/adif/20261125_adif_2027_rtc",
+      "version": "Declaración sobre la Red 2027 V.0, 26/11/2026",
+      "páginas": [
+        23,
+        24
+      ],
+      "consulta": [
+        "Redondela – Guillarei, actuación 2022-2-018, TBA 414/25 LE v7.",
+        "Vigo-Guixar – Redondela, TBP 3/25 LE v10.3, sin acceso a andenes entre los cortes de enero y febrero de 2027. Nueva interrupción prevista en abril."
+      ],
+      "contraste": "https://www.adif.es/documents/20124/0/20262611_07_ADIF_2026_RTC_val.pdf/e2e7089e-1955-ff0f-17da-ca304b6362b6?download=true&version=1.1"
+    }
+  ]
+}

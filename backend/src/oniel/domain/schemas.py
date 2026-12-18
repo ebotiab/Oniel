@@ -5,7 +5,7 @@ from __future__ import annotations
 import datetime as dt
 from typing import Any, Literal
 
-from pydantic import BaseModel, Field, computed_field, field_serializer
+from pydantic import BaseModel, Field, computed_field, field_serializer, field_validator
 
 from oniel.domain.annotations import INTERRUPTION
 from oniel.domain.station_closures import StationClosure
@@ -282,6 +282,12 @@ class NodeIndexOut(BaseModel):
     track_groups: dict[str, str] = Field(default_factory=dict, exclude_if=lambda v: not v)
 
 
+PROJECT_COLUMNS = (
+    ("sources", ("id", "name", "publisher", "url")),
+    ("milestones", ("date", "text", "source_id")),
+)
+
+
 class NetworkIndexOut(WithAnnotations):
     """Índice ligero de toda la red: lo que el visor descarga al arrancar.
 
@@ -301,6 +307,27 @@ class NetworkIndexOut(WithAnnotations):
     #: dos del mismo lado no se pueden encadenar allí. Se calcula con la geometría completa
     #: (``oniel.routing.turns``) y viaja aquí para que el visor no tenga que medir ángulos.
     turns: dict[str, dict[str, int]] = Field(default_factory=dict)
+
+    @field_validator("annotations", mode="before")
+    @classmethod
+    def _read_project_rows(cls, notes: Any) -> Any:
+        """Admite también las filas de proyecto del índice estático."""
+        if not isinstance(notes, list):
+            return notes
+        expanded = []
+        for item in notes:
+            if not isinstance(item, dict) or item.get("kind") != "proyecto":
+                expanded.append(item)
+                continue
+            note = item.copy()
+            for name, columns in PROJECT_COLUMNS:
+                if isinstance(note.get(name), list):
+                    note[name] = [
+                        dict(zip(columns, row, strict=True)) if isinstance(row, list) else row
+                        for row in note[name]
+                    ]
+            expanded.append(note)
+        return expanded
 
     @field_serializer("annotations", when_used="json")
     def _index_annotations(self, notes: list[AnnotationOut]) -> list[dict[str, Any]]:

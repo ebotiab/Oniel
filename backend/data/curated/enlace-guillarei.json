@@ -1,0 +1,156 @@
+{
+  "line": {
+    "id": "enlace-guillarei",
+    "name": "Enlace de Guillarei",
+    "short_name": "816",
+    "sort_order": 105,
+    "zone": "galicia",
+    "mode": "ferrocarril",
+    "infrastructure_manager": "adif",
+    "gauge_mm": 1668,
+    "electrification": "3 kV CC",
+    "max_speed_kmh": 85,
+    "tracks": 1,
+    "reference_length_km": 0.988,
+    "status": "disponible",
+    "verification_source_id": "osm-celta-vigo-porto",
+    "description": "Esta vía une directamente las líneas de Vigo y Tui. En ambos sentidos evita entrar en Guillarei y cambiar allí de sentido. El Celta utiliza este enlace en su itinerario habitual. Durante las obras, el viaje entre Vigo y Valença se hace en autobús.",
+    "geometry_source": {
+      "source_id": "adif-tramos-v68",
+      "parts": [
+        {
+          "adif_sections": [
+            "068160010"
+          ],
+          "source_id": "adif-tramos-v68",
+          "file": "raw/adif/tramos_2026-12-16.geojson.gz",
+          "trim": true,
+          "from": [
+            -8.6212027,
+            42.0750705
+          ],
+          "to": [
+            -8.6290993,
+            42.0688148
+          ]
+        }
+      ]
+    },
+    "link_of": "ourense-vigo-guixar",
+    "link_reversal_at": "guillarei"
+  },
+  "operators": [
+    {
+      "id": "adif",
+      "name": "Adif / Adif Alta Velocidad",
+      "role": "administrador_infraestructura",
+      "source_id": "adif-mapa-red"
+    },
+    {
+      "id": "renfe",
+      "name": "Renfe Viajeros",
+      "role": "operador",
+      "source_id": "renfe-gtfs-av-ld-md"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "aguja-guillarei-norte",
+      "name": "Aguja norte de Guillarei",
+      "kind": "bifurcacion",
+      "position": {
+        "lon": -8.62120269669557,
+        "lat": 42.0750705086067
+      },
+      "shared": true,
+      "anchor_geometry": true,
+      "rank": "secundario"
+    },
+    {
+      "id": "aguja-guillarei-tui",
+      "name": "Aguja de Guillarei hacia Tui",
+      "kind": "bifurcacion",
+      "position": {
+        "lon": -8.62909931114097,
+        "lat": 42.0688148138322
+      },
+      "shared": true,
+      "anchor_geometry": true,
+      "rank": "secundario",
+      "details": {
+        "turn_reach_m": 100
+      }
+    }
+  ],
+  "connections": [],
+  "attribute_sections": [
+    {
+      "attribute": "tracks",
+      "from_node": "aguja-guillarei-norte",
+      "to_node": "aguja-guillarei-tui",
+      "value": 1,
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-18",
+      "note": "El tramo 068160010 tiene una sola vía."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "aguja-guillarei-norte",
+      "to_node": "aguja-guillarei-tui",
+      "value": 85,
+      "source_id": "osm-celta-vigo-porto",
+      "checked_on": "2026-12-18",
+      "note": "Las cuatro vías de OpenStreetMap que forman la 816 indican 85 km/h. El mapa de velocidades de Adif no distingue la curva de enlace."
+    },
+    {
+      "attribute": "proteccion_tren",
+      "from_node": "aguja-guillarei-norte",
+      "to_node": "aguja-guillarei-tui",
+      "value": "asfa",
+      "source_id": "eixo-vigo-tui",
+      "checked_on": "2026-12-18",
+      "note": "El informe de supervisión de la relación Vigo – Tui recoge ASFA."
+    },
+    {
+      "attribute": "mando",
+      "from_node": "aguja-guillarei-norte",
+      "to_node": "aguja-guillarei-tui",
+      "value": "sin_dato_publicado",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-18",
+      "note": "El mapa de Adif no distingue el mando en la curva de enlace de Guillarei."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "aguja-guillarei-norte",
+      "to_node": "aguja-guillarei-tui",
+      "value": "sin_dato_publicado",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-18",
+      "note": "El mapa de Adif no separa el bloqueo de la 816 del de las dos líneas a las que da acceso."
+    },
+    {
+      "attribute": "gauge",
+      "from_node": "aguja-guillarei-norte",
+      "to_node": "aguja-guillarei-tui",
+      "value": "iberico",
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-18",
+      "note": "Ancho ibérico en la tramificación de Adif V68."
+    },
+    {
+      "attribute": "electrification",
+      "from_node": "aguja-guillarei-norte",
+      "to_node": "aguja-guillarei-tui",
+      "value": "3 kV CC",
+      "source_id": "osm-celta-porto-vigo",
+      "checked_on": "2026-12-18",
+      "note": "Los cuatro tramos del enlace de la 816 en OpenStreetMap llevan línea aérea de contacto a 3 kV. En la tramificación de Adif no se computan metros electrificados."
+    }
+  ],
+  "corridor_filter": {
+    "description": "El enlace de la 816 no tiene paradas propias. Se excluye el tramo por carretera del Celta.",
+    "min_node_stops": 1
+  },
+  "stop_mappings": {}
+}

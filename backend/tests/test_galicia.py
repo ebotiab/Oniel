@@ -339,7 +339,7 @@ def test_eje_nodes_stations_and_what_hangs_from_them(eje: BuiltNetwork) -> None:
     assert all(n.spec.reference_pk_km is None for n in eje.nodes)
     assert {c.id: c.node_id for c in eje.spec.connections} == {
         "conv-padron-catoira": "bif-angueira",
-        "conv-arcade-vigo-guixar": "arcade",
+        "conv-arcade-redondela": "arcade",
     }
 
 

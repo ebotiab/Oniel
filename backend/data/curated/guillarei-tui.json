@@ -1,0 +1,206 @@
+{
+  "line": {
+    "id": "guillarei-tui",
+    "name": "Línea convencional Guillarei – Tui – Frontera portuguesa",
+    "short_name": "814",
+    "sort_order": 104,
+    "zone": "galicia",
+    "mode": "ferrocarril",
+    "infrastructure_manager": "adif",
+    "gauge_mm": 1668,
+    "electrification": "3 kV CC",
+    "max_speed_kmh": 90,
+    "tracks": 1,
+    "reference_length_km": 5.5,
+    "status": "disponible",
+    "verification_source_id": "adif-declaracion-red-2026-mapas",
+    "description": "La vía se separa de la de Vigo en Guillarei. A 900 metros de la estación se le une el enlace directo que usan los trenes de Vigo a Portugal. Desde Tui la línea cruza el Miño por el puente internacional hacia Valença.\n\nDurante las obras el Celta cubre por carretera el recorrido de Vigo-Guixar a Valença en ambos sentidos.",
+    "geometry_source": {
+      "source_id": "adif-tramos-v68",
+      "parts": [
+        {
+          "adif_sections": [
+            "068140010",
+            "068140020",
+            "068140025"
+          ],
+          "source_id": "adif-tramos-v68",
+          "file": "raw/adif/tramos_2026-12-16.geojson.gz",
+          "trim": true,
+          "from": [
+            -8.6224183,
+            42.0656788
+          ],
+          "to": [
+            -8.6489264,
+            42.0379582
+          ]
+        }
+      ]
+    }
+  },
+  "operators": [
+    {
+      "id": "adif",
+      "name": "Adif / Adif Alta Velocidad",
+      "role": "administrador_infraestructura",
+      "source_id": "adif-mapa-red"
+    },
+    {
+      "id": "renfe",
+      "name": "Renfe Viajeros",
+      "role": "operador",
+      "source_id": "renfe-gtfs-av-ld-md"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "guillarei",
+      "name": "Guillarei",
+      "kind": "estacion",
+      "position": {
+        "lon": -8.62253425859123,
+        "lat": 42.0656620192489
+      },
+      "shared": true,
+      "anchor_geometry": true
+    },
+    {
+      "id": "aguja-guillarei-tui",
+      "name": "Aguja de Guillarei hacia Tui",
+      "kind": "bifurcacion",
+      "position": {
+        "lon": -8.62909931114097,
+        "lat": 42.0688148138322
+      },
+      "source_id": "adif-dependencias-mino",
+      "rank": "secundario",
+      "description": "Hacia el este, una vía conduce a la estación de Guillarei y la otra enlaza con la línea de Vigo.",
+      "reference_pk_km": 0.9,
+      "details": {
+        "turn_reach_m": 100
+      }
+    },
+    {
+      "id": "tui",
+      "name": "Tui",
+      "kind": "estacion",
+      "position": {
+        "lon": -8.64302814475868,
+        "lat": 42.0565799231279
+      },
+      "source_id": "adif-dependencias-mino",
+      "adif_code": "22401",
+      "description": "La estación está en la margen española del Miño. La vía continúa por el puente internacional hacia Valença. No figura como parada en el horario del Celta vigente desde el 13 de diciembre de 2026.",
+      "reference_pk_km": 2.8
+    },
+    {
+      "id": "frontera-tui",
+      "name": "Frontera de Tui",
+      "kind": "referencia",
+      "position": {
+        "lon": -8.64892643750032,
+        "lat": 42.0379582141496
+      },
+      "source_id": "adif-dependencias-mino",
+      "description": "La vía cruza el Miño por el puente internacional entre Tui y Valença. El trazado español acaba en la frontera. Aquí no hay parada de viajeros.",
+      "reference_pk_km": 5.5
+    }
+  ],
+  "connections": [],
+  "attribute_sections": [
+    {
+      "attribute": "tracks",
+      "from_node": "guillarei",
+      "to_node": "frontera-tui",
+      "value": 1,
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-18",
+      "note": "Vía única en las tres secciones españolas de la 814."
+    },
+    {
+      "attribute": "proteccion_tren",
+      "from_node": "guillarei",
+      "to_node": "tui",
+      "value": "asfa",
+      "source_id": "telice-guillarei-2024",
+      "checked_on": "2026-12-18",
+      "note": "El instalador acredita ASFA digital entre Guillarei y Tui."
+    },
+    {
+      "attribute": "proteccion_tren",
+      "from_node": "tui",
+      "to_node": "frontera-tui",
+      "value": "sin_dato_publicado",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-18",
+      "note": "El mapa 4 no identifica el sistema de protección hasta el límite portugués. El detalle de las instalaciones españolas consultado llega a Tui."
+    },
+    {
+      "attribute": "mando",
+      "from_node": "guillarei",
+      "to_node": "frontera-tui",
+      "value": "ctc",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-18",
+      "note": "El mapa 4 indica control de tráfico centralizado a ambos lados de Tui."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "guillarei",
+      "to_node": "tui",
+      "value": "bau",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-18",
+      "note": "Bloqueo automático en vía única entre Guillarei y Tui."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "tui",
+      "to_node": "frontera-tui",
+      "value": "blau",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-18",
+      "note": "El mapa 4 de Adif identifica el bloqueo de liberación automática desde Tui hacia Valença."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "guillarei",
+      "to_node": "frontera-tui",
+      "value": 90,
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-18",
+      "note": "El mapa 3 fija 90 km/h en el ramal. La cifra se aplica solo al tramo español."
+    },
+    {
+      "attribute": "gauge",
+      "from_node": "guillarei",
+      "to_node": "frontera-tui",
+      "value": "iberico",
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-18",
+      "note": "Ancho ibérico en la tramificación de Adif V68."
+    },
+    {
+      "attribute": "electrification",
+      "from_node": "guillarei",
+      "to_node": "frontera-tui",
+      "value": "3 kV CC",
+      "source_id": "eixo-atlantico-mapa-2021",
+      "checked_on": "2026-12-18",
+      "note": "Se refleja la catenaria instalada en el lado español. Adif anunció su puesta en tensión en 2020. El inventario V68 no computa metros electrificados en este tramo."
+    }
+  ],
+  "corridor_filter": {
+    "description": "Se requieren dos paradas en el ramal. El Celta circula por carretera en España durante las obras y los trenes por el valle del Miño no entran en Tui.",
+    "min_node_stops": 2
+  },
+  "stop_mappings": {
+    "22200": {
+      "node": "guillarei"
+    },
+    "22401": {
+      "node": "tui"
+    }
+  }
+}

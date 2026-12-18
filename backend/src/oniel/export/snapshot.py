@@ -19,7 +19,13 @@ import asyncpg
 import logfire
 
 from oniel.domain.availability import availability, node_operators, segment_operators
-from oniel.domain.schemas import NodeOut, NodeServicesOut, SegmentServicesOut, ServiceHistoryOut
+from oniel.domain.schemas import (
+    PROJECT_COLUMNS,
+    NodeOut,
+    NodeServicesOut,
+    SegmentServicesOut,
+    ServiceHistoryOut,
+)
 from oniel.repo import cache, datasets_repo, network_repo, services_repo
 from oniel.sim.service import public_passes
 
@@ -32,6 +38,23 @@ def safe_name(identifier: str) -> str:
 def _write(path: Path, payload: Any) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(payload, ensure_ascii=False, default=str), encoding="utf-8")
+
+
+def _project_rows(notes: list[dict[str, Any]]) -> None:
+    """En el índice estático las fuentes y los hitos de proyecto viajan por columnas.
+
+    Solo se modifica la copia JSON. La API, el resto de las anotaciones y
+    las fichas de línea mantienen sus objetos. El visor lee los dos formatos.
+    """
+    for note in notes:
+        if note["kind"] != "proyecto":
+            continue
+        for name, columns in PROJECT_COLUMNS:
+            # Un campo nuevo nunca puede desaparecer al cambiar el esquema.
+            note[name] = [
+                [row[key] for key in columns] if row.keys() == set(columns) else row
+                for row in note[name]
+            ]
 
 
 async def export_snapshot(
@@ -63,7 +86,9 @@ async def _export_snapshot(
     index = await network_repo.fetch_index(conn)
     # El visor estático ya lee annotations. La API mantiene el alias interruptions
     # para las versiones antiguas, sin repetir todo el detalle al descargar el índice.
-    _write(out_dir / "index.json", index.model_dump(mode="json", exclude={"interruptions"}))
+    contents = index.model_dump(mode="json", exclude={"interruptions"})
+    _project_rows(contents["annotations"])
+    _write(out_dir / "index.json", contents)
     # Un fichero por línea; la carpeta se rehace entera para que no queden líneas retiradas.
     lines_dir = out_dir / "lines"
     if lines_dir.exists():
