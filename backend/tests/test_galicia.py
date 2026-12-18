@@ -174,10 +174,15 @@ def test_ourense_is_the_node_of_the_line_from_olmedo(santiago_line: BuiltNetwork
     theirs = build_network(olmedo, DATA_DIR).node("ourense")
     ours = santiago_line.node("ourense")
     assert not theirs.spec.shared
-    # las mismas coordenadas; cada trazado acaba en su vía de la estación, a 30 m una de otra
+    # Las líneas comparten las coordenadas de la llegada desde Olmedo.
     assert ours.spec.position == theirs.spec.position
     assert haversine_km((ours.lon, ours.lat), (theirs.lon, theirs.lat)) < 0.05
     assert ours.km == 0.0
+    assert santiago_line.segments[0].coords[0] == (
+        theirs.spec.position.lon,
+        theirs.spec.position.lat,
+    )
+    assert haversine_km(santiago_line.segments[0].coords[0], (theirs.lon, theirs.lat)) < 1e-7
     assert all(c.id != "lav-ourense-santiago" for c in olmedo.connections)
     # Madrid y las estaciones de la línea de Olmedo siguen por ella desde Ourense
     mappings = santiago_line.spec.stop_mappings

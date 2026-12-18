@@ -219,29 +219,7 @@
       "description": "Es el final del trayecto de los regionales de León. Los trenes que siguen hacia Galicia salen hacia Toral de los Vados y O Barco de Valdeorras."
     }
   ],
-  "connections": [
-    {
-      "id": "conv-ponferrada-galicia",
-      "node_id": "ponferrada",
-      "name": "Línea convencional hacia Monforte de Lemos",
-      "towards": "Toral de los Vados y O Barco de Valdeorras",
-      "status": "no_cargada",
-      "sketch": [
-        [
-          -6.60231723978126,
-          42.5454010084724
-        ],
-        [
-          -6.77661235874011,
-          42.5410593853899
-        ],
-        [
-          -6.98508194508469,
-          42.4182345449611
-        ]
-      ]
-    }
-  ],
+  "connections": [],
   "attribute_sections": [
     {
       "attribute": "tracks",

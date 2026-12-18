@@ -1,0 +1,586 @@
+{
+  "line": {
+    "id": "monforte-ourense",
+    "name": "Línea convencional Monforte de Lemos – Ourense",
+    "short_name": "810",
+    "sort_order": 100,
+    "zone": "galicia",
+    "mode": "ferrocarril",
+    "infrastructure_manager": "adif",
+    "gauge_mm": 1668,
+    "electrification": "3 kV CC",
+    "max_speed_kmh": 155,
+    "tracks": 1,
+    "reference_length_km": 46.0,
+    "status": "disponible",
+    "verification_source_id": "adif-declaracion-red-2026-mapas",
+    "description": "Desde Monforte de Lemos la vía baja hacia Canaval. Entre Santo Estevo do Sil y Os Peares recorre la ladera del cañón del Sil. En Os Peares el Sil desemboca en el Miño y la línea sigue el curso de este último río hasta Ourense.",
+    "geometry_source": {
+      "source_id": "adif-tramos-v68",
+      "parts": [
+        {
+          "adif_sections": [
+            "068100010",
+            "068100020"
+          ],
+          "source_id": "adif-tramos-v68",
+          "file": "raw/adif/tramos_2026-12-16.geojson.gz",
+          "trim": true,
+          "from": [
+            -7.5032551,
+            42.5295695
+          ],
+          "to": [
+            -7.8726925,
+            42.3505315
+          ]
+        }
+      ]
+    }
+  },
+  "operators": [
+    {
+      "id": "adif",
+      "name": "Adif / Adif Alta Velocidad",
+      "role": "administrador_infraestructura",
+      "source_id": "adif-mapa-red"
+    },
+    {
+      "id": "renfe",
+      "name": "Renfe Viajeros",
+      "role": "operador",
+      "source_id": "renfe-gtfs-av-ld-md"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "monforte-de-lemos",
+      "name": "Monforte de Lemos",
+      "kind": "estacion",
+      "position": {
+        "lon": -7.50320028423719,
+        "lat": 42.52954380524003
+      },
+      "shared": true,
+      "anchor_geometry": true
+    },
+    {
+      "id": "canaval",
+      "name": "Canaval",
+      "kind": "estacion",
+      "adif_code": "22001",
+      "position": {
+        "lon": -7.5876267593539,
+        "lat": 42.4827021269117
+      },
+      "source_id": "adif-dependencias-sil"
+    },
+    {
+      "id": "areas",
+      "name": "Areas",
+      "kind": "estacion",
+      "adif_code": "22002",
+      "position": {
+        "lon": -7.62917367791202,
+        "lat": 42.4579264199852
+      },
+      "source_id": "adif-dependencias-sil"
+    },
+    {
+      "id": "santo-estevo-do-sil",
+      "name": "Santo Estevo do Sil",
+      "kind": "estacion",
+      "adif_code": "22003",
+      "position": {
+        "lon": -7.66301012122091,
+        "lat": 42.4274753009772
+      },
+      "source_id": "adif-dependencias-sil"
+    },
+    {
+      "id": "san-pedro-do-sil",
+      "name": "San Pedro do Sil",
+      "kind": "estacion",
+      "adif_code": "22004",
+      "position": {
+        "lon": -7.71294806535048,
+        "lat": 42.4530602901664
+      },
+      "source_id": "adif-dependencias-sil"
+    },
+    {
+      "id": "os-peares",
+      "name": "Os Peares",
+      "kind": "estacion",
+      "adif_code": "22005",
+      "position": {
+        "lon": -7.73560385922436,
+        "lat": 42.4511733763215
+      },
+      "source_id": "adif-dependencias-sil"
+    },
+    {
+      "id": "barra-de-mino",
+      "name": "Barra de Miño",
+      "kind": "estacion",
+      "adif_code": "22006",
+      "position": {
+        "lon": -7.80266225757373,
+        "lat": 42.4010563929101
+      },
+      "source_id": "adif-dependencias-sil"
+    },
+    {
+      "id": "ourense",
+      "name": "Ourense",
+      "kind": "estacion",
+      "position": {
+        "lon": -7.872567785752494,
+        "lat": 42.3506432393801
+      },
+      "shared": true,
+      "anchor_geometry": true
+    }
+  ],
+  "connections": [],
+  "attribute_sections": [
+    {
+      "attribute": "tracks",
+      "from_node": "monforte-de-lemos",
+      "to_node": "ourense",
+      "value": 1,
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-17",
+      "note": "Vía única en los tramos de la línea 810 del catálogo V68."
+    },
+    {
+      "attribute": "gauge",
+      "from_node": "monforte-de-lemos",
+      "to_node": "ourense",
+      "value": "iberico",
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-17",
+      "note": "Ancho ibérico en todo el recorrido, también en las estaciones de enlace."
+    },
+    {
+      "attribute": "electrification",
+      "from_node": "monforte-de-lemos",
+      "to_node": "ourense",
+      "value": "3 kV CC",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "El mapa 3 de Adif representa el tramo en ancho ibérico con electrificación de 3 kV."
+    },
+    {
+      "attribute": "proteccion_tren",
+      "from_node": "monforte-de-lemos",
+      "to_node": "ourense",
+      "value": "asfa",
+      "source_id": "osm-810-sil",
+      "checked_on": "2026-12-17",
+      "note": "Las vías entre las dos estaciones llevan ASFA en la relación ferroviaria de OpenStreetMap."
+    },
+    {
+      "attribute": "mando",
+      "from_node": "monforte-de-lemos",
+      "to_node": "ourense",
+      "value": "ctc",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Control de tráfico centralizado en el mapa 4 de Adif."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "monforte-de-lemos",
+      "to_node": "ourense",
+      "value": "bau",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Bloqueo automático en vía única en el mapa 4 de Adif."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "monforte-de-lemos",
+      "to_node": "ourense",
+      "value": 155,
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Máxima del tramo de Monforte de Lemos a Ourense en el mapa 3 de Adif."
+    }
+  ],
+  "corridor_filter": {
+    "description": "Todos los trenes del horario consultado paran en los extremos de este tramo de la línea 810.",
+    "min_node_stops": 2
+  },
+  "stop_mappings": {
+    "20300": {
+      "node": "monforte-de-lemos"
+    },
+    "22001": {
+      "node": "canaval"
+    },
+    "22002": {
+      "node": "areas"
+    },
+    "22003": {
+      "node": "santo-estevo-do-sil"
+    },
+    "22004": {
+      "node": "san-pedro-do-sil"
+    },
+    "22005": {
+      "node": "os-peares"
+    },
+    "22006": {
+      "node": "barra-de-mino"
+    },
+    "22100": {
+      "node": "ourense"
+    },
+    "04040": {
+      "exits": [
+        "monforte-de-lemos"
+      ]
+    },
+    "04104": {
+      "exits": [
+        "monforte-de-lemos"
+      ]
+    },
+    "08223": {
+      "exits": [
+        "ourense"
+      ]
+    },
+    "08240": {
+      "exits": [
+        "ourense"
+      ]
+    },
+    "08247": {
+      "exits": [
+        "ourense"
+      ]
+    },
+    "08251": {
+      "exits": [
+        "ourense"
+      ]
+    },
+    "11014": {
+      "exits": [
+        "monforte-de-lemos"
+      ]
+    },
+    "11200": {
+      "exits": [
+        "monforte-de-lemos"
+      ]
+    },
+    "11208": {
+      "exits": [
+        "monforte-de-lemos"
+      ]
+    },
+    "14100": {
+      "exits": [
+        "monforte-de-lemos"
+      ]
+    },
+    "15100": {
+      "exits": [
+        "monforte-de-lemos"
+      ]
+    },
+    "17000": {
+      "exits": [
+        "ourense"
+      ]
+    },
+    "20100": {
+      "exits": [
+        "monforte-de-lemos"
+      ]
+    },
+    "20111": {
+      "exits": [
+        "monforte-de-lemos"
+      ]
+    },
+    "20200": {
+      "exits": [
+        "monforte-de-lemos"
+      ]
+    },
+    "20203": {
+      "exits": [
+        "monforte-de-lemos"
+      ]
+    },
+    "20204": {
+      "exits": [
+        "monforte-de-lemos"
+      ]
+    },
+    "20207": {
+      "exits": [
+        "monforte-de-lemos"
+      ]
+    },
+    "20208": {
+      "exits": [
+        "monforte-de-lemos"
+      ]
+    },
+    "20210": {
+      "exits": [
+        "monforte-de-lemos"
+      ]
+    },
+    "20211": {
+      "exits": [
+        "monforte-de-lemos"
+      ]
+    },
+    "20212": {
+      "exits": [
+        "monforte-de-lemos"
+      ]
+    },
+    "20213": {
+      "exits": [
+        "monforte-de-lemos"
+      ]
+    },
+    "20214": {
+      "exits": [
+        "monforte-de-lemos"
+      ]
+    },
+    "20216": {
+      "exits": [
+        "monforte-de-lemos"
+      ]
+    },
+    "20218": {
+      "exits": [
+        "monforte-de-lemos"
+      ]
+    },
+    "20305": {
+      "exits": [
+        "monforte-de-lemos"
+      ]
+    },
+    "20306": {
+      "exits": [
+        "monforte-de-lemos"
+      ]
+    },
+    "20309": {
+      "exits": [
+        "monforte-de-lemos"
+      ]
+    },
+    "20310": {
+      "exits": [
+        "monforte-de-lemos"
+      ]
+    },
+    "20312": {
+      "exits": [
+        "monforte-de-lemos"
+      ]
+    },
+    "20313": {
+      "exits": [
+        "monforte-de-lemos"
+      ]
+    },
+    "20314": {
+      "exits": [
+        "monforte-de-lemos"
+      ]
+    },
+    "20316": {
+      "exits": [
+        "monforte-de-lemos"
+      ]
+    },
+    "20317": {
+      "exits": [
+        "monforte-de-lemos"
+      ]
+    },
+    "20318": {
+      "exits": [
+        "monforte-de-lemos"
+      ]
+    },
+    "20319": {
+      "exits": [
+        "monforte-de-lemos"
+      ]
+    },
+    "20320": {
+      "exits": [
+        "monforte-de-lemos"
+      ]
+    },
+    "20400": {
+      "exits": [
+        "monforte-de-lemos"
+      ]
+    },
+    "20402": {
+      "exits": [
+        "monforte-de-lemos"
+      ]
+    },
+    "20403": {
+      "exits": [
+        "monforte-de-lemos"
+      ]
+    },
+    "20404": {
+      "exits": [
+        "monforte-de-lemos"
+      ]
+    },
+    "20410": {
+      "exits": [
+        "monforte-de-lemos"
+      ]
+    },
+    "22101": {
+      "exits": [
+        "ourense"
+      ]
+    },
+    "22102": {
+      "exits": [
+        "ourense"
+      ]
+    },
+    "22103": {
+      "exits": [
+        "ourense"
+      ]
+    },
+    "22104": {
+      "exits": [
+        "ourense"
+      ]
+    },
+    "22105": {
+      "exits": [
+        "ourense"
+      ]
+    },
+    "22106": {
+      "exits": [
+        "ourense"
+      ]
+    },
+    "22107": {
+      "exits": [
+        "ourense"
+      ]
+    },
+    "22108": {
+      "exits": [
+        "ourense"
+      ]
+    },
+    "22109": {
+      "exits": [
+        "ourense"
+      ]
+    },
+    "22110": {
+      "exits": [
+        "ourense"
+      ]
+    },
+    "22200": {
+      "exits": [
+        "ourense"
+      ]
+    },
+    "22201": {
+      "exits": [
+        "ourense"
+      ]
+    },
+    "22300": {
+      "exits": [
+        "ourense"
+      ]
+    },
+    "22308": {
+      "exits": [
+        "ourense"
+      ]
+    },
+    "23004": {
+      "exits": [
+        "ourense"
+      ]
+    },
+    "23008": {
+      "exits": [
+        "ourense"
+      ]
+    },
+    "30200": {
+      "exits": [
+        "ourense"
+      ]
+    },
+    "31400": {
+      "exits": [
+        "ourense"
+      ]
+    },
+    "31412": {
+      "exits": [
+        "monforte-de-lemos"
+      ]
+    },
+    "71801": {
+      "exits": [
+        "monforte-de-lemos"
+      ]
+    },
+    "78400": {
+      "exits": [
+        "monforte-de-lemos"
+      ]
+    },
+    "80100": {
+      "exits": [
+        "monforte-de-lemos"
+      ]
+    },
+    "80108": {
+      "exits": [
+        "monforte-de-lemos"
+      ]
+    },
+    "81200": {
+      "exits": [
+        "monforte-de-lemos"
+      ]
+    },
+    "81202": {
+      "exits": [
+        "monforte-de-lemos"
+      ]
+    },
+    "99117": {
+      "exits": [
+        "ourense"
+      ]
+    }
+  }
+}

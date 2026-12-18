@@ -886,6 +886,8 @@ def test_validate_reports_the_rules_and_no_problems() -> None:
             "regional-veguellina": 2,
         },
         "villabona-aviles.json": {},
+        "ponferrada-monforte.json": {},
+        "monforte-ourense.json": {},
         "enlace-cambiador-burgos.json": {
             "cambiador-burgos-valladolid": 93,
             "cambiador-burgos-palencia": 6,

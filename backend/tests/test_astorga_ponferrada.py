@@ -37,7 +37,7 @@ def test_la_800_empieza_donde_termina_el_acceso_de_leon(line: BuiltNetwork) -> N
     assert line.node("ponferrada").km == pytest.approx(118.351, abs=0.001)
     assert [s.max_speed_kmh for s in line.segments] == [155] * 5 + [135] * 8
     assert [s.tracks for s in line.segments] == [1] * 13
-    assert [c.node_id for c in line.spec.connections] == ["ponferrada"]
+    assert not line.spec.connections
     # La vuelta de la vía bajo sí misma no es una bifurcación.
     lazo = line.segments[8]
     assert (lazo.from_node.spec.id, lazo.to_node.spec.id) == (

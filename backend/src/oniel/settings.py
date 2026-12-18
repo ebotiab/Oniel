@@ -122,6 +122,8 @@ class Settings(BaseSettings):
         "enlace-quintana-raneros",
         "villabona-aviles",
         "astorga-ponferrada",
+        "ponferrada-monforte",
+        "monforte-ourense",
     ]
 
 

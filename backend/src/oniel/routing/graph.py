@@ -1513,34 +1513,98 @@ def _count_detours(
             chunk = "".join(codes.symbols[s] for s in steps)
             marks = [i for i, c in enumerate(chunk) if c in codes.starts]
             outgoing.append((target, chunk, length, marks))
-        outgoing.sort(key=lambda t: t[2])
         paths.append(outgoing)
+    # Primero las ramas con menor distancia posible hasta una vuelta.
+    # La cota ignora los nudos ya pisados. Puede quedarse corta, nunca excederse.
+    incoming: list[list[tuple[int, float]]] = [[] for _ in range(len(paths) + 1)]
+    lower = [math.inf] * len(paths) + [0.0]
+    for i, options in enumerate(paths):
+        for target, _, length, _ in options:
+            incoming[target].append((i, length))
+    queue = [(0.0, -1)]
+    while queue:
+        cost, index = heapq.heappop(queue)
+        if cost > lower[index]:
+            continue
+        for source, length in incoming[index]:
+            if cost + length < lower[source]:
+                lower[source] = cost + length
+                heapq.heappush(queue, (lower[source], source))
+    for options in paths:
+        options.sort(key=lambda t: t[2] + lower[t[0]])
     required = passages.required
     seen: set[str] = set()
     entries: list[int] = []
     found: list[list[_Step]] = []
 
-    def visit(state: int, used: int, km: float, path: str) -> None:
+    # Solo importan los nudos del prefijo que pueden cambiar una salida. Una
+    # visita que no materializa rutas puede reutilizar el recuento si en esos
+    # nudos coincide lo ya recorrido. Con una entrada de baipás en el prefijo
+    # hay que comparar las claves completas, pues puede haber rutas gemelas.
+    # checks guarda la máscara de esos nudos y prior su ocupación. dead guarda
+    # un conjunto de nudos ya ocupados que basta para impedir toda salida.
+    checks = [0] * len(paths)
+    prior = [-1] * len(paths)
+    counts = [0] * len(paths)
+    dead = [-1] * len(paths)
+
+    def visit(state: int, used: int, km: float, path: str) -> tuple[int, bool]:
         used |= here[state]
+        before = tally.total
+        needed = 0
+        viable = False
         for target, chunk, length, marks in paths[state]:
-            if used & required[target]:
+            blocked = used & required[target]
+            if blocked:
+                needed |= blocked
                 continue
+            cost = km + length
+            if target != -1:
+                if used & dead[target] == dead[target]:
+                    needed |= dead[target]
+                    continue
+                # La cota solo disminuye. Si ni el camino más corto cabe,
+                # todos se omiten. Sin marcas en el prefijo no hay gemelos
+                # que ya se hayan contado por una rama diferente.
+                if (
+                    not marks
+                    and not entries
+                    and cost + lower[target] > tally.bound
+                    and used & checks[target] == prior[target]
+                ):
+                    tally.total += counts[target]
+                    needed |= checks[target] | required[target]
+                    viable = True
+                    continue
             if marks:
                 for index in marks:
                     entries.append(len(path) + index)
             if target == -1:
                 raw = path + chunk
-                # Sin un baipás completo cada secuencia de ramas es única.
                 key = codes.twin(raw, entries) if entries else ""
                 new = not key or key not in seen
                 if key:
                     seen.add(key)
-                if tally.consider(km + length, new):
+                if tally.consider(cost, new):
                     found.append([codes.steps[ord(c)] for c in raw])
+                viable = True
             else:
-                visit(target, used, km + length, path + chunk)
+                interest, ok = visit(target, used, cost, path + chunk)
+                needed |= interest
+                if ok:
+                    viable = True
+                    needed |= required[target]
             if marks:
                 del entries[-len(marks) :]
+        # Al entrar se ocupa este nudo con independencia del prefijo.
+        needed &= ~here[state]
+        if not viable:
+            dead[state] = needed
+        elif not entries:
+            checks[state] = needed
+            prior[state] = used & needed
+            counts[state] = tally.total - before
+        return needed, viable
 
     visit(0, 0, 0.0, "")
     return found
