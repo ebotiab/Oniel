@@ -1,0 +1,427 @@
+{
+  "line": {
+    "id": "arcade-redondela",
+    "name": "Línea convencional Arcade – Cesantes – Redondela",
+    "short_name": "824",
+    "sort_order": 108,
+    "zone": "galicia",
+    "mode": "ferrocarril",
+    "infrastructure_manager": "adif",
+    "gauge_mm": 1668,
+    "electrification": "Sin electrificar",
+    "max_speed_kmh": 105,
+    "tracks": 1,
+    "reference_length_km": 7.448,
+    "status": "disponible",
+    "verification_source_id": "adif-declaracion-red-2026-mapas",
+    "description": "Desde Arcade salen dos vías hacia Vigo. La doble vía lleva a Redondela AV y Vigo-Urzáiz. La vía única recorre la costa por Cesantes, pasa por el apeadero de Redondela-Picota y entra en Redondela por la misma vía que llega desde Ourense.\n\nLos regionales que tienen como origen o destino Vigo-Guixar siguen por esta última ruta, incluso cuando no paran en los dos apeaderos.",
+    "geometry_source": {
+      "source_id": "osm-vias-padron-vigo",
+      "parts": [
+        {
+          "source_id": "osm-vias-padron-vigo",
+          "file": "raw/osm/vias_padron_vigo_2026-11-18.json",
+          "trim": true,
+          "way_ref": "824",
+          "from": [
+            -8.6104431,
+            42.3393339
+          ],
+          "to": [
+            -8.6155069,
+            42.2852035
+          ]
+        }
+      ]
+    }
+  },
+  "operators": [
+    {
+      "id": "adif",
+      "name": "Adif / Adif Alta Velocidad",
+      "role": "administrador_infraestructura",
+      "source_id": "adif-mapa-red"
+    },
+    {
+      "id": "renfe",
+      "name": "Renfe Viajeros",
+      "role": "operador",
+      "source_id": "renfe-gtfs-av-ld-md"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "bif-arcade",
+      "name": "Bifurcación de Arcade",
+      "kind": "bifurcacion",
+      "position": {
+        "lon": -8.6104431,
+        "lat": 42.3393339
+      },
+      "shared": true,
+      "anchor_geometry": true,
+      "rank": "secundario",
+      "details": {
+        "turn_reach_m": 100
+      }
+    },
+    {
+      "id": "cesantes",
+      "name": "Cesantes",
+      "kind": "estacion",
+      "adif_code": "23001",
+      "source_id": "adif-dependencias-variantes-atlantico",
+      "position": {
+        "lon": -8.61656171750341,
+        "lat": 42.3103501409688
+      },
+      "description": "El apeadero de Cesantes está al norte de Redondela, en la vía de la costa por la que llegan los trenes de Vigo-Guixar."
+    },
+    {
+      "id": "catenaria-cesantes",
+      "name": "Inicio de catenaria de Redondela",
+      "kind": "referencia",
+      "rank": "secundario",
+      "source_id": "osm-vias-padron-vigo",
+      "position": {
+        "lon": -8.6071575,
+        "lat": 42.2995228
+      },
+      "description": "La catenaria de 25 kV alcanza el acceso a la bifurcación de Redondela. La vía hacia Cesantes no está electrificada."
+    },
+    {
+      "id": "bif-redondela",
+      "name": "Bifurcación de Redondela",
+      "kind": "bifurcacion",
+      "position": {
+        "lon": -8.60371614426885,
+        "lat": 42.2938534332298
+      },
+      "rank": "secundario",
+      "source_id": "adif-dependencias-variantes-atlantico",
+      "description": "Aquí se une la vía de los talleres con la que baja de Cesantes. La conexión de los talleres con Redondela AV se utiliza para mover el material y queda fuera de los itinerarios de viajeros."
+    },
+    {
+      "id": "seccion-neutra-redondela",
+      "name": "Sección neutra de Redondela",
+      "kind": "referencia",
+      "rank": "secundario",
+      "source_id": "osm-vias-padron-vigo",
+      "position": {
+        "lon": -8.6044976,
+        "lat": 42.2905264
+      },
+      "description": "La zona sin tensión separa la catenaria de 25 kV de la conexión con los talleres de la de 3 kV de la estación de Redondela."
+    },
+    {
+      "id": "redondela-picota",
+      "name": "Redondela-Picota",
+      "kind": "estacion",
+      "adif_code": "23000",
+      "source_id": "adif-dependencias-variantes-atlantico",
+      "position": {
+        "lon": -8.60714129480888,
+        "lat": 42.2869183658202
+      },
+      "description": "El apeadero está entre Cesantes y la estación de Redondela. En él paran algunos de los regionales de Vigo-Guixar."
+    },
+    {
+      "id": "aguja-redondela",
+      "name": "Aguja de entrada a Redondela",
+      "kind": "bifurcacion",
+      "position": {
+        "lon": -8.6155069,
+        "lat": 42.2852035
+      },
+      "shared": true,
+      "anchor_geometry": true,
+      "rank": "secundario",
+      "details": {
+        "turn_reach_m": 100
+      }
+    }
+  ],
+  "connections": [],
+  "attribute_sections": [
+    {
+      "attribute": "tracks",
+      "from_node": "bif-arcade",
+      "to_node": "aguja-redondela",
+      "value": 1,
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-18",
+      "note": "La línea 824 figura con vía única en la edición V68 de Adif."
+    },
+    {
+      "attribute": "gauge",
+      "from_node": "bif-arcade",
+      "to_node": "aguja-redondela",
+      "value": "iberico",
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-18",
+      "note": "Ancho ibérico en el inventario V68 de Adif."
+    },
+    {
+      "attribute": "electrification",
+      "from_node": "bif-arcade",
+      "to_node": "catenaria-cesantes",
+      "value": "Sin electrificar",
+      "source_id": "osm-vias-padron-vigo",
+      "checked_on": "2026-12-18",
+      "note": "El tramo sin catenaria termina al sur de Cesantes. En el inventario V68 la frontera contable es B2230."
+    },
+    {
+      "attribute": "electrification",
+      "from_node": "catenaria-cesantes",
+      "to_node": "seccion-neutra-redondela",
+      "value": "25 kV 50 Hz",
+      "source_id": "osm-vias-padron-vigo",
+      "checked_on": "2026-12-18",
+      "note": "La vía 1164879682 inicia la electrificación de 25 kV hasta la sección neutra 1164879681."
+    },
+    {
+      "attribute": "electrification",
+      "from_node": "seccion-neutra-redondela",
+      "to_node": "aguja-redondela",
+      "value": "3 kV CC",
+      "source_id": "ministerio-estado-redondela",
+      "checked_on": "2026-12-18",
+      "note": "Tras la sección neutra se entra en Redondela bajo 3 kV. La memoria del Ministerio describe el cambio de tensión de la 824 en el apartado 3.1.5."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "bif-arcade",
+      "to_node": "redondela-picota",
+      "value": 105,
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-18",
+      "note": "El mapa 3 de Adif señala 105 km/h en la vía convencional de Arcade."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "redondela-picota",
+      "to_node": "aguja-redondela",
+      "value": 80,
+      "source_id": "osm-vias-padron-vigo",
+      "checked_on": "2026-12-18",
+      "note": "A la salida de Redondela-Picota las vías 30650357 y 209314206 indican 80 km/h."
+    },
+    {
+      "attribute": "proteccion_tren",
+      "from_node": "bif-arcade",
+      "to_node": "aguja-redondela",
+      "value": "asfa",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-18",
+      "note": "ASFA en la vía convencional, sin el ERTMS de la línea de alta velocidad."
+    },
+    {
+      "attribute": "mando",
+      "from_node": "bif-arcade",
+      "to_node": "aguja-redondela",
+      "value": "ctc",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-18",
+      "note": "Control de tráfico centralizado en el mapa 4 de Adif."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "bif-arcade",
+      "to_node": "aguja-redondela",
+      "value": "bau",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-18",
+      "note": "Bloqueo automático de vía única en el mapa 4 de Adif."
+    }
+  ],
+  "corridor_filter": {
+    "description": "Regionales con parada en Cesantes o Redondela-Picota y recorridos entre Redondela y la línea de Pontevedra que no paran en ninguno de los dos apeaderos.",
+    "any_of_stop_ids": [
+      "23001",
+      "23000"
+    ],
+    "consecutive_stop_ids": [
+      [
+        "22300",
+        "23004"
+      ],
+      [
+        "22300",
+        "23002"
+      ],
+      [
+        "22308",
+        "23004"
+      ],
+      [
+        "22308",
+        "23002"
+      ]
+    ]
+  },
+  "stop_mappings": {
+    "23001": {
+      "node": "cesantes"
+    },
+    "23000": {
+      "node": "redondela-picota"
+    },
+    "31400": {
+      "exits": [
+        "bif-arcade"
+      ],
+      "via": [
+        {
+          "line": "eje-atlantico",
+          "node": "bif-arcade"
+        }
+      ]
+    },
+    "31411": {
+      "exits": [
+        "bif-arcade"
+      ],
+      "via": [
+        {
+          "line": "eje-atlantico",
+          "node": "bif-arcade"
+        }
+      ]
+    },
+    "31412": {
+      "exits": [
+        "bif-arcade"
+      ],
+      "via": [
+        {
+          "line": "eje-atlantico",
+          "node": "bif-arcade"
+        }
+      ]
+    },
+    "31415": {
+      "exits": [
+        "bif-arcade"
+      ],
+      "via": [
+        {
+          "line": "eje-atlantico",
+          "node": "bif-arcade"
+        }
+      ]
+    },
+    "31416": {
+      "exits": [
+        "bif-arcade"
+      ],
+      "via": [
+        {
+          "line": "eje-atlantico",
+          "node": "bif-arcade"
+        }
+      ]
+    },
+    "23013": {
+      "exits": [
+        "bif-arcade"
+      ],
+      "via": [
+        {
+          "line": "eje-atlantico",
+          "node": "bif-arcade"
+        }
+      ]
+    },
+    "23008": {
+      "exits": [
+        "bif-arcade"
+      ],
+      "via": [
+        {
+          "line": "eje-atlantico",
+          "node": "bif-arcade"
+        }
+      ]
+    },
+    "23004": {
+      "exits": [
+        "bif-arcade"
+      ],
+      "via": [
+        {
+          "line": "eje-atlantico",
+          "node": "bif-arcade"
+        }
+      ]
+    },
+    "23018": {
+      "exits": [
+        "bif-arcade"
+      ],
+      "via": [
+        {
+          "line": "eje-atlantico",
+          "node": "bif-arcade"
+        }
+      ]
+    },
+    "99159": {
+      "exits": [
+        "bif-arcade"
+      ]
+    },
+    "23005": {
+      "exits": [
+        "bif-arcade"
+      ]
+    },
+    "23009": {
+      "exits": [
+        "bif-arcade"
+      ]
+    },
+    "23010": {
+      "exits": [
+        "bif-arcade"
+      ]
+    },
+    "23011": {
+      "exits": [
+        "bif-arcade"
+      ]
+    },
+    "23002": {
+      "exits": [
+        "bif-arcade"
+      ],
+      "via": [
+        {
+          "line": "eje-atlantico",
+          "node": "bif-arcade"
+        }
+      ]
+    },
+    "22300": {
+      "exits": [
+        "aguja-redondela"
+      ],
+      "via": [
+        {
+          "line": "ourense-vigo-guixar",
+          "node": "aguja-redondela"
+        }
+      ]
+    },
+    "22308": {
+      "exits": [
+        "aguja-redondela"
+      ],
+      "via": [
+        {
+          "line": "ourense-vigo-guixar",
+          "node": "aguja-redondela"
+        }
+      ]
+    }
+  }
+}

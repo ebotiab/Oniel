@@ -235,7 +235,10 @@ def test_validate_reports_coverage_and_unregistered_sources(tmp_path: Path) -> N
             "monforte-ourense": 7,
             "monforte-lugo-coruna": 29,
             "betanzos-ferrol": 10,
-            "ourense-vigo-guixar": 20,
+            "ourense-vigo-guixar": 21,
+            "angueira-vilagarcia": 5,
+            "faxil-san-amaro": 2,
+            "arcade-redondela": 6,
             "guillarei-tui": 3,
             "enlace-guillarei": 1,
             "guadalajara-casetas": 35,
@@ -279,7 +282,10 @@ def test_validate_reports_coverage_and_unregistered_sources(tmp_path: Path) -> N
             "monforte-ourense": 7,
             "monforte-lugo-coruna": 29,
             "betanzos-ferrol": 10,
-            "ourense-vigo-guixar": 20,
+            "ourense-vigo-guixar": 21,
+            "angueira-vilagarcia": 5,
+            "faxil-san-amaro": 2,
+            "arcade-redondela": 6,
             "guillarei-tui": 3,
             "enlace-guillarei": 1,
             "guadalajara-casetas": 35,
@@ -322,7 +328,10 @@ def test_validate_reports_coverage_and_unregistered_sources(tmp_path: Path) -> N
             "monforte-ourense": 7,
             "monforte-lugo-coruna": 29,
             "betanzos-ferrol": 10,
-            "ourense-vigo-guixar": 20,
+            "ourense-vigo-guixar": 21,
+            "angueira-vilagarcia": 5,
+            "faxil-san-amaro": 2,
+            "arcade-redondela": 6,
             "guillarei-tui": 3,
             "enlace-guillarei": 1,
             "guadalajara-casetas": 35,
@@ -457,6 +466,27 @@ def test_every_segment_of_every_loaded_line_has_its_signalling_with_source_and_d
                             "proteccion_tren": "asfa",
                             "bloqueo": "bau" if segment.tracks == 1 else "bab",
                             "mando": "ctc",
+                        }[attribute]
+                    )
+                    continue
+                if net.spec.line.id in {
+                    "angueira-vilagarcia",
+                    "faxil-san-amaro",
+                    "arcade-redondela",
+                }:
+                    assert value.checked_on == dt.date(2026, 12, 18)
+                    portela = net.spec.line.id == "faxil-san-amaro"
+                    assert value.source_id == (
+                        "adif-828-puesta-ertms"
+                        if portela and attribute == "proteccion_tren"
+                        else "adif-declaracion-red-2026-mapas"
+                    )
+                    assert (
+                        value.value
+                        == {
+                            "proteccion_tren": "ertms_n1" if portela else "asfa",
+                            "mando": "sin_dato_publicado" if portela else "ctc",
+                            "bloqueo": "sin_dato_publicado" if portela else "bau",
                         }[attribute]
                     )
                     continue

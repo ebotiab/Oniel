@@ -153,7 +153,7 @@ test.describe('Interrupciones del servicio', () => {
     await page.goto('/cobertura')
     const cortes = page.getByTestId('cobertura-interrupciones').getByTestId('interrupcion')
     await expect(cortes).toHaveCount(7)
-    for (const tramo of ['Aguja de la CIM de Zaragoza – Sagunt', 'Guadalajara – Casetas', 'Madrid-Chamartín – Guadalajara', 'Aguja de Torralba – Soria', 'Guillarei – Redondela', 'Aguja de Guillarei hacia Tui – Frontera de Tui', 'Aguja norte de Guillarei – Aguja de Guillarei hacia Tui']) {
+    for (const tramo of ['Aguja de la CIM de Zaragoza – Sagunt', 'Guadalajara – Casetas', 'Madrid-Chamartín – Guadalajara', 'Aguja de Torralba – Soria', 'Guillarei – Aguja de entrada a Redondela', 'Aguja de Guillarei hacia Tui – Frontera de Tui', 'Aguja norte de Guillarei – Aguja de Guillarei hacia Tui']) {
       await expect(cortes.filter({ hasText: tramo })).toHaveCount(1)
     }
   })
@@ -198,7 +198,7 @@ test.describe('Interrupciones del servicio', () => {
     await expect(cobertura).toContainText('Bifurcación La Sagra – Córdoba')
     await expect(cobertura).toContainText('Almuradiel-Viso del Marqués – Alcolea de Córdoba')
     await expect(cobertura).toContainText('Espelúy – Jaén')
-    await expect(cobertura).toContainText('Guillarei – Redondela')
+    await expect(cobertura).toContainText('Guillarei – Aguja de entrada a Redondela')
     await expect(cobertura).toContainText('Aguja de Guillarei hacia Tui – Frontera de Tui')
     await expect(cobertura).toContainText('Aguja norte de Guillarei – Aguja de Guillarei hacia Tui')
   })

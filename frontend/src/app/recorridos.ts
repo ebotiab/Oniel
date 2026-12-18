@@ -374,7 +374,26 @@ export function compararRecorridos(
     return false
   }
   const aplazados = new Set(found.slice(1).filter(dobleCambio))
-  const visibles = found.filter((r) => !aplazados.has(r)).slice(0, RECORRIDOS_A_LA_VISTA)
+  // Si se llega tanto por un enlace como invirtiendo en su estación, reservar sitio
+  // para ambas opciones antes de repetir el mismo acceso por una variante local.
+  // Así, en Galicia, Portela y Padrón no desplazan a los trenes que entran en Santiago.
+  const preferidos = found.filter((r) => !aplazados.has(r))
+  const visibles = preferidos.slice(0, RECORRIDOS_A_LA_VISTA)
+  if (preferidos.length > visibles.length) {
+    for (const [enlace, estacion] of graph.linkReversalAt) {
+      // Hay caminos que usan solo un brazo del ramal y también invierten
+      // la marcha (Magaz y Venta de Baños). No son dos accesos alternativos.
+      const usaEnlace = (r: Route) => r.segment_ids.some((id) => segments.get(id)?.line_id === enlace)
+      const invierte = (r: Route) => r.reverse_node_ids.includes(estacion)
+      const directo = (r: Route) => usaEnlace(r) && !invierte(r)
+      const porEstacion = (r: Route) => invierte(r) && !usaEnlace(r)
+      for (const [via, otra] of [[directo, porEstacion], [porEstacion, directo]] as const) {
+        if (visibles.some(otra) || visibles.filter(via).length < 2) continue
+        const alternativa = preferidos.find(otra)
+        if (alternativa) visibles[visibles.findLastIndex(via)] = alternativa
+      }
+    }
+  }
   const huecos = RECORRIDOS_A_LA_VISTA - visibles.length
   const elegidos = new Set([...visibles, ...[...aplazados].slice(0, huecos)])
   const recorridos = found.filter((r) => elegidos.has(r)).map(presentar)

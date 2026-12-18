@@ -1,0 +1,293 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": 20961,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.60714129480888,
+          42.2869183658202
+        ]
+      },
+      "properties": {
+        "FID": 20961,
+        "NOMBRE": "REDONDELA-PICOTA (APD)",
+        "COD_DEPEND": "23000",
+        "COD_TRAMO": "068240004",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "360388",
+        "CODIGO_POS": "36800",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4696880.93,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19975,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.61656171750341,
+          42.3103501409688
+        ]
+      },
+      "properties": {
+        "FID": 19975,
+        "NOMBRE": "CESANTES (APD)",
+        "COD_DEPEND": "23001",
+        "COD_TRAMO": "068240006",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "360583",
+        "CODIGO_POS": "36800",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4699535.2152,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19976,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.65453923966004,
+          42.5177564589106
+        ]
+      },
+      "properties": {
+        "FID": 19976,
+        "NOMBRE": "PORTELA",
+        "COD_DEPEND": "23005",
+        "COD_TRAMO": "068280003",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "360025",
+        "CODIGO_POS": "36191",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4722783.045,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 21110,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.76225373039143,
+          42.6019759843952
+        ]
+      },
+      "properties": {
+        "FID": 21110,
+        "NOMBRE": "VILAGARCIA DE AROUSA",
+        "COD_DEPEND": "23008",
+        "COD_TRAMO": "068240037",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "360600",
+        "CODIGO_POS": "30600",
+        "COD_TITULA": "AV",
+        "UTM_Y": 4732736.7619,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19979,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.7253601901551,
+          42.6722155524745
+        ]
+      },
+      "properties": {
+        "FID": 19979,
+        "NOMBRE": "CATOIRA",
+        "COD_DEPEND": "23009",
+        "COD_TRAMO": "068180010",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "360101",
+        "CODIGO_POS": "36612",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4740333.2913,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19981,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.65215276050665,
+          42.7229312458091
+        ]
+      },
+      "properties": {
+        "FID": 19981,
+        "NOMBRE": "PONTECESURES",
+        "COD_DEPEND": "23010",
+        "COD_TRAMO": "068180010",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "360448",
+        "CODIGO_POS": "36640",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4745561.8809,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 21112,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.65259776561994,
+          42.7389844213297
+        ]
+      },
+      "properties": {
+        "FID": 21112,
+        "NOMBRE": "PADRON",
+        "COD_DEPEND": "23011",
+        "COD_TRAMO": "068180020",
+        "COD_TIPO_D": "A",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "150657",
+        "CODIGO_POS": "15900",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4747347.6055,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19435,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.64768433438251,
+          42.5276699859929
+        ]
+      },
+      "properties": {
+        "FID": 19435,
+        "NOMBRE": "FAXIL",
+        "COD_DEPEND": "23015",
+        "COD_TRAMO": "068280003",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "360025",
+        "CODIGO_POS": "36191",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4723846.6218,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20965,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.61029814627315,
+          42.3389834421028
+        ]
+      },
+      "properties": {
+        "FID": 20965,
+        "NOMBRE": "BIF. ARCADE",
+        "COD_DEPEND": "B2300",
+        "COD_TRAMO": "068240006",
+        "COD_TIPO_D": "B",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": " ",
+        "CODIGO_POS": " ",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4702681.767,
+        "V_DESDE": 15
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20975,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.6497821739435,
+          42.4847176390704
+        ]
+      },
+      "properties": {
+        "FID": 20975,
+        "NOMBRE": "BIF. SAN AMARO",
+        "COD_DEPEND": "B2301",
+        "COD_TRAMO": "068240025",
+        "COD_TIPO_D": "B",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": " ",
+        "CODIGO_POS": " ",
+        "COD_TITULA": "AV",
+        "UTM_Y": 4719086.7649,
+        "V_DESDE": 20
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 21017,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.64287726774872,
+          42.794333861733
+        ]
+      },
+      "properties": {
+        "FID": 21017,
+        "NOMBRE": "BIF. ANGUEIRA",
+        "COD_DEPEND": "B2302",
+        "COD_TRAMO": "068240043",
+        "COD_TIPO_D": "B",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": " ",
+        "CODIGO_POS": " ",
+        "COD_TITULA": "AV",
+        "UTM_Y": 4753442.7057,
+        "V_DESDE": 22
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 21012,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.60371614426885,
+          42.2938534332298
+        ]
+      },
+      "properties": {
+        "FID": 21012,
+        "NOMBRE": "BIF. REDONDELA",
+        "COD_DEPEND": "B2230",
+        "COD_TRAMO": "068240004",
+        "COD_TIPO_D": "B",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": " ",
+        "CODIGO_POS": " ",
+        "COD_TITULA": "AV",
+        "UTM_Y": 4697632.652,
+        "V_DESDE": 22
+      }
+    }
+  ]
+}
