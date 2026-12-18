@@ -1,0 +1,1301 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": 19279,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.85488482978165,
+          43.3663090657023
+        ]
+      },
+      "properties": {
+        "FID": 19279,
+        "NOMBRE": "OVIEDO",
+        "COD_DEPEND": "15211",
+        "COD_TRAMO": "061300220",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "330447",
+        "CODIGO_POS": "33003",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4805452.947,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 18546,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.82713809226474,
+          43.3881961091943
+        ]
+      },
+      "properties": {
+        "FID": 18546,
+        "NOMBRE": "LA CORREDORIA (APD)",
+        "COD_DEPEND": "15217",
+        "COD_TRAMO": "061300230",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "330447",
+        "CODIGO_POS": "33194",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4807807.1858,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20902,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.80893333346393,
+          43.3865805552305
+        ]
+      },
+      "properties": {
+        "FID": 20902,
+        "NOMBRE": "PARQUE PRINCIPADO",
+        "COD_DEPEND": "05504",
+        "COD_TRAMO": "087700010",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "330447",
+        "CODIGO_POS": "33010",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4807577.896,
+        "V_DESDE": 16
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20476,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.79218888937334,
+          43.3795833333084
+        ]
+      },
+      "properties": {
+        "FID": 20476,
+        "NOMBRE": "COLLOTO",
+        "COD_DEPEND": "05505",
+        "COD_TRAMO": "087700010",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "330668",
+        "CODIGO_POS": "33510",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4806755.1849,
+        "V_DESDE": 16
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20811,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.7485305559653,
+          43.3810222228055
+        ]
+      },
+      "properties": {
+        "FID": 20811,
+        "NOMBRE": "MERES",
+        "COD_DEPEND": "05507",
+        "COD_TRAMO": "087700010",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "330668",
+        "CODIGO_POS": "33510",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4806797.4459,
+        "V_DESDE": 16
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20499,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.72973055533749,
+          43.3817611112089
+        ]
+      },
+      "properties": {
+        "FID": 20499,
+        "NOMBRE": "FONCIELLO",
+        "COD_DEPEND": "05508",
+        "COD_TRAMO": "087700010",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "330668",
+        "CODIGO_POS": "33510",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4806829.463,
+        "V_DESDE": 16
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20486,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.70355555518183,
+          43.3822555556666
+        ]
+      },
+      "properties": {
+        "FID": 20486,
+        "NOMBRE": "EL BERRON",
+        "COD_DEPEND": "05509",
+        "COD_TRAMO": "087700010",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "330668",
+        "CODIGO_POS": "33510",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4806815.2718,
+        "V_DESDE": 16
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 21564,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.67535555505182,
+          43.3869722220768
+        ]
+      },
+      "properties": {
+        "FID": 21564,
+        "NOMBRE": "LA CARRERA DE SIERO",
+        "COD_DEPEND": "05511",
+        "COD_TRAMO": "087700020",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "330668",
+        "CODIGO_POS": "33510",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4807265.4122,
+        "V_DESDE": 16
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20933,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.66492222306583,
+          43.3880361109098
+        ]
+      },
+      "properties": {
+        "FID": 20933,
+        "NOMBRE": "POLA DE SIERO",
+        "COD_DEPEND": "05513",
+        "COD_TRAMO": "087700030",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "330668",
+        "CODIGO_POS": "33510",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4807356.4972,
+        "V_DESDE": 16
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20963,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.60155285520391,
+          43.3768303272724
+        ]
+      },
+      "properties": {
+        "FID": 20963,
+        "NOMBRE": "LOS CORROS",
+        "COD_DEPEND": "05515",
+        "COD_TRAMO": "087700040",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "330404",
+        "CODIGO_POS": "33520",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4805949.7949,
+        "V_DESDE": 16
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20734,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.58260000055078,
+          43.3804916668287
+        ]
+      },
+      "properties": {
+        "FID": 20734,
+        "NOMBRE": "LIERES",
+        "COD_DEPEND": "05517",
+        "COD_TRAMO": "087700040",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "330668",
+        "CODIGO_POS": "33510",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4806308.6916,
+        "V_DESDE": 16
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20490,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.54623888912139,
+          43.3750277784515
+        ]
+      },
+      "properties": {
+        "FID": 20490,
+        "NOMBRE": "EL REMEDIO",
+        "COD_DEPEND": "05521",
+        "COD_TRAMO": "087700040",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "330404",
+        "CODIGO_POS": "33520",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4805611.2502,
+        "V_DESDE": 16
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20744,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.52519166727561,
+          43.3688055560494
+        ]
+      },
+      "properties": {
+        "FID": 20744,
+        "NOMBRE": "LLAMES",
+        "COD_DEPEND": "05522",
+        "COD_TRAMO": "087700040",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "330404",
+        "CODIGO_POS": "33520",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4804868.3382,
+        "V_DESDE": 16
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20840,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.50906111052154,
+          43.3612750000528
+        ]
+      },
+      "properties": {
+        "FID": 20840,
+        "NOMBRE": "NAVA",
+        "COD_DEPEND": "05523",
+        "COD_TRAMO": "087700040",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "330404",
+        "CODIGO_POS": "33520",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4803992.5287,
+        "V_DESDE": 16
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20501,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.47838333321831,
+          43.3556027783019
+        ]
+      },
+      "properties": {
+        "FID": 20501,
+        "NOMBRE": "FUENTE SANTA DE NAVA",
+        "COD_DEPEND": "05525",
+        "COD_TRAMO": "087700050",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "330404",
+        "CODIGO_POS": "33520",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4803288.2291,
+        "V_DESDE": 16
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20662,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.45109722278141,
+          43.3561472224381
+        ]
+      },
+      "properties": {
+        "FID": 20662,
+        "NOMBRE": "CECEDA",
+        "COD_DEPEND": "05527",
+        "COD_TRAMO": "087700050",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "330404",
+        "CODIGO_POS": "33520",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4803283.3494,
+        "V_DESDE": 16
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20150,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.43436111149213,
+          43.3554694445037
+        ]
+      },
+      "properties": {
+        "FID": 20150,
+        "NOMBRE": "CARANCOS",
+        "COD_DEPEND": "05529",
+        "COD_TRAMO": "087700050",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "330404",
+        "CODIGO_POS": "33520",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4803168.3524,
+        "V_DESDE": 16
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20923,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.38417499991278,
+          43.3598750004598
+        ]
+      },
+      "properties": {
+        "FID": 20923,
+        "NOMBRE": "PINTUELES",
+        "COD_DEPEND": "05531",
+        "COD_TRAMO": "087700050",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "330498",
+        "CODIGO_POS": "33530",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4803540.1575,
+        "V_DESDE": 16
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 21350,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.36910833348897,
+          43.3518611106481
+        ]
+      },
+      "properties": {
+        "FID": 21350,
+        "NOMBRE": "INFIESTO",
+        "COD_DEPEND": "05533",
+        "COD_TRAMO": "087700050",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "330498",
+        "CODIGO_POS": "33530",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4802615.3369,
+        "V_DESDE": 16
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 21352,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.36066944373056,
+          43.3439944441103
+        ]
+      },
+      "properties": {
+        "FID": 21352,
+        "NOMBRE": "INFIESTO APD",
+        "COD_DEPEND": "05534",
+        "COD_TRAMO": "087700050",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "330498",
+        "CODIGO_POS": "33530",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4801722.2698,
+        "V_DESDE": 16
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 21535,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.30243055595129,
+          43.3630805550275
+        ]
+      },
+      "properties": {
+        "FID": 21535,
+        "NOMBRE": "VILLAMAYOR",
+        "COD_DEPEND": "05535",
+        "COD_TRAMO": "087700060",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "330498",
+        "CODIGO_POS": "33583",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4803710.0579,
+        "V_DESDE": 16
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20567,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.25701388935539,
+          43.3624027777877
+        ]
+      },
+      "properties": {
+        "FID": 20567,
+        "NOMBRE": "SEBARES",
+        "COD_DEPEND": "05537",
+        "COD_TRAMO": "087700060",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "330498",
+        "CODIGO_POS": "33530",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4803534.1902,
+        "V_DESDE": 16
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20524,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.22674444372444,
+          43.3581333337015
+        ]
+      },
+      "properties": {
+        "FID": 20524,
+        "NOMBRE": "SOTO DE DUEÑAS",
+        "COD_DEPEND": "05539",
+        "COD_TRAMO": "087700060",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "330450",
+        "CODIGO_POS": "33540",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4802994.0951,
+        "V_DESDE": 16
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20473,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.18513333389043,
+          43.3683750003976
+        ]
+      },
+      "properties": {
+        "FID": 20473,
+        "NOMBRE": "OZANES",
+        "COD_DEPEND": "05541",
+        "COD_TRAMO": "087700060",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "330450",
+        "CODIGO_POS": "33540",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4804042.3583,
+        "V_DESDE": 16
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20935,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.18618611180143,
+          43.3788694444027
+        ]
+      },
+      "properties": {
+        "FID": 20935,
+        "NOMBRE": "POLICLINICO",
+        "COD_DEPEND": "05542",
+        "COD_TRAMO": "087700060",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "330450",
+        "CODIGO_POS": "33540",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4805210.1098,
+        "V_DESDE": 16
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 21462,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.18841111052452,
+          43.387488888444
+        ]
+      },
+      "properties": {
+        "FID": 21462,
+        "NOMBRE": "ARRIONDAS",
+        "COD_DEPEND": "05543",
+        "COD_TRAMO": "087700060",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "330450",
+        "CODIGO_POS": "33540",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4806172.1175,
+        "V_DESDE": 16
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20502,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.14285277772757,
+          43.4015472224779
+        ]
+      },
+      "properties": {
+        "FID": 20502,
+        "NOMBRE": "FUENTES",
+        "COD_DEPEND": "05545",
+        "COD_TRAMO": "087700070",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "330450",
+        "CODIGO_POS": "33540",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4807637.5859,
+        "V_DESDE": 16
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20535,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.1178361113192,
+          43.4122027772691
+        ]
+      },
+      "properties": {
+        "FID": 20535,
+        "NOMBRE": "TORAÑO",
+        "COD_DEPEND": "05547",
+        "COD_TRAMO": "087700070",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "330450",
+        "CODIGO_POS": "33587",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4808769.2188,
+        "V_DESDE": 16
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20482,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.07327500043394,
+          43.4313527783872
+        ]
+      },
+      "properties": {
+        "FID": 20482,
+        "NOMBRE": "CUEVAS",
+        "COD_DEPEND": "05549",
+        "COD_TRAMO": "087700070",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "330560",
+        "CODIGO_POS": "33588",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4810805.3041,
+        "V_DESDE": 16
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20759,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.05585555621409,
+          43.440572221888
+        ]
+      },
+      "properties": {
+        "FID": 20759,
+        "NOMBRE": "LLOVIO",
+        "COD_DEPEND": "05551",
+        "COD_TRAMO": "087700070",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "330560",
+        "CODIGO_POS": "33569",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4811794.2808,
+        "V_DESDE": 16
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 21492,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.0546861112714,
+          43.4593388891521
+        ]
+      },
+      "properties": {
+        "FID": 21492,
+        "NOMBRE": "RIBADESELLA",
+        "COD_DEPEND": "05553",
+        "COD_TRAMO": "087700080",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "330560",
+        "CODIGO_POS": "33560",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4813876.1911,
+        "V_DESDE": 16
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20132,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.01896944489896,
+          43.4483583333541
+        ]
+      },
+      "properties": {
+        "FID": 20132,
+        "NOMBRE": "CAMANGO",
+        "COD_DEPEND": "05555",
+        "COD_TRAMO": "087700090",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "330560",
+        "CODIGO_POS": "33560",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4812585.9945,
+        "V_DESDE": 16
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19077,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.98220555537693,
+          43.4398111103177
+        ]
+      },
+      "properties": {
+        "FID": 19077,
+        "NOMBRE": "BELMONTE DE PRIA",
+        "COD_DEPEND": "05557",
+        "COD_TRAMO": "087700090",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "330365",
+        "CODIGO_POS": "33500",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4811565.2735,
+        "V_DESDE": 16
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20508,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.93545833255734,
+          43.4405583328163
+        ]
+      },
+      "properties": {
+        "FID": 20508,
+        "NOMBRE": "NUEVA",
+        "COD_DEPEND": "05559",
+        "COD_TRAMO": "087700090",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "330365",
+        "CODIGO_POS": "33500",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4811559.2939,
+        "V_DESDE": 16
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 21534,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.90369444404473,
+          43.4419527777534
+        ]
+      },
+      "properties": {
+        "FID": 21534,
+        "NOMBRE": "VILLAHORMES",
+        "COD_DEPEND": "05561",
+        "COD_TRAMO": "087700090",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "330365",
+        "CODIGO_POS": "33593",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4811654.9227,
+        "V_DESDE": 16
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20941,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.86496388896143,
+          43.4249888882213
+        ]
+      },
+      "properties": {
+        "FID": 20941,
+        "NOMBRE": "POSADA",
+        "COD_DEPEND": "05563",
+        "COD_TRAMO": "087700090",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "330365",
+        "CODIGO_POS": "33500",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4809700.008,
+        "V_DESDE": 16
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 21473,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.83571388933486,
+          43.4214555556605
+        ]
+      },
+      "properties": {
+        "FID": 21473,
+        "NOMBRE": "BALMORI",
+        "COD_DEPEND": "05565",
+        "COD_TRAMO": "087700090",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "330365",
+        "CODIGO_POS": "33500",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4809255.0172,
+        "V_DESDE": 16
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20668,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.81128055605243,
+          43.4247694444385
+        ]
+      },
+      "properties": {
+        "FID": 20668,
+        "NOMBRE": "CELORIO",
+        "COD_DEPEND": "05567",
+        "COD_TRAMO": "087700090",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "330365",
+        "CODIGO_POS": "33500",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4809579.7733,
+        "V_DESDE": 16
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20939,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.78243888958305,
+          43.4241277781727
+        ]
+      },
+      "properties": {
+        "FID": 20939,
+        "NOMBRE": "POO",
+        "COD_DEPEND": "05569",
+        "COD_TRAMO": "087700090",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "330365",
+        "CODIGO_POS": "33500",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4809458.164,
+        "V_DESDE": 16
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20747,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.75899999933253,
+          43.4207611107111
+        ]
+      },
+      "properties": {
+        "FID": 20747,
+        "NOMBRE": "LLANES",
+        "COD_DEPEND": "05571",
+        "COD_TRAMO": "087700090",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "330365",
+        "CODIGO_POS": "33500",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4809043.9443,
+        "V_DESDE": 16
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 21505,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.72997222192377,
+          43.3947305548877
+        ]
+      },
+      "properties": {
+        "FID": 21505,
+        "NOMBRE": "SAM ROQUE DEL ACEBAL",
+        "COD_DEPEND": "05573",
+        "COD_TRAMO": "087700100",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "330365",
+        "CODIGO_POS": "33500",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4806103.8205,
+        "V_DESDE": 16
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 21531,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.6727305560301,
+          43.3966277777872
+        ]
+      },
+      "properties": {
+        "FID": 21531,
+        "NOMBRE": "VIDIAGO",
+        "COD_DEPEND": "05575",
+        "COD_TRAMO": "087700100",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "330365",
+        "CODIGO_POS": "33500",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4806219.9227,
+        "V_DESDE": 16
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20911,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.63006111084862,
+          43.3927222225822
+        ]
+      },
+      "properties": {
+        "FID": 20911,
+        "NOMBRE": "PENDUELES",
+        "COD_DEPEND": "05577",
+        "COD_TRAMO": "087700100",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "330365",
+        "CODIGO_POS": "33500",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4805717.7308,
+        "V_DESDE": 16
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20477,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.55683333252966,
+          43.3828388895337
+        ]
+      },
+      "properties": {
+        "FID": 20477,
+        "NOMBRE": "COLOMBRES",
+        "COD_DEPEND": "05579",
+        "COD_TRAMO": "087700100",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "330557",
+        "CODIGO_POS": "33590",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4804506.7651,
+        "V_DESDE": 16
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20548,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.51455555613193,
+          43.3749138889101
+        ]
+      },
+      "properties": {
+        "FID": 20548,
+        "NOMBRE": "UNQUERA",
+        "COD_DEPEND": "05649",
+        "COD_TRAMO": "087700100",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "390955",
+        "CODIGO_POS": "39594",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4803563.5685,
+        "V_DESDE": 16
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20919,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.48013888839453,
+          43.3703111106052
+        ]
+      },
+      "properties": {
+        "FID": 20919,
+        "NOMBRE": "PESUES",
+        "COD_DEPEND": "05647",
+        "COD_TRAMO": "087700110",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "390955",
+        "CODIGO_POS": "39594",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4803002.3412,
+        "V_DESDE": 16
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 21521,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.4044999993145,
+          43.3677388885194
+        ]
+      },
+      "properties": {
+        "FID": 21521,
+        "NOMBRE": "SAN VICENTE DE LA BARQUERA",
+        "COD_DEPEND": "05645",
+        "COD_TRAMO": "087700110",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "390801",
+        "CODIGO_POS": "39540",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4802610.7184,
+        "V_DESDE": 16
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20485,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.38374722219804,
+          43.3409416664397
+        ]
+      },
+      "properties": {
+        "FID": 20485,
+        "NOMBRE": "EL BARCENAL",
+        "COD_DEPEND": "05644",
+        "COD_TRAMO": "087700110",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "390801",
+        "CODIGO_POS": "39540",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4799606.5967,
+        "V_DESDE": 16
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 21498,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.34918333255814,
+          43.3283166658597
+        ]
+      },
+      "properties": {
+        "FID": 21498,
+        "NOMBRE": "ROIZ",
+        "COD_DEPEND": "05643",
+        "COD_TRAMO": "087700110",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "390916",
+        "CODIGO_POS": "39593",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4798158.6379,
+        "V_DESDE": 16
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20539,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.30887222226449,
+          43.3184111113154
+        ]
+      },
+      "properties": {
+        "FID": 20539,
+        "NOMBRE": "TRECEÑO",
+        "COD_DEPEND": "05641",
+        "COD_TRAMO": "087700110",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "390916",
+        "CODIGO_POS": "39593",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4797006.5355,
+        "V_DESDE": 16
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20122,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.23181666606349,
+          43.3078027779797
+        ]
+      },
+      "properties": {
+        "FID": 20122,
+        "NOMBRE": "CABEZON DE LA SAL",
+        "COD_DEPEND": "05637",
+        "COD_TRAMO": "087700110",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "390128",
+        "CODIGO_POS": "39500",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4795733.3597,
+        "V_DESDE": 16
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 21480,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.08761944443786,
+          43.3587222221247
+        ]
+      },
+      "properties": {
+        "FID": 21480,
+        "NOMBRE": "PUENTE SAN MIGUEL",
+        "COD_DEPEND": "05623",
+        "COD_TRAMO": "087700120",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "390605",
+        "CODIGO_POS": "39530",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4801225.8839,
+        "V_DESDE": 16
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20536,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.05123055549949,
+          43.3511666670161
+        ]
+      },
+      "properties": {
+        "FID": 20536,
+        "NOMBRE": "TORRELAVEGA CENTRO",
+        "COD_DEPEND": "05621",
+        "COD_TRAMO": "087700130",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "390876",
+        "CODIGO_POS": "39300",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4800349.0004,
+        "V_DESDE": 16
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 18683,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -3.81145365275917,
+          43.4592397152588
+        ]
+      },
+      "properties": {
+        "FID": 18683,
+        "NOMBRE": "SANTANDER",
+        "COD_DEPEND": "14223",
+        "COD_TRAMO": "061600120",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "390759",
+        "CODIGO_POS": "39002",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4812134.3956,
+        "V_DESDE": 1
+      }
+    }
+  ]
+}

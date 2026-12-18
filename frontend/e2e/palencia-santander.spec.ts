@@ -34,7 +34,7 @@ test.describe('Línea convencional de Palencia a Santander', () => {
     expect(lineasDe('palencia')).toContain(LINEA)
     expect(lineasDe('palencia')).toContain(LAV_LEON)
     expect(lineasDe('reinosa')).toEqual([LINEA])
-    expect(lineasDe('santander')).toEqual([LINEA])
+    expect(lineasDe('santander').sort()).toEqual(['oviedo-llanes-santander', LINEA])
   })
 
   test('es de vía única y ancho ibérico en toda su longitud', () => {
