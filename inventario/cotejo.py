@@ -341,6 +341,35 @@ def calders_platform(entry, previous, start):
     )
 
 
+def utrera_junction(entry, previous, start):
+    # B5103 es el extremo de 044000280 y el origen de 044220010.
+    # El aparato 2408908457 está 54 m más allá. La 400 de doble vía se
+    # dibuja por la otra vía, a 5,23 m de la aguja. Comprobar los dos
+    # extremos por separado. Solo se admite la geometría real de la 400.
+    if not entry or not previous:
+        return None
+    incoming = "sevilla-cadiz:dos-hermanas:bif-utrera"
+    branch = "utrera-osuna-bobadilla:bif-utrera:el-sorbito"
+    a = segment_lines(previous).get(incoming)
+    b = segment_lines(entry).get(branch)
+    if a is None or b is None:
+        return None
+    tip = Point(TO_GRID(-5.8182891, 37.2097853))
+    foot = Point(TO_GRID(-5.818331, 37.209752))
+    if (
+        Point(b.coords[0]).distance(tip) > 1
+        or Point(a.coords[-1]).distance(foot) > 1
+        or abs(Point(a.coords[-1]).distance(Point(b.coords[0])) - 5.23) > 0.2
+        or start.distance(Point(TO_GRID(-5.8187387, 37.2101185))) > 1
+        or a.distance(start) > 3
+    ):
+        return None
+    projected = a.project(start)
+    if not 53 < a.length - projected < 56:
+        return None
+    return incoming, substring(a, projected, a.length)
+
+
 def vallecas_junction(entry, previous, start):
     # B6001 es el origen común de 120500020 y 120680010. Desde Guadalajara
     # se recorre la 050 en sentido decreciente hasta la aguja de la 068.
@@ -418,6 +447,7 @@ def contrast(axes, manifest, links, identified=None, pairs=None, sections=None):
                 "022000570": (sants_platform, "barcelona-girona-portbou", "tarragona-barcelona"),
                 "022400010": (calders_platform, "sant-vicenc-vilafranca", "tarragona-barcelona"),
                 "120680010": (vallecas_junction, "enlace-perales-del-rio", "lav-madrid-barcelona"),
+                "044220010": (utrera_junction, "utrera-osuna-bobadilla", "sevilla-cadiz"),
             }
             if part.section.key in platforms and not part.start and local is not None:
                 # La referencia de Adif cae antes del nodo común.
