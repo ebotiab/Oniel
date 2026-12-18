@@ -15114,6 +15114,30 @@
       "coverage": "De Medina del Campo a Puebla de Sanabria. Vía convencional, catenaria y velocidades de los tramos, incluido el paso de ancho mixto por Valorio.",
       "notes": "Relación de servicio 6016396, versión 34. Respuesta de la API 0.6 sin los identificadores personales de edición. La geometría se contrasta con el catálogo de Adif. Los trenes, el producto comercial y las paradas se toman de los horarios de Renfe.",
       "file": "raw/osm/relation_6016396_medina_zamora_puebla_2026-12-18.json"
+    },
+    {
+      "id": "adif-dependencias-alcantara",
+      "name": "Dependencias entre Cáceres y Valencia de Alcántara",
+      "publisher": "© Administrador de infraestructuras ferroviarias",
+      "license": "© Administrador de infraestructuras ferroviarias. Cualquier uso con la mención de autoría indicada en la ficha",
+      "license_url": "https://www.arcgis.com/home/item.html?id=b181bd5b69bb40aca11892a6361c39f5",
+      "url": "https://www.arcgis.com/home/item.html?id=b181bd5b69bb40aca11892a6361c39f5",
+      "retrieved_on": "2026-12-16",
+      "coverage": "Cáceres, Arroyo de Malpartida, San Vicente de Alcántara y Valencia de Alcántara.",
+      "notes": "Cuatro dependencias en servicio de la edición V68. Quedan fuera las de Aldea Moret, Aliseda y Herreruela, que figuran fuera de servicio. La estación de Cáceres ya forma parte de la línea 026.",
+      "file": "raw/adif/dependencias_alcantara_2026-12-16.geojson"
+    },
+    {
+      "id": "osm-relation-6759732",
+      "name": "Recorrido del regional de Cáceres a Valencia de Alcántara (relación OSM 6759732)",
+      "publisher": "Colaboradores de OpenStreetMap",
+      "url": "https://www.openstreetmap.org/relation/6759732",
+      "license": "ODbL 1.0",
+      "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "retrieved_on": "2026-12-18",
+      "coverage": "Geometría, velocidades de las vías y final de la catenaria en la salida de Cáceres.",
+      "notes": "Relación 6759732, versión 13. Descarga de la relación completa en https://api.openstreetmap.org/api/0.6/relation/6759732/full.json. Las vías de estación paralelas se recorren una sola vez. El regional termina antes de la frontera.",
+      "file": "raw/osm/relation_6759732_caceres_valencia_alcantara_2026-12-18.json"
     }
   ]
 }

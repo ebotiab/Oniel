@@ -1,0 +1,101 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": 18793,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -6.38568140949352,
+          39.4611529516738
+        ]
+      },
+      "properties": {
+        "FID": 18793,
+        "NOMBRE": "CACERES",
+        "COD_DEPEND": "35400",
+        "COD_TRAMO": "150260030",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "100377",
+        "CODIGO_POS": "10005",
+        "COD_TITULA": "AV",
+        "UTM_Y": 4373426.6246,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19356,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -6.53441962332364,
+          39.468073595583
+        ]
+      },
+      "properties": {
+        "FID": 19356,
+        "NOMBRE": "ARROYO DE MALPARTIDA",
+        "COD_DEPEND": "35402",
+        "COD_TRAMO": "055020004",
+        "COD_TIPO_D": "A",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "100377",
+        "CODIGO_POS": "10005",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4374686.8361,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19358,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -7.11706531117024,
+          39.3815261388488
+        ]
+      },
+      "properties": {
+        "FID": 19358,
+        "NOMBRE": "SAN VICENTE DE ALCANTARA",
+        "COD_DEPEND": "35405",
+        "COD_TRAMO": "055020006",
+        "COD_TIPO_D": "A",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "61232",
+        "CODIGO_POS": "6500",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4367208.3586,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 18794,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -7.23069914716867,
+          39.4268935128801
+        ]
+      },
+      "properties": {
+        "FID": 18794,
+        "NOMBRE": "VALENCIA DE ALCANTARA",
+        "COD_DEPEND": "35406",
+        "COD_TRAMO": "055020006",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "102034",
+        "CODIGO_POS": "10500",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4372699.2484,
+        "V_DESDE": 1
+      }
+    }
+  ]
+}

@@ -422,6 +422,7 @@ def test_graph_joins_the_lines_at_their_shared_nodes(graph: Graph, network: Red)
             + 7  # entre Coto da Torre y A Grandeira
             + 15
             + 2  # quince tramos de Sanabria y dos divisiones al salir de Zamora
+            + 4  # de Cáceres a Valencia de Alcántara
             + 35  # Guadalajara a Casetas por el valle del Jalón
             + 6  # Chamartín a Guadalajara por la vía de contorno
         )
@@ -2526,6 +2527,11 @@ def _parity_cases(graph: Graph) -> dict[str, Any]:
         {"from": "puebla-de-sanabria", "to": "valladolid-campo-grande", "scenario": "", **DEFAULTS},
         {"from": "toro-av", "to": "sanabria-av", "scenario": "", **DEFAULTS},
         {"from": "sanabria-av", "to": "toro-av", "scenario": "", **DEFAULTS},
+        # La 502 llega a la estación y comparte solo el nodo de Cáceres con la 026.
+        {"from": "caceres", "to": "valencia-de-alcantara", "scenario": "", **DEFAULTS},
+        {"from": "valencia-de-alcantara", "to": "caceres", "scenario": "", **DEFAULTS},
+        {"from": "merida", "to": "san-vicente-de-alcantara", "scenario": "", **DEFAULTS},
+        {"from": "san-vicente-de-alcantara", "to": "merida", "scenario": "", **DEFAULTS},
     ]
     detours: list[dict[str, Any]] = [
         {"segment_id": URDA_CIUDAD_REAL, "scenario": ""},

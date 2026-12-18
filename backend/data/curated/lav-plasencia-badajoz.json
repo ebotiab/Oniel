@@ -109,7 +109,7 @@
     {"id": "arroyo-de-la-herrera", "name": "Arroyo de la Herrera", "kind": "bifurcacion", "rank": "secundario", "position": {"lon": -6.1883402, "lat": 39.9482663}, "description": "Aquí se incorporan a la línea, por un enlace que viene de la bifurcación El Chaparral, los trenes de Madrid que no entran en Plasencia. Desde este punto la línea es de vía doble."},
     {"id": "bif-el-palmeral", "name": "Bifurcación El Palmeral", "kind": "bifurcacion", "rank": "secundario", "position": {"lon": -6.4420814, "lat": 39.5337436}, "description": "Final del trecho de vía doble que baja de Plasencia. La entrada a Cáceres es de vía única."},
     {"id": "bif-casa-de-la-torre", "name": "Bifurcación Casa de la Torre", "kind": "bifurcacion", "rank": "secundario", "position": {"lon": -6.4284682, "lat": 39.5140587}, "description": "Aquí se une a la línea nueva el trazado antiguo de Madrid a Cáceres, que viene de Monfragüe por Mirabel y Cañaveral. Desde aquí hasta Cáceres los dos comparten la vía de siempre."},
-    {"id": "caceres", "name": "Cáceres", "kind": "estacion", "adif_code": "35400", "position": {"lon": -6.3857249, "lat": 39.4611766}, "reference_pk_km": 78.6, "description": "La estación de Cáceres. De ella sale también la línea de Valencia de Alcántara, hacia la frontera portuguesa, que no está cargada."},
+    {"id": "caceres", "name": "Cáceres", "kind": "estacion", "adif_code": "35400", "position": {"lon": -6.3857249, "lat": 39.4611766}, "reference_pk_km": 78.6, "description": "En Cáceres paran los trenes que unen Madrid y Mérida. También salen de aquí los regionales de Valencia de Alcántara por Arroyo de Malpartida y San Vicente de Alcántara."},
     {"id": "bif-la-aldihuela", "name": "Bifurcación La Aldihuela", "kind": "bifurcacion", "rank": "secundario", "position": {"lon": -6.3975224, "lat": 39.4165515}, "description": "Final de la salida de Cáceres, de vía única. Desde aquí hacia Mérida la línea vuelve a tener dos vías."},
     {"id": "bif-penas-blancas", "name": "Bifurcación Peñas Blancas", "kind": "bifurcacion", "rank": "secundario", "position": {"lon": -6.3716117, "lat": 39.074371}, "description": "Final del trecho de vía doble que viene de Cáceres."},
     {"id": "bif-granja-las-encinas", "name": "Bifurcación Granja-Las Encinas", "kind": "bifurcacion", "position": {"lon": -6.417012, "lat": 38.9439081}, "reference_pk_km": 139.3, "description": "Aquí se separan los trenes que entran en Mérida, por un enlace corto hasta Aljucén, de los que siguen hacia Badajoz sin pasar por ella."},
@@ -162,9 +162,7 @@
       "note": "Vías principales del recorrido representado, contrastadas en el mapa 3 de la Declaración sobre la Red 2026; las excepciones y los trechos inferiores a la resolución de nodos se documentan en docs/datos.md."
     }
   ],
-  "connections": [
-    {"id": "caceres-valencia-de-alcantara", "node_id": "caceres", "name": "Línea convencional Cáceres – Valencia de Alcántara", "towards": "Arroyo de Malpartida, San Vicente de Alcántara y Valencia de Alcántara", "status": "no_cargada", "sketch": [[-6.3857249, 39.4611766], [-6.4, 39.468], [-6.5345, 39.468], [-6.8, 39.4], [-7.117, 39.3816], [-7.2307, 39.4269]]}
-  ],
+  "connections": [],
   "stop_mappings": {
     "30002": {"node": "plasencia"},
     "35400": {"node": "caceres"},
