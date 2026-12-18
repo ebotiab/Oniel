@@ -406,6 +406,7 @@ export default function App() {
   else if (segment && route.simulacion)
     panel = (
       <SimulationPanel
+        network={network}
         segment={segment}
         referenceDate={referenceDate}
         operators={coverage?.operators ?? []}

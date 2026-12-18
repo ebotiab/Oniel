@@ -89,6 +89,13 @@ test('el corte del acceso ibérico de Palencia no permite volver por la misma ag
   const tramo = 'venta-de-banos-palencia:aguja-villalobon:palencia-arroyo-de-villalobon'
   for (const [inicio, fin] of [['alicante-terminal', 'santander'], ['santander', 'alicante-terminal']]) {
     expect(findRoutes(grafo, inicio, fin).length).toBeGreaterThan(0)
-    expect(findRoutes(grafo, inicio, fin, { closures: [tramo], speeds: [], links: [] })).toEqual([])
+    const sil = 'monforte-ourense:canaval:areas'
+    const rodeos = findRoutes(grafo, inicio, fin, { closures: [tramo], speeds: [], links: [] })
+    expect(rodeos[0].length_km).toBe(1571.7)
+    for (const ruta of rodeos) {
+      expect(ruta.segment_ids).toContain(sil)
+      expect(ruta.segment_ids).not.toContain(tramo)
+    }
+    expect(findRoutes(grafo, inicio, fin, { closures: [tramo, sil], speeds: [], links: [] })).toEqual([])
   }
 })

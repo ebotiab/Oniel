@@ -462,6 +462,8 @@ def test_snapshot_alternatives_add_up_with_the_counts_of_each_line(
         "enlace-quintana-raneros",
         "villabona-aviles",
         "astorga-ponferrada",
+        "ponferrada-monforte",
+        "monforte-ourense",
     ]
     coverage = _read("coverage.json")
     assert str(exported.date) == coverage["reference_date"]
@@ -580,8 +582,8 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     # La línea convencional ofrece otro camino entre Valladolid y Burgos.
     # En los ramales de Palencia el rodeo depende de la parada anterior y de la siguiente.
     # Los cuatro tramos entre Villabona y Avilés carecen de desvío.
-    # Tampoco hay otro camino para salvar los trece tramos de vía única de la 800.
-    assert (len(none), len(without)) == (227, 451)
+    # El recorrido por Monforte comunica la 800 con el eje de Zamora en Ourense.
+    assert (len(none), len(without)) == (202, 464)
     # La convencional ofrece un camino físico desde Calatayud, con el corte
     # del Jalón documentado. Los autobuses no son circulaciones por esa vía.
     jalon = [s for s in exported.segments if s.segment_id.startswith("guadalajara-casetas:")]
@@ -703,15 +705,17 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     ] * 5 + [(4, 0)] * 2
     for linea, esperados in (
         ("valladolid-burgos", [(52, 18)] + [(50, 16)] * 6 + [(5, 0)] + [(11, 0)] * 4),
-        ("venta-de-banos-palencia", [(44, 15)] + [(53, 28)] * 2),
+        ("venta-de-banos-palencia", [(44, 15)] + [(53, 26)] * 2),
         ("ramal-magaz", [(15, 0), (6, 0)]),
         ("enlace-cambiador-villamuriel", [(9, 0)] * 4),
         ("enlace-cambiador-burgos", [(16, 2)] * 4),
         ("enlace-cambiador-vilecha", [(12, 0)] * 2),
         ("enlace-cambiador-clasificacion", [(8, 0)] * 2),
-        ("enlace-quintana-raneros", [(13, 13)] * 3),
+        ("enlace-quintana-raneros", [(13, 5)] * 3),
         ("villabona-aviles", [(2, 2)] * 4),
-        ("astorga-ponferrada", [(13, 13)] * 13),
+        ("astorga-ponferrada", [(13, 5)] * 13),
+        ("ponferrada-monforte", [(8, 4)] * 15),
+        ("monforte-ourense", [(18, 12)] * 7),
     ):
         assert [
             (s.trains, s.without_alternative)
@@ -729,9 +733,9 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     gijon = {k: n for k, n in none.items() if k.startswith(f"{LEON_GIJON}:")}
     assert len(gijon) == 11 and sorted(set(gijon.values())) == [14, 16]
     assert gijon[f"{LEON_GIJON}:la-robla-av:campomanes-av"] == 14
-    # Desde Zamora a Ourense los nueve tramos conservan 22 trenes sin alternativa.
-    ourense = {k: n for k, n in none.items() if k.startswith(f"{LAV_OURENSE}:")}
-    assert len(ourense) == 9 and set(ourense.values()) == {22}
+    # La 800 y la 810 cierran el recorrido por el norte entre Castilla y Galicia.
+    ourense = [s for s in exported.segments if s.segment_id.startswith(f"{LAV_OURENSE}:")]
+    assert [(s.trains, s.without_alternative) for s in ourense] == [(30, 0)] + [(22, 0)] * 9
     # la de Palencia a Santander, entera: a Santander solo llega ella; los 13 trenes de ese día la
     # recorren de punta a punta
     santander = {k: n for k, n in none.items() if k.startswith("palencia-santander:")}
@@ -801,8 +805,8 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     (galicia,) = soto.groups
     assert (galicia.from_node_id, galicia.to_node_id, galicia.length_km) == (
         "barcelona-sants",
-        "ponferrada",
-        1045.6,
+        "vigo-urzaiz",
+        1383.4,
     )
     assert none["enlace-aljucen-la-garrovilla:aljucen:garrovilla-las-vegas"] == 16
     assert {k: n for k, n in none.items() if not k.startswith(apart)} == {
@@ -815,26 +819,10 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
         f"{CONV}:alcolea-de-cordoba:rabanales": 25,
         f"{CONV}:rabanales:cordoba": 44,
         "enlace-gobantes-bobadilla:bif-gobantes:bif-bobadilla": 6,
-        "enlace-quintana-raneros:bif-quintana:rio-bernesga": 13,
-        "enlace-quintana-raneros:rio-bernesga:bif-leon": 13,
         "villabona-aviles:villabona-de-asturias:salida-villabona": 2,
         "villabona-aviles:salida-villabona:fin-curva-villabona": 2,
         "villabona-aviles:fin-curva-villabona:nubledo": 2,
         "villabona-aviles:nubledo:aviles": 2,
-        "astorga-ponferrada:quintana-raneros:villavante": 13,
-        "astorga-ponferrada:villavante:veguellina": 13,
-        "astorga-ponferrada:veguellina:barrientos": 13,
-        "astorga-ponferrada:barrientos:nistal": 13,
-        "astorga-ponferrada:nistal:astorga": 13,
-        "astorga-ponferrada:astorga:vega-magaz": 13,
-        "astorga-ponferrada:vega-magaz:porqueros": 13,
-        "astorga-ponferrada:porqueros:branuelas": 13,
-        "astorga-ponferrada:branuelas:la-granja-de-san-vicente": 13,
-        "astorga-ponferrada:la-granja-de-san-vicente:torre-del-bierzo": 13,
-        "astorga-ponferrada:torre-del-bierzo:bembibre": 13,
-        "astorga-ponferrada:bembibre:san-miguel-de-las-duenas": 13,
-        "astorga-ponferrada:san-miguel-de-las-duenas:ponferrada": 13,
-        "enlace-quintana-raneros:bif-leon:quintana-raneros": 13,
         # Los tres tramos al sur de Gobantes son comunes a los trenes de Málaga.
         f"{LAV_MALAGA}:bif-gobantes:pb-alora": 63,
         f"{LAV_MALAGA}:pb-alora:paet-los-prados": 63,
@@ -1035,7 +1023,7 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     # físicos alternativos. El cálculo no promete un cambio de ancho en estación.
     sahagun = [s for s in exported.segments if s.segment_id.startswith("palencia-leon:")]
     assert [(s.trains, s.without_alternative) for s in sahagun] == [(8, 0)] * 14 + [(20, 0)] * 2 + [
-        (33, 27)
+        (33, 19)
     ] + [(25, 14)] * 2
     par = next(
         g for g in sahagun[0].groups if g.from_node_id == "palencia" and g.to_node_id == "leon"

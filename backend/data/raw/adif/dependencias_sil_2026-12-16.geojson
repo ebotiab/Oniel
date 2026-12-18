@@ -1,0 +1,557 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": 20926,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -6.60231723978126,
+          42.5454010084724
+        ]
+      },
+      "properties": {
+        "FID": 20926,
+        "NOMBRE": "PONFERRADA",
+        "COD_DEPEND": "20200",
+        "COD_TRAMO": "068000070",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "241152",
+        "CODIGO_POS": "24400",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4716626.1445,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19288,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -6.68611711923243,
+          42.5437643081802
+        ]
+      },
+      "properties": {
+        "FID": 19288,
+        "NOMBRE": "DEHESAS",
+        "COD_DEPEND": "20201",
+        "COD_TRAMO": "068000085",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "241152",
+        "CODIGO_POS": "24400",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4716740.7393,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19287,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -6.75114010898662,
+          42.5368607082541
+        ]
+      },
+      "properties": {
+        "FID": 19287,
+        "NOMBRE": "VILLADEPALOS (APD)",
+        "COD_DEPEND": "20203",
+        "COD_TRAMO": "068000085",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "240384",
+        "CODIGO_POS": "24565",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4716208.6943,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20928,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -6.77661235874011,
+          42.5410593853899
+        ]
+      },
+      "properties": {
+        "FID": 20928,
+        "NOMBRE": "TORAL DE LOS VADOS",
+        "COD_DEPEND": "20204",
+        "COD_TRAMO": "068000085",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "242066",
+        "CODIGO_POS": "24560",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4716768.0504,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 21351,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -6.83084760571245,
+          42.4752575181476
+        ]
+      },
+      "properties": {
+        "FID": 21351,
+        "NOMBRE": "COVAS",
+        "COD_DEPEND": "20207",
+        "COD_TRAMO": "068000105",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "320739",
+        "CODIGO_POS": "32310",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4709660.289,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19383,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -6.82957245455474,
+          42.4206746938938
+        ]
+      },
+      "properties": {
+        "FID": 19383,
+        "NOMBRE": "QUEREÑO",
+        "COD_DEPEND": "20208",
+        "COD_TRAMO": "068000105",
+        "COD_TIPO_D": "A",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "320739",
+        "CODIGO_POS": "32320",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4703593.5887,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 21349,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -6.91194986838515,
+          42.4148280592562
+        ]
+      },
+      "properties": {
+        "FID": 21349,
+        "NOMBRE": "SOBRADELO",
+        "COD_DEPEND": "20210",
+        "COD_TRAMO": "068000105",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "320179",
+        "CODIGO_POS": "32330",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4703253.6474,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20241,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -6.98508194508469,
+          42.4182345449611
+        ]
+      },
+      "properties": {
+        "FID": 20241,
+        "NOMBRE": "O BARCO DE VALDEORRAS",
+        "COD_DEPEND": "20211",
+        "COD_TRAMO": "068000105",
+        "COD_TIPO_D": "A",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "320090",
+        "CODIGO_POS": "32300",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4703912.1741,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20243,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -7.06146433589769,
+          42.4115576252749
+        ]
+      },
+      "properties": {
+        "FID": 20243,
+        "NOMBRE": "VILAMARTIN DE VALDEORRAS",
+        "COD_DEPEND": "20212",
+        "COD_TRAMO": "068000105",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "320880",
+        "CODIGO_POS": "32340",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4703468.8357,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20932,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -7.11329593582565,
+          42.3926608964959
+        ]
+      },
+      "properties": {
+        "FID": 20932,
+        "NOMBRE": "A RUA-PETIN",
+        "COD_DEPEND": "20213",
+        "COD_TRAMO": "068000105",
+        "COD_TIPO_D": "A",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "320723",
+        "CODIGO_POS": "32350",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4701575.7078,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 21361,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -7.19457219556097,
+          42.3937428695906
+        ]
+      },
+      "properties": {
+        "FID": 21361,
+        "NOMBRE": "MONTEFURADO",
+        "COD_DEPEND": "20214",
+        "COD_TRAMO": "068000120",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "270500",
+        "CODIGO_POS": "27320",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4702023.518,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 21353,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -7.22755719085711,
+          42.4454623782648
+        ]
+      },
+      "properties": {
+        "FID": 21353,
+        "NOMBRE": "SOLDON-SEQUEIROS",
+        "COD_DEPEND": "20215",
+        "COD_TRAMO": "068000120",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "270500",
+        "CODIGO_POS": "27320",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4707902.5212,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 21359,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -7.28719605059863,
+          42.4652210346261
+        ]
+      },
+      "properties": {
+        "FID": 21359,
+        "NOMBRE": "SAN CLODIO-QUIROGA",
+        "COD_DEPEND": "20216",
+        "COD_TRAMO": "068000120",
+        "COD_TIPO_D": "A",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "270522",
+        "CODIGO_POS": "27310",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4710343.4955,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 21357,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -7.34436771202323,
+          42.4833360020017
+        ]
+      },
+      "properties": {
+        "FID": 21357,
+        "NOMBRE": "FREIXEIRO",
+        "COD_DEPEND": "20217",
+        "COD_TRAMO": "068000120",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "270500",
+        "CODIGO_POS": "27320",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4712595.0024,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 21355,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -7.40008652342181,
+          42.5337353427541
+        ]
+      },
+      "properties": {
+        "FID": 21355,
+        "NOMBRE": "A POBRA DO BROLLON",
+        "COD_DEPEND": "20218",
+        "COD_TRAMO": "068000120",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "270478",
+        "CODIGO_POS": "27331",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4718429.2603,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20161,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -7.50347904359973,
+          42.529591346398
+        ]
+      },
+      "properties": {
+        "FID": 20161,
+        "NOMBRE": "MONFORTE DE LEMOS",
+        "COD_DEPEND": "20300",
+        "COD_TRAMO": "068000120",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "270312",
+        "CODIGO_POS": "27400",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4718415.9999,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19256,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -7.5876267593539,
+          42.4827021269117
+        ]
+      },
+      "properties": {
+        "FID": 19256,
+        "NOMBRE": "CANAVAL",
+        "COD_DEPEND": "22001",
+        "COD_TRAMO": "068100010",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "270594",
+        "CODIGO_POS": "27460",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4713579.5234,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19245,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -7.62917367791202,
+          42.4579264199852
+        ]
+      },
+      "properties": {
+        "FID": 19245,
+        "NOMBRE": "AREAS (APD)",
+        "COD_DEPEND": "22002",
+        "COD_TRAMO": "068100010",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "270594",
+        "CODIGO_POS": "27460",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4711013.6286,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19243,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -7.66301012122091,
+          42.4274753009772
+        ]
+      },
+      "properties": {
+        "FID": 19243,
+        "NOMBRE": "SANTO ESTEVO DO SIL",
+        "COD_DEPEND": "22003",
+        "COD_TRAMO": "068100010",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "270410",
+        "CODIGO_POS": "27438",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4707784.0811,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19244,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -7.71294806535048,
+          42.4530602901664
+        ]
+      },
+      "properties": {
+        "FID": 19244,
+        "NOMBRE": "SAN PEDRO DO SIL (APD)",
+        "COD_DEPEND": "22004",
+        "COD_TRAMO": "068100010",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "270410",
+        "CODIGO_POS": "27438",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4710853.1746,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20247,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -7.73560385922436,
+          42.4511733763215
+        ]
+      },
+      "properties": {
+        "FID": 20247,
+        "NOMBRE": "OS PEARES",
+        "COD_DEPEND": "22005",
+        "COD_TRAMO": "068100010",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "320599",
+        "CODIGO_POS": "32440",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4710747.543,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19246,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -7.80266225757373,
+          42.4010563929101
+        ]
+      },
+      "properties": {
+        "FID": 19246,
+        "NOMBRE": "BARRA DE MIÑO",
+        "COD_DEPEND": "22006",
+        "COD_TRAMO": "068100020",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "320261",
+        "CODIGO_POS": "32950",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4705491.5524,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20248,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -7.87276441096287,
+          42.3503138562747
+        ]
+      },
+      "properties": {
+        "FID": 20248,
+        "NOMBRE": "OURENSE",
+        "COD_DEPEND": "22100",
+        "COD_TRAMO": "068220070",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "320548",
+        "CODIGO_POS": "32001",
+        "COD_TITULA": "AV",
+        "UTM_Y": 4700184.7851,
+        "V_DESDE": 1
+      }
+    }
+  ]
+}

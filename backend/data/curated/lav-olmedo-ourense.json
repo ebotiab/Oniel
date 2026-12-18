@@ -254,11 +254,11 @@
       "kind": "estacion",
       "adif_code": "22100",
       "position": {
-        "lon": -7.872551,
-        "lat": 42.350692
+        "lon": -7.872567785752494,
+        "lat": 42.3506432393801
       },
       "reference_pk_km": 462.533,
-      "description": "La estación de Ourense. Aquí acaba la alta velocidad que viene de Madrid por Zamora y empieza la de Santiago de Compostela, por la que siguen los trenes de A Coruña y de Vigo. Salen también las líneas convencionales a Vigo y a Monforte de Lemos y Lugo, que todavía no están cargadas."
+      "description": "En Ourense termina la línea de alta velocidad de Zamora y empieza la de Santiago de Compostela, por la que siguen los trenes de A Coruña y de Vigo. Hacia el este, la línea convencional remonta el Miño hasta Os Peares y continúa por el Sil hacia Monforte de Lemos."
     }
   ],
   "attribute_sections": [
@@ -452,23 +452,6 @@
         [
           -8.7146089,
           42.2392656
-        ]
-      ]
-    },
-    {
-      "id": "conv-ourense-monforte",
-      "node_id": "ourense",
-      "name": "Línea convencional Ourense – Monforte de Lemos",
-      "towards": "Monforte de Lemos y Lugo",
-      "status": "no_cargada",
-      "sketch": [
-        [
-          -7.872551,
-          42.350692
-        ],
-        [
-          -7.503589,
-          42.529682
         ]
       ]
     }

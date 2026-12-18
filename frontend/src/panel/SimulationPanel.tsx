@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react'
 
 import { ApiError, simulateClosure } from '../data/api'
 import { useApiStatus } from '../data/useApiStatus'
-import type { ClosureResult, ClosureStatus, InterruptionOut, Operator, RouteLeg, SegmentOut } from '../data/types'
+import type { ClosureAlternative, ClosureResult, NetworkOut, ClosureStatus, InterruptionOut, Operator, RouteLeg, SegmentOut } from '../data/types'
 import { TimetableNotice } from './TimetableNotice'
 import { formatDateLong, mainSourceLabel } from '../app/annotations'
 import type { Franja } from '../app/meta'
@@ -13,6 +13,7 @@ import { STATUS } from './labels'
 import { Termino } from './Termino'
 
 interface Props {
+  network: NetworkOut
   segment: SegmentOut
   operators: Operator[]
   referenceDate: string | null
@@ -39,6 +40,26 @@ const legName = (leg: RouteLeg) => (leg.line_id ? lowerFirst(leg.line_name) : 'u
 
 const ORDER: ClosureStatus[] = ['afectado_publicado', 'afectado_estimado', 'indeterminado', 'no_afectado']
 
+// Dos desvíos pueden medir lo mismo y pasar por distintas entradas de León.
+function porCambiadores(network: NetworkOut, alternativa: ClosureAlternative, todas: ClosureAlternative[]): string {
+  if (!alternativa.segment_ids?.length || !todas.some((otra) =>
+    otra !== alternativa && otra.from_node_id === alternativa.from_node_id &&
+    otra.to_node_id === alternativa.to_node_id && otra.length_km === alternativa.length_km
+  )) return ''
+  const tramos = new Map(network.segments.map((s) => [s.id, s]))
+  const nodos = new Map(network.nodes.filter((n) => n.kind === 'cambiador').map((n) => [n.id, n.name]))
+  const nombres = new Set<string>()
+  for (const id of alternativa.segment_ids) {
+    const tramo = tramos.get(id)
+    if (!tramo) continue
+    for (const extremo of [tramo.from_node_id, tramo.to_node_id]) {
+      const nombre = nodos.get(extremo)
+      if (nombre) nombres.add('el ' + lowerFirst(nombre))
+    }
+  }
+  return nombres.size ? '. Pasa por ' + joinList([...nombres]) : ''
+}
+
 export function SimulationPanel(props: Props) {
   const journey = props.segment.station_closure
   if (journey) return (
@@ -50,7 +71,7 @@ export function SimulationPanel(props: Props) {
   return <TimedSimulation {...props} />
 }
 
-function TimedSimulation({ segment, operators, referenceDate, feedStart, feedEnd, interruptions, scenario, franja, onFranja, result, onResult, onBack }: Props) {
+function TimedSimulation({ network, segment, operators, referenceDate, feedStart, feedEnd, interruptions, scenario, franja, onFranja, result, onResult, onBack }: Props) {
   const [date, setDateState] = useState(() => result?.request.date ?? franja?.date ?? referenceDate ?? todayIso())
   const [start, setStartState] = useState(result?.request.start.slice(0, 5) ?? franja?.start ?? '08:00')
   const [end, setEndState] = useState(result?.request.end.slice(0, 5) ?? franja?.end ?? '09:00')
@@ -181,13 +202,14 @@ function TimedSimulation({ segment, operators, referenceDate, feedStart, feedEnd
             <aside className="alternativa" aria-label="Recorrido alternativo" data-testid="sim-alternativa">
               <p className="sobre">Recorrido alternativo cargado en Oniel</p>
               {result.alternatives.map((a) => (
-                <p key={`${a.from_node_id}>${a.to_node_id}>${(a.line_ids ?? [a.line_id]).join('+')}>${a.length_km}`} className="texto">
+                <p key={`${a.from_node_id}>${a.to_node_id}>${(a.segment_ids?.length ? a.segment_ids : a.line_ids ?? [a.line_id]).join('+')}>${a.length_km}`} className="texto">
                   Entre <strong>{a.from_name}</strong> y <strong>{a.to_name}</strong>{' '}
                   {a.legs && a.legs.length > 1
                     ? `existe otro recorrido que encadena ${a.legs.length} ${a.legs.every((leg) => leg.line_id) ? 'líneas' : 'trechos'}: ${joinList(a.legs.map((leg) => `${legName(leg)} hasta ${leg.to_name}`))}`
                     : a.legs?.[0] && !a.legs[0].line_id
                       ? 'el escenario añade un enlace esbozado'
                       : `existe otra línea: ${lowerFirst(a.line_name)}${a.via.length ? `, por ${a.via.join(', ')}` : ''}`}
+                  {porCambiadores(network, a, result.alternatives)}
                   . Son {formatLength(a.length_km)} frente a {formatLength(a.closed_line_length_km)} por la línea cerrada
                   {a.single_track_km > 0 && (
                     <>

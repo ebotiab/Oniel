@@ -159,12 +159,11 @@ def test_nodes_stations_and_what_hangs_from_them(line: BuiltNetwork) -> None:
     }
     assert all(n.offset_m < 250 for n in line.nodes)
     # lo que sale de la línea y no está cargado: el enlace de Salamanca, las líneas convencionales
-    # de Zamora y las dos convencionales que siguen desde Ourense; la de Santiago ya está cargada
+    # de Zamora y la de Vigo. En Ourense ya figuran las líneas hacia Santiago y Monforte.
     assert {c.id: c.node_id for c in line.spec.connections} == {
         "conv-zamora-medina-del-campo": "zamora",
         "conv-zamora-ourense": "zamora",
         "conv-ourense-vigo": "ourense",
-        "conv-ourense-monforte": "ourense",
     }
 
 
