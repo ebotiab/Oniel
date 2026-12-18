@@ -264,6 +264,7 @@ async def test_a_new_file_keeps_the_previous_dataset(
         + 33
         + 77
         + 293
+        + 6  # regionales por O Carballiño
         + 168  # 145 regionales, 13 Alvia y 10 AVE al incorporar Cádiz
         + 114
         + 115
@@ -305,6 +306,7 @@ async def test_a_new_file_keeps_the_previous_dataset(
         + 33
         + 77
         + 293
+        + 6  # regionales por O Carballiño
         + 168  # 145 regionales, 13 Alvia y 10 AVE al incorporar Cádiz
         + 114
         + 115
@@ -361,8 +363,9 @@ async def test_a_new_file_keeps_the_previous_dataset(
     passes += 20 * 10  # la 804, tras invertir en Betanzos-Infesta
     passes += 4 * 13 + 49 * 2  # hasta Guillarei o entre Redondela y Guixar
     passes += 66 * 5 + 6 * 2 + 49 * 7  # incluye la aguja compartida de Redondela
+    passes += 4 * 3 + 2 * 7  # regionales por O Carballiño, dos de ellos hasta Santiago
     passes += 40 + 40  # los dos tramos propios de Haro
-    passes += 854 + 288  # Ourense–Santiago, incluido el tramo común hasta la aguja de Conxo
+    passes += 854 + 288 + 6 + 2 * 2  # accesos de Ourense y Santiago compartidos con la 822
     passes += 2  # los dos pasos de la 842 acreditados el 17 de noviembre
     passes += 3452 + 248  # la de A Coruña a Vigo, sin contar por la directa los trenes de Portela
     passes += 1463 + 839  # la de Sevilla a Cádiz
@@ -813,6 +816,7 @@ async def test_importing_the_same_file_again_duplicates_nothing(
         + 33
         + 77
         + 293
+        + 6  # regionales por O Carballiño
         + 168  # 145 regionales, 13 Alvia y 10 AVE al incorporar Cádiz
         + 114
         + 115
@@ -850,6 +854,7 @@ async def test_importing_the_same_file_again_duplicates_nothing(
         + 33
         + 77
         + 293
+        + 6  # regionales por O Carballiño
         + 168  # 145 regionales, 13 Alvia y 10 AVE al incorporar Cádiz
         + 114
         + 115
@@ -926,6 +931,7 @@ async def test_import_all_takes_several_files_and_drops_undeclared_datasets(
         + 33
         + 77
         + 293
+        + 6  # regionales por O Carballiño
         + 168  # 145 regionales, 13 Alvia y 10 AVE al incorporar Cádiz
         + 114
         + 115
@@ -962,6 +968,7 @@ async def test_import_all_takes_several_files_and_drops_undeclared_datasets(
         + 33
         + 77
         + 293
+        + 6  # regionales por O Carballiño
         + 168  # 145 regionales, 13 Alvia y 10 AVE al incorporar Cádiz
         + 114
         + 115
@@ -1038,6 +1045,7 @@ async def test_import_all_takes_several_files_and_drops_undeclared_datasets(
         + 33
         + 77
         + 293
+        + 6  # regionales por O Carballiño
         + 168  # 145 regionales, 13 Alvia y 10 AVE al incorporar Cádiz
         + 114
         + 115
