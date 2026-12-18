@@ -4088,5 +4088,21 @@
     "sha256_descarga": "0079a8b775fc27a6ef2bc00f463f1928b42bc757fe3ac8b539ef30c3d45e2b92",
     "sha256": "6a267b65a6f78ef8fba125da8539969908d434344a86d8052884a2395113fa92",
     "archivo": "originales/osm-trubia_2026-12-18.json.gz"
+  },
+  "renfe-md-antequera-algeciras-2026-03": {
+    "autor": "Renfe",
+    "uso": "Renfe organiza todos los viajes de Media Distancia entre Algeciras y Antequera AV por carretera desde el 16 de marzo. Hay seis servicios rápidos y cuatro con paradas intermedias. Los diez números del plan se cotejan por viaje, incluidas las variantes de fin de año. No se trasladan al mapa como trenes.",
+    "origen": "https://grupo.renfe.com/es/es/sala-de-prensa/noticias/2026/03/renfe-ajusta-horarios-md-algeciras-antequera",
+    "consulta": "2026-12-18T12:17:45+01:00",
+    "sha256": "a346b47327922b6a2283bd5028534b1920b2f113b35f3ebe4f3c4599ab9e0927",
+    "licencia": "Solo consulta. No se redistribuye el documento."
+  },
+  "renfe-madrid-algeciras-2026-04": {
+    "autor": "Renfe",
+    "uso": "Renfe mantiene el viaje combinado en ambos sentidos hasta el fin de los trabajos. Para Algeciras y San Roque el cambio entre AVE y autobús se hace en Málaga. Para Ronda se hace en Antequera-Santa Ana. Las horas de salida de Madrid y Algeciras coinciden con las ofertas 09366 y 09331. Se conservan los AVE 02082 y 02193 con su calendario y todas sus paradas. No se interpreta como un tren directo la parte del billete hasta Algeciras.",
+    "origen": "https://grupo.renfe.com/es/es/sala-de-prensa/noticias/2026/04/servicio-alternativo-transporte-madrid-algeciras",
+    "consulta": "2026-12-18T12:18:03+01:00",
+    "sha256": "d717811b810e61e8060dac79054b9140369d58a783e6d740476dd5fa16c95681",
+    "licencia": "Solo consulta. No se redistribuye el documento."
   }
 }

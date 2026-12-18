@@ -9,6 +9,7 @@ from dataclasses import dataclass, field, replace
 from datetime import date
 from pathlib import Path
 
+from algeciras import contrastar as contrastar_algeciras
 from castelldefels import ajustar, descontar
 from el_chorro import C2
 from el_chorro import contrastar as contrastar_chorro
@@ -397,6 +398,7 @@ def patterns(downloads: Path | None = None):
     for source, (raw, stations, issues) in ficheros.items():
         grouped = contrastar_jaen(raw, issues) if source == "renfe" else combine(raw, issues)
         if source == "renfe":
+            grouped = contrastar_algeciras(grouped, issues)
             grouped = contrastar_chorro(grouped, issues)
             check_zafra(grouped)
             grouped = corregir(grouped, ficheros["rodalies"][0], issues)

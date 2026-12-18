@@ -12,3 +12,7 @@ plan	eje	ámbito	de	a	referencia	servicio
 22308 22200	810-mino	MD	22200	aguja-824	miño	Regionales del Miño, transbordo entre Guillarei y Vigo. Desde la aguja de la 824 en Redondela circulan los de Pontevedra.
 22308 22403	816	MD	A2220	A2240	celta-dic horario-celta-dic	Enlace del Celta de Vigo a Tui
 22308 22403	814	MD	A2240	22403	celta-dic horario-celta-dic	Celta desde la aguja hasta la frontera internacional del Miño
+02030 02003 54400 55007 55020	420	MD	54400	55020	renfe-md-antequera-algeciras-2026-03	Servicio de Media Distancia desde Bobadilla hasta Algeciras
+02030 02003 54400 55007 55020	468	MD	02030	02003	renfe-md-antequera-algeciras-2026-03	Acceso en ancho ibérico entre las dos estaciones de Antequera
+02003 55007 55018 55020	420	AV	54400	55020	renfe-madrid-algeciras-2026-04	Alvia desde Bobadilla hasta Algeciras
+02003 55007 55018 55020	428	AV	02003	54400	renfe-madrid-algeciras-2026-04	Enlace habitual entre Antequera-Santa Ana y Bobadilla. Los AVE a Málaga no usan el cambiador.
