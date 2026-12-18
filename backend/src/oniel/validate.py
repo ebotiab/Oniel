@@ -476,7 +476,7 @@ def validate_turns(spec_paths: Sequence[Path | ValidationLine], data_dir: Path) 
             declared = n.details["track_groups"]
             if (
                 n.shared
-                or n.kind != "estacion"
+                or n.kind not in ("estacion", "bifurcacion")
                 or not isinstance(declared, dict)
                 or any(
                     not isinstance(g, str)
@@ -510,14 +510,14 @@ def validate_turns(spec_paths: Sequence[Path | ValidationLine], data_dir: Path) 
         if any(s not in incident for pair in pairs for s in pair):
             group_errors.append(f"{node_id}: un tramo de la inversión no llega a la estación")
     for node_id, assignment in groups.items():
-        # La excepción por tramo solo es válida si ese tramo llega a la estación.
+        # La excepción por tramo solo es válida si ese tramo llega al nodo.
         # Sigue haciendo falta la asignación general de cada una de las líneas.
         incident = {
             edge.id for edge, _ in segments if node_id in (edge.from_node_id, edge.to_node_id)
         }
         if set(assignment) - incident != serving[node_id]:
             group_errors.append(
-                f"{node_id}: los grupos de vías no coinciden con las líneas de la estación"
+                f"{node_id}: los grupos de vías no coinciden con las líneas del nodo"
             )
     turns, problems = turn_sides(segments, stations, reach)
     for node_id in reversals.keys() - stations:

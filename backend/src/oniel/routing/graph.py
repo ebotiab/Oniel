@@ -65,6 +65,8 @@ class Edge:
     #: Velocidad habitual; la máxima si no hay habitual; nula si no se conoce ninguna.
     speed_kmh: float | None
     tracks: int | None
+    #: En una vía mixta, el grupo de vías por el que se ha entrado. Solo en el recorrido.
+    arrival_group: str = ""
 
     def other(self, node_id: str) -> str:
         return self.b if node_id == self.a else self.a
@@ -445,6 +447,25 @@ class ClosureDetours(BaseModel):
 _Step = tuple[Edge, str]
 
 
+def _arrival(graph: Graph, at: str, previous: Edge | None, edge: Edge) -> Edge:
+    """En una vía de tres carriles se conserva el ancho hasta el otro extremo.
+
+    Solo enlaza las asignaciones explícitas del mismo tramo en sus dos extremos.
+    Los grupos que se declaran en una sola estación siguen siendo locales.
+    """
+    if previous is None or not previous.line_id:
+        return edge
+    groups = graph.nodes[at].track_groups
+    if not groups or " " not in (shared := groups.get(edge.id, "")):
+        return edge
+    other = graph.nodes[edge.other(at)].track_groups.get(edge.id, "")
+    if set(shared.split()) != set(other.split()):
+        return edge
+    before = previous.arrival_group or groups.get(previous.id, groups.get(previous.line_id, ""))
+    selected = " ".join(k for k in shared.split() if k in before.split())
+    return replace(edge, arrival_group=selected) if selected != shared else edge
+
+
 def _link_turn(
     graph: Graph, node_id: str, previous: Edge, edge: Edge
 ) -> Literal["blocked", "reversal"] | None:
@@ -455,7 +476,9 @@ def _link_turn(
         # Un acceso puede servir a dos grupos sin conectar los otros dos brazos.
         # En Delicias solo el lado de Casetas tiene acceso al cambiador.
         # En Tardienta solo un lado de la 070 es de ancho mixto.
-        before_group = groups.get(previous.id, groups.get(previous.line_id, ""))
+        before_group = previous.arrival_group or groups.get(
+            previous.id, groups.get(previous.line_id, "")
+        )
         after_group = groups.get(edge.id, groups.get(edge.line_id, ""))
         if before_group != after_group and set(before_group.split()).isdisjoint(
             after_group.split()
@@ -526,12 +549,14 @@ def _excursion(
     línea tampoco para invertir la marcha.
     """
     side = graph.turns[node_id][previous.id]
-    queue: list[tuple[float, tuple[str, ...], str]] = [(0.0, (), node_id)]
-    settled: set[tuple[str, str | None]] = set()
+    queue: list[tuple[float, tuple[str, ...], str, str]] = [(0.0, (), node_id, "")]
+    settled: set[tuple[str, str | None, str]] = set()
     while queue:
-        length, ids, at = heapq.heappop(queue)
+        length, ids, at, group = heapq.heappop(queue)
         last = graph.edge(ids[-1]) if ids else None
-        state = (at, last.id if last is not None else None)
+        if group and last is not None:
+            last = replace(last, arrival_group=group)
+        state = (at, last.id if last is not None else None, group)
         if state in settled:
             continue
         settled.add(state)
@@ -541,6 +566,7 @@ def _excursion(
             for edge_id in ids:
                 taken = graph.edge(edge_id)
                 assert taken is not None
+                taken = _arrival(graph, here, out[-1][0] if out else previous, taken)
                 here = taken.other(here)
                 out.append((taken, here))
             back = [(edge, edge.other(node)) for edge, node in reversed(out)]
@@ -562,7 +588,11 @@ def _excursion(
             ):
                 continue
             if node_ok(edge.other(at)):
-                heapq.heappush(queue, (length + edge.length_km, (*ids, edge.id), edge.other(at)))
+                taken = _arrival(graph, at, last or previous, edge)
+                heapq.heappush(
+                    queue,
+                    (length + edge.length_km, (*ids, edge.id), edge.other(at), taken.arrival_group),
+                )
     return None
 
 
@@ -632,12 +662,13 @@ def _walk(
     ) -> tuple[str, list[_Step], int] | None:
         steps: list[_Step] = []
         changes = 0
-        while edge is not incoming and edge_ok(edge):
+        while (incoming is None or edge.id != incoming.id) and edge_ok(edge):
             if incoming is not None and _link_turn(graph, at, incoming, edge) == "blocked":
                 return None
             nxt = edge.other(at)
             if nxt == start or not (is_goal(nxt) or may_pass(nxt)):
                 return None
+            edge = _arrival(graph, at, incoming, edge)
             added: list[_Step] = [(edge, nxt)]
             if incoming is not None and _must_reverse(graph, at, incoming, edge):
                 out = reversal(at, incoming)
@@ -657,7 +688,7 @@ def _walk(
             if len(neighbors) != 2:
                 return None
             at, incoming = nxt, edge
-            edge = neighbors[1] if neighbors[0] is incoming else neighbors[0]
+            edge = neighbors[1] if neighbors[0].id == incoming.id else neighbors[0]
         return None
 
     # Para comparar dos nodos tenemos una cota inferior sin restricciones.
@@ -1138,15 +1169,19 @@ def _shortest_walk(
     """
     #: Longitud más lo que queda como mínimo, tramos recorridos (la lista es única), longitud,
     #: cambios de línea hechos (solo se cuentan si hay tope) y el nodo al que se ha llegado.
-    queue: list[tuple[float, tuple[str, ...], float, int, str]] = [(0.0, (), 0.0, 0, start)]
-    settled: set[tuple[str, str | None, int]] = set()
+    queue: list[tuple[float, tuple[str, ...], float, int, str, str]] = [
+        (0.0, (), 0.0, 0, start, "")
+    ]
+    settled: set[tuple[str, str | None, int, str]] = set()
     best: tuple[float, tuple[str, ...]] | None = None
     while queue:
-        reach, ids, length, changes, node_id = heapq.heappop(queue)
+        reach, ids, length, changes, node_id, group = heapq.heappop(queue)
         if best is not None and reach > best[0] + _TIE_KM:
             break
         previous = graph.edge(ids[-1]) if ids else None
-        state = (node_id, previous.id if previous is not None else None, changes)
+        if previous is not None and group:
+            previous = replace(previous, arrival_group=group)
+        state = (node_id, previous.id if previous is not None else None, changes, group)
         if state in settled:
             continue
         settled.add(state)
@@ -1164,7 +1199,7 @@ def _shortest_walk(
                 ):
                     continue
                 if _must_reverse(graph, node_id, previous, edge):
-                    key = ("excursion", node_id, previous.id)
+                    key = ("excursion", node_id, previous.id, group)
                     if key not in graph._memo:
                         graph._memo[key] = _excursion(
                             graph, node_id, previous, lambda e: True, lambda n: True
@@ -1193,7 +1228,10 @@ def _shortest_walk(
             if max_changes is not None and total > max_changes:
                 continue
             nxt = added[-1][1]
-            heapq.heappush(queue, (km + lower[nxt], (*ids, *more), km, total, nxt))
+            arrival = _arrival(graph, node_id, previous, edge)
+            heapq.heappush(
+                queue, (km + lower[nxt], (*ids, *more), km, total, nxt, arrival.arrival_group)
+            )
     if best is None:
         return None
     steps: list[_Step] = []
@@ -1425,11 +1463,14 @@ class _DetourCount:
 class _DetourCodes:
     def __init__(self, graph: Graph):
         self.steps = [(e, n) for e in graph.edges for n in (e.a, e.b)]
-        self.symbols = {step: chr(i) for i, step in enumerate(self.steps)}
+        # El ancho de llegada decide qué salida tomar. El mismo tramo recorrido
+        # en el mismo sentido conserva su código con cualquiera de los dos anchos.
+        self.symbols = {(edge.id, nxt): chr(i) for i, (edge, nxt) in enumerate(self.steps)}
         spans = _bypass_spans(graph)
         self.starts: dict[str, list[tuple[str, str]]] = {}
         tags: dict[str, str] = {}
-        for (edge, nxt), symbol in self.symbols.items():
+        for index, (edge, nxt) in enumerate(self.steps):
+            symbol = chr(index)
             for parent, far, tag in spans.get(edge.other(nxt), ()):
                 if graph.line_key(edge) == parent:
                     token = tags.setdefault(tag, chr(len(self.steps) + len(tags)))
@@ -1546,7 +1587,7 @@ def _count_detours(
         outgoing: list[_Option] = []
         for nxt, steps, _, length, _ in continuations(node, previous):
             target = -1 if is_goal(nxt) else passages.index[nxt, steps[-1][0]]
-            chunk = "".join(codes.symbols[s] for s in steps)
+            chunk = "".join(codes.symbols[edge.id, end] for edge, end in steps)
             marks = [i for i, c in enumerate(chunk) if c in codes.starts]
             outgoing.append((target, chunk, length, marks))
         paths.append(outgoing)

@@ -473,6 +473,7 @@ def test_snapshot_alternatives_add_up_with_the_counts_of_each_line(
         "faxil-san-amaro",
         "arcade-redondela",
         "conv-ourense-santiago",
+        "medina-zamora-sanabria",
     ]
     coverage = _read("coverage.json")
     assert str(exported.date) == coverage["reference_date"]
@@ -597,7 +598,9 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     # Cesantes une el eje con el Miño. El acceso común a Redondela se cuenta una vez.
     # Tres tramos hasta O Carballiño sin desvío para los cuatro regionales cortos.
     # La línea del interior da una alternativa más entre Coto da Torre y A Grandeira.
-    assert (len(none), len(without)) == (200, 515)
+    # Los dos regionales de Puebla recorren quince tramos propios y uno de ancho mixto.
+    # Solo en ese último comparten vía con trenes que sí disponen de desvío.
+    assert (len(none), len(without)) == (215, 531)
     # La convencional ofrece un camino físico desde Calatayud, con el corte
     # del Jalón documentado. Los autobuses no son circulaciones por esa vía.
     jalon = [s for s in exported.segments if s.segment_id.startswith("guadalajara-casetas:")]
@@ -733,6 +736,7 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
         ("monforte-ourense", [(18, 7)] * 7),
         (LAV_SANTIAGO, [(51, 5), (45, 0), (47, 1), (45, 1)]),
         ("conv-ourense-santiago", [(6, 4)] * 3 + [(2, 0)] * 4),
+        ("medina-zamora-sanabria", [(2, 2)] * 15),
         ("monforte-lugo-coruna", [(12, 6)] * 8 + [(4, 0)] * 11 + [(14, 10)] * 10),
         ("betanzos-ferrol", [(10, 10)] * 10),
         ("ourense-vigo-guixar", [(4, 1)] * 13 + [(0, 0)] * 5 + [(15, 15)] * 3),
@@ -760,7 +764,9 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     assert gijon[f"{LEON_GIJON}:la-robla-av:campomanes-av"] == 14
     # La 800 y la 810 cierran el recorrido por el norte entre Castilla y Galicia.
     ourense = [s for s in exported.segments if s.segment_id.startswith(f"{LAV_OURENSE}:")]
-    assert [(s.trains, s.without_alternative) for s in ourense] == [(30, 0)] + [(22, 0)] * 9
+    assert [(s.trains, s.without_alternative) for s in ourense] == [(30, 0), (22, 0), (24, 2)] + [
+        (22, 0)
+    ] * 9
     # la de Palencia a Santander, entera: a Santander solo llega ella; los 13 trenes de ese día la
     # recorren de punta a punta
     santander = {k: n for k, n in none.items() if k.startswith("palencia-santander:")}
@@ -788,6 +794,7 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     )
     apart = (
         f"{LAV_LEON}:",
+        "medina-zamora-sanabria:",
         f"{LAV_OURENSE}:",
         f"{LAV_BURGOS}:",
         f"{LEON_GIJON}:",
@@ -873,7 +880,8 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     assert len(convencional) == 26  # las dos partes de Ávila–Arévalo se consultan entre estaciones
     assert [(s.trains, s.without_alternative) for s in convencional[-6:]] == [
         (19, 0),
-        *([(70, 51)] * 5),
+        # Con el recorrido hasta Puebla, los dos regionales tienen un rodeo por Campillo.
+        *([(70, 49)] * 5),
     ]
     # De Chamartín a Pinar los doce pueden pasar por el Pasillo Verde.
     # Trece pueden desviarse, incluidos seis por Magaz con la inversión de Palencia.

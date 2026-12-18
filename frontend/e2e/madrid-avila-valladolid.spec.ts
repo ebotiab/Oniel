@@ -34,7 +34,9 @@ test.describe('Línea convencional de Madrid a Valladolid por Ávila', () => {
     expect(lineasDe(CHAMARTIN)).toContain(LAV)
     expect(lineasDe(VALLADOLID)).toContain(LINEA)
     expect(lineasDe('avila')).toEqual([LINEA])
-    expect(lineasDe('medina-del-campo').sort()).toEqual([LINEA, 'medina-del-campo-salamanca'].sort())
+    expect(lineasDe('medina-del-campo').sort()).toEqual([
+      LINEA, 'medina-del-campo-salamanca', 'medina-zamora-sanabria',
+    ].sort())
   })
 
   test('es de vía doble y ancho ibérico en toda su longitud', () => {

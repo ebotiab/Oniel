@@ -928,52 +928,92 @@
     "31002": {
       "exits": [
         "medina-del-campo"
-      ]
+      ],
+      "via": {
+        "line": "medina-zamora-sanabria",
+        "node": "medina-del-campo"
+      }
     },
     "31006": {
       "exits": [
         "medina-del-campo"
-      ]
+      ],
+      "via": {
+        "line": "medina-zamora-sanabria",
+        "node": "medina-del-campo"
+      }
     },
     "30200": {
       "exits": [
         "medina-del-campo"
-      ]
+      ],
+      "via": {
+        "line": "medina-zamora-sanabria",
+        "node": "medina-del-campo"
+      }
     },
     "31104": {
       "exits": [
         "medina-del-campo"
-      ]
+      ],
+      "via": {
+        "line": "medina-zamora-sanabria",
+        "node": "medina-del-campo"
+      }
     },
     "31106": {
       "exits": [
         "medina-del-campo"
-      ]
+      ],
+      "via": {
+        "line": "medina-zamora-sanabria",
+        "node": "medina-del-campo"
+      }
     },
     "31107": {
       "exits": [
         "medina-del-campo"
-      ]
+      ],
+      "via": {
+        "line": "medina-zamora-sanabria",
+        "node": "medina-del-campo"
+      }
     },
     "31108": {
       "exits": [
         "medina-del-campo"
-      ]
+      ],
+      "via": {
+        "line": "medina-zamora-sanabria",
+        "node": "medina-del-campo"
+      }
     },
     "31109": {
       "exits": [
         "medina-del-campo"
-      ]
+      ],
+      "via": {
+        "line": "medina-zamora-sanabria",
+        "node": "medina-del-campo"
+      }
     },
     "31112": {
       "exits": [
         "medina-del-campo"
-      ]
+      ],
+      "via": {
+        "line": "medina-zamora-sanabria",
+        "node": "medina-del-campo"
+      }
     },
     "31200": {
       "exits": [
         "medina-del-campo"
-      ]
+      ],
+      "via": {
+        "line": "medina-zamora-sanabria",
+        "node": "medina-del-campo"
+      }
     },
     "10610": {
       "exits": [

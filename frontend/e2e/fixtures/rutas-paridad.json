@@ -19175,6 +19175,76 @@
           "from_name": "Valladolid-Campo Grande",
           "to_node_id": "zamora",
           "to_name": "Zamora",
+          "length_km": 131.8,
+          "time_min": 55,
+          "single_track_km": 89.4,
+          "line_ids": [
+            "madrid-avila-valladolid",
+            "medina-zamora-sanabria"
+          ],
+          "legs": [
+            {
+              "line_id": "madrid-avila-valladolid",
+              "line_name": "Línea convencional Madrid – Ávila – Medina del Campo – Valladolid",
+              "from_node_id": "valladolid-campo-grande",
+              "from_name": "Valladolid-Campo Grande",
+              "to_node_id": "medina-del-campo",
+              "to_name": "Medina del Campo",
+              "length_km": 42.4,
+              "time_min": 16,
+              "single_track_km": 0.0
+            },
+            {
+              "line_id": "medina-zamora-sanabria",
+              "line_name": "Línea convencional Medina del Campo – Zamora – Puebla de Sanabria",
+              "from_node_id": "medina-del-campo",
+              "from_name": "Medina del Campo",
+              "to_node_id": "zamora",
+              "to_name": "Zamora",
+              "length_km": 89.4,
+              "time_min": 39,
+              "single_track_km": 89.4
+            }
+          ],
+          "via": [
+            "Medina del Campo",
+            "Nava del Rey",
+            "Toro"
+          ],
+          "node_ids": [
+            "valladolid-campo-grande",
+            "viana",
+            "valdestillas",
+            "matapozuelos",
+            "pozaldez",
+            "medina-del-campo",
+            "fin-catenaria-medina-zamora",
+            "nava-del-rey",
+            "castronuno",
+            "toro",
+            "monte-la-reina",
+            "zamora"
+          ],
+          "segment_ids": [
+            "madrid-avila-valladolid:viana:valladolid-campo-grande",
+            "madrid-avila-valladolid:valdestillas:viana",
+            "madrid-avila-valladolid:matapozuelos:valdestillas",
+            "madrid-avila-valladolid:pozaldez:matapozuelos",
+            "madrid-avila-valladolid:medina-del-campo:pozaldez",
+            "medina-zamora-sanabria:medina-del-campo:fin-catenaria-medina-zamora",
+            "medina-zamora-sanabria:fin-catenaria-medina-zamora:nava-del-rey",
+            "medina-zamora-sanabria:nava-del-rey:castronuno",
+            "medina-zamora-sanabria:castronuno:toro",
+            "medina-zamora-sanabria:toro:monte-la-reina",
+            "medina-zamora-sanabria:monte-la-reina:zamora"
+          ],
+          "reverse_node_ids": []
+        },
+        {
+          "from_node_id": "valladolid-campo-grande",
+          "from_name": "Valladolid-Campo Grande",
+          "to_node_id": "zamora",
+          "to_name": "Zamora",
           "length_km": 140.1,
           "time_min": 42,
           "single_track_km": 87.3,
@@ -20406,6 +20476,378 @@
             "betanzos-ferrol:barallobre:perlio",
             "betanzos-ferrol:perlio:neda",
             "betanzos-ferrol:neda:ferrol"
+          ],
+          "reverse_node_ids": []
+        }
+      ]
+    },
+    {
+      "from": "valladolid-campo-grande",
+      "to": "puebla-de-sanabria",
+      "scenario": "",
+      "max_changes": null,
+      "max_ratio": 2.0,
+      "expected": [
+        {
+          "from_node_id": "valladolid-campo-grande",
+          "from_name": "Valladolid-Campo Grande",
+          "to_node_id": "puebla-de-sanabria",
+          "to_name": "Puebla de Sanabria",
+          "length_km": 238.2,
+          "time_min": null,
+          "single_track_km": 195.8,
+          "line_ids": [
+            "madrid-avila-valladolid",
+            "medina-zamora-sanabria",
+            "lav-olmedo-ourense"
+          ],
+          "legs": [
+            {
+              "line_id": "madrid-avila-valladolid",
+              "line_name": "Línea convencional Madrid – Ávila – Medina del Campo – Valladolid",
+              "from_node_id": "valladolid-campo-grande",
+              "from_name": "Valladolid-Campo Grande",
+              "to_node_id": "medina-del-campo",
+              "to_name": "Medina del Campo",
+              "length_km": 42.4,
+              "time_min": 16,
+              "single_track_km": 0.0
+            },
+            {
+              "line_id": "medina-zamora-sanabria",
+              "line_name": "Línea convencional Medina del Campo – Zamora – Puebla de Sanabria",
+              "from_node_id": "medina-del-campo",
+              "from_name": "Medina del Campo",
+              "to_node_id": "aguja-zamora",
+              "to_name": "Aguja de Zamora",
+              "length_km": 89.9,
+              "time_min": null,
+              "single_track_km": 89.9
+            },
+            {
+              "line_id": "lav-olmedo-ourense",
+              "line_name": "Línea de alta velocidad Olmedo – Zamora – Ourense",
+              "from_node_id": "aguja-zamora",
+              "from_name": "Aguja de Zamora",
+              "to_node_id": "bif-valorio",
+              "to_name": "Bifurcación Valorio",
+              "length_km": 2.4,
+              "time_min": 1,
+              "single_track_km": 2.4
+            },
+            {
+              "line_id": "medina-zamora-sanabria",
+              "line_name": "Línea convencional Medina del Campo – Zamora – Puebla de Sanabria",
+              "from_node_id": "bif-valorio",
+              "from_name": "Bifurcación Valorio",
+              "to_node_id": "puebla-de-sanabria",
+              "to_name": "Puebla de Sanabria",
+              "length_km": 103.5,
+              "time_min": 43,
+              "single_track_km": 103.5
+            }
+          ],
+          "via": [
+            "Medina del Campo",
+            "Nava del Rey",
+            "Toro",
+            "Zamora",
+            "Carbajales de Alba",
+            "Ferreruela de Tábara",
+            "Abejera",
+            "Sarracín de Aliste",
+            "Cabañas de Aliste",
+            "Linarejos-Pedroso"
+          ],
+          "node_ids": [
+            "valladolid-campo-grande",
+            "viana",
+            "valdestillas",
+            "matapozuelos",
+            "pozaldez",
+            "medina-del-campo",
+            "fin-catenaria-medina-zamora",
+            "nava-del-rey",
+            "castronuno",
+            "toro",
+            "monte-la-reina",
+            "zamora",
+            "aguja-zamora",
+            "bif-valorio",
+            "carbajales-de-alba",
+            "ferreruela-de-tabara",
+            "abejera",
+            "sarracin-de-aliste",
+            "cabanas-de-aliste",
+            "san-pedro-de-las-herrerias",
+            "linarejos-pedroso",
+            "puebla-de-sanabria"
+          ],
+          "segment_ids": [
+            "madrid-avila-valladolid:viana:valladolid-campo-grande",
+            "madrid-avila-valladolid:valdestillas:viana",
+            "madrid-avila-valladolid:matapozuelos:valdestillas",
+            "madrid-avila-valladolid:pozaldez:matapozuelos",
+            "madrid-avila-valladolid:medina-del-campo:pozaldez",
+            "medina-zamora-sanabria:medina-del-campo:fin-catenaria-medina-zamora",
+            "medina-zamora-sanabria:fin-catenaria-medina-zamora:nava-del-rey",
+            "medina-zamora-sanabria:nava-del-rey:castronuno",
+            "medina-zamora-sanabria:castronuno:toro",
+            "medina-zamora-sanabria:toro:monte-la-reina",
+            "medina-zamora-sanabria:monte-la-reina:zamora",
+            "medina-zamora-sanabria:zamora:aguja-zamora",
+            "lav-olmedo-ourense:aguja-zamora:bif-valorio",
+            "medina-zamora-sanabria:bif-valorio:carbajales-de-alba",
+            "medina-zamora-sanabria:carbajales-de-alba:ferreruela-de-tabara",
+            "medina-zamora-sanabria:ferreruela-de-tabara:abejera",
+            "medina-zamora-sanabria:abejera:sarracin-de-aliste",
+            "medina-zamora-sanabria:sarracin-de-aliste:cabanas-de-aliste",
+            "medina-zamora-sanabria:cabanas-de-aliste:san-pedro-de-las-herrerias",
+            "medina-zamora-sanabria:san-pedro-de-las-herrerias:linarejos-pedroso",
+            "medina-zamora-sanabria:linarejos-pedroso:puebla-de-sanabria"
+          ],
+          "reverse_node_ids": []
+        }
+      ]
+    },
+    {
+      "from": "puebla-de-sanabria",
+      "to": "valladolid-campo-grande",
+      "scenario": "",
+      "max_changes": null,
+      "max_ratio": 2.0,
+      "expected": [
+        {
+          "from_node_id": "puebla-de-sanabria",
+          "from_name": "Puebla de Sanabria",
+          "to_node_id": "valladolid-campo-grande",
+          "to_name": "Valladolid-Campo Grande",
+          "length_km": 238.2,
+          "time_min": null,
+          "single_track_km": 195.8,
+          "line_ids": [
+            "medina-zamora-sanabria",
+            "lav-olmedo-ourense",
+            "madrid-avila-valladolid"
+          ],
+          "legs": [
+            {
+              "line_id": "medina-zamora-sanabria",
+              "line_name": "Línea convencional Medina del Campo – Zamora – Puebla de Sanabria",
+              "from_node_id": "puebla-de-sanabria",
+              "from_name": "Puebla de Sanabria",
+              "to_node_id": "bif-valorio",
+              "to_name": "Bifurcación Valorio",
+              "length_km": 103.5,
+              "time_min": 43,
+              "single_track_km": 103.5
+            },
+            {
+              "line_id": "lav-olmedo-ourense",
+              "line_name": "Línea de alta velocidad Olmedo – Zamora – Ourense",
+              "from_node_id": "bif-valorio",
+              "from_name": "Bifurcación Valorio",
+              "to_node_id": "aguja-zamora",
+              "to_name": "Aguja de Zamora",
+              "length_km": 2.4,
+              "time_min": 1,
+              "single_track_km": 2.4
+            },
+            {
+              "line_id": "medina-zamora-sanabria",
+              "line_name": "Línea convencional Medina del Campo – Zamora – Puebla de Sanabria",
+              "from_node_id": "aguja-zamora",
+              "from_name": "Aguja de Zamora",
+              "to_node_id": "medina-del-campo",
+              "to_name": "Medina del Campo",
+              "length_km": 89.9,
+              "time_min": null,
+              "single_track_km": 89.9
+            },
+            {
+              "line_id": "madrid-avila-valladolid",
+              "line_name": "Línea convencional Madrid – Ávila – Medina del Campo – Valladolid",
+              "from_node_id": "medina-del-campo",
+              "from_name": "Medina del Campo",
+              "to_node_id": "valladolid-campo-grande",
+              "to_name": "Valladolid-Campo Grande",
+              "length_km": 42.4,
+              "time_min": 16,
+              "single_track_km": 0.0
+            }
+          ],
+          "via": [
+            "Linarejos-Pedroso",
+            "Cabañas de Aliste",
+            "Sarracín de Aliste",
+            "Abejera",
+            "Ferreruela de Tábara",
+            "Carbajales de Alba",
+            "Zamora",
+            "Toro",
+            "Nava del Rey",
+            "Medina del Campo"
+          ],
+          "node_ids": [
+            "puebla-de-sanabria",
+            "linarejos-pedroso",
+            "san-pedro-de-las-herrerias",
+            "cabanas-de-aliste",
+            "sarracin-de-aliste",
+            "abejera",
+            "ferreruela-de-tabara",
+            "carbajales-de-alba",
+            "bif-valorio",
+            "aguja-zamora",
+            "zamora",
+            "monte-la-reina",
+            "toro",
+            "castronuno",
+            "nava-del-rey",
+            "fin-catenaria-medina-zamora",
+            "medina-del-campo",
+            "pozaldez",
+            "matapozuelos",
+            "valdestillas",
+            "viana",
+            "valladolid-campo-grande"
+          ],
+          "segment_ids": [
+            "medina-zamora-sanabria:linarejos-pedroso:puebla-de-sanabria",
+            "medina-zamora-sanabria:san-pedro-de-las-herrerias:linarejos-pedroso",
+            "medina-zamora-sanabria:cabanas-de-aliste:san-pedro-de-las-herrerias",
+            "medina-zamora-sanabria:sarracin-de-aliste:cabanas-de-aliste",
+            "medina-zamora-sanabria:abejera:sarracin-de-aliste",
+            "medina-zamora-sanabria:ferreruela-de-tabara:abejera",
+            "medina-zamora-sanabria:carbajales-de-alba:ferreruela-de-tabara",
+            "medina-zamora-sanabria:bif-valorio:carbajales-de-alba",
+            "lav-olmedo-ourense:aguja-zamora:bif-valorio",
+            "medina-zamora-sanabria:zamora:aguja-zamora",
+            "medina-zamora-sanabria:monte-la-reina:zamora",
+            "medina-zamora-sanabria:toro:monte-la-reina",
+            "medina-zamora-sanabria:castronuno:toro",
+            "medina-zamora-sanabria:nava-del-rey:castronuno",
+            "medina-zamora-sanabria:fin-catenaria-medina-zamora:nava-del-rey",
+            "medina-zamora-sanabria:medina-del-campo:fin-catenaria-medina-zamora",
+            "madrid-avila-valladolid:medina-del-campo:pozaldez",
+            "madrid-avila-valladolid:pozaldez:matapozuelos",
+            "madrid-avila-valladolid:matapozuelos:valdestillas",
+            "madrid-avila-valladolid:valdestillas:viana",
+            "madrid-avila-valladolid:viana:valladolid-campo-grande"
+          ],
+          "reverse_node_ids": []
+        }
+      ]
+    },
+    {
+      "from": "toro-av",
+      "to": "sanabria-av",
+      "scenario": "",
+      "max_changes": null,
+      "max_ratio": 2.0,
+      "expected": [
+        {
+          "from_node_id": "toro-av",
+          "from_name": "Toro",
+          "to_node_id": "sanabria-av",
+          "to_name": "Sanabria Alta Velocidad",
+          "length_km": 130.5,
+          "time_min": 28,
+          "single_track_km": 30.8,
+          "line_ids": [
+            "lav-olmedo-ourense"
+          ],
+          "legs": [
+            {
+              "line_id": "lav-olmedo-ourense",
+              "line_name": "Línea de alta velocidad Olmedo – Zamora – Ourense",
+              "from_node_id": "toro-av",
+              "from_name": "Toro",
+              "to_node_id": "sanabria-av",
+              "to_name": "Sanabria Alta Velocidad",
+              "length_km": 130.5,
+              "time_min": 28,
+              "single_track_km": 30.8
+            }
+          ],
+          "via": [
+            "Zamora"
+          ],
+          "node_ids": [
+            "toro-av",
+            "coreses",
+            "zamora",
+            "aguja-zamora",
+            "bif-valorio",
+            "bif-los-conforcos",
+            "tabara",
+            "sanabria-av"
+          ],
+          "segment_ids": [
+            "lav-olmedo-ourense:toro-av:coreses",
+            "lav-olmedo-ourense:coreses:zamora",
+            "lav-olmedo-ourense:zamora:aguja-zamora",
+            "lav-olmedo-ourense:aguja-zamora:bif-valorio",
+            "lav-olmedo-ourense:bif-valorio:bif-los-conforcos",
+            "lav-olmedo-ourense:bif-los-conforcos:tabara",
+            "lav-olmedo-ourense:tabara:sanabria-av"
+          ],
+          "reverse_node_ids": []
+        }
+      ]
+    },
+    {
+      "from": "sanabria-av",
+      "to": "toro-av",
+      "scenario": "",
+      "max_changes": null,
+      "max_ratio": 2.0,
+      "expected": [
+        {
+          "from_node_id": "sanabria-av",
+          "from_name": "Sanabria Alta Velocidad",
+          "to_node_id": "toro-av",
+          "to_name": "Toro",
+          "length_km": 130.5,
+          "time_min": 28,
+          "single_track_km": 30.8,
+          "line_ids": [
+            "lav-olmedo-ourense"
+          ],
+          "legs": [
+            {
+              "line_id": "lav-olmedo-ourense",
+              "line_name": "Línea de alta velocidad Olmedo – Zamora – Ourense",
+              "from_node_id": "sanabria-av",
+              "from_name": "Sanabria Alta Velocidad",
+              "to_node_id": "toro-av",
+              "to_name": "Toro",
+              "length_km": 130.5,
+              "time_min": 28,
+              "single_track_km": 30.8
+            }
+          ],
+          "via": [
+            "Zamora"
+          ],
+          "node_ids": [
+            "sanabria-av",
+            "tabara",
+            "bif-los-conforcos",
+            "bif-valorio",
+            "aguja-zamora",
+            "zamora",
+            "coreses",
+            "toro-av"
+          ],
+          "segment_ids": [
+            "lav-olmedo-ourense:tabara:sanabria-av",
+            "lav-olmedo-ourense:bif-los-conforcos:tabara",
+            "lav-olmedo-ourense:bif-valorio:bif-los-conforcos",
+            "lav-olmedo-ourense:aguja-zamora:bif-valorio",
+            "lav-olmedo-ourense:zamora:aguja-zamora",
+            "lav-olmedo-ourense:coreses:zamora",
+            "lav-olmedo-ourense:toro-av:coreses"
           ],
           "reverse_node_ids": []
         }

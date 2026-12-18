@@ -133,6 +133,7 @@ class Settings(BaseSettings):
         "faxil-san-amaro",
         "arcade-redondela",
         "conv-ourense-santiago",
+        "medina-zamora-sanabria",
     ]
 
 

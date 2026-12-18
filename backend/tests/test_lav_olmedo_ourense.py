@@ -42,7 +42,9 @@ ALL_SEGMENTS = [
     "bif-medina-av-salamanca:toro-av",
     "toro-av:coreses",
     "coreses:zamora",
-    "zamora:bif-los-conforcos",
+    "zamora:aguja-zamora",
+    "aguja-zamora:bif-valorio",
+    "bif-valorio:bif-los-conforcos",
     "bif-los-conforcos:tabara",
     "tabara:sanabria-av",
     "sanabria-av:pedralba",
@@ -55,7 +57,9 @@ ALL_SEGMENTS = [
 SINGLE_TRACK = {
     "bif-medina-av-salamanca:toro-av",
     "toro-av:coreses",
-    "zamora:bif-los-conforcos",
+    "zamora:aguja-zamora",
+    "aguja-zamora:bif-valorio",
+    "bif-valorio:bif-los-conforcos",
     "pedralba:vilavella",
     "taboadela:ourense",
 }
@@ -130,6 +134,8 @@ def test_nodes_stations_and_what_hangs_from_them(line: BuiltNetwork) -> None:
         "toro-av",
         "coreses",
         "zamora",
+        "aguja-zamora",
+        "bif-valorio",
         "bif-los-conforcos",
         "tabara",
         "sanabria-av",
@@ -151,6 +157,8 @@ def test_nodes_stations_and_what_hangs_from_them(line: BuiltNetwork) -> None:
         "bif-medina-av-salamanca": "bifurcacion",
         "toro-av": "paet",
         "coreses": "pb",
+        "aguja-zamora": "bifurcacion",
+        "bif-valorio": "bifurcacion",
         "bif-los-conforcos": "bifurcacion",
         "tabara": "paet",
         "pedralba": "bifurcacion",
@@ -158,12 +166,10 @@ def test_nodes_stations_and_what_hangs_from_them(line: BuiltNetwork) -> None:
         "meaman": "paet",
     }
     assert all(n.offset_m < 250 for n in line.nodes)
-    # lo que sale de la línea y no está cargado: el enlace de Salamanca, las líneas convencionales
-    # de Zamora y la de Vigo. En Ourense ya figuran las líneas hacia Santiago y Monforte.
-    assert {c.id: c.node_id for c in line.spec.connections} == {
-        "conv-zamora-medina-del-campo": "zamora",
-        "conv-zamora-ourense": "zamora",
-    }
+    # En Zamora se distinguen la estación y las dos agujas de la vía mixta.
+    assert not line.spec.connections
+    assert line.node("aguja-zamora").spec.adif_code == "B3019"
+    assert line.node("bif-valorio").spec.adif_code == "B3021"
 
 
 def test_it_leaves_the_line_to_valladolid_at_the_same_junction(line: BuiltNetwork) -> None:
@@ -217,7 +223,7 @@ def test_kilometre_points_continue_those_of_the_line_to_valladolid(line: BuiltNe
         "ourense": 462.533,
     }
     for node in line.nodes:
-        if node.spec.id == "bif-medina-av-salamanca":
+        if node.spec.id in {"bif-medina-av-salamanca", "aguja-zamora", "bif-valorio"}:
             assert node.spec.reference_pk_km is None
             continue
         assert node.spec.reference_pk_km is not None
@@ -227,7 +233,7 @@ def test_kilometre_points_continue_those_of_the_line_to_valladolid(line: BuiltNe
 
 def test_single_track_where_the_sources_say_so(line: BuiltNetwork) -> None:
     """Cuatro trechos de vía única: de Medina del Campo AV a Coreses, la salida de Zamora, de
-    Pedralba a Vilavella y la llegada a Ourense, que además es de ancho mixto."""
+    Pedralba a Vilavella y la llegada a Ourense. Hay ancho mixto en Valorio y Ourense."""
     assert [s.id.removeprefix(f"{LINE}:") for s in line.segments] == ALL_SEGMENTS
     assert {s.id.removeprefix(f"{LINE}:") for s in line.segments if s.tracks == 1} == SINGLE_TRACK
     sources = {
@@ -238,16 +244,24 @@ def test_single_track_where_the_sources_say_so(line: BuiltNetwork) -> None:
     assert sources == {
         "bif-medina-av-salamanca:toro-av": WIKIPEDIA,
         "toro-av:coreses": WIKIPEDIA,
-        "zamora:bif-los-conforcos": WIKIPEDIA,
+        "zamora:aguja-zamora": WIKIPEDIA,
+        "aguja-zamora:bif-valorio": WIKIPEDIA,
+        "bif-valorio:bif-los-conforcos": WIKIPEDIA,
         "pedralba:vilavella": HIGH_SPEED,
         "taboadela:ourense": CONVENTIONAL,
     }
     mixed = [s for s in line.segments if "gauge" in s.attributes]
-    assert [s.id.removeprefix(f"{LINE}:") for s in mixed] == ["taboadela:ourense"]
-    assert mixed[0].attributes["gauge"].value == "mixto"
+    assert [s.id.removeprefix(f"{LINE}:") for s in mixed] == [
+        "aguja-zamora:bif-valorio",
+        "taboadela:ourense",
+    ]
+    assert all(s.attributes["gauge"].value == "mixto" for s in mixed)
     assert sum(s.length_km for s in line.segments if s.tracks == 1) == pytest.approx(125.1, abs=0.5)
     # las vías de OSM traen la velocidad en todos los tramos
-    assert [s.max_speed_kmh for s in line.segments] == [300] * 12 + [260, 190]
+    assert [s.max_speed_kmh for s in line.segments] == [300] * 5 + [140, 165] + [300] * 7 + [
+        260,
+        190,
+    ]
     assert all(s.typical_speed_kmh for s in line.segments)
     assert line.segments[-1].typical_speed_kmh == 90
 

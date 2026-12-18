@@ -15,13 +15,14 @@ const MIXTOS = [
   'lav-antequera-granada:loja:bif-tocon',
   'lav-antequera-granada:bif-la-chana:granada',
   'lav-monforte-murcia:bif-el-regueron:murcia-del-carmen',
+  'lav-olmedo-ourense:aguja-zamora:bif-valorio',
   'lav-olmedo-ourense:taboadela:ourense',
   'leon-oviedo-gijon:bif-pajares:la-robla-av',
   'leon-oviedo-gijon:la-robla-av:campomanes-av',
 ]
 
 test.describe('Ancho de vía: el tramo de ancho mixto lo dice', () => {
-  test('en sus líneas, solo el paso por Loja, la entrada a Granada, la de Murcia, la llegada a Ourense y la variante de Pajares traen el ancho mixto', () => {
+  test('en sus líneas, solo el paso por Loja, la entrada a Granada, la de Murcia, el paso por Valorio, la llegada a Ourense y la variante de Pajares traen el ancho mixto', () => {
     // se mira línea a línea, y solo en las de estos tramos: otra línea con ancho mixto lo comprueba en su
     // prueba (la de València a Camp de Tarragona, en e2e/mediterraneo.spec.ts)
     const lineas = new Set(MIXTOS.map((id) => id.split(':')[0]))
