@@ -390,6 +390,7 @@ class Infraestructura(unittest.TestCase):
                 "B4043",
                 "14114",
                 *"23005 23009 23010 23011 23000 23001 31303 31304 31306 31308".split(),
+                *"10504 10503 10502 10501 31002 31006 31104 31106 31107 31108 31109 31112".split(),
             }
         )
         cls.axes = corridors(cls.network)
@@ -559,6 +560,46 @@ class Infraestructura(unittest.TestCase):
             self.assertEqual(
                 sum(s.part.length for s in route), 156101 + 26780 + 50008 + 2200 + 15234
             )
+
+    def test_zamora_tiene_dos_salidas_y_una_sola_via_mixta_hasta_valorio(self):
+        regional, av = self.axes["820"], self.axes["982"]
+        for axis, key, metros in [(regional, "068200025", 490), (av, "169820050", 475)]:
+            salida = axis.cut("30200", "B3019")
+            self.assertEqual({s.part.section.key for s in salida}, {key})
+            self.assertEqual(sum(s.part.length for s in salida), metros)
+        comun = regional.cut("B3019", "B3021")
+        self.assertEqual(comun, av.cut("B3019", "B3021"))
+        self.assertEqual(sum(s.part.length for s in comun), 2405)
+        self.assertEqual({s.part.section.key for s in comun}, {"169820065"})
+        paradas = (
+            "10600",
+            "10504",
+            "10503",
+            "10502",
+            "10501",
+            "10500",
+            "31002",
+            "31006",
+            "30200",
+            "31104",
+            "31106",
+            "31107",
+            "31108",
+            "31109",
+            "31112",
+            "31200",
+        )
+        for stops in [paradas, paradas[::-1]]:
+            route = itinerary(self.axes, self.rules, "MD", stops, "renfe")[0]
+            rec = [
+                s
+                for s in route
+                if s.part.section.key
+                in {"068200005", "068200015", "068200025", "169820065", "068220015", "068220020"}
+            ]
+            self.assertEqual(sum(s.part.length for s in rec), 196250)
+            self.assertNotIn("169820050", {s.part.section.key for s in route})
+            self.assertEqual(len(rec), len({s.part.key for s in rec}))
 
     def test_de_ourense_a_santiago_los_accesos_son_comunes_a_las_dos_plataformas(self):
         antigua = self.axes["822-ant"]
