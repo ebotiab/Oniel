@@ -1,0 +1,136 @@
+{
+  "commit": "f3fa06ffa1a75441e2ea2d191671f975eff9d616",
+  "consultado": "2026-12-18T10:05:06.404Z",
+  "rutas": [
+    {
+      "from": "malaga-maria-zambrano",
+      "to": "granada",
+      "max_ratio": 2,
+      "changes": null,
+      "scenario": "",
+      "kms": [
+        165
+      ],
+      "hash": "4e52e886510ddbdf0f30df46a8316533f58608efab89562140b3a7bcf9628b47",
+      "ms": 3579
+    },
+    {
+      "from": "granada",
+      "to": "malaga-maria-zambrano",
+      "max_ratio": 2,
+      "changes": null,
+      "scenario": "",
+      "kms": [
+        165
+      ],
+      "hash": "e8058b03e1a07d34686d524dce7eb1f8d98ba052360aa8751e74e63bdcfeae54",
+      "ms": 594
+    },
+    {
+      "from": "cordoba",
+      "to": "granada",
+      "max_ratio": 2,
+      "changes": null,
+      "scenario": "",
+      "kms": [
+        225.4,
+        300.7
+      ],
+      "hash": "06f5818fc8d56227167dbc71e43a94b3d5310d74dfb40754bb66584ad6ebfdd2",
+      "ms": 1397
+    },
+    {
+      "from": "granada",
+      "to": "cordoba",
+      "max_ratio": 2,
+      "changes": null,
+      "scenario": "",
+      "kms": [
+        225.4,
+        300.7
+      ],
+      "hash": "1bf10a1e1fc125ec69d3f747e94947ca17c5b01aae44e56ee382e725288271fc",
+      "ms": 1006
+    },
+    {
+      "from": "sevilla-santa-justa",
+      "to": "granada",
+      "max_ratio": 2,
+      "changes": null,
+      "scenario": "",
+      "kms": [
+        352.1,
+        427.3
+      ],
+      "hash": "809edfdd2c3afac18370fd07e579aed3406238a64b223b2207ed65f7f0f79200",
+      "ms": 694
+    },
+    {
+      "from": "granada",
+      "to": "sevilla-santa-justa",
+      "max_ratio": 2,
+      "changes": null,
+      "scenario": "",
+      "kms": [
+        352.1,
+        427.3
+      ],
+      "hash": "efc088fa3349add7c185b0913f4f024a15eaa17566fc273f81ee9ca0e48cb1c7",
+      "ms": 537
+    },
+    {
+      "from": "navalmoral-de-la-mata",
+      "to": "caceres",
+      "max_ratio": 2,
+      "changes": null,
+      "scenario": "",
+      "kms": [
+        129.3,
+        130
+      ],
+      "hash": "af90ee800cd960f16b275dbced918b316bedf0d82f602e51ae0f186df1d0443f",
+      "ms": 701
+    },
+    {
+      "from": "navalmoral-de-la-mata",
+      "to": "caceres",
+      "max_ratio": 100,
+      "changes": null,
+      "scenario": "",
+      "kms": [
+        129.3,
+        130,
+        146.4
+      ],
+      "hash": "dd6334bec50b0c8ad38707dcd61eca5e385c1c998257ead3b05225f7e9177eea",
+      "ms": 1153
+    },
+    {
+      "from": "caceres",
+      "to": "navalmoral-de-la-mata",
+      "max_ratio": 2,
+      "changes": null,
+      "scenario": "",
+      "kms": [
+        129.3,
+        130
+      ],
+      "hash": "de6d87f094d4d3c2da1f7a9a0ba389cb39e1d4ad738c5b068427c91d393cf906",
+      "ms": 1671
+    },
+    {
+      "from": "caceres",
+      "to": "navalmoral-de-la-mata",
+      "max_ratio": 100,
+      "changes": null,
+      "scenario": "",
+      "kms": [
+        129.3,
+        130,
+        146.4
+      ],
+      "hash": "d69e0e0fe31f37a977200d57be19cca842c2af1341210b60b906384dde2be837",
+      "ms": 450
+    }
+  ]
+}
