@@ -238,8 +238,8 @@ async def test_a_new_file_keeps_the_previous_dataset(
     # estaban en la línea de Valencia
     # y los 114 de la línea de Barcelona a Figueres que no estaban en otra: los Avant de Barcelona
     # a Figueres y los AVE de Barcelona a Lyon
-    # y los 426 de la línea de València a Alicante por Xàtiva que no estaban en otra: los
-    # regionales de València a Alcoi, a Alicante y a Albacete y los de Villena a Alicante
+    # y los 307 de la línea de València a Alicante por Xàtiva que no estaban en otra: los
+    # regionales de València a Alicante y a Albacete y los de Villena a Alicante
     # y los 475 de la línea de Madrid a Valladolid por Ávila que no estaban en otra: los regionales
     # y Media Distancia de Madrid a Ávila, Salamanca, Valladolid y León, los de Madrid a Segovia por
     # Villalba y los de Valladolid a Medina del Campo, Salamanca y Puebla de Sanabria
@@ -274,7 +274,7 @@ async def test_a_new_file_keeps_the_previous_dataset(
         + 117
         + 63  # los regionales de la costa de Tarragona que no estaban en otra línea
         + 54  # Zaragoza y Caspe
-        + 426
+        + 307  # sin las 119 variantes de los 118 enlaces de la C2 con los autobuses a Alcoi
         + 475
         + 20  # los regionales de Valladolid a Santander
         + 61  # regionales del Ebro y Navarra sin el plan alternativo del Jalón
@@ -322,7 +322,7 @@ async def test_a_new_file_keeps_the_previous_dataset(
         + 117
         + 63  # los regionales de la costa de Tarragona que no estaban en otra línea
         + 54  # Zaragoza y Caspe
-        + 426
+        + 307  # sin las 119 variantes de los 118 enlaces de la C2 con los autobuses a Alcoi
         + 475
         + 20  # los regionales de Valladolid a Santander
         + 61  # regionales del Ebro y Navarra sin el plan alternativo del Jalón
@@ -396,7 +396,7 @@ async def test_a_new_file_keeps_the_previous_dataset(
     # Extremadura, estimados y publicados: la convencional de Madrid a Plasencia, la línea nueva
     # hasta Badajoz, el ramal de Mérida (todos estimados) y el trazado antiguo por Cañaveral
     passes += (2051 + 582) + (2247 + 134) + 344 + (26 + 26)
-    passes += 2028 + 4255  # la de València a Alicante por Xàtiva, publicados y estimados
+    passes += 719 + 4255  # de València a Alicante, sin los enlaces de la C2
     passes += 2375 + 3164  # Madrid a Valladolid con el acceso de Ávila
     passes += 372 + 993  # la de Palencia a Santander, publicados y estimados
     passes += 413 + 1585  # la de Zaragoza a Logroño, publicados y estimados
@@ -860,7 +860,7 @@ async def test_importing_the_same_file_again_duplicates_nothing(
         + 117
         + 63  # los regionales de la costa de Tarragona que no estaban en otra línea
         + 54  # Zaragoza y Caspe
-        + 426
+        + 307  # sin las 119 variantes de los 118 enlaces de la C2 con los autobuses a Alcoi
         + 475
         + 20  # los regionales de Valladolid a Santander
         + 61  # regionales del Ebro y Navarra sin el plan alternativo del Jalón
@@ -904,7 +904,7 @@ async def test_importing_the_same_file_again_duplicates_nothing(
         + 117
         + 63
         + 54  # Zaragoza y Caspe
-        + 426
+        + 307  # sin las 119 variantes de los 118 enlaces de la C2 con los autobuses a Alcoi
         + 475
         + 20  # los regionales de Valladolid a Santander
         + 61  # regionales del Ebro y Navarra sin el plan alternativo del Jalón
@@ -991,7 +991,7 @@ async def test_import_all_takes_several_files_and_drops_undeclared_datasets(
         + 117
         + 63
         + 54  # Zaragoza y Caspe
-        + 426
+        + 307  # sin las 119 variantes de los 118 enlaces de la C2 con los autobuses a Alcoi
         + 475
         + 20  # los regionales de Valladolid a Santander
         + 61  # regionales del Ebro y Navarra sin el plan alternativo del Jalón
@@ -1034,7 +1034,7 @@ async def test_import_all_takes_several_files_and_drops_undeclared_datasets(
         + 117
         + 63
         + 54  # Zaragoza y Caspe
-        + 426
+        + 307  # sin las 119 variantes de los 118 enlaces de la C2 con los autobuses a Alcoi
         + 475
         + 20  # los regionales de Valladolid a Santander
         + 61  # regionales del Ebro y Navarra sin el plan alternativo del Jalón
@@ -1117,7 +1117,7 @@ async def test_import_all_takes_several_files_and_drops_undeclared_datasets(
         + 117
         + 63
         + 54  # Zaragoza y Caspe
-        + 426
+        + 307  # sin las 119 variantes de los 118 enlaces de la C2 con los autobuses a Alcoi
         + 475
         + 20  # los regionales de Valladolid a Santander
         + 61  # regionales del Ebro y Navarra sin el plan alternativo del Jalón

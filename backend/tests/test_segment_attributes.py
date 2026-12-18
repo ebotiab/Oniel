@@ -256,6 +256,7 @@ def test_validate_reports_coverage_and_unregistered_sources(tmp_path: Path) -> N
             "oviedo-llanes-santander": 53,
             "santander-bilbao-concordia": 38,
             "asuncion-aranguren": 50,
+            "xativa-alcoi": 11,
             "guillarei-tui": 3,
             "enlace-guillarei": 1,
             "guadalajara-casetas": 35,
@@ -319,6 +320,7 @@ def test_validate_reports_coverage_and_unregistered_sources(tmp_path: Path) -> N
             "oviedo-llanes-santander": 53,
             "santander-bilbao-concordia": 38,
             "asuncion-aranguren": 50,
+            "xativa-alcoi": 11,
             "lav-olmedo-ourense": 1,
             "guillarei-tui": 3,
             "enlace-guillarei": 1,
@@ -545,6 +547,14 @@ def test_every_segment_of_every_loaded_line_has_its_signalling_with_source_and_d
                             "bloqueo": "sin_dato_publicado" if portela else "bau",
                         }[attribute]
                     )
+                    continue
+                if net.spec.line.id == "xativa-alcoi":
+                    assert value.checked_on == dt.date(2026, 12, 18)
+                    assert (value.value, value.source_id) == {
+                        PROTECCION_TREN: ("asfa", "adif-asfa-xativa-alcoi"),
+                        BLOQUEO: ("blau", "gobierno-bloqueo-xativa-alcoi"),
+                        MANDO: ("sin_ctc", "gobierno-bloqueo-xativa-alcoi"),
+                    }[attribute]
                     continue
                 if net.spec.line.id == "asuncion-aranguren":
                     assert value.checked_on == dt.date(2026, 12, 18)

@@ -122,7 +122,7 @@ async def test_import_all_skips_when_nothing_changed(capfire: CaptureLogfire) ->
             + 115  # los Avant de Toledo que no estaban en la línea de Valencia
             + 117  # los regionales de Barcelona a Girona y Portbou
             + 63  # los regionales de la costa de Tarragona que no estaban en otra línea
-            + 426  # los de la línea de València a Alicante por Xàtiva que no estaban en otra
+            + 307  # de València a Alicante, sin las 119 variantes de la C2 con bus a Alcoi
             + 475  # los de la línea de Madrid a Valladolid por Ávila que no estaban en otra
             + 20  # los regionales de Valladolid a Santander, que no estaban en otra
             + 61  # regionales del Ebro y Navarra sin el plan alternativo del Jalón

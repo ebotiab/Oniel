@@ -91,7 +91,11 @@ def test_el_fichero_de_diciembre_conserva_los_trenes_y_separa_los_autobuses() ->
     # y las diez lanzaderas de la R13 que figuran en el cuadro regional.
     # Otras doce variantes son billetes de Proximidad de los trenes de Cádiz.
     # En Algeciras, 24 variantes de los autobuses y seis de los billetes de AVE con enlace.
-    assert (feed.trips_in_file, len(feed.trips)) == (5955, 5133 - 4 + 8 + 1 - 59 + 10 - 12 - 30)
+    # Hay 71 variantes de Valencia a Alcoi con enlace de la C2 y autobús.
+    assert (feed.trips_in_file, len(feed.trips)) == (
+        5955,
+        5133 - 4 + 8 + 1 - 59 + 10 - 12 - 30 - 71,
+    )
     assert (feed.feed_start, feed.feed_end) == (dt.date(2026, 12, 13), dt.date(2027, 9, 29))
 
     def stops(day: dt.date) -> dict[str, list[str]]:
@@ -404,9 +408,10 @@ def test_parada_adicional_ajustada_al_horario_en_ambos_extremos() -> None:
     ("first", "raw", "kept", "number_count"),
     # Dieciséis variantes de seis números comparten servicio con los regionales de Cádiz.
     # El plan de Algeciras da 28 variantes de doce números en cada nueva edición.
+    # De Valencia a Alcoi se excluyen 79 variantes, 16 números el primer día de cada edición.
     [
-        (17, 6015, 5123 - 65 + 10 - 16 - 28, 1303 - 18 + 10 - 6 - 12),
-        (18, 5971, 5020 - 16 - 28, 1317 - 6 - 12),
+        (17, 6015, 5123 - 65 + 10 - 16 - 28 - 79, 1303 - 18 + 10 - 6 - 12 - 16),
+        (18, 5971, 5020 - 16 - 28 - 79, 1317 - 6 - 12 - 16),
     ],
 )
 def test_el_relevo_conserva_el_dia_anterior_y_no_duplica_el_regional_de_portbou(

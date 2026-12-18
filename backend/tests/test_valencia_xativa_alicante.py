@@ -128,7 +128,6 @@ def test_nodes_stations_junction_and_dashed_lines(line: BuiltNetwork) -> None:
     assert line.node("xativa").spec.adif_code == XATIVA
     assert line.node("xativa").km == pytest.approx(55.9, abs=0.1)
     assert {c.id: c.node_id for c in line.spec.connections} == {
-        "conv-xativa-alcoi": "xativa",
         "conv-alicante-murcia": "alicante-terminal",
     }
     for c in line.spec.connections:
@@ -211,7 +210,7 @@ def test_sources_and_operators_are_registered(spec: NetworkSpec) -> None:
 def test_the_filter_takes_every_train_that_runs_on_the_line(
     feed: GtfsFeed, ouigo_feed: GtfsFeed, spec: NetworkSpec
 ) -> None:
-    """Entran los viajes que paran en dos estaciones de la línea y los regionales que van de
+    """Antes de aplicar los planes de transporte, entran los viajes que paran en dos estaciones de la línea y los regionales que van de
     Almansa a Villena sin parar en Caudete: 556 de Renfe y ninguno de Ouigo."""
     assert spec.corridor_filter.min_node_stops == 2
     assert [r.consecutive_stop_ids for r in spec.route_overrides] == [
