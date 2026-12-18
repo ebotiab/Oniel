@@ -1,0 +1,1007 @@
+{
+  "line": {
+    "id": "pravia-trubia",
+    "name": "Línea de ancho métrico Pravia – Trubia",
+    "short_name": "762",
+    "sort_order": 120,
+    "zone": "cantabrico",
+    "mode": "ferrocarril",
+    "infrastructure_manager": "adif",
+    "gauge_mm": 1000,
+    "electrification": "1,5 kV CC",
+    "max_speed_kmh": 70,
+    "tracks": 1,
+    "reference_length_km": 28.283,
+    "status": "disponible",
+    "verification_source_id": "adif-tramos-v68",
+    "description": "La vía sigue el Nalón desde Pravia por Grado y Peñaflor. A la altura de Soto Udrión discurre junto a la que viene de Oviedo. Las dos se unen poco antes de Trubia.\n\nEl último tramo hasta la estación de Trubia figura en la línea de Oviedo. Los regionales de Ferrol lo recorren en ambos sentidos en el mismo viaje.",
+    "geometry_source": {
+      "source_id": "adif-tramos-v68",
+      "parts": [
+        {
+          "adif_sections": [
+            "087620010",
+            "087620005"
+          ],
+          "source_id": "adif-tramos-v68",
+          "file": "raw/adif/tramos_2026-12-16.geojson.gz",
+          "trim": true,
+          "from": [
+            -6.1107367,
+            43.4911457
+          ],
+          "to": [
+            -5.9681277,
+            43.3513212
+          ]
+        }
+      ]
+    },
+    "pk_origin_km": 269.3
+  },
+  "operators": [
+    {
+      "id": "adif",
+      "name": "Adif / Adif Alta Velocidad",
+      "role": "administrador_infraestructura",
+      "source_id": "adif-mapa-red"
+    },
+    {
+      "id": "renfe",
+      "name": "Renfe Viajeros",
+      "role": "operador",
+      "source_id": "renfe-gtfs-av-ld-md"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "pravia",
+      "name": "Pravia",
+      "kind": "estacion",
+      "position": {
+        "lon": -6.11026111125478,
+        "lat": 43.4908861111454
+      },
+      "shared": true,
+      "anchor_geometry": true
+    },
+    {
+      "id": "beifar",
+      "name": "Beifar",
+      "kind": "estacion",
+      "adif_code": "05323",
+      "source_id": "adif-dependencias-ribadeo-oviedo",
+      "position": {
+        "lon": -6.09883333345924,
+        "lat": 43.470047222776
+      }
+    },
+    {
+      "id": "san-roman",
+      "name": "San Román",
+      "kind": "estacion",
+      "adif_code": "05321",
+      "source_id": "adif-dependencias-ribadeo-oviedo",
+      "position": {
+        "lon": -6.07709722193093,
+        "lat": 43.4487722229497
+      }
+    },
+    {
+      "id": "aces",
+      "name": "Aces",
+      "kind": "estacion",
+      "adif_code": "05320",
+      "source_id": "adif-dependencias-ribadeo-oviedo",
+      "position": {
+        "lon": -6.06579166694623,
+        "lat": 43.4398305553797
+      }
+    },
+    {
+      "id": "sandiche",
+      "name": "Sandiche",
+      "kind": "estacion",
+      "adif_code": "05319",
+      "source_id": "adif-dependencias-ribadeo-oviedo",
+      "position": {
+        "lon": -6.05993055566145,
+        "lat": 43.4255444447875
+      }
+    },
+    {
+      "id": "grado",
+      "name": "Grado",
+      "kind": "estacion",
+      "adif_code": "05317",
+      "source_id": "adif-dependencias-ribadeo-oviedo",
+      "position": {
+        "lon": -6.06358055536677,
+        "lat": 43.3945805556664
+      }
+    },
+    {
+      "id": "penaflor-de-grado",
+      "name": "Peñaflor de Grado",
+      "kind": "estacion",
+      "adif_code": "05316",
+      "source_id": "adif-dependencias-ribadeo-oviedo",
+      "position": {
+        "lon": -6.04535555469688,
+        "lat": 43.4029194446963
+      }
+    },
+    {
+      "id": "vega-de-anzo",
+      "name": "Vega de Anzo",
+      "kind": "estacion",
+      "adif_code": "05315",
+      "source_id": "adif-dependencias-ribadeo-oviedo",
+      "position": {
+        "lon": -6.00565833377311,
+        "lat": 43.3892944448324
+      }
+    },
+    {
+      "id": "santa-maria-de-grado",
+      "name": "Santa María de Grado",
+      "kind": "estacion",
+      "adif_code": "05313",
+      "source_id": "adif-dependencias-ribadeo-oviedo",
+      "position": {
+        "lon": -5.98259444366463,
+        "lat": 43.3842277774739
+      }
+    },
+    {
+      "id": "aguja-trubia",
+      "name": "Aguja de Trubia",
+      "kind": "bifurcacion",
+      "position": {
+        "lon": -5.9681277,
+        "lat": 43.3513212
+      },
+      "shared": true,
+      "anchor_geometry": true,
+      "rank": "secundario"
+    }
+  ],
+  "connections": [],
+  "attribute_sections": [
+    {
+      "attribute": "tracks",
+      "from_node": "pravia",
+      "to_node": "aguja-trubia",
+      "value": 1,
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-18",
+      "note": "Vía única en los tramos de Adif 087620010, 087620005."
+    },
+    {
+      "attribute": "gauge",
+      "from_node": "pravia",
+      "to_node": "aguja-trubia",
+      "value": "metrico",
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-18",
+      "note": "Ancho métrico en los tramos de Adif 087620010, 087620005."
+    },
+    {
+      "attribute": "proteccion_tren",
+      "from_node": "pravia",
+      "to_node": "aguja-trubia",
+      "value": "asfa",
+      "source_id": "osm-relation-2063423",
+      "checked_on": "2026-12-18",
+      "note": "Las vías recorridas desde Ribadeo hasta Oviedo llevan la etiqueta railway:asfa=yes. No se atribuye versión al sistema."
+    },
+    {
+      "attribute": "electrification",
+      "from_node": "pravia",
+      "to_node": "aguja-trubia",
+      "value": "1,5 kV CC",
+      "source_id": "osm-relation-2063423",
+      "checked_on": "2026-12-18",
+      "note": "El tramo figura electrificado en Adif. En las vías de la relación 2063423 constan la catenaria, los 1.500 V y la corriente continua."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "pravia",
+      "to_node": "aguja-trubia",
+      "value": 70,
+      "source_id": "osm-relation-2063423",
+      "checked_on": "2026-12-18",
+      "note": "Máxima de 70 km/h entre las vías con límite indicado en cada tramo de la relación 2063423."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "pravia",
+      "to_node": "aguja-trubia",
+      "value": "sin_dato_publicado",
+      "source_id": "adif-mapa-7-ancho-metrico",
+      "checked_on": "2026-12-18",
+      "note": "La versión de texto del mapa 7 de Adif no permite distinguir el color del tramo. Se deja sin determinar hasta contrastarlo."
+    },
+    {
+      "attribute": "mando",
+      "from_node": "pravia",
+      "to_node": "aguja-trubia",
+      "value": "sin_dato_publicado",
+      "source_id": "adif-mapa-7-ancho-metrico",
+      "checked_on": "2026-12-18",
+      "note": "La versión de texto del mapa 7 de Adif no permite distinguir el color del tramo. Se deja sin determinar hasta contrastarlo."
+    }
+  ],
+  "corridor_filter": {
+    "description": "Los regionales de Ferrol a Oviedo y de Oviedo a Ferrol. En la estación de Trubia invierten la marcha.",
+    "min_node_stops": 2
+  },
+  "stop_mappings": {
+    "05325": {
+      "node": "pravia"
+    },
+    "05323": {
+      "node": "beifar"
+    },
+    "05321": {
+      "node": "san-roman"
+    },
+    "05320": {
+      "node": "aces"
+    },
+    "05319": {
+      "node": "sandiche"
+    },
+    "05317": {
+      "node": "grado"
+    },
+    "05316": {
+      "node": "penaflor-de-grado"
+    },
+    "05315": {
+      "node": "vega-de-anzo"
+    },
+    "05313": {
+      "node": "santa-maria-de-grado"
+    },
+    "05193": {
+      "exits": [
+        "pravia"
+      ],
+      "via": [
+        {
+          "line": "ribadeo-pravia",
+          "node": "pravia"
+        }
+      ]
+    },
+    "05197": {
+      "exits": [
+        "pravia"
+      ],
+      "via": [
+        {
+          "line": "ribadeo-pravia",
+          "node": "pravia"
+        }
+      ]
+    },
+    "05199": {
+      "exits": [
+        "pravia"
+      ],
+      "via": [
+        {
+          "line": "ribadeo-pravia",
+          "node": "pravia"
+        }
+      ]
+    },
+    "05299": {
+      "exits": [
+        "pravia"
+      ],
+      "via": [
+        {
+          "line": "ribadeo-pravia",
+          "node": "pravia"
+        }
+      ]
+    },
+    "05297": {
+      "exits": [
+        "pravia"
+      ],
+      "via": [
+        {
+          "line": "ribadeo-pravia",
+          "node": "pravia"
+        }
+      ]
+    },
+    "05295": {
+      "exits": [
+        "pravia"
+      ],
+      "via": [
+        {
+          "line": "ribadeo-pravia",
+          "node": "pravia"
+        }
+      ]
+    },
+    "05293": {
+      "exits": [
+        "pravia"
+      ],
+      "via": [
+        {
+          "line": "ribadeo-pravia",
+          "node": "pravia"
+        }
+      ]
+    },
+    "05291": {
+      "exits": [
+        "pravia"
+      ],
+      "via": [
+        {
+          "line": "ribadeo-pravia",
+          "node": "pravia"
+        }
+      ]
+    },
+    "05289": {
+      "exits": [
+        "pravia"
+      ],
+      "via": [
+        {
+          "line": "ribadeo-pravia",
+          "node": "pravia"
+        }
+      ]
+    },
+    "05287": {
+      "exits": [
+        "pravia"
+      ],
+      "via": [
+        {
+          "line": "ribadeo-pravia",
+          "node": "pravia"
+        }
+      ]
+    },
+    "05285": {
+      "exits": [
+        "pravia"
+      ],
+      "via": [
+        {
+          "line": "ribadeo-pravia",
+          "node": "pravia"
+        }
+      ]
+    },
+    "05283": {
+      "exits": [
+        "pravia"
+      ],
+      "via": [
+        {
+          "line": "ribadeo-pravia",
+          "node": "pravia"
+        }
+      ]
+    },
+    "05281": {
+      "exits": [
+        "pravia"
+      ],
+      "via": [
+        {
+          "line": "ribadeo-pravia",
+          "node": "pravia"
+        }
+      ]
+    },
+    "05279": {
+      "exits": [
+        "pravia"
+      ],
+      "via": [
+        {
+          "line": "ribadeo-pravia",
+          "node": "pravia"
+        }
+      ]
+    },
+    "05277": {
+      "exits": [
+        "pravia"
+      ],
+      "via": [
+        {
+          "line": "ribadeo-pravia",
+          "node": "pravia"
+        }
+      ]
+    },
+    "05275": {
+      "exits": [
+        "pravia"
+      ],
+      "via": [
+        {
+          "line": "ribadeo-pravia",
+          "node": "pravia"
+        }
+      ]
+    },
+    "05273": {
+      "exits": [
+        "pravia"
+      ],
+      "via": [
+        {
+          "line": "ribadeo-pravia",
+          "node": "pravia"
+        }
+      ]
+    },
+    "05271": {
+      "exits": [
+        "pravia"
+      ],
+      "via": [
+        {
+          "line": "ribadeo-pravia",
+          "node": "pravia"
+        }
+      ]
+    },
+    "05269": {
+      "exits": [
+        "pravia"
+      ],
+      "via": [
+        {
+          "line": "ribadeo-pravia",
+          "node": "pravia"
+        }
+      ]
+    },
+    "05267": {
+      "exits": [
+        "pravia"
+      ],
+      "via": [
+        {
+          "line": "ribadeo-pravia",
+          "node": "pravia"
+        }
+      ]
+    },
+    "05265": {
+      "exits": [
+        "pravia"
+      ],
+      "via": [
+        {
+          "line": "ribadeo-pravia",
+          "node": "pravia"
+        }
+      ]
+    },
+    "05263": {
+      "exits": [
+        "pravia"
+      ],
+      "via": [
+        {
+          "line": "ribadeo-pravia",
+          "node": "pravia"
+        }
+      ]
+    },
+    "05261": {
+      "exits": [
+        "pravia"
+      ],
+      "via": [
+        {
+          "line": "ribadeo-pravia",
+          "node": "pravia"
+        }
+      ]
+    },
+    "05259": {
+      "exits": [
+        "pravia"
+      ],
+      "via": [
+        {
+          "line": "ribadeo-pravia",
+          "node": "pravia"
+        }
+      ]
+    },
+    "05257": {
+      "exits": [
+        "pravia"
+      ],
+      "via": [
+        {
+          "line": "ribadeo-pravia",
+          "node": "pravia"
+        }
+      ]
+    },
+    "05255": {
+      "exits": [
+        "pravia"
+      ],
+      "via": [
+        {
+          "line": "ribadeo-pravia",
+          "node": "pravia"
+        }
+      ]
+    },
+    "05253": {
+      "exits": [
+        "pravia"
+      ],
+      "via": [
+        {
+          "line": "ribadeo-pravia",
+          "node": "pravia"
+        }
+      ]
+    },
+    "05251": {
+      "exits": [
+        "pravia"
+      ],
+      "via": [
+        {
+          "line": "ribadeo-pravia",
+          "node": "pravia"
+        }
+      ]
+    },
+    "05249": {
+      "exits": [
+        "pravia"
+      ],
+      "via": [
+        {
+          "line": "ribadeo-pravia",
+          "node": "pravia"
+        }
+      ]
+    },
+    "05247": {
+      "exits": [
+        "pravia"
+      ],
+      "via": [
+        {
+          "line": "ribadeo-pravia",
+          "node": "pravia"
+        }
+      ]
+    },
+    "05245": {
+      "exits": [
+        "pravia"
+      ],
+      "via": [
+        {
+          "line": "ribadeo-pravia",
+          "node": "pravia"
+        }
+      ]
+    },
+    "05244": {
+      "exits": [
+        "pravia"
+      ],
+      "via": [
+        {
+          "line": "ribadeo-pravia",
+          "node": "pravia"
+        }
+      ]
+    },
+    "05243": {
+      "exits": [
+        "pravia"
+      ],
+      "via": [
+        {
+          "line": "ribadeo-pravia",
+          "node": "pravia"
+        }
+      ]
+    },
+    "05241": {
+      "exits": [
+        "pravia"
+      ],
+      "via": [
+        {
+          "line": "ribadeo-pravia",
+          "node": "pravia"
+        }
+      ]
+    },
+    "05239": {
+      "exits": [
+        "pravia"
+      ],
+      "via": [
+        {
+          "line": "ribadeo-pravia",
+          "node": "pravia"
+        }
+      ]
+    },
+    "21010": {
+      "exits": [
+        "pravia"
+      ]
+    },
+    "05102": {
+      "exits": [
+        "pravia"
+      ]
+    },
+    "05104": {
+      "exits": [
+        "pravia"
+      ]
+    },
+    "05103": {
+      "exits": [
+        "pravia"
+      ]
+    },
+    "05108": {
+      "exits": [
+        "pravia"
+      ]
+    },
+    "05105": {
+      "exits": [
+        "pravia"
+      ]
+    },
+    "05106": {
+      "exits": [
+        "pravia"
+      ]
+    },
+    "05107": {
+      "exits": [
+        "pravia"
+      ]
+    },
+    "05109": {
+      "exits": [
+        "pravia"
+      ]
+    },
+    "05111": {
+      "exits": [
+        "pravia"
+      ]
+    },
+    "05113": {
+      "exits": [
+        "pravia"
+      ]
+    },
+    "05115": {
+      "exits": [
+        "pravia"
+      ]
+    },
+    "05117": {
+      "exits": [
+        "pravia"
+      ]
+    },
+    "05119": {
+      "exits": [
+        "pravia"
+      ]
+    },
+    "05121": {
+      "exits": [
+        "pravia"
+      ]
+    },
+    "05123": {
+      "exits": [
+        "pravia"
+      ]
+    },
+    "05125": {
+      "exits": [
+        "pravia"
+      ]
+    },
+    "05127": {
+      "exits": [
+        "pravia"
+      ]
+    },
+    "05129": {
+      "exits": [
+        "pravia"
+      ]
+    },
+    "05131": {
+      "exits": [
+        "pravia"
+      ]
+    },
+    "05133": {
+      "exits": [
+        "pravia"
+      ]
+    },
+    "05135": {
+      "exits": [
+        "pravia"
+      ]
+    },
+    "05137": {
+      "exits": [
+        "pravia"
+      ]
+    },
+    "05139": {
+      "exits": [
+        "pravia"
+      ]
+    },
+    "05141": {
+      "exits": [
+        "pravia"
+      ]
+    },
+    "05143": {
+      "exits": [
+        "pravia"
+      ]
+    },
+    "05145": {
+      "exits": [
+        "pravia"
+      ]
+    },
+    "05147": {
+      "exits": [
+        "pravia"
+      ]
+    },
+    "05149": {
+      "exits": [
+        "pravia"
+      ]
+    },
+    "05151": {
+      "exits": [
+        "pravia"
+      ]
+    },
+    "05153": {
+      "exits": [
+        "pravia"
+      ]
+    },
+    "05155": {
+      "exits": [
+        "pravia"
+      ]
+    },
+    "05156": {
+      "exits": [
+        "pravia"
+      ]
+    },
+    "05157": {
+      "exits": [
+        "pravia"
+      ]
+    },
+    "05159": {
+      "exits": [
+        "pravia"
+      ]
+    },
+    "05161": {
+      "exits": [
+        "pravia"
+      ]
+    },
+    "05163": {
+      "exits": [
+        "pravia"
+      ]
+    },
+    "05165": {
+      "exits": [
+        "pravia"
+      ]
+    },
+    "05167": {
+      "exits": [
+        "pravia"
+      ]
+    },
+    "05169": {
+      "exits": [
+        "pravia"
+      ]
+    },
+    "05171": {
+      "exits": [
+        "pravia"
+      ]
+    },
+    "05173": {
+      "exits": [
+        "pravia"
+      ]
+    },
+    "05175": {
+      "exits": [
+        "pravia"
+      ]
+    },
+    "05177": {
+      "exits": [
+        "pravia"
+      ]
+    },
+    "05179": {
+      "exits": [
+        "pravia"
+      ]
+    },
+    "05181": {
+      "exits": [
+        "pravia"
+      ]
+    },
+    "05183": {
+      "exits": [
+        "pravia"
+      ]
+    },
+    "05185": {
+      "exits": [
+        "pravia"
+      ]
+    },
+    "05187": {
+      "exits": [
+        "pravia"
+      ]
+    },
+    "05189": {
+      "exits": [
+        "pravia"
+      ]
+    },
+    "05191": {
+      "exits": [
+        "pravia"
+      ]
+    },
+    "15211": {
+      "exits": [
+        "aguja-trubia"
+      ],
+      "via": [
+        {
+          "line": "oviedo-trubia",
+          "node": "aguja-trubia"
+        }
+      ]
+    },
+    "05300": {
+      "exits": [
+        "aguja-trubia"
+      ],
+      "via": [
+        {
+          "line": "oviedo-trubia",
+          "node": "aguja-trubia"
+        }
+      ]
+    },
+    "05301": {
+      "exits": [
+        "aguja-trubia"
+      ],
+      "via": [
+        {
+          "line": "oviedo-trubia",
+          "node": "aguja-trubia"
+        }
+      ]
+    },
+    "05302": {
+      "exits": [
+        "aguja-trubia"
+      ],
+      "via": [
+        {
+          "line": "oviedo-trubia",
+          "node": "aguja-trubia"
+        }
+      ]
+    },
+    "05303": {
+      "exits": [
+        "aguja-trubia"
+      ],
+      "via": [
+        {
+          "line": "oviedo-trubia",
+          "node": "aguja-trubia"
+        }
+      ]
+    },
+    "05304": {
+      "exits": [
+        "aguja-trubia"
+      ],
+      "via": [
+        {
+          "line": "oviedo-trubia",
+          "node": "aguja-trubia"
+        }
+      ]
+    },
+    "05306": {
+      "exits": [
+        "aguja-trubia"
+      ],
+      "via": [
+        {
+          "line": "oviedo-trubia",
+          "node": "aguja-trubia"
+        }
+      ]
+    },
+    "05308": {
+      "exits": [
+        "aguja-trubia"
+      ],
+      "via": [
+        {
+          "line": "oviedo-trubia",
+          "node": "aguja-trubia"
+        }
+      ]
+    },
+    "05311": {
+      "exits": [
+        "aguja-trubia"
+      ],
+      "via": [
+        {
+          "line": "oviedo-trubia",
+          "node": "aguja-trubia"
+        }
+      ]
+    }
+  }
+}

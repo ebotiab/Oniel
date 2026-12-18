@@ -439,6 +439,9 @@ def test_graph_joins_the_lines_at_their_shared_nodes(graph: Graph, network: Red)
             + 29  # de Monforte de Lemos a A Coruña
             + 10  # de la aguja de Betanzos a Ferrol
             + 51  # de Ferrol a Ribadeo por la costa
+            + 35  # de Ribadeo a Pravia
+            + 9  # del Nalón hasta la aguja de Trubia
+            + 9  # de Oviedo al andén de Trubia
             + 24  # la vía del Miño, la de Tui y el enlace de Guillarei
             + 16  # trece tramos de las variantes y tres divisiones en la 810 y la 824
             + 7  # entre Coto da Torre y A Grandeira
@@ -509,6 +512,18 @@ def test_graph_joins_the_lines_at_their_shared_nodes(graph: Graph, network: Red)
         "ponferrada-monforte": 1,
         "monforte-ourense": 1,
         "monforte-lugo-coruna": 1,
+    }
+    assert Counter(e.line_id for e in graph.edges_at("ribadeo")) == {
+        "ferrol-ribadeo": 1,
+        "ribadeo-pravia": 1,
+    }
+    assert Counter(e.line_id for e in graph.edges_at("pravia")) == {
+        "ribadeo-pravia": 1,
+        "pravia-trubia": 1,
+    }
+    assert Counter(e.line_id for e in graph.edges_at("aguja-trubia")) == {
+        "pravia-trubia": 1,
+        "oviedo-trubia": 2,
     }
     assert Counter(e.line_id for e in graph.edges_at("ferrol")) == {
         "betanzos-ferrol": 1,
@@ -1330,6 +1345,24 @@ def test_tardienta_solo_comparte_el_tramo_de_tres_carriles(graph: Graph) -> None
             )
 
 
+def test_por_la_costa_se_invierte_en_trubia_y_no_en_la_aguja(graph: Graph) -> None:
+    acceso = "oviedo-trubia:aguja-trubia:trubia"
+    for origen, destino in (("ferrol", "oviedo"), ("oviedo", "ferrol")):
+        por_costa = [r for r in find_routes(graph, origen, destino) if "ribadeo" in r.node_ids]
+        (ruta,) = por_costa
+        assert ruta.reverse_node_ids == ["trubia"]
+        assert ruta.segment_ids.count(acceso) == 2
+        assert ruta.node_ids.count("aguja-trubia") == 2
+        assert len(ruta.segment_ids) == 51 + 35 + 9 + 9 + 1
+        i = ruta.node_ids.index("trubia")
+        assert ruta.node_ids[i - 1 : i + 2] == ["aguja-trubia", "trubia", "aguja-trubia"]
+        assert "soto-udrion" in ruta.node_ids
+        assert {"ribadeo", "pravia", "trubia", "cudillero"} <= set(ruta.node_ids)
+    for a, b in [("vegadeo-pueblo", "gijon-sanz-crespo"), ("navia", "pontedeume")]:
+        assert not find_routes(graph, a, b)
+        assert not find_routes(graph, b, a)
+
+
 def test_oviedo_and_gijon_are_reached_from_madrid(graph: Graph) -> None:
     """El camino a Asturias: de Madrid-Chamartín a Valladolid, de allí a León y, desde León, por
     la línea de Oviedo y Gijón. Los itinerarios convencionales por Ávila y Sahagún se
@@ -1835,14 +1868,17 @@ def test_no_route_turns_where_the_tracks_do_not_let_it(graph: Graph) -> None:
         )
     )
     assert len(cities) > 40
-    assert {"ferrol", "ribadeo", "a-coruna"} <= set(cities)
+    # En Ferrol y Oviedo se puede empezar o acabar en cualquiera de los dos
+    # anchos, pero los trenes no pasan de una red a otra en estas estaciones.
+    metrica = {"ribadeo", "pravia", "trubia"}
+    ambas = {"ferrol", "oviedo"}
+    assert metrica | ambas | {"a-coruna", "leon"} <= set(cities)
     reversing = 0
     for i, start in enumerate(cities):
         for end in cities[i + 1 :]:
             route = shortest_route(graph, start, end)
-            # En Ferrol hay que cambiar de tren. Una estación compartida no
-            # da continuidad física a la vía métrica y la de ancho ibérico.
-            if "ribadeo" in (start, end) and "ferrol" not in (start, end):
+            extremos = {start, end}
+            if extremos & metrica and extremos - metrica - ambas:
                 assert route is None, (start, end)
                 assert shortest_route(graph, end, start) is None, (end, start)
                 continue
