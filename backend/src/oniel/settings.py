@@ -139,6 +139,7 @@ class Settings(BaseSettings):
         "zafra-huelva",
         "cordoba-sevilla-convencional",
         "ciudad-real-puertollano-merida",
+        "utrera-osuna-bobadilla",
     ]
 
 

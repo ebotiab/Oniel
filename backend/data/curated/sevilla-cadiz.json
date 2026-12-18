@@ -118,11 +118,11 @@
       "name": "Bifurcación Utrera",
       "kind": "bifurcacion",
       "position": {
-        "lon": -5.8190804,
-        "lat": 37.2104554
+        "lon": -5.8182891,
+        "lat": 37.2097853
       },
       "reference_pk_km": 27.7,
-      "description": "Punto donde se separa de la línea, hacia el este, la de Marchena, Osuna y Bobadilla, por la que van los trenes de Sevilla a Málaga. Esa línea no está cargada y se dibuja a trazos."
+      "description": "Punto donde se separa de la línea, hacia el este, la de Marchena, Osuna y Bobadilla, por la que van los trenes de Sevilla a Málaga."
     },
     {
       "id": "utrera",
@@ -309,34 +309,7 @@
       "note": "Vías principales del recorrido representado, contrastadas en el mapa 3 de la Declaración sobre la Red 2026; las excepciones y los trechos inferiores a la resolución de nodos se documentan en docs/datos.md."
     }
   ],
-  "connections": [
-    {
-      "id": "conv-bif-utrera-marchena",
-      "node_id": "bif-utrera",
-      "name": "Línea convencional Utrera – Bobadilla – Málaga",
-      "towards": "Arahal, Marchena, Osuna, Bobadilla y Málaga",
-      "official_name": "Línea Utrera – Fuente de Piedra",
-      "status": "no_cargada",
-      "sketch": [
-        [
-          -5.8190804,
-          37.2104554
-        ],
-        [
-          -5.548514,
-          37.268081
-        ],
-        [
-          -5.425519,
-          37.334282
-        ],
-        [
-          -5.115026,
-          37.233899
-        ]
-      ]
-    }
-  ],
+  "connections": [],
   "stop_mappings": {
     "51003": {
       "node": "sevilla-santa-justa"
@@ -461,51 +434,115 @@
     "01003": {
       "exits": [
         "bif-utrera"
+      ],
+      "via": [
+        {
+          "line": "utrera-osuna-bobadilla",
+          "node": "bif-utrera"
+        }
       ]
     },
     "01005": {
       "exits": [
         "bif-utrera"
+      ],
+      "via": [
+        {
+          "line": "utrera-osuna-bobadilla",
+          "node": "bif-utrera"
+        }
       ]
     },
     "01007": {
       "exits": [
         "bif-utrera"
+      ],
+      "via": [
+        {
+          "line": "utrera-osuna-bobadilla",
+          "node": "bif-utrera"
+        }
       ]
     },
     "01009": {
       "exits": [
         "bif-utrera"
+      ],
+      "via": [
+        {
+          "line": "utrera-osuna-bobadilla",
+          "node": "bif-utrera"
+        }
       ]
     },
     "02003": {
       "exits": [
         "bif-utrera"
+      ],
+      "via": [
+        {
+          "line": "utrera-osuna-bobadilla",
+          "node": "bif-utrera"
+        }
       ]
     },
     "54400": {
       "exits": [
         "bif-utrera"
+      ],
+      "via": [
+        {
+          "line": "utrera-osuna-bobadilla",
+          "node": "bif-utrera"
+        }
       ]
     },
     "54403": {
       "exits": [
         "bif-utrera"
+      ],
+      "via": [
+        {
+          "line": "utrera-osuna-bobadilla",
+          "node": "bif-utrera",
+          "external_exit": "bobadilla"
+        }
       ]
     },
     "54404": {
       "exits": [
         "bif-utrera"
+      ],
+      "via": [
+        {
+          "line": "utrera-osuna-bobadilla",
+          "node": "bif-utrera",
+          "external_exit": "bobadilla"
+        }
       ]
     },
     "54405": {
       "exits": [
         "bif-utrera"
+      ],
+      "via": [
+        {
+          "line": "utrera-osuna-bobadilla",
+          "node": "bif-utrera",
+          "external_exit": "bobadilla"
+        }
       ]
     },
     "54413": {
       "exits": [
         "bif-utrera"
+      ],
+      "via": [
+        {
+          "line": "utrera-osuna-bobadilla",
+          "node": "bif-utrera",
+          "external_exit": "bobadilla"
+        }
       ]
     }
   },

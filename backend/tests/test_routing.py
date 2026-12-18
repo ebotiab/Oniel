@@ -325,6 +325,25 @@ def test_un_cierre_con_muchos_rodeos_largos_cuenta_los_omitidos_sin_repetir_cada
     assert calls < 8**2
 
 
+def test_por_osuna_se_llega_a_bobadilla_pero_no_se_pasa_de_la_418_a_la_lav(graph: Graph) -> None:
+    convencional = "utrera-osuna-bobadilla"
+    for salida, llegada in [
+        ("sevilla-santa-justa", "antequera-santa-ana"),
+        ("antequera-santa-ana", "sevilla-santa-justa"),
+    ]:
+        osuna, alta = find_routes(graph, salida, llegada)
+        assert osuna.length_km == 146.7 and convencional in osuna.line_ids
+        assert "bif-utrera" in osuna.node_ids and "pedrera" in osuna.node_ids
+        assert not osuna.reverse_node_ids
+        assert alta.length_km == 238.0 and alta.reverse_node_ids == ["cordoba"]
+        assert convencional not in alta.line_ids
+    granada = find_routes(graph, "osuna", "granada")
+    assert len(granada) == 2
+    for ruta in granada:
+        assert "sevilla-santa-justa" in ruta.node_ids
+        assert "antequera-santa-ana" not in ruta.node_ids or "cordoba" in ruta.node_ids
+
+
 def test_graph_joins_the_lines_at_their_shared_nodes(graph: Graph, network: Red) -> None:
     # los dos de después de la línea de Valencia, los baipases de Zaragoza y de Lleida; los nueve
     # siguientes, la línea de Albacete a Alicante; los ocho de después, la de Monforte del Cid a
@@ -427,12 +446,22 @@ def test_graph_joins_the_lines_at_their_shared_nodes(graph: Graph, network: Red)
             + 4  # de Cáceres a Valencia de Alcántara
             + 17  # Mérida – Zafra – Los Rosales
             + 22  # Ciudad Real – Puertollano – Mérida
+            + 14  # Bifurcación Utrera – Bobadilla por Osuna
             + 35  # Guadalajara a Casetas por el valle del Jalón
             + 6  # Chamartín a Guadalajara por la vía de contorno
         )
     )
     # un nodo común a dos líneas es uno solo, con un kilómetro en cada una
     assert len(graph.nodes) == len({n.id for n in network.nodes})
+    assert {e.line_id for e in graph.edges_at("bif-utrera")} == {
+        "sevilla-cadiz",
+        "utrera-osuna-bobadilla",
+    }
+    assert {e.line_id for e in graph.edges_at("antequera-santa-ana")} == {
+        "lav-cordoba-malaga",
+        "lav-antequera-granada",
+        "utrera-osuna-bobadilla",
+    }
     assert {e.line_id for e in graph.edges_at("badajoz")} == {
         "lav-plasencia-badajoz",
         "badajoz-elvas",

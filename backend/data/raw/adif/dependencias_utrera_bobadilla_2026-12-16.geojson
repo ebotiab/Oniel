@@ -1,0 +1,293 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": 20244,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.8187387491303,
+          37.2101185371536
+        ]
+      },
+      "properties": {
+        "FID": 20244,
+        "NOMBRE": "BIF. UTRERA",
+        "COD_DEPEND": "B5103",
+        "COD_TRAMO": "044000280",
+        "COD_TIPO_D": "B",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "410956",
+        "CODIGO_POS": "41710",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4121904.5226,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 18801,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.70672087054409,
+          37.2073347360525
+        ]
+      },
+      "properties": {
+        "FID": 18801,
+        "NOMBRE": "EL SORBITO",
+        "COD_DEPEND": "01001",
+        "COD_TRAMO": "044220010",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "410042",
+        "CODIGO_POS": "41500",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4121305.4528,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 18802,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.54839176688022,
+          37.2681352651694
+        ]
+      },
+      "properties": {
+        "FID": 18802,
+        "NOMBRE": "ARAHAL",
+        "COD_DEPEND": "01003",
+        "COD_TRAMO": "044220020",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "410114",
+        "CODIGO_POS": "41600",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4127662.3374,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20165,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.42544774892278,
+          37.3342201971977
+        ]
+      },
+      "properties": {
+        "FID": 20165,
+        "NOMBRE": "MARCHENA",
+        "COD_DEPEND": "01005",
+        "COD_TRAMO": "044220030",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "410606",
+        "CODIGO_POS": "41620",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4134708.7263,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 18803,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.11484699541291,
+          37.2337882871239
+        ]
+      },
+      "properties": {
+        "FID": 18803,
+        "NOMBRE": "OSUNA",
+        "COD_DEPEND": "01007",
+        "COD_TRAMO": "044220030",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "410687",
+        "CODIGO_POS": "41640",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4122903.2758,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20166,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.89369985595282,
+          37.2223664663315
+        ]
+      },
+      "properties": {
+        "FID": 20166,
+        "NOMBRE": "PEDRERA",
+        "COD_DEPEND": "01009",
+        "COD_TRAMO": "044220040",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "410726",
+        "CODIGO_POS": "41566",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4121220.5389,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19265,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.85912887552372,
+          37.2144269164884
+        ]
+      },
+      "properties": {
+        "FID": 19265,
+        "NOMBRE": "KM. 98.5 ( BIF. MALAGA )",
+        "COD_DEPEND": "B0102",
+        "COD_TRAMO": "044220040",
+        "COD_TIPO_D": "K",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "410726",
+        "CODIGO_POS": "41566",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4120278.8308,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 18804,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.73795600181181,
+          37.1353112211676
+        ]
+      },
+      "properties": {
+        "FID": 18804,
+        "NOMBRE": "FUENTE DE PIEDRA",
+        "COD_DEPEND": "54301",
+        "COD_TRAMO": "044220050",
+        "COD_TIPO_D": "A",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "290555",
+        "CODIGO_POS": "29520",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4111296.7057,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20351,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.72907951291887,
+          37.0803725480104
+        ]
+      },
+      "properties": {
+        "FID": 20351,
+        "NOMBRE": "ANTEQUERA-STA.ANA-AGJ.KM. 48,3",
+        "COD_DEPEND": "A0426",
+        "COD_TRAMO": "044600050",
+        "COD_TIPO_D": "K",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "290555",
+        "CODIGO_POS": "29520",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4105186.9005,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20352,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.72019156371666,
+          37.0714488148423
+        ]
+      },
+      "properties": {
+        "FID": 20352,
+        "NOMBRE": "ANTEQUERA-SANTA ANA",
+        "COD_DEPEND": "02003",
+        "COD_TRAMO": "140300060",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "290154",
+        "CODIGO_POS": "29540",
+        "COD_TITULA": "AV",
+        "UTM_Y": 4104182.4828,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20350,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.72110019374622,
+          37.0622856563275
+        ]
+      },
+      "properties": {
+        "FID": 20350,
+        "NOMBRE": "ANTEQUERA-STA.ANA-AGJ.KM. 50,4",
+        "COD_DEPEND": "A0427",
+        "COD_TRAMO": "044300090",
+        "COD_TIPO_D": "K",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "290154",
+        "CODIGO_POS": "29200",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4103167.3086,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19737,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.72774821090879,
+          37.0375586885324
+        ]
+      },
+      "properties": {
+        "FID": 19737,
+        "NOMBRE": "BOBADILLA",
+        "COD_DEPEND": "54400",
+        "COD_TRAMO": "044300100",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "260316",
+        "CODIGO_POS": "29540",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4100434.6229,
+        "V_DESDE": 1
+      }
+    }
+  ]
+}
