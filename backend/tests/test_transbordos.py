@@ -89,7 +89,8 @@ def test_el_fichero_de_diciembre_conserva_los_trenes_y_separa_los_autobuses() ->
     # Cuatro prolongaciones integradas, ocho variantes de la R16, el 15900 regional
     # 59 variantes menos al separar las ofertas de Jaén y el Guadalquivir
     # y las diez lanzaderas de la R13 que figuran en el cuadro regional.
-    assert (feed.trips_in_file, len(feed.trips)) == (5955, 5133 - 4 + 8 + 1 - 59 + 10)
+    # Otras doce variantes son billetes de Proximidad de los trenes de Cádiz.
+    assert (feed.trips_in_file, len(feed.trips)) == (5955, 5133 - 4 + 8 + 1 - 59 + 10 - 12)
     assert (feed.feed_start, feed.feed_end) == (dt.date(2026, 12, 13), dt.date(2027, 9, 29))
 
     def stops(day: dt.date) -> dict[str, list[str]]:
@@ -400,7 +401,8 @@ def test_parada_adicional_ajustada_al_horario_en_ambos_extremos() -> None:
 
 @pytest.mark.parametrize(
     ("first", "raw", "kept", "number_count"),
-    [(17, 6015, 5123 - 65 + 10, 1303 - 18 + 10), (18, 5971, 5020, 1317)],
+    # Dieciséis variantes de seis números comparten servicio con los regionales de Cádiz.
+    [(17, 6015, 5123 - 65 + 10 - 16, 1303 - 18 + 10 - 6), (18, 5971, 5020 - 16, 1317 - 6)],
 )
 def test_el_relevo_conserva_el_dia_anterior_y_no_duplica_el_regional_de_portbou(
     first: int, raw: int, kept: int, number_count: int
@@ -417,6 +419,13 @@ def test_el_relevo_conserva_el_dia_anterior_y_no_duplica_el_regional_de_portbou(
     assert feed.feed_start == start and feed.feed_end == dt.date(2027, 9, 29)
     assert min(feed.daily_numbers()) == start
     assert feed.daily_numbers()[start] == number_count
+    en_fecha = {
+        t.train_number for t in feed.trips.values() if start in feed.service_dates[t.service_id]
+    }
+    assert {"13003", "13015", "13020", "13030", "13031", "13032"} <= en_fecha
+    assert {"38103", "38015", "38120", "38030", "38031", "38032"}.isdisjoint(en_fecha)
+    # El 38003, a pesar de la numeración, sigue siendo un servicio independiente.
+    assert "38003" in en_fecha
     assert [c.regional_offer.route for c in spec.trip_changes if c.regional_offer] == ["R13"]
     numbers = {t.train_number for t in feed.trips.values()}
     assert (

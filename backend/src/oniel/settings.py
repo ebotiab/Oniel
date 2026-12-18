@@ -137,6 +137,7 @@ class Settings(BaseSettings):
         "caceres-valencia-de-alcantara",
         "merida-zafra-los-rosales",
         "zafra-huelva",
+        "cordoba-sevilla-convencional",
     ]
 
 

@@ -337,6 +337,9 @@ def keep_rail(
             if change.shared_section:
                 sections[code] = change.shared_section
                 duplicates[code] = change.shared_section.train_number
+                if change.road is None:
+                    # El billete solo se retira tras cotejar todas las fechas y paradas.
+                    continue
             if change.road == "todo":
                 del trips[code]
                 continue

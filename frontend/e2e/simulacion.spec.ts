@@ -93,16 +93,15 @@ test('los Avant de refuerzo del 16 de diciembre pasan por Almagro sin llegar en 
     await expect(fila).toContainText(/196 km por esa línea hasta Madrid-Puerta de Atocha/)
     await expect(fila).not.toContainText(/línea recta/)
     await expect(resultado).toContainText(/Regional \d{5}/)
-    // ninguna línea sola une los dos lados de este tramo; el rodeo encadena dos
+    // Córdoba carece de paso directo entre las vías ibéricas y la línea de alta velocidad.
     const alternativa = page.getByTestId('sim-alternativa')
-    await expect(alternativa).toContainText(/encadena 2 líneas/)
-    await expect(alternativa).toContainText(/hasta Córdoba y línea de alta velocidad Madrid – Sevilla hasta Ciudad Real/)
-    await expect(alternativa).toContainText(/417,4 km frente a 64,4 km/)
+    await expect(alternativa).not.toContainText(/hasta Córdoba y línea de alta velocidad Madrid – Sevilla hasta Ciudad Real/)
+    await expect(alternativa).toContainText(/602,7 km frente a 64,4 km/)
     await expect(alternativa).not.toContainText('366,9 km')
-    // Los otros rodeos pasan por Cuenca y por el Pasillo Verde.
-    await expect(alternativa).toContainText('602,7 km')
+    // Los rodeos pasan por Cuenca, Granada y el Pasillo Verde.
+    await expect(alternativa).toContainText('689,5 km')
     await expect(alternativa).toContainText('764,7 km')
-    await expect(alternativa.locator('p.texto:not(.suave)')).toHaveCount(3)
+    await expect(alternativa.locator('p.texto:not(.suave)')).toHaveCount(6)
     await expect(page.getByTestId('sim-alternativa-omitidas')).toHaveText(/^Existen otros \d+ recorridos más largos, que no se enseñan/)
   })
 
@@ -115,7 +114,9 @@ test('los Avant de refuerzo del 16 de diciembre pasan por Almagro sin llegar en 
     await expect(desvio).toContainText(/encadena 2 líneas: línea convencional Madrid – Alcázar de San Juan – Córdoba hasta Manzanares y línea convencional Manzanares – Ciudad Real hasta Ciudad Real/)
     await expect(desvio).toContainText(/260,5 km frente a 170,8 km por la línea cerrada, con 64,4 km de vía única/)
     // la convencional entera, de Madrid a Córdoba, sigue apareciendo como antes
-    await expect(alternativa.locator('p.texto:not(.suave)')).toHaveCount(4)
+    await expect(alternativa.locator('p.texto:not(.suave)')).toHaveCount(6)
+    await expect(alternativa).toContainText('638,1 km')
+    await expect(alternativa).toContainText('638,8 km')
     // Entran también dos rodeos por Extremadura con inversión en Huelva.
     await expect(alternativa).toContainText('766,9 km')
     await expect(alternativa).toContainText('767,6 km')

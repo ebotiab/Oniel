@@ -69,13 +69,13 @@ test.describe('Comparador de recorridos: qué se enseña', () => {
   test('Sevilla – Manzanares: sin la vuelta por Madrid y con nombres que distinguen los dos recorridos', () => {
     const c = compararRecorridos(grafo, red, 'sevilla-santa-justa', 'manzanares', sinCortes)
     // el que sube de Ciudad Real a Madrid para volver (666,4 km) ya no aparece
-    expect(c.recorridos.map((r) => r.route.length_km)).toEqual([363.9, 371.2])
+    expect(c.recorridos.map((r) => r.route.length_km)).toEqual([363.9, 373.8])
     expect(c.ocultos).toBe(0)
     expect(c.ocultosMasLargos).toBe(false)
-    // los dos pasan por Córdoba: el que cambia allí de línea dice además cuál toma
+    // el segundo enlaza las dos partes de la 400 en Córdoba
     expect(c.recorridos.map((r) => r.titulo)).toEqual(['Por Ciudad Real', 'Por Córdoba y la línea convencional'])
     const vuelta = compararRecorridos(grafo, red, 'manzanares', 'sevilla-santa-justa', sinCortes)
-    expect(vuelta.recorridos.map((r) => r.route.length_km)).toEqual([363.9, 371.2])
+    expect(vuelta.recorridos.map((r) => r.route.length_km)).toEqual([363.9, 373.8])
     expect(vuelta.recorridos.map((r) => r.titulo)).toEqual(['Por Ciudad Real', 'Por Córdoba y la línea convencional'])
   })
 
@@ -88,22 +88,24 @@ test.describe('Comparador de recorridos: qué se enseña', () => {
     expect(c.sinPaso).toBe(false)
   })
 
-  test('con los cortes del 11 de noviembre de 2026 se puede ir de Madrid a Córdoba por Huelva salvo que se cierre también la 512', () => {
+  test('con los cortes del 11 de noviembre se llega a Córdoba por Extremadura y Sevilla', () => {
     const cortes = bySegment(activeInterruptions(red, '2026-11-11'))
     const aCordoba = compararRecorridos(grafo, red, MADRID, 'cordoba', cortes)
     expect(aCordoba.recorridos.map((r) => r.cortes.length > 0)).toEqual([true, true, true, false])
     expect(aCordoba.sinPaso).toBe(false)
-    expect(aCordoba.recorridos[3]!.route.node_ids).toContain('huelva')
+    expect(aCordoba.recorridos[3]!.route.node_ids).toContain('los-rosales')
     const sinSierra = compararRecorridos(grafo, red, MADRID, 'cordoba', cortes, 'c~zafra-huelva:bif-zafra:fregenal-de-la-sierra')
-    expect(sinSierra.recorridos.map((r) => r.cortes.length > 0)).toEqual([true, true, true])
-    expect(sinSierra.sinPaso).toBe(true)
+    expect(sinSierra.recorridos[3]!.route.length_km).toBe(764.8)
+    const sinAmbas = compararRecorridos(grafo, red, MADRID, 'cordoba', cortes, 'c~zafra-huelva:bif-zafra:fregenal-de-la-sierra;c~cordoba-sevilla-convencional:aguja-los-rosales:majarabique-estacion')
+    expect(sinAmbas.recorridos.map((r) => r.cortes.length > 0)).toEqual([true, true, true])
+    expect(sinAmbas.sinPaso).toBe(true)
     const aCiudadReal = compararRecorridos(grafo, red, MADRID, 'ciudad-real', cortes)
     expect(aCiudadReal.recorridos.map((r) => r.alternativa)).toEqual([false, true])
     // si el único recorrido a la vista está cortado, se añade el más corto que no lo está, mida lo que mida
     const corto = compararRecorridos(grafo, red, 'manzanares', 'ciudad-real', sinCortes, 'c~manzanares-ciudad-real:daimiel:almagro')
     expect(corto.recorridos.map((r) => [r.route.length_km, r.alternativa])).toEqual([
       [64.4, false],
-      [417.4, true],
+      [602.7, true],
     ])
   })
 
@@ -150,7 +152,7 @@ test.describe('Comparador de recorridos: qué se enseña', () => {
 
   test('se cuentan los trenes que quedan fuera de los recorridos mostrados', () => {
     const paradas = (nodo: string) => leer<{ calls: NodeCall[] }>(`../public/data/nodes/${nodo}.json`).calls
-    // De Mérida a Sevilla los trenes van por Zafra, una línea que no está cargada: los recorridos dan la vuelta por Madrid.
+    // De Mérida a Sevilla los directos van por Los Rosales y no por Huelva.
     const directos = trenesDirectos(paradas('merida'), paradas('sevilla-santa-justa'))
     expect(directos.length).toBeGreaterThan(0)
     const c = compararRecorridos(grafo, red, 'merida', 'sevilla-santa-justa', sinCortes)
@@ -160,7 +162,9 @@ test.describe('Comparador de recorridos: qué se enseña', () => {
         new Set(leer<{ passes: { service: { id: string } }[] }>(`../public/data/segments/${id.replaceAll(':', '--')}.json`).passes.map((p) => p.service.id)),
       ]),
     )
-    expect(trenesFueraDeLosRecorridos(c.recorridos, directos, pasos)).toBe(directos.length)
+    expect(trenesFueraDeLosRecorridos(c.recorridos, directos, pasos)).toBe(0)
+    expect(trenesDelRecorrido(c.recorridos[0]!, directos, pasos)).toEqual(directos)
+    expect(trenesFueraDeLosRecorridos(c.recorridos.slice(1), directos, pasos)).toBe(directos.length)
     expect(fraseTrenesFuera(3, 3, 3)).toBe('Ninguno va por estos recorridos.')
     expect(fraseTrenesFuera(3, 3, 1)).toBe('Ninguno va por este recorrido.')
     expect(fraseTrenesFuera(1, 1, 2)).toBe('No va por ninguno de estos recorridos.')
@@ -288,7 +292,7 @@ test.describe('Comparador de recorridos: la vista', () => {
     await expect(recorridos.nth(0)).toContainText('Por Ciudad Real')
     await expect(recorridos.nth(0)).toContainText('363,9 km')
     await expect(recorridos.nth(1)).toContainText('Por Córdoba y la línea convencional')
-    await expect(recorridos.nth(1)).toContainText('371,2 km')
+    await expect(recorridos.nth(1)).toContainText('373,8 km')
     // la vuelta por Madrid, de 666,4 km, no se enseña
     await expect(page.getByTestId('comparador')).not.toContainText('666,4')
     await expect(page.getByTestId('recorridos-resumen')).toHaveText(/^Dos recorridos, del más corto al más largo\. No hay trenes directos en este sentido en el horario del .+\.$/)
@@ -336,10 +340,14 @@ test.describe('Comparador de recorridos: la vista', () => {
     }
   })
 
-  test('el comparador de Mérida a Sevilla distingue los trenes que quedan fuera de sus recorridos', async ({ page }) => {
+  test('el tren de Mérida ya encaja en el recorrido por Los Rosales y el aviso sigue en Madrid – Huelva', async ({ page }) => {
     await page.goto('/recorridos/merida/sevilla-santa-justa')
     await expect(page.getByTestId('recorridos-resumen')).toContainText(`Hay 1 tren directo en este sentido en el horario del ${referenciaBreve}.`)
-    await expect(page.getByTestId('recorridos-trenes-fuera')).toHaveText('No va por este recorrido.')
+    await expect(page.getByTestId('recorridos-trenes-fuera')).toHaveCount(0)
+    await expect(page.getByTestId('recorrido').first()).toContainText('239,0 km')
+    await page.goto('/recorridos/madrid-puerta-de-atocha/huelva')
+    await expect(page.getByTestId('recorridos-resumen')).toContainText('Hay 2 trenes directos en este sentido')
+    await expect(page.getByTestId('recorridos-trenes-fuera')).toHaveText('Ninguno va por estos recorridos.')
     // donde todos los trenes directos siguen algún recorrido, la frase no sale
     await page.goto('/recorridos/madrid-puerta-de-atocha/cordoba')
     await expect(page.getByTestId('recorridos-resumen')).toContainText(/Hay \d+ trenes directos en este sentido/)

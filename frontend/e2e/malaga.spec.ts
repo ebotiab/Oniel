@@ -89,7 +89,9 @@ test('el comparador asigna tres Avant al enlace en cada sentido y conserva la ru
   await expect(rutas.first()).toContainText('Antequera-Santa Ana, Antequera AV y Loja')
   await expect(rutas.first().getByTestId('recorrido-inversion')).toHaveText('Invierte la marcha en Córdoba.')
   await expect(rutas.first().getByTestId('recorrido-trenes')).toContainText('4 trenes directos')
-  await expect(rutas.last()).toContainText('427,3 km')
+  await expect(rutas.last()).toContainText('Por Linares-Baeza')
+  await expect(rutas.last()).toContainText('429,9 km · 2 h 54 min sin paradas')
+  await expect(rutas.last().getByTestId('recorrido-inversion')).toHaveCount(0)
 })
 
 test('los seis Avant y el de Sevilla se distinguen en las fichas de las dos estaciones de Antequera', async ({ page }) => {
