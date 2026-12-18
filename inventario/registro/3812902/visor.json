@@ -1,0 +1,93 @@
+{
+  "commit": "381290201cd2c293a5dc8a653ee19e82df7bfb08",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-18T16:01:01+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-18T15:01:54.916Z",
+    "fin": "2026-12-18T15:02:24.886Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1269,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/madrid-plasencia:bif-el-chaparral:bif-san-esteban",
+        "identificador": "detalle-tramo",
+        "t": 2084,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/lav-plasencia-badajoz:caceres:bif-la-aldihuela",
+        "identificador": "detalle-tramo",
+        "t": 1123,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/enlace-quintana-raneros:rio-bernesga:bif-leon",
+        "identificador": "detalle-tramo",
+        "t": 1660,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 1
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 28
+  },
+  "movil": {
+    "inicio": "2026-12-18T15:02:24.990Z",
+    "fin": "2026-12-18T15:02:59.649Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1095,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/madrid-plasencia:bif-el-chaparral:bif-san-esteban",
+        "identificador": "detalle-tramo",
+        "t": 3296,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/lav-plasencia-badajoz:caceres:bif-la-aldihuela",
+        "identificador": "detalle-tramo",
+        "t": 3411,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/enlace-quintana-raneros:rio-bernesga:bif-leon",
+        "identificador": "detalle-tramo",
+        "t": 1181,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {},
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 23
+  }
+}
