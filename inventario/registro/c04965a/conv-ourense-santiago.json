@@ -1,0 +1,2578 @@
+{
+  "commit": "c04965aa23b06370dbf5020841d17ad86fcbd716",
+  "consultado": "2026-12-18T06:43:57.217Z",
+  "dias": [
+    {
+      "date": "2026-12-16",
+      "todos": [
+        [
+          "12960",
+          true
+        ],
+        [
+          "12961",
+          false
+        ],
+        [
+          "12962",
+          true
+        ],
+        [
+          "12963",
+          false
+        ],
+        [
+          "12967",
+          false
+        ],
+        [
+          "12968",
+          true
+        ]
+      ],
+      "pasan": [
+        [
+          "12960",
+          true
+        ],
+        [
+          "12967",
+          false
+        ]
+      ],
+      "cuenta": [
+        6,
+        6,
+        6,
+        2,
+        2,
+        2,
+        2
+      ],
+      "accesos": [
+        54,
+        48,
+        50,
+        48
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "todos": [
+        [
+          "12960",
+          true
+        ],
+        [
+          "12961",
+          false
+        ],
+        [
+          "12962",
+          true
+        ],
+        [
+          "12963",
+          false
+        ],
+        [
+          "12967",
+          false
+        ],
+        [
+          "12968",
+          true
+        ]
+      ],
+      "pasan": [
+        [
+          "12960",
+          true
+        ],
+        [
+          "12967",
+          false
+        ]
+      ],
+      "cuenta": [
+        6,
+        6,
+        6,
+        2,
+        2,
+        2,
+        2
+      ],
+      "accesos": [
+        54,
+        48,
+        50,
+        48
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "todos": [
+        [
+          "12960",
+          true
+        ],
+        [
+          "12961",
+          false
+        ],
+        [
+          "12962",
+          true
+        ],
+        [
+          "12963",
+          false
+        ],
+        [
+          "12967",
+          false
+        ],
+        [
+          "12968",
+          true
+        ]
+      ],
+      "pasan": [
+        [
+          "12960",
+          true
+        ],
+        [
+          "12967",
+          false
+        ]
+      ],
+      "cuenta": [
+        6,
+        6,
+        6,
+        2,
+        2,
+        2,
+        2
+      ],
+      "accesos": [
+        51,
+        45,
+        47,
+        45
+      ]
+    },
+    {
+      "date": "2026-12-19",
+      "todos": [
+        [
+          "12960",
+          true
+        ],
+        [
+          "12961",
+          false
+        ],
+        [
+          "12962",
+          true
+        ],
+        [
+          "12963",
+          false
+        ],
+        [
+          "12967",
+          false
+        ],
+        [
+          "12968",
+          true
+        ]
+      ],
+      "pasan": [
+        [
+          "12960",
+          true
+        ],
+        [
+          "12967",
+          false
+        ]
+      ],
+      "cuenta": [
+        6,
+        6,
+        6,
+        2,
+        2,
+        2,
+        2
+      ],
+      "accesos": [
+        33,
+        27,
+        29,
+        27
+      ]
+    },
+    {
+      "date": "2026-12-20",
+      "todos": [
+        [
+          "12960",
+          true
+        ],
+        [
+          "12961",
+          false
+        ],
+        [
+          "12962",
+          true
+        ],
+        [
+          "12963",
+          false
+        ],
+        [
+          "12967",
+          false
+        ],
+        [
+          "12968",
+          true
+        ]
+      ],
+      "pasan": [
+        [
+          "12960",
+          true
+        ],
+        [
+          "12967",
+          false
+        ]
+      ],
+      "cuenta": [
+        6,
+        6,
+        6,
+        2,
+        2,
+        2,
+        2
+      ],
+      "accesos": [
+        37,
+        31,
+        33,
+        32
+      ]
+    },
+    {
+      "date": "2026-12-21",
+      "todos": [
+        [
+          "12960",
+          true
+        ],
+        [
+          "12961",
+          false
+        ],
+        [
+          "12962",
+          true
+        ],
+        [
+          "12963",
+          false
+        ],
+        [
+          "12967",
+          false
+        ],
+        [
+          "12968",
+          true
+        ]
+      ],
+      "pasan": [
+        [
+          "12960",
+          true
+        ],
+        [
+          "12967",
+          false
+        ]
+      ],
+      "cuenta": [
+        6,
+        6,
+        6,
+        2,
+        2,
+        2,
+        2
+      ],
+      "accesos": [
+        54,
+        48,
+        50,
+        48
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "todos": [
+        [
+          "12960",
+          true
+        ],
+        [
+          "12961",
+          false
+        ],
+        [
+          "12962",
+          true
+        ],
+        [
+          "12963",
+          false
+        ],
+        [
+          "12967",
+          false
+        ],
+        [
+          "12968",
+          true
+        ]
+      ],
+      "pasan": [
+        [
+          "12960",
+          true
+        ],
+        [
+          "12967",
+          false
+        ]
+      ],
+      "cuenta": [
+        6,
+        6,
+        6,
+        2,
+        2,
+        2,
+        2
+      ],
+      "accesos": [
+        54,
+        48,
+        50,
+        48
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "todos": [
+        [
+          "12960",
+          true
+        ],
+        [
+          "12961",
+          false
+        ],
+        [
+          "12962",
+          true
+        ],
+        [
+          "12963",
+          false
+        ],
+        [
+          "12967",
+          false
+        ],
+        [
+          "12968",
+          true
+        ]
+      ],
+      "pasan": [
+        [
+          "12960",
+          true
+        ],
+        [
+          "12967",
+          false
+        ]
+      ],
+      "cuenta": [
+        6,
+        6,
+        6,
+        2,
+        2,
+        2,
+        2
+      ],
+      "accesos": [
+        54,
+        48,
+        50,
+        48
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "todos": [
+        [
+          "12960",
+          true
+        ],
+        [
+          "12961",
+          false
+        ],
+        [
+          "12962",
+          true
+        ],
+        [
+          "12963",
+          false
+        ],
+        [
+          "12967",
+          false
+        ],
+        [
+          "12968",
+          true
+        ]
+      ],
+      "pasan": [
+        [
+          "12960",
+          true
+        ],
+        [
+          "12967",
+          false
+        ]
+      ],
+      "cuenta": [
+        6,
+        6,
+        6,
+        2,
+        2,
+        2,
+        2
+      ],
+      "accesos": [
+        42,
+        36,
+        38,
+        37
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "todos": [
+        [
+          "12960",
+          true
+        ],
+        [
+          "12961",
+          false
+        ],
+        [
+          "12962",
+          true
+        ],
+        [
+          "12963",
+          false
+        ],
+        [
+          "12967",
+          false
+        ],
+        [
+          "12968",
+          true
+        ]
+      ],
+      "pasan": [
+        [
+          "12960",
+          true
+        ],
+        [
+          "12967",
+          false
+        ]
+      ],
+      "cuenta": [
+        6,
+        6,
+        6,
+        2,
+        2,
+        2,
+        2
+      ],
+      "accesos": [
+        36,
+        30,
+        32,
+        31
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "todos": [
+        [
+          "12960",
+          true
+        ],
+        [
+          "12961",
+          false
+        ],
+        [
+          "12962",
+          true
+        ],
+        [
+          "12963",
+          false
+        ],
+        [
+          "12967",
+          false
+        ],
+        [
+          "12968",
+          true
+        ]
+      ],
+      "pasan": [
+        [
+          "12960",
+          true
+        ],
+        [
+          "12967",
+          false
+        ]
+      ],
+      "cuenta": [
+        6,
+        6,
+        6,
+        2,
+        2,
+        2,
+        2
+      ],
+      "accesos": [
+        33,
+        27,
+        29,
+        27
+      ]
+    },
+    {
+      "date": "2026-12-27",
+      "todos": [
+        [
+          "12960",
+          true
+        ],
+        [
+          "12961",
+          false
+        ],
+        [
+          "12962",
+          true
+        ],
+        [
+          "12963",
+          false
+        ],
+        [
+          "12967",
+          false
+        ],
+        [
+          "12968",
+          true
+        ]
+      ],
+      "pasan": [
+        [
+          "12960",
+          true
+        ],
+        [
+          "12967",
+          false
+        ]
+      ],
+      "cuenta": [
+        6,
+        6,
+        6,
+        2,
+        2,
+        2,
+        2
+      ],
+      "accesos": [
+        37,
+        31,
+        33,
+        32
+      ]
+    },
+    {
+      "date": "2026-12-28",
+      "todos": [
+        [
+          "12960",
+          true
+        ],
+        [
+          "12961",
+          false
+        ],
+        [
+          "12962",
+          true
+        ],
+        [
+          "12963",
+          false
+        ],
+        [
+          "12967",
+          false
+        ],
+        [
+          "12968",
+          true
+        ]
+      ],
+      "pasan": [
+        [
+          "12960",
+          true
+        ],
+        [
+          "12967",
+          false
+        ]
+      ],
+      "cuenta": [
+        6,
+        6,
+        6,
+        2,
+        2,
+        2,
+        2
+      ],
+      "accesos": [
+        54,
+        48,
+        50,
+        48
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "todos": [
+        [
+          "12960",
+          true
+        ],
+        [
+          "12961",
+          false
+        ],
+        [
+          "12962",
+          true
+        ],
+        [
+          "12963",
+          false
+        ],
+        [
+          "12967",
+          false
+        ],
+        [
+          "12968",
+          true
+        ]
+      ],
+      "pasan": [
+        [
+          "12960",
+          true
+        ],
+        [
+          "12967",
+          false
+        ]
+      ],
+      "cuenta": [
+        6,
+        6,
+        6,
+        2,
+        2,
+        2,
+        2
+      ],
+      "accesos": [
+        54,
+        48,
+        50,
+        48
+      ]
+    },
+    {
+      "date": "2026-12-30",
+      "todos": [
+        [
+          "12960",
+          true
+        ],
+        [
+          "12961",
+          false
+        ],
+        [
+          "12962",
+          true
+        ],
+        [
+          "12963",
+          false
+        ],
+        [
+          "12967",
+          false
+        ],
+        [
+          "12968",
+          true
+        ]
+      ],
+      "pasan": [
+        [
+          "12960",
+          true
+        ],
+        [
+          "12967",
+          false
+        ]
+      ],
+      "cuenta": [
+        6,
+        6,
+        6,
+        2,
+        2,
+        2,
+        2
+      ],
+      "accesos": [
+        54,
+        48,
+        50,
+        48
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "todos": [
+        [
+          "12960",
+          true
+        ],
+        [
+          "12961",
+          false
+        ],
+        [
+          "12962",
+          true
+        ],
+        [
+          "12963",
+          false
+        ],
+        [
+          "12967",
+          false
+        ],
+        [
+          "12968",
+          true
+        ]
+      ],
+      "pasan": [
+        [
+          "12960",
+          true
+        ],
+        [
+          "12967",
+          false
+        ]
+      ],
+      "cuenta": [
+        6,
+        6,
+        6,
+        2,
+        2,
+        2,
+        2
+      ],
+      "accesos": [
+        42,
+        36,
+        38,
+        37
+      ]
+    },
+    {
+      "date": "2027-01-01",
+      "todos": [
+        [
+          "12960",
+          true
+        ],
+        [
+          "12961",
+          false
+        ],
+        [
+          "12962",
+          true
+        ],
+        [
+          "12963",
+          false
+        ],
+        [
+          "12967",
+          false
+        ],
+        [
+          "12968",
+          true
+        ]
+      ],
+      "pasan": [
+        [
+          "12960",
+          true
+        ],
+        [
+          "12967",
+          false
+        ]
+      ],
+      "cuenta": [
+        6,
+        6,
+        6,
+        2,
+        2,
+        2,
+        2
+      ],
+      "accesos": [
+        36,
+        30,
+        32,
+        31
+      ]
+    },
+    {
+      "date": "2027-01-02",
+      "todos": [
+        [
+          "12960",
+          true
+        ],
+        [
+          "12961",
+          false
+        ],
+        [
+          "12962",
+          true
+        ],
+        [
+          "12963",
+          false
+        ],
+        [
+          "12967",
+          false
+        ],
+        [
+          "12968",
+          true
+        ]
+      ],
+      "pasan": [
+        [
+          "12960",
+          true
+        ],
+        [
+          "12967",
+          false
+        ]
+      ],
+      "cuenta": [
+        6,
+        6,
+        6,
+        2,
+        2,
+        2,
+        2
+      ],
+      "accesos": [
+        33,
+        27,
+        29,
+        27
+      ]
+    },
+    {
+      "date": "2027-01-03",
+      "todos": [
+        [
+          "12960",
+          true
+        ],
+        [
+          "12961",
+          false
+        ],
+        [
+          "12962",
+          true
+        ],
+        [
+          "12963",
+          false
+        ],
+        [
+          "12967",
+          false
+        ],
+        [
+          "12968",
+          true
+        ]
+      ],
+      "pasan": [
+        [
+          "12960",
+          true
+        ],
+        [
+          "12967",
+          false
+        ]
+      ],
+      "cuenta": [
+        6,
+        6,
+        6,
+        2,
+        2,
+        2,
+        2
+      ],
+      "accesos": [
+        37,
+        31,
+        33,
+        32
+      ]
+    },
+    {
+      "date": "2027-01-04",
+      "todos": [
+        [
+          "12960",
+          true
+        ],
+        [
+          "12961",
+          false
+        ],
+        [
+          "12962",
+          true
+        ],
+        [
+          "12963",
+          false
+        ],
+        [
+          "12967",
+          false
+        ],
+        [
+          "12968",
+          true
+        ]
+      ],
+      "pasan": [
+        [
+          "12960",
+          true
+        ],
+        [
+          "12967",
+          false
+        ]
+      ],
+      "cuenta": [
+        6,
+        6,
+        6,
+        2,
+        2,
+        2,
+        2
+      ],
+      "accesos": [
+        54,
+        48,
+        50,
+        48
+      ]
+    },
+    {
+      "date": "2027-01-05",
+      "todos": [
+        [
+          "12960",
+          true
+        ],
+        [
+          "12961",
+          false
+        ],
+        [
+          "12962",
+          true
+        ],
+        [
+          "12963",
+          false
+        ],
+        [
+          "12967",
+          false
+        ],
+        [
+          "12968",
+          true
+        ]
+      ],
+      "pasan": [
+        [
+          "12960",
+          true
+        ],
+        [
+          "12967",
+          false
+        ]
+      ],
+      "cuenta": [
+        6,
+        6,
+        6,
+        2,
+        2,
+        2,
+        2
+      ],
+      "accesos": [
+        42,
+        36,
+        38,
+        36
+      ]
+    },
+    {
+      "date": "2027-01-06",
+      "todos": [
+        [
+          "12960",
+          true
+        ],
+        [
+          "12961",
+          false
+        ],
+        [
+          "12962",
+          true
+        ],
+        [
+          "12963",
+          false
+        ],
+        [
+          "12967",
+          false
+        ],
+        [
+          "12968",
+          true
+        ]
+      ],
+      "pasan": [
+        [
+          "12960",
+          true
+        ],
+        [
+          "12967",
+          false
+        ]
+      ],
+      "cuenta": [
+        6,
+        6,
+        6,
+        2,
+        2,
+        2,
+        2
+      ],
+      "accesos": [
+        39,
+        33,
+        35,
+        34
+      ]
+    },
+    {
+      "date": "2027-01-07",
+      "todos": [
+        [
+          "12960",
+          true
+        ],
+        [
+          "12961",
+          false
+        ],
+        [
+          "12962",
+          true
+        ],
+        [
+          "12963",
+          false
+        ],
+        [
+          "12967",
+          false
+        ],
+        [
+          "12968",
+          true
+        ]
+      ],
+      "pasan": [
+        [
+          "12960",
+          true
+        ],
+        [
+          "12967",
+          false
+        ]
+      ],
+      "cuenta": [
+        6,
+        6,
+        6,
+        2,
+        2,
+        2,
+        2
+      ],
+      "accesos": [
+        54,
+        48,
+        50,
+        48
+      ]
+    },
+    {
+      "date": "2027-01-08",
+      "todos": [
+        [
+          "12960",
+          true
+        ],
+        [
+          "12961",
+          false
+        ],
+        [
+          "12962",
+          true
+        ],
+        [
+          "12963",
+          false
+        ],
+        [
+          "12967",
+          false
+        ],
+        [
+          "12968",
+          true
+        ]
+      ],
+      "pasan": [
+        [
+          "12960",
+          true
+        ],
+        [
+          "12967",
+          false
+        ]
+      ],
+      "cuenta": [
+        6,
+        6,
+        6,
+        2,
+        2,
+        2,
+        2
+      ],
+      "accesos": [
+        51,
+        45,
+        47,
+        45
+      ]
+    },
+    {
+      "date": "2027-01-09",
+      "todos": [
+        [
+          "12960",
+          true
+        ],
+        [
+          "12961",
+          false
+        ],
+        [
+          "12962",
+          true
+        ],
+        [
+          "12963",
+          false
+        ],
+        [
+          "12967",
+          false
+        ],
+        [
+          "12968",
+          true
+        ]
+      ],
+      "pasan": [
+        [
+          "12960",
+          true
+        ],
+        [
+          "12967",
+          false
+        ]
+      ],
+      "cuenta": [
+        6,
+        6,
+        6,
+        2,
+        2,
+        2,
+        2
+      ],
+      "accesos": [
+        33,
+        27,
+        29,
+        27
+      ]
+    },
+    {
+      "date": "2027-01-10",
+      "todos": [
+        [
+          "12960",
+          true
+        ],
+        [
+          "12961",
+          false
+        ],
+        [
+          "12962",
+          true
+        ],
+        [
+          "12963",
+          false
+        ],
+        [
+          "12967",
+          false
+        ],
+        [
+          "12968",
+          true
+        ]
+      ],
+      "pasan": [
+        [
+          "12960",
+          true
+        ],
+        [
+          "12967",
+          false
+        ]
+      ],
+      "cuenta": [
+        6,
+        6,
+        6,
+        2,
+        2,
+        2,
+        2
+      ],
+      "accesos": [
+        37,
+        31,
+        33,
+        32
+      ]
+    },
+    {
+      "date": "2027-01-11",
+      "todos": [
+        [
+          "12960",
+          true
+        ],
+        [
+          "12961",
+          false
+        ],
+        [
+          "12962",
+          true
+        ],
+        [
+          "12963",
+          false
+        ],
+        [
+          "12967",
+          false
+        ],
+        [
+          "12968",
+          true
+        ]
+      ],
+      "pasan": [
+        [
+          "12960",
+          true
+        ],
+        [
+          "12967",
+          false
+        ]
+      ],
+      "cuenta": [
+        6,
+        6,
+        6,
+        2,
+        2,
+        2,
+        2
+      ],
+      "accesos": [
+        54,
+        48,
+        50,
+        48
+      ]
+    },
+    {
+      "date": "2027-01-12",
+      "todos": [
+        [
+          "12960",
+          true
+        ],
+        [
+          "12961",
+          false
+        ],
+        [
+          "12962",
+          true
+        ],
+        [
+          "12963",
+          false
+        ],
+        [
+          "12967",
+          false
+        ],
+        [
+          "12968",
+          true
+        ]
+      ],
+      "pasan": [
+        [
+          "12960",
+          true
+        ],
+        [
+          "12967",
+          false
+        ]
+      ],
+      "cuenta": [
+        6,
+        6,
+        6,
+        2,
+        2,
+        2,
+        2
+      ],
+      "accesos": [
+        54,
+        48,
+        50,
+        48
+      ]
+    },
+    {
+      "date": "2027-01-13",
+      "todos": [
+        [
+          "12960",
+          true
+        ],
+        [
+          "12961",
+          false
+        ],
+        [
+          "12962",
+          true
+        ],
+        [
+          "12963",
+          false
+        ],
+        [
+          "12967",
+          false
+        ],
+        [
+          "12968",
+          true
+        ]
+      ],
+      "pasan": [
+        [
+          "12960",
+          true
+        ],
+        [
+          "12967",
+          false
+        ]
+      ],
+      "cuenta": [
+        6,
+        6,
+        6,
+        2,
+        2,
+        2,
+        2
+      ],
+      "accesos": [
+        54,
+        48,
+        50,
+        48
+      ]
+    },
+    {
+      "date": "2027-01-14",
+      "todos": [
+        [
+          "12960",
+          true
+        ],
+        [
+          "12961",
+          false
+        ],
+        [
+          "12962",
+          true
+        ],
+        [
+          "12963",
+          false
+        ],
+        [
+          "12967",
+          false
+        ],
+        [
+          "12968",
+          true
+        ]
+      ],
+      "pasan": [
+        [
+          "12960",
+          true
+        ],
+        [
+          "12967",
+          false
+        ]
+      ],
+      "cuenta": [
+        6,
+        6,
+        6,
+        2,
+        2,
+        2,
+        2
+      ],
+      "accesos": [
+        54,
+        48,
+        50,
+        48
+      ]
+    },
+    {
+      "date": "2027-01-15",
+      "todos": [
+        [
+          "12960",
+          true
+        ],
+        [
+          "12961",
+          false
+        ],
+        [
+          "12962",
+          true
+        ],
+        [
+          "12963",
+          false
+        ],
+        [
+          "12967",
+          false
+        ],
+        [
+          "12968",
+          true
+        ]
+      ],
+      "pasan": [
+        [
+          "12960",
+          true
+        ],
+        [
+          "12967",
+          false
+        ]
+      ],
+      "cuenta": [
+        6,
+        6,
+        6,
+        2,
+        2,
+        2,
+        2
+      ],
+      "accesos": [
+        51,
+        45,
+        47,
+        45
+      ]
+    },
+    {
+      "date": "2027-01-16",
+      "todos": [
+        [
+          "12960",
+          true
+        ],
+        [
+          "12961",
+          false
+        ],
+        [
+          "12962",
+          true
+        ],
+        [
+          "12963",
+          false
+        ],
+        [
+          "12967",
+          false
+        ],
+        [
+          "12968",
+          true
+        ]
+      ],
+      "pasan": [
+        [
+          "12960",
+          true
+        ],
+        [
+          "12967",
+          false
+        ]
+      ],
+      "cuenta": [
+        6,
+        6,
+        6,
+        2,
+        2,
+        2,
+        2
+      ],
+      "accesos": [
+        33,
+        27,
+        29,
+        27
+      ]
+    },
+    {
+      "date": "2027-01-17",
+      "todos": [
+        [
+          "12960",
+          true
+        ],
+        [
+          "12961",
+          false
+        ],
+        [
+          "12962",
+          true
+        ],
+        [
+          "12963",
+          false
+        ],
+        [
+          "12967",
+          false
+        ],
+        [
+          "12968",
+          true
+        ]
+      ],
+      "pasan": [
+        [
+          "12960",
+          true
+        ],
+        [
+          "12967",
+          false
+        ]
+      ],
+      "cuenta": [
+        6,
+        6,
+        6,
+        2,
+        2,
+        2,
+        2
+      ],
+      "accesos": [
+        37,
+        31,
+        33,
+        32
+      ]
+    },
+    {
+      "date": "2027-01-18",
+      "todos": [
+        [
+          "12960",
+          true
+        ],
+        [
+          "12961",
+          false
+        ],
+        [
+          "12962",
+          true
+        ],
+        [
+          "12963",
+          false
+        ],
+        [
+          "12967",
+          false
+        ],
+        [
+          "12968",
+          true
+        ]
+      ],
+      "pasan": [
+        [
+          "12960",
+          true
+        ],
+        [
+          "12967",
+          false
+        ]
+      ],
+      "cuenta": [
+        6,
+        6,
+        6,
+        2,
+        2,
+        2,
+        2
+      ],
+      "accesos": [
+        54,
+        48,
+        50,
+        48
+      ]
+    },
+    {
+      "date": "2027-01-19",
+      "todos": [
+        [
+          "12960",
+          true
+        ],
+        [
+          "12961",
+          false
+        ],
+        [
+          "12962",
+          true
+        ],
+        [
+          "12963",
+          false
+        ],
+        [
+          "12967",
+          false
+        ],
+        [
+          "12968",
+          true
+        ]
+      ],
+      "pasan": [
+        [
+          "12960",
+          true
+        ],
+        [
+          "12967",
+          false
+        ]
+      ],
+      "cuenta": [
+        6,
+        6,
+        6,
+        2,
+        2,
+        2,
+        2
+      ],
+      "accesos": [
+        54,
+        48,
+        50,
+        48
+      ]
+    },
+    {
+      "date": "2027-01-20",
+      "todos": [
+        [
+          "12960",
+          true
+        ],
+        [
+          "12961",
+          false
+        ],
+        [
+          "12962",
+          true
+        ],
+        [
+          "12963",
+          false
+        ],
+        [
+          "12967",
+          false
+        ],
+        [
+          "12968",
+          true
+        ]
+      ],
+      "pasan": [
+        [
+          "12960",
+          true
+        ],
+        [
+          "12967",
+          false
+        ]
+      ],
+      "cuenta": [
+        6,
+        6,
+        6,
+        2,
+        2,
+        2,
+        2
+      ],
+      "accesos": [
+        54,
+        48,
+        50,
+        48
+      ]
+    },
+    {
+      "date": "2027-01-21",
+      "todos": [
+        [
+          "12960",
+          true
+        ],
+        [
+          "12961",
+          false
+        ],
+        [
+          "12962",
+          true
+        ],
+        [
+          "12963",
+          false
+        ],
+        [
+          "12967",
+          false
+        ],
+        [
+          "12968",
+          true
+        ]
+      ],
+      "pasan": [
+        [
+          "12960",
+          true
+        ],
+        [
+          "12967",
+          false
+        ]
+      ],
+      "cuenta": [
+        6,
+        6,
+        6,
+        2,
+        2,
+        2,
+        2
+      ],
+      "accesos": [
+        54,
+        48,
+        50,
+        48
+      ]
+    },
+    {
+      "date": "2027-01-22",
+      "todos": [
+        [
+          "12960",
+          true
+        ],
+        [
+          "12961",
+          false
+        ],
+        [
+          "12962",
+          true
+        ],
+        [
+          "12963",
+          false
+        ],
+        [
+          "12967",
+          false
+        ],
+        [
+          "12968",
+          true
+        ]
+      ],
+      "pasan": [
+        [
+          "12960",
+          true
+        ],
+        [
+          "12967",
+          false
+        ]
+      ],
+      "cuenta": [
+        6,
+        6,
+        6,
+        2,
+        2,
+        2,
+        2
+      ],
+      "accesos": [
+        51,
+        45,
+        47,
+        45
+      ]
+    },
+    {
+      "date": "2027-01-23",
+      "todos": [
+        [
+          "12960",
+          true
+        ],
+        [
+          "12961",
+          false
+        ],
+        [
+          "12962",
+          true
+        ],
+        [
+          "12963",
+          false
+        ],
+        [
+          "12967",
+          false
+        ],
+        [
+          "12968",
+          true
+        ]
+      ],
+      "pasan": [
+        [
+          "12960",
+          true
+        ],
+        [
+          "12967",
+          false
+        ]
+      ],
+      "cuenta": [
+        6,
+        6,
+        6,
+        2,
+        2,
+        2,
+        2
+      ],
+      "accesos": [
+        33,
+        27,
+        29,
+        27
+      ]
+    },
+    {
+      "date": "2027-01-24",
+      "todos": [
+        [
+          "12960",
+          true
+        ],
+        [
+          "12961",
+          false
+        ],
+        [
+          "12962",
+          true
+        ],
+        [
+          "12963",
+          false
+        ],
+        [
+          "12967",
+          false
+        ],
+        [
+          "12968",
+          true
+        ]
+      ],
+      "pasan": [
+        [
+          "12960",
+          true
+        ],
+        [
+          "12967",
+          false
+        ]
+      ],
+      "cuenta": [
+        6,
+        6,
+        6,
+        2,
+        2,
+        2,
+        2
+      ],
+      "accesos": [
+        37,
+        31,
+        33,
+        32
+      ]
+    }
+  ],
+  "cierres": [
+    {
+      "segment_id": "conv-ourense-santiago:bif-coto-da-torre:salida-coto",
+      "date": "2026-12-18",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [
+        "12960",
+        "12961",
+        "12962",
+        "12963",
+        "12967",
+        "12968"
+      ]
+    },
+    {
+      "segment_id": "conv-ourense-santiago:a-friela-maside:o-carballino",
+      "date": "2026-12-18",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [
+        "12960",
+        "12961",
+        "12962",
+        "12963",
+        "12967",
+        "12968"
+      ]
+    },
+    {
+      "segment_id": "conv-ourense-santiago:o-carballino:o-irixo",
+      "date": "2026-12-18",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [
+        "12960",
+        "12967"
+      ]
+    },
+    {
+      "segment_id": "conv-ourense-santiago:vedra-rivadulla:bif-a-grandeira",
+      "date": "2026-12-18",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [
+        "12960",
+        "12967"
+      ]
+    },
+    {
+      "segment_id": "conv-ourense-santiago:bif-coto-da-torre:salida-coto",
+      "date": "2026-12-25",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [
+        "12960",
+        "12961",
+        "12962",
+        "12963",
+        "12967",
+        "12968"
+      ]
+    },
+    {
+      "segment_id": "conv-ourense-santiago:o-irixo:lalin",
+      "date": "2027-01-01",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [
+        "12960",
+        "12967"
+      ]
+    },
+    {
+      "segment_id": "conv-ourense-santiago:bif-coto-da-torre:salida-coto",
+      "date": "2027-01-24",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [
+        "12960",
+        "12961",
+        "12962",
+        "12963",
+        "12967",
+        "12968"
+      ]
+    },
+    {
+      "segment_id": "conv-ourense-santiago:vedra-rivadulla:bif-a-grandeira",
+      "date": "2027-01-24",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [
+        "12960",
+        "12967"
+      ]
+    }
+  ],
+  "rutas": [
+    {
+      "from": "ourense",
+      "to": "o-carballino",
+      "km": 30.4,
+      "nodos": [
+        "ourense",
+        "bif-coto-da-torre",
+        "salida-coto",
+        "a-friela-maside",
+        "o-carballino"
+      ],
+      "distancias": [
+        30.4
+      ]
+    },
+    {
+      "from": "o-carballino",
+      "to": "ourense",
+      "km": 30.4,
+      "nodos": [
+        "o-carballino",
+        "a-friela-maside",
+        "salida-coto",
+        "bif-coto-da-torre",
+        "ourense"
+      ],
+      "distancias": [
+        30.4
+      ]
+    },
+    {
+      "from": "ourense",
+      "to": "santiago",
+      "km": 129.3,
+      "nodos": [
+        "ourense",
+        "bif-coto-da-torre",
+        "salida-coto",
+        "a-friela-maside",
+        "o-carballino",
+        "o-irixo",
+        "lalin",
+        "vedra-rivadulla",
+        "bif-a-grandeira",
+        "bif-conxo",
+        "santiago"
+      ],
+      "distancias": [
+        87.8,
+        129.3
+      ]
+    },
+    {
+      "from": "santiago",
+      "to": "ourense",
+      "km": 129.3,
+      "nodos": [
+        "santiago",
+        "bif-conxo",
+        "bif-a-grandeira",
+        "vedra-rivadulla",
+        "lalin",
+        "o-irixo",
+        "o-carballino",
+        "a-friela-maside",
+        "salida-coto",
+        "bif-coto-da-torre",
+        "ourense"
+      ],
+      "distancias": [
+        87.8,
+        129.3
+      ]
+    },
+    {
+      "from": "a-friela-maside",
+      "to": "o-carballino",
+      "km": 4.2,
+      "nodos": [
+        "a-friela-maside",
+        "o-carballino"
+      ],
+      "distancias": [
+        4.2
+      ]
+    },
+    {
+      "from": "o-carballino",
+      "to": "a-friela-maside",
+      "km": 4.2,
+      "nodos": [
+        "o-carballino",
+        "a-friela-maside"
+      ],
+      "distancias": [
+        4.2
+      ]
+    },
+    {
+      "from": "ourense",
+      "to": "o-irixo",
+      "km": 49.3,
+      "nodos": [
+        "ourense",
+        "bif-coto-da-torre",
+        "salida-coto",
+        "a-friela-maside",
+        "o-carballino",
+        "o-irixo"
+      ],
+      "distancias": [
+        49.3
+      ]
+    },
+    {
+      "from": "o-irixo",
+      "to": "ourense",
+      "km": 49.3,
+      "nodos": [
+        "o-irixo",
+        "o-carballino",
+        "a-friela-maside",
+        "salida-coto",
+        "bif-coto-da-torre",
+        "ourense"
+      ],
+      "distancias": [
+        49.3
+      ]
+    },
+    {
+      "from": "o-carballino",
+      "to": "santiago",
+      "km": 98.9,
+      "nodos": [
+        "o-carballino",
+        "o-irixo",
+        "lalin",
+        "vedra-rivadulla",
+        "bif-a-grandeira",
+        "bif-conxo",
+        "santiago"
+      ],
+      "distancias": [
+        98.9,
+        118.3
+      ]
+    },
+    {
+      "from": "santiago",
+      "to": "o-carballino",
+      "km": 98.9,
+      "nodos": [
+        "santiago",
+        "bif-conxo",
+        "bif-a-grandeira",
+        "vedra-rivadulla",
+        "lalin",
+        "o-irixo",
+        "o-carballino"
+      ],
+      "distancias": [
+        98.9,
+        118.3
+      ]
+    },
+    {
+      "from": "lalin",
+      "to": "santiago",
+      "km": 62.9,
+      "nodos": [
+        "lalin",
+        "vedra-rivadulla",
+        "bif-a-grandeira",
+        "bif-conxo",
+        "santiago"
+      ],
+      "distancias": [
+        62.9
+      ]
+    },
+    {
+      "from": "santiago",
+      "to": "lalin",
+      "km": 62.9,
+      "nodos": [
+        "santiago",
+        "bif-conxo",
+        "bif-a-grandeira",
+        "vedra-rivadulla",
+        "lalin"
+      ],
+      "distancias": [
+        62.9
+      ]
+    },
+    {
+      "from": "o-irixo",
+      "to": "lalin",
+      "km": 17.1,
+      "nodos": [
+        "o-irixo",
+        "lalin"
+      ],
+      "distancias": [
+        17.1
+      ]
+    },
+    {
+      "from": "lalin",
+      "to": "o-irixo",
+      "km": 17.1,
+      "nodos": [
+        "lalin",
+        "o-irixo"
+      ],
+      "distancias": [
+        17.1
+      ]
+    },
+    {
+      "from": "a-friela-maside",
+      "to": "lalin",
+      "km": 40.1,
+      "nodos": [
+        "a-friela-maside",
+        "o-carballino",
+        "o-irixo",
+        "lalin"
+      ],
+      "distancias": [
+        40.1
+      ]
+    },
+    {
+      "from": "lalin",
+      "to": "a-friela-maside",
+      "km": 40.1,
+      "nodos": [
+        "lalin",
+        "o-irixo",
+        "o-carballino",
+        "a-friela-maside"
+      ],
+      "distancias": [
+        40.1
+      ]
+    },
+    {
+      "from": "ourense",
+      "to": "lalin",
+      "km": 66.4,
+      "nodos": [
+        "ourense",
+        "bif-coto-da-torre",
+        "salida-coto",
+        "a-friela-maside",
+        "o-carballino",
+        "o-irixo",
+        "lalin"
+      ],
+      "distancias": [
+        66.4
+      ]
+    },
+    {
+      "from": "lalin",
+      "to": "ourense",
+      "km": 66.4,
+      "nodos": [
+        "lalin",
+        "o-irixo",
+        "o-carballino",
+        "a-friela-maside",
+        "salida-coto",
+        "bif-coto-da-torre",
+        "ourense"
+      ],
+      "distancias": [
+        66.4
+      ]
+    }
+  ],
+  "destinos": {
+    "a-friela-maside": [
+      "lalin",
+      "o-carballino",
+      "o-irixo",
+      "ourense",
+      "santiago"
+    ],
+    "o-carballino": [
+      "a-friela-maside",
+      "lalin",
+      "o-irixo",
+      "ourense",
+      "santiago"
+    ],
+    "o-irixo": [
+      "a-friela-maside",
+      "lalin",
+      "o-carballino",
+      "ourense",
+      "santiago"
+    ],
+    "lalin": [
+      "a-friela-maside",
+      "o-carballino",
+      "o-irixo",
+      "ourense",
+      "santiago"
+    ]
+  }
+}

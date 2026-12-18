@@ -1,0 +1,165 @@
+{
+  "commit": "c04965aa23b06370dbf5020841d17ad86fcbd716",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-18T07:41:24+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-18T06:43:57.424Z",
+    "fin": "2026-12-18T06:45:24.634Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 2026,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/conv-ourense-santiago",
+        "identificador": "esquema",
+        "t": 2538,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/conv-ourense-santiago:a-friela-maside:o-carballino",
+        "identificador": "lista-servicios",
+        "t": 7730,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/conv-ourense-santiago:o-irixo:lalin",
+        "identificador": "lista-servicios",
+        "t": 5565,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/lav-ourense-santiago:bif-coto-da-torre:bif-a-grandeira",
+        "identificador": "lista-servicios",
+        "t": 9316,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/nodo/o-carballino",
+        "identificador": "lista-destinos",
+        "t": 3894,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/ourense/santiago",
+        "identificador": "recorrido",
+        "t": 1647,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/santiago/ourense",
+        "identificador": "recorrido",
+        "t": 2401,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/conv-ourense-santiago:o-irixo:lalin/cierre/2026-12-18/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 7420,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "tiles.openfreemap.org net::ERR_ABORTED": 5
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 120
+  },
+  "movil": {
+    "inicio": "2026-12-18T06:45:24.784Z",
+    "fin": "2026-12-18T06:46:37.954Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 2510,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/conv-ourense-santiago",
+        "identificador": "esquema",
+        "t": 2034,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/conv-ourense-santiago:a-friela-maside:o-carballino",
+        "identificador": "lista-servicios",
+        "t": 7398,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/conv-ourense-santiago:o-irixo:lalin",
+        "identificador": "lista-servicios",
+        "t": 6938,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/lav-ourense-santiago:bif-coto-da-torre:bif-a-grandeira",
+        "identificador": "lista-servicios",
+        "t": 3493,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/nodo/o-carballino",
+        "identificador": "lista-destinos",
+        "t": 7854,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/ourense/santiago",
+        "identificador": "recorrido",
+        "t": 2046,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/santiago/ourense",
+        "identificador": "recorrido",
+        "t": 1222,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/conv-ourense-santiago:o-irixo:lalin/cierre/2026-12-18/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 6108,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "tiles.openfreemap.org net::ERR_ABORTED": 1
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 74
+  }
+}
