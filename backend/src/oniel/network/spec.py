@@ -665,6 +665,9 @@ class SharedSection(BaseModel):
 
     model_config = ConfigDict(extra="forbid")
     train_number: str = Field(min_length=1)
+    # Parada intermedia del tren que no figura en el billete de enlace.
+    # Se exige el código y se cotejan los dos segundos del horario completo.
+    train_only_stop: tuple[str, int, int] | None = None
     # Una diferencia horaria localizada, solo si se ha cotejado en las dos ofertas.
     difference: tuple[str, tuple[int, int], tuple[int, int]] | None = None
 

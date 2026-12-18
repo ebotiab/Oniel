@@ -5736,6 +5736,140 @@
           "trip_ids": [
             "3812012026-12-15"
           ]
+        },
+        {
+          "source_id": "renfe-md-antequera-algeciras-2026-03",
+          "road": "todo",
+          "trip_ids": [
+            "1306212026-12-15",
+            "1306212027-01-01",
+            "1306312026-12-15",
+            "1306312026-12-21",
+            "1306312027-01-01",
+            "1306312027-01-04",
+            "1306412026-12-15",
+            "1306412027-01-01",
+            "1306512026-12-15",
+            "1306512027-01-01",
+            "1307612026-12-15",
+            "1307612026-12-21",
+            "1307612027-01-01",
+            "1307612027-01-04",
+            "1307712026-12-15",
+            "1307712027-01-01",
+            "3506212026-12-15",
+            "3506212027-01-01",
+            "3506412026-12-15",
+            "3506412027-01-01",
+            "3506512026-12-15",
+            "3506512027-01-01",
+            "3507712026-12-15",
+            "3507712027-01-01"
+          ]
+        },
+        {
+          "source_id": "renfe-madrid-algeciras-2026-04",
+          "road": [
+            "55007",
+            "55018",
+            "55020"
+          ],
+          "shared_section": {
+            "train_number": "02082"
+          },
+          "trip_ids": [
+            "0936612026-12-16",
+            "0936612026-12-17",
+            "0936612027-01-01"
+          ]
+        },
+        {
+          "source_id": "renfe-madrid-algeciras-2026-04",
+          "road": [
+            "55007"
+          ],
+          "shared_section": {
+            "train_number": "02082"
+          },
+          "trip_ids": [
+            "0936622026-12-16",
+            "0936622026-12-17",
+            "0936622027-01-01"
+          ]
+        },
+        {
+          "source_id": "renfe-madrid-algeciras-2026-04",
+          "road": [
+            "55020",
+            "55018",
+            "55007"
+          ],
+          "shared_section": {
+            "train_number": "02193",
+            "train_only_stop": [
+              "02002",
+              69960,
+              70020
+            ]
+          },
+          "trip_ids": [
+            "0933112026-12-16"
+          ]
+        },
+        {
+          "source_id": "renfe-madrid-algeciras-2026-04",
+          "road": [
+            "55007"
+          ],
+          "shared_section": {
+            "train_number": "02193",
+            "train_only_stop": [
+              "02002",
+              69960,
+              70020
+            ]
+          },
+          "trip_ids": [
+            "0933122026-12-16"
+          ]
+        },
+        {
+          "source_id": "renfe-madrid-algeciras-2026-04",
+          "road": [
+            "55020",
+            "55018",
+            "55007"
+          ],
+          "shared_section": {
+            "train_number": "02193",
+            "train_only_stop": [
+              "02002",
+              70260,
+              70320
+            ]
+          },
+          "trip_ids": [
+            "0933112026-12-17",
+            "0933112027-01-01"
+          ]
+        },
+        {
+          "source_id": "renfe-madrid-algeciras-2026-04",
+          "road": [
+            "55007"
+          ],
+          "shared_section": {
+            "train_number": "02193",
+            "train_only_stop": [
+              "02002",
+              70260,
+              70320
+            ]
+          },
+          "trip_ids": [
+            "0933122026-12-17",
+            "0933122027-01-01"
+          ]
         }
       ],
       "stop_id_aliases": {},
@@ -7996,6 +8130,102 @@
             "3812012026-12-16",
             "3812012027-01-01"
           ]
+        },
+        {
+          "source_id": "renfe-md-antequera-algeciras-2026-03",
+          "road": "todo",
+          "trip_ids": [
+            "1306212026-12-16",
+            "1306212027-01-01",
+            "1306312026-12-16",
+            "1306312026-12-21",
+            "1306312027-01-01",
+            "1306312027-01-04",
+            "1306412026-12-16",
+            "1306412027-01-01",
+            "1306512026-12-16",
+            "1306512027-01-01",
+            "1307612026-12-16",
+            "1307612026-12-21",
+            "1307612027-01-01",
+            "1307612027-01-04",
+            "1307712026-12-16",
+            "1307712027-01-01",
+            "3506212026-12-16",
+            "3506212027-01-01",
+            "3506412026-12-16",
+            "3506412027-01-01",
+            "3506512026-12-16",
+            "3506512027-01-01",
+            "3507712026-12-16",
+            "3507712027-01-01"
+          ]
+        },
+        {
+          "source_id": "renfe-madrid-algeciras-2026-04",
+          "road": [
+            "55007",
+            "55018",
+            "55020"
+          ],
+          "shared_section": {
+            "train_number": "02082"
+          },
+          "trip_ids": [
+            "0936612026-12-17",
+            "0936612027-01-01"
+          ]
+        },
+        {
+          "source_id": "renfe-madrid-algeciras-2026-04",
+          "road": [
+            "55007"
+          ],
+          "shared_section": {
+            "train_number": "02082"
+          },
+          "trip_ids": [
+            "0936622026-12-17",
+            "0936622027-01-01"
+          ]
+        },
+        {
+          "source_id": "renfe-madrid-algeciras-2026-04",
+          "road": [
+            "55020",
+            "55018",
+            "55007"
+          ],
+          "shared_section": {
+            "train_number": "02193",
+            "train_only_stop": [
+              "02002",
+              70260,
+              70320
+            ]
+          },
+          "trip_ids": [
+            "0933112026-12-17",
+            "0933112027-01-01"
+          ]
+        },
+        {
+          "source_id": "renfe-madrid-algeciras-2026-04",
+          "road": [
+            "55007"
+          ],
+          "shared_section": {
+            "train_number": "02193",
+            "train_only_stop": [
+              "02002",
+              70260,
+              70320
+            ]
+          },
+          "trip_ids": [
+            "0933122026-12-17",
+            "0933122027-01-01"
+          ]
         }
       ]
     },
@@ -10186,6 +10416,102 @@
           "trip_ids": [
             "3812012026-12-17",
             "3812012027-01-01"
+          ]
+        },
+        {
+          "source_id": "renfe-md-antequera-algeciras-2026-03",
+          "road": "todo",
+          "trip_ids": [
+            "1306212026-12-17",
+            "1306212027-01-01",
+            "1306312026-12-17",
+            "1306312026-12-21",
+            "1306312027-01-01",
+            "1306312027-01-04",
+            "1306412026-12-17",
+            "1306412027-01-01",
+            "1306512026-12-17",
+            "1306512027-01-01",
+            "1307612026-12-17",
+            "1307612026-12-21",
+            "1307612027-01-01",
+            "1307612027-01-04",
+            "1307712026-12-17",
+            "1307712027-01-01",
+            "3506212026-12-17",
+            "3506212027-01-01",
+            "3506412026-12-17",
+            "3506412027-01-01",
+            "3506512026-12-17",
+            "3506512027-01-01",
+            "3507712026-12-17",
+            "3507712027-01-01"
+          ]
+        },
+        {
+          "source_id": "renfe-madrid-algeciras-2026-04",
+          "road": [
+            "55007",
+            "55018",
+            "55020"
+          ],
+          "shared_section": {
+            "train_number": "02082"
+          },
+          "trip_ids": [
+            "0936612026-12-18",
+            "0936612027-01-01"
+          ]
+        },
+        {
+          "source_id": "renfe-madrid-algeciras-2026-04",
+          "road": [
+            "55007"
+          ],
+          "shared_section": {
+            "train_number": "02082"
+          },
+          "trip_ids": [
+            "0936622026-12-18",
+            "0936622027-01-01"
+          ]
+        },
+        {
+          "source_id": "renfe-madrid-algeciras-2026-04",
+          "road": [
+            "55020",
+            "55018",
+            "55007"
+          ],
+          "shared_section": {
+            "train_number": "02193",
+            "train_only_stop": [
+              "02002",
+              70260,
+              70320
+            ]
+          },
+          "trip_ids": [
+            "0933112026-12-18",
+            "0933112027-01-01"
+          ]
+        },
+        {
+          "source_id": "renfe-madrid-algeciras-2026-04",
+          "road": [
+            "55007"
+          ],
+          "shared_section": {
+            "train_number": "02193",
+            "train_only_stop": [
+              "02002",
+              70260,
+              70320
+            ]
+          },
+          "trip_ids": [
+            "0933122026-12-18",
+            "0933122027-01-01"
           ]
         }
       ]
@@ -15982,6 +16308,30 @@
       "coverage": "Vías a ambos lados de Torrelavega Centro y señalización entre Puente San Miguel y Torrelavega Centro.",
       "notes": "El anejo 13 describe el bloqueo automático en vía única hacia Puente San Miguel y el control desde el CTC de Santander. Hacia Barreda se han anunciado cambios en la señalización.",
       "file": "raw/adif/consulta_torrelavega_2026-12-18.json"
+    },
+    {
+      "id": "renfe-md-antequera-algeciras-2026-03",
+      "name": "Renfe ajusta los horarios del plan alternativo de transporte para los MD Algeciras-Antequera AV desde el 16 de marzo",
+      "publisher": "Renfe",
+      "url": "https://grupo.renfe.com/es/es/sala-de-prensa/noticias/2026/03/renfe-ajusta-horarios-md-algeciras-antequera",
+      "license": "Consulta pública. © Renfe",
+      "license_url": null,
+      "retrieved_on": "2026-12-18",
+      "coverage": "Renfe organiza todos los viajes de Media Distancia entre Algeciras y Antequera AV por carretera desde el 16 de marzo. Hay seis servicios rápidos y cuatro con paradas intermedias.",
+      "notes": "Los diez números del plan se cotejan por viaje, incluidas las variantes de fin de año. No se trasladan al mapa como trenes.",
+      "file": "raw/interrupciones/consultas_algeciras_2026-12-18.json"
+    },
+    {
+      "id": "renfe-madrid-algeciras-2026-04",
+      "name": "Servicio alternativo de transporte para la relación Madrid-Algeciras desde el 30 de abril",
+      "publisher": "Renfe",
+      "url": "https://grupo.renfe.com/es/es/sala-de-prensa/noticias/2026/04/servicio-alternativo-transporte-madrid-algeciras",
+      "license": "Consulta pública. © Renfe",
+      "license_url": null,
+      "retrieved_on": "2026-12-18",
+      "coverage": "Renfe mantiene el viaje combinado en ambos sentidos hasta el fin de los trabajos. Para Algeciras y San Roque el cambio entre AVE y autobús se hace en Málaga. Para Ronda se hace en Antequera-Santa Ana.",
+      "notes": "Las horas de salida de Madrid y Algeciras coinciden con las ofertas 09366 y 09331. Se conservan los AVE 02082 y 02193 con su calendario y todas sus paradas. No se interpreta como un tren directo la parte del billete hasta Algeciras.",
+      "file": "raw/interrupciones/consultas_algeciras_2026-12-18.json"
     }
   ]
 }

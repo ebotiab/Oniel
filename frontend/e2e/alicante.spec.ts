@@ -86,10 +86,11 @@ test('los tramos conservan sus recuentos del 18 de diciembre y los del 15 de ene
     ['lav-madrid-barcelona:bif-moncasi:bif-cambiador-zaragoza', 50, 19, 49, 19],
     ['lav-madrid-barcelona:calatayud:cambiador-plasencia-de-jalon', 81, 30, 76, 30],
     // El fichero del 18 retira catorce circulaciones del 15 de enero
-    // entre Madrid y Andalucía. Se conservan los dos días de comparación.
-    ['lav-madrid-sevilla:adamuz:cordoba', 68, 28, 79, 28],
-    ['lav-madrid-sevilla:bif-yeles:bif-la-sagra', 120, 28, 131, 28],
-    ['lav-madrid-sevilla:cordoba:bif-malaga', 90, 28, 101, 28],
+    // entre Madrid y Andalucía. En ambas fechas se cuentan los AVE 02082 y 02193 una
+    // sola vez, aunque se vendan también como enlaces con el autobús a Algeciras.
+    ['lav-madrid-sevilla:adamuz:cordoba', 66, 28, 77, 28],
+    ['lav-madrid-sevilla:bif-yeles:bif-la-sagra', 118, 28, 129, 28],
+    ['lav-madrid-sevilla:cordoba:bif-malaga', 88, 28, 99, 28],
   ] as const
   for (const [id, renfeDic, iryoDic, renfeEne, iryoEne] of tramos) {
     for (const [date, renfe, iryo] of [['2026-12-18', renfeDic, iryoDic], ['2027-01-15', renfeEne, iryoEne]] as const) {
@@ -101,6 +102,12 @@ test('los tramos conservan sus recuentos del 18 de diciembre y los del 15 de ene
       expect(operadores.filter((o) => o === 'renfe')).toHaveLength(renfe)
       expect(operadores.filter((o) => o === 'iryo')).toHaveLength(iryo)
       expect(operadores).toHaveLength(renfe + iryo)
+      if (id.startsWith('lav-madrid-sevilla:')) {
+        const numeros = datos.passes.map((p) => p.service.train_number)
+        expect(numeros.filter((n) => n === '02082' || n === '02193').sort()).toEqual(['02082', '02193'])
+        expect(numeros).not.toContain('09331')
+        expect(numeros).not.toContain('09366')
+      }
     }
   }
   // El viernes de enero solo constan trenes de Renfe al sur de Albacete.

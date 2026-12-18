@@ -46,7 +46,7 @@
     {"id": "bif-bobadilla", "name": "Bifurcación Bobadilla", "kind": "bifurcacion", "rank": "secundario", "position": {"lon": -4.6409519, "lat": 37.0437736}, "reference_pk_km": 105.753,
      "description": "Punto donde se une a la línea de Granada el enlace que viene de Málaga. Por él los trenes entre Málaga y Granada van directos, sin pasar por Antequera-Santa Ana, desde abril de 2022."},
     {"id": "antequera-av", "name": "Antequera AV", "kind": "estacion", "adif_code": "02030", "position": {"lon": -4.5613719, "lat": 37.029483}, "reference_pk_km": 113.417,
-     "description": "Estación junto al casco urbano de Antequera, abierta el 25 de enero de 2023. Es la segunda estación de alta velocidad del municipio, con Antequera-Santa Ana."},
+     "description": "Estación junto al casco urbano de Antequera, abierta el 25 de enero de 2023. Es la segunda estación de alta velocidad del municipio, con Antequera-Santa Ana. Según el plan de Renfe del 16 de marzo de 2026, revisado el 18 de diciembre, los viajes regionales entre Antequera AV y Algeciras se hacen en autobús. Los servicios con más paradas también atienden las estaciones pequeñas de la línea."},
     {"id": "bif-archidona", "name": "Bifurcación Archidona", "kind": "bifurcacion", "rank": "secundario", "position": {"lon": -4.4231253, "lat": 37.118794},
      "description": "Aquí las dos vías que vienen de Antequera se juntan en una. Desde este punto hasta Granada la línea es de vía única; Adif ha licitado las obras para poner la segunda vía."},
     {"id": "bif-riofrio", "name": "Bifurcación Riofrío", "kind": "bifurcacion", "rank": "secundario", "position": {"lon": -4.2155763, "lat": 37.1370894},
@@ -102,7 +102,7 @@
     "56312": {"exits": ["granada"]}
   },
   "corridor_filter": {
-    "description": "Se importan los viajes del GTFS que paran en al menos dos estaciones de la línea y en alguna de las tres que solo tiene ella (Antequera AV, Loja y Granada): los AVE, Alvia y Avant de Madrid, Barcelona y Sevilla a Granada y Almería, y los Avant de Málaga a Granada, que entran por la bifurcación Bobadilla. Quedan fuera los trenes de Media Distancia entre Antequera AV y Algeciras, que paran en Antequera AV y en Antequera-Santa Ana pero van por las vías convencionales (todos paran en Ronda), y los de Granada a Almería, que solo tocan la línea en Granada.",
+    "description": "Se importan los viajes del GTFS que paran en al menos dos estaciones de la línea y en alguna de las tres que solo tiene ella (Antequera AV, Loja y Granada): los AVE, Alvia y Avant de Madrid, Barcelona y Sevilla a Granada y Almería, y los Avant de Málaga a Granada, que entran por la bifurcación Bobadilla. Se excluyen los servicios de Media Distancia de Antequera AV a Algeciras, que en condiciones normales van por la vía convencional, y los de Granada a Almería, que solo tocan la línea en Granada.",
     "required_stop_ids": [],
     "any_of_stop_ids": ["02030", "05012", "05000"],
     "min_node_stops": 2,
