@@ -547,7 +547,21 @@
         "bif-faxil",
         "bif-san-amaro"
       ],
-      "aside": true
+      "aside": true,
+      "via_by_exit": {
+        "bif-faxil": [
+          {
+            "line": "faxil-san-amaro",
+            "node": "bif-faxil"
+          }
+        ],
+        "bif-san-amaro": [
+          {
+            "line": "faxil-san-amaro",
+            "node": "bif-san-amaro"
+          }
+        ]
+      }
     },
     "23008": {
       "node": "vilagarcia-de-arousa"
@@ -557,21 +571,63 @@
         "bif-angueira",
         "vilagarcia-de-arousa"
       ],
-      "aside": true
+      "aside": true,
+      "via_by_exit": {
+        "bif-angueira": [
+          {
+            "line": "angueira-vilagarcia",
+            "node": "bif-angueira"
+          }
+        ],
+        "vilagarcia-de-arousa": [
+          {
+            "line": "angueira-vilagarcia",
+            "node": "vilagarcia-de-arousa"
+          }
+        ]
+      }
     },
     "23010": {
       "exits": [
         "bif-angueira",
         "vilagarcia-de-arousa"
       ],
-      "aside": true
+      "aside": true,
+      "via_by_exit": {
+        "bif-angueira": [
+          {
+            "line": "angueira-vilagarcia",
+            "node": "bif-angueira"
+          }
+        ],
+        "vilagarcia-de-arousa": [
+          {
+            "line": "angueira-vilagarcia",
+            "node": "vilagarcia-de-arousa"
+          }
+        ]
+      }
     },
     "23011": {
       "exits": [
         "bif-angueira",
         "vilagarcia-de-arousa"
       ],
-      "aside": true
+      "aside": true,
+      "via_by_exit": {
+        "bif-angueira": [
+          {
+            "line": "angueira-vilagarcia",
+            "node": "bif-angueira"
+          }
+        ],
+        "vilagarcia-de-arousa": [
+          {
+            "line": "angueira-vilagarcia",
+            "node": "vilagarcia-de-arousa"
+          }
+        ]
+      }
     },
     "23013": {
       "node": "osebe"
@@ -650,20 +706,17 @@
     "99143": {
       "exits": [
         "a-coruna"
-      ],
-      "track_km": 0.1
+      ]
     },
     "99159": {
       "exits": [
         "santiago"
-      ],
-      "track_km": 0.1
+      ]
     },
     "99161": {
       "exits": [
         "pontevedra"
-      ],
-      "track_km": 0.1
+      ]
     }
   },
   "corridor_filter": {

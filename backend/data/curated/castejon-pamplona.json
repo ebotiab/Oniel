@@ -457,6 +457,17 @@
     "70600": {
       "exits": [
         "castejon-de-ebro"
+      ],
+      "via": [
+        {
+          "line": "zaragoza-castejon-logrono",
+          "node": "castejon-de-ebro",
+          "connection_after": "convencional-plasencia-de-jalon-tudela"
+        },
+        {
+          "line": "lav-madrid-barcelona",
+          "node": "cambiador-plasencia-de-jalon"
+        }
       ]
     },
     "80005": {
