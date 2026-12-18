@@ -401,6 +401,103 @@ function limitePorInicio(graph: Graph, start: string, corto: Step[], razon: numb
   }
 }
 
+// Un cierre puede tener cientos de miles de rodeos. Solo necesitan compararse
+// los que podrían aparecer entre los doce visibles, pero se cuentan todos.
+// Las dos rutas de un baipás completo comparten clave, incluso si el rodeo
+// más corto se descubre después. Cada salida guarda sus propias claves.
+function detourCounter(graph: Graph, lineLength: number, ratio: number | null) {
+  const spans = bypassSpans(graph)
+  // La clave de cada trecho se calcula una vez. Todos los códigos tienen
+  // la misma longitud, así que el orden y las repeticiones se conservan.
+  const width = graph.edges.length.toString(36).length
+  const codes = new Map(graph.edges.map(({ id }, i) => [id, i.toString(36).padStart(width, '0')]))
+  const entrances = new Map<Step, { far: string; token: string }[]>()
+  function encode(steps: Step[]) {
+    const marks: number[] = []
+    let text = ''
+    for (const [i, step] of steps.entries()) {
+      const [edge, next] = step
+      text += codes.get(edge.id)!
+      // Las inversiones pueden reutilizar el mismo paso en más de una salida.
+      if (entrances.has(step)) {
+        marks.push(i)
+        continue
+      }
+      const from = edge.a === next ? edge.b : edge.a
+      for (const { a, b, parent } of spans) {
+        if ((a !== from && b !== from) || lineKey(graph, edge) !== parent) continue
+        const options = entrances.get(step) ?? []
+        if (!options.length) marks.push(i)
+        options.push({ far: from === a ? b : a, token: `~${parent}:${a}:${b}~` })
+        entrances.set(step, options)
+      }
+    }
+    return { marks, text }
+  }
+
+  // Igual que bypassKey, pero solo examina las entradas de baipás. Guarda
+  // una clave únicamente si se ha recorrido uno de los dos brazos entero.
+  function twin(steps: Step[], raw: string, entries: number[]) {
+    let key = ''
+    let after = 0
+    for (const i of entries) {
+      if (i < after) continue
+      const line = steps[i]![0].line_id
+      for (const { far, token } of entrances.get(steps[i]!)!) {
+        for (let j = i; j < steps.length && steps[j]![0].line_id === line; j++) {
+          if (steps[j]![1] === far) {
+            key += raw.slice(after * width, i * width) + token
+            after = j + 1
+            break
+          }
+        }
+        if (after > i) break
+      }
+    }
+    return after ? key + raw.slice(after * width) : ''
+  }
+  const shortest: number[] = []
+  let minimum = Infinity
+  let bound = Infinity
+  let total = 0
+  return {
+    get total() { return total },
+    encode,
+    get bound() { return bound },
+    add(n: number) { total += n },
+    from() {
+      const seen = new Set<string>()
+      return (steps: Step[], length: number, raw: string, entries: number[]) => {
+        let fresh = true
+        if (entries.length) {
+          const key = twin(steps, raw, entries)
+          if (key) {
+            fresh = !seen.has(key)
+            seen.add(key)
+          }
+        }
+        if (fresh) total++
+        if (length > bound) return false
+        minimum = Math.min(minimum, length)
+        if (fresh && (shortest.length < MAX_ROUTES || length < shortest.at(-1)!)) {
+          shortest.push(length)
+          shortest.sort((a, b) => a - b)
+          if (shortest.length > MAX_ROUTES) shortest.pop()
+        }
+        if (shortest.length === MAX_ROUTES) {
+          // Al completar los dos extremos del rodeo más corto se añade, como
+          // máximo, toda la línea. Quitar tramos comunes solo aumenta la razón.
+          // El margen cubre el redondeo al sumar trechos en distinto orden.
+          const limit = ratio === null ? 0 : Math.max(1, ratio) * (minimum + lineLength)
+          const upper = Math.max(shortest.at(-1)!, limit)
+          bound = upper + Math.max(1, upper) * 1e-9
+        }
+        return true
+      }
+    },
+  }
+}
+
 /**
  * Caminos desde `start` hasta un nodo meta, en profundidad. Un camino termina al llegar a una meta,
  * no pasa dos veces por el mismo nodo, solo atraviesa los nodos que `mayPass` admite y no cambia de
@@ -419,6 +516,7 @@ function walk(
   edgeOk: (edge: Edge) => boolean,
   maxChanges: number | null,
   comparison?: { destination: string; ratio: number | null },
+  counter?: ReturnType<typeof detourCounter>,
 ): Step[][] {
   type Continuation = { next: string; steps: Step[]; changes: number; length: number; minimum: number }
   const lower = comparison && distancesTo(graph, comparison.destination)
@@ -572,13 +670,88 @@ function walk(
         }
       }
     }
-    return (salidas: Continuation[]) => {
-      const e = entradas.get(salidas)!
-      for (const v of visited) {
-        if (v !== e.nodo && (e.pasos & marcas.get(v)!)) return true
-      }
-      return false
+    return { entradas, marcas }
+  }
+
+  // En un cierre interesa también el número de caminos descartados. Al
+  // llegar por la misma vía se pueden sumar de una vez los que ya exceden
+  // el límite, si los nudos que deciden la continuación siguen igual de
+  // ocupados. Si ya se pasó por un extremo de baipás se compara la clave
+  // completa. El recuento no se comparte entre salidas de la línea.
+  if (counter) {
+    const { entradas } = pasosForzosos()
+    const count = counter.from()
+    const entries: number[] = []
+    type Llegada = {
+      marca: bigint; pasos: bigint; bloqueada: bigint
+      consultados: bigint; ocupados: bigint; cantidad: number
+      opciones: { steps: Step[]; length: number; destino: Llegada | undefined; marks: number[]; text: string }[]
     }
+    const estados = new Map<Continuation[], Llegada>()
+    for (const e of entradas.values()) {
+      estados.set(e.salidas, {
+        marca: e.marca, pasos: e.pasos, bloqueada: -1n,
+        consultados: 0n, ocupados: -1n, cantidad: 0, opciones: [],
+      })
+    }
+    for (const { salidas } of entradas.values()) {
+      const e = estados.get(salidas)!
+      for (const { steps, next, length } of salidas) {
+        const destino = isGoal(next) ? undefined : estados.get(continuations(next, steps.at(-1)![0]))!
+        e.opciones.push({ steps, length, destino, ...counter.encode(steps) })
+      }
+      e.opciones.sort((a, b) => a.length - b.length)
+    }
+    const recorrer = (e: Llegada, previos: bigint, km: number, raw: string): bigint => {
+      const usados = previos | e.marca
+      const antes = counter.total
+      let necesarios = 0n
+      let viable = false
+      for (const { destino, steps, length, text, marks } of e.opciones) {
+        const coste = km + length
+        if (destino) {
+          const bloqueados = usados & destino.pasos
+          if (bloqueados) {
+            necesarios |= bloqueados
+            continue
+          }
+          if ((usados & destino.bloqueada) === destino.bloqueada) {
+            necesarios |= destino.bloqueada
+            continue
+          }
+          if (!entries.length && !marks.length && coste > counter.bound && (usados & destino.consultados) === destino.ocupados) {
+            counter.add(destino.cantidad)
+            necesarios |= destino.consultados | destino.pasos
+            viable = true
+            continue
+          }
+        }
+        for (const i of marks) entries.push(path.length + i)
+        path.push(...steps)
+        if (!destino) {
+          if (count(path, coste, raw + text, entries)) found.push([...path])
+          viable = true
+        } else {
+          necesarios |= recorrer(destino, usados, coste, raw + text)
+          if ((usados & destino.bloqueada) !== destino.bloqueada) {
+            viable = true
+            necesarios |= destino.pasos
+          }
+        }
+        path.length -= steps.length
+        entries.length -= marks.length
+      }
+      necesarios &= ~e.marca
+      if (!viable) e.bloqueada = necesarios
+      else if (!entries.length) {
+        e.consultados = necesarios
+        e.ocupados = usados & necesarios
+        e.cantidad = counter.total - antes
+      }
+      return necesarios
+    }
+    recorrer(estados.get(continuations(start, undefined))!, 0n, 0, '')
+    return found
   }
 
   let visitas = 0
@@ -596,7 +769,12 @@ function walk(
         if (corto) limite = limitePorInicio(graph, start, corto.steps, comparison.ratio)
       }
     }
-    if (repite?.(opciones)) return
+    if (repite) {
+      const e = repite.entradas.get(opciones)!
+      for (const v of visited) {
+        if (v !== e.nodo && (e.pasos & repite.marcas.get(v)!)) return
+      }
+    }
     const tope = limite?.(path) ?? Infinity
     for (const { next, steps, changes: extra, length, minimum } of opciones) {
       if (km + minimum > Math.min(bound, tope)) break
@@ -916,6 +1094,7 @@ export function closureDetours(
   // Los nodos anteriores, del más cercano al tramo al más lejano.
   const before = onLine.filter((n) => km.get(n)! <= lo).sort((x, y) => km.get(y)! - km.get(x)!)
   const after = new Set(onLine.filter((n) => km.get(n)! >= hi))
+  const counter = detourCounter(g, Math.max(...km.values()) - Math.min(...km.values()), maxRatio)
   const found = before.flatMap((start) =>
     walk(
       g,
@@ -924,6 +1103,8 @@ export function closureDetours(
       (n) => !km.has(n),
       (e) => e.line_id !== lineId,
       null,
+      undefined,
+      counter,
     ).map((steps) => ({ start, steps })),
   )
   const unique = [...withoutBypassTwins(g, sorted(found))]
@@ -944,12 +1125,13 @@ export function closureDetours(
         return strays(whole(candidate, first, last), whole(shorter, first, last), maxRatio)
       })
       if (!strayed) kept.push(candidate)
+      if (kept.length === MAX_ROUTES) break
     }
     ordered = kept
   }
   const listed = ordered.slice(0, MAX_ROUTES)
   return {
     detours: listed.map((f) => ({ route: toRoute(g, f.start, f.steps), closed_line_length_km: round1(km.get(f.steps.at(-1)![1])! - km.get(f.start)!) })),
-    omitted: unique.length - listed.length,
+    omitted: counter.total - listed.length,
   }
 }

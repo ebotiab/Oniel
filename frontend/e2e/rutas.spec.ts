@@ -47,6 +47,42 @@ test.describe('Grafo de rutas en el cliente', () => {
     }
   })
 
+  test('un rodeo por un baipás cuenta una sola vez y conserva el orden de los empates', () => {
+    const tramos = [0, 1, 2].flatMap((i) => [0, 1, 2, 3, 4].map((j) => ({
+      id: `r${i}${j}`, a: `n${i}`, b: `n${i + 1}`, km: j || 5, rodea: j === 1 ? `r${i}0` : null,
+    })))
+    tramos.push({ id: 'corte', a: 'n0', b: 'n3', km: 3, rodea: null })
+    for (const orden of [tramos, [...tramos].reverse()]) {
+      const g = buildGraph({
+        lines: orden.map(({ id, rodea }) => ({
+          ...red.lines[0]!, id, name: id, bypass_of: rodea, link_of: null, link_towards: null, link_reversal_at: null,
+        })),
+        nodes: orden.flatMap(({ id: line_id, a, b, km: largo }) => [a, b].map((id) => ({
+          ...red.nodes[0]!, id, name: id, line_id, km: id === a ? 0 : largo, kind: 'estacion' as const,
+        }))),
+        segments: orden.map(({ id, a, b, km }) => ({
+          ...red.segments[0]!, id, line_id: id, from_node_id: a, to_node_id: b, length_km: km,
+        })),
+      })
+      for (const cierre of ['', 'r11', 'r02']) {
+        const escenario = cierre ? closureScenario(cierre) : undefined
+        // Enumeración independiente de las cuatro opciones de cada trecho.
+        // La vía de cinco kilómetros solo queda si se corta su baipás.
+        const vias = (i: number) => tramos.filter((v) => v.a === `n${i}` && v.id !== 'corte'
+          && v.id !== cierre && (v.km !== 5 || cierre === `r${i}1`))
+        const todos = vias(0).flatMap((a) => vias(1).flatMap((b) => vias(2).map((c) => ({
+          km: a.km + b.km + c.km, ids: [a.id, b.id, c.id],
+        })))).sort((x, y) => x.km - y.km || x.ids.join().localeCompare(y.ids.join()))
+        const lista = closureDetours(g, 'corte', escenario, null)
+        expect(lista.detours.map(({ route }) => ({ km: route.length_km, ids: route.segment_ids }))).toEqual(todos.slice(0, 12))
+        expect(lista.omitted).toBe(todos.length - 12)
+        const minimo = closureDetours(g, 'corte', escenario, 1)
+        expect(minimo.detours.map(({ route }) => route.segment_ids)).toEqual([todos[0]!.ids])
+        expect(minimo.omitted).toBe(todos.length - 1)
+      }
+    }
+  })
+
   test('dos enlaces comparten un brazo y solo uno permite invertir la marcha en la estación', () => {
     for (const orden of [['BC', 'BD'], ['BD', 'BC']]) {
       const ids = ['AB', 'AC', 'AD', ...orden]
