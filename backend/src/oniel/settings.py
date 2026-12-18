@@ -149,6 +149,8 @@ class Settings(BaseSettings):
         "cordoba-sevilla-convencional",
         "ciudad-real-puertollano-merida",
         "utrera-osuna-bobadilla",
+        "antequera-av-las-maravillas",
+        "enlace-cambiador-antequera",
         "bobadilla-el-chorro-malaga",
     ]
 

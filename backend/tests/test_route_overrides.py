@@ -978,6 +978,8 @@ def test_validate_reports_the_rules_and_no_problems() -> None:
         "asuncion-aranguren.json": {},
         "xativa-alcoi.json": {},
         "bobadilla-ronda-algeciras.json": {},
+        "antequera-av-las-maravillas.json": {},
+        "enlace-cambiador-antequera.json": {},
         "enlace-cambiador-burgos.json": {
             "cambiador-burgos-valladolid": 93,
             "cambiador-burgos-palencia": 6,

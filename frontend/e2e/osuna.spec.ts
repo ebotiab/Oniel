@@ -9,7 +9,7 @@ const ana = 'antequera-santa-ana'
 test('la vía de Marchena y Osuna llega a los andenes de ancho ibérico de Antequera-Santa Ana', async ({ page }) => {
   await page.goto('/linea/' + linea)
   const esquema = page.getByTestId('esquema')
-  await expect(esquema.getByRole('button', { name: /^Tramo / })).toHaveCount(14)
+  await expect(esquema.getByRole('button', { name: /^Tramo / })).toHaveCount(15)
   for (const nombre of ['Arahal', 'Marchena', 'Osuna', 'Pedrera', 'Fuente de Piedra', 'Antequera-Santa Ana', 'Bobadilla']) {
     await expect(esquema).toContainText(nombre)
   }

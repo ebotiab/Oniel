@@ -17841,6 +17841,7 @@
             "aguja-antequera-norte",
             "antequera-santa-ana",
             "aguja-antequera-sur",
+            "aguja-las-maravillas",
             "bobadilla",
             "el-chorro-caminito-del-rey",
             "las-mellizas",
@@ -17868,7 +17869,8 @@
             "utrera-osuna-bobadilla:fuente-de-piedra:aguja-antequera-norte",
             "utrera-osuna-bobadilla:aguja-antequera-norte:antequera-santa-ana",
             "utrera-osuna-bobadilla:antequera-santa-ana:aguja-antequera-sur",
-            "utrera-osuna-bobadilla:aguja-antequera-sur:bobadilla",
+            "utrera-osuna-bobadilla:aguja-antequera-sur:aguja-las-maravillas",
+            "utrera-osuna-bobadilla:aguja-las-maravillas:bobadilla",
             "bobadilla-el-chorro-malaga:bobadilla:el-chorro-caminito-del-rey",
             "bobadilla-el-chorro-malaga:el-chorro-caminito-del-rey:las-mellizas",
             "bobadilla-el-chorro-malaga:las-mellizas:alora",
@@ -17958,6 +17960,131 @@
             "lav-cordoba-malaga:bif-gobantes:pb-alora",
             "lav-cordoba-malaga:pb-alora:paet-los-prados",
             "lav-cordoba-malaga:paet-los-prados:malaga-maria-zambrano"
+          ],
+          "reverse_node_ids": [
+            "cordoba"
+          ]
+        },
+        {
+          "from_node_id": "sevilla-santa-justa",
+          "from_name": "Sevilla-Santa Justa",
+          "to_node_id": "malaga-maria-zambrano",
+          "to_name": "Málaga-María Zambrano",
+          "length_km": 311.0,
+          "time_min": null,
+          "single_track_km": 69.7,
+          "line_ids": [
+            "lav-madrid-sevilla",
+            "lav-cordoba-malaga",
+            "utrera-osuna-bobadilla",
+            "bobadilla-el-chorro-malaga"
+          ],
+          "legs": [
+            {
+              "line_id": "lav-madrid-sevilla",
+              "line_name": "Línea de alta velocidad Madrid – Sevilla",
+              "from_node_id": "sevilla-santa-justa",
+              "from_name": "Sevilla-Santa Justa",
+              "to_node_id": "cordoba",
+              "to_name": "Córdoba",
+              "length_km": 126.6,
+              "time_min": 33,
+              "single_track_km": 0.0
+            },
+            {
+              "line_id": "lav-madrid-sevilla",
+              "line_name": "Línea de alta velocidad Madrid – Sevilla",
+              "from_node_id": "cordoba",
+              "from_name": "Córdoba",
+              "to_node_id": "bif-malaga",
+              "to_name": "Bifurcación Málaga-Alta Velocidad",
+              "length_km": 14.4,
+              "time_min": 3,
+              "single_track_km": 0.0
+            },
+            {
+              "line_id": "lav-cordoba-malaga",
+              "line_name": "Línea de alta velocidad Córdoba – Málaga",
+              "from_node_id": "bif-malaga",
+              "from_name": "Bifurcación Málaga-Alta Velocidad",
+              "to_node_id": "aguja-antequera-sur",
+              "to_name": "Aguja sur de Antequera-Santa Ana",
+              "length_km": 97.8,
+              "time_min": null,
+              "single_track_km": 0.9
+            },
+            {
+              "line_id": "utrera-osuna-bobadilla",
+              "line_name": "Línea convencional Bifurcación Utrera – Bobadilla por Osuna",
+              "from_node_id": "aguja-antequera-sur",
+              "from_name": "Aguja sur de Antequera-Santa Ana",
+              "to_node_id": "bobadilla",
+              "to_name": "Bobadilla",
+              "length_km": 3.0,
+              "time_min": 1,
+              "single_track_km": 3.0
+            },
+            {
+              "line_id": "bobadilla-el-chorro-malaga",
+              "line_name": "Línea convencional Bobadilla – Málaga por El Chorro",
+              "from_node_id": "bobadilla",
+              "from_name": "Bobadilla",
+              "to_node_id": "malaga-maria-zambrano",
+              "to_name": "Málaga-María Zambrano",
+              "length_km": 69.2,
+              "time_min": null,
+              "single_track_km": 65.8
+            }
+          ],
+          "via": [
+            "Córdoba",
+            "Puente Genil-Herrera",
+            "Antequera-Santa Ana",
+            "Bobadilla",
+            "El Chorro-Caminito del Rey",
+            "Las Mellizas",
+            "Álora"
+          ],
+          "node_ids": [
+            "sevilla-santa-justa",
+            "majarabique",
+            "bif-malaga",
+            "cordoba",
+            "bif-malaga",
+            "la-marota",
+            "santaella",
+            "puente-genil-herrera",
+            "antequera-santa-ana",
+            "cambiador-antequera",
+            "aguja-antequera-sur",
+            "aguja-las-maravillas",
+            "bobadilla",
+            "el-chorro-caminito-del-rey",
+            "las-mellizas",
+            "alora",
+            "enlace-los-prados",
+            "acceso-malaga-superficie",
+            "malaga-maria-zambrano"
+          ],
+          "segment_ids": [
+            "lav-madrid-sevilla:majarabique:sevilla-santa-justa",
+            "lav-madrid-sevilla:bif-malaga:majarabique",
+            "lav-madrid-sevilla:cordoba:bif-malaga",
+            "lav-madrid-sevilla:cordoba:bif-malaga",
+            "lav-cordoba-malaga:bif-malaga:la-marota",
+            "lav-cordoba-malaga:la-marota:santaella",
+            "lav-cordoba-malaga:santaella:puente-genil-herrera",
+            "lav-cordoba-malaga:puente-genil-herrera:antequera-santa-ana",
+            "enlace-cambiador-antequera:antequera-santa-ana:cambiador-antequera",
+            "enlace-cambiador-antequera:cambiador-antequera:aguja-antequera-sur",
+            "utrera-osuna-bobadilla:aguja-antequera-sur:aguja-las-maravillas",
+            "utrera-osuna-bobadilla:aguja-las-maravillas:bobadilla",
+            "bobadilla-el-chorro-malaga:bobadilla:el-chorro-caminito-del-rey",
+            "bobadilla-el-chorro-malaga:el-chorro-caminito-del-rey:las-mellizas",
+            "bobadilla-el-chorro-malaga:las-mellizas:alora",
+            "bobadilla-el-chorro-malaga:alora:enlace-los-prados",
+            "bobadilla-el-chorro-malaga:enlace-los-prados:acceso-malaga-superficie",
+            "bobadilla-el-chorro-malaga:acceso-malaga-superficie:malaga-maria-zambrano"
           ],
           "reverse_node_ids": [
             "cordoba"
@@ -21128,6 +21255,118 @@
             "lav-antequera-granada:bif-la-chana:granada"
           ],
           "reverse_node_ids": []
+        },
+        {
+          "from_node_id": "malaga-maria-zambrano",
+          "from_name": "Málaga-María Zambrano",
+          "to_node_id": "granada",
+          "to_name": "Granada",
+          "length_km": 187.2,
+          "time_min": null,
+          "single_track_km": 150.7,
+          "line_ids": [
+            "bobadilla-el-chorro-malaga",
+            "utrera-osuna-bobadilla",
+            "enlace-cambiador-antequera",
+            "lav-antequera-granada"
+          ],
+          "legs": [
+            {
+              "line_id": "bobadilla-el-chorro-malaga",
+              "line_name": "Línea convencional Bobadilla – Málaga por El Chorro",
+              "from_node_id": "malaga-maria-zambrano",
+              "from_name": "Málaga-María Zambrano",
+              "to_node_id": "bobadilla",
+              "to_name": "Bobadilla",
+              "length_km": 69.2,
+              "time_min": null,
+              "single_track_km": 65.8
+            },
+            {
+              "line_id": "utrera-osuna-bobadilla",
+              "line_name": "Línea convencional Bifurcación Utrera – Bobadilla por Osuna",
+              "from_node_id": "bobadilla",
+              "from_name": "Bobadilla",
+              "to_node_id": "aguja-antequera-sur",
+              "to_name": "Aguja sur de Antequera-Santa Ana",
+              "length_km": 3.0,
+              "time_min": 1,
+              "single_track_km": 3.0
+            },
+            {
+              "line_id": "enlace-cambiador-antequera",
+              "line_name": "Enlace del cambiador de Antequera",
+              "from_node_id": "aguja-antequera-sur",
+              "from_name": "Aguja sur de Antequera-Santa Ana",
+              "to_node_id": "antequera-santa-ana",
+              "to_name": "Antequera-Santa Ana",
+              "length_km": 0.9,
+              "time_min": null,
+              "single_track_km": 0.9
+            },
+            {
+              "line_id": "lav-antequera-granada",
+              "line_name": "Línea de alta velocidad Antequera – Granada",
+              "from_node_id": "antequera-santa-ana",
+              "from_name": "Antequera-Santa Ana",
+              "to_node_id": "granada",
+              "to_name": "Granada",
+              "length_km": 114.1,
+              "time_min": 34,
+              "single_track_km": 81.0
+            }
+          ],
+          "via": [
+            "Álora",
+            "Las Mellizas",
+            "El Chorro-Caminito del Rey",
+            "Bobadilla",
+            "Antequera-Santa Ana",
+            "Antequera AV",
+            "Loja"
+          ],
+          "node_ids": [
+            "malaga-maria-zambrano",
+            "acceso-malaga-superficie",
+            "enlace-los-prados",
+            "alora",
+            "las-mellizas",
+            "el-chorro-caminito-del-rey",
+            "bobadilla",
+            "aguja-las-maravillas",
+            "aguja-antequera-sur",
+            "cambiador-antequera",
+            "antequera-santa-ana",
+            "bif-bobadilla",
+            "antequera-av",
+            "bif-archidona",
+            "bif-riofrio",
+            "loja",
+            "bif-tocon",
+            "bif-la-chana",
+            "granada"
+          ],
+          "segment_ids": [
+            "bobadilla-el-chorro-malaga:acceso-malaga-superficie:malaga-maria-zambrano",
+            "bobadilla-el-chorro-malaga:enlace-los-prados:acceso-malaga-superficie",
+            "bobadilla-el-chorro-malaga:alora:enlace-los-prados",
+            "bobadilla-el-chorro-malaga:las-mellizas:alora",
+            "bobadilla-el-chorro-malaga:el-chorro-caminito-del-rey:las-mellizas",
+            "bobadilla-el-chorro-malaga:bobadilla:el-chorro-caminito-del-rey",
+            "utrera-osuna-bobadilla:aguja-las-maravillas:bobadilla",
+            "utrera-osuna-bobadilla:aguja-antequera-sur:aguja-las-maravillas",
+            "enlace-cambiador-antequera:cambiador-antequera:aguja-antequera-sur",
+            "enlace-cambiador-antequera:antequera-santa-ana:cambiador-antequera",
+            "lav-antequera-granada:antequera-santa-ana:bif-bobadilla",
+            "lav-antequera-granada:bif-bobadilla:antequera-av",
+            "lav-antequera-granada:antequera-av:bif-archidona",
+            "lav-antequera-granada:bif-archidona:bif-riofrio",
+            "lav-antequera-granada:bif-riofrio:loja",
+            "lav-antequera-granada:loja:bif-tocon",
+            "lav-antequera-granada:bif-tocon:bif-la-chana",
+            "lav-antequera-granada:bif-la-chana:granada"
+          ],
+          "reverse_node_ids": []
         }
       ]
     },
@@ -21204,6 +21443,118 @@
             "lav-cordoba-malaga:bif-gobantes:pb-alora",
             "lav-cordoba-malaga:pb-alora:paet-los-prados",
             "lav-cordoba-malaga:paet-los-prados:malaga-maria-zambrano"
+          ],
+          "reverse_node_ids": []
+        },
+        {
+          "from_node_id": "granada",
+          "from_name": "Granada",
+          "to_node_id": "malaga-maria-zambrano",
+          "to_name": "Málaga-María Zambrano",
+          "length_km": 187.2,
+          "time_min": null,
+          "single_track_km": 150.7,
+          "line_ids": [
+            "lav-antequera-granada",
+            "enlace-cambiador-antequera",
+            "utrera-osuna-bobadilla",
+            "bobadilla-el-chorro-malaga"
+          ],
+          "legs": [
+            {
+              "line_id": "lav-antequera-granada",
+              "line_name": "Línea de alta velocidad Antequera – Granada",
+              "from_node_id": "granada",
+              "from_name": "Granada",
+              "to_node_id": "antequera-santa-ana",
+              "to_name": "Antequera-Santa Ana",
+              "length_km": 114.1,
+              "time_min": 34,
+              "single_track_km": 81.0
+            },
+            {
+              "line_id": "enlace-cambiador-antequera",
+              "line_name": "Enlace del cambiador de Antequera",
+              "from_node_id": "antequera-santa-ana",
+              "from_name": "Antequera-Santa Ana",
+              "to_node_id": "aguja-antequera-sur",
+              "to_name": "Aguja sur de Antequera-Santa Ana",
+              "length_km": 0.9,
+              "time_min": null,
+              "single_track_km": 0.9
+            },
+            {
+              "line_id": "utrera-osuna-bobadilla",
+              "line_name": "Línea convencional Bifurcación Utrera – Bobadilla por Osuna",
+              "from_node_id": "aguja-antequera-sur",
+              "from_name": "Aguja sur de Antequera-Santa Ana",
+              "to_node_id": "bobadilla",
+              "to_name": "Bobadilla",
+              "length_km": 3.0,
+              "time_min": 1,
+              "single_track_km": 3.0
+            },
+            {
+              "line_id": "bobadilla-el-chorro-malaga",
+              "line_name": "Línea convencional Bobadilla – Málaga por El Chorro",
+              "from_node_id": "bobadilla",
+              "from_name": "Bobadilla",
+              "to_node_id": "malaga-maria-zambrano",
+              "to_name": "Málaga-María Zambrano",
+              "length_km": 69.2,
+              "time_min": null,
+              "single_track_km": 65.8
+            }
+          ],
+          "via": [
+            "Loja",
+            "Antequera AV",
+            "Antequera-Santa Ana",
+            "Bobadilla",
+            "El Chorro-Caminito del Rey",
+            "Las Mellizas",
+            "Álora"
+          ],
+          "node_ids": [
+            "granada",
+            "bif-la-chana",
+            "bif-tocon",
+            "loja",
+            "bif-riofrio",
+            "bif-archidona",
+            "antequera-av",
+            "bif-bobadilla",
+            "antequera-santa-ana",
+            "cambiador-antequera",
+            "aguja-antequera-sur",
+            "aguja-las-maravillas",
+            "bobadilla",
+            "el-chorro-caminito-del-rey",
+            "las-mellizas",
+            "alora",
+            "enlace-los-prados",
+            "acceso-malaga-superficie",
+            "malaga-maria-zambrano"
+          ],
+          "segment_ids": [
+            "lav-antequera-granada:bif-la-chana:granada",
+            "lav-antequera-granada:bif-tocon:bif-la-chana",
+            "lav-antequera-granada:loja:bif-tocon",
+            "lav-antequera-granada:bif-riofrio:loja",
+            "lav-antequera-granada:bif-archidona:bif-riofrio",
+            "lav-antequera-granada:antequera-av:bif-archidona",
+            "lav-antequera-granada:bif-bobadilla:antequera-av",
+            "lav-antequera-granada:antequera-santa-ana:bif-bobadilla",
+            "enlace-cambiador-antequera:antequera-santa-ana:cambiador-antequera",
+            "enlace-cambiador-antequera:cambiador-antequera:aguja-antequera-sur",
+            "utrera-osuna-bobadilla:aguja-antequera-sur:aguja-las-maravillas",
+            "utrera-osuna-bobadilla:aguja-las-maravillas:bobadilla",
+            "bobadilla-el-chorro-malaga:bobadilla:el-chorro-caminito-del-rey",
+            "bobadilla-el-chorro-malaga:el-chorro-caminito-del-rey:las-mellizas",
+            "bobadilla-el-chorro-malaga:las-mellizas:alora",
+            "bobadilla-el-chorro-malaga:alora:enlace-los-prados",
+            "bobadilla-el-chorro-malaga:enlace-los-prados:acceso-malaga-superficie",
+            "bobadilla-el-chorro-malaga:acceso-malaga-superficie:malaga-maria-zambrano"
           ],
           "reverse_node_ids": []
         }

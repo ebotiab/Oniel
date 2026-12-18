@@ -1,0 +1,867 @@
+{
+  "version": "0.6",
+  "generator": "openstreetmap-cgimap 2.1.1 (448931 spike-06.openstreetmap.org)",
+  "copyright": "OpenStreetMap and contributors",
+  "attribution": "http://www.openstreetmap.org/copyright",
+  "license": "http://opendatacommons.org/licenses/odbl/1-0/",
+  "bounds": {
+    "minlat": 37.0595,
+    "minlon": -4.7233,
+    "maxlat": 37.0706,
+    "maxlon": -4.7185
+  },
+  "elements": [
+    {
+      "type": "node",
+      "id": 895823270,
+      "lat": 37.0690807,
+      "lon": -4.7195483,
+      "timestamp": "2010-09-04T17:03:12Z",
+      "version": 1,
+      "changeset": 5680600,
+      "user": "cornella",
+      "uid": 202535
+    },
+    {
+      "type": "node",
+      "id": 1656805651,
+      "lat": 37.0651601,
+      "lon": -4.7212298,
+      "timestamp": "2012-03-02T22:49:26Z",
+      "version": 1,
+      "changeset": 10853266,
+      "user": "HrAd",
+      "uid": 481318
+    },
+    {
+      "type": "node",
+      "id": 1656805737,
+      "lat": 37.0686625,
+      "lon": -4.7194263,
+      "timestamp": "2024-11-20T23:13:10Z",
+      "version": 3,
+      "changeset": 159388591,
+      "user": "Broken Butler",
+      "uid": 8683554
+    },
+    {
+      "type": "node",
+      "id": 1656805786,
+      "lat": 37.0674474,
+      "lon": -4.7198363,
+      "timestamp": "2022-08-02T16:32:26Z",
+      "version": 2,
+      "changeset": 124399979,
+      "user": "JJJWegdam",
+      "uid": 1758654
+    },
+    {
+      "type": "node",
+      "id": 1656805798,
+      "lat": 37.0677283,
+      "lon": -4.7196911,
+      "timestamp": "2022-08-02T16:32:26Z",
+      "version": 2,
+      "changeset": 124399979,
+      "user": "JJJWegdam",
+      "uid": 1758654
+    },
+    {
+      "type": "node",
+      "id": 1656805886,
+      "lat": 37.0673203,
+      "lon": -4.7198104,
+      "timestamp": "2024-11-20T23:13:10Z",
+      "version": 3,
+      "changeset": 159388591,
+      "user": "Broken Butler",
+      "uid": 8683554,
+      "tags": {
+        "railway": "switch"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1656805889,
+      "lat": 37.068325,
+      "lon": -4.7195321,
+      "timestamp": "2015-07-04T21:07:31Z",
+      "version": 2,
+      "changeset": 32414656,
+      "user": "Ropino",
+      "uid": 42123
+    },
+    {
+      "type": "node",
+      "id": 1656805897,
+      "lat": 37.0684784,
+      "lon": -4.7194271,
+      "timestamp": "2024-11-20T23:13:10Z",
+      "version": 4,
+      "changeset": 159388591,
+      "user": "Broken Butler",
+      "uid": 8683554
+    },
+    {
+      "type": "node",
+      "id": 1656805900,
+      "lat": 37.069777,
+      "lon": -4.7195916,
+      "timestamp": "2022-08-02T16:32:26Z",
+      "version": 2,
+      "changeset": 124399979,
+      "user": "JJJWegdam",
+      "uid": 1758654
+    },
+    {
+      "type": "node",
+      "id": 1656805963,
+      "lat": 37.0678359,
+      "lon": -4.7195536,
+      "timestamp": "2024-11-20T23:13:10Z",
+      "version": 3,
+      "changeset": 159388591,
+      "user": "Broken Butler",
+      "uid": 8683554
+    },
+    {
+      "type": "node",
+      "id": 1656805986,
+      "lat": 37.068594,
+      "lon": -4.7195084,
+      "timestamp": "2012-03-02T22:49:31Z",
+      "version": 1,
+      "changeset": 10853266,
+      "user": "HrAd",
+      "uid": 481318
+    },
+    {
+      "type": "node",
+      "id": 1656805991,
+      "lat": 37.0679948,
+      "lon": -4.7196023,
+      "timestamp": "2012-03-02T22:49:31Z",
+      "version": 1,
+      "changeset": 10853266,
+      "user": "HrAd",
+      "uid": 481318
+    },
+    {
+      "type": "node",
+      "id": 1656806057,
+      "lat": 37.0646079,
+      "lon": -4.7213532,
+      "timestamp": "2012-03-02T22:49:32Z",
+      "version": 1,
+      "changeset": 10853266,
+      "user": "HrAd",
+      "uid": 481318
+    },
+    {
+      "type": "node",
+      "id": 1656806074,
+      "lat": 37.0655875,
+      "lon": -4.7209211,
+      "timestamp": "2024-11-20T23:13:10Z",
+      "version": 3,
+      "changeset": 159388591,
+      "user": "Broken Butler",
+      "uid": 8683554,
+      "tags": {
+        "railway": "switch"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1656806143,
+      "lat": 37.0688723,
+      "lon": -4.7195164,
+      "timestamp": "2012-03-02T22:49:33Z",
+      "version": 1,
+      "changeset": 10853266,
+      "user": "HrAd",
+      "uid": 481318
+    },
+    {
+      "type": "node",
+      "id": 1656806182,
+      "lat": 37.0673545,
+      "lon": -4.7198953,
+      "timestamp": "2022-08-02T16:32:26Z",
+      "version": 2,
+      "changeset": 124399979,
+      "user": "JJJWegdam",
+      "uid": 1758654,
+      "tags": {
+        "railway": "switch"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1656806194,
+      "lat": 37.0675256,
+      "lon": -4.7196877,
+      "timestamp": "2024-11-20T23:13:10Z",
+      "version": 3,
+      "changeset": 159388591,
+      "user": "Broken Butler",
+      "uid": 8683554
+    },
+    {
+      "type": "node",
+      "id": 1656806305,
+      "lat": 37.0688396,
+      "lon": -4.7194403,
+      "timestamp": "2024-11-20T23:13:10Z",
+      "version": 3,
+      "changeset": 159388591,
+      "user": "Broken Butler",
+      "uid": 8683554
+    },
+    {
+      "type": "node",
+      "id": 1656806391,
+      "lat": 37.0680189,
+      "lon": -4.719497,
+      "timestamp": "2024-11-20T23:13:10Z",
+      "version": 3,
+      "changeset": 159388591,
+      "user": "Broken Butler",
+      "uid": 8683554
+    },
+    {
+      "type": "node",
+      "id": 1656806460,
+      "lat": 37.0692719,
+      "lon": -4.7195245,
+      "timestamp": "2024-11-20T23:13:10Z",
+      "version": 3,
+      "changeset": 159388591,
+      "user": "Broken Butler",
+      "uid": 8683554
+    },
+    {
+      "type": "node",
+      "id": 1656806468,
+      "lat": 37.0648561,
+      "lon": -4.721321,
+      "timestamp": "2012-03-02T22:49:36Z",
+      "version": 1,
+      "changeset": 10853266,
+      "user": "HrAd",
+      "uid": 481318
+    },
+    {
+      "type": "node",
+      "id": 1656806478,
+      "lat": 37.0700925,
+      "lon": -4.7196442,
+      "timestamp": "2025-03-02T13:49:19Z",
+      "version": 5,
+      "changeset": 163122791,
+      "user": "pfhllnts",
+      "uid": 14153197,
+      "tags": {
+        "railway": "switch",
+        "railway:local_operated": "no",
+        "railway:switch": "default",
+        "railway:switch:electric": "yes",
+        "ref": "2"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1880181447,
+      "lat": 37.0664836,
+      "lon": -4.7203499,
+      "timestamp": "2024-04-12T09:08:29Z",
+      "version": 5,
+      "changeset": 149900227,
+      "user": "Claudius Henrichs",
+      "uid": 18069,
+      "tags": {
+        "railway": "gauge_conversion"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1880181448,
+      "lat": 37.0665223,
+      "lon": -4.7204411,
+      "timestamp": "2022-08-02T16:32:26Z",
+      "version": 3,
+      "changeset": 124399979,
+      "user": "JJJWegdam",
+      "uid": 1758654,
+      "tags": {
+        "railway": "gauge_conversion"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2542886580,
+      "lat": 37.0656137,
+      "lon": -4.7210191,
+      "timestamp": "2025-03-02T14:13:04Z",
+      "version": 3,
+      "changeset": 163123788,
+      "user": "pfhllnts",
+      "uid": 14153197,
+      "tags": {
+        "railway": "switch",
+        "railway:local_operated": "no",
+        "railway:switch": "default",
+        "railway:switch:electric": "yes",
+        "ref": "22"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3634590863,
+      "lat": 37.0630188,
+      "lon": -4.7211566,
+      "timestamp": "2024-11-20T23:13:10Z",
+      "version": 2,
+      "changeset": 159388591,
+      "user": "Broken Butler",
+      "uid": 8683554,
+      "tags": {
+        "operator": "adif",
+        "railway": "switch",
+        "railway:switch": "default"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3634590864,
+      "lat": 37.0637556,
+      "lon": -4.7212636,
+      "timestamp": "2024-11-20T23:13:10Z",
+      "version": 2,
+      "changeset": 159388591,
+      "user": "Broken Butler",
+      "uid": 8683554,
+      "tags": {
+        "operator": "adif",
+        "railway": "switch",
+        "railway:switch": "default"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3634590866,
+      "lat": 37.06396,
+      "lon": -4.7213077,
+      "timestamp": "2024-11-20T23:13:10Z",
+      "version": 2,
+      "changeset": 159388591,
+      "user": "Broken Butler",
+      "uid": 8683554
+    },
+    {
+      "type": "node",
+      "id": 3634590869,
+      "lat": 37.0643466,
+      "lon": -4.7213559,
+      "timestamp": "2024-11-20T23:13:10Z",
+      "version": 2,
+      "changeset": 159388591,
+      "user": "Broken Butler",
+      "uid": 8683554
+    },
+    {
+      "type": "node",
+      "id": 3634590877,
+      "lat": 37.0681406,
+      "lon": -4.7195651,
+      "timestamp": "2015-07-04T21:06:53Z",
+      "version": 1,
+      "changeset": 32414656,
+      "user": "Ropino",
+      "uid": 42123
+    },
+    {
+      "type": "node",
+      "id": 3634590878,
+      "lat": 37.0681895,
+      "lon": -4.7194595,
+      "timestamp": "2024-11-20T23:13:10Z",
+      "version": 3,
+      "changeset": 159388591,
+      "user": "Broken Butler",
+      "uid": 8683554
+    },
+    {
+      "type": "node",
+      "id": 9927476581,
+      "lat": 37.0678251,
+      "lon": -4.7196512,
+      "timestamp": "2022-08-02T16:32:26Z",
+      "version": 1,
+      "changeset": 124399979,
+      "user": "JJJWegdam",
+      "uid": 1758654
+    },
+    {
+      "type": "node",
+      "id": 9927476582,
+      "lat": 37.0676328,
+      "lon": -4.719735,
+      "timestamp": "2022-08-02T16:32:26Z",
+      "version": 1,
+      "changeset": 124399979,
+      "user": "JJJWegdam",
+      "uid": 1758654
+    },
+    {
+      "type": "node",
+      "id": 9927476583,
+      "lat": 37.067549,
+      "lon": -4.7197793,
+      "timestamp": "2022-08-02T16:32:26Z",
+      "version": 1,
+      "changeset": 124399979,
+      "user": "JJJWegdam",
+      "uid": 1758654
+    },
+    {
+      "type": "node",
+      "id": 9927476589,
+      "lat": 37.0694503,
+      "lon": -4.7195583,
+      "timestamp": "2024-11-20T23:13:10Z",
+      "version": 2,
+      "changeset": 159388591,
+      "user": "Broken Butler",
+      "uid": 8683554
+    },
+    {
+      "type": "node",
+      "id": 9927476590,
+      "lat": 37.0698553,
+      "lon": -4.7196009,
+      "timestamp": "2022-08-02T16:32:26Z",
+      "version": 1,
+      "changeset": 124399979,
+      "user": "JJJWegdam",
+      "uid": 1758654
+    },
+    {
+      "type": "node",
+      "id": 9927476591,
+      "lat": 37.0699441,
+      "lon": -4.7196138,
+      "timestamp": "2024-11-20T23:13:10Z",
+      "version": 2,
+      "changeset": 159388591,
+      "user": "Broken Butler",
+      "uid": 8683554
+    },
+    {
+      "type": "node",
+      "id": 9927476593,
+      "lat": 37.0695389,
+      "lon": -4.7195697,
+      "timestamp": "2024-11-20T23:13:10Z",
+      "version": 2,
+      "changeset": 159388591,
+      "user": "Broken Butler",
+      "uid": 8683554
+    },
+    {
+      "type": "node",
+      "id": 9927476594,
+      "lat": 37.0693751,
+      "lon": -4.7195469,
+      "timestamp": "2024-11-20T23:13:10Z",
+      "version": 2,
+      "changeset": 159388591,
+      "user": "Broken Butler",
+      "uid": 8683554
+    },
+    {
+      "type": "node",
+      "id": 9927476609,
+      "lat": 37.0687438,
+      "lon": -4.7194309,
+      "timestamp": "2024-11-20T23:13:10Z",
+      "version": 2,
+      "changeset": 159388591,
+      "user": "Broken Butler",
+      "uid": 8683554
+    },
+    {
+      "type": "node",
+      "id": 9927476610,
+      "lat": 37.068564,
+      "lon": -4.7194245,
+      "timestamp": "2024-11-20T23:13:10Z",
+      "version": 2,
+      "changeset": 159388591,
+      "user": "Broken Butler",
+      "uid": 8683554
+    },
+    {
+      "type": "node",
+      "id": 9927476611,
+      "lat": 37.0683855,
+      "lon": -4.7194323,
+      "timestamp": "2024-11-20T23:13:10Z",
+      "version": 2,
+      "changeset": 159388591,
+      "user": "Broken Butler",
+      "uid": 8683554
+    },
+    {
+      "type": "node",
+      "id": 9927476612,
+      "lat": 37.0682933,
+      "lon": -4.7194436,
+      "timestamp": "2024-11-20T23:13:10Z",
+      "version": 2,
+      "changeset": 159388591,
+      "user": "Broken Butler",
+      "uid": 8683554
+    },
+    {
+      "type": "node",
+      "id": 9927476613,
+      "lat": 37.0681121,
+      "lon": -4.7194748,
+      "timestamp": "2024-11-20T23:13:10Z",
+      "version": 2,
+      "changeset": 159388591,
+      "user": "Broken Butler",
+      "uid": 8683554
+    },
+    {
+      "type": "node",
+      "id": 9927476614,
+      "lat": 37.0679153,
+      "lon": -4.7195268,
+      "timestamp": "2024-11-20T23:13:10Z",
+      "version": 2,
+      "changeset": 159388591,
+      "user": "Broken Butler",
+      "uid": 8683554
+    },
+    {
+      "type": "node",
+      "id": 9927476615,
+      "lat": 37.0677558,
+      "lon": -4.7195848,
+      "timestamp": "2024-11-20T23:13:10Z",
+      "version": 2,
+      "changeset": 159388591,
+      "user": "Broken Butler",
+      "uid": 8683554
+    },
+    {
+      "type": "node",
+      "id": 9927476616,
+      "lat": 37.0676541,
+      "lon": -4.7196253,
+      "timestamp": "2024-11-20T23:13:10Z",
+      "version": 2,
+      "changeset": 159388591,
+      "user": "Broken Butler",
+      "uid": 8683554
+    },
+    {
+      "type": "node",
+      "id": 9927476617,
+      "lat": 37.0674201,
+      "lon": -4.7197448,
+      "timestamp": "2024-11-20T23:13:10Z",
+      "version": 2,
+      "changeset": 159388591,
+      "user": "Broken Butler",
+      "uid": 8683554
+    },
+    {
+      "type": "node",
+      "id": 9927476717,
+      "lat": 37.0652503,
+      "lon": -4.7211959,
+      "timestamp": "2022-08-02T16:32:26Z",
+      "version": 1,
+      "changeset": 124399979,
+      "user": "JJJWegdam",
+      "uid": 1758654
+    },
+    {
+      "type": "node",
+      "id": 9927476718,
+      "lat": 37.0653282,
+      "lon": -4.721163,
+      "timestamp": "2022-08-02T16:32:26Z",
+      "version": 1,
+      "changeset": 124399979,
+      "user": "JJJWegdam",
+      "uid": 1758654
+    },
+    {
+      "type": "node",
+      "id": 9927476719,
+      "lat": 37.0654256,
+      "lon": -4.721118,
+      "timestamp": "2022-08-02T16:32:26Z",
+      "version": 1,
+      "changeset": 124399979,
+      "user": "JJJWegdam",
+      "uid": 1758654
+    },
+    {
+      "type": "node",
+      "id": 9927476720,
+      "lat": 37.0655328,
+      "lon": -4.7210616,
+      "timestamp": "2022-08-02T16:32:26Z",
+      "version": 1,
+      "changeset": 124399979,
+      "user": "JJJWegdam",
+      "uid": 1758654
+    },
+    {
+      "type": "node",
+      "id": 12360284099,
+      "lat": 37.0632048,
+      "lon": -4.7211888,
+      "timestamp": "2024-11-20T23:13:10Z",
+      "version": 1,
+      "changeset": 159388591,
+      "user": "Broken Butler",
+      "uid": 8683554
+    },
+    {
+      "type": "node",
+      "id": 12360284100,
+      "lat": 37.0635534,
+      "lon": -4.7212307,
+      "timestamp": "2024-11-20T23:13:10Z",
+      "version": 1,
+      "changeset": 159388591,
+      "user": "Broken Butler",
+      "uid": 8683554
+    },
+    {
+      "type": "node",
+      "id": 12360284131,
+      "lat": 37.0691429,
+      "lon": -4.719498,
+      "timestamp": "2024-11-20T23:13:10Z",
+      "version": 1,
+      "changeset": 159388591,
+      "user": "Broken Butler",
+      "uid": 8683554
+    },
+    {
+      "type": "node",
+      "id": 12360284132,
+      "lat": 37.0690046,
+      "lon": -4.7194668,
+      "timestamp": "2024-11-20T23:13:10Z",
+      "version": 1,
+      "changeset": 159388591,
+      "user": "Broken Butler",
+      "uid": 8683554
+    },
+    {
+      "type": "node",
+      "id": 12360284134,
+      "lat": 37.0640952,
+      "lon": -4.7213316,
+      "timestamp": "2024-11-20T23:13:10Z",
+      "version": 1,
+      "changeset": 159388591,
+      "user": "Broken Butler",
+      "uid": 8683554
+    },
+    {
+      "type": "way",
+      "id": 152910486,
+      "timestamp": "2026-12-12T14:14:04Z",
+      "version": 6,
+      "changeset": 193196219,
+      "user": "UnniMan",
+      "uid": 22771198,
+      "nodes": [
+        895823270,
+        1656806143,
+        1656805986,
+        1656805889,
+        3634590877,
+        1656805991,
+        9927476581,
+        1656805798,
+        9927476582,
+        9927476583,
+        1656805786,
+        1656806182,
+        1880181448
+      ],
+      "tags": {
+        "electrified": "contact_line",
+        "frequency": "50",
+        "gauge": "1435",
+        "railway": "rail",
+        "railway:etcs": "2",
+        "railway:radio": "gsm-r",
+        "voltage": "25000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 177596925,
+      "timestamp": "2026-12-12T14:14:04Z",
+      "version": 7,
+      "changeset": 193196219,
+      "user": "UnniMan",
+      "uid": 22771198,
+      "nodes": [
+        2542886580,
+        9927476720,
+        9927476719,
+        9927476718,
+        9927476717,
+        1656805651,
+        1656806468,
+        1656806057,
+        3634590869,
+        12360284134,
+        3634590866,
+        3634590864
+      ],
+      "tags": {
+        "electrified": "contact_line",
+        "frequency": "0",
+        "gauge": "1668",
+        "railway": "rail",
+        "railway:etcs": "2",
+        "railway:radio": "gsm-r",
+        "voltage": "3000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 177596926,
+      "timestamp": "2026-12-12T14:14:04Z",
+      "version": 7,
+      "changeset": 193196219,
+      "user": "UnniMan",
+      "uid": 22771198,
+      "nodes": [
+        1880181447,
+        1656805886,
+        9927476617,
+        1656806194,
+        9927476616,
+        9927476615,
+        1656805963,
+        9927476614,
+        1656806391,
+        9927476613,
+        3634590878,
+        9927476612,
+        9927476611,
+        1656805897,
+        9927476610,
+        1656805737,
+        9927476609,
+        1656806305,
+        12360284132,
+        12360284131,
+        1656806460,
+        9927476594,
+        9927476589,
+        9927476593,
+        1656805900,
+        9927476590,
+        9927476591,
+        1656806478
+      ],
+      "tags": {
+        "electrified": "contact_line",
+        "frequency": "50",
+        "gauge": "1435",
+        "railway": "rail",
+        "railway:etcs": "2",
+        "railway:radio": "gsm-r",
+        "voltage": "25000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1083268616,
+      "timestamp": "2026-12-12T14:45:26Z",
+      "version": 2,
+      "changeset": 193197566,
+      "user": "UnniMan",
+      "uid": 22771198,
+      "nodes": [
+        1656806074,
+        1880181447
+      ],
+      "tags": {
+        "electrified": "contact_line",
+        "frequency": "0",
+        "gauge": "1668",
+        "railway": "rail",
+        "railway:etcs": "2",
+        "railway:radio": "gsm-r",
+        "voltage": "3000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1083268617,
+      "timestamp": "2026-12-12T14:45:26Z",
+      "version": 3,
+      "changeset": 193197566,
+      "user": "UnniMan",
+      "uid": 22771198,
+      "nodes": [
+        1880181448,
+        2542886580
+      ],
+      "tags": {
+        "electrified": "contact_line",
+        "frequency": "0",
+        "gauge": "1668",
+        "railway": "rail",
+        "railway:etcs": "2",
+        "railway:radio": "gsm-r",
+        "voltage": "3000"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1218997533,
+      "timestamp": "2026-12-12T14:45:26Z",
+      "version": 4,
+      "changeset": 193197566,
+      "user": "UnniMan",
+      "uid": 22771198,
+      "nodes": [
+        3634590864,
+        12360284100,
+        12360284099,
+        3634590863
+      ],
+      "tags": {
+        "electrified": "contact_line",
+        "frequency": "0",
+        "gauge": "1668",
+        "operator": "Adif",
+        "operator:wikidata": "Q358752",
+        "owner": "Adif",
+        "owner:wikidata": "Q358752",
+        "railway": "rail",
+        "railway:asfa": "yes",
+        "railway:etcs": "2",
+        "railway:radio": "gsm-r",
+        "voltage": "3000"
+      }
+    }
+  ]
+}

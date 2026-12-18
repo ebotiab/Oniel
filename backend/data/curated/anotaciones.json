@@ -1304,6 +1304,44 @@
         "adif-rtc-bobadilla-san-roque"
       ],
       "checked_on": "2026-12-18"
+    },
+    {
+      "id": "antequera-av-maravillas-2026-03-16",
+      "kind": "interrupcion",
+      "status": "vigente",
+      "line_id": "antequera-av-las-maravillas",
+      "from_node": "aguja-las-maravillas",
+      "to_node": "antequera-av",
+      "start_date": "2026-03-16",
+      "expected_end_date": null,
+      "expected_end_text": "Renfe aún no ha confirmado la fecha de reanudación del servicio ferroviario.",
+      "ended_on": null,
+      "reason": "Los regionales entre Antequera AV y Algeciras se sustituyen por autobuses durante las obras de la línea de Ronda.",
+      "note": "El autobús para en las dos estaciones de Antequera. Los trenes de alta velocidad a Granada circulan por otra línea. Los regionales de Sevilla a Málaga siguen usando el acceso a Antequera-Santa Ana.",
+      "source_ids": [
+        "renfe-md-antequera-algeciras-2026-03",
+        "adif-rtc-bobadilla-san-roque"
+      ],
+      "checked_on": "2026-12-18"
+    },
+    {
+      "id": "cambiador-antequera-2026-04-30",
+      "kind": "interrupcion",
+      "status": "vigente",
+      "line_id": "enlace-cambiador-antequera",
+      "from_node": "antequera-santa-ana",
+      "to_node": "aguja-antequera-sur",
+      "start_date": "2026-04-30",
+      "expected_end_date": null,
+      "expected_end_text": "Renfe aún no ha confirmado la fecha de reanudación del servicio ferroviario.",
+      "ended_on": null,
+      "reason": "El servicio alternativo entre Madrid y Algeciras no utiliza el cambiador de Antequera.",
+      "note": "El billete incluye autobús desde Antequera-Santa Ana para Ronda y desde Málaga para San Roque y Algeciras. El aviso se refiere al servicio de viajeros.",
+      "source_ids": [
+        "renfe-madrid-algeciras-2026-04",
+        "adif-rtc-bobadilla-san-roque"
+      ],
+      "checked_on": "2026-12-18"
     }
   ]
 }

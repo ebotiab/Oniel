@@ -49,7 +49,9 @@
        "track_groups": {
          "lav-cordoba-malaga": "estandar",
          "lav-antequera-granada": "estandar",
-         "utrera-osuna-bobadilla": "iberico"
+         "utrera-osuna-bobadilla": "iberico",
+         "antequera-av-las-maravillas": "iberico",
+         "enlace-cambiador-antequera": "estandar"
        },
        "track_groups_source_id": "adif-tramos-v68",
        "track_groups_checked_on": "2026-12-18"

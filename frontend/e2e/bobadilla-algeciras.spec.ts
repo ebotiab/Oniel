@@ -37,7 +37,7 @@ test('ambos sentidos de la línea 420 se unen a Osuna sin duplicar Bobadilla', (
     const [ruta] = findRoutes(grafo, desde, hasta)
     expect(ruta.node_ids.filter((n) => n === 'bobadilla')).toHaveLength(1)
     expect(ruta.node_ids).toContain('ronda')
-    expect(ruta.segment_ids).toHaveLength(24)
+    expect(ruta.segment_ids).toHaveLength(25)
     expect(ruta.segment_ids.filter((id) => id.startsWith(linea + ':'))).toHaveLength(15)
   }
 })
