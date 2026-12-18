@@ -307,29 +307,7 @@
       "source_id": "renfe-gtfs-av-ld-md"
     }
   ],
-  "connections": [
-    {
-      "id": "conv-leon-galicia",
-      "node_id": "quintana-raneros",
-      "name": "Línea convencional León – A Coruña",
-      "towards": "Astorga, Ponferrada y Galicia",
-      "status": "no_cargada",
-      "sketch": [
-        [
-          -5.6379358916914,
-          42.5501380368009
-        ],
-        [
-          -5.88756,
-          42.4335
-        ],
-        [
-          -6.047212,
-          42.459489
-        ]
-      ]
-    }
-  ],
+  "connections": [],
   "corridor_filter": {
     "min_node_stops": 1,
     "description": "Se parte de las secuencias consecutivas entre León y la primera parada hacia Ponferrada. La estación de Quintana-Raneros no tiene parada en los servicios rápidos."
@@ -352,111 +330,252 @@
     "20005": {
       "exits": [
         "quintana-raneros"
+      ],
+      "via": [
+        {
+          "line": "astorga-ponferrada",
+          "node": "quintana-raneros"
+        }
       ]
     },
     "20100": {
       "exits": [
         "quintana-raneros"
+      ],
+      "via": [
+        {
+          "line": "astorga-ponferrada",
+          "node": "quintana-raneros"
+        }
       ]
     },
     "20102": {
       "exits": [
         "quintana-raneros"
+      ],
+      "via": [
+        {
+          "line": "astorga-ponferrada",
+          "node": "quintana-raneros"
+        }
       ]
     },
     "20104": {
       "exits": [
         "quintana-raneros"
+      ],
+      "via": [
+        {
+          "line": "astorga-ponferrada",
+          "node": "quintana-raneros"
+        }
       ]
     },
     "20109": {
       "exits": [
         "quintana-raneros"
+      ],
+      "via": [
+        {
+          "line": "astorga-ponferrada",
+          "node": "quintana-raneros"
+        }
       ]
     },
     "20111": {
       "exits": [
         "quintana-raneros"
+      ],
+      "via": [
+        {
+          "line": "astorga-ponferrada",
+          "node": "quintana-raneros"
+        }
       ]
     },
     "20113": {
       "exits": [
         "quintana-raneros"
+      ],
+      "via": [
+        {
+          "line": "astorga-ponferrada",
+          "node": "quintana-raneros"
+        }
       ]
     },
     "20200": {
       "exits": [
         "quintana-raneros"
+      ],
+      "via": [
+        {
+          "line": "astorga-ponferrada",
+          "node": "quintana-raneros"
+        }
       ]
     },
     "20211": {
       "exits": [
         "quintana-raneros"
+      ],
+      "via": [
+        {
+          "line": "astorga-ponferrada",
+          "node": "quintana-raneros",
+          "external_exit": "ponferrada"
+        }
       ]
     },
     "20213": {
       "exits": [
         "quintana-raneros"
+      ],
+      "via": [
+        {
+          "line": "astorga-ponferrada",
+          "node": "quintana-raneros",
+          "external_exit": "ponferrada"
+        }
       ]
     },
     "20216": {
       "exits": [
         "quintana-raneros"
+      ],
+      "via": [
+        {
+          "line": "astorga-ponferrada",
+          "node": "quintana-raneros",
+          "external_exit": "ponferrada"
+        }
       ]
     },
     "20300": {
       "exits": [
         "quintana-raneros"
+      ],
+      "via": [
+        {
+          "line": "astorga-ponferrada",
+          "node": "quintana-raneros",
+          "external_exit": "ponferrada"
+        }
       ]
     },
     "22100": {
       "exits": [
         "quintana-raneros"
+      ],
+      "via": [
+        {
+          "line": "astorga-ponferrada",
+          "node": "quintana-raneros",
+          "external_exit": "ponferrada"
+        }
       ]
     },
     "23004": {
       "exits": [
         "quintana-raneros"
+      ],
+      "via": [
+        {
+          "line": "astorga-ponferrada",
+          "node": "quintana-raneros",
+          "external_exit": "ponferrada"
+        }
       ]
     },
     "23008": {
       "exits": [
         "quintana-raneros"
+      ],
+      "via": [
+        {
+          "line": "astorga-ponferrada",
+          "node": "quintana-raneros",
+          "external_exit": "ponferrada"
+        }
       ]
     },
     "31400": {
       "exits": [
         "quintana-raneros"
+      ],
+      "via": [
+        {
+          "line": "astorga-ponferrada",
+          "node": "quintana-raneros",
+          "external_exit": "ponferrada"
+        }
       ]
     },
     "08223": {
       "exits": [
         "quintana-raneros"
+      ],
+      "via": [
+        {
+          "line": "astorga-ponferrada",
+          "node": "quintana-raneros",
+          "external_exit": "ponferrada"
+        }
       ]
     },
     "20006": {
       "exits": [
         "quintana-raneros"
+      ],
+      "via": [
+        {
+          "line": "astorga-ponferrada",
+          "node": "quintana-raneros"
+        }
       ]
     },
     "20007": {
       "exits": [
         "quintana-raneros"
+      ],
+      "via": [
+        {
+          "line": "astorga-ponferrada",
+          "node": "quintana-raneros"
+        }
       ]
     },
     "20008": {
       "exits": [
         "quintana-raneros"
+      ],
+      "via": [
+        {
+          "line": "astorga-ponferrada",
+          "node": "quintana-raneros"
+        }
       ]
     },
     "20103": {
       "exits": [
         "quintana-raneros"
+      ],
+      "via": [
+        {
+          "line": "astorga-ponferrada",
+          "node": "quintana-raneros"
+        }
       ]
     },
     "20106": {
       "exits": [
         "quintana-raneros"
+      ],
+      "via": [
+        {
+          "line": "astorga-ponferrada",
+          "node": "quintana-raneros"
+        }
       ]
     }
   },

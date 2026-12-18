@@ -1,0 +1,365 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": 19618,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.88760313976587,
+          42.4335423946123
+        ]
+      },
+      "properties": {
+        "FID": 19618,
+        "NOMBRE": "VEGUELLINA",
+        "COD_DEPEND": "20005",
+        "COD_TRAMO": "068000050",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "242231",
+        "CODIGO_POS": "24350",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4701954.1035,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19624,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.96404800324759,
+          42.4143274306966
+        ]
+      },
+      "properties": {
+        "FID": 19624,
+        "NOMBRE": "BARRIENTOS",
+        "COD_DEPEND": "20006",
+        "COD_TRAMO": "068000050",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "241823",
+        "CODIGO_POS": "24793",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4700037.1352,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19615,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -6.00795416430803,
+          42.424435915383
+        ]
+      },
+      "properties": {
+        "FID": 19615,
+        "NOMBRE": "NISTAL (APD)",
+        "COD_DEPEND": "20007",
+        "COD_TRAMO": "068000050",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "241481",
+        "CODIGO_POS": "24395",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4701286.8085,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19965,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.83885152952283,
+          42.4645773266066
+        ]
+      },
+      "properties": {
+        "FID": 19965,
+        "NOMBRE": "VILLAVANTE (APD)",
+        "COD_DEPEND": "20008",
+        "COD_TRAMO": "068000050",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "241591",
+        "CODIGO_POS": "24393",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4705265.1911,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19303,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -6.04724668746506,
+          42.4594491114783
+        ]
+      },
+      "properties": {
+        "FID": 19303,
+        "NOMBRE": "ASTORGA",
+        "COD_DEPEND": "20100",
+        "COD_TRAMO": "068000050",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "240080",
+        "CODIGO_POS": "24700",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4705290.4326,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20316,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -6.06801264539204,
+          42.5531630000287
+        ]
+      },
+      "properties": {
+        "FID": 20316,
+        "NOMBRE": "VEGA-MAGAZ",
+        "COD_DEPEND": "20102",
+        "COD_TRAMO": "068000060",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "240938",
+        "CODIGO_POS": "24396",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4715759.1919,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20315,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -6.1083707358104,
+          42.5989543859288
+        ]
+      },
+      "properties": {
+        "FID": 20315,
+        "NOMBRE": "PORQUEROS",
+        "COD_DEPEND": "20103",
+        "COD_TRAMO": "068000060",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "240938",
+        "CODIGO_POS": "24397",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4720965.4147,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19633,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -6.20107611332568,
+          42.6325804805342
+        ]
+      },
+      "properties": {
+        "FID": 19633,
+        "NOMBRE": "BRAÑUELAS",
+        "COD_DEPEND": "20104",
+        "COD_TRAMO": "068000060",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "242105",
+        "CODIGO_POS": "24360",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4724983.5339,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19479,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -6.29499742308749,
+          42.6068381622486
+        ]
+      },
+      "properties": {
+        "FID": 19479,
+        "NOMBRE": "LA GRANJA",
+        "COD_DEPEND": "20106",
+        "COD_TRAMO": "068000070",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "241703",
+        "CODIGO_POS": "24370",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4722420.7188,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19286,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -6.32891945608147,
+          42.5954736591424
+        ]
+      },
+      "properties": {
+        "FID": 19286,
+        "NOMBRE": "TORRE DEL BIERZO",
+        "COD_DEPEND": "20109",
+        "COD_TRAMO": "068000070",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "241703",
+        "CODIGO_POS": "24370",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4721267.6386,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20439,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -6.42219590839927,
+          42.6095921096491
+        ]
+      },
+      "properties": {
+        "FID": 20439,
+        "NOMBRE": "BEMBIBRE",
+        "COD_DEPEND": "20111",
+        "COD_TRAMO": "068000070",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "240140",
+        "CODIGO_POS": "24300",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4723141.136,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20438,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -6.52383634686338,
+          42.5864210377669
+        ]
+      },
+      "properties": {
+        "FID": 20438,
+        "NOMBRE": "SAN MIGUEL DE LAS DUEÑAS",
+        "COD_DEPEND": "20113",
+        "COD_TRAMO": "068000070",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "240573",
+        "CODIGO_POS": "24398",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4720910.3865,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20926,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -6.60231723978126,
+          42.5454010084724
+        ]
+      },
+      "properties": {
+        "FID": 20926,
+        "NOMBRE": "PONFERRADA",
+        "COD_DEPEND": "20200",
+        "COD_TRAMO": "068000070",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "241152",
+        "CODIGO_POS": "24400",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4716626.1445,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20928,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -6.77661235874011,
+          42.5410593853899
+        ]
+      },
+      "properties": {
+        "FID": 20928,
+        "NOMBRE": "TORAL DE LOS VADOS",
+        "COD_DEPEND": "20204",
+        "COD_TRAMO": "068000085",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "242066",
+        "CODIGO_POS": "24560",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4716768.0504,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20241,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -6.98508194508469,
+          42.4182345449611
+        ]
+      },
+      "properties": {
+        "FID": 20241,
+        "NOMBRE": "O BARCO DE VALDEORRAS",
+        "COD_DEPEND": "20211",
+        "COD_TRAMO": "068000105",
+        "COD_TIPO_D": "A",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "320090",
+        "CODIGO_POS": "32300",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4703912.1741,
+        "V_DESDE": 1
+      }
+    }
+  ]
+}

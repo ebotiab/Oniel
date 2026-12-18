@@ -230,6 +230,7 @@ def test_validate_reports_coverage_and_unregistered_sources(tmp_path: Path) -> N
             "enlace-cambiador-clasificacion": 2,
             "enlace-quintana-raneros": 3,
             "villabona-aviles": 4,
+            "astorga-ponferrada": 13,
             "guadalajara-casetas": 35,
             "madrid-guadalajara": 6,
             "enlace-cambiador-zaragoza": 2,
@@ -266,6 +267,7 @@ def test_validate_reports_coverage_and_unregistered_sources(tmp_path: Path) -> N
             "enlace-cambiador-clasificacion": 2,
             "enlace-quintana-raneros": 3,
             "villabona-aviles": 4,
+            "astorga-ponferrada": 13,
             "guadalajara-casetas": 35,
             "madrid-guadalajara": 6,
             "zaragoza-teruel-sagunt": 40,
@@ -301,6 +303,7 @@ def test_validate_reports_coverage_and_unregistered_sources(tmp_path: Path) -> N
             "enlace-cambiador-burgos": 2,
             "enlace-quintana-raneros": 3,
             "villabona-aviles": 4,
+            "astorga-ponferrada": 13,
             "guadalajara-casetas": 35,
             "madrid-guadalajara": 6,
             "lleida-valls-sant-vicenc": 18,
@@ -432,6 +435,22 @@ def test_every_segment_of_every_loaded_line_has_its_signalling_with_source_and_d
                         == {
                             "proteccion_tren": "asfa",
                             "bloqueo": "bau" if segment.tracks == 1 else "bab",
+                            "mando": "ctc",
+                        }[attribute]
+                    )
+                    continue
+                if net.spec.line.id == "astorga-ponferrada":
+                    assert value.checked_on == dt.date(2026, 12, 17)
+                    assert value.source_id == (
+                        "osm-800-astorga"
+                        if attribute == "proteccion_tren"
+                        else "adif-declaracion-red-2026-mapas"
+                    )
+                    assert (
+                        value.value
+                        == {
+                            "proteccion_tren": "asfa",
+                            "bloqueo": "bau",
                             "mando": "ctc",
                         }[attribute]
                     )

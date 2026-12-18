@@ -450,7 +450,11 @@ def test_stops_beyond_the_line_leave_by_the_right_node(spec: NetworkSpec) -> Non
             "enlace-cambiador-clasificacion",
             "palencia-leon",
             "enlace-quintana-raneros",
+            "astorga-ponferrada",
         ]
+        assert spec.stop_mappings[stop_id].via[-1].external_exit == (
+            "ponferrada" if stop_id in ("22100", "31400") else None
+        )
     # Burgos es ya una estación cargada: los de Madrid llegan a ella por la bifurcación Venta de
     # Baños y los que vienen de Palencia, por el ramal que se une a la línea de Burgos en Soto de
     # Cerrato

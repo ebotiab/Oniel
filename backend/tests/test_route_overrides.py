@@ -879,6 +879,12 @@ def test_validate_reports_the_rules_and_no_problems() -> None:
             "regional-raneros": 12,
             "regional-veguellina": 2,
         },
+        "astorga-ponferrada.json": {
+            "clasificacion-astorga": 12,
+            "clasificacion-veguellina": 27,
+            "regional-raneros": 12,
+            "regional-veguellina": 2,
+        },
         "villabona-aviles.json": {},
         "enlace-cambiador-burgos.json": {
             "cambiador-burgos-valladolid": 93,
