@@ -657,7 +657,7 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     # permite evitar el enlace de Gobantes. No implica que circule un tren por ese rodeo.
     gobantes = _of(exported.segments, "enlace-gobantes-bobadilla:bif-gobantes:bif-bobadilla")
     assert (gobantes.trains, gobantes.without_alternative) == (6, 0)
-    assert (len(none), len(without)) == (343, 779)
+    assert (len(none), len(without)) == (343, 770)
     assert [
         (s.trains, s.without_alternative)
         for s in exported.segments
@@ -1327,7 +1327,7 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     # en la variante de Caudete, 21 hasta Villena y 40 de Villena a Alicante. En ninguno se quedan
     # todos sin otro camino: lo tienen los que vienen de Barcelona
     xativa = [s for s in exported.segments if s.segment_id.startswith("valencia-xativa-alicante:")]
-    assert [s.trains for s in xativa] == [27] * 11 + [27, 17, 21] + [40] * 6
+    assert [s.trains for s in xativa] == [27] * 2 + [27, 17, 21] + [40] * 6
     assert all(0 < s.with_alternative < s.trains for s in xativa)
     # un regional de València a Vinaròs (151,0 km) no tiene otro camino: los 1.026 km por Madrid
     # no cuentan

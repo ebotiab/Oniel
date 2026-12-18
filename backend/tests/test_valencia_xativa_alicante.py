@@ -39,16 +39,7 @@ ALMANSA, LA_ENCINA, ALBACETE, ALCOI, MURCIA, CASTELLO = (
 )
 NODES = [
     "valencia-estacio-del-nord",
-    "alfafar-benetusser",
-    "massanassa",
-    "catarroja",
     "silla",
-    "benifaio",
-    "algemesi",
-    "alzira",
-    "carcaixent",
-    "la-pobla-llarga",
-    "l-enova-manuel",
     "xativa",
     "bif-la-encina",
     "caudete",
@@ -61,10 +52,9 @@ NODES = [
     "alicante-terminal",
 ]
 ALL_SEGMENTS = [f"{a}:{b}" for a, b in zip(NODES, NODES[1:], strict=False)]
-TO_XATIVA = ALL_SEGMENTS[:11]
-TO_BIF = ALL_SEGMENTS[:12]
-FROM_CAUDETE = ALL_SEGMENTS[13:]
-FROM_VILLENA = ALL_SEGMENTS[14:]
+TO_BIF = ALL_SEGMENTS[:3]
+FROM_CAUDETE = ALL_SEGMENTS[4:]
+FROM_VILLENA = ALL_SEGMENTS[5:]
 
 
 @pytest.fixture(scope="module")
@@ -163,14 +153,16 @@ def test_kilometre_points_count_from_caudete_on_line_330(line: BuiltNetwork) -> 
     assert [(r.node, r.pk_km) for r in line.spec.line.pk_restarts] == [("caudete", 383.1)]
     caudete = line.node("caudete").km
     with_pk = [n for n in line.nodes if n.spec.reference_pk_km is not None]
-    assert [n.spec.id for n in with_pk] == NODES[14:]
+    assert [n.spec.id for n in with_pk] == NODES[5:]
     for node in with_pk:
         assert node.km - caudete + 383.1 == pytest.approx(node.spec.reference_pk_km, abs=0.4)
 
 
 def test_double_track_to_xativa_and_single_from_there(line: BuiltNetwork) -> None:
     assert [s.id.removeprefix(f"{LINE}:") for s in line.segments] == ALL_SEGMENTS
-    assert [s.tracks for s in line.segments] == [2] * 11 + [1] * 9
+    assert [s.tracks for s in line.segments] == [2] * 2 + [1] * 9
+    # La predominante se mide por longitud, también en la salida del Nord hasta Silla.
+    assert [s.typical_speed_kmh for s in line.segments[:2]] == [160, 160]
     assert line.spec.line.tracks == 1
     assert line.spec.line.gauge_mm == 1668 and line.spec.line.electrification == "3 kV CC"
     # ningún tramo cambia de ancho ni de tensión: el ancho estándar es el de las vías en obras
@@ -184,7 +176,7 @@ def test_double_track_to_xativa_and_single_from_there(line: BuiltNetwork) -> Non
 def test_signalling_as_the_map_draws_it(line: BuiltNetwork) -> None:
     for i, segment in enumerate(line.segments):
         assert segment.attributes["proteccion_tren"].value == "asfa"
-        assert segment.attributes["bloqueo"].value == ("bab" if i < 11 else "bau")
+        assert segment.attributes["bloqueo"].value == ("bab" if i < 2 else "bau")
         assert segment.attributes["mando"].value == "ctc"
         for key in ("proteccion_tren", "bloqueo", "mando"):
             assert segment.attributes[key].source_id == MAP
@@ -235,16 +227,53 @@ def test_the_filter_takes_every_train_that_runs_on_the_line(
     assert select_trips_for_spec(ouigo_feed, spec) == []
 
 
-def test_each_train_counts_on_the_segments_it_runs(feed: GtfsFeed, line: BuiltNetwork) -> None:
-    """Cinco recorridos: la línea entera (138 viajes, con los 19 Euromed, que no paran entre
-    València y Alicante), de València a Xàtiva (los 119 de Alcoi), de València a la bifurcación de
-    La Encina (57, los de Albacete), de Caudete a Alicante (78, los de Albacete y Ciudad Real) y
-    de Villena a Alicante (164)."""
+def test_los_billetes_de_alcoi_usan_la_c2_hasta_xativa(
+    feed: GtfsFeed, trenes_noviembre: GtfsFeed, spec: NetworkSpec
+) -> None:
+    c2 = [
+        "65000",
+        "64203",
+        "64202",
+        "64201",
+        "64200",
+        "64107",
+        "64105",
+        "64104",
+        "64103",
+        "64102",
+        "64007",
+        "64100",
+    ]
+    solo_cercanias = set(c2[1:-1]) - {"64200"}
+    assert len(solo_cercanias) == 9
+    assert solo_cercanias.isdisjoint(spec.stop_mappings)
+    assert spec.stop_mappings["64200"].node == "silla"
+    antes = select_trips_for_spec(feed, spec)
+    billetes = [t for t in antes if ALCOI in _stops(t)]
+    assert len(billetes) == 119
+    for trip in billetes:
+        stops = _stops(trip)
+        if stops[0] != VALENCIA:
+            stops.reverse()
+        assert stops[: len(c2)] == c2
+    despues = select_trips_for_spec(trenes_noviembre, spec)
+    assert {t.trip_id for t in despues} == {t.trip_id for t in antes} - {
+        t.trip_id for t in billetes
+    }
+    assert any("64200" in _stops(t) for t in despues)
+    assert all(solo_cercanias.isdisjoint(_stops(t)) for t in despues)
+
+
+def test_each_train_counts_on_the_segments_it_runs(
+    trenes_noviembre: GtfsFeed, line: BuiltNetwork
+) -> None:
+    """Cuatro recorridos ferroviarios tras aplicar el plan de transporte de Alcoi."""
+    feed = trenes_noviembre
     trips = select_trips_for_spec(feed, line.spec)
+    assert len(trips) == 437
     runs = Counter(tuple(_short(_passes(t, feed, line))) for t in trips)
     assert runs == {
         tuple(ALL_SEGMENTS): 138,
-        tuple(TO_XATIVA): 119,
         tuple(TO_BIF): 57,
         tuple(FROM_CAUDETE): 78,
         tuple(FROM_VILLENA): 164,
@@ -253,8 +282,7 @@ def test_each_train_counts_on_the_segments_it_runs(feed: GtfsFeed, line: BuiltNe
     assert all(VALENCIA in _stops(t) and ALICANTE in _stops(t) for t in euromed)
     for trip in trips:
         stops, run = _stops(trip), _short(_passes(trip, feed, line))
-        if ALCOI in stops:
-            assert run == TO_XATIVA, trip.train_number
+        assert ALCOI not in stops, trip.train_number
         if ALMANSA in stops:
             # los de Albacete: por la bifurcación si vienen de València, por Caudete si van a
             # Alicante; ninguno recorre la variante de Caudete

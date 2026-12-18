@@ -36,7 +36,11 @@ test('ambos sentidos de la línea 342 se unen a Valencia sin duplicar Xàtiva', 
     const [ruta] = findRoutes(grafo, desde, hasta)
     expect(ruta.node_ids.filter((n) => n === 'xativa')).toHaveLength(1)
     expect(ruta.node_ids).toContain('ontinyent')
-    expect(ruta.segment_ids).toHaveLength(22)
+    expect(ruta.segment_ids.filter((id) => id.startsWith('valencia-xativa-alicante:'))).toHaveLength(2)
+    expect(ruta.segment_ids.filter((id) => id.startsWith('xativa-alcoi:'))).toHaveLength(11)
+    expect(ruta.segment_ids).toHaveLength(13)
+    expect(ruta.node_ids.slice(desde === nord ? 0 : -3, desde === nord ? 3 : undefined))
+      .toEqual(desde === nord ? [nord, 'silla', 'xativa'] : ['xativa', 'silla', nord])
     expect(ruta.reverse_node_ids).toEqual([])
   }
 })

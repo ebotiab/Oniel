@@ -396,7 +396,7 @@ async def test_a_new_file_keeps_the_previous_dataset(
     # Extremadura, estimados y publicados: la convencional de Madrid a Plasencia, la línea nueva
     # hasta Badajoz, el ramal de Mérida (todos estimados) y el trazado antiguo por Cañaveral
     passes += (2051 + 582) + (2247 + 134) + 344 + (26 + 26)
-    passes += 719 + 4255  # de València a Alicante, sin los enlaces de la C2
+    passes += 739 + 2480  # de València a Alicante, sin los enlaces de la C2
     passes += 2375 + 3164  # Madrid a Valladolid con el acceso de Ávila
     passes += 372 + 993  # la de Palencia a Santander, publicados y estimados
     passes += 413 + 1585  # la de Zaragoza a Logroño, publicados y estimados

@@ -1,1 +1,0 @@
-{"node": {"id": "alzira", "name": "Alzira", "kind": "estacion", "rank": "secundario", "lon": -0.450867, "lat": 39.153157, "adif_code": "64104", "description": null, "details": {}, "line_id": "valencia-xativa-alicante", "km": 35.605, "reference_pk_km": null, "seq": 8}, "date": "2026-12-18", "calls": [], "destinations": []}

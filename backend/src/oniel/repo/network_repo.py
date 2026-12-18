@@ -720,7 +720,13 @@ async def fetch_coverage(conn: asyncpg.Connection) -> CoverageOut:
 
 async def _build_coverage(conn: asyncpg.Connection) -> CoverageOut:
     lines = await fetch_lines(conn)
-    station_count = await fetch_int(conn, "SELECT count(*) FROM nodes WHERE kind = 'estacion'")
+    # Tras una actualización pueden quedar nodos de versiones anteriores.
+    # Una estación cuenta una vez si pertenece a alguna línea de la red actual.
+    station_count = await fetch_int(
+        conn,
+        """SELECT count(*) FROM nodes n WHERE n.kind = 'estacion'
+           AND EXISTS (SELECT 1 FROM line_nodes ln WHERE ln.node_id = n.id)""",
+    )
     start, end, ref = await feed_bounds(conn)
     operators = await fetch_operators(conn)
     datasets = await datasets_repo.fetch_datasets(conn)
