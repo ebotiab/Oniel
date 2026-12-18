@@ -1,0 +1,211 @@
+{
+  "commit": "8f17e3d7c77fad1d80c32a966b89021fc46b59b9",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-18T22:59:43+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-18T22:00:05.185Z",
+    "fin": "2026-12-18T22:01:20.941Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1722,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/xativa-alcoi",
+        "identificador": "esquema",
+        "t": 2783,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/nodo/xativa",
+        "identificador": "nodo-lineas",
+        "t": 1606,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/xativa-alcoi:xativa:el-genoves",
+        "identificador": "interrupcion",
+        "t": 2859,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/xativa-alcoi:ontinyent:agres",
+        "identificador": "interrupcion",
+        "t": 2985,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/xativa-alcoi:cocentaina:alcoi",
+        "identificador": "interrupcion",
+        "t": 2091,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/valencia-estacio-del-nord/alcoi",
+        "identificador": "recorrido",
+        "t": 2592,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/alcoi/valencia-estacio-del-nord",
+        "identificador": "recorrido",
+        "t": 3513,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/xativa/alcoi",
+        "identificador": "recorrido",
+        "t": 2839,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/alcoi/xativa",
+        "identificador": "recorrido",
+        "t": 1875,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/valencia-xativa-alicante:valencia-estacio-del-nord:alfafar-benetusser",
+        "identificador": "lista-servicios",
+        "t": 6692,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/xativa-alcoi:ontinyent:agres/cierre/2026-12-25/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 7630,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 13,
+      "oniel.vercel.app net::ERR_ABORTED": 22,
+      "tiles.openfreemap.org net::ERR_ABORTED": 34
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 73
+  },
+  "movil": {
+    "inicio": "2026-12-18T22:01:21.129Z",
+    "fin": "2026-12-18T22:02:25.131Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 2274,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/xativa-alcoi",
+        "identificador": "esquema",
+        "t": 1974,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/nodo/xativa",
+        "identificador": "nodo-lineas",
+        "t": 1923,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/xativa-alcoi:xativa:el-genoves",
+        "identificador": "interrupcion",
+        "t": 3281,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/xativa-alcoi:ontinyent:agres",
+        "identificador": "interrupcion",
+        "t": 3215,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/xativa-alcoi:cocentaina:alcoi",
+        "identificador": "interrupcion",
+        "t": 1904,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/valencia-estacio-del-nord/alcoi",
+        "identificador": "recorrido",
+        "t": 1689,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/alcoi/valencia-estacio-del-nord",
+        "identificador": "recorrido",
+        "t": 2343,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/xativa/alcoi",
+        "identificador": "recorrido",
+        "t": 2141,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/alcoi/xativa",
+        "identificador": "recorrido",
+        "t": 1503,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/valencia-xativa-alicante:valencia-estacio-del-nord:alfafar-benetusser",
+        "identificador": "lista-servicios",
+        "t": 5093,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/xativa-alcoi:ontinyent:agres/cierre/2026-12-25/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 4263,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 28,
+      "tiles.openfreemap.org net::ERR_ABORTED": 10,
+      "oniel.vercel.app net::ERR_ABORTED": 1
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 61
+  }
+}

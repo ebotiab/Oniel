@@ -1,0 +1,32 @@
+{
+  "commit": "8f17e3d7c77fad1d80c32a966b89021fc46b59b9",
+  "prueba": "En el visor publicado se tomaron tres muestras seguidas al abrir la línea 342 en el móvil y en el escritorio. Se cotejaron en el índice y en la ficha la posición del final de vía de Alcoi y el kilómetro 63,797 de la geometría de la línea. Se comprobaron al menos 620 píxeles del trazo rojo del corte, distribuidos en al menos nueve franjas horizontales y cinco verticales del lienzo. Los tiempos incluyen la carga del mapa base y la captura de la pantalla en la máquina de prueba.",
+  "equipos": [
+    {
+      "vista": "movil",
+      "ruta": "/linea/xativa-alcoi",
+      "comprobado": "2026-12-18T22:00:23.041Z",
+      "ancho": 413,
+      "alto": 839,
+      "muestras_ms": [
+        10220,
+        10750,
+        12220
+      ],
+      "errores": 0
+    },
+    {
+      "vista": "escritorio",
+      "ruta": "/linea/xativa-alcoi",
+      "comprobado": "2026-12-18T22:00:43.028Z",
+      "ancho": 1440,
+      "alto": 900,
+      "muestras_ms": [
+        17571,
+        18379,
+        19250
+      ],
+      "errores": 0
+    }
+  ]
+}
