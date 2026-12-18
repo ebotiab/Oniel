@@ -289,6 +289,7 @@ async def test_a_new_file_keeps_the_previous_dataset(
         + 14  # regionales por Quintana y 37188
         + 28  # viajes nuevos por Monforte de Lemos
         + 22  # regionales por Betanzos
+        + 8  # cuatro regionales por sentido en la 740
         + 1  # de Ourense a Guillarei
     )
     assert (
@@ -334,6 +335,7 @@ async def test_a_new_file_keeps_the_previous_dataset(
         + 14  # regionales por Quintana y 37188
         + 28  # viajes nuevos por Monforte de Lemos
         + 22  # regionales por Betanzos
+        + 8  # cuatro regionales por sentido en la 740
         + 1  # de Ourense a Guillarei
     )
     # (los 267 de la convencional son los de los trenes de la línea de Extremadura entre
@@ -402,6 +404,7 @@ async def test_a_new_file_keeps_the_previous_dataset(
     passes += 300 + 428  # de Ciudad Real a Mérida por Cabeza del Buey
     passes += 76 + 348  # de la bifurcación Utrera a Bobadilla por Osuna
     passes += 35 + 121  # de Bobadilla a Málaga por El Chorro
+    passes += 8 * 51  # de Ferrol a Ribadeo
     # los tres enlaces de #260: Soto de Cerrato, Aljucén a La Garrovilla y el túnel de Madrid
     passes += 6 + 128 + (555 + 387)
     passes += 1427 + 342  # Vitoria–Irún
@@ -855,6 +858,7 @@ async def test_importing_the_same_file_again_duplicates_nothing(
         + 14  # regionales por Quintana y 37188
         + 28  # viajes nuevos por Monforte de Lemos
         + 22  # regionales por Betanzos
+        + 8  # cuatro regionales por sentido en la 740
         + 1  # de Ourense a Guillarei
     )
     assert await conn.fetchval("SELECT count(*) FROM services") == 644 + 643 + 2 * (
@@ -896,6 +900,7 @@ async def test_importing_the_same_file_again_duplicates_nothing(
         + 14  # regionales por Quintana y 37188
         + 28  # viajes nuevos por Monforte de Lemos
         + 22  # regionales por Betanzos
+        + 8  # cuatro regionales por sentido en la 740
         + 1  # de Ourense a Guillarei
     )
 
@@ -976,6 +981,7 @@ async def test_import_all_takes_several_files_and_drops_undeclared_datasets(
         + 14  # regionales por Quintana y 37188
         + 28  # viajes nuevos por Monforte de Lemos
         + 22  # regionales por Betanzos
+        + 8  # cuatro regionales por sentido en la 740
         + 1,  # de Ourense a Guillarei
         643
         + 37
@@ -1016,6 +1022,7 @@ async def test_import_all_takes_several_files_and_drops_undeclared_datasets(
         + 14  # regionales por Quintana y 37188
         + 28  # viajes nuevos por Monforte de Lemos
         + 22  # regionales por Betanzos
+        + 8  # cuatro regionales por sentido en la 740
         + 1,  # de Ourense a Guillarei
     ]
     assert result["datasets_removed"] == []
@@ -1096,6 +1103,7 @@ async def test_import_all_takes_several_files_and_drops_undeclared_datasets(
         + 14  # regionales por Quintana y 37188
         + 28  # viajes nuevos por Monforte de Lemos
         + 22  # regionales por Betanzos
+        + 8  # cuatro regionales por sentido en la 740
         + 1  # de Ourense a Guillarei
     )
     assert sorted(p.name for p in (tmp_path / "historico").iterdir()) == sorted(

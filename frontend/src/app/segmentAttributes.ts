@@ -83,6 +83,7 @@ const ELECTRIFICACION: Record<string, ValorDicho> = {
 
 const ANCHO: Record<string, ValorDicho> = {
   iberico: { texto: 'Ibérico (1.668 mm)', termino: 'ancho-de-via' },
+  metrico: { texto: 'Métrico (1.000 mm)', termino: 'ancho-de-via' },
   mixto: { texto: 'Mixto: caben trenes de los dos anchos', termino: 'ancho-mixto' },
   // un tramo de ancho estándar en una línea de ancho ibérico: del cambiador de La Boella a Camp de Tarragona
   estandar: { texto: 'Estándar: el de la alta velocidad', termino: 'ancho-de-via' },

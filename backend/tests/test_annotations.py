@@ -67,6 +67,7 @@ SPECS = [
     DATA_DIR / "curated" / "monforte-ourense.json",
     DATA_DIR / "curated" / "monforte-lugo-coruna.json",
     DATA_DIR / "curated" / "betanzos-ferrol.json",
+    DATA_DIR / "curated" / "ferrol-ribadeo.json",
     DATA_DIR / "curated" / "ourense-vigo-guixar.json",
     DATA_DIR / "curated" / "guillarei-tui.json",
     DATA_DIR / "curated" / "enlace-guillarei.json",
