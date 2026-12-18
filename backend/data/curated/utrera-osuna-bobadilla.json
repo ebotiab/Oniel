@@ -1,0 +1,582 @@
+{
+  "line": {
+    "id": "utrera-osuna-bobadilla",
+    "name": "Línea convencional Bifurcación Utrera – Bobadilla por Osuna",
+    "short_name": "422 y 460",
+    "sort_order": 116,
+    "zone": "andalucia",
+    "mode": "ferrocarril",
+    "infrastructure_manager": "adif",
+    "gauge_mm": 1668,
+    "electrification": null,
+    "max_speed_kmh": 160,
+    "tracks": 1,
+    "reference_length_km": 122.932,
+    "status": "disponible",
+    "verification_source_id": "adif-tramos-v68",
+    "description": "Los regionales de Sevilla dejan la línea de Cádiz antes de Utrera y siguen hacia Arahal y Marchena. Algunos terminan en Osuna. Los de Málaga pasan por Fuente de Piedra sin parar y entran en Antequera-Santa Ana por los andenes de ancho ibérico. Su siguiente parada es Bobadilla.",
+    "geometry_source": {
+      "source_id": "osm-relation-11797051",
+      "parts": [
+        {
+          "file": "raw/osm/relation_11797051_utrera_fuente_de_piedra_2026-12-18.json",
+          "source_id": "osm-relation-11797051",
+          "trim": true,
+          "relation_id": 11797051,
+          "from": [
+            -5.8182891,
+            37.2097853
+          ],
+          "to": [
+            -4.7382315,
+            37.1352391
+          ]
+        },
+        {
+          "file": "raw/osm/relation_20962536_maravillas_fuente_de_piedra_2026-12-18.json",
+          "source_id": "osm-relation-20962536",
+          "trim": true,
+          "relation_id": 20962536,
+          "from": [
+            -4.7381175,
+            37.1352578
+          ],
+          "to": [
+            -4.7290268,
+            37.0802876
+          ]
+        },
+        {
+          "file": "raw/osm/relation_11149219_cordoba_bobadilla_malaga_2026-12-18.json",
+          "source_id": "osm-relation-11149219",
+          "trim": true,
+          "relation_id": 11149219,
+          "from": [
+            -4.7290268,
+            37.0802876
+          ],
+          "to": [
+            -4.7210205,
+            37.0624795
+          ]
+        },
+        {
+          "file": "raw/osm/relation_20962536_maravillas_fuente_de_piedra_2026-12-18.json",
+          "source_id": "osm-relation-20962536",
+          "trim": true,
+          "relation_id": 20962536,
+          "from": [
+            -4.7210205,
+            37.0624795
+          ],
+          "to": [
+            -4.7206954,
+            37.06148
+          ]
+        },
+        {
+          "file": "raw/osm/way_227757224_enlace_antequera_bobadilla_2026-12-18.json",
+          "source_id": "osm-way-227757224",
+          "trim": true,
+          "way_id": 227757224,
+          "from": [
+            -4.7206954,
+            37.06148
+          ],
+          "to": [
+            -4.7204948,
+            37.0607273
+          ]
+        },
+        {
+          "file": "raw/osm/relation_11149219_cordoba_bobadilla_malaga_2026-12-18.json",
+          "source_id": "osm-relation-11149219",
+          "trim": true,
+          "relation_id": 11149219,
+          "from": [
+            -4.7204948,
+            37.0607273
+          ],
+          "to": [
+            -4.7279197,
+            37.0376298
+          ]
+        }
+      ]
+    }
+  },
+  "operators": [
+    {
+      "id": "adif",
+      "name": "Adif / Adif Alta Velocidad",
+      "role": "administrador_infraestructura",
+      "source_id": "adif-mapa-red"
+    },
+    {
+      "id": "renfe",
+      "name": "Renfe Viajeros",
+      "role": "operador",
+      "source_id": "renfe-gtfs-av-ld-md"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "bif-utrera",
+      "name": "Bifurcación Utrera",
+      "kind": "bifurcacion",
+      "position": {
+        "lon": -5.8182891,
+        "lat": 37.2097853
+      },
+      "shared": true,
+      "anchor_geometry": true
+    },
+    {
+      "id": "el-sorbito",
+      "name": "El Sorbito",
+      "kind": "referencia",
+      "source_id": "adif-dependencias-osuna",
+      "position": {
+        "lon": -5.70672087054409,
+        "lat": 37.2073347360525
+      },
+      "description": "Dependencia situada entre la bifurcación de Utrera y Arahal. Los regionales pasan sin parar.",
+      "rank": "secundario"
+    },
+    {
+      "id": "acceso-arahal",
+      "name": "Entrada a Arahal",
+      "kind": "referencia",
+      "rank": "secundario",
+      "source_id": "osm-relation-11797051",
+      "position": {
+        "lon": -5.560474,
+        "lat": 37.253153
+      },
+      "description": "Al acercarse a Arahal desde la bifurcación de Utrera, la velocidad máxima baja de 160 a 120 km/h."
+    },
+    {
+      "id": "arahal",
+      "name": "Arahal",
+      "kind": "estacion",
+      "adif_code": "01003",
+      "source_id": "adif-dependencias-osuna",
+      "position": {
+        "lon": -5.54839176688022,
+        "lat": 37.2681352651694
+      },
+      "description": "Primera parada tras Dos Hermanas en los trenes de Sevilla a Osuna y Málaga. Aquí cambia el sistema de bloqueo."
+    },
+    {
+      "id": "marchena",
+      "name": "Marchena",
+      "kind": "estacion",
+      "adif_code": "01005",
+      "source_id": "adif-dependencias-osuna",
+      "position": {
+        "lon": -5.42544774892278,
+        "lat": 37.3342201971977
+      },
+      "description": "Los trenes de Sevilla paran aquí entre Arahal y Osuna."
+    },
+    {
+      "id": "osuna",
+      "name": "Osuna",
+      "kind": "estacion",
+      "adif_code": "01007",
+      "source_id": "adif-dependencias-osuna",
+      "position": {
+        "lon": -5.11484699541291,
+        "lat": 37.2337882871239
+      },
+      "description": "Algunos regionales de Sevilla terminan aquí. Los que van a Málaga siguen por Pedrera y Antequera-Santa Ana."
+    },
+    {
+      "id": "salida-osuna",
+      "name": "Salida de Osuna hacia Pedrera",
+      "kind": "referencia",
+      "rank": "secundario",
+      "source_id": "osm-relation-11797051",
+      "position": {
+        "lon": -5.03044,
+        "lat": 37.2396577
+      },
+      "description": "En dirección a Pedrera se recuperan los 160 km/h."
+    },
+    {
+      "id": "pedrera",
+      "name": "Pedrera",
+      "kind": "estacion",
+      "adif_code": "01009",
+      "source_id": "adif-dependencias-osuna",
+      "position": {
+        "lon": -4.89369985595282,
+        "lat": 37.2223664663315
+      },
+      "description": "Última parada en la provincia de Sevilla antes de Antequera-Santa Ana."
+    },
+    {
+      "id": "pk-98-5-pedrera",
+      "name": "Kilómetro 98,5",
+      "kind": "referencia",
+      "source_id": "adif-dependencias-osuna",
+      "position": {
+        "lon": -4.85912887552372,
+        "lat": 37.2144269164884
+      },
+      "description": "Adif sitúa aquí el límite de dos tramos entre Pedrera y Fuente de Piedra.",
+      "rank": "secundario"
+    },
+    {
+      "id": "inicio-catenaria-fuente-de-piedra",
+      "name": "Inicio de la catenaria de Fuente de Piedra",
+      "kind": "referencia",
+      "rank": "secundario",
+      "source_id": "osm-relation-11797051",
+      "position": {
+        "lon": -4.7389765,
+        "lat": 37.1376232
+      },
+      "description": "La catenaria alcanza la entrada a Fuente de Piedra por el lado de Pedrera."
+    },
+    {
+      "id": "fuente-de-piedra",
+      "name": "Fuente de Piedra",
+      "kind": "estacion",
+      "adif_code": "54301",
+      "source_id": "adif-dependencias-osuna",
+      "position": {
+        "lon": -4.73795600181181,
+        "lat": 37.1353112211676
+      },
+      "description": "Los regionales de Sevilla a Málaga pasan sin parar. Aquí dejan la línea 422 y se dirigen a Antequera-Santa Ana por la 460."
+    },
+    {
+      "id": "aguja-antequera-norte",
+      "name": "Aguja norte de Antequera-Santa Ana",
+      "kind": "bifurcacion",
+      "rank": "secundario",
+      "source_id": "osm-relation-20962536",
+      "position": {
+        "lon": -4.7290268,
+        "lat": 37.0802876
+      },
+      "description": "En el km 48,3 se separa de la vía directa el acceso a los andenes de ancho ibérico."
+    },
+    {
+      "id": "antequera-santa-ana",
+      "name": "Antequera-Santa Ana",
+      "kind": "estacion",
+      "position": {
+        "lon": -4.7197084,
+        "lat": 37.0701682
+      },
+      "shared": true
+    },
+    {
+      "id": "aguja-antequera-sur",
+      "name": "Aguja sur de Antequera-Santa Ana",
+      "kind": "bifurcacion",
+      "rank": "secundario",
+      "source_id": "osm-relation-20962536",
+      "position": {
+        "lon": -4.7210205,
+        "lat": 37.0624795
+      },
+      "description": "En el km 50,4 se reúnen el acceso a los andenes y la vía directa. Hacia el sur se puede seguir a Bobadilla o a Las Maravillas."
+    },
+    {
+      "id": "bobadilla",
+      "name": "Bobadilla",
+      "kind": "estacion",
+      "adif_code": "54400",
+      "source_id": "adif-dependencias-osuna",
+      "position": {
+        "lon": -4.72774821090879,
+        "lat": 37.0375586885324
+      },
+      "description": "En Bobadilla se separan los caminos de Málaga y Ronda. Los trenes que llegan desde Osuna siguen hacia El Chorro y Málaga."
+    }
+  ],
+  "connections": [],
+  "attribute_sections": [
+    {
+      "attribute": "tracks",
+      "from_node": "bif-utrera",
+      "to_node": "bobadilla",
+      "value": 1,
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-18",
+      "note": "La tramificación V68 identifica la vía única de las líneas 422, 460, 418 y 430."
+    },
+    {
+      "attribute": "gauge",
+      "from_node": "bif-utrera",
+      "to_node": "bobadilla",
+      "value": "iberico",
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-18",
+      "note": "Ancho ibérico en el inventario V68 de Adif."
+    },
+    {
+      "attribute": "proteccion_tren",
+      "from_node": "bif-utrera",
+      "to_node": "fuente-de-piedra",
+      "value": "asfa",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-18",
+      "note": "Los cuadrados de color azul claro del mapa 4 indican ASFA convencional en la línea de Arahal y Marchena."
+    },
+    {
+      "attribute": "proteccion_tren",
+      "from_node": "fuente-de-piedra",
+      "to_node": "bobadilla",
+      "value": "asfa",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-18",
+      "note": "El círculo verde del mapa 4 en la línea convencional de Antequera indica tren tierra y ASFA."
+    },
+    {
+      "attribute": "mando",
+      "from_node": "bif-utrera",
+      "to_node": "arahal",
+      "value": "ctc",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-18",
+      "note": "El trazo naranja del mapa 4 indica BAU con control centralizado hasta Arahal."
+    },
+    {
+      "attribute": "mando",
+      "from_node": "arahal",
+      "to_node": "fuente-de-piedra",
+      "value": "sin_ctc",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-18",
+      "note": "El trazo lila del mapa 4 identifica BLAU sin CTC entre Arahal y Fuente de Piedra."
+    },
+    {
+      "attribute": "mando",
+      "from_node": "fuente-de-piedra",
+      "to_node": "bobadilla",
+      "value": "ctc",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-18",
+      "note": "Control centralizado según el trazo naranja del mapa 4 en el itinerario convencional a Bobadilla."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "bif-utrera",
+      "to_node": "arahal",
+      "value": "bau",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-18",
+      "note": "El mapa 4 sitúa el bloqueo automático en vía única desde la bifurcación de Utrera hasta Arahal."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "arahal",
+      "to_node": "fuente-de-piedra",
+      "value": "blau",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-18",
+      "note": "Bloqueo de liberación automática en vía única según el mapa 4 de Adif."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "fuente-de-piedra",
+      "to_node": "bobadilla",
+      "value": "bau",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-18",
+      "note": "El mapa 4 marca bloqueo automático en vía única en el itinerario a Bobadilla."
+    },
+    {
+      "attribute": "electrification",
+      "from_node": "bif-utrera",
+      "to_node": "inicio-catenaria-fuente-de-piedra",
+      "value": "Sin electrificar",
+      "source_id": "osm-relation-11797051",
+      "checked_on": "2026-12-18",
+      "note": "La catenaria empieza en el nodo 12360284263, en la entrada a Fuente de Piedra. La línea de Osuna figura sin electrificar en el mapa 3."
+    },
+    {
+      "attribute": "electrification",
+      "from_node": "inicio-catenaria-fuente-de-piedra",
+      "to_node": "fuente-de-piedra",
+      "value": "3 kV CC",
+      "source_id": "osm-relation-11797051",
+      "checked_on": "2026-12-18",
+      "note": "La vía de entrada lleva hilo de contacto de 3 kV desde el nodo 12360284263."
+    },
+    {
+      "attribute": "electrification",
+      "from_node": "fuente-de-piedra",
+      "to_node": "aguja-antequera-norte",
+      "value": "Sin electrificar",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-18",
+      "note": "Para la 460 se sigue el mapa 3 de Adif. La sección 044600060 de la tramificación V68 también declara cero metros electrificados. OpenStreetMap indica hilo de contacto de 3 kV. La línea 418 por los andenes de Antequera-Santa Ana sí figura electrificada en Adif."
+    },
+    {
+      "attribute": "electrification",
+      "from_node": "aguja-antequera-norte",
+      "to_node": "aguja-antequera-sur",
+      "value": "3 kV CC",
+      "source_id": "osm-relation-11149219",
+      "checked_on": "2026-12-18",
+      "note": "Las vías 75899538 y 447078423 por la estación figuran con hilo de contacto a 3 kV. La tramificación de Adif identifica ambas secciones de la 418 como electrificadas."
+    },
+    {
+      "attribute": "electrification",
+      "from_node": "aguja-antequera-sur",
+      "to_node": "bobadilla",
+      "value": "3 kV CC",
+      "source_id": "osm-relation-11149219",
+      "checked_on": "2026-12-18",
+      "note": "La alimentación de la vía convencional que entra en Bobadilla es de 3 kV. El tramo 044300100 figura electrificado en la edición V68."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "bif-utrera",
+      "to_node": "acceso-arahal",
+      "value": 160,
+      "source_id": "osm-relation-11797051",
+      "checked_on": "2026-12-18",
+      "note": "La vía se mantiene a 160 km/h hasta el nodo 249551023, al oeste de Arahal. El mapa 3 indica 160 en la salida de la línea de Cádiz."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "acceso-arahal",
+      "to_node": "salida-osuna",
+      "value": 120,
+      "source_id": "osm-relation-11797051",
+      "checked_on": "2026-12-18",
+      "note": "Entre los nodos 249551023 y 643056240 la vía figura a 120 km/h por Arahal, Marchena y Osuna."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "salida-osuna",
+      "to_node": "fuente-de-piedra",
+      "value": 160,
+      "source_id": "osm-relation-11797051",
+      "checked_on": "2026-12-18",
+      "note": "Desde el nodo 643056240 la vía de Pedrera vuelve a admitir 160 km/h."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "fuente-de-piedra",
+      "to_node": "aguja-antequera-norte",
+      "value": 155,
+      "source_id": "osm-relation-20962536",
+      "checked_on": "2026-12-18",
+      "note": "Las vías de la 460 hasta la aguja del km 48,3 figuran a 155 km/h."
+    }
+  ],
+  "corridor_filter": {
+    "description": "Regionales de Sevilla a Osuna o a Málaga. Se exige una parada de la 422 para separar los trenes de alta velocidad de Antequera-Santa Ana y el transporte por carretera hacia Algeciras.",
+    "any_of_stop_ids": [
+      "01003",
+      "01005",
+      "01007",
+      "01009"
+    ]
+  },
+  "stop_mappings": {
+    "01003": {
+      "node": "arahal"
+    },
+    "01005": {
+      "node": "marchena"
+    },
+    "01007": {
+      "node": "osuna"
+    },
+    "01009": {
+      "node": "pedrera"
+    },
+    "54301": {
+      "node": "fuente-de-piedra"
+    },
+    "54400": {
+      "node": "bobadilla"
+    },
+    "02003": {
+      "node": "antequera-santa-ana"
+    },
+    "51003": {
+      "exits": [
+        "bif-utrera"
+      ],
+      "via": [
+        {
+          "line": "sevilla-cadiz",
+          "node": "bif-utrera"
+        }
+      ]
+    },
+    "51100": {
+      "exits": [
+        "bif-utrera"
+      ],
+      "via": [
+        {
+          "line": "sevilla-cadiz",
+          "node": "bif-utrera"
+        }
+      ]
+    },
+    "51110": {
+      "exits": [
+        "bif-utrera"
+      ],
+      "via": [
+        {
+          "line": "sevilla-cadiz",
+          "node": "bif-utrera"
+        }
+      ]
+    },
+    "51111": {
+      "exits": [
+        "bif-utrera"
+      ],
+      "via": [
+        {
+          "line": "sevilla-cadiz",
+          "node": "bif-utrera"
+        }
+      ]
+    },
+    "51103": {
+      "exits": [
+        "bif-utrera"
+      ],
+      "via": [
+        {
+          "line": "sevilla-cadiz",
+          "node": "bif-utrera"
+        }
+      ]
+    },
+    "54403": {
+      "exits": [
+        "bobadilla"
+      ]
+    },
+    "54404": {
+      "exits": [
+        "bobadilla"
+      ]
+    },
+    "54405": {
+      "exits": [
+        "bobadilla"
+      ]
+    },
+    "54413": {
+      "exits": [
+        "bobadilla"
+      ]
+    }
+  }
+}

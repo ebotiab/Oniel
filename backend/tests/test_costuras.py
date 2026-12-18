@@ -65,6 +65,7 @@ def test_lines_drawn_from_both_ends_are_one_connection_now() -> None:
     assert "conv-valladolid-venta-de-banos" not in connections
     assert "conv-cordoba-sevilla" not in connections
     assert "conv-ciudad-real-badajoz" not in connections
+    assert "conv-bif-utrera-marchena" not in connections
     ends = {
         "conv-chinchilla-murcia-cartagena": ("bif-chinchilla", "murcia-del-carmen"),
     }

@@ -497,6 +497,7 @@ def test_snapshot_alternatives_add_up_with_the_counts_of_each_line(
         "zafra-huelva",
         "cordoba-sevilla-convencional",
         "ciudad-real-puertollano-merida",
+        "utrera-osuna-bobadilla",
     ]
     coverage = _read("coverage.json")
     assert str(exported.date) == coverage["reference_date"]
@@ -627,7 +628,14 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     # La 400 completa un circuito por la 516 y la 512. El rodeo por Huelva
     # exige llegar a la estación antes de invertir la marcha.
     # Por Puertollano se abre una segunda salida de Extremadura hacia Madrid.
-    assert (len(none), len(without)) == (211, 583)
+    # En Osuna terminan los 13051 y 13052. En Antequera-Santa Ana las vías
+    # de ancho ibérico y las de alta velocidad están separadas.
+    assert (len(none), len(without)) == (225, 597)
+    assert [
+        (s.trains, s.without_alternative)
+        for s in exported.segments
+        if s.segment_id.startswith("utrera-osuna-bobadilla:")
+    ] == [(14, 14)] * 5 + [(12, 12)] * 9
     assert [
         (s.trains, s.without_alternative)
         for s in exported.segments
@@ -839,6 +847,7 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
         "zafra-huelva:",
         "cordoba-sevilla-convencional:",
         "ciudad-real-puertollano-merida:",
+        "utrera-osuna-bobadilla:",
         f"{LAV_OURENSE}:",
         f"{LAV_BURGOS}:",
         f"{LEON_GIJON}:",

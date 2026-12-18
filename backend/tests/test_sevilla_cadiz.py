@@ -1,7 +1,6 @@
 """La línea convencional Sevilla – Cádiz (el último trecho de la 400 de Adif, Alcázar de San Juan –
 Cádiz): sale de Sevilla-Santa Justa, donde acaba la alta velocidad de Madrid, y llega a Cádiz por
-Utrera y Jerez de la Frontera. La línea de Marchena y Málaga sale a trazos de la bifurcación
-Utrera."""
+Utrera y Jerez de la Frontera. La línea de Marchena y Osuna se separa en la bifurcación Utrera."""
 
 from __future__ import annotations
 
@@ -107,12 +106,7 @@ def test_nodes_stations_junction_and_dashed_branch(line: BuiltNetwork) -> None:
     }
     assert line.node("jerez-de-la-frontera").spec.adif_code == JEREZ
     assert line.node("cadiz").spec.adif_code == CADIZ
-    assert {c.id: c.node_id for c in line.spec.connections} == {
-        "conv-bif-utrera-marchena": "bif-utrera"
-    }
-    for c in line.spec.connections:
-        node = line.node(c.node_id).spec.position
-        assert c.sketch[0] == (node.lon, node.lat) and c.status == "no_cargada"
+    assert line.spec.connections == []
     assert all(n.offset_m < 50 for n in line.nodes)
 
 
@@ -228,11 +222,14 @@ def test_stops_on_each_side_leave_by_the_right_node(spec: NetworkSpec) -> None:
         assert [(v.line, v.node) for v in sm[stop_id].via] == [
             ("lav-madrid-sevilla", "sevilla-santa-justa")
         ]
-    # Córdoba y Jaén, por la línea convencional de Córdoba a Sevilla, que no está cargada
+    # Córdoba y Jaén, por la línea convencional de Córdoba a Sevilla
     for stop_id in (CORDOBA, LORA, JAEN):
         assert sm[stop_id].exits == ["sevilla-santa-justa"] and not sm[stop_id].via
-    for stop_id in ("01003", OSUNA, "54413"):
-        assert sm[stop_id].exits == ["bif-utrera"] and not sm[stop_id].via
+    for stop_id in ("01003", OSUNA, "54400", "54413"):
+        assert sm[stop_id].exits == ["bif-utrera"]
+        (por_osuna,) = sm[stop_id].via
+        assert (por_osuna.line, por_osuna.node) == ("utrera-osuna-bobadilla", "bif-utrera")
+        assert por_osuna.external_exit == ("bobadilla" if stop_id == "54413" else None)
     # los Alvia que paran en Córdoba llegan a Santa Justa por la alta velocidad
     (rule,) = spec.route_overrides
     assert rule.consecutive_stop_ids == [JEREZ, SEVILLA, CORDOBA]

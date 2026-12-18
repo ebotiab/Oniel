@@ -44,7 +44,16 @@
     {"id": "puente-genil-herrera", "name": "Puente Genil-Herrera", "kind": "estacion", "adif_code": "02002", "position": {"lon": -4.8222285, "lat": 37.3589237}, "reference_pk_km": 61.434,
      "description": "Estación abierta en diciembre de 2006 entre Puente Genil (Córdoba) y Herrera (Sevilla), a unos kilómetros de las dos. Paran en ella trenes de Madrid y de Sevilla a Málaga y a Granada."},
     {"id": "antequera-santa-ana", "name": "Antequera-Santa Ana", "kind": "estacion", "adif_code": "02003", "position": {"lon": -4.7197084, "lat": 37.0701682}, "reference_pk_km": 96.772,
-     "description": "Estación abierta el 16 de diciembre de 2006, a 17 km al oeste de Antequera. Aquí se separan los caminos: la línea de Córdoba sigue hacia Málaga y, poco antes de los andenes, sale la de Granada. Tiene además un cambiador de ancho por el que los trenes de Madrid pasan a la línea convencional de Ronda y Algeciras."},
+     "description": "Estación abierta el 16 de diciembre de 2006, a 17 km al oeste de Antequera. Aquí se separan los caminos: la línea de Córdoba sigue hacia Málaga y, poco antes de los andenes, sale la de Granada. En los andenes de ancho ibérico paran los regionales que unen Sevilla y Málaga por Osuna. Los trenes de alta velocidad utilizan vías de ancho estándar. El cambiador da acceso a la línea de Ronda y Algeciras.",
+     "details": {
+       "track_groups": {
+         "lav-cordoba-malaga": "estandar",
+         "lav-antequera-granada": "estandar",
+         "utrera-osuna-bobadilla": "iberico"
+       },
+       "track_groups_source_id": "adif-tramos-v68",
+       "track_groups_checked_on": "2026-12-18"
+     }},
     {"id": "bif-gobantes", "name": "Bifurcación Gobantes", "kind": "bifurcacion", "rank": "secundario", "position": {"lon": -4.7235031, "lat": 37.0106686},
      "description": "Punto del que sale el enlace hacia la línea de Granada. Por él los trenes entre Málaga y Granada van directos, sin pasar por Antequera-Santa Ana, desde abril de 2022."},
     {"id": "pb-alora", "name": "Álora", "kind": "pb", "rank": "secundario", "position": {"km": 121.413}, "reference_pk_km": 121.413,

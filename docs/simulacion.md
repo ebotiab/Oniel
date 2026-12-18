@@ -348,7 +348,8 @@ Un cierre de todo el día en el tramo de ancho estándar de Portbou a la fronter
 | Enlace del cambiador de Villamuriel | 9 el 18/12 | Todos tienen otro camino por la vía convencional de Valladolid a Venta de Baños y Palencia. |
 | Aljucén – Garrovilla-Las Vegas (enlace de Aljucén a La Garrovilla) | 16 el 20 de noviembre de 2026 | Ninguno, por lo mismo: los otros dos lados pasan por la bifurcación Granja-Las Encinas |
 | Madrid-Puerta de Atocha – Madrid-Chamartín (túnel por Recoletos, tres tramos) | 42 el 18 de diciembre de 2026 | Hay 20 con alternativa y 22 sin ella. El cálculo respeta la separación de las vías de ancho ibérico y estándar al sur de Madrid. |
-| Sevilla-Santa Justa – Cádiz (línea de Sevilla a Cádiz, la línea entera, dieciséis tramos) | 42 a 56 | Ninguno. A Cádiz solo llega esta línea; la de Marchena, que sale de la bifurcación Utrera, no está cargada. Los 56 van hasta la bifurcación Utrera, donde 14 siguen hacia Osuna y Málaga |
+| Sevilla-Santa Justa – Cádiz (línea de Sevilla a Cádiz, la línea entera, dieciséis tramos) | 42 a 56 | Ninguno en la fecha de la prueba. Los 56 van hasta la bifurcación Utrera, donde 14 siguen hacia Osuna y Málaga |
+| Bifurcación Utrera – Osuna – Bobadilla (14 tramos) | 12 a 14 el 18 de diciembre de 2026 | Ninguno. Hasta Osuna circulan 14 trenes. Entre Osuna y Bobadilla siguen 12. Un cierre en Pedrera deja intactos el 13051 y el 13052 |
 | Bifurcación Málaga – Majarabique (LAV) | 89 | Ninguno. Desde la línea de Sevilla a Cádiz (#206) cuentan también los trenes de Madrid a Sevilla y a Cádiz que no paran en Córdoba |
 | Antequera-Santa Ana – Gobantes (11/12/2026) | 59 | Para 47, por Granada y el enlace. Los otros doce tienen un recorrido demasiado corto para ese rodeo |
 | Gobantes – Málaga-María Zambrano (tres tramos, 11/12/2026) | 65 | Ninguno. Los tres tramos dan acceso a Málaga desde los dos corredores |

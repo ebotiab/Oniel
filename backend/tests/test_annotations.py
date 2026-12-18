@@ -80,6 +80,7 @@ SPECS = [
     DATA_DIR / "curated" / "zafra-huelva.json",
     DATA_DIR / "curated" / "cordoba-sevilla-convencional.json",
     DATA_DIR / "curated" / "ciudad-real-puertollano-merida.json",
+    DATA_DIR / "curated" / "utrera-osuna-bobadilla.json",
 ]
 
 #: Una línea de juguete, con sus nodos en el orden del kilometraje.

@@ -15646,6 +15646,66 @@
       "coverage": "La parte de la línea 520 que une Ciudad Real y Mérida. Se separan las entradas electrificadas de Puertollano y Mérida.",
       "notes": "Relación 6759901, versión 43, descargada de https://api.openstreetmap.org/api/0.6/relation/6759901/full.json. El tramo entre ambas estaciones coincide con la geometría del original del 10 de noviembre. En las vías 956299154 y 175850190 la catenaria termina en el nodo 1864096018. En las vías 37859107 y 37859106 comienza en el nodo 444095911.",
       "file": "raw/osm/relation_6759901_ciudad_real_merida_2026-12-18.json"
+    },
+    {
+      "id": "adif-dependencias-osuna",
+      "name": "Dependencias de la bifurcación de Utrera a Bobadilla",
+      "publisher": "© Administrador de infraestructuras ferroviarias",
+      "license": "© Administrador de infraestructuras ferroviarias. Cualquier uso con la mención de autoría indicada en la ficha",
+      "license_url": "https://www.arcgis.com/home/item.html?id=b181bd5b69bb40aca11892a6361c39f5",
+      "url": "https://www.arcgis.com/home/item.html?id=b181bd5b69bb40aca11892a6361c39f5",
+      "retrieved_on": "2026-12-16",
+      "coverage": "Estaciones y agujas de la 422 y de los accesos a Antequera-Santa Ana y Bobadilla.",
+      "notes": "Extracto de la edición V68. Las agujas 48,3 y 50,4 delimitan la 418 y la separan de la vía directa de la 460.",
+      "file": "raw/adif/dependencias_utrera_bobadilla_2026-12-16.geojson"
+    },
+    {
+      "id": "osm-relation-11797051",
+      "name": "Utrera a Fuente de Piedra (OSM 11797051)",
+      "publisher": "Colaboradores de OpenStreetMap",
+      "url": "https://www.openstreetmap.org/relation/11797051",
+      "license": "ODbL 1.0",
+      "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "retrieved_on": "2026-12-18",
+      "coverage": "Utrera a Fuente de Piedra.",
+      "notes": "Versión 8 obtenida en https://api.openstreetmap.org/api/0.6/relation/11797051/full.json. Arranca en la aguja 2408908457 de la línea de Cádiz. Las velocidades de los tramos cambian en los nodos 249551023 y 643056240. La vía de Marchena es la 1.",
+      "file": "raw/osm/relation_11797051_utrera_fuente_de_piedra_2026-12-18.json"
+    },
+    {
+      "id": "osm-relation-20962536",
+      "name": "Las Maravillas a Fuente de Piedra (OSM 20962536)",
+      "publisher": "Colaboradores de OpenStreetMap",
+      "url": "https://www.openstreetmap.org/relation/20962536",
+      "license": "ODbL 1.0",
+      "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "retrieved_on": "2026-12-18",
+      "coverage": "Las Maravillas a Fuente de Piedra.",
+      "notes": "Versión 2 obtenida en https://api.openstreetmap.org/api/0.6/relation/20962536/full.json. La parte norte de la 460 llega desde Fuente de Piedra hasta el desvío de la 418. Al sur se toma la vía 447078422 desde la aguja del km 50,4 hasta el enlace hacia Bobadilla.",
+      "file": "raw/osm/relation_20962536_maravillas_fuente_de_piedra_2026-12-18.json"
+    },
+    {
+      "id": "osm-relation-11149219",
+      "name": "Córdoba a Málaga por Bobadilla (OSM 11149219)",
+      "publisher": "Colaboradores de OpenStreetMap",
+      "url": "https://www.openstreetmap.org/relation/11149219",
+      "license": "ODbL 1.0",
+      "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "retrieved_on": "2026-12-18",
+      "coverage": "Córdoba a Málaga por Bobadilla.",
+      "notes": "Versión 16 obtenida en https://api.openstreetmap.org/api/0.6/relation/11149219/full.json. En la relación de OSM se distinguen las vías 75899538 y 447078423 por los andenes de la 418 y la vía 430 de entrada a Bobadilla. Se deja fuera el paso directo sin parada por Antequera-Santa Ana.",
+      "file": "raw/osm/relation_11149219_cordoba_bobadilla_malaga_2026-12-18.json"
+    },
+    {
+      "id": "osm-way-227757224",
+      "name": "Paso a la línea de Bobadilla (OSM 227757224)",
+      "publisher": "Colaboradores de OpenStreetMap",
+      "url": "https://www.openstreetmap.org/way/227757224",
+      "license": "ODbL 1.0",
+      "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "retrieved_on": "2026-12-18",
+      "coverage": "Paso a la línea de Bobadilla.",
+      "notes": "Versión 9 obtenida en https://api.openstreetmap.org/api/0.6/way/227757224/full.json. Paso de las vías de Antequera-Santa Ana a la línea de Bobadilla, entre las agujas 889248665 y 2364195056.",
+      "file": "raw/osm/way_227757224_enlace_antequera_bobadilla_2026-12-18.json"
     }
   ]
 }
