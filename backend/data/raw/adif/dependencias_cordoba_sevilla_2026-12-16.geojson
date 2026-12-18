@@ -1,0 +1,245 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": 20990,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.80615866403854,
+          37.8812038500277
+        ]
+      },
+      "properties": {
+        "FID": 20990,
+        "NOMBRE": "BIF. CORDOBA MERCANCIAS",
+        "COD_DEPEND": "B5052",
+        "COD_TRAMO": "044000150",
+        "COD_TIPO_D": "B",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "140214",
+        "CODIGO_POS": "14005",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4194172.0115,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20992,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.85030940551424,
+          37.8672811184546
+        ]
+      },
+      "properties": {
+        "FID": 20992,
+        "NOMBRE": "EL HIGUERON",
+        "COD_DEPEND": "50501",
+        "COD_TRAMO": "044320020",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "140214",
+        "CODIGO_POS": "14005",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4192703.1942,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20080,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.91406077363682,
+          37.8477350275107
+        ]
+      },
+      "properties": {
+        "FID": 20080,
+        "NOMBRE": "VILLARRUBIA DE CORDOBA",
+        "COD_DEPEND": "50502",
+        "COD_TRAMO": "044000170",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "140214",
+        "CODIGO_POS": "14005",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4190647.3909,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20082,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.10633286870928,
+          37.8039457204606
+        ]
+      },
+      "properties": {
+        "FID": 20082,
+        "NOMBRE": "POSADAS",
+        "COD_DEPEND": "50504",
+        "COD_TRAMO": "044000170",
+        "COD_TIPO_D": "A",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "140538",
+        "CODIGO_POS": "14730",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4186152.5472,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20994,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.29273376989346,
+          37.7180680449594
+        ]
+      },
+      "properties": {
+        "FID": 20994,
+        "NOMBRE": "PALMA DEL RIO",
+        "COD_DEPEND": "50506",
+        "COD_TRAMO": "044000170",
+        "COD_TIPO_D": "A",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "140497",
+        "CODIGO_POS": "14700",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4177009.0868,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19815,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.34163863328333,
+          37.7075062067965
+        ]
+      },
+      "properties": {
+        "FID": 19815,
+        "NOMBRE": "PEÑAFLOR",
+        "COD_DEPEND": "50507",
+        "COD_TRAMO": "044000180",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "410747",
+        "CODIGO_POS": "41470",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4175943.7581,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20996,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.5309669377441,
+          37.6611075163737
+        ]
+      },
+      "properties": {
+        "FID": 20996,
+        "NOMBRE": "LORA DEL RIO",
+        "COD_DEPEND": "50600",
+        "COD_TRAMO": "044000180",
+        "COD_TIPO_D": "A",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "410554",
+        "CODIGO_POS": "41440",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4171229.1085,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 18685,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.72521561494362,
+          37.589846688529
+        ]
+      },
+      "properties": {
+        "FID": 18685,
+        "NOMBRE": "LOS ROSALES",
+        "COD_DEPEND": "50700",
+        "COD_TRAMO": "044000190",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "410922",
+        "CODIGO_POS": "41330",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4163801.3989,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20974,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.96030602821669,
+          37.4558443295744
+        ]
+      },
+      "properties": {
+        "FID": 20974,
+        "NOMBRE": "MAJARABIQUE-ESTACION",
+        "COD_DEPEND": "50709",
+        "COD_TRAMO": "044000200",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "410819",
+        "CODIGO_POS": "41309",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4149558.4793,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20976,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.95926016395143,
+          37.4419572681036
+        ]
+      },
+      "properties": {
+        "FID": 20976,
+        "NOMBRE": "BIF. LOS NARANJOS",
+        "COD_DEPEND": "B5101",
+        "COD_TRAMO": "044000210",
+        "COD_TIPO_D": "B",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "410917",
+        "CODIGO_POS": "41020",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4148014.3759,
+        "V_DESDE": 1
+      }
+    }
+  ]
+}

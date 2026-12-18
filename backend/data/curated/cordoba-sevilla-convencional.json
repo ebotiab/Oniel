@@ -1,0 +1,482 @@
+{
+  "line": {
+    "id": "cordoba-sevilla-convencional",
+    "name": "Línea convencional Córdoba – Sevilla por Palma del Río",
+    "short_name": "400",
+    "sort_order": 114,
+    "zone": "andalucia",
+    "mode": "ferrocarril",
+    "infrastructure_manager": "adif",
+    "gauge_mm": 1668,
+    "electrification": "3 kV CC",
+    "max_speed_kmh": 160,
+    "tracks": 1,
+    "reference_length_km": 122.874,
+    "status": "disponible",
+    "verification_source_id": "adif-tramos-v68",
+    "description": "Entre Córdoba y Sevilla los regionales siguen el Guadalquivir por Palma del Río y Lora del Río. En Los Rosales se unen los trenes de Extremadura. Desde Los Naranjos todos comparten la entrada a Santa Justa con los de Huelva.",
+    "geometry_source": {
+      "source_id": "osm-relation-11351144-cordoba-sevilla",
+      "parts": [
+        {
+          "file": "raw/osm/relation_11351144_cordoba_sevilla_2026-12-18.json",
+          "relation_id": 11351144,
+          "source_id": "osm-relation-11351144-cordoba-sevilla",
+          "trim": true,
+          "from": [
+            -4.789125,
+            37.8889
+          ],
+          "to": [
+            -5.959134,
+            37.441686
+          ]
+        }
+      ]
+    }
+  },
+  "operators": [
+    {
+      "id": "adif",
+      "name": "Adif / Adif Alta Velocidad",
+      "role": "administrador_infraestructura",
+      "source_id": "adif-mapa-red"
+    },
+    {
+      "id": "renfe",
+      "name": "Renfe Viajeros",
+      "role": "operador",
+      "source_id": "renfe-gtfs-av-ld-md"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "cordoba",
+      "name": "Córdoba",
+      "kind": "estacion",
+      "position": {
+        "lon": -4.789125,
+        "lat": 37.8889
+      },
+      "shared": true,
+      "anchor_geometry": true
+    },
+    {
+      "id": "bif-cordoba-mercancias",
+      "name": "Bifurcación Córdoba Mercancías",
+      "kind": "bifurcacion",
+      "source_id": "adif-dependencias-palma",
+      "position": {
+        "lon": -4.80615866403854,
+        "lat": 37.8812038500277
+      },
+      "description": "Al salir de Córdoba hacia El Higuerón se separa el acceso a la terminal de mercancías.",
+      "rank": "secundario"
+    },
+    {
+      "id": "el-higueron",
+      "name": "El Higuerón",
+      "kind": "estacion",
+      "adif_code": "50501",
+      "source_id": "osm-relation-11351144-cordoba-sevilla",
+      "position": {
+        "lon": -4.8504822,
+        "lat": 37.8670488
+      },
+      "description": "Los trenes de proximidad del valle del Guadalquivir paran aquí y en Villarrubia. Los regionales que van a Sevilla pasan de largo."
+    },
+    {
+      "id": "villarrubia-de-cordoba",
+      "name": "Villarrubia de Córdoba",
+      "kind": "estacion",
+      "adif_code": "50502",
+      "source_id": "osm-relation-11351144-cordoba-sevilla",
+      "position": {
+        "lon": -4.9139635,
+        "lat": 37.8479544
+      },
+      "description": "Algunos trenes de Alcolea y Rabanales terminan aquí. Otros continúan por Posadas hasta Palma del Río."
+    },
+    {
+      "id": "posadas",
+      "name": "Posadas",
+      "kind": "estacion",
+      "adif_code": "50504",
+      "source_id": "osm-relation-11351144-cordoba-sevilla",
+      "position": {
+        "lon": -5.105847,
+        "lat": 37.8041145
+      },
+      "description": "Los regionales de Sevilla y los trenes de proximidad que llegan a Palma del Río paran en Posadas."
+    },
+    {
+      "id": "palma-del-rio",
+      "name": "Palma del Río",
+      "kind": "estacion",
+      "adif_code": "50506",
+      "source_id": "osm-relation-11351144-cordoba-sevilla",
+      "position": {
+        "lon": -5.2928931,
+        "lat": 37.7182098
+      },
+      "description": "Los trenes de proximidad que vienen de Villarrubia terminan aquí. Los regionales de Sevilla siguen por Peñaflor."
+    },
+    {
+      "id": "penaflor",
+      "name": "Peñaflor",
+      "kind": "estacion",
+      "adif_code": "50507",
+      "source_id": "osm-relation-11351144-cordoba-sevilla",
+      "position": {
+        "lon": -5.3408039,
+        "lat": 37.7074377
+      },
+      "description": "Entre Palma del Río y Lora del Río, es la primera parada de la provincia de Sevilla en los regionales que vienen de Córdoba."
+    },
+    {
+      "id": "lora-del-rio",
+      "name": "Lora del Río",
+      "kind": "estacion",
+      "adif_code": "50600",
+      "source_id": "osm-relation-11351144-cordoba-sevilla",
+      "position": {
+        "lon": -5.5310767,
+        "lat": 37.6612623
+      },
+      "description": "Hacia Los Rosales empieza la doble vía. Es la última parada antes de Sevilla-Santa Justa para los regionales que vienen de Córdoba."
+    },
+    {
+      "id": "rosales-400",
+      "name": "Los Rosales, vía de Lora",
+      "kind": "referencia",
+      "rank": "secundario",
+      "source_id": "osm-relation-11351144-cordoba-sevilla",
+      "position": {
+        "lon": -5.7252635,
+        "lat": 37.589735
+      },
+      "description": "Los trenes de Córdoba pasan por los andenes de la línea 400 sin parar. Los regionales que vienen de Extremadura paran en el andén de la línea de Zafra."
+    },
+    {
+      "id": "aguja-los-rosales",
+      "name": "Aguja de Los Rosales",
+      "kind": "bifurcacion",
+      "position": {
+        "lon": -5.7315454,
+        "lat": 37.5889614
+      },
+      "shared": true,
+      "anchor_geometry": true,
+      "rank": "secundario"
+    },
+    {
+      "id": "majarabique-estacion",
+      "name": "Majarabique, vía convencional",
+      "kind": "referencia",
+      "source_id": "adif-dependencias-palma",
+      "position": {
+        "lon": -5.96030602821669,
+        "lat": 37.4558443295744
+      },
+      "description": "Por aquí pasan los regionales de Córdoba y Zafra antes de entrar en Sevilla. El cambiador de ancho está en el enlace con la línea de alta velocidad.",
+      "rank": "secundario"
+    },
+    {
+      "id": "bif-los-naranjos",
+      "name": "Bifurcación Los Naranjos",
+      "kind": "bifurcacion",
+      "position": {
+        "lon": -5.959134,
+        "lat": 37.441686
+      },
+      "shared": true,
+      "anchor_geometry": true
+    }
+  ],
+  "connections": [],
+  "attribute_sections": [
+    {
+      "attribute": "gauge",
+      "from_node": "cordoba",
+      "to_node": "bif-los-naranjos",
+      "value": "iberico",
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-18",
+      "note": "Ancho ibérico en el inventario V68 de Adif."
+    },
+    {
+      "attribute": "tracks",
+      "from_node": "cordoba",
+      "to_node": "lora-del-rio",
+      "value": 1,
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-18",
+      "note": "Vía única en las secciones 044000150 a 044000180 del catálogo V68 de Adif."
+    },
+    {
+      "attribute": "tracks",
+      "from_node": "lora-del-rio",
+      "to_node": "bif-los-naranjos",
+      "value": 2,
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-18",
+      "note": "Vía doble desde Lora del Río en las secciones 044000190, 044000200 y 044000210."
+    },
+    {
+      "attribute": "electrification",
+      "from_node": "cordoba",
+      "to_node": "bif-los-naranjos",
+      "value": "3 kV CC",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-18",
+      "note": "La vía de ancho ibérico está electrificada a 3 kV en corriente continua en el mapa 3 de Adif."
+    },
+    {
+      "attribute": "proteccion_tren",
+      "from_node": "cordoba",
+      "to_node": "bif-los-naranjos",
+      "value": "asfa",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-18",
+      "note": "El mapa 4 identifica ASFA en la línea convencional de Córdoba a Sevilla."
+    },
+    {
+      "attribute": "mando",
+      "from_node": "cordoba",
+      "to_node": "bif-los-naranjos",
+      "value": "ctc",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-18",
+      "note": "Control de tráfico centralizado en todo el trayecto según el mapa 4."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "cordoba",
+      "to_node": "lora-del-rio",
+      "value": "bau",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-18",
+      "note": "El mapa 4 señala bloqueo automático de vía única hasta Lora del Río."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "lora-del-rio",
+      "to_node": "bif-los-naranjos",
+      "value": "bab",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-18",
+      "note": "Bloqueo automático de vías banalizadas desde Lora del Río según el mapa 4."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "cordoba",
+      "to_node": "lora-del-rio",
+      "value": 160,
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-18",
+      "note": "El mapa 3 indica 160 km/h entre Córdoba y Lora del Río por la vía convencional."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "lora-del-rio",
+      "to_node": "bif-los-naranjos",
+      "value": 155,
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-18",
+      "note": "Máxima de 155 km/h indicada en el mapa 3 para la doble vía hacia Sevilla. Las limitaciones locales varían a lo largo del recorrido."
+    }
+  ],
+  "corridor_filter": {
+    "description": "Regionales de Córdoba a Sevilla y trenes de Proximidad del valle del Guadalquivir. Los trenes de Zafra se identifican por su parada en Los Rosales y su número.",
+    "any_of_stop_ids": [
+      "50501",
+      "50502",
+      "50504",
+      "50506",
+      "50507",
+      "50600"
+    ]
+  },
+  "stop_mappings": {
+    "50501": {
+      "node": "el-higueron"
+    },
+    "50502": {
+      "node": "villarrubia-de-cordoba"
+    },
+    "50504": {
+      "node": "posadas"
+    },
+    "50506": {
+      "node": "palma-del-rio"
+    },
+    "50507": {
+      "node": "penaflor"
+    },
+    "50600": {
+      "node": "lora-del-rio"
+    },
+    "50500": {
+      "node": "cordoba"
+    },
+    "50417": {
+      "exits": [
+        "cordoba"
+      ],
+      "via": [
+        {
+          "line": "convencional-madrid-alcazar-cordoba",
+          "node": "cordoba"
+        }
+      ]
+    },
+    "50413": {
+      "exits": [
+        "cordoba"
+      ],
+      "via": [
+        {
+          "line": "convencional-madrid-alcazar-cordoba",
+          "node": "cordoba"
+        }
+      ]
+    },
+    "50407": {
+      "exits": [
+        "cordoba"
+      ],
+      "via": [
+        {
+          "line": "convencional-madrid-alcazar-cordoba",
+          "node": "cordoba"
+        }
+      ]
+    },
+    "03100": {
+      "exits": [
+        "cordoba"
+      ],
+      "via": [
+        {
+          "line": "convencional-madrid-alcazar-cordoba",
+          "node": "cordoba"
+        },
+        {
+          "line": "espeluy-jaen",
+          "node": "espeluy"
+        }
+      ]
+    },
+    "51003": {
+      "exits": [
+        "bif-los-naranjos"
+      ],
+      "via": [
+        {
+          "line": "sevilla-huelva",
+          "node": "bif-los-naranjos"
+        }
+      ]
+    },
+    "51100": {
+      "exits": [
+        "bif-los-naranjos"
+      ]
+    },
+    "51103": {
+      "exits": [
+        "bif-los-naranjos"
+      ]
+    },
+    "51110": {
+      "exits": [
+        "bif-los-naranjos"
+      ]
+    },
+    "51200": {
+      "exits": [
+        "bif-los-naranjos"
+      ]
+    },
+    "51202": {
+      "exits": [
+        "bif-los-naranjos"
+      ]
+    },
+    "51203": {
+      "exits": [
+        "bif-los-naranjos"
+      ]
+    },
+    "51205": {
+      "exits": [
+        "bif-los-naranjos"
+      ]
+    },
+    "51300": {
+      "exits": [
+        "bif-los-naranjos"
+      ]
+    },
+    "51400": {
+      "exits": [
+        "bif-los-naranjos"
+      ]
+    },
+    "51401": {
+      "exits": [
+        "bif-los-naranjos"
+      ]
+    },
+    "51404": {
+      "exits": [
+        "bif-los-naranjos"
+      ]
+    },
+    "51405": {
+      "exits": [
+        "bif-los-naranjos"
+      ]
+    },
+    "51406": {
+      "exits": [
+        "bif-los-naranjos"
+      ]
+    },
+    "51409": {
+      "exits": [
+        "bif-los-naranjos"
+      ]
+    }
+  },
+  "route_overrides": [
+    {
+      "id": "regionales-entre-los-rosales-y-sevilla",
+      "description": "Los regionales de Extremadura se incorporan después de parar en la vía de Zafra. Se siguen solo los trenes que continúan hasta Sevilla.",
+      "train_numbers": [
+        "18773",
+        "18775",
+        "18779"
+      ],
+      "consecutive_stop_ids": [
+        "50700",
+        "51003"
+      ],
+      "from_stop_id": "50700",
+      "to_stop_id": "51003",
+      "stop_mappings": {
+        "50700": {
+          "exits": [
+            "aguja-los-rosales"
+          ],
+          "via": [
+            {
+              "line": "merida-zafra-los-rosales",
+              "node": "aguja-los-rosales"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

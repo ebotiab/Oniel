@@ -169,3 +169,47 @@ def test_descuenta_solo_la_misma_oferta_todos_los_dias() -> None:
     ]:
         with pytest.raises(ValueError, match="no coincide"):
             check(n, stop, more, perm)
+
+
+def test_billete_de_proximidad_sin_autobus_solo_se_funde_con_el_tren_acreditado() -> None:
+    d = dt.date(2026, 12, 18)
+    long = _train()
+    parte = replace(
+        long, trip_id="part", train_number="2", service_id="more", stop_times=long.stop_times[1:4]
+    )
+    cambio = TripChange(
+        source_id="f", trip_ids=["part"], shared_section=SharedSection(train_number="1")
+    )
+    calendario = {"daily": {d}, "more": {d}}
+    trenes = {"train": long, "part": parte}
+    keep_rail(trenes, [cambio], calendario)
+    assert list(trenes) == ["train"]
+    assert trenes["train"].stop_times == _train().stop_times
+    # La oferta corta sigue presente si no se ha declarado la equivalencia.
+    solo = {"part": parte}
+    keep_rail(solo, [], calendario)
+    assert solo == {"part": parte}
+    # Una fecha exclusiva o una hora distinta obliga a revisar la oferta.
+    with pytest.raises(ValueError, match="no coincide"):
+        keep_rail(
+            {"train": _train(), "part": parte},
+            [cambio],
+            {"daily": {d}, "more": {d, d + dt.timedelta(days=1)}},
+        )
+    otro = replace(
+        parte,
+        stop_times=[
+            parte.stop_times[0],
+            replace(parte.stop_times[1], departure_s=211),
+            parte.stop_times[2],
+        ],
+    )
+    with pytest.raises(ValueError, match="no coincide"):
+        keep_rail({"train": _train(), "part": otro}, [cambio], calendario)
+    with pytest.raises(ValueError, match="tramo ferroviario"):
+        TripChange(
+            source_id="f",
+            trip_ids=["part"],
+            road="todo",
+            shared_section=SharedSection(train_number="1"),
+        )

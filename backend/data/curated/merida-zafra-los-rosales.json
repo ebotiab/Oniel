@@ -418,6 +418,16 @@
     "51003": {
       "exits": [
         "aguja-los-rosales"
+      ],
+      "via": [
+        {
+          "line": "cordoba-sevilla-convencional",
+          "node": "aguja-los-rosales"
+        },
+        {
+          "line": "sevilla-huelva",
+          "node": "bif-los-naranjos"
+        }
       ]
     },
     "35400": {

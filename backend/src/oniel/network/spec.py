@@ -708,7 +708,8 @@ class TripChange(BaseModel):
     @model_validator(mode="after")
     def _consistent(self) -> TripChange:
         actions = (
-            self.road,
+            # Un billete puede cubrir solo parte de otro tren, sin autobús en los extremos.
+            self.road if self.road is not None else self.shared_section,
             self.skipped_stop or self.transfer_to,
             self.extension_of,
             self.additional_call,
@@ -726,9 +727,7 @@ class TripChange(BaseModel):
             or self.shared_section
         ):
             raise ValueError("la hora del transbordo requiere un único trayecto de tren")
-        if self.shared_section and (
-            not isinstance(self.road, list) or self.same_rail_as or self.terminal
-        ):
+        if self.shared_section and (self.road == "todo" or self.same_rail_as or self.terminal):
             raise ValueError("la oferta compartida requiere un tramo ferroviario que cotejar")
         if self.terminal and (
             not isinstance(self.road, list) or not self.period or self.same_rail_as

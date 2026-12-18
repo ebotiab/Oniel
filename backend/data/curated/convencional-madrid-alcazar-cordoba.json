@@ -110,9 +110,7 @@
       "note": "Vías principales del recorrido representado, contrastadas en el mapa 3 de la Declaración sobre la Red 2026; las excepciones y los trechos inferiores a la resolución de nodos se documentan en docs/datos.md."
     }
   ],
-  "connections": [
-    {"id": "conv-cordoba-sevilla", "node_id": "cordoba", "name": "Línea convencional Córdoba – Sevilla", "towards": "Posadas, Palma del Río, Lora del Río y Sevilla", "to_node_id": "bif-los-naranjos", "towards_back": "Los Rosales, Lora del Río y Córdoba", "status": "no_cargada", "sketch": [[-4.789453, 37.888291], [-5.106325, 37.803986], [-5.29276, 37.718081], [-5.5295514, 37.6613212], [-5.7261208, 37.5899718], [-5.959134, 37.441686]]}
-  ],
+  "connections": [],
   "stop_mappings": {
     "18000": {"node": "madrid-puerta-de-atocha"},
     "60200": {"node": "aranjuez"},
@@ -189,12 +187,12 @@
     "56312": {"exits": ["linares-baeza"]},
     "03001": {"exits": ["espeluy"], "via": {"line": "espeluy-jaen", "node": "espeluy"}},
     "03100": {"exits": ["espeluy"], "via": {"line": "espeluy-jaen", "node": "espeluy"}},
-    "50501": {"exits": ["cordoba"]},
-    "50502": {"exits": ["cordoba"]},
-    "50504": {"exits": ["cordoba"]},
-    "50506": {"exits": ["cordoba"]},
-    "50507": {"exits": ["cordoba"]},
-    "50600": {"exits": ["cordoba"]},
+    "50501": {"exits": ["cordoba"], "via": {"line": "cordoba-sevilla-convencional", "node": "cordoba"}},
+    "50502": {"exits": ["cordoba"], "via": {"line": "cordoba-sevilla-convencional", "node": "cordoba"}},
+    "50504": {"exits": ["cordoba"], "via": {"line": "cordoba-sevilla-convencional", "node": "cordoba"}},
+    "50506": {"exits": ["cordoba"], "via": {"line": "cordoba-sevilla-convencional", "node": "cordoba"}},
+    "50507": {"exits": ["cordoba"], "via": {"line": "cordoba-sevilla-convencional", "node": "cordoba"}},
+    "50600": {"exits": ["cordoba"], "via": {"line": "cordoba-sevilla-convencional", "node": "cordoba"}},
     "51003": {"exits": ["cordoba"]},
     "51100": {"exits": ["cordoba"]},
     "51110": {"exits": ["cordoba"]},

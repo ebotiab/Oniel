@@ -267,6 +267,7 @@ async def test_a_new_file_keeps_the_previous_dataset(
         + 6  # regionales por O Carballiño
         + 4  # dos variantes por sentido de Cáceres a Valencia de Alcántara
         + 16  # los 17815, 17817 y 17823 de Mérida y Zafra
+        + 16  # Villarrubia y Palma del Río, sin repetir el tren de Cádiz
         + 168  # 145 regionales, 13 Alvia y 10 AVE al incorporar Cádiz
         + 114
         + 115
@@ -311,6 +312,7 @@ async def test_a_new_file_keeps_the_previous_dataset(
         + 6  # regionales por O Carballiño
         + 4  # dos variantes por sentido de Cáceres a Valencia de Alcántara
         + 16  # los 17815, 17817 y 17823 de Mérida y Zafra
+        + 16  # Villarrubia y Palma del Río, sin repetir el tren de Cádiz
         + 168  # 145 regionales, 13 Alvia y 10 AVE al incorporar Cádiz
         + 114
         + 115
@@ -396,6 +398,7 @@ async def test_a_new_file_keeps_the_previous_dataset(
     passes += 18 + 66  # la de Miranda de Ebro a Bilbao, publicados y estimados
     passes += 48 + 419  # Sevilla a Huelva, incluida la aguja donde entra la vía de Zafra
     passes += 6 + 100 + 35  # el tramo compartido de la 516 y los de la 512
+    passes += 301 + 724  # Córdoba a Los Naranjos por Palma del Río
     # los tres enlaces de #260: Soto de Cerrato, Aljucén a La Garrovilla y el túnel de Madrid
     passes += 6 + 128 + (555 + 387)
     passes += 1427 + 342  # Vitoria–Irún
@@ -827,6 +830,7 @@ async def test_importing_the_same_file_again_duplicates_nothing(
         + 6  # regionales por O Carballiño
         + 4  # dos variantes por sentido de Cáceres a Valencia de Alcántara
         + 16  # los 17815, 17817 y 17823 de Mérida y Zafra
+        + 16  # Villarrubia y Palma del Río, sin repetir el tren de Cádiz
         + 168  # 145 regionales, 13 Alvia y 10 AVE al incorporar Cádiz
         + 114
         + 115
@@ -867,6 +871,7 @@ async def test_importing_the_same_file_again_duplicates_nothing(
         + 6  # regionales por O Carballiño
         + 4  # dos variantes por sentido de Cáceres a Valencia de Alcántara
         + 16  # los 17815, 17817 y 17823 de Mérida y Zafra
+        + 16  # Villarrubia y Palma del Río, sin repetir el tren de Cádiz
         + 168  # 145 regionales, 13 Alvia y 10 AVE al incorporar Cádiz
         + 114
         + 115
@@ -946,6 +951,7 @@ async def test_import_all_takes_several_files_and_drops_undeclared_datasets(
         + 6  # regionales por O Carballiño
         + 4  # dos variantes por sentido de Cáceres a Valencia de Alcántara
         + 16  # los 17815, 17817 y 17823 de Mérida y Zafra
+        + 16  # Villarrubia y Palma del Río, sin repetir el tren de Cádiz
         + 168  # 145 regionales, 13 Alvia y 10 AVE al incorporar Cádiz
         + 114
         + 115
@@ -985,6 +991,7 @@ async def test_import_all_takes_several_files_and_drops_undeclared_datasets(
         + 6  # regionales por O Carballiño
         + 4  # dos variantes por sentido de Cáceres a Valencia de Alcántara
         + 16  # los 17815, 17817 y 17823 de Mérida y Zafra
+        + 16  # Villarrubia y Palma del Río, sin repetir el tren de Cádiz
         + 168  # 145 regionales, 13 Alvia y 10 AVE al incorporar Cádiz
         + 114
         + 115
@@ -1064,6 +1071,7 @@ async def test_import_all_takes_several_files_and_drops_undeclared_datasets(
         + 6  # regionales por O Carballiño
         + 4  # dos variantes por sentido de Cáceres a Valencia de Alcántara
         + 16  # los 17815, 17817 y 17823 de Mérida y Zafra
+        + 16  # Villarrubia y Palma del Río, sin repetir el tren de Cádiz
         + 168  # 145 regionales, 13 Alvia y 10 AVE al incorporar Cádiz
         + 114
         + 115

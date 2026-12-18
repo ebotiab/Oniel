@@ -63,9 +63,9 @@ def test_lines_drawn_from_both_ends_are_one_connection_now() -> None:
     for gone in ("conv-albacete-levante", "conv-los-naranjos-cordoba", "merida-ciudad-real"):
         assert gone not in connections
     assert "conv-valladolid-venta-de-banos" not in connections
+    assert "conv-cordoba-sevilla" not in connections
     ends = {
         "conv-chinchilla-murcia-cartagena": ("bif-chinchilla", "murcia-del-carmen"),
-        "conv-cordoba-sevilla": ("cordoba", "bif-los-naranjos"),
         "conv-ciudad-real-badajoz": ("ciudad-real", "merida"),
     }
     for connection, pair in ends.items():
