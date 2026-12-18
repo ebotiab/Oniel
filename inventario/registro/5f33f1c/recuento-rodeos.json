@@ -1,0 +1,29 @@
+{
+  "commit": "5f33f1ce334caed12eaae65e192e40ad7755bd5b",
+  "consultado": "2026-12-18T05:05:32.785Z",
+  "cierres": [
+    {
+      "segment_id": "lav-madrid-sevilla:urda:ciudad-real",
+      "date": "2026-12-18",
+      "start": "08:00",
+      "end": "09:00",
+      "distancias": [
+        260.5,
+        440.7
+      ],
+      "omitidos": 61147,
+      "trenes": 118
+    },
+    {
+      "segment_id": "baipas-lleida:bif-les-torres-de-sanui:bif-artesa-de-lleida",
+      "date": "2026-12-18",
+      "start": "08:00",
+      "end": "09:00",
+      "distancias": [
+        16.2
+      ],
+      "omitidos": 64358,
+      "trenes": 62
+    }
+  ]
+}

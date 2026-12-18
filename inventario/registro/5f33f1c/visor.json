@@ -1,0 +1,75 @@
+{
+  "commit": "5f33f1ce334caed12eaae65e192e40ad7755bd5b",
+  "escritorio": {
+    "inicio": "2026-12-18T05:05:32.949Z",
+    "fin": "2026-12-18T05:05:59.203Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1248,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/lav-madrid-sevilla:urda:ciudad-real/cierre/2026-12-18/08:00-09:00",
+        "identificador": "sim-alternativa",
+        "t": 9254,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/baipas-lleida:bif-les-torres-de-sanui:bif-artesa-de-lleida/cierre/2026-12-18/08:00-09:00",
+        "identificador": "sim-alternativa",
+        "t": 12563,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "tiles.openfreemap.org net::ERR_ABORTED": 11
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 18
+  },
+  "movil": {
+    "inicio": "2026-12-18T05:05:59.324Z",
+    "fin": "2026-12-18T05:06:23.422Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1267,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/lav-madrid-sevilla:urda:ciudad-real/cierre/2026-12-18/08:00-09:00",
+        "identificador": "sim-alternativa",
+        "t": 8149,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/baipas-lleida:bif-les-torres-de-sanui:bif-artesa-de-lleida/cierre/2026-12-18/08:00-09:00",
+        "identificador": "sim-alternativa",
+        "t": 11380,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {},
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 18
+  }
+}
