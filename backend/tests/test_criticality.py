@@ -461,6 +461,7 @@ def test_snapshot_alternatives_add_up_with_the_counts_of_each_line(
         "enlace-cambiador-clasificacion",
         "enlace-quintana-raneros",
         "villabona-aviles",
+        "astorga-ponferrada",
     ]
     coverage = _read("coverage.json")
     assert str(exported.date) == coverage["reference_date"]
@@ -579,7 +580,8 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     # La línea convencional ofrece otro camino entre Valladolid y Burgos.
     # En los ramales de Palencia el rodeo depende de la parada anterior y de la siguiente.
     # Los cuatro tramos entre Villabona y Avilés carecen de desvío.
-    assert (len(none), len(without)) == (214, 438)
+    # Tampoco hay otro camino para salvar los trece tramos de vía única de la 800.
+    assert (len(none), len(without)) == (227, 451)
     # La convencional ofrece un camino físico desde Calatayud, con el corte
     # del Jalón documentado. Los autobuses no son circulaciones por esa vía.
     jalon = [s for s in exported.segments if s.segment_id.startswith("guadalajara-casetas:")]
@@ -709,6 +711,7 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
         ("enlace-cambiador-clasificacion", [(8, 0)] * 2),
         ("enlace-quintana-raneros", [(13, 13)] * 3),
         ("villabona-aviles", [(2, 2)] * 4),
+        ("astorga-ponferrada", [(13, 13)] * 13),
     ):
         assert [
             (s.trains, s.without_alternative)
@@ -798,8 +801,8 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     (galicia,) = soto.groups
     assert (galicia.from_node_id, galicia.to_node_id, galicia.length_km) == (
         "barcelona-sants",
-        "quintana-raneros",
-        927.2,
+        "ponferrada",
+        1045.6,
     )
     assert none["enlace-aljucen-la-garrovilla:aljucen:garrovilla-las-vegas"] == 16
     assert {k: n for k, n in none.items() if not k.startswith(apart)} == {
@@ -818,6 +821,19 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
         "villabona-aviles:salida-villabona:fin-curva-villabona": 2,
         "villabona-aviles:fin-curva-villabona:nubledo": 2,
         "villabona-aviles:nubledo:aviles": 2,
+        "astorga-ponferrada:quintana-raneros:villavante": 13,
+        "astorga-ponferrada:villavante:veguellina": 13,
+        "astorga-ponferrada:veguellina:barrientos": 13,
+        "astorga-ponferrada:barrientos:nistal": 13,
+        "astorga-ponferrada:nistal:astorga": 13,
+        "astorga-ponferrada:astorga:vega-magaz": 13,
+        "astorga-ponferrada:vega-magaz:porqueros": 13,
+        "astorga-ponferrada:porqueros:branuelas": 13,
+        "astorga-ponferrada:branuelas:la-granja-de-san-vicente": 13,
+        "astorga-ponferrada:la-granja-de-san-vicente:torre-del-bierzo": 13,
+        "astorga-ponferrada:torre-del-bierzo:bembibre": 13,
+        "astorga-ponferrada:bembibre:san-miguel-de-las-duenas": 13,
+        "astorga-ponferrada:san-miguel-de-las-duenas:ponferrada": 13,
         "enlace-quintana-raneros:bif-leon:quintana-raneros": 13,
         # Los tres tramos al sur de Gobantes son comunes a los trenes de Málaga.
         f"{LAV_MALAGA}:bif-gobantes:pb-alora": 63,

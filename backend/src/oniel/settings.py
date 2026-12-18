@@ -121,6 +121,7 @@ class Settings(BaseSettings):
         "enlace-cambiador-clasificacion",
         "enlace-quintana-raneros",
         "villabona-aviles",
+        "astorga-ponferrada",
     ]
 
 

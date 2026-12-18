@@ -737,8 +737,11 @@
         },
         {
           "line": "enlace-quintana-raneros",
-          "node": "bif-quintana",
-          "external_exit": "quintana-raneros"
+          "node": "bif-quintana"
+        },
+        {
+          "line": "astorga-ponferrada",
+          "node": "quintana-raneros"
         }
       ]
     },
@@ -757,8 +760,11 @@
         },
         {
           "line": "enlace-quintana-raneros",
-          "node": "bif-quintana",
-          "external_exit": "quintana-raneros"
+          "node": "bif-quintana"
+        },
+        {
+          "line": "astorga-ponferrada",
+          "node": "quintana-raneros"
         }
       ]
     },
@@ -777,8 +783,11 @@
         },
         {
           "line": "enlace-quintana-raneros",
-          "node": "bif-quintana",
-          "external_exit": "quintana-raneros"
+          "node": "bif-quintana"
+        },
+        {
+          "line": "astorga-ponferrada",
+          "node": "quintana-raneros"
         }
       ]
     },
@@ -797,8 +806,11 @@
         },
         {
           "line": "enlace-quintana-raneros",
-          "node": "bif-quintana",
-          "external_exit": "quintana-raneros"
+          "node": "bif-quintana"
+        },
+        {
+          "line": "astorga-ponferrada",
+          "node": "quintana-raneros"
         }
       ]
     },
@@ -817,8 +829,11 @@
         },
         {
           "line": "enlace-quintana-raneros",
-          "node": "bif-quintana",
-          "external_exit": "quintana-raneros"
+          "node": "bif-quintana"
+        },
+        {
+          "line": "astorga-ponferrada",
+          "node": "quintana-raneros"
         }
       ]
     },
@@ -837,8 +852,11 @@
         },
         {
           "line": "enlace-quintana-raneros",
-          "node": "bif-quintana",
-          "external_exit": "quintana-raneros"
+          "node": "bif-quintana"
+        },
+        {
+          "line": "astorga-ponferrada",
+          "node": "quintana-raneros"
         }
       ]
     },
@@ -857,8 +875,11 @@
         },
         {
           "line": "enlace-quintana-raneros",
-          "node": "bif-quintana",
-          "external_exit": "quintana-raneros"
+          "node": "bif-quintana"
+        },
+        {
+          "line": "astorga-ponferrada",
+          "node": "quintana-raneros"
         }
       ]
     },
@@ -877,8 +898,11 @@
         },
         {
           "line": "enlace-quintana-raneros",
-          "node": "bif-quintana",
-          "external_exit": "quintana-raneros"
+          "node": "bif-quintana"
+        },
+        {
+          "line": "astorga-ponferrada",
+          "node": "quintana-raneros"
         }
       ]
     },
@@ -897,8 +921,12 @@
         },
         {
           "line": "enlace-quintana-raneros",
-          "node": "bif-quintana",
-          "external_exit": "quintana-raneros"
+          "node": "bif-quintana"
+        },
+        {
+          "line": "astorga-ponferrada",
+          "node": "quintana-raneros",
+          "external_exit": "ponferrada"
         }
       ]
     },
@@ -917,8 +945,12 @@
         },
         {
           "line": "enlace-quintana-raneros",
-          "node": "bif-quintana",
-          "external_exit": "quintana-raneros"
+          "node": "bif-quintana"
+        },
+        {
+          "line": "astorga-ponferrada",
+          "node": "quintana-raneros",
+          "external_exit": "ponferrada"
         }
       ]
     },
@@ -937,8 +969,12 @@
         },
         {
           "line": "enlace-quintana-raneros",
-          "node": "bif-quintana",
-          "external_exit": "quintana-raneros"
+          "node": "bif-quintana"
+        },
+        {
+          "line": "astorga-ponferrada",
+          "node": "quintana-raneros",
+          "external_exit": "ponferrada"
         }
       ]
     },
@@ -957,8 +993,12 @@
         },
         {
           "line": "enlace-quintana-raneros",
-          "node": "bif-quintana",
-          "external_exit": "quintana-raneros"
+          "node": "bif-quintana"
+        },
+        {
+          "line": "astorga-ponferrada",
+          "node": "quintana-raneros",
+          "external_exit": "ponferrada"
         }
       ]
     },
@@ -977,8 +1017,12 @@
         },
         {
           "line": "enlace-quintana-raneros",
-          "node": "bif-quintana",
-          "external_exit": "quintana-raneros"
+          "node": "bif-quintana"
+        },
+        {
+          "line": "astorga-ponferrada",
+          "node": "quintana-raneros",
+          "external_exit": "ponferrada"
         }
       ]
     },
@@ -997,8 +1041,12 @@
         },
         {
           "line": "enlace-quintana-raneros",
-          "node": "bif-quintana",
-          "external_exit": "quintana-raneros"
+          "node": "bif-quintana"
+        },
+        {
+          "line": "astorga-ponferrada",
+          "node": "quintana-raneros",
+          "external_exit": "ponferrada"
         }
       ]
     },
@@ -1017,8 +1065,12 @@
         },
         {
           "line": "enlace-quintana-raneros",
-          "node": "bif-quintana",
-          "external_exit": "quintana-raneros"
+          "node": "bif-quintana"
+        },
+        {
+          "line": "astorga-ponferrada",
+          "node": "quintana-raneros",
+          "external_exit": "ponferrada"
         }
       ]
     },
@@ -1037,8 +1089,12 @@
         },
         {
           "line": "enlace-quintana-raneros",
-          "node": "bif-quintana",
-          "external_exit": "quintana-raneros"
+          "node": "bif-quintana"
+        },
+        {
+          "line": "astorga-ponferrada",
+          "node": "quintana-raneros",
+          "external_exit": "ponferrada"
         }
       ]
     },
@@ -1057,8 +1113,12 @@
         },
         {
           "line": "enlace-quintana-raneros",
-          "node": "bif-quintana",
-          "external_exit": "quintana-raneros"
+          "node": "bif-quintana"
+        },
+        {
+          "line": "astorga-ponferrada",
+          "node": "quintana-raneros",
+          "external_exit": "ponferrada"
         }
       ]
     },

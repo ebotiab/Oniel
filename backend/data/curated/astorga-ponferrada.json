@@ -1,0 +1,543 @@
+{
+  "line": {
+    "id": "astorga-ponferrada",
+    "name": "Línea convencional Quintana-Raneros – Ponferrada",
+    "short_name": "800",
+    "sort_order": 98,
+    "zone": "castilla-y-leon",
+    "mode": "ferrocarril",
+    "infrastructure_manager": "adif",
+    "gauge_mm": 1668,
+    "electrification": "3 kV CC",
+    "max_speed_kmh": 155,
+    "tracks": 1,
+    "reference_length_km": 118.465,
+    "status": "disponible",
+    "verification_source_id": "adif-declaracion-red-2026-mapas",
+    "description": "Al salir de León hacia el oeste, los trenes recorren la vega del Órbigo y pasan por Astorga. Desde allí la línea sube hasta Brañuelas. Para bajar al Bierzo, la vía da una vuelta completa y se cruza a distinta altura. Sigue el valle del río Tremor hacia Torre del Bierzo y Bembibre y llega a Ponferrada.\n\nPor esta vía única circulan los regionales y los trenes de larga distancia. En el horario consultado todos paran en Astorga, Bembibre y Ponferrada. Algunos continúan hacia Galicia por el valle del Sil.",
+    "geometry_source": {
+      "source_id": "adif-tramos-v68",
+      "parts": [
+        {
+          "adif_sections": [
+            "068000050",
+            "068000060",
+            "068000070"
+          ],
+          "from": [
+            -5.6379999,
+            42.5500663
+          ],
+          "source_id": "adif-tramos-v68",
+          "to": [
+            -6.6020261,
+            42.5456245
+          ],
+          "trim": true,
+          "file": "raw/adif/tramos_2026-12-16.geojson.gz"
+        }
+      ]
+    }
+  },
+  "operators": [
+    {
+      "id": "adif",
+      "name": "Adif / Adif Alta Velocidad",
+      "role": "administrador_infraestructura",
+      "source_id": "adif-mapa-red"
+    },
+    {
+      "id": "renfe",
+      "name": "Renfe Viajeros",
+      "role": "operador",
+      "source_id": "renfe-gtfs-av-ld-md"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "quintana-raneros",
+      "name": "Quintana-Raneros",
+      "kind": "estacion",
+      "position": {
+        "lon": -5.6379477,
+        "lat": 42.5500323
+      },
+      "shared": true,
+      "anchor_geometry": true
+    },
+    {
+      "id": "villavante",
+      "name": "Villavante",
+      "kind": "estacion",
+      "adif_code": "20008",
+      "position": {
+        "lon": -5.83885152952283,
+        "lat": 42.4645773266066
+      },
+      "source_id": "adif-dependencias-astorga",
+      "rank": "secundario"
+    },
+    {
+      "id": "veguellina",
+      "name": "Veguellina",
+      "kind": "estacion",
+      "adif_code": "20005",
+      "position": {
+        "lon": -5.88760313976587,
+        "lat": 42.4335423946123
+      },
+      "source_id": "adif-dependencias-astorga"
+    },
+    {
+      "id": "barrientos",
+      "name": "Barrientos",
+      "kind": "estacion",
+      "adif_code": "20006",
+      "position": {
+        "lon": -5.96404800324759,
+        "lat": 42.4143274306966
+      },
+      "source_id": "adif-dependencias-astorga",
+      "rank": "secundario"
+    },
+    {
+      "id": "nistal",
+      "name": "Nistal",
+      "kind": "estacion",
+      "adif_code": "20007",
+      "position": {
+        "lon": -6.00795416430803,
+        "lat": 42.424435915383
+      },
+      "source_id": "adif-dependencias-astorga",
+      "rank": "secundario"
+    },
+    {
+      "id": "astorga",
+      "name": "Astorga",
+      "kind": "estacion",
+      "adif_code": "20100",
+      "position": {
+        "lon": -6.04724668746506,
+        "lat": 42.4594491114783
+      },
+      "source_id": "adif-dependencias-astorga",
+      "description": "Los trenes de León paran aquí antes de subir a Brañuelas. Al oeste de la estación, la máxima de la línea baja de 155 a 135 km/h."
+    },
+    {
+      "id": "vega-magaz",
+      "name": "Vega-Magaz",
+      "kind": "estacion",
+      "adif_code": "20102",
+      "position": {
+        "lon": -6.06801264539204,
+        "lat": 42.5531630000287
+      },
+      "source_id": "adif-dependencias-astorga"
+    },
+    {
+      "id": "porqueros",
+      "name": "Porqueros",
+      "kind": "estacion",
+      "adif_code": "20103",
+      "position": {
+        "lon": -6.1083707358104,
+        "lat": 42.5989543859288
+      },
+      "source_id": "adif-dependencias-astorga",
+      "rank": "secundario"
+    },
+    {
+      "id": "branuelas",
+      "name": "Brañuelas",
+      "kind": "estacion",
+      "adif_code": "20104",
+      "position": {
+        "lon": -6.20107611332568,
+        "lat": 42.6325804805342
+      },
+      "source_id": "adif-dependencias-astorga",
+      "description": "En dirección a Ponferrada comienza aquí el descenso al Bierzo. La vía vuelve sobre sí misma y pasa en túnel bajo el tramo anterior."
+    },
+    {
+      "id": "la-granja-de-san-vicente",
+      "name": "La Granja",
+      "kind": "estacion",
+      "adif_code": "20106",
+      "position": {
+        "lon": -6.29499742308749,
+        "lat": 42.6068381622486
+      },
+      "source_id": "adif-dependencias-astorga",
+      "rank": "secundario"
+    },
+    {
+      "id": "torre-del-bierzo",
+      "name": "Torre del Bierzo",
+      "kind": "estacion",
+      "adif_code": "20109",
+      "position": {
+        "lon": -6.32891945608147,
+        "lat": 42.5954736591424
+      },
+      "source_id": "adif-dependencias-astorga"
+    },
+    {
+      "id": "bembibre",
+      "name": "Bembibre",
+      "kind": "estacion",
+      "adif_code": "20111",
+      "position": {
+        "lon": -6.42219590839927,
+        "lat": 42.6095921096491
+      },
+      "source_id": "adif-dependencias-astorga",
+      "description": "En el trayecto entre León y Ponferrada paran aquí tanto los regionales como los trenes de larga distancia."
+    },
+    {
+      "id": "san-miguel-de-las-duenas",
+      "name": "San Miguel de las Dueñas",
+      "kind": "estacion",
+      "adif_code": "20113",
+      "position": {
+        "lon": -6.52383634686338,
+        "lat": 42.5864210377669
+      },
+      "source_id": "adif-dependencias-astorga",
+      "rank": "secundario"
+    },
+    {
+      "id": "ponferrada",
+      "name": "Ponferrada",
+      "kind": "estacion",
+      "adif_code": "20200",
+      "position": {
+        "lon": -6.60231723978126,
+        "lat": 42.5454010084724
+      },
+      "source_id": "adif-dependencias-astorga",
+      "description": "Es el final del trayecto de los regionales de León. Los trenes que siguen hacia Galicia salen hacia Toral de los Vados y O Barco de Valdeorras."
+    }
+  ],
+  "connections": [
+    {
+      "id": "conv-ponferrada-galicia",
+      "node_id": "ponferrada",
+      "name": "Línea convencional hacia Monforte de Lemos",
+      "towards": "Toral de los Vados y O Barco de Valdeorras",
+      "status": "no_cargada",
+      "sketch": [
+        [
+          -6.60231723978126,
+          42.5454010084724
+        ],
+        [
+          -6.77661235874011,
+          42.5410593853899
+        ],
+        [
+          -6.98508194508469,
+          42.4182345449611
+        ]
+      ]
+    }
+  ],
+  "attribute_sections": [
+    {
+      "attribute": "tracks",
+      "from_node": "quintana-raneros",
+      "to_node": "ponferrada",
+      "value": 1,
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-17",
+      "note": "Las tres secciones de la 800 entre Quintana-Raneros y Ponferrada son de vía única."
+    },
+    {
+      "attribute": "gauge",
+      "from_node": "quintana-raneros",
+      "to_node": "ponferrada",
+      "value": "iberico",
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-17",
+      "note": "En las tres secciones figura el ancho ibérico."
+    },
+    {
+      "attribute": "electrification",
+      "from_node": "quintana-raneros",
+      "to_node": "ponferrada",
+      "value": "3 kV CC",
+      "source_id": "osm-800-astorga",
+      "checked_on": "2026-12-17",
+      "note": "Los tramos de la relación 1878688 figuran electrificados a 3 kV de corriente continua."
+    },
+    {
+      "attribute": "proteccion_tren",
+      "from_node": "quintana-raneros",
+      "to_node": "ponferrada",
+      "value": "asfa",
+      "source_id": "osm-800-astorga",
+      "checked_on": "2026-12-17",
+      "note": "Se indica ASFA en las vías de la relación 1878688."
+    },
+    {
+      "attribute": "mando",
+      "from_node": "quintana-raneros",
+      "to_node": "ponferrada",
+      "value": "ctc",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "El mapa 4 identifica el control centralizado de tráfico hacia el Bierzo."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "quintana-raneros",
+      "to_node": "ponferrada",
+      "value": "bau",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "El mapa 4 señala el bloqueo automático en vía única entre León y Ponferrada."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "quintana-raneros",
+      "to_node": "astorga",
+      "value": 155,
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "La máxima de la línea es de 155 km/h hasta Astorga según el mapa 3."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "astorga",
+      "to_node": "ponferrada",
+      "value": 135,
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-17",
+      "note": "Desde Astorga hasta Ponferrada, el mapa 3 indica 135 km/h de máxima."
+    }
+  ],
+  "corridor_filter": {
+    "description": "Se incluyen los trenes que recorren el tramo de la 800 por Astorga. Todos los del horario consultado paran al menos en Astorga, Bembibre y Ponferrada.",
+    "min_node_stops": 2
+  },
+  "stop_mappings": {
+    "20002": {
+      "node": "quintana-raneros"
+    },
+    "15100": {
+      "exits": [
+        "quintana-raneros"
+      ],
+      "via": [
+        {
+          "line": "enlace-quintana-raneros",
+          "node": "quintana-raneros"
+        },
+        {
+          "line": "palencia-leon",
+          "node": "bif-quintana"
+        }
+      ]
+    },
+    "20008": {
+      "node": "villavante"
+    },
+    "20005": {
+      "node": "veguellina"
+    },
+    "20006": {
+      "node": "barrientos"
+    },
+    "20007": {
+      "node": "nistal"
+    },
+    "20100": {
+      "node": "astorga"
+    },
+    "20102": {
+      "node": "vega-magaz"
+    },
+    "20103": {
+      "node": "porqueros"
+    },
+    "20104": {
+      "node": "branuelas"
+    },
+    "20106": {
+      "node": "la-granja-de-san-vicente"
+    },
+    "20109": {
+      "node": "torre-del-bierzo"
+    },
+    "20111": {
+      "node": "bembibre"
+    },
+    "20113": {
+      "node": "san-miguel-de-las-duenas"
+    },
+    "20200": {
+      "node": "ponferrada"
+    },
+    "08223": {
+      "exits": [
+        "ponferrada"
+      ]
+    },
+    "20211": {
+      "exits": [
+        "ponferrada"
+      ]
+    },
+    "20213": {
+      "exits": [
+        "ponferrada"
+      ]
+    },
+    "20216": {
+      "exits": [
+        "ponferrada"
+      ]
+    },
+    "20300": {
+      "exits": [
+        "ponferrada"
+      ]
+    },
+    "22100": {
+      "exits": [
+        "ponferrada"
+      ]
+    },
+    "23004": {
+      "exits": [
+        "ponferrada"
+      ]
+    },
+    "23008": {
+      "exits": [
+        "ponferrada"
+      ]
+    },
+    "31400": {
+      "exits": [
+        "ponferrada"
+      ]
+    },
+    "99117": {
+      "exits": [
+        "ponferrada"
+      ]
+    }
+  },
+  "route_overrides": [
+    {
+      "id": "clasificacion-veguellina",
+      "description": "Los trenes de Galicia y Ponferrada que continúan por la alta velocidad entran en León por Clasificación. La inversión en la estación separa las dos pasadas por la bifurcación del Estadio Municipal.",
+      "consecutive_stop_ids": [
+        "15100",
+        "20005"
+      ],
+      "from_stop_id": "15100",
+      "stop_mappings": {
+        "15100": {
+          "exits": [
+            "quintana-raneros"
+          ],
+          "via": [
+            {
+              "line": "enlace-quintana-raneros",
+              "node": "quintana-raneros"
+            },
+            {
+              "line": "palencia-leon",
+              "node": "bif-quintana"
+            },
+            {
+              "line": "enlace-cambiador-clasificacion",
+              "node": "bif-clasificacion"
+            },
+            {
+              "line": "lav-valladolid-leon",
+              "node": "bif-estadio-municipal"
+            }
+          ]
+        }
+      },
+      "train_numbers": [
+        "04088",
+        "04179",
+        "37088",
+        "37179",
+        "37188"
+      ]
+    },
+    {
+      "id": "clasificacion-astorga",
+      "description": "Los trenes de Galicia y Ponferrada que continúan por la alta velocidad entran en León por Clasificación. La inversión en la estación separa las dos pasadas por la bifurcación del Estadio Municipal.",
+      "consecutive_stop_ids": [
+        "15100",
+        "20100"
+      ],
+      "from_stop_id": "15100",
+      "stop_mappings": {
+        "15100": {
+          "exits": [
+            "quintana-raneros"
+          ],
+          "via": [
+            {
+              "line": "enlace-quintana-raneros",
+              "node": "quintana-raneros"
+            },
+            {
+              "line": "palencia-leon",
+              "node": "bif-quintana"
+            },
+            {
+              "line": "enlace-cambiador-clasificacion",
+              "node": "bif-clasificacion"
+            },
+            {
+              "line": "lav-valladolid-leon",
+              "node": "bif-estadio-municipal"
+            }
+          ]
+        }
+      },
+      "train_numbers": [
+        "00621",
+        "00622",
+        "37621",
+        "37722"
+      ]
+    },
+    {
+      "id": "regional-raneros",
+      "description": "Los regionales entre León y Ponferrada entran por la vía ibérica de Quintana. El que sigue a Valladolid invierte la marcha en León y vuelve por esta vía hasta la bifurcación.",
+      "consecutive_stop_ids": [
+        "15100",
+        "20002"
+      ],
+      "from_stop_id": "15100",
+      "train_numbers": [
+        "12600",
+        "12601",
+        "12602",
+        "12603",
+        "12613"
+      ]
+    },
+    {
+      "id": "regional-veguellina",
+      "description": "Los regionales entre León y Ponferrada entran por la vía ibérica de Quintana. El que sigue a Valladolid invierte la marcha en León y vuelve por esta vía hasta la bifurcación.",
+      "consecutive_stop_ids": [
+        "15100",
+        "20005"
+      ],
+      "from_stop_id": "15100",
+      "train_numbers": [
+        "12604"
+      ]
+    }
+  ]
+}

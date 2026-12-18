@@ -8602,7 +8602,7 @@
       "license": "Consulta pública; © Adif Alta Velocidad y Administrador de Infraestructuras Ferroviarias",
       "license_url": "https://www.adifaltavelocidad.es/aviso-legal",
       "retrieved_on": "2026-11-12",
-      "coverage": "Sistema de protección del tren, bloqueo y control de tráfico centralizado de las líneas cargadas, leídos tramo a tramo en el mapa 4 de la Red Ferroviaria de Interés General (página 8 del PDF); para la línea Sevilla – Cádiz, también la velocidad máxima de su primer trecho, del mapa 3 (página 7 del PDF), donde las vías de OpenStreetMap no la traen o dan otra. Revisión del 25 de noviembre: mapa 3, página 7 (enero de 2026), máximos de 300 km/h de Madrid a Barcelona y 160 de Burgos a Miranda; número de vías principales y electrificación de las líneas cargadas, junto al mapa 4. Las secciones curadas precisan los extremos y la fecha de comprobación. Revisión 26 de noviembre: Vitoria–Irún, mapas 3 y 4, doble vía, 3 kV CC, ancho ibérico, ASFA, BAB y CTC; máximos de 160 entre Vitoria y Altsasu y 135 al norte, compatibles con los tramos medidos de OSM. En la ampliación desde Albacete, los mapas 3 y 4 distinguen la línea 300 de doble vía y el enlace de vía única hacia Caudete. Mapa 3, máxima de 220 km/h entre Gobantes y Bobadilla.",
+      "coverage": "Sistema de protección del tren, bloqueo y control de tráfico centralizado de las líneas cargadas, leídos tramo a tramo en el mapa 4 de la Red Ferroviaria de Interés General (página 8 del PDF); para la línea Sevilla – Cádiz, también la velocidad máxima de su primer trecho, del mapa 3 (página 7 del PDF), donde las vías de OpenStreetMap no la traen o dan otra. Revisión del 25 de noviembre: mapa 3, página 7 (enero de 2026), máximos de 300 km/h de Madrid a Barcelona y 160 de Burgos a Miranda; número de vías principales y electrificación de las líneas cargadas, junto al mapa 4. Las secciones curadas precisan los extremos y la fecha de comprobación. Revisión 26 de noviembre: Vitoria–Irún, mapas 3 y 4, doble vía, 3 kV CC, ancho ibérico, ASFA, BAB y CTC; máximos de 160 entre Vitoria y Altsasu y 135 al norte, compatibles con los tramos medidos de OSM. En la ampliación desde Albacete, los mapas 3 y 4 distinguen la línea 300 de doble vía y el enlace de vía única hacia Caudete. Mapa 3, máxima de 220 km/h entre Gobantes y Bobadilla. En la 800, los mapas 3 y 4 recogen la velocidad máxima a ambos lados de Astorga y el bloqueo hasta Ponferrada.",
       "notes": "Edición vigente el 12 de noviembre de 2026: el documento «20250227_03_DR_AV_2026_Mapas.pdf» de la Declaración sobre la Red 2026. El mapa 4 es el mismo en los Mapas de la Declaración de Adif (https://www.adif.es/sobre-adif/declaracion-red), que cubre las líneas convencionales; el apartado 2.3.10 de los dos libros remite a estos mapas para los bloqueos y los sistemas de protección de cada línea, y no los da en tabla. El mapa es un esquema: sitúa los símbolos de los sistemas por línea y no dice qué puesto de mando gobierna cada tramo. adif.es y adifaltavelocidad.es responden 403 a las descargas automáticas; el fichero se bajó con el navegador.",
       "file": "raw/adif/dr-adif-av-2026-mapas_2026-11-12.pdf"
     },
@@ -12515,6 +12515,42 @@
       "retrieved_on": "2026-12-17",
       "coverage": "Velocidades por tramo de la línea Villabona de Asturias – San Juan de Nieva.",
       "notes": "La tabla separa los 85 km/h hasta Avilés de la velocidad al norte de la estación. Se consulta la infraestructura, sin incorporar horarios de Cercanías."
+    },
+    {
+      "id": "adif-dependencias-astorga",
+      "name": "Dependencias de la línea 800 entre Villavante y Ponferrada",
+      "publisher": "© Administrador de infraestructuras ferroviarias",
+      "license": "© Administrador de infraestructuras ferroviarias. Cualquier uso con la mención de autoría indicada en la ficha",
+      "license_url": "https://www.arcgis.com/home/item.html?id=b181bd5b69bb40aca11892a6361c39f5",
+      "url": "https://www.arcgis.com/home/item.html?id=b181bd5b69bb40aca11892a6361c39f5",
+      "retrieved_on": "2026-12-16",
+      "coverage": "Estaciones y apeaderos hasta Ponferrada. Toral de los Vados y O Barco de Valdeorras sitúan la continuación hacia Galicia.",
+      "notes": "Edición V68 de Adif. En Quintana-Raneros se conserva el punto compartido con el acceso desde León.",
+      "file": "raw/adif/dependencias_astorga_2026-12-16.geojson"
+    },
+    {
+      "id": "osm-800-astorga",
+      "name": "Trenes regionales de la línea 800, León – Ponferrada",
+      "publisher": "Colaboradores de OpenStreetMap",
+      "license": "ODbL 1.0",
+      "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "url": "https://www.openstreetmap.org/relation/1878688",
+      "retrieved_on": "2026-12-17",
+      "coverage": "Relación 1878688 y vías de la línea 800 entre Quintana-Raneros y Ponferrada.",
+      "notes": "Contraste de las curvas de Brañuelas, la electrificación, ASFA y el cambio de velocidad en Astorga.",
+      "file": "raw/osm/relation_1878688_leon_ponferrada_2026-12-17.json"
+    },
+    {
+      "id": "osm-800-astorga-vuelta",
+      "name": "Trenes regionales de la línea 800, Ponferrada – León",
+      "publisher": "Colaboradores de OpenStreetMap",
+      "license": "ODbL 1.0",
+      "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "url": "https://www.openstreetmap.org/relation/11178672",
+      "retrieved_on": "2026-12-17",
+      "coverage": "Relación 11178672 y vías de la línea 800 entre Quintana-Raneros y Ponferrada.",
+      "notes": "Contraste de las curvas de Brañuelas, la electrificación, ASFA y el cambio de velocidad en Astorga.",
+      "file": "raw/osm/relation_11178672_ponferrada_leon_2026-12-17.json"
     }
   ]
 }
