@@ -27,7 +27,7 @@ def red() -> BuiltNetwork:
 def test_la_costa_tiene_dos_tramos_de_via_doble_y_dos_con_catenaria(red: BuiltNetwork) -> None:
     tramos = red.segments
     assert len(tramos) == 53
-    assert round(tramos[-1].km_to, 3) == 215.089
+    assert round(tramos[-1].km_to, 3) == 215.105
     assert not red.line.gaps_km
     assert len(red.line.joins_km) == 1 and red.line.joins_km[0] < 0.005
     assert [red.nodes[i].spec.id for i in (0, 7, 30, 39, 50, 52, 53)] == [

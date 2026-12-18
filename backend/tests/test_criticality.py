@@ -504,6 +504,7 @@ def test_snapshot_alternatives_add_up_with_the_counts_of_each_line(
         "pravia-trubia",
         "oviedo-trubia",
         "oviedo-llanes-santander",
+        "santander-bilbao-concordia",
     ]
     coverage = _read("coverage.json")
     assert str(exported.date) == coverage["reference_date"]
@@ -643,7 +644,17 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     # Los cuatro regionales de Ribadeo siguen sin rodeo. Pasar de un ancho al
     # otro en una estación intermedia sigue estando prohibido.
     # El rodeo de Oviedo a Santander por Palencia supera el doble del recorrido.
-    assert (len(none), len(without)) == (256, 692)
+    # A Bilbao La Concordia solo se llega por Aranguren. A partir de ese
+    # enlace también pasan los dos regionales de la línea de León.
+    assert (len(none), len(without)) == (294, 730)
+    assert (
+        sorted(
+            (s.trains, s.without_alternative)
+            for s in exported.segments
+            if s.segment_id.startswith("santander-bilbao-concordia:")
+        )
+        == [(6, 6)] * 25 + [(8, 8)] * 13
+    )
     assert [
         (s.trains, s.without_alternative)
         for s in exported.segments
@@ -902,6 +913,7 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
         "pravia-trubia:",
         "oviedo-trubia:",
         "oviedo-llanes-santander:",
+        "santander-bilbao-concordia:",
         f"{LAV_OURENSE}:",
         f"{LAV_BURGOS}:",
         f"{LEON_GIJON}:",

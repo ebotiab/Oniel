@@ -320,6 +320,7 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
     trips += 16  # Villarrubia y Palma del Río, sin repetir el tren de Cádiz
     trips += 8  # cuatro por sentido entre Ferrol y Ribadeo en la edición de noviembre
     trips += 10  # de Oviedo a Llanes y Santander en la misma edición
+    trips += 8  # seis de Santander y dos de León por Aranguren
     assert gtfs1["lines"][LAV_SANTIAGO]["trips"] == 294
     assert gtfs1["lines"][EJE_ATLANTICO]["trips"] == 432
     for line_id in (LAV_SANTIAGO, EJE_ATLANTICO):
@@ -439,6 +440,7 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
         ("pravia-trubia", 4, 4, {"publicado": 32, "estimado": 4}),
         ("oviedo-trubia", 4, 4, {"publicado": 28, "estimado": 8}),
         ("oviedo-llanes-santander", 10, 8, {"publicado": 394, "estimado": 52}),
+        ("santander-bilbao-concordia", 8, 8, {"publicado": 177, "estimado": 77}),
         ("guillarei-tui", 0, 0, {}),
         ("enlace-guillarei", 0, 0, {}),
     ):
@@ -732,6 +734,7 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
         + 1  # Ferrol – Ribadeo
         + 3  # De Ribadeo a Pravia, de Pravia a Trubia y de Oviedo a Trubia
         + 1  # Oviedo – Llanes – Santander
+        + 1  # Santander – Bilbao La Concordia
         + 1  # Guadalajara a Casetas
         + 1  # Madrid a Guadalajara
     )
@@ -844,6 +847,7 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
         + 9
         + 9  # de Ribadeo a Oviedo, con una sola entrada a Trubia
         + 53  # de Oviedo a Santander
+        + 38  # de Santander a Bilbao La Concordia
         + 35  # Guadalajara a Casetas por el valle del Jalón
         + 6  # Chamartín a Guadalajara por la vía de contorno
     )
@@ -916,6 +920,7 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
     renfe_passes += 8 * 51  # ocho regionales de la costa de Galicia
     renfe_passes += 4 * (35 + 9 + 9)  # en Trubia hay dos visitas a un solo tramo
     renfe_passes += 6 * 39 + 4 * 53  # seis viajes de Llanes y cuatro de Santander
+    renfe_passes += 6 * 38 + 2 * 13  # los de León se incorporan en Aranguren
     # los tres enlaces de #260: Soto de Cerrato, Aljucén a La Garrovilla y el túnel de Madrid
     renfe_passes += 6 + 128 + (555 + 387)
     renfe_passes += 1427 + 342  # Vitoria–Irún
@@ -1190,6 +1195,7 @@ async def test_network_endpoint(client: httpx.AsyncClient) -> None:
         + 9
         + 9  # de Ribadeo a Oviedo, con una sola entrada a Trubia
         + 53  # de Oviedo a Santander
+        + 38  # de Santander a Bilbao La Concordia
         + 35  # Guadalajara a Casetas por el valle del Jalón
         + 6  # Chamartín a Guadalajara por la vía de contorno
     )
@@ -1290,6 +1296,7 @@ async def test_network_endpoint(client: httpx.AsyncClient) -> None:
         "pravia-trubia",
         "oviedo-trubia",
         "oviedo-llanes-santander",
+        "santander-bilbao-concordia",
         "guadalajara-casetas",
         "pamplona-altsasu",
         "enlace-altsasu-vitoria",
@@ -1360,6 +1367,7 @@ async def test_network_endpoint(client: httpx.AsyncClient) -> None:
     assert sum(1 for s in single if s["line_id"] == "pravia-trubia") == 9
     assert sum(1 for s in single if s["line_id"] == "oviedo-trubia") == 9
     assert sum(1 for s in single if s["line_id"] == "oviedo-llanes-santander") == 45
+    assert sum(1 for s in single if s["line_id"] == "santander-bilbao-concordia") == 19
     assert sum(1 for s in single if s["line_id"] == "ourense-vigo-guixar") == 20
     assert sum(1 for s in single if s["line_id"] == "guillarei-tui") == 3
     assert sum(1 for s in single if s["line_id"] == "enlace-guillarei") == 1
@@ -1540,6 +1548,7 @@ async def test_network_endpoint(client: httpx.AsyncClient) -> None:
         "pravia-trubia",
         "oviedo-trubia",
         "oviedo-llanes-santander",
+        "santander-bilbao-concordia",
     ]
     # Los accesos de Planetario y El Chaparral ya tienen vía propia en el índice.
     assert "conv-madrid-extremadura" not in connections
@@ -1721,6 +1730,7 @@ async def test_segments_carry_their_attributes_with_source_and_date(
         + 9
         + 9  # de Ribadeo a Oviedo, con una sola entrada a Trubia
         + 53  # de Oviedo a Santander
+        + 38  # de Santander a Bilbao La Concordia
         + 35  # Guadalajara a Casetas por el valle del Jalón
         + 6  # Chamartín a Guadalajara por la vía de contorno
     )
@@ -1865,6 +1875,44 @@ async def test_segments_carry_their_attributes_with_source_and_date(
         if s["attribute"] == "tracks" and s["segment_id"].startswith("oviedo-llanes-santander:")
     }
     assert len(oriente) == 53
+    bilbao = {
+        s["segment_id"]
+        for s in rows
+        if s["attribute"] == "tracks" and s["segment_id"].startswith("santander-bilbao-concordia:")
+    }
+    assert len(bilbao) == 38
+    limites_780 = {
+        100: {"valdecilla-la-marga", "la-cantabrica"},
+        70: {
+            "astillero",
+            "orejo",
+            "puente-aguero",
+            "beranga",
+            "limpias",
+            "marron",
+            "udalla",
+            "gibaja",
+            "kastrexana",
+            "santa-agueda",
+        },
+        60: {"karrantza", "villaverde-de-trucios", "mimetiz", "basurto-hospital", "ametzola"},
+        50: {"arzentales", "traslavina"},
+    }
+    velocidad_780 = {p: v for v, origenes in limites_780.items() for p in origenes}
+    sin_hilo_780 = {
+        "orejo",
+        "puente-aguero",
+        "villaverde-de-pontones",
+        "hoz-de-anero",
+        "beranga",
+        "gama",
+        "cicero",
+        "treto",
+        "limpias",
+        "marron",
+        "udalla",
+        "gibaja",
+    }
     cien = {
         "oviedo",
         "la-corredoria",
@@ -2228,6 +2276,7 @@ async def test_segments_carry_their_attributes_with_source_and_date(
             for k in occidente
         },
         **dict.fromkeys(nalon, 70),
+        **{k: velocidad_780.get(k.split(":")[1], 80) for k in bilbao},
         **{
             k: 100
             if k.split(":")[1] in cien
@@ -2331,6 +2380,10 @@ async def test_segments_carry_their_attributes_with_source_and_date(
             for k in occidente
         },
         **dict.fromkeys(nalon | capital_astur, "1,5 kV CC"),
+        **{
+            k: "Sin electrificar" if k.split(":")[1] in sin_hilo_780 else "1,5 kV CC"
+            for k in bilbao
+        },
         **{k: "Sin electrificar" if k.split(":")[1] in sin_hilo else "1,5 kV CC" for k in oriente},
         **{
             k: "3 kV CC"
@@ -2410,6 +2463,7 @@ async def test_segments_carry_their_attributes_with_source_and_date(
     assert {values[s] for s in cantabrico} == {"metrico"}
     assert {values[s] for s in occidente | nalon | capital_astur} == {"metrico"}
     assert {values[s] for s in oriente} == {"metrico"}
+    assert {values[s] for s in bilbao} == {"metrico"}
     for segment_id in (
         *pasillo_speed,
         *segovia_speed,
@@ -2472,6 +2526,7 @@ async def test_segments_carry_their_attributes_with_source_and_date(
         *nalon,
         *capital_astur,
         *oriente,
+        *bilbao,
         valorio,
         f"{LAV_GRANADA}:bif-riofrio:loja",
         f"{LAV_GRANADA}:loja:bif-tocon",
@@ -3032,6 +3087,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
             + 51  # de San Xoán a Ribadeo, sin duplicar Ferrol
             + 51  # de Vegadeo a Trubia, sin la aguja ni las tres estaciones compartidas
             + 52  # La Corredoria a Torrelavega Centro
+            + 37  # la referencia de La Cantábrica no es una estación
             + 32  # de Guadalajara a Grisén, sin repetir Calatayud ni Casetas
             + 1  # Alcalá de Henares
         )
@@ -3106,6 +3162,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
         + 3  # nuevos números con la 400 al oeste de Córdoba
         + 8  # los regionales de vía métrica de Ferrol, incluidos los que llegan a Oviedo
         + 8  # de Oviedo a Llanes y Santander en ambos sentidos
+        + 8  # regionales por Aranguren hasta Bilbao La Concordia
     )
     assert {s["id"] for s in cov["sources"]} >= {
         "renfe-gtfs-av-ld-md",
@@ -3277,6 +3334,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
             + 4  # dependencias, relación, anuncio de bloqueo y mapa 7 de Adif
             + 8  # dependencias, relación, vía activa de Toraño y cinco consultas
             + 2  # servicios por carretera y billetes de enlace de Algeciras
+            + 6  # dependencias y fuentes de la 780 y la lanzadera de León
             + 4  # paradas del Jalón, dos relaciones y estudio de Transportes
             + 3  # dependencias y dos anejos del estudio de Hortaleza
         )
@@ -3348,7 +3406,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
     assert "la línea convencional Madrid – Guadalajara" in cov["notice"]
     assert "la línea convencional Torralba – Soria" in cov["notice"]
     assert (
-        "la línea convencional Valladolid – Burgos, la línea convencional Venta de Baños – Palencia, la línea convencional Palencia – León, la línea convencional Villabona de Asturias – Avilés, la línea convencional Quintana-Raneros – Ponferrada, la línea convencional Ponferrada – Monforte de Lemos, la línea convencional Monforte de Lemos – Ourense, la línea convencional Monforte de Lemos – Lugo – A Coruña, la línea convencional Betanzos-Infesta – Ferrol, la línea convencional Ourense – Vigo-Guixar, la línea convencional Guillarei – Tui – Frontera portuguesa, la línea convencional Angueira – Padrón – Vilagarcía de Arousa, la línea convencional Faxil – Portela – San Amaro, la línea convencional Arcade – Cesantes – Redondela, la línea convencional Ourense – O Carballiño – Santiago de Compostela, la línea convencional Medina del Campo – Zamora – Puebla de Sanabria, la línea convencional Cáceres – Valencia de Alcántara, la línea convencional Mérida – Zafra – Los Rosales, la línea convencional Zafra – Huelva, la línea convencional Córdoba – Sevilla por Palma del Río, la línea convencional Ciudad Real – Mérida por Puertollano, la línea convencional Bifurcación Utrera – Bobadilla por Osuna, la línea convencional Bobadilla – Málaga por El Chorro, la línea de ancho métrico Ferrol – Ribadeo, la línea de ancho métrico Ribadeo – Pravia, la línea de ancho métrico Pravia – Trubia, la línea de ancho métrico Oviedo – Trubia y la línea de ancho métrico Oviedo – Llanes – Santander"
+        "la línea convencional Valladolid – Burgos, la línea convencional Venta de Baños – Palencia, la línea convencional Palencia – León, la línea convencional Villabona de Asturias – Avilés, la línea convencional Quintana-Raneros – Ponferrada, la línea convencional Ponferrada – Monforte de Lemos, la línea convencional Monforte de Lemos – Ourense, la línea convencional Monforte de Lemos – Lugo – A Coruña, la línea convencional Betanzos-Infesta – Ferrol, la línea convencional Ourense – Vigo-Guixar, la línea convencional Guillarei – Tui – Frontera portuguesa, la línea convencional Angueira – Padrón – Vilagarcía de Arousa, la línea convencional Faxil – Portela – San Amaro, la línea convencional Arcade – Cesantes – Redondela, la línea convencional Ourense – O Carballiño – Santiago de Compostela, la línea convencional Medina del Campo – Zamora – Puebla de Sanabria, la línea convencional Cáceres – Valencia de Alcántara, la línea convencional Mérida – Zafra – Los Rosales, la línea convencional Zafra – Huelva, la línea convencional Córdoba – Sevilla por Palma del Río, la línea convencional Ciudad Real – Mérida por Puertollano, la línea convencional Bifurcación Utrera – Bobadilla por Osuna, la línea convencional Bobadilla – Málaga por El Chorro, la línea de ancho métrico Ferrol – Ribadeo, la línea de ancho métrico Ribadeo – Pravia, la línea de ancho métrico Pravia – Trubia, la línea de ancho métrico Oviedo – Trubia, la línea de ancho métrico Oviedo – Llanes – Santander y la línea de ancho métrico Santander – Bilbao La Concordia"
         in cov["notice"]
     )
     assert [line["id"] for line in cov["lines"]] == [
@@ -3467,6 +3525,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
         "pravia-trubia",
         "oviedo-trubia",
         "oviedo-llanes-santander",
+        "santander-bilbao-concordia",
     ]
     # la cobertura dice de qué conjunto de datos salen las cifras y el día de referencia
     # un conjunto por fuente de horarios: el de Ouigo y el de Renfe
@@ -3615,6 +3674,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
         "pravia-trubia": ["renfe"],
         "oviedo-trubia": ["renfe"],
         "oviedo-llanes-santander": ["renfe"],
+        "santander-bilbao-concordia": ["renfe"],
         "guadalajara-casetas": ["renfe"],
         "madrid-guadalajara": ["renfe"],
         "logrono-miranda": ["renfe"],
@@ -4941,6 +5001,7 @@ async def test_alternatives_count_the_trains_of_each_segment(client: httpx.Async
         "pravia-trubia",
         "oviedo-trubia",
         "oviedo-llanes-santander",
+        "santander-bilbao-concordia",
     ]
     # ningún operador declarado se queda sin trenes: los de Iryo salen de una compilación no oficial
     assert out["missing_operator_ids"] == []
@@ -5150,6 +5211,7 @@ async def test_snapshot_parts_add_up_to_the_whole_network(
         "pravia-trubia",
         "oviedo-trubia",
         "oviedo-llanes-santander",
+        "santander-bilbao-concordia",
     ]
     assert sorted(p.name for p in (tmp_path / "lines").iterdir()) == sorted(
         f"{line}.json" for line in result["lines"]

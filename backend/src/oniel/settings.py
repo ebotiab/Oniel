@@ -131,6 +131,7 @@ class Settings(BaseSettings):
         "pravia-trubia",
         "oviedo-trubia",
         "oviedo-llanes-santander",
+        "santander-bilbao-concordia",
         "ourense-vigo-guixar",
         "guillarei-tui",
         "enlace-guillarei",

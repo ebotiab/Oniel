@@ -1,0 +1,1133 @@
+{
+  "line": {
+    "id": "santander-bilbao-concordia",
+    "name": "Línea de ancho métrico Santander – Bilbao La Concordia",
+    "short_name": "780",
+    "sort_order": 123,
+    "zone": "cantabrico",
+    "mode": "ferrocarril",
+    "infrastructure_manager": "adif",
+    "gauge_mm": 1000,
+    "max_speed_kmh": 100,
+    "tracks": 2,
+    "reference_length_km": 118.487,
+    "status": "disponible",
+    "verification_source_id": "adif-tramos-v68",
+    "description": "Desde Santander, el tren bordea la bahía por Nueva Montaña y Maliaño. Pasa por Astillero y Orejo y sigue por la costa oriental de Cantabria hasta Treto. Allí deja la costa y remonta el valle del Asón por Limpias, Marrón y Udalla.\n\nDespués de Gibaja, el tren cruza el valle de Carranza. En Aranguren se le unen los regionales de León, que empiezan o terminan su recorrido en tren en La Asunción Universidad. Los dos recorridos siguen el valle del Cadagua hasta Bilbao y terminan en La Concordia.",
+    "geometry_source": {
+      "source_id": "adif-tramos-v68",
+      "parts": [
+        {
+          "adif_sections": [
+            "087800005",
+            "087800015",
+            "087800020",
+            "087800030",
+            "087800040",
+            "087800050",
+            "087800060",
+            "087800070",
+            "087800080",
+            "087800090",
+            "087800100"
+          ],
+          "source_id": "adif-tramos-v68",
+          "file": "raw/adif/tramos_2026-12-16.geojson.gz",
+          "trim": false,
+          "from": [
+            -3.8111754,
+            43.4582581
+          ],
+          "to": [
+            -2.9270795,
+            43.2595257
+          ]
+        }
+      ]
+    },
+    "pk_origin_km": 530.7
+  },
+  "operators": [
+    {
+      "id": "adif",
+      "name": "Adif / Adif Alta Velocidad",
+      "role": "administrador_infraestructura",
+      "source_id": "adif-mapa-red"
+    },
+    {
+      "id": "renfe",
+      "name": "Renfe Viajeros",
+      "role": "operador",
+      "source_id": "renfe-gtfs-av-ld-md"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "santander",
+      "name": "Santander",
+      "kind": "estacion",
+      "position": {
+        "lon": -3.8111754,
+        "lat": 43.4582581
+      },
+      "shared": true
+    },
+    {
+      "id": "valdecilla-la-marga",
+      "name": "Valdecilla-La Marga",
+      "kind": "estacion",
+      "adif_code": "05602",
+      "source_id": "adif-dependencias-santander-bilbao",
+      "position": {
+        "lon": -3.82851666753072,
+        "lat": 43.452741666808
+      },
+      "description": "Los regionales de Santander a Bilbao paran en las vías de ancho métrico. Los de Oviedo pasan por las otras vías métricas sin detenerse. La estación de Valdecilla de la línea de Palencia es distinta."
+    },
+    {
+      "id": "nueva-montana",
+      "name": "Nueva Montaña",
+      "kind": "estacion",
+      "adif_code": "05651",
+      "source_id": "adif-dependencias-santander-bilbao",
+      "position": {
+        "lon": -3.84955000079241,
+        "lat": 43.4400805552716
+      }
+    },
+    {
+      "id": "valle-real",
+      "name": "Valle Real",
+      "kind": "estacion",
+      "adif_code": "05652",
+      "source_id": "adif-dependencias-santander-bilbao",
+      "position": {
+        "lon": -3.84036666724806,
+        "lat": 43.4274583332898
+      },
+      "description": "El primer regional de Santander a Bilbao pasa por aquí sin parar. Los que salen después sí paran."
+    },
+    {
+      "id": "maliano-vidriera",
+      "name": "Maliaño-Vidriera",
+      "kind": "estacion",
+      "adif_code": "05655",
+      "source_id": "adif-dependencias-santander-bilbao",
+      "position": {
+        "lon": -3.8412944445585,
+        "lat": 43.4167527780619
+      }
+    },
+    {
+      "id": "astillero",
+      "name": "Astillero",
+      "kind": "estacion",
+      "adif_code": "05657",
+      "source_id": "adif-dependencias-santander-bilbao",
+      "position": {
+        "lon": -3.8208249997092,
+        "lat": 43.4039111110624
+      },
+      "description": "Los regionales paran aquí antes de seguir hacia Heras o Maliaño-Vidriera."
+    },
+    {
+      "id": "la-cantabrica",
+      "name": "La Cantábrica",
+      "kind": "referencia",
+      "rank": "secundario",
+      "source_id": "adif-dependencias-santander-bilbao",
+      "position": {
+        "lon": -3.81508333378172,
+        "lat": 43.3977555555559
+      },
+      "description": "La vía doble de Santander llega hasta La Cantábrica. Desde aquí los trenes siguen hacia Orejo por vía única. Los regionales pasan sin parar."
+    },
+    {
+      "id": "heras",
+      "name": "Heras",
+      "kind": "estacion",
+      "adif_code": "05661",
+      "source_id": "adif-dependencias-santander-bilbao",
+      "position": {
+        "lon": -3.7665055557807,
+        "lat": 43.4010694447612
+      }
+    },
+    {
+      "id": "orejo",
+      "name": "Orejo",
+      "kind": "estacion",
+      "adif_code": "05663",
+      "source_id": "adif-dependencias-santander-bilbao",
+      "position": {
+        "lon": -3.73831944468337,
+        "lat": 43.3993361107815
+      },
+      "description": "Los regionales siguen hacia Bilbao por Puente Agüero y Hoz de Anero. Hacia Santander la vía está electrificada. Hacia Marrón la línea sigue sin catenaria."
+    },
+    {
+      "id": "puente-aguero",
+      "name": "Puente Agüero",
+      "kind": "estacion",
+      "adif_code": "05672",
+      "source_id": "adif-dependencias-santander-bilbao",
+      "position": {
+        "lon": -3.71939444491031,
+        "lat": 43.4064277783011
+      }
+    },
+    {
+      "id": "villaverde-de-pontones",
+      "name": "Villaverde de Pontones",
+      "kind": "estacion",
+      "adif_code": "05673",
+      "source_id": "adif-dependencias-santander-bilbao",
+      "position": {
+        "lon": -3.70361944422885,
+        "lat": 43.4112527779767
+      }
+    },
+    {
+      "id": "hoz-de-anero",
+      "name": "Hoz de Anero",
+      "kind": "estacion",
+      "adif_code": "05675",
+      "source_id": "adif-dependencias-santander-bilbao",
+      "position": {
+        "lon": -3.66692499955654,
+        "lat": 43.4049694448417
+      }
+    },
+    {
+      "id": "beranga",
+      "name": "Beranga",
+      "kind": "estacion",
+      "adif_code": "05677",
+      "source_id": "adif-dependencias-santander-bilbao",
+      "position": {
+        "lon": -3.57680000031792,
+        "lat": 43.4137305555115
+      }
+    },
+    {
+      "id": "gama",
+      "name": "Gama",
+      "kind": "estacion",
+      "adif_code": "05679",
+      "source_id": "adif-dependencias-santander-bilbao",
+      "position": {
+        "lon": -3.52494444426377,
+        "lat": 43.4230305550999
+      }
+    },
+    {
+      "id": "cicero",
+      "name": "Cicero",
+      "kind": "estacion",
+      "adif_code": "05681",
+      "source_id": "adif-dependencias-santander-bilbao",
+      "position": {
+        "lon": -3.49036666594238,
+        "lat": 43.4169611112154
+      }
+    },
+    {
+      "id": "treto",
+      "name": "Treto",
+      "kind": "estacion",
+      "adif_code": "05683",
+      "source_id": "adif-dependencias-santander-bilbao",
+      "position": {
+        "lon": -3.4694000004258,
+        "lat": 43.3941111115326
+      }
+    },
+    {
+      "id": "limpias",
+      "name": "Limpias",
+      "kind": "estacion",
+      "adif_code": "05685",
+      "source_id": "adif-dependencias-santander-bilbao",
+      "position": {
+        "lon": -3.44675833319648,
+        "lat": 43.371302778409
+      }
+    },
+    {
+      "id": "marron",
+      "name": "Marrón",
+      "kind": "estacion",
+      "adif_code": "05687",
+      "source_id": "adif-dependencias-santander-bilbao",
+      "position": {
+        "lon": -3.42103888881914,
+        "lat": 43.3465472222315
+      },
+      "description": "La estación de Ampuero está en Marrón. Aquí termina el último regional que sale de Santander el 24 y el 31 de diciembre de 2026."
+    },
+    {
+      "id": "udalla",
+      "name": "Udalla",
+      "kind": "estacion",
+      "adif_code": "05689",
+      "source_id": "adif-dependencias-santander-bilbao",
+      "position": {
+        "lon": -3.44552777784976,
+        "lat": 43.3137083339109
+      }
+    },
+    {
+      "id": "gibaja",
+      "name": "Gibaja",
+      "kind": "estacion",
+      "adif_code": "05691",
+      "source_id": "adif-dependencias-santander-bilbao",
+      "position": {
+        "lon": -3.43833055504258,
+        "lat": 43.2820027775525
+      },
+      "description": "Desde Gibaja el tren sigue el curso del río Carranza y entra en Bizkaia antes de llegar a Karrantza."
+    },
+    {
+      "id": "karrantza",
+      "name": "Karrantza",
+      "kind": "estacion",
+      "adif_code": "05497",
+      "source_id": "adif-dependencias-santander-bilbao",
+      "position": {
+        "lon": -3.3576305556196,
+        "lat": 43.2388777776568
+      },
+      "description": "Hacia Bilbao la línea está electrificada. Hacia Santander no hay catenaria hasta Orejo. El último regional que sale de Bilbao el 24 y el 31 de diciembre de 2026 termina aquí."
+    },
+    {
+      "id": "villaverde-de-trucios",
+      "name": "Villaverde de Trucíos",
+      "kind": "estacion",
+      "adif_code": "05493",
+      "source_id": "adif-dependencias-santander-bilbao",
+      "position": {
+        "lon": -3.2504750004638,
+        "lat": 43.2412805560647
+      }
+    },
+    {
+      "id": "arzentales",
+      "name": "Arzentales",
+      "kind": "estacion",
+      "adif_code": "05489",
+      "source_id": "adif-dependencias-santander-bilbao",
+      "position": {
+        "lon": -3.21335833385302,
+        "lat": 43.2355083331714
+      }
+    },
+    {
+      "id": "traslavina",
+      "name": "Traslaviña",
+      "kind": "estacion",
+      "adif_code": "05487",
+      "source_id": "adif-dependencias-santander-bilbao",
+      "position": {
+        "lon": -3.19827777719789,
+        "lat": 43.2333472222935
+      }
+    },
+    {
+      "id": "mimetiz",
+      "name": "Mimetiz",
+      "kind": "estacion",
+      "adif_code": "05484",
+      "source_id": "adif-dependencias-santander-bilbao",
+      "position": {
+        "lon": -3.13125555582224,
+        "lat": 43.2158138888802
+      }
+    },
+    {
+      "id": "aranguren",
+      "name": "Aranguren",
+      "kind": "estacion",
+      "adif_code": "05473",
+      "source_id": "adif-dependencias-santander-bilbao",
+      "position": {
+        "lon": -3.10947777848638,
+        "lat": 43.2104416669384
+      },
+      "description": "En Aranguren se separan la línea de Santander por Karrantza y la de León por Balmaseda. Hacia Bilbao los regionales de las dos líneas comparten la vía doble."
+    },
+    {
+      "id": "guenes",
+      "name": "Güeñes",
+      "kind": "estacion",
+      "adif_code": "05471",
+      "source_id": "adif-dependencias-santander-bilbao",
+      "position": {
+        "lon": -3.09540555496033,
+        "lat": 43.2090138888786
+      }
+    },
+    {
+      "id": "lambarri",
+      "name": "Lambarri",
+      "kind": "estacion",
+      "adif_code": "05470",
+      "source_id": "adif-dependencias-santander-bilbao",
+      "position": {
+        "lon": -3.0826472225693,
+        "lat": 43.2059583328937
+      }
+    },
+    {
+      "id": "artxube",
+      "name": "Artxube",
+      "kind": "estacion",
+      "adif_code": "05469",
+      "source_id": "adif-dependencias-santander-bilbao",
+      "position": {
+        "lon": -3.07164999976835,
+        "lat": 43.2010194445444
+      }
+    },
+    {
+      "id": "sodupe",
+      "name": "Sodupe",
+      "kind": "estacion",
+      "adif_code": "05467",
+      "source_id": "adif-dependencias-santander-bilbao",
+      "position": {
+        "lon": -3.05041666650456,
+        "lat": 43.2019999996431
+      }
+    },
+    {
+      "id": "la-quadra",
+      "name": "La Quadra",
+      "kind": "estacion",
+      "adif_code": "05465",
+      "source_id": "adif-dependencias-santander-bilbao",
+      "position": {
+        "lon": -3.0249333340191,
+        "lat": 43.2227277773557
+      }
+    },
+    {
+      "id": "zaramillo",
+      "name": "Zaramillo",
+      "kind": "estacion",
+      "adif_code": "05463",
+      "source_id": "adif-dependencias-santander-bilbao",
+      "position": {
+        "lon": -3.01603055656595,
+        "lat": 43.2333583334807
+      }
+    },
+    {
+      "id": "irauregi",
+      "name": "Irauregi",
+      "kind": "estacion",
+      "adif_code": "05461",
+      "source_id": "adif-dependencias-santander-bilbao",
+      "position": {
+        "lon": -2.98997222235647,
+        "lat": 43.2484138893165
+      }
+    },
+    {
+      "id": "kastrexana",
+      "name": "Kastrexana",
+      "kind": "estacion",
+      "adif_code": "05460",
+      "source_id": "adif-dependencias-santander-bilbao",
+      "position": {
+        "lon": -2.97196944380933,
+        "lat": 43.2554888891936
+      }
+    },
+    {
+      "id": "santa-agueda",
+      "name": "Santa Águeda",
+      "kind": "estacion",
+      "adif_code": "05459",
+      "source_id": "adif-dependencias-santander-bilbao",
+      "position": {
+        "lon": -2.97290277767334,
+        "lat": 43.2618611106738
+      }
+    },
+    {
+      "id": "zorrotza-zorrozgoiti",
+      "name": "Zorrotza-Zorrozgoiti",
+      "kind": "estacion",
+      "adif_code": "05457",
+      "source_id": "adif-dependencias-santander-bilbao",
+      "position": {
+        "lon": -2.97410277755265,
+        "lat": 43.2740361112282
+      }
+    },
+    {
+      "id": "basurto-hospital",
+      "name": "Basurto Hospital",
+      "kind": "estacion",
+      "adif_code": "05455",
+      "source_id": "adif-dependencias-santander-bilbao",
+      "position": {
+        "lon": -2.95259722216024,
+        "lat": 43.2594499999528
+      }
+    },
+    {
+      "id": "ametzola",
+      "name": "Ametzola",
+      "kind": "estacion",
+      "adif_code": "13206",
+      "source_id": "adif-dependencias-santander-bilbao",
+      "position": {
+        "lon": -2.94366580055477,
+        "lat": 43.2546437422395
+      }
+    },
+    {
+      "id": "bilbao-la-concordia",
+      "name": "Bilbao La Concordia",
+      "kind": "estacion",
+      "adif_code": "05451",
+      "source_id": "adif-dependencias-santander-bilbao",
+      "position": {
+        "lon": -2.92697499923973,
+        "lat": 43.2595166665261
+      },
+      "description": "Los trenes de ancho métrico de Santander y de León terminan en La Concordia, junto a la estación de Bilbao Abando. Todos pasan por Aranguren."
+    }
+  ],
+  "connections": [],
+  "attribute_sections": [
+    {
+      "attribute": "gauge",
+      "from_node": "santander",
+      "to_node": "bilbao-la-concordia",
+      "value": "metrico",
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-18",
+      "note": "Ancho métrico en los once tramos de la línea 780."
+    },
+    {
+      "attribute": "tracks",
+      "from_node": "santander",
+      "to_node": "la-cantabrica",
+      "value": 2,
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-18",
+      "note": "Dos vías desde Santander hasta La Cantábrica, tramos 087800005, 015, 020 y 030 de la V68."
+    },
+    {
+      "attribute": "tracks",
+      "from_node": "la-cantabrica",
+      "to_node": "orejo",
+      "value": 1,
+      "source_id": "adif-astillero-orejo-2026-09",
+      "checked_on": "2026-12-18",
+      "note": "Se mantiene la vía única del tramo 087800040. Adif restableció la circulación durante las obras de duplicación."
+    },
+    {
+      "attribute": "tracks",
+      "from_node": "orejo",
+      "to_node": "aranguren",
+      "value": 1,
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-18",
+      "note": "Vía única desde Orejo hasta Aranguren en los tramos 087800050, 060 y 070."
+    },
+    {
+      "attribute": "tracks",
+      "from_node": "aranguren",
+      "to_node": "bilbao-la-concordia",
+      "value": 2,
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-18",
+      "note": "Doble vía entre Aranguren y La Concordia en los tramos 087800080, 090 y 100."
+    },
+    {
+      "attribute": "electrification",
+      "from_node": "santander",
+      "to_node": "orejo",
+      "value": "1,5 kV CC",
+      "source_id": "osm-relation-6634816",
+      "checked_on": "2026-12-18",
+      "note": "Catenaria hasta Orejo a 1.500 V en corriente continua. Los tramos de Adif 087800005 a 087800040 están electrificados."
+    },
+    {
+      "attribute": "electrification",
+      "from_node": "orejo",
+      "to_node": "karrantza",
+      "value": "Sin electrificar",
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-18",
+      "note": "Los tramos 087800050 y 087800060 entre Orejo y Karrantza carecen de electrificación."
+    },
+    {
+      "attribute": "electrification",
+      "from_node": "karrantza",
+      "to_node": "bilbao-la-concordia",
+      "value": "1,5 kV CC",
+      "source_id": "osm-relation-6634816",
+      "checked_on": "2026-12-18",
+      "note": "Catenaria de 1.500 V en corriente continua desde Karrantza hasta La Concordia. Electrificación en los tramos 087800070 a 087800100 de Adif."
+    },
+    {
+      "attribute": "proteccion_tren",
+      "from_node": "santander",
+      "to_node": "bilbao-la-concordia",
+      "value": "asfa",
+      "source_id": "adif-asfa-santander-bilbao",
+      "checked_on": "2026-12-18",
+      "note": "Adif y Renfe confirmaron el ASFA Digital en el recorrido de Santander a Bilbao el 29 de junio de 2022."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "santander",
+      "to_node": "bilbao-la-concordia",
+      "value": "sin_dato_publicado",
+      "source_id": "adif-mapa-7-ancho-metrico",
+      "checked_on": "2026-12-18",
+      "note": "La leyenda del mapa 7 de Adif distingue los sistemas. No se ha podido confirmar el bloqueo de cada tramo de la 780."
+    },
+    {
+      "attribute": "mando",
+      "from_node": "santander",
+      "to_node": "bilbao-la-concordia",
+      "value": "sin_dato_publicado",
+      "source_id": "adif-mapa-7-ancho-metrico",
+      "checked_on": "2026-12-18",
+      "note": "No se dispone de una correspondencia inequívoca entre el sistema de mando y cada tramo de la línea."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "santander",
+      "to_node": "valdecilla-la-marga",
+      "value": 80,
+      "source_id": "osm-relation-6634816",
+      "checked_on": "2026-12-18",
+      "note": "Máxima de 80 km/h entre las vías con límite indicado en cada tramo de la relación 6634816."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "valdecilla-la-marga",
+      "to_node": "nueva-montana",
+      "value": 100,
+      "source_id": "osm-relation-6634816",
+      "checked_on": "2026-12-18",
+      "note": "Máxima de 100 km/h entre las vías con límite indicado en cada tramo de la relación 6634816."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "nueva-montana",
+      "to_node": "astillero",
+      "value": 80,
+      "source_id": "osm-relation-6634816",
+      "checked_on": "2026-12-18",
+      "note": "Máxima de 80 km/h entre las vías con límite indicado en cada tramo de la relación 6634816."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "astillero",
+      "to_node": "la-cantabrica",
+      "value": 70,
+      "source_id": "osm-relation-6634816",
+      "checked_on": "2026-12-18",
+      "note": "Máxima de 70 km/h entre las vías con límite indicado en cada tramo de la relación 6634816."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "la-cantabrica",
+      "to_node": "heras",
+      "value": 100,
+      "source_id": "osm-relation-6634816",
+      "checked_on": "2026-12-18",
+      "note": "Máxima de 100 km/h entre las vías con límite indicado en cada tramo de la relación 6634816."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "heras",
+      "to_node": "orejo",
+      "value": 80,
+      "source_id": "osm-relation-6634816",
+      "checked_on": "2026-12-18",
+      "note": "Máxima de 80 km/h entre las vías con límite indicado en cada tramo de la relación 6634816."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "orejo",
+      "to_node": "villaverde-de-pontones",
+      "value": 70,
+      "source_id": "osm-relation-6634816",
+      "checked_on": "2026-12-18",
+      "note": "Máxima de 70 km/h entre las vías con límite indicado en cada tramo de la relación 6634816."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "villaverde-de-pontones",
+      "to_node": "beranga",
+      "value": 80,
+      "source_id": "osm-relation-6634816",
+      "checked_on": "2026-12-18",
+      "note": "Máxima de 80 km/h entre las vías con límite indicado en cada tramo de la relación 6634816."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "beranga",
+      "to_node": "gama",
+      "value": 70,
+      "source_id": "osm-relation-6634816",
+      "checked_on": "2026-12-18",
+      "note": "Máxima de 70 km/h entre las vías con límite indicado en cada tramo de la relación 6634816."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "gama",
+      "to_node": "limpias",
+      "value": 80,
+      "source_id": "osm-relation-6634816",
+      "checked_on": "2026-12-18",
+      "note": "Máxima de 80 km/h entre las vías con límite indicado en cada tramo de la relación 6634816."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "limpias",
+      "to_node": "karrantza",
+      "value": 70,
+      "source_id": "osm-relation-6634816",
+      "checked_on": "2026-12-18",
+      "note": "Máxima de 70 km/h entre las vías con límite indicado en cada tramo de la relación 6634816."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "karrantza",
+      "to_node": "arzentales",
+      "value": 60,
+      "source_id": "osm-relation-6634816",
+      "checked_on": "2026-12-18",
+      "note": "Máxima de 60 km/h entre las vías con límite indicado en cada tramo de la relación 6634816."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "arzentales",
+      "to_node": "mimetiz",
+      "value": 50,
+      "source_id": "osm-relation-6634816",
+      "checked_on": "2026-12-18",
+      "note": "Máxima de 50 km/h entre las vías con límite indicado en cada tramo de la relación 6634816."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "mimetiz",
+      "to_node": "aranguren",
+      "value": 60,
+      "source_id": "osm-relation-6634816",
+      "checked_on": "2026-12-18",
+      "note": "Máxima de 60 km/h entre las vías con límite indicado en cada tramo de la relación 6634816."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "aranguren",
+      "to_node": "kastrexana",
+      "value": 80,
+      "source_id": "osm-relation-6634816",
+      "checked_on": "2026-12-18",
+      "note": "Máxima de 80 km/h entre las vías con límite indicado en cada tramo de la relación 6634816."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "kastrexana",
+      "to_node": "zorrotza-zorrozgoiti",
+      "value": 70,
+      "source_id": "osm-relation-6634816",
+      "checked_on": "2026-12-18",
+      "note": "Máxima de 70 km/h entre las vías con límite indicado en cada tramo de la relación 6634816."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "zorrotza-zorrozgoiti",
+      "to_node": "basurto-hospital",
+      "value": 80,
+      "source_id": "osm-relation-6634816",
+      "checked_on": "2026-12-18",
+      "note": "Máxima de 80 km/h entre las vías con límite indicado en cada tramo de la relación 6634816."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "basurto-hospital",
+      "to_node": "bilbao-la-concordia",
+      "value": 60,
+      "source_id": "osm-relation-6634816",
+      "checked_on": "2026-12-18",
+      "note": "Máxima de 60 km/h entre las vías con límite indicado en cada tramo de la relación 6634816."
+    }
+  ],
+  "corridor_filter": {
+    "description": "Los regionales entre Santander y Bilbao, los que terminan en Marrón y Karrantza en las fiestas y los regionales de León que pasan por Aranguren.",
+    "min_node_stops": 2
+  },
+  "stop_mappings": {
+    "14223": {
+      "node": "santander"
+    },
+    "05602": {
+      "node": "valdecilla-la-marga"
+    },
+    "05651": {
+      "node": "nueva-montana"
+    },
+    "05652": {
+      "node": "valle-real"
+    },
+    "05655": {
+      "node": "maliano-vidriera"
+    },
+    "05657": {
+      "node": "astillero"
+    },
+    "05661": {
+      "node": "heras"
+    },
+    "05663": {
+      "node": "orejo"
+    },
+    "05672": {
+      "node": "puente-aguero"
+    },
+    "05673": {
+      "node": "villaverde-de-pontones"
+    },
+    "05675": {
+      "node": "hoz-de-anero"
+    },
+    "05677": {
+      "node": "beranga"
+    },
+    "05679": {
+      "node": "gama"
+    },
+    "05681": {
+      "node": "cicero"
+    },
+    "05683": {
+      "node": "treto"
+    },
+    "05685": {
+      "node": "limpias"
+    },
+    "05687": {
+      "node": "marron"
+    },
+    "05689": {
+      "node": "udalla"
+    },
+    "05691": {
+      "node": "gibaja"
+    },
+    "05497": {
+      "node": "karrantza"
+    },
+    "05493": {
+      "node": "villaverde-de-trucios"
+    },
+    "05489": {
+      "node": "arzentales"
+    },
+    "05487": {
+      "node": "traslavina"
+    },
+    "05484": {
+      "node": "mimetiz"
+    },
+    "05473": {
+      "node": "aranguren"
+    },
+    "05471": {
+      "node": "guenes"
+    },
+    "05470": {
+      "node": "lambarri"
+    },
+    "05469": {
+      "node": "artxube"
+    },
+    "05467": {
+      "node": "sodupe"
+    },
+    "05465": {
+      "node": "la-quadra"
+    },
+    "05463": {
+      "node": "zaramillo"
+    },
+    "05461": {
+      "node": "irauregi"
+    },
+    "05460": {
+      "node": "kastrexana"
+    },
+    "05459": {
+      "node": "santa-agueda"
+    },
+    "05457": {
+      "node": "zorrotza-zorrozgoiti"
+    },
+    "05455": {
+      "node": "basurto-hospital"
+    },
+    "13206": {
+      "node": "ametzola"
+    },
+    "05451": {
+      "node": "bilbao-la-concordia"
+    },
+    "05474": {
+      "exits": [
+        "aranguren"
+      ]
+    },
+    "05475": {
+      "exits": [
+        "aranguren"
+      ]
+    },
+    "05477": {
+      "exits": [
+        "aranguren"
+      ]
+    },
+    "05479": {
+      "exits": [
+        "aranguren"
+      ]
+    },
+    "05481": {
+      "exits": [
+        "aranguren"
+      ]
+    },
+    "05483": {
+      "exits": [
+        "aranguren"
+      ]
+    },
+    "05721": {
+      "exits": [
+        "aranguren"
+      ]
+    },
+    "05722": {
+      "exits": [
+        "aranguren"
+      ]
+    },
+    "05724": {
+      "exits": [
+        "aranguren"
+      ]
+    },
+    "05727": {
+      "exits": [
+        "aranguren"
+      ]
+    },
+    "05730": {
+      "exits": [
+        "aranguren"
+      ]
+    },
+    "05731": {
+      "exits": [
+        "aranguren"
+      ]
+    },
+    "05732": {
+      "exits": [
+        "aranguren"
+      ]
+    },
+    "05733": {
+      "exits": [
+        "aranguren"
+      ]
+    },
+    "05734": {
+      "exits": [
+        "aranguren"
+      ]
+    },
+    "05735": {
+      "exits": [
+        "aranguren"
+      ]
+    },
+    "05736": {
+      "exits": [
+        "aranguren"
+      ]
+    },
+    "05737": {
+      "exits": [
+        "aranguren"
+      ]
+    },
+    "05738": {
+      "exits": [
+        "aranguren"
+      ]
+    },
+    "05739": {
+      "exits": [
+        "aranguren"
+      ]
+    },
+    "05740": {
+      "exits": [
+        "aranguren"
+      ]
+    },
+    "05741": {
+      "exits": [
+        "aranguren"
+      ]
+    },
+    "05742": {
+      "exits": [
+        "aranguren"
+      ]
+    },
+    "05743": {
+      "exits": [
+        "aranguren"
+      ]
+    },
+    "05744": {
+      "exits": [
+        "aranguren"
+      ]
+    },
+    "05747": {
+      "exits": [
+        "aranguren"
+      ]
+    },
+    "05748": {
+      "exits": [
+        "aranguren"
+      ]
+    },
+    "05749": {
+      "exits": [
+        "aranguren"
+      ]
+    },
+    "05750": {
+      "exits": [
+        "aranguren"
+      ]
+    },
+    "05751": {
+      "exits": [
+        "aranguren"
+      ]
+    },
+    "05752": {
+      "exits": [
+        "aranguren"
+      ]
+    },
+    "05753": {
+      "exits": [
+        "aranguren"
+      ]
+    },
+    "05754": {
+      "exits": [
+        "aranguren"
+      ]
+    },
+    "05755": {
+      "exits": [
+        "aranguren"
+      ]
+    },
+    "05756": {
+      "exits": [
+        "aranguren"
+      ]
+    },
+    "05757": {
+      "exits": [
+        "aranguren"
+      ]
+    },
+    "05758": {
+      "exits": [
+        "aranguren"
+      ]
+    },
+    "05759": {
+      "exits": [
+        "aranguren"
+      ]
+    },
+    "05760": {
+      "exits": [
+        "aranguren"
+      ]
+    },
+    "05761": {
+      "exits": [
+        "aranguren"
+      ]
+    },
+    "05763": {
+      "exits": [
+        "aranguren"
+      ]
+    },
+    "05766": {
+      "exits": [
+        "aranguren"
+      ]
+    },
+    "05767": {
+      "exits": [
+        "aranguren"
+      ]
+    },
+    "05770": {
+      "exits": [
+        "aranguren"
+      ]
+    },
+    "05776": {
+      "exits": [
+        "aranguren"
+      ]
+    },
+    "05790": {
+      "exits": [
+        "aranguren"
+      ]
+    },
+    "05799": {
+      "exits": [
+        "aranguren"
+      ]
+    },
+    "05803": {
+      "exits": [
+        "aranguren"
+      ]
+    },
+    "14200": {
+      "exits": [
+        "aranguren"
+      ]
+    }
+  }
+}
