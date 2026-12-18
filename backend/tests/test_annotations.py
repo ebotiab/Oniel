@@ -65,6 +65,7 @@ SPECS = [
     DATA_DIR / "curated" / "astorga-ponferrada.json",
     DATA_DIR / "curated" / "ponferrada-monforte.json",
     DATA_DIR / "curated" / "monforte-ourense.json",
+    DATA_DIR / "curated" / "monforte-lugo-coruna.json",
 ]
 
 #: Una línea de juguete, con sus nodos en el orden del kilometraje.

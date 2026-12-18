@@ -338,7 +338,6 @@ def test_eje_nodes_stations_and_what_hangs_from_them(eje: BuiltNetwork) -> None:
     # ninguna fuente da los puntos kilométricos de la línea
     assert all(n.spec.reference_pk_km is None for n in eje.nodes)
     assert {c.id: c.node_id for c in eje.spec.connections} == {
-        "conv-a-coruna-betanzos": "a-coruna",
         "conv-padron-catoira": "bif-angueira",
         "conv-arcade-vigo-guixar": "arcade",
     }

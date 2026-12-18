@@ -284,6 +284,7 @@ async def test_a_new_file_keeps_the_previous_dataset(
         + 4  # 18214 y 18215
         + 14  # regionales por Quintana y 37188
         + 28  # viajes nuevos por Monforte de Lemos
+        + 22  # regionales por Betanzos
     )
     assert (
         await _count(conn, "services", NEWER_ID)
@@ -323,6 +324,7 @@ async def test_a_new_file_keeps_the_previous_dataset(
         + 4  # 18214 y 18215
         + 14  # regionales por Quintana y 37188
         + 28  # viajes nuevos por Monforte de Lemos
+        + 22  # regionales por Betanzos
     )
     # (los 267 de la convencional son los de los trenes de la línea de Extremadura entre
     # Madrid-Atocha Cercanías y la bifurcación Planetario)
@@ -353,6 +355,7 @@ async def test_a_new_file_keeps_the_previous_dataset(
     passes += 20 * 4  # los Alvia a Avilés siguen más allá de Villabona
     passes += 53 * 13  # los mismos trenes de Quintana llegan a Ponferrada
     passes += 16 * 15 + 48 * 7  # de Ponferrada a Monforte y de allí a Ourense
+    passes += 30 * 8 + 4 * 28 + 20 * 9  # Lugo, toda la línea o solo Betanzos y A Coruña
     passes += 40 + 40  # los dos tramos propios de Haro
     passes += 854 + 288  # Ourense–Santiago, incluido el tramo común hasta la aguja de Conxo
     passes += 2  # los dos pasos de la 842 acreditados el 17 de noviembre
@@ -824,6 +827,7 @@ async def test_importing_the_same_file_again_duplicates_nothing(
         + 4  # 18214 y 18215
         + 14  # regionales por Quintana y 37188
         + 28  # viajes nuevos por Monforte de Lemos
+        + 22  # regionales por Betanzos
     )
     assert await conn.fetchval("SELECT count(*) FROM services") == 644 + 643 + 2 * (
         37
@@ -859,6 +863,7 @@ async def test_importing_the_same_file_again_duplicates_nothing(
         + 4  # 18214 y 18215
         + 14  # regionales por Quintana y 37188
         + 28  # viajes nuevos por Monforte de Lemos
+        + 22  # regionales por Betanzos
     )
 
 
@@ -932,7 +937,8 @@ async def test_import_all_takes_several_files_and_drops_undeclared_datasets(
         + 48  # Valladolid – Venta de Baños y los dos accesos de Palencia
         + 4  # 18214 y 18215
         + 14  # regionales por Quintana y 37188
-        + 28,  # viajes nuevos por Monforte de Lemos
+        + 28  # viajes nuevos por Monforte de Lemos
+        + 22,  # regionales por Betanzos
         643
         + 37
         + 555
@@ -966,7 +972,8 @@ async def test_import_all_takes_several_files_and_drops_undeclared_datasets(
         + 48  # Valladolid – Venta de Baños y los dos accesos de Palencia
         + 4  # 18214 y 18215
         + 14  # regionales por Quintana y 37188
-        + 28,  # viajes nuevos por Monforte de Lemos
+        + 28  # viajes nuevos por Monforte de Lemos
+        + 22,  # regionales por Betanzos
     ]
     assert result["datasets_removed"] == []
     # la instantánea lleva el estado actual (el conjunto activo) y un recuento compacto por conjunto
@@ -1041,6 +1048,7 @@ async def test_import_all_takes_several_files_and_drops_undeclared_datasets(
         + 4  # 18214 y 18215
         + 14  # regionales por Quintana y 37188
         + 28  # viajes nuevos por Monforte de Lemos
+        + 22  # regionales por Betanzos
     )
     assert sorted(p.name for p in (tmp_path / "historico").iterdir()) == sorted(
         [FEED_DATASET_ID, "nodes", "segments"]

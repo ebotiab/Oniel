@@ -12587,6 +12587,133 @@
       "coverage": "Contraste de la 810 en el valle del Sil.",
       "notes": "Las primeras 98 vías cubren el tramo y llevan ASFA. En 87 figura electrified=no. Para la electrificación se toma el mapa 3 de Adif de 2026, que indica vía única de 3 kV en ancho ibérico, igual que entre Ponferrada y Monforte.",
       "file": "raw/osm/relation_1943588_vigo_monforte_2026-12-17.json"
+    },
+    {
+      "id": "adif-dependencias-lugo",
+      "name": "Dependencias de la línea 800 de Monforte de Lemos a A Coruña",
+      "publisher": "© Administrador de infraestructuras ferroviarias",
+      "license": "© Administrador de infraestructuras ferroviarias. Cualquier uso con la mención de autoría indicada en la ficha",
+      "license_url": "https://www.arcgis.com/home/item.html?id=b181bd5b69bb40aca11892a6361c39f5",
+      "url": "https://www.arcgis.com/home/item.html?id=b181bd5b69bb40aca11892a6361c39f5",
+      "retrieved_on": "2026-12-16",
+      "coverage": "Estaciones, referencias y bifurcaciones de la línea de Lugo.",
+      "notes": "Extracto de la edición V68 de Adif. La dependencia 20324 de la variante de A Pobra de San Xiao está en explotación. La anterior, 20307, está fuera de servicio.",
+      "file": "raw/adif/dependencias_lugo_2026-12-16.geojson"
+    },
+    {
+      "id": "osm-800-lugo",
+      "name": "Línea 800 de Monforte de Lemos – A Coruña por Lugo",
+      "publisher": "Colaboradores de OpenStreetMap",
+      "license": "ODbL 1.0",
+      "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "url": "https://www.openstreetmap.org/relation/2123392",
+      "retrieved_on": "2026-12-17",
+      "coverage": "Lugo, A Coruña y las entradas de Monforte de Lemos.",
+      "notes": "Se sigue la relación hasta Lugo por el túnel nuevo de Oural y la variante de A Pobra de San Xiao. Se contrastan las vías y los cambios de electrificación de ambos extremos.",
+      "file": "raw/osm/relation_2123392_monforte_coruna_2026-12-17.json"
+    },
+    {
+      "id": "osm-800-lugo-vuelta",
+      "name": "Línea 800 de A Coruña – Monforte de Lemos por Lugo",
+      "publisher": "Colaboradores de OpenStreetMap",
+      "license": "ODbL 1.0",
+      "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "url": "https://www.openstreetmap.org/relation/6721399",
+      "retrieved_on": "2026-12-17",
+      "coverage": "Lugo, A Coruña y las entradas de Monforte de Lemos.",
+      "notes": "Contraste del trazado en sentido contrario, el paso por Betanzos-Infesta y las entradas de las estaciones.",
+      "file": "raw/osm/relation_6721399_coruna_monforte_2026-12-17.json"
+    },
+    {
+      "id": "adif-lugo-oural",
+      "name": "Nuevo túnel de Oural",
+      "publisher": "Adif",
+      "license": "Consulta pública. © Adif.",
+      "url": "https://www.adif.es/w/adif-finaliza-nuevo-tunel-oural-corredor-ourense-monforte-lugo",
+      "retrieved_on": "2026-12-18",
+      "coverage": "Puesta en servicio en septiembre de 2025 y conversión del túnel anterior en galería de evacuación.",
+      "notes": "Apunte de consulta con los datos de la actuación y el enlace a la publicación original.",
+      "file": "raw/adif/consulta_lugo_2026-12-18.json"
+    },
+    {
+      "id": "adif-lugo-pobra",
+      "name": "Prolongación de la variante de A Pobra de San Xiao",
+      "publisher": "Adif",
+      "license": "Consulta pública. © Adif.",
+      "url": "https://www.adif.es/w/adif-pone-explotacion-prolongacion-variante-pobra-san-xiao-tramo-monforte-lemos-lugo",
+      "retrieved_on": "2026-12-18",
+      "coverage": "Entrada en explotación del tramo de 1,6 km en el lado de Sarria y confirmación de la apertura del nuevo túnel de Oural.",
+      "notes": "Apunte de consulta con los datos de la actuación y el enlace a la publicación original.",
+      "file": "raw/adif/consulta_lugo_2026-12-18.json"
+    },
+    {
+      "id": "adif-lugo-lugo",
+      "name": "Estación de Lugo",
+      "publisher": "Adif",
+      "license": "Consulta pública. © Adif.",
+      "url": "https://www.adif.es/w/lugo",
+      "retrieved_on": "2026-12-18",
+      "coverage": "Estado de la vía por Lugo y electrificación.",
+      "notes": "Apunte de consulta con los datos de la actuación y el enlace a la publicación original.",
+      "file": "raw/adif/consulta_lugo_2026-12-18.json"
+    },
+    {
+      "id": "renfe-lugo-coruna",
+      "name": "Obras de noviembre en A Coruña",
+      "publisher": "Renfe",
+      "license": "Consulta pública. © Renfe.",
+      "url": "https://grupo.renfe.com/es/es/sala-de-prensa/noticias/2026/10/renfe-modifica-temporalmente-servicio-a-coruna",
+      "retrieved_on": "2026-12-18",
+      "coverage": "Sustitución temporal por carretera entre A Coruña y Betanzos-Infesta en noviembre de 2026.",
+      "notes": "Apunte de consulta con los datos de la actuación y el enlace a la publicación original.",
+      "file": "raw/adif/consulta_lugo_2026-12-18.json"
+    },
+    {
+      "id": "transportes-betanzos-2024",
+      "name": "Memoria del estudio informativo del ramal de Betanzos. Situación de partida",
+      "publisher": "Ministerio de Transportes y Movilidad Sostenible",
+      "url": "https://cdn.transportes.gob.es/portal-web-transportes/ministerio/actividades_y_servicios/estudios-planificacion/memoria-y-anejos/01._memoria.pdf",
+      "retrieved_on": "2026-12-18",
+      "license": "Consulta pública. © Ministerio de Transportes y Movilidad Sostenible.",
+      "coverage": "Punto kilométrico de Betanzos-Infesta e inversión de marcha de los trenes de Ferrol y A Coruña en ambos sentidos.",
+      "notes": "Se toma la disposición de las vías en uso de la página 9. Se excluyen las alternativas del proyecto de ramal directo.",
+      "file": "raw/adif/consulta_lugo_2026-12-18.json"
+    },
+    {
+      "id": "wikipedia-pk-rabade",
+      "name": "Estación de Rábade",
+      "publisher": "Colaboradores de Wikipedia",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "url": "https://es.wikipedia.org/w/index.php?oldid=157941807",
+      "retrieved_on": "2026-12-18",
+      "coverage": "Punto kilométrico de Rábade en la línea de León a A Coruña.",
+      "notes": "Referencia secundaria entre las dependencias de Lugo Mercancías y Guitiriz del catálogo V68. Se conserva el dato numérico y el enlace a la revisión consultada.",
+      "file": "raw/consulta_pk_rabade_2026-12-18.json"
+    },
+    {
+      "id": "wikipedia-pk-baamonde",
+      "name": "Estación de Baamonde",
+      "publisher": "Colaboradores de Wikipedia",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "url": "https://es.wikipedia.org/w/index.php?oldid=157941797",
+      "retrieved_on": "2026-12-18",
+      "coverage": "Punto kilométrico de Baamonde en la línea de León a A Coruña.",
+      "notes": "Referencia secundaria entre las dependencias de Lugo Mercancías y Guitiriz del catálogo V68. Se conserva el dato numérico y el enlace a la revisión consultada.",
+      "file": "raw/consulta_pk_baamonde_2026-12-18.json"
+    },
+    {
+      "id": "wikipedia-pk-parga",
+      "name": "Estación de Parga",
+      "publisher": "Colaboradores de Wikipedia",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "url": "https://es.wikipedia.org/w/index.php?oldid=157941787",
+      "retrieved_on": "2026-12-18",
+      "coverage": "Punto kilométrico de Parga en la línea de León a A Coruña.",
+      "notes": "Referencia secundaria entre las dependencias de Lugo Mercancías y Guitiriz del catálogo V68. Se conserva el dato numérico y el enlace a la revisión consultada.",
+      "file": "raw/consulta_pk_parga_2026-12-18.json"
     }
   ]
 }

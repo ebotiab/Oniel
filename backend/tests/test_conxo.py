@@ -96,13 +96,21 @@ def test_el_permiso_solo_vale_entre_los_brazos_de_santiago() -> None:
     segments = [SegmentOut(id=f.id, **f.properties) for f in index.segment_features.features]
     graph = build_graph(index.lines, index.nodes, segments, index.turns)
     enlace = "enlace-conxo:bif-conxo:bif-rio-sar"
+    desvio = "monforte-lugo-coruna:sarria:pedrelo-celtigos"
     for aguja, brazo, otro in (
         ("bif-conxo", "lav-ourense-santiago:bif-conxo:santiago", "bif-rio-sar"),
         ("bif-rio-sar", "eje-atlantico:santiago:bif-rio-sar", "bif-conxo"),
     ):
         cierre = Scenario(closures=[brazo])
         for a, b in ((aguja, "santiago"), ("santiago", aguja)):
-            assert find_routes(graph, a, b, cierre) == []
+            # Al cerrar un brazo no se puede volver por la otra aguja y
+            # el enlace. Queda la vuelta por Monforte, Lugo y A Coruña.
+            (vuelta,) = find_routes(graph, a, b, cierre)
+            assert vuelta.reverse_node_ids == ["a-coruna"]
+            assert vuelta.length_km == (380.6 if aguja == "bif-conxo" else 381.6)
+            assert desvio in vuelta.segment_ids and brazo not in vuelta.segment_ids
+            assert (enlace in vuelta.segment_ids) == (aguja == "bif-rio-sar")
+            assert find_routes(graph, a, b, Scenario(closures=[brazo, desvio])) == []
         assert [r.segment_ids for r in find_routes(graph, aguja, otro)] == [[enlace]]
     sin_permiso = [
         line.model_copy(update={"link_reversal_at": None}) if line.id == "enlace-conxo" else line
@@ -116,4 +124,7 @@ def test_el_permiso_solo_vale_entre_los_brazos_de_santiago() -> None:
             (181.6, 55, ["santiago"]),
         ]
         assert [r.segment_ids for r in find_routes(ordinario, a, b)] == [rutas[0].segment_ids]
-        assert find_routes(ordinario, a, b, Scenario(closures=[enlace])) == []
+        (vuelta,) = find_routes(ordinario, a, b, Scenario(closures=[enlace]))
+        assert vuelta.length_km == 388.7 and vuelta.reverse_node_ids == ["a-coruna"]
+        assert desvio in vuelta.segment_ids and enlace not in vuelta.segment_ids
+        assert find_routes(ordinario, a, b, Scenario(closures=[enlace, desvio])) == []

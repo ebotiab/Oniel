@@ -170,6 +170,7 @@ SPECS = [
     DATA_DIR / "curated" / "astorga-ponferrada.json",
     DATA_DIR / "curated" / "ponferrada-monforte.json",
     DATA_DIR / "curated" / "monforte-ourense.json",
+    DATA_DIR / "curated" / "monforte-lugo-coruna.json",
 ]
 SOURCES = DATA_DIR / "curated" / "sources.json"
 #: Fichero de horarios fijo de las pruebas: el del 8 de noviembre de 2026, por su nombre. Los

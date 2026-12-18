@@ -715,33 +715,69 @@ def _walk(
     visited = {start}
     visits = 0
     passages: _Passages | None = None
+    # Una entrada sin salida puede repetirse desde varios ramales. Basta
+    # recordar qué nudos ocupados impedían pasar y cuánto se había gastado
+    # en cambios y longitud. La cota de distancia solo puede disminuir.
+    dead: dict[int, tuple[int, int, float]] = {}
 
-    def visit(node: str, previous: Edge | None, changes: int, km: float) -> None:
+    def visit(
+        node: str, previous: Edge | None, changes: int, km: float, prior: int = 0
+    ) -> int | None:
+        # None indica que se encontró un camino o que no se intentó
+        # demostrar el bloqueo. Una máscara de cero vale para cualquier
+        # prefijo que llegue con el mismo presupuesto o uno menor.
         nonlocal visits, passages
         visits += 1
-        # En las consultas cortas cuesta menos recorrer directamente las ramas.
-        # Si se visitan más entradas que nodos hay bifurcaciones repetidas.
-        # Vale la pena comprobar si aún se puede llegar sin desandar el camino.
         if visits == len(graph.nodes) + 1:
             passages = _passages(start, is_goal, continuations)
+        state = -1
+        here = occupied = 0
         if passages is not None:
-            required = passages.required[passages.index[node, previous]]
-            if any(n != node and required & passages.bits[n] for n in visited):
-                return
+            # Al activar el índice aún quedan llamadas iniciadas sin él.
+            if not prior:
+                prior = sum(passages.bits[n] for n in visited if n != node)
+            here = passages.bits[node]
+            occupied = prior | here
+            state = passages.index[node, previous]
+            blocked = passages.required[state] & prior
+            if blocked:
+                return blocked
+            failed = dead.get(state)
+            if failed is not None:
+                mask, count, distance = failed
+                if count <= changes and distance <= km and prior & mask == mask:
+                    return mask
+        possible = False
+        needed = 0
         for nxt, steps, extra, length, minimum in continuations(node, previous):
             if km + minimum > bound:
                 break
             total = changes + extra
-            if nxt in visited or (max_changes is not None and total > max_changes):
+            if max_changes is not None and total > max_changes:
+                continue
+            if nxt in visited:
+                if passages is not None:
+                    needed |= passages.bits[nxt]
                 continue
             path.extend(steps)
             if is_goal(nxt):
                 record()
+                possible = True
             else:
                 visited.add(nxt)
-                visit(nxt, steps[-1][0], total, km + length)
+                result = visit(nxt, steps[-1][0], total, km + length, occupied)
+                if result is None:
+                    possible = True
+                else:
+                    needed |= result
                 visited.remove(nxt)
             del path[-len(steps) :]
+        if possible or state == -1:
+            return None
+        # La entrada ocupa su propio nudo, independientemente del camino anterior.
+        needed &= ~here
+        dead[state] = needed, changes, km
+        return needed
 
     visit(start, None, 0, 0.0)
     return found
