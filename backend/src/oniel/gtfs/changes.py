@@ -31,7 +31,7 @@ def _covers(train: GtfsTrip, connection: GtfsTrip) -> bool:
 
 
 def _covers_section(train: GtfsTrip, offer: GtfsTrip, section: SharedSection) -> bool:
-    """El billete de Proximidad puede cubrir solo varias paradas consecutivas.
+    """Un billete puede cubrir solo parte del tren, con sus propias horas de enlace.
 
     Se exige la salida y la llegada que usa el viajero en los extremos.
     En las paradas intermedias el aviso puede dar solo la hora de salida.
@@ -41,7 +41,20 @@ def _covers_section(train: GtfsTrip, offer: GtfsTrip, section: SharedSection) ->
     if stops.count(extra[0].stop_id) != 1:
         return False
     start = stops.index(extra[0].stop_id)
-    part = train.stop_times[start : start + len(extra)]
+    size = len(extra) + int(section.train_only_stop is not None)
+    part = train.stop_times[start : start + size]
+    if section.train_only_stop:
+        # El billete de Algeciras omite Puente Genil. El tren mantiene la
+        # parada. La excepción no abarca otras paradas, horas ni extremos.
+        stop, arrival, departure = section.train_only_stop
+        if stops.count(stop) != 1 or any(s.stop_id == stop for s in extra):
+            return False
+        i = stops.index(stop) - start
+        if not 0 < i < len(part) - 1:
+            return False
+        if (part[i].arrival_s, part[i].departure_s) != (arrival, departure):
+            return False
+        part = part[:i] + part[i + 1 :]
     if [s.stop_id for s in part] != [s.stop_id for s in extra]:
         return False
     checked = section.difference is None

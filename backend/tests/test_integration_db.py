@@ -3111,6 +3111,8 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
         "renfe-gtfs-av-ld-md",
         "renfe-regionales-2026-12-17",
         "renfe-regionales-2026-12-18",
+        "renfe-md-antequera-algeciras-2026-03",
+        "renfe-madrid-algeciras-2026-04",
         "osm-relation-1254828",
         "osm-relation-18368327",
         "osm-relation-11351144",
@@ -3274,6 +3276,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
             + 6  # dependencias de la 740, una relación y cuatro referencias de Adif
             + 4  # dependencias, relación, anuncio de bloqueo y mapa 7 de Adif
             + 8  # dependencias, relación, vía activa de Toraño y cinco consultas
+            + 2  # servicios por carretera y billetes de enlace de Algeciras
             + 4  # paradas del Jalón, dos relaciones y estudio de Transportes
             + 3  # dependencias y dos anejos del estudio de Hortaleza
         )
