@@ -41,10 +41,14 @@ test.describe('La línea de alta velocidad Valladolid – Palencia – León', (
     await expect(ficha).toContainText('Oviedo')
     await ficha.getByRole('button', { name: /Ver los .* destinos restantes/ }).click()
     await expect(ficha.getByRole('button', { name: 'Quintana-Raneros' })).toBeVisible()
-    // El tramo dibujado termina en Quintana. Solo la continuación sale a trazos.
+    // La conexión a trazos queda al oeste de Ponferrada.
     await page.goto('/nodo/quintana-raneros')
-    const galicia = ficha.getByRole('listitem').filter({ hasText: 'Línea convencional León – A Coruña' })
-    await expect(galicia).toContainText('Astorga, Ponferrada y Galicia')
+    await expect(ficha).toContainText('Astorga')
+    await expect(ficha).toContainText('Ponferrada')
+    await expect(ficha).not.toContainText('no cargada todavía')
+    await page.goto('/nodo/ponferrada')
+    const galicia = ficha.getByRole('listitem').filter({ hasText: 'Línea convencional hacia Monforte de Lemos' })
+    await expect(galicia).toContainText('Toral de los Vados y O Barco de Valdeorras')
     await expect(galicia).toContainText('no cargada todavía')
   })
 

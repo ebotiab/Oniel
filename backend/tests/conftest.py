@@ -167,6 +167,7 @@ SPECS = [
     DATA_DIR / "curated" / "enlace-cambiador-clasificacion.json",
     DATA_DIR / "curated" / "enlace-quintana-raneros.json",
     DATA_DIR / "curated" / "villabona-aviles.json",
+    DATA_DIR / "curated" / "astorga-ponferrada.json",
 ]
 SOURCES = DATA_DIR / "curated" / "sources.json"
 #: Fichero de horarios fijo de las pruebas: el del 8 de noviembre de 2026, por su nombre. Los
