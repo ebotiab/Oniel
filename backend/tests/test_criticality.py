@@ -508,6 +508,8 @@ def test_snapshot_alternatives_add_up_with_the_counts_of_each_line(
         "asuncion-aranguren",
         "xativa-alcoi",
         "bobadilla-ronda-algeciras",
+        "antequera-av-las-maravillas",
+        "enlace-cambiador-antequera",
     ]
     coverage = _read("coverage.json")
     assert str(exported.date) == coverage["reference_date"]
@@ -651,12 +653,22 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     # enlace también pasan los dos regionales de la línea de León.
     # En Mataporquera un regional de vía estrecha no puede desviarse al
     # corredor de ancho ibérico de Palencia a Santander.
-    assert (len(none), len(without)) == (344, 780)
+    # El paso de El Chorro a la alta velocidad por el cambiador de Antequera
+    # permite evitar el enlace de Gobantes. No implica que circule un tren por ese rodeo.
+    gobantes = _of(exported.segments, "enlace-gobantes-bobadilla:bif-gobantes:bif-bobadilla")
+    assert (gobantes.trains, gobantes.without_alternative) == (6, 0)
+    assert (len(none), len(without)) == (343, 779)
     assert [
         (s.trains, s.without_alternative)
         for s in exported.segments
         if s.segment_id.startswith("bobadilla-ronda-algeciras:")
     ] == [(0, 0)] * 15
+    for acceso, n in [("antequera-av-las-maravillas", 4), ("enlace-cambiador-antequera", 2)]:
+        assert [
+            (s.trains, s.without_alternative)
+            for s in exported.segments
+            if s.segment_id.startswith(acceso + ":")
+        ] == [(0, 0)] * n
     assert [
         (s.trains, s.without_alternative)
         for s in exported.segments
@@ -704,7 +716,7 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
         (s.trains, s.without_alternative)
         for s in exported.segments
         if s.segment_id.startswith("utrera-osuna-bobadilla:")
-    ] == [(14, 2)] * 5 + [(12, 0)] * 9
+    ] == [(14, 2)] * 5 + [(12, 0)] * 10
     assert [
         (s.trains, s.without_alternative)
         for s in exported.segments
@@ -807,7 +819,7 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
         (s.trains, s.without_alternative)
         for s in exported.segments
         if s.segment_id.startswith(f"{LAV_MALAGA}:")
-    ][-3:] == [(63, 18)] * 3
+    ][-3:] == [(63, 12)] * 3  # Los seis Avant también pueden evitar Gobantes por El Chorro.
     ramales = {
         k: n
         for k, n in none.items()
@@ -937,6 +949,8 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
         "asuncion-aranguren:",
         "xativa-alcoi:",
         "bobadilla-ronda-algeciras:",
+        "antequera-av-las-maravillas:",
+        "enlace-cambiador-antequera:",
         f"{LAV_OURENSE}:",
         f"{LAV_BURGOS}:",
         f"{LEON_GIJON}:",
@@ -991,7 +1005,6 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
         "barcelona-sants-franca:bif-glories-clot:barcelona-estacio-de-franca": 76,
         f"{CONV}:alcolea-de-cordoba:rabanales": 25,
         f"{CONV}:rabanales:cordoba": 44,
-        "enlace-gobantes-bobadilla:bif-gobantes:bif-bobadilla": 6,
         "villabona-aviles:villabona-de-asturias:salida-villabona": 2,
         "villabona-aviles:salida-villabona:fin-curva-villabona": 2,
         "villabona-aviles:fin-curva-villabona:nubledo": 2,

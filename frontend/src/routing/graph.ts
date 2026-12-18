@@ -330,12 +330,17 @@ function before(x: { length: number; ids: string[] }, y: { length: number; ids: 
 function excursion(graph: Graph, node: string, previous: Edge, edgeOk: (edge: Edge) => boolean, nodeOk: (node: string) => boolean): Step[] | null {
   const sides = graph.turns[node]!
   const side = sides[previous.id]
-  const queue: { length: number; ids: string[]; steps: Step[]; at: string }[] = [{ length: 0, ids: [], steps: [], at: node }]
+  // Como en el servidor, a igual distancia evitamos cambiar dos veces de ancho al invertir.
+  const queue: { length: number; changes: number; ids: string[]; steps: Step[]; at: string }[] = [{ length: 0, changes: 0, ids: [], steps: [], at: node }]
   const settled = new Set<string>()
   while (queue.length > 0) {
     let first = 0
-    for (let i = 1; i < queue.length; i++) if (before(queue[i]!, queue[first]!)) first = i
-    const [{ length, ids, steps, at }] = queue.splice(first, 1) as [(typeof queue)[number]]
+    for (let i = 1; i < queue.length; i++) {
+      const a = queue[i]!
+      const b = queue[first]!
+      if (a.length === b.length && a.changes !== b.changes ? a.changes < b.changes : before(a, b)) first = i
+    }
+    const [{ length, changes, ids, steps, at }] = queue.splice(first, 1) as [(typeof queue)[number]]
     const last = steps.at(-1)?.[0]
     const state = `${at}|${last?.id ?? ''}|${last?.arrivalGroup ?? ''}`
     if (settled.has(state)) continue
@@ -354,7 +359,8 @@ function excursion(graph: Graph, node: string, previous: Edge, edgeOk: (edge: Ed
       const next = edge.a === at ? edge.b : edge.a
       // Solo por los nodos que admite quien la pide: el rodeo de un cierre no toca su línea tampoco para invertir la marcha.
       if (!nodeOk(next)) continue
-      queue.push({ length: length + edge.length_km, ids: [...ids, edge.id], steps: [...steps, [arrival(graph, at, last ?? previous, edge), next]], at: next })
+      const nextChanges = changes + Number(graph.nodes.get(next)?.kind === 'cambiador')
+      queue.push({ length: length + edge.length_km, changes: nextChanges, ids: [...ids, edge.id], steps: [...steps, [arrival(graph, at, last ?? previous, edge), next]], at: next })
     }
   }
   return null

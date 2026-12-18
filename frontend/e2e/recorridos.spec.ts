@@ -327,11 +327,14 @@ test.describe('Comparador de recorridos: la vista', () => {
     for (const [de, a] of [['sevilla-santa-justa', 'malaga-maria-zambrano'], ['malaga-maria-zambrano', 'sevilla-santa-justa']]) {
       await page.goto('/recorridos/' + de + '/' + a)
       const rutas = page.getByTestId('recorrido')
-      await expect(rutas).toHaveCount(2)
+      await expect(rutas).toHaveCount(3)
       await expect(rutas.first()).toContainText('219,7 km')
       await expect(rutas.first().getByTestId('recorrido-inversion')).toHaveCount(0)
-      await expect(rutas.last().locator('.recorrido-titulo')).toHaveText('Por Córdoba')
-      await expect(rutas.last()).toContainText('295,8 km')
+      await expect(rutas.nth(1).locator('.recorrido-titulo')).toHaveText('Por Córdoba')
+      await expect(rutas.nth(1)).toContainText('295,8 km')
+      await expect(rutas.nth(1).getByTestId('recorrido-inversion')).toHaveText('Invierte la marcha en Córdoba.')
+      await expect(rutas.last()).toContainText('311,0 km')
+      await expect(rutas.last().locator('.recorrido-titulo')).toHaveText(de === 'sevilla-santa-justa' ? 'Por Córdoba y Bobadilla' : 'Por Bobadilla y Córdoba')
       await expect(rutas.last().getByTestId('recorrido-inversion')).toHaveText('Invierte la marcha en Córdoba.')
     }
     // donde no hace falta invertirla, la frase no sale

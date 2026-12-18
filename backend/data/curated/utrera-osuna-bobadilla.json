@@ -283,7 +283,19 @@
         "lon": -4.7210205,
         "lat": 37.0624795
       },
-      "description": "En el km 50,4 se reúnen el acceso a los andenes y la vía directa. Hacia el sur se puede seguir a Bobadilla o a Las Maravillas."
+      "description": "En el km 50,4 se reúnen el acceso a los andenes y la vía directa. El cambiador se encuentra al norte de la aguja."
+    },
+    {
+      "id": "aguja-las-maravillas",
+      "name": "Aguja de Las Maravillas",
+      "kind": "bifurcacion",
+      "rank": "secundario",
+      "source_id": "osm-relation-20962536",
+      "position": {
+        "lon": -4.7206954,
+        "lat": 37.06148
+      },
+      "description": "Al salir hacia el sur se separan el acceso a Bobadilla y la vía que gira al este hacia la bifurcación de Las Maravillas."
     },
     {
       "id": "bobadilla",
