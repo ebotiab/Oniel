@@ -1,0 +1,253 @@
+{
+  "commit": "4e017762c82ac1403ef9046cd5b324ff6366a34d",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-18T22:26:20+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-18T21:26:45.988Z",
+    "fin": "2026-12-18T21:28:37.930Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1305,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/asuncion-aranguren",
+        "identificador": "esquema",
+        "t": 2308,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/nodo/mataporquera",
+        "identificador": "nodo-lineas",
+        "t": 2415,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/asuncion-aranguren:la-asuncion-universidad:san-feliz",
+        "identificador": "lista-servicios",
+        "t": 8494,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/asuncion-aranguren:cillamayor:mataporquera",
+        "identificador": "lista-servicios",
+        "t": 4921,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/asuncion-aranguren:la-calzada-balmaseda:balmaseda",
+        "identificador": "lista-servicios",
+        "t": 5308,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/asuncion-aranguren:ibarra:colegio-zalla",
+        "identificador": "lista-servicios",
+        "t": 5204,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/asuncion-aranguren:aranguren-apeadero:aranguren",
+        "identificador": "lista-servicios",
+        "t": 5430,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/nodo/cistierna",
+        "identificador": "lista-destinos",
+        "t": 6022,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/la-asuncion-universidad/bilbao-la-concordia",
+        "identificador": "recorrido",
+        "t": 1696,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/bilbao-la-concordia/la-asuncion-universidad",
+        "identificador": "recorrido",
+        "t": 1849,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/la-asuncion-universidad/aranguren",
+        "identificador": "recorrido",
+        "t": 1968,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/la-asuncion-universidad/mataporquera",
+        "identificador": "recorrido",
+        "t": 1469,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/mataporquera/bilbao-la-concordia",
+        "identificador": "recorrido",
+        "t": 1758,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/asuncion-aranguren:cillamayor:mataporquera/cierre/2026-12-25/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 6146,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "oniel.vercel.app net::ERR_ABORTED": 7,
+      "tiles.openfreemap.org net::ERR_ABORTED": 8,
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 8
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 115
+  },
+  "movil": {
+    "inicio": "2026-12-18T21:28:38.047Z",
+    "fin": "2026-12-18T21:30:15.727Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1555,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/asuncion-aranguren",
+        "identificador": "esquema",
+        "t": 2265,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/nodo/mataporquera",
+        "identificador": "nodo-lineas",
+        "t": 1697,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/asuncion-aranguren:la-asuncion-universidad:san-feliz",
+        "identificador": "lista-servicios",
+        "t": 5702,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/asuncion-aranguren:cillamayor:mataporquera",
+        "identificador": "lista-servicios",
+        "t": 5593,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/asuncion-aranguren:la-calzada-balmaseda:balmaseda",
+        "identificador": "lista-servicios",
+        "t": 4323,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/asuncion-aranguren:ibarra:colegio-zalla",
+        "identificador": "lista-servicios",
+        "t": 4903,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/asuncion-aranguren:aranguren-apeadero:aranguren",
+        "identificador": "lista-servicios",
+        "t": 4504,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/nodo/cistierna",
+        "identificador": "lista-destinos",
+        "t": 6457,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/la-asuncion-universidad/bilbao-la-concordia",
+        "identificador": "recorrido",
+        "t": 1714,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/bilbao-la-concordia/la-asuncion-universidad",
+        "identificador": "recorrido",
+        "t": 1284,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/la-asuncion-universidad/aranguren",
+        "identificador": "recorrido",
+        "t": 1415,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/la-asuncion-universidad/mataporquera",
+        "identificador": "recorrido",
+        "t": 1829,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/mataporquera/bilbao-la-concordia",
+        "identificador": "recorrido",
+        "t": 858,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/asuncion-aranguren:cillamayor:mataporquera/cierre/2026-12-25/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 6722,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 5,
+      "tiles.openfreemap.org net::ERR_ABORTED": 10,
+      "oniel.vercel.app net::ERR_ABORTED": 1
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 102
+  }
+}
