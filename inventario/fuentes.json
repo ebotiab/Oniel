@@ -3761,5 +3761,29 @@
     "sha256_descarga": "715ea53840303313e768f5b77382d37f5688a5ad7d414d225a27e858238d3855",
     "sha256": "8f62c9890b8ce56b6cf7330e3563c55b4dd6c124212fe228e9c6ada2d609c30b",
     "archivo": "originales/osm-144-aviles_2026-12-17.json.gz"
+  },
+  "osm-800-astorga": {
+    "autor": "© OpenStreetMap contributors",
+    "licencia": "ODbL 1.0",
+    "condiciones": "https://www.openstreetmap.org/copyright",
+    "ficha": "https://www.openstreetmap.org/relation/1878688/history",
+    "uso": "Comprobación de la vía única entre Quintana-Raneros y Ponferrada por Astorga y el lazo de Brañuelas en la línea 800. Se conservan las vías y los nodos sin los datos de las cuentas colaboradoras.",
+    "origen": "https://api.openstreetmap.org/api/0.6/relation/1878688/full.json",
+    "consulta": "2026-12-17T22:53:17+01:00",
+    "sha256_descarga": "0d44460cc810d05ba85a7a6e013163d23efd8f3fa435533094a724c728d5740c",
+    "sha256": "2d21acf3edcbe365bd15a1bd28346088dece219581769a9143ec6c82bffa7617",
+    "archivo": "originales/osm-800-astorga_2026-12-17.json.gz"
+  },
+  "osm-800-astorga-vuelta": {
+    "autor": "© OpenStreetMap contributors",
+    "licencia": "ODbL 1.0",
+    "condiciones": "https://www.openstreetmap.org/copyright",
+    "ficha": "https://www.openstreetmap.org/relation/11178672/history",
+    "uso": "Comprobación de la vía única entre Quintana-Raneros y Ponferrada por Astorga y el lazo de Brañuelas en la línea 800. Se conservan las vías y los nodos sin los datos de las cuentas colaboradoras.",
+    "origen": "https://api.openstreetmap.org/api/0.6/relation/11178672/full.json",
+    "consulta": "2026-12-17T22:53:17+01:00",
+    "sha256_descarga": "f36408312e56aa3b17c9d3c930a0907a3847f1bc2ec156a5554441819f6839ac",
+    "sha256": "55b66176b428eddffc35f326e4df595e721cbd53f4f59b5f50d215e0be8f0c7f",
+    "archivo": "originales/osm-800-astorga-vuelta_2026-12-17.json.gz"
   }
 }

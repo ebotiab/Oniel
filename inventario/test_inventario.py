@@ -451,6 +451,18 @@ class Infraestructura(unittest.TestCase):
         self.assertEqual(sum(i.length for i in parts), 3780)
         self.assertTrue(any(i.a == "aguja-184" and i.b == "B1507" for i in parts))
 
+    def test_la_800_de_quintana_raneros_a_ponferrada_pasa_por_astorga_y_folgoso(self):
+        steps = self.axes["800"].steps
+        tramo = [
+            s.part for s in steps if s.part.section.key in ("068000050", "068000060", "068000070")
+        ]
+        self.assertEqual(
+            [(v.a, v.b) for v in tramo],
+            [("20002", "20100"), ("20100", "20105"), ("20105", "20200")],
+        )
+        self.assertEqual([v.length for v in tramo], [41825, 32244, 44396])
+        self.assertEqual(sum(v.length for v in tramo), 118465)
+
     def test_la_144_empieza_en_villabona_y_termina_en_aviles(self):
         steps = self.axes["144"].steps
         self.assertEqual([s.part.section.key for s in steps], ["061440010", "061440020"])

@@ -1,0 +1,45 @@
+{
+  "fecha": "2026-12-17",
+  "consulta": "Paneles públicos de Adif del 17 de diciembre. Se citan los horarios que permiten distinguir esta salida de las demás en las estaciones de la línea 800.",
+  "adif": "12606",
+  "salidas": [
+    {
+      "parada": "20200",
+      "hora": "17:42",
+      "fuente": "https://www.adif.es/w/20200-ponferrada?pageFromPlid=335&tipoBusqueda=proximasSalidas"
+    },
+    {
+      "parada": "20111",
+      "hora": "18:01",
+      "fuente": "https://www.adif.es/w/20111-bembibre?pageFromPlid=335&tipoBusqueda=proximasSalidas"
+    },
+    {
+      "parada": "20104",
+      "hora": "18:41",
+      "fuente": "https://www.adif.es/w/20104-branuelas?pageFromPlid=335&tipoBusqueda=proximasSalidas"
+    },
+    {
+      "parada": "20100",
+      "hora": "19:07",
+      "fuente": "https://www.adif.es/w/20100-astorga?pageFromPlid=335&tipoBusqueda=proximasSalidas"
+    },
+    {
+      "parada": "20005",
+      "hora": "19:18",
+      "fuente": "https://www.adif.es/w/20005-veguellina?pageFromPlid=335&tipoBusqueda=proximasSalidas"
+    }
+  ],
+  "servicio_del_gtfs": "1260412026-12-16",
+  "numero_de_renfe": "12604",
+  "fuentes_de_posiciones": [
+    "posiciones-2026-12-17_182119",
+    "posiciones-2026-12-17_182143",
+    "posiciones-2026-12-17_182943",
+    "posiciones-2026-12-17_183119",
+    "posiciones-2026-12-17_184807",
+    "posiciones-2026-12-17_193403",
+    "posiciones-2026-12-17_193627"
+  ],
+  "criterio": "Las cinco salidas coinciden en hora y sentido con un único viaje del GTFS, confirmado por las posiciones de Renfe. Se conserva el número de Renfe y se cuenta una sola circulación. La comparación solo acredita esta fecha.",
+  "sha256_gtfs": "7deeab21910fdd003def6161705eae845727f3648d5777777510d1c5f2f67346"
+}
