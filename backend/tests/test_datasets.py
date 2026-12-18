@@ -405,6 +405,7 @@ async def test_a_new_file_keeps_the_previous_dataset(
     passes += 76 + 348  # de la bifurcación Utrera a Bobadilla por Osuna
     passes += 35 + 121  # de Bobadilla a Málaga por El Chorro
     passes += 8 * 51  # de Ferrol a Ribadeo
+    passes += 4 * (35 + 9 + 9)  # de Ribadeo a Oviedo por Trubia
     # los tres enlaces de #260: Soto de Cerrato, Aljucén a La Garrovilla y el túnel de Madrid
     passes += 6 + 128 + (555 + 387)
     passes += 1427 + 342  # Vitoria–Irún
@@ -436,7 +437,16 @@ async def test_a_new_file_keeps_the_previous_dataset(
     # Los veinte viajes de Ferrol repiten el acceso hasta Betanzos-Infesta.
     assert (
         await _count(conn, "later_segment_passes", FEED_DATASET_ID)
-        == 244 + 4 * 2 + 17 + 17 * 2 + 14 + 14 * 2 + 30 + 3 * 3 + 20
+        == 244
+        + 4 * 2
+        + 17
+        + 17 * 2
+        + 14
+        + 14 * 2
+        + 30
+        + 3 * 3
+        + 20
+        + 4  # la segunda pasada en Trubia
     )
     assert await _count(conn, "service_segment_passes", FEED_DATASET_ID) == passes
     assert await _count(conn, "service_segment_passes", NEWER_ID) < passes

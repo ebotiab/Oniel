@@ -1,0 +1,1387 @@
+{
+  "line": {
+    "id": "ribadeo-pravia",
+    "name": "Línea de ancho métrico Ribadeo – Pravia",
+    "short_name": "740",
+    "sort_order": 119,
+    "zone": "cantabrico",
+    "mode": "ferrocarril",
+    "infrastructure_manager": "adif",
+    "gauge_mm": 1000,
+    "max_speed_kmh": 80,
+    "tracks": 1,
+    "reference_length_km": 122.982,
+    "status": "disponible",
+    "verification_source_id": "adif-tramos-v68",
+    "description": "Para ir de Ribadeo a Castropol el regional rodea la ría del Eo por Vegadeo. Desde Tapia recorre la costa occidental de Asturias por Navia y Luarca. Al pasar Cudillero, la línea baja al valle del Nalón.\n\nEn Pravia los regionales de Ferrol a Oviedo siguen la vía de Grado hasta Trubia.",
+    "geometry_source": {
+      "source_id": "adif-tramos-v68",
+      "parts": [
+        {
+          "adif_sections": [
+            "087400080",
+            "087400090",
+            "087400100",
+            "087400110"
+          ],
+          "source_id": "adif-tramos-v68",
+          "file": "raw/adif/tramos_2026-12-16.geojson.gz",
+          "trim": true,
+          "from": [
+            -7.0558001,
+            43.536003
+          ],
+          "to": [
+            -6.1107367,
+            43.4911457
+          ]
+        }
+      ]
+    },
+    "pk_origin_km": 146.3
+  },
+  "operators": [
+    {
+      "id": "adif",
+      "name": "Adif / Adif Alta Velocidad",
+      "role": "administrador_infraestructura",
+      "source_id": "adif-mapa-red"
+    },
+    {
+      "id": "renfe",
+      "name": "Renfe Viajeros",
+      "role": "operador",
+      "source_id": "renfe-gtfs-av-ld-md"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "ribadeo",
+      "name": "Ribadeo",
+      "kind": "estacion",
+      "position": {
+        "lon": -7.05590277723372,
+        "lat": 43.5359916663108
+      },
+      "shared": true,
+      "anchor_geometry": true
+    },
+    {
+      "id": "vegadeo-pueblo",
+      "name": "Vegadeo Pueblo",
+      "kind": "estacion",
+      "adif_code": "05197",
+      "source_id": "adif-dependencias-ribadeo-oviedo",
+      "position": {
+        "lon": -7.05030000001893,
+        "lat": 43.4730416663679
+      },
+      "description": "Para pasar de Ribadeo a Castropol el tren rodea la ría del Eo por Vegadeo."
+    },
+    {
+      "id": "vilavedelle",
+      "name": "Vilavedelle",
+      "kind": "estacion",
+      "adif_code": "05199",
+      "source_id": "adif-dependencias-ribadeo-oviedo",
+      "position": {
+        "lon": -7.03596388914377,
+        "lat": 43.4912694438772
+      }
+    },
+    {
+      "id": "castropol",
+      "name": "Castropol",
+      "kind": "estacion",
+      "adif_code": "05299",
+      "source_id": "osm-relation-2063423",
+      "position": {
+        "lon": -7.0139122,
+        "lat": 43.5087149
+      },
+      "description": "Esta es la primera de las dos paradas de Castropol en dirección a Tapia. La siguiente es Las Campas de Castropol."
+    },
+    {
+      "id": "las-campas-de-castropol",
+      "name": "Las Campas de Castropol",
+      "kind": "estacion",
+      "adif_code": "05297",
+      "source_id": "adif-dependencias-ribadeo-oviedo",
+      "position": {
+        "lon": -6.97706388841943,
+        "lat": 43.5204194450977
+      }
+    },
+    {
+      "id": "tol",
+      "name": "Tol",
+      "kind": "estacion",
+      "adif_code": "05295",
+      "source_id": "adif-dependencias-ribadeo-oviedo",
+      "position": {
+        "lon": -6.95203055477847,
+        "lat": 43.5271749998352
+      }
+    },
+    {
+      "id": "tapia",
+      "name": "Tapia",
+      "kind": "estacion",
+      "adif_code": "05293",
+      "source_id": "adif-dependencias-ribadeo-oviedo",
+      "position": {
+        "lon": -6.90934444460056,
+        "lat": 43.5349138889393
+      }
+    },
+    {
+      "id": "la-caridad",
+      "name": "La Caridad",
+      "kind": "estacion",
+      "adif_code": "05291",
+      "source_id": "adif-dependencias-ribadeo-oviedo",
+      "position": {
+        "lon": -6.82747500026731,
+        "lat": 43.5471333327126
+      }
+    },
+    {
+      "id": "cartavio",
+      "name": "Cartavio",
+      "kind": "estacion",
+      "adif_code": "05289",
+      "source_id": "adif-dependencias-ribadeo-oviedo",
+      "position": {
+        "lon": -6.7896666659816,
+        "lat": 43.5507527778979
+      }
+    },
+    {
+      "id": "loza",
+      "name": "Loza",
+      "kind": "estacion",
+      "adif_code": "05287",
+      "source_id": "adif-dependencias-ribadeo-oviedo",
+      "position": {
+        "lon": -6.77154999970207,
+        "lat": 43.5512555554035
+      }
+    },
+    {
+      "id": "medal",
+      "name": "Medal",
+      "kind": "estacion",
+      "adif_code": "05285",
+      "source_id": "adif-dependencias-ribadeo-oviedo",
+      "position": {
+        "lon": -6.75292777813653,
+        "lat": 43.5456194451623
+      }
+    },
+    {
+      "id": "navia",
+      "name": "Navia",
+      "kind": "estacion",
+      "adif_code": "05283",
+      "source_id": "adif-dependencias-ribadeo-oviedo",
+      "position": {
+        "lon": -6.72003055619251,
+        "lat": 43.5364138891426
+      }
+    },
+    {
+      "id": "pinera-villaoril",
+      "name": "Piñera-Villaoril",
+      "kind": "estacion",
+      "adif_code": "05281",
+      "source_id": "adif-dependencias-ribadeo-oviedo",
+      "position": {
+        "lon": -6.68526666742134,
+        "lat": 43.5355861110024
+      }
+    },
+    {
+      "id": "villapedre",
+      "name": "Villapedre",
+      "kind": "estacion",
+      "adif_code": "05279",
+      "source_id": "adif-dependencias-ribadeo-oviedo",
+      "position": {
+        "lon": -6.64550000050529,
+        "lat": 43.5466333334162
+      }
+    },
+    {
+      "id": "otur",
+      "name": "Otur",
+      "kind": "estacion",
+      "adif_code": "05277",
+      "source_id": "adif-dependencias-ribadeo-oviedo",
+      "position": {
+        "lon": -6.59334166663463,
+        "lat": 43.5406166664712
+      }
+    },
+    {
+      "id": "luarca",
+      "name": "Luarca",
+      "kind": "estacion",
+      "adif_code": "05275",
+      "source_id": "adif-dependencias-ribadeo-oviedo",
+      "position": {
+        "lon": -6.53644722239742,
+        "lat": 43.5379027778678
+      }
+    },
+    {
+      "id": "barcia",
+      "name": "Barcia",
+      "kind": "estacion",
+      "adif_code": "05273",
+      "source_id": "adif-dependencias-ribadeo-oviedo",
+      "position": {
+        "lon": -6.5081527776225,
+        "lat": 43.5467861110194
+      }
+    },
+    {
+      "id": "canero",
+      "name": "Canero",
+      "kind": "estacion",
+      "adif_code": "05271",
+      "source_id": "adif-dependencias-ribadeo-oviedo",
+      "position": {
+        "lon": -6.44601111106293,
+        "lat": 43.541772222361
+      }
+    },
+    {
+      "id": "san-cristobal",
+      "name": "San Cristóbal",
+      "kind": "estacion",
+      "adif_code": "05269",
+      "source_id": "adif-dependencias-ribadeo-oviedo",
+      "position": {
+        "lon": -6.41511666709883,
+        "lat": 43.5472194443602
+      }
+    },
+    {
+      "id": "cadavedo",
+      "name": "Cadavedo",
+      "kind": "estacion",
+      "adif_code": "05267",
+      "source_id": "adif-dependencias-ribadeo-oviedo",
+      "position": {
+        "lon": -6.39167222202455,
+        "lat": 43.542822222009
+      }
+    },
+    {
+      "id": "tablizo",
+      "name": "Tablizo",
+      "kind": "estacion",
+      "adif_code": "05265",
+      "source_id": "adif-dependencias-ribadeo-oviedo",
+      "position": {
+        "lon": -6.35153055543637,
+        "lat": 43.5481333332801
+      }
+    },
+    {
+      "id": "ballota",
+      "name": "Ballota",
+      "kind": "estacion",
+      "adif_code": "05263",
+      "source_id": "adif-dependencias-ribadeo-oviedo",
+      "position": {
+        "lon": -6.3292583327465,
+        "lat": 43.55004722179
+      }
+    },
+    {
+      "id": "santa-marina",
+      "name": "Santa Marina",
+      "kind": "estacion",
+      "adif_code": "05261",
+      "source_id": "adif-dependencias-ribadeo-oviedo",
+      "position": {
+        "lon": -6.30517222205163,
+        "lat": 43.5526333332915
+      }
+    },
+    {
+      "id": "novellana",
+      "name": "Novellana",
+      "kind": "estacion",
+      "adif_code": "05259",
+      "source_id": "adif-dependencias-ribadeo-oviedo",
+      "position": {
+        "lon": -6.2895138883472,
+        "lat": 43.557649999438
+      }
+    },
+    {
+      "id": "valdredo",
+      "name": "Valdredo",
+      "kind": "estacion",
+      "adif_code": "05257",
+      "source_id": "adif-dependencias-ribadeo-oviedo",
+      "position": {
+        "lon": -6.26316111174341,
+        "lat": 43.566419444213
+      }
+    },
+    {
+      "id": "soto-de-luina",
+      "name": "Soto de Luiña",
+      "kind": "estacion",
+      "adif_code": "05255",
+      "source_id": "adif-dependencias-ribadeo-oviedo",
+      "position": {
+        "lon": -6.23456666691267,
+        "lat": 43.5594888889174
+      }
+    },
+    {
+      "id": "san-cosme",
+      "name": "San Cosme",
+      "kind": "estacion",
+      "adif_code": "05253",
+      "source_id": "adif-dependencias-ribadeo-oviedo",
+      "position": {
+        "lon": -6.24819722316019,
+        "lat": 43.544022221595
+      }
+    },
+    {
+      "id": "san-martin-de-luina",
+      "name": "San Martín de Luiña",
+      "kind": "estacion",
+      "adif_code": "05251",
+      "source_id": "adif-dependencias-ribadeo-oviedo",
+      "position": {
+        "lon": -6.22856666626266,
+        "lat": 43.5444972223363
+      }
+    },
+    {
+      "id": "la-magdalena",
+      "name": "La Magdalena",
+      "kind": "estacion",
+      "adif_code": "05249",
+      "source_id": "adif-dependencias-ribadeo-oviedo",
+      "position": {
+        "lon": -6.18497777722501,
+        "lat": 43.559172221483
+      }
+    },
+    {
+      "id": "villademar",
+      "name": "Villademar",
+      "kind": "estacion",
+      "adif_code": "05247",
+      "source_id": "adif-dependencias-ribadeo-oviedo",
+      "position": {
+        "lon": -6.15547222232277,
+        "lat": 43.5570111112288
+      }
+    },
+    {
+      "id": "cudillero",
+      "name": "Cudillero",
+      "kind": "estacion",
+      "adif_code": "05245",
+      "source_id": "adif-dependencias-ribadeo-oviedo",
+      "position": {
+        "lon": -6.15219722260931,
+        "lat": 43.5509944445911
+      },
+      "description": "Aquí empieza el tramo electrificado hacia Pravia. La línea de Luarca y Ribadeo no tiene catenaria."
+    },
+    {
+      "id": "el-pito-pinera",
+      "name": "El Pito Piñera",
+      "kind": "estacion",
+      "adif_code": "05244",
+      "source_id": "adif-dependencias-ribadeo-oviedo",
+      "position": {
+        "lon": -6.14338055507245,
+        "lat": 43.546849999881
+      }
+    },
+    {
+      "id": "muros-del-nalon",
+      "name": "Muros del Nalón",
+      "kind": "estacion",
+      "adif_code": "05243",
+      "source_id": "adif-dependencias-ribadeo-oviedo",
+      "position": {
+        "lon": -6.11088333288794,
+        "lat": 43.5431277776493
+      }
+    },
+    {
+      "id": "los-cabos",
+      "name": "Los Cabos",
+      "kind": "estacion",
+      "adif_code": "05241",
+      "source_id": "adif-dependencias-ribadeo-oviedo",
+      "position": {
+        "lon": -6.09728333325588,
+        "lat": 43.512280555487
+      }
+    },
+    {
+      "id": "santianes",
+      "name": "Santianes",
+      "kind": "estacion",
+      "adif_code": "05239",
+      "source_id": "adif-dependencias-ribadeo-oviedo",
+      "position": {
+        "lon": -6.09190555520814,
+        "lat": 43.5036666669528
+      }
+    },
+    {
+      "id": "pravia",
+      "name": "Pravia",
+      "kind": "estacion",
+      "adif_code": "05325",
+      "source_id": "adif-dependencias-ribadeo-oviedo",
+      "position": {
+        "lon": -6.11026111125478,
+        "lat": 43.4908861111454
+      },
+      "description": "El regional que llega de Ribadeo gira hacia el valle del Nalón para continuar a Grado y Trubia."
+    }
+  ],
+  "connections": [],
+  "attribute_sections": [
+    {
+      "attribute": "tracks",
+      "from_node": "ribadeo",
+      "to_node": "pravia",
+      "value": 1,
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-18",
+      "note": "Vía única en los tramos de Adif 087400080, 087400090, 087400100, 087400110."
+    },
+    {
+      "attribute": "gauge",
+      "from_node": "ribadeo",
+      "to_node": "pravia",
+      "value": "metrico",
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-18",
+      "note": "Ancho métrico en los tramos de Adif 087400080, 087400090, 087400100, 087400110."
+    },
+    {
+      "attribute": "proteccion_tren",
+      "from_node": "ribadeo",
+      "to_node": "pravia",
+      "value": "asfa",
+      "source_id": "osm-relation-2063423",
+      "checked_on": "2026-12-18",
+      "note": "Las vías recorridas desde Ribadeo hasta Oviedo llevan la etiqueta railway:asfa=yes. No se atribuye versión al sistema."
+    },
+    {
+      "attribute": "electrification",
+      "from_node": "ribadeo",
+      "to_node": "cudillero",
+      "value": "Sin electrificar",
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-18",
+      "note": "Sin electrificar hasta Cudillero en los tramos 087400080, 087400090 y 087400100."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "ribadeo",
+      "to_node": "cudillero",
+      "value": "bt",
+      "source_id": "adif-seguridad-ribadeo-cudillero",
+      "checked_on": "2026-12-18",
+      "note": "Adif documenta en 2025 el bloqueo telefónico y adjudica su sustitución."
+    },
+    {
+      "attribute": "mando",
+      "from_node": "ribadeo",
+      "to_node": "cudillero",
+      "value": "sin_ctc",
+      "source_id": "adif-seguridad-ribadeo-cudillero",
+      "checked_on": "2026-12-18",
+      "note": "La incorporación al mando centralizado de El Berrón está prevista con el nuevo bloqueo."
+    },
+    {
+      "attribute": "electrification",
+      "from_node": "cudillero",
+      "to_node": "pravia",
+      "value": "1,5 kV CC",
+      "source_id": "osm-relation-2063423",
+      "checked_on": "2026-12-18",
+      "note": "El tramo figura electrificado en Adif. En las vías de la relación 2063423 constan la catenaria, los 1.500 V y la corriente continua."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "ribadeo",
+      "to_node": "vegadeo-pueblo",
+      "value": 80,
+      "source_id": "osm-relation-2063423",
+      "checked_on": "2026-12-18",
+      "note": "Máxima de 80 km/h entre las vías con límite indicado en cada tramo de la relación 2063423."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "vegadeo-pueblo",
+      "to_node": "cadavedo",
+      "value": 70,
+      "source_id": "osm-relation-2063423",
+      "checked_on": "2026-12-18",
+      "note": "Máxima de 70 km/h entre las vías con límite indicado en cada tramo de la relación 2063423."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "cadavedo",
+      "to_node": "el-pito-pinera",
+      "value": 60,
+      "source_id": "osm-relation-2063423",
+      "checked_on": "2026-12-18",
+      "note": "Máxima de 60 km/h entre las vías con límite indicado en cada tramo de la relación 2063423."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "el-pito-pinera",
+      "to_node": "pravia",
+      "value": 70,
+      "source_id": "osm-relation-2063423",
+      "checked_on": "2026-12-18",
+      "note": "Máxima de 70 km/h entre las vías con límite indicado en cada tramo de la relación 2063423."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "cudillero",
+      "to_node": "pravia",
+      "value": "sin_dato_publicado",
+      "source_id": "adif-mapa-7-ancho-metrico",
+      "checked_on": "2026-12-18",
+      "note": "La versión de texto del mapa 7 de Adif no permite distinguir el color del tramo. Se deja sin determinar hasta contrastarlo."
+    },
+    {
+      "attribute": "mando",
+      "from_node": "cudillero",
+      "to_node": "pravia",
+      "value": "sin_dato_publicado",
+      "source_id": "adif-mapa-7-ancho-metrico",
+      "checked_on": "2026-12-18",
+      "note": "La versión de texto del mapa 7 de Adif no permite distinguir el color del tramo. Se deja sin determinar hasta contrastarlo."
+    }
+  ],
+  "corridor_filter": {
+    "description": "Los regionales de Ferrol a Oviedo y de Oviedo a Ferrol. En la estación de Trubia invierten la marcha.",
+    "min_node_stops": 2
+  },
+  "stop_mappings": {
+    "05193": {
+      "node": "ribadeo"
+    },
+    "05197": {
+      "node": "vegadeo-pueblo"
+    },
+    "05199": {
+      "node": "vilavedelle"
+    },
+    "05299": {
+      "node": "castropol"
+    },
+    "05297": {
+      "node": "las-campas-de-castropol"
+    },
+    "05295": {
+      "node": "tol"
+    },
+    "05293": {
+      "node": "tapia"
+    },
+    "05291": {
+      "node": "la-caridad"
+    },
+    "05289": {
+      "node": "cartavio"
+    },
+    "05287": {
+      "node": "loza"
+    },
+    "05285": {
+      "node": "medal"
+    },
+    "05283": {
+      "node": "navia"
+    },
+    "05281": {
+      "node": "pinera-villaoril"
+    },
+    "05279": {
+      "node": "villapedre"
+    },
+    "05277": {
+      "node": "otur"
+    },
+    "05275": {
+      "node": "luarca"
+    },
+    "05273": {
+      "node": "barcia"
+    },
+    "05271": {
+      "node": "canero"
+    },
+    "05269": {
+      "node": "san-cristobal"
+    },
+    "05267": {
+      "node": "cadavedo"
+    },
+    "05265": {
+      "node": "tablizo"
+    },
+    "05263": {
+      "node": "ballota"
+    },
+    "05261": {
+      "node": "santa-marina"
+    },
+    "05259": {
+      "node": "novellana"
+    },
+    "05257": {
+      "node": "valdredo"
+    },
+    "05255": {
+      "node": "soto-de-luina"
+    },
+    "05253": {
+      "node": "san-cosme"
+    },
+    "05251": {
+      "node": "san-martin-de-luina"
+    },
+    "05249": {
+      "node": "la-magdalena"
+    },
+    "05247": {
+      "node": "villademar"
+    },
+    "05245": {
+      "node": "cudillero"
+    },
+    "05244": {
+      "node": "el-pito-pinera"
+    },
+    "05243": {
+      "node": "muros-del-nalon"
+    },
+    "05241": {
+      "node": "los-cabos"
+    },
+    "05239": {
+      "node": "santianes"
+    },
+    "05325": {
+      "node": "pravia"
+    },
+    "21010": {
+      "exits": [
+        "ribadeo"
+      ],
+      "via": [
+        {
+          "line": "ferrol-ribadeo",
+          "node": "ribadeo"
+        }
+      ]
+    },
+    "05102": {
+      "exits": [
+        "ribadeo"
+      ],
+      "via": [
+        {
+          "line": "ferrol-ribadeo",
+          "node": "ribadeo"
+        }
+      ]
+    },
+    "05104": {
+      "exits": [
+        "ribadeo"
+      ],
+      "via": [
+        {
+          "line": "ferrol-ribadeo",
+          "node": "ribadeo"
+        }
+      ]
+    },
+    "05103": {
+      "exits": [
+        "ribadeo"
+      ],
+      "via": [
+        {
+          "line": "ferrol-ribadeo",
+          "node": "ribadeo"
+        }
+      ]
+    },
+    "05108": {
+      "exits": [
+        "ribadeo"
+      ],
+      "via": [
+        {
+          "line": "ferrol-ribadeo",
+          "node": "ribadeo"
+        }
+      ]
+    },
+    "05105": {
+      "exits": [
+        "ribadeo"
+      ],
+      "via": [
+        {
+          "line": "ferrol-ribadeo",
+          "node": "ribadeo"
+        }
+      ]
+    },
+    "05106": {
+      "exits": [
+        "ribadeo"
+      ],
+      "via": [
+        {
+          "line": "ferrol-ribadeo",
+          "node": "ribadeo"
+        }
+      ]
+    },
+    "05107": {
+      "exits": [
+        "ribadeo"
+      ],
+      "via": [
+        {
+          "line": "ferrol-ribadeo",
+          "node": "ribadeo"
+        }
+      ]
+    },
+    "05109": {
+      "exits": [
+        "ribadeo"
+      ],
+      "via": [
+        {
+          "line": "ferrol-ribadeo",
+          "node": "ribadeo"
+        }
+      ]
+    },
+    "05111": {
+      "exits": [
+        "ribadeo"
+      ],
+      "via": [
+        {
+          "line": "ferrol-ribadeo",
+          "node": "ribadeo"
+        }
+      ]
+    },
+    "05113": {
+      "exits": [
+        "ribadeo"
+      ],
+      "via": [
+        {
+          "line": "ferrol-ribadeo",
+          "node": "ribadeo"
+        }
+      ]
+    },
+    "05115": {
+      "exits": [
+        "ribadeo"
+      ],
+      "via": [
+        {
+          "line": "ferrol-ribadeo",
+          "node": "ribadeo"
+        }
+      ]
+    },
+    "05117": {
+      "exits": [
+        "ribadeo"
+      ],
+      "via": [
+        {
+          "line": "ferrol-ribadeo",
+          "node": "ribadeo"
+        }
+      ]
+    },
+    "05119": {
+      "exits": [
+        "ribadeo"
+      ],
+      "via": [
+        {
+          "line": "ferrol-ribadeo",
+          "node": "ribadeo"
+        }
+      ]
+    },
+    "05121": {
+      "exits": [
+        "ribadeo"
+      ],
+      "via": [
+        {
+          "line": "ferrol-ribadeo",
+          "node": "ribadeo"
+        }
+      ]
+    },
+    "05123": {
+      "exits": [
+        "ribadeo"
+      ],
+      "via": [
+        {
+          "line": "ferrol-ribadeo",
+          "node": "ribadeo"
+        }
+      ]
+    },
+    "05125": {
+      "exits": [
+        "ribadeo"
+      ],
+      "via": [
+        {
+          "line": "ferrol-ribadeo",
+          "node": "ribadeo"
+        }
+      ]
+    },
+    "05127": {
+      "exits": [
+        "ribadeo"
+      ],
+      "via": [
+        {
+          "line": "ferrol-ribadeo",
+          "node": "ribadeo"
+        }
+      ]
+    },
+    "05129": {
+      "exits": [
+        "ribadeo"
+      ],
+      "via": [
+        {
+          "line": "ferrol-ribadeo",
+          "node": "ribadeo"
+        }
+      ]
+    },
+    "05131": {
+      "exits": [
+        "ribadeo"
+      ],
+      "via": [
+        {
+          "line": "ferrol-ribadeo",
+          "node": "ribadeo"
+        }
+      ]
+    },
+    "05133": {
+      "exits": [
+        "ribadeo"
+      ],
+      "via": [
+        {
+          "line": "ferrol-ribadeo",
+          "node": "ribadeo"
+        }
+      ]
+    },
+    "05135": {
+      "exits": [
+        "ribadeo"
+      ],
+      "via": [
+        {
+          "line": "ferrol-ribadeo",
+          "node": "ribadeo"
+        }
+      ]
+    },
+    "05137": {
+      "exits": [
+        "ribadeo"
+      ],
+      "via": [
+        {
+          "line": "ferrol-ribadeo",
+          "node": "ribadeo"
+        }
+      ]
+    },
+    "05139": {
+      "exits": [
+        "ribadeo"
+      ],
+      "via": [
+        {
+          "line": "ferrol-ribadeo",
+          "node": "ribadeo"
+        }
+      ]
+    },
+    "05141": {
+      "exits": [
+        "ribadeo"
+      ],
+      "via": [
+        {
+          "line": "ferrol-ribadeo",
+          "node": "ribadeo"
+        }
+      ]
+    },
+    "05143": {
+      "exits": [
+        "ribadeo"
+      ],
+      "via": [
+        {
+          "line": "ferrol-ribadeo",
+          "node": "ribadeo"
+        }
+      ]
+    },
+    "05145": {
+      "exits": [
+        "ribadeo"
+      ],
+      "via": [
+        {
+          "line": "ferrol-ribadeo",
+          "node": "ribadeo"
+        }
+      ]
+    },
+    "05147": {
+      "exits": [
+        "ribadeo"
+      ],
+      "via": [
+        {
+          "line": "ferrol-ribadeo",
+          "node": "ribadeo"
+        }
+      ]
+    },
+    "05149": {
+      "exits": [
+        "ribadeo"
+      ],
+      "via": [
+        {
+          "line": "ferrol-ribadeo",
+          "node": "ribadeo"
+        }
+      ]
+    },
+    "05151": {
+      "exits": [
+        "ribadeo"
+      ],
+      "via": [
+        {
+          "line": "ferrol-ribadeo",
+          "node": "ribadeo"
+        }
+      ]
+    },
+    "05153": {
+      "exits": [
+        "ribadeo"
+      ],
+      "via": [
+        {
+          "line": "ferrol-ribadeo",
+          "node": "ribadeo"
+        }
+      ]
+    },
+    "05155": {
+      "exits": [
+        "ribadeo"
+      ],
+      "via": [
+        {
+          "line": "ferrol-ribadeo",
+          "node": "ribadeo"
+        }
+      ]
+    },
+    "05156": {
+      "exits": [
+        "ribadeo"
+      ],
+      "via": [
+        {
+          "line": "ferrol-ribadeo",
+          "node": "ribadeo"
+        }
+      ]
+    },
+    "05157": {
+      "exits": [
+        "ribadeo"
+      ],
+      "via": [
+        {
+          "line": "ferrol-ribadeo",
+          "node": "ribadeo"
+        }
+      ]
+    },
+    "05159": {
+      "exits": [
+        "ribadeo"
+      ],
+      "via": [
+        {
+          "line": "ferrol-ribadeo",
+          "node": "ribadeo"
+        }
+      ]
+    },
+    "05161": {
+      "exits": [
+        "ribadeo"
+      ],
+      "via": [
+        {
+          "line": "ferrol-ribadeo",
+          "node": "ribadeo"
+        }
+      ]
+    },
+    "05163": {
+      "exits": [
+        "ribadeo"
+      ],
+      "via": [
+        {
+          "line": "ferrol-ribadeo",
+          "node": "ribadeo"
+        }
+      ]
+    },
+    "05165": {
+      "exits": [
+        "ribadeo"
+      ],
+      "via": [
+        {
+          "line": "ferrol-ribadeo",
+          "node": "ribadeo"
+        }
+      ]
+    },
+    "05167": {
+      "exits": [
+        "ribadeo"
+      ],
+      "via": [
+        {
+          "line": "ferrol-ribadeo",
+          "node": "ribadeo"
+        }
+      ]
+    },
+    "05169": {
+      "exits": [
+        "ribadeo"
+      ],
+      "via": [
+        {
+          "line": "ferrol-ribadeo",
+          "node": "ribadeo"
+        }
+      ]
+    },
+    "05171": {
+      "exits": [
+        "ribadeo"
+      ],
+      "via": [
+        {
+          "line": "ferrol-ribadeo",
+          "node": "ribadeo"
+        }
+      ]
+    },
+    "05173": {
+      "exits": [
+        "ribadeo"
+      ],
+      "via": [
+        {
+          "line": "ferrol-ribadeo",
+          "node": "ribadeo"
+        }
+      ]
+    },
+    "05175": {
+      "exits": [
+        "ribadeo"
+      ],
+      "via": [
+        {
+          "line": "ferrol-ribadeo",
+          "node": "ribadeo"
+        }
+      ]
+    },
+    "05177": {
+      "exits": [
+        "ribadeo"
+      ],
+      "via": [
+        {
+          "line": "ferrol-ribadeo",
+          "node": "ribadeo"
+        }
+      ]
+    },
+    "05179": {
+      "exits": [
+        "ribadeo"
+      ],
+      "via": [
+        {
+          "line": "ferrol-ribadeo",
+          "node": "ribadeo"
+        }
+      ]
+    },
+    "05181": {
+      "exits": [
+        "ribadeo"
+      ],
+      "via": [
+        {
+          "line": "ferrol-ribadeo",
+          "node": "ribadeo"
+        }
+      ]
+    },
+    "05183": {
+      "exits": [
+        "ribadeo"
+      ],
+      "via": [
+        {
+          "line": "ferrol-ribadeo",
+          "node": "ribadeo"
+        }
+      ]
+    },
+    "05185": {
+      "exits": [
+        "ribadeo"
+      ],
+      "via": [
+        {
+          "line": "ferrol-ribadeo",
+          "node": "ribadeo"
+        }
+      ]
+    },
+    "05187": {
+      "exits": [
+        "ribadeo"
+      ],
+      "via": [
+        {
+          "line": "ferrol-ribadeo",
+          "node": "ribadeo"
+        }
+      ]
+    },
+    "05189": {
+      "exits": [
+        "ribadeo"
+      ],
+      "via": [
+        {
+          "line": "ferrol-ribadeo",
+          "node": "ribadeo"
+        }
+      ]
+    },
+    "05191": {
+      "exits": [
+        "ribadeo"
+      ],
+      "via": [
+        {
+          "line": "ferrol-ribadeo",
+          "node": "ribadeo"
+        }
+      ]
+    },
+    "05323": {
+      "exits": [
+        "pravia"
+      ],
+      "via": [
+        {
+          "line": "pravia-trubia",
+          "node": "pravia"
+        }
+      ]
+    },
+    "05321": {
+      "exits": [
+        "pravia"
+      ],
+      "via": [
+        {
+          "line": "pravia-trubia",
+          "node": "pravia"
+        }
+      ]
+    },
+    "05320": {
+      "exits": [
+        "pravia"
+      ],
+      "via": [
+        {
+          "line": "pravia-trubia",
+          "node": "pravia"
+        }
+      ]
+    },
+    "05319": {
+      "exits": [
+        "pravia"
+      ],
+      "via": [
+        {
+          "line": "pravia-trubia",
+          "node": "pravia"
+        }
+      ]
+    },
+    "05317": {
+      "exits": [
+        "pravia"
+      ],
+      "via": [
+        {
+          "line": "pravia-trubia",
+          "node": "pravia"
+        }
+      ]
+    },
+    "05316": {
+      "exits": [
+        "pravia"
+      ],
+      "via": [
+        {
+          "line": "pravia-trubia",
+          "node": "pravia"
+        }
+      ]
+    },
+    "05315": {
+      "exits": [
+        "pravia"
+      ],
+      "via": [
+        {
+          "line": "pravia-trubia",
+          "node": "pravia"
+        }
+      ]
+    },
+    "05313": {
+      "exits": [
+        "pravia"
+      ],
+      "via": [
+        {
+          "line": "pravia-trubia",
+          "node": "pravia"
+        }
+      ]
+    },
+    "15211": {
+      "exits": [
+        "pravia"
+      ]
+    },
+    "05300": {
+      "exits": [
+        "pravia"
+      ]
+    },
+    "05301": {
+      "exits": [
+        "pravia"
+      ]
+    },
+    "05302": {
+      "exits": [
+        "pravia"
+      ]
+    },
+    "05303": {
+      "exits": [
+        "pravia"
+      ]
+    },
+    "05304": {
+      "exits": [
+        "pravia"
+      ]
+    },
+    "05306": {
+      "exits": [
+        "pravia"
+      ]
+    },
+    "05308": {
+      "exits": [
+        "pravia"
+      ]
+    },
+    "05311": {
+      "exits": [
+        "pravia"
+      ]
+    }
+  }
+}

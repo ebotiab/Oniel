@@ -1,0 +1,819 @@
+{
+  "line": {
+    "id": "oviedo-trubia",
+    "name": "Línea de ancho métrico Oviedo – Trubia",
+    "short_name": "760",
+    "sort_order": 121,
+    "zone": "cantabrico",
+    "mode": "ferrocarril",
+    "infrastructure_manager": "adif",
+    "gauge_mm": 1000,
+    "electrification": "1,5 kV CC",
+    "max_speed_kmh": 80,
+    "tracks": 1,
+    "reference_length_km": 12.109,
+    "status": "disponible",
+    "verification_source_id": "adif-tramos-v68",
+    "description": "El regional de Ferrol sale de Oviedo por Vallobín y San Claudio. Después de parar en Soto Udrión llega a Trubia. Para seguir hacia Pravia cambia de sentido en la estación y vuelve a pasar por la aguja.\n\nEl viaje de vuelta sigue el mismo camino en sentido inverso. La parada de Soto Udrión queda entre Trubia y Oviedo.",
+    "geometry_source": {
+      "source_id": "adif-tramos-v68",
+      "parts": [
+        {
+          "adif_sections": [
+            "087600005",
+            "087600015"
+          ],
+          "source_id": "adif-tramos-v68",
+          "file": "raw/adif/tramos_2026-12-16.geojson.gz",
+          "trim": true,
+          "from": [
+            -5.8554306,
+            43.3667465
+          ],
+          "to": [
+            -5.9676828,
+            43.3486295
+          ]
+        }
+      ]
+    },
+    "pk_origin_km": 0.0
+  },
+  "operators": [
+    {
+      "id": "adif",
+      "name": "Adif / Adif Alta Velocidad",
+      "role": "administrador_infraestructura",
+      "source_id": "adif-mapa-red"
+    },
+    {
+      "id": "renfe",
+      "name": "Renfe Viajeros",
+      "role": "operador",
+      "source_id": "renfe-gtfs-av-ld-md"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "oviedo",
+      "name": "Oviedo",
+      "kind": "estacion",
+      "position": {
+        "lon": -5.8548667,
+        "lat": 43.3663632
+      },
+      "shared": true,
+      "anchor_geometry": true
+    },
+    {
+      "id": "vallobin",
+      "name": "Vallobín",
+      "kind": "estacion",
+      "adif_code": "05300",
+      "source_id": "adif-dependencias-ribadeo-oviedo",
+      "position": {
+        "lon": -5.86486388798587,
+        "lat": 43.3652694438583
+      }
+    },
+    {
+      "id": "arganosa-lavapies",
+      "name": "Argañosa-Lavapiés",
+      "kind": "estacion",
+      "adif_code": "05301",
+      "source_id": "adif-dependencias-ribadeo-oviedo",
+      "position": {
+        "lon": -5.86991944488895,
+        "lat": 43.3659250003016
+      }
+    },
+    {
+      "id": "las-campas",
+      "name": "Las Campas",
+      "kind": "estacion",
+      "adif_code": "05302",
+      "source_id": "adif-dependencias-ribadeo-oviedo",
+      "position": {
+        "lon": -5.88334722162609,
+        "lat": 43.3638583328614
+      }
+    },
+    {
+      "id": "las-mazas",
+      "name": "Las Mazas",
+      "kind": "estacion",
+      "adif_code": "05303",
+      "source_id": "adif-dependencias-ribadeo-oviedo",
+      "position": {
+        "lon": -5.88889722265518,
+        "lat": 43.3603777778011
+      }
+    },
+    {
+      "id": "san-claudio",
+      "name": "San Claudio",
+      "kind": "estacion",
+      "adif_code": "05304",
+      "source_id": "adif-dependencias-ribadeo-oviedo",
+      "position": {
+        "lon": -5.91771388893514,
+        "lat": 43.3552805553812
+      }
+    },
+    {
+      "id": "san-pedro-de-nora",
+      "name": "San Pedro de Nora",
+      "kind": "estacion",
+      "adif_code": "05306",
+      "source_id": "adif-dependencias-ribadeo-oviedo",
+      "position": {
+        "lon": -5.958508333337,
+        "lat": 43.3687638885186
+      }
+    },
+    {
+      "id": "soto-udrion",
+      "name": "Soto Udrión",
+      "kind": "estacion",
+      "adif_code": "05308",
+      "source_id": "adif-dependencias-ribadeo-oviedo",
+      "position": {
+        "lon": -5.96506944499264,
+        "lat": 43.3564916673064
+      },
+      "description": "Desde Oviedo el regional para aquí antes de llegar a Trubia. Después de invertir la marcha vuelve a pasar junto al apeadero por la vía de Pravia. En sentido contrario la parada se hace después de Trubia."
+    },
+    {
+      "id": "aguja-trubia",
+      "name": "Aguja de Trubia",
+      "kind": "bifurcacion",
+      "rank": "secundario",
+      "source_id": "osm-relation-2063423",
+      "position": {
+        "lon": -5.9681277,
+        "lat": 43.3513212
+      },
+      "description": "Aquí se juntan las vías de Pravia y Oviedo. Los regionales entre Ferrol y Oviedo pasan dos veces por la aguja, antes y después de cambiar de sentido en la estación de Trubia.",
+      "details": {
+        "reversal_pairs": [
+          [
+            "oviedo-trubia:soto-udrion:aguja-trubia",
+            "pravia-trubia:santa-maria-de-grado:aguja-trubia"
+          ]
+        ],
+        "reversal_pairs_source_id": "osm-relation-2063423",
+        "reversal_pairs_checked_on": "2026-12-18",
+        "turn_reach_m": 100
+      }
+    },
+    {
+      "id": "trubia",
+      "name": "Trubia",
+      "kind": "estacion",
+      "adif_code": "05311",
+      "source_id": "adif-dependencias-ribadeo-oviedo",
+      "position": {
+        "lon": -5.96770555498771,
+        "lat": 43.348580555689
+      },
+      "description": "Los regionales entre Ferrol y Oviedo cambian de sentido en Trubia. Para seguir el viaje vuelven a pasar por la aguja de entrada."
+    }
+  ],
+  "connections": [],
+  "attribute_sections": [
+    {
+      "attribute": "tracks",
+      "from_node": "oviedo",
+      "to_node": "trubia",
+      "value": 1,
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-18",
+      "note": "Vía única en los tramos de Adif 087600005, 087600015."
+    },
+    {
+      "attribute": "gauge",
+      "from_node": "oviedo",
+      "to_node": "trubia",
+      "value": "metrico",
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-18",
+      "note": "Ancho métrico en los tramos de Adif 087600005, 087600015."
+    },
+    {
+      "attribute": "proteccion_tren",
+      "from_node": "oviedo",
+      "to_node": "trubia",
+      "value": "asfa",
+      "source_id": "osm-relation-2063423",
+      "checked_on": "2026-12-18",
+      "note": "Las vías recorridas desde Ribadeo hasta Oviedo llevan la etiqueta railway:asfa=yes. No se atribuye versión al sistema."
+    },
+    {
+      "attribute": "electrification",
+      "from_node": "oviedo",
+      "to_node": "trubia",
+      "value": "1,5 kV CC",
+      "source_id": "osm-relation-2063423",
+      "checked_on": "2026-12-18",
+      "note": "El tramo figura electrificado en Adif. En las vías de la relación 2063423 constan la catenaria, los 1.500 V y la corriente continua."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "vallobin",
+      "to_node": "soto-udrion",
+      "value": 80,
+      "source_id": "osm-relation-2063423",
+      "checked_on": "2026-12-18",
+      "note": "Máxima de 80 km/h entre las vías con límite indicado en cada tramo de la relación 2063423."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "soto-udrion",
+      "to_node": "trubia",
+      "value": 70,
+      "source_id": "osm-relation-2063423",
+      "checked_on": "2026-12-18",
+      "note": "Máxima de 70 km/h entre las vías con límite indicado en cada tramo de la relación 2063423."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "oviedo",
+      "to_node": "trubia",
+      "value": "sin_dato_publicado",
+      "source_id": "adif-mapa-7-ancho-metrico",
+      "checked_on": "2026-12-18",
+      "note": "La versión de texto del mapa 7 de Adif no permite distinguir el color del tramo. Se deja sin determinar hasta contrastarlo."
+    },
+    {
+      "attribute": "mando",
+      "from_node": "oviedo",
+      "to_node": "trubia",
+      "value": "sin_dato_publicado",
+      "source_id": "adif-mapa-7-ancho-metrico",
+      "checked_on": "2026-12-18",
+      "note": "La versión de texto del mapa 7 de Adif no permite distinguir el color del tramo. Se deja sin determinar hasta contrastarlo."
+    }
+  ],
+  "corridor_filter": {
+    "description": "Los regionales de Ferrol a Oviedo y de Oviedo a Ferrol. En la estación de Trubia invierten la marcha.",
+    "min_node_stops": 2
+  },
+  "stop_mappings": {
+    "15211": {
+      "node": "oviedo"
+    },
+    "05300": {
+      "node": "vallobin"
+    },
+    "05301": {
+      "node": "arganosa-lavapies"
+    },
+    "05302": {
+      "node": "las-campas"
+    },
+    "05303": {
+      "node": "las-mazas"
+    },
+    "05304": {
+      "node": "san-claudio"
+    },
+    "05306": {
+      "node": "san-pedro-de-nora"
+    },
+    "05308": {
+      "node": "soto-udrion"
+    },
+    "05311": {
+      "node": "trubia"
+    },
+    "05325": {
+      "exits": [
+        "aguja-trubia"
+      ],
+      "via": [
+        {
+          "line": "pravia-trubia",
+          "node": "aguja-trubia"
+        }
+      ]
+    },
+    "05323": {
+      "exits": [
+        "aguja-trubia"
+      ],
+      "via": [
+        {
+          "line": "pravia-trubia",
+          "node": "aguja-trubia"
+        }
+      ]
+    },
+    "05321": {
+      "exits": [
+        "aguja-trubia"
+      ],
+      "via": [
+        {
+          "line": "pravia-trubia",
+          "node": "aguja-trubia"
+        }
+      ]
+    },
+    "05320": {
+      "exits": [
+        "aguja-trubia"
+      ],
+      "via": [
+        {
+          "line": "pravia-trubia",
+          "node": "aguja-trubia"
+        }
+      ]
+    },
+    "05319": {
+      "exits": [
+        "aguja-trubia"
+      ],
+      "via": [
+        {
+          "line": "pravia-trubia",
+          "node": "aguja-trubia"
+        }
+      ]
+    },
+    "05317": {
+      "exits": [
+        "aguja-trubia"
+      ],
+      "via": [
+        {
+          "line": "pravia-trubia",
+          "node": "aguja-trubia"
+        }
+      ]
+    },
+    "05316": {
+      "exits": [
+        "aguja-trubia"
+      ],
+      "via": [
+        {
+          "line": "pravia-trubia",
+          "node": "aguja-trubia"
+        }
+      ]
+    },
+    "05315": {
+      "exits": [
+        "aguja-trubia"
+      ],
+      "via": [
+        {
+          "line": "pravia-trubia",
+          "node": "aguja-trubia"
+        }
+      ]
+    },
+    "05313": {
+      "exits": [
+        "aguja-trubia"
+      ],
+      "via": [
+        {
+          "line": "pravia-trubia",
+          "node": "aguja-trubia"
+        }
+      ]
+    },
+    "21010": {
+      "exits": [
+        "aguja-trubia"
+      ]
+    },
+    "05102": {
+      "exits": [
+        "aguja-trubia"
+      ]
+    },
+    "05104": {
+      "exits": [
+        "aguja-trubia"
+      ]
+    },
+    "05103": {
+      "exits": [
+        "aguja-trubia"
+      ]
+    },
+    "05108": {
+      "exits": [
+        "aguja-trubia"
+      ]
+    },
+    "05105": {
+      "exits": [
+        "aguja-trubia"
+      ]
+    },
+    "05106": {
+      "exits": [
+        "aguja-trubia"
+      ]
+    },
+    "05107": {
+      "exits": [
+        "aguja-trubia"
+      ]
+    },
+    "05109": {
+      "exits": [
+        "aguja-trubia"
+      ]
+    },
+    "05111": {
+      "exits": [
+        "aguja-trubia"
+      ]
+    },
+    "05113": {
+      "exits": [
+        "aguja-trubia"
+      ]
+    },
+    "05115": {
+      "exits": [
+        "aguja-trubia"
+      ]
+    },
+    "05117": {
+      "exits": [
+        "aguja-trubia"
+      ]
+    },
+    "05119": {
+      "exits": [
+        "aguja-trubia"
+      ]
+    },
+    "05121": {
+      "exits": [
+        "aguja-trubia"
+      ]
+    },
+    "05123": {
+      "exits": [
+        "aguja-trubia"
+      ]
+    },
+    "05125": {
+      "exits": [
+        "aguja-trubia"
+      ]
+    },
+    "05127": {
+      "exits": [
+        "aguja-trubia"
+      ]
+    },
+    "05129": {
+      "exits": [
+        "aguja-trubia"
+      ]
+    },
+    "05131": {
+      "exits": [
+        "aguja-trubia"
+      ]
+    },
+    "05133": {
+      "exits": [
+        "aguja-trubia"
+      ]
+    },
+    "05135": {
+      "exits": [
+        "aguja-trubia"
+      ]
+    },
+    "05137": {
+      "exits": [
+        "aguja-trubia"
+      ]
+    },
+    "05139": {
+      "exits": [
+        "aguja-trubia"
+      ]
+    },
+    "05141": {
+      "exits": [
+        "aguja-trubia"
+      ]
+    },
+    "05143": {
+      "exits": [
+        "aguja-trubia"
+      ]
+    },
+    "05145": {
+      "exits": [
+        "aguja-trubia"
+      ]
+    },
+    "05147": {
+      "exits": [
+        "aguja-trubia"
+      ]
+    },
+    "05149": {
+      "exits": [
+        "aguja-trubia"
+      ]
+    },
+    "05151": {
+      "exits": [
+        "aguja-trubia"
+      ]
+    },
+    "05153": {
+      "exits": [
+        "aguja-trubia"
+      ]
+    },
+    "05155": {
+      "exits": [
+        "aguja-trubia"
+      ]
+    },
+    "05156": {
+      "exits": [
+        "aguja-trubia"
+      ]
+    },
+    "05157": {
+      "exits": [
+        "aguja-trubia"
+      ]
+    },
+    "05159": {
+      "exits": [
+        "aguja-trubia"
+      ]
+    },
+    "05161": {
+      "exits": [
+        "aguja-trubia"
+      ]
+    },
+    "05163": {
+      "exits": [
+        "aguja-trubia"
+      ]
+    },
+    "05165": {
+      "exits": [
+        "aguja-trubia"
+      ]
+    },
+    "05167": {
+      "exits": [
+        "aguja-trubia"
+      ]
+    },
+    "05169": {
+      "exits": [
+        "aguja-trubia"
+      ]
+    },
+    "05171": {
+      "exits": [
+        "aguja-trubia"
+      ]
+    },
+    "05173": {
+      "exits": [
+        "aguja-trubia"
+      ]
+    },
+    "05175": {
+      "exits": [
+        "aguja-trubia"
+      ]
+    },
+    "05177": {
+      "exits": [
+        "aguja-trubia"
+      ]
+    },
+    "05179": {
+      "exits": [
+        "aguja-trubia"
+      ]
+    },
+    "05181": {
+      "exits": [
+        "aguja-trubia"
+      ]
+    },
+    "05183": {
+      "exits": [
+        "aguja-trubia"
+      ]
+    },
+    "05185": {
+      "exits": [
+        "aguja-trubia"
+      ]
+    },
+    "05187": {
+      "exits": [
+        "aguja-trubia"
+      ]
+    },
+    "05189": {
+      "exits": [
+        "aguja-trubia"
+      ]
+    },
+    "05191": {
+      "exits": [
+        "aguja-trubia"
+      ]
+    },
+    "05193": {
+      "exits": [
+        "aguja-trubia"
+      ]
+    },
+    "05197": {
+      "exits": [
+        "aguja-trubia"
+      ]
+    },
+    "05199": {
+      "exits": [
+        "aguja-trubia"
+      ]
+    },
+    "05299": {
+      "exits": [
+        "aguja-trubia"
+      ]
+    },
+    "05297": {
+      "exits": [
+        "aguja-trubia"
+      ]
+    },
+    "05295": {
+      "exits": [
+        "aguja-trubia"
+      ]
+    },
+    "05293": {
+      "exits": [
+        "aguja-trubia"
+      ]
+    },
+    "05291": {
+      "exits": [
+        "aguja-trubia"
+      ]
+    },
+    "05289": {
+      "exits": [
+        "aguja-trubia"
+      ]
+    },
+    "05287": {
+      "exits": [
+        "aguja-trubia"
+      ]
+    },
+    "05285": {
+      "exits": [
+        "aguja-trubia"
+      ]
+    },
+    "05283": {
+      "exits": [
+        "aguja-trubia"
+      ]
+    },
+    "05281": {
+      "exits": [
+        "aguja-trubia"
+      ]
+    },
+    "05279": {
+      "exits": [
+        "aguja-trubia"
+      ]
+    },
+    "05277": {
+      "exits": [
+        "aguja-trubia"
+      ]
+    },
+    "05275": {
+      "exits": [
+        "aguja-trubia"
+      ]
+    },
+    "05273": {
+      "exits": [
+        "aguja-trubia"
+      ]
+    },
+    "05271": {
+      "exits": [
+        "aguja-trubia"
+      ]
+    },
+    "05269": {
+      "exits": [
+        "aguja-trubia"
+      ]
+    },
+    "05267": {
+      "exits": [
+        "aguja-trubia"
+      ]
+    },
+    "05265": {
+      "exits": [
+        "aguja-trubia"
+      ]
+    },
+    "05263": {
+      "exits": [
+        "aguja-trubia"
+      ]
+    },
+    "05261": {
+      "exits": [
+        "aguja-trubia"
+      ]
+    },
+    "05259": {
+      "exits": [
+        "aguja-trubia"
+      ]
+    },
+    "05257": {
+      "exits": [
+        "aguja-trubia"
+      ]
+    },
+    "05255": {
+      "exits": [
+        "aguja-trubia"
+      ]
+    },
+    "05253": {
+      "exits": [
+        "aguja-trubia"
+      ]
+    },
+    "05251": {
+      "exits": [
+        "aguja-trubia"
+      ]
+    },
+    "05249": {
+      "exits": [
+        "aguja-trubia"
+      ]
+    },
+    "05247": {
+      "exits": [
+        "aguja-trubia"
+      ]
+    },
+    "05245": {
+      "exits": [
+        "aguja-trubia"
+      ]
+    },
+    "05244": {
+      "exits": [
+        "aguja-trubia"
+      ]
+    },
+    "05243": {
+      "exits": [
+        "aguja-trubia"
+      ]
+    },
+    "05241": {
+      "exits": [
+        "aguja-trubia"
+      ]
+    },
+    "05239": {
+      "exits": [
+        "aguja-trubia"
+      ]
+    }
+  }
+}
