@@ -432,6 +432,55 @@ def checked_mino_train(pattern, days, segments):
     )
 
 
+def checked_leon_train(pattern, days, segments):
+    """La lanzadera de León termina en La Asunción. Solo se acredita el tren.
+
+    Se llama tras comparar por día el recorrido, las paradas, el horario y los
+    permisos de subida y bajada. Un cambio del plan obliga a revisar el caso.
+    """
+    if (
+        pattern["observaciones"] != ["acceso de León sin tren hasta La Asunción"]
+        or pattern["operador"] != "renfe"
+        or pattern["ámbito"] != "MD"
+        or pattern.get("servicios") != ["Regional"]
+        or len(pattern["calendario"]) != 1
+        or not segments
+        or days != expand("2026-12-15/2027-01-24")
+    ):
+        return False
+    numero = next(iter(pattern["calendario"]))
+    if numero not in {"71876", "71891"}:
+        return False
+    # Orden de la oferta de Bilbao a La Asunción. A la vuelta se omiten
+    # tres paradas en la 790 y seis desde Aranguren en la 780.
+    paradas = (
+        "05451 13206 05455 05457 05459 05460 05461 05463 05465 05467 05469 05470 05471 "
+        "05473 05474 05475 05477 05479 05481 05483 05721 05722 05724 05727 05730 05731 "
+        "05732 05733 05734 05735 05736 05737 05738 05739 05740 05741 05742 05743 05744 "
+        "14200 05747 05748 05749 05750 05751 05752 05753 05754 05756 05757 05758 05799 "
+        "05759 05755 05760 05790 05761 05763 05766 05767 05770 05776 05803"
+    ).split()
+    if numero == "71891":
+        omitidas = {"05459", "05460", "05465", "05469", "05470", "05471", "05477", "05479", "05481"}
+        paradas = [p for p in reversed(paradas) if p not in omitidas]
+    if pattern["paradas"] != paradas:
+        return False
+    fuentes = json.loads((ROOT / "fuentes.json").read_bytes())
+    plano = fuentes.get("renfe-lanzadera-asuncion", {})
+    return (
+        plano.get("sha256") == "2a5230fdfe3a6efec1eec02ce8779195a2c1198e653280de9bbbc1f338832ab3"
+        and Counter(s.split(":")[0] for s in segments)
+        == {"asuncion-aranguren": 50, "santander-bilbao-concordia": 13}
+        and {
+            "asuncion-aranguren:la-asuncion-universidad:san-feliz",
+            "asuncion-aranguren:aranguren-apeadero:aranguren",
+            "santander-bilbao-concordia:aranguren:guenes",
+            "santander-bilbao-concordia:ametzola:bilbao-la-concordia",
+        }
+        <= segments
+    )
+
+
 def reconcile(patterns, imported, network, station_ids, asof):
     expected = defaultdict(set)
     collisions = Counter()
@@ -490,7 +539,9 @@ def reconcile(patterns, imported, network, station_ids, asof):
             status = "geografía pendiente"
         elif problems or matches != count:
             status = "discrepancias"
-        elif p["observaciones"] and not checked_mino_train(p, dates, segments):
+        elif p["observaciones"] and not (
+            checked_mino_train(p, dates, segments) or checked_leon_train(p, dates, segments)
+        ):
             status = "revisar incidencias"
         elif matches:
             for (service, number, _edition), days in runs.items():
