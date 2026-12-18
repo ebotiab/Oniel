@@ -19,8 +19,11 @@ test('los dos sentidos incluyen el acceso desde Zafra y la entrada a Huelva', as
   for (const [de, a] of [['zafra', 'huelva'], ['huelva', 'zafra']]) {
     await page.goto('/recorridos/' + de + '/' + a)
     const ruta = page.getByTestId('recorrido')
-    await expect(ruta).toHaveCount(1)
-    await expect(ruta).toContainText('185,5 km')
+    await expect(ruta).toHaveCount(2)
+    await expect(ruta.first()).toContainText('185,5 km')
+    await expect(ruta.first().getByTestId('recorrido-inversion')).toHaveCount(0)
+    await expect(ruta.last()).toContainText('290,7 km')
+    await expect(ruta.last().getByTestId('recorrido-inversion')).toContainText('Sevilla-Santa Justa')
   }
 })
 
