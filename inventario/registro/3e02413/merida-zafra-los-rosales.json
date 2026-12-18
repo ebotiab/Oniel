@@ -1,0 +1,2631 @@
+{
+  "commit": "3e02413ccbfdb45036881318fa4e686fa6d186f6",
+  "consultado": "2026-12-18T09:41:29.889Z",
+  "dias": [
+    {
+      "date": "2026-12-16",
+      "norte": [
+        [
+          "17815",
+          false
+        ],
+        [
+          "17823",
+          true
+        ],
+        [
+          "17902",
+          true
+        ],
+        [
+          "17907",
+          false
+        ],
+        [
+          "18773",
+          true
+        ],
+        [
+          "18779",
+          false
+        ]
+      ],
+      "sur": [
+        [
+          "18773",
+          true
+        ],
+        [
+          "18779",
+          false
+        ]
+      ],
+      "cuenta": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "norte": [
+        [
+          "17815",
+          false
+        ],
+        [
+          "17823",
+          true
+        ],
+        [
+          "17902",
+          true
+        ],
+        [
+          "17907",
+          false
+        ],
+        [
+          "18773",
+          true
+        ],
+        [
+          "18779",
+          false
+        ]
+      ],
+      "sur": [
+        [
+          "18773",
+          true
+        ],
+        [
+          "18779",
+          false
+        ]
+      ],
+      "cuenta": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "norte": [
+        [
+          "17815",
+          false
+        ],
+        [
+          "17823",
+          true
+        ],
+        [
+          "17902",
+          true
+        ],
+        [
+          "17907",
+          false
+        ],
+        [
+          "18773",
+          true
+        ],
+        [
+          "18779",
+          false
+        ]
+      ],
+      "sur": [
+        [
+          "18773",
+          true
+        ],
+        [
+          "18779",
+          false
+        ]
+      ],
+      "cuenta": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "date": "2026-12-19",
+      "norte": [
+        [
+          "17817",
+          false
+        ],
+        [
+          "17902",
+          true
+        ],
+        [
+          "17907",
+          false
+        ],
+        [
+          "18775",
+          true
+        ],
+        [
+          "18779",
+          false
+        ]
+      ],
+      "sur": [
+        [
+          "18775",
+          true
+        ],
+        [
+          "18779",
+          false
+        ]
+      ],
+      "cuenta": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "date": "2026-12-20",
+      "norte": [
+        [
+          "17823",
+          true
+        ],
+        [
+          "17902",
+          true
+        ],
+        [
+          "17907",
+          false
+        ],
+        [
+          "18775",
+          true
+        ],
+        [
+          "18779",
+          false
+        ]
+      ],
+      "sur": [
+        [
+          "18775",
+          true
+        ],
+        [
+          "18779",
+          false
+        ]
+      ],
+      "cuenta": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "date": "2026-12-21",
+      "norte": [
+        [
+          "17815",
+          false
+        ],
+        [
+          "17823",
+          true
+        ],
+        [
+          "17902",
+          true
+        ],
+        [
+          "17907",
+          false
+        ],
+        [
+          "18773",
+          true
+        ],
+        [
+          "18779",
+          false
+        ]
+      ],
+      "sur": [
+        [
+          "18773",
+          true
+        ],
+        [
+          "18779",
+          false
+        ]
+      ],
+      "cuenta": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "norte": [
+        [
+          "17815",
+          false
+        ],
+        [
+          "17823",
+          true
+        ],
+        [
+          "17902",
+          true
+        ],
+        [
+          "17907",
+          false
+        ],
+        [
+          "18773",
+          true
+        ],
+        [
+          "18779",
+          false
+        ]
+      ],
+      "sur": [
+        [
+          "18773",
+          true
+        ],
+        [
+          "18779",
+          false
+        ]
+      ],
+      "cuenta": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "norte": [
+        [
+          "17815",
+          false
+        ],
+        [
+          "17823",
+          true
+        ],
+        [
+          "17902",
+          true
+        ],
+        [
+          "17907",
+          false
+        ],
+        [
+          "18773",
+          true
+        ],
+        [
+          "18779",
+          false
+        ]
+      ],
+      "sur": [
+        [
+          "18773",
+          true
+        ],
+        [
+          "18779",
+          false
+        ]
+      ],
+      "cuenta": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "norte": [
+        [
+          "17815",
+          false
+        ],
+        [
+          "17902",
+          true
+        ],
+        [
+          "17907",
+          false
+        ],
+        [
+          "18773",
+          true
+        ],
+        [
+          "18779",
+          false
+        ]
+      ],
+      "sur": [
+        [
+          "18773",
+          true
+        ],
+        [
+          "18779",
+          false
+        ]
+      ],
+      "cuenta": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "norte": [
+        [
+          "17902",
+          true
+        ],
+        [
+          "17907",
+          false
+        ],
+        [
+          "18775",
+          true
+        ],
+        [
+          "18779",
+          false
+        ]
+      ],
+      "sur": [
+        [
+          "18775",
+          true
+        ],
+        [
+          "18779",
+          false
+        ]
+      ],
+      "cuenta": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "norte": [
+        [
+          "17902",
+          true
+        ],
+        [
+          "17907",
+          false
+        ],
+        [
+          "18775",
+          true
+        ],
+        [
+          "18779",
+          false
+        ]
+      ],
+      "sur": [
+        [
+          "18775",
+          true
+        ],
+        [
+          "18779",
+          false
+        ]
+      ],
+      "cuenta": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "date": "2026-12-27",
+      "norte": [
+        [
+          "17823",
+          true
+        ],
+        [
+          "17902",
+          true
+        ],
+        [
+          "17907",
+          false
+        ],
+        [
+          "18775",
+          true
+        ],
+        [
+          "18779",
+          false
+        ]
+      ],
+      "sur": [
+        [
+          "18775",
+          true
+        ],
+        [
+          "18779",
+          false
+        ]
+      ],
+      "cuenta": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "date": "2026-12-28",
+      "norte": [
+        [
+          "17815",
+          false
+        ],
+        [
+          "17823",
+          true
+        ],
+        [
+          "17902",
+          true
+        ],
+        [
+          "17907",
+          false
+        ],
+        [
+          "18773",
+          true
+        ],
+        [
+          "18779",
+          false
+        ]
+      ],
+      "sur": [
+        [
+          "18773",
+          true
+        ],
+        [
+          "18779",
+          false
+        ]
+      ],
+      "cuenta": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "norte": [
+        [
+          "17815",
+          false
+        ],
+        [
+          "17823",
+          true
+        ],
+        [
+          "17902",
+          true
+        ],
+        [
+          "17907",
+          false
+        ],
+        [
+          "18773",
+          true
+        ],
+        [
+          "18779",
+          false
+        ]
+      ],
+      "sur": [
+        [
+          "18773",
+          true
+        ],
+        [
+          "18779",
+          false
+        ]
+      ],
+      "cuenta": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "date": "2026-12-30",
+      "norte": [
+        [
+          "17815",
+          false
+        ],
+        [
+          "17823",
+          true
+        ],
+        [
+          "17902",
+          true
+        ],
+        [
+          "17907",
+          false
+        ],
+        [
+          "18773",
+          true
+        ],
+        [
+          "18779",
+          false
+        ]
+      ],
+      "sur": [
+        [
+          "18773",
+          true
+        ],
+        [
+          "18779",
+          false
+        ]
+      ],
+      "cuenta": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "norte": [
+        [
+          "17815",
+          false
+        ],
+        [
+          "17902",
+          true
+        ],
+        [
+          "17907",
+          false
+        ],
+        [
+          "18773",
+          true
+        ],
+        [
+          "18779",
+          false
+        ]
+      ],
+      "sur": [
+        [
+          "18773",
+          true
+        ],
+        [
+          "18779",
+          false
+        ]
+      ],
+      "cuenta": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "date": "2027-01-01",
+      "norte": [
+        [
+          "17902",
+          true
+        ],
+        [
+          "17907",
+          false
+        ],
+        [
+          "18775",
+          true
+        ],
+        [
+          "18779",
+          false
+        ]
+      ],
+      "sur": [
+        [
+          "18775",
+          true
+        ],
+        [
+          "18779",
+          false
+        ]
+      ],
+      "cuenta": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "date": "2027-01-02",
+      "norte": [
+        [
+          "17902",
+          true
+        ],
+        [
+          "17907",
+          false
+        ],
+        [
+          "18775",
+          true
+        ],
+        [
+          "18779",
+          false
+        ]
+      ],
+      "sur": [
+        [
+          "18775",
+          true
+        ],
+        [
+          "18779",
+          false
+        ]
+      ],
+      "cuenta": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "date": "2027-01-03",
+      "norte": [
+        [
+          "17823",
+          true
+        ],
+        [
+          "17902",
+          true
+        ],
+        [
+          "17907",
+          false
+        ],
+        [
+          "18775",
+          true
+        ],
+        [
+          "18779",
+          false
+        ]
+      ],
+      "sur": [
+        [
+          "18775",
+          true
+        ],
+        [
+          "18779",
+          false
+        ]
+      ],
+      "cuenta": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "date": "2027-01-04",
+      "norte": [
+        [
+          "17815",
+          false
+        ],
+        [
+          "17823",
+          true
+        ],
+        [
+          "17902",
+          true
+        ],
+        [
+          "17907",
+          false
+        ],
+        [
+          "18773",
+          true
+        ],
+        [
+          "18779",
+          false
+        ]
+      ],
+      "sur": [
+        [
+          "18773",
+          true
+        ],
+        [
+          "18779",
+          false
+        ]
+      ],
+      "cuenta": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "date": "2027-01-05",
+      "norte": [
+        [
+          "17815",
+          false
+        ],
+        [
+          "17823",
+          true
+        ],
+        [
+          "17902",
+          true
+        ],
+        [
+          "17907",
+          false
+        ],
+        [
+          "18773",
+          true
+        ],
+        [
+          "18779",
+          false
+        ]
+      ],
+      "sur": [
+        [
+          "18773",
+          true
+        ],
+        [
+          "18779",
+          false
+        ]
+      ],
+      "cuenta": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "date": "2027-01-06",
+      "norte": [
+        [
+          "17817",
+          false
+        ],
+        [
+          "17823",
+          true
+        ],
+        [
+          "17902",
+          true
+        ],
+        [
+          "17907",
+          false
+        ],
+        [
+          "18775",
+          true
+        ],
+        [
+          "18779",
+          false
+        ]
+      ],
+      "sur": [
+        [
+          "18775",
+          true
+        ],
+        [
+          "18779",
+          false
+        ]
+      ],
+      "cuenta": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "date": "2027-01-07",
+      "norte": [
+        [
+          "17815",
+          false
+        ],
+        [
+          "17823",
+          true
+        ],
+        [
+          "17902",
+          true
+        ],
+        [
+          "17907",
+          false
+        ],
+        [
+          "18773",
+          true
+        ],
+        [
+          "18779",
+          false
+        ]
+      ],
+      "sur": [
+        [
+          "18773",
+          true
+        ],
+        [
+          "18779",
+          false
+        ]
+      ],
+      "cuenta": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "date": "2027-01-08",
+      "norte": [
+        [
+          "17815",
+          false
+        ],
+        [
+          "17823",
+          true
+        ],
+        [
+          "17902",
+          true
+        ],
+        [
+          "17907",
+          false
+        ],
+        [
+          "18773",
+          true
+        ],
+        [
+          "18779",
+          false
+        ]
+      ],
+      "sur": [
+        [
+          "18773",
+          true
+        ],
+        [
+          "18779",
+          false
+        ]
+      ],
+      "cuenta": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "date": "2027-01-09",
+      "norte": [
+        [
+          "17817",
+          false
+        ],
+        [
+          "17902",
+          true
+        ],
+        [
+          "17907",
+          false
+        ],
+        [
+          "18775",
+          true
+        ],
+        [
+          "18779",
+          false
+        ]
+      ],
+      "sur": [
+        [
+          "18775",
+          true
+        ],
+        [
+          "18779",
+          false
+        ]
+      ],
+      "cuenta": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "date": "2027-01-10",
+      "norte": [
+        [
+          "17823",
+          true
+        ],
+        [
+          "17902",
+          true
+        ],
+        [
+          "17907",
+          false
+        ],
+        [
+          "18775",
+          true
+        ],
+        [
+          "18779",
+          false
+        ]
+      ],
+      "sur": [
+        [
+          "18775",
+          true
+        ],
+        [
+          "18779",
+          false
+        ]
+      ],
+      "cuenta": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "date": "2027-01-11",
+      "norte": [
+        [
+          "17815",
+          false
+        ],
+        [
+          "17823",
+          true
+        ],
+        [
+          "17902",
+          true
+        ],
+        [
+          "17907",
+          false
+        ],
+        [
+          "18773",
+          true
+        ],
+        [
+          "18779",
+          false
+        ]
+      ],
+      "sur": [
+        [
+          "18773",
+          true
+        ],
+        [
+          "18779",
+          false
+        ]
+      ],
+      "cuenta": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "date": "2027-01-12",
+      "norte": [
+        [
+          "17815",
+          false
+        ],
+        [
+          "17823",
+          true
+        ],
+        [
+          "17902",
+          true
+        ],
+        [
+          "17907",
+          false
+        ],
+        [
+          "18773",
+          true
+        ],
+        [
+          "18779",
+          false
+        ]
+      ],
+      "sur": [
+        [
+          "18773",
+          true
+        ],
+        [
+          "18779",
+          false
+        ]
+      ],
+      "cuenta": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "date": "2027-01-13",
+      "norte": [
+        [
+          "17815",
+          false
+        ],
+        [
+          "17823",
+          true
+        ],
+        [
+          "17902",
+          true
+        ],
+        [
+          "17907",
+          false
+        ],
+        [
+          "18773",
+          true
+        ],
+        [
+          "18779",
+          false
+        ]
+      ],
+      "sur": [
+        [
+          "18773",
+          true
+        ],
+        [
+          "18779",
+          false
+        ]
+      ],
+      "cuenta": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "date": "2027-01-14",
+      "norte": [
+        [
+          "17815",
+          false
+        ],
+        [
+          "17823",
+          true
+        ],
+        [
+          "17902",
+          true
+        ],
+        [
+          "17907",
+          false
+        ],
+        [
+          "18773",
+          true
+        ],
+        [
+          "18779",
+          false
+        ]
+      ],
+      "sur": [
+        [
+          "18773",
+          true
+        ],
+        [
+          "18779",
+          false
+        ]
+      ],
+      "cuenta": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "date": "2027-01-15",
+      "norte": [
+        [
+          "17815",
+          false
+        ],
+        [
+          "17823",
+          true
+        ],
+        [
+          "17902",
+          true
+        ],
+        [
+          "17907",
+          false
+        ],
+        [
+          "18773",
+          true
+        ],
+        [
+          "18779",
+          false
+        ]
+      ],
+      "sur": [
+        [
+          "18773",
+          true
+        ],
+        [
+          "18779",
+          false
+        ]
+      ],
+      "cuenta": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "date": "2027-01-16",
+      "norte": [
+        [
+          "17817",
+          false
+        ],
+        [
+          "17902",
+          true
+        ],
+        [
+          "17907",
+          false
+        ],
+        [
+          "18775",
+          true
+        ],
+        [
+          "18779",
+          false
+        ]
+      ],
+      "sur": [
+        [
+          "18775",
+          true
+        ],
+        [
+          "18779",
+          false
+        ]
+      ],
+      "cuenta": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "date": "2027-01-17",
+      "norte": [
+        [
+          "17823",
+          true
+        ],
+        [
+          "17902",
+          true
+        ],
+        [
+          "17907",
+          false
+        ],
+        [
+          "18775",
+          true
+        ],
+        [
+          "18779",
+          false
+        ]
+      ],
+      "sur": [
+        [
+          "18775",
+          true
+        ],
+        [
+          "18779",
+          false
+        ]
+      ],
+      "cuenta": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "date": "2027-01-18",
+      "norte": [
+        [
+          "17815",
+          false
+        ],
+        [
+          "17823",
+          true
+        ],
+        [
+          "17902",
+          true
+        ],
+        [
+          "17907",
+          false
+        ],
+        [
+          "18773",
+          true
+        ],
+        [
+          "18779",
+          false
+        ]
+      ],
+      "sur": [
+        [
+          "18773",
+          true
+        ],
+        [
+          "18779",
+          false
+        ]
+      ],
+      "cuenta": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "date": "2027-01-19",
+      "norte": [
+        [
+          "17815",
+          false
+        ],
+        [
+          "17823",
+          true
+        ],
+        [
+          "17902",
+          true
+        ],
+        [
+          "17907",
+          false
+        ],
+        [
+          "18773",
+          true
+        ],
+        [
+          "18779",
+          false
+        ]
+      ],
+      "sur": [
+        [
+          "18773",
+          true
+        ],
+        [
+          "18779",
+          false
+        ]
+      ],
+      "cuenta": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "date": "2027-01-20",
+      "norte": [
+        [
+          "17815",
+          false
+        ],
+        [
+          "17823",
+          true
+        ],
+        [
+          "17902",
+          true
+        ],
+        [
+          "17907",
+          false
+        ],
+        [
+          "18773",
+          true
+        ],
+        [
+          "18779",
+          false
+        ]
+      ],
+      "sur": [
+        [
+          "18773",
+          true
+        ],
+        [
+          "18779",
+          false
+        ]
+      ],
+      "cuenta": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "date": "2027-01-21",
+      "norte": [
+        [
+          "17815",
+          false
+        ],
+        [
+          "17823",
+          true
+        ],
+        [
+          "17902",
+          true
+        ],
+        [
+          "17907",
+          false
+        ],
+        [
+          "18773",
+          true
+        ],
+        [
+          "18779",
+          false
+        ]
+      ],
+      "sur": [
+        [
+          "18773",
+          true
+        ],
+        [
+          "18779",
+          false
+        ]
+      ],
+      "cuenta": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "date": "2027-01-22",
+      "norte": [
+        [
+          "17815",
+          false
+        ],
+        [
+          "17823",
+          true
+        ],
+        [
+          "17902",
+          true
+        ],
+        [
+          "17907",
+          false
+        ],
+        [
+          "18773",
+          true
+        ],
+        [
+          "18779",
+          false
+        ]
+      ],
+      "sur": [
+        [
+          "18773",
+          true
+        ],
+        [
+          "18779",
+          false
+        ]
+      ],
+      "cuenta": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "date": "2027-01-23",
+      "norte": [
+        [
+          "17817",
+          false
+        ],
+        [
+          "17902",
+          true
+        ],
+        [
+          "17907",
+          false
+        ],
+        [
+          "18775",
+          true
+        ],
+        [
+          "18779",
+          false
+        ]
+      ],
+      "sur": [
+        [
+          "18775",
+          true
+        ],
+        [
+          "18779",
+          false
+        ]
+      ],
+      "cuenta": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "date": "2027-01-24",
+      "norte": [
+        [
+          "17823",
+          true
+        ],
+        [
+          "17902",
+          true
+        ],
+        [
+          "17907",
+          false
+        ],
+        [
+          "18775",
+          true
+        ],
+        [
+          "18779",
+          false
+        ]
+      ],
+      "sur": [
+        [
+          "18775",
+          true
+        ],
+        [
+          "18779",
+          false
+        ]
+      ],
+      "cuenta": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    }
+  ],
+  "cierres": [
+    {
+      "segment_id": "merida-zafra-los-rosales:merida:fin-catenaria-merida",
+      "date": "2026-12-18",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [
+        "17815",
+        "17823",
+        "17902",
+        "17907",
+        "18773",
+        "18779"
+      ]
+    },
+    {
+      "segment_id": "merida-zafra-los-rosales:zafra-feria:zafra",
+      "date": "2026-12-18",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [
+        "17815",
+        "17823",
+        "17902",
+        "17907",
+        "18773",
+        "18779"
+      ]
+    },
+    {
+      "segment_id": "merida-zafra-los-rosales:zafra:bif-zafra",
+      "date": "2026-12-18",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [
+        "18773",
+        "18779"
+      ]
+    },
+    {
+      "segment_id": "merida-zafra-los-rosales:bif-zafra:llerena",
+      "date": "2026-12-18",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [
+        "18773",
+        "18779"
+      ]
+    },
+    {
+      "segment_id": "merida-zafra-los-rosales:los-rosales:aguja-los-rosales",
+      "date": "2026-12-18",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [
+        "18773",
+        "18779"
+      ]
+    },
+    {
+      "segment_id": "merida-zafra-los-rosales:zafra-feria:zafra",
+      "date": "2026-12-19",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [
+        "17817",
+        "17902",
+        "17907",
+        "18775",
+        "18779"
+      ]
+    },
+    {
+      "segment_id": "merida-zafra-los-rosales:zafra:bif-zafra",
+      "date": "2026-12-25",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [
+        "18775",
+        "18779"
+      ]
+    },
+    {
+      "segment_id": "merida-zafra-los-rosales:calamonte:almendralejo",
+      "date": "2027-01-01",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [
+        "17902",
+        "17907",
+        "18775",
+        "18779"
+      ]
+    },
+    {
+      "segment_id": "merida-zafra-los-rosales:almendralejo:villafranca-de-los-barros",
+      "date": "2027-01-06",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [
+        "17817",
+        "17823",
+        "17902",
+        "17907",
+        "18775",
+        "18779"
+      ]
+    },
+    {
+      "segment_id": "merida-zafra-los-rosales:tocina:los-rosales",
+      "date": "2027-01-24",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [
+        "18775",
+        "18779"
+      ]
+    }
+  ],
+  "rutas": [
+    {
+      "from": "merida",
+      "to": "zafra",
+      "km": 65.2,
+      "nodos": [
+        "merida",
+        "fin-catenaria-merida",
+        "calamonte",
+        "almendralejo",
+        "villafranca-de-los-barros",
+        "los-santos-de-maimona",
+        "zafra-feria",
+        "zafra"
+      ]
+    },
+    {
+      "from": "zafra",
+      "to": "merida",
+      "km": 65.2,
+      "nodos": [
+        "zafra",
+        "zafra-feria",
+        "los-santos-de-maimona",
+        "villafranca-de-los-barros",
+        "almendralejo",
+        "calamonte",
+        "fin-catenaria-merida",
+        "merida"
+      ]
+    },
+    {
+      "from": "merida",
+      "to": "llerena",
+      "km": 105.6,
+      "nodos": [
+        "merida",
+        "fin-catenaria-merida",
+        "calamonte",
+        "almendralejo",
+        "villafranca-de-los-barros",
+        "los-santos-de-maimona",
+        "zafra-feria",
+        "zafra",
+        "bif-zafra",
+        "llerena"
+      ]
+    },
+    {
+      "from": "llerena",
+      "to": "merida",
+      "km": 105.6,
+      "nodos": [
+        "llerena",
+        "bif-zafra",
+        "zafra",
+        "zafra-feria",
+        "los-santos-de-maimona",
+        "villafranca-de-los-barros",
+        "almendralejo",
+        "calamonte",
+        "fin-catenaria-merida",
+        "merida"
+      ]
+    },
+    {
+      "from": "merida",
+      "to": "los-rosales",
+      "km": 204.4,
+      "nodos": [
+        "merida",
+        "fin-catenaria-merida",
+        "calamonte",
+        "almendralejo",
+        "villafranca-de-los-barros",
+        "los-santos-de-maimona",
+        "zafra-feria",
+        "zafra",
+        "bif-zafra",
+        "llerena",
+        "fuente-del-arco",
+        "guadalcanal",
+        "cazalla-constantina",
+        "el-pedroso",
+        "villanueva-del-rio-y-minas",
+        "tocina",
+        "los-rosales"
+      ]
+    },
+    {
+      "from": "los-rosales",
+      "to": "merida",
+      "km": 204.4,
+      "nodos": [
+        "los-rosales",
+        "tocina",
+        "villanueva-del-rio-y-minas",
+        "el-pedroso",
+        "cazalla-constantina",
+        "guadalcanal",
+        "fuente-del-arco",
+        "llerena",
+        "bif-zafra",
+        "zafra",
+        "zafra-feria",
+        "los-santos-de-maimona",
+        "villafranca-de-los-barros",
+        "almendralejo",
+        "calamonte",
+        "fin-catenaria-merida",
+        "merida"
+      ]
+    },
+    {
+      "from": "zafra",
+      "to": "llerena",
+      "km": 40.3,
+      "nodos": [
+        "zafra",
+        "bif-zafra",
+        "llerena"
+      ]
+    },
+    {
+      "from": "llerena",
+      "to": "zafra",
+      "km": 40.3,
+      "nodos": [
+        "llerena",
+        "bif-zafra",
+        "zafra"
+      ]
+    },
+    {
+      "from": "zafra",
+      "to": "los-rosales",
+      "km": 139.1,
+      "nodos": [
+        "zafra",
+        "bif-zafra",
+        "llerena",
+        "fuente-del-arco",
+        "guadalcanal",
+        "cazalla-constantina",
+        "el-pedroso",
+        "villanueva-del-rio-y-minas",
+        "tocina",
+        "los-rosales"
+      ]
+    },
+    {
+      "from": "los-rosales",
+      "to": "zafra",
+      "km": 139.1,
+      "nodos": [
+        "los-rosales",
+        "tocina",
+        "villanueva-del-rio-y-minas",
+        "el-pedroso",
+        "cazalla-constantina",
+        "guadalcanal",
+        "fuente-del-arco",
+        "llerena",
+        "bif-zafra",
+        "zafra"
+      ]
+    },
+    {
+      "from": "llerena",
+      "to": "los-rosales",
+      "km": 98.8,
+      "nodos": [
+        "llerena",
+        "fuente-del-arco",
+        "guadalcanal",
+        "cazalla-constantina",
+        "el-pedroso",
+        "villanueva-del-rio-y-minas",
+        "tocina",
+        "los-rosales"
+      ]
+    },
+    {
+      "from": "los-rosales",
+      "to": "llerena",
+      "km": 98.8,
+      "nodos": [
+        "los-rosales",
+        "tocina",
+        "villanueva-del-rio-y-minas",
+        "el-pedroso",
+        "cazalla-constantina",
+        "guadalcanal",
+        "fuente-del-arco",
+        "llerena"
+      ]
+    }
+  ],
+  "destinos": {
+    "zafra": [
+      "almendralejo",
+      "caceres",
+      "calamonte",
+      "cazalla-constantina",
+      "el-pedroso",
+      "fuente-del-arco",
+      "guadalcanal",
+      "huelva",
+      "illescas",
+      "leganes",
+      "llerena",
+      "los-rosales",
+      "los-santos-de-maimona",
+      "madrid-puerta-de-atocha",
+      "merida",
+      "monfrague",
+      "navalmoral-de-la-mata",
+      "oropesa-de-toledo",
+      "plasencia",
+      "sevilla-santa-justa",
+      "talavera-de-la-reina",
+      "tocina",
+      "torrijos",
+      "villafranca-de-los-barros",
+      "villanueva-del-rio-y-minas",
+      "zafra-feria"
+    ],
+    "llerena": [
+      "almendralejo",
+      "caceres",
+      "calamonte",
+      "cazalla-constantina",
+      "el-pedroso",
+      "fuente-del-arco",
+      "guadalcanal",
+      "los-rosales",
+      "los-santos-de-maimona",
+      "merida",
+      "plasencia",
+      "sevilla-santa-justa",
+      "tocina",
+      "villafranca-de-los-barros",
+      "villanueva-del-rio-y-minas",
+      "zafra",
+      "zafra-feria"
+    ],
+    "los-rosales": [
+      "almendralejo",
+      "caceres",
+      "calamonte",
+      "cazalla-constantina",
+      "el-pedroso",
+      "fuente-del-arco",
+      "guadalcanal",
+      "llerena",
+      "los-santos-de-maimona",
+      "merida",
+      "plasencia",
+      "sevilla-santa-justa",
+      "tocina",
+      "villafranca-de-los-barros",
+      "villanueva-del-rio-y-minas",
+      "zafra",
+      "zafra-feria"
+    ]
+  }
+}

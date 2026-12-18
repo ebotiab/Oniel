@@ -1,0 +1,32 @@
+{
+  "commit": "3e02413ccbfdb45036881318fa4e686fa6d186f6",
+  "prueba": "En el visor publicado se tomaron tres muestras seguidas al abrir por separado la línea de Mérida a Los Rosales por Zafra en el móvil y en el escritorio. Se cotejaron en el índice y en la ficha la posición de la aguja de Los Rosales y la longitud de 204,722 km. Se comprobaron al menos 950 píxeles de la tinta oscura de la vía, distribuidos en al menos 12 franjas horizontales y 5 verticales del lienzo. Los tiempos incluyen la carga del mapa base y la captura de la pantalla en la máquina de prueba.",
+  "equipos": [
+    {
+      "vista": "movil",
+      "ruta": "/linea/merida-zafra-los-rosales",
+      "comprobado": "2026-12-18T09:40:25.256Z",
+      "ancho": 413,
+      "alto": 839,
+      "muestras_ms": [
+        5219,
+        5703,
+        6164
+      ],
+      "errores": 0
+    },
+    {
+      "vista": "escritorio",
+      "ruta": "/linea/merida-zafra-los-rosales",
+      "comprobado": "2026-12-18T09:40:34.583Z",
+      "ancho": 1440,
+      "alto": 900,
+      "muestras_ms": [
+        7158,
+        8607,
+        9151
+      ],
+      "errores": 0
+    }
+  ]
+}

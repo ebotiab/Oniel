@@ -1,0 +1,165 @@
+{
+  "commit": "3e02413ccbfdb45036881318fa4e686fa6d186f6",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-18T10:39:43+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-18T09:41:30.031Z",
+    "fin": "2026-12-18T09:42:04.094Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1984,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/merida-zafra-los-rosales",
+        "identificador": "esquema",
+        "t": 1493,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/merida-zafra-los-rosales:zafra-feria:zafra",
+        "identificador": "lista-servicios",
+        "t": 3834,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/merida-zafra-los-rosales:zafra:bif-zafra",
+        "identificador": "lista-servicios",
+        "t": 3212,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/merida-zafra-los-rosales:tocina:los-rosales",
+        "identificador": "lista-servicios",
+        "t": 3098,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/nodo/llerena",
+        "identificador": "lista-destinos",
+        "t": 3489,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/merida/los-rosales",
+        "identificador": "recorrido",
+        "t": 3174,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/los-rosales/merida",
+        "identificador": "recorrido",
+        "t": 2703,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/merida-zafra-los-rosales:zafra:bif-zafra/cierre/2026-12-25/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 2938,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "tiles.openfreemap.org net::ERR_ABORTED": 11
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 68
+  },
+  "movil": {
+    "inicio": "2026-12-18T09:42:04.154Z",
+    "fin": "2026-12-18T09:42:33.086Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1589,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/merida-zafra-los-rosales",
+        "identificador": "esquema",
+        "t": 1130,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/merida-zafra-los-rosales:zafra-feria:zafra",
+        "identificador": "lista-servicios",
+        "t": 4288,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/merida-zafra-los-rosales:zafra:bif-zafra",
+        "identificador": "lista-servicios",
+        "t": 2560,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/merida-zafra-los-rosales:tocina:los-rosales",
+        "identificador": "lista-servicios",
+        "t": 2749,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/nodo/llerena",
+        "identificador": "lista-destinos",
+        "t": 2909,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/merida/los-rosales",
+        "identificador": "recorrido",
+        "t": 2581,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/los-rosales/merida",
+        "identificador": "recorrido",
+        "t": 2613,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/merida-zafra-los-rosales:zafra:bif-zafra/cierre/2026-12-25/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 2878,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "tiles.openfreemap.org net::ERR_ABORTED": 7
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 48
+  }
+}
