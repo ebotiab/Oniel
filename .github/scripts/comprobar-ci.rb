@@ -26,6 +26,15 @@ comprobar(imagenes.first.scan(/'([^']+postgres:\d+|postgres:\d+)'/).flatten.sort
   comprobar(estrategia.fetch("fail-fast") == false, "Un fallo en #{nombre} no debe cancelar otros fragmentos.")
 end
 
+pasos = jobs.fetch("frontend-e2e").fetch("steps")
+prueba = pasos.find { |p| p["run"]&.start_with?("npx playwright test") }
+comprobar(prueba.fetch("run") == 'npx playwright test --shard=${{ matrix.fragmento }}/${{ strategy.job-total }}' &&
+  prueba.fetch("env").fetch("ONIEL_E2E_STATIC") == "1",
+  "El visor estático debe ejecutar el fragmento de la matriz que le corresponde.")
+informe = pasos.find { |p| p["uses"]&.start_with?("actions/upload-artifact@") }
+comprobar(informe.fetch("with").fetch("name") == 'playwright-test-results-${{ matrix.fragmento }}',
+  "Cada fragmento del visor necesita un informe distinto.")
+
 pasos = jobs.fetch("integracion-api").fetch("steps")
 prueba = pasos.find { |p| p["run"] == ".github/scripts/integracion-api.sh" }
 comprobar(prueba.fetch("env").fetch("ONIEL_FRAGMENTO_API") == '${{ matrix.fragmento }}/${{ strategy.job-total }}',

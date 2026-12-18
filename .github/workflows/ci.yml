@@ -205,7 +205,7 @@ jobs:
       # Un fragmento que falla no cancela los demás: interesa ver todo lo que falla de una vez.
       fail-fast: false
       matrix:
-        fragmento: [1, 2, 3, 4, 5, 6]
+        fragmento: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
     defaults:
       run:
         working-directory: frontend
