@@ -445,6 +445,7 @@ def test_graph_joins_the_lines_at_their_shared_nodes(graph: Graph, network: Red)
             + 53  # de Oviedo a Llanes y Santander
             + 38  # de Santander a Bilbao La Concordia
             + 50  # de La Asunción Universidad a Aranguren
+            + 11  # de Xàtiva a Alcoi
             + 24  # la vía del Miño, la de Tui y el enlace de Guillarei
             + 16  # trece tramos de las variantes y tres divisiones en la 810 y la 824
             + 7  # entre Coto da Torre y A Grandeira
@@ -1351,6 +1352,15 @@ def test_tardienta_solo_comparte_el_tramo_de_tres_carriles(graph: Graph) -> None
                 )
                 for r in rutas
             )
+
+
+def test_el_camino_de_valencia_a_alcoi_usa_una_sola_estacion_en_xativa(graph: Graph) -> None:
+    for a, b in [("valencia-estacio-del-nord", "alcoi"), ("alcoi", "valencia-estacio-del-nord")]:
+        ruta = find_routes(graph, a, b)[0]
+        assert {"xativa", "beniganim", "ontinyent", "cocentaina"} <= set(ruta.node_ids)
+        assert ruta.node_ids.count("xativa") == 1
+        assert ruta.reverse_node_ids == []
+        assert len(ruta.segment_ids) == 11 + 11
 
 
 def test_el_regional_de_leon_sigue_a_bilbao_sin_salto_en_mataporquera(graph: Graph) -> None:

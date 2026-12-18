@@ -506,6 +506,7 @@ def test_snapshot_alternatives_add_up_with_the_counts_of_each_line(
         "oviedo-llanes-santander",
         "santander-bilbao-concordia",
         "asuncion-aranguren",
+        "xativa-alcoi",
     ]
     coverage = _read("coverage.json")
     assert str(exported.date) == coverage["reference_date"]
@@ -650,6 +651,11 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     # En Mataporquera un regional de vía estrecha no puede desviarse al
     # corredor de ancho ibérico de Palencia a Santander.
     assert (len(none), len(without)) == (344, 780)
+    assert [
+        (s.trains, s.without_alternative)
+        for s in exported.segments
+        if s.segment_id.startswith("xativa-alcoi:")
+    ] == [(0, 0)] * 11
     assert [
         (s.trains, s.without_alternative)
         for s in exported.segments
@@ -923,6 +929,7 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
         "oviedo-llanes-santander:",
         "santander-bilbao-concordia:",
         "asuncion-aranguren:",
+        "xativa-alcoi:",
         f"{LAV_OURENSE}:",
         f"{LAV_BURGOS}:",
         f"{LEON_GIJON}:",
@@ -1296,11 +1303,11 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
         )
         == 7
     )
-    # y la línea nueva: 43 trenes de València a Xàtiva, 27 hasta la bifurcación de La Encina, 17
+    # sin la C2 quedan 27 trenes de València a Xàtiva, 27 hasta la bifurcación de La Encina, 17
     # en la variante de Caudete, 21 hasta Villena y 40 de Villena a Alicante. En ninguno se quedan
     # todos sin otro camino: lo tienen los que vienen de Barcelona
     xativa = [s for s in exported.segments if s.segment_id.startswith("valencia-xativa-alicante:")]
-    assert [s.trains for s in xativa] == [43] * 11 + [27, 17, 21] + [40] * 6
+    assert [s.trains for s in xativa] == [27] * 11 + [27, 17, 21] + [40] * 6
     assert all(0 < s.with_alternative < s.trains for s in xativa)
     # un regional de València a Vinaròs (151,0 km) no tiene otro camino: los 1.026 km por Madrid
     # no cuentan

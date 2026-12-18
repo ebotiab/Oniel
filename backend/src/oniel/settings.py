@@ -133,6 +133,7 @@ class Settings(BaseSettings):
         "oviedo-llanes-santander",
         "santander-bilbao-concordia",
         "asuncion-aranguren",
+        "xativa-alcoi",
         "ourense-vigo-guixar",
         "guillarei-tui",
         "enlace-guillarei",

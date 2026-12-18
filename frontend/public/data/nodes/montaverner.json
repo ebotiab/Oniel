@@ -1,0 +1,1 @@
+{"node": {"id": "montaverner", "name": "Montaverner", "kind": "estacion", "rank": "principal", "lon": -0.491448, "lat": 38.884045, "adif_code": "69004", "description": null, "details": {}, "line_id": "xativa-alcoi", "km": 23.708, "reference_pk_km": null, "seq": 5}, "date": "2026-12-18", "calls": [], "destinations": []}

@@ -1,0 +1,1 @@
+{"node": {"id": "albaida", "name": "Albaida", "kind": "estacion", "rank": "principal", "lon": -0.518357, "lat": 38.845761, "adif_code": "69006", "description": null, "details": {}, "line_id": "xativa-alcoi", "km": 28.983, "reference_pk_km": null, "seq": 7}, "date": "2026-12-18", "calls": [], "destinations": []}

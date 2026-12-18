@@ -1,0 +1,292 @@
+{
+  "line": {
+    "id": "xativa-alcoi",
+    "name": "Línea convencional Xàtiva – Alcoi",
+    "short_name": "342",
+    "sort_order": 125,
+    "zone": "levante",
+    "mode": "ferrocarril",
+    "infrastructure_manager": "adif",
+    "gauge_mm": 1668,
+    "max_speed_kmh": null,
+    "tracks": 1,
+    "reference_length_km": 63.715,
+    "status": "disponible",
+    "verification_source_id": "adif-tramos-v68",
+    "description": "En Xàtiva se separan los caminos de Alicante y Alcoi. El de Alcoi bordea el embalse de Bellús y llega a Benigànim. La vía recorre la Vall d’Albaida hasta Ontinyent y cruza la sierra de Agullent para entrar en la provincia de Alicante por Agres. Desde allí baja a Cocentaina y termina en Alcoi.\n\nLos trenes de esta línea están suspendidos por obras desde el 24 de marzo de 2025. Para ir de Valencia a Alcoi, Renfe lleva a los viajeros en Cercanías hasta Xàtiva y en autobús desde allí. El cambio se hace en la misma estación en el viaje de vuelta.",
+    "geometry_source": {
+      "source_id": "adif-tramos-v68",
+      "parts": [
+        {
+          "adif_sections": [
+            "033420010",
+            "033420020"
+          ],
+          "source_id": "adif-tramos-v68",
+          "file": "raw/adif/tramos_2026-12-16.geojson.gz",
+          "trim": false,
+          "from": [
+            -0.5240438,
+            38.9924221
+          ],
+          "to": [
+            -0.4703427,
+            38.7095916
+          ]
+        }
+      ]
+    },
+    "pk_origin_km": 0
+  },
+  "operators": [
+    {
+      "id": "adif",
+      "name": "Adif / Adif Alta Velocidad",
+      "role": "administrador_infraestructura",
+      "source_id": "adif-mapa-red"
+    },
+    {
+      "id": "renfe",
+      "name": "Renfe Viajeros",
+      "role": "operador",
+      "source_id": "renfe-gtfs-av-ld-md"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "xativa",
+      "name": "Xàtiva",
+      "kind": "estacion",
+      "position": {
+        "lon": -0.5245402,
+        "lat": 38.992148
+      },
+      "shared": true,
+      "anchor_geometry": true
+    },
+    {
+      "id": "el-genoves",
+      "name": "El Genovés",
+      "kind": "estacion",
+      "adif_code": "69001",
+      "source_id": "adif-dependencias-xativa-alcoi",
+      "position": {
+        "lon": -0.48512532910732,
+        "lat": 38.9741825942297
+      }
+    },
+    {
+      "id": "beniganim",
+      "name": "Benigànim",
+      "kind": "estacion",
+      "adif_code": "69002",
+      "source_id": "adif-dependencias-xativa-alcoi",
+      "position": {
+        "lon": -0.453262134699615,
+        "lat": 38.9384595939666
+      },
+      "description": "Desde Xàtiva, la vía rodea el embalse de Bellús antes de llegar a Benigànim."
+    },
+    {
+      "id": "la-pobla-del-duc",
+      "name": "La Pobla del Duc",
+      "kind": "estacion",
+      "adif_code": "69003",
+      "source_id": "adif-dependencias-xativa-alcoi",
+      "position": {
+        "lon": -0.445601164924863,
+        "lat": 38.9153366164185
+      }
+    },
+    {
+      "id": "montaverner",
+      "name": "Montaverner",
+      "kind": "estacion",
+      "adif_code": "69004",
+      "source_id": "adif-dependencias-xativa-alcoi",
+      "position": {
+        "lon": -0.491499482784062,
+        "lat": 38.8840895092688
+      }
+    },
+    {
+      "id": "bufali",
+      "name": "Bufali",
+      "kind": "estacion",
+      "adif_code": "69005",
+      "source_id": "adif-dependencias-xativa-alcoi",
+      "position": {
+        "lon": -0.51048881563243,
+        "lat": 38.8674286134047
+      }
+    },
+    {
+      "id": "albaida",
+      "name": "Albaida",
+      "kind": "estacion",
+      "adif_code": "69006",
+      "source_id": "adif-dependencias-xativa-alcoi",
+      "position": {
+        "lon": -0.518245417842628,
+        "lat": 38.845704711763
+      }
+    },
+    {
+      "id": "agullent",
+      "name": "Agullent",
+      "kind": "estacion",
+      "adif_code": "69007",
+      "source_id": "adif-dependencias-xativa-alcoi",
+      "position": {
+        "lon": -0.551208910509905,
+        "lat": 38.8305169575873
+      }
+    },
+    {
+      "id": "ontinyent",
+      "name": "Ontinyent",
+      "kind": "estacion",
+      "adif_code": "69008",
+      "source_id": "adif-dependencias-xativa-alcoi",
+      "position": {
+        "lon": -0.602622528430095,
+        "lat": 38.8095090953504
+      },
+      "description": "Ontinyent es la última estación de la Vall d’Albaida antes de entrar en la provincia de Alicante."
+    },
+    {
+      "id": "agres",
+      "name": "Agres",
+      "kind": "estacion",
+      "adif_code": "69009",
+      "source_id": "adif-dependencias-xativa-alcoi",
+      "position": {
+        "lon": -0.521812637401866,
+        "lat": 38.7968579430505
+      },
+      "description": "Agres queda entre Ontinyent y Cocentaina. Es la primera parada de la provincia de Alicante al venir de Xàtiva."
+    },
+    {
+      "id": "cocentaina",
+      "name": "Cocentaina",
+      "kind": "estacion",
+      "adif_code": "69010",
+      "source_id": "adif-dependencias-xativa-alcoi",
+      "position": {
+        "lon": -0.451774719923144,
+        "lat": 38.7556817838715
+      }
+    },
+    {
+      "id": "alcoi",
+      "name": "Alcoi",
+      "kind": "estacion",
+      "adif_code": "69011",
+      "source_id": "adif-dependencias-xativa-alcoi",
+      "position": {
+        "lon": -0.470277637308077,
+        "lat": 38.709475597886
+      },
+      "description": "La estación de Alcoi es el final de la línea que viene de Xàtiva por Ontinyent."
+    }
+  ],
+  "connections": [],
+  "attribute_sections": [
+    {
+      "attribute": "gauge",
+      "from_node": "xativa",
+      "to_node": "alcoi",
+      "value": "iberico",
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-18",
+      "note": "Ancho ibérico en los dos tramos de la línea 342."
+    },
+    {
+      "attribute": "tracks",
+      "from_node": "xativa",
+      "to_node": "alcoi",
+      "value": 1,
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-18",
+      "note": "Vía única entre Xàtiva y Alcoi."
+    },
+    {
+      "attribute": "electrification",
+      "from_node": "xativa",
+      "to_node": "alcoi",
+      "value": "Sin electrificar",
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-18",
+      "note": "La línea 342 carece de catenaria en ambos tramos."
+    },
+    {
+      "attribute": "proteccion_tren",
+      "from_node": "xativa",
+      "to_node": "alcoi",
+      "value": "asfa",
+      "source_id": "adif-asfa-xativa-alcoi",
+      "checked_on": "2026-12-18",
+      "note": "Balizas ASFA en las instalaciones del bloqueo de la línea."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "xativa",
+      "to_node": "alcoi",
+      "value": "blau",
+      "source_id": "gobierno-bloqueo-xativa-alcoi",
+      "checked_on": "2026-12-18",
+      "note": "El bloqueo de liberación automática en vía única entró en servicio en septiembre de 2023."
+    },
+    {
+      "attribute": "mando",
+      "from_node": "xativa",
+      "to_node": "alcoi",
+      "value": "sin_ctc",
+      "source_id": "gobierno-bloqueo-xativa-alcoi",
+      "checked_on": "2026-12-18",
+      "note": "La puesta en servicio del bloqueo no incluyó el control de tráfico centralizado."
+    }
+  ],
+  "corridor_filter": {
+    "description": "La línea de Xàtiva a Alcoi conserva las paradas del tren. Se han apartado los billetes que enlazan la C2 de Valencia y los autobuses de la línea 342 mientras duren las obras.",
+    "min_node_stops": 2
+  },
+  "stop_mappings": {
+    "64100": {
+      "node": "xativa"
+    },
+    "69001": {
+      "node": "el-genoves"
+    },
+    "69002": {
+      "node": "beniganim"
+    },
+    "69003": {
+      "node": "la-pobla-del-duc"
+    },
+    "69004": {
+      "node": "montaverner"
+    },
+    "69005": {
+      "node": "bufali"
+    },
+    "69006": {
+      "node": "albaida"
+    },
+    "69007": {
+      "node": "agullent"
+    },
+    "69008": {
+      "node": "ontinyent"
+    },
+    "69009": {
+      "node": "agres"
+    },
+    "69010": {
+      "node": "cocentaina"
+    },
+    "69011": {
+      "node": "alcoi"
+    }
+  }
+}

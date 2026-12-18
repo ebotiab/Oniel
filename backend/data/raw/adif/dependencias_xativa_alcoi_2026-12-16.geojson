@@ -1,0 +1,269 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": 19750,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.48512532910732,
+          38.9741825942297
+        ]
+      },
+      "properties": {
+        "FID": 19750,
+        "NOMBRE": "GENOVES (APD)",
+        "COD_DEPEND": "69001",
+        "COD_TRAMO": "033420010",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "461326",
+        "CODIGO_POS": "46894",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4316919.959,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19117,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.453262134699615,
+          38.9384595939666
+        ]
+      },
+      "properties": {
+        "FID": 19117,
+        "NOMBRE": "BENIGANIM (APD)",
+        "COD_DEPEND": "69002",
+        "COD_TRAMO": "033420010",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "460620",
+        "CODIGO_POS": "46830",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4313031.6883,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 21379,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.445601164924863,
+          38.9153366164185
+        ]
+      },
+      "properties": {
+        "FID": 21379,
+        "NOMBRE": "LA POBLA DEL DUC (APD)",
+        "COD_DEPEND": "69003",
+        "COD_TRAMO": "033420010",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "462009",
+        "CODIGO_POS": "46840",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4310483.789,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20267,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.491499482784062,
+          38.8840895092688
+        ]
+      },
+      "properties": {
+        "FID": 20267,
+        "NOMBRE": "MONTABERNER (APD)",
+        "COD_DEPEND": "69004",
+        "COD_TRAMO": "033420010",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "461733",
+        "CODIGO_POS": "46892",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4306905.0819,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19912,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.51048881563243,
+          38.8674286134047
+        ]
+      },
+      "properties": {
+        "FID": 19912,
+        "NOMBRE": "BUFALI (APD)",
+        "COD_DEPEND": "69005",
+        "COD_TRAMO": "033420010",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "460752",
+        "CODIGO_POS": "46891",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4305010.7375,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20268,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.518245417842628,
+          38.845704711763
+        ]
+      },
+      "properties": {
+        "FID": 20268,
+        "NOMBRE": "ALBAIDA (APD)",
+        "COD_DEPEND": "69006",
+        "COD_TRAMO": "033420010",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "460060",
+        "CODIGO_POS": "46860",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4302581.252,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20221,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.551208910509905,
+          38.8305169575873
+        ]
+      },
+      "properties": {
+        "FID": 20221,
+        "NOMBRE": "AGULLENT (APD)",
+        "COD_DEPEND": "69007",
+        "COD_TRAMO": "033420010",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "460044",
+        "CODIGO_POS": "46890",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4300818.3024,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19805,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.602622528430095,
+          38.8095090953504
+        ]
+      },
+      "properties": {
+        "FID": 19805,
+        "NOMBRE": "ONTINYENT",
+        "COD_DEPEND": "69008",
+        "COD_TRAMO": "033420010",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "461846",
+        "CODIGO_POS": "46870",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4298368.239,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20222,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.521812637401866,
+          38.7968579430505
+        ]
+      },
+      "properties": {
+        "FID": 20222,
+        "NOMBRE": "AGRES (APD)",
+        "COD_DEPEND": "69009",
+        "COD_TRAMO": "033420020",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "30036",
+        "CODIGO_POS": "3837",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4297151.333,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20223,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.451774719923144,
+          38.7556817838715
+        ]
+      },
+      "properties": {
+        "FID": 20223,
+        "NOMBRE": "COCENTAINA (APD)",
+        "COD_DEPEND": "69010",
+        "COD_TRAMO": "033420020",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "30566",
+        "CODIGO_POS": "3820",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4292748.4591,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19806,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.470277637308077,
+          38.709475597886
+        ]
+      },
+      "properties": {
+        "FID": 19806,
+        "NOMBRE": "ALCOI",
+        "COD_DEPEND": "69011",
+        "COD_TRAMO": "033420020",
+        "COD_TIPO_D": "A",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "30092",
+        "CODIGO_POS": "3804",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4287575.4123,
+        "V_DESDE": 1
+      }
+    }
+  ]
+}
