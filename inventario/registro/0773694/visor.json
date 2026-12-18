@@ -1,0 +1,195 @@
+{
+  "commit": "07736947b7796691187cc122a89fc14f0ce3dcd8",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-18T06:58:46+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-18T06:02:40.227Z",
+    "fin": "2026-12-18T06:03:47.740Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1619,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/angueira-vilagarcia",
+        "identificador": "esquema",
+        "t": 1187,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/faxil-san-amaro",
+        "identificador": "esquema",
+        "t": 1678,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/arcade-redondela",
+        "identificador": "esquema",
+        "t": 1320,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/angueira-vilagarcia:bif-angueira:padron",
+        "identificador": "lista-servicios",
+        "t": 3884,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/faxil-san-amaro:portela:bif-san-amaro",
+        "identificador": "lista-servicios",
+        "t": 6905,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/arcade-redondela:bif-arcade:cesantes",
+        "identificador": "lista-servicios",
+        "t": 3157,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/nodo/portela",
+        "identificador": "lista-destinos",
+        "t": 4964,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/santiago/vigo-urzaiz",
+        "identificador": "recorrido",
+        "t": 1704,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/vigo-urzaiz/santiago",
+        "identificador": "recorrido",
+        "t": 1542,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/faxil-san-amaro:bif-faxil:portela/cierre/2026-12-18/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 9151,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 6,
+      "oniel.vercel.app net::ERR_ABORTED": 4,
+      "tiles.openfreemap.org net::ERR_ABORTED": 4
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 95
+  },
+  "movil": {
+    "inicio": "2026-12-18T06:03:48.036Z",
+    "fin": "2026-12-18T06:05:09.738Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1341,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/angueira-vilagarcia",
+        "identificador": "esquema",
+        "t": 1071,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/faxil-san-amaro",
+        "identificador": "esquema",
+        "t": 1099,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/arcade-redondela",
+        "identificador": "esquema",
+        "t": 2307,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/angueira-vilagarcia:bif-angueira:padron",
+        "identificador": "lista-servicios",
+        "t": 5967,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/faxil-san-amaro:portela:bif-san-amaro",
+        "identificador": "lista-servicios",
+        "t": 6315,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/arcade-redondela:bif-arcade:cesantes",
+        "identificador": "lista-servicios",
+        "t": 7255,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/nodo/portela",
+        "identificador": "lista-destinos",
+        "t": 6124,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/santiago/vigo-urzaiz",
+        "identificador": "recorrido",
+        "t": 1064,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/vigo-urzaiz/santiago",
+        "identificador": "recorrido",
+        "t": 1899,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/faxil-san-amaro:bif-faxil:portela/cierre/2026-12-18/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 5322,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "tiles.openfreemap.org net::ERR_ABORTED": 1
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 89
+  }
+}

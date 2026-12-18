@@ -1,0 +1,84 @@
+{
+  "commit": "07736947b7796691187cc122a89fc14f0ce3dcd8",
+  "prueba": "En el visor publicado se tomaron tres muestras seguidas al abrir por separado las variantes por Padrón, Portela y Cesantes. Se cotejó en el índice y en cada ficha la posición del último nodo y la longitud acumulada de 27,657, 4,253 y 7,418 km respectivamente. Se comprobaron al menos 950 píxeles de la tinta oscura de la vía, distribuidos en al menos 12 franjas horizontales y 5 verticales del lienzo. Los tiempos incluyen la carga del mapa base y la captura de la pantalla en la máquina de prueba.",
+  "equipos": [
+    {
+      "vista": "movil",
+      "ruta": "/linea/angueira-vilagarcia",
+      "comprobado": "2026-12-18T05:59:47.690Z",
+      "ancho": 413,
+      "alto": 839,
+      "muestras_ms": [
+        16043,
+        16730,
+        17294
+      ],
+      "errores": 0
+    },
+    {
+      "vista": "movil",
+      "ruta": "/linea/faxil-san-amaro",
+      "comprobado": "2026-12-18T05:59:59.099Z",
+      "ancho": 413,
+      "alto": 839,
+      "muestras_ms": [
+        9990,
+        10638,
+        11225
+      ],
+      "errores": 0
+    },
+    {
+      "vista": "movil",
+      "ruta": "/linea/arcade-redondela",
+      "comprobado": "2026-12-18T06:00:08.285Z",
+      "ancho": 413,
+      "alto": 839,
+      "muestras_ms": [
+        7608,
+        8184,
+        8740
+      ],
+      "errores": 0
+    },
+    {
+      "vista": "escritorio",
+      "ruta": "/linea/angueira-vilagarcia",
+      "comprobado": "2026-12-18T06:00:19.816Z",
+      "ancho": 1440,
+      "alto": 900,
+      "muestras_ms": [
+        9004,
+        9891,
+        11203
+      ],
+      "errores": 0
+    },
+    {
+      "vista": "escritorio",
+      "ruta": "/linea/faxil-san-amaro",
+      "comprobado": "2026-12-18T06:00:31.287Z",
+      "ancho": 1440,
+      "alto": 900,
+      "muestras_ms": [
+        9679,
+        10438,
+        11126
+      ],
+      "errores": 0
+    },
+    {
+      "vista": "escritorio",
+      "ruta": "/linea/arcade-redondela",
+      "comprobado": "2026-12-18T06:00:42.687Z",
+      "ancho": 1440,
+      "alto": 900,
+      "muestras_ms": [
+        9244,
+        10152,
+        11034
+      ],
+      "errores": 0
+    }
+  ]
+}
