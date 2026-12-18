@@ -27,6 +27,9 @@ MAX_SNAP_OFFSET_M = 400.0
 MAX_JOIN_M = 500.0
 #: Cuántos nodos cercanos se prueban como arranque y final del trazado.
 TRACE_CANDIDATES = 8
+#: Al sumar kilómetros por partes y por vértices, un mismo límite puede diferir
+#: unas milmillonésimas de km. El contacto en el extremo no aporta ni vía ni velocidad.
+OVERLAP_TOLERANCE_KM = 1e-9
 
 
 @dataclass(frozen=True)
@@ -340,7 +343,7 @@ def speed_summary(line: ChainedLine, km_from: float, km_to: float) -> tuple[int 
     weights: dict[int, float] = defaultdict(float)
     for span in line.speed_spans:
         lo, hi = max(km_from, span.km_from), min(km_to, span.km_to)
-        if hi > lo and span.maxspeed_kmh is not None:
+        if hi - lo > OVERLAP_TOLERANCE_KM and span.maxspeed_kmh is not None:
             weights[span.maxspeed_kmh] += hi - lo
     if not weights:
         return None, None
@@ -405,7 +408,8 @@ def other_geometry_sources(line: ChainedLine, start: float, end: float, primary:
         dict.fromkeys(
             span.source_id
             for span in line.part_spans
-            if span.source_id != primary and min(end, span.km_to) > max(start, span.km_from) + 1e-9
+            if span.source_id != primary
+            and min(end, span.km_to) - max(start, span.km_from) > OVERLAP_TOLERANCE_KM
         )
     )
 

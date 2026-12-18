@@ -1,6 +1,15 @@
 import pytest
 
-from oniel.network.build import BuiltNetwork, chain_osm_relation
+from oniel.geo import Polyline
+from oniel.network.build import (
+    BuiltNetwork,
+    ChainedLine,
+    PartSpan,
+    SpeedSpan,
+    chain_osm_relation,
+    other_geometry_sources,
+    speed_summary,
+)
 
 
 def test_line_is_continuous_and_matches_adif_length(built: BuiltNetwork) -> None:
@@ -60,3 +69,35 @@ def test_chain_reverses_ways_when_needed() -> None:
     assert line.polyline.coords == [(0.0, 0.0), (0.01, 0.0), (0.02, 0.0)]
     assert not line.gaps_km
     assert [s.maxspeed_kmh for s in line.speed_spans] == [200, 160]
+
+
+@pytest.mark.parametrize("centro", [None, 90])
+def test_la_velocidad_del_tramo_vecino_no_pasa_un_limite_compartido(centro: int | None) -> None:
+    # Dos sumas de la misma distancia en la aguja norte de Antequera-Santa Ana.
+    inicio = 117.76495680495968
+    fin = 119.2405167701426
+    izq, der = inicio + 3e-14, fin - 3e-14
+    linea = ChainedLine(
+        Polyline([(-6.0, 37.0), (-4.0, 37.0)]),
+        [SpeedSpan(0, izq, 155), SpeedSpan(inicio, fin, centro), SpeedSpan(der, 121, 160)],
+        part_spans=[
+            PartSpan(0, izq, "antes"),
+            PartSpan(inicio, fin, "anden"),
+            PartSpan(der, 121, "despues"),
+        ],
+    )
+    assert izq > inicio and der < fin
+    assert speed_summary(linea, inicio, fin) == (centro, centro)
+    assert other_geometry_sources(linea, inicio, fin, "anden") == []
+    assert speed_summary(linea, 0, inicio) == (155, 155)
+    assert speed_summary(linea, fin, 121) == (160, 160)
+
+
+def test_un_metro_real_cuenta_para_la_maxima_pero_no_predomina() -> None:
+    linea = ChainedLine(
+        Polyline([(-5.0, 38.0), (-4.9, 38.0)]),
+        [SpeedSpan(0, 1.001, 155), SpeedSpan(1.001, 3, 90)],
+        part_spans=[PartSpan(0, 1.001, "entrada"), PartSpan(1.001, 3, "anden")],
+    )
+    assert speed_summary(linea, 1, 3) == (155, 90)
+    assert other_geometry_sources(linea, 1, 3, "anden") == ["entrada"]

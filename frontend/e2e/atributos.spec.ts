@@ -96,3 +96,21 @@ test.describe('Atributos de tramo: de las secciones de la línea a la ficha', ()
     await page.unrouteAll({ behavior: 'ignoreErrors' })
   })
 })
+
+test('la velocidad que empieza o termina en la aguja no pasa al tramo contiguo', async ({ page }) => {
+  for (const [id, maxima, habitual] of [
+    ['madrid-plasencia:bif-el-chaparral:bif-san-esteban', 85, 85],
+    ['lav-plasencia-badajoz:caceres:bif-la-aldihuela', 145, 120],
+    ['enlace-quintana-raneros:rio-bernesga:bif-leon', 90, 90],
+  ] as const) {
+    await page.goto(`/tramo/${id}`)
+    const ficha = page.getByTestId('detalle-tramo')
+    await expect(ficha).toBeVisible()
+    const asa = page.getByRole('button', { name: 'Ampliar el panel' })
+    if (await asa.isVisible()) await asa.click()
+    const valor = (nombre: string) => ficha.locator('dt').filter({ hasText: nombre }).locator('..').locator('dd')
+    await expect(valor('Velocidad máxima')).toHaveText(`${maxima} km/h`)
+    await ficha.getByTestId('mas-detalle').locator('summary').click()
+    await expect(valor('Velocidad habitual')).toHaveText(`${habitual} km/h`)
+  }
+})
