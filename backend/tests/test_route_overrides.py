@@ -904,6 +904,7 @@ def test_validate_reports_the_rules_and_no_problems() -> None:
         "cordoba-sevilla-convencional.json": {"regionales-entre-los-rosales-y-sevilla": 24},
         "ciudad-real-puertollano-merida.json": {},
         "utrera-osuna-bobadilla.json": {},
+        "bobadilla-el-chorro-malaga.json": {},
         "enlace-cambiador-burgos.json": {
             "cambiador-burgos-valladolid": 93,
             "cambiador-burgos-palencia": 6,

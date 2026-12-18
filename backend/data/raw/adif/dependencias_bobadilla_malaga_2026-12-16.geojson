@@ -1,0 +1,149 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": 19737,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.72774821090879,
+          37.0375586885324
+        ]
+      },
+      "properties": {
+        "FID": 19737,
+        "NOMBRE": "BOBADILLA",
+        "COD_DEPEND": "54400",
+        "COD_TRAMO": "044300100",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "260316",
+        "CODIGO_POS": "29540",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4100434.6229,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 21186,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.75927816216187,
+          36.9072783802158
+        ]
+      },
+      "properties": {
+        "FID": 21186,
+        "NOMBRE": "EL CHORRO-CAMINITO DEL REY",
+        "COD_DEPEND": "54403",
+        "COD_TRAMO": "044300110",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "290120",
+        "CODIGO_POS": "29552",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4086031.7884,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 21188,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.71942783430022,
+          36.8732843074413
+        ]
+      },
+      "properties": {
+        "FID": 21188,
+        "NOMBRE": "LAS MELLIZAS",
+        "COD_DEPEND": "54404",
+        "COD_TRAMO": "044300110",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "290120",
+        "CODIGO_POS": "29593",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4082195.56,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19954,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.6996548759559,
+          36.8198149157075
+        ]
+      },
+      "properties": {
+        "FID": 19954,
+        "NOMBRE": "ALORA",
+        "COD_DEPEND": "54405",
+        "COD_TRAMO": "044300110",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "290120",
+        "CODIGO_POS": "29500",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4076231.8766,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 18673,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.47232714812863,
+          36.6953097059771
+        ]
+      },
+      "properties": {
+        "FID": 18673,
+        "NOMBRE": "LOS PRADOS",
+        "COD_DEPEND": "54412",
+        "COD_TRAMO": "044300120",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "290672",
+        "CODIGO_POS": "29004",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4062082.9104,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19955,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.4324110982723,
+          36.7115091901855
+        ]
+      },
+      "properties": {
+        "FID": 19955,
+        "NOMBRE": "MALAGA MARIA ZAMBRANO",
+        "COD_DEPEND": "54413",
+        "COD_TRAMO": "140300080",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "290672",
+        "CODIGO_POS": "29002",
+        "COD_TITULA": "AV",
+        "UTM_Y": 4063826.0165,
+        "V_DESDE": 1
+      }
+    }
+  ]
+}

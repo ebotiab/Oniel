@@ -349,10 +349,11 @@ Un cierre de todo el día en el tramo de ancho estándar de Portbou a la fronter
 | Aljucén – Garrovilla-Las Vegas (enlace de Aljucén a La Garrovilla) | 16 el 20 de noviembre de 2026 | Ninguno, por lo mismo: los otros dos lados pasan por la bifurcación Granja-Las Encinas |
 | Madrid-Puerta de Atocha – Madrid-Chamartín (túnel por Recoletos, tres tramos) | 42 el 18 de diciembre de 2026 | Hay 20 con alternativa y 22 sin ella. El cálculo respeta la separación de las vías de ancho ibérico y estándar al sur de Madrid. |
 | Sevilla-Santa Justa – Cádiz (línea de Sevilla a Cádiz, la línea entera, dieciséis tramos) | 42 a 56 | Ninguno en la fecha de la prueba. Los 56 van hasta la bifurcación Utrera, donde 14 siguen hacia Osuna y Málaga |
-| Bifurcación Utrera – Osuna – Bobadilla (14 tramos) | 12 a 14 el 18 de diciembre de 2026 | Ninguno. Hasta Osuna circulan 14 trenes. Entre Osuna y Bobadilla siguen 12. Un cierre en Pedrera deja intactos el 13051 y el 13052 |
+| Bifurcación Utrera – Osuna – Bobadilla (14 tramos) | 12 a 14 el 18 de diciembre de 2026 | Por Córdoba para los doce regionales entre Sevilla y Málaga. Los dos del trayecto corto a Osuna se quedan sin alternativa si se corta un tramo entre la bifurcación y Osuna |
+| Bobadilla – Málaga por El Chorro (6 tramos) | 12 el 18 de diciembre de 2026 | Los doce tienen otro camino por Córdoba en el grafo. El rodeo incluye vía de otro ancho. El cálculo no comprueba la compatibilidad del tren |
 | Bifurcación Málaga – Majarabique (LAV) | 89 | Ninguno. Desde la línea de Sevilla a Cádiz (#206) cuentan también los trenes de Madrid a Sevilla y a Cádiz que no paran en Córdoba |
 | Antequera-Santa Ana – Gobantes (11/12/2026) | 59 | Para 47, por Granada y el enlace. Los otros doce tienen un recorrido demasiado corto para ese rodeo |
-| Gobantes – Málaga-María Zambrano (tres tramos, 11/12/2026) | 65 | Ninguno. Los tres tramos dan acceso a Málaga desde los dos corredores |
+| Gobantes – Málaga-María Zambrano (tres tramos, 18/12/2026) | 50 | En los tres tramos, 32 tienen otro camino en el grafo y 18 se quedan sin alternativa |
 | Gobantes – Bobadilla (014, 11/12/2026) | 6 | Ninguno de los seis Avant tiene otro camino que cumpla las reglas de giro y el límite de rodeo |
 | Majarabique – Sevilla-Santa Justa (LAV) | 87 | Ninguno |
 | Espelúy – Mengíbar-Artichuela (línea de Jaén) | 26 | Ninguno |

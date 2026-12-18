@@ -227,9 +227,12 @@ def test_stops_on_each_side_leave_by_the_right_node(spec: NetworkSpec) -> None:
         assert sm[stop_id].exits == ["sevilla-santa-justa"] and not sm[stop_id].via
     for stop_id in ("01003", OSUNA, "54400", "54413"):
         assert sm[stop_id].exits == ["bif-utrera"]
-        (por_osuna,) = sm[stop_id].via
+        por_osuna, *resto = sm[stop_id].via
         assert (por_osuna.line, por_osuna.node) == ("utrera-osuna-bobadilla", "bif-utrera")
-        assert por_osuna.external_exit == ("bobadilla" if stop_id == "54413" else None)
+        assert por_osuna.external_exit is None
+        assert [(v.line, v.node) for v in resto] == (
+            [("bobadilla-el-chorro-malaga", "bobadilla")] if stop_id == "54413" else []
+        )
     # los Alvia que paran en Córdoba llegan a Santa Justa por la alta velocidad
     (rule,) = spec.route_overrides
     assert rule.consecutive_stop_ids == [JEREZ, SEVILLA, CORDOBA]

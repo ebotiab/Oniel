@@ -498,6 +498,7 @@ def test_snapshot_alternatives_add_up_with_the_counts_of_each_line(
         "cordoba-sevilla-convencional",
         "ciudad-real-puertollano-merida",
         "utrera-osuna-bobadilla",
+        "bobadilla-el-chorro-malaga",
     ]
     coverage = _read("coverage.json")
     assert str(exported.date) == coverage["reference_date"]
@@ -630,12 +631,19 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     # Por Puertollano se abre una segunda salida de Extremadura hacia Madrid.
     # En Osuna terminan los 13051 y 13052. En Antequera-Santa Ana las vías
     # de ancho ibérico y las de alta velocidad están separadas.
-    assert (len(none), len(without)) == (225, 597)
+    # La salida por El Chorro da otro camino físico a los doce Sevilla–Málaga.
+    # En el cálculo topológico no se exige compatibilidad de ancho o de tracción.
+    assert (len(none), len(without)) == (203, 588)
+    assert [
+        (s.trains, s.without_alternative)
+        for s in exported.segments
+        if s.segment_id.startswith("bobadilla-el-chorro-malaga:")
+    ] == [(12, 0)] * 6
     assert [
         (s.trains, s.without_alternative)
         for s in exported.segments
         if s.segment_id.startswith("utrera-osuna-bobadilla:")
-    ] == [(14, 14)] * 5 + [(12, 12)] * 9
+    ] == [(14, 2)] * 5 + [(12, 0)] * 9
     assert [
         (s.trains, s.without_alternative)
         for s in exported.segments
@@ -727,8 +735,18 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     assert [(s.trains, s.without_alternative) for s in norte] == [(64, 32)] * 4
     assert _of(exported.segments, f"{EJE_ATLANTICO}:santiago:bif-rio-sar").with_alternative == 42
     cadiz = {k: n for k, n in none.items() if k.startswith(f"{SEVILLA_CADIZ}:")}
-    # la de Sevilla a Cádiz, entera: 48 trenes hasta la bifurcación Utrera y 34 desde allí
-    assert len(cadiz) == 16 and sorted(set(cadiz.values())) == [34, 48]
+    # De los 48 hasta la bifurcación Utrera, doce pueden llegar por Córdoba.
+    assert len(cadiz) == 11 and set(cadiz.values()) == {34}
+    assert [
+        (s.trains, s.without_alternative)
+        for s in exported.segments
+        if s.segment_id.startswith(f"{SEVILLA_CADIZ}:")
+    ] == [(48, 36)] * 5 + [(34, 34)] * 11
+    assert [
+        (s.trains, s.without_alternative)
+        for s in exported.segments
+        if s.segment_id.startswith(f"{LAV_MALAGA}:")
+    ][-3:] == [(63, 18)] * 3
     ramales = {
         k: n
         for k, n in none.items()
@@ -848,6 +866,7 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
         "cordoba-sevilla-convencional:",
         "ciudad-real-puertollano-merida:",
         "utrera-osuna-bobadilla:",
+        "bobadilla-el-chorro-malaga:",
         f"{LAV_OURENSE}:",
         f"{LAV_BURGOS}:",
         f"{LEON_GIJON}:",
@@ -920,10 +939,6 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
         "ourense-vigo-guixar:aguja-redondela:redondela": 15,
         "ourense-vigo-guixar:redondela:bif-chapela": 15,
         "ourense-vigo-guixar:bif-chapela:vigo-guixar": 15,
-        # Los tres tramos al sur de Gobantes son comunes a los trenes de Málaga.
-        f"{LAV_MALAGA}:bif-gobantes:pb-alora": 63,
-        f"{LAV_MALAGA}:pb-alora:paet-los-prados": 63,
-        f"{LAV_MALAGA}:paet-los-prados:malaga-maria-zambrano": 63,
     }
     # El rodeo que antes terminaba en Pinar no lleva al origen real en Príncipe Pío.
     convencional = [

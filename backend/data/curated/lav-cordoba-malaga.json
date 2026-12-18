@@ -61,7 +61,15 @@
     {"id": "paet-los-prados", "name": "Los Prados", "kind": "paet", "rank": "secundario", "position": {"km": 149.488}, "reference_pk_km": 149.488,
      "description": "Puesto de adelantamiento y estacionamiento de trenes (PAET) a la entrada de Málaga. No tiene servicio de viajeros en la línea de alta velocidad."},
     {"id": "malaga-maria-zambrano", "name": "Málaga-María Zambrano", "kind": "estacion", "adif_code": "54413", "position": {"lon": -4.4323605, "lat": 36.7116198}, "reference_pk_km": 154.517,
-     "description": "Estación término de Málaga y final de la línea. La alta velocidad llegó a ella el 23 de diciembre de 2007. Tiene vías de los dos anchos: de aquí salen también los trenes de Cercanías y los de la línea convencional."}
+     "description": "La alta velocidad llegó a Málaga-María Zambrano el 23 de diciembre de 2007. Los regionales que vienen por Bobadilla terminan en las vías de ancho ibérico. Las vías de alta velocidad son de ancho estándar.",
+     "details": {
+       "track_groups": {
+         "lav-cordoba-malaga": "estandar",
+         "bobadilla-el-chorro-malaga": "iberico"
+       },
+       "track_groups_source_id": "adif-tramos-v68",
+       "track_groups_checked_on": "2026-12-18"
+     }}
   ],
   "attribute_sections": [
     {"attribute": "proteccion_tren", "from_node": "bif-malaga", "to_node": "antequera-santa-ana", "value": "ertms_n1_n2_asfa", "source_id": "adif-declaracion-red-2026-mapas", "checked_on": "2026-11-12", "note": "Mapa 4: símbolos de «ERTMS N1 y 2» (se comprobó el color con el de la leyenda) y de ASFA de alta velocidad junto a la línea, entre Córdoba y Antequera-Santa Ana."},
