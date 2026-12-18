@@ -1,0 +1,1512 @@
+{
+  "commit": "632b3e5550fb65805d1ffcb2b26310a7f2b52411",
+  "consultado": "2026-12-18T23:24:00.521Z",
+  "dias": [
+    {
+      "date": "2026-12-16",
+      "trenes": [
+        "13900",
+        "13901",
+        "13902",
+        "13903",
+        "13904",
+        "13905",
+        "13908",
+        "13909",
+        "13910",
+        "13911"
+      ],
+      "compartidos": [
+        "utrera-osuna-bobadilla:antequera-santa-ana:aguja-antequera-sur",
+        "utrera-osuna-bobadilla:aguja-antequera-sur:aguja-las-maravillas"
+      ],
+      "cerrados": [
+        "antequera-av-las-maravillas:aguja-las-maravillas:inicio-catenaria-las-maravillas",
+        "antequera-av-las-maravillas:inicio-catenaria-las-maravillas:bif-las-maravillas",
+        "antequera-av-las-maravillas:bif-las-maravillas:bif-la-veronica",
+        "antequera-av-las-maravillas:bif-la-veronica:antequera-av"
+      ],
+      "enlace": [
+        "enlace-cambiador-antequera:antequera-santa-ana:cambiador-antequera",
+        "enlace-cambiador-antequera:cambiador-antequera:aguja-antequera-sur"
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "trenes": [
+        "13900",
+        "13901",
+        "13902",
+        "13903",
+        "13904",
+        "13905",
+        "13908",
+        "13909",
+        "13910",
+        "13911"
+      ],
+      "compartidos": [
+        "utrera-osuna-bobadilla:antequera-santa-ana:aguja-antequera-sur",
+        "utrera-osuna-bobadilla:aguja-antequera-sur:aguja-las-maravillas"
+      ],
+      "cerrados": [
+        "antequera-av-las-maravillas:aguja-las-maravillas:inicio-catenaria-las-maravillas",
+        "antequera-av-las-maravillas:inicio-catenaria-las-maravillas:bif-las-maravillas",
+        "antequera-av-las-maravillas:bif-las-maravillas:bif-la-veronica",
+        "antequera-av-las-maravillas:bif-la-veronica:antequera-av"
+      ],
+      "enlace": [
+        "enlace-cambiador-antequera:antequera-santa-ana:cambiador-antequera",
+        "enlace-cambiador-antequera:cambiador-antequera:aguja-antequera-sur"
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "trenes": [
+        "13900",
+        "13901",
+        "13902",
+        "13903",
+        "13904",
+        "13905",
+        "13906",
+        "13907",
+        "13908",
+        "13909",
+        "13910",
+        "13911"
+      ],
+      "compartidos": [
+        "utrera-osuna-bobadilla:antequera-santa-ana:aguja-antequera-sur",
+        "utrera-osuna-bobadilla:aguja-antequera-sur:aguja-las-maravillas"
+      ],
+      "cerrados": [
+        "antequera-av-las-maravillas:aguja-las-maravillas:inicio-catenaria-las-maravillas",
+        "antequera-av-las-maravillas:inicio-catenaria-las-maravillas:bif-las-maravillas",
+        "antequera-av-las-maravillas:bif-las-maravillas:bif-la-veronica",
+        "antequera-av-las-maravillas:bif-la-veronica:antequera-av"
+      ],
+      "enlace": [
+        "enlace-cambiador-antequera:antequera-santa-ana:cambiador-antequera",
+        "enlace-cambiador-antequera:cambiador-antequera:aguja-antequera-sur"
+      ]
+    },
+    {
+      "date": "2026-12-19",
+      "trenes": [
+        "13900",
+        "13901",
+        "13902",
+        "13903",
+        "13904",
+        "13905",
+        "13908",
+        "13909",
+        "13910",
+        "13911"
+      ],
+      "compartidos": [
+        "utrera-osuna-bobadilla:antequera-santa-ana:aguja-antequera-sur",
+        "utrera-osuna-bobadilla:aguja-antequera-sur:aguja-las-maravillas"
+      ],
+      "cerrados": [
+        "antequera-av-las-maravillas:aguja-las-maravillas:inicio-catenaria-las-maravillas",
+        "antequera-av-las-maravillas:inicio-catenaria-las-maravillas:bif-las-maravillas",
+        "antequera-av-las-maravillas:bif-las-maravillas:bif-la-veronica",
+        "antequera-av-las-maravillas:bif-la-veronica:antequera-av"
+      ],
+      "enlace": [
+        "enlace-cambiador-antequera:antequera-santa-ana:cambiador-antequera",
+        "enlace-cambiador-antequera:cambiador-antequera:aguja-antequera-sur"
+      ]
+    },
+    {
+      "date": "2026-12-20",
+      "trenes": [
+        "13900",
+        "13901",
+        "13902",
+        "13903",
+        "13904",
+        "13905",
+        "13906",
+        "13907",
+        "13908",
+        "13909",
+        "13910",
+        "13911"
+      ],
+      "compartidos": [
+        "utrera-osuna-bobadilla:antequera-santa-ana:aguja-antequera-sur",
+        "utrera-osuna-bobadilla:aguja-antequera-sur:aguja-las-maravillas"
+      ],
+      "cerrados": [
+        "antequera-av-las-maravillas:aguja-las-maravillas:inicio-catenaria-las-maravillas",
+        "antequera-av-las-maravillas:inicio-catenaria-las-maravillas:bif-las-maravillas",
+        "antequera-av-las-maravillas:bif-las-maravillas:bif-la-veronica",
+        "antequera-av-las-maravillas:bif-la-veronica:antequera-av"
+      ],
+      "enlace": [
+        "enlace-cambiador-antequera:antequera-santa-ana:cambiador-antequera",
+        "enlace-cambiador-antequera:cambiador-antequera:aguja-antequera-sur"
+      ]
+    },
+    {
+      "date": "2026-12-21",
+      "trenes": [
+        "13900",
+        "13901",
+        "13902",
+        "13903",
+        "13904",
+        "13905",
+        "13908",
+        "13909",
+        "13910",
+        "13911"
+      ],
+      "compartidos": [
+        "utrera-osuna-bobadilla:antequera-santa-ana:aguja-antequera-sur",
+        "utrera-osuna-bobadilla:aguja-antequera-sur:aguja-las-maravillas"
+      ],
+      "cerrados": [
+        "antequera-av-las-maravillas:aguja-las-maravillas:inicio-catenaria-las-maravillas",
+        "antequera-av-las-maravillas:inicio-catenaria-las-maravillas:bif-las-maravillas",
+        "antequera-av-las-maravillas:bif-las-maravillas:bif-la-veronica",
+        "antequera-av-las-maravillas:bif-la-veronica:antequera-av"
+      ],
+      "enlace": [
+        "enlace-cambiador-antequera:antequera-santa-ana:cambiador-antequera",
+        "enlace-cambiador-antequera:cambiador-antequera:aguja-antequera-sur"
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "trenes": [
+        "13900",
+        "13901",
+        "13902",
+        "13903",
+        "13904",
+        "13905",
+        "13908",
+        "13909",
+        "13910",
+        "13911"
+      ],
+      "compartidos": [
+        "utrera-osuna-bobadilla:antequera-santa-ana:aguja-antequera-sur",
+        "utrera-osuna-bobadilla:aguja-antequera-sur:aguja-las-maravillas"
+      ],
+      "cerrados": [
+        "antequera-av-las-maravillas:aguja-las-maravillas:inicio-catenaria-las-maravillas",
+        "antequera-av-las-maravillas:inicio-catenaria-las-maravillas:bif-las-maravillas",
+        "antequera-av-las-maravillas:bif-las-maravillas:bif-la-veronica",
+        "antequera-av-las-maravillas:bif-la-veronica:antequera-av"
+      ],
+      "enlace": [
+        "enlace-cambiador-antequera:antequera-santa-ana:cambiador-antequera",
+        "enlace-cambiador-antequera:cambiador-antequera:aguja-antequera-sur"
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "trenes": [
+        "13900",
+        "13901",
+        "13902",
+        "13903",
+        "13904",
+        "13905",
+        "13908",
+        "13909",
+        "13910",
+        "13911"
+      ],
+      "compartidos": [
+        "utrera-osuna-bobadilla:antequera-santa-ana:aguja-antequera-sur",
+        "utrera-osuna-bobadilla:aguja-antequera-sur:aguja-las-maravillas"
+      ],
+      "cerrados": [
+        "antequera-av-las-maravillas:aguja-las-maravillas:inicio-catenaria-las-maravillas",
+        "antequera-av-las-maravillas:inicio-catenaria-las-maravillas:bif-las-maravillas",
+        "antequera-av-las-maravillas:bif-las-maravillas:bif-la-veronica",
+        "antequera-av-las-maravillas:bif-la-veronica:antequera-av"
+      ],
+      "enlace": [
+        "enlace-cambiador-antequera:antequera-santa-ana:cambiador-antequera",
+        "enlace-cambiador-antequera:cambiador-antequera:aguja-antequera-sur"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "trenes": [
+        "13900",
+        "13901",
+        "13902",
+        "13903",
+        "13904",
+        "13905",
+        "13906",
+        "13907",
+        "13908",
+        "13909"
+      ],
+      "compartidos": [
+        "utrera-osuna-bobadilla:antequera-santa-ana:aguja-antequera-sur",
+        "utrera-osuna-bobadilla:aguja-antequera-sur:aguja-las-maravillas"
+      ],
+      "cerrados": [
+        "antequera-av-las-maravillas:aguja-las-maravillas:inicio-catenaria-las-maravillas",
+        "antequera-av-las-maravillas:inicio-catenaria-las-maravillas:bif-las-maravillas",
+        "antequera-av-las-maravillas:bif-las-maravillas:bif-la-veronica",
+        "antequera-av-las-maravillas:bif-la-veronica:antequera-av"
+      ],
+      "enlace": [
+        "enlace-cambiador-antequera:antequera-santa-ana:cambiador-antequera",
+        "enlace-cambiador-antequera:cambiador-antequera:aguja-antequera-sur"
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "trenes": [
+        "13902",
+        "13903",
+        "13904",
+        "13905",
+        "13908",
+        "13909",
+        "13910",
+        "13911"
+      ],
+      "compartidos": [
+        "utrera-osuna-bobadilla:antequera-santa-ana:aguja-antequera-sur",
+        "utrera-osuna-bobadilla:aguja-antequera-sur:aguja-las-maravillas"
+      ],
+      "cerrados": [
+        "antequera-av-las-maravillas:aguja-las-maravillas:inicio-catenaria-las-maravillas",
+        "antequera-av-las-maravillas:inicio-catenaria-las-maravillas:bif-las-maravillas",
+        "antequera-av-las-maravillas:bif-las-maravillas:bif-la-veronica",
+        "antequera-av-las-maravillas:bif-la-veronica:antequera-av"
+      ],
+      "enlace": [
+        "enlace-cambiador-antequera:antequera-santa-ana:cambiador-antequera",
+        "enlace-cambiador-antequera:cambiador-antequera:aguja-antequera-sur"
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "trenes": [
+        "13900",
+        "13901",
+        "13902",
+        "13903",
+        "13904",
+        "13905",
+        "13908",
+        "13909",
+        "13910",
+        "13911"
+      ],
+      "compartidos": [
+        "utrera-osuna-bobadilla:antequera-santa-ana:aguja-antequera-sur",
+        "utrera-osuna-bobadilla:aguja-antequera-sur:aguja-las-maravillas"
+      ],
+      "cerrados": [
+        "antequera-av-las-maravillas:aguja-las-maravillas:inicio-catenaria-las-maravillas",
+        "antequera-av-las-maravillas:inicio-catenaria-las-maravillas:bif-las-maravillas",
+        "antequera-av-las-maravillas:bif-las-maravillas:bif-la-veronica",
+        "antequera-av-las-maravillas:bif-la-veronica:antequera-av"
+      ],
+      "enlace": [
+        "enlace-cambiador-antequera:antequera-santa-ana:cambiador-antequera",
+        "enlace-cambiador-antequera:cambiador-antequera:aguja-antequera-sur"
+      ]
+    },
+    {
+      "date": "2026-12-27",
+      "trenes": [
+        "13900",
+        "13901",
+        "13902",
+        "13903",
+        "13904",
+        "13905",
+        "13906",
+        "13907",
+        "13908",
+        "13909",
+        "13910",
+        "13911"
+      ],
+      "compartidos": [
+        "utrera-osuna-bobadilla:antequera-santa-ana:aguja-antequera-sur",
+        "utrera-osuna-bobadilla:aguja-antequera-sur:aguja-las-maravillas"
+      ],
+      "cerrados": [
+        "antequera-av-las-maravillas:aguja-las-maravillas:inicio-catenaria-las-maravillas",
+        "antequera-av-las-maravillas:inicio-catenaria-las-maravillas:bif-las-maravillas",
+        "antequera-av-las-maravillas:bif-las-maravillas:bif-la-veronica",
+        "antequera-av-las-maravillas:bif-la-veronica:antequera-av"
+      ],
+      "enlace": [
+        "enlace-cambiador-antequera:antequera-santa-ana:cambiador-antequera",
+        "enlace-cambiador-antequera:cambiador-antequera:aguja-antequera-sur"
+      ]
+    },
+    {
+      "date": "2026-12-28",
+      "trenes": [
+        "13900",
+        "13901",
+        "13902",
+        "13903",
+        "13904",
+        "13905",
+        "13908",
+        "13909",
+        "13910",
+        "13911"
+      ],
+      "compartidos": [
+        "utrera-osuna-bobadilla:antequera-santa-ana:aguja-antequera-sur",
+        "utrera-osuna-bobadilla:aguja-antequera-sur:aguja-las-maravillas"
+      ],
+      "cerrados": [
+        "antequera-av-las-maravillas:aguja-las-maravillas:inicio-catenaria-las-maravillas",
+        "antequera-av-las-maravillas:inicio-catenaria-las-maravillas:bif-las-maravillas",
+        "antequera-av-las-maravillas:bif-las-maravillas:bif-la-veronica",
+        "antequera-av-las-maravillas:bif-la-veronica:antequera-av"
+      ],
+      "enlace": [
+        "enlace-cambiador-antequera:antequera-santa-ana:cambiador-antequera",
+        "enlace-cambiador-antequera:cambiador-antequera:aguja-antequera-sur"
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "trenes": [
+        "13900",
+        "13901",
+        "13902",
+        "13903",
+        "13904",
+        "13905",
+        "13908",
+        "13909",
+        "13910",
+        "13911"
+      ],
+      "compartidos": [
+        "utrera-osuna-bobadilla:antequera-santa-ana:aguja-antequera-sur",
+        "utrera-osuna-bobadilla:aguja-antequera-sur:aguja-las-maravillas"
+      ],
+      "cerrados": [
+        "antequera-av-las-maravillas:aguja-las-maravillas:inicio-catenaria-las-maravillas",
+        "antequera-av-las-maravillas:inicio-catenaria-las-maravillas:bif-las-maravillas",
+        "antequera-av-las-maravillas:bif-las-maravillas:bif-la-veronica",
+        "antequera-av-las-maravillas:bif-la-veronica:antequera-av"
+      ],
+      "enlace": [
+        "enlace-cambiador-antequera:antequera-santa-ana:cambiador-antequera",
+        "enlace-cambiador-antequera:cambiador-antequera:aguja-antequera-sur"
+      ]
+    },
+    {
+      "date": "2026-12-30",
+      "trenes": [
+        "13900",
+        "13901",
+        "13902",
+        "13903",
+        "13904",
+        "13905",
+        "13908",
+        "13909",
+        "13910",
+        "13911"
+      ],
+      "compartidos": [
+        "utrera-osuna-bobadilla:antequera-santa-ana:aguja-antequera-sur",
+        "utrera-osuna-bobadilla:aguja-antequera-sur:aguja-las-maravillas"
+      ],
+      "cerrados": [
+        "antequera-av-las-maravillas:aguja-las-maravillas:inicio-catenaria-las-maravillas",
+        "antequera-av-las-maravillas:inicio-catenaria-las-maravillas:bif-las-maravillas",
+        "antequera-av-las-maravillas:bif-las-maravillas:bif-la-veronica",
+        "antequera-av-las-maravillas:bif-la-veronica:antequera-av"
+      ],
+      "enlace": [
+        "enlace-cambiador-antequera:antequera-santa-ana:cambiador-antequera",
+        "enlace-cambiador-antequera:cambiador-antequera:aguja-antequera-sur"
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "trenes": [
+        "13900",
+        "13901",
+        "13902",
+        "13903",
+        "13904",
+        "13905",
+        "13906",
+        "13907",
+        "13908",
+        "13909"
+      ],
+      "compartidos": [
+        "utrera-osuna-bobadilla:antequera-santa-ana:aguja-antequera-sur",
+        "utrera-osuna-bobadilla:aguja-antequera-sur:aguja-las-maravillas"
+      ],
+      "cerrados": [
+        "antequera-av-las-maravillas:aguja-las-maravillas:inicio-catenaria-las-maravillas",
+        "antequera-av-las-maravillas:inicio-catenaria-las-maravillas:bif-las-maravillas",
+        "antequera-av-las-maravillas:bif-las-maravillas:bif-la-veronica",
+        "antequera-av-las-maravillas:bif-la-veronica:antequera-av"
+      ],
+      "enlace": [
+        "enlace-cambiador-antequera:antequera-santa-ana:cambiador-antequera",
+        "enlace-cambiador-antequera:cambiador-antequera:aguja-antequera-sur"
+      ]
+    },
+    {
+      "date": "2027-01-01",
+      "trenes": [
+        "13902",
+        "13903",
+        "13904",
+        "13905",
+        "13908",
+        "13909",
+        "13910",
+        "13911"
+      ],
+      "compartidos": [
+        "utrera-osuna-bobadilla:antequera-santa-ana:aguja-antequera-sur",
+        "utrera-osuna-bobadilla:aguja-antequera-sur:aguja-las-maravillas"
+      ],
+      "cerrados": [
+        "antequera-av-las-maravillas:aguja-las-maravillas:inicio-catenaria-las-maravillas",
+        "antequera-av-las-maravillas:inicio-catenaria-las-maravillas:bif-las-maravillas",
+        "antequera-av-las-maravillas:bif-las-maravillas:bif-la-veronica",
+        "antequera-av-las-maravillas:bif-la-veronica:antequera-av"
+      ],
+      "enlace": [
+        "enlace-cambiador-antequera:antequera-santa-ana:cambiador-antequera",
+        "enlace-cambiador-antequera:cambiador-antequera:aguja-antequera-sur"
+      ]
+    },
+    {
+      "date": "2027-01-02",
+      "trenes": [
+        "13900",
+        "13901",
+        "13902",
+        "13903",
+        "13904",
+        "13905",
+        "13908",
+        "13909",
+        "13910",
+        "13911"
+      ],
+      "compartidos": [
+        "utrera-osuna-bobadilla:antequera-santa-ana:aguja-antequera-sur",
+        "utrera-osuna-bobadilla:aguja-antequera-sur:aguja-las-maravillas"
+      ],
+      "cerrados": [
+        "antequera-av-las-maravillas:aguja-las-maravillas:inicio-catenaria-las-maravillas",
+        "antequera-av-las-maravillas:inicio-catenaria-las-maravillas:bif-las-maravillas",
+        "antequera-av-las-maravillas:bif-las-maravillas:bif-la-veronica",
+        "antequera-av-las-maravillas:bif-la-veronica:antequera-av"
+      ],
+      "enlace": [
+        "enlace-cambiador-antequera:antequera-santa-ana:cambiador-antequera",
+        "enlace-cambiador-antequera:cambiador-antequera:aguja-antequera-sur"
+      ]
+    },
+    {
+      "date": "2027-01-03",
+      "trenes": [
+        "13900",
+        "13901",
+        "13902",
+        "13903",
+        "13904",
+        "13905",
+        "13906",
+        "13907",
+        "13908",
+        "13909",
+        "13910",
+        "13911"
+      ],
+      "compartidos": [
+        "utrera-osuna-bobadilla:antequera-santa-ana:aguja-antequera-sur",
+        "utrera-osuna-bobadilla:aguja-antequera-sur:aguja-las-maravillas"
+      ],
+      "cerrados": [
+        "antequera-av-las-maravillas:aguja-las-maravillas:inicio-catenaria-las-maravillas",
+        "antequera-av-las-maravillas:inicio-catenaria-las-maravillas:bif-las-maravillas",
+        "antequera-av-las-maravillas:bif-las-maravillas:bif-la-veronica",
+        "antequera-av-las-maravillas:bif-la-veronica:antequera-av"
+      ],
+      "enlace": [
+        "enlace-cambiador-antequera:antequera-santa-ana:cambiador-antequera",
+        "enlace-cambiador-antequera:cambiador-antequera:aguja-antequera-sur"
+      ]
+    },
+    {
+      "date": "2027-01-04",
+      "trenes": [
+        "13900",
+        "13901",
+        "13902",
+        "13903",
+        "13904",
+        "13905",
+        "13908",
+        "13909",
+        "13910",
+        "13911"
+      ],
+      "compartidos": [
+        "utrera-osuna-bobadilla:antequera-santa-ana:aguja-antequera-sur",
+        "utrera-osuna-bobadilla:aguja-antequera-sur:aguja-las-maravillas"
+      ],
+      "cerrados": [
+        "antequera-av-las-maravillas:aguja-las-maravillas:inicio-catenaria-las-maravillas",
+        "antequera-av-las-maravillas:inicio-catenaria-las-maravillas:bif-las-maravillas",
+        "antequera-av-las-maravillas:bif-las-maravillas:bif-la-veronica",
+        "antequera-av-las-maravillas:bif-la-veronica:antequera-av"
+      ],
+      "enlace": [
+        "enlace-cambiador-antequera:antequera-santa-ana:cambiador-antequera",
+        "enlace-cambiador-antequera:cambiador-antequera:aguja-antequera-sur"
+      ]
+    },
+    {
+      "date": "2027-01-05",
+      "trenes": [
+        "13900",
+        "13901",
+        "13902",
+        "13903",
+        "13904",
+        "13905",
+        "13908",
+        "13909",
+        "13910",
+        "13911"
+      ],
+      "compartidos": [
+        "utrera-osuna-bobadilla:antequera-santa-ana:aguja-antequera-sur",
+        "utrera-osuna-bobadilla:aguja-antequera-sur:aguja-las-maravillas"
+      ],
+      "cerrados": [
+        "antequera-av-las-maravillas:aguja-las-maravillas:inicio-catenaria-las-maravillas",
+        "antequera-av-las-maravillas:inicio-catenaria-las-maravillas:bif-las-maravillas",
+        "antequera-av-las-maravillas:bif-las-maravillas:bif-la-veronica",
+        "antequera-av-las-maravillas:bif-la-veronica:antequera-av"
+      ],
+      "enlace": [
+        "enlace-cambiador-antequera:antequera-santa-ana:cambiador-antequera",
+        "enlace-cambiador-antequera:cambiador-antequera:aguja-antequera-sur"
+      ]
+    },
+    {
+      "date": "2027-01-06",
+      "trenes": [
+        "13900",
+        "13901",
+        "13902",
+        "13903",
+        "13904",
+        "13905",
+        "13908",
+        "13909",
+        "13910",
+        "13911"
+      ],
+      "compartidos": [
+        "utrera-osuna-bobadilla:antequera-santa-ana:aguja-antequera-sur",
+        "utrera-osuna-bobadilla:aguja-antequera-sur:aguja-las-maravillas"
+      ],
+      "cerrados": [
+        "antequera-av-las-maravillas:aguja-las-maravillas:inicio-catenaria-las-maravillas",
+        "antequera-av-las-maravillas:inicio-catenaria-las-maravillas:bif-las-maravillas",
+        "antequera-av-las-maravillas:bif-las-maravillas:bif-la-veronica",
+        "antequera-av-las-maravillas:bif-la-veronica:antequera-av"
+      ],
+      "enlace": [
+        "enlace-cambiador-antequera:antequera-santa-ana:cambiador-antequera",
+        "enlace-cambiador-antequera:cambiador-antequera:aguja-antequera-sur"
+      ]
+    },
+    {
+      "date": "2027-01-07",
+      "trenes": [
+        "13900",
+        "13901",
+        "13902",
+        "13903",
+        "13904",
+        "13905",
+        "13908",
+        "13909",
+        "13910",
+        "13911"
+      ],
+      "compartidos": [
+        "utrera-osuna-bobadilla:antequera-santa-ana:aguja-antequera-sur",
+        "utrera-osuna-bobadilla:aguja-antequera-sur:aguja-las-maravillas"
+      ],
+      "cerrados": [
+        "antequera-av-las-maravillas:aguja-las-maravillas:inicio-catenaria-las-maravillas",
+        "antequera-av-las-maravillas:inicio-catenaria-las-maravillas:bif-las-maravillas",
+        "antequera-av-las-maravillas:bif-las-maravillas:bif-la-veronica",
+        "antequera-av-las-maravillas:bif-la-veronica:antequera-av"
+      ],
+      "enlace": [
+        "enlace-cambiador-antequera:antequera-santa-ana:cambiador-antequera",
+        "enlace-cambiador-antequera:cambiador-antequera:aguja-antequera-sur"
+      ]
+    },
+    {
+      "date": "2027-01-08",
+      "trenes": [
+        "13900",
+        "13901",
+        "13902",
+        "13903",
+        "13904",
+        "13905",
+        "13906",
+        "13907",
+        "13908",
+        "13909",
+        "13910",
+        "13911"
+      ],
+      "compartidos": [
+        "utrera-osuna-bobadilla:antequera-santa-ana:aguja-antequera-sur",
+        "utrera-osuna-bobadilla:aguja-antequera-sur:aguja-las-maravillas"
+      ],
+      "cerrados": [
+        "antequera-av-las-maravillas:aguja-las-maravillas:inicio-catenaria-las-maravillas",
+        "antequera-av-las-maravillas:inicio-catenaria-las-maravillas:bif-las-maravillas",
+        "antequera-av-las-maravillas:bif-las-maravillas:bif-la-veronica",
+        "antequera-av-las-maravillas:bif-la-veronica:antequera-av"
+      ],
+      "enlace": [
+        "enlace-cambiador-antequera:antequera-santa-ana:cambiador-antequera",
+        "enlace-cambiador-antequera:cambiador-antequera:aguja-antequera-sur"
+      ]
+    },
+    {
+      "date": "2027-01-09",
+      "trenes": [
+        "13900",
+        "13901",
+        "13902",
+        "13903",
+        "13904",
+        "13905",
+        "13908",
+        "13909",
+        "13910",
+        "13911"
+      ],
+      "compartidos": [
+        "utrera-osuna-bobadilla:antequera-santa-ana:aguja-antequera-sur",
+        "utrera-osuna-bobadilla:aguja-antequera-sur:aguja-las-maravillas"
+      ],
+      "cerrados": [
+        "antequera-av-las-maravillas:aguja-las-maravillas:inicio-catenaria-las-maravillas",
+        "antequera-av-las-maravillas:inicio-catenaria-las-maravillas:bif-las-maravillas",
+        "antequera-av-las-maravillas:bif-las-maravillas:bif-la-veronica",
+        "antequera-av-las-maravillas:bif-la-veronica:antequera-av"
+      ],
+      "enlace": [
+        "enlace-cambiador-antequera:antequera-santa-ana:cambiador-antequera",
+        "enlace-cambiador-antequera:cambiador-antequera:aguja-antequera-sur"
+      ]
+    },
+    {
+      "date": "2027-01-10",
+      "trenes": [
+        "13900",
+        "13901",
+        "13902",
+        "13903",
+        "13904",
+        "13905",
+        "13906",
+        "13907",
+        "13908",
+        "13909",
+        "13910",
+        "13911"
+      ],
+      "compartidos": [
+        "utrera-osuna-bobadilla:antequera-santa-ana:aguja-antequera-sur",
+        "utrera-osuna-bobadilla:aguja-antequera-sur:aguja-las-maravillas"
+      ],
+      "cerrados": [
+        "antequera-av-las-maravillas:aguja-las-maravillas:inicio-catenaria-las-maravillas",
+        "antequera-av-las-maravillas:inicio-catenaria-las-maravillas:bif-las-maravillas",
+        "antequera-av-las-maravillas:bif-las-maravillas:bif-la-veronica",
+        "antequera-av-las-maravillas:bif-la-veronica:antequera-av"
+      ],
+      "enlace": [
+        "enlace-cambiador-antequera:antequera-santa-ana:cambiador-antequera",
+        "enlace-cambiador-antequera:cambiador-antequera:aguja-antequera-sur"
+      ]
+    },
+    {
+      "date": "2027-01-11",
+      "trenes": [
+        "13900",
+        "13901",
+        "13902",
+        "13903",
+        "13904",
+        "13905",
+        "13908",
+        "13909",
+        "13910",
+        "13911"
+      ],
+      "compartidos": [
+        "utrera-osuna-bobadilla:antequera-santa-ana:aguja-antequera-sur",
+        "utrera-osuna-bobadilla:aguja-antequera-sur:aguja-las-maravillas"
+      ],
+      "cerrados": [
+        "antequera-av-las-maravillas:aguja-las-maravillas:inicio-catenaria-las-maravillas",
+        "antequera-av-las-maravillas:inicio-catenaria-las-maravillas:bif-las-maravillas",
+        "antequera-av-las-maravillas:bif-las-maravillas:bif-la-veronica",
+        "antequera-av-las-maravillas:bif-la-veronica:antequera-av"
+      ],
+      "enlace": [
+        "enlace-cambiador-antequera:antequera-santa-ana:cambiador-antequera",
+        "enlace-cambiador-antequera:cambiador-antequera:aguja-antequera-sur"
+      ]
+    },
+    {
+      "date": "2027-01-12",
+      "trenes": [
+        "13900",
+        "13901",
+        "13902",
+        "13903",
+        "13904",
+        "13905",
+        "13908",
+        "13909",
+        "13910",
+        "13911"
+      ],
+      "compartidos": [
+        "utrera-osuna-bobadilla:antequera-santa-ana:aguja-antequera-sur",
+        "utrera-osuna-bobadilla:aguja-antequera-sur:aguja-las-maravillas"
+      ],
+      "cerrados": [
+        "antequera-av-las-maravillas:aguja-las-maravillas:inicio-catenaria-las-maravillas",
+        "antequera-av-las-maravillas:inicio-catenaria-las-maravillas:bif-las-maravillas",
+        "antequera-av-las-maravillas:bif-las-maravillas:bif-la-veronica",
+        "antequera-av-las-maravillas:bif-la-veronica:antequera-av"
+      ],
+      "enlace": [
+        "enlace-cambiador-antequera:antequera-santa-ana:cambiador-antequera",
+        "enlace-cambiador-antequera:cambiador-antequera:aguja-antequera-sur"
+      ]
+    },
+    {
+      "date": "2027-01-13",
+      "trenes": [
+        "13900",
+        "13901",
+        "13902",
+        "13903",
+        "13904",
+        "13905",
+        "13908",
+        "13909",
+        "13910",
+        "13911"
+      ],
+      "compartidos": [
+        "utrera-osuna-bobadilla:antequera-santa-ana:aguja-antequera-sur",
+        "utrera-osuna-bobadilla:aguja-antequera-sur:aguja-las-maravillas"
+      ],
+      "cerrados": [
+        "antequera-av-las-maravillas:aguja-las-maravillas:inicio-catenaria-las-maravillas",
+        "antequera-av-las-maravillas:inicio-catenaria-las-maravillas:bif-las-maravillas",
+        "antequera-av-las-maravillas:bif-las-maravillas:bif-la-veronica",
+        "antequera-av-las-maravillas:bif-la-veronica:antequera-av"
+      ],
+      "enlace": [
+        "enlace-cambiador-antequera:antequera-santa-ana:cambiador-antequera",
+        "enlace-cambiador-antequera:cambiador-antequera:aguja-antequera-sur"
+      ]
+    },
+    {
+      "date": "2027-01-14",
+      "trenes": [
+        "13900",
+        "13901",
+        "13902",
+        "13903",
+        "13904",
+        "13905",
+        "13908",
+        "13909",
+        "13910",
+        "13911"
+      ],
+      "compartidos": [
+        "utrera-osuna-bobadilla:antequera-santa-ana:aguja-antequera-sur",
+        "utrera-osuna-bobadilla:aguja-antequera-sur:aguja-las-maravillas"
+      ],
+      "cerrados": [
+        "antequera-av-las-maravillas:aguja-las-maravillas:inicio-catenaria-las-maravillas",
+        "antequera-av-las-maravillas:inicio-catenaria-las-maravillas:bif-las-maravillas",
+        "antequera-av-las-maravillas:bif-las-maravillas:bif-la-veronica",
+        "antequera-av-las-maravillas:bif-la-veronica:antequera-av"
+      ],
+      "enlace": [
+        "enlace-cambiador-antequera:antequera-santa-ana:cambiador-antequera",
+        "enlace-cambiador-antequera:cambiador-antequera:aguja-antequera-sur"
+      ]
+    },
+    {
+      "date": "2027-01-15",
+      "trenes": [
+        "13900",
+        "13901",
+        "13902",
+        "13903",
+        "13904",
+        "13905",
+        "13906",
+        "13907",
+        "13908",
+        "13909",
+        "13910",
+        "13911"
+      ],
+      "compartidos": [
+        "utrera-osuna-bobadilla:antequera-santa-ana:aguja-antequera-sur",
+        "utrera-osuna-bobadilla:aguja-antequera-sur:aguja-las-maravillas"
+      ],
+      "cerrados": [
+        "antequera-av-las-maravillas:aguja-las-maravillas:inicio-catenaria-las-maravillas",
+        "antequera-av-las-maravillas:inicio-catenaria-las-maravillas:bif-las-maravillas",
+        "antequera-av-las-maravillas:bif-las-maravillas:bif-la-veronica",
+        "antequera-av-las-maravillas:bif-la-veronica:antequera-av"
+      ],
+      "enlace": [
+        "enlace-cambiador-antequera:antequera-santa-ana:cambiador-antequera",
+        "enlace-cambiador-antequera:cambiador-antequera:aguja-antequera-sur"
+      ]
+    },
+    {
+      "date": "2027-01-16",
+      "trenes": [
+        "13900",
+        "13901",
+        "13902",
+        "13903",
+        "13904",
+        "13905",
+        "13908",
+        "13909",
+        "13910",
+        "13911"
+      ],
+      "compartidos": [
+        "utrera-osuna-bobadilla:antequera-santa-ana:aguja-antequera-sur",
+        "utrera-osuna-bobadilla:aguja-antequera-sur:aguja-las-maravillas"
+      ],
+      "cerrados": [
+        "antequera-av-las-maravillas:aguja-las-maravillas:inicio-catenaria-las-maravillas",
+        "antequera-av-las-maravillas:inicio-catenaria-las-maravillas:bif-las-maravillas",
+        "antequera-av-las-maravillas:bif-las-maravillas:bif-la-veronica",
+        "antequera-av-las-maravillas:bif-la-veronica:antequera-av"
+      ],
+      "enlace": [
+        "enlace-cambiador-antequera:antequera-santa-ana:cambiador-antequera",
+        "enlace-cambiador-antequera:cambiador-antequera:aguja-antequera-sur"
+      ]
+    },
+    {
+      "date": "2027-01-17",
+      "trenes": [
+        "13900",
+        "13901",
+        "13902",
+        "13903",
+        "13904",
+        "13905",
+        "13906",
+        "13907",
+        "13908",
+        "13909",
+        "13910",
+        "13911"
+      ],
+      "compartidos": [
+        "utrera-osuna-bobadilla:antequera-santa-ana:aguja-antequera-sur",
+        "utrera-osuna-bobadilla:aguja-antequera-sur:aguja-las-maravillas"
+      ],
+      "cerrados": [
+        "antequera-av-las-maravillas:aguja-las-maravillas:inicio-catenaria-las-maravillas",
+        "antequera-av-las-maravillas:inicio-catenaria-las-maravillas:bif-las-maravillas",
+        "antequera-av-las-maravillas:bif-las-maravillas:bif-la-veronica",
+        "antequera-av-las-maravillas:bif-la-veronica:antequera-av"
+      ],
+      "enlace": [
+        "enlace-cambiador-antequera:antequera-santa-ana:cambiador-antequera",
+        "enlace-cambiador-antequera:cambiador-antequera:aguja-antequera-sur"
+      ]
+    },
+    {
+      "date": "2027-01-18",
+      "trenes": [
+        "13900",
+        "13901",
+        "13902",
+        "13903",
+        "13904",
+        "13905",
+        "13908",
+        "13909",
+        "13910",
+        "13911"
+      ],
+      "compartidos": [
+        "utrera-osuna-bobadilla:antequera-santa-ana:aguja-antequera-sur",
+        "utrera-osuna-bobadilla:aguja-antequera-sur:aguja-las-maravillas"
+      ],
+      "cerrados": [
+        "antequera-av-las-maravillas:aguja-las-maravillas:inicio-catenaria-las-maravillas",
+        "antequera-av-las-maravillas:inicio-catenaria-las-maravillas:bif-las-maravillas",
+        "antequera-av-las-maravillas:bif-las-maravillas:bif-la-veronica",
+        "antequera-av-las-maravillas:bif-la-veronica:antequera-av"
+      ],
+      "enlace": [
+        "enlace-cambiador-antequera:antequera-santa-ana:cambiador-antequera",
+        "enlace-cambiador-antequera:cambiador-antequera:aguja-antequera-sur"
+      ]
+    },
+    {
+      "date": "2027-01-19",
+      "trenes": [
+        "13900",
+        "13901",
+        "13902",
+        "13903",
+        "13904",
+        "13905",
+        "13908",
+        "13909",
+        "13910",
+        "13911"
+      ],
+      "compartidos": [
+        "utrera-osuna-bobadilla:antequera-santa-ana:aguja-antequera-sur",
+        "utrera-osuna-bobadilla:aguja-antequera-sur:aguja-las-maravillas"
+      ],
+      "cerrados": [
+        "antequera-av-las-maravillas:aguja-las-maravillas:inicio-catenaria-las-maravillas",
+        "antequera-av-las-maravillas:inicio-catenaria-las-maravillas:bif-las-maravillas",
+        "antequera-av-las-maravillas:bif-las-maravillas:bif-la-veronica",
+        "antequera-av-las-maravillas:bif-la-veronica:antequera-av"
+      ],
+      "enlace": [
+        "enlace-cambiador-antequera:antequera-santa-ana:cambiador-antequera",
+        "enlace-cambiador-antequera:cambiador-antequera:aguja-antequera-sur"
+      ]
+    },
+    {
+      "date": "2027-01-20",
+      "trenes": [
+        "13900",
+        "13901",
+        "13902",
+        "13903",
+        "13904",
+        "13905",
+        "13908",
+        "13909",
+        "13910",
+        "13911"
+      ],
+      "compartidos": [
+        "utrera-osuna-bobadilla:antequera-santa-ana:aguja-antequera-sur",
+        "utrera-osuna-bobadilla:aguja-antequera-sur:aguja-las-maravillas"
+      ],
+      "cerrados": [
+        "antequera-av-las-maravillas:aguja-las-maravillas:inicio-catenaria-las-maravillas",
+        "antequera-av-las-maravillas:inicio-catenaria-las-maravillas:bif-las-maravillas",
+        "antequera-av-las-maravillas:bif-las-maravillas:bif-la-veronica",
+        "antequera-av-las-maravillas:bif-la-veronica:antequera-av"
+      ],
+      "enlace": [
+        "enlace-cambiador-antequera:antequera-santa-ana:cambiador-antequera",
+        "enlace-cambiador-antequera:cambiador-antequera:aguja-antequera-sur"
+      ]
+    },
+    {
+      "date": "2027-01-21",
+      "trenes": [
+        "13900",
+        "13901",
+        "13902",
+        "13903",
+        "13904",
+        "13905",
+        "13908",
+        "13909",
+        "13910",
+        "13911"
+      ],
+      "compartidos": [
+        "utrera-osuna-bobadilla:antequera-santa-ana:aguja-antequera-sur",
+        "utrera-osuna-bobadilla:aguja-antequera-sur:aguja-las-maravillas"
+      ],
+      "cerrados": [
+        "antequera-av-las-maravillas:aguja-las-maravillas:inicio-catenaria-las-maravillas",
+        "antequera-av-las-maravillas:inicio-catenaria-las-maravillas:bif-las-maravillas",
+        "antequera-av-las-maravillas:bif-las-maravillas:bif-la-veronica",
+        "antequera-av-las-maravillas:bif-la-veronica:antequera-av"
+      ],
+      "enlace": [
+        "enlace-cambiador-antequera:antequera-santa-ana:cambiador-antequera",
+        "enlace-cambiador-antequera:cambiador-antequera:aguja-antequera-sur"
+      ]
+    },
+    {
+      "date": "2027-01-22",
+      "trenes": [
+        "13900",
+        "13901",
+        "13902",
+        "13903",
+        "13904",
+        "13905",
+        "13906",
+        "13907",
+        "13908",
+        "13909",
+        "13910",
+        "13911"
+      ],
+      "compartidos": [
+        "utrera-osuna-bobadilla:antequera-santa-ana:aguja-antequera-sur",
+        "utrera-osuna-bobadilla:aguja-antequera-sur:aguja-las-maravillas"
+      ],
+      "cerrados": [
+        "antequera-av-las-maravillas:aguja-las-maravillas:inicio-catenaria-las-maravillas",
+        "antequera-av-las-maravillas:inicio-catenaria-las-maravillas:bif-las-maravillas",
+        "antequera-av-las-maravillas:bif-las-maravillas:bif-la-veronica",
+        "antequera-av-las-maravillas:bif-la-veronica:antequera-av"
+      ],
+      "enlace": [
+        "enlace-cambiador-antequera:antequera-santa-ana:cambiador-antequera",
+        "enlace-cambiador-antequera:cambiador-antequera:aguja-antequera-sur"
+      ]
+    },
+    {
+      "date": "2027-01-23",
+      "trenes": [
+        "13900",
+        "13901",
+        "13902",
+        "13903",
+        "13904",
+        "13905",
+        "13908",
+        "13909",
+        "13910",
+        "13911"
+      ],
+      "compartidos": [
+        "utrera-osuna-bobadilla:antequera-santa-ana:aguja-antequera-sur",
+        "utrera-osuna-bobadilla:aguja-antequera-sur:aguja-las-maravillas"
+      ],
+      "cerrados": [
+        "antequera-av-las-maravillas:aguja-las-maravillas:inicio-catenaria-las-maravillas",
+        "antequera-av-las-maravillas:inicio-catenaria-las-maravillas:bif-las-maravillas",
+        "antequera-av-las-maravillas:bif-las-maravillas:bif-la-veronica",
+        "antequera-av-las-maravillas:bif-la-veronica:antequera-av"
+      ],
+      "enlace": [
+        "enlace-cambiador-antequera:antequera-santa-ana:cambiador-antequera",
+        "enlace-cambiador-antequera:cambiador-antequera:aguja-antequera-sur"
+      ]
+    },
+    {
+      "date": "2027-01-24",
+      "trenes": [
+        "13900",
+        "13901",
+        "13902",
+        "13903",
+        "13904",
+        "13905",
+        "13906",
+        "13907",
+        "13908",
+        "13909",
+        "13910",
+        "13911"
+      ],
+      "compartidos": [
+        "utrera-osuna-bobadilla:antequera-santa-ana:aguja-antequera-sur",
+        "utrera-osuna-bobadilla:aguja-antequera-sur:aguja-las-maravillas"
+      ],
+      "cerrados": [
+        "antequera-av-las-maravillas:aguja-las-maravillas:inicio-catenaria-las-maravillas",
+        "antequera-av-las-maravillas:inicio-catenaria-las-maravillas:bif-las-maravillas",
+        "antequera-av-las-maravillas:bif-las-maravillas:bif-la-veronica",
+        "antequera-av-las-maravillas:bif-la-veronica:antequera-av"
+      ],
+      "enlace": [
+        "enlace-cambiador-antequera:antequera-santa-ana:cambiador-antequera",
+        "enlace-cambiador-antequera:cambiador-antequera:aguja-antequera-sur"
+      ]
+    }
+  ],
+  "cierres": [
+    {
+      "date": "2026-12-18",
+      "segment_id": "utrera-osuna-bobadilla:antequera-santa-ana:aguja-antequera-sur",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [
+        "13900",
+        "13901",
+        "13902",
+        "13903",
+        "13904",
+        "13905",
+        "13906",
+        "13907",
+        "13908",
+        "13909",
+        "13910",
+        "13911"
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "segment_id": "utrera-osuna-bobadilla:aguja-antequera-sur:aguja-las-maravillas",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [
+        "13902",
+        "13903",
+        "13904",
+        "13905",
+        "13908",
+        "13909",
+        "13910",
+        "13911"
+      ]
+    },
+    {
+      "date": "2027-01-01",
+      "segment_id": "antequera-av-las-maravillas:aguja-las-maravillas:inicio-catenaria-las-maravillas",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": []
+    },
+    {
+      "date": "2027-01-24",
+      "segment_id": "antequera-av-las-maravillas:inicio-catenaria-las-maravillas:bif-las-maravillas",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": []
+    },
+    {
+      "date": "2026-12-18",
+      "segment_id": "antequera-av-las-maravillas:bif-las-maravillas:bif-la-veronica",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": []
+    },
+    {
+      "date": "2026-12-25",
+      "segment_id": "antequera-av-las-maravillas:bif-la-veronica:antequera-av",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": []
+    },
+    {
+      "date": "2027-01-01",
+      "segment_id": "enlace-cambiador-antequera:antequera-santa-ana:cambiador-antequera",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": []
+    },
+    {
+      "date": "2027-01-24",
+      "segment_id": "enlace-cambiador-antequera:cambiador-antequera:aguja-antequera-sur",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": []
+    }
+  ],
+  "rutas": [
+    {
+      "from": "antequera-santa-ana",
+      "to": "antequera-av",
+      "km": 16.7,
+      "nodos": [
+        "antequera-santa-ana",
+        "aguja-antequera-sur",
+        "aguja-las-maravillas",
+        "inicio-catenaria-las-maravillas",
+        "bif-las-maravillas",
+        "bif-la-veronica",
+        "antequera-av"
+      ],
+      "inversion": []
+    },
+    {
+      "from": "antequera-santa-ana",
+      "to": "antequera-av",
+      "km": 16.6,
+      "nodos": [
+        "antequera-santa-ana",
+        "bif-bobadilla",
+        "antequera-av"
+      ],
+      "inversion": []
+    },
+    {
+      "from": "antequera-av",
+      "to": "antequera-santa-ana",
+      "km": 16.7,
+      "nodos": [
+        "antequera-av",
+        "bif-la-veronica",
+        "bif-las-maravillas",
+        "inicio-catenaria-las-maravillas",
+        "aguja-las-maravillas",
+        "aguja-antequera-sur",
+        "antequera-santa-ana"
+      ],
+      "inversion": []
+    },
+    {
+      "from": "antequera-av",
+      "to": "antequera-santa-ana",
+      "km": 16.6,
+      "nodos": [
+        "antequera-av",
+        "bif-bobadilla",
+        "antequera-santa-ana"
+      ],
+      "inversion": []
+    },
+    {
+      "from": "antequera-av",
+      "to": "ronda",
+      "km": 90.7,
+      "nodos": [
+        "antequera-av",
+        "bif-la-veronica",
+        "bif-las-maravillas",
+        "inicio-catenaria-las-maravillas",
+        "aguja-las-maravillas",
+        "aguja-antequera-sur",
+        "antequera-santa-ana",
+        "aguja-antequera-sur",
+        "aguja-las-maravillas",
+        "bobadilla",
+        "campillos",
+        "almargen-canete-la-real",
+        "setenil",
+        "ronda"
+      ],
+      "inversion": [
+        "antequera-santa-ana"
+      ]
+    },
+    {
+      "from": "ronda",
+      "to": "antequera-av",
+      "km": 90.7,
+      "nodos": [
+        "ronda",
+        "setenil",
+        "almargen-canete-la-real",
+        "campillos",
+        "bobadilla",
+        "aguja-las-maravillas",
+        "aguja-antequera-sur",
+        "antequera-santa-ana",
+        "aguja-antequera-sur",
+        "aguja-las-maravillas",
+        "inicio-catenaria-las-maravillas",
+        "bif-las-maravillas",
+        "bif-la-veronica",
+        "antequera-av"
+      ],
+      "inversion": [
+        "antequera-santa-ana"
+      ]
+    },
+    {
+      "from": "puente-genil-herrera",
+      "to": "ronda",
+      "km": 109.3,
+      "nodos": [
+        "puente-genil-herrera",
+        "antequera-santa-ana",
+        "cambiador-antequera",
+        "aguja-antequera-sur",
+        "aguja-las-maravillas",
+        "bobadilla",
+        "campillos",
+        "almargen-canete-la-real",
+        "setenil",
+        "ronda"
+      ],
+      "inversion": []
+    },
+    {
+      "from": "ronda",
+      "to": "puente-genil-herrera",
+      "km": 109.3,
+      "nodos": [
+        "ronda",
+        "setenil",
+        "almargen-canete-la-real",
+        "campillos",
+        "bobadilla",
+        "aguja-las-maravillas",
+        "aguja-antequera-sur",
+        "cambiador-antequera",
+        "antequera-santa-ana",
+        "puente-genil-herrera"
+      ],
+      "inversion": []
+    },
+    {
+      "from": "osuna",
+      "to": "algeciras",
+      "km": 228.1,
+      "nodos": [
+        "osuna",
+        "salida-osuna",
+        "pedrera",
+        "pk-98-5-pedrera",
+        "inicio-catenaria-fuente-de-piedra",
+        "fuente-de-piedra",
+        "aguja-antequera-norte",
+        "antequera-santa-ana",
+        "aguja-antequera-sur",
+        "aguja-las-maravillas",
+        "bobadilla",
+        "campillos",
+        "almargen-canete-la-real",
+        "setenil",
+        "ronda",
+        "arriate",
+        "benaojan-montejaque",
+        "jimera-de-libar",
+        "cortes-de-la-frontera",
+        "gaucin",
+        "san-pablo",
+        "jimena-de-la-frontera",
+        "almoraima",
+        "san-roque-la-linea",
+        "los-barrios",
+        "algeciras"
+      ],
+      "inversion": []
+    },
+    {
+      "from": "algeciras",
+      "to": "osuna",
+      "km": 228.1,
+      "nodos": [
+        "algeciras",
+        "los-barrios",
+        "san-roque-la-linea",
+        "almoraima",
+        "jimena-de-la-frontera",
+        "san-pablo",
+        "gaucin",
+        "cortes-de-la-frontera",
+        "jimera-de-libar",
+        "benaojan-montejaque",
+        "arriate",
+        "ronda",
+        "setenil",
+        "almargen-canete-la-real",
+        "campillos",
+        "bobadilla",
+        "aguja-las-maravillas",
+        "aguja-antequera-sur",
+        "antequera-santa-ana",
+        "aguja-antequera-norte",
+        "fuente-de-piedra",
+        "inicio-catenaria-fuente-de-piedra",
+        "pk-98-5-pedrera",
+        "pedrera",
+        "salida-osuna",
+        "osuna"
+      ],
+      "inversion": []
+    }
+  ],
+  "destinos": {
+    "antequera-av": [
+      "granada",
+      "cordoba",
+      "loja",
+      "antequera-santa-ana",
+      "madrid-puerta-de-atocha",
+      "puente-genil-herrera",
+      "sevilla-santa-justa",
+      "malaga-maria-zambrano",
+      "barcelona-sants",
+      "camp-de-tarragona",
+      "lleida-pirineus",
+      "zaragoza-delicias"
+    ],
+    "antequera-santa-ana": [
+      "cordoba",
+      "malaga-maria-zambrano",
+      "sevilla-santa-justa",
+      "puente-genil-herrera",
+      "madrid-puerta-de-atocha",
+      "arahal",
+      "bobadilla",
+      "dos-hermanas",
+      "marchena",
+      "osuna",
+      "pedrera",
+      "san-bernardo",
+      "antequera-av",
+      "el-chorro-caminito-del-rey",
+      "granada",
+      "loja",
+      "alora",
+      "bellavista",
+      "las-mellizas",
+      "virgen-del-rocio",
+      "barcelona-sants",
+      "camp-de-tarragona",
+      "ciudad-real",
+      "lleida-pirineus",
+      "puertollano",
+      "zaragoza-delicias"
+    ]
+  }
+}

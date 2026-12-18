@@ -1,0 +1,183 @@
+{
+  "commit": "632b3e5550fb65805d1ffcb2b26310a7f2b52411",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-19T00:22:18+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-18T23:22:43.645Z",
+    "fin": "2026-12-18T23:23:57.227Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1387,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/antequera-av-las-maravillas",
+        "identificador": "esquema",
+        "t": 1560,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/enlace-cambiador-antequera",
+        "identificador": "esquema",
+        "t": 2110,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/nodo/antequera-av",
+        "identificador": "nodo-lineas",
+        "t": 2076,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/nodo/antequera-santa-ana",
+        "identificador": "nodo-lineas",
+        "t": 2309,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/antequera-av-las-maravillas:bif-las-maravillas:bif-la-veronica",
+        "identificador": "interrupcion",
+        "t": 2600,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/antequera-av/ronda",
+        "identificador": "recorrido",
+        "t": 2110,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/ronda/antequera-av",
+        "identificador": "recorrido",
+        "t": 1807,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/utrera-osuna-bobadilla:aguja-antequera-sur:aguja-las-maravillas",
+        "identificador": "lista-servicios",
+        "t": 7926,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/antequera-av-las-maravillas:bif-las-maravillas:bif-la-veronica/cierre/2026-12-25/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 7904,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "tiles.openfreemap.org net::ERR_ABORTED": 30,
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 12,
+      "oniel.vercel.app net::ERR_ABORTED": 11
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 86
+  },
+  "movil": {
+    "inicio": "2026-12-18T23:23:57.338Z",
+    "fin": "2026-12-18T23:25:03.047Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 815,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/antequera-av-las-maravillas",
+        "identificador": "esquema",
+        "t": 3176,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/enlace-cambiador-antequera",
+        "identificador": "esquema",
+        "t": 3306,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/nodo/antequera-av",
+        "identificador": "nodo-lineas",
+        "t": 2226,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/nodo/antequera-santa-ana",
+        "identificador": "nodo-lineas",
+        "t": 3072,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/antequera-av-las-maravillas:bif-las-maravillas:bif-la-veronica",
+        "identificador": "interrupcion",
+        "t": 2725,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/antequera-av/ronda",
+        "identificador": "recorrido",
+        "t": 2399,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/ronda/antequera-av",
+        "identificador": "recorrido",
+        "t": 3682,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/utrera-osuna-bobadilla:aguja-antequera-sur:aguja-las-maravillas",
+        "identificador": "lista-servicios",
+        "t": 7597,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/antequera-av-las-maravillas:bif-las-maravillas:bif-la-veronica/cierre/2026-12-25/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 6524,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "tiles.openfreemap.org net::ERR_ABORTED": 11,
+      "oniel.vercel.app net::ERR_ABORTED": 11,
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 12
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 95
+  }
+}

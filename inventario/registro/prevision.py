@@ -20,8 +20,8 @@ def read(path: str) -> list[dict[str, str]]:
 
 
 def estimate() -> None:
-    families = read("preparacion-55/familias.tsv")
-    pending = {row["id"] for row in read("revision-74/ejes.tsv") if int(row["coincidencia_m"]) == 0}
+    families = read("preparacion-56/familias.tsv")
+    pending = {row["id"] for row in read("revision-75/ejes.tsv") if int(row["coincidencia_m"]) == 0}
     seen: set[str] = set()
     groups: Counter[str] = Counter()
     for family in families:
@@ -45,7 +45,7 @@ def estimate() -> None:
     # Se contrasta el acceso común asturiano en el estudio de la rampa de Pajares.
     extensions = {
         row["id"]
-        for row in read("revision-74/ejes.tsv")
+        for row in read("revision-75/ejes.tsv")
         if int(row["coincidencia_m"]) > 0
         and int(row["referencia_m"]) - int(row["coincidencia_m"]) >= 30_000
     }
@@ -124,6 +124,7 @@ def estimate() -> None:
         "571",
         "575",
         "577",
+        "579",
     )
     dates = [datetime.fromisoformat(rows[key]["verificación_madrid"]) for key in ids]
     minutes = [(b - a).total_seconds() / 60 for a, b in pairwise(dates)]

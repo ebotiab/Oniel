@@ -1,8 +1,8 @@
 # Tiempo de las entregas y alcance de la previsión
 
-## Corte del 18 de diciembre de 2026 a las 23:52 en Madrid
+## Corte del 19 de diciembre de 2026 a las 00:25 en Madrid
 
-Para el trabajo identificado, si se pueden agrupar las entregas previstas, la estimación provisional es **de 21 a 61 horas naturales**, aproximadamente del **19 al 21 de diciembre** si se mantiene la actividad seguida y se dispone de las fuentes. La confianza es baja. No hay fecha de cierre nacional. Faltan, entre otros datos, horarios reutilizables para Ouigo desde el 13/12. También siguen abiertos el contraste de los regionales autonómicos, los accesos paralelos, los horarios de frontera y la conciliación de la red métrica.
+Para el trabajo identificado, si se pueden agrupar las entregas previstas, la estimación provisional es **de 20 a 56 horas naturales**, aproximadamente del **19 al 21 de diciembre** si se mantiene la actividad seguida y se dispone de las fuentes. La confianza es baja. No hay fecha de cierre nacional. Faltan, entre otros datos, horarios reutilizables para Ouigo desde el 13/12. También siguen abiertos el contraste de los regionales autonómicos, los accesos paralelos, los horarios de frontera y la conciliación de la red métrica.
 
 ### Muestra
 
@@ -12,20 +12,20 @@ Para el trabajo identificado, si se pueden agrupar las entregas previstas, la es
 
 ### Hipótesis de trabajo
 
-Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se cruzan los [ejes sin correspondencia](revision-74/ejes.tsv) y las [familias de recorridos](preparacion-55/familias.tsv). Se comprueba que cada eje pendiente aparezca una sola vez. La suma incluye el proceso de revisión, asignación, preparación, pruebas, CI, despliegue y verificación. Es un intervalo de planificación. No es un intervalo estadístico ni una fecha de cierre garantizada.
+Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se cruzan los [ejes sin correspondencia](revision-75/ejes.tsv) y las [familias de recorridos](preparacion-56/familias.tsv). Se comprueba que cada eje pendiente aparezca una sola vez. La suma incluye el proceso de revisión, asignación, preparación, pruebas, CI, despliegue y verificación. Es un intervalo de planificación. No es un intervalo estadístico ni una fecha de cierre garantizada.
 
 | Trabajo pendiente | Unidades | Minutos por unidad | Base de cálculo |
 |---|---:|---:|---|
 | Ramales y accesos con hasta tres tramos | 4 | 42–135 | Turno de datos y tiempo desde la primera investigación del doble ramal #395 |
 | Corredores con 4 a 20 tramos | 3 | 55–135 | Intervalo con repetición de CI de #389 y preparación completa de #395 |
-| Más de 20 tramos, otros gestores, fronteras, cambios de ancho o geometría pendiente | 1 | 100–270 | Desde #343 hasta dos trabajos con el tiempo total de #395 |
+| Más de 20 tramos, otros gestores, fronteras, cambios de ancho o geometría pendiente | 0 | 100–270 | Desde #343 hasta dos trabajos con el tiempo total de #395 |
 | Prolongaciones de corredores con parte ya cargada | 2 | 100–270 | Comprobación de enlaces, estaciones y patrones en tramos extensos |
-| Revisiones de lo publicado, por zonas | 5 | 42–132 | Mediana de los 70 últimos intervalos de datos y tiempo de #366 sin solapar |
+| Revisiones de lo publicado, por zonas | 5 | 42–132 | Mediana de los 71 últimos intervalos de datos y tiempo de #366 sin solapar |
 | Calendarios, desvíos y reaperturas | 2 | 42–132 | #348 y #396 |
 | Contraste y carga autonómica adicional | 3 | 100–270 | #367, #375 y #376 |
 | Auditoría final y repetición del contraste | 1 | 73–132 | Prueba del conjunto y comprobación de producción |
 
-En total son 1.300–3.621 minutos. El cálculo anterior descontaba únicamente las pruebas y la espera hasta el despliegue. Ahora se cuentan trabajos completos por familia y se mide la cadencia con preparación simultánea. No se vuelve a descontar el tiempo de CI, las pruebas o el ahorro del exportador. La parte baja exige una preparación adelantada y que los recorridos afines puedan compartir controles. Para los casos complejos sin muestra nueva se mantiene un mínimo de 100 minutos. En el extremo alto se reservan dos ciclos completos y puede ser necesario dividir algún grupo. Si aparecen servicios, discrepancias o accesos nuevos se recalculará su efecto.
+En total son 1.200–3.351 minutos. El cálculo anterior descontaba únicamente las pruebas y la espera hasta el despliegue. Ahora se cuentan trabajos completos por familia y se mide la cadencia con preparación simultánea. No se vuelve a descontar el tiempo de CI, las pruebas o el ahorro del exportador. La parte baja exige una preparación adelantada y que los recorridos afines puedan compartir controles. Para los casos complejos sin muestra nueva se mantiene un mínimo de 100 minutos. En el extremo alto se reservan dos ciclos completos y puede ser necesario dividir algún grupo. Si aparecen servicios, discrepancias o accesos nuevos se recalculará su efecto.
 
 ### Entregas compartidas
 
@@ -506,3 +506,9 @@ Van 101 entregas verificadas. La mediana desde la apertura de la PR es de 26 min
 Desde las 19:57:23 hasta la [verificación en el visor](98aa2a3/visor.json) a las 23:52:23 transcurrieron 235 min 00 s. El turno de datos empezó a las 23:02:25 y duró 49 min 58 s. La [PR #577](https://github.com/ebotiab/Oniel/pull/577) se abrió a las 23:17:09 y se fusionó a las 23:40:10. El [CI](https://github.com/ebotiab/Oniel/actions/runs/50401845539) y la fusión llevaron 23 min 01 s. El despliegue y su verificación ocuparon 12 min 13 s. En paralelo se revisan las paradas exclusivas de Cercanías de València a Xàtiva y la continuidad en los nudos de Pajares.
 
 Van 102 entregas verificadas. La mediana desde la apertura de la PR es de 26 min 57 s en 87 ciclos de servidor. Entre entregas de datos hubo 70 intervalos con una mediana de 42 min 12 s. Quedan 12 ejes sin correspondencia en 8 grupos de trabajo y 2 ampliaciones de ejes con una parte ya contrastada. La 420 aporta 176,538 km en servicio suspendido. En la edición del 8 de noviembre se han corregido seis viajes duplicados y 106 pasos por cuatro líneas. Se recupera la vía de Ronda hasta Algeciras con sus quince paradas. Se distinguen la restricción de capacidad hasta San Roque y la sustitución de los servicios de viajeros por autobuses hasta Algeciras.
+
+### Antequera AV – Las Maravillas – Antequera-Santa Ana y cambiador
+
+Desde las 20:32:23 hasta la [verificación en el visor](632b3e5/visor.json) a las 00:25:03 transcurrieron 232 min 40 s. El turno de datos empezó a las 23:52:23 y duró 32 min 40 s. La [PR #579](https://github.com/ebotiab/Oniel/pull/579) se abrió a las 00:02:58 y se fusionó a las 00:12:42. El [CI](https://github.com/ebotiab/Oniel/actions/runs/50406900921) y la fusión llevaron 9 min 44 s. El despliegue y su verificación ocuparon 12 min 21 s. En paralelo se prueba el índice de paradas en la validación de los trece horarios.
+
+Van 103 entregas verificadas. La mediana desde la apertura de la PR es de 26 min 48 s en 88 ciclos de servidor. Entre entregas de datos hubo 71 intervalos con una mediana de 42 min 11 s. Quedan 10 ejes sin correspondencia en 7 grupos de trabajo y 2 ampliaciones de ejes con una parte ya contrastada. Dos accesos aportan 17,002 km únicos. Siguen pendientes 74 m en el extremo de Antequera AV. No se atribuyen al regional los 3,310 km directos de la 420 que omiten Antequera-Santa Ana. El corredor de ancho ibérico y el cambiador comparten parte de sus accesos con la línea de Osuna. Se distinguen los andenes y la inversión en Antequera-Santa Ana.
