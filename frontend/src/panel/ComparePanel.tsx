@@ -335,6 +335,7 @@ export function ComparePanel({ network, comparador, comparacion, elegido, source
     // Por una vía que no existe no pasa ningún tren: de los supuestos no se cuentan.
     const suyos = trenes && !supuesto ? trenesDelRecorrido(r, trenes.directos, trenes.pasos) : null
     const tramos = new Set(r.route.segment_ids.map((id) => id.split(':')[0]))
+    const vuelveALaLinea = r.route.legs.length > r.route.line_ids.length
     const enlaces = network.lines.filter((linea) => linea.link_of && tramos.has(linea.id))
     return (
       <Tarjeta key={r.key} r={r} activo={r.key === elegido?.key} masLargo={masLargo} onElegir={onElegir} supuesto={supuesto}>
@@ -347,7 +348,7 @@ export function ComparePanel({ network, comparador, comparacion, elegido, source
               ? `Ningún tren con paso acreditado el ${dia}.` : trenesTexto(suyos, dia)}
           </p>
         )}
-        {suyos && suyos.length > 0 && (porAcreditar.size > 0 || r.route.line_ids.some((id) => lineasConAccesoComun.has(id))) && (
+        {suyos && suyos.length > 0 && (porAcreditar.size > 0 || vuelveALaLinea || r.route.line_ids.some((id) => lineasConAccesoComun.has(id))) && (
           <ul className="lista-servicios">
             {suyos.map((t) => <li key={t.service_id}>{t.product} {t.train_number} · {t.departure} → {t.arrival}
               <Itinerario itinerary={t.itinerary} sources={sources} />

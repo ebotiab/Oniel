@@ -162,10 +162,7 @@ def test_ourense_santiago_nodes_and_kilometre_points(santiago_line: BuiltNetwork
         "bif-a-grandeira",
         "bif-conxo",
     }
-    # lo que sale de la línea y no está cargado: la línea antigua de Lalín
-    assert {c.id: c.node_id for c in santiago_line.spec.connections} == {
-        "conv-ourense-santiago": "bif-a-grandeira",
-    }
+    assert not santiago_line.spec.connections
 
 
 def test_ourense_is_the_node_of_the_line_from_olmedo(santiago_line: BuiltNetwork) -> None:
@@ -205,9 +202,11 @@ def test_ourense_santiago_tracks_voltage_and_speed(santiago_line: BuiltNetwork) 
     assert all("electrification" not in s.attributes for s in segments[1:])
     assert santiago_line.spec.line.gauge_mm == 1668
     assert santiago_line.spec.line.electrification == "25 kV 50 Hz"
-    assert [s.max_speed_kmh for s in segments] == [110, 300, 80, 60]
+    # El acceso termina en la aguja 1565501715, en la vía 208835130 de 45 km/h.
+    assert santiago_line.node("bif-coto-da-torre").spec.details["turn_reach_m"] == 100
+    assert [s.max_speed_kmh for s in segments] == [45, 300, 80, 60]
     assert all(s.typical_speed_kmh for s in segments)
-    assert [round(s.length_km, 1) for s in segments] == [1.1, 83.8, 0.7, 2.1]
+    assert [round(s.length_km, 3) for s in segments] == [1.012, 83.955, 0.735, 2.138]
 
 
 def test_ourense_santiago_signalling_as_the_map_draws_it(santiago_line: BuiltNetwork) -> None:
@@ -222,24 +221,25 @@ def test_ourense_santiago_signalling_as_the_map_draws_it(santiago_line: BuiltNet
 def test_ourense_santiago_takes_the_trains_of_the_new_line(
     feed: GtfsFeed, ouigo_feed: GtfsFeed, santiago_spec: NetworkSpec
 ) -> None:
-    """Entran los que paran en Ourense y en Santiago sin parar en la línea antigua, y los de
-    Madrid a Vigo que no paran en Santiago, por una regla de recorrido."""
+    """Se incluye el acceso compartido con los regionales y la vía rápida por Conxo."""
     spec = santiago_spec
-    assert spec.corridor_filter.required_stop_ids == [OURENSE, SANTIAGO]
-    assert spec.corridor_filter.exclude_stop_ids == OLD_LINE
+    assert spec.corridor_filter.required_stop_ids == [OURENSE]
+    assert spec.corridor_filter.any_of_stop_ids == [SANTIAGO, "31304"]
+    assert not spec.corridor_filter.exclude_stop_ids
     trips = select_trips_for_spec(feed, spec)
-    assert len(trips) == 288
+    assert len(trips) == 294
     assert Counter(t.product for t in trips) == {
         "Avant": 138,
         "AVE": 92,
         "AVLO": 46,
         "Alvia": 6,
         "Media Distancia": 6,
+        "Regional": 6,
     }
     selected = {t.trip_id for t in trips}
-    # los regionales de la línea antigua quedan fuera, aunque paren en Ourense y en Santiago
+    # Todos los de O Carballiño usan el primer kilómetro a la salida de Ourense.
     old = [t for t in feed.trips.values() if set(OLD_LINE) & set(_stops(t))]
-    assert old and not {t.trip_id for t in old} & selected
+    assert len(old) == 6 and {t.trip_id for t in old} <= selected
     assert any({OURENSE, SANTIAGO} <= set(_stops(t)) for t in old)
     # todo tren que lleva seguidas Ourense y Santiago, o Ourense y Vilagarcía, está dentro
     for trip in feed.trips.values():
@@ -287,9 +287,50 @@ def test_trenes_sin_parada_en_santiago_recorren_los_tramos_comunes(
         ("enlace-conxo", "bif-rio-sar"),
         (SANTIAGO_LINE, "bif-conxo"),
     ]
-    # los demás recorren la línea entera
+    # El primer tramo lo usan seis regionales. Dos también entran en Santiago.
     counts = Counter(s for t in trips for s in _segments(t, feed, santiago_line))
-    assert [counts[s] for s in SANTIAGO_SEGMENTS] == [288, 288, 288, 278]
+    assert [counts[s] for s in SANTIAGO_SEGMENTS] == [294, 288, 290, 280]
+
+
+def test_por_carballino_solo_se_comparten_los_accesos(
+    feed: GtfsFeed, santiago_line: BuiltNetwork
+) -> None:
+    branch = build_network(
+        load_network_spec(DATA_DIR / "curated" / "conv-ourense-santiago.json"), DATA_DIR
+    )
+    assert not branch.line.gaps_km
+    assert branch.line.polyline.length_km == pytest.approx(125.671, abs=0.30)
+    assert [n.spec.id for n in branch.nodes] == [
+        "bif-coto-da-torre",
+        "salida-coto",
+        "a-friela-maside",
+        "o-carballino",
+        "o-irixo",
+        "lalin",
+        "vedra-rivadulla",
+        "bif-a-grandeira",
+    ]
+    assert {n.spec.id for n in branch.nodes if n.spec.shared} == {
+        "bif-coto-da-torre",
+        "bif-a-grandeira",
+    }
+    for node, km in zip((branch.nodes[0], branch.nodes[-1]), (1.012, 84.968), strict=True):
+        assert santiago_line.node(node.spec.id).km == pytest.approx(km, abs=0.001)
+    assert {s.tracks for s in branch.segments} == {1}
+    assert [s.attributes["max_speed_kmh"].value for s in branch.segments] == [45] + [125] * 6
+    trips = select_trips_for_spec(feed, branch.spec)
+    assert Counter(t.train_number for t in trips) == Counter(
+        ["12960", "12961", "12962", "12963", "12967", "12968"]
+    )
+    all_segments = [s.id.split(":", 1)[1] for s in branch.segments]
+    for trip in trips:
+        through = SANTIAGO in _stops(trip)
+        assert through == (trip.train_number in {"12960", "12967"})
+        assert _segments(trip, feed, branch) == (all_segments if through else all_segments[:3])
+        assert _segments(trip, feed, santiago_line) == (
+            SANTIAGO_SEGMENTS[:1] + SANTIAGO_SEGMENTS[2:] if through else SANTIAGO_SEGMENTS[:1]
+        )
+        assert "31312" not in _stops(trip)
 
 
 # --- A Coruña – Santiago – Vigo ---------------------------------------------------------------

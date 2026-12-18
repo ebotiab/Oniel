@@ -139,6 +139,7 @@ async def test_import_all_skips_when_nothing_changed(capfire: CaptureLogfire) ->
             + 28  # viajes nuevos por Monforte de Lemos
             + 22  # regionales por Betanzos
             + 1  # de Ourense a Guillarei
+            + 6  # cuatro regionales de O Carballiño y dos de Santiago por Lalín
         )
         assert first["gtfs"][0]["trips_imported"] == expected
         # misma huella: se salta sin tocar la base

@@ -239,6 +239,7 @@ def test_validate_reports_coverage_and_unregistered_sources(tmp_path: Path) -> N
             "angueira-vilagarcia": 5,
             "faxil-san-amaro": 2,
             "arcade-redondela": 6,
+            "conv-ourense-santiago": 7,
             "guillarei-tui": 3,
             "enlace-guillarei": 1,
             "guadalajara-casetas": 35,
@@ -286,6 +287,7 @@ def test_validate_reports_coverage_and_unregistered_sources(tmp_path: Path) -> N
             "angueira-vilagarcia": 5,
             "faxil-san-amaro": 2,
             "arcade-redondela": 6,
+            "conv-ourense-santiago": 7,
             "guillarei-tui": 3,
             "enlace-guillarei": 1,
             "guadalajara-casetas": 35,
@@ -332,6 +334,7 @@ def test_validate_reports_coverage_and_unregistered_sources(tmp_path: Path) -> N
             "angueira-vilagarcia": 5,
             "faxil-san-amaro": 2,
             "arcade-redondela": 6,
+            "conv-ourense-santiago": 7,
             "guillarei-tui": 3,
             "enlace-guillarei": 1,
             "guadalajara-casetas": 35,
@@ -473,6 +476,7 @@ def test_every_segment_of_every_loaded_line_has_its_signalling_with_source_and_d
                     "angueira-vilagarcia",
                     "faxil-san-amaro",
                     "arcade-redondela",
+                    "conv-ourense-santiago",
                 }:
                     assert value.checked_on == dt.date(2026, 12, 18)
                     portela = net.spec.line.id == "faxil-san-amaro"

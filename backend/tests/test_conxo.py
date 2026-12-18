@@ -108,12 +108,14 @@ def test_el_permiso_solo_vale_entre_los_brazos_de_santiago() -> None:
             vueltas = find_routes(graph, a, b, Scenario(closures=[brazo]))
             por_redondela = [r for r in vueltas if mino in r.segment_ids]
             por_lugo = [r for r in vueltas if desvio in r.segment_ids]
-            assert len(vueltas) == 5
-            assert len(por_redondela) == 4
+            assert len(vueltas) == 10
+            assert len(por_redondela) == 8
             assert all(r.reverse_node_ids == ["redondela"] for r in por_redondela)
             assert all(brazo not in r.segment_ids for r in vueltas)
             assert all(r.reverse_node_ids == ["a-coruna"] for r in por_lugo)
-            assert [r.length_km for r in por_lugo] == ([380.6] if aguja == "bif-conxo" else [381.6])
+            assert [r.length_km for r in por_lugo] == (
+                [380.6, 422.1] if aguja == "bif-conxo" else [381.6, 423.1]
+            )
             assert all((enlace in r.segment_ids) == (aguja == "bif-rio-sar") for r in por_lugo)
             for tramo, resto in [(desvio, por_redondela), (mino, por_lugo)]:
                 assert find_routes(graph, a, b, Scenario(closures=[brazo, tramo])) == resto
@@ -137,10 +139,19 @@ def test_el_permiso_solo_vale_entre_los_brazos_de_santiago() -> None:
             (181.9, 56, ["santiago"]),
             (183.5, 59, ["santiago"]),
             (183.7, 61, ["santiago"]),
+            (219.9, 95, []),
+            (220.1, 96, []),
+            (221.7, 99, []),
         ]
-        assert find_routes(ordinario, a, b) == [
-            r for r in rutas if "santiago" not in r.reverse_node_ids
-        ]
+        # El límite es de doce. Al quitar las cuatro inversiones de Santiago,
+        # se ve también el camino por O Carballiño, Padrón y Portela.
+        directas = find_routes(ordinario, a, b)
+        assert directas[:-1] == [r for r in rutas if "santiago" not in r.reverse_node_ids]
+        ultima = directas[-1]
+        assert (ultima.length_km, ultima.time_min, ultima.reverse_node_ids) == (221.9, 101, [])
+        assert {"conv-ourense-santiago", "angueira-vilagarcia", "faxil-san-amaro"} <= set(
+            ultima.line_ids
+        )
         assert find_routes(ordinario, a, b, Scenario(closures=[enlace])) == [rutas[0]]
         # Con el Miño cortado tampoco se pasa por Santiago sin permiso de inversión.
         vueltas = find_routes(ordinario, a, b, Scenario(closures=[enlace, mino]))

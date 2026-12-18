@@ -1,0 +1,173 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": 18980,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -7.88251930104952,
+          42.3560577498301
+        ]
+      },
+      "properties": {
+        "FID": 18980,
+        "NOMBRE": "BIF. COTO DA TORRE",
+        "COD_DEPEND": "B0860",
+        "COD_TRAMO": "068220081",
+        "COD_TIPO_D": "B",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "320548",
+        "CODIGO_POS": "32001",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4700868.9809,
+        "V_DESDE": 8
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20446,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.02894073543354,
+          42.411366109221
+        ]
+      },
+      "properties": {
+        "FID": 20446,
+        "NOMBRE": "A FRIELA-MASIDE (APD)",
+        "COD_DEPEND": "31303",
+        "COD_TRAMO": "068220083",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "320454",
+        "CODIGO_POS": "32570",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4707717.0844,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20275,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.0687950099176,
+          42.4314406094141
+        ]
+      },
+      "properties": {
+        "FID": 20275,
+        "NOMBRE": "O CARBALLIÑO",
+        "COD_DEPEND": "31304",
+        "COD_TRAMO": "068220083",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "320198",
+        "CODIGO_POS": "32500",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4710142.3556,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19854,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.10503821375854,
+          42.5196445470407
+        ]
+      },
+      "properties": {
+        "FID": 19854,
+        "NOMBRE": "O IRIXO",
+        "COD_DEPEND": "31306",
+        "COD_TRAMO": "068220083",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "320356",
+        "CODIGO_POS": "32530",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4720118.899,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 21285,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.14265273679645,
+          42.6325293190149
+        ]
+      },
+      "properties": {
+        "FID": 21285,
+        "NOMBRE": "LALIN",
+        "COD_DEPEND": "31308",
+        "COD_TRAMO": "068220090",
+        "COD_TIPO_D": "A",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "360242",
+        "CODIGO_POS": "36500",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4732845.2052,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19855,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.42815293020134,
+          42.7766398018197
+        ]
+      },
+      "properties": {
+        "FID": 19855,
+        "NOMBRE": "VEDRA-RIVADULLA",
+        "COD_DEPEND": "31312",
+        "COD_TRAMO": "068220100",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "360242",
+        "CODIGO_POS": "15880",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4750320.5984,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19334,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -8.53312749530635,
+          42.8576836448593
+        ]
+      },
+      "properties": {
+        "FID": 19334,
+        "NOMBRE": "BIF. A GRANDEIRA AG. KM. 85,0",
+        "COD_DEPEND": "B0861",
+        "COD_TRAMO": "160820120",
+        "COD_TIPO_D": "B",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "150780",
+        "CODIGO_POS": "15702",
+        "COD_TITULA": "AV",
+        "UTM_Y": 4759883.0461,
+        "V_DESDE": 8
+      }
+    }
+  ]
+}

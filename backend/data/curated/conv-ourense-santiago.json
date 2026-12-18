@@ -1,0 +1,268 @@
+{
+  "line": {
+    "id": "conv-ourense-santiago",
+    "name": "Línea convencional Ourense – O Carballiño – Santiago de Compostela",
+    "short_name": "822",
+    "sort_order": 109,
+    "zone": "galicia",
+    "mode": "ferrocarril",
+    "infrastructure_manager": "adif",
+    "gauge_mm": 1668,
+    "electrification": "Sin electrificar",
+    "max_speed_kmh": 125,
+    "tracks": 1,
+    "reference_length_km": 125.671,
+    "status": "disponible",
+    "verification_source_id": "adif-tramos-v68",
+    "description": "Los regionales salen de Ourense por la misma vía que los trenes de alta velocidad. En Coto da Torre se separan para ir a O Carballiño. Algunos terminan allí. Los demás continúan por Lalín y vuelven a la vía común en A Grandeira, poco antes de Santiago de Compostela.",
+    "geometry_source": {
+      "source_id": "osm-relation-11109438",
+      "parts": [
+        {
+          "file": "raw/osm/relation_11109438_linea_zamora_a_coruna_2026-11-14.json",
+          "relation_id": 11109438,
+          "source_id": "osm-relation-11109438",
+          "from": [
+            -7.8823136,
+            42.3560561
+          ],
+          "to": [
+            -8.5334143,
+            42.8574666
+          ]
+        }
+      ]
+    }
+  },
+  "operators": [
+    {
+      "id": "adif",
+      "name": "Adif / Adif Alta Velocidad",
+      "role": "administrador_infraestructura",
+      "source_id": "adif-mapa-red"
+    },
+    {
+      "id": "renfe",
+      "name": "Renfe Viajeros",
+      "role": "operador",
+      "source_id": "renfe-gtfs-av-ld-md"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "bif-coto-da-torre",
+      "name": "Bifurcación Coto da Torre",
+      "kind": "bifurcacion",
+      "position": {
+        "lon": -7.8823136,
+        "lat": 42.3560561
+      },
+      "shared": true,
+      "anchor_geometry": true,
+      "rank": "secundario"
+    },
+    {
+      "id": "salida-coto",
+      "name": "Salida de Coto da Torre",
+      "kind": "referencia",
+      "rank": "secundario",
+      "source_id": "osm-relation-11109438",
+      "position": {
+        "lon": -7.8829292,
+        "lat": 42.3560712
+      },
+      "description": "A partir de aquí la vía se aleja de la línea de alta velocidad camino de A Friela-Maside. La velocidad máxima pasa de 45 a 125 km/h."
+    },
+    {
+      "id": "a-friela-maside",
+      "name": "A Friela-Maside",
+      "kind": "estacion",
+      "adif_code": "31303",
+      "source_id": "adif-dependencias-carballino",
+      "position": {
+        "lon": -8.02894073543354,
+        "lat": 42.411366109221
+      },
+      "description": "Los regionales que enlazan Ourense con Santiago por Lalín paran aquí. Los que terminan en O Carballiño pasan sin detenerse."
+    },
+    {
+      "id": "o-carballino",
+      "name": "O Carballiño",
+      "kind": "estacion",
+      "adif_code": "31304",
+      "source_id": "adif-dependencias-carballino",
+      "position": {
+        "lon": -8.0687950099176,
+        "lat": 42.4314406094141
+      },
+      "description": "Aquí terminan algunos regionales que salen de Ourense. Los trenes que siguen hasta Santiago de Compostela pasan por O Irixo y Lalín."
+    },
+    {
+      "id": "o-irixo",
+      "name": "O Irixo",
+      "kind": "estacion",
+      "adif_code": "31306",
+      "source_id": "adif-dependencias-carballino",
+      "position": {
+        "lon": -8.10503821375854,
+        "lat": 42.5196445470407
+      },
+      "description": "La estación está en la línea convencional, entre O Carballiño y Lalín. La línea de alta velocidad discurre por otro trazado."
+    },
+    {
+      "id": "lalin",
+      "name": "Lalín",
+      "kind": "estacion",
+      "adif_code": "31308",
+      "source_id": "adif-dependencias-carballino",
+      "position": {
+        "lon": -8.14265273679645,
+        "lat": 42.6325293190149
+      },
+      "description": "Es la última parada de los regionales que llegan desde Ourense antes de Santiago de Compostela."
+    },
+    {
+      "id": "vedra-rivadulla",
+      "name": "Vedra-Rivadulla",
+      "kind": "referencia",
+      "adif_code": "31312",
+      "source_id": "adif-dependencias-carballino",
+      "position": {
+        "lon": -8.42815293020134,
+        "lat": 42.7766398018197
+      },
+      "description": "Los regionales entre Lalín y Santiago de Compostela pasan por aquí sin parada comercial en los horarios de diciembre de 2026.",
+      "rank": "secundario"
+    },
+    {
+      "id": "bif-a-grandeira",
+      "name": "Bifurcación A Grandeira",
+      "kind": "bifurcacion",
+      "position": {
+        "lon": -8.5334143,
+        "lat": 42.8574666
+      },
+      "shared": true,
+      "anchor_geometry": true,
+      "rank": "secundario"
+    }
+  ],
+  "connections": [],
+  "attribute_sections": [
+    {
+      "attribute": "tracks",
+      "from_node": "bif-coto-da-torre",
+      "to_node": "bif-a-grandeira",
+      "value": 1,
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-18",
+      "note": "La línea 822 figura con vía única en la edición V68 de Adif."
+    },
+    {
+      "attribute": "gauge",
+      "from_node": "bif-coto-da-torre",
+      "to_node": "bif-a-grandeira",
+      "value": "iberico",
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-18",
+      "note": "Ancho ibérico en el inventario V68 de Adif."
+    },
+    {
+      "attribute": "electrification",
+      "from_node": "bif-coto-da-torre",
+      "to_node": "bif-a-grandeira",
+      "value": "Sin electrificar",
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-18",
+      "note": "Adif no registra electrificación entre las agujas. Las secciones 068220083, 068220090, 068220100 y 068220111 son de vía única."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "bif-coto-da-torre",
+      "to_node": "salida-coto",
+      "value": 45,
+      "source_id": "osm-relation-11109438",
+      "checked_on": "2026-12-18",
+      "note": "Vía 647474592 de OpenStreetMap al dejar la bifurcación."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "salida-coto",
+      "to_node": "bif-a-grandeira",
+      "value": 125,
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-18",
+      "note": "Mapa 3 de Adif y vías de la línea 822 en OpenStreetMap. Velocidad máxima del recorrido convencional por Lalín."
+    },
+    {
+      "attribute": "proteccion_tren",
+      "from_node": "bif-coto-da-torre",
+      "to_node": "bif-a-grandeira",
+      "value": "asfa",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-18",
+      "note": "ASFA en la vía convencional, sin el ERTMS de la línea de alta velocidad."
+    },
+    {
+      "attribute": "mando",
+      "from_node": "bif-coto-da-torre",
+      "to_node": "bif-a-grandeira",
+      "value": "ctc",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-18",
+      "note": "Control de tráfico centralizado en el mapa 4 de Adif."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "bif-coto-da-torre",
+      "to_node": "bif-a-grandeira",
+      "value": "bau",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-18",
+      "note": "Bloqueo automático de vía única en el mapa 4 de Adif."
+    }
+  ],
+  "corridor_filter": {
+    "description": "Regionales de Ourense a O Carballiño y de Ourense a Santiago por la 822, con parada en O Carballiño en ambos casos.",
+    "required_stop_ids": [
+      "22100",
+      "31304"
+    ]
+  },
+  "stop_mappings": {
+    "31303": {
+      "node": "a-friela-maside"
+    },
+    "31304": {
+      "node": "o-carballino"
+    },
+    "31306": {
+      "node": "o-irixo"
+    },
+    "31308": {
+      "node": "lalin"
+    },
+    "22100": {
+      "exits": [
+        "bif-coto-da-torre"
+      ],
+      "via": [
+        {
+          "line": "lav-ourense-santiago",
+          "node": "bif-coto-da-torre"
+        }
+      ]
+    },
+    "31400": {
+      "exits": [
+        "bif-a-grandeira"
+      ],
+      "via": [
+        {
+          "line": "lav-ourense-santiago",
+          "node": "bif-a-grandeira"
+        }
+      ]
+    }
+  }
+}

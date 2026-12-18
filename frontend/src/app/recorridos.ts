@@ -110,8 +110,10 @@ function leerEscenario(code: string | undefined): { scenario: Scenario; ilegible
 
 /** «Recorre tres líneas», o «Recorre dos líneas y la vía supuesta»: la vía que no existe no cuenta como línea. */
 function lineasDe(route: Route): string | null {
-  const reales = route.legs.filter((leg) => leg.line_id).length
-  const supuesta = reales < route.legs.length
+  // Una variante puede salir de una línea y regresar a ella. En ese
+  // caso hay tres partes del viaje, pero solo dos líneas distintas.
+  const reales = route.line_ids.length
+  const supuesta = route.legs.some((leg) => !leg.line_id)
   if (route.legs.length < 2) return null
   const n = `${NUMERO[reales] ?? reales} ${reales === 1 ? 'línea' : 'líneas'}`
   return supuesta ? `Recorre ${n} y la vía supuesta` : `Recorre ${n}`
