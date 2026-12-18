@@ -555,7 +555,7 @@ def test_the_declared_speed_wins_over_the_platform_of_the_new_line(
     assert [k for k, s in by_id.items() if "max_speed_kmh" in s.attributes] == [
         "oropesa-de-toledo:navalmoral-de-la-mata"
     ]
-    assert [s.max_speed_kmh for s in madrid.segments] == [140, 140, *[155] * 9, 100, 100]
+    assert [s.max_speed_kmh for s in madrid.segments] == [140, 140, *[155] * 9, 100, 85]
     assert madrid.spec.line.max_speed_kmh == 155
     bare = madrid.spec.model_copy(
         update={
@@ -565,9 +565,13 @@ def test_the_declared_speed_wins_over_the_platform_of_the_new_line(
         }
     )
     speeds = [s.max_speed_kmh for s in build_network(bare, DATA_DIR).segments]
-    assert speeds == [140, 140, *[155] * 6, 300, 155, 155, 100, 100]
-    # las otras líneas: 200 km/h en la nueva, menos en la salida de Plasencia y la entrada a Cáceres
-    assert [s.max_speed_kmh for s in nets[LAV].segments] == [130, *[200] * 3, 195, *[200] * 9]
+    assert speeds == [140, 140, *[155] * 6, 300, 155, 155, 100, 85]
+    # Las agujas marcan el cambio. La vía de 100 km/h acaba en El Chaparral y la de
+    # 200 km/h empieza en La Aldihuela. Ninguna ocupa parte del tramo de al lado.
+    assert by_id["bif-el-chaparral:bif-san-esteban"].typical_speed_kmh == 85
+    tramo = next(x for x in nets[LAV].segments if x.id.endswith(":caceres:bif-la-aldihuela"))
+    assert (tramo.max_speed_kmh, tramo.typical_speed_kmh) == (145, 120)
+    assert [s.max_speed_kmh for s in nets[LAV].segments] == [130, *[200] * 3, 195, 145, *[200] * 8]
     assert [s.max_speed_kmh for s in nets[MERIDA].segments] == [120, 100]
     assert [s.max_speed_kmh for s in nets[OLD].segments] == [155, 120, 120, 120]
 
