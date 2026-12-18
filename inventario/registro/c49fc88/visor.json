@@ -1,0 +1,195 @@
+{
+  "commit": "c49fc883f8921cd4bb10ebcfd443b57822ffd2ba",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-18T17:18:21+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-18T16:21:59.787Z",
+    "fin": "2026-12-18T16:23:06.652Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 2849,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/bobadilla-el-chorro-malaga",
+        "identificador": "esquema",
+        "t": 1970,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/bobadilla-el-chorro-malaga:bobadilla:el-chorro-caminito-del-rey",
+        "identificador": "lista-servicios",
+        "t": 6904,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/bobadilla-el-chorro-malaga:alora:enlace-los-prados",
+        "identificador": "lista-servicios",
+        "t": 5527,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/bobadilla-el-chorro-malaga:acceso-malaga-superficie:malaga-maria-zambrano",
+        "identificador": "lista-servicios",
+        "t": 2504,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/nodo/el-chorro-caminito-del-rey",
+        "identificador": "lista-destinos",
+        "t": 7554,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/bobadilla/malaga-maria-zambrano",
+        "identificador": "recorrido",
+        "t": 1074,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/malaga-maria-zambrano/bobadilla",
+        "identificador": "recorrido",
+        "t": 1327,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/sevilla-santa-justa/malaga-maria-zambrano",
+        "identificador": "recorrido",
+        "t": 1856,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/malaga-maria-zambrano/sevilla-santa-justa",
+        "identificador": "recorrido",
+        "t": 1351,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/bobadilla-el-chorro-malaga:el-chorro-caminito-del-rey:las-mellizas/cierre/2026-12-25/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 6027,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 7,
+      "tiles.openfreemap.org net::ERR_ABORTED": 13
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 100
+  },
+  "movil": {
+    "inicio": "2026-12-18T16:23:06.723Z",
+    "fin": "2026-12-18T16:24:15.739Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1570,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/bobadilla-el-chorro-malaga",
+        "identificador": "esquema",
+        "t": 1349,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/bobadilla-el-chorro-malaga:bobadilla:el-chorro-caminito-del-rey",
+        "identificador": "lista-servicios",
+        "t": 3926,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/bobadilla-el-chorro-malaga:alora:enlace-los-prados",
+        "identificador": "lista-servicios",
+        "t": 6560,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/bobadilla-el-chorro-malaga:acceso-malaga-superficie:malaga-maria-zambrano",
+        "identificador": "lista-servicios",
+        "t": 3998,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/nodo/el-chorro-caminito-del-rey",
+        "identificador": "lista-destinos",
+        "t": 8202,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/bobadilla/malaga-maria-zambrano",
+        "identificador": "recorrido",
+        "t": 1657,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/malaga-maria-zambrano/bobadilla",
+        "identificador": "recorrido",
+        "t": 2093,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/sevilla-santa-justa/malaga-maria-zambrano",
+        "identificador": "recorrido",
+        "t": 699,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/malaga-maria-zambrano/sevilla-santa-justa",
+        "identificador": "recorrido",
+        "t": 1614,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/bobadilla-el-chorro-malaga:el-chorro-caminito-del-rey:las-mellizas/cierre/2026-12-25/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 4270,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "tiles.openfreemap.org net::ERR_ABORTED": 7,
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 5
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 94
+  }
+}

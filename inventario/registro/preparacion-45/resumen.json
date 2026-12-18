@@ -1,0 +1,17 @@
+{
+  "nodos_por_revisar": 343,
+  "pares_de_paradas_de_enlace": 40,
+  "pasos_sin_parada_por_eje": 31,
+  "partes_sin_paralelas": 15,
+  "ejes_sin_coincidencia": 19,
+  "familias_de_trabajo": 13,
+  "ejes_con_lectura_en_ambos_sentidos": 18,
+  "requieren_revisión_del_trazado": {
+    "762": "Dependencias discontinuas entre 087620005 y 087600015"
+  },
+  "ejes_por_grupo": {
+    "1": 8,
+    "2": 4,
+    "3": 1
+  }
+}
