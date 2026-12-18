@@ -141,6 +141,47 @@ test.describe('Grafo de rutas en el cliente', () => {
     }
   })
 
+  test('la rama que se separa en la estación intermedia se cuenta aparte del baipás', () => {
+    // Tres opciones distintas por tramo. Solo coinciden la principal completa y el baipás.
+    const lineas = new Map([['base', ['n0', 'n3']]])
+    for (let i = 0; i < 3; i++) {
+      const a = 'n' + i, b = 'n' + (i + 1), p = 'p' + i
+      lineas.set('principal' + i, [a, p, b])
+      lineas.set('baipas' + i, [a, b])
+      lineas.set('ramal' + i, [p, b])
+      lineas.set('otra' + i, [a, b])
+    }
+    const lines = [...lineas.keys()].map((id) => ({
+      ...red.lines[0]!, id, name: id, link_of: null, link_towards: null, link_reversal_at: null,
+      bypass_of: id.startsWith('baipas') ? 'principal' + id.at(-1)! : null,
+    }))
+    const nodes = [...lineas].flatMap(([line_id, ns]) => ns.map((id, km) => ({
+      ...red.nodes[0]!, id, name: id, line_id, km, kind: 'estacion' as const,
+    })))
+    const segmentos = [...lineas].flatMap(([line_id, ns]) => ns.slice(1).map((to_node_id, j) => ({
+      ...red.segments[0]!, id: line_id + ':' + j, line_id, from_node_id: ns[j]!, to_node_id,
+      length_km: line_id.startsWith('otra') ? 3 : 1,
+    })))
+    for (const segments of [segmentos, [...segmentos].reverse()]) {
+      const g = buildGraph({ lines, nodes, segments })
+      for (const [cierre, total, minimo] of [['', 27, 3], ['baipas1:0', 27, 4], ['ramal1:0', 18, 3], ['principal1:0', 18, 3]] as const) {
+        const escenario = cierre ? closureScenario(cierre) : undefined
+        const lista = closureDetours(g, 'base:0', escenario, null)
+        expect(lista.detours).toHaveLength(12)
+        expect(lista.omitted).toBe(total - 12)
+        expect(lista.detours[0]!.route.length_km).toBe(minimo)
+        if (!cierre) {
+          expect(lista.detours[0]!.route.segment_ids).toEqual(['baipas0:0', 'baipas1:0', 'baipas2:0'])
+          expect(lista.detours.some((d) => d.route.segment_ids.includes('ramal1:0'))).toBe(true)
+        }
+        const cortos = closureDetours(g, 'base:0', escenario, 1)
+        expect(cortos.omitted + cortos.detours.length).toBe(total)
+        expect(cortos.detours[0]).toEqual(lista.detours[0])
+        expect(cortos.detours.every(({ route }) => route.length_km === minimo)).toBe(true)
+      }
+    }
+  })
+
   test('el límite de cambios puede descartar el atajo y exigir varios aumentos del radio de búsqueda', () => {
     // Mismo grafo que test_busqueda_por_distancia.py. Los empates llegan en orden inverso.
     const tramos: [string, string, string, number][] = [['inicio', 'a', 'x', 0.5], ['fin', 'x', 'b', 0.5]]
