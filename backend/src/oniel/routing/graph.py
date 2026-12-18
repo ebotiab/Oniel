@@ -1459,10 +1459,9 @@ class _DetourCount:
     shortest: float = math.inf
     bound: float = math.inf
     first: list[float] = field(default_factory=list)
+    choices: list[tuple[float, str, Callable[[], list[list[_Step]]]]] = field(default_factory=list)
 
     def consider(self, km: float, new: bool) -> bool:
-        if new:
-            self.total += 1
         if km > self.bound:
             return False
         self.shortest = min(self.shortest, km)
@@ -1600,6 +1599,174 @@ def _passages(
     return _Passages(index, bits, required)
 
 
+class _Languages:
+    """Un nodo de prefijos por conjunto distinto de continuaciones.
+
+    El vacío (0) no admite nada y la hoja (1) admite la cadena vacía.
+    Las ramas con igual primer paso se unen recursivamente. Los itinerarios
+    gemelos quedan en una sola hoja, sin guardar todas sus cadenas completas.
+    """
+
+    def __init__(self, codes: _DetourCodes):
+        self.codes = codes
+        self.values: list[tuple[tuple[str, int], ...]] = [(), (("", 1),)]
+        self.ids = {x: i for i, x in enumerate(self.values)}
+        self.size = [0, 1]
+        self.combined: dict[tuple[int, int], int] = {}
+        self.emissions: dict[tuple[str, bool], tuple[str, str]] = {}
+
+    def pack(self, items: tuple[tuple[str, int], ...]) -> int:
+        if (existing := self.ids.get(items)) is not None:
+            return existing
+        key = len(self.values)
+        self.values.append(items)
+        self.ids[items] = key
+        self.size.append(sum(self.size[child] for _, child in items))
+        return key
+
+    def union(self, a: int, b: int) -> int:
+        if not a or a == b:
+            return b
+        if not b:
+            return a
+        key = (a, b) if a < b else (b, a)
+        if key in self.combined:
+            return self.combined[key]
+        items = dict(self.values[a])
+        for token, other in self.values[b]:
+            items[token] = self.union(items.get(token, 0), other)
+        result = self.pack(tuple(sorted(items.items())))
+        self.combined[key] = result
+        return result
+
+    def prepend(self, chunk: str, tail: int) -> int:
+        for token in reversed(chunk):
+            tail = self.pack(((token, tail),))
+        return tail
+
+    def emit(self, chunk: str, final: bool) -> tuple[str, str]:
+        key = chunk, final
+        if key in self.emissions:
+            return self.emissions[key]
+        result = self._emit(chunk, final)
+        self.emissions[key] = result
+        return result
+
+    def _emit(self, chunk: str, final: bool) -> tuple[str, str]:
+        # La entrada a un baipás puede estar en un trecho y la salida en otro.
+        # Se espera hasta saber si se sustituye el paso por la misma marca.
+        prefix = ""
+        i = 0
+        while i < len(chunk):
+            first = chunk[i]
+            for far, token in self.codes.starts.get(first, ()):
+                line = self.codes.steps[ord(first)][0].line_id
+                j = i
+                while j < len(chunk) and self.codes.steps[ord(chunk[j])][0].line_id == line:
+                    if self.codes.steps[ord(chunk[j])][1] == far:
+                        break
+                    j += 1
+                else:
+                    if j == len(chunk) and not final:
+                        return prefix, chunk[i:]
+                    continue
+                prefix += token
+                i = j + 1
+                break
+            else:
+                prefix += first
+                i += 1
+        return prefix, ""
+
+
+# Índice de la continuación, pasos dirigidos, longitud y entradas de baipás.
+_Suffix = tuple[tuple[int, str, float, list[int]], ...]
+
+
+def _suffixes(
+    paths: list[list[_Option]], here: list[int], required: list[int]
+) -> tuple[list[_Suffix], int]:
+    """Reúne las continuaciones idénticas de varios prefijos.
+
+    Cada estado guarda solo los nudos del prefijo que pueden impedir una
+    continuación. Si no hay salida, basta recordar qué ocupaciones la impiden.
+    Una rama ya resuelta no depende del baipás ni de la distancia del prefijo.
+    """
+    stack: list[_Suffix] = [()]
+    lookup: dict[tuple[int, tuple[int, ...]], int] = {}
+    states: list[list[tuple[int, int, int]]] = [[] for _ in paths]
+    dead = [-1] * len(paths)
+
+    def build(state: int, used: int) -> tuple[int, int]:
+        used |= here[state]
+        memo = states[state]
+        for mask, value, index in memo:
+            if used & mask == value:
+                return mask, index
+        needed = 0
+        children: list[int] = []
+        any_child = False
+        for target, _, _, _ in paths[state]:
+            child = -1
+            blocked = used & required[target]
+            if blocked:
+                # Un solo nudo ocupado ya impide la continuación.
+                needed |= blocked & -blocked
+                child = 0
+            elif target != -1:
+                if used & dead[target] == dead[target]:
+                    needed |= dead[target]
+                    child = 0
+                else:
+                    interest, child = build(target, used)
+                    needed |= interest
+                    if child:
+                        needed |= required[target]
+            children.append(child)
+            any_child |= child != 0
+        needed &= ~here[state]
+        if not any_child:
+            dead[state] = needed
+            return needed, 0
+        key = state, tuple(children)
+        if key not in lookup:
+            lookup[key] = len(stack)
+            stack.append(
+                tuple(
+                    (child, chunk, length, marks)
+                    for child, (_, chunk, length, marks) in zip(children, paths[state], strict=True)
+                    if child
+                )
+            )
+        index = lookup[key]
+        memo.insert(0, (needed, used & needed, index))
+        if len(memo) > 12:
+            memo.pop()
+        return needed, index
+
+    _, root = build(0, 0)
+    return stack, root
+
+
+def _all_detours(codes: _DetourCodes, suffixes: list[_Suffix], root: int) -> int:
+    lang = _Languages(codes)
+    memo: dict[tuple[int, str], int] = {}
+
+    def visit(state: int, pending: str) -> int:
+        key = state, pending
+        if key in memo:
+            return memo[key]
+        result = 0
+        for target, chunk, _, _ in suffixes[state]:
+            prefix, partial = lang.emit(pending + chunk, target == -1)
+            child = 1 if target == -1 else visit(target, partial)
+            result = lang.union(result, lang.prepend(prefix, child))
+        memo[key] = result
+        return result
+
+    return lang.size[visit(root, "")]
+
+
 def _count_detours(
     graph: Graph,
     start: str,
@@ -1621,68 +1788,27 @@ def _count_detours(
             marks = [i for i, c in enumerate(chunk) if c in codes.starts]
             outgoing.append((target, chunk, length, marks))
         paths.append(outgoing)
-    # Primero las ramas con menor distancia posible hasta una vuelta.
-    # La cota ignora los nudos ya pisados. Puede quedarse corta, nunca excederse.
-    incoming: list[list[tuple[int, float]]] = [[] for _ in range(len(paths) + 1)]
-    lower = [math.inf] * len(paths) + [0.0]
-    for i, options in enumerate(paths):
-        for target, _, length, _ in options:
-            incoming[target].append((i, length))
-    queue = [(0.0, -1)]
-    while queue:
-        cost, index = heapq.heappop(queue)
-        if cost > lower[index]:
-            continue
-        for source, length in incoming[index]:
-            if cost + length < lower[source]:
-                lower[source] = cost + length
-                heapq.heappush(queue, (lower[source], source))
-    for options in paths:
-        options.sort(key=lambda t: t[2] + lower[t[0]])
-    required = passages.required
+    suffixes, root = _suffixes(paths, here, passages.required)
+    if not root:
+        return []
+    size = _all_detours(codes, suffixes, root)
+    # Los hijos se construyen antes que sus padres, con la meta en -1.
+    lower = [math.inf] * len(suffixes) + [0.0]
+    ordered: list[list[_Option]] = [[]]
+    for index in range(1, len(suffixes)):
+        options = sorted(suffixes[index], key=lambda t: t[2] + lower[t[0]])
+        ordered.append(options)
+        lower[index] = options[0][2] + lower[options[0][0]]
     seen: set[str] = set()
     entries: list[int] = []
     found: list[list[_Step]] = []
+    tally.total += size
 
-    # Solo importan los nudos del prefijo que pueden cambiar una salida. Una
-    # visita que no materializa rutas puede reutilizar el recuento si en esos
-    # nudos coincide lo ya recorrido. Con una entrada de baipás en el prefijo
-    # hay que comparar las claves completas, pues puede haber rutas gemelas.
-    # checks guarda la máscara de esos nudos y prior su ocupación. dead guarda
-    # un conjunto de nudos ya ocupados que basta para impedir toda salida.
-    checks = [0] * len(paths)
-    prior = [-1] * len(paths)
-    counts = [0] * len(paths)
-    dead = [-1] * len(paths)
-
-    def visit(state: int, used: int, km: float, path: str) -> tuple[int, bool]:
-        used |= here[state]
-        before = tally.total
-        needed = 0
-        viable = False
-        for target, chunk, length, marks in paths[state]:
-            blocked = used & required[target]
-            if blocked:
-                needed |= blocked
-                continue
+    def visit(state: int, km: float, path: str) -> None:
+        for target, chunk, length, marks in ordered[state]:
             cost = km + length
-            if target != -1:
-                if used & dead[target] == dead[target]:
-                    needed |= dead[target]
-                    continue
-                # La cota solo disminuye. Si ni el camino más corto cabe,
-                # todos se omiten. Sin marcas en el prefijo no hay gemelos
-                # que ya se hayan contado por una rama diferente.
-                if (
-                    not marks
-                    and not entries
-                    and cost + lower[target] > tally.bound
-                    and used & checks[target] == prior[target]
-                ):
-                    tally.total += counts[target]
-                    needed |= checks[target] | required[target]
-                    viable = True
-                    continue
+            if cost + lower[target] > tally.bound:
+                break
             if marks:
                 for index in marks:
                     entries.append(len(path) + index)
@@ -1694,27 +1820,19 @@ def _count_detours(
                     seen.add(key)
                 if tally.consider(cost, new):
                     found.append([codes.steps[ord(c)] for c in raw])
-                viable = True
             else:
-                interest, ok = visit(target, used, cost, path + chunk)
-                needed |= interest
-                if ok:
-                    viable = True
-                    needed |= required[target]
+                visit(target, cost, path + chunk)
             if marks:
                 del entries[-len(marks) :]
-        # Al entrar se ocupa este nudo con independencia del prefijo.
-        needed &= ~here[state]
-        if not viable:
-            dead[state] = needed
-        elif not entries:
-            checks[state] = needed
-            prior[state] = used & needed
-            counts[state] = tally.total - before
-        return needed, viable
 
-    visit(0, 0, 0.0, "")
-    return found
+    def collect() -> list[list[_Step]]:
+        visit(root, 0.0, "")
+        return found
+
+    # La salida más próxima al cierre puede exigir un rodeo de más de
+    # mil kilómetros. Antes de materializarla se comparan todas las salidas.
+    tally.choices.append((lower[root], start, collect))
+    return []
 
 
 def _select_detours(
@@ -1729,10 +1847,8 @@ def _select_detours(
 ) -> _DetourSelection:
     km = graph.line_km[line_id]
     tally = _DetourCount(max_ratio, sum(e.length_km for e in graph.edges if e.line_id == line_id))
-    found = [
-        (start, steps)
-        for start in before
-        for steps in _walk(
+    for start in before:
+        _walk(
             g,
             start,
             lambda n: n in arrivals,
@@ -1741,7 +1857,12 @@ def _select_detours(
             None,
             tally,
         )
+    found = [
+        (origin, steps)
+        for _, origin, collect in sorted(tally.choices, key=lambda item: item[0])
+        for steps in collect()
     ]
+    tally.choices.clear()
     found = list(_without_bypass_twins(g, _sorted(found)))
     ordered = found
     if max_ratio is not None:
