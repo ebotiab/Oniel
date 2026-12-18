@@ -946,8 +946,12 @@ async def test_import_all_takes_several_files_and_drops_undeclared_datasets(
     both = [feed(FEED, dt.date(2026, 11, 8)), feed(two_datasets["newer"], dt.date(2026, 11, 20))]
     from oniel.gtfs import importer
 
-    with patch.object(importer, "analyze_passes", wraps=importer.analyze_passes) as stats:
+    with (
+        patch.object(importer, "analyze_passes", wraps=importer.analyze_passes) as stats,
+        patch.object(importer, "load_line_model", wraps=importer.load_line_model) as models,
+    ):
         result = await run(both, tmp_path)
+        assert models.await_count == len(SPECS)
         stats.assert_awaited_once_with(conn)
     assert [g["dataset"]["id"] for g in result["gtfs"]] == [FEED_DATASET_ID, NEWER_ID]
     # los 409 del final son los de las cuatro líneas de Extremadura que no estaban en otra

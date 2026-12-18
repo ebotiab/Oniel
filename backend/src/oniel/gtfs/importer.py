@@ -26,6 +26,7 @@ from oniel.domain.schemas import CalendarLimit
 from oniel.gtfs.reader import GtfsFeed, GtfsTrip, read_feed, rename_stops
 from oniel.gtfs.trips import (
     LoadedLine,
+    TripsByStop,
     bypasses_of,
     calls_for_trip,
     calls_on_line,
@@ -161,10 +162,25 @@ async def analyze_passes(conn: asyncpg.Connection) -> None:
     )
 
 
+@dataclass(frozen=True)
+class GtfsNetwork:
+    """Geometría y reglas comunes a todos los horarios de una importación de red."""
+
+    lines: tuple[LoadedLine, ...]
+
+
+async def load_gtfs_network(conn: asyncpg.Connection, paths: Sequence[Path]) -> GtfsNetwork:
+    lines = []
+    for path in paths:
+        spec = load_network_spec(path)
+        lines.append(LoadedLine(spec, *await load_line_model(conn, spec.line.id)))
+    return GtfsNetwork(tuple(lines))
+
+
 async def import_gtfs(
     conn: asyncpg.Connection,
     feed_path: Path,
-    spec_paths: Path | Sequence[Path],
+    spec_paths: Path | Sequence[Path] | GtfsNetwork,
     *,
     source_id: str,
     operator_id: str,
@@ -198,8 +214,12 @@ async def import_gtfs(
     file = feed_path.name
     if data_dir is not None and feed_path.resolve().is_relative_to(data_dir.resolve()):
         file = feed_path.resolve().relative_to(data_dir.resolve()).as_posix()
-    paths = [spec_paths] if isinstance(spec_paths, Path) else list(spec_paths)
-    specs = [load_network_spec(p) for p in paths]
+    if isinstance(spec_paths, GtfsNetwork):
+        network = spec_paths
+    else:
+        paths = [spec_paths] if isinstance(spec_paths, Path) else spec_paths
+        network = await load_gtfs_network(conn, paths)
+    specs = [line.spec for line in network.lines]
     with logfire.span("import gtfs {feed}", feed=feed_path.name):
         feed = read_feed(
             feed_path,
@@ -232,24 +252,24 @@ async def import_gtfs(
         plans: dict[str, _TripPlan] = {}
         per_line: dict[str, dict[str, Any]] = {}
         unmapped: Counter[str] = Counter()
-        models = {spec.line.id: await load_line_model(conn, spec.line.id) for spec in specs}
-        loaded = [LoadedLine(spec, *models[spec.line.id]) for spec in specs]
-        for spec in specs:
-            nodes, segments = models[spec.line.id]
+        index = TripsByStop(feed)
+        for current in network.lines:
+            spec, nodes, segments = current.spec, current.nodes, current.segments
             if not segments:
                 raise RuntimeError(
                     f"primero hay que importar la red de {spec.line.id} (oniel-data import network)"
                 )
             if spec.line.bypass_of is not None:
                 continue  # sus pasos salen al resolver la línea de la que es baipás
-            others = [line for line in loaded if line.line_id != spec.line.id]
-            bypasses = bypasses_of(LoadedLine(spec, nodes, segments), others)
-            far_node = link_far_node(LoadedLine(spec, nodes, segments), others)
+            others = [line for line in network.lines if line.line_id != spec.line.id]
+            bypasses = bypasses_of(current, others)
+            far_node = link_far_node(current, others)
             kinds: Counter[str] = Counter()
             resolutions: Counter[str] = Counter()
             rules: Counter[str] = Counter()
-            trips = select_trips_for_spec(feed, spec, include_unconfirmed=True)
+            trips = select_trips_for_spec(index.candidates(spec), spec, include_unconfirmed=True)
             imported_numbers: set[str] = set()
+            own_ids = {s.id for s in segments}
             for trip in trips:
                 route = route_for_trip(spec, trip)
                 calls = calls_for_trip(trip, feed, spec, nodes=nodes, others=others, route=route)
@@ -276,7 +296,6 @@ async def import_gtfs(
                     line_calls, nodes, segments, bypasses, reason_node
                 )
                 resolutions[resolution] += 1
-                own_ids = {s.id for s in segments}
                 kinds.update(p.kind for p in passes if p.segment_id in own_ids)
                 shared_ids = {s.segment_id for s in plan.passes}
                 # El paso de la línea propietaria precede al de la línea que lo comparte.
@@ -292,10 +311,11 @@ async def import_gtfs(
                 "route_overrides": dict(rules),
             }
         # Un baipás lleva los trenes que la línea de la que sale ha mandado por él.
-        for spec in specs:
+        for current in network.lines:
+            spec = current.spec
             if spec.line.bypass_of is None:
                 continue
-            own_ids = {s.id for s in models[spec.line.id][1]}
+            own_ids = {s.id for s in current.segments}
             through = [
                 (plan, [p for p in plan.passes if p.segment_id in own_ids])
                 for plan in plans.values()
