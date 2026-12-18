@@ -1,0 +1,32 @@
+{
+  "commit": "7af1ebc6b87df392984130485b9ddee856b06f94",
+  "prueba": "En el visor publicado se tomaron tres muestras seguidas al abrir la línea de Córdoba a Málaga en el móvil y en el escritorio. Se cotejaron en el índice y en la ficha la posición de Málaga-María Zambrano y la referencia kilométrica final de 154,694 km. Se comprobaron al menos 950 píxeles de la tinta oscura de la vía, distribuidos en al menos 5 franjas horizontales y 12 verticales del lienzo. Los tiempos incluyen la carga del mapa base y la captura de la pantalla en la máquina de prueba.",
+  "equipos": [
+    {
+      "vista": "movil",
+      "ruta": "/linea/lav-cordoba-malaga",
+      "comprobado": "2026-12-18T20:14:12.526Z",
+      "ancho": 413,
+      "alto": 839,
+      "muestras_ms": [
+        7073,
+        7922,
+        9641
+      ],
+      "errores": 0
+    },
+    {
+      "vista": "escritorio",
+      "ruta": "/linea/lav-cordoba-malaga",
+      "comprobado": "2026-12-18T20:14:29.417Z",
+      "ancho": 1440,
+      "alto": 900,
+      "muestras_ms": [
+        14611,
+        15296,
+        16304
+      ],
+      "errores": 0
+    }
+  ]
+}

@@ -1,0 +1,135 @@
+{
+  "commit": "7af1ebc6b87df392984130485b9ddee856b06f94",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-18T21:12:18+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-18T20:14:41.594Z",
+    "fin": "2026-12-18T20:15:28.427Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1151,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/lav-cordoba-malaga",
+        "identificador": "esquema",
+        "t": 2484,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/nodo/antequera-av",
+        "identificador": "detalle-nodo",
+        "t": 1372,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/nodo/antequera-santa-ana",
+        "identificador": "detalle-nodo",
+        "t": 3018,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/nodo/malaga-maria-zambrano",
+        "identificador": "detalle-nodo",
+        "t": 2113,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/lav-cordoba-malaga:puente-genil-herrera:antequera-santa-ana",
+        "identificador": "lista-servicios",
+        "t": 5488,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/lav-cordoba-malaga:puente-genil-herrera:antequera-santa-ana/cierre/2026-12-18/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 4150,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "tiles.openfreemap.org net::ERR_ABORTED": 9
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 74
+  },
+  "movil": {
+    "inicio": "2026-12-18T20:15:28.510Z",
+    "fin": "2026-12-18T20:16:18.510Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1295,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/lav-cordoba-malaga",
+        "identificador": "esquema",
+        "t": 2158,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/nodo/antequera-av",
+        "identificador": "detalle-nodo",
+        "t": 2490,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/nodo/antequera-santa-ana",
+        "identificador": "detalle-nodo",
+        "t": 2308,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/nodo/malaga-maria-zambrano",
+        "identificador": "detalle-nodo",
+        "t": 3527,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/lav-cordoba-malaga:puente-genil-herrera:antequera-santa-ana",
+        "identificador": "lista-servicios",
+        "t": 6077,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/lav-cordoba-malaga:puente-genil-herrera:antequera-santa-ana/cierre/2026-12-18/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 5141,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {},
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 47
+  }
+}
