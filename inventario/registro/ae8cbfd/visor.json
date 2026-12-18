@@ -1,0 +1,107 @@
+{
+  "commit": "ae8cbfdcb1d5e6b42140cfa0b79a7db8012c46e5",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-18T17:54:30+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-18T16:55:28.640Z",
+    "fin": "2026-12-18T16:56:23.940Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1890,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/castejon-pamplona:castejon-de-ebro:villafranca-de-navarra",
+        "identificador": "detalle-tramo",
+        "t": 2335,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/zaragoza-castejon-logrono:tudela-de-navarra:castejon-de-ebro",
+        "identificador": "detalle-tramo",
+        "t": 2061,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/eje-atlantico:pontevedra:arcade",
+        "identificador": "detalle-tramo",
+        "t": 3134,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/eje-atlantico:bif-angueira:padron-barbanza",
+        "identificador": "detalle-tramo",
+        "t": 1709,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 1
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 32
+  },
+  "movil": {
+    "inicio": "2026-12-18T16:56:24.023Z",
+    "fin": "2026-12-18T16:57:12.218Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1396,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/castejon-pamplona:castejon-de-ebro:villafranca-de-navarra",
+        "identificador": "detalle-tramo",
+        "t": 1232,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/zaragoza-castejon-logrono:tudela-de-navarra:castejon-de-ebro",
+        "identificador": "detalle-tramo",
+        "t": 2413,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/eje-atlantico:pontevedra:arcade",
+        "identificador": "detalle-tramo",
+        "t": 1942,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/eje-atlantico:bif-angueira:padron-barbanza",
+        "identificador": "detalle-tramo",
+        "t": 1559,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {},
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 30
+  }
+}

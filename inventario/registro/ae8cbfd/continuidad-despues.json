@@ -1,0 +1,395 @@
+{
+  "desde": "2026-12-16",
+  "viajes": 7282,
+  "cruces": 10396,
+  "resultados": {
+    "parada coincidente": 4475,
+    "paso continuo": 4715,
+    "sin hora en el enlace": 720,
+    "varias visitas": 486
+  },
+  "por_nodo": {
+    "aguja-betanzos": {
+      "varias visitas": 48
+    },
+    "aguja-cambiador-burgos": {
+      "paso continuo": 100
+    },
+    "aguja-cambiador-vilecha": {
+      "paso continuo": 94
+    },
+    "aguja-cim-zaragoza": {
+      "paso continuo": 32
+    },
+    "aguja-haro-miranda": {
+      "paso continuo": 18,
+      "varias visitas": 16
+    },
+    "aguja-huelva": {
+      "paso continuo": 21
+    },
+    "aguja-iberica-vilecha": {
+      "paso continuo": 94
+    },
+    "aguja-los-rosales": {
+      "paso continuo": 23
+    },
+    "aguja-redondela": {
+      "paso continuo": 64
+    },
+    "aguja-soto-cerrato": {
+      "paso continuo": 8
+    },
+    "aguja-villalobon": {
+      "paso continuo": 48,
+      "varias visitas": 32
+    },
+    "aguja-zamora": {
+      "paso continuo": 16
+    },
+    "alcazar-de-san-juan": {
+      "parada coincidente": 101
+    },
+    "aljucen": {
+      "paso continuo": 57,
+      "varias visitas": 66
+    },
+    "altsasu": {
+      "parada coincidente": 10
+    },
+    "antequera-santa-ana": {
+      "parada coincidente": 53,
+      "paso continuo": 35
+    },
+    "arroyo-de-la-herrera": {
+      "paso continuo": 66
+    },
+    "barcelona-sants": {
+      "parada coincidente": 250
+    },
+    "bif-a-grandeira": {
+      "paso continuo": 8
+    },
+    "bif-acceso-salamanca": {
+      "sin hora en el enlace": 115
+    },
+    "bif-albacete": {
+      "paso continuo": 224
+    },
+    "bif-altsasu": {
+      "paso continuo": 68
+    },
+    "bif-angueira": {
+      "paso continuo": 105
+    },
+    "bif-arago": {
+      "paso continuo": 186
+    },
+    "bif-arcade": {
+      "paso continuo": 64
+    },
+    "bif-arroyo-de-la-golosa": {
+      "sin hora en el enlace": 52
+    },
+    "bif-artesa-de-lleida": {
+      "paso continuo": 218
+    },
+    "bif-avila-salamanca": {
+      "sin hora en el enlace": 85
+    },
+    "bif-blancales": {
+      "paso continuo": 6
+    },
+    "bif-bobadilla": {
+      "paso continuo": 24
+    },
+    "bif-cambiador-villamuriel": {
+      "paso continuo": 48
+    },
+    "bif-cambiador-zaragoza": {
+      "paso continuo": 32
+    },
+    "bif-canal-imperial": {
+      "paso continuo": 105
+    },
+    "bif-casa-de-la-torre": {
+      "paso continuo": 13
+    },
+    "bif-clasificacion": {
+      "paso continuo": 41
+    },
+    "bif-coto-da-torre": {
+      "paso continuo": 24
+    },
+    "bif-el-chaparral": {
+      "paso continuo": 66
+    },
+    "bif-estadio-municipal": {
+      "paso continuo": 10,
+      "varias visitas": 31
+    },
+    "bif-faxil": {
+      "paso continuo": 10
+    },
+    "bif-gobantes": {
+      "paso continuo": 24
+    },
+    "bif-granja-las-encinas": {
+      "paso continuo": 116
+    },
+    "bif-hoya-de-huesca": {
+      "varias visitas": 34
+    },
+    "bif-huesca": {
+      "paso continuo": 23
+    },
+    "bif-jesus": {
+      "varias visitas": 19
+    },
+    "bif-joaquin-sorolla-uic": {
+      "paso continuo": 19
+    },
+    "bif-km-231-5": {
+      "paso continuo": 68
+    },
+    "bif-la-encina": {
+      "sin hora en el enlace": 59
+    },
+    "bif-la-feredat": {
+      "paso continuo": 106
+    },
+    "bif-la-sagra": {
+      "paso continuo": 157
+    },
+    "bif-les-torres-de-sanui": {
+      "paso continuo": 218
+    },
+    "bif-los-gavilanes": {
+      "paso continuo": 24
+    },
+    "bif-los-naranjos": {
+      "paso continuo": 108
+    },
+    "bif-malaga": {
+      "paso continuo": 173,
+      "varias visitas": 96
+    },
+    "bif-medina": {
+      "paso continuo": 200
+    },
+    "bif-medina-av-salamanca": {
+      "sin hora en el enlace": 52
+    },
+    "bif-moncasi": {
+      "paso continuo": 105
+    },
+    "bif-murcia": {
+      "paso continuo": 24
+    },
+    "bif-planetario": {
+      "paso continuo": 234
+    },
+    "bif-quintana": {
+      "paso continuo": 59,
+      "varias visitas": 2
+    },
+    "bif-san-amaro": {
+      "paso continuo": 10
+    },
+    "bif-san-esteban": {
+      "varias visitas": 72
+    },
+    "bif-soto-de-cerrato": {
+      "paso continuo": 8
+    },
+    "bif-torrejon-de-velasco": {
+      "paso continuo": 47,
+      "varias visitas": 13
+    },
+    "bif-utrera": {
+      "paso continuo": 68
+    },
+    "bif-vallecas-av": {
+      "paso continuo": 24
+    },
+    "bif-valorio": {
+      "paso continuo": 16
+    },
+    "bif-venta-de-banos": {
+      "paso continuo": 129
+    },
+    "bif-vila-seca": {
+      "paso continuo": 247
+    },
+    "bif-villamuriel-de-cerrato": {
+      "paso continuo": 48
+    },
+    "bif-vinalopo": {
+      "paso continuo": 111
+    },
+    "bif-yeles": {
+      "paso continuo": 6
+    },
+    "bif-zafra": {
+      "paso continuo": 8
+    },
+    "bobadilla": {
+      "parada coincidente": 56
+    },
+    "burgos-rosa-manzano": {
+      "parada coincidente": 151
+    },
+    "camp-de-tarragona": {
+      "parada coincidente": 90
+    },
+    "castejon-de-ebro": {
+      "parada coincidente": 98,
+      "paso continuo": 46
+    },
+    "caudete": {
+      "sin hora en el enlace": 52
+    },
+    "ciudad-real": {
+      "parada coincidente": 19
+    },
+    "cordoba": {
+      "parada coincidente": 122
+    },
+    "garrovilla-las-vegas": {
+      "parada coincidente": 53,
+      "paso continuo": 70
+    },
+    "granada": {
+      "parada coincidente": 14
+    },
+    "l-aldea-amposta-tortosa": {
+      "parada coincidente": 126,
+      "varias visitas": 21
+    },
+    "l-hospitalet-de-llobregat": {
+      "paso continuo": 3
+    },
+    "la-encina": {
+      "sin hora en el enlace": 52
+    },
+    "leon": {
+      "parada coincidente": 110
+    },
+    "limite-seccion-internacional": {
+      "paso continuo": 103
+    },
+    "logrono": {
+      "parada coincidente": 18
+    },
+    "madrid-chamartin": {
+      "parada coincidente": 216
+    },
+    "madrid-principe-pio": {
+      "parada coincidente": 12
+    },
+    "madrid-puerta-de-atocha": {
+      "parada coincidente": 213
+    },
+    "magaz": {
+      "parada coincidente": 16,
+      "paso continuo": 16
+    },
+    "manzanares": {
+      "parada coincidente": 101,
+      "paso continuo": 8
+    },
+    "medina-del-campo": {
+      "parada coincidente": 16,
+      "sin hora en el enlace": 63
+    },
+    "merida": {
+      "parada coincidente": 92
+    },
+    "miranda-de-ebro": {
+      "parada coincidente": 31
+    },
+    "monforte-de-lemos": {
+      "parada coincidente": 80
+    },
+    "monforte-del-cid-av": {
+      "paso continuo": 88,
+      "varias visitas": 23
+    },
+    "monfrague": {
+      "varias visitas": 13
+    },
+    "ourense": {
+      "parada coincidente": 164
+    },
+    "palencia": {
+      "parada coincidente": 114
+    },
+    "pamplona": {
+      "parada coincidente": 62
+    },
+    "pinar-de-las-rozas": {
+      "sin hora en el enlace": 190
+    },
+    "ponferrada": {
+      "parada coincidente": 16
+    },
+    "portbou": {
+      "parada coincidente": 51
+    },
+    "quintana-raneros": {
+      "parada coincidente": 16,
+      "paso continuo": 45
+    },
+    "reus": {
+      "parada coincidente": 92
+    },
+    "sant-vicenc-de-calders": {
+      "parada coincidente": 40
+    },
+    "santiago": {
+      "parada coincidente": 270
+    },
+    "sevilla-santa-justa": {
+      "parada coincidente": 92,
+      "paso continuo": 9
+    },
+    "tardienta": {
+      "parada coincidente": 80
+    },
+    "tarragona": {
+      "parada coincidente": 30
+    },
+    "valencia-estacio-del-nord": {
+      "parada coincidente": 50
+    },
+    "valladolid-campo-grande": {
+      "parada coincidente": 497,
+      "paso continuo": 2
+    },
+    "venta-de-banos": {
+      "parada coincidente": 256
+    },
+    "vilagarcia-de-arousa": {
+      "parada coincidente": 85
+    },
+    "villabona-de-asturias": {
+      "paso continuo": 17
+    },
+    "villalba-de-guadarrama": {
+      "parada coincidente": 76
+    },
+    "vitoria-gasteiz": {
+      "parada coincidente": 176
+    },
+    "zaragoza-delicias": {
+      "parada coincidente": 102
+    },
+    "zaragoza-miraflores": {
+      "parada coincidente": 158
+    }
+  },
+  "huellas": {
+    "viajes": "f26794eef6cc45ed67f9438b5aa216573b48f7afae68b50ddd9a54db97a73f44",
+    "índice": "16142f884c59fc1c75d24f5d0b56becd2c1e71a6392846a8e0c9ca6c77693308"
+  }
+}
