@@ -134,6 +134,7 @@ class Settings(BaseSettings):
         "arcade-redondela",
         "conv-ourense-santiago",
         "medina-zamora-sanabria",
+        "caceres-valencia-de-alcantara",
     ]
 
 

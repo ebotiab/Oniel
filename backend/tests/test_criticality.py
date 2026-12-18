@@ -474,6 +474,7 @@ def test_snapshot_alternatives_add_up_with_the_counts_of_each_line(
         "arcade-redondela",
         "conv-ourense-santiago",
         "medina-zamora-sanabria",
+        "caceres-valencia-de-alcantara",
     ]
     coverage = _read("coverage.json")
     assert str(exported.date) == coverage["reference_date"]
@@ -600,7 +601,8 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     # La línea del interior da una alternativa más entre Coto da Torre y A Grandeira.
     # Los dos regionales de Puebla recorren quince tramos propios y uno de ancho mixto.
     # Solo en ese último comparten vía con trenes que sí disponen de desvío.
-    assert (len(none), len(without)) == (215, 531)
+    # La 502 añade cuatro tramos sin otro camino para los dos regionales.
+    assert (len(none), len(without)) == (219, 535)
     # La convencional ofrece un camino físico desde Calatayud, con el corte
     # del Jalón documentado. Los autobuses no son circulaciones por esa vía.
     jalon = [s for s in exported.segments if s.segment_id.startswith("guadalajara-casetas:")]
@@ -737,6 +739,7 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
         (LAV_SANTIAGO, [(51, 5), (45, 0), (47, 1), (45, 1)]),
         ("conv-ourense-santiago", [(6, 4)] * 3 + [(2, 0)] * 4),
         ("medina-zamora-sanabria", [(2, 2)] * 15),
+        ("caceres-valencia-de-alcantara", [(2, 2)] * 4),
         ("monforte-lugo-coruna", [(12, 6)] * 8 + [(4, 0)] * 11 + [(14, 10)] * 10),
         ("betanzos-ferrol", [(10, 10)] * 10),
         ("ourense-vigo-guixar", [(4, 1)] * 13 + [(0, 0)] * 5 + [(15, 15)] * 3),
@@ -795,6 +798,7 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     apart = (
         f"{LAV_LEON}:",
         "medina-zamora-sanabria:",
+        "caceres-valencia-de-alcantara:",
         f"{LAV_OURENSE}:",
         f"{LAV_BURGOS}:",
         f"{LEON_GIJON}:",

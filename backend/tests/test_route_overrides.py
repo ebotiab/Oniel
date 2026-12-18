@@ -898,6 +898,7 @@ def test_validate_reports_the_rules_and_no_problems() -> None:
         "arcade-redondela.json": {},
         "conv-ourense-santiago.json": {},
         "medina-zamora-sanabria.json": {},
+        "caceres-valencia-de-alcantara.json": {},
         "enlace-cambiador-burgos.json": {
             "cambiador-burgos-valladolid": 93,
             "cambiador-burgos-palencia": 6,

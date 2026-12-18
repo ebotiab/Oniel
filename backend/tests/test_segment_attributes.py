@@ -241,6 +241,7 @@ def test_validate_reports_coverage_and_unregistered_sources(tmp_path: Path) -> N
             "arcade-redondela": 6,
             "conv-ourense-santiago": 7,
             "medina-zamora-sanabria": 1,
+            "caceres-valencia-de-alcantara": 4,
             "guillarei-tui": 3,
             "enlace-guillarei": 1,
             "guadalajara-casetas": 35,
@@ -290,6 +291,7 @@ def test_validate_reports_coverage_and_unregistered_sources(tmp_path: Path) -> N
             "arcade-redondela": 6,
             "conv-ourense-santiago": 7,
             "medina-zamora-sanabria": 16,
+            "caceres-valencia-de-alcantara": 4,
             "lav-olmedo-ourense": 1,
             "guillarei-tui": 3,
             "enlace-guillarei": 1,
@@ -495,6 +497,20 @@ def test_every_segment_of_every_loaded_line_has_its_signalling_with_source_and_d
                             "proteccion_tren": "ertms_n1" if portela else "asfa",
                             "mando": "sin_dato_publicado" if portela else "ctc",
                             "bloqueo": "sin_dato_publicado" if portela else "bau",
+                        }[attribute]
+                    )
+                    continue
+                if net.spec.line.id == "caceres-valencia-de-alcantara":
+                    assert value.checked_on == dt.date(2026, 12, 18)
+                    assert value.source_id == (
+                        "adif-tramos-v68" if attribute == PROTECCION_TREN else DR
+                    )
+                    assert (
+                        value.value
+                        == {
+                            PROTECCION_TREN: "asfa",
+                            BLOQUEO: "bt",
+                            MANDO: "sin_ctc",
                         }[attribute]
                     )
                     continue

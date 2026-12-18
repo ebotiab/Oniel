@@ -20854,6 +20854,278 @@
       ]
     },
     {
+      "from": "caceres",
+      "to": "valencia-de-alcantara",
+      "scenario": "",
+      "max_changes": null,
+      "max_ratio": 2.0,
+      "expected": [
+        {
+          "from_node_id": "caceres",
+          "from_name": "Cáceres",
+          "to_node_id": "valencia-de-alcantara",
+          "to_name": "Valencia de Alcántara",
+          "length_km": 87.5,
+          "time_min": 72,
+          "single_track_km": 87.5,
+          "line_ids": [
+            "caceres-valencia-de-alcantara"
+          ],
+          "legs": [
+            {
+              "line_id": "caceres-valencia-de-alcantara",
+              "line_name": "Línea convencional Cáceres – Valencia de Alcántara",
+              "from_node_id": "caceres",
+              "from_name": "Cáceres",
+              "to_node_id": "valencia-de-alcantara",
+              "to_name": "Valencia de Alcántara",
+              "length_km": 87.5,
+              "time_min": 72,
+              "single_track_km": 87.5
+            }
+          ],
+          "via": [
+            "Arroyo de Malpartida",
+            "San Vicente de Alcántara"
+          ],
+          "node_ids": [
+            "caceres",
+            "fin-catenaria-caceres",
+            "arroyo-de-malpartida",
+            "san-vicente-de-alcantara",
+            "valencia-de-alcantara"
+          ],
+          "segment_ids": [
+            "caceres-valencia-de-alcantara:caceres:fin-catenaria-caceres",
+            "caceres-valencia-de-alcantara:fin-catenaria-caceres:arroyo-de-malpartida",
+            "caceres-valencia-de-alcantara:arroyo-de-malpartida:san-vicente-de-alcantara",
+            "caceres-valencia-de-alcantara:san-vicente-de-alcantara:valencia-de-alcantara"
+          ],
+          "reverse_node_ids": []
+        }
+      ]
+    },
+    {
+      "from": "valencia-de-alcantara",
+      "to": "caceres",
+      "scenario": "",
+      "max_changes": null,
+      "max_ratio": 2.0,
+      "expected": [
+        {
+          "from_node_id": "valencia-de-alcantara",
+          "from_name": "Valencia de Alcántara",
+          "to_node_id": "caceres",
+          "to_name": "Cáceres",
+          "length_km": 87.5,
+          "time_min": 72,
+          "single_track_km": 87.5,
+          "line_ids": [
+            "caceres-valencia-de-alcantara"
+          ],
+          "legs": [
+            {
+              "line_id": "caceres-valencia-de-alcantara",
+              "line_name": "Línea convencional Cáceres – Valencia de Alcántara",
+              "from_node_id": "valencia-de-alcantara",
+              "from_name": "Valencia de Alcántara",
+              "to_node_id": "caceres",
+              "to_name": "Cáceres",
+              "length_km": 87.5,
+              "time_min": 72,
+              "single_track_km": 87.5
+            }
+          ],
+          "via": [
+            "San Vicente de Alcántara",
+            "Arroyo de Malpartida"
+          ],
+          "node_ids": [
+            "valencia-de-alcantara",
+            "san-vicente-de-alcantara",
+            "arroyo-de-malpartida",
+            "fin-catenaria-caceres",
+            "caceres"
+          ],
+          "segment_ids": [
+            "caceres-valencia-de-alcantara:san-vicente-de-alcantara:valencia-de-alcantara",
+            "caceres-valencia-de-alcantara:arroyo-de-malpartida:san-vicente-de-alcantara",
+            "caceres-valencia-de-alcantara:fin-catenaria-caceres:arroyo-de-malpartida",
+            "caceres-valencia-de-alcantara:caceres:fin-catenaria-caceres"
+          ],
+          "reverse_node_ids": []
+        }
+      ]
+    },
+    {
+      "from": "merida",
+      "to": "san-vicente-de-alcantara",
+      "scenario": "",
+      "max_changes": null,
+      "max_ratio": 2.0,
+      "expected": [
+        {
+          "from_node_id": "merida",
+          "from_name": "Mérida",
+          "to_node_id": "san-vicente-de-alcantara",
+          "to_name": "San Vicente de Alcántara",
+          "length_km": 142.2,
+          "time_min": 85,
+          "single_track_km": 103.6,
+          "line_ids": [
+            "ramal-merida",
+            "lav-plasencia-badajoz",
+            "caceres-valencia-de-alcantara"
+          ],
+          "legs": [
+            {
+              "line_id": "ramal-merida",
+              "line_name": "Línea convencional Aljucén – Mérida",
+              "from_node_id": "merida",
+              "from_name": "Mérida",
+              "to_node_id": "bif-granja-las-encinas",
+              "to_name": "Bifurcación Granja-Las Encinas",
+              "length_km": 7.5,
+              "time_min": 4,
+              "single_track_km": 7.5
+            },
+            {
+              "line_id": "lav-plasencia-badajoz",
+              "line_name": "Línea de alta velocidad Plasencia – Cáceres – Badajoz",
+              "from_node_id": "bif-granja-las-encinas",
+              "from_name": "Bifurcación Granja-Las Encinas",
+              "to_node_id": "caceres",
+              "to_name": "Cáceres",
+              "length_km": 59.4,
+              "time_min": 19,
+              "single_track_km": 20.8
+            },
+            {
+              "line_id": "caceres-valencia-de-alcantara",
+              "line_name": "Línea convencional Cáceres – Valencia de Alcántara",
+              "from_node_id": "caceres",
+              "from_name": "Cáceres",
+              "to_node_id": "san-vicente-de-alcantara",
+              "to_name": "San Vicente de Alcántara",
+              "length_km": 75.3,
+              "time_min": 62,
+              "single_track_km": 75.3
+            }
+          ],
+          "via": [
+            "Cáceres",
+            "Arroyo de Malpartida"
+          ],
+          "node_ids": [
+            "merida",
+            "aljucen",
+            "bif-granja-las-encinas",
+            "bif-penas-blancas",
+            "bif-la-aldihuela",
+            "caceres",
+            "fin-catenaria-caceres",
+            "arroyo-de-malpartida",
+            "san-vicente-de-alcantara"
+          ],
+          "segment_ids": [
+            "ramal-merida:aljucen:merida",
+            "ramal-merida:bif-granja-las-encinas:aljucen",
+            "lav-plasencia-badajoz:bif-penas-blancas:bif-granja-las-encinas",
+            "lav-plasencia-badajoz:bif-la-aldihuela:bif-penas-blancas",
+            "lav-plasencia-badajoz:caceres:bif-la-aldihuela",
+            "caceres-valencia-de-alcantara:caceres:fin-catenaria-caceres",
+            "caceres-valencia-de-alcantara:fin-catenaria-caceres:arroyo-de-malpartida",
+            "caceres-valencia-de-alcantara:arroyo-de-malpartida:san-vicente-de-alcantara"
+          ],
+          "reverse_node_ids": []
+        }
+      ]
+    },
+    {
+      "from": "san-vicente-de-alcantara",
+      "to": "merida",
+      "scenario": "",
+      "max_changes": null,
+      "max_ratio": 2.0,
+      "expected": [
+        {
+          "from_node_id": "san-vicente-de-alcantara",
+          "from_name": "San Vicente de Alcántara",
+          "to_node_id": "merida",
+          "to_name": "Mérida",
+          "length_km": 142.2,
+          "time_min": 85,
+          "single_track_km": 103.6,
+          "line_ids": [
+            "caceres-valencia-de-alcantara",
+            "lav-plasencia-badajoz",
+            "ramal-merida"
+          ],
+          "legs": [
+            {
+              "line_id": "caceres-valencia-de-alcantara",
+              "line_name": "Línea convencional Cáceres – Valencia de Alcántara",
+              "from_node_id": "san-vicente-de-alcantara",
+              "from_name": "San Vicente de Alcántara",
+              "to_node_id": "caceres",
+              "to_name": "Cáceres",
+              "length_km": 75.3,
+              "time_min": 62,
+              "single_track_km": 75.3
+            },
+            {
+              "line_id": "lav-plasencia-badajoz",
+              "line_name": "Línea de alta velocidad Plasencia – Cáceres – Badajoz",
+              "from_node_id": "caceres",
+              "from_name": "Cáceres",
+              "to_node_id": "bif-granja-las-encinas",
+              "to_name": "Bifurcación Granja-Las Encinas",
+              "length_km": 59.4,
+              "time_min": 19,
+              "single_track_km": 20.8
+            },
+            {
+              "line_id": "ramal-merida",
+              "line_name": "Línea convencional Aljucén – Mérida",
+              "from_node_id": "bif-granja-las-encinas",
+              "from_name": "Bifurcación Granja-Las Encinas",
+              "to_node_id": "merida",
+              "to_name": "Mérida",
+              "length_km": 7.5,
+              "time_min": 4,
+              "single_track_km": 7.5
+            }
+          ],
+          "via": [
+            "Arroyo de Malpartida",
+            "Cáceres"
+          ],
+          "node_ids": [
+            "san-vicente-de-alcantara",
+            "arroyo-de-malpartida",
+            "fin-catenaria-caceres",
+            "caceres",
+            "bif-la-aldihuela",
+            "bif-penas-blancas",
+            "bif-granja-las-encinas",
+            "aljucen",
+            "merida"
+          ],
+          "segment_ids": [
+            "caceres-valencia-de-alcantara:arroyo-de-malpartida:san-vicente-de-alcantara",
+            "caceres-valencia-de-alcantara:fin-catenaria-caceres:arroyo-de-malpartida",
+            "caceres-valencia-de-alcantara:caceres:fin-catenaria-caceres",
+            "lav-plasencia-badajoz:caceres:bif-la-aldihuela",
+            "lav-plasencia-badajoz:bif-la-aldihuela:bif-penas-blancas",
+            "lav-plasencia-badajoz:bif-penas-blancas:bif-granja-las-encinas",
+            "ramal-merida:bif-granja-las-encinas:aljucen",
+            "ramal-merida:aljucen:merida"
+          ],
+          "reverse_node_ids": []
+        }
+      ]
+    },
+    {
       "from": "malaga-maria-zambrano",
       "to": "granada",
       "scenario": "",

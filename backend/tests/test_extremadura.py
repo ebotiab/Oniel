@@ -368,9 +368,8 @@ def test_the_lines_meet_at_shared_nodes(
     # con la línea cargada, de la bifurcación Planetario ya no sale una conexión a trazos
     assert "conv-madrid-extremadura" not in {c.id for c in conv_spec.connections}
     assert all(c.node_id != "bif-planetario" for c in conv_spec.connections)
-    # El trazo a Elvas ya sale de la frontera de la 508, fuera de estas cuatro líneas.
+    # Cáceres ya enlaza con la 502 y el trazo a Elvas sale de la frontera de la 508.
     assert {(line, c.node_id) for line, net in nets.items() for c in net.spec.connections} == {
-        (LAV, "caceres"),
         (MERIDA, "merida"),
     }
 
