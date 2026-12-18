@@ -141,6 +141,7 @@ async def test_import_all_skips_when_nothing_changed(capfire: CaptureLogfire) ->
             + 1  # de Ourense a Guillarei
             + 6  # cuatro regionales de O Carballiño y dos de Santiago por Lalín
             + 4  # variantes de los dos trenes de Cáceres a Valencia de Alcántara
+            + 16  # regionales cortos de Zafra
         )
         assert first["gtfs"][0]["trips_imported"] == expected
         # misma huella: se salta sin tocar la base

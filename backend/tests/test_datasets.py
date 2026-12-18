@@ -266,6 +266,7 @@ async def test_a_new_file_keeps_the_previous_dataset(
         + 293
         + 6  # regionales por O Carballiño
         + 4  # dos variantes por sentido de Cáceres a Valencia de Alcántara
+        + 16  # los 17815, 17817 y 17823 de Mérida y Zafra
         + 168  # 145 regionales, 13 Alvia y 10 AVE al incorporar Cádiz
         + 114
         + 115
@@ -309,6 +310,7 @@ async def test_a_new_file_keeps_the_previous_dataset(
         + 293
         + 6  # regionales por O Carballiño
         + 4  # dos variantes por sentido de Cáceres a Valencia de Alcántara
+        + 16  # los 17815, 17817 y 17823 de Mérida y Zafra
         + 168  # 145 regionales, 13 Alvia y 10 AVE al incorporar Cádiz
         + 114
         + 115
@@ -368,6 +370,7 @@ async def test_a_new_file_keeps_the_previous_dataset(
     passes += 66 * 5 + 6 * 2 + 49 * 7  # incluye la aguja compartida de Redondela
     passes += 4 * 3 + 2 * 7  # regionales por O Carballiño, dos de ellos hasta Santiago
     passes += 4 * 4  # Cáceres a Valencia de Alcántara
+    passes += 33 * 7 + 24 * 17  # los de Zafra y los que pasan por Los Rosales
     passes += 40 + 40  # los dos tramos propios de Haro
     passes += 854 + 288 + 6 + 2 * 2  # accesos de Ourense y Santiago compartidos con la 822
     passes += 2  # los dos pasos de la 842 acreditados el 17 de noviembre
@@ -822,6 +825,7 @@ async def test_importing_the_same_file_again_duplicates_nothing(
         + 293
         + 6  # regionales por O Carballiño
         + 4  # dos variantes por sentido de Cáceres a Valencia de Alcántara
+        + 16  # los 17815, 17817 y 17823 de Mérida y Zafra
         + 168  # 145 regionales, 13 Alvia y 10 AVE al incorporar Cádiz
         + 114
         + 115
@@ -861,6 +865,7 @@ async def test_importing_the_same_file_again_duplicates_nothing(
         + 293
         + 6  # regionales por O Carballiño
         + 4  # dos variantes por sentido de Cáceres a Valencia de Alcántara
+        + 16  # los 17815, 17817 y 17823 de Mérida y Zafra
         + 168  # 145 regionales, 13 Alvia y 10 AVE al incorporar Cádiz
         + 114
         + 115
@@ -939,6 +944,7 @@ async def test_import_all_takes_several_files_and_drops_undeclared_datasets(
         + 293
         + 6  # regionales por O Carballiño
         + 4  # dos variantes por sentido de Cáceres a Valencia de Alcántara
+        + 16  # los 17815, 17817 y 17823 de Mérida y Zafra
         + 168  # 145 regionales, 13 Alvia y 10 AVE al incorporar Cádiz
         + 114
         + 115
@@ -977,6 +983,7 @@ async def test_import_all_takes_several_files_and_drops_undeclared_datasets(
         + 293
         + 6  # regionales por O Carballiño
         + 4  # dos variantes por sentido de Cáceres a Valencia de Alcántara
+        + 16  # los 17815, 17817 y 17823 de Mérida y Zafra
         + 168  # 145 regionales, 13 Alvia y 10 AVE al incorporar Cádiz
         + 114
         + 115
@@ -1055,6 +1062,7 @@ async def test_import_all_takes_several_files_and_drops_undeclared_datasets(
         + 293
         + 6  # regionales por O Carballiño
         + 4  # dos variantes por sentido de Cáceres a Valencia de Alcántara
+        + 16  # los 17815, 17817 y 17823 de Mérida y Zafra
         + 168  # 145 regionales, 13 Alvia y 10 AVE al incorporar Cádiz
         + 114
         + 115

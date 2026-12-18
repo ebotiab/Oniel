@@ -21126,6 +21126,382 @@
       ]
     },
     {
+      "from": "merida",
+      "to": "los-rosales",
+      "scenario": "",
+      "max_changes": null,
+      "max_ratio": 2.0,
+      "expected": [
+        {
+          "from_node_id": "merida",
+          "from_name": "Mérida",
+          "to_node_id": "los-rosales",
+          "to_name": "Los Rosales",
+          "length_km": 204.4,
+          "time_min": null,
+          "single_track_km": 204.4,
+          "line_ids": [
+            "merida-zafra-los-rosales"
+          ],
+          "legs": [
+            {
+              "line_id": "merida-zafra-los-rosales",
+              "line_name": "Línea convencional Mérida – Zafra – Los Rosales",
+              "from_node_id": "merida",
+              "from_name": "Mérida",
+              "to_node_id": "los-rosales",
+              "to_name": "Los Rosales",
+              "length_km": 204.4,
+              "time_min": null,
+              "single_track_km": 204.4
+            }
+          ],
+          "via": [
+            "Calamonte",
+            "Almendralejo",
+            "Villafranca de los Barros",
+            "Los Santos de Maimona",
+            "Zafra Feria",
+            "Zafra",
+            "Llerena",
+            "Fuente del Arco",
+            "Guadalcanal",
+            "Cazalla-Constantina",
+            "El Pedroso",
+            "Villanueva del Río y Minas",
+            "Tocina"
+          ],
+          "node_ids": [
+            "merida",
+            "fin-catenaria-merida",
+            "calamonte",
+            "almendralejo",
+            "villafranca-de-los-barros",
+            "los-santos-de-maimona",
+            "zafra-feria",
+            "zafra",
+            "bif-zafra",
+            "llerena",
+            "fuente-del-arco",
+            "guadalcanal",
+            "cazalla-constantina",
+            "el-pedroso",
+            "villanueva-del-rio-y-minas",
+            "tocina",
+            "los-rosales"
+          ],
+          "segment_ids": [
+            "merida-zafra-los-rosales:merida:fin-catenaria-merida",
+            "merida-zafra-los-rosales:fin-catenaria-merida:calamonte",
+            "merida-zafra-los-rosales:calamonte:almendralejo",
+            "merida-zafra-los-rosales:almendralejo:villafranca-de-los-barros",
+            "merida-zafra-los-rosales:villafranca-de-los-barros:los-santos-de-maimona",
+            "merida-zafra-los-rosales:los-santos-de-maimona:zafra-feria",
+            "merida-zafra-los-rosales:zafra-feria:zafra",
+            "merida-zafra-los-rosales:zafra:bif-zafra",
+            "merida-zafra-los-rosales:bif-zafra:llerena",
+            "merida-zafra-los-rosales:llerena:fuente-del-arco",
+            "merida-zafra-los-rosales:fuente-del-arco:guadalcanal",
+            "merida-zafra-los-rosales:guadalcanal:cazalla-constantina",
+            "merida-zafra-los-rosales:cazalla-constantina:el-pedroso",
+            "merida-zafra-los-rosales:el-pedroso:villanueva-del-rio-y-minas",
+            "merida-zafra-los-rosales:villanueva-del-rio-y-minas:tocina",
+            "merida-zafra-los-rosales:tocina:los-rosales"
+          ],
+          "reverse_node_ids": []
+        }
+      ]
+    },
+    {
+      "from": "los-rosales",
+      "to": "merida",
+      "scenario": "",
+      "max_changes": null,
+      "max_ratio": 2.0,
+      "expected": [
+        {
+          "from_node_id": "los-rosales",
+          "from_name": "Los Rosales",
+          "to_node_id": "merida",
+          "to_name": "Mérida",
+          "length_km": 204.4,
+          "time_min": null,
+          "single_track_km": 204.4,
+          "line_ids": [
+            "merida-zafra-los-rosales"
+          ],
+          "legs": [
+            {
+              "line_id": "merida-zafra-los-rosales",
+              "line_name": "Línea convencional Mérida – Zafra – Los Rosales",
+              "from_node_id": "los-rosales",
+              "from_name": "Los Rosales",
+              "to_node_id": "merida",
+              "to_name": "Mérida",
+              "length_km": 204.4,
+              "time_min": null,
+              "single_track_km": 204.4
+            }
+          ],
+          "via": [
+            "Tocina",
+            "Villanueva del Río y Minas",
+            "El Pedroso",
+            "Cazalla-Constantina",
+            "Guadalcanal",
+            "Fuente del Arco",
+            "Llerena",
+            "Zafra",
+            "Zafra Feria",
+            "Los Santos de Maimona",
+            "Villafranca de los Barros",
+            "Almendralejo",
+            "Calamonte"
+          ],
+          "node_ids": [
+            "los-rosales",
+            "tocina",
+            "villanueva-del-rio-y-minas",
+            "el-pedroso",
+            "cazalla-constantina",
+            "guadalcanal",
+            "fuente-del-arco",
+            "llerena",
+            "bif-zafra",
+            "zafra",
+            "zafra-feria",
+            "los-santos-de-maimona",
+            "villafranca-de-los-barros",
+            "almendralejo",
+            "calamonte",
+            "fin-catenaria-merida",
+            "merida"
+          ],
+          "segment_ids": [
+            "merida-zafra-los-rosales:tocina:los-rosales",
+            "merida-zafra-los-rosales:villanueva-del-rio-y-minas:tocina",
+            "merida-zafra-los-rosales:el-pedroso:villanueva-del-rio-y-minas",
+            "merida-zafra-los-rosales:cazalla-constantina:el-pedroso",
+            "merida-zafra-los-rosales:guadalcanal:cazalla-constantina",
+            "merida-zafra-los-rosales:fuente-del-arco:guadalcanal",
+            "merida-zafra-los-rosales:llerena:fuente-del-arco",
+            "merida-zafra-los-rosales:bif-zafra:llerena",
+            "merida-zafra-los-rosales:zafra:bif-zafra",
+            "merida-zafra-los-rosales:zafra-feria:zafra",
+            "merida-zafra-los-rosales:los-santos-de-maimona:zafra-feria",
+            "merida-zafra-los-rosales:villafranca-de-los-barros:los-santos-de-maimona",
+            "merida-zafra-los-rosales:almendralejo:villafranca-de-los-barros",
+            "merida-zafra-los-rosales:calamonte:almendralejo",
+            "merida-zafra-los-rosales:fin-catenaria-merida:calamonte",
+            "merida-zafra-los-rosales:merida:fin-catenaria-merida"
+          ],
+          "reverse_node_ids": []
+        }
+      ]
+    },
+    {
+      "from": "caceres",
+      "to": "llerena",
+      "scenario": "",
+      "max_changes": null,
+      "max_ratio": 2.0,
+      "expected": [
+        {
+          "from_node_id": "caceres",
+          "from_name": "Cáceres",
+          "to_node_id": "llerena",
+          "to_name": "Llerena",
+          "length_km": 172.4,
+          "time_min": null,
+          "single_track_km": 133.8,
+          "line_ids": [
+            "lav-plasencia-badajoz",
+            "ramal-merida",
+            "merida-zafra-los-rosales"
+          ],
+          "legs": [
+            {
+              "line_id": "lav-plasencia-badajoz",
+              "line_name": "Línea de alta velocidad Plasencia – Cáceres – Badajoz",
+              "from_node_id": "caceres",
+              "from_name": "Cáceres",
+              "to_node_id": "bif-granja-las-encinas",
+              "to_name": "Bifurcación Granja-Las Encinas",
+              "length_km": 59.4,
+              "time_min": 19,
+              "single_track_km": 20.8
+            },
+            {
+              "line_id": "ramal-merida",
+              "line_name": "Línea convencional Aljucén – Mérida",
+              "from_node_id": "bif-granja-las-encinas",
+              "from_name": "Bifurcación Granja-Las Encinas",
+              "to_node_id": "merida",
+              "to_name": "Mérida",
+              "length_km": 7.5,
+              "time_min": 4,
+              "single_track_km": 7.5
+            },
+            {
+              "line_id": "merida-zafra-los-rosales",
+              "line_name": "Línea convencional Mérida – Zafra – Los Rosales",
+              "from_node_id": "merida",
+              "from_name": "Mérida",
+              "to_node_id": "llerena",
+              "to_name": "Llerena",
+              "length_km": 105.6,
+              "time_min": null,
+              "single_track_km": 105.6
+            }
+          ],
+          "via": [
+            "Mérida",
+            "Calamonte",
+            "Almendralejo",
+            "Villafranca de los Barros",
+            "Los Santos de Maimona",
+            "Zafra Feria",
+            "Zafra"
+          ],
+          "node_ids": [
+            "caceres",
+            "bif-la-aldihuela",
+            "bif-penas-blancas",
+            "bif-granja-las-encinas",
+            "aljucen",
+            "merida",
+            "fin-catenaria-merida",
+            "calamonte",
+            "almendralejo",
+            "villafranca-de-los-barros",
+            "los-santos-de-maimona",
+            "zafra-feria",
+            "zafra",
+            "bif-zafra",
+            "llerena"
+          ],
+          "segment_ids": [
+            "lav-plasencia-badajoz:caceres:bif-la-aldihuela",
+            "lav-plasencia-badajoz:bif-la-aldihuela:bif-penas-blancas",
+            "lav-plasencia-badajoz:bif-penas-blancas:bif-granja-las-encinas",
+            "ramal-merida:bif-granja-las-encinas:aljucen",
+            "ramal-merida:aljucen:merida",
+            "merida-zafra-los-rosales:merida:fin-catenaria-merida",
+            "merida-zafra-los-rosales:fin-catenaria-merida:calamonte",
+            "merida-zafra-los-rosales:calamonte:almendralejo",
+            "merida-zafra-los-rosales:almendralejo:villafranca-de-los-barros",
+            "merida-zafra-los-rosales:villafranca-de-los-barros:los-santos-de-maimona",
+            "merida-zafra-los-rosales:los-santos-de-maimona:zafra-feria",
+            "merida-zafra-los-rosales:zafra-feria:zafra",
+            "merida-zafra-los-rosales:zafra:bif-zafra",
+            "merida-zafra-los-rosales:bif-zafra:llerena"
+          ],
+          "reverse_node_ids": []
+        }
+      ]
+    },
+    {
+      "from": "llerena",
+      "to": "caceres",
+      "scenario": "",
+      "max_changes": null,
+      "max_ratio": 2.0,
+      "expected": [
+        {
+          "from_node_id": "llerena",
+          "from_name": "Llerena",
+          "to_node_id": "caceres",
+          "to_name": "Cáceres",
+          "length_km": 172.4,
+          "time_min": null,
+          "single_track_km": 133.8,
+          "line_ids": [
+            "merida-zafra-los-rosales",
+            "ramal-merida",
+            "lav-plasencia-badajoz"
+          ],
+          "legs": [
+            {
+              "line_id": "merida-zafra-los-rosales",
+              "line_name": "Línea convencional Mérida – Zafra – Los Rosales",
+              "from_node_id": "llerena",
+              "from_name": "Llerena",
+              "to_node_id": "merida",
+              "to_name": "Mérida",
+              "length_km": 105.6,
+              "time_min": null,
+              "single_track_km": 105.6
+            },
+            {
+              "line_id": "ramal-merida",
+              "line_name": "Línea convencional Aljucén – Mérida",
+              "from_node_id": "merida",
+              "from_name": "Mérida",
+              "to_node_id": "bif-granja-las-encinas",
+              "to_name": "Bifurcación Granja-Las Encinas",
+              "length_km": 7.5,
+              "time_min": 4,
+              "single_track_km": 7.5
+            },
+            {
+              "line_id": "lav-plasencia-badajoz",
+              "line_name": "Línea de alta velocidad Plasencia – Cáceres – Badajoz",
+              "from_node_id": "bif-granja-las-encinas",
+              "from_name": "Bifurcación Granja-Las Encinas",
+              "to_node_id": "caceres",
+              "to_name": "Cáceres",
+              "length_km": 59.4,
+              "time_min": 19,
+              "single_track_km": 20.8
+            }
+          ],
+          "via": [
+            "Zafra",
+            "Zafra Feria",
+            "Los Santos de Maimona",
+            "Villafranca de los Barros",
+            "Almendralejo",
+            "Calamonte",
+            "Mérida"
+          ],
+          "node_ids": [
+            "llerena",
+            "bif-zafra",
+            "zafra",
+            "zafra-feria",
+            "los-santos-de-maimona",
+            "villafranca-de-los-barros",
+            "almendralejo",
+            "calamonte",
+            "fin-catenaria-merida",
+            "merida",
+            "aljucen",
+            "bif-granja-las-encinas",
+            "bif-penas-blancas",
+            "bif-la-aldihuela",
+            "caceres"
+          ],
+          "segment_ids": [
+            "merida-zafra-los-rosales:bif-zafra:llerena",
+            "merida-zafra-los-rosales:zafra:bif-zafra",
+            "merida-zafra-los-rosales:zafra-feria:zafra",
+            "merida-zafra-los-rosales:los-santos-de-maimona:zafra-feria",
+            "merida-zafra-los-rosales:villafranca-de-los-barros:los-santos-de-maimona",
+            "merida-zafra-los-rosales:almendralejo:villafranca-de-los-barros",
+            "merida-zafra-los-rosales:calamonte:almendralejo",
+            "merida-zafra-los-rosales:fin-catenaria-merida:calamonte",
+            "merida-zafra-los-rosales:merida:fin-catenaria-merida",
+            "ramal-merida:aljucen:merida",
+            "ramal-merida:bif-granja-las-encinas:aljucen",
+            "lav-plasencia-badajoz:bif-penas-blancas:bif-granja-las-encinas",
+            "lav-plasencia-badajoz:bif-la-aldihuela:bif-penas-blancas",
+            "lav-plasencia-badajoz:caceres:bif-la-aldihuela"
+          ],
+          "reverse_node_ids": []
+        }
+      ]
+    },
+    {
       "from": "malaga-maria-zambrano",
       "to": "granada",
       "scenario": "",
