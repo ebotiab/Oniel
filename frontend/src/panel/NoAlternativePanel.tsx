@@ -62,8 +62,9 @@ export function NoAlternativePanel({ network, coverage, referenceDate, onSelectS
   }, [datos, todos, mirados, encuadre, onMapa])
   useEffect(() => () => onMapa(null), [onMapa])
 
+  const porId = useMemo(() => new Map(network.segments.map((s) => [s.id, s])), [network.segments])
   const nombre = (id: string) => {
-    const s = network.segments.find((x) => x.id === id)
+    const s = porId.get(id)
     return s ? `${s.from_name} – ${s.to_name}` : id
   }
   const cuantos = (s: SegmentAlternatives) => (s.without_alternative === s.trains ? trenes(s.trains) : `${s.without_alternative} de ${trenes(s.trains)}`)
@@ -187,31 +188,35 @@ export function NoAlternativePanel({ network, coverage, referenceDate, onSelectS
               memoria="tramos-con-alternativa"
               testId="tramos-con-alternativa"
             >
-              <p className="suave">
-                Del que más trenes lleva al que menos. Lo que añade el otro camino es lo de los trenes más numerosos de cada tramo: kilómetros por cada línea y
-                tiempo a la velocidad habitual, sin paradas. Un camino de más del doble que el recorrido del tren no cuenta: en algunos de estos tramos
-                parte de los trenes se queda sin él, y la fila dice cuántos. Oniel solo comprueba que el camino existe y cuánto mide: no mira si el tren
-                cabe por él (ancho de vía, paradas, sitio en la vía).
-              </p>
-              <ol className="lista-destinos" data-testid="lista-con-alternativa">
-                {con.map((s) => {
-                  const principal = grupoPrincipal(s)
-                  return (
-                    <li key={s.segment_id}>
-                      <span className="destino">
-                        <button type="button" className="enlace" onClick={() => onSelectSegment(s.segment_id)} data-testid={`tramo-${s.segment_id}`}>
-                          {nombre(s.segment_id)}
-                        </button>
-                        <span className="suave">{principal?.alternative ? costeCorto(principal.alternative) : ''}</span>
-                      </span>
-                      <span className="cuantos datos">
-                        {trenes(s.trains)}
-                        {s.without_alternative > 0 && <span className="suave"> · {s.without_alternative} sin él</span>}
-                      </span>
-                    </li>
-                  )
-                })}
-              </ol>
+              {() => (
+                <>
+                  <p className="suave">
+                    Del que más trenes lleva al que menos. Lo que añade el otro camino es lo de los trenes más numerosos de cada tramo: kilómetros por cada línea y
+                    tiempo a la velocidad habitual, sin paradas. Un camino de más del doble que el recorrido del tren no cuenta: en algunos de estos tramos
+                    parte de los trenes se queda sin él, y la fila dice cuántos. Oniel solo comprueba que el camino existe y cuánto mide: no mira si el tren
+                    cabe por él (ancho de vía, paradas, sitio en la vía).
+                  </p>
+                  <ol className="lista-destinos" data-testid="lista-con-alternativa">
+                    {con.map((s) => {
+                      const principal = grupoPrincipal(s)
+                      return (
+                        <li key={s.segment_id}>
+                          <span className="destino">
+                            <button type="button" className="enlace" onClick={() => onSelectSegment(s.segment_id)} data-testid={`tramo-${s.segment_id}`}>
+                              {nombre(s.segment_id)}
+                            </button>
+                            <span className="suave">{principal?.alternative ? costeCorto(principal.alternative) : ''}</span>
+                          </span>
+                          <span className="cuantos datos">
+                            {trenes(s.trains)}
+                            {s.without_alternative > 0 && <span className="suave"> · {s.without_alternative} sin él</span>}
+                          </span>
+                        </li>
+                      )
+                    })}
+                  </ol>
+                </>
+              )}
             </Plegable>
           )}
         </div>
