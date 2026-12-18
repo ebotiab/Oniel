@@ -875,11 +875,12 @@ def _validate_line(
         *[(f"la regla {r.id}", r.stop_mappings) for r in spec.route_overrides],
     ]:
         for stop_id, m in mappings.items():
-            if not m.via:
-                continue
-            legs = via_legs(stop_id, m, others)
-            if isinstance(legs, str):
-                problems.append(f"{where}: el «via» de la parada {stop_id} no se sostiene: {legs}")
+            for path in m.paths():
+                legs = via_legs(stop_id, path, others)
+                if isinstance(legs, str):
+                    problems.append(
+                        f"{where}: el «via» de la parada {stop_id} no se sostiene: {legs}"
+                    )
     return {
         "line": spec.line.id,
         "length_km": round(length, 3),

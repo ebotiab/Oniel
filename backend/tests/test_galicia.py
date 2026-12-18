@@ -451,9 +451,8 @@ def test_the_eje_takes_every_train_that_stops_twice_on_it(
 def test_duplicate_stops_are_exits_next_to_their_station(
     feed: GtfsFeed, santiago_spec: NetworkSpec, eje_spec: NetworkSpec
 ) -> None:
-    """El horario repite algunas estaciones con otro código («Santiago-Turístico»), un minuto
-    después y sin viajeros. No son un nodo, o el tren saldría dos veces en la ficha de la
-    estación: son salidas por su estación, a 0,1 km, para que el paso no quede indeterminado."""
+    """Renfe repite la estación con otro código y sin viajeros.
+    Se conserva la parada técnica sin asignar 100 m ficticios a la salida."""
     for spec, stop_ids in (
         (santiago_spec, ("99117", "99159")),
         (eje_spec, ("99159", "99143", "99161")),
@@ -461,7 +460,7 @@ def test_duplicate_stops_are_exits_next_to_their_station(
         for stop_id in stop_ids:
             mapping = spec.stop_mappings[stop_id]
             assert mapping.node is None and mapping.exits == [DUPLICATES[stop_id]]
-            assert mapping.track_km == 0.1 and not mapping.via
+            assert mapping.track_km is None and not mapping.via and not mapping.via_by_exit
     for stop_id in DUPLICATES:
         for call in (
             st for t in feed.trips.values() for st in t.stop_times if st.stop_id == stop_id

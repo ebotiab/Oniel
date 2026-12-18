@@ -10,6 +10,12 @@ La simulación responde a una pregunta sencilla: **si este tramo se cerrase tal 
 - Las reglas de recorrido (`route_overrides`) para los trenes que cambian de línea a mitad de camino: dicen entre qué paradas el viaje va por cada línea y por qué nodo sale hacia las otras.
 - Las interrupciones del servicio registradas a mano (`backend/data/curated/anotaciones.json`, descritas en `docs/datos.md`): no cambian el cálculo, pero el resultado dice cuándo el tramo o su alternativa ya están interrumpidos en la fecha simulada.
 
+## Cuando el tren cambia de línea
+
+Si el tren atraviesa un empalme sin parar, la hora a la que deja una línea y la de entrada en la siguiente deben coincidir. Si el horario recoge una parada, se conserva el tiempo entre la llegada y la salida. Para hacer el reparto se sigue desde ambas líneas el camino que corresponde a la salida elegida. Una conexión a trazos puede aportar una distancia en línea recta, identificada como estimación. Ese dato no demuestra por dónde circuló el tren.
+
+En el horario del 18 de diciembre de 2026, el 00602 pasa de Villafranca de Navarra a Tudela por Castejón de Ebro. En el cálculo anterior el paso por el tramo de Tudela empezaba mientras el tren aún recorría el de Villafranca. En los dos sentidos hay que repartir una sola vez el tiempo disponible. También se distingue el paso por dos puntos muy cercanos, como los de Altsasu. La tolerancia para comparar sus kilómetros solo absorbe el error numérico.
+
 ## Cierres entre estaciones
 
 En los nuevos tramos al este de Albacete el visor abre el comparador con un cierre entre estaciones. Si hay una bifurcación intermedia, el escenario incluye los tramos del trayecto completo. Se consultan los caminos que quedan en las líneas cargadas y su duración estimada sin paradas. Las fichas enlazan a los horarios publicados en cada estación. El análisis por franja horaria y el listado de impacto por tramo se aplican a la red con esa cobertura.

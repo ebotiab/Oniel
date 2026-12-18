@@ -400,8 +400,7 @@
     "99117": {
       "exits": [
         "ourense"
-      ],
-      "track_km": 0.1
+      ]
     },
     "99143": {
       "exits": [
@@ -411,36 +410,91 @@
     "99159": {
       "exits": [
         "santiago"
-      ],
-      "track_km": 0.1
+      ]
     },
     "31303": {
       "exits": [
         "bif-coto-da-torre",
         "bif-a-grandeira"
       ],
-      "aside": true
+      "aside": true,
+      "via_by_exit": {
+        "bif-coto-da-torre": [
+          {
+            "line": "conv-ourense-santiago",
+            "node": "bif-coto-da-torre"
+          }
+        ],
+        "bif-a-grandeira": [
+          {
+            "line": "conv-ourense-santiago",
+            "node": "bif-a-grandeira"
+          }
+        ]
+      }
     },
     "31304": {
       "exits": [
         "bif-coto-da-torre",
         "bif-a-grandeira"
       ],
-      "aside": true
+      "aside": true,
+      "via_by_exit": {
+        "bif-coto-da-torre": [
+          {
+            "line": "conv-ourense-santiago",
+            "node": "bif-coto-da-torre"
+          }
+        ],
+        "bif-a-grandeira": [
+          {
+            "line": "conv-ourense-santiago",
+            "node": "bif-a-grandeira"
+          }
+        ]
+      }
     },
     "31306": {
       "exits": [
         "bif-coto-da-torre",
         "bif-a-grandeira"
       ],
-      "aside": true
+      "aside": true,
+      "via_by_exit": {
+        "bif-coto-da-torre": [
+          {
+            "line": "conv-ourense-santiago",
+            "node": "bif-coto-da-torre"
+          }
+        ],
+        "bif-a-grandeira": [
+          {
+            "line": "conv-ourense-santiago",
+            "node": "bif-a-grandeira"
+          }
+        ]
+      }
     },
     "31308": {
       "exits": [
         "bif-coto-da-torre",
         "bif-a-grandeira"
       ],
-      "aside": true
+      "aside": true,
+      "via_by_exit": {
+        "bif-coto-da-torre": [
+          {
+            "line": "conv-ourense-santiago",
+            "node": "bif-coto-da-torre"
+          }
+        ],
+        "bif-a-grandeira": [
+          {
+            "line": "conv-ourense-santiago",
+            "node": "bif-a-grandeira"
+          }
+        ]
+      }
     }
   },
   "corridor_filter": {
