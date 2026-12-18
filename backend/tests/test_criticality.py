@@ -464,6 +464,7 @@ def test_snapshot_alternatives_add_up_with_the_counts_of_each_line(
         "astorga-ponferrada",
         "ponferrada-monforte",
         "monforte-ourense",
+        "monforte-lugo-coruna",
     ]
     coverage = _read("coverage.json")
     assert str(exported.date) == coverage["reference_date"]
@@ -583,7 +584,8 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     # En los ramales de Palencia el rodeo depende de la parada anterior y de la siguiente.
     # Los cuatro tramos entre Villabona y Avilés carecen de desvío.
     # El recorrido por Monforte comunica la 800 con el eje de Zamora en Ourense.
-    assert (len(none), len(without)) == (202, 464)
+    # El enlace por Lugo da otra salida a siete tramos de Ourense y A Coruña.
+    assert (len(none), len(without)) == (195, 481)
     # La convencional ofrece un camino físico desde Calatayud, con el corte
     # del Jalón documentado. Los autobuses no son circulaciones por esa vía.
     jalon = [s for s in exported.segments if s.segment_id.startswith("guadalajara-casetas:")]
@@ -661,13 +663,14 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     # trenes hasta Flaçà, 42 hasta Figueres y 22 hasta Portbou
     portbou = {k: n for k, n in none.items() if k.startswith("barcelona-girona-portbou:")}
     assert len(portbou) == 12 and sorted(set(portbou.values())) == [22, 42, 43]
-    # Conxo permite rodear los dos brazos de Santiago a los diez trenes pasantes.
-    santiago = {k: n for k, n in none.items() if k.startswith(f"{LAV_SANTIAGO}:")}
-    assert len(santiago) == 3 and set(santiago.values()) == {45}
+    # De Ourense a Santiago ya es posible dar la vuelta por Lugo y A Coruña.
+    # Se conserva la otra salida por Conxo para los pasantes del Eje Atlántico.
+    assert not any(k.startswith(f"{LAV_SANTIAGO}:") for k in none)
     eje = {k: n for k, n in none.items() if k.startswith(f"{EJE_ATLANTICO}:")}
-    assert len(eje) == 14 and sorted(set(eje.values())) == [35, 36, 51, 55, 64]
-    for brazo in (f"{LAV_SANTIAGO}:bif-conxo:santiago", f"{EJE_ATLANTICO}:santiago:bif-rio-sar"):
-        assert _of(exported.segments, brazo).with_alternative == 10
+    assert len(eje) == 10 and sorted(set(eje.values())) == [35, 36, 51, 55]
+    norte = [s for s in exported.segments if s.segment_id.startswith(f"{EJE_ATLANTICO}:")][:4]
+    assert [(s.trains, s.without_alternative) for s in norte] == [(64, 32)] * 4
+    assert _of(exported.segments, f"{EJE_ATLANTICO}:santiago:bif-rio-sar").with_alternative == 10
     cadiz = {k: n for k, n in none.items() if k.startswith(f"{SEVILLA_CADIZ}:")}
     # la de Sevilla a Cádiz, entera: 48 trenes hasta la bifurcación Utrera y 34 desde allí
     assert len(cadiz) == 16 and sorted(set(cadiz.values())) == [34, 48]
@@ -715,7 +718,9 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
         ("villabona-aviles", [(2, 2)] * 4),
         ("astorga-ponferrada", [(13, 5)] * 13),
         ("ponferrada-monforte", [(8, 4)] * 15),
-        ("monforte-ourense", [(18, 12)] * 7),
+        ("monforte-ourense", [(18, 10)] * 7),
+        (LAV_SANTIAGO, [(45, 1)] * 3 + [(43, 1)]),
+        ("monforte-lugo-coruna", [(12, 6)] * 8 + [(4, 0)] * 11 + [(14, 10)] * 9),
     ):
         assert [
             (s.trains, s.without_alternative)

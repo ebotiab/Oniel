@@ -1,0 +1,672 @@
+{
+  "line": {
+    "id": "monforte-lugo-coruna",
+    "name": "Línea convencional Monforte de Lemos – Lugo – A Coruña",
+    "short_name": "800",
+    "sort_order": 101,
+    "zone": "galicia",
+    "mode": "ferrocarril",
+    "infrastructure_manager": "adif",
+    "gauge_mm": 1668,
+    "electrification": "Sin electrificar",
+    "max_speed_kmh": 160,
+    "tracks": 1,
+    "reference_length_km": 187.922,
+    "status": "disponible",
+    "verification_source_id": "adif-declaracion-red-2026-mapas",
+    "description": "Desde Monforte de Lemos la línea atraviesa el túnel de Oural y pasa por Sarria antes de llegar a Lugo. Sigue hacia Guitiriz y Curtis y baja hasta Betanzos-Infesta. Desde allí los trenes de Lugo comparten la vía con los de Ferrol hasta A Coruña.",
+    "geometry_source": {
+      "source_id": "adif-tramos-v68",
+      "parts": [
+        {
+          "source_id": "osm-800-lugo",
+          "file": "raw/osm/relation_2123392_monforte_coruna_2026-12-17.json",
+          "relation_id": 2123392,
+          "trim": true,
+          "from": [
+            -7.50321,
+            42.5295238
+          ],
+          "to": [
+            -7.5520155,
+            43.0151845
+          ]
+        },
+        {
+          "adif_sections": [
+            "068000150",
+            "068000160",
+            "068000170",
+            "068000180",
+            "068000190",
+            "068000200",
+            "068000210"
+          ],
+          "source_id": "adif-tramos-v68",
+          "file": "raw/adif/tramos_2026-12-16.geojson.gz",
+          "trim": true,
+          "from": [
+            -7.5520155,
+            43.0151845
+          ],
+          "to": [
+            -8.4097304,
+            43.3527423
+          ]
+        }
+      ]
+    },
+    "pk_origin_km": 361.1,
+    "pk_restarts": [
+      {
+        "node": "lugo-mercancias",
+        "pk_km": 434.8,
+        "pk_decreasing": false
+      },
+      {
+        "node": "rabade",
+        "pk_km": 447.129,
+        "pk_decreasing": false
+      },
+      {
+        "node": "guitiriz",
+        "pk_km": 473.3,
+        "pk_decreasing": false
+      }
+    ]
+  },
+  "operators": [
+    {
+      "id": "adif",
+      "name": "Adif / Adif Alta Velocidad",
+      "role": "administrador_infraestructura",
+      "source_id": "adif-mapa-red"
+    },
+    {
+      "id": "renfe",
+      "name": "Renfe Viajeros",
+      "role": "operador",
+      "source_id": "renfe-gtfs-av-ld-md"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "monforte-de-lemos",
+      "name": "Monforte de Lemos",
+      "kind": "estacion",
+      "position": {
+        "lon": -7.50320028423719,
+        "lat": 42.52954380524003
+      },
+      "shared": true,
+      "anchor_geometry": true
+    },
+    {
+      "id": "salida-monforte-lugo",
+      "name": "Salida de Monforte hacia Lugo",
+      "position": {
+        "lon": -7.501483,
+        "lat": 42.5351328
+      },
+      "source_id": "osm-800-lugo",
+      "rank": "secundario",
+      "kind": "referencia",
+      "description": "Aquí termina la electrificación de 3 kV de la estación en la salida hacia Lugo."
+    },
+    {
+      "id": "rubian",
+      "name": "Rubián",
+      "kind": "referencia",
+      "adif_code": "20303",
+      "position": {
+        "lon": -7.48490058817093,
+        "lat": 42.6490615088528
+      },
+      "source_id": "adif-dependencias-lugo",
+      "rank": "secundario",
+      "description": "Los trenes de viajeros del horario consultado pasan sin parar."
+    },
+    {
+      "id": "oural",
+      "name": "Oural",
+      "kind": "referencia",
+      "adif_code": "20304",
+      "position": {
+        "lon": -7.44776828612176,
+        "lat": 42.7218293441104
+      },
+      "source_id": "adif-dependencias-lugo",
+      "rank": "secundario",
+      "description": "El nuevo túnel de Oural entró en servicio en septiembre de 2025. El anterior se destinó a galería de evacuación."
+    },
+    {
+      "id": "sarria",
+      "name": "Sarria",
+      "kind": "estacion",
+      "adif_code": "20305",
+      "position": {
+        "lon": -7.41889123279086,
+        "lat": 42.7840754863816
+      },
+      "source_id": "adif-dependencias-lugo",
+      "reference_pk_km": 396.2
+    },
+    {
+      "id": "pedrelo-celtigos",
+      "name": "Pedrelo-Céltigos",
+      "kind": "estacion",
+      "adif_code": "20306",
+      "position": {
+        "lon": -7.39336405571797,
+        "lat": 42.8329033590605
+      },
+      "source_id": "adif-dependencias-lugo"
+    },
+    {
+      "id": "a-pobra-de-san-xiao",
+      "name": "A Pobra de San Xiao",
+      "kind": "referencia",
+      "adif_code": "20324",
+      "position": {
+        "lon": -7.45510486380146,
+        "lat": 42.8701758699157
+      },
+      "source_id": "adif-dependencias-lugo",
+      "rank": "secundario",
+      "description": "La vía pasa por la variante de A Pobra de San Xiao, completada en abril de 2026. La antigua estación quedó fuera de servicio."
+    },
+    {
+      "id": "laxosa",
+      "name": "Laxosa",
+      "kind": "referencia",
+      "adif_code": "20308",
+      "position": {
+        "lon": -7.48168198798028,
+        "lat": 42.9577863317801
+      },
+      "source_id": "adif-dependencias-lugo",
+      "rank": "secundario",
+      "description": "Los trenes de viajeros del horario consultado pasan sin parar."
+    },
+    {
+      "id": "lugo",
+      "name": "Lugo",
+      "kind": "estacion",
+      "adif_code": "20309",
+      "position": {
+        "lon": -7.55211180683068,
+        "lat": 43.0150923597967
+      },
+      "source_id": "adif-dependencias-lugo",
+      "description": "Aquí terminan los trenes de Madrid y algunos de Ourense. Los regionales de Monforte de Lemos a A Coruña continúan hacia Rábade.",
+      "reference_pk_km": 430.7
+    },
+    {
+      "id": "lugo-mercancias",
+      "name": "Lugo Mercancías",
+      "kind": "referencia",
+      "adif_code": "20323",
+      "position": {
+        "lon": -7.55603580527161,
+        "lat": 43.0476112960218
+      },
+      "source_id": "adif-dependencias-lugo",
+      "rank": "secundario",
+      "description": "Los trenes de viajeros del horario consultado pasan sin parar.",
+      "reference_pk_km": 434.8
+    },
+    {
+      "id": "rabade",
+      "name": "Rábade",
+      "kind": "estacion",
+      "adif_code": "20310",
+      "position": {
+        "lon": -7.6247502668753,
+        "lat": 43.1213631512776
+      },
+      "source_id": "adif-dependencias-lugo",
+      "reference_pk_km": 447.129
+    },
+    {
+      "id": "baamonde",
+      "name": "Baamonde",
+      "kind": "estacion",
+      "adif_code": "20312",
+      "position": {
+        "lon": -7.75630417907509,
+        "lat": 43.1733779620582
+      },
+      "source_id": "adif-dependencias-lugo",
+      "reference_pk_km": 459.793
+    },
+    {
+      "id": "parga",
+      "name": "Parga",
+      "kind": "estacion",
+      "adif_code": "20313",
+      "position": {
+        "lon": -7.83735029433497,
+        "lat": 43.1636210569931
+      },
+      "source_id": "adif-dependencias-lugo",
+      "reference_pk_km": 466.907
+    },
+    {
+      "id": "guitiriz",
+      "name": "Guitiriz",
+      "kind": "estacion",
+      "adif_code": "20314",
+      "position": {
+        "lon": -7.89512707438157,
+        "lat": 43.1790694077496
+      },
+      "source_id": "adif-dependencias-lugo",
+      "reference_pk_km": 473.3
+    },
+    {
+      "id": "teixeiro",
+      "name": "Teixeiro",
+      "kind": "estacion",
+      "adif_code": "20316",
+      "position": {
+        "lon": -8.03766585909861,
+        "lat": 43.1413770760054
+      },
+      "source_id": "adif-dependencias-lugo"
+    },
+    {
+      "id": "curtis",
+      "name": "Curtis",
+      "kind": "estacion",
+      "adif_code": "20317",
+      "position": {
+        "lon": -8.14317692986532,
+        "lat": 43.1271998684664
+      },
+      "source_id": "adif-dependencias-lugo"
+    },
+    {
+      "id": "pinoi",
+      "name": "Piñoi",
+      "kind": "estacion",
+      "adif_code": "20318",
+      "position": {
+        "lon": -8.19120504512202,
+        "lat": 43.1453011212837
+      },
+      "source_id": "adif-dependencias-lugo"
+    },
+    {
+      "id": "cesuras",
+      "name": "Cesuras",
+      "kind": "estacion",
+      "adif_code": "20319",
+      "position": {
+        "lon": -8.20053159580426,
+        "lat": 43.1730339934117
+      },
+      "source_id": "adif-dependencias-lugo"
+    },
+    {
+      "id": "oza-dos-rios",
+      "name": "Oza dos Ríos",
+      "kind": "estacion",
+      "adif_code": "20320",
+      "position": {
+        "lon": -8.18700387153356,
+        "lat": 43.2187000526033
+      },
+      "source_id": "adif-dependencias-lugo"
+    },
+    {
+      "id": "betanzos-infesta",
+      "name": "Betanzos-Infesta",
+      "kind": "estacion",
+      "adif_code": "20400",
+      "position": {
+        "lon": -8.22584362011427,
+        "lat": 43.2707463431881
+      },
+      "source_id": "adif-dependencias-lugo",
+      "description": "Los trenes de A Coruña y Ferrol invierten la marcha aquí. Los que van de A Coruña a Lugo continúan hacia Oza dos Ríos.",
+      "reference_pk_km": 524.512
+    },
+    {
+      "id": "cecebre",
+      "name": "Cecebre",
+      "kind": "estacion",
+      "adif_code": "20402",
+      "position": {
+        "lon": -8.30775416258557,
+        "lat": 43.2879181763335
+      },
+      "source_id": "adif-dependencias-lugo"
+    },
+    {
+      "id": "cambre",
+      "name": "Cambre",
+      "kind": "estacion",
+      "adif_code": "20403",
+      "position": {
+        "lon": -8.35211172800329,
+        "lat": 43.2905000434385
+      },
+      "source_id": "adif-dependencias-lugo"
+    },
+    {
+      "id": "o-burgo-santiago",
+      "name": "O Burgo-Santiago",
+      "kind": "estacion",
+      "adif_code": "20404",
+      "position": {
+        "lon": -8.36864979280139,
+        "lat": 43.3178745506442
+      },
+      "source_id": "adif-dependencias-lugo"
+    },
+    {
+      "id": "bif-el-burgo",
+      "name": "Bifurcación de O Burgo",
+      "kind": "bifurcacion",
+      "adif_code": "B2041",
+      "position": {
+        "lon": -8.38753715873692,
+        "lat": 43.3474618175254
+      },
+      "source_id": "adif-dependencias-lugo",
+      "rank": "secundario",
+      "reference_pk_km": 544.9
+    },
+    {
+      "id": "bif-san-diego",
+      "name": "Bifurcación de San Diego",
+      "kind": "bifurcacion",
+      "adif_code": "B2051",
+      "position": {
+        "lon": -8.39238633665971,
+        "lat": 43.3487336453813
+      },
+      "source_id": "adif-dependencias-lugo",
+      "rank": "secundario",
+      "reference_pk_km": 545.3
+    },
+    {
+      "id": "elvina-universidade",
+      "name": "Elviña-Universidade",
+      "kind": "estacion",
+      "adif_code": "20410",
+      "position": {
+        "lon": -8.4130049993646,
+        "lat": 43.3352281765358
+      },
+      "source_id": "adif-dependencias-lugo"
+    },
+    {
+      "id": "bif-san-cristobal",
+      "name": "Bifurcación de San Cristóbal",
+      "kind": "bifurcacion",
+      "adif_code": "B2052",
+      "position": {
+        "lon": -8.4173483936067,
+        "lat": 43.3362803368695
+      },
+      "source_id": "adif-dependencias-lugo",
+      "rank": "secundario",
+      "reference_pk_km": 548.1
+    },
+    {
+      "id": "entrada-coruna-betanzos",
+      "name": "Entrada de A Coruña desde Betanzos",
+      "position": {
+        "lon": -8.4194465,
+        "lat": 43.3453754
+      },
+      "source_id": "osm-800-lugo",
+      "rank": "secundario",
+      "kind": "referencia",
+      "description": "Las vías de entrada a la estación tienen catenaria de 25 kV. La línea de Betanzos llega sin electrificar."
+    },
+    {
+      "id": "a-coruna",
+      "name": "A Coruña",
+      "kind": "estacion",
+      "position": {
+        "lon": -8.4107762,
+        "lat": 43.3520719
+      },
+      "shared": true,
+      "anchor_geometry": true
+    }
+  ],
+  "connections": [],
+  "attribute_sections": [
+    {
+      "attribute": "tracks",
+      "from_node": "monforte-de-lemos",
+      "to_node": "a-coruna",
+      "value": 1,
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-18",
+      "note": "Vía única en las nueve secciones de la 800 entre Monforte de Lemos y A Coruña."
+    },
+    {
+      "attribute": "gauge",
+      "from_node": "monforte-de-lemos",
+      "to_node": "a-coruna",
+      "value": "iberico",
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-18",
+      "note": "La línea 800 es de ancho ibérico."
+    },
+    {
+      "attribute": "electrification",
+      "from_node": "monforte-de-lemos",
+      "to_node": "salida-monforte-lugo",
+      "value": "3 kV CC",
+      "source_id": "osm-800-lugo",
+      "checked_on": "2026-12-18",
+      "note": "Vías 967860035, 647080128 y 675659438 de Monforte de Lemos."
+    },
+    {
+      "attribute": "electrification",
+      "from_node": "salida-monforte-lugo",
+      "to_node": "entrada-coruna-betanzos",
+      "value": "Sin electrificar",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-18",
+      "note": "El mapa 3 de Adif muestra la vía sin electrificar. Las obras de electrificación entre Monforte y Lugo no acreditan su puesta en tensión."
+    },
+    {
+      "attribute": "electrification",
+      "from_node": "entrada-coruna-betanzos",
+      "to_node": "a-coruna",
+      "value": "25 kV 50 Hz",
+      "source_id": "osm-800-lugo",
+      "checked_on": "2026-12-18",
+      "note": "En A Coruña, las vías entre la 97201340 y la 158959886 llevan 25 kV. Se toma el límite de la vía de la relación hacia A Coruña."
+    },
+    {
+      "attribute": "proteccion_tren",
+      "from_node": "monforte-de-lemos",
+      "to_node": "a-coruna",
+      "value": "asfa",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-18",
+      "note": "El mapa 4 de Adif identifica la protección ASFA en la línea de Lugo."
+    },
+    {
+      "attribute": "mando",
+      "from_node": "monforte-de-lemos",
+      "to_node": "a-coruna",
+      "value": "ctc",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-18",
+      "note": "Control de tráfico centralizado en el mapa 4 de Adif."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "monforte-de-lemos",
+      "to_node": "a-coruna",
+      "value": "blau",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-18",
+      "note": "Bloqueo de liberación automática en vía única en el mapa 4 de Adif."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "monforte-de-lemos",
+      "to_node": "betanzos-infesta",
+      "value": 160,
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-18",
+      "note": "Máxima de 160 km/h entre Monforte de Lemos y Lugo y entre Lugo y Betanzos-Infesta en el mapa 3 de Adif."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "betanzos-infesta",
+      "to_node": "a-coruna",
+      "value": 105,
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-18",
+      "note": "Máxima de 105 km/h entre Betanzos-Infesta y A Coruña en el mapa 3 de Adif."
+    }
+  ],
+  "corridor_filter": {
+    "description": "Los trenes de Ourense y Madrid pasan por Monforte y Lugo. Los de Ferrol comparten el recorrido de Betanzos-Infesta a A Coruña, también si no paran en las estaciones intermedias.",
+    "min_node_stops": 2
+  },
+  "stop_mappings": {
+    "20300": {
+      "node": "monforte-de-lemos"
+    },
+    "20305": {
+      "node": "sarria"
+    },
+    "20306": {
+      "node": "pedrelo-celtigos"
+    },
+    "20309": {
+      "node": "lugo"
+    },
+    "20310": {
+      "node": "rabade"
+    },
+    "20312": {
+      "node": "baamonde"
+    },
+    "20313": {
+      "node": "parga"
+    },
+    "20314": {
+      "node": "guitiriz"
+    },
+    "20316": {
+      "node": "teixeiro"
+    },
+    "20317": {
+      "node": "curtis"
+    },
+    "20318": {
+      "node": "pinoi"
+    },
+    "20319": {
+      "node": "cesuras"
+    },
+    "20320": {
+      "node": "oza-dos-rios"
+    },
+    "20400": {
+      "node": "betanzos-infesta"
+    },
+    "20402": {
+      "node": "cecebre"
+    },
+    "20403": {
+      "node": "cambre"
+    },
+    "20404": {
+      "node": "o-burgo-santiago"
+    },
+    "20410": {
+      "node": "elvina-universidade"
+    },
+    "31412": {
+      "node": "a-coruna"
+    },
+    "08240": {
+      "exits": [
+        "monforte-de-lemos"
+      ]
+    },
+    "08247": {
+      "exits": [
+        "monforte-de-lemos"
+      ]
+    },
+    "08251": {
+      "exits": [
+        "monforte-de-lemos"
+      ]
+    },
+    "17000": {
+      "exits": [
+        "monforte-de-lemos"
+      ]
+    },
+    "21001": {
+      "exits": [
+        "betanzos-infesta"
+      ]
+    },
+    "21002": {
+      "exits": [
+        "betanzos-infesta"
+      ]
+    },
+    "21003": {
+      "exits": [
+        "betanzos-infesta"
+      ]
+    },
+    "21004": {
+      "exits": [
+        "betanzos-infesta"
+      ]
+    },
+    "21005": {
+      "exits": [
+        "betanzos-infesta"
+      ]
+    },
+    "21007": {
+      "exits": [
+        "betanzos-infesta"
+      ]
+    },
+    "21008": {
+      "exits": [
+        "betanzos-infesta"
+      ]
+    },
+    "21009": {
+      "exits": [
+        "betanzos-infesta"
+      ]
+    },
+    "21010": {
+      "exits": [
+        "betanzos-infesta"
+      ]
+    },
+    "22100": {
+      "exits": [
+        "monforte-de-lemos"
+      ]
+    },
+    "30200": {
+      "exits": [
+        "monforte-de-lemos"
+      ]
+    }
+  }
+}

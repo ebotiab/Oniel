@@ -59,7 +59,17 @@
         "lon": -8.4099507,
         "lat": 43.3525198
       },
-      "description": "La estación de A Coruña, donde empieza la línea. Es una estación término: todas las vías acaban en ella. De aquí sale también la línea de Betanzos, por la que van los trenes de Ferrol y de Lugo, que no está cargada."
+      "description": "La estación de A Coruña es una estación término. En ella se encuentran el Eje Atlántico, por el que llegan los trenes de Santiago, y la línea de Betanzos, que comparten los de Lugo y Ferrol.",
+      "details": {
+        "reversal_pairs": [
+          [
+            "eje-atlantico:a-coruna:uxes",
+            "monforte-lugo-coruna:entrada-coruna-betanzos:a-coruna"
+          ]
+        ],
+        "reversal_pairs_source_id": "adif-tramos-v68",
+        "reversal_pairs_checked_on": "2026-12-18"
+      }
     },
     {
       "id": "uxes",
@@ -279,27 +289,6 @@
     }
   ],
   "connections": [
-    {
-      "id": "conv-a-coruna-betanzos",
-      "node_id": "a-coruna",
-      "name": "Línea convencional A Coruña – Betanzos",
-      "towards": "Betanzos, Ferrol y Lugo",
-      "status": "no_cargada",
-      "sketch": [
-        [
-          -8.4099507,
-          43.3525198
-        ],
-        [
-          -8.368617,
-          43.317982
-        ],
-        [
-          -8.225834,
-          43.270716
-        ]
-      ]
-    },
     {
       "id": "conv-padron-catoira",
       "node_id": "bif-angueira",

@@ -233,6 +233,7 @@ def test_validate_reports_coverage_and_unregistered_sources(tmp_path: Path) -> N
             "astorga-ponferrada": 13,
             "ponferrada-monforte": 15,
             "monforte-ourense": 7,
+            "monforte-lugo-coruna": 28,
             "guadalajara-casetas": 35,
             "madrid-guadalajara": 6,
             "enlace-cambiador-zaragoza": 2,
@@ -272,6 +273,7 @@ def test_validate_reports_coverage_and_unregistered_sources(tmp_path: Path) -> N
             "astorga-ponferrada": 13,
             "ponferrada-monforte": 15,
             "monforte-ourense": 7,
+            "monforte-lugo-coruna": 28,
             "guadalajara-casetas": 35,
             "madrid-guadalajara": 6,
             "zaragoza-teruel-sagunt": 40,
@@ -310,6 +312,7 @@ def test_validate_reports_coverage_and_unregistered_sources(tmp_path: Path) -> N
             "astorga-ponferrada": 13,
             "ponferrada-monforte": 15,
             "monforte-ourense": 7,
+            "monforte-lugo-coruna": 28,
             "guadalajara-casetas": 35,
             "madrid-guadalajara": 6,
             "lleida-valls-sant-vicenc": 18,
@@ -443,6 +446,14 @@ def test_every_segment_of_every_loaded_line_has_its_signalling_with_source_and_d
                             "bloqueo": "bau" if segment.tracks == 1 else "bab",
                             "mando": "ctc",
                         }[attribute]
+                    )
+                    continue
+                if net.spec.line.id == "monforte-lugo-coruna":
+                    assert value.checked_on == dt.date(2026, 12, 18)
+                    assert value.source_id == "adif-declaracion-red-2026-mapas"
+                    assert (
+                        value.value
+                        == {"proteccion_tren": "asfa", "bloqueo": "blau", "mando": "ctc"}[attribute]
                     )
                     continue
                 if net.spec.line.id in {"ponferrada-monforte", "monforte-ourense"}:

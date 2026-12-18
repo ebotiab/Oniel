@@ -124,6 +124,7 @@ class Settings(BaseSettings):
         "astorga-ponferrada",
         "ponferrada-monforte",
         "monforte-ourense",
+        "monforte-lugo-coruna",
     ]
 
 
