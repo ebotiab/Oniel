@@ -21,11 +21,13 @@ from oniel.network.spec import ConfirmedDeparture, TripChange, load_feeds
 
 FIRST = dt.date(2026, 12, 22)
 LAST = dt.date(2027, 1, 15)
-PLAN = {FIRST + dt.timedelta(days=i) for i in range(25)}
 
 
-def test_el_18098_es_el_mismo_tren_que_el_18096_desde_la_segunda_visita_a_l_aldea() -> None:
-    with zipfile.ZipFile(DATA_DIR / "raw/renfe/rodalies_2026-12-17.zip") as z:
+@pytest.mark.parametrize(("edicion", "ultimo"), [(17, LAST), (18, dt.date(2027, 1, 16))])
+def test_el_18098_es_el_mismo_tren_que_el_18096_desde_la_segunda_visita_a_l_aldea(
+    edicion: int, ultimo: dt.date
+) -> None:
+    with zipfile.ZipFile(DATA_DIR / f"raw/renfe/rodalies_2026-12-{edicion}.zip") as z:
         dias = expand_calendar(_rows(z, "calendar.txt"), [])
         ofertas = {
             r["trip_id"]: r
@@ -54,11 +56,13 @@ def test_el_18098_es_el_mismo_tren_que_el_18096_desde_la_segunda_visita_a_l_alde
         for day in dias[oferta["service_id"]]:
             assert day not in fragmentos
             fragmentos[day] = llamadas[id]
-    assert set(fragmentos) == PLAN
+    assert set(fragmentos) == {
+        FIRST + dt.timedelta(days=i) for i in range((ultimo - FIRST).days + 1)
+    }
     spec = next(
         s
         for s in load_feeds(SOURCES)
-        if s.retrieved_on == dt.date(2026, 12, 17) and s.operator_id == "renfe"
+        if s.retrieved_on == dt.date(2026, 12, edicion) and s.operator_id == "renfe"
     )
     feed = read_feed(
         DATA_DIR / spec.file, trip_changes=spec.trip_changes, active_from=spec.active_from
@@ -77,7 +81,7 @@ def test_el_18098_es_el_mismo_tren_que_el_18096_desde_la_segunda_visita_a_l_alde
                 continue
             parada = t.stop_times[stops.index("71700")]
             assert parada.arrival_s == 82860
-            if d > LAST:
+            if d > ultimo:
                 assert parada.departure_s == 82860
                 assert stops.count("65402") == 1
                 continue
@@ -87,7 +91,9 @@ def test_el_18098_es_el_mismo_tren_que_el_18096_desde_la_segunda_visita_a_l_alde
                 (c.stop_id, c.arrival_s, c.departure_s) for c in t.stop_times[-14:]
             ] == fragmentos[d]
             assert all(s.pickup_type == 1 for s in t.stop_times[-3:])
-    assert vistos == {dt.date(2026, 12, 17) + dt.timedelta(days=i) for i in range(39)}
+    assert vistos == {
+        dt.date(2026, 12, edicion) + dt.timedelta(days=i) for i in range(56 - edicion)
+    }
 
 
 def test_solo_se_mueve_la_salida_de_la_parada_y_el_dia_acreditados() -> None:

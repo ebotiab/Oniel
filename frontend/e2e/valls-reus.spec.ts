@@ -46,8 +46,8 @@ test('los regionales por Valls y por Reus llegan a Sant Vicenç por lados distin
 
 test('las fechas sin calendario de la lanzadera se distinguen de un día sin trenes @api', async ({ request, page }) => {
   test.skip(Boolean(process.env.ONIEL_E2E_STATIC), 'Comprueba los días sin calendario en la API.')
-  for (const dia of ['2026-12-16', '2026-12-18', '2026-12-24', '2026-12-25', '2026-12-31', '2027-01-01', '2027-01-14', '2027-01-15', '2027-01-16']) {
-    const falta = dia === '2026-12-24' || (dia.startsWith('2027-') && dia !== '2027-01-15')
+  for (const dia of ['2026-12-16', '2026-12-18', '2026-12-24', '2026-12-25', '2026-12-31', '2027-01-01', '2027-01-14', '2027-01-15', '2027-01-16', '2027-01-17']) {
+    const falta = dia === '2026-12-24' || (dia.startsWith('2027-') && !['2027-01-15', '2027-01-16'].includes(dia))
     const params = { date: dia }
     const r = await request.get('/api/segments/' + lanzaderas + '/services', { params })
     expect(r.ok()).toBeTruthy()
