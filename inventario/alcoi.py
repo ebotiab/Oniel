@@ -17,6 +17,9 @@ from horarios import ROOT, calendars, read_trains, seconds
 from recortar import rows
 
 C2 = "65000 64203 64202 64201 64200 64107 64105 64104 64103 64102 64007 64100".split()
+# En este corredor Silla también recibe regionales. Si cambia el servicio real
+# en una de las otras nueve, recuperar la parada antes de publicar un inventario.
+SOLO_C2 = frozenset(C2[1:-1]) - {"64200"}
 RAPIDO = ["69002", "69006", "69008", "69011"]
 TODAS = [f"69{i:03}" for i in range(1, 12)]
 VENTAS = {f"{prefijo}{n}" for prefijo in ("144", "354") for n in range(10, 22)}
@@ -54,6 +57,9 @@ def contrastar(trenes, incidencias):
         if venta(tren):
             incidencias[f"C2 y autobús de Alcoi {tren.number}"] += len(tren.dates)
         else:
+            revisar = SOLO_C2.intersection(tren.sequence)
+            if revisar:
+                raise ValueError(f"Revisar parada de {tren.number} en {sorted(revisar)}")
             resultado.append(tren)
     return resultado
 
