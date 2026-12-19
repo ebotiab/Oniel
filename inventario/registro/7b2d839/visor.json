@@ -1,0 +1,154 @@
+{
+  "commit": "7b2d839db3876ca718bed7518d9e64ee7fba9fba",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-19T15:04:34+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-19T14:05:03.718Z",
+    "fin": "2026-12-19T14:06:06.453Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1864,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/lav-madrid-sevilla:madrid-puerta-de-atocha:bif-los-gavilanes",
+        "identificador": "detalle-tramo",
+        "t": 4109,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/lav-madrid-barcelona:madrid-puerta-de-atocha:bif-vallecas-av",
+        "identificador": "detalle-tramo",
+        "t": 7609,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/enlace-perales-del-rio:bif-vallecas-av:bif-los-gavilanes",
+        "identificador": "detalle-tramo",
+        "t": 6263,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/lav-madrid-sevilla:villanueva-de-cordoba:adamuz",
+        "identificador": "detalle-tramo",
+        "t": 6859,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/lav-madrid-sevilla:adamuz:cordoba/cierre/2026-12-21/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 7692,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/madrid-puerta-de-atocha/toledo",
+        "identificador": "comparador",
+        "t": 2195,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/toledo/madrid-puerta-de-atocha",
+        "identificador": "comparador",
+        "t": 1248,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-21",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 8,
+      "tiles.openfreemap.org net::ERR_ABORTED": 25,
+      "oniel.vercel.app net::ERR_ABORTED": 2
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 62
+  },
+  "movil": {
+    "inicio": "2026-12-19T14:06:06.540Z",
+    "fin": "2026-12-19T14:06:56.725Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 915,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/lav-madrid-sevilla:madrid-puerta-de-atocha:bif-los-gavilanes",
+        "identificador": "detalle-tramo",
+        "t": 3343,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/lav-madrid-barcelona:madrid-puerta-de-atocha:bif-vallecas-av",
+        "identificador": "detalle-tramo",
+        "t": 5323,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/enlace-perales-del-rio:bif-vallecas-av:bif-los-gavilanes",
+        "identificador": "detalle-tramo",
+        "t": 3899,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/lav-madrid-sevilla:villanueva-de-cordoba:adamuz",
+        "identificador": "detalle-tramo",
+        "t": 6718,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/lav-madrid-sevilla:adamuz:cordoba/cierre/2026-12-21/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 6289,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/madrid-puerta-de-atocha/toledo",
+        "identificador": "comparador",
+        "t": 1818,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/toledo/madrid-puerta-de-atocha",
+        "identificador": "comparador",
+        "t": 1794,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-21",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "tiles.openfreemap.org net::ERR_ABORTED": 7,
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 10
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 71
+  }
+}

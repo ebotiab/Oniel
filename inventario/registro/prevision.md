@@ -1,6 +1,6 @@
 # Tiempo de las entregas y alcance de la previsión
 
-## Corte del 19 de diciembre de 2026 a las 14:07 en Madrid
+## Corte del 19 de diciembre de 2026 a las 15:06 en Madrid
 
 Para el trabajo identificado, si se pueden agrupar las entregas previstas, la estimación provisional es **de 14 a 43 horas naturales**, aproximadamente del **20 al 21 de diciembre** si se mantiene la actividad seguida y se dispone de las fuentes. La confianza es baja. No hay fecha de cierre nacional. Faltan, entre otros datos, horarios reutilizables para Ouigo desde el 13/12. También siguen abiertos el contraste de los regionales autonómicos, los accesos paralelos, los horarios de frontera y la conciliación de la red métrica.
 
@@ -12,7 +12,7 @@ Para el trabajo identificado, si se pueden agrupar las entregas previstas, la es
 
 ### Hipótesis de trabajo
 
-Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se cruzan los [ejes sin correspondencia](revision-95/ejes.tsv) y las [familias de recorridos](preparacion-76/familias.tsv). Se comprueba que cada eje pendiente aparezca una sola vez. La suma incluye el proceso de revisión, asignación, preparación, pruebas, CI, despliegue y verificación. Es un intervalo de planificación. No es un intervalo estadístico ni una fecha de cierre garantizada.
+Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se cruzan los [ejes sin correspondencia](revision-96/ejes.tsv) y las [familias de recorridos](preparacion-77/familias.tsv). Se comprueba que cada eje pendiente aparezca una sola vez. La suma incluye el proceso de revisión, asignación, preparación, pruebas, CI, despliegue y verificación. Es un intervalo de planificación. No es un intervalo estadístico ni una fecha de cierre garantizada.
 
 | Trabajo pendiente | Unidades | Minutos por unidad | Base de cálculo |
 |---|---:|---:|---|
@@ -20,7 +20,7 @@ Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se 
 | Corredores con 4 a 20 tramos | 1 | 55–135 | Intervalo con repetición de CI de #389 y preparación completa de #395 |
 | Más de 20 tramos, otros gestores, fronteras, cambios de ancho o geometría pendiente | 0 | 100–270 | Desde #343 hasta dos trabajos con el tiempo total de #395 |
 | Prolongaciones de corredores con parte ya cargada | 0 | 100–270 | Comprobación de enlaces, estaciones y patrones en tramos extensos |
-| Revisiones de lo publicado, por zonas | 5 | 41–132 | Mediana de los 91 últimos intervalos de datos y tiempo de #366 sin solapar |
+| Revisiones de lo publicado, por zonas | 5 | 41–132 | Mediana de los 92 últimos intervalos de datos y tiempo de #366 sin solapar |
 | Calendarios, desvíos y reaperturas | 2 | 41–132 | #348 y #396 |
 | Contraste y carga autonómica adicional | 3 | 100–270 | #367, #375 y #376 |
 | Auditoría final y repetición del contraste | 1 | 73–132 | Prueba del conjunto y comprobación de producción |
@@ -632,3 +632,9 @@ Van 122 entregas verificadas. La mediana desde la apertura de la PR es de 26 min
 Desde las 11:33:32 hasta la [verificación en el visor](33b764a/visor.json) a las 14:07:01 transcurrieron 93 min 29 s. El turno de datos empezó a las 13:32:29 y duró 34 min 32 s. La [PR #617](https://github.com/ebotiab/Oniel/pull/617) se abrió a las 13:41:36 y se fusionó a las 13:53:53. El [CI](https://github.com/ebotiab/Oniel/actions/runs/50488658700) y la fusión llevaron 12 min 17 s. El despliegue y su verificación ocuparon 13 min 08 s. Sigue el contraste de los enlaces de Grisén, Huelva y las redes autonómicas.
 
 Van 123 entregas verificadas. La mediana desde la apertura de la PR es de 26 min 26 s en 108 ciclos de servidor. Entre entregas de datos hubo 91 intervalos con una mediana de 41 min 13 s. Quedan 5 ejes sin correspondencia en 5 grupos de trabajo y 0 ampliaciones de ejes con una parte ya contrastada. La comprobación de la 200 suma 1,314 km. Se cierran las dos discontinuidades del cotejo y se verifican otros 15 recorridos. La 200 sigue la curva del túnel de Torralba y enlaza las dos secciones convencionales de Zaragoza en el mismo andén de Delicias. Se mantiene la suspensión de los servicios afectados por las obras del Henares.
+
+### Atocha y Sierra Morena
+
+Desde las 11:52:23 hasta la [verificación en el visor](7b2d839/visor.json) a las 15:06:56 transcurrieron 134 min 33 s. El turno de datos empezó a las 14:07:01 y duró 59 min 55 s. La [PR #619](https://github.com/ebotiab/Oniel/pull/619) se abrió a las 14:16:05 y se fusionó a las 14:53:21. El [CI](https://github.com/ebotiab/Oniel/actions/runs/50493778477) y la fusión llevaron 37 min 16 s. El despliegue y su verificación ocuparon 13 min 35 s. Se contrastan las líneas del sur y Levante, los horarios y las redes autonómicas.
+
+Van 124 entregas verificadas. La mediana desde la apertura de la PR es de 26 min 38 s en 109 ciclos de servidor. Entre entregas de datos hubo 92 intervalos con una mediana de 41 min 20 s. Quedan 5 ejes sin correspondencia en 5 grupos de trabajo y 0 ampliaciones de ejes con una parte ya contrastada. La comprobación de la 010 y la 050 suma 6,377 km. La misma referencia permite contar 5,506 km que ya figuraban en la versión inicial. La 010 comienza en la cabecera de la vía 7 de Atocha y la 050 se mantiene en su propia plataforma. La aguja de La Sagra es común a las tres ramas. La traza de Sierra Morena sigue la curva de Adif y el puesto de Adamuz se sitúa con la referencia del gestor.

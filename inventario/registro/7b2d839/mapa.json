@@ -1,0 +1,32 @@
+{
+  "commit": "7b2d839db3876ca718bed7518d9e64ee7fba9fba",
+  "prueba": "En el visor publicado se tomaron tres muestras seguidas tras abrir el esquema de la línea 010. Se distinguen las salidas de Atocha, la posición de la aguja de La Sagra en las tres ramas y el enlace de los dos tramos de Adamuz. En el túnel se comprueba la curva en la geometría completa y se verifican también las coordenadas del índice. En cada una se comprobaron al menos 950 píxeles de la tinta oscura de la vía, distribuidos en al menos 12 franjas horizontales y 5 verticales del lienzo. Los tiempos incluyen la carga del mapa base y la captura de la pantalla en la máquina de prueba.",
+  "equipos": [
+    {
+      "vista": "movil",
+      "ruta": "/linea/lav-madrid-sevilla",
+      "comprobado": "2026-12-19T14:05:18.529Z",
+      "ancho": 413,
+      "alto": 839,
+      "muestras_ms": [
+        10760,
+        11396,
+        11984
+      ],
+      "errores": 0
+    },
+    {
+      "vista": "escritorio",
+      "ruta": "/linea/lav-madrid-sevilla",
+      "comprobado": "2026-12-19T14:05:44.950Z",
+      "ancho": 1440,
+      "alto": 900,
+      "muestras_ms": [
+        23256,
+        24990,
+        25767
+      ],
+      "errores": 0
+    }
+  ]
+}
