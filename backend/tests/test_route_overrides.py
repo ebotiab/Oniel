@@ -787,6 +787,9 @@ def test_validate_reports_the_rules_and_no_problems() -> None:
         LAV_BADAJOZ_SPEC.name: {
             "desde-plasencia-tras-navalmoral": 37,
             "desde-plasencia-tras-monfrague": 59,
+            "por-guadiana": 34,
+            "desde-el-molino": 16,
+            "caceres-sin-itinerario-confirmado": 6,
         },
         RAMAL_MERIDA_SPEC.name: {},
         MONFRAGUE_CACERES_SPEC.name: {},
@@ -1055,6 +1058,14 @@ def test_validate_reports_the_rules_and_no_problems() -> None:
     expected["tortosa-l-aldea.json"] = {}
     expected["salou-tarragona.json"] = {}
     expected["lleida-la-pobla.json"] = {}
+    expected["la-isla-san-nicolas.json"] = {
+        "por-guadiana": 34,
+        "por-el-molino": 16,
+        "solo-montijo": 41,
+    }
+    expected["enlace-bif-la-isla.json"] = {"directo": 37, "hasta-montijo": 41}
+    expected["enlace-montijo-este.json"] = {"lado-merida": 41}
+    expected["enlace-montijo-oeste.json"] = {"desde-montijo": 41, "desde-el-molino": 16}
     expected["badajoz-elvas.json"] = {"raiano-badajoz-elvas": 0}
     expected["portbou-iberico.json"] = {"portbou-cerbere-iberico": 37}
     expected["portbou-estandar.json"] = {"portbou-cerbere-estandar": 0}

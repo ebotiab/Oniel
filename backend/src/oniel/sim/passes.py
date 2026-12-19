@@ -211,6 +211,8 @@ def resolve_passes(
     segments: Sequence[LineSegment],
     bypasses: Sequence[Bypass] = (),
     link_far_node: str | None = None,
+    *,
+    unresolved_between_nodes: tuple[str, str] | None = None,
 ) -> tuple[list[SegmentPass], Literal["completa", "parcial"]]:
     """Calcula el paso del servicio por cada tramo que recorre.
 
@@ -243,6 +245,27 @@ def resolve_passes(
         after = next((k for k in on_line_km[i + 1 :] if k is not None), None)
         if before is None and after is None:
             continue
+        # Dos estaciones consecutivas fuera de la línea pueden usar enlaces
+        # distintos (Mérida y Montijo). Sin parada anterior en la línea, la
+        # salida de la primera da el lado de llegada a la segunda, y viceversa.
+        if (
+            before is None
+            and i
+            and calls[i - 1].aside
+            and not set(calls[i - 1].exit_node_ids).intersection(call.exit_node_ids)
+        ):
+            previous = depart[i - 1]
+            if previous is not None:
+                before = previous.km
+        if (
+            after is None
+            and i + 1 < len(calls)
+            and calls[i + 1].aside
+            and not set(calls[i + 1].exit_node_ids).intersection(call.exit_node_ids)
+        ):
+            following = anchors[i + 1]
+            if following is not None:
+                after = following.km
         anchors[i] = _nearest_exit(call, nodes, before if before is not None else after)
         depart[i] = _nearest_exit(call, nodes, after if after is not None else before)
 
@@ -279,6 +302,27 @@ def resolve_passes(
                 p if first is None else replace(first, later_passes=(*first.later_passes, p))
             )
         i = j
+    if unresolved_between_nodes:
+        first_node, last_node = sorted(
+            (nodes[x] for x in unresolved_between_nodes), key=lambda n: n.km
+        )
+        uncertain = {
+            s.id
+            for s in ordered
+            if s.km_from >= first_node.km - KM_TOLERANCE and s.km_to <= last_node.km + KM_TOLERANCE
+        }
+        if not uncertain or not uncertain.issubset(passes):
+            raise ValueError(
+                f"el viaje no atraviesa el intervalo sin confirmar entre {first_node.label} y {last_node.label}"
+            )
+        for sid in uncertain:
+            del passes[sid]
+        resolution = "parcial"
+        note = f" El itinerario entre {first_node.label} y {last_node.label} no está confirmado. Se usa la longitud de esta línea solo para estimar la hora en los tramos conocidos."
+        passes = {
+            k: replace(v, basis=v.basis + note) if v.kind == "estimado" else v
+            for k, v in passes.items()
+        }
     own = [passes.pop(s.id) for s in ordered if s.id in passes]
     return [*own, *passes.values()], resolution
 

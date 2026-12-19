@@ -87,12 +87,17 @@ test.describe('Las líneas de Extremadura', () => {
     await expect(recorridos.nth(2).getByTestId('recorrido-inversion')).toHaveText('Invierte la marcha en Plasencia.')
   })
 
-  test('de Cáceres a Badajoz hay un solo recorrido, por la alta velocidad', async ({ page }) => {
+  test('de Cáceres a Badajoz se puede pasar por Montijo o por Mérida', async ({ page }) => {
     await page.goto('/recorridos/caceres/badajoz')
     const recorridos = page.getByTestId('recorrido')
-    await expect(recorridos).toHaveCount(1)
+    await expect(recorridos).toHaveCount(3)
     await expect(recorridos.first()).toContainText('111,9 km')
-    await expect(recorridos.first()).toContainText('Por la alta velocidad')
+    await expect(recorridos.first()).toContainText('Por la línea nueva de Extremadura')
+    await expect(recorridos.nth(1)).toContainText('111,9 km')
+    await expect(recorridos.nth(1)).toContainText('Por Montijo')
+    await expect(recorridos.nth(2)).toContainText('126,0 km')
+    await expect(recorridos.nth(2)).toContainText('Por Mérida')
+    await expect(recorridos.nth(2).getByTestId('recorrido-inversion')).toHaveText('Invierte la marcha en Mérida.')
   })
 
   test('la línea convencional dice en cada tramo sus vías y si tiene catenaria', async ({ page }) => {

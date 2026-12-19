@@ -1,0 +1,217 @@
+{
+  "line": {
+    "id": "enlace-bif-la-isla",
+    "name": "Enlace de La Isla con la línea nueva",
+    "short_name": "520",
+    "sort_order": 136,
+    "zone": "extremadura",
+    "mode": "ferrocarril",
+    "infrastructure_manager": "adif",
+    "gauge_mm": 1668,
+    "tracks": 1,
+    "status": "disponible",
+    "description": "Los trenes que vienen de Mérida por Aljucén y siguen hacia Badajoz por la línea nueva pasan por este enlace de vía única. Se separa de la línea de Ciudad Real a Badajoz antes del apeadero de Garrovilla-Las Vegas.",
+    "geometry_source": {
+      "source_id": "osm-enlace-la-isla",
+      "parts": [
+        {
+          "source_id": "osm-enlace-la-isla",
+          "file": "raw/osm/mapa_la_isla_2026-12-18.json",
+          "way_id": 209324096,
+          "from": [
+            -6.4595988,
+            38.916212
+          ],
+          "to": [
+            -6.4725083,
+            38.9157115
+          ]
+        }
+      ]
+    },
+    "link_of": "lav-plasencia-badajoz",
+    "electrification": "25 kV 50 Hz",
+    "max_speed_kmh": 200,
+    "link_towards": "bif-montijo-este-026"
+  },
+  "nodes": [
+    {
+      "id": "bif-la-isla",
+      "name": "Bifurcación La Isla",
+      "kind": "bifurcacion",
+      "rank": "secundario",
+      "position": {
+        "lon": -6.4595988,
+        "lat": 38.916212
+      },
+      "shared": true
+    },
+    {
+      "id": "bif-la-isla-026",
+      "name": "La Isla, enlace con la 520",
+      "kind": "bifurcacion",
+      "rank": "secundario",
+      "position": {
+        "lon": -6.4725083,
+        "lat": 38.9157115
+      },
+      "shared": true
+    }
+  ],
+  "operators": [
+    {
+      "id": "adif",
+      "name": "Adif / Adif Alta Velocidad",
+      "role": "administrador_infraestructura",
+      "source_id": "adif-mapa-red"
+    },
+    {
+      "id": "renfe",
+      "name": "Renfe Viajeros",
+      "role": "operador",
+      "source_id": "renfe-gtfs-av-ld-md"
+    }
+  ],
+  "connections": [],
+  "attribute_sections": [
+    {
+      "attribute": "tracks",
+      "from_node": "bif-la-isla",
+      "to_node": "bif-la-isla-026",
+      "value": 1,
+      "source_id": "osm-enlace-la-isla",
+      "checked_on": "2026-12-19",
+      "note": "La conexión sigue la vía 209324096 de OpenStreetMap entre sus dos agujas."
+    },
+    {
+      "attribute": "mando",
+      "from_node": "bif-la-isla",
+      "to_node": "bif-la-isla-026",
+      "value": "sin_dato_publicado",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-19",
+      "note": "El mapa 4 indica el bloqueo de las dos líneas. No señala un régimen propio para las agujas del enlace."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "bif-la-isla",
+      "to_node": "bif-la-isla-026",
+      "value": "sin_dato_publicado",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-19",
+      "note": "El mapa 4 indica el bloqueo de las dos líneas. No señala un régimen propio para las agujas del enlace."
+    },
+    {
+      "attribute": "proteccion_tren",
+      "from_node": "bif-la-isla",
+      "to_node": "bif-la-isla-026",
+      "value": "sin_dato_publicado",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-19",
+      "note": "El mapa 4 identifica la protección de ambas líneas, sin separar el enlace. El equipo ETCS figura en obras en OpenStreetMap."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "bif-la-isla",
+      "to_node": "bif-la-isla-026",
+      "value": 200,
+      "source_id": "osm-enlace-la-isla",
+      "checked_on": "2026-12-19",
+      "note": "Máxima de la etiqueta maxspeed de la vía 209324096."
+    }
+  ],
+  "corridor_filter": {
+    "description": "Trenes entre Mérida y Badajoz que no paran en Garrovilla-Las Vegas. Se desvían a la 026 en La Isla.",
+    "required_stop_ids": [
+      "37500",
+      "37606"
+    ],
+    "exclude_stop_ids": [
+      "37611"
+    ]
+  },
+  "stop_mappings": {
+    "37500": {
+      "exits": [
+        "bif-la-isla"
+      ],
+      "via": [
+        {
+          "line": "enlace-aljucen-la-garrovilla",
+          "node": "bif-la-isla"
+        },
+        {
+          "line": "ramal-merida",
+          "node": "aljucen"
+        }
+      ]
+    },
+    "37603": {
+      "exits": [
+        "bif-la-isla-026"
+      ],
+      "via": [
+        {
+          "line": "lav-plasencia-badajoz",
+          "node": "bif-la-isla-026"
+        },
+        {
+          "line": "enlace-montijo-este",
+          "node": "bif-montijo-este-026"
+        },
+        {
+          "line": "la-isla-san-nicolas",
+          "node": "bif-montijo-este"
+        }
+      ]
+    },
+    "37606": {
+      "exits": [
+        "bif-la-isla-026"
+      ],
+      "via": [
+        {
+          "line": "lav-plasencia-badajoz",
+          "node": "bif-la-isla-026"
+        }
+      ]
+    }
+  },
+  "route_overrides": [
+    {
+      "id": "directo",
+      "description": "Directos desde Mérida hasta Badajoz por la vía nueva.",
+      "consecutive_stop_ids": [
+        "37500",
+        "37606"
+      ],
+      "from_stop_id": "37500",
+      "to_stop_id": "37606",
+      "stop_mappings": {}
+    },
+    {
+      "id": "hasta-montijo",
+      "description": "Trenes que llegan a Montijo por la vía nueva y el enlace del lado de Mérida.",
+      "consecutive_stop_ids": [
+        "37500",
+        "37603",
+        "37606"
+      ],
+      "from_stop_id": "37500",
+      "to_stop_id": "37603",
+      "stop_mappings": {
+        "37606": {
+          "exits": [
+            "bif-la-isla-026"
+          ],
+          "via": [
+            {
+              "line": "lav-plasencia-badajoz",
+              "node": "bif-la-isla-026"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

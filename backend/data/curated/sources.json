@@ -22023,6 +22023,42 @@
       "coverage": "2 posiciones distintas del viaje 0406012026-12-16 entre Ujo y Villallana. La sección de Adif es la 061300170.",
       "notes": "Se conservan la cabecera y las entidades del tren de cada mensaje, la fecha de consulta y la huella de la descarga. La marca de la cabecera y la consulta difieren alrededor de una hora. En Madrid corresponden al mismo día. Las posiciones identifican el trazado, sin dar horas de paso.",
       "file": "raw/renfe/renfe_130_04060_2026-12-17.json"
+    },
+    {
+      "publisher": "Colaboradores de OpenStreetMap",
+      "license": "ODbL 1.0",
+      "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "id": "osm-520-la-isla-san-nicolas",
+      "name": "Línea de Ciudad Real a Badajoz entre La Isla y San Nicolás",
+      "url": "https://api.openstreetmap.org/api/0.6/relation/6759901/full.json",
+      "retrieved_on": "2026-12-19",
+      "file": "raw/osm/relation_6759901_la_isla_san_nicolas_2026-12-19.json",
+      "coverage": "Relación 6759901 entre las agujas 444122516 y 5481366964, por Garrovilla-Las Vegas, Montijo, Montijo-El Molino y Guadiana. Vía única de ancho ibérico. Las vías 1072829437, 1379268141 y 209324073 no tienen catenaria. La vía 1379268140 está electrificada.",
+      "notes": "Original sin modificar. © Colaboradores de OpenStreetMap, ODbL 1.0."
+    },
+    {
+      "publisher": "Colaboradores de OpenStreetMap",
+      "license": "ODbL 1.0",
+      "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "id": "osm-enlace-la-isla",
+      "name": "Enlace de La Isla entre la 520 y la 026",
+      "url": "https://api.openstreetmap.org/api/0.6/map.json?bbox=-6.482,38.911,-6.450,38.923",
+      "retrieved_on": "2026-12-18",
+      "file": "raw/osm/mapa_la_isla_2026-12-18.json",
+      "coverage": "Vía 209324096 entre los nodos 444122516 y 11173763976. Conexión en dirección a Badajoz desde Aljucén.",
+      "notes": "Original sin modificar. © Colaboradores de OpenStreetMap, ODbL 1.0."
+    },
+    {
+      "publisher": "Colaboradores de OpenStreetMap",
+      "license": "ODbL 1.0",
+      "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "id": "osm-enlaces-montijo",
+      "name": "Conexiones entre la 026 y la 520 a los dos lados de Montijo",
+      "url": "https://api.openstreetmap.org/api/0.6/map.json?bbox=-6.630,38.911,-6.576,38.917",
+      "retrieved_on": "2026-12-18",
+      "file": "raw/osm/mapa_montijo_2026-12-18.json",
+      "coverage": "Agujas de entrada y salida de los enlaces 1340034051 y 1340034052. Vías de conexión electrificadas a 25 kV, 50 Hz. La segunda vía al oeste no está en servicio.",
+      "notes": "Original sin modificar. © Colaboradores de OpenStreetMap, ODbL 1.0."
     }
   ]
 }

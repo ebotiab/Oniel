@@ -1212,7 +1212,7 @@ def _shortest_walk(
     queue: list[tuple[float, tuple[str, ...], float, int, str, str]] = [
         (0.0, (), 0.0, 0, start, "")
     ]
-    settled: set[tuple[str, str | None, int, str]] = set()
+    settled: dict[tuple[str, str | None, int, str], tuple[float, tuple[str, ...]]] = {}
     best: tuple[float, tuple[str, ...]] | None = None
     while queue:
         reach, ids, length, changes, node_id, group = heapq.heappop(queue)
@@ -1222,9 +1222,15 @@ def _shortest_walk(
         if previous is not None and group:
             previous = replace(previous, arrival_group=group)
         state = (node_id, previous.id if previous is not None else None, changes, group)
-        if state in settled:
+        # Sumar la cota hasta el destino puede hacer que dos prefijos con
+        # distancias distintas empaten en la cola. En Montijo la diferencia
+        # es de una unidad del último decimal. Se conserva el mejor prefijo
+        # según el mismo orden que usa la enumeración completa.
+        candidate = (length, ids)
+        earlier = settled.get(state)
+        if earlier is not None and earlier <= candidate:
             continue
-        settled.add(state)
+        settled[state] = candidate
         if node_id == goal and ids:
             # No se para en la primera llegada: otra igual de larga puede ir antes por sus tramos.
             if best is None or (length, ids) < best:
