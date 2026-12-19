@@ -4229,5 +4229,28 @@
     "origen": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-13275",
     "consulta": "2026-12-19",
     "licencia": "Solo consulta. No se redistribuye el documento."
+  },
+  "congreso-media-distancia-chinchilla": {
+    "autor": "Congreso de los Diputados",
+    "uso": "La exposición de motivos de la proposición no de ley 161/000317, publicada el 27 de febrero de 2024, identifica el servicio de Media Distancia y el 1 de septiembre de 2022 como inicio de la suspensión. La previsión que recoge para 2024 no acredita una reapertura.",
+    "origen": "https://www.congreso.es/public_oficiales/L15/CONG/BOCG/D/BOCG-15-D-94.PDF#page=17",
+    "consulta": "2026-12-19",
+    "licencia": "Solo consulta. No se redistribuye el documento.",
+    "sha256": "0f25ae897eaf203f6769d4b753d6f74dd8a0b5e7db0cdd6a5f1593932161b7ae"
+  },
+  "congreso-reapertura-chinchilla": {
+    "autor": "Congreso de los Diputados",
+    "uso": "La iniciativa publicada el 29 de julio de 2026 pide recuperar el transporte de viajeros por la línea convencional. Consultadas las páginas 24 a 26 y contrastadas con el aviso vigente de Adif y el horario de Renfe.",
+    "origen": "https://www.congreso.es/public_oficiales/L15/CONG/BOCG/D/BOCG-15-D-575.PDF#page=25",
+    "consulta": "2026-12-19",
+    "licencia": "Solo consulta. No se redistribuye el documento.",
+    "sha256": "160d5abf3d8875b966db21aaf817ec311a6ed7291228ac4d8035348351fda8ea"
+  },
+  "adif-variante-camarillas": {
+    "autor": "Adif",
+    "uso": "La Declaración sobre la Red, en las modificaciones de la línea 320, atribuye a la variante de Camarillas la reducción de 16,7 km entre Hellín y Cieza. La tramificación actual conserva las dos kilometraciones a la altura de Cieza.",
+    "origen": "https://www.adif.es/documents/20124/7190955/Declaraci%C3%B3n%2Bsobre%2Bla%2BRed%2BAdif.pdf/7c2dfb39-f8d9-c7a1-08cd-92cc820f5cc8?t=1647936744372#page=75",
+    "consulta": "2026-12-19",
+    "licencia": "Solo consulta. No se redistribuye el documento."
   }
 }
