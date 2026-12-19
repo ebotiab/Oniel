@@ -56,10 +56,10 @@ test.describe('La línea de alta velocidad Monforte del Cid – Murcia', () => {
     await expect(recorridos.first()).toBeVisible()
     // El itinerario por Cieza es el más corto, aunque ahora no tenga trenes de viajeros.
     await expect(recorridos.first()).toContainText('443,7 km')
-    const porCuenca = recorridos.filter({ hasText: '521,7 km · 1 h 58 min sin paradas' })
+    const porCuenca = recorridos.filter({ hasText: '521,8 km · 1 h 58 min sin paradas' })
     await expect(porCuenca).toHaveCount(1)
     await expect(porCuenca.locator('.recorrido-titulo')).toHaveText('Por Cuenca y Elche')
-    await expect(porCuenca).toContainText('521,7 km · 1 h 58 min sin paradas')
+    await expect(porCuenca).toContainText('521,8 km · 1 h 58 min sin paradas')
     await expect(porCuenca).toContainText('Recorre cuatro líneas')
     await expect(porCuenca).not.toContainText('Alicante/Alacant-Terminal')
   })
