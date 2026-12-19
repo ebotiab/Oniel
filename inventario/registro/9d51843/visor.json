@@ -1,0 +1,153 @@
+{
+  "commit": "9d51843937e2cafc69e2f81a4df09c48905ee7e0",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-19T13:30:10+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-19T12:30:39.802Z",
+    "fin": "2026-12-19T12:31:42.929Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1227,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/enlace-cambiador-majarabique:cambiador-majarabique:bif-san-jeronimo-cambiador",
+        "identificador": "detalle-tramo",
+        "t": 3677,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/sevilla-huelva:bif-san-jeronimo:bif-cartuja",
+        "identificador": "detalle-tramo",
+        "t": 4203,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/lav-madrid-sevilla:majarabique:sevilla-santa-justa",
+        "identificador": "detalle-tramo",
+        "t": 2332,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/enlace-cambiador-majarabique:cambiador-majarabique:bif-san-jeronimo-cambiador/cierre/2026-12-21/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 7365,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/cordoba/sevilla-santa-justa",
+        "identificador": "comparador",
+        "t": 1539,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/sevilla-santa-justa/cordoba",
+        "identificador": "comparador",
+        "t": 1551,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/madrid-puerta-de-atocha/huelva",
+        "identificador": "comparador",
+        "t": 5813,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-21",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "tiles.openfreemap.org net::ERR_ABORTED": 15,
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 12
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 95
+  },
+  "movil": {
+    "inicio": "2026-12-19T12:31:42.989Z",
+    "fin": "2026-12-19T12:32:29.023Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 813,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/enlace-cambiador-majarabique:cambiador-majarabique:bif-san-jeronimo-cambiador",
+        "identificador": "detalle-tramo",
+        "t": 3157,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/sevilla-huelva:bif-san-jeronimo:bif-cartuja",
+        "identificador": "detalle-tramo",
+        "t": 4799,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/lav-madrid-sevilla:majarabique:sevilla-santa-justa",
+        "identificador": "detalle-tramo",
+        "t": 2668,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/enlace-cambiador-majarabique:cambiador-majarabique:bif-san-jeronimo-cambiador/cierre/2026-12-21/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 5345,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/cordoba/sevilla-santa-justa",
+        "identificador": "comparador",
+        "t": 1402,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/sevilla-santa-justa/cordoba",
+        "identificador": "comparador",
+        "t": 1615,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/madrid-puerta-de-atocha/huelva",
+        "identificador": "comparador",
+        "t": 8285,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-21",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 5,
+      "tiles.openfreemap.org net::ERR_ABORTED": 5
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 81
+  }
+}

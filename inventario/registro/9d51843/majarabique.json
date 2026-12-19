@@ -1,0 +1,1040 @@
+{
+  "commit": "9d51843937e2cafc69e2f81a4df09c48905ee7e0",
+  "consultado": "2026-12-19T12:33:02.584Z",
+  "ids": {
+    "entrada": "enlace-cambiador-majarabique:majarabique:cambiador-majarabique",
+    "centro": "enlace-cambiador-majarabique:cambiador-majarabique:bif-san-jeronimo-cambiador",
+    "salida": "enlace-cambiador-majarabique:bif-san-jeronimo-cambiador:aguja-los-naranjos",
+    "alta": "lav-madrid-sevilla:majarabique:sevilla-santa-justa",
+    "cuatrocientos": "cordoba-sevilla-convencional:aguja-los-naranjos:bif-los-naranjos",
+    "huelva": "sevilla-huelva:bif-los-naranjos:bif-san-jeronimo",
+    "comun": "sevilla-huelva:bif-san-jeronimo:bif-cartuja"
+  },
+  "dias": [
+    {
+      "fecha": "2026-12-19",
+      "trenes": [
+        "02074",
+        "02075",
+        "02124",
+        "02135",
+        "02164",
+        "02175",
+        "02375",
+        "02494"
+      ],
+      "parcial": true,
+      "frecuencia": {
+        "entrada": 8,
+        "centro": 8,
+        "salida": 8,
+        "alta": 51,
+        "cuatrocientos": 22,
+        "huelva": 10,
+        "comun": 11
+      }
+    },
+    {
+      "fecha": "2026-12-20",
+      "trenes": [
+        "02074",
+        "02075",
+        "02124",
+        "02135",
+        "02164",
+        "02175",
+        "02375",
+        "02494"
+      ],
+      "parcial": true,
+      "frecuencia": {
+        "entrada": 8,
+        "centro": 8,
+        "salida": 8,
+        "alta": 56,
+        "cuatrocientos": 22,
+        "huelva": 10,
+        "comun": 11
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "trenes": [
+        "02074",
+        "02075",
+        "02124",
+        "02135",
+        "02164",
+        "02175",
+        "02375",
+        "02494"
+      ],
+      "parcial": true,
+      "frecuencia": {
+        "entrada": 8,
+        "centro": 8,
+        "salida": 8,
+        "alta": 64,
+        "cuatrocientos": 24,
+        "huelva": 10,
+        "comun": 11
+      }
+    },
+    {
+      "fecha": "2026-12-22",
+      "trenes": [
+        "02074",
+        "02075",
+        "02124",
+        "02135",
+        "02164",
+        "02175",
+        "02375",
+        "02494"
+      ],
+      "parcial": true,
+      "frecuencia": {
+        "entrada": 8,
+        "centro": 8,
+        "salida": 8,
+        "alta": 63,
+        "cuatrocientos": 24,
+        "huelva": 10,
+        "comun": 11
+      }
+    },
+    {
+      "fecha": "2026-12-23",
+      "trenes": [
+        "02074",
+        "02075",
+        "02124",
+        "02135",
+        "02164",
+        "02175",
+        "02375",
+        "02494"
+      ],
+      "parcial": true,
+      "frecuencia": {
+        "entrada": 8,
+        "centro": 8,
+        "salida": 8,
+        "alta": 63,
+        "cuatrocientos": 24,
+        "huelva": 10,
+        "comun": 11
+      }
+    },
+    {
+      "fecha": "2026-12-24",
+      "trenes": [
+        "02074",
+        "02075",
+        "02124",
+        "02135",
+        "02164",
+        "02165",
+        "02375",
+        "02494"
+      ],
+      "parcial": false,
+      "frecuencia": {
+        "entrada": 8,
+        "centro": 8,
+        "salida": 8,
+        "alta": 57,
+        "cuatrocientos": 24,
+        "huelva": 9,
+        "comun": 9
+      }
+    },
+    {
+      "fecha": "2026-12-25",
+      "trenes": [
+        "02124",
+        "02135",
+        "02164",
+        "02165",
+        "02175",
+        "02375",
+        "02494"
+      ],
+      "parcial": true,
+      "frecuencia": {
+        "entrada": 7,
+        "centro": 7,
+        "salida": 7,
+        "alta": 45,
+        "cuatrocientos": 21,
+        "huelva": 9,
+        "comun": 10
+      }
+    },
+    {
+      "fecha": "2026-12-26",
+      "trenes": [
+        "02074",
+        "02075",
+        "02124",
+        "02135",
+        "02164",
+        "02175",
+        "02375",
+        "02494"
+      ],
+      "parcial": true,
+      "frecuencia": {
+        "entrada": 8,
+        "centro": 8,
+        "salida": 8,
+        "alta": 51,
+        "cuatrocientos": 22,
+        "huelva": 10,
+        "comun": 11
+      }
+    },
+    {
+      "fecha": "2026-12-27",
+      "trenes": [
+        "02074",
+        "02075",
+        "02124",
+        "02135",
+        "02164",
+        "02165",
+        "02175",
+        "02375",
+        "02494"
+      ],
+      "parcial": true,
+      "frecuencia": {
+        "entrada": 9,
+        "centro": 9,
+        "salida": 9,
+        "alta": 56,
+        "cuatrocientos": 23,
+        "huelva": 10,
+        "comun": 11
+      }
+    },
+    {
+      "fecha": "2026-12-28",
+      "trenes": [
+        "02074",
+        "02075",
+        "02124",
+        "02135",
+        "02164",
+        "02165",
+        "02175",
+        "02375",
+        "02494"
+      ],
+      "parcial": true,
+      "frecuencia": {
+        "entrada": 9,
+        "centro": 9,
+        "salida": 9,
+        "alta": 64,
+        "cuatrocientos": 25,
+        "huelva": 10,
+        "comun": 11
+      }
+    },
+    {
+      "fecha": "2026-12-29",
+      "trenes": [
+        "02074",
+        "02075",
+        "02124",
+        "02135",
+        "02164",
+        "02175",
+        "02375",
+        "02494"
+      ],
+      "parcial": true,
+      "frecuencia": {
+        "entrada": 8,
+        "centro": 8,
+        "salida": 8,
+        "alta": 63,
+        "cuatrocientos": 24,
+        "huelva": 10,
+        "comun": 11
+      }
+    },
+    {
+      "fecha": "2026-12-30",
+      "trenes": [
+        "02074",
+        "02075",
+        "02124",
+        "02135",
+        "02164",
+        "02175",
+        "02375",
+        "02494"
+      ],
+      "parcial": true,
+      "frecuencia": {
+        "entrada": 8,
+        "centro": 8,
+        "salida": 8,
+        "alta": 63,
+        "cuatrocientos": 24,
+        "huelva": 10,
+        "comun": 11
+      }
+    },
+    {
+      "fecha": "2026-12-31",
+      "trenes": [
+        "02074",
+        "02075",
+        "02124",
+        "02135",
+        "02164",
+        "02165",
+        "02375",
+        "02494"
+      ],
+      "parcial": false,
+      "frecuencia": {
+        "entrada": 8,
+        "centro": 8,
+        "salida": 8,
+        "alta": 57,
+        "cuatrocientos": 24,
+        "huelva": 9,
+        "comun": 9
+      }
+    },
+    {
+      "fecha": "2027-01-01",
+      "trenes": [
+        "02124",
+        "02135",
+        "02164",
+        "02165",
+        "02175",
+        "02375",
+        "02494"
+      ],
+      "parcial": true,
+      "frecuencia": {
+        "entrada": 7,
+        "centro": 7,
+        "salida": 7,
+        "alta": 46,
+        "cuatrocientos": 21,
+        "huelva": 9,
+        "comun": 10
+      }
+    },
+    {
+      "fecha": "2027-01-02",
+      "trenes": [
+        "02074",
+        "02075",
+        "02124",
+        "02135",
+        "02164",
+        "02175",
+        "02375",
+        "02494"
+      ],
+      "parcial": true,
+      "frecuencia": {
+        "entrada": 8,
+        "centro": 8,
+        "salida": 8,
+        "alta": 51,
+        "cuatrocientos": 22,
+        "huelva": 10,
+        "comun": 11
+      }
+    },
+    {
+      "fecha": "2027-01-03",
+      "trenes": [
+        "02074",
+        "02075",
+        "02124",
+        "02135",
+        "02164",
+        "02165",
+        "02175",
+        "02375",
+        "02494"
+      ],
+      "parcial": true,
+      "frecuencia": {
+        "entrada": 9,
+        "centro": 9,
+        "salida": 9,
+        "alta": 56,
+        "cuatrocientos": 23,
+        "huelva": 10,
+        "comun": 11
+      }
+    },
+    {
+      "fecha": "2027-01-04",
+      "trenes": [
+        "02074",
+        "02075",
+        "02124",
+        "02135",
+        "02164",
+        "02165",
+        "02175",
+        "02375",
+        "02494"
+      ],
+      "parcial": true,
+      "frecuencia": {
+        "entrada": 9,
+        "centro": 9,
+        "salida": 9,
+        "alta": 64,
+        "cuatrocientos": 25,
+        "huelva": 10,
+        "comun": 11
+      }
+    },
+    {
+      "fecha": "2027-01-05",
+      "trenes": [
+        "02074",
+        "02075",
+        "02124",
+        "02135",
+        "02164",
+        "02175",
+        "02375",
+        "02494"
+      ],
+      "parcial": true,
+      "frecuencia": {
+        "entrada": 8,
+        "centro": 8,
+        "salida": 8,
+        "alta": 61,
+        "cuatrocientos": 24,
+        "huelva": 10,
+        "comun": 11
+      }
+    },
+    {
+      "fecha": "2027-01-06",
+      "trenes": [
+        "02074",
+        "02075",
+        "02124",
+        "02135",
+        "02164",
+        "02175",
+        "02375",
+        "02494"
+      ],
+      "parcial": true,
+      "frecuencia": {
+        "entrada": 8,
+        "centro": 8,
+        "salida": 8,
+        "alta": 51,
+        "cuatrocientos": 22,
+        "huelva": 10,
+        "comun": 11
+      }
+    },
+    {
+      "fecha": "2027-01-07",
+      "trenes": [
+        "02074",
+        "02075",
+        "02124",
+        "02135",
+        "02164",
+        "02165",
+        "02175",
+        "02375",
+        "02494"
+      ],
+      "parcial": true,
+      "frecuencia": {
+        "entrada": 9,
+        "centro": 9,
+        "salida": 9,
+        "alta": 63,
+        "cuatrocientos": 25,
+        "huelva": 10,
+        "comun": 11
+      }
+    },
+    {
+      "fecha": "2027-01-08",
+      "trenes": [
+        "02074",
+        "02075",
+        "02124",
+        "02135",
+        "02164",
+        "02165",
+        "02175",
+        "02375",
+        "02494"
+      ],
+      "parcial": true,
+      "frecuencia": {
+        "entrada": 9,
+        "centro": 9,
+        "salida": 9,
+        "alta": 64,
+        "cuatrocientos": 25,
+        "huelva": 10,
+        "comun": 11
+      }
+    },
+    {
+      "fecha": "2027-01-09",
+      "trenes": [
+        "02074",
+        "02075",
+        "02124",
+        "02135",
+        "02164",
+        "02175",
+        "02375",
+        "02494"
+      ],
+      "parcial": true,
+      "frecuencia": {
+        "entrada": 8,
+        "centro": 8,
+        "salida": 8,
+        "alta": 50,
+        "cuatrocientos": 22,
+        "huelva": 10,
+        "comun": 11
+      }
+    },
+    {
+      "fecha": "2027-01-10",
+      "trenes": [
+        "02074",
+        "02075",
+        "02124",
+        "02135",
+        "02164",
+        "02165",
+        "02175",
+        "02375",
+        "02494"
+      ],
+      "parcial": true,
+      "frecuencia": {
+        "entrada": 9,
+        "centro": 9,
+        "salida": 9,
+        "alta": 56,
+        "cuatrocientos": 23,
+        "huelva": 10,
+        "comun": 11
+      }
+    },
+    {
+      "fecha": "2027-01-11",
+      "trenes": [
+        "02074",
+        "02075",
+        "02124",
+        "02135",
+        "02164",
+        "02165",
+        "02175",
+        "02375",
+        "02494"
+      ],
+      "parcial": true,
+      "frecuencia": {
+        "entrada": 9,
+        "centro": 9,
+        "salida": 9,
+        "alta": 62,
+        "cuatrocientos": 25,
+        "huelva": 10,
+        "comun": 11
+      }
+    },
+    {
+      "fecha": "2027-01-12",
+      "trenes": [
+        "02074",
+        "02075",
+        "02124",
+        "02135",
+        "02164",
+        "02175",
+        "02375",
+        "02494"
+      ],
+      "parcial": true,
+      "frecuencia": {
+        "entrada": 8,
+        "centro": 8,
+        "salida": 8,
+        "alta": 62,
+        "cuatrocientos": 24,
+        "huelva": 10,
+        "comun": 11
+      }
+    },
+    {
+      "fecha": "2027-01-13",
+      "trenes": [
+        "02074",
+        "02075",
+        "02124",
+        "02135",
+        "02164",
+        "02175",
+        "02375",
+        "02494"
+      ],
+      "parcial": true,
+      "frecuencia": {
+        "entrada": 8,
+        "centro": 8,
+        "salida": 8,
+        "alta": 62,
+        "cuatrocientos": 24,
+        "huelva": 10,
+        "comun": 11
+      }
+    },
+    {
+      "fecha": "2027-01-14",
+      "trenes": [
+        "02074",
+        "02075",
+        "02124",
+        "02135",
+        "02164",
+        "02165",
+        "02175",
+        "02375",
+        "02494"
+      ],
+      "parcial": true,
+      "frecuencia": {
+        "entrada": 9,
+        "centro": 9,
+        "salida": 9,
+        "alta": 63,
+        "cuatrocientos": 25,
+        "huelva": 10,
+        "comun": 11
+      }
+    },
+    {
+      "fecha": "2027-01-15",
+      "trenes": [
+        "02074",
+        "02075",
+        "02124",
+        "02135",
+        "02164",
+        "02165",
+        "02175",
+        "02375",
+        "02494"
+      ],
+      "parcial": true,
+      "frecuencia": {
+        "entrada": 9,
+        "centro": 9,
+        "salida": 9,
+        "alta": 64,
+        "cuatrocientos": 25,
+        "huelva": 10,
+        "comun": 11
+      }
+    },
+    {
+      "fecha": "2027-01-16",
+      "trenes": [
+        "02074",
+        "02075",
+        "02124",
+        "02135",
+        "02164",
+        "02175",
+        "02375",
+        "02494"
+      ],
+      "parcial": true,
+      "frecuencia": {
+        "entrada": 8,
+        "centro": 8,
+        "salida": 8,
+        "alta": 50,
+        "cuatrocientos": 22,
+        "huelva": 10,
+        "comun": 11
+      }
+    },
+    {
+      "fecha": "2027-01-17",
+      "trenes": [
+        "02074",
+        "02075",
+        "02124",
+        "02135",
+        "02164",
+        "02165",
+        "02175",
+        "02375",
+        "02494"
+      ],
+      "parcial": true,
+      "frecuencia": {
+        "entrada": 9,
+        "centro": 9,
+        "salida": 9,
+        "alta": 56,
+        "cuatrocientos": 23,
+        "huelva": 10,
+        "comun": 11
+      }
+    },
+    {
+      "fecha": "2027-01-18",
+      "trenes": [
+        "02074",
+        "02075",
+        "02124",
+        "02135",
+        "02164",
+        "02165",
+        "02175",
+        "02375",
+        "02494"
+      ],
+      "parcial": true,
+      "frecuencia": {
+        "entrada": 9,
+        "centro": 9,
+        "salida": 9,
+        "alta": 62,
+        "cuatrocientos": 25,
+        "huelva": 10,
+        "comun": 11
+      }
+    },
+    {
+      "fecha": "2027-01-19",
+      "trenes": [
+        "02074",
+        "02075",
+        "02124",
+        "02135",
+        "02164",
+        "02175",
+        "02375",
+        "02494"
+      ],
+      "parcial": true,
+      "frecuencia": {
+        "entrada": 8,
+        "centro": 8,
+        "salida": 8,
+        "alta": 62,
+        "cuatrocientos": 24,
+        "huelva": 10,
+        "comun": 11
+      }
+    },
+    {
+      "fecha": "2027-01-20",
+      "trenes": [
+        "02074",
+        "02075",
+        "02124",
+        "02135",
+        "02164",
+        "02175",
+        "02375",
+        "02494"
+      ],
+      "parcial": true,
+      "frecuencia": {
+        "entrada": 8,
+        "centro": 8,
+        "salida": 8,
+        "alta": 62,
+        "cuatrocientos": 24,
+        "huelva": 10,
+        "comun": 11
+      }
+    },
+    {
+      "fecha": "2027-01-21",
+      "trenes": [
+        "02074",
+        "02075",
+        "02124",
+        "02135",
+        "02164",
+        "02165",
+        "02175",
+        "02375",
+        "02494"
+      ],
+      "parcial": true,
+      "frecuencia": {
+        "entrada": 9,
+        "centro": 9,
+        "salida": 9,
+        "alta": 63,
+        "cuatrocientos": 25,
+        "huelva": 10,
+        "comun": 11
+      }
+    },
+    {
+      "fecha": "2027-01-22",
+      "trenes": [
+        "02074",
+        "02075",
+        "02124",
+        "02135",
+        "02164",
+        "02165",
+        "02175",
+        "02375",
+        "02494"
+      ],
+      "parcial": true,
+      "frecuencia": {
+        "entrada": 9,
+        "centro": 9,
+        "salida": 9,
+        "alta": 64,
+        "cuatrocientos": 25,
+        "huelva": 10,
+        "comun": 11
+      }
+    },
+    {
+      "fecha": "2027-01-23",
+      "trenes": [
+        "02074",
+        "02075",
+        "02124",
+        "02135",
+        "02164",
+        "02175",
+        "02375",
+        "02494"
+      ],
+      "parcial": true,
+      "frecuencia": {
+        "entrada": 8,
+        "centro": 8,
+        "salida": 8,
+        "alta": 50,
+        "cuatrocientos": 22,
+        "huelva": 10,
+        "comun": 11
+      }
+    },
+    {
+      "fecha": "2027-01-24",
+      "trenes": [
+        "02074",
+        "02075",
+        "02124",
+        "02135",
+        "02164",
+        "02165",
+        "02175",
+        "02375",
+        "02494"
+      ],
+      "parcial": true,
+      "frecuencia": {
+        "entrada": 9,
+        "centro": 9,
+        "salida": 9,
+        "alta": 56,
+        "cuatrocientos": 23,
+        "huelva": 10,
+        "comun": 11
+      }
+    }
+  ],
+  "cierres": [
+    {
+      "date": "2026-12-19",
+      "segment_id": "enlace-cambiador-majarabique:majarabique:cambiador-majarabique",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [
+        "02074",
+        "02075",
+        "02124",
+        "02135",
+        "02164",
+        "02175",
+        "02375",
+        "02494"
+      ]
+    },
+    {
+      "date": "2026-12-21",
+      "segment_id": "enlace-cambiador-majarabique:cambiador-majarabique:bif-san-jeronimo-cambiador",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [
+        "02074",
+        "02075",
+        "02124",
+        "02135",
+        "02164",
+        "02175",
+        "02375",
+        "02494"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "segment_id": "enlace-cambiador-majarabique:bif-san-jeronimo-cambiador:aguja-los-naranjos",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [
+        "02074",
+        "02075",
+        "02124",
+        "02135",
+        "02164",
+        "02165",
+        "02375",
+        "02494"
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "segment_id": "enlace-cambiador-majarabique:majarabique:cambiador-majarabique",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [
+        "02124",
+        "02135",
+        "02164",
+        "02165",
+        "02175",
+        "02375",
+        "02494"
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "segment_id": "enlace-cambiador-majarabique:bif-san-jeronimo-cambiador:aguja-los-naranjos",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [
+        "02074",
+        "02075",
+        "02124",
+        "02135",
+        "02164",
+        "02165",
+        "02375",
+        "02494"
+      ]
+    },
+    {
+      "date": "2027-01-01",
+      "segment_id": "enlace-cambiador-majarabique:cambiador-majarabique:bif-san-jeronimo-cambiador",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [
+        "02124",
+        "02135",
+        "02164",
+        "02165",
+        "02175",
+        "02375",
+        "02494"
+      ]
+    },
+    {
+      "date": "2027-01-24",
+      "segment_id": "enlace-cambiador-majarabique:majarabique:cambiador-majarabique",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [
+        "02074",
+        "02075",
+        "02124",
+        "02135",
+        "02164",
+        "02165",
+        "02175",
+        "02375",
+        "02494"
+      ]
+    }
+  ],
+  "ejemplos": [
+    {
+      "fecha": "2026-12-19",
+      "estacion": "Sevilla-Santa Justa",
+      "paradas": [
+        "02074",
+        "02075",
+        "02124",
+        "02135",
+        "02375",
+        "02494"
+      ]
+    },
+    {
+      "fecha": "2026-12-21",
+      "estacion": "Sevilla-Santa Justa",
+      "paradas": [
+        "02074",
+        "02075",
+        "02124",
+        "02135",
+        "02375",
+        "02494"
+      ]
+    },
+    {
+      "fecha": "2026-12-25",
+      "estacion": "Sevilla-Santa Justa",
+      "paradas": [
+        "02124",
+        "02135",
+        "02165",
+        "02375",
+        "02494"
+      ]
+    },
+    {
+      "fecha": "2027-01-01",
+      "estacion": "Sevilla-Santa Justa",
+      "paradas": [
+        "02124",
+        "02135",
+        "02165",
+        "02375",
+        "02494"
+      ]
+    }
+  ]
+}

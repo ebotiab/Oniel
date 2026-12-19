@@ -1,6 +1,6 @@
 # Tiempo de las entregas y alcance de la previsión
 
-## Corte del 19 de diciembre de 2026 a las 12:00 en Madrid
+## Corte del 19 de diciembre de 2026 a las 13:32 en Madrid
 
 Para el trabajo identificado, si se pueden agrupar las entregas previstas, la estimación provisional es **de 14 a 43 horas naturales**, aproximadamente del **20 al 21 de diciembre** si se mantiene la actividad seguida y se dispone de las fuentes. La confianza es baja. No hay fecha de cierre nacional. Faltan, entre otros datos, horarios reutilizables para Ouigo desde el 13/12. También siguen abiertos el contraste de los regionales autonómicos, los accesos paralelos, los horarios de frontera y la conciliación de la red métrica.
 
@@ -12,7 +12,7 @@ Para el trabajo identificado, si se pueden agrupar las entregas previstas, la es
 
 ### Hipótesis de trabajo
 
-Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se cruzan los [ejes sin correspondencia](revision-93/ejes.tsv) y las [familias de recorridos](preparacion-74/familias.tsv). Se comprueba que cada eje pendiente aparezca una sola vez. La suma incluye el proceso de revisión, asignación, preparación, pruebas, CI, despliegue y verificación. Es un intervalo de planificación. No es un intervalo estadístico ni una fecha de cierre garantizada.
+Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se cruzan los [ejes sin correspondencia](revision-94/ejes.tsv) y las [familias de recorridos](preparacion-75/familias.tsv). Se comprueba que cada eje pendiente aparezca una sola vez. La suma incluye el proceso de revisión, asignación, preparación, pruebas, CI, despliegue y verificación. Es un intervalo de planificación. No es un intervalo estadístico ni una fecha de cierre garantizada.
 
 | Trabajo pendiente | Unidades | Minutos por unidad | Base de cálculo |
 |---|---:|---:|---|
@@ -20,7 +20,7 @@ Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se 
 | Corredores con 4 a 20 tramos | 1 | 55–135 | Intervalo con repetición de CI de #389 y preparación completa de #395 |
 | Más de 20 tramos, otros gestores, fronteras, cambios de ancho o geometría pendiente | 0 | 100–270 | Desde #343 hasta dos trabajos con el tiempo total de #395 |
 | Prolongaciones de corredores con parte ya cargada | 0 | 100–270 | Comprobación de enlaces, estaciones y patrones en tramos extensos |
-| Revisiones de lo publicado, por zonas | 5 | 41–132 | Mediana de los 89 últimos intervalos de datos y tiempo de #366 sin solapar |
+| Revisiones de lo publicado, por zonas | 5 | 41–132 | Mediana de los 90 últimos intervalos de datos y tiempo de #366 sin solapar |
 | Calendarios, desvíos y reaperturas | 2 | 41–132 | #348 y #396 |
 | Contraste y carga autonómica adicional | 3 | 100–270 | #367, #375 y #376 |
 | Auditoría final y repetición del contraste | 1 | 73–132 | Prueba del conjunto y comprobación de producción |
@@ -620,3 +620,9 @@ Van 120 entregas verificadas. La mediana desde la apertura de la PR es de 26 min
 Desde las 11:06:03 hasta la [verificación en el visor](b88ab67/visor.json) a las 12:00:12 transcurrieron 1434 min 09 s. El turno de datos empezó a las 11:24:40 y duró 35 min 32 s. La [PR #611](https://github.com/ebotiab/Oniel/pull/611) se abrió a las 11:35:20 y se fusionó a las 11:46:06. El [CI](https://github.com/ebotiab/Oniel/actions/runs/50476962133) y la fusión llevaron 10 min 46 s. El despliegue y su verificación ocuparon 14 min 06 s. Se revisan también los accesos a Casetas, Grisén y Majarabique.
 
 Van 121 entregas verificadas. La mediana desde la apertura de la PR es de 26 min 26 s en 106 ciclos de servidor. Entre entregas de datos hubo 89 intervalos con una mediana de 41 min 13 s. Quedan 6 ejes sin correspondencia en 5 grupos de trabajo y 0 ampliaciones de ejes con una parte ya contrastada. Se añaden 33,950 km netos al contraste al separar la 520 de la 026 y contar una sola vez la entrada común a Badajoz desde San Nicolás. Se separan la 520 y la 026 entre La Isla y San Nicolás. Los enlaces de La Isla y Montijo permiten pasar de una a otra. Se conservan las paradas y los tramos confirmados del 17031, con el paso por Montijo aún en estudio en #607.
+
+### Majarabique
+
+Desde las 10:20:43 hasta la [verificación en el visor](9d51843/visor.json) a las 13:32:29 transcurrieron 131 min 46 s. El turno de datos empezó a las 12:00:12 y duró 92 min 17 s. La [PR #614](https://github.com/ebotiab/Oniel/pull/614) se abrió a las 12:48:09 y se fusionó a las 13:19:02. El [CI](https://github.com/ebotiab/Oniel/actions/runs/50485322414) y la fusión llevaron 30 min 53 s. El despliegue y su verificación ocuparon 13 min 27 s. Se contrastan también los accesos a Casetas, Grisén y Madrid.
+
+Van 122 entregas verificadas. La mediana desde la apertura de la PR es de 26 min 38 s en 107 ciclos de servidor. Entre entregas de datos hubo 90 intervalos con una mediana de 41 min 20 s. Quedan 5 ejes sin correspondencia en 5 grupos de trabajo y 0 ampliaciones de ejes con una parte ya contrastada. La unión gana 1,690 km del cambiador. La alta velocidad comparte otros 334 m de la 400 con Media Distancia en Los Naranjos. El enlace de Majarabique conecta las líneas 010 y 400 a través del cambiador. En Santa Justa se separan los accesos por ancho. El 02384 de Huelva conserva sus tramos confirmados y queda pendiente el paso hacia San Jerónimo en #311.

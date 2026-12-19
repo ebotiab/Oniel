@@ -1,0 +1,32 @@
+{
+  "commit": "9d51843937e2cafc69e2f81a4df09c48905ee7e0",
+  "prueba": "En el visor publicado se tomaron tres muestras seguidas tras abrir el esquema del enlace del cambiador de Majarabique. La traza del desvío de San Jerónimo a la aguja de Los Naranjos llega al km 1,692 en [-5.960719, 37.444706] y contiene dos vértices en el índice y 23 en la ficha. En cada una se comprobaron al menos 950 píxeles de la tinta oscura de la vía, distribuidos en al menos 12 franjas horizontales y 5 verticales del lienzo. Los tiempos incluyen la carga del mapa base y la captura de la pantalla en la máquina de prueba.",
+  "equipos": [
+    {
+      "vista": "movil",
+      "ruta": "/linea/enlace-cambiador-majarabique",
+      "comprobado": "2026-12-19T12:30:48.982Z",
+      "ancho": 413,
+      "alto": 839,
+      "muestras_ms": [
+        8108,
+        8717,
+        9302
+      ],
+      "errores": 0
+    },
+    {
+      "vista": "escritorio",
+      "ruta": "/linea/enlace-cambiador-majarabique",
+      "comprobado": "2026-12-19T12:31:00.693Z",
+      "ancho": 1440,
+      "alto": 900,
+      "muestras_ms": [
+        8534,
+        10700,
+        11439
+      ],
+      "errores": 0
+    }
+  ]
+}
