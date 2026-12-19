@@ -135,12 +135,22 @@
     "original_sha256": "d544f0fd83e30545e46f07d35a67199fa85350b8c1f9d1d4ec839257ac5981e6",
     "sha256": "99fe409856aecf1a71f77395c93bb148b7ad4061256e6a7dce9b337974b38039"
   },
-  "cp": {
+  "cp-20261216": {
     "autor": "Comboios de Portugal",
-    "uso": "Calendario de cuatro regionales Raiano, sin excepciones en esta edición.",
+    "uso": "Horario del Regional Raiano para los días 13 a 18 de diciembre, antes del relevo.",
     "origen": "https://publico.cp.pt/gtfs/gtfs.zip",
-    "consulta": "2026-12-17T04:09:00+01:00",
-    "sha256": "d1e392beff7644224862a3cc7049b12b7c4b4099fdea793061b8cc155744cb92",
+    "consulta": "2026-12-16",
+    "sha256": "51a83140e2e037d621a1b8320a6c7c86982bbb76a80aaf4edf15c81a770ab560",
+    "selección": "1048fe2ed91bdbf03d72cf1b991f4737c54b8bf937726c90dcd9d944835ea9b3",
+    "licencia": "Sem licença - Sem contrato, según el catálogo portugués. Solo se anotan los hechos del servicio transfronterizo."
+  },
+  "cp": {
+    "selección": "ba13af42909adf89f7043842d9b0005edf553b7a1af78e4b7c9af8c3948552f1",
+    "autor": "Comboios de Portugal",
+    "uso": "Calendarios de los cuatro regionales Raiano. El 481 y el 482 incluyen un paso por la frontera y carecen de fecha el 25 de diciembre de 2026. El cuadro general de CP no detalla esa excepción.",
+    "origen": "https://publico.cp.pt/gtfs/gtfs.zip",
+    "consulta": "2026-12-19T04:10:06+01:00",
+    "sha256": "2c24f8bc4c6098898e881a15877cfb911e9925e05372a3a306756a27e502bdaf",
     "licencia": "Sem licença - Sem contrato, según el catálogo portugués. Solo se anotan los hechos del servicio transfronterizo.",
     "ficha": "https://nap-portugal.imt-ip.pt/nap/multimodalsupplydetail/176"
   },
@@ -148,7 +158,7 @@
     "autor": "Comboios de Portugal",
     "uso": "Linha do Leste, vigente desde el 13/12/2026. Acredita la estación española.",
     "origen": "https://www.cp.pt/info/documents/d/cp/comboios-regionais-linha-leste-badajoz?download=true",
-    "consulta": "2026-12-17T04:09:52+01:00",
+    "consulta": "2026-12-19T04:11:29+01:00",
     "sha256": "9cd9c07d594740d1acd42118509090dfc15e25d604830086d889eacbd01e68cf",
     "licencia": "Solo consulta. No se redistribuye el documento."
   },

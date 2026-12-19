@@ -13,7 +13,16 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from horarios import ROOT
-from raiano import ELVAS, ENTRONCAMENTO, TOWARDS_ENTRONCAMENTO, facts, verify
+from raiano import (
+    BORDER,
+    ELVAS,
+    ENTRONCAMENTO,
+    FROM_BORDER,
+    ROUTES,
+    TOWARDS_ENTRONCAMENTO,
+    facts,
+    verify,
+)
 from recortar import rows
 
 
@@ -25,9 +34,10 @@ def local_time(day, stamp):
 def build(archive, entries):
     """Se conservan también el extremo comercial y Elvas. El límite no es una parada."""
     with zipfile.ZipFile(archive) as z:
-        locations = {ELVAS, ENTRONCAMENTO}
+        locations = {ELVAS, ENTRONCAMENTO, BORDER}
         foreign = {s["stop_id"]: s for s in rows(z, "stops") if s["stop_id"] in locations}
-        trips = {r["trip_short_name"]: r for r in rows(z, "trips") if "71_37606" in r["route_id"]}
+        trips = [r for r in rows(z, "trips") if r["route_id"] in ROUTES]
+        periods = {r["service_id"]: r for r in rows(z, "calendar")}
         hours = {
             (row["trip_id"], row["stop_id"]): row
             for row in rows(z, "stop_times")
@@ -43,7 +53,11 @@ def build(archive, entries):
             ["37606", "Badajoz", "38.890737", "-6.9816669", "Europe/Madrid"],
             *[
                 [s, name, foreign[s]["stop_lat"], foreign[s]["stop_lon"], "Europe/Lisbon"]
-                for s, name in [(ELVAS, "Elvas"), (ENTRONCAMENTO, "Entroncamento")]
+                for s, name in [
+                    (ELVAS, "Elvas"),
+                    (ENTRONCAMENTO, "Entroncamento"),
+                    (BORDER, "Elvas - Fronteira"),
+                ]
             ],
         ],
         "routes": [
@@ -77,18 +91,26 @@ def build(archive, entries):
             ]
         ],
     }
-    for event in entries:
-        train = trips[event["tren"]]
+    events = {e["tren"]: e for e in entries}
+    for train in sorted(trips, key=lambda t: (t["trip_short_name"], t["trip_id"])):
+        event = events[train["trip_short_name"]]
         key = train["trip_id"]
-        first, last = (date.fromisoformat(event[f]) for f in ("primero", "último"))
-        back = train["route_id"] == TOWARDS_ENTRONCAMENTO
+        # Conservar los dos períodos de 481 y 482, sin rellenar la fecha intermedia.
+        period = periods[train["service_id"]]
+        first, last = (date.fromisoformat(period[f]) for f in ("start_date", "end_date"))
+        back = train["route_id"] in {TOWARDS_ENTRONCAMENTO, FROM_BORDER}
+        # La tabla de la Linha do Leste completa el extremo español también en el 481.
+        destination = "Entroncamento" if back else "Badajoz"
         result["calendar"].append(
             [train["service_id"], *["1"] * 7, first.strftime("%Y%m%d"), last.strftime("%Y%m%d")]
         )
         result["trips"].append(
-            ["raiano", train["service_id"], key, train["trip_short_name"], train["trip_headsign"]]
+            ["raiano", train["service_id"], key, train["trip_short_name"], destination]
         )
-        codes = [ENTRONCAMENTO, ELVAS, "37606"]
+        codes = [ENTRONCAMENTO, ELVAS]
+        if event["paso_frontera_pt"]:
+            codes.append(BORDER)
+        codes.append("37606")
         if back:
             codes.reverse()
         for seq, code in enumerate(codes, 1):
@@ -99,6 +121,9 @@ def build(archive, entries):
                 arr = local_time(first, call["arrival_time"])
                 dep = local_time(first, call["departure_time"])
                 boarding, drop = call["pickup_type"], call["drop_off_type"]
+                if code == BORDER:
+                    # El cuadro de viajeros de CP no ofrece subida ni bajada en la frontera.
+                    boarding, drop = "1", "1"
             else:
                 arr = dep = event["badajoz_es"]
                 boarding, drop = ("0", "1") if back else ("1", "0")

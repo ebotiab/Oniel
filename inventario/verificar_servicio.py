@@ -116,6 +116,9 @@ def verify_trip(obj, item):
         if code in FRENCH_STATIONS or code in {"94_57497", "94_34009"}:
             if real.get("node_id") is not None:
                 return f"estación extranjera en el mapa {i}"
+        elif code == "94_57604":
+            if board or alight or real.get("node_id") != "frontera-badajoz-elvas":
+                return f"paso por la frontera de Elvas {i}"
         elif (board or alight) and real.get("node_id") is None:
             return f"nodo ausente en parada {i}"
     return "coincide"

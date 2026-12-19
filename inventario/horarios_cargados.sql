@@ -11,7 +11,7 @@ WITH pasos AS NOT MATERIALIZED (
     FROM later_segment_passes
 \endif
 ), ediciones AS (
-    -- El inventario arranca con Renfe y SNCF del 16. Los relevos
+    -- El inventario arranca con Renfe, SNCF y CP del 16. Los relevos
     -- conservan la parte anterior de su calendario. Para cada día se aplica
     -- el mismo orden de prioridad de la API, también en intervalos anidados.
     SELECT id, operator_id, source_id, sha256, retrieved_on, valid_from, valid_to,
@@ -22,7 +22,7 @@ WITH pasos AS NOT MATERIALIZED (
 ), dias AS (
     SELECT sd.*
     FROM service_dates sd JOIN ediciones d ON sd.dataset_id = d.id
-    WHERE (d.prioridad = 1 OR (d.source_id IN ('renfe-gtfs-av-ld-md', 'sncf-horarios-abiertos') AND d.retrieved_on >= DATE '2026-12-16'))
+    WHERE (d.prioridad = 1 OR (d.source_id IN ('renfe-gtfs-av-ld-md', 'sncf-horarios-abiertos', 'cp-raiano') AND d.retrieved_on >= DATE '2026-12-16'))
       AND sd.service_date BETWEEN d.valid_from AND d.valid_to
       AND NOT EXISTS (
           SELECT FROM ediciones e WHERE e.source_id = d.source_id AND e.prioridad < d.prioridad

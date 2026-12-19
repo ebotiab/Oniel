@@ -221,6 +221,19 @@ def declared(coverage):
                 if edition_date >= renfe["retrieved_on"]:
                     raise ValueError(f"Fecha de relevo incorrecta en {label}")
                 result[f"renfe-gtfs-av-ld-md-{edition_date}"] = record["sha256"]
+    cp = editions.get("cp-raiano")
+    if cp and cp["retrieved_on"] > "2026-12-16":
+        # El GTFS portugués no trae Badajoz. Las huellas identifican los extractos
+        # hechos con el cuadro español. No confundirlos con el ZIP de partida.
+        refs = json.loads((ROOT / "fuentes.json").read_text())
+        if (
+            cp["retrieved_on"] != "2026-12-19"
+            or cp["valid_from"] != "2026-12-19"
+            or cp["id"] != "cp-raiano-2026-12-19"
+            or cp["sha256"] != refs["cp"]["selección"]
+        ):
+            raise ValueError("Revisar el relevo de CP en Badajoz")
+        result["cp-raiano-2026-12-16"] = refs["cp-20261216"]["selección"]
     sncf = editions.get("sncf-horarios-abiertos")
     if sncf and sncf["retrieved_on"] > "2026-12-16":
         # Los dos recortes de cada original de SNCF son independientes.
@@ -258,7 +271,7 @@ def load_services(path, latest):
     source_days = {}
     editions = {}
     issues = Counter()
-    shared = {"renfe-gtfs-av-ld-md": "renfe", "sncf-horarios-abiertos": "sncf"}
+    shared = {"renfe-gtfs-av-ld-md": "renfe", "sncf-horarios-abiertos": "sncf", "cp-raiano": "cp"}
     windows = {}
     for family in shared:
         days = sorted(e.removeprefix(family + "-") for e in latest if e.startswith(family + "-"))

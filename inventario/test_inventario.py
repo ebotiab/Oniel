@@ -232,6 +232,12 @@ class Calendario(unittest.TestCase):
             {p.sequence for p in recipes.values()}, {("37606", "37610"), ("37610", "37606")}
         )
         self.assertEqual(audit["cp"]["días_con_servicio"], 364)
+        self.assertEqual(audit["cp"]["viajes_leídos"], 6)
+        self.assertEqual(audit["cp"]["trenes_día"], 1454)
+        self.assertEqual(
+            {n for p in recipes.values() for n in p.notices},
+            {f"Sin confirmar el {x} del 25/12 en el cuadro general de CP" for x in ("481", "482")},
+        )
         self.assertEqual(sum(len(p.trains) for p in recipes.values()), 4)
 
 

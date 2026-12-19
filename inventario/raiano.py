@@ -19,10 +19,14 @@ from recortar import rows
 LISBON = ZoneInfo("Europe/Lisbon")
 MADRID = ZoneInfo("Europe/Madrid")
 ELVAS = "94_57497"
+BORDER = "94_57604"
 ENTRONCAMENTO = "94_34009"
 BADAJOZ = "71_37606"
 TOWARDS_BADAJOZ = "24-94_34009-71_37606"
 TOWARDS_ENTRONCAMENTO = "24-71_37606-94_34009"
+TO_BORDER = "24-94_34009-94_57604"
+FROM_BORDER = "24-94_57604-94_34009"
+ROUTES = {TOWARDS_BADAJOZ, TOWARDS_ENTRONCAMENTO, TO_BORDER, FROM_BORDER}
 
 
 def facts(base=ROOT):
@@ -45,6 +49,11 @@ def expected(entries):
         if last < first or item["tren"] in result:
             raise ValueError("Intervalo incorrecto o número repetido")
         days = {first + timedelta(days=d) for d in range((last - first).days + 1)}
+        if item["falta_en_gtfs"]:
+            missing = date.fromisoformat(item["falta_en_gtfs"])
+            if missing not in days or len(days) == 1:
+                raise ValueError("Excepción fuera del calendario")
+            days.remove(missing)
         values = {
             (madrid(d, item["llegada_elvas_pt"]), madrid(d, item["salida_elvas_pt"])) for d in days
         }
@@ -63,6 +72,9 @@ def expected(entries):
             raise ValueError("Sentido desconocido")
         if arrival > departure or calls[1][1] <= calls[0][2]:
             raise ValueError("Horas incompatibles entre España y Portugal")
+        passage = item["paso_frontera_pt"]
+        if passage and not all(calls[0][2] < madrid(d, passage) < calls[1][1] for d in days):
+            raise ValueError("Paso por la frontera fuera del trayecto")
         result[item["tren"]] = (days, calls)
     return result
 
@@ -73,27 +85,39 @@ def feed_check(archive, entries, wanted):
         if {a["agency_timezone"] for a in agencies} != {"Europe/Lisbon"}:
             raise ValueError("Ha cambiado el huso del GTFS de CP")
         calendars_cp = calendars(rows(z, "calendar"), rows(z, "calendar_dates"))
-        routes = {x["route_id"]: x for x in rows(z, "routes") if BADAJOZ in x["route_id"]}
-        if set(routes) != {TOWARDS_BADAJOZ, TOWARDS_ENTRONCAMENTO} or any(
+        routes = {
+            x["route_id"]: x
+            for x in rows(z, "routes")
+            if BADAJOZ in x["route_id"] or BORDER in x["route_id"]
+        }
+        if set(routes) != ROUTES or any(
             (r["route_short_name"], r["route_type"]) != ("R", "2") for r in routes.values()
         ):
             raise ValueError("Han cambiado las rutas de Badajoz")
         trains = [t for t in rows(z, "trips") if t["route_id"] in routes]
-        numbers = {t["trip_short_name"]: t for t in trains}
-        if numbers.keys() != wanted.keys() or len(trains) != len(wanted):
+        facts_by_number = {f["tren"]: f for f in entries}
+        if {t["trip_short_name"] for t in trains} != wanted.keys() or len(
+            {t["trip_id"] for t in trains}
+        ) != len(trains):
             raise ValueError("Comprobar los números del Regional Raiano")
         stops = {t["trip_id"]: [] for t in trains}
         for stop in rows(z, "stop_times"):
             if stop["trip_id"] in stops:
                 stops[stop["trip_id"]].append(stop)
-        for info in entries:
-            number = info["tren"]
-            train = numbers[number]
+        seen = {n: set() for n in wanted}
+        for train in trains:
+            number = train["trip_short_name"]
+            info = facts_by_number[number]
             reverse = info["sentido"] == "a Elvas"
-            if train["route_id"] != (TOWARDS_ENTRONCAMENTO if reverse else TOWARDS_BADAJOZ):
+            route = TOWARDS_ENTRONCAMENTO if reverse else TOWARDS_BADAJOZ
+            if info["paso_frontera_pt"]:
+                route = FROM_BORDER if reverse else TO_BORDER
+            if train["route_id"] != route:
                 raise ValueError(f"Revisar sentido de {number}")
-            if calendars_cp[train["service_id"]] != wanted[number][0]:
-                raise ValueError(f"Revisar las fechas del {number}")
+            dates = calendars_cp[train["service_id"]]
+            if not dates or seen[number] & dates:
+                raise ValueError(f"Calendario vacío o solapado del {number}")
+            seen[number].update(dates)
             calls = sorted(stops[train["trip_id"]], key=lambda c: int(c["stop_sequence"]))
             if BADAJOZ in {c["stop_id"] for c in calls}:
                 raise ValueError("El GTFS ya incluye Badajoz. Comparar su hora")
@@ -105,6 +129,14 @@ def feed_check(archive, entries, wanted):
                 for field in ["arrival_time", "departure_time"]
             ):
                 raise ValueError("Varios husos en Entroncamento")
+            if info["paso_frontera_pt"]:
+                point = calls.pop(0 if reverse else -1)
+                if point["stop_id"] != BORDER or not all(
+                    point[k] == info["paso_frontera_pt"] for k in ("arrival_time", "departure_time")
+                ):
+                    raise ValueError(f"Revisar paso de frontera del {number}")
+            if BORDER in {c["stop_id"] for c in calls}:
+                raise ValueError(f"Revisar orden de paso del {number}")
             call = calls[0 if reverse else -1]
             if (call["stop_id"], call["arrival_time"], call["departure_time"]) != (
                 ELVAS,
@@ -112,6 +144,9 @@ def feed_check(archive, entries, wanted):
                 info["salida_elvas_pt"],
             ) or any(call[k] == "1" for k in ("pickup_type", "drop_off_type")):
                 raise ValueError(f"Revisar parada de Elvas de {number}")
+        for number, dates in seen.items():
+            if dates != wanted[number][0]:
+                raise ValueError(f"Revisar las fechas del {number}")
 
 
 def check_board(pdf, entries):

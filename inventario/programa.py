@@ -497,7 +497,7 @@ def patterns(downloads: Path | None = None):
 def add_raiano(catalogue, audit):
     """Cuatro trenes de CP. Hechos del cuadro oficial y del calendario, sin redistribuir horarios.
 
-    El fichero de CP indica la terminal en la ruta y omite la parada española. La
+    CP identifica la frontera o Badajoz en la ruta y omite la parada española. La
     salida y llegada se comprueban en el cuadro de la Linha do Leste del 13/12.
     """
     trains = raiano_expected(raiano_facts())
@@ -508,13 +508,16 @@ def add_raiano(catalogue, audit):
         p = catalogue.setdefault(key, Pattern("cp", "MD", seq))
         p.sources.update(("cp", "cp-cuadro"))
         p.labels.add("Regional Raiano")
+        if date(2026, 12, 25) not in days:
+            p.notices.add(f"Sin confirmar el {number} del 25/12 en el cuadro general de CP")
         p.days["cp"].update(days)
         p.trains[number].update(days)
         p.schedules["cp", number, time_fingerprint(calls)].update(days)
         all_dates.update(days)
     audit["cp"] = dict(
-        viajes_leídos=len(trains),
+        viajes_leídos=sum(len(dates_as_ranges(d).split()) for d, _ in trains.values()),
         variantes_agrupadas=len(trains),
+        trenes_día=sum(len(d) for d, _ in trains.values()),
         números=len(trains),
         días_con_servicio=len(all_dates),
         inicio=min(all_dates).isoformat(),

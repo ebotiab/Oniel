@@ -197,7 +197,11 @@ class Contraste(unittest.TestCase):
             read([row, row])
 
     def test_un_viaje_puede_repetirse_si_las_ediciones_se_relevan(self):
-        for key, operator in [("renfe-gtfs-av-ld-md", "renfe"), ("sncf-horarios-abiertos", "sncf")]:
+        for key, operator in [
+            ("renfe-gtfs-av-ld-md", "renfe"),
+            ("sncf-horarios-abiertos", "sncf"),
+            ("cp-raiano", "cp"),
+        ]:
             with self.subTest(key=key):
                 self.check_daily(key, operator)
 
@@ -295,6 +299,27 @@ class Contraste(unittest.TestCase):
         with self.assertRaises(ValueError):
             validate_coverage(expected, {"datasets": [published, published]})
 
+    def test_relevo_del_raiano_no_suplanta_la_seleccion_del_dia_16(self):
+        item = {
+            "id": "cp-raiano-2026-12-19",
+            "source_id": "cp-raiano",
+            "retrieved_on": "2026-12-19",
+            "valid_from": "2026-12-19",
+            "sha256": "ba13af42909adf89f7043842d9b0005edf553b7a1af78e4b7c9af8c3948552f1",
+        }
+        known = declared({"datasets": [item]})
+        self.assertEqual(
+            known["cp-raiano-2026-12-16"],
+            "1048fe2ed91bdbf03d72cf1b991f4737c54b8bf937726c90dcd9d944835ea9b3",
+        )
+        for patch_data in (
+            {"sha256": "otra"},
+            {"valid_from": "2026-12-13"},
+            {"retrieved_on": "2026-12-20"},
+        ):
+            with self.assertRaisesRegex(ValueError, "Revisar el relevo de CP"):
+                declared({"datasets": [item | patch_data]})
+
     def test_un_operador_caducado_no_se_pierde(self):
         d = {"id": "edición", "source_id": "origen", "retrieved_on": "2026-12-01", "sha256": "hash"}
         cov = {"datasets": [], "unavailable_datasets": [d]}
@@ -350,6 +375,37 @@ class Contraste(unittest.TestCase):
         self.assertIn("límites", verify_trip(detail | {"valid_to": "2026-12-18"}, previous))
         detail["stops"][0]["drop_off_type"] = 0
         self.assertIn("permisos", verify_trip(detail, s))
+
+    def test_paso_de_elvas_con_hora_y_sin_parada(self):
+        item = source() | {
+            "operador": "cp",
+            "número": "481",
+            "paradas": [("94_57604", 46200, 46200, False, False)],
+        }
+        point = {
+            "stop_id": "94_57604",
+            "node_id": "frontera-badajoz-elvas",
+            "arrival": "12:50",
+            "departure": "12:50",
+            "pickup_type": 1,
+            "drop_off_type": 1,
+        }
+        detail = {
+            "operator_id": "cp",
+            "id": "ejemplo",
+            "train_number": "481",
+            "product": "Regional",
+            "resolution": "completa",
+            "valid_from": "2026-12-18",
+            "valid_to": "2026-12-20",
+            "stops": [point],
+        }
+        self.assertEqual(verify_trip(detail, item), "coincide")
+        point["node_id"] = None
+        self.assertIn("frontera de Elvas", verify_trip(detail, item))
+        point["node_id"] = "frontera-badajoz-elvas"
+        point["pickup_type"] = 0
+        self.assertIn("permisos", verify_trip(detail, item))
 
     def test_consulta_ajena_al_visor_no_se_envia(self):
         with patch("verificar_servicio.subprocess.run") as send:
