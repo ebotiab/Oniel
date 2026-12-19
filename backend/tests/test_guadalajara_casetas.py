@@ -14,6 +14,13 @@ from oniel.network.spec import load_feeds, load_network_spec
 def test_la_linea_del_jalon_se_une_a_la_del_ebro_en_casetas() -> None:
     linea = load_network_spec(DATA_DIR / "curated/guadalajara-casetas.json")
     red = build_network(linea, DATA_DIR)
+    tunel = red.segments[8]
+    assert tunel.source_id == "osm-relation-9188086"
+    assert tunel.other_geometry_source_ids == ["adif-tramos-v68"]
+    # Una cuerda recta entre puntos de OSM se separaba 81 m del eje.
+    # En el interior de la curva se conserva el punto de la 200 de Adif.
+    assert (-2.5141478, 41.1270263) in tunel.coords
+    assert 268.330 < red.segments[-1].km_to < 268.332
     assert len(red.segments) == 35
     assert len(linea.stop_mappings) == 34
     assert {"70200", "70302", "70600", "70706", "70800"} <= linea.stop_mappings.keys()

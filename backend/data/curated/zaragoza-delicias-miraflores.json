@@ -21,11 +21,12 @@
       "parts": [
         {
           "adif_sections": [
+            "022000260",
             "022000270"
           ],
           "from": [
-            -0.9107285,
-            41.6587764
+            -0.911223,
+            41.658909
           ],
           "source_id": "adif-tramos-v68",
           "to": [
@@ -61,8 +62,7 @@
         "lon": -0.9113881,
         "lat": 41.6585732
       },
-      "shared": true,
-      "anchor_geometry": true
+      "shared": true
     },
     {
       "id": "zaragoza-portillo",
