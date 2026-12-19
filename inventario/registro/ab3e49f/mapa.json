@@ -1,0 +1,32 @@
+{
+  "commit": "ab3e49fd739dfe151446655b7e4fed6b4c6c3603",
+  "prueba": "En el visor publicado se tomaron tres muestras seguidas tras abrir el esquema de Badajoz a la frontera. La traza llega al km 5,326 en [-7.030151, 38.920244] y contiene dos vértices en el índice y 25 en la ficha. En cada una se comprobaron al menos 950 píxeles de la tinta oscura de la vía, distribuidos en al menos 12 franjas horizontales y 5 verticales del lienzo. En la primera comprobación móvil (412 × 839) se leyeron los dos extremos. La vía ocupaba 10 franjas de altura y se repitió la medición a 440 × 690 para comprobar también la extensión vertical. Los tiempos incluyen la carga del mapa base y la captura de la pantalla en la máquina de prueba.",
+  "equipos": [
+    {
+      "vista": "movil",
+      "ruta": "/linea/badajoz-elvas",
+      "comprobado": "2026-12-19T07:08:50.298Z",
+      "ancho": 440,
+      "alto": 690,
+      "muestras_ms": [
+        9229,
+        9901,
+        10553
+      ],
+      "errores": 0
+    },
+    {
+      "vista": "escritorio",
+      "ruta": "/linea/badajoz-elvas",
+      "comprobado": "2026-12-19T07:08:59.822Z",
+      "ancho": 1440,
+      "alto": 900,
+      "muestras_ms": [
+        7631,
+        8285,
+        9196
+      ],
+      "errores": 0
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "commit": "ab3e49fd739dfe151446655b7e4fed6b4c6c3603",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-19T08:06:49+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-19T07:07:13.018Z",
+    "fin": "2026-12-19T07:07:59.046Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1231,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/badajoz-elvas",
+        "identificador": "esquema",
+        "t": 3327,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/badajoz-elvas:badajoz:frontera-badajoz-elvas",
+        "identificador": "detalle-tramo",
+        "t": 4337,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/badajoz-elvas:badajoz:frontera-badajoz-elvas/cierre/2026-12-24/11:00-21:00",
+        "identificador": "sim-resultado",
+        "t": 6535,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/badajoz-elvas:badajoz:frontera-badajoz-elvas/cierre/2026-12-25/11:00-21:00",
+        "identificador": "sim-resultado",
+        "t": 5338,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/badajoz-elvas:badajoz:frontera-badajoz-elvas/cierre/2026-12-26/11:00-21:00",
+        "identificador": "sim-resultado",
+        "t": 9573,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-21",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 2
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 32
+  },
+  "movil": {
+    "inicio": "2026-12-19T07:07:59.220Z",
+    "fin": "2026-12-19T07:08:51.030Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1282,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/badajoz-elvas",
+        "identificador": "esquema",
+        "t": 3738,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/badajoz-elvas:badajoz:frontera-badajoz-elvas",
+        "identificador": "detalle-tramo",
+        "t": 4193,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/badajoz-elvas:badajoz:frontera-badajoz-elvas/cierre/2026-12-24/11:00-21:00",
+        "identificador": "sim-resultado",
+        "t": 7476,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/badajoz-elvas:badajoz:frontera-badajoz-elvas/cierre/2026-12-25/11:00-21:00",
+        "identificador": "sim-resultado",
+        "t": 5135,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/badajoz-elvas:badajoz:frontera-badajoz-elvas/cierre/2026-12-26/11:00-21:00",
+        "identificador": "sim-resultado",
+        "t": 6263,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-21",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {},
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 33
+  }
+}
