@@ -722,6 +722,16 @@ class ConfirmedDeparture(BaseModel):
         return self
 
 
+class RegionalSeat(BaseModel):
+    """Una oferta de Media Distancia en plazas de otro tren, sin unir los permisos."""
+
+    model_config = ConfigDict(extra="forbid")
+    regional_number: str = Field(min_length=1)
+    train_number: str = Field(min_length=1)
+    product: str = Field(min_length=1)
+    stops: tuple[str, ...] = Field(min_length=2)
+
+
 class TripChange(BaseModel):
     """Excepción documentada para viajes concretos de una edición del GTFS."""
 
@@ -747,6 +757,7 @@ class TripChange(BaseModel):
     additional_call: AdditionalCall | None = None
     confirmed_departure: ConfirmedDeparture | None = None
     regional_offer: RegionalOffer | None = None
+    regional_seat: RegionalSeat | None = None
     # Se puede acotar a parte de los días del viaje, incluidos ambos extremos.
     period: tuple[dt.date, dt.date] | None = None
     # Otras ofertas de conexión pueden repetir el mismo tren. Se comprueba
@@ -764,6 +775,7 @@ class TripChange(BaseModel):
             self.additional_call,
             self.confirmed_departure,
             self.regional_offer,
+            self.regional_seat,
         )
         if sum(x is not None for x in actions) != 1:
             raise ValueError("cada cambio debe indicar un único tipo de excepción")
@@ -789,6 +801,15 @@ class TripChange(BaseModel):
                 raise ValueError("revisar los viajes de referencia y el calendario regional")
         elif not self.trip_ids:
             raise ValueError("falta el viaje al que se aplica el cambio")
+        if self.regional_seat:
+            seat = self.regional_seat
+            if (
+                self.period
+                or len(self.trip_ids) != len(set(self.trip_ids))
+                or seat.regional_number == seat.train_number
+                or not all(seat.stops)
+            ):
+                raise ValueError("Revisar el tren y la oferta regional de cada variante")
         if self.confirmed_departure and not self.period:
             raise ValueError("la salida confirmada necesita su vigencia")
         if self.additional_call and not self.period:
