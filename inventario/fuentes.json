@@ -4195,5 +4195,27 @@
     "origen": "https://www.adif.es/w/modificacion-servicio-murcia-almeria?redirect=%2Fviajeros%2Favisos%3Ftrk%3Darticle-ssr-frontend-pulse_little-text-block",
     "consulta": "2026-12-19",
     "licencia": "Solo consulta. No se redistribuye el original."
+  },
+  "adif-av-callosa-2024": {
+    "autor": "Adif Alta Velocidad",
+    "uso": "El informe indica doble vía hasta Callosa de Segura y vía única en ancho estándar desde allí hasta el acceso a Murcia. En ese acceso distingue una vía de ancho mixto y otra de ancho estándar. Vías de la línea 046 y de la 354. Consulta del texto de Adif Alta Velocidad. La descarga directa del PDF respondió con 503.",
+    "origen": "https://www.adifaltavelocidad.es/documents/34745/2309194/Informe%2Banual%2Bbonos%2Bverdes%2B2024%2BESP.pdf/e9e856ad-5bc8-3c6c-5af6-7ca14e148cc1?download=true&t=1749548914106&version=1.0#page=15",
+    "consulta": "2026-12-19",
+    "licencia": "Solo consulta. No se redistribuye el documento."
+  },
+  "renfe-osp-alicante-murcia-2026-11-11": {
+    "autor": "Renfe",
+    "uso": "El cuadro de servicios recoge el 14123 entre València y Murcia y los 14202, 35604 y 35623 entre València y Cartagena. Identificación de los cuatro regionales en el cuadro de noviembre. El calendario de diciembre y enero procede del GTFS de Renfe.",
+    "origen": "https://grupo.renfe.com/content/dam/grupo-renfe/sala-de-prensa/sala-de-prensa/general/pdf-y-otros/Trenes%20Servicio%20P%C3%BAblico%2011%20noviembre%202026.pdf#page=17",
+    "consulta": "2026-12-19",
+    "licencia": "Solo consulta. No se redistribuye el documento.",
+    "sha256": "57da4060c48aae120c094cce4b9a8caebab23e157ddf953e6ec76a4a094b1541"
+  },
+  "boe-variante-torrellano-2026": {
+    "autor": "BOE",
+    "uso": "El estudio de alternativas describe la inversión de marcha en Sant Gabriel. Ninguna variante del estudio se incorpora al trazado en servicio. Recorrido actual por la costa de Alicante y cambio de sentido en Sant Gabriel.",
+    "origen": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-13275",
+    "consulta": "2026-12-19",
+    "licencia": "Solo consulta. No se redistribuye el documento."
   }
 }
