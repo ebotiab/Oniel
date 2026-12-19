@@ -17,6 +17,7 @@ from oniel.gtfs.reader import GtfsFeed, read_feed
 from oniel.gtfs.regional import RegionalFiles
 from oniel.gtfs.trips import (
     LoadedLine,
+    TripsByStop,
     bypasses_of,
     calls_for_trip,
     calls_on_line,
@@ -703,12 +704,15 @@ def validate_feed(
         regional_files=regional_files,
         active_from=active_from,
     )
+    # El índice pertenece a esta edición. Para una sola línea basta un barrido.
+    index = TripsByStop(feed) if len(selected) > 1 else None
     reports = [
         _validate_line(
             line,
             [other.loaded for other in context if other.path != line.path],
             feed_path,
             feed,
+            index=index,
             require_rules=require_rules,
         )
         for line in selected
@@ -722,6 +726,7 @@ def _validate_line(
     feed_path: Path,
     feed: GtfsFeed,
     *,
+    index: TripsByStop | None,
     require_rules: bool,
 ) -> dict[str, Any]:
     spec = line.spec
@@ -842,7 +847,9 @@ def _validate_line(
     unmapped: Counter[str] = Counter()
     products: Counter[str] = Counter()
     rules: Counter[str] = Counter({r.id: 0 for r in spec.route_overrides})
-    for trip in select_trips_for_spec(feed, resolved.spec):
+    # El baipás se resuelve con los candidatos y las reglas de su línea principal.
+    candidates = index.candidates(resolved.spec) if index is not None else feed
+    for trip in select_trips_for_spec(candidates, resolved.spec):
         route = route_for_trip(resolved.spec, trip)
         calls = calls_for_trip(
             trip, feed, resolved.spec, nodes=resolved.nodes, others=beside, route=route
