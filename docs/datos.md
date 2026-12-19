@@ -1635,6 +1635,21 @@ El comparador permite pasar directamente de la línea de Madrid a la de Cáceres
 
 En Cáceres se puede seguir hacia Valencia de Alcántara y en Mérida hacia Zafra y Los Rosales. Desde Mérida se dibuja a trazos el camino que falta a Ciudad Real por Cabeza del Buey y Puertollano.
 
+**Un Intercity con dos números entre Cáceres y Badajoz.** Para ir de Cáceres a Badajoz el 21 de diciembre de 2026 se puede comprar un billete del 00190 o del Regional 37390. Ambos dan derecho a viajar en el mismo tren. Para un corte de vía cuenta una vez. Los dos billetes siguen en las estaciones con sus propios permisos de subida y bajada.
+
+La [tabla 59 del Ministerio](https://cdn.transportes.gob.es/portal-web-drupal/ferroviario/memoria_v-04_comun-2024-09-26.pdf#page=113) recoge esta forma de venta. Para determinar qué trenes la ofrecen ahora se cruzaron los calendarios del [horario de Renfe del 19 de diciembre](https://ssl.renfe.com/gtransit/Fichero_AV_LD/google_transit.zip), la secuencia completa de paradas y las horas en el recorrido común. En los 37 días del 19 de diciembre al 24 de enero aparecen 188 coincidencias. En la entrada a Badajoz por San Nicolás se cuentan 549 pasos de tren para 737 ofertas.
+
+| Regional | Intercity | Sentido | Paradas intermedias del billete regional | Días |
+|---|---|---|---|---:|
+| 37390 | 00190 | A Badajoz | Mérida y Montijo | 29 |
+| 37391 | 00291 | A Cáceres | Ninguna | 22 |
+| 37392 | 00192 | A Badajoz | Mérida | 37 |
+| 37393 | 00293 | A Cáceres | Mérida | 22 |
+| 37394 | 00194 | A Badajoz | Ninguna | 28 |
+| 37395 | 00295 | A Cáceres | Montijo y Mérida | 28 |
+| 37397 | 00297 | A Cáceres | Ninguna | 7 |
+| 37399 | 00299 | A Cáceres | Mérida | 15 |
+
 **La vía paralela entre La Garrovilla y la bifurcación San Nicolás.** En ese trecho la vía nueva de la línea 026 corre junto a la vía antigua de la línea 520, sin electrificar, en la que están los apeaderos. Oniel las enseña como una sola línea: Garrovilla-Las Vegas, Montijo, Montijo-El Molino y Guadiana son nodos de la línea de alta velocidad, y los trenes que paran en ellos cuentan en sus tramos. La descripción de la línea lo dice. No se distingue qué tren va por cada vía.
 
 **La entrada a Navalmoral de la Mata.** OSM dibuja los trenes por 3,5 km de la plataforma nueva, en obras, y la vía antigua como fuera de uso. No se encontró ninguna nota oficial que diga que los trenes circulan ya por la plataforma nueva: la de Adif Alta Velocidad del 24 de febrero de 2022 lo anuncia como parte del plan de obra, sin fecha, y la del 1 de julio de 2025 solo habla de la estación provisional. El trazado sigue a OSM, y la nota de su fuente lo dice.

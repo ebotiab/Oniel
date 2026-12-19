@@ -15221,6 +15221,162 @@
               "15211"
             ]
           }
+        },
+        {
+          "source_id": "transportes-revision-osp-2024",
+          "trip_ids": [
+            "3739012026-12-18",
+            "3739012026-12-26",
+            "3739012027-01-02",
+            "3739012027-01-06",
+            "3739012027-01-07",
+            "3739022026-12-18",
+            "3739022027-01-01",
+            "3739022027-01-07"
+          ],
+          "regional_seat": {
+            "regional_number": "37390",
+            "train_number": "00190",
+            "product": "Intercity",
+            "stops": [
+              "35400",
+              "37500",
+              "37603",
+              "37606"
+            ]
+          }
+        },
+        {
+          "source_id": "transportes-revision-osp-2024",
+          "trip_ids": [
+            "3739112026-12-18",
+            "3739112026-12-26",
+            "3739112027-01-02",
+            "3739112027-01-07"
+          ],
+          "regional_seat": {
+            "regional_number": "37391",
+            "train_number": "00291",
+            "product": "Intercity",
+            "stops": [
+              "37606",
+              "35400"
+            ]
+          }
+        },
+        {
+          "source_id": "transportes-revision-osp-2024",
+          "trip_ids": [
+            "3739212026-12-18",
+            "3739212027-01-01"
+          ],
+          "regional_seat": {
+            "regional_number": "37392",
+            "train_number": "00192",
+            "product": "Intercity",
+            "stops": [
+              "35400",
+              "37500",
+              "37606"
+            ]
+          }
+        },
+        {
+          "source_id": "transportes-revision-osp-2024",
+          "trip_ids": [
+            "3739312026-12-18",
+            "3739312026-12-26",
+            "3739312027-01-02",
+            "3739312027-01-07"
+          ],
+          "regional_seat": {
+            "regional_number": "37393",
+            "train_number": "00293",
+            "product": "Intercity",
+            "stops": [
+              "37606",
+              "37500",
+              "35400"
+            ]
+          }
+        },
+        {
+          "source_id": "transportes-revision-osp-2024",
+          "trip_ids": [
+            "3739412026-12-18",
+            "3739412026-12-25",
+            "3739412027-01-01",
+            "3739412027-01-07"
+          ],
+          "regional_seat": {
+            "regional_number": "37394",
+            "train_number": "00194",
+            "product": "Intercity",
+            "stops": [
+              "35400",
+              "37606"
+            ]
+          }
+        },
+        {
+          "source_id": "transportes-revision-osp-2024",
+          "trip_ids": [
+            "3739512026-12-18",
+            "3739512026-12-25",
+            "3739512027-01-01",
+            "3739512027-01-07"
+          ],
+          "regional_seat": {
+            "regional_number": "37395",
+            "train_number": "00295",
+            "product": "Intercity",
+            "stops": [
+              "37606",
+              "37603",
+              "37500",
+              "35400"
+            ]
+          }
+        },
+        {
+          "source_id": "transportes-revision-osp-2024",
+          "trip_ids": [
+            "3739712026-12-18",
+            "3739712027-01-01",
+            "3739712027-01-06",
+            "3739712027-01-07"
+          ],
+          "regional_seat": {
+            "regional_number": "37397",
+            "train_number": "00297",
+            "product": "Intercity",
+            "stops": [
+              "37606",
+              "35400"
+            ]
+          }
+        },
+        {
+          "source_id": "transportes-revision-osp-2024",
+          "trip_ids": [
+            "3739912026-12-18",
+            "3739912026-12-25",
+            "3739912026-12-26",
+            "3739912027-01-01",
+            "3739912027-01-02",
+            "3739912027-01-06",
+            "3739912027-01-07"
+          ],
+          "regional_seat": {
+            "regional_number": "37399",
+            "train_number": "00299",
+            "product": "Intercity",
+            "stops": [
+              "37606",
+              "37500",
+              "35400"
+            ]
+          }
         }
       ]
     }
@@ -19578,8 +19734,8 @@
       "url": "https://cdn.transportes.gob.es/portal-web-drupal/ferroviario/memoria_v-04_comun-2024-09-26.pdf",
       "license": "Consulta de hechos. No se reproduce el documento.",
       "retrieved_on": "2026-12-17",
-      "coverage": "Relación Madrid–Soria CR00 y servicios al valle del Jalón ER04 y CR02. Informe del 26 de septiembre de 2024. Plazas regionales en trenes de larga distancia de Valladolid y León a Asturias.",
-      "notes": "Las tablas 44 a 46 de las páginas 89 a 91 enumeran las estaciones atendidas antes del plan de transporte. La tabla 253 recoge los servicios de Soria. Los horarios históricos no acreditan circulaciones actuales. La relación ER04 y las matrices de viajeros de las figuras 111 y 112 permiten separar las paradas del tren de las paradas por carretera en el valle del Jalón. Las páginas 308 y 312 describen la venta de plazas regionales en trenes de larga distancia. Los números y las fechas de diciembre de 2026 y enero de 2027 proceden del horario de Renfe del 19 de diciembre. Se exigen las mismas paradas y horas en todo el recorrido del billete."
+      "coverage": "Relación Madrid–Soria CR00 y servicios al valle del Jalón ER04 y CR02. Informe del 26 de septiembre de 2024. Plazas regionales en trenes de larga distancia de Valladolid y León a Asturias. Plazas regionales en Intercity entre Cáceres y Badajoz.",
+      "notes": "Las tablas 44 a 46 de las páginas 89 a 91 enumeran las estaciones atendidas antes del plan de transporte. La tabla 253 recoge los servicios de Soria. Los horarios históricos no acreditan circulaciones actuales. La relación ER04 y las matrices de viajeros de las figuras 111 y 112 permiten separar las paradas del tren de las paradas por carretera en el valle del Jalón. Las páginas 308 y 312 describen la venta de plazas regionales en trenes de larga distancia. Los números y las fechas de diciembre de 2026 y enero de 2027 proceden del horario de Renfe del 19 de diciembre. Se exigen las mismas paradas y horas en todo el recorrido del billete. La tabla 59 (p. 113) distingue los regionales que comparten tren con un servicio de larga distancia entre Cáceres y Badajoz. El horario del 19 de diciembre de 2026 permite identificar ocho parejas, con o sin parada en Mérida y Montijo. Se comprueban también los desdoblamientos del Intercity antes de relacionar las plazas de cada día."
     },
     {
       "id": "adif-dependencias-henares",
