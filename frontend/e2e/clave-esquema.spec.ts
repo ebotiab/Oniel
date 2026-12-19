@@ -9,7 +9,7 @@ test.describe('Clave del esquema: cada símbolo dice qué es', () => {
     const clave = page.getByTestId('clave-esquema')
     await clave.scrollIntoViewIfNeeded()
     await expect(clave).toBeVisible()
-    await expect(clave.getByRole('listitem')).toHaveText(['Estación', 'Puesto técnico: PAET, puesto de banalización o cambiador de ancho', 'Bifurcación', 'Conexión con otra línea'])
+    await expect(clave.getByRole('listitem')).toHaveText(['Estación', 'Puesto técnico: PAET o puesto de banalización', 'Bifurcación', 'Conexión con otra línea'])
     // cada símbolo va dibujado junto a su nombre, en renglón: si la hoja de estilos se rompe, deja de serlo
     await expect(clave).toHaveCSS('display', 'flex')
     await expect(clave.locator('svg')).toHaveCount(4)
@@ -22,6 +22,13 @@ test.describe('Clave del esquema: cada símbolo dice qué es', () => {
     const nota = page.getByTestId('termino-nota')
     await expect(nota).toBeVisible()
     await expect(nota).toContainText('donde un tren puede detenerse para que otro lo adelante')
+  })
+
+  test('el cambiador está en el enlace de Majarabique y tiene su símbolo allí', async ({ page }) => {
+    await page.goto('/linea/enlace-cambiador-majarabique')
+    const clave = page.getByTestId('clave-esquema')
+    await expect(clave.getByRole('listitem').filter({ hasText: 'Puesto técnico' })).toHaveText('Puesto técnico: cambiador de ancho')
+    await expect(clave.getByRole('button', { name: 'cambiador de ancho' })).toHaveCount(1)
   })
 
   test('solo salen los símbolos que tiene la línea', async ({ page }) => {
