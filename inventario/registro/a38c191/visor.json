@@ -1,0 +1,181 @@
+{
+  "commit": "a38c191b2e23765e3c377737aef2a9852531189d",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-19T16:17:45+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-19T15:18:11.522Z",
+    "fin": "2026-12-19T15:19:02.441Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1155,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/lav-albacete-alicante:albacete-los-llanos:chinchilla-av",
+        "identificador": "detalle-tramo",
+        "t": 3204,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/lav-monforte-murcia:bif-murcia:bif-vinalopo",
+        "identificador": "detalle-tramo",
+        "t": 2542,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/enlace-monforte-del-cid:monforte-del-cid-av:bif-vinalopo",
+        "identificador": "detalle-tramo",
+        "t": 2966,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/alcazar-albacete:la-gineta:albacete-los-llanos",
+        "identificador": "detalle-tramo",
+        "t": 2891,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/lav-albacete-alicante:monforte-del-cid-av:alicante-terminal",
+        "identificador": "detalle-tramo",
+        "t": 3058,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/lav-albacete-alicante:albacete-los-llanos:chinchilla-av/cierre/2026-12-21/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 3390,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/alcazar-albacete:albacete-los-llanos:bif-chinchilla/cierre",
+        "identificador": "cierre-estaciones",
+        "t": 1262,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/madrid-puerta-de-atocha/alicante-terminal",
+        "identificador": "comparador",
+        "t": 1065,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/alicante-terminal/madrid-puerta-de-atocha",
+        "identificador": "comparador",
+        "t": 981,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-21",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "tiles.openfreemap.org net::ERR_ABORTED": 57,
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 17
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 96
+  },
+  "movil": {
+    "inicio": "2026-12-19T15:19:02.536Z",
+    "fin": "2026-12-19T15:19:37.433Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1059,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/lav-albacete-alicante:albacete-los-llanos:chinchilla-av",
+        "identificador": "detalle-tramo",
+        "t": 2416,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/lav-monforte-murcia:bif-murcia:bif-vinalopo",
+        "identificador": "detalle-tramo",
+        "t": 2818,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/enlace-monforte-del-cid:monforte-del-cid-av:bif-vinalopo",
+        "identificador": "detalle-tramo",
+        "t": 2728,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/alcazar-albacete:la-gineta:albacete-los-llanos",
+        "identificador": "detalle-tramo",
+        "t": 2552,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/lav-albacete-alicante:monforte-del-cid-av:alicante-terminal",
+        "identificador": "detalle-tramo",
+        "t": 2906,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/lav-albacete-alicante:albacete-los-llanos:chinchilla-av/cierre/2026-12-21/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 2950,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/alcazar-albacete:albacete-los-llanos:bif-chinchilla/cierre",
+        "identificador": "cierre-estaciones",
+        "t": 792,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/madrid-puerta-de-atocha/alicante-terminal",
+        "identificador": "comparador",
+        "t": 977,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/alicante-terminal/madrid-puerta-de-atocha",
+        "identificador": "comparador",
+        "t": 1364,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-21",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "tiles.openfreemap.org net::ERR_ABORTED": 24,
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 24
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 88
+  }
+}

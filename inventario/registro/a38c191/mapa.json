@@ -1,0 +1,32 @@
+{
+  "commit": "a38c191b2e23765e3c377737aef2a9852531189d",
+  "prueba": "En el visor publicado se tomaron tres muestras seguidas tras abrir el esquema de la línea 042. Se verifican las ocho uniones y ambos extremos en el índice y el detalle, el número de vértices de sus nueve tramos, la bifurcación con la 040 y las dos plataformas distintas por Albacete y Chinchilla. En cada una se comprobaron al menos 950 píxeles de la tinta oscura de la vía, distribuidos en al menos 12 franjas horizontales y 5 verticales del lienzo. Los tiempos incluyen la carga del mapa base y la captura de la pantalla en la máquina de prueba.",
+  "equipos": [
+    {
+      "vista": "movil",
+      "ruta": "/linea/lav-albacete-alicante",
+      "comprobado": "2026-12-19T15:18:19.906Z",
+      "ancho": 413,
+      "alto": 839,
+      "muestras_ms": [
+        5278,
+        5737,
+        6218
+      ],
+      "errores": 0
+    },
+    {
+      "vista": "escritorio",
+      "ruta": "/linea/lav-albacete-alicante",
+      "comprobado": "2026-12-19T15:18:25.738Z",
+      "ancho": 1440,
+      "alto": 900,
+      "muestras_ms": [
+        4548,
+        5095,
+        5666
+      ],
+      "errores": 0
+    }
+  ]
+}
