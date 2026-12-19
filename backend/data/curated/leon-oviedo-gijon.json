@@ -22,7 +22,7 @@
         "pk_km": 108.119
       }
     ],
-    "description": "Une León con Oviedo y Gijón. Cruza la cordillera Cantábrica por la variante de Pajares, un trazado nuevo cuyo túnel principal mide casi 25 km.\n\nLa variante se inauguró el 29 de noviembre de 2023. Hasta entonces todos los trenes subían el puerto de Pajares por una vía única de 1884, llena de curvas y túneles, que sigue en servicio: por ella van hoy los trenes regionales, que paran en los pueblos del puerto. La variante acorta el camino entre La Robla y Pola de Lena en 34 km.\n\nPor esta línea van los trenes de Madrid a Oviedo y Gijón, algunos de ellos desde Alicante, y los que siguen de Oviedo a Avilés. Pasan de la alta velocidad a la vía de ancho ibérico en el cambiador de Vilecha, al sur de León. Paran en la estación y siguen hacia Asturias sin invertir la marcha.\n\nLa línea tiene tres partes. De León a la bifurcación Pajares, cerca de La Robla, es la línea convencional de siempre. De allí a Pola de Lena, la variante: de sus dos vías, una es de ancho ibérico y la otra tiene tres carriles, para trenes de los dos anchos, hasta el cambiador de Campomanes. Y de Pola de Lena a Gijón vuelve a ser la línea convencional, que comparte con los trenes de cercanías de Asturias.\n\nLos regionales de León a Gijón dejan esta línea en la bifurcación Pajares y vuelven a ella en Pola de Lena: entre las dos van por el puerto, que Oniel dibuja a trazos porque no está cargado.",
+    "description": "Une León con Oviedo y Gijón. Cruza la cordillera Cantábrica por la variante de Pajares, un trazado nuevo cuyo túnel principal mide casi 25 km.\n\nLa variante se inauguró el 29 de noviembre de 2023. Hasta entonces todos los trenes subían el puerto de Pajares por una vía única de 1884, llena de curvas y túneles, que sigue en servicio: por ella van hoy los trenes regionales, que paran en los pueblos del puerto. La variante acorta el camino entre La Robla y Pola de Lena en 34 km.\n\nPor esta línea van los trenes de Madrid a Oviedo y Gijón, algunos de ellos desde Alicante, y los que siguen de Oviedo a Avilés. Pasan de la alta velocidad a la vía de ancho ibérico en el cambiador de Vilecha, al sur de León. Paran en la estación y siguen hacia Asturias sin invertir la marcha.\n\nLa línea tiene tres partes. De León a la bifurcación Pajares, cerca de La Robla, es la línea convencional de siempre. De allí a Pola de Lena, la variante: de sus dos vías, una es de ancho ibérico y la otra tiene tres carriles, para trenes de los dos anchos, hasta el cambiador de Campomanes. Y de Pola de Lena a Gijón vuelve a ser la línea convencional, que comparte con los trenes de cercanías de Asturias.\n\nLos regionales dejan la variante a un lado. Desde la bifurcación Pajares siguen la línea de La Robla y Busdongo y vuelven a esta en Pola de Lena.",
     "geometry_source": {
       "source_id": "osm-relation-18343947",
       "parts": [
@@ -103,7 +103,7 @@
         "lon": -5.6430799,
         "lat": 42.7723208
       },
-      "description": "Punto poco antes de La Robla (León) donde empieza la variante de Pajares. A la izquierda sigue esta línea, hacia el túnel; a la derecha, la vía antigua que sube el puerto de Pajares por La Robla y Busdongo, por la que van los trenes regionales y que no está cargada."
+      "description": "Aquí se separan dos caminos hacia Asturias. La variante se dirige al túnel de Pajares. La línea convencional lleva a la estación de La Robla y sube al puerto por Busdongo."
     },
     {
       "id": "la-robla-av",
@@ -137,7 +137,7 @@
         "lon": -5.8311261,
         "lat": 43.1586493
       },
-      "description": "La primera estación de Asturias viniendo de León. Justo antes de ella la variante se une a la vía antigua que baja del puerto de Pajares: aquí vuelven a esta línea los trenes regionales."
+      "description": "En Pola de Lena se reúnen los dos itinerarios de Pajares. Los regionales llegan desde la estación de Campomanes por la rampa y los trenes de alta velocidad, por la variante. Desde aquí comparten las vías hacia Oviedo y Gijón."
     },
     {
       "id": "ujo",
@@ -316,87 +316,7 @@
       "note": "Vías principales del recorrido representado, contrastadas en el mapa 3 de la Declaración sobre la Red 2026; las excepciones y los trechos inferiores a la resolución de nodos se documentan en docs/datos.md."
     }
   ],
-  "connections": [
-    {
-      "id": "conv-rampa-de-pajares",
-      "node_id": "bif-pajares",
-      "name": "Línea antigua por el puerto de Pajares",
-      "towards": "La Robla, Busdongo, Puente de los Fierros y Pola de Lena",
-      "to_node_id": "pola-de-lena",
-      "towards_back": "Puente de los Fierros, Busdongo, La Robla y León",
-      "status": "no_cargada",
-      "sketch": [
-        [
-          -5.64308,
-          42.77232
-        ],
-        [
-          -5.62415,
-          42.81784
-        ],
-        [
-          -5.67765,
-          42.85644
-        ],
-        [
-          -5.63758,
-          42.88157
-        ],
-        [
-          -5.66371,
-          42.96236
-        ],
-        [
-          -5.76633,
-          42.99611
-        ],
-        [
-          -5.77096,
-          43.03866
-        ],
-        [
-          -5.71792,
-          43.06233
-        ],
-        [
-          -5.72375,
-          43.0833
-        ],
-        [
-          -5.76163,
-          43.08662
-        ],
-        [
-          -5.7579,
-          43.1022
-        ],
-        [
-          -5.78279,
-          43.09766
-        ],
-        [
-          -5.79963,
-          43.11702
-        ],
-        [
-          -5.7598,
-          43.08049
-        ],
-        [
-          -5.7715,
-          43.06574
-        ],
-        [
-          -5.81551,
-          43.10762
-        ],
-        [
-          -5.831187,
-          43.158643
-        ]
-      ]
-    }
-  ],
+  "connections": [],
   "stop_mappings": {
     "15100": {
       "node": "leon"
@@ -427,56 +347,168 @@
         "bif-pajares",
         "pola-de-lena"
       ],
-      "aside": true
+      "aside": true,
+      "via_by_exit": {
+        "bif-pajares": [
+          {
+            "line": "rampa-pajares",
+            "node": "bif-pajares"
+          }
+        ],
+        "pola-de-lena": [
+          {
+            "line": "rampa-pajares",
+            "node": "pola-de-lena"
+          }
+        ]
+      }
     },
     "15108": {
       "exits": [
         "bif-pajares",
         "pola-de-lena"
       ],
-      "aside": true
+      "aside": true,
+      "via_by_exit": {
+        "bif-pajares": [
+          {
+            "line": "rampa-pajares",
+            "node": "bif-pajares"
+          }
+        ],
+        "pola-de-lena": [
+          {
+            "line": "rampa-pajares",
+            "node": "pola-de-lena"
+          }
+        ]
+      }
     },
     "15109": {
       "exits": [
         "bif-pajares",
         "pola-de-lena"
       ],
-      "aside": true
+      "aside": true,
+      "via_by_exit": {
+        "bif-pajares": [
+          {
+            "line": "rampa-pajares",
+            "node": "bif-pajares"
+          }
+        ],
+        "pola-de-lena": [
+          {
+            "line": "rampa-pajares",
+            "node": "pola-de-lena"
+          }
+        ]
+      }
     },
     "15112": {
       "exits": [
         "bif-pajares",
         "pola-de-lena"
       ],
-      "aside": true
+      "aside": true,
+      "via_by_exit": {
+        "bif-pajares": [
+          {
+            "line": "rampa-pajares",
+            "node": "bif-pajares"
+          }
+        ],
+        "pola-de-lena": [
+          {
+            "line": "rampa-pajares",
+            "node": "pola-de-lena"
+          }
+        ]
+      }
     },
     "15113": {
       "exits": [
         "bif-pajares",
         "pola-de-lena"
       ],
-      "aside": true
+      "aside": true,
+      "via_by_exit": {
+        "bif-pajares": [
+          {
+            "line": "rampa-pajares",
+            "node": "bif-pajares"
+          }
+        ],
+        "pola-de-lena": [
+          {
+            "line": "rampa-pajares",
+            "node": "pola-de-lena"
+          }
+        ]
+      }
     },
     "15116": {
       "exits": [
         "bif-pajares",
         "pola-de-lena"
       ],
-      "aside": true
+      "aside": true,
+      "via_by_exit": {
+        "bif-pajares": [
+          {
+            "line": "rampa-pajares",
+            "node": "bif-pajares"
+          }
+        ],
+        "pola-de-lena": [
+          {
+            "line": "rampa-pajares",
+            "node": "pola-de-lena"
+          }
+        ]
+      }
     },
     "15118": {
       "exits": [
         "bif-pajares",
         "pola-de-lena"
       ],
-      "aside": true
+      "aside": true,
+      "via_by_exit": {
+        "bif-pajares": [
+          {
+            "line": "rampa-pajares",
+            "node": "bif-pajares"
+          }
+        ],
+        "pola-de-lena": [
+          {
+            "line": "rampa-pajares",
+            "node": "pola-de-lena"
+          }
+        ]
+      }
     },
     "15120": {
       "exits": [
         "bif-pajares",
         "pola-de-lena"
       ],
-      "aside": true
+      "aside": true,
+      "via_by_exit": {
+        "bif-pajares": [
+          {
+            "line": "rampa-pajares",
+            "node": "bif-pajares"
+          }
+        ],
+        "pola-de-lena": [
+          {
+            "line": "rampa-pajares",
+            "node": "pola-de-lena"
+          }
+        ]
+      }
     },
     "16403": {
       "exits": [

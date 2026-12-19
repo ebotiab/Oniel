@@ -1,0 +1,688 @@
+{
+  "line": {
+    "id": "rampa-pajares",
+    "name": "Rampa de Pajares",
+    "short_name": "130",
+    "sort_order": 134,
+    "zone": "cantabrico",
+    "mode": "ferrocarril",
+    "infrastructure_manager": "adif",
+    "gauge_mm": 1668,
+    "max_speed_kmh": 160,
+    "tracks": 1,
+    "reference_length_km": 86.88,
+    "status": "disponible",
+    "verification_source_id": "adif-tramos-v68",
+    "description": "Entre La Robla y Pola de Lena hay dos caminos a través de la cordillera Cantábrica. Los regionales de León y Valladolid a Gijón suben el puerto por la línea de 1884. Los trenes de alta velocidad atraviesan la montaña por el túnel de la variante, abierta en noviembre de 2023.\n\nLa rampa se separa de la variante antes de La Robla. Sigue junto al río Bernesga hasta Busdongo y baja a Asturias por la ladera del valle de Pajares. Para salvar el desnivel, la vía describe largas curvas y cruza numerosos túneles antes de llegar a Puente de los Fierros. En Pola de Lena los dos itinerarios vuelven a compartir la vía hacia Oviedo y Gijón.",
+    "geometry_source": {
+      "source_id": "adif-tramos-v68",
+      "parts": [
+        {
+          "way_id": 400312676,
+          "file": "raw/osm/relation_18343947_linea_130_2026-12-17.json",
+          "source_id": "osm-130-sahagun",
+          "from": [
+            -5.6430799,
+            42.7723208
+          ],
+          "to": [
+            -5.6352651,
+            42.7852976
+          ]
+        },
+        {
+          "adif_sections": [
+            "061300132",
+            "061300140",
+            "061300150",
+            "061300160"
+          ],
+          "source_id": "adif-tramos-v68",
+          "file": "raw/adif/tramos_2026-12-16.geojson.gz",
+          "trim": true,
+          "from": [
+            -5.6352651,
+            42.7852976
+          ],
+          "to": [
+            -5.8311261,
+            43.1586493
+          ]
+        }
+      ]
+    },
+    "pk_origin_km": 21
+  },
+  "operators": [
+    {
+      "id": "adif",
+      "name": "Adif / Adif Alta Velocidad",
+      "role": "administrador_infraestructura",
+      "source_id": "adif-mapa-red"
+    },
+    {
+      "id": "renfe",
+      "name": "Renfe Viajeros",
+      "role": "operador",
+      "source_id": "renfe-gtfs-av-ld-md"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "bif-pajares",
+      "name": "Bifurcación Pajares",
+      "kind": "bifurcacion",
+      "position": {
+        "lon": -5.6430799,
+        "lat": 42.7723208
+      },
+      "shared": true,
+      "anchor_geometry": true
+    },
+    {
+      "id": "la-robla",
+      "name": "La Robla",
+      "kind": "estacion",
+      "adif_code": "15106",
+      "source_id": "adif-dependencias-pajares",
+      "position": {
+        "lon": -5.62642811733112,
+        "lat": 42.8039677439652
+      },
+      "description": "Los regionales paran en la estación de La Robla. Los trenes que siguen la variante pasan por el puesto de adelantamiento de La Robla, al oeste de la estación."
+    },
+    {
+      "id": "la-pola-de-gordon",
+      "name": "La Pola de Gordón",
+      "kind": "estacion",
+      "adif_code": "15108",
+      "source_id": "adif-dependencias-pajares",
+      "position": {
+        "lon": -5.6746259006412,
+        "lat": 42.8540250414609
+      },
+      "description": "La estación está en el valle del Bernesga, entre La Robla y Santa Lucía."
+    },
+    {
+      "id": "santa-lucia",
+      "name": "Santa Lucía",
+      "kind": "estacion",
+      "adif_code": "15109",
+      "source_id": "adif-dependencias-pajares",
+      "position": {
+        "lon": -5.63971226161923,
+        "lat": 42.8749456457613
+      },
+      "description": "Los trenes hacia Gijón paran aquí antes de seguir a Villamanín. La línea pasa por Ciñera entre las dos estaciones."
+    },
+    {
+      "id": "villamanin",
+      "name": "Villamanín",
+      "kind": "estacion",
+      "adif_code": "15112",
+      "source_id": "adif-dependencias-pajares",
+      "position": {
+        "lon": -5.65771741274349,
+        "lat": 42.9366325663059
+      },
+      "description": "Es la última parada antes de Busdongo al subir desde León."
+    },
+    {
+      "id": "busdongo",
+      "name": "Busdongo",
+      "kind": "estacion",
+      "adif_code": "15113",
+      "source_id": "adif-dependencias-pajares",
+      "position": {
+        "lon": -5.70530637808496,
+        "lat": 42.9844591861778
+      },
+      "description": "Es la última parada en la provincia de León. Desde aquí la vía cruza el puerto y desciende a Asturias."
+    },
+    {
+      "id": "linares-congostinas",
+      "name": "Linares-Congostinas",
+      "kind": "estacion",
+      "adif_code": "15116",
+      "source_id": "adif-dependencias-pajares",
+      "position": {
+        "lon": -5.77220831675826,
+        "lat": 43.1016498056393
+      },
+      "description": "Entre Busdongo y Puente de los Fierros los regionales solo paran en Linares-Congostinas. La vía pasa también por Pajares y Navidiello-Parana."
+    },
+    {
+      "id": "puente-de-los-fierros",
+      "name": "Puente de los Fierros",
+      "kind": "estacion",
+      "adif_code": "15118",
+      "source_id": "adif-dependencias-pajares",
+      "position": {
+        "lon": -5.76941436455344,
+        "lat": 43.0717099883499
+      },
+      "description": "La vía llega a Puente de los Fierros después de rodear las laderas del valle de Pajares. Hacia el norte sigue hasta Campomanes."
+    },
+    {
+      "id": "campomanes",
+      "name": "Campomanes",
+      "kind": "estacion",
+      "adif_code": "15120",
+      "source_id": "adif-dependencias-pajares",
+      "position": {
+        "lon": -5.81637856307594,
+        "lat": 43.1101381312963
+      },
+      "description": "Los regionales paran en esta estación de la línea de vía única. El cambiador de ancho de Campomanes está en la variante."
+    },
+    {
+      "id": "pola-de-lena",
+      "name": "Pola de Lena",
+      "kind": "estacion",
+      "position": {
+        "lon": -5.8311261,
+        "lat": 43.1586493
+      },
+      "shared": true,
+      "anchor_geometry": true
+    }
+  ],
+  "connections": [],
+  "attribute_sections": [
+    {
+      "attribute": "gauge",
+      "from_node": "bif-pajares",
+      "to_node": "pola-de-lena",
+      "value": "iberico",
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-19",
+      "note": "La 130 mantiene el ancho ibérico en los cuatro tramos entre la bifurcación y Pola de Lena."
+    },
+    {
+      "attribute": "tracks",
+      "from_node": "bif-pajares",
+      "to_node": "la-robla",
+      "value": 2,
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-19",
+      "note": "La sección 061300132 es de vía doble."
+    },
+    {
+      "attribute": "tracks",
+      "from_node": "la-robla",
+      "to_node": "pola-de-lena",
+      "value": 1,
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-19",
+      "note": "Las tres secciones siguientes de la 130 son de vía única."
+    },
+    {
+      "attribute": "electrification",
+      "from_node": "bif-pajares",
+      "to_node": "pola-de-lena",
+      "value": "3 kV CC",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-19",
+      "note": "Mapa 4 de Adif. La rampa conserva la catenaria de corriente continua de la línea convencional."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "bif-pajares",
+      "to_node": "la-robla",
+      "value": 160,
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-19",
+      "note": "Mapa 3 de Adif. La línea convencional admite 160 km/h hasta La Robla."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "la-robla",
+      "to_node": "pola-de-lena",
+      "value": 105,
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-19",
+      "note": "Máxima del tramo por Busdongo en el mapa 3. La variante tiene otro límite."
+    },
+    {
+      "attribute": "proteccion_tren",
+      "from_node": "bif-pajares",
+      "to_node": "pola-de-lena",
+      "value": "asfa",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-19",
+      "note": "El mapa 4 marca la línea con los círculos verdes de ASFA."
+    },
+    {
+      "attribute": "mando",
+      "from_node": "bif-pajares",
+      "to_node": "pola-de-lena",
+      "value": "ctc",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-19",
+      "note": "Control de tráfico centralizado en la 130 según el mapa 4."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "bif-pajares",
+      "to_node": "la-robla",
+      "value": "bab",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-19",
+      "note": "Bloqueo automático en la vía doble que llega a La Robla."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "la-robla",
+      "to_node": "pola-de-lena",
+      "value": "bau",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-19",
+      "note": "Bloqueo automático de vía única desde La Robla hasta Pola de Lena."
+    }
+  ],
+  "corridor_filter": {
+    "description": "Regionales por la rampa de Pajares. La parada en La Robla distingue este itinerario de la variante.",
+    "required_stop_ids": [
+      "15106",
+      "15122"
+    ]
+  },
+  "stop_mappings": {
+    "15106": {
+      "node": "la-robla"
+    },
+    "15108": {
+      "node": "la-pola-de-gordon"
+    },
+    "15109": {
+      "node": "santa-lucia"
+    },
+    "15112": {
+      "node": "villamanin"
+    },
+    "15113": {
+      "node": "busdongo"
+    },
+    "15116": {
+      "node": "linares-congostinas"
+    },
+    "15118": {
+      "node": "puente-de-los-fierros"
+    },
+    "15120": {
+      "node": "campomanes"
+    },
+    "15100": {
+      "exits": [
+        "bif-pajares"
+      ],
+      "via": [
+        {
+          "line": "leon-oviedo-gijon",
+          "node": "bif-pajares"
+        }
+      ]
+    },
+    "15122": {
+      "node": "pola-de-lena"
+    },
+    "15200": {
+      "exits": [
+        "pola-de-lena"
+      ],
+      "via": [
+        {
+          "line": "leon-oviedo-gijon",
+          "node": "pola-de-lena"
+        }
+      ]
+    },
+    "15203": {
+      "exits": [
+        "pola-de-lena"
+      ],
+      "via": [
+        {
+          "line": "leon-oviedo-gijon",
+          "node": "pola-de-lena"
+        }
+      ]
+    },
+    "15211": {
+      "exits": [
+        "pola-de-lena"
+      ],
+      "via": [
+        {
+          "line": "leon-oviedo-gijon",
+          "node": "pola-de-lena"
+        }
+      ]
+    },
+    "15218": {
+      "exits": [
+        "pola-de-lena"
+      ],
+      "via": [
+        {
+          "line": "leon-oviedo-gijon",
+          "node": "pola-de-lena"
+        }
+      ]
+    },
+    "15401": {
+      "exits": [
+        "pola-de-lena"
+      ],
+      "via": [
+        {
+          "line": "leon-oviedo-gijon",
+          "node": "pola-de-lena"
+        }
+      ]
+    },
+    "15410": {
+      "exits": [
+        "pola-de-lena"
+      ],
+      "via": [
+        {
+          "line": "leon-oviedo-gijon",
+          "node": "pola-de-lena"
+        }
+      ]
+    },
+    "10600": {
+      "exits": [
+        "bif-pajares"
+      ],
+      "via": [
+        {
+          "line": "leon-oviedo-gijon",
+          "node": "bif-pajares"
+        },
+        {
+          "line": "palencia-leon",
+          "node": "leon"
+        },
+        {
+          "line": "venta-de-banos-palencia",
+          "node": "palencia"
+        },
+        {
+          "line": "valladolid-burgos",
+          "node": "venta-de-banos"
+        }
+      ]
+    },
+    "10602": {
+      "exits": [
+        "bif-pajares"
+      ],
+      "via": [
+        {
+          "line": "leon-oviedo-gijon",
+          "node": "bif-pajares"
+        },
+        {
+          "line": "palencia-leon",
+          "node": "leon"
+        },
+        {
+          "line": "venta-de-banos-palencia",
+          "node": "palencia"
+        },
+        {
+          "line": "valladolid-burgos",
+          "node": "venta-de-banos"
+        }
+      ]
+    },
+    "10603": {
+      "exits": [
+        "bif-pajares"
+      ],
+      "via": [
+        {
+          "line": "leon-oviedo-gijon",
+          "node": "bif-pajares"
+        },
+        {
+          "line": "palencia-leon",
+          "node": "leon"
+        },
+        {
+          "line": "venta-de-banos-palencia",
+          "node": "palencia"
+        },
+        {
+          "line": "valladolid-burgos",
+          "node": "venta-de-banos"
+        }
+      ]
+    },
+    "10604": {
+      "exits": [
+        "bif-pajares"
+      ],
+      "via": [
+        {
+          "line": "leon-oviedo-gijon",
+          "node": "bif-pajares"
+        },
+        {
+          "line": "palencia-leon",
+          "node": "leon"
+        },
+        {
+          "line": "venta-de-banos-palencia",
+          "node": "palencia"
+        },
+        {
+          "line": "valladolid-burgos",
+          "node": "venta-de-banos"
+        }
+      ]
+    },
+    "10605": {
+      "exits": [
+        "bif-pajares"
+      ],
+      "via": [
+        {
+          "line": "leon-oviedo-gijon",
+          "node": "bif-pajares"
+        },
+        {
+          "line": "palencia-leon",
+          "node": "leon"
+        },
+        {
+          "line": "venta-de-banos-palencia",
+          "node": "palencia"
+        },
+        {
+          "line": "valladolid-burgos",
+          "node": "venta-de-banos"
+        }
+      ]
+    },
+    "10610": {
+      "exits": [
+        "bif-pajares"
+      ],
+      "via": [
+        {
+          "line": "leon-oviedo-gijon",
+          "node": "bif-pajares"
+        },
+        {
+          "line": "palencia-leon",
+          "node": "leon"
+        },
+        {
+          "line": "venta-de-banos-palencia",
+          "node": "palencia"
+        },
+        {
+          "line": "valladolid-burgos",
+          "node": "venta-de-banos"
+        }
+      ]
+    },
+    "11000": {
+      "exits": [
+        "bif-pajares"
+      ],
+      "via": [
+        {
+          "line": "leon-oviedo-gijon",
+          "node": "bif-pajares"
+        },
+        {
+          "line": "palencia-leon",
+          "node": "leon"
+        },
+        {
+          "line": "venta-de-banos-palencia",
+          "node": "palencia"
+        }
+      ]
+    },
+    "14100": {
+      "exits": [
+        "bif-pajares"
+      ],
+      "via": [
+        {
+          "line": "leon-oviedo-gijon",
+          "node": "bif-pajares"
+        },
+        {
+          "line": "palencia-leon",
+          "node": "leon"
+        }
+      ]
+    },
+    "15001": {
+      "exits": [
+        "bif-pajares"
+      ],
+      "via": [
+        {
+          "line": "leon-oviedo-gijon",
+          "node": "bif-pajares"
+        },
+        {
+          "line": "palencia-leon",
+          "node": "leon"
+        }
+      ]
+    },
+    "15003": {
+      "exits": [
+        "bif-pajares"
+      ],
+      "via": [
+        {
+          "line": "leon-oviedo-gijon",
+          "node": "bif-pajares"
+        },
+        {
+          "line": "palencia-leon",
+          "node": "leon"
+        }
+      ]
+    },
+    "15004": {
+      "exits": [
+        "bif-pajares"
+      ],
+      "via": [
+        {
+          "line": "leon-oviedo-gijon",
+          "node": "bif-pajares"
+        },
+        {
+          "line": "palencia-leon",
+          "node": "leon"
+        }
+      ]
+    },
+    "15007": {
+      "exits": [
+        "bif-pajares"
+      ],
+      "via": [
+        {
+          "line": "leon-oviedo-gijon",
+          "node": "bif-pajares"
+        },
+        {
+          "line": "palencia-leon",
+          "node": "leon"
+        }
+      ]
+    },
+    "15008": {
+      "exits": [
+        "bif-pajares"
+      ],
+      "via": [
+        {
+          "line": "leon-oviedo-gijon",
+          "node": "bif-pajares"
+        },
+        {
+          "line": "palencia-leon",
+          "node": "leon"
+        }
+      ]
+    },
+    "15009": {
+      "exits": [
+        "bif-pajares"
+      ],
+      "via": [
+        {
+          "line": "leon-oviedo-gijon",
+          "node": "bif-pajares"
+        },
+        {
+          "line": "palencia-leon",
+          "node": "leon"
+        }
+      ]
+    },
+    "15012": {
+      "exits": [
+        "bif-pajares"
+      ],
+      "via": [
+        {
+          "line": "leon-oviedo-gijon",
+          "node": "bif-pajares"
+        },
+        {
+          "line": "palencia-leon",
+          "node": "leon"
+        }
+      ]
+    },
+    "15015": {
+      "exits": [
+        "bif-pajares"
+      ],
+      "via": [
+        {
+          "line": "leon-oviedo-gijon",
+          "node": "bif-pajares"
+        },
+        {
+          "line": "palencia-leon",
+          "node": "leon"
+        }
+      ]
+    }
+  }
+}

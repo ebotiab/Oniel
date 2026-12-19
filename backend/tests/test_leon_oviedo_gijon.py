@@ -1,6 +1,6 @@
 """La línea León – Oviedo – Gijón por la variante de Pajares: la línea 130 de Adif de León a la
 bifurcación Pajares y de Pola de Lena a Gijón, y entre las dos, la variante (984 en las vías de
-OSM). La vía antigua del puerto de Pajares no se carga: sus trenes dejan la línea y vuelven."""
+OSM). La rampa del puerto de Pajares tiene su propio esquema entre la bifurcación y Pola de Lena."""
 
 from __future__ import annotations
 
@@ -140,10 +140,8 @@ def test_nodes_stations_and_junctions(line: BuiltNetwork) -> None:
         "llamaquique",
         "calzada-de-asturias",
     }
-    # El ramal de Avilés ya tiene trazado. El puerto de Pajares sigue a trazos.
-    assert {c.id: c.node_id for c in line.spec.connections} == {
-        "conv-rampa-de-pajares": "bif-pajares",
-    }
+    # La rampa y el ramal de Avilés tienen esquemas propios.
+    assert not line.spec.connections
     assert all(n.offset_m < 100 for n in line.nodes)
 
 
@@ -345,6 +343,9 @@ def test_regional_trains_leave_the_line_to_climb_the_pass(
     for stop_id in PASS_STOPS:
         mapping = spec.stop_mappings[stop_id]
         assert mapping.exits == ["bif-pajares", "pola-de-lena"] and mapping.aside
+        assert set(mapping.via_by_exit) == set(mapping.exits)
+        for key, hops in mapping.via_by_exit.items():
+            assert [(v.line, v.node) for v in hops] == [("rampa-pajares", key)]
     trips = select_trips_for_spec(feed, spec)
     regional = [t for t in trips if t.product == "Regional"]
     assert len(regional) == 25

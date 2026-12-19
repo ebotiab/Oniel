@@ -1,0 +1,197 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": 19268,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.62642811733112,
+          42.8039677439652
+        ]
+      },
+      "properties": {
+        "FID": 19268,
+        "NOMBRE": "LA ROBLA",
+        "COD_DEPEND": "15106",
+        "COD_TRAMO": "061300132",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "241345",
+        "CODIGO_POS": "24640",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4742392.0121,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 21245,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.6746259006412,
+          42.8540250414609
+        ]
+      },
+      "properties": {
+        "FID": 21245,
+        "NOMBRE": "LA POLA DE GORDON",
+        "COD_DEPEND": "15108",
+        "COD_TRAMO": "061300140",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "241149",
+        "CODIGO_POS": "24600",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4748075.0691,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 21247,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.63971226161923,
+          42.8749456457613
+        ]
+      },
+      "properties": {
+        "FID": 21247,
+        "NOMBRE": "SANTA LUCIA",
+        "COD_DEPEND": "15109",
+        "COD_TRAMO": "061300140",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "241149",
+        "CODIGO_POS": "24650",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4750308.3531,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19997,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.65771741274349,
+          42.9366325663059
+        ]
+      },
+      "properties": {
+        "FID": 19997,
+        "NOMBRE": "VILLAMANIN",
+        "COD_DEPEND": "15112",
+        "COD_TRAMO": "061300140",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "249017",
+        "CODIGO_POS": "24680",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4757205.3078,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19269,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.70530637808496,
+          42.9844591861778
+        ]
+      },
+      "properties": {
+        "FID": 19269,
+        "NOMBRE": "BUSDONGO",
+        "COD_DEPEND": "15113",
+        "COD_TRAMO": "061300140",
+        "COD_TIPO_D": "A",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "249017",
+        "CODIGO_POS": "24690",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4762640.6543,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20893,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.77220831675826,
+          43.1016498056393
+        ]
+      },
+      "properties": {
+        "FID": 20893,
+        "NOMBRE": "LINARES-CONGOSTINAS",
+        "COD_DEPEND": "15116",
+        "COD_TRAMO": "061300150",
+        "COD_TIPO_D": "A",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "330334",
+        "CODIGO_POS": "33630",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4775833.5446,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19270,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.76941436455344,
+          43.0717099883499
+        ]
+      },
+      "properties": {
+        "FID": 19270,
+        "NOMBRE": "PUENTE DE LOS FIERROS",
+        "COD_DEPEND": "15118",
+        "COD_TRAMO": "061300150",
+        "COD_TIPO_D": "A",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "330334",
+        "CODIGO_POS": "33630",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4772500.9446,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 18533,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.81637856307594,
+          43.1101381312963
+        ]
+      },
+      "properties": {
+        "FID": 18533,
+        "NOMBRE": "CAMPOMANES",
+        "COD_DEPEND": "15120",
+        "COD_TRAMO": "061300160",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "330334",
+        "CODIGO_POS": "33630",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4776896.1349,
+        "V_DESDE": 1
+      }
+    }
+  ]
+}
