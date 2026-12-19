@@ -21560,6 +21560,42 @@
       "retrieved_on": "2026-12-19",
       "coverage": "La vía I del túnel este tiene tres carriles. La II del oeste es de ancho ibérico. El cambiador de ancho está en Campomanes.",
       "notes": "Ficha institucional de la línea. Se contrasta el ancho de cada vía con el mapa 4 de la Declaración sobre la Red y los datos de OpenStreetMap. Solo se citan hechos."
+    },
+    {
+      "id": "renfe-132-18-04060",
+      "name": "Paso del 04060 por Olloniego hacia León el 18/12/2026",
+      "publisher": "Renfe Viajeros",
+      "url": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
+      "license": "Renfe Viajeros. CC BY 4.0.",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "retrieved_on": "2026-12-18",
+      "coverage": "3 posiciones distintas del viaje 0406012026-12-17 entre la bifurcación de Tudela Veguín y Ablaña. Hay posiciones en las dos secciones de la línea 132.",
+      "notes": "De cada mensaje se conservan la cabecera y la entidad del tren, junto con la fecha de consulta y la huella de la descarga. La marca de la cabecera difiere alrededor de una hora de la consulta. Coincide la fecha en Madrid. Se identifica el camino de ese día y no se deducen horas de paso.",
+      "file": "raw/renfe/renfe_132_04060_2026-12-18.json"
+    },
+    {
+      "id": "renfe-132-18-04170",
+      "name": "Paso del 04170 por Olloniego hacia León el 18/12/2026",
+      "publisher": "Renfe Viajeros",
+      "url": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
+      "license": "Renfe Viajeros. CC BY 4.0.",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "retrieved_on": "2026-12-18",
+      "coverage": "7 posiciones distintas del viaje 0417012026-12-18 entre la bifurcación de Tudela Veguín y Ablaña. Hay posiciones en las dos secciones de la línea 132.",
+      "notes": "De cada mensaje se conservan la cabecera y la entidad del tren, junto con la fecha de consulta y la huella de la descarga. La marca de la cabecera difiere alrededor de una hora de la consulta. Coincide la fecha en Madrid. Se identifica el camino de ese día y no se deducen horas de paso.",
+      "file": "raw/renfe/renfe_132_04170_2026-12-18.json"
+    },
+    {
+      "id": "osm-relation-18802492",
+      "name": "Variante de Olloniego, relación 18802492",
+      "publisher": "Colaboradores de OpenStreetMap",
+      "url": "https://www.openstreetmap.org/relation/18802492",
+      "license": "ODbL 1.0",
+      "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "retrieved_on": "2026-12-19",
+      "coverage": "Vía ibérica electrificada de la línea 132 y velocidades de sus distintos tramos. La geometría que se dibuja es la de Adif.",
+      "notes": "Descarga íntegra de la relación 18802492 el 19/12/2026. La vía 65820269 lleva 85 km/h en el túnel de El Padrún y la 1428775577, 130 km/h en el túnel corto del lado de Oviedo.",
+      "file": "raw/osm/relation_18802492_variante_olloniego_2026-12-19.json"
     }
   ]
 }

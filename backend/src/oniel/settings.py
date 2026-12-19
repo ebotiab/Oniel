@@ -157,6 +157,7 @@ class Settings(BaseSettings):
         "alicante-elx-murcia",
         "chinchilla-murcia",
         "rampa-pajares",
+        "variante-olloniego",
         "bobadilla-el-chorro-malaga",
     ]
 

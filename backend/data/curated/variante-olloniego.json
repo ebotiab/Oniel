@@ -1,0 +1,210 @@
+{
+  "line": {
+    "id": "variante-olloniego",
+    "name": "Variante de Olloniego",
+    "short_name": "132",
+    "sort_order": 49,
+    "zone": "cantabrico",
+    "mode": "ferrocarril",
+    "infrastructure_manager": "adif",
+    "gauge_mm": 1668,
+    "electrification": "3 kV CC",
+    "tracks": 1,
+    "status": "disponible",
+    "description": "Desde Ablaña hacia Oviedo, las dos vías del ferrocarril se separan bajo El Padrún. La línea 132 pasa por Olloniego y se reúne con la 130 junto a la bifurcación de Tudela Veguín. Los trenes de larga y media distancia pueden recorrerla sin parar en Olloniego.\n\nEl horario de viajeros no indica qué túnel utiliza cada tren. Aquí se muestran los pasos que las posiciones publicadas por Renfe permiten situar en este trazado. El 18 de diciembre de 2026 lo recorrieron hacia León los trenes 04060 y 04170.",
+    "geometry_source": {
+      "source_id": "adif-tramos-v68",
+      "parts": [
+        {
+          "source_id": "adif-tramos-v68",
+          "file": "raw/adif/tramos_2026-12-16.geojson.gz",
+          "adif_sections": [
+            "061320020",
+            "061320010"
+          ],
+          "from": [
+            -5.8120669,
+            43.276398
+          ],
+          "to": [
+            -5.835458,
+            43.2980681
+          ],
+          "trim": true
+        }
+      ]
+    },
+    "verification_source_id": "adif-tramos-v68",
+    "max_speed_kmh": 130
+  },
+  "operators": [
+    {
+      "id": "adif",
+      "name": "Adif / Adif Alta Velocidad",
+      "role": "administrador_infraestructura",
+      "source_id": "adif-mapa-red"
+    },
+    {
+      "id": "renfe",
+      "name": "Renfe Viajeros",
+      "role": "operador",
+      "source_id": "renfe-gtfs-av-ld-md"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "padrun-sur",
+      "name": "El Padrún Sur",
+      "kind": "referencia",
+      "rank": "secundario",
+      "shared": true,
+      "position": {
+        "lon": -5.8121261,
+        "lat": 43.2763912
+      }
+    },
+    {
+      "id": "padrun-norte",
+      "name": "El Padrún Norte",
+      "kind": "referencia",
+      "rank": "secundario",
+      "shared": true,
+      "position": {
+        "lon": -5.8355117,
+        "lat": 43.2980596
+      },
+      "details": {
+        "turn_reach_m": 100
+      }
+    }
+  ],
+  "attribute_sections": [
+    {
+      "attribute": "tracks",
+      "from_node": "padrun-sur",
+      "to_node": "padrun-norte",
+      "value": 1,
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-19",
+      "note": "La línea 132 figura como vía única entre Ablaña y la bifurcación de Tudela Veguín en las secciones 061320020 y 061320010. Los extremos sobre la misma plataforma que la 130 ya figuran en esa línea."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "padrun-sur",
+      "to_node": "padrun-norte",
+      "value": 130,
+      "source_id": "osm-relation-18802492",
+      "checked_on": "2026-12-19",
+      "note": "Máxima entre ambos extremos según OpenStreetMap. Los 130 km/h corresponden al túnel corto de 75 m al norte de Olloniego (vía 1428775577). En el túnel de El Padrún (65820269) figuran 85 km/h."
+    },
+    {
+      "attribute": "proteccion_tren",
+      "from_node": "padrun-sur",
+      "to_node": "padrun-norte",
+      "value": "asfa",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-19",
+      "note": "Mapa 4. ASFA en el corredor de Pola de Lena a Oviedo, del que forma parte el paso por Olloniego."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "padrun-sur",
+      "to_node": "padrun-norte",
+      "value": "bab",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-19",
+      "note": "Mapa 4. Bloqueo automático banalizado en el conjunto de las dos vías entre Pola de Lena y Oviedo. Bajo El Padrún cada una sigue un trazado distinto."
+    },
+    {
+      "attribute": "mando",
+      "from_node": "padrun-sur",
+      "to_node": "padrun-norte",
+      "value": "ctc",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-19",
+      "note": "Mapa 4. Control de tráfico centralizado en el corredor de Pola de Lena a Oviedo."
+    }
+  ],
+  "connections": [],
+  "stop_mappings": {
+    "15211": {
+      "exits": [
+        "padrun-norte"
+      ],
+      "via": {
+        "line": "leon-oviedo-gijon",
+        "node": "padrun-norte"
+      }
+    },
+    "15122": {
+      "exits": [
+        "padrun-sur"
+      ],
+      "via": {
+        "line": "leon-oviedo-gijon",
+        "node": "padrun-sur"
+      }
+    },
+    "15100": {
+      "exits": [
+        "padrun-sur"
+      ],
+      "via": {
+        "line": "leon-oviedo-gijon",
+        "node": "padrun-sur"
+      }
+    }
+  },
+  "corridor_filter": {
+    "description": "Los servicios de Media Distancia y alta velocidad no tienen parada comercial en esta variante. Solo se atribuyen los pasos que acreditan las posiciones de cada tren en una fecha concreta.",
+    "min_node_stops": 1
+  },
+  "route_overrides": [
+    {
+      "id": "olloniego-04060",
+      "description": "El 04060 pasa por Olloniego el 18 de diciembre tras salir de Oviedo hacia León.",
+      "trip_ids": [
+        "0406012026-12-17"
+      ],
+      "consecutive_stop_ids": [
+        "15211",
+        "15100"
+      ],
+      "from_stop_id": "15211",
+      "to_stop_id": "15100",
+      "replaces_segment": "leon-oviedo-gijon:padrun-sur:padrun-norte",
+      "observations": [
+        {
+          "operator_id": "renfe",
+          "train_number": "04060",
+          "date": "2026-12-18",
+          "from_stop_id": "15211",
+          "source_id": "renfe-132-18-04060"
+        }
+      ]
+    },
+    {
+      "id": "olloniego-04170",
+      "description": "El 04170 pasa por Olloniego el 18 de diciembre tras salir de Oviedo hacia León.",
+      "trip_ids": [
+        "0417012026-12-18"
+      ],
+      "consecutive_stop_ids": [
+        "15211",
+        "15122"
+      ],
+      "from_stop_id": "15211",
+      "to_stop_id": "15122",
+      "replaces_segment": "leon-oviedo-gijon:padrun-sur:padrun-norte",
+      "observations": [
+        {
+          "operator_id": "renfe",
+          "train_number": "04170",
+          "date": "2026-12-18",
+          "from_stop_id": "15211",
+          "source_id": "renfe-132-18-04170"
+        }
+      ]
+    }
+  ]
+}

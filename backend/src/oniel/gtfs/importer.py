@@ -13,7 +13,7 @@ import hashlib
 import re
 from collections import Counter
 from collections.abc import Iterable, Mapping, Sequence
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Any, Literal
 
@@ -72,12 +72,69 @@ class _TripPlan:
     resolutions: list[Literal["completa", "parcial"]] = field(default_factory=list)
     lines: list[str] = field(default_factory=list)
 
+    # La variante observada y el recorrido de referencia comparten calendario GTFS.
+    active_dates: set[dt.date] | None = None
     itinerary_line_id: str | None = None
     itinerary_sources: dict[dt.date, str] = field(default_factory=dict)
 
     @property
     def resolution(self) -> Literal["completa", "parcial"]:
         return "completa" if all(r == "completa" for r in self.resolutions) else "parcial"
+
+
+@dataclass(frozen=True)
+class _ParallelPass:
+    original: str
+    replacement: str
+    source: str
+
+
+def _separate_observed_days(
+    plans: dict[str, _TripPlan],
+    feed: GtfsFeed,
+    changes: dict[str, dict[dt.date, _ParallelPass]],
+) -> None:
+    """La vía se elige por circulación. Las otras fechas conservan la asignación del horario."""
+    for code, by_day in changes.items():
+        plan = plans.get(code)
+        if plan is None:
+            raise ValueError(f"Falta el recorrido de referencia de {code}")
+        dates = feed.service_dates[plan.trip.service_id]
+        if not by_day or not by_day.keys() <= dates or plan.itinerary_line_id:
+            raise ValueError(f"Fecha ausente o ya acreditada en {code}")
+        rest = dates.difference(by_day)
+        for day, path in by_day.items():
+            previous = [p for p in plan.passes if p.segment_id == path.original]
+            if (
+                len(previous) != 1
+                or previous[0].later_passes
+                or any(p.segment_id == path.replacement for p in plan.passes)
+            ):
+                raise ValueError(f"No hay un único paso por {path.original} en {code}")
+            # La variante tiene los mismos extremos, en el mismo orden y sin parada comercial.
+            # Se mantienen las horas estimadas de ambos extremos, sin inventar una parada.
+            alt = replace(
+                previous[0],
+                segment_id=path.replacement,
+                basis="Itinerario por la variante según la posición publicada del tren ese día. Los tiempos entre paradas son estimados.",
+            )
+            link = path.replacement.split(":")[0]
+            key = code if len(dates) == 1 else f"{code}@{day}"
+            if key != code and (key in feed.trips or key in plans):
+                raise ValueError(f"Ya existe la variante {key}")
+            plans[key] = replace(
+                plan,
+                trip=replace(plan.trip, trip_id=key),
+                active_dates={day},
+                passes=[alt if p is previous[0] else p for p in plan.passes],
+                lines=[*plan.lines, link],
+                itinerary_line_id=link,
+                itinerary_sources={day: path.source},
+            )
+        if rest:
+            plan.active_dates = rest
+        elif len(dates) > 1:
+            del plans[code]
 
 
 def file_sha256(path: Path) -> str:
@@ -250,6 +307,7 @@ async def import_gtfs(
         )
         rename_stops(feed, {r["stop_id"]: r["name"] for r in node_names})
         plans: dict[str, _TripPlan] = {}
+        variants: dict[str, dict[dt.date, _ParallelPass]] = {}
         per_line: dict[str, dict[str, Any]] = {}
         unmapped: Counter[str] = Counter()
         index = TripsByStop(feed)
@@ -272,6 +330,24 @@ async def import_gtfs(
             own_ids = {s.id for s in segments}
             for trip in trips:
                 route = route_for_trip(spec, trip)
+                if route is not None and (original := route.override.replaces_segment):
+                    if len(segments) != 1:
+                        raise ValueError(f"La variante {spec.line.id} necesita un único tramo")
+                    new = segments[0].id
+                    if original.split(":")[1:] != new.split(":")[1:] or not any(
+                        section.id == original for other in others for section in other.segments
+                    ):
+                        raise ValueError(f"Falta el tramo {original} con los extremos de {new}")
+                    for day, source in route.observed_sources(
+                        trip, feed.service_dates.get(trip.service_id, set()), operator_id
+                    ).items():
+                        changes = variants.setdefault(trip.trip_id, {})
+                        if day in changes:
+                            raise ValueError(f"Dos variantes en {trip.trip_id} el {day}")
+                        changes[day] = _ParallelPass(original, new, source)
+                        rules[route.override.id] += 1
+                        imported_numbers.add(trip.train_number)
+                    continue
                 calls = calls_for_trip(trip, feed, spec, nodes=nodes, others=others, route=route)
                 plan = plans.setdefault(trip.trip_id, _TripPlan(trip, calls))
                 if route is not None and route.override.observations is not None:
@@ -310,10 +386,13 @@ async def import_gtfs(
                 "resolution": dict(resolutions),
                 "route_overrides": dict(rules),
             }
+        _separate_observed_days(plans, feed, variants)
         # Un baipás lleva los trenes que la línea de la que sale ha mandado por él.
         for current in network.lines:
             spec = current.spec
-            if spec.line.bypass_of is None:
+            if spec.line.bypass_of is None and not any(
+                r.replaces_segment for r in spec.route_overrides
+            ):
                 continue
             own_ids = {s.id for s in current.segments}
             through = [
@@ -326,7 +405,7 @@ async def import_gtfs(
                 "train_numbers": len({plan.trip.train_number for plan, _ in through}),
                 "passes": dict(Counter(p.kind for _, passes in through for p in passes)),
                 "resolution": dict(Counter(plan.resolution for plan, _ in through)),
-                "route_overrides": {},
+                "route_overrides": per_line.get(spec.line.id, {}).get("route_overrides", {}),
             }
         feed_version = (
             f"{feed_path.name}:{feed.feed_start.isoformat()}..{feed.feed_end.isoformat()}"
@@ -419,7 +498,11 @@ async def _insert_services(
     passes: list[tuple[Any, ...]] = []
     later_passes: list[tuple[Any, ...]] = []
     for plan in plans:
-        dates = sorted(feed.service_dates.get(plan.trip.service_id, set()))
+        dates = sorted(
+            feed.service_dates.get(plan.trip.service_id, set())
+            if plan.active_dates is None
+            else plan.active_dates
+        )
         if not dates:
             continue
         trip, calls = plan.trip, plan.calls

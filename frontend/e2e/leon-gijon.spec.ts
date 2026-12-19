@@ -66,7 +66,7 @@ test.describe('La línea León – Oviedo – Gijón por la variante de Pajares'
   })
 
   test('fuera de la variante el tramo es de ancho ibérico, a 3 kV, y no enseña la fila del ancho', async ({ page }) => {
-    await page.goto('/tramo/leon-oviedo-gijon:mieres-puente:llamaquique')
+    await page.goto('/tramo/leon-oviedo-gijon:mieres-puente:padrun-sur')
     await expect(page.getByTestId('detalle-tramo')).toBeVisible()
     await expect(page.getByTestId('tramo-atributo-gauge')).toHaveCount(0)
     await expect(page.getByTestId('tramo-atributo-proteccion_tren')).toHaveText('ASFA')

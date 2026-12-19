@@ -1,0 +1,50 @@
+import { expect, test } from '@playwright/test'
+
+import type { ClosureResult, SegmentServicesOut } from '../src/data/types.ts'
+
+const arco = 'variante-olloniego:padrun-sur:padrun-norte'
+const directo = 'leon-oviedo-gijon:padrun-sur:padrun-norte'
+const comprobados = ['04060', '04170']
+
+test('las dos vías de El Padrún tienen un esquema propio y se pueden distinguir', async ({ page }) => {
+  await page.goto('/linea/variante-olloniego')
+  const esquema = page.getByTestId('esquema')
+  await expect(esquema.getByRole('button', { name: /^Tramo / })).toHaveCount(1)
+  await expect(esquema.getByTestId('esquema-nodo-padrun-sur')).toBeVisible()
+  await expect(esquema.getByTestId('esquema-nodo-padrun-norte')).toBeVisible()
+  await expect(esquema.getByTestId('esquema-nodo-olloniego')).toHaveCount(0)
+  await page.goto('/linea/leon-oviedo-gijon')
+  await expect(esquema.getByRole('button', { name: /^Tramo / })).toHaveCount(13)
+  await expect(esquema.getByTestId('esquema-nodo-padrun-sur')).toBeVisible()
+  await expect(esquema.getByTestId('esquema-nodo-padrun-norte')).toBeVisible()
+})
+
+test('dos pasos por Olloniego el 18 de diciembre, sin repetirlos en la 130 @api', async ({ request }) => {
+  for (const date of ['2026-12-17', '2026-12-18', '2026-12-19']) {
+    const numeros = date === '2026-12-18' ? comprobados : []
+    for (const segment_id of [arco, directo]) {
+      const r = await request.get('/api/segments/' + segment_id + '/services?date=' + date)
+      expect(r.ok()).toBe(true)
+      const tramo = await r.json() as SegmentServicesOut
+      const trenes = tramo.passes.map((p) => p.service.train_number).sort()
+      if (segment_id === arco) {
+        expect(trenes).toEqual(numeros)
+        for (const paso of tramo.passes) {
+          expect(paso.km_increasing).toBe(false)
+          expect(paso.service.itinerary).toEqual({
+            line_id: 'variante-olloniego', source_id: 'renfe-132-18-' + paso.service.train_number,
+          })
+        }
+      } else {
+        expect(trenes.length).toBeGreaterThan(0)
+        expect(trenes.filter((n) => numeros.includes(n))).toEqual([])
+      }
+      const c = await request.post('/api/simulations/closure', {
+        data: { segment_id, date, start: '00:00', end: '23:59' },
+      })
+      expect(c.ok()).toBe(true)
+      const cierre = await c.json() as ClosureResult
+      expect(cierre.items.map((p) => p.service.train_number).sort()).toEqual(trenes)
+    }
+  }
+})

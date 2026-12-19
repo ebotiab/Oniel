@@ -431,6 +431,7 @@ def test_snapshot_alternatives_add_up_with_the_counts_of_each_line(
         "enlace-aljucen-la-garrovilla",
         "enlace-atocha-chamartin",
         "vitoria-irun",
+        "variante-olloniego",
         "enlace-la-encina-caudete",
         "enlace-principe-pio-pinar",
         "avila-salamanca",
@@ -679,7 +680,8 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     ] == [(20, 20)] * 4
     # La entrada occidental desde Cieza permite rodear el último tramo de la 354.
     # Los tres tramos de la variante de Pajares tienen otro camino por Busdongo.
-    assert (len(none), len(without)) == (343, 790)
+    # En el Padrún quedan dos accesos comunes y dos trazados alternativos entre ellos.
+    assert (len(none), len(without)) == (344, 791)
     cieza = [s for s in exported.segments if s.segment_id.startswith("chinchilla-murcia:")]
     assert [(s.trains, s.without_alternative) for s in cieza] == [(0, 0)] * 8
     assert [
@@ -923,7 +925,7 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     # y vuelven a compartir la vía en Pola de Lena.
     gijon = [s for s in exported.segments if s.segment_id.startswith(f"{LEON_GIJON}:")]
     assert [(s.trains, s.without_alternative) for s in gijon] == (
-        [(16, 16)] + [(14, 0)] * 3 + [(16, 16)] * 5 + [(14, 14)] * 2
+        [(16, 16)] + [(14, 0)] * 3 + [(16, 16)] * 3 + [(16, 0)] + [(16, 16)] * 3 + [(14, 14)] * 2
     )
     assert _of(gijon, f"{LEON_GIJON}:la-robla-av:campomanes-av").with_alternative == 14
     rampa = [s for s in exported.segments if s.segment_id.startswith("rampa-pajares:")]
@@ -985,6 +987,7 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
         "alicante-elx-murcia:",
         "chinchilla-murcia:",
         "rampa-pajares:",
+        "variante-olloniego:",
         f"{LAV_OURENSE}:",
         f"{LAV_BURGOS}:",
         f"{LEON_GIJON}:",
