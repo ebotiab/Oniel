@@ -1044,7 +1044,7 @@ def test_validate_reports_the_rules_and_no_problems() -> None:
         assert r["gtfs"]["route_overrides"] == expected[name]
         assert "indeterminado" not in r["gtfs"]["passes"]
     granada = reports[LBMG_SPEC.name]["gtfs"]
-    assert granada["trips"] == 34 and granada["passes"] == {"publicado": 6, "estimado": 62}
+    assert granada["trips"] == 22 and granada["passes"] == {"publicado": 6, "estimado": 38}
     assert reports[CONV_SPEC.name]["gtfs"]["trips"] == 290 + 20 + 267
     assert reports[SPEC.name]["gtfs"]["trips"] == 311 + 47 + 36 + 132 + 40
     assert reports[MZCR_SPEC.name]["gtfs"]["trips"] == 144

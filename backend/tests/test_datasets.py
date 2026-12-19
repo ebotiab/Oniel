@@ -221,7 +221,7 @@ async def test_a_new_file_keeps_the_previous_dataset(
     assert old["source_id"] == new["source_id"] == FEED_SOURCE_ID
     assert old["operator_id"] == new["operator_id"] == FEED_OPERATOR_ID
     assert (old["valid_from"], old["valid_to"]) == (dt.date(2026, 11, 7), dt.date(2027, 9, 29))
-    # el anterior sigue entero y el nuevo tiene un viaje menos. En cada edición, 22 son los Media
+    # el anterior sigue entero y el nuevo tiene un viaje menos. En cada edición, diez son los Media
     # Distancia de la línea de Linares-Baeza a Granada, que no pasan por ninguna otra
     # y 555 más, los de la alta velocidad de Barcelona que no estaban ya en otra línea (571
     # menos los 16 que también recorren la convencional o las líneas de Málaga y Granada), y 13
@@ -249,7 +249,7 @@ async def test_a_new_file_keeps_the_previous_dataset(
     assert (
         await _count(conn, "services", FEED_DATASET_ID)
         == 601
-        + 22
+        + 10
         + 15
         + 37
         + 555
@@ -297,7 +297,7 @@ async def test_a_new_file_keeps_the_previous_dataset(
     assert (
         await _count(conn, "services", NEWER_ID)
         == 600
-        + 22
+        + 10
         + 15
         + 37
         + 555
@@ -344,7 +344,7 @@ async def test_a_new_file_keeps_the_previous_dataset(
     )
     # (los 267 de la convencional son los de los trenes de la línea de Extremadura entre
     # Madrid-Atocha Cercanías y la bifurcación Planetario)
-    passes = (4241 + 121) + (1143 + 267 + 414) + (60 + 372) + (62 + 6) + (478 + 516)
+    passes = (4241 + 121) + (1143 + 267 + 414) + (60 + 372) + (38 + 6) + (478 + 516)
     passes += (1226 + 68) + 498  # las dos líneas de alta velocidad a Málaga y a Granada
     # la alta velocidad de Barcelona, todos estimados: 7.148 en la línea y 97 y 224 en los
     # baipases de Zaragoza y de Lleida. Serían 7.984 si el tren que no para figuraba por la
@@ -836,7 +836,7 @@ async def test_importing_the_same_file_again_duplicates_nothing(
     # 409 del final, los de las cuatro líneas de Extremadura
     assert (
         await _count(conn, "services", NEWER_ID)
-        == 637
+        == 625
         + 37
         + 555
         + 8
@@ -880,7 +880,7 @@ async def test_importing_the_same_file_again_duplicates_nothing(
         + 8  # seis de Santander y dos de León en la 780
         + 1  # de Ourense a Guillarei
     )
-    assert await conn.fetchval("SELECT count(*) FROM services") == 638 + 637 + 2 * (
+    assert await conn.fetchval("SELECT count(*) FROM services") == 626 + 625 + 2 * (
         37
         + 555
         + 8
@@ -967,7 +967,7 @@ async def test_import_all_takes_several_files_and_drops_undeclared_datasets(
     assert [g["dataset"]["id"] for g in result["gtfs"]] == [FEED_DATASET_ID, NEWER_ID]
     # los 409 del final son los de las cuatro líneas de Extremadura que no estaban en otra
     assert [g["trips_imported"] for g in result["gtfs"]] == [
-        638
+        626
         + 37
         + 555
         + 8
@@ -1010,7 +1010,7 @@ async def test_import_all_takes_several_files_and_drops_undeclared_datasets(
         + 10  # seis viajes de Llanes y cuatro de Santander en la 770
         + 8  # seis de Santander y dos de León en la 780
         + 1,  # de Ourense a Guillarei
-        637
+        625
         + 37
         + 555
         + 8
@@ -1093,7 +1093,7 @@ async def test_import_all_takes_several_files_and_drops_undeclared_datasets(
     result = await run(both[:1], tmp_path)
     assert result["datasets_removed"] == [NEWER_ID]
     assert await conn.fetchval("SELECT count(*) FROM services") == (
-        638
+        626
         + 37
         + 555
         + 8

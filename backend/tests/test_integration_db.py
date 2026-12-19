@@ -213,7 +213,7 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
     # Los 20 Intercity que llegan o salen por Manzanares cuentan en las dos.
     # Los 144 de Manzanares a Ciudad Real ya estaban en la convencional. En el ramal
     # de Jaén no hay trenes. Los autobuses no aportan viajes ni pasos en la red.
-    # De los 34 de Linares-Baeza a Granada, 12 Alvia ya estaban en la LAV.
+    # De los 22 de Linares-Baeza a Granada, 12 Alvia ya estaban en la LAV.
     # De los 142 de la línea de Alcázar de San Juan a Albacete, 127 ya estaban en la convencional
     # y 15 solo paran en ella una vez (Regional Exprés entre Alcázar de San Juan y Valencia).
     # La alta velocidad de Barcelona añade 571 viajes, de los que 16 ya estaban: los Alvia
@@ -247,7 +247,7 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
     # Valladolid y 6, los Alvia de Barcelona a León y Galicia, en la de Barcelona. Eran 66 con
     # los 6 regionales de Valladolid a Burgos y Miranda de Ebro, que van por la línea
     # convencional y entran ahora con la de Burgos a Vitoria
-    trips = 311 + 310 - 20 + 22 + 15 + 37 + 571 - 16 + 8 + 13 + 465 + 92 + 175 + 661 + 425 - 16
+    trips = 311 + 310 - 20 + 10 + 15 + 37 + 571 - 16 + 8 + 13 + 465 + 92 + 175 + 661 + 425 - 16
     trips += 60
     # En València – Alicante por Xàtiva quedan fuera las 119 variantes de la C2 con
     # los autobuses a Alcoi. Otros 130 viajes ya estaban en otra línea.
@@ -588,12 +588,12 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
     assert gtfs1["lines"][JAEN]["route_overrides"] == {}
     assert gtfs1["lines"][JAEN]["passes"] == {}
     assert gtfs1["lines"][MZCR]["passes"] == {"publicado": 124 * 3, "estimado": 20 * 3}
-    assert gtfs1["lines"][LBMG]["trips"] == 22 + 12
+    assert gtfs1["lines"][LBMG]["trips"] == 10 + 12
     assert gtfs1["lines"][ALBACETE]["trips"] == 127 + 15 + 38
     assert gtfs1["lines"][ALBACETE]["route_overrides"] == {}
     assert gtfs1["lines"][ALBACETE]["passes"] == {"publicado": 555, "estimado": 911}
     assert gtfs1["lines"][LBMG]["route_overrides"] == {}
-    assert gtfs1["lines"][LBMG]["passes"] == {"publicado": 6, "estimado": 62}
+    assert gtfs1["lines"][LBMG]["passes"] == {"publicado": 6, "estimado": 38}
     assert "indeterminado" not in gtfs1["passes"] and gtfs1["unmapped_stops"] == {}
     # Ouigo: 25 viajes Madrid–Córdoba–Sevilla o Málaga (4 de ellos vienen de Barcelona o siguen
     # hasta allí), todos por la LAV y ninguno por las líneas convencionales. Solo paran en Madrid,
@@ -866,7 +866,7 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
     assert c["services"] == trips + 47 + 22
     # (los 267 de la convencional son los de los trenes de la línea de Extremadura entre
     # Madrid-Atocha Cercanías y la bifurcación Planetario)
-    renfe_passes = (4241 + 121) + (1143 + 267 + 414) + (60 + 372) + (62 + 6) + (478 + 516)
+    renfe_passes = (4241 + 121) + (1143 + 267 + 414) + (60 + 372) + (38 + 6) + (478 + 516)
     renfe_passes += (1226 + 68) + 498 + 7148 + 97 + 224 + 5302 + 1979 + (677 + 120) + (4169 + 2107)
     # Extremadura: Madrid – Plasencia, Plasencia – Badajoz, el ramal de Mérida y el trazado antiguo
     renfe_passes += (2051 + 582) + (2247 + 134) + 344 + (26 + 26)
@@ -3161,7 +3161,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
     # Daimiel y Almagro son las dos estaciones de la tercera línea, y Mengíbar-Artichuela y Jaén,
     # las de la cuarta; con esta hay 9 servicios más el día de referencia, los trenes de Jaén
     # que no entraban en la convencional. La de Linares-Baeza a Granada trae cinco estaciones
-    # más y los 12 Media Distancia de ese día que no pasan por ninguna otra línea. La de Alcázar
+    # más y los ocho regionales de ese día que no pasan por ninguna otra línea. La de Alcázar
     # de San Juan a Albacete trae 7 estaciones, de Campo de Criptana a Albacete, y un servicio
     # más: de sus 17 trenes de ese día, 16 ya estaban en la convencional y el otro, un Regional
     # Exprés de Alcázar de San Juan a Valencia, solo para en ella una vez.
@@ -3315,6 +3315,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
     assert (
         cov["service_count"]
         == 619
+        - 2  # los números 37087 y 37366 son plazas en los trenes de Madrid
         - 6  # los seis números de autobús de Zaragoza a València y vuelta
         - 22
         + 117
@@ -3529,6 +3530,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
             + 6  # dependencias, bloqueo y transporte alternativo de la 342
             + 4  # dependencias, bloqueos y restricción de capacidad de la 420
             + 4  # 468 y cambiador de Antequera
+            + 2  # el plan de Huércal-Viator y el cuadro de los trenes de Madrid
             + 4  # paradas del Jalón, dos relaciones y estudio de Transportes
             + 3  # dependencias y dos anejos del estudio de Hortaleza
         )

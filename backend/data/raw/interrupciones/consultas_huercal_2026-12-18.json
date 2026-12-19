@@ -1,0 +1,23 @@
+{
+  "descripcion": "Plan de transporte en Almería y oferta regional de plazas en los trenes de Madrid. Fichas de consulta sin reproducir los textos y el cuadro de Renfe.",
+  "consultas": [
+    {
+      "source_id": "renfe-huercal-viator-2026-02",
+      "titulo": "Renfe inicia la venta de billetes con origen o destino la estación de Huércal-Viator",
+      "url": "https://grupo.renfe.com/es/es/sala-de-prensa/avisos/2026/febrero/inicio-venta-billetes-huercal-viator",
+      "consulta": "2026-12-18T22:05:41+01:00",
+      "sha256": "914a6929a87a7c69f6de0c5146ca1b0553f6392ac0e919cd139d840e73d00ac3",
+      "resumen": "El servicio ferroviario termina en Huércal-Viator mientras duran las obras de acceso a Almería. Desde esa estación y hasta Almería se hace transbordo en autobús.",
+      "alcance": "En ambas direcciones se separan las horas del tren y las del autobús en el código 56310. Se conserva el recorrido ferroviario de los ocho regionales y del tren a Madrid."
+    },
+    {
+      "source_id": "renfe-trenes-comerciales-2026-11-11-huercal",
+      "titulo": "Trenes de servicios comerciales de Renfe del 11 de noviembre de 2026",
+      "url": "https://grupo.renfe.com/content/dam/grupo-renfe/sala-de-prensa/sala-de-prensa/general/pdf-y-otros/Trenes%20Servicios%20Comerciales%2011%20noviembre%202026.pdf",
+      "consulta": "2026-12-18T22:05:41+01:00",
+      "sha256": "b93da3641bbf9bfd652d0186f7423ef54231b299319f2558f17fa582b995515f",
+      "resumen": "El cuadro de Huércal-Viator a Madrid reúne en cada sentido dos números de venta. El 37087 comparte tren con el 02087 y el 37366 con el 02366 entre Granada y Huércal-Viator. En Almería se indica el autobús.",
+      "alcance": "Las dos ofertas de plazas regionales se comprueban por fecha, parada y hora. No añaden otro paso por el mismo tramo."
+    }
+  ]
+}

@@ -103,6 +103,7 @@ async def test_import_all_skips_when_nothing_changed(capfire: CaptureLogfire) ->
             + 312  # los trenes de la convencional tras aplicar los transbordos de Almuradiel
             - 22
             + 22  # los regionales de Manzanares que añaden viajes
+            - 12  # las plazas de los trenes de Madrid a Huércal-Viator
             + 15
             + 37
             + 555
