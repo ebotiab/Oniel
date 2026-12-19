@@ -1,0 +1,32 @@
+{
+  "commit": "14fab3579be0afb96dcf8e1bcd9d1831dec197c2",
+  "prueba": "En el visor publicado se tomaron tres muestras seguidas tras abrir el esquema de la línea 050. Se verifican diez uniones de la línea en el índice y el detalle, las cuatro agujas de los dos baipases en el índice y el número de vértices de cinco tramos que incluyen los accesos por Zaragoza y Lleida y los túneles hasta Camp de Tarragona. En cada una se comprobaron al menos 950 píxeles de la tinta oscura de la vía, distribuidos en al menos 12 franjas horizontales y 5 verticales del lienzo. Los tiempos incluyen la carga del mapa base y la captura de la pantalla en la máquina de prueba.",
+  "equipos": [
+    {
+      "vista": "movil",
+      "ruta": "/linea/lav-madrid-barcelona",
+      "comprobado": "2026-12-19T14:39:15.287Z",
+      "ancho": 413,
+      "alto": 839,
+      "muestras_ms": [
+        10170,
+        10699,
+        11287
+      ],
+      "errores": 0
+    },
+    {
+      "vista": "escritorio",
+      "ruta": "/linea/lav-madrid-barcelona",
+      "comprobado": "2026-12-19T14:39:36.294Z",
+      "ancho": 1440,
+      "alto": 900,
+      "muestras_ms": [
+        18578,
+        19310,
+        20499
+      ],
+      "errores": 0
+    }
+  ]
+}

@@ -1,0 +1,167 @@
+{
+  "commit": "14fab3579be0afb96dcf8e1bcd9d1831dec197c2",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-19T15:38:37+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-19T14:39:02.884Z",
+    "fin": "2026-12-19T14:40:28.779Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1322,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/lav-madrid-barcelona:bif-huesca:bif-canal-imperial",
+        "identificador": "detalle-tramo",
+        "t": 4079,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/baipas-zaragoza:bif-moncasi:bif-canal-imperial",
+        "identificador": "detalle-tramo",
+        "t": 3278,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/lav-madrid-barcelona:bif-les-torres-de-sanui:lleida-pirineus",
+        "identificador": "detalle-tramo",
+        "t": 6242,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/baipas-lleida:bif-les-torres-de-sanui:bif-artesa-de-lleida",
+        "identificador": "detalle-tramo",
+        "t": 3737,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/lav-madrid-barcelona:l-espluga-de-francoli:camp-de-tarragona",
+        "identificador": "detalle-tramo",
+        "t": 6255,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/baipas-lleida:bif-les-torres-de-sanui:bif-artesa-de-lleida/cierre/2026-12-21/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 7350,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/madrid-puerta-de-atocha/barcelona-sants",
+        "identificador": "comparador",
+        "t": 1293,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/barcelona-sants/madrid-puerta-de-atocha",
+        "identificador": "comparador",
+        "t": 1931,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-21",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 21,
+      "tiles.openfreemap.org net::ERR_ABORTED": 7
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 98
+  },
+  "movil": {
+    "inicio": "2026-12-19T14:40:28.888Z",
+    "fin": "2026-12-19T14:41:29.615Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1434,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/lav-madrid-barcelona:bif-huesca:bif-canal-imperial",
+        "identificador": "detalle-tramo",
+        "t": 4399,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/baipas-zaragoza:bif-moncasi:bif-canal-imperial",
+        "identificador": "detalle-tramo",
+        "t": 4646,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/lav-madrid-barcelona:bif-les-torres-de-sanui:lleida-pirineus",
+        "identificador": "detalle-tramo",
+        "t": 4123,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/baipas-lleida:bif-les-torres-de-sanui:bif-artesa-de-lleida",
+        "identificador": "detalle-tramo",
+        "t": 4036,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/lav-madrid-barcelona:l-espluga-de-francoli:camp-de-tarragona",
+        "identificador": "detalle-tramo",
+        "t": 6274,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/baipas-lleida:bif-les-torres-de-sanui:bif-artesa-de-lleida/cierre/2026-12-21/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 6486,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/madrid-puerta-de-atocha/barcelona-sants",
+        "identificador": "comparador",
+        "t": 1445,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/barcelona-sants/madrid-puerta-de-atocha",
+        "identificador": "comparador",
+        "t": 2734,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-21",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "tiles.openfreemap.org net::ERR_ABORTED": 7,
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 19
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 91
+  }
+}
