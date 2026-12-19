@@ -1,0 +1,32 @@
+{
+  "commit": "33b764aa693da76672e2cbff56e3060930a865f0",
+  "prueba": "En el visor publicado se tomaron tres muestras seguidas tras abrir el esquema del Jalón. La curva de Sigüenza a la aguja de Torralba termina en el km 98,219 y se comprueba en el índice (8 vértices) y en la ficha (325). La salida de Delicias hacia Portillo se mide en 1,516 km y se comprueba que las dos fichas enlazan en el andén convencional, a menos de medio metro. En cada una se comprobaron al menos 950 píxeles de la tinta oscura de la vía, distribuidos en al menos 12 franjas horizontales y 5 verticales del lienzo. Los tiempos incluyen la carga del mapa base y la captura de la pantalla en la máquina de prueba.",
+  "equipos": [
+    {
+      "vista": "movil",
+      "ruta": "/linea/guadalajara-casetas",
+      "comprobado": "2026-12-19T13:06:18.335Z",
+      "ancho": 413,
+      "alto": 839,
+      "muestras_ms": [
+        10034,
+        10608,
+        11137
+      ],
+      "errores": 0
+    },
+    {
+      "vista": "escritorio",
+      "ruta": "/linea/guadalajara-casetas",
+      "comprobado": "2026-12-19T13:06:31.223Z",
+      "ancho": 1440,
+      "alto": 900,
+      "muestras_ms": [
+        5145,
+        11570,
+        12514
+      ],
+      "errores": 0
+    }
+  ]
+}

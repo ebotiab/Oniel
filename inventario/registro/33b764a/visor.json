@@ -1,0 +1,139 @@
+{
+  "commit": "33b764aa693da76672e2cbff56e3060930a865f0",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-19T14:05:28+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-19T13:05:55.944Z",
+    "fin": "2026-12-19T13:06:35.535Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 911,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/guadalajara-casetas:siguenza:aguja-torralba",
+        "identificador": "detalle-tramo",
+        "t": 2836,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/zaragoza-castejon-logrono:zaragoza-delicias:aguja-cim-zaragoza",
+        "identificador": "detalle-tramo",
+        "t": 4295,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/zaragoza-delicias-miraflores:zaragoza-delicias:zaragoza-portillo",
+        "identificador": "detalle-tramo",
+        "t": 5102,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/zaragoza-delicias-miraflores:zaragoza-delicias:zaragoza-portillo/cierre/2026-12-21/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 5774,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/zaragoza-delicias/zaragoza-miraflores",
+        "identificador": "comparador",
+        "t": 1171,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/zaragoza-miraflores/zaragoza-delicias",
+        "identificador": "comparador",
+        "t": 1101,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-21",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 10,
+      "tiles.openfreemap.org net::ERR_ABORTED": 30
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 47
+  },
+  "movil": {
+    "inicio": "2026-12-19T13:06:35.943Z",
+    "fin": "2026-12-19T13:07:01.201Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 594,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/guadalajara-casetas:siguenza:aguja-torralba",
+        "identificador": "detalle-tramo",
+        "t": 1098,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/zaragoza-castejon-logrono:zaragoza-delicias:aguja-cim-zaragoza",
+        "identificador": "detalle-tramo",
+        "t": 3103,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/zaragoza-delicias-miraflores:zaragoza-delicias:zaragoza-portillo",
+        "identificador": "detalle-tramo",
+        "t": 3347,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/zaragoza-delicias-miraflores:zaragoza-delicias:zaragoza-portillo/cierre/2026-12-21/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 3396,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/zaragoza-delicias/zaragoza-miraflores",
+        "identificador": "comparador",
+        "t": 718,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/zaragoza-miraflores/zaragoza-delicias",
+        "identificador": "comparador",
+        "t": 901,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-21",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "tiles.openfreemap.org net::ERR_ABORTED": 1,
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 6
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 43
+  }
+}
