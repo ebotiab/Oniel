@@ -396,7 +396,8 @@ async def test_a_new_file_keeps_the_previous_dataset(
     passes += 91  # el enlace de Monforte del Cid: los viajes que paran en Alicante, estimados
     # Extremadura, estimados y publicados: la convencional de Madrid a Plasencia, la línea nueva
     # hasta Badajoz, el ramal de Mérida (todos estimados) y el trazado antiguo por Cañaveral
-    passes += (2051 + 582) + (2247 + 134) + 344 + (26 + 26)
+    passes += (2051 + 582) + 1999 + 344 + (26 + 26)
+    passes += (391 + 50) + 78 + 41 + 57  # La Isla–San Nicolás y los tres enlaces con la 026
     passes += 739 + 2480  # de València a Alicante, sin los enlaces de la C2
     passes += 2375 + 3164  # Madrid a Valladolid con el acceso de Ávila
     passes += 372 + 993  # la de Palencia a Santander, publicados y estimados
@@ -417,7 +418,7 @@ async def test_a_new_file_keeps_the_previous_dataset(
     passes += 6 * 39 + 4 * 53  # hasta Llanes o hasta Santander
     passes += 6 * 38 + 2 * 13  # Santander y el acceso a Bilbao desde Aranguren
     passes += 2 * 50  # los dos trenes de León ya están contados en la 780
-    # los tres enlaces de #260: Soto de Cerrato, Aljucén a La Garrovilla y el túnel de Madrid
+    # los tres enlaces de #260: Soto de Cerrato, Aljucén a La Isla y el túnel de Madrid
     passes += 6 + 128 + (555 + 387)
     passes += 1427 + 342  # Vitoria–Irún
     passes += 462 + 78  # ampliación a La Encina y enlace a Caudete

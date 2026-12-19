@@ -81,10 +81,9 @@ NODES = {
         "bif-la-aldihuela",
         "bif-penas-blancas",
         "bif-granja-las-encinas",
-        "garrovilla-las-vegas",
-        "montijo",
-        "montijo-el-molino",
-        "guadiana",
+        "bif-la-isla-026",
+        "bif-montijo-este-026",
+        "bif-montijo-oeste-026",
         "bif-san-nicolas",
         "badajoz",
     ],
@@ -133,22 +132,22 @@ LAV_SINGLE = {
     "bif-casa-de-la-torre:caceres",
     "caceres:bif-la-aldihuela",
     "bif-penas-blancas:bif-granja-las-encinas",
-    "montijo:montijo-el-molino",
-    "montijo-el-molino:guadiana",
-    "guadiana:bif-san-nicolas",
+    "bif-montijo-este-026:bif-montijo-oeste-026",
+    "bif-montijo-oeste-026:bif-san-nicolas",
     "bif-san-nicolas:badajoz",
 }
 
-#: Paradas que quedan «a un lado» de la línea nueva, con sus dos salidas: Mérida y las tres
+#: Paradas que quedan «a un lado» de la línea nueva, con sus dos salidas: Mérida, Montijo y las tres
 #: estaciones del trazado antiguo por Cañaveral.
 ASIDE = {
-    "37500": ["bif-granja-las-encinas", "garrovilla-las-vegas"],
+    "37500": ["bif-granja-las-encinas", "bif-la-isla-026"],
+    "37603": ["bif-montijo-este-026", "bif-montijo-oeste-026"],
     "35301": ["bif-san-esteban", "bif-casa-de-la-torre"],
     "35302": ["bif-san-esteban", "bif-casa-de-la-torre"],
     "35303": ["bif-san-esteban", "bif-casa-de-la-torre"],
 }
 #: El tramo de la línea nueva que une la bifurcación Granja-Las Encinas con Garrovilla-Las Vegas.
-CURVE = "bif-granja-las-encinas:garrovilla-las-vegas"
+CURVE = "bif-granja-las-encinas:bif-la-isla-026"
 
 #: Los viajes del fichero de pruebas por línea: cuántos son y de qué producto («PROXIMDAD» es
 #: como lo escribe el fichero de Renfe).
@@ -175,6 +174,9 @@ RULES = {
         "desde-plasencia-tras-navalmoral": 37,
         # con los 13 Regional Exprés que siguen a Cáceres por Cañaveral
         "desde-plasencia-tras-monfrague": 59,
+        "caceres-sin-itinerario-confirmado": 6,
+        "por-guadiana": 34,
+        "desde-el-molino": 16,
     },
     MERIDA: {},
     OLD: {},
@@ -204,7 +206,9 @@ SHAPES = {
         ("badajoz", "caceres"): 82,
         ("bif-granja-las-encinas", "caceres"): 7,
         # de Mérida a Badajoz: salen de Mérida por Aljucén y entran junto a Garrovilla-Las Vegas
-        ("badajoz", "garrovilla-las-vegas"): 52,
+        ("badajoz", "bif-san-nicolas"): 34,
+        ("badajoz", "bif-montijo-oeste-026"): 16,
+        ("badajoz", "bif-la-isla-026"): 2,
     },
     MERIDA: {
         # los que vienen de Cáceres o van hacia ella, por el enlace
@@ -219,14 +223,14 @@ BY_SEGMENT = {
     MADRID: [267] * 4 + [203] * 3 + [172] * 5 + [96],
     # los 13 del trazado antiguo se saltan los tres tramos de San Esteban a Casa de la Torre; por
     # el de Granja-Las Encinas a Garrovilla-Las Vegas solo pasan los 61 que no entran en Mérida
-    LAV: [113, 100, 176, 176, 189] + [207] * 3 + [61] + [189] * 5,
+    LAV: [113, 100, 176, 176, 189] + [207] * 3 + [55, 133, 92, 155, 189],
     MERIDA: [146, 198],
     OLD: [13] * 4,
 }
 #: Pasos de cada clase.
 KINDS = {
     MADRID: {"estimado": 2051, "publicado": 582},
-    LAV: {"estimado": 2247, "publicado": 134},
+    LAV: {"estimado": 1999},
     MERIDA: {"estimado": 344},
     OLD: {"estimado": 26, "publicado": 26},
 }
@@ -270,6 +274,18 @@ def resolved(
     lines: list[LoadedLine] = [loaded_line(net) for net in nets.values()]
     lines.append(loaded_line(build_network(conv_spec, DATA_DIR)))
     lines.append(loaded_line(build_network(load_network_spec(CHAPARRAL_SPEC), DATA_DIR)))
+    for ident in (
+        "la-isla-san-nicolas",
+        "enlace-aljucen-la-garrovilla",
+        "enlace-bif-la-isla",
+        "enlace-montijo-este",
+        "enlace-montijo-oeste",
+    ):
+        lines.append(
+            loaded_line(
+                build_network(load_network_spec(DATA_DIR / "curated" / f"{ident}.json"), DATA_DIR)
+            )
+        )
     out: dict[str, list[Resolved]] = {}
     for line_id, net in nets.items():
         own = next(line for line in lines if line.line_id == line_id)
@@ -283,8 +299,15 @@ def resolved(
                 route,
             )
             assert all(c.node_id or c.exit_node_ids for c in calls), trip.train_number
-            passes, resolution = resolve_passes(calls, own.nodes, segments)
-            assert resolution == "completa", trip.train_number
+            unknown = route.override.unresolved_between_nodes if route else None
+            passes, resolution = resolve_passes(
+                calls, own.nodes, segments, unresolved_between_nodes=unknown
+            )
+            if line_id == LAV and trip.train_number == "17031":
+                assert resolution == "parcial"
+                assert all("no está confirmado" in p.basis for p in passes)
+            else:
+                assert resolution == "completa", trip.train_number
             out[line_id].append(Resolved(trip, route.override.id if route else None, passes))
     return out
 
@@ -382,10 +405,6 @@ def test_stations_and_junctions(nets: dict[str, BuiltNetwork]) -> None:
         LAV: [
             "plasencia",
             "caceres",
-            "garrovilla-las-vegas",
-            "montijo",
-            "montijo-el-molino",
-            "guadiana",
             "badajoz",
         ],
         MERIDA: ["merida"],
@@ -401,7 +420,7 @@ def test_stations_and_junctions(nets: dict[str, BuiltNetwork]) -> None:
     }
     # las bifurcaciones no llevan código de estación
     junctions = [n.spec for net in nets.values() for n in net.nodes if n.spec.kind != "estacion"]
-    assert len(junctions) == 3 + 8 + 2 + 1
+    assert len(junctions) == 3 + 11 + 2 + 1
     assert all(n.kind == "bifurcacion" and n.adif_code is None for n in junctions)
 
 
@@ -504,7 +523,7 @@ def test_tracks_by_segment(nets: dict[str, BuiltNetwork]) -> None:
         tracks = segment.attributes["tracks"]
         assert tracks.source_id == MAP
     double_km = sum(s.length_km for s in lav.segments if s.tracks == 2)
-    assert double_km == pytest.approx(112.174, abs=0.001)
+    assert double_km == pytest.approx(110.295, abs=0.001)
     assert all(s.tracks == 1 for line in (MERIDA, OLD) for s in nets[line].segments)
 
 
@@ -571,7 +590,7 @@ def test_the_declared_speed_wins_over_the_platform_of_the_new_line(
     assert by_id["bif-el-chaparral:bif-san-esteban"].typical_speed_kmh == 85
     tramo = next(x for x in nets[LAV].segments if x.id.endswith(":caceres:bif-la-aldihuela"))
     assert (tramo.max_speed_kmh, tramo.typical_speed_kmh) == (145, 120)
-    assert [s.max_speed_kmh for s in nets[LAV].segments] == [130, *[200] * 3, 195, 145, *[200] * 8]
+    assert [s.max_speed_kmh for s in nets[LAV].segments] == [130, *[200] * 3, 195, 145, *[200] * 7]
     assert [s.max_speed_kmh for s in nets[MERIDA].segments] == [120, 100]
     assert [s.max_speed_kmh for s in nets[OLD].segments] == [155, 120, 120, 120]
 
@@ -584,7 +603,21 @@ def test_signalling_of_the_map(nets: dict[str, BuiltNetwork]) -> None:
         for segment in nets[line].segments:
             attributes = segment.attributes
             for key in ("proteccion_tren", "bloqueo", "mando"):
-                assert (attributes[key].source_id, attributes[key].checked_on) == (MAP, CHECKED)
+                checked = (
+                    dt.date(2026, 12, 19)
+                    if line == LAV
+                    and key == "bloqueo"
+                    and segment.id.split(":")[1]
+                    in {
+                        "bif-granja-las-encinas",
+                        "bif-la-isla-026",
+                        "bif-montijo-este-026",
+                        "bif-montijo-oeste-026",
+                        "bif-san-nicolas",
+                    }
+                    else CHECKED
+                )
+                assert (attributes[key].source_id, attributes[key].checked_on) == (MAP, checked)
             out.append(
                 (
                     attributes["proteccion_tren"].value,
@@ -696,9 +729,9 @@ def test_trains_that_call_at_plasencia_reach_san_esteban_and_the_rest_leave_at_e
         # El reparto usa ahora los kilómetros de vía entre las dos líneas.
         basis = " ".join(p.basis for p in other.passes)
         assert "5 km por el enlace de El Chaparral a Arroyo de la Herrera" in basis
-    # las reglas de las dos líneas casan los mismos trenes
+    # Las reglas de Plasencia de las dos líneas casan los mismos trenes.
     assert {r.trip.trip_id for r in madrid.values() if r.rule} == {
-        r.trip.trip_id for r in lav.values() if r.rule
+        r.trip.trip_id for r in lav.values() if r.rule and r.rule.startswith("desde-plasencia-")
     }
     # los que no pasan de Monfragüe no llegan a la línea nueva: Proximidad a Illescas y
     # regionales a Talavera de la Reina
@@ -773,7 +806,7 @@ def test_trains_enter_merida_by_the_link_or_by_aljucen(
 def test_stops_beside_the_new_line_are_declared_with_their_two_exits(
     nets: dict[str, BuiltNetwork],
 ) -> None:
-    """Mérida y las tres estaciones del trazado antiguo quedan «a un lado» de la línea nueva: se
+    """Mérida, Montijo y las tres estaciones del trazado antiguo quedan «a un lado» de la línea nueva: se
     sale hacia ellas por un nodo y se vuelve por otro. Con eso no hace falta una regla de
     recorrido por cada parada siguiente a Mérida."""
     mappings = nets[LAV].spec.stop_mappings
@@ -783,36 +816,33 @@ def test_stops_beside_the_new_line_are_declared_with_their_two_exits(
     assert {o.id for o in nets[LAV].spec.route_overrides} == set(RULES[LAV])
 
 
-def test_trains_between_merida_and_badajoz_join_the_new_line_at_garrovilla(
+def test_merida_badajoz_sigue_cada_enlace_y_respeta_la_parada_en_merida(
     resolved: dict[str, list[Resolved]],
 ) -> None:
-    """Ningún tren que para en Mérida cuenta en el tramo de la bifurcación Granja-Las Encinas a
-    Garrovilla-Las Vegas: de los 128 que van de Mérida hacia Badajoz, o al revés, 52 no pasan por
-    Cáceres (empiezan o acaban en Mérida, o vienen de Ciudad Real, Cabeza del Buey o Villanueva de
-    la Serena) y entran en la línea nueva junto a Garrovilla-Las Vegas; los otros 76 recorren
-    además la línea desde Cáceres, salen por la bifurcación Granja-Las Encinas para entrar en
-    Mérida y vuelven por Garrovilla-Las Vegas. Por la curva quedan los 61 que van de Cáceres a
-    Badajoz sin entrar en Mérida."""
+    """Trenes de Mérida a Badajoz en el horario de prueba del 8 de noviembre."""
     lav = resolved[LAV]
     assert not any(CURVE in r.crossed for r in lav if "37500" in r.stops)
     by_merida = [r for r in lav if "37500" in r.stops and "37606" in r.stops]
-    assert len(by_merida) == 128 and all(
-        r.rule is None for r in by_merida if "30002" not in r.stops
-    )
+    assert len(by_merida) == 128
     only = [r for r in by_merida if not {"35400", "30002"} & set(r.stops)]
     assert len(only) == 52
+    tail = "bif-san-nicolas:badajoz"
+    west = "bif-montijo-oeste-026:bif-san-nicolas"
+    east = "bif-la-isla-026:bif-montijo-este-026"
+    between = "bif-montijo-este-026:bif-montijo-oeste-026"
     for r in only:
-        assert {r.crossed[0], r.crossed[-1]} == {
-            "garrovilla-las-vegas:montijo",
-            "bif-san-nicolas:badajoz",
-        }, r.trip.train_number
-        assert len(r.crossed) == 5
+        if "37604" in r.stops:
+            assert r.rule == "por-guadiana" and r.crossed == [tail]
+        elif "37608" in r.stops:
+            assert r.rule == "desde-el-molino" and r.crossed == [west, tail]
+        else:
+            assert r.rule is None and r.trip.train_number == "18770"
+            assert r.crossed == [east, west, tail]
     # de ellos, 50 vienen del este de Mérida o siguen hacia allí; los otros 2 empiezan o acaban
     # en Mérida
     beyond = [r for r in only if {r.stops[0], r.stops[-1]} != {"37500", "37606"}]
     assert len(beyond) == 50
-    # los que paran en Garrovilla-Las Vegas llevan allí el horario publicado; los 2 que no, un
-    # paso estimado posterior a la salida de Mérida
+    # El paso por el tramo común debe quedar del lado correcto de la parada en Mérida.
     for r in only:
         times = [s for p in r.passes for s in (p.enter_s, p.exit_s) if s is not None]
         assert len(times) == 2 * len(r.passes), r.trip.train_number
@@ -826,23 +856,31 @@ def test_trains_between_merida_and_badajoz_join_the_new_line_at_garrovilla(
     assert len(through) == 76
     for r in through:
         assert "35400" in r.stops, r.trip.train_number
-        assert {"bif-penas-blancas:bif-granja-las-encinas", "garrovilla-las-vegas:montijo"} <= set(
-            r.crossed
-        ), r.trip.train_number
+        assert {"bif-penas-blancas:bif-granja-las-encinas", east} <= set(r.crossed), (
+            r.trip.train_number
+        )
         # el paso entre Cáceres y Mérida se explica por Granja-Las Encinas; el de Mérida hacia
-        # Badajoz, por Garrovilla-Las Vegas
+        # Badajoz, por La Isla
         north = next(p for p in r.passes if p.segment_id.endswith(":bif-granja-las-encinas"))
-        south = next(p for p in r.passes if p.segment_id.endswith(":garrovilla-las-vegas:montijo"))
+        south = next(
+            p for p in r.passes if p.segment_id.endswith(":bif-la-isla-026:bif-montijo-este-026")
+        )
         assert "Mérida" in north.basis and "por Bifurcación Granja-Las Encinas" in north.basis
         assert "Garrovilla-Las Vegas" not in north.basis, r.trip.train_number
-        assert "Mérida" in south.basis and "por Garrovilla-Las Vegas" in south.basis
+        assert "Mérida" in south.basis and "por La Isla" in south.basis
         assert "Granja-Las Encinas" not in south.basis, r.trip.train_number
         # y los horarios cuadran con la parada: lo de un lado, antes de llegar; lo del otro, después
         merida = next(st for st in r.trip.stop_times if st.stop_id == "37500")
         before, after = (north, south) if north.km_increasing else (south, north)
         assert before.exit_s is not None and before.exit_s < merida.arrival_s
         assert after.enter_s is not None and after.enter_s > merida.departure_s
-    # por la curva, los 61 que no entran en Mérida: todos paran en Cáceres y llegan a Badajoz
-    curve = [r for r in lav if CURVE in r.crossed]
-    assert len(curve) == 61
-    assert all({"35400", "37606"} <= set(r.stops) for r in curve)
+        assert (between in r.crossed) == ("37603" not in r.stops)
+    # 61 directos, de los que seis son variantes del 17031, sin atribución en
+    # las vías paralelas entre Granja-Las Encinas y el enlace oeste de Montijo.
+    direct = [r for r in lav if {"35400", "37606"} <= set(r.stops) and "37500" not in r.stops]
+    assert len(direct) == 61
+    assert sum(CURVE in r.crossed for r in lav) == 55
+    for r in direct:
+        assert {west, tail, "bif-penas-blancas:bif-granja-las-encinas"} <= set(r.crossed)
+        for seg in (CURVE, east, between):
+            assert (seg in r.crossed) == (r.trip.train_number != "17031")

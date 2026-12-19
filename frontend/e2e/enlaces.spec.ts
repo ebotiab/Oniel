@@ -130,14 +130,14 @@ test.describe('El enlace de Monforte del Cid', () => {
 // Aljucén a La Garrovilla y de Atocha a Chamartín»).
 test.describe('Los enlaces de Soto de Cerrato y de Aljucén y el túnel de Atocha a Chamartín', () => {
   const TUNEL = 'enlace-atocha-chamartin'
-  const ALJUCEN = 'enlace-aljucen-la-garrovilla:aljucen:garrovilla-las-vegas'
+  const ALJUCEN = 'enlace-aljucen-la-garrovilla:aljucen:bif-la-isla'
   const CERRATO = 'enlace-soto-de-cerrato:bif-soto-de-cerrato:aguja-soto-cerrato'
 
   // Una prueba por enlace: las tres seguidas, con cuatro cargas de la página, no cabían en el
   // minuto que da el CI a cada prueba en el móvil.
   for (const [id, nombre, km] of [
     ['enlace-soto-de-cerrato', 'Enlace de Soto de Cerrato', '4,4 km'],
-    ['enlace-aljucen-la-garrovilla', 'Enlace de Aljucén a La Garrovilla', '7,1 km'],
+    ['enlace-aljucen-la-garrovilla', 'Enlace de Aljucén a La Isla', '5,8 km'],
     [TUNEL, 'Túnel de Atocha a Chamartín por Recoletos', '7,6 km'],
   ]) {
     test(`${nombre}: cuelga de su línea en la lista y tiene su ficha`, async ({ page }) => {
@@ -167,7 +167,7 @@ test.describe('Los enlaces de Soto de Cerrato y de Aljucén y el túnel de Atoch
 
   test('sus tramos llevan los trenes que los recorren', async ({ page }) => {
     for (const [tramo, rotulo, km] of [
-      [ALJUCEN, 'Tramo 1 de 1 · Enlace de Aljucén a La Garrovilla', '7,1 km'],
+      [ALJUCEN, 'Tramo 1 de 1 · Enlace de Aljucén a La Isla', '5,8 km'],
       [CERRATO, 'Tramo 1 de 1 · Enlace de Soto de Cerrato', '4,4 km'],
       [`${TUNEL}:madrid-recoletos:madrid-nuevos-ministerios`, 'Tramo 2 de 3 · Túnel de Atocha a Chamartín por Recoletos', '2,7 km'],
     ]) {
@@ -191,7 +191,7 @@ test.describe('Los enlaces de Soto de Cerrato y de Aljucén y el túnel de Atoch
 
   test('el comparador distingue el ramal de Magaz de las dos formas de llegar al enlace de Soto de Cerrato', async ({ page }) => {
     await page.goto('/recorridos/merida/badajoz')
-    await expect(page.getByTestId('recorrido').first()).toContainText('58,9 km')
+    await expect(page.getByTestId('recorrido').first()).toContainText('59,1 km')
     await page.goto('/recorridos/palencia/burgos-rosa-manzano')
     const caminos = page.getByTestId('recorrido')
     await expect(caminos).toHaveCount(3)

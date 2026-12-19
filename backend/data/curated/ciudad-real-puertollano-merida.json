@@ -597,6 +597,10 @@
         {
           "line": "enlace-aljucen-la-garrovilla",
           "node": "aljucen"
+        },
+        {
+          "line": "la-isla-san-nicolas",
+          "node": "bif-la-isla"
         }
       ]
     },
@@ -614,8 +618,8 @@
           "node": "aljucen"
         },
         {
-          "line": "lav-plasencia-badajoz",
-          "node": "garrovilla-las-vegas"
+          "line": "la-isla-san-nicolas",
+          "node": "bif-la-isla"
         }
       ]
     },
@@ -633,8 +637,8 @@
           "node": "aljucen"
         },
         {
-          "line": "lav-plasencia-badajoz",
-          "node": "garrovilla-las-vegas"
+          "line": "la-isla-san-nicolas",
+          "node": "bif-la-isla"
         }
       ]
     },
@@ -652,8 +656,20 @@
           "node": "aljucen"
         },
         {
+          "line": "enlace-bif-la-isla",
+          "node": "bif-la-isla"
+        },
+        {
           "line": "lav-plasencia-badajoz",
-          "node": "garrovilla-las-vegas"
+          "node": "bif-la-isla-026"
+        },
+        {
+          "line": "enlace-montijo-este",
+          "node": "bif-montijo-este-026"
+        },
+        {
+          "line": "la-isla-san-nicolas",
+          "node": "bif-montijo-este"
         }
       ]
     },
@@ -671,8 +687,12 @@
           "node": "aljucen"
         },
         {
+          "line": "enlace-bif-la-isla",
+          "node": "bif-la-isla"
+        },
+        {
           "line": "lav-plasencia-badajoz",
-          "node": "garrovilla-las-vegas"
+          "node": "bif-la-isla-026"
         }
       ]
     }

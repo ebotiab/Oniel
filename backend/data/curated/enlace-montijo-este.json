@@ -1,0 +1,173 @@
+{
+  "line": {
+    "id": "enlace-montijo-este",
+    "name": "Enlace de Montijo por el lado de Mérida",
+    "short_name": "520",
+    "sort_order": 137,
+    "zone": "extremadura",
+    "mode": "ferrocarril",
+    "infrastructure_manager": "adif",
+    "gauge_mm": 1668,
+    "tracks": 1,
+    "status": "disponible",
+    "description": "Este enlace permite llegar desde la vía nueva a la estación de Montijo por el lado de Mérida. Tiene una vía electrificada de ancho ibérico.",
+    "geometry_source": {
+      "source_id": "osm-enlaces-montijo",
+      "parts": [
+        {
+          "source_id": "osm-enlaces-montijo",
+          "file": "raw/osm/mapa_montijo_2026-12-18.json",
+          "way_id": 1340034051,
+          "from": [
+            -6.576947,
+            38.9136165
+          ],
+          "to": [
+            -6.5817218,
+            38.9135139
+          ]
+        }
+      ]
+    },
+    "link_of": "lav-plasencia-badajoz",
+    "electrification": "25 kV 50 Hz",
+    "link_towards": "bif-la-isla-026"
+  },
+  "nodes": [
+    {
+      "id": "bif-montijo-este-026",
+      "name": "Montijo Este, enlace con la 520",
+      "kind": "bifurcacion",
+      "rank": "secundario",
+      "position": {
+        "lon": -6.576947,
+        "lat": 38.9136165
+      },
+      "shared": true
+    },
+    {
+      "id": "bif-montijo-este",
+      "name": "Montijo Este, enlace con la 026",
+      "kind": "bifurcacion",
+      "rank": "secundario",
+      "position": {
+        "lon": -6.5817218,
+        "lat": 38.9135139
+      },
+      "shared": true
+    }
+  ],
+  "operators": [
+    {
+      "id": "adif",
+      "name": "Adif / Adif Alta Velocidad",
+      "role": "administrador_infraestructura",
+      "source_id": "adif-mapa-red"
+    },
+    {
+      "id": "renfe",
+      "name": "Renfe Viajeros",
+      "role": "operador",
+      "source_id": "renfe-gtfs-av-ld-md"
+    }
+  ],
+  "connections": [],
+  "attribute_sections": [
+    {
+      "attribute": "tracks",
+      "from_node": "bif-montijo-este-026",
+      "to_node": "bif-montijo-este",
+      "value": 1,
+      "source_id": "osm-enlaces-montijo",
+      "checked_on": "2026-12-19",
+      "note": "La conexión sigue la vía 1340034051 de OpenStreetMap entre sus dos agujas."
+    },
+    {
+      "attribute": "mando",
+      "from_node": "bif-montijo-este-026",
+      "to_node": "bif-montijo-este",
+      "value": "sin_dato_publicado",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-19",
+      "note": "El mapa 4 indica el bloqueo de las dos líneas. No señala un régimen propio para las agujas del enlace."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "bif-montijo-este-026",
+      "to_node": "bif-montijo-este",
+      "value": "sin_dato_publicado",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-19",
+      "note": "El mapa 4 indica el bloqueo de las dos líneas. No señala un régimen propio para las agujas del enlace."
+    },
+    {
+      "attribute": "proteccion_tren",
+      "from_node": "bif-montijo-este-026",
+      "to_node": "bif-montijo-este",
+      "value": "asfa",
+      "source_id": "osm-enlaces-montijo",
+      "checked_on": "2026-12-19",
+      "note": "La vía 1340034051 tiene la etiqueta railway:asfa=yes."
+    }
+  ],
+  "corridor_filter": {
+    "description": "Trenes con la única parada de Montijo entre Mérida y Badajoz.",
+    "required_stop_ids": [
+      "37500",
+      "37603",
+      "37606"
+    ],
+    "exclude_stop_ids": [
+      "37611"
+    ]
+  },
+  "stop_mappings": {
+    "37500": {
+      "exits": [
+        "bif-montijo-este-026"
+      ],
+      "via": [
+        {
+          "line": "lav-plasencia-badajoz",
+          "node": "bif-montijo-este-026"
+        },
+        {
+          "line": "enlace-bif-la-isla",
+          "node": "bif-la-isla-026"
+        },
+        {
+          "line": "enlace-aljucen-la-garrovilla",
+          "node": "bif-la-isla"
+        },
+        {
+          "line": "ramal-merida",
+          "node": "aljucen"
+        }
+      ]
+    },
+    "37603": {
+      "exits": [
+        "bif-montijo-este"
+      ],
+      "via": [
+        {
+          "line": "la-isla-san-nicolas",
+          "node": "bif-montijo-este"
+        }
+      ]
+    }
+  },
+  "route_overrides": [
+    {
+      "id": "lado-merida",
+      "description": "Entre Mérida y Montijo sin parada en Garrovilla-Las Vegas.",
+      "consecutive_stop_ids": [
+        "37500",
+        "37603"
+      ],
+      "from_stop_id": "37500",
+      "to_stop_id": "37603",
+      "stop_mappings": {}
+    }
+  ]
+}

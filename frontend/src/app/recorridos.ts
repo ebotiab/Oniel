@@ -5,7 +5,7 @@
 // «Comparar recorridos».
 
 import type { InterruptionOut, LineSummary, NodeCall, Route, SegmentOut } from '../data/types.ts'
-import { findRoutes, type Graph } from '../routing/graph.ts'
+import { findRoutes, MAX_ROUTES, type Graph } from '../routing/graph.ts'
 import { ScenarioError, scenarioFromCode, scenarioToCode, withClosures, type Scenario } from '../routing/scenario.ts'
 import { formatLength, lineKind, parentOf, shortStop } from './state.ts'
 
@@ -149,6 +149,21 @@ const llano = (texto: string) =>
     .replace(/[^a-z0-9]+/g, ' ')
     .trim()
 
+// En las Vegas Bajas los tres enlaces permiten cambiar de vía. La distancia
+// redondeada no distingue los caminos. Basta indicar qué apeaderos quedan
+// en el trazado, aunque el tren no haga parada en ellos.
+function vegasBajas(route: Route): string | null {
+  const nodos = route.node_ids
+  if (!nodos.includes('bif-san-nicolas') || !(nodos.includes('bif-la-isla') || nodos.includes('bif-la-isla-026'))) return null
+  const lugares = nodos.flatMap((id) => {
+    if (id === 'garrovilla-las-vegas') return ['La Garrovilla']
+    if (id === 'guadiana') return ['Guadiana']
+    if (id === 'montijo' && !(nodos.includes('garrovilla-las-vegas') && nodos.includes('guadiana'))) return ['Montijo']
+    return []
+  })
+  return lugares.length ? enumerar(lugares) : 'la línea nueva de Extremadura'
+}
+
 /**
  * Pone nombre a los recorridos de una lista. El de una sola línea se llama por su tipo («Por la alta
  * velocidad»). El que encadena varias, por las ciudades por las que pasa: las de las zonas (las de
@@ -254,6 +269,18 @@ function nombrar(recorridos: Recorrido[], graph: Graph, lines: Map<string, LineS
       return por ? [por] : []
     })
     if (variantes.length) r.titulo = 'Por ' + enumerar(variantes)
+  }
+  // Dentro de un mismo corredor hay recorridos que combinan ambas vías.
+  const vegas = recorridos.filter((r) => vegasBajas(r.route))
+  if (vegas.length > 1) {
+    for (const r of vegas) {
+      const paso = vegasBajas(r.route)!
+      const por = r.route.node_ids.filter((id) =>
+        ['merida', 'canaveral', 'plasencia', 'ciudad-real'].includes(id) &&
+        vegas.some((o) => !o.route.node_ids.includes(id)),
+      ).map((id) => shortStop(graph.nodes.get(id)?.name))
+      r.titulo = 'Por ' + (por.length ? enumerar(por) + ' · ' : '') + paso
+    }
   }
   // Y dos de una sola línea del mismo tipo (dos líneas convencionales), por el nombre de su línea.
   for (const r of recorridos) {
@@ -396,17 +423,56 @@ export function compararRecorridos(
   // Si el más corto está interrumpido, no llenar el comparador con variaciones
   // que tropiezan con el mismo corte. Desde Chamartín, tanto Alcázar como
   // Cuenca llevan a Cieza. Interesa ver también los dos caminos abiertos por Elche.
+  // La vía nueva y la antigua entre La Isla y San Nicolás empatan a la
+  // décima. Entre los empates se enseñan primero ambas vías completas
+  // y el acceso a Montijo por sus dos enlaces, también a la vuelta.
+  const ordenVegas = (r: Route) => {
+    if (!vegasBajas(r) || !r.node_ids.includes('montijo')) return 0
+    const este = r.node_ids.includes('garrovilla-las-vegas')
+    const oeste = r.node_ids.includes('guadiana')
+    return este && oeste ? 1 : !este && !oeste ? 2 : 3
+  }
+  // Al ampliar la búsqueda, los enlaces de Montijo pueden llenar las doce
+  // plazas antes de llegar al rodeo por Plasencia. Consultar también las
+  // opciones con hasta tres cambios de línea, sobre el mismo escenario.
+  const entradasDirectas = new Set<string>()
+  if (maxRatio === 100 && found.length === MAX_ROUTES &&
+    found.some((r) => vegasBajas(r) && r.node_ids.includes('canaveral'))) {
+    const directas = findRoutes(graph, from, to, base, 3, maxRatio)
+    const clave = (r: Route) => r.segment_ids.join('|')
+    for (const r of directas) entradasDirectas.add(clave(r))
+    found = [...directas, ...found.filter((r) => !entradasDirectas.has(clave(r)))].slice(0, MAX_ROUTES)
+  }
+  if (found.some(vegasBajas)) found.sort((a, b) => a.length_km - b.length_km || ordenVegas(a) - ordenVegas(b))
   const cortesDelPrimero = new Set(found[0]?.segment_ids.flatMap(id =>
     interrupted.get(id)?.map(i => i.id) ?? [],
   ))
   const repiteCorte = (ruta: Route) => cortesDelPrimero.size > 0 &&
     ruta.segment_ids.some(id => interrupted.get(id)?.some(i => cortesDelPrimero.has(i.id)))
-  const aplazados = new Set(found.slice(1).filter(r => dobleCambio(r) || repiteCorte(r)))
+  // El rodeo por Montijo puede volver a la misma bifurcación tras
+  // invertir allí. De Madrid a Mérida se prioriza el acceso por Puertollano.
+  const aplazados = new Set(found.slice(1).filter((r) =>
+    dobleCambio(r) || repiteCorte(r) || r.reverse_node_ids.includes('montijo'),
+  ))
   // Si se llega tanto por un enlace como invirtiendo en su estación, reservar sitio
   // para ambas opciones antes de repetir el mismo acceso por una variante local.
   // Así, en Galicia, Portela y Padrón no desplazan a los trenes que entran en Santiago.
   const preferidos = found.filter((r) => !aplazados.has(r))
-  const visibles = preferidos.slice(0, RECORRIDOS_A_LA_VISTA)
+  // Desde Cáceres o desde Madrid hay también accesos por Mérida o por
+  // Cañaveral. Reservar un sitio para cada acceso antes de repetirlo.
+  const entradas = new Set<string>()
+  const prioridad = (r: Route) => Number(entradasDirectas.has(r.segment_ids.join('|')))
+  const porAcceso = entradasDirectas.size
+    ? [...preferidos].sort((a, b) => prioridad(b) - prioridad(a))
+    : preferidos
+  const distintas = porAcceso.filter((r) => {
+    if (!vegasBajas(r)) return true
+    const entrada = r.node_ids.filter((id) => ['merida', 'canaveral', 'plasencia', 'ciudad-real'].includes(id)).join('|')
+    if (entradas.has(entrada)) return false
+    entradas.add(entrada)
+    return true
+  })
+  const visibles = [...distintas, ...preferidos.filter((r) => !distintas.includes(r))].slice(0, RECORRIDOS_A_LA_VISTA)
   if (preferidos.length > visibles.length) {
     // En Asturias, combinar Villallana y Olloniego da cuatro opciones
     // con idénticas paradas. Dejar sitio para el rodeo por Busdongo.

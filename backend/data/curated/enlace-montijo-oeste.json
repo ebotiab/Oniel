@@ -1,0 +1,182 @@
+{
+  "line": {
+    "id": "enlace-montijo-oeste",
+    "name": "Enlace de Montijo por el lado de Badajoz",
+    "short_name": "520",
+    "sort_order": 138,
+    "zone": "extremadura",
+    "mode": "ferrocarril",
+    "infrastructure_manager": "adif",
+    "gauge_mm": 1668,
+    "tracks": 1,
+    "status": "disponible",
+    "description": "Une la línea de Ciudad Real a Badajoz y la vía nueva al oeste de Montijo-El Molino. Los trenes que pasan por aquí siguen por la vía nueva a la altura de Guadiana.",
+    "geometry_source": {
+      "source_id": "osm-enlaces-montijo",
+      "parts": [
+        {
+          "source_id": "osm-enlaces-montijo",
+          "file": "raw/osm/mapa_montijo_2026-12-18.json",
+          "way_id": 1340034052,
+          "from": [
+            -6.6250685,
+            38.9147973
+          ],
+          "to": [
+            -6.6299713,
+            38.9154885
+          ]
+        }
+      ]
+    },
+    "link_of": "lav-plasencia-badajoz",
+    "electrification": "25 kV 50 Hz",
+    "link_towards": "bif-san-nicolas"
+  },
+  "nodes": [
+    {
+      "id": "bif-montijo-oeste",
+      "name": "Montijo Oeste, enlace con la 026",
+      "kind": "bifurcacion",
+      "rank": "secundario",
+      "position": {
+        "lon": -6.6250685,
+        "lat": 38.9147973
+      },
+      "shared": true
+    },
+    {
+      "id": "bif-montijo-oeste-026",
+      "name": "Montijo Oeste, enlace con la 520",
+      "kind": "bifurcacion",
+      "rank": "secundario",
+      "position": {
+        "lon": -6.6299713,
+        "lat": 38.9154885
+      },
+      "shared": true
+    }
+  ],
+  "operators": [
+    {
+      "id": "adif",
+      "name": "Adif / Adif Alta Velocidad",
+      "role": "administrador_infraestructura",
+      "source_id": "adif-mapa-red"
+    },
+    {
+      "id": "renfe",
+      "name": "Renfe Viajeros",
+      "role": "operador",
+      "source_id": "renfe-gtfs-av-ld-md"
+    }
+  ],
+  "connections": [],
+  "attribute_sections": [
+    {
+      "attribute": "tracks",
+      "from_node": "bif-montijo-oeste",
+      "to_node": "bif-montijo-oeste-026",
+      "value": 1,
+      "source_id": "osm-enlaces-montijo",
+      "checked_on": "2026-12-19",
+      "note": "La conexión sigue la vía 1340034052 de OpenStreetMap entre sus dos agujas."
+    },
+    {
+      "attribute": "mando",
+      "from_node": "bif-montijo-oeste",
+      "to_node": "bif-montijo-oeste-026",
+      "value": "sin_dato_publicado",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-19",
+      "note": "El mapa 4 indica el bloqueo de las dos líneas. No señala un régimen propio para las agujas del enlace."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "bif-montijo-oeste",
+      "to_node": "bif-montijo-oeste-026",
+      "value": "sin_dato_publicado",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-19",
+      "note": "El mapa 4 indica el bloqueo de las dos líneas. No señala un régimen propio para las agujas del enlace."
+    },
+    {
+      "attribute": "proteccion_tren",
+      "from_node": "bif-montijo-oeste",
+      "to_node": "bif-montijo-oeste-026",
+      "value": "asfa",
+      "source_id": "osm-enlaces-montijo",
+      "checked_on": "2026-12-19",
+      "note": "La vía 1340034052 tiene la etiqueta railway:asfa=yes."
+    }
+  ],
+  "corridor_filter": {
+    "description": "Trenes que pasan de la estación de Montijo a la vía nueva sin parar en Guadiana.",
+    "required_stop_ids": [
+      "37603",
+      "37606"
+    ],
+    "exclude_stop_ids": [
+      "37604"
+    ]
+  },
+  "stop_mappings": {
+    "37603": {
+      "exits": [
+        "bif-montijo-oeste"
+      ],
+      "via": [
+        {
+          "line": "la-isla-san-nicolas",
+          "node": "bif-montijo-oeste"
+        }
+      ]
+    },
+    "37608": {
+      "exits": [
+        "bif-montijo-oeste"
+      ],
+      "via": [
+        {
+          "line": "la-isla-san-nicolas",
+          "node": "bif-montijo-oeste"
+        }
+      ]
+    },
+    "37606": {
+      "exits": [
+        "bif-montijo-oeste-026"
+      ],
+      "via": [
+        {
+          "line": "lav-plasencia-badajoz",
+          "node": "bif-montijo-oeste-026"
+        }
+      ]
+    }
+  },
+  "route_overrides": [
+    {
+      "id": "desde-montijo",
+      "description": "Entre Montijo y Badajoz sin parada intermedia.",
+      "consecutive_stop_ids": [
+        "37603",
+        "37606"
+      ],
+      "from_stop_id": "37603",
+      "to_stop_id": "37606",
+      "stop_mappings": {}
+    },
+    {
+      "id": "desde-el-molino",
+      "description": "Entre Montijo-El Molino y Badajoz sin parada intermedia.",
+      "consecutive_stop_ids": [
+        "37608",
+        "37606"
+      ],
+      "from_stop_id": "37608",
+      "to_stop_id": "37606",
+      "stop_mappings": {}
+    }
+  ]
+}

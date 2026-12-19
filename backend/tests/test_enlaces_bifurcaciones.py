@@ -15,7 +15,6 @@ from conftest import (
     CONV_SPEC,
     DATA_DIR,
     FEED,
-    LAV_BADAJOZ_SPEC,
     LAV_BURGOS_SPEC,
     LAV_LEON_SPEC,
     LINK_ALJUCEN_SPEC,
@@ -70,7 +69,12 @@ def test_each_link_hangs_from_one_line_and_ends_on_another(
     """Cada enlace va de un nodo de la línea de la que cuelga a un nodo de otra línea cargada."""
     expected = {
         CERRATO: (LAV_BURGOS_SPEC, "bif-soto-de-cerrato", LAV_LEON_SPEC, "aguja-soto-cerrato"),
-        ALJUCEN: (LAV_BADAJOZ_SPEC, "garrovilla-las-vegas", RAMAL_MERIDA_SPEC, "aljucen"),
+        ALJUCEN: (
+            DATA_DIR / "curated" / "la-isla-san-nicolas.json",
+            "bif-la-isla",
+            RAMAL_MERIDA_SPEC,
+            "aljucen",
+        ),
         MADRID: (
             SPEC,
             "madrid-puerta-de-atocha",
@@ -95,7 +99,7 @@ def test_each_link_hangs_from_one_line_and_ends_on_another(
 
 def test_lengths_tracks_and_speeds(nets: dict[str, BuiltNetwork]) -> None:
     """El de Soto de Cerrato mide 4,4 km hasta la aguja de la línea de León.
-    El de Aljucén mide 7,1 km y el túnel, 7,7 km en tres tramos."""
+    El de Aljucén mide 5,8 km y el túnel, 7,7 km en tres tramos."""
     cerrato, aljucen, madrid = nets[CERRATO], nets[ALJUCEN], nets[MADRID]
     assert cerrato.line.polyline.length_km == pytest.approx(4.383, abs=0.002)
     assert [(p.source_id, round(p.km_to, 1)) for p in cerrato.line.part_spans] == [
@@ -105,9 +109,9 @@ def test_lengths_tracks_and_speeds(nets: dict[str, BuiltNetwork]) -> None:
     (segment,) = cerrato.segments
     assert (segment.tracks, segment.max_speed_kmh, segment.typical_speed_kmh) == (1, 160, 160)
 
-    assert aljucen.line.polyline.length_km == pytest.approx(7.10, abs=0.02)
+    assert aljucen.line.polyline.length_km == pytest.approx(5.825, abs=0.02)
     (segment,) = aljucen.segments
-    assert segment.id == f"{ALJUCEN}:aljucen:garrovilla-las-vegas"
+    assert segment.id == f"{ALJUCEN}:aljucen:bif-la-isla"
     assert (segment.tracks, segment.max_speed_kmh) == (1, 120)
 
     assert madrid.line.polyline.length_km == pytest.approx(7.67, abs=0.02)

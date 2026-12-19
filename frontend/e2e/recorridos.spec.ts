@@ -87,14 +87,15 @@ test.describe('Comparador de recorridos: qué se enseña', () => {
     expect(c.recorridos[1]!.tramosClave).toHaveLength(2)
   })
 
-  test('Madrid – Mérida enseña tres recorridos y deja fuera el cuarto', () => {
+  test('Madrid – Mérida enseña tres recorridos y deja los dos rodeos para después', () => {
     const c = compararRecorridos(grafo, red, MADRID, 'merida', sinCortes)
     expect(c.recorridos.map((r) => r.route.length_km)).toEqual([399.2, 399.8, 539.2])
     expect(c.recorridos[2]!.titulo).toBe('Por Manzanares y Ciudad Real')
     expect(c.recorridos[2]!.lineas).toBe('Recorre tres líneas')
     expect(c.recorridos[2]!.tramosClave).toHaveLength(6)
-    expect(c.ocultos).toBe(1)
-    expect(c.ocultosMasLargos).toBe(true)
+    expect(c.ocultos).toBe(2)
+    // El rodeo por Montijo tiene menos kilómetros que el de Manzanares.
+    expect(c.ocultosMasLargos).toBe(false)
   })
 
   test('Sevilla – Manzanares por Córdoba o por Mérida, también con inversión en Huelva', () => {
@@ -318,7 +319,7 @@ test.describe('Comparador de recorridos: la vista', () => {
     await expect(via).toContainText('539,2 km')
     await page.getByTestId('mas-detalle').locator('summary').click()
     await expect(page.getByTestId('recorrido-detalle').nth(2)).toContainText('Línea convencional Manzanares – Ciudad Real, de Manzanares a Ciudad Real: 64,4 km')
-    await expect(page.getByTestId('mas-detalle')).toContainText('uno más, más largo, que no se enseña')
+    await expect(page.getByTestId('mas-detalle')).toContainText('2 más que no se enseñan')
   })
 
   test('Sevilla – Manzanares tiene tres recorridos con nombres distintos y ningún tren directo', async ({ page }) => {

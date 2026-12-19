@@ -169,10 +169,9 @@ test.describe('Tramos sin otro camino', () => {
       await expect(fila.locator('.cuantos')).toHaveText(l.min === l.max ? (l.max === 1 ? '1 tren' : `${l.max} trenes`) : `de ${l.min} a ${l.max} trenes`)
       await expect(fila).toContainText(l.tramos === l.total ? `Toda la línea, ${l.tramos} tramos` : l.tramos === 1 ? `1 de sus ${l.total} tramos` : `${l.tramos} de sus ${l.total} tramos`)
     }
-    // En el ramal solo falta un desvío entre la bifurcación y Aljucén.
-    const ramal = page.getByTestId('sin-camino-linea-ramal-merida')
-    await expect(ramal).toContainText('Aljucén – Mérida')
-    await expect(ramal).toContainText('1 de sus 2 tramos')
+    // Seis de los diez trenes pueden esquivar Granja–Aljucén por La Isla.
+    await expect(page.getByTestId('sin-camino-linea-ramal-merida')).toHaveCount(0)
+    await expect(page.getByTestId('sin-camino-linea-merida-zafra-los-rosales')).toContainText('8 de sus 17 tramos')
     // Por Valencia de Alcántara no hay trenes el lunes 21. Los de Cartagena sí circulan.
     await expect(page.getByTestId('sin-camino-linea-caceres-valencia-de-alcantara')).toHaveCount(0)
     await expect(page.getByTestId('sin-camino-linea-murcia-cartagena')).toContainText('Toda la línea, 4 tramos')
@@ -194,6 +193,11 @@ test.describe('Tramos sin otro camino', () => {
     await expect(otros).toHaveCount(con)
     // Entre Los Gavilanes y Torrejón pasan también los de Levante que entran en Atocha por la 010.
     // El grupo más numeroso de los dos tramos llega a Sevilla y podría pasar por Palma del Río.
+    const aljucen = otros.filter({ has: page.getByTestId('tramo-ramal-merida:bif-granja-las-encinas:aljucen') })
+    await expect(aljucen).toContainText('Bifurcación Granja-Las Encinas – Aljucén')
+    await expect(aljucen.locator('.cuantos')).toHaveText('10 trenes · 4 sin él')
+    const merida = otros.filter({ has: page.getByTestId('tramo-ramal-merida:aljucen:merida') })
+    await expect(merida.locator('.cuantos')).toHaveText('18 trenes · 16 sin él')
     const gavilanes = otros.first()
     await expect(gavilanes).toContainText('Bifurcación Los Gavilanes – Bifurcación Torrejón de Velasco')
     await expect(gavilanes).toContainText('151 trenes')
@@ -230,42 +234,41 @@ test.describe('Tramos sin otro camino', () => {
     await expect(tramos.nth(3)).toContainText('Aguja de Cartagena – Cartagena')
   })
 
-  test('el ramal de Mérida enseña el tramo sin alternativa y permite simular su cierre', async ({ page }) => {
+  test('la línea de Zafra enseña los tramos sin alternativa desde Mérida y permite simular su cierre', async ({ page }) => {
     await page.goto('/sin-otro-camino')
-    const linea = page.getByTestId('sin-camino-linea-ramal-merida')
-    const boton = linea.getByRole('button', { name: /Aljucén – Mérida/ }).and(linea.locator('[aria-expanded]'))
+    const linea = page.getByTestId('sin-camino-linea-merida-zafra-los-rosales')
+    const boton = linea.getByRole('button', { name: /Mérida – Los Rosales por Zafra/ }).and(linea.locator('[aria-expanded]'))
     await expect(boton).toHaveAttribute('aria-expanded', 'false')
     await boton.click()
     await expect(boton).toHaveAttribute('aria-expanded', 'true')
-    // Dos trenes pueden esquivar el tramo de Aljucén a Mérida por la 520.
+    // La bifurcación de Zafra permite desviarse por Huelva hacia Sevilla.
     const tramos = linea.locator('ol > li')
-    await expect(tramos).toHaveCount(1)
-    await expect(tramos.nth(0)).toContainText('Bifurcación Granja-Las Encinas – Aljucén')
-    // Cuatro de las catorce ofertas son plazas en los mismos Intercity.
-    await expect(tramos.nth(0)).toContainText('10 trenes')
+    await expect(tramos).toHaveCount(8)
+    await expect(tramos.nth(0)).toContainText('Mérida – Fin de la catenaria de Mérida')
+    await expect(tramos.nth(0)).toContainText('6 trenes')
     await expect(page.getByTestId('tramo-ramal-merida:aljucen:merida')).toHaveCount(0)
     // al elegir un tramo se pinta en azul en el mapa y se despliega en el sitio
-    const tramo = page.getByTestId('tramo-ramal-merida:bif-granja-las-encinas:aljucen')
+    const tramo = page.getByTestId('tramo-merida-zafra-los-rosales:merida:fin-catenaria-merida')
     await tramo.click()
     await expect(tramo).toHaveAttribute('aria-pressed', 'true')
     await expect(page.getByTestId('mapa')).toHaveAttribute('data-recorrido-elegido', '1')
     const detalle = page.getByTestId('sin-camino-detalle')
-    await expect(detalle).toContainText(/Los más numerosos \(\d+\) van entre .+ y Mérida\./)
-    await expect(page.getByTestId('sin-camino-ficha')).toHaveAttribute('href', '/tramo/ramal-merida:bif-granja-las-encinas:aljucen')
+    await expect(detalle).toContainText('Los más numerosos (2) van entre Mérida y Fin de la catenaria de Mérida.')
+    await expect(page.getByTestId('sin-camino-ficha')).toHaveAttribute('href', '/tramo/merida-zafra-los-rosales:merida:fin-catenaria-merida')
     const simular = page.getByTestId('sin-camino-simular')
     await expect(simular).toHaveText('Simular su cierre')
-    await expect(simular).toHaveAttribute('href', '/tramo/ramal-merida:bif-granja-las-encinas:aljucen/cierre')
+    await expect(simular).toHaveAttribute('href', '/tramo/merida-zafra-los-rosales:merida:fin-catenaria-merida/cierre')
     // la simulación del cierre de ese tramo, a un toque
     await simular.click()
-    await expect(page).toHaveURL(/\/tramo\/ramal-merida:bif-granja-las-encinas:aljucen\/cierre$/)
+    await expect(page).toHaveURL(/\/tramo\/merida-zafra-los-rosales:merida:fin-catenaria-merida\/cierre$/)
     await expect(page.getByTestId('panel-simulacion')).toBeVisible()
   })
 
   test('desde el detalle de una línea se abre la ficha del tramo elegido', async ({ page }) => {
     await page.goto('/sin-otro-camino')
-    const linea = page.getByTestId('sin-camino-linea-ramal-merida')
-    const boton = linea.getByRole('button', { name: /Aljucén – Mérida/ }).and(linea.locator('[aria-expanded]'))
-    const tramo = page.getByTestId('tramo-ramal-merida:bif-granja-las-encinas:aljucen')
+    const linea = page.getByTestId('sin-camino-linea-merida-zafra-los-rosales')
+    const boton = linea.getByRole('button', { name: /Mérida – Los Rosales por Zafra/ }).and(linea.locator('[aria-expanded]'))
+    const tramo = page.getByTestId('tramo-merida-zafra-los-rosales:merida:fin-catenaria-merida')
     // El ramal de Jaén se mantiene en el mapa, pero hoy no tiene trenes que desviar.
     await expect(linea).toBeVisible()
     await expect(page.getByTestId('sin-camino-linea-espeluy-jaen')).toHaveCount(0)
@@ -274,7 +277,7 @@ test.describe('Tramos sin otro camino', () => {
     await tramo.click()
     await expect(tramo).toHaveAttribute('aria-pressed', 'true')
     await page.getByTestId('sin-camino-ficha').click()
-    await expect(page).toHaveURL(/\/tramo\/ramal-merida:bif-granja-las-encinas:aljucen$/)
+    await expect(page).toHaveURL(/\/tramo\/merida-zafra-los-rosales:merida:fin-catenaria-merida$/)
     await expect(page.getByTestId('detalle-tramo')).toBeVisible()
   })
 

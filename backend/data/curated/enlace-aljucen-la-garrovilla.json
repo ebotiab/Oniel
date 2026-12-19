@@ -1,7 +1,7 @@
 {
   "line": {
     "id": "enlace-aljucen-la-garrovilla",
-    "name": "Enlace de Aljucén a La Garrovilla",
+    "name": "Enlace de Aljucén a La Isla",
     "short_name": "520",
     "sort_order": 46,
     "zone": "extremadura",
@@ -12,8 +12,8 @@
     "max_speed_kmh": 120,
     "tracks": 1,
     "status": "disponible",
-    "link_of": "lav-plasencia-badajoz",
-    "description": "El camino de Mérida a Badajoz: una vía de la línea convencional de Ciudad Real a Badajoz que va de Aljucén a La Garrovilla, donde se une a la línea nueva. La toman los trenes que salen de Mérida hacia Montijo y Badajoz, y los que vienen de Cáceres, entran en Mérida y siguen a Badajoz tras cambiar de sentido en la estación.\n\nTiene una sola vía. Deja la línea antigua en la bifurcación La Isla y llega a la vía nueva unos 400 m antes del apeadero de Garrovilla-Las Vegas.\n\nSus últimos metros, hasta el apeadero, son vía de la línea nueva: Oniel los cuenta también aquí para que el enlace acabe en una estación de esa línea.",
+    "link_of": "la-isla-san-nicolas",
+    "description": "El tramo de la línea de Ciudad Real a Badajoz entre Aljucén y la bifurcación La Isla. Lo recorren los trenes que comunican Mérida con Badajoz por las dos vías que pasan por Montijo.\n\nAl llegar a La Isla se puede seguir por la línea convencional hacia Garrovilla-Las Vegas o tomar el enlace que lleva a la vía nueva.",
     "geometry_source": {
       "source_id": "osm-relation-6759731",
       "parts": [
@@ -27,12 +27,13 @@
             38.9356355
           ],
           "to": [
-            -6.4772095,
-            38.9153684
+            -6.4595988,
+            38.916212
           ]
         }
       ]
-    }
+    },
+    "link_towards": "garrovilla-las-vegas"
   },
   "operators": [
     {
@@ -61,69 +62,76 @@
       }
     },
     {
-      "id": "garrovilla-las-vegas",
-      "name": "Garrovilla-Las Vegas",
-      "kind": "estacion",
-      "adif_code": "37611",
+      "id": "bif-la-isla",
+      "name": "Bifurcación La Isla",
+      "kind": "bifurcacion",
       "rank": "secundario",
-      "shared": true,
       "position": {
-        "lon": -6.4772095,
-        "lat": 38.9153684
-      }
+        "lon": -6.4595988,
+        "lat": 38.916212
+      },
+      "shared": true
     }
   ],
   "attribute_sections": [
     {
       "attribute": "proteccion_tren",
       "from_node": "aljucen",
-      "to_node": "garrovilla-las-vegas",
+      "to_node": "bif-la-isla",
       "value": "asfa",
       "source_id": "adif-declaracion-red-2026-mapas",
-      "checked_on": "2026-11-23",
+      "checked_on": "2026-12-19",
       "note": "Mapa 4: círculo verde de «Tren tierra y ASFA conv.» junto a Aljucén y entre la bifurcación La Isla y Montijo, sobre el trazo de la línea 520. Las vías de OSM (ref=520) llevan railway:asfa=yes."
     },
     {
       "attribute": "bloqueo",
       "from_node": "aljucen",
-      "to_node": "garrovilla-las-vegas",
+      "to_node": "bif-la-isla",
       "value": "bau",
       "source_id": "adif-declaracion-red-2026-mapas",
-      "checked_on": "2026-11-23",
+      "checked_on": "2026-12-19",
       "note": "Mapa 4: trazo naranja discontinuo y rótulo «BAU ctc» bajo la línea 520 entre Aljucén y la bifurcación La Isla."
     },
     {
       "attribute": "mando",
       "from_node": "aljucen",
-      "to_node": "garrovilla-las-vegas",
+      "to_node": "bif-la-isla",
       "value": "ctc",
       "source_id": "adif-declaracion-red-2026-mapas",
-      "checked_on": "2026-11-23",
+      "checked_on": "2026-12-19",
       "note": "Mapa 4: el rótulo del bloqueo entre Aljucén y la bifurcación La Isla es «BAU ctc»."
     },
     {
       "attribute": "max_speed_kmh",
       "from_node": "aljucen",
-      "to_node": "garrovilla-las-vegas",
+      "to_node": "bif-la-isla",
       "value": 120,
       "source_id": "osm-relation-6759731",
-      "checked_on": "2026-11-23",
-      "note": "Las vías de la línea 520 entre Aljucén y la bifurcación La Isla llevan maxspeed=100 y 120 en OSM. Los últimos metros del trazado son vía de la línea nueva, con maxspeed=200: no es la velocidad del enlace."
+      "checked_on": "2026-12-19",
+      "note": "Las vías de la 520 llevan maxspeed=100 y 120 en OSM desde Aljucén hasta la aguja de La Isla."
     },
     {
       "attribute": "tracks",
       "from_node": "aljucen",
-      "to_node": "garrovilla-las-vegas",
+      "to_node": "bif-la-isla",
       "value": 1,
       "source_id": "osm-relation-6759731",
-      "checked_on": "2026-11-25",
-      "note": "Trazado y etiquetas del extracto OSM registrado; criterio del enlace documentado en docs/datos.md."
+      "checked_on": "2026-12-19",
+      "note": "El enlace se recorre en vía única hasta la bifurcación La Isla."
     }
   ],
   "connections": [],
   "stop_mappings": {
     "37611": {
-      "node": "garrovilla-las-vegas"
+      "exits": [
+        "bif-la-isla"
+      ],
+      "via": [
+        {
+          "line": "la-isla-san-nicolas",
+          "node": "bif-la-isla"
+        }
+      ]
     },
     "17000": {
       "exits": [
@@ -276,43 +284,67 @@
     },
     "37603": {
       "exits": [
-        "garrovilla-las-vegas"
+        "bif-la-isla"
       ],
-      "via": {
-        "line": "lav-plasencia-badajoz",
-        "node": "garrovilla-las-vegas"
-      }
+      "via": [
+        {
+          "line": "enlace-bif-la-isla",
+          "node": "bif-la-isla"
+        },
+        {
+          "line": "lav-plasencia-badajoz",
+          "node": "bif-la-isla-026"
+        },
+        {
+          "line": "enlace-montijo-este",
+          "node": "bif-montijo-este-026"
+        },
+        {
+          "line": "la-isla-san-nicolas",
+          "node": "bif-montijo-este"
+        }
+      ]
     },
     "37604": {
       "exits": [
-        "garrovilla-las-vegas"
+        "bif-la-isla"
       ],
-      "via": {
-        "line": "lav-plasencia-badajoz",
-        "node": "garrovilla-las-vegas"
-      }
+      "via": [
+        {
+          "line": "la-isla-san-nicolas",
+          "node": "bif-la-isla"
+        }
+      ]
     },
     "37606": {
       "exits": [
-        "garrovilla-las-vegas"
+        "bif-la-isla"
       ],
-      "via": {
-        "line": "lav-plasencia-badajoz",
-        "node": "garrovilla-las-vegas"
-      }
+      "via": [
+        {
+          "line": "enlace-bif-la-isla",
+          "node": "bif-la-isla"
+        },
+        {
+          "line": "lav-plasencia-badajoz",
+          "node": "bif-la-isla-026"
+        }
+      ]
     },
     "37608": {
       "exits": [
-        "garrovilla-las-vegas"
+        "bif-la-isla"
       ],
-      "via": {
-        "line": "lav-plasencia-badajoz",
-        "node": "garrovilla-las-vegas"
-      }
+      "via": [
+        {
+          "line": "la-isla-san-nicolas",
+          "node": "bif-la-isla"
+        }
+      ]
     }
   },
   "corridor_filter": {
-    "description": "Se importan los viajes del GTFS que paran en Mérida y en alguna estación del lado de Badajoz (Garrovilla-Las Vegas, Montijo, Montijo-El Molino, Guadiana o Badajoz): entre Mérida y esas estaciones no hay otra vía que esta. Entran los regionales de Badajoz a Mérida y más allá, y los trenes de Cáceres a Badajoz que entran en Mérida.",
+    "description": "Entre Mérida y cualquiera de las cuatro paradas de la línea de Ciudad Real o Badajoz se pasa por Aljucén y la bifurcación La Isla. A partir de La Isla se distinguen los dos itinerarios.",
     "required_stop_ids": [
       "37500"
     ],
