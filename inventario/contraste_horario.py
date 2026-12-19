@@ -227,16 +227,28 @@ def declared(coverage):
         # Se exige el mismo original, aunque difieran los ZIP derivados.
         records = json.loads((ROOT / "fuentes.json").read_text())
         copies = json.loads((ROOT / "ediciones_visor_sncf.json").read_text())
+        current = records["sncf"]["desde"]
         if (
-            sncf["valid_from"] != records["sncf"]["desde"]
-            or copies["2026-12-17"]["extracto_visor"] != sncf["sha256"]
-            or sncf["id"] != "sncf-horarios-abiertos-2026-12-17"
+            sncf["valid_from"] != current
+            or sncf["retrieved_on"] != current
+            or copies[current]["extracto_visor"] != sncf["sha256"]
+            or sncf["id"] != f"sncf-horarios-abiertos-{current}"
         ):
             raise ValueError("Revisar la vigencia de la edición de SNCF")
-        for label, edition_date in [("sncf", "2026-12-17"), ("sncf-20261216", "2026-12-16")]:
-            if copies[edition_date]["original"] != records[label]["original_sha256"]:
+        editions_by_day = {
+            date.fromisoformat(label[-8:]).isoformat(): record
+            for label, record in records.items()
+            if label.startswith("sncf-") and len(label) == 13 and label[-8:].isdigit()
+        }
+        if any(day >= current for day in editions_by_day):
+            raise ValueError("Fecha de relevo incorrecta para SNCF")
+        editions_by_day[current] = records["sncf"]
+        if set(copies) != set(editions_by_day):
+            raise ValueError("Revisar la lista de originales de SNCF")
+        for day, record in editions_by_day.items():
+            if copies[day]["original"] != record["original_sha256"]:
                 raise ValueError("El visor y el inventario parten de distintos originales de SNCF")
-        result["sncf-horarios-abiertos-2026-12-16"] = copies["2026-12-16"]["extracto_visor"]
+            result[f"sncf-horarios-abiertos-{day}"] = copies[day]["extracto_visor"]
     return result
 
 

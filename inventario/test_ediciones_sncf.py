@@ -17,11 +17,20 @@ class Editions(unittest.TestCase):
         self.assertTrue(actual["mismas_paradas"])
 
     def test_cambio_del_18_en_portbou(self):
-        report = audit("sncf")
+        report = audit("sncf-20261217")
         self.assertEqual(report["coincidencias"], 2932)
         self.assertEqual(report["bajas"], {"2026-12-15": 18, "2026-12-16": 18, "2026-12-18": 2})
         self.assertTrue(report["mismas_paradas"])
         self.assertFalse(report["altas"] or report["cambios"])
+
+    def test_cinco_pasos_menos_el_domingo_20_en_portbou(self):
+        report = audit("sncf", previous="sncf-20261217")
+        self.assertEqual(report["coincidencias"], 2907)
+        self.assertEqual(report["bajas"], {"2026-12-17": 18, "2026-12-20": 5})
+        self.assertEqual(report["altas"], {"2026-12-18": 1})
+        self.assertEqual(report["cambios"], {"2026-12-19": 1, "2026-12-20": 1})
+        self.assertEqual(report["trenes_día_después"], 2910)
+        self.assertTrue(report["mismas_paradas"])
 
     def test_autocares_en_ruta_ferroviaria(self):
         stops = ["StopPoint:OCECar TER-71793150", "StopPoint:OCECar TER-87785006"]
