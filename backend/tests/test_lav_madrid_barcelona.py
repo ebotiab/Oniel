@@ -89,20 +89,53 @@ def _segments_of(
 def test_the_line_runs_through_the_two_stations_and_not_along_the_bypasses(
     bcn: BuiltNetwork, spec: NetworkSpec
 ) -> None:
-    """Tres partes de la misma relación: hasta Zaragoza-Delicias, hasta Lleida-Pirineus y hasta
-    Barcelona-Sants. Un solo camino de Atocha a Sants iría por los baipases, 6,9 km más corto."""
+    """Las agujas delimitan la 054 y la 056. En la 050 se precisan dos curvas en túnel."""
     atocha = next(n for n in spec.nodes if n.id == "madrid-puerta-de-atocha").position
     assert atocha.lon is not None and atocha.lat is not None
     coords = bcn.line.polyline.coords
     assert haversine_km(coords[0], (atocha.lon, atocha.lat)) < 0.1
     assert haversine_km(coords[-1], (2.1400042, 41.3790068)) < 0.1
-    assert [p.source_id for p in bcn.line.part_spans] == [RELATION] * 3
-    assert [round(p.km_to, 1) for p in bcn.line.part_spans] == [306.5, 446.5, 627.0]
-    assert not bcn.line.gaps_km and not bcn.line.joins_km
-    assert bcn.line.polyline.length_km == pytest.approx(627.0, abs=0.1)
+    assert [p.source_id for p in bcn.line.part_spans] == [RELATION] * 7 + [
+        "adif-tramos-v68",
+        RELATION,
+        "adif-tramos-v68",
+        RELATION,
+    ]
+    assert [round(p.km_to, 3) for p in bcn.line.part_spans] == [
+        294.717,
+        306.453,
+        320.384,
+        439.072,
+        446.642,
+        455.390,
+        507.315,
+        509.404,
+        510.449,
+        512.567,
+        627.099,
+    ]
+    # Los únicos empalmes entre fuentes están en las cuatro bocas. Ninguno alcanza 3 m.
+    assert not bcn.line.gaps_km
+    assert [1000 * km for km in bcn.line.joins_km] == pytest.approx(
+        [2.804, 1.007, 2.499, 2.242], abs=0.01
+    )
+    assert bcn.line.polyline.length_km == pytest.approx(627.099, abs=0.001)
     # la línea principal de Adif va por los baipases y acaba en el PK 621,0: la especificación no
     # declara longitud de referencia, porque no hay una para el recorrido por las estaciones
     assert bcn.spec.line.reference_length_km is None
+
+
+def test_los_cuatro_paet_tienen_posicion_propia(bcn: BuiltNetwork) -> None:
+    for key, code in (
+        ("las-inviernas", "04011"),
+        ("bujaraloz", "04048"),
+        ("l-arboc", "04106"),
+        ("vilafranca-del-penedes", "04107"),
+    ):
+        node = bcn.node(key)
+        assert node.spec.position.km is None and node.spec.adif_code == code
+        assert node.spec.source_id == "adif-dependencias-paet-050"
+        assert node.offset_m < 50
 
 
 def test_nodes_stations_paet_and_junctions(bcn: BuiltNetwork, spec: NetworkSpec) -> None:
@@ -154,16 +187,16 @@ def test_reference_pk_match_all_along_once_the_numbering_follows_the_bypasses(
     for n in bcn.nodes:
         if n.spec.reference_pk_km is not None:
             assert expected_pk_km(bcn, n.km) == pytest.approx(n.spec.reference_pk_km, abs=0.4)
-    # sin retomarla, el kilometraje por las estaciones se adelanta al PK: 4,4 km tras Zaragoza y
-    # 6,0 km al llegar a Barcelona
-    assert bcn.node("ballobar").km - 396.799 == pytest.approx(4.4, abs=0.1)
-    assert bcn.node("barcelona-sants").km - 621.0 == pytest.approx(6.0, abs=0.1)
+    # sin retomarla, el kilometraje por las estaciones se adelanta al PK: 4,5 km tras Zaragoza y
+    # 6,1 km al llegar a Barcelona
+    assert bcn.node("ballobar").km - 396.799 == pytest.approx(4.5, abs=0.1)
+    assert bcn.node("barcelona-sants").km - 621.0 == pytest.approx(6.1, abs=0.1)
     # de la bifurcación Moncasi a la de Canal Imperial por Zaragoza-Delicias, y de Les Torres de
     # Sanui a Artesa de Lleida por Lleida-Pirineus
     km = {n.spec.id: n.km for n in bcn.nodes}
-    assert km["bif-canal-imperial"] - km["bif-moncasi"] == pytest.approx(25.6, abs=0.1)
+    assert km["bif-canal-imperial"] - km["bif-moncasi"] == pytest.approx(25.7, abs=0.1)
     assert km["bif-artesa-de-lleida"] - km["bif-les-torres-de-sanui"] == pytest.approx(
-        16.2, abs=0.1
+        16.3, abs=0.1
     )
 
 
@@ -208,7 +241,10 @@ def test_sources_and_operators_are_registered(bcn_spec: NetworkSpec) -> None:
     geometry = sources[bcn_spec.line.geometry_source.source_id]
     assert geometry.license == "ODbL 1.0" and geometry.retrieved_on == "2026-11-12"
     assert geometry.file is not None and (DATA_DIR / geometry.file).exists()
-    assert {p.file for p in bcn_spec.line.geometry_source.parts} == {geometry.file}
+    assert {p.file for p in bcn_spec.line.geometry_source.parts} == {
+        geometry.file,
+        sources["adif-tramos-v68"].file,
+    }
     assert bcn_spec.line.verification_source_id == "wikipedia-lav-madrid-barcelona"
     facilities = sources["osm-instalaciones-lav-madrid-barcelona"]
     assert facilities.file is not None and (DATA_DIR / facilities.file).exists()

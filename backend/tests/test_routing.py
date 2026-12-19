@@ -1394,7 +1394,7 @@ def test_tardienta_solo_comparte_el_tramo_de_tres_carriles(graph: Graph) -> None
     mixto = "lav-zaragoza-huesca:bif-hoya-de-huesca:huesca"
     for a, b in [(ZARAGOZA, "lleida-pirineus"), ("lleida-pirineus", ZARAGOZA)]:
         av, regional = find_routes(graph, a, b)
-        assert (av.length_km, av.line_ids) == (140.1, [BCN])
+        assert (av.length_km, av.line_ids) == (140.2, [BCN])
         assert (regional.length_km, regional.time_min) == (192.2, 73)
         assert regional.line_ids == ([tunel, monzon] if a == ZARAGOZA else [monzon, tunel])
         assert {"zaragoza-portillo", "tardienta", "sarinena", "binefar"} <= set(regional.node_ids)
@@ -1803,12 +1803,13 @@ def test_perales_y_la_inversion_en_atocha_en_ambos_sentidos(graph: Graph) -> Non
     for a, b in [(BARCELONA, "sevilla-santa-justa"), ("sevilla-santa-justa", BARCELONA)]:
         direct, directa_av, station, estacion_av = find_routes(graph, a, b)[:4]
         for cambio, av in [(direct, directa_av), (station, estacion_av)]:
-            assert cambio.length_km == av.length_km
             assert "cambiador-majarabique" in cambio.node_ids
             assert "cambiador-majarabique" not in av.node_ids
             assert av.reverse_node_ids == cambio.reverse_node_ids
             assert (link in av.segment_ids) == (link in cambio.segment_ids)
-        assert direct.length_km == 1070.2 and station.length_km == 1090.4
+        # La llegada por el cambiador y la directa redondean distinto al invertir en Atocha.
+        assert (direct.length_km, directa_av.length_km) == (1070.2, 1070.2)
+        assert (station.length_km, estacion_av.length_km) == (1090.4, 1090.5)
         assert link in direct.segment_ids and MADRID not in direct.node_ids
         assert link not in station.segment_ids and station.reverse_node_ids == [MADRID]
         for closed, first in [(link, station), (f"{BCN}:{MADRID}:bif-vallecas-av", direct)]:
@@ -2859,7 +2860,7 @@ def test_a_bypass_counts_as_part_of_its_line(graph: Graph) -> None:
     # en sentido contrario, lo mismo
     routes = find_routes(graph, MADRID, BARCELONA)
     there, by_tarragona, by_jalon, inland, valls, by_caspe = routes[:6]
-    assert by_jalon.length_km == 660.3
+    assert by_jalon.length_km == 660.4
     assert by_jalon.line_ids == [
         "enlace-atocha-chamartin",
         "madrid-guadalajara",
@@ -2876,7 +2877,7 @@ def test_a_bypass_counts_as_part_of_its_line(graph: Graph) -> None:
         graph, MADRID, BARCELONA, Scenario(closures=["madrid-guadalajara:hortaleza:odonnell"])
     )
     by_valencia, by_almansa = sin_jalon[7], sin_jalon[10]
-    assert valls.length_km == 680.9
+    assert valls.length_km == 681.0
     assert valls.reverse_node_ids == ["cambrils", "vila-seca"]
     assert "reus" in valls.node_ids and "valls" in valls.node_ids
     assert inland.line_ids == [BCN, MED, COSTA, "sant-vicenc-vilafranca"]
@@ -2892,10 +2893,10 @@ def test_a_bypass_counts_as_part_of_its_line(graph: Graph) -> None:
     # la bifurcación de Albacete
     assert by_valencia.length_km == 755.1 and "València-Joaquín Sorolla" in by_valencia.via
     assert (back.length_km, back.segment_ids) == (620.1, there.segment_ids[::-1])
-    # con el baipás de Zaragoza cerrado el recorrido entra en la estación, 4,9 km más; con un
+    # con el baipás de Zaragoza cerrado el recorrido entra en la estación, 5,0 km más; con un
     # tramo de la estación cerrado, sigue por el baipás
     through, *_ = find_routes(graph, MADRID, BARCELONA, Scenario(closures=[AROUND_ZARAGOZA]))
-    assert (through.length_km, through.line_ids) == (625.0, [BCN])
+    assert (through.length_km, through.line_ids) == (625.1, [BCN])
     assert "Zaragoza-Delicias" in through.via and AROUND_LLEIDA in through.segment_ids
     closed = Scenario(closures=[f"{BCN}:zaragoza-delicias:bif-huesca"])
     # El itinerario por Reus y Valls aparece tanto hacia Vilanova como hacia el Penedès.
@@ -2903,7 +2904,7 @@ def test_a_bypass_counts_as_part_of_its_line(graph: Graph) -> None:
         620.1,
         648.6,
         663.8,
-        680.9,
+        681.0,
         681.6,
         696.1,
         696.2,
@@ -2919,7 +2920,7 @@ def test_a_bypass_counts_as_part_of_its_line(graph: Graph) -> None:
         620.1,
         648.6,
         663.8,
-        680.9,
+        681.0,
         696.2,
         734.9,
         750.2,
@@ -2935,7 +2936,7 @@ def test_a_bypass_counts_as_part_of_its_line(graph: Graph) -> None:
     assert [r.length_km for r in find_routes(graph, MADRID, BARCELONA, both)] == [
         620.1,
         648.6,
-        680.9,
+        681.0,
         681.6,
         696.1,
         698.2,
@@ -2950,7 +2951,7 @@ def test_a_bypass_counts_as_part_of_its_line(graph: Graph) -> None:
     assert [r.length_km for r in find_routes(graph, MADRID, BARCELONA, tres)] == [
         620.1,
         648.6,
-        680.9,
+        681.0,
         734.9,
         755.1,
         767.3,
@@ -2996,15 +2997,15 @@ def test_a_bypass_counts_as_part_of_its_line(graph: Graph) -> None:
     assert [r.segment_ids for r in options if r not in por_monzon] == [
         r.segment_ids for r in anteriores[:9]
     ]
-    assert (reus.length_km, reus_inland.length_km) == (379.4, 394.6)
+    assert (reus.length_km, reus_inland.length_km) == (379.5, 394.7)
     assert reus.line_ids == valls.line_ids
     assert reus_inland.line_ids == [*reus.line_ids, "sant-vicenc-vilafranca"]
-    assert by_inland.length_km == 362.2 and by_inland.line_ids == inland.line_ids
+    assert by_inland.length_km == 362.3 and by_inland.line_ids == inland.line_ids
     assert by_inland.reverse_node_ids == ["cambrils"]
-    assert onwards.length_km == 318.5 and AROUND_LLEIDA in onwards.segment_ids
-    assert (by_coast.length_km, by_coast.line_ids) == (347.0, [BCN, MED, COSTA])
+    assert onwards.length_km == 318.6 and AROUND_LLEIDA in onwards.segment_ids
+    assert (by_coast.length_km, by_coast.line_ids) == (347.1, [BCN, MED, COSTA])
     assert by_coast.reverse_node_ids == ["cambrils"]
-    assert to_zaragoza.length_km + onwards.length_km == pytest.approx(625.0)
+    assert to_zaragoza.length_km + onwards.length_km == pytest.approx(625.1)
     # un trecho que va entero por un baipás es del baipás
     (only,) = find_routes(graph, "bif-moncasi", "bif-canal-imperial")
     assert (only.length_km, only.line_ids, only.segment_ids) == (
@@ -3081,12 +3082,12 @@ def test_a_closed_station_stretch_is_saved_by_its_bypass_and_the_other_way_round
         assert (by_coast.route.to_node_id, by_coast.route.length_km) == (BARCELONA, 734.9)
         assert (ring.route.from_node_id, ring.route.to_node_id) == (MADRID, "camp-de-tarragona")
         assert ring.route.length_km == 655.4
-        assert (detour.route.length_km, detour.closed_line_length_km) == (20.7, 25.6)
+        assert (detour.route.length_km, detour.closed_line_length_km) == (20.7, 25.7)
         assert detour.route.line_ids == ["baipas-zaragoza"]
         assert [leg.line_name for leg in detour.route.legs] == ["Baipás de Zaragoza"]
     # el baipás cerrado se salva entrando en la estación
     (detour,) = closure_detours(graph, AROUND_LLEIDA).detours  # los del anillo se omiten
-    assert (detour.route.length_km, detour.closed_line_length_km) == (16.2, 14.3)
+    assert (detour.route.length_km, detour.closed_line_length_km) == (16.3, 14.3)
     assert detour.route.line_ids == [BCN] and detour.route.via == ["Lleida-Pirineus"]
     # Las obras de la 200 se avisan al visitante. Si se cierra esa vía en
     # el supuesto, reaparecen los rodeos por Haro hasta el cambiador o Delicias.

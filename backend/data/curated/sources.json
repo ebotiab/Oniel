@@ -22095,6 +22095,18 @@
       "coverage": "Puesto de banalización de Adamuz, en la sección 140100130 de Sierra Morena.",
       "notes": "Extracto de Adif V68. La dependencia 37705 sitúa el puesto sobre la traza. Se conserva el PK de referencia de la línea.",
       "file": "raw/adif/dependencias_adamuz_2026-12-16.geojson"
+    },
+    {
+      "id": "adif-dependencias-paet-050",
+      "name": "Puestos de adelantamiento y estacionamiento de trenes en la línea 050",
+      "publisher": "© Administrador de infraestructuras ferroviarias",
+      "license": "© Administrador de infraestructuras ferroviarias. Cualquier uso con la mención de autoría indicada en la ficha",
+      "license_url": "https://www.arcgis.com/home/item.html?id=b181bd5b69bb40aca11892a6361c39f5",
+      "url": "https://www.arcgis.com/home/item.html?id=b181bd5b69bb40aca11892a6361c39f5",
+      "retrieved_on": "2026-12-16",
+      "coverage": "Las Inviernas, Bujaraloz, L’Arboç y Vilafranca del Penedès.",
+      "notes": "Extracto de Adif V68. Las dependencias 04011, 04048, 04106 y 04107 sitúan los cuatro puestos sobre la traza con independencia de la longitud de los accesos por Zaragoza y Lleida.",
+      "file": "raw/adif/dependencias_paet_050_2026-12-16.geojson"
     }
   ]
 }

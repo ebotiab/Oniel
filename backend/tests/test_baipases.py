@@ -166,8 +166,8 @@ def test_each_bypass_is_one_segment_between_two_junctions_of_the_line(
 ) -> None:
     on_line = {n.spec.id: n for n in bcn.nodes}
     for net, ends, length, through in [
-        (zaragoza, ["bif-moncasi", "bif-canal-imperial"], 20.7, 25.6),
-        (lleida, ["bif-les-torres-de-sanui", "bif-artesa-de-lleida"], 14.3, 16.2),
+        (zaragoza, ["bif-moncasi", "bif-canal-imperial"], 20.7, 25.7),
+        (lleida, ["bif-les-torres-de-sanui", "bif-artesa-de-lleida"], 14.3, 16.3),
     ]:
         assert net.spec.line.bypass_of == BCN
         assert [n.spec.id for n in net.nodes] == ends and len(net.segments) == 1
@@ -176,7 +176,7 @@ def test_each_bypass_is_one_segment_between_two_junctions_of_the_line(
         assert all(n.spec.shared and n.offset_m < 1 for n in net.nodes)
         for n in net.nodes:
             theirs = on_line[n.spec.id]
-            assert (n.lon, n.lat) == pytest.approx((theirs.lon, theirs.lat), abs=1e-4)
+            assert (n.lon, n.lat) == pytest.approx((theirs.lon, theirs.lat), abs=1e-8)
         assert net.line.polyline.length_km == pytest.approx(length, abs=0.05)
         a, b = (on_line[e].km for e in ends)
         assert b - a == pytest.approx(through, abs=0.05)
@@ -189,7 +189,7 @@ def test_each_bypass_is_one_segment_between_two_junctions_of_the_line(
             "mando": "sin_dato_publicado",
         }
         assert not net.line.gaps_km and not net.line.joins_km
-    # el de Zaragoza ahorra 4,9 km y el de Lleida, 2,0
+    # el de Zaragoza ahorra 5,0 km y el de Lleida, 2,0
 
 
 def test_the_bypasses_carry_the_reference_pk_of_the_main_line(
@@ -243,8 +243,9 @@ def test_bypasses_of_measures_them_on_the_line(
         "baipas-lleida",
     ]
     first, second = found
-    assert (first.km_from, first.km_to) == pytest.approx((294.7, 320.3), abs=0.05)
-    assert (first.length_km, first.saved_km) == pytest.approx((20.7, 4.9), abs=0.05)
+    assert (first.km_from, first.km_to) == pytest.approx((294.717, 320.384), abs=0.001)
+    assert (second.km_from, second.km_to) == pytest.approx((439.072, 455.390), abs=0.001)
+    assert (first.length_km, first.saved_km) == pytest.approx((20.7, 5.0), abs=0.05)
     assert (second.length_km, second.saved_km) == pytest.approx((14.3, 2.0), abs=0.05)
     assert first.note == "No para en Zaragoza-Delicias: por eso va por aquí."
     assert second.note == "No para en Lleida-Pirineus: por eso va por aquí."

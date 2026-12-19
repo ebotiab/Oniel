@@ -3828,6 +3828,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
             + 3  # La 520 y los enlaces de La Isla y Montijo en OpenStreetMap
             + 1  # El mapa de Majarabique y Los Naranjos
             + 2  # La vía de Atocha y la dependencia de Adamuz
+            + 1  # Los cuatro PAET situados con las dependencias de la 050
             + 1  # Ficha de Adif AV de la variante de Pajares, con los anchos de cada tubo
             + 4  # paradas del Jalón, dos relaciones y estudio de Transportes
             + 3  # dependencias y dos anejos del estudio de Hortaleza

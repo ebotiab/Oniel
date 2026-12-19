@@ -1053,7 +1053,7 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     assert (galicia.from_node_id, galicia.to_node_id, galicia.length_km) == (
         "barcelona-sants",
         "vigo-urzaiz",
-        1383.4,
+        1383.6,
     )
     garrovilla = _of(exported.segments, "enlace-aljucen-la-garrovilla:aljucen:bif-la-isla")
     assert (garrovilla.trains, garrovilla.without_alternative) == (16, 10)
@@ -1342,7 +1342,7 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     assert regional.alternative is not None
     assert regional.alternative.line_ids == ["lleida-valls-sant-vicenc", "tarragona-barcelona"]
     # los baipases llevan los que no paran: 22 el de Zaragoza y 42 el de Lleida. Con el baipás
-    # cortado entrarían en la estación, 4,9 km y 6 minutos más en Zaragoza
+    # cortado entrarían en la estación, 5,0 km y 6 minutos más en Zaragoza
     around_zaragoza = _of(exported.segments, "baipas-zaragoza:bif-moncasi:bif-canal-imperial")
     assert (around_zaragoza.trains, around_zaragoza.without_alternative) == (22, 0)
     assert around_zaragoza.by_operator == {"ouigo": 4, "renfe": 18}
@@ -1354,7 +1354,7 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     assert (direct.from_node_id, direct.to_node_id) == (MADRID, "barcelona-sants")
     assert (direct.length_km, direct.line_ids) == (620.1, [BCN])
     assert direct.alternative is not None and direct.alternative.line_ids == [BCN]
-    assert (direct.alternative.extra_km, direct.alternative.extra_min) == (4.9, 6)
+    assert (direct.alternative.extra_km, direct.alternative.extra_min) == (5.0, 6)
     around_lleida = _of(
         exported.segments, "baipas-lleida:bif-les-torres-de-sanui:bif-artesa-de-lleida"
     )
