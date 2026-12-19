@@ -39,7 +39,7 @@ test.describe('La línea de alta velocidad Monforte del Cid – Murcia', () => {
   })
 
   test('la entrada a Murcia es de vía doble y de ancho mixto, y en esta línea no falta ningún operador', async ({ page }) => {
-    await page.goto('/tramo/lav-monforte-murcia:bif-el-regueron:murcia-del-carmen')
+    await page.goto('/tramo/lav-monforte-murcia:aguja-el-regueron:murcia-del-carmen')
     const ficha = page.getByTestId('detalle-tramo')
     await expect(ficha).toBeVisible()
     await expect(page.getByTestId('tramo-vias')).toHaveText('Vía doble')
@@ -57,7 +57,7 @@ test.describe('La línea de alta velocidad Monforte del Cid – Murcia', () => {
     // el primero, más corto, junta la línea convencional hasta Albacete con la alta velocidad
     // desde allí; el segundo es el de alta velocidad entero, por Cuenca
     const porCuenca = recorridos.nth(1)
-    await expect(porCuenca.locator('.recorrido-titulo')).toHaveText('Por Cuenca')
+    await expect(porCuenca.locator('.recorrido-titulo')).toHaveText('Por Cuenca y Elche')
     await expect(porCuenca).toContainText('521,7 km · 1 h 58 min sin paradas')
     await expect(porCuenca).toContainText('Recorre cuatro líneas')
     await expect(porCuenca).not.toContainText('Alicante/Alacant-Terminal')
@@ -69,7 +69,7 @@ test.describe('La línea de alta velocidad Monforte del Cid – Murcia', () => {
     await expect(recorridos.first()).toBeVisible()
     // es el segundo desde que está cargado el túnel de Atocha a Chamartín: el más corto en kilómetros
     // (493,4 km) baja por él a Atocha y sigue por la línea convencional hasta Albacete
-    const altaVelocidad = recorridos.filter({ hasText: '529,5 km · 2 h 3 min sin paradas' })
+    const altaVelocidad = recorridos.filter({ hasText: '529,5 km · 2 h 4 min sin paradas' })
     await expect(altaVelocidad).toContainText('Recorre tres líneas')
   })
 })

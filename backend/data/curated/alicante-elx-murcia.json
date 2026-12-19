@@ -1,0 +1,480 @@
+{
+  "line": {
+    "id": "alicante-elx-murcia",
+    "name": "Línea convencional Alicante – El Reguerón por Elx",
+    "short_name": "336",
+    "sort_order": 132,
+    "zone": "levante",
+    "mode": "ferrocarril",
+    "infrastructure_manager": "adif",
+    "gauge_mm": 1668,
+    "max_speed_kmh": 160,
+    "tracks": 1,
+    "reference_length_km": 73.576,
+    "status": "disponible",
+    "verification_source_id": "adif-tramos-v68",
+    "description": "Para ir de Alicante a Murcia hay dos caminos. Los regionales y los Intercity salen por Sant Gabriel y cruzan Elx en túnel. Los Avant salen hacia Monforte del Cid y paran en Elx Alta Velocidad.\n\nDesde Orihuela las dos líneas pasan por las mismas estaciones, cada una con su vía. La convencional es de ancho ibérico. Se une al acceso a Murcia del Carmen en la aguja de El Reguerón, donde termina la línea 336 de Adif.\n\nLos trenes que siguen a Cartagena entran en Murcia del Carmen y deshacen parte del camino hasta la bifurcación de El Reguerón. El mapa muestra una sola vez ese tramo compartido.",
+    "geometry_source": {
+      "source_id": "adif-tramos-v68",
+      "parts": [
+        {
+          "adif_sections": [
+            "033360055",
+            "033360045",
+            "033360040",
+            "033360030",
+            "033360020",
+            "033360010",
+            "033360004"
+          ],
+          "source_id": "adif-tramos-v68",
+          "file": "raw/adif/tramos_2026-12-16.geojson.gz",
+          "trim": true,
+          "from": [
+            -0.4955887,
+            38.3445273
+          ],
+          "to": [
+            -1.088536,
+            37.9760328
+          ]
+        }
+      ]
+    },
+    "pk_origin_km": 0,
+    "electrification": "Sin electrificar"
+  },
+  "operators": [
+    {
+      "id": "adif",
+      "name": "Adif / Adif Alta Velocidad",
+      "role": "administrador_infraestructura",
+      "source_id": "adif-mapa-red"
+    },
+    {
+      "id": "renfe",
+      "name": "Renfe Viajeros",
+      "role": "operador",
+      "source_id": "renfe-gtfs-av-ld-md"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "alicante-terminal",
+      "name": "Alicante/Alacant-Terminal",
+      "kind": "estacion",
+      "position": {
+        "lon": -0.4955241,
+        "lat": 38.3447127
+      },
+      "shared": true,
+      "anchor_geometry": true,
+      "adif_code": "60911"
+    },
+    {
+      "id": "bif-alacant",
+      "name": "Bifurcación Alacant",
+      "kind": "bifurcacion",
+      "rank": "secundario",
+      "source_id": "adif-dependencias-alicante-elx-murcia",
+      "position": {
+        "lon": -0.519932242505602,
+        "lat": 38.3458861176608
+      },
+      "description": "Entre la terminal de Alicante y Sant Gabriel, en el kilómetro 2,6 de la línea 336."
+    },
+    {
+      "id": "sant-gabriel",
+      "name": "Sant Gabriel",
+      "kind": "estacion",
+      "adif_code": "62109",
+      "source_id": "adif-dependencias-alicante-elx-murcia",
+      "position": {
+        "lon": -0.508730710004576,
+        "lat": 38.3290482365322
+      },
+      "description": "Junto a la costa, entre la terminal de Alicante y Torrellano. Los trenes invierten aquí el sentido de la marcha para continuar hacia Torrellano o hacia la terminal de Alicante."
+    },
+    {
+      "id": "torrellano",
+      "name": "Torrellano",
+      "kind": "estacion",
+      "adif_code": "62104",
+      "source_id": "adif-dependencias-alicante-elx-murcia",
+      "position": {
+        "lon": -0.582505466700959,
+        "lat": 38.2895976431637
+      },
+      "description": "La estación de Torrellano está entre Sant Gabriel y Elx, en la línea convencional que sale de Alicante."
+    },
+    {
+      "id": "elx-parc",
+      "name": "Elx-Parc",
+      "kind": "estacion",
+      "adif_code": "62103",
+      "source_id": "adif-dependencias-alicante-elx-murcia",
+      "position": {
+        "lon": -0.695069369616857,
+        "lat": 38.2718532477108
+      },
+      "description": "Es la primera parada de Elx en el túnel al llegar desde Alicante. Aquí paran también los Intercity. Elx Alta Velocidad queda en otra línea."
+    },
+    {
+      "id": "elx-carrus",
+      "name": "Elx-Carrús",
+      "kind": "estacion",
+      "adif_code": "62102",
+      "source_id": "adif-dependencias-alicante-elx-murcia",
+      "position": {
+        "lon": -0.706358459450689,
+        "lat": 38.2690222944686
+      },
+      "description": "La segunda parada de Elx en dirección a Murcia. Está en el mismo túnel que Elx-Parc, en el barrio de Carrús."
+    },
+    {
+      "id": "crevillent",
+      "name": "Crevillent",
+      "kind": "estacion",
+      "adif_code": "62101",
+      "source_id": "adif-dependencias-alicante-elx-murcia",
+      "position": {
+        "lon": -0.781565294504158,
+        "lat": 38.2244965131789
+      },
+      "description": "La estación de Crevillent queda al sur del casco urbano, entre Elx y San Isidro."
+    },
+    {
+      "id": "san-isidro-albatera-catral",
+      "name": "San Isidro-Albatera-Catral",
+      "kind": "estacion",
+      "adif_code": "62100",
+      "source_id": "adif-dependencias-alicante-elx-murcia",
+      "position": {
+        "lon": -0.838091567582035,
+        "lat": 38.1669998616363
+      },
+      "description": "Los regionales por Elx utilizan esta estación antes de llegar a Callosa de Segura. La línea de alta velocidad pasa por San Isidro en otra plataforma."
+    },
+    {
+      "id": "callosa-de-segura",
+      "name": "Callosa de Segura",
+      "kind": "estacion",
+      "adif_code": "62003",
+      "source_id": "adif-dependencias-alicante-elx-murcia",
+      "position": {
+        "lon": -0.874399218129878,
+        "lat": 38.1226735731148
+      },
+      "description": "Es la estación de la línea convencional. La de alta velocidad, Callosa de Segura-Cox, queda más al norte."
+    },
+    {
+      "id": "orihuela-miguel-hernandez",
+      "name": "Orihuela-Miguel Hernández",
+      "kind": "estacion",
+      "position": {
+        "lon": -0.943636,
+        "lat": 38.078275
+      },
+      "shared": true,
+      "anchor_geometry": true,
+      "adif_code": "62002"
+    },
+    {
+      "id": "beniel",
+      "name": "Beniel",
+      "kind": "estacion",
+      "position": {
+        "lon": -0.995289,
+        "lat": 38.047014
+      },
+      "shared": true,
+      "anchor_geometry": true,
+      "adif_code": "62001"
+    },
+    {
+      "id": "el-regueron",
+      "name": "El Reguerón",
+      "kind": "referencia",
+      "rank": "secundario",
+      "source_id": "adif-dependencias-alicante-elx-murcia",
+      "position": {
+        "lon": -1.07206720494734,
+        "lat": 37.9874354499664
+      },
+      "description": "Referencia de Adif entre Beniel y la aguja de acceso a Murcia. Por aquí pasa la vía convencional de Alicante, separada de la que viene de Cartagena."
+    },
+    {
+      "id": "aguja-el-regueron",
+      "name": "Aguja de El Reguerón",
+      "kind": "bifurcacion",
+      "position": {
+        "lon": -1.08853595433698,
+        "lat": 37.9760327534055
+      },
+      "shared": true,
+      "anchor_geometry": true,
+      "rank": "secundario"
+    }
+  ],
+  "connections": [],
+  "attribute_sections": [
+    {
+      "attribute": "gauge",
+      "from_node": "alicante-terminal",
+      "to_node": "aguja-el-regueron",
+      "value": "iberico",
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-19",
+      "note": "Ancho ibérico de 1.668 mm desde Alicante hasta la aguja de acceso a Murcia."
+    },
+    {
+      "attribute": "tracks",
+      "from_node": "alicante-terminal",
+      "to_node": "aguja-el-regueron",
+      "value": 1,
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-19",
+      "note": "Vía única en los siete tramos de Adif de la línea 336. Se distingue de la vía paralela de alta velocidad por Orihuela y Beniel."
+    },
+    {
+      "attribute": "proteccion_tren",
+      "from_node": "alicante-terminal",
+      "to_node": "aguja-el-regueron",
+      "value": "asfa",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-19",
+      "note": "El mapa 4 de la Declaración sobre la Red indica ASFA en la 336."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "alicante-terminal",
+      "to_node": "aguja-el-regueron",
+      "value": "bau",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-19",
+      "note": "Bloqueo automático en vía única en la 336. El bloqueo de señalización lateral corresponde al ancho ibérico de la entrada a Murcia."
+    },
+    {
+      "attribute": "mando",
+      "from_node": "alicante-terminal",
+      "to_node": "aguja-el-regueron",
+      "value": "ctc",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-19",
+      "note": "Control de tráfico centralizado."
+    },
+    {
+      "attribute": "electrification",
+      "from_node": "alicante-terminal",
+      "to_node": "aguja-el-regueron",
+      "value": "Sin electrificar",
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-19",
+      "note": "Los siete tramos de la 336 figuran sin electrificar en la tramificación de Adif."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "alicante-terminal",
+      "to_node": "elx-parc",
+      "value": 160,
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-19",
+      "note": "Máxima del corredor convencional en el mapa 3. Las curvas en Alicante y el túnel de Elx tienen límites inferiores. Las etiquetas de 180 km/h de OpenStreetMap no coinciden con Adif."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "elx-parc",
+      "to_node": "elx-carrus",
+      "value": 80,
+      "source_id": "osm-relation-2607931",
+      "checked_on": "2026-12-19",
+      "note": "En el túnel de Elx, todas las vías de la relación 2607931 entre las dos paradas indican 80 km/h."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "elx-carrus",
+      "to_node": "el-regueron",
+      "value": 160,
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-19",
+      "note": "El mapa 3 indica 160 km/h. Corresponde a la máxima en el trayecto y no a cada punto de la vía."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "el-regueron",
+      "to_node": "aguja-el-regueron",
+      "value": 120,
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-19",
+      "note": "El mapa 3 indica 120 km/h en el acceso convencional desde El Reguerón a Murcia."
+    }
+  ],
+  "corridor_filter": {
+    "description": "Servicios de la línea convencional entre Alicante y Murcia por Elx-Parc. Los de la 046 pasan por Elx Alta Velocidad. Elx-Parc y Elx Alta Velocidad son estaciones distintas.",
+    "required_stop_ids": [
+      "60911",
+      "62103",
+      "61200"
+    ],
+    "min_node_stops": 2
+  },
+  "stop_mappings": {
+    "60911": {
+      "node": "alicante-terminal"
+    },
+    "62109": {
+      "node": "sant-gabriel"
+    },
+    "62104": {
+      "node": "torrellano"
+    },
+    "62103": {
+      "node": "elx-parc"
+    },
+    "62102": {
+      "node": "elx-carrus"
+    },
+    "62101": {
+      "node": "crevillent"
+    },
+    "62100": {
+      "node": "san-isidro-albatera-catral"
+    },
+    "62003": {
+      "node": "callosa-de-segura"
+    },
+    "62002": {
+      "node": "orihuela-miguel-hernandez"
+    },
+    "62001": {
+      "node": "beniel"
+    },
+    "61200": {
+      "exits": [
+        "aguja-el-regueron"
+      ],
+      "via": {
+        "line": "lav-monforte-murcia",
+        "node": "aguja-el-regueron"
+      }
+    },
+    "60902": {
+      "exits": [
+        "alicante-terminal"
+      ],
+      "via": {
+        "line": "valencia-xativa-alicante",
+        "node": "alicante-terminal"
+      }
+    },
+    "60904": {
+      "exits": [
+        "alicante-terminal"
+      ],
+      "via": {
+        "line": "valencia-xativa-alicante",
+        "node": "alicante-terminal"
+      }
+    },
+    "60905": {
+      "exits": [
+        "alicante-terminal"
+      ],
+      "via": {
+        "line": "valencia-xativa-alicante",
+        "node": "alicante-terminal"
+      }
+    },
+    "60907": {
+      "exits": [
+        "alicante-terminal"
+      ],
+      "via": {
+        "line": "valencia-xativa-alicante",
+        "node": "alicante-terminal"
+      }
+    },
+    "60913": {
+      "exits": [
+        "alicante-terminal"
+      ],
+      "via": {
+        "line": "valencia-xativa-alicante",
+        "node": "alicante-terminal"
+      }
+    },
+    "60914": {
+      "exits": [
+        "alicante-terminal"
+      ],
+      "via": {
+        "line": "valencia-xativa-alicante",
+        "node": "alicante-terminal"
+      }
+    },
+    "64100": {
+      "exits": [
+        "alicante-terminal"
+      ],
+      "via": {
+        "line": "valencia-xativa-alicante",
+        "node": "alicante-terminal"
+      }
+    },
+    "65000": {
+      "exits": [
+        "alicante-terminal"
+      ],
+      "via": {
+        "line": "valencia-xativa-alicante",
+        "node": "alicante-terminal"
+      }
+    },
+    "61303": {
+      "exits": [
+        "aguja-el-regueron"
+      ],
+      "via": [
+        {
+          "line": "lav-monforte-murcia",
+          "node": "aguja-el-regueron"
+        },
+        {
+          "line": "murcia-cartagena",
+          "node": "bif-el-regueron"
+        }
+      ]
+    },
+    "61304": {
+      "exits": [
+        "aguja-el-regueron"
+      ],
+      "via": [
+        {
+          "line": "lav-monforte-murcia",
+          "node": "aguja-el-regueron"
+        },
+        {
+          "line": "murcia-cartagena",
+          "node": "bif-el-regueron"
+        }
+      ]
+    },
+    "61307": {
+      "exits": [
+        "aguja-el-regueron"
+      ],
+      "via": [
+        {
+          "line": "lav-monforte-murcia",
+          "node": "aguja-el-regueron"
+        },
+        {
+          "line": "murcia-cartagena",
+          "node": "bif-el-regueron"
+        }
+      ]
+    }
+  },
+  "route_overrides": []
+}

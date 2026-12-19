@@ -160,7 +160,7 @@ def test_it_carries_the_trains_between_alicante_and_the_murcia_line(
     entrada = select_trips_for_spec(feed, load_network_spec(LAV_MURCIA_SPEC))
     costa = [t for t in entrada if {"61303", "62103"}.intersection(_stops(t))]
     # El fichero original aún incluye los billetes de Proximidad duplicados.
-    assert len(costa) == 126
+    assert len(costa) == 163
     assert {t.trip_id for t in costa}.isdisjoint(t.trip_id for t in trips)
     on_murcia = [t for t in entrada if not {"61303", "62103"}.intersection(_stops(t))]
     not_by_alicante = [t for t in on_murcia if ALICANTE_STOP not in _stops(t)]

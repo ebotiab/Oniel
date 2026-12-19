@@ -767,7 +767,9 @@ def test_validate_reports_the_rules_and_no_problems() -> None:
         # los que llegan a la de Monforte del Cid a Murcia por la bifurcación de Murcia, sin
         # entrar en Alicante
         LAV_MURCIA_SPEC.name: {
-            "acceso-cartagena": 108,
+            "acceso-cartagena": 56,
+            "elx-murcia-cartagena": 52,
+            "acceso-desde-callosa-convencional": 37,
             "albacete-elche-sin-alicante": 0,
             "madrid-elche-sin-parada": 20,
             "madrid-murcia-sin-parada": 0,
@@ -984,6 +986,7 @@ def test_validate_reports_the_rules_and_no_problems() -> None:
         "moreda-guadix-almeria.json": {},
         "enlace-moreda.json": {},
         "murcia-cartagena.json": {"desde-murcia": 108},
+        "alicante-elx-murcia.json": {},
         "enlace-cambiador-burgos.json": {
             "cambiador-burgos-valladolid": 93,
             "cambiador-burgos-palencia": 6,

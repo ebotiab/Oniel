@@ -1,0 +1,30 @@
+{
+  "descripcion": "Vías de la 046 y trenes regionales de la 336 y la 354 en el acceso a Murcia.",
+  "consultas": [
+    {
+      "source_id": "adif-av-callosa-2024",
+      "titulo": "Informe anual de bonos verdes de 2024, página 15",
+      "url": "https://www.adifaltavelocidad.es/documents/34745/2309194/Informe%2Banual%2Bbonos%2Bverdes%2B2024%2BESP.pdf/e9e856ad-5bc8-3c6c-5af6-7ca14e148cc1?download=true&t=1749548914106&version=1.0#page=15",
+      "consulta": "2026-12-19",
+      "resumen": "El informe indica doble vía hasta Callosa de Segura y vía única en ancho estándar desde allí hasta el acceso a Murcia. En ese acceso distingue una vía de ancho mixto y otra de ancho estándar.",
+      "alcance": "Vías de la línea 046 y de la 354. Consulta del texto de Adif Alta Velocidad. La descarga directa del PDF respondió con 503."
+    },
+    {
+      "source_id": "renfe-osp-alicante-murcia-2026-11-11",
+      "titulo": "Servicios públicos de Renfe del 11 de noviembre de 2026",
+      "url": "https://grupo.renfe.com/content/dam/grupo-renfe/sala-de-prensa/sala-de-prensa/general/pdf-y-otros/Trenes%20Servicio%20P%C3%BAblico%2011%20noviembre%202026.pdf#page=17",
+      "consulta": "2026-12-19",
+      "resumen": "El cuadro de servicios recoge el 14123 entre València y Murcia y los 14202, 35604 y 35623 entre València y Cartagena.",
+      "alcance": "Identificación de los cuatro regionales en el cuadro de noviembre. El calendario de diciembre y enero procede del GTFS de Renfe.",
+      "sha256": "57da4060c48aae120c094cce4b9a8caebab23e157ddf953e6ec76a4a094b1541"
+    },
+    {
+      "source_id": "boe-variante-torrellano-2026",
+      "titulo": "Declaración ambiental de la variante de Torrellano, BOE-A-2026-13275",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-13275",
+      "consulta": "2026-12-19",
+      "resumen": "El estudio de alternativas describe la inversión de marcha en Sant Gabriel. Ninguna variante del estudio se incorpora al trazado en servicio.",
+      "alcance": "Recorrido actual por la costa de Alicante y cambio de sentido en Sant Gabriel."
+    }
+  ]
+}
