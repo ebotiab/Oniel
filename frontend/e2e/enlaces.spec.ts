@@ -110,9 +110,9 @@ test.describe('El enlace de Monforte del Cid', () => {
   test('los recorridos de Madrid a Murcia respetan el triángulo de Monforte', async ({ page }) => {
     await page.goto('/recorridos/madrid-chamartin/murcia-del-carmen')
     const recorridos = page.getByTestId('recorrido')
-    // el de alta velocidad entero es el segundo desde que está cargado el túnel de Atocha a Chamartín: el
-    // más corto en kilómetros baja por él a Atocha y sigue por la línea convencional hasta Albacete
-    await expect(recorridos.first()).toContainText('493,4 km')
+    // El más corto baja a Atocha por el túnel y sigue por Albacete, Hellín y Cieza.
+    await expect(recorridos.first()).toContainText('451,2 km')
+    await expect(recorridos.filter({ hasText: '493,4 km' })).toHaveCount(1)
     const altaVelocidad = recorridos.filter({ hasText: '529,5 km · 2 h 4 min sin paradas' })
     await expect(altaVelocidad).toContainText('Recorre tres líneas')
     // Solo pasa por el enlace el recorrido que llega antes a Alicante, por València y Xàtiva (#208): entra

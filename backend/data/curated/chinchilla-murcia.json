@@ -1,0 +1,341 @@
+{
+  "line": {
+    "id": "chinchilla-murcia",
+    "name": "Línea convencional Chinchilla – Murcia",
+    "short_name": "320",
+    "sort_order": 133,
+    "zone": "levante",
+    "mode": "ferrocarril",
+    "infrastructure_manager": "adif",
+    "gauge_mm": 1668,
+    "max_speed_kmh": 160,
+    "tracks": 1,
+    "reference_length_km": 146.313,
+    "status": "disponible",
+    "verification_source_id": "adif-tramos-v68",
+    "description": "Al sur de Albacete, en la bifurcación de Chinchilla, se separan las vías de Alicante y Murcia. La de Murcia baja a Hellín, pasa por Agramón y sigue la variante de Camarillas hasta Cieza. Más al sur pasa por Archena-Fortuna y entra en Murcia del Carmen por el oeste. Para continuar a Cartagena se sale por el lado de El Reguerón.\n\nEl servicio de viajeros por Cieza está suspendido. Desde el 1 de septiembre de 2022 Renfe cubre en autobús el trayecto entre Albacete y Cartagena por Hellín, Cieza, Archena y Murcia. Los trenes que llegan a Murcia por Elx o por Monforte del Cid siguen otro itinerario.",
+    "geometry_source": {
+      "source_id": "adif-tramos-v68",
+      "parts": [
+        {
+          "relation_id": 18372423,
+          "file": "raw/osm/relation_18372423_chinchilla_murcia_2026-12-19.json",
+          "source_id": "osm-relation-18372423",
+          "from": [
+            -1.7005189,
+            38.9000079
+          ],
+          "to": [
+            -1.6832009,
+            38.9040627
+          ]
+        },
+        {
+          "adif_sections": [
+            "033200005",
+            "033200015",
+            "033200025",
+            "033200040",
+            "033200055",
+            "033200070"
+          ],
+          "source_id": "adif-tramos-v68",
+          "file": "raw/adif/tramos_2026-12-16.geojson.gz",
+          "trim": true,
+          "from": [
+            -1.6832009,
+            38.9040627
+          ],
+          "to": [
+            -1.131581,
+            37.974628
+          ]
+        }
+      ]
+    },
+    "pk_origin_km": 0
+  },
+  "operators": [
+    {
+      "id": "adif",
+      "name": "Adif / Adif Alta Velocidad",
+      "role": "administrador_infraestructura",
+      "source_id": "adif-mapa-red"
+    },
+    {
+      "id": "renfe",
+      "name": "Renfe Viajeros",
+      "role": "operador",
+      "source_id": "renfe-gtfs-av-ld-md"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "bif-chinchilla",
+      "name": "Bifurcación de Chinchilla de Montearagón",
+      "kind": "bifurcacion",
+      "position": {
+        "lon": -1.7005189,
+        "lat": 38.9000079
+      },
+      "shared": true,
+      "anchor_geometry": true
+    },
+    {
+      "id": "fin-catenaria-chinchilla",
+      "name": "Fin de la catenaria de Chinchilla",
+      "kind": "referencia",
+      "rank": "secundario",
+      "source_id": "osm-relation-18372423",
+      "position": {
+        "lon": -1.6832009,
+        "lat": 38.9040627
+      },
+      "description": "Al salir de la bifurcación de Chinchilla, el hilo de contacto acaba antes de la curva hacia Pozo Cañada. La línea hasta Murcia carece de electrificación."
+    },
+    {
+      "id": "pozo-canada",
+      "name": "Pozo Cañada",
+      "kind": "referencia",
+      "rank": "secundario",
+      "source_id": "adif-dependencias-chinchilla-murcia",
+      "position": {
+        "lon": -1.72433242497167,
+        "lat": 38.8041994694994
+      },
+      "description": "Aquí cambia el sistema de bloqueo que regula la circulación de los trenes entre Chinchilla y Hellín."
+    },
+    {
+      "id": "hellin",
+      "name": "Hellín",
+      "kind": "estacion",
+      "adif_code": "61005",
+      "source_id": "adif-dependencias-chinchilla-murcia",
+      "position": {
+        "lon": -1.68856247789235,
+        "lat": 38.5087729362095
+      },
+      "description": "La estación está en la línea de Chinchilla a Murcia, entre Pozo Cañada y Agramón. Durante la suspensión del servicio de viajeros, Hellín es una de las paradas del autobús entre Albacete y Cartagena."
+    },
+    {
+      "id": "agramon",
+      "name": "Agramón",
+      "kind": "referencia",
+      "rank": "secundario",
+      "source_id": "adif-dependencias-chinchilla-murcia",
+      "position": {
+        "lon": -1.62991213182913,
+        "lat": 38.4034860728088
+      },
+      "description": "Desde Agramón la vía sigue hacia Cieza por la variante de Camarillas. El trazado anterior pasaba por Calasparra."
+    },
+    {
+      "id": "cieza",
+      "name": "Cieza",
+      "kind": "estacion",
+      "adif_code": "61012",
+      "source_id": "adif-dependencias-chinchilla-murcia",
+      "position": {
+        "lon": -1.42179579132242,
+        "lat": 38.2465891967104
+      },
+      "description": "Cieza queda al sur de la variante de Camarillas. Este trazado acortó el recorrido entre Hellín y Cieza en 16,7 km."
+    },
+    {
+      "id": "archena-fortuna",
+      "name": "Archena-Fortuna",
+      "kind": "estacion",
+      "adif_code": "61015",
+      "source_id": "adif-dependencias-chinchilla-murcia",
+      "position": {
+        "lon": -1.23602280750554,
+        "lat": 38.131331943279
+      },
+      "description": "El apeadero queda entre Cieza y Murcia. El plan de transporte por carretera incluye una parada en Archena."
+    },
+    {
+      "id": "murcia-mercancias",
+      "name": "Murcia Mercancías",
+      "kind": "referencia",
+      "rank": "secundario",
+      "source_id": "adif-dependencias-chinchilla-murcia",
+      "position": {
+        "lon": -1.1949649519068,
+        "lat": 37.9696283447106
+      },
+      "description": "Al oeste de Murcia del Carmen confluyen las líneas de Chinchilla y Lorca. El tramo entre Murcia Mercancías y la estación de viajeros forma parte de las obras de integración ferroviaria."
+    },
+    {
+      "id": "murcia-del-carmen",
+      "name": "Murcia del Carmen",
+      "kind": "estacion",
+      "position": {
+        "lon": -1.130589,
+        "lat": 37.974506
+      },
+      "shared": true,
+      "anchor_geometry": true
+    }
+  ],
+  "connections": [],
+  "attribute_sections": [
+    {
+      "attribute": "gauge",
+      "from_node": "bif-chinchilla",
+      "to_node": "murcia-del-carmen",
+      "value": "iberico",
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-19",
+      "note": "Ancho ibérico en los seis tramos de la 320."
+    },
+    {
+      "attribute": "tracks",
+      "from_node": "bif-chinchilla",
+      "to_node": "murcia-mercancias",
+      "value": 1,
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-19",
+      "note": "Vía única por Hellín, Cieza y Archena-Fortuna."
+    },
+    {
+      "attribute": "tracks",
+      "from_node": "murcia-mercancias",
+      "to_node": "murcia-del-carmen",
+      "value": 2,
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-19",
+      "note": "El tramo 033200070 figura con vía doble en la tramificación de Adif. El servicio de viajeros por Cieza sigue interrumpido."
+    },
+    {
+      "attribute": "electrification",
+      "from_node": "bif-chinchilla",
+      "to_node": "fin-catenaria-chinchilla",
+      "value": "3 kV CC",
+      "source_id": "osm-relation-18372423",
+      "checked_on": "2026-12-19",
+      "note": "Las tres vías de OpenStreetMap desde la aguja hasta el nodo 1701337728 indican catenaria a 3.000 V. Adif clasifica el conjunto de la 320 como línea sin electrificar."
+    },
+    {
+      "attribute": "electrification",
+      "from_node": "fin-catenaria-chinchilla",
+      "to_node": "murcia-del-carmen",
+      "value": "Sin electrificar",
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-19",
+      "note": "La línea de Chinchilla a Murcia no figura electrificada en la tramificación de Adif."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "bif-chinchilla",
+      "to_node": "murcia-mercancias",
+      "value": 160,
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-19",
+      "note": "El mapa 3 indica 160 km/h entre Chinchilla y Murcia Mercancías como velocidad máxima de la línea."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "murcia-mercancias",
+      "to_node": "murcia-del-carmen",
+      "value": 155,
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-19",
+      "note": "Máxima del tramo hasta Murcia del Carmen en el mapa 3 de Adif."
+    },
+    {
+      "attribute": "proteccion_tren",
+      "from_node": "bif-chinchilla",
+      "to_node": "murcia-del-carmen",
+      "value": "asfa",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-19",
+      "note": "El mapa 4 marca la línea con los círculos verdes de ASFA."
+    },
+    {
+      "attribute": "mando",
+      "from_node": "bif-chinchilla",
+      "to_node": "murcia-del-carmen",
+      "value": "ctc",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-19",
+      "note": "Control de tráfico centralizado en los cinco tramos del mapa 4."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "bif-chinchilla",
+      "to_node": "pozo-canada",
+      "value": "bau",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-19",
+      "note": "El mapa 4 indica BAU con control de tráfico centralizado."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "pozo-canada",
+      "to_node": "agramon",
+      "value": "blau",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-19",
+      "note": "El mapa 4 indica BLAU con control de tráfico centralizado."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "agramon",
+      "to_node": "cieza",
+      "value": "bau",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-19",
+      "note": "El mapa 4 indica BAU con control de tráfico centralizado."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "cieza",
+      "to_node": "murcia-mercancias",
+      "value": "blau",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-19",
+      "note": "El mapa 4 indica BLAU con control de tráfico centralizado."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "murcia-mercancias",
+      "to_node": "murcia-del-carmen",
+      "value": "bab",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-19",
+      "note": "El mapa 4 indica BAB con control de tráfico centralizado."
+    }
+  ],
+  "corridor_filter": {
+    "description": "Servicio convencional suspendido de Albacete a Murcia por Hellín, Cieza y Archena-Fortuna. Los cuatro números de autobús del plan alternativo quedan fuera del horario ferroviario.",
+    "min_node_stops": 2,
+    "any_of_stop_ids": [
+      "61005",
+      "61012",
+      "61015"
+    ]
+  },
+  "stop_mappings": {
+    "61005": {
+      "node": "hellin"
+    },
+    "61012": {
+      "node": "cieza"
+    },
+    "61015": {
+      "node": "archena-fortuna"
+    },
+    "61200": {
+      "node": "murcia-del-carmen"
+    },
+    "60600": {
+      "exits": [
+        "bif-chinchilla"
+      ],
+      "via": {
+        "line": "alcazar-albacete",
+        "node": "bif-chinchilla"
+      }
+    }
+  }
+}

@@ -83,12 +83,12 @@ def test_alcazar_is_the_station_of_the_main_line(
     assert all(n.offset_m < 100 for n in albacete.nodes)
     # con la línea cargada, de Alcázar ya no sale una conexión a trazos hacia Levante...
     assert all(c.node_id != "alcazar-de-san-juan" for c in conv_spec.connections)
-    (conn,) = albacete.spec.connections
-    assert (conn.node_id, conn.to_node_id, conn.status) == (
-        "bif-chinchilla",
-        "murcia-del-carmen",
-        "no_cargada",
-    )
+    # Desde la aguja de Chinchilla ya se sigue el eje de la 320.
+    assert not albacete.spec.connections
+    cieza = load_network_spec(DATA_DIR / "curated" / "chinchilla-murcia.json")
+    assert cieza.nodes[0].id == "bif-chinchilla" and cieza.nodes[0].shared
+    assert cieza.nodes[0].position == albacete.node("bif-chinchilla").spec.position
+    assert cieza.nodes[-1].id == "murcia-del-carmen"
     xativa = load_network_spec(DATA_DIR / "curated" / "valencia-xativa-alicante.json")
     assert not {"conv-la-encina-albacete", "conv-caudete-la-encina"} & {
         c.id for c in xativa.connections

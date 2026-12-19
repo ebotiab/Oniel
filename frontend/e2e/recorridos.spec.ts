@@ -23,6 +23,27 @@ const URDA_CIUDAD_REAL = 'lav-madrid-sevilla:urda:ciudad-real'
 const sinCortes = new Map<string, never[]>()
 
 test.describe('Comparador de recorridos: qué se enseña', () => {
+  test('el corte por Cieza deja sitio a la alta velocidad por Elche en ambos sentidos', () => {
+    const antes = bySegment(activeInterruptions(red, '2022-08-31'))
+    const hoy = bySegment(activeInterruptions(red, '2026-12-21'))
+    const murcia = 'murcia-del-carmen'
+    for (const [madrid, viaCieza, viaCuenca, viaAlcazar, altaVelocidad] of [
+      [MADRID, 443.7, 479.6, 485.8, 521.7],
+      ['madrid-chamartin', 451.2, 487.4, 493.4, 529.5],
+    ] as const) {
+      for (const [a, b] of [[madrid, murcia], [murcia, madrid]] as const) {
+        const previo = compararRecorridos(grafo, red, a, b, antes).recorridos
+        expect(previo.map(r => r.route.length_km)).toEqual([viaCieza, viaCuenca, viaAlcazar])
+        const actual = compararRecorridos(grafo, red, a, b, hoy).recorridos
+        expect(actual.map(r => r.route.length_km)).toEqual([viaCieza, viaAlcazar, altaVelocidad])
+        expect(actual.map(r => r.cortes.length)).toEqual([1, 0, 0])
+        expect(actual.map(r => r.alternativa)).toEqual([false, true, false])
+        expect(actual[0].route.line_ids).toContain('chinchilla-murcia')
+        expect(actual[2].route.line_ids).toContain('lav-monforte-murcia')
+      }
+    }
+  })
+
   test('el tipo de las líneas del comparador se mantiene al cambiar de ancho', () => {
     for (const line of red.lines) {
       for (const gauge of [1000, 1435, 1668, null]) {

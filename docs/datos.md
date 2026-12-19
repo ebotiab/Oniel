@@ -491,13 +491,14 @@ El [refresco de diciembre](#el-fichero-del-16-de-diciembre-de-2026) recoge las c
 | Enlace de Moreda (Adif 414) | `enlace-moreda` | 0,9 km | 2 (2 compartidos) | 1 de vía única | 22 (10 Regional y 12 Intercity) |
 | Convencional El Reguerón – Cartagena (Adif 352) | `murcia-cartagena` | 58,0 km | 5 (1 compartido) | 4 de vía única | 97 (93 Regional y 4 Intercity) |
 | Convencional Alicante – El Reguerón por Elx (Adif 336) | `alicante-elx-murcia` | 73,7 km | 13 (4 compartidos) | 12 de vía única | 74 (70 Regional y 4 Intercity) |
+| Convencional Chinchilla – Murcia (Adif 320) | `chinchilla-murcia` | 147,5 km | 9 (2 compartidos) | 8 (7 de vía única) | 0 por la suspensión del servicio de viajeros |
 | Convencional Ourense – Vigo-Guixar (Adif 810 y 812) | `ourense-vigo-guixar` | 130,7 km | 22 (1 compartido) | 20 de vía única, 1 de doble | 19 el 18/12 |
 | Convencional Guillarei – Tui – Frontera portuguesa (Adif 814) | `guillarei-tui` | 5,3 km | 4 (1 compartido) | 3 de vía única | Transbordo por carretera |
 | Enlace de Guillarei (Adif 816) | `enlace-guillarei` | 1,0 km | 2 (2 compartidos) | 1 de vía única | Transbordo por carretera |
 | Madrid – Guadalajara (Adif 200) | `madrid-guadalajara` | 54,3 km | 7 | 4 de vía doble y 2 de vía cuádruple | 0 regionales durante las obras en la 200 |
 | Guadalajara – Casetas (Adif 200) | `guadalajara-casetas` | 268,3 km | 36 | 28 de vía doble y 7 de vía única | 0 por las obras en la 200 |
 
-En «compartidos» se cuentan los nodos que define otra línea. Son 128 especificaciones: 100 líneas, 2 baipases y 26 enlaces. Los dos baipases son líneas cortas que cuelgan de la alta velocidad de Barcelona. Los veintiséis enlaces cuelgan de la alta velocidad de Madrid a Barcelona (dos), de la convencional de Sant Vicenç por Vilafranca, de la línea de alta velocidad de Madrid a Valencia (dos), de la convencional Madrid – Ávila – Valladolid, de la de Valencia a Alicante por Xàtiva, de la de Monforte del Cid a Murcia, de la de Venta de Baños a Burgos (dos), de la de Valladolid a León (tres), de la convencional de Palencia a León, de la convencional de Valladolid a Burgos, de la de Plasencia a Badajoz, de la de Olmedo a Ourense, de la de Antequera a Granada, del Eje Atlántico, de Ourense a Vigo-Guixar, de Pamplona a Altsasu, de la de Madrid a Sevilla, de la de Córdoba a Málaga, de la convencional de Madrid a Alcázar y de la de Moreda a Almería. Ninguno de los veintiocho cuenta como línea en el visor (véanse «Los baipases de Zaragoza y de Lleida», «Cómo se cargó el enlace de Monforte del Cid» y «Cómo se cargaron los enlaces de Soto de Cerrato, de Aljucén a La Garrovilla y de Atocha a Chamartín»). Estos recuentos, las filas de la tabla y los de «Zonas» los comprueba `backend/tests/test_documentacion.py` contra las especificaciones de `backend/data/curated/`. La red suma 12.952,7 km y 961 estaciones. La longitud suma los tramos del visor y no es una medida de cobertura sobre un catálogo nacional. Del fichero de Renfe del 17 de noviembre se importan 5.087 viajes distintos. Cada viaje puede recorrer varias líneas y se guarda una sola vez. Los párrafos siguientes describen las incorporaciones sucesivas.
+En «compartidos» se cuentan los nodos que define otra línea. Son 129 especificaciones: 101 líneas, 2 baipases y 26 enlaces. Los dos baipases son líneas cortas que cuelgan de la alta velocidad de Barcelona. Los veintiséis enlaces cuelgan de la alta velocidad de Madrid a Barcelona (dos), de la convencional de Sant Vicenç por Vilafranca, de la línea de alta velocidad de Madrid a Valencia (dos), de la convencional Madrid – Ávila – Valladolid, de la de Valencia a Alicante por Xàtiva, de la de Monforte del Cid a Murcia, de la de Venta de Baños a Burgos (dos), de la de Valladolid a León (tres), de la convencional de Palencia a León, de la convencional de Valladolid a Burgos, de la de Plasencia a Badajoz, de la de Olmedo a Ourense, de la de Antequera a Granada, del Eje Atlántico, de Ourense a Vigo-Guixar, de Pamplona a Altsasu, de la de Madrid a Sevilla, de la de Córdoba a Málaga, de la convencional de Madrid a Alcázar y de la de Moreda a Almería. Ninguno de los veintiocho cuenta como línea en el visor (véanse «Los baipases de Zaragoza y de Lleida», «Cómo se cargó el enlace de Monforte del Cid» y «Cómo se cargaron los enlaces de Soto de Cerrato, de Aljucén a La Garrovilla y de Atocha a Chamartín»). Estos recuentos, las filas de la tabla y los de «Zonas» los comprueba `backend/tests/test_documentacion.py` contra las especificaciones de `backend/data/curated/`. La red suma 13.100,1 km y 964 estaciones. La longitud suma los tramos del visor y no es una medida de cobertura sobre un catálogo nacional. Del fichero de Renfe del 17 de noviembre se importan 5.087 viajes distintos. Cada viaje puede recorrer varias líneas y se guarda una sola vez. Los párrafos siguientes describen las incorporaciones sucesivas.
 
 - Madrid-Puerta de Atocha y Córdoba son comunes a la alta velocidad y a la convencional: la red forma un lazo Madrid–Córdoba con dos recorridos, el de alta velocidad (343,6 km) y el convencional (440,7 km).
 - Manzanares (de la convencional) y Ciudad Real (de la alta velocidad) son los extremos de la tercera línea, que cierra un segundo lazo: de Madrid a Ciudad Real hay 170,8 km por la alta velocidad y 260,5 km por la convencional hasta Manzanares (196,1 km) y la línea de Manzanares a Ciudad Real (64,4 km).
@@ -2548,6 +2549,16 @@ En la edición de Renfe del 17 de diciembre se distinguen 70 variantes de 18 nú
 
 **Vigencia.** Ambos avisos se consultaron el 18 de diciembre de 2026. Renfe mantiene el servicio alternativo hasta el fin de los trabajos. Las fuentes y las huellas están en `raw/interrupciones/consultas_algeciras_2026-12-18.json`. La regla se aplica a los identificadores cotejados en cada edición. Se conserva el histórico y no se deduce la reapertura del último día del calendario publicado.
 
+### De Chinchilla a Murcia por Cieza
+
+Desde la bifurcación de Chinchilla de Montearagón se puede bajar hasta Murcia por Hellín y Cieza. Es la línea 320 de Adif. Entra por el oeste de Murcia del Carmen, por el extremo opuesto al que utilizan los trenes de Alicante y Cartagena.
+
+**Servicio suspendido.** El [Boletín del Congreso de 27 de febrero de 2024](https://www.congreso.es/public_oficiales/L15/CONG/BOCG/D/BOCG-15-D-94.PDF#page=17) sitúa el inicio de la suspensión del servicio de Media Distancia en el 1 de septiembre de 2022. La [iniciativa del 29 de julio de 2026](https://www.congreso.es/public_oficiales/L15/CONG/BOCG/D/BOCG-15-D-575.PDF#page=25) aún pide recuperar los trenes. Ninguna de sus previsiones se toma como fecha de vuelta. El 19 de diciembre de 2026 siguen el aviso del plan de transporte alternativo y los cuatro números de autobús descritos en el apartado de Cartagena. No se asignan a la vía.
+
+**Trazado.** Los seis tramos en explotación de la V68 de Adif suman 146,313 km. Su comienzo queda al sur de la aguja que comparte la 320 con la línea a Almansa. Para llegar a ella se utiliza el inicio de la relación 18372423 de OpenStreetMap. En el mapa se miden 147,459 km. La variante de Camarillas acortó en 16,7 km el camino entre Hellín y Cieza. No se suman los kilómetros que se saltan en la numeración ni se dibuja el trazado anterior por Calasparra.
+
+**Atributos.** Toda la línea tiene ancho ibérico. Las vías de salida de Chinchilla conservan la catenaria de 3 kV hasta el nodo 1701337728 de OpenStreetMap. El resto de la 320 está sin electrificar. En Murcia Mercancías termina la vía única y la máxima baja de 160 a 155 km/h. Las velocidades y los cambios de bloqueo se han cotejado con los mapas 3 y 4 de la Declaración sobre la Red de Adif de 2026.
+
 ### De Alicante a Murcia por Elx
 
 Desde Alicante-Terminal salen trenes a Murcia por dos itinerarios. Por Elx-Parc son 77,6 km de trazado y por Monforte del Cid, 88,4 km. El primero sigue la 336 y los últimos 3,9 km de la 354. La alta velocidad utiliza la 048, la 046 y el acceso de la 354 desde la bifurcación El Reguerón. Esos kilómetros comunes se cuentan una sola vez.
@@ -2938,11 +2949,10 @@ Cada línea la cargó una sesión distinta, y lo que queda entre dos líneas (la
 
 **Una conexión a trazos se declara en sus dos extremos.** Una conexión cuelga de un nodo (`node_id`) y dice adónde lleva desde él (`towards`). Si su croquis acaba en otro nodo cargado, de la misma línea o de otra, lo declara en `to_node_id` y dice en `towards_back` adónde lleva vista desde ese otro: la ficha de los dos nodos la nombra, cada una con su texto, y el esquema de las dos líneas dibuja el trazo. Antes solo se veía en el nodo que la declaraba, y en el otro los trenes aparecían o desaparecían sin trazo que lo explicase. `validate` falla si el croquis de una conexión acaba a menos de 300 m de un nodo cargado que no declara, si acaba a más de 300 m del que declara o si ese nodo no existe. El último punto del croquis lleva las coordenadas del nodo, que se leen de la instantánea (`index.json`).
 
-Cuatro conexiones llevan hoy los dos extremos.
+Tres conexiones llevan hoy los dos extremos.
 
 | Conexión | De | A |
 |---|---|---|
-| Línea convencional Chinchilla – Murcia – Cartagena | bifurcación de Chinchilla | Murcia del Carmen (continuación a Cartagena) |
 | Línea antigua por el puerto de Pajares | bifurcación Pajares | Pola de Lena |
 | Vía de ancho ibérico por Grisén | cambiador de Plasencia de Jalón | Cabañas de Ebro |
 | Enlace de Majarabique | cambiador de Majarabique | bifurcación Los Naranjos |
@@ -3755,6 +3765,11 @@ La 014 usa `ertms_n2` según la declaración de Adif AV de 2019. El valor `ertms
 | Enlace de Moreda (18/12/2026) | Ambas bifurcaciones | ASFA | BAU | Con CTC |
 | El Reguerón – Cartagena (19/12/2026) | Toda la línea | ASFA | BLAU | Con CTC |
 | Alicante – El Reguerón por Elx (19/12/2026) | Toda la línea | ASFA | BAU | Con CTC |
+| Chinchilla – Murcia (19/12/2026) | Bifurcación de Chinchilla – Pozo Cañada | ASFA | BAU | Con CTC |
+| Chinchilla – Murcia (19/12/2026) | Pozo Cañada – Agramón | ASFA | BLAU | Con CTC |
+| Chinchilla – Murcia (19/12/2026) | Agramón – Cieza | ASFA | BAU | Con CTC |
+| Chinchilla – Murcia (19/12/2026) | Cieza – Murcia Mercancías | ASFA | BLAU | Con CTC |
+| Chinchilla – Murcia (19/12/2026) | Murcia Mercancías – Murcia del Carmen | ASFA | BAB | Con CTC |
 | Ourense – Vigo-Guixar (18/12/2026) | Ourense – Redondela y bifurcación de Chapela – Guixar | ASFA | BAU | CTC |
 | Ourense – Vigo-Guixar (18/12/2026) | Redondela – bifurcación de Chapela | ASFA | BAB | CTC |
 | Guillarei – Tui – frontera (18/12/2026) | Guillarei – Tui | ASFA | BAU | CTC |

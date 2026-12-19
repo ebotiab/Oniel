@@ -1,0 +1,149 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": 20809,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.68856247789235,
+          38.5087729362095
+        ]
+      },
+      "properties": {
+        "FID": 20809,
+        "NOMBRE": "HELLIN",
+        "COD_DEPEND": "61005",
+        "COD_TRAMO": "033200005",
+        "COD_TIPO_D": "A",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "20371",
+        "CODIGO_POS": "2400",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4263081.7407,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19209,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.42179579132242,
+          38.2465891967104
+        ]
+      },
+      "properties": {
+        "FID": 19209,
+        "NOMBRE": "CIEZA",
+        "COD_DEPEND": "61012",
+        "COD_TRAMO": "033200025",
+        "COD_TIPO_D": "A",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "300196",
+        "CODIGO_POS": "30530",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4234352.7659,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 18525,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.23602280750554,
+          38.131331943279
+        ]
+      },
+      "properties": {
+        "FID": 18525,
+        "NOMBRE": "ARCHENA-FORTUNA (APD)",
+        "COD_DEPEND": "61015",
+        "COD_TRAMO": "033200040",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "300275",
+        "CODIGO_POS": "30500",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4221856.491,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19407,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.72433242497167,
+          38.8041994694994
+        ]
+      },
+      "properties": {
+        "FID": 19407,
+        "NOMBRE": "POZO CAÑADA",
+        "COD_DEPEND": "61001",
+        "COD_TRAMO": "033200005",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "20292",
+        "CODIGO_POS": "2520",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4295821.5622,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 18575,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.62991213182913,
+          38.4034860728088
+        ]
+      },
+      "properties": {
+        "FID": 18575,
+        "NOMBRE": "AGRAMON",
+        "COD_DEPEND": "61007",
+        "COD_TRAMO": "033200015",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "20371",
+        "CODIGO_POS": "2400",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4251472.7932,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20818,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.1949649519068,
+          37.9696283447106
+        ]
+      },
+      "properties": {
+        "FID": 20818,
+        "NOMBRE": "MURCIA MERCANCIAS",
+        "COD_DEPEND": "61101",
+        "COD_TRAMO": "033200055",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "300308",
+        "CODIGO_POS": "30836",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4203982.0573,
+        "V_DESDE": 1
+      }
+    }
+  ]
+}
