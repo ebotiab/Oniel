@@ -4156,5 +4156,44 @@
     "origen": "https://www.adif.es/w/plan-alternativo-transporte-huercal-viator?redirect=%2Fviajeros%2Favisos",
     "consulta": "2026-12-18T22:47:05+01:00",
     "licencia": "Solo consulta. No se redistribuye el documento."
+  },
+  "renfe-billetes-cartagena-2026-11": {
+    "autor": "Renfe",
+    "uso": "El cuadro del 11 de noviembre identifica los pares 37460 y 01460 hacia València y 01463 y 37463 hacia Cartagena. El billete regional admite bajadas desde Cartagena y subidas en sentido contrario.",
+    "origen": "https://grupo.renfe.com/content/dam/grupo-renfe/sala-de-prensa/sala-de-prensa/general/pdf-y-otros/Trenes%20Servicios%20Comerciales%2011%20noviembre%202026.pdf",
+    "consulta": "2026-12-18T22:05:41+01:00",
+    "sha256": "b93da3641bbf9bfd652d0186f7423ef54231b299319f2558f17fa582b995515f",
+    "licencia": "Solo consulta. No se redistribuye el documento."
+  },
+  "renfe-billetes-cartagena-proximidad": {
+    "autor": "Renfe",
+    "uso": "El 38604 y el 38302 siguen a València. El 38623 viene de València y sale de Torre-Pacheco a las 21:05. En el horario nacional el 35623 llega a las 21:04 y sale a las 21:05. La oferta parcial da las 21:04 también como salida.",
+    "origen": "https://www.renfe.com/content/dam/renfe/es/Viajeros/Secciones/proximidad/horarios-proximidad-24.pdf",
+    "consulta": "2026-12-18T23:45:43+01:00",
+    "sha256": "580dfdcd54eced375d75d438119275ade8fb4e08068522690df138f6a0ff256f",
+    "licencia": "Solo consulta. No se redistribuye el documento."
+  },
+  "gobierno-pat-albacete-cartagena": {
+    "autor": "Gobierno de España",
+    "uso": "El Gobierno confirma en la respuesta 184/93041 del 18 de octubre de 2022 que el autobús sustituye al tren entre Albacete y Cartagena desde el 1 de septiembre. Se enlaza con el AVE en Albacete.",
+    "origen": "https://www.congreso.es/entradap/l14p/e23/e_0239108_n_000.pdf",
+    "consulta": "2026-12-19T00:27:54+01:00",
+    "licencia": "Solo consulta. No se redistribuye el original.",
+    "sha256": "e881fa849a7e086724b6237939e87a780990df7ad5e7311b4734653f7c1d71f9"
+  },
+  "orm-cierre-chinchilla-cartagena": {
+    "autor": "Onda Regional de Murcia",
+    "uso": "El 31 de agosto de 2026 los municipios afectados siguen reclamando la restitución de los trenes directos por la línea de Chinchilla. Se contrasta con el aviso de Adif de las obras de Murcia y la respuesta del Gobierno.",
+    "origen": "https://www.orm.es/informativos/cuatro-anos-sin-tren-entre-cartagena-y-chinchilla-los-municipios-afectados-exigen-su-reapertura/",
+    "consulta": "2026-12-19T00:27:54+01:00",
+    "licencia": "Solo consulta. No se redistribuye el original.",
+    "sha256": "a48aad0ed38701dbd3335ba1c46428d3f0e2c68c9f5499ae16c264328b2d422e"
+  },
+  "adif-obras-murcia-almeria": {
+    "autor": "Adif",
+    "uso": "Adif mantiene el transporte por carretera por Archena, Murcia y Cartagena en la relación convencional con Madrid. El aviso también afecta a la línea de Lorca, al oeste de Murcia.",
+    "origen": "https://www.adif.es/w/modificacion-servicio-murcia-almeria?redirect=%2Fviajeros%2Favisos%3Ftrk%3Darticle-ssr-frontend-pulse_little-text-block",
+    "consulta": "2026-12-19",
+    "licencia": "Solo consulta. No se redistribuye el original."
   }
 }

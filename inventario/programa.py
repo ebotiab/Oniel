@@ -11,6 +11,7 @@ from pathlib import Path
 
 from alcoi import contrastar as contrastar_alcoi
 from algeciras import contrastar as contrastar_algeciras
+from cartagena import contrastar as contrastar_cartagena
 from castelldefels import ajustar, descontar
 from el_chorro import C2
 from el_chorro import contrastar as contrastar_chorro
@@ -306,6 +307,13 @@ def rail_portion(train: Train, stops):
                 notes.append("sin tren Ciudad Real–Puertollano en el plan de refuerzo")
                 if train.number == "35824":
                     notes.append("las horas de llegada difieren del plan publicado")
+        if train.number in {"11092", "11093", "11182", "11183"} and "61015" in seq:
+            pat = ("60600", "61005", "61012", "61015", "61200", "61303", "61304", "61307")
+            if train.number == "11093" and tuple(seq) == pat[4::-1]:
+                return (), ["autobús del plan por Archena entre Murcia y Albacete"]
+            if tuple(seq) != (pat if train.number in {"11092", "11182"} else pat[::-1]):
+                raise ValueError(f"Revisar el recorrido del autobús por Archena {train.number}")
+            return (), ["autobús del plan de transporte Albacete–Cartagena por Archena"]
         if train.number in {"88146", "88418"} and set(train.sequence) == {
             "61200",
             "06006",
@@ -402,6 +410,7 @@ def patterns(downloads: Path | None = None):
         if source == "renfe":
             grouped = contrastar_algeciras(grouped, issues)
             grouped = list(contrastar_huercal(grouped, issues))
+            grouped = list(contrastar_cartagena(grouped, issues))
             grouped = contrastar_alcoi(grouped, issues)
             grouped = contrastar_chorro(grouped, issues)
             check_zafra(grouped)
