@@ -200,7 +200,7 @@ La búsqueda de desvíos descarta un camino cuando solo puede llegar al destino 
 
 El comparador del visor (`/recorridos/<desde>/<hasta>`) responde a «¿cómo se va de una estación a otra y qué diferencia hay entre un camino y otro?». Calcula en el cliente, con el grafo de `frontend/src/routing/`, así que funciona igual sin API; lo que decide cómo se presentan los recorridos está en `frontend/src/app/recorridos.ts`.
 
-**Qué recorridos enseña.** El comparador presenta los tres primeros resultados de `find_routes`, del más corto al más largo. La consulta predeterminada descarta los rodeos de más del doble en la parte que difiere de otro camino más corto. La tabla recoge ejemplos de la red cargada.
+**Qué recorridos enseña.** El comparador presenta hasta tres caminos de `find_routes`, del más corto al más largo. Mantiene el más corto y deja para el final los que repiten una interrupción de ese camino o encadenan dos cambiadores entre estaciones. Si hay un enlace y otro camino que invierte la marcha en la estación, procura mostrar ambos. Desde Madrid-Chamartín hasta Murcia el camino más corto pasa por Cieza y está interrumpido. Se ven también los caminos por Elche desde Alcázar y desde Cuenca. La consulta predeterminada descarta los rodeos de más del doble en la parte que difiere de otro camino más corto. La tabla recoge ejemplos de la red cargada.
 
 | Par | Se enseñan | Quedan fuera |
 |---|---|---|
@@ -269,7 +269,7 @@ En la 400 hay 38 trenes de Córdoba a Villarrubia, 22 de Villarrubia a Palma del
 
 **Las vías de Ciudad Real.** El 18 de diciembre de 2026, la 520 ofrece una entrada a Mérida desde Puertollano. Entre Aljucén y Mérida, dos de los 22 trenes disponen ahora de otro camino. En el enlace de Aljucén a La Garrovilla lo tienen dos de los 16. Entre la bifurcación Planetario e Illescas lo tienen cuatro de los 32. Entre Atocha y Planetario, de 51 trenes quedan 44 sin desvío. En la 520 tienen otro camino cuatro trenes en todos sus tramos. El número de trenes que se quedan sin él pasa de cero en Puertollano a dos en Castuera y cuatro en Don Benito.
 
-**Recuento del 18 de diciembre de 2026.** Con la [actualización de SNCF](horarios-sncf.md#renovación-del-17-de-diciembre-de-2026) y los nuevos recorridos por Palma del Río, Los Rosales y Cabeza del Buey se cuentan 21.151 pasos en 952 tramos. Hay otro camino en la red cargada para 12.489 pasos y quedan 8.662 sin alternativa. Un tren puede cruzar muchos tramos. Las comparaciones históricas de abajo conservan sus fechas.
+**Recuento del 21 de diciembre de 2026.** El horario disponible aporta 21.981 pasos de tren en una red de 1.276 tramos. Hay otro camino en el mapa para 12.928 pasos y quedan 9.053 sin alternativa. Un tren puede cruzar muchos tramos. Falta el horario de Ouigo. Las comparaciones históricas de abajo conservan sus fechas.
 
 Un cierre de todo el día en el tramo de ancho estándar de Portbou a la frontera afecta a 14 TER el 17 de diciembre, a 13 el día 18, a 15 el día 19, a 9 el día 20 y a 14 el 15 de enero. Los días 18 y 20 quedan fuera los autocares de la K8. Los regionales de la R11 usan la otra vía y los TGV van por el Pertús.
 
@@ -356,12 +356,13 @@ Un cierre de todo el día en el tramo de ancho estándar de Portbou a la fronter
 | Salou-Port Aventura – Tarragona, el 18 de diciembre | 6 | Los seis regionales de la R17 dependen de la misma vía. |
 | Llers – Frontera del Pertús (dos tramos), el 18 de diciembre | 8 | Ningún tren tiene otro camino hasta el mismo punto de la frontera. |
 | Albacete-Los Llanos – Alicante-Terminal (siete tramos, 13/11/2026) | 42, 36 y 56 | Hay itinerarios por València y Xàtiva. En el último tramo también se puede ir desde Alicante a Murcia por Elx. |
-| València-Estació del Nord – Xàtiva (línea de València a Alicante por Xàtiva, once tramos) | 27 | Solo para los 11 que vienen de Barcelona o de Figueres: los 9 que van a Alicante, por la alta velocidad de Valencia y la de Albacete (183 km más), y los 2 que van hacia Albacete (338 km más). No la tienen los 8 de València a Alicante ni los 8 de València a Albacete: para un València – Alicante la vuelta por la alta velocidad mide más del doble (trenes del 20 de noviembre de 2026) |
-| Xàtiva – Villena (línea de València a Alicante por Xàtiva, tres tramos) | 17 a 27 | Solo para esos trenes de Barcelona y de Figueres: 11 hasta la bifurcación de La Encina y 9 desde ella (trenes del 20 de noviembre de 2026) |
-| Villena – Alicante-Terminal (línea de València a Alicante por Xàtiva, seis tramos) | 40 | Solo para los 9 de Barcelona y de Figueres. No la tienen los 19 regionales de Villena, los 8 de València ni los 4 que entran por Caudete (trenes del 20 de noviembre de 2026) |
-| Bifurcación Murcia – Murcia del Carmen (nueve tramos, 13/11/2026) | 6, 36, 56 y 57 | Diez trenes quedan sin desvío entre Vinalopó y El Reguerón. En la bifurcación se suman los veinte de Cartagena y en la aguja, el 14123 por Elx. El tramo final es la única entrada a Murcia. |
+| València-Estació del Nord – Xàtiva (dos tramos, 13/11/2026) | 27 | Para 20 hay otro camino. Uno de ellos une Murcia y València y el cálculo permite rodear el corte por Cieza y Albacete. |
+| Xàtiva – Villena (tres tramos, 13/11/2026) | 27, 17 y 21 | Hay otro camino para 20 hasta la bifurcación de La Encina, 10 en la variante de Caudete y 14 hasta Villena. |
+| Villena – Alicante-Terminal (seis tramos, 13/11/2026) | 40 | Para 14 hay otro camino. Los otros 26 no tienen desvío en el mapa. |
+| Bifurcación Murcia – Murcia del Carmen (nueve tramos, 13/11/2026) | 6, 36, 56 y 57 | Diez trenes quedan sin desvío entre Vinalopó y El Reguerón. En la bifurcación se suman los veinte de Cartagena y en la aguja, el 14123 por Elx. Para siete de los 57 hay otra entrada por Cieza en el mapa. El servicio de viajeros por allí sigue suspendido. |
 | El Reguerón – Cartagena (cuatro tramos, 13/11/2026) | 20 | Ninguno. Los trenes del ramal comparten el acceso de Murcia del Carmen con los de la línea de alta velocidad. |
 | Alicante – El Reguerón por Elx (doce tramos, 13/11/2026) | 6 | Cinco sin desvío salvo entre Orihuela y Beniel, donde el cálculo ofrece la vía paralela de otro ancho entre las dos estaciones. Solo se indica un camino geográfico. El material y la disponibilidad de vías condicionan su uso. |
+| Chinchilla – Murcia por Cieza (ocho tramos, 13/11/2026) | 0 | Los autobuses no pasan por la vía. El comparador permite seguir el trazado de la 320 y la simulación mantiene el aviso del corte. |
 | Monforte del Cid – Bifurcación Vinalopó (enlace de Monforte del Cid) | 30 | Veinte Avant enlazan dos estaciones que también están conectadas por Elx. Los otros diez trenes no tienen desvío. Sigue sin poderse girar en los vértices del triángulo. |
 | Enlace de Soto de Cerrato entre la 080 y la 084 | 2 el 18/12 | Los dos disponen de otro recorrido por Pamplona. |
 | Enlace del cambiador de Villamuriel | 9 el 18/12 | Todos tienen otro camino por la vía convencional de Valladolid a Venta de Baños y Palencia. |

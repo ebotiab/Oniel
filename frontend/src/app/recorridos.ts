@@ -375,7 +375,15 @@ export function compararRecorridos(
     }
     return false
   }
-  const aplazados = new Set(found.slice(1).filter(dobleCambio))
+  // Si el más corto está interrumpido, no llenar el comparador con variaciones
+  // que tropiezan con el mismo corte. Desde Chamartín, tanto Alcázar como
+  // Cuenca llevan a Cieza. Interesa ver también los dos caminos abiertos por Elche.
+  const cortesDelPrimero = new Set(found[0]?.segment_ids.flatMap(id =>
+    interrupted.get(id)?.map(i => i.id) ?? [],
+  ))
+  const repiteCorte = (ruta: Route) => cortesDelPrimero.size > 0 &&
+    ruta.segment_ids.some(id => interrupted.get(id)?.some(i => cortesDelPrimero.has(i.id)))
+  const aplazados = new Set(found.slice(1).filter(r => dobleCambio(r) || repiteCorte(r)))
   // Si se llega tanto por un enlace como invirtiendo en su estación, reservar sitio
   // para ambas opciones antes de repetir el mismo acceso por una variante local.
   // Así, en Galicia, Portela y Padrón no desplazan a los trenes que entran en Santiago.

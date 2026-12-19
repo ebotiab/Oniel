@@ -17166,6 +17166,250 @@
           "from_name": "Madrid-Puerta de Atocha",
           "to_node_id": "murcia-del-carmen",
           "to_name": "Murcia del Carmen",
+          "length_km": 443.7,
+          "time_min": 169,
+          "single_track_km": 141.9,
+          "line_ids": [
+            "convencional-madrid-alcazar-cordoba",
+            "alcazar-albacete",
+            "chinchilla-murcia"
+          ],
+          "legs": [
+            {
+              "line_id": "convencional-madrid-alcazar-cordoba",
+              "line_name": "Línea convencional Madrid – Alcázar de San Juan – Córdoba",
+              "from_node_id": "madrid-puerta-de-atocha",
+              "from_name": "Madrid-Puerta de Atocha",
+              "to_node_id": "alcazar-de-san-juan",
+              "to_name": "Alcázar de San Juan",
+              "length_km": 146.9,
+              "time_min": 61,
+              "single_track_km": 0.0
+            },
+            {
+              "line_id": "alcazar-albacete",
+              "line_name": "Línea convencional Alcázar de San Juan – Albacete – La Encina",
+              "from_node_id": "alcazar-de-san-juan",
+              "from_name": "Alcázar de San Juan",
+              "to_node_id": "bif-chinchilla",
+              "to_name": "Bifurcación de Chinchilla de Montearagón",
+              "length_km": 149.3,
+              "time_min": 52,
+              "single_track_km": 0.0
+            },
+            {
+              "line_id": "chinchilla-murcia",
+              "line_name": "Línea convencional Chinchilla – Murcia",
+              "from_node_id": "bif-chinchilla",
+              "from_name": "Bifurcación de Chinchilla de Montearagón",
+              "to_node_id": "murcia-del-carmen",
+              "to_name": "Murcia del Carmen",
+              "length_km": 147.5,
+              "time_min": 56,
+              "single_track_km": 141.9
+            }
+          ],
+          "via": [
+            "Aranjuez",
+            "Alcázar de San Juan",
+            "Socuéllamos",
+            "Villarrobledo",
+            "La Roda de Albacete",
+            "Albacete-Los Llanos",
+            "Hellín",
+            "Cieza",
+            "Archena-Fortuna"
+          ],
+          "node_ids": [
+            "madrid-puerta-de-atocha",
+            "bif-planetario",
+            "aranjuez",
+            "castillejo-anover",
+            "villasequilla",
+            "tembleque",
+            "el-romeral",
+            "villacanas",
+            "quero",
+            "alcazar-de-san-juan",
+            "campo-de-criptana",
+            "socuellamos",
+            "villarrobledo",
+            "minaya",
+            "la-roda-de-albacete",
+            "la-gineta",
+            "albacete-los-llanos",
+            "bif-chinchilla",
+            "fin-catenaria-chinchilla",
+            "pozo-canada",
+            "hellin",
+            "agramon",
+            "cieza",
+            "archena-fortuna",
+            "murcia-mercancias",
+            "murcia-del-carmen"
+          ],
+          "segment_ids": [
+            "convencional-madrid-alcazar-cordoba:madrid-puerta-de-atocha:bif-planetario",
+            "convencional-madrid-alcazar-cordoba:bif-planetario:aranjuez",
+            "convencional-madrid-alcazar-cordoba:aranjuez:castillejo-anover",
+            "convencional-madrid-alcazar-cordoba:castillejo-anover:villasequilla",
+            "convencional-madrid-alcazar-cordoba:villasequilla:tembleque",
+            "convencional-madrid-alcazar-cordoba:tembleque:el-romeral",
+            "convencional-madrid-alcazar-cordoba:el-romeral:villacanas",
+            "convencional-madrid-alcazar-cordoba:villacanas:quero",
+            "convencional-madrid-alcazar-cordoba:quero:alcazar-de-san-juan",
+            "alcazar-albacete:alcazar-de-san-juan:campo-de-criptana",
+            "alcazar-albacete:campo-de-criptana:socuellamos",
+            "alcazar-albacete:socuellamos:villarrobledo",
+            "alcazar-albacete:villarrobledo:minaya",
+            "alcazar-albacete:minaya:la-roda-de-albacete",
+            "alcazar-albacete:la-roda-de-albacete:la-gineta",
+            "alcazar-albacete:la-gineta:albacete-los-llanos",
+            "alcazar-albacete:albacete-los-llanos:bif-chinchilla",
+            "chinchilla-murcia:bif-chinchilla:fin-catenaria-chinchilla",
+            "chinchilla-murcia:fin-catenaria-chinchilla:pozo-canada",
+            "chinchilla-murcia:pozo-canada:hellin",
+            "chinchilla-murcia:hellin:agramon",
+            "chinchilla-murcia:agramon:cieza",
+            "chinchilla-murcia:cieza:archena-fortuna",
+            "chinchilla-murcia:archena-fortuna:murcia-mercancias",
+            "chinchilla-murcia:murcia-mercancias:murcia-del-carmen"
+          ],
+          "reverse_node_ids": []
+        },
+        {
+          "from_node_id": "madrid-puerta-de-atocha",
+          "from_name": "Madrid-Puerta de Atocha",
+          "to_node_id": "murcia-del-carmen",
+          "to_name": "Murcia del Carmen",
+          "length_km": 479.6,
+          "time_min": 128,
+          "single_track_km": 141.9,
+          "line_ids": [
+            "lav-madrid-sevilla",
+            "lav-madrid-valencia",
+            "lav-albacete-alicante",
+            "alcazar-albacete",
+            "chinchilla-murcia"
+          ],
+          "legs": [
+            {
+              "line_id": "lav-madrid-sevilla",
+              "line_name": "Línea de alta velocidad Madrid – Sevilla",
+              "from_node_id": "madrid-puerta-de-atocha",
+              "from_name": "Madrid-Puerta de Atocha",
+              "to_node_id": "bif-torrejon-de-velasco",
+              "to_name": "Bifurcación Torrejón de Velasco",
+              "length_km": 28.7,
+              "time_min": 7,
+              "single_track_km": 0.0
+            },
+            {
+              "line_id": "lav-madrid-valencia",
+              "line_name": "Línea de alta velocidad Madrid – Cuenca – Valencia",
+              "from_node_id": "bif-torrejon-de-velasco",
+              "from_name": "Bifurcación Torrejón de Velasco",
+              "to_node_id": "bif-albacete",
+              "to_name": "Bifurcación Albacete",
+              "length_km": 212.0,
+              "time_min": 43,
+              "single_track_km": 0.0
+            },
+            {
+              "line_id": "lav-albacete-alicante",
+              "line_name": "Línea de alta velocidad Albacete – Alicante",
+              "from_node_id": "bif-albacete",
+              "from_name": "Bifurcación Albacete",
+              "to_node_id": "albacete-los-llanos",
+              "to_name": "Albacete-Los Llanos",
+              "length_km": 72.8,
+              "time_min": 15,
+              "single_track_km": 0.0
+            },
+            {
+              "line_id": "alcazar-albacete",
+              "line_name": "Línea convencional Alcázar de San Juan – Albacete – La Encina",
+              "from_node_id": "albacete-los-llanos",
+              "from_name": "Albacete-Los Llanos",
+              "to_node_id": "bif-chinchilla",
+              "to_name": "Bifurcación de Chinchilla de Montearagón",
+              "length_km": 18.6,
+              "time_min": 7,
+              "single_track_km": 0.0
+            },
+            {
+              "line_id": "chinchilla-murcia",
+              "line_name": "Línea convencional Chinchilla – Murcia",
+              "from_node_id": "bif-chinchilla",
+              "from_name": "Bifurcación de Chinchilla de Montearagón",
+              "to_node_id": "murcia-del-carmen",
+              "to_name": "Murcia del Carmen",
+              "length_km": 147.5,
+              "time_min": 56,
+              "single_track_km": 141.9
+            }
+          ],
+          "via": [
+            "Cuenca-Fernando Zóbel",
+            "Albacete-Los Llanos",
+            "Hellín",
+            "Cieza",
+            "Archena-Fortuna"
+          ],
+          "node_ids": [
+            "madrid-puerta-de-atocha",
+            "bif-los-gavilanes",
+            "bif-torrejon-de-velasco",
+            "bif-blancales",
+            "valdemoro-av",
+            "villarrubia-de-santiago-av",
+            "tarancon-av",
+            "horcajada",
+            "cuenca-fernando-zobel",
+            "monteagudo-de-las-salinas",
+            "bif-albacete",
+            "pozorrubielos",
+            "albacete-los-llanos",
+            "bif-chinchilla",
+            "fin-catenaria-chinchilla",
+            "pozo-canada",
+            "hellin",
+            "agramon",
+            "cieza",
+            "archena-fortuna",
+            "murcia-mercancias",
+            "murcia-del-carmen"
+          ],
+          "segment_ids": [
+            "lav-madrid-sevilla:madrid-puerta-de-atocha:bif-los-gavilanes",
+            "lav-madrid-sevilla:bif-los-gavilanes:bif-torrejon-de-velasco",
+            "lav-madrid-valencia:bif-torrejon-de-velasco:bif-blancales",
+            "lav-madrid-valencia:bif-blancales:valdemoro-av",
+            "lav-madrid-valencia:valdemoro-av:villarrubia-de-santiago-av",
+            "lav-madrid-valencia:villarrubia-de-santiago-av:tarancon-av",
+            "lav-madrid-valencia:tarancon-av:horcajada",
+            "lav-madrid-valencia:horcajada:cuenca-fernando-zobel",
+            "lav-madrid-valencia:cuenca-fernando-zobel:monteagudo-de-las-salinas",
+            "lav-madrid-valencia:monteagudo-de-las-salinas:bif-albacete",
+            "lav-albacete-alicante:bif-albacete:pozorrubielos",
+            "lav-albacete-alicante:pozorrubielos:albacete-los-llanos",
+            "alcazar-albacete:albacete-los-llanos:bif-chinchilla",
+            "chinchilla-murcia:bif-chinchilla:fin-catenaria-chinchilla",
+            "chinchilla-murcia:fin-catenaria-chinchilla:pozo-canada",
+            "chinchilla-murcia:pozo-canada:hellin",
+            "chinchilla-murcia:hellin:agramon",
+            "chinchilla-murcia:agramon:cieza",
+            "chinchilla-murcia:cieza:archena-fortuna",
+            "chinchilla-murcia:archena-fortuna:murcia-mercancias",
+            "chinchilla-murcia:murcia-mercancias:murcia-del-carmen"
+          ],
+          "reverse_node_ids": []
+        },
+        {
+          "from_node_id": "madrid-puerta-de-atocha",
+          "from_name": "Madrid-Puerta de Atocha",
+          "to_node_id": "murcia-del-carmen",
+          "to_name": "Murcia del Carmen",
           "length_km": 485.8,
           "time_min": 159,
           "single_track_km": 23.7,
@@ -34959,7 +35203,7 @@
             "closed_line_length_km": 470.3
           }
         ],
-        "omitted": 101520
+        "omitted": 203034
       }
     },
     {
@@ -35027,7 +35271,7 @@
             "closed_line_length_km": 440.7
           }
         ],
-        "omitted": 47014
+        "omitted": 80850
       }
     },
     {
@@ -36829,7 +37073,7 @@
             "closed_line_length_km": 64.4
           }
         ],
-        "omitted": 717144
+        "omitted": 1299218
       }
     },
     {
@@ -38218,7 +38462,7 @@
             "closed_line_length_km": 470.3
           }
         ],
-        "omitted": 33843
+        "omitted": 67681
       }
     },
     {
@@ -38419,7 +38663,7 @@
             "closed_line_length_km": 173.7
           }
         ],
-        "omitted": 328647
+        "omitted": 646895
       }
     },
     {
@@ -40765,7 +41009,7 @@
             "closed_line_length_km": 627.0
           }
         ],
-        "omitted": 22345
+        "omitted": 41375
       }
     },
     {
@@ -40815,7 +41059,7 @@
             "closed_line_length_km": 14.3
           }
         ],
-        "omitted": 712254
+        "omitted": 1359058
       }
     }
   ]

@@ -148,7 +148,6 @@ def test_it_shares_the_junction_with_the_alicante_line(
     # Cartagena sale a partir de El Reguerón por el trazado de la 352.
     assert {c.id: c.node_id for c in line.spec.connections} == {
         "conv-murcia-lorca-aguilas": "murcia-del-carmen",
-        "conv-murcia-albacete-por-cieza": "murcia-del-carmen",
     }
 
 
