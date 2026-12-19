@@ -1,0 +1,153 @@
+{
+  "commit": "b88ab67a5fab72de8c44c52854e6b97720e15dee",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-19T11:58:39+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-19T10:59:03.875Z",
+    "fin": "2026-12-19T10:59:42.352Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1393,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/la-isla-san-nicolas:montijo:montijo-el-molino",
+        "identificador": "detalle-tramo",
+        "t": 2684,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/nodo/montijo",
+        "identificador": "detalle-nodo",
+        "t": 3688,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/nodo/guadiana",
+        "identificador": "detalle-nodo",
+        "t": 2239,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/lav-plasencia-badajoz:bif-montijo-este-026:bif-montijo-oeste-026",
+        "identificador": "detalle-tramo",
+        "t": 3130,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/la-isla-san-nicolas:guadiana:bif-san-nicolas/cierre/2026-12-19/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 4863,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/merida/badajoz",
+        "identificador": "comparador",
+        "t": 1305,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/badajoz/merida",
+        "identificador": "comparador",
+        "t": 1411,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-21",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "tiles.openfreemap.org net::ERR_ABORTED": 40,
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 14
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 49
+  },
+  "movil": {
+    "inicio": "2026-12-19T10:59:42.444Z",
+    "fin": "2026-12-19T11:00:12.210Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1015,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/la-isla-san-nicolas:montijo:montijo-el-molino",
+        "identificador": "detalle-tramo",
+        "t": 3631,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/nodo/montijo",
+        "identificador": "detalle-nodo",
+        "t": 2993,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/nodo/guadiana",
+        "identificador": "detalle-nodo",
+        "t": 3594,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/lav-plasencia-badajoz:bif-montijo-este-026:bif-montijo-oeste-026",
+        "identificador": "detalle-tramo",
+        "t": 3167,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/la-isla-san-nicolas:guadiana:bif-san-nicolas/cierre/2026-12-19/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 3953,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/merida/badajoz",
+        "identificador": "comparador",
+        "t": 1222,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/badajoz/merida",
+        "identificador": "comparador",
+        "t": 1381,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-21",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "tiles.openfreemap.org net::ERR_ABORTED": 14,
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 23
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 43
+  }
+}

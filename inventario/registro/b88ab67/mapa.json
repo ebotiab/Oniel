@@ -1,0 +1,32 @@
+{
+  "commit": "b88ab67a5fab72de8c44c52854e6b97720e15dee",
+  "prueba": "En el visor publicado se tomaron tres muestras seguidas tras abrir el esquema de la línea La Isla – San Nicolás. La traza de Guadiana a la bifurcación San Nicolás llega al km 31,875 en [-6.826081, 38.934769] y contiene dos vértices en el índice y 37 en la ficha. En cada una se comprobaron al menos 950 píxeles de la tinta oscura de la vía, distribuidos en al menos 12 franjas horizontales y 5 verticales del lienzo. Los tiempos incluyen la carga del mapa base y la captura de la pantalla en la máquina de prueba.",
+  "equipos": [
+    {
+      "vista": "movil",
+      "ruta": "/linea/la-isla-san-nicolas",
+      "comprobado": "2026-12-19T10:59:12.199Z",
+      "ancho": 413,
+      "alto": 839,
+      "muestras_ms": [
+        5578,
+        6052,
+        6529
+      ],
+      "errores": 0
+    },
+    {
+      "vista": "escritorio",
+      "ruta": "/linea/la-isla-san-nicolas",
+      "comprobado": "2026-12-19T10:59:22.992Z",
+      "ancho": 1440,
+      "alto": 900,
+      "muestras_ms": [
+        6069,
+        9565,
+        10416
+      ],
+      "errores": 0
+    }
+  ]
+}
