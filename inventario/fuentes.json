@@ -4836,5 +4836,29 @@
     "sha256_descarga": "62554731b0a54620e05734b278df69ad480dac6eb7c69d3dedd5d96d2146aefc",
     "sha256": "62554731b0a54620e05734b278df69ad480dac6eb7c69d3dedd5d96d2146aefc",
     "archivo": "originales/osm-majarabique_2026-12-19.json.gz"
+  },
+  "ign-200-torralba": {
+    "autor": "IGR-RT 2026 CC-BY 4.0 scne.es",
+    "edición": "Consulta del servicio WFS del 19 de diciembre de 2026",
+    "ficha": "https://www.ign.es/web/ign/portal/politica-datos",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://www.ign.es/resources/licencia/Condiciones_licenciaUso_IGN.pdf",
+    "uso": "Trazado de la línea 200 en el túnel de Torralba. Enlaces troncales FFCC_TR190000000333 y FFCC_TR420000000456. La traza de referencia y la longitud son de Adif.",
+    "origen": "https://servicios.idee.es/wfs-inspire/transportes?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=tn-ra:RailwayLink&COUNT=750&BBOX=41.105,-2.567,41.148,-2.455,urn:ogc:def:crs:EPSG::4258",
+    "consulta": "2026-12-19T12:34:02+01:00",
+    "sha256": "6b0cf67c0c0cea8bb304bad9b1d36873f0d028443dad3bfc6883605d7393fdee",
+    "archivo": "originales/ign-200-torralba_2026-12-19.gml.gz"
+  },
+  "ign-200-casetas": {
+    "autor": "IGR-RT 2026 CC-BY 4.0 scne.es",
+    "edición": "Consulta del servicio WFS del 19 de diciembre de 2026",
+    "ficha": "https://www.ign.es/web/ign/portal/politica-datos",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://www.ign.es/resources/licencia/Condiciones_licenciaUso_IGN.pdf",
+    "uso": "Vía de la 200 en Zaragoza-Delicias, del enlace troncal FFCC_TR500000001913 al FFCC_TR500000001929. Cotejo de la continuidad entre las secciones 022000260 y 022000270 de Adif.",
+    "origen": "https://servicios.idee.es/wfs-inspire/transportes?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=tn-ra:RailwayLink&COUNT=750&BBOX=41.655,-0.936,41.674,-0.904,urn:ogc:def:crs:EPSG::4258",
+    "consulta": "2026-12-19T08:42:10+01:00",
+    "sha256": "82e1c495eed9cd2658ddd7fc3b26a5eeb12833dc864a86992e5ec944f6cded31",
+    "archivo": "originales/ign-200-casetas_2026-12-19.gml.gz"
   }
 }

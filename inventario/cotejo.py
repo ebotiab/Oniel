@@ -22,6 +22,7 @@ from ejes import read_table
 from guadarrama import LLEGADA, SALIDA, TUNEL, continuacion
 from horarios import ROOT
 from red import TO_GRID, project
+from torralba import HACIA_CASETAS, HACIA_MIRAFLORES, anden
 
 
 def verify_release(path):
@@ -530,6 +531,23 @@ def contrast(axes, manifest, links, identified=None, pairs=None, sections=None):
                 continuation = continuacion(
                     segment_lines(entry).get(LLEGADA),
                     segment_lines(manifest["lines/lav-valladolid-leon.json"]).get(SALIDA),
+                    part.section.contraste_ign,
+                    Point(part.geometry.coords[-1]),
+                )
+                if continuation:
+                    local = LineGeometry([entry], continuation=continuation)
+            if (
+                part.section.key == "022000260"
+                and part.end == part.section.length
+                and "zaragoza-castejon-logrono" in lines
+                and "lines/zaragoza-delicias-miraflores.json" in manifest
+            ):
+                entry = manifest["lines/zaragoza-castejon-logrono.json"]
+                continuation = anden(
+                    segment_lines(entry).get(HACIA_CASETAS),
+                    segment_lines(manifest["lines/zaragoza-delicias-miraflores.json"]).get(
+                        HACIA_MIRAFLORES
+                    ),
                     part.section.contraste_ign,
                     Point(part.geometry.coords[-1]),
                 )

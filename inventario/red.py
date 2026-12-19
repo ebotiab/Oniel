@@ -34,6 +34,7 @@ from pertus import perthus
 from portbou import approaches, metres
 from rosales import enlace as enlace_rosales
 from sagrera import alignment, girona, replace_lateral
+from torralba import delicias, torralba
 from trubia import AGUJA as TRUBIA
 from trubia import PASO as SOTO_762
 from trubia import contraste as acceso_trubia
@@ -263,12 +264,16 @@ class Network:
         self.points.update(puntos_maja)
         for key, node in [("140100180", MAJA), ("044000210", AGUJA), ("044420010", CRUCE)]:
             via[key][node] = self.points[node]
-        madrid_valladolid = guadarrama(
+        control_ign = guadarrama(
             checked_path(records, "ign-080-guadarrama", base),
             project(lines["110800020"]),
             project(lines["110800030"]),
         )
-        madrid_valladolid["110800080"] = anden_valladolid(
+        control_ign["022000140"] = torralba(
+            checked_path(records, "ign-200-torralba", base), project(lines["022000140"])
+        )
+        control_ign["022000260"] = delicias(checked_path(records, "ign-200-casetas", base))
+        control_ign["110800080"] = anden_valladolid(
             checked_path(records, "ign-080-valladolid", base)
         )
         changed.update(
@@ -634,7 +639,7 @@ class Network:
                 p["COD_ANCHO_"],
                 path,
                 p["COD_TIPO_R"],
-                contraste_ign=madrid_valladolid.get(key),
+                contraste_ign=control_ign.get(key),
             )
             if key in {"061440010", "068040010", "068240004", "087620005"}:
                 section = replace(section, length=section.length - common_metres)
