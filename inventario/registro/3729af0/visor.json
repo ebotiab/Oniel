@@ -1,0 +1,139 @@
+{
+  "commit": "3729af09424bb7d5312821acfbbbfd11f74e4612",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-19T10:38:26+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-19T09:38:54.312Z",
+    "fin": "2026-12-19T09:39:14.409Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 907,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/hospitalet-sants",
+        "identificador": "esquema",
+        "t": 1069,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/sant-vicenc-vilafranca",
+        "identificador": "esquema",
+        "t": 850,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/hospitalet-sants:l-hospitalet-de-llobregat:barcelona-sants",
+        "identificador": "detalle-tramo",
+        "t": 2033,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/sant-vicenc-de-calders/barcelona-sants",
+        "identificador": "recorrido",
+        "t": 1074,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/barcelona-sants/sant-vicenc-de-calders",
+        "identificador": "recorrido",
+        "t": 827,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/hospitalet-sants:l-hospitalet-de-llobregat:barcelona-sants/cierre/2026-12-18/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 2744,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-21",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "tiles.openfreemap.org net::ERR_ABORTED": 41,
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 2
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 58
+  },
+  "movil": {
+    "inicio": "2026-12-19T09:39:14.456Z",
+    "fin": "2026-12-19T09:39:50.663Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1277,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/hospitalet-sants",
+        "identificador": "esquema",
+        "t": 1200,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/sant-vicenc-vilafranca",
+        "identificador": "esquema",
+        "t": 1902,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/hospitalet-sants:l-hospitalet-de-llobregat:barcelona-sants",
+        "identificador": "detalle-tramo",
+        "t": 4743,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/sant-vicenc-de-calders/barcelona-sants",
+        "identificador": "recorrido",
+        "t": 2276,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/barcelona-sants/sant-vicenc-de-calders",
+        "identificador": "recorrido",
+        "t": 1376,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/hospitalet-sants:l-hospitalet-de-llobregat:barcelona-sants/cierre/2026-12-18/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 6194,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-21",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "tiles.openfreemap.org net::ERR_ABORTED": 9,
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 3
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 69
+  }
+}

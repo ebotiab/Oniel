@@ -1,0 +1,32 @@
+{
+  "commit": "3729af09424bb7d5312821acfbbbfd11f74e4612",
+  "prueba": "En el visor publicado se tomaron tres muestras seguidas tras abrir el esquema de la entrada a Sants desde L’Hospitalet. Se contrastan 267 vértices de la línea 276 y 219 de la línea 240 entre Martorell y Castellbisbal. En cada una se comprobaron al menos 950 píxeles de la tinta oscura de la vía, distribuidos en al menos 12 franjas horizontales y 5 verticales del lienzo. Los tiempos incluyen la carga del mapa base y la captura de la pantalla en la máquina de prueba.",
+  "equipos": [
+    {
+      "vista": "movil",
+      "ruta": "/linea/hospitalet-sants",
+      "comprobado": "2026-12-19T09:39:32.348Z",
+      "ancho": 413,
+      "alto": 839,
+      "muestras_ms": [
+        11822,
+        12630,
+        13294
+      ],
+      "errores": 0
+    },
+    {
+      "vista": "escritorio",
+      "ruta": "/linea/hospitalet-sants",
+      "comprobado": "2026-12-19T09:39:46.437Z",
+      "ancho": 1440,
+      "alto": 900,
+      "muestras_ms": [
+        11029,
+        12269,
+        13582
+      ],
+      "errores": 0
+    }
+  ]
+}
