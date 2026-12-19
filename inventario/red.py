@@ -334,6 +334,23 @@ class Network:
             {},
         )
 
+        # En la 132 solo se mide el arco por Olloniego que se separa de la
+        # plataforma doble de la 130. Son referencias cartográficas y no agujas.
+        directa = project(lines["061300190"])
+        for nombre, desc, tramo, indice, paso in (
+            ("padrun-sur", "El Padrún Sur", "061320020", -57, -1),
+            ("padrun-norte", "El Padrún Norte", "061320010", 4, 1),
+        ):
+            coords = project(lines[tramo]).coords
+            punto = Point(coords[indice])
+            siguiente = Point(coords[indice + paso])
+            # Último vértice a menos de cinco metros antes de la separación.
+            if not punto.distance(directa) <= 5 < siguiente.distance(directa):
+                raise ValueError(f"Ha cambiado la plataforma de El Padrún en {nombre}")
+            self.names[nombre] = desc
+            self.points[nombre] = punto
+            via[tramo][nombre] = punto
+
         for key, r in lines.items():
             p = r["properties"]
             a, b = p["DEPORIGEN"], p["DEPDESTINO"]

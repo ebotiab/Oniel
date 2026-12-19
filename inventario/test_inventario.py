@@ -449,6 +449,32 @@ class Infraestructura(unittest.TestCase):
         cls.axes = corridors(cls.network)
         cls.rules = read_rules()
 
+    def test_el_padrun_no_suma_dos_veces_la_plataforma_comun(self):
+        arc = self.axes["132"]
+        self.assertEqual(arc.stations, ("padrun-sur", "15207", "padrun-norte"))
+        self.assertEqual(
+            [(leg.part.section.key, leg.part.length) for leg in arc.steps],
+            [("061320020", 2426), ("061320010", 1486)],
+        )
+        self.assertEqual(arc.length, 3912)
+        self.assertEqual(5320 - arc.length, 1304 + 104)
+        self.assertNotIn("15207", self.axes["984"].stations)
+
+    def test_olloniego_se_acredita_por_viaje_en_las_dos_secciones_el_18(self):
+        for viaje, cantidad in (("0406012026-12-17", 3), ("0417012026-12-18", 7)):
+            muestra = [
+                v
+                for v in positions(self.network)
+                if v[3] == viaje
+                and v[2].startswith("posiciones-2026-12-18_")
+                and v[5].startswith("06132")
+                and not v[7]
+            ]
+            self.assertEqual(len(muestra), cantidad)
+            self.assertEqual({v[5] for v in muestra}, {"061320010", "061320020"})
+            self.assertTrue(all(v[0][:10] == v[1][:10] == "2026-12-18" for v in muestra))
+            self.assertTrue(all(v[6] < 10 for v in muestra))
+
     def test_leon_distingue_la_salida_por_quintana_y_las_vias_paralelas(self):
         horas = {
             ("00621", "132515"): "068360020",
