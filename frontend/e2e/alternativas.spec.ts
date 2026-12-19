@@ -241,7 +241,8 @@ test.describe('Tramos sin otro camino', () => {
     const tramos = linea.locator('ol > li')
     await expect(tramos).toHaveCount(1)
     await expect(tramos.nth(0)).toContainText('Bifurcación Granja-Las Encinas – Aljucén')
-    await expect(tramos.nth(0)).toContainText('14 trenes')
+    // Cuatro de las catorce ofertas son plazas en los mismos Intercity.
+    await expect(tramos.nth(0)).toContainText('10 trenes')
     await expect(page.getByTestId('tramo-ramal-merida:aljucen:merida')).toHaveCount(0)
     // al elegir un tramo se pinta en azul en el mapa y se despliega en el sitio
     const tramo = page.getByTestId('tramo-ramal-merida:bif-granja-las-encinas:aljucen')
