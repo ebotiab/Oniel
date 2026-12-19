@@ -980,6 +980,8 @@ def test_validate_reports_the_rules_and_no_problems() -> None:
         "bobadilla-ronda-algeciras.json": {},
         "antequera-av-las-maravillas.json": {},
         "enlace-cambiador-antequera.json": {},
+        "moreda-guadix-almeria.json": {},
+        "enlace-moreda.json": {},
         "enlace-cambiador-burgos.json": {
             "cambiador-burgos-valladolid": 93,
             "cambiador-burgos-palencia": 6,

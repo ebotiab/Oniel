@@ -87,6 +87,8 @@ SPECS = [
     DATA_DIR / "curated" / "bobadilla-ronda-algeciras.json",
     DATA_DIR / "curated" / "antequera-av-las-maravillas.json",
     DATA_DIR / "curated" / "enlace-cambiador-antequera.json",
+    DATA_DIR / "curated" / "moreda-guadix-almeria.json",
+    DATA_DIR / "curated" / "enlace-moreda.json",
 ]
 
 #: Una línea de juguete, con sus nodos en el orden del kilometraje.

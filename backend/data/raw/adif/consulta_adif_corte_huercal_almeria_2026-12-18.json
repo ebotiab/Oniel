@@ -1,0 +1,7 @@
+{
+  "consulta": "2026-12-18",
+  "url": "https://www.adif.es/w/plan-alternativo-transporte-huercal-viator?redirect=%2Fviajeros%2Favisos",
+  "referencia": "Aviso de Adif a los viajeros consultado el 18 de diciembre de 2026.",
+  "tramo": "Interrupción de los trenes entre Huércal-Viator y Almería desde el 5 de marzo de 2024 por las obras de integración ferroviaria.",
+  "comprobacion": "El aviso establece transporte alternativo entre las dos estaciones. El GTFS de Renfe incluye paradas del autobús que se separan en el código 56310."
+}

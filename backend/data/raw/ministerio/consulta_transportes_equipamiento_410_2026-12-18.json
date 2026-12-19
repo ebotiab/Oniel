@@ -1,0 +1,8 @@
+{
+  "consulta": "2026-12-18",
+  "url": "https://cdn.transportes.gob.es/portal-web-transportes/ferroviario/estudios_planificacion/Lorca-Guadix_fase0/01_memoria/memoria.pdf#page=18",
+  "referencia": "Estudio informativo del corredor ferroviario Lorca – Guadix, fase 0, memoria. Red existente, hojas 16 a 18 del PDF.",
+  "tramo": "Vía única, bloqueo automático con control centralizado y protección ASFA en la línea 410. Electrificación a 3 kV en corriente continua desde Huéneja-Dólar hasta Almería.",
+  "comprobacion": "La memoria distingue el hilo de contacto energizado para las instalaciones de seguridad del uso para tracción. La tramificación de Adif delimita la electrificación en la dependencia 56300. No se toman las alternativas del estudio como líneas en servicio.",
+  "sha256_original": "c5f839b4d2f52a32d1811820717c0862b57c140747ca4fddaf3e918f4839300d"
+}

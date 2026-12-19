@@ -392,6 +392,8 @@ Un cierre de todo el día en el tramo de ancho estándar de Portbou a la fronter
 | Bifurcación Málaga – Antequera-Santa Ana (LAV de Málaga, cuatro tramos) | 75 | Para los 33 de Madrid a Málaga, por Moreda, Granada y el enlace de Gobantes: 140 km y 2 h 21 min más |
 | Antequera-Santa Ana – Granada (LAV de Granada, ocho tramos) | 18 a 24 | Para los 6 de Madrid a Granada, la convencional por Moreda: 82 km menos y 1 h 15 min más |
 | Bifurcación Almería – Iznalloz – Granada (dos tramos, 18/12/2026) | 10 | Los dos de Madrid pueden ir por Linares-Baeza. Para los ocho regionales de Granada el rodeo excede el límite del doble del recorrido |
+| Enlace de Moreda entre las bifurcaciones de Almería y Granada (18/12/2026) | 10 | Para los dos de Madrid, por Linares-Baeza y la estación de Moreda, con 193,4 km menos. Los ocho regionales se quedan sin alternativa |
+| Bifurcación Granada – Guadix – Huércal-Viator (siete tramos, 18/12/2026) | 10 | Ninguno. Los diez terminan o empiezan en Huércal-Viator. La continuación hasta Almería se hace en autobús |
 | Linares-Baeza – Moreda (tres tramos) | 2 | Ninguno. La vuelta por Córdoba, Antequera y Granada mide más del doble |
 | Ciudad Real – Córdoba (LAV, cuatro tramos) | 122 | Para los 37 de Madrid a Sevilla, la línea convencional hasta Córdoba: 97 km y 1 h 46 min más. Para los 20 desviados por Manzanares, 7 km y 37 o 38 min más |
 | Madrid – Ciudad Real (LAV, seis tramos) | 92 a 102 | Por la convencional hasta Manzanares y la línea de Manzanares a Ciudad Real: 90 km y 1 h 8 min más. Desde que está cargado el ramal de Toledo, por los cuatro primeros, hasta la bifurcación La Sagra, pasan además los 30 Avant de Toledo del 20 de noviembre de 2026, que no tienen otro camino: a Toledo solo se llega por el ramal |

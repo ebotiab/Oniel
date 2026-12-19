@@ -510,6 +510,8 @@ def test_snapshot_alternatives_add_up_with_the_counts_of_each_line(
         "bobadilla-ronda-algeciras",
         "antequera-av-las-maravillas",
         "enlace-cambiador-antequera",
+        "moreda-guadix-almeria",
+        "enlace-moreda",
     ]
     coverage = _read("coverage.json")
     assert str(exported.date) == coverage["reference_date"]
@@ -657,7 +659,16 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     # permite evitar el enlace de Gobantes. No implica que circule un tren por ese rodeo.
     gobantes = _of(exported.segments, "enlace-gobantes-bobadilla:bif-gobantes:bif-bobadilla")
     assert (gobantes.trains, gobantes.without_alternative) == (6, 0)
-    assert (len(none), len(without)) == (343, 770)
+    # La 410 solo tiene un acceso a Guadix. Desde Madrid, el rodeo por
+    # Linares-Baeza evita la curva de Moreda, pero desde Granada es demasiado largo.
+    curva = _of(exported.segments, "enlace-moreda:bif-almeria:bif-granada")
+    assert (curva.trains, curva.without_alternative) == (10, 8)
+    assert [
+        (s.trains, s.without_alternative)
+        for s in exported.segments
+        if s.segment_id.startswith("moreda-guadix-almeria:")
+    ] == [(0, 0), *([(10, 10)] * 7), (0, 0)]
+    assert (len(none), len(without)) == (350, 778)
     assert [
         (s.trains, s.without_alternative)
         for s in exported.segments
@@ -951,6 +962,8 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
         "bobadilla-ronda-algeciras:",
         "antequera-av-las-maravillas:",
         "enlace-cambiador-antequera:",
+        "moreda-guadix-almeria:",
+        "enlace-moreda:",
         f"{LAV_OURENSE}:",
         f"{LAV_BURGOS}:",
         f"{LEON_GIJON}:",
