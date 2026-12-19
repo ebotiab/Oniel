@@ -1,12 +1,22 @@
 import { expect, test } from '@playwright/test'
 
-import type { ClosureResult, SegmentServicesOut } from '../src/data/types.ts'
+import type { ClosureResult, NetworkIndexOut, SegmentServicesOut } from '../src/data/types.ts'
 
 const arco = 'variante-olloniego:padrun-sur:padrun-norte'
 const directo = 'leon-oviedo-gijon:padrun-sur:padrun-norte'
 const comprobados = ['04060', '04170']
 
-test('las dos vías de El Padrún tienen un esquema propio y se pueden distinguir', async ({ page }) => {
+test('las dos vías de El Padrún tienen un esquema propio y se pueden distinguir', async ({ page, request }) => {
+  const indice = await request.get('/data/index.json')
+  expect(indice.ok()).toBe(true)
+  const red = await indice.json() as NetworkIndexOut
+  const vias = red.segment_features.features.filter((f) => f.id === arco || f.id === directo)
+  expect(vias).toHaveLength(2)
+  for (const { id, properties: tramo } of vias) {
+    expect(tramo.tracks).toBe(1)
+    expect(tramo.max_speed_kmh).toBe(130)
+    expect(tramo.km_to - tramo.km_from).toBeCloseTo(id === arco ? 3.929 : 3.107, 3)
+  }
   await page.goto('/linea/variante-olloniego')
   const esquema = page.getByTestId('esquema')
   await expect(esquema.getByRole('button', { name: /^Tramo / })).toHaveCount(1)
@@ -20,6 +30,7 @@ test('las dos vías de El Padrún tienen un esquema propio y se pueden distingui
 })
 
 test('dos pasos por Olloniego el 18 de diciembre, sin repetirlos en la 130 @api', async ({ request }) => {
+  test.skip(Boolean(process.env.ONIEL_E2E_STATIC), 'el calendario y la simulación se consultan en el servidor')
   for (const date of ['2026-12-17', '2026-12-18', '2026-12-19']) {
     const numeros = date === '2026-12-18' ? comprobados : []
     for (const segment_id of [arco, directo]) {
