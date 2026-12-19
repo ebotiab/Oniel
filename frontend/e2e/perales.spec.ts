@@ -28,7 +28,7 @@ for (const { origen, destino, ave, iryo } of sentidos) {
     const porMadrid = rutas.nth(1)
     await expect(curva).toContainText('Por el enlace de Perales del Río')
     await expect(curva).toContainText(/1\.?070,2 km/)
-    await expect(porMadrid).toContainText(/1\.?090,3 km/)
+    await expect(porMadrid).toContainText(/1\.?090,4 km/)
     await expect(porMadrid.getByTestId('recorrido-inversion')).toContainText('Atocha')
     await expect(curva.getByTestId('recorrido-inversion')).toHaveCount(0)
     for (const [tarjeta, numeros] of [[curva, ave], [porMadrid, iryo]] as const) {
@@ -64,7 +64,7 @@ test('La API y el cliente respetan por separado los dos accesos de Atocha y el e
       const cuerpo = await respuesta.json() as { routes: (Route & { interruptions: unknown })[] }
       const local = findRoutes(grafo, origen, destino, scenarioFromCode(scenario))
       expect(cuerpo.routes.map(({ interruptions: _avisos, ...r }) => r)).toEqual(local)
-      expect(local[0]!.length_km).toBe(tramo === perales ? 1090.3 : 1070.2)
+      expect(local[0]!.length_km).toBe(tramo === perales ? 1090.4 : 1070.2)
       expect(local[0]!.reverse_node_ids).toEqual(tramo === perales ? [atocha] : [])
       if (tramo) for (const r of local) expect(r.segment_ids).not.toContain(tramo)
     }

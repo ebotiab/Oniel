@@ -414,7 +414,7 @@
           "from_name": "Zaragoza-Delicias",
           "to_node_id": "cordoba",
           "to_name": "Córdoba",
-          "length_km": 650.1,
+          "length_km": 650.2,
           "time_min": 144,
           "single_track_km": 0.0,
           "line_ids": [
@@ -440,7 +440,7 @@
               "from_name": "Madrid-Puerta de Atocha",
               "to_node_id": "cordoba",
               "to_name": "Córdoba",
-              "length_km": 343.6,
+              "length_km": 343.7,
               "time_min": 80,
               "single_track_km": 0.0
             }
@@ -623,7 +623,7 @@
           "from_name": "Zaragoza-Delicias",
           "to_node_id": "cordoba",
           "to_name": "Córdoba",
-          "length_km": 925.3,
+          "length_km": 925.4,
           "time_min": 204,
           "single_track_km": 0.0,
           "line_ids": [
@@ -660,7 +660,7 @@
               "from_name": "Madrid-Puerta de Atocha",
               "to_node_id": "cordoba",
               "to_name": "Córdoba",
-              "length_km": 343.6,
+              "length_km": 343.7,
               "time_min": 80,
               "single_track_km": 0.0
             }
@@ -754,7 +754,7 @@
           "from_name": "Córdoba",
           "to_node_id": "zaragoza-delicias",
           "to_name": "Zaragoza-Delicias",
-          "length_km": 650.1,
+          "length_km": 650.2,
           "time_min": 144,
           "single_track_km": 0.0,
           "line_ids": [
@@ -769,7 +769,7 @@
               "from_name": "Córdoba",
               "to_node_id": "madrid-puerta-de-atocha",
               "to_name": "Madrid-Puerta de Atocha",
-              "length_km": 343.6,
+              "length_km": 343.7,
               "time_min": 80,
               "single_track_km": 0.0
             },
@@ -845,7 +845,7 @@
           "from_name": "Córdoba",
           "to_node_id": "zaragoza-delicias",
           "to_name": "Zaragoza-Delicias",
-          "length_km": 925.3,
+          "length_km": 925.4,
           "time_min": 204,
           "single_track_km": 0.0,
           "line_ids": [
@@ -860,7 +860,7 @@
               "from_name": "Córdoba",
               "to_node_id": "madrid-puerta-de-atocha",
               "to_name": "Madrid-Puerta de Atocha",
-              "length_km": 343.6,
+              "length_km": 343.7,
               "time_min": 80,
               "single_track_km": 0.0
             },
@@ -976,7 +976,7 @@
           "from_name": "Madrid-Puerta de Atocha",
           "to_node_id": "cordoba",
           "to_name": "Córdoba",
-          "length_km": 343.6,
+          "length_km": 343.7,
           "time_min": 80,
           "single_track_km": 0.0,
           "line_ids": [
@@ -990,7 +990,7 @@
               "from_name": "Madrid-Puerta de Atocha",
               "to_node_id": "cordoba",
               "to_name": "Córdoba",
-              "length_km": 343.6,
+              "length_km": 343.7,
               "time_min": 80,
               "single_track_km": 0.0
             }
@@ -1132,7 +1132,7 @@
           "from_name": "Madrid-Puerta de Atocha",
           "to_node_id": "ciudad-real",
           "to_name": "Ciudad Real",
-          "length_km": 170.8,
+          "length_km": 170.9,
           "time_min": 39,
           "single_track_km": 0.0,
           "line_ids": [
@@ -1146,7 +1146,7 @@
               "from_name": "Madrid-Puerta de Atocha",
               "to_node_id": "ciudad-real",
               "to_name": "Ciudad Real",
-              "length_km": 170.8,
+              "length_km": 170.9,
               "time_min": 39,
               "single_track_km": 0.0
             }
@@ -1263,7 +1263,7 @@
           "from_name": "Madrid-Puerta de Atocha",
           "to_node_id": "sevilla-santa-justa",
           "to_name": "Sevilla-Santa Justa",
-          "length_km": 470.2,
+          "length_km": 470.4,
           "time_min": null,
           "single_track_km": 1.7,
           "line_ids": [
@@ -1279,7 +1279,7 @@
               "from_name": "Madrid-Puerta de Atocha",
               "to_node_id": "aguja-los-naranjos",
               "to_name": "Aguja de Los Naranjos",
-              "length_km": 463.6,
+              "length_km": 463.7,
               "time_min": null,
               "single_track_km": 1.7
             },
@@ -1358,7 +1358,7 @@
           "from_name": "Madrid-Puerta de Atocha",
           "to_node_id": "sevilla-santa-justa",
           "to_name": "Sevilla-Santa Justa",
-          "length_km": 470.3,
+          "length_km": 470.4,
           "time_min": 111,
           "single_track_km": 0.0,
           "line_ids": [
@@ -1372,7 +1372,7 @@
               "from_name": "Madrid-Puerta de Atocha",
               "to_node_id": "sevilla-santa-justa",
               "to_name": "Sevilla-Santa Justa",
-              "length_km": 470.3,
+              "length_km": 470.4,
               "time_min": 111,
               "single_track_km": 0.0
             }
@@ -2245,7 +2245,7 @@
           "from_name": "Madrid-Puerta de Atocha",
           "to_node_id": "cordoba",
           "to_name": "Córdoba",
-          "length_km": 343.6,
+          "length_km": 343.7,
           "time_min": 80,
           "single_track_km": 0.0,
           "line_ids": [
@@ -2259,7 +2259,7 @@
               "from_name": "Madrid-Puerta de Atocha",
               "to_node_id": "cordoba",
               "to_name": "Córdoba",
-              "length_km": 343.6,
+              "length_km": 343.7,
               "time_min": 80,
               "single_track_km": 0.0
             }
@@ -2401,7 +2401,7 @@
           "from_name": "Madrid-Puerta de Atocha",
           "to_node_id": "ciudad-real",
           "to_name": "Ciudad Real",
-          "length_km": 170.8,
+          "length_km": 170.9,
           "time_min": 39,
           "single_track_km": 0.0,
           "line_ids": [
@@ -2415,7 +2415,7 @@
               "from_name": "Madrid-Puerta de Atocha",
               "to_node_id": "ciudad-real",
               "to_name": "Ciudad Real",
-              "length_km": 170.8,
+              "length_km": 170.9,
               "time_min": 39,
               "single_track_km": 0.0
             }
@@ -2621,7 +2621,7 @@
           "from_name": "Madrid-Puerta de Atocha",
           "to_node_id": "castello-de-la-plana",
           "to_name": "Castelló de la Plana",
-          "length_km": 462.6,
+          "length_km": 462.7,
           "time_min": 108,
           "single_track_km": 0.1,
           "line_ids": [
@@ -2637,7 +2637,7 @@
               "from_name": "Madrid-Puerta de Atocha",
               "to_node_id": "bif-torrejon-de-velasco",
               "to_name": "Bifurcación Torrejón de Velasco",
-              "length_km": 28.7,
+              "length_km": 28.8,
               "time_min": 7,
               "single_track_km": 0.0
             },
@@ -2931,7 +2931,7 @@
           "from_name": "Madrid-Puerta de Atocha",
           "to_node_id": "castello-de-la-plana",
           "to_name": "Castelló de la Plana",
-          "length_km": 593.6,
+          "length_km": 593.7,
           "time_min": 172,
           "single_track_km": 49.7,
           "line_ids": [
@@ -2950,7 +2950,7 @@
               "from_name": "Madrid-Puerta de Atocha",
               "to_node_id": "bif-torrejon-de-velasco",
               "to_name": "Bifurcación Torrejón de Velasco",
-              "length_km": 28.7,
+              "length_km": 28.8,
               "time_min": 7,
               "single_track_km": 0.0
             },
@@ -4825,7 +4825,7 @@
           "from_name": "Castelló de la Plana",
           "to_node_id": "madrid-puerta-de-atocha",
           "to_name": "Madrid-Puerta de Atocha",
-          "length_km": 462.6,
+          "length_km": 462.7,
           "time_min": 108,
           "single_track_km": 0.1,
           "line_ids": [
@@ -4874,7 +4874,7 @@
               "from_name": "Bifurcación Torrejón de Velasco",
               "to_node_id": "madrid-puerta-de-atocha",
               "to_name": "Madrid-Puerta de Atocha",
-              "length_km": 28.7,
+              "length_km": 28.8,
               "time_min": 7,
               "single_track_km": 0.0
             }
@@ -5135,7 +5135,7 @@
           "from_name": "Castelló de la Plana",
           "to_node_id": "madrid-puerta-de-atocha",
           "to_name": "Madrid-Puerta de Atocha",
-          "length_km": 593.6,
+          "length_km": 593.7,
           "time_min": 172,
           "single_track_km": 49.7,
           "line_ids": [
@@ -5209,7 +5209,7 @@
               "from_name": "Bifurcación Torrejón de Velasco",
               "to_node_id": "madrid-puerta-de-atocha",
               "to_name": "Madrid-Puerta de Atocha",
-              "length_km": 28.7,
+              "length_km": 28.8,
               "time_min": 7,
               "single_track_km": 0.0
             }
@@ -15519,7 +15519,7 @@
           "from_name": "Lleida-Pirineus",
           "to_node_id": "madrid-puerta-de-atocha",
           "to_name": "Madrid-Puerta de Atocha",
-          "length_km": 736.0,
+          "length_km": 736.1,
           "time_min": 180,
           "single_track_km": 0.1,
           "line_ids": [
@@ -15580,7 +15580,7 @@
               "from_name": "Bifurcación Torrejón de Velasco",
               "to_node_id": "madrid-puerta-de-atocha",
               "to_name": "Madrid-Puerta de Atocha",
-              "length_km": 28.7,
+              "length_km": 28.8,
               "time_min": 7,
               "single_track_km": 0.0
             }
@@ -15723,7 +15723,7 @@
           "from_name": "Lleida-Pirineus",
           "to_node_id": "madrid-puerta-de-atocha",
           "to_name": "Madrid-Puerta de Atocha",
-          "length_km": 740.4,
+          "length_km": 740.5,
           "time_min": 199,
           "single_track_km": 91.3,
           "line_ids": [
@@ -15831,7 +15831,7 @@
               "from_name": "Bifurcación Torrejón de Velasco",
               "to_node_id": "madrid-puerta-de-atocha",
               "to_name": "Madrid-Puerta de Atocha",
-              "length_km": 28.7,
+              "length_km": 28.8,
               "time_min": 7,
               "single_track_km": 0.0
             }
@@ -16546,7 +16546,7 @@
           "from_name": "Lleida-Pirineus",
           "to_node_id": "madrid-puerta-de-atocha",
           "to_name": "Madrid-Puerta de Atocha",
-          "length_km": 867.0,
+          "length_km": 867.1,
           "time_min": 244,
           "single_track_km": 49.7,
           "line_ids": [
@@ -16632,7 +16632,7 @@
               "from_name": "Bifurcación Torrejón de Velasco",
               "to_node_id": "madrid-puerta-de-atocha",
               "to_name": "Madrid-Puerta de Atocha",
-              "length_km": 28.7,
+              "length_km": 28.8,
               "time_min": 7,
               "single_track_km": 0.0
             }
@@ -16780,7 +16780,7 @@
           "from_name": "Lleida-Pirineus",
           "to_node_id": "madrid-puerta-de-atocha",
           "to_name": "Madrid-Puerta de Atocha",
-          "length_km": 871.4,
+          "length_km": 871.5,
           "time_min": 264,
           "single_track_km": 140.8,
           "line_ids": [
@@ -16913,7 +16913,7 @@
               "from_name": "Bifurcación Torrejón de Velasco",
               "to_node_id": "madrid-puerta-de-atocha",
               "to_name": "Madrid-Puerta de Atocha",
-              "length_km": 28.7,
+              "length_km": 28.8,
               "time_min": 7,
               "single_track_km": 0.0
             }
@@ -17385,7 +17385,7 @@
           "from_name": "Madrid-Puerta de Atocha",
           "to_node_id": "murcia-del-carmen",
           "to_name": "Murcia del Carmen",
-          "length_km": 479.6,
+          "length_km": 479.7,
           "time_min": 128,
           "single_track_km": 141.9,
           "line_ids": [
@@ -17403,7 +17403,7 @@
               "from_name": "Madrid-Puerta de Atocha",
               "to_node_id": "bif-torrejon-de-velasco",
               "to_name": "Bifurcación Torrejón de Velasco",
-              "length_km": 28.7,
+              "length_km": 28.8,
               "time_min": 7,
               "single_track_km": 0.0
             },
@@ -17653,7 +17653,7 @@
           "from_name": "Madrid-Puerta de Atocha",
           "to_node_id": "murcia-del-carmen",
           "to_name": "Murcia del Carmen",
-          "length_km": 521.7,
+          "length_km": 521.8,
           "time_min": 118,
           "single_track_km": 23.7,
           "line_ids": [
@@ -17670,7 +17670,7 @@
               "from_name": "Madrid-Puerta de Atocha",
               "to_node_id": "bif-torrejon-de-velasco",
               "to_name": "Bifurcación Torrejón de Velasco",
-              "length_km": 28.7,
+              "length_km": 28.8,
               "time_min": 7,
               "single_track_km": 0.0
             },
@@ -17963,7 +17963,7 @@
           "from_name": "Madrid-Puerta de Atocha",
           "to_node_id": "murcia-del-carmen",
           "to_name": "Murcia del Carmen",
-          "length_km": 567.2,
+          "length_km": 567.3,
           "time_min": 168,
           "single_track_km": 152.0,
           "line_ids": [
@@ -17983,7 +17983,7 @@
               "from_name": "Madrid-Puerta de Atocha",
               "to_node_id": "bif-torrejon-de-velasco",
               "to_name": "Bifurcación Torrejón de Velasco",
-              "length_km": 28.7,
+              "length_km": 28.8,
               "time_min": 7,
               "single_track_km": 0.0
             },
@@ -18157,7 +18157,7 @@
           "from_name": "Madrid-Puerta de Atocha",
           "to_node_id": "murcia-del-carmen",
           "to_name": "Murcia del Carmen",
-          "length_km": 656.9,
+          "length_km": 657.0,
           "time_min": 195,
           "single_track_km": 201.0,
           "line_ids": [
@@ -18176,7 +18176,7 @@
               "from_name": "Madrid-Puerta de Atocha",
               "to_node_id": "bif-torrejon-de-velasco",
               "to_name": "Bifurcación Torrejón de Velasco",
-              "length_km": 28.7,
+              "length_km": 28.8,
               "time_min": 7,
               "single_track_km": 0.0
             },
@@ -19005,7 +19005,7 @@
           "from_name": "Madrid-Puerta de Atocha",
           "to_node_id": "cadiz",
           "to_name": "Cádiz",
-          "length_km": 622.7,
+          "length_km": 622.8,
           "time_min": null,
           "single_track_km": 1.7,
           "line_ids": [
@@ -19022,7 +19022,7 @@
               "from_name": "Madrid-Puerta de Atocha",
               "to_node_id": "aguja-los-naranjos",
               "to_name": "Aguja de Los Naranjos",
-              "length_km": 463.6,
+              "length_km": 463.7,
               "time_min": null,
               "single_track_km": 1.7
             },
@@ -19368,7 +19368,7 @@
           "from_name": "Madrid-Puerta de Atocha",
           "to_node_id": "huelva",
           "to_name": "Huelva",
-          "length_km": 587.2,
+          "length_km": 587.3,
           "time_min": null,
           "single_track_km": 107.8,
           "line_ids": [
@@ -19384,7 +19384,7 @@
               "from_name": "Madrid-Puerta de Atocha",
               "to_node_id": "aguja-los-naranjos",
               "to_name": "Aguja de Los Naranjos",
-              "length_km": 463.6,
+              "length_km": 463.7,
               "time_min": null,
               "single_track_km": 1.7
             },
@@ -34837,7 +34837,7 @@
               ],
               "reverse_node_ids": []
             },
-            "closed_line_length_km": 170.8
+            "closed_line_length_km": 170.9
           },
           {
             "route": {
@@ -34931,7 +34931,7 @@
               ],
               "reverse_node_ids": []
             },
-            "closed_line_length_km": 343.6
+            "closed_line_length_km": 343.7
           },
           {
             "route": {
@@ -35147,7 +35147,7 @@
               ],
               "reverse_node_ids": []
             },
-            "closed_line_length_km": 470.3
+            "closed_line_length_km": 470.4
           },
           {
             "route": {
@@ -35375,7 +35375,7 @@
               ],
               "reverse_node_ids": []
             },
-            "closed_line_length_km": 470.3
+            "closed_line_length_km": 470.4
           },
           {
             "route": {
@@ -35650,7 +35650,7 @@
                 "montijo"
               ]
             },
-            "closed_line_length_km": 470.3
+            "closed_line_length_km": 470.4
           },
           {
             "route": {
@@ -35910,7 +35910,7 @@
                 "huelva"
               ]
             },
-            "closed_line_length_km": 470.3
+            "closed_line_length_km": 470.4
           },
           {
             "route": {
@@ -36182,7 +36182,7 @@
                 "huelva"
               ]
             },
-            "closed_line_length_km": 470.3
+            "closed_line_length_km": 470.4
           },
           {
             "route": {
@@ -36500,7 +36500,7 @@
                 "huelva"
               ]
             },
-            "closed_line_length_km": 470.3
+            "closed_line_length_km": 470.4
           }
         ],
         "omitted": 203050
@@ -36517,7 +36517,7 @@
               "from_name": "Madrid-Puerta de Atocha",
               "to_node_id": "cordoba",
               "to_name": "Córdoba",
-              "length_km": 343.6,
+              "length_km": 343.7,
               "time_min": 80,
               "single_track_km": 0.0,
               "line_ids": [
@@ -36531,7 +36531,7 @@
                   "from_name": "Madrid-Puerta de Atocha",
                   "to_node_id": "cordoba",
                   "to_name": "Córdoba",
-                  "length_km": 343.6,
+                  "length_km": 343.7,
                   "time_min": 80,
                   "single_track_km": 0.0
                 }
@@ -39147,7 +39147,7 @@
               ],
               "reverse_node_ids": []
             },
-            "closed_line_length_km": 470.3
+            "closed_line_length_km": 470.4
           },
           {
             "route": {
@@ -39375,7 +39375,7 @@
               ],
               "reverse_node_ids": []
             },
-            "closed_line_length_km": 470.3
+            "closed_line_length_km": 470.4
           },
           {
             "route": {
@@ -39650,7 +39650,7 @@
                 "montijo"
               ]
             },
-            "closed_line_length_km": 470.3
+            "closed_line_length_km": 470.4
           },
           {
             "route": {
@@ -39810,7 +39810,7 @@
               ],
               "reverse_node_ids": []
             },
-            "closed_line_length_km": 358.0
+            "closed_line_length_km": 358.2
           },
           {
             "route": {
@@ -40070,7 +40070,7 @@
                 "huelva"
               ]
             },
-            "closed_line_length_km": 470.3
+            "closed_line_length_km": 470.4
           },
           {
             "route": {
@@ -40342,7 +40342,7 @@
                 "huelva"
               ]
             },
-            "closed_line_length_km": 470.3
+            "closed_line_length_km": 470.4
           },
           {
             "route": {
@@ -40660,7 +40660,7 @@
                 "huelva"
               ]
             },
-            "closed_line_length_km": 470.3
+            "closed_line_length_km": 470.4
           }
         ],
         "omitted": 67691
@@ -41320,7 +41320,7 @@
               "from_name": "Madrid-Puerta de Atocha",
               "to_node_id": "camp-de-tarragona",
               "to_name": "Camp de Tarragona",
-              "length_km": 655.3,
+              "length_km": 655.4,
               "time_min": 163,
               "single_track_km": 0.1,
               "line_ids": [
@@ -41336,7 +41336,7 @@
                   "from_name": "Madrid-Puerta de Atocha",
                   "to_node_id": "bif-torrejon-de-velasco",
                   "to_name": "Bifurcación Torrejón de Velasco",
-                  "length_km": 28.7,
+                  "length_km": 28.8,
                   "time_min": 7,
                   "single_track_km": 0.0
                 },
@@ -41735,7 +41735,7 @@
               "from_name": "Madrid-Puerta de Atocha",
               "to_node_id": "barcelona-sants",
               "to_name": "Barcelona-Sants",
-              "length_km": 734.8,
+              "length_km": 734.9,
               "time_min": 197,
               "single_track_km": 1.6,
               "line_ids": [
@@ -41752,7 +41752,7 @@
                   "from_name": "Madrid-Puerta de Atocha",
                   "to_node_id": "bif-torrejon-de-velasco",
                   "to_name": "Bifurcación Torrejón de Velasco",
-                  "length_km": 28.7,
+                  "length_km": 28.8,
                   "time_min": 7,
                   "single_track_km": 0.0
                 },
@@ -42198,7 +42198,7 @@
               "from_name": "Madrid-Puerta de Atocha",
               "to_node_id": "barcelona-sants",
               "to_name": "Barcelona-Sants",
-              "length_km": 750.1,
+              "length_km": 750.2,
               "time_min": null,
               "single_track_km": 1.6,
               "line_ids": [
@@ -42216,7 +42216,7 @@
                   "from_name": "Madrid-Puerta de Atocha",
                   "to_node_id": "bif-torrejon-de-velasco",
                   "to_name": "Bifurcación Torrejón de Velasco",
-                  "length_km": 28.7,
+                  "length_km": 28.8,
                   "time_min": 7,
                   "single_track_km": 0.0
                 },
@@ -42950,7 +42950,7 @@
               "from_name": "Madrid-Puerta de Atocha",
               "to_node_id": "barcelona-sants",
               "to_name": "Barcelona-Sants",
-              "length_km": 767.2,
+              "length_km": 767.3,
               "time_min": 209,
               "single_track_km": 58.6,
               "line_ids": [
@@ -42970,7 +42970,7 @@
                   "from_name": "Madrid-Puerta de Atocha",
                   "to_node_id": "bif-torrejon-de-velasco",
                   "to_name": "Bifurcación Torrejón de Velasco",
-                  "length_km": 28.7,
+                  "length_km": 28.8,
                   "time_min": 7,
                   "single_track_km": 0.0
                 },

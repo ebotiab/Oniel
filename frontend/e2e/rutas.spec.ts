@@ -250,13 +250,13 @@ test.describe('Grafo de rutas en el cliente', () => {
   test('Madrid – Córdoba tiene dos recorridos y Madrid – Ciudad Real, dos, uno por Manzanares', () => {
     const grafo = buildGraph(red)
     // En Ciudad Real y Puertollano la vía ibérica y la de alta velocidad quedan separadas.
-    expect(findRoutes(grafo, MADRID, 'cordoba').map((r) => r.length_km)).toEqual([343.6, 440.7])
-    expect(findRoutes(grafo, MADRID, 'puertollano').map((r) => r.length_km)).toEqual([209.8, 299.9])
+    expect(findRoutes(grafo, MADRID, 'cordoba').map((r) => r.length_km)).toEqual([343.7, 440.7])
+    expect(findRoutes(grafo, MADRID, 'puertollano').map((r) => r.length_km)).toEqual([209.9, 299.9])
     const aCiudadReal = findRoutes(grafo, MADRID, 'ciudad-real')
     // tampoco sin límite de distancia se enlazan andenes de distinto ancho en Córdoba
-    expect(aCiudadReal.map((r) => r.length_km)).toEqual([170.8, 260.5])
+    expect(aCiudadReal.map((r) => r.length_km)).toEqual([170.9, 260.5])
     expect(aCiudadReal[1]?.line_ids).toEqual(['convencional-madrid-alcazar-cordoba', 'manzanares-ciudad-real'])
-    expect(findRoutes(grafo, MADRID, 'ciudad-real', undefined, 1, null).map((r) => r.length_km)).toEqual([170.8, 260.5])
+    expect(findRoutes(grafo, MADRID, 'ciudad-real', undefined, 1, null).map((r) => r.length_km)).toEqual([170.9, 260.5])
     // con Urda – Ciudad Real cerrado desaparece el recorrido directo
     expect(findRoutes(grafo, MADRID, 'ciudad-real', closureScenario(URDA_CIUDAD_REAL)).map((r) => r.length_km)).toEqual([260.5])
   })
