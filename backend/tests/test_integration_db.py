@@ -1777,7 +1777,7 @@ async def test_network_endpoint(client: httpx.AsyncClient) -> None:
 async def test_la_longitud_publicada_usa_los_extremos_del_recorrido(
     client: httpx.AsyncClient,
 ) -> None:
-    for line_id, expected in ((LAV, 470.269), (LAV_BURGOS, 86.272)):
+    for line_id, expected in ((LAV, 470.386), (LAV_BURGOS, 86.272)):
         detail = (await client.get(f"/api/lines/{line_id}")).json()
         assert detail["line"]["length_km"] == expected
         assert abs(expected - sum(s["length_km"] for s in detail["segments"])) < 0.01
@@ -3647,6 +3647,8 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
         "renfe-md-antequera-algeciras-2026-03",
         "renfe-madrid-algeciras-2026-04",
         "osm-relation-1254828",
+        "osm-atocha-via-7",
+        "adif-dependencias-adamuz",
         "osm-relation-18368327",
         "osm-relation-11351144",
         "osm-relation-6759901",
@@ -3825,6 +3827,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
             + 9  # Pasos por el trazado exterior de Villallana
             + 3  # La 520 y los enlaces de La Isla y Montijo en OpenStreetMap
             + 1  # El mapa de Majarabique y Los Naranjos
+            + 2  # La vía de Atocha y la dependencia de Adamuz
             + 1  # Ficha de Adif AV de la variante de Pajares, con los anchos de cada tubo
             + 4  # paradas del Jalón, dos relaciones y estudio de Transportes
             + 3  # dependencias y dos anejos del estudio de Hortaleza
@@ -4890,7 +4893,7 @@ async def test_closure_on_the_conventional_line_points_back_to_high_speed(
     # Cambiar de ancho en Ciudad Real no da un atajo hacia Córdoba.
     [via] = res["alternatives"]
     assert via["line_ids"] == [LAV]
-    assert via["length_km"] == 343.6 < via["closed_line_length_km"]
+    assert via["length_km"] == 343.7 < via["closed_line_length_km"]
 
 
 async def test_cerrar_las_salidas_de_lora_y_huelva_agota_los_desvios_a_sevilla(
@@ -4967,7 +4970,7 @@ async def test_closure_between_urda_and_ciudad_real_finds_the_detour_through_man
         "madrid-puerta-de-atocha",
         "ciudad-real",
     )
-    assert (detour["length_km"], detour["closed_line_length_km"]) == (260.5, 170.8)
+    assert (detour["length_km"], detour["closed_line_length_km"]) == (260.5, 170.9)
     assert detour["single_track_km"] == 64.4 and detour["time_min"] == 107
     assert "hasta Manzanares y por la línea convencional Manzanares – Ciudad Real" in detour["note"]
     # ese rodeo queda al norte del corte por obras de la convencional: sin interrupciones
@@ -5012,14 +5015,14 @@ async def test_routes_between_madrid_and_ciudad_real(client: httpx.AsyncClient) 
     assert (body["max_changes"], body["max_ratio"]) == (None, 2)
     # Los andenes de la 400 en Córdoba no dan acceso a la 010.
     assert [route["line_ids"] for route in body["routes"]] == [[LAV], [CONV, MZCR]]
-    assert [route["length_km"] for route in body["routes"]] == [170.8, 260.5]
+    assert [route["length_km"] for route in body["routes"]] == [170.9, 260.5]
     wide = {"from": "madrid-puerta-de-atocha", "to": "ciudad-real"}
     # Con un tope de 4 entra, en cambio, el que va por Cuenca hasta Albacete y vuelve por Alcázar
     # de San Juan (558,0 km): se aparta del más corto en Torrejón de Velasco y recorre 529,2 km
     # para lo que aquel hace en 142,1 km, 3,7 veces.
     r = await client.get("/api/routes", params={**wide, "max_ratio": "4"})
     assert [route["length_km"] for route in r.json()["routes"]] == [
-        170.8,
+        170.9,
         260.5,
         558.0,
         677.8,
@@ -5027,13 +5030,13 @@ async def test_routes_between_madrid_and_ciudad_real(client: httpx.AsyncClient) 
     ]
     r = await client.get("/api/routes", params={**wide, "max_ratio": "7"})
     assert [route["length_km"] for route in r.json()["routes"]] == [
-        170.8,
+        170.9,
         260.5,
         558.0,
         677.8,
         678.5,
         694.9,
-        847.0,
+        847.1,
         # Tres recorridos por la 516 y Los Rosales antes de pasar por Huelva.
         937.6,
         938.3,
@@ -5634,7 +5637,7 @@ async def test_alternatives_count_the_trains_of_each_segment(client: httpx.Async
         "cordoba-sevilla-convencional",
         "sevilla-huelva",
     ]
-    assert (top["alternative"]["extra_km"], top["alternative"]["extra_min"]) == (99.6, 126)
+    assert (top["alternative"]["extra_km"], top["alternative"]["extra_min"]) == (99.5, 126)
     # qué tramos dejan a sus trenes sin otro camino, uno por uno
     assert_alternatives_of_13_november_2026(AlternativesOut.model_validate(out))
     # otro día, otros trenes

@@ -126,12 +126,12 @@ def test_the_conventional_line_is_the_alternative_to_high_speed_between_madrid_a
     assert segment.by_operator == {"ouigo": 1, "renfe": 2}
     [group] = segment.groups
     assert (group.from_node_id, group.to_node_id, group.trains) == (MADRID, CORDOBA, 3)
-    assert (group.length_km, group.time_min, group.line_ids) == (343.6, 80, [LAV])
+    assert (group.length_km, group.time_min, group.line_ids) == (343.7, 80, [LAV])
     alternative = group.alternative
     assert alternative is not None
     # con Adamuz – Córdoba cerrado queda la línea convencional entera: 440,7 km frente a 343,6
     assert alternative.line_ids == [CONV]
-    assert (alternative.length_km, alternative.extra_km) == (440.7, 97.1)
+    assert (alternative.length_km, alternative.extra_km) == (440.7, 97.0)
     assert alternative.time_min is not None and alternative.extra_min == alternative.time_min - 80
     assert alternative.single_track_km == 194.1
     assert alternative.via[:2] == ["Aranjuez", "Alcázar de San Juan"]
@@ -210,7 +210,7 @@ def test_trains_are_grouped_by_their_way_through_the_loaded_lines(graph: Graph) 
         segment_alternatives(graph, trains), f"{CONV}:madrid-puerta-de-atocha:bif-planetario"
     )
     assert [(g.trains, g.length_km) for g in segment.groups] == [(2, 399.2), (1, 539.2)]
-    assert [g.alternative.extra_km for g in segment.groups if g.alternative] == [310.0, 170.0]
+    assert [g.alternative.extra_km for g in segment.groups if g.alternative] == [310.1, 170.1]
     # Solo el de Puertollano pasa por Almagro. Al desviarlo por Cáceres se acorta el viaje.
     detour = _of(segment_alternatives(graph, trains), ALMAGRO_CIUDAD_REAL)
     [group] = detour.groups
@@ -1430,7 +1430,7 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     )
     assert to_granada.trains == 6 and to_granada.alternative is not None
     assert to_granada.alternative.line_ids == [CONV, LBMG]
-    assert to_granada.alternative.extra_km == -81.7
+    assert to_granada.alternative.extra_km == -81.9
     assert _of(exported.segments, f"{LAV_MALAGA}:bif-malaga:la-marota").trains == 75
     # entre la estación de Moreda y la bifurcación no pasa ningún tren de los horarios
     assert _of(exported.segments, f"{LBMG}:moreda:bif-almeria").trains == 0
@@ -1440,4 +1440,4 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     top = _of(exported.segments, ADAMUZ_CORDOBA).groups[0]
     assert (top.trains, top.from_node_id, top.to_node_id) == (37, MADRID, SEVILLA)
     assert top.alternative is not None
-    assert (top.alternative.extra_km, top.alternative.extra_min) == (99.6, 126)
+    assert (top.alternative.extra_km, top.alternative.extra_min) == (99.5, 126)

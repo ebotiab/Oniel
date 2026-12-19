@@ -86,7 +86,7 @@ test.describe('Fichas: lo esencial primero y el detalle plegado', () => {
     await expect(page.getByTestId('tramo-pk')).toBeHidden()
     await expect(page.getByTestId('pie-fuente')).toBeHidden()
     await detalle.locator('summary').click()
-    await expect(page.getByTestId('tramo-pk')).toHaveText('del 119,7 al 170,8')
+    await expect(page.getByTestId('tramo-pk')).toHaveText('del 119,8 al 170,9')
     await expect(page.getByTestId('pie-fuente')).toContainText(/Fuente del trazado: Colaboradores de OpenStreetMap, consultada el 8 de noviembre de 2026/)
     await expect(page.getByTestId('pie-fuente')).toContainText('osm-relation-1254828')
   })
@@ -102,7 +102,7 @@ test.describe('Fichas: lo esencial primero y el detalle plegado', () => {
     await expect(page.getByTestId('nodo-pk')).toBeHidden()
     await expect(ficha.getByText('37107')).toBeHidden()
     await detalle.locator('summary').click()
-    await expect(page.getByTestId('nodo-pk')).toHaveText('km 119,7')
+    await expect(page.getByTestId('nodo-pk')).toHaveText('km 119,8')
     await expect(ficha.getByText('37107')).toBeVisible()
     await expect(page.getByTestId('pie-fuente')).toContainText(/Fuente del trazado: Colaboradores de OpenStreetMap/)
   })
@@ -131,7 +131,7 @@ test.describe('Fichas: lo esencial primero y el detalle plegado', () => {
     await detalle.locator('summary').click()
     for (const [linea, medido, referencia] of [
       ['Manzanares – Ciudad Real', 'km 64,4', '261,783 km'],
-      ['Madrid – Sevilla', 'km 170,8', '170,7 km'],
+      ['Madrid – Sevilla', 'km 170,9', '170,7 km'],
     ]) {
       await expect(detalle.getByText(`Distancia desde el inicio del trazado en ${linea}`, { exact: true }).locator('+ dd')).toHaveText(medido)
       await expect(detalle.locator('dt').filter({ hasText: `PK de referencia en ${linea}` }).locator('+ dd')).toHaveText(referencia)

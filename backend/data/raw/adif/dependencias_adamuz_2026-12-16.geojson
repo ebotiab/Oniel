@@ -1,0 +1,29 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": 18698,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.5616193197545,
+          38.0200070143047
+        ]
+      },
+      "properties": {
+        "FID": 18698,
+        "NOMBRE": "ADAMUZ",
+        "COD_DEPEND": "37705",
+        "COD_TRAMO": "140100130",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "140018",
+        "CODIGO_POS": "14430",
+        "COD_TITULA": "AV",
+        "UTM_Y": 4209185.5666,
+        "V_DESDE": 1
+      }
+    }
+  ]
+}

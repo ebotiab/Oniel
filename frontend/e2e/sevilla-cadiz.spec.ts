@@ -68,7 +68,7 @@ test.describe('La línea Sevilla – Cádiz', () => {
     await page.goto('/recorridos/madrid-puerta-de-atocha/cadiz')
     const recorridos = page.getByTestId('recorrido')
     await expect(recorridos.first()).toBeVisible()
-    await expect(recorridos.first()).toContainText('622,7 km')
+    await expect(recorridos.first()).toContainText('622,8 km')
     await expect(recorridos.first()).toContainText('Recorre cuatro líneas')
     await expect(recorridos.first()).toContainText('Enlace del cambiador de Majarabique')
     await expect(recorridos.first().getByTestId('recorrido-trenes')).toContainText(/\d+ trenes directos en el horario del /)

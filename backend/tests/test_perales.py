@@ -38,7 +38,7 @@ def test_las_agujas_se_comparten_con_las_dos_lineas_principales(built: BuiltNetw
     assert segmento.length_km == pytest.approx(5.420, abs=0.001)
     for id, linea, extremo, km in [
         (VALLECAS, construir(BARCELONA), 0, 12.271),
-        (GAVILANES, built, -1, 13.261),
+        (GAVILANES, built, -1, 13.354),
     ]:
         punto = linea.node(id)
         assert not punto.spec.shared and curva.node(id).spec.shared

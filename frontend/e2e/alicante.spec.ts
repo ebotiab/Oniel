@@ -61,7 +61,7 @@ test.describe('La línea de alta velocidad Albacete – Alicante', () => {
     await expect(recorridos.nth(0)).toContainText('Por Alcázar de San Juan')
     await expect(recorridos.nth(0)).toContainText('277,6 km · 1 h 46 min sin paradas')
     await expect(recorridos.nth(1).locator('.recorrido-titulo')).toHaveText('Por Cuenca')
-    await expect(recorridos.nth(1)).toContainText('313,6 km · 1 h 5 min sin paradas')
+    await expect(recorridos.nth(1)).toContainText('313,7 km · 1 h 5 min sin paradas')
     await expect(recorridos.nth(1)).toContainText('Pasa por Cuenca.')
   })
 
@@ -73,7 +73,7 @@ test.describe('La línea de alta velocidad Albacete – Alicante', () => {
     // desde allí; la alta velocidad por Cuenca también aparece entre los visibles
     const porCuenca = recorridos.filter({ hasText: 'Villena Alta Velocidad' }).filter({ hasText: 'Por Cuenca' })
     await expect(porCuenca.locator('.recorrido-titulo')).toContainText('Por Cuenca')
-    await expect(porCuenca).toContainText('478,4 km · 1 h 42 min sin paradas')
+    await expect(porCuenca).toContainText('478,5 km · 1 h 42 min sin paradas')
     await expect(porCuenca).toContainText('Pasa por Cuenca, Albacete y Villena Alta Velocidad.')
     await expect(porCuenca).toContainText('Recorre tres líneas')
   })

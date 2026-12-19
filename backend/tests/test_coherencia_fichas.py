@@ -116,7 +116,7 @@ def test_los_dos_casos_conservan_la_maxima_oficial_y_la_predominante(
 @pytest.mark.parametrize(
     "line_id,expected",
     [
-        ("lav-madrid-sevilla", 470.269),
+        ("lav-madrid-sevilla", 470.386),
         ("lav-venta-de-banos-burgos", 86.272),
     ],
 )
