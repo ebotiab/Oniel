@@ -38,7 +38,7 @@ test('dos pasos por Campredó y un solo tren a Vinaròs', async ({ page }) => {
   const ficha = page.getByTestId('detalle-tramo')
   await expect(ficha).toBeVisible()
   await expect(page.getByTestId('tramo-vias')).toHaveText('Vía única')
-  if (cobertura.reference_date === '2026-12-18' || cobertura.reference_date === '2027-01-15') {
+  if (['2026-12-18', '2026-12-21', '2027-01-15'].some(dia => dia === cobertura.reference_date)) {
     const lista = page.getByTestId('lista-servicios').locator('li')
     const enero = cobertura.reference_date === '2027-01-15'
     await expect(lista).toHaveCount(enero ? 28 : 29)
@@ -58,7 +58,7 @@ test('en Salou circulan los regionales de la R17', async ({ page }) => {
   await expect(page.getByTestId('detalle-tramo')).toBeVisible()
   const lista = page.getByTestId('lista-servicios').locator('li')
   await expect(lista.first()).toBeVisible()
-  if (cobertura.reference_date === '2026-12-18' || cobertura.reference_date === '2027-01-15') {
+  if (['2026-12-18', '2026-12-21', '2027-01-15'].some(dia => dia === cobertura.reference_date)) {
     await expect(lista).toHaveCount(6)
     await expect(lista.filter({ hasText: /152(?:1\d|2[0-5])/ })).toHaveCount(0)
   }

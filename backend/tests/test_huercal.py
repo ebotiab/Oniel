@@ -15,7 +15,7 @@ PLAZAS = {"37087": "02087", "37366": "02366"}
 REGIONALES = {"13940", "13942", "13944", "13946", "13951", "13953", "13955", "13957"}
 
 
-@pytest.mark.parametrize("edicion", ["11-08", "11-12", "11-17", "12-16", "12-17", "12-18"])
+@pytest.mark.parametrize("edicion", ["11-08", "11-12", "11-17", "12-16", "12-17", "12-18", "12-19"])
 def test_huercal_es_el_extremo_ferroviario_en_ambos_sentidos(edicion: str) -> None:
     dia = dt.date.fromisoformat("2026-" + edicion)
     ficha = next(

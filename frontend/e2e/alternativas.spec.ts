@@ -53,6 +53,7 @@ test.describe('Tramos sin otro camino', () => {
 
     recuperado = true
     await irA(page, 'glosario')
+    await expect(page.getByTestId('glosario-indice').first()).toBeVisible()
     await irA(page, 'sin-otro-camino')
     await expect(page.getByTestId('lista-sin-alternativa').locator('> li')).toHaveCount(sinOtroCamino.lineas.length)
     await expect(page.getByText('No se ha podido cargar esta vista.')).toHaveCount(0)
@@ -79,7 +80,7 @@ test.describe('Tramos sin otro camino', () => {
     await abrirPanel(page)
     // lo esencial, a la vista: cuántos trenes, si tienen otro camino y dónde se ha buscado
     await expect(page.getByTestId('tramo-alternativa')).toHaveText(
-      'Si este tramo se cortara, sus 94 trenes tendrían otro camino en las líneas que Oniel tiene cargadas. Para los más numerosos (32, entre Madrid-Puerta de Atocha y Sevilla-Santa Justa), 100 km y 2 h 4 min más.',
+      'Si este tramo se cortara, sus 93 trenes tendrían otro camino en las líneas que Oniel tiene cargadas. Para los más numerosos (32, entre Madrid-Puerta de Atocha y Sevilla-Santa Justa), 100 km y 2 h 4 min más.',
     )
     const detalle = page.getByTestId('tramo-alternativa-detalle')
     await expect(detalle).toBeHidden()
@@ -88,9 +89,9 @@ test.describe('Tramos sin otro camino', () => {
     const grupos = detalle.locator('li')
     // Los dos billetes de enlace a Algeciras comparten plaza con los AVE a Málaga.
     // Atraviesan Adamuz una sola vez y ya no forman un grupo propio a Santa Ana.
-    // Los tres de Huelva del viernes 18 dejan la alta velocidad en Majarabique.
+    // Los tres de Huelva del lunes 21 dejan la alta velocidad en Majarabique.
     await expect(grupos).toHaveCount(12)
-    await expect(grupos.filter({ hasText: '28 trenes entre Madrid-Puerta de Atocha y Málaga-María Zambrano' })).toHaveCount(1)
+    await expect(grupos.filter({ hasText: '27 trenes entre Madrid-Puerta de Atocha y Málaga-María Zambrano' })).toHaveCount(1)
     await expect(grupos.filter({ hasText: '3 trenes entre Madrid-Puerta de Atocha y Cambiador de Majarabique' })).toHaveCount(1)
     await expect(grupos.first()).toHaveText(
       '32 trenes entre Madrid-Puerta de Atocha y Sevilla-Santa Justa: otro camino por la línea convencional Madrid – Alcázar de San Juan – Córdoba, la línea convencional Córdoba – Sevilla por Palma del Río y la línea convencional Sevilla – Huelva, 100 km y 2 h 4 min más (569,9 km en vez de 470,3).',
@@ -168,11 +169,13 @@ test.describe('Tramos sin otro camino', () => {
       await expect(fila.locator('.cuantos')).toHaveText(l.min === l.max ? (l.max === 1 ? '1 tren' : `${l.max} trenes`) : `de ${l.min} a ${l.max} trenes`)
       await expect(fila).toContainText(l.tramos === l.total ? `Toda la línea, ${l.tramos} tramos` : l.tramos === 1 ? `1 de sus ${l.total} tramos` : `${l.tramos} de sus ${l.total} tramos`)
     }
-    // Ambos tramos de este ramal siguen sin desvío aunque Mérida tenga otra salida.
+    // En el ramal solo falta un desvío entre la bifurcación y Aljucén.
     const ramal = page.getByTestId('sin-camino-linea-ramal-merida')
     await expect(ramal).toContainText('Aljucén – Mérida')
     await expect(ramal).toContainText('1 de sus 2 tramos')
-    await expect(page.getByTestId('sin-camino-linea-caceres-valencia-de-alcantara')).toContainText('Toda la línea, 4 tramos')
+    // Por Valencia de Alcántara no hay trenes el lunes 21. Los de Cartagena sí circulan.
+    await expect(page.getByTestId('sin-camino-linea-caceres-valencia-de-alcantara')).toHaveCount(0)
+    await expect(page.getByTestId('sin-camino-linea-murcia-cartagena')).toContainText('Toda la línea, 4 tramos')
     await expect(page.getByTestId('sin-camino-linea-lav-madrid-sevilla')).toHaveCount(0)
     // una línea con otro camino en todos sus tramos no figura (por ejemplo, la de Alcázar de San Juan a Albacete): la lista tiene solo los renglones de arriba
     await expect(vista).toContainText(`Trenes del ${fechaReferencia}`)
@@ -193,17 +196,17 @@ test.describe('Tramos sin otro camino', () => {
     // El grupo más numeroso de los dos tramos llega a Sevilla y podría pasar por Palma del Río.
     const gavilanes = otros.first()
     await expect(gavilanes).toContainText('Bifurcación Los Gavilanes – Bifurcación Torrejón de Velasco')
-    await expect(gavilanes).toContainText('152 trenes')
+    await expect(gavilanes).toContainText('151 trenes')
     await expect(gavilanes).toContainText('30 sin él')
     await expect(gavilanes).toContainText('+100 km · +2 h 4 min')
     // Los Avant de Toledo siguen hasta La Sagra. Desde Yeles el recuento incluye los que evitan Madrid.
     const yeles = otros.filter({ hasText: 'Bifurcación Yeles – Bifurcación La Sagra' })
-    await expect(yeles).toContainText('146 trenes')
+    await expect(yeles).toContainText('145 trenes')
     await expect(yeles).toContainText('30 sin él')
     await expect(yeles).toContainText('+100 km · +2 h 4 min')
     // Los trenes largos pueden rodear el corte por Palma del Río.
     const cordoba = otros.filter({ hasText: 'Córdoba – Bifurcación Málaga-Alta Velocidad' })
-    await expect(cordoba).toContainText('116 trenes')
+    await expect(cordoba).toContainText('115 trenes')
     await expect(cordoba).toContainText('20 sin él')
     await expect(cordoba).toContainText('+100 km')
     await expect(resto).toContainText('no mira si el tren cabe por él')
@@ -217,14 +220,14 @@ test.describe('Tramos sin otro camino', () => {
 
   test('los tramos sin otro camino aparecen en el orden de la línea', async ({ page }) => {
     await page.goto('/sin-otro-camino')
-    const linea = page.getByTestId('sin-camino-linea-caceres-valencia-de-alcantara')
+    const linea = page.getByTestId('sin-camino-linea-murcia-cartagena')
     await linea.locator('button[aria-expanded]').click()
     const tramos = linea.locator('ol > li')
     await expect(tramos).toHaveCount(4)
-    await expect(tramos.nth(0)).toContainText('Cáceres –')
-    await expect(tramos.nth(1)).toContainText('– Arroyo de Malpartida')
-    await expect(tramos.nth(2)).toContainText('Arroyo de Malpartida – San Vicente de Alcántara')
-    await expect(tramos.nth(3)).toContainText('San Vicente de Alcántara – Valencia de Alcántara')
+    await expect(tramos.nth(0)).toContainText('Bifurcación El Reguerón – Balsicas-Mar Menor')
+    await expect(tramos.nth(1)).toContainText('Balsicas-Mar Menor – Torre-Pacheco')
+    await expect(tramos.nth(2)).toContainText('Torre-Pacheco – Aguja de Cartagena')
+    await expect(tramos.nth(3)).toContainText('Aguja de Cartagena – Cartagena')
   })
 
   test('el ramal de Mérida enseña el tramo sin alternativa y permite simular su cierre', async ({ page }) => {

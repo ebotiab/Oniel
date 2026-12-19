@@ -535,8 +535,8 @@ def test_snapshot_alternatives_add_up_with_the_counts_of_each_line(
         assert s.trains == counts.get(s.segment_id, 0) == sum(g.trains for g in s.groups)
         assert s.by_operator == by_operator.get(s.segment_id, {})
         assert s.with_alternative + s.without_alternative == s.trains
-    if str(exported.date) in {"2026-12-18", "2027-01-15"}:
-        en_obras = str(exported.date) == "2026-12-18"
+    if str(exported.date) in {"2026-12-18", "2026-12-21", "2027-01-15"}:
+        en_obras = str(exported.date) in {"2026-12-18", "2026-12-21"}
         curve = _of(exported.segments, "enlace-blancales-yeles:bif-blancales:bif-yeles")
         assert curve.trains == curve.with_alternative == 2
         assert curve.by_operator == {"renfe": 2}
@@ -587,8 +587,8 @@ def test_snapshot_alternatives_add_up_with_the_counts_of_each_line(
             ("tortosa-l-aldea:", [29, 29] if en_obras else [28, 28]),
             ("salou-tarragona:", [6]),
             ("portbou-iberico:", [12]),
-            # La edición del día 18 recupera el TER 86960. El 459960 sigue por carretera.
-            ("portbou-estandar:", [13] if en_obras else [14]),
+            # El día 18 queda un autobús. El lunes 21 circulan los catorce TER.
+            ("portbou-estandar:", [13] if str(exported.date) == "2026-12-18" else [14]),
             ("lleida-la-pobla:", [10] * 18),
             ("badajoz-elvas:", [4]),
         ):

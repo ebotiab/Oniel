@@ -76,7 +76,7 @@ test('el cierre que llega al 25 de enero avisa del cambio de cobertura', { tag: 
   await expect(resultado.getByTestId('horario-parcial')).toContainText('Horario parcial de Renfe Viajeros')
   await expect(resultado.getByTestId('horario-parcial')).toContainText('Horario no disponible para Ouigo España')
   await expect(resultado).toContainText('no permiten determinar cuántos trenes')
-  await expect(resultado).toContainText('De los 115 trenes considerados, ninguno figura como afectado')
+  await expect(resultado).toContainText('De los 104 trenes considerados, ninguno figura como afectado')
   await expect(resultado).not.toContainText('0 trenes afectados')
 })
 

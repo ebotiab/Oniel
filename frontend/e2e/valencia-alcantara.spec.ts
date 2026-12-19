@@ -27,6 +27,16 @@ test('el recorrido entre Cáceres y Valencia de Alcántara es directo en ambos s
 
 test('los dos regionales se pueden consultar en el comparador @api', async ({ page }) => {
   test.skip(Boolean(process.env.ONIEL_E2E_STATIC), 'El detalle de los trenes necesita la API.')
+  for (const [a, b] of viajes) {
+    await page.goto('/recorridos/' + a + '/' + b)
+    await expect(page.getByTestId('recorrido-trenes')).toContainText('Ningún tren directo en el horario del 21 dic.')
+  }
+  // Selecciona el viernes en el comparador. Los horarios se consultan en la API real.
+  await page.route(/\/(api\/coverage|data\/coverage\.json)(\?|$)/, async route => {
+    const response = await route.fetch()
+    const coverage = await response.json()
+    await route.fulfill({ response, json: { ...coverage, reference_date: '2026-12-18' } })
+  })
   for (const [a, b, tren] of viajes) {
     await page.goto('/recorridos/' + a + '/' + b)
     const datos = page.getByTestId('recorrido-trenes')
@@ -42,6 +52,7 @@ test('los dos trenes circulan en Navidad y Año Nuevo y descansan el sábado @ap
   for (const [date, circulan] of [
     ['2026-12-18', true],
     ['2026-12-19', false],
+    ['2026-12-21', false],
     ['2026-12-25', true],
     ['2027-01-01', true],
     ['2027-01-06', true],

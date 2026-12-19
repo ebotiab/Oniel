@@ -37,7 +37,7 @@ test('el comparador de Sant Vicenç y Sants coincide en ambos sentidos con la fi
     const directos = trenesDirectos(origen.calls, destino.calls)
     const n = origen.destinations?.find((d) => d.node_id === to)?.trains ?? 0
     expect(directos).toHaveLength(n)
-    if (cobertura.reference_date === '2026-12-18') {
+    if (cobertura.reference_date === '2026-12-18' || cobertura.reference_date === '2026-12-21') {
       expect(n).toBe(4)
       const ultimo = directos.find((t) => t.train_number === '18096')
       if (from === calders) expect(ultimo).toMatchObject({ departure: '22:51', arrival: '00:01 (+1)', minutes: 70 })

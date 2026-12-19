@@ -21,7 +21,7 @@ test('el Raiano enlaza Badajoz con Entroncamento por la frontera de Elvas', asyn
   const asa = page.getByRole('button', { name: 'Ampliar el panel' })
   if (await asa.isVisible()) await asa.click()
   await expect(page.getByTestId('tramo-atributo-bloqueo')).toHaveText('Telefónico')
-  if (cobertura.reference_date === '2026-12-18' || cobertura.reference_date === '2027-01-15') {
+  if (['2026-12-18', '2026-12-21', '2027-01-15'].some(dia => dia === cobertura.reference_date)) {
     const trenes = page.getByTestId('trenes-cp').locator('li')
     await expect(trenes).toHaveCount(4)
     await expect(trenes.filter({ hasText: 'Entroncamento' })).toHaveCount(4)
