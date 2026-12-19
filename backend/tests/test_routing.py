@@ -331,7 +331,10 @@ def test_por_osuna_se_llega_a_bobadilla_pero_no_se_pasa_de_la_418_a_la_lav(graph
         ("sevilla-santa-justa", "antequera-santa-ana"),
         ("antequera-santa-ana", "sevilla-santa-justa"),
     ]:
-        osuna, alta = find_routes(graph, salida, llegada)
+        osuna, por_cambiador, alta = find_routes(graph, salida, llegada)
+        assert por_cambiador.length_km == 237.9 and por_cambiador.reverse_node_ids == [CORDOBA]
+        assert "cambiador-majarabique" in por_cambiador.node_ids
+        assert "cambiador-majarabique" not in alta.node_ids
         assert osuna.length_km == 146.7 and convencional in osuna.line_ids
         assert "bif-utrera" in osuna.node_ids and "pedrera" in osuna.node_ids
         assert not osuna.reverse_node_ids
@@ -393,9 +396,10 @@ def test_graph_joins_the_lines_at_their_shared_nodes(graph: Graph, network: Red)
             + 21  # la línea de Palencia a Santander
             + (18 + 5)  # las de Zaragoza a Logroño y de Castejón a Pamplona
             + 3  # la de Miranda de Ebro a Bilbao
-            + 12  # la de Sevilla a Huelva
+            + 13  # Sevilla a Huelva, con la bifurcación San Jerónimo
             + 12  # Zafra a Huelva por Jabugo
-            + 11  # Córdoba a Los Naranjos por Palma del Río
+            + 12  # Córdoba a Los Naranjos por Palma del Río
+            + 3  # el cambiador de Majarabique
             + (1 + 1 + 3)  # los enlaces de Soto de Cerrato y de Aljucén y el túnel de Madrid
             + 20  # la continuación de Vitoria a Irún
             + 4
@@ -1295,15 +1299,28 @@ def test_santiago_a_coruna_and_vigo_are_reached_from_madrid_through_ourense(grap
 
 
 def test_cadiz_is_reached_from_madrid_through_seville(graph: Graph) -> None:
-    """El camino a Cádiz: la alta velocidad hasta Sevilla-Santa Justa y, desde allí, la línea de
-    Sevilla a Cádiz. Los demás caminos dan la vuelta por la convencional de Andalucía."""
+    """La alta velocidad y las vías de Cádiz se comunican por el cambiador de Majarabique."""
     to_cadiz = find_routes(graph, "madrid-puerta-de-atocha", "cadiz")
     assert (to_cadiz[0].length_km, to_cadiz[0].time_min, to_cadiz[0].line_ids) == (
         622.7,
-        163,
-        [LAV, "sevilla-cadiz"],
+        None,
+        [LAV, "cordoba-sevilla-convencional", "sevilla-huelva", "sevilla-cadiz"],
     )
-    assert to_cadiz[0].single_track_km == 0.0
+    assert to_cadiz[0].single_track_km == 1.7
+    cambio = "enlace-cambiador-majarabique:majarabique:cambiador-majarabique"
+    directo = f"{LAV}:majarabique:sevilla-santa-justa"
+    acceso = "sevilla-huelva:sevilla-santa-justa:bif-los-naranjos"
+    for a, b in [(MADRID, "cadiz"), ("cadiz", MADRID)]:
+        corta = shortest_route(graph, a, b)
+        assert corta and cambio in corta.segment_ids and directo not in corta.segment_ids
+        assert corta.segment_ids == (
+            to_cadiz[0].segment_ids if a == MADRID else to_cadiz[0].segment_ids[::-1]
+        )
+        assert shortest_route(graph, a, b, Scenario(closures=[directo])) == corta
+        sin_cambio = shortest_route(graph, a, b, Scenario(closures=[cambio]))
+        assert sin_cambio and sin_cambio.length_km == 722.4 and CONV in sin_cambio.line_ids
+        # En Santa Justa no se salta de los andenes de ancho estándar a los de Cádiz.
+        assert shortest_route(graph, a, b, Scenario(closures=[acceso])) is None
     assert all(CONV in r.line_ids for r in to_cadiz[1:])
     from_sevilla = find_routes(graph, "sevilla-santa-justa", "cadiz")
     assert [(r.length_km, r.time_min, r.line_ids) for r in from_sevilla] == [
@@ -1784,7 +1801,13 @@ def test_ourense_and_zamora_are_reached_from_madrid(graph: Graph) -> None:
 def test_perales_y_la_inversion_en_atocha_en_ambos_sentidos(graph: Graph) -> None:
     link = "enlace-perales-del-rio:bif-vallecas-av:bif-los-gavilanes"
     for a, b in [(BARCELONA, "sevilla-santa-justa"), ("sevilla-santa-justa", BARCELONA)]:
-        direct, station = find_routes(graph, a, b)[:2]
+        direct, directa_av, station, estacion_av = find_routes(graph, a, b)[:4]
+        for cambio, av in [(direct, directa_av), (station, estacion_av)]:
+            assert cambio.length_km == av.length_km
+            assert "cambiador-majarabique" in cambio.node_ids
+            assert "cambiador-majarabique" not in av.node_ids
+            assert av.reverse_node_ids == cambio.reverse_node_ids
+            assert (link in av.segment_ids) == (link in cambio.segment_ids)
         assert direct.length_km == 1070.2 and station.length_km == 1090.3
         assert link in direct.segment_ids and MADRID not in direct.node_ids
         assert link not in station.segment_ids and station.reverse_node_ids == [MADRID]
@@ -1940,6 +1963,7 @@ def test_no_route_turns_a_corner_of_the_link_triangle(graph: Graph) -> None:
         "enlace-medina-av-salamanca": "lav-olmedo-ourense",
         "enlace-el-chaparral-arroyo-de-la-herrera": "lav-plasencia-badajoz",
         "enlace-cambiador-antequera": LAV_MALAGA,
+        "enlace-cambiador-majarabique": LAV,
         "enlace-moreda": "moreda-guadix-almeria",
     }
     side_alicante = f"{LAV_ALICANTE}:bif-murcia:monforte-del-cid-av"
@@ -1976,6 +2000,8 @@ def test_no_route_turns_a_corner_of_the_link_triangle(graph: Graph) -> None:
     } == {
         "hospitalet-sants:l-hospitalet-de-llobregat:barcelona-sants": 0,
         "enlace-cambiador-antequera:antequera-santa-ana:cambiador-antequera": 0,
+        "enlace-cambiador-majarabique:majarabique:cambiador-majarabique": 0,
+        f"{LAV}:majarabique:sevilla-santa-justa": 1,
         "enlace-moreda:bif-almeria:bif-granada": 0,
         "linares-baeza-moreda-granada:moreda:bif-almeria": 1,
         "moreda-guadix-almeria:moreda:bif-granada": 2,
@@ -2130,7 +2156,18 @@ def test_de_sevilla_a_malaga_por_el_chorro_o_por_cordoba(graph: Graph) -> None:
     Por la alta velocidad sí se invierte la marcha en Córdoba.
     """
     sevilla, malaga = "sevilla-santa-justa", "malaga-maria-zambrano"
-    via, route, mixto = find_routes(graph, sevilla, malaga)
+    via, desde_400, route, dos_cambios, mixto = find_routes(graph, sevilla, malaga)
+    assert (desde_400.length_km, desde_400.reverse_node_ids) == (295.7, [CORDOBA])
+    assert (dos_cambios.length_km, dos_cambios.reverse_node_ids) == (311.0, [CORDOBA])
+    for por_cambiador, directo in [(desde_400, route), (dos_cambios, mixto)]:
+        assert por_cambiador.line_ids == [
+            "sevilla-huelva",
+            "cordoba-sevilla-convencional",
+            *directo.line_ids,
+        ]
+        assert "cambiador-majarabique" in por_cambiador.node_ids
+        assert "cambiador-majarabique" not in directo.node_ids
+    assert "cambiador-antequera" in dos_cambios.node_ids
     # Con el cambiador también se puede volver al ancho ibérico para bajar por El Chorro.
     assert (mixto.length_km, mixto.reverse_node_ids) == (311.0, [CORDOBA])
     assert mixto.line_ids == [
@@ -2161,7 +2198,9 @@ def test_de_sevilla_a_malaga_por_el_chorro_o_por_cordoba(graph: Graph) -> None:
     between = f"{LAV}:cordoba:bif-malaga"
     assert route.segment_ids.count(between) == 2 and route.via.count("Córdoba") == 1
     # en sentido contrario, lo mismo
-    regreso, back, vuelta_mixta = find_routes(graph, malaga, sevilla)
+    regreso, hasta_400, back, ambos, vuelta_mixta = find_routes(graph, malaga, sevilla)
+    assert hasta_400.segment_ids == desde_400.segment_ids[::-1]
+    assert ambos.segment_ids == dos_cambios.segment_ids[::-1]
     assert vuelta_mixta.segment_ids == mixto.segment_ids[::-1]
     assert vuelta_mixta.reverse_node_ids == [CORDOBA]
     assert regreso.segment_ids == via.segment_ids[::-1]
@@ -2174,8 +2213,8 @@ def test_de_sevilla_a_malaga_por_el_chorro_o_por_cordoba(graph: Graph) -> None:
     assert shortest_route(graph, sevilla, malaga) == via
     # Si se cierra el desfiladero de los Gaitanes, queda la alta velocidad.
     corte = Scenario(closures=[via.segment_ids[-5]])
-    assert find_routes(graph, sevilla, malaga, corte) == [route]
-    assert shortest_route(graph, sevilla, malaga, corte) == route
+    assert find_routes(graph, sevilla, malaga, corte) == [desde_400, route]
+    assert shortest_route(graph, sevilla, malaga, corte) == desde_400
 
 
 def test_el_cambiador_comunica_los_dos_anchos_de_delicias(graph: Graph) -> None:
@@ -2773,11 +2812,15 @@ def test_a_route_that_strays_far_from_a_shorter_one_is_dropped(graph: Graph) -> 
     rutas = find_routes(graph, sevilla, MANZANARES)
     assert [r.length_km for r in rutas] == [373.8, 582.1, 710.8]
     unfiltered = find_routes(graph, sevilla, MANZANARES, max_ratio=None)
-    assert [r.length_km for r in unfiltered][:5] == [373.8, 582.1, 643.3, 710.8, 834.2]
+    assert [r.length_km for r in unfiltered][:6] == [373.8, 582.1, 643.3, 643.3, 710.8, 834.2]
+    assert "cambiador-majarabique" in unfiltered[2].node_ids
+    assert "cambiador-majarabique" not in unfiltered[3].node_ids
+    assert "granada" in unfiltered[3].node_ids
+    assert unfiltered[3].reverse_node_ids == [CORDOBA]
     assert "granada" in unfiltered[2].node_ids
     assert unfiltered[2].reverse_node_ids == [CORDOBA]
     assert all(r.length_km not in (363.9, 371.2, 666.4) for r in unfiltered)
-    assert unfiltered[4].reverse_node_ids == [MADRID] and "zafra" in unfiltered[4].node_ids
+    assert unfiltered[5].reverse_node_ids == [MADRID] and "zafra" in unfiltered[5].node_ids
     assert "lora-del-rio" in rutas[0].node_ids and "cordoba" in rutas[0].node_ids
     assert "cabeza-del-buey" in rutas[1].node_ids
     assert rutas[2].reverse_node_ids == ["huelva"]
@@ -3184,6 +3227,17 @@ def _parity_cases(graph: Graph) -> dict[str, Any]:
         # de la bifurcación de Málaga no dejan girar; de Atocha a Chamartín se va por el túnel y
         # no doblando en Torrejón de Velasco; de Mérida a Badajoz, por la vía de Aljucén
         {"from": "sevilla-santa-justa", "to": "malaga-maria-zambrano", "scenario": "", **DEFAULTS},
+        # Las vías de Cádiz se alcanzan por el cambiador. Si se cierra, hay que ir por Alcázar.
+        {"from": MADRID, "to": "cadiz", "scenario": "", "max_changes": 3, "max_ratio": 1.2},
+        {
+            "from": "cadiz",
+            "to": MADRID,
+            "scenario": "c~enlace-cambiador-majarabique:majarabique:cambiador-majarabique",
+            "max_changes": 3,
+            "max_ratio": 1.2,
+        },
+        # Por la 442 se entra hacia Sevilla. Para salir hacia Huelva hace falta invertir.
+        {"from": MADRID, "to": "huelva", "scenario": "", "max_changes": 3, "max_ratio": 1.1},
         {"from": MADRID, "to": "madrid-chamartin", "scenario": "", **DEFAULTS},
         {"from": "merida", "to": "badajoz", "scenario": "", **DEFAULTS},
         {"from": "valladolid-campo-grande", "to": "zamora", "scenario": "", **DEFAULTS},
@@ -3356,19 +3410,29 @@ def test_the_shortest_route_uses_a_sketched_link_and_knows_when_there_is_none(gr
     assert shortest_route(graph, MADRID, MADRID) is None
     with pytest.raises(ScenarioError):
         shortest_route(graph, MADRID, "no-existe")
-    # Al cerrar la entrada de alta velocidad queda la 400 y, sin ella, la vía de Huelva.
+    # Tras la entrada de alta velocidad quedan el cambiador, la 400 y la vía de Huelva.
     isolated = next(
         e.id for e in graph.edges if e.line_id == LAV and "sevilla-santa-justa" in (e.a, e.b)
     )
     rodeo = shortest_route(graph, MADRID, "sevilla-santa-justa", Scenario(closures=[isolated]))
+    assert rodeo is not None and rodeo.length_km == 470.2
+    assert "cambiador-majarabique" in rodeo.node_ids and isolated not in rodeo.segment_ids
+    cambio = "enlace-cambiador-majarabique:majarabique:cambiador-majarabique"
+    rodeo = shortest_route(
+        graph, MADRID, "sevilla-santa-justa", Scenario(closures=[isolated, cambio])
+    )
     assert rodeo is not None and rodeo.length_km == 569.9
     assert "lora-del-rio" in rodeo.node_ids and "huelva" not in rodeo.node_ids
     sur = "cordoba-sevilla-convencional:aguja-los-rosales:majarabique-estacion"
-    rodeo = shortest_route(graph, MADRID, "sevilla-santa-justa", Scenario(closures=[isolated, sur]))
+    rodeo = shortest_route(
+        graph, MADRID, "sevilla-santa-justa", Scenario(closures=[isolated, cambio, sur])
+    )
     assert rodeo is not None and rodeo.length_km == 766.9
     assert rodeo.reverse_node_ids == ["huelva"]
     assert "zafra" in rodeo.node_ids and isolated not in rodeo.segment_ids
-    ambos = Scenario(closures=[isolated, sur, "zafra-huelva:bif-zafra:fregenal-de-la-sierra"])
+    ambos = Scenario(
+        closures=[isolated, cambio, sur, "zafra-huelva:bif-zafra:fregenal-de-la-sierra"]
+    )
     assert shortest_route(graph, MADRID, "sevilla-santa-justa", ambos) is None
 
 

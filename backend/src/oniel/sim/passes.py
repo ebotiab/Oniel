@@ -152,6 +152,8 @@ class StopCall:
     #: La fila del horario repite la misma parada sin admitir viajeros.
     #: Se mantiene en el viaje pero no abre un segundo intervalo de paso.
     repeats_previous: bool = False
+    #: La salida limita el tramo conocido. No acredita la continuidad hacia la otra línea.
+    unconfirmed_access: bool = False
 
 
 @dataclass(frozen=True)
@@ -294,6 +296,8 @@ def resolve_passes(
             # dos paradas seguidas del mismo lado de la línea: entre ellas el tren no la pisa
             i = j
             continue
+        if a.call.unconfirmed_access or b.call.unconfirmed_access:
+            resolution = "parcial"
         for p in _leg_passes(a, b, ordered, unknown_between, bypasses, link_far_node):
             # Las parejas de paradas están en orden de circulación. Se conserva
             # cada intervalo por separado para no incluir el tiempo de inversión.
@@ -541,6 +545,14 @@ def _outside_basis(a: _Anchor, b: _Anchor, on_line_km: float, margin: float) -> 
     outside = b if not b.on_line else a
     t0, t1 = _fmt(a.call.departure_s), _fmt(b.call.arrival_s)
     minutes = int(margin // 60)
+    if outside.call.unconfirmed_access and outside.exit_node is not None:
+        referencia = outside.extra_how or "la distancia en línea recta hasta la parada exterior"
+        return (
+            f"Estimado. El itinerario de enlace no está confirmado. Para repartir el tiempo"
+            f" entre {a.call.stop_name} ({t0}) y {b.call.stop_name} ({t1}) se usan"
+            f" {on_line_km:.0f} km de esta línea y, desde {outside.exit_node.label}, {referencia}."
+            f" El margen es de ±{minutes} min. Solo se cuentan los tramos conocidos."
+        )
     if outside.exit_node is not None and outside.call.exit_note is None and outside.extra_how:
         verb = "sale de" if outside is b else "entra en"
         return (

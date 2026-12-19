@@ -171,6 +171,7 @@ test.describe('Explorar la red', () => {
     if (await asa.isVisible()) await asa.click()
     for (const [lineId, nodeId] of [
       ['lav-madrid-sevilla', 'majarabique'],
+      ['enlace-cambiador-majarabique', 'cambiador-majarabique'],
       ['convencional-madrid-alcazar-cordoba', 'rabanales'],
       ['manzanares-ciudad-real', 'almagro'],
     ] as const) {

@@ -457,7 +457,30 @@ export function compararRecorridos(
   // Si se llega tanto por un enlace como invirtiendo en su estación, reservar sitio
   // para ambas opciones antes de repetir el mismo acceso por una variante local.
   // Así, en Galicia, Portela y Padrón no desplazan a los trenes que entran en Santiago.
-  const preferidos = found.filter((r) => !aplazados.has(r))
+  // Si el viaje continúa más allá de Córdoba, los dos accesos a Santa
+  // Justa pueden repetir el mismo itinerario por Perales, por Atocha o
+  // con inversión en Córdoba. Conservar el acceso sin cambio de ancho
+  // cuando deja libre el mismo camino. Un cierre puede distinguirlos.
+  const sevilla = 'sevilla-santa-justa'
+  const extremo = from === sevilla || to === sevilla
+  const acceso = 'lav-madrid-sevilla:majarabique:sevilla-santa-justa'
+  const desdeAguja = (r: Route) => {
+    const pos = r.node_ids.indexOf('majarabique')
+    return (from === sevilla ? r.segment_ids.slice(pos) : r.segment_ids.slice(0, pos)).join('|')
+  }
+  const sinCambio = new Set<string>()
+  if (extremo && from !== 'cordoba' && to !== 'cordoba') {
+    for (const r of found) {
+      if (r.node_ids.includes('cordoba') && r.segment_ids.includes(acceso) && !aplazados.has(r) && !cortesDe(r).length) {
+        sinCambio.add(desdeAguja(r))
+      }
+    }
+  }
+  const preferidos = found.filter((r) => {
+    if (aplazados.has(r)) return false
+    if (!sinCambio.size || !r.node_ids.includes('cambiador-majarabique') || cortesDe(r).length) return true
+    return !sinCambio.has(desdeAguja(r))
+  })
   // Desde Cáceres o desde Madrid hay también accesos por Mérida o por
   // Cañaveral. Reservar un sitio para cada acceso antes de repetirlo.
   const entradas = new Set<string>()

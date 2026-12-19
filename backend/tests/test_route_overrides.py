@@ -100,7 +100,12 @@ MALAGA_RULES = {"madrid-malaga-sin-paradas": 13}
 REFUERZOS_DICIEMBRE = {"refuerzos-ciudad-real-diciembre-2026": 0}
 #: Y, desde la línea de Sevilla a Cádiz, las de los trenes de Madrid a Sevilla y a Cádiz que tampoco
 #: paran en Córdoba: 10 AVE y 8 Alvia sin paradas hasta Santa Justa, y 5 Alvia hasta Jerez.
-CADIZ_RULES = {"madrid-sevilla-sin-paradas": 18, "madrid-jerez-sin-paradas": 5}
+CADIZ_RULES = {
+    "madrid-sevilla-sin-paradas": 10,
+    "cadiz-por-cordoba": 12,
+    "cadiz-via-sevilla": 8,
+    "madrid-jerez-sin-paradas": 5,
+}
 #: Y la de los Avant de Madrid a Toledo, que solo paran en Madrid-Puerta de Atocha.
 TOLEDO_RULES = {
     "madrid-toledo": 115,
@@ -120,6 +125,7 @@ EXTREMADURA_RULES = {
 #: Barcelona entran por la bifurcación Los Gavilanes y los de Valencia, por la de Yeles.
 AWAY_RULES = {
     "huelva-con-parada-en-santa-justa": 4,
+    "huelva-sin-parada-en-sevilla": 12,
     "barcelona-cordoba-sin-parar-en-madrid": 8,
     "barcelona-ciudad-real-sin-parar-en-madrid": 8,
     "valencia-ciudad-real-sin-parar-en-madrid": 4,
@@ -849,7 +855,7 @@ def test_validate_reports_the_rules_and_no_problems() -> None:
         LAV_SANTIAGO_SPEC.name: {"ourense-vilagarcia-sin-santiago": 10},
         EJE_ATLANTICO_SPEC.name: {"ourense-vilagarcia-sin-santiago": 10},
         # los Alvia de Cádiz que llegan a Santa Justa por la alta velocidad desde Córdoba
-        SEVILLA_CADIZ_SPEC.name: {"cordoba-por-la-alta-velocidad": 12},
+        SEVILLA_CADIZ_SPEC.name: {"cordoba-por-la-alta-velocidad": 12, "cadiz-sin-paradas": 5},
         # la de Barcelona a Figueres no tiene reglas: todos sus trenes paran en Figueres-Vilafant
         LAV_FIGUERES_SPEC.name: {},
         # En la 070 entran también los regionales del tramo de ancho mixto.
@@ -1063,6 +1069,15 @@ def test_validate_reports_the_rules_and_no_problems() -> None:
         "por-el-molino": 16,
         "solo-montijo": 41,
     }
+    majarabique = {
+        "cadiz-por-cordoba": 12,
+        "cadiz-via-sevilla": 8,
+        "cadiz-sin-paradas": 5,
+        "huelva-via-sevilla": 4,
+    }
+    expected["enlace-cambiador-majarabique.json"] = majarabique
+    expected["cordoba-sevilla-convencional.json"].update(majarabique)
+    expected[SEVILLA_HUELVA_SPEC.name].update(majarabique | {"huelva-sin-parada-en-sevilla": 12})
     expected["enlace-bif-la-isla.json"] = {"directo": 37, "hasta-montijo": 41}
     expected["enlace-montijo-este.json"] = {"lado-merida": 41}
     expected["enlace-montijo-oeste.json"] = {"desde-montijo": 41, "desde-el-molino": 16}

@@ -217,11 +217,15 @@ def test_stops_on_each_side_leave_by_the_right_node(spec: NetworkSpec) -> None:
         code = next(n.adif_code for n in spec.nodes if n.id == node)
         if code:
             assert sm[code].node == node
-    # Madrid, por la alta velocidad
+    # Desde Santa Justa el acceso a la alta velocidad pasa por Los Naranjos y Majarabique.
+    acceso = [
+        ("sevilla-huelva", "sevilla-santa-justa"),
+        ("cordoba-sevilla-convencional", "bif-los-naranjos"),
+        ("enlace-cambiador-majarabique", "aguja-los-naranjos"),
+        ("lav-madrid-sevilla", "majarabique"),
+    ]
     for stop_id in (MADRID, "37200", "37300"):
-        assert [(v.line, v.node) for v in sm[stop_id].via] == [
-            ("lav-madrid-sevilla", "sevilla-santa-justa")
-        ]
+        assert [(v.line, v.node) for v in sm[stop_id].via] == acceso
     # Córdoba y Jaén, por la línea convencional de Córdoba a Sevilla
     for stop_id in (CORDOBA, LORA, JAEN):
         assert sm[stop_id].exits == ["sevilla-santa-justa"] and not sm[stop_id].via
@@ -233,12 +237,11 @@ def test_stops_on_each_side_leave_by_the_right_node(spec: NetworkSpec) -> None:
         assert [(v.line, v.node) for v in resto] == (
             [("bobadilla-el-chorro-malaga", "bobadilla")] if stop_id == "54413" else []
         )
-    # los Alvia que paran en Córdoba llegan a Santa Justa por la alta velocidad
-    (rule,) = spec.route_overrides
+    directa, rule = spec.route_overrides
+    assert directa.consecutive_stop_ids == [MADRID, JEREZ]
+    assert [(v.line, v.node) for v in directa.stop_mappings[MADRID].via] == acceso
     assert rule.consecutive_stop_ids == [JEREZ, SEVILLA, CORDOBA]
-    assert [(v.line, v.node) for v in rule.stop_mappings[CORDOBA].via] == [
-        ("lav-madrid-sevilla", "sevilla-santa-justa")
-    ]
+    assert [(v.line, v.node) for v in rule.stop_mappings[CORDOBA].via] == acceso
 
 
 def test_the_high_speed_line_now_takes_its_direct_trains(feed: GtfsFeed) -> None:

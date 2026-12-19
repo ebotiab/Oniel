@@ -362,6 +362,7 @@ def calls_for_trip(
                 aside=mapping.aside if mapping else False,
                 exit_distances=distances,
                 exit_note=note,
+                unconfirmed_access=bool(mapping and mapping.unconfirmed_access),
             )
         )
     return calls
@@ -509,6 +510,7 @@ def _via_other_lines(
         note is not None
         and len(legs) == 1
         and not first.distance_only
+        and not mapping.unconfirmed_access
         and any(e.id != first.join.id for e in exits)
     ):
         note += f", con la que este tren enlaza en {first.join.label}"

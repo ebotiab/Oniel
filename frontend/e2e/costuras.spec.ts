@@ -67,7 +67,15 @@ test.describe('Conexiones a trazos entre dos nodos cargados', () => {
     await page.goto('/nodo/sevilla-santa-justa')
     const ficha = page.getByTestId('detalle-nodo')
     await expect(ficha.getByRole('heading', { name: 'Sevilla-Santa Justa' })).toBeVisible()
-    await expect(ficha).toContainText('de ella salen las líneas convencionales de Cádiz y de Huelva')
+    const lineas = ficha.getByTestId('nodo-lineas')
+    await expect(lineas.getByRole('listitem')).toHaveText([
+      'Madrid – Sevilla alta velocidad',
+      'Sevilla – Cádiz convencional',
+      'Sevilla – Huelva convencional',
+    ])
+    await expect(lineas.getByTestId('nodo-linea-sevilla-cadiz')).toBeVisible()
+    await expect(lineas.getByTestId('nodo-linea-sevilla-huelva')).toBeVisible()
+    await expect(ficha).toContainText('cambian de ancho en Majarabique, antes de llegar a la estación')
     await expect(ficha).not.toContainText('Final de la línea')
   })
 })

@@ -26,8 +26,8 @@ async function abrirBuscador(page: import('@playwright/test').Page) {
 test.describe('Línea convencional de Sevilla a Huelva', () => {
   test('sale de Santa Justa, pasa por la bifurcación Los Naranjos y acaba en Huelva', () => {
     const nodos = red.nodes.filter((n) => n.line_id === LINEA).sort((a, b) => a.km - b.km)
-    expect(nodos).toHaveLength(13)
-    expect(nodos.map((n) => n.id).slice(0, 2)).toEqual([SANTA_JUSTA, 'bif-los-naranjos'])
+    expect(nodos).toHaveLength(14)
+    expect(nodos.map((n) => n.id).slice(0, 3)).toEqual([SANTA_JUSTA, 'bif-los-naranjos', 'bif-san-jeronimo'])
     expect(nodos.slice(-3).map((n) => n.id)).toEqual(['huelva-mercancias', 'aguja-huelva', 'huelva'])
     const lineasDe = (id: string) => red.nodes.filter((n) => n.id === id).map((n) => n.line_id)
     expect(lineasDe(SANTA_JUSTA)).toContain(LINEA)
@@ -38,7 +38,7 @@ test.describe('Línea convencional de Sevilla a Huelva', () => {
 
   test('es de vía doble hasta la bifurcación de Cartuja y de vía única desde allí', () => {
     const tramos = red.segments.filter((s) => s.line_id === LINEA)
-    expect(tramos).toHaveLength(12)
+    expect(tramos).toHaveLength(13)
     const entrada = tramos.filter((s) => s.id.includes(':aguja-huelva'))
     expect(entrada.map((s) => [s.id, s.tracks])).toEqual([
       [LINEA + ':huelva-mercancias:aguja-huelva', 1],
@@ -46,22 +46,29 @@ test.describe('Línea convencional de Sevilla a Huelva', () => {
     ])
     expect(tramos.filter((s) => s.tracks === 2).map((s) => s.id)).toEqual([
       `${LINEA}:${SANTA_JUSTA}:bif-los-naranjos`,
-      `${LINEA}:bif-los-naranjos:bif-cartuja`,
+      `${LINEA}:bif-los-naranjos:bif-san-jeronimo`,
+      `${LINEA}:bif-san-jeronimo:bif-cartuja`,
     ])
     expect(red.lines.find((l) => l.id === LINEA)?.gauge_mm).toBe(1668)
   })
 
-  test('Santa Justa ya no sale a trazos hacia Huelva; el enlace de Majarabique sí', () => {
+  test('solo queda a trazos la salida directa a San Jerónimo', () => {
     const conexiones = red.connections.filter((c) => c.node_id === SANTA_JUSTA)
     expect(conexiones.map((c) => c.id)).not.toContain('sevilla-huelva')
-    const enlace = red.connections.find((c) => c.id === 'majarabique-los-naranjos')
-    expect(enlace?.node_id).toBe('majarabique')
+    expect(red.connections.some((c) => c.id === 'majarabique-los-naranjos')).toBe(false)
+    const enlace = red.connections.find((c) => c.id === 'majarabique-san-jeronimo')
+    expect(enlace?.node_id).toBe('bif-san-jeronimo-cambiador')
+    expect(enlace?.to_node_id).toBe('bif-san-jeronimo')
   })
 
   test('el comparador lleva de Madrid a Huelva por la alta velocidad y Santa Justa', () => {
     const [primera] = findRoutes(grafo, ATOCHA, 'huelva')
     expect(primera.length_km).toBe(587.2)
-    expect(primera.line_ids).toEqual([LAV_SEVILLA, LINEA])
+    expect(primera.line_ids).toEqual([LAV_SEVILLA, 'cordoba-sevilla-convencional', LINEA])
+    expect(primera.node_ids).toContain('cambiador-majarabique')
+    expect(primera.reverse_node_ids).toEqual([SANTA_JUSTA])
+    const [regreso] = findRoutes(grafo, 'huelva', ATOCHA)
+    expect(regreso.segment_ids).toEqual([...primera.segment_ids].reverse())
     const [deSevilla] = findRoutes(grafo, SANTA_JUSTA, 'huelva')
     expect(deSevilla.length_km).toBe(117)
     expect(deSevilla.line_ids).toEqual([LINEA])

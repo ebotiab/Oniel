@@ -9,7 +9,7 @@ const sur = linea + ':aguja-los-rosales:majarabique-estacion'
 test('la 400 pasa por Lora y distingue en Los Rosales el andén de la 516', async ({ page }) => {
   await page.goto('/linea/' + linea)
   const esquema = page.getByTestId('esquema')
-  await expect(esquema.getByRole('button', { name: /^Tramo / })).toHaveCount(11)
+  await expect(esquema.getByRole('button', { name: /^Tramo / })).toHaveCount(12)
   for (const nombre of ['Villarrubia de Córdoba', 'Posadas', 'Palma del Río', 'Peñaflor', 'Lora del Río']) {
     await expect(esquema).toContainText(nombre)
   }
@@ -21,11 +21,17 @@ test('la alta velocidad y la convencional por Palma del Río se distinguen en am
   for (const [de, a] of [['cordoba', 'sevilla-santa-justa'], ['sevilla-santa-justa', 'cordoba']]) {
     await page.goto('/recorridos/' + de + '/' + a)
     const opciones = page.getByTestId('recorrido')
-    await expect(opciones).toHaveCount(2)
-    await expect(opciones.first()).toContainText('126,6 km')
-    await expect(opciones.first()).not.toContainText('Palma del Río')
-    await expect(opciones.nth(1)).toContainText('129,3 km')
-    await expect(opciones.nth(1)).toContainText('Palma del Río')
+    await expect(opciones).toHaveCount(3)
+    const cambio = opciones.filter({ hasText: 'Por el cambiador de Majarabique' })
+    const lav = opciones.filter({ hasText: 'Por la alta velocidad' })
+    for (const opcion of [cambio, lav]) {
+      await expect(opcion).toContainText('126,6 km')
+      await expect(opcion).not.toContainText('Palma del Río')
+    }
+    await expect(cambio).toContainText('3 trenes directos')
+    await expect(lav).not.toContainText('Majarabique')
+    await expect(opciones.last()).toContainText('129,3 km')
+    await expect(opciones.last()).toContainText('Palma del Río')
   }
 })
 
