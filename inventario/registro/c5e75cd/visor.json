@@ -1,0 +1,122 @@
+{
+  "commit": "c5e75cd0ab0cd892d025d7ceb67f6cf2b071321e",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-19T04:19:12+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-19T03:19:50.509Z",
+    "fin": "2026-12-19T03:20:37.790Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1197,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/murcia-cartagena",
+        "identificador": "esquema",
+        "t": 2477,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/murcia-cartagena:balsicas-mar-menor:torre-pacheco",
+        "identificador": "lista-servicios",
+        "t": 5750,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/lav-monforte-murcia:bif-el-regueron:murcia-del-carmen",
+        "identificador": "lista-servicios",
+        "t": 7858,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/murcia-cartagena:balsicas-mar-menor:torre-pacheco/cierre/2026-12-18/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 6238,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/murcia-cartagena:balsicas-mar-menor:torre-pacheco/cierre/2026-12-25/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 5377,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "tiles.openfreemap.org net::ERR_ABORTED": 21,
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 2
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 27
+  },
+  "movil": {
+    "inicio": "2026-12-19T03:20:37.913Z",
+    "fin": "2026-12-19T03:21:23.190Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1376,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/murcia-cartagena",
+        "identificador": "esquema",
+        "t": 3497,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/murcia-cartagena:balsicas-mar-menor:torre-pacheco",
+        "identificador": "lista-servicios",
+        "t": 8520,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/lav-monforte-murcia:bif-el-regueron:murcia-del-carmen",
+        "identificador": "lista-servicios",
+        "t": 8054,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/murcia-cartagena:balsicas-mar-menor:torre-pacheco/cierre/2026-12-18/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 6687,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/murcia-cartagena:balsicas-mar-menor:torre-pacheco/cierre/2026-12-25/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 4606,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {},
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 31
+  }
+}

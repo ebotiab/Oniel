@@ -1,6 +1,6 @@
 # Tiempo de las entregas y alcance de la previsión
 
-## Corte del 19 de diciembre de 2026 a las 03:41 en Madrid
+## Corte del 19 de diciembre de 2026 a las 04:21 en Madrid
 
 Para el trabajo identificado, si se pueden agrupar las entregas previstas, la estimación provisional es **de 18 a 52 horas naturales**, aproximadamente del **19 al 21 de diciembre** si se mantiene la actividad seguida y se dispone de las fuentes. La confianza es baja. No hay fecha de cierre nacional. Faltan, entre otros datos, horarios reutilizables para Ouigo desde el 13/12. También siguen abiertos el contraste de los regionales autonómicos, los accesos paralelos, los horarios de frontera y la conciliación de la red métrica.
 
@@ -12,7 +12,7 @@ Para el trabajo identificado, si se pueden agrupar las entregas previstas, la es
 
 ### Hipótesis de trabajo
 
-Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se cruzan los [ejes sin correspondencia](revision-80/ejes.tsv) y las [familias de recorridos](preparacion-61/familias.tsv). Se comprueba que cada eje pendiente aparezca una sola vez. La suma incluye el proceso de revisión, asignación, preparación, pruebas, CI, despliegue y verificación. Es un intervalo de planificación. No es un intervalo estadístico ni una fecha de cierre garantizada.
+Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se cruzan los [ejes sin correspondencia](revision-81/ejes.tsv) y las [familias de recorridos](preparacion-62/familias.tsv). Se comprueba que cada eje pendiente aparezca una sola vez. La suma incluye el proceso de revisión, asignación, preparación, pruebas, CI, despliegue y verificación. Es un intervalo de planificación. No es un intervalo estadístico ni una fecha de cierre garantizada.
 
 | Trabajo pendiente | Unidades | Minutos por unidad | Base de cálculo |
 |---|---:|---:|---|
@@ -20,7 +20,7 @@ Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se 
 | Corredores con 4 a 20 tramos | 3 | 55–135 | Intervalo con repetición de CI de #389 y preparación completa de #395 |
 | Más de 20 tramos, otros gestores, fronteras, cambios de ancho o geometría pendiente | 0 | 100–270 | Desde #343 hasta dos trabajos con el tiempo total de #395 |
 | Prolongaciones de corredores con parte ya cargada | 1 | 100–270 | Comprobación de enlaces, estaciones y patrones en tramos extensos |
-| Revisiones de lo publicado, por zonas | 5 | 42–132 | Mediana de los 76 últimos intervalos de datos y tiempo de #366 sin solapar |
+| Revisiones de lo publicado, por zonas | 5 | 42–132 | Mediana de los 77 últimos intervalos de datos y tiempo de #366 sin solapar |
 | Calendarios, desvíos y reaperturas | 2 | 42–132 | #348 y #396 |
 | Contraste y carga autonómica adicional | 3 | 100–270 | #367, #375 y #376 |
 | Auditoría final y repetición del contraste | 1 | 73–132 | Prueba del conjunto y comprobación de producción |
@@ -542,3 +542,9 @@ Van 107 entregas verificadas. La mediana desde la apertura de la PR es de 26 min
 Desde las 22:00:23 hasta la [verificación en el visor](6ffc13a/visor.json) a las 03:41:26 transcurrieron 341 min 03 s. El turno de datos empezó a las 03:12:29 y duró 28 min 57 s. La [PR #586](https://github.com/ebotiab/Oniel/pull/586) se abrió a las 03:19:04 y se fusionó a las 03:28:23. El [CI](https://github.com/ebotiab/Oniel/actions/runs/50430835390) y la fusión llevaron 9 min 19 s. El despliegue y su verificación ocuparon 13 min 03 s. Avanza la comprobación de los regionales por Elx.
 
 Van 108 entregas verificadas. La mediana desde la apertura de la PR es de 26 min 39 s en 93 ciclos de servidor. Entre entregas de datos hubo 76 intervalos con una mediana de 42 min 02 s. Quedan 9 ejes sin correspondencia en 7 grupos de trabajo y 1 ampliaciones de ejes con una parte ya contrastada. Los regionales y los trenes de Madrid toman la curva de la 414. La estación de Moreda queda fuera de ese recorrido. Se conserva la vía desde allí y el acceso de Almería durante las obras. Los trenes de Granada y Madrid llegan hasta Huércal-Viator. Se conserva la vía al centro de Almería donde el viaje continúa en autobús durante las obras.
+
+### Murcia – Cartagena
+
+Desde las 23:16:05 hasta la [verificación en el visor](c5e75cd/visor.json) a las 04:21:23 transcurrieron 305 min 18 s. El turno de datos empezó a las 03:41:26 y duró 39 min 57 s. La [PR #588](https://github.com/ebotiab/Oniel/pull/588) se abrió a las 03:49:21 y se fusionó a las 04:09:36. El [CI](https://github.com/ebotiab/Oniel/actions/runs/50433909523) y la fusión llevaron 20 min 15 s. El despliegue y su verificación ocuparon 11 min 47 s. Se cotejan los accesos por la línea convencional de Alicante.
+
+Van 109 entregas verificadas. La mediana desde la apertura de la PR es de 26 min 48 s en 94 ciclos de servidor. Entre entregas de datos hubo 77 intervalos con una mediana de 41 min 54 s. Quedan 8 ejes sin correspondencia en 7 grupos de trabajo y 1 ampliaciones de ejes con una parte ya contrastada. La línea 352 se separa del acceso a Murcia en El Reguerón. Cinco billetes de Proximidad aprovechan trenes que siguen a València o Barcelona. El enlace por Archena y Cieza se hace por carretera. En El Reguerón confluyen los trenes de Cartagena y los de alta velocidad. Se cuenta una vez cada tren con plazas de Proximidad y se separan los autobuses del enlace con el AVE en Albacete.

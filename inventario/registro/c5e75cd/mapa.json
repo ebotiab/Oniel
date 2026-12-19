@@ -1,0 +1,32 @@
+{
+  "commit": "c5e75cd0ab0cd892d025d7ceb67f6cf2b071321e",
+  "prueba": "En el visor publicado se tomaron tres muestras seguidas tras abrir el esquema de la 352. El tramo desde la aguja acaba en Cartagena en [-0.974841, 37.605174] y llega al km 57,951 en el índice y en la ficha. En cada una se comprobaron al menos 950 píxeles de la tinta oscura de la vía, distribuidos en al menos 12 franjas horizontales y 5 verticales del lienzo. Los tiempos incluyen la carga del mapa base y la captura de la pantalla en la máquina de prueba.",
+  "equipos": [
+    {
+      "vista": "movil",
+      "ruta": "/linea/murcia-cartagena",
+      "comprobado": "2026-12-19T03:20:08.192Z",
+      "ancho": 413,
+      "alto": 839,
+      "muestras_ms": [
+        10459,
+        13847,
+        14658
+      ],
+      "errores": 0
+    },
+    {
+      "vista": "escritorio",
+      "ruta": "/linea/murcia-cartagena",
+      "comprobado": "2026-12-19T03:20:22.737Z",
+      "ancho": 1440,
+      "alto": 900,
+      "muestras_ms": [
+        12405,
+        13345,
+        14135
+      ],
+      "errores": 0
+    }
+  ]
+}

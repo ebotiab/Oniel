@@ -1,0 +1,8 @@
+"propuesta"	"ejes"	"tramos"	"metros_del_grupo"	"patrones"	"controles_previos"	"comprobación"
+"Aragón. Cambiadores de Jalón y Zaragoza"	"052"	"2"	"5222"	"13"	"comprobar atributos, accesos y paradas"	"Comprobar el sentido, los dos anchos y los accesos del Alvia a las líneas 200, 282 y 290."
+"Hoya de Huesca. Canfranc"	"204-directa"	"1"	"2296"	"0"	"204-directa sin ambos sentidos en todo el eje"	"Distinguir por tren el acceso a Huesca y la vía directa. Retener los tramos interrumpidos que se acrediten."
+"Madrid. Corredor del Henares"	"930"	"6"	"18300"	"0"	"930 sin ambos sentidos en todo el eje"	"Separar la vía de contorno del recorrido por Vallecas y verificar el servicio efectivo."
+"Andalucía oriental. Accesos de los trenes de Almería"	"404"	"1"	"937"	"0"	"404 sin ambos sentidos en todo el eje"	"Separar las ramas de Moreda y Espelúy y comprobar los servicios por tren."
+"Andalucía. Acceso por Majarabique"	"442 454"	"3"	"5275"	"10"	"comprobar atributos, accesos y paradas"	"Comprobar la conexión del cambiador con las ramas de Huelva y Sevilla."
+"Murcia. Acceso desde Chinchilla"	"320"	"6"	"146313"	"0"	"320 sin ambos sentidos en todo el eje"	"Comprobar las obras y los desvíos de los servicios del sureste."
+"Murcia. Regionales de Alicante y Cartagena"	"336"	"14"	"77575"	"34"	"336 paralelas"	"Comprobar los itinerarios por Elx y Torre-Pacheco, los transbordos y la vía compartida sin sumar la C1."
