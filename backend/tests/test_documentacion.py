@@ -61,9 +61,13 @@ _DECENAS = {
 
 
 def en_palabras(n: int, *, femenino: bool = False) -> str:
-    """Un número de 0 a 99 como se escribe en la documentación: «treinta y ocho», «veintiuna»."""
-    if not 0 <= n <= 99:
+    """Escribe de 0 a 199 como en la documentación, por ejemplo «cien» y «ciento una»."""
+    if not 0 <= n <= 199:
         raise ValueError(f"fuera de lo que la documentación escribe en palabras: {n}")
+    if n == 100:
+        return "cien"
+    if n > 100:
+        return "ciento " + en_palabras(n - 100, femenino=femenino)
     if n < 30:
         palabra = _HASTA_29[n]
     else:
@@ -103,6 +107,11 @@ def test_en_palabras() -> None:
     assert en_palabras(38) == "treinta y ocho"
     assert en_palabras(41, femenino=True) == "cuarenta y una"
     assert en_palabras(40) == "cuarenta"
+    assert en_palabras(100, femenino=True) == "cien"
+    assert en_palabras(101, femenino=True) == "ciento una"
+    assert en_palabras(111, femenino=True) == "ciento once"
+    assert en_palabras(121, femenino=True) == "ciento veintiuna"
+    assert en_palabras(199) == "ciento noventa y nueve"
 
 
 def test_claude_md_dice_cuantas_lineas_baipases_y_enlaces_hay() -> None:

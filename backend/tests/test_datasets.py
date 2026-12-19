@@ -409,6 +409,7 @@ async def test_a_new_file_keeps_the_previous_dataset(
     passes += 76 + 374  # de la bifurcación Utrera a Bobadilla por Osuna
     passes += 24 + 130 + 22  # a Huércal-Viator por el enlace de Moreda
     passes += 108 * 5  # Cartagena y el acceso a Murcia
+    passes += 89 * 12 + 256  # La 336 y la división del acceso de la 354
     passes += 35 + 121  # de Bobadilla a Málaga por El Chorro
     passes += 8 * 51  # de Ferrol a Ribadeo
     passes += 4 * (35 + 9 + 9)  # de Ribadeo a Oviedo por Trubia
@@ -456,6 +457,7 @@ async def test_a_new_file_keeps_the_previous_dataset(
         + 3 * 3
         + 20
         + 4  # la segunda pasada en Trubia
+        + 52  # de Elx a Cartagena y viceversa se invierte la marcha en Murcia
     )
     assert await _count(conn, "service_segment_passes", FEED_DATASET_ID) == passes
     assert await _count(conn, "service_segment_passes", NEWER_ID) < passes

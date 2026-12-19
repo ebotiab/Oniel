@@ -189,6 +189,7 @@ async def test_import_all_skips_when_nothing_changed(capfire: CaptureLogfire) ->
             + 3 * 3
             + 20
             + 4  # la segunda pasada en Trubia
+            + 52  # segunda pasada por el acceso de Murcia de los trenes entre Elx y Cartagena
         )
         assert sum(round_trips.values()) < 40 * len(SPECS)
         # y guardan lo mismo: los trenes, con sus días, sus paradas y sus pasos por tramo

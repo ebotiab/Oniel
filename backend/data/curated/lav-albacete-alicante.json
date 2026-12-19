@@ -174,7 +174,16 @@
         "lat": 38.3447127
       },
       "reference_pk_km": 485.925,
-      "description": "La estación de Alicante. Es una estación término: las vías no siguen, y un tren que continúa hacia Murcia tiene que salir por donde entró. A ella llegan la alta velocidad de Albacete y las líneas convencionales de La Encina y de Murcia."
+      "description": "La estación de Alicante es una terminal. Los trenes de València que siguen hacia Elx invierten aquí la marcha. Las vías de alta velocidad son de ancho estándar. Los regionales por Elda y los trenes que salen hacia Sant Gabriel usan las de ancho ibérico.",
+      "details": {
+        "track_groups": {
+          "lav-albacete-alicante": "estandar",
+          "valencia-xativa-alicante": "iberico",
+          "alicante-elx-murcia": "iberico"
+        },
+        "track_groups_source_id": "adif-tramos-v68",
+        "track_groups_checked_on": "2026-12-19"
+      }
     }
   ],
   "attribute_sections": [

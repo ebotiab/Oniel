@@ -15,7 +15,7 @@
     "reference_length_km": 68.442,
     "pk_origin_km": 461.356,
     "status": "disponible",
-    "description": "El camino por el que la alta velocidad llega a Elche, a Orihuela y a Murcia: sale de la línea de Albacete a Alicante en Monforte del Cid, poco antes de Alicante, y baja por la Vega Baja del Segura hasta Murcia del Carmen.\n\nPara Adif es una línea aparte, la 046. Empieza en la bifurcación de Murcia, por la que llegan los trenes de Madrid que no entran en Alicante. Los que salen de Alicante se unen a ella un poco después, en la bifurcación Vinalopó, por el enlace de Monforte del Cid, una vía corta que va aparte.\n\nSe abrió en dos veces: hasta Beniel, el 1 de febrero de 2021, y de Beniel a Murcia, el 19 de diciembre de 2022. Hasta Orihuela tiene dos vías. Entre Orihuela y El Reguerón tiene una sola, junto a la vía convencional de Alicante a Murcia. En El Reguerón se une a la vía de Cartagena. Desde allí comparten la entrada a Murcia por una plataforma que admite los anchos estándar e ibérico.\n\nDe Murcia salen también las líneas convencionales a Lorca y Águilas y a Albacete por Cieza.",
+    "description": "El camino por el que la alta velocidad llega a Elche, a Orihuela y a Murcia: sale de la línea de Albacete a Alicante en Monforte del Cid, poco antes de Alicante, y baja por la Vega Baja del Segura hasta Murcia del Carmen.\n\nPara Adif es una línea aparte, la 046. Empieza en la bifurcación de Murcia, por la que llegan los trenes de Madrid que no entran en Alicante. Los que salen de Alicante se unen a ella un poco después, en la bifurcación Vinalopó, por el enlace de Monforte del Cid, una vía corta que va aparte.\n\nSe abrió en dos veces: hasta Beniel, el 1 de febrero de 2021, y de Beniel a Murcia, el 19 de diciembre de 2022. Tiene dos vías hasta Callosa de Segura-Cox y una desde allí hasta El Reguerón. Por Orihuela y Beniel discurre junto a la vía de ancho ibérico que llega de Elx. En el acceso a Murcia del Carmen se incorporan primero los trenes de Cartagena y después los de Alicante por Elx. De las dos vías de este acceso, una es de ancho estándar y la otra admite también el ibérico.\n\nDe Murcia salen también las líneas convencionales a Lorca y Águilas y a Albacete por Cieza.",
     "geometry_source": {
       "source_id": "osm-relation-18342974",
       "parts": [
@@ -124,7 +124,15 @@
         "lat": 38.078275
       },
       "reference_pk_km": 507.582,
-      "description": "La estación de Orihuela. En ella paran los trenes de alta velocidad y los de la línea convencional de Alicante a Murcia, que tiene aquí su propia vía. Desde aquí hasta Murcia la línea de alta velocidad tiene una sola vía."
+      "description": "Los trenes de las dos líneas paran en la misma estación, en vías de distinto ancho. La de alta velocidad es de ancho estándar. La convencional de Alicante por Elx es de ancho ibérico.",
+      "details": {
+        "track_groups": {
+          "lav-monforte-murcia": "estandar",
+          "alicante-elx-murcia": "iberico"
+        },
+        "track_groups_source_id": "adif-tramos-v68",
+        "track_groups_checked_on": "2026-12-19"
+      }
     },
     {
       "id": "beniel",
@@ -136,7 +144,15 @@
         "lat": 38.047014
       },
       "reference_pk_km": 513.352,
-      "description": "Estación de Beniel, ya en la Región de Murcia. Paran en ella trenes Avant de Alicante a Murcia. Hasta aquí llegó la línea cuando se abrió, en febrero de 2021; el trecho hasta Murcia se abrió en diciembre de 2022."
+      "description": "Hasta Beniel llegó la alta velocidad en febrero de 2021. El tramo a Murcia se abrió en diciembre de 2022. Los trenes regionales que vienen de Elx pasan por aquí por una vía distinta a la de los Avant.",
+      "details": {
+        "track_groups": {
+          "lav-monforte-murcia": "estandar",
+          "alicante-elx-murcia": "iberico"
+        },
+        "track_groups_source_id": "adif-tramos-v68",
+        "track_groups_checked_on": "2026-12-19"
+      }
     },
     {
       "id": "bif-el-regueron",
@@ -147,7 +163,38 @@
         "lon": -1.058278,
         "lat": 37.9911527
       },
-      "description": "Los trenes de Cartagena y los de alta velocidad de Orihuela se incorporan aquí al acceso a Murcia del Carmen, que admite los dos anchos."
+      "description": "Los trenes de Cartagena y los de alta velocidad de Orihuela se incorporan aquí al acceso a Murcia del Carmen, que admite los dos anchos.",
+      "details": {
+        "track_groups": {
+          "lav-monforte-murcia": "estandar",
+          "murcia-cartagena": "iberico",
+          "lav-monforte-murcia:bif-el-regueron:aguja-el-regueron": "estandar iberico"
+        },
+        "track_groups_source_id": "adif-tramos-v68",
+        "track_groups_checked_on": "2026-12-19"
+      }
+    },
+    {
+      "id": "aguja-el-regueron",
+      "name": "Aguja de El Reguerón",
+      "kind": "bifurcacion",
+      "rank": "secundario",
+      "source_id": "adif-dependencias-alicante-elx-murcia",
+      "position": {
+        "lon": -1.08853595433698,
+        "lat": 37.9760327534055
+      },
+      "description": "Aquí se incorpora la vía de Alicante por Elx al acceso a Murcia del Carmen. Adif identifica esta aguja en el kilómetro 525,3 de la línea 354. La bifurcación de la línea de Cartagena está más al este.",
+      "details": {
+        "track_groups": {
+          "lav-monforte-murcia": "estandar",
+          "alicante-elx-murcia": "iberico",
+          "lav-monforte-murcia:bif-el-regueron:aguja-el-regueron": "estandar iberico",
+          "lav-monforte-murcia:aguja-el-regueron:murcia-del-carmen": "estandar iberico"
+        },
+        "track_groups_source_id": "adif-tramos-v68",
+        "track_groups_checked_on": "2026-12-19"
+      }
     },
     {
       "id": "murcia-del-carmen",
@@ -165,21 +212,21 @@
   "attribute_sections": [
     {
       "attribute": "tracks",
-      "from_node": "orihuela-miguel-hernandez",
+      "from_node": "callosa-de-segura-cox",
       "to_node": "bif-el-regueron",
       "value": 1,
       "source_id": "adif-tramos-v68",
       "checked_on": "2026-12-19",
-      "note": "Vía única de ancho estándar desde Orihuela hasta la unión con la línea de Cartagena. Adif V68 identifica como únicos los tramos 130460050 y 130460060."
+      "note": "Vía única de ancho estándar. Los tramos 130460040, 130460050 y 130460060 de Adif enlazan Callosa de Segura-Cox con el acceso de Murcia por Orihuela y Beniel. La vía convencional que pasa por las dos últimas estaciones es de la línea 336."
     },
     {
       "attribute": "tracks",
       "from_node": "bif-el-regueron",
       "to_node": "murcia-del-carmen",
       "value": 2,
-      "source_id": "adif-tramos-v68",
+      "source_id": "adif-av-callosa-2024",
       "checked_on": "2026-12-19",
-      "note": "La tramificación de Adif señala vía doble y ancho mixto en los tres tramos de la 354. Las dos vías no son intercambiables en todo el recorrido. La relación de la 352 confirma que el itinerario de Cartagena utiliza partes de ancho ibérico y otras de tres carriles."
+      "note": "Una vía de ancho mixto y una de ancho estándar, según el informe de Adif Alta Velocidad de 2024. Adif identifica esta plataforma común de acceso a Murcia como línea 354."
     },
     {
       "attribute": "gauge",
@@ -220,11 +267,11 @@
     {
       "attribute": "tracks",
       "from_node": "bif-murcia",
-      "to_node": "orihuela-miguel-hernandez",
+      "to_node": "callosa-de-segura-cox",
       "value": 2,
-      "source_id": "adif-declaracion-red-2026-mapas",
-      "checked_on": "2026-11-25",
-      "note": "Vías principales del recorrido representado, contrastadas en el mapa 3 de la Declaración sobre la Red 2026; las excepciones y los trechos inferiores a la resolución de nodos se documentan en docs/datos.md."
+      "source_id": "adif-av-callosa-2024",
+      "checked_on": "2026-12-19",
+      "note": "Doble vía hasta Callosa de Segura-Cox, según Adif Alta Velocidad en el informe de 2024. Coincide con los tres primeros tramos de la 046 en la versión 68 de Adif."
     }
   ],
   "connections": [
@@ -942,6 +989,59 @@
               "node": "bif-torrejon-de-velasco"
             }
           ]
+        }
+      }
+    },
+    {
+      "id": "elx-murcia-cartagena",
+      "description": "Entre la parada de Orihuela y la de Balsicas los trenes por Elx-Parc entran en Murcia del Carmen y cambian de sentido. Se cuenta una circulación aunque pasen dos veces por el tramo entre la aguja y la estación.",
+      "consecutive_stop_ids": [
+        "62002",
+        "61200",
+        "61303"
+      ],
+      "from_stop_id": "62002",
+      "to_stop_id": "61303",
+      "stop_mappings": {
+        "62002": {
+          "exits": [
+            "aguja-el-regueron"
+          ],
+          "via": {
+            "line": "alicante-elx-murcia",
+            "node": "aguja-el-regueron"
+          }
+        },
+        "61303": {
+          "exits": [
+            "bif-el-regueron"
+          ],
+          "via": {
+            "line": "murcia-cartagena",
+            "node": "bif-el-regueron"
+          }
+        }
+      }
+    },
+    {
+      "id": "acceso-desde-callosa-convencional",
+      "description": "La parada en Callosa de Segura seguida de Orihuela identifica la línea convencional de Alicante. Solo se recorre aquí el acceso desde la aguja de El Reguerón hasta Murcia del Carmen.",
+      "consecutive_stop_ids": [
+        "62003",
+        "62002",
+        "61200"
+      ],
+      "from_stop_id": "62002",
+      "to_stop_id": "61200",
+      "stop_mappings": {
+        "62002": {
+          "exits": [
+            "aguja-el-regueron"
+          ],
+          "via": {
+            "line": "alicante-elx-murcia",
+            "node": "aguja-el-regueron"
+          }
         }
       }
     },

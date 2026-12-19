@@ -117,12 +117,13 @@ def test_nodes_stations_junction_and_dashed_lines(line: BuiltNetwork) -> None:
     }
     assert line.node("xativa").spec.adif_code == XATIVA
     assert line.node("xativa").km == pytest.approx(55.9, abs=0.1)
-    assert {c.id: c.node_id for c in line.spec.connections} == {
-        "conv-alicante-murcia": "alicante-terminal",
-    }
-    for c in line.spec.connections:
-        node = line.node(c.node_id).spec.position
-        assert c.sketch[0] == (node.lon, node.lat) and c.status == "no_cargada"
+    # La salida por Elx ya se recorre sobre la 336 desde la misma terminal.
+    elx = load_network_spec(DATA_DIR / "curated" / "alicante-elx-murcia.json")
+    assert not line.spec.connections
+    assert elx.nodes[0].id == "alicante-terminal" and elx.nodes[0].shared
+    assert elx.nodes[0].position == line.node("alicante-terminal").spec.position
+    assert elx.nodes[0].adif_code == ALICANTE
+    assert all(c.id != "conv-alicante-murcia" for c in elx.connections)
     assert all(n.offset_m < 50 for n in line.nodes[1:-1])
 
 

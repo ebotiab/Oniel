@@ -1,6 +1,322 @@
 {
   "routes": [
     {
+      "from": "alicante-terminal",
+      "to": "murcia-del-carmen",
+      "scenario": "",
+      "max_changes": 1,
+      "max_ratio": null,
+      "expected": [
+        {
+          "from_node_id": "alicante-terminal",
+          "from_name": "Alicante/Alacant-Terminal",
+          "to_node_id": "murcia-del-carmen",
+          "to_name": "Murcia del Carmen",
+          "length_km": 77.6,
+          "time_min": 30,
+          "single_track_km": 73.7,
+          "line_ids": [
+            "alicante-elx-murcia",
+            "lav-monforte-murcia"
+          ],
+          "legs": [
+            {
+              "line_id": "alicante-elx-murcia",
+              "line_name": "Línea convencional Alicante – El Reguerón por Elx",
+              "from_node_id": "alicante-terminal",
+              "from_name": "Alicante/Alacant-Terminal",
+              "to_node_id": "aguja-el-regueron",
+              "to_name": "Aguja de El Reguerón",
+              "length_km": 73.7,
+              "time_min": 28,
+              "single_track_km": 73.7
+            },
+            {
+              "line_id": "lav-monforte-murcia",
+              "line_name": "Línea de alta velocidad Monforte del Cid – Murcia",
+              "from_node_id": "aguja-el-regueron",
+              "from_name": "Aguja de El Reguerón",
+              "to_node_id": "murcia-del-carmen",
+              "to_name": "Murcia del Carmen",
+              "length_km": 3.9,
+              "time_min": 2,
+              "single_track_km": 0.0
+            }
+          ],
+          "via": [
+            "Sant Gabriel",
+            "Torrellano",
+            "Elx-Parc",
+            "Elx-Carrús",
+            "Crevillent",
+            "San Isidro-Albatera-Catral",
+            "Callosa de Segura",
+            "Orihuela-Miguel Hernández",
+            "Beniel"
+          ],
+          "node_ids": [
+            "alicante-terminal",
+            "bif-alacant",
+            "sant-gabriel",
+            "torrellano",
+            "elx-parc",
+            "elx-carrus",
+            "crevillent",
+            "san-isidro-albatera-catral",
+            "callosa-de-segura",
+            "orihuela-miguel-hernandez",
+            "beniel",
+            "el-regueron",
+            "aguja-el-regueron",
+            "murcia-del-carmen"
+          ],
+          "segment_ids": [
+            "alicante-elx-murcia:alicante-terminal:bif-alacant",
+            "alicante-elx-murcia:bif-alacant:sant-gabriel",
+            "alicante-elx-murcia:sant-gabriel:torrellano",
+            "alicante-elx-murcia:torrellano:elx-parc",
+            "alicante-elx-murcia:elx-parc:elx-carrus",
+            "alicante-elx-murcia:elx-carrus:crevillent",
+            "alicante-elx-murcia:crevillent:san-isidro-albatera-catral",
+            "alicante-elx-murcia:san-isidro-albatera-catral:callosa-de-segura",
+            "alicante-elx-murcia:callosa-de-segura:orihuela-miguel-hernandez",
+            "alicante-elx-murcia:orihuela-miguel-hernandez:beniel",
+            "alicante-elx-murcia:beniel:el-regueron",
+            "alicante-elx-murcia:el-regueron:aguja-el-regueron",
+            "lav-monforte-murcia:aguja-el-regueron:murcia-del-carmen"
+          ],
+          "reverse_node_ids": []
+        },
+        {
+          "from_node_id": "alicante-terminal",
+          "from_name": "Alicante/Alacant-Terminal",
+          "to_node_id": "murcia-del-carmen",
+          "to_name": "Murcia del Carmen",
+          "length_km": 88.4,
+          "time_min": 26,
+          "single_track_km": 25.8,
+          "line_ids": [
+            "lav-albacete-alicante",
+            "lav-monforte-murcia"
+          ],
+          "legs": [
+            {
+              "line_id": "lav-albacete-alicante",
+              "line_name": "Línea de alta velocidad Albacete – Alicante",
+              "from_node_id": "alicante-terminal",
+              "from_name": "Alicante/Alacant-Terminal",
+              "to_node_id": "monforte-del-cid-av",
+              "to_name": "Monforte del Cid",
+              "length_km": 21.1,
+              "time_min": 4,
+              "single_track_km": 0.0
+            },
+            {
+              "line_id": "lav-monforte-murcia",
+              "line_name": "Línea de alta velocidad Monforte del Cid – Murcia",
+              "from_node_id": "monforte-del-cid-av",
+              "from_name": "Monforte del Cid",
+              "to_node_id": "murcia-del-carmen",
+              "to_name": "Murcia del Carmen",
+              "length_km": 67.3,
+              "time_min": 22,
+              "single_track_km": 25.8
+            }
+          ],
+          "via": [
+            "Elche Alta Velocidad",
+            "Callosa de Segura-Cox",
+            "Orihuela-Miguel Hernández",
+            "Beniel"
+          ],
+          "node_ids": [
+            "alicante-terminal",
+            "monforte-del-cid-av",
+            "bif-vinalopo",
+            "elche-av",
+            "san-isidro-albatera-catral-av",
+            "callosa-de-segura-cox",
+            "orihuela-miguel-hernandez",
+            "beniel",
+            "bif-el-regueron",
+            "aguja-el-regueron",
+            "murcia-del-carmen"
+          ],
+          "segment_ids": [
+            "lav-albacete-alicante:monforte-del-cid-av:alicante-terminal",
+            "enlace-monforte-del-cid:monforte-del-cid-av:bif-vinalopo",
+            "lav-monforte-murcia:bif-vinalopo:elche-av",
+            "lav-monforte-murcia:elche-av:san-isidro-albatera-catral-av",
+            "lav-monforte-murcia:san-isidro-albatera-catral-av:callosa-de-segura-cox",
+            "lav-monforte-murcia:callosa-de-segura-cox:orihuela-miguel-hernandez",
+            "lav-monforte-murcia:orihuela-miguel-hernandez:beniel",
+            "lav-monforte-murcia:beniel:bif-el-regueron",
+            "lav-monforte-murcia:bif-el-regueron:aguja-el-regueron",
+            "lav-monforte-murcia:aguja-el-regueron:murcia-del-carmen"
+          ],
+          "reverse_node_ids": []
+        }
+      ]
+    },
+    {
+      "from": "murcia-del-carmen",
+      "to": "alicante-terminal",
+      "scenario": "",
+      "max_changes": 1,
+      "max_ratio": null,
+      "expected": [
+        {
+          "from_node_id": "murcia-del-carmen",
+          "from_name": "Murcia del Carmen",
+          "to_node_id": "alicante-terminal",
+          "to_name": "Alicante/Alacant-Terminal",
+          "length_km": 77.6,
+          "time_min": 30,
+          "single_track_km": 73.7,
+          "line_ids": [
+            "lav-monforte-murcia",
+            "alicante-elx-murcia"
+          ],
+          "legs": [
+            {
+              "line_id": "lav-monforte-murcia",
+              "line_name": "Línea de alta velocidad Monforte del Cid – Murcia",
+              "from_node_id": "murcia-del-carmen",
+              "from_name": "Murcia del Carmen",
+              "to_node_id": "aguja-el-regueron",
+              "to_name": "Aguja de El Reguerón",
+              "length_km": 3.9,
+              "time_min": 2,
+              "single_track_km": 0.0
+            },
+            {
+              "line_id": "alicante-elx-murcia",
+              "line_name": "Línea convencional Alicante – El Reguerón por Elx",
+              "from_node_id": "aguja-el-regueron",
+              "from_name": "Aguja de El Reguerón",
+              "to_node_id": "alicante-terminal",
+              "to_name": "Alicante/Alacant-Terminal",
+              "length_km": 73.7,
+              "time_min": 28,
+              "single_track_km": 73.7
+            }
+          ],
+          "via": [
+            "Beniel",
+            "Orihuela-Miguel Hernández",
+            "Callosa de Segura",
+            "San Isidro-Albatera-Catral",
+            "Crevillent",
+            "Elx-Carrús",
+            "Elx-Parc",
+            "Torrellano",
+            "Sant Gabriel"
+          ],
+          "node_ids": [
+            "murcia-del-carmen",
+            "aguja-el-regueron",
+            "el-regueron",
+            "beniel",
+            "orihuela-miguel-hernandez",
+            "callosa-de-segura",
+            "san-isidro-albatera-catral",
+            "crevillent",
+            "elx-carrus",
+            "elx-parc",
+            "torrellano",
+            "sant-gabriel",
+            "bif-alacant",
+            "alicante-terminal"
+          ],
+          "segment_ids": [
+            "lav-monforte-murcia:aguja-el-regueron:murcia-del-carmen",
+            "alicante-elx-murcia:el-regueron:aguja-el-regueron",
+            "alicante-elx-murcia:beniel:el-regueron",
+            "alicante-elx-murcia:orihuela-miguel-hernandez:beniel",
+            "alicante-elx-murcia:callosa-de-segura:orihuela-miguel-hernandez",
+            "alicante-elx-murcia:san-isidro-albatera-catral:callosa-de-segura",
+            "alicante-elx-murcia:crevillent:san-isidro-albatera-catral",
+            "alicante-elx-murcia:elx-carrus:crevillent",
+            "alicante-elx-murcia:elx-parc:elx-carrus",
+            "alicante-elx-murcia:torrellano:elx-parc",
+            "alicante-elx-murcia:sant-gabriel:torrellano",
+            "alicante-elx-murcia:bif-alacant:sant-gabriel",
+            "alicante-elx-murcia:alicante-terminal:bif-alacant"
+          ],
+          "reverse_node_ids": []
+        },
+        {
+          "from_node_id": "murcia-del-carmen",
+          "from_name": "Murcia del Carmen",
+          "to_node_id": "alicante-terminal",
+          "to_name": "Alicante/Alacant-Terminal",
+          "length_km": 88.4,
+          "time_min": 26,
+          "single_track_km": 25.8,
+          "line_ids": [
+            "lav-monforte-murcia",
+            "lav-albacete-alicante"
+          ],
+          "legs": [
+            {
+              "line_id": "lav-monforte-murcia",
+              "line_name": "Línea de alta velocidad Monforte del Cid – Murcia",
+              "from_node_id": "murcia-del-carmen",
+              "from_name": "Murcia del Carmen",
+              "to_node_id": "monforte-del-cid-av",
+              "to_name": "Monforte del Cid",
+              "length_km": 67.3,
+              "time_min": 22,
+              "single_track_km": 25.8
+            },
+            {
+              "line_id": "lav-albacete-alicante",
+              "line_name": "Línea de alta velocidad Albacete – Alicante",
+              "from_node_id": "monforte-del-cid-av",
+              "from_name": "Monforte del Cid",
+              "to_node_id": "alicante-terminal",
+              "to_name": "Alicante/Alacant-Terminal",
+              "length_km": 21.1,
+              "time_min": 4,
+              "single_track_km": 0.0
+            }
+          ],
+          "via": [
+            "Beniel",
+            "Orihuela-Miguel Hernández",
+            "Callosa de Segura-Cox",
+            "Elche Alta Velocidad"
+          ],
+          "node_ids": [
+            "murcia-del-carmen",
+            "aguja-el-regueron",
+            "bif-el-regueron",
+            "beniel",
+            "orihuela-miguel-hernandez",
+            "callosa-de-segura-cox",
+            "san-isidro-albatera-catral-av",
+            "elche-av",
+            "bif-vinalopo",
+            "monforte-del-cid-av",
+            "alicante-terminal"
+          ],
+          "segment_ids": [
+            "lav-monforte-murcia:aguja-el-regueron:murcia-del-carmen",
+            "lav-monforte-murcia:bif-el-regueron:aguja-el-regueron",
+            "lav-monforte-murcia:beniel:bif-el-regueron",
+            "lav-monforte-murcia:orihuela-miguel-hernandez:beniel",
+            "lav-monforte-murcia:callosa-de-segura-cox:orihuela-miguel-hernandez",
+            "lav-monforte-murcia:san-isidro-albatera-catral-av:callosa-de-segura-cox",
+            "lav-monforte-murcia:elche-av:san-isidro-albatera-catral-av",
+            "lav-monforte-murcia:bif-vinalopo:elche-av",
+            "enlace-monforte-del-cid:monforte-del-cid-av:bif-vinalopo",
+            "lav-albacete-alicante:monforte-del-cid-av:alicante-terminal"
+          ],
+          "reverse_node_ids": []
+        }
+      ]
+    },
+    {
       "from": "zaragoza-delicias",
       "to": "cordoba",
       "scenario": "",
@@ -16692,9 +17008,89 @@
           "from_name": "Alicante/Alacant-Terminal",
           "to_node_id": "murcia-del-carmen",
           "to_name": "Murcia del Carmen",
+          "length_km": 77.6,
+          "time_min": 30,
+          "single_track_km": 73.7,
+          "line_ids": [
+            "alicante-elx-murcia",
+            "lav-monforte-murcia"
+          ],
+          "legs": [
+            {
+              "line_id": "alicante-elx-murcia",
+              "line_name": "Línea convencional Alicante – El Reguerón por Elx",
+              "from_node_id": "alicante-terminal",
+              "from_name": "Alicante/Alacant-Terminal",
+              "to_node_id": "aguja-el-regueron",
+              "to_name": "Aguja de El Reguerón",
+              "length_km": 73.7,
+              "time_min": 28,
+              "single_track_km": 73.7
+            },
+            {
+              "line_id": "lav-monforte-murcia",
+              "line_name": "Línea de alta velocidad Monforte del Cid – Murcia",
+              "from_node_id": "aguja-el-regueron",
+              "from_name": "Aguja de El Reguerón",
+              "to_node_id": "murcia-del-carmen",
+              "to_name": "Murcia del Carmen",
+              "length_km": 3.9,
+              "time_min": 2,
+              "single_track_km": 0.0
+            }
+          ],
+          "via": [
+            "Sant Gabriel",
+            "Torrellano",
+            "Elx-Parc",
+            "Elx-Carrús",
+            "Crevillent",
+            "San Isidro-Albatera-Catral",
+            "Callosa de Segura",
+            "Orihuela-Miguel Hernández",
+            "Beniel"
+          ],
+          "node_ids": [
+            "alicante-terminal",
+            "bif-alacant",
+            "sant-gabriel",
+            "torrellano",
+            "elx-parc",
+            "elx-carrus",
+            "crevillent",
+            "san-isidro-albatera-catral",
+            "callosa-de-segura",
+            "orihuela-miguel-hernandez",
+            "beniel",
+            "el-regueron",
+            "aguja-el-regueron",
+            "murcia-del-carmen"
+          ],
+          "segment_ids": [
+            "alicante-elx-murcia:alicante-terminal:bif-alacant",
+            "alicante-elx-murcia:bif-alacant:sant-gabriel",
+            "alicante-elx-murcia:sant-gabriel:torrellano",
+            "alicante-elx-murcia:torrellano:elx-parc",
+            "alicante-elx-murcia:elx-parc:elx-carrus",
+            "alicante-elx-murcia:elx-carrus:crevillent",
+            "alicante-elx-murcia:crevillent:san-isidro-albatera-catral",
+            "alicante-elx-murcia:san-isidro-albatera-catral:callosa-de-segura",
+            "alicante-elx-murcia:callosa-de-segura:orihuela-miguel-hernandez",
+            "alicante-elx-murcia:orihuela-miguel-hernandez:beniel",
+            "alicante-elx-murcia:beniel:el-regueron",
+            "alicante-elx-murcia:el-regueron:aguja-el-regueron",
+            "lav-monforte-murcia:aguja-el-regueron:murcia-del-carmen"
+          ],
+          "reverse_node_ids": []
+        },
+        {
+          "from_node_id": "alicante-terminal",
+          "from_name": "Alicante/Alacant-Terminal",
+          "to_node_id": "murcia-del-carmen",
+          "to_name": "Murcia del Carmen",
           "length_km": 88.4,
           "time_min": 26,
-          "single_track_km": 16.5,
+          "single_track_km": 25.8,
           "line_ids": [
             "lav-albacete-alicante",
             "lav-monforte-murcia"
@@ -16719,8 +17115,8 @@
               "to_node_id": "murcia-del-carmen",
               "to_name": "Murcia del Carmen",
               "length_km": 67.3,
-              "time_min": 21,
-              "single_track_km": 16.5
+              "time_min": 22,
+              "single_track_km": 25.8
             }
           ],
           "via": [
@@ -16739,6 +17135,7 @@
             "orihuela-miguel-hernandez",
             "beniel",
             "bif-el-regueron",
+            "aguja-el-regueron",
             "murcia-del-carmen"
           ],
           "segment_ids": [
@@ -16750,7 +17147,8 @@
             "lav-monforte-murcia:callosa-de-segura-cox:orihuela-miguel-hernandez",
             "lav-monforte-murcia:orihuela-miguel-hernandez:beniel",
             "lav-monforte-murcia:beniel:bif-el-regueron",
-            "lav-monforte-murcia:bif-el-regueron:murcia-del-carmen"
+            "lav-monforte-murcia:bif-el-regueron:aguja-el-regueron",
+            "lav-monforte-murcia:aguja-el-regueron:murcia-del-carmen"
           ],
           "reverse_node_ids": []
         }
@@ -16770,7 +17168,7 @@
           "to_name": "Murcia del Carmen",
           "length_km": 485.8,
           "time_min": 159,
-          "single_track_km": 14.4,
+          "single_track_km": 23.7,
           "line_ids": [
             "convencional-madrid-alcazar-cordoba",
             "alcazar-albacete",
@@ -16819,8 +17217,8 @@
               "to_node_id": "murcia-del-carmen",
               "to_name": "Murcia del Carmen",
               "length_km": 67.7,
-              "time_min": 21,
-              "single_track_km": 14.4
+              "time_min": 22,
+              "single_track_km": 23.7
             }
           ],
           "via": [
@@ -16866,6 +17264,7 @@
             "orihuela-miguel-hernandez",
             "beniel",
             "bif-el-regueron",
+            "aguja-el-regueron",
             "murcia-del-carmen"
           ],
           "segment_ids": [
@@ -16897,7 +17296,8 @@
             "lav-monforte-murcia:callosa-de-segura-cox:orihuela-miguel-hernandez",
             "lav-monforte-murcia:orihuela-miguel-hernandez:beniel",
             "lav-monforte-murcia:beniel:bif-el-regueron",
-            "lav-monforte-murcia:bif-el-regueron:murcia-del-carmen"
+            "lav-monforte-murcia:bif-el-regueron:aguja-el-regueron",
+            "lav-monforte-murcia:aguja-el-regueron:murcia-del-carmen"
           ],
           "reverse_node_ids": []
         },
@@ -16908,7 +17308,7 @@
           "to_name": "Murcia del Carmen",
           "length_km": 521.7,
           "time_min": 118,
-          "single_track_km": 14.4,
+          "single_track_km": 23.7,
           "line_ids": [
             "lav-madrid-sevilla",
             "lav-madrid-valencia",
@@ -16957,8 +17357,8 @@
               "to_node_id": "murcia-del-carmen",
               "to_name": "Murcia del Carmen",
               "length_km": 67.7,
-              "time_min": 21,
-              "single_track_km": 14.4
+              "time_min": 22,
+              "single_track_km": 23.7
             }
           ],
           "via": [
@@ -16996,6 +17396,7 @@
             "orihuela-miguel-hernandez",
             "beniel",
             "bif-el-regueron",
+            "aguja-el-regueron",
             "murcia-del-carmen"
           ],
           "segment_ids": [
@@ -17023,7 +17424,8 @@
             "lav-monforte-murcia:callosa-de-segura-cox:orihuela-miguel-hernandez",
             "lav-monforte-murcia:orihuela-miguel-hernandez:beniel",
             "lav-monforte-murcia:beniel:bif-el-regueron",
-            "lav-monforte-murcia:bif-el-regueron:murcia-del-carmen"
+            "lav-monforte-murcia:bif-el-regueron:aguja-el-regueron",
+            "lav-monforte-murcia:aguja-el-regueron:murcia-del-carmen"
           ],
           "reverse_node_ids": []
         },
@@ -17032,14 +17434,14 @@
           "from_name": "Madrid-Puerta de Atocha",
           "to_node_id": "murcia-del-carmen",
           "to_name": "Murcia del Carmen",
-          "length_km": 542.2,
-          "time_min": 204,
-          "single_track_km": 94.9,
+          "length_km": 531.3,
+          "time_min": 209,
+          "single_track_km": 152.0,
           "line_ids": [
             "convencional-madrid-alcazar-cordoba",
             "alcazar-albacete",
             "valencia-xativa-alicante",
-            "lav-albacete-alicante",
+            "alicante-elx-murcia",
             "lav-monforte-murcia"
           ],
           "legs": [
@@ -17077,26 +17479,26 @@
               "single_track_km": 78.4
             },
             {
-              "line_id": "lav-albacete-alicante",
-              "line_name": "Línea de alta velocidad Albacete – Alicante",
+              "line_id": "alicante-elx-murcia",
+              "line_name": "Línea convencional Alicante – El Reguerón por Elx",
               "from_node_id": "alicante-terminal",
               "from_name": "Alicante/Alacant-Terminal",
-              "to_node_id": "monforte-del-cid-av",
-              "to_name": "Monforte del Cid",
-              "length_km": 21.1,
-              "time_min": 4,
-              "single_track_km": 0.0
+              "to_node_id": "aguja-el-regueron",
+              "to_name": "Aguja de El Reguerón",
+              "length_km": 73.7,
+              "time_min": 28,
+              "single_track_km": 73.7
             },
             {
               "line_id": "lav-monforte-murcia",
               "line_name": "Línea de alta velocidad Monforte del Cid – Murcia",
-              "from_node_id": "monforte-del-cid-av",
-              "from_name": "Monforte del Cid",
+              "from_node_id": "aguja-el-regueron",
+              "from_name": "Aguja de El Reguerón",
               "to_node_id": "murcia-del-carmen",
               "to_name": "Murcia del Carmen",
-              "length_km": 67.3,
-              "time_min": 21,
-              "single_track_km": 16.5
+              "length_km": 3.9,
+              "time_min": 2,
+              "single_track_km": 0.0
             }
           ],
           "via": [
@@ -17112,8 +17514,13 @@
             "Villena",
             "Elda-Petrer",
             "Alicante/Alacant-Terminal",
-            "Elche Alta Velocidad",
-            "Callosa de Segura-Cox",
+            "Sant Gabriel",
+            "Torrellano",
+            "Elx-Parc",
+            "Elx-Carrús",
+            "Crevillent",
+            "San Isidro-Albatera-Catral",
+            "Callosa de Segura",
             "Orihuela-Miguel Hernández",
             "Beniel"
           ],
@@ -17146,14 +17553,18 @@
             "sant-vicent-centre",
             "universidad-de-alicante",
             "alicante-terminal",
-            "monforte-del-cid-av",
-            "bif-vinalopo",
-            "elche-av",
-            "san-isidro-albatera-catral-av",
-            "callosa-de-segura-cox",
+            "bif-alacant",
+            "sant-gabriel",
+            "torrellano",
+            "elx-parc",
+            "elx-carrus",
+            "crevillent",
+            "san-isidro-albatera-catral",
+            "callosa-de-segura",
             "orihuela-miguel-hernandez",
             "beniel",
-            "bif-el-regueron",
+            "el-regueron",
+            "aguja-el-regueron",
             "murcia-del-carmen"
           ],
           "segment_ids": [
@@ -17184,15 +17595,19 @@
             "valencia-xativa-alicante:novelda-aspe:sant-vicent-centre",
             "valencia-xativa-alicante:sant-vicent-centre:universidad-de-alicante",
             "valencia-xativa-alicante:universidad-de-alicante:alicante-terminal",
-            "lav-albacete-alicante:monforte-del-cid-av:alicante-terminal",
-            "enlace-monforte-del-cid:monforte-del-cid-av:bif-vinalopo",
-            "lav-monforte-murcia:bif-vinalopo:elche-av",
-            "lav-monforte-murcia:elche-av:san-isidro-albatera-catral-av",
-            "lav-monforte-murcia:san-isidro-albatera-catral-av:callosa-de-segura-cox",
-            "lav-monforte-murcia:callosa-de-segura-cox:orihuela-miguel-hernandez",
-            "lav-monforte-murcia:orihuela-miguel-hernandez:beniel",
-            "lav-monforte-murcia:beniel:bif-el-regueron",
-            "lav-monforte-murcia:bif-el-regueron:murcia-del-carmen"
+            "alicante-elx-murcia:alicante-terminal:bif-alacant",
+            "alicante-elx-murcia:bif-alacant:sant-gabriel",
+            "alicante-elx-murcia:sant-gabriel:torrellano",
+            "alicante-elx-murcia:torrellano:elx-parc",
+            "alicante-elx-murcia:elx-parc:elx-carrus",
+            "alicante-elx-murcia:elx-carrus:crevillent",
+            "alicante-elx-murcia:crevillent:san-isidro-albatera-catral",
+            "alicante-elx-murcia:san-isidro-albatera-catral:callosa-de-segura",
+            "alicante-elx-murcia:callosa-de-segura:orihuela-miguel-hernandez",
+            "alicante-elx-murcia:orihuela-miguel-hernandez:beniel",
+            "alicante-elx-murcia:beniel:el-regueron",
+            "alicante-elx-murcia:el-regueron:aguja-el-regueron",
+            "lav-monforte-murcia:aguja-el-regueron:murcia-del-carmen"
           ],
           "reverse_node_ids": []
         },
@@ -17201,15 +17616,16 @@
           "from_name": "Madrid-Puerta de Atocha",
           "to_node_id": "murcia-del-carmen",
           "to_name": "Murcia del Carmen",
-          "length_km": 578.1,
-          "time_min": 163,
-          "single_track_km": 94.9,
+          "length_km": 567.2,
+          "time_min": 168,
+          "single_track_km": 152.0,
           "line_ids": [
             "lav-madrid-sevilla",
             "lav-madrid-valencia",
             "lav-albacete-alicante",
             "alcazar-albacete",
             "valencia-xativa-alicante",
+            "alicante-elx-murcia",
             "lav-monforte-murcia"
           ],
           "legs": [
@@ -17269,26 +17685,26 @@
               "single_track_km": 78.4
             },
             {
-              "line_id": "lav-albacete-alicante",
-              "line_name": "Línea de alta velocidad Albacete – Alicante",
+              "line_id": "alicante-elx-murcia",
+              "line_name": "Línea convencional Alicante – El Reguerón por Elx",
               "from_node_id": "alicante-terminal",
               "from_name": "Alicante/Alacant-Terminal",
-              "to_node_id": "monforte-del-cid-av",
-              "to_name": "Monforte del Cid",
-              "length_km": 21.1,
-              "time_min": 4,
-              "single_track_km": 0.0
+              "to_node_id": "aguja-el-regueron",
+              "to_name": "Aguja de El Reguerón",
+              "length_km": 73.7,
+              "time_min": 28,
+              "single_track_km": 73.7
             },
             {
               "line_id": "lav-monforte-murcia",
               "line_name": "Línea de alta velocidad Monforte del Cid – Murcia",
-              "from_node_id": "monforte-del-cid-av",
-              "from_name": "Monforte del Cid",
+              "from_node_id": "aguja-el-regueron",
+              "from_name": "Aguja de El Reguerón",
               "to_node_id": "murcia-del-carmen",
               "to_name": "Murcia del Carmen",
-              "length_km": 67.3,
-              "time_min": 21,
-              "single_track_km": 16.5
+              "length_km": 3.9,
+              "time_min": 2,
+              "single_track_km": 0.0
             }
           ],
           "via": [
@@ -17300,8 +17716,13 @@
             "Villena",
             "Elda-Petrer",
             "Alicante/Alacant-Terminal",
-            "Elche Alta Velocidad",
-            "Callosa de Segura-Cox",
+            "Sant Gabriel",
+            "Torrellano",
+            "Elx-Parc",
+            "Elx-Carrús",
+            "Crevillent",
+            "San Isidro-Albatera-Catral",
+            "Callosa de Segura",
             "Orihuela-Miguel Hernández",
             "Beniel"
           ],
@@ -17330,14 +17751,18 @@
             "sant-vicent-centre",
             "universidad-de-alicante",
             "alicante-terminal",
-            "monforte-del-cid-av",
-            "bif-vinalopo",
-            "elche-av",
-            "san-isidro-albatera-catral-av",
-            "callosa-de-segura-cox",
+            "bif-alacant",
+            "sant-gabriel",
+            "torrellano",
+            "elx-parc",
+            "elx-carrus",
+            "crevillent",
+            "san-isidro-albatera-catral",
+            "callosa-de-segura",
             "orihuela-miguel-hernandez",
             "beniel",
-            "bif-el-regueron",
+            "el-regueron",
+            "aguja-el-regueron",
             "murcia-del-carmen"
           ],
           "segment_ids": [
@@ -17364,15 +17789,19 @@
             "valencia-xativa-alicante:novelda-aspe:sant-vicent-centre",
             "valencia-xativa-alicante:sant-vicent-centre:universidad-de-alicante",
             "valencia-xativa-alicante:universidad-de-alicante:alicante-terminal",
-            "lav-albacete-alicante:monforte-del-cid-av:alicante-terminal",
-            "enlace-monforte-del-cid:monforte-del-cid-av:bif-vinalopo",
-            "lav-monforte-murcia:bif-vinalopo:elche-av",
-            "lav-monforte-murcia:elche-av:san-isidro-albatera-catral-av",
-            "lav-monforte-murcia:san-isidro-albatera-catral-av:callosa-de-segura-cox",
-            "lav-monforte-murcia:callosa-de-segura-cox:orihuela-miguel-hernandez",
-            "lav-monforte-murcia:orihuela-miguel-hernandez:beniel",
-            "lav-monforte-murcia:beniel:bif-el-regueron",
-            "lav-monforte-murcia:bif-el-regueron:murcia-del-carmen"
+            "alicante-elx-murcia:alicante-terminal:bif-alacant",
+            "alicante-elx-murcia:bif-alacant:sant-gabriel",
+            "alicante-elx-murcia:sant-gabriel:torrellano",
+            "alicante-elx-murcia:torrellano:elx-parc",
+            "alicante-elx-murcia:elx-parc:elx-carrus",
+            "alicante-elx-murcia:elx-carrus:crevillent",
+            "alicante-elx-murcia:crevillent:san-isidro-albatera-catral",
+            "alicante-elx-murcia:san-isidro-albatera-catral:callosa-de-segura",
+            "alicante-elx-murcia:callosa-de-segura:orihuela-miguel-hernandez",
+            "alicante-elx-murcia:orihuela-miguel-hernandez:beniel",
+            "alicante-elx-murcia:beniel:el-regueron",
+            "alicante-elx-murcia:el-regueron:aguja-el-regueron",
+            "lav-monforte-murcia:aguja-el-regueron:murcia-del-carmen"
           ],
           "reverse_node_ids": []
         },
@@ -17381,15 +17810,15 @@
           "from_name": "Madrid-Puerta de Atocha",
           "to_node_id": "murcia-del-carmen",
           "to_name": "Murcia del Carmen",
-          "length_km": 667.8,
-          "time_min": 191,
-          "single_track_km": 143.9,
+          "length_km": 656.9,
+          "time_min": 195,
+          "single_track_km": 201.0,
           "line_ids": [
             "lav-madrid-sevilla",
             "lav-madrid-valencia",
             "valencia-castello-tarragona",
             "valencia-xativa-alicante",
-            "lav-albacete-alicante",
+            "alicante-elx-murcia",
             "lav-monforte-murcia"
           ],
           "legs": [
@@ -17460,26 +17889,26 @@
               "single_track_km": 127.2
             },
             {
-              "line_id": "lav-albacete-alicante",
-              "line_name": "Línea de alta velocidad Albacete – Alicante",
+              "line_id": "alicante-elx-murcia",
+              "line_name": "Línea convencional Alicante – El Reguerón por Elx",
               "from_node_id": "alicante-terminal",
               "from_name": "Alicante/Alacant-Terminal",
-              "to_node_id": "monforte-del-cid-av",
-              "to_name": "Monforte del Cid",
-              "length_km": 21.1,
-              "time_min": 4,
-              "single_track_km": 0.0
+              "to_node_id": "aguja-el-regueron",
+              "to_name": "Aguja de El Reguerón",
+              "length_km": 73.7,
+              "time_min": 28,
+              "single_track_km": 73.7
             },
             {
               "line_id": "lav-monforte-murcia",
               "line_name": "Línea de alta velocidad Monforte del Cid – Murcia",
-              "from_node_id": "monforte-del-cid-av",
-              "from_name": "Monforte del Cid",
+              "from_node_id": "aguja-el-regueron",
+              "from_name": "Aguja de El Reguerón",
               "to_node_id": "murcia-del-carmen",
               "to_name": "Murcia del Carmen",
-              "length_km": 67.3,
-              "time_min": 21,
-              "single_track_km": 16.5
+              "length_km": 3.9,
+              "time_min": 2,
+              "single_track_km": 0.0
             }
           ],
           "via": [
@@ -17492,8 +17921,13 @@
             "Villena",
             "Elda-Petrer",
             "Alicante/Alacant-Terminal",
-            "Elche Alta Velocidad",
-            "Callosa de Segura-Cox",
+            "Sant Gabriel",
+            "Torrellano",
+            "Elx-Parc",
+            "Elx-Carrús",
+            "Crevillent",
+            "San Isidro-Albatera-Catral",
+            "Callosa de Segura",
             "Orihuela-Miguel Hernández",
             "Beniel"
           ],
@@ -17531,14 +17965,18 @@
             "sant-vicent-centre",
             "universidad-de-alicante",
             "alicante-terminal",
-            "monforte-del-cid-av",
-            "bif-vinalopo",
-            "elche-av",
-            "san-isidro-albatera-catral-av",
-            "callosa-de-segura-cox",
+            "bif-alacant",
+            "sant-gabriel",
+            "torrellano",
+            "elx-parc",
+            "elx-carrus",
+            "crevillent",
+            "san-isidro-albatera-catral",
+            "callosa-de-segura",
             "orihuela-miguel-hernandez",
             "beniel",
-            "bif-el-regueron",
+            "el-regueron",
+            "aguja-el-regueron",
             "murcia-del-carmen"
           ],
           "segment_ids": [
@@ -17574,15 +18012,19 @@
             "valencia-xativa-alicante:novelda-aspe:sant-vicent-centre",
             "valencia-xativa-alicante:sant-vicent-centre:universidad-de-alicante",
             "valencia-xativa-alicante:universidad-de-alicante:alicante-terminal",
-            "lav-albacete-alicante:monforte-del-cid-av:alicante-terminal",
-            "enlace-monforte-del-cid:monforte-del-cid-av:bif-vinalopo",
-            "lav-monforte-murcia:bif-vinalopo:elche-av",
-            "lav-monforte-murcia:elche-av:san-isidro-albatera-catral-av",
-            "lav-monforte-murcia:san-isidro-albatera-catral-av:callosa-de-segura-cox",
-            "lav-monforte-murcia:callosa-de-segura-cox:orihuela-miguel-hernandez",
-            "lav-monforte-murcia:orihuela-miguel-hernandez:beniel",
-            "lav-monforte-murcia:beniel:bif-el-regueron",
-            "lav-monforte-murcia:bif-el-regueron:murcia-del-carmen"
+            "alicante-elx-murcia:alicante-terminal:bif-alacant",
+            "alicante-elx-murcia:bif-alacant:sant-gabriel",
+            "alicante-elx-murcia:sant-gabriel:torrellano",
+            "alicante-elx-murcia:torrellano:elx-parc",
+            "alicante-elx-murcia:elx-parc:elx-carrus",
+            "alicante-elx-murcia:elx-carrus:crevillent",
+            "alicante-elx-murcia:crevillent:san-isidro-albatera-catral",
+            "alicante-elx-murcia:san-isidro-albatera-catral:callosa-de-segura",
+            "alicante-elx-murcia:callosa-de-segura:orihuela-miguel-hernandez",
+            "alicante-elx-murcia:orihuela-miguel-hernandez:beniel",
+            "alicante-elx-murcia:beniel:el-regueron",
+            "alicante-elx-murcia:el-regueron:aguja-el-regueron",
+            "lav-monforte-murcia:aguja-el-regueron:murcia-del-carmen"
           ],
           "reverse_node_ids": [
             "valencia-joaquin-sorolla",
@@ -34517,7 +34959,7 @@
             "closed_line_length_km": 470.3
           }
         ],
-        "omitted": 152277
+        "omitted": 101520
       }
     },
     {
@@ -34585,7 +35027,7 @@
             "closed_line_length_km": 440.7
           }
         ],
-        "omitted": 63932
+        "omitted": 47014
       }
     },
     {
@@ -36387,7 +36829,7 @@
             "closed_line_length_km": 64.4
           }
         ],
-        "omitted": 1008181
+        "omitted": 717144
       }
     },
     {
@@ -37776,7 +38218,7 @@
             "closed_line_length_km": 470.3
           }
         ],
-        "omitted": 50762
+        "omitted": 33843
       }
     },
     {
@@ -37977,7 +38419,7 @@
             "closed_line_length_km": 173.7
           }
         ],
-        "omitted": 487771
+        "omitted": 328647
       }
     },
     {
@@ -40323,7 +40765,7 @@
             "closed_line_length_km": 627.0
           }
         ],
-        "omitted": 31860
+        "omitted": 22345
       }
     },
     {
@@ -40373,7 +40815,7 @@
             "closed_line_length_km": 14.3
           }
         ],
-        "omitted": 1035656
+        "omitted": 712254
       }
     }
   ]
