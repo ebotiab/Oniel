@@ -1,0 +1,182 @@
+{
+  "commit": "ac4981c328a13e50bb4be9c257dfab348c7e90b5",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-19T06:18:08+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-19T05:18:37.322Z",
+    "fin": "2026-12-19T05:19:58.420Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 992,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/chinchilla-murcia",
+        "identificador": "esquema",
+        "t": 2527,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/nodo/murcia-del-carmen",
+        "identificador": "nodo-lineas",
+        "t": 2670,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/chinchilla-murcia:bif-chinchilla:fin-catenaria-chinchilla",
+        "identificador": "interrupcion",
+        "t": 2334,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/chinchilla-murcia:agramon:cieza",
+        "identificador": "interrupcion",
+        "t": 2174,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/chinchilla-murcia:murcia-mercancias:murcia-del-carmen",
+        "identificador": "interrupcion",
+        "t": 1283,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/hellin/cieza",
+        "identificador": "recorrido",
+        "t": 2679,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/cieza/hellin",
+        "identificador": "recorrido",
+        "t": 1265,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/madrid-chamartin/murcia-del-carmen",
+        "identificador": "recorrido",
+        "t": 2186,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/murcia-del-carmen/madrid-chamartin",
+        "identificador": "recorrido",
+        "t": 1595,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-21",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "tiles.openfreemap.org net::ERR_ABORTED": 9,
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 5
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 102
+  },
+  "movil": {
+    "inicio": "2026-12-19T05:19:58.539Z",
+    "fin": "2026-12-19T05:21:11.963Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1259,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/chinchilla-murcia",
+        "identificador": "esquema",
+        "t": 2490,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/nodo/murcia-del-carmen",
+        "identificador": "nodo-lineas",
+        "t": 1576,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/chinchilla-murcia:bif-chinchilla:fin-catenaria-chinchilla",
+        "identificador": "interrupcion",
+        "t": 4554,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/chinchilla-murcia:agramon:cieza",
+        "identificador": "interrupcion",
+        "t": 3133,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/chinchilla-murcia:murcia-mercancias:murcia-del-carmen",
+        "identificador": "interrupcion",
+        "t": 4406,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/hellin/cieza",
+        "identificador": "recorrido",
+        "t": 3742,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/cieza/hellin",
+        "identificador": "recorrido",
+        "t": 3129,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/madrid-chamartin/murcia-del-carmen",
+        "identificador": "recorrido",
+        "t": 2755,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/murcia-del-carmen/madrid-chamartin",
+        "identificador": "recorrido",
+        "t": 2819,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-21",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "tiles.openfreemap.org net::ERR_ABORTED": 12,
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 4,
+      "oniel.vercel.app net::ERR_ABORTED": 1
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 99
+  }
+}

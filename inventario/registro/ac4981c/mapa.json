@@ -1,0 +1,32 @@
+{
+  "commit": "ac4981c328a13e50bb4be9c257dfab348c7e90b5",
+  "prueba": "En el visor publicado se tomaron tres muestras seguidas tras abrir el esquema de la 320. El tramo final acaba en Murcia del Carmen en [-1.130589, 37.974506] y llega al km 147,459 en el índice y en la ficha. En cada una se comprobaron al menos 950 píxeles de la tinta oscura de la vía, distribuidos en al menos 12 franjas horizontales y 5 verticales del lienzo. Los tiempos incluyen la carga del mapa base y la captura de la pantalla en la máquina de prueba.",
+  "equipos": [
+    {
+      "vista": "movil",
+      "ruta": "/linea/chinchilla-murcia",
+      "comprobado": "2026-12-19T05:19:04.594Z",
+      "ancho": 413,
+      "alto": 839,
+      "muestras_ms": [
+        21317,
+        22052,
+        23003
+      ],
+      "errores": 0
+    },
+    {
+      "vista": "escritorio",
+      "ruta": "/linea/chinchilla-murcia",
+      "comprobado": "2026-12-19T05:19:23.900Z",
+      "ancho": 1440,
+      "alto": 900,
+      "muestras_ms": [
+        16919,
+        17715,
+        18847
+      ],
+      "errores": 0
+    }
+  ]
+}
