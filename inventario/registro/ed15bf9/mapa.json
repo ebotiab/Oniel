@@ -1,0 +1,32 @@
+{
+  "commit": "ed15bf9d27136ebad333df31d36ed48c03b00c26",
+  "prueba": "En el visor publicado se tomaron tres muestras seguidas tras abrir el esquema de la 336. El tramo final acaba en la aguja de El Reguerón en [-1.088536, 37.976033] y llega al km 73,656 en el índice y en la ficha. En cada una se comprobaron al menos 950 píxeles de la tinta oscura de la vía, distribuidos en al menos 12 franjas horizontales y 5 verticales del lienzo. Los tiempos incluyen la carga del mapa base y la captura de la pantalla en la máquina de prueba.",
+  "equipos": [
+    {
+      "vista": "movil",
+      "ruta": "/linea/alicante-elx-murcia",
+      "comprobado": "2026-12-19T03:49:10.079Z",
+      "ancho": 413,
+      "alto": 839,
+      "muestras_ms": [
+        7454,
+        8088,
+        8740
+      ],
+      "errores": 0
+    },
+    {
+      "vista": "escritorio",
+      "ruta": "/linea/alicante-elx-murcia",
+      "comprobado": "2026-12-19T03:49:28.595Z",
+      "ancho": 1440,
+      "alto": 900,
+      "muestras_ms": [
+        10174,
+        11369,
+        15214
+      ],
+      "errores": 0
+    }
+  ]
+}

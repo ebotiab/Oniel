@@ -393,6 +393,15 @@ def vallecas_junction(entry, previous, start):
 # estación de Reus queda a menos de 40 m del comienzo del tramo de Móra.
 # En Miraflores el final del túnel tampoco acredita el primer tramo hacia Tardienta.
 RAMAS_DE_EMPALME = {
+    # Entre Orihuela y El Reguerón la vía de ancho estándar de la 046
+    # discurre junto a la ibérica de la 336. Solo se comparte la 354.
+    "033360004": "alicante-elx-murcia",
+    "033360010": "alicante-elx-murcia",
+    "033360020": "alicante-elx-murcia",
+    "033360030": "alicante-elx-murcia",
+    "033360040": "alicante-elx-murcia",
+    "033360045": "alicante-elx-murcia",
+    "033360055": "alicante-elx-murcia",
     # Las dos plataformas se aproximan en Toro y Coreses, pero solo comparten
     # la vía mixta entre la aguja de Zamora y Valorio. La ficha de la LAV ya
     # existía en la primera captura y no acredita los demás tramos del regional.

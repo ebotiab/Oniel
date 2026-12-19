@@ -1,8 +1,8 @@
 # Tiempo de las entregas y alcance de la previsión
 
-## Corte del 19 de diciembre de 2026 a las 04:21 en Madrid
+## Corte del 19 de diciembre de 2026 a las 04:50 en Madrid
 
-Para el trabajo identificado, si se pueden agrupar las entregas previstas, la estimación provisional es **de 18 a 52 horas naturales**, aproximadamente del **19 al 21 de diciembre** si se mantiene la actividad seguida y se dispone de las fuentes. La confianza es baja. No hay fecha de cierre nacional. Faltan, entre otros datos, horarios reutilizables para Ouigo desde el 13/12. También siguen abiertos el contraste de los regionales autonómicos, los accesos paralelos, los horarios de frontera y la conciliación de la red métrica.
+Para el trabajo identificado, si se pueden agrupar las entregas previstas, la estimación provisional es **de 17 a 50 horas naturales**, aproximadamente del **19 al 21 de diciembre** si se mantiene la actividad seguida y se dispone de las fuentes. La confianza es baja. No hay fecha de cierre nacional. Faltan, entre otros datos, horarios reutilizables para Ouigo desde el 13/12. También siguen abiertos el contraste de los regionales autonómicos, los accesos paralelos, los horarios de frontera y la conciliación de la red métrica.
 
 ### Muestra
 
@@ -12,20 +12,20 @@ Para el trabajo identificado, si se pueden agrupar las entregas previstas, la es
 
 ### Hipótesis de trabajo
 
-Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se cruzan los [ejes sin correspondencia](revision-81/ejes.tsv) y las [familias de recorridos](preparacion-62/familias.tsv). Se comprueba que cada eje pendiente aparezca una sola vez. La suma incluye el proceso de revisión, asignación, preparación, pruebas, CI, despliegue y verificación. Es un intervalo de planificación. No es un intervalo estadístico ni una fecha de cierre garantizada.
+Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se cruzan los [ejes sin correspondencia](revision-82/ejes.tsv) y las [familias de recorridos](preparacion-63/familias.tsv). Se comprueba que cada eje pendiente aparezca una sola vez. La suma incluye el proceso de revisión, asignación, preparación, pruebas, CI, despliegue y verificación. Es un intervalo de planificación. No es un intervalo estadístico ni una fecha de cierre garantizada.
 
 | Trabajo pendiente | Unidades | Minutos por unidad | Base de cálculo |
 |---|---:|---:|---|
 | Ramales y accesos con hasta tres tramos | 4 | 42–135 | Turno de datos y tiempo desde la primera investigación del doble ramal #395 |
-| Corredores con 4 a 20 tramos | 3 | 55–135 | Intervalo con repetición de CI de #389 y preparación completa de #395 |
+| Corredores con 4 a 20 tramos | 2 | 55–135 | Intervalo con repetición de CI de #389 y preparación completa de #395 |
 | Más de 20 tramos, otros gestores, fronteras, cambios de ancho o geometría pendiente | 0 | 100–270 | Desde #343 hasta dos trabajos con el tiempo total de #395 |
 | Prolongaciones de corredores con parte ya cargada | 1 | 100–270 | Comprobación de enlaces, estaciones y patrones en tramos extensos |
-| Revisiones de lo publicado, por zonas | 5 | 42–132 | Mediana de los 77 últimos intervalos de datos y tiempo de #366 sin solapar |
+| Revisiones de lo publicado, por zonas | 5 | 42–132 | Mediana de los 78 últimos intervalos de datos y tiempo de #366 sin solapar |
 | Calendarios, desvíos y reaperturas | 2 | 42–132 | #348 y #396 |
 | Contraste y carga autonómica adicional | 3 | 100–270 | #367, #375 y #376 |
 | Auditoría final y repetición del contraste | 1 | 73–132 | Prueba del conjunto y comprobación de producción |
 
-En total son 1.100–3.081 minutos. El cálculo anterior descontaba únicamente las pruebas y la espera hasta el despliegue. Ahora se cuentan trabajos completos por familia y se mide la cadencia con preparación simultánea. No se vuelve a descontar el tiempo de CI, las pruebas o el ahorro del exportador. La parte baja exige una preparación adelantada y que los recorridos afines puedan compartir controles. Para los casos complejos sin muestra nueva se mantiene un mínimo de 100 minutos. En el extremo alto se reservan dos ciclos completos y puede ser necesario dividir algún grupo. Si aparecen servicios, discrepancias o accesos nuevos se recalculará su efecto.
+En total son 1.045–2.946 minutos. El cálculo anterior descontaba únicamente las pruebas y la espera hasta el despliegue. Ahora se cuentan trabajos completos por familia y se mide la cadencia con preparación simultánea. No se vuelve a descontar el tiempo de CI, las pruebas o el ahorro del exportador. La parte baja exige una preparación adelantada y que los recorridos afines puedan compartir controles. Para los casos complejos sin muestra nueva se mantiene un mínimo de 100 minutos. En el extremo alto se reservan dos ciclos completos y puede ser necesario dividir algún grupo. Si aparecen servicios, discrepancias o accesos nuevos se recalculará su efecto.
 
 ### Entregas compartidas
 
@@ -548,3 +548,9 @@ Van 108 entregas verificadas. La mediana desde la apertura de la PR es de 26 min
 Desde las 23:16:05 hasta la [verificación en el visor](c5e75cd/visor.json) a las 04:21:23 transcurrieron 305 min 18 s. El turno de datos empezó a las 03:41:26 y duró 39 min 57 s. La [PR #588](https://github.com/ebotiab/Oniel/pull/588) se abrió a las 03:49:21 y se fusionó a las 04:09:36. El [CI](https://github.com/ebotiab/Oniel/actions/runs/50433909523) y la fusión llevaron 20 min 15 s. El despliegue y su verificación ocuparon 11 min 47 s. Se cotejan los accesos por la línea convencional de Alicante.
 
 Van 109 entregas verificadas. La mediana desde la apertura de la PR es de 26 min 48 s en 94 ciclos de servidor. Entre entregas de datos hubo 77 intervalos con una mediana de 41 min 54 s. Quedan 8 ejes sin correspondencia en 7 grupos de trabajo y 1 ampliaciones de ejes con una parte ya contrastada. La línea 352 se separa del acceso a Murcia en El Reguerón. Cinco billetes de Proximidad aprovechan trenes que siguen a València o Barcelona. El enlace por Archena y Cieza se hace por carretera. En El Reguerón confluyen los trenes de Cartagena y los de alta velocidad. Se cuenta una vez cada tren con plazas de Proximidad y se separan los autobuses del enlace con el AVE en Albacete.
+
+### Alicante – Elx – Murcia
+
+Desde las 22:51:09 hasta la [verificación en el visor](ed15bf9/visor.json) a las 04:50:35 transcurrieron 299 min 26 s. El turno de datos empezó a las 04:21:23 y duró 29 min 12 s. La [PR #591](https://github.com/ebotiab/Oniel/pull/591) se abrió a las 04:29:08 y se fusionó a las 04:38:57. El [CI](https://github.com/ebotiab/Oniel/actions/runs/50437844907) y la fusión llevaron 9 min 49 s. El despliegue y su verificación ocuparon 11 min 38 s. Se cotejan las variantes del nuevo horario de Andalucía y el transporte alternativo por Cieza.
+
+Van 110 entregas verificadas. La mediana desde la apertura de la PR es de 26 min 39 s en 95 ciclos de servidor. Entre entregas de datos hubo 78 intervalos con una mediana de 41 min 48 s. Quedan 7 ejes sin correspondencia en 6 grupos de trabajo y 1 ampliaciones de ejes con una parte ya contrastada. La convencional de Alicante enlaza con la 354 en la aguja de El Reguerón. El 14123 llega hasta Murcia y otros cinco trenes sirven también Cartagena el 18 de diciembre. La 336 pasa por Sant Gabriel y Elx-Parc. En Orihuela y Beniel se distinguen los recorridos paralelos de los regionales y los trenes de alta velocidad. En la vía común de Murcia se cuenta una vez cada tren que invierte la marcha.

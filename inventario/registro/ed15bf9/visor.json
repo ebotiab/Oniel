@@ -1,0 +1,122 @@
+{
+  "commit": "ed15bf9d27136ebad333df31d36ed48c03b00c26",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-19T04:48:26+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-19T03:48:58.418Z",
+    "fin": "2026-12-19T03:49:53.702Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1314,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/alicante-elx-murcia",
+        "identificador": "esquema",
+        "t": 1838,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/alicante-elx-murcia:elx-parc:elx-carrus",
+        "identificador": "lista-servicios",
+        "t": 7854,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/lav-monforte-murcia:aguja-el-regueron:murcia-del-carmen",
+        "identificador": "lista-servicios",
+        "t": 6914,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/alicante-elx-murcia:elx-parc:elx-carrus/cierre/2026-12-18/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 7772,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/alicante-elx-murcia:elx-parc:elx-carrus/cierre/2026-12-20/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 6023,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 3,
+      "tiles.openfreemap.org net::ERR_ABORTED": 25
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 27
+  },
+  "movil": {
+    "inicio": "2026-12-19T03:49:54.019Z",
+    "fin": "2026-12-19T03:50:35.137Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1377,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/alicante-elx-murcia",
+        "identificador": "esquema",
+        "t": 2863,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/alicante-elx-murcia:elx-parc:elx-carrus",
+        "identificador": "lista-servicios",
+        "t": 6183,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/lav-monforte-murcia:aguja-el-regueron:murcia-del-carmen",
+        "identificador": "lista-servicios",
+        "t": 4620,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/alicante-elx-murcia:elx-parc:elx-carrus/cierre/2026-12-18/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 5992,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/alicante-elx-murcia:elx-parc:elx-carrus/cierre/2026-12-20/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 6696,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {},
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 31
+  }
+}

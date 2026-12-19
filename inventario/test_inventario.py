@@ -659,6 +659,14 @@ class Infraestructura(unittest.TestCase):
                 sum(s.part.length for s in route), 156101 + 26780 + 50008 + 2200 + 15234
             )
 
+    def test_la_046_no_acredita_la_336_aunque_las_dos_compartan_la_354(self):
+        lav = ["lav-monforte-murcia"]
+        acceso = object()
+        for tramo in ("004", "010", "020", "030", "040", "045", "055"):
+            self.assertIsNone(geometria_de_rama("033360" + tramo, lav, {}, acceso))
+        for tramo in ("133540020", "133540030"):
+            self.assertIs(geometria_de_rama(tramo, lav, {}, acceso), acceso)
+
     def test_la_lav_sola_no_acredita_los_tramos_convencionales_de_toro_y_coreses(self):
         for section in ("068200005", "068200015", "068200025", "068220015", "068220020"):
             self.assertIsNone(geometria_de_rama(section, ["lav-olmedo-ourense"], {}, object()))
