@@ -28,6 +28,8 @@ from guadarrama import anden_valladolid, guadarrama
 from horarios import ROOT, rows
 from leon import VILECHA, junctions
 from lugo import betanzos, coruna, pobra
+from majarabique import AGUJA, CRUCE, EXTREMOS, MAJA
+from majarabique import acceso as acceso_majarabique
 from pertus import perthus
 from portbou import approaches, metres
 from rosales import enlace as enlace_rosales
@@ -246,6 +248,21 @@ class Network:
             self.points["04320"],
         )
         changed = {"120500225": south, "120500235": north}
+        puntos_maja, extremos_maja = acceso_majarabique(
+            checked_path(records, "osm-majarabique", base),
+            {key: project(lines[key]) for key in [*EXTREMOS, "140100180", "044000210"]},
+            TO_GRID,
+        )
+        self.names.update(
+            {
+                MAJA: "Bifurcación de Majarabique",
+                AGUJA: "Aguja de Los Naranjos",
+                CRUCE: "Desvío a San Jerónimo",
+            }
+        )
+        self.points.update(puntos_maja)
+        for key, node in [("140100180", MAJA), ("044000210", AGUJA), ("044420010", CRUCE)]:
+            via[key][node] = self.points[node]
         madrid_valladolid = guadarrama(
             checked_path(records, "ign-080-guadarrama", base),
             project(lines["110800020"]),
@@ -513,6 +530,10 @@ class Network:
             path = changed[key] if key in changed else project(r)
             if p["COD_ESTADO"] != "EX" or a == b or a not in deps or b not in deps:
                 raise ValueError(f"Tramo incoherente {key}")
+            if key in extremos_maja:
+                if (a, b) != EXTREMOS[key]:
+                    raise ValueError("Revisar los límites de la línea en Majarabique")
+                a, b, path = extremos_maja[key]
             if key == "061440010":
                 # La referencia arranca al este de la estación, dentro de
                 # la plataforma que ya se cuenta al llegar por la 130.
@@ -617,6 +638,8 @@ class Network:
             )
             if key in {"061440010", "068040010", "068240004", "087620005"}:
                 section = replace(section, length=section.length - common_metres)
+            if key in extremos_maja:
+                section = replace(section, length=round(path.length))
             if key == "111700010":
                 # Solo la plataforma entre las dos agujas. V68 sigue al este
                 # sobre la 080 y al oeste sobre la 084.

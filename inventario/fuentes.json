@@ -4824,5 +4824,17 @@
     "consulta": "2026-12-19T08:41:53+01:00",
     "sha256": "0d5fb0e03910f4f68aa2d4d37cf231ea65789779ca15b6a9a4d32e8f85e92a71",
     "archivo": "originales/ign-080-valladolid_2026-12-19.gml.gz"
+  },
+  "osm-majarabique": {
+    "autor": "© OpenStreetMap contributors",
+    "licencia": "ODbL 1.0",
+    "condiciones": "https://www.openstreetmap.org/copyright",
+    "ficha": "https://www.openstreetmap.org/way/216210349",
+    "uso": "Separación de la 016 en la aguja 2255625112 de la 010, cambiador 243997912, bifurcación 244072650, incorporación de la 442 a la 400 por la aguja 2665811209 y llegada de la 454 a la 440 por 2665799588. Se descuentan las vías comunes. La geometría por sí sola no acredita el paso de un tren.",
+    "origen": "https://api.openstreetmap.org/api/0.6/map.json?bbox=-5.971,37.438,-5.944,37.474",
+    "consulta": "2026-12-19",
+    "sha256_descarga": "62554731b0a54620e05734b278df69ad480dac6eb7c69d3dedd5d96d2146aefc",
+    "sha256": "62554731b0a54620e05734b278df69ad480dac6eb7c69d3dedd5d96d2146aefc",
+    "archivo": "originales/osm-majarabique_2026-12-19.json.gz"
   }
 }

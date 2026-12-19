@@ -514,3 +514,22 @@ En Valladolid Campo Grande el extremo de la sección 110800080 queda más al nor
 Las entradas `ign-080-guadarrama` e `ign-080-valladolid` de [fuentes.json](fuentes.json) guardan las consultas y las huellas de los originales. Datos de IGR-RT 2026 CC BY 4.0 scne.es. En el [modelo físico IGR-RT 1.9 del IGN, tabla 4.2.2, pág. 93](https://www.ign.es/resources/IGR/Transporte/ModeloF%C3%ADsico_IGR-RT_V1_9_publicado.pdf#page=93) el atributo `RailwayLink.fictitious` representa el tipo de tramo. El valor verdadero corresponde a troncal y el falso a playa de vías. El SHA-256 del documento consultado el 19 de diciembre es `2544970cec60b54d89d60c9500a9db8a6a7861271204daaa38491c05ba24cd51`.
 
 Para repetir el contraste, ejecutar `.venv/bin/python -m unittest test_guadarrama` desde este directorio y repetir el control del inicio y del despliegue. Comparar la fila `080-sur` de ambos ficheros `ejes.tsv` y los patrones de parada en las dos fechas. Los 1.125 m ya estaban representados al inicio.
+
+## El cambio de ancho de Majarabique y el acceso a Los Naranjos (#610)
+
+La V68 de Adif sitúa el punto de origen de la 016 en 37803, antes de que su vía se separe de la 010. La 442 termina en B5101, después de que su vía se haya unido a la 400. La 454 sale del mismo cambiador que la 442. Sumar las longitudes de catálogo de los tres ramales contaría como nuevas partes de las tres vías principales. En [el original de OpenStreetMap](fuentes.json) del 19 de diciembre de 2026 se identifican la aguja 2255625112, el cambiador 243997912, el desvío 244072650 y la aguja 2665811209. Los nodos se proyectan sobre las geometrías de Adif. La referencia de cada brazo recortado es la longitud en ETRS89 / UTM 30N.
+
+| Parte exclusiva | Referencia | Tratamiento |
+|---|---:|---|
+| 016 desde la aguja al cambiador | 679 m | Se retira la zona común con la 010. OSM rotula también este brazo como 442. Adif lo distingue como 016 y es el de ancho estándar. |
+| 442 hasta el desvío a San Jerónimo | 162 m | Se cuenta una vez, aunque también dé acceso a la 454. |
+| 442 desde ese desvío hasta la aguja de Los Naranjos | 849 m | El enlace acaba en la aguja. Los 334 m hasta B5101 ya se miden en la 400. |
+| 454 desde el desvío hacia San Jerónimo | 1.163 m | Se mantiene en estudio. No se asigna a un tren por el solo hecho de que no pare en Santa Justa. |
+
+El enlace aporta 1.690 m a la unión de ambas redes. La alta velocidad comparte ahora también 334 m de la 400 que ya se contabilizaban en Media Distancia. La ficha de la app usa su propia distancia a lo largo de la traza, 1,692 km. La comparación conserva la misma referencia en los dos cortes.
+
+Se han revisado las [posiciones de Renfe](originales/posiciones-majarabique/fuentes.json) disponibles hasta las 12:23 de Madrid del 19 de diciembre. Se conserva la primera respuesta completa para cada posición distinta de cada tren en su día. Son 414 puntos de los días 17 a 19. El [cotejo](registro/majarabique/observaciones.tsv) distingue una vía solo si la distancia es menor de 15 m y la siguiente está más de 8 m más lejos. Quedan 97 puntos sin atribuir. En los [19 pasos observados de ocho números](registro/majarabique/por-tren.tsv) hay al menos una posición en la parte exclusiva de la 442 y en 18 hay alguna sobre la 016. Se incluyen pasos de los directos 02164 y 02175. En la edición vigente también se oferta el 02165 a partir del 24 de diciembre. Su paso por Sevilla se contrasta con las paradas y el cambio de ancho.
+
+El 02384 tiene 35 días de circulación desde el 19 de diciembre. No se le asigna ni el paso por Santa Justa ni la 454. No hay un registro concluyente para reconstruir el tramo desde la bifurcación de Majarabique hasta San Jerónimo. Los dos patrones de Huelva sin parada en Sevilla, uno de ellos histórico, quedan sin itinerario completo en [#311](https://github.com/ebotiab/Oniel/issues/311). Se conservan en Oniel los tramos confirmados de cada lado.
+
+Para repetir la comprobación desde este directorio, ejecutar `.venv/bin/python pasos_majarabique.py`, comparar `salida/majarabique` con `registro/majarabique` y ejecutar `.venv/bin/python -m unittest test_majarabique test_montijo`. El control general contrasta los tramos compartidos y la asignación del enlace por separado de la observación de vehículos.
