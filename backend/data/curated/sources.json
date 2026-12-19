@@ -15142,6 +15142,85 @@
             "1118212026-12-19",
             "1118312026-12-19"
           ]
+        },
+        {
+          "source_id": "transportes-revision-osp-2024",
+          "trip_ids": [
+            "3707112026-12-18",
+            "3707112027-01-01"
+          ],
+          "regional_seat": {
+            "regional_number": "37071",
+            "train_number": "04071",
+            "product": "Intercity",
+            "stops": [
+              "10600",
+              "14100",
+              "15100",
+              "15122",
+              "15211",
+              "15410"
+            ]
+          }
+        },
+        {
+          "source_id": "transportes-revision-osp-2024",
+          "trip_ids": [
+            "3712112026-12-18",
+            "3712112026-12-26",
+            "3712112026-12-31",
+            "3712112027-01-02"
+          ],
+          "regional_seat": {
+            "regional_number": "37121",
+            "train_number": "04121",
+            "product": "AVLO",
+            "stops": [
+              "15100",
+              "15122",
+              "15203",
+              "15211",
+              "15410"
+            ]
+          }
+        },
+        {
+          "source_id": "transportes-revision-osp-2024",
+          "trip_ids": [
+            "3719012026-12-18",
+            "3719012026-12-25",
+            "3719012027-01-01"
+          ],
+          "regional_seat": {
+            "regional_number": "37190",
+            "train_number": "04190",
+            "product": "AVLO",
+            "stops": [
+              "15410",
+              "15211",
+              "15203",
+              "15122",
+              "15100"
+            ]
+          }
+        },
+        {
+          "source_id": "transportes-revision-osp-2024",
+          "trip_ids": [
+            "3732112026-12-25",
+            "3732112027-01-01"
+          ],
+          "regional_seat": {
+            "regional_number": "37321",
+            "train_number": "04221",
+            "product": "Intercity",
+            "stops": [
+              "15100",
+              "15122",
+              "15203",
+              "15211"
+            ]
+          }
         }
       ]
     }
@@ -19415,8 +19494,8 @@
       "url": "https://cdn.transportes.gob.es/portal-web-drupal/ferroviario/memoria_v-04_comun-2024-09-26.pdf",
       "license": "Consulta de hechos. No se reproduce el documento.",
       "retrieved_on": "2026-12-17",
-      "coverage": "Relación Madrid–Soria CR00 y servicios al valle del Jalón ER04 y CR02. Informe del 26 de septiembre de 2024.",
-      "notes": "Las tablas 44 a 46 de las páginas 89 a 91 enumeran las estaciones atendidas antes del plan de transporte. La tabla 253 recoge los servicios de Soria. Los horarios históricos no acreditan circulaciones actuales. La relación ER04 y las matrices de viajeros de las figuras 111 y 112 permiten separar las paradas del tren de las paradas por carretera en el valle del Jalón."
+      "coverage": "Relación Madrid–Soria CR00 y servicios al valle del Jalón ER04 y CR02. Informe del 26 de septiembre de 2024. Plazas regionales en trenes de larga distancia de Valladolid y León a Asturias.",
+      "notes": "Las tablas 44 a 46 de las páginas 89 a 91 enumeran las estaciones atendidas antes del plan de transporte. La tabla 253 recoge los servicios de Soria. Los horarios históricos no acreditan circulaciones actuales. La relación ER04 y las matrices de viajeros de las figuras 111 y 112 permiten separar las paradas del tren de las paradas por carretera en el valle del Jalón. Las páginas 308 y 312 describen la venta de plazas regionales en trenes de larga distancia. Los números y las fechas de diciembre de 2026 y enero de 2027 proceden del horario de Renfe del 19 de diciembre. Se exigen las mismas paradas y horas en todo el recorrido del billete."
     },
     {
       "id": "adif-dependencias-henares",

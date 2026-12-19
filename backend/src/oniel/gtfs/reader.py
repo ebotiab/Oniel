@@ -67,6 +67,8 @@ class GtfsFeed:
     merged_train_numbers: int = 0
     #: Rótulos de routes.txt, incluidas las rutas que no tienen viajes.
     route_products: frozenset[str] = frozenset()
+    #: Billete y día de circulación → viaje del tren en que se vende la plaza.
+    shared_runs: dict[tuple[str, dt.date], str] = field(default_factory=dict)
 
     def daily_numbers(self) -> dict[dt.date, int]:
         """Números distintos por día tras aplicar las excepciones, antes de recortar por línea."""
@@ -251,7 +253,7 @@ def read_feed(
     Con ``stop_id_prefix`` se quita ese prefijo de los ``stop_id`` que lo llevan, y con
     ``stop_id_aliases`` se cambian por el código de Adif los que el fichero trae con otro.
     """
-    from oniel.gtfs.changes import keep_rail
+    from oniel.gtfs.changes import keep_rail, link_seats
     from oniel.gtfs.regional import RegionalFiles, supplement
     from oniel.gtfs.variants import merge_same_day_trips
 
@@ -347,6 +349,7 @@ def read_feed(
             raise ValueError(f"Sin viajes desde {active_from} en {path.name}")
         feed.feed_start = active_from
     feed.merged_train_numbers = merge_same_day_trips(feed)
+    link_seats(feed, trip_changes)
     return feed
 
 

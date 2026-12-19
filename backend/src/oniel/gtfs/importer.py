@@ -387,6 +387,7 @@ async def import_gtfs(
                 "route_overrides": dict(rules),
             }
         _separate_observed_days(plans, feed, variants)
+        _check_shared_runs(plans, feed)
         # Un baipás lleva los trenes que la línea de la que sale ha mandado por él.
         for current in network.lines:
             spec = current.spec
@@ -478,6 +479,22 @@ async def import_gtfs(
         return stats
 
 
+def _check_shared_runs(plans: dict[str, _TripPlan], feed: GtfsFeed) -> None:
+    """El billete no puede perder un tramo al contar solo el tren que lo admite."""
+    for (code, day), vehicle in feed.shared_runs.items():
+        ticket = plans.get(code)
+        if ticket is None:
+            continue
+        train = plans.get(vehicle)
+        if not train or (train.active_dates is not None and day not in train.active_dates):
+            raise ValueError(f"Falta el tren de la oferta regional {code} el {day}")
+        if ticket.active_dates is not None and day not in ticket.active_dates:
+            raise ValueError(f"Comprobar el itinerario de la oferta regional {code} el {day}")
+        route = {(p.segment_id, p.km_increasing) for p in train.passes}
+        if any((p.segment_id, p.km_increasing) not in route for p in ticket.passes):
+            raise ValueError(f"La oferta {code} recorre tramos distintos de su tren el {day}")
+
+
 async def _insert_services(
     conn: asyncpg.Connection,
     plans: Iterable[_TripPlan],
@@ -527,7 +544,14 @@ async def _insert_services(
             )
         )
         service_dates.extend(
-            (dataset_id, trip.trip_id, d, plan.itinerary_line_id, plan.itinerary_sources.get(d))
+            (
+                dataset_id,
+                trip.trip_id,
+                d,
+                plan.itinerary_line_id,
+                plan.itinerary_sources.get(d),
+                feed.shared_runs.get((trip.trip_id, d)),
+            )
             for d in dates
         )
         stops.extend(
@@ -593,6 +617,7 @@ async def _insert_services(
             "service_date",
             "itinerary_line_id",
             "itinerary_source_id",
+            "train_service_id",
         ],
     )
     await conn.copy_records_to_table(

@@ -358,6 +358,8 @@ export interface Itinerary {
 }
 
 export interface ServiceOut {
+  regional_number?: string
+  train_service_id?: string
   itinerary?: Itinerary
   id: string
   operator_id: string
@@ -398,6 +400,9 @@ export interface SegmentServicesOut {
 }
 
 export interface NodeCall {
+  /** Billete regional con permisos propios en otro tren de ese día. */
+  train_service_id?: string
+  physical_number?: string
   itinerary?: Itinerary
   service_id: string
   operator_id?: string

@@ -65,7 +65,8 @@ export function NodeDetail({ notice, node, network, sources, operators, referenc
 
   // El operador de cada tren solo se nombra si aquí paran los de más de uno.
   const severalOperators = new Set(calls?.calls.map((c) => c.operator_id)).size > 1
-  const trains = new Set(calls?.calls.map((c) => c.service_id)).size
+  const trains = new Set(calls?.calls.map((c) => c.train_service_id ?? c.service_id)).size
+  const stops = calls?.calls.filter((c) => !c.train_service_id).length ?? 0
   // Operadores de sus líneas que no publican sus horarios: sus trenes faltan en los destinos.
   const lineOperators = new Set(memberships.flatMap((m) => m.line?.operator_ids ?? []))
   const missing = operators.filter((o) => o.timetable === 'no_publicado' && lineOperators.has(o.id))
@@ -235,7 +236,7 @@ export function NodeDetail({ notice, node, network, sources, operators, referenc
               <span className="datos suave">
                 {' '}
                 · {trains} el {formatDate(calls.date)}
-                {trains < calls.calls.length && ` · ${calls.calls.length} paradas`}
+                {trains < stops && ` · ${stops} paradas`}
               </span>
             )}
           </h3>
@@ -253,6 +254,7 @@ export function NodeDetail({ notice, node, network, sources, operators, referenc
                     <span className="suave">
                       {shortStop(c.origin_name)} → {shortStop(c.destination_name)}
                       {severalOperators ? ` · ${operatorName(c.operator_id)}` : ''}
+                      {c.physical_number && ` · plazas en el tren ${c.physical_number}`}
                       {permisoEnParada(c)}
                       <Itinerario itinerary={c.itinerary} sources={sources} />
                     </span>

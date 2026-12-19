@@ -65,8 +65,8 @@ function paradasDelCorredor(id: string): string[] | null {
 async function trenesPorEstaciones(estaciones: string[], dia?: string) {
   const [primera, ...resto] = await Promise.all(estaciones.map((id) => fetchNodeServices(id, dia)))
   if (!primera || resto.some((e) => e.date !== primera.date)) throw new Error('Los horarios son de días distintos.')
-  const otras = new Set(resto.flatMap((e) => e.calls.map((c) => c.service_id)))
-  const ids = primera.calls.map((c) => c.service_id).filter((id) => resto.length === 0 || otras.has(id))
+  const otras = new Set(resto.flatMap((e) => e.calls.map((c) => c.train_service_id ?? c.service_id)))
+  const ids = primera.calls.map((c) => c.train_service_id ?? c.service_id).filter((id) => resto.length === 0 || otras.has(id))
   return { date: primera.date, ids: new Set(ids) }
 }
 
