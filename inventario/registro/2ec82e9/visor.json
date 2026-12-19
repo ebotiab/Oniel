@@ -1,0 +1,138 @@
+{
+  "commit": "2ec82e9b9b9676357a0eabaf9916295b0c3f7f61",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-19T03:10:00+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-19T02:10:22.495Z",
+    "fin": "2026-12-19T02:11:30.119Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1039,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/linares-baeza-moreda-granada",
+        "identificador": "esquema",
+        "t": 3382,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/linares-baeza-moreda-granada:bif-almeria:iznalloz",
+        "identificador": "lista-servicios",
+        "t": 10580,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/linares-baeza-moreda-granada:iznalloz:granada",
+        "identificador": "lista-servicios",
+        "t": 7643,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/linares-baeza-moreda-granada:iznalloz:granada/cierre/2026-12-18/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 8029,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/linares-baeza-moreda-granada:iznalloz:granada/cierre/2026-12-24/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 3254,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/linares-baeza-moreda-granada:iznalloz:granada/cierre/2027-01-01/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 7277,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "tiles.openfreemap.org net::ERR_ABORTED": 18,
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 2
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 42
+  },
+  "movil": {
+    "inicio": "2026-12-19T02:11:30.212Z",
+    "fin": "2026-12-19T02:12:29.735Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 969,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/linares-baeza-moreda-granada",
+        "identificador": "esquema",
+        "t": 3776,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/linares-baeza-moreda-granada:bif-almeria:iznalloz",
+        "identificador": "lista-servicios",
+        "t": 5312,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/linares-baeza-moreda-granada:iznalloz:granada",
+        "identificador": "lista-servicios",
+        "t": 9447,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/linares-baeza-moreda-granada:iznalloz:granada/cierre/2026-12-18/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 7826,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/linares-baeza-moreda-granada:iznalloz:granada/cierre/2026-12-24/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 5654,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/linares-baeza-moreda-granada:iznalloz:granada/cierre/2027-01-01/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 7012,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "tiles.openfreemap.org net::ERR_ABORTED": 2
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 41
+  }
+}

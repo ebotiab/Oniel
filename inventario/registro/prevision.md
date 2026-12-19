@@ -1,6 +1,6 @@
 # Tiempo de las entregas y alcance de la previsión
 
-## Corte del 19 de diciembre de 2026 a las 02:40 en Madrid
+## Corte del 19 de diciembre de 2026 a las 03:12 en Madrid
 
 Para el trabajo identificado, si se pueden agrupar las entregas previstas, la estimación provisional es **de 20 a 56 horas naturales**, aproximadamente del **19 al 21 de diciembre** si se mantiene la actividad seguida y se dispone de las fuentes. La confianza es baja. No hay fecha de cierre nacional. Faltan, entre otros datos, horarios reutilizables para Ouigo desde el 13/12. También siguen abiertos el contraste de los regionales autonómicos, los accesos paralelos, los horarios de frontera y la conciliación de la red métrica.
 
@@ -12,7 +12,7 @@ Para el trabajo identificado, si se pueden agrupar las entregas previstas, la es
 
 ### Hipótesis de trabajo
 
-Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se cruzan los [ejes sin correspondencia](revision-78/ejes.tsv) y las [familias de recorridos](preparacion-59/familias.tsv). Se comprueba que cada eje pendiente aparezca una sola vez. La suma incluye el proceso de revisión, asignación, preparación, pruebas, CI, despliegue y verificación. Es un intervalo de planificación. No es un intervalo estadístico ni una fecha de cierre garantizada.
+Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se cruzan los [ejes sin correspondencia](revision-79/ejes.tsv) y las [familias de recorridos](preparacion-60/familias.tsv). Se comprueba que cada eje pendiente aparezca una sola vez. La suma incluye el proceso de revisión, asignación, preparación, pruebas, CI, despliegue y verificación. Es un intervalo de planificación. No es un intervalo estadístico ni una fecha de cierre garantizada.
 
 | Trabajo pendiente | Unidades | Minutos por unidad | Base de cálculo |
 |---|---:|---:|---|
@@ -20,7 +20,7 @@ Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se 
 | Corredores con 4 a 20 tramos | 3 | 55–135 | Intervalo con repetición de CI de #389 y preparación completa de #395 |
 | Más de 20 tramos, otros gestores, fronteras, cambios de ancho o geometría pendiente | 0 | 100–270 | Desde #343 hasta dos trabajos con el tiempo total de #395 |
 | Prolongaciones de corredores con parte ya cargada | 2 | 100–270 | Comprobación de enlaces, estaciones y patrones en tramos extensos |
-| Revisiones de lo publicado, por zonas | 5 | 42–132 | Mediana de los 74 últimos intervalos de datos y tiempo de #366 sin solapar |
+| Revisiones de lo publicado, por zonas | 5 | 42–132 | Mediana de los 75 últimos intervalos de datos y tiempo de #366 sin solapar |
 | Calendarios, desvíos y reaperturas | 2 | 42–132 | #348 y #396 |
 | Contraste y carga autonómica adicional | 3 | 100–270 | #367, #375 y #376 |
 | Auditoría final y repetición del contraste | 1 | 73–132 | Prueba del conjunto y comprobación de producción |
@@ -530,3 +530,9 @@ Van 105 entregas verificadas. La mediana desde la apertura de la PR es de 26 min
 Desde las 21:12:20 hasta la [verificación en el visor](191650d/visor.json) a las 02:40:17 transcurrieron 267 min 57 s. El turno de datos empezó a las 01:53:59 y duró 46 min 18 s. La [PR #583](https://github.com/ebotiab/Oniel/pull/583) se abrió a las 02:02:13 y se fusionó a las 02:28:14. El [CI](https://github.com/ebotiab/Oniel/actions/runs/50422405066) y la fusión llevaron 26 min 01 s. El despliegue y su verificación ocuparon 12 min 03 s. En paralelo se preparan el trazado y los puntos de servicio de Moreda a Almería.
 
 Van 106 entregas verificadas. La mediana desde la apertura de la PR es de 26 min 57 s en 91 ciclos de servidor. Entre entregas de datos hubo 74 intervalos con una mediana de 42 min 12 s. Quedan 10 ejes sin correspondencia en 7 grupos de trabajo y 2 ampliaciones de ejes con una parte ya contrastada. La edición incorpora 660 TGV y 2.250 TER del 18 de diciembre al 31 de mayo. Se conservan las anteriores, y el aviso de los días 18 y 20 cita los trenes afectados y las horas de los autobuses. El viernes 18 vuelve a figurar en el horario de Portbou el TER 86960. El domingo 20 la edición oficial deja fuera cinco TER y conserva nueve. Los tres autocares de la K8 quedan fuera del recuento.
+
+### los horarios por Huércal-Viator
+
+Desde las 22:06:08 hasta la [verificación en el visor](2ec82e9/visor.json) a las 03:12:29 transcurrieron 306 min 21 s. El turno de datos empezó a las 02:40:17 y duró 32 min 12 s. La [PR #585](https://github.com/ebotiab/Oniel/pull/585) se abrió a las 02:49:43 y se fusionó a las 03:00:22. El [CI](https://github.com/ebotiab/Oniel/actions/runs/50427738558) y la fusión llevaron 10 min 39 s. El despliegue y su verificación ocuparon 12 min 07 s. Se contrasta el enlace de Moreda y la entrada a Cartagena.
+
+Van 107 entregas verificadas. La mediana desde la apertura de la PR es de 26 min 48 s en 92 ciclos de servidor. Entre entregas de datos hubo 75 intervalos con una mediana de 42 min 11 s. Quedan 10 ejes sin correspondencia en 7 grupos de trabajo y 2 ampliaciones de ejes con una parte ya contrastada. Entre el 15 de diciembre y el 24 de enero Renfe ofrece 406 circulaciones. No se vuelven a contar las 82 ofertas de plazas de los dos trenes de Madrid. En los 40 días que cubre la aplicación se comprueban 396 trenes en ambos sentidos. El tren de Madrid y los regionales de Granada llegan a Huércal-Viator. Los autobuses a Almería y los billetes vendidos con otro número no añaden trenes.
