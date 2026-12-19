@@ -152,9 +152,12 @@ test("dos paradas del mismo tren en L'Aldea figuran con sus horas y cuentan un t
   const numeros = await horarios.locator('strong').allTextContents()
   const n = new Set(numeros).size
   await expect(ficha.getByRole('heading', { name: /Trenes que paran aquí/ })).toContainText(`· ${n} el`)
-  if (cobertura.reference_date === '2026-12-18') {
-    await expect(horarios).toHaveCount(37)
-    expect(n).toBe(34)
+  if (cobertura.reference_date === '2026-12-18' || cobertura.reference_date === '2026-12-21') {
+    // El 01371 para el viernes 18 y no figura el lunes 21.
+    const viernes = cobertura.reference_date === '2026-12-18'
+    await expect(horarios).toHaveCount(viernes ? 37 : 36)
+    expect(n).toBe(viernes ? 34 : 33)
+    await expect(horarios.filter({ hasText: '01371' })).toHaveCount(viernes ? 1 : 0)
     for (const [tren, ida, vuelta] of [['18054', '06:43', '07:19'], ['18055', '21:53', '22:37'], ['18096', '20:26', '21:14']]) {
       const paradas = horarios.filter({ hasText: tren })
       await expect(paradas).toHaveCount(2)

@@ -27,16 +27,18 @@ test('los dos sentidos incluyen el acceso desde Zafra y la entrada a Huelva', as
   }
 })
 
-test('el tren de Jabugo no se prolonga hasta Zafra @api', async ({ page }) => {
+test('el lunes los dos regionales de Jabugo terminan antes de Zafra @api', async ({ page }) => {
   test.skip(Boolean(process.env.ONIEL_E2E_STATIC), 'Se consulta el detalle de los pasos.')
   const lista = page.getByTestId('lista-servicios')
   for (const tramo of [norte, sur]) {
     await page.goto('/tramo/' + tramo)
-    await expect(lista).toContainText('13086')
-    await expect(lista).toContainText('13089')
-    await expect(lista.locator('li')).toHaveCount(tramo === norte ? 2 : 3)
-    if (tramo === norte) await expect(lista).not.toContainText('13084')
-    else await expect(lista).toContainText('13084')
+    await expect(page.getByTestId('detalle-tramo')).toContainText(tramo === norte ? 'Fregenal' : 'Gibraleón')
+    await expect(lista.locator('li')).toHaveCount(tramo === norte ? 0 : 2)
+    if (tramo === sur) {
+      await expect(lista).toContainText('13089')
+      await expect(lista).toContainText('13084')
+      await expect(lista).not.toContainText('13086')
+    }
   }
 })
 

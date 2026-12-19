@@ -45,8 +45,9 @@ test.describe('La línea de alta velocidad Albacete – Alicante', () => {
     await page.goto('/tramo/lav-albacete-alicante:albacete-los-llanos:chinchilla-av')
     const ficha = page.getByTestId('detalle-tramo')
     await expect(ficha).toBeVisible()
-    await expect(page.getByTestId('tramo-operadores')).toHaveText('Renfe Viajeros 34 · Iryo 2')
-    await expect(page.getByTestId('tramo-operadores-no-oficiales')).toContainText('Los trenes de Iryo salen de una compilación no oficial')
+    // El lunes 21 no pasa Iryo por aquí. El contraste con la API conserva los dos del viernes 18.
+    await expect(page.getByTestId('tramo-operadores')).toHaveText('Renfe Viajeros 34')
+    await expect(page.getByTestId('tramo-operadores-no-oficiales')).toHaveCount(0)
     await expect(ficha.getByTestId('horario-parcial')).toContainText('Horario no disponible para Ouigo España')
     await expect(page.getByTestId('tramo-atributo-proteccion_tren')).toHaveText('Sin dato publicado')
     await expect(page.getByTestId('tramo-atributo-bloqueo')).toHaveText('De control automático')
@@ -87,12 +88,12 @@ test('los tramos conservan sus recuentos del 18 de diciembre y los del 15 de ene
     ['baipas-zaragoza:bif-moncasi:bif-canal-imperial', 19, 11, 15, 11],
     ['lav-madrid-barcelona:bif-moncasi:bif-cambiador-zaragoza', 50, 19, 49, 19],
     ['lav-madrid-barcelona:calatayud:cambiador-plasencia-de-jalon', 81, 30, 76, 30],
-    // El fichero del 18 retira catorce circulaciones del 15 de enero
+    // El fichero del 19 deja de ofrecer otros diez trenes el 15 de enero
     // entre Madrid y Andalucía. En ambas fechas se cuentan los AVE 02082 y 02193 una
     // sola vez, aunque se vendan también como enlaces con el autobús a Algeciras.
-    ['lav-madrid-sevilla:adamuz:cordoba', 66, 28, 77, 28],
-    ['lav-madrid-sevilla:bif-yeles:bif-la-sagra', 118, 28, 129, 28],
-    ['lav-madrid-sevilla:cordoba:bif-malaga', 88, 28, 99, 28],
+    ['lav-madrid-sevilla:adamuz:cordoba', 66, 28, 67, 28],
+    ['lav-madrid-sevilla:bif-yeles:bif-la-sagra', 118, 28, 119, 28],
+    ['lav-madrid-sevilla:cordoba:bif-malaga', 88, 28, 89, 28],
   ] as const
   for (const [id, renfeDic, iryoDic, renfeEne, iryoEne] of tramos) {
     for (const [date, renfe, iryo] of [['2026-12-18', renfeDic, iryoDic], ['2027-01-15', renfeEne, iryoEne]] as const) {

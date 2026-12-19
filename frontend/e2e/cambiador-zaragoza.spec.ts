@@ -28,11 +28,13 @@ test('las dos vías del cambiador tienen los mismos pasos sin parada comercial',
   const esquema = page.getByTestId('esquema')
   await expect(esquema).toContainText('Cambiador de Zaragoza-Delicias')
   await expect(esquema).toContainText('Aguja de la CIM de Zaragoza')
+  // El 00562 figura el viernes 18 en la API, pero no el lunes 21 de la instantánea.
+  const esperados = estatico ? lista.filter(n => n !== '00562') : lista
   for (const id of [via060, via290]) {
     await page.goto('/tramo/' + id)
     const servicios = page.getByTestId('lista-servicios')
-    await expect(servicios.locator('li')).toHaveCount(lista.length)
-    for (const n of lista) await expect(servicios).toContainText(n)
+    await expect(servicios.locator('li')).toHaveCount(esperados.length)
+    for (const n of esperados) await expect(servicios).toContainText(n)
   }
   await page.goto('/recorridos/lleida-pirineus/tudela-de-navarra')
   await expect(page.getByTestId('recorrido').first()).toContainText('213,5 km')

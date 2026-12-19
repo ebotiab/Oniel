@@ -74,7 +74,7 @@ test('el comparador mantiene los horarios sin atribuir el acceso de los trenes p
     await expect(fichas.first().getByTestId('recorrido-trenes')).toBeVisible()
     const porDentro = fichas.filter({ hasText: 'Acceso a Barcelona-Sants desde L’Hospitalet' })
     await expect(porDentro).toHaveCount(1)
-    if (cobertura.reference_date === '2026-12-18') {
+    if (cobertura.reference_date === '2026-12-18' || cobertura.reference_date === '2026-12-21') {
       await expect(page.getByTestId('recorridos-resumen')).toContainText('4 trenes directos')
       await expect(page.getByTestId('itinerario-pendiente')).toHaveCount(4)
       await expect(porDentro).toContainText('Ningún tren con paso acreditado')

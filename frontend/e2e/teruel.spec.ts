@@ -26,12 +26,13 @@ test('los regionales de Teruel van por carretera y la salida común de Delicias 
   await expect(page.getByTestId('nota-horario')).toContainText('17 de febrero de 2025')
   await expect(page.getByTestId('lista-servicios').locator('li')).toHaveCount(0)
 
+  // La instantánea es del lunes 21. La consulta en vivo pide el viernes 18.
   await page.goto('/tramo/' + comun)
   await expect(page.getByTestId('interrupcion')).toHaveCount(0)
-  await expect(page.getByTestId('lista-servicios').locator('li')).toHaveCount(24)
+  await expect(page.getByTestId('lista-servicios').locator('li')).toHaveCount(estatico ? 22 : 24)
   await page.goto('/tramo/' + salida)
   const servicios = page.getByTestId('lista-servicios')
-  await expect(servicios.locator('li')).toHaveCount(47)
+  await expect(servicios.locator('li')).toHaveCount(estatico ? 46 : 47)
   for (const numero of numeros) await expect(servicios).not.toContainText(numero)
 })
 

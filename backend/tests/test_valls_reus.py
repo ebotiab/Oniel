@@ -39,14 +39,14 @@ def services() -> dict[dt.date, tuple[FeedSpec, GtfsFeed]]:
             ),
         )
         for s in load_feeds(SOURCES)
-        if s.operator_id == "renfe" and s.retrieved_on <= dt.date(2026, 12, 18)
+        if s.operator_id == "renfe" and s.retrieved_on <= dt.date(2026, 12, 19)
     }
 
 
 def test_las_lanzaderas_estan_en_el_cuadro_regional_con_sus_dias_y_sus_horas(
     services: dict[dt.date, tuple[FeedSpec, GtfsFeed]],
 ) -> None:
-    for first in (16, 17, 18):
+    for first in (16, 17, 18, 19):
         spec, feed = services[dt.date(2026, 12, first)]
         shuttles = [t for t in feed.trips.values() if t.train_number in SHUTTLE]
         assert len(shuttles) == 10
@@ -54,7 +54,7 @@ def test_las_lanzaderas_estan_en_el_cuadro_regional_con_sus_dias_y_sus_horas(
         days = {dt.date(2026, 12, n) for n in range(first, 32) if n != 24}
         if first >= 17:
             days.add(dt.date(2027, 1, 15))
-        if first == 18:
+        if first >= 18:
             days.add(dt.date(2027, 1, 16))
         assert all(feed.service_dates[t.service_id] == days for t in shuttles)
         assert all(t.product == "Regional" for t in shuttles)
@@ -74,9 +74,13 @@ def test_las_lanzaderas_estan_en_el_cuadro_regional_con_sus_dias_y_sus_horas(
             for c in spec.trip_changes
             if c.regional_offer and c.regional_offer.route == "R13"
         )
-        assert offer.file == f"rodalies_2026-12-{first}.zip"
+        # La edición nacional del 19 usa el mismo cuadro regional que el día 18.
+        fuente = 18 if first == 19 else first
+        assert offer.file == f"rodalies_2026-12-{fuente}.zip"
         assert len(offer.trips) == 150
-        assert sum(len(feed.service_dates[t.service_id]) for t in shuttles) == 150
+        assert sum(len(feed.service_dates[t.service_id]) for t in shuttles) == (
+            140 if first == 19 else 150
+        )
         files = RegionalFiles()
         for update, msg in (
             ({}, "repetido"),
@@ -102,6 +106,7 @@ def test_valls_y_reus_desde_el_inicio_del_historico(
         (12, 16): (478, 218, 1675),
         (12, 17): (462, 206, 1573),
         (12, 18): (454, 200, 1522),  # diez lanzaderas más el sábado 16 de enero
+        (12, 19): (436, 194, 1471),
     }
     assert {(d.month, d.day) for d in services} == totals.keys()
     for day, (_, feed) in services.items():

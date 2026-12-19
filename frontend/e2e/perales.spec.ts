@@ -17,7 +17,7 @@ const sentidos = [
   { origen: 'sevilla-santa-justa', destino: 'barcelona-sants', ave: ['03941', '03943'], iryo: ['06013', '06017'], antes: ['06011', '06015', '6415'] },
 ]
 const estatico = Boolean(process.env.ONIEL_E2E_STATIC)
-const referencia = '2026-12-18'
+const referencia = '2026-12-21'
 
 for (const { origen, destino, ave, iryo } of sentidos) {
   test(`De ${origen} a ${destino} dos AVE evitan Atocha y dos Iryo invierten la marcha en ella`, async ({ page }) => {
@@ -73,7 +73,7 @@ test('La API y el cliente respetan por separado los dos accesos de Atocha y el e
 
 test('El paso estimado enlaza las dos líneas sin paradas en las agujas ni duplicados @api', async ({ request }) => {
   test.skip(estatico, 'Contrasta la instantánea de diciembre y las ediciones de enero.')
-  for (const date of ['2026-12-11', '2026-12-13', '2026-12-17', referencia, '2027-01-15']) {
+  for (const date of ['2026-12-11', '2026-12-13', '2026-12-17', '2026-12-18', referencia, '2027-01-15']) {
     const acceso = async (id: string) => {
       const r = await request.get(`/api/segments/${id}/services`, { params: { date } })
       expect(r.ok()).toBeTruthy()
