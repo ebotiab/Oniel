@@ -1,0 +1,32 @@
+{
+  "commit": "151b4397686fd4258c551bcaad9a56731aa0e05b",
+  "prueba": "En el visor publicado se tomaron tres muestras seguidas tras abrir el esquema de Villallana a Ujo por el río Lena. Las fichas separan los 2,801 km del tramo del túnel con 23 vértices de los 3,327 km junto al río con 171 vértices. En cada una se comprobaron al menos 950 píxeles de la tinta oscura de la vía, distribuidos en al menos 12 franjas horizontales y 5 verticales del lienzo. Los tiempos incluyen la carga del mapa base y la captura de la pantalla en la máquina de prueba.",
+  "equipos": [
+    {
+      "vista": "movil",
+      "ruta": "/linea/villallana-ujo",
+      "comprobado": "2026-12-19T09:04:19.622Z",
+      "ancho": 413,
+      "alto": 839,
+      "muestras_ms": [
+        12391,
+        17106,
+        17688
+      ],
+      "errores": 0
+    },
+    {
+      "vista": "escritorio",
+      "ruta": "/linea/villallana-ujo",
+      "comprobado": "2026-12-19T09:04:32.032Z",
+      "ancho": 1440,
+      "alto": 900,
+      "muestras_ms": [
+        10127,
+        10969,
+        12027
+      ],
+      "errores": 0
+    }
+  ]
+}

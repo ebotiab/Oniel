@@ -1,8 +1,8 @@
 # Tiempo de las entregas y alcance de la previsión
 
-## Corte del 19 de diciembre de 2026 a las 09:27 en Madrid
+## Corte del 19 de diciembre de 2026 a las 10:05 en Madrid
 
-Para el trabajo identificado, si se pueden agrupar las entregas previstas, la estimación provisional es **de 14 a 43 horas naturales**, aproximadamente del **19 al 21 de diciembre** si se mantiene la actividad seguida y se dispone de las fuentes. La confianza es baja. No hay fecha de cierre nacional. Faltan, entre otros datos, horarios reutilizables para Ouigo desde el 13/12. También siguen abiertos el contraste de los regionales autonómicos, los accesos paralelos, los horarios de frontera y la conciliación de la red métrica.
+Para el trabajo identificado, si se pueden agrupar las entregas previstas, la estimación provisional es **de 14 a 43 horas naturales**, aproximadamente del **20 al 21 de diciembre** si se mantiene la actividad seguida y se dispone de las fuentes. La confianza es baja. No hay fecha de cierre nacional. Faltan, entre otros datos, horarios reutilizables para Ouigo desde el 13/12. También siguen abiertos el contraste de los regionales autonómicos, los accesos paralelos, los horarios de frontera y la conciliación de la red métrica.
 
 ### Muestra
 
@@ -12,7 +12,7 @@ Para el trabajo identificado, si se pueden agrupar las entregas previstas, la es
 
 ### Hipótesis de trabajo
 
-Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se cruzan los [ejes sin correspondencia](revision-89/ejes.tsv) y las [familias de recorridos](preparacion-70/familias.tsv). Se comprueba que cada eje pendiente aparezca una sola vez. La suma incluye el proceso de revisión, asignación, preparación, pruebas, CI, despliegue y verificación. Es un intervalo de planificación. No es un intervalo estadístico ni una fecha de cierre garantizada.
+Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se cruzan los [ejes sin correspondencia](revision-90/ejes.tsv) y las [familias de recorridos](preparacion-71/familias.tsv). Se comprueba que cada eje pendiente aparezca una sola vez. La suma incluye el proceso de revisión, asignación, preparación, pruebas, CI, despliegue y verificación. Es un intervalo de planificación. No es un intervalo estadístico ni una fecha de cierre garantizada.
 
 | Trabajo pendiente | Unidades | Minutos por unidad | Base de cálculo |
 |---|---:|---:|---|
@@ -20,7 +20,7 @@ Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se 
 | Corredores con 4 a 20 tramos | 1 | 55–135 | Intervalo con repetición de CI de #389 y preparación completa de #395 |
 | Más de 20 tramos, otros gestores, fronteras, cambios de ancho o geometría pendiente | 0 | 100–270 | Desde #343 hasta dos trabajos con el tiempo total de #395 |
 | Prolongaciones de corredores con parte ya cargada | 0 | 100–270 | Comprobación de enlaces, estaciones y patrones en tramos extensos |
-| Revisiones de lo publicado, por zonas | 5 | 41–132 | Mediana de los 85 últimos intervalos de datos y tiempo de #366 sin solapar |
+| Revisiones de lo publicado, por zonas | 5 | 41–132 | Mediana de los 86 últimos intervalos de datos y tiempo de #366 sin solapar |
 | Calendarios, desvíos y reaperturas | 2 | 41–132 | #348 y #396 |
 | Contraste y carga autonómica adicional | 3 | 100–270 | #367, #375 y #376 |
 | Auditoría final y repetición del contraste | 1 | 73–132 | Prueba del conjunto y comprobación de producción |
@@ -596,3 +596,9 @@ Van 116 entregas verificadas. La mediana desde la apertura de la PR es de 26 min
 Desde las 05:23:46 hasta la [verificación en el visor](562c56b/visor.json) a las 09:27:40 transcurrieron 243 min 54 s. El turno de datos empezó a las 08:51:05 y duró 36 min 35 s. La [PR #603](https://github.com/ebotiab/Oniel/pull/603) se abrió a las 09:02:15 y se fusionó a las 09:13:03. El [CI](https://github.com/ebotiab/Oniel/actions/runs/50462953182) y la fusión llevaron 10 min 48 s. El despliegue y su verificación ocuparon 14 min 37 s. Sigue la consulta de los dos trenes del Raiano en #599 y la revisión de las posibles coincidencias de otras regiones.
 
 Van 117 entregas verificadas. La mediana desde la apertura de la PR es de 26 min 38 s en 102 ciclos de servidor. Entre entregas de datos hubo 85 intervalos con una mediana de 41 min 28 s. Quedan 6 ejes sin correspondencia en 5 grupos de trabajo y 0 ampliaciones de ejes con una parte ya contrastada. La oferta regional puede terminar antes que el tren. El 25 de diciembre y el 1 de enero el 37321 permite ir desde Mieres hasta Oviedo y el 04221 continúa hasta Avilés. La variante de Pajares cuenta 394 trenes entre el 19 de diciembre y el 24 de enero. Se conservan las 466 ofertas, incluidas las 72 de Media Distancia, con sus condiciones de subida y bajada.
+
+### los dos pasos entre Villallana y Ujo
+
+Desde las 06:06:46 hasta la [verificación en el visor](151b439/visor.json) a las 10:05:29 transcurrieron 178 min 43 s. El turno de datos empezó a las 09:27:40 y duró 37 min 49 s. La [PR #605](https://github.com/ebotiab/Oniel/pull/605) se abrió a las 09:40:14 y se fusionó a las 09:52:20. El [CI](https://github.com/ebotiab/Oniel/actions/runs/50466454700) y la fusión llevaron 12 min 06 s. El despliegue y su verificación ocuparon 13 min 09 s. Sigue la revisión de las plazas regionales que comparten tren en otros corredores y la del Raiano el 25 de diciembre.
+
+Van 118 entregas verificadas. La mediana desde la apertura de la PR es de 26 min 38 s en 103 ciclos de servidor. Entre entregas de datos hubo 86 intervalos con una mediana de 41 min 20 s. Quedan 6 ejes sin correspondencia en 5 grupos de trabajo y 0 ampliaciones de ejes con una parte ya contrastada. La coincidencia con Adif crece 3,058 km netos en el tramo común de la 130 y la 984. El túnel se mantiene separado en el inventario, con 2,803 km pendientes de confirmar en ambos sentidos. La vía que sigue el río Lena se separa de la del túnel en Villallana. Nueve pasos del 17 y 18 de diciembre quedan asignados a la vía del río. Las observaciones de El Padrún se conservan para los trenes que también pasaron por Olloniego.
