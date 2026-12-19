@@ -92,9 +92,10 @@ def test_el_fichero_de_diciembre_conserva_los_trenes_y_separa_los_autobuses() ->
     # Otras doce variantes son billetes de Proximidad de los trenes de Cádiz.
     # En Algeciras, 24 variantes de los autobuses y seis de los billetes de AVE con enlace.
     # Hay 71 variantes de Valencia a Alcoi con enlace de la C2 y autobús.
+    # En Huércal-Viator, doce variantes son plazas de los trenes de Madrid.
     assert (feed.trips_in_file, len(feed.trips)) == (
         5955,
-        5133 - 4 + 8 + 1 - 59 + 10 - 12 - 30 - 71,
+        5133 - 4 + 8 + 1 - 59 + 10 - 12 - 30 - 71 - 12,
     )
     assert (feed.feed_start, feed.feed_end) == (dt.date(2026, 12, 13), dt.date(2027, 9, 29))
 
@@ -106,6 +107,8 @@ def test_el_fichero_de_diciembre_conserva_los_trenes_y_separa_los_autobuses() ->
         }
 
     today = stops(dt.date(2026, 12, 16))
+    assert {"02087", "02366"} <= set(today)
+    assert {"37087", "37366"}.isdisjoint(today)
     assert today["17041"][0] == "37200" and today["18170"][-1] == "37200"
     assert today["35816"] == ["18000", "37200"] and today["35817"] == ["37200", "18000"]
     assert "35812" not in today and "35801" not in today and "35833" not in today
@@ -409,9 +412,10 @@ def test_parada_adicional_ajustada_al_horario_en_ambos_extremos() -> None:
     # Dieciséis variantes de seis números comparten servicio con los regionales de Cádiz.
     # El plan de Algeciras da 28 variantes de doce números en cada nueva edición.
     # De Valencia a Alcoi se excluyen 79 variantes, 16 números el primer día de cada edición.
+    # En Huércal-Viator se integran diez variantes de dos números.
     [
-        (17, 6015, 5123 - 65 + 10 - 16 - 28 - 79, 1303 - 18 + 10 - 6 - 12 - 16),
-        (18, 5971, 5020 - 16 - 28 - 79, 1317 - 6 - 12 - 16),
+        (17, 6015, 5123 - 65 + 10 - 16 - 28 - 79 - 10, 1303 - 18 + 10 - 6 - 12 - 16 - 2),
+        (18, 5971, 5020 - 16 - 28 - 79 - 10, 1317 - 6 - 12 - 16 - 2),
     ],
 )
 def test_el_relevo_conserva_el_dia_anterior_y_no_duplica_el_regional_de_portbou(
@@ -436,6 +440,8 @@ def test_el_relevo_conserva_el_dia_anterior_y_no_duplica_el_regional_de_portbou(
     assert {"38103", "38015", "38120", "38030", "38031", "38032"}.isdisjoint(en_fecha)
     # El 38003, a pesar de la numeración, sigue siendo un servicio independiente.
     assert "38003" in en_fecha
+    assert {"02087", "02366"} <= set(en_fecha)
+    assert {"37087", "37366"}.isdisjoint(en_fecha)
     assert [c.regional_offer.route for c in spec.trip_changes if c.regional_offer] == ["R13"]
     numbers = {t.train_number for t in feed.trips.values()}
     assert (
