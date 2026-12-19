@@ -234,6 +234,16 @@ def reference_day(ranked: Sequence[dt.date], editions: Sequence[tuple[str, dt.da
     return ranked[0]
 
 
+def _navidad_raiano(dataset: DatasetOut, day: dt.date) -> bool:
+    # El cuadro de la Linha do Leste ofrece cuatro trenes. En el GTFS del 19/12
+    # faltan el 481 y el 482 solo en Navidad. Otra edición requiere su propio cotejo.
+    return (
+        day == dt.date(2026, 12, 25)
+        and dataset.source_id == "cp-raiano"
+        and dataset.sha256 == "ba13af42909adf89f7043842d9b0005edf553b7a1af78e4b7c9af8c3948552f1"
+    )
+
+
 def availability(
     datasets: Sequence[DatasetOut], day: dt.date | None, *, location: str | None = None
 ) -> Availability:
@@ -265,8 +275,10 @@ def availability(
                 break
         else:
             if (
-                location in _ENLACES and _sin_lanzaderas(current.id, current.retrieved_on, day)
-            ) or regionales:
+                (location in _ENLACES and _sin_lanzaderas(current.id, current.retrieved_on, day))
+                or regionales
+                or _navidad_raiano(current, day)
+            ):
                 partial.append(current)
     return Availability(missing, partial)
 

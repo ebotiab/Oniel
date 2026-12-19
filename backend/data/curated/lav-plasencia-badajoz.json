@@ -171,6 +171,7 @@
     "37608": {"node": "montijo-el-molino"},
     "37604": {"node": "guadiana"},
     "37606": {"node": "badajoz"},
+    "94_57604": {"exits": ["badajoz"]},
     "94_57497": {"exits": ["badajoz"]},
     "94_34009": {"exits": ["badajoz"]},
     "35001": {"exits": ["arroyo-de-la-herrera"], "via": [{"line": "enlace-el-chaparral-arroyo-de-la-herrera", "node": "arroyo-de-la-herrera"}, {"line": "madrid-plasencia", "node": "bif-el-chaparral"}]},
