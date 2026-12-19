@@ -1,0 +1,317 @@
+{
+  "line": {
+    "id": "enlace-moreda",
+    "name": "Enlace de Moreda",
+    "short_name": "414",
+    "sort_order": 130,
+    "zone": "andalucia",
+    "mode": "ferrocarril",
+    "infrastructure_manager": "adif",
+    "gauge_mm": 1668,
+    "max_speed_kmh": 90,
+    "tracks": 1,
+    "reference_length_km": 0.7,
+    "status": "disponible",
+    "verification_source_id": "adif-tramos-v68",
+    "description": "Los trenes de Granada a Guadix toman esta curva de 700 metros para pasar de la línea de Granada a la de Almería. Así evitan entrar en Moreda e invertir la marcha en la estación. El extremo de Granada se llama bifurcación Almería y el de Guadix, bifurcación Granada.",
+    "geometry_source": {
+      "source_id": "adif-tramos-v68",
+      "parts": [
+        {
+          "adif_sections": [
+            "044140010"
+          ],
+          "source_id": "adif-tramos-v68",
+          "file": "raw/adif/tramos_2026-12-16.geojson.gz",
+          "trim": false,
+          "from": [
+            -3.3148105,
+            37.4219971
+          ],
+          "to": [
+            -3.3068177,
+            37.4239024
+          ]
+        }
+      ]
+    },
+    "pk_origin_km": 0,
+    "link_of": "moreda-guadix-almeria",
+    "electrification": "Sin electrificar"
+  },
+  "operators": [
+    {
+      "id": "adif",
+      "name": "Adif / Adif Alta Velocidad",
+      "role": "administrador_infraestructura",
+      "source_id": "adif-mapa-red"
+    },
+    {
+      "id": "renfe",
+      "name": "Renfe Viajeros",
+      "role": "operador",
+      "source_id": "renfe-gtfs-av-ld-md"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "bif-almeria",
+      "name": "Bifurcación Almería",
+      "kind": "bifurcacion",
+      "position": {
+        "lon": -3.3146869,
+        "lat": 37.4221026
+      },
+      "shared": true,
+      "anchor_geometry": true,
+      "rank": "secundario"
+    },
+    {
+      "id": "bif-granada",
+      "name": "Bifurcación Granada",
+      "kind": "bifurcacion",
+      "position": {
+        "lon": -3.3068178,
+        "lat": 37.4239024
+      },
+      "shared": true,
+      "anchor_geometry": true,
+      "rank": "secundario"
+    }
+  ],
+  "connections": [],
+  "attribute_sections": [
+    {
+      "attribute": "gauge",
+      "from_node": "bif-almeria",
+      "to_node": "bif-granada",
+      "value": "iberico",
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-18",
+      "note": "Ancho ibérico de 1.668 mm."
+    },
+    {
+      "attribute": "tracks",
+      "from_node": "bif-almeria",
+      "to_node": "bif-granada",
+      "value": 1,
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-18",
+      "note": "Una vía en toda la longitud que figura en la tramificación de Adif."
+    },
+    {
+      "attribute": "proteccion_tren",
+      "from_node": "bif-almeria",
+      "to_node": "bif-granada",
+      "value": "asfa",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-18",
+      "note": "Protección del tren mediante ASFA convencional."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "bif-almeria",
+      "to_node": "bif-granada",
+      "value": "bau",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-18",
+      "note": "Bloqueo automático en vía única."
+    },
+    {
+      "attribute": "mando",
+      "from_node": "bif-almeria",
+      "to_node": "bif-granada",
+      "value": "ctc",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-18",
+      "note": "Control de tráfico centralizado."
+    },
+    {
+      "attribute": "electrification",
+      "from_node": "bif-almeria",
+      "to_node": "bif-granada",
+      "value": "Sin electrificar",
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-18",
+      "note": "Adif registra cero metros electrificados en el tramo 044140010."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "bif-almeria",
+      "to_node": "bif-granada",
+      "value": 90,
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-18",
+      "note": "Máxima indicada en el mapa 3 de Adif para el lado sur del triángulo de Moreda."
+    }
+  ],
+  "corridor_filter": {
+    "description": "Trenes que pasan entre la línea de Granada y la de Guadix sin entrar en la estación de Moreda. Se incluyen tanto los que paran en Iznalloz y Benalúa de Guadix como los que pasan sin parar.",
+    "min_node_stops": 2,
+    "consecutive_stop_ids": [
+      [
+        "05000",
+        "56200"
+      ],
+      [
+        "57003",
+        "56103"
+      ],
+      [
+        "05000",
+        "56103"
+      ],
+      [
+        "57003",
+        "56200"
+      ]
+    ],
+    "exclude_stop_ids": [
+      "56100"
+    ]
+  },
+  "stop_mappings": {
+    "56103": {
+      "exits": [
+        "bif-granada"
+      ],
+      "via": {
+        "line": "moreda-guadix-almeria",
+        "node": "bif-granada"
+      }
+    },
+    "56200": {
+      "exits": [
+        "bif-granada"
+      ],
+      "via": {
+        "line": "moreda-guadix-almeria",
+        "node": "bif-granada"
+      }
+    },
+    "56301": {
+      "exits": [
+        "bif-granada"
+      ],
+      "via": {
+        "line": "moreda-guadix-almeria",
+        "node": "bif-granada"
+      }
+    },
+    "56305": {
+      "exits": [
+        "bif-granada"
+      ],
+      "via": {
+        "line": "moreda-guadix-almeria",
+        "node": "bif-granada"
+      }
+    },
+    "56308": {
+      "exits": [
+        "bif-granada"
+      ],
+      "via": {
+        "line": "moreda-guadix-almeria",
+        "node": "bif-granada"
+      }
+    },
+    "56310": {
+      "exits": [
+        "bif-granada"
+      ],
+      "via": {
+        "line": "moreda-guadix-almeria",
+        "node": "bif-granada"
+      }
+    },
+    "56312": {
+      "exits": [
+        "bif-granada"
+      ],
+      "via": {
+        "line": "moreda-guadix-almeria",
+        "node": "bif-granada"
+      }
+    },
+    "57003": {
+      "exits": [
+        "bif-almeria"
+      ],
+      "via": {
+        "line": "linares-baeza-moreda-granada",
+        "node": "bif-almeria"
+      }
+    },
+    "05000": {
+      "exits": [
+        "bif-almeria"
+      ],
+      "via": {
+        "line": "linares-baeza-moreda-granada",
+        "node": "bif-almeria"
+      }
+    },
+    "02030": {
+      "exits": [
+        "bif-almeria"
+      ],
+      "via": [
+        {
+          "line": "linares-baeza-moreda-granada",
+          "node": "bif-almeria"
+        },
+        {
+          "line": "lav-antequera-granada",
+          "node": "granada"
+        }
+      ]
+    },
+    "50500": {
+      "exits": [
+        "bif-almeria"
+      ],
+      "via": [
+        {
+          "line": "linares-baeza-moreda-granada",
+          "node": "bif-almeria"
+        },
+        {
+          "line": "lav-antequera-granada",
+          "node": "granada"
+        },
+        {
+          "line": "lav-cordoba-malaga",
+          "node": "antequera-santa-ana"
+        },
+        {
+          "line": "lav-madrid-sevilla",
+          "node": "bif-malaga"
+        }
+      ]
+    },
+    "60000": {
+      "exits": [
+        "bif-almeria"
+      ],
+      "via": [
+        {
+          "line": "linares-baeza-moreda-granada",
+          "node": "bif-almeria"
+        },
+        {
+          "line": "lav-antequera-granada",
+          "node": "granada"
+        },
+        {
+          "line": "lav-cordoba-malaga",
+          "node": "antequera-santa-ana"
+        },
+        {
+          "line": "lav-madrid-sevilla",
+          "node": "bif-malaga"
+        }
+      ]
+    }
+  }
+}

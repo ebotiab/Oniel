@@ -1,0 +1,221 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": 20735,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -3.30681773973816,
+          37.4239024378223
+        ]
+      },
+      "properties": {
+        "FID": 20735,
+        "NOMBRE": "BIF. GRANADA",
+        "COD_DEPEND": "B5601",
+        "COD_TRAMO": "044100040",
+        "COD_TIPO_D": "B",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "189094",
+        "CODIGO_POS": "18540",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4141943.1038,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20203,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -3.16314415361932,
+          37.3452958273746
+        ]
+      },
+      "properties": {
+        "FID": 20203,
+        "NOMBRE": "BENALUA DE GUADIX (APD)",
+        "COD_DEPEND": "56103",
+        "COD_TRAMO": "044100050",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "180270",
+        "CODIGO_POS": "18500",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4133190.7569,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20737,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -3.12714354729519,
+          37.3168455430476
+        ]
+      },
+      "properties": {
+        "FID": 20737,
+        "NOMBRE": "GUADIX",
+        "COD_DEPEND": "56200",
+        "COD_TRAMO": "044100050",
+        "COD_TIPO_D": "A",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "180896",
+        "CODIGO_POS": "18500",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4130029.5955,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 18750,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -2.94905017898977,
+          37.2215255757681
+        ]
+      },
+      "properties": {
+        "FID": 18750,
+        "NOMBRE": "HUENEJA-DOLAR",
+        "COD_DEPEND": "56300",
+        "COD_TRAMO": "044100070",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "180975",
+        "CODIGO_POS": "18512",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4119448.5984,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 18565,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -2.83970797739008,
+          37.1846971611417
+        ]
+      },
+      "properties": {
+        "FID": 18565,
+        "NOMBRE": "FIÑANA",
+        "COD_DEPEND": "56301",
+        "COD_TRAMO": "044100080",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "40451",
+        "CODIGO_POS": "4500",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4115373.775,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19878,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -2.59150876294934,
+          37.1088505089467
+        ]
+      },
+      "properties": {
+        "FID": 19878,
+        "NOMBRE": "GERGAL",
+        "COD_DEPEND": "56305",
+        "COD_TRAMO": "044100090",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "40502",
+        "CODIGO_POS": "4550",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4107025.6819,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20084,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -2.48746211105266,
+          36.9515735079445
+        ]
+      },
+      "properties": {
+        "FID": 20084,
+        "NOMBRE": "GADOR",
+        "COD_DEPEND": "56308",
+        "COD_TRAMO": "044100100",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "40470",
+        "CODIGO_POS": "4560",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4089622.9804,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20313,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -2.43620801691804,
+          36.8834893091987
+        ]
+      },
+      "properties": {
+        "FID": 20313,
+        "NOMBRE": "HUERCAL-VIATOR",
+        "COD_DEPEND": "56310",
+        "COD_TRAMO": "044100100",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "40524",
+        "CODIGO_POS": "4230",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4082095.9482,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 18567,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -2.45614762882549,
+          36.8346818887491
+        ]
+      },
+      "properties": {
+        "FID": 18567,
+        "NOMBRE": "ALMERIA",
+        "COD_DEPEND": "56312",
+        "COD_TRAMO": "044100100",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "40139",
+        "CODIGO_POS": "4006",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4076671.3333,
+        "V_DESDE": 1
+      }
+    }
+  ]
+}

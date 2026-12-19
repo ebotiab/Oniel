@@ -1,0 +1,410 @@
+{
+  "line": {
+    "id": "moreda-guadix-almeria",
+    "name": "Línea convencional Moreda – Guadix – Almería",
+    "short_name": "410",
+    "sort_order": 129,
+    "zone": "andalucia",
+    "mode": "ferrocarril",
+    "infrastructure_manager": "adif",
+    "gauge_mm": 1668,
+    "max_speed_kmh": 160,
+    "tracks": 1,
+    "reference_length_km": 124.651,
+    "status": "disponible",
+    "verification_source_id": "adif-tramos-v68",
+    "description": "Al sur de Moreda se incorpora la vía que llega de Granada. Los trenes pasan por Benalúa de Guadix, paran en Guadix y siguen hacia Fiñana. Desde Gérgal bajan hacia el valle del Andarax por Gádor y Huércal-Viator.\n\nDurante las obras de acceso a Almería, los viajeros cambian en Huércal-Viator entre el tren y el autobús. Los servicios de Granada y Madrid utilizan la curva de Moreda. Los viajeros entre Linares-Baeza y Almería hacen el trayecto en autobús.",
+    "geometry_source": {
+      "source_id": "adif-tramos-v68",
+      "parts": [
+        {
+          "adif_sections": [
+            "044100040",
+            "044100050",
+            "044100060",
+            "044100070",
+            "044100080",
+            "044100090",
+            "044100100"
+          ],
+          "source_id": "adif-tramos-v68",
+          "file": "raw/adif/tramos_2026-12-16.geojson.gz",
+          "trim": false,
+          "from": [
+            -3.3107688,
+            37.4311801
+          ],
+          "to": [
+            -2.4560699,
+            36.834527
+          ]
+        }
+      ]
+    },
+    "pk_origin_km": 126.124
+  },
+  "operators": [
+    {
+      "id": "adif",
+      "name": "Adif / Adif Alta Velocidad",
+      "role": "administrador_infraestructura",
+      "source_id": "adif-mapa-red"
+    },
+    {
+      "id": "renfe",
+      "name": "Renfe Viajeros",
+      "role": "operador",
+      "source_id": "renfe-gtfs-av-ld-md"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "moreda",
+      "name": "Moreda",
+      "kind": "estacion",
+      "position": {
+        "lon": -3.3107459,
+        "lat": 37.4311254
+      },
+      "shared": true,
+      "anchor_geometry": true
+    },
+    {
+      "id": "bif-granada",
+      "name": "Bifurcación Granada",
+      "kind": "bifurcacion",
+      "rank": "secundario",
+      "source_id": "adif-dependencias-moreda-almeria",
+      "position": {
+        "lon": -3.3068178,
+        "lat": 37.4239024
+      },
+      "description": "Aquí se unen la vía de la estación de Moreda y la curva que viene de Granada. Hacia Guadix todos los trenes comparten la misma vía.",
+      "details": {
+        "turn_reach_m": 100
+      }
+    },
+    {
+      "id": "benalua-de-guadix",
+      "name": "Benalúa de Guadix",
+      "kind": "estacion",
+      "adif_code": "56103",
+      "source_id": "adif-dependencias-moreda-almeria",
+      "position": {
+        "lon": -3.16314415361932,
+        "lat": 37.3452958273746
+      },
+      "description": "El apeadero queda entre la bifurcación de Granada y la estación de Guadix. Paran los regionales que también sirven Iznalloz."
+    },
+    {
+      "id": "guadix",
+      "name": "Guadix",
+      "kind": "estacion",
+      "adif_code": "56200",
+      "source_id": "adif-dependencias-moreda-almeria",
+      "position": {
+        "lon": -3.12714354729519,
+        "lat": 37.3168455430476
+      },
+      "description": "En Guadix paran los trenes de Madrid y los regionales de Granada. Hacia Almería unos siguen hasta Huércal-Viator sin más paradas y otros paran en Fiñana, Gérgal y Gádor."
+    },
+    {
+      "id": "hueneja-dolar",
+      "name": "Huéneja-Dólar",
+      "kind": "referencia",
+      "rank": "secundario",
+      "source_id": "adif-dependencias-moreda-almeria",
+      "position": {
+        "lon": -2.9489728,
+        "lat": 37.2216362
+      },
+      "description": "Huéneja-Dólar marca el inicio de la catenaria de 3 kV hacia Almería. Los trenes de viajeros pasan por este punto sin parar."
+    },
+    {
+      "id": "finana",
+      "name": "Fiñana",
+      "kind": "estacion",
+      "adif_code": "56301",
+      "source_id": "adif-dependencias-moreda-almeria",
+      "position": {
+        "lon": -2.83970797739008,
+        "lat": 37.1846971611417
+      },
+      "description": "Los regionales que paran en Fiñana dan servicio a la cabecera del valle del Nacimiento."
+    },
+    {
+      "id": "gergal",
+      "name": "Gérgal",
+      "kind": "estacion",
+      "adif_code": "56305",
+      "source_id": "adif-dependencias-moreda-almeria",
+      "position": {
+        "lon": -2.59150876294934,
+        "lat": 37.1088505089467
+      },
+      "description": "Hacia Almería la velocidad máxima de la línea baja de 160 a 100 km/h en el entorno de Gérgal."
+    },
+    {
+      "id": "gador",
+      "name": "Gádor",
+      "kind": "estacion",
+      "adif_code": "56308",
+      "source_id": "adif-dependencias-moreda-almeria",
+      "position": {
+        "lon": -2.48746211105266,
+        "lat": 36.9515735079445
+      },
+      "description": "Gádor es la última parada intermedia de los regionales que llegan a Huércal-Viator desde Guadix."
+    },
+    {
+      "id": "huercal-viator",
+      "name": "Huércal-Viator",
+      "kind": "estacion",
+      "adif_code": "56310",
+      "source_id": "adif-dependencias-moreda-almeria",
+      "position": {
+        "lon": -2.43620801691804,
+        "lat": 36.8834893091987
+      },
+      "description": "Los trenes de Madrid y Granada terminan aquí durante las obras de integración del ferrocarril en Almería. Un autobús de enlace cubre el recorrido entre las dos estaciones."
+    },
+    {
+      "id": "almeria",
+      "name": "Almería",
+      "kind": "estacion",
+      "adif_code": "56312",
+      "source_id": "adif-dependencias-moreda-almeria",
+      "position": {
+        "lon": -2.45614762882549,
+        "lat": 36.8346818887491
+      },
+      "description": "El acceso ferroviario desde Huércal-Viator está interrumpido desde el 5 de marzo de 2024. Renfe cubre el tramo en autobús mientras duran las obras."
+    }
+  ],
+  "connections": [],
+  "attribute_sections": [
+    {
+      "attribute": "gauge",
+      "from_node": "moreda",
+      "to_node": "almeria",
+      "value": "iberico",
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-18",
+      "note": "Ancho ibérico de 1.668 mm."
+    },
+    {
+      "attribute": "tracks",
+      "from_node": "moreda",
+      "to_node": "almeria",
+      "value": 1,
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-18",
+      "note": "Una vía en toda la longitud que figura en la tramificación de Adif."
+    },
+    {
+      "attribute": "proteccion_tren",
+      "from_node": "moreda",
+      "to_node": "almeria",
+      "value": "asfa",
+      "source_id": "transportes-equipamiento-410",
+      "checked_on": "2026-12-18",
+      "note": "Protección del tren mediante ASFA convencional."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "moreda",
+      "to_node": "almeria",
+      "value": "bau",
+      "source_id": "transportes-equipamiento-410",
+      "checked_on": "2026-12-18",
+      "note": "Bloqueo automático en vía única."
+    },
+    {
+      "attribute": "mando",
+      "from_node": "moreda",
+      "to_node": "almeria",
+      "value": "ctc",
+      "source_id": "transportes-equipamiento-410",
+      "checked_on": "2026-12-18",
+      "note": "Control de tráfico centralizado."
+    },
+    {
+      "attribute": "electrification",
+      "from_node": "moreda",
+      "to_node": "hueneja-dolar",
+      "value": "Sin electrificar",
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-18",
+      "note": "La línea carece de catenaria hasta la dependencia 56300."
+    },
+    {
+      "attribute": "electrification",
+      "from_node": "hueneja-dolar",
+      "to_node": "almeria",
+      "value": "3 kV CC",
+      "source_id": "transportes-equipamiento-410",
+      "checked_on": "2026-12-18",
+      "note": "El Ministerio documenta hilo de contacto a 3 kV desde Huéneja-Dólar. Se indica la instalación de la línea, sin atribuir tracción eléctrica a los trenes ni servicio al tramo en obras."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "bif-granada",
+      "to_node": "hueneja-dolar",
+      "value": 140,
+      "source_id": "osm-relation-11348360",
+      "checked_on": "2026-12-18",
+      "note": "Límite de la vía hacia Guadix hasta Huéneja-Dólar. Se contrasta el cambio de la relación 11348360 con el mapa 3 de Adif."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "hueneja-dolar",
+      "to_node": "gergal",
+      "value": 160,
+      "source_id": "osm-relation-11348360",
+      "checked_on": "2026-12-18",
+      "note": "Entre los cambios de velocidad de Huéneja-Dólar y Gérgal, incluidos los pasos por Fiñana."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "gergal",
+      "to_node": "almeria",
+      "value": 100,
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-18",
+      "note": "Máxima de la línea a partir de Gérgal en el mapa 3. La restricción de acceso a Almería se muestra aparte."
+    }
+  ],
+  "corridor_filter": {
+    "description": "Viajes con dos paradas o más entre Moreda y Almería. El tren de Madrid y los regionales de Granada llegan a Guadix por la 414, sin pasar por la estación de Moreda.",
+    "min_node_stops": 2
+  },
+  "stop_mappings": {
+    "56100": {
+      "node": "moreda"
+    },
+    "56103": {
+      "node": "benalua-de-guadix"
+    },
+    "56200": {
+      "node": "guadix"
+    },
+    "56301": {
+      "node": "finana"
+    },
+    "56305": {
+      "node": "gergal"
+    },
+    "56308": {
+      "node": "gador"
+    },
+    "56310": {
+      "node": "huercal-viator"
+    },
+    "56312": {
+      "node": "almeria"
+    },
+    "57003": {
+      "exits": [
+        "bif-granada"
+      ],
+      "via": [
+        {
+          "line": "enlace-moreda",
+          "node": "bif-granada"
+        },
+        {
+          "line": "linares-baeza-moreda-granada",
+          "node": "bif-almeria"
+        }
+      ]
+    },
+    "05000": {
+      "exits": [
+        "bif-granada"
+      ],
+      "via": [
+        {
+          "line": "enlace-moreda",
+          "node": "bif-granada"
+        },
+        {
+          "line": "linares-baeza-moreda-granada",
+          "node": "bif-almeria"
+        }
+      ]
+    },
+    "02030": {
+      "exits": [
+        "bif-granada"
+      ],
+      "via": [
+        {
+          "line": "enlace-moreda",
+          "node": "bif-granada"
+        },
+        {
+          "line": "linares-baeza-moreda-granada",
+          "node": "bif-almeria"
+        },
+        {
+          "line": "lav-antequera-granada",
+          "node": "granada"
+        }
+      ]
+    },
+    "50500": {
+      "exits": [
+        "bif-granada"
+      ],
+      "via": [
+        {
+          "line": "enlace-moreda",
+          "node": "bif-granada"
+        },
+        {
+          "line": "linares-baeza-moreda-granada",
+          "node": "bif-almeria"
+        },
+        {
+          "line": "lav-antequera-granada",
+          "node": "granada"
+        },
+        {
+          "line": "lav-cordoba-malaga",
+          "node": "antequera-santa-ana"
+        },
+        {
+          "line": "lav-madrid-sevilla",
+          "node": "bif-malaga"
+        }
+      ]
+    },
+    "60000": {
+      "exits": [
+        "bif-granada"
+      ],
+      "via": [
+        {
+          "line": "enlace-moreda",
+          "node": "bif-granada"
+        },
+        {
+          "line": "linares-baeza-moreda-granada",
+          "node": "bif-almeria"
+        },
+        {
+          "line": "lav-antequera-granada",
+          "node": "granada"
+        },
+        {
+          "line": "lav-cordoba-malaga",
+          "node": "antequera-santa-ana"
+        },
+        {
+          "line": "lav-madrid-sevilla",
+          "node": "bif-malaga"
+        }
+      ]
+    }
+  }
+}
