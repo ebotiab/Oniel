@@ -37,7 +37,7 @@ test('las dos vías del cambiador tienen los mismos pasos sin parada comercial',
     for (const n of esperados) await expect(servicios).toContainText(n)
   }
   await page.goto('/recorridos/lleida-pirineus/tudela-de-navarra')
-  await expect(page.getByTestId('recorrido').first()).toContainText('213,5 km')
+  await expect(page.getByTestId('recorrido').first()).toContainText('213,6 km')
 })
 
 test('el túnel de Goya no permite pasar directamente al ancho estándar en Delicias', () => {
@@ -82,7 +82,7 @@ test('un corte en cada lado del cambiador quita la ruta de alta velocidad en amb
       expect(json.routes.map(({ interruptions: _avisos, ...route }) => route)).toEqual(local)
       // Si se cierra cualquiera de los dos lados, el desvío por Tardienta
       // cruza el andén convencional de Delicias y el túnel de Portillo.
-      expect(local[0].length_km).toBe(tramo ? 265.7 : 213.5)
+      expect(local[0].length_km).toBe(tramo ? 265.7 : 213.6)
       expect(local[0].node_ids.includes('zaragoza-portillo')).toBe(Boolean(tramo))
       expect(local[0].node_ids.includes(cambio)).toBe(!tramo)
       expect(local[0].node_ids.includes('tardienta')).toBe(Boolean(tramo))

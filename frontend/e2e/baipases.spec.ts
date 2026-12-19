@@ -122,7 +122,7 @@ test.describe('Los baipases de Zaragoza y de Lleida', () => {
     await expect(unico).not.toContainText('Recorre')
     await expect(unico).toContainText('Pasa por Guadalajara-Yebes, Calatayud y Camp de Tarragona.')
     await expect(unico.getByTestId('recorrido-baipases')).toHaveText(
-      'Rodea Zaragoza y Lleida por sus baipases; el tren que para en Zaragoza-Delicias y en Lleida-Pirineus recorre 6,9 km más.',
+      'Rodea Zaragoza y Lleida por sus baipases; el tren que para en Zaragoza-Delicias y en Lleida-Pirineus recorre 7,0 km más.',
     )
     // todos los directos son de este recorrido, paren o no en las dos estaciones
     await expect(unico.getByTestId('recorrido-trenes')).toContainText('34 trenes directos')
@@ -131,9 +131,9 @@ test.describe('Los baipases de Zaragoza y de Lleida', () => {
 
     // a Lleida se llega rodeando Zaragoza y entrando por su ramal
     await page.goto('/recorridos/madrid-puerta-de-atocha/lleida-pirineus')
-    await expect(recorridos.first()).toContainText('441,6 km')
+    await expect(recorridos.first()).toContainText('441,7 km')
     await expect(recorridos.first().getByTestId('recorrido-baipases')).toHaveText(
-      'Rodea Zaragoza por su baipás; el tren que para en Zaragoza-Delicias recorre 4,9 km más.',
+      'Rodea Zaragoza por su baipás; el tren que para en Zaragoza-Delicias recorre 5,0 km más.',
     )
     // y a Zaragoza, por el suyo: ningún baipás que contar
     await page.goto('/recorridos/madrid-puerta-de-atocha/zaragoza-delicias')
@@ -144,11 +144,11 @@ test.describe('Los baipases de Zaragoza y de Lleida', () => {
   test('con el baipás de Zaragoza cerrado, el recorrido entra en la estación', async ({ page }) => {
     await page.goto(`/recorridos/madrid-puerta-de-atocha/barcelona-sants/c~${BAIPAS_ZARAGOZA}`)
     const recorridos = page.getByTestId('recorrido')
-    // el de siempre, cortado, y el más corto que no lo está, por Zaragoza-Delicias, 4,9 km más; detrás van los de otras líneas
+    // el de siempre, cortado, y el más corto que no lo está, por Zaragoza-Delicias, 5,0 km más; detrás van los de otras líneas
     await expect(recorridos.nth(1)).toContainText('El más corto que no está cortado')
     await expect(recorridos.nth(0)).toContainText('620,1 km')
     await expect(recorridos.nth(0).getByTestId('recorrido-corte')).toHaveText('Cerrado en este supuesto entre Bifurcación Moncasi y Bifurcación Canal Imperial.')
-    await expect(recorridos.nth(1)).toContainText('625,0 km')
+    await expect(recorridos.nth(1)).toContainText('625,1 km')
     await expect(recorridos.nth(1)).toContainText('Zaragoza-Delicias')
     await expect(recorridos.nth(1).getByTestId('recorrido-baipases')).toHaveText(
       'Rodea Lleida por su baipás; el tren que para en Lleida-Pirineus recorre 2,0 km más.',
@@ -168,6 +168,6 @@ test.describe('Los baipases de Zaragoza y de Lleida', () => {
     await expect(page.getByTestId('sim-resultado')).toBeVisible()
     const alternativa = page.getByTestId('sim-alternativa')
     await expect(alternativa).toContainText(/[Bb]aipás de Zaragoza/)
-    await expect(alternativa).toContainText('20,7 km frente a 25,6 km')
+    await expect(alternativa).toContainText('20,7 km frente a 25,7 km')
   })
 })

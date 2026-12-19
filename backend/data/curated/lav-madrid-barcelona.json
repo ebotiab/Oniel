@@ -18,9 +18,17 @@
     "geometry_source": {
       "source_id": "osm-relation-11082425",
       "parts": [
-        {"source_id": "osm-relation-11082425", "file": "raw/osm/relation_11082425_lav_madrid_barcelona_frontera_2026-11-12.json", "relation_id": 11082425, "from": [-3.690886, 40.406442], "to": [-0.9113881, 41.6585732]},
-        {"source_id": "osm-relation-11082425", "file": "raw/osm/relation_11082425_lav_madrid_barcelona_frontera_2026-11-12.json", "relation_id": 11082425, "from": [-0.9113881, 41.6585732], "to": [0.6330353, 41.6207307]},
-        {"source_id": "osm-relation-11082425", "file": "raw/osm/relation_11082425_lav_madrid_barcelona_frontera_2026-11-12.json", "relation_id": 11082425, "from": [0.6330353, 41.6207307], "to": [2.1400042, 41.3790068]}
+        {"source_id": "osm-relation-11082425", "file": "raw/osm/relation_11082425_lav_madrid_barcelona_frontera_2026-11-12.json", "relation_id": 11082425, "from": [-3.690886, 40.406442], "to": [-1.0270992, 41.6346471]},
+        {"source_id": "osm-relation-11082425", "file": "raw/osm/relation_11082425_lav_madrid_barcelona_frontera_2026-11-12.json", "relation_id": 11082425, "from": [-1.0270992, 41.6346471], "to": [-0.9113881, 41.6585732]},
+        {"source_id": "osm-relation-11082425", "file": "raw/osm/relation_11082425_lav_madrid_barcelona_frontera_2026-11-12.json", "relation_id": 11082425, "from": [-0.9113881, 41.6585732], "to": [-0.7975476, 41.5731304]},
+        {"source_id": "osm-relation-11082425", "file": "raw/osm/relation_11082425_lav_madrid_barcelona_frontera_2026-11-12.json", "relation_id": 11082425, "from": [-0.7975476, 41.5731304], "to": [0.5471437, 41.6254372]},
+        {"source_id": "osm-relation-11082425", "file": "raw/osm/relation_11082425_lav_madrid_barcelona_frontera_2026-11-12.json", "relation_id": 11082425, "from": [0.5471437, 41.6254372], "to": [0.6330353, 41.6207307]},
+        {"source_id": "osm-relation-11082425", "file": "raw/osm/relation_11082425_lav_madrid_barcelona_frontera_2026-11-12.json", "relation_id": 11082425, "from": [0.6330353, 41.6207307], "to": [0.6936374, 41.5652217]},
+        {"source_id": "osm-relation-11082425", "file": "raw/osm/relation_11082425_lav_madrid_barcelona_frontera_2026-11-12.json", "relation_id": 11082425, "from": [0.6936374, 41.5652217], "to": [1.1931697, 41.3389654]},
+        {"source_id": "adif-tramos-v68", "file": "raw/adif/tramos_2026-12-16.geojson.gz", "adif_sections": ["120500178"], "from": [1.1931697, 41.3389654], "to": [1.1884569, 41.3205835], "trim": true},
+        {"source_id": "osm-relation-11082425", "file": "raw/osm/relation_11082425_lav_madrid_barcelona_frontera_2026-11-12.json", "relation_id": 11082425, "from": [1.1884569, 41.3205835], "to": [1.1858421, 41.3114057]},
+        {"source_id": "adif-tramos-v68", "file": "raw/adif/tramos_2026-12-16.geojson.gz", "adif_sections": ["120500178"], "from": [1.1858421, 41.3114057], "to": [1.1854886, 41.2924155], "trim": true},
+        {"source_id": "osm-relation-11082425", "file": "raw/osm/relation_11082425_lav_madrid_barcelona_frontera_2026-11-12.json", "relation_id": 11082425, "from": [1.1854886, 41.2924155], "to": [2.1400042, 41.3790068]}
       ]
     },
     "verification_source_id": "wikipedia-lav-madrid-barcelona"
@@ -37,7 +45,7 @@
      "description": "Punto donde se une a la línea el enlace que viene de la alta velocidad de Sevilla por Perales del Río. Por él pasan los trenes de Barcelona a Andalucía que no entran en Madrid-Puerta de Atocha."},
     {"id": "guadalajara-yebes", "name": "Guadalajara-Yebes", "kind": "estacion", "adif_code": "04007", "position": {"lon": -3.1264338, "lat": 40.5863681}, "reference_pk_km": 64.4,
      "description": "Primera parada desde Madrid. Está en el término de Yebes, a unos kilómetros de la ciudad de Guadalajara, que tiene su propia estación en la línea convencional."},
-    {"id": "las-inviernas", "name": "Las Inviernas", "kind": "paet", "rank": "secundario", "position": {"km": 115.97}, "reference_pk_km": 115.974,
+    {"id": "las-inviernas", "name": "Las Inviernas", "kind": "paet", "rank": "secundario", "adif_code": "04011", "position": {"lon": -2.70237854074398, "lat": 40.8972567146557}, "source_id": "adif-dependencias-paet-050", "reference_pk_km": 115.974,
      "description": "Puesto de adelantamiento y estacionamiento de trenes (PAET) en la provincia de Guadalajara. No tiene servicio de viajeros: permite que un tren adelante a otro o espere en vía apartada."},
     {"id": "ariza-av", "name": "Ariza AV", "kind": "paet", "adif_code": "04018", "rank": "secundario", "position": {"lon": -2.0713525, "lat": 41.2260993}, "reference_pk_km": 181.667,
      "description": "Puesto de adelantamiento y estacionamiento de trenes (PAET) junto a Ariza (Zaragoza). No tiene servicio de viajeros: permite que un tren adelante a otro o espere en vía apartada."},
@@ -60,7 +68,7 @@
      "description": "Punto, junto a la estación de Zaragoza-Miraflores, donde sale la línea hacia Tardienta y Huesca, preparada para trenes de ancho estándar."},
     {"id": "bif-canal-imperial", "name": "Bifurcación Canal Imperial", "kind": "bifurcacion", "position": {"lon": -0.7975476, "lat": 41.5731304},
      "description": "Aquí vuelven a juntarse el camino que pasa por Zaragoza-Delicias y el baipás de Zaragoza."},
-    {"id": "bujaraloz", "name": "Bujaraloz", "kind": "paet", "rank": "secundario", "position": {"km": 361.0}, "reference_pk_km": 356.452,
+    {"id": "bujaraloz", "name": "Bujaraloz", "kind": "paet", "rank": "secundario", "adif_code": "04048", "position": {"lon": -0.353921439377704, "lat": 41.5331206115063}, "source_id": "adif-dependencias-paet-050", "reference_pk_km": 356.452,
      "description": "Puesto de adelantamiento y estacionamiento de trenes (PAET) en Los Monegros (Zaragoza). No tiene servicio de viajeros: permite que un tren adelante a otro o espere en vía apartada."},
     {"id": "ballobar", "name": "Ballobar", "kind": "paet", "adif_code": "04052", "rank": "secundario", "position": {"lon": 0.1076827, "lat": 41.5722589}, "reference_pk_km": 396.799,
      "description": "Puesto de adelantamiento y estacionamiento de trenes (PAET) en la provincia de Huesca. No tiene servicio de viajeros: permite que un tren adelante a otro o espere en vía apartada."},
@@ -75,9 +83,9 @@
      "description": "Puesto de adelantamiento y estacionamiento de trenes (PAET) en la Conca de Barberà (Tarragona). No tiene servicio de viajeros: permite que un tren adelante a otro o espere en vía apartada."},
     {"id": "camp-de-tarragona", "name": "Camp de Tarragona", "kind": "estacion", "adif_code": "04104", "position": {"lon": 1.2735682, "lat": 41.1921725}, "reference_pk_km": 520.869,
      "description": "Estación de alta velocidad de Tarragona y Reus, a unos kilómetros de las dos ciudades. Junto a ella enlaza la línea con la de Valencia por Castellón, el Corredor Mediterráneo: por ahí siguen los Euromed y otros trenes de Barcelona a Valencia y Alicante."},
-    {"id": "l-arboc", "name": "L'Arboç", "kind": "paet", "rank": "secundario", "position": {"km": 559.0}, "reference_pk_km": 552.679,
+    {"id": "l-arboc", "name": "L'Arboç", "kind": "paet", "rank": "secundario", "adif_code": "04106", "position": {"lon": 1.60501949094912, "lat": 41.2785267659409}, "source_id": "adif-dependencias-paet-050", "reference_pk_km": 552.679,
      "description": "Puesto de adelantamiento y estacionamiento de trenes (PAET) en el Baix Penedès (Tarragona). No tiene servicio de viajeros: permite que un tren adelante a otro o espere en vía apartada."},
-    {"id": "vilafranca-del-penedes", "name": "Vilafranca del Penedès", "kind": "paet", "rank": "secundario", "position": {"km": 572.0}, "reference_pk_km": 565.735,
+    {"id": "vilafranca-del-penedes", "name": "Vilafranca del Penedès", "kind": "paet", "rank": "secundario", "adif_code": "04107", "position": {"lon": 1.71522465788966, "lat": 41.3585134456551}, "source_id": "adif-dependencias-paet-050", "reference_pk_km": 565.735,
      "description": "Puesto de adelantamiento y estacionamiento de trenes (PAET) junto a Vilafranca del Penedès (Barcelona). No tiene servicio de viajeros: permite que un tren adelante a otro o espere en vía apartada."},
     {"id": "barcelona-sants", "name": "Barcelona-Sants", "kind": "estacion", "adif_code": "71801", "position": {"lon": 2.1400042, "lat": 41.3790068}, "reference_pk_km": 621.0,
      "description": "Estación principal de Barcelona. Aquí acaba la línea de Madrid y empieza la de Girona y Figueres, que sale por un túnel bajo la ciudad; de Sants salen también las líneas convencionales y de Rodalies."}

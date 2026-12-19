@@ -505,7 +505,7 @@
           "from_name": "Zaragoza-Delicias",
           "to_node_id": "cordoba",
           "to_name": "Córdoba",
-          "length_km": 905.2,
+          "length_km": 905.4,
           "time_min": 199,
           "single_track_km": 0.0,
           "line_ids": [
@@ -520,7 +520,7 @@
               "from_name": "Zaragoza-Delicias",
               "to_node_id": "lleida-pirineus",
               "to_name": "Lleida-Pirineus",
-              "length_km": 140.1,
+              "length_km": 140.2,
               "time_min": 34,
               "single_track_km": 0.0
             },
@@ -623,8 +623,8 @@
           "from_name": "Zaragoza-Delicias",
           "to_node_id": "cordoba",
           "to_name": "Córdoba",
-          "length_km": 925.4,
-          "time_min": 204,
+          "length_km": 925.6,
+          "time_min": 205,
           "single_track_km": 0.0,
           "line_ids": [
             "lav-madrid-barcelona",
@@ -638,7 +638,7 @@
               "from_name": "Zaragoza-Delicias",
               "to_node_id": "lleida-pirineus",
               "to_name": "Lleida-Pirineus",
-              "length_km": 140.1,
+              "length_km": 140.2,
               "time_min": 34,
               "single_track_km": 0.0
             },
@@ -649,7 +649,7 @@
               "from_name": "Lleida-Pirineus",
               "to_node_id": "madrid-puerta-de-atocha",
               "to_name": "Madrid-Puerta de Atocha",
-              "length_km": 441.6,
+              "length_km": 441.7,
               "time_min": 91,
               "single_track_km": 0.0
             },
@@ -845,8 +845,8 @@
           "from_name": "Córdoba",
           "to_node_id": "zaragoza-delicias",
           "to_name": "Zaragoza-Delicias",
-          "length_km": 925.4,
-          "time_min": 204,
+          "length_km": 925.6,
+          "time_min": 205,
           "single_track_km": 0.0,
           "line_ids": [
             "lav-madrid-sevilla",
@@ -871,7 +871,7 @@
               "from_name": "Madrid-Puerta de Atocha",
               "to_node_id": "lleida-pirineus",
               "to_name": "Lleida-Pirineus",
-              "length_km": 441.6,
+              "length_km": 441.7,
               "time_min": 91,
               "single_track_km": 0.0
             },
@@ -882,7 +882,7 @@
               "from_name": "Lleida-Pirineus",
               "to_node_id": "zaragoza-delicias",
               "to_name": "Zaragoza-Delicias",
-              "length_km": 140.1,
+              "length_km": 140.2,
               "time_min": 34,
               "single_track_km": 0.0
             }
@@ -3700,7 +3700,7 @@
               "from_name": "Madrid-Puerta de Atocha",
               "to_node_id": "camp-de-tarragona",
               "to_name": "Camp de Tarragona",
-              "length_km": 520.3,
+              "length_km": 520.4,
               "time_min": 105,
               "single_track_km": 0.0
             },
@@ -3799,7 +3799,7 @@
           "from_name": "Madrid-Puerta de Atocha",
           "to_node_id": "castello-de-la-plana",
           "to_name": "Castelló de la Plana",
-          "length_km": 753.3,
+          "length_km": 753.4,
           "time_min": 250,
           "single_track_km": 36.5,
           "line_ids": [
@@ -3862,7 +3862,7 @@
               "from_name": "Bifurcación del cambiador de Zaragoza",
               "to_node_id": "camp-de-tarragona",
               "to_name": "Camp de Tarragona",
-              "length_km": 220.2,
+              "length_km": 220.3,
               "time_min": 48,
               "single_track_km": 0.0
             },
@@ -5915,7 +5915,7 @@
               "from_name": "Camp de Tarragona",
               "to_node_id": "madrid-puerta-de-atocha",
               "to_name": "Madrid-Puerta de Atocha",
-              "length_km": 520.3,
+              "length_km": 520.4,
               "time_min": 105,
               "single_track_km": 0.0
             }
@@ -6003,7 +6003,7 @@
           "from_name": "Castelló de la Plana",
           "to_node_id": "madrid-puerta-de-atocha",
           "to_name": "Madrid-Puerta de Atocha",
-          "length_km": 753.3,
+          "length_km": 753.4,
           "time_min": 250,
           "single_track_km": 36.5,
           "line_ids": [
@@ -6033,7 +6033,7 @@
               "from_name": "Camp de Tarragona",
               "to_node_id": "bif-cambiador-zaragoza",
               "to_name": "Bifurcación del cambiador de Zaragoza",
-              "length_km": 220.2,
+              "length_km": 220.3,
               "time_min": 48,
               "single_track_km": 0.0
             },
@@ -9308,7 +9308,7 @@
               "from_name": "Madrid-Puerta de Atocha",
               "to_node_id": "camp-de-tarragona",
               "to_name": "Camp de Tarragona",
-              "length_km": 520.3,
+              "length_km": 520.4,
               "time_min": 105,
               "single_track_km": 0.0
             },
@@ -9421,7 +9421,7 @@
           "from_name": "Madrid-Puerta de Atocha",
           "to_node_id": "barcelona-sants",
           "to_name": "Barcelona-Sants",
-          "length_km": 660.3,
+          "length_km": 660.4,
           "time_min": 214,
           "single_track_km": 36.5,
           "line_ids": [
@@ -9649,7 +9649,7 @@
               "from_name": "Madrid-Puerta de Atocha",
               "to_node_id": "camp-de-tarragona",
               "to_name": "Camp de Tarragona",
-              "length_km": 520.3,
+              "length_km": 520.4,
               "time_min": 105,
               "single_track_km": 0.0
             },
@@ -9782,7 +9782,7 @@
           "from_name": "Madrid-Puerta de Atocha",
           "to_node_id": "barcelona-sants",
           "to_name": "Barcelona-Sants",
-          "length_km": 680.9,
+          "length_km": 681.0,
           "time_min": 166,
           "single_track_km": 58.4,
           "line_ids": [
@@ -9801,7 +9801,7 @@
               "from_name": "Madrid-Puerta de Atocha",
               "to_node_id": "camp-de-tarragona",
               "to_name": "Camp de Tarragona",
-              "length_km": 520.3,
+              "length_km": 520.4,
               "time_min": 105,
               "single_track_km": 0.0
             },
@@ -10309,8 +10309,8 @@
           "from_name": "Madrid-Puerta de Atocha",
           "to_node_id": "barcelona-sants",
           "to_name": "Barcelona-Sants",
-          "length_km": 688.8,
-          "time_min": 242,
+          "length_km": 688.9,
+          "time_min": 243,
           "single_track_km": 38.0,
           "line_ids": [
             "enlace-atocha-chamartin",
@@ -10373,7 +10373,7 @@
               "from_name": "Bifurcación del cambiador de Zaragoza",
               "to_node_id": "camp-de-tarragona",
               "to_name": "Camp de Tarragona",
-              "length_km": 220.2,
+              "length_km": 220.3,
               "time_min": 48,
               "single_track_km": 0.0
             },
@@ -10941,7 +10941,7 @@
               "from_name": "Madrid-Puerta de Atocha",
               "to_node_id": "camp-de-tarragona",
               "to_name": "Camp de Tarragona",
-              "length_km": 520.3,
+              "length_km": 520.4,
               "time_min": 105,
               "single_track_km": 0.0
             },
@@ -11803,7 +11803,7 @@
           "from_name": "Madrid-Puerta de Atocha",
           "to_node_id": "barcelona-sants",
           "to_name": "Barcelona-Sants",
-          "length_km": 704.0,
+          "length_km": 704.1,
           "time_min": null,
           "single_track_km": 38.0,
           "line_ids": [
@@ -11868,7 +11868,7 @@
               "from_name": "Bifurcación del cambiador de Zaragoza",
               "to_node_id": "camp-de-tarragona",
               "to_name": "Camp de Tarragona",
-              "length_km": 220.2,
+              "length_km": 220.3,
               "time_min": 48,
               "single_track_km": 0.0
             },
@@ -12103,7 +12103,7 @@
           "from_name": "Madrid-Puerta de Atocha",
           "to_node_id": "barcelona-sants",
           "to_name": "Barcelona-Sants",
-          "length_km": 625.0,
+          "length_km": 625.1,
           "time_min": 131,
           "single_track_km": 0.0,
           "line_ids": [
@@ -12117,7 +12117,7 @@
               "from_name": "Madrid-Puerta de Atocha",
               "to_node_id": "barcelona-sants",
               "to_name": "Barcelona-Sants",
-              "length_km": 625.0,
+              "length_km": 625.1,
               "time_min": 131,
               "single_track_km": 0.0
             }
@@ -12180,7 +12180,7 @@
           "from_name": "Madrid-Puerta de Atocha",
           "to_node_id": "barcelona-sants",
           "to_name": "Barcelona-Sants",
-          "length_km": 653.5,
+          "length_km": 653.6,
           "time_min": 159,
           "single_track_km": 1.4,
           "line_ids": [
@@ -12196,7 +12196,7 @@
               "from_name": "Madrid-Puerta de Atocha",
               "to_node_id": "camp-de-tarragona",
               "to_name": "Camp de Tarragona",
-              "length_km": 525.3,
+              "length_km": 525.4,
               "time_min": 111,
               "single_track_km": 0.0
             },
@@ -12316,7 +12316,7 @@
           "from_name": "Madrid-Puerta de Atocha",
           "to_node_id": "barcelona-sants",
           "to_name": "Barcelona-Sants",
-          "length_km": 660.3,
+          "length_km": 660.4,
           "time_min": 214,
           "single_track_km": 36.5,
           "line_ids": [
@@ -12527,7 +12527,7 @@
           "from_name": "Madrid-Puerta de Atocha",
           "to_node_id": "barcelona-sants",
           "to_name": "Barcelona-Sants",
-          "length_km": 668.7,
+          "length_km": 668.8,
           "time_min": null,
           "single_track_km": 1.4,
           "line_ids": [
@@ -12544,7 +12544,7 @@
               "from_name": "Madrid-Puerta de Atocha",
               "to_node_id": "camp-de-tarragona",
               "to_name": "Camp de Tarragona",
-              "length_km": 525.3,
+              "length_km": 525.4,
               "time_min": 111,
               "single_track_km": 0.0
             },
@@ -12999,7 +12999,7 @@
           "from_name": "Madrid-Puerta de Atocha",
           "to_node_id": "barcelona-sants",
           "to_name": "Barcelona-Sants",
-          "length_km": 685.9,
+          "length_km": 686.0,
           "time_min": 172,
           "single_track_km": 58.4,
           "line_ids": [
@@ -13018,7 +13018,7 @@
               "from_name": "Madrid-Puerta de Atocha",
               "to_node_id": "camp-de-tarragona",
               "to_name": "Camp de Tarragona",
-              "length_km": 525.3,
+              "length_km": 525.4,
               "time_min": 111,
               "single_track_km": 0.0
             },
@@ -13218,8 +13218,8 @@
           "from_name": "Madrid-Puerta de Atocha",
           "to_node_id": "barcelona-sants",
           "to_name": "Barcelona-Sants",
-          "length_km": 688.8,
-          "time_min": 242,
+          "length_km": 688.9,
+          "time_min": 243,
           "single_track_km": 38.0,
           "line_ids": [
             "enlace-atocha-chamartin",
@@ -13282,7 +13282,7 @@
               "from_name": "Bifurcación del cambiador de Zaragoza",
               "to_node_id": "camp-de-tarragona",
               "to_name": "Camp de Tarragona",
-              "length_km": 220.2,
+              "length_km": 220.3,
               "time_min": 48,
               "single_track_km": 0.0
             },
@@ -14490,7 +14490,7 @@
           "from_name": "Madrid-Puerta de Atocha",
           "to_node_id": "barcelona-sants",
           "to_name": "Barcelona-Sants",
-          "length_km": 701.1,
+          "length_km": 701.2,
           "time_min": null,
           "single_track_km": 58.4,
           "line_ids": [
@@ -14510,7 +14510,7 @@
               "from_name": "Madrid-Puerta de Atocha",
               "to_node_id": "camp-de-tarragona",
               "to_name": "Camp de Tarragona",
-              "length_km": 525.3,
+              "length_km": 525.4,
               "time_min": 111,
               "single_track_km": 0.0
             },
@@ -14719,7 +14719,7 @@
           "from_name": "Madrid-Puerta de Atocha",
           "to_node_id": "barcelona-sants",
           "to_name": "Barcelona-Sants",
-          "length_km": 704.0,
+          "length_km": 704.1,
           "time_min": null,
           "single_track_km": 38.0,
           "line_ids": [
@@ -14784,7 +14784,7 @@
               "from_name": "Bifurcación del cambiador de Zaragoza",
               "to_node_id": "camp-de-tarragona",
               "to_name": "Camp de Tarragona",
-              "length_km": 220.2,
+              "length_km": 220.3,
               "time_min": 48,
               "single_track_km": 0.0
             },
@@ -15019,7 +15019,7 @@
           "from_name": "Lleida-Pirineus",
           "to_node_id": "madrid-puerta-de-atocha",
           "to_name": "Madrid-Puerta de Atocha",
-          "length_km": 441.6,
+          "length_km": 441.7,
           "time_min": 91,
           "single_track_km": 0.0,
           "line_ids": [
@@ -15033,7 +15033,7 @@
               "from_name": "Lleida-Pirineus",
               "to_node_id": "madrid-puerta-de-atocha",
               "to_name": "Madrid-Puerta de Atocha",
-              "length_km": 441.6,
+              "length_km": 441.7,
               "time_min": 91,
               "single_track_km": 0.0
             }
@@ -15078,7 +15078,7 @@
           "from_name": "Lleida-Pirineus",
           "to_node_id": "madrid-puerta-de-atocha",
           "to_name": "Madrid-Puerta de Atocha",
-          "length_km": 481.9,
+          "length_km": 482.0,
           "time_min": 180,
           "single_track_km": 36.5,
           "line_ids": [
@@ -15096,7 +15096,7 @@
               "from_name": "Lleida-Pirineus",
               "to_node_id": "bif-cambiador-zaragoza",
               "to_name": "Bifurcación del cambiador de Zaragoza",
-              "length_km": 141.5,
+              "length_km": 141.6,
               "time_min": 34,
               "single_track_km": 0.0
             },
@@ -16546,7 +16546,7 @@
           "from_name": "Lleida-Pirineus",
           "to_node_id": "madrid-puerta-de-atocha",
           "to_name": "Madrid-Puerta de Atocha",
-          "length_km": 867.1,
+          "length_km": 867.2,
           "time_min": 244,
           "single_track_km": 49.7,
           "line_ids": [
@@ -40940,7 +40940,7 @@
               ],
               "reverse_node_ids": []
             },
-            "closed_line_length_km": 25.6
+            "closed_line_length_km": 25.7
           },
           {
             "route": {
@@ -41312,7 +41312,7 @@
                 "valencia-joaquin-sorolla"
               ]
             },
-            "closed_line_length_km": 515.0
+            "closed_line_length_km": 515.1
           },
           {
             "route": {
@@ -41500,7 +41500,7 @@
                 "valencia-joaquin-sorolla"
               ]
             },
-            "closed_line_length_km": 527.2
+            "closed_line_length_km": 527.4
           },
           {
             "route": {
@@ -41727,7 +41727,7 @@
                 "valencia-joaquin-sorolla"
               ]
             },
-            "closed_line_length_km": 614.7
+            "closed_line_length_km": 614.8
           },
           {
             "route": {
@@ -41942,7 +41942,7 @@
                 "valencia-joaquin-sorolla"
               ]
             },
-            "closed_line_length_km": 627.0
+            "closed_line_length_km": 627.1
           },
           {
             "route": {
@@ -42190,7 +42190,7 @@
                 "valencia-joaquin-sorolla"
               ]
             },
-            "closed_line_length_km": 614.7
+            "closed_line_length_km": 614.8
           },
           {
             "route": {
@@ -42426,7 +42426,7 @@
                 "valencia-joaquin-sorolla"
               ]
             },
-            "closed_line_length_km": 627.0
+            "closed_line_length_km": 627.1
           },
           {
             "route": {
@@ -42632,7 +42632,7 @@
               ],
               "reverse_node_ids": []
             },
-            "closed_line_length_km": 527.2
+            "closed_line_length_km": 527.4
           },
           {
             "route": {
@@ -42942,7 +42942,7 @@
                 "vila-seca"
               ]
             },
-            "closed_line_length_km": 614.7
+            "closed_line_length_km": 614.8
           },
           {
             "route": {
@@ -43240,7 +43240,7 @@
                 "vila-seca"
               ]
             },
-            "closed_line_length_km": 627.0
+            "closed_line_length_km": 627.1
           }
         ],
         "omitted": 78407
@@ -43257,7 +43257,7 @@
               "from_name": "Bifurcación Les Torres de Sanui",
               "to_node_id": "bif-artesa-de-lleida",
               "to_name": "Bifurcación Artesa de Lleida",
-              "length_km": 16.2,
+              "length_km": 16.3,
               "time_min": 6,
               "single_track_km": 0.0,
               "line_ids": [
@@ -43271,7 +43271,7 @@
                   "from_name": "Bifurcación Les Torres de Sanui",
                   "to_node_id": "bif-artesa-de-lleida",
                   "to_name": "Bifurcación Artesa de Lleida",
-                  "length_km": 16.2,
+                  "length_km": 16.3,
                   "time_min": 6,
                   "single_track_km": 0.0
                 }

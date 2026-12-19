@@ -186,7 +186,7 @@ test.describe('La línea de alta velocidad Barcelona – Girona – Figueres', (
     await page.goto('/recorridos/madrid-puerta-de-atocha/girona')
     const recorridos = page.getByTestId('recorrido')
     await expect(recorridos.first()).toBeVisible()
-    await expect(recorridos.first()).toContainText('714,1 km')
+    await expect(recorridos.first()).toContainText('714,2 km')
     await expect(recorridos.first().getByTestId('recorrido-trenes')).toContainText(/\d+ trenes directos en el horario del /)
     await page.goto('/recorridos/barcelona-sants/figueres-vilafant')
     await expect(recorridos.first()).toBeVisible()
