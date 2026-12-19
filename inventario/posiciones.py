@@ -19,6 +19,7 @@ ENLACES = {"08072", "05871", "13202", "13203", "18031"}
 DELICIAS = {"00437", "00438", "00530", "00533", "00562", "00563", "00621", "00622"}
 CANFRANC = {"15645", "15640"}
 PADRUN = {"04060", "04170"}
+VILLALLANA = {"04060", "04080", "04110", "04140", "04170", "04190"}
 LEON = {"00621", "00622", "04088", "04179", "04060", "04161", "12601", "12604", "12613"}
 PISUERGA = {
     "00631",
@@ -68,6 +69,7 @@ def positions(model, base=ROOT):
                 | PISUERGA
                 | LEON
                 | PADRUN
+                | VILLALLANA
             ):
                 continue
             row = (meta["consulta"], stamp.isoformat(), key, code)

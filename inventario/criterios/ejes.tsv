@@ -26,6 +26,7 @@ I001	AV	Límite Adif – frontera del Pertús	04313 I001 LFP-frontera	renfe sncf
 842	AV	Conxo – Río Sar	B0862 842 B0902	renfe
 984	AV+MD	León – variante de Pajares – Uviéu/Oviedo – Gijón	15100 130 B0820 984 15122 130 15410	renfe
 132	AV	El Padrún – Olloniego – El Padrún	padrun-sur 132 padrun-norte	renfe
+130-I	AV+MD	Túnel de Villallana – Ujo	villallana-sur 130-I ujo-sur	renfe
 190	AV	Medina AV – cambiador – Arroyo de la Golosa	08240 190 08241 188 B3200	renfe
 206	MD	Lleida – límite FGC – La Pobla de Segur	78400 206 A7510 RL2 FGC-PS	fgc
 677000	MD	Portbou – frontera de Cervera de la Marenda por vía de ancho estándar	79315 677000 SNCF-portbou	sncf sncf-portbou-voies

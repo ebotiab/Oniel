@@ -54,6 +54,28 @@ def project(feature):
     )
 
 
+def villallana(path):
+    """Tramo de vía I orientado de sur a norte, incluido el túnel."""
+    with gzip.open(path) as f:
+        elements = json.load(f)["elements"]
+    nodes = {n["id"]: TO_GRID(n["lon"], n["lat"]) for n in elements if n["type"] == "node"}
+    ways = {w["id"]: w for w in elements if w["type"] == "way"}
+    if ways[12528314]["tags"].get("tunnel") != "yes":
+        raise ValueError("Revisar el túnel de Villallana")
+    order = []
+    for key in (428597885, 12528312, 12528314, 12528311, 1476111097):
+        ids = ways[key]["nodes"]
+        if not order:
+            order.extend(ids[::-1])
+        elif ids[0] == order[-1]:
+            order.extend(ids[1:])
+        elif ids[-1] == order[-1]:
+            order.extend(ids[-2::-1])
+        else:
+            raise ValueError(f"Se ha abierto la vía en {key}")
+    return LineString([nodes[k] for k in order])
+
+
 def checked_path(records, name, base=ROOT):
     source = records[name]
     path = base / source["archivo"]
@@ -330,6 +352,40 @@ class Network:
                 "I",
                 cola,
                 "E",
+            ),
+            {},
+        )
+
+        # En la 130 Adif dibuja la vía exterior entre Villallana y Ujo.
+        # Se mide la otra solo entre los dos extremos del desdoblamiento.
+        exterior = project(lines["061300170"])
+        tunnel = villallana(checked_path(records, "osm-villallana", base))
+        sur, norte = "villallana-sur", "ujo-sur"
+        for nombre, desc, indice, paso in (
+            (sur, "Villallana", 299, 1),
+            (norte, "Entrada de Ujo", 469, -1),
+        ):
+            punto = Point(exterior.coords[indice])
+            siguiente = Point(exterior.coords[indice + paso])
+            if not punto.distance(tunnel) <= 6 < siguiente.distance(tunnel):
+                raise ValueError(f"Ha cambiado la vía de Villallana en {nombre}")
+            self.names[nombre] = desc
+            self.points[nombre] = punto
+            via["061300170"][nombre] = punto
+        lo, hi = (tunnel.project(self.points[k]) for k in (sur, norte))
+        if not lo < hi:
+            raise ValueError("Se ha invertido la vía de Villallana")
+        arco = substring(tunnel, lo, hi)
+        self.add(
+            Section(
+                "osm-villallana",
+                "130-VILLALLANA-I",
+                "130-I",
+                sur,
+                norte,
+                round(arco.length),
+                "I",
+                arco,
             ),
             {},
         )

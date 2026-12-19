@@ -449,6 +449,62 @@ class Infraestructura(unittest.TestCase):
         cls.axes = corridors(cls.network)
         cls.rules = read_rules()
 
+    def test_villallana_mide_solo_la_parte_separada(self):
+        arc = self.axes["130-I"]
+        self.assertEqual(arc.stations, ("villallana-sur", "ujo-sur"))
+        self.assertEqual(arc.length, 2803)
+        for k in ("130", "984"):
+            self.assertEqual(
+                [s.part.length for s in self.axes[k].steps if s.part.section.key == "061300170"],
+                [3681, 3354, 68],
+            )
+            self.assertNotIn("130-VILLALLANA-I", {s.part.section.key for s in self.axes[k].steps})
+
+    def test_los_nueve_pasos_de_villallana_estan_fuera_del_tunel(self):
+        import gzip
+        import json
+        from collections import defaultdict
+
+        from shapely import Point
+
+        from red import ROOT, TO_GRID, checked_path
+
+        raw = json.loads((ROOT / "fuentes.json").read_text())
+        sections = self.network.sections
+        m = defaultdict(set)
+        for r in positions(self.network):
+            if r[5] != "061300170" or r[7] or r[2][19:21] not in {"17", "18"}:
+                continue
+            with gzip.open(checked_path(raw, r[2])) as f:
+                entity = json.load(f)["entity"]
+            a = next(
+                e["vehicle"]["position"]
+                for e in entity
+                if e.get("vehicle", {}).get("trip", {}).get("tripId") == r[3]
+            )
+            pt = Point(*TO_GRID(a["longitude"], a["latitude"]))
+            pk = sections["061300170"].path.project(pt)
+            if 3680 < pk < 6910 and sections["130-VILLALLANA-I"].path.distance(pt) >= 80:
+                self.assertEqual(r[0][:10], r[1][:10])
+                self.assertLess(r[6], 10)
+                m[r[2][19:21], r[3][:5]].add(pt)
+        # Exigimos varias posiciones diferentes por tren y día. El 04190
+        # figura dos veces en el original con las mismas coordenadas.
+        self.assertEqual(
+            {k: len(v) for k, v in m.items() if len(v) > 1},
+            {
+                ("17", "04060"): 2,
+                ("17", "04170"): 3,
+                ("17", "04190"): 3,
+                ("18", "04060"): 5,
+                ("18", "04080"): 5,
+                ("18", "04110"): 5,
+                ("18", "04140"): 5,
+                ("18", "04170"): 4,
+                ("18", "04190"): 5,
+            },
+        )
+
     def test_el_padrun_no_suma_dos_veces_la_plataforma_comun(self):
         arc = self.axes["132"]
         self.assertEqual(arc.stations, ("padrun-sur", "15207", "padrun-norte"))
