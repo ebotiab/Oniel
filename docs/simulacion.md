@@ -269,7 +269,7 @@ En la 400 hay 38 trenes de Córdoba a Villarrubia, 22 de Villarrubia a Palma del
 
 **Las vías de Ciudad Real.** El 18 de diciembre de 2026, la 520 ofrece una entrada a Mérida desde Puertollano. Entre Aljucén y Mérida, dos de los 22 trenes disponen ahora de otro camino. En el enlace de Aljucén a La Garrovilla lo tienen dos de los 16. Entre la bifurcación Planetario e Illescas lo tienen cuatro de los 32. Entre Atocha y Planetario, de 51 trenes quedan 44 sin desvío. En la 520 tienen otro camino cuatro trenes en todos sus tramos. El número de trenes que se quedan sin él pasa de cero en Puertollano a dos en Castuera y cuatro en Don Benito.
 
-**Recuento del 21 de diciembre de 2026.** El horario disponible aporta 21.981 pasos de tren en una red de 1.276 tramos. Hay otro camino en el mapa para 12.928 pasos y quedan 9.053 sin alternativa. Un tren puede cruzar muchos tramos. Falta el horario de Ouigo. Las comparaciones históricas de abajo conservan sus fechas.
+**Recuento del 21 de diciembre de 2026.** El horario disponible aporta 21.999 pasos de tren en una red de 1.285 tramos. Hay otro camino en el mapa para 12.988 pasos y quedan 9.011 sin alternativa. Un tren puede cruzar muchos tramos. Falta el horario de Ouigo. Las comparaciones históricas de abajo conservan sus fechas.
 
 Un cierre de todo el día en el tramo de ancho estándar de Portbou a la frontera afecta a 14 TER el 17 de diciembre, a 13 el día 18, a 15 el día 19, a 9 el día 20 y a 14 el 15 de enero. Los días 18 y 20 quedan fuera los autocares de la K8. Los regionales de la R11 usan la otra vía y los TGV van por el Pertús.
 
@@ -324,7 +324,8 @@ Un cierre de todo el día en el tramo de ancho estándar de Portbou a la fronter
 | Bifurcación Medina – Ourense (LAV) | 30 hasta la salida de Medina AV, 22 hacia Zamora y dos regionales más en la vía mixta | En el tramo de la aguja a Valorio se cuentan los dos anchos. La vuelta por León y Monforte ofrece otro camino a los trenes de Galicia. |
 | Medina del Campo – Puebla de Sanabria | 2 el 18/12 | Ninguno de los dos regionales puede llegar a Puebla por otra vía. El cierre de la sección que comparten con la 982 se aplica a ambas líneas. |
 | Bifurcación Venta de Baños – Burgos-Rosa Manzano (cuatro tramos) | 18 a 20 | Todos cuentan con otro camino el 18/12. |
-| León – Gijón-Sanz Crespo (línea de León a Oviedo y Gijón, la línea entera, once tramos) | 14 a 16 | Ninguno. Es la única línea cargada al norte de León: la vía antigua del puerto de Pajares existe, pero no está cargada |
+| León – Gijón-Sanz Crespo (once tramos) | 14 a 16 | En los tres tramos de la variante, los 14 trenes tienen otro camino por Busdongo. Los otros ocho tramos son comunes o quedan después del desvío a Avilés. |
+| Rampa de Pajares por Busdongo (nueve tramos, 13/11/2026) | 2 | Los dos regionales tienen otro camino por la variante. Se perdería el paso por las ocho estaciones del puerto. |
 | Palencia – Santander (línea de Palencia a Santander, la línea entera, veintiún tramos) | 13 | Ninguno. A Santander solo llega esta línea (trenes del 20 de noviembre de 2026) |
 | Zaragoza-Delicias – Logroño (diecinueve tramos) | 14 a 43 | Hay seis trenes con alternativa desde Delicias hasta la aguja de la CIM, ocho desde allí hasta Castejón y cuatro al oeste de Castejón. |
 | Castejón de Ebro – Pamplona (línea de Castejón a Pamplona, la línea entera, cinco tramos) | 28 | Trece ofertas tienen otro camino tras cargar Pamplona–Altsasu el 11/12. Quedan quince sin alternativa. |

@@ -515,6 +515,7 @@ def test_snapshot_alternatives_add_up_with_the_counts_of_each_line(
         "murcia-cartagena",
         "alicante-elx-murcia",
         "chinchilla-murcia",
+        "rampa-pajares",
     ]
     coverage = _read("coverage.json")
     assert str(exported.date) == coverage["reference_date"]
@@ -677,7 +678,8 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
         if s.segment_id.startswith("murcia-cartagena:")
     ] == [(20, 20)] * 4
     # La entrada occidental desde Cieza permite rodear el último tramo de la 354.
-    assert (len(none), len(without)) == (346, 793)
+    # Los tres tramos de la variante de Pajares tienen otro camino por Busdongo.
+    assert (len(none), len(without)) == (343, 790)
     cieza = [s for s in exported.segments if s.segment_id.startswith("chinchilla-murcia:")]
     assert [(s.trains, s.without_alternative) for s in cieza] == [(0, 0)] * 8
     assert [
@@ -917,11 +919,15 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     )
     for tramo in ("logrono:haro", "haro:aguja-haro-miranda"):
         assert _of(exported.segments, f"logrono-miranda:{tramo}").with_alternative == 4
-    # la de León a Gijón, entera: 16 trenes donde van también los regionales y 14 en la variante
-    # y de Villabona de Asturias a Gijón
-    gijon = {k: n for k, n in none.items() if k.startswith(f"{LEON_GIJON}:")}
-    assert len(gijon) == 11 and sorted(set(gijon.values())) == [14, 16]
-    assert gijon[f"{LEON_GIJON}:la-robla-av:campomanes-av"] == 14
+    # Los regionales y los trenes de la variante se separan antes de La Robla
+    # y vuelven a compartir la vía en Pola de Lena.
+    gijon = [s for s in exported.segments if s.segment_id.startswith(f"{LEON_GIJON}:")]
+    assert [(s.trains, s.without_alternative) for s in gijon] == (
+        [(16, 16)] + [(14, 0)] * 3 + [(16, 16)] * 5 + [(14, 14)] * 2
+    )
+    assert _of(gijon, f"{LEON_GIJON}:la-robla-av:campomanes-av").with_alternative == 14
+    rampa = [s for s in exported.segments if s.segment_id.startswith("rampa-pajares:")]
+    assert [(s.trains, s.without_alternative) for s in rampa] == [(2, 0)] * 9
     # La 800 y la 810 cierran el recorrido por el norte entre Castilla y Galicia.
     ourense = [s for s in exported.segments if s.segment_id.startswith(f"{LAV_OURENSE}:")]
     assert [(s.trains, s.without_alternative) for s in ourense] == [(30, 0), (22, 0), (24, 2)] + [
@@ -978,6 +984,7 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
         "murcia-cartagena:",
         "alicante-elx-murcia:",
         "chinchilla-murcia:",
+        "rampa-pajares:",
         f"{LAV_OURENSE}:",
         f"{LAV_BURGOS}:",
         f"{LEON_GIJON}:",
