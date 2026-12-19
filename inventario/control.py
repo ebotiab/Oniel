@@ -11,6 +11,7 @@ from pathlib import Path
 
 import pasillo
 from accesos import REFERENCES, verify_pair
+from agujas import sin_repetir_050
 from catalogo import compare_catalogue
 from cotejo import (
     continuity,
@@ -464,7 +465,10 @@ def measure(axes, compared, seen, ambiguous, suspended=None, one_way=frozenset()
     for series in (lengths, checked):
         series["total"] = series["AV"] + series["MD"]
     return {
-        k: dict(metros_contrastados=total(checked[k]), metros_de_ejes_en_estudio=total(lengths[k]))
+        k: dict(
+            metros_contrastados=total(sin_repetir_050(checked[k])),
+            metros_de_ejes_en_estudio=total(sin_repetir_050(lengths[k])),
+        )
         for k in CATEGORIES
     }
 

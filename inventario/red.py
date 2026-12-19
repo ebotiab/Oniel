@@ -22,6 +22,7 @@ from shapely import LineString, Point
 from shapely.ops import substring
 
 from accesos import andenes_malaga, cadiz_stop, city_stop, enlace_los_prados, salida_ciudad_real
+from agujas import accesos_050, verificar_agujas
 from atlantico import redondela
 from atocha import accesos, sierra
 from cerrato import BURGOS, RAMAL, SOTO, approach
@@ -274,6 +275,8 @@ class Network:
             accesos(lambda k: checked_path(records, k, base), lambda k: project(lines[k]))
         )
         sierra(checked_path(records, "ign-010-sierra-cordoba", base), project(lines["140100130"]))
+        verificar_agujas(lambda k: checked_path(records, k, base), lambda k: project(lines[k]))
+        accesos_050(lambda k: checked_path(records, k, base), lambda k: project(lines[k]))
         control_ign["022000140"] = torralba(
             checked_path(records, "ign-200-torralba", base), project(lines["022000140"])
         )

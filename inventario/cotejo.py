@@ -18,6 +18,7 @@ import shapely
 from shapely import LineString, Point, STRtree
 from shapely.ops import substring
 
+from agujas import EXTREMOS, comunes_publicados
 from atocha import ESTE, SUR
 from ejes import read_table
 from guadarrama import LLEGADA, SALIDA, TUNEL, continuacion
@@ -139,9 +140,12 @@ def continuity(data):
 class LineGeometry:
     """Índice espacial de piezas cortas del trazado completo, sin simplificar."""
 
-    def __init__(self, data, only=None, continuation=None):
+    def __init__(self, data, only=None, continuation=None, comunes=()):
         lines = []
         keys = []
+        for key, part in comunes:
+            lines.append(part)
+            keys.append(key)
         if continuation is not None:
             key, part = continuation
             lines.append(part)
@@ -502,6 +506,18 @@ def contrast(axes, manifest, links, identified=None, pairs=None, sections=None):
         for step in axis.steps:
             part = step.part
             local = geometria_de_rama(part.section.key, lines, manifest, geo)
+            if part.section.key in EXTREMOS and local is not None:
+                nombre = EXTREMOS[part.section.key][0]
+                ramales = manifest.get("lines/lav-madrid-barcelona.json")
+                if nombre in lines and ramales:
+                    directa = manifest[f"lines/{nombre}.json"]
+                    comunes = comunes_publicados(
+                        part.section.key,
+                        part.section.path,
+                        segment_lines(directa),
+                        segment_lines(ramales),
+                    )
+                    local = LineGeometry([directa], comunes=comunes)
             platforms = {
                 "022000570": (sants_platform, "barcelona-girona-portbou", "tarragona-barcelona"),
                 "022400010": (calders_platform, "sant-vicenc-vilafranca", "tarragona-barcelona"),

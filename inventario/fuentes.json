@@ -4932,5 +4932,89 @@
     "sha256_descarga": "dc066682fbc4220008ceee0bc6a88e807cf24a708a5b6663ee36be73b5805efd",
     "sha256": "dc066682fbc4220008ceee0bc6a88e807cf24a708a5b6663ee36be73b5805efd",
     "archivo": "originales/osm-atocha-nodes_2026-12-19.json.gz"
+  },
+  "ign-050-moncasi": {
+    "autor": "IGR-RT 2026 CC-BY 4.0 scne.es",
+    "edición": "Consulta del servicio WFS del 19 de diciembre de 2026",
+    "ficha": "https://www.ign.es/web/ign/portal/politica-datos",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://www.ign.es/resources/licencia/Condiciones_licenciaUso_IGN.pdf",
+    "uso": "Primera parte del baipás de Zaragoza desde la bifurcación de Moncasi, línea 050.",
+    "origen": "https://servicios.idee.es/wfs-inspire/transportes?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=tn-ra:RailwayLink&COUNT=750&BBOX=41.628,-1.040,41.650,-1.009,urn:ogc:def:crs:EPSG::4258",
+    "consulta": "2026-12-19T13:39:09+01:00",
+    "sha256": "18cd3998db5f883c504381576ca3ddfaf9a4b01e2520e071a3ad1424c1399001",
+    "archivo": "originales/ign-050-moncasi_2026-12-19.gml.gz"
+  },
+  "ign-050-canal-imperial": {
+    "autor": "IGR-RT 2026 CC-BY 4.0 scne.es",
+    "edición": "Consulta del servicio WFS del 19 de diciembre de 2026",
+    "ficha": "https://www.ign.es/web/ign/portal/politica-datos",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://www.ign.es/resources/licencia/Condiciones_licenciaUso_IGN.pdf",
+    "uso": "Salida de Zaragoza hacia el Canal Imperial y separación del baipás. Ramas de la 054 y la 050.",
+    "origen": "https://servicios.idee.es/wfs-inspire/transportes?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=tn-ra:RailwayLink&COUNT=750&BBOX=41.567,-0.839,41.610,-0.784,urn:ogc:def:crs:EPSG::4258",
+    "consulta": "2026-12-19T13:38:54+01:00",
+    "sha256": "1c7bb03c3fcf94d3913665dd763147bd094205c2f8e8789a14238850d74dc373",
+    "archivo": "originales/ign-050-canal-imperial_2026-12-19.gml.gz"
+  },
+  "ign-050-torres-sanui": {
+    "autor": "IGR-RT 2026 CC-BY 4.0 scne.es",
+    "edición": "Consulta del servicio WFS del 19 de diciembre de 2026",
+    "ficha": "https://www.ign.es/web/ign/portal/politica-datos",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://www.ign.es/resources/licencia/Condiciones_licenciaUso_IGN.pdf",
+    "uso": "Entrada por la 056 desde la bifurcación de Les Torres de Sanui hacia Lleida.",
+    "origen": "https://servicios.idee.es/wfs-inspire/transportes?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=tn-ra:RailwayLink&COUNT=750&BBOX=41.612,0.533,41.637,0.593,urn:ogc:def:crs:EPSG::4258",
+    "consulta": "2026-12-19T13:38:33+01:00",
+    "sha256": "2338e389ae90fe82eb3cab4c0e00de15d49b6b19bb3d1e9aa1369f92fade5b8b",
+    "archivo": "originales/ign-050-torres-sanui_2026-12-19.gml.gz"
+  },
+  "ign-050-artesa-lleida": {
+    "autor": "IGR-RT 2026 CC-BY 4.0 scne.es",
+    "edición": "Consulta del servicio WFS del 19 de diciembre de 2026",
+    "ficha": "https://www.ign.es/web/ign/portal/politica-datos",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://www.ign.es/resources/licencia/Condiciones_licenciaUso_IGN.pdf",
+    "uso": "Salida de Lleida por la 056 hasta la bifurcación de Artesa.",
+    "origen": "https://servicios.idee.es/wfs-inspire/transportes?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=tn-ra:RailwayLink&COUNT=750&BBOX=41.558,0.654,41.590,0.711,urn:ogc:def:crs:EPSG::4258",
+    "consulta": "2026-12-19T13:38:34+01:00",
+    "sha256": "66c6e455fc560e15c2d325de5c92b1a4c08d1135e1770d25d8b35803cceee59b",
+    "archivo": "originales/ign-050-artesa-lleida_2026-12-19.gml.gz"
+  },
+  "ign-050-espluga-camp": {
+    "autor": "IGR-RT 2026 CC-BY 4.0 scne.es",
+    "edición": "Consulta del servicio WFS del 19 de diciembre de 2026",
+    "ficha": "https://www.ign.es/web/ign/portal/politica-datos",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://www.ign.es/resources/licencia/Condiciones_licenciaUso_IGN.pdf",
+    "uso": "Curvas de los túneles de Lilla y La Riba, en la 050 entre L’Espluga y Camp de Tarragona.",
+    "origen": "https://servicios.idee.es/wfs-inspire/transportes?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=tn-ra:RailwayLink&COUNT=750&BBOX=41.276,1.161,41.351,1.220,urn:ogc:def:crs:EPSG::4258",
+    "consulta": "2026-12-19T13:38:35+01:00",
+    "sha256": "bbe81f6486619e2a088a16a4e525e0c2c16ba7570f2e2214a4e3d9f8ec92e92a",
+    "archivo": "originales/ign-050-espluga-camp_2026-12-19.gml.gz"
+  },
+  "osm-050-ways": {
+    "autor": "© OpenStreetMap contributors",
+    "licencia": "ODbL 1.0",
+    "condiciones": "https://www.openstreetmap.org/copyright",
+    "ficha": "https://www.openstreetmap.org/#map=9/41.59/-0.21",
+    "uso": "Vías 050, 054 y 056 junto a las ocho agujas de Moncasi, Canal Imperial, Les Torres de Sanui y Artesa de Lleida.",
+    "origen": "https://api.openstreetmap.org/api/0.6/ways.json?ways=96589878,589343936,96560262,239755729,96589904,257234326,812599690,96589905,589343938,60342314,589343937,194617989,38582942,96615839,541914248,38582868,774733543,144781610,327566589,854561947,49332898,888217228,45400514,854561945",
+    "consulta": "2026-12-19T14:03:59+01:00",
+    "sha256_descarga": "5bdc0de90199c5270b0b441b36bdc921d287c5f0dccc20b1a6296228ced572d3",
+    "sha256": "5bdc0de90199c5270b0b441b36bdc921d287c5f0dccc20b1a6296228ced572d3",
+    "archivo": "originales/osm-050-ways_2026-12-19.json.gz"
+  },
+  "osm-050-nodes": {
+    "autor": "© OpenStreetMap contributors",
+    "licencia": "ODbL 1.0",
+    "condiciones": "https://www.openstreetmap.org/copyright",
+    "ficha": "https://www.openstreetmap.org/#map=9/41.59/-0.21",
+    "uso": "Las ocho agujas de los dos accesos de Zaragoza y Lleida, cuatro por sentido.",
+    "origen": "https://api.openstreetmap.org/api/0.6/nodes.json?nodes=1118516680,356425846,1118799600,355002923,1119048147,1582811315,1123572689,457028807",
+    "consulta": "2026-12-19T14:04:02+01:00",
+    "sha256_descarga": "ecafa1e024d1188e1132e26d185e1b56ed2f9acc8a40c5990b8c1ff82f00c9db",
+    "sha256": "ecafa1e024d1188e1132e26d185e1b56ed2f9acc8a40c5990b8c1ff82f00c9db",
+    "archivo": "originales/osm-050-nodes_2026-12-19.json.gz"
   }
 }

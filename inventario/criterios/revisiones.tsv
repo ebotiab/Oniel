@@ -11,9 +11,9 @@ eje	ámbito	fecha	revisión	intervalos
 040	AV+MD	2026-12-17	Chamartín, Cuenca, Requena, bifurcación Jesús y Joaquín Sorolla. Se separan los ramales de Albacete y de Yeles.	-
 042	AV+MD	2026-12-16	Bifurcación de Albacete, Albacete, Villena AV y Alacant. Se distingue la vía convencional por La Encina.	-
 046	AV+MD	2026-12-16	Desde la bifurcación de Murcia a El Reguerón y Murcia. Se distingue el enlace de Monforte y se contrastan las dos plataformas de la 046 y la 336.	-
-050-sur	AV+MD	2026-12-19	Salida de la 050 por su plataforma en Atocha, Guadalajara, Calatayud, Zaragoza, Lleida y Camp de Tarragona hasta Barcelona. Los tramos de acceso por las líneas 054 y 056 se separan de los baipases.	-
-050-z	AV	2026-12-16	Baipás sur de Zaragoza de la 050, entre las bifurcaciones de empalme con la 054.	-
-050-l	AV	2026-12-16	Baipás de Lleida de la 050, entre las bifurcaciones de empalme con la 056.	-
+050-sur	AV+MD	2026-12-19	Desde Atocha por la plataforma propia de la 050. Las cuatro agujas distinguen la 054 por Delicias y la 056 por Lleida de las directas. Túneles de Lilla y La Riba contrastados con la IGR-RT. Hasta Sants. El enlace por el cambiador de Plasencia se contrasta aparte en el eje 052.	-
+050-z	AV	2026-12-19	Directa 050 entre Moncasi y Canal Imperial, por las agujas comunes a la 054. El tramo compartido hasta cada aguja se mide una vez.	-
+050-l	AV	2026-12-19	Directa 050 entre Les Torres de Sanui y Artesa de Lleida. La aguja de cada extremo enlaza con la 056. Se descuenta el tramo común.	-
 070	AV+MD	2026-12-17	Vía estándar desde la bifurcación Huesca hasta Tardienta. De Tardienta a Huesca la comparten los AVE y los regionales de ancho ibérico.	-
 050-norte	AV+MD	2026-12-16	Sants, Girona, Figueres-Vilafant y límite con la concesión del Pertús. Queda fuera el trayecto de LFP.	-
 080-sur	AV+MD	2026-12-19	Chamartín, Segovia y Valladolid. Los trenes a Galicia se separan en Olmedo. En C0809 se cotejan los dos tubos del IGR-RT y en Campo Grande la continuación del andén. Se conservan las longitudes V68.	-
