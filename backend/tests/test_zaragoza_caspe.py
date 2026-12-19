@@ -43,6 +43,20 @@ R15 = {
 }
 
 
+def test_en_delicias_la_200_continua_en_el_mismo_anden_convencional() -> None:
+    ebro, portillo = (
+        build_network(load_network_spec(DATA_DIR / "curated" / f"{key}.json"), DATA_DIR).segments[0]
+        for key in ("zaragoza-castejon-logrono", TUNEL)
+    )
+    # La ficha de estación se comparte con la LAV. La vía de ibérico no
+    # puede saltar al eje de alta velocidad para alcanzar ese marcador.
+    lon, lat = ebro.coords[0]
+    x, y = portillo.coords[0]
+    assert abs(x - lon) < 0.000005 and abs(y - lat) < 0.000005
+    assert 1.515 < portillo.length_km < 1.517
+    assert portillo.source_id == "adif-tramos-v68"
+
+
 def test_caspe_y_el_tunel_de_zaragoza_en_las_siete_ediciones() -> None:
     lines = [
         load_network_spec(DATA_DIR / f"curated/{key}.json")
