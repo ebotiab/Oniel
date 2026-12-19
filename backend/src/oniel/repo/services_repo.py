@@ -47,6 +47,8 @@ def _itinerary(r: asyncpg.Record | Mapping[str, Any]) -> ItineraryOut | None:
 def _service(r: asyncpg.Record) -> ServiceOut:
     return ServiceOut(
         itinerary=_itinerary(r),
+        regional_number=r.get("regional_number"),
+        train_service_id=r.get("train_service_id"),
         id=r["id"],
         operator_id=r["operator_id"],
         train_number=r["train_number"],
@@ -76,13 +78,18 @@ def _pass(r: asyncpg.Record) -> SegmentPass:
 #: Pasos del día $2. Cada consulta concreta el tramo o los tramos del parámetro $1.
 PASSES_SQL = f"""
     SELECT p.*, s.id, s.operator_id, s.train_number, s.product, s.origin_name, s.destination_name,
-           s.resolution, s.valid_from, s.valid_to,
+           s.resolution, s.valid_from, s.valid_to, regional.train_number AS regional_number,
            ARRAY(SELECT l FROM later_segment_passes l
                  WHERE (l.dataset_id, l.service_id, l.segment_id) =
                        (p.dataset_id, p.service_id, p.segment_id)
                  ORDER BY l.ordinal) AS later_passes
     FROM dated_segment_passes p
     JOIN services s ON s.dataset_id = p.dataset_id AND s.id = p.service_id
+    LEFT JOIN service_dates rd ON rd.dataset_id = p.dataset_id AND rd.train_service_id = p.service_id
+      AND rd.service_date = p.service_date
+    LEFT JOIN service_segment_passes rp ON rp.dataset_id = rd.dataset_id AND rp.service_id = rd.service_id
+      AND rp.segment_id = p.segment_id
+    LEFT JOIN services regional ON regional.dataset_id = rp.dataset_id AND regional.id = rp.service_id
     WHERE p.service_date = $2 AND p.dataset_id IN {active_ids_sql("$2")}
 """
 PASS_SQL = PASSES_SQL + " AND p.segment_id = $1"
@@ -281,7 +288,7 @@ async def fetch_services(
     # Sin fecha se conserva el detalle más reciente, incluso de un servicio retirado.
     rows = await conn.fetch(
         f"""
-        SELECT DISTINCT ON (s.id) s.*, d.itinerary_line_id, d.itinerary_source_id
+        SELECT DISTINCT ON (s.id) s.*, d.itinerary_line_id, d.itinerary_source_id, d.train_service_id
         FROM services s JOIN datasets ds ON ds.id = s.dataset_id
         LEFT JOIN service_dates d ON d.dataset_id = s.dataset_id AND d.service_id = s.id AND d.service_date = $2
         WHERE s.id = ANY($1::text[]) AND ($2::date IS NULL OR (
@@ -338,12 +345,14 @@ async def calls_at_nodes(
         f"""
         SELECT m.node_id, s.id, s.operator_id, s.train_number, s.product,
                ss.arrival_s, ss.departure_s, ss.seq, ss.pickup_type, ss.drop_off_type,
-               d.itinerary_line_id, d.itinerary_source_id, limits.*
+               d.itinerary_line_id, d.itinerary_source_id, limits.*,
+               d.train_service_id, vehicle.train_number AS physical_number
         FROM service_stops ss
         JOIN stop_mappings m ON m.stop_id = ss.stop_id AND m.node_id = ANY($1::text[])
         JOIN services s ON s.dataset_id = ss.dataset_id AND s.id = ss.service_id
         JOIN service_dates d
           ON d.dataset_id = s.dataset_id AND d.service_id = s.id AND d.service_date = $2
+        LEFT JOIN services vehicle ON vehicle.dataset_id = d.dataset_id AND vehicle.id = d.train_service_id
         -- El movimiento puede empezar antes de que se pueda subir al tren o continuar
         -- después de la última bajada. Se conservan por separado sus horas y sus permisos.
         CROSS JOIN LATERAL (
@@ -379,6 +388,11 @@ def call_at_node(r: Mapping[str, Any]) -> dict[str, Any]:
     start, end = r["first_board"], r["last_alight"]
     return {
         **({"itinerary": itinerary.model_dump()} if (itinerary := _itinerary(r)) else {}),
+        **(
+            {"train_service_id": r["train_service_id"], "physical_number": r["physical_number"]}
+            if r.get("train_service_id")
+            else {}
+        ),
         "service_id": r["id"],
         "operator_id": r["operator_id"],
         "train_number": r["train_number"],
@@ -480,14 +494,15 @@ async def destinations_from_nodes(
     rows = await conn.fetch(
         f"""
         WITH origin AS (
-            SELECT m.node_id AS origin_id, ss.dataset_id, ss.service_id, ss.seq, ss.departure_s
+            SELECT m.node_id AS origin_id, ss.dataset_id, ss.service_id, ss.seq, ss.departure_s,
+                   d.train_service_id
             FROM service_stops ss
             JOIN stop_mappings m ON m.stop_id = ss.stop_id AND m.node_id = ANY($1::text[])
             JOIN service_dates d ON d.dataset_id = ss.dataset_id
              AND d.service_id = ss.service_id AND d.service_date = $2
             WHERE ss.dataset_id IN {active_ids_sql("$2")} AND ss.pickup_type IS DISTINCT FROM 1
         )
-        SELECT o.origin_id, s.id, s.operator_id, s.product, o.departure_s, m.node_id, ss.stop_id,
+        SELECT o.origin_id, coalesce(o.train_service_id, s.id) AS id, s.operator_id, s.product, o.departure_s, m.node_id, ss.stop_id,
                coalesce(n.name, ss.stop_name) AS name
         FROM origin o
         JOIN services s ON s.dataset_id = o.dataset_id AND s.id = o.service_id
@@ -498,7 +513,9 @@ async def destinations_from_nodes(
         WHERE m.node_id IS DISTINCT FROM o.origin_id AND ss.drop_off_type IS DISTINCT FROM 1
         -- Para cada destino, la primera llegada posible y la última
         -- salida válida antes de ella. group_destinations toma la primera fila.
-        ORDER BY s.id, ss.seq, o.seq DESC
+        -- La subida y la bajada se comprueban en el mismo billete.
+        -- Si sirven los dos, se cuenta el tren una vez por destino.
+        ORDER BY (o.train_service_id IS NOT NULL), s.id, ss.seq, o.seq DESC
         """,
         node_ids,
         date,
@@ -533,6 +550,7 @@ NODE_HISTORY_SQL = f"""
     JOIN services s ON s.dataset_id = ss.dataset_id AND s.id = ss.service_id
     JOIN service_dates d
       ON d.dataset_id = s.dataset_id AND d.service_id = s.id AND d.service_date = r.day
+    WHERE d.train_service_id IS NULL
     GROUP BY m.node_id, r.dataset_id, s.product
 """
 
@@ -561,7 +579,7 @@ _WINDOWS_SQL = """
 #: Trenes que paran en un nodo ($1) en cada ventana de días, uno por tren y día.
 NODE_WINDOW_SQL = f"""
     WITH windows AS ({_WINDOWS_SQL})
-    SELECT m.node_id AS entity_id, w.k, count(DISTINCT (ss.service_id, d.service_date)) AS n
+    SELECT m.node_id AS entity_id, w.k, count(DISTINCT (coalesce(d.train_service_id, ss.service_id), d.service_date)) AS n
     FROM windows w
     JOIN service_stops ss ON ss.dataset_id = w.dataset_id
     JOIN stop_mappings m ON m.stop_id = ss.stop_id AND m.node_id = ANY($1::text[])

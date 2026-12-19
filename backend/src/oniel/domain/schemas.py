@@ -446,6 +446,9 @@ class ItineraryOut(BaseModel):
 
 
 class ServiceOut(BaseModel):
+    # Otras plazas del mismo tren, solo en las fechas y tramos compartidos.
+    regional_number: str | None = Field(default=None, exclude_if=lambda v: v is None)
+    train_service_id: str | None = Field(default=None, exclude_if=lambda v: v is None)
     itinerary: ItineraryOut | None = Field(default=None, exclude_if=lambda v: v is None)
     id: str
     operator_id: str

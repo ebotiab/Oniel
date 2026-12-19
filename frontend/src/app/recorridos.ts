@@ -556,9 +556,12 @@ export function trenesDirectos(enOrigen: NodeCall[], enDestino: NodeCall[]): Tre
     for (const arrival of destinos.get(c.service_id) ?? []) {
       const minutes = minutosEntre(departure, arrival)
       if (minutes <= 0) continue
-      const mejor = trenes.get(c.service_id)
+      // Se han cotejado las dos paradas del mismo billete. Solo entonces
+      // se agrupa por tren para no conceder permisos de otra oferta.
+      const id = c.train_service_id ?? c.service_id
+      const mejor = trenes.get(id)
       if (mejor && (minutoDeServicio(mejor.arrival) < minutoDeServicio(arrival) || (mejor.arrival === arrival && mejor.minutes <= minutes))) continue
-      trenes.set(c.service_id, { itinerary: c.itinerary, service_id: c.service_id, train_number: c.train_number, product: c.product, departure, arrival, minutes })
+      trenes.set(id, { itinerary: c.itinerary, service_id: id, train_number: c.train_number, product: c.product, departure, arrival, minutes })
     }
   }
   return [...trenes.values()].sort((a, b) => minutoDeServicio(a.departure) - minutoDeServicio(b.departure))
