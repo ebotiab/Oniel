@@ -583,8 +583,8 @@ def test_snapshot_alternatives_add_up_with_the_counts_of_each_line(
             ("tortosa-l-aldea:", [29, 29] if en_obras else [28, 28]),
             ("salou-tarragona:", [6]),
             ("portbou-iberico:", [12]),
-            # El 18 de diciembre la K8 sustituye dos TER por autocares.
-            ("portbou-estandar:", [12] if en_obras else [14]),
+            # La edición del día 18 recupera el TER 86960. El 459960 sigue por carretera.
+            ("portbou-estandar:", [13] if en_obras else [14]),
             ("lleida-la-pobla:", [10] * 18),
             ("badajoz-elvas:", [4]),
         ):
