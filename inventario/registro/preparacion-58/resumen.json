@@ -1,0 +1,14 @@
+{
+  "nodos_por_revisar": 52,
+  "pares_de_paradas_de_enlace": 19,
+  "pasos_sin_parada_por_eje": 31,
+  "partes_sin_paralelas": 9,
+  "ejes_sin_coincidencia": 10,
+  "familias_de_trabajo": 7,
+  "ejes_con_lectura_en_ambos_sentidos": 10,
+  "requieren_revisión_del_trazado": {},
+  "ejes_por_grupo": {
+    "1": 4,
+    "2": 3
+  }
+}

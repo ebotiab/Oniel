@@ -1,0 +1,183 @@
+{
+  "commit": "5357d8e4b493fa6c685e76a97f3bbdbf9a7827f1",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-19T01:51:23+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-19T00:51:50.800Z",
+    "fin": "2026-12-19T00:52:57.882Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 877,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/valencia-xativa-alicante",
+        "identificador": "esquema",
+        "t": 3323,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/nodo/silla",
+        "identificador": "detalle-nodo",
+        "t": 2012,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/valencia-estacio-del-nord/xativa",
+        "identificador": "recorrido",
+        "t": 2298,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/xativa/valencia-estacio-del-nord",
+        "identificador": "recorrido",
+        "t": 2164,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/valencia-estacio-del-nord/alicante-terminal",
+        "identificador": "recorrido",
+        "t": 2152,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/alicante-terminal/valencia-estacio-del-nord",
+        "identificador": "recorrido",
+        "t": 1603,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/valencia-xativa-alicante:valencia-estacio-del-nord:silla",
+        "identificador": "lista-servicios",
+        "t": 5545,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/valencia-xativa-alicante:silla:xativa",
+        "identificador": "lista-servicios",
+        "t": 5131,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/valencia-xativa-alicante:silla:xativa/cierre/2026-12-18/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 7730,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "tiles.openfreemap.org net::ERR_ABORTED": 19,
+      "oniel.vercel.app net::ERR_ABORTED": 4,
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 5
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 79
+  },
+  "movil": {
+    "inicio": "2026-12-19T00:52:57.957Z",
+    "fin": "2026-12-19T00:53:59.984Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1035,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/valencia-xativa-alicante",
+        "identificador": "esquema",
+        "t": 2694,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/nodo/silla",
+        "identificador": "detalle-nodo",
+        "t": 2842,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/valencia-estacio-del-nord/xativa",
+        "identificador": "recorrido",
+        "t": 3708,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/xativa/valencia-estacio-del-nord",
+        "identificador": "recorrido",
+        "t": 2659,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/valencia-estacio-del-nord/alicante-terminal",
+        "identificador": "recorrido",
+        "t": 3147,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/alicante-terminal/valencia-estacio-del-nord",
+        "identificador": "recorrido",
+        "t": 2716,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/valencia-xativa-alicante:valencia-estacio-del-nord:silla",
+        "identificador": "lista-servicios",
+        "t": 7127,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/valencia-xativa-alicante:silla:xativa",
+        "identificador": "lista-servicios",
+        "t": 6972,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/valencia-xativa-alicante:silla:xativa/cierre/2026-12-18/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 8087,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "oniel.vercel.app net::ERR_ABORTED": 18,
+      "tiles.openfreemap.org net::ERR_ABORTED": 8,
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 6
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 66
+  }
+}
