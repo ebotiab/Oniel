@@ -1,0 +1,32 @@
+{
+  "commit": "94bd96d8ddc9048df2885e05200073e2b5158150",
+  "prueba": "En el visor publicado se tomaron tres muestras seguidas al abrir la línea de València a Alicante en el móvil y en el escritorio. Se cotejaron en el índice y en la ficha la posición de Xàtiva y el kilómetro 55,9 de la geometría de la línea. Se comprobaron al menos 950 píxeles de la tinta oscura de la vía, distribuidos en al menos 5 franjas horizontales y 12 verticales del lienzo. Los tiempos incluyen la carga del mapa base y la captura de la pantalla en la máquina de prueba.",
+  "equipos": [
+    {
+      "vista": "movil",
+      "ruta": "/linea/valencia-xativa-alicante",
+      "comprobado": "2026-12-18T23:57:29.457Z",
+      "ancho": 413,
+      "alto": 839,
+      "muestras_ms": [
+        18342,
+        18924,
+        19447
+      ],
+      "errores": 0
+    },
+    {
+      "vista": "escritorio",
+      "ruta": "/linea/valencia-xativa-alicante",
+      "comprobado": "2026-12-18T23:57:49.900Z",
+      "ancho": 1440,
+      "alto": 900,
+      "muestras_ms": [
+        17795,
+        18527,
+        19848
+      ],
+      "errores": 0
+    }
+  ]
+}
