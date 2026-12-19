@@ -1,0 +1,32 @@
+{
+  "commit": "6ffc13a823e41539df591d0a419daefb0c7325de",
+  "prueba": "En el visor publicado se tomaron tres muestras seguidas tras abrir el esquema de Moreda a Almería. El tramo desde Huércal-Viator acaba en Almería en [-2.456070, 36.834527] y llega al km 123,331 en el índice y en la ficha. En cada una se comprobaron al menos 950 píxeles de la tinta oscura de la vía, distribuidos en al menos 12 franjas horizontales y 5 verticales del lienzo. Los tiempos incluyen la carga del mapa base y la captura de la pantalla en la máquina de prueba.",
+  "equipos": [
+    {
+      "vista": "movil",
+      "ruta": "/linea/moreda-guadix-almeria",
+      "comprobado": "2026-12-19T02:39:27.432Z",
+      "ancho": 413,
+      "alto": 839,
+      "muestras_ms": [
+        12039,
+        14651,
+        15370
+      ],
+      "errores": 0
+    },
+    {
+      "vista": "escritorio",
+      "ruta": "/linea/moreda-guadix-almeria",
+      "comprobado": "2026-12-19T02:39:53.809Z",
+      "ancho": 1440,
+      "alto": 900,
+      "muestras_ms": [
+        23323,
+        24348,
+        25214
+      ],
+      "errores": 0
+    }
+  ]
+}

@@ -1,0 +1,152 @@
+{
+  "commit": "6ffc13a823e41539df591d0a419daefb0c7325de",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-19T03:38:00+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-19T02:39:06.546Z",
+    "fin": "2026-12-19T02:40:28.241Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1034,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/moreda-guadix-almeria",
+        "identificador": "esquema",
+        "t": 3104,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/moreda-guadix-almeria:gador:huercal-viator",
+        "identificador": "lista-servicios",
+        "t": 7857,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/enlace-moreda:bif-almeria:bif-granada",
+        "identificador": "lista-servicios",
+        "t": 9240,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/moreda-guadix-almeria:huercal-viator:almeria",
+        "identificador": "interrupcion",
+        "t": 3708,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/moreda-guadix-almeria:guadix:hueneja-dolar/cierre/2026-12-18/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 5910,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/moreda-guadix-almeria:guadix:hueneja-dolar/cierre/2026-12-24/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 5957,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/moreda-guadix-almeria:guadix:hueneja-dolar/cierre/2027-01-01/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 8748,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "tiles.openfreemap.org net::ERR_ABORTED": 18
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 54
+  },
+  "movil": {
+    "inicio": "2026-12-19T02:40:28.397Z",
+    "fin": "2026-12-19T02:41:26.996Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1054,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/moreda-guadix-almeria",
+        "identificador": "esquema",
+        "t": 2946,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/moreda-guadix-almeria:gador:huercal-viator",
+        "identificador": "lista-servicios",
+        "t": 8058,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/enlace-moreda:bif-almeria:bif-granada",
+        "identificador": "lista-servicios",
+        "t": 5982,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/moreda-guadix-almeria:huercal-viator:almeria",
+        "identificador": "interrupcion",
+        "t": 3928,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/moreda-guadix-almeria:guadix:hueneja-dolar/cierre/2026-12-18/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 4748,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/moreda-guadix-almeria:guadix:hueneja-dolar/cierre/2026-12-24/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 5809,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/moreda-guadix-almeria:guadix:hueneja-dolar/cierre/2027-01-01/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 4506,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "tiles.openfreemap.org net::ERR_ABORTED": 7,
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 1
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 41
+  }
+}
