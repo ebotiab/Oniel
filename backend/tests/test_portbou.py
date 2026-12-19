@@ -7,6 +7,7 @@ import hashlib
 import json
 import zipfile
 from collections import Counter
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
@@ -115,6 +116,20 @@ def test_la_referencia_no_pierde_regionales_por_un_tren_mas() -> None:
     assert reference_day([first, second], [("sncf-horarios-abiertos-2026-12-17", third)]) == first
 
 
+def _services(
+    feed: GtfsFeed, start: dt.date
+) -> dict[tuple[dt.date, str], tuple[GtfsStopTime, ...]]:
+    result = {}
+    for t in feed.trips.values():
+        for day in feed.service_dates[t.service_id]:
+            if day < start:
+                continue
+            key = day, t.train_number
+            assert key not in result
+            result[key] = tuple(t.stop_times)
+    return result
+
+
 def test_cambian_solo_dos_ter_el_18_de_diciembre() -> None:
     earlier = _read(_definition("sncf"))
     definition = next(
@@ -131,21 +146,10 @@ def test_cambian_solo_dos_ter_el_18_de_diciembre() -> None:
     assert (current.feed_start, current.feed_end) == (dt.date(2026, 12, 17), dt.date(2027, 5, 31))
     assert len(current.trips) == 107
 
-    def services(feed: GtfsFeed) -> dict[tuple[dt.date, str], tuple[GtfsStopTime, ...]]:
-        result = {}
-        for t in feed.trips.values():
-            for day in feed.service_dates[t.service_id]:
-                if day < current.feed_start:
-                    continue
-                key = day, t.train_number
-                assert key not in result
-                result[key] = tuple(t.stop_times)
-        return result
-
-    expected = services(earlier)
+    expected = _services(earlier, current.feed_start)
     for number in ("86960", "86989"):
         expected.pop((dt.date(2026, 12, 18), number))
-    actual = services(current)
+    actual = _services(current, current.feed_start)
     assert len(actual) == 2932
     assert expected == actual
     assert not {n for _, n in actual} & {"459960", "459989"}
@@ -154,6 +158,44 @@ def test_cambian_solo_dos_ter_el_18_de_diciembre() -> None:
     assert Counter(
         stops[0].stop_id == "79315" for (_, n), stops in actual.items() if n.startswith("86")
     ) == {True: 1033, False: 1235}
+
+
+def test_la_edicion_del_18_restituye_un_ter_y_retira_cinco_del_domingo() -> None:
+    day = dt.date(2026, 12, 18)
+    sunday = dt.date(2026, 12, 20)
+    definitions = {f.retrieved_on: f for f in load_feeds(SOURCES) if f.operator_id == "sncf"}
+    earlier = _read(definitions[dt.date(2026, 12, 17)])
+    current = _read(definitions[day])
+    path = DATA_DIR / definitions[day].file
+    manifest = json.loads(path.with_suffix(".json").read_text())
+    assert manifest["extract"]["sha256"] == hashlib.sha256(path.read_bytes()).hexdigest()
+    assert manifest["criterion"]["trips_at_terminal"] == 36
+    assert len(manifest["criterion"]["excluded_coaches"]) == 3
+    assert (current.feed_start, current.feed_end) == (day, dt.date(2027, 5, 31))
+    assert len(current.trips) == 110
+    old, new = _services(earlier, day), _services(current, day)
+    assert len(new) == 2910
+    assert new.keys() - old.keys() == {(day, "86960")}
+    assert old.keys() - new.keys() == {
+        (sunday, n) for n in ("86970", "86973", "86974", "86975", "86987")
+    }
+    assert not {n for _, n in new} & {"459960", "459973", "459989"}
+    assert new[day, "86960"][0].departure_s == 20 * 3600 + 6 * 60
+    changed = {k for k in new.keys() & old.keys() if new[k] != old[k]}
+    assert changed == {(dt.date(2026, 12, 19), "86985"), (sunday, "86978")}
+    for key in changed:
+        # El 86985 se salta una parada francesa. Las dos últimas conservan horas y permisos.
+        offset = 1 if key[1] == "86985" else 0
+        border = [p for p in old[key] if p.stop_id in ("79315", "87785006")]
+        assert len(border) == 2
+        assert [p for p in new[key] if p.stop_id in ("79315", "87785006")] == [
+            replace(p, seq=p.seq - offset) for p in border
+        ]
+    tgv = Counter(d for d, n in new if n in {"9704", "9708", "9711", "9715"})
+    assert len(tgv) == 165 and set(tgv.values()) == {4}
+    assert Counter(
+        stops[0].stop_id == "79315" for (_, n), stops in new.items() if n.startswith("86")
+    ) == {True: 1026, False: 1224}
 
 
 def test_extracto_no_toma_toda_la_ruta_francesa(tmp_path: Path) -> None:

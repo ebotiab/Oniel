@@ -28,12 +28,12 @@ for (const [id, ancho, bloqueo, operador, cuenta] of accesos) {
     if (cobertura.reference_date === '2026-12-18' || cobertura.reference_date === '2027-01-15') {
       const lista = page.getByTestId('lista-servicios').locator('li')
       const cambio = cobertura.reference_date === '2026-12-18' && operador === 'sncf'
-      await expect(lista).toHaveCount(cambio ? 12 : cuenta)
+      await expect(lista).toHaveCount(cambio ? 13 : cuenta)
       await expect(lista.filter({ hasText: operador === 'renfe' ? '15900' : '86964' })).toHaveCount(1)
       await expect(lista.filter({ hasText: operador === 'renfe' ? '86964' : '15900' })).toHaveCount(0)
-      await expect(lista.filter({ hasText: /459960|459989/ })).toHaveCount(0)
+      await expect(lista.filter({ hasText: /459960|459973|459989/ })).toHaveCount(0)
       for (const numero of ['86960', '86989']) {
-        await expect(lista.filter({ hasText: numero })).toHaveCount(operador === 'sncf' && !cambio ? 1 : 0)
+        await expect(lista.filter({ hasText: numero })).toHaveCount(operador === 'sncf' && (numero === '86960' || !cambio) ? 1 : 0)
       }
     }
   })
@@ -43,9 +43,9 @@ for (const [id, ancho, bloqueo, operador, cuenta] of accesos) {
     for (const [date, regionales, ter] of [
       ['2026-12-11', 12, 14],
       ['2026-12-17', 12, 14],
-      ['2026-12-18', 12, 12],
+      ['2026-12-18', 12, 13],
       ['2026-12-19', 10, 15],
-      ['2026-12-20', 9, 14],
+      ['2026-12-20', 9, 9],
       ['2027-01-15', 12, 14],
     ] as const) {
       const res = await request.get('/api/segments/' + tramo + '/services', { params: { date } })
@@ -58,15 +58,20 @@ for (const [id, ancho, bloqueo, operador, cuenta] of accesos) {
       expect(new Set(datos.passes.map((p) => p.service.operator_id))).toEqual(new Set([operador]))
       const numeros = new Set(datos.passes.map((p) => p.service.train_number))
       expect(numeros.size).toBe(trenes)
-      for (const bus of ['459960', '459989']) expect(numeros.has(bus)).toBe(false)
+      for (const bus of ['459960', '459973', '459989']) expect(numeros.has(bus)).toBe(false)
       if (operador === 'sncf' && (date === '2026-12-17' || date === '2027-01-15')) {
         expect(numeros.has('86960')).toBe(true)
         expect(numeros.has('86989')).toBe(true)
       }
       if (operador === 'sncf' && date === '2026-12-18') {
         expect([...numeros].sort()).toEqual([
-          '86964', '86967', '86969', '86979', '86981', '86983',
+          '86960', '86964', '86967', '86969', '86979', '86981', '86983',
           '86985', '86987', '86990', '86992', '86994', '86996',
+        ])
+      }
+      if (operador === 'sncf' && date === '2026-12-20') {
+        expect([...numeros].sort()).toEqual([
+          '86966', '86971', '86977', '86978', '86979', '86985', '86992', '86994', '86998',
         ])
       }
       expect(datos.passes.every((p) => p.service.product === (operador === 'renfe' ? 'Regional' : 'TER'))).toBe(true)
@@ -85,7 +90,7 @@ test('Cerbère aparece una sola vez entre los destinos de Portbou', async ({ pag
   const destino = lista.locator('li').filter({ hasText: 'Cerbère' })
   if (cobertura.reference_date === '2026-12-18' || cobertura.reference_date === '2027-01-15') {
     await expect(destino).toHaveCount(1)
-    await expect(destino).toContainText(cobertura.reference_date === '2026-12-18' ? '11 trenes' : '12 trenes')
+    await expect(destino).toContainText('12 trenes')
     await expect(destino).toContainText('Regional')
     await expect(destino).toContainText('TER')
   }

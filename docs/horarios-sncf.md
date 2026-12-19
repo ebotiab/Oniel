@@ -2,6 +2,18 @@
 
 Los TGV de SNCF Voyageurs entre París y Barcelona recorren la línea de Barcelona a Figueres (#230) y el tramo español de la sección internacional hasta la frontera del Pertús (#360). Perpiñán sigue siendo un destino exterior.
 
+## Renovación del 18 de diciembre de 2026
+
+Se descargó el [GTFS de SNCF Voyageurs](https://transport.data.gouv.fr/datasets/horaires-sncf) a las 22:10 del 18 de diciembre en Madrid. La última modificación del fichero lleva fecha de las 20:44 UTC del día 18. El [manifiesto](../backend/data/raw/sncf/gtfs_sncf_espagne_2026-12-18.json) conserva la huella SHA-256 del original, la del extracto y los identificadores de los autocares excluidos. Licencia ODbL 1.0.
+
+Entre el 18 de diciembre y el 31 de mayo hay 660 TGV, dos por sentido cada día, y 2.250 TER, de los que 1.026 salen de Portbou y 1.224 llegan. De los 2.910 trenes con fecha, 2.907 coinciden en todo el recorrido con la edición del 17. Las variantes son 74 de TGV y 36 de TER.
+
+- El viernes 18 vuelve a aparecer el 86960 de las 20:06 desde Portbou. En la misma edición hay un autocar 459960 de las 20:21 y otro 459989 en sentido contrario. El horario de trenes de ese día pasa de doce a trece pasos por la vía de ancho estándar. La fuente se modificó después de la salida y no acredita la circulación efectiva.
+- El sábado 19 el 86985 suprime una parada francesa. El domingo 20 el 86978 termina antes en Francia. Ambos mantienen sus horas y condiciones de acceso en Portbou y Cerbère.
+- El domingo 20 quedan nueve TER. Se retiran los cruces del 86970, 86973, 86974, 86975 y 86987. El 459973 es un autocar. Los nueve trenes de la R11 de ese día se cuentan por separado en la vía de ancho ibérico.
+
+Se conservan los extractos previos. Para contrastar las dos últimas ediciones se comparan todos los trenes por número, fecha y secuencia de paradas. Los 18 viajes del día 17 que quedan fuera del periodo de la edición nueva conservan su calendario anterior.
+
 ## Renovación del 17 de diciembre de 2026
 
 El [horario de SNCF Voyageurs](https://transport.data.gouv.fr/datasets/horaires-sncf) publicado el 17 de diciembre a las 21:00 UTC se descargó a las 22:10 en Madrid. El [extracto de España](../backend/data/raw/sncf/gtfs_sncf_espagne_2026-12-17.zip), bajo ODbL 1.0, ocupa 20.538 bytes. La [ficha de extracción](../backend/data/raw/sncf/gtfs_sncf_espagne_2026-12-17.json) conserva las huellas, el identificador de cada autocar excluido y los recuentos. La edición anterior sigue dando servicio a las consultas del 15 y el 16 de diciembre.
