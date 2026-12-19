@@ -265,6 +265,7 @@ def test_validate_reports_coverage_and_unregistered_sources(tmp_path: Path) -> N
             "murcia-cartagena": 4,
             "alicante-elx-murcia": 12,
             "chinchilla-murcia": 8,
+            "rampa-pajares": 9,
             "guillarei-tui": 3,
             "enlace-guillarei": 1,
             "guadalajara-casetas": 35,
@@ -337,6 +338,7 @@ def test_validate_reports_coverage_and_unregistered_sources(tmp_path: Path) -> N
             "murcia-cartagena": 4,
             "alicante-elx-murcia": 12,
             "chinchilla-murcia": 8,
+            "rampa-pajares": 9,
             "lav-olmedo-ourense": 1,
             "guillarei-tui": 3,
             "enlace-guillarei": 1,
@@ -429,6 +431,7 @@ def test_validate_reports_coverage_and_unregistered_sources(tmp_path: Path) -> N
             "murcia-cartagena": 4,
             "alicante-elx-murcia": 12,
             "chinchilla-murcia": 8,
+            "rampa-pajares": 9,
             "bobadilla-el-chorro-malaga": 5,
             "ferrol-ribadeo": 51,
             "ribadeo-pravia": 35,
@@ -695,6 +698,15 @@ def test_every_segment_of_every_loaded_line_has_its_signalling_with_source_and_d
                             BLOQUEO: "bau" if via_unica else "bab",
                             MANDO: "ctc",
                         }[attribute]
+                    )
+                    continue
+                if net.spec.line.id == "rampa-pajares":
+                    assert value.checked_on == dt.date(2026, 12, 19)
+                    assert value.source_id == DR
+                    bloqueo = "bab" if segment.from_node.spec.id == "bif-pajares" else "bau"
+                    assert (
+                        value.value
+                        == {PROTECCION_TREN: "asfa", BLOQUEO: bloqueo, MANDO: "ctc"}[attribute]
                     )
                     continue
                 if net.spec.line.id == "chinchilla-murcia":

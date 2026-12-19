@@ -365,6 +365,7 @@ async def test_a_new_file_keeps_the_previous_dataset(
     passes += 16 * 16  # regionales de Puebla de Sanabria, ya cargados entre Valladolid y Medina
     passes += 490  # la de Venta de Baños a Burgos, todos estimados
     passes += 1311 + 125  # la de León a Gijón
+    passes += 25 * 9  # los 25 regionales por la rampa de Pajares
     passes += 920 + 177  # variantes de la línea de Burgos a Vitoria
     passes += 40 - 18  # las de Haro que faltan en la entrada común de Miranda
     passes += 396  # acceso al cambiador de Burgos
