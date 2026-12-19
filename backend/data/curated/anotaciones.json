@@ -1362,6 +1362,28 @@
         "adif-rtc-huercal-almeria"
       ],
       "checked_on": "2026-12-18"
+    },
+    {
+      "id": "chinchilla-murcia-2022-09-01",
+      "kind": "interrupcion",
+      "status": "vigente",
+      "line_id": "chinchilla-murcia",
+      "from_node": "bif-chinchilla",
+      "to_node": "murcia-del-carmen",
+      "start_date": "2022-09-01",
+      "expected_end_date": null,
+      "expected_end_text": "Sin fecha confirmada de reanudación del servicio de viajeros por Cieza.",
+      "ended_on": null,
+      "reason": "Las obras de integración del ferrocarril en Murcia interrumpen el servicio de viajeros por la línea de Chinchilla.",
+      "note": "Los viajeros cambian al autobús en Albacete para ir a Hellín, Cieza, Archena, Murcia y Cartagena. Entre Murcia y Cartagena también circulan trenes por la línea de El Reguerón.",
+      "source_ids": [
+        "gobierno-pat-albacete-cartagena",
+        "congreso-media-distancia-chinchilla",
+        "congreso-reapertura-chinchilla",
+        "orm-cierre-chinchilla-cartagena",
+        "adif-obras-murcia-almeria"
+      ],
+      "checked_on": "2026-12-19"
     }
   ]
 }

@@ -448,6 +448,7 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
         ("enlace-moreda", 22, 10, {"estimado": 22}),
         ("murcia-cartagena", 108, 23, {"estimado": 324, "publicado": 108}),
         ("alicante-elx-murcia", 89, 6, {"estimado": 724, "publicado": 344}),
+        ("chinchilla-murcia", 0, 0, {}),
         ("guillarei-tui", 0, 0, {}),
         ("enlace-guillarei", 0, 0, {}),
     ):
@@ -754,6 +755,7 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
         + 2  # de Moreda a Almería y su enlace con Granada
         + 1  # El Reguerón a Cartagena
         + 1  # Alicante a la aguja de El Reguerón por Elx
+        + 1  # Chinchilla a Murcia por Cieza
         + 1  # Guadalajara a Casetas
         + 1  # Madrid a Guadalajara
     )
@@ -874,6 +876,7 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
         + 1  # de Moreda a Almería y el enlace con Granada
         + 4  # El Reguerón a Cartagena
         + 13  # Doce tramos de la 336 y la nueva división del acceso de Murcia
+        + 8  # Chinchilla a Murcia
         + 4
         + 2  # acceso a Antequera AV desde la aguja de Las Maravillas y cambiador
         + 35  # Guadalajara a Casetas por el valle del Jalón
@@ -1236,6 +1239,7 @@ async def test_network_endpoint(client: httpx.AsyncClient) -> None:
         + 1  # de Moreda a Almería y el enlace con Granada
         + 4  # El Reguerón a Cartagena
         + 13  # Doce tramos de la 336 y la nueva división del acceso de Murcia
+        + 8  # Chinchilla a Murcia
         + 4
         + 2  # acceso a Antequera AV desde la aguja de Las Maravillas y cambiador
         + 35  # Guadalajara a Casetas por el valle del Jalón
@@ -1268,10 +1272,13 @@ async def test_network_endpoint(client: httpx.AsyncClient) -> None:
     )
     # Desde Alicante por Elx se llega a la entrada compartida de Murcia por la 354.
     assert "conv-alicante-murcia" not in connections
+    assert "conv-chinchilla-murcia-cartagena" not in connections
+    assert "conv-murcia-albacete-por-cieza" not in connections
     dibujos = {
         f["id"]: f["geometry"]["coordinates"] for f in data["connection_features"]["features"]
     }
     assert "conv-alicante-murcia" not in dibujos
+    assert "conv-chinchilla-murcia-cartagena" not in dibujos
     aguja = [n for n in data["nodes"] if n["id"] == "aguja-el-regueron"]
     assert sorted(n["line_id"] for n in aguja) == ["alicante-elx-murcia", "lav-monforte-murcia"]
     assert sum(f["id"] == "aguja-el-regueron" for f in data["node_features"]["features"]) == 1
@@ -1354,6 +1361,7 @@ async def test_network_endpoint(client: httpx.AsyncClient) -> None:
         "enlace-moreda",
         "murcia-cartagena",
         "alicante-elx-murcia",
+        "chinchilla-murcia",
         "guadalajara-casetas",
         "pamplona-altsasu",
         "enlace-altsasu-vitoria",
@@ -1434,6 +1442,7 @@ async def test_network_endpoint(client: httpx.AsyncClient) -> None:
     assert sum(1 for s in single if s["line_id"] == "enlace-moreda") == 1
     assert sum(1 for s in single if s["line_id"] == "murcia-cartagena") == 4
     assert sum(1 for s in single if s["line_id"] == "alicante-elx-murcia") == 12
+    assert sum(1 for s in single if s["line_id"] == "chinchilla-murcia") == 7
     assert sum(1 for s in single if s["line_id"] == "ourense-vigo-guixar") == 20
     assert sum(1 for s in single if s["line_id"] == "guillarei-tui") == 3
     assert sum(1 for s in single if s["line_id"] == "enlace-guillarei") == 1
@@ -1624,6 +1633,7 @@ async def test_network_endpoint(client: httpx.AsyncClient) -> None:
         "enlace-moreda",
         "murcia-cartagena",
         "alicante-elx-murcia",
+        "chinchilla-murcia",
     ]
     # Los accesos de Planetario y El Chaparral ya tienen vía propia en el índice.
     assert "conv-madrid-extremadura" not in connections
@@ -1641,6 +1651,8 @@ async def test_network_endpoint(client: httpx.AsyncClient) -> None:
     assert "conv-moreda-almeria" not in connections
     assert "conv-murcia-cartagena" not in connections
     assert "conv-alicante-murcia" not in connections
+    assert "conv-chinchilla-murcia-cartagena" not in connections
+    assert "conv-murcia-albacete-por-cieza" not in connections
     assert {v["line_id"] for v in data["nodes"] if v["id"] == "aguja-el-regueron"} == {
         LAV_MURCIA,
         "alicante-elx-murcia",
@@ -1828,6 +1840,7 @@ async def test_segments_carry_their_attributes_with_source_and_date(
         + 1  # de Moreda a Almería y el enlace con Granada
         + 4  # El Reguerón a Cartagena
         + 13  # Doce tramos de la 336 y la nueva división del acceso de Murcia
+        + 8  # Chinchilla a Murcia
         + 4
         + 2  # acceso a Antequera AV desde la aguja de Las Maravillas y cambiador
         + 35  # Guadalajara a Casetas por el valle del Jalón
@@ -2017,6 +2030,12 @@ async def test_segments_carry_their_attributes_with_source_and_date(
         if s["attribute"] == "tracks" and s["segment_id"].startswith("alicante-elx-murcia:")
     }
     assert len(elx) == 12
+    cieza = {
+        s["segment_id"]
+        for s in rows
+        if s["attribute"] == "tracks" and s["segment_id"].startswith("chinchilla-murcia:")
+    }
+    assert len(cieza) == 8
     maravillas = {
         s["segment_id"]
         for s in rows
@@ -2480,6 +2499,7 @@ async def test_segments_carry_their_attributes_with_source_and_date(
         **dict.fromkeys(enlace_moreda, 90),
         **{k: 150 if k.split(":")[1] == "aguja-cartagena" else 160 for k in cartagena},
         **{k: {"elx-parc": 80, "el-regueron": 120}.get(k.split(":")[1], 160) for k in elx},
+        **{k: 155 if k.split(":")[1] == "murcia-mercancias" else 160 for k in cieza},
         **{
             k: 50 if k.split(":")[1] == "enlace-los-prados" else 160
             for k in chorro
@@ -2616,6 +2636,10 @@ async def test_segments_carry_their_attributes_with_source_and_date(
         **dict.fromkeys(cartagena, "Sin electrificar"),
         **dict.fromkeys(elx, "Sin electrificar"),
         **{
+            k: "3 kV CC" if k.split(":")[1] == "bif-chinchilla" else "Sin electrificar"
+            for k in cieza
+        },
+        **{
             k: "3 kV CC" if k.split(":")[1] == "aguja-las-maravillas" else "Sin electrificar"
             for k in maravillas
         },
@@ -2715,6 +2739,7 @@ async def test_segments_carry_their_attributes_with_source_and_date(
     assert {values[s] for s in guadix | enlace_moreda} == {"iberico"}
     assert {values[s] for s in cartagena} == {"iberico"}
     assert {values[s] for s in elx} == {"iberico"}
+    assert {values[s] for s in cieza} == {"iberico"}
     assert {values[s] for s in maravillas} == {"iberico"}
     assert {s.split(":")[1]: values[s] for s in cambiador_antequera} == {
         "antequera-santa-ana": "estandar",
@@ -2790,6 +2815,7 @@ async def test_segments_carry_their_attributes_with_source_and_date(
         *enlace_moreda,
         *cartagena,
         *elx,
+        *cieza,
         *maravillas,
         *cambiador_antequera,
         valorio,
@@ -3028,6 +3054,7 @@ async def test_projects_are_served_with_their_status_milestones_and_sketch(
         "antequera-av-maravillas-2026-03-16",
         "cambiador-antequera-2026-04-30",
         "huercal-almeria-2024-03-05",
+        "chinchilla-murcia-2022-09-01",
     }
 
 
@@ -3186,7 +3213,7 @@ async def test_closure_of_an_interrupted_segment_says_so(client: httpx.AsyncClie
     assert [via_huelva["length_km"], via_monfrague["length_km"]] == [766.9, 767.6]
     assert all("zafra-huelva" in x["line_ids"] for x in (via_huelva, via_monfrague))
     # Incluye los rodeos por Barcelona, por Valls y Reus, por Xàtiva o por Perales del Río.
-    assert res["omitted_alternatives"] == 67680
+    assert res["omitted_alternatives"] == 135356
     assert alt["line_ids"] == ["convencional-madrid-alcazar-cordoba"]
     assert by_manzanares["line_ids"] == [MZCR, CONV]
     assert [i["id"] for i in by_manzanares["interruptions"]] == [WORKS_CUT]
@@ -3210,7 +3237,7 @@ async def test_closure_before_the_interruptions_has_no_notes(client: httpx.Async
     res = r.json()
     assert res["interruptions"] == []
     assert not any("interrupción real" in c for c in res["caveats"])
-    assert (len(res["alternatives"]), res["omitted_alternatives"]) == (8, 67680)
+    assert (len(res["alternatives"]), res["omitted_alternatives"]) == (8, 135356)
     for alt in res["alternatives"]:
         assert alt["interruptions"] == [] and "no está disponible" not in alt["note"]
 
@@ -3390,6 +3417,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
         + 7  # Benalúa de Guadix a Almería
         + 3  # Balsicas, Torre-Pacheco y Cartagena
         + 7  # Los siete apeaderos y estaciones de Sant Gabriel a Callosa de Segura
+        + 3  # Hellín, Cieza y Archena-Fortuna
         + 32  # de Guadalajara a Grisén, sin repetir Calatayud ni Casetas
         + 1  # Alcalá de Henares
     )
@@ -3647,6 +3675,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
             + 5  # dependencias, trazado, equipamiento y corte antes de Almería
             + 7  # Cartagena, dependencias, dos cuadros de billetes y tres avisos del plan
             + 5  # Dependencias de la 336, relación de OSM, informe de Adif AV, Renfe y BOE
+            + 5  # Dependencias de la 320, relación de OSM, Camarillas y dos boletines
             + 4  # paradas del Jalón, dos relaciones y estudio de Transportes
             + 3  # dependencias y dos anejos del estudio de Hortaleza
         )
@@ -3718,7 +3747,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
     assert "la línea convencional Madrid – Guadalajara" in cov["notice"]
     assert "la línea convencional Torralba – Soria" in cov["notice"]
     assert (
-        "la línea convencional Valladolid – Burgos, la línea convencional Venta de Baños – Palencia, la línea convencional Palencia – León, la línea convencional Villabona de Asturias – Avilés, la línea convencional Quintana-Raneros – Ponferrada, la línea convencional Ponferrada – Monforte de Lemos, la línea convencional Monforte de Lemos – Ourense, la línea convencional Monforte de Lemos – Lugo – A Coruña, la línea convencional Betanzos-Infesta – Ferrol, la línea convencional Ourense – Vigo-Guixar, la línea convencional Guillarei – Tui – Frontera portuguesa, la línea convencional Angueira – Padrón – Vilagarcía de Arousa, la línea convencional Faxil – Portela – San Amaro, la línea convencional Arcade – Cesantes – Redondela, la línea convencional Ourense – O Carballiño – Santiago de Compostela, la línea convencional Medina del Campo – Zamora – Puebla de Sanabria, la línea convencional Cáceres – Valencia de Alcántara, la línea convencional Mérida – Zafra – Los Rosales, la línea convencional Zafra – Huelva, la línea convencional Córdoba – Sevilla por Palma del Río, la línea convencional Ciudad Real – Mérida por Puertollano, la línea convencional Bifurcación Utrera – Bobadilla por Osuna, la línea convencional Bobadilla – Málaga por El Chorro, la línea de ancho métrico Ferrol – Ribadeo, la línea de ancho métrico Ribadeo – Pravia, la línea de ancho métrico Pravia – Trubia, la línea de ancho métrico Oviedo – Trubia, la línea de ancho métrico Oviedo – Llanes – Santander, la línea de ancho métrico Santander – Bilbao La Concordia, la línea de ancho métrico La Asunción Universidad – Aranguren, la línea convencional Xàtiva – Alcoi, la línea convencional Bobadilla – Ronda – Algeciras, la línea convencional Antequera-Santa Ana – Las Maravillas – Antequera AV, la línea convencional Moreda – Guadix – Almería, la línea convencional El Reguerón – Cartagena y la línea convencional Alicante – El Reguerón por Elx"
+        "la línea convencional Valladolid – Burgos, la línea convencional Venta de Baños – Palencia, la línea convencional Palencia – León, la línea convencional Villabona de Asturias – Avilés, la línea convencional Quintana-Raneros – Ponferrada, la línea convencional Ponferrada – Monforte de Lemos, la línea convencional Monforte de Lemos – Ourense, la línea convencional Monforte de Lemos – Lugo – A Coruña, la línea convencional Betanzos-Infesta – Ferrol, la línea convencional Ourense – Vigo-Guixar, la línea convencional Guillarei – Tui – Frontera portuguesa, la línea convencional Angueira – Padrón – Vilagarcía de Arousa, la línea convencional Faxil – Portela – San Amaro, la línea convencional Arcade – Cesantes – Redondela, la línea convencional Ourense – O Carballiño – Santiago de Compostela, la línea convencional Medina del Campo – Zamora – Puebla de Sanabria, la línea convencional Cáceres – Valencia de Alcántara, la línea convencional Mérida – Zafra – Los Rosales, la línea convencional Zafra – Huelva, la línea convencional Córdoba – Sevilla por Palma del Río, la línea convencional Ciudad Real – Mérida por Puertollano, la línea convencional Bifurcación Utrera – Bobadilla por Osuna, la línea convencional Bobadilla – Málaga por El Chorro, la línea de ancho métrico Ferrol – Ribadeo, la línea de ancho métrico Ribadeo – Pravia, la línea de ancho métrico Pravia – Trubia, la línea de ancho métrico Oviedo – Trubia, la línea de ancho métrico Oviedo – Llanes – Santander, la línea de ancho métrico Santander – Bilbao La Concordia, la línea de ancho métrico La Asunción Universidad – Aranguren, la línea convencional Xàtiva – Alcoi, la línea convencional Bobadilla – Ronda – Algeciras, la línea convencional Antequera-Santa Ana – Las Maravillas – Antequera AV, la línea convencional Moreda – Guadix – Almería, la línea convencional El Reguerón – Cartagena, la línea convencional Alicante – El Reguerón por Elx y la línea convencional Chinchilla – Murcia"
         in cov["notice"]
     )
     assert [line["id"] for line in cov["lines"]] == [
@@ -3847,6 +3876,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
         "enlace-moreda",
         "murcia-cartagena",
         "alicante-elx-murcia",
+        "chinchilla-murcia",
     ]
     # la cobertura dice de qué conjunto de datos salen las cifras y el día de referencia
     # un conjunto por fuente de horarios: el de Ouigo y el de Renfe
@@ -4005,6 +4035,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
         "enlace-moreda": ["renfe"],
         "murcia-cartagena": ["renfe"],
         "alicante-elx-murcia": ["renfe"],
+        "chinchilla-murcia": ["renfe"],
         "guadalajara-casetas": ["renfe"],
         "madrid-guadalajara": ["renfe"],
         "logrono-miranda": ["renfe"],
@@ -4207,6 +4238,7 @@ async def test_segment_counts_are_split_by_operator(client: httpx.AsyncClient) -
     assert murcia.pop("aguja-el-regueron:murcia-del-carmen") == {"renfe": 30 + 20 + 1, "ouigo": 6}
     elx = [by for s, by in split.items() if s.startswith("alicante-elx-murcia:")]
     assert len(elx) == 12 and all(by == {"renfe": 6} for by in elx)
+    assert not any(by for s, by in split.items() if s.startswith("chinchilla-murcia:"))
     assert all(by == {"renfe": 30, "ouigo": 6} for by in murcia.values())
     # y por el enlace de Monforte del Cid, los 30 que pasan por Alicante
     link = f"{LINK_MONFORTE}:monforte-del-cid-av:bif-vinalopo"
@@ -4572,7 +4604,7 @@ async def test_closure_between_manzanares_and_ciudad_real_affects_the_diverted_t
         1134.4,
     ]
     assert all(a["line_ids"] != [CONV, LAV] for a in res["alternatives"])
-    assert res["omitted_alternatives"] == 1001560
+    assert res["omitted_alternatives"] == 1868046
     for option in res["alternatives"]:
         assert (option["from_node_id"], option["to_node_id"]) == ("manzanares", "ciudad-real")
         assert option["closed_line_length_km"] == 64.4
@@ -4653,7 +4685,7 @@ async def test_closure_hand_case(client: httpx.AsyncClient) -> None:
     # los dos que salen de la bifurcación de Torrejón de Velasco por Cuenca y Albacete y vuelven
     # por Alcázar de San Juan (709,4 y 967,0 km)
     # Incluye los rodeos por Barcelona, por Valls y Reus, por Xàtiva o por Perales del Río.
-    assert res["omitted_alternatives"] == 67680
+    assert res["omitted_alternatives"] == 135356
     assert [a["line_id"] for a in alt] == [CONV]
     assert alt[0]["from_node_id"] == "madrid-puerta-de-atocha" and alt[0]["to_node_id"] == "cordoba"
     assert alt[0]["length_km"] > alt[0]["closed_line_length_km"]
@@ -4744,7 +4776,7 @@ async def test_closure_between_urda_and_ciudad_real_finds_the_detour_through_man
     # la vuelta por Granada hasta la bifurcación de Málaga (698,3 km) no se lista, ni las tres
     # que salen de la bifurcación de Torrejón de Velasco por Cuenca y Albacete
     # con las de Barcelona (Vilanova o Vilafranca) y las que pasan por Xàtiva o por Perales del Río
-    assert r.json()["omitted_alternatives"] == 101520
+    assert r.json()["omitted_alternatives"] == 203034
     assert detour["line_ids"] == [CONV, MZCR]
     assert (detour["from_node_id"], detour["to_node_id"]) == (
         "madrid-puerta-de-atocha",
@@ -4777,7 +4809,7 @@ async def test_closure_with_a_scenario_adds_its_other_changes(client: httpx.Asyn
     assert convencional["line_ids"] == [CONV]
     assert [directa["length_km"], monfrague["length_km"]] == [766.9, 767.6]
     # Incluye los rodeos por Barcelona, por Valls y Reus, por Xàtiva o por Perales del Río.
-    assert r.json()["omitted_alternatives"] == 67681
+    assert r.json()["omitted_alternatives"] == 135357
     r = await client.post("/api/simulations/closure", json={**body, "scenario": "c~no:existe"})
     assert r.status_code == 422 and "Escenario no válido" in r.json()["detail"]
 
@@ -5359,6 +5391,7 @@ async def test_alternatives_count_the_trains_of_each_segment(client: httpx.Async
         "enlace-moreda",
         "murcia-cartagena",
         "alicante-elx-murcia",
+        "chinchilla-murcia",
     ]
     # ningún operador declarado se queda sin trenes: los de Iryo salen de una compilación no oficial
     assert out["missing_operator_ids"] == []
@@ -5591,6 +5624,7 @@ async def test_snapshot_parts_add_up_to_the_whole_network(
         "enlace-moreda",
         "murcia-cartagena",
         "alicante-elx-murcia",
+        "chinchilla-murcia",
     ]
     assert sorted(p.name for p in (tmp_path / "lines").iterdir()) == sorted(
         f"{line}.json" for line in result["lines"]

@@ -49,9 +49,37 @@ def test_the_loaded_network_has_no_loose_seams() -> None:
     assert 0 < report["connections"]["both_ends"] < total
 
 
-def test_a_connection_between_two_loaded_nodes_says_where_it_leads_from_each() -> None:
-    """La convencional de Chinchilla a Murcia y Cartagena llega a otro nodo cargado."""
-    (link,) = load_network_spec(ALBACETE).connections
+def _antes_de_cargar_la_320(tmp_path: Path) -> Path:
+    """Ejemplo de conexión con los dos extremos conocidos, conservado para las pruebas de errores."""
+    datos = json.loads(ALBACETE.read_text(encoding="utf-8"))
+    datos["connections"] = [
+        {
+            "id": "conv-chinchilla-murcia-cartagena",
+            "node_id": "bif-chinchilla",
+            "name": "Línea convencional Chinchilla – Murcia – Cartagena",
+            "towards": "Hellín, Cieza y Murcia, con continuación a Cartagena",
+            "to_node_id": "murcia-del-carmen",
+            "towards_back": "Cieza, Hellín y Chinchilla de Montearagón",
+            "status": "no_cargada",
+            "sketch": [
+                [-1.7005189, 38.9000079],
+                [-1.688437, 38.508776],
+                [-1.421702, 38.246609],
+                [-1.236037, 38.13132],
+                [-1.130582, 37.974629],
+            ],
+        }
+    ]
+    copia = tmp_path / ALBACETE.name
+    copia.write_text(json.dumps(datos, ensure_ascii=False), encoding="utf-8")
+    return copia
+
+
+def test_a_connection_between_two_loaded_nodes_says_where_it_leads_from_each(
+    tmp_path: Path,
+) -> None:
+    """Antes de cargar la 320 se conocían sus dos extremos."""
+    (link,) = load_network_spec(_antes_de_cargar_la_320(tmp_path)).connections
     assert (link.node_id, link.to_node_id) == ("bif-chinchilla", "murcia-del-carmen")
     assert "Cartagena" in link.towards and "Chinchilla" in (link.towards_back or "")
     assert link.to_node_id in {n.id for n in load_network_spec(MURCIA).nodes}
@@ -66,16 +94,18 @@ def test_lines_drawn_from_both_ends_are_one_connection_now() -> None:
     assert "conv-cordoba-sevilla" not in connections
     assert "conv-ciudad-real-badajoz" not in connections
     assert "conv-bif-utrera-marchena" not in connections
-    ends = {
-        "conv-chinchilla-murcia-cartagena": ("bif-chinchilla", "murcia-del-carmen"),
-    }
-    for connection, pair in ends.items():
-        assert (connections[connection].node_id, connections[connection].to_node_id) == pair
+    assert "conv-chinchilla-murcia-cartagena" not in connections
+    assert "conv-murcia-albacete-por-cieza" not in connections
+    cieza = load_network_spec(CURATED / "chinchilla-murcia.json")
+    assert (cieza.nodes[0].id, cieza.nodes[-1].id) == ("bif-chinchilla", "murcia-del-carmen")
+    assert cieza.nodes[0].shared and cieza.nodes[-1].shared
+    assert cieza.nodes[0].id in {n.id for n in load_network_spec(ALBACETE).nodes}
+    assert cieza.nodes[-1].id in {n.id for n in load_network_spec(MURCIA).nodes}
 
 
 def test_validate_asks_for_the_other_end(tmp_path: Path) -> None:
     undeclared = _changed(
-        ALBACETE,
+        _antes_de_cargar_la_320(tmp_path),
         tmp_path,
         {"to_node_id": None, "towards_back": None},
         "conv-chinchilla-murcia-cartagena",
@@ -88,13 +118,19 @@ def test_validate_asks_for_the_other_end(tmp_path: Path) -> None:
 
 def test_validate_checks_that_the_sketch_reaches_the_declared_node(tmp_path: Path) -> None:
     short = _changed(
-        ALBACETE, tmp_path, {"sketch": [[-1.7005, 38.9000]]}, "conv-chinchilla-murcia-cartagena"
+        _antes_de_cargar_la_320(tmp_path),
+        tmp_path,
+        {"sketch": [[-1.7005, 38.9000]]},
+        "conv-chinchilla-murcia-cartagena",
     )
     (problem,) = validate_connections([short, *_others(ALBACETE)], DATA_DIR)["problems"]
     assert "el croquis acaba a" in problem and "murcia-del-carmen" in problem
     assert CONNECTION_END_M == 300
     ausente = _changed(
-        ALBACETE, tmp_path, {"to_node_id": "estacion-ausente"}, "conv-chinchilla-murcia-cartagena"
+        _antes_de_cargar_la_320(tmp_path),
+        tmp_path,
+        {"to_node_id": "estacion-ausente"},
+        "conv-chinchilla-murcia-cartagena",
     )
     (missing,) = validate_connections([ausente, *_others(ALBACETE)], DATA_DIR)["problems"]
     assert "estacion-ausente" in missing and "no está cargado" in missing

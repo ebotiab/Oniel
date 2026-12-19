@@ -514,6 +514,7 @@ def test_snapshot_alternatives_add_up_with_the_counts_of_each_line(
         "enlace-moreda",
         "murcia-cartagena",
         "alicante-elx-murcia",
+        "chinchilla-murcia",
     ]
     coverage = _read("coverage.json")
     assert str(exported.date) == coverage["reference_date"]
@@ -675,7 +676,10 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
         for s in exported.segments
         if s.segment_id.startswith("murcia-cartagena:")
     ] == [(20, 20)] * 4
-    assert (len(none), len(without)) == (347, 793)
+    # La entrada occidental desde Cieza permite rodear el último tramo de la 354.
+    assert (len(none), len(without)) == (346, 793)
+    cieza = [s for s in exported.segments if s.segment_id.startswith("chinchilla-murcia:")]
+    assert [(s.trains, s.without_alternative) for s in cieza] == [(0, 0)] * 8
     assert [
         (s.trains, s.without_alternative)
         for s in exported.segments
@@ -973,6 +977,7 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
         "enlace-moreda:",
         "murcia-cartagena:",
         "alicante-elx-murcia:",
+        "chinchilla-murcia:",
         f"{LAV_OURENSE}:",
         f"{LAV_BURGOS}:",
         f"{LEON_GIJON}:",
@@ -1127,7 +1132,7 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     # 14123. Los otros cinco de Elx ya se contaron al pasar por el ramal de Cartagena.
     assert [(s.trains, s.without_alternative) for s in murcia] == [(6, 0)] + [(36, 10)] * 6 + [
         (56, 30),
-        (57, 57),
+        (57, 50),
     ]
     assert murcia[0].by_operator == {"ouigo": 2, "renfe": 4}
     assert all(s.by_operator == {"ouigo": 6, "renfe": 30} for s in murcia[1:-2])
@@ -1352,10 +1357,10 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     )
     # sin la C2 quedan 27 trenes de València a Xàtiva, 27 hasta la bifurcación de La Encina, 17
     # en la variante de Caudete, 21 hasta Villena y 40 de Villena a Alicante. En ninguno se quedan
-    # todos sin otro camino: lo tienen los que vienen de Barcelona
+    # todos sin otro camino. Desde Murcia se puede llegar a València por Cieza y Albacete.
     xativa = [s for s in exported.segments if s.segment_id.startswith("valencia-xativa-alicante:")]
     assert [s.trains for s in xativa] == [27] * 2 + [27, 17, 21] + [40] * 6
-    assert [s.without_alternative for s in xativa] == [8] * 3 + [7] * 2 + [26] * 6
+    assert [s.without_alternative for s in xativa] == [7] * 5 + [26] * 6
     # un regional de València a Vinaròs (151,0 km) no tiene otro camino: los 1.026 km por Madrid
     # no cuentan
     coast = _of(exported.segments, f"{MEDITERRANEO}:castello-de-la-plana:benicassim")

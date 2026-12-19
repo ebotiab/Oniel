@@ -987,6 +987,7 @@ def test_validate_reports_the_rules_and_no_problems() -> None:
         "enlace-moreda.json": {},
         "murcia-cartagena.json": {"desde-murcia": 108},
         "alicante-elx-murcia.json": {},
+        "chinchilla-murcia.json": {},
         "enlace-cambiador-burgos.json": {
             "cambiador-burgos-valladolid": 93,
             "cambiador-burgos-palencia": 6,

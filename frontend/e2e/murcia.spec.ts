@@ -54,9 +54,10 @@ test.describe('La línea de alta velocidad Monforte del Cid – Murcia', () => {
     await page.goto('/recorridos/madrid-puerta-de-atocha/murcia-del-carmen')
     const recorridos = page.getByTestId('recorrido')
     await expect(recorridos.first()).toBeVisible()
-    // el primero, más corto, junta la línea convencional hasta Albacete con la alta velocidad
-    // desde allí; el segundo es el de alta velocidad entero, por Cuenca
-    const porCuenca = recorridos.nth(1)
+    // El itinerario por Cieza es el más corto, aunque ahora no tenga trenes de viajeros.
+    await expect(recorridos.first()).toContainText('443,7 km')
+    const porCuenca = recorridos.filter({ hasText: '521,7 km · 1 h 58 min sin paradas' })
+    await expect(porCuenca).toHaveCount(1)
     await expect(porCuenca.locator('.recorrido-titulo')).toHaveText('Por Cuenca y Elche')
     await expect(porCuenca).toContainText('521,7 km · 1 h 58 min sin paradas')
     await expect(porCuenca).toContainText('Recorre cuatro líneas')
@@ -67,8 +68,12 @@ test.describe('La línea de alta velocidad Monforte del Cid – Murcia', () => {
     await page.goto('/recorridos/madrid-chamartin/murcia-del-carmen')
     const recorridos = page.getByTestId('recorrido')
     await expect(recorridos.first()).toBeVisible()
-    // es el segundo desde que está cargado el túnel de Atocha a Chamartín: el más corto en kilómetros
-    // (493,4 km) baja por él a Atocha y sigue por la línea convencional hasta Albacete
+    await expect(recorridos).toHaveCount(3)
+    await expect(recorridos.first()).toContainText('451,2 km')
+    await expect(recorridos.first()).toContainText('Sin circulación hoy')
+    await expect(recorridos.filter({ hasText: 'Sin circulación hoy' })).toHaveCount(1)
+    await expect(recorridos.nth(1)).toContainText('493,4 km')
+    // El recorrido de alta velocidad no pasa por la 320 ni por el túnel hasta Atocha.
     const altaVelocidad = recorridos.filter({ hasText: '529,5 km · 2 h 4 min sin paradas' })
     await expect(altaVelocidad).toContainText('Recorre tres líneas')
   })

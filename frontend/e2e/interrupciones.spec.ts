@@ -25,6 +25,16 @@ async function abrirLineaConvencional(page: Page) {
   await expect(page.getByTestId('esquema-tramo-16')).toBeAttached()
 }
 
+async function lineasConCorte(page: Page) {
+  await page.waitForFunction(() => (globalThis as unknown as ConMapa).__onielMap?.getSource('oniel-segments') !== undefined)
+  return page.evaluate(async () => {
+    const map = (globalThis as unknown as ConMapa).__onielMap!
+    const data = (await (map.getSource('oniel-segments') as GeoJSONSource).getData()) as FeatureCollection
+    const cortes = data.features.filter((f) => f.properties?.interrumpido)
+    return [...new Set(cortes.map((f) => String(f.properties?.oniel_id).split(':')[0]))]
+  })
+}
+
 test.describe('Interrupciones del servicio', () => {
   test.beforeEach(async ({ page }) => {
     await page.clock.setFixedTime(HOY)
@@ -122,7 +132,7 @@ test.describe('Interrupciones del servicio', () => {
   })
 
   test('antes del primer corte de la red no se marca nada', async ({ page }) => {
-    await page.clock.setFixedTime(new Date('2024-03-04T12:00:00+01:00'))
+    await page.clock.setFixedTime(new Date('2022-08-31T12:00:00+02:00'))
     await abrirLineaConvencional(page)
     await expect(page.getByTestId('esquema-tramo-16')).not.toHaveAttribute('data-interrumpido')
     await expect(page.getByTestId('cortes-linea')).toHaveCount(0)
@@ -132,6 +142,20 @@ test.describe('Interrupciones del servicio', () => {
     await expect(page.getByTestId('interrupcion')).toHaveCount(0)
   })
 
+  test('en marzo de 2024 sigue el corte por Cieza y no está cortada la convencional de Andalucía', async ({ page, isMobile }) => {
+    await page.clock.setFixedTime(new Date('2024-03-04T12:00:00+01:00'))
+    await abrirLineaConvencional(page)
+    await expect(page.getByTestId('esquema-tramo-16')).not.toHaveAttribute('data-interrumpido')
+    await expect(page.getByTestId('cortes-linea')).toHaveCount(0)
+    await expect(page.getByTestId('leyenda-interrupcion')).toHaveCount(isMobile ? 0 : 1)
+    expect(await lineasConCorte(page)).toEqual(['chinchilla-murcia'])
+    await page.goto(`/tramo/${TRAMO_CORTADO}`)
+    await expect(page.getByTestId('detalle-tramo')).toBeVisible()
+    await expect(page.getByTestId('interrupcion')).toHaveCount(0)
+    await page.goto('/linea/chinchilla-murcia')
+    await expect(page.getByTestId('cortes-linea')).toContainText('entre Bifurcación de Chinchilla de Montearagón y Murcia del Carmen desde el 1 de septiembre de 2022')
+  })
+
   test('en julio se muestran los cortes de Teruel, el Henares, el Jalón, Soria y el Miño, además del corte hacia Algeciras. Manzanares sigue abierta', async ({ page, isMobile }) => {
     await page.clock.setFixedTime(new Date('2026-07-27T12:00:00+02:00'))
     await abrirLineaConvencional(page)
@@ -139,21 +163,15 @@ test.describe('Interrupciones del servicio', () => {
     await expect(page.getByTestId('cortes-linea')).toHaveCount(0)
     // La leyenda general solo aparece en escritorio. El mapa y la cobertura son comunes.
     await expect(page.getByTestId('leyenda-interrupcion')).toHaveCount(isMobile ? 0 : 1)
-    await page.waitForFunction(() => (globalThis as unknown as ConMapa).__onielMap?.getSource('oniel-segments') !== undefined)
-    const lineas = await page.evaluate(async () => {
-      const map = (globalThis as unknown as ConMapa).__onielMap!
-      const data = (await (map.getSource('oniel-segments') as GeoJSONSource).getData()) as FeatureCollection
-      const cortes = data.features.filter((f) => f.properties?.interrumpido)
-      return [...new Set(cortes.map((f) => String(f.properties?.oniel_id).split(':')[0]))]
-    })
-    expect(lineas.sort()).toEqual(['antequera-av-las-maravillas', 'bobadilla-ronda-algeciras', 'enlace-cambiador-antequera', 'enlace-guillarei', 'guadalajara-casetas', 'guillarei-tui', 'madrid-guadalajara', 'moreda-guadix-almeria', 'ourense-vigo-guixar', 'torralba-soria', 'xativa-alcoi', 'zaragoza-teruel-sagunt'])
+    const lineas = await lineasConCorte(page)
+    expect(lineas.sort()).toEqual(['antequera-av-las-maravillas', 'bobadilla-ronda-algeciras', 'chinchilla-murcia', 'enlace-cambiador-antequera', 'enlace-guillarei', 'guadalajara-casetas', 'guillarei-tui', 'madrid-guadalajara', 'moreda-guadix-almeria', 'ourense-vigo-guixar', 'torralba-soria', 'xativa-alcoi', 'zaragoza-teruel-sagunt'])
     await page.goto(`/tramo/${TRAMO_CORTADO}`)
     await expect(page.getByTestId('detalle-tramo')).toBeVisible()
     await expect(page.getByTestId('interrupcion')).toHaveCount(0)
     await page.goto('/cobertura')
     const cortes = page.getByTestId('cobertura-interrupciones').getByTestId('interrupcion')
-    await expect(cortes).toHaveCount(12)
-    for (const tramo of ['Huércal-Viator – Almería', 'Bobadilla – Algeciras', 'Aguja de Las Maravillas – Antequera AV', 'Antequera-Santa Ana – Aguja sur de Antequera-Santa Ana', 'Aguja de la CIM de Zaragoza – Sagunt', 'Guadalajara – Casetas', 'Madrid-Chamartín – Guadalajara', 'Aguja de Torralba – Soria', 'Xàtiva – Alcoi', 'Guillarei – Aguja de entrada a Redondela', 'Aguja de Guillarei hacia Tui – Frontera de Tui', 'Aguja norte de Guillarei – Aguja de Guillarei hacia Tui']) {
+    await expect(cortes).toHaveCount(13)
+    for (const tramo of ['Huércal-Viator – Almería', 'Bobadilla – Algeciras', 'Bifurcación de Chinchilla de Montearagón – Murcia del Carmen', 'Aguja de Las Maravillas – Antequera AV', 'Antequera-Santa Ana – Aguja sur de Antequera-Santa Ana', 'Aguja de la CIM de Zaragoza – Sagunt', 'Guadalajara – Casetas', 'Madrid-Chamartín – Guadalajara', 'Aguja de Torralba – Soria', 'Xàtiva – Alcoi', 'Guillarei – Aguja de entrada a Redondela', 'Aguja de Guillarei hacia Tui – Frontera de Tui', 'Aguja norte de Guillarei – Aguja de Guillarei hacia Tui']) {
       await expect(cortes.filter({ hasText: tramo })).toHaveCount(1)
     }
   })
@@ -189,7 +207,8 @@ test.describe('Interrupciones del servicio', () => {
     await expect(page.getByTestId('detalle-nodo').locator('.lista-simple .senal.roja')).toHaveCount(2)
     await page.goto('/cobertura')
     const cobertura = page.getByTestId('cobertura-interrupciones')
-    await expect(cobertura.getByTestId('interrupcion')).toHaveCount(16)
+    await expect(cobertura.getByTestId('interrupcion')).toHaveCount(17)
+    await expect(cobertura).toContainText('Bifurcación de Chinchilla de Montearagón – Murcia del Carmen')
     await expect(cobertura).toContainText('Huércal-Viator – Almería')
     await expect(cobertura).toContainText('Bobadilla – Algeciras')
     await expect(cobertura).toContainText('Aguja de Las Maravillas – Antequera AV')

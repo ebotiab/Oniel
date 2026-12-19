@@ -155,6 +155,7 @@ class Settings(BaseSettings):
         "enlace-moreda",
         "murcia-cartagena",
         "alicante-elx-murcia",
+        "chinchilla-murcia",
         "bobadilla-el-chorro-malaga",
     ]
 

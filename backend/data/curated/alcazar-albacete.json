@@ -80,7 +80,6 @@
     {"attribute": "max_speed_kmh", "from_node": "almansa", "to_node": "la-encina", "value": 140, "source_id": "fcmaf-linea-300", "checked_on": "2026-11-26", "note": "Cuadro de velocidades, del PK 358,2 al 376,4. El mapa 3 de Adif rotula 160 para el ámbito más amplio."}
   ],
   "connections": [
-    {"id": "conv-chinchilla-murcia-cartagena", "node_id": "bif-chinchilla", "name": "Línea convencional Chinchilla – Murcia – Cartagena", "towards": "Hellín, Cieza y Murcia, con continuación a Cartagena", "to_node_id": "murcia-del-carmen", "towards_back": "Cieza, Hellín y Chinchilla de Montearagón", "status": "no_cargada", "sketch": [[-1.7005189, 38.9000079], [-1.688437, 38.508776], [-1.421702, 38.246609], [-1.236037, 38.13132], [-1.130582, 37.974629]]}
   ],
   "stop_mappings": {
     "60400": {"node": "alcazar-de-san-juan"},
