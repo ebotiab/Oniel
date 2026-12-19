@@ -21675,6 +21675,114 @@
       "coverage": "Vía ibérica electrificada de la línea 132 y velocidades de sus distintos tramos. La geometría que se dibuja es la de Adif.",
       "notes": "Descarga íntegra de la relación 18802492 el 19/12/2026. La vía 65820269 lleva 85 km/h en el túnel de El Padrún y la 1428775577, 130 km/h en el túnel corto del lado de Oviedo.",
       "file": "raw/osm/relation_18802492_variante_olloniego_2026-12-19.json"
+    },
+    {
+      "id": "renfe-130-17-04170",
+      "name": "Paso del 04170 junto al río Lena hacia Villallana el 17/12/2026",
+      "publisher": "Renfe Viajeros",
+      "url": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
+      "license": "Renfe Viajeros. CC BY 4.0.",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "retrieved_on": "2026-12-17",
+      "coverage": "3 posiciones distintas del viaje 0417012026-12-17 entre Ujo y Villallana. La sección de Adif es la 061300170.",
+      "notes": "Se conservan la cabecera y las entidades del tren de cada mensaje, la fecha de consulta y la huella de la descarga. La marca de la cabecera y la consulta difieren alrededor de una hora. En Madrid corresponden al mismo día. Las posiciones identifican el trazado, sin dar horas de paso.",
+      "file": "raw/renfe/renfe_130_04170_2026-12-17.json"
+    },
+    {
+      "id": "renfe-130-17-04190",
+      "name": "Paso del 04190 junto al río Lena hacia Villallana el 17/12/2026",
+      "publisher": "Renfe Viajeros",
+      "url": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
+      "license": "Renfe Viajeros. CC BY 4.0.",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "retrieved_on": "2026-12-17",
+      "coverage": "3 posiciones distintas del viaje 0419012026-12-16+0419022026-12-16 entre Ujo y Villallana. La sección de Adif es la 061300170.",
+      "notes": "Se conservan la cabecera y las entidades del tren de cada mensaje, la fecha de consulta y la huella de la descarga. La marca de la cabecera y la consulta difieren alrededor de una hora. En Madrid corresponden al mismo día. Las posiciones identifican el trazado, sin dar horas de paso.",
+      "file": "raw/renfe/renfe_130_04190_2026-12-17.json"
+    },
+    {
+      "id": "renfe-130-18-04060",
+      "name": "Paso del 04060 junto al río Lena hacia Villallana el 18/12/2026",
+      "publisher": "Renfe Viajeros",
+      "url": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
+      "license": "Renfe Viajeros. CC BY 4.0.",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "retrieved_on": "2026-12-18",
+      "coverage": "5 posiciones distintas del viaje 0406012026-12-17 entre Ujo y Villallana. La sección de Adif es la 061300170.",
+      "notes": "Se conservan la cabecera y las entidades del tren de cada mensaje, la fecha de consulta y la huella de la descarga. La marca de la cabecera y la consulta difieren alrededor de una hora. En Madrid corresponden al mismo día. Las posiciones identifican el trazado, sin dar horas de paso.",
+      "file": "raw/renfe/renfe_130_04060_2026-12-18.json"
+    },
+    {
+      "id": "renfe-130-18-04080",
+      "name": "Paso del 04080 junto al río Lena hacia Villallana el 18/12/2026",
+      "publisher": "Renfe Viajeros",
+      "url": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
+      "license": "Renfe Viajeros. CC BY 4.0.",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "retrieved_on": "2026-12-18",
+      "coverage": "5 posiciones distintas del viaje 0408012026-12-18 entre Ujo y Villallana. La sección de Adif es la 061300170.",
+      "notes": "Se conservan la cabecera y las entidades del tren de cada mensaje, la fecha de consulta y la huella de la descarga. La marca de la cabecera y la consulta difieren alrededor de una hora. En Madrid corresponden al mismo día. Las posiciones identifican el trazado, sin dar horas de paso.",
+      "file": "raw/renfe/renfe_130_04080_2026-12-18.json"
+    },
+    {
+      "id": "renfe-130-18-04110",
+      "name": "Paso del 04110 junto al río Lena hacia Villallana el 18/12/2026",
+      "publisher": "Renfe Viajeros",
+      "url": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
+      "license": "Renfe Viajeros. CC BY 4.0.",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "retrieved_on": "2026-12-18",
+      "coverage": "5 posiciones distintas del viaje 0411012026-12-17 entre Ujo y Villallana. La sección de Adif es la 061300170.",
+      "notes": "Se conservan la cabecera y las entidades del tren de cada mensaje, la fecha de consulta y la huella de la descarga. La marca de la cabecera y la consulta difieren alrededor de una hora. En Madrid corresponden al mismo día. Las posiciones identifican el trazado, sin dar horas de paso.",
+      "file": "raw/renfe/renfe_130_04110_2026-12-18.json"
+    },
+    {
+      "id": "renfe-130-18-04140",
+      "name": "Paso del 04140 junto al río Lena hacia Villallana el 18/12/2026",
+      "publisher": "Renfe Viajeros",
+      "url": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
+      "license": "Renfe Viajeros. CC BY 4.0.",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "retrieved_on": "2026-12-18",
+      "coverage": "5 posiciones distintas del viaje 0414012026-12-18 entre Ujo y Villallana. La sección de Adif es la 061300170.",
+      "notes": "Se conservan la cabecera y las entidades del tren de cada mensaje, la fecha de consulta y la huella de la descarga. La marca de la cabecera y la consulta difieren alrededor de una hora. En Madrid corresponden al mismo día. Las posiciones identifican el trazado, sin dar horas de paso.",
+      "file": "raw/renfe/renfe_130_04140_2026-12-18.json"
+    },
+    {
+      "id": "renfe-130-18-04170",
+      "name": "Paso del 04170 junto al río Lena hacia Villallana el 18/12/2026",
+      "publisher": "Renfe Viajeros",
+      "url": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
+      "license": "Renfe Viajeros. CC BY 4.0.",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "retrieved_on": "2026-12-18",
+      "coverage": "4 posiciones distintas del viaje 0417012026-12-18 entre Ujo y Villallana. La sección de Adif es la 061300170.",
+      "notes": "Se conservan la cabecera y las entidades del tren de cada mensaje, la fecha de consulta y la huella de la descarga. La marca de la cabecera y la consulta difieren alrededor de una hora. En Madrid corresponden al mismo día. Las posiciones identifican el trazado, sin dar horas de paso.",
+      "file": "raw/renfe/renfe_130_04170_2026-12-18.json"
+    },
+    {
+      "id": "renfe-130-18-04190",
+      "name": "Paso del 04190 junto al río Lena hacia Villallana el 18/12/2026",
+      "publisher": "Renfe Viajeros",
+      "url": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
+      "license": "Renfe Viajeros. CC BY 4.0.",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "retrieved_on": "2026-12-18",
+      "coverage": "5 posiciones distintas del viaje 0419012026-12-17+0419022026-12-17 entre Ujo y Villallana. La sección de Adif es la 061300170.",
+      "notes": "Se conservan la cabecera y las entidades del tren de cada mensaje, la fecha de consulta y la huella de la descarga. La marca de la cabecera y la consulta difieren alrededor de una hora. En Madrid corresponden al mismo día. Las posiciones identifican el trazado, sin dar horas de paso.",
+      "file": "raw/renfe/renfe_130_04190_2026-12-18.json"
+    },
+    {
+      "id": "renfe-130-17-04060",
+      "name": "Paso del 04060 junto al río Lena hacia Villallana el 17/12/2026",
+      "publisher": "Renfe Viajeros",
+      "url": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
+      "license": "Renfe Viajeros. CC BY 4.0.",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "retrieved_on": "2026-12-17",
+      "coverage": "2 posiciones distintas del viaje 0406012026-12-16 entre Ujo y Villallana. La sección de Adif es la 061300170.",
+      "notes": "Se conservan la cabecera y las entidades del tren de cada mensaje, la fecha de consulta y la huella de la descarga. La marca de la cabecera y la consulta difieren alrededor de una hora. En Madrid corresponden al mismo día. Las posiciones identifican el trazado, sin dar horas de paso.",
+      "file": "raw/renfe/renfe_130_04060_2026-12-17.json"
     }
   ]
 }

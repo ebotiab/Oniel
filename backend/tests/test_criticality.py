@@ -467,6 +467,7 @@ def test_snapshot_alternatives_add_up_with_the_counts_of_each_line(
         "zaragoza-teruel-sagunt",
         "enlace-pasillo-verde",
         "villalba-segovia",
+        "villallana-ujo",
         "guadalajara-casetas",
         "madrid-guadalajara",
         "torralba-soria",
@@ -680,8 +681,8 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     ] == [(20, 20)] * 4
     # La entrada occidental desde Cieza permite rodear el último tramo de la 354.
     # Los tres tramos de la variante de Pajares tienen otro camino por Busdongo.
-    # En el Padrún quedan dos accesos comunes y dos trazados alternativos entre ellos.
-    assert (len(none), len(without)) == (344, 791)
+    # Tanto en El Padrún como en Villallana hay dos accesos comunes y dos trazados alternativos.
+    assert (len(none), len(without)) == (345, 792)
     cieza = [s for s in exported.segments if s.segment_id.startswith("chinchilla-murcia:")]
     assert [(s.trains, s.without_alternative) for s in cieza] == [(0, 0)] * 8
     assert [
@@ -925,7 +926,13 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     # y vuelven a compartir la vía en Pola de Lena.
     gijon = [s for s in exported.segments if s.segment_id.startswith(f"{LEON_GIJON}:")]
     assert [(s.trains, s.without_alternative) for s in gijon] == (
-        [(16, 16)] + [(14, 0)] * 3 + [(16, 16)] * 3 + [(16, 0)] + [(16, 16)] * 3 + [(14, 14)] * 2
+        [(16, 16)]
+        + [(14, 0)] * 3
+        + [(16, 16), (16, 0)]
+        + [(16, 16)] * 3
+        + [(16, 0)]
+        + [(16, 16)] * 3
+        + [(14, 14)] * 2
     )
     assert _of(gijon, f"{LEON_GIJON}:la-robla-av:campomanes-av").with_alternative == 14
     rampa = [s for s in exported.segments if s.segment_id.startswith("rampa-pajares:")]
@@ -1014,6 +1021,7 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
         f"{LINK}:",
         "madrid-avila-valladolid:",
         "villalba-segovia:",
+        "villallana-ujo:",
         "palencia-santander:",
         "zaragoza-castejon-logrono:",
         "castejon-pamplona:",

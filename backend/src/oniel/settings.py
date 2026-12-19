@@ -158,6 +158,7 @@ class Settings(BaseSettings):
         "chinchilla-murcia",
         "rampa-pajares",
         "variante-olloniego",
+        "villallana-ujo",
         "bobadilla-el-chorro-malaga",
     ]
 

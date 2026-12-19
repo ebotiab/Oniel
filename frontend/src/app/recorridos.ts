@@ -75,6 +75,10 @@ export function lineaRecta(a: { lon: number; lat: number }, b: { lon: number; la
   return 2 * 6371.0088 * Math.asin(Math.sqrt(h))
 }
 
+function mismosNodos(a: Route, b: Route): boolean {
+  return a.node_ids.length === b.node_ids.length && a.node_ids.every((id, i) => id === b.node_ids[i])
+}
+
 const NUMERO = ['cero', 'una', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho']
 
 /** «A», «A y B», «A, B y C». */
@@ -238,14 +242,18 @@ function nombrar(recorridos: Recorrido[], graph: Graph, lines: Map<string, LineS
     if (line) r.titulo += lineKind(line) === 'alta velocidad' ? ' y la alta velocidad' : ' y la línea convencional'
   }
   // Una variante sin paradas puede unir los mismos nodos que la vía directa.
-  // El tipo de línea no permite distinguir los dos caminos de El Padrún.
+  // Un tren puede pasar por el río Lena, por Olloniego o por ambos.
   for (const r of recorridos) {
-    const variante = r.route.line_ids.map((id) => lines.get(id)).find((l) => l?.name.startsWith('Variante de '))
-    if (!variante) continue
-    const directa = recorridos.find((o) => !o.route.line_ids.includes(variante.id)
-      && o.route.node_ids.length === r.route.node_ids.length
-      && o.route.node_ids.every((id, i) => id === r.route.node_ids[i]))
-    if (directa) r.titulo = 'Por la ' + variante.name.replace(/^Variante/, 'variante')
+    const paralelas = recorridos.filter((o) => o !== r && mismosNodos(o.route, r.route))
+    if (!paralelas.length) continue
+    const variantes = r.route.line_ids.flatMap((id) => {
+      if (paralelas.every((o) => o.route.line_ids.includes(id))) return []
+      const nombre = lines.get(id)?.name
+      if (nombre?.startsWith('Variante de ')) return ['la ' + nombre.replace(/^Variante/, 'variante')]
+      const por = nombre?.split(' por ')[1]
+      return por ? [por] : []
+    })
+    if (variantes.length) r.titulo = 'Por ' + enumerar(variantes)
   }
   // Y dos de una sola línea del mismo tipo (dos líneas convencionales), por el nombre de su línea.
   for (const r of recorridos) {
@@ -400,6 +408,13 @@ export function compararRecorridos(
   const preferidos = found.filter((r) => !aplazados.has(r))
   const visibles = preferidos.slice(0, RECORRIDOS_A_LA_VISTA)
   if (preferidos.length > visibles.length) {
+    // En Asturias, combinar Villallana y Olloniego da cuatro opciones
+    // con idénticas paradas. Dejar sitio para el rodeo por Busdongo.
+    const primera = visibles[0]
+    if (primera && visibles.every((r) => mismosNodos(r, primera))) {
+      const distinta = preferidos.find((r) => !mismosNodos(r, primera))
+      if (distinta) visibles[visibles.length - 1] = distinta
+    }
     for (const [enlace, estacion] of graph.linkReversalAt) {
       // Hacia el cambiador de Villamuriel se usa solo un brazo de Magaz.
       // Ese recorrido no repite el acceso que atraviesa todo el ramal.

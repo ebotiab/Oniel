@@ -24,7 +24,7 @@ test('las dos vías de El Padrún tienen un esquema propio y se pueden distingui
   await expect(esquema.getByTestId('esquema-nodo-padrun-norte')).toBeVisible()
   await expect(esquema.getByTestId('esquema-nodo-olloniego')).toHaveCount(0)
   await page.goto('/linea/leon-oviedo-gijon')
-  await expect(esquema.getByRole('button', { name: /^Tramo / })).toHaveCount(13)
+  await expect(esquema.getByRole('button', { name: /^Tramo / })).toHaveCount(15)
   await expect(esquema.getByTestId('esquema-nodo-padrun-sur')).toBeVisible()
   await expect(esquema.getByTestId('esquema-nodo-padrun-norte')).toBeVisible()
 })
