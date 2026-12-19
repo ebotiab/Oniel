@@ -3681,7 +3681,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
             + 5  # horarios y avisos para Castelldefels, Caspe y Les Borges Blanques
             + 3  # planes de transporte de Soria, el Jalón y Teruel
             + 1  # tramos V68 de Adif y Adif AV, para el túnel de Girona
-            + 6  # dependencias de la 240 y cinco posiciones de Renfe en la 276
+            + 13  # dependencias de la 240 y doce posiciones de Renfe en la 276
             + 4  # eje de la 068, cánones de Adif AV, recorrido de Fomento y oferta de Renfe
             + 4  # eje y vías de la 044, desvíos del canal de acceso
             + 4  # dos avisos de Renfe y dos posiciones del 08061 junto a Urda
