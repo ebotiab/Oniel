@@ -38,10 +38,11 @@ test.describe('La línea de alta velocidad Monforte del Cid – Murcia', () => {
     await expect(esquema).toContainText('Murcia del Carmen')
   })
 
-  test('la entrada a Murcia es de vía única y de ancho mixto, y en esta línea no falta ningún operador', async ({ page }) => {
+  test('la entrada a Murcia es de vía doble y de ancho mixto, y en esta línea no falta ningún operador', async ({ page }) => {
     await page.goto('/tramo/lav-monforte-murcia:bif-el-regueron:murcia-del-carmen')
     const ficha = page.getByTestId('detalle-tramo')
     await expect(ficha).toBeVisible()
+    await expect(page.getByTestId('tramo-vias')).toHaveText('Vía doble')
     await expect(page.getByTestId('tramo-atributo-gauge')).toContainText('Mixto')
     await expect(page.getByTestId('tramo-atributo-proteccion_tren')).toHaveText('ERTMS de nivel 2 y ASFA')
     await expect(page.getByTestId('tramo-atributo-bloqueo')).toHaveText('De control automático')

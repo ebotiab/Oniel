@@ -512,6 +512,7 @@ def test_snapshot_alternatives_add_up_with_the_counts_of_each_line(
         "enlace-cambiador-antequera",
         "moreda-guadix-almeria",
         "enlace-moreda",
+        "murcia-cartagena",
     ]
     coverage = _read("coverage.json")
     assert str(exported.date) == coverage["reference_date"]
@@ -668,7 +669,12 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
         for s in exported.segments
         if s.segment_id.startswith("moreda-guadix-almeria:")
     ] == [(0, 0), *([(10, 10)] * 7), (0, 0)]
-    assert (len(none), len(without)) == (350, 778)
+    assert [
+        (s.trains, s.without_alternative)
+        for s in exported.segments
+        if s.segment_id.startswith("murcia-cartagena:")
+    ] == [(20, 20)] * 4
+    assert (len(none), len(without)) == (354, 782)
     assert [
         (s.trains, s.without_alternative)
         for s in exported.segments
@@ -964,6 +970,7 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
         "enlace-cambiador-antequera:",
         "moreda-guadix-almeria:",
         "enlace-moreda:",
+        "murcia-cartagena:",
         f"{LAV_OURENSE}:",
         f"{LAV_BURGOS}:",
         f"{LEON_GIJON}:",
@@ -1108,15 +1115,18 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     ]
     # (desde la línea de València a Alicante por Xàtiva, los de Madrid a Alicante tienen la vuelta
     # por València y Xàtiva, 95 km más: solo se quedan sin otro camino los 20 de Alicante a Murcia)
-    # a Murcia solo llega la alta velocidad de Monforte del Cid: ninguno de sus ocho tramos tiene
-    # otro camino. Por el primero solo pasan los 6 trenes de Madrid que no entran en Alicante; en
+    # La línea de Cartagena termina en el mismo acceso y no proporciona
+    # otro camino. Por el primer tramo pasan los seis de Madrid que no entran en Alicante; en
     # la bifurcación Vinalopó se suman los 30 que vienen de Alicante por el enlace de Monforte
-    # del Cid, y son 36 hasta Murcia
+    # del Cid. Desde El Reguerón se suman los veinte de Cartagena.
     murcia = [s for s in exported.segments if s.segment_id.startswith(f"{LAV_MURCIA}:")]
     # (los 6 del primero sí lo tienen desde la línea de València a Alicante: la vuelta por València)
-    assert [(s.trains, s.without_alternative) for s in murcia] == [(6, 0)] + [(36, 36)] * 7
+    assert [(s.trains, s.without_alternative) for s in murcia] == [(6, 0)] + [(36, 36)] * 6 + [
+        (56, 56)
+    ]
     assert murcia[0].by_operator == {"ouigo": 2, "renfe": 4}
-    assert all(s.by_operator == {"ouigo": 6, "renfe": 30} for s in murcia[1:])
+    assert all(s.by_operator == {"ouigo": 6, "renfe": 30} for s in murcia[1:-1])
+    assert murcia[-1].by_operator == {"ouigo": 6, "renfe": 50}
     # el enlace tampoco tiene otro camino: los otros dos lados de su triángulo obligarían a
     # invertir la marcha en la bifurcación de Murcia
     link = _of(exported.segments, f"{LINK}:monforte-del-cid-av:bif-vinalopo")

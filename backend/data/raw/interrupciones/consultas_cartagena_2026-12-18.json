@@ -1,0 +1,23 @@
+{
+  "descripcion": "Plazas regionales entre Cartagena y Murcia en trenes que siguen a València o vienen de allí. Se guardan referencias y comprobaciones de los cuadros de Renfe.",
+  "consultas": [
+    {
+      "source_id": "renfe-billetes-cartagena-2026-11",
+      "titulo": "Trenes de servicios comerciales de Renfe del 11 de noviembre de 2026",
+      "url": "https://grupo.renfe.com/content/dam/grupo-renfe/sala-de-prensa/sala-de-prensa/general/pdf-y-otros/Trenes%20Servicios%20Comerciales%2011%20noviembre%202026.pdf",
+      "consulta": "2026-12-18T22:05:41+01:00",
+      "sha256": "b93da3641bbf9bfd652d0186f7423ef54231b299319f2558f17fa582b995515f",
+      "resumen": "El cuadro del 11 de noviembre identifica los pares 37460 y 01460 hacia València y 01463 y 37463 hacia Cartagena. El billete regional admite bajadas desde Cartagena y subidas en sentido contrario.",
+      "alcance": "Identidad de las dos ofertas entre Cartagena y Murcia. Los días y horas se cotejan en cada edición de Renfe."
+    },
+    {
+      "source_id": "renfe-billetes-cartagena-proximidad",
+      "titulo": "Horarios de Proximidad de Murcia a Cartagena desde el 10 de diciembre de 2023",
+      "url": "https://www.renfe.com/content/dam/renfe/es/Viajeros/Secciones/proximidad/horarios-proximidad-24.pdf",
+      "consulta": "2026-12-18T23:45:43+01:00",
+      "sha256": "580dfdcd54eced375d75d438119275ade8fb4e08068522690df138f6a0ff256f",
+      "resumen": "El 38604 y el 38302 siguen a València. El 38623 viene de València y sale de Torre-Pacheco a las 21:05. En el horario nacional el 35623 llega a las 21:04 y sale a las 21:05. La oferta parcial da las 21:04 también como salida.",
+      "alcance": "El cuadro histórico permite identificar los trenes. Los calendarios y las horas se toman de los GTFS de cada edición, sin trasladar fechas antiguas."
+    }
+  ]
+}

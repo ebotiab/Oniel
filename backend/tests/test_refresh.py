@@ -250,6 +250,10 @@ def test_el_recorte_de_jaen_no_se_extiende_a_otra_edicion(data_dir: Path, tmp_pa
         # Las dos plazas regionales de los trenes de Madrid a Huércal-Viator
         # se publican con un segundo número cada día. En los diez trenes
         # se compara el viaje original y el recortado en Huércal-Viator.
+        # En Murcia cambian los extremos de los dos Intercity, con el viaje
+        # de ida y el de vuelta antes y después del ajuste. Hay cuatro
+        # autobuses de Albacete y cuatro billetes duplicados diarios. El
+        # quinto billete, el 38604, solo se ofrece veinte días.
         1738
         + 552
         + 184
@@ -261,7 +265,10 @@ def test_el_recorte_de_jaen_no_se_extiende_a_otra_edicion(data_dir: Path, tmp_pa
         + 431
         + 12 * 28
         + 2 * 28
-        + 2 * 10 * 28,
+        + 2 * 10 * 28
+        + 2 * 2 * 28
+        + (4 + 4) * 28
+        + 20,
     )
     editions = [f for f in load_feeds(path) if f.source_id == FEED_SOURCE_ID]
     assert any(c.source_id == "renfe-md-almuradiel-2026-12-17" for c in editions[0].trip_changes)

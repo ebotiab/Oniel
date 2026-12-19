@@ -670,6 +670,24 @@ class SharedSection(BaseModel):
     train_only_stop: tuple[str, int, int] | None = None
     # Una diferencia horaria localizada, solo si se ha cotejado en las dos ofertas.
     difference: tuple[str, tuple[int, int], tuple[int, int]] | None = None
+    # Un billete regional puede autorizar paradas que el de larga distancia
+    # reserva a la subida (o a la bajada). Se coteja el extremo completo.
+    regional_pickups: tuple[str, ...] = ()
+    regional_drop_offs: tuple[str, ...] = ()
+
+    @model_validator(mode="after")
+    def _access(self) -> SharedSection:
+        calls = self.regional_pickups + self.regional_drop_offs
+        if calls and (
+            self.regional_pickups
+            and self.regional_drop_offs
+            or self.train_only_stop
+            or self.difference
+            or len(set(calls)) != len(calls)
+            or not all(calls)
+        ):
+            raise ValueError("Acceso regional incompatible con el tramo compartido")
+        return self
 
 
 class ConfirmedDeparture(BaseModel):

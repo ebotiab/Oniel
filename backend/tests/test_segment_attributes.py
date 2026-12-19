@@ -262,6 +262,7 @@ def test_validate_reports_coverage_and_unregistered_sources(tmp_path: Path) -> N
             "enlace-cambiador-antequera": 2,
             "moreda-guadix-almeria": 9,
             "enlace-moreda": 1,
+            "murcia-cartagena": 4,
             "guillarei-tui": 3,
             "enlace-guillarei": 1,
             "guadalajara-casetas": 35,
@@ -331,6 +332,7 @@ def test_validate_reports_coverage_and_unregistered_sources(tmp_path: Path) -> N
             "enlace-cambiador-antequera": 2,
             "moreda-guadix-almeria": 9,
             "enlace-moreda": 1,
+            "murcia-cartagena": 4,
             "lav-olmedo-ourense": 1,
             "guillarei-tui": 3,
             "enlace-guillarei": 1,
@@ -420,6 +422,7 @@ def test_validate_reports_coverage_and_unregistered_sources(tmp_path: Path) -> N
             "antequera-av-las-maravillas": 3,
             "moreda-guadix-almeria": 8,
             "enlace-moreda": 1,
+            "murcia-cartagena": 4,
             "bobadilla-el-chorro-malaga": 5,
             "ferrol-ribadeo": 51,
             "ribadeo-pravia": 35,
@@ -686,6 +689,14 @@ def test_every_segment_of_every_loaded_line_has_its_signalling_with_source_and_d
                             BLOQUEO: "bau" if via_unica else "bab",
                             MANDO: "ctc",
                         }[attribute]
+                    )
+                    continue
+                if net.spec.line.id == "murcia-cartagena":
+                    assert value.checked_on == dt.date(2026, 12, 19)
+                    assert value.source_id == DR
+                    assert (
+                        value.value
+                        == {PROTECCION_TREN: "asfa", BLOQUEO: "blau", MANDO: "ctc"}[attribute]
                     )
                     continue
                 if net.spec.line.id in {"moreda-guadix-almeria", "enlace-moreda"}:
@@ -1060,6 +1071,11 @@ def test_every_segment_of_every_loaded_line_has_its_signalling_with_source_and_d
                 if net.spec.line.id == "llers-frontera-pertus":
                     assert value.source_id == "lfp-red-2027"
                     assert value.checked_on == dt.date(2026, 12, 16)
+                    continue
+                if net.spec.line.id == "lav-monforte-murcia" and attribute == BLOQUEO:
+                    assert value.source_id == DR
+                    assert value.checked_on == dt.date(2026, 12, 19)
+                    assert value.value == "bca"
                     continue
                 assert value.source_id == source
                 assert value.checked_on in (

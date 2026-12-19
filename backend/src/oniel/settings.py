@@ -153,6 +153,7 @@ class Settings(BaseSettings):
         "enlace-cambiador-antequera",
         "moreda-guadix-almeria",
         "enlace-moreda",
+        "murcia-cartagena",
         "bobadilla-el-chorro-malaga",
     ]
 

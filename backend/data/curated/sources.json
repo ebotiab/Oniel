@@ -1562,6 +1562,127 @@
           "shared_section": {
             "train_number": "02366"
           }
+        },
+        {
+          "source_id": "renfe-billetes-cartagena-2026-11",
+          "trip_ids": [
+            "3746012026-11-07",
+            "3746012026-12-13",
+            "3746012027-01-01"
+          ],
+          "shared_section": {
+            "train_number": "01460",
+            "regional_drop_offs": [
+              "61304",
+              "61303",
+              "61200"
+            ]
+          },
+          "period": [
+            "2026-11-08",
+            "2027-01-24"
+          ]
+        },
+        {
+          "source_id": "renfe-billetes-cartagena-2026-11",
+          "trip_ids": [
+            "3746312026-11-07",
+            "3746312026-12-13",
+            "3746312027-01-01"
+          ],
+          "shared_section": {
+            "train_number": "01463",
+            "regional_pickups": [
+              "61200",
+              "61303",
+              "61304"
+            ]
+          },
+          "period": [
+            "2026-11-08",
+            "2027-01-24"
+          ]
+        },
+        {
+          "source_id": "renfe-billetes-cartagena-proximidad",
+          "trip_ids": [
+            "3860412026-11-07",
+            "3860412026-12-13"
+          ],
+          "shared_section": {
+            "train_number": "35604"
+          },
+          "period": [
+            "2026-11-08",
+            "2027-01-22"
+          ]
+        },
+        {
+          "source_id": "renfe-billetes-cartagena-proximidad",
+          "trip_ids": [
+            "3862312026-11-07",
+            "3862312026-12-13"
+          ],
+          "shared_section": {
+            "train_number": "35623",
+            "difference": [
+              "61304",
+              [
+                75840,
+                75840
+              ],
+              [
+                75840,
+                75900
+              ]
+            ]
+          }
+        },
+        {
+          "source_id": "renfe-billetes-cartagena-proximidad",
+          "trip_ids": [
+            "3830212026-11-07",
+            "3830212026-12-13"
+          ],
+          "shared_section": {
+            "train_number": "14202"
+          }
+        },
+        {
+          "source_id": "renfe-pat-lorca-2022",
+          "road": [
+            "06006",
+            "06003",
+            "06002"
+          ],
+          "trip_ids": [
+            "0146022026-11-08",
+            "0146022026-11-09",
+            "0146022026-11-14",
+            "0146022026-11-16",
+            "0146022026-12-13",
+            "0146322026-11-08",
+            "0146322026-11-09",
+            "0146322026-11-14",
+            "0146322026-11-16",
+            "0146322026-12-13"
+          ]
+        },
+        {
+          "source_id": "gobierno-pat-albacete-cartagena",
+          "road": "todo",
+          "trip_ids": [
+            "1109212026-11-08",
+            "1109212026-12-13",
+            "1109312026-11-08",
+            "1109312026-12-13",
+            "1109312026-12-26",
+            "1109322026-12-25",
+            "1118212026-11-08",
+            "1118212026-12-13",
+            "1118312026-11-08",
+            "1118312026-12-13"
+          ]
         }
       ]
     },
@@ -3090,6 +3211,121 @@
           "shared_section": {
             "train_number": "02366"
           }
+        },
+        {
+          "source_id": "renfe-billetes-cartagena-2026-11",
+          "trip_ids": [
+            "3746012026-11-11",
+            "3746012026-12-13",
+            "3746012027-01-01"
+          ],
+          "shared_section": {
+            "train_number": "01460",
+            "regional_drop_offs": [
+              "61304",
+              "61303",
+              "61200"
+            ]
+          },
+          "period": [
+            "2026-11-12",
+            "2027-01-24"
+          ]
+        },
+        {
+          "source_id": "renfe-billetes-cartagena-2026-11",
+          "trip_ids": [
+            "3746312026-11-11",
+            "3746312026-12-13",
+            "3746312027-01-01"
+          ],
+          "shared_section": {
+            "train_number": "01463",
+            "regional_pickups": [
+              "61200",
+              "61303",
+              "61304"
+            ]
+          },
+          "period": [
+            "2026-11-12",
+            "2027-01-24"
+          ]
+        },
+        {
+          "source_id": "renfe-billetes-cartagena-proximidad",
+          "trip_ids": [
+            "3860412026-11-11",
+            "3860412026-12-13"
+          ],
+          "shared_section": {
+            "train_number": "35604"
+          }
+        },
+        {
+          "source_id": "renfe-billetes-cartagena-proximidad",
+          "trip_ids": [
+            "3862312026-11-11",
+            "3862312026-12-13"
+          ],
+          "shared_section": {
+            "train_number": "35623",
+            "difference": [
+              "61304",
+              [
+                75840,
+                75840
+              ],
+              [
+                75840,
+                75900
+              ]
+            ]
+          }
+        },
+        {
+          "source_id": "renfe-billetes-cartagena-proximidad",
+          "trip_ids": [
+            "3830212026-11-11",
+            "3830212026-12-13"
+          ],
+          "shared_section": {
+            "train_number": "14202"
+          }
+        },
+        {
+          "source_id": "renfe-pat-lorca-2022",
+          "road": [
+            "06006",
+            "06003",
+            "06002"
+          ],
+          "trip_ids": [
+            "0146022026-11-12",
+            "0146022026-11-14",
+            "0146022026-11-16",
+            "0146022026-12-13",
+            "0146322026-11-12",
+            "0146322026-11-14",
+            "0146322026-11-16",
+            "0146322026-12-13"
+          ]
+        },
+        {
+          "source_id": "gobierno-pat-albacete-cartagena",
+          "road": "todo",
+          "trip_ids": [
+            "1109212026-11-12",
+            "1109212026-12-13",
+            "1109312026-11-12",
+            "1109312026-12-13",
+            "1109312026-12-26",
+            "1109322026-12-25",
+            "1118212026-11-12",
+            "1118212026-12-13",
+            "1118312026-11-12",
+            "1118312026-12-13"
+          ]
         }
       ]
     },
@@ -4512,6 +4748,117 @@
           "shared_section": {
             "train_number": "02366"
           }
+        },
+        {
+          "source_id": "renfe-billetes-cartagena-2026-11",
+          "trip_ids": [
+            "3746012026-11-16",
+            "3746012026-12-13",
+            "3746012027-01-01"
+          ],
+          "shared_section": {
+            "train_number": "01460",
+            "regional_drop_offs": [
+              "61304",
+              "61303",
+              "61200"
+            ]
+          },
+          "period": [
+            "2026-11-17",
+            "2027-01-24"
+          ]
+        },
+        {
+          "source_id": "renfe-billetes-cartagena-2026-11",
+          "trip_ids": [
+            "3746312026-11-16",
+            "3746312026-12-13",
+            "3746312027-01-01"
+          ],
+          "shared_section": {
+            "train_number": "01463",
+            "regional_pickups": [
+              "61200",
+              "61303",
+              "61304"
+            ]
+          },
+          "period": [
+            "2026-11-17",
+            "2027-01-24"
+          ]
+        },
+        {
+          "source_id": "renfe-billetes-cartagena-proximidad",
+          "trip_ids": [
+            "3860412026-11-16",
+            "3860412026-12-13"
+          ],
+          "shared_section": {
+            "train_number": "35604"
+          }
+        },
+        {
+          "source_id": "renfe-billetes-cartagena-proximidad",
+          "trip_ids": [
+            "3862312026-11-16",
+            "3862312026-12-13"
+          ],
+          "shared_section": {
+            "train_number": "35623",
+            "difference": [
+              "61304",
+              [
+                75840,
+                75840
+              ],
+              [
+                75840,
+                75900
+              ]
+            ]
+          }
+        },
+        {
+          "source_id": "renfe-billetes-cartagena-proximidad",
+          "trip_ids": [
+            "3830212026-11-16",
+            "3830212026-12-13"
+          ],
+          "shared_section": {
+            "train_number": "14202"
+          }
+        },
+        {
+          "source_id": "renfe-pat-lorca-2022",
+          "road": [
+            "06006",
+            "06003",
+            "06002"
+          ],
+          "trip_ids": [
+            "0146022026-11-17",
+            "0146022026-12-13",
+            "0146322026-11-17",
+            "0146322026-12-13"
+          ]
+        },
+        {
+          "source_id": "gobierno-pat-albacete-cartagena",
+          "road": "todo",
+          "trip_ids": [
+            "1109212026-11-17",
+            "1109212026-12-13",
+            "1109312026-11-17",
+            "1109312026-12-13",
+            "1109312026-12-26",
+            "1109322026-12-25",
+            "1118212026-11-17",
+            "1118212026-12-13",
+            "1118312026-11-17",
+            "1118312026-12-13"
+          ]
         }
       ]
     },
@@ -7018,6 +7365,96 @@
           "shared_section": {
             "train_number": "02366"
           }
+        },
+        {
+          "source_id": "renfe-billetes-cartagena-2026-11",
+          "trip_ids": [
+            "3746012026-12-15",
+            "3746012027-01-01"
+          ],
+          "shared_section": {
+            "train_number": "01460",
+            "regional_drop_offs": [
+              "61304",
+              "61303",
+              "61200"
+            ]
+          },
+          "period": [
+            "2026-12-16",
+            "2027-01-24"
+          ]
+        },
+        {
+          "source_id": "renfe-billetes-cartagena-2026-11",
+          "trip_ids": [
+            "3746312026-12-15",
+            "3746312027-01-01"
+          ],
+          "shared_section": {
+            "train_number": "01463",
+            "regional_pickups": [
+              "61200",
+              "61303",
+              "61304"
+            ]
+          },
+          "period": [
+            "2026-12-16",
+            "2027-01-24"
+          ]
+        },
+        {
+          "source_id": "renfe-billetes-cartagena-proximidad",
+          "trip_ids": [
+            "3860412026-12-15",
+            "3860412027-01-01"
+          ],
+          "shared_section": {
+            "train_number": "35604"
+          }
+        },
+        {
+          "source_id": "renfe-billetes-cartagena-proximidad",
+          "trip_ids": [
+            "3862312026-12-15",
+            "3862312027-01-01"
+          ],
+          "shared_section": {
+            "train_number": "35623",
+            "difference": [
+              "61304",
+              [
+                75840,
+                75840
+              ],
+              [
+                75840,
+                75900
+              ]
+            ]
+          }
+        },
+        {
+          "source_id": "renfe-billetes-cartagena-proximidad",
+          "trip_ids": [
+            "3830212026-12-15"
+          ],
+          "shared_section": {
+            "train_number": "14202"
+          }
+        },
+        {
+          "source_id": "gobierno-pat-albacete-cartagena",
+          "road": "todo",
+          "trip_ids": [
+            "1109212026-12-16",
+            "1109312026-12-16",
+            "1109312026-12-26",
+            "1109322026-12-25",
+            "1118212026-12-16",
+            "1118312026-12-16"
+          ]
         }
       ],
       "stop_id_aliases": {},
@@ -9553,6 +9990,97 @@
           "shared_section": {
             "train_number": "02366"
           }
+        },
+        {
+          "source_id": "renfe-billetes-cartagena-2026-11",
+          "trip_ids": [
+            "3746012026-12-16",
+            "3746012027-01-01"
+          ],
+          "shared_section": {
+            "train_number": "01460",
+            "regional_drop_offs": [
+              "61304",
+              "61303",
+              "61200"
+            ]
+          },
+          "period": [
+            "2026-12-17",
+            "2027-01-24"
+          ]
+        },
+        {
+          "source_id": "renfe-billetes-cartagena-2026-11",
+          "trip_ids": [
+            "3746312026-12-16",
+            "3746312027-01-01"
+          ],
+          "shared_section": {
+            "train_number": "01463",
+            "regional_pickups": [
+              "61200",
+              "61303",
+              "61304"
+            ]
+          },
+          "period": [
+            "2026-12-17",
+            "2027-01-24"
+          ]
+        },
+        {
+          "source_id": "renfe-billetes-cartagena-proximidad",
+          "trip_ids": [
+            "3860412026-12-16",
+            "3860412027-01-01"
+          ],
+          "shared_section": {
+            "train_number": "35604"
+          }
+        },
+        {
+          "source_id": "renfe-billetes-cartagena-proximidad",
+          "trip_ids": [
+            "3862312026-12-16",
+            "3862312027-01-01"
+          ],
+          "shared_section": {
+            "train_number": "35623",
+            "difference": [
+              "61304",
+              [
+                75840,
+                75840
+              ],
+              [
+                75840,
+                75900
+              ]
+            ]
+          }
+        },
+        {
+          "source_id": "renfe-billetes-cartagena-proximidad",
+          "trip_ids": [
+            "3830212026-12-16",
+            "3830212027-01-01"
+          ],
+          "shared_section": {
+            "train_number": "14202"
+          }
+        },
+        {
+          "source_id": "gobierno-pat-albacete-cartagena",
+          "road": "todo",
+          "trip_ids": [
+            "1109212026-12-17",
+            "1109312026-12-17",
+            "1109312026-12-26",
+            "1109322026-12-25",
+            "1118212026-12-17",
+            "1118312026-12-17"
+          ]
         }
       ]
     },
@@ -12016,6 +12544,97 @@
           "shared_section": {
             "train_number": "02366"
           }
+        },
+        {
+          "source_id": "renfe-billetes-cartagena-2026-11",
+          "trip_ids": [
+            "3746012026-12-17",
+            "3746012027-01-01"
+          ],
+          "shared_section": {
+            "train_number": "01460",
+            "regional_drop_offs": [
+              "61304",
+              "61303",
+              "61200"
+            ]
+          },
+          "period": [
+            "2026-12-18",
+            "2027-01-24"
+          ]
+        },
+        {
+          "source_id": "renfe-billetes-cartagena-2026-11",
+          "trip_ids": [
+            "3746312026-12-17",
+            "3746312027-01-01"
+          ],
+          "shared_section": {
+            "train_number": "01463",
+            "regional_pickups": [
+              "61200",
+              "61303",
+              "61304"
+            ]
+          },
+          "period": [
+            "2026-12-18",
+            "2027-01-24"
+          ]
+        },
+        {
+          "source_id": "renfe-billetes-cartagena-proximidad",
+          "trip_ids": [
+            "3860412026-12-17",
+            "3860412027-01-01"
+          ],
+          "shared_section": {
+            "train_number": "35604"
+          }
+        },
+        {
+          "source_id": "renfe-billetes-cartagena-proximidad",
+          "trip_ids": [
+            "3862312026-12-17",
+            "3862312027-01-01"
+          ],
+          "shared_section": {
+            "train_number": "35623",
+            "difference": [
+              "61304",
+              [
+                75840,
+                75840
+              ],
+              [
+                75840,
+                75900
+              ]
+            ]
+          }
+        },
+        {
+          "source_id": "renfe-billetes-cartagena-proximidad",
+          "trip_ids": [
+            "3830212026-12-17",
+            "3830212027-01-01"
+          ],
+          "shared_section": {
+            "train_number": "14202"
+          }
+        },
+        {
+          "source_id": "gobierno-pat-albacete-cartagena",
+          "road": "todo",
+          "trip_ids": [
+            "1109212026-12-18",
+            "1109312026-12-18",
+            "1109312026-12-26",
+            "1109322026-12-25",
+            "1118212026-12-18",
+            "1118312026-12-18"
+          ]
         }
       ]
     },
@@ -15430,7 +16049,7 @@
       "license": "© Administrador de infraestructuras ferroviarias. Cualquier uso con la mención de autoría indicada en la ficha",
       "license_url": "https://www.arcgis.com/home/item.html?id=4ec7c0fb3cab42b0b488d65e65eeb7aa",
       "retrieved_on": "2026-12-16",
-      "coverage": "Ejes ferroviarios y extremos de los tramos según la tramificación común. En la línea 050 se toma el interior del túnel del tramo 120500290, entre Girona y Figueres-Vilafant. Las líneas 620 y 630 siguen los tramos 036200010 y 026300010 a 026300030. En la 508 se usa el tramo 045080010 desde Badajoz a la frontera portuguesa. Para la 024, el tramo 130240010, de Blancales a la aguja de Yeles. En Barcelona, los tramos 022000570, 022000575 y 022000585 de la 200 y sus bifurcaciones con las líneas 270 y 276. En la 068, vía doble y longitud de referencia de 5.552 m en el tramo 120680010. El tramo 130440010 identifica la vía única de ancho estándar entre B0323 y A6422. La 200 entre Lleida y Sant Vicenç sigue los tramos 022000415 a 022000470. La 230 sigue el 022300010 y el acceso de Reus a la bifurcación Vila-seca el 022100125 de la 210. La 200 sigue el tramo 022000270 entre Zaragoza-Delicias y Miraflores. Desde allí, la 210 pasa por Caspe y Móra la Nova hasta Reus en los tramos 022100010 a 022100120. Desde Miraflores a Lleida por Tardienta la línea 200 utiliza las secciones 022000280 a 022000400. La 070 se sigue con las secciones 120700010 a 120700055. Las tres últimas son de ancho mixto. Las secciones 120600010 y 022900010 identifican las dos aproximaciones al cambiador de Zaragoza-Delicias. De Canfranc a Huesca se siguen las secciones 022040050 a 022040020 y 022120010, y se comparte la 120700055 con la línea 070. De la aguja de la CIM de Zaragoza a Sagunt se siguen la 284, las secciones 022140020 a 022140040 y las quince secciones de la 610. El tramo entre Delicias y la aguja se mide en la 200. Las secciones 019100030, 019100016 y 019100006 de la línea 910 suman 7,3 km entre Príncipe Pío y Atocha. En el complejo de Atocha las secciones de ancho ibérico 019100006, 039000010 y 033000025 llegan a 18000. Las secciones de ancho estándar 120500004 y 140100010 terminan en otro haz, el 60000. Los accesos de la 300 y de la 910 llegan por el sur, al igual que los de la 050 y la 010. La línea de Villalba a Segovia sigue las secciones 011100010, 011100020 y 011100030. La línea 200 entre Guadalajara y Casetas recorre las doce secciones de la 022000120 a la 022000230. La vía de contorno y el corredor del Henares desde Madrid-Chamartín hasta Guadalajara corresponden a los diez primeros tramos de la 200. La línea de Torralba a Soria comprende las secciones 022020010 y 022020020. La línea 100 de Valladolid a Burgos sigue diez tramos de 011000165 a 011000240. La entrada a Palencia desde Venta de Baños comprende 061300004, 061300006 y 061300015. El ramal de Magaz comprende 011640003 y 011640006. La línea 130 entre Palencia y León comprende los nueve tramos de 061300030 a 061300097. Las secciones 111580010 y 011560010 identifican los dos accesos al cambiador de Villamuriel. Se contrastan sus extremos con las agujas y con la línea 164. Las secciones 111360010 y 011280010 identifican las vías de ancho estándar e ibérico a cada lado del cambiador de Burgos. Se contrastan también los tramos 111800010, 061820010, 111860010, 061840010, 068380010, 068360020 y 068000040 al sur de León. Entre Bobadilla y El Chorro se siguen dos sectores del tramo 044300110 bajo tierra. La primera parte enlaza junto a las bocas de la vía 198044091 de OpenStreetMap, en los nodos 1853709655 y 9384588778. La segunda va de boca a boca de la vía 75909840. En la 740, del tramo 087400010 al 087400070 de Ferrol a Ribadeo, con vía única sin electrificar y ancho métrico. De Ribadeo a Pravia por la 740, de Pravia a Trubia por la 762 y de Trubia a Oviedo por la 760. Línea 770 entre Oviedo y Santander. Línea 780 entre Santander y Bilbao La Concordia. Línea 790 de La Asunción Universidad a Aranguren. Línea 342 de Xàtiva a Alcoi por Ontinyent. Línea 420 entre Bobadilla y Algeciras por Ronda. Accesos de Antequera por las líneas 468, 460, 032 y 428. Línea 410 entre Moreda y Almería y enlace 414 entre las bifurcaciones Almería y Granada.",
+      "coverage": "Ejes ferroviarios y extremos de los tramos según la tramificación común. En la línea 050 se toma el interior del túnel del tramo 120500290, entre Girona y Figueres-Vilafant. Las líneas 620 y 630 siguen los tramos 036200010 y 026300010 a 026300030. En la 508 se usa el tramo 045080010 desde Badajoz a la frontera portuguesa. Para la 024, el tramo 130240010, de Blancales a la aguja de Yeles. En Barcelona, los tramos 022000570, 022000575 y 022000585 de la 200 y sus bifurcaciones con las líneas 270 y 276. En la 068, vía doble y longitud de referencia de 5.552 m en el tramo 120680010. El tramo 130440010 identifica la vía única de ancho estándar entre B0323 y A6422. La 200 entre Lleida y Sant Vicenç sigue los tramos 022000415 a 022000470. La 230 sigue el 022300010 y el acceso de Reus a la bifurcación Vila-seca el 022100125 de la 210. La 200 sigue el tramo 022000270 entre Zaragoza-Delicias y Miraflores. Desde allí, la 210 pasa por Caspe y Móra la Nova hasta Reus en los tramos 022100010 a 022100120. Desde Miraflores a Lleida por Tardienta la línea 200 utiliza las secciones 022000280 a 022000400. La 070 se sigue con las secciones 120700010 a 120700055. Las tres últimas son de ancho mixto. Las secciones 120600010 y 022900010 identifican las dos aproximaciones al cambiador de Zaragoza-Delicias. De Canfranc a Huesca se siguen las secciones 022040050 a 022040020 y 022120010, y se comparte la 120700055 con la línea 070. De la aguja de la CIM de Zaragoza a Sagunt se siguen la 284, las secciones 022140020 a 022140040 y las quince secciones de la 610. El tramo entre Delicias y la aguja se mide en la 200. Las secciones 019100030, 019100016 y 019100006 de la línea 910 suman 7,3 km entre Príncipe Pío y Atocha. En el complejo de Atocha las secciones de ancho ibérico 019100006, 039000010 y 033000025 llegan a 18000. Las secciones de ancho estándar 120500004 y 140100010 terminan en otro haz, el 60000. Los accesos de la 300 y de la 910 llegan por el sur, al igual que los de la 050 y la 010. La línea de Villalba a Segovia sigue las secciones 011100010, 011100020 y 011100030. La línea 200 entre Guadalajara y Casetas recorre las doce secciones de la 022000120 a la 022000230. La vía de contorno y el corredor del Henares desde Madrid-Chamartín hasta Guadalajara corresponden a los diez primeros tramos de la 200. La línea de Torralba a Soria comprende las secciones 022020010 y 022020020. La línea 100 de Valladolid a Burgos sigue diez tramos de 011000165 a 011000240. La entrada a Palencia desde Venta de Baños comprende 061300004, 061300006 y 061300015. El ramal de Magaz comprende 011640003 y 011640006. La línea 130 entre Palencia y León comprende los nueve tramos de 061300030 a 061300097. Las secciones 111580010 y 011560010 identifican los dos accesos al cambiador de Villamuriel. Se contrastan sus extremos con las agujas y con la línea 164. Las secciones 111360010 y 011280010 identifican las vías de ancho estándar e ibérico a cada lado del cambiador de Burgos. Se contrastan también los tramos 111800010, 061820010, 111860010, 061840010, 068380010, 068360020 y 068000040 al sur de León. Entre Bobadilla y El Chorro se siguen dos sectores del tramo 044300110 bajo tierra. La primera parte enlaza junto a las bocas de la vía 198044091 de OpenStreetMap, en los nodos 1853709655 y 9384588778. La segunda va de boca a boca de la vía 75909840. En la 740, del tramo 087400010 al 087400070 de Ferrol a Ribadeo, con vía única sin electrificar y ancho métrico. De Ribadeo a Pravia por la 740, de Pravia a Trubia por la 762 y de Trubia a Oviedo por la 760. Línea 770 entre Oviedo y Santander. Línea 780 entre Santander y Bilbao La Concordia. Línea 790 de La Asunción Universidad a Aranguren. Línea 342 de Xàtiva a Alcoi por Ontinyent. Línea 420 entre Bobadilla y Algeciras por Ronda. Accesos de Antequera por las líneas 468, 460, 032 y 428. Línea 410 entre Moreda y Almería y enlace 414 entre las bifurcaciones Almería y Granada. Línea 352 entre El Reguerón y Cartagena.",
       "notes": "Servicio geográfico de Adif. Se conservan las 1.176 entidades de la consulta en WGS84. La geometría bajo tierra es una referencia cartográfica. No acredita velocidades ni la ubicación de cada una de las vías. Consulta original en https://services7.arcgis.com/XTupIrLX53AjaJqO/arcgis/rest/services/Tramos_en_servicio_Adif_p%C3%BAblico/FeatureServer/0/query?where=1%3D1&outFields=*&orderByFields=FID&returnGeometry=true&outSR=4326&geometryPrecision=7&f=geojson",
       "file": "raw/adif/tramos_2026-12-16.geojson.gz"
     },
@@ -18264,6 +18883,90 @@
       "coverage": "Corte total desde el 4 de marzo de 2024. La previsión llega al 31 de diciembre de 2026.",
       "notes": "El aviso a los viajeros fecha la interrupción el 5 de marzo. El final previsto de la restricción no acredita la reapertura. Renfe aún incluye el transbordo en los viajes de enero.",
       "file": "raw/adif/consulta_adif_rtc_huercal_almeria_2026-12-18.json"
+    },
+    {
+      "id": "renfe-billetes-cartagena-2026-11",
+      "name": "Trenes de servicios comerciales de Renfe del 11 de noviembre de 2026",
+      "publisher": "Renfe",
+      "url": "https://grupo.renfe.com/content/dam/grupo-renfe/sala-de-prensa/sala-de-prensa/general/pdf-y-otros/Trenes%20Servicios%20Comerciales%2011%20noviembre%202026.pdf",
+      "license": "Consulta pública. © Renfe",
+      "license_url": null,
+      "retrieved_on": "2026-12-18",
+      "coverage": "Identidad de las dos ofertas entre Cartagena y Murcia. Los días y horas se cotejan en cada edición de Renfe.",
+      "notes": "El cuadro del 11 de noviembre identifica los pares 37460 y 01460 hacia València y 01463 y 37463 hacia Cartagena. El billete regional admite bajadas desde Cartagena y subidas en sentido contrario.",
+      "file": "raw/interrupciones/consultas_cartagena_2026-12-18.json"
+    },
+    {
+      "id": "renfe-billetes-cartagena-proximidad",
+      "name": "Horarios de Proximidad de Murcia a Cartagena desde el 10 de diciembre de 2023",
+      "publisher": "Renfe",
+      "url": "https://www.renfe.com/content/dam/renfe/es/Viajeros/Secciones/proximidad/horarios-proximidad-24.pdf",
+      "license": "Consulta pública. © Renfe",
+      "license_url": null,
+      "retrieved_on": "2026-12-18",
+      "coverage": "El cuadro histórico permite identificar los trenes. Los calendarios y las horas se toman de los GTFS de cada edición, sin trasladar fechas antiguas.",
+      "notes": "El 38604 y el 38302 siguen a València. El 38623 viene de València y sale de Torre-Pacheco a las 21:05. En el horario nacional el 35623 llega a las 21:04 y sale a las 21:05. La oferta parcial da las 21:04 también como salida.",
+      "file": "raw/interrupciones/consultas_cartagena_2026-12-18.json"
+    },
+    {
+      "id": "adif-dependencias-murcia-cartagena",
+      "name": "Dependencias del ramal de El Reguerón a Cartagena",
+      "publisher": "© Administrador de infraestructuras ferroviarias",
+      "license": "© Administrador de infraestructuras ferroviarias. Cualquier uso con la mención de autoría indicada en la ficha",
+      "license_url": "https://www.arcgis.com/home/item.html?id=b181bd5b69bb40aca11892a6361c39f5",
+      "url": "https://www.arcgis.com/home/item.html?id=b181bd5b69bb40aca11892a6361c39f5",
+      "retrieved_on": "2026-12-16",
+      "coverage": "Línea 352 entre El Reguerón y Cartagena.",
+      "notes": "Extracto de Adif V68 con las tres estaciones comerciales de la línea y la aguja del kilómetro 523,2. La bifurcación de El Reguerón conserva la posición de la unión con la línea 046.",
+      "file": "raw/adif/dependencias_murcia_cartagena_2026-12-16.geojson"
+    },
+    {
+      "id": "osm-relation-1627610",
+      "name": "Línea convencional de Murcia a Cartagena",
+      "publisher": "Colaboradores de OpenStreetMap",
+      "url": "https://www.openstreetmap.org/relation/1627610",
+      "license": "ODbL 1.0",
+      "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "retrieved_on": "2026-12-18",
+      "coverage": "Relación 1627610, versión 81. Vía ibérica entre Murcia del Carmen y Cartagena. Contraste de la bifurcación y de las velocidades máximas de la 352.",
+      "notes": "El itinerario convencional sale de la 354 hacia la 352. Las vías 1123287650 y 62307376 enlazan en el nodo 778416243. En la 352 hay tramos de 160 km/h y otros de 105. Al sur de la aguja del km 523,2 figuran 150 km/h antes de entrar en Cartagena. Las etiquetas sin velocidad no se usan para atribuir límites.",
+      "file": "raw/osm/relation_1627610_murcia_cartagena_2026-12-18.json"
+    },
+    {
+      "id": "gobierno-pat-albacete-cartagena",
+      "name": "Transporte por carretera en la relación de Albacete con Murcia y Cartagena",
+      "publisher": "Gobierno de España",
+      "url": "https://www.congreso.es/entradap/l14p/e23/e_0239108_n_000.pdf",
+      "license": "Consulta pública. © Gobierno de España",
+      "license_url": null,
+      "retrieved_on": "2026-12-19",
+      "coverage": "Servicios 11092, 11093, 11182 y 11183 entre Albacete y Cartagena en ambos sentidos.",
+      "notes": "El Gobierno confirma en la respuesta 184/93041 del 18 de octubre de 2022 que el autobús sustituye al tren entre Albacete y Cartagena desde el 1 de septiembre. Se enlaza con el AVE en Albacete.",
+      "file": "raw/interrupciones/consultas_albacete_cartagena_2026-12-19.json"
+    },
+    {
+      "id": "orm-cierre-chinchilla-cartagena",
+      "name": "Interrupción del servicio de viajeros por Hellín y Cieza",
+      "publisher": "Onda Regional de Murcia",
+      "url": "https://www.orm.es/informativos/cuatro-anos-sin-tren-entre-cartagena-y-chinchilla-los-municipios-afectados-exigen-su-reapertura/",
+      "license": "Consulta pública. © Onda Regional de Murcia",
+      "license_url": null,
+      "retrieved_on": "2026-12-19",
+      "coverage": "Servicios 11092, 11093, 11182 y 11183 entre Albacete y Cartagena en ambos sentidos.",
+      "notes": "El 31 de agosto de 2026 los municipios afectados siguen reclamando la restitución de los trenes directos por la línea de Chinchilla. Se contrasta con el aviso de Adif de las obras de Murcia y la respuesta del Gobierno.",
+      "file": "raw/interrupciones/consultas_albacete_cartagena_2026-12-19.json"
+    },
+    {
+      "id": "adif-obras-murcia-almeria",
+      "name": "Continuidad del plan de transporte por carretera en Murcia",
+      "publisher": "Adif",
+      "url": "https://www.adif.es/w/modificacion-servicio-murcia-almeria?redirect=%2Fviajeros%2Favisos%3Ftrk%3Darticle-ssr-frontend-pulse_little-text-block",
+      "license": "Consulta pública. © Adif",
+      "license_url": null,
+      "retrieved_on": "2026-12-19",
+      "coverage": "Relación por Archena con enlace en Albacete.",
+      "notes": "Adif mantiene el transporte por carretera por Archena, Murcia y Cartagena en la relación convencional con Madrid. El aviso también afecta a la línea de Lorca, al oeste de Murcia.",
+      "file": "raw/interrupciones/consultas_albacete_cartagena_2026-12-19.json"
     }
   ]
 }
