@@ -21,6 +21,19 @@ PAJARES = {
 }
 
 
+EXTREMADURA = {
+    ("37390", "00190"): ("35400", "37606", 29),
+    ("37391", "00291"): ("37606", "35400", 22),
+    ("37392", "00192"): ("35400", "37606", 37),
+    ("37393", "00293"): ("37606", "35400", 22),
+    ("37394", "00194"): ("35400", "37606", 28),
+    ("37395", "00295"): ("37606", "35400", 28),
+    ("37397", "00297"): ("37606", "35400", 7),
+    ("37399", "00299"): ("37606", "35400", 15),
+}
+DOCUMENTADAS = PAJARES | EXTREMADURA
+
+
 def solapes(trains, start):
     """Todos los trayectos del billete corto deben coincidir, incluidos los intermedios."""
     edges = defaultdict(list)
@@ -73,19 +86,23 @@ def informe(pairs, numbers):
         code, product, other, service, first, last, _ = key
         common = days & numbers.get(code, set()) & numbers.get(other, set())
         state = "revisar"
-        if (code, other) in PAJARES:
+        if (code, other) in DOCUMENTADAS:
             if (
-                (first, last) != (PAJARES[code, other][:2])
+                (first, last) != (DOCUMENTADAS[code, other][:2])
                 or product != "Regional"
-                or service not in {"AVLO", "Intercity"}
+                or service != ("AVLO" if other in {"04121", "04190"} else "Intercity")
             ):
                 raise ValueError(f"Ha cambiado el servicio de {code}")
             if common != days:
                 raise ValueError(f"Faltan billetes en el inventario importado de {code}")
-            state = "plazas documentadas #594"
+            state = (
+                "plazas documentadas #604"
+                if (code, other) in EXTREMADURA
+                else "plazas documentadas #594"
+            )
             checked[code, other] += len(common)
         yield (*key, len(days), len(common), state, ",".join(d.isoformat() for d in sorted(days)))
-    for key, (_, _, count) in PAJARES.items():
+    for key, (_, _, count) in DOCUMENTADAS.items():
         if checked[key] != count:
             raise ValueError(f"Revisar el calendario de {key}: {checked[key]} de {count}")
 
