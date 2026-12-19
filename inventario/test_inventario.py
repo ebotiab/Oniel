@@ -418,6 +418,7 @@ class Infraestructura(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         codes = {s for rec in read_table("ejes") for s in rec["secuencia"].split()[::2]}
+        codes.update(("37603", "37604", "37608", "37611", "37500", "35400", "60400"))
         codes.update(("05299", "05297", "15217", "56310", "56100"))
         codes.update(
             "50100 50102 04104 65422 65402 65312 65311 65300 65000 64100 60600 60500 60406".split()
@@ -448,6 +449,70 @@ class Infraestructura(unittest.TestCase):
         )
         cls.axes = corridors(cls.network)
         cls.rules = read_rules()
+
+    def test_montijo_y_guadiana_no_duplican_la_entrada_en_badajoz(self):
+        nueva, antigua = (self.axes[k] for k in ("026", "520"))
+        common = antigua.cut("san-nicolas-comun", "37606")
+        self.assertEqual(common, nueva.cut("san-nicolas-comun", "37606"))
+        self.assertEqual(sum(r.part.length for r in common), 1125 + 15710)
+        self.assertEqual([x.part.section.key for x in common], ["045200157", "045200160"])
+        ramas = {r.part.key for r in nueva.steps} & {r.part.key for r in antigua.steps}
+        self.assertEqual(ramas, {r.part.key for r in common})
+        self.assertEqual(
+            [self.axes[k].length for k in ("520-A", "520-ME", "520-MO")], [923, 415, 432]
+        )
+        isla = antigua.cut("la-isla-520", "B3750")
+        self.assertEqual(sum(r.part.length for r in isla), 1113)
+        self.assertEqual(self.axes["520-A"].stations, ("la-isla-520", "B3750"))
+        self.assertNotEqual(isla, self.axes["520-A"].steps)
+        self.assertIn("37604", antigua.stations)
+        self.assertNotIn("37604", nueva.stations)
+
+    def test_los_enlaces_de_montijo_se_eligen_por_las_paradas(self):
+        from itinerarios import itinerary, read_rules
+
+        rules = read_rules()
+        for stops, required, absent in [
+            (
+                ["37200", "37500", "37611", "37603", "37608", "37604", "37606"],
+                {"045200157", "520-LI", "045200147"},
+                {"520-ME", "520-MO", "150260130"},
+            ),
+            (
+                ["60400", "37500", "37611", "37603", "37608", "37606"],
+                {"520-LI", "520-MO", "150260130"},
+                {"520-ME", "150260110"},
+            ),
+            (
+                ["35400", "37500", "37603", "37606"],
+                {"520-ME", "520-MO", "150260130", "150260110"},
+                {"520-LI"},
+            ),
+            (
+                ["35400", "37500", "37606"],
+                {"150260110", "150260120", "150260130"},
+                {"520-LI", "520-ME", "520-MO"},
+            ),
+        ]:
+            for seq in (stops, stops[::-1]):
+                legs, reason = itinerary(self.axes, rules, "MD", seq, "renfe")
+                self.assertEqual(reason, "asignado")
+                sections = {x.part.section.key for x in legs}
+                self.assertLessEqual(required, sections)
+                self.assertFalse(absent & sections)
+                if "520-MO" in sections:
+                    self.assertEqual(
+                        [x.part.key for x in legs if x.part.section.key == "150260120"],
+                        ["150260120:1992-2802"],
+                    )
+                    self.assertNotIn("045200148:1208-2753", {x.part.key for x in legs})
+                self.assertEqual((legs[0].origin, legs[-1].destination), (seq[0], seq[-1]))
+        self.assertEqual(
+            itinerary(
+                self.axes, rules, "MD", ["37606", "35400"], "renfe", "Montijo por contrastar"
+            ),
+            ((), "sin asignar"),
+        )
 
     def test_villallana_mide_solo_la_parte_separada(self):
         arc = self.axes["130-I"]

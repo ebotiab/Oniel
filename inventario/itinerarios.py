@@ -86,7 +86,7 @@ def itinerary(axes, reg, group, calls, operator, via=""):
         return (), "sin asignar"
     if via == "080" and group == "MD" and operator == "renfe":
         group = "MD-080"
-    elif via == "Valladolid–Burgos por contrastar":
+    elif via in ("Valladolid–Burgos por contrastar", "Montijo por contrastar"):
         return (), "sin asignar"
     elif via:
         raise ValueError(f"Itinerario desconocido por {via}")

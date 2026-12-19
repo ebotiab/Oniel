@@ -421,7 +421,9 @@ RAMAS_DE_EMPALME = {
     "061300070": "palencia-leon",
     "061300080": "palencia-leon",
     "061300093": "palencia-leon",
+    "520-LI": "la-isla-san-nicolas",
     "061300097": "palencia-leon",
+    "san-nicolas-comun": "lav-plasencia-badajoz",
     "068380010": "enlace-quintana-raneros",
     "068360020": "enlace-quintana-raneros",
     "068000040": "enlace-quintana-raneros",
@@ -486,6 +488,15 @@ def contrast(axes, manifest, links, identified=None, pairs=None, sections=None):
                     else None
                 )
             rule = (pairs or {}).get((key, part.section.key))
+            if part.section.key == "045200157" and part.a == "san-nicolas-comun":
+                # Hasta B3760, la referencia de la 026 sigue una vía en obras.
+                # Ambas ofertas usan la 520 desde la aguja en servicio.
+                rule = None
+                local = geometria_de_rama("san-nicolas-comun", lines, manifest, None)
+            if rule and rule["línea_oniel"] not in lines:
+                # Una edición anterior puede contener solo la vía vecina.
+                # El contraste ordinario con el conjunto del eje no la distingue.
+                local = None
             if rule and rule["línea_oniel"] in lines:
                 if reference or sections is None:
                     raise ValueError(f"Se necesita una referencia única para {part.section.key}")
@@ -507,6 +518,16 @@ def contrast(axes, manifest, links, identified=None, pairs=None, sections=None):
                 spans, ids, max_d = intervals(part.geometry, part.length, local)
                 if reference and reference["tramo"] not in ids:
                     reference = None
+                if part.section.key == "045200157" and part.a == "san-nicolas-comun" and spans:
+                    # La sección gemela termina en la aguja. La otra vía hasta
+                    # B3760 está en obras. Se contrasta el único tramo común.
+                    shared = "lav-plasencia-badajoz:bif-san-nicolas:badajoz"
+                    if ids == [shared]:
+                        reference = {
+                            "tramo": shared,
+                            "fuente": "osm-san-nicolas",
+                            "aguja": 5481366964,
+                        }
             ranges = [(part.section.key, part.start + a, part.start + b) for a, b in spans]
             output.append(
                 dict(

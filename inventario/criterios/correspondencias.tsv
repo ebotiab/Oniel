@@ -52,7 +52,7 @@ eje	línea_oniel
 460	utrera-osuna-bobadilla
 430-sur	bobadilla-el-chorro-malaga
 440	sevilla-huelva
-520	ciudad-real-puertollano-merida ramal-merida enlace-aljucen-la-garrovilla lav-plasencia-badajoz
+520	ciudad-real-puertollano-merida ramal-merida enlace-aljucen-la-garrovilla la-isla-san-nicolas lav-plasencia-badajoz
 522	manzanares-ciudad-real
 500	convencional-madrid-alcazar-cordoba madrid-plasencia monfrague-caceres
 530	madrid-plasencia lav-plasencia-badajoz
@@ -118,3 +118,6 @@ I001	llers-frontera-pertus
 352	lav-monforte-murcia murcia-cartagena
 336	alicante-elx-murcia lav-monforte-murcia
 320	chinchilla-murcia
+520-A	enlace-bif-la-isla
+520-ME	enlace-montijo-este
+520-MO	enlace-montijo-oeste

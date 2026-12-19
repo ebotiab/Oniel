@@ -4764,5 +4764,41 @@
     "origen": "https://gtfsrt.renfe.com/vehicle_positions_LD.json",
     "consulta": "2026-12-19T00:21:55+01:00",
     "sha256": "91aeee50ecd57408c90b1731edb098ed804527f30407375fd44984d3d7a056a4"
+  },
+  "osm-la-isla": {
+    "autor": "© OpenStreetMap contributors",
+    "licencia": "ODbL 1.0",
+    "condiciones": "https://www.openstreetmap.org/copyright",
+    "ficha": "https://www.openstreetmap.org/way/209324096",
+    "uso": "Aguja 444122516 de La Isla y los dos trazados hasta el arranque de las secciones de Adif en B3750.",
+    "origen": "https://api.openstreetmap.org/api/0.6/map.json?bbox=-6.482,38.911,-6.450,38.923",
+    "consulta": "2026-12-18",
+    "sha256_descarga": "79d78a619474576ddbae6edaefb62b5df2a9682b6f6dbfe6010fa2bb0d2c89bf",
+    "sha256": "79d78a619474576ddbae6edaefb62b5df2a9682b6f6dbfe6010fa2bb0d2c89bf",
+    "archivo": "originales/osm-la-isla_2026-12-18.json.gz"
+  },
+  "osm-montijo": {
+    "autor": "© OpenStreetMap contributors",
+    "licencia": "ODbL 1.0",
+    "condiciones": "https://www.openstreetmap.org/copyright",
+    "ficha": "https://www.openstreetmap.org/way/1340034051",
+    "uso": "Enlaces con la vía de los andenes de Montijo. Vías 1340034051 y 1340034052.",
+    "origen": "https://api.openstreetmap.org/api/0.6/map.json?bbox=-6.630,38.911,-6.576,38.917",
+    "consulta": "2026-12-18",
+    "sha256_descarga": "65ce2d18b9133f9b1448c93fc955c9d3347aa09a40723452795e6070c2e49e4f",
+    "sha256": "65ce2d18b9133f9b1448c93fc955c9d3347aa09a40723452795e6070c2e49e4f",
+    "archivo": "originales/osm-montijo_2026-12-18.json.gz"
+  },
+  "osm-san-nicolas": {
+    "autor": "© OpenStreetMap contributors",
+    "licencia": "ODbL 1.0",
+    "condiciones": "https://www.openstreetmap.org/copyright",
+    "ficha": "https://www.openstreetmap.org/way/1340595094",
+    "uso": "En la 026 la vía que usan los trenes confluye con la 520 en la aguja 5481366964. Hacia el oeste la 1072829439 figura en obras. La 1587338719 lleva los dos servicios hasta el límite B3760 de la V68.",
+    "origen": "https://api.openstreetmap.org/api/0.6/map.json?bbox=-6.847,38.931,-6.809,38.938",
+    "consulta": "2026-12-18",
+    "sha256_descarga": "77741d182ea1a952add62c9c1bfba106764f7453c74aa6905e3f8ffd1a148f11",
+    "sha256": "77741d182ea1a952add62c9c1bfba106764f7453c74aa6905e3f8ffd1a148f11",
+    "archivo": "originales/osm-san-nicolas_2026-12-18.json.gz"
   }
 }

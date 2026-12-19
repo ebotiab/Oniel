@@ -407,6 +407,96 @@ class Network:
             self.points[nombre] = punto
             via[tramo][nombre] = punto
 
+        # La V68 agrupa los dos extremos del enlace de La Isla en B3750 y
+        # sitúa San Nicolás 1,1 km después de la aguja en servicio. Conservar
+        # ambos límites del catálogo, pero identificar los desvíos físicos.
+        def rail(source, way, first, last):
+            with gzip.open(checked_path(records, source, base)) as f:
+                items = json.load(f)["elements"]
+            nodes = {v["id"]: TO_GRID(v["lon"], v["lat"]) for v in items if v["type"] == "node"}
+            track = next(w for w in items if w["type"] == "way" and w["id"] == way)
+            ids = track["nodes"]
+            if ids[0] != first:
+                ids = ids[::-1]
+            if (
+                (ids[0], ids[-1]) != (first, last)
+                or track["tags"].get("railway") != "rail"
+                or track["tags"].get("gauge") != "1668"
+            ):
+                raise ValueError(f"Ha cambiado el enlace de Montijo o La Isla en {way}")
+            return LineString([nodes[i] for i in ids])
+
+        def switch(name, label, coords, section):
+            point = Point(coords)
+            if point.distance(project(lines[section])) > 12:
+                raise ValueError(f"No se reconoce la aguja de {label}")
+            self.names[name] = label
+            self.points[name] = point
+            via[section][name] = point
+
+        isla = rail("osm-la-isla", 1072829437, 444122516, 950814276)
+        switch("la-isla-520", "La Isla, vía convencional", isla.coords[0], "045200145")
+        east = project(lines["045200147"])
+        start = Point(east.coords[0])
+        if start.distance(isla) > 5 or not 1100 < isla.project(start) < 1125:
+            raise ValueError("Revisar el inicio de la 520 al sur del enlace de La Isla")
+        branch = substring(isla, 0, isla.project(start))
+        self.add(
+            Section(
+                "osm-la-isla",
+                "520-LI",
+                "520-LI",
+                "la-isla-520",
+                "B3750",
+                round(branch.length),
+                "I",
+                branch,
+            ),
+            {},
+        )
+        for code, way, first, last, a, b, s, t in [
+            (
+                "520-ME",
+                1340034051,
+                12395568478,
+                12395568477,
+                "montijo-este-av",
+                "montijo-este-520",
+                "150260110",
+                "045200147",
+            ),
+            (
+                "520-MO",
+                1340034052,
+                12395568479,
+                12395568480,
+                "montijo-oeste-520",
+                "montijo-oeste-av",
+                "045200148",
+                "150260120",
+            ),
+        ]:
+            link = rail("osm-montijo", way, first, last)
+            switch(a, a.replace("-", " ").capitalize(), link.coords[0], s)
+            switch(b, b.replace("-", " ").capitalize(), link.coords[-1], t)
+            self.add(Section("osm-montijo", code, code, a, b, round(link.length), "I", link), {})
+        with gzip.open(checked_path(records, "osm-san-nicolas", base)) as raw:
+            ways = {
+                w["id"]: w["tags"].get("railway")
+                for w in json.load(raw)["elements"]
+                if w["type"] == "way" and w.get("tags")
+            }
+        if any(ways[k] != "construction" for k in (1340595070, 1072829439, 1340595092)):
+            raise ValueError("Revisar el estado de la variante en San Nicolás")
+        join = rail("osm-san-nicolas", 1340595094, 9842695131, 5481366964)
+        shared = rail("osm-san-nicolas", 1587338719, 5481366964, 14436228193)
+        if (
+            join.coords[-1] != shared.coords[0]
+            or not 1110 < shared.project(self.points["B3760"]) < 1140
+        ):
+            raise ValueError("Revisar el acceso común a Badajoz")
+        for code in ("045200157", "150260130"):
+            switch("san-nicolas-comun", "Aguja de San Nicolás", join.coords[-1], code)
         for key, r in lines.items():
             p = r["properties"]
             a, b = p["DEPORIGEN"], p["DEPDESTINO"]

@@ -90,12 +90,12 @@ I001	AV	Límite Adif – frontera del Pertús	04313 I001 LFP-frontera	renfe sncf
 428	AV	Antequera-Santa Ana – cambiador – Bobadilla	02003 032 02020 428 A0427 430 54400	renfe
 512	MD	Zafra – Jabugo – Huelva Mercancías	40100 516 aguja-512 512 aguja-huelva	renfe
 516	MD	Mérida – Zafra – Los Rosales	37500 516 aguja-rosales	renfe
-520	AV+MD	Ciudad Real – Puertollano – Mérida – Badajoz	37200 520 37606	renfe
+520	AV+MD	Ciudad Real – Puertollano – Mérida – Badajoz	37200 520 la-isla-520 520-LI B3750 520 37606	renfe
 522	AV+MD	Manzanares – Daimiel – Ciudad Real	50100 522 37200	renfe
 500	AV+MD	Madrid-Atocha Cercanías – bifurcación Planetario – Talavera – Monfragüe – Casas de Millán – Casa de la Torre	18000 300 B6002 500 B3503	renfe
 530	AV+MD	Monfragüe – El Chaparral – San Esteban – Plasencia	30000 530 B3500 536 B3501 026 30002	renfe
 534	AV+MD	Bifurcación El Chaparral – Arroyo de la Herrera	B3500 534 03500	renfe
-026	AV+MD	Plasencia – Cáceres – Montijo – Badajoz	30002 026 B3760 520 37606	renfe
+026	AV+MD	Plasencia – Cáceres – Montijo – Badajoz	30002 026 san-nicolas-comun 520 37606	renfe
 502	MD	Cáceres – Valencia de Alcántara	35400 502 35406	renfe
 510	AV+MD	Bifurcación Granja-Las Encinas – Aljucén – Mérida	B3603 510 37600 520 37500	renfe
 712	AV+MD	Enlace de Altsasu entre la línea de Pamplona y la de Vitoria	B1120 712 B8000	renfe
@@ -124,3 +124,6 @@ I001	AV	Límite Adif – frontera del Pertús	04313 I001 LFP-frontera	renfe sncf
 060	AV	Cambiador de Zaragoza-Delicias	04031 060 70899 290 A7080	renfe
 170	AV	Enlace de Soto de Cerrato con la línea de Palencia y León	aguja-170-este 170 aguja-170	renfe
 276-sants	MD	L’Hospitalet de Llobregat – Barcelona-Sants por la 276	72305 276 71801	renfe
+520-A	AV+MD	Enlace de La Isla con la 026	la-isla-520 520 B3750	renfe
+520-ME	AV+MD	Enlace oriental de Montijo	montijo-este-av 520-ME montijo-este-520	renfe
+520-MO	AV+MD	Enlace occidental de Montijo	montijo-oeste-520 520-MO montijo-oeste-av	renfe
