@@ -27,6 +27,18 @@ test('el recorrido termina en el andén de Los Rosales en ambos sentidos', async
 
 test('los regionales a Sevilla figuran en el comparador sin los enlaces por carretera @api', async ({ page }) => {
   test.skip(Boolean(process.env.ONIEL_E2E_STATIC), 'El detalle de los trenes necesita la API.')
+  await page.goto('/tramo/' + linea + ':zafra:bif-zafra')
+  const lunes = page.getByTestId('lista-servicios')
+  await expect(lunes.locator('li')).toHaveCount(2)
+  await expect(lunes).toContainText('18773')
+  await expect(lunes).toContainText('18779')
+  await expect(lunes).not.toContainText(/13086|13089|17902|17907|35807|35902/)
+  // Selecciona el viernes en el comparador. Los horarios se consultan en la API real.
+  await page.route(/\/(api\/coverage|data\/coverage\.json)(\?|$)/, async route => {
+    const response = await route.fetch()
+    const coverage = await response.json()
+    await route.fulfill({ response, json: { ...coverage, reference_date: '2026-12-18' } })
+  })
   for (const [a, b, tren] of viajes) {
     await page.goto('/recorridos/' + a + '/' + b)
     await expect(page.getByTestId('recorrido-trenes')).toContainText('1 tren directo')

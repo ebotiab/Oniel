@@ -84,11 +84,11 @@ test.describe('Explorar la red', () => {
     await expect(page).toHaveURL(/\/tramo\/manzanares-ciudad-real:daimiel:almagro/)
     const lista = page.getByTestId('lista-servicios')
     await expect(lista).toContainText(/Regional \d{5}/)
-    // Los Intercity desviados terminaban el 22/11: en la referencia nueva quedan diez
+    // Los Intercity desviados terminaban el 22/11: en la referencia nueva quedan once
     // regionales con parada en ambos extremos, por lo que sus horas son publicadas.
-    await expect(lista.locator('li')).toHaveCount(10)
+    await expect(lista.locator('li')).toHaveCount(11)
     await expect(lista).not.toContainText('Intercity 10080')
-    await expect(lista.locator('.senal')).toHaveText(Array(10).fill('publicado'))
+    await expect(lista.locator('.senal')).toHaveText(Array(11).fill('publicado'))
     expect(errores).toEqual([])
   })
 

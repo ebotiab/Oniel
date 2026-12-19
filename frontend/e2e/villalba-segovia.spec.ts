@@ -18,11 +18,11 @@ test('el primer regional de Segovia sale de Cercedilla y no pasa por Villalba', 
   }
   await page.goto('/tramo/' + sierra)
   const trenes = page.getByTestId('lista-servicios')
-  await expect(trenes.locator('li')).toHaveCount(8)
+  await expect(trenes.locator('li')).toHaveCount(estatico ? 6 : 8)
   const temprano = trenes.locator('li').filter({ hasText: '17121' })
   for (const texto of ['06:48', 'Cercedilla', 'Segovia']) await expect(temprano).toContainText(texto)
   await page.goto('/tramo/' + primero)
-  await expect(trenes.locator('li')).toHaveCount(7)
+  await expect(trenes.locator('li')).toHaveCount(estatico ? 5 : 7)
   await expect(temprano).toHaveCount(0)
   await expect(trenes).toContainText('17120')
   await expect(trenes).toContainText('17135')
@@ -48,6 +48,7 @@ test('la API separa los dos servicios cortos de Cercedilla y los regionales comp
   }
   const casos = [
     [fecha, 8, '17121'],
+    ['2026-12-21', 6, '17121'],
     ['2026-12-19', 10, '17136'],
     ['2026-12-25', 10, null],
     ['2027-01-06', 8, null],

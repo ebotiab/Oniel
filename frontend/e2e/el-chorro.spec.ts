@@ -19,11 +19,16 @@ test('El Chorro y Álora enlazan Bobadilla con la entrada de superficie de Mála
   await expect(esquema).toContainText('El Chorro-Caminito del Rey')
 })
 
-test('doce regionales pasan por El Chorro y solo nueve paran el 18 de diciembre @api', async ({ page, request }) => {
+test('en El Chorro pasan doce regionales el viernes 18 y diez el lunes 21 @api', async ({ page, request }) => {
   test.skip(Boolean(process.env.ONIEL_E2E_STATIC), 'El detalle de los pasos se consulta en la API.')
   await page.goto('/tramo/' + linea + ':' + chorro + ':las-mellizas')
   const lista = page.getByTestId('lista-servicios')
-  await expect(lista.locator('li')).toHaveCount(12)
+  await expect(lista.locator('li')).toHaveCount(10)
+  const viernes = await request.get('/api/segments/' + linea + ':' + chorro + ':las-mellizas/services?date=2026-12-18')
+  expect(viernes.ok()).toBe(true)
+  const { passes } = await viernes.json() as { passes: { service: { train_number: string } }[] }
+  expect(passes).toHaveLength(12)
+  expect(passes.map(p => p.service.train_number)).toEqual(expect.arrayContaining(['13901', '13910', '13911']))
   for (const tren of ['13901', '13910', '13911']) await expect(lista).toContainText(tren)
   await expect(lista).not.toContainText(/10303|10312|10403|10412|389[0-9]{2}/)
   const date = '2026-12-18'

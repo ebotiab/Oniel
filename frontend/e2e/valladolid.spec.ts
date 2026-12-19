@@ -54,7 +54,7 @@ test.describe('La línea de alta velocidad Madrid – Segovia – Valladolid', (
     await page.goto('/tramo/lav-madrid-valladolid:segovia-guiomar:garcillan')
     await expect(page.getByTestId('detalle-tramo')).toBeVisible()
     await expect(page.getByTestId('tramo-vias')).toHaveText('Vía doble')
-    await expect(page.getByTestId('tramo-operadores')).toHaveText('Renfe Viajeros 107')
+    await expect(page.getByTestId('tramo-operadores')).toHaveText('Renfe Viajeros 105')
     await expect(page.getByTestId('detalle-tramo').getByTestId('horario-parcial')).toContainText('Horario no disponible para Ouigo España')
     // Se diferencia un horario caducado de la falta de una fuente abierta
     await expect(page.getByTestId('tramo-operadores-sin-horarios')).toHaveCount(0)

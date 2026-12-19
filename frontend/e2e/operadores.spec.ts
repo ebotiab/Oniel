@@ -21,14 +21,14 @@ test.describe('Trenes por operador', () => {
     if (await asa.isVisible()) await asa.click()
     await expect(page.getByTestId('detalle-tramo')).toBeVisible()
     // Los trenes del día de referencia, del operador que más tiene al que menos.
-    await expect(page.getByTestId('tramo-operadores')).toHaveText('Renfe Viajeros 88 · Iryo 28')
+    await expect(page.getByTestId('tramo-operadores')).toHaveText('Renfe Viajeros 87 · Iryo 28')
     // Iryo no publica sus horarios: sus trenes salen de una compilación no oficial y el panel lo dice
     await expect(page.getByTestId('tramo-operadores-no-oficiales')).toHaveText('Los trenes de Iryo salen de una compilación no oficial de sus horarios, que no publica el operador.')
     await expect(page.getByTestId('tramo-operadores-sin-horarios')).toHaveCount(0)
     // la lista va agrupada por operador, cada grupo con su nombre y su cifra
     const lista = page.getByTestId('lista-servicios')
-    await expect(lista.getByRole('heading')).toHaveText(['Renfe Viajeros · 88', 'Iryo · 28'])
-    await expect(page.getByTestId('trenes-renfe').locator('li')).toHaveCount(88)
+    await expect(lista.getByRole('heading')).toHaveText(['Renfe Viajeros · 87', 'Iryo · 28'])
+    await expect(page.getByTestId('trenes-renfe').locator('li')).toHaveCount(87)
     await expect(page.getByTestId('trenes-ouigo')).toHaveCount(0)
     await expect(page.getByTestId('detalle-tramo').getByTestId('horario-parcial')).toContainText('Horario no disponible para Ouigo España')
     await expect(page.getByTestId('trenes-iryo').locator('li')).toHaveCount(28)
@@ -38,7 +38,7 @@ test.describe('Trenes por operador', () => {
     await expect(page.getByTestId('trenes-iryo')).not.toContainText('Madrid Atocha')
     // la barra del esquema lleva el total de todos los operadores
     await page.getByRole('button', { name: '← Toda la línea' }).click()
-    if (testInfo.project.name !== 'movil') await expect(page.getByTestId('esquema-tramo-7')).toContainText('116')
+    if (testInfo.project.name !== 'movil') await expect(page.getByTestId('esquema-tramo-7')).toContainText('115')
   })
 
   test('la nota del esquema dice de quién son los trenes de las barras', async ({ page }, testInfo) => {
@@ -54,7 +54,7 @@ test.describe('Trenes por operador', () => {
     const operadores = page.getByTestId('cobertura-operadores')
     // el estado, en una frase; debajo, la ficha de la fuente: quién la publica, la licencia y el día de la descarga
     const renfe = operadores.getByTestId('operador-renfe')
-    await expect(renfe).toContainText('Horarios cargados con lagunas. El calendario va del 18 de diciembre de 2026 al 29 de septiembre de 2027.')
+    await expect(renfe).toContainText('Horarios cargados con lagunas. El calendario va del 19 de diciembre de 2026 al 29 de septiembre de 2027.')
     const lagunas = renfe.getByTestId('lagunas-calendario')
     await expect(lagunas.getByRole('listitem')).toHaveText([
       'Horario parcial del 25 de enero de 2027 al 30 de abril de 2027. El fichero solo recoge entre 1 y 2 números de tren por día.',
@@ -134,9 +134,10 @@ test('la edición de Renfe del 18 respeta los días anteriores y el cambio de of
     ['2026-12-16', 83, true, false],
     ['2026-12-17', 87, false, true],
     ['2026-12-18', 88, false, true],
+    ['2026-12-21', 87, false, true],
     ['2026-12-22', 85, false, true],
-    ['2026-12-23', 94, false, true],
-    ['2027-01-15', 99, false, true],
+    ['2026-12-23', 86, false, true],
+    ['2027-01-15', 89, false, true],
   ] as const) {
     const respuesta = await request.get('/api/segments/' + tramo + '/services', { params: { date: fecha } })
     expect(respuesta.ok()).toBe(true)
@@ -181,8 +182,8 @@ test('el día del transbordo la API devuelve solo la parte en tren y conserva am
 test('en Mérida la API y el visor cuentan una vez cada tren entre Madrid y Zafra', { tag: '@api' }, async ({ request }) => {
   test.skip(Boolean(process.env.ONIEL_E2E_STATIC), 'el cotejo con el horario de Mérida necesita la API')
   const publicado = await (await request.get('/data/nodes/merida.json')).json() as NodeServicesOut
-  expect(publicado.date).toBe('2026-12-18')
-  for (const date of ['2026-12-16', publicado.date, '2027-01-15']) {
+  expect(publicado.date).toBe('2026-12-21')
+  for (const date of ['2026-12-16', '2026-12-18', publicado.date, '2027-01-15']) {
     const respuesta = await request.get('/api/nodes/merida/services', { params: { date } })
     expect(respuesta.ok()).toBe(true)
     const dia = await respuesta.json() as NodeServicesOut

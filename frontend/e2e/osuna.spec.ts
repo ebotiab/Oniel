@@ -30,9 +30,15 @@ test('hasta Antequera-Santa Ana hay vÃ­a por Osuna y alta velocidad con inversiÃ
   }
 })
 
-test('los 13051 y 13052 solo circulan por el lado de Sevilla en Osuna @api', async ({ page }) => {
+test('los 13051 y 13052 solo circulan por el lado de Sevilla en Osuna @api', async ({ page, request }) => {
   test.skip(Boolean(process.env.ONIEL_E2E_STATIC), 'Se consulta el detalle de los pasos.')
-  for (const [tramo, cantidad] of [[norte, 14], [sur, 12]] as const) {
+  for (const [tramo, cantidad] of [[norte, 12], [sur, 10]] as const) {
+    const viernes = await request.get('/api/segments/' + tramo + '/services?date=2026-12-18')
+    expect(viernes.ok()).toBe(true)
+    const { passes } = await viernes.json() as { passes: { service: { train_number: string } }[] }
+    expect(passes).toHaveLength(tramo === norte ? 14 : 12)
+    const cortos = passes.map(p => p.service.train_number).filter(n => ['13051', '13052'].includes(n))
+    expect(cortos.sort()).toEqual(tramo === norte ? ['13051', '13052'] : [])
     await page.goto('/tramo/' + tramo)
     const lista = page.getByTestId('lista-servicios')
     await expect(lista.locator('li')).toHaveCount(cantidad)
