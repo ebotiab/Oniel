@@ -1,8 +1,9 @@
 from dataclasses import replace
 from datetime import date
+from pathlib import Path
 from unittest import TestCase
 
-from ediciones_renfe import compare, expand
+from ediciones_renfe import audit, compare, expand
 from horarios import Call, Train, relevo
 from programa import es_rl3_1917
 
@@ -54,4 +55,37 @@ class Fechas(TestCase):
         self.assertFalse(es_rl3_1917(replace(t, calls=calls[:3] + calls[4:])))
         self.assertFalse(
             es_rl3_1917(replace(t, calls=(replace(calls[0], departure=69480), *calls[1:])))
+        )
+
+
+class RenfeDiciembre(TestCase):
+    def test_relevo_del_19_sin_confundir_la_ausencia_del_horario_con_una_cancelacion(self):
+        originales = Path(__file__).parent / "originales"
+        resultado = audit(
+            originales / "google_transit_av_ld_md_2026-12-18.zip",
+            originales / "google_transit_av_ld_md_2026-12-19.zip",
+            date(2026, 12, 19),
+        )
+        # El ZIP del 19 contiene también una parte del 18. Esa parte no sustituye al histórico.
+        self.assertEqual(resultado["diferencias"], {"baja": 296})
+        self.assertEqual(resultado["fechas"], 33)
+        self.assertEqual(min(resultado["por_fecha"]), "2026-12-23")
+        self.assertEqual(max(resultado["por_fecha"]), "2027-01-24")
+        ausencias = {
+            "02091": 32,
+            "02121": 15,
+            "02130": 33,
+            "02141": 31,
+            "02156": 33,
+            "02161": 33,
+            "02176": 33,
+            "02188": 33,
+            "02261": 17,
+            "02360": 16,
+            "02371": 5,
+            "02380": 15,
+        }
+        self.assertEqual(
+            resultado["por_número"],
+            {numero: {"baja": cantidad} for numero, cantidad in ausencias.items()},
         )

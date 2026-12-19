@@ -30,6 +30,18 @@
     "sha256": "4b200aea56984f06e73b67de87712c8eb9587944dd19ce115cc80ad636dbb0db"
   },
   "renfe": {
+    "archivo": "originales/google_transit_av_ld_md_2026-12-19.zip",
+    "autor": "Renfe Viajeros",
+    "ficha": "https://data.renfe.com/dataset/horarios-de-alta-velocidad-larga-distancia-y-media-distancia",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://ssl.renfe.com/gtransit/Fichero_AV_LD/google_transit.zip",
+    "descarga": "2026-12-19",
+    "consulta": "2026-12-19T02:10:05+01:00",
+    "sha256": "45dbadd991f5648eef68554c65aa91369730ebe79667e6ffefac937df430ff08",
+    "desde": "2026-12-19"
+  },
+  "renfe-20261218": {
     "archivo": "originales/google_transit_av_ld_md_2026-12-18.zip",
     "autor": "Renfe Viajeros",
     "ficha": "https://data.renfe.com/dataset/horarios-de-alta-velocidad-larga-distancia-y-media-distancia",
