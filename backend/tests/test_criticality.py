@@ -524,6 +524,7 @@ def test_snapshot_alternatives_add_up_with_the_counts_of_each_line(
         "enlace-bif-la-isla",
         "enlace-montijo-este",
         "enlace-montijo-oeste",
+        "enlace-cambiador-majarabique",
     ]
     coverage = _read("coverage.json")
     assert str(exported.date) == coverage["reference_date"]
@@ -688,7 +689,7 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     # La entrada occidental desde Cieza permite rodear el último tramo de la 354.
     # Los tres tramos de la variante de Pajares tienen otro camino por Busdongo.
     # Tanto en El Padrún como en Villallana hay dos accesos comunes y dos trazados alternativos.
-    assert (len(none), len(without)) == (339, 795)
+    assert (len(none), len(without)) == (341, 799)
     cieza = [s for s in exported.segments if s.segment_id.startswith("chinchilla-murcia:")]
     assert [(s.trains, s.without_alternative) for s in cieza] == [(0, 0)] * 8
     assert [
@@ -906,7 +907,11 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
         ("zafra-huelva", [(2, 0)] * 3 + [(3, 1)] * 9),
         (
             "cordoba-sevilla-convencional",
-            [(38, 24)] * 3 + [(22, 8)] * 2 + [(14, 0)] * 4 + [(16, 0)] * 2,
+            [(38, 24)] * 3 + [(22, 8)] * 2 + [(14, 0)] * 4 + [(16, 0)] * 2 + [(26, 16)],
+        ),
+        (
+            "enlace-cambiador-majarabique",
+            [(10, 2)] * 3,
         ),
         ("monforte-lugo-coruna", [(12, 6)] * 8 + [(4, 0)] * 11 + [(14, 10)] * 10),
         ("betanzos-ferrol", [(10, 10)] * 10),
@@ -962,9 +967,12 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     # recorren de punta a punta
     bilbao = {k: n for k, n in none.items() if k.startswith("miranda-bilbao:")}
     assert len(bilbao) == 3 and set(bilbao.values()) == {8}
-    # La entrada a Sevilla desde la 400 ya ofrece desvío para una parte de los trenes.
+    # Al separar los anchos, la entrada a Santa Justa desde la 400
+    # y el acceso a San Jerónimo no admiten un desvío por la 010.
     huelva = {k: n for k, n in none.items() if k.startswith("sevilla-huelva:")}
-    assert len(huelva) == 11
+    assert len(huelva) == 13
+    assert huelva["sevilla-huelva:sevilla-santa-justa:bif-los-naranjos"] == 38
+    assert huelva["sevilla-huelva:bif-los-naranjos:bif-san-jeronimo"] == 10
     irun = {k: n for k, n in none.items() if k.startswith("vitoria-irun:")}
     assert len(irun) == 15 and set(irun.values()) == {12, 17}
     extremadura_lines = (
@@ -1405,12 +1413,12 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     assert (regional.trains, regional.length_km) == (22, 151.0)
     assert regional.alternative is None
     # La convencional de Córdoba a Sevilla permite desviar también los Avant.
-    for tramo_sur, trenes in (
-        ("bif-malaga:majarabique", 89),
-        ("majarabique:sevilla-santa-justa", 85),
-    ):
-        tr = _of(exported.segments, f"{LAV}:{tramo_sur}")
-        assert (tr.trains, tr.without_alternative) == (trenes, 20)
+    tr = _of(exported.segments, f"{LAV}:bif-malaga:majarabique")
+    assert (tr.trains, tr.without_alternative) == (89, 20)
+    # Ocho trenes a Cádiz y Huelva salen por el cambiador. En el último
+    # tramo de la 010 se puede rodear el cierre por la 016 y la 442.
+    tr = _of(exported.segments, f"{LAV}:majarabique:sevilla-santa-justa")
+    assert (tr.trains, tr.without_alternative) == (77, 0)
     first = _of(exported.segments, CORDOBA_BIF_MALAGA)
     assert (first.trains, first.without_alternative) == (144, 20)
     loja = _of(exported.segments, f"{LAV_GRANADA}:loja:bif-tocon")
@@ -1432,4 +1440,4 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     top = _of(exported.segments, ADAMUZ_CORDOBA).groups[0]
     assert (top.trains, top.from_node_id, top.to_node_id) == (37, MADRID, SEVILLA)
     assert top.alternative is not None
-    assert (top.alternative.extra_km, top.alternative.extra_min) == (99.6, 124)
+    assert (top.alternative.extra_km, top.alternative.extra_min) == (99.6, 126)

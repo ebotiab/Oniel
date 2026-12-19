@@ -19,7 +19,7 @@
       }
     ],
     "status": "disponible",
-    "description": "Une Sevilla con Jerez de la Frontera y Cádiz por Dos Hermanas y Utrera. Por ella siguen hasta Cádiz los trenes de larga distancia que llegan de Madrid a Sevilla por la alta velocidad.\n\nEs el último trecho de la línea de Adif que va de Alcázar de San Juan a Cádiz, y en Sevilla-Santa Justa empieza a contar los kilómetros de nuevo. La construyó en el siglo XIX una compañía de Sevilla, Jerez y Cádiz: llegó de Jerez a Sevilla en 1860 y a Cádiz en 1861. Desde finales del siglo XX se ha ido duplicando y preparando para más velocidad; hoy es de vía doble de punta a punta, y entre Las Cabezas de San Juan y el aeropuerto de Jerez va por la variante de Lebrija, abierta en 2013.\n\nEn los horarios de Renfe la recorren los Intercity de Madrid a Cádiz y los regionales de Sevilla, Córdoba y Jaén a Cádiz. Los de Córdoba y Jaén llegan a Sevilla por la línea convencional de Córdoba, que no está cargada. Los regionales de Sevilla a Osuna y Málaga van por ella hasta la bifurcación Utrera, donde toman la línea de Marchena.\n\nPor ella circulan también los trenes de Cercanías de Sevilla y de Cádiz, que no están cargados. Las estaciones que solo usan ellos no figuran en la línea.",
+    "description": "Une Sevilla con Jerez de la Frontera y Cádiz por Dos Hermanas y Utrera. Los trenes de Madrid a Cádiz dejan la alta velocidad antes de Sevilla y pasan por el cambiador de Majarabique. Desde Los Naranjos siguen por la vía de ancho ibérico hasta Santa Justa y Cádiz.\n\nEs el último trecho de la línea de Adif que va de Alcázar de San Juan a Cádiz, y en Sevilla-Santa Justa empieza a contar los kilómetros de nuevo. La construyó en el siglo XIX una compañía de Sevilla, Jerez y Cádiz: llegó de Jerez a Sevilla en 1860 y a Cádiz en 1861. Desde finales del siglo XX se ha ido duplicando y preparando para más velocidad; hoy es de vía doble de punta a punta, y entre Las Cabezas de San Juan y el aeropuerto de Jerez va por la variante de Lebrija, abierta en 2013.\n\nEn los horarios de Renfe la recorren los Intercity de Madrid a Cádiz y los regionales de Sevilla, Córdoba y Jaén a Cádiz. Los de Córdoba y Jaén llegan a Sevilla por la línea convencional que pasa por Palma del Río y Lora del Río. Los regionales de Sevilla a Osuna y Málaga van por ella hasta la bifurcación Utrera, donde toman la línea de Marchena.\n\nPor ella circulan también los trenes de Cercanías de Sevilla y de Cádiz, que no están cargados. Las estaciones que solo usan ellos no figuran en la línea.",
     "geometry_source": {
       "source_id": "osm-relation-11351144",
       "parts": [
@@ -363,28 +363,70 @@
       "exits": [
         "sevilla-santa-justa"
       ],
-      "via": {
-        "line": "lav-madrid-sevilla",
-        "node": "sevilla-santa-justa"
-      }
+      "via": [
+        {
+          "line": "sevilla-huelva",
+          "node": "sevilla-santa-justa"
+        },
+        {
+          "line": "cordoba-sevilla-convencional",
+          "node": "bif-los-naranjos"
+        },
+        {
+          "line": "enlace-cambiador-majarabique",
+          "node": "aguja-los-naranjos"
+        },
+        {
+          "line": "lav-madrid-sevilla",
+          "node": "majarabique"
+        }
+      ]
     },
     "37200": {
       "exits": [
         "sevilla-santa-justa"
       ],
-      "via": {
-        "line": "lav-madrid-sevilla",
-        "node": "sevilla-santa-justa"
-      }
+      "via": [
+        {
+          "line": "sevilla-huelva",
+          "node": "sevilla-santa-justa"
+        },
+        {
+          "line": "cordoba-sevilla-convencional",
+          "node": "bif-los-naranjos"
+        },
+        {
+          "line": "enlace-cambiador-majarabique",
+          "node": "aguja-los-naranjos"
+        },
+        {
+          "line": "lav-madrid-sevilla",
+          "node": "majarabique"
+        }
+      ]
     },
     "37300": {
       "exits": [
         "sevilla-santa-justa"
       ],
-      "via": {
-        "line": "lav-madrid-sevilla",
-        "node": "sevilla-santa-justa"
-      }
+      "via": [
+        {
+          "line": "sevilla-huelva",
+          "node": "sevilla-santa-justa"
+        },
+        {
+          "line": "cordoba-sevilla-convencional",
+          "node": "bif-los-naranjos"
+        },
+        {
+          "line": "enlace-cambiador-majarabique",
+          "node": "aguja-los-naranjos"
+        },
+        {
+          "line": "lav-madrid-sevilla",
+          "node": "majarabique"
+        }
+      ]
     },
     "50500": {
       "exits": [
@@ -564,8 +606,42 @@
   },
   "route_overrides": [
     {
+      "id": "cadiz-sin-paradas",
+      "description": "Los trenes directos entre Madrid y Jerez pasan por Sevilla-Santa Justa sin detenerse.",
+      "consecutive_stop_ids": [
+        "60000",
+        "51300"
+      ],
+      "from_stop_id": "60000",
+      "stop_mappings": {
+        "60000": {
+          "exits": [
+            "sevilla-santa-justa"
+          ],
+          "via": [
+            {
+              "line": "sevilla-huelva",
+              "node": "sevilla-santa-justa"
+            },
+            {
+              "line": "cordoba-sevilla-convencional",
+              "node": "bif-los-naranjos"
+            },
+            {
+              "line": "enlace-cambiador-majarabique",
+              "node": "aguja-los-naranjos"
+            },
+            {
+              "line": "lav-madrid-sevilla",
+              "node": "majarabique"
+            }
+          ]
+        }
+      }
+    },
+    {
       "id": "cordoba-por-la-alta-velocidad",
-      "description": "Alvia e Intercity de Madrid a Cádiz que paran en Córdoba, Sevilla-Santa Justa y Jerez de la Frontera: de Córdoba a Sevilla-Santa Justa van sin paradas por la alta velocidad, no por la línea convencional como los Media Distancia que paran en Lora del Río o en Posadas. Para ellos Córdoba es una salida por Sevilla-Santa Justa hacia la alta velocidad.",
+      "description": "Alvia e Intercity que paran en Córdoba, Sevilla-Santa Justa y Jerez de la Frontera. De Córdoba a Majarabique usan la alta velocidad. Tras el cambiador llegan a Santa Justa por la vía convencional.",
       "consecutive_stop_ids": [
         "51300",
         "51003",
@@ -576,10 +652,24 @@
           "exits": [
             "sevilla-santa-justa"
           ],
-          "via": {
-            "line": "lav-madrid-sevilla",
-            "node": "sevilla-santa-justa"
-          }
+          "via": [
+            {
+              "line": "sevilla-huelva",
+              "node": "sevilla-santa-justa"
+            },
+            {
+              "line": "cordoba-sevilla-convencional",
+              "node": "bif-los-naranjos"
+            },
+            {
+              "line": "enlace-cambiador-majarabique",
+              "node": "aguja-los-naranjos"
+            },
+            {
+              "line": "lav-madrid-sevilla",
+              "node": "majarabique"
+            }
+          ]
         }
       }
     }

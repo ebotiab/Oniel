@@ -263,7 +263,9 @@ Para cada tramo, Oniel dice cuántos trenes lo recorren un día y si, con el tra
 
 Cada tramo se cierra por separado sobre la red completa: las interrupciones vigentes no se aplican. Hoy, con la alta velocidad y la convencional interrumpidas a la vez, varios de los «otros caminos» están también cortados; el comparador de recorridos es el que cruza cortes reales con caminos.
 
-**La vía de Palma del Río y Los Rosales.** El 18 de diciembre hay 73 trenes entre la bifurcación de Málaga y Majarabique. De ellos, 53 tienen otro camino y 20 quedan sin él. Los 32 del grupo Madrid – Sevilla pasarían de 470,3 a 569,9 km por las líneas convencionales, con 2 h 4 min más de marcha estimada sin paradas. En el acceso de Los Naranjos a Santa Justa tienen desvío 14 de los 26 trenes. En los once tramos siguientes hasta Huelva ninguno de los once trenes tiene otro camino dentro de los límites del cálculo.
+**La vía de Palma del Río y Los Rosales.** El 21 de diciembre, 53 de los 73 trenes que pasan entre la bifurcación de Málaga y Majarabique tienen otro camino. A los 32 del grupo Madrid – Sevilla, pasar de 470,3 a 569,9 km por la convencional les añadiría 2 h 6 min de marcha estimada sin paradas.
+
+**El cambiador de Majarabique.** El mismo día, por el enlace pasan seis trenes de Cádiz y dos de Huelva que paran en Santa Justa. Ante un cierre, los seis de Cádiz tienen alternativa por Alcázar. En las vías de ancho ibérico entre Los Naranjos y Santa Justa el cálculo queda sin alternativa para los 32 trenes. Las vías de alta velocidad de Santa Justa se mantienen separadas. Para el 02384, el acceso de Madrid a Huelva sigue sin confirmar y la simulación solo incluye los tramos conocidos.
 
 En la 400 hay 38 trenes de Córdoba a Villarrubia, 22 de Villarrubia a Palma del Río, 14 de Palma a la aguja de Los Rosales y 16 de allí a Los Naranjos. Los dos últimos se incorporan desde la 516. En Los Rosales el andén de estos regionales está en el ramal de Extremadura. El punto de referencia de la 400 permite contar los trenes que pasan por la vía general sin atribuirles esta parada.
 

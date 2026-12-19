@@ -466,6 +466,17 @@ export function compararRecorridos(
     ? [...preferidos].sort((a, b) => prioridad(b) - prioridad(a))
     : preferidos
   const distintas = porAcceso.filter((r) => {
+    // De Sevilla a Málaga, dos accesos a la misma inversión en Córdoba
+    // desplazarían el camino por Córdoba y Bobadilla. Si se puede llegar
+    // por la 010 sin cambiar de ancho, reservar sitio para ese otro camino.
+    if (r.node_ids.includes('cambiador-majarabique') && r.reverse_node_ids.includes('cordoba')) {
+      const lado = (ruta: Route) => {
+        const pos = ruta.node_ids.indexOf('majarabique')
+        return (ruta.node_ids.indexOf('cordoba') < pos ? ruta.node_ids.slice(0, pos) : ruta.node_ids.slice(pos)).join('|')
+      }
+      if (preferidos.some((s) => s.node_ids.includes('majarabique') && !s.node_ids.includes('cambiador-majarabique')
+        && s.reverse_node_ids.includes('cordoba') && lado(r) === lado(s))) return false
+    }
     if (!vegasBajas(r)) return true
     const entrada = r.node_ids.filter((id) => ['merida', 'canaveral', 'plasencia', 'ciudad-real'].includes(id)).join('|')
     if (entradas.has(entrada)) return false

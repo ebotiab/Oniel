@@ -344,7 +344,7 @@ async def test_a_new_file_keeps_the_previous_dataset(
     )
     # (los 267 de la convencional son los de los trenes de la línea de Extremadura entre
     # Madrid-Atocha Cercanías y la bifurcación Planetario)
-    passes = (4241 + 121) + (1143 + 267 + 414) + (60 + 372) + (38 + 6) + (478 + 516)
+    passes = (4216 + 121) + (1143 + 267 + 414) + (60 + 372) + (38 + 6) + (478 + 516)
     passes += (1226 + 68) + 498  # las dos líneas de alta velocidad a Málaga y a Granada
     # la alta velocidad de Barcelona, todos estimados: 7.148 en la línea y 97 y 224 en los
     # baipases de Zaragoza y de Lleida. Serían 7.984 si el tren que no para figuraba por la
@@ -404,9 +404,11 @@ async def test_a_new_file_keeps_the_previous_dataset(
     passes += 413 + 1585  # la de Zaragoza a Logroño, publicados y estimados
     passes += 192 + 448  # la de Castejón a Pamplona, publicados y estimados
     passes += 18 + 66  # la de Miranda de Ebro a Bilbao, publicados y estimados
-    passes += 48 + 419  # Sevilla a Huelva, incluida la aguja donde entra la vía de Zafra
+    passes += 48 + 460  # Sevilla a Huelva, incluida la aguja donde entra la vía de Zafra
     passes += 6 + 100 + 35  # el tramo compartido de la 516 y los de la 512
-    passes += 301 + 724  # Córdoba a Los Naranjos por Palma del Río
+    passes += (
+        301 + 849 + 87
+    )  # Por el cambiador de Majarabique y de Córdoba a Los Naranjos por Palma del Río
     passes += 300 + 428  # de Ciudad Real a Mérida por Cabeza del Buey
     passes += 76 + 374  # de la bifurcación Utrera a Bobadilla por Osuna
     passes += 24 + 130 + 22  # a Huércal-Viator por el enlace de Moreda
