@@ -65,9 +65,7 @@
     {"attribute": "bloqueo", "from_node": "xativa", "to_node": "alicante-terminal", "value": "bau", "source_id": "adif-declaracion-red-2026-mapas", "checked_on": "2026-11-18", "note": "Mapa 4: trazo naranja y rótulo «BAU ctc» de Xátiva a La Encina, por «Xátiva Ag.km47» y Moixent, en la variante de Caudete y de La Encina a Villena y Alacant Terminal. Junto a La Encina hay además un trecho corto con trazo marrón de «BAB ctc», el de la vía doble que entra en la estación: el mapa es un esquema y no dice dónde empieza."},
     {"attribute": "mando", "from_node": "valencia-estacio-del-nord", "to_node": "alicante-terminal", "value": "ctc", "source_id": "adif-declaracion-red-2026-mapas", "checked_on": "2026-11-18", "note": "Mapa 4: «ctc» tras el rótulo del bloqueo en toda la línea, «BAB ctc» y «BAU ctc»."}
   ],
-  "connections": [
-    {"id": "conv-alicante-murcia", "node_id": "alicante-terminal", "name": "Línea convencional Alicante – Murcia", "towards": "Elche, Orihuela y Murcia", "to_node_id": "murcia-del-carmen", "towards_back": "Orihuela, Elche y Alicante", "status": "no_cargada", "sketch": [[-0.4955241, 38.3447127], [-0.5086866, 38.3290647], [-0.6952193, 38.2717809], [-0.944606, 38.0779321], [-1.130582, 37.974629]]}
-  ],
+  "connections": [],
   "stop_mappings": {
     "65000": {"node": "valencia-estacio-del-nord"},
     "64200": {"node": "silla"},

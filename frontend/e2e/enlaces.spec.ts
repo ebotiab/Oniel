@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
-import { fechaReferencia, cabeceraDeZona, FICHA_RED, fraseOtroCamino, zona } from './instantanea.ts'
+import { alternativas, fechaReferencia, cabeceraDeZona, FICHA_RED, fraseOtroCamino, zona } from './instantanea.ts'
 import { abrirLinea, abrirZona } from './navegar.ts'
 
 const ENLACE = 'enlace-monforte-del-cid:monforte-del-cid-av:bif-vinalopo'
@@ -72,9 +72,18 @@ test.describe('El enlace de Monforte del Cid', () => {
     const van = lista.locator('[title^="Va a Alicante"][title*=": por eso va por aquí. Estimado"]')
     await expect(vienen).toHaveCount(13)
     await expect(van).toHaveCount(13)
-    // los otros dos lados del triángulo no son otro camino: habría que invertir la marcha
+    // El rodeo por los otros dos lados del triángulo exigiría invertir la marcha.
+    // La alternativa entre terminales recorre la línea ibérica de Elx.
+    const tramo = alternativas.segments.find((s) => s.segment_id === ENLACE)!
+    const grupo = tramo.groups.find((g) =>
+      g.from_node_id === 'alicante-terminal' && g.to_node_id === 'murcia-del-carmen',
+    )!
+    expect(grupo.alternative?.line_ids).toEqual(['alicante-elx-murcia', 'lav-monforte-murcia'])
+    expect(grupo.alternative?.via).toContain('Elx-Parc')
+    expect(grupo.alternative?.extra_km).toBe(-10.8)
+    expect(grupo.alternative?.extra_min).toBe(4)
     await expect(page.getByTestId('tramo-alternativa')).toHaveText(
-      'Si este tramo se cortara, sus 26 trenes no tendrían otro camino en las líneas que Oniel tiene cargadas. No quiere decir que no exista en la red real.',
+      `Si este tramo se cortara, ${fraseOtroCamino(ENLACE)} en las líneas que Oniel tiene cargadas; los demás, sí. Para los más numerosos (${grupo.trains}, entre ${grupo.from_name} y ${grupo.to_name}), 11 km menos y 4 min más.`,
     )
     // de Monforte del Cid ya no sale ninguna conexión a trazos: el enlace está cargado
     await page.goto('/nodo/monforte-del-cid-av')
@@ -88,14 +97,13 @@ test.describe('El enlace de Monforte del Cid', () => {
   test('el comparador va de Alicante a Murcia por el enlace, sin retroceder a la bifurcación de Murcia', async ({ page }) => {
     await page.goto('/recorridos/alicante-terminal/murcia-del-carmen')
     const recorridos = page.getByTestId('recorrido')
-    await expect(recorridos).toHaveCount(1)
-    const unico = recorridos.first()
-    // 88,4 km: eran 92,2 cuando el recorrido retrocedía hasta la bifurcación de Murcia
-    await expect(unico).toContainText('88,4 km · 26 min sin paradas')
-    // el enlace es parte de la línea de Murcia: dos líneas, no tres
-    await expect(unico).toContainText('Recorre dos líneas')
-    await expect(unico).not.toContainText('Bifurcación Murcia')
-    // y los 20 Avant directos de ese sentido siguen ese recorrido
+    await expect(recorridos).toHaveCount(2)
+    const convencional = recorridos.first()
+    await expect(convencional).toContainText('77,6 km · 30 min sin paradas')
+    const altaVelocidad = recorridos.nth(1)
+    await expect(altaVelocidad).toContainText('88,4 km · 26 min sin paradas')
+    await expect(altaVelocidad).toContainText('Recorre dos líneas')
+    await expect(altaVelocidad).not.toContainText('Bifurcación Murcia')
     await expect(page.getByTestId('recorridos-resumen')).toContainText('trenes directos en este sentido')
   })
 
@@ -105,7 +113,7 @@ test.describe('El enlace de Monforte del Cid', () => {
     // el de alta velocidad entero es el segundo desde que está cargado el túnel de Atocha a Chamartín: el
     // más corto en kilómetros baja por él a Atocha y sigue por la línea convencional hasta Albacete
     await expect(recorridos.first()).toContainText('493,4 km')
-    const altaVelocidad = recorridos.filter({ hasText: '529,5 km · 2 h 3 min sin paradas' })
+    const altaVelocidad = recorridos.filter({ hasText: '529,5 km · 2 h 4 min sin paradas' })
     await expect(altaVelocidad).toContainText('Recorre tres líneas')
     // Solo pasa por el enlace el recorrido que llega antes a Alicante, por València y Xàtiva (#208): entra
     // en él desde Alicante/Alacant-Terminal, como los trenes de Alicante a Murcia, y no dobla ninguna esquina

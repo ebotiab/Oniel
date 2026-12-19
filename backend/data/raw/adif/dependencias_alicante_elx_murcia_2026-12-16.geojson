@@ -1,0 +1,245 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": 19803,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.508730710004576,
+          38.3290482365322
+        ]
+      },
+      "properties": {
+        "FID": 19803,
+        "NOMBRE": "SANT GABRIEL",
+        "COD_DEPEND": "62109",
+        "COD_TRAMO": "033360040",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "30149",
+        "CODIGO_POS": "3008",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4245261.7341,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 21046,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.582505466700959,
+          38.2895976431637
+        ]
+      },
+      "properties": {
+        "FID": 21046,
+        "NOMBRE": "TORRELLANO",
+        "COD_DEPEND": "62104",
+        "COD_TRAMO": "033360040",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "30651",
+        "CODIGO_POS": "3203",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4240712.0191,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 21044,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.695069369616857,
+          38.2718532477108
+        ]
+      },
+      "properties": {
+        "FID": 21044,
+        "NOMBRE": "ELX-PARC",
+        "COD_DEPEND": "62103",
+        "COD_TRAMO": "033360040",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "30651",
+        "CODIGO_POS": "3202",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4238491.2099,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 21042,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.706358459450689,
+          38.2690222944686
+        ]
+      },
+      "properties": {
+        "FID": 21042,
+        "NOMBRE": "ELX-CARRUS (APD)",
+        "COD_DEPEND": "62102",
+        "COD_TRAMO": "033360040",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "30651",
+        "CODIGO_POS": "3201",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4238152.473,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 21040,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.781565294504158,
+          38.2244965131789
+        ]
+      },
+      "properties": {
+        "FID": 21040,
+        "NOMBRE": "CREVILLENTE",
+        "COD_DEPEND": "62101",
+        "COD_TRAMO": "033360040",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "30591",
+        "CODIGO_POS": "3158",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4233050.6126,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19852,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.838091567582035,
+          38.1669998616363
+        ]
+      },
+      "properties": {
+        "FID": 19852,
+        "NOMBRE": "SAN ISIDRO-ALBATERA-CATRAL",
+        "COD_DEPEND": "62100",
+        "COD_TRAMO": "033360030",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "30054",
+        "CODIGO_POS": "3340",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4226553.4762,
+        "V_DESDE": 62
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 21038,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.874399218129878,
+          38.1226735731148
+        ]
+      },
+      "properties": {
+        "FID": 21038,
+        "NOMBRE": "CALLOSA DE SEGURA",
+        "COD_DEPEND": "62003",
+        "COD_TRAMO": "033360030",
+        "COD_TIPO_D": "A",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "30494",
+        "CODIGO_POS": "3360",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4221560.2389,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 21137,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.08853595433698,
+          37.9760327534055
+        ]
+      },
+      "properties": {
+        "FID": 21137,
+        "NOMBRE": "EL REGUERON AGUJA KM 525,3",
+        "COD_DEPEND": "A6137",
+        "COD_TRAMO": "133540010",
+        "COD_TIPO_D": "B",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": " ",
+        "CODIGO_POS": " ",
+        "COD_TITULA": "AV",
+        "UTM_Y": 4204879.3536,
+        "V_DESDE": 38
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20969,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.519932242505602,
+          38.3458861176608
+        ]
+      },
+      "properties": {
+        "FID": 20969,
+        "NOMBRE": "BIF. ALACANT",
+        "COD_DEPEND": "B6405",
+        "COD_TRAMO": "033360045",
+        "COD_TIPO_D": "B",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": " ",
+        "CODIGO_POS": " ",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4247104.0828,
+        "V_DESDE": 20
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 18562,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.07206720494734,
+          37.9874354499664
+        ]
+      },
+      "properties": {
+        "FID": 18562,
+        "NOMBRE": "EL REGUERON",
+        "COD_DEPEND": "61210",
+        "COD_TRAMO": "133540010",
+        "COD_TIPO_D": "T",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "300308",
+        "CODIGO_POS": "30580",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4206174.513,
+        "V_DESDE": 38
+      }
+    }
+  ]
+}

@@ -513,6 +513,7 @@ def test_snapshot_alternatives_add_up_with_the_counts_of_each_line(
         "moreda-guadix-almeria",
         "enlace-moreda",
         "murcia-cartagena",
+        "alicante-elx-murcia",
     ]
     coverage = _read("coverage.json")
     assert str(exported.date) == coverage["reference_date"]
@@ -674,7 +675,7 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
         for s in exported.segments
         if s.segment_id.startswith("murcia-cartagena:")
     ] == [(20, 20)] * 4
-    assert (len(none), len(without)) == (354, 782)
+    assert (len(none), len(without)) == (347, 793)
     assert [
         (s.trains, s.without_alternative)
         for s in exported.segments
@@ -971,6 +972,7 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
         "moreda-guadix-almeria:",
         "enlace-moreda:",
         "murcia-cartagena:",
+        "alicante-elx-murcia:",
         f"{LAV_OURENSE}:",
         f"{LAV_BURGOS}:",
         f"{LEON_GIJON}:",
@@ -1111,26 +1113,28 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
         (42, 0),
         (42, 0),
         (36, 0),
-        (56, 20),
+        (56, 0),
     ]
-    # (desde la línea de València a Alicante por Xàtiva, los de Madrid a Alicante tienen la vuelta
-    # por València y Xàtiva, 95 km más: solo se quedan sin otro camino los 20 de Alicante a Murcia)
-    # La línea de Cartagena termina en el mismo acceso y no proporciona
-    # otro camino. Por el primer tramo pasan los seis de Madrid que no entran en Alicante; en
-    # la bifurcación Vinalopó se suman los 30 que vienen de Alicante por el enlace de Monforte
-    # del Cid. Desde El Reguerón se suman los veinte de Cartagena.
+    # Alicante y Murcia están unidas por Elx y por Monforte. El cálculo busca caminos
+    # entre estaciones. El cambio de ancho en una de ellas exigiría material compatible.
+    elx = [s for s in exported.segments if s.segment_id.startswith("alicante-elx-murcia:")]
+    assert [(s.trains, s.without_alternative) for s in elx] == [(6, 5)] * 9 + [(6, 0)] + [
+        (6, 5)
+    ] * 2
+    assert elx[9].segment_id == "alicante-elx-murcia:orihuela-miguel-hernandez:beniel"
     murcia = [s for s in exported.segments if s.segment_id.startswith(f"{LAV_MURCIA}:")]
-    # (los 6 del primero sí lo tienen desde la línea de València a Alicante: la vuelta por València)
-    assert [(s.trains, s.without_alternative) for s in murcia] == [(6, 0)] + [(36, 36)] * 6 + [
-        (56, 56)
+    # En la bifurcación se suman los veinte de Cartagena. En la aguja se incorpora el
+    # 14123. Los otros cinco de Elx ya se contaron al pasar por el ramal de Cartagena.
+    assert [(s.trains, s.without_alternative) for s in murcia] == [(6, 0)] + [(36, 10)] * 6 + [
+        (56, 30),
+        (57, 57),
     ]
     assert murcia[0].by_operator == {"ouigo": 2, "renfe": 4}
-    assert all(s.by_operator == {"ouigo": 6, "renfe": 30} for s in murcia[1:-1])
-    assert murcia[-1].by_operator == {"ouigo": 6, "renfe": 50}
-    # el enlace tampoco tiene otro camino: los otros dos lados de su triángulo obligarían a
-    # invertir la marcha en la bifurcación de Murcia
+    assert all(s.by_operator == {"ouigo": 6, "renfe": 30} for s in murcia[1:-2])
+    assert murcia[-2].by_operator == {"ouigo": 6, "renfe": 50}
+    assert murcia[-1].by_operator == {"ouigo": 6, "renfe": 51}
     link = _of(exported.segments, f"{LINK}:monforte-del-cid-av:bif-vinalopo")
-    assert (link.trains, link.without_alternative) == (30, 30)
+    assert (link.trains, link.without_alternative) == (30, 10)
     assert link.by_operator == {"ouigo": 4, "renfe": 26}
     # Cuatro trenes de la línea de Talavera ganan un rodeo por Ciudad Real.
     # Solo la entrada a Plasencia deja a todos sin desvío en esa línea.
@@ -1351,7 +1355,7 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     # todos sin otro camino: lo tienen los que vienen de Barcelona
     xativa = [s for s in exported.segments if s.segment_id.startswith("valencia-xativa-alicante:")]
     assert [s.trains for s in xativa] == [27] * 2 + [27, 17, 21] + [40] * 6
-    assert all(0 < s.with_alternative < s.trains for s in xativa)
+    assert [s.without_alternative for s in xativa] == [8] * 3 + [7] * 2 + [26] * 6
     # un regional de València a Vinaròs (151,0 km) no tiene otro camino: los 1.026 km por Madrid
     # no cuentan
     coast = _of(exported.segments, f"{MEDITERRANEO}:castello-de-la-plana:benicassim")

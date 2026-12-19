@@ -263,13 +263,14 @@ def test_validate_reports_coverage_and_unregistered_sources(tmp_path: Path) -> N
             "moreda-guadix-almeria": 9,
             "enlace-moreda": 1,
             "murcia-cartagena": 4,
+            "alicante-elx-murcia": 12,
             "guillarei-tui": 3,
             "enlace-guillarei": 1,
             "guadalajara-casetas": 35,
             "madrid-guadalajara": 6,
             "enlace-cambiador-zaragoza": 2,
             "lav-antequera-granada": 3,
-            "lav-monforte-murcia": 1,
+            "lav-monforte-murcia": 2,
             "lav-olmedo-ourense": 2,
             "leon-oviedo-gijon": 2,
             "valencia-castello-tarragona": 19,
@@ -333,6 +334,7 @@ def test_validate_reports_coverage_and_unregistered_sources(tmp_path: Path) -> N
             "moreda-guadix-almeria": 9,
             "enlace-moreda": 1,
             "murcia-cartagena": 4,
+            "alicante-elx-murcia": 12,
             "lav-olmedo-ourense": 1,
             "guillarei-tui": 3,
             "enlace-guillarei": 1,
@@ -423,6 +425,7 @@ def test_validate_reports_coverage_and_unregistered_sources(tmp_path: Path) -> N
             "moreda-guadix-almeria": 8,
             "enlace-moreda": 1,
             "murcia-cartagena": 4,
+            "alicante-elx-murcia": 12,
             "bobadilla-el-chorro-malaga": 5,
             "ferrol-ribadeo": 51,
             "ribadeo-pravia": 35,
@@ -689,6 +692,14 @@ def test_every_segment_of_every_loaded_line_has_its_signalling_with_source_and_d
                             BLOQUEO: "bau" if via_unica else "bab",
                             MANDO: "ctc",
                         }[attribute]
+                    )
+                    continue
+                if net.spec.line.id == "alicante-elx-murcia":
+                    assert value.checked_on == dt.date(2026, 12, 19)
+                    assert value.source_id == DR
+                    assert (
+                        value.value
+                        == {PROTECCION_TREN: "asfa", BLOQUEO: "bau", MANDO: "ctc"}[attribute]
                     )
                     continue
                 if net.spec.line.id == "murcia-cartagena":

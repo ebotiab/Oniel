@@ -154,6 +154,7 @@ class Settings(BaseSettings):
         "moreda-guadix-almeria",
         "enlace-moreda",
         "murcia-cartagena",
+        "alicante-elx-murcia",
         "bobadilla-el-chorro-malaga",
     ]
 

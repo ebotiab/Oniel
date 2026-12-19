@@ -90,6 +90,7 @@ SPECS = [
     DATA_DIR / "curated" / "moreda-guadix-almeria.json",
     DATA_DIR / "curated" / "enlace-moreda.json",
     DATA_DIR / "curated" / "murcia-cartagena.json",
+    DATA_DIR / "curated" / "alicante-elx-murcia.json",
 ]
 
 #: Una línea de juguete, con sus nodos en el orden del kilometraje.
