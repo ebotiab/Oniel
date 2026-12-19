@@ -80,7 +80,7 @@ test.describe('El enlace de Monforte del Cid', () => {
     )!
     expect(grupo.alternative?.line_ids).toEqual(['alicante-elx-murcia', 'lav-monforte-murcia'])
     expect(grupo.alternative?.via).toContain('Elx-Parc')
-    expect(grupo.alternative?.extra_km).toBe(-10.8)
+    expect(grupo.alternative?.extra_km).toBe(-10.9)
     expect(grupo.alternative?.extra_min).toBe(4)
     await expect(page.getByTestId('tramo-alternativa')).toHaveText(
       `Si este tramo se cortara, ${fraseOtroCamino(ENLACE)} en las líneas que Oniel tiene cargadas; los demás, sí. Para los más numerosos (${grupo.trains}, entre ${grupo.from_name} y ${grupo.to_name}), 11 km menos y 4 min más.`,
@@ -101,7 +101,7 @@ test.describe('El enlace de Monforte del Cid', () => {
     const convencional = recorridos.first()
     await expect(convencional).toContainText('77,6 km · 30 min sin paradas')
     const altaVelocidad = recorridos.nth(1)
-    await expect(altaVelocidad).toContainText('88,4 km · 26 min sin paradas')
+    await expect(altaVelocidad).toContainText('88,5 km · 26 min sin paradas')
     await expect(altaVelocidad).toContainText('Recorre dos líneas')
     await expect(altaVelocidad).not.toContainText('Bifurcación Murcia')
     await expect(page.getByTestId('recorridos-resumen')).toContainText('trenes directos en este sentido')
@@ -113,7 +113,7 @@ test.describe('El enlace de Monforte del Cid', () => {
     // El más corto baja a Atocha por el túnel y sigue por Albacete, Hellín y Cieza.
     await expect(recorridos.first()).toContainText('451,2 km')
     await expect(recorridos.filter({ hasText: '493,4 km' })).toHaveCount(1)
-    const altaVelocidad = recorridos.filter({ hasText: '529,5 km · 2 h 4 min sin paradas' })
+    const altaVelocidad = recorridos.filter({ hasText: '529,6 km · 2 h 4 min sin paradas' })
     await expect(altaVelocidad).toContainText('Recorre tres líneas')
     // Solo pasa por el enlace el recorrido que llega antes a Alicante, por València y Xàtiva (#208): entra
     // en él desde Alicante/Alacant-Terminal, como los trenes de Alicante a Murcia, y no dobla ninguna esquina

@@ -3829,6 +3829,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
             + 1  # El mapa de Majarabique y Los Naranjos
             + 2  # La vía de Atocha y la dependencia de Adamuz
             + 1  # Los cuatro PAET situados con las dependencias de la 050
+            + 1  # Los puestos de Pozorrubielos, Chinchilla y Bonete en la 042
             + 1  # Ficha de Adif AV de la variante de Pajares, con los anchos de cada tubo
             + 4  # paradas del Jalón, dos relaciones y estudio de Transportes
             + 3  # dependencias y dos anejos del estudio de Hortaleza
@@ -4766,7 +4767,7 @@ async def test_closure_between_manzanares_and_ciudad_real_affects_the_diverted_t
     # Ni Córdoba ni Atocha permiten pasar sin cambiador de la convencional a la 010.
     by_cuenca, granada, by_pio, *resto = res["alternatives"]
     assert [a["length_km"] for a in res["alternatives"]] == [
-        602.7,
+        602.9,
         689.5,
         764.7,
         841.8,
@@ -4785,7 +4786,7 @@ async def test_closure_between_manzanares_and_ciudad_real_affects_the_diverted_t
         assert option["closed_line_length_km"] == 64.4
     assert "Granada" in granada["note"]
     assert "merida-zafra-los-rosales" in resto[3]["line_ids"]
-    assert by_cuenca["length_km"] == 602.7
+    assert by_cuenca["length_km"] == 602.9
     assert by_pio["length_km"] == 764.7
 
 
@@ -5019,13 +5020,13 @@ async def test_routes_between_madrid_and_ciudad_real(client: httpx.AsyncClient) 
     assert [route["length_km"] for route in body["routes"]] == [170.9, 260.5]
     wide = {"from": "madrid-puerta-de-atocha", "to": "ciudad-real"}
     # Con un tope de 4 entra, en cambio, el que va por Cuenca hasta Albacete y vuelve por Alcázar
-    # de San Juan (558,0 km): se aparta del más corto en Torrejón de Velasco y recorre 529,2 km
+    # de San Juan (558,2 km): se aparta del más corto en Torrejón de Velasco y recorre 529,4 km
     # para lo que aquel hace en 142,1 km, 3,7 veces.
     r = await client.get("/api/routes", params={**wide, "max_ratio": "4"})
     assert [route["length_km"] for route in r.json()["routes"]] == [
         170.9,
         260.5,
-        558.0,
+        558.2,
         677.8,
         678.5,
     ]
@@ -5033,7 +5034,7 @@ async def test_routes_between_madrid_and_ciudad_real(client: httpx.AsyncClient) 
     assert [route["length_km"] for route in r.json()["routes"]] == [
         170.9,
         260.5,
-        558.0,
+        558.2,
         677.8,
         678.5,
         694.9,

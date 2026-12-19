@@ -24,12 +24,12 @@
           "file": "raw/osm/relation_11146315_lav_albacete_alicante_2026-11-13.json",
           "relation_id": 11146315,
           "from": [
-            -1.9575915,
-            39.6091524
+            -1.9575351,
+            39.6091381
           ],
           "to": [
-            -0.497048,
-            38.3456685
+            -0.4964057,
+            38.3455554
           ]
         }
       ]
@@ -70,8 +70,8 @@
       "kind": "bifurcacion",
       "shared": true,
       "position": {
-        "lon": -1.957521,
-        "lat": 39.611024
+        "lon": -1.9575351,
+        "lat": 39.6091381
       },
       "reference_pk_km": 248.1
     },
@@ -81,10 +81,13 @@
       "kind": "paet",
       "rank": "secundario",
       "position": {
-        "km": 14.3
+        "lon": -1.98554586487074,
+        "lat": 39.4841279284796
       },
       "reference_pk_km": 262.4,
-      "description": "Puesto de adelantamiento y estacionamiento de trenes (PAET) entre la bifurcación y Albacete. No tiene servicio de viajeros: permite que un tren adelante a otro o espere en vía apartada."
+      "description": "Puesto de adelantamiento y estacionamiento de trenes (PAET) entre la bifurcación y Albacete. No tiene servicio de viajeros: permite que un tren adelante a otro o espere en vía apartada.",
+      "adif_code": "03300",
+      "source_id": "adif-dependencias-puestos-042"
     },
     {
       "id": "albacete-los-llanos",
@@ -104,10 +107,13 @@
       "kind": "paet",
       "rank": "secundario",
       "position": {
-        "km": 89.17
+        "lon": -1.72350105164971,
+        "lat": 38.8962529933764
       },
       "reference_pk_km": 337.27,
-      "description": "Puesto de adelantamiento y estacionamiento de trenes (PAET) al sur de Albacete. No tiene servicio de viajeros en esta línea."
+      "description": "Puesto de adelantamiento y estacionamiento de trenes (PAET) al sur de Albacete. No tiene servicio de viajeros en esta línea.",
+      "adif_code": "03305",
+      "source_id": "adif-dependencias-puestos-042"
     },
     {
       "id": "bonete-av",
@@ -115,10 +121,13 @@
       "kind": "paet",
       "rank": "secundario",
       "position": {
-        "km": 125.445
+        "lon": -1.32886894080486,
+        "lat": 38.8938041373833
       },
       "reference_pk_km": 373.545,
-      "description": "Puesto de adelantamiento y estacionamiento de trenes (PAET) entre Albacete y Villena. No tiene servicio de viajeros en esta línea."
+      "description": "Puesto de adelantamiento y estacionamiento de trenes (PAET) entre Albacete y Villena. No tiene servicio de viajeros en esta línea.",
+      "adif_code": "03306",
+      "source_id": "adif-dependencias-puestos-042"
     },
     {
       "id": "las-chozas",
@@ -148,7 +157,8 @@
       "name": "Bifurcación Murcia",
       "kind": "bifurcacion",
       "position": {
-        "km": 213.256
+        "lon": -0.7413787,
+        "lat": 38.40283
       },
       "reference_pk_km": 461.356,
       "description": "Aquí se separa la línea de alta velocidad a Elche, Orihuela y Murcia. Los trenes de Madrid a Murcia que no entran en Alicante dejan en este punto la línea de Albacete a Alicante."
@@ -159,7 +169,8 @@
       "kind": "paet",
       "rank": "secundario",
       "position": {
-        "km": 216.549
+        "lon": -0.703974,
+        "lat": 38.405564
       },
       "reference_pk_km": 464.649,
       "description": "Puesto de adelantamiento y estacionamiento de trenes (PAET), sin servicio de viajeros. Aquí se une el enlace de Monforte del Cid, una vía corta que viene de la línea de Murcia: por él pasan los trenes de Alicante a Elche, Orihuela y Murcia, sin llegar a la bifurcación de Murcia."

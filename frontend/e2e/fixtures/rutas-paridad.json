@@ -92,7 +92,7 @@
           "from_name": "Alicante/Alacant-Terminal",
           "to_node_id": "murcia-del-carmen",
           "to_name": "Murcia del Carmen",
-          "length_km": 88.4,
+          "length_km": 88.5,
           "time_min": 26,
           "single_track_km": 25.8,
           "line_ids": [
@@ -107,7 +107,7 @@
               "from_name": "Alicante/Alacant-Terminal",
               "to_node_id": "monforte-del-cid-av",
               "to_name": "Monforte del Cid",
-              "length_km": 21.1,
+              "length_km": 21.2,
               "time_min": 4,
               "single_track_km": 0.0
             },
@@ -250,7 +250,7 @@
           "from_name": "Murcia del Carmen",
           "to_node_id": "alicante-terminal",
           "to_name": "Alicante/Alacant-Terminal",
-          "length_km": 88.4,
+          "length_km": 88.5,
           "time_min": 26,
           "single_track_km": 25.8,
           "line_ids": [
@@ -276,7 +276,7 @@
               "from_name": "Monforte del Cid",
               "to_node_id": "alicante-terminal",
               "to_name": "Alicante/Alacant-Terminal",
-              "length_km": 21.1,
+              "length_km": 21.2,
               "time_min": 4,
               "single_track_km": 0.0
             }
@@ -1793,7 +1793,7 @@
           "from_name": "Cuenca-Fernando Zóbel",
           "to_node_id": "ciudad-real",
           "to_name": "Ciudad Real",
-          "length_km": 370.3,
+          "length_km": 370.5,
           "time_min": 117,
           "single_track_km": 64.4,
           "line_ids": [
@@ -1811,7 +1811,7 @@
               "from_name": "Cuenca-Fernando Zóbel",
               "to_node_id": "bif-albacete",
               "to_name": "Bifurcación Albacete",
-              "length_km": 53.1,
+              "length_km": 53.2,
               "time_min": 11,
               "single_track_km": 0.0
             },
@@ -1985,7 +1985,7 @@
           "from_name": "Ciudad Real",
           "to_node_id": "cuenca-fernando-zobel",
           "to_name": "Cuenca-Fernando Zóbel",
-          "length_km": 370.3,
+          "length_km": 370.5,
           "time_min": 117,
           "single_track_km": 64.4,
           "line_ids": [
@@ -2047,7 +2047,7 @@
               "from_name": "Bifurcación Albacete",
               "to_node_id": "cuenca-fernando-zobel",
               "to_name": "Cuenca-Fernando Zóbel",
-              "length_km": 53.1,
+              "length_km": 53.2,
               "time_min": 11,
               "single_track_km": 0.0
             }
@@ -2115,7 +2115,7 @@
           "from_name": "Cuenca-Fernando Zóbel",
           "to_node_id": "ciudad-real",
           "to_name": "Ciudad Real",
-          "length_km": 370.3,
+          "length_km": 370.5,
           "time_min": 117,
           "single_track_km": 64.4,
           "line_ids": [
@@ -2133,7 +2133,7 @@
               "from_name": "Cuenca-Fernando Zóbel",
               "to_node_id": "bif-albacete",
               "to_name": "Bifurcación Albacete",
-              "length_km": 53.1,
+              "length_km": 53.2,
               "time_min": 11,
               "single_track_km": 0.0
             },
@@ -2931,7 +2931,7 @@
           "from_name": "Madrid-Puerta de Atocha",
           "to_node_id": "castello-de-la-plana",
           "to_name": "Castelló de la Plana",
-          "length_km": 593.7,
+          "length_km": 593.9,
           "time_min": 172,
           "single_track_km": 49.7,
           "line_ids": [
@@ -2961,7 +2961,7 @@
               "from_name": "Bifurcación Torrejón de Velasco",
               "to_node_id": "bif-albacete",
               "to_name": "Bifurcación Albacete",
-              "length_km": 212.0,
+              "length_km": 212.2,
               "time_min": 43,
               "single_track_km": 0.0
             },
@@ -5135,7 +5135,7 @@
           "from_name": "Castelló de la Plana",
           "to_node_id": "madrid-puerta-de-atocha",
           "to_name": "Madrid-Puerta de Atocha",
-          "length_km": 593.7,
+          "length_km": 593.9,
           "time_min": 172,
           "single_track_km": 49.7,
           "line_ids": [
@@ -5198,7 +5198,7 @@
               "from_name": "Bifurcación Albacete",
               "to_node_id": "bif-torrejon-de-velasco",
               "to_name": "Bifurcación Torrejón de Velasco",
-              "length_km": 212.0,
+              "length_km": 212.2,
               "time_min": 43,
               "single_track_km": 0.0
             },
@@ -16546,7 +16546,7 @@
           "from_name": "Lleida-Pirineus",
           "to_node_id": "madrid-puerta-de-atocha",
           "to_name": "Madrid-Puerta de Atocha",
-          "length_km": 867.2,
+          "length_km": 867.3,
           "time_min": 244,
           "single_track_km": 49.7,
           "line_ids": [
@@ -16621,7 +16621,7 @@
               "from_name": "Bifurcación Albacete",
               "to_node_id": "bif-torrejon-de-velasco",
               "to_name": "Bifurcación Torrejón de Velasco",
-              "length_km": 212.0,
+              "length_km": 212.2,
               "time_min": 43,
               "single_track_km": 0.0
             },
@@ -16780,7 +16780,7 @@
           "from_name": "Lleida-Pirineus",
           "to_node_id": "madrid-puerta-de-atocha",
           "to_name": "Madrid-Puerta de Atocha",
-          "length_km": 871.5,
+          "length_km": 871.7,
           "time_min": 264,
           "single_track_km": 140.8,
           "line_ids": [
@@ -16902,7 +16902,7 @@
               "from_name": "Bifurcación Albacete",
               "to_node_id": "bif-torrejon-de-velasco",
               "to_name": "Bifurcación Torrejón de Velasco",
-              "length_km": 212.0,
+              "length_km": 212.2,
               "time_min": 43,
               "single_track_km": 0.0
             },
@@ -17191,7 +17191,7 @@
           "from_name": "Alicante/Alacant-Terminal",
           "to_node_id": "murcia-del-carmen",
           "to_name": "Murcia del Carmen",
-          "length_km": 88.4,
+          "length_km": 88.5,
           "time_min": 26,
           "single_track_km": 25.8,
           "line_ids": [
@@ -17206,7 +17206,7 @@
               "from_name": "Alicante/Alacant-Terminal",
               "to_node_id": "monforte-del-cid-av",
               "to_name": "Monforte del Cid",
-              "length_km": 21.1,
+              "length_km": 21.2,
               "time_min": 4,
               "single_track_km": 0.0
             },
@@ -17385,7 +17385,7 @@
           "from_name": "Madrid-Puerta de Atocha",
           "to_node_id": "murcia-del-carmen",
           "to_name": "Murcia del Carmen",
-          "length_km": 479.7,
+          "length_km": 479.9,
           "time_min": 128,
           "single_track_km": 141.9,
           "line_ids": [
@@ -17414,7 +17414,7 @@
               "from_name": "Bifurcación Torrejón de Velasco",
               "to_node_id": "bif-albacete",
               "to_name": "Bifurcación Albacete",
-              "length_km": 212.0,
+              "length_km": 212.2,
               "time_min": 43,
               "single_track_km": 0.0
             },
@@ -17653,7 +17653,7 @@
           "from_name": "Madrid-Puerta de Atocha",
           "to_node_id": "murcia-del-carmen",
           "to_name": "Murcia del Carmen",
-          "length_km": 521.8,
+          "length_km": 522.0,
           "time_min": 118,
           "single_track_km": 23.7,
           "line_ids": [
@@ -17681,7 +17681,7 @@
               "from_name": "Bifurcación Torrejón de Velasco",
               "to_node_id": "bif-albacete",
               "to_name": "Bifurcación Albacete",
-              "length_km": 212.0,
+              "length_km": 212.2,
               "time_min": 43,
               "single_track_km": 0.0
             },
@@ -17963,7 +17963,7 @@
           "from_name": "Madrid-Puerta de Atocha",
           "to_node_id": "murcia-del-carmen",
           "to_name": "Murcia del Carmen",
-          "length_km": 567.3,
+          "length_km": 567.5,
           "time_min": 168,
           "single_track_km": 152.0,
           "line_ids": [
@@ -17994,7 +17994,7 @@
               "from_name": "Bifurcación Torrejón de Velasco",
               "to_node_id": "bif-albacete",
               "to_name": "Bifurcación Albacete",
-              "length_km": 212.0,
+              "length_km": 212.2,
               "time_min": 43,
               "single_track_km": 0.0
             },
@@ -36585,7 +36585,7 @@
               "from_name": "Manzanares",
               "to_node_id": "ciudad-real",
               "to_name": "Ciudad Real",
-              "length_km": 602.7,
+              "length_km": 602.9,
               "time_min": 152,
               "single_track_km": 0.0,
               "line_ids": [
@@ -36636,7 +36636,7 @@
                   "from_name": "Bifurcación Albacete",
                   "to_node_id": "bif-yeles",
                   "to_name": "Bifurcación Yeles",
-                  "length_km": 213.4,
+                  "length_km": 213.5,
                   "time_min": 44,
                   "single_track_km": 0.0
                 },

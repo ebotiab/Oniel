@@ -207,7 +207,8 @@
       "name": "Bifurcación Albacete",
       "kind": "bifurcacion",
       "position": {
-        "km": 248.483
+        "lon": -1.9575351,
+        "lat": 39.6091381
       },
       "reference_pk_km": 248.1,
       "description": "Punto donde se separan los dos caminos de Levante, cerca de Motilla del Palancar (Cuenca): la línea sigue hacia Valencia y de ella sale la de Albacete y Alicante, por la que van también los trenes de Murcia."
