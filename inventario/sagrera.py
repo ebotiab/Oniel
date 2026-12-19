@@ -85,7 +85,7 @@ def replace_lateral(south, north, original, opposite, dependency):
 
 
 def girona(path, manager):
-    """El enlace ficticio de IGR-RT acompaña el eje del gestor en el túnel."""
+    """El enlace troncal de IGR-RT acompaña el eje del gestor en el túnel."""
     (link,) = (
         f
         for f in xml(path).findall(".//{*}RailwayLink")
