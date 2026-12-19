@@ -22,7 +22,7 @@
         "pk_km": 108.119
       }
     ],
-    "description": "Une León con Oviedo y Gijón. Cruza la cordillera Cantábrica por la variante de Pajares. Bajo el puerto hay dos túneles paralelos de casi 25 km. El del este lleva tres carriles para los trenes de ancho ibérico y de ancho estándar. La vía del oeste es de ancho ibérico.\n\nDesde León, los trenes siguen la línea convencional hasta la bifurcación de Pajares, poco antes de La Robla. Desde allí hay dos caminos a Pola de Lena. La variante se inauguró el 29 de noviembre de 2023 y acorta en unos 37 km el camino por la rampa de 1884, que sube el puerto por Busdongo.\n\nLos trenes que vienen de Madrid por la línea de alta velocidad cambian de ancho en Vilecha, al sur de León. Paran en León y siguen sin invertir la marcha. Al norte de Oviedo, los que van a Avilés se separan de los de Gijón en Villabona de Asturias.\n\nLos regionales que paran en La Robla suben el puerto por la rampa. También se venden billetes con tarifa regional en trenes que cruzan la montaña por los túneles de la variante.\n\nEntre Ablaña y la bifurcación de Tudela Veguín hay dos caminos bajo El Padrún. La línea 130 sigue el más corto. La 132 pasa por Olloniego. El horario comercial no distingue los dos túneles. Cuando se conoce el camino de un tren en una fecha, su ficha de ese día indica la fuente.",
+    "description": "Une León con Oviedo y Gijón. Cruza la cordillera Cantábrica por la variante de Pajares. Bajo el puerto hay dos túneles paralelos de casi 25 km. El del este lleva tres carriles para los trenes de ancho ibérico y de ancho estándar. La vía del oeste es de ancho ibérico.\n\nDesde León, los trenes siguen la línea convencional hasta la bifurcación de Pajares, poco antes de La Robla. Desde allí hay dos caminos a Pola de Lena. La variante se inauguró el 29 de noviembre de 2023 y acorta en unos 37 km el camino por la rampa de 1884, que sube el puerto por Busdongo.\n\nLos trenes que vienen de Madrid por la línea de alta velocidad cambian de ancho en Vilecha, al sur de León. Paran en León y siguen sin invertir la marcha. Al norte de Oviedo, los que van a Avilés se separan de los de Gijón en Villabona de Asturias.\n\nLos regionales que paran en La Robla suben el puerto por la rampa. También se venden billetes con tarifa regional en trenes que cruzan la montaña por los túneles de la variante.\n\nEntre Ablaña y la bifurcación de Tudela Veguín hay dos caminos bajo El Padrún. La línea 130 sigue el más corto. La 132 pasa por Olloniego. El horario comercial no distingue los dos túneles. Cuando se conoce el camino de un tren en una fecha, su ficha de ese día indica la fuente.\n\nAl norte de Pola de Lena, una vía atraviesa el túnel de Villallana y la otra sigue las curvas del río Lena hasta Ujo. El horario no precisa cuál toma cada tren. Oniel muestra el camino corto como estimación y señala los pasos junto al río que se han podido comprobar.",
     "geometry_source": {
       "source_id": "osm-relation-18343947",
       "parts": [
@@ -175,6 +175,34 @@
         "lat": 43.1586493
       },
       "description": "En Pola de Lena se reúnen los dos itinerarios de Pajares. Los regionales llegan desde la estación de Campomanes por la rampa y los trenes de alta velocidad, por la variante. Desde aquí comparten las vías hacia Oviedo y Gijón."
+    },
+    {
+      "id": "desvio-villallana",
+      "name": "Villallana",
+      "kind": "referencia",
+      "rank": "secundario",
+      "position": {
+        "lon": -5.8108291,
+        "lat": 43.1864218
+      },
+      "description": "Referencia del mapa donde se distinguen la vía del túnel de Villallana y la que sigue el río Lena.",
+      "details": {
+        "turn_reach_m": 65
+      }
+    },
+    {
+      "id": "ujo-sur",
+      "name": "Entrada de Ujo",
+      "kind": "referencia",
+      "rank": "secundario",
+      "position": {
+        "lon": -5.7925165,
+        "lat": 43.2053787
+      },
+      "details": {
+        "turn_reach_m": 65
+      },
+      "description": "Las dos vías que se separaron en Villallana vuelven a compartir plataforma al entrar en Ujo."
     },
     {
       "id": "ujo",
@@ -409,11 +437,29 @@
     {
       "attribute": "tracks",
       "from_node": "leon",
+      "to_node": "desvio-villallana",
+      "value": 2,
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-19",
+      "note": "Mapa 3 de la Declaración sobre la Red 2026. Dos vías hasta Villallana."
+    },
+    {
+      "attribute": "tracks",
+      "from_node": "desvio-villallana",
+      "to_node": "ujo-sur",
+      "value": 1,
+      "source_id": "osm-relation-18343947",
+      "checked_on": "2026-12-19",
+      "note": "La vía I pasa por el túnel de Villallana, de vía única. Se representa aparte la vía que bordea el río Lena."
+    },
+    {
+      "attribute": "tracks",
+      "from_node": "ujo-sur",
       "to_node": "padrun-sur",
       "value": 2,
       "source_id": "adif-declaracion-red-2026-mapas",
-      "checked_on": "2026-11-25",
-      "note": "Dos vías hasta la separación de los túneles de El Padrún o desde su reunión. El mapa 3 de la Declaración sobre la Red 2026 identifica el corredor de doble vía. Las secciones de la 130 y la 132 figuran por separado en la tramificación de Adif."
+      "checked_on": "2026-12-19",
+      "note": "Mapa 3 de la Declaración sobre la Red 2026. Dos vías entre la entrada de Ujo y la separación de los túneles de El Padrún."
     },
     {
       "attribute": "tracks",
@@ -432,6 +478,15 @@
       "source_id": "adif-declaracion-red-2026-mapas",
       "checked_on": "2026-11-25",
       "note": "Dos vías hasta la separación de los túneles de El Padrún o desde su reunión. El mapa 3 de la Declaración sobre la Red 2026 identifica el corredor de doble vía. Las secciones de la 130 y la 132 figuran por separado en la tramificación de Adif."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "desvio-villallana",
+      "to_node": "ujo-sur",
+      "value": 130,
+      "source_id": "osm-relation-18343947",
+      "checked_on": "2026-12-19",
+      "note": "La vía del túnel figura con 130 km/h en el elemento 12528314 de OpenStreetMap."
     }
   ],
   "connections": [],

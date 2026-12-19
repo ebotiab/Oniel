@@ -1,0 +1,86 @@
+[
+  {
+    "consulta": "2026-12-17T18:03:19+01:00",
+    "sha256": "b6940cff15ab81adde671974f64e2eccec8eaab1ef55be0ce80f350d769a065d",
+    "header": {
+      "gtfsRealtimeVersion": "2.0",
+      "timestamp": "1797523392"
+    },
+    "entity": [
+      {
+        "id": "VP_04170",
+        "vehicle": {
+          "trip": {
+            "tripId": "0417012026-12-17"
+          },
+          "position": {
+            "latitude": 43.191463,
+            "longitude": -5.7941213
+          },
+          "currentStatus": "IN_TRANSIT_TO",
+          "stopId": "15122",
+          "vehicle": {
+            "id": "04170",
+            "label": "04170"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "consulta": "2026-12-17T18:03:43+01:00",
+    "sha256": "7be76125d0d52d88c0e7cb93cf80de89b171ed3b6ae7a5b89ac77d5fbaa89b85",
+    "header": {
+      "gtfsRealtimeVersion": "2.0",
+      "timestamp": "1797523422"
+    },
+    "entity": [
+      {
+        "id": "VP_04170",
+        "vehicle": {
+          "trip": {
+            "tripId": "0417012026-12-17"
+          },
+          "position": {
+            "latitude": 43.189774,
+            "longitude": -5.7945833
+          },
+          "currentStatus": "IN_TRANSIT_TO",
+          "stopId": "15122",
+          "vehicle": {
+            "id": "04170",
+            "label": "04170"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "consulta": "2026-12-17T18:04:31+01:00",
+    "sha256": "eb7b35c13585adb0c066f55fe37127bf90bbb2106f05c39444618de2e8296d9e",
+    "header": {
+      "gtfsRealtimeVersion": "2.0",
+      "timestamp": "1797523467"
+    },
+    "entity": [
+      {
+        "id": "VP_04170",
+        "vehicle": {
+          "trip": {
+            "tripId": "0417012026-12-17"
+          },
+          "position": {
+            "latitude": 43.186695,
+            "longitude": -5.8032517
+          },
+          "currentStatus": "IN_TRANSIT_TO",
+          "stopId": "15122",
+          "vehicle": {
+            "id": "04170",
+            "label": "04170"
+          }
+        }
+      }
+    ]
+  }
+]

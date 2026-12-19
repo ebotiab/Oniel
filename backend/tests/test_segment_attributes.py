@@ -413,8 +413,9 @@ def test_validate_reports_coverage_and_unregistered_sources(tmp_path: Path) -> N
             "burgos-miranda-vitoria": 2,
             "logrono-miranda": 2,
             "madrid-plasencia": 1,
-            "leon-oviedo-gijon": 5,
+            "leon-oviedo-gijon": 6,
             "variante-olloniego": 1,
+            "villallana-ujo": 1,
             "sevilla-cadiz": 6,
             "lav-zaragoza-huesca": 3,
             "canfranc-huesca": 17,
@@ -701,7 +702,7 @@ def test_every_segment_of_every_loaded_line_has_its_signalling_with_source_and_d
                         }[attribute]
                     )
                     continue
-                if net.spec.line.id == "variante-olloniego":
+                if net.spec.line.id in {"variante-olloniego", "villallana-ujo"}:
                     assert value.checked_on == dt.date(2026, 12, 19)
                     assert value.source_id == DR
                     assert (

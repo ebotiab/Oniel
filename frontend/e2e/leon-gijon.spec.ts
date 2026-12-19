@@ -59,10 +59,10 @@ test.describe('La línea León – Oviedo – Gijón por la variante de Pajares'
     await expect(page.getByTestId('tramo-atributo-proteccion_tren')).toHaveText('ERTMS de nivel 2 y ASFA')
     await page.getByTestId('mas-detalle').locator('summary').click()
     await expect(page.getByTestId('mas-detalle')).toContainText('25 kV 50 Hz')
-    await expect(page.getByTestId('atributos-fuente')).toContainText(/Ancho de vía: Adif Alta Velocidad; Adif, comprobado el 19 de diciembre de 2026/)
+    await expect(page.getByTestId('atributos-fuente')).toContainText(/Vías y ancho de vía: Adif Alta Velocidad; Adif, comprobado el 19 de diciembre de 2026/)
     await expect(page.getByTestId('atributos-fuente')).toContainText(/Electrificación, protección del tren, bloqueo y mando: Adif Alta Velocidad; Adif, comprobado el 15 de noviembre de 2026/)
     await expect(page.getByTestId('atributos-fuente')).toContainText(/Velocidad máxima: Colaboradores de OpenStreetMap, comprobado el 19 de diciembre de 2026/)
-    await expect(page.getByTestId('atributos-fuente')).toContainText(/Vías: Adif Alta Velocidad; Adif, comprobado el 25 de noviembre de 2026/)
+    await expect(page.getByTestId('atributos-fuente')).toContainText('Identificador de la fuente: adif-declaracion-red-2026-mapas')
   })
 
   test('fuera de la variante el tramo es de ancho ibérico, a 3 kV, y no enseña la fila del ancho', async ({ page }) => {

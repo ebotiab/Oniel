@@ -46,7 +46,9 @@ ALL_SEGMENTS = [
     "bif-pajares:la-robla-av",
     "la-robla-av:campomanes-av",
     "campomanes-av:pola-de-lena",
-    "pola-de-lena:ujo",
+    "pola-de-lena:desvio-villallana",
+    "desvio-villallana:ujo-sur",
+    "ujo-sur:ujo",
     "ujo:mieres-puente",
     "mieres-puente:padrun-sur",
     "padrun-sur:padrun-norte",
@@ -124,6 +126,8 @@ def test_nodes_stations_and_junctions(line: BuiltNetwork) -> None:
         "la-robla-av",
         "campomanes-av",
         "pola-de-lena",
+        "desvio-villallana",
+        "ujo-sur",
         "ujo",
         "mieres-puente",
         "padrun-sur",
@@ -147,6 +151,8 @@ def test_nodes_stations_and_junctions(line: BuiltNetwork) -> None:
     }
     assert {n.spec.id: n.spec.kind for n in line.nodes if n.spec.kind != "estacion"} == {
         "bif-pajares": "bifurcacion",
+        "desvio-villallana": "referencia",
+        "ujo-sur": "referencia",
         "padrun-sur": "referencia",
         "padrun-norte": "referencia",
         "la-robla-av": "paet",
@@ -154,6 +160,8 @@ def test_nodes_stations_and_junctions(line: BuiltNetwork) -> None:
     }
     assert {n.spec.id for n in line.nodes if n.spec.rank == "secundario"} == {
         "la-robla-av",
+        "desvio-villallana",
+        "ujo-sur",
         "ujo",
         "padrun-sur",
         "padrun-norte",
@@ -244,10 +252,16 @@ def test_kilometre_points_restart_at_the_variant_and_at_pola_de_lena(line: Built
         node = line.node(node_id)
         assert expected_pk_km(line, node.km) == pytest.approx(node.spec.reference_pk_km, abs=0.05)
     for node in line.nodes[5:]:
-        if node.spec.id in ("padrun-sur", "padrun-norte"):
+        if node.spec.id in ("padrun-sur", "padrun-norte", "desvio-villallana", "ujo-sur"):
             assert node.spec.reference_pk_km is None
             assert node.km == pytest.approx(
-                {"padrun-sur": 87.200, "padrun-norte": 90.307}[node.spec.id], abs=0.001
+                {
+                    "padrun-sur": 87.200,
+                    "padrun-norte": 90.307,
+                    "desvio-villallana": 74.999,
+                    "ujo-sur": 77.799,
+                }[node.spec.id],
+                abs=0.001,
             )
             continue
         delta = expected_pk_km(line, node.km) - (node.spec.reference_pk_km or 0.0)
@@ -258,9 +272,10 @@ def test_double_track_and_speeds(line: BuiltNetwork) -> None:
     assert [s.id.removeprefix(f"{LINE}:") for s in line.segments] == ALL_SEGMENTS
     for section in line.segments:
         tunel = section.id == "leon-oviedo-gijon:padrun-sur:padrun-norte"
-        assert section.tracks == (1 if tunel else 2)
+        lena = section.id == "leon-oviedo-gijon:desvio-villallana:ujo-sur"
+        assert section.tracks == (1 if tunel or lena else 2)
         assert section.attributes["tracks"].source_id == (
-            ADIF if tunel else "adif-declaracion-red-2026-mapas"
+            ADIF if tunel else LINE_130 if lena else "adif-declaracion-red-2026-mapas"
         )
     # el primer tramo lleva la velocidad declarada: el desvío de la bifurcación trae 250 km/h
     assert [s.max_speed_kmh for s in line.segments] == [
@@ -269,6 +284,8 @@ def test_double_track_and_speeds(line: BuiltNetwork) -> None:
         200,
         160,
         130,
+        130,
+        80,
         130,
         90,
         130,
@@ -285,8 +302,9 @@ def test_double_track_and_speeds(line: BuiltNetwork) -> None:
         ("la-robla-av", "campomanes-av", 200),
         ("campomanes-av", "pola-de-lena", 160),
         ("padrun-sur", "padrun-norte", 130),
+        ("desvio-villallana", "ujo-sur", 130),
     ]
-    assert [s.source_id for s in declared[1:]] == [VARIANT] * 3 + [LINE_130]
+    assert [s.source_id for s in declared[1:]] == [VARIANT] * 3 + [LINE_130, LINE_130]
     assert sum(s.length_km for s in line.segments) == pytest.approx(
         line.line.polyline.length_km, abs=0.1
     )
@@ -419,7 +437,7 @@ def test_each_train_counts_on_the_segments_it_runs(feed: GtfsFeed, line: BuiltNe
         passes = _short(_passes(trip, feed, line))
         per_segment.update(passes)
         if AVILES in _stops(trip):
-            assert passes == ALL_SEGMENTS[:11]
+            assert passes == ALL_SEGMENTS[:13]
         elif trip.product != "Regional":
             assert passes == ALL_SEGMENTS
     assert sum(1 for t in trips if AVILES in _stops(t)) == 20
@@ -428,6 +446,8 @@ def test_each_train_counts_on_the_segments_it_runs(feed: GtfsFeed, line: BuiltNe
         116,
         116,
         116,
+        141,
+        141,
         141,
         141,
         141,
