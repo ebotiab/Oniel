@@ -43,7 +43,8 @@ eje	ámbito	fecha	revisión	intervalos
 330	MD	2026-12-16	Desde La Encina por Caudete, Villena y Elda a Alacant. El primer tramo es la ficha de enlace. El resto coincide con 300-sur.	-
 400	AV+MD	2026-12-18	Alcázar, Linares, Córdoba, Sevilla y Cádiz. Los regionales de Jaén y Córdoba pasan por Posadas, Palma del Río, Peñaflor y Lora del Río. Los de Extremadura se incorporan al sur de los andenes de Los Rosales. Desde Los Naranjos se comparte el acceso con la línea de Huelva. Se cuentan los regionales de Proximidad del valle del Guadalquivir según el apartado primero de la resolución BOE-A-2023-4625, incluida la relación Villarrubia – Córdoba – Alcolea. Se excluye la C1 de Sevilla.	-
 402	MD	2026-12-16	Jaén y Mengíbar, en sentido inverso. La entrada a Espelúy desde A5031 queda en la 400.	-
-410	AV+MD	2026-12-16	De Linares-Baeza a Moreda por Jódar y Cabra del Santo Cristo. Se retiene la continuación hacia Almería.	50300:56100
+410	AV+MD	2026-12-18	Desde Linares-Baeza hasta la bifurcación Granada, 35276 y 35279 son autobuses. Desde el enlace de la 414 hasta Huércal-Viator circulan los trenes de Granada y Madrid. Obras desde Huércal-Viator hasta Almería.	-
+414	AV+MD	2026-12-18	La curva de 700 m enlaza las bifurcaciones Almería y Granada sin pasar por la estación de Moreda. Hay trenes en ambos sentidos con y sin paradas en Iznalloz y Benalúa de Guadix.	-
 416	AV+MD	2026-12-16	Granada, Iznalloz y Moreda en orden inverso. Se separa el baipás de la 414.	-
 422	MD	2026-12-18	De la bifurcación de Utrera, en la 400, a Fuente de Piedra por Arahal, Marchena, Osuna y Pedrera. Se distinguen los regionales de Osuna de los de Málaga y se incluye el paso por Fuente de Piedra sin parada.	-
 460	MD	2026-12-18	De Fuente de Piedra a la aguja 48,3 por la 460. Los regionales de Málaga toman la 418 por los andenes de Antequera-Santa Ana y desde la aguja 50,4 continúan por la 430 hasta Bobadilla. No se atribuye a esos trenes el baipás ni la vía de ancho estándar.	-

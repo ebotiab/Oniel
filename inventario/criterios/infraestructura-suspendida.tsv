@@ -3,7 +3,7 @@ plan	eje	ámbito	de	a	referencia	servicio
 50202 50300 50400 50413	400	MD	A5031	50413	renfe-proximidad-valle-2026-10-13	Jaén–Córdoba y Proximidad, hasta el servicio ferroviario de Alcolea
 50202 50300 50400 50413	400	AV	50202	50500	renfe-alvia-almuradiel-2026-12-17	Alvia de Barcelona a Córdoba, 00694 y 00697
 50400 03100	402	MD	A5031	03100	renfe-proximidad-cordoba-2026-12-17 renfe-md-cordoba-2026-11	Ramal de Jaén, desde el enlace de Espelúy
-50300 56100	410	MD	50300	56100	renfe-md-almuradiel-2026-12-17	Regionales entre Linares-Baeza y Almería, hasta Moreda
+50300 56100	410	MD	50300	B5601	renfe-linares-almeria-2026-12-18	Regionales de Linares-Baeza a Almería hasta la bifurcación Granada. Desde aquí se incorporan los trenes de Granada.
 73100 73003	200-valls	MD	73003	73100	rodalies-la-plana-lleida-2026 rodalies-r13-r14-2026-12	R13 y R14 entre Les Borges Blanques y La Plana-Picamoixons
 04040 67200 65200 65000	610	MD	65200	A7080	teruel-2026-12-17 renfe-md-teruel-2024-12	Regionales de Zaragoza a Teruel y València, hasta la estación de Sagunt
 17000 70200 70302 70600 70700 04040	200-este	MD	70101	70800	jalon-2026-12-17 transportes-revision-osp-2024	Regionales del Jalón entre San Fernando y Casetas
@@ -17,3 +17,5 @@ plan	eje	ámbito	de	a	referencia	servicio
 02003 55007 55018 55020	420	AV	54400	55020	renfe-madrid-algeciras-2026-04	Alvia desde Bobadilla hasta Algeciras
 02003 55007 55018 55020	428	AV	02003	54400	renfe-madrid-algeciras-2026-04	Enlace habitual entre Antequera-Santa Ana y Bobadilla. Los AVE a Málaga no usan el cambiador.
 64100 69008 69011	342	MD	64100	69011	renfe-plan-alcoi-2025-03	Regional de Xàtiva a Alcoi en los dos sentidos durante la renovación. El tramo de València a Xàtiva sigue en servicio para otros trenes.
+56310 56312	410	MD	56310	56312	adif-huercal-2026-12-18 renfe-huercal-2026-12-18	Transbordo en Huércal-Viator para llegar a Almería.
+56310 56312	410	AV	56310	56312	adif-huercal-2026-12-18 renfe-huercal-2026-12-18	Transbordo en Huércal-Viator para llegar a Almería.

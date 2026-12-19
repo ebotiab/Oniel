@@ -4133,5 +4133,28 @@
     "sha256": "f9cf7beaae2e34a896d1a9da87f49715e734dd2d94c86a3d3236bd01fd76e25d",
     "desde": "2026-12-17",
     "uso": "TGV y TER con al menos una parada en España. Se excluyen los dos recorridos en autocar de la K8 del 18 de diciembre por el modo de todas sus paradas."
+  },
+  "renfe-linares-almeria-2026-12-18": {
+    "autor": "Renfe",
+    "uso": "Los servicios de Linares-Baeza a Almería se hacen en autobús desde el 6 de septiembre. Los Alvia de Almería siguen por Granada. Se revisa el mismo original del 17 de diciembre.",
+    "origen": "https://grupo.renfe.com/es/es/sala-de-prensa/noticias/2026/07/modificacion-servicio-media-distancia-jaen-madrid-e-almeria-madrid",
+    "consulta": "2026-12-18T23:02:01+01:00",
+    "sha256": "a13f452f004fd55eb701708b55bc5a73ac8bee08ec48b00e5d1d077693a9c124",
+    "licencia": "Solo consulta. No se redistribuye el documento."
+  },
+  "renfe-huercal-2026-12-18": {
+    "autor": "Renfe",
+    "uso": "La estación de Huércal-Viator es el punto de transbordo de los servicios de Media y Larga Distancia durante las obras de acceso a Almería.",
+    "origen": "https://grupo.renfe.com/es/es/sala-de-prensa/avisos/2026/febrero/inicio-venta-billetes-huercal-viator",
+    "consulta": "2026-12-18T22:05:41+01:00",
+    "sha256": "914a6929a87a7c69f6de0c5146ca1b0553f6392ac0e919cd139d840e73d00ac3",
+    "licencia": "Solo consulta. No se redistribuye el documento."
+  },
+  "adif-huercal-2026-12-18": {
+    "autor": "Adif",
+    "uso": "Transbordo por carretera entre Huércal-Viator y Almería desde el 5 de marzo de 2024. El término del corte de infraestructura no es una fecha de reanudación del servicio.",
+    "origen": "https://www.adif.es/w/plan-alternativo-transporte-huercal-viator?redirect=%2Fviajeros%2Favisos",
+    "consulta": "2026-12-18T22:47:05+01:00",
+    "licencia": "Solo consulta. No se redistribuye el documento."
   }
 }

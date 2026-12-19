@@ -412,7 +412,7 @@ class Infraestructura(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         codes = {s for rec in read_table("ejes") for s in rec["secuencia"].split()[::2]}
-        codes.update(("05299", "05297", "15217"))
+        codes.update(("05299", "05297", "15217", "56310", "56100"))
         codes.update(
             "50100 50102 04104 65422 65402 65312 65311 65300 65000 64100 60600 60500 60406".split()
         )
@@ -940,7 +940,7 @@ class Infraestructura(unittest.TestCase):
         for axis, a, b, group in [
             ("400", "50500", "50202", "AV"),
             ("402", "03100", "A5031", "MD"),
-            ("410", "50300", "56100", "MD"),
+            ("410", "56310", "56312", "AV"),
             ("610", "65200", "A7080", "MD"),
             ("200-centro", "17000", "70101", "MD"),
             ("200-este", "70101", "70800", "MD"),
@@ -954,8 +954,23 @@ class Infraestructura(unittest.TestCase):
             {p for k, p, g in held if k == "400" and g == "MD"},
             review_parts(self.axes["400"], "50202:A5030,A5031:50413"),
         )
-        for when in (date(2026, 9, 5), date(2026, 12, 18)):
+        eje_410 = self.axes["410"]
+        norte = {p.part.key for p in eje_410.cut("50300", "B5601")}
+        sur = {p.part.key for p in eje_410.cut("56310", "56312")}
+        self.assertEqual({p for k, p, g in held if k == "410" and g == "MD"}, norte | sur)
+        self.assertFalse((norte | sur) & {p.part.key for p in eje_410.cut("B5601", "56310")})
+        self.assertEqual(sum(s.part.length for s in eje_410.cut("56100", "B5601")), 1008)
+        self.assertEqual(self.axes["414"].length, 700)
+        for when in (date(2026, 9, 5), date(2026, 12, 19)):
             self.assertFalse(suspended_parts(when, self.axes, plans, rows[:5], sources))
+        # El día 18 se volvió a consultar el aviso de los autobuses de Almería.
+        self.assertEqual(
+            set(suspended_parts(date(2026, 12, 18), self.axes, plans, rows[:5], sources)),
+            {("410", p, "MD") for p in norte},
+        )
+        almeria = [r for r in rows if r["plan"] == "56310 56312"]
+        for when in (date(2024, 3, 4), date(2026, 12, 19)):
+            self.assertFalse(suspended_parts(when, self.axes, plans, almeria, sources))
         with self.assertRaisesRegex(ValueError, "duplicada"):
             suspended_parts(today, self.axes, plans, rows + rows[:1], sources)
         with self.assertRaisesRegex(ValueError, "fuentes"):
