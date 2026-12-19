@@ -2907,11 +2907,11 @@ def test_a_bypass_counts_as_part_of_its_line(graph: Graph) -> None:
         681.6,
         696.1,
         696.2,
-        696.8,
+        696.9,
         698.2,
         711.3,
-        713.4,
-        723.3,
+        713.5,
+        723.4,
     ]
     corte = "madrid-guadalajara:hortaleza:odonnell"
     sin_henares = Scenario(closures=[*closed.closures, corte])
@@ -2939,8 +2939,8 @@ def test_a_bypass_counts_as_part_of_its_line(graph: Graph) -> None:
         681.6,
         696.1,
         698.2,
-        723.3,
-        725.7,
+        723.4,
+        725.8,
         734.8,
         755.0,
         767.2,
@@ -2972,7 +2972,7 @@ def test_a_bypass_counts_as_part_of_its_line(graph: Graph) -> None:
     # (y desde que está la línea de la costa de Tarragona, por Camp de Tarragona y La Feredat)
     options = find_routes(graph, ZARAGOZA, BARCELONA)
     caspe = [r for r in options if "caspe" in r.node_ids]
-    assert [r.length_km for r in caspe] == [339.8, 354.3, 355.0, 369.5, 381.6]
+    assert [r.length_km for r in caspe] == [339.8, 354.3, 355.1, 369.6, 381.6]
     assert all(
         r.node_ids[1:4] == ["zaragoza-portillo", "zaragoza-goya", "zaragoza-miraflores"]
         for r in caspe
@@ -2984,7 +2984,7 @@ def test_a_bypass_counts_as_part_of_its_line(graph: Graph) -> None:
         COSTA,
     ]
     por_monzon = [r for r in options if "monzon-rio-cinca" in r.node_ids]
-    assert [r.length_km for r in por_monzon] == [356.4, 371.6, 384.0]
+    assert [r.length_km for r in por_monzon] == [356.4, 371.7, 384.0]
     assert all("lleida-pirineus" in r.node_ids and "tardienta" in r.node_ids for r in por_monzon)
     # Las doce primeras opciones incluyen ahora tres caminos por Monzón.
     # Se conserva la comprobación de la variante del Penedès al cerrar esa vía.
@@ -3062,7 +3062,7 @@ def test_a_closed_station_stretch_is_saved_by_its_bypass_and_the_other_way_round
                 "tardienta" in monzon.route.node_ids and "monzon-rio-cinca" in monzon.route.node_ids
             )
             caspe, otros = otros[:5], otros[5:]
-            assert [d.route.length_km for d in caspe] == [281.8, 339.8, 354.3, 355.0, 369.5]
+            assert [d.route.length_km for d in caspe] == [281.9, 339.8, 354.3, 355.1, 369.6]
             assert all(
                 d.route.from_node_id == ZARAGOZA and "caspe" in d.route.node_ids for d in caspe
             )

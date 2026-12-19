@@ -80,7 +80,10 @@ test('un corte en cada lado del cambiador quita la ruta de alta velocidad en amb
       const json = (await r.json()) as { routes: (Route & { interruptions: unknown })[] }
       const local = findRoutes(grafo, from, to, scenarioFromCode(scenario))
       expect(json.routes.map(({ interruptions: _avisos, ...route }) => route)).toEqual(local)
-      expect(local[0].length_km).toBe(tramo ? 265.6 : 213.5)
+      // Si se cierra cualquiera de los dos lados, el desvío por Tardienta
+      // cruza el andén convencional de Delicias y el túnel de Portillo.
+      expect(local[0].length_km).toBe(tramo ? 265.7 : 213.5)
+      expect(local[0].node_ids.includes('zaragoza-portillo')).toBe(Boolean(tramo))
       expect(local[0].node_ids.includes(cambio)).toBe(!tramo)
       expect(local[0].node_ids.includes('tardienta')).toBe(Boolean(tramo))
     }

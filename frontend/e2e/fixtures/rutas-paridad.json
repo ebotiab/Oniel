@@ -4417,9 +4417,9 @@
           "from_name": "Madrid-Puerta de Atocha",
           "to_node_id": "castello-de-la-plana",
           "to_name": "Castelló de la Plana",
-          "length_km": 811.8,
+          "length_km": 811.9,
           "time_min": 310,
-          "single_track_km": 319.1,
+          "single_track_km": 319.2,
           "line_ids": [
             "enlace-atocha-chamartin",
             "madrid-guadalajara",
@@ -6621,9 +6621,9 @@
           "from_name": "Castelló de la Plana",
           "to_node_id": "madrid-puerta-de-atocha",
           "to_name": "Madrid-Puerta de Atocha",
-          "length_km": 811.8,
+          "length_km": 811.9,
           "time_min": 310,
-          "single_track_km": 319.1,
+          "single_track_km": 319.2,
           "line_ids": [
             "valencia-castello-tarragona",
             "tarragona-barcelona",
@@ -9996,7 +9996,7 @@
           "to_name": "Barcelona-Sants",
           "length_km": 681.6,
           "time_min": 290,
-          "single_track_km": 273.5,
+          "single_track_km": 273.6,
           "line_ids": [
             "enlace-atocha-chamartin",
             "madrid-guadalajara",
@@ -11143,9 +11143,9 @@
           "from_name": "Madrid-Puerta de Atocha",
           "to_node_id": "barcelona-sants",
           "to_name": "Barcelona-Sants",
-          "length_km": 696.8,
+          "length_km": 696.9,
           "time_min": null,
-          "single_track_km": 273.5,
+          "single_track_km": 273.6,
           "line_ids": [
             "enlace-atocha-chamartin",
             "madrid-guadalajara",
@@ -11481,7 +11481,7 @@
           "to_name": "Barcelona-Sants",
           "length_km": 698.2,
           "time_min": 280,
-          "single_track_km": 332.6,
+          "single_track_km": 332.7,
           "line_ids": [
             "enlace-atocha-chamartin",
             "madrid-guadalajara",
@@ -12686,7 +12686,7 @@
           "to_name": "Barcelona-Sants",
           "length_km": 681.6,
           "time_min": 290,
-          "single_track_km": 273.5,
+          "single_track_km": 273.6,
           "line_ids": [
             "enlace-atocha-chamartin",
             "madrid-guadalajara",
@@ -13830,9 +13830,9 @@
           "from_name": "Madrid-Puerta de Atocha",
           "to_node_id": "barcelona-sants",
           "to_name": "Barcelona-Sants",
-          "length_km": 696.8,
+          "length_km": 696.9,
           "time_min": null,
-          "single_track_km": 273.5,
+          "single_track_km": 273.6,
           "line_ids": [
             "enlace-atocha-chamartin",
             "madrid-guadalajara",
@@ -14168,7 +14168,7 @@
           "to_name": "Barcelona-Sants",
           "length_km": 698.2,
           "time_min": 280,
-          "single_track_km": 332.6,
+          "single_track_km": 332.7,
           "line_ids": [
             "enlace-atocha-chamartin",
             "madrid-guadalajara",

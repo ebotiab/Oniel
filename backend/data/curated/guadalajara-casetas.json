@@ -27,6 +27,36 @@
           ],
           "source_id": "osm-relation-9188086",
           "to": [
+            -2.5314458,
+            41.128958
+          ],
+          "trim": true,
+          "file": "raw/osm/relation_9188086_linea_200_2026-12-17.json"
+        },
+        {
+          "source_id": "adif-tramos-v68",
+          "file": "raw/adif/tramos_2026-12-16.geojson.gz",
+          "adif_sections": [
+            "022000140"
+          ],
+          "from": [
+            -2.5314458,
+            41.128958
+          ],
+          "to": [
+            -2.4956921,
+            41.1351212
+          ],
+          "trim": true
+        },
+        {
+          "relation_id": 9188086,
+          "from": [
+            -2.4956921,
+            41.1351212
+          ],
+          "source_id": "osm-relation-9188086",
+          "to": [
             -1.0203212,
             41.7225366
           ],
