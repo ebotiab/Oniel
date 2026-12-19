@@ -1,0 +1,122 @@
+{
+  "commit": "562c56bcc3bccad622e1dcba394d9bdaeb683a7b",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-19T09:25:00+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-19T08:25:23.113Z",
+    "fin": "2026-12-19T08:26:38.287Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1286,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/leon-oviedo-gijon:la-robla-av:campomanes-av",
+        "identificador": "detalle-tramo",
+        "t": 7247,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/nodo/mieres-puente",
+        "identificador": "detalle-nodo",
+        "t": 3641,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/leon-oviedo-gijon:la-robla-av:campomanes-av/cierre/2026-12-19/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 8351,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/leon-oviedo-gijon:la-robla-av:campomanes-av/cierre/2026-12-21/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 9022,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/leon-oviedo-gijon:la-robla-av:campomanes-av/cierre/2026-12-25/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 15608,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-21",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 1,
+      "tiles.openfreemap.org net::ERR_ABORTED": 1
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 46
+  },
+  "movil": {
+    "inicio": "2026-12-19T08:26:38.549Z",
+    "fin": "2026-12-19T08:27:40.751Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1332,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/leon-oviedo-gijon:la-robla-av:campomanes-av",
+        "identificador": "detalle-tramo",
+        "t": 4615,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/nodo/mieres-puente",
+        "identificador": "detalle-nodo",
+        "t": 7947,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/leon-oviedo-gijon:la-robla-av:campomanes-av/cierre/2026-12-19/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 8255,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/leon-oviedo-gijon:la-robla-av:campomanes-av/cierre/2026-12-21/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 6234,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/leon-oviedo-gijon:la-robla-av:campomanes-av/cierre/2026-12-25/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 8285,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-21",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {},
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 41
+  }
+}

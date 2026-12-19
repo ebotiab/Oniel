@@ -18,7 +18,14 @@ from contraste_horario import (
     with_reversal,
 )
 from programa import time_fingerprint
-from verificar_servicio import minute, query, segment_counts, validate_coverage, verify_trip
+from verificar_servicio import (
+    minute,
+    plazas_por_dia,
+    query,
+    segment_counts,
+    validate_coverage,
+    verify_trip,
+)
 
 
 def source():
@@ -340,6 +347,50 @@ class Contraste(unittest.TestCase):
         f["counts_by_operator"]["L:B:C"] = {"otro": 1}
         with self.assertRaises(ValueError):
             segment_counts(actual, cov, [f])
+
+    def test_plazas_documentadas_exigen_el_mismo_tren_y_sentido_en_esa_edicion(self):
+        day = "2026-12-21"
+        rec = {
+            "número": "37",
+            "otro": "04",
+            "producto": "Regional",
+            "servicio": "AVLO",
+            "desde": "a",
+            "hasta": "b",
+            "paradas": "2",
+            "fechas": day,
+            "estado": "plazas documentadas #594",
+            "huella": "hash",
+        }
+        corto = {
+            "edición": "fecha",
+            "sha256": "hash",
+            "producto": "Regional",
+            "paradas": [["a", 100, 110, True, False], ["b", 145, 150, False, True]],
+            "pasos": [["L:a:b", True, "estimado"]],
+        }
+        largo = corto | {
+            "producto": "AVLO",
+            "paradas": [["prev", 50, 50], ["a", 98, 110], ["b", 145, 153]],
+            "pasos": [["L:prev:a", True, "estimado"], *corto["pasos"]],
+        }
+
+        def link(train, registro=rec):
+            compiled = {("renfe", "37", day): [corto], ("renfe", "04", day): [train]}
+            return plazas_por_dia(compiled, {"fecha"}, day, [registro])
+
+        self.assertEqual(link(largo), {"37": "04"})
+        self.assertEqual(link(largo, rec | {"estado": "revisar"}), {})
+        self.assertEqual(link(largo, rec | {"fechas": "2026-12-20"}), {})
+        for cambio in [
+            {"sha256": "otra edición"},
+            {"producto": "Intercity"},
+            {"pasos": [["L:a:b", False, "estimado"]]},
+            {"pasos": [["L:prev:a", True, "estimado"]]},
+            {"paradas": [["a", 98, 111], ["b", 145, 153]]},
+        ]:
+            with self.subTest(cambio=cambio), self.assertRaises(ValueError):
+                link(largo | cambio)
 
     def test_detalle_publicado_medianoche_y_dias_sueltos(self):
         s = source()

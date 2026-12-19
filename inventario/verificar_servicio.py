@@ -7,6 +7,7 @@ una captura del visor con la versión que se acaba de verificar en el despliegue
 from __future__ import annotations
 
 import argparse
+import csv
 import hashlib
 import json
 import re
@@ -164,6 +165,73 @@ def validate_coverage(coverage, api):
     return aliases
 
 
+def plazas_por_dia(compiled, active, day, records):
+    """Solo agrupar billetes comprobados en el inventario de la edición correspondiente."""
+    linked = {}
+    seen = set()
+    for rec in records:
+        if not rec["estado"].startswith("plazas documentadas #") or day not in rec["fechas"].split(
+            ","
+        ):
+            continue
+        number, train = rec["número"], rec["otro"]
+
+        def offers(n, huella=rec["huella"]):
+            return [
+                item
+                for item in compiled.get(("renfe", n, day), ())
+                if item["edición"] in active and item.get("sha256") == huella
+            ]
+
+        tickets, runs = offers(number), offers(train)
+        if len(tickets) != 1 or len(runs) != 1:
+            raise ValueError(f"No hay una única pareja de tren y billete para {number} el {day}")
+        ticket, run = tickets[0], runs[0]
+        if (
+            number in linked
+            or number in seen
+            or train in linked
+            or train in seen
+            or number == train
+            or run["edición"] != ticket["edición"]
+            or run["producto"] != rec["servicio"]
+            or ticket["producto"] != "Regional"
+            or rec["producto"] != "Regional"
+        ):
+            raise ValueError(f"Relación de billetes incoherente para {number} el {day}")
+        calls = ticket["paradas"]
+
+        def trayectos(stops):
+            return [(a[0], a[2], b[0], b[1]) for a, b in zip(stops, stops[1:], strict=False)]
+
+        legs, all_legs = trayectos(calls), trayectos(run["paradas"])
+        if (
+            not legs
+            or len(calls) != int(rec["paradas"])
+            or calls[0][0] != rec["desde"]
+            or calls[-1][0] != rec["hasta"]
+            or sum(all_legs[i : i + len(legs)] == legs for i in range(len(all_legs))) != 1
+        ):
+            raise ValueError(f"Paradas u horas distintas en {number} el {day}")
+        sections = {(p[0], p[1]) for p in ticket["pasos"] or ()}
+        if not sections or not sections <= {(p[0], p[1]) for p in run["pasos"] or ()}:
+            raise ValueError(f"Tramos o sentido distintos en {number} el {day}")
+        linked[number] = train
+        seen.add(train)
+    return linked
+
+
+def billetes_regionales(compiled, datasets, day):
+    sha = "45dbadd991f5648eef68554c65aa91369730ebe79667e6ffefac937df430ff08"
+    active = {e["id"] for e in datasets if e.get("sha256") == sha}
+    if not active:
+        return {}
+    path = Path(__file__).parent / "criterios" / "plazas-20261219.tsv"
+    with path.open(encoding="utf-8") as f:
+        rows = (r | {"huella": sha} for r in csv.DictReader(f, delimiter="\t"))
+        return plazas_por_dia(compiled, active, day, rows)
+
+
 def segment_counts(compiled, coverage, lines):
     """Exige la misma cifra por operador de todos los tramos del día de referencia."""
     active = {e["id"] for e in coverage["datasets"]}
@@ -179,11 +247,16 @@ def segment_counts(compiled, coverage, lines):
             ):
                 raise ValueError(f"Tramo compartido incoherente {key}")
             counts[key] = Counter()
-    for (operator, _num, day), offers in compiled.items():
+    links = billetes_regionales(compiled, coverage["datasets"], valid)
+    for (operator, number, day), offers in compiled.items():
         if day != valid:
             continue
         for row in offers:
             if row["edición"] not in active:
+                continue
+            if operator == "renfe" and number in links:
+                # Se conservan las dos ofertas para comprobar paradas, calendario y venta.
+                # La circulación ya se cuenta con su número de larga distancia.
                 continue
             # La ficha cuenta trenes. Una inversión puede duplicar la ocupación.
             for key in {p[0] for p in row["pasos"] or []}:

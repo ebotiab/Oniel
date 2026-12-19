@@ -1,0 +1,32 @@
+{
+  "commit": "562c56bcc3bccad622e1dcba394d9bdaeb683a7b",
+  "prueba": "En el visor publicado se tomaron tres muestras seguidas tras abrir el esquema de la variante de Pajares. La traza de La Robla AV a Campomanes AV llega al km 65,706 en [-5.821772, 43.109384] y contiene nueve vértices en el índice y 252 en la ficha. En cada una se comprobaron al menos 950 píxeles de la tinta oscura de la vía, distribuidos en al menos 12 franjas horizontales y 5 verticales del lienzo. Los tiempos incluyen la carga del mapa base y la captura de la pantalla en la máquina de prueba.",
+  "equipos": [
+    {
+      "vista": "movil",
+      "ruta": "/linea/leon-oviedo-gijon",
+      "comprobado": "2026-12-19T08:26:34.135Z",
+      "ancho": 413,
+      "alto": 839,
+      "muestras_ms": [
+        19439,
+        20383,
+        21750
+      ],
+      "errores": 0
+    },
+    {
+      "vista": "escritorio",
+      "ruta": "/linea/leon-oviedo-gijon",
+      "comprobado": "2026-12-19T08:26:58.817Z",
+      "ancho": 1440,
+      "alto": 900,
+      "muestras_ms": [
+        5283,
+        23500,
+        24288
+      ],
+      "errores": 0
+    }
+  ]
+}
