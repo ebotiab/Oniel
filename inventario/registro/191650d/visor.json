@@ -1,0 +1,136 @@
+{
+  "commit": "191650d029258006a16b4c3ec207abdd5390d7f7",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-19T02:37:52+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-19T01:38:16.417Z",
+    "fin": "2026-12-19T01:39:25.321Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1423,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/portbou-estandar",
+        "identificador": "esquema",
+        "t": 2085,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/portbou-estandar:portbou:frontera-portbou-estandar",
+        "identificador": "lista-servicios",
+        "t": 5720,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/nodo/portbou",
+        "identificador": "lista-destinos",
+        "t": 4004,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/portbou-estandar:portbou:frontera-portbou-estandar/cierre/2026-12-17/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 6073,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/portbou-estandar:portbou:frontera-portbou-estandar/cierre/2026-12-18/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 5276,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/portbou-estandar:portbou:frontera-portbou-estandar/cierre/2026-12-20/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 5622,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "oniel.vercel.app net::ERR_ABORTED": 1,
+      "tiles.openfreemap.org net::ERR_ABORTED": 6
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 48
+  },
+  "movil": {
+    "inicio": "2026-12-19T01:39:25.409Z",
+    "fin": "2026-12-19T01:40:17.815Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 996,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/portbou-estandar",
+        "identificador": "esquema",
+        "t": 3088,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/portbou-estandar:portbou:frontera-portbou-estandar",
+        "identificador": "lista-servicios",
+        "t": 5361,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/nodo/portbou",
+        "identificador": "lista-destinos",
+        "t": 3705,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/portbou-estandar:portbou:frontera-portbou-estandar/cierre/2026-12-17/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 7360,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/portbou-estandar:portbou:frontera-portbou-estandar/cierre/2026-12-18/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 5285,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/portbou-estandar:portbou:frontera-portbou-estandar/cierre/2026-12-20/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 5598,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-18",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {},
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 48
+  }
+}
