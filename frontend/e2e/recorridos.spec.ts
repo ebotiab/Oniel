@@ -125,7 +125,7 @@ test.describe('Comparador de recorridos: qué se enseña', () => {
     expect(aCordoba.sinPaso).toBe(false)
     expect(aCordoba.recorridos[2]!.route.node_ids).toContain('los-rosales')
     const sinSierra = compararRecorridos(grafo, red, MADRID, 'cordoba', cortes, 'c~zafra-huelva:bif-zafra:fregenal-de-la-sierra')
-    expect(sinSierra.recorridos[2]!.route.length_km).toBe(764.8)
+    expect(sinSierra.recorridos[2]!.route.length_km).toBe(764.7)
     const sinAmbas = compararRecorridos(grafo, red, MADRID, 'cordoba', cortes, 'c~zafra-huelva:bif-zafra:fregenal-de-la-sierra;c~cordoba-sevilla-convencional:aguja-los-rosales:majarabique-estacion')
     expect(sinAmbas.recorridos.map((r) => r.cortes.length > 0)).toEqual([true, true])
     expect(sinAmbas.sinPaso).toBe(true)
@@ -393,7 +393,9 @@ test.describe('Comparador de recorridos: la vista', () => {
     await expect(page.getByTestId('recorrido').first()).toContainText('239,0 km')
     await page.goto('/recorridos/madrid-puerta-de-atocha/huelva')
     await expect(page.getByTestId('recorridos-resumen')).toContainText('Hay 2 trenes directos en este sentido')
-    await expect(page.getByTestId('recorridos-trenes-fuera')).toHaveText('Ninguno va por estos recorridos.')
+    // El 02494 para en Santa Justa. Del 02384 solo se conoce el acceso a la 440.
+    await expect(page.getByTestId('recorrido').first()).toContainText('1 tren directo')
+    await expect(page.getByTestId('recorridos-trenes-fuera')).toHaveText('De ellos, 1 no va por ninguno de estos recorridos.')
     // donde todos los trenes directos siguen algún recorrido, la frase no sale
     await page.goto('/recorridos/madrid-puerta-de-atocha/cordoba')
     await expect(page.getByTestId('recorridos-resumen')).toContainText(/Hay \d+ trenes directos en este sentido/)

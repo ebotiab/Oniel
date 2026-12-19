@@ -86,9 +86,15 @@ EXTREMADURA_RULES = {
 #: Barcelona entran por la bifurcación Los Gavilanes y los de Valencia, por la de Yeles.
 #: Los directos de Madrid a Málaga, en la alta velocidad de Sevilla y en la de Málaga.
 MALAGA_RULES = {"madrid-malaga-sin-paradas": 13}
-CADIZ_RULES = {"madrid-sevilla-sin-paradas": 18, "madrid-jerez-sin-paradas": 5}
+CADIZ_RULES = {
+    "madrid-sevilla-sin-paradas": 10,
+    "cadiz-por-cordoba": 12,
+    "cadiz-via-sevilla": 8,
+    "madrid-jerez-sin-paradas": 5,
+}
 AWAY_RULES = {
     "huelva-con-parada-en-santa-justa": 4,
+    "huelva-sin-parada-en-sevilla": 12,
     "barcelona-cordoba-sin-parar-en-madrid": 8,
     "barcelona-ciudad-real-sin-parar-en-madrid": 8,
     "valencia-ciudad-real-sin-parar-en-madrid": 4,
@@ -270,7 +276,9 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
     trips += 4
     # La línea de Huelva añade 42 viajes. Las ofertas de Jaén que comparten
     # un regional por Lora del Río ya cuentan una sola vez con su número principal.
-    assert gtfs1["lines"]["sevilla-huelva"]["trips"] == 171
+    # Llegan además 25 variantes de Cádiz por Los Naranjos, sin sumar otros trenes.
+    assert gtfs1["lines"]["sevilla-huelva"]["trips"] == 196
+    assert gtfs1["lines"]["sevilla-huelva"]["resolution"] == {"completa": 184, "parcial": 12}
     trips += 42
     # Se excluyen del túnel las doce combinaciones con Cercanías del plan de Sigüenza.
     recoletos = gtfs1["lines"]["enlace-atocha-chamartin"]
@@ -324,7 +332,10 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
     for line_id in (LAV_SANTIAGO, EJE_ATLANTICO):
         assert gtfs1["lines"][line_id]["route_overrides"] == {"ourense-vilagarcia-sin-santiago": 10}
     assert gtfs1["lines"][SEVILLA_CADIZ]["trips"] == 170
-    assert gtfs1["lines"][SEVILLA_CADIZ]["route_overrides"] == {"cordoba-por-la-alta-velocidad": 12}
+    assert gtfs1["lines"][SEVILLA_CADIZ]["route_overrides"] == {
+        "cordoba-por-la-alta-velocidad": 12,
+        "cadiz-sin-paradas": 5,
+    }
     # Con la de Barcelona a Figueres entran 114: los Avant de Barcelona a Figueres y los AVE de
     # Barcelona a Lyon. Los otros 94 de sus 208 viajes, los de Madrid y València y los de
     # Marsella, ya estaban en la línea de Madrid a Barcelona
@@ -429,7 +440,7 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
         ("caceres-valencia-de-alcantara", 4, 2, {"estimado": 8, "publicado": 8}),
         ("merida-zafra-los-rosales", 63, 11, {"estimado": 192, "publicado": 453}),
         ("zafra-huelva", 13, 4, {"publicado": 100, "estimado": 35}),
-        ("cordoba-sevilla-convencional", 145, 42, {"publicado": 301, "estimado": 724}),
+        ("cordoba-sevilla-convencional", 174, 52, {"publicado": 301, "estimado": 849}),
         ("ciudad-real-puertollano-merida", 52, 9, {"publicado": 300, "estimado": 428}),
         ("utrera-osuna-bobadilla", 38, 14, {"publicado": 76, "estimado": 374}),
         ("bobadilla-el-chorro-malaga", 26, 12, {"publicado": 35, "estimado": 121}),
@@ -456,6 +467,7 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
         ("enlace-bif-la-isla", 78, 11, {"estimado": 78}),
         ("enlace-montijo-este", 41, 5, {"estimado": 41}),
         ("enlace-montijo-oeste", 57, 7, {"estimado": 57}),
+        ("enlace-cambiador-majarabique", 29, 10, {"estimado": 87}),
         ("guillarei-tui", 0, 0, {}),
         ("enlace-guillarei", 0, 0, {}),
     ):
@@ -772,6 +784,7 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
         + 1  # Guadalajara a Casetas
         + 1  # Madrid a Guadalajara
         + 4  # La Isla – San Nicolás y sus tres enlaces con la 026
+        + 1  # El enlace del cambiador de Majarabique
     )
     # los 9 y los 8 son los tramos de la línea de Albacete a Alicante y de la de Monforte del Cid
     # a Murcia; los 35, los de la de Valencia a Camp de Tarragona; los 5, la de Madrid a
@@ -819,7 +832,7 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
         + (18 + 5)  # las de Zaragoza a Logroño y de Castejón a Pamplona
         + 3  # la de Miranda de Ebro a Bilbao
         + 2  # los dos tramos propios de Haro
-        + 12  # la de Sevilla a Huelva
+        + 13  # Sevilla a Huelva por San Jerónimo
         + (1 + 1 + 3)  # los enlaces de Soto de Cerrato y de Aljucén y el túnel de Madrid
         + 20  # Vitoria–Irún
         + 5  # ampliación a La Encina y enlace a Caudete
@@ -873,7 +886,7 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
         + 4  # de Cáceres a Valencia de Alcántara
         + 17  # desde Mérida hasta la aguja de Los Rosales
         + 12  # entre las agujas de Zafra y Huelva
-        + 11  # de Córdoba a Los Naranjos
+        + 12  # de Córdoba a Los Naranjos
         + 22  # de Ciudad Real a Mérida
         + 15  # de la bifurcación Utrera a Bobadilla
         + 6  # de Bobadilla a Málaga por El Chorro
@@ -900,11 +913,12 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
         + 6  # Chamartín a Guadalajara por la vía de contorno
         + 7
         + 3  # La Isla – San Nicolás y sus tres enlaces con la 026
+        + 3  # De la 010 a la 400 por el cambiador de Majarabique
     )
     assert c["services"] == trips + 47 + 22
     # (los 267 de la convencional son los de los trenes de la línea de Extremadura entre
     # Madrid-Atocha Cercanías y la bifurcación Planetario)
-    renfe_passes = (4241 + 121) + (1143 + 267 + 414) + (60 + 372) + (38 + 6) + (478 + 516)
+    renfe_passes = (4216 + 121) + (1143 + 267 + 414) + (60 + 372) + (38 + 6) + (478 + 516)
     renfe_passes += (1226 + 68) + 498 + 7148 + 97 + 224 + 5302 + 1979 + (677 + 120) + (4169 + 2107)
     # Extremadura: Madrid – Plasencia, Plasencia – Badajoz, el ramal de Mérida y el trazado antiguo
     renfe_passes += (2051 + 582) + 1999 + 344 + (26 + 26)
@@ -963,9 +977,11 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
     renfe_passes += 33 * 2  # el cambiador de Delicias entre la 054 y la 200
     renfe_passes += 192 + 448  # la de Castejón a Pamplona
     renfe_passes += 18 + 66  # la de Miranda de Ebro a Bilbao
-    renfe_passes += 48 + 419  # la de Sevilla a Huelva
+    renfe_passes += 48 + 460  # la de Sevilla a Huelva
     renfe_passes += 6 + 100 + 35  # Zafra a Huelva con la salida por la 516
-    renfe_passes += 301 + 724  # Córdoba a Sevilla por Palma del Río
+    renfe_passes += (
+        301 + 849 + 87
+    )  # Por el cambiador de Majarabique y de Córdoba a Sevilla por Palma del Río
     renfe_passes += 300 + 428  # la 520 por Puertollano y Cabeza del Buey
     renfe_passes += 76 + 374  # de la bifurcación Utrera a Bobadilla
     renfe_passes += 24 + 130 + 22  # a Huércal-Viator desde la bifurcación Almería
@@ -1189,7 +1205,7 @@ async def test_network_endpoint(client: httpx.AsyncClient) -> None:
         + (18 + 5)  # las de Zaragoza a Logroño y de Castejón a Pamplona
         + 3  # la de Miranda de Ebro a Bilbao
         + 2  # los dos tramos propios de Haro
-        + 12  # la de Sevilla a Huelva
+        + 13  # Sevilla a Huelva por San Jerónimo
         + (1 + 1 + 3)  # los enlaces de Soto de Cerrato y de Aljucén y el túnel de Madrid
         + 20  # Vitoria–Irún
         + 5  # ampliación a La Encina y enlace a Caudete
@@ -1243,7 +1259,7 @@ async def test_network_endpoint(client: httpx.AsyncClient) -> None:
         + 4  # de Cáceres a Valencia de Alcántara
         + 17  # desde Mérida hasta la aguja de Los Rosales
         + 12  # entre las agujas de Zafra y Huelva
-        + 11  # de Córdoba a Los Naranjos
+        + 12  # de Córdoba a Los Naranjos
         + 22  # de Ciudad Real a Mérida
         + 15  # de la bifurcación Utrera a Bobadilla
         + 6  # de Bobadilla a Málaga por El Chorro
@@ -1270,6 +1286,7 @@ async def test_network_endpoint(client: httpx.AsyncClient) -> None:
         + 6  # Chamartín a Guadalajara por la vía de contorno
         + 7
         + 3  # La Isla – San Nicolás y sus tres enlaces con la 026
+        + 3  # De la 010 a la 400 por el cambiador de Majarabique
     )
     assert data["connection_features"]["features"]
     # Desde Manzanares se llega ya por líneas cargadas a Ciudad Real y a Mérida.
@@ -1395,6 +1412,7 @@ async def test_network_endpoint(client: httpx.AsyncClient) -> None:
         "enlace-bif-la-isla",
         "enlace-montijo-este",
         "enlace-montijo-oeste",
+        "enlace-cambiador-majarabique",
         LEON_GIJON,
         "guadalajara-casetas",
         "pamplona-altsasu",
@@ -1689,6 +1707,7 @@ async def test_network_endpoint(client: httpx.AsyncClient) -> None:
         "enlace-bif-la-isla",
         "enlace-montijo-este",
         "enlace-montijo-oeste",
+        "enlace-cambiador-majarabique",
     ]
     # Los accesos de Planetario y El Chaparral ya tienen vía propia en el índice.
     assert "conv-madrid-extremadura" not in connections
@@ -1825,7 +1844,7 @@ async def test_segments_carry_their_attributes_with_source_and_date(
         + (18 + 5)  # las de Zaragoza a Logroño y de Castejón a Pamplona
         + 3  # la de Miranda de Ebro a Bilbao
         + 2  # los dos tramos propios de Haro
-        + 12  # la de Sevilla a Huelva
+        + 13  # Sevilla a Huelva por San Jerónimo
         + (1 + 1 + 3)  # los enlaces de Soto de Cerrato y de Aljucén y el túnel de Madrid
         + 20  # Vitoria–Irún
         + 5  # ampliación a La Encina y enlace a Caudete
@@ -1879,7 +1898,7 @@ async def test_segments_carry_their_attributes_with_source_and_date(
         + 4  # de Cáceres a Valencia de Alcántara
         + 17  # desde Mérida hasta la aguja de Los Rosales
         + 12  # entre las agujas de Zafra y Huelva
-        + 11  # de Córdoba a Los Naranjos
+        + 12  # de Córdoba a Los Naranjos
         + 22  # de Ciudad Real a Mérida
         + 15  # de la bifurcación Utrera a Bobadilla
         + 6  # de Bobadilla a Málaga por El Chorro
@@ -1906,6 +1925,7 @@ async def test_segments_carry_their_attributes_with_source_and_date(
         + 6  # Chamartín a Guadalajara por la vía de contorno
         + 7
         + 3  # La Isla – San Nicolás y sus tres enlaces con la 026
+        + 3  # De la 010 a la 400 por el cambiador de Majarabique
     )
     # la velocidad declarada, solo donde OpenStreetMap no la trae o la trae mal: tres tramos de
     # la alta velocidad de Barcelona, a la salida de Zaragoza y a la entrada y la salida de
@@ -2000,7 +2020,7 @@ async def test_segments_carry_their_attributes_with_source_and_date(
         if s["attribute"] == "tracks"
         and s["segment_id"].startswith("cordoba-sevilla-convencional:")
     }
-    assert len(palma) == 11
+    assert len(palma) == 12
     buey = {
         s["segment_id"]
         for s in rows
@@ -2113,6 +2133,13 @@ async def test_segments_carry_their_attributes_with_source_and_date(
         for s in rows
         if s["attribute"] == "tracks" and s["segment_id"].startswith("enlace-cambiador-antequera:")
     }
+    majarabique = {
+        s["segment_id"]
+        for s in rows
+        if s["attribute"] == "tracks"
+        and s["segment_id"].startswith("enlace-cambiador-majarabique:")
+    }
+    assert len(majarabique) == 3
     assert len(maravillas) == 4 and len(cambiador_antequera) == 2
     limites_790 = {
         40: ["la-espina", "guardo"],
@@ -2519,7 +2546,8 @@ async def test_segments_carry_their_attributes_with_source_and_date(
         **{
             f"sevilla-huelva:{a}:{b}": 140
             for a, b in [
-                ("bif-los-naranjos", "bif-cartuja"),
+                ("bif-los-naranjos", "bif-san-jeronimo"),
+                ("bif-san-jeronimo", "bif-cartuja"),
                 ("bif-cartuja", "benacazon"),
                 ("benacazon", "carrion-de-los-cespedes"),
                 ("carrion-de-los-cespedes", "escacena"),
@@ -2537,7 +2565,13 @@ async def test_segments_carry_their_attributes_with_source_and_date(
         **{
             k: 155
             if k.split(":")[1]
-            in {"lora-del-rio", "rosales-400", "aguja-los-rosales", "majarabique-estacion"}
+            in {
+                "lora-del-rio",
+                "rosales-400",
+                "aguja-los-rosales",
+                "majarabique-estacion",
+                "aguja-los-naranjos",
+            }
             else 160
             for k in palma
         },
@@ -2735,6 +2769,9 @@ async def test_segments_carry_their_attributes_with_source_and_date(
             for k in cambiador_antequera
         },
         **{
+            k: "25 kV 50 Hz" if k.split(":")[1] == "majarabique" else "3 kV CC" for k in majarabique
+        },
+        **{
             k: "Sin electrificar" if k.split(":")[1] in sin_hilo_780 else "1,5 kV CC"
             for k in bilbao
         },
@@ -2829,6 +2866,11 @@ async def test_segments_carry_their_attributes_with_source_and_date(
     assert {values[s] for s in cieza} == {"iberico"}
     assert {values[s] for s in rampa} == {"iberico"}
     assert {values[s] for s in maravillas} == {"iberico"}
+    assert {s.split(":")[1]: values[s] for s in majarabique} == {
+        "majarabique": "estandar",
+        "cambiador-majarabique": "iberico",
+        "bif-san-jeronimo-cambiador": "iberico",
+    }
     assert {s.split(":")[1]: values[s] for s in cambiador_antequera} == {
         "antequera-santa-ana": "estandar",
         "cambiador-antequera": "iberico",
@@ -2907,6 +2949,7 @@ async def test_segments_carry_their_attributes_with_source_and_date(
         *rampa,
         *maravillas,
         *cambiador_antequera,
+        *majarabique,
         valorio,
         f"{LAV_GRANADA}:bif-riofrio:loja",
         f"{LAV_GRANADA}:loja:bif-tocon",
@@ -3781,6 +3824,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
             + 3  # La 132 en OSM y las dos circulaciones observadas por Olloniego
             + 9  # Pasos por el trazado exterior de Villallana
             + 3  # La 520 y los enlaces de La Isla y Montijo en OpenStreetMap
+            + 1  # El mapa de Majarabique y Los Naranjos
             + 1  # Ficha de Adif AV de la variante de Pajares, con los anchos de cada tubo
             + 4  # paradas del Jalón, dos relaciones y estudio de Transportes
             + 3  # dependencias y dos anejos del estudio de Hortaleza
@@ -3994,6 +4038,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
         "enlace-bif-la-isla",
         "enlace-montijo-este",
         "enlace-montijo-oeste",
+        "enlace-cambiador-majarabique",
     ]
     # la cobertura dice de qué conjunto de datos salen las cifras y el día de referencia
     # un conjunto por fuente de horarios: el de Ouigo y el de Renfe
@@ -4158,6 +4203,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
         "enlace-bif-la-isla": ["renfe"],
         "enlace-montijo-este": ["renfe"],
         "enlace-montijo-oeste": ["renfe"],
+        "enlace-cambiador-majarabique": ["renfe"],
         "variante-olloniego": ["renfe"],
         "villallana-ujo": ["renfe"],
         "guadalajara-casetas": ["renfe"],
@@ -4287,9 +4333,9 @@ async def test_segment_counts_are_split_by_operator(client: httpx.AsyncClient) -
     # Granada, que van y vuelven por el tramo y cuentan una vez
     assert split[f"{LAV}:cordoba:bif-malaga"] == {"renfe": 132, "ouigo": 12}
     assert split[f"{LAV}:bif-malaga:majarabique"] == {"renfe": 83, "ouigo": 6}
-    # Los dos Intercity que paran en Santa Justa pasan por Los Naranjos
-    # y el cambiador. En este último tramo de la 010 ya no se les atribuye paso.
-    assert split[f"{LAV}:majarabique:sevilla-santa-justa"] == {"renfe": 79, "ouigo": 6}
+    # Ocho trenes de Cádiz y los dos de Huelva con parada en Santa Justa entran por la 400.
+    assert split["enlace-cambiador-majarabique:majarabique:cambiador-majarabique"] == {"renfe": 10}
+    assert split[f"{LAV}:majarabique:sevilla-santa-justa"] == {"renfe": 71, "ouigo": 6}
     lav = [by for s, by in split.items() if s.startswith(f"{LAV}:")]
     assert len(lav) == 13 and all(set(by) == {"renfe", "ouigo"} for by in lav)
     # los 6 Ouigo de Málaga siguen por la línea de Córdoba a Málaga; a Granada solo va Renfe
@@ -4991,7 +5037,7 @@ async def test_routes_between_madrid_and_ciudad_real(client: httpx.AsyncClient) 
         # Tres recorridos por la 516 y Los Rosales antes de pasar por Huelva.
         937.6,
         938.3,
-        954.7,
+        954.6,
         1066.3,
         1067.0,
     ]
@@ -5001,10 +5047,16 @@ async def test_routes_between_madrid_and_ciudad_real(client: httpx.AsyncClient) 
         {"valencia-xativa-alicante", "lav-albacete-alicante"} <= set(ruta["line_ids"])
         for ruta in r.json()["routes"]
     )
+    # Los dos anchos no se comunican en Santa Justa. Se invierte en la 400
+    # y se cambia de ancho en Majarabique en los cinco rodeos por Sevilla.
+    for index in range(7, 12):
+        assert "cambiador-majarabique" in r.json()["routes"][index]["node_ids"]
+    for index in (7, 8):
+        assert r.json()["routes"][index]["reverse_node_ids"] == ["sevilla-santa-justa"]
     for index in (10, 11):
-        assert r.json()["routes"][index]["reverse_node_ids"] == ["huelva"]
-    for index in (5, 9):
-        assert r.json()["routes"][index]["reverse_node_ids"] == ["plasencia"]
+        assert r.json()["routes"][index]["reverse_node_ids"] == ["huelva", "sevilla-santa-justa"]
+    assert r.json()["routes"][5]["reverse_node_ids"] == ["plasencia"]
+    assert r.json()["routes"][9]["reverse_node_ids"] == ["plasencia", "sevilla-santa-justa"]
     # Para pasar de la alta velocidad al acceso de la estación del Nord se invierte dos veces.
     assert r.json()["routes"][6]["reverse_node_ids"] == [
         "valencia-joaquin-sorolla",
@@ -5541,6 +5593,7 @@ async def test_alternatives_count_the_trains_of_each_segment(client: httpx.Async
         "enlace-bif-la-isla",
         "enlace-montijo-este",
         "enlace-montijo-oeste",
+        "enlace-cambiador-majarabique",
     ]
     # ningún operador declarado se queda sin trenes: los de Iryo salen de una compilación no oficial
     assert out["missing_operator_ids"] == []
@@ -5581,7 +5634,7 @@ async def test_alternatives_count_the_trains_of_each_segment(client: httpx.Async
         "cordoba-sevilla-convencional",
         "sevilla-huelva",
     ]
-    assert (top["alternative"]["extra_km"], top["alternative"]["extra_min"]) == (99.6, 124)
+    assert (top["alternative"]["extra_km"], top["alternative"]["extra_min"]) == (99.6, 126)
     # qué tramos dejan a sus trenes sin otro camino, uno por uno
     assert_alternatives_of_13_november_2026(AlternativesOut.model_validate(out))
     # otro día, otros trenes
@@ -5781,6 +5834,7 @@ async def test_snapshot_parts_add_up_to_the_whole_network(
         "enlace-bif-la-isla",
         "enlace-montijo-este",
         "enlace-montijo-oeste",
+        "enlace-cambiador-majarabique",
     ]
     assert sorted(p.name for p in (tmp_path / "lines").iterdir()) == sorted(
         f"{line}.json" for line in result["lines"]
@@ -5901,7 +5955,7 @@ async def test_a_connection_dropped_from_a_spec_goes_away_even_on_a_shared_node(
     # las de la otra línea que comparte el nodo y las del resto siguen en su sitio
     assert "enlace-blancales-lav-sevilla" not in ids
     assert "enlace-vallecas-perales-del-rio" not in ids
-    assert {"convencional-plasencia-de-jalon-tudela", "majarabique-los-naranjos"} <= ids
+    assert {"convencional-plasencia-de-jalon-tudela", "majarabique-san-jeronimo"} <= ids
 
 
 # --- Lo leído de la base, guardado en memoria mientras los datos no cambien (`oniel.repo.cache`) ---

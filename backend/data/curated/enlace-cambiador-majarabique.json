@@ -1,0 +1,475 @@
+{
+  "line": {
+    "id": "enlace-cambiador-majarabique",
+    "name": "Enlace del cambiador de Majarabique",
+    "short_name": "016 y 442",
+    "sort_order": 139,
+    "zone": "andalucia",
+    "mode": "ferrocarril",
+    "infrastructure_manager": "adif",
+    "link_of": "lav-madrid-sevilla",
+    "link_towards": "bif-malaga",
+    "tracks": 1,
+    "status": "disponible",
+    "description": "Al norte de Sevilla, los trenes de Madrid a Cádiz dejan la alta velocidad en Majarabique. Pasan por el cambiador de ancho y se incorporan a la vía convencional en Los Naranjos. Los trenes de Madrid a Huelva que paran en Santa Justa hacen el mismo recorrido hasta la estación.",
+    "geometry_source": {
+      "source_id": "osm-cambiador-majarabique",
+      "parts": [
+        {
+          "source_id": "osm-cambiador-majarabique",
+          "file": "raw/osm/mapa_cambiador_majarabique_2026-12-19.json",
+          "way_id": 216210349,
+          "from": [
+            -5.9576316,
+            37.4590964
+          ],
+          "to": [
+            -5.96058,
+            37.453552
+          ]
+        },
+        {
+          "source_id": "osm-cambiador-majarabique",
+          "file": "raw/osm/mapa_cambiador_majarabique_2026-12-19.json",
+          "way_id": 1049891841,
+          "from": [
+            -5.96058,
+            37.453552
+          ],
+          "to": [
+            -5.9605976,
+            37.4534725
+          ]
+        },
+        {
+          "source_id": "osm-cambiador-majarabique",
+          "file": "raw/osm/mapa_cambiador_majarabique_2026-12-19.json",
+          "way_id": 1049891840,
+          "from": [
+            -5.9605976,
+            37.4534725
+          ],
+          "to": [
+            -5.9606142,
+            37.4533984
+          ]
+        },
+        {
+          "source_id": "osm-cambiador-majarabique",
+          "file": "raw/osm/mapa_cambiador_majarabique_2026-12-19.json",
+          "way_id": 22742083,
+          "from": [
+            -5.9606142,
+            37.4533984
+          ],
+          "to": [
+            -5.9607191,
+            37.4447062
+          ]
+        }
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "id": "majarabique",
+      "name": "Bifurcación de Majarabique",
+      "kind": "bifurcacion",
+      "rank": "secundario",
+      "position": {
+        "lon": -5.9576316,
+        "lat": 37.4590964
+      },
+      "description": "Aquí se separa el acceso al cambiador. Los trenes de ancho variable lo toman para continuar por la vía convencional. La línea de alta velocidad sigue de frente hasta Santa Justa.",
+      "shared": true,
+      "anchor_geometry": true
+    },
+    {
+      "id": "cambiador-majarabique",
+      "name": "Cambiador de Majarabique",
+      "kind": "cambiador",
+      "adif_code": "37805",
+      "source_id": "adif-tramos-v68",
+      "position": {
+        "lon": -5.9605976,
+        "lat": 37.4534725
+      },
+      "description": "En este punto los trenes que vienen de Madrid pasan del ancho estándar al ibérico. Los que regresan a Madrid hacen el cambio inverso."
+    },
+    {
+      "id": "bif-san-jeronimo-cambiador",
+      "name": "Desvío a San Jerónimo",
+      "kind": "bifurcacion",
+      "rank": "secundario",
+      "position": {
+        "lon": -5.9609238,
+        "lat": 37.4520522
+      },
+      "description": "Del lado sur del cambiador salen dos ramales. El de Los Naranjos da acceso a Sevilla y el de San Jerónimo se dirige a Huelva."
+    },
+    {
+      "id": "aguja-los-naranjos",
+      "name": "Aguja de Los Naranjos",
+      "kind": "bifurcacion",
+      "rank": "secundario",
+      "position": {
+        "lon": -5.9607191,
+        "lat": 37.4447062
+      },
+      "description": "Aquí se incorpora a la vía convencional de Córdoba el enlace que llega del cambiador de Majarabique. Desde esta aguja los trenes siguen hacia Sevilla-Santa Justa.",
+      "shared": true,
+      "anchor_geometry": true
+    }
+  ],
+  "attribute_sections": [
+    {
+      "attribute": "tracks",
+      "from_node": "majarabique",
+      "to_node": "aguja-los-naranjos",
+      "value": 1,
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-19",
+      "note": "Los tramos 140160010 y 044420010 de Adif tienen vía única. Se toma la vía de paso del cambiador."
+    },
+    {
+      "attribute": "gauge",
+      "from_node": "majarabique",
+      "to_node": "cambiador-majarabique",
+      "value": "estandar",
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-19",
+      "note": "El tramo 140160010 llega al cambiador desde la línea de alta velocidad de Sevilla."
+    },
+    {
+      "attribute": "gauge",
+      "from_node": "cambiador-majarabique",
+      "to_node": "aguja-los-naranjos",
+      "value": "iberico",
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-19",
+      "note": "El tramo 044420010 une el cambiador con la vía convencional hacia Sevilla por Los Naranjos."
+    },
+    {
+      "attribute": "electrification",
+      "from_node": "majarabique",
+      "to_node": "cambiador-majarabique",
+      "value": "25 kV 50 Hz",
+      "source_id": "osm-cambiador-majarabique",
+      "checked_on": "2026-12-19",
+      "note": "Las vías 216210349 y 1049891841 de acceso al cambiador figuran con hilo de contacto a 25 kV y 50 Hz."
+    },
+    {
+      "attribute": "electrification",
+      "from_node": "cambiador-majarabique",
+      "to_node": "aguja-los-naranjos",
+      "value": "3 kV CC",
+      "source_id": "osm-cambiador-majarabique",
+      "checked_on": "2026-12-19",
+      "note": "Las vías 1049891840 y 22742083 figuran con hilo de contacto a 3 kV en corriente continua."
+    },
+    {
+      "attribute": "proteccion_tren",
+      "from_node": "majarabique",
+      "to_node": "aguja-los-naranjos",
+      "value": "sin_dato_publicado",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-19",
+      "note": "El mapa 4 no permite distinguir los sistemas del enlace de Majarabique de los de las dos líneas que une."
+    },
+    {
+      "attribute": "mando",
+      "from_node": "majarabique",
+      "to_node": "aguja-los-naranjos",
+      "value": "sin_dato_publicado",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-19",
+      "note": "El mapa 4 no permite distinguir los sistemas del enlace de Majarabique de los de las dos líneas que une."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "majarabique",
+      "to_node": "aguja-los-naranjos",
+      "value": "sin_dato_publicado",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-19",
+      "note": "El mapa 4 no permite distinguir los sistemas del enlace de Majarabique de los de las dos líneas que une."
+    }
+  ],
+  "operators": [
+    {
+      "id": "adif",
+      "name": "Adif / Adif Alta Velocidad",
+      "role": "administrador_infraestructura",
+      "source_id": "adif-mapa-red"
+    },
+    {
+      "id": "renfe",
+      "name": "Renfe Viajeros",
+      "role": "operador",
+      "source_id": "renfe-gtfs-av-ld-md"
+    }
+  ],
+  "connections": [
+    {
+      "id": "majarabique-san-jeronimo",
+      "node_id": "bif-san-jeronimo-cambiador",
+      "name": "Enlace de San Jerónimo",
+      "towards": "la línea de Huelva en San Jerónimo",
+      "to_node_id": "bif-san-jeronimo",
+      "towards_back": "el cambiador de Majarabique",
+      "status": "no_cargada",
+      "sketch": [
+        [
+          -5.9609238,
+          37.4520522
+        ],
+        [
+          -5.9622584,
+          37.4490108
+        ],
+        [
+          -5.9628483,
+          37.4481715
+        ],
+        [
+          -5.9679357,
+          37.4439434
+        ],
+        [
+          -5.9684027,
+          37.4431863
+        ]
+      ]
+    }
+  ],
+  "corridor_filter": {
+    "description": "Servicios de Cádiz y Huelva que pasan por el cambiador para entrar o salir de Santa Justa. Los que van a La Palma sin parar en Sevilla quedan pendientes.",
+    "required_stop_ids": [
+      "60000",
+      "51003"
+    ],
+    "any_of_stop_ids": [
+      "51300",
+      "43011"
+    ]
+  },
+  "stop_mappings": {
+    "50500": {
+      "exits": [
+        "majarabique"
+      ],
+      "via": [
+        {
+          "line": "lav-madrid-sevilla",
+          "node": "majarabique"
+        }
+      ]
+    },
+    "60000": {
+      "exits": [
+        "majarabique"
+      ],
+      "via": [
+        {
+          "line": "lav-madrid-sevilla",
+          "node": "majarabique"
+        }
+      ]
+    },
+    "51003": {
+      "exits": [
+        "aguja-los-naranjos"
+      ],
+      "via": [
+        {
+          "line": "cordoba-sevilla-convencional",
+          "node": "aguja-los-naranjos"
+        },
+        {
+          "line": "sevilla-huelva",
+          "node": "bif-los-naranjos"
+        }
+      ]
+    },
+    "51300": {
+      "exits": [
+        "aguja-los-naranjos"
+      ],
+      "via": [
+        {
+          "line": "cordoba-sevilla-convencional",
+          "node": "aguja-los-naranjos"
+        },
+        {
+          "line": "sevilla-huelva",
+          "node": "bif-los-naranjos"
+        },
+        {
+          "line": "sevilla-cadiz",
+          "node": "sevilla-santa-justa"
+        }
+      ]
+    }
+  },
+  "route_overrides": [
+    {
+      "id": "cadiz-por-cordoba",
+      "description": "Los trenes de Cádiz que paran en Córdoba y en Santa Justa pasan por el cambiador de Majarabique.",
+      "consecutive_stop_ids": [
+        "50500",
+        "51003",
+        "51300"
+      ],
+      "from_stop_id": "50500",
+      "to_stop_id": "51003",
+      "stop_mappings": {
+        "50500": {
+          "exits": [
+            "majarabique"
+          ],
+          "via": [
+            {
+              "line": "lav-madrid-sevilla",
+              "node": "majarabique"
+            }
+          ]
+        },
+        "51003": {
+          "exits": [
+            "aguja-los-naranjos"
+          ],
+          "via": [
+            {
+              "line": "cordoba-sevilla-convencional",
+              "node": "aguja-los-naranjos"
+            },
+            {
+              "line": "sevilla-huelva",
+              "node": "bif-los-naranjos"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "huelva-via-sevilla",
+      "description": "Los trenes de Huelva que paran en Santa Justa entran por Los Naranjos y vuelven sobre sus pasos hasta la bifurcación de la línea de Huelva.",
+      "consecutive_stop_ids": [
+        "50500",
+        "51003",
+        "43011"
+      ],
+      "from_stop_id": "50500",
+      "to_stop_id": "51003",
+      "stop_mappings": {
+        "50500": {
+          "exits": [
+            "majarabique"
+          ],
+          "via": [
+            {
+              "line": "lav-madrid-sevilla",
+              "node": "majarabique"
+            }
+          ]
+        },
+        "51003": {
+          "exits": [
+            "aguja-los-naranjos"
+          ],
+          "via": [
+            {
+              "line": "cordoba-sevilla-convencional",
+              "node": "aguja-los-naranjos"
+            },
+            {
+              "line": "sevilla-huelva",
+              "node": "bif-los-naranjos"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "cadiz-via-sevilla",
+      "description": "Trenes entre Madrid y Cádiz que paran en Sevilla y no en Córdoba.",
+      "consecutive_stop_ids": [
+        "60000",
+        "51003",
+        "51300"
+      ],
+      "from_stop_id": "60000",
+      "to_stop_id": "51003",
+      "stop_mappings": {
+        "60000": {
+          "exits": [
+            "majarabique"
+          ],
+          "via": [
+            {
+              "line": "lav-madrid-sevilla",
+              "node": "majarabique"
+            }
+          ]
+        },
+        "51003": {
+          "exits": [
+            "aguja-los-naranjos"
+          ],
+          "via": [
+            {
+              "line": "cordoba-sevilla-convencional",
+              "node": "aguja-los-naranjos"
+            },
+            {
+              "line": "sevilla-huelva",
+              "node": "bif-los-naranjos"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "cadiz-sin-paradas",
+      "description": "Los trenes directos entre Madrid y Jerez pasan por Sevilla-Santa Justa sin detenerse.",
+      "consecutive_stop_ids": [
+        "60000",
+        "51300"
+      ],
+      "from_stop_id": "60000",
+      "to_stop_id": "51300",
+      "stop_mappings": {
+        "60000": {
+          "exits": [
+            "majarabique"
+          ],
+          "via": [
+            {
+              "line": "lav-madrid-sevilla",
+              "node": "majarabique"
+            }
+          ]
+        },
+        "51300": {
+          "exits": [
+            "aguja-los-naranjos"
+          ],
+          "via": [
+            {
+              "line": "cordoba-sevilla-convencional",
+              "node": "aguja-los-naranjos"
+            },
+            {
+              "line": "sevilla-huelva",
+              "node": "bif-los-naranjos"
+            },
+            {
+              "line": "sevilla-cadiz",
+              "node": "sevilla-santa-justa"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

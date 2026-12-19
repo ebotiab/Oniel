@@ -71,7 +71,10 @@ export function StripDiagram({ network, lineId, selection, hoverId, closedSegmen
   // ramal de Jaén empieza en Espelúy, que es una estación menor de la línea de la que sale).
   const kms = nodes.map((n) => n.km)
   const isEnd = (n: NodeOut) => n.km === Math.min(...kms) || n.km === Math.max(...kms)
-  const unlabelled = (n: NodeOut) => compact && n.rank === 'secundario' && !isEnd(n)
+  // Un enlace corto también puede tener una salida intermedia. Rotularla
+  // permite distinguir en Majarabique el desvío a San Jerónimo del cambiador.
+  const exitOnLink = (n: NodeOut) => line?.link_of && n.kind === 'bifurcacion' && withConnections.has(n.id)
+  const unlabelled = (n: NodeOut) => compact && n.rank === 'secundario' && !isEnd(n) && !exitOnLink(n)
   const labelled = nodes.filter((n) => !unlabelled(n)).sort((a, b) => a.km - b.km)
   const anchors = labelled.map((n) => y(n.km) + baseline(n))
   const gaps = labelled.slice(1).map((n, i) => LABEL_DESCENT * fontSize(labelled[i]!) + LABEL_ASCENT * fontSize(n) + LABEL_PADDING)

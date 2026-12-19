@@ -22059,6 +22059,18 @@
       "file": "raw/osm/mapa_montijo_2026-12-18.json",
       "coverage": "Agujas de entrada y salida de los enlaces 1340034051 y 1340034052. Vías de conexión electrificadas a 25 kV, 50 Hz. La segunda vía al oeste no está en servicio.",
       "notes": "Original sin modificar. © Colaboradores de OpenStreetMap, ODbL 1.0."
+    },
+    {
+      "publisher": "Colaboradores de OpenStreetMap",
+      "license": "ODbL 1.0",
+      "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "id": "osm-cambiador-majarabique",
+      "name": "Cambiador de Majarabique y agujas de la entrada norte de Sevilla",
+      "url": "https://api.openstreetmap.org/api/0.6/map.json?bbox=-5.971,37.438,-5.944,37.474",
+      "retrieved_on": "2026-12-19",
+      "file": "raw/osm/mapa_cambiador_majarabique_2026-12-19.json",
+      "coverage": "Desde el desvío 2255625112 de la línea Madrid – Sevilla hasta la aguja 2665811209 de la vía convencional, por el cambiador 243997912. La aguja 244072650 distingue el lado de Santa Justa del ramal hacia Huelva.",
+      "notes": "Original sin modificar. © Colaboradores de OpenStreetMap, ODbL 1.0."
     }
   ]
 }

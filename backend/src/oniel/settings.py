@@ -163,6 +163,7 @@ class Settings(BaseSettings):
         "enlace-bif-la-isla",
         "enlace-montijo-este",
         "enlace-montijo-oeste",
+        "enlace-cambiador-majarabique",
         "bobadilla-el-chorro-malaga",
     ]
 

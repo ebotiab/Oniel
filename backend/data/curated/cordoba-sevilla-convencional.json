@@ -182,6 +182,17 @@
       "rank": "secundario"
     },
     {
+      "id": "aguja-los-naranjos",
+      "name": "Aguja de Los Naranjos",
+      "kind": "bifurcacion",
+      "rank": "secundario",
+      "position": {
+        "lon": -5.9607191,
+        "lat": 37.4447062
+      },
+      "description": "Aquí se incorpora a la vía convencional de Córdoba el enlace que llega del cambiador de Majarabique. Desde esta aguja los trenes siguen hacia Sevilla-Santa Justa."
+    },
+    {
       "id": "bif-los-naranjos",
       "name": "Bifurcación Los Naranjos",
       "kind": "bifurcacion",
@@ -450,6 +461,165 @@
     }
   },
   "route_overrides": [
+    {
+      "id": "cadiz-por-cordoba",
+      "description": "Los trenes de Cádiz que paran en Córdoba y en Santa Justa pasan por el cambiador de Majarabique.",
+      "consecutive_stop_ids": [
+        "50500",
+        "51003",
+        "51300"
+      ],
+      "from_stop_id": "50500",
+      "to_stop_id": "51003",
+      "stop_mappings": {
+        "50500": {
+          "exits": [
+            "aguja-los-naranjos"
+          ],
+          "via": [
+            {
+              "line": "enlace-cambiador-majarabique",
+              "node": "aguja-los-naranjos"
+            },
+            {
+              "line": "lav-madrid-sevilla",
+              "node": "majarabique"
+            }
+          ]
+        },
+        "51003": {
+          "exits": [
+            "bif-los-naranjos"
+          ],
+          "via": [
+            {
+              "line": "sevilla-huelva",
+              "node": "bif-los-naranjos"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "huelva-via-sevilla",
+      "description": "Los trenes de Huelva que paran en Santa Justa entran por Los Naranjos y vuelven sobre sus pasos hasta la bifurcación de la línea de Huelva.",
+      "consecutive_stop_ids": [
+        "50500",
+        "51003",
+        "43011"
+      ],
+      "from_stop_id": "50500",
+      "to_stop_id": "51003",
+      "stop_mappings": {
+        "50500": {
+          "exits": [
+            "aguja-los-naranjos"
+          ],
+          "via": [
+            {
+              "line": "enlace-cambiador-majarabique",
+              "node": "aguja-los-naranjos"
+            },
+            {
+              "line": "lav-madrid-sevilla",
+              "node": "majarabique"
+            }
+          ]
+        },
+        "51003": {
+          "exits": [
+            "bif-los-naranjos"
+          ],
+          "via": [
+            {
+              "line": "sevilla-huelva",
+              "node": "bif-los-naranjos"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "cadiz-via-sevilla",
+      "description": "Trenes entre Madrid y Cádiz que paran en Sevilla y no en Córdoba.",
+      "consecutive_stop_ids": [
+        "60000",
+        "51003",
+        "51300"
+      ],
+      "from_stop_id": "60000",
+      "to_stop_id": "51003",
+      "stop_mappings": {
+        "60000": {
+          "exits": [
+            "aguja-los-naranjos"
+          ],
+          "via": [
+            {
+              "line": "enlace-cambiador-majarabique",
+              "node": "aguja-los-naranjos"
+            },
+            {
+              "line": "lav-madrid-sevilla",
+              "node": "majarabique"
+            }
+          ]
+        },
+        "51003": {
+          "exits": [
+            "bif-los-naranjos"
+          ],
+          "via": [
+            {
+              "line": "sevilla-huelva",
+              "node": "bif-los-naranjos"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "cadiz-sin-paradas",
+      "description": "Los trenes directos entre Madrid y Jerez pasan por Sevilla-Santa Justa sin detenerse.",
+      "consecutive_stop_ids": [
+        "60000",
+        "51300"
+      ],
+      "from_stop_id": "60000",
+      "to_stop_id": "51300",
+      "stop_mappings": {
+        "60000": {
+          "exits": [
+            "aguja-los-naranjos"
+          ],
+          "via": [
+            {
+              "line": "enlace-cambiador-majarabique",
+              "node": "aguja-los-naranjos"
+            },
+            {
+              "line": "lav-madrid-sevilla",
+              "node": "majarabique"
+            }
+          ]
+        },
+        "51300": {
+          "exits": [
+            "bif-los-naranjos"
+          ],
+          "via": [
+            {
+              "line": "sevilla-huelva",
+              "node": "bif-los-naranjos"
+            },
+            {
+              "line": "sevilla-cadiz",
+              "node": "sevilla-santa-justa"
+            }
+          ]
+        }
+      }
+    },
     {
       "id": "regionales-entre-los-rosales-y-sevilla",
       "description": "Los regionales de Extremadura se incorporan después de parar en la vía de Zafra. Se siguen solo los trenes que continúan hasta Sevilla.",

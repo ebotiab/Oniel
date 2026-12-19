@@ -23,101 +23,305 @@
     "verification_source_id": "adif-mapa-red"
   },
   "operators": [
-    {"id": "adif", "name": "Adif / Adif Alta Velocidad", "role": "administrador_infraestructura", "source_id": "adif-mapa-red"},
-    {"id": "renfe", "name": "Renfe Viajeros", "role": "operador", "source_id": "renfe-gtfs-av-ld-md"},
-    {"id": "ouigo", "name": "Ouigo España", "role": "operador", "source_id": "ouigo-gtfs-nap"},
-    {"id": "iryo", "name": "Iryo", "role": "operador", "source_id": "iryo-gtfs-no-oficial", "timetable": "no_oficial"}
+    {
+      "id": "adif",
+      "name": "Adif / Adif Alta Velocidad",
+      "role": "administrador_infraestructura",
+      "source_id": "adif-mapa-red"
+    },
+    {
+      "id": "renfe",
+      "name": "Renfe Viajeros",
+      "role": "operador",
+      "source_id": "renfe-gtfs-av-ld-md"
+    },
+    {
+      "id": "ouigo",
+      "name": "Ouigo España",
+      "role": "operador",
+      "source_id": "ouigo-gtfs-nap"
+    },
+    {
+      "id": "iryo",
+      "name": "Iryo",
+      "role": "operador",
+      "source_id": "iryo-gtfs-no-oficial",
+      "timetable": "no_oficial"
+    }
   ],
   "nodes": [
-    {"id": "madrid-puerta-de-atocha", "name": "Madrid-Puerta de Atocha", "kind": "estacion", "adif_code": "60000", "position": {"lon": -3.690886, "lat": 40.406442}, "reference_pk_km": 0.0,
-     "description": "Estación término de la alta velocidad hacia Andalucía y Cataluña. Los trenes de Levante salen casi todos de Madrid-Chamartín desde 2022 y pasan por un túnel bajo esta estación, sin andén ni parada. Forma un mismo complejo con Madrid-Atocha Cercanías, de donde salen los trenes de la línea convencional por Aranjuez y Alcázar de San Juan y los que cruzan Madrid hasta Chamartín por el túnel de Recoletos. Por esas mismas vías de ancho ibérico pasan los regionales de Ávila que vienen de Príncipe Pío por el Pasillo Verde. Los andenes de alta velocidad quedan aparte.",
-     "details": {
-       "track_groups": {
-         "lav-madrid-sevilla": "estandar",
-         "lav-madrid-barcelona": "estandar",
-         "convencional-madrid-alcazar-cordoba": "iberico",
-         "enlace-atocha-chamartin": "iberico",
-         "enlace-pasillo-verde": "iberico"
-       },
-       "track_groups_source_id": "adif-tramos-v68",
-       "track_groups_checked_on": "2026-12-17",
-       "reversal_pairs": [
-         ["enlace-pasillo-verde:bif-santa-catalina-pasillo-verde:madrid-puerta-de-atocha", "convencional-madrid-alcazar-cordoba:madrid-puerta-de-atocha:bif-planetario"],
-         ["lav-madrid-sevilla:madrid-puerta-de-atocha:bif-los-gavilanes", "lav-madrid-barcelona:madrid-puerta-de-atocha:bif-vallecas-av"]
-       ],
-       "reversal_pairs_source_id": "adif-tramos-v68",
-       "reversal_pairs_checked_on": "2026-12-17"
-     }},
-    {"id": "bif-los-gavilanes", "name": "Bifurcación Los Gavilanes", "kind": "bifurcacion", "rank": "secundario", "position": {"lon": -3.6608487, "lat": 40.3043914}, "source_id": "osm-068-perales", "reference_pk_km": 13.4,
-     "description": "Punto donde se incorporan a la línea los trenes que vienen de Zaragoza y Barcelona sin pasar por Madrid-Puerta de Atocha."},
-    {"id": "bif-torrejon-de-velasco", "name": "Bifurcación Torrejón de Velasco", "kind": "bifurcacion", "position": {"lon": -3.75006, "lat": 40.19457}, "reference_pk_km": 27.4,
-     "description": "Punto donde la línea de alta velocidad a Cuenca y Valencia, por la que van también los trenes de Albacete y Alicante, se separa de la de Andalucía."},
-    {"id": "bif-yeles", "name": "Bifurcación Yeles", "kind": "bifurcacion", "rank": "secundario", "source_id": "adif-tramos-v68", "position": {"lon": -3.7647148, "lat": 40.1465965}, "reference_pk_km": 34.397,
-     "description": "Punto donde se incorporan a la línea los trenes que vienen de Cuenca y Valencia sin pasar por Madrid."},
-    {"id": "bif-la-sagra", "name": "Bifurcación La Sagra", "kind": "bifurcacion", "position": {"km": 52.7}, "reference_pk_km": 52.7,
-     "description": "Arranque del ramal de alta velocidad a Toledo. Junto a ella está el PAET de La Sagra."},
-    {"id": "urda", "name": "Urda", "kind": "paet", "adif_code": "37107", "position": {"lon": -3.82211, "lat": 39.41902}, "reference_pk_km": 119.7,
-     "description": "Puesto de adelantamiento y estacionamiento de trenes (PAET) en el término de Urda (Toledo). No tiene servicio de viajeros: permite que un tren adelante a otro o espere en vía apartada.",
-     "details": {
-       "contexto_2026": "El 28 de octubre de 2026 se produjo en su entorno (km 118,8, término de Los Yébenes) la colisión de un AVE de Renfe con un tren de Iryo detenido, con 69 personas fallecidas según las fuentes citadas. La investigación de la AITAT está abierta.",
-       "fuentes": [
-         {"title": "Adif: Mapa de la red (aviso sobre el accidente de Urda)", "url": "https://www.adif.es/sobre-adif/red-ferroviaria/mapa"},
-         {"title": "Wikipedia: Accidente ferroviario de Urda", "url": "https://es.wikipedia.org/wiki/Accidente_ferroviario_de_Urda"}
-       ]
-     }},
-    {"id": "ciudad-real", "name": "Ciudad Real", "kind": "estacion", "adif_code": "37200", "position": {"lon": -3.913633, "lat": 38.9853}, "reference_pk_km": 170.7,
-     "description": "Primera estación con parada comercial al sur de Madrid. Da servicio a Castilla-La Mancha con AVE, AVLO e Intercity. También llega aquí la línea convencional desde Manzanares, que sigue hacia Puertollano, Mérida y Badajoz.",
-     "details": {
-       "track_groups": {
-         "lav-madrid-sevilla": "estandar",
-         "manzanares-ciudad-real": "iberico",
-         "ciudad-real-puertollano-merida": "iberico"
-       },
-       "track_groups_source_id": "adif-tramos-v68",
-       "track_groups_checked_on": "2026-12-18"
-     }},
-    {"id": "puertollano", "name": "Puertollano", "kind": "estacion", "adif_code": "37300", "position": {"lon": -4.111655, "lat": 38.69128}, "reference_pk_km": 209.4,
-     "description": "Los trenes de alta velocidad siguen hacia Sierra Morena. En las vías de ancho ibérico paran los regionales que unen Ciudad Real y Mérida.",
-     "details": {
-       "track_groups": {
-         "lav-madrid-sevilla": "estandar",
-         "ciudad-real-puertollano-merida": "iberico"
-       },
-       "track_groups_source_id": "adif-tramos-v68",
-       "track_groups_checked_on": "2026-12-18"
-     }},
-    {"id": "villanueva-de-cordoba", "name": "Villanueva de Córdoba-Los Pedroches", "kind": "estacion", "adif_code": "37704", "position": {"lon": -4.570952, "lat": 38.2554}, "reference_pk_km": 285.2,
-     "description": "Estación abierta en 2014 en el valle de Los Pedroches, en pleno tramo de Sierra Morena."},
-    {"id": "adamuz", "name": "Adamuz", "kind": "pb", "position": {"km": 317.8}, "reference_pk_km": 317.8,
-     "description": "Puesto de banalización (PB) en el término de Adamuz (Córdoba), en el tramo de túneles de Sierra Morena. Permite pasar los trenes de una vía a la otra.",
-     "details": {
-       "contexto_2026": "El 18 de enero de 2026 un tren de Iryo descarriló en este punto (km 318,8) y fue alcanzado por un Alvia de Renfe; 46 personas fallecieron según las fuentes citadas. El informe de la CIAF de abril de 2026 señala una rotura de carril y la investigación sigue abierta. La circulación se restableció el 17 de febrero de 2026 con limitaciones de velocidad.",
-       "fuentes": [
-         {"title": "Wikipedia: Accidente ferroviario de Adamuz", "url": "https://es.wikipedia.org/wiki/Accidente_ferroviario_de_Adamuz"}
-       ]
-     }},
-    {"id": "cordoba", "name": "Córdoba", "kind": "estacion", "adif_code": "50500", "position": {"lon": -4.789453, "lat": 37.888291}, "reference_pk_km": 343.7,
-     "description": "Nudo de la alta velocidad andaluza: aquí paran los trenes a Sevilla, Málaga, Granada, Huelva y Cádiz. También llega la línea convencional desde Madrid por Alcázar de San Juan, Despeñaperros y Linares-Baeza, y sigue la convencional hacia Sevilla. Denominada Córdoba-Julio Anguita desde 2025.",
-     "details": {
-       "track_groups": {
-         "lav-madrid-sevilla": "estandar",
-         "convencional-madrid-alcazar-cordoba": "iberico",
-         "cordoba-sevilla-convencional": "iberico"
-       },
-       "track_groups_source_id": "adif-tramos-v68",
-       "track_groups_checked_on": "2026-12-18"
-     }},
-    {"id": "bif-malaga", "name": "Bifurcación Málaga-Alta Velocidad", "kind": "bifurcacion", "position": {"lon": -4.94165, "lat": 37.8399}, "reference_pk_km": 358.0,
-     "description": "Punto donde la línea de alta velocidad de Córdoba a Málaga, por la que van también los trenes a Granada y Almería, se separa de la de Sevilla."},
-    {"id": "majarabique", "name": "Cambiador de Majarabique", "kind": "cambiador", "position": {"km": 462.5}, "reference_pk_km": 462.5,
-     "description": "Cambiador de ancho a la entrada de Sevilla. Los trenes de ancho variable hacia Huelva pasan aquí a la red convencional sin entrar en Santa Justa."},
-    {"id": "sevilla-santa-justa", "name": "Sevilla-Santa Justa", "kind": "estacion", "adif_code": "51003", "position": {"lon": -5.974927, "lat": 37.392496}, "reference_pk_km": 470.5,
-     "description": "La estación de Sevilla. A ella llega la alta velocidad de Madrid y de ella salen las líneas convencionales de Cádiz y de Huelva; los trenes de Málaga van por la de Cádiz hasta la bifurcación Utrera. Es una estación pasante: las vías siguen a un lado y a otro."}
+    {
+      "id": "madrid-puerta-de-atocha",
+      "name": "Madrid-Puerta de Atocha",
+      "kind": "estacion",
+      "adif_code": "60000",
+      "position": {
+        "lon": -3.690886,
+        "lat": 40.406442
+      },
+      "reference_pk_km": 0.0,
+      "description": "Estación término de la alta velocidad hacia Andalucía y Cataluña. Los trenes de Levante salen casi todos de Madrid-Chamartín desde 2022 y pasan por un túnel bajo esta estación, sin andén ni parada. Forma un mismo complejo con Madrid-Atocha Cercanías, de donde salen los trenes de la línea convencional por Aranjuez y Alcázar de San Juan y los que cruzan Madrid hasta Chamartín por el túnel de Recoletos. Por esas mismas vías de ancho ibérico pasan los regionales de Ávila que vienen de Príncipe Pío por el Pasillo Verde. Los andenes de alta velocidad quedan aparte.",
+      "details": {
+        "track_groups": {
+          "lav-madrid-sevilla": "estandar",
+          "lav-madrid-barcelona": "estandar",
+          "convencional-madrid-alcazar-cordoba": "iberico",
+          "enlace-atocha-chamartin": "iberico",
+          "enlace-pasillo-verde": "iberico"
+        },
+        "track_groups_source_id": "adif-tramos-v68",
+        "track_groups_checked_on": "2026-12-17",
+        "reversal_pairs": [
+          [
+            "enlace-pasillo-verde:bif-santa-catalina-pasillo-verde:madrid-puerta-de-atocha",
+            "convencional-madrid-alcazar-cordoba:madrid-puerta-de-atocha:bif-planetario"
+          ],
+          [
+            "lav-madrid-sevilla:madrid-puerta-de-atocha:bif-los-gavilanes",
+            "lav-madrid-barcelona:madrid-puerta-de-atocha:bif-vallecas-av"
+          ]
+        ],
+        "reversal_pairs_source_id": "adif-tramos-v68",
+        "reversal_pairs_checked_on": "2026-12-17"
+      }
+    },
+    {
+      "id": "bif-los-gavilanes",
+      "name": "Bifurcación Los Gavilanes",
+      "kind": "bifurcacion",
+      "rank": "secundario",
+      "position": {
+        "lon": -3.6608487,
+        "lat": 40.3043914
+      },
+      "source_id": "osm-068-perales",
+      "reference_pk_km": 13.4,
+      "description": "Punto donde se incorporan a la línea los trenes que vienen de Zaragoza y Barcelona sin pasar por Madrid-Puerta de Atocha."
+    },
+    {
+      "id": "bif-torrejon-de-velasco",
+      "name": "Bifurcación Torrejón de Velasco",
+      "kind": "bifurcacion",
+      "position": {
+        "lon": -3.75006,
+        "lat": 40.19457
+      },
+      "reference_pk_km": 27.4,
+      "description": "Punto donde la línea de alta velocidad a Cuenca y Valencia, por la que van también los trenes de Albacete y Alicante, se separa de la de Andalucía."
+    },
+    {
+      "id": "bif-yeles",
+      "name": "Bifurcación Yeles",
+      "kind": "bifurcacion",
+      "rank": "secundario",
+      "source_id": "adif-tramos-v68",
+      "position": {
+        "lon": -3.7647148,
+        "lat": 40.1465965
+      },
+      "reference_pk_km": 34.397,
+      "description": "Punto donde se incorporan a la línea los trenes que vienen de Cuenca y Valencia sin pasar por Madrid."
+    },
+    {
+      "id": "bif-la-sagra",
+      "name": "Bifurcación La Sagra",
+      "kind": "bifurcacion",
+      "position": {
+        "km": 52.7
+      },
+      "reference_pk_km": 52.7,
+      "description": "Arranque del ramal de alta velocidad a Toledo. Junto a ella está el PAET de La Sagra."
+    },
+    {
+      "id": "urda",
+      "name": "Urda",
+      "kind": "paet",
+      "adif_code": "37107",
+      "position": {
+        "lon": -3.82211,
+        "lat": 39.41902
+      },
+      "reference_pk_km": 119.7,
+      "description": "Puesto de adelantamiento y estacionamiento de trenes (PAET) en el término de Urda (Toledo). No tiene servicio de viajeros: permite que un tren adelante a otro o espere en vía apartada.",
+      "details": {
+        "contexto_2026": "El 28 de octubre de 2026 se produjo en su entorno (km 118,8, término de Los Yébenes) la colisión de un AVE de Renfe con un tren de Iryo detenido, con 69 personas fallecidas según las fuentes citadas. La investigación de la AITAT está abierta.",
+        "fuentes": [
+          {
+            "title": "Adif: Mapa de la red (aviso sobre el accidente de Urda)",
+            "url": "https://www.adif.es/sobre-adif/red-ferroviaria/mapa"
+          },
+          {
+            "title": "Wikipedia: Accidente ferroviario de Urda",
+            "url": "https://es.wikipedia.org/wiki/Accidente_ferroviario_de_Urda"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ciudad-real",
+      "name": "Ciudad Real",
+      "kind": "estacion",
+      "adif_code": "37200",
+      "position": {
+        "lon": -3.913633,
+        "lat": 38.9853
+      },
+      "reference_pk_km": 170.7,
+      "description": "Primera estación con parada comercial al sur de Madrid. Da servicio a Castilla-La Mancha con AVE, AVLO e Intercity. También llega aquí la línea convencional desde Manzanares, que sigue hacia Puertollano, Mérida y Badajoz.",
+      "details": {
+        "track_groups": {
+          "lav-madrid-sevilla": "estandar",
+          "manzanares-ciudad-real": "iberico",
+          "ciudad-real-puertollano-merida": "iberico"
+        },
+        "track_groups_source_id": "adif-tramos-v68",
+        "track_groups_checked_on": "2026-12-18"
+      }
+    },
+    {
+      "id": "puertollano",
+      "name": "Puertollano",
+      "kind": "estacion",
+      "adif_code": "37300",
+      "position": {
+        "lon": -4.111655,
+        "lat": 38.69128
+      },
+      "reference_pk_km": 209.4,
+      "description": "Los trenes de alta velocidad siguen hacia Sierra Morena. En las vías de ancho ibérico paran los regionales que unen Ciudad Real y Mérida.",
+      "details": {
+        "track_groups": {
+          "lav-madrid-sevilla": "estandar",
+          "ciudad-real-puertollano-merida": "iberico"
+        },
+        "track_groups_source_id": "adif-tramos-v68",
+        "track_groups_checked_on": "2026-12-18"
+      }
+    },
+    {
+      "id": "villanueva-de-cordoba",
+      "name": "Villanueva de Córdoba-Los Pedroches",
+      "kind": "estacion",
+      "adif_code": "37704",
+      "position": {
+        "lon": -4.570952,
+        "lat": 38.2554
+      },
+      "reference_pk_km": 285.2,
+      "description": "Estación abierta en 2014 en el valle de Los Pedroches, en pleno tramo de Sierra Morena."
+    },
+    {
+      "id": "adamuz",
+      "name": "Adamuz",
+      "kind": "pb",
+      "position": {
+        "km": 317.8
+      },
+      "reference_pk_km": 317.8,
+      "description": "Puesto de banalización (PB) en el término de Adamuz (Córdoba), en el tramo de túneles de Sierra Morena. Permite pasar los trenes de una vía a la otra.",
+      "details": {
+        "contexto_2026": "El 18 de enero de 2026 un tren de Iryo descarriló en este punto (km 318,8) y fue alcanzado por un Alvia de Renfe; 46 personas fallecieron según las fuentes citadas. El informe de la CIAF de abril de 2026 señala una rotura de carril y la investigación sigue abierta. La circulación se restableció el 17 de febrero de 2026 con limitaciones de velocidad.",
+        "fuentes": [
+          {
+            "title": "Wikipedia: Accidente ferroviario de Adamuz",
+            "url": "https://es.wikipedia.org/wiki/Accidente_ferroviario_de_Adamuz"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cordoba",
+      "name": "Córdoba",
+      "kind": "estacion",
+      "adif_code": "50500",
+      "position": {
+        "lon": -4.789453,
+        "lat": 37.888291
+      },
+      "reference_pk_km": 343.7,
+      "description": "Nudo de la alta velocidad andaluza: aquí paran los trenes a Sevilla, Málaga, Granada, Huelva y Cádiz. También llega la línea convencional desde Madrid por Alcázar de San Juan, Despeñaperros y Linares-Baeza, y sigue la convencional hacia Sevilla. Denominada Córdoba-Julio Anguita desde 2025.",
+      "details": {
+        "track_groups": {
+          "lav-madrid-sevilla": "estandar",
+          "convencional-madrid-alcazar-cordoba": "iberico",
+          "cordoba-sevilla-convencional": "iberico"
+        },
+        "track_groups_source_id": "adif-tramos-v68",
+        "track_groups_checked_on": "2026-12-18"
+      }
+    },
+    {
+      "id": "bif-malaga",
+      "name": "Bifurcación Málaga-Alta Velocidad",
+      "kind": "bifurcacion",
+      "position": {
+        "lon": -4.94165,
+        "lat": 37.8399
+      },
+      "reference_pk_km": 358.0,
+      "description": "Punto donde la línea de alta velocidad de Córdoba a Málaga, por la que van también los trenes a Granada y Almería, se separa de la de Sevilla."
+    },
+    {
+      "id": "majarabique",
+      "name": "Bifurcación de Majarabique",
+      "kind": "bifurcacion",
+      "rank": "secundario",
+      "position": {
+        "lon": -5.9576316,
+        "lat": 37.4590964
+      },
+      "description": "Aquí se separa el acceso al cambiador. Los trenes de ancho variable lo toman para continuar por la vía convencional. La línea de alta velocidad sigue de frente hasta Santa Justa."
+    },
+    {
+      "id": "sevilla-santa-justa",
+      "name": "Sevilla-Santa Justa",
+      "kind": "estacion",
+      "adif_code": "51003",
+      "position": {
+        "lon": -5.974927,
+        "lat": 37.392496
+      },
+      "reference_pk_km": 470.5,
+      "description": "A Santa Justa llegan por separado la alta velocidad de Madrid y las vías de ancho ibérico que continúan hacia Cádiz. Los trenes de Madrid que siguen por la red convencional cambian de ancho en Majarabique, antes de llegar a la estación. Los regionales de Málaga salen por la línea de Cádiz hasta la bifurcación Utrera.",
+      "details": {
+        "track_groups": {
+          "lav-madrid-sevilla": "estandar",
+          "sevilla-cadiz": "iberico",
+          "sevilla-huelva": "iberico"
+        },
+        "track_groups_source_id": "adif-tramos-v68",
+        "track_groups_checked_on": "2026-12-19"
+      }
+    }
   ],
   "attribute_sections": [
-    {"attribute": "proteccion_tren", "from_node": "madrid-puerta-de-atocha", "to_node": "sevilla-santa-justa", "value": "lzb_asfa", "source_id": "adif-declaracion-red-2026-mapas", "checked_on": "2026-11-12", "note": "Mapa 4: símbolos de LZB y de ASFA de alta velocidad a lo largo de toda la línea. El mapa los sitúa por línea, no tramo a tramo."},
-    {"attribute": "bloqueo", "from_node": "madrid-puerta-de-atocha", "to_node": "sevilla-santa-justa", "value": "bca", "source_id": "adif-declaracion-red-2026-mapas", "checked_on": "2026-11-12", "note": "Mapa 4: rótulo BCA de Madrid a Sevilla."},
-    {"attribute": "mando", "from_node": "madrid-puerta-de-atocha", "to_node": "sevilla-santa-justa", "value": "sin_dato_publicado", "source_id": "adif-declaracion-red-2026-mapas", "checked_on": "2026-11-12", "note": "El mapa 4 solo dice «ctc» junto a los bloqueos automáticos; junto al BCA no dice nada del mando, y la Declaración no relaciona puestos de mando con tramos."},
+    {
+      "attribute": "proteccion_tren",
+      "from_node": "madrid-puerta-de-atocha",
+      "to_node": "sevilla-santa-justa",
+      "value": "lzb_asfa",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-11-12",
+      "note": "Mapa 4: símbolos de LZB y de ASFA de alta velocidad a lo largo de toda la línea. El mapa los sitúa por línea, no tramo a tramo."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "madrid-puerta-de-atocha",
+      "to_node": "sevilla-santa-justa",
+      "value": "bca",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-11-12",
+      "note": "Mapa 4: rótulo BCA de Madrid a Sevilla."
+    },
+    {
+      "attribute": "mando",
+      "from_node": "madrid-puerta-de-atocha",
+      "to_node": "sevilla-santa-justa",
+      "value": "sin_dato_publicado",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-11-12",
+      "note": "El mapa 4 solo dice «ctc» junto a los bloqueos automáticos; junto al BCA no dice nada del mando, y la Declaración no relaciona puestos de mando con tramos."
+    },
     {
       "attribute": "tracks",
       "from_node": "madrid-puerta-de-atocha",
@@ -128,131 +332,703 @@
       "note": "Vías principales del recorrido representado, contrastadas en el mapa 3 de la Declaración sobre la Red 2026; las excepciones y los trechos inferiores a la resolución de nodos se documentan en docs/datos.md."
     }
   ],
-  "connections": [
-    {"id": "majarabique-los-naranjos", "node_id": "majarabique", "name": "Enlace de Majarabique", "towards": "la bifurcación Los Naranjos y Huelva", "to_node_id": "bif-los-naranjos", "towards_back": "el cambiador de Majarabique y la alta velocidad a Madrid", "status": "no_cargada", "sketch": [[-5.9604, 37.453815], [-5.9590381, 37.4417188]]}
-  ],
+  "connections": [],
   "stop_mappings": {
-    "60000": {"node": "madrid-puerta-de-atocha"},
-    "37200": {"node": "ciudad-real"},
-    "37300": {"node": "puertollano"},
-    "37704": {"node": "villanueva-de-cordoba"},
-    "50500": {"node": "cordoba"},
-    "51003": {"node": "sevilla-santa-justa"},
-    "92102": {"exits": ["bif-la-sagra"], "via": {"line": "lav-la-sagra-toledo", "node": "bif-la-sagra"}},
-    "17000": {"exits": ["madrid-puerta-de-atocha"]},
-    "18000": {"exits": ["madrid-puerta-de-atocha"]},
-    "04040": {"exits": ["madrid-puerta-de-atocha"], "via": {"line": "lav-madrid-barcelona", "node": "madrid-puerta-de-atocha"}},
-    "04104": {"exits": ["madrid-puerta-de-atocha"], "via": {"line": "lav-madrid-barcelona", "node": "madrid-puerta-de-atocha"}},
-    "71801": {"exits": ["madrid-puerta-de-atocha"], "via": {"line": "lav-madrid-barcelona", "node": "madrid-puerta-de-atocha"}},
-    "54413": {"exits": ["bif-malaga"], "via": {"line": "lav-cordoba-malaga", "node": "bif-malaga"}},
-    "02003": {"exits": ["bif-malaga"], "via": {"line": "lav-cordoba-malaga", "node": "bif-malaga"}},
-    "02030": {"exits": ["bif-malaga"], "via": [{"line": "lav-cordoba-malaga", "node": "bif-malaga"}, {"line": "lav-antequera-granada", "node": "antequera-santa-ana"}]},
-    "02002": {"exits": ["bif-malaga"], "via": {"line": "lav-cordoba-malaga", "node": "bif-malaga"}},
-    "05000": {"exits": ["bif-malaga"], "via": [{"line": "lav-cordoba-malaga", "node": "bif-malaga"}, {"line": "lav-antequera-granada", "node": "antequera-santa-ana"}]},
-    "05012": {"exits": ["bif-malaga"], "via": [{"line": "lav-cordoba-malaga", "node": "bif-malaga"}, {"line": "lav-antequera-granada", "node": "antequera-santa-ana"}]},
-    "56312": {"exits": ["bif-malaga"]},
-    "56310": {"exits": ["bif-malaga"]},
-    "56200": {"exits": ["bif-malaga"]},
-    "55007": {"exits": ["bif-malaga"]},
-    "55020": {"exits": ["bif-malaga"]},
-    "55018": {"exits": ["bif-malaga"]},
-    "43019": {"exits": ["majarabique", "sevilla-santa-justa"], "via": {"line": "sevilla-huelva", "node": "bif-los-naranjos"}},
-    "43011": {"exits": ["majarabique", "sevilla-santa-justa"], "via": {"line": "sevilla-huelva", "node": "bif-los-naranjos"}},
-    "51300": {"exits": ["sevilla-santa-justa"], "via": {"line": "sevilla-cadiz", "node": "sevilla-santa-justa"}},
-    "51400": {"exits": ["sevilla-santa-justa"], "via": {"line": "sevilla-cadiz", "node": "sevilla-santa-justa"}},
-    "51406": {"exits": ["sevilla-santa-justa"], "via": {"line": "sevilla-cadiz", "node": "sevilla-santa-justa"}},
-    "51405": {"exits": ["sevilla-santa-justa"], "via": {"line": "sevilla-cadiz", "node": "sevilla-santa-justa"}}
+    "60000": {
+      "node": "madrid-puerta-de-atocha"
+    },
+    "37200": {
+      "node": "ciudad-real"
+    },
+    "37300": {
+      "node": "puertollano"
+    },
+    "37704": {
+      "node": "villanueva-de-cordoba"
+    },
+    "50500": {
+      "node": "cordoba"
+    },
+    "51003": {
+      "node": "sevilla-santa-justa"
+    },
+    "92102": {
+      "exits": [
+        "bif-la-sagra"
+      ],
+      "via": {
+        "line": "lav-la-sagra-toledo",
+        "node": "bif-la-sagra"
+      }
+    },
+    "17000": {
+      "exits": [
+        "madrid-puerta-de-atocha"
+      ]
+    },
+    "18000": {
+      "exits": [
+        "madrid-puerta-de-atocha"
+      ]
+    },
+    "04040": {
+      "exits": [
+        "madrid-puerta-de-atocha"
+      ],
+      "via": {
+        "line": "lav-madrid-barcelona",
+        "node": "madrid-puerta-de-atocha"
+      }
+    },
+    "04104": {
+      "exits": [
+        "madrid-puerta-de-atocha"
+      ],
+      "via": {
+        "line": "lav-madrid-barcelona",
+        "node": "madrid-puerta-de-atocha"
+      }
+    },
+    "71801": {
+      "exits": [
+        "madrid-puerta-de-atocha"
+      ],
+      "via": {
+        "line": "lav-madrid-barcelona",
+        "node": "madrid-puerta-de-atocha"
+      }
+    },
+    "54413": {
+      "exits": [
+        "bif-malaga"
+      ],
+      "via": {
+        "line": "lav-cordoba-malaga",
+        "node": "bif-malaga"
+      }
+    },
+    "02003": {
+      "exits": [
+        "bif-malaga"
+      ],
+      "via": {
+        "line": "lav-cordoba-malaga",
+        "node": "bif-malaga"
+      }
+    },
+    "02030": {
+      "exits": [
+        "bif-malaga"
+      ],
+      "via": [
+        {
+          "line": "lav-cordoba-malaga",
+          "node": "bif-malaga"
+        },
+        {
+          "line": "lav-antequera-granada",
+          "node": "antequera-santa-ana"
+        }
+      ]
+    },
+    "02002": {
+      "exits": [
+        "bif-malaga"
+      ],
+      "via": {
+        "line": "lav-cordoba-malaga",
+        "node": "bif-malaga"
+      }
+    },
+    "05000": {
+      "exits": [
+        "bif-malaga"
+      ],
+      "via": [
+        {
+          "line": "lav-cordoba-malaga",
+          "node": "bif-malaga"
+        },
+        {
+          "line": "lav-antequera-granada",
+          "node": "antequera-santa-ana"
+        }
+      ]
+    },
+    "05012": {
+      "exits": [
+        "bif-malaga"
+      ],
+      "via": [
+        {
+          "line": "lav-cordoba-malaga",
+          "node": "bif-malaga"
+        },
+        {
+          "line": "lav-antequera-granada",
+          "node": "antequera-santa-ana"
+        }
+      ]
+    },
+    "56312": {
+      "exits": [
+        "bif-malaga"
+      ]
+    },
+    "56310": {
+      "exits": [
+        "bif-malaga"
+      ]
+    },
+    "56200": {
+      "exits": [
+        "bif-malaga"
+      ]
+    },
+    "55007": {
+      "exits": [
+        "bif-malaga"
+      ]
+    },
+    "55020": {
+      "exits": [
+        "bif-malaga"
+      ]
+    },
+    "55018": {
+      "exits": [
+        "bif-malaga"
+      ]
+    },
+    "43019": {
+      "exits": [
+        "majarabique",
+        "sevilla-santa-justa"
+      ],
+      "via": {
+        "line": "sevilla-huelva",
+        "node": "bif-los-naranjos"
+      }
+    },
+    "43011": {
+      "exits": [
+        "majarabique",
+        "sevilla-santa-justa"
+      ],
+      "via": {
+        "line": "sevilla-huelva",
+        "node": "bif-los-naranjos"
+      }
+    },
+    "51300": {
+      "exits": [
+        "sevilla-santa-justa"
+      ],
+      "via": {
+        "line": "sevilla-cadiz",
+        "node": "sevilla-santa-justa"
+      }
+    },
+    "51400": {
+      "exits": [
+        "sevilla-santa-justa"
+      ],
+      "via": {
+        "line": "sevilla-cadiz",
+        "node": "sevilla-santa-justa"
+      }
+    },
+    "51406": {
+      "exits": [
+        "sevilla-santa-justa"
+      ],
+      "via": {
+        "line": "sevilla-cadiz",
+        "node": "sevilla-santa-justa"
+      }
+    },
+    "51405": {
+      "exits": [
+        "sevilla-santa-justa"
+      ],
+      "via": {
+        "line": "sevilla-cadiz",
+        "node": "sevilla-santa-justa"
+      }
+    }
   },
   "corridor_filter": {
     "description": "Se importan los viajes del GTFS que paran en Córdoba y en alguna estación de Madrid: son los que recorren el corredor de la línea 010. Entran además los que van de Sevilla-Santa Justa a Córdoba sin paradas intermedias aunque no lleguen a Madrid (los Avant de Sevilla a Córdoba, a Málaga y a Granada): solo la alta velocidad une las dos estaciones sin parar, porque los Media Distancia de la línea convencional paran en Lora del Río o en Posadas. Los AVE de Barcelona y de Valencia que no paran en Madrid entran por las reglas de route_overrides, y los directos entre Madrid y Málaga, que no paran en Córdoba, por otra. Desde el relevo del 17 de diciembre de 2026 se incorporan los Avant entre Puerta de Atocha, Ciudad Real y Puertollano en ambos sentidos.",
-    "required_stop_ids": ["50500"],
-    "any_of_stop_ids": ["60000", "17000", "18000"],
-    "consecutive_stop_ids": [["51003", "50500"]],
+    "required_stop_ids": [
+      "50500"
+    ],
+    "any_of_stop_ids": [
+      "60000",
+      "17000",
+      "18000"
+    ],
+    "consecutive_stop_ids": [
+      [
+        "51003",
+        "50500"
+      ]
+    ],
     "resumed_services": [
-      {"product": "Avant", "stop_ids": ["60000", "37200", "37300"], "since": "2026-12-17"}
+      {
+        "product": "Avant",
+        "stop_ids": [
+          "60000",
+          "37200",
+          "37300"
+        ],
+        "since": "2026-12-17"
+      }
     ]
   },
   "route_overrides": [
     {
-      "id": "huelva-con-parada-en-santa-justa",
-      "description": "Los Intercity que paran en Santa Justa entre Córdoba y La Palma del Condado pasan por el cambiador de Majarabique. Desde Los Naranjos entran y salen por la vía de ancho ibérico de la línea 400.",
-      "consecutive_stop_ids": ["50500", "51003", "43011"],
+      "id": "cadiz-por-cordoba",
+      "description": "Los trenes de Cádiz que paran en Córdoba y en Santa Justa pasan por el cambiador de Majarabique.",
+      "consecutive_stop_ids": [
+        "50500",
+        "51003",
+        "51300"
+      ],
       "to_stop_id": "51003",
       "stop_mappings": {
-        "51003": {"exits": ["majarabique"], "via": {"line": "sevilla-huelva", "node": "bif-los-naranjos"}}
+        "51003": {
+          "exits": [
+            "majarabique"
+          ],
+          "via": [
+            {
+              "line": "enlace-cambiador-majarabique",
+              "node": "majarabique"
+            },
+            {
+              "line": "cordoba-sevilla-convencional",
+              "node": "aguja-los-naranjos"
+            },
+            {
+              "line": "sevilla-huelva",
+              "node": "bif-los-naranjos"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "huelva-con-parada-en-santa-justa",
+      "description": "Los trenes de Huelva que paran en Santa Justa entran por Los Naranjos y vuelven sobre sus pasos hasta la bifurcación de la línea de Huelva.",
+      "consecutive_stop_ids": [
+        "50500",
+        "51003",
+        "43011"
+      ],
+      "to_stop_id": "51003",
+      "stop_mappings": {
+        "51003": {
+          "exits": [
+            "majarabique"
+          ],
+          "via": [
+            {
+              "line": "enlace-cambiador-majarabique",
+              "node": "majarabique"
+            },
+            {
+              "line": "cordoba-sevilla-convencional",
+              "node": "aguja-los-naranjos"
+            },
+            {
+              "line": "sevilla-huelva",
+              "node": "bif-los-naranjos"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "huelva-sin-parada-en-sevilla",
+      "description": "Entre Córdoba y La Palma del Condado no figura Santa Justa. Desde San Jerónimo hacia Huelva el recorrido es común a los dos accesos. No se asigna el ramal sin confirmar.",
+      "consecutive_stop_ids": [
+        "50500",
+        "43011"
+      ],
+      "train_numbers": [
+        "02285",
+        "02384",
+        "02365"
+      ],
+      "stop_mappings": {
+        "43011": {
+          "exits": [
+            "majarabique"
+          ],
+          "via": {
+            "line": "sevilla-huelva",
+            "node": "bif-san-jeronimo"
+          },
+          "unconfirmed_access": true
+        }
+      },
+      "to_stop_id": "43011"
+    },
+    {
+      "id": "cadiz-via-sevilla",
+      "description": "Trenes entre Madrid y Cádiz que paran en Sevilla y no en Córdoba.",
+      "consecutive_stop_ids": [
+        "60000",
+        "51003",
+        "51300"
+      ],
+      "to_stop_id": "51003",
+      "stop_mappings": {
+        "51003": {
+          "exits": [
+            "majarabique"
+          ],
+          "via": [
+            {
+              "line": "enlace-cambiador-majarabique",
+              "node": "majarabique"
+            },
+            {
+              "line": "cordoba-sevilla-convencional",
+              "node": "aguja-los-naranjos"
+            },
+            {
+              "line": "sevilla-huelva",
+              "node": "bif-los-naranjos"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "madrid-jerez-sin-paradas",
+      "description": "Los trenes directos entre Madrid y Jerez pasan por Sevilla-Santa Justa sin detenerse.",
+      "consecutive_stop_ids": [
+        "60000",
+        "51300"
+      ],
+      "to_stop_id": "51300",
+      "stop_mappings": {
+        "51300": {
+          "exits": [
+            "majarabique"
+          ],
+          "via": [
+            {
+              "line": "enlace-cambiador-majarabique",
+              "node": "majarabique"
+            },
+            {
+              "line": "cordoba-sevilla-convencional",
+              "node": "aguja-los-naranjos"
+            },
+            {
+              "line": "sevilla-huelva",
+              "node": "bif-los-naranjos"
+            },
+            {
+              "line": "sevilla-cadiz",
+              "node": "sevilla-santa-justa"
+            }
+          ]
+        }
       }
     },
     {
       "id": "cuenca-atocha-toledo",
       "description": "El Avant de Albacete a Toledo entra en Atocha desde Cuenca y cambia de sentido. Pasa dos veces entre Torrejón y Atocha y sigue por La Sagra. Al regreso hace lo mismo en sentido contrario.",
-      "consecutive_stop_ids": ["03208", "60000", "92102"],
+      "consecutive_stop_ids": [
+        "03208",
+        "60000",
+        "92102"
+      ],
       "from_stop_id": "03208",
       "to_stop_id": "92102",
-      "stop_mappings": {"03208": {"exits": ["bif-torrejon-de-velasco"], "via": {"line": "lav-madrid-valencia", "node": "bif-torrejon-de-velasco"}}}
+      "stop_mappings": {
+        "03208": {
+          "exits": [
+            "bif-torrejon-de-velasco"
+          ],
+          "via": {
+            "line": "lav-madrid-valencia",
+            "node": "bif-torrejon-de-velasco"
+          }
+        }
+      }
     },
     {
       "id": "atocha-cuenca",
       "description": "Con parada en Atocha y en Cuenca, se comparte la línea de Sevilla hasta Torrejón de Velasco y allí se toma la 040. Desde Chamartín se llega por las otras vías.",
-      "consecutive_stop_ids": ["60000", "03208"],
+      "consecutive_stop_ids": [
+        "60000",
+        "03208"
+      ],
       "from_stop_id": "60000",
       "to_stop_id": "03208",
-      "stop_mappings": {"03208": {"exits": ["bif-torrejon-de-velasco"], "via": {"line": "lav-madrid-valencia", "node": "bif-torrejon-de-velasco"}}}
+      "stop_mappings": {
+        "03208": {
+          "exits": [
+            "bif-torrejon-de-velasco"
+          ],
+          "via": {
+            "line": "lav-madrid-valencia",
+            "node": "bif-torrejon-de-velasco"
+          }
+        }
+      }
     },
     {
       "id": "atocha-murcia",
       "description": "Los AVE sin parada entre Puerta de Atocha y Murcia del Carmen toman la 040 en Torrejón de Velasco, por las bifurcaciones de Albacete y de Murcia.",
-      "consecutive_stop_ids": ["60000", "61200"],
+      "consecutive_stop_ids": [
+        "60000",
+        "61200"
+      ],
       "from_stop_id": "60000",
       "to_stop_id": "61200",
-      "stop_mappings": {"61200": {"exits": ["bif-torrejon-de-velasco"], "via": [{"line": "lav-madrid-valencia", "node": "bif-torrejon-de-velasco"}, {"line": "lav-albacete-alicante", "node": "bif-albacete"}, {"line": "lav-monforte-murcia", "node": "bif-murcia"}]}}
+      "stop_mappings": {
+        "61200": {
+          "exits": [
+            "bif-torrejon-de-velasco"
+          ],
+          "via": [
+            {
+              "line": "lav-madrid-valencia",
+              "node": "bif-torrejon-de-velasco"
+            },
+            {
+              "line": "lav-albacete-alicante",
+              "node": "bif-albacete"
+            },
+            {
+              "line": "lav-monforte-murcia",
+              "node": "bif-murcia"
+            }
+          ]
+        }
+      }
     },
     {
       "id": "madrid-toledo",
       "description": "Avant entre Madrid-Puerta de Atocha y Toledo: no paran en ninguna otra estación de la línea, así que no pasan el filtro de corredor, pero la recorren de Madrid a la bifurcación La Sagra y siguen por el ramal de Toledo. El Avant a Albacete se resuelve en la regla de Cuenca y Toledo.",
-      "consecutive_stop_ids": ["60000", "92102"],
+      "consecutive_stop_ids": [
+        "60000",
+        "92102"
+      ],
       "from_stop_id": "60000"
     },
     {
       "id": "madrid-malaga-sin-paradas",
       "description": "Trenes directos entre Madrid-Puerta de Atocha y Málaga, de Renfe y de Ouigo: no paran en Córdoba, así que no pasan el filtro de corredor, pero recorren la línea de Madrid a la bifurcación de Málaga y siguen por la de Córdoba a Málaga.",
-      "consecutive_stop_ids": ["60000", "54413"],
+      "consecutive_stop_ids": [
+        "60000",
+        "54413"
+      ],
       "from_stop_id": "60000"
     },
     {
       "id": "madrid-sevilla-sin-paradas",
-      "description": "Trenes directos entre Madrid-Puerta de Atocha y Sevilla-Santa Justa: los AVE sin paradas intermedias y los Alvia e Intercity de Madrid a Cádiz que no paran en Córdoba. No pasan el filtro de corredor, que exige Córdoba, pero recorren la línea entera; los de Cádiz siguen por la línea Sevilla – Cádiz.",
-      "consecutive_stop_ids": ["60000", "51003"],
-      "from_stop_id": "60000"
-    },
-    {
-      "id": "madrid-jerez-sin-paradas",
-      "description": "Alvia e Intercity de Madrid a Cádiz que no paran ni en Córdoba ni en Sevilla-Santa Justa: recorren la línea entera y siguen sin parar por la línea Sevilla – Cádiz hasta Jerez de la Frontera.",
-      "consecutive_stop_ids": ["60000", "51300"],
+      "description": "Trenes sin parada intermedia entre Madrid-Puerta de Atocha y Sevilla-Santa Justa. Los servicios a Cádiz que pasan por el cambiador tienen su propia regla.",
+      "consecutive_stop_ids": [
+        "60000",
+        "51003"
+      ],
       "from_stop_id": "60000"
     },
     {
       "id": "atocha-cercanias-ciudad-real-por-manzanares",
       "description": "Intercity y Alvia Madrid-Atocha Cercanías – Andalucía con horarios válidos del 8 al 15 de noviembre de 2026, los publicados por Renfe tras la interrupción de la alta velocidad en Urda. Con parada en Ciudad Real: entre Madrid y Ciudad Real van por la línea convencional hasta Manzanares y por la línea Manzanares – Ciudad Real; por esta línea se resuelven desde Ciudad Real.",
-      "consecutive_stop_ids": ["18000", "37200", "50500"],
+      "consecutive_stop_ids": [
+        "18000",
+        "37200",
+        "50500"
+      ],
       "from_stop_id": "37200"
     },
     {
       "id": "barcelona-cordoba-sin-parar-en-madrid",
       "description": "AVE entre Barcelona y Andalucía que no paran en Madrid: llegan de Zaragoza por la conexión de Perales y se incorporan a esta línea en la bifurcación Los Gavilanes, así que para estos viajes las paradas de la línea de Barcelona son salidas por esa bifurcación. Los que paran primero en Córdoba.",
-      "consecutive_stop_ids": ["04040", "50500"],
-      "stop_mappings": {"04040": {"exits": ["bif-los-gavilanes"], "via": [{"line": "enlace-perales-del-rio", "node": "bif-los-gavilanes"}, {"line": "lav-madrid-barcelona", "node": "bif-vallecas-av"}]}, "78400": {"exits": ["bif-los-gavilanes"], "via": [{"line": "enlace-perales-del-rio", "node": "bif-los-gavilanes"}, {"line": "lav-madrid-barcelona", "node": "bif-vallecas-av"}]}, "04104": {"exits": ["bif-los-gavilanes"], "via": [{"line": "enlace-perales-del-rio", "node": "bif-los-gavilanes"}, {"line": "lav-madrid-barcelona", "node": "bif-vallecas-av"}]}, "71801": {"exits": ["bif-los-gavilanes"], "via": [{"line": "enlace-perales-del-rio", "node": "bif-los-gavilanes"}, {"line": "lav-madrid-barcelona", "node": "bif-vallecas-av"}]}}
+      "consecutive_stop_ids": [
+        "04040",
+        "50500"
+      ],
+      "stop_mappings": {
+        "04040": {
+          "exits": [
+            "bif-los-gavilanes"
+          ],
+          "via": [
+            {
+              "line": "enlace-perales-del-rio",
+              "node": "bif-los-gavilanes"
+            },
+            {
+              "line": "lav-madrid-barcelona",
+              "node": "bif-vallecas-av"
+            }
+          ]
+        },
+        "78400": {
+          "exits": [
+            "bif-los-gavilanes"
+          ],
+          "via": [
+            {
+              "line": "enlace-perales-del-rio",
+              "node": "bif-los-gavilanes"
+            },
+            {
+              "line": "lav-madrid-barcelona",
+              "node": "bif-vallecas-av"
+            }
+          ]
+        },
+        "04104": {
+          "exits": [
+            "bif-los-gavilanes"
+          ],
+          "via": [
+            {
+              "line": "enlace-perales-del-rio",
+              "node": "bif-los-gavilanes"
+            },
+            {
+              "line": "lav-madrid-barcelona",
+              "node": "bif-vallecas-av"
+            }
+          ]
+        },
+        "71801": {
+          "exits": [
+            "bif-los-gavilanes"
+          ],
+          "via": [
+            {
+              "line": "enlace-perales-del-rio",
+              "node": "bif-los-gavilanes"
+            },
+            {
+              "line": "lav-madrid-barcelona",
+              "node": "bif-vallecas-av"
+            }
+          ]
+        }
+      }
     },
     {
       "id": "barcelona-ciudad-real-sin-parar-en-madrid",
       "description": "Los mismos AVE entre Barcelona y Andalucía, cuando su primera parada en esta línea es Ciudad Real.",
-      "consecutive_stop_ids": ["04040", "37200"],
-      "stop_mappings": {"04040": {"exits": ["bif-los-gavilanes"], "via": [{"line": "enlace-perales-del-rio", "node": "bif-los-gavilanes"}, {"line": "lav-madrid-barcelona", "node": "bif-vallecas-av"}]}, "78400": {"exits": ["bif-los-gavilanes"], "via": [{"line": "enlace-perales-del-rio", "node": "bif-los-gavilanes"}, {"line": "lav-madrid-barcelona", "node": "bif-vallecas-av"}]}, "04104": {"exits": ["bif-los-gavilanes"], "via": [{"line": "enlace-perales-del-rio", "node": "bif-los-gavilanes"}, {"line": "lav-madrid-barcelona", "node": "bif-vallecas-av"}]}, "71801": {"exits": ["bif-los-gavilanes"], "via": [{"line": "enlace-perales-del-rio", "node": "bif-los-gavilanes"}, {"line": "lav-madrid-barcelona", "node": "bif-vallecas-av"}]}}
+      "consecutive_stop_ids": [
+        "04040",
+        "37200"
+      ],
+      "stop_mappings": {
+        "04040": {
+          "exits": [
+            "bif-los-gavilanes"
+          ],
+          "via": [
+            {
+              "line": "enlace-perales-del-rio",
+              "node": "bif-los-gavilanes"
+            },
+            {
+              "line": "lav-madrid-barcelona",
+              "node": "bif-vallecas-av"
+            }
+          ]
+        },
+        "78400": {
+          "exits": [
+            "bif-los-gavilanes"
+          ],
+          "via": [
+            {
+              "line": "enlace-perales-del-rio",
+              "node": "bif-los-gavilanes"
+            },
+            {
+              "line": "lav-madrid-barcelona",
+              "node": "bif-vallecas-av"
+            }
+          ]
+        },
+        "04104": {
+          "exits": [
+            "bif-los-gavilanes"
+          ],
+          "via": [
+            {
+              "line": "enlace-perales-del-rio",
+              "node": "bif-los-gavilanes"
+            },
+            {
+              "line": "lav-madrid-barcelona",
+              "node": "bif-vallecas-av"
+            }
+          ]
+        },
+        "71801": {
+          "exits": [
+            "bif-los-gavilanes"
+          ],
+          "via": [
+            {
+              "line": "enlace-perales-del-rio",
+              "node": "bif-los-gavilanes"
+            },
+            {
+              "line": "lav-madrid-barcelona",
+              "node": "bif-vallecas-av"
+            }
+          ]
+        }
+      }
     },
     {
       "id": "valencia-ciudad-real-sin-parar-en-madrid",
       "description": "AVE entre Valencia y Sevilla por Cuenca: no pasan por Madrid y se incorporan a esta línea en la bifurcación Yeles, así que para estos viajes Cuenca y Valencia son salidas por esa bifurcación.",
-      "consecutive_stop_ids": ["03208", "37200"],
-      "stop_mappings": {"03208": {"exits": ["bif-yeles"], "via": [{"line": "enlace-blancales-yeles", "node": "bif-yeles"}, {"line": "lav-madrid-valencia", "node": "bif-blancales"}]}, "03216": {"exits": ["bif-yeles"], "via": [{"line": "enlace-blancales-yeles", "node": "bif-yeles"}, {"line": "lav-madrid-valencia", "node": "bif-blancales"}]}}
+      "consecutive_stop_ids": [
+        "03208",
+        "37200"
+      ],
+      "stop_mappings": {
+        "03208": {
+          "exits": [
+            "bif-yeles"
+          ],
+          "via": [
+            {
+              "line": "enlace-blancales-yeles",
+              "node": "bif-yeles"
+            },
+            {
+              "line": "lav-madrid-valencia",
+              "node": "bif-blancales"
+            }
+          ]
+        },
+        "03216": {
+          "exits": [
+            "bif-yeles"
+          ],
+          "via": [
+            {
+              "line": "enlace-blancales-yeles",
+              "node": "bif-yeles"
+            },
+            {
+              "line": "lav-madrid-valencia",
+              "node": "bif-blancales"
+            }
+          ]
+        }
+      }
     }
   ]
 }

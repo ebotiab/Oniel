@@ -23,6 +23,7 @@ MADRID, CORDOBA, LORA, LOS_ROSALES, GIBRALEON = "60000", "50500", "50600", "5070
 NODES = [
     "sevilla-santa-justa",
     "bif-los-naranjos",
+    "bif-san-jeronimo",
     "bif-cartuja",
     "benacazon",
     "carrion-de-los-cespedes",
@@ -60,8 +61,12 @@ def _passes(trip: GtfsTrip, feed: GtfsFeed, net: BuiltNetwork) -> list[SegmentPa
     )
     assert all(c.node_id or c.exit_node_ids for c in calls), trip.train_number
     segments = [LineSegment(s.id, s.km_from, s.km_to) for s in net.segments]
-    passes, resolution = resolve_passes(calls, own.nodes, segments)
-    assert resolution == "completa", trip.train_number
+    parcial = route.override.unresolved_between_nodes if route else None
+    passes, resolution = resolve_passes(
+        calls, own.nodes, segments, unresolved_between_nodes=parcial
+    )
+    pendiente = route is not None and route.override.id == "huelva-sin-parada-en-sevilla"
+    assert resolution == ("parcial" if pendiente else "completa"), trip.train_number
     return passes
 
 
@@ -88,7 +93,7 @@ def test_the_geometry_is_one_relation_from_santa_justa_to_huelva(line: BuiltNetw
 def test_nodes_and_main_stations(line: BuiltNetwork) -> None:
     assert [n.spec.id for n in line.nodes] == NODES
     junctions = {n.spec.id for n in line.nodes if n.spec.kind == "bifurcacion"}
-    assert junctions == {"bif-los-naranjos", "bif-cartuja", "aguja-huelva"}
+    assert junctions == {"bif-los-naranjos", "bif-san-jeronimo", "bif-cartuja", "aguja-huelva"}
     principal = {n.spec.id for n in line.nodes if n.spec.rank == "principal"}
     assert principal == {
         "sevilla-santa-justa",
@@ -104,17 +109,19 @@ def test_nodes_and_main_stations(line: BuiltNetwork) -> None:
 
 
 def test_santa_justa_is_the_high_speed_node() -> None:
-    """Santa Justa la define la alta velocidad de Madrid: esta línea la incorpora sin moverla. La
-    alta velocidad ya no sale a trazos hacia Huelva desde Santa Justa; desde el cambiador de
-    Majarabique sale el enlace, que no está cargado, hasta la bifurcación Los Naranjos."""
+    """Santa Justa la define la alta velocidad de Madrid: esta línea la incorpora sin moverla. El
+    acceso a Los Naranjos por el cambiador ya figura en la red. Queda a trazos el
+    ramal distinto hacia San Jerónimo."""
     lav = load_network_spec(SPEC)
     ours = load_network_spec(SEVILLA_HUELVA_SPEC)
     assert {n.id for n in ours.nodes if n.shared} == {"sevilla-santa-justa"}
     theirs = next(n for n in lav.nodes if n.id == "sevilla-santa-justa")
     mine = next(n for n in ours.nodes if n.id == "sevilla-santa-justa")
     assert mine.position == theirs.position
-    assert [(c.id, c.node_id) for c in lav.connections] == [
-        ("majarabique-los-naranjos", "majarabique")
+    assert not lav.connections
+    enlace = load_network_spec(DATA_DIR / "curated" / "enlace-cambiador-majarabique.json")
+    assert [(c.id, c.node_id, c.to_node_id) for c in enlace.connections] == [
+        ("majarabique-san-jeronimo", "bif-san-jeronimo-cambiador", "bif-san-jeronimo")
     ]
 
 
@@ -126,7 +133,7 @@ def test_kilometre_points_start_after_the_junction(line: BuiltNetwork) -> None:
     assert [(r.node, r.pk_km) for r in line.spec.line.pk_restarts] == [("bif-los-naranjos", -2.2)]
     origin = line.node("bif-los-naranjos").km
     with_pk = [n for n in line.nodes if n.spec.reference_pk_km is not None]
-    assert [n.spec.id for n in with_pk] == [n for n in NODES[2:] if n != "aguja-huelva"]
+    assert [n.spec.id for n in with_pk] == [n for n in NODES[3:] if n != "aguja-huelva"]
     for node in with_pk[1:]:
         assert node.km - origin - 2.2 == pytest.approx(node.spec.reference_pk_km, abs=0.25)
     cartuja = line.node("bif-cartuja")
@@ -135,9 +142,9 @@ def test_kilometre_points_start_after_the_junction(line: BuiltNetwork) -> None:
 
 def test_double_track_to_cartuja_and_speeds_from_the_map(line: BuiltNetwork) -> None:
     assert [s.id.removeprefix(f"{LINE}:") for s in line.segments] == ALL_SEGMENTS
-    assert [s.tracks for s in line.segments] == [2, 2] + [1] * 10
+    assert [s.tracks for s in line.segments] == [2, 2, 2] + [1] * 10
     assert line.spec.line.gauge_mm == 1668 and line.spec.line.electrification == "3 kV CC"
-    assert [s.max_speed_kmh for s in line.segments] == [155] + [140] * 9 + [90, 90]
+    assert [s.max_speed_kmh for s in line.segments] == [155] + [140] * 10 + [90, 90]
 
 
 def test_signalling_as_the_map_draws_it(line: BuiltNetwork) -> None:
@@ -145,7 +152,7 @@ def test_signalling_as_the_map_draws_it(line: BuiltNetwork) -> None:
     Aznalcázar, que no es un nodo y se lleva a Benacazón; de liberación automática hasta
     Huelva-Mercancías, y otra vez de vía única hasta Huelva."""
     blocks = [s.attributes["bloqueo"].value for s in line.segments]
-    assert blocks == ["bab", "bab", "bau"] + ["blau"] * 7 + ["bau", "bau"]
+    assert blocks == ["bab", "bab", "bab", "bau"] + ["blau"] * 7 + ["bau", "bau"]
     for segment in line.segments:
         assert segment.attributes["proteccion_tren"].value == "asfa"
         assert segment.attributes["mando"].value == "ctc"
@@ -173,20 +180,25 @@ def test_sources_and_operators_are_registered(spec: NetworkSpec) -> None:
 def test_the_filter_and_the_rules_take_the_trains(
     feed: GtfsFeed, ouigo_feed: GtfsFeed, spec: NetworkSpec
 ) -> None:
-    """Entran 212 viajes de Renfe y ninguno de Ouigo. 28 paran en dos estaciones de la línea: los
+    """Entran 237 viajes de Renfe y ninguno de Ouigo. 28 paran en dos estaciones de la línea: los
     regionales de Sevilla a Huelva y los Alvia e Intercity de Madrid. Los demás entran por las
     reglas de recorrido: los regionales que van de Santa Justa a Lora del Río, a Los Rosales o a
-    Zafra, y los de Huelva a Gibraleón."""
+    Zafra, los de Huelva a Gibraleón y los de Cádiz por el cambiador."""
     trips = select_trips_for_spec(feed, spec)
-    assert len(trips) == 212
+    assert len(trips) == 237
     assert Counter(t.product for t in trips) == {
         "Media Distancia": 172,
         "Regional Exprés": 24,
-        "Alvia": 12,
+        "Alvia": 37,
         "Intercity": 4,
     }
     rules = Counter(r.override.id for t in trips if (r := route_for_trip(spec, t)))
     assert rules == {
+        "cadiz-por-cordoba": 12,
+        "cadiz-via-sevilla": 8,
+        "cadiz-sin-paradas": 5,
+        "huelva-via-sevilla": 4,
+        "huelva-sin-parada-en-sevilla": 12,
         "regionales-por-lora-del-rio": 113,
         "regionales-por-los-rosales": 41,
         "regionales-de-zafra-por-los-rosales": 17,
@@ -197,7 +209,7 @@ def test_the_filter_and_the_rules_take_the_trains(
 
 def test_each_family_counts_where_it_runs(feed: GtfsFeed, line: BuiltNetwork) -> None:
     """Los regionales de Sevilla a Huelva y los Intercity que paran en Santa Justa recorren la
-    línea entera. Los Alvia que no paran en Sevilla entran por la bifurcación Los Naranjos. Los
+    línea entera. Los Alvia sin parada se cuentan desde la bifurcación San Jerónimo. Los
     regionales de Córdoba, Jaén y Extremadura solo pasan de Santa Justa a la bifurcación, y los
     de Zafra y Jabugo, de Huelva-Mercancías a Huelva."""
     trips = select_trips_for_spec(feed, line.spec)
@@ -210,8 +222,11 @@ def test_each_family_counts_where_it_runs(feed: GtfsFeed, line: BuiltNetwork) ->
             seen["entera"] += 1
         elif LA_PALMA in stops:
             assert MADRID in stops and SANTA_JUSTA not in stops
-            assert passes == ALL_SEGMENTS[1:], trip.train_number
-            seen["por Los Naranjos"] += 1
+            assert passes == ALL_SEGMENTS[2:], trip.train_number
+            seen["desde San Jerónimo"] += 1
+        elif "51300" in stops and MADRID in stops:
+            assert passes == ["sevilla-santa-justa:bif-los-naranjos"], trip.train_number
+            seen["por el cambiador hacia Cádiz"] += 1
         elif GIBRALEON in stops:
             assert passes == ["aguja-huelva:huelva"], trip.train_number
             seen["Zafra y Jabugo"] += 1
@@ -221,7 +236,8 @@ def test_each_family_counts_where_it_runs(feed: GtfsFeed, line: BuiltNetwork) ->
             seen["hacia Córdoba"] += 1
     assert seen == {
         "entera": 16,
-        "por Los Naranjos": 12,
+        "desde San Jerónimo": 12,
+        "por el cambiador hacia Cádiz": 25,
         "Zafra y Jabugo": 13,
         "hacia Córdoba": 171,
     }

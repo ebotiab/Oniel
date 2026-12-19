@@ -125,6 +125,9 @@ class StopMapping(BaseModel):
     #: Una parada exterior puede alcanzarse por dos ramas. Cada cadena empieza
     #: en su propia salida y termina en la misma parada de la otra línea.
     via_by_exit: dict[str, list[ViaLine]] = Field(default_factory=dict)
+    #: Se conocen los dos extremos del enlace, pero no el itinerario entre ellos.
+    #: La distancia en línea recta solo sirve para estimar la hora en los tramos conocidos.
+    unconfirmed_access: bool = False
     #: Solo con ``exits`` y sin ``via``: kilómetros de vía desde la salida hasta la parada, cuando
     #: una fuente los da y el camino no está cargado (de la bifurcación de Albacete a Elche AV,
     #: por los puntos kilométricos de la línea). El reparto del tiempo los usa en vez de la línea
@@ -147,6 +150,12 @@ class StopMapping(BaseModel):
     def _one_of(self) -> StopMapping:
         if (self.node is None) == (not self.exits):
             raise ValueError("una parada se asigna a un nodo o a una lista de salidas")
+        if self.unconfirmed_access and (
+            len(self.exits) != 1 or not self.via or self.via[0].node == self.exits[0]
+        ):
+            raise ValueError(
+                "un acceso sin confirmar exige una salida y otra entrada distinta en «via»"
+            )
         if self.via and self.node is not None:
             raise ValueError("«via» solo tiene sentido en una parada que es salida de la línea")
         if self.track_km is not None and (self.node is not None or self.via):

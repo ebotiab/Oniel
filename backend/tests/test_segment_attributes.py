@@ -245,7 +245,7 @@ def test_validate_reports_coverage_and_unregistered_sources(tmp_path: Path) -> N
             "caceres-valencia-de-alcantara": 4,
             "merida-zafra-los-rosales": 17,
             "zafra-huelva": 12,
-            "cordoba-sevilla-convencional": 11,
+            "cordoba-sevilla-convencional": 12,
             "ciudad-real-puertollano-merida": 22,
             "utrera-osuna-bobadilla": 15,
             "bobadilla-el-chorro-malaga": 6,
@@ -260,6 +260,7 @@ def test_validate_reports_coverage_and_unregistered_sources(tmp_path: Path) -> N
             "bobadilla-ronda-algeciras": 15,
             "antequera-av-las-maravillas": 6,
             "enlace-cambiador-antequera": 2,
+            "enlace-cambiador-majarabique": 3,
             "moreda-guadix-almeria": 9,
             "enlace-moreda": 1,
             "murcia-cartagena": 4,
@@ -319,7 +320,7 @@ def test_validate_reports_coverage_and_unregistered_sources(tmp_path: Path) -> N
             "caceres-valencia-de-alcantara": 4,
             "merida-zafra-los-rosales": 17,
             "zafra-huelva": 12,
-            "cordoba-sevilla-convencional": 11,
+            "cordoba-sevilla-convencional": 12,
             "ciudad-real-puertollano-merida": 22,
             "utrera-osuna-bobadilla": 15,
             "bobadilla-el-chorro-malaga": 6,
@@ -334,6 +335,7 @@ def test_validate_reports_coverage_and_unregistered_sources(tmp_path: Path) -> N
             "bobadilla-ronda-algeciras": 15,
             "antequera-av-las-maravillas": 6,
             "enlace-cambiador-antequera": 2,
+            "enlace-cambiador-majarabique": 3,
             "moreda-guadix-almeria": 9,
             "enlace-moreda": 1,
             "murcia-cartagena": 4,
@@ -424,9 +426,9 @@ def test_validate_reports_coverage_and_unregistered_sources(tmp_path: Path) -> N
             "canfranc-huesca": 17,
             "zaragoza-teruel-sagunt": 40,
             # mapa 3, incluidas las dos entradas en Huelva-Mercancías
-            "sevilla-huelva": 12,
+            "sevilla-huelva": 13,
             "zafra-huelva": 12,
-            "cordoba-sevilla-convencional": 11,
+            "cordoba-sevilla-convencional": 12,
             "ciudad-real-puertollano-merida": 22,
             "utrera-osuna-bobadilla": 11,
             # El límite de 155 km/h del tramo común se declara en la línea de Osuna.
@@ -764,6 +766,10 @@ def test_every_segment_of_every_loaded_line_has_its_signalling_with_source_and_d
                         value.value
                         == {PROTECCION_TREN: "asfa", BLOQUEO: "bau", MANDO: "ctc"}[attribute]
                     )
+                    continue
+                if net.spec.line.id == "enlace-cambiador-majarabique":
+                    assert value.checked_on == dt.date(2026, 12, 19)
+                    assert (value.value, value.source_id) == ("sin_dato_publicado", DR)
                     continue
                 if net.spec.line.id == "enlace-cambiador-antequera":
                     assert value.checked_on == dt.date(2026, 12, 18)
