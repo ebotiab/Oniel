@@ -159,6 +159,10 @@ class Settings(BaseSettings):
         "rampa-pajares",
         "variante-olloniego",
         "villallana-ujo",
+        "la-isla-san-nicolas",
+        "enlace-bif-la-isla",
+        "enlace-montijo-este",
+        "enlace-montijo-oeste",
         "bobadilla-el-chorro-malaga",
     ]
 

@@ -379,7 +379,14 @@ async def import_gtfs(
                     None if route and route.override.observations is not None else far_node
                 )
                 passes, resolution = resolve_passes(
-                    line_calls, nodes, segments, bypasses, reason_node
+                    line_calls,
+                    nodes,
+                    segments,
+                    bypasses,
+                    reason_node,
+                    unresolved_between_nodes=route.override.unresolved_between_nodes
+                    if route
+                    else None,
                 )
                 resolutions[resolution] += 1
                 kinds.update(p.kind for p in passes if p.segment_id in own_ids)

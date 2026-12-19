@@ -101,7 +101,8 @@ test('los Avant de refuerzo del 16 de diciembre pasan por Almagro sin llegar en 
     // Los rodeos pasan por Cuenca, Granada y el Pasillo Verde.
     await expect(alternativa).toContainText('689,5 km')
     await expect(alternativa).toContainText('764,7 km')
-    await expect(alternativa.locator('p.texto:not(.suave)')).toHaveCount(10)
+    await expect(alternativa.locator('p.texto:not(.suave)')).toHaveCount(11)
+    await expect(alternativa).toContainText('924,1 km')
     await expect(alternativa).toContainText('873,9 km')
     await expect(alternativa).toContainText('874,6 km')
     await expect(alternativa).toContainText('891,5 km')
@@ -119,7 +120,9 @@ test('los Avant de refuerzo del 16 de diciembre pasan por Almagro sin llegar en 
     await expect(desvio).toContainText(/encadena 2 líneas: línea convencional Madrid – Alcázar de San Juan – Córdoba hasta Manzanares y línea convencional Manzanares – Ciudad Real hasta Ciudad Real/)
     await expect(desvio).toContainText(/260,5 km frente a 170,8 km por la línea cerrada, con 64,4 km de vía única/)
     // la convencional entera, de Madrid a Córdoba, sigue apareciendo como antes
-    await expect(alternativa.locator('p.texto:not(.suave)')).toHaveCount(6)
+    await expect(alternativa.locator('p.texto:not(.suave)')).toHaveCount(8)
+    await expect(alternativa).toContainText('688,3 km')
+    await expect(alternativa).toContainText('817,1 km')
     await expect(alternativa).toContainText('440,7 km')
     // En Ciudad Real la vía de Manzanares no desemboca en la de alta velocidad.
     await expect(alternativa).not.toContainText('478,3 km')

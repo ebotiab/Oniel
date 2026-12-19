@@ -1,0 +1,366 @@
+{
+  "line": {
+    "id": "la-isla-san-nicolas",
+    "name": "Línea de La Isla a San Nicolás por Montijo y Guadiana",
+    "short_name": "520",
+    "sort_order": 135,
+    "zone": "extremadura",
+    "mode": "ferrocarril",
+    "infrastructure_manager": "adif",
+    "gauge_mm": 1668,
+    "tracks": 1,
+    "status": "disponible",
+    "description": "Los regionales que paran en Garrovilla-Las Vegas y Guadiana recorren esta parte de la línea de Ciudad Real a Badajoz. Corre junto a la línea nueva de Extremadura desde La Isla hasta San Nicolás. Desde allí los trenes de las dos líneas comparten la vía de entrada a Badajoz.\n\nSolo hay catenaria en el tramo central, donde están la estación de Montijo y el apeadero de Montijo-El Molino. Un enlace a cada lado permite que un tren eléctrico salga de la línea nueva, pare en Montijo y vuelva a ella. Los regionales entre Sevilla y Badajoz paran también en El Molino y utilizan la vía nueva por el lado de Guadiana.",
+    "geometry_source": {
+      "source_id": "osm-520-la-isla-san-nicolas",
+      "parts": [
+        {
+          "source_id": "osm-520-la-isla-san-nicolas",
+          "file": "raw/osm/relation_6759901_la_isla_san_nicolas_2026-12-19.json",
+          "relation_id": 6759901,
+          "from": [
+            -6.4595988,
+            38.916212
+          ],
+          "to": [
+            -6.8260811,
+            38.9347687
+          ]
+        }
+      ]
+    },
+    "max_speed_kmh": 200
+  },
+  "nodes": [
+    {
+      "id": "bif-la-isla",
+      "name": "Bifurcación La Isla",
+      "kind": "bifurcacion",
+      "rank": "secundario",
+      "position": {
+        "lon": -6.4595988,
+        "lat": 38.916212
+      },
+      "description": "Aquí se separan los trenes que siguen por la línea de Ciudad Real a Badajoz y los que toman la vía nueva por el enlace de La Isla."
+    },
+    {
+      "id": "garrovilla-las-vegas",
+      "name": "Garrovilla-Las Vegas",
+      "kind": "estacion",
+      "adif_code": "37611",
+      "rank": "secundario",
+      "position": {
+        "lon": -6.4772095,
+        "lat": 38.9153684
+      },
+      "description": "Apeadero de La Garrovilla, en la vía convencional que pasa al sur de la línea nueva."
+    },
+    {
+      "id": "bif-montijo-este",
+      "name": "Montijo Este, enlace con la 026",
+      "kind": "bifurcacion",
+      "rank": "secundario",
+      "position": {
+        "lon": -6.5817218,
+        "lat": 38.9135139
+      },
+      "description": "Desde esta aguja hay catenaria en la vía de la 520 hasta el otro lado de Montijo-El Molino."
+    },
+    {
+      "id": "montijo",
+      "name": "Montijo",
+      "kind": "estacion",
+      "adif_code": "37603",
+      "position": {
+        "lon": -6.5986655,
+        "lat": 38.9135792
+      },
+      "description": "Estación de Montijo en la línea de Ciudad Real a Badajoz. Dos enlaces permiten que también paren aquí trenes que llegan por la vía nueva."
+    },
+    {
+      "id": "montijo-el-molino",
+      "name": "Montijo-El Molino",
+      "kind": "estacion",
+      "adif_code": "37608",
+      "rank": "secundario",
+      "position": {
+        "lon": -6.6182399,
+        "lat": 38.914023
+      },
+      "description": "Apeadero de Montijo, al oeste de la estación principal y antes del enlace con la línea nueva."
+    },
+    {
+      "id": "bif-montijo-oeste",
+      "name": "Montijo Oeste, enlace con la 026",
+      "kind": "bifurcacion",
+      "rank": "secundario",
+      "position": {
+        "lon": -6.6250685,
+        "lat": 38.9147973
+      },
+      "description": "Pasado el apeadero de Montijo-El Molino, los trenes eléctricos vuelven a la vía nueva. La línea de Ciudad Real sigue sin catenaria hacia Guadiana."
+    },
+    {
+      "id": "guadiana",
+      "name": "Guadiana",
+      "kind": "estacion",
+      "adif_code": "37604",
+      "rank": "secundario",
+      "position": {
+        "lon": -6.6900225,
+        "lat": 38.9217726
+      },
+      "description": "Apeadero de Guadiana. Paran aquí los regionales que recorren la línea convencional. La vía nueva pasa junto a ella."
+    },
+    {
+      "id": "bif-san-nicolas",
+      "name": "Bifurcación San Nicolás",
+      "kind": "bifurcacion",
+      "rank": "secundario",
+      "position": {
+        "lon": -6.8260811,
+        "lat": 38.9347687
+      },
+      "shared": true
+    }
+  ],
+  "operators": [
+    {
+      "id": "adif",
+      "name": "Adif / Adif Alta Velocidad",
+      "role": "administrador_infraestructura",
+      "source_id": "adif-mapa-red"
+    },
+    {
+      "id": "renfe",
+      "name": "Renfe Viajeros",
+      "role": "operador",
+      "source_id": "renfe-gtfs-av-ld-md"
+    }
+  ],
+  "connections": [],
+  "attribute_sections": [
+    {
+      "attribute": "tracks",
+      "from_node": "bif-la-isla",
+      "to_node": "bif-san-nicolas",
+      "value": 1,
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-19",
+      "note": "El mapa 3 distingue la vía única de la línea convencional de las vías de la línea nueva."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "bif-la-isla",
+      "to_node": "bif-san-nicolas",
+      "value": 200,
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-19",
+      "note": "El mapa 3 indica 200 km/h en la línea convencional de La Isla a San Nicolás. Es la máxima de este trazado, no la velocidad de cada tren."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "bif-la-isla",
+      "to_node": "bif-san-nicolas",
+      "value": "bau",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-19",
+      "note": "El mapa 4 indica BAU ctc en la vía convencional, en paralelo al itinerario de la línea nueva."
+    },
+    {
+      "attribute": "mando",
+      "from_node": "bif-la-isla",
+      "to_node": "bif-san-nicolas",
+      "value": "ctc",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-19",
+      "note": "Telemando del bloqueo según el mapa 4."
+    },
+    {
+      "attribute": "proteccion_tren",
+      "from_node": "bif-la-isla",
+      "to_node": "bif-san-nicolas",
+      "value": "asfa",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-19",
+      "note": "El círculo verde del mapa 4 indica tren tierra y ASFA convencional."
+    },
+    {
+      "attribute": "electrification",
+      "from_node": "bif-la-isla",
+      "to_node": "bif-montijo-este",
+      "value": "Sin electrificar",
+      "source_id": "osm-520-la-isla-san-nicolas",
+      "checked_on": "2026-12-19",
+      "note": "Tramo al este de la conexión con la 026. Las vías de la 520 llevan la etiqueta electrified=no."
+    },
+    {
+      "attribute": "electrification",
+      "from_node": "bif-montijo-este",
+      "to_node": "bif-montijo-oeste",
+      "value": "25 kV 50 Hz",
+      "source_id": "osm-520-la-isla-san-nicolas",
+      "checked_on": "2026-12-19",
+      "note": "Vía 1379268140 entre los dos enlaces con la 026, por Montijo y Montijo-El Molino."
+    },
+    {
+      "attribute": "electrification",
+      "from_node": "bif-montijo-oeste",
+      "to_node": "bif-san-nicolas",
+      "value": "Sin electrificar",
+      "source_id": "osm-520-la-isla-san-nicolas",
+      "checked_on": "2026-12-19",
+      "note": "Tramo por Guadiana, desde el enlace del lado de Badajoz hasta la bifurcación San Nicolás. La vía 209324073 lleva la etiqueta electrified=no."
+    }
+  ],
+  "corridor_filter": {
+    "description": "Regionales por Garrovilla-Las Vegas y trenes que entran a Montijo por los enlaces de la 026. Se usa solo la parte comprendida entre Mérida y Badajoz.",
+    "required_stop_ids": [
+      "37500",
+      "37611"
+    ],
+    "exclude_stop_ids": []
+  },
+  "stop_mappings": {
+    "37500": {
+      "exits": [
+        "bif-la-isla"
+      ],
+      "via": [
+        {
+          "line": "enlace-aljucen-la-garrovilla",
+          "node": "bif-la-isla"
+        },
+        {
+          "line": "ramal-merida",
+          "node": "aljucen"
+        }
+      ]
+    },
+    "37611": {
+      "node": "garrovilla-las-vegas"
+    },
+    "37603": {
+      "node": "montijo"
+    },
+    "37608": {
+      "node": "montijo-el-molino"
+    },
+    "37604": {
+      "node": "guadiana"
+    },
+    "37606": {
+      "exits": [
+        "bif-san-nicolas"
+      ],
+      "via": [
+        {
+          "line": "lav-plasencia-badajoz",
+          "node": "bif-san-nicolas"
+        }
+      ]
+    }
+  },
+  "route_overrides": [
+    {
+      "id": "por-guadiana",
+      "description": "Trenes con parada en los cuatro puntos de la línea que pasan por San Nicolás hacia Badajoz.",
+      "consecutive_stop_ids": [
+        "37500",
+        "37611",
+        "37603",
+        "37608",
+        "37604",
+        "37606"
+      ],
+      "from_stop_id": "37500",
+      "to_stop_id": "37606",
+      "stop_mappings": {}
+    },
+    {
+      "id": "por-el-molino",
+      "description": "Enlace con la línea nueva entre El Molino y Badajoz para el regional de Sevilla.",
+      "consecutive_stop_ids": [
+        "37500",
+        "37611",
+        "37603",
+        "37608",
+        "37606"
+      ],
+      "from_stop_id": "37500",
+      "to_stop_id": "37606",
+      "stop_mappings": {
+        "37606": {
+          "exits": [
+            "bif-montijo-oeste"
+          ],
+          "via": [
+            {
+              "line": "enlace-montijo-oeste",
+              "node": "bif-montijo-oeste"
+            },
+            {
+              "line": "lav-plasencia-badajoz",
+              "node": "bif-montijo-oeste-026"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "solo-montijo",
+      "description": "Si la única parada entre Mérida y Badajoz es Montijo se usan ambos enlaces de la estación.",
+      "consecutive_stop_ids": [
+        "37500",
+        "37603",
+        "37606"
+      ],
+      "from_stop_id": "37500",
+      "to_stop_id": "37606",
+      "stop_mappings": {
+        "37500": {
+          "exits": [
+            "bif-montijo-este"
+          ],
+          "via": [
+            {
+              "line": "enlace-montijo-este",
+              "node": "bif-montijo-este"
+            },
+            {
+              "line": "lav-plasencia-badajoz",
+              "node": "bif-montijo-este-026"
+            },
+            {
+              "line": "enlace-bif-la-isla",
+              "node": "bif-la-isla-026"
+            },
+            {
+              "line": "enlace-aljucen-la-garrovilla",
+              "node": "bif-la-isla"
+            },
+            {
+              "line": "ramal-merida",
+              "node": "aljucen"
+            }
+          ]
+        },
+        "37606": {
+          "exits": [
+            "bif-montijo-oeste"
+          ],
+          "via": [
+            {
+              "line": "enlace-montijo-oeste",
+              "node": "bif-montijo-oeste"
+            },
+            {
+              "line": "lav-plasencia-badajoz",
+              "node": "bif-montijo-oeste-026"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -133,7 +133,7 @@ class StopMapping(BaseModel):
     #: Solo con dos ``exits`` o más: la parada queda a un lado de la línea, y el tren que para en
     #: ella deja la línea por la salida más cercana a su parada anterior y vuelve por la más
     #: cercana a la siguiente, sin recorrer los tramos que hay entre las dos (Mérida, a la que se
-    #: entra por la bifurcación Granja-Las Encinas y de la que se sale hacia Garrovilla-Las Vegas).
+    #: entra por la bifurcación Granja-Las Encinas y de la que se sale hacia el enlace de La Isla).
     aside: bool = False
 
     @field_validator("via", mode="before")
@@ -483,6 +483,9 @@ class RouteOverride(BaseModel):
     stop_mappings: dict[str, StopMapping] = Field(default_factory=dict)
     #: Con esta lista solo se atribuyen pasos en los días y sentidos observados.
     observations: list[RouteObservation] | None = None
+    #: Entre estas dos bifurcaciones las fuentes no distinguen el itinerario.
+    #: Se conservan las paradas del viaje y los pasos fuera de la zona dudosa.
+    unresolved_between_nodes: tuple[str, str] | None = None
     #: Sustituye el paso por un tramo con los mismos extremos, solo el día acreditado.
     replaces_segment: str | None = Field(default=None, min_length=1)
 
@@ -590,6 +593,18 @@ class NetworkSpec(BaseModel):
         if len(set(rule_ids)) != len(rule_ids):
             raise ValueError("ids de regla de recorrido repetidos en route_overrides")
         for r in self.route_overrides:
+            if r.unresolved_between_nodes:
+                a, b = r.unresolved_between_nodes
+                if (
+                    a == b
+                    or a not in ids
+                    or b not in ids
+                    or r.observations is not None
+                    or not (r.train_numbers or r.trip_ids)
+                ):
+                    raise ValueError(
+                        f"la regla {r.id} necesita dos nodos distintos de la línea y viajes concretos para el intervalo sin confirmar"
+                    )
             self._check_mappings(r.stop_mappings, ids, f"la regla {r.id}: la parada")
             for boundary in (r.from_stop_id, r.to_stop_id):
                 if boundary is not None and r.mapping_for(boundary, self.stop_mappings) is None:

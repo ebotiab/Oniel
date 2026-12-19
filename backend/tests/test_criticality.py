@@ -197,7 +197,9 @@ def test_another_way_counts_however_many_lines_it_chains(graph: Graph) -> None:
 def test_trains_are_grouped_by_their_way_through_the_loaded_lines(graph: Graph) -> None:
     direct = _path(graph, MADRID, "merida")
     # Dos por Plasencia sin entrar en la estación y uno por Manzanares y Puertollano.
-    diverted = _path(graph, MADRID, "merida", nth=2)
+    montijo = find_routes(graph, MADRID, "merida")[2]
+    assert (montijo.length_km, montijo.reverse_node_ids) == (449.3, ["plasencia", "montijo"])
+    diverted = _path(graph, MADRID, "merida", nth=3)
     assert ALMAGRO_CIUDAD_REAL in diverted
     trains = [
         ServicePath("md-1", "renfe", direct),
@@ -518,6 +520,10 @@ def test_snapshot_alternatives_add_up_with_the_counts_of_each_line(
         "alicante-elx-murcia",
         "chinchilla-murcia",
         "rampa-pajares",
+        "la-isla-san-nicolas",
+        "enlace-bif-la-isla",
+        "enlace-montijo-este",
+        "enlace-montijo-oeste",
     ]
     coverage = _read("coverage.json")
     assert str(exported.date) == coverage["reference_date"]
@@ -682,7 +688,7 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     # La entrada occidental desde Cieza permite rodear el último tramo de la 354.
     # Los tres tramos de la variante de Pajares tienen otro camino por Busdongo.
     # Tanto en El Padrún como en Villallana hay dos accesos comunes y dos trazados alternativos.
-    assert (len(none), len(without)) == (345, 792)
+    assert (len(none), len(without)) == (339, 795)
     cieza = [s for s in exported.segments if s.segment_id.startswith("chinchilla-murcia:")]
     assert [(s.trains, s.without_alternative) for s in cieza] == [(0, 0)] * 8
     assert [
@@ -1041,8 +1047,8 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
         "vigo-urzaiz",
         1383.4,
     )
-    garrovilla = _of(exported.segments, "enlace-aljucen-la-garrovilla:aljucen:garrovilla-las-vegas")
-    assert (garrovilla.trains, garrovilla.without_alternative) == (16, 14)
+    garrovilla = _of(exported.segments, "enlace-aljucen-la-garrovilla:aljucen:bif-la-isla")
+    assert (garrovilla.trains, garrovilla.without_alternative) == (16, 10)
     assert {k: n for k, n in none.items() if not k.startswith(apart)} == {
         "enlace-jesus-joaquin-sorolla:bif-jesus:cambio-tension-jesus": 4,
         "enlace-jesus-joaquin-sorolla:cambio-tension-jesus:bif-joaquin-sorolla-uic": 4,
@@ -1162,7 +1168,7 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     # Cuatro trenes de la línea de Talavera ganan un rodeo por Ciudad Real.
     # Solo la entrada a Plasencia deja a todos sin desvío en esa línea.
     extremadura = {s: n for s, n in none.items() if s.startswith(extremadura_lines)}
-    assert len(extremadura) == 1 + 10 + 1 + 4
+    assert len(extremadura) == 1 + 5 + 0 + 4
     assert [s for s in extremadura if s.startswith(extremadura_lines[0])] == [
         f"{MADRID_PLASENCIA}:bif-el-chaparral:bif-san-esteban",
     ]
@@ -1188,17 +1194,26 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     assert lav_badajoz.pop(f"{LAV_BADAJOZ}:plasencia:bif-san-esteban") == 14
     caceres = _of(exported.segments, f"{LAV_BADAJOZ}:bif-casa-de-la-torre:caceres")
     assert (caceres.trains, caceres.without_alternative) == (20 + 2, 18)
-    # de Cáceres a Badajoz, nueve tramos: 8 trenes en el de la bifurcación Granja-Las Encinas a
-    # Garrovilla-Las Vegas, por el que solo pasan los que van de Cáceres a Badajoz sin entrar en
-    # Mérida (los 16 que entran salen por la bifurcación y vuelven por Garrovilla-Las Vegas), y
-    # 24 en cada uno de los otros ocho
-    assert lav_badajoz.pop(f"{LAV_BADAJOZ}:bif-granja-las-encinas:garrovilla-las-vegas") == 8
-    assert len(lav_badajoz) == 8 and set(lav_badajoz.values()) == {24}
+    # En los tres tramos hasta Granja-Las Encinas y en el común de entrada a
+    # Badajoz ninguno de los 24 tiene otro camino. Entre medias se separan.
+    assert len(lav_badajoz) == 4 and set(lav_badajoz.values()) == {24}
     assert f"{LAV_BADAJOZ}:caceres:bif-la-aldihuela" in lav_badajoz
     assert f"{LAV_BADAJOZ}:bif-san-nicolas:badajoz" in lav_badajoz
-    assert {s: n for s, n in extremadura.items() if s.startswith(extremadura_lines[2])} == {
-        f"{RAMAL_MERIDA}:bif-granja-las-encinas:aljucen": 16,
-    }
+    for linea, cifras in [
+        (LAV_BADAJOZ, [(7, 2), (16, 6), (11, 0), (19, 0), (24, 24)]),
+        ("la-isla-san-nicolas", [(7, 0)] * 2 + [(12, 4)] * 3 + [(5, 0)] * 2),
+        ("enlace-bif-la-isla", [(9, 8)]),
+        ("enlace-montijo-este", [(5, 4)]),
+        ("enlace-montijo-oeste", [(7, 4)]),
+    ]:
+        valores = [
+            (s.trains, s.without_alternative)
+            for s in exported.segments
+            if s.segment_id.startswith(f"{linea}:")
+        ]
+        assert (valores[-5:] if linea == LAV_BADAJOZ else valores) == cifras
+    granja = _of(exported.segments, f"{RAMAL_MERIDA}:bif-granja-las-encinas:aljucen")
+    assert (granja.trains, granja.without_alternative) == (16, 6)
     aljucen = _of(exported.segments, f"{RAMAL_MERIDA}:aljucen:merida")
     assert (aljucen.trains, aljucen.without_alternative) == (24, 22)
     # entre Monfragüe y Cáceres hay dos caminos, la línea nueva y el trazado antiguo, y cada uno

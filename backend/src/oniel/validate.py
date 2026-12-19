@@ -856,7 +856,12 @@ def _validate_line(
         )
         line_calls = calls_on_line(calls, route)
         passes, resolution = resolve_passes(
-            line_calls, resolved.nodes, resolved.segments, bypasses, far_node
+            line_calls,
+            resolved.nodes,
+            resolved.segments,
+            bypasses,
+            far_node,
+            unresolved_between_nodes=route.override.unresolved_between_nodes if route else None,
         )
         passes = [p for p in passes if p.segment_id in own_ids]
         if resolved is not own and not passes:

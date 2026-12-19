@@ -228,10 +228,20 @@
       "exits": [
         "arroyo-de-la-herrera"
       ],
-      "via": {
-        "line": "lav-plasencia-badajoz",
-        "node": "arroyo-de-la-herrera"
-      }
+      "via": [
+        {
+          "line": "lav-plasencia-badajoz",
+          "node": "arroyo-de-la-herrera"
+        },
+        {
+          "line": "enlace-montijo-este",
+          "node": "bif-montijo-este-026"
+        },
+        {
+          "line": "la-isla-san-nicolas",
+          "node": "bif-montijo-este"
+        }
+      ]
     },
     "37606": {
       "exits": [

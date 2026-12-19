@@ -205,6 +205,10 @@ SPECS = [
     DATA_DIR / "curated" / "rampa-pajares.json",
     DATA_DIR / "curated" / "variante-olloniego.json",
     DATA_DIR / "curated" / "villallana-ujo.json",
+    DATA_DIR / "curated" / "la-isla-san-nicolas.json",
+    DATA_DIR / "curated" / "enlace-bif-la-isla.json",
+    DATA_DIR / "curated" / "enlace-montijo-este.json",
+    DATA_DIR / "curated" / "enlace-montijo-oeste.json",
     DATA_DIR / "curated" / "bobadilla-el-chorro-malaga.json",
 ]
 SOURCES = DATA_DIR / "curated" / "sources.json"

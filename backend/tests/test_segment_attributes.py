@@ -291,6 +291,7 @@ def test_validate_reports_coverage_and_unregistered_sources(tmp_path: Path) -> N
         # bifurcación Planetario a Humanes, tres tramos con catenaria en una línea sin electrificar,
         # y los tres de la variante de Pajares, a 25 kV en una línea a 3 kV
         wired = {
+            "la-isla-san-nicolas": 7,
             "enlace-pasillo-verde": 3,
             "villalba-segovia": 14,
             "torralba-soria": 6,
@@ -366,6 +367,8 @@ def test_validate_reports_coverage_and_unregistered_sources(tmp_path: Path) -> N
         # el de León a la bifurcación Pajares, los seis de Sevilla a Utrera, del mapa 3, y el de
         # Tardienta a Huesca
         declared_speed = {
+            "la-isla-san-nicolas": 7,
+            "enlace-bif-la-isla": 1,
             "enlace-pasillo-verde": 3,
             "villalba-segovia": 14,
             "torralba-soria": 6,
@@ -1122,6 +1125,42 @@ def test_every_segment_of_every_loaded_line_has_its_signalling_with_source_and_d
                 if net.spec.line.id == "llers-frontera-pertus":
                     assert value.source_id == "lfp-red-2027"
                     assert value.checked_on == dt.date(2026, 12, 16)
+                    continue
+                if net.spec.line.id in {
+                    "la-isla-san-nicolas",
+                    "enlace-aljucen-la-garrovilla",
+                    "enlace-montijo-este",
+                    "enlace-montijo-oeste",
+                    "enlace-bif-la-isla",
+                }:
+                    crossover = net.spec.line.id.startswith("enlace-montijo-")
+                    assert value.source_id == (
+                        "osm-enlaces-montijo" if crossover and attribute == PROTECCION_TREN else DR
+                    )
+                    assert value.checked_on == dt.date(2026, 12, 19)
+                    expected = {BLOQUEO: "bau", MANDO: "ctc", PROTECCION_TREN: "asfa"}
+                    if crossover or net.spec.line.id == "enlace-bif-la-isla":
+                        expected = {
+                            BLOQUEO: SIN_DATO_PUBLICADO,
+                            MANDO: SIN_DATO_PUBLICADO,
+                            PROTECCION_TREN: "asfa" if crossover else SIN_DATO_PUBLICADO,
+                        }
+                    assert value.value == expected[attribute]
+                    continue
+                if (
+                    net.spec.line.id == "lav-plasencia-badajoz"
+                    and attribute == BLOQUEO
+                    and segment.id.split(":")[1]
+                    in {
+                        "bif-granja-las-encinas",
+                        "bif-la-isla-026",
+                        "bif-montijo-este-026",
+                        "bif-montijo-oeste-026",
+                        "bif-san-nicolas",
+                    }
+                ):
+                    assert value.source_id == DR and value.checked_on == dt.date(2026, 12, 19)
+                    assert value.value == ("bab" if segment.tracks == 2 else "bau")
                     continue
                 if net.spec.line.id == "lav-monforte-murcia" and attribute == BLOQUEO:
                     assert value.source_id == DR

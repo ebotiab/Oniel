@@ -27,20 +27,18 @@ ENLACES = [
     ("bif-faxil", "eje-atlantico", "faxil-san-amaro", "12441", "12488"),
     ("bif-san-amaro", "faxil-san-amaro", "eje-atlantico", "12441", "12488"),
     ("bif-granja-las-encinas", "lav-plasencia-badajoz", "ramal-merida", "00190", "00295"),
-    (
-        "garrovilla-las-vegas",
-        "enlace-aljucen-la-garrovilla",
-        "lav-plasencia-badajoz",
-        "00190",
-        "00295",
-    ),
-    (
-        "garrovilla-las-vegas",
-        "enlace-aljucen-la-garrovilla",
-        "lav-plasencia-badajoz",
-        "00192",
-        "00293",
-    ),
+    ("bif-la-isla", "enlace-aljucen-la-garrovilla", "enlace-bif-la-isla", "00190", "00295"),
+    ("bif-la-isla-026", "enlace-bif-la-isla", "lav-plasencia-badajoz", "00190", "00295"),
+    ("bif-la-isla", "enlace-aljucen-la-garrovilla", "enlace-bif-la-isla", "00192", "00293"),
+    ("bif-la-isla-026", "enlace-bif-la-isla", "lav-plasencia-badajoz", "00192", "00293"),
+    ("bif-montijo-este-026", "lav-plasencia-badajoz", "enlace-montijo-este", "00190", "00295"),
+    ("bif-montijo-este", "enlace-montijo-este", "la-isla-san-nicolas", "00190", "00295"),
+    ("bif-montijo-oeste", "la-isla-san-nicolas", "enlace-montijo-oeste", "00190", "00295"),
+    ("bif-montijo-oeste-026", "enlace-montijo-oeste", "lav-plasencia-badajoz", "00190", "00295"),
+    ("bif-montijo-oeste", "la-isla-san-nicolas", "enlace-montijo-oeste", "18330", "18331"),
+    ("bif-montijo-oeste-026", "enlace-montijo-oeste", "lav-plasencia-badajoz", "18330", "18331"),
+    ("bif-la-isla", "enlace-aljucen-la-garrovilla", "la-isla-san-nicolas", "17806", "17803"),
+    ("bif-san-nicolas", "la-isla-san-nicolas", "lav-plasencia-badajoz", "17806", "17803"),
     ("magaz", "valladolid-burgos", "ramal-magaz", "18012", "18061"),
     ("bif-km-231-5", "enlace-altsasu-vitoria", "pamplona-altsasu", "16011", "16017"),
     ("castejon-de-ebro", "castejon-pamplona", "zaragoza-castejon-logrono", "00602", None),
@@ -115,6 +113,23 @@ def test_un_solo_paso_por_la_aguja(
             continue
         viajes = [t for t in diciembre.trips.values() if t.train_number == numero]
         assert viajes
+        if numero in {"18330", "18331"}:
+            # La víspera de Navidad y en los dos festivos hay variantes
+            # limitadas a Mérida. No llegan a las agujas de Montijo.
+            sin_badajoz = [v for v in viajes if "37606" not in {st.stop_id for st in v.stop_times}]
+            assert {v.trip_id for v in sin_badajoz} == (
+                {"1833022026-12-24"}
+                if numero == "18330"
+                else {"1833132026-12-25", "1833132027-01-01"}
+            )
+            for short in sin_badajoz:
+                assert {short.stop_times[0].stop_id, short.stop_times[-1].stop_id} == {
+                    "37500",
+                    "60400",
+                }
+                assert route_for_trip(lineas["enlace-montijo-oeste"].spec, short) is None
+            viajes = [v for v in viajes if v not in sin_badajoz]
+            assert viajes
         for v in viajes:
             p = paso_por(nodo, True, a, v, diciembre, lineas)
             q = paso_por(nodo, False, b, v, diciembre, lineas)
