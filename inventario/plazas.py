@@ -1,0 +1,137 @@
+"""Cruza billetes de Renfe con idéntico horario sin inferir un solo tren por coincidencia."""
+
+import argparse
+import csv
+import json
+from collections import Counter, defaultdict
+from datetime import date
+from itertools import combinations
+from pathlib import Path
+
+from horarios import ROOT, combine, read_trains
+
+CORTE = date(2026, 12, 19)
+# Pares de esta edición contrastados por corredor con las OSP. Hay otras
+# coincidencias, por ejemplo, entre trenes acoplados que luego se separan.
+PAJARES = {
+    ("37071", "04071"): ("10600", "15410", 6),
+    ("37121", "04121"): ("15100", "15410", 29),
+    ("37190", "04190"): ("15410", "15100", 35),
+    ("37321", "04221"): ("15100", "15211", 2),
+}
+
+
+def solapes(trains, start):
+    """Todos los trayectos del billete corto deben coincidir, incluidos los intermedios."""
+    edges = defaultdict(list)
+    for i, t in enumerate(trains):
+        for k, (a, b) in enumerate(zip(t.calls, t.calls[1:], strict=False)):
+            edges[a.stop, a.departure, b.stop, b.arrival].append((i, k))
+    shared = defaultdict(set)
+    for entries in edges.values():
+        for (i, k), (j, m) in combinations(entries, 2):
+            if trains[i].number == trains[j].number:
+                continue
+            if len(trains[i].calls) > len(trains[j].calls):
+                i, k, j, m = j, m, i, k
+            shared[i, j, m - k].add(k)
+    output = defaultdict(set)
+    for (i, j, shift), indices in shared.items():
+        a, b = trains[i], trains[j]
+        if len(indices) != len(a.calls) - 1:
+            continue
+        if b.sequence[shift : shift + len(a.calls)] != a.sequence:
+            raise ValueError(f"Secuencia incoherente {a.trip} {b.trip}")
+        days = {d for d in a.dates & b.dates if d >= start}
+        if days:
+            key = (
+                a.number,
+                a.label,
+                b.number,
+                b.label,
+                a.sequence[0],
+                a.sequence[-1],
+                len(a.sequence),
+            )
+            output[key].update(days)
+    return dict(output)
+
+
+def importados(path):
+    numbers = defaultdict(set)
+    with path.open(encoding="utf-8") as source:
+        for line in source:
+            row = json.loads(line)
+            if row["operador"] == "renfe":
+                numbers[row["número"]].update(map(date.fromisoformat, row["días"]))
+    return numbers
+
+
+def informe(pairs, numbers):
+    checked = Counter()
+    for key, days in sorted(pairs.items()):
+        code, product, other, service, first, last, _ = key
+        common = days & numbers.get(code, set()) & numbers.get(other, set())
+        state = "revisar"
+        if (code, other) in PAJARES:
+            if (
+                (first, last) != (PAJARES[code, other][:2])
+                or product != "Regional"
+                or service not in {"AVLO", "Intercity"}
+            ):
+                raise ValueError(f"Ha cambiado el servicio de {code}")
+            if common != days:
+                raise ValueError(f"Faltan billetes en el inventario importado de {code}")
+            state = "plazas documentadas #594"
+            checked[code, other] += len(common)
+        yield (*key, len(days), len(common), state, ",".join(d.isoformat() for d in sorted(days)))
+    for key, (_, _, count) in PAJARES.items():
+        if checked[key] != count:
+            raise ValueError(f"Revisar el calendario de {key}: {checked[key]} de {count}")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--viajes", type=Path, required=True)
+    parser.add_argument("--salida", type=Path, required=True)
+    args = parser.parse_args()
+    source = ROOT / "originales/google_transit_av_ld_md_2026-12-19.zip"
+    trains, _, _ = read_trains("renfe", source)
+    warnings = Counter()
+    daily = combine([t for t in trains if max(t.dates) >= CORTE], warnings)
+    pairs = solapes(daily, CORTE)
+    rows = list(informe(pairs, importados(args.viajes)))
+    with args.salida.open("w", encoding="utf-8", newline="") as out:
+        writer = csv.writer(out, delimiter="\t", lineterminator="\n")
+        writer.writerow(
+            [
+                "número",
+                "producto",
+                "otro",
+                "servicio",
+                "desde",
+                "hasta",
+                "paradas",
+                "días",
+                "ambos cargados",
+                "estado",
+                "fechas",
+            ]
+        )
+        writer.writerows(rows)
+    print(
+        json.dumps(
+            {
+                "pares_y_recorridos": len(rows),
+                "días": sum(row[7] for row in rows),
+                "con_ambos": sum(row[8] for row in rows),
+                "por_estado": dict(Counter(row[9] for row in rows)),
+                "avisos_de_unión": dict(warnings),
+            },
+            ensure_ascii=False,
+        )
+    )
+
+
+if __name__ == "__main__":
+    main()
