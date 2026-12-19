@@ -18,6 +18,7 @@ import shapely
 from shapely import LineString, Point, STRtree
 from shapely.ops import substring
 
+from atocha import ESTE, SUR
 from ejes import read_table
 from guadarrama import LLEGADA, SALIDA, TUNEL, continuacion
 from horarios import ROOT
@@ -581,13 +582,27 @@ def contrast(axes, manifest, links, identified=None, pairs=None, sections=None):
                 if model["line"]["gauge_mm"] != int(rule["ancho_mm"]):
                     raise ValueError(f"Ancho de línea distinto en {name}")
                 alt = sections[rule["alternativa"]]
+                path, neighbor = part.geometry, alt.path
+                atocha = part.section.key in (*SUR, *ESTE)
+                if atocha:
+                    if (
+                        part.start
+                        or part.end != part.section.length
+                        or part.section.contraste_ign is None
+                        or alt.contraste_ign is None
+                    ):
+                        raise ValueError("Revisar el reparto por secciones de Atocha")
+                    path, neighbor = part.section.contraste_ign, alt.contraste_ign
                 spans, ids, max_d, reference = parallel_intervals(
-                    part.geometry,
+                    path,
                     part.length,
                     LineGeometry([model]),
-                    alt.path,
+                    neighbor,
+                    tolerance=3 if atocha else 40,
                     fine=part.section.gauge == "ME",
                 )
+                if reference and atocha:
+                    reference.update(fuente="osm-atocha-ways", contraste="IGN IGR-RT y Adif V68")
                 if reference:
                     reference.update(alternativa=alt.key, ancho_mm=int(rule["ancho_mm"]))
             else:

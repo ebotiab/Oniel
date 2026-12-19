@@ -23,6 +23,7 @@ from shapely.ops import substring
 
 from accesos import andenes_malaga, cadiz_stop, city_stop, enlace_los_prados, salida_ciudad_real
 from atlantico import redondela
+from atocha import accesos, sierra
 from cerrato import BURGOS, RAMAL, SOTO, approach
 from guadarrama import anden_valladolid, guadarrama
 from horarios import ROOT, rows
@@ -269,6 +270,10 @@ class Network:
             project(lines["110800020"]),
             project(lines["110800030"]),
         )
+        control_ign.update(
+            accesos(lambda k: checked_path(records, k, base), lambda k: project(lines[k]))
+        )
+        sierra(checked_path(records, "ign-010-sierra-cordoba", base), project(lines["140100130"]))
         control_ign["022000140"] = torralba(
             checked_path(records, "ign-200-torralba", base), project(lines["022000140"])
         )

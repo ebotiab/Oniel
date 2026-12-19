@@ -4860,5 +4860,77 @@
     "consulta": "2026-12-19T08:42:10+01:00",
     "sha256": "82e1c495eed9cd2658ddd7fc3b26a5eeb12833dc864a86992e5ec944f6cded31",
     "archivo": "originales/ign-200-casetas_2026-12-19.gml.gz"
+  },
+  "ign-010-atocha": {
+    "autor": "IGR-RT 2026 CC-BY 4.0 scne.es",
+    "edición": "Consulta del servicio WFS del 19 de diciembre de 2026",
+    "ficha": "https://www.ign.es/web/ign/portal/politica-datos",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://www.ign.es/resources/licencia/Condiciones_licenciaUso_IGN.pdf",
+    "uso": "Vías de salida de Atocha, desde la estación hasta las agujas. Distinción entre el tronco y la playa de vías en IGR-RT 1.9.",
+    "origen": "https://servicios.idee.es/wfs-inspire/transportes?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=tn-ra:RailwayLink&COUNT=750&BBOX=40.398,-3.697,40.414,-3.68,urn:ogc:def:crs:EPSG::4258",
+    "consulta": "2026-12-19T08:42:24+01:00",
+    "sha256": "2e8cefafacaa76a28744ab58186dded9a9d8b972282c3b937f26a1c0275cfaa8",
+    "archivo": "originales/ign-010-atocha_2026-12-19.gml.gz"
+  },
+  "ign-010-atocha-sur": {
+    "autor": "IGR-RT 2026 CC-BY 4.0 scne.es",
+    "edición": "Consulta del servicio WFS del 19 de diciembre de 2026",
+    "ficha": "https://www.ign.es/web/ign/portal/politica-datos",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://www.ign.es/resources/licencia/Condiciones_licenciaUso_IGN.pdf",
+    "uso": "Dos parejas de vías en la salida de Atocha, en el entorno de la separación de las líneas 010 y 050.",
+    "origen": "https://servicios.idee.es/wfs-inspire/transportes?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=tn-ra:RailwayLink&COUNT=750&BBOX=40.388,-3.689,40.403,-3.667,urn:ogc:def:crs:EPSG::4258",
+    "consulta": "2026-12-19T12:28:30+01:00",
+    "sha256": "1a2239324a6f8bf178dc5994b593e9302417f307ce3c034088d32fbb95946e77",
+    "archivo": "originales/ign-010-atocha-sur_2026-12-19.gml.gz"
+  },
+  "ign-010-nudo-sur": {
+    "autor": "IGR-RT 2026 CC-BY 4.0 scne.es",
+    "edición": "Consulta del servicio WFS del 19 de diciembre de 2026",
+    "ficha": "https://www.ign.es/web/ign/portal/politica-datos",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://www.ign.es/resources/licencia/Condiciones_licenciaUso_IGN.pdf",
+    "uso": "Red de alta velocidad al norte y al sur de B6000 y hasta C4003.",
+    "origen": "https://servicios.idee.es/wfs-inspire/transportes?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=tn-ra:RailwayLink&COUNT=750&BBOX=40.382,-3.681,40.392,-3.669,urn:ogc:def:crs:EPSG::4258",
+    "consulta": "2026-12-19T12:30:30+01:00",
+    "sha256": "461b19f974e53f2b7e5a86d3353aa6b7bb9605a347b79f6d73b8f69aaad60508",
+    "archivo": "originales/ign-010-nudo-sur_2026-12-19.gml.gz"
+  },
+  "ign-010-sierra-cordoba": {
+    "autor": "IGR-RT 2026 CC-BY 4.0 scne.es",
+    "edición": "Consulta del servicio WFS del 19 de diciembre de 2026",
+    "ficha": "https://www.ign.es/web/ign/portal/politica-datos",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://www.ign.es/resources/licencia/Condiciones_licenciaUso_IGN.pdf",
+    "uso": "La curva de la sección 140100130 y las bocas del túnel en Sierra Morena. Tramos FFCC_TR140000000108 y FFCC_TR140000000283.",
+    "origen": "https://servicios.idee.es/wfs-inspire/transportes?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=tn-ra:RailwayLink&COUNT=750&BBOX=38.174,-4.509,38.186,-4.501,urn:ogc:def:crs:EPSG::4258",
+    "consulta": "2026-12-19T12:30:28+01:00",
+    "sha256": "f44680e5608383b93e24d178734008f5ef27ef29e923d620c3a3869479122a2a",
+    "archivo": "originales/ign-010-sierra-cordoba_2026-12-19.gml.gz"
+  },
+  "osm-atocha-ways": {
+    "autor": "© OpenStreetMap contributors",
+    "licencia": "ODbL 1.0",
+    "condiciones": "https://www.openstreetmap.org/copyright",
+    "ficha": "https://www.openstreetmap.org/#map=16/40.3965/-3.6770",
+    "uso": "Vías de las salidas 010 y 050 de Atocha. El inventario conserva un camino continuo y comprueba la referencia y el ancho de cada pieza.",
+    "origen": "https://api.openstreetmap.org/api/0.6/ways.json?ways=1071149141,142211064,142311595,142211066,396033171,648896088,1155226284,188189069,648896076,95506607,1155226278,95004514,142311629,648887711,1483653647,648887709,95507873,95507874,999863711,648887707,96061208,96061210",
+    "consulta": "2026-12-19T13:21:03+01:00",
+    "sha256_descarga": "f991a9f0f1089aaa73403803a27cbd12d4b4d86848227ce81dfa9e214a467afb",
+    "sha256": "f991a9f0f1089aaa73403803a27cbd12d4b4d86848227ce81dfa9e214a467afb",
+    "archivo": "originales/osm-atocha-ways_2026-12-19.json.gz"
+  },
+  "osm-atocha-nodes": {
+    "autor": "© OpenStreetMap contributors",
+    "licencia": "ODbL 1.0",
+    "condiciones": "https://www.openstreetmap.org/copyright",
+    "ficha": "https://www.openstreetmap.org/#map=16/40.3965/-3.6770",
+    "uso": "Coordenadas de los nodos de las vías de Atocha en la consulta del 19 de diciembre de 2026.",
+    "origen": "https://api.openstreetmap.org/api/0.6/nodes.json?nodes=30898724,30898888,313493302,313493303,313493304,313493305,313493306,313493308,313493338,313493339,313493340,1107470856,1107470860,1107470861,1107470864,1107470869,1107470872,1107470874,1107470876,1107470877,1107470883,1107470887,1107470888,1107470889,1107470916,1107470919,1107470923,1107470949,1107470950,1107470953,1107470956,1107470963,1107470969,1107470974,1107470976,1107483555,1107483557,1107483558,1107483559,1107483560,1107483562,1107483563,1107483565,1107483566,1107483567,1107483568,1107483570,1107483572,1107483574,1107483575,1107483577,1107483578,1107483579,1107483583,1107483584,1107483590,1107483591,1107483593,1107483594,1107483595,1107483596,1107483598,1107483599,1107483606,1107483608,1112971244,1112971259,1112971277,1112971283,1112971290,1112971311,1112971336,1112971370,1112971425,1112971429,1112971467,1112971473,1112971503,1112971531,1112971534,1112971550,1112971552,1112971580,1112971582,1112971605,1112971616,1112971625,1112971634,1112971670,1112971675,1112971685,1112971699,1112971706,1112971708,1112971711,1538843832,1554688060,1554688081,1554688094,1554688246,1554752411,1554752416,1554752426,1554752435,1554752444,1554752448,1554752450,1554752453,1554752481,1556410869,1556410877,1556410886,1556410887,1556410895,1556410924,1556410931,1556410945,1556410950,1556410963,1556410967,1556411002,1556411016,1556411029,1556411030,1556411056,1556411065,1556411074,1556411089,1556411108,1556411115,1556411119,1556411120,1556411132,1556411136,1556411156,1556411158,1556411165,1556411193,1556411194,1556411205,1556411209,1556411220,1556411228,1556411229,1556411234,1556411241,1556411255,1556411257,1556411267,1556411273,1556411280,1556411291,1556411293,1556411300,1556411306,1556411313,1556411316,1556411319,1556411326,1557639593,1557639618,1557639626,2045341911,2045341912,2045341919,2045341935,2045341937,2045341939,2045341941,2045341953,2045341965,2045341967,2045341969,2045341993,2045341994,2045341995,2045342042,2045342061,2045342065,2045342072,2045342090,2045342134,2045342135,2045342136,2045342142,2045342146,2045342272,2045342313,2045342358,2045342394,2076947174,2076947179,2076947197,2093165642,2093165657,2093165664,2093165665,2093165691,2093165694,4862041877,5586703993,5586703997,5586704000,5586704007,5586704017,5586704019,5586704811,5586704812,5586704813,5586704814,5586704815,5586704816,5586704817,5586704818,5586704819,5586704820,5586705021,5586705022,5586705023,5586705103,5586705131,5586705133,5586705138,5586708959,5586708960,6176982978,9879037385,12178163144,12178163147,12178163149,12178163152,13604245637",
+    "consulta": "2026-12-19T13:21:05+01:00",
+    "sha256_descarga": "dc066682fbc4220008ceee0bc6a88e807cf24a708a5b6663ee36be73b5805efd",
+    "sha256": "dc066682fbc4220008ceee0bc6a88e807cf24a708a5b6663ee36be73b5805efd",
+    "archivo": "originales/osm-atocha-nodes_2026-12-19.json.gz"
   }
 }

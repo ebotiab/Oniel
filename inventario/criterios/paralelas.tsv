@@ -20,3 +20,7 @@ sección	alternativa	ejes	línea_oniel	ancho_mm	contraste
 045200147	150260110	520	la-isla-san-nicolas	1668	La 520 pasa por Garrovilla-Las Vegas. Los enlaces se miden por separado.
 045200148	150260120	520	la-isla-san-nicolas	1668	Vía convencional entre Montijo y la aguja de la línea nueva.
 045200157	150260130	520	la-isla-san-nicolas	1668	Por Guadiana hasta la aguja de San Nicolás. Desde esta el recorrido es común.
+140100010	120500004	010	lav-madrid-sevilla	1435	Atocha a B6000. Vía de salida de la 010 desde la topera de la vía 7.
+140100020	120500006	010	lav-madrid-sevilla	1435	B6000 a C4003 por la plataforma de la 010.
+120500004	140100010	050-sur	lav-madrid-barcelona	1435	Atocha a B6000. Vía de salida de la 050 desde la topera de la vía 5.
+120500006	140100020	050-sur	lav-madrid-barcelona	1435	B6000 a C4003 por la plataforma de la 050.
