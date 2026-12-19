@@ -64,7 +64,7 @@ Ejemplos:
 - **Urda – Ciudad Real.** Un tren puede cubrir el recorrido entre Madrid y Ciudad Real por Manzanares en 260,5 km frente a los 170,9 de la alta velocidad. Al cerrar también Daimiel – Almagro desaparece esa opción. Los desvíos que salen de otros puntos pueden tener extremos y distancias distintos.
 - **Villanueva de Córdoba – Adamuz.** Se puede rodear el tramo de Ciudad Real a Córdoba por Manzanares en 309 km, o ir desde Madrid a Córdoba por la convencional en 440,7 km. Desde Puertollano hasta Sevilla hay dos opciones por Mérida. Por Los Rosales son 478,3 km y por Huelva, con inversión de marcha, 607,0 km. Las salidas desde Madrid por Cáceres añaden cuatro opciones. El cálculo de un rodeo entre estaciones no asegura que el tren pueda cambiar de ancho en ellas.
 - **Venta de Cárdenas – Vilches.** La línea de alta velocidad permite comparar los 343,7 km de Madrid a Córdoba con los 440,7 km de la convencional. Ir desde Manzanares hasta Ciudad Real por la 522 y continuar por la 010 hacia Córdoba exigiría cambiar de ancho.
-- **Almagro – Ciudad Real.** El camino más corto entre Manzanares y Ciudad Real mide 602,7 km por Albacete y Cuenca, frente a los 64,4 km de la línea que se corta. En Córdoba, las vías ibéricas de la línea 400 y las de ancho estándar de la 010 forman dos grupos independientes. El grafo impide pasar del primero al segundo en los andenes.
+- **Almagro – Ciudad Real.** El camino más corto entre Manzanares y Ciudad Real mide 602,9 km por Albacete y Cuenca, frente a los 64,4 km de la línea que se corta. En Córdoba, las vías ibéricas de la línea 400 y las de ancho estándar de la 010 forman dos grupos independientes. El grafo impide pasar del primero al segundo en los andenes.
 - **Bifurcación Málaga – Majarabique.** Se puede ir desde Córdoba hasta Sevilla por Palma del Río en 129,3 km. También se muestran el rodeo desde Puertollano por Mérida y Los Rosales y cuatro opciones desde Madrid por Cáceres, dos de ellas con inversión en Huelva.
 - **Córdoba – Bifurcación Málaga.** El cálculo encuentra las cinco opciones del ejemplo anterior y otra por Linares-Baeza, Granada y Antequera (698,3 km). Se omiten 50.761 rodeos más largos.
 
@@ -86,7 +86,7 @@ Las pruebas comparan la lista y el total omitido con los de recorrer todos los c
 
 Dos rodeos pueden salir de la línea cerrada y volver a ella en nodos distintos, así que para compararlos se completa cada uno con los tramos de la propia línea hasta cubrir el mismo trecho, del nodo de salida más temprano al de vuelta más tardío. Después se quitan los tramos que comparten al principio y al final y se comparan las partes propias. En el ejemplo, los dos van de Madrid a la bifurcación de Málaga y comparten la convencional hasta Linares-Baeza; desde allí uno recorre 384,6 km por Granada y el otro 141,4 km por Córdoba, más del doble.
 
-El rodeo más corto se enseña siempre, mida lo que mida respecto a la línea cerrada: que exista otro camino es parte de la respuesta, y compararlo con el trecho que sustituye dejaría sin ninguno a tramos que sí lo tienen (Manzanares – Ciudad Real, 602,7 km frente a 64,4 km). Los que se descartan no desaparecen sin decirlo: el resultado lleva cuántos son (`omitted_alternatives`) y el visor lo dice en una frase bajo la lista. Lo decidió el usuario el 13 de noviembre de 2026, entre esta regla, la misma con un tope añadido respecto a la línea cerrada y enseñar solo el rodeo más corto.
+El rodeo más corto se enseña siempre, mida lo que mida respecto a la línea cerrada: que exista otro camino es parte de la respuesta, y compararlo con el trecho que sustituye dejaría sin ninguno a tramos que sí lo tienen (Manzanares – Ciudad Real, 602,9 km frente a 64,4 km). Los que se descartan no desaparecen sin decirlo: el resultado lleva cuántos son (`omitted_alternatives`) y el visor lo dice en una frase bajo la lista. Lo decidió el usuario el 13 de noviembre de 2026, entre esta regla, la misma con un tope añadido respecto a la línea cerrada y enseñar solo el rodeo más corto.
 
 La tabla conserva el cálculo histórico con las nueve líneas cargadas ese día. La regla excluía rodeos en 36 de los 86 tramos. Aún se trataban las vías de cada estación como un grupo único, también en Córdoba, Ciudad Real y Puertollano. Para reproducir el resultado vigente con la separación por ancho, véanse los ejemplos anteriores.
 
@@ -97,7 +97,7 @@ La tabla conserva el cálculo histórico con las nueve líneas cargadas ese día
 | LAV, Córdoba – Bifurcación Málaga (1) | 511,7 km, 566,6 km y 698,3 km, los tres por Granada | ninguno |
 | Convencional, de Madrid a Linares-Baeza (18) | por Ciudad Real y por la alta velocidad entera | ninguno |
 | Convencional, de Linares-Baeza a Córdoba (7) | 237,2 km por Ciudad Real y 343,7 km por la alta velocidad | 399,1 km por Granada |
-| Manzanares – Ciudad Real (3) | 417,4 km por Córdoba, 602,7 km por Cuenca y 764,7 km por Príncipe Pío | 689,5 km por Granada y Córdoba |
+| Manzanares – Ciudad Real (3) | 417,4 km por Córdoba, 602,9 km por Cuenca y 764,7 km por Príncipe Pío | 689,5 km por Granada y Córdoba |
 | Linares-Baeza – Granada (6) | 352,4 km por Córdoba y Antequera | 580,2 km y 882,7 km, el mismo camino subiendo antes a Ciudad Real o a Madrid |
 | LAV, Bifurcación Málaga – Antequera-Santa Ana (4) | 429,2 km por Linares-Baeza y Granada | 657,0 km y 959,5 km |
 | LAV, Antequera-Santa Ana – Granada (8) | 412,0 km por Córdoba, Linares-Baeza y Moreda | 639,8 km y 942,3 km |
@@ -213,7 +213,7 @@ El comparador del visor (`/recorridos/<desde>/<hasta>`) responde a «¿cómo se 
 | Santiago ↔ Vigo-Urzáiz | 93,8 km por la directa, 94,0 km por Portela, 95,7 km por Padrón y 95,9 km por ambas | El grafo y la API distinguen las cuatro combinaciones. El comparador enseña las tres primeras y avisa en el detalle de que hay otra más larga. |
 | Málaga-María Zambrano ↔ Granada | 165,0 km por Gobantes – Bobadilla, 49 min y once tramos, sin inversión | El recorrido previo a la carga medía 171,9 km por Santa Ana |
 | Sevilla-Santa Justa ↔ Granada | 352,1 km por Santa Ana con inversión en Córdoba, 429,9 km por Palma del Río, Córdoba y Linares-Baeza sin inversión | — |
-| Manzanares – Ciudad Real | 64,4 km | El rodeo más corto, de 602,7 km por Cuenca, supera el doble |
+| Manzanares – Ciudad Real | 64,4 km | El rodeo más corto, de 602,9 km por Cuenca, supera el doble |
 | Sevilla – Manzanares | 373,8 km por Córdoba, 582,1 por Mérida y Ciudad Real y 710,8 por Huelva, Mérida y Ciudad Real | Solo el tercero necesita invertir en Huelva |
 | Córdoba – Sevilla | 126,6 km por la alta velocidad y 129,3 km por la convencional | Ambas llegan a Santa Justa, por accesos distintos |
 | Mérida – Sevilla | 239 km por Los Rosales y 367,7 km por Huelva | El segundo recorrido necesita invertir la marcha en Huelva |
@@ -221,7 +221,7 @@ El comparador del visor (`/recorridos/<desde>/<hasta>`) responde a «¿cómo se 
 
 El detalle dice cuántos quedan fuera por ser el cuarto o posteriores; los descartados por largos no se cuentan.
 
-**Recorridos cortados.** Las interrupciones vigentes hoy y los cierres de un escenario no quitan recorridos de la lista: los señalan, para que se vea cuál se pierde y cuál queda. Si el más corto está cortado, el primero que no lo está se marca como «el más corto que no está cortado». Si todos los que se enseñan están cortados, se busca además el más corto con esos tramos cerrados, mida lo que mida, y se añade a la lista (Manzanares – Ciudad Real con un tramo cerrado: 602,7 km por Cuenca). Si no existe, se dice. El 11 de noviembre de 2026, con los cortes de la 010 y de la 400, el comparador ofrece un desvío de Madrid a Córdoba por Cáceres, Mérida y Los Rosales. Son 764,8 km hasta Córdoba. Entre Madrid y Ciudad Real queda la opción de Manzanares.
+**Recorridos cortados.** Las interrupciones vigentes hoy y los cierres de un escenario no quitan recorridos de la lista: los señalan, para que se vea cuál se pierde y cuál queda. Si el más corto está cortado, el primero que no lo está se marca como «el más corto que no está cortado». Si todos los que se enseñan están cortados, se busca además el más corto con esos tramos cerrados, mida lo que mida, y se añade a la lista (Manzanares – Ciudad Real con un tramo cerrado: 602,9 km por Cuenca). Si no existe, se dice. El 11 de noviembre de 2026, con los cortes de la 010 y de la 400, el comparador ofrece un desvío de Madrid a Córdoba por Cáceres, Mérida y Los Rosales. Son 764,8 km hasta Córdoba. Entre Madrid y Ciudad Real queda la opción de Manzanares.
 
 **Escenario.** La ruta admite un escenario detrás de las estaciones (`/recorridos/madrid-puerta-de-atocha/ciudad-real/c~lav-madrid-sevilla:urda:ciudad-real`). Sus cambios de velocidad cambian la red; sus cierres se tratan como cortes; sus enlaces esbozados son vías supuestas (abajo). Un escenario que no encaja con la red se ignora y el panel lo dice.
 

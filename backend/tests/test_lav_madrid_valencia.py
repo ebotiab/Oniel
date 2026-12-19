@@ -273,7 +273,7 @@ def test_a_train_from_chamartin_to_alicante_crosses_the_line_without_stopping(
     assert _short(passes)[-1] == "monteagudo-de-las-salinas:bif-albacete"
     assert [p.kind for p in passes] == ["estimado"] * 10
     basis = passes[0].basis
-    assert "usa 248 km por la línea" in basis
+    assert "usa 249 km por la línea" in basis
     assert "238 km por esa línea hasta Alicante" in basis
     assert "está en la línea de alta velocidad Albacete – Alicante" in basis
     assert "línea recta" not in basis and "antes de" not in basis

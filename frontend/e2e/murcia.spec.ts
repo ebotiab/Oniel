@@ -56,10 +56,10 @@ test.describe('La línea de alta velocidad Monforte del Cid – Murcia', () => {
     await expect(recorridos.first()).toBeVisible()
     // El itinerario por Cieza es el más corto, aunque ahora no tenga trenes de viajeros.
     await expect(recorridos.first()).toContainText('443,7 km')
-    const porCuenca = recorridos.filter({ hasText: '521,8 km · 1 h 58 min sin paradas' })
+    const porCuenca = recorridos.filter({ hasText: '522,0 km · 1 h 58 min sin paradas' })
     await expect(porCuenca).toHaveCount(1)
     await expect(porCuenca.locator('.recorrido-titulo')).toHaveText('Por Cuenca y Elche')
-    await expect(porCuenca).toContainText('521,8 km · 1 h 58 min sin paradas')
+    await expect(porCuenca).toContainText('522,0 km · 1 h 58 min sin paradas')
     await expect(porCuenca).toContainText('Recorre cuatro líneas')
     await expect(porCuenca).not.toContainText('Alicante/Alacant-Terminal')
   })
@@ -74,7 +74,7 @@ test.describe('La línea de alta velocidad Monforte del Cid – Murcia', () => {
     await expect(recorridos.filter({ hasText: 'Sin circulación hoy' })).toHaveCount(1)
     await expect(recorridos.nth(1)).toContainText('493,4 km')
     // El recorrido de alta velocidad no pasa por la 320 ni por el túnel hasta Atocha.
-    const altaVelocidad = recorridos.filter({ hasText: '529,5 km · 2 h 4 min sin paradas' })
+    const altaVelocidad = recorridos.filter({ hasText: '529,6 km · 2 h 4 min sin paradas' })
     await expect(altaVelocidad).toContainText('Recorre tres líneas')
   })
 })

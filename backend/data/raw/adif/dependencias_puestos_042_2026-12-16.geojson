@@ -1,0 +1,101 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": 19886,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.98554586487074,
+          39.4841279284796
+        ]
+      },
+      "properties": {
+        "FID": 19886,
+        "NOMBRE": "POZORRUBIELOS",
+        "COD_DEPEND": "03300",
+        "COD_TRAMO": "130420010",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "169089",
+        "CODIGO_POS": "16212",
+        "COD_TITULA": "AV",
+        "UTM_Y": 4370994.1488,
+        "V_DESDE": 4
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 21400,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.72350105164971,
+          38.8962529933764
+        ]
+      },
+      "properties": {
+        "FID": 21400,
+        "NOMBRE": "CHINCHILLA A.V.",
+        "COD_DEPEND": "03305",
+        "COD_TRAMO": "130420030",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": " ",
+        "CODIGO_POS": " ",
+        "COD_TITULA": "AV",
+        "UTM_Y": 4306038.1317,
+        "V_DESDE": 14
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 21402,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.32886894080486,
+          38.8938041373833
+        ]
+      },
+      "properties": {
+        "FID": 21402,
+        "NOMBRE": "BONETE A.V.",
+        "COD_DEPEND": "03306",
+        "COD_TRAMO": "130420040",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": " ",
+        "CODIGO_POS": " ",
+        "COD_TITULA": "AV",
+        "UTM_Y": 4306319.265,
+        "V_DESDE": 14
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 21416,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.979566857996772,
+          38.8206335151248
+        ]
+      },
+      "properties": {
+        "FID": 21416,
+        "NOMBRE": "LAS CHOZAS",
+        "COD_DEPEND": "03307",
+        "COD_TRAMO": "130420050",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": " ",
+        "CODIGO_POS": " ",
+        "COD_TITULA": "AV",
+        "UTM_Y": 4298811.5564,
+        "V_DESDE": 14
+      }
+    }
+  ]
+}

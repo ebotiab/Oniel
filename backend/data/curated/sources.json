@@ -22107,6 +22107,18 @@
       "coverage": "Las Inviernas, Bujaraloz, L’Arboç y Vilafranca del Penedès.",
       "notes": "Extracto de Adif V68. Las dependencias 04011, 04048, 04106 y 04107 sitúan los cuatro puestos sobre la traza con independencia de la longitud de los accesos por Zaragoza y Lleida.",
       "file": "raw/adif/dependencias_paet_050_2026-12-16.geojson"
+    },
+    {
+      "id": "adif-dependencias-puestos-042",
+      "name": "Puestos de la línea de alta velocidad entre la bifurcación de Albacete y Alicante",
+      "publisher": "© Administrador de infraestructuras ferroviarias",
+      "license": "© Administrador de infraestructuras ferroviarias. Cualquier uso con la mención de autoría indicada en la ficha",
+      "license_url": "https://www.arcgis.com/home/item.html?id=b181bd5b69bb40aca11892a6361c39f5",
+      "url": "https://www.arcgis.com/home/item.html?id=b181bd5b69bb40aca11892a6361c39f5",
+      "retrieved_on": "2026-12-16",
+      "coverage": "Pozorrubielos, Chinchilla AV, Bonete AV y Las Chozas.",
+      "notes": "Extracto de Adif V68. Las dependencias 03300, 03305 y 03306 sitúan los tres PAET sobre la traza. La 03307 de Las Chozas y el PK de referencia difieren unos 300 m. Se conserva el PK del puesto de banalización a la espera de precisar su emplazamiento.",
+      "file": "raw/adif/dependencias_puestos_042_2026-12-16.geojson"
     }
   ]
 }
