@@ -1,0 +1,32 @@
+{
+  "commit": "c8e7f1be64b260c931eb14c63f7f72612b41da61",
+  "prueba": "En el visor publicado se tomaron tres muestras seguidas tras abrir el esquema de la rampa de Pajares. El tramo final acaba en Pola de Lena en [-5.831126, 43.158649] y llega al km 86,464 en el índice y en la ficha. En cada una se comprobaron al menos 950 píxeles de la tinta oscura de la vía, distribuidos en al menos 12 franjas horizontales y 5 verticales del lienzo. Los tiempos incluyen la carga del mapa base y la captura de la pantalla en la máquina de prueba.",
+  "equipos": [
+    {
+      "vista": "movil",
+      "ruta": "/linea/rampa-pajares",
+      "comprobado": "2026-12-19T05:52:43.708Z",
+      "ancho": 413,
+      "alto": 839,
+      "muestras_ms": [
+        21003,
+        21669,
+        22291
+      ],
+      "errores": 0
+    },
+    {
+      "vista": "escritorio",
+      "ruta": "/linea/rampa-pajares",
+      "comprobado": "2026-12-19T05:53:01.053Z",
+      "ancho": 1440,
+      "alto": 900,
+      "muestras_ms": [
+        14959,
+        15864,
+        16968
+      ],
+      "errores": 0
+    }
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "commit": "c8e7f1be64b260c931eb14c63f7f72612b41da61",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-19T06:50:52+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-19T05:52:18.014Z",
+    "fin": "2026-12-19T05:53:23.822Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1154,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/rampa-pajares",
+        "identificador": "esquema",
+        "t": 2819,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/nodo/pola-de-lena",
+        "identificador": "nodo-lineas",
+        "t": 2789,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/nodo/busdongo",
+        "identificador": "detalle-nodo",
+        "t": 4396,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/rampa-pajares:busdongo:linares-congostinas",
+        "identificador": "detalle-tramo",
+        "t": 4964,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/leon/oviedo",
+        "identificador": "recorrido",
+        "t": 3808,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/oviedo/leon",
+        "identificador": "recorrido",
+        "t": 2618,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-21",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "tiles.openfreemap.org net::ERR_ABORTED": 16,
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 17
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 69
+  },
+  "movil": {
+    "inicio": "2026-12-19T05:53:24.645Z",
+    "fin": "2026-12-19T05:54:17.522Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 947,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/rampa-pajares",
+        "identificador": "esquema",
+        "t": 4263,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/nodo/pola-de-lena",
+        "identificador": "nodo-lineas",
+        "t": 3107,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/nodo/busdongo",
+        "identificador": "detalle-nodo",
+        "t": 6998,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/rampa-pajares:busdongo:linares-congostinas",
+        "identificador": "detalle-tramo",
+        "t": 4370,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/leon/oviedo",
+        "identificador": "recorrido",
+        "t": 2169,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/oviedo/leon",
+        "identificador": "recorrido",
+        "t": 2145,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-21",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "oniel.vercel.app net::ERR_ABORTED": 6,
+      "tiles.openfreemap.org net::ERR_ABORTED": 4,
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 3
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 55
+  }
+}

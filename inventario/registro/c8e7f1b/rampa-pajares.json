@@ -1,0 +1,1270 @@
+{
+  "commit": "c8e7f1be64b260c931eb14c63f7f72612b41da61",
+  "consultado": "2026-12-19T05:53:33.881Z",
+  "dias": [
+    {
+      "date": "2026-12-19",
+      "tramo": "rampa-pajares:bif-pajares:la-robla",
+      "rampa": [
+        "12100",
+        "12101"
+      ],
+      "tunel": [
+        "04280",
+        "04071",
+        "37071",
+        "04110",
+        "04121",
+        "04140",
+        "04151",
+        "04190",
+        "37190",
+        "04181"
+      ]
+    },
+    {
+      "date": "2026-12-20",
+      "tramo": "rampa-pajares:la-robla:la-pola-de-gordon",
+      "rampa": [
+        "12101",
+        "12102"
+      ],
+      "tunel": [
+        "04080",
+        "04091",
+        "04110",
+        "04121",
+        "37121",
+        "04140",
+        "04151",
+        "04170",
+        "04161",
+        "04190",
+        "37190",
+        "04181"
+      ]
+    },
+    {
+      "date": "2026-12-21",
+      "tramo": "rampa-pajares:la-pola-de-gordon:santa-lucia",
+      "rampa": [
+        "12100",
+        "12101"
+      ],
+      "tunel": [
+        "04060",
+        "04261",
+        "04080",
+        "04091",
+        "04110",
+        "04121",
+        "37121",
+        "04140",
+        "04151",
+        "04170",
+        "04161",
+        "04190",
+        "37190",
+        "04181"
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "tramo": "rampa-pajares:santa-lucia:villamanin",
+      "rampa": [
+        "12100",
+        "12101"
+      ],
+      "tunel": [
+        "04060",
+        "04261",
+        "04080",
+        "04091",
+        "04110",
+        "04121",
+        "37121",
+        "04140",
+        "04151",
+        "04170",
+        "04161",
+        "04190",
+        "37190",
+        "04181"
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "tramo": "rampa-pajares:villamanin:busdongo",
+      "rampa": [
+        "12100",
+        "12101"
+      ],
+      "tunel": [
+        "04060",
+        "04261",
+        "04080",
+        "04091",
+        "04110",
+        "04121",
+        "37121",
+        "04140",
+        "04151",
+        "04170",
+        "04161",
+        "04190",
+        "37190",
+        "04181"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "tramo": "rampa-pajares:busdongo:linares-congostinas",
+      "rampa": [
+        "12100",
+        "12101"
+      ],
+      "tunel": [
+        "04060",
+        "04261",
+        "04080",
+        "04091",
+        "04110",
+        "04121",
+        "37121",
+        "04140",
+        "04151",
+        "04161"
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "tramo": "rampa-pajares:linares-congostinas:puente-de-los-fierros",
+      "rampa": [
+        "12100",
+        "12101"
+      ],
+      "tunel": [
+        "04280",
+        "04110",
+        "04221",
+        "37321",
+        "04140",
+        "04151",
+        "04170",
+        "04161",
+        "04190",
+        "37190",
+        "04181"
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "tramo": "rampa-pajares:puente-de-los-fierros:campomanes",
+      "rampa": [
+        "12100",
+        "12101"
+      ],
+      "tunel": [
+        "04280",
+        "04071",
+        "37071",
+        "04110",
+        "04121",
+        "04140",
+        "04151",
+        "04190",
+        "37190",
+        "04181"
+      ]
+    },
+    {
+      "date": "2026-12-27",
+      "tramo": "rampa-pajares:campomanes:pola-de-lena",
+      "rampa": [
+        "12101",
+        "12102"
+      ],
+      "tunel": [
+        "04080",
+        "04091",
+        "04110",
+        "04121",
+        "37121",
+        "04140",
+        "04151",
+        "04170",
+        "04161",
+        "04190",
+        "37190",
+        "04200",
+        "04181"
+      ]
+    },
+    {
+      "date": "2026-12-28",
+      "tramo": "rampa-pajares:bif-pajares:la-robla",
+      "rampa": [
+        "12100",
+        "12101"
+      ],
+      "tunel": [
+        "04060",
+        "04361",
+        "04080",
+        "04091",
+        "04110",
+        "04121",
+        "37121",
+        "04140",
+        "04151",
+        "04170",
+        "04161",
+        "04190",
+        "37190",
+        "04181"
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "tramo": "rampa-pajares:la-robla:la-pola-de-gordon",
+      "rampa": [
+        "12100",
+        "12101"
+      ],
+      "tunel": [
+        "04060",
+        "04261",
+        "04080",
+        "04091",
+        "04110",
+        "04121",
+        "37121",
+        "04140",
+        "04151",
+        "04170",
+        "04161",
+        "04190",
+        "37190",
+        "04181"
+      ]
+    },
+    {
+      "date": "2026-12-30",
+      "tramo": "rampa-pajares:la-pola-de-gordon:santa-lucia",
+      "rampa": [
+        "12100",
+        "12101"
+      ],
+      "tunel": [
+        "04060",
+        "04261",
+        "04080",
+        "04091",
+        "04110",
+        "04121",
+        "37121",
+        "04140",
+        "04151",
+        "04170",
+        "04161",
+        "04190",
+        "37190",
+        "04181"
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "tramo": "rampa-pajares:santa-lucia:villamanin",
+      "rampa": [
+        "12100",
+        "12101"
+      ],
+      "tunel": [
+        "04060",
+        "04261",
+        "04080",
+        "04091",
+        "04110",
+        "04121",
+        "37121",
+        "04140",
+        "04151",
+        "04161"
+      ]
+    },
+    {
+      "date": "2027-01-01",
+      "tramo": "rampa-pajares:villamanin:busdongo",
+      "rampa": [
+        "12100",
+        "12101"
+      ],
+      "tunel": [
+        "04280",
+        "04110",
+        "04221",
+        "37321",
+        "04140",
+        "04151",
+        "04170",
+        "04161",
+        "04190",
+        "37190",
+        "04181"
+      ]
+    },
+    {
+      "date": "2027-01-02",
+      "tramo": "rampa-pajares:busdongo:linares-congostinas",
+      "rampa": [
+        "12100",
+        "12101"
+      ],
+      "tunel": [
+        "04280",
+        "04071",
+        "37071",
+        "04110",
+        "04121",
+        "04140",
+        "04151",
+        "04190",
+        "37190",
+        "04181"
+      ]
+    },
+    {
+      "date": "2027-01-03",
+      "tramo": "rampa-pajares:linares-congostinas:puente-de-los-fierros",
+      "rampa": [
+        "12101",
+        "12102"
+      ],
+      "tunel": [
+        "04080",
+        "04091",
+        "04110",
+        "04121",
+        "37121",
+        "04140",
+        "04151",
+        "04170",
+        "04161",
+        "04190",
+        "37190",
+        "04200",
+        "04181"
+      ]
+    },
+    {
+      "date": "2027-01-04",
+      "tramo": "rampa-pajares:puente-de-los-fierros:campomanes",
+      "rampa": [
+        "12100",
+        "12101"
+      ],
+      "tunel": [
+        "04060",
+        "04361",
+        "04080",
+        "04091",
+        "04110",
+        "04121",
+        "37121",
+        "04140",
+        "04151",
+        "04170",
+        "04161",
+        "04190",
+        "37190",
+        "04181"
+      ]
+    },
+    {
+      "date": "2027-01-05",
+      "tramo": "rampa-pajares:campomanes:pola-de-lena",
+      "rampa": [
+        "12100",
+        "12101"
+      ],
+      "tunel": [
+        "04060",
+        "04261",
+        "04080",
+        "04091",
+        "04110",
+        "04121",
+        "37121",
+        "04140",
+        "04151",
+        "04161",
+        "04190",
+        "37190",
+        "04181"
+      ]
+    },
+    {
+      "date": "2027-01-06",
+      "tramo": "rampa-pajares:bif-pajares:la-robla",
+      "rampa": [
+        "12100",
+        "12101"
+      ],
+      "tunel": [
+        "04280",
+        "04110",
+        "04121",
+        "37121",
+        "04140",
+        "04151",
+        "04170",
+        "04161",
+        "04190",
+        "37190",
+        "04181"
+      ]
+    },
+    {
+      "date": "2027-01-07",
+      "tramo": "rampa-pajares:la-robla:la-pola-de-gordon",
+      "rampa": [
+        "12100",
+        "12101"
+      ],
+      "tunel": [
+        "04060",
+        "04261",
+        "04080",
+        "04091",
+        "04110",
+        "04121",
+        "37121",
+        "04140",
+        "04151",
+        "04170",
+        "04161",
+        "04190",
+        "37190",
+        "04181"
+      ]
+    },
+    {
+      "date": "2027-01-08",
+      "tramo": "rampa-pajares:la-pola-de-gordon:santa-lucia",
+      "rampa": [
+        "12100",
+        "12101"
+      ],
+      "tunel": [
+        "04060",
+        "04261",
+        "04080",
+        "04091",
+        "04110",
+        "04121",
+        "37121",
+        "04140",
+        "04151",
+        "04170",
+        "04161",
+        "04190",
+        "37190",
+        "04181"
+      ]
+    },
+    {
+      "date": "2027-01-09",
+      "tramo": "rampa-pajares:santa-lucia:villamanin",
+      "rampa": [
+        "12100",
+        "12101"
+      ],
+      "tunel": [
+        "04280",
+        "04071",
+        "37071",
+        "04110",
+        "04121",
+        "04140",
+        "04151",
+        "04190",
+        "37190",
+        "04181"
+      ]
+    },
+    {
+      "date": "2027-01-10",
+      "tramo": "rampa-pajares:villamanin:busdongo",
+      "rampa": [
+        "12101",
+        "12102"
+      ],
+      "tunel": [
+        "04080",
+        "04091",
+        "04110",
+        "04121",
+        "37121",
+        "04140",
+        "04151",
+        "04170",
+        "04161",
+        "04190",
+        "37190",
+        "04181"
+      ]
+    },
+    {
+      "date": "2027-01-11",
+      "tramo": "rampa-pajares:busdongo:linares-congostinas",
+      "rampa": [
+        "12100",
+        "12101"
+      ],
+      "tunel": [
+        "04060",
+        "04261",
+        "04080",
+        "04091",
+        "04110",
+        "04121",
+        "37121",
+        "04140",
+        "04151",
+        "04170",
+        "04161",
+        "04190",
+        "37190",
+        "04181"
+      ]
+    },
+    {
+      "date": "2027-01-12",
+      "tramo": "rampa-pajares:linares-congostinas:puente-de-los-fierros",
+      "rampa": [
+        "12100",
+        "12101"
+      ],
+      "tunel": [
+        "04060",
+        "04261",
+        "04080",
+        "04091",
+        "04110",
+        "04121",
+        "37121",
+        "04140",
+        "04151",
+        "04170",
+        "04161",
+        "04190",
+        "37190",
+        "04181"
+      ]
+    },
+    {
+      "date": "2027-01-13",
+      "tramo": "rampa-pajares:puente-de-los-fierros:campomanes",
+      "rampa": [
+        "12100",
+        "12101"
+      ],
+      "tunel": [
+        "04060",
+        "04261",
+        "04080",
+        "04091",
+        "04110",
+        "04121",
+        "37121",
+        "04140",
+        "04151",
+        "04170",
+        "04161",
+        "04190",
+        "37190",
+        "04181"
+      ]
+    },
+    {
+      "date": "2027-01-14",
+      "tramo": "rampa-pajares:campomanes:pola-de-lena",
+      "rampa": [
+        "12100",
+        "12101"
+      ],
+      "tunel": [
+        "04060",
+        "04261",
+        "04080",
+        "04091",
+        "04110",
+        "04121",
+        "37121",
+        "04140",
+        "04151",
+        "04170",
+        "04161",
+        "04190",
+        "37190",
+        "04181"
+      ]
+    },
+    {
+      "date": "2027-01-15",
+      "tramo": "rampa-pajares:bif-pajares:la-robla",
+      "rampa": [
+        "12100",
+        "12101"
+      ],
+      "tunel": [
+        "04060",
+        "04261",
+        "04080",
+        "04091",
+        "04110",
+        "04121",
+        "37121",
+        "04140",
+        "04151",
+        "04170",
+        "04161",
+        "04190",
+        "37190",
+        "04181"
+      ]
+    },
+    {
+      "date": "2027-01-16",
+      "tramo": "rampa-pajares:la-robla:la-pola-de-gordon",
+      "rampa": [
+        "12100",
+        "12101"
+      ],
+      "tunel": [
+        "04280",
+        "04071",
+        "37071",
+        "04110",
+        "04121",
+        "04140",
+        "04151",
+        "04190",
+        "37190",
+        "04181"
+      ]
+    },
+    {
+      "date": "2027-01-17",
+      "tramo": "rampa-pajares:la-pola-de-gordon:santa-lucia",
+      "rampa": [
+        "12101",
+        "12102"
+      ],
+      "tunel": [
+        "04080",
+        "04091",
+        "04110",
+        "04121",
+        "37121",
+        "04140",
+        "04151",
+        "04170",
+        "04161",
+        "04190",
+        "37190",
+        "04181"
+      ]
+    },
+    {
+      "date": "2027-01-18",
+      "tramo": "rampa-pajares:santa-lucia:villamanin",
+      "rampa": [
+        "12100",
+        "12101"
+      ],
+      "tunel": [
+        "04060",
+        "04261",
+        "04080",
+        "04091",
+        "04110",
+        "04121",
+        "37121",
+        "04140",
+        "04151",
+        "04170",
+        "04161",
+        "04190",
+        "37190",
+        "04181"
+      ]
+    },
+    {
+      "date": "2027-01-19",
+      "tramo": "rampa-pajares:villamanin:busdongo",
+      "rampa": [
+        "12100",
+        "12101"
+      ],
+      "tunel": [
+        "04060",
+        "04261",
+        "04080",
+        "04091",
+        "04110",
+        "04121",
+        "37121",
+        "04140",
+        "04151",
+        "04170",
+        "04161",
+        "04190",
+        "37190",
+        "04181"
+      ]
+    },
+    {
+      "date": "2027-01-20",
+      "tramo": "rampa-pajares:busdongo:linares-congostinas",
+      "rampa": [
+        "12100",
+        "12101"
+      ],
+      "tunel": [
+        "04060",
+        "04261",
+        "04080",
+        "04091",
+        "04110",
+        "04121",
+        "37121",
+        "04140",
+        "04151",
+        "04170",
+        "04161",
+        "04190",
+        "37190",
+        "04181"
+      ]
+    },
+    {
+      "date": "2027-01-21",
+      "tramo": "rampa-pajares:linares-congostinas:puente-de-los-fierros",
+      "rampa": [
+        "12100",
+        "12101"
+      ],
+      "tunel": [
+        "04060",
+        "04261",
+        "04080",
+        "04091",
+        "04110",
+        "04121",
+        "37121",
+        "04140",
+        "04151",
+        "04170",
+        "04161",
+        "04190",
+        "37190",
+        "04181"
+      ]
+    },
+    {
+      "date": "2027-01-22",
+      "tramo": "rampa-pajares:puente-de-los-fierros:campomanes",
+      "rampa": [
+        "12100",
+        "12101"
+      ],
+      "tunel": [
+        "04060",
+        "04261",
+        "04080",
+        "04091",
+        "04110",
+        "04121",
+        "37121",
+        "04140",
+        "04151",
+        "04170",
+        "04161",
+        "04190",
+        "37190",
+        "04181"
+      ]
+    },
+    {
+      "date": "2027-01-23",
+      "tramo": "rampa-pajares:campomanes:pola-de-lena",
+      "rampa": [
+        "12100",
+        "12101"
+      ],
+      "tunel": [
+        "04280",
+        "04071",
+        "37071",
+        "04110",
+        "04121",
+        "04140",
+        "04151",
+        "04190",
+        "37190",
+        "04181"
+      ]
+    },
+    {
+      "date": "2027-01-24",
+      "tramo": "rampa-pajares:bif-pajares:la-robla",
+      "rampa": [
+        "12101",
+        "12102"
+      ],
+      "tunel": [
+        "04080",
+        "04091",
+        "04110",
+        "04121",
+        "37121",
+        "04140",
+        "04151",
+        "04170",
+        "04161",
+        "04190",
+        "37190",
+        "04181"
+      ]
+    }
+  ],
+  "cierres": [
+    {
+      "date": "2026-12-21",
+      "segment_id": "rampa-pajares:bif-pajares:la-robla",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [
+        "12100",
+        "12101"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "segment_id": "rampa-pajares:la-robla:la-pola-de-gordon",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [
+        "12100",
+        "12101"
+      ]
+    },
+    {
+      "date": "2026-12-27",
+      "segment_id": "rampa-pajares:la-pola-de-gordon:santa-lucia",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [
+        "12101",
+        "12102"
+      ]
+    },
+    {
+      "date": "2026-12-30",
+      "segment_id": "rampa-pajares:santa-lucia:villamanin",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [
+        "12100",
+        "12101"
+      ]
+    },
+    {
+      "date": "2027-01-02",
+      "segment_id": "rampa-pajares:villamanin:busdongo",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [
+        "12100",
+        "12101"
+      ]
+    },
+    {
+      "date": "2027-01-05",
+      "segment_id": "rampa-pajares:busdongo:linares-congostinas",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [
+        "12100",
+        "12101"
+      ]
+    },
+    {
+      "date": "2027-01-08",
+      "segment_id": "rampa-pajares:linares-congostinas:puente-de-los-fierros",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [
+        "12100",
+        "12101"
+      ]
+    },
+    {
+      "date": "2027-01-11",
+      "segment_id": "rampa-pajares:puente-de-los-fierros:campomanes",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [
+        "12100",
+        "12101"
+      ]
+    },
+    {
+      "date": "2027-01-14",
+      "segment_id": "rampa-pajares:campomanes:pola-de-lena",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [
+        "12100",
+        "12101"
+      ]
+    },
+    {
+      "date": "2027-01-17",
+      "segment_id": "leon-oviedo-gijon:la-robla-av:campomanes-av",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [
+        "04080",
+        "04091",
+        "04110",
+        "04121",
+        "04140",
+        "04151",
+        "04161",
+        "04170",
+        "04181",
+        "04190",
+        "37121",
+        "37190"
+      ]
+    },
+    {
+      "date": "2027-01-20",
+      "segment_id": "leon-oviedo-gijon:leon:bif-pajares",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [
+        "04060",
+        "04080",
+        "04091",
+        "04110",
+        "04121",
+        "04140",
+        "04151",
+        "04161",
+        "04170",
+        "04181",
+        "04190",
+        "04261",
+        "12100",
+        "12101",
+        "37121",
+        "37190"
+      ]
+    }
+  ],
+  "rutas": [
+    {
+      "from": "leon",
+      "to": "oviedo",
+      "rampa": 137.9,
+      "variante": 100.9
+    },
+    {
+      "from": "oviedo",
+      "to": "leon",
+      "rampa": 137.9,
+      "variante": 100.9
+    },
+    {
+      "from": "bif-pajares",
+      "to": "pola-de-lena",
+      "rampa": 86.5,
+      "variante": 49.4
+    },
+    {
+      "from": "pola-de-lena",
+      "to": "bif-pajares",
+      "rampa": 86.5,
+      "variante": 49.4
+    }
+  ],
+  "destinos": {
+    "la-robla": [
+      "becerril",
+      "busdongo",
+      "cabezon-del-pisuerga",
+      "calzada-de-asturias",
+      "campomanes",
+      "corcos-aguilarejo",
+      "cubillas-de-santa-marta",
+      "duenas",
+      "el-burgo-ranero",
+      "gijon-sanz-crespo",
+      "grajal",
+      "grijota",
+      "la-pola-de-gordon",
+      "leon",
+      "linares-congostinas",
+      "llamaquique",
+      "mieres-puente",
+      "oviedo",
+      "palanquinos",
+      "palencia",
+      "paredes-de-nava",
+      "pola-de-lena",
+      "puente-de-los-fierros",
+      "sahagun",
+      "santa-lucia",
+      "ujo",
+      "valladolid-universidad",
+      "valladolid-campo-grande",
+      "venta-de-banos",
+      "villada",
+      "villamanin"
+    ],
+    "la-pola-de-gordon": [
+      "becerril",
+      "busdongo",
+      "cabezon-del-pisuerga",
+      "calzada-de-asturias",
+      "campomanes",
+      "corcos-aguilarejo",
+      "cubillas-de-santa-marta",
+      "duenas",
+      "el-burgo-ranero",
+      "gijon-sanz-crespo",
+      "grajal",
+      "grijota",
+      "la-robla",
+      "leon",
+      "linares-congostinas",
+      "llamaquique",
+      "mieres-puente",
+      "oviedo",
+      "palanquinos",
+      "palencia",
+      "paredes-de-nava",
+      "pola-de-lena",
+      "puente-de-los-fierros",
+      "sahagun",
+      "santa-lucia",
+      "ujo",
+      "valladolid-universidad",
+      "valladolid-campo-grande",
+      "venta-de-banos",
+      "villada",
+      "villamanin"
+    ],
+    "santa-lucia": [
+      "becerril",
+      "busdongo",
+      "cabezon-del-pisuerga",
+      "calzada-de-asturias",
+      "campomanes",
+      "corcos-aguilarejo",
+      "cubillas-de-santa-marta",
+      "duenas",
+      "el-burgo-ranero",
+      "gijon-sanz-crespo",
+      "grajal",
+      "grijota",
+      "la-pola-de-gordon",
+      "la-robla",
+      "leon",
+      "linares-congostinas",
+      "llamaquique",
+      "mieres-puente",
+      "oviedo",
+      "palanquinos",
+      "palencia",
+      "paredes-de-nava",
+      "pola-de-lena",
+      "puente-de-los-fierros",
+      "sahagun",
+      "ujo",
+      "valladolid-universidad",
+      "valladolid-campo-grande",
+      "venta-de-banos",
+      "villada",
+      "villamanin"
+    ],
+    "villamanin": [
+      "becerril",
+      "busdongo",
+      "cabezon-del-pisuerga",
+      "calzada-de-asturias",
+      "campomanes",
+      "corcos-aguilarejo",
+      "cubillas-de-santa-marta",
+      "duenas",
+      "el-burgo-ranero",
+      "gijon-sanz-crespo",
+      "grajal",
+      "grijota",
+      "la-pola-de-gordon",
+      "la-robla",
+      "leon",
+      "linares-congostinas",
+      "llamaquique",
+      "mieres-puente",
+      "oviedo",
+      "palanquinos",
+      "palencia",
+      "paredes-de-nava",
+      "pola-de-lena",
+      "puente-de-los-fierros",
+      "sahagun",
+      "santa-lucia",
+      "ujo",
+      "valladolid-universidad",
+      "valladolid-campo-grande",
+      "venta-de-banos",
+      "villada"
+    ],
+    "busdongo": [
+      "becerril",
+      "cabezon-del-pisuerga",
+      "calzada-de-asturias",
+      "campomanes",
+      "corcos-aguilarejo",
+      "cubillas-de-santa-marta",
+      "duenas",
+      "el-burgo-ranero",
+      "gijon-sanz-crespo",
+      "grajal",
+      "grijota",
+      "la-pola-de-gordon",
+      "la-robla",
+      "leon",
+      "linares-congostinas",
+      "llamaquique",
+      "mieres-puente",
+      "oviedo",
+      "palanquinos",
+      "palencia",
+      "paredes-de-nava",
+      "pola-de-lena",
+      "puente-de-los-fierros",
+      "sahagun",
+      "santa-lucia",
+      "ujo",
+      "valladolid-universidad",
+      "valladolid-campo-grande",
+      "venta-de-banos",
+      "villada",
+      "villamanin"
+    ],
+    "linares-congostinas": [
+      "becerril",
+      "busdongo",
+      "cabezon-del-pisuerga",
+      "calzada-de-asturias",
+      "campomanes",
+      "corcos-aguilarejo",
+      "cubillas-de-santa-marta",
+      "duenas",
+      "el-burgo-ranero",
+      "gijon-sanz-crespo",
+      "grajal",
+      "grijota",
+      "la-pola-de-gordon",
+      "la-robla",
+      "leon",
+      "llamaquique",
+      "mieres-puente",
+      "oviedo",
+      "palanquinos",
+      "palencia",
+      "paredes-de-nava",
+      "pola-de-lena",
+      "puente-de-los-fierros",
+      "sahagun",
+      "santa-lucia",
+      "ujo",
+      "valladolid-universidad",
+      "valladolid-campo-grande",
+      "venta-de-banos",
+      "villada",
+      "villamanin"
+    ],
+    "puente-de-los-fierros": [
+      "becerril",
+      "busdongo",
+      "cabezon-del-pisuerga",
+      "calzada-de-asturias",
+      "campomanes",
+      "corcos-aguilarejo",
+      "cubillas-de-santa-marta",
+      "duenas",
+      "el-burgo-ranero",
+      "gijon-sanz-crespo",
+      "grajal",
+      "grijota",
+      "la-pola-de-gordon",
+      "la-robla",
+      "leon",
+      "linares-congostinas",
+      "llamaquique",
+      "mieres-puente",
+      "oviedo",
+      "palanquinos",
+      "palencia",
+      "paredes-de-nava",
+      "pola-de-lena",
+      "sahagun",
+      "santa-lucia",
+      "ujo",
+      "valladolid-universidad",
+      "valladolid-campo-grande",
+      "venta-de-banos",
+      "villada",
+      "villamanin"
+    ],
+    "campomanes": [
+      "becerril",
+      "busdongo",
+      "cabezon-del-pisuerga",
+      "calzada-de-asturias",
+      "corcos-aguilarejo",
+      "cubillas-de-santa-marta",
+      "duenas",
+      "el-burgo-ranero",
+      "gijon-sanz-crespo",
+      "grajal",
+      "grijota",
+      "la-pola-de-gordon",
+      "la-robla",
+      "leon",
+      "linares-congostinas",
+      "llamaquique",
+      "mieres-puente",
+      "oviedo",
+      "palanquinos",
+      "palencia",
+      "paredes-de-nava",
+      "pola-de-lena",
+      "puente-de-los-fierros",
+      "sahagun",
+      "santa-lucia",
+      "ujo",
+      "valladolid-universidad",
+      "valladolid-campo-grande",
+      "venta-de-banos",
+      "villada",
+      "villamanin"
+    ]
+  }
+}
