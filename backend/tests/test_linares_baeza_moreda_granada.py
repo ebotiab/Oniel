@@ -153,7 +153,19 @@ def test_no_train_runs_the_whole_line(
     nodes = {n.spec.id: LineNode(n.spec.id, n.km, n.lon, n.lat) for n in lbmg.nodes}
     segments = [LineSegment(s.id, s.km_from, s.km_to) for s in lbmg.segments]
     trips = select_trips_for_spec(trenes_noviembre, lbmg_spec)
-    assert Counter(t.product for t in trips) == {"Media Distancia": 22, "Alvia": 12}
+    assert Counter(t.product for t in trips) == {"Media Distancia": 10, "Alvia": 12}
+    assert {t.train_number for t in trips} == {
+        "13940",
+        "13942",
+        "13944",
+        "13946",
+        "13951",
+        "13953",
+        "13955",
+        "13957",
+        "02087",
+        "02366",
+    }
     by_route: Counter[tuple[str, ...]] = Counter()
     kinds: Counter[str] = Counter()
     for trip in trips:
@@ -167,8 +179,8 @@ def test_no_train_runs_the_whole_line(
         assert route is None
         by_route[crossed] += 1
         kinds.update(p.kind for p in passes)
-    assert by_route == {tuple(SOUTH): 34}
-    assert kinds == {"publicado": 6, "estimado": 62}
+    assert by_route == {tuple(SOUTH): 22}
+    assert kinds == {"publicado": 6, "estimado": 38}
 
 
 def test_los_cuatro_viajes_de_linares_a_almeria_son_autobuses(

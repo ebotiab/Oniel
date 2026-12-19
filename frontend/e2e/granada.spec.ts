@@ -53,12 +53,18 @@ test.describe('Línea convencional Linares-Baeza – Moreda – Granada', () => 
     await expect(page).toHaveURL(/\/nodo\/bif-almeria$/)
   })
 
-  test('los trenes de Granada a Almería recorren la línea hasta la bifurcación', async ({ page }) => {
+  test('los trenes de Granada a Huércal-Viator utilizan la bifurcación de Almería', async ({ page }) => {
     await page.goto(`/tramo/${LINEA}:iznalloz:granada`)
     await abrirHoja(page)
     await expect(page.getByTestId('detalle-tramo')).toBeVisible()
     await expect(page.getByTestId('tramo-operadores')).toHaveText('Solo Renfe Viajeros')
-    await expect(page.getByTestId('lista-servicios')).toContainText(/Regional \d+ Granada → Almería/)
+    const servicios = page.getByTestId('lista-servicios')
+    await expect(servicios.locator('li')).toHaveCount(10)
+    await expect(servicios).toContainText(/Regional \d+ Granada → Hu[eé]rcal-Viator/)
+    await expect(servicios).toContainText(/Regional \d+ Hu[eé]rcal-Viator → Granada/)
+    await expect(servicios).toContainText('02087')
+    await expect(servicios).toContainText('02366')
+    await expect(servicios).not.toContainText(/37087|37366|Almería/)
     // la ficha dice cuántos de sus trenes tendrían otro camino, como lo da el análisis de la red: cambia
     // con las líneas cargadas (con la alta velocidad de Antequera, Granada quedó unida por los dos lados)
     await expect(page.getByTestId('tramo-alternativa')).toContainText(`${fraseOtroCamino(`${LINEA}:iznalloz:granada`)} en las líneas que Oniel tiene cargadas`)
