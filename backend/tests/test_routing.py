@@ -447,6 +447,8 @@ def test_graph_joins_the_lines_at_their_shared_nodes(graph: Graph, network: Red)
             + 50  # de La Asunción Universidad a Aranguren
             + 11  # de Xàtiva a Alcoi
             + 15  # de Bobadilla a Algeciras
+            + 9
+            + 1  # Moreda a Almería y el enlace con la línea de Granada
             + 4
             + 2  # de la aguja de Las Maravillas a Antequera AV y el cambiador
             + 24  # la vía del Miño, la de Tui y el enlace de Guillarei
@@ -1397,6 +1399,25 @@ def test_las_dos_vias_de_antequera_comparten_estaciones_y_no_andenes(graph: Grap
         assert ib.node_ids.count("aguja-las-maravillas") == 1
 
 
+def test_los_accesos_a_guadix_se_juntan_despues_de_moreda(graph: Graph) -> None:
+    for primero, ultimo in [
+        ("granada", "almeria"),
+        ("almeria", "granada"),
+        ("moreda", "almeria"),
+        ("almeria", "moreda"),
+    ]:
+        ruta = find_routes(graph, primero, ultimo)[0]
+        granada = "granada" in (primero, ultimo)
+        assert ("moreda" in ruta.node_ids) == (not granada)
+        assert ("bif-almeria" in ruta.node_ids) == granada
+        assert ruta.node_ids.count("bif-granada") == 1
+        assert {"guadix", "hueneja-dolar", "gador", "huercal-viator"} <= set(ruta.node_ids)
+        assert sum(i.startswith("moreda-guadix-almeria:") for i in ruta.segment_ids) == (
+            8 if granada else 9
+        )
+        assert sum(i.startswith("enlace-moreda:") for i in ruta.segment_ids) == int(granada)
+
+
 def test_el_camino_a_algeciras_pasa_una_sola_vez_por_bobadilla(graph: Graph) -> None:
     for a, b in [("osuna", "algeciras"), ("algeciras", "osuna")]:
         ruta = find_routes(graph, a, b)[0]
@@ -1739,6 +1760,7 @@ def test_no_route_turns_a_corner_of_the_link_triangle(graph: Graph) -> None:
         "enlace-medina-av-salamanca": "lav-olmedo-ourense",
         "enlace-el-chaparral-arroyo-de-la-herrera": "lav-plasencia-badajoz",
         "enlace-cambiador-antequera": LAV_MALAGA,
+        "enlace-moreda": "moreda-guadix-almeria",
     }
     side_alicante = f"{LAV_ALICANTE}:bif-murcia:monforte-del-cid-av"
     side_murcia = f"{LAV_MURCIA}:bif-murcia:bif-vinalopo"
@@ -1774,6 +1796,9 @@ def test_no_route_turns_a_corner_of_the_link_triangle(graph: Graph) -> None:
     } == {
         "hospitalet-sants:l-hospitalet-de-llobregat:barcelona-sants": 0,
         "enlace-cambiador-antequera:antequera-santa-ana:cambiador-antequera": 0,
+        "enlace-moreda:bif-almeria:bif-granada": 0,
+        "linares-baeza-moreda-granada:moreda:bif-almeria": 1,
+        "moreda-guadix-almeria:moreda:bif-granada": 2,
         "enlace-cambiador-clasificacion:bif-estadio-municipal:cambiador-clasificacion": 0,
         "enlace-cambiador-vilecha:aguja-cambiador-vilecha:cambiador-vilecha": 0,
         "enlace-quintana-raneros:bif-quintana:rio-bernesga": 0,

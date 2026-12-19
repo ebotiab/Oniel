@@ -260,6 +260,8 @@ def test_validate_reports_coverage_and_unregistered_sources(tmp_path: Path) -> N
             "bobadilla-ronda-algeciras": 15,
             "antequera-av-las-maravillas": 6,
             "enlace-cambiador-antequera": 2,
+            "moreda-guadix-almeria": 9,
+            "enlace-moreda": 1,
             "guillarei-tui": 3,
             "enlace-guillarei": 1,
             "guadalajara-casetas": 35,
@@ -327,6 +329,8 @@ def test_validate_reports_coverage_and_unregistered_sources(tmp_path: Path) -> N
             "bobadilla-ronda-algeciras": 15,
             "antequera-av-las-maravillas": 6,
             "enlace-cambiador-antequera": 2,
+            "moreda-guadix-almeria": 9,
+            "enlace-moreda": 1,
             "lav-olmedo-ourense": 1,
             "guillarei-tui": 3,
             "enlace-guillarei": 1,
@@ -414,6 +418,8 @@ def test_validate_reports_coverage_and_unregistered_sources(tmp_path: Path) -> N
             "utrera-osuna-bobadilla": 11,
             # El límite de 155 km/h del tramo común se declara en la línea de Osuna.
             "antequera-av-las-maravillas": 3,
+            "moreda-guadix-almeria": 8,
+            "enlace-moreda": 1,
             "bobadilla-el-chorro-malaga": 5,
             "ferrol-ribadeo": 51,
             "ribadeo-pravia": 35,
@@ -680,6 +686,18 @@ def test_every_segment_of_every_loaded_line_has_its_signalling_with_source_and_d
                             BLOQUEO: "bau" if via_unica else "bab",
                             MANDO: "ctc",
                         }[attribute]
+                    )
+                    continue
+                if net.spec.line.id in {"moreda-guadix-almeria", "enlace-moreda"}:
+                    assert value.checked_on == dt.date(2026, 12, 18)
+                    assert value.source_id == (
+                        DR
+                        if net.spec.line.id == "enlace-moreda"
+                        else "transportes-equipamiento-410"
+                    )
+                    assert (
+                        value.value
+                        == {PROTECCION_TREN: "asfa", BLOQUEO: "bau", MANDO: "ctc"}[attribute]
                     )
                     continue
                 if net.spec.line.id == "enlace-cambiador-antequera":

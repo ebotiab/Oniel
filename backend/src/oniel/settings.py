@@ -151,6 +151,8 @@ class Settings(BaseSettings):
         "utrera-osuna-bobadilla",
         "antequera-av-las-maravillas",
         "enlace-cambiador-antequera",
+        "moreda-guadix-almeria",
+        "enlace-moreda",
         "bobadilla-el-chorro-malaga",
     ]
 

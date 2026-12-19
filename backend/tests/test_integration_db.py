@@ -444,6 +444,8 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
         ("bobadilla-ronda-algeciras", 0, 0, {}),
         ("antequera-av-las-maravillas", 0, 0, {}),
         ("enlace-cambiador-antequera", 0, 0, {}),
+        ("moreda-guadix-almeria", 22, 10, {"estimado": 130, "publicado": 24}),
+        ("enlace-moreda", 22, 10, {"estimado": 22}),
         ("guillarei-tui", 0, 0, {}),
         ("enlace-guillarei", 0, 0, {}),
     ):
@@ -742,6 +744,7 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
         + 1  # Xàtiva – Alcoi
         + 1  # Bobadilla – Ronda – Algeciras
         + 2  # Las Maravillas y el cambiador de Antequera
+        + 2  # de Moreda a Almería y su enlace con Granada
         + 1  # Guadalajara a Casetas
         + 1  # Madrid a Guadalajara
     )
@@ -858,6 +861,8 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
         + 50  # de La Asunción Universidad a Aranguren
         + 11  # de Xàtiva a Alcoi
         + 15  # de Bobadilla a Algeciras
+        + 9
+        + 1  # de Moreda a Almería y el enlace con Granada
         + 4
         + 2  # acceso a Antequera AV desde la aguja de Las Maravillas y cambiador
         + 35  # Guadalajara a Casetas por el valle del Jalón
@@ -928,6 +933,7 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
     renfe_passes += 301 + 724  # Córdoba a Sevilla por Palma del Río
     renfe_passes += 300 + 428  # la 520 por Puertollano y Cabeza del Buey
     renfe_passes += 76 + 374  # de la bifurcación Utrera a Bobadilla
+    renfe_passes += 24 + 130 + 22  # a Huércal-Viator desde la bifurcación Almería
     renfe_passes += 35 + 121  # de Bobadilla a Málaga por El Chorro
     renfe_passes += 8 * 51  # ocho regionales de la costa de Galicia
     renfe_passes += 4 * (35 + 9 + 9)  # en Trubia hay dos visitas a un solo tramo
@@ -1212,6 +1218,8 @@ async def test_network_endpoint(client: httpx.AsyncClient) -> None:
         + 50  # de La Asunción Universidad a Aranguren
         + 11  # de Xàtiva a Alcoi
         + 15  # de Bobadilla a Algeciras
+        + 9
+        + 1  # de Moreda a Almería y el enlace con Granada
         + 4
         + 2  # acceso a Antequera AV desde la aguja de Las Maravillas y cambiador
         + 35  # Guadalajara a Casetas por el valle del Jalón
@@ -1321,6 +1329,8 @@ async def test_network_endpoint(client: httpx.AsyncClient) -> None:
         "bobadilla-ronda-algeciras",
         "antequera-av-las-maravillas",
         "enlace-cambiador-antequera",
+        "moreda-guadix-almeria",
+        "enlace-moreda",
         "guadalajara-casetas",
         "pamplona-altsasu",
         "enlace-altsasu-vitoria",
@@ -1397,6 +1407,8 @@ async def test_network_endpoint(client: httpx.AsyncClient) -> None:
     assert sum(1 for s in single if s["line_id"] == "bobadilla-ronda-algeciras") == 15
     assert sum(1 for s in single if s["line_id"] == "antequera-av-las-maravillas") == 4
     assert sum(1 for s in single if s["line_id"] == "enlace-cambiador-antequera") == 2
+    assert sum(1 for s in single if s["line_id"] == "moreda-guadix-almeria") == 9
+    assert sum(1 for s in single if s["line_id"] == "enlace-moreda") == 1
     assert sum(1 for s in single if s["line_id"] == "ourense-vigo-guixar") == 20
     assert sum(1 for s in single if s["line_id"] == "guillarei-tui") == 3
     assert sum(1 for s in single if s["line_id"] == "enlace-guillarei") == 1
@@ -1583,6 +1595,8 @@ async def test_network_endpoint(client: httpx.AsyncClient) -> None:
         "bobadilla-ronda-algeciras",
         "antequera-av-las-maravillas",
         "enlace-cambiador-antequera",
+        "moreda-guadix-almeria",
+        "enlace-moreda",
     ]
     # Los accesos de Planetario y El Chaparral ya tienen vía propia en el índice.
     assert "conv-madrid-extremadura" not in connections
@@ -1595,10 +1609,15 @@ async def test_network_endpoint(client: httpx.AsyncClient) -> None:
         assert {n["line_id"] for n in data["nodes"] if n["id"] == nodo} == {enlace, vecina}
     planetario = sorted(n["line_id"] for n in data["nodes"] if n["id"] == "bif-planetario")
     assert planetario == [CONV, MADRID_PLASENCIA]
-    # la conexión a trazos de Linares-Baeza hacia Almería también desaparece: la línea cargada
-    # llega a Moreda, y de allí sale a trazos lo que falta hasta Guadix y Almería
+    # Los dos accesos a Guadix ya tienen trazado. Los trenes de Granada evitan Moreda.
     assert "conv-linares-almeria" not in connections
-    assert connections["conv-moreda-almeria"] == "moreda"
+    assert "conv-moreda-almeria" not in connections
+    for n, ids in [
+        ("moreda", {LBMG, "moreda-guadix-almeria"}),
+        ("bif-almeria", {LBMG, "enlace-moreda"}),
+        ("bif-granada", {"enlace-moreda", "moreda-guadix-almeria"}),
+    ]:
+        assert {v["line_id"] for v in data["nodes"] if v["id"] == n} == ids
     # Las líneas de Málaga y Granada y su enlace ya son navegables.
     assert "av-antequera-granada" not in connections and "lav-cordoba-malaga" not in connections
     assert "lav-antequera-malaga" not in connections
@@ -1768,6 +1787,8 @@ async def test_segments_carry_their_attributes_with_source_and_date(
         + 50  # de La Asunción Universidad a Aranguren
         + 11  # de Xàtiva a Alcoi
         + 15  # de Bobadilla a Algeciras
+        + 9
+        + 1  # de Moreda a Almería y el enlace con Granada
         + 4
         + 2  # acceso a Antequera AV desde la aguja de Las Maravillas y cambiador
         + 35  # Guadalajara a Casetas por el valle del Jalón
@@ -1938,6 +1959,13 @@ async def test_segments_carry_their_attributes_with_source_and_date(
         if s["attribute"] == "tracks" and s["segment_id"].startswith("bobadilla-ronda-algeciras:")
     }
     assert len(ronda) == 15
+    guadix = {
+        s["segment_id"]
+        for s in rows
+        if s["attribute"] == "tracks" and s["segment_id"].startswith("moreda-guadix-almeria:")
+    }
+    enlace_moreda = {"enlace-moreda:bif-almeria:bif-granada"}
+    assert len(guadix) == 9
     maravillas = {
         s["segment_id"]
         for s in rows
@@ -2390,6 +2418,16 @@ async def test_segments_carry_their_attributes_with_source_and_date(
             if k.split(":")[1] != "bif-la-veronica"
         },
         **{
+            k: 140
+            if k.split(":")[1] in {"bif-granada", "benalua-de-guadix", "guadix"}
+            else 160
+            if k.split(":")[1] in {"hueneja-dolar", "finana"}
+            else 100
+            for k in guadix
+            if k.split(":")[1] != "moreda"
+        },
+        **dict.fromkeys(enlace_moreda, 90),
+        **{
             k: 50 if k.split(":")[1] == "enlace-los-prados" else 160
             for k in chorro
             if k != cabecera_malaga
@@ -2516,6 +2554,13 @@ async def test_segments_carry_their_attributes_with_source_and_date(
         **dict.fromkeys(alcoi, "Sin electrificar"),
         **dict.fromkeys(ronda, "Sin electrificar"),
         **{
+            k: "Sin electrificar"
+            if k.split(":")[1] in {"moreda", "bif-granada", "benalua-de-guadix", "guadix"}
+            else "3 kV CC"
+            for k in guadix
+        },
+        **dict.fromkeys(enlace_moreda, "Sin electrificar"),
+        **{
             k: "3 kV CC" if k.split(":")[1] == "aguja-las-maravillas" else "Sin electrificar"
             for k in maravillas
         },
@@ -2612,6 +2657,7 @@ async def test_segments_carry_their_attributes_with_source_and_date(
     assert {values[s] for s in robla} == {"metrico"}
     assert {values[s] for s in alcoi} == {"iberico"}
     assert {values[s] for s in ronda} == {"iberico"}
+    assert {values[s] for s in guadix | enlace_moreda} == {"iberico"}
     assert {values[s] for s in maravillas} == {"iberico"}
     assert {s.split(":")[1]: values[s] for s in cambiador_antequera} == {
         "antequera-santa-ana": "estandar",
@@ -2683,6 +2729,8 @@ async def test_segments_carry_their_attributes_with_source_and_date(
         *robla,
         *alcoi,
         *ronda,
+        *guadix,
+        *enlace_moreda,
         *maravillas,
         *cambiador_antequera,
         valorio,
@@ -2919,6 +2967,7 @@ async def test_projects_are_served_with_their_status_milestones_and_sketch(
         "bobadilla-algeciras-2026-03-16",
         "antequera-av-maravillas-2026-03-16",
         "cambiador-antequera-2026-04-30",
+        "huercal-almeria-2024-03-05",
     }
 
 
@@ -3278,6 +3327,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
         + 48  # La Calzada marca el comienzo de la catenaria
         + 11  # El Genovés a Alcoi
         + 15  # Campillos a Algeciras
+        + 7  # Benalúa de Guadix a Almería
         + 32  # de Guadalajara a Grisén, sin repetir Calatayud ni Casetas
         + 1  # Alcalá de Henares
     )
@@ -3531,6 +3581,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
             + 4  # dependencias, bloqueos y restricción de capacidad de la 420
             + 4  # 468 y cambiador de Antequera
             + 2  # el plan de Huércal-Viator y el cuadro de los trenes de Madrid
+            + 5  # dependencias, trazado, equipamiento y corte antes de Almería
             + 4  # paradas del Jalón, dos relaciones y estudio de Transportes
             + 3  # dependencias y dos anejos del estudio de Hortaleza
         )
@@ -3602,7 +3653,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
     assert "la línea convencional Madrid – Guadalajara" in cov["notice"]
     assert "la línea convencional Torralba – Soria" in cov["notice"]
     assert (
-        "la línea convencional Valladolid – Burgos, la línea convencional Venta de Baños – Palencia, la línea convencional Palencia – León, la línea convencional Villabona de Asturias – Avilés, la línea convencional Quintana-Raneros – Ponferrada, la línea convencional Ponferrada – Monforte de Lemos, la línea convencional Monforte de Lemos – Ourense, la línea convencional Monforte de Lemos – Lugo – A Coruña, la línea convencional Betanzos-Infesta – Ferrol, la línea convencional Ourense – Vigo-Guixar, la línea convencional Guillarei – Tui – Frontera portuguesa, la línea convencional Angueira – Padrón – Vilagarcía de Arousa, la línea convencional Faxil – Portela – San Amaro, la línea convencional Arcade – Cesantes – Redondela, la línea convencional Ourense – O Carballiño – Santiago de Compostela, la línea convencional Medina del Campo – Zamora – Puebla de Sanabria, la línea convencional Cáceres – Valencia de Alcántara, la línea convencional Mérida – Zafra – Los Rosales, la línea convencional Zafra – Huelva, la línea convencional Córdoba – Sevilla por Palma del Río, la línea convencional Ciudad Real – Mérida por Puertollano, la línea convencional Bifurcación Utrera – Bobadilla por Osuna, la línea convencional Bobadilla – Málaga por El Chorro, la línea de ancho métrico Ferrol – Ribadeo, la línea de ancho métrico Ribadeo – Pravia, la línea de ancho métrico Pravia – Trubia, la línea de ancho métrico Oviedo – Trubia, la línea de ancho métrico Oviedo – Llanes – Santander, la línea de ancho métrico Santander – Bilbao La Concordia, la línea de ancho métrico La Asunción Universidad – Aranguren, la línea convencional Xàtiva – Alcoi, la línea convencional Bobadilla – Ronda – Algeciras y la línea convencional Antequera-Santa Ana – Las Maravillas – Antequera AV"
+        "la línea convencional Valladolid – Burgos, la línea convencional Venta de Baños – Palencia, la línea convencional Palencia – León, la línea convencional Villabona de Asturias – Avilés, la línea convencional Quintana-Raneros – Ponferrada, la línea convencional Ponferrada – Monforte de Lemos, la línea convencional Monforte de Lemos – Ourense, la línea convencional Monforte de Lemos – Lugo – A Coruña, la línea convencional Betanzos-Infesta – Ferrol, la línea convencional Ourense – Vigo-Guixar, la línea convencional Guillarei – Tui – Frontera portuguesa, la línea convencional Angueira – Padrón – Vilagarcía de Arousa, la línea convencional Faxil – Portela – San Amaro, la línea convencional Arcade – Cesantes – Redondela, la línea convencional Ourense – O Carballiño – Santiago de Compostela, la línea convencional Medina del Campo – Zamora – Puebla de Sanabria, la línea convencional Cáceres – Valencia de Alcántara, la línea convencional Mérida – Zafra – Los Rosales, la línea convencional Zafra – Huelva, la línea convencional Córdoba – Sevilla por Palma del Río, la línea convencional Ciudad Real – Mérida por Puertollano, la línea convencional Bifurcación Utrera – Bobadilla por Osuna, la línea convencional Bobadilla – Málaga por El Chorro, la línea de ancho métrico Ferrol – Ribadeo, la línea de ancho métrico Ribadeo – Pravia, la línea de ancho métrico Pravia – Trubia, la línea de ancho métrico Oviedo – Trubia, la línea de ancho métrico Oviedo – Llanes – Santander, la línea de ancho métrico Santander – Bilbao La Concordia, la línea de ancho métrico La Asunción Universidad – Aranguren, la línea convencional Xàtiva – Alcoi, la línea convencional Bobadilla – Ronda – Algeciras, la línea convencional Antequera-Santa Ana – Las Maravillas – Antequera AV y la línea convencional Moreda – Guadix – Almería"
         in cov["notice"]
     )
     assert [line["id"] for line in cov["lines"]] == [
@@ -3727,6 +3778,8 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
         "bobadilla-ronda-algeciras",
         "antequera-av-las-maravillas",
         "enlace-cambiador-antequera",
+        "moreda-guadix-almeria",
+        "enlace-moreda",
     ]
     # la cobertura dice de qué conjunto de datos salen las cifras y el día de referencia
     # un conjunto por fuente de horarios: el de Ouigo y el de Renfe
@@ -3881,6 +3934,8 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
         "bobadilla-ronda-algeciras": ["renfe"],
         "antequera-av-las-maravillas": ["renfe"],
         "enlace-cambiador-antequera": ["renfe"],
+        "moreda-guadix-almeria": ["renfe"],
+        "enlace-moreda": ["renfe"],
         "guadalajara-casetas": ["renfe"],
         "madrid-guadalajara": ["renfe"],
         "logrono-miranda": ["renfe"],
@@ -5217,6 +5272,8 @@ async def test_alternatives_count_the_trains_of_each_segment(client: httpx.Async
         "bobadilla-ronda-algeciras",
         "antequera-av-las-maravillas",
         "enlace-cambiador-antequera",
+        "moreda-guadix-almeria",
+        "enlace-moreda",
     ]
     # ningún operador declarado se queda sin trenes: los de Iryo salen de una compilación no oficial
     assert out["missing_operator_ids"] == []
@@ -5445,6 +5502,8 @@ async def test_snapshot_parts_add_up_to_the_whole_network(
         "bobadilla-ronda-algeciras",
         "antequera-av-las-maravillas",
         "enlace-cambiador-antequera",
+        "moreda-guadix-almeria",
+        "enlace-moreda",
     ]
     assert sorted(p.name for p in (tmp_path / "lines").iterdir()) == sorted(
         f"{line}.json" for line in result["lines"]
