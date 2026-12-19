@@ -94,7 +94,7 @@ test.describe('Tramos sin otro camino', () => {
     await expect(grupos.filter({ hasText: '27 trenes entre Madrid-Puerta de Atocha y Málaga-María Zambrano' })).toHaveCount(1)
     await expect(grupos.filter({ hasText: '3 trenes entre Madrid-Puerta de Atocha y Bifurcación de Majarabique' })).toHaveCount(1)
     await expect(grupos.first()).toHaveText(
-      '32 trenes entre Madrid-Puerta de Atocha y Sevilla-Santa Justa: otro camino por la línea convencional Madrid – Alcázar de San Juan – Córdoba, la línea convencional Córdoba – Sevilla por Palma del Río y la línea convencional Sevilla – Huelva, 100 km y 2 h 6 min más (569,9 km en vez de 470,3).',
+      '32 trenes entre Madrid-Puerta de Atocha y Sevilla-Santa Justa: otro camino por la línea convencional Madrid – Alcázar de San Juan – Córdoba, la línea convencional Córdoba – Sevilla por Palma del Río y la línea convencional Sevilla – Huelva, 100 km y 2 h 6 min más (569,9 km en vez de 470,4).',
     )
     // para los de Granada el otro camino, por Moreda, es más corto
     await expect(grupos.nth(3)).toContainText('6 trenes entre Madrid-Puerta de Atocha y Cádiz')

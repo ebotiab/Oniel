@@ -28,7 +28,7 @@ test.describe('Comparador de recorridos: qué se enseña', () => {
     const hoy = bySegment(activeInterruptions(red, '2026-12-21'))
     const murcia = 'murcia-del-carmen'
     for (const [madrid, viaCieza, viaCuenca, viaAlcazar, altaVelocidad] of [
-      [MADRID, 443.7, 479.6, 485.8, 521.7],
+      [MADRID, 443.7, 479.7, 485.8, 521.8],
       ['madrid-chamartin', 451.2, 487.4, 493.4, 529.5],
     ] as const) {
       for (const [a, b] of [[madrid, murcia], [murcia, madrid]] as const) {
@@ -76,7 +76,7 @@ test.describe('Comparador de recorridos: qué se enseña', () => {
 
   test('de Madrid a Córdoba solo enlazan las vías de cada ancho', () => {
     const c = compararRecorridos(grafo, red, MADRID, 'cordoba', sinCortes)
-    expect(c.recorridos.map((r) => r.route.length_km)).toEqual([343.6, 440.7])
+    expect(c.recorridos.map((r) => r.route.length_km)).toEqual([343.7, 440.7])
     expect(c.recorridos.map((r) => r.titulo)).toEqual(['Por la alta velocidad', 'Por la línea convencional'])
     expect(c.recorridos.map((r) => r.lineas)).toEqual([null, null])
     expect(c.ocultos).toBe(0)
@@ -111,7 +111,7 @@ test.describe('Comparador de recorridos: qué se enseña', () => {
 
   test('un cierre en la alta velocidad señala el recorrido por Manzanares como alternativa', () => {
     const c = compararRecorridos(grafo, red, MADRID, 'ciudad-real', sinCortes, `c~${URDA_CIUDAD_REAL}`)
-    expect(c.recorridos.map((r) => r.route.length_km)).toEqual([170.8, 260.5])
+    expect(c.recorridos.map((r) => r.route.length_km)).toEqual([170.9, 260.5])
     expect(c.recorridos[0]!.cortes).toEqual([{ id: URDA_CIUDAD_REAL, from_name: 'Urda', to_name: 'Ciudad Real', interruption: null }])
     expect(c.recorridos.map((r) => r.alternativa)).toEqual([false, true])
     expect(c.escenario).toEqual(['cierre de Urda – Ciudad Real'])
@@ -226,7 +226,7 @@ test.describe('Comparador de recorridos: la vista', () => {
     await expect(recorridos).toHaveCount(2)
     await expect(page.getByTestId('recorridos-resumen')).toContainText('Dos recorridos, del más corto al más largo.')
     await expect(recorridos.nth(0)).toContainText('Por la alta velocidad')
-    await expect(recorridos.nth(0)).toContainText('343,6 km · 1 h 20 min sin paradas · sin vía única')
+    await expect(recorridos.nth(0)).toContainText('343,7 km · 1 h 20 min sin paradas · sin vía única')
     await expect(recorridos.nth(0)).toContainText('Pasa por Ciudad Real, Puertollano y Villanueva de Córdoba.')
     await expect(recorridos.nth(1)).toContainText('Por la línea convencional')
     await expect(recorridos.nth(1)).toContainText('440,7 km · 3 h 6 min sin paradas · 194,1 km de vía única')
@@ -299,7 +299,7 @@ test.describe('Comparador de recorridos: la vista', () => {
     const recorridos = page.getByTestId('recorrido')
     await expect(recorridos).toHaveCount(2)
     await expect(page.getByTestId('recorridos-escenario')).toContainText('cierre de Urda – Ciudad Real')
-    await expect(recorridos.nth(0)).toContainText('170,8 km')
+    await expect(recorridos.nth(0)).toContainText('170,9 km')
     await expect(recorridos.nth(0).getByTestId('recorrido-corte').first()).toBeVisible()
     await expect(recorridos.nth(0)).toContainText('Cerrado en este supuesto entre Urda y Ciudad Real.')
     await expect(recorridos.nth(1)).toContainText('Por Manzanares')
@@ -361,7 +361,7 @@ test.describe('Comparador de recorridos: la vista', () => {
     }
     // donde no hace falta invertirla, la frase no sale
     await page.goto('/recorridos/madrid-puerta-de-atocha/cordoba')
-    await expect(page.getByTestId('recorrido').first()).toContainText('343,6 km')
+    await expect(page.getByTestId('recorrido').first()).toContainText('343,7 km')
     await expect(page.getByTestId('recorrido-inversion')).toHaveCount(0)
   })
 

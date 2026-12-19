@@ -53,7 +53,7 @@ test.describe('Los ramales de alta velocidad a Toledo y a Huesca', () => {
     await page.goto('/recorridos/madrid-puerta-de-atocha/toledo')
     const recorridos = page.getByTestId('recorrido')
     await expect(recorridos.first()).toBeVisible()
-    await expect(recorridos.first()).toContainText('74,9 km')
+    await expect(recorridos.first()).toContainText('75,1 km')
     await expect(recorridos.first().getByTestId('recorrido-trenes')).toContainText(/\d+ trenes directos en el horario del /)
     await page.goto('/recorridos/madrid-puerta-de-atocha/huesca')
     await expect(recorridos.first()).toBeVisible()

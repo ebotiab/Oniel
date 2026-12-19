@@ -118,7 +118,7 @@ test('los Avant de refuerzo del 16 de diciembre pasan por Almagro sin llegar en 
     const desvio = alternativa.locator('p.texto').first()
     await expect(desvio).toContainText('Madrid-Puerta de Atocha')
     await expect(desvio).toContainText(/encadena 2 líneas: línea convencional Madrid – Alcázar de San Juan – Córdoba hasta Manzanares y línea convencional Manzanares – Ciudad Real hasta Ciudad Real/)
-    await expect(desvio).toContainText(/260,5 km frente a 170,8 km por la línea cerrada, con 64,4 km de vía única/)
+    await expect(desvio).toContainText(/260,5 km frente a 170,9 km por la línea cerrada, con 64,4 km de vía única/)
     // la convencional entera, de Madrid a Córdoba, sigue apareciendo como antes
     await expect(alternativa.locator('p.texto:not(.suave)')).toHaveCount(8)
     await expect(alternativa).toContainText('688,3 km')

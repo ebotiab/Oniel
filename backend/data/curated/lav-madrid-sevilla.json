@@ -17,8 +17,63 @@
     "description": "Une Madrid-Puerta de Atocha con Sevilla-Santa Justa pasando por Ciudad Real, Puertollano y Córdoba. Fue la primera línea de alta velocidad de España: se abrió en abril de 1992 y tiene dos vías de ancho estándar, electrificadas a 25 kV.\n\nDe ella salen el ramal de Toledo en La Sagra, las líneas de Levante en Torrejón de Velasco y la de Málaga en Córdoba, por la que también se llega a Granada. Un enlace en el entorno de Madrid permite que los trenes de Barcelona continúen hacia Andalucía sin entrar en Atocha.\n\nLos horarios cargados incluyen AVE, Avant, Intercity y AVLO de Renfe, además de Ouigo e Iryo. Algunos recorren solo una parte de la línea y siguen por sus bifurcaciones. Son servicios programados: su presencia en el horario no confirma que circulen durante una interrupción.\n\nLa última comprobación registrada, del 25 de noviembre de 2026, señala la circulación suspendida entre La Sagra y Córdoba desde el 28 de octubre, según Adif. Madrid–Toledo y Málaga–Sevilla siguen en servicio según ese aviso. El detalle y las fuentes de la interrupción se consultan en su ficha.",
     "geometry_source": {
       "source_id": "osm-relation-1254828",
-      "file": "raw/osm/relation_1254828_ave_madrid_sevilla_2026-11-08.json",
-      "relation_id": 1254828
+      "parts": [
+        {
+          "source_id": "osm-atocha-via-7",
+          "file": "raw/osm/via_7_atocha_2026-12-19.json",
+          "way_id": 1071149141,
+          "from": [
+            -3.6902598,
+            40.4059955
+          ],
+          "to": [
+            -3.6895522,
+            40.4053532
+          ]
+        },
+        {
+          "source_id": "osm-relation-1254828",
+          "file": "raw/osm/relation_1254828_ave_madrid_sevilla_2026-11-08.json",
+          "relation_id": 1254828,
+          "from": [
+            -3.6895522,
+            40.4053532
+          ],
+          "to": [
+            -4.50635,
+            38.1857321
+          ]
+        },
+        {
+          "source_id": "adif-tramos-v68",
+          "file": "raw/adif/tramos_2026-12-16.geojson.gz",
+          "adif_sections": [
+            "140100130"
+          ],
+          "from": [
+            -4.50635,
+            38.1857321
+          ],
+          "to": [
+            -4.5043654,
+            38.1713546
+          ],
+          "trim": true
+        },
+        {
+          "source_id": "osm-relation-1254828",
+          "file": "raw/osm/relation_1254828_ave_madrid_sevilla_2026-11-08.json",
+          "relation_id": 1254828,
+          "from": [
+            -4.5043654,
+            38.1713546
+          ],
+          "to": [
+            -5.974927,
+            37.392496
+          ]
+        }
+      ]
     },
     "verification_source_id": "adif-mapa-red"
   },
@@ -127,10 +182,12 @@
       "name": "Bifurcación La Sagra",
       "kind": "bifurcacion",
       "position": {
-        "km": 52.7
+        "lon": -3.8360015,
+        "lat": 39.9907849
       },
       "reference_pk_km": 52.7,
-      "description": "Arranque del ramal de alta velocidad a Toledo. Junto a ella está el PAET de La Sagra."
+      "description": "Arranque del ramal de alta velocidad a Toledo. Junto a ella está el PAET de La Sagra.",
+      "source_id": "osm-relation-1254828"
     },
     {
       "id": "urda",
@@ -215,7 +272,8 @@
       "name": "Adamuz",
       "kind": "pb",
       "position": {
-        "km": 317.8
+        "lon": -4.5616193197545,
+        "lat": 38.0200070143047
       },
       "reference_pk_km": 317.8,
       "description": "Puesto de banalización (PB) en el término de Adamuz (Córdoba), en el tramo de túneles de Sierra Morena. Permite pasar los trenes de una vía a la otra.",
@@ -227,7 +285,8 @@
             "url": "https://es.wikipedia.org/wiki/Accidente_ferroviario_de_Adamuz"
           }
         ]
-      }
+      },
+      "source_id": "adif-dependencias-adamuz"
     },
     {
       "id": "cordoba",

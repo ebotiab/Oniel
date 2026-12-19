@@ -90,7 +90,7 @@ test('Los dos directos pasan por la 010 al salir de Atocha o al llegar a ella', 
   for (const [origen, destino] of [[atocha, castello], [castello, atocha]] as const) {
     await page.goto(`/recorridos/${origen}/${destino}`)
     const ruta = page.getByTestId('recorrido').first()
-    await expect(ruta).toContainText('462,6 km')
+    await expect(ruta).toContainText('462,7 km')
     await expect(ruta.getByTestId('recorrido-inversion')).toContainText('Joaquín Sorolla')
     await expect(ruta.getByTestId('recorrido-trenes')).toContainText('2 trenes directos')
     await expect(page.getByTestId('recorridos-trenes-fuera')).toHaveCount(0)

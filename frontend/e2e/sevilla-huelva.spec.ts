@@ -63,7 +63,7 @@ test.describe('Línea convencional de Sevilla a Huelva', () => {
 
   test('el comparador lleva de Madrid a Huelva por la alta velocidad y Santa Justa', () => {
     const [primera] = findRoutes(grafo, ATOCHA, 'huelva')
-    expect(primera.length_km).toBe(587.2)
+    expect(primera.length_km).toBe(587.3)
     expect(primera.line_ids).toEqual([LAV_SEVILLA, 'cordoba-sevilla-convencional', LINEA])
     expect(primera.node_ids).toContain('cambiador-majarabique')
     expect(primera.reverse_node_ids).toEqual([SANTA_JUSTA])
@@ -111,7 +111,7 @@ test.describe('Línea convencional de Sevilla a Huelva', () => {
     await page.goto(`/recorridos/${ATOCHA}/huelva`)
     const recorrido = page.getByTestId('recorrido').first()
     await expect(recorrido).toBeVisible()
-    await expect(recorrido).toContainText('587,2 km')
+    await expect(recorrido).toContainText('587,3 km')
     await expect(recorrido).toContainText('Sevilla-Santa Justa')
   })
 })

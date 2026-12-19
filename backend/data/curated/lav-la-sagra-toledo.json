@@ -34,7 +34,7 @@
     {"id": "renfe", "name": "Renfe Viajeros", "role": "operador", "source_id": "renfe-gtfs-av-ld-md"}
   ],
   "nodes": [
-    {"id": "bif-la-sagra", "name": "Bifurcación La Sagra", "kind": "bifurcacion", "shared": true, "position": {"lon": -3.835908, "lat": 39.991107}, "reference_pk_km": 0.0},
+    {"id": "bif-la-sagra", "name": "Bifurcación La Sagra", "kind": "bifurcacion", "shared": true, "position": {"lon": -3.8360015, "lat": 39.9907849}, "reference_pk_km": 0.0},
     {"id": "toledo", "name": "Toledo", "kind": "estacion", "adif_code": "92102", "position": {"lon": -4.0108266, "lat": 39.8625625}, "reference_pk_km": 20.842,
      "description": "Estación término del ramal, abierta a la alta velocidad en noviembre de 2005 en el edificio neomudéjar de 1919. Solo llegan trenes Avant: casi todos van y vienen de Madrid-Puerta de Atocha, y uno al día en cada sentido sigue hasta Cuenca y Albacete."}
   ],

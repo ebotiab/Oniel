@@ -106,7 +106,7 @@ test.describe('La línea de alta velocidad Madrid – Cuenca – Valencia', () =
     await expect(recorridos.first()).toContainText('Recorre dos líneas')
     await page.goto('/recorridos/madrid-puerta-de-atocha/cuenca-fernando-zobel')
     await expect(recorridos.first()).toBeVisible()
-    await expect(recorridos.first()).toContainText('187,7 km')
+    await expect(recorridos.first()).toContainText('187,8 km')
     await expect(recorridos.first()).toContainText('Recorre dos líneas')
   })
 

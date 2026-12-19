@@ -62,7 +62,7 @@ test.describe('La alta velocidad Córdoba – Málaga, entera', () => {
     await page.goto('/recorridos/madrid-puerta-de-atocha/malaga-maria-zambrano')
     const recorridos = page.getByTestId('recorrido')
     await expect(recorridos.first()).toBeVisible()
-    await expect(recorridos.first()).toContainText('512,7 km')
+    await expect(recorridos.first()).toContainText('512,9 km')
     await expect(recorridos.first()).toContainText('Recorre dos líneas')
   })
 })

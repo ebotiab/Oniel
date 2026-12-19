@@ -116,7 +116,7 @@ test.describe('Explorar la red', () => {
     const movil = await asa.isVisible()
     if (movil) await asa.click()
     // a la vista, lo que entiende cualquiera: cuánto mide y a qué velocidad se circula
-    await expect(page.getByTestId('ficha-linea')).toHaveText(/^470,3 km\s*hasta 300 km\/h$/)
+    await expect(page.getByTestId('ficha-linea')).toHaveText(/^470,4 km\s*hasta 300 km\/h$/)
     if (movil) return // la hoja compacta no lleva frase de entrada ni notas
     // una frase de entrada a la vista; el resto, plegado por párrafos
     await expect(page.getByTestId('linea-entrada')).toContainText(/^Une Madrid-Puerta de Atocha con Sevilla-Santa Justa/)

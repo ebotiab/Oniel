@@ -68,7 +68,18 @@ def test_toledo_geometry_is_the_020_relation(toledo: BuiltNetwork) -> None:
 def test_toledo_hangs_from_the_la_sagra_junction_without_moving_it(toledo: BuiltNetwork) -> None:
     sevilla = load_network_spec(SPEC)
     bif = next(n for n in sevilla.nodes if n.id == "bif-la-sagra")
-    assert bif.position.km == 52.7
+    assert bif.reference_pk_km == 52.7
+    network = build_network(sevilla, DATA_DIR)
+    sagra = network.node("bif-la-sagra")
+    assert sagra.offset_m < 0.1
+    assert (sagra.lon, sagra.lat) == pytest.approx((-3.8360015, 39.9907849), abs=1e-7)
+    assert (sagra.lon, sagra.lat) == toledo.segments[0].coords[0]
+    assert toledo.node("bif-la-sagra").offset_m < 0.1
+    assert (
+        network.segments[3].coords[-1]
+        == network.segments[4].coords[0]
+        == toledo.segments[0].coords[0]
+    )
     assert toledo.node("bif-la-sagra").spec.shared
     assert all(c.id != "lav-la-sagra-toledo" for c in sevilla.connections)
     assert not toledo.spec.connections
@@ -220,3 +231,25 @@ def test_sources_are_registered() -> None:
         assert {o.id for o in spec.operators if o.role == "operador"} == {"renfe"}
     stations = sources["osm-instalaciones-toledo-huesca"]
     assert stations.file and (DATA_DIR / stations.file).exists()
+
+
+def test_el_acceso_de_atocha_y_el_tunel_de_sierra_morena() -> None:
+    red = build_network(load_network_spec(SPEC), DATA_DIR)
+    salida = red.segments[0]
+    assert salida.other_geometry_source_ids == ["osm-atocha-via-7"]
+    assert salida.coords[0] == (-3.6902598, 40.4059955)
+    assert salida.coords[1] == (-3.6895522, 40.4053532)
+    assert salida.length_km == pytest.approx(13.354, abs=0.001)
+    assert salida.coords[-1] == red.segments[1].coords[0]
+    # La curva de la sección 140100130 no se sustituye por la cuerda entre las bocas.
+    sierra = next(s for s in red.segments if s.to_node.spec.id == "adamuz")
+    assert sierra.other_geometry_source_ids == ["adif-tramos-v68"]
+    assert len([p for p in sierra.coords if 38.172 < p[1] < 38.185]) > 25
+    assert sierra.to_node.offset_m < 8
+    assert sierra.to_node.spec.reference_pk_km == 317.8
+    assert sierra.to_node.spec.source_id == "adif-dependencias-adamuz"
+    assert sierra.length_km == pytest.approx(32.124, abs=0.001)
+    assert (
+        sierra.coords[-1]
+        == next(s for s in red.segments if s.from_node.spec.id == "adamuz").coords[0]
+    )
