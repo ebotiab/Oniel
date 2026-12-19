@@ -1,0 +1,32 @@
+{
+  "commit": "d2df8fb8e82a1829be0bbe7d90dbb6ac3f6c553e",
+  "prueba": "En el visor publicado se tomaron tres muestras seguidas tras abrir el esquema de la línea Plasencia – Cáceres – Badajoz. La traza de la bifurcación San Nicolás a Badajoz llega al km 190,897 en [-6.981306, 38.890676] y contiene seis vértices en el índice y 94 en la ficha. En cada una se comprobaron al menos 950 píxeles de la tinta oscura de la vía, distribuidos en al menos 12 franjas horizontales y 5 verticales del lienzo. Los tiempos incluyen la carga del mapa base y la captura de la pantalla en la máquina de prueba.",
+  "equipos": [
+    {
+      "vista": "movil",
+      "ruta": "/linea/lav-plasencia-badajoz",
+      "comprobado": "2026-12-19T10:23:57.309Z",
+      "ancho": 413,
+      "alto": 839,
+      "muestras_ms": [
+        12013,
+        12639,
+        13163
+      ],
+      "errores": 0
+    },
+    {
+      "vista": "escritorio",
+      "ruta": "/linea/lav-plasencia-badajoz",
+      "comprobado": "2026-12-19T10:24:12.637Z",
+      "ancho": 1440,
+      "alto": 900,
+      "muestras_ms": [
+        13582,
+        14261,
+        14960
+      ],
+      "errores": 0
+    }
+  ]
+}

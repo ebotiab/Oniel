@@ -1,0 +1,124 @@
+{
+  "commit": "d2df8fb8e82a1829be0bbe7d90dbb6ac3f6c553e",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-19T11:22:29+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-19T10:22:55.899Z",
+    "fin": "2026-12-19T10:23:57.323Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 987,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/lav-plasencia-badajoz:bif-san-nicolas:badajoz",
+        "identificador": "detalle-tramo",
+        "t": 4900,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/nodo/montijo",
+        "identificador": "detalle-nodo",
+        "t": 7679,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/lav-plasencia-badajoz:bif-san-nicolas:badajoz/cierre/2026-12-19/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 9894,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/lav-plasencia-badajoz:bif-san-nicolas:badajoz/cierre/2026-12-21/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 6852,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/lav-plasencia-badajoz:bif-san-nicolas:badajoz/cierre/2026-12-25/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 8592,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-21",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "tiles.openfreemap.org net::ERR_ABORTED": 6
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 38
+  },
+  "movil": {
+    "inicio": "2026-12-19T10:23:57.447Z",
+    "fin": "2026-12-19T10:24:40.884Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1680,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/lav-plasencia-badajoz:bif-san-nicolas:badajoz",
+        "identificador": "detalle-tramo",
+        "t": 4934,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/nodo/montijo",
+        "identificador": "detalle-nodo",
+        "t": 3935,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/lav-plasencia-badajoz:bif-san-nicolas:badajoz/cierre/2026-12-19/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 5283,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/lav-plasencia-badajoz:bif-san-nicolas:badajoz/cierre/2026-12-21/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 7106,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/lav-plasencia-badajoz:bif-san-nicolas:badajoz/cierre/2026-12-25/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 6196,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-21",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "tiles.openfreemap.org net::ERR_ABORTED": 4,
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 1
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 38
+  }
+}

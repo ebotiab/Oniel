@@ -1,6 +1,6 @@
 # Tiempo de las entregas y alcance de la previsión
 
-## Corte del 19 de diciembre de 2026 a las 10:39 en Madrid
+## Corte del 19 de diciembre de 2026 a las 11:24 en Madrid
 
 Para el trabajo identificado, si se pueden agrupar las entregas previstas, la estimación provisional es **de 14 a 43 horas naturales**, aproximadamente del **20 al 21 de diciembre** si se mantiene la actividad seguida y se dispone de las fuentes. La confianza es baja. No hay fecha de cierre nacional. Faltan, entre otros datos, horarios reutilizables para Ouigo desde el 13/12. También siguen abiertos el contraste de los regionales autonómicos, los accesos paralelos, los horarios de frontera y la conciliación de la red métrica.
 
@@ -12,7 +12,7 @@ Para el trabajo identificado, si se pueden agrupar las entregas previstas, la es
 
 ### Hipótesis de trabajo
 
-Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se cruzan los [ejes sin correspondencia](revision-91/ejes.tsv) y las [familias de recorridos](preparacion-72/familias.tsv). Se comprueba que cada eje pendiente aparezca una sola vez. La suma incluye el proceso de revisión, asignación, preparación, pruebas, CI, despliegue y verificación. Es un intervalo de planificación. No es un intervalo estadístico ni una fecha de cierre garantizada.
+Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se cruzan los [ejes sin correspondencia](revision-92/ejes.tsv) y las [familias de recorridos](preparacion-73/familias.tsv). Se comprueba que cada eje pendiente aparezca una sola vez. La suma incluye el proceso de revisión, asignación, preparación, pruebas, CI, despliegue y verificación. Es un intervalo de planificación. No es un intervalo estadístico ni una fecha de cierre garantizada.
 
 | Trabajo pendiente | Unidades | Minutos por unidad | Base de cálculo |
 |---|---:|---:|---|
@@ -20,7 +20,7 @@ Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se 
 | Corredores con 4 a 20 tramos | 1 | 55–135 | Intervalo con repetición de CI de #389 y preparación completa de #395 |
 | Más de 20 tramos, otros gestores, fronteras, cambios de ancho o geometría pendiente | 0 | 100–270 | Desde #343 hasta dos trabajos con el tiempo total de #395 |
 | Prolongaciones de corredores con parte ya cargada | 0 | 100–270 | Comprobación de enlaces, estaciones y patrones en tramos extensos |
-| Revisiones de lo publicado, por zonas | 5 | 41–132 | Mediana de los 87 últimos intervalos de datos y tiempo de #366 sin solapar |
+| Revisiones de lo publicado, por zonas | 5 | 41–132 | Mediana de los 88 últimos intervalos de datos y tiempo de #366 sin solapar |
 | Calendarios, desvíos y reaperturas | 2 | 41–132 | #348 y #396 |
 | Contraste y carga autonómica adicional | 3 | 100–270 | #367, #375 y #376 |
 | Auditoría final y repetición del contraste | 1 | 73–132 | Prueba del conjunto y comprobación de producción |
@@ -608,3 +608,9 @@ Van 118 entregas verificadas. La mediana desde la apertura de la PR es de 26 min
 Desde las 07:33:19 hasta la [verificación en el visor](3729af0/visor.json) a las 10:39:50 transcurrieron 126 min 31 s. El turno de datos empezó a las 10:05:29 y duró 34 min 21 s. La [PR #606](https://github.com/ebotiab/Oniel/pull/606) se abrió a las 10:15:08 y se fusionó a las 10:27:13. El [CI](https://github.com/ebotiab/Oniel/actions/runs/50469613360) y la fusión llevaron 12 min 05 s. El despliegue y su verificación ocuparon 12 min 37 s. Sigue la revisión de las plazas regionales que comparten tren en otros corredores y la del Raiano el 25 de diciembre.
 
 Van 119 entregas verificadas. La mediana desde la apertura de la PR es de 26 min 26 s en 104 ciclos de servidor. Entre entregas de datos hubo 87 intervalos con una mediana de 41 min 13 s. Quedan 6 ejes sin correspondencia en 5 grupos de trabajo y 0 ampliaciones de ejes con una parte ya contrastada. La cobertura geográfica se conserva. Se acreditan 12 de los 56 pasos previstos del 15 al 21 de diciembre en el desvío por Vilafranca. Hay siete llegadas más a Sants por la 276 confirmadas por posiciones de Renfe. El 18096 llega pasada la medianoche y cuenta una vez con su fecha de salida. Quedan 44 de los 56 pasos del desvío sin confirmar.
+
+### los billetes regionales de Cáceres a Badajoz
+
+Desde las 08:12:17 hasta la [verificación en el visor](d2df8fb/visor.json) a las 11:24:40 transcurrieron 132 min 23 s. El turno de datos empezó a las 10:39:50 y duró 44 min 50 s. La [PR #608](https://github.com/ebotiab/Oniel/pull/608) se abrió a las 10:49:10 y se fusionó a las 11:10:46. El [CI](https://github.com/ebotiab/Oniel/actions/runs/50473555384) y la fusión llevaron 21 min 36 s. El despliegue y su verificación ocuparon 13 min 54 s. Sigue la revisión de las plazas regionales que comparten tren en otros corredores y la del Raiano el 25 de diciembre.
+
+Van 120 entregas verificadas. La mediana desde la apertura de la PR es de 26 min 38 s en 105 ciclos de servidor. Entre entregas de datos hubo 88 intervalos con una mediana de 41 min 20 s. Quedan 6 ejes sin correspondencia en 5 grupos de trabajo y 0 ampliaciones de ejes con una parte ya contrastada. En 37 días se han comprobado 188 coincidencias entre billetes y trenes de Cáceres a Badajoz. La cobertura geográfica se conserva. El horario vigente incluye ocho ofertas regionales en Intercity entre Cáceres y Badajoz. El 21 de diciembre, un corte de todo el día en San Nicolás afecta a 18 trenes, seis de ellos con billetes para los dos servicios.
