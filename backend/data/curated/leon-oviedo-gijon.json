@@ -22,7 +22,7 @@
         "pk_km": 108.119
       }
     ],
-    "description": "Une León con Oviedo y Gijón. Cruza la cordillera Cantábrica por la variante de Pajares. Bajo el puerto hay dos túneles paralelos de casi 25 km. El del este lleva tres carriles para los trenes de ancho ibérico y de ancho estándar. La vía del oeste es de ancho ibérico.\n\nDesde León, los trenes siguen la línea convencional hasta la bifurcación de Pajares, poco antes de La Robla. Desde allí hay dos caminos a Pola de Lena. La variante se inauguró el 29 de noviembre de 2023 y acorta en unos 37 km el camino por la rampa de 1884, que sube el puerto por Busdongo.\n\nLos trenes que vienen de Madrid por la línea de alta velocidad cambian de ancho en Vilecha, al sur de León. Paran en León y siguen sin invertir la marcha. Al norte de Oviedo, los que van a Avilés se separan de los de Gijón en Villabona de Asturias.\n\nLos regionales que paran en La Robla suben el puerto por la rampa. También se venden billetes con tarifa regional en trenes que cruzan la montaña por los túneles de la variante.",
+    "description": "Une León con Oviedo y Gijón. Cruza la cordillera Cantábrica por la variante de Pajares. Bajo el puerto hay dos túneles paralelos de casi 25 km. El del este lleva tres carriles para los trenes de ancho ibérico y de ancho estándar. La vía del oeste es de ancho ibérico.\n\nDesde León, los trenes siguen la línea convencional hasta la bifurcación de Pajares, poco antes de La Robla. Desde allí hay dos caminos a Pola de Lena. La variante se inauguró el 29 de noviembre de 2023 y acorta en unos 37 km el camino por la rampa de 1884, que sube el puerto por Busdongo.\n\nLos trenes que vienen de Madrid por la línea de alta velocidad cambian de ancho en Vilecha, al sur de León. Paran en León y siguen sin invertir la marcha. Al norte de Oviedo, los que van a Avilés se separan de los de Gijón en Villabona de Asturias.\n\nLos regionales que paran en La Robla suben el puerto por la rampa. También se venden billetes con tarifa regional en trenes que cruzan la montaña por los túneles de la variante.\n\nEntre Ablaña y la bifurcación de Tudela Veguín hay dos caminos bajo El Padrún. La línea 130 sigue el más corto. La 132 pasa por Olloniego. El horario comercial no distingue los dos túneles. Cuando se conoce el camino de un tren en una fecha, su ficha de ese día indica la fuente.",
     "geometry_source": {
       "source_id": "osm-relation-18343947",
       "parts": [
@@ -65,6 +65,36 @@
           "from": [
             -5.8311261,
             43.1586493
+          ],
+          "to": [
+            -5.8048044,
+            43.2677166
+          ],
+          "trim": true
+        },
+        {
+          "source_id": "adif-tramos-v68",
+          "file": "raw/adif/tramos_2026-12-16.geojson.gz",
+          "adif_sections": [
+            "061300190"
+          ],
+          "from": [
+            -5.8048044,
+            43.2677166
+          ],
+          "to": [
+            -5.835786,
+            43.2989813
+          ],
+          "trim": true
+        },
+        {
+          "source_id": "osm-relation-18343947",
+          "file": "raw/osm/relation_18343947_linea_130_venta_de_banos_gijon_2026-11-15.json",
+          "relation_id": 18343947,
+          "from": [
+            -5.835786,
+            43.2989813
           ],
           "to": [
             -5.6762251,
@@ -168,6 +198,33 @@
         "lat": 43.2502366
       },
       "reference_pk_km": 120.275
+    },
+    {
+      "id": "padrun-sur",
+      "name": "El Padrún Sur",
+      "kind": "referencia",
+      "rank": "secundario",
+      "position": {
+        "lon": -5.8121261,
+        "lat": 43.2763912
+      },
+      "description": "Al norte de Ablaña se separan los dos trazados de El Padrún. Es un punto de referencia del mapa, sin parada comercial.",
+      "source_id": "adif-tramos-v68"
+    },
+    {
+      "id": "padrun-norte",
+      "name": "El Padrún Norte",
+      "kind": "referencia",
+      "rank": "secundario",
+      "position": {
+        "lon": -5.8355117,
+        "lat": 43.2980596
+      },
+      "description": "La vía de Olloniego y la directa se reúnen cerca de la bifurcación de Tudela Veguín. No es una parada comercial.",
+      "source_id": "adif-tramos-v68",
+      "details": {
+        "turn_reach_m": 100
+      }
     },
     {
       "id": "llamaquique",
@@ -296,6 +353,15 @@
       "note": "Máxima de 160 km/h en las vías de la relación 5549743 de OpenStreetMap entre los dos puntos. La geometría de Adif V68 no incluye la velocidad."
     },
     {
+      "attribute": "max_speed_kmh",
+      "from_node": "padrun-sur",
+      "to_node": "padrun-norte",
+      "value": 130,
+      "source_id": "osm-relation-18343947",
+      "checked_on": "2026-12-19",
+      "note": "Máxima del tramo según OpenStreetMap. Los 130 km/h solo aparecen en los 14 m anteriores a la boca sur (vía 96808618). En el túnel de la línea 130 (12362792) figuran 110 km/h."
+    },
+    {
       "attribute": "proteccion_tren",
       "from_node": "leon",
       "to_node": "bif-pajares",
@@ -343,11 +409,29 @@
     {
       "attribute": "tracks",
       "from_node": "leon",
+      "to_node": "padrun-sur",
+      "value": 2,
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-11-25",
+      "note": "Dos vías hasta la separación de los túneles de El Padrún o desde su reunión. El mapa 3 de la Declaración sobre la Red 2026 identifica el corredor de doble vía. Las secciones de la 130 y la 132 figuran por separado en la tramificación de Adif."
+    },
+    {
+      "attribute": "tracks",
+      "from_node": "padrun-sur",
+      "to_node": "padrun-norte",
+      "value": 1,
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-19",
+      "note": "Una vía por cada túnel de El Padrún. La 130 sigue el tramo 061300190 de Adif. Los accesos que comparten plataforma se representan una sola vez."
+    },
+    {
+      "attribute": "tracks",
+      "from_node": "padrun-norte",
       "to_node": "gijon-sanz-crespo",
       "value": 2,
       "source_id": "adif-declaracion-red-2026-mapas",
       "checked_on": "2026-11-25",
-      "note": "Vías principales del recorrido representado, contrastadas en el mapa 3 de la Declaración sobre la Red 2026; las excepciones y los trechos inferiores a la resolución de nodos se documentan en docs/datos.md."
+      "note": "Dos vías hasta la separación de los túneles de El Padrún o desde su reunión. El mapa 3 de la Declaración sobre la Red 2026 identifica el corredor de doble vía. Las secciones de la 130 y la 132 figuran por separado en la tramificación de Adif."
     }
   ],
   "connections": [],

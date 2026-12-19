@@ -989,6 +989,7 @@ def test_validate_reports_the_rules_and_no_problems() -> None:
         "alicante-elx-murcia.json": {},
         "chinchilla-murcia.json": {},
         "rampa-pajares.json": {},
+        "variante-olloniego.json": {"olloniego-04060": 0, "olloniego-04170": 0},
         "enlace-cambiador-burgos.json": {
             "cambiador-burgos-valladolid": 93,
             "cambiador-burgos-palencia": 6,
@@ -1011,6 +1012,7 @@ def test_validate_reports_the_rules_and_no_problems() -> None:
         TARRAGONA_BARCELONA_SPEC.name: ["por-vilafranca-diciembre-2026"],
         "sant-vicenc-vilafranca.json": ["trenes-desviados-por-vilafranca"],
         "hospitalet-sants.json": ["paso-acreditado-por-la-276"],
+        "variante-olloniego.json": ["olloniego-04060", "olloniego-04170"],
         CONV_SPEC.name: list(REFUERZOS_DICIEMBRE),
         MZCR_SPEC.name: list(REFUERZOS_DICIEMBRE),
         BCN_SPEC.name: [

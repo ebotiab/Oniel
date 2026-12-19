@@ -48,7 +48,9 @@ ALL_SEGMENTS = [
     "campomanes-av:pola-de-lena",
     "pola-de-lena:ujo",
     "ujo:mieres-puente",
-    "mieres-puente:llamaquique",
+    "mieres-puente:padrun-sur",
+    "padrun-sur:padrun-norte",
+    "padrun-norte:llamaquique",
     "llamaquique:oviedo",
     "oviedo:villabona-de-asturias",
     "villabona-de-asturias:calzada-de-asturias",
@@ -97,11 +99,13 @@ def test_the_geometry_is_the_old_line_with_the_variant_in_the_middle(line: Built
     assert haversine_km(coords[0], (-5.5819405, 42.5951002)) < 0.1
     assert haversine_km(coords[-1], (-5.6762251, 43.5375667)) < 0.05
     spans = line.line.part_spans
-    assert [p.source_id for p in spans] == [LINE_130, *([ADIF] * 4), LINE_130]
+    assert [p.source_id for p in spans] == [LINE_130, *([ADIF] * 4), LINE_130, ADIF, LINE_130]
     assert not line.line.gaps_km
     # Los cuatro tramos del eje de Adif se tocan. Solo en los dos extremos
     # se pasa de un eje de plataforma a una de las vías de OpenStreetMap.
-    assert line.line.joins_km == pytest.approx([0.001666, 0.008769], abs=0.00001)
+    assert line.line.joins_km == pytest.approx(
+        [0.001666, 0.008769, 0.001379, 0.014727], abs=0.00001
+    )
     assert spans[1].km_from == pytest.approx(line.node("bif-pajares").km, abs=0.002)
     assert spans[4].km_to == pytest.approx(line.node("pola-de-lena").km, abs=0.009)
     for i in [1, 2, 3]:
@@ -122,6 +126,8 @@ def test_nodes_stations_and_junctions(line: BuiltNetwork) -> None:
         "pola-de-lena",
         "ujo",
         "mieres-puente",
+        "padrun-sur",
+        "padrun-norte",
         "llamaquique",
         "oviedo",
         "villabona-de-asturias",
@@ -141,12 +147,16 @@ def test_nodes_stations_and_junctions(line: BuiltNetwork) -> None:
     }
     assert {n.spec.id: n.spec.kind for n in line.nodes if n.spec.kind != "estacion"} == {
         "bif-pajares": "bifurcacion",
+        "padrun-sur": "referencia",
+        "padrun-norte": "referencia",
         "la-robla-av": "paet",
         "campomanes-av": "paet",
     }
     assert {n.spec.id for n in line.nodes if n.spec.rank == "secundario"} == {
         "la-robla-av",
         "ujo",
+        "padrun-sur",
+        "padrun-norte",
         "llamaquique",
         "calzada-de-asturias",
     }
@@ -234,16 +244,24 @@ def test_kilometre_points_restart_at_the_variant_and_at_pola_de_lena(line: Built
         node = line.node(node_id)
         assert expected_pk_km(line, node.km) == pytest.approx(node.spec.reference_pk_km, abs=0.05)
     for node in line.nodes[5:]:
+        if node.spec.id in ("padrun-sur", "padrun-norte"):
+            assert node.spec.reference_pk_km is None
+            assert node.km == pytest.approx(
+                {"padrun-sur": 87.200, "padrun-norte": 90.307}[node.spec.id], abs=0.001
+            )
+            continue
         delta = expected_pk_km(line, node.km) - (node.spec.reference_pk_km or 0.0)
         assert -1.45 < delta < -0.4, node.spec.id
 
 
 def test_double_track_and_speeds(line: BuiltNetwork) -> None:
     assert [s.id.removeprefix(f"{LINE}:") for s in line.segments] == ALL_SEGMENTS
-    assert {s.tracks for s in line.segments} == {2}
-    assert all(
-        s.attributes["tracks"].source_id == "adif-declaracion-red-2026-mapas" for s in line.segments
-    )
+    for section in line.segments:
+        tunel = section.id == "leon-oviedo-gijon:padrun-sur:padrun-norte"
+        assert section.tracks == (1 if tunel else 2)
+        assert section.attributes["tracks"].source_id == (
+            ADIF if tunel else "adif-declaracion-red-2026-mapas"
+        )
     # el primer tramo lleva la velocidad declarada: el desvío de la bifurcación trae 250 km/h
     assert [s.max_speed_kmh for s in line.segments] == [
         160,
@@ -251,6 +269,8 @@ def test_double_track_and_speeds(line: BuiltNetwork) -> None:
         200,
         160,
         130,
+        130,
+        90,
         130,
         130,
         70,
@@ -264,8 +284,9 @@ def test_double_track_and_speeds(line: BuiltNetwork) -> None:
         ("bif-pajares", "la-robla-av", 160),
         ("la-robla-av", "campomanes-av", 200),
         ("campomanes-av", "pola-de-lena", 160),
+        ("padrun-sur", "padrun-norte", 130),
     ]
-    assert [s.source_id for s in declared[1:]] == [VARIANT] * 3
+    assert [s.source_id for s in declared[1:]] == [VARIANT] * 3 + [LINE_130]
     assert sum(s.length_km for s in line.segments) == pytest.approx(
         line.line.polyline.length_km, abs=0.1
     )
@@ -303,13 +324,16 @@ def test_signalling_as_the_map_draws_it(line: BuiltNetwork) -> None:
 
 def test_sources_and_operators_are_registered(spec: NetworkSpec) -> None:
     sources = {s.id: s for s in load_sources(SOURCES)}
+    assert [
+        part.adif_sections for part in spec.line.geometry_source.parts if part.source_id == ADIF
+    ] == [["119840010", "119840020", "119840030", "119840040"], ["061300190"]]
     for part in spec.line.geometry_source.parts:
         source = sources[part.source_id]
         if part.source_id == ADIF:
             assert source.license is not None
             assert source.license.startswith("© Administrador de infraestructuras ferroviarias")
             assert source.retrieved_on == "2026-12-16"
-            assert part.adif_sections == ["119840010", "119840020", "119840030", "119840040"]
+            assert part.adif_sections
         else:
             assert source.license == "ODbL 1.0" and source.retrieved_on == "2026-11-15"
         assert source.file == part.file and (DATA_DIR / part.file).exists()
@@ -395,7 +419,7 @@ def test_each_train_counts_on_the_segments_it_runs(feed: GtfsFeed, line: BuiltNe
         passes = _short(_passes(trip, feed, line))
         per_segment.update(passes)
         if AVILES in _stops(trip):
-            assert passes == ALL_SEGMENTS[:9]
+            assert passes == ALL_SEGMENTS[:11]
         elif trip.product != "Regional":
             assert passes == ALL_SEGMENTS
     assert sum(1 for t in trips if AVILES in _stops(t)) == 20
@@ -404,6 +428,8 @@ def test_each_train_counts_on_the_segments_it_runs(feed: GtfsFeed, line: BuiltNe
         116,
         116,
         116,
+        141,
+        141,
         141,
         141,
         141,

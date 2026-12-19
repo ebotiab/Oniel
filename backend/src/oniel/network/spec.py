@@ -483,9 +483,13 @@ class RouteOverride(BaseModel):
     stop_mappings: dict[str, StopMapping] = Field(default_factory=dict)
     #: Con esta lista solo se atribuyen pasos en los días y sentidos observados.
     observations: list[RouteObservation] | None = None
+    #: Sustituye el paso por un tramo con los mismos extremos, solo el día acreditado.
+    replaces_segment: str | None = Field(default=None, min_length=1)
 
     @model_validator(mode="after")
     def _consistent(self) -> RouteOverride:
+        if self.replaces_segment and (not self.observations or not self.trip_ids):
+            raise ValueError(f"la variante {self.id} necesita viajes y observaciones")
         for observation in self.observations or ():
             if (
                 not self.from_stop_id

@@ -450,6 +450,7 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
         ("alicante-elx-murcia", 89, 6, {"estimado": 724, "publicado": 344}),
         ("chinchilla-murcia", 0, 0, {}),
         ("rampa-pajares", 25, 3, {"estimado": 25, "publicado": 200}),
+        ("variante-olloniego", 0, 0, {}),
         ("guillarei-tui", 0, 0, {}),
         ("enlace-guillarei", 0, 0, {}),
     ):
@@ -758,6 +759,7 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
         + 1  # Alicante a la aguja de El Reguerón por Elx
         + 1  # Chinchilla a Murcia por Cieza
         + 1  # Rampa de Pajares
+        + 1  # Variante de Olloniego
         + 1  # Guadalajara a Casetas
         + 1  # Madrid a Guadalajara
     )
@@ -789,7 +791,7 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
         + 8
         + 13
         + 4
-        + 11  # la de León a Gijón
+        + 13  # la de León a Gijón, con los dos extremos de El Padrún
         + 8  # la de Burgos a Vitoria, incluido el acceso común
         + 3  # la de Ourense a Santiago
         + 17  # la de A Coruña a Vigo, con las agujas de Faxil, San Amaro y Arcade
@@ -880,6 +882,7 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
         + 13  # Doce tramos de la 336 y la nueva división del acceso de Murcia
         + 8  # Chinchilla a Murcia
         + 9  # Rampa de Pajares
+        + 1  # Variante de Olloniego
         + 4
         + 2  # acceso a Antequera AV desde la aguja de Las Maravillas y cambiador
         + 35  # Guadalajara a Casetas por el valle del Jalón
@@ -904,7 +907,7 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
         16 * 16
     )  # regionales de Puebla de Sanabria, ya cargados entre Valladolid y Medina
     renfe_passes += 490  # la de Venta de Baños a Burgos, todos estimados
-    renfe_passes += 1311 + 125  # la de León a Gijón
+    renfe_passes += 1618 + 100  # la de León a Gijón
     renfe_passes += 25 * 9  # los regionales por Busdongo, todos los tramos de la rampa
     assert gtfs1["lines"][BURGOS_VITORIA]["passes"] == {"estimado": 920, "publicado": 177}
     renfe_passes += 920 + 177  # variantes seleccionadas entre Burgos y Vitoria
@@ -1154,7 +1157,7 @@ async def test_network_endpoint(client: httpx.AsyncClient) -> None:
         + 8
         + 13
         + 4
-        + 11  # la de León a Gijón
+        + 13  # la de León a Gijón, con los dos extremos de El Padrún
         + 8  # la de Burgos a Vitoria, incluido el acceso común
         + 3  # la de Ourense a Santiago
         + 17  # la de A Coruña a Vigo, con las agujas de Faxil, San Amaro y Arcade
@@ -1245,6 +1248,7 @@ async def test_network_endpoint(client: httpx.AsyncClient) -> None:
         + 13  # Doce tramos de la 336 y la nueva división del acceso de Murcia
         + 8  # Chinchilla a Murcia
         + 9  # Rampa de Pajares
+        + 1  # Variante de Olloniego
         + 4
         + 2  # acceso a Antequera AV desde la aguja de Las Maravillas y cambiador
         + 35  # Guadalajara a Casetas por el valle del Jalón
@@ -1370,6 +1374,7 @@ async def test_network_endpoint(client: httpx.AsyncClient) -> None:
         "alicante-elx-murcia",
         "chinchilla-murcia",
         "rampa-pajares",
+        LEON_GIJON,
         "guadalajara-casetas",
         "pamplona-altsasu",
         "enlace-altsasu-vitoria",
@@ -1410,6 +1415,7 @@ async def test_network_endpoint(client: httpx.AsyncClient) -> None:
         # los enlaces de Soto de Cerrato y de Aljucén a La Garrovilla, de vía única
         "enlace-soto-de-cerrato",
         "enlace-aljucen-la-garrovilla",
+        "variante-olloniego",
         "enlace-la-encina-caudete",
         "avila-salamanca",
         "medina-del-campo-salamanca",
@@ -1452,6 +1458,10 @@ async def test_network_endpoint(client: httpx.AsyncClient) -> None:
     assert sum(1 for s in single if s["line_id"] == "alicante-elx-murcia") == 12
     assert sum(1 for s in single if s["line_id"] == "chinchilla-murcia") == 7
     assert sum(1 for s in single if s["line_id"] == "rampa-pajares") == 8
+    assert {s["id"] for s in single if s["line_id"] in {LEON_GIJON, "variante-olloniego"}} == {
+        f"{LEON_GIJON}:padrun-sur:padrun-norte",
+        "variante-olloniego:padrun-sur:padrun-norte",
+    }
     assert sum(1 for s in single if s["line_id"] == "ourense-vigo-guixar") == 20
     assert sum(1 for s in single if s["line_id"] == "guillarei-tui") == 3
     assert sum(1 for s in single if s["line_id"] == "enlace-guillarei") == 1
@@ -1559,6 +1569,7 @@ async def test_network_endpoint(client: httpx.AsyncClient) -> None:
         "enlace-aljucen-la-garrovilla",
         "enlace-atocha-chamartin",
         "vitoria-irun",
+        "variante-olloniego",
         "enlace-la-encina-caudete",
         "enlace-principe-pio-pinar",
         "avila-salamanca",
@@ -1762,7 +1773,7 @@ async def test_segments_carry_their_attributes_with_source_and_date(
         + 8
         + 13
         + 4
-        + 11  # la de León a Gijón
+        + 13  # la de León a Gijón, con los dos extremos de El Padrún
         + 8  # la de Burgos a Vitoria, incluido el acceso común
         + 3  # la de Ourense a Santiago
         + 17  # la de A Coruña a Vigo, con las agujas de Faxil, San Amaro y Arcade
@@ -1853,6 +1864,7 @@ async def test_segments_carry_their_attributes_with_source_and_date(
         + 13  # Doce tramos de la 336 y la nueva división del acceso de Murcia
         + 8  # Chinchilla a Murcia
         + 9  # Rampa de Pajares
+        + 1  # Variante de Olloniego
         + 4
         + 2  # acceso a Antequera AV desde la aguja de Las Maravillas y cambiador
         + 35  # Guadalajara a Casetas por el valle del Jalón
@@ -2403,6 +2415,8 @@ async def test_segments_carry_their_attributes_with_source_and_date(
         f"{LEON_GIJON}:bif-pajares:la-robla-av": 160,
         f"{LEON_GIJON}:la-robla-av:campomanes-av": 200,
         f"{LEON_GIJON}:campomanes-av:pola-de-lena": 160,
+        f"{LEON_GIJON}:padrun-sur:padrun-norte": 130,
+        "variante-olloniego:padrun-sur:padrun-norte": 130,
         # de Sevilla a Utrera, del mapa 3 de la Declaración sobre la Red: OSM no trae velocidad
         # en el túnel de San Bernardo a Virgen del Rocío, y da 160 de la bifurcación a Utrera
         **{
@@ -3704,6 +3718,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
             + 5  # Dependencias de la 336, relación de OSM, informe de Adif AV, Renfe y BOE
             + 5  # Dependencias de la 320, relación de OSM, Camarillas y dos boletines
             + 1  # Estaciones de la rampa de Pajares en la 130
+            + 3  # La 132 en OSM y las dos circulaciones observadas por Olloniego
             + 1  # Ficha de Adif AV de la variante de Pajares, con los anchos de cada tubo
             + 4  # paradas del Jalón, dos relaciones y estudio de Transportes
             + 3  # dependencias y dos anejos del estudio de Hortaleza
@@ -3737,7 +3752,10 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
     assert "la línea convencional Castejón – Pamplona" in cov["notice"]
     assert "la línea convencional Miranda de Ebro – Orduña – Bilbao" in cov["notice"]
     assert "la línea convencional Sevilla – Huelva" in cov["notice"]
-    assert "la línea convencional Vitoria – Altsasu – San Sebastián – Irún" in cov["notice"]
+    assert (
+        "la línea convencional Vitoria – Altsasu – San Sebastián – Irún, la variante de Olloniego"
+        in cov["notice"]
+    )
     for nombre in (
         "Ávila – Salamanca",
         "Medina del Campo – Salamanca",
@@ -3823,6 +3841,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
         "enlace-aljucen-la-garrovilla",
         "enlace-atocha-chamartin",
         "vitoria-irun",
+        "variante-olloniego",
         "enlace-la-encina-caudete",
         "enlace-principe-pio-pinar",
         "avila-salamanca",
@@ -4068,6 +4087,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
         "alicante-elx-murcia": ["renfe"],
         "chinchilla-murcia": ["renfe"],
         "rampa-pajares": ["renfe"],
+        "variante-olloniego": ["renfe"],
         "guadalajara-casetas": ["renfe"],
         "madrid-guadalajara": ["renfe"],
         "logrono-miranda": ["renfe"],
@@ -5340,6 +5360,7 @@ async def test_alternatives_count_the_trains_of_each_segment(client: httpx.Async
         "enlace-aljucen-la-garrovilla",
         "enlace-atocha-chamartin",
         "vitoria-irun",
+        "variante-olloniego",
         "enlace-la-encina-caudete",
         "enlace-principe-pio-pinar",
         "avila-salamanca",
@@ -5574,6 +5595,7 @@ async def test_snapshot_parts_add_up_to_the_whole_network(
         "enlace-aljucen-la-garrovilla",
         "enlace-atocha-chamartin",
         "vitoria-irun",
+        "variante-olloniego",
         "enlace-la-encina-caudete",
         "enlace-principe-pio-pinar",
         "avila-salamanca",

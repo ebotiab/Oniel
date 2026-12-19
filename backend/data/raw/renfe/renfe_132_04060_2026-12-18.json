@@ -1,0 +1,86 @@
+[
+  {
+    "consulta": "2026-12-18T06:39:58+01:00",
+    "sha256": "f686b49684023de4b5f8d0bab46e82733da74e472b91f085419a008fd526c1f5",
+    "header": {
+      "gtfsRealtimeVersion": "2.0",
+      "timestamp": "1797568796"
+    },
+    "entity": [
+      {
+        "id": "VP_04060",
+        "vehicle": {
+          "trip": {
+            "tripId": "0406012026-12-17"
+          },
+          "position": {
+            "latitude": 43.296776,
+            "longitude": -5.828084
+          },
+          "currentStatus": "STOPPED_AT",
+          "stopId": "15100",
+          "vehicle": {
+            "id": "04060",
+            "label": "04060"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "consulta": "2026-12-18T06:40:22+01:00",
+    "sha256": "beb115150e20370c54aa8d04799c2cb2b0706e2302caefcf6f4c086d1d705979",
+    "header": {
+      "gtfsRealtimeVersion": "2.0",
+      "timestamp": "1797568812"
+    },
+    "entity": [
+      {
+        "id": "VP_04060",
+        "vehicle": {
+          "trip": {
+            "tripId": "0406012026-12-17"
+          },
+          "position": {
+            "latitude": 43.29652,
+            "longitude": -5.8205976
+          },
+          "currentStatus": "STOPPED_AT",
+          "stopId": "15100",
+          "vehicle": {
+            "id": "04060",
+            "label": "04060"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "consulta": "2026-12-18T06:42:43+01:00",
+    "sha256": "65ea41bac8579dd1a1df438a58848e45322ab1352cd6cd607a93ac209998bc47",
+    "header": {
+      "gtfsRealtimeVersion": "2.0",
+      "timestamp": "1797568946"
+    },
+    "entity": [
+      {
+        "id": "VP_04060",
+        "vehicle": {
+          "trip": {
+            "tripId": "0406012026-12-17"
+          },
+          "position": {
+            "latitude": 43.295353,
+            "longitude": -5.815504
+          },
+          "currentStatus": "STOPPED_AT",
+          "stopId": "15100",
+          "vehicle": {
+            "id": "04060",
+            "label": "04060"
+          }
+        }
+      }
+    ]
+  }
+]
