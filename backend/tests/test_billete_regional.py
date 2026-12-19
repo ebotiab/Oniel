@@ -1,14 +1,16 @@
 """Una plaza regional puede usar otro tren solo algunos días y en parte del recorrido."""
 
 import datetime as dt
+from collections import Counter
 from dataclasses import replace
 
 import pytest
+from conftest import DATA_DIR, SOURCES
 
 from oniel.gtfs.changes import link_seats
 from oniel.gtfs.importer import _check_shared_runs, _TripPlan
-from oniel.gtfs.reader import GtfsFeed, GtfsStopTime, GtfsTrip
-from oniel.network.spec import RegionalSeat, TripChange
+from oniel.gtfs.reader import GtfsFeed, GtfsStopTime, GtfsTrip, read_feed
+from oniel.network.spec import RegionalSeat, TripChange, load_feeds
 from oniel.sim.passes import SegmentPass
 
 DIA = dt.date(2026, 12, 19)
@@ -103,3 +105,42 @@ def test_se_contrasta_el_recorrido_fisico_del_billete_y_su_sentido() -> None:
         venta.passes = [p]
         with pytest.raises(ValueError, match="tramos distintos"):
             _check_shared_runs(planes, feed)
+
+
+def test_intercity_con_plazas_regionales_entre_caceres_y_badajoz() -> None:
+    config = next(
+        f for f in load_feeds(SOURCES) if f.file.endswith("google_transit_av_ld_md_2026-12-19.zip")
+    )
+    feed = read_feed(
+        DATA_DIR / config.file, trip_changes=config.trip_changes, active_from=config.active_from
+    )
+    por_tren: Counter[tuple[str, str]] = Counter()
+    fechas: set[tuple[str, dt.date]] = set()
+    for (codigo, dia), viaje in feed.shared_runs.items():
+        billete = feed.trips[codigo]
+        n = billete.train_number
+        if not n.startswith("3739"):
+            continue
+        tren = feed.trips[viaje]
+        assert tren.product == "Intercity"
+        assert DIA <= dia <= dt.date(2027, 1, 24)
+        assert (n, dia) not in fechas
+        fechas.add((n, dia))
+        por_tren[n, tren.train_number] += 1
+        paradas = [p.stop_id for p in billete.stop_times]
+        assert (paradas[0], paradas[-1]) == (
+            ("35400", "37606") if n in {"37390", "37392", "37394"} else ("37606", "35400")
+        )
+        assert ("37603" in paradas) == (n in {"37390", "37395"})
+        assert ("37500" in paradas) == (n not in {"37391", "37394", "37397"})
+    assert por_tren == {
+        ("37390", "00190"): 29,
+        ("37391", "00291"): 22,
+        ("37392", "00192"): 37,
+        ("37393", "00293"): 22,
+        ("37394", "00194"): 28,
+        ("37395", "00295"): 28,
+        ("37397", "00297"): 7,
+        ("37399", "00299"): 15,
+    }
+    assert {n for n, d in fechas if d == DIA} == {"37390", "37392", "37397", "37399"}
