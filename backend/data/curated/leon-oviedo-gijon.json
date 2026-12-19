@@ -15,14 +15,14 @@
     "pk_restarts": [
       {
         "node": "bif-pajares",
-        "pk_km": -0.4
+        "pk_km": -0.42
       },
       {
         "node": "pola-de-lena",
         "pk_km": 108.119
       }
     ],
-    "description": "Une León con Oviedo y Gijón. Cruza la cordillera Cantábrica por la variante de Pajares, un trazado nuevo cuyo túnel principal mide casi 25 km.\n\nLa variante se inauguró el 29 de noviembre de 2023. Hasta entonces todos los trenes subían el puerto de Pajares por una vía única de 1884, llena de curvas y túneles, que sigue en servicio: por ella van hoy los trenes regionales, que paran en los pueblos del puerto. La variante acorta el camino entre La Robla y Pola de Lena en 34 km.\n\nPor esta línea van los trenes de Madrid a Oviedo y Gijón, algunos de ellos desde Alicante, y los que siguen de Oviedo a Avilés. Pasan de la alta velocidad a la vía de ancho ibérico en el cambiador de Vilecha, al sur de León. Paran en la estación y siguen hacia Asturias sin invertir la marcha.\n\nLa línea tiene tres partes. De León a la bifurcación Pajares, cerca de La Robla, es la línea convencional de siempre. De allí a Pola de Lena, la variante: de sus dos vías, una es de ancho ibérico y la otra tiene tres carriles, para trenes de los dos anchos, hasta el cambiador de Campomanes. Y de Pola de Lena a Gijón vuelve a ser la línea convencional, que comparte con los trenes de cercanías de Asturias.\n\nLos regionales dejan la variante a un lado. Desde la bifurcación Pajares siguen la línea de La Robla y Busdongo y vuelven a esta en Pola de Lena.",
+    "description": "Une León con Oviedo y Gijón. Cruza la cordillera Cantábrica por la variante de Pajares. Bajo el puerto hay dos túneles paralelos de casi 25 km. El del este lleva tres carriles para los trenes de ancho ibérico y de ancho estándar. La vía del oeste es de ancho ibérico.\n\nDesde León, los trenes siguen la línea convencional hasta la bifurcación de Pajares, poco antes de La Robla. Desde allí hay dos caminos a Pola de Lena. La variante se inauguró el 29 de noviembre de 2023 y acorta en unos 37 km el camino por la rampa de 1884, que sube el puerto por Busdongo.\n\nLos trenes que vienen de Madrid por la línea de alta velocidad cambian de ancho en Vilecha, al sur de León. Paran en León y siguen sin invertir la marcha. Al norte de Oviedo, los que van a Avilés se separan de los de Gijón en Villabona de Asturias.\n\nLos regionales que paran en La Robla suben el puerto por la rampa. También se venden billetes con tarifa regional en trenes que cruzan la montaña por los túneles de la variante.",
     "geometry_source": {
       "source_id": "osm-relation-18343947",
       "parts": [
@@ -40,34 +40,41 @@
           ]
         },
         {
-          "source_id": "osm-relation-5549743",
-          "file": "raw/osm/relation_5549743_variante_de_pajares_2026-11-15.json",
-          "relation_id": 5549743,
+          "source_id": "adif-tramos-v68",
+          "file": "raw/adif/tramos_2026-12-16.geojson.gz",
+          "adif_sections": [
+            "119840010",
+            "119840020",
+            "119840030",
+            "119840040"
+          ],
           "from": [
             -5.6430799,
             42.7723208
           ],
           "to": [
-            -5.8307523,
-            43.1617015
-          ]
+            -5.8311261,
+            43.1586493
+          ],
+          "trim": true
         },
         {
           "source_id": "osm-relation-18343947",
           "file": "raw/osm/relation_18343947_linea_130_venta_de_banos_gijon_2026-11-15.json",
           "relation_id": 18343947,
           "from": [
-            -5.8307523,
-            43.1617015
+            -5.8311261,
+            43.1586493
           ],
           "to": [
             -5.6762251,
             43.5375667
-          ]
+          ],
+          "trim": true
         }
       ]
     },
-    "verification_source_id": "wikipedia-variante-de-pajares"
+    "verification_source_id": "adif-av-variante-pajares"
   },
   "operators": [
     {
@@ -115,7 +122,7 @@
         "lat": 42.80107
       },
       "reference_pk_km": 2.849,
-      "description": "Puesto de adelantamiento y estacionamiento de trenes (PAET) de la variante, junto a La Robla: unas vías de apartado donde un tren puede detenerse para que otro lo adelante. No es una estación de viajeros; la de La Robla está en la vía antigua."
+      "description": "Puesto de adelantamiento y estacionamiento de trenes en la entrada leonesa de la variante. Aquí se puede apartar un tren para que otro lo adelante. La estación de viajeros de La Robla está en la línea del puerto."
     },
     {
       "id": "campomanes-av",
@@ -126,7 +133,7 @@
         "lat": 43.1093614
       },
       "reference_pk_km": 43.388,
-      "description": "Puesto de adelantamiento y estacionamiento de trenes (PAET) en Campomanes (Asturias), pasado el túnel de Pajares, con un cambiador de ancho. Hasta aquí llega la vía de tres carriles de la variante; desde aquí las dos vías son de ancho ibérico. No es una estación de viajeros."
+      "description": "Pasado el túnel de base, en la vertiente asturiana, están el puesto de adelantamiento de Campomanes y el cambiador de ancho. Aquí termina el tercer carril de la vía del este. Las dos vías siguen hacia Pola de Lena en ancho ibérico. La estación de viajeros de Campomanes está en la línea del puerto."
     },
     {
       "id": "pola-de-lena",
@@ -240,8 +247,8 @@
       "to_node": "campomanes-av",
       "value": "mixto",
       "source_id": "adif-declaracion-red-2026-mapas",
-      "checked_on": "2026-11-15",
-      "note": "Mapa 4: de la bifurcación a La Robla AV dibuja «Doble, con 3er carril, a 25 KV 50 HZ a 1.668 mm»; de La Robla AV a Campomanes AV, dos vías únicas, una «a 25 KV 50 HZ a 1.668 mm» y otra «con 3er carril, a 25 KV 50 HZ a 1.435 mm». Es decir, el tercer carril está en una sola de las dos vías entre La Robla AV y Campomanes AV. Coincide con Wikipedia (vía oriental de ancho ibérico y occidental de ancho mixto de La Robla a Campomanes) y con las vías de OSM por las que va el trazado (gauge=1435;1668 desde la bifurcación hasta el cambiador de Campomanes)."
+      "checked_on": "2026-12-19",
+      "note": "El mapa 4 de Adif y la ficha de la variante de Adif Alta Velocidad sitúan el tercer carril en una de las dos vías. En el túnel es la vía I del este. La II del oeste tiene ancho ibérico."
     },
     {
       "attribute": "electrification",
@@ -260,6 +267,33 @@
       "source_id": "wikipedia-linea-130",
       "checked_on": "2026-11-15",
       "note": "Las vías de OSM traen 160 km/h en casi todo el tramo, pero el desvío de la bifurcación, de 100 m, lleva maxspeed=250 y el tramo saldría con esa máxima. Wikipedia da 160 km/h para la línea 130 entre Venta de Baños y La Robla."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "bif-pajares",
+      "to_node": "la-robla-av",
+      "value": 160,
+      "source_id": "osm-relation-5549743",
+      "checked_on": "2026-12-19",
+      "note": "Máxima de 160 km/h en las vías de la relación 5549743 de OpenStreetMap entre los dos puntos. La geometría de Adif V68 no incluye la velocidad."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "la-robla-av",
+      "to_node": "campomanes-av",
+      "value": 200,
+      "source_id": "osm-relation-5549743",
+      "checked_on": "2026-12-19",
+      "note": "Máxima de 200 km/h en las vías de la relación 5549743 de OpenStreetMap entre los dos puntos. La geometría de Adif V68 no incluye la velocidad."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "campomanes-av",
+      "to_node": "pola-de-lena",
+      "value": 160,
+      "source_id": "osm-relation-5549743",
+      "checked_on": "2026-12-19",
+      "note": "Máxima de 160 km/h en las vías de la relación 5549743 de OpenStreetMap entre los dos puntos. La geometría de Adif V68 no incluye la velocidad."
     },
     {
       "attribute": "proteccion_tren",

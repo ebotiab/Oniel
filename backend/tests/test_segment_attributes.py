@@ -413,7 +413,7 @@ def test_validate_reports_coverage_and_unregistered_sources(tmp_path: Path) -> N
             "burgos-miranda-vitoria": 2,
             "logrono-miranda": 2,
             "madrid-plasencia": 1,
-            "leon-oviedo-gijon": 1,
+            "leon-oviedo-gijon": 4,
             "sevilla-cadiz": 6,
             "lav-zaragoza-huesca": 3,
             "canfranc-huesca": 17,

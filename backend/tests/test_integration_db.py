@@ -2399,6 +2399,10 @@ async def test_segments_carry_their_attributes_with_source_and_date(
         f"{MADRID_PLASENCIA}:oropesa-de-toledo:navalmoral-de-la-mata": 155,
         # de León a la bifurcación Pajares: el desvío de la variante trae 250 km/h
         f"{LEON_GIJON}:leon:bif-pajares": 160,
+        # Las velocidades observadas en la relación de OSM se declaran sobre la geometría de Adif.
+        f"{LEON_GIJON}:bif-pajares:la-robla-av": 160,
+        f"{LEON_GIJON}:la-robla-av:campomanes-av": 200,
+        f"{LEON_GIJON}:campomanes-av:pola-de-lena": 160,
         # de Sevilla a Utrera, del mapa 3 de la Declaración sobre la Red: OSM no trae velocidad
         # en el túnel de San Bernardo a Virgen del Rocío, y da 160 de la bifurcación a Utrera
         **{
@@ -3700,11 +3704,13 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
             + 5  # Dependencias de la 336, relación de OSM, informe de Adif AV, Renfe y BOE
             + 5  # Dependencias de la 320, relación de OSM, Camarillas y dos boletines
             + 1  # Estaciones de la rampa de Pajares en la 130
+            + 1  # Ficha de Adif AV de la variante de Pajares, con los anchos de cada tubo
             + 4  # paradas del Jalón, dos relaciones y estudio de Transportes
             + 3  # dependencias y dos anejos del estudio de Hortaleza
         )
     )
     assert sum(s["id"] == "adif-tramos-v68" for s in cov["sources"]) == 1
+    assert sum(s["id"] == "adif-av-variante-pajares" for s in cov["sources"]) == 1
     assert sum(s["id"] == "osm-anden-santander-1453569321" for s in cov["sources"]) == 1
     assert "línea convencional" in cov["notice"]
     assert "la línea convencional Manzanares – Ciudad Real" in cov["notice"]
