@@ -1,0 +1,101 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": 19926,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          1.71522465788966,
+          41.3585134456551
+        ]
+      },
+      "properties": {
+        "FID": 19926,
+        "NOMBRE": "VILLAFRANCA DEL PENEDES-A. V.",
+        "COD_DEPEND": "04107",
+        "COD_TRAMO": "120500210",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "83054",
+        "CODIGO_POS": "8720",
+        "COD_TITULA": "AV",
+        "UTM_Y": 4589294.7439,
+        "V_DESDE": 58
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20026,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          1.60501949094912,
+          41.2785267659409
+        ]
+      },
+      "properties": {
+        "FID": 20026,
+        "NOMBRE": "LARBOÇ-A. V.",
+        "COD_DEPEND": "04106",
+        "COD_TRAMO": "120500195",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "430167",
+        "CODIGO_POS": "43720",
+        "COD_TITULA": "AV",
+        "UTM_Y": 4579914.5572,
+        "V_DESDE": 5
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20277,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -2.70237854074398,
+          40.8972567146557
+        ]
+      },
+      "properties": {
+        "FID": 20277,
+        "NOMBRE": "LAS INVIERNAS",
+        "COD_DEPEND": "04011",
+        "COD_TRAMO": "120500040",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "191863",
+        "CODIGO_POS": "19268",
+        "COD_TITULA": "AV",
+        "UTM_Y": 4527394.313,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20283,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.353921439377704,
+          41.5331206115063
+        ]
+      },
+      "properties": {
+        "FID": 20283,
+        "NOMBRE": "BUJARALOZ",
+        "COD_DEPEND": "04048",
+        "COD_TRAMO": "120500120",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "502088",
+        "CODIGO_POS": "50750",
+        "COD_TITULA": "AV",
+        "UTM_Y": 4601322.3411,
+        "V_DESDE": 1
+      }
+    }
+  ]
+}

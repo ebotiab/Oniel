@@ -28,7 +28,7 @@ for (const { origen, destino, ave, iryo } of sentidos) {
     const porMadrid = rutas.nth(1)
     await expect(curva).toContainText('Por el enlace de Perales del Río')
     await expect(curva).toContainText(/1\.?070,2 km/)
-    await expect(porMadrid).toContainText(/1\.?090,4 km/)
+    await expect(porMadrid).toContainText(/1\.?090,5 km/)
     await expect(porMadrid.getByTestId('recorrido-inversion')).toContainText('Atocha')
     await expect(curva.getByTestId('recorrido-inversion')).toHaveCount(0)
     for (const [tarjeta, numeros] of [[curva, ave], [porMadrid, iryo]] as const) {
