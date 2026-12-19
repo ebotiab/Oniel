@@ -72,7 +72,7 @@ def test_los_dos_trazados_unen_los_mismos_extremos_y_solo_se_mide_la_parte_separ
 def test_solo_cambia_el_paso_observado_sin_modificar_el_calendario_compartido() -> None:
     plans, feed = _horario(DIA, OTRO)
     direct = plans["viaje"]
-    _separate_observed_days(plans, feed, {"viaje": {DIA: OBS}})
+    _separate_observed_days(plans, feed, {"viaje": {DIA: [OBS]}})
     assert feed.service_dates == {"laborable": {DIA, OTRO}}
     assert set(plans) == {"viaje", "viaje@2026-12-18"}
     assert direct.active_dates == {OTRO}
@@ -89,7 +89,7 @@ def test_solo_cambia_el_paso_observado_sin_modificar_el_calendario_compartido() 
 
 def test_una_sola_fecha_no_necesita_segundo_identificador() -> None:
     plans, feed = _horario(DIA)
-    _separate_observed_days(plans, feed, {"viaje": {DIA: OBS}})
+    _separate_observed_days(plans, feed, {"viaje": {DIA: [OBS]}})
     assert list(plans) == ["viaje"]
     assert plans["viaje"].passes[0].segment_id == ARCO
 
@@ -97,9 +97,9 @@ def test_una_sola_fecha_no_necesita_segundo_identificador() -> None:
 def test_se_rechazan_fechas_ajenas_repeticiones_y_viajes_que_no_cruzan_el_tramo() -> None:
     plans, feed = _horario(DIA)
     with pytest.raises(ValueError, match="Fecha ausente"):
-        _separate_observed_days(plans, feed, {"viaje": {OTRO: OBS}})
+        _separate_observed_days(plans, feed, {"viaje": {OTRO: [OBS]}})
     with pytest.raises(ValueError, match="Falta el recorrido"):
-        _separate_observed_days(plans, feed, {"ajeno": {DIA: OBS}})
+        _separate_observed_days(plans, feed, {"ajeno": {DIA: [OBS]}})
     p = plans["viaje"].passes[0]
     for different in [
         [],
@@ -109,4 +109,31 @@ def test_se_rechazan_fechas_ajenas_repeticiones_y_viajes_que_no_cruzan_el_tramo(
     ]:
         plans["viaje"].passes = list(different)
         with pytest.raises(ValueError, match="único paso"):
-            _separate_observed_days(plans, feed, {"viaje": {DIA: OBS}})
+            _separate_observed_days(plans, feed, {"viaje": {DIA: [OBS]}})
+
+
+def test_un_tren_puede_pasar_por_dos_variantes_distintas_en_un_dia() -> None:
+    plans, feed = _horario(DIA, OTRO)
+    alt = _ParallelPass("normal:a:b", "variante:a:b", "otra-fuente")
+    plan = plans["viaje"]
+    plan.passes.append(replace(plan.passes[0], segment_id=alt.original))
+    _separate_observed_days(plans, feed, {"viaje": {DIA: [OBS, alt]}})
+    daily = plans[f"viaje@{DIA}"]
+    assert daily.active_dates == {DIA}
+    assert [p.segment_id for p in daily.passes] == [ARCO, alt.replacement]
+    assert daily.observed_passes == {ARCO: OBS.source, alt.replacement: alt.source}
+    assert plan.active_dates == {OTRO}
+    assert not plan.observed_passes
+    assert [p.segment_id for p in plan.passes] == [RECTA, alt.original]
+
+
+def test_dos_posiciones_no_autorizan_reemplazar_un_tramo_dos_veces() -> None:
+    for second in [
+        OBS,
+        replace(OBS, replacement="otra:a:b"),
+        _ParallelPass(ARCO, "otra:a:b", "otra"),
+    ]:
+        plans, feed = _horario(DIA, OTRO)
+        with pytest.raises(ValueError):
+            _separate_observed_days(plans, feed, {"viaje": {DIA: [OBS, second]}})
+        assert [p.segment_id for p in plans["viaje"].passes] == [RECTA]

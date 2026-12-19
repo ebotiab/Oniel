@@ -76,6 +76,7 @@ class _TripPlan:
     active_dates: set[dt.date] | None = None
     itinerary_line_id: str | None = None
     itinerary_sources: dict[dt.date, str] = field(default_factory=dict)
+    observed_passes: dict[str, str] = field(default_factory=dict)
 
     @property
     def resolution(self) -> Literal["completa", "parcial"]:
@@ -92,7 +93,7 @@ class _ParallelPass:
 def _separate_observed_days(
     plans: dict[str, _TripPlan],
     feed: GtfsFeed,
-    changes: dict[str, dict[dt.date, _ParallelPass]],
+    changes: dict[str, dict[dt.date, list[_ParallelPass]]],
 ) -> None:
     """La vía se elige por circulación. Las otras fechas conservan la asignación del horario."""
     for code, by_day in changes.items():
@@ -103,33 +104,44 @@ def _separate_observed_days(
         if not by_day or not by_day.keys() <= dates or plan.itinerary_line_id:
             raise ValueError(f"Fecha ausente o ya acreditada en {code}")
         rest = dates.difference(by_day)
-        for day, path in by_day.items():
-            previous = [p for p in plan.passes if p.segment_id == path.original]
-            if (
-                len(previous) != 1
-                or previous[0].later_passes
-                or any(p.segment_id == path.replacement for p in plan.passes)
-            ):
-                raise ValueError(f"No hay un único paso por {path.original} en {code}")
-            # La variante tiene los mismos extremos, en el mismo orden y sin parada comercial.
-            # Se mantienen las horas estimadas de ambos extremos, sin inventar una parada.
-            alt = replace(
-                previous[0],
-                segment_id=path.replacement,
-                basis="Itinerario por la variante según la posición publicada del tren ese día. Los tiempos entre paradas son estimados.",
-            )
-            link = path.replacement.split(":")[0]
+        for day, paths in by_day.items():
+            if not paths or len({p.original for p in paths}) != len(paths):
+                raise ValueError(f"Revisar las vías observadas de {code} el {day}")
+            passes = list(plan.passes)
+            sources: dict[str, str] = {}
+            links = []
+            for path in paths:
+                previous = [p for p in passes if p.segment_id == path.original]
+                if (
+                    len(previous) != 1
+                    or previous[0].later_passes
+                    or any(p.segment_id == path.replacement for p in plan.passes)
+                    or path.replacement in sources
+                    or path.original in sources
+                ):
+                    raise ValueError(f"No hay un único paso por {path.original} en {code}")
+                # El intervalo de paso se conserva entre los mismos extremos, sin parada comercial.
+                alt = replace(
+                    previous[0],
+                    segment_id=path.replacement,
+                    basis="Itinerario por la variante según la posición publicada del tren ese día. Los tiempos entre paradas son estimados.",
+                )
+                passes = [alt if p is previous[0] else p for p in passes]
+                sources[path.replacement] = path.source
+                links.append(path.replacement.split(":")[0])
             key = code if len(dates) == 1 else f"{code}@{day}"
             if key != code and (key in feed.trips or key in plans):
                 raise ValueError(f"Ya existe la variante {key}")
+            # La ficha general retiene la primera referencia. Cada paso remite a su propia prueba.
             plans[key] = replace(
                 plan,
                 trip=replace(plan.trip, trip_id=key),
                 active_dates={day},
-                passes=[alt if p is previous[0] else p for p in plan.passes],
-                lines=[*plan.lines, link],
-                itinerary_line_id=link,
-                itinerary_sources={day: path.source},
+                passes=passes,
+                lines=[*plan.lines, *links],
+                itinerary_line_id=links[0],
+                itinerary_sources={day: paths[0].source},
+                observed_passes=sources if len(paths) > 1 else {},
             )
         if rest:
             plan.active_dates = rest
@@ -307,7 +319,7 @@ async def import_gtfs(
         )
         rename_stops(feed, {r["stop_id"]: r["name"] for r in node_names})
         plans: dict[str, _TripPlan] = {}
-        variants: dict[str, dict[dt.date, _ParallelPass]] = {}
+        variants: dict[str, dict[dt.date, list[_ParallelPass]]] = {}
         per_line: dict[str, dict[str, Any]] = {}
         unmapped: Counter[str] = Counter()
         index = TripsByStop(feed)
@@ -342,9 +354,7 @@ async def import_gtfs(
                         trip, feed.service_dates.get(trip.service_id, set()), operator_id
                     ).items():
                         changes = variants.setdefault(trip.trip_id, {})
-                        if day in changes:
-                            raise ValueError(f"Dos variantes en {trip.trip_id} el {day}")
-                        changes[day] = _ParallelPass(original, new, source)
+                        changes.setdefault(day, []).append(_ParallelPass(original, new, source))
                         rules[route.override.id] += 1
                         imported_numbers.add(trip.train_number)
                     continue
@@ -514,6 +524,7 @@ async def _insert_services(
     stops: list[tuple[Any, ...]] = []
     passes: list[tuple[Any, ...]] = []
     later_passes: list[tuple[Any, ...]] = []
+    observed: list[tuple[str, str, str, str]] = []
     for plan in plans:
         dates = sorted(
             feed.service_dates.get(plan.trip.service_id, set())
@@ -567,6 +578,12 @@ async def _insert_services(
                 st.drop_off_type,
             )
             for c, st in zip(calls, trip.stop_times, strict=True)
+        )
+        if plan.observed_passes and len(dates) != 1:
+            raise ValueError(f"Se necesita una fecha para cada paso de {trip.trip_id}")
+        observed.extend(
+            (dataset_id, trip.trip_id, segment_id, source_id)
+            for segment_id, source_id in plan.observed_passes.items()
         )
         for first_pass in plan.passes:
             for ordinal, p in enumerate(first_pass.visits, 1):
@@ -651,4 +668,10 @@ async def _insert_services(
     if later_passes:
         await conn.copy_records_to_table(
             "later_segment_passes", records=later_passes, columns=[*columns, "ordinal"]
+        )
+    if observed:
+        await conn.copy_records_to_table(
+            "observed_segment_passes",
+            records=observed,
+            columns=["dataset_id", "service_id", "segment_id", "source_id"],
         )

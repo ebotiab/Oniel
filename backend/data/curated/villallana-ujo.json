@@ -1,0 +1,382 @@
+{
+  "line": {
+    "id": "villallana-ujo",
+    "name": "Villallana – Ujo por el río Lena",
+    "short_name": "130 por el río",
+    "sort_order": 84,
+    "zone": "cantabrico",
+    "mode": "ferrocarril",
+    "infrastructure_manager": "adif",
+    "gauge_mm": 1668,
+    "electrification": "3 kV CC",
+    "tracks": 1,
+    "status": "disponible",
+    "description": "Entre Villallana y Ujo, una vía de la línea 130 sigue el río Lena y la otra lo deja atrás para cruzar la montaña por el túnel de Villallana. Aquí se muestra la del río. Las curvas alargan el viaje en algo más de medio kilómetro.\n\nLos trenes que bajan de Oviedo a León pueden pasar por aquí después de Mieres. El horario no distingue las dos vías. Solo se indican en este trazado los pasos comprobados con posiciones del tren en la fecha del viaje. Villallana y la entrada de Ujo sirven de referencia en el mapa. No son paradas del tren.",
+    "geometry_source": {
+      "source_id": "adif-tramos-v68",
+      "parts": [
+        {
+          "source_id": "adif-tramos-v68",
+          "file": "raw/adif/tramos_2026-12-16.geojson.gz",
+          "adif_sections": [
+            "061300170"
+          ],
+          "from": [
+            -5.8107876,
+            43.1863937
+          ],
+          "to": [
+            -5.7924485,
+            43.2053752
+          ],
+          "trim": true
+        }
+      ]
+    },
+    "verification_source_id": "adif-tramos-v68",
+    "max_speed_kmh": 130
+  },
+  "operators": [
+    {
+      "id": "adif",
+      "name": "Adif / Adif Alta Velocidad",
+      "role": "administrador_infraestructura",
+      "source_id": "adif-mapa-red"
+    },
+    {
+      "id": "renfe",
+      "name": "Renfe Viajeros",
+      "role": "operador",
+      "source_id": "renfe-gtfs-av-ld-md"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "desvio-villallana",
+      "name": "Villallana",
+      "kind": "referencia",
+      "rank": "secundario",
+      "shared": true,
+      "position": {
+        "lon": -5.8108291,
+        "lat": 43.1864218
+      },
+      "details": {
+        "turn_reach_m": 65
+      }
+    },
+    {
+      "id": "ujo-sur",
+      "name": "Entrada de Ujo",
+      "kind": "referencia",
+      "rank": "secundario",
+      "shared": true,
+      "position": {
+        "lon": -5.7925165,
+        "lat": 43.2053787
+      },
+      "details": {
+        "turn_reach_m": 65
+      }
+    }
+  ],
+  "attribute_sections": [
+    {
+      "attribute": "tracks",
+      "from_node": "desvio-villallana",
+      "to_node": "ujo-sur",
+      "value": 1,
+      "source_id": "osm-relation-18343947",
+      "checked_on": "2026-12-19",
+      "note": "La sección 061300170 de Adif es de vía doble. Una vía sigue el río y la otra atraviesa el túnel de Villallana."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "desvio-villallana",
+      "to_node": "ujo-sur",
+      "value": 130,
+      "source_id": "osm-relation-18343947",
+      "checked_on": "2026-12-19",
+      "note": "Máxima del recorrido. Los elementos 1476111094 y 67624903 figuran a 130 km/h. En las curvas junto al río figuran 75 y 80 km/h."
+    },
+    {
+      "attribute": "proteccion_tren",
+      "from_node": "desvio-villallana",
+      "to_node": "ujo-sur",
+      "value": "asfa",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-19",
+      "note": "Mapa 4. ASFA en el corredor de Pola de Lena a Oviedo, del que forma parte el paso por Villallana."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "desvio-villallana",
+      "to_node": "ujo-sur",
+      "value": "bab",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-19",
+      "note": "Mapa 4. Bloqueo automático banalizado en el conjunto de las dos vías entre Pola de Lena y Oviedo. Bajo El Padrún cada una sigue un trazado distinto."
+    },
+    {
+      "attribute": "mando",
+      "from_node": "desvio-villallana",
+      "to_node": "ujo-sur",
+      "value": "ctc",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-19",
+      "note": "Mapa 4. Control de tráfico centralizado en el corredor de Pola de Lena a Oviedo."
+    }
+  ],
+  "connections": [],
+  "stop_mappings": {
+    "15211": {
+      "exits": [
+        "ujo-sur"
+      ],
+      "via": {
+        "line": "leon-oviedo-gijon",
+        "node": "ujo-sur"
+      }
+    },
+    "15203": {
+      "exits": [
+        "ujo-sur"
+      ],
+      "via": {
+        "line": "leon-oviedo-gijon",
+        "node": "ujo-sur"
+      }
+    },
+    "15122": {
+      "exits": [
+        "desvio-villallana"
+      ],
+      "via": {
+        "line": "leon-oviedo-gijon",
+        "node": "desvio-villallana"
+      }
+    },
+    "15100": {
+      "exits": [
+        "desvio-villallana"
+      ],
+      "via": {
+        "line": "leon-oviedo-gijon",
+        "node": "desvio-villallana"
+      }
+    }
+  },
+  "corridor_filter": {
+    "description": "Los servicios de Media Distancia y alta velocidad no tienen parada comercial en esta variante. Solo se atribuyen los pasos que acreditan las posiciones de cada tren en una fecha concreta.",
+    "min_node_stops": 1
+  },
+  "route_overrides": [
+    {
+      "id": "villallana-17-04060",
+      "description": "El 04060 pasa junto al río Lena hacia León el 17 de diciembre.",
+      "trip_ids": [
+        "0406012026-12-16"
+      ],
+      "consecutive_stop_ids": [
+        "15211",
+        "15100"
+      ],
+      "from_stop_id": "15211",
+      "to_stop_id": "15100",
+      "replaces_segment": "leon-oviedo-gijon:desvio-villallana:ujo-sur",
+      "observations": [
+        {
+          "operator_id": "renfe",
+          "train_number": "04060",
+          "date": "2026-12-17",
+          "from_stop_id": "15211",
+          "source_id": "renfe-130-17-04060"
+        }
+      ]
+    },
+    {
+      "id": "villallana-17-04170",
+      "description": "El 04170 pasa junto al río Lena hacia León el 17 de diciembre.",
+      "trip_ids": [
+        "0417012026-12-17"
+      ],
+      "consecutive_stop_ids": [
+        "15211",
+        "15122"
+      ],
+      "from_stop_id": "15211",
+      "to_stop_id": "15122",
+      "replaces_segment": "leon-oviedo-gijon:desvio-villallana:ujo-sur",
+      "observations": [
+        {
+          "operator_id": "renfe",
+          "train_number": "04170",
+          "date": "2026-12-17",
+          "from_stop_id": "15211",
+          "source_id": "renfe-130-17-04170"
+        }
+      ]
+    },
+    {
+      "id": "villallana-17-04190",
+      "description": "El 04190 pasa junto al río Lena hacia León el 17 de diciembre.",
+      "trip_ids": [
+        "0419012026-12-16+0419022026-12-16"
+      ],
+      "consecutive_stop_ids": [
+        "15203",
+        "15122"
+      ],
+      "from_stop_id": "15203",
+      "to_stop_id": "15122",
+      "replaces_segment": "leon-oviedo-gijon:desvio-villallana:ujo-sur",
+      "observations": [
+        {
+          "operator_id": "renfe",
+          "train_number": "04190",
+          "date": "2026-12-17",
+          "from_stop_id": "15203",
+          "source_id": "renfe-130-17-04190"
+        }
+      ]
+    },
+    {
+      "id": "villallana-18-04060",
+      "description": "El 04060 pasa junto al río Lena hacia León el 18 de diciembre.",
+      "trip_ids": [
+        "0406012026-12-17"
+      ],
+      "consecutive_stop_ids": [
+        "15211",
+        "15100"
+      ],
+      "from_stop_id": "15211",
+      "to_stop_id": "15100",
+      "replaces_segment": "leon-oviedo-gijon:desvio-villallana:ujo-sur",
+      "observations": [
+        {
+          "operator_id": "renfe",
+          "train_number": "04060",
+          "date": "2026-12-18",
+          "from_stop_id": "15211",
+          "source_id": "renfe-130-18-04060"
+        }
+      ]
+    },
+    {
+      "id": "villallana-18-04080",
+      "description": "El 04080 pasa junto al río Lena hacia León el 18 de diciembre.",
+      "trip_ids": [
+        "0408012026-12-18"
+      ],
+      "consecutive_stop_ids": [
+        "15203",
+        "15100"
+      ],
+      "from_stop_id": "15203",
+      "to_stop_id": "15100",
+      "replaces_segment": "leon-oviedo-gijon:desvio-villallana:ujo-sur",
+      "observations": [
+        {
+          "operator_id": "renfe",
+          "train_number": "04080",
+          "date": "2026-12-18",
+          "from_stop_id": "15203",
+          "source_id": "renfe-130-18-04080"
+        }
+      ]
+    },
+    {
+      "id": "villallana-18-04110",
+      "description": "El 04110 pasa junto al río Lena hacia León el 18 de diciembre.",
+      "trip_ids": [
+        "0411012026-12-17"
+      ],
+      "consecutive_stop_ids": [
+        "15211",
+        "15100"
+      ],
+      "from_stop_id": "15211",
+      "to_stop_id": "15100",
+      "replaces_segment": "leon-oviedo-gijon:desvio-villallana:ujo-sur",
+      "observations": [
+        {
+          "operator_id": "renfe",
+          "train_number": "04110",
+          "date": "2026-12-18",
+          "from_stop_id": "15211",
+          "source_id": "renfe-130-18-04110"
+        }
+      ]
+    },
+    {
+      "id": "villallana-18-04140",
+      "description": "El 04140 pasa junto al río Lena hacia León el 18 de diciembre.",
+      "trip_ids": [
+        "0414012026-12-18"
+      ],
+      "consecutive_stop_ids": [
+        "15203",
+        "15122"
+      ],
+      "from_stop_id": "15203",
+      "to_stop_id": "15122",
+      "replaces_segment": "leon-oviedo-gijon:desvio-villallana:ujo-sur",
+      "observations": [
+        {
+          "operator_id": "renfe",
+          "train_number": "04140",
+          "date": "2026-12-18",
+          "from_stop_id": "15203",
+          "source_id": "renfe-130-18-04140"
+        }
+      ]
+    },
+    {
+      "id": "villallana-18-04170",
+      "description": "El 04170 pasa junto al río Lena hacia León el 18 de diciembre.",
+      "trip_ids": [
+        "0417012026-12-18"
+      ],
+      "consecutive_stop_ids": [
+        "15211",
+        "15122"
+      ],
+      "from_stop_id": "15211",
+      "to_stop_id": "15122",
+      "replaces_segment": "leon-oviedo-gijon:desvio-villallana:ujo-sur",
+      "observations": [
+        {
+          "operator_id": "renfe",
+          "train_number": "04170",
+          "date": "2026-12-18",
+          "from_stop_id": "15211",
+          "source_id": "renfe-130-18-04170"
+        }
+      ]
+    },
+    {
+      "id": "villallana-18-04190",
+      "description": "El 04190 pasa junto al río Lena hacia León el 18 de diciembre.",
+      "trip_ids": [
+        "0419012026-12-17+0419022026-12-17"
+      ],
+      "consecutive_stop_ids": [
+        "15203",
+        "15122"
+      ],
+      "from_stop_id": "15203",
+      "to_stop_id": "15122",
+      "replaces_segment": "leon-oviedo-gijon:desvio-villallana:ujo-sur",
+      "observations": [
+        {
+          "operator_id": "renfe",
+          "train_number": "04190",
+          "date": "2026-12-18",
+          "from_stop_id": "15203",
+          "source_id": "renfe-130-18-04190"
+        }
+      ]
+    }
+  ]
+}

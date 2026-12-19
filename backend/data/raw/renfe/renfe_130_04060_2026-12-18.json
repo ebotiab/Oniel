@@ -1,0 +1,142 @@
+[
+  {
+    "consulta": "2026-12-18T06:50:43+01:00",
+    "sha256": "fe7fa9132785c90db92e40d18a829651c678146a0c7b37794144b89b8eaeaf20",
+    "header": {
+      "gtfsRealtimeVersion": "2.0",
+      "timestamp": "1797569441"
+    },
+    "entity": [
+      {
+        "id": "VP_04060",
+        "vehicle": {
+          "trip": {
+            "tripId": "0406012026-12-17"
+          },
+          "position": {
+            "latitude": 43.199673,
+            "longitude": -5.790885
+          },
+          "currentStatus": "STOPPED_AT",
+          "stopId": "15100",
+          "vehicle": {
+            "id": "04060",
+            "label": "04060"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "consulta": "2026-12-18T06:51:31+01:00",
+    "sha256": "19ff5114fc13ba525669562126e25720e3ba9ac43dd578263451bec6666513bb",
+    "header": {
+      "gtfsRealtimeVersion": "2.0",
+      "timestamp": "1797569486"
+    },
+    "entity": [
+      {
+        "id": "VP_04060",
+        "vehicle": {
+          "trip": {
+            "tripId": "0406012026-12-17"
+          },
+          "position": {
+            "latitude": 43.195312,
+            "longitude": -5.792941
+          },
+          "currentStatus": "STOPPED_AT",
+          "stopId": "15100",
+          "vehicle": {
+            "id": "04060",
+            "label": "04060"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "consulta": "2026-12-18T06:52:19+01:00",
+    "sha256": "c312b46d7e243dcd9b77ace893067a122c9af216b77d9cedde7b5e26bc53c945",
+    "header": {
+      "gtfsRealtimeVersion": "2.0",
+      "timestamp": "1797569534"
+    },
+    "entity": [
+      {
+        "id": "VP_04060",
+        "vehicle": {
+          "trip": {
+            "tripId": "0406012026-12-17"
+          },
+          "position": {
+            "latitude": 43.188778,
+            "longitude": -5.795209
+          },
+          "currentStatus": "STOPPED_AT",
+          "stopId": "15100",
+          "vehicle": {
+            "id": "04060",
+            "label": "04060"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "consulta": "2026-12-18T06:52:43+01:00",
+    "sha256": "771db8ff8f624423857a17a3795017ed51ff26cb6afec5bd59539afa518aed99",
+    "header": {
+      "gtfsRealtimeVersion": "2.0",
+      "timestamp": "1797569561"
+    },
+    "entity": [
+      {
+        "id": "VP_04060",
+        "vehicle": {
+          "trip": {
+            "tripId": "0406012026-12-17"
+          },
+          "position": {
+            "latitude": 43.18657,
+            "longitude": -5.8017225
+          },
+          "currentStatus": "STOPPED_AT",
+          "stopId": "15100",
+          "vehicle": {
+            "id": "04060",
+            "label": "04060"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "consulta": "2026-12-18T06:53:07+01:00",
+    "sha256": "53c9fdb1b0beb79902eea7203e8fca6fc321ac114c914ba844c10af677d225d6",
+    "header": {
+      "gtfsRealtimeVersion": "2.0",
+      "timestamp": "1797569577"
+    },
+    "entity": [
+      {
+        "id": "VP_04060",
+        "vehicle": {
+          "trip": {
+            "tripId": "0406012026-12-17"
+          },
+          "position": {
+            "latitude": 43.186924,
+            "longitude": -5.804779
+          },
+          "currentStatus": "STOPPED_AT",
+          "stopId": "15100",
+          "vehicle": {
+            "id": "04060",
+            "label": "04060"
+          }
+        }
+      }
+    ]
+  }
+]
