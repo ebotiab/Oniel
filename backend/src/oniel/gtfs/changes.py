@@ -84,6 +84,45 @@ def _covers_section(train: GtfsTrip, offer: GtfsTrip, section: SharedSection) ->
     return checked
 
 
+def _regional_access(
+    train: GtfsTrip, offer: GtfsTrip, section: SharedSection
+) -> list[GtfsStopTime] | None:
+    """Verifica una oferta completa en el extremo de un tren.
+
+    Las bajadas nuevas solo se admiten desde el origen del tren. Las subidas
+    nuevas, hasta su destino. Así, un viajero de fuera del tramo no adquiere
+    permisos ajenos a la oferta. Se conservan las horas del tren pasante.
+    """
+    boarding = bool(section.regional_pickups)
+    calls = section.regional_pickups or section.regional_drop_offs
+    sold = offer.stop_times
+    actual = train.stop_times
+    codes = tuple(s.stop_id for s in sold)
+    if len(sold) < 2 or len(actual) < len(sold):
+        return None
+    if (codes[:-1] if boarding else codes[1:]) != calls:
+        return None
+    offset = len(actual) - len(sold) if boarding else 0
+    if tuple(s.stop_id for s in actual[offset : offset + len(sold)]) != codes:
+        return None
+    if any(sum(s.stop_id == code for s in actual) != 1 for code in codes):
+        return None
+    result = actual.copy()
+    for i, ticket in enumerate(sold, offset):
+        if ticket.stop_id not in calls:
+            continue
+        call = actual[i]
+        if boarding:
+            if (call.pickup_type, ticket.pickup_type) != (1, 0):
+                return None
+            result[i] = replace(call, pickup_type=0)
+        else:
+            if (call.drop_off_type, ticket.drop_off_type) != (1, 0):
+                return None
+            result[i] = replace(call, drop_off_type=0)
+    return result if _covers_section(replace(train, stop_times=result), offer, section) else None
+
+
 def _split_period(
     trips: dict[str, GtfsTrip],
     dates: dict[str, set[dt.date]] | None,
@@ -384,6 +423,7 @@ def keep_rail(
         _transfer(trip, _matching_trips(trip, number, trips, dates), stop)
 
     # Quito las copias al final para que el resultado no dependa del orden de las reglas.
+    permissions: dict[str, tuple[list[GtfsStopTime], set[dt.date]]] = {}
     for code, number in duplicates.items():
         trip = trips[code]
         if dates is None or not dates.get(trip.service_id) or trip.train_number == number:
@@ -392,14 +432,30 @@ def keep_rail(
         for other_id, other in trips.items():
             if other_id in duplicates or other.train_number != number:
                 continue
-            if (
-                _covers_section(other, trip, sections[code])
-                if code in sections
-                else _covers(other, trip)
-            ):
+            section = sections.get(code)
+            if section and (section.regional_pickups or section.regional_drop_offs):
+                common = dates[trip.service_id] & dates.get(other.service_id, set())
+                if not common:
+                    continue
+                access_stops = _regional_access(other, trip, section)
+                if not access_stops:
+                    continue
+                stops, valid = permissions.setdefault(other_id, (access_stops, set()))
+                if stops != access_stops or valid & common or days & common:
+                    raise ValueError(f"Más de una oferta o tren para el acceso regional de {code}")
+                valid.update(common)
+                days.update(common)
+            elif _covers_section(other, trip, section) if section else _covers(other, trip):
                 days.update(dates.get(other.service_id, set()))
         if not dates[trip.service_id].issubset(days):
             raise ValueError(f"El tren de {code} no coincide con {number} en todos sus días")
+    # Los cambios de billete y de horario no tienen por qué caer el mismo
+    # día. Nunca extrapolar el permiso regional al resto del calendario.
+    for train_id, (_, valid) in permissions.items():
+        if dates is None or valid != dates[trips[train_id].service_id]:
+            raise ValueError(f"Faltan días con oferta regional en {train_id}")
+    for train_id, (stops, _) in permissions.items():
+        trips[train_id].stop_times = stops
     for code in duplicates:
         del trips[code]
 

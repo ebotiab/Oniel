@@ -1,0 +1,231 @@
+{
+  "line": {
+    "id": "murcia-cartagena",
+    "name": "Línea convencional El Reguerón – Cartagena",
+    "short_name": "352",
+    "sort_order": 131,
+    "zone": "levante",
+    "mode": "ferrocarril",
+    "infrastructure_manager": "adif",
+    "gauge_mm": 1668,
+    "max_speed_kmh": 160,
+    "tracks": 1,
+    "reference_length_km": 57.976,
+    "status": "disponible",
+    "verification_source_id": "adif-tramos-v68",
+    "description": "Al salir de Murcia del Carmen, los trenes de Cartagena comparten la entrada a la ciudad con los de alta velocidad. En El Reguerón toman la vía de ancho ibérico que gira hacia el sur, pasa por Riquelme-Sucina y baja al Campo de Cartagena.\n\nLos regionales paran en Balsicas-Mar Menor y Torre-Pacheco. Algunos continúan al otro lado de Murcia por Orihuela y Elx hasta Alicante y València.",
+    "geometry_source": {
+      "source_id": "adif-tramos-v68",
+      "parts": [
+        {
+          "adif_sections": [
+            "033520010",
+            "033520020"
+          ],
+          "source_id": "adif-tramos-v68",
+          "file": "raw/adif/tramos_2026-12-16.geojson.gz",
+          "trim": true,
+          "from": [
+            -1.058278,
+            37.9911527
+          ],
+          "to": [
+            -0.974841,
+            37.6051741
+          ]
+        }
+      ]
+    },
+    "pk_origin_km": 467.3,
+    "electrification": "Sin electrificar"
+  },
+  "operators": [
+    {
+      "id": "adif",
+      "name": "Adif / Adif Alta Velocidad",
+      "role": "administrador_infraestructura",
+      "source_id": "adif-mapa-red"
+    },
+    {
+      "id": "renfe",
+      "name": "Renfe Viajeros",
+      "role": "operador",
+      "source_id": "renfe-gtfs-av-ld-md"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "bif-el-regueron",
+      "name": "Bifurcación El Reguerón",
+      "kind": "bifurcacion",
+      "position": {
+        "lon": -1.058278,
+        "lat": 37.9911527
+      },
+      "shared": true,
+      "anchor_geometry": true,
+      "rank": "secundario"
+    },
+    {
+      "id": "balsicas-mar-menor",
+      "name": "Balsicas-Mar Menor",
+      "kind": "estacion",
+      "adif_code": "61303",
+      "source_id": "adif-dependencias-murcia-cartagena",
+      "position": {
+        "lon": -0.950954359359199,
+        "lat": 37.8187980275253
+      },
+      "description": "La estación de Balsicas da servicio a las localidades del entorno del Mar Menor. Es la primera parada desde Murcia del Carmen."
+    },
+    {
+      "id": "torre-pacheco",
+      "name": "Torre-Pacheco",
+      "kind": "estacion",
+      "adif_code": "61304",
+      "source_id": "adif-dependencias-murcia-cartagena",
+      "position": {
+        "lon": -0.967039945146096,
+        "lat": 37.7469875441164
+      },
+      "description": "Entre Balsicas y Cartagena, los regionales paran junto al casco urbano de Torre-Pacheco."
+    },
+    {
+      "id": "aguja-cartagena",
+      "name": "Aguja de Cartagena",
+      "kind": "bifurcacion",
+      "rank": "secundario",
+      "source_id": "adif-dependencias-murcia-cartagena",
+      "position": {
+        "lon": -0.973347531106095,
+        "lat": 37.6146635374137
+      },
+      "description": "En el kilómetro 523,2 se separan las vías de acceso a la estación de viajeros y a las instalaciones de mercancías."
+    },
+    {
+      "id": "cartagena",
+      "name": "Cartagena",
+      "kind": "estacion",
+      "adif_code": "61307",
+      "source_id": "adif-dependencias-murcia-cartagena",
+      "position": {
+        "lon": -0.975008412660182,
+        "lat": 37.6050486335589
+      },
+      "description": "Aquí terminan los trenes que llegan desde Murcia por Balsicas y Torre-Pacheco. Para volver a Murcia salen por el mismo acceso."
+    }
+  ],
+  "connections": [],
+  "attribute_sections": [
+    {
+      "attribute": "gauge",
+      "from_node": "bif-el-regueron",
+      "to_node": "cartagena",
+      "value": "iberico",
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-19",
+      "note": "Ancho ibérico de 1.668 mm."
+    },
+    {
+      "attribute": "tracks",
+      "from_node": "bif-el-regueron",
+      "to_node": "cartagena",
+      "value": 1,
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-19",
+      "note": "Una vía en toda la longitud que figura en la tramificación de Adif."
+    },
+    {
+      "attribute": "proteccion_tren",
+      "from_node": "bif-el-regueron",
+      "to_node": "cartagena",
+      "value": "asfa",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-19",
+      "note": "El círculo verde del mapa 4 señala tren tierra y ASFA convencional."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "bif-el-regueron",
+      "to_node": "cartagena",
+      "value": "blau",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-19",
+      "note": "El mapa 4 indica bloqueo de liberación automática en vía única."
+    },
+    {
+      "attribute": "mando",
+      "from_node": "bif-el-regueron",
+      "to_node": "cartagena",
+      "value": "ctc",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-19",
+      "note": "Control de tráfico centralizado."
+    },
+    {
+      "attribute": "electrification",
+      "from_node": "bif-el-regueron",
+      "to_node": "cartagena",
+      "value": "Sin electrificar",
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-19",
+      "note": "Adif indica que no hay electrificación en ninguno de los dos tramos de la línea 352."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "bif-el-regueron",
+      "to_node": "aguja-cartagena",
+      "value": 160,
+      "source_id": "osm-relation-1627610",
+      "checked_on": "2026-12-19",
+      "note": "Máxima documentada en la 352 antes de la aguja de Cartagena. Es un máximo por tramo. También hay curvas a 105 km/h tras la bifurcación y partes sin etiqueta de velocidad."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "aguja-cartagena",
+      "to_node": "cartagena",
+      "value": 150,
+      "source_id": "osm-relation-1627610",
+      "checked_on": "2026-12-19",
+      "note": "Las vías de aproximación admiten hasta 150 km/h. Los últimos metros hasta el andén no llevan etiqueta de velocidad."
+    }
+  ],
+  "corridor_filter": {
+    "description": "Trenes entre Murcia y Cartagena por Balsicas o Torre-Pacheco. La parte compartida desde Murcia hasta la bifurcación de El Reguerón se cuenta en la línea de Monforte del Cid.",
+    "required_stop_ids": [
+      "61200"
+    ],
+    "min_node_stops": 1
+  },
+  "stop_mappings": {
+    "61200": {
+      "exits": [
+        "bif-el-regueron"
+      ],
+      "via": {
+        "line": "lav-monforte-murcia",
+        "node": "bif-el-regueron"
+      }
+    },
+    "61303": {
+      "node": "balsicas-mar-menor"
+    },
+    "61304": {
+      "node": "torre-pacheco"
+    },
+    "61307": {
+      "node": "cartagena"
+    }
+  },
+  "route_overrides": [
+    {
+      "id": "desde-murcia",
+      "description": "Entre Murcia del Carmen y Cartagena se consideran las paradas desde Murcia en dirección a la costa. El viaje puede empezar o terminar en otro punto de la línea de Alicante o de la de Chinchilla.",
+      "consecutive_stop_ids": [
+        "61200",
+        "61303"
+      ],
+      "from_stop_id": "61200"
+    }
+  ]
+}

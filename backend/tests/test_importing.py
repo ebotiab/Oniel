@@ -130,7 +130,7 @@ async def test_import_all_skips_when_nothing_changed(capfire: CaptureLogfire) ->
             + 4  # los Intercity de Miranda de Ebro a Bilbao
             + 42  # los regionales de Huelva que no se cuentan en otras líneas
             + 6  # los Intercity de Vitoria a San Sebastián que añade Vitoria–Irún
-            + 10  # viajes de Albacete hacia Hellín
+            + 56  # viajes de Proximidad de Cartagena, sin los autobuses de Albacete
             + 19  # regresos de Cerbère a Portbou
             + 10  # los trenes que empiezan o acaban en Cercedilla
             + 54  # viajes nuevos en el túnel de Zaragoza y la línea de Caspe

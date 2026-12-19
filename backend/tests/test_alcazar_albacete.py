@@ -161,7 +161,7 @@ def test_sources_of_the_line_are_registered(albacete_spec: NetworkSpec) -> None:
 def test_the_filter_selects_the_trains_that_run_along_the_line(
     feed: GtfsFeed, albacete_spec: NetworkSpec, albacete: BuiltNetwork
 ) -> None:
-    """Los trenes de Hellín dejan la línea en Chinchilla y los de Villena en La Encina."""
+    """Sin correcciones, el horario lleva autobuses de Hellín por la vía de Chinchilla."""
     nodes = {n.spec.id: LineNode(n.spec.id, n.km, n.lon, n.lat) for n in albacete.nodes}
     segments = [LineSegment(s.id, s.km_from, s.km_to) for s in albacete.segments]
     trips = select_trips_for_spec(feed, albacete_spec)
@@ -219,3 +219,19 @@ def test_the_other_lines_reach_albacete_through_alcazar(conv_spec: NetworkSpec) 
             ("convencional-madrid-alcazar-cordoba", "manzanares"),
             (LINE, "alcazar-de-san-juan"),
         ]
+
+
+def test_albacete_hellin_por_carretera_no_genera_pasos_por_chinchilla(
+    feed: GtfsFeed,
+    trenes_noviembre: GtfsFeed,
+    albacete_spec: NetworkSpec,
+) -> None:
+    """Hay nueve viajes anunciados hasta Cartagena y otro de Murcia el 25 de diciembre."""
+    antes = select_trips_for_spec(feed, albacete_spec)
+    despues = select_trips_for_spec(trenes_noviembre, albacete_spec)
+    autobuses = {t.trip_id for t in antes if "61005" in {s.stop_id for s in t.stop_times}}
+    assert len(autobuses) == 10
+    assert {k[:5] for k in autobuses} == {"11092", "11093", "11182", "11183"}
+    assert "1109322026-12-25" in autobuses
+    assert {t.trip_id for t in despues} == {t.trip_id for t in antes} - autobuses
+    assert len(despues) == 170
