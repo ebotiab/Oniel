@@ -237,6 +237,16 @@ function nombrar(recorridos: Recorrido[], graph: Graph, lines: Map<string, LineS
     const line = propia ? lines.get(propia) : undefined
     if (line) r.titulo += lineKind(line) === 'alta velocidad' ? ' y la alta velocidad' : ' y la línea convencional'
   }
+  // Una variante sin paradas puede unir los mismos nodos que la vía directa.
+  // El tipo de línea no permite distinguir los dos caminos de El Padrún.
+  for (const r of recorridos) {
+    const variante = r.route.line_ids.map((id) => lines.get(id)).find((l) => l?.name.startsWith('Variante de '))
+    if (!variante) continue
+    const directa = recorridos.find((o) => !o.route.line_ids.includes(variante.id)
+      && o.route.node_ids.length === r.route.node_ids.length
+      && o.route.node_ids.every((id, i) => id === r.route.node_ids[i]))
+    if (directa) r.titulo = 'Por la ' + variante.name.replace(/^Variante/, 'variante')
+  }
   // Y dos de una sola línea del mismo tipo (dos líneas convencionales), por el nombre de su línea.
   for (const r of recorridos) {
     const line = r.route.legs.length === 1 && r.route.legs[0]?.line_id ? lines.get(r.route.legs[0].line_id) : undefined

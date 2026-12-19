@@ -17,9 +17,15 @@ test('en Pola de Lena se elige entre la rampa por Busdongo y la variante', async
   await expect(esquema.getByTestId('esquema-nodo-la-robla-av')).toHaveCount(0)
   await page.goto('/recorridos/leon/oviedo')
   const recorridos = page.getByTestId('recorrido')
-  await expect(recorridos).toHaveCount(2)
+  await expect(recorridos).toHaveCount(3)
   await expect(recorridos.first()).toContainText('100,9 km')
-  await expect(recorridos.nth(1)).toContainText('137,9 km')
+  await expect(recorridos.nth(1)).toContainText('101,8 km')
+  await expect(recorridos.nth(1).locator('.recorrido-titulo')).toHaveText('Por la variante de Olloniego')
+  await expect(recorridos.nth(2)).toContainText('137,9 km')
+  // El comparador presenta tres caminos. Desde Busdongo se ven los dos de la rampa.
+  await page.goto('/recorridos/busdongo/oviedo')
+  await expect(recorridos).toHaveCount(2)
+  await expect(recorridos.nth(1).locator('.recorrido-titulo')).toHaveText('Por la variante de Olloniego')
 })
 
 test('el domingo vuelve el 12102 y el corte en la rampa deja libre la variante', { tag: '@api' }, async ({ request }) => {

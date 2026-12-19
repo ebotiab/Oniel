@@ -350,7 +350,7 @@ def test_graph_joins_the_lines_at_their_shared_nodes(graph: Graph, network: Red)
     # Murcia; los 35, la de Valencia a Camp de Tarragona; los 5, la de Madrid a
     # Valladolid; los 13 de después, la de Olmedo a Ourense; los 13, 14, 2 y 4 siguientes, las
     # cuatro líneas de Extremadura; los 8 de después, la de Valladolid a León; los 4 siguientes,
-    # la de Venta de Baños a Burgos; los 11 siguientes, la de León a Gijón; los 7 siguientes, la
+    # la de Venta de Baños a Burgos; los 13 siguientes, la de León a Gijón; los 7 siguientes, la
     # de Burgos a Vitoria; los 3 y 15 de después, las dos de Galicia, y los 16 del final, la de
     # Sevilla a Cádiz
     assert (
@@ -376,7 +376,7 @@ def test_graph_joins_the_lines_at_their_shared_nodes(graph: Graph, network: Red)
             + 4
             + 8
             + 4
-            + 11
+            + 13
             + 7
             + 3
             + 15
@@ -453,6 +453,7 @@ def test_graph_joins_the_lines_at_their_shared_nodes(graph: Graph, network: Red)
             + 13  # La 336 por Elx y la división del tramo de Murcia
             + 8  # Chinchilla a Murcia por Cieza
             + 9  # Rampa de Pajares
+            + 1  # Variante de Olloniego
             + 4
             + 2  # de la aguja de Las Maravillas a Antequera AV y el cambiador
             + 24  # la vía del Miño, la de Tui y el enlace de Guillarei
@@ -1607,7 +1608,32 @@ def test_oviedo_and_gijon_are_reached_from_madrid(graph: Graph) -> None:
         "palencia-leon",
         "leon-oviedo-gijon",
     ]
-    to_oviedo = find_routes(graph, "madrid-chamartin", "oviedo")
+    # Los dos túneles de El Padrún dan más opciones que el límite del comparador.
+    # Comprobamos también los caminos largos, cerrando solo la vía de Olloniego.
+    olloniego = "variante-olloniego"
+    sin_132 = Scenario(closures=[f"{olloniego}:padrun-sur:padrun-norte"])
+    formas = [
+        lines,
+        por_cambiador,
+        [*lines, "rampa-pajares"],
+        [*por_cambiador, "rampa-pajares"],
+        avila,
+    ]
+    for destino, distancias in [
+        ("oviedo", [445.5, 446.3, 452.8, 453.7, 482.5, 483.3, 489.8, 490.6, 521.8, 522.7]),
+        (
+            "gijon-sanz-crespo",
+            [477.1, 477.9, 484.5, 485.3, 514.1, 514.9, 521.5, 522.3, 553.5, 554.3],
+        ),
+    ]:
+        caminos = find_routes(graph, "madrid-chamartin", destino)
+        assert len(caminos) == 12
+        vias = [c for c in caminos if "medina-del-campo-salamanca" not in c.line_ids]
+        assert [c.length_km for c in vias] == distancias
+        assert [c.line_ids for c in vias] == [
+            v for forma in formas for v in (forma, [*forma, olloniego])
+        ]
+    to_oviedo = find_routes(graph, "madrid-chamartin", "oviedo", sin_132)
     assert [
         (r.length_km, r.time_min, r.line_ids)
         for r in to_oviedo
@@ -1622,7 +1648,7 @@ def test_oviedo_and_gijon_are_reached_from_madrid(graph: Graph) -> None:
         (558.8, None, [*avila, "rampa-pajares"]),
         (573.1, None, [*pasillo, "rampa-pajares"]),
     ]
-    to_gijon = find_routes(graph, "madrid-chamartin", "gijon-sanz-crespo")
+    to_gijon = find_routes(graph, "madrid-chamartin", "gijon-sanz-crespo", sin_132)
     assert [
         (r.length_km, r.time_min, r.line_ids)
         for r in to_gijon
@@ -1646,7 +1672,9 @@ def test_oviedo_and_gijon_are_reached_from_madrid(graph: Graph) -> None:
     from_leon = find_routes(graph, "leon", "oviedo")
     assert [(r.length_km, r.time_min, r.line_ids) for r in from_leon] == [
         (100.9, 41, lines[3:]),
+        (101.8, 41, [*lines[3:], olloniego]),
         (137.9, 74, [*lines[3:], "rampa-pajares"]),
+        (138.7, 75, [*lines[3:], "rampa-pajares", olloniego]),
     ]
     assert {e.line_id for e in graph.edges_at("leon")} == set(lines[1:])
 
