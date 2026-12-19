@@ -16,6 +16,7 @@ from el_chorro import C2
 from el_chorro import contrastar as contrastar_chorro
 from guadalquivir import contrastar as contrastar_jaen
 from horarios import Train, category, combine, inputs, national, station_code
+from huercal import contrastar as contrastar_huercal
 from ordinario import cotejar, resto
 from r11 import comparar as comparar_r11
 from r16 import DESVIOS, corregir, regional
@@ -400,6 +401,7 @@ def patterns(downloads: Path | None = None):
         grouped = contrastar_jaen(raw, issues) if source == "renfe" else combine(raw, issues)
         if source == "renfe":
             grouped = contrastar_algeciras(grouped, issues)
+            grouped = list(contrastar_huercal(grouped, issues))
             grouped = contrastar_alcoi(grouped, issues)
             grouped = contrastar_chorro(grouped, issues)
             check_zafra(grouped)
