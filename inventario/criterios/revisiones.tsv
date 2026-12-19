@@ -9,7 +9,7 @@ eje	ámbito	fecha	revisión	intervalos
 030	AV+MD	2026-12-16	Bifurcación Málaga, Puente Genil-Herrera, Antequera-Santa Ana y Málaga. Se separa la rama a Granada.	-
 036	AV+MD	2026-12-16	Antequera-Santa Ana, Antequera AV, Loja y Granada. Se contrasta por separado la 036 frente a la 464 de ancho ibérico.	-
 040	AV+MD	2026-12-17	Chamartín, Cuenca, Requena, bifurcación Jesús y Joaquín Sorolla. Se separan los ramales de Albacete y de Yeles.	-
-042	AV+MD	2026-12-16	Bifurcación de Albacete, Albacete, Villena AV y Alacant. Se distingue la vía convencional por La Encina.	-
+042	AV+MD	2026-12-19	Bifurcación de Albacete, Albacete, Villena AV y Alacant. Identificación del ancho de 1.435 mm con los enlaces del IGN hasta la vía 2 de Alacant. Pendiente la posición precisa de Las Chozas.	-
 046	AV+MD	2026-12-16	Desde la bifurcación de Murcia a El Reguerón y Murcia. Se distingue el enlace de Monforte y se contrastan las dos plataformas de la 046 y la 336.	-
 050-sur	AV+MD	2026-12-19	Desde Atocha por la plataforma propia de la 050. Las cuatro agujas distinguen la 054 por Delicias y la 056 por Lleida de las directas. Túneles de Lilla y La Riba contrastados con la IGR-RT. Hasta Sants. El enlace por el cambiador de Plasencia se contrasta aparte en el eje 052.	-
 050-z	AV	2026-12-19	Directa 050 entre Moncasi y Canal Imperial, por las agujas comunes a la 054. El tramo compartido hasta cada aguja se mide una vez.	-
@@ -40,7 +40,7 @@ eje	ámbito	fecha	revisión	intervalos
 700	AV+MD	2026-12-16	Casetas, Castejón, Logroño, Miranda y Bilbao. La salida de Zaragoza por Utebo se contrasta con la 200.	-
 710	AV+MD	2026-12-16	Dos fichas consecutivas entre Castejón y Altsasu, con el mismo código de Pamplona. Se separa la conexión directa a Vitoria.	-
 712	AV+MD	2026-12-16	Enlace de Altsasu entre B1120 y B8000, fuera de la estación. Solo se miden las celdas concordantes con la ficha de enlace.	-
-300-centro	AV+MD	2026-12-16	Atocha, Aranjuez, Alcázar, Albacete y La Encina. Estudio separado del trazado nuevo entre Albacete y Chinchilla.	-
+300-centro	AV+MD	2026-12-19	Atocha, Aranjuez, Alcázar, Albacete y La Encina. Contraste de la sección 033000186 por los enlaces de 1.668 mm del IGN sin usar la vía de alta velocidad.	-
 300-xativa	AV+MD	2026-12-16	De La Encina a Xàtiva y València en sentido inverso al de la ficha de Alacant. Se deduplica el tramo también incluido en 300-sur.	-
 330	MD	2026-12-16	Desde La Encina por Caudete, Villena y Elda a Alacant. El primer tramo es la ficha de enlace. El resto coincide con 300-sur.	-
 400	AV+MD	2026-12-18	Alcázar, Linares, Córdoba, Sevilla y Cádiz. Los regionales de Jaén y Córdoba pasan por Posadas, Palma del Río, Peñaflor y Lora del Río. Los de Extremadura se incorporan al sur de los andenes de Los Rosales. Desde Los Naranjos se comparte el acceso con la línea de Huelva. Se cuentan los regionales de Proximidad del valle del Guadalquivir según el apartado primero de la resolución BOE-A-2023-4625, incluida la relación Villarrubia – Córdoba – Alcolea. Se excluye la C1 de Sevilla.	-

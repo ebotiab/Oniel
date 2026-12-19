@@ -19,6 +19,8 @@ from shapely import LineString, Point, STRtree
 from shapely.ops import substring
 
 from agujas import EXTREMOS, comunes_publicados
+from albacete import BIFURCACION
+from albacete import LINEAS as LINEAS_ALBACETE
 from atocha import ESTE, SUR
 from ejes import read_table
 from guadarrama import LLEGADA, SALIDA, TUNEL, continuacion
@@ -590,7 +592,38 @@ def contrast(axes, manifest, links, identified=None, pairs=None, sections=None):
                 # Una edición anterior puede contener solo la vía vecina.
                 # El contraste ordinario con el conjunto del eje no la distingue.
                 local = None
-            if rule and rule["línea_oniel"] in lines:
+            if part.section.key in LINEAS_ALBACETE:
+                clave = part.section.key
+                if rule or reference or part.start or part.end != part.section.length:
+                    raise ValueError(
+                        f"Se necesita una sección completa y única de Albacete en {clave}"
+                    )
+                nombre = LINEAS_ALBACETE[clave]
+                if nombre not in lines:
+                    spans, ids, max_d = [], [], None
+                else:
+                    model = manifest[f"lines/{nombre}.json"]
+                    if model["line"]["gauge_mm"] != (1668 if clave == "033000186" else 1435):
+                        raise ValueError(f"Ancho de línea distinto en {nombre}")
+                    if part.section.contraste_ign is None:
+                        raise ValueError(f"Falta la vía de contraste en {clave}")
+                    spans, ids, max_d = intervals(
+                        part.section.contraste_ign, part.length, LineGeometry([model])
+                    )
+                    if clave == BIFURCACION:
+                        # Se coteja una vía completa, sin sumar las dos ni unir
+                        # coberturas parciales de ramas distintas del paso elevado.
+                        otra = intervals(part.geometry, part.length, LineGeometry([model]))
+                        if sum(b - a for a, b in otra[0]) > sum(b - a for a, b in spans):
+                            spans, ids, max_d = otra
+                    if spans:
+                        reference = {
+                            "fuente": "ign-albacete-" + clave,
+                            "contraste": "ign-albacete-anchos",
+                            "ancho_mm": model["line"]["gauge_mm"],
+                            "línea": nombre,
+                        }
+            elif rule and rule["línea_oniel"] in lines:
                 if reference or sections is None:
                     raise ValueError(f"Se necesita una referencia única para {part.section.key}")
                 name = rule["línea_oniel"]
