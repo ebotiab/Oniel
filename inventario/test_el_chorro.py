@@ -6,15 +6,16 @@ from collections import Counter
 from dataclasses import replace
 from datetime import date
 
+from datos_prueba import horarios_de_prueba
 from el_chorro import C2, PARCIALES, VIA, contrastar
-from horarios import ROOT, combine, inputs
+from horarios import ROOT, combine
 from programa import commuter
 
 
 class ElChorro(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        raw, _, issues = dict(inputs())["renfe"]
+        raw, _, issues = dict(horarios_de_prueba())["renfe"]
         cls.trenes = combine(raw, issues)
 
     def test_las_dos_prolongaciones_de_la_c2_en_cada_sentido(self):

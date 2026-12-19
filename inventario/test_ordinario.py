@@ -4,7 +4,8 @@ from datetime import date
 from unittest import TestCase
 
 from castelldefels import ajustar
-from horarios import combine, inputs
+from datos_prueba import horarios_de_prueba
+from horarios import combine
 from ordinario import COMPLETOS, FECHAS, cotejar, resto, unir_18098, verificar_oferta
 from r16 import corregir, por_fecha
 
@@ -12,7 +13,7 @@ from r16 import corregir, por_fecha
 class Ordinario(TestCase):
     @classmethod
     def setUpClass(cls):
-        files = inputs()
+        files = horarios_de_prueba()
         _, (principal, _, issues) = next(files)
         _, (regionales, _, _) = next(files)
         cls.regionales = regionales

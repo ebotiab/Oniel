@@ -4,8 +4,9 @@ import json
 import unittest
 from datetime import date
 
+from datos_prueba import horarios_de_prueba
 from ferrol import NUMEROS
-from horarios import ROOT, combine, inputs
+from horarios import ROOT, combine
 from programa import commuter
 
 
@@ -23,7 +24,7 @@ class Costa(unittest.TestCase):
             cruce["diferencias_en_salidas_de_la_oferta_local"],
             {"71830 05107 120 s": 30, "71830 05127 120 s": 30, "71832 05139 60 s": 30},
         )
-        raw, _, issues = dict(inputs())["renfe"]
+        raw, _, issues = dict(horarios_de_prueba())["renfe"]
         largos = set()
         unicamente = []
         for t in combine(raw, issues):

@@ -7,14 +7,15 @@ from dataclasses import replace
 from datetime import date
 
 from alcoi import SOLO_C2, VENTAS, contrastar, diferencia, tramo, venta
+from datos_prueba import horarios_de_prueba
 from guadalquivir import contrastar as agrupar
-from horarios import ROOT, inputs
+from horarios import ROOT
 
 
 class Alcoi(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        datos, _, incidencias = dict(inputs())["renfe"]
+        datos, _, incidencias = dict(horarios_de_prueba())["renfe"]
         cls.trenes = agrupar(datos, incidencias)
 
     def test_los_dos_tipos_de_autobus_y_los_dos_sentidos(self):

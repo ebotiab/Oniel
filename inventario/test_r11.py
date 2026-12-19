@@ -6,14 +6,15 @@ from collections import Counter
 from dataclasses import replace
 from datetime import date
 
-from horarios import ROOT, combine, inputs, read_trains
+from datos_prueba import horarios_de_prueba
+from horarios import ROOT, combine, read_trains
 from r11 import comparar, en_frontera
 
 
 class RegionalPortbou(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        files = inputs()
+        files = horarios_de_prueba()
         source, (raw, _, issues) = next(files)
         assert source == "renfe"
         cls.national = combine(raw, issues)

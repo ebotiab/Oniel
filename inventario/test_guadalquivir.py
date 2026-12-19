@@ -6,15 +6,16 @@ from dataclasses import replace
 from datetime import date
 
 from control import without_rail
+from datos_prueba import horarios_de_prueba
 from ejes import read_table
 from guadalquivir import CORTE, contrastar, en_tren, mismo_tren
-from horarios import combine, inputs
+from horarios import combine
 
 
 class Transbordos(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        raw, _, issues = dict(inputs())["renfe"]
+        raw, _, issues = dict(horarios_de_prueba())["renfe"]
         cls.todos = combine(raw, issues)
         cls.numeros = {t.number: t for t in cls.todos}
         cls.cuentas = Counter()
@@ -69,7 +70,7 @@ class Transbordos(unittest.TestCase):
             principal = "130" + numero[-2:]
             self.assertTrue(any(t.number == principal for t in self.trenes))
         # Si faltara el regional un día, no se puede retirar una tarifa por su número.
-        raw, _, _ = dict(inputs())["renfe"]
+        raw, _, _ = dict(horarios_de_prueba())["renfe"]
         with self.assertRaisesRegex(ValueError, "38015"):
             contrastar([t for t in raw if t.number != "13015"], Counter())
 

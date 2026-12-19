@@ -6,15 +6,15 @@ from dataclasses import replace
 from datetime import date, timedelta
 
 from algeciras import contrastar as separar
+from datos_prueba import horarios_de_prueba
 from guadalquivir import contrastar as agrupar
-from horarios import inputs
 from huercal import BILLETES, OFERTA, contrastar
 
 
 class Huercal(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        raw, _, issues = dict(inputs())["renfe"]
+        raw, _, issues = dict(horarios_de_prueba())["renfe"]
         cls.trenes = separar(agrupar(raw, issues), issues)
 
     def test_dos_numeros_del_mismo_tren_y_autobus_hasta_almeria(self):

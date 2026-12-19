@@ -9,8 +9,9 @@ from pathlib import Path
 from shapely import Point
 
 from cotejo import calders_platform
+from datos_prueba import horarios_de_prueba
 from ejes import corridors, read_table
-from horarios import combine, inputs
+from horarios import combine
 from itinerarios import read_rules
 from posiciones import positions
 from programa import CASTELLDEFELS, DIVERTED, Pattern, periods, rail_portion
@@ -24,7 +25,7 @@ class Vilafranca(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         codes = {s for rec in read_table("ejes") for s in rec["secuencia"].split()[::2]}
-        files = inputs()
+        files = horarios_de_prueba()
         _, (raw, stations, issues) = next(files)
         _, (regional, _, _) = next(files)
         trains = corregir(combine(raw, issues), regional, issues)

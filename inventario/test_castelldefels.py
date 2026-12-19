@@ -4,14 +4,15 @@ from datetime import date
 from unittest import TestCase
 
 from castelldefels import ENLACE, HORAS, PLAN, SALIDAS, ajustar, comparar, descontar
-from horarios import combine, inputs
+from datos_prueba import horarios_de_prueba
+from horarios import combine
 from r16 import corregir
 
 
 class Plan(TestCase):
     @classmethod
     def setUpClass(cls):
-        files = inputs()
+        files = horarios_de_prueba()
         _, (raw, _, issues) = next(files)
         _, (regional, _, _) = next(files)
         cls.trenes = corregir(combine(raw, issues), regional, issues)

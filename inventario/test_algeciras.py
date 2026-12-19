@@ -6,14 +6,14 @@ from dataclasses import replace
 from datetime import date, timedelta
 
 from algeciras import AUTOBUSES, BILLETES, contrastar
+from datos_prueba import horarios_de_prueba
 from guadalquivir import contrastar as agrupar
-from horarios import inputs
 
 
 class Algeciras(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        raw, _, issues = dict(inputs())["renfe"]
+        raw, _, issues = dict(horarios_de_prueba())["renfe"]
         cls.trenes = agrupar(raw, issues)
 
     def test_todos_los_dias_de_las_tres_ediciones(self):
