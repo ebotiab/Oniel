@@ -145,7 +145,16 @@ def test_works_and_observations_are_limited_to_their_dates() -> None:
     assert counts == {
         (dt.date(2026, 12, d), reverse): 4 for d in range(15, 22) for reverse in (True, False)
     }
-    assert confirmed == {("17050", 15), ("18096", 15), ("17050", 16), ("17056", 16), ("18096", 16)}
+    assert confirmed == {
+        (number, day)
+        for day, numbers in {
+            15: ("17050", "18096"),
+            16: ("17050", "17056", "18096"),
+            17: ("17050", "17056", "18096"),
+            18: ("15032", "17050", "17056", "18096"),
+        }.items()
+        for number in numbers
+    }
 
 
 def test_historical_feed_is_not_diverted(feed: GtfsFeed) -> None:
@@ -153,7 +162,7 @@ def test_historical_feed_is_not_diverted(feed: GtfsFeed) -> None:
         assert not select_trips_for_spec(feed, net.spec, include_unconfirmed=True)
 
 
-@pytest.mark.parametrize("first", [17, 18])
+@pytest.mark.parametrize("first", [17, 18, 19])
 def test_cada_relevo_conserva_los_desvios_sin_heredar_accesos(first: int) -> None:
     line, link = _build(VILA), _build(ACCESS)
     config = next(
@@ -166,15 +175,33 @@ def test_cada_relevo_conserva_los_desvios_sin_heredar_accesos(first: int) -> Non
     )
     trips = select_trips_for_spec(feed, line.spec)
     assert {t.train_number for t in trips} == NUMBERS
-    assert not select_trips_for_spec(feed, link.spec)
+    expected = {
+        (number, dt.date(2026, 12, day))
+        for day in range(first, 19)
+        for number in ("15032", "17050", "17056", "18096")
+        if number != "15032" or day == 18
+    }
+    assert {t.train_number for t in select_trips_for_spec(feed, link.spec)} == {
+        number for number, _ in expected
+    }
+    seen: set[tuple[str, dt.date]] = set()
     counts: Counter[tuple[dt.date, bool]] = Counter()
     for t in trips:
         route = route_for_trip(link.spec, t)
         assert route
         days = feed.service_dates[t.service_id]
-        assert not route.observed_sources(t, days, "renfe")
+        found = route.observed_sources(t, days, "renfe")
+        assert found == {
+            d: f"renfe-276-{d.day}-{t.train_number}"
+            for d in days
+            if (t.train_number, d) in expected
+        }
+        if found:
+            assert not route.reversed
+            seen.update((t.train_number, d) for d in found)
         counts.update((day, route.reversed) for day in days)
         _passes(t, feed, line, link)
+    assert seen == expected
     assert counts == {
         (dt.date(2026, 12, d), reverse): 4 for d in range(first, 22) for reverse in (True, False)
     }
