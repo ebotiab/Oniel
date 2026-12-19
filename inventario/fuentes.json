@@ -575,7 +575,7 @@
     "ficha": "https://www.ign.es/web/ign/portal/politica-datos",
     "licencia": "CC BY 4.0",
     "condiciones": "https://www.ign.es/resources/licencia/Condiciones_licenciaUso_IGN.pdf",
-    "uso": "Referencia en túnel del enlace ferroviario FFCC_TR170000000445, de 2019. El atributo fictitious impide tratarlo como un levantamiento independiente.",
+    "uso": "Referencia en túnel del enlace ferroviario FFCC_TR170000000445, de 2019. El atributo fictitious indica un tramo troncal según el modelo físico IGR-RT 1.9, página 93.",
     "origen": "https://servicios.idee.es/wfs-inspire/transportes?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=tn-ra:RailwayLink&COUNT=950&BBOX=42.112,2.878,42.145,2.91,urn:ogc:def:crs:EPSG::4258",
     "consulta": "2026-12-16T15:51:48+01:00",
     "sha256": "da718c56510500d538cdeac57518792b4faed9d6bfadc84eac066b333d80f995",
@@ -4800,5 +4800,29 @@
     "sha256_descarga": "77741d182ea1a952add62c9c1bfba106764f7453c74aa6905e3f8ffd1a148f11",
     "sha256": "77741d182ea1a952add62c9c1bfba106764f7453c74aa6905e3f8ffd1a148f11",
     "archivo": "originales/osm-san-nicolas_2026-12-18.json.gz"
+  },
+  "ign-080-guadarrama": {
+    "autor": "IGR-RT 2026 CC-BY 4.0 scne.es",
+    "edición": "Consulta del servicio WFS del 19 de diciembre de 2026",
+    "ficha": "https://www.ign.es/web/ign/portal/politica-datos",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://www.ign.es/resources/licencia/Condiciones_licenciaUso_IGN.pdf",
+    "uso": "Control de la 080 en torno a C0809 por los cuatro enlaces troncales de los dos tubos. Los códigos de tramo y las longitudes siguen siendo de Adif.",
+    "origen": "https://servicios.idee.es/wfs-inspire/transportes?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=tn-ra:RailwayLink&COUNT=750&BBOX=40.84,-3.947,40.873,-3.897,urn:ogc:def:crs:EPSG::4258",
+    "consulta": "2026-12-19T08:41:44+01:00",
+    "sha256": "93c178a45a1a2764a6175d47f44e5965e318627aa43e7f53942ef17b749151b4",
+    "archivo": "originales/ign-080-guadarrama_2026-12-19.gml.gz"
+  },
+  "ign-080-valladolid": {
+    "autor": "IGR-RT 2026 CC-BY 4.0 scne.es",
+    "edición": "Consulta del servicio WFS del 19 de diciembre de 2026",
+    "ficha": "https://www.ign.es/web/ign/portal/politica-datos",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://www.ign.es/resources/licencia/Condiciones_licenciaUso_IGN.pdf",
+    "uso": "Continuidad en los andenes de Valladolid Campo Grande por el enlace troncal FFCC_TR470000000270. Se mide el extremo de la sección de Adif, sin prolongarla.",
+    "origen": "https://servicios.idee.es/wfs-inspire/transportes?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=tn-ra:RailwayLink&COUNT=750&BBOX=41.638,-4.731,41.646,-4.721,urn:ogc:def:crs:EPSG::4258",
+    "consulta": "2026-12-19T08:41:53+01:00",
+    "sha256": "0d5fb0e03910f4f68aa2d4d37cf231ea65789779ca15b6a9a4d32e8f85e92a71",
+    "archivo": "originales/ign-080-valladolid_2026-12-19.gml.gz"
   }
 }

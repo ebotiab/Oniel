@@ -24,6 +24,7 @@ from shapely.ops import substring
 from accesos import andenes_malaga, cadiz_stop, city_stop, enlace_los_prados, salida_ciudad_real
 from atlantico import redondela
 from cerrato import BURGOS, RAMAL, SOTO, approach
+from guadarrama import anden_valladolid, guadarrama
 from horarios import ROOT, rows
 from leon import VILECHA, junctions
 from lugo import betanzos, coruna, pobra
@@ -113,6 +114,7 @@ class Section:
     gauge: str
     path: LineString | None
     kind: str = ""
+    contraste_ign: LineString | None = None
 
 
 @dataclass(frozen=True)
@@ -244,6 +246,14 @@ class Network:
             self.points["04320"],
         )
         changed = {"120500225": south, "120500235": north}
+        madrid_valladolid = guadarrama(
+            checked_path(records, "ign-080-guadarrama", base),
+            project(lines["110800020"]),
+            project(lines["110800030"]),
+        )
+        madrid_valladolid["110800080"] = anden_valladolid(
+            checked_path(records, "ign-080-valladolid", base)
+        )
         changed.update(
             diversions(
                 lambda name: checked_path(records, name, base),
@@ -603,6 +613,7 @@ class Network:
                 p["COD_ANCHO_"],
                 path,
                 p["COD_TIPO_R"],
+                contraste_ign=madrid_valladolid.get(key),
             )
             if key in {"061440010", "068040010", "068240004", "087620005"}:
                 section = replace(section, length=section.length - common_metres)

@@ -19,6 +19,7 @@ from shapely import LineString, Point, STRtree
 from shapely.ops import substring
 
 from ejes import read_table
+from guadarrama import LLEGADA, SALIDA, TUNEL, continuacion
 from horarios import ROOT
 from red import TO_GRID, project
 
@@ -317,6 +318,48 @@ def platform(entry, previous, start, incoming, outgoing, coords, limit, *, rever
     return incoming, substring(a, projected, a.length)
 
 
+def comprobar_tunel(part, entry, spans, ids):
+    """Solo acepta ventanas completas con el mismo tramo a ambos lados de C0809."""
+    track = part.section.contraste_ign
+    if not entry or track is None or part.start or part.end != part.section.length:
+        return spans, ids, None
+    if TUNEL not in ids or TUNEL not in segment_lines(entry):
+        return spans, ids, None
+    # El corte se fija sobre la longitud del gestor. No se asignan metros
+    # cruzando el límite de sección ni se unen huecos fuera de la ventana.
+    if part.section.key == "110800020":
+        metres = int(1500 * part.length / part.geometry.length)
+        left, right = part.length - metres, part.length
+    elif part.section.key == "110800030":
+        metres = int(2500 * part.length / part.geometry.length)
+        left, right = 0, metres
+    else:
+        return spans, ids, None
+    confirmed, _, deviation = intervals(track, metres, LineGeometry([entry], TUNEL))
+    if confirmed != [(0, metres)]:
+        return spans, ids, None
+    if not any(a <= (left if left else right) <= b for a, b in spans):
+        return spans, ids, None
+    result = []
+    for a, b in sorted([*spans, (left, right)]):
+        if result and result[-1][1] >= a:
+            result[-1] = (result[-1][0], max(result[-1][1], b))
+        else:
+            result.append((a, b))
+    return (
+        result,
+        ids,
+        dict(
+            fuente="ign-080-guadarrama",
+            tramo=TUNEL,
+            desde=left,
+            hasta=right,
+            desvío_ign_m=deviation,
+            intervalos_adif=spans,
+        ),
+    )
+
+
 def sants_platform(entry, previous, start):
     # Nodo de parada 1305698373 en las relaciones de la R11 y la R16.
     return platform(
@@ -477,6 +520,21 @@ def contrast(axes, manifest, links, identified=None, pairs=None, sections=None):
                         [manifest[f"lines/{line}.json"] for line in lines],
                         continuation=common,
                     )
+            if (
+                part.section.key == "110800080"
+                and part.end == part.section.length
+                and "lav-madrid-valladolid" in lines
+                and "lines/lav-valladolid-leon.json" in manifest
+            ):
+                entry = manifest["lines/lav-madrid-valladolid.json"]
+                continuation = continuacion(
+                    segment_lines(entry).get(LLEGADA),
+                    segment_lines(manifest["lines/lav-valladolid-leon.json"]).get(SALIDA),
+                    part.section.contraste_ign,
+                    Point(part.geometry.coords[-1]),
+                )
+                if continuation:
+                    local = LineGeometry([entry], continuation=continuation)
             reference = pinned.get(part.section.key)
             if reference:
                 # Dos ejes muy cercanos no pueden compartir el mejor ajuste.
@@ -516,6 +574,14 @@ def contrast(axes, manifest, links, identified=None, pairs=None, sections=None):
                     reference.update(alternativa=alt.key, ancho_mm=int(rule["ancho_mm"]))
             else:
                 spans, ids, max_d = intervals(part.geometry, part.length, local)
+                if (
+                    part.section.key in {"110800020", "110800030"}
+                    and "lav-madrid-valladolid" in lines
+                    and not reference
+                ):
+                    spans, ids, reference = comprobar_tunel(
+                        part, manifest["lines/lav-madrid-valladolid.json"], spans, ids
+                    )
                 if reference and reference["tramo"] not in ids:
                     reference = None
                 if part.section.key == "045200157" and part.a == "san-nicolas-comun" and spans:
