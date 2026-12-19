@@ -449,6 +449,7 @@ def test_graph_joins_the_lines_at_their_shared_nodes(graph: Graph, network: Red)
             + 15  # de Bobadilla a Algeciras
             + 9
             + 1  # Moreda a Almería y el enlace con la línea de Granada
+            + 4  # El Reguerón y Cartagena
             + 4
             + 2  # de la aguja de Las Maravillas a Antequera AV y el cambiador
             + 24  # la vía del Miño, la de Tui y el enlace de Guillarei
@@ -787,8 +788,8 @@ def test_murcia_is_reached_from_madrid_and_from_alicante(graph: Graph) -> None:
         "bif-murcia",
         MURCIA,
     )
-    # los últimos 21,5 km, desde Orihuela, son de vía única
-    assert high_speed.single_track_km == 21.5
+    # Desde Orihuela hasta El Reguerón, donde empieza el acceso común de vía doble.
+    assert high_speed.single_track_km == 14.4
     # desde Madrid-Chamartín, de donde salen casi todos sus trenes, el de alta velocidad entero
     # (por la línea de Valencia, la de Albacete a Alicante y esta) es el segundo desde que el túnel
     # de Atocha a Chamartín está cargado: el más corto baja por él a Atocha y sigue como el de allí
@@ -1397,6 +1398,24 @@ def test_las_dos_vias_de_antequera_comparten_estaciones_y_no_andenes(graph: Grap
         assert not set(ib.segment_ids) & set(av.segment_ids)
         assert "bobadilla" not in ib.node_ids
         assert ib.node_ids.count("aguja-las-maravillas") == 1
+
+
+def test_de_cartagena_a_murcia_por_el_regueron(graph: Graph) -> None:
+    for primero, ultimo in [("murcia-del-carmen", "cartagena"), ("cartagena", "murcia-del-carmen")]:
+        camino = find_routes(graph, primero, ultimo)[0]
+        nodos = [
+            "murcia-del-carmen",
+            "bif-el-regueron",
+            "balsicas-mar-menor",
+            "torre-pacheco",
+            "aguja-cartagena",
+            "cartagena",
+        ]
+        if primero == "cartagena":
+            nodos.reverse()
+        assert list(camino.node_ids) == nodos
+        assert sum(k.startswith("murcia-cartagena:") for k in camino.segment_ids) == 4
+        assert sum(k.startswith("lav-monforte-murcia:") for k in camino.segment_ids) == 1
 
 
 def test_los_accesos_a_guadix_se_juntan_despues_de_moreda(graph: Graph) -> None:

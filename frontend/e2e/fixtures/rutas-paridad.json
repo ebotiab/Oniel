@@ -16694,7 +16694,7 @@
           "to_name": "Murcia del Carmen",
           "length_km": 88.4,
           "time_min": 26,
-          "single_track_km": 23.6,
+          "single_track_km": 16.5,
           "line_ids": [
             "lav-albacete-alicante",
             "lav-monforte-murcia"
@@ -16720,7 +16720,7 @@
               "to_name": "Murcia del Carmen",
               "length_km": 67.3,
               "time_min": 21,
-              "single_track_km": 23.6
+              "single_track_km": 16.5
             }
           ],
           "via": [
@@ -16770,7 +16770,7 @@
           "to_name": "Murcia del Carmen",
           "length_km": 485.8,
           "time_min": 159,
-          "single_track_km": 21.5,
+          "single_track_km": 14.4,
           "line_ids": [
             "convencional-madrid-alcazar-cordoba",
             "alcazar-albacete",
@@ -16820,7 +16820,7 @@
               "to_name": "Murcia del Carmen",
               "length_km": 67.7,
               "time_min": 21,
-              "single_track_km": 21.5
+              "single_track_km": 14.4
             }
           ],
           "via": [
@@ -16908,7 +16908,7 @@
           "to_name": "Murcia del Carmen",
           "length_km": 521.7,
           "time_min": 118,
-          "single_track_km": 21.5,
+          "single_track_km": 14.4,
           "line_ids": [
             "lav-madrid-sevilla",
             "lav-madrid-valencia",
@@ -16958,7 +16958,7 @@
               "to_name": "Murcia del Carmen",
               "length_km": 67.7,
               "time_min": 21,
-              "single_track_km": 21.5
+              "single_track_km": 14.4
             }
           ],
           "via": [
@@ -17034,7 +17034,7 @@
           "to_name": "Murcia del Carmen",
           "length_km": 542.2,
           "time_min": 204,
-          "single_track_km": 102.0,
+          "single_track_km": 94.9,
           "line_ids": [
             "convencional-madrid-alcazar-cordoba",
             "alcazar-albacete",
@@ -17096,7 +17096,7 @@
               "to_name": "Murcia del Carmen",
               "length_km": 67.3,
               "time_min": 21,
-              "single_track_km": 23.6
+              "single_track_km": 16.5
             }
           ],
           "via": [
@@ -17203,7 +17203,7 @@
           "to_name": "Murcia del Carmen",
           "length_km": 578.1,
           "time_min": 163,
-          "single_track_km": 102.0,
+          "single_track_km": 94.9,
           "line_ids": [
             "lav-madrid-sevilla",
             "lav-madrid-valencia",
@@ -17288,7 +17288,7 @@
               "to_name": "Murcia del Carmen",
               "length_km": 67.3,
               "time_min": 21,
-              "single_track_km": 23.6
+              "single_track_km": 16.5
             }
           ],
           "via": [
@@ -17383,7 +17383,7 @@
           "to_name": "Murcia del Carmen",
           "length_km": 667.8,
           "time_min": 191,
-          "single_track_km": 151.0,
+          "single_track_km": 143.9,
           "line_ids": [
             "lav-madrid-sevilla",
             "lav-madrid-valencia",
@@ -17479,7 +17479,7 @@
               "to_name": "Murcia del Carmen",
               "length_km": 67.3,
               "time_min": 21,
-              "single_track_km": 23.6
+              "single_track_km": 16.5
             }
           ],
           "via": [

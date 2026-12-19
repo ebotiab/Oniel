@@ -52,7 +52,10 @@ def branch() -> BuiltNetwork:
 
 @pytest.fixture(scope="module")
 def lines(line: BuiltNetwork, branch: BuiltNetwork) -> list[LoadedLine]:
-    others = [build_network(load_network_spec(p), DATA_DIR) for p in (LAV_VALENCIA_SPEC, SPEC)]
+    others = [
+        build_network(load_network_spec(p), DATA_DIR)
+        for p in (LAV_VALENCIA_SPEC, SPEC, LAV_MURCIA_SPEC.with_name("murcia-cartagena.json"))
+    ]
     return [loaded_line(net) for net in (line, branch, *others)]
 
 
@@ -135,9 +138,8 @@ def test_it_shares_the_junction_with_the_alicante_line(
     assert all(
         c.node_id not in ("bif-murcia", "monforte-del-cid-av") for c in branch.spec.connections
     )
-    # lo que sigue desde Murcia queda a trazos: Cartagena, Lorca y Águilas, y Albacete por Cieza
+    # Cartagena sale a partir de El Reguerón por el trazado de la 352.
     assert {c.id: c.node_id for c in line.spec.connections} == {
-        "conv-murcia-cartagena": "bif-el-regueron",
         "conv-murcia-lorca-aguilas": "murcia-del-carmen",
         "conv-murcia-albacete-por-cieza": "murcia-del-carmen",
     }
@@ -184,11 +186,13 @@ def test_adif_kilometre_points_continue_those_of_the_alicante_line(line: BuiltNe
 
 def test_single_track_from_orihuela_and_mixed_gauge_into_murcia(line: BuiltNetwork) -> None:
     assert len(line.segments) == 8
-    assert [s.tracks for s in line.segments] == [2, 2, 2, 2, 2, 1, 1, 1]
+    assert [s.tracks for s in line.segments] == [2, 2, 2, 2, 2, 1, 1, 2]
     single = [s for s in line.segments if s.tracks == 1]
     assert single[0].from_node.spec.id == "orihuela-miguel-hernandez"
-    assert all(s.attributes["tracks"].source_id == WIKIPEDIA for s in single)
-    assert sum(s.length_km for s in single) == pytest.approx(21.5, abs=0.05)
+    assert all(
+        s.attributes["tracks"].source_id == "adif-tramos-v68" for s in [*single, line.segments[-1]]
+    )
+    assert sum(s.length_km for s in single) == pytest.approx(14.37, abs=0.05)
     # el ancho mixto, solo de El Reguerón a Murcia, donde la vía es la de los trenes de Cartagena
     mixed = {
         s.id.removeprefix(f"{LINE}:"): s.attributes["gauge"]
@@ -197,7 +201,7 @@ def test_single_track_from_orihuela_and_mixed_gauge_into_murcia(line: BuiltNetwo
     }
     assert list(mixed) == ["bif-el-regueron:murcia-del-carmen"]
     (gauge,) = mixed.values()
-    assert (gauge.value, gauge.source_id) == ("mixto", RELATION)
+    assert (gauge.value, gauge.source_id) == ("mixto", "adif-tramos-v68")
     # 200 km/h según las vías de OSM; 165 en el arranque y 160 en la entrada a Murcia
     assert [s.max_speed_kmh for s in line.segments] == [165, 200, 200, 200, 200, 200, 200, 160]
     assert sum(s.length_km for s in line.segments) == pytest.approx(
@@ -236,16 +240,25 @@ def test_sources_and_operators_are_registered(spec: NetworkSpec) -> None:
     assert all(o.source_id in sources for o in spec.operators)
 
 
-def test_the_filter_takes_high_speed_trains_and_leaves_the_conventional_ones(
-    feed: GtfsFeed, spec: NetworkSpec
+def test_el_acceso_compartido_acaba_en_el_regueron(
+    trenes_noviembre: GtfsFeed, spec: NetworkSpec, line: BuiltNetwork, lines: list[LoadedLine]
 ) -> None:
-    """Entran 111 viajes: Avant de Alicante a Murcia, AVE y AVLO de Madrid. Los Media Distancia,
-    Intercity y Proximidad que paran en Orihuela y en Murcia del Carmen van por las líneas
-    convencionales y quedan fuera."""
-    trips = select_trips_for_spec(feed, spec)
+    """Los trenes de Balsicas solo comparten la entrada a Murcia con la alta velocidad."""
+    feed = trenes_noviembre
+    todos = select_trips_for_spec(feed, spec)
+    costa = [t for t in todos if "61303" in _stops(t)]
+    assert len(todos) == 219
+    assert Counter(t.product for t in costa) == {
+        "Media Distancia": 42,
+        "Proximidad": 56,
+        "Intercity": 10,
+    }
+    for trip in costa:
+        assert _short(_passes(trip, feed, line, lines)) == ["bif-el-regueron:murcia-del-carmen"]
+    trips = [t for t in todos if "61303" not in _stops(t)]
     assert len(trips) == 111
     assert Counter(t.product for t in trips) == {"Avant": 72, "AVE": 32, "AVLO": 7}
-    selected = {t.trip_id for t in trips}
+    selected = {t.trip_id for t in todos}
     for trip in trips:
         assert not set(_stops(trip)) & CONVENTIONAL, trip.train_number
         assert set(_stops(trip)) & ONLY_THIS_LINE, trip.train_number
@@ -263,7 +276,7 @@ def test_trains_join_at_one_of_two_junctions(
     pasan por el primer tramo."""
     spec = line.spec
     first = "bif-murcia:bif-vinalopo"
-    trips = select_trips_for_spec(feed, spec)
+    trips = [t for t in select_trips_for_spec(feed, spec) if "61303" not in _stops(t)]
     # los Avant de Alicante a Murcia: los 7 tramos desde Vinalopó
     avant = [t for t in trips if t.product == "Avant"]
     assert len(avant) == 72
@@ -297,6 +310,7 @@ def test_trains_join_at_one_of_two_junctions(
         "albacete-elche-sin-alicante",
         "madrid-elche-sin-parada",
         "madrid-murcia-sin-parada",
+        "acceso-cartagena",
     ]
     chamartin = rules["madrid-elche-sin-parada"].stop_mappings["17000"]
     assert chamartin.exits == ["bif-murcia"] and chamartin.track_km is None

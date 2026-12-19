@@ -281,7 +281,7 @@ async def test_a_new_file_keeps_the_previous_dataset(
         + 4  # los Intercity de Miranda de Ebro a Bilbao
         + 42  # regionales en la línea de Huelva que no se cuentan en otras líneas
         + 6  # los Intercity de Vitoria a San Sebastián que añade Vitoria–Irún
-        + 10  # viajes de Albacete hacia Hellín
+        + 56  # trenes de Proximidad de Cartagena
         + 19  # regresos de Cerbère a Portbou
         + 10  # los trenes que empiezan o acaban en Cercedilla
         + 48  # Valladolid – Venta de Baños y los dos accesos de Palencia
@@ -329,7 +329,7 @@ async def test_a_new_file_keeps_the_previous_dataset(
         + 4  # los Intercity de Miranda de Ebro a Bilbao
         + 42  # regionales en la línea de Huelva que no se cuentan en otras líneas
         + 6  # los Intercity de Vitoria a San Sebastián que añade Vitoria–Irún
-        + 10  # viajes de Albacete hacia Hellín
+        + 56  # trenes de Proximidad de Cartagena
         + 19  # regresos de Cerbère a Portbou
         + 10  # los trenes que empiezan o acaban en Cercedilla
         + 48  # Valladolid – Venta de Baños y los dos accesos de Palencia
@@ -408,6 +408,7 @@ async def test_a_new_file_keeps_the_previous_dataset(
     passes += 300 + 428  # de Ciudad Real a Mérida por Cabeza del Buey
     passes += 76 + 374  # de la bifurcación Utrera a Bobadilla por Osuna
     passes += 24 + 130 + 22  # a Huércal-Viator por el enlace de Moreda
+    passes += 108 * 5  # Cartagena y el acceso a Murcia
     passes += 35 + 121  # de Bobadilla a Málaga por El Chorro
     passes += 8 * 51  # de Ferrol a Ribadeo
     passes += 4 * (35 + 9 + 9)  # de Ribadeo a Oviedo por Trubia
@@ -417,7 +418,7 @@ async def test_a_new_file_keeps_the_previous_dataset(
     # los tres enlaces de #260: Soto de Cerrato, Aljucén a La Garrovilla y el túnel de Madrid
     passes += 6 + 128 + (555 + 387)
     passes += 1427 + 342  # Vitoria–Irún
-    passes += 472 + 78  # ampliación a La Encina y enlace a Caudete
+    passes += 462 + 78  # ampliación a La Encina y enlace a Caudete
     passes += 6  # la 014, sin incorporar viajes
     passes += 76  # un paso por cada candidato a la 534
     passes += 934 + 100  # la 120 y el cambiador
@@ -868,7 +869,7 @@ async def test_importing_the_same_file_again_duplicates_nothing(
         + 4  # los Intercity de Miranda de Ebro a Bilbao
         + 42  # regionales en la línea de Huelva que no se cuentan en otras líneas
         + 6  # los Intercity de Vitoria a San Sebastián que añade Vitoria–Irún
-        + 10  # viajes de Albacete hacia Hellín
+        + 56  # trenes de Proximidad de Cartagena
         + 19  # regresos de Cerbère a Portbou
         + 10  # los trenes que empiezan o acaban en Cercedilla
         + 48  # Valladolid – Venta de Baños y los dos accesos de Palencia
@@ -912,7 +913,7 @@ async def test_importing_the_same_file_again_duplicates_nothing(
         + 4  # los Intercity de Miranda de Ebro a Bilbao
         + 42  # regionales en la línea de Huelva que no se cuentan en otras líneas
         + 6  # los Intercity de Vitoria a San Sebastián que añade Vitoria–Irún
-        + 10  # viajes de Albacete hacia Hellín
+        + 56  # trenes de Proximidad de Cartagena
         + 19  # regresos de Cerbère a Portbou
         + 10  # los trenes que empiezan o acaban en Cercedilla
         + 48  # Valladolid – Venta de Baños y los dos accesos de Palencia
@@ -999,7 +1000,7 @@ async def test_import_all_takes_several_files_and_drops_undeclared_datasets(
         + 4  # los Intercity de Miranda de Ebro a Bilbao
         + 42  # regionales en la línea de Huelva que no se cuentan en otras líneas
         + 6  # los Intercity de Vitoria a San Sebastián
-        + 10  # viajes de Albacete hacia Hellín
+        + 56  # trenes de Proximidad de Cartagena
         + 19  # regresos de Cerbère a Portbou
         + 10  # los trenes que empiezan o acaban en Cercedilla
         + 48  # Valladolid – Venta de Baños y los dos accesos de Palencia
@@ -1042,7 +1043,7 @@ async def test_import_all_takes_several_files_and_drops_undeclared_datasets(
         + 4  # los Intercity de Miranda de Ebro a Bilbao
         + 42  # regionales en la línea de Huelva que no se cuentan en otras líneas
         + 6  # los Intercity de Vitoria a San Sebastián
-        + 10  # viajes de Albacete hacia Hellín
+        + 56  # trenes de Proximidad de Cartagena
         + 19  # regresos de Cerbère a Portbou
         + 10  # los trenes que empiezan o acaban en Cercedilla
         + 48  # Valladolid – Venta de Baños y los dos accesos de Palencia
@@ -1125,7 +1126,7 @@ async def test_import_all_takes_several_files_and_drops_undeclared_datasets(
         + 4  # los Intercity de Miranda de Ebro a Bilbao
         + 42  # regionales en la línea de Huelva que no se cuentan en otras líneas
         + 6  # los Intercity de Vitoria a San Sebastián que añade Vitoria–Irún
-        + 10  # viajes de Albacete hacia Hellín
+        + 56  # trenes de Proximidad de Cartagena
         + 19  # regresos de Cerbère a Portbou
         + 10  # los trenes que empiezan o acaban en Cercedilla
         + 48  # Valladolid – Venta de Baños y los dos accesos de Palencia

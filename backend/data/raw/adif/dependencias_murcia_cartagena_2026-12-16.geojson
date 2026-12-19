@@ -1,0 +1,101 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": 18757,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.950954359359199,
+          37.8187980275253
+        ]
+      },
+      "properties": {
+        "FID": 18757,
+        "NOMBRE": "BALSICAS-MAR MENOR",
+        "COD_DEPEND": "61303",
+        "COD_TRAMO": "033520010",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "300373",
+        "CODIGO_POS": "30700",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4187688.4907,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20978,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.967039945146096,
+          37.7469875441164
+        ]
+      },
+      "properties": {
+        "FID": 20978,
+        "NOMBRE": "TORRE-PACHECO",
+        "COD_DEPEND": "61304",
+        "COD_TRAMO": "033520010",
+        "COD_TIPO_D": "P",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "300373",
+        "CODIGO_POS": "30700",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4179689.0596,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20827,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.975008412660182,
+          37.6050486335589
+        ]
+      },
+      "properties": {
+        "FID": 20827,
+        "NOMBRE": "CARTAGENA",
+        "COD_DEPEND": "61307",
+        "COD_TRAMO": "033520020",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "300161",
+        "CODIGO_POS": "30203",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4163923.7728,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20824,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.973347531106095,
+          37.6146635374137
+        ]
+      },
+      "properties": {
+        "FID": 20824,
+        "NOMBRE": "AGUJA KM. 523,2",
+        "COD_DEPEND": "A6131",
+        "COD_TRAMO": "033520010",
+        "COD_TIPO_D": "B",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "300161",
+        "CODIGO_POS": "30395",
+        "COD_TITULA": "AD",
+        "UTM_Y": 4164993.8322,
+        "V_DESDE": 1
+      }
+    }
+  ]
+}

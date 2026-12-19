@@ -155,7 +155,14 @@ def test_it_carries_the_trains_between_alicante_and_the_murcia_line(
     trips = select_trips_for_spec(feed, spec)
     assert Counter(t.product for t in trips) == {"Avant": 72, "AVE": 12, "AVLO": 7}
     assert all(ALICANTE_STOP in _stops(t) and ONLY_MURCIA_LINE & set(_stops(t)) for t in trips)
-    on_murcia = select_trips_for_spec(feed, load_network_spec(LAV_MURCIA_SPEC))
+    # La entrada común de Murcia también tiene regionales y trenes de la costa.
+    # Balsicas y Elx-Parc quedan fuera del corredor que pasa por Monforte.
+    entrada = select_trips_for_spec(feed, load_network_spec(LAV_MURCIA_SPEC))
+    costa = [t for t in entrada if {"61303", "62103"}.intersection(_stops(t))]
+    # El fichero original aún incluye los billetes de Proximidad duplicados.
+    assert len(costa) == 126
+    assert {t.trip_id for t in costa}.isdisjoint(t.trip_id for t in trips)
+    on_murcia = [t for t in entrada if not {"61303", "62103"}.intersection(_stops(t))]
     not_by_alicante = [t for t in on_murcia if ALICANTE_STOP not in _stops(t)]
     assert len(on_murcia) == 111 and len(not_by_alicante) == 20
     assert {t.trip_id for t in trips} == {
