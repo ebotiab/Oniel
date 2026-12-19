@@ -28,8 +28,8 @@ test.describe('Comparador de recorridos: qué se enseña', () => {
     const hoy = bySegment(activeInterruptions(red, '2026-12-21'))
     const murcia = 'murcia-del-carmen'
     for (const [madrid, viaCieza, viaCuenca, viaAlcazar, altaVelocidad] of [
-      [MADRID, 443.7, 479.7, 485.8, 521.8],
-      ['madrid-chamartin', 451.2, 487.4, 493.4, 529.5],
+      [MADRID, 443.7, 479.9, 485.8, 522],
+      ['madrid-chamartin', 451.2, 487.5, 493.4, 529.6],
     ] as const) {
       for (const [a, b] of [[madrid, murcia], [murcia, madrid]] as const) {
         const previo = compararRecorridos(grafo, red, a, b, antes).recorridos
@@ -135,7 +135,7 @@ test.describe('Comparador de recorridos: qué se enseña', () => {
     const corto = compararRecorridos(grafo, red, 'manzanares', 'ciudad-real', sinCortes, 'c~manzanares-ciudad-real:daimiel:almagro')
     expect(corto.recorridos.map((r) => [r.route.length_km, r.alternativa])).toEqual([
       [64.4, false],
-      [602.7, true],
+      [602.9, true],
     ])
   })
 

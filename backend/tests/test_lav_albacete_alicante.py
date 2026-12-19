@@ -95,8 +95,11 @@ def test_the_geometry_runs_from_the_junction_to_alicante(
     estación de Alicante-Terminal, de una pieza."""
     coords = line.line.polyline.coords
     junction = trunk.node("bif-albacete")
-    # la relación de la línea 042 arranca 208 m más allá del punto que el tronco da a la bifurcación
-    assert haversine_km(coords[0], (junction.lon, junction.lat)) < 0.3
+    # La aguja 1659493869 enlaza las relaciones de la 040 y la 042.
+    assert coords[0] == pytest.approx((-1.9575351, 39.6091381), abs=1e-7)
+    assert haversine_km(coords[0], (junction.lon, junction.lat)) < 0.001
+    # La vía 2 de Alacant termina en la topera 2561669618, tras el punto de parada.
+    assert coords[-1] == pytest.approx((-0.4964057, 38.3455554), abs=1e-7)
     assert haversine_km(coords[-1], (-0.4955241, 38.3447127)) < 0.2
     assert [p.source_id for p in line.line.part_spans] == [RELATION]
     assert not line.line.gaps_km
@@ -153,7 +156,9 @@ def test_it_shares_the_junction_and_albacete_station(line: BuiltNetwork) -> None
     theirs = next(n for n in murcia.nodes if n.id == "bif-murcia")
     # la bifurcación de Murcia la define esta línea, por su punto kilométrico; la de Murcia la
     # incorpora en el mismo punto
-    assert theirs.shared and line.node("bif-murcia").spec.position.km is not None
+    assert theirs.shared
+    assert line.node("bif-murcia").spec.position.lon == -0.7413787
+    assert line.node("bif-murcia").spec.position.lat == 38.40283
     here = line.node("bif-murcia")
     assert theirs.position.lon is not None and theirs.position.lat is not None
     assert haversine_km((here.lon, here.lat), (theirs.position.lon, theirs.position.lat)) < 0.001
@@ -183,6 +188,21 @@ def test_adif_kilometre_points_continue_those_of_the_trunk(line: BuiltNetwork) -
     # las estaciones quedan junto al trazado; la de Albacete, a 157 m, porque sus coordenadas son
     # las de la línea convencional, que entra en la estación por otras vías
     assert all(n.offset_m < 250 for n in line.nodes)
+
+
+def test_los_puestos_de_adelantamiento_se_situan_con_las_dependencias_de_adif(
+    line: BuiltNetwork,
+) -> None:
+    for key, code, km in [
+        ("pozorrubielos", "03300", 14.155),
+        ("chinchilla-av", "03305", 89.120),
+        ("bonete-av", "03306", 125.317),
+    ]:
+        n = line.node(key)
+        assert n.spec.adif_code == code
+        assert n.spec.source_id == "adif-dependencias-puestos-042"
+        assert n.km == pytest.approx(km, abs=0.001)
+        assert n.offset_m < 35
 
 
 def test_the_whole_line_is_double_track_at_high_speed(line: BuiltNetwork) -> None:

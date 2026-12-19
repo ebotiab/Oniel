@@ -96,7 +96,7 @@ test('los Avant de refuerzo del 16 de diciembre pasan por Almagro sin llegar en 
     // Córdoba carece de paso directo entre las vías ibéricas y la línea de alta velocidad.
     const alternativa = page.getByTestId('sim-alternativa')
     await expect(alternativa).not.toContainText(/hasta Córdoba y línea de alta velocidad Madrid – Sevilla hasta Ciudad Real/)
-    await expect(alternativa).toContainText(/602,7 km frente a 64,4 km/)
+    await expect(alternativa).toContainText(/602,9 km frente a 64,4 km/)
     await expect(alternativa).not.toContainText('366,9 km')
     // Los rodeos pasan por Cuenca, Granada y el Pasillo Verde.
     await expect(alternativa).toContainText('689,5 km')
