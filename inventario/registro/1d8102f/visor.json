@@ -1,0 +1,127 @@
+{
+  "commit": "1d8102f19b4aef4e3b5c623180c4b28ca92cc92c",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-19T07:25:39+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-19T06:26:17.836Z",
+    "fin": "2026-12-19T06:26:59.609Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1179,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/leon-oviedo-gijon",
+        "identificador": "esquema",
+        "t": 3018,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/leon-oviedo-gijon:la-robla-av:campomanes-av",
+        "identificador": "detalle-tramo",
+        "t": 6514,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/nodo/pola-de-lena",
+        "identificador": "nodo-lineas",
+        "t": 2692,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/leon/oviedo",
+        "identificador": "recorrido",
+        "t": 2180,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/oviedo/leon",
+        "identificador": "recorrido",
+        "t": 2239,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-21",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 3,
+      "oniel.vercel.app net::ERR_ABORTED": 4,
+      "tiles.openfreemap.org net::ERR_ABORTED": 3
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 52
+  },
+  "movil": {
+    "inicio": "2026-12-19T06:26:59.708Z",
+    "fin": "2026-12-19T06:27:38.107Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1237,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/leon-oviedo-gijon",
+        "identificador": "esquema",
+        "t": 3145,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/leon-oviedo-gijon:la-robla-av:campomanes-av",
+        "identificador": "detalle-tramo",
+        "t": 5326,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/nodo/pola-de-lena",
+        "identificador": "nodo-lineas",
+        "t": 2072,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/leon/oviedo",
+        "identificador": "recorrido",
+        "t": 3767,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/oviedo/leon",
+        "identificador": "recorrido",
+        "t": 1319,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-21",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 1,
+      "tiles.openfreemap.org net::ERR_ABORTED": 3,
+      "oniel.vercel.app net::ERR_ABORTED": 7
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 51
+  }
+}

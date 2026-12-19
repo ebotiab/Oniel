@@ -1,8 +1,8 @@
 # Tiempo de las entregas y alcance de la previsión
 
-## Corte del 19 de diciembre de 2026 a las 06:54 en Madrid
+## Corte del 19 de diciembre de 2026 a las 07:27 en Madrid
 
-Para el trabajo identificado, si se pueden agrupar las entregas previstas, la estimación provisional es **de 16 a 47 horas naturales**, aproximadamente del **19 al 21 de diciembre** si se mantiene la actividad seguida y se dispone de las fuentes. La confianza es baja. No hay fecha de cierre nacional. Faltan, entre otros datos, horarios reutilizables para Ouigo desde el 13/12. También siguen abiertos el contraste de los regionales autonómicos, los accesos paralelos, los horarios de frontera y la conciliación de la red métrica.
+Para el trabajo identificado, si se pueden agrupar las entregas previstas, la estimación provisional es **de 14 a 43 horas naturales**, aproximadamente del **19 al 21 de diciembre** si se mantiene la actividad seguida y se dispone de las fuentes. La confianza es baja. No hay fecha de cierre nacional. Faltan, entre otros datos, horarios reutilizables para Ouigo desde el 13/12. También siguen abiertos el contraste de los regionales autonómicos, los accesos paralelos, los horarios de frontera y la conciliación de la red métrica.
 
 ### Muestra
 
@@ -12,20 +12,20 @@ Para el trabajo identificado, si se pueden agrupar las entregas previstas, la es
 
 ### Hipótesis de trabajo
 
-Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se cruzan los [ejes sin correspondencia](revision-85/ejes.tsv) y las [familias de recorridos](preparacion-66/familias.tsv). Se comprueba que cada eje pendiente aparezca una sola vez. La suma incluye el proceso de revisión, asignación, preparación, pruebas, CI, despliegue y verificación. Es un intervalo de planificación. No es un intervalo estadístico ni una fecha de cierre garantizada.
+Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se cruzan los [ejes sin correspondencia](revision-86/ejes.tsv) y las [familias de recorridos](preparacion-67/familias.tsv). Se comprueba que cada eje pendiente aparezca una sola vez. La suma incluye el proceso de revisión, asignación, preparación, pruebas, CI, despliegue y verificación. Es un intervalo de planificación. No es un intervalo estadístico ni una fecha de cierre garantizada.
 
 | Trabajo pendiente | Unidades | Minutos por unidad | Base de cálculo |
 |---|---:|---:|---|
 | Ramales y accesos con hasta tres tramos | 4 | 42–135 | Turno de datos y tiempo desde la primera investigación del doble ramal #395 |
 | Corredores con 4 a 20 tramos | 1 | 55–135 | Intervalo con repetición de CI de #389 y preparación completa de #395 |
 | Más de 20 tramos, otros gestores, fronteras, cambios de ancho o geometría pendiente | 0 | 100–270 | Desde #343 hasta dos trabajos con el tiempo total de #395 |
-| Prolongaciones de corredores con parte ya cargada | 1 | 100–270 | Comprobación de enlaces, estaciones y patrones en tramos extensos |
-| Revisiones de lo publicado, por zonas | 5 | 42–132 | Mediana de los 81 últimos intervalos de datos y tiempo de #366 sin solapar |
+| Prolongaciones de corredores con parte ya cargada | 0 | 100–270 | Comprobación de enlaces, estaciones y patrones en tramos extensos |
+| Revisiones de lo publicado, por zonas | 5 | 42–132 | Mediana de los 82 últimos intervalos de datos y tiempo de #366 sin solapar |
 | Calendarios, desvíos y reaperturas | 2 | 42–132 | #348 y #396 |
 | Contraste y carga autonómica adicional | 3 | 100–270 | #367, #375 y #376 |
 | Auditoría final y repetición del contraste | 1 | 73–132 | Prueba del conjunto y comprobación de producción |
 
-En total son 990–2.811 minutos. El cálculo anterior descontaba únicamente las pruebas y la espera hasta el despliegue. Ahora se cuentan trabajos completos por familia y se mide la cadencia con preparación simultánea. No se vuelve a descontar el tiempo de CI, las pruebas o el ahorro del exportador. La parte baja exige una preparación adelantada y que los recorridos afines puedan compartir controles. Para los casos complejos sin muestra nueva se mantiene un mínimo de 100 minutos. En el extremo alto se reservan dos ciclos completos y puede ser necesario dividir algún grupo. Si aparecen servicios, discrepancias o accesos nuevos se recalculará su efecto.
+En total son 890–2.541 minutos. El cálculo anterior descontaba únicamente las pruebas y la espera hasta el despliegue. Ahora se cuentan trabajos completos por familia y se mide la cadencia con preparación simultánea. No se vuelve a descontar el tiempo de CI, las pruebas o el ahorro del exportador. La parte baja exige una preparación adelantada y que los recorridos afines puedan compartir controles. Para los casos complejos sin muestra nueva se mantiene un mínimo de 100 minutos. En el extremo alto se reservan dos ciclos completos y puede ser necesario dividir algún grupo. Si aparecen servicios, discrepancias o accesos nuevos se recalculará su efecto.
 
 ### Entregas compartidas
 
@@ -572,3 +572,9 @@ Van 112 entregas verificadas. La mediana desde la apertura de la PR es de 26 min
 Desde las 03:33:53 hasta la [verificación en el visor](c8e7f1b/visor.json) a las 06:54:17 transcurrieron 200 min 24 s. El turno de datos empezó a las 06:21:11 y duró 33 min 06 s. La [PR #596](https://github.com/ebotiab/Oniel/pull/596) se abrió a las 06:28:53 y se fusionó a las 06:40:20. El [CI](https://github.com/ebotiab/Oniel/actions/runs/50449049452) y la fusión llevaron 11 min 27 s. El despliegue y su verificación ocuparon 13 min 57 s. Sigue el cotejo de la variante de Pajares y del tramo compartido hasta Gijón. Se revisa el horario navideño del Raiano en Badajoz.
 
 Van 113 entregas verificadas. La mediana desde la apertura de la PR es de 26 min 38 s en 98 ciclos de servidor. Entre entregas de datos hubo 81 intervalos con una mediana de 41 min 43 s. Quedan 6 ejes sin correspondencia en 5 grupos de trabajo y 1 ampliaciones de ejes con una parte ya contrastada. La referencia de Adif aporta 86,880 km de la línea 130 entre los dos enlaces con la variante de Pajares. La rampa de Pajares sigue la línea 130 desde la bifurcación al sur de La Robla hasta Pola de Lena. Los regionales pasan por Busdongo. Los trenes de alta velocidad toman la variante por los túneles de base.
+
+### León – variante de Pajares – Oviedo – Gijón
+
+Desde las 03:56:16 hasta la [verificación en el visor](1d8102f/visor.json) a las 07:27:38 transcurrieron 211 min 22 s. El turno de datos empezó a las 06:54:17 y duró 33 min 21 s. La [PR #597](https://github.com/ebotiab/Oniel/pull/597) se abrió a las 07:03:12 y se fusionó a las 07:14:57. El [CI](https://github.com/ebotiab/Oniel/actions/runs/50452137406) y la fusión llevaron 11 min 45 s. El despliegue y su verificación ocuparon 12 min 41 s. Sigue el contraste de la vía común hacia Gijón y el paso por Olloniego en #592. Se investiga la coincidencia entre plazas regionales y Avlo e Intercity en #594.
+
+Van 114 entregas verificadas. La mediana desde la apertura de la PR es de 26 min 38 s en 99 ciclos de servidor. Entre entregas de datos hubo 82 intervalos con una mediana de 41 min 36 s. Quedan 6 ejes sin correspondencia en 5 grupos de trabajo y 0 ampliaciones de ejes con una parte ya contrastada. La corrección del trazado acredita 27,209 km adicionales de la 984. En el itinerario compartido de Asturias quedan por conciliar 5,477 km. La variante sigue el trazado de Adif entre la bifurcación de Pajares y Campomanes. La ficha distingue el túnel oeste, de ancho ibérico, y el este, de ancho mixto. La rampa conserva los regionales por Busdongo.
