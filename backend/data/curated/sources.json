@@ -7576,6 +7576,15 @@
       "names_stops": false
     },
     {
+      "file": "raw/cp/gtfs_cp_raiano_2026-12-19.zip",
+      "operator_id": "cp",
+      "source_id": "cp-raiano",
+      "retrieved_on": "2026-12-19",
+      "product": "Regional",
+      "names_stops": false,
+      "active_from": "2026-12-19"
+    },
+    {
       "file": "raw/renfe/google_transit_av_ld_md_2026-12-17.zip",
       "source_id": "renfe-gtfs-av-ld-md",
       "operator_id": "renfe",
@@ -18784,11 +18793,11 @@
       "publisher": "Comboios de Portugal",
       "url": "https://publico.cp.pt/gtfs/gtfs.zip",
       "license": "Sem licença - Sem contrato, según el catálogo portugués. Solo se anotan los hechos del servicio transfronterizo.",
-      "retrieved_on": "2026-12-16",
-      "coverage": "Selección de los cuatro trenes diarios entre Badajoz y Elvas. Se conserva la cabecera de Entroncamento y se omiten las paradas intermedias en Portugal. La parada española se completa con el cuadro fechado. Todas las horas se dan en hora peninsular española.",
-      "notes": "SHA-256 del documento consultado 51a83140e2e037d621a1b8320a6c7c86982bbb76a80aaf4edf15c81a770ab560. Selección propia de datos de hecho de los cuatro regionales. Las horas de Elvas conservan los segundos del GTFS. Se cita por separado el cuadro de CP que acredita las horas de Badajoz.",
+      "retrieved_on": "2026-12-19",
+      "coverage": "Cuatro regionales entre Badajoz y Entroncamento del 13 de diciembre de 2026 al 11 de diciembre de 2027. El 25 de diciembre de 2026 solo figuran el 485 y el 486. El cuadro de la Linha do Leste completa el horario de Badajoz. Las horas se expresan en hora peninsular española.",
+      "notes": "SHA-256 del GTFS de CP del 19 de diciembre de 2026, 2c24f8bc4c6098898e881a15877cfb911e9925e05372a3a306756a27e502bdaf. La selección conserva los dos períodos de 481 y 482, las horas de Elvas con segundos y el paso por Elvas - Fronteira. El cuadro de viajeros identifica Badajoz como cabecera y no ofrece parada en la frontera. La edición del 16 de diciembre, con huella 51a83140e2e037d621a1b8320a6c7c86982bbb76a80aaf4edf15c81a770ab560, conserva los horarios anteriores al día 19.",
       "license_url": "https://nap-portugal.imt-ip.pt/nap/multimodalsupplydetail/176",
-      "file": "raw/cp/gtfs_cp_raiano_2026-12-16.zip"
+      "file": "raw/cp/gtfs_cp_raiano_2026-12-19.zip"
     },
     {
       "id": "cp-linha-leste",
