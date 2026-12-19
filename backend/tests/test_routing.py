@@ -1613,12 +1613,12 @@ def test_oviedo_and_gijon_are_reached_from_madrid(graph: Graph) -> None:
         for r in to_oviedo
         if "medina-del-campo-salamanca" not in r.line_ids
     ] == [
-        (445.4, None, lines),
+        (445.5, None, lines),
         (452.8, None, por_cambiador),
         (482.5, None, [*lines, "rampa-pajares"]),
         (489.8, None, [*por_cambiador, "rampa-pajares"]),
         (521.8, None, avila),
-        (536.1, None, pasillo),
+        (536.2, None, pasillo),
         (558.8, None, [*avila, "rampa-pajares"]),
         (573.1, None, [*pasillo, "rampa-pajares"]),
     ]
@@ -1629,11 +1629,11 @@ def test_oviedo_and_gijon_are_reached_from_madrid(graph: Graph) -> None:
         if "medina-del-campo-salamanca" not in r.line_ids
     ] == [
         (477.1, None, lines),
-        (484.4, None, por_cambiador),
+        (484.5, None, por_cambiador),
         (514.1, None, [*lines, "rampa-pajares"]),
         (521.5, None, [*por_cambiador, "rampa-pajares"]),
-        (553.4, None, avila),
-        (567.7, None, pasillo),
+        (553.5, None, avila),
+        (567.8, None, pasillo),
         (590.5, None, [*avila, "rampa-pajares"]),
         (604.8, None, [*pasillo, "rampa-pajares"]),
     ]

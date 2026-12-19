@@ -1,6 +1,6 @@
-"""La línea León – Oviedo – Gijón por la variante de Pajares: la línea 130 de Adif de León a la
-bifurcación Pajares y de Pola de Lena a Gijón, y entre las dos, la variante (984 en las vías de
-OSM). La rampa del puerto de Pajares tiene su propio esquema entre la bifurcación y Pola de Lena."""
+"""León – Oviedo – Gijón por la variante de Pajares.
+La 130 de Adif llega a la bifurcación y reaparece en Pola de Lena. Entre
+ambas, la 984 sigue los túneles de base y la rampa tiene su propio esquema."""
 
 from __future__ import annotations
 
@@ -34,6 +34,8 @@ from oniel.validate import expected_pk_km, loaded_line
 LINE = "leon-oviedo-gijon"
 LINE_130 = "osm-relation-18343947"
 VARIANT = "osm-relation-5549743"
+ADIF = "adif-tramos-v68"
+FICHA = "adif-av-variante-pajares"
 WIKIPEDIA = "wikipedia-variante-de-pajares"
 MAP = "adif-declaracion-red-2026-mapas"
 LEON, LENA, MIERES, OVIEDO, GIJON, AVILES = "15100", "15122", "15203", "15211", "15410", "16403"
@@ -94,13 +96,21 @@ def test_the_geometry_is_the_old_line_with_the_variant_in_the_middle(line: Built
     coords = line.line.polyline.coords
     assert haversine_km(coords[0], (-5.5819405, 42.5951002)) < 0.1
     assert haversine_km(coords[-1], (-5.6762251, 43.5375667)) < 0.05
-    assert [p.source_id for p in line.line.part_spans] == [LINE_130, VARIANT, LINE_130]
-    assert not line.line.gaps_km and not line.line.joins_km
-    # la variante empieza en el nodo de la bifurcación y mide lo que dice Wikipedia: 49,7 km
-    variant = line.line.part_spans[1]
-    assert variant.km_from == pytest.approx(line.node("bif-pajares").km)
-    assert variant.km_to - variant.km_from == pytest.approx(49.7, abs=0.2)
-    assert line.line.polyline.length_km == pytest.approx(132.6, abs=0.1)
+    spans = line.line.part_spans
+    assert [p.source_id for p in spans] == [LINE_130, *([ADIF] * 4), LINE_130]
+    assert not line.line.gaps_km
+    # Los cuatro tramos del eje de Adif se tocan. Solo en los dos extremos
+    # se pasa de un eje de plataforma a una de las vías de OpenStreetMap.
+    assert line.line.joins_km == pytest.approx([0.001666, 0.008769], abs=0.00001)
+    assert spans[1].km_from == pytest.approx(line.node("bif-pajares").km, abs=0.002)
+    assert spans[4].km_to == pytest.approx(line.node("pola-de-lena").km, abs=0.009)
+    for i in [1, 2, 3]:
+        assert spans[i].km_to == pytest.approx(spans[i + 1].km_from, abs=0.000001)
+    # La suma de las longitudes de Adif es de 49,574 km. Se recorta el
+    # inicio en la aguja de la 130 para no dibujar dos veces el acceso.
+    assert spans[4].km_to - spans[1].km_from == pytest.approx(49.574, abs=0.1)
+    assert line.line.polyline.length_km == pytest.approx(132.627, abs=0.002)
+    assert min(haversine_km(point, (-5.7386581, 42.9350667)) for point in coords) < 0.001
 
 
 def test_nodes_stations_and_junctions(line: BuiltNetwork) -> None:
@@ -201,12 +211,12 @@ def test_it_starts_at_the_station_the_high_speed_line_ends_at(line: BuiltNetwork
 
 
 def test_kilometre_points_restart_at_the_variant_and_at_pola_de_lena(line: BuiltNetwork) -> None:
-    """La variante cuenta desde su inicio, 0,4 km después de la bifurcación; desde Pola de Lena
+    """La variante cuenta desde su inicio, unos 420 m después de la bifurcación; desde Pola de Lena
     vale la numeración de la línea 130, que cuenta desde León por el puerto y por trazados
     antiguos: el trazado actual se queda hasta 1,4 km por detrás."""
     assert line.spec.line.pk_origin_km == 0.0
     assert [(r.node, r.pk_km) for r in line.spec.line.pk_restarts] == [
-        ("bif-pajares", -0.4),
+        ("bif-pajares", -0.42),
         ("pola-de-lena", 108.119),
     ]
     assert {n.spec.id: n.spec.reference_pk_km for n in line.nodes if n.spec.reference_pk_km} == {
@@ -249,7 +259,13 @@ def test_double_track_and_speeds(line: BuiltNetwork) -> None:
         100,
     ]
     declared = [s for s in line.spec.attribute_sections if s.attribute == "max_speed_kmh"]
-    assert [(s.from_node, s.to_node, s.value) for s in declared] == [("leon", "bif-pajares", 160)]
+    assert [(s.from_node, s.to_node, s.value) for s in declared] == [
+        ("leon", "bif-pajares", 160),
+        ("bif-pajares", "la-robla-av", 160),
+        ("la-robla-av", "campomanes-av", 200),
+        ("campomanes-av", "pola-de-lena", 160),
+    ]
+    assert [s.source_id for s in declared[1:]] == [VARIANT] * 3
     assert sum(s.length_km for s in line.segments) == pytest.approx(
         line.line.polyline.length_km, abs=0.1
     )
@@ -289,11 +305,24 @@ def test_sources_and_operators_are_registered(spec: NetworkSpec) -> None:
     sources = {s.id: s for s in load_sources(SOURCES)}
     for part in spec.line.geometry_source.parts:
         source = sources[part.source_id]
-        assert source.license == "ODbL 1.0" and source.retrieved_on == "2026-11-15"
+        if part.source_id == ADIF:
+            assert source.license is not None
+            assert source.license.startswith("© Administrador de infraestructuras ferroviarias")
+            assert source.retrieved_on == "2026-12-16"
+            assert part.adif_sections == ["119840010", "119840020", "119840030", "119840040"]
+        else:
+            assert source.license == "ODbL 1.0" and source.retrieved_on == "2026-11-15"
         assert source.file == part.file and (DATA_DIR / part.file).exists()
     stations = sources["osm-instalaciones-leon-gijon"]
     assert stations.file and (DATA_DIR / stations.file).exists()
-    assert spec.line.verification_source_id == WIKIPEDIA
+    assert spec.line.verification_source_id == FICHA
+    assert (
+        sources[FICHA].url
+        == "https://www.adifaltavelocidad.es/w/lav-leon-asturias-variante-pajares"
+    )
+    assert sources[VARIANT].license == "ODbL 1.0" and sources[VARIANT].retrieved_on == "2026-11-15"
+    osm = sources[VARIANT].file
+    assert osm and (DATA_DIR / osm).exists()
     assert {WIKIPEDIA, "wikipedia-linea-130"} <= set(sources)
     for section in spec.attribute_sections:
         assert section.source_id in sources
