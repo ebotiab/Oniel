@@ -21,6 +21,7 @@ from shapely.ops import substring
 import altsasu
 import eje_atlantico
 import granada
+import olmedo
 import orihuela
 import principe_pio
 import sagunt
@@ -566,6 +567,9 @@ RAMAS_DE_EMPALME = {
     "068200005": "medina-zamora-sanabria",
     "068200015": "medina-zamora-sanabria",
     "068200025": "medina-zamora-sanabria",
+    "169820020": "lav-olmedo-ourense",
+    "161900010": "enlace-medina-av-salamanca",
+    "011880010": "enlace-medina-av-salamanca",
     "169820065": "lav-olmedo-ourense",
     "068220015": "medina-zamora-sanabria",
     "068220020": "medina-zamora-sanabria",
@@ -880,6 +884,10 @@ def contrast(axes, manifest, links, identified=None, pairs=None, sections=None):
                     tolerance=3 if atocha or beniel else 40,
                     fine=part.section.gauge == "ME" or beniel,
                 )
+                if reference and part.section.key in olmedo.ACCESOS:
+                    spans, ids, max_d, reference = olmedo.acceso_a_zamora(
+                        (spans, ids, max_d, reference), part, segment_lines(model)
+                    )
                 if reference and part.section.key in eje_atlantico.TRAMOS:
                     spans, ids, max_d, reference = eje_atlantico.extremos(
                         (spans, ids, max_d, reference), part, segment_lines(model)

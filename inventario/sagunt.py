@@ -2,6 +2,7 @@
 
 import gzip
 import json
+from functools import lru_cache
 
 import shapely
 from shapely import Point
@@ -18,6 +19,10 @@ TRAMO = LINEA + ":aguja-sagunt-teruel:sagunt"
 ARCOS = ("FFCC_TR460000004856", "FFCC_TR460000002861", "FFCC_TR460000003973")
 
 
+# Las geometrías de Shapely 2 son inmutables. Al reconstruir la red se
+# vuelven a leer y comprobar las fuentes. Solo se reutiliza el resultado de
+# este cálculo puro si coinciden ambas geometrías, el orden y la tolerancia.
+@lru_cache(maxsize=256)
 def seguir(eje, guia, limite):
     # Muestreo cada 25 cm en cada sentido. La proyección debe avanzar
     # siempre hacia la salida comprobada, también al cambiar de arco.

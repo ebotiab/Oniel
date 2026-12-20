@@ -825,6 +825,36 @@ class Infraestructura(unittest.TestCase):
             self.assertIsNone(geometria_de_rama(section, ["lav-olmedo-ourense"], {}, object()))
         self.assertIsNone(geometria_de_rama("169820065", ["medina-zamora-sanabria"], {}, object()))
 
+    def test_medina_comparte_el_tronco_pero_exige_pasada_por_el_cambiador(self):
+        av, ramal = self.axes["982"], self.axes["190"]
+        desvio = "medina-av-salamanca"
+        ambas = av.cut("08240", desvio)
+        self.assertEqual(ambas, ramal.cut("08240", desvio))
+        self.assertEqual([(t.part.section.key, t.part.length) for t in ambas], [("169820020", 760)])
+        separados = ramal.cut(desvio, "B3200")
+        self.assertEqual(
+            [(t.part.section.key, t.part.length) for t in separados],
+            [("161900010", 461), ("011880010", 2953)],
+        )
+        s = self.network.sections
+        self.assertEqual(s["011200003"].length + s["011200005"].length, 24640)
+        self.assertEqual(s["011200003"].length, 6727)
+        self.assertIn(self.network.points[desvio].coords[0], s["169820020"].path.coords)
+        for nodo, claves in (
+            (desvio, [("161900010", 0)]),
+            ("08241", [("161900010", -1), ("011880010", 0)]),
+            ("B3200", [("011880010", -1), ("011200003", -1), ("011200005", 0)]),
+            ("B3019", [("068200025", -1), ("169820050", -1), ("169820065", 0)]),
+            ("B3021", [("169820065", -1), ("068220015", 0)]),
+        ):
+            for clave, i in claves:
+                self.assertEqual(s[clave].path.coords[i], self.network.points[nodo].coords[0])
+        for clave in ["161900010", "011880010"]:
+            self.assertIsNone(geometria_de_rama(clave, ["lav-olmedo-ourense"], {}, object()))
+        self.assertIsNone(
+            geometria_de_rama("169820020", ["enlace-medina-av-salamanca"], {}, object())
+        )
+
     def test_zamora_tiene_dos_salidas_y_una_sola_via_mixta_hasta_valorio(self):
         regional, av = self.axes["820"], self.axes["982"]
         for axis, key, metros in [(regional, "068200025", 490), (av, "169820050", 475)]:

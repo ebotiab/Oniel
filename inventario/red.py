@@ -22,6 +22,7 @@ from shapely import LineString, Point
 from shapely.ops import substring
 
 import eje_atlantico as atlantico
+import olmedo
 import santiago
 from accesos import andenes_malaga, cadiz_stop, city_stop, enlace_los_prados, salida_ciudad_real
 from agujas import accesos_050, verificar_agujas
@@ -592,6 +593,19 @@ class Network:
         changed.update(llegadas_santiago)
         self.points["B0862"] = Point(llegadas_santiago[santiago.CONXO].coords[0])
         self.points["B0902"] = Point(llegadas_santiago[santiago.CONXO].coords[-1])
+        zamora, desvio, cambio, golosa, aguja_zamora, valorio, traslado = olmedo.trazados(
+            lambda k: checked_path(records, k, base),
+            lambda k: project(lines[k]),
+        )
+        if changed.keys() & zamora.keys():
+            raise ValueError("Dos correcciones para una sección de Medina o Zamora")
+        changed.update(zamora)
+        self.names[olmedo.AGUJA] = "Bifurcación de Medina AV hacia Salamanca"
+        self.points[olmedo.AGUJA] = desvio
+        via[olmedo.MEDINA][olmedo.AGUJA] = desvio
+        self.points.update(
+            {"08241": cambio, "B3200": golosa, "B3019": aguja_zamora, "B3021": valorio}
+        )
         for key, r in lines.items():
             p = r["properties"]
             a, b = p["DEPORIGEN"], p["DEPDESTINO"]
@@ -682,6 +696,12 @@ class Network:
                 self.points[a]
             ):
                 path = path.reverse()
+            if key == olmedo.CAMBIO:
+                if (a, b) != ("08240", "08241"):
+                    raise ValueError("Revisar el acceso al cambiador de Medina")
+                a = olmedo.AGUJA
+            if key == olmedo.MIXTA and (a, b, p["COD_ANCHO_"]) != ("B3019", "B3021", "MI"):
+                raise ValueError("Revisar la vía común de Zamora a Valorio")
             if key == "068000140":
                 path = pobra(checked_path(records, "osm-800-lugo-vuelta", base), path, TO_GRID)
             for place, point in [
@@ -720,6 +740,13 @@ class Network:
                 section = replace(section, length=round(path.length))
             if key in (atlantico.ULLA, atlantico.PADRON, atlantico.OSEBE):
                 diferencia = compartido_angueira if key == atlantico.OSEBE else -compartido_angueira
+                section = replace(section, length=section.length + diferencia)
+            if key in (olmedo.CAMBIO, olmedo.GOLOSA):
+                # La referencia de cada brazo se ciñe a sus agujas y al
+                # cambiador, sin prolongarla sobre la 982 o la 120.
+                section = replace(section, length=round(path.length))
+            if key in (olmedo.LLEGADA, olmedo.SALIDA):
+                diferencia = traslado if key == olmedo.SALIDA else -traslado
                 section = replace(section, length=section.length + diferencia)
             if key == atlantico.VIGO:
                 if (a, b) != ("08223", "08224"):

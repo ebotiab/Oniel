@@ -13,6 +13,20 @@ from guadarrama import troncales
 from red import ROOT, Network, Part, checked_path
 
 
+class Muestreo(TestCase):
+    def test_solo_se_reutiliza_el_mismo_par_orientado_con_el_mismo_limite(self):
+        guia = LineString([(0, 0), (3, 0)])
+        eje = translate(guia, yoff=2)
+        sagunt.seguir.cache_clear()
+        self.assertTrue(sagunt.seguir(eje, guia, 2))
+        self.assertTrue(sagunt.seguir(LineString(eje.coords), guia, 2))
+        self.assertEqual(sagunt.seguir.cache_info().hits, 1)
+        self.assertFalse(sagunt.seguir(eje, guia, 1))
+        self.assertFalse(sagunt.seguir(eje, guia.reverse(), 2))
+        self.assertFalse(sagunt.seguir(eje.reverse(), guia, 2))
+        self.assertFalse(sagunt.seguir(translate(eje, yoff=1), guia, 2))
+
+
 class AgujaSagunt(TestCase):
     @classmethod
     def setUpClass(cls):
