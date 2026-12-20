@@ -336,11 +336,13 @@ test.describe('Comparador de recorridos: la vista', () => {
     await expect(page.getByTestId('recorridos-resumen')).toHaveText(/^Tres recorridos, del más corto al más largo\. No hay trenes directos en este sentido en el horario del .+\.$/)
   })
 
-  test('de Madrid-Puerta de Atocha a Madrid-Chamartín se va por el túnel, y no doblando en Torrejón de Velasco', async ({ page }) => {
-    await page.goto('/recorridos/madrid-puerta-de-atocha/madrid-chamartin')
+  test('de Chamartín a Atocha se vuelve por Sol o por Recoletos', async ({ page }) => {
+    await page.goto('/recorridos/madrid-chamartin/madrid-puerta-de-atocha')
     const recorridos = page.getByTestId('recorrido')
-    await expect(recorridos).toHaveCount(1)
+    await expect(recorridos).toHaveCount(2)
+    await expect(recorridos.locator('.recorrido-titulo')).toHaveText(['Por Recoletos', 'Por Sol'])
     await expect(recorridos.first()).toContainText('7,7 km')
+    await expect(recorridos.last()).toContainText('8,7 km')
     await expect(page.getByTestId('comparador')).not.toContainText('Torrejón de Velasco')
     await expect(page.getByTestId('comparador')).not.toContainText('65,2')
   })

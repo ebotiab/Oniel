@@ -115,13 +115,14 @@
         "lat": 40.47354
       },
       "reference_pk_km": 0.0,
-      "description": "La estación del norte de Madrid. De aquí salen casi todos los trenes de alta velocidad a Valencia, Albacete, Alicante y Murcia. Hacia el norte salen los de Segovia, Valladolid, Galicia, Asturias, Cantabria y el País Vasco. Algunos llegan del norte y siguen hacia Levante por el túnel de ancho estándar. Pasan bajo Atocha sin parar. Los regionales de ancho ibérico cruzan Madrid por las vías de Recoletos y llegan a Atocha Cercanías. Los andenes de los dos anchos están separados. Desde el 1 de julio de 2022 los trenes de Valencia salen de aquí. El nombre completo de la estación es Madrid-Chamartín-Clara Campoamor.",
+      "description": "La estación del norte de Madrid. De aquí salen casi todos los trenes de alta velocidad a Valencia, Albacete, Alicante y Murcia. Hacia el norte salen los de Segovia, Valladolid, Galicia, Asturias, Cantabria y el País Vasco. Algunos llegan del norte y siguen hacia Levante por el túnel de ancho estándar. Pasan bajo Atocha sin parar. En ancho ibérico hay dos caminos a Atocha Cercanías. Los regionales de Ávila y Segovia pasan por Recoletos. Los trenes hacia el sur y Levante van por Sol. Los andenes de los dos anchos están separados. Desde el 1 de julio de 2022 los trenes de Valencia salen de aquí. El nombre completo de la estación es Madrid-Chamartín-Clara Campoamor.",
       "details": {
         "track_groups": {
           "lav-madrid-valencia": "estandar",
           "lav-madrid-valladolid": "estandar",
           "madrid-avila-valladolid": "iberico",
           "enlace-atocha-chamartin": "iberico",
+          "enlace-tunel-sol": "iberico",
           "madrid-guadalajara": "iberico"
         },
         "track_groups_source_id": "adif-tramos-v68",

@@ -1,0 +1,625 @@
+{
+  "line": {
+    "id": "enlace-tunel-sol",
+    "name": "Túnel de Atocha a Chamartín por Sol",
+    "short_name": "300",
+    "sort_order": 140,
+    "zone": "madrid-castilla-la-mancha",
+    "mode": "ferrocarril",
+    "infrastructure_manager": "adif",
+    "gauge_mm": 1668,
+    "electrification": "3 kV CC",
+    "max_speed_kmh": 85,
+    "tracks": 2,
+    "status": "disponible",
+    "link_of": "lav-madrid-sevilla",
+    "description": "Entre Atocha Cercanías y Chamartín hay dos túneles de ancho ibérico. Los trenes de Chamartín a Extremadura, Ciudad Real y Albacete pasan por el de Sol sin hacer paradas entre las dos estaciones. Los regionales que paran en Recoletos utilizan el otro túnel.\n\nLos trenes pasan bajo la Puerta del Sol y junto a los andenes de Nuevos Ministerios. Allí se puede ver el paso por las dos líneas, pero cada una tiene sus propias vías. En el visor, Atocha Cercanías y Madrid-Puerta de Atocha comparten ficha.",
+    "geometry_source": {
+      "source_id": "adif-tramos-v68",
+      "parts": [
+        {
+          "adif_sections": [
+            "033000010"
+          ],
+          "source_id": "adif-tramos-v68",
+          "file": "raw/adif/tramos_2026-12-16.geojson.gz",
+          "from": [
+            -3.6890518,
+            40.4061256
+          ],
+          "to": [
+            -3.6820713,
+            40.474365
+          ]
+        }
+      ]
+    },
+    "reference_length_km": 8.528
+  },
+  "operators": [
+    {
+      "id": "adif",
+      "name": "Adif / Adif Alta Velocidad",
+      "role": "administrador_infraestructura",
+      "source_id": "adif-mapa-red"
+    },
+    {
+      "id": "renfe",
+      "name": "Renfe Viajeros",
+      "role": "operador",
+      "source_id": "renfe-gtfs-av-ld-md"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "madrid-puerta-de-atocha",
+      "name": "Madrid-Puerta de Atocha",
+      "kind": "estacion",
+      "adif_code": "60000",
+      "shared": true,
+      "position": {
+        "lon": -3.6890518,
+        "lat": 40.4061256
+      }
+    },
+    {
+      "id": "paso-nuevos-ministerios-sol",
+      "name": "Paso de Nuevos Ministerios por Sol",
+      "kind": "referencia",
+      "position": {
+        "lon": -3.6929119,
+        "lat": 40.4462637
+      },
+      "description": "En este punto se separan los tramos de velocidad del túnel de Sol. Los regionales y los Intercity pasan sin parada. Las paradas de los regionales en Nuevos Ministerios se hacen en las vías de Recoletos.",
+      "rank": "secundario",
+      "source_id": "osm-relation-18368327"
+    },
+    {
+      "id": "madrid-chamartin",
+      "name": "Madrid-Chamartín",
+      "kind": "estacion",
+      "adif_code": "17000",
+      "shared": true,
+      "position": {
+        "lon": -3.6820713,
+        "lat": 40.474365
+      }
+    }
+  ],
+  "attribute_sections": [
+    {
+      "attribute": "proteccion_tren",
+      "from_node": "madrid-puerta-de-atocha",
+      "to_node": "madrid-chamartin",
+      "value": "asfa",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-20",
+      "note": "Mapa 4: círculo verde de «Tren tierra y ASFA conv.» junto a los trazos que unen Madrid Atocha Cercanías con Madrid Chamartín."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "madrid-puerta-de-atocha",
+      "to_node": "madrid-chamartin",
+      "value": "bab",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-20",
+      "note": "Mapa 4: trazo marrón discontinuo y rótulos «BAB ctc» junto a los trazos de vía doble a 3 kV que unen Madrid Atocha Cercanías con Madrid Chamartín. El mapa es un esquema y no distingue el túnel de Recoletos del de Sol."
+    },
+    {
+      "attribute": "mando",
+      "from_node": "madrid-puerta-de-atocha",
+      "to_node": "madrid-chamartin",
+      "value": "ctc",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-20",
+      "note": "Mapa 4: los rótulos de bloqueo entre Madrid Atocha Cercanías y Madrid Chamartín son «BAB ctc»."
+    },
+    {
+      "attribute": "tracks",
+      "from_node": "madrid-puerta-de-atocha",
+      "to_node": "madrid-chamartin",
+      "value": 2,
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-20",
+      "note": "Sección 033000010 de la 300. Doble vía entre Chamartín y Atocha Cercanías."
+    },
+    {
+      "attribute": "gauge",
+      "from_node": "madrid-puerta-de-atocha",
+      "to_node": "madrid-chamartin",
+      "value": "iberico",
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-20",
+      "note": "Ancho I en los 8.528 m de la sección 033000010."
+    },
+    {
+      "attribute": "electrification",
+      "from_node": "madrid-puerta-de-atocha",
+      "to_node": "madrid-chamartin",
+      "value": "3 kV CC",
+      "source_id": "osm-relation-18368327",
+      "checked_on": "2026-12-20",
+      "note": "Catenaria a 3.000 V en corriente continua en las dos vías del túnel."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "madrid-puerta-de-atocha",
+      "to_node": "paso-nuevos-ministerios-sol",
+      "value": 80,
+      "source_id": "osm-relation-18368327",
+      "checked_on": "2026-12-20",
+      "note": "Máxima de 80 km/h en las vías 695991679 y 1037434521, con limitaciones en las entradas a Atocha."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "paso-nuevos-ministerios-sol",
+      "to_node": "madrid-chamartin",
+      "value": 85,
+      "source_id": "osm-relation-18368327",
+      "checked_on": "2026-12-20",
+      "note": "Máxima de 85 km/h en las vías 192954968 y 99791873 hacia Chamartín."
+    }
+  ],
+  "connections": [],
+  "stop_mappings": {
+    "18000": {
+      "node": "madrid-puerta-de-atocha"
+    },
+    "17000": {
+      "node": "madrid-chamartin"
+    },
+    "03001": {
+      "exits": [
+        "madrid-puerta-de-atocha"
+      ],
+      "via": [
+        {
+          "line": "convencional-madrid-alcazar-cordoba",
+          "node": "madrid-puerta-de-atocha"
+        },
+        {
+          "line": "espeluy-jaen",
+          "node": "espeluy"
+        }
+      ]
+    },
+    "03100": {
+      "exits": [
+        "madrid-puerta-de-atocha"
+      ],
+      "via": [
+        {
+          "line": "convencional-madrid-alcazar-cordoba",
+          "node": "madrid-puerta-de-atocha"
+        },
+        {
+          "line": "espeluy-jaen",
+          "node": "espeluy"
+        }
+      ]
+    },
+    "30000": {
+      "exits": [
+        "madrid-puerta-de-atocha"
+      ],
+      "via": [
+        {
+          "line": "convencional-madrid-alcazar-cordoba",
+          "node": "madrid-puerta-de-atocha"
+        },
+        {
+          "line": "madrid-plasencia",
+          "node": "bif-planetario"
+        }
+      ]
+    },
+    "30002": {
+      "exits": [
+        "madrid-puerta-de-atocha"
+      ],
+      "via": [
+        {
+          "line": "convencional-madrid-alcazar-cordoba",
+          "node": "madrid-puerta-de-atocha"
+        },
+        {
+          "line": "madrid-plasencia",
+          "node": "bif-planetario"
+        },
+        {
+          "line": "lav-plasencia-badajoz",
+          "node": "bif-san-esteban"
+        }
+      ]
+    },
+    "35001": {
+      "exits": [
+        "madrid-puerta-de-atocha"
+      ],
+      "via": [
+        {
+          "line": "convencional-madrid-alcazar-cordoba",
+          "node": "madrid-puerta-de-atocha"
+        },
+        {
+          "line": "madrid-plasencia",
+          "node": "bif-planetario"
+        }
+      ]
+    },
+    "35105": {
+      "exits": [
+        "madrid-puerta-de-atocha"
+      ],
+      "via": [
+        {
+          "line": "convencional-madrid-alcazar-cordoba",
+          "node": "madrid-puerta-de-atocha"
+        },
+        {
+          "line": "madrid-plasencia",
+          "node": "bif-planetario"
+        }
+      ]
+    },
+    "35200": {
+      "exits": [
+        "madrid-puerta-de-atocha"
+      ],
+      "via": [
+        {
+          "line": "convencional-madrid-alcazar-cordoba",
+          "node": "madrid-puerta-de-atocha"
+        },
+        {
+          "line": "madrid-plasencia",
+          "node": "bif-planetario"
+        }
+      ]
+    },
+    "35203": {
+      "exits": [
+        "madrid-puerta-de-atocha"
+      ],
+      "via": [
+        {
+          "line": "convencional-madrid-alcazar-cordoba",
+          "node": "madrid-puerta-de-atocha"
+        },
+        {
+          "line": "madrid-plasencia",
+          "node": "bif-planetario"
+        }
+      ]
+    },
+    "35206": {
+      "exits": [
+        "madrid-puerta-de-atocha"
+      ],
+      "via": [
+        {
+          "line": "convencional-madrid-alcazar-cordoba",
+          "node": "madrid-puerta-de-atocha"
+        },
+        {
+          "line": "madrid-plasencia",
+          "node": "bif-planetario"
+        }
+      ]
+    },
+    "35400": {
+      "exits": [
+        "madrid-puerta-de-atocha"
+      ]
+    },
+    "37200": {
+      "exits": [
+        "madrid-puerta-de-atocha"
+      ],
+      "via": [
+        {
+          "line": "convencional-madrid-alcazar-cordoba",
+          "node": "madrid-puerta-de-atocha"
+        },
+        {
+          "line": "manzanares-ciudad-real",
+          "node": "manzanares"
+        }
+      ]
+    },
+    "37300": {
+      "exits": [
+        "madrid-puerta-de-atocha"
+      ]
+    },
+    "37500": {
+      "exits": [
+        "madrid-puerta-de-atocha"
+      ]
+    },
+    "37603": {
+      "exits": [
+        "madrid-puerta-de-atocha"
+      ]
+    },
+    "37606": {
+      "exits": [
+        "madrid-puerta-de-atocha"
+      ]
+    },
+    "50002": {
+      "exits": [
+        "madrid-puerta-de-atocha"
+      ],
+      "via": {
+        "line": "convencional-madrid-alcazar-cordoba",
+        "node": "madrid-puerta-de-atocha"
+      }
+    },
+    "50100": {
+      "exits": [
+        "madrid-puerta-de-atocha"
+      ],
+      "via": {
+        "line": "convencional-madrid-alcazar-cordoba",
+        "node": "madrid-puerta-de-atocha"
+      }
+    },
+    "50102": {
+      "exits": [
+        "madrid-puerta-de-atocha"
+      ],
+      "via": {
+        "line": "convencional-madrid-alcazar-cordoba",
+        "node": "madrid-puerta-de-atocha"
+      }
+    },
+    "50200": {
+      "exits": [
+        "madrid-puerta-de-atocha"
+      ],
+      "via": {
+        "line": "convencional-madrid-alcazar-cordoba",
+        "node": "madrid-puerta-de-atocha"
+      }
+    },
+    "50202": {
+      "exits": [
+        "madrid-puerta-de-atocha"
+      ],
+      "via": {
+        "line": "convencional-madrid-alcazar-cordoba",
+        "node": "madrid-puerta-de-atocha"
+      }
+    },
+    "50207": {
+      "exits": [
+        "madrid-puerta-de-atocha"
+      ],
+      "via": {
+        "line": "convencional-madrid-alcazar-cordoba",
+        "node": "madrid-puerta-de-atocha"
+      }
+    },
+    "50300": {
+      "exits": [
+        "madrid-puerta-de-atocha"
+      ],
+      "via": {
+        "line": "convencional-madrid-alcazar-cordoba",
+        "node": "madrid-puerta-de-atocha"
+      }
+    },
+    "60200": {
+      "exits": [
+        "madrid-puerta-de-atocha"
+      ],
+      "via": {
+        "line": "convencional-madrid-alcazar-cordoba",
+        "node": "madrid-puerta-de-atocha"
+      }
+    },
+    "60202": {
+      "exits": [
+        "madrid-puerta-de-atocha"
+      ],
+      "via": {
+        "line": "convencional-madrid-alcazar-cordoba",
+        "node": "madrid-puerta-de-atocha"
+      }
+    },
+    "60203": {
+      "exits": [
+        "madrid-puerta-de-atocha"
+      ],
+      "via": {
+        "line": "convencional-madrid-alcazar-cordoba",
+        "node": "madrid-puerta-de-atocha"
+      }
+    },
+    "60206": {
+      "exits": [
+        "madrid-puerta-de-atocha"
+      ],
+      "via": {
+        "line": "convencional-madrid-alcazar-cordoba",
+        "node": "madrid-puerta-de-atocha"
+      }
+    },
+    "60207": {
+      "exits": [
+        "madrid-puerta-de-atocha"
+      ],
+      "via": {
+        "line": "convencional-madrid-alcazar-cordoba",
+        "node": "madrid-puerta-de-atocha"
+      }
+    },
+    "60300": {
+      "exits": [
+        "madrid-puerta-de-atocha"
+      ],
+      "via": {
+        "line": "convencional-madrid-alcazar-cordoba",
+        "node": "madrid-puerta-de-atocha"
+      }
+    },
+    "60301": {
+      "exits": [
+        "madrid-puerta-de-atocha"
+      ],
+      "via": {
+        "line": "convencional-madrid-alcazar-cordoba",
+        "node": "madrid-puerta-de-atocha"
+      }
+    },
+    "60400": {
+      "exits": [
+        "madrid-puerta-de-atocha"
+      ],
+      "via": {
+        "line": "convencional-madrid-alcazar-cordoba",
+        "node": "madrid-puerta-de-atocha"
+      }
+    },
+    "60402": {
+      "exits": [
+        "madrid-puerta-de-atocha"
+      ],
+      "via": [
+        {
+          "line": "convencional-madrid-alcazar-cordoba",
+          "node": "madrid-puerta-de-atocha"
+        },
+        {
+          "line": "alcazar-albacete",
+          "node": "alcazar-de-san-juan"
+        }
+      ]
+    },
+    "60406": {
+      "exits": [
+        "madrid-puerta-de-atocha"
+      ],
+      "via": [
+        {
+          "line": "convencional-madrid-alcazar-cordoba",
+          "node": "madrid-puerta-de-atocha"
+        },
+        {
+          "line": "alcazar-albacete",
+          "node": "alcazar-de-san-juan"
+        }
+      ]
+    },
+    "60500": {
+      "exits": [
+        "madrid-puerta-de-atocha"
+      ],
+      "via": [
+        {
+          "line": "convencional-madrid-alcazar-cordoba",
+          "node": "madrid-puerta-de-atocha"
+        },
+        {
+          "line": "alcazar-albacete",
+          "node": "alcazar-de-san-juan"
+        }
+      ]
+    },
+    "60505": {
+      "exits": [
+        "madrid-puerta-de-atocha"
+      ],
+      "via": [
+        {
+          "line": "convencional-madrid-alcazar-cordoba",
+          "node": "madrid-puerta-de-atocha"
+        },
+        {
+          "line": "alcazar-albacete",
+          "node": "alcazar-de-san-juan"
+        }
+      ]
+    },
+    "60507": {
+      "exits": [
+        "madrid-puerta-de-atocha"
+      ],
+      "via": [
+        {
+          "line": "convencional-madrid-alcazar-cordoba",
+          "node": "madrid-puerta-de-atocha"
+        },
+        {
+          "line": "alcazar-albacete",
+          "node": "alcazar-de-san-juan"
+        }
+      ]
+    },
+    "60600": {
+      "exits": [
+        "madrid-puerta-de-atocha"
+      ],
+      "via": [
+        {
+          "line": "convencional-madrid-alcazar-cordoba",
+          "node": "madrid-puerta-de-atocha"
+        },
+        {
+          "line": "alcazar-albacete",
+          "node": "alcazar-de-san-juan"
+        }
+      ]
+    },
+    "94002": {
+      "exits": [
+        "madrid-puerta-de-atocha"
+      ],
+      "via": [
+        {
+          "line": "convencional-madrid-alcazar-cordoba",
+          "node": "madrid-puerta-de-atocha"
+        },
+        {
+          "line": "manzanares-ciudad-real",
+          "node": "manzanares"
+        }
+      ]
+    },
+    "94004": {
+      "exits": [
+        "madrid-puerta-de-atocha"
+      ],
+      "via": [
+        {
+          "line": "convencional-madrid-alcazar-cordoba",
+          "node": "madrid-puerta-de-atocha"
+        },
+        {
+          "line": "manzanares-ciudad-real",
+          "node": "manzanares"
+        }
+      ]
+    }
+  },
+  "corridor_filter": {
+    "description": "Adif identifica el paso de los trenes de ancho ibérico de Chamartín hacia el sur y Levante por Sol. Se exige el tramo directo entre las dos estaciones, sin parada en Recoletos ni en Nuevos Ministerios, y una parada al sur de Atocha en los corredores incluidos.",
+    "required_stop_ids": [
+      "18000",
+      "17000"
+    ],
+    "any_of_stop_ids": [
+      "35400",
+      "37200",
+      "37606",
+      "50202",
+      "60400",
+      "60600"
+    ],
+    "exclude_stop_ids": [
+      "18001",
+      "18002"
+    ]
+  }
+}

@@ -37,6 +37,7 @@ from oniel.validate import validate_all
 CERRATO = "enlace-soto-de-cerrato"
 ALJUCEN = "enlace-aljucen-la-garrovilla"
 MADRID = "enlace-atocha-chamartin"
+SOL = "enlace-tunel-sol"
 LINKS: dict[str, Path] = {
     CERRATO: LINK_CERRATO_SPEC,
     ALJUCEN: LINK_ALJUCEN_SPEC,
@@ -186,22 +187,18 @@ def test_aljucen_carries_the_trains_between_merida_and_badajoz(
     assert {t.trip_id for t in trips} <= on_merida
 
 
-def test_madrid_carries_the_trains_that_stop_at_atocha_and_chamartin(
+def test_recoletos_carries_only_the_stopping_trains(
     feed: GtfsFeed, specs: dict[str, NetworkSpec]
 ) -> None:
-    """Sus trenes paran en Atocha Cercanías y en Chamartín sin otra parada entre las dos que
-    Recoletos y Nuevos Ministerios. Ninguno es de alta velocidad."""
+    """En la 900 todos los regionales paran en Recoletos y Nuevos Ministerios."""
     trips = select_trips_for_spec(feed, specs[MADRID])
     assert Counter(t.product for t in trips) == {
         "Regional": 141,
-        "Media Distancia": 122,
-        "Alvia": 55,
-        "Regional Exprés": 8,
     }
     for trip in trips:
         stops = [st.stop_id for st in trip.stop_times]
         low, high = sorted((stops.index(ATOCHA), stops.index(CHAMARTIN)))
-        assert set(stops[low + 1 : high]) <= {RECOLETOS, NUEVOS_MINISTERIOS}
+        assert set(stops[low + 1 : high]) == {RECOLETOS, NUEVOS_MINISTERIOS}
     # los que llegan a Atocha desde Príncipe Pío se cuentan solo desde allí
     (rule,) = specs[MADRID].route_overrides
     assert rule.consecutive_stop_ids == [PRINCIPE_PIO, ATOCHA]
@@ -213,7 +210,7 @@ def test_madrid_carries_the_trains_that_stop_at_atocha_and_chamartin(
     [
         (CERRATO, 6, {"estimado": 6}, {}),
         (ALJUCEN, 128, {"estimado": 128}, {}),
-        (MADRID, 326, {"estimado": 555, "publicado": 423}, {"principe-pio-atocha": 12}),
+        (MADRID, 141, {"publicado": 423}, {"principe-pio-atocha": 12}),
     ],
 )
 def test_validate_finds_no_problems(
@@ -245,11 +242,11 @@ def test_the_neighbours_measure_through_the_links() -> None:
     ]
     for stop_id in sorted(TOWARDS_BADAJOZ):
         assert first_leg(RAMAL_MERIDA_SPEC, stop_id) == (ALJUCEN, "aljucen")
-    assert first_leg(CONV_SPEC, CHAMARTIN) == (MADRID, "madrid-puerta-de-atocha")
+    assert first_leg(CONV_SPEC, CHAMARTIN) == (SOL, "madrid-puerta-de-atocha")
     for stop_id in (ATOCHA, RECOLETOS, NUEVOS_MINISTERIOS):
         assert first_leg(MADRID_AVILA_VALLADOLID_SPEC, stop_id) == (MADRID, "madrid-chamartin")
     via = load_network_spec(MADRID_PLASENCIA_SPEC).stop_mappings[CHAMARTIN].via
     assert [(v.line, v.node) for v in via] == [
         ("convencional-madrid-alcazar-cordoba", "bif-planetario"),
-        (MADRID, "madrid-puerta-de-atocha"),
+        (SOL, "madrid-puerta-de-atocha"),
     ]

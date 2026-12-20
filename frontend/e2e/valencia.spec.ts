@@ -56,7 +56,8 @@ test.describe('La línea de alta velocidad Madrid – Cuenca – Valencia', () =
     await expect(ficha.getByRole('heading', { name: 'Madrid-Chamartín' })).toBeVisible()
     await expect(ficha).toContainText('La estación del norte de Madrid')
     await expect(ficha).toContainText('Los andenes de los dos anchos están separados')
-    await expect(ficha).toContainText('por las vías de Recoletos')
+    await expect(ficha).toContainText('pasan por Recoletos')
+    await expect(ficha).toContainText('hacia el sur y Levante van por Sol')
     // destinos directos del día de referencia: Valencia por Cuenca, y Albacete y Alicante
     await expect(ficha).toContainText('València-Joaquín Sorolla')
     await expect(ficha).toContainText('Cuenca-Fernando Zóbel')

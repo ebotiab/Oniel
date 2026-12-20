@@ -134,7 +134,7 @@
     "50413": {"node": "alcolea-de-cordoba"},
     "50417": {"node": "rabanales"},
     "50500": {"node": "cordoba"},
-    "17000": {"exits": ["madrid-puerta-de-atocha"], "via": {"line": "enlace-atocha-chamartin", "node": "madrid-puerta-de-atocha"}},
+    "17000": {"exits": ["madrid-puerta-de-atocha"], "via": {"line": "enlace-tunel-sol", "node": "madrid-puerta-de-atocha"}},
     "60402": {"exits": ["alcazar-de-san-juan"], "via": {"line": "alcazar-albacete", "node": "alcazar-de-san-juan"}},
     "60406": {"exits": ["alcazar-de-san-juan"], "via": {"line": "alcazar-albacete", "node": "alcazar-de-san-juan"}},
     "60500": {"exits": ["alcazar-de-san-juan"], "via": {"line": "alcazar-albacete", "node": "alcazar-de-san-juan"}},
