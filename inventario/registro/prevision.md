@@ -1,6 +1,6 @@
 # Tiempo de las entregas y alcance de la previsión
 
-## Corte del 20 de diciembre de 2026 a las 13:46 en Madrid
+## Corte del 20 de diciembre de 2026 a las 14:35 en Madrid
 
 Para el trabajo identificado, si se pueden agrupar las entregas previstas, la estimación provisional es **de 12 a 38 horas naturales**, aproximadamente del **21 al 22 de diciembre** si se mantiene la actividad seguida y se dispone de las fuentes. La confianza es baja. No hay fecha de cierre nacional. Faltan, entre otros datos, horarios reutilizables para Ouigo desde el 13/12. También siguen abiertos el contraste de los servicios de Euskotren, los accesos paralelos, los horarios de frontera y la conciliación de la red métrica.
 
@@ -12,7 +12,7 @@ Para el trabajo identificado, si se pueden agrupar las entregas previstas, la es
 
 ### Hipótesis de trabajo
 
-Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se cruzan los [ejes sin correspondencia](revision-111/ejes.tsv) y las [familias de recorridos](preparacion-92/familias.tsv). Se comprueba que cada eje pendiente aparezca una sola vez. La suma incluye el proceso de revisión, asignación, preparación, pruebas, CI, despliegue y verificación. Es un intervalo de planificación. No es un intervalo estadístico ni una fecha de cierre garantizada.
+Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se cruzan los [ejes sin correspondencia](revision-112/ejes.tsv) y las [familias de recorridos](preparacion-93/familias.tsv). Se comprueba que cada eje pendiente aparezca una sola vez. La suma incluye el proceso de revisión, asignación, preparación, pruebas, CI, despliegue y verificación. Es un intervalo de planificación. No es un intervalo estadístico ni una fecha de cierre garantizada.
 
 | Trabajo pendiente | Unidades | Minutos por unidad | Base de cálculo |
 |---|---:|---:|---|
@@ -20,7 +20,7 @@ Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se 
 | Corredores con 4 a 20 tramos | 1 | 55–135 | Intervalo con repetición de CI de #389 y preparación completa de #395 |
 | Más de 20 tramos, otros gestores, fronteras, cambios de ancho o geometría pendiente | 0 | 100–270 | Desde #343 hasta dos trabajos con el tiempo total de #395 |
 | Prolongaciones de corredores con parte ya cargada | 0 | 100–270 | Comprobación de enlaces, estaciones y patrones en tramos extensos |
-| Revisiones de lo publicado, por zonas | 7 | 42–132 | Mediana de los 107 últimos intervalos de datos y tiempo de #366 sin solapar |
+| Revisiones de lo publicado, por zonas | 7 | 42–132 | Mediana de los 108 últimos intervalos de datos y tiempo de #366 sin solapar |
 | Calendarios, desvíos y reaperturas | 2 | 42–132 | #348 y #396 |
 | Contraste y carga autonómica adicional | 1 | 100–270 | #375 |
 | Auditoría final y repetición del contraste | 1 | 73–132 | Prueba del conjunto y comprobación de producción |
@@ -744,3 +744,9 @@ Van 138 entregas verificadas. La mediana desde la apertura de la PR es de 27 min
 Desde las 09:43:36 hasta la [verificación en el visor](f535bfd/visor.json) a las 13:46:47 transcurrieron 183 min 11 s. El turno de datos empezó a las 13:11:38 y duró 35 min 09 s. La [PR #670](https://github.com/ebotiab/Oniel/pull/670) se abrió a las 13:21:06 y se fusionó a las 13:31:41. El [CI](https://github.com/ebotiab/Oniel/actions/runs/50624415572) y la fusión llevaron 10 min 35 s. El despliegue y su verificación ocuparon 15 min 06 s.Se cotejan los dos itinerarios de Pajares en los tramos comunes de Oviedo y Gijón.
 
 Van 139 entregas verificadas. La mediana desde la apertura de la PR es de 27 min 28 s en 124 ciclos de servidor. Entre entregas de datos hubo 107 intervalos con una mediana de 41 min 54 s. Quedan 5 ejes sin correspondencia en 5 grupos de trabajo y 0 ampliaciones de ejes con una parte ya contrastada. La unión de las líneas 100 y 122 evita duplicar 538 m en Ávila. Desde el mismo inicio revisado de 7.327,314 km, el contraste incorpora la salida hacia Cardeñosa y la vía única de La Alamedilla. Se distinguen las llegadas de los trenes que salen de Salamanca. En Ávila los regionales de Salamanca comparten los primeros metros con la línea 100. En Salamanca llegan también desde Valladolid y Palencia por Medina. La Alamedilla solo admite bajadas.
+
+### los accesos a Oviedo por Llamaquique y a Gijón por Calzada de Asturias
+
+Desde las 10:56:16 hasta la [verificación en el visor](f06e3f3/visor.json) a las 14:35:25 transcurrieron 159 min 09 s. El turno de datos empezó a las 13:46:47 y duró 48 min 38 s. La [PR #673](https://github.com/ebotiab/Oniel/pull/673) se abrió a las 14:07:02 y se fusionó a las 14:17:35. El [CI](https://github.com/ebotiab/Oniel/actions/runs/50629090422) y la fusión llevaron 10 min 33 s. El despliegue y su verificación ocuparon 17 min 50 s.Se contrasta el trazado de la 052 y la 282, las vías de acceso al cambiador y la incorporación a la línea convencional.
+
+Van 140 entregas verificadas. La mediana desde la apertura de la PR es de 27 min 29 s en 125 ciclos de servidor. Entre entregas de datos hubo 108 intervalos con una mediana de 42 min 02 s. Quedan 5 ejes sin correspondencia en 5 grupos de trabajo y 0 ampliaciones de ejes con una parte ya contrastada. La comprobación de los andenes de Gijón añade 373 m tanto al inicio como al corte actual. En Llamaquique se contrastan otros 508 m en la versión actual. Las fichas distinguen los regionales de la rampa de Pajares de las plazas regionales que se ofrecen en trenes de la variante. Se comprueba la llegada a los andenes de ancho ibérico de Gijón.

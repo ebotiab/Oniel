@@ -1,0 +1,6663 @@
+{
+  "commit": "f06e3f33ff4d3c30c38287447df7603782ae9ee3",
+  "consultado": "2026-12-20T13:33:16.370Z",
+  "ids": {
+    "pj1": "leon-oviedo-gijon:leon:bif-pajares",
+    "pj2": "leon-oviedo-gijon:bif-pajares:la-robla-av",
+    "pj3": "leon-oviedo-gijon:la-robla-av:campomanes-av",
+    "pj4": "leon-oviedo-gijon:campomanes-av:pola-de-lena",
+    "pj5": "leon-oviedo-gijon:pola-de-lena:desvio-villallana",
+    "pj6": "leon-oviedo-gijon:desvio-villallana:ujo-sur",
+    "pj7": "leon-oviedo-gijon:ujo-sur:ujo",
+    "pj8": "leon-oviedo-gijon:ujo:mieres-puente",
+    "pj9": "leon-oviedo-gijon:mieres-puente:padrun-sur",
+    "pj10": "leon-oviedo-gijon:padrun-sur:padrun-norte",
+    "pj11": "leon-oviedo-gijon:padrun-norte:llamaquique",
+    "pj12": "leon-oviedo-gijon:llamaquique:oviedo",
+    "pj13": "leon-oviedo-gijon:oviedo:villabona-de-asturias",
+    "pj14": "leon-oviedo-gijon:villabona-de-asturias:calzada-de-asturias",
+    "pj15": "leon-oviedo-gijon:calzada-de-asturias:gijon-sanz-crespo",
+    "ram1": "rampa-pajares:bif-pajares:la-robla",
+    "ram2": "rampa-pajares:la-robla:la-pola-de-gordon",
+    "ram3": "rampa-pajares:la-pola-de-gordon:santa-lucia",
+    "ram4": "rampa-pajares:santa-lucia:villamanin",
+    "ram5": "rampa-pajares:villamanin:busdongo",
+    "ram6": "rampa-pajares:busdongo:linares-congostinas",
+    "ram7": "rampa-pajares:linares-congostinas:puente-de-los-fierros",
+    "ram8": "rampa-pajares:puente-de-los-fierros:campomanes",
+    "ram9": "rampa-pajares:campomanes:pola-de-lena",
+    "avl1": "villabona-aviles:villabona-de-asturias:salida-villabona",
+    "avl2": "villabona-aviles:salida-villabona:fin-curva-villabona",
+    "avl3": "villabona-aviles:fin-curva-villabona:nubledo",
+    "avl4": "villabona-aviles:nubledo:aviles",
+    "oll1": "variante-olloniego:padrun-sur:padrun-norte",
+    "vil1": "villallana-ujo:desvio-villallana:ujo-sur",
+    "cam1": "enlace-cambiador-vilecha:aguja-cambiador-vilecha:cambiador-vilecha",
+    "cam2": "enlace-cambiador-vilecha:cambiador-vilecha:aguja-iberica-vilecha"
+  },
+  "dias": [
+    {
+      "fecha": "2026-12-19",
+      "tramo": "leon-oviedo-gijon:leon:bif-pajares",
+      "pasos": 10
+    },
+    {
+      "fecha": "2026-12-19",
+      "tramo": "leon-oviedo-gijon:bif-pajares:la-robla-av",
+      "pasos": 8
+    },
+    {
+      "fecha": "2026-12-19",
+      "tramo": "leon-oviedo-gijon:la-robla-av:campomanes-av",
+      "pasos": 8
+    },
+    {
+      "fecha": "2026-12-19",
+      "tramo": "leon-oviedo-gijon:campomanes-av:pola-de-lena",
+      "pasos": 8
+    },
+    {
+      "fecha": "2026-12-19",
+      "tramo": "leon-oviedo-gijon:pola-de-lena:desvio-villallana",
+      "pasos": 10
+    },
+    {
+      "fecha": "2026-12-19",
+      "tramo": "leon-oviedo-gijon:desvio-villallana:ujo-sur",
+      "pasos": 10
+    },
+    {
+      "fecha": "2026-12-19",
+      "tramo": "leon-oviedo-gijon:ujo-sur:ujo",
+      "pasos": 10
+    },
+    {
+      "fecha": "2026-12-19",
+      "tramo": "leon-oviedo-gijon:ujo:mieres-puente",
+      "pasos": 10
+    },
+    {
+      "fecha": "2026-12-19",
+      "tramo": "leon-oviedo-gijon:mieres-puente:padrun-sur",
+      "pasos": 10
+    },
+    {
+      "fecha": "2026-12-19",
+      "tramo": "leon-oviedo-gijon:padrun-sur:padrun-norte",
+      "pasos": 10
+    },
+    {
+      "fecha": "2026-12-19",
+      "tramo": "leon-oviedo-gijon:padrun-norte:llamaquique",
+      "pasos": 10
+    },
+    {
+      "fecha": "2026-12-19",
+      "tramo": "leon-oviedo-gijon:llamaquique:oviedo",
+      "pasos": 10
+    },
+    {
+      "fecha": "2026-12-19",
+      "tramo": "leon-oviedo-gijon:oviedo:villabona-de-asturias",
+      "pasos": 10
+    },
+    {
+      "fecha": "2026-12-19",
+      "tramo": "leon-oviedo-gijon:villabona-de-asturias:calzada-de-asturias",
+      "pasos": 10
+    },
+    {
+      "fecha": "2026-12-19",
+      "tramo": "leon-oviedo-gijon:calzada-de-asturias:gijon-sanz-crespo",
+      "pasos": 10
+    },
+    {
+      "fecha": "2026-12-20",
+      "tramo": "leon-oviedo-gijon:leon:bif-pajares",
+      "pasos": 12
+    },
+    {
+      "fecha": "2026-12-20",
+      "tramo": "leon-oviedo-gijon:bif-pajares:la-robla-av",
+      "pasos": 10
+    },
+    {
+      "fecha": "2026-12-20",
+      "tramo": "leon-oviedo-gijon:la-robla-av:campomanes-av",
+      "pasos": 10
+    },
+    {
+      "fecha": "2026-12-20",
+      "tramo": "leon-oviedo-gijon:campomanes-av:pola-de-lena",
+      "pasos": 10
+    },
+    {
+      "fecha": "2026-12-20",
+      "tramo": "leon-oviedo-gijon:pola-de-lena:desvio-villallana",
+      "pasos": 12
+    },
+    {
+      "fecha": "2026-12-20",
+      "tramo": "leon-oviedo-gijon:desvio-villallana:ujo-sur",
+      "pasos": 12
+    },
+    {
+      "fecha": "2026-12-20",
+      "tramo": "leon-oviedo-gijon:ujo-sur:ujo",
+      "pasos": 12
+    },
+    {
+      "fecha": "2026-12-20",
+      "tramo": "leon-oviedo-gijon:ujo:mieres-puente",
+      "pasos": 12
+    },
+    {
+      "fecha": "2026-12-20",
+      "tramo": "leon-oviedo-gijon:mieres-puente:padrun-sur",
+      "pasos": 12
+    },
+    {
+      "fecha": "2026-12-20",
+      "tramo": "leon-oviedo-gijon:padrun-sur:padrun-norte",
+      "pasos": 12
+    },
+    {
+      "fecha": "2026-12-20",
+      "tramo": "leon-oviedo-gijon:padrun-norte:llamaquique",
+      "pasos": 12
+    },
+    {
+      "fecha": "2026-12-20",
+      "tramo": "leon-oviedo-gijon:llamaquique:oviedo",
+      "pasos": 12
+    },
+    {
+      "fecha": "2026-12-20",
+      "tramo": "leon-oviedo-gijon:oviedo:villabona-de-asturias",
+      "pasos": 12
+    },
+    {
+      "fecha": "2026-12-20",
+      "tramo": "leon-oviedo-gijon:villabona-de-asturias:calzada-de-asturias",
+      "pasos": 10
+    },
+    {
+      "fecha": "2026-12-20",
+      "tramo": "leon-oviedo-gijon:calzada-de-asturias:gijon-sanz-crespo",
+      "pasos": 10
+    },
+    {
+      "fecha": "2026-12-21",
+      "tramo": "leon-oviedo-gijon:leon:bif-pajares",
+      "pasos": 14
+    },
+    {
+      "fecha": "2026-12-21",
+      "tramo": "leon-oviedo-gijon:bif-pajares:la-robla-av",
+      "pasos": 12
+    },
+    {
+      "fecha": "2026-12-21",
+      "tramo": "leon-oviedo-gijon:la-robla-av:campomanes-av",
+      "pasos": 12
+    },
+    {
+      "fecha": "2026-12-21",
+      "tramo": "leon-oviedo-gijon:campomanes-av:pola-de-lena",
+      "pasos": 12
+    },
+    {
+      "fecha": "2026-12-21",
+      "tramo": "leon-oviedo-gijon:pola-de-lena:desvio-villallana",
+      "pasos": 14
+    },
+    {
+      "fecha": "2026-12-21",
+      "tramo": "leon-oviedo-gijon:desvio-villallana:ujo-sur",
+      "pasos": 14
+    },
+    {
+      "fecha": "2026-12-21",
+      "tramo": "leon-oviedo-gijon:ujo-sur:ujo",
+      "pasos": 14
+    },
+    {
+      "fecha": "2026-12-21",
+      "tramo": "leon-oviedo-gijon:ujo:mieres-puente",
+      "pasos": 14
+    },
+    {
+      "fecha": "2026-12-21",
+      "tramo": "leon-oviedo-gijon:mieres-puente:padrun-sur",
+      "pasos": 14
+    },
+    {
+      "fecha": "2026-12-21",
+      "tramo": "leon-oviedo-gijon:padrun-sur:padrun-norte",
+      "pasos": 14
+    },
+    {
+      "fecha": "2026-12-21",
+      "tramo": "leon-oviedo-gijon:padrun-norte:llamaquique",
+      "pasos": 14
+    },
+    {
+      "fecha": "2026-12-21",
+      "tramo": "leon-oviedo-gijon:llamaquique:oviedo",
+      "pasos": 14
+    },
+    {
+      "fecha": "2026-12-21",
+      "tramo": "leon-oviedo-gijon:oviedo:villabona-de-asturias",
+      "pasos": 14
+    },
+    {
+      "fecha": "2026-12-21",
+      "tramo": "leon-oviedo-gijon:villabona-de-asturias:calzada-de-asturias",
+      "pasos": 12
+    },
+    {
+      "fecha": "2026-12-21",
+      "tramo": "leon-oviedo-gijon:calzada-de-asturias:gijon-sanz-crespo",
+      "pasos": 12
+    },
+    {
+      "fecha": "2026-12-22",
+      "tramo": "leon-oviedo-gijon:leon:bif-pajares",
+      "pasos": 14
+    },
+    {
+      "fecha": "2026-12-22",
+      "tramo": "leon-oviedo-gijon:bif-pajares:la-robla-av",
+      "pasos": 12
+    },
+    {
+      "fecha": "2026-12-22",
+      "tramo": "leon-oviedo-gijon:la-robla-av:campomanes-av",
+      "pasos": 12
+    },
+    {
+      "fecha": "2026-12-22",
+      "tramo": "leon-oviedo-gijon:campomanes-av:pola-de-lena",
+      "pasos": 12
+    },
+    {
+      "fecha": "2026-12-22",
+      "tramo": "leon-oviedo-gijon:pola-de-lena:desvio-villallana",
+      "pasos": 14
+    },
+    {
+      "fecha": "2026-12-22",
+      "tramo": "leon-oviedo-gijon:desvio-villallana:ujo-sur",
+      "pasos": 14
+    },
+    {
+      "fecha": "2026-12-22",
+      "tramo": "leon-oviedo-gijon:ujo-sur:ujo",
+      "pasos": 14
+    },
+    {
+      "fecha": "2026-12-22",
+      "tramo": "leon-oviedo-gijon:ujo:mieres-puente",
+      "pasos": 14
+    },
+    {
+      "fecha": "2026-12-22",
+      "tramo": "leon-oviedo-gijon:mieres-puente:padrun-sur",
+      "pasos": 14
+    },
+    {
+      "fecha": "2026-12-22",
+      "tramo": "leon-oviedo-gijon:padrun-sur:padrun-norte",
+      "pasos": 14
+    },
+    {
+      "fecha": "2026-12-22",
+      "tramo": "leon-oviedo-gijon:padrun-norte:llamaquique",
+      "pasos": 14
+    },
+    {
+      "fecha": "2026-12-22",
+      "tramo": "leon-oviedo-gijon:llamaquique:oviedo",
+      "pasos": 14
+    },
+    {
+      "fecha": "2026-12-22",
+      "tramo": "leon-oviedo-gijon:oviedo:villabona-de-asturias",
+      "pasos": 14
+    },
+    {
+      "fecha": "2026-12-22",
+      "tramo": "leon-oviedo-gijon:villabona-de-asturias:calzada-de-asturias",
+      "pasos": 12
+    },
+    {
+      "fecha": "2026-12-22",
+      "tramo": "leon-oviedo-gijon:calzada-de-asturias:gijon-sanz-crespo",
+      "pasos": 12
+    },
+    {
+      "fecha": "2026-12-23",
+      "tramo": "leon-oviedo-gijon:leon:bif-pajares",
+      "pasos": 14
+    },
+    {
+      "fecha": "2026-12-23",
+      "tramo": "leon-oviedo-gijon:bif-pajares:la-robla-av",
+      "pasos": 12
+    },
+    {
+      "fecha": "2026-12-23",
+      "tramo": "leon-oviedo-gijon:la-robla-av:campomanes-av",
+      "pasos": 12
+    },
+    {
+      "fecha": "2026-12-23",
+      "tramo": "leon-oviedo-gijon:campomanes-av:pola-de-lena",
+      "pasos": 12
+    },
+    {
+      "fecha": "2026-12-23",
+      "tramo": "leon-oviedo-gijon:pola-de-lena:desvio-villallana",
+      "pasos": 14
+    },
+    {
+      "fecha": "2026-12-23",
+      "tramo": "leon-oviedo-gijon:desvio-villallana:ujo-sur",
+      "pasos": 14
+    },
+    {
+      "fecha": "2026-12-23",
+      "tramo": "leon-oviedo-gijon:ujo-sur:ujo",
+      "pasos": 14
+    },
+    {
+      "fecha": "2026-12-23",
+      "tramo": "leon-oviedo-gijon:ujo:mieres-puente",
+      "pasos": 14
+    },
+    {
+      "fecha": "2026-12-23",
+      "tramo": "leon-oviedo-gijon:mieres-puente:padrun-sur",
+      "pasos": 14
+    },
+    {
+      "fecha": "2026-12-23",
+      "tramo": "leon-oviedo-gijon:padrun-sur:padrun-norte",
+      "pasos": 14
+    },
+    {
+      "fecha": "2026-12-23",
+      "tramo": "leon-oviedo-gijon:padrun-norte:llamaquique",
+      "pasos": 14
+    },
+    {
+      "fecha": "2026-12-23",
+      "tramo": "leon-oviedo-gijon:llamaquique:oviedo",
+      "pasos": 14
+    },
+    {
+      "fecha": "2026-12-23",
+      "tramo": "leon-oviedo-gijon:oviedo:villabona-de-asturias",
+      "pasos": 14
+    },
+    {
+      "fecha": "2026-12-23",
+      "tramo": "leon-oviedo-gijon:villabona-de-asturias:calzada-de-asturias",
+      "pasos": 12
+    },
+    {
+      "fecha": "2026-12-23",
+      "tramo": "leon-oviedo-gijon:calzada-de-asturias:gijon-sanz-crespo",
+      "pasos": 12
+    },
+    {
+      "fecha": "2026-12-24",
+      "tramo": "leon-oviedo-gijon:leon:bif-pajares",
+      "pasos": 11
+    },
+    {
+      "fecha": "2026-12-24",
+      "tramo": "leon-oviedo-gijon:bif-pajares:la-robla-av",
+      "pasos": 9
+    },
+    {
+      "fecha": "2026-12-24",
+      "tramo": "leon-oviedo-gijon:la-robla-av:campomanes-av",
+      "pasos": 9
+    },
+    {
+      "fecha": "2026-12-24",
+      "tramo": "leon-oviedo-gijon:campomanes-av:pola-de-lena",
+      "pasos": 9
+    },
+    {
+      "fecha": "2026-12-24",
+      "tramo": "leon-oviedo-gijon:pola-de-lena:desvio-villallana",
+      "pasos": 11
+    },
+    {
+      "fecha": "2026-12-24",
+      "tramo": "leon-oviedo-gijon:desvio-villallana:ujo-sur",
+      "pasos": 11
+    },
+    {
+      "fecha": "2026-12-24",
+      "tramo": "leon-oviedo-gijon:ujo-sur:ujo",
+      "pasos": 11
+    },
+    {
+      "fecha": "2026-12-24",
+      "tramo": "leon-oviedo-gijon:ujo:mieres-puente",
+      "pasos": 11
+    },
+    {
+      "fecha": "2026-12-24",
+      "tramo": "leon-oviedo-gijon:mieres-puente:padrun-sur",
+      "pasos": 11
+    },
+    {
+      "fecha": "2026-12-24",
+      "tramo": "leon-oviedo-gijon:padrun-sur:padrun-norte",
+      "pasos": 11
+    },
+    {
+      "fecha": "2026-12-24",
+      "tramo": "leon-oviedo-gijon:padrun-norte:llamaquique",
+      "pasos": 11
+    },
+    {
+      "fecha": "2026-12-24",
+      "tramo": "leon-oviedo-gijon:llamaquique:oviedo",
+      "pasos": 11
+    },
+    {
+      "fecha": "2026-12-24",
+      "tramo": "leon-oviedo-gijon:oviedo:villabona-de-asturias",
+      "pasos": 11
+    },
+    {
+      "fecha": "2026-12-24",
+      "tramo": "leon-oviedo-gijon:villabona-de-asturias:calzada-de-asturias",
+      "pasos": 10
+    },
+    {
+      "fecha": "2026-12-24",
+      "tramo": "leon-oviedo-gijon:calzada-de-asturias:gijon-sanz-crespo",
+      "pasos": 10
+    },
+    {
+      "fecha": "2026-12-25",
+      "tramo": "leon-oviedo-gijon:leon:bif-pajares",
+      "pasos": 11
+    },
+    {
+      "fecha": "2026-12-25",
+      "tramo": "leon-oviedo-gijon:bif-pajares:la-robla-av",
+      "pasos": 9
+    },
+    {
+      "fecha": "2026-12-25",
+      "tramo": "leon-oviedo-gijon:la-robla-av:campomanes-av",
+      "pasos": 9
+    },
+    {
+      "fecha": "2026-12-25",
+      "tramo": "leon-oviedo-gijon:campomanes-av:pola-de-lena",
+      "pasos": 9
+    },
+    {
+      "fecha": "2026-12-25",
+      "tramo": "leon-oviedo-gijon:pola-de-lena:desvio-villallana",
+      "pasos": 11
+    },
+    {
+      "fecha": "2026-12-25",
+      "tramo": "leon-oviedo-gijon:desvio-villallana:ujo-sur",
+      "pasos": 11
+    },
+    {
+      "fecha": "2026-12-25",
+      "tramo": "leon-oviedo-gijon:ujo-sur:ujo",
+      "pasos": 11
+    },
+    {
+      "fecha": "2026-12-25",
+      "tramo": "leon-oviedo-gijon:ujo:mieres-puente",
+      "pasos": 11
+    },
+    {
+      "fecha": "2026-12-25",
+      "tramo": "leon-oviedo-gijon:mieres-puente:padrun-sur",
+      "pasos": 11
+    },
+    {
+      "fecha": "2026-12-25",
+      "tramo": "leon-oviedo-gijon:padrun-sur:padrun-norte",
+      "pasos": 11
+    },
+    {
+      "fecha": "2026-12-25",
+      "tramo": "leon-oviedo-gijon:padrun-norte:llamaquique",
+      "pasos": 11
+    },
+    {
+      "fecha": "2026-12-25",
+      "tramo": "leon-oviedo-gijon:llamaquique:oviedo",
+      "pasos": 11
+    },
+    {
+      "fecha": "2026-12-25",
+      "tramo": "leon-oviedo-gijon:oviedo:villabona-de-asturias",
+      "pasos": 11
+    },
+    {
+      "fecha": "2026-12-25",
+      "tramo": "leon-oviedo-gijon:villabona-de-asturias:calzada-de-asturias",
+      "pasos": 9
+    },
+    {
+      "fecha": "2026-12-25",
+      "tramo": "leon-oviedo-gijon:calzada-de-asturias:gijon-sanz-crespo",
+      "pasos": 9
+    },
+    {
+      "fecha": "2026-12-26",
+      "tramo": "leon-oviedo-gijon:leon:bif-pajares",
+      "pasos": 10
+    },
+    {
+      "fecha": "2026-12-26",
+      "tramo": "leon-oviedo-gijon:bif-pajares:la-robla-av",
+      "pasos": 8
+    },
+    {
+      "fecha": "2026-12-26",
+      "tramo": "leon-oviedo-gijon:la-robla-av:campomanes-av",
+      "pasos": 8
+    },
+    {
+      "fecha": "2026-12-26",
+      "tramo": "leon-oviedo-gijon:campomanes-av:pola-de-lena",
+      "pasos": 8
+    },
+    {
+      "fecha": "2026-12-26",
+      "tramo": "leon-oviedo-gijon:pola-de-lena:desvio-villallana",
+      "pasos": 10
+    },
+    {
+      "fecha": "2026-12-26",
+      "tramo": "leon-oviedo-gijon:desvio-villallana:ujo-sur",
+      "pasos": 10
+    },
+    {
+      "fecha": "2026-12-26",
+      "tramo": "leon-oviedo-gijon:ujo-sur:ujo",
+      "pasos": 10
+    },
+    {
+      "fecha": "2026-12-26",
+      "tramo": "leon-oviedo-gijon:ujo:mieres-puente",
+      "pasos": 10
+    },
+    {
+      "fecha": "2026-12-26",
+      "tramo": "leon-oviedo-gijon:mieres-puente:padrun-sur",
+      "pasos": 10
+    },
+    {
+      "fecha": "2026-12-26",
+      "tramo": "leon-oviedo-gijon:padrun-sur:padrun-norte",
+      "pasos": 10
+    },
+    {
+      "fecha": "2026-12-26",
+      "tramo": "leon-oviedo-gijon:padrun-norte:llamaquique",
+      "pasos": 10
+    },
+    {
+      "fecha": "2026-12-26",
+      "tramo": "leon-oviedo-gijon:llamaquique:oviedo",
+      "pasos": 10
+    },
+    {
+      "fecha": "2026-12-26",
+      "tramo": "leon-oviedo-gijon:oviedo:villabona-de-asturias",
+      "pasos": 10
+    },
+    {
+      "fecha": "2026-12-26",
+      "tramo": "leon-oviedo-gijon:villabona-de-asturias:calzada-de-asturias",
+      "pasos": 10
+    },
+    {
+      "fecha": "2026-12-26",
+      "tramo": "leon-oviedo-gijon:calzada-de-asturias:gijon-sanz-crespo",
+      "pasos": 10
+    },
+    {
+      "fecha": "2026-12-27",
+      "tramo": "leon-oviedo-gijon:leon:bif-pajares",
+      "pasos": 13
+    },
+    {
+      "fecha": "2026-12-27",
+      "tramo": "leon-oviedo-gijon:bif-pajares:la-robla-av",
+      "pasos": 11
+    },
+    {
+      "fecha": "2026-12-27",
+      "tramo": "leon-oviedo-gijon:la-robla-av:campomanes-av",
+      "pasos": 11
+    },
+    {
+      "fecha": "2026-12-27",
+      "tramo": "leon-oviedo-gijon:campomanes-av:pola-de-lena",
+      "pasos": 11
+    },
+    {
+      "fecha": "2026-12-27",
+      "tramo": "leon-oviedo-gijon:pola-de-lena:desvio-villallana",
+      "pasos": 13
+    },
+    {
+      "fecha": "2026-12-27",
+      "tramo": "leon-oviedo-gijon:desvio-villallana:ujo-sur",
+      "pasos": 13
+    },
+    {
+      "fecha": "2026-12-27",
+      "tramo": "leon-oviedo-gijon:ujo-sur:ujo",
+      "pasos": 13
+    },
+    {
+      "fecha": "2026-12-27",
+      "tramo": "leon-oviedo-gijon:ujo:mieres-puente",
+      "pasos": 13
+    },
+    {
+      "fecha": "2026-12-27",
+      "tramo": "leon-oviedo-gijon:mieres-puente:padrun-sur",
+      "pasos": 13
+    },
+    {
+      "fecha": "2026-12-27",
+      "tramo": "leon-oviedo-gijon:padrun-sur:padrun-norte",
+      "pasos": 13
+    },
+    {
+      "fecha": "2026-12-27",
+      "tramo": "leon-oviedo-gijon:padrun-norte:llamaquique",
+      "pasos": 13
+    },
+    {
+      "fecha": "2026-12-27",
+      "tramo": "leon-oviedo-gijon:llamaquique:oviedo",
+      "pasos": 13
+    },
+    {
+      "fecha": "2026-12-27",
+      "tramo": "leon-oviedo-gijon:oviedo:villabona-de-asturias",
+      "pasos": 13
+    },
+    {
+      "fecha": "2026-12-27",
+      "tramo": "leon-oviedo-gijon:villabona-de-asturias:calzada-de-asturias",
+      "pasos": 11
+    },
+    {
+      "fecha": "2026-12-27",
+      "tramo": "leon-oviedo-gijon:calzada-de-asturias:gijon-sanz-crespo",
+      "pasos": 11
+    },
+    {
+      "fecha": "2026-12-28",
+      "tramo": "leon-oviedo-gijon:leon:bif-pajares",
+      "pasos": 14
+    },
+    {
+      "fecha": "2026-12-28",
+      "tramo": "leon-oviedo-gijon:bif-pajares:la-robla-av",
+      "pasos": 12
+    },
+    {
+      "fecha": "2026-12-28",
+      "tramo": "leon-oviedo-gijon:la-robla-av:campomanes-av",
+      "pasos": 12
+    },
+    {
+      "fecha": "2026-12-28",
+      "tramo": "leon-oviedo-gijon:campomanes-av:pola-de-lena",
+      "pasos": 12
+    },
+    {
+      "fecha": "2026-12-28",
+      "tramo": "leon-oviedo-gijon:pola-de-lena:desvio-villallana",
+      "pasos": 14
+    },
+    {
+      "fecha": "2026-12-28",
+      "tramo": "leon-oviedo-gijon:desvio-villallana:ujo-sur",
+      "pasos": 14
+    },
+    {
+      "fecha": "2026-12-28",
+      "tramo": "leon-oviedo-gijon:ujo-sur:ujo",
+      "pasos": 14
+    },
+    {
+      "fecha": "2026-12-28",
+      "tramo": "leon-oviedo-gijon:ujo:mieres-puente",
+      "pasos": 14
+    },
+    {
+      "fecha": "2026-12-28",
+      "tramo": "leon-oviedo-gijon:mieres-puente:padrun-sur",
+      "pasos": 14
+    },
+    {
+      "fecha": "2026-12-28",
+      "tramo": "leon-oviedo-gijon:padrun-sur:padrun-norte",
+      "pasos": 14
+    },
+    {
+      "fecha": "2026-12-28",
+      "tramo": "leon-oviedo-gijon:padrun-norte:llamaquique",
+      "pasos": 14
+    },
+    {
+      "fecha": "2026-12-28",
+      "tramo": "leon-oviedo-gijon:llamaquique:oviedo",
+      "pasos": 14
+    },
+    {
+      "fecha": "2026-12-28",
+      "tramo": "leon-oviedo-gijon:oviedo:villabona-de-asturias",
+      "pasos": 14
+    },
+    {
+      "fecha": "2026-12-28",
+      "tramo": "leon-oviedo-gijon:villabona-de-asturias:calzada-de-asturias",
+      "pasos": 12
+    },
+    {
+      "fecha": "2026-12-28",
+      "tramo": "leon-oviedo-gijon:calzada-de-asturias:gijon-sanz-crespo",
+      "pasos": 12
+    },
+    {
+      "fecha": "2026-12-29",
+      "tramo": "leon-oviedo-gijon:leon:bif-pajares",
+      "pasos": 14
+    },
+    {
+      "fecha": "2026-12-29",
+      "tramo": "leon-oviedo-gijon:bif-pajares:la-robla-av",
+      "pasos": 12
+    },
+    {
+      "fecha": "2026-12-29",
+      "tramo": "leon-oviedo-gijon:la-robla-av:campomanes-av",
+      "pasos": 12
+    },
+    {
+      "fecha": "2026-12-29",
+      "tramo": "leon-oviedo-gijon:campomanes-av:pola-de-lena",
+      "pasos": 12
+    },
+    {
+      "fecha": "2026-12-29",
+      "tramo": "leon-oviedo-gijon:pola-de-lena:desvio-villallana",
+      "pasos": 14
+    },
+    {
+      "fecha": "2026-12-29",
+      "tramo": "leon-oviedo-gijon:desvio-villallana:ujo-sur",
+      "pasos": 14
+    },
+    {
+      "fecha": "2026-12-29",
+      "tramo": "leon-oviedo-gijon:ujo-sur:ujo",
+      "pasos": 14
+    },
+    {
+      "fecha": "2026-12-29",
+      "tramo": "leon-oviedo-gijon:ujo:mieres-puente",
+      "pasos": 14
+    },
+    {
+      "fecha": "2026-12-29",
+      "tramo": "leon-oviedo-gijon:mieres-puente:padrun-sur",
+      "pasos": 14
+    },
+    {
+      "fecha": "2026-12-29",
+      "tramo": "leon-oviedo-gijon:padrun-sur:padrun-norte",
+      "pasos": 14
+    },
+    {
+      "fecha": "2026-12-29",
+      "tramo": "leon-oviedo-gijon:padrun-norte:llamaquique",
+      "pasos": 14
+    },
+    {
+      "fecha": "2026-12-29",
+      "tramo": "leon-oviedo-gijon:llamaquique:oviedo",
+      "pasos": 14
+    },
+    {
+      "fecha": "2026-12-29",
+      "tramo": "leon-oviedo-gijon:oviedo:villabona-de-asturias",
+      "pasos": 14
+    },
+    {
+      "fecha": "2026-12-29",
+      "tramo": "leon-oviedo-gijon:villabona-de-asturias:calzada-de-asturias",
+      "pasos": 12
+    },
+    {
+      "fecha": "2026-12-29",
+      "tramo": "leon-oviedo-gijon:calzada-de-asturias:gijon-sanz-crespo",
+      "pasos": 12
+    },
+    {
+      "fecha": "2026-12-30",
+      "tramo": "leon-oviedo-gijon:leon:bif-pajares",
+      "pasos": 14
+    },
+    {
+      "fecha": "2026-12-30",
+      "tramo": "leon-oviedo-gijon:bif-pajares:la-robla-av",
+      "pasos": 12
+    },
+    {
+      "fecha": "2026-12-30",
+      "tramo": "leon-oviedo-gijon:la-robla-av:campomanes-av",
+      "pasos": 12
+    },
+    {
+      "fecha": "2026-12-30",
+      "tramo": "leon-oviedo-gijon:campomanes-av:pola-de-lena",
+      "pasos": 12
+    },
+    {
+      "fecha": "2026-12-30",
+      "tramo": "leon-oviedo-gijon:pola-de-lena:desvio-villallana",
+      "pasos": 14
+    },
+    {
+      "fecha": "2026-12-30",
+      "tramo": "leon-oviedo-gijon:desvio-villallana:ujo-sur",
+      "pasos": 14
+    },
+    {
+      "fecha": "2026-12-30",
+      "tramo": "leon-oviedo-gijon:ujo-sur:ujo",
+      "pasos": 14
+    },
+    {
+      "fecha": "2026-12-30",
+      "tramo": "leon-oviedo-gijon:ujo:mieres-puente",
+      "pasos": 14
+    },
+    {
+      "fecha": "2026-12-30",
+      "tramo": "leon-oviedo-gijon:mieres-puente:padrun-sur",
+      "pasos": 14
+    },
+    {
+      "fecha": "2026-12-30",
+      "tramo": "leon-oviedo-gijon:padrun-sur:padrun-norte",
+      "pasos": 14
+    },
+    {
+      "fecha": "2026-12-30",
+      "tramo": "leon-oviedo-gijon:padrun-norte:llamaquique",
+      "pasos": 14
+    },
+    {
+      "fecha": "2026-12-30",
+      "tramo": "leon-oviedo-gijon:llamaquique:oviedo",
+      "pasos": 14
+    },
+    {
+      "fecha": "2026-12-30",
+      "tramo": "leon-oviedo-gijon:oviedo:villabona-de-asturias",
+      "pasos": 14
+    },
+    {
+      "fecha": "2026-12-30",
+      "tramo": "leon-oviedo-gijon:villabona-de-asturias:calzada-de-asturias",
+      "pasos": 12
+    },
+    {
+      "fecha": "2026-12-30",
+      "tramo": "leon-oviedo-gijon:calzada-de-asturias:gijon-sanz-crespo",
+      "pasos": 12
+    },
+    {
+      "fecha": "2026-12-31",
+      "tramo": "leon-oviedo-gijon:leon:bif-pajares",
+      "pasos": 11
+    },
+    {
+      "fecha": "2026-12-31",
+      "tramo": "leon-oviedo-gijon:bif-pajares:la-robla-av",
+      "pasos": 9
+    },
+    {
+      "fecha": "2026-12-31",
+      "tramo": "leon-oviedo-gijon:la-robla-av:campomanes-av",
+      "pasos": 9
+    },
+    {
+      "fecha": "2026-12-31",
+      "tramo": "leon-oviedo-gijon:campomanes-av:pola-de-lena",
+      "pasos": 9
+    },
+    {
+      "fecha": "2026-12-31",
+      "tramo": "leon-oviedo-gijon:pola-de-lena:desvio-villallana",
+      "pasos": 11
+    },
+    {
+      "fecha": "2026-12-31",
+      "tramo": "leon-oviedo-gijon:desvio-villallana:ujo-sur",
+      "pasos": 11
+    },
+    {
+      "fecha": "2026-12-31",
+      "tramo": "leon-oviedo-gijon:ujo-sur:ujo",
+      "pasos": 11
+    },
+    {
+      "fecha": "2026-12-31",
+      "tramo": "leon-oviedo-gijon:ujo:mieres-puente",
+      "pasos": 11
+    },
+    {
+      "fecha": "2026-12-31",
+      "tramo": "leon-oviedo-gijon:mieres-puente:padrun-sur",
+      "pasos": 11
+    },
+    {
+      "fecha": "2026-12-31",
+      "tramo": "leon-oviedo-gijon:padrun-sur:padrun-norte",
+      "pasos": 11
+    },
+    {
+      "fecha": "2026-12-31",
+      "tramo": "leon-oviedo-gijon:padrun-norte:llamaquique",
+      "pasos": 11
+    },
+    {
+      "fecha": "2026-12-31",
+      "tramo": "leon-oviedo-gijon:llamaquique:oviedo",
+      "pasos": 11
+    },
+    {
+      "fecha": "2026-12-31",
+      "tramo": "leon-oviedo-gijon:oviedo:villabona-de-asturias",
+      "pasos": 11
+    },
+    {
+      "fecha": "2026-12-31",
+      "tramo": "leon-oviedo-gijon:villabona-de-asturias:calzada-de-asturias",
+      "pasos": 10
+    },
+    {
+      "fecha": "2026-12-31",
+      "tramo": "leon-oviedo-gijon:calzada-de-asturias:gijon-sanz-crespo",
+      "pasos": 10
+    },
+    {
+      "fecha": "2027-01-01",
+      "tramo": "leon-oviedo-gijon:leon:bif-pajares",
+      "pasos": 11
+    },
+    {
+      "fecha": "2027-01-01",
+      "tramo": "leon-oviedo-gijon:bif-pajares:la-robla-av",
+      "pasos": 9
+    },
+    {
+      "fecha": "2027-01-01",
+      "tramo": "leon-oviedo-gijon:la-robla-av:campomanes-av",
+      "pasos": 9
+    },
+    {
+      "fecha": "2027-01-01",
+      "tramo": "leon-oviedo-gijon:campomanes-av:pola-de-lena",
+      "pasos": 9
+    },
+    {
+      "fecha": "2027-01-01",
+      "tramo": "leon-oviedo-gijon:pola-de-lena:desvio-villallana",
+      "pasos": 11
+    },
+    {
+      "fecha": "2027-01-01",
+      "tramo": "leon-oviedo-gijon:desvio-villallana:ujo-sur",
+      "pasos": 11
+    },
+    {
+      "fecha": "2027-01-01",
+      "tramo": "leon-oviedo-gijon:ujo-sur:ujo",
+      "pasos": 11
+    },
+    {
+      "fecha": "2027-01-01",
+      "tramo": "leon-oviedo-gijon:ujo:mieres-puente",
+      "pasos": 11
+    },
+    {
+      "fecha": "2027-01-01",
+      "tramo": "leon-oviedo-gijon:mieres-puente:padrun-sur",
+      "pasos": 11
+    },
+    {
+      "fecha": "2027-01-01",
+      "tramo": "leon-oviedo-gijon:padrun-sur:padrun-norte",
+      "pasos": 11
+    },
+    {
+      "fecha": "2027-01-01",
+      "tramo": "leon-oviedo-gijon:padrun-norte:llamaquique",
+      "pasos": 11
+    },
+    {
+      "fecha": "2027-01-01",
+      "tramo": "leon-oviedo-gijon:llamaquique:oviedo",
+      "pasos": 11
+    },
+    {
+      "fecha": "2027-01-01",
+      "tramo": "leon-oviedo-gijon:oviedo:villabona-de-asturias",
+      "pasos": 11
+    },
+    {
+      "fecha": "2027-01-01",
+      "tramo": "leon-oviedo-gijon:villabona-de-asturias:calzada-de-asturias",
+      "pasos": 9
+    },
+    {
+      "fecha": "2027-01-01",
+      "tramo": "leon-oviedo-gijon:calzada-de-asturias:gijon-sanz-crespo",
+      "pasos": 9
+    },
+    {
+      "fecha": "2027-01-02",
+      "tramo": "leon-oviedo-gijon:leon:bif-pajares",
+      "pasos": 10
+    },
+    {
+      "fecha": "2027-01-02",
+      "tramo": "leon-oviedo-gijon:bif-pajares:la-robla-av",
+      "pasos": 8
+    },
+    {
+      "fecha": "2027-01-02",
+      "tramo": "leon-oviedo-gijon:la-robla-av:campomanes-av",
+      "pasos": 8
+    },
+    {
+      "fecha": "2027-01-02",
+      "tramo": "leon-oviedo-gijon:campomanes-av:pola-de-lena",
+      "pasos": 8
+    },
+    {
+      "fecha": "2027-01-02",
+      "tramo": "leon-oviedo-gijon:pola-de-lena:desvio-villallana",
+      "pasos": 10
+    },
+    {
+      "fecha": "2027-01-02",
+      "tramo": "leon-oviedo-gijon:desvio-villallana:ujo-sur",
+      "pasos": 10
+    },
+    {
+      "fecha": "2027-01-02",
+      "tramo": "leon-oviedo-gijon:ujo-sur:ujo",
+      "pasos": 10
+    },
+    {
+      "fecha": "2027-01-02",
+      "tramo": "leon-oviedo-gijon:ujo:mieres-puente",
+      "pasos": 10
+    },
+    {
+      "fecha": "2027-01-02",
+      "tramo": "leon-oviedo-gijon:mieres-puente:padrun-sur",
+      "pasos": 10
+    },
+    {
+      "fecha": "2027-01-02",
+      "tramo": "leon-oviedo-gijon:padrun-sur:padrun-norte",
+      "pasos": 10
+    },
+    {
+      "fecha": "2027-01-02",
+      "tramo": "leon-oviedo-gijon:padrun-norte:llamaquique",
+      "pasos": 10
+    },
+    {
+      "fecha": "2027-01-02",
+      "tramo": "leon-oviedo-gijon:llamaquique:oviedo",
+      "pasos": 10
+    },
+    {
+      "fecha": "2027-01-02",
+      "tramo": "leon-oviedo-gijon:oviedo:villabona-de-asturias",
+      "pasos": 10
+    },
+    {
+      "fecha": "2027-01-02",
+      "tramo": "leon-oviedo-gijon:villabona-de-asturias:calzada-de-asturias",
+      "pasos": 10
+    },
+    {
+      "fecha": "2027-01-02",
+      "tramo": "leon-oviedo-gijon:calzada-de-asturias:gijon-sanz-crespo",
+      "pasos": 10
+    },
+    {
+      "fecha": "2027-01-03",
+      "tramo": "leon-oviedo-gijon:leon:bif-pajares",
+      "pasos": 13
+    },
+    {
+      "fecha": "2027-01-03",
+      "tramo": "leon-oviedo-gijon:bif-pajares:la-robla-av",
+      "pasos": 11
+    },
+    {
+      "fecha": "2027-01-03",
+      "tramo": "leon-oviedo-gijon:la-robla-av:campomanes-av",
+      "pasos": 11
+    },
+    {
+      "fecha": "2027-01-03",
+      "tramo": "leon-oviedo-gijon:campomanes-av:pola-de-lena",
+      "pasos": 11
+    },
+    {
+      "fecha": "2027-01-03",
+      "tramo": "leon-oviedo-gijon:pola-de-lena:desvio-villallana",
+      "pasos": 13
+    },
+    {
+      "fecha": "2027-01-03",
+      "tramo": "leon-oviedo-gijon:desvio-villallana:ujo-sur",
+      "pasos": 13
+    },
+    {
+      "fecha": "2027-01-03",
+      "tramo": "leon-oviedo-gijon:ujo-sur:ujo",
+      "pasos": 13
+    },
+    {
+      "fecha": "2027-01-03",
+      "tramo": "leon-oviedo-gijon:ujo:mieres-puente",
+      "pasos": 13
+    },
+    {
+      "fecha": "2027-01-03",
+      "tramo": "leon-oviedo-gijon:mieres-puente:padrun-sur",
+      "pasos": 13
+    },
+    {
+      "fecha": "2027-01-03",
+      "tramo": "leon-oviedo-gijon:padrun-sur:padrun-norte",
+      "pasos": 13
+    },
+    {
+      "fecha": "2027-01-03",
+      "tramo": "leon-oviedo-gijon:padrun-norte:llamaquique",
+      "pasos": 13
+    },
+    {
+      "fecha": "2027-01-03",
+      "tramo": "leon-oviedo-gijon:llamaquique:oviedo",
+      "pasos": 13
+    },
+    {
+      "fecha": "2027-01-03",
+      "tramo": "leon-oviedo-gijon:oviedo:villabona-de-asturias",
+      "pasos": 13
+    },
+    {
+      "fecha": "2027-01-03",
+      "tramo": "leon-oviedo-gijon:villabona-de-asturias:calzada-de-asturias",
+      "pasos": 11
+    },
+    {
+      "fecha": "2027-01-03",
+      "tramo": "leon-oviedo-gijon:calzada-de-asturias:gijon-sanz-crespo",
+      "pasos": 11
+    },
+    {
+      "fecha": "2027-01-04",
+      "tramo": "leon-oviedo-gijon:leon:bif-pajares",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-04",
+      "tramo": "leon-oviedo-gijon:bif-pajares:la-robla-av",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-04",
+      "tramo": "leon-oviedo-gijon:la-robla-av:campomanes-av",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-04",
+      "tramo": "leon-oviedo-gijon:campomanes-av:pola-de-lena",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-04",
+      "tramo": "leon-oviedo-gijon:pola-de-lena:desvio-villallana",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-04",
+      "tramo": "leon-oviedo-gijon:desvio-villallana:ujo-sur",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-04",
+      "tramo": "leon-oviedo-gijon:ujo-sur:ujo",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-04",
+      "tramo": "leon-oviedo-gijon:ujo:mieres-puente",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-04",
+      "tramo": "leon-oviedo-gijon:mieres-puente:padrun-sur",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-04",
+      "tramo": "leon-oviedo-gijon:padrun-sur:padrun-norte",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-04",
+      "tramo": "leon-oviedo-gijon:padrun-norte:llamaquique",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-04",
+      "tramo": "leon-oviedo-gijon:llamaquique:oviedo",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-04",
+      "tramo": "leon-oviedo-gijon:oviedo:villabona-de-asturias",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-04",
+      "tramo": "leon-oviedo-gijon:villabona-de-asturias:calzada-de-asturias",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-04",
+      "tramo": "leon-oviedo-gijon:calzada-de-asturias:gijon-sanz-crespo",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-05",
+      "tramo": "leon-oviedo-gijon:leon:bif-pajares",
+      "pasos": 13
+    },
+    {
+      "fecha": "2027-01-05",
+      "tramo": "leon-oviedo-gijon:bif-pajares:la-robla-av",
+      "pasos": 11
+    },
+    {
+      "fecha": "2027-01-05",
+      "tramo": "leon-oviedo-gijon:la-robla-av:campomanes-av",
+      "pasos": 11
+    },
+    {
+      "fecha": "2027-01-05",
+      "tramo": "leon-oviedo-gijon:campomanes-av:pola-de-lena",
+      "pasos": 11
+    },
+    {
+      "fecha": "2027-01-05",
+      "tramo": "leon-oviedo-gijon:pola-de-lena:desvio-villallana",
+      "pasos": 13
+    },
+    {
+      "fecha": "2027-01-05",
+      "tramo": "leon-oviedo-gijon:desvio-villallana:ujo-sur",
+      "pasos": 13
+    },
+    {
+      "fecha": "2027-01-05",
+      "tramo": "leon-oviedo-gijon:ujo-sur:ujo",
+      "pasos": 13
+    },
+    {
+      "fecha": "2027-01-05",
+      "tramo": "leon-oviedo-gijon:ujo:mieres-puente",
+      "pasos": 13
+    },
+    {
+      "fecha": "2027-01-05",
+      "tramo": "leon-oviedo-gijon:mieres-puente:padrun-sur",
+      "pasos": 13
+    },
+    {
+      "fecha": "2027-01-05",
+      "tramo": "leon-oviedo-gijon:padrun-sur:padrun-norte",
+      "pasos": 13
+    },
+    {
+      "fecha": "2027-01-05",
+      "tramo": "leon-oviedo-gijon:padrun-norte:llamaquique",
+      "pasos": 13
+    },
+    {
+      "fecha": "2027-01-05",
+      "tramo": "leon-oviedo-gijon:llamaquique:oviedo",
+      "pasos": 13
+    },
+    {
+      "fecha": "2027-01-05",
+      "tramo": "leon-oviedo-gijon:oviedo:villabona-de-asturias",
+      "pasos": 13
+    },
+    {
+      "fecha": "2027-01-05",
+      "tramo": "leon-oviedo-gijon:villabona-de-asturias:calzada-de-asturias",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-05",
+      "tramo": "leon-oviedo-gijon:calzada-de-asturias:gijon-sanz-crespo",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-06",
+      "tramo": "leon-oviedo-gijon:leon:bif-pajares",
+      "pasos": 11
+    },
+    {
+      "fecha": "2027-01-06",
+      "tramo": "leon-oviedo-gijon:bif-pajares:la-robla-av",
+      "pasos": 9
+    },
+    {
+      "fecha": "2027-01-06",
+      "tramo": "leon-oviedo-gijon:la-robla-av:campomanes-av",
+      "pasos": 9
+    },
+    {
+      "fecha": "2027-01-06",
+      "tramo": "leon-oviedo-gijon:campomanes-av:pola-de-lena",
+      "pasos": 9
+    },
+    {
+      "fecha": "2027-01-06",
+      "tramo": "leon-oviedo-gijon:pola-de-lena:desvio-villallana",
+      "pasos": 11
+    },
+    {
+      "fecha": "2027-01-06",
+      "tramo": "leon-oviedo-gijon:desvio-villallana:ujo-sur",
+      "pasos": 11
+    },
+    {
+      "fecha": "2027-01-06",
+      "tramo": "leon-oviedo-gijon:ujo-sur:ujo",
+      "pasos": 11
+    },
+    {
+      "fecha": "2027-01-06",
+      "tramo": "leon-oviedo-gijon:ujo:mieres-puente",
+      "pasos": 11
+    },
+    {
+      "fecha": "2027-01-06",
+      "tramo": "leon-oviedo-gijon:mieres-puente:padrun-sur",
+      "pasos": 11
+    },
+    {
+      "fecha": "2027-01-06",
+      "tramo": "leon-oviedo-gijon:padrun-sur:padrun-norte",
+      "pasos": 11
+    },
+    {
+      "fecha": "2027-01-06",
+      "tramo": "leon-oviedo-gijon:padrun-norte:llamaquique",
+      "pasos": 11
+    },
+    {
+      "fecha": "2027-01-06",
+      "tramo": "leon-oviedo-gijon:llamaquique:oviedo",
+      "pasos": 11
+    },
+    {
+      "fecha": "2027-01-06",
+      "tramo": "leon-oviedo-gijon:oviedo:villabona-de-asturias",
+      "pasos": 11
+    },
+    {
+      "fecha": "2027-01-06",
+      "tramo": "leon-oviedo-gijon:villabona-de-asturias:calzada-de-asturias",
+      "pasos": 10
+    },
+    {
+      "fecha": "2027-01-06",
+      "tramo": "leon-oviedo-gijon:calzada-de-asturias:gijon-sanz-crespo",
+      "pasos": 10
+    },
+    {
+      "fecha": "2027-01-07",
+      "tramo": "leon-oviedo-gijon:leon:bif-pajares",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-07",
+      "tramo": "leon-oviedo-gijon:bif-pajares:la-robla-av",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-07",
+      "tramo": "leon-oviedo-gijon:la-robla-av:campomanes-av",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-07",
+      "tramo": "leon-oviedo-gijon:campomanes-av:pola-de-lena",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-07",
+      "tramo": "leon-oviedo-gijon:pola-de-lena:desvio-villallana",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-07",
+      "tramo": "leon-oviedo-gijon:desvio-villallana:ujo-sur",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-07",
+      "tramo": "leon-oviedo-gijon:ujo-sur:ujo",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-07",
+      "tramo": "leon-oviedo-gijon:ujo:mieres-puente",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-07",
+      "tramo": "leon-oviedo-gijon:mieres-puente:padrun-sur",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-07",
+      "tramo": "leon-oviedo-gijon:padrun-sur:padrun-norte",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-07",
+      "tramo": "leon-oviedo-gijon:padrun-norte:llamaquique",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-07",
+      "tramo": "leon-oviedo-gijon:llamaquique:oviedo",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-07",
+      "tramo": "leon-oviedo-gijon:oviedo:villabona-de-asturias",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-07",
+      "tramo": "leon-oviedo-gijon:villabona-de-asturias:calzada-de-asturias",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-07",
+      "tramo": "leon-oviedo-gijon:calzada-de-asturias:gijon-sanz-crespo",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-08",
+      "tramo": "leon-oviedo-gijon:leon:bif-pajares",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-08",
+      "tramo": "leon-oviedo-gijon:bif-pajares:la-robla-av",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-08",
+      "tramo": "leon-oviedo-gijon:la-robla-av:campomanes-av",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-08",
+      "tramo": "leon-oviedo-gijon:campomanes-av:pola-de-lena",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-08",
+      "tramo": "leon-oviedo-gijon:pola-de-lena:desvio-villallana",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-08",
+      "tramo": "leon-oviedo-gijon:desvio-villallana:ujo-sur",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-08",
+      "tramo": "leon-oviedo-gijon:ujo-sur:ujo",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-08",
+      "tramo": "leon-oviedo-gijon:ujo:mieres-puente",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-08",
+      "tramo": "leon-oviedo-gijon:mieres-puente:padrun-sur",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-08",
+      "tramo": "leon-oviedo-gijon:padrun-sur:padrun-norte",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-08",
+      "tramo": "leon-oviedo-gijon:padrun-norte:llamaquique",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-08",
+      "tramo": "leon-oviedo-gijon:llamaquique:oviedo",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-08",
+      "tramo": "leon-oviedo-gijon:oviedo:villabona-de-asturias",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-08",
+      "tramo": "leon-oviedo-gijon:villabona-de-asturias:calzada-de-asturias",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-08",
+      "tramo": "leon-oviedo-gijon:calzada-de-asturias:gijon-sanz-crespo",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-09",
+      "tramo": "leon-oviedo-gijon:leon:bif-pajares",
+      "pasos": 10
+    },
+    {
+      "fecha": "2027-01-09",
+      "tramo": "leon-oviedo-gijon:bif-pajares:la-robla-av",
+      "pasos": 8
+    },
+    {
+      "fecha": "2027-01-09",
+      "tramo": "leon-oviedo-gijon:la-robla-av:campomanes-av",
+      "pasos": 8
+    },
+    {
+      "fecha": "2027-01-09",
+      "tramo": "leon-oviedo-gijon:campomanes-av:pola-de-lena",
+      "pasos": 8
+    },
+    {
+      "fecha": "2027-01-09",
+      "tramo": "leon-oviedo-gijon:pola-de-lena:desvio-villallana",
+      "pasos": 10
+    },
+    {
+      "fecha": "2027-01-09",
+      "tramo": "leon-oviedo-gijon:desvio-villallana:ujo-sur",
+      "pasos": 10
+    },
+    {
+      "fecha": "2027-01-09",
+      "tramo": "leon-oviedo-gijon:ujo-sur:ujo",
+      "pasos": 10
+    },
+    {
+      "fecha": "2027-01-09",
+      "tramo": "leon-oviedo-gijon:ujo:mieres-puente",
+      "pasos": 10
+    },
+    {
+      "fecha": "2027-01-09",
+      "tramo": "leon-oviedo-gijon:mieres-puente:padrun-sur",
+      "pasos": 10
+    },
+    {
+      "fecha": "2027-01-09",
+      "tramo": "leon-oviedo-gijon:padrun-sur:padrun-norte",
+      "pasos": 10
+    },
+    {
+      "fecha": "2027-01-09",
+      "tramo": "leon-oviedo-gijon:padrun-norte:llamaquique",
+      "pasos": 10
+    },
+    {
+      "fecha": "2027-01-09",
+      "tramo": "leon-oviedo-gijon:llamaquique:oviedo",
+      "pasos": 10
+    },
+    {
+      "fecha": "2027-01-09",
+      "tramo": "leon-oviedo-gijon:oviedo:villabona-de-asturias",
+      "pasos": 10
+    },
+    {
+      "fecha": "2027-01-09",
+      "tramo": "leon-oviedo-gijon:villabona-de-asturias:calzada-de-asturias",
+      "pasos": 10
+    },
+    {
+      "fecha": "2027-01-09",
+      "tramo": "leon-oviedo-gijon:calzada-de-asturias:gijon-sanz-crespo",
+      "pasos": 10
+    },
+    {
+      "fecha": "2027-01-10",
+      "tramo": "leon-oviedo-gijon:leon:bif-pajares",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-10",
+      "tramo": "leon-oviedo-gijon:bif-pajares:la-robla-av",
+      "pasos": 10
+    },
+    {
+      "fecha": "2027-01-10",
+      "tramo": "leon-oviedo-gijon:la-robla-av:campomanes-av",
+      "pasos": 10
+    },
+    {
+      "fecha": "2027-01-10",
+      "tramo": "leon-oviedo-gijon:campomanes-av:pola-de-lena",
+      "pasos": 10
+    },
+    {
+      "fecha": "2027-01-10",
+      "tramo": "leon-oviedo-gijon:pola-de-lena:desvio-villallana",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-10",
+      "tramo": "leon-oviedo-gijon:desvio-villallana:ujo-sur",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-10",
+      "tramo": "leon-oviedo-gijon:ujo-sur:ujo",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-10",
+      "tramo": "leon-oviedo-gijon:ujo:mieres-puente",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-10",
+      "tramo": "leon-oviedo-gijon:mieres-puente:padrun-sur",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-10",
+      "tramo": "leon-oviedo-gijon:padrun-sur:padrun-norte",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-10",
+      "tramo": "leon-oviedo-gijon:padrun-norte:llamaquique",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-10",
+      "tramo": "leon-oviedo-gijon:llamaquique:oviedo",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-10",
+      "tramo": "leon-oviedo-gijon:oviedo:villabona-de-asturias",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-10",
+      "tramo": "leon-oviedo-gijon:villabona-de-asturias:calzada-de-asturias",
+      "pasos": 10
+    },
+    {
+      "fecha": "2027-01-10",
+      "tramo": "leon-oviedo-gijon:calzada-de-asturias:gijon-sanz-crespo",
+      "pasos": 10
+    },
+    {
+      "fecha": "2027-01-11",
+      "tramo": "leon-oviedo-gijon:leon:bif-pajares",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-11",
+      "tramo": "leon-oviedo-gijon:bif-pajares:la-robla-av",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-11",
+      "tramo": "leon-oviedo-gijon:la-robla-av:campomanes-av",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-11",
+      "tramo": "leon-oviedo-gijon:campomanes-av:pola-de-lena",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-11",
+      "tramo": "leon-oviedo-gijon:pola-de-lena:desvio-villallana",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-11",
+      "tramo": "leon-oviedo-gijon:desvio-villallana:ujo-sur",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-11",
+      "tramo": "leon-oviedo-gijon:ujo-sur:ujo",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-11",
+      "tramo": "leon-oviedo-gijon:ujo:mieres-puente",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-11",
+      "tramo": "leon-oviedo-gijon:mieres-puente:padrun-sur",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-11",
+      "tramo": "leon-oviedo-gijon:padrun-sur:padrun-norte",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-11",
+      "tramo": "leon-oviedo-gijon:padrun-norte:llamaquique",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-11",
+      "tramo": "leon-oviedo-gijon:llamaquique:oviedo",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-11",
+      "tramo": "leon-oviedo-gijon:oviedo:villabona-de-asturias",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-11",
+      "tramo": "leon-oviedo-gijon:villabona-de-asturias:calzada-de-asturias",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-11",
+      "tramo": "leon-oviedo-gijon:calzada-de-asturias:gijon-sanz-crespo",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-12",
+      "tramo": "leon-oviedo-gijon:leon:bif-pajares",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-12",
+      "tramo": "leon-oviedo-gijon:bif-pajares:la-robla-av",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-12",
+      "tramo": "leon-oviedo-gijon:la-robla-av:campomanes-av",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-12",
+      "tramo": "leon-oviedo-gijon:campomanes-av:pola-de-lena",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-12",
+      "tramo": "leon-oviedo-gijon:pola-de-lena:desvio-villallana",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-12",
+      "tramo": "leon-oviedo-gijon:desvio-villallana:ujo-sur",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-12",
+      "tramo": "leon-oviedo-gijon:ujo-sur:ujo",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-12",
+      "tramo": "leon-oviedo-gijon:ujo:mieres-puente",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-12",
+      "tramo": "leon-oviedo-gijon:mieres-puente:padrun-sur",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-12",
+      "tramo": "leon-oviedo-gijon:padrun-sur:padrun-norte",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-12",
+      "tramo": "leon-oviedo-gijon:padrun-norte:llamaquique",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-12",
+      "tramo": "leon-oviedo-gijon:llamaquique:oviedo",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-12",
+      "tramo": "leon-oviedo-gijon:oviedo:villabona-de-asturias",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-12",
+      "tramo": "leon-oviedo-gijon:villabona-de-asturias:calzada-de-asturias",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-12",
+      "tramo": "leon-oviedo-gijon:calzada-de-asturias:gijon-sanz-crespo",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-13",
+      "tramo": "leon-oviedo-gijon:leon:bif-pajares",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-13",
+      "tramo": "leon-oviedo-gijon:bif-pajares:la-robla-av",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-13",
+      "tramo": "leon-oviedo-gijon:la-robla-av:campomanes-av",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-13",
+      "tramo": "leon-oviedo-gijon:campomanes-av:pola-de-lena",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-13",
+      "tramo": "leon-oviedo-gijon:pola-de-lena:desvio-villallana",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-13",
+      "tramo": "leon-oviedo-gijon:desvio-villallana:ujo-sur",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-13",
+      "tramo": "leon-oviedo-gijon:ujo-sur:ujo",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-13",
+      "tramo": "leon-oviedo-gijon:ujo:mieres-puente",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-13",
+      "tramo": "leon-oviedo-gijon:mieres-puente:padrun-sur",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-13",
+      "tramo": "leon-oviedo-gijon:padrun-sur:padrun-norte",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-13",
+      "tramo": "leon-oviedo-gijon:padrun-norte:llamaquique",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-13",
+      "tramo": "leon-oviedo-gijon:llamaquique:oviedo",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-13",
+      "tramo": "leon-oviedo-gijon:oviedo:villabona-de-asturias",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-13",
+      "tramo": "leon-oviedo-gijon:villabona-de-asturias:calzada-de-asturias",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-13",
+      "tramo": "leon-oviedo-gijon:calzada-de-asturias:gijon-sanz-crespo",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-14",
+      "tramo": "leon-oviedo-gijon:leon:bif-pajares",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-14",
+      "tramo": "leon-oviedo-gijon:bif-pajares:la-robla-av",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-14",
+      "tramo": "leon-oviedo-gijon:la-robla-av:campomanes-av",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-14",
+      "tramo": "leon-oviedo-gijon:campomanes-av:pola-de-lena",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-14",
+      "tramo": "leon-oviedo-gijon:pola-de-lena:desvio-villallana",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-14",
+      "tramo": "leon-oviedo-gijon:desvio-villallana:ujo-sur",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-14",
+      "tramo": "leon-oviedo-gijon:ujo-sur:ujo",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-14",
+      "tramo": "leon-oviedo-gijon:ujo:mieres-puente",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-14",
+      "tramo": "leon-oviedo-gijon:mieres-puente:padrun-sur",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-14",
+      "tramo": "leon-oviedo-gijon:padrun-sur:padrun-norte",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-14",
+      "tramo": "leon-oviedo-gijon:padrun-norte:llamaquique",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-14",
+      "tramo": "leon-oviedo-gijon:llamaquique:oviedo",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-14",
+      "tramo": "leon-oviedo-gijon:oviedo:villabona-de-asturias",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-14",
+      "tramo": "leon-oviedo-gijon:villabona-de-asturias:calzada-de-asturias",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-14",
+      "tramo": "leon-oviedo-gijon:calzada-de-asturias:gijon-sanz-crespo",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-15",
+      "tramo": "leon-oviedo-gijon:leon:bif-pajares",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-15",
+      "tramo": "leon-oviedo-gijon:bif-pajares:la-robla-av",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-15",
+      "tramo": "leon-oviedo-gijon:la-robla-av:campomanes-av",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-15",
+      "tramo": "leon-oviedo-gijon:campomanes-av:pola-de-lena",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-15",
+      "tramo": "leon-oviedo-gijon:pola-de-lena:desvio-villallana",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-15",
+      "tramo": "leon-oviedo-gijon:desvio-villallana:ujo-sur",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-15",
+      "tramo": "leon-oviedo-gijon:ujo-sur:ujo",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-15",
+      "tramo": "leon-oviedo-gijon:ujo:mieres-puente",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-15",
+      "tramo": "leon-oviedo-gijon:mieres-puente:padrun-sur",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-15",
+      "tramo": "leon-oviedo-gijon:padrun-sur:padrun-norte",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-15",
+      "tramo": "leon-oviedo-gijon:padrun-norte:llamaquique",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-15",
+      "tramo": "leon-oviedo-gijon:llamaquique:oviedo",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-15",
+      "tramo": "leon-oviedo-gijon:oviedo:villabona-de-asturias",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-15",
+      "tramo": "leon-oviedo-gijon:villabona-de-asturias:calzada-de-asturias",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-15",
+      "tramo": "leon-oviedo-gijon:calzada-de-asturias:gijon-sanz-crespo",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-16",
+      "tramo": "leon-oviedo-gijon:leon:bif-pajares",
+      "pasos": 10
+    },
+    {
+      "fecha": "2027-01-16",
+      "tramo": "leon-oviedo-gijon:bif-pajares:la-robla-av",
+      "pasos": 8
+    },
+    {
+      "fecha": "2027-01-16",
+      "tramo": "leon-oviedo-gijon:la-robla-av:campomanes-av",
+      "pasos": 8
+    },
+    {
+      "fecha": "2027-01-16",
+      "tramo": "leon-oviedo-gijon:campomanes-av:pola-de-lena",
+      "pasos": 8
+    },
+    {
+      "fecha": "2027-01-16",
+      "tramo": "leon-oviedo-gijon:pola-de-lena:desvio-villallana",
+      "pasos": 10
+    },
+    {
+      "fecha": "2027-01-16",
+      "tramo": "leon-oviedo-gijon:desvio-villallana:ujo-sur",
+      "pasos": 10
+    },
+    {
+      "fecha": "2027-01-16",
+      "tramo": "leon-oviedo-gijon:ujo-sur:ujo",
+      "pasos": 10
+    },
+    {
+      "fecha": "2027-01-16",
+      "tramo": "leon-oviedo-gijon:ujo:mieres-puente",
+      "pasos": 10
+    },
+    {
+      "fecha": "2027-01-16",
+      "tramo": "leon-oviedo-gijon:mieres-puente:padrun-sur",
+      "pasos": 10
+    },
+    {
+      "fecha": "2027-01-16",
+      "tramo": "leon-oviedo-gijon:padrun-sur:padrun-norte",
+      "pasos": 10
+    },
+    {
+      "fecha": "2027-01-16",
+      "tramo": "leon-oviedo-gijon:padrun-norte:llamaquique",
+      "pasos": 10
+    },
+    {
+      "fecha": "2027-01-16",
+      "tramo": "leon-oviedo-gijon:llamaquique:oviedo",
+      "pasos": 10
+    },
+    {
+      "fecha": "2027-01-16",
+      "tramo": "leon-oviedo-gijon:oviedo:villabona-de-asturias",
+      "pasos": 10
+    },
+    {
+      "fecha": "2027-01-16",
+      "tramo": "leon-oviedo-gijon:villabona-de-asturias:calzada-de-asturias",
+      "pasos": 10
+    },
+    {
+      "fecha": "2027-01-16",
+      "tramo": "leon-oviedo-gijon:calzada-de-asturias:gijon-sanz-crespo",
+      "pasos": 10
+    },
+    {
+      "fecha": "2027-01-17",
+      "tramo": "leon-oviedo-gijon:leon:bif-pajares",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-17",
+      "tramo": "leon-oviedo-gijon:bif-pajares:la-robla-av",
+      "pasos": 10
+    },
+    {
+      "fecha": "2027-01-17",
+      "tramo": "leon-oviedo-gijon:la-robla-av:campomanes-av",
+      "pasos": 10
+    },
+    {
+      "fecha": "2027-01-17",
+      "tramo": "leon-oviedo-gijon:campomanes-av:pola-de-lena",
+      "pasos": 10
+    },
+    {
+      "fecha": "2027-01-17",
+      "tramo": "leon-oviedo-gijon:pola-de-lena:desvio-villallana",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-17",
+      "tramo": "leon-oviedo-gijon:desvio-villallana:ujo-sur",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-17",
+      "tramo": "leon-oviedo-gijon:ujo-sur:ujo",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-17",
+      "tramo": "leon-oviedo-gijon:ujo:mieres-puente",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-17",
+      "tramo": "leon-oviedo-gijon:mieres-puente:padrun-sur",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-17",
+      "tramo": "leon-oviedo-gijon:padrun-sur:padrun-norte",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-17",
+      "tramo": "leon-oviedo-gijon:padrun-norte:llamaquique",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-17",
+      "tramo": "leon-oviedo-gijon:llamaquique:oviedo",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-17",
+      "tramo": "leon-oviedo-gijon:oviedo:villabona-de-asturias",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-17",
+      "tramo": "leon-oviedo-gijon:villabona-de-asturias:calzada-de-asturias",
+      "pasos": 10
+    },
+    {
+      "fecha": "2027-01-17",
+      "tramo": "leon-oviedo-gijon:calzada-de-asturias:gijon-sanz-crespo",
+      "pasos": 10
+    },
+    {
+      "fecha": "2027-01-18",
+      "tramo": "leon-oviedo-gijon:leon:bif-pajares",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-18",
+      "tramo": "leon-oviedo-gijon:bif-pajares:la-robla-av",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-18",
+      "tramo": "leon-oviedo-gijon:la-robla-av:campomanes-av",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-18",
+      "tramo": "leon-oviedo-gijon:campomanes-av:pola-de-lena",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-18",
+      "tramo": "leon-oviedo-gijon:pola-de-lena:desvio-villallana",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-18",
+      "tramo": "leon-oviedo-gijon:desvio-villallana:ujo-sur",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-18",
+      "tramo": "leon-oviedo-gijon:ujo-sur:ujo",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-18",
+      "tramo": "leon-oviedo-gijon:ujo:mieres-puente",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-18",
+      "tramo": "leon-oviedo-gijon:mieres-puente:padrun-sur",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-18",
+      "tramo": "leon-oviedo-gijon:padrun-sur:padrun-norte",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-18",
+      "tramo": "leon-oviedo-gijon:padrun-norte:llamaquique",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-18",
+      "tramo": "leon-oviedo-gijon:llamaquique:oviedo",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-18",
+      "tramo": "leon-oviedo-gijon:oviedo:villabona-de-asturias",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-18",
+      "tramo": "leon-oviedo-gijon:villabona-de-asturias:calzada-de-asturias",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-18",
+      "tramo": "leon-oviedo-gijon:calzada-de-asturias:gijon-sanz-crespo",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-19",
+      "tramo": "leon-oviedo-gijon:leon:bif-pajares",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-19",
+      "tramo": "leon-oviedo-gijon:bif-pajares:la-robla-av",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-19",
+      "tramo": "leon-oviedo-gijon:la-robla-av:campomanes-av",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-19",
+      "tramo": "leon-oviedo-gijon:campomanes-av:pola-de-lena",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-19",
+      "tramo": "leon-oviedo-gijon:pola-de-lena:desvio-villallana",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-19",
+      "tramo": "leon-oviedo-gijon:desvio-villallana:ujo-sur",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-19",
+      "tramo": "leon-oviedo-gijon:ujo-sur:ujo",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-19",
+      "tramo": "leon-oviedo-gijon:ujo:mieres-puente",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-19",
+      "tramo": "leon-oviedo-gijon:mieres-puente:padrun-sur",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-19",
+      "tramo": "leon-oviedo-gijon:padrun-sur:padrun-norte",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-19",
+      "tramo": "leon-oviedo-gijon:padrun-norte:llamaquique",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-19",
+      "tramo": "leon-oviedo-gijon:llamaquique:oviedo",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-19",
+      "tramo": "leon-oviedo-gijon:oviedo:villabona-de-asturias",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-19",
+      "tramo": "leon-oviedo-gijon:villabona-de-asturias:calzada-de-asturias",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-19",
+      "tramo": "leon-oviedo-gijon:calzada-de-asturias:gijon-sanz-crespo",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-20",
+      "tramo": "leon-oviedo-gijon:leon:bif-pajares",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-20",
+      "tramo": "leon-oviedo-gijon:bif-pajares:la-robla-av",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-20",
+      "tramo": "leon-oviedo-gijon:la-robla-av:campomanes-av",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-20",
+      "tramo": "leon-oviedo-gijon:campomanes-av:pola-de-lena",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-20",
+      "tramo": "leon-oviedo-gijon:pola-de-lena:desvio-villallana",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-20",
+      "tramo": "leon-oviedo-gijon:desvio-villallana:ujo-sur",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-20",
+      "tramo": "leon-oviedo-gijon:ujo-sur:ujo",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-20",
+      "tramo": "leon-oviedo-gijon:ujo:mieres-puente",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-20",
+      "tramo": "leon-oviedo-gijon:mieres-puente:padrun-sur",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-20",
+      "tramo": "leon-oviedo-gijon:padrun-sur:padrun-norte",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-20",
+      "tramo": "leon-oviedo-gijon:padrun-norte:llamaquique",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-20",
+      "tramo": "leon-oviedo-gijon:llamaquique:oviedo",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-20",
+      "tramo": "leon-oviedo-gijon:oviedo:villabona-de-asturias",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-20",
+      "tramo": "leon-oviedo-gijon:villabona-de-asturias:calzada-de-asturias",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-20",
+      "tramo": "leon-oviedo-gijon:calzada-de-asturias:gijon-sanz-crespo",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-21",
+      "tramo": "leon-oviedo-gijon:leon:bif-pajares",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-21",
+      "tramo": "leon-oviedo-gijon:bif-pajares:la-robla-av",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-21",
+      "tramo": "leon-oviedo-gijon:la-robla-av:campomanes-av",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-21",
+      "tramo": "leon-oviedo-gijon:campomanes-av:pola-de-lena",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-21",
+      "tramo": "leon-oviedo-gijon:pola-de-lena:desvio-villallana",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-21",
+      "tramo": "leon-oviedo-gijon:desvio-villallana:ujo-sur",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-21",
+      "tramo": "leon-oviedo-gijon:ujo-sur:ujo",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-21",
+      "tramo": "leon-oviedo-gijon:ujo:mieres-puente",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-21",
+      "tramo": "leon-oviedo-gijon:mieres-puente:padrun-sur",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-21",
+      "tramo": "leon-oviedo-gijon:padrun-sur:padrun-norte",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-21",
+      "tramo": "leon-oviedo-gijon:padrun-norte:llamaquique",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-21",
+      "tramo": "leon-oviedo-gijon:llamaquique:oviedo",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-21",
+      "tramo": "leon-oviedo-gijon:oviedo:villabona-de-asturias",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-21",
+      "tramo": "leon-oviedo-gijon:villabona-de-asturias:calzada-de-asturias",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-21",
+      "tramo": "leon-oviedo-gijon:calzada-de-asturias:gijon-sanz-crespo",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-22",
+      "tramo": "leon-oviedo-gijon:leon:bif-pajares",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-22",
+      "tramo": "leon-oviedo-gijon:bif-pajares:la-robla-av",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-22",
+      "tramo": "leon-oviedo-gijon:la-robla-av:campomanes-av",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-22",
+      "tramo": "leon-oviedo-gijon:campomanes-av:pola-de-lena",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-22",
+      "tramo": "leon-oviedo-gijon:pola-de-lena:desvio-villallana",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-22",
+      "tramo": "leon-oviedo-gijon:desvio-villallana:ujo-sur",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-22",
+      "tramo": "leon-oviedo-gijon:ujo-sur:ujo",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-22",
+      "tramo": "leon-oviedo-gijon:ujo:mieres-puente",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-22",
+      "tramo": "leon-oviedo-gijon:mieres-puente:padrun-sur",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-22",
+      "tramo": "leon-oviedo-gijon:padrun-sur:padrun-norte",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-22",
+      "tramo": "leon-oviedo-gijon:padrun-norte:llamaquique",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-22",
+      "tramo": "leon-oviedo-gijon:llamaquique:oviedo",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-22",
+      "tramo": "leon-oviedo-gijon:oviedo:villabona-de-asturias",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-22",
+      "tramo": "leon-oviedo-gijon:villabona-de-asturias:calzada-de-asturias",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-22",
+      "tramo": "leon-oviedo-gijon:calzada-de-asturias:gijon-sanz-crespo",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-23",
+      "tramo": "leon-oviedo-gijon:leon:bif-pajares",
+      "pasos": 10
+    },
+    {
+      "fecha": "2027-01-23",
+      "tramo": "leon-oviedo-gijon:bif-pajares:la-robla-av",
+      "pasos": 8
+    },
+    {
+      "fecha": "2027-01-23",
+      "tramo": "leon-oviedo-gijon:la-robla-av:campomanes-av",
+      "pasos": 8
+    },
+    {
+      "fecha": "2027-01-23",
+      "tramo": "leon-oviedo-gijon:campomanes-av:pola-de-lena",
+      "pasos": 8
+    },
+    {
+      "fecha": "2027-01-23",
+      "tramo": "leon-oviedo-gijon:pola-de-lena:desvio-villallana",
+      "pasos": 10
+    },
+    {
+      "fecha": "2027-01-23",
+      "tramo": "leon-oviedo-gijon:desvio-villallana:ujo-sur",
+      "pasos": 10
+    },
+    {
+      "fecha": "2027-01-23",
+      "tramo": "leon-oviedo-gijon:ujo-sur:ujo",
+      "pasos": 10
+    },
+    {
+      "fecha": "2027-01-23",
+      "tramo": "leon-oviedo-gijon:ujo:mieres-puente",
+      "pasos": 10
+    },
+    {
+      "fecha": "2027-01-23",
+      "tramo": "leon-oviedo-gijon:mieres-puente:padrun-sur",
+      "pasos": 10
+    },
+    {
+      "fecha": "2027-01-23",
+      "tramo": "leon-oviedo-gijon:padrun-sur:padrun-norte",
+      "pasos": 10
+    },
+    {
+      "fecha": "2027-01-23",
+      "tramo": "leon-oviedo-gijon:padrun-norte:llamaquique",
+      "pasos": 10
+    },
+    {
+      "fecha": "2027-01-23",
+      "tramo": "leon-oviedo-gijon:llamaquique:oviedo",
+      "pasos": 10
+    },
+    {
+      "fecha": "2027-01-23",
+      "tramo": "leon-oviedo-gijon:oviedo:villabona-de-asturias",
+      "pasos": 10
+    },
+    {
+      "fecha": "2027-01-23",
+      "tramo": "leon-oviedo-gijon:villabona-de-asturias:calzada-de-asturias",
+      "pasos": 10
+    },
+    {
+      "fecha": "2027-01-23",
+      "tramo": "leon-oviedo-gijon:calzada-de-asturias:gijon-sanz-crespo",
+      "pasos": 10
+    },
+    {
+      "fecha": "2027-01-24",
+      "tramo": "leon-oviedo-gijon:leon:bif-pajares",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-24",
+      "tramo": "leon-oviedo-gijon:bif-pajares:la-robla-av",
+      "pasos": 10
+    },
+    {
+      "fecha": "2027-01-24",
+      "tramo": "leon-oviedo-gijon:la-robla-av:campomanes-av",
+      "pasos": 10
+    },
+    {
+      "fecha": "2027-01-24",
+      "tramo": "leon-oviedo-gijon:campomanes-av:pola-de-lena",
+      "pasos": 10
+    },
+    {
+      "fecha": "2027-01-24",
+      "tramo": "leon-oviedo-gijon:pola-de-lena:desvio-villallana",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-24",
+      "tramo": "leon-oviedo-gijon:desvio-villallana:ujo-sur",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-24",
+      "tramo": "leon-oviedo-gijon:ujo-sur:ujo",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-24",
+      "tramo": "leon-oviedo-gijon:ujo:mieres-puente",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-24",
+      "tramo": "leon-oviedo-gijon:mieres-puente:padrun-sur",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-24",
+      "tramo": "leon-oviedo-gijon:padrun-sur:padrun-norte",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-24",
+      "tramo": "leon-oviedo-gijon:padrun-norte:llamaquique",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-24",
+      "tramo": "leon-oviedo-gijon:llamaquique:oviedo",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-24",
+      "tramo": "leon-oviedo-gijon:oviedo:villabona-de-asturias",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-24",
+      "tramo": "leon-oviedo-gijon:villabona-de-asturias:calzada-de-asturias",
+      "pasos": 10
+    },
+    {
+      "fecha": "2027-01-24",
+      "tramo": "leon-oviedo-gijon:calzada-de-asturias:gijon-sanz-crespo",
+      "pasos": 10
+    },
+    {
+      "fecha": "2026-12-19",
+      "tramo": "rampa-pajares:bif-pajares:la-robla",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-19",
+      "tramo": "rampa-pajares:la-robla:la-pola-de-gordon",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-19",
+      "tramo": "rampa-pajares:la-pola-de-gordon:santa-lucia",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-19",
+      "tramo": "rampa-pajares:santa-lucia:villamanin",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-19",
+      "tramo": "rampa-pajares:villamanin:busdongo",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-19",
+      "tramo": "rampa-pajares:busdongo:linares-congostinas",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-19",
+      "tramo": "rampa-pajares:linares-congostinas:puente-de-los-fierros",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-19",
+      "tramo": "rampa-pajares:puente-de-los-fierros:campomanes",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-19",
+      "tramo": "rampa-pajares:campomanes:pola-de-lena",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-20",
+      "tramo": "rampa-pajares:bif-pajares:la-robla",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-20",
+      "tramo": "rampa-pajares:la-robla:la-pola-de-gordon",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-20",
+      "tramo": "rampa-pajares:la-pola-de-gordon:santa-lucia",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-20",
+      "tramo": "rampa-pajares:santa-lucia:villamanin",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-20",
+      "tramo": "rampa-pajares:villamanin:busdongo",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-20",
+      "tramo": "rampa-pajares:busdongo:linares-congostinas",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-20",
+      "tramo": "rampa-pajares:linares-congostinas:puente-de-los-fierros",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-20",
+      "tramo": "rampa-pajares:puente-de-los-fierros:campomanes",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-20",
+      "tramo": "rampa-pajares:campomanes:pola-de-lena",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-21",
+      "tramo": "rampa-pajares:bif-pajares:la-robla",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-21",
+      "tramo": "rampa-pajares:la-robla:la-pola-de-gordon",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-21",
+      "tramo": "rampa-pajares:la-pola-de-gordon:santa-lucia",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-21",
+      "tramo": "rampa-pajares:santa-lucia:villamanin",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-21",
+      "tramo": "rampa-pajares:villamanin:busdongo",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-21",
+      "tramo": "rampa-pajares:busdongo:linares-congostinas",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-21",
+      "tramo": "rampa-pajares:linares-congostinas:puente-de-los-fierros",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-21",
+      "tramo": "rampa-pajares:puente-de-los-fierros:campomanes",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-21",
+      "tramo": "rampa-pajares:campomanes:pola-de-lena",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-22",
+      "tramo": "rampa-pajares:bif-pajares:la-robla",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-22",
+      "tramo": "rampa-pajares:la-robla:la-pola-de-gordon",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-22",
+      "tramo": "rampa-pajares:la-pola-de-gordon:santa-lucia",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-22",
+      "tramo": "rampa-pajares:santa-lucia:villamanin",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-22",
+      "tramo": "rampa-pajares:villamanin:busdongo",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-22",
+      "tramo": "rampa-pajares:busdongo:linares-congostinas",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-22",
+      "tramo": "rampa-pajares:linares-congostinas:puente-de-los-fierros",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-22",
+      "tramo": "rampa-pajares:puente-de-los-fierros:campomanes",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-22",
+      "tramo": "rampa-pajares:campomanes:pola-de-lena",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-23",
+      "tramo": "rampa-pajares:bif-pajares:la-robla",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-23",
+      "tramo": "rampa-pajares:la-robla:la-pola-de-gordon",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-23",
+      "tramo": "rampa-pajares:la-pola-de-gordon:santa-lucia",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-23",
+      "tramo": "rampa-pajares:santa-lucia:villamanin",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-23",
+      "tramo": "rampa-pajares:villamanin:busdongo",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-23",
+      "tramo": "rampa-pajares:busdongo:linares-congostinas",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-23",
+      "tramo": "rampa-pajares:linares-congostinas:puente-de-los-fierros",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-23",
+      "tramo": "rampa-pajares:puente-de-los-fierros:campomanes",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-23",
+      "tramo": "rampa-pajares:campomanes:pola-de-lena",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-24",
+      "tramo": "rampa-pajares:bif-pajares:la-robla",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-24",
+      "tramo": "rampa-pajares:la-robla:la-pola-de-gordon",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-24",
+      "tramo": "rampa-pajares:la-pola-de-gordon:santa-lucia",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-24",
+      "tramo": "rampa-pajares:santa-lucia:villamanin",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-24",
+      "tramo": "rampa-pajares:villamanin:busdongo",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-24",
+      "tramo": "rampa-pajares:busdongo:linares-congostinas",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-24",
+      "tramo": "rampa-pajares:linares-congostinas:puente-de-los-fierros",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-24",
+      "tramo": "rampa-pajares:puente-de-los-fierros:campomanes",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-24",
+      "tramo": "rampa-pajares:campomanes:pola-de-lena",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-25",
+      "tramo": "rampa-pajares:bif-pajares:la-robla",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-25",
+      "tramo": "rampa-pajares:la-robla:la-pola-de-gordon",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-25",
+      "tramo": "rampa-pajares:la-pola-de-gordon:santa-lucia",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-25",
+      "tramo": "rampa-pajares:santa-lucia:villamanin",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-25",
+      "tramo": "rampa-pajares:villamanin:busdongo",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-25",
+      "tramo": "rampa-pajares:busdongo:linares-congostinas",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-25",
+      "tramo": "rampa-pajares:linares-congostinas:puente-de-los-fierros",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-25",
+      "tramo": "rampa-pajares:puente-de-los-fierros:campomanes",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-25",
+      "tramo": "rampa-pajares:campomanes:pola-de-lena",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-26",
+      "tramo": "rampa-pajares:bif-pajares:la-robla",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-26",
+      "tramo": "rampa-pajares:la-robla:la-pola-de-gordon",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-26",
+      "tramo": "rampa-pajares:la-pola-de-gordon:santa-lucia",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-26",
+      "tramo": "rampa-pajares:santa-lucia:villamanin",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-26",
+      "tramo": "rampa-pajares:villamanin:busdongo",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-26",
+      "tramo": "rampa-pajares:busdongo:linares-congostinas",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-26",
+      "tramo": "rampa-pajares:linares-congostinas:puente-de-los-fierros",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-26",
+      "tramo": "rampa-pajares:puente-de-los-fierros:campomanes",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-26",
+      "tramo": "rampa-pajares:campomanes:pola-de-lena",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-27",
+      "tramo": "rampa-pajares:bif-pajares:la-robla",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-27",
+      "tramo": "rampa-pajares:la-robla:la-pola-de-gordon",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-27",
+      "tramo": "rampa-pajares:la-pola-de-gordon:santa-lucia",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-27",
+      "tramo": "rampa-pajares:santa-lucia:villamanin",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-27",
+      "tramo": "rampa-pajares:villamanin:busdongo",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-27",
+      "tramo": "rampa-pajares:busdongo:linares-congostinas",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-27",
+      "tramo": "rampa-pajares:linares-congostinas:puente-de-los-fierros",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-27",
+      "tramo": "rampa-pajares:puente-de-los-fierros:campomanes",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-27",
+      "tramo": "rampa-pajares:campomanes:pola-de-lena",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-28",
+      "tramo": "rampa-pajares:bif-pajares:la-robla",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-28",
+      "tramo": "rampa-pajares:la-robla:la-pola-de-gordon",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-28",
+      "tramo": "rampa-pajares:la-pola-de-gordon:santa-lucia",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-28",
+      "tramo": "rampa-pajares:santa-lucia:villamanin",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-28",
+      "tramo": "rampa-pajares:villamanin:busdongo",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-28",
+      "tramo": "rampa-pajares:busdongo:linares-congostinas",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-28",
+      "tramo": "rampa-pajares:linares-congostinas:puente-de-los-fierros",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-28",
+      "tramo": "rampa-pajares:puente-de-los-fierros:campomanes",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-28",
+      "tramo": "rampa-pajares:campomanes:pola-de-lena",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-29",
+      "tramo": "rampa-pajares:bif-pajares:la-robla",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-29",
+      "tramo": "rampa-pajares:la-robla:la-pola-de-gordon",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-29",
+      "tramo": "rampa-pajares:la-pola-de-gordon:santa-lucia",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-29",
+      "tramo": "rampa-pajares:santa-lucia:villamanin",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-29",
+      "tramo": "rampa-pajares:villamanin:busdongo",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-29",
+      "tramo": "rampa-pajares:busdongo:linares-congostinas",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-29",
+      "tramo": "rampa-pajares:linares-congostinas:puente-de-los-fierros",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-29",
+      "tramo": "rampa-pajares:puente-de-los-fierros:campomanes",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-29",
+      "tramo": "rampa-pajares:campomanes:pola-de-lena",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-30",
+      "tramo": "rampa-pajares:bif-pajares:la-robla",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-30",
+      "tramo": "rampa-pajares:la-robla:la-pola-de-gordon",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-30",
+      "tramo": "rampa-pajares:la-pola-de-gordon:santa-lucia",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-30",
+      "tramo": "rampa-pajares:santa-lucia:villamanin",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-30",
+      "tramo": "rampa-pajares:villamanin:busdongo",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-30",
+      "tramo": "rampa-pajares:busdongo:linares-congostinas",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-30",
+      "tramo": "rampa-pajares:linares-congostinas:puente-de-los-fierros",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-30",
+      "tramo": "rampa-pajares:puente-de-los-fierros:campomanes",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-30",
+      "tramo": "rampa-pajares:campomanes:pola-de-lena",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-31",
+      "tramo": "rampa-pajares:bif-pajares:la-robla",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-31",
+      "tramo": "rampa-pajares:la-robla:la-pola-de-gordon",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-31",
+      "tramo": "rampa-pajares:la-pola-de-gordon:santa-lucia",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-31",
+      "tramo": "rampa-pajares:santa-lucia:villamanin",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-31",
+      "tramo": "rampa-pajares:villamanin:busdongo",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-31",
+      "tramo": "rampa-pajares:busdongo:linares-congostinas",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-31",
+      "tramo": "rampa-pajares:linares-congostinas:puente-de-los-fierros",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-31",
+      "tramo": "rampa-pajares:puente-de-los-fierros:campomanes",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-31",
+      "tramo": "rampa-pajares:campomanes:pola-de-lena",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-01",
+      "tramo": "rampa-pajares:bif-pajares:la-robla",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-01",
+      "tramo": "rampa-pajares:la-robla:la-pola-de-gordon",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-01",
+      "tramo": "rampa-pajares:la-pola-de-gordon:santa-lucia",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-01",
+      "tramo": "rampa-pajares:santa-lucia:villamanin",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-01",
+      "tramo": "rampa-pajares:villamanin:busdongo",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-01",
+      "tramo": "rampa-pajares:busdongo:linares-congostinas",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-01",
+      "tramo": "rampa-pajares:linares-congostinas:puente-de-los-fierros",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-01",
+      "tramo": "rampa-pajares:puente-de-los-fierros:campomanes",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-01",
+      "tramo": "rampa-pajares:campomanes:pola-de-lena",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-02",
+      "tramo": "rampa-pajares:bif-pajares:la-robla",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-02",
+      "tramo": "rampa-pajares:la-robla:la-pola-de-gordon",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-02",
+      "tramo": "rampa-pajares:la-pola-de-gordon:santa-lucia",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-02",
+      "tramo": "rampa-pajares:santa-lucia:villamanin",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-02",
+      "tramo": "rampa-pajares:villamanin:busdongo",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-02",
+      "tramo": "rampa-pajares:busdongo:linares-congostinas",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-02",
+      "tramo": "rampa-pajares:linares-congostinas:puente-de-los-fierros",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-02",
+      "tramo": "rampa-pajares:puente-de-los-fierros:campomanes",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-02",
+      "tramo": "rampa-pajares:campomanes:pola-de-lena",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-03",
+      "tramo": "rampa-pajares:bif-pajares:la-robla",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-03",
+      "tramo": "rampa-pajares:la-robla:la-pola-de-gordon",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-03",
+      "tramo": "rampa-pajares:la-pola-de-gordon:santa-lucia",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-03",
+      "tramo": "rampa-pajares:santa-lucia:villamanin",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-03",
+      "tramo": "rampa-pajares:villamanin:busdongo",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-03",
+      "tramo": "rampa-pajares:busdongo:linares-congostinas",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-03",
+      "tramo": "rampa-pajares:linares-congostinas:puente-de-los-fierros",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-03",
+      "tramo": "rampa-pajares:puente-de-los-fierros:campomanes",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-03",
+      "tramo": "rampa-pajares:campomanes:pola-de-lena",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-04",
+      "tramo": "rampa-pajares:bif-pajares:la-robla",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-04",
+      "tramo": "rampa-pajares:la-robla:la-pola-de-gordon",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-04",
+      "tramo": "rampa-pajares:la-pola-de-gordon:santa-lucia",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-04",
+      "tramo": "rampa-pajares:santa-lucia:villamanin",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-04",
+      "tramo": "rampa-pajares:villamanin:busdongo",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-04",
+      "tramo": "rampa-pajares:busdongo:linares-congostinas",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-04",
+      "tramo": "rampa-pajares:linares-congostinas:puente-de-los-fierros",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-04",
+      "tramo": "rampa-pajares:puente-de-los-fierros:campomanes",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-04",
+      "tramo": "rampa-pajares:campomanes:pola-de-lena",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-05",
+      "tramo": "rampa-pajares:bif-pajares:la-robla",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-05",
+      "tramo": "rampa-pajares:la-robla:la-pola-de-gordon",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-05",
+      "tramo": "rampa-pajares:la-pola-de-gordon:santa-lucia",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-05",
+      "tramo": "rampa-pajares:santa-lucia:villamanin",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-05",
+      "tramo": "rampa-pajares:villamanin:busdongo",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-05",
+      "tramo": "rampa-pajares:busdongo:linares-congostinas",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-05",
+      "tramo": "rampa-pajares:linares-congostinas:puente-de-los-fierros",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-05",
+      "tramo": "rampa-pajares:puente-de-los-fierros:campomanes",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-05",
+      "tramo": "rampa-pajares:campomanes:pola-de-lena",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-06",
+      "tramo": "rampa-pajares:bif-pajares:la-robla",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-06",
+      "tramo": "rampa-pajares:la-robla:la-pola-de-gordon",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-06",
+      "tramo": "rampa-pajares:la-pola-de-gordon:santa-lucia",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-06",
+      "tramo": "rampa-pajares:santa-lucia:villamanin",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-06",
+      "tramo": "rampa-pajares:villamanin:busdongo",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-06",
+      "tramo": "rampa-pajares:busdongo:linares-congostinas",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-06",
+      "tramo": "rampa-pajares:linares-congostinas:puente-de-los-fierros",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-06",
+      "tramo": "rampa-pajares:puente-de-los-fierros:campomanes",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-06",
+      "tramo": "rampa-pajares:campomanes:pola-de-lena",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-07",
+      "tramo": "rampa-pajares:bif-pajares:la-robla",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-07",
+      "tramo": "rampa-pajares:la-robla:la-pola-de-gordon",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-07",
+      "tramo": "rampa-pajares:la-pola-de-gordon:santa-lucia",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-07",
+      "tramo": "rampa-pajares:santa-lucia:villamanin",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-07",
+      "tramo": "rampa-pajares:villamanin:busdongo",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-07",
+      "tramo": "rampa-pajares:busdongo:linares-congostinas",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-07",
+      "tramo": "rampa-pajares:linares-congostinas:puente-de-los-fierros",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-07",
+      "tramo": "rampa-pajares:puente-de-los-fierros:campomanes",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-07",
+      "tramo": "rampa-pajares:campomanes:pola-de-lena",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-08",
+      "tramo": "rampa-pajares:bif-pajares:la-robla",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-08",
+      "tramo": "rampa-pajares:la-robla:la-pola-de-gordon",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-08",
+      "tramo": "rampa-pajares:la-pola-de-gordon:santa-lucia",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-08",
+      "tramo": "rampa-pajares:santa-lucia:villamanin",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-08",
+      "tramo": "rampa-pajares:villamanin:busdongo",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-08",
+      "tramo": "rampa-pajares:busdongo:linares-congostinas",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-08",
+      "tramo": "rampa-pajares:linares-congostinas:puente-de-los-fierros",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-08",
+      "tramo": "rampa-pajares:puente-de-los-fierros:campomanes",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-08",
+      "tramo": "rampa-pajares:campomanes:pola-de-lena",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-09",
+      "tramo": "rampa-pajares:bif-pajares:la-robla",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-09",
+      "tramo": "rampa-pajares:la-robla:la-pola-de-gordon",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-09",
+      "tramo": "rampa-pajares:la-pola-de-gordon:santa-lucia",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-09",
+      "tramo": "rampa-pajares:santa-lucia:villamanin",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-09",
+      "tramo": "rampa-pajares:villamanin:busdongo",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-09",
+      "tramo": "rampa-pajares:busdongo:linares-congostinas",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-09",
+      "tramo": "rampa-pajares:linares-congostinas:puente-de-los-fierros",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-09",
+      "tramo": "rampa-pajares:puente-de-los-fierros:campomanes",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-09",
+      "tramo": "rampa-pajares:campomanes:pola-de-lena",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-10",
+      "tramo": "rampa-pajares:bif-pajares:la-robla",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-10",
+      "tramo": "rampa-pajares:la-robla:la-pola-de-gordon",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-10",
+      "tramo": "rampa-pajares:la-pola-de-gordon:santa-lucia",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-10",
+      "tramo": "rampa-pajares:santa-lucia:villamanin",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-10",
+      "tramo": "rampa-pajares:villamanin:busdongo",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-10",
+      "tramo": "rampa-pajares:busdongo:linares-congostinas",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-10",
+      "tramo": "rampa-pajares:linares-congostinas:puente-de-los-fierros",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-10",
+      "tramo": "rampa-pajares:puente-de-los-fierros:campomanes",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-10",
+      "tramo": "rampa-pajares:campomanes:pola-de-lena",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-11",
+      "tramo": "rampa-pajares:bif-pajares:la-robla",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-11",
+      "tramo": "rampa-pajares:la-robla:la-pola-de-gordon",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-11",
+      "tramo": "rampa-pajares:la-pola-de-gordon:santa-lucia",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-11",
+      "tramo": "rampa-pajares:santa-lucia:villamanin",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-11",
+      "tramo": "rampa-pajares:villamanin:busdongo",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-11",
+      "tramo": "rampa-pajares:busdongo:linares-congostinas",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-11",
+      "tramo": "rampa-pajares:linares-congostinas:puente-de-los-fierros",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-11",
+      "tramo": "rampa-pajares:puente-de-los-fierros:campomanes",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-11",
+      "tramo": "rampa-pajares:campomanes:pola-de-lena",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-12",
+      "tramo": "rampa-pajares:bif-pajares:la-robla",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-12",
+      "tramo": "rampa-pajares:la-robla:la-pola-de-gordon",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-12",
+      "tramo": "rampa-pajares:la-pola-de-gordon:santa-lucia",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-12",
+      "tramo": "rampa-pajares:santa-lucia:villamanin",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-12",
+      "tramo": "rampa-pajares:villamanin:busdongo",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-12",
+      "tramo": "rampa-pajares:busdongo:linares-congostinas",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-12",
+      "tramo": "rampa-pajares:linares-congostinas:puente-de-los-fierros",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-12",
+      "tramo": "rampa-pajares:puente-de-los-fierros:campomanes",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-12",
+      "tramo": "rampa-pajares:campomanes:pola-de-lena",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-13",
+      "tramo": "rampa-pajares:bif-pajares:la-robla",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-13",
+      "tramo": "rampa-pajares:la-robla:la-pola-de-gordon",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-13",
+      "tramo": "rampa-pajares:la-pola-de-gordon:santa-lucia",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-13",
+      "tramo": "rampa-pajares:santa-lucia:villamanin",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-13",
+      "tramo": "rampa-pajares:villamanin:busdongo",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-13",
+      "tramo": "rampa-pajares:busdongo:linares-congostinas",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-13",
+      "tramo": "rampa-pajares:linares-congostinas:puente-de-los-fierros",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-13",
+      "tramo": "rampa-pajares:puente-de-los-fierros:campomanes",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-13",
+      "tramo": "rampa-pajares:campomanes:pola-de-lena",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-14",
+      "tramo": "rampa-pajares:bif-pajares:la-robla",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-14",
+      "tramo": "rampa-pajares:la-robla:la-pola-de-gordon",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-14",
+      "tramo": "rampa-pajares:la-pola-de-gordon:santa-lucia",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-14",
+      "tramo": "rampa-pajares:santa-lucia:villamanin",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-14",
+      "tramo": "rampa-pajares:villamanin:busdongo",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-14",
+      "tramo": "rampa-pajares:busdongo:linares-congostinas",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-14",
+      "tramo": "rampa-pajares:linares-congostinas:puente-de-los-fierros",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-14",
+      "tramo": "rampa-pajares:puente-de-los-fierros:campomanes",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-14",
+      "tramo": "rampa-pajares:campomanes:pola-de-lena",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-15",
+      "tramo": "rampa-pajares:bif-pajares:la-robla",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-15",
+      "tramo": "rampa-pajares:la-robla:la-pola-de-gordon",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-15",
+      "tramo": "rampa-pajares:la-pola-de-gordon:santa-lucia",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-15",
+      "tramo": "rampa-pajares:santa-lucia:villamanin",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-15",
+      "tramo": "rampa-pajares:villamanin:busdongo",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-15",
+      "tramo": "rampa-pajares:busdongo:linares-congostinas",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-15",
+      "tramo": "rampa-pajares:linares-congostinas:puente-de-los-fierros",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-15",
+      "tramo": "rampa-pajares:puente-de-los-fierros:campomanes",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-15",
+      "tramo": "rampa-pajares:campomanes:pola-de-lena",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-16",
+      "tramo": "rampa-pajares:bif-pajares:la-robla",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-16",
+      "tramo": "rampa-pajares:la-robla:la-pola-de-gordon",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-16",
+      "tramo": "rampa-pajares:la-pola-de-gordon:santa-lucia",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-16",
+      "tramo": "rampa-pajares:santa-lucia:villamanin",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-16",
+      "tramo": "rampa-pajares:villamanin:busdongo",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-16",
+      "tramo": "rampa-pajares:busdongo:linares-congostinas",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-16",
+      "tramo": "rampa-pajares:linares-congostinas:puente-de-los-fierros",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-16",
+      "tramo": "rampa-pajares:puente-de-los-fierros:campomanes",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-16",
+      "tramo": "rampa-pajares:campomanes:pola-de-lena",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-17",
+      "tramo": "rampa-pajares:bif-pajares:la-robla",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-17",
+      "tramo": "rampa-pajares:la-robla:la-pola-de-gordon",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-17",
+      "tramo": "rampa-pajares:la-pola-de-gordon:santa-lucia",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-17",
+      "tramo": "rampa-pajares:santa-lucia:villamanin",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-17",
+      "tramo": "rampa-pajares:villamanin:busdongo",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-17",
+      "tramo": "rampa-pajares:busdongo:linares-congostinas",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-17",
+      "tramo": "rampa-pajares:linares-congostinas:puente-de-los-fierros",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-17",
+      "tramo": "rampa-pajares:puente-de-los-fierros:campomanes",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-17",
+      "tramo": "rampa-pajares:campomanes:pola-de-lena",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-18",
+      "tramo": "rampa-pajares:bif-pajares:la-robla",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-18",
+      "tramo": "rampa-pajares:la-robla:la-pola-de-gordon",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-18",
+      "tramo": "rampa-pajares:la-pola-de-gordon:santa-lucia",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-18",
+      "tramo": "rampa-pajares:santa-lucia:villamanin",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-18",
+      "tramo": "rampa-pajares:villamanin:busdongo",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-18",
+      "tramo": "rampa-pajares:busdongo:linares-congostinas",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-18",
+      "tramo": "rampa-pajares:linares-congostinas:puente-de-los-fierros",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-18",
+      "tramo": "rampa-pajares:puente-de-los-fierros:campomanes",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-18",
+      "tramo": "rampa-pajares:campomanes:pola-de-lena",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-19",
+      "tramo": "rampa-pajares:bif-pajares:la-robla",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-19",
+      "tramo": "rampa-pajares:la-robla:la-pola-de-gordon",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-19",
+      "tramo": "rampa-pajares:la-pola-de-gordon:santa-lucia",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-19",
+      "tramo": "rampa-pajares:santa-lucia:villamanin",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-19",
+      "tramo": "rampa-pajares:villamanin:busdongo",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-19",
+      "tramo": "rampa-pajares:busdongo:linares-congostinas",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-19",
+      "tramo": "rampa-pajares:linares-congostinas:puente-de-los-fierros",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-19",
+      "tramo": "rampa-pajares:puente-de-los-fierros:campomanes",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-19",
+      "tramo": "rampa-pajares:campomanes:pola-de-lena",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-20",
+      "tramo": "rampa-pajares:bif-pajares:la-robla",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-20",
+      "tramo": "rampa-pajares:la-robla:la-pola-de-gordon",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-20",
+      "tramo": "rampa-pajares:la-pola-de-gordon:santa-lucia",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-20",
+      "tramo": "rampa-pajares:santa-lucia:villamanin",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-20",
+      "tramo": "rampa-pajares:villamanin:busdongo",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-20",
+      "tramo": "rampa-pajares:busdongo:linares-congostinas",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-20",
+      "tramo": "rampa-pajares:linares-congostinas:puente-de-los-fierros",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-20",
+      "tramo": "rampa-pajares:puente-de-los-fierros:campomanes",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-20",
+      "tramo": "rampa-pajares:campomanes:pola-de-lena",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-21",
+      "tramo": "rampa-pajares:bif-pajares:la-robla",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-21",
+      "tramo": "rampa-pajares:la-robla:la-pola-de-gordon",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-21",
+      "tramo": "rampa-pajares:la-pola-de-gordon:santa-lucia",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-21",
+      "tramo": "rampa-pajares:santa-lucia:villamanin",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-21",
+      "tramo": "rampa-pajares:villamanin:busdongo",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-21",
+      "tramo": "rampa-pajares:busdongo:linares-congostinas",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-21",
+      "tramo": "rampa-pajares:linares-congostinas:puente-de-los-fierros",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-21",
+      "tramo": "rampa-pajares:puente-de-los-fierros:campomanes",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-21",
+      "tramo": "rampa-pajares:campomanes:pola-de-lena",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-22",
+      "tramo": "rampa-pajares:bif-pajares:la-robla",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-22",
+      "tramo": "rampa-pajares:la-robla:la-pola-de-gordon",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-22",
+      "tramo": "rampa-pajares:la-pola-de-gordon:santa-lucia",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-22",
+      "tramo": "rampa-pajares:santa-lucia:villamanin",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-22",
+      "tramo": "rampa-pajares:villamanin:busdongo",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-22",
+      "tramo": "rampa-pajares:busdongo:linares-congostinas",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-22",
+      "tramo": "rampa-pajares:linares-congostinas:puente-de-los-fierros",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-22",
+      "tramo": "rampa-pajares:puente-de-los-fierros:campomanes",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-22",
+      "tramo": "rampa-pajares:campomanes:pola-de-lena",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-23",
+      "tramo": "rampa-pajares:bif-pajares:la-robla",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-23",
+      "tramo": "rampa-pajares:la-robla:la-pola-de-gordon",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-23",
+      "tramo": "rampa-pajares:la-pola-de-gordon:santa-lucia",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-23",
+      "tramo": "rampa-pajares:santa-lucia:villamanin",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-23",
+      "tramo": "rampa-pajares:villamanin:busdongo",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-23",
+      "tramo": "rampa-pajares:busdongo:linares-congostinas",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-23",
+      "tramo": "rampa-pajares:linares-congostinas:puente-de-los-fierros",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-23",
+      "tramo": "rampa-pajares:puente-de-los-fierros:campomanes",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-23",
+      "tramo": "rampa-pajares:campomanes:pola-de-lena",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-24",
+      "tramo": "rampa-pajares:bif-pajares:la-robla",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-24",
+      "tramo": "rampa-pajares:la-robla:la-pola-de-gordon",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-24",
+      "tramo": "rampa-pajares:la-pola-de-gordon:santa-lucia",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-24",
+      "tramo": "rampa-pajares:santa-lucia:villamanin",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-24",
+      "tramo": "rampa-pajares:villamanin:busdongo",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-24",
+      "tramo": "rampa-pajares:busdongo:linares-congostinas",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-24",
+      "tramo": "rampa-pajares:linares-congostinas:puente-de-los-fierros",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-24",
+      "tramo": "rampa-pajares:puente-de-los-fierros:campomanes",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-24",
+      "tramo": "rampa-pajares:campomanes:pola-de-lena",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-19",
+      "tramo": "villabona-aviles:villabona-de-asturias:salida-villabona",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-19",
+      "tramo": "villabona-aviles:salida-villabona:fin-curva-villabona",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-19",
+      "tramo": "villabona-aviles:fin-curva-villabona:nubledo",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-19",
+      "tramo": "villabona-aviles:nubledo:aviles",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-20",
+      "tramo": "villabona-aviles:villabona-de-asturias:salida-villabona",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-20",
+      "tramo": "villabona-aviles:salida-villabona:fin-curva-villabona",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-20",
+      "tramo": "villabona-aviles:fin-curva-villabona:nubledo",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-20",
+      "tramo": "villabona-aviles:nubledo:aviles",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-21",
+      "tramo": "villabona-aviles:villabona-de-asturias:salida-villabona",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-21",
+      "tramo": "villabona-aviles:salida-villabona:fin-curva-villabona",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-21",
+      "tramo": "villabona-aviles:fin-curva-villabona:nubledo",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-21",
+      "tramo": "villabona-aviles:nubledo:aviles",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-22",
+      "tramo": "villabona-aviles:villabona-de-asturias:salida-villabona",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-22",
+      "tramo": "villabona-aviles:salida-villabona:fin-curva-villabona",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-22",
+      "tramo": "villabona-aviles:fin-curva-villabona:nubledo",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-22",
+      "tramo": "villabona-aviles:nubledo:aviles",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-23",
+      "tramo": "villabona-aviles:villabona-de-asturias:salida-villabona",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-23",
+      "tramo": "villabona-aviles:salida-villabona:fin-curva-villabona",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-23",
+      "tramo": "villabona-aviles:fin-curva-villabona:nubledo",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-23",
+      "tramo": "villabona-aviles:nubledo:aviles",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-24",
+      "tramo": "villabona-aviles:villabona-de-asturias:salida-villabona",
+      "pasos": 1
+    },
+    {
+      "fecha": "2026-12-24",
+      "tramo": "villabona-aviles:salida-villabona:fin-curva-villabona",
+      "pasos": 1
+    },
+    {
+      "fecha": "2026-12-24",
+      "tramo": "villabona-aviles:fin-curva-villabona:nubledo",
+      "pasos": 1
+    },
+    {
+      "fecha": "2026-12-24",
+      "tramo": "villabona-aviles:nubledo:aviles",
+      "pasos": 1
+    },
+    {
+      "fecha": "2026-12-25",
+      "tramo": "villabona-aviles:villabona-de-asturias:salida-villabona",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-25",
+      "tramo": "villabona-aviles:salida-villabona:fin-curva-villabona",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-25",
+      "tramo": "villabona-aviles:fin-curva-villabona:nubledo",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-25",
+      "tramo": "villabona-aviles:nubledo:aviles",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-26",
+      "tramo": "villabona-aviles:villabona-de-asturias:salida-villabona",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-26",
+      "tramo": "villabona-aviles:salida-villabona:fin-curva-villabona",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-26",
+      "tramo": "villabona-aviles:fin-curva-villabona:nubledo",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-26",
+      "tramo": "villabona-aviles:nubledo:aviles",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-27",
+      "tramo": "villabona-aviles:villabona-de-asturias:salida-villabona",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-27",
+      "tramo": "villabona-aviles:salida-villabona:fin-curva-villabona",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-27",
+      "tramo": "villabona-aviles:fin-curva-villabona:nubledo",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-27",
+      "tramo": "villabona-aviles:nubledo:aviles",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-28",
+      "tramo": "villabona-aviles:villabona-de-asturias:salida-villabona",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-28",
+      "tramo": "villabona-aviles:salida-villabona:fin-curva-villabona",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-28",
+      "tramo": "villabona-aviles:fin-curva-villabona:nubledo",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-28",
+      "tramo": "villabona-aviles:nubledo:aviles",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-29",
+      "tramo": "villabona-aviles:villabona-de-asturias:salida-villabona",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-29",
+      "tramo": "villabona-aviles:salida-villabona:fin-curva-villabona",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-29",
+      "tramo": "villabona-aviles:fin-curva-villabona:nubledo",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-29",
+      "tramo": "villabona-aviles:nubledo:aviles",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-30",
+      "tramo": "villabona-aviles:villabona-de-asturias:salida-villabona",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-30",
+      "tramo": "villabona-aviles:salida-villabona:fin-curva-villabona",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-30",
+      "tramo": "villabona-aviles:fin-curva-villabona:nubledo",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-30",
+      "tramo": "villabona-aviles:nubledo:aviles",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-31",
+      "tramo": "villabona-aviles:villabona-de-asturias:salida-villabona",
+      "pasos": 1
+    },
+    {
+      "fecha": "2026-12-31",
+      "tramo": "villabona-aviles:salida-villabona:fin-curva-villabona",
+      "pasos": 1
+    },
+    {
+      "fecha": "2026-12-31",
+      "tramo": "villabona-aviles:fin-curva-villabona:nubledo",
+      "pasos": 1
+    },
+    {
+      "fecha": "2026-12-31",
+      "tramo": "villabona-aviles:nubledo:aviles",
+      "pasos": 1
+    },
+    {
+      "fecha": "2027-01-01",
+      "tramo": "villabona-aviles:villabona-de-asturias:salida-villabona",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-01",
+      "tramo": "villabona-aviles:salida-villabona:fin-curva-villabona",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-01",
+      "tramo": "villabona-aviles:fin-curva-villabona:nubledo",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-01",
+      "tramo": "villabona-aviles:nubledo:aviles",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-02",
+      "tramo": "villabona-aviles:villabona-de-asturias:salida-villabona",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-02",
+      "tramo": "villabona-aviles:salida-villabona:fin-curva-villabona",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-02",
+      "tramo": "villabona-aviles:fin-curva-villabona:nubledo",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-02",
+      "tramo": "villabona-aviles:nubledo:aviles",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-03",
+      "tramo": "villabona-aviles:villabona-de-asturias:salida-villabona",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-03",
+      "tramo": "villabona-aviles:salida-villabona:fin-curva-villabona",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-03",
+      "tramo": "villabona-aviles:fin-curva-villabona:nubledo",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-03",
+      "tramo": "villabona-aviles:nubledo:aviles",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-04",
+      "tramo": "villabona-aviles:villabona-de-asturias:salida-villabona",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-04",
+      "tramo": "villabona-aviles:salida-villabona:fin-curva-villabona",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-04",
+      "tramo": "villabona-aviles:fin-curva-villabona:nubledo",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-04",
+      "tramo": "villabona-aviles:nubledo:aviles",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-05",
+      "tramo": "villabona-aviles:villabona-de-asturias:salida-villabona",
+      "pasos": 1
+    },
+    {
+      "fecha": "2027-01-05",
+      "tramo": "villabona-aviles:salida-villabona:fin-curva-villabona",
+      "pasos": 1
+    },
+    {
+      "fecha": "2027-01-05",
+      "tramo": "villabona-aviles:fin-curva-villabona:nubledo",
+      "pasos": 1
+    },
+    {
+      "fecha": "2027-01-05",
+      "tramo": "villabona-aviles:nubledo:aviles",
+      "pasos": 1
+    },
+    {
+      "fecha": "2027-01-06",
+      "tramo": "villabona-aviles:villabona-de-asturias:salida-villabona",
+      "pasos": 1
+    },
+    {
+      "fecha": "2027-01-06",
+      "tramo": "villabona-aviles:salida-villabona:fin-curva-villabona",
+      "pasos": 1
+    },
+    {
+      "fecha": "2027-01-06",
+      "tramo": "villabona-aviles:fin-curva-villabona:nubledo",
+      "pasos": 1
+    },
+    {
+      "fecha": "2027-01-06",
+      "tramo": "villabona-aviles:nubledo:aviles",
+      "pasos": 1
+    },
+    {
+      "fecha": "2027-01-07",
+      "tramo": "villabona-aviles:villabona-de-asturias:salida-villabona",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-07",
+      "tramo": "villabona-aviles:salida-villabona:fin-curva-villabona",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-07",
+      "tramo": "villabona-aviles:fin-curva-villabona:nubledo",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-07",
+      "tramo": "villabona-aviles:nubledo:aviles",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-08",
+      "tramo": "villabona-aviles:villabona-de-asturias:salida-villabona",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-08",
+      "tramo": "villabona-aviles:salida-villabona:fin-curva-villabona",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-08",
+      "tramo": "villabona-aviles:fin-curva-villabona:nubledo",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-08",
+      "tramo": "villabona-aviles:nubledo:aviles",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-09",
+      "tramo": "villabona-aviles:villabona-de-asturias:salida-villabona",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-09",
+      "tramo": "villabona-aviles:salida-villabona:fin-curva-villabona",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-09",
+      "tramo": "villabona-aviles:fin-curva-villabona:nubledo",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-09",
+      "tramo": "villabona-aviles:nubledo:aviles",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-10",
+      "tramo": "villabona-aviles:villabona-de-asturias:salida-villabona",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-10",
+      "tramo": "villabona-aviles:salida-villabona:fin-curva-villabona",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-10",
+      "tramo": "villabona-aviles:fin-curva-villabona:nubledo",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-10",
+      "tramo": "villabona-aviles:nubledo:aviles",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-11",
+      "tramo": "villabona-aviles:villabona-de-asturias:salida-villabona",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-11",
+      "tramo": "villabona-aviles:salida-villabona:fin-curva-villabona",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-11",
+      "tramo": "villabona-aviles:fin-curva-villabona:nubledo",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-11",
+      "tramo": "villabona-aviles:nubledo:aviles",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-12",
+      "tramo": "villabona-aviles:villabona-de-asturias:salida-villabona",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-12",
+      "tramo": "villabona-aviles:salida-villabona:fin-curva-villabona",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-12",
+      "tramo": "villabona-aviles:fin-curva-villabona:nubledo",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-12",
+      "tramo": "villabona-aviles:nubledo:aviles",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-13",
+      "tramo": "villabona-aviles:villabona-de-asturias:salida-villabona",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-13",
+      "tramo": "villabona-aviles:salida-villabona:fin-curva-villabona",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-13",
+      "tramo": "villabona-aviles:fin-curva-villabona:nubledo",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-13",
+      "tramo": "villabona-aviles:nubledo:aviles",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-14",
+      "tramo": "villabona-aviles:villabona-de-asturias:salida-villabona",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-14",
+      "tramo": "villabona-aviles:salida-villabona:fin-curva-villabona",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-14",
+      "tramo": "villabona-aviles:fin-curva-villabona:nubledo",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-14",
+      "tramo": "villabona-aviles:nubledo:aviles",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-15",
+      "tramo": "villabona-aviles:villabona-de-asturias:salida-villabona",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-15",
+      "tramo": "villabona-aviles:salida-villabona:fin-curva-villabona",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-15",
+      "tramo": "villabona-aviles:fin-curva-villabona:nubledo",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-15",
+      "tramo": "villabona-aviles:nubledo:aviles",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-16",
+      "tramo": "villabona-aviles:villabona-de-asturias:salida-villabona",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-16",
+      "tramo": "villabona-aviles:salida-villabona:fin-curva-villabona",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-16",
+      "tramo": "villabona-aviles:fin-curva-villabona:nubledo",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-16",
+      "tramo": "villabona-aviles:nubledo:aviles",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-17",
+      "tramo": "villabona-aviles:villabona-de-asturias:salida-villabona",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-17",
+      "tramo": "villabona-aviles:salida-villabona:fin-curva-villabona",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-17",
+      "tramo": "villabona-aviles:fin-curva-villabona:nubledo",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-17",
+      "tramo": "villabona-aviles:nubledo:aviles",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-18",
+      "tramo": "villabona-aviles:villabona-de-asturias:salida-villabona",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-18",
+      "tramo": "villabona-aviles:salida-villabona:fin-curva-villabona",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-18",
+      "tramo": "villabona-aviles:fin-curva-villabona:nubledo",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-18",
+      "tramo": "villabona-aviles:nubledo:aviles",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-19",
+      "tramo": "villabona-aviles:villabona-de-asturias:salida-villabona",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-19",
+      "tramo": "villabona-aviles:salida-villabona:fin-curva-villabona",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-19",
+      "tramo": "villabona-aviles:fin-curva-villabona:nubledo",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-19",
+      "tramo": "villabona-aviles:nubledo:aviles",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-20",
+      "tramo": "villabona-aviles:villabona-de-asturias:salida-villabona",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-20",
+      "tramo": "villabona-aviles:salida-villabona:fin-curva-villabona",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-20",
+      "tramo": "villabona-aviles:fin-curva-villabona:nubledo",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-20",
+      "tramo": "villabona-aviles:nubledo:aviles",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-21",
+      "tramo": "villabona-aviles:villabona-de-asturias:salida-villabona",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-21",
+      "tramo": "villabona-aviles:salida-villabona:fin-curva-villabona",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-21",
+      "tramo": "villabona-aviles:fin-curva-villabona:nubledo",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-21",
+      "tramo": "villabona-aviles:nubledo:aviles",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-22",
+      "tramo": "villabona-aviles:villabona-de-asturias:salida-villabona",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-22",
+      "tramo": "villabona-aviles:salida-villabona:fin-curva-villabona",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-22",
+      "tramo": "villabona-aviles:fin-curva-villabona:nubledo",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-22",
+      "tramo": "villabona-aviles:nubledo:aviles",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-23",
+      "tramo": "villabona-aviles:villabona-de-asturias:salida-villabona",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-23",
+      "tramo": "villabona-aviles:salida-villabona:fin-curva-villabona",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-23",
+      "tramo": "villabona-aviles:fin-curva-villabona:nubledo",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-23",
+      "tramo": "villabona-aviles:nubledo:aviles",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-24",
+      "tramo": "villabona-aviles:villabona-de-asturias:salida-villabona",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-24",
+      "tramo": "villabona-aviles:salida-villabona:fin-curva-villabona",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-24",
+      "tramo": "villabona-aviles:fin-curva-villabona:nubledo",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-24",
+      "tramo": "villabona-aviles:nubledo:aviles",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-19",
+      "tramo": "variante-olloniego:padrun-sur:padrun-norte",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-20",
+      "tramo": "variante-olloniego:padrun-sur:padrun-norte",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-21",
+      "tramo": "variante-olloniego:padrun-sur:padrun-norte",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-22",
+      "tramo": "variante-olloniego:padrun-sur:padrun-norte",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-23",
+      "tramo": "variante-olloniego:padrun-sur:padrun-norte",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-24",
+      "tramo": "variante-olloniego:padrun-sur:padrun-norte",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-25",
+      "tramo": "variante-olloniego:padrun-sur:padrun-norte",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-26",
+      "tramo": "variante-olloniego:padrun-sur:padrun-norte",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-27",
+      "tramo": "variante-olloniego:padrun-sur:padrun-norte",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-28",
+      "tramo": "variante-olloniego:padrun-sur:padrun-norte",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-29",
+      "tramo": "variante-olloniego:padrun-sur:padrun-norte",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-30",
+      "tramo": "variante-olloniego:padrun-sur:padrun-norte",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-31",
+      "tramo": "variante-olloniego:padrun-sur:padrun-norte",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-01",
+      "tramo": "variante-olloniego:padrun-sur:padrun-norte",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-02",
+      "tramo": "variante-olloniego:padrun-sur:padrun-norte",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-03",
+      "tramo": "variante-olloniego:padrun-sur:padrun-norte",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-04",
+      "tramo": "variante-olloniego:padrun-sur:padrun-norte",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-05",
+      "tramo": "variante-olloniego:padrun-sur:padrun-norte",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-06",
+      "tramo": "variante-olloniego:padrun-sur:padrun-norte",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-07",
+      "tramo": "variante-olloniego:padrun-sur:padrun-norte",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-08",
+      "tramo": "variante-olloniego:padrun-sur:padrun-norte",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-09",
+      "tramo": "variante-olloniego:padrun-sur:padrun-norte",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-10",
+      "tramo": "variante-olloniego:padrun-sur:padrun-norte",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-11",
+      "tramo": "variante-olloniego:padrun-sur:padrun-norte",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-12",
+      "tramo": "variante-olloniego:padrun-sur:padrun-norte",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-13",
+      "tramo": "variante-olloniego:padrun-sur:padrun-norte",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-14",
+      "tramo": "variante-olloniego:padrun-sur:padrun-norte",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-15",
+      "tramo": "variante-olloniego:padrun-sur:padrun-norte",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-16",
+      "tramo": "variante-olloniego:padrun-sur:padrun-norte",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-17",
+      "tramo": "variante-olloniego:padrun-sur:padrun-norte",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-18",
+      "tramo": "variante-olloniego:padrun-sur:padrun-norte",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-19",
+      "tramo": "variante-olloniego:padrun-sur:padrun-norte",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-20",
+      "tramo": "variante-olloniego:padrun-sur:padrun-norte",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-21",
+      "tramo": "variante-olloniego:padrun-sur:padrun-norte",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-22",
+      "tramo": "variante-olloniego:padrun-sur:padrun-norte",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-23",
+      "tramo": "variante-olloniego:padrun-sur:padrun-norte",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-24",
+      "tramo": "variante-olloniego:padrun-sur:padrun-norte",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-19",
+      "tramo": "villallana-ujo:desvio-villallana:ujo-sur",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-20",
+      "tramo": "villallana-ujo:desvio-villallana:ujo-sur",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-21",
+      "tramo": "villallana-ujo:desvio-villallana:ujo-sur",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-22",
+      "tramo": "villallana-ujo:desvio-villallana:ujo-sur",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-23",
+      "tramo": "villallana-ujo:desvio-villallana:ujo-sur",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-24",
+      "tramo": "villallana-ujo:desvio-villallana:ujo-sur",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-25",
+      "tramo": "villallana-ujo:desvio-villallana:ujo-sur",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-26",
+      "tramo": "villallana-ujo:desvio-villallana:ujo-sur",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-27",
+      "tramo": "villallana-ujo:desvio-villallana:ujo-sur",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-28",
+      "tramo": "villallana-ujo:desvio-villallana:ujo-sur",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-29",
+      "tramo": "villallana-ujo:desvio-villallana:ujo-sur",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-30",
+      "tramo": "villallana-ujo:desvio-villallana:ujo-sur",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-31",
+      "tramo": "villallana-ujo:desvio-villallana:ujo-sur",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-01",
+      "tramo": "villallana-ujo:desvio-villallana:ujo-sur",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-02",
+      "tramo": "villallana-ujo:desvio-villallana:ujo-sur",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-03",
+      "tramo": "villallana-ujo:desvio-villallana:ujo-sur",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-04",
+      "tramo": "villallana-ujo:desvio-villallana:ujo-sur",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-05",
+      "tramo": "villallana-ujo:desvio-villallana:ujo-sur",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-06",
+      "tramo": "villallana-ujo:desvio-villallana:ujo-sur",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-07",
+      "tramo": "villallana-ujo:desvio-villallana:ujo-sur",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-08",
+      "tramo": "villallana-ujo:desvio-villallana:ujo-sur",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-09",
+      "tramo": "villallana-ujo:desvio-villallana:ujo-sur",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-10",
+      "tramo": "villallana-ujo:desvio-villallana:ujo-sur",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-11",
+      "tramo": "villallana-ujo:desvio-villallana:ujo-sur",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-12",
+      "tramo": "villallana-ujo:desvio-villallana:ujo-sur",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-13",
+      "tramo": "villallana-ujo:desvio-villallana:ujo-sur",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-14",
+      "tramo": "villallana-ujo:desvio-villallana:ujo-sur",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-15",
+      "tramo": "villallana-ujo:desvio-villallana:ujo-sur",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-16",
+      "tramo": "villallana-ujo:desvio-villallana:ujo-sur",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-17",
+      "tramo": "villallana-ujo:desvio-villallana:ujo-sur",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-18",
+      "tramo": "villallana-ujo:desvio-villallana:ujo-sur",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-19",
+      "tramo": "villallana-ujo:desvio-villallana:ujo-sur",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-20",
+      "tramo": "villallana-ujo:desvio-villallana:ujo-sur",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-21",
+      "tramo": "villallana-ujo:desvio-villallana:ujo-sur",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-22",
+      "tramo": "villallana-ujo:desvio-villallana:ujo-sur",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-23",
+      "tramo": "villallana-ujo:desvio-villallana:ujo-sur",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-24",
+      "tramo": "villallana-ujo:desvio-villallana:ujo-sur",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-19",
+      "tramo": "enlace-cambiador-vilecha:aguja-cambiador-vilecha:cambiador-vilecha",
+      "pasos": 8
+    },
+    {
+      "fecha": "2026-12-19",
+      "tramo": "enlace-cambiador-vilecha:cambiador-vilecha:aguja-iberica-vilecha",
+      "pasos": 8
+    },
+    {
+      "fecha": "2026-12-20",
+      "tramo": "enlace-cambiador-vilecha:aguja-cambiador-vilecha:cambiador-vilecha",
+      "pasos": 10
+    },
+    {
+      "fecha": "2026-12-20",
+      "tramo": "enlace-cambiador-vilecha:cambiador-vilecha:aguja-iberica-vilecha",
+      "pasos": 10
+    },
+    {
+      "fecha": "2026-12-21",
+      "tramo": "enlace-cambiador-vilecha:aguja-cambiador-vilecha:cambiador-vilecha",
+      "pasos": 12
+    },
+    {
+      "fecha": "2026-12-21",
+      "tramo": "enlace-cambiador-vilecha:cambiador-vilecha:aguja-iberica-vilecha",
+      "pasos": 12
+    },
+    {
+      "fecha": "2026-12-22",
+      "tramo": "enlace-cambiador-vilecha:aguja-cambiador-vilecha:cambiador-vilecha",
+      "pasos": 12
+    },
+    {
+      "fecha": "2026-12-22",
+      "tramo": "enlace-cambiador-vilecha:cambiador-vilecha:aguja-iberica-vilecha",
+      "pasos": 12
+    },
+    {
+      "fecha": "2026-12-23",
+      "tramo": "enlace-cambiador-vilecha:aguja-cambiador-vilecha:cambiador-vilecha",
+      "pasos": 12
+    },
+    {
+      "fecha": "2026-12-23",
+      "tramo": "enlace-cambiador-vilecha:cambiador-vilecha:aguja-iberica-vilecha",
+      "pasos": 12
+    },
+    {
+      "fecha": "2026-12-24",
+      "tramo": "enlace-cambiador-vilecha:aguja-cambiador-vilecha:cambiador-vilecha",
+      "pasos": 9
+    },
+    {
+      "fecha": "2026-12-24",
+      "tramo": "enlace-cambiador-vilecha:cambiador-vilecha:aguja-iberica-vilecha",
+      "pasos": 9
+    },
+    {
+      "fecha": "2026-12-25",
+      "tramo": "enlace-cambiador-vilecha:aguja-cambiador-vilecha:cambiador-vilecha",
+      "pasos": 9
+    },
+    {
+      "fecha": "2026-12-25",
+      "tramo": "enlace-cambiador-vilecha:cambiador-vilecha:aguja-iberica-vilecha",
+      "pasos": 9
+    },
+    {
+      "fecha": "2026-12-26",
+      "tramo": "enlace-cambiador-vilecha:aguja-cambiador-vilecha:cambiador-vilecha",
+      "pasos": 8
+    },
+    {
+      "fecha": "2026-12-26",
+      "tramo": "enlace-cambiador-vilecha:cambiador-vilecha:aguja-iberica-vilecha",
+      "pasos": 8
+    },
+    {
+      "fecha": "2026-12-27",
+      "tramo": "enlace-cambiador-vilecha:aguja-cambiador-vilecha:cambiador-vilecha",
+      "pasos": 11
+    },
+    {
+      "fecha": "2026-12-27",
+      "tramo": "enlace-cambiador-vilecha:cambiador-vilecha:aguja-iberica-vilecha",
+      "pasos": 11
+    },
+    {
+      "fecha": "2026-12-28",
+      "tramo": "enlace-cambiador-vilecha:aguja-cambiador-vilecha:cambiador-vilecha",
+      "pasos": 12
+    },
+    {
+      "fecha": "2026-12-28",
+      "tramo": "enlace-cambiador-vilecha:cambiador-vilecha:aguja-iberica-vilecha",
+      "pasos": 12
+    },
+    {
+      "fecha": "2026-12-29",
+      "tramo": "enlace-cambiador-vilecha:aguja-cambiador-vilecha:cambiador-vilecha",
+      "pasos": 12
+    },
+    {
+      "fecha": "2026-12-29",
+      "tramo": "enlace-cambiador-vilecha:cambiador-vilecha:aguja-iberica-vilecha",
+      "pasos": 12
+    },
+    {
+      "fecha": "2026-12-30",
+      "tramo": "enlace-cambiador-vilecha:aguja-cambiador-vilecha:cambiador-vilecha",
+      "pasos": 12
+    },
+    {
+      "fecha": "2026-12-30",
+      "tramo": "enlace-cambiador-vilecha:cambiador-vilecha:aguja-iberica-vilecha",
+      "pasos": 12
+    },
+    {
+      "fecha": "2026-12-31",
+      "tramo": "enlace-cambiador-vilecha:aguja-cambiador-vilecha:cambiador-vilecha",
+      "pasos": 9
+    },
+    {
+      "fecha": "2026-12-31",
+      "tramo": "enlace-cambiador-vilecha:cambiador-vilecha:aguja-iberica-vilecha",
+      "pasos": 9
+    },
+    {
+      "fecha": "2027-01-01",
+      "tramo": "enlace-cambiador-vilecha:aguja-cambiador-vilecha:cambiador-vilecha",
+      "pasos": 9
+    },
+    {
+      "fecha": "2027-01-01",
+      "tramo": "enlace-cambiador-vilecha:cambiador-vilecha:aguja-iberica-vilecha",
+      "pasos": 9
+    },
+    {
+      "fecha": "2027-01-02",
+      "tramo": "enlace-cambiador-vilecha:aguja-cambiador-vilecha:cambiador-vilecha",
+      "pasos": 8
+    },
+    {
+      "fecha": "2027-01-02",
+      "tramo": "enlace-cambiador-vilecha:cambiador-vilecha:aguja-iberica-vilecha",
+      "pasos": 8
+    },
+    {
+      "fecha": "2027-01-03",
+      "tramo": "enlace-cambiador-vilecha:aguja-cambiador-vilecha:cambiador-vilecha",
+      "pasos": 11
+    },
+    {
+      "fecha": "2027-01-03",
+      "tramo": "enlace-cambiador-vilecha:cambiador-vilecha:aguja-iberica-vilecha",
+      "pasos": 11
+    },
+    {
+      "fecha": "2027-01-04",
+      "tramo": "enlace-cambiador-vilecha:aguja-cambiador-vilecha:cambiador-vilecha",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-04",
+      "tramo": "enlace-cambiador-vilecha:cambiador-vilecha:aguja-iberica-vilecha",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-05",
+      "tramo": "enlace-cambiador-vilecha:aguja-cambiador-vilecha:cambiador-vilecha",
+      "pasos": 11
+    },
+    {
+      "fecha": "2027-01-05",
+      "tramo": "enlace-cambiador-vilecha:cambiador-vilecha:aguja-iberica-vilecha",
+      "pasos": 11
+    },
+    {
+      "fecha": "2027-01-06",
+      "tramo": "enlace-cambiador-vilecha:aguja-cambiador-vilecha:cambiador-vilecha",
+      "pasos": 9
+    },
+    {
+      "fecha": "2027-01-06",
+      "tramo": "enlace-cambiador-vilecha:cambiador-vilecha:aguja-iberica-vilecha",
+      "pasos": 9
+    },
+    {
+      "fecha": "2027-01-07",
+      "tramo": "enlace-cambiador-vilecha:aguja-cambiador-vilecha:cambiador-vilecha",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-07",
+      "tramo": "enlace-cambiador-vilecha:cambiador-vilecha:aguja-iberica-vilecha",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-08",
+      "tramo": "enlace-cambiador-vilecha:aguja-cambiador-vilecha:cambiador-vilecha",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-08",
+      "tramo": "enlace-cambiador-vilecha:cambiador-vilecha:aguja-iberica-vilecha",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-09",
+      "tramo": "enlace-cambiador-vilecha:aguja-cambiador-vilecha:cambiador-vilecha",
+      "pasos": 8
+    },
+    {
+      "fecha": "2027-01-09",
+      "tramo": "enlace-cambiador-vilecha:cambiador-vilecha:aguja-iberica-vilecha",
+      "pasos": 8
+    },
+    {
+      "fecha": "2027-01-10",
+      "tramo": "enlace-cambiador-vilecha:aguja-cambiador-vilecha:cambiador-vilecha",
+      "pasos": 10
+    },
+    {
+      "fecha": "2027-01-10",
+      "tramo": "enlace-cambiador-vilecha:cambiador-vilecha:aguja-iberica-vilecha",
+      "pasos": 10
+    },
+    {
+      "fecha": "2027-01-11",
+      "tramo": "enlace-cambiador-vilecha:aguja-cambiador-vilecha:cambiador-vilecha",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-11",
+      "tramo": "enlace-cambiador-vilecha:cambiador-vilecha:aguja-iberica-vilecha",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-12",
+      "tramo": "enlace-cambiador-vilecha:aguja-cambiador-vilecha:cambiador-vilecha",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-12",
+      "tramo": "enlace-cambiador-vilecha:cambiador-vilecha:aguja-iberica-vilecha",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-13",
+      "tramo": "enlace-cambiador-vilecha:aguja-cambiador-vilecha:cambiador-vilecha",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-13",
+      "tramo": "enlace-cambiador-vilecha:cambiador-vilecha:aguja-iberica-vilecha",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-14",
+      "tramo": "enlace-cambiador-vilecha:aguja-cambiador-vilecha:cambiador-vilecha",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-14",
+      "tramo": "enlace-cambiador-vilecha:cambiador-vilecha:aguja-iberica-vilecha",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-15",
+      "tramo": "enlace-cambiador-vilecha:aguja-cambiador-vilecha:cambiador-vilecha",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-15",
+      "tramo": "enlace-cambiador-vilecha:cambiador-vilecha:aguja-iberica-vilecha",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-16",
+      "tramo": "enlace-cambiador-vilecha:aguja-cambiador-vilecha:cambiador-vilecha",
+      "pasos": 8
+    },
+    {
+      "fecha": "2027-01-16",
+      "tramo": "enlace-cambiador-vilecha:cambiador-vilecha:aguja-iberica-vilecha",
+      "pasos": 8
+    },
+    {
+      "fecha": "2027-01-17",
+      "tramo": "enlace-cambiador-vilecha:aguja-cambiador-vilecha:cambiador-vilecha",
+      "pasos": 10
+    },
+    {
+      "fecha": "2027-01-17",
+      "tramo": "enlace-cambiador-vilecha:cambiador-vilecha:aguja-iberica-vilecha",
+      "pasos": 10
+    },
+    {
+      "fecha": "2027-01-18",
+      "tramo": "enlace-cambiador-vilecha:aguja-cambiador-vilecha:cambiador-vilecha",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-18",
+      "tramo": "enlace-cambiador-vilecha:cambiador-vilecha:aguja-iberica-vilecha",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-19",
+      "tramo": "enlace-cambiador-vilecha:aguja-cambiador-vilecha:cambiador-vilecha",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-19",
+      "tramo": "enlace-cambiador-vilecha:cambiador-vilecha:aguja-iberica-vilecha",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-20",
+      "tramo": "enlace-cambiador-vilecha:aguja-cambiador-vilecha:cambiador-vilecha",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-20",
+      "tramo": "enlace-cambiador-vilecha:cambiador-vilecha:aguja-iberica-vilecha",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-21",
+      "tramo": "enlace-cambiador-vilecha:aguja-cambiador-vilecha:cambiador-vilecha",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-21",
+      "tramo": "enlace-cambiador-vilecha:cambiador-vilecha:aguja-iberica-vilecha",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-22",
+      "tramo": "enlace-cambiador-vilecha:aguja-cambiador-vilecha:cambiador-vilecha",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-22",
+      "tramo": "enlace-cambiador-vilecha:cambiador-vilecha:aguja-iberica-vilecha",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-23",
+      "tramo": "enlace-cambiador-vilecha:aguja-cambiador-vilecha:cambiador-vilecha",
+      "pasos": 8
+    },
+    {
+      "fecha": "2027-01-23",
+      "tramo": "enlace-cambiador-vilecha:cambiador-vilecha:aguja-iberica-vilecha",
+      "pasos": 8
+    },
+    {
+      "fecha": "2027-01-24",
+      "tramo": "enlace-cambiador-vilecha:aguja-cambiador-vilecha:cambiador-vilecha",
+      "pasos": 10
+    },
+    {
+      "fecha": "2027-01-24",
+      "tramo": "enlace-cambiador-vilecha:cambiador-vilecha:aguja-iberica-vilecha",
+      "pasos": 10
+    }
+  ],
+  "cierres": [
+    {
+      "date": "2026-12-19",
+      "segment_id": "leon-oviedo-gijon:padrun-norte:llamaquique",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [
+        "renfe/04071",
+        "renfe/04110",
+        "renfe/04121",
+        "renfe/04140",
+        "renfe/04151",
+        "renfe/04181",
+        "renfe/04190",
+        "renfe/04280",
+        "renfe/12100",
+        "renfe/12101"
+      ],
+      "otros_dias": 0
+    },
+    {
+      "date": "2026-12-20",
+      "segment_id": "leon-oviedo-gijon:calzada-de-asturias:gijon-sanz-crespo",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [
+        "renfe/04080",
+        "renfe/04110",
+        "renfe/04121",
+        "renfe/04140",
+        "renfe/04151",
+        "renfe/04161",
+        "renfe/04181",
+        "renfe/04190",
+        "renfe/12101",
+        "renfe/12102"
+      ],
+      "otros_dias": 0
+    },
+    {
+      "date": "2026-12-21",
+      "segment_id": "leon-oviedo-gijon:llamaquique:oviedo",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [
+        "renfe/04060",
+        "renfe/04080",
+        "renfe/04091",
+        "renfe/04110",
+        "renfe/04121",
+        "renfe/04140",
+        "renfe/04151",
+        "renfe/04161",
+        "renfe/04170",
+        "renfe/04181",
+        "renfe/04190",
+        "renfe/04261",
+        "renfe/12100",
+        "renfe/12101"
+      ],
+      "otros_dias": 0
+    },
+    {
+      "date": "2026-12-24",
+      "segment_id": "leon-oviedo-gijon:padrun-norte:llamaquique",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [
+        "renfe/04060",
+        "renfe/04080",
+        "renfe/04091",
+        "renfe/04110",
+        "renfe/04121",
+        "renfe/04140",
+        "renfe/04151",
+        "renfe/04161",
+        "renfe/04261",
+        "renfe/12100",
+        "renfe/12101"
+      ],
+      "otros_dias": 0
+    },
+    {
+      "date": "2026-12-25",
+      "segment_id": "leon-oviedo-gijon:calzada-de-asturias:gijon-sanz-crespo",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [
+        "renfe/04110",
+        "renfe/04140",
+        "renfe/04151",
+        "renfe/04161",
+        "renfe/04181",
+        "renfe/04190",
+        "renfe/04280",
+        "renfe/12100",
+        "renfe/12101"
+      ],
+      "otros_dias": 0
+    },
+    {
+      "date": "2026-12-31",
+      "segment_id": "leon-oviedo-gijon:llamaquique:oviedo",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [
+        "renfe/04060",
+        "renfe/04080",
+        "renfe/04091",
+        "renfe/04110",
+        "renfe/04121",
+        "renfe/04140",
+        "renfe/04151",
+        "renfe/04161",
+        "renfe/04261",
+        "renfe/12100",
+        "renfe/12101"
+      ],
+      "otros_dias": 0
+    },
+    {
+      "date": "2027-01-01",
+      "segment_id": "leon-oviedo-gijon:padrun-norte:llamaquique",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [
+        "renfe/04110",
+        "renfe/04140",
+        "renfe/04151",
+        "renfe/04161",
+        "renfe/04170",
+        "renfe/04181",
+        "renfe/04190",
+        "renfe/04221",
+        "renfe/04280",
+        "renfe/12100",
+        "renfe/12101"
+      ],
+      "otros_dias": 0
+    },
+    {
+      "date": "2027-01-06",
+      "segment_id": "leon-oviedo-gijon:calzada-de-asturias:gijon-sanz-crespo",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [
+        "renfe/04110",
+        "renfe/04121",
+        "renfe/04140",
+        "renfe/04151",
+        "renfe/04161",
+        "renfe/04181",
+        "renfe/04190",
+        "renfe/04280",
+        "renfe/12100",
+        "renfe/12101"
+      ],
+      "otros_dias": 0
+    },
+    {
+      "date": "2027-01-24",
+      "segment_id": "leon-oviedo-gijon:llamaquique:oviedo",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [
+        "renfe/04080",
+        "renfe/04091",
+        "renfe/04110",
+        "renfe/04121",
+        "renfe/04140",
+        "renfe/04151",
+        "renfe/04161",
+        "renfe/04170",
+        "renfe/04181",
+        "renfe/04190",
+        "renfe/12101",
+        "renfe/12102"
+      ],
+      "otros_dias": 0
+    }
+  ],
+  "ejemplos": [
+    {
+      "fecha": "2026-12-19",
+      "numero": "12100",
+      "permisos": 0
+    },
+    {
+      "fecha": "2026-12-19",
+      "numero": "12101",
+      "permisos": 0
+    },
+    {
+      "fecha": "2026-12-20",
+      "numero": "12101",
+      "permisos": 0
+    },
+    {
+      "fecha": "2026-12-20",
+      "numero": "12102",
+      "permisos": 1
+    },
+    {
+      "fecha": "2026-12-21",
+      "numero": "12100",
+      "permisos": 0
+    },
+    {
+      "fecha": "2026-12-21",
+      "numero": "12101",
+      "permisos": 0
+    },
+    {
+      "fecha": "2026-12-22",
+      "numero": "12100",
+      "permisos": 0
+    },
+    {
+      "fecha": "2026-12-22",
+      "numero": "12101",
+      "permisos": 0
+    },
+    {
+      "fecha": "2026-12-23",
+      "numero": "12100",
+      "permisos": 0
+    },
+    {
+      "fecha": "2026-12-23",
+      "numero": "12101",
+      "permisos": 0
+    },
+    {
+      "fecha": "2026-12-24",
+      "numero": "12100",
+      "permisos": 0
+    },
+    {
+      "fecha": "2026-12-24",
+      "numero": "12101",
+      "permisos": 0
+    },
+    {
+      "fecha": "2026-12-25",
+      "numero": "12100",
+      "permisos": 0
+    },
+    {
+      "fecha": "2026-12-25",
+      "numero": "12101",
+      "permisos": 0
+    },
+    {
+      "fecha": "2026-12-26",
+      "numero": "12100",
+      "permisos": 0
+    },
+    {
+      "fecha": "2026-12-26",
+      "numero": "12101",
+      "permisos": 0
+    },
+    {
+      "fecha": "2026-12-27",
+      "numero": "12101",
+      "permisos": 0
+    },
+    {
+      "fecha": "2026-12-27",
+      "numero": "12102",
+      "permisos": 1
+    },
+    {
+      "fecha": "2026-12-28",
+      "numero": "12100",
+      "permisos": 0
+    },
+    {
+      "fecha": "2026-12-28",
+      "numero": "12101",
+      "permisos": 0
+    },
+    {
+      "fecha": "2026-12-29",
+      "numero": "12100",
+      "permisos": 0
+    },
+    {
+      "fecha": "2026-12-29",
+      "numero": "12101",
+      "permisos": 0
+    },
+    {
+      "fecha": "2026-12-30",
+      "numero": "12100",
+      "permisos": 0
+    },
+    {
+      "fecha": "2026-12-30",
+      "numero": "12101",
+      "permisos": 0
+    },
+    {
+      "fecha": "2026-12-31",
+      "numero": "12100",
+      "permisos": 0
+    },
+    {
+      "fecha": "2026-12-31",
+      "numero": "12101",
+      "permisos": 0
+    },
+    {
+      "fecha": "2027-01-01",
+      "numero": "12100",
+      "permisos": 0
+    },
+    {
+      "fecha": "2027-01-01",
+      "numero": "12101",
+      "permisos": 0
+    },
+    {
+      "fecha": "2027-01-02",
+      "numero": "12100",
+      "permisos": 0
+    },
+    {
+      "fecha": "2027-01-02",
+      "numero": "12101",
+      "permisos": 0
+    },
+    {
+      "fecha": "2027-01-03",
+      "numero": "12101",
+      "permisos": 0
+    },
+    {
+      "fecha": "2027-01-03",
+      "numero": "12102",
+      "permisos": 1
+    },
+    {
+      "fecha": "2027-01-04",
+      "numero": "12100",
+      "permisos": 0
+    },
+    {
+      "fecha": "2027-01-04",
+      "numero": "12101",
+      "permisos": 0
+    },
+    {
+      "fecha": "2027-01-05",
+      "numero": "12100",
+      "permisos": 0
+    },
+    {
+      "fecha": "2027-01-05",
+      "numero": "12101",
+      "permisos": 0
+    },
+    {
+      "fecha": "2027-01-06",
+      "numero": "12100",
+      "permisos": 0
+    },
+    {
+      "fecha": "2027-01-06",
+      "numero": "12101",
+      "permisos": 0
+    },
+    {
+      "fecha": "2027-01-07",
+      "numero": "12100",
+      "permisos": 0
+    },
+    {
+      "fecha": "2027-01-07",
+      "numero": "12101",
+      "permisos": 0
+    },
+    {
+      "fecha": "2027-01-08",
+      "numero": "12100",
+      "permisos": 0
+    },
+    {
+      "fecha": "2027-01-08",
+      "numero": "12101",
+      "permisos": 0
+    },
+    {
+      "fecha": "2027-01-09",
+      "numero": "12100",
+      "permisos": 0
+    },
+    {
+      "fecha": "2027-01-09",
+      "numero": "12101",
+      "permisos": 0
+    },
+    {
+      "fecha": "2027-01-10",
+      "numero": "12101",
+      "permisos": 0
+    },
+    {
+      "fecha": "2027-01-10",
+      "numero": "12102",
+      "permisos": 1
+    },
+    {
+      "fecha": "2027-01-11",
+      "numero": "12100",
+      "permisos": 0
+    },
+    {
+      "fecha": "2027-01-11",
+      "numero": "12101",
+      "permisos": 0
+    },
+    {
+      "fecha": "2027-01-12",
+      "numero": "12100",
+      "permisos": 0
+    },
+    {
+      "fecha": "2027-01-12",
+      "numero": "12101",
+      "permisos": 0
+    },
+    {
+      "fecha": "2027-01-13",
+      "numero": "12100",
+      "permisos": 0
+    },
+    {
+      "fecha": "2027-01-13",
+      "numero": "12101",
+      "permisos": 0
+    },
+    {
+      "fecha": "2027-01-14",
+      "numero": "12100",
+      "permisos": 0
+    },
+    {
+      "fecha": "2027-01-14",
+      "numero": "12101",
+      "permisos": 0
+    },
+    {
+      "fecha": "2027-01-15",
+      "numero": "12100",
+      "permisos": 0
+    },
+    {
+      "fecha": "2027-01-15",
+      "numero": "12101",
+      "permisos": 0
+    },
+    {
+      "fecha": "2027-01-16",
+      "numero": "12100",
+      "permisos": 0
+    },
+    {
+      "fecha": "2027-01-16",
+      "numero": "12101",
+      "permisos": 0
+    },
+    {
+      "fecha": "2027-01-17",
+      "numero": "12101",
+      "permisos": 0
+    },
+    {
+      "fecha": "2027-01-17",
+      "numero": "12102",
+      "permisos": 1
+    },
+    {
+      "fecha": "2027-01-18",
+      "numero": "12100",
+      "permisos": 0
+    },
+    {
+      "fecha": "2027-01-18",
+      "numero": "12101",
+      "permisos": 0
+    },
+    {
+      "fecha": "2027-01-19",
+      "numero": "12100",
+      "permisos": 0
+    },
+    {
+      "fecha": "2027-01-19",
+      "numero": "12101",
+      "permisos": 0
+    },
+    {
+      "fecha": "2027-01-20",
+      "numero": "12100",
+      "permisos": 0
+    },
+    {
+      "fecha": "2027-01-20",
+      "numero": "12101",
+      "permisos": 0
+    },
+    {
+      "fecha": "2027-01-21",
+      "numero": "12100",
+      "permisos": 0
+    },
+    {
+      "fecha": "2027-01-21",
+      "numero": "12101",
+      "permisos": 0
+    },
+    {
+      "fecha": "2027-01-22",
+      "numero": "12100",
+      "permisos": 0
+    },
+    {
+      "fecha": "2027-01-22",
+      "numero": "12101",
+      "permisos": 0
+    },
+    {
+      "fecha": "2027-01-23",
+      "numero": "12100",
+      "permisos": 0
+    },
+    {
+      "fecha": "2027-01-23",
+      "numero": "12101",
+      "permisos": 0
+    },
+    {
+      "fecha": "2027-01-24",
+      "numero": "12101",
+      "permisos": 0
+    },
+    {
+      "fecha": "2027-01-24",
+      "numero": "12102",
+      "permisos": 1
+    }
+  ],
+  "finales": {
+    "2026-12-19": [
+      "1210012026-12-18",
+      "1210122026-12-18"
+    ],
+    "2026-12-20": [
+      "1210122026-12-18",
+      "1210212026-12-18"
+    ],
+    "2026-12-21": [
+      "1210012026-12-21",
+      "1210112026-12-21"
+    ],
+    "2026-12-22": [
+      "1210012026-12-21",
+      "1210112026-12-21"
+    ],
+    "2026-12-23": [
+      "1210012026-12-21",
+      "1210112026-12-21"
+    ],
+    "2026-12-24": [
+      "1210022026-12-24",
+      "1210112026-12-21"
+    ],
+    "2026-12-25": [
+      "1210012026-12-21",
+      "1210132026-12-25"
+    ],
+    "2026-12-26": [
+      "1210012026-12-21",
+      "1210122026-12-18"
+    ],
+    "2026-12-27": [
+      "1210122026-12-18",
+      "1210212026-12-18"
+    ],
+    "2026-12-28": [
+      "1210012026-12-21",
+      "1210112026-12-21"
+    ],
+    "2026-12-29": [
+      "1210012026-12-21",
+      "1210112026-12-21"
+    ],
+    "2026-12-30": [
+      "1210012026-12-21",
+      "1210112026-12-21"
+    ],
+    "2026-12-31": [
+      "1210022026-12-24",
+      "1210112026-12-21"
+    ],
+    "2027-01-01": [
+      "1210012027-01-01",
+      "1210132027-01-01"
+    ],
+    "2027-01-02": [
+      "1210012027-01-01",
+      "1210122027-01-01"
+    ],
+    "2027-01-03": [
+      "1210122027-01-01",
+      "1210212027-01-01"
+    ],
+    "2027-01-04": [
+      "1210012027-01-04",
+      "1210112027-01-04"
+    ],
+    "2027-01-05": [
+      "1210012027-01-04",
+      "1210112027-01-04"
+    ],
+    "2027-01-06": [
+      "1210012027-01-04",
+      "1210122027-01-04"
+    ],
+    "2027-01-07": [
+      "1210012027-01-04",
+      "1210112027-01-04"
+    ],
+    "2027-01-08": [
+      "1210012027-01-04",
+      "1210112027-01-04"
+    ],
+    "2027-01-09": [
+      "1210012027-01-04",
+      "1210122027-01-04"
+    ],
+    "2027-01-10": [
+      "1210122027-01-04",
+      "1210212027-01-01"
+    ],
+    "2027-01-11": [
+      "1210012027-01-04",
+      "1210112027-01-11"
+    ],
+    "2027-01-12": [
+      "1210012027-01-04",
+      "1210112027-01-11"
+    ],
+    "2027-01-13": [
+      "1210012027-01-04",
+      "1210112027-01-11"
+    ],
+    "2027-01-14": [
+      "1210012027-01-04",
+      "1210112027-01-11"
+    ],
+    "2027-01-15": [
+      "1210012027-01-04",
+      "1210112027-01-11"
+    ],
+    "2027-01-16": [
+      "1210012027-01-04",
+      "1210122027-01-11"
+    ],
+    "2027-01-17": [
+      "1210122027-01-11",
+      "1210212027-01-01"
+    ],
+    "2027-01-18": [
+      "1210012027-01-04",
+      "1210112027-01-11"
+    ],
+    "2027-01-19": [
+      "1210012027-01-04",
+      "1210112027-01-11"
+    ],
+    "2027-01-20": [
+      "1210012027-01-04",
+      "1210112027-01-11"
+    ],
+    "2027-01-21": [
+      "1210012027-01-04",
+      "1210112027-01-11"
+    ],
+    "2027-01-22": [
+      "1210012027-01-04",
+      "1210112027-01-11"
+    ],
+    "2027-01-23": [
+      "1210012027-01-04",
+      "1210122027-01-11"
+    ],
+    "2027-01-24": [
+      "1210122027-01-11",
+      "1210212027-01-01"
+    ]
+  }
+}

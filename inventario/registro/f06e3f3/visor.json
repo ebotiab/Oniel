@@ -1,0 +1,194 @@
+{
+  "commit": "f06e3f33ff4d3c30c38287447df7603782ae9ee3",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-20T14:29:51+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-20T13:30:16.535Z",
+    "fin": "2026-12-20T13:33:17.577Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 3927,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/leon-oviedo-gijon:padrun-norte:llamaquique",
+        "identificador": "detalle-tramo",
+        "t": 5714,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/leon-oviedo-gijon:llamaquique:oviedo",
+        "identificador": "detalle-tramo",
+        "t": 7067,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/leon-oviedo-gijon:calzada-de-asturias:gijon-sanz-crespo",
+        "identificador": "detalle-tramo",
+        "t": 4450,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/villabona-aviles:villabona-de-asturias:salida-villabona",
+        "identificador": "detalle-tramo",
+        "t": 6137,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/leon-oviedo-gijon:calzada-de-asturias:gijon-sanz-crespo/cierre/2026-12-21/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 7711,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/leon-oviedo-gijon",
+        "identificador": "esquema",
+        "t": 7343,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/nodo/llamaquique",
+        "identificador": "detalle-nodo",
+        "t": 17274,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/nodo/calzada-de-asturias",
+        "identificador": "detalle-nodo",
+        "t": 4188,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/llamaquique/oviedo",
+        "identificador": "comparador",
+        "t": 6556,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/calzada-de-asturias/gijon-sanz-crespo",
+        "identificador": "comparador",
+        "t": 4121,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-21",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 11,
+      "tiles.openfreemap.org net::ERR_ABORTED": 3
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 100
+  },
+  "movil": {
+    "inicio": "2026-12-20T13:33:17.837Z",
+    "fin": "2026-12-20T13:35:25.645Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1155,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/leon-oviedo-gijon:padrun-norte:llamaquique",
+        "identificador": "detalle-tramo",
+        "t": 5312,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/leon-oviedo-gijon:llamaquique:oviedo",
+        "identificador": "detalle-tramo",
+        "t": 4475,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/leon-oviedo-gijon:calzada-de-asturias:gijon-sanz-crespo",
+        "identificador": "detalle-tramo",
+        "t": 6759,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/villabona-aviles:villabona-de-asturias:salida-villabona",
+        "identificador": "detalle-tramo",
+        "t": 4417,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/leon-oviedo-gijon:calzada-de-asturias:gijon-sanz-crespo/cierre/2026-12-21/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 5539,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/leon-oviedo-gijon",
+        "identificador": "esquema",
+        "t": 3703,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/nodo/llamaquique",
+        "identificador": "detalle-nodo",
+        "t": 4266,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/nodo/calzada-de-asturias",
+        "identificador": "detalle-nodo",
+        "t": 3907,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/llamaquique/oviedo",
+        "identificador": "comparador",
+        "t": 5000,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/calzada-de-asturias/gijon-sanz-crespo",
+        "identificador": "comparador",
+        "t": 3907,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-21",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 3
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 98
+  }
+}

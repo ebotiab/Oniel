@@ -1,0 +1,32 @@
+{
+  "commit": "f06e3f33ff4d3c30c38287447df7603782ae9ee3",
+  "prueba": "En el visor publicado se tomaron tres muestras seguidas tras abrir el esquema de la línea de León a Gijón. Se comprueba el trazado por Oviedo y la llegada al final de la línea. En cada una se comprobaron al menos 950 píxeles de la tinta oscura de la vía, distribuidos en al menos 12 franjas horizontales y 5 verticales del lienzo. Los tiempos incluyen la carga del mapa base y la captura de la pantalla en la máquina de prueba.",
+  "equipos": [
+    {
+      "vista": "movil",
+      "ruta": "/linea/leon-oviedo-gijon",
+      "comprobado": "2026-12-20T13:31:47.731Z",
+      "ancho": 413,
+      "alto": 839,
+      "muestras_ms": [
+        36995,
+        37829,
+        38496
+      ],
+      "errores": 0
+    },
+    {
+      "vista": "escritorio",
+      "ruta": "/linea/leon-oviedo-gijon",
+      "comprobado": "2026-12-20T13:32:38.213Z",
+      "ancho": 1440,
+      "alto": 900,
+      "muestras_ms": [
+        45784,
+        47654,
+        48719
+      ],
+      "errores": 0
+    }
+  ]
+}
