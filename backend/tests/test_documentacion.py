@@ -39,7 +39,7 @@ _HASTA_29 = [
     "dieciocho",
     "diecinueve",
     "veinte",
-    "veintiuno",
+    "veintiún",
     "veintidós",
     "veintitrés",
     "veinticuatro",
@@ -73,8 +73,11 @@ def en_palabras(n: int, *, femenino: bool = False) -> str:
     else:
         decenas, unidades = divmod(n, 10)
         palabra = _DECENAS[decenas] + (f" y {_HASTA_29[unidades]}" if unidades else "")
-    if femenino and n % 10 == 1 and n != 11:
-        palabra = palabra.removesuffix("uno").removesuffix("ún") + "una"
+    if n % 10 == 1 and n != 11:
+        if femenino:
+            palabra = palabra.removesuffix("uno").removesuffix("ún") + "una"
+        elif palabra.endswith("uno"):
+            palabra = palabra.removesuffix("o")
     return palabra
 
 
@@ -101,7 +104,11 @@ def _plural(n: int, singular: str, plural: str) -> str:
 
 
 def test_en_palabras() -> None:
+    assert en_palabras(1) == "un"
     assert en_palabras(2) == "dos"
+    assert en_palabras(21) == "veintiún"
+    assert en_palabras(31) == "treinta y un"
+    assert en_palabras(131) == "ciento treinta y un"
     assert en_palabras(1, femenino=True) == "una"
     assert en_palabras(21, femenino=True) == "veintiuna"
     assert en_palabras(38) == "treinta y ocho"
@@ -124,7 +131,7 @@ def test_claude_md_dice_cuantas_lineas_baipases_y_enlaces_hay() -> None:
     esperado = (
         en_palabras(lineas, femenino=True),
         en_palabras(baipases),
-        "un" if enlaces == 1 else en_palabras(enlaces),
+        en_palabras(enlaces),
     )
     assert encontrado.groups() == esperado, (
         f"CLAUDE.md dice {encontrado.groups()} y las especificaciones de backend/data/curated son {esperado}"

@@ -1,5 +1,9 @@
 import { expect, test } from '@playwright/test'
 
+import { compararRecorridos } from '../src/app/recorridos.ts'
+import { composeNetwork } from '../src/data/network.ts'
+import type { NetworkIndexOut } from '../src/data/types.ts'
+import { buildGraph } from '../src/routing/graph.ts'
 import { abrirZona } from './navegar.ts'
 
 /** El campo del buscador: en escritorio está a la vista; en el móvil lo despliega la lupa. */
@@ -128,12 +132,32 @@ test('la API y el visor cuentan los mismos servicios y sitúan la convencional e
   expect(desvio.ok()).toBe(true)
   const resultado = await desvio.json() as { routes: { segment_ids: string[] }[] }
   for (const r of resultado.routes) expect(r.segment_ids).not.toContain(tramo)
+  const index = await request.get('/data/index.json')
+  expect(index.ok()).toBe(true)
+  const red = composeNetwork(await index.json() as NetworkIndexOut, {})
+  const grafo = buildGraph(red)
   for (const { madrid, destino, km, minutos, av } of levante) {
     for (const [from, to] of [[madrid, destino], [destino, madrid]] as const) {
       const resp = await request.get('/api/routes', { params: { from, to } })
       expect(resp.ok()).toBe(true)
-      const { routes } = await resp.json() as { routes: { node_ids: string[]; reverse_node_ids: string[]; length_km: number; time_min: number }[] }
-      const visibles = routes.slice(0, 3)
+      const { routes } = await resp.json() as { routes: { node_ids: string[]; segment_ids: string[]; reverse_node_ids: string[]; length_km: number; time_min: number }[] }
+      // La API ordena por distancia. El visor da prioridad a los caminos distintos antes de repetir
+      // el mismo recorrido por el otro túnel de Madrid. Comprobar los tres que muestra realmente.
+      const { recorridos } = compararRecorridos(grafo, red, from, to, new Map())
+      const visibles = recorridos.slice(0, 3).map(({ route }) => {
+        const paso = routes.find(r => r.segment_ids.join('|') === route.segment_ids.join('|'))
+        expect(paso).toMatchObject({ length_km: route.length_km, time_min: route.time_min, node_ids: route.node_ids })
+        return paso!
+      })
+      if (madrid === 'madrid-chamartin' && destino === 'alicante-terminal') {
+        expect(routes.slice(0, 5).map(r => r.length_km)).toEqual([450.2, 451.3, 461.4, 462.5, 486.6])
+        expect(visibles.map(r => r.length_km)).toEqual([450.2, 461.4, 486.6])
+      } else if (madrid === 'madrid-chamartin') {
+        expect(routes.slice(0, 4).map(r => r.length_km)).toEqual([404.1, 491.6, 492.7, 528])
+        expect(visibles.map(r => r.length_km)).toEqual([404.1, 491.6, 528])
+      } else {
+        expect(visibles.map(r => r.length_km)).toEqual(routes.slice(0, 3).map(r => r.length_km))
+      }
       const convencional = visibles.find((r) => r.length_km === km)
       expect(convencional?.node_ids).toEqual(expect.arrayContaining(['alcazar-de-san-juan', 'albacete-los-llanos', 'almansa', 'la-encina']))
       expect(convencional?.time_min).toBe(minutos)

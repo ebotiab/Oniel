@@ -164,6 +164,18 @@ function vegasBajas(route: Route): string | null {
   return lugares.length ? enumerar(lugares) : 'la línea nueva de Extremadura'
 }
 
+// Dos túneles de ancho ibérico entre las mismas estaciones. La vía de
+// alta velocidad bajo Atocha tiene otros extremos.
+const tunelesDeMadrid = new Map([
+  ['enlace-atocha-chamartin', 'Recoletos'],
+  ['enlace-tunel-sol', 'Sol'],
+])
+
+function tunelDeMadrid(route: Route): string | undefined {
+  const linea = route.line_ids.find((id) => tunelesDeMadrid.has(id))
+  return linea && tunelesDeMadrid.get(linea)
+}
+
 /**
  * Pone nombre a los recorridos de una lista. El de una sola línea se llama por su tipo («Por la alta
  * velocidad»). El que encadena varias, por las ciudades por las que pasa: las de las zonas (las de
@@ -248,6 +260,18 @@ function nombrar(recorridos: Recorrido[], graph: Graph, lines: Map<string, LineS
     const nombre = cambio && graph.nodes.get(cambio)?.name
     if (nombre) r.titulo = 'Por el ' + nombre.replace(/^Cambiador/, 'cambiador')
   })
+  // Atocha y Chamartín son comunes, pero no se cambia de túnel en Nuevos
+  // Ministerios. Nombrar también el paso cuando el viaje sigue fuera de Madrid.
+  const tuneles = recorridos.map((r) => tunelDeMadrid(r.route))
+  if (tuneles.includes('Sol') && tuneles.includes('Recoletos')) {
+    recorridos.forEach((r, i) => {
+      const paso = tuneles[i]
+      if (!paso) return
+      r.titulo = r.titulo === 'Por la línea convencional' || r.route.legs.length === 1
+        ? 'Por ' + paso
+        : r.titulo + ' · por ' + paso
+    })
+  }
   // Dos recorridos con el mismo nombre se distinguen por el tipo de la línea que solo recorre uno.
   for (const r of recorridos) {
     const iguales = recorridos.filter((o) => o !== r && o.titulo === r.titulo)
@@ -488,7 +512,17 @@ export function compararRecorridos(
   const porAcceso = entradasDirectas.size
     ? [...preferidos].sort((a, b) => prioridad(b) - prioridad(a))
     : preferidos
+  // Si solo cambia el túnel de Madrid, dejar sitio antes a las demás
+  // opciones. Hacia Murcia, por ejemplo, se comparan Cieza y Elche.
+  // Un corte en un túnel distingue los dos caminos.
+  const porMadrid = new Set<string>()
   const distintas = porAcceso.filter((r) => {
+    if (tunelDeMadrid(r)) {
+      const resto = r.segment_ids.filter((id) => !tunelesDeMadrid.has(segments.get(id)!.line_id))
+      const clave = [resto.join('|'), ...cortesDe(r).map((c) => c.id)].join('/')
+      if (porMadrid.has(clave)) return false
+      porMadrid.add(clave)
+    }
     if (!vegasBajas(r)) return true
     const entrada = r.node_ids.filter((id) => ['merida', 'canaveral', 'plasencia', 'ciudad-real'].includes(id)).join('|')
     if (entradas.has(entrada)) return false

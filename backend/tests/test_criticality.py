@@ -525,6 +525,7 @@ def test_snapshot_alternatives_add_up_with_the_counts_of_each_line(
         "enlace-montijo-este",
         "enlace-montijo-oeste",
         "enlace-cambiador-majarabique",
+        "enlace-tunel-sol",
     ]
     coverage = _read("coverage.json")
     assert str(exported.date) == coverage["reference_date"]
@@ -690,7 +691,8 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     # Los tres tramos de la variante de Pajares tienen otro camino por Busdongo.
     # Tanto en El Padrún como en Villallana hay dos accesos comunes y dos trazados alternativos.
     # Íllora divide un tramo en el que solo parte de los trenes tienen otra ruta.
-    assert (len(none), len(without)) == (341, 800)
+    # Los dos tramos de Sol sustituyen a los tres de Recoletos en este recuento.
+    assert (len(none), len(without)) == (341, 799)
     cieza = [s for s in exported.segments if s.segment_id.startswith("chinchilla-murcia:")]
     assert [(s.trains, s.without_alternative) for s in cieza] == [(0, 0)] * 8
     assert [
@@ -782,7 +784,12 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     recoletos = [
         s for s in exported.segments if s.segment_id.startswith("enlace-atocha-chamartin:")
     ]
-    assert [(s.trains, s.without_alternative) for s in recoletos] == [(42, 22)] * 3
+    sol = [s for s in exported.segments if s.segment_id.startswith("enlace-tunel-sol:")]
+    # De los 42 servicios del 13 de noviembre, 13 paran en Recoletos y 29 van por Sol.
+    # En los ocho que invierten en Mérida la bifurcación de Aljucén limita el
+    # recorrido que admite este cálculo al propio tramo de cada lado del túnel.
+    assert [(s.trains, s.without_alternative) for s in recoletos] == [(13, 0)] * 3
+    assert [(s.trains, s.without_alternative) for s in sol] == [(29, 8)] * 2
     # La sección final desde B7801 es compartida y pertenece a la 070.
     canfranc = [s for s in exported.segments if s.segment_id.startswith("canfranc-huesca:")]
     assert len(canfranc) == 16

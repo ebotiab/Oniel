@@ -114,7 +114,7 @@
     "94002": {"exits": ["alcazar-de-san-juan"], "via": [{"line": "convencional-madrid-alcazar-cordoba", "node": "alcazar-de-san-juan"}, {"line": "manzanares-ciudad-real", "node": "manzanares"}]},
     "94004": {"exits": ["alcazar-de-san-juan"], "via": [{"line": "convencional-madrid-alcazar-cordoba", "node": "alcazar-de-san-juan"}, {"line": "manzanares-ciudad-real", "node": "manzanares"}]},
     "37200": {"exits": ["alcazar-de-san-juan"], "via": [{"line": "convencional-madrid-alcazar-cordoba", "node": "alcazar-de-san-juan"}, {"line": "manzanares-ciudad-real", "node": "manzanares"}]},
-    "17000": {"exits": ["alcazar-de-san-juan"], "via": [{"line": "convencional-madrid-alcazar-cordoba", "node": "alcazar-de-san-juan"}, {"line": "enlace-atocha-chamartin", "node": "madrid-puerta-de-atocha"}]},
+    "17000": {"exits": ["alcazar-de-san-juan"], "via": [{"line": "convencional-madrid-alcazar-cordoba", "node": "alcazar-de-san-juan"}, {"line": "enlace-tunel-sol", "node": "madrid-puerta-de-atocha"}]},
     "60800": {"node": "almansa"},
     "60900": {"node": "la-encina"},
     "60901": {"exits": ["la-encina"], "via": {"line": "enlace-la-encina-caudete", "node": "la-encina"}},

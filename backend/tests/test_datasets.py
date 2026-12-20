@@ -421,8 +421,8 @@ async def test_a_new_file_keeps_the_previous_dataset(
     passes += 6 * 39 + 4 * 53  # hasta Llanes o hasta Santander
     passes += 6 * 38 + 2 * 13  # Santander y el acceso a Bilbao desde Aranguren
     passes += 2 * 50  # los dos trenes de León ya están contados en la 780
-    # los tres enlaces de #260: Soto de Cerrato, Aljucén a La Isla y el túnel de Madrid
-    passes += 6 + 128 + (555 + 387)
+    # Soto de Cerrato, Aljucén a La Garrovilla, Recoletos (129 viajes) y Sol (185)
+    passes += 6 + 128 + 3 * 129 + 2 * 185
     passes += 1427 + 342  # Vitoria–Irún
     passes += 462 + 78  # ampliación a La Encina y enlace a Caudete
     passes += 6  # la 014, sin incorporar viajes

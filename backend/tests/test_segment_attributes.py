@@ -219,6 +219,7 @@ def test_validate_reports_coverage_and_unregistered_sources(tmp_path: Path) -> N
         # además va a otra tensión
         other = {
             "enlace-pasillo-verde": 3,
+            "enlace-tunel-sol": 2,
             "villalba-segovia": 14,
             "torralba-soria": 6,
             "valladolid-burgos": 12,
@@ -294,6 +295,7 @@ def test_validate_reports_coverage_and_unregistered_sources(tmp_path: Path) -> N
         wired = {
             "la-isla-san-nicolas": 7,
             "enlace-pasillo-verde": 3,
+            "enlace-tunel-sol": 2,
             "villalba-segovia": 14,
             "torralba-soria": 6,
             "valladolid-burgos": 12,
@@ -373,6 +375,7 @@ def test_validate_reports_coverage_and_unregistered_sources(tmp_path: Path) -> N
             "la-isla-san-nicolas": 7,
             "enlace-bif-la-isla": 1,
             "enlace-pasillo-verde": 3,
+            "enlace-tunel-sol": 2,
             "villalba-segovia": 14,
             "torralba-soria": 6,
             "valladolid-burgos": 12,
@@ -1000,6 +1003,14 @@ def test_every_segment_of_every_loaded_line_has_its_signalling_with_source_and_d
                     assert (
                         value.value
                         == {"proteccion_tren": "asfa", "bloqueo": "bau", "mando": "ctc"}[attribute]
+                    )
+                    continue
+                if net.spec.line.id == "enlace-tunel-sol":
+                    assert value.checked_on == dt.date(2026, 12, 20)
+                    assert value.source_id == DR
+                    assert (
+                        value.value
+                        == {"proteccion_tren": "asfa", "bloqueo": "bab", "mando": "ctc"}[attribute]
                     )
                     continue
                 if net.spec.line.id == "enlace-pasillo-verde":

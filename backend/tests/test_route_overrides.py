@@ -877,7 +877,7 @@ def test_validate_reports_the_rules_and_no_problems() -> None:
             "principe-pio-villalba": 141,
         },
         # los trenes de Salamanca que llegan por Medina del Campo, no por Ávila, y los regionales de
-        # Ávila que siguen de Príncipe Pío a Atocha y Chamartín por el túnel de Cercanías
+        # Ávila que siguen de Príncipe Pío a Atocha y Chamartín por el túnel de Recoletos
         MADRID_AVILA_VALLADOLID_SPEC.name: {
             "salamanca-por-medina-30100": 23,
             "salamanca-por-medina-32002": 16,
@@ -919,6 +919,7 @@ def test_validate_reports_the_rules_and_no_problems() -> None:
         "canfranc-huesca.json": {},
         "zaragoza-teruel-sagunt.json": {},
         "enlace-pasillo-verde.json": {"principe-pio-atocha": 12},
+        "enlace-tunel-sol.json": {},
         "villalba-segovia.json": {},
         "torralba-soria.json": {},
         "valladolid-burgos.json": {"sin-paradas-valladolid-burgos": 12},
