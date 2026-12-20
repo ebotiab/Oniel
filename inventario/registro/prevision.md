@@ -1,8 +1,8 @@
 # Tiempo de las entregas y alcance de la previsión
 
-## Corte del 20 de diciembre de 2026 a las 06:32 en Madrid
+## Corte del 20 de diciembre de 2026 a las 07:21 en Madrid
 
-Para el trabajo identificado, si se pueden agrupar las entregas previstas, la estimación provisional es **de 18 a 56 horas naturales**, aproximadamente del **21 al 22 de diciembre** si se mantiene la actividad seguida y se dispone de las fuentes. La confianza es baja. No hay fecha de cierre nacional. Faltan, entre otros datos, horarios reutilizables para Ouigo desde el 13/12. También siguen abiertos el contraste de los servicios de Euskotren, los accesos paralelos, los horarios de frontera y la conciliación de la red métrica.
+Para el trabajo identificado, si se pueden agrupar las entregas previstas, la estimación provisional es **de 17 a 51 horas naturales**, aproximadamente del **21 al 22 de diciembre** si se mantiene la actividad seguida y se dispone de las fuentes. La confianza es baja. No hay fecha de cierre nacional. Faltan, entre otros datos, horarios reutilizables para Ouigo desde el 13/12. También siguen abiertos el contraste de los servicios de Euskotren, los accesos paralelos, los horarios de frontera y la conciliación de la red métrica.
 
 ### Muestra
 
@@ -12,7 +12,7 @@ Para el trabajo identificado, si se pueden agrupar las entregas previstas, la es
 
 ### Hipótesis de trabajo
 
-Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se cruzan los [ejes sin correspondencia](revision-103/ejes.tsv) y las [familias de recorridos](preparacion-84/familias.tsv). Se comprueba que cada eje pendiente aparezca una sola vez. La suma incluye el proceso de revisión, asignación, preparación, pruebas, CI, despliegue y verificación. Es un intervalo de planificación. No es un intervalo estadístico ni una fecha de cierre garantizada.
+Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se cruzan los [ejes sin correspondencia](revision-104/ejes.tsv) y las [familias de recorridos](preparacion-85/familias.tsv). Se comprueba que cada eje pendiente aparezca una sola vez. La suma incluye el proceso de revisión, asignación, preparación, pruebas, CI, despliegue y verificación. Es un intervalo de planificación. No es un intervalo estadístico ni una fecha de cierre garantizada.
 
 | Trabajo pendiente | Unidades | Minutos por unidad | Base de cálculo |
 |---|---:|---:|---|
@@ -20,12 +20,12 @@ Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se 
 | Corredores con 4 a 20 tramos | 1 | 55–135 | Intervalo con repetición de CI de #389 y preparación completa de #395 |
 | Más de 20 tramos, otros gestores, fronteras, cambios de ancho o geometría pendiente | 0 | 100–270 | Desde #343 hasta dos trabajos con el tiempo total de #395 |
 | Prolongaciones de corredores con parte ya cargada | 0 | 100–270 | Comprobación de enlaces, estaciones y patrones en tramos extensos |
-| Revisiones de lo publicado, por zonas | 15 | 41–132 | Mediana de los 99 últimos intervalos de datos y tiempo de #366 sin solapar |
-| Calendarios, desvíos y reaperturas | 2 | 41–132 | #348 y #396 |
+| Revisiones de lo publicado, por zonas | 13 | 42–132 | Mediana de los 100 últimos intervalos de datos y tiempo de #366 sin solapar |
+| Calendarios, desvíos y reaperturas | 2 | 42–132 | #348 y #396 |
 | Contraste y carga autonómica adicional | 1 | 100–270 | #375 |
 | Auditoría final y repetición del contraste | 1 | 73–132 | Prueba del conjunto y comprobación de producción |
 
-En total son 1.093–3.321 minutos. El cálculo anterior descontaba únicamente las pruebas y la espera hasta el despliegue. Ahora se cuentan trabajos completos por familia y se mide la cadencia con preparación simultánea. No se vuelve a descontar el tiempo de CI, las pruebas o el ahorro del exportador. La parte baja exige una preparación adelantada y que los recorridos afines puedan compartir controles. Para los casos complejos sin muestra nueva se mantiene un mínimo de 100 minutos. En el extremo alto se reservan dos ciclos completos y puede ser necesario dividir algún grupo. Si aparecen servicios, discrepancias o accesos nuevos se recalculará su efecto.
+En total son 1.026–3.057 minutos. El cálculo anterior descontaba únicamente las pruebas y la espera hasta el despliegue. Ahora se cuentan trabajos completos por familia y se mide la cadencia con preparación simultánea. No se vuelve a descontar el tiempo de CI, las pruebas o el ahorro del exportador. La parte baja exige una preparación adelantada y que los recorridos afines puedan compartir controles. Para los casos complejos sin muestra nueva se mantiene un mínimo de 100 minutos. En el extremo alto se reservan dos ciclos completos y puede ser necesario dividir algún grupo. Si aparecen servicios, discrepancias o accesos nuevos se recalculará su efecto.
 
 ### Revisión del 20 de diciembre tras comprobar Príncipe Pío
 
@@ -696,3 +696,9 @@ Van 130 entregas verificadas. La mediana desde la apertura de la PR es de 27 min
 Desde las 03:41:57 hasta la [verificación en el visor](9d65bd0/visor.json) a las 06:32:31 transcurrieron 110 min 34 s. El turno de datos empezó a las 05:17:07 y duró 75 min 24 s. La [PR #653](https://github.com/ebotiab/Oniel/pull/653) se abrió a las 05:53:57 y se fusionó a las 06:18:04. El [CI](https://github.com/ebotiab/Oniel/actions/runs/50584052607) y la fusión llevaron 24 min 07 s. El despliegue y su verificación ocuparon 14 min 27 s.Se han contrastado los arcos de la IGR-RT en el Eje Atlántico y las agujas de Portela y Angueira.
 
 Van 131 entregas verificadas. La mediana desde la apertura de la PR es de 27 min 07 s en 116 ciclos de servidor. Entre entregas de datos hubo 99 intervalos con una mediana de 41 min 28 s. Quedan 5 ejes sin correspondencia en 5 grupos de trabajo y 0 ampliaciones de ejes con una parte ya contrastada. La comprobación de cada vía entre Orihuela y Beniel permite reconocer también 1,593 km de la 046 ya presentes al inicio. En la versión actual se acreditan 3,003 km más al descontar el acceso común a Murcia. La 046 sigue la curva del túnel de Callosa. Los trazados de la 046 y la 336 se corresponden con la vía de su ancho en Orihuela y Beniel. Se comprueban los dos accesos desde Alicante y la inversión de los trenes que continúan a Cartagena.
+
+### el Eje Atlántico de A Coruña a Vigo
+
+Desde las 04:08:39 hasta la [verificación en el visor](6b5a4c9/visor.json) a las 07:21:23 transcurrieron 132 min 44 s. El turno de datos empezó a las 06:32:31 y duró 48 min 52 s. La [PR #656](https://github.com/ebotiab/Oniel/pull/656) se abrió a las 06:41:27 y se fusionó a las 07:06:45. El [CI](https://github.com/ebotiab/Oniel/actions/runs/50588277812) y la fusión llevaron 25 min 18 s. El despliegue y su verificación ocuparon 14 min 38 s.Se han cotejado diez túneles con el IGN, la entrada a Santiago por la 822 y las dos agujas del enlace de Conxo.
+
+Van 132 entregas verificadas. La mediana desde la apertura de la PR es de 27 min 08 s en 117 ciclos de servidor. Entre entregas de datos hubo 100 intervalos con una mediana de 41 min 36 s. Quedan 5 ejes sin correspondencia en 5 grupos de trabajo y 0 ampliaciones de ejes con una parte ya contrastada. La referencia en estudio se reduce 367 m. Se descuentan 219 m comunes en Angueira y 148 m fuera del punto de parada en Vigo-Urzáiz. El control de las agujas y los andenes reconoce 430 m más en el mapa inicial. Se verifican 6,099 km adicionales en el corte actual. La 822 sigue las curvas de Monte de Uceira, Viris y Peneda Branca. La 824 se ajusta al entrar y salir de Vilagarcía de Arousa. Se contrastan las variantes por Padrón y Portela y el acceso a Vigo-Urzáiz.

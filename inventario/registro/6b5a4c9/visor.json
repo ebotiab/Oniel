@@ -1,0 +1,166 @@
+{
+  "commit": "6b5a4c9410179990de622d1f8f451527d1aea155",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-20T07:18:16+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-20T06:18:33.370Z",
+    "fin": "2026-12-20T06:20:10.112Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 826,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/eje-atlantico:bif-angueira:padron-barbanza",
+        "identificador": "detalle-tramo",
+        "t": 4146,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/angueira-vilagarcia:pontecesures:catoira",
+        "identificador": "detalle-tramo",
+        "t": 6648,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/eje-atlantico:bif-faxil:bif-san-amaro",
+        "identificador": "detalle-tramo",
+        "t": 6615,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/faxil-san-amaro:bif-faxil:portela",
+        "identificador": "detalle-tramo",
+        "t": 8004,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/arcade-redondela:bif-redondela:seccion-neutra-redondela",
+        "identificador": "detalle-tramo",
+        "t": 4045,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/faxil-san-amaro:bif-faxil:portela/cierre/2026-12-21/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 9587,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/madrid-chamartin/vigo-urzaiz",
+        "identificador": "comparador",
+        "t": 5313,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/vigo-urzaiz/madrid-chamartin",
+        "identificador": "comparador",
+        "t": 3608,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-21",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 1,
+      "tiles.openfreemap.org net::ERR_ABORTED": 4
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 88
+  },
+  "movil": {
+    "inicio": "2026-12-20T06:20:10.422Z",
+    "fin": "2026-12-20T06:21:23.630Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 878,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/eje-atlantico:bif-angueira:padron-barbanza",
+        "identificador": "detalle-tramo",
+        "t": 5122,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/angueira-vilagarcia:pontecesures:catoira",
+        "identificador": "detalle-tramo",
+        "t": 4407,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/eje-atlantico:bif-faxil:bif-san-amaro",
+        "identificador": "detalle-tramo",
+        "t": 4034,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/faxil-san-amaro:bif-faxil:portela",
+        "identificador": "detalle-tramo",
+        "t": 5098,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/arcade-redondela:bif-redondela:seccion-neutra-redondela",
+        "identificador": "detalle-tramo",
+        "t": 3040,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/faxil-san-amaro:bif-faxil:portela/cierre/2026-12-21/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 6085,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/madrid-chamartin/vigo-urzaiz",
+        "identificador": "comparador",
+        "t": 3371,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/vigo-urzaiz/madrid-chamartin",
+        "identificador": "comparador",
+        "t": 2553,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-21",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "tiles.openfreemap.org net::ERR_ABORTED": 1
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 87
+  }
+}

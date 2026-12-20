@@ -1,0 +1,32 @@
+{
+  "commit": "6b5a4c9410179990de622d1f8f451527d1aea155",
+  "prueba": "En el visor publicado se tomaron tres muestras seguidas tras abrir el esquema de la línea de A Coruña a Vigo. Se cotejan 35 tramos en seis fichas y en el índice, los extremos de las variantes y el esquema de 17 tramos del Eje Atlántico. En cada una se comprobaron al menos 950 píxeles de la tinta oscura de la vía, distribuidos en al menos 12 franjas horizontales y 5 verticales del lienzo. Los tiempos incluyen la carga del mapa base y la captura de la pantalla en la máquina de prueba.",
+  "equipos": [
+    {
+      "vista": "movil",
+      "ruta": "/linea/eje-atlantico",
+      "comprobado": "2026-12-20T06:19:08.523Z",
+      "ancho": 413,
+      "alto": 839,
+      "muestras_ms": [
+        14151,
+        14855,
+        15495
+      ],
+      "errores": 0
+    },
+    {
+      "vista": "escritorio",
+      "ruta": "/linea/eje-atlantico",
+      "comprobado": "2026-12-20T06:19:31.068Z",
+      "ancho": 1440,
+      "alto": 900,
+      "muestras_ms": [
+        19613,
+        20719,
+        21689
+      ],
+      "errores": 0
+    }
+  ]
+}
