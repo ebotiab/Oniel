@@ -1,0 +1,261 @@
+{
+  "licencia": "https://creativecommons.org/licenses/by/4.0/",
+  "fuente": "Fuente: Renfe Data (data.renfe.com), CC BY 4.0. Datos normalizados por trenes.valfiguer.com (Valfiguer)",
+  "consulta": "2026-12-20",
+  "selección": "Filas completas de renfe_ld del 04515 y 04384 en el orden de cada original, con una sola cabecera.",
+  "sha256_csv": "afbb972e8968f09d17ae1a4c6320c17c2dba6dfa787664a10b8511af649ca720",
+  "días": {
+    "2026-11-08": {
+      "url": "https://trenes.valfiguer.com/api/v1/historial/2026-11-08.csv.gz",
+      "sha256_gz": "2aa0d6b81d22aea7b598e773d2448f55a0ac2f035259369f302aa15ae4087e6a",
+      "sha256_filas": "f206ace45544babef1d35303294dcf93869407d8bba21d8c665a0e047d65ba8f",
+      "filas": 137
+    },
+    "2026-11-09": {
+      "url": "https://trenes.valfiguer.com/api/v1/historial/2026-11-09.csv.gz",
+      "sha256_gz": "184d00ec98dc11cf2bc327b0319e170598a958948aeda3078b52300c712b448a",
+      "sha256_filas": "5308d8e79526eff18f23f60bd5695a25d09ec670723ffd2a1ccf14989119589a",
+      "filas": 492
+    },
+    "2026-11-10": {
+      "url": "https://trenes.valfiguer.com/api/v1/historial/2026-11-10.csv.gz",
+      "sha256_gz": "3989cdb41c7ef8fb7c97910c4c25e3f5ec31f9f8457a55524e6d5ed974a81c87",
+      "sha256_filas": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "filas": 0
+    },
+    "2026-11-11": {
+      "url": "https://trenes.valfiguer.com/api/v1/historial/2026-11-11.csv.gz",
+      "sha256_gz": "676ec61249a51c209232cd9a59db2b18d2ed5c43a3c3ca07c8610ffaee3be61e",
+      "sha256_filas": "9d5790f487c6c3bf2f4e4e6093b70eebcca609bd612e833a0296f2c0cc083d9e",
+      "filas": 735
+    },
+    "2026-11-12": {
+      "url": "https://trenes.valfiguer.com/api/v1/historial/2026-11-12.csv.gz",
+      "sha256_gz": "1e3ed4af32b63bec0af0b7a46f10dc19c72ad38c2ba46d5cfddc0f0c33a7ad34",
+      "sha256_filas": "f8f33e9f12f2c4c16a43251352511149945ac6f263d100c72c70790069d34dc3",
+      "filas": 340
+    },
+    "2026-11-13": {
+      "url": "https://trenes.valfiguer.com/api/v1/historial/2026-11-13.csv.gz",
+      "sha256_gz": "0e2e55a76c71d5e69eac7e5af1bbfa6dc3923f4a022010786de028834baae229",
+      "sha256_filas": "3346026060765129f122d0b3f9cabd4add4c40d55c8892d116f476bbbfed9960",
+      "filas": 240
+    },
+    "2026-11-14": {
+      "url": "https://trenes.valfiguer.com/api/v1/historial/2026-11-14.csv.gz",
+      "sha256_gz": "b0212de5edb3aa4b4509a4a91220bce399387d5389d6508a5e0fc0eab8c8413e",
+      "sha256_filas": "84eafbf88d55c83a1126a4a67cf2360c747fd04a9ba22872faba4e91fda29d3f",
+      "filas": 934
+    },
+    "2026-11-15": {
+      "url": "https://trenes.valfiguer.com/api/v1/historial/2026-11-15.csv.gz",
+      "sha256_gz": "6ae73fadb995d72dc6e0ad3eeab89468db7dad4e3692ff3e8732f82e5c83bf91",
+      "sha256_filas": "f5d70b99ced53b20b50b99b175e985e7b040990fe364752f3b762e3b00ad345b",
+      "filas": 203
+    },
+    "2026-11-16": {
+      "url": "https://trenes.valfiguer.com/api/v1/historial/2026-11-16.csv.gz",
+      "sha256_gz": "15f09200861532f4cc8ee76f933663957db697fc129822a998832fa63881c7ee",
+      "sha256_filas": "a90914b59dd50699d64308fc06702d9dfdcdea84218e704ba3f559732a458122",
+      "filas": 891
+    },
+    "2026-11-17": {
+      "url": "https://trenes.valfiguer.com/api/v1/historial/2026-11-17.csv.gz",
+      "sha256_gz": "c735ba2e75c7e3fd34017028432a74e8f2a8ecdd1194c9a83f0f99a3f6d26649",
+      "sha256_filas": "9a49616ff9c5cebb986dc582071f6169f684c467eb488dbc575af4bbaffb1af3",
+      "filas": 763
+    },
+    "2026-11-18": {
+      "url": "https://trenes.valfiguer.com/api/v1/historial/2026-11-18.csv.gz",
+      "sha256_gz": "a83579aca0e98796ecdfa82c018b5a05705fd5a3e7b20a01df9da782b56b1e3a",
+      "sha256_filas": "08988ad8d3f4f0b3b7cd0ea3a4017d1492e1236e89e7ce84bfe19c8a92a87450",
+      "filas": 625
+    },
+    "2026-11-19": {
+      "url": "https://trenes.valfiguer.com/api/v1/historial/2026-11-19.csv.gz",
+      "sha256_gz": "ce3c40a6b32b7df3cc7b5f761ec7de2fa7a474f42f331bee0f287d9a923e3f34",
+      "sha256_filas": "59129b88128706855e3e8b4e6c40dfefe62d3d6abfbb7b1a13aaad5e1552723a",
+      "filas": 634
+    },
+    "2026-11-20": {
+      "url": "https://trenes.valfiguer.com/api/v1/historial/2026-11-20.csv.gz",
+      "sha256_gz": "2cadde96ad1c2d9fa5f9427f85278c270f7d34b57a384217a496f1705b76488f",
+      "sha256_filas": "3df7bbd98f68ac51af0b45653bab5fa94d947b17950a4d1f6faa0e991ac6a967",
+      "filas": 618
+    },
+    "2026-11-21": {
+      "url": "https://trenes.valfiguer.com/api/v1/historial/2026-11-21.csv.gz",
+      "sha256_gz": "36d0caa05a973f2029c5e6e2d75c061729ce82b314733591b310d45c89f90c4e",
+      "sha256_filas": "b881f582223404a696030f1bad7960d0102c6f570f04613e524a931fc410c04c",
+      "filas": 362
+    },
+    "2026-11-22": {
+      "url": "https://trenes.valfiguer.com/api/v1/historial/2026-11-22.csv.gz",
+      "sha256_gz": "ce52f94ec77d469a1a12d6cd60af948c0daaf850df270e442e0d67f01c10fd33",
+      "sha256_filas": "25bb5bbfb342cb0ef17c75cd36335d6a7b0463492300a143def856004d53a7d6",
+      "filas": 227
+    },
+    "2026-11-23": {
+      "url": "https://trenes.valfiguer.com/api/v1/historial/2026-11-23.csv.gz",
+      "sha256_gz": "c4675c14c9d071e134893f5c7b6a54437a1d72a92edddc9971058eff16696200",
+      "sha256_filas": "76959b67e99a39e454889c2c7550572dcf8bcbe2438e9b9aa220af47bfb25302",
+      "filas": 373
+    },
+    "2026-11-24": {
+      "url": "https://trenes.valfiguer.com/api/v1/historial/2026-11-24.csv.gz",
+      "sha256_gz": "90df20663db1e375775e86238fff69a56518b829099b47350d1731e3dcd4849f",
+      "sha256_filas": "a1fec96743088576397c328c4f7f79180e94aa8d9b42fb79a7bc50ae524b6f8a",
+      "filas": 658
+    },
+    "2026-11-25": {
+      "url": "https://trenes.valfiguer.com/api/v1/historial/2026-11-25.csv.gz",
+      "sha256_gz": "7aa9576b62b7991358ece198b01fea954c6ff93496de297b26ddff5db75e274d",
+      "sha256_filas": "c5d32882c804cf857a263f94acb84b72bdebe60aeb551fab0a8a2e1b1bb65228",
+      "filas": 352
+    },
+    "2026-11-26": {
+      "url": "https://trenes.valfiguer.com/api/v1/historial/2026-11-26.csv.gz",
+      "sha256_gz": "940e46aa15b0cdec58755dd60a56d6f3a391ab3a9df973a0fa8b5fb6c3d1157d",
+      "sha256_filas": "483d38adf5ec93bea26a369afcdae3a79002671c78681ab05b43695810bebc91",
+      "filas": 587
+    },
+    "2026-11-27": {
+      "url": "https://trenes.valfiguer.com/api/v1/historial/2026-11-27.csv.gz",
+      "sha256_gz": "4351e3b2ddaa5ed02d1dfb758e49120275d61880c076c104e8bcc8db75f14f01",
+      "sha256_filas": "ab75aa124b348f2e008e3b4b5e1779095f2aeb1942955a7af7c325a4cd59c56b",
+      "filas": 356
+    },
+    "2026-11-28": {
+      "url": "https://trenes.valfiguer.com/api/v1/historial/2026-11-28.csv.gz",
+      "sha256_gz": "f71ea660de080a2fc04c5e99e27275ec7a745e65337192ca1a9e59bde124fa27",
+      "sha256_filas": "1609ee077b36d6e307472c54fb81b9e6be921a6bfa1e867dbb8972da10277fd5",
+      "filas": 547
+    },
+    "2026-11-29": {
+      "url": "https://trenes.valfiguer.com/api/v1/historial/2026-11-29.csv.gz",
+      "sha256_gz": "00b5fe2192223e3fe39714eb79555c62d70369bac129209199996a8dbdb876b9",
+      "sha256_filas": "0dd3cc66273e9256d1a06ce66ee05d1a3ed820995ce7461e202ddc143aa2c83a",
+      "filas": 182
+    },
+    "2026-11-30": {
+      "url": "https://trenes.valfiguer.com/api/v1/historial/2026-11-30.csv.gz",
+      "sha256_gz": "7060299696ed176d7d0e4f7f498684835fab8c4af3b00309e7189f219a96239c",
+      "sha256_filas": "18c354805387b1bc66833b89a2f7d7ac1a313810d509c84bf9234b97e0f7e2b3",
+      "filas": 687
+    },
+    "2026-12-01": {
+      "url": "https://trenes.valfiguer.com/api/v1/historial/2026-12-01.csv.gz",
+      "sha256_gz": "a735a522ab988e7c02e9ff15a720c6c8380d89cea1f21ad36238da44e678c970",
+      "sha256_filas": "48fa1d14323f53d5588bed3060a07a9c0f1b04bda11935cb7902977720ae3b82",
+      "filas": 957
+    },
+    "2026-12-02": {
+      "url": "https://trenes.valfiguer.com/api/v1/historial/2026-12-02.csv.gz",
+      "sha256_gz": "69f809e1849c116786defb5f32adac3745bac1ec8bee168370d6421d98fef845",
+      "sha256_filas": "5cc8903b6fc7fe5cd3d7ca587b011b85be3dc6fe66c70baa5e7fccbee852202e",
+      "filas": 1057
+    },
+    "2026-12-03": {
+      "url": "https://trenes.valfiguer.com/api/v1/historial/2026-12-03.csv.gz",
+      "sha256_gz": "3ee35115aee64e5a0eec55ebd685aff093f7a12da21cb35262dbc298a6cafd17",
+      "sha256_filas": "f8598a01848c1bf49a54857c3cef4787516b1e7cb8d312cb4782f81f7da402fa",
+      "filas": 1099
+    },
+    "2026-12-04": {
+      "url": "https://trenes.valfiguer.com/api/v1/historial/2026-12-04.csv.gz",
+      "sha256_gz": "7365d63a05deffdb02eee1fd1dd3a87d85f9a86f1f6a91dbbee588ec4a0b7c86",
+      "sha256_filas": "d764431bb2d606692b3bb7f7defc46816729868ae2bdb02140fd41a324d9a761",
+      "filas": 857
+    },
+    "2026-12-05": {
+      "url": "https://trenes.valfiguer.com/api/v1/historial/2026-12-05.csv.gz",
+      "sha256_gz": "72a15b4d3f765cf775ee75822a1e76cfdd628e9e55f45476f12931bbd7cf15a2",
+      "sha256_filas": "b8b1e732a1011f3721de89305da489e20a237c99a230d571022a79b486c8a8ab",
+      "filas": 378
+    },
+    "2026-12-06": {
+      "url": "https://trenes.valfiguer.com/api/v1/historial/2026-12-06.csv.gz",
+      "sha256_gz": "0e0edbf1e223e80ee8f81e08c944ed0c5fec8e66573fdd1098c2248b8503a7a0",
+      "sha256_filas": "79aa777809711060eb5043b62c02d428213fc5a2fcaa38c2995d4feaaa44447f",
+      "filas": 294
+    },
+    "2026-12-07": {
+      "url": "https://trenes.valfiguer.com/api/v1/historial/2026-12-07.csv.gz",
+      "sha256_gz": "6886c8fe9e1fe0b6f09d7ccfcbe37c03ddb0ee13a6d8702b3e015d8304d7607a",
+      "sha256_filas": "8e617a2dfc8eac0391729e63dccbc217ef5208acc9563a98717e409ccc22557d",
+      "filas": 587
+    },
+    "2026-12-08": {
+      "url": "https://trenes.valfiguer.com/api/v1/historial/2026-12-08.csv.gz",
+      "sha256_gz": "eea07f086d193e86e48072c6bb6c1a4c10a3433722c931d14e6f0cbc173d1a05",
+      "sha256_filas": "d5990e9f650cca4a6a4c5bb383058a25f8de3f005f7af1f471130b232f50bf6e",
+      "filas": 422
+    },
+    "2026-12-09": {
+      "url": "https://trenes.valfiguer.com/api/v1/historial/2026-12-09.csv.gz",
+      "sha256_gz": "9f9bbac0f81ae3a5732bc2468637208410057de2cb6da618da345164d0982c3c",
+      "sha256_filas": "315faa4a85415b7a3e44b99522109759cfccff75b81ecf32f0b79f30834db0fe",
+      "filas": 339
+    },
+    "2026-12-10": {
+      "url": "https://trenes.valfiguer.com/api/v1/historial/2026-12-10.csv.gz",
+      "sha256_gz": "bd459588ff4c335ae9aa66498ac9ab1fe7f6afb869fbfa4245d5a71a3d4264ca",
+      "sha256_filas": "731807ab040ba32c3b870ae8533da3f751568a5212869db5f7704be8c1b06925",
+      "filas": 316
+    },
+    "2026-12-11": {
+      "url": "https://trenes.valfiguer.com/api/v1/historial/2026-12-11.csv.gz",
+      "sha256_gz": "126d4619aaaa6c09e6c7bf61fe3a5692affb665f8a1635760bb8daceef0b1b62",
+      "sha256_filas": "088da6b5f53163ce5eb262f25d69f586e0f6aaf4849f1cd88968d868b490f906",
+      "filas": 594
+    },
+    "2026-12-12": {
+      "url": "https://trenes.valfiguer.com/api/v1/historial/2026-12-12.csv.gz",
+      "sha256_gz": "91da342c0fdab7ca8f8cbb080d363d5562435bc02bcdcaea536832854d109bb0",
+      "sha256_filas": "8cefde61d07c69344c1aad5560729db0aa3d927156c506c14379d2036d137965",
+      "filas": 952
+    },
+    "2026-12-13": {
+      "url": "https://trenes.valfiguer.com/api/v1/historial/2026-12-13.csv.gz",
+      "sha256_gz": "591bf513f63f7e093bb52d191846a3edeaf79e44c682155522b6588a1c25383a",
+      "sha256_filas": "5b300766fba374f154b0946db48f2aae55a9482de27166bd516195387bb88b17",
+      "filas": 143
+    },
+    "2026-12-14": {
+      "url": "https://trenes.valfiguer.com/api/v1/historial/2026-12-14.csv.gz",
+      "sha256_gz": "5bd5a5310610e6d6c179f4ba59698d3724cb39afab2d548beba706bb7c75e592",
+      "sha256_filas": "244cb2adbd0a42d6b571fa408a700bb2b0be27e84f750614dc66bd9f2ea124a7",
+      "filas": 878
+    },
+    "2026-12-15": {
+      "url": "https://trenes.valfiguer.com/api/v1/historial/2026-12-15.csv.gz",
+      "sha256_gz": "cbf0865314ea1877e6e1ef4becd1b20ee4e04ab49d9f0b068439b8a2599c12fe",
+      "sha256_filas": "d30549798c18fdc78baa54f1ee20c17e8c45e0eb6ebd9cbc4b98ede312a6cf2d",
+      "filas": 665
+    },
+    "2026-12-16": {
+      "url": "https://trenes.valfiguer.com/api/v1/historial/2026-12-16.csv.gz",
+      "sha256_gz": "f2742408bc267ec2f61e66cef74062af39a9103e60ab154474bf9c451a9e7540",
+      "sha256_filas": "2b5f4a4b1b7fe50fe9cd0a9a22590d693135f11e42c1ecbf53eadbc77bfe3887",
+      "filas": 539
+    },
+    "2026-12-17": {
+      "url": "https://trenes.valfiguer.com/api/v1/historial/2026-12-17.csv.gz",
+      "sha256_gz": "67603f9f0eba1f6fa4da7ada492658732ce096e3f0414e66458d0168d04594e5",
+      "sha256_filas": "e4e4996206a9be553ce203eda8566d292c37b1c6b561042df77cc6cc0bcf983c",
+      "filas": 912
+    },
+    "2026-12-18": {
+      "url": "https://trenes.valfiguer.com/api/v1/historial/2026-12-18.csv.gz",
+      "sha256_gz": "b26f600c6c690e9a7bace96a3e8187f654185d855a01b5a98ec7bf45df464ad2",
+      "sha256_filas": "d50163267f672610b093413e55d2d9b57f9115835c68ea246830cb01e723d2b7",
+      "filas": 473
+    },
+    "2026-12-19": {
+      "url": "https://trenes.valfiguer.com/api/v1/historial/2026-12-19.csv.gz",
+      "sha256_gz": "e2b5e5252a5df77e6da9e3910a60dbe757c1be82ba1fcae0667adddec7130147",
+      "sha256_filas": "de3f51ba04145c575827641c2b4f79c189f2e5336e9a91dd9c92f27f8b0e0d9d",
+      "filas": 909
+    }
+  }
+}
