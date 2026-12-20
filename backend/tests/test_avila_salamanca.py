@@ -1,4 +1,4 @@
-"""Controles del horario de viajeros por Ávila en las tres ediciones de Renfe."""
+"""Controles de los regionales de Salamanca en las ediciones de Renfe."""
 
 import json
 from collections import Counter
@@ -125,6 +125,39 @@ def test_terminales_y_calendarios_comerciales(
     salida = vuelta.stop_times[0]
     assert (salida.stop_id, salida.pickup_type, salida.drop_off_type) == (SALAMANCA, 0, 1)
     assert salida.departure_s == parse_gtfs_time("16:42:00")
+
+
+def test_en_la_alamedilla_solo_hay_llegadas_desde_avila_y_medina() -> None:
+    """Revisar cada fecha desde el día de entrada en vigor del fichero."""
+    feed = read_feed(DATA_DIR / "raw/renfe/google_transit_av_ld_md_2026-12-19.zip")
+    linea = load_network_spec(DATA_DIR / "curated/avila-salamanca.json")
+    seleccionados = {t.trip_id for t in select_trips_for_spec(feed, linea)}
+    dias: Counter[date] = Counter()
+    origenes: Counter[str] = Counter()
+    numeros: set[str] = set()
+    for tren in feed.trips.values():
+        paradas = [p.stop_id for p in tren.stop_times]
+        if ALAMEDILLA not in paradas:
+            continue
+        actividad = [d for d in feed.service_dates[tren.service_id] if d >= date(2026, 12, 19)]
+        if not actividad:
+            continue
+        assert tren.trip_id in seleccionados and tren.product == "Regional"
+        assert paradas.count(ALAMEDILLA) == 1
+        assert [(p.stop_id, p.pickup_type, p.drop_off_type) for p in tren.stop_times[-2:]] == [
+            (SALAMANCA, 1, 0),
+            (ALAMEDILLA, 1, 0),
+        ]
+        por_avila = paradas[0] == PRINCIPE_PIO
+        assert (PENARANDA in paradas) == (AVILA in paradas) == por_avila
+        assert ("10500" in paradas) != por_avila
+        dias.update(actividad)
+        numeros.add(tren.train_number)
+        origenes[paradas[0]] += len(actividad)
+    assert (min(dias), max(dias), len(dias)) == (date(2026, 12, 19), date(2027, 1, 24), 37)
+    assert Counter(dias.values()) == {12: 20, 10: 9, 9: 6, 11: 2}
+    assert origenes == {PRINCIPE_PIO: 236, "10600": 133, "14100": 37}
+    assert len(numeros) == 13
 
 
 def test_secciones_y_cabeceras_de_la_122() -> None:
