@@ -261,14 +261,16 @@ def test_sources_and_operators_are_registered(bcn_spec: NetworkSpec) -> None:
     assert "Zaragoza y Barcelona" in str(sources["iryo-web"].coverage)
 
 
-def test_continuations_are_connections_not_loaded_and_the_bypasses_no_longer_are(
+def test_las_continuaciones_incluyen_el_ramal_de_plasencia(
     bcn_spec: NetworkSpec,
 ) -> None:
     by_node = {c.id: c.node_id for c in bcn_spec.connections}
-    # Los dos baipases y la 068 son líneas cargadas.
-    # ni la salida de Zaragoza hacia Tudela: es la línea de Zaragoza a Castejón y Logroño
-    assert by_node == {
-        "convencional-plasencia-de-jalon-tudela": "cambiador-plasencia-de-jalon",
+    # Se han trazado los accesos por Zaragoza y por Plasencia. La conexión
+    # a trazos hacia Cabañas comienza en la aguja de la vía convencional.
+    assert by_node == {}
+    ramal = load_network_spec(DATA_DIR / "curated/enlace-cambiador-plasencia-de-jalon.json")
+    assert {c.id: c.node_id for c in ramal.connections} == {
+        "convencional-plasencia-de-jalon-tudela": "aguja-plasencia-de-jalon",
     }
     # de Barcelona-Sants ya no sale una conexión a trazos: la continuación es la línea de
     # Barcelona a Figueres, y Girona y Figueres-Vilafant llevan el camino por ella
@@ -336,8 +338,8 @@ def test_each_train_leaves_the_line_where_it_really_does(
     assert only(("60000", "04040", "71801")) == without(THROUGH_LLEIDA, BYPASS_LLEIDA)
     # con parada en las dos, la línea entera y ningún baipás
     assert only(("60000", "04040", "78400", "04104", "71801")) == all_segments
-    # Alvia Madrid – Pamplona: hasta el cambiador de Plasencia de Jalón, sin llegar a Zaragoza
-    to_plasencia = all_segments[: all_segments.index("cambiador-plasencia-de-jalon:bif-moncasi")]
+    # Alvia Madrid – Pamplona: hasta la bifurcación de Plasencia de Jalón, sin llegar a Zaragoza
+    to_plasencia = all_segments[: all_segments.index("bif-plasencia-de-jalon:bif-moncasi")]
     assert only(("60000", "04007", "70600", "81202", "80108", "80100")) == to_plasencia
     assert only(("60000", "81202", "80108", "80100")) == to_plasencia
     # Alvia Barcelona – Pamplona: sale por Zaragoza-Delicias, no por Plasencia de Jalón

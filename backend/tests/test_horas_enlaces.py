@@ -21,6 +21,20 @@ from oniel.validate import loaded_line
 
 # Nodo, líneas a cada lado, trenes en esos dos sentidos.
 ENLACES = [
+    (
+        "bif-plasencia-de-jalon",
+        "lav-madrid-barcelona",
+        "enlace-cambiador-plasencia-de-jalon",
+        "00605",
+        "00602",
+    ),
+    (
+        "bif-plasencia-de-jalon",
+        "lav-madrid-barcelona",
+        "enlace-cambiador-plasencia-de-jalon",
+        "00757",
+        "00752",
+    ),
     ("bif-coto-da-torre", "lav-ourense-santiago", "conv-ourense-santiago", "12960", "12967"),
     ("bif-a-grandeira", "conv-ourense-santiago", "lav-ourense-santiago", "12960", "12967"),
     ("bif-angueira", "eje-atlantico", "angueira-vilagarcia", "12461", "12488"),
@@ -247,12 +261,18 @@ def test_la_referencia_exige_los_dos_extremos_de_una_conexion(
     stop = "70600"
     m = lineas["castejon-pamplona"].spec.stop_mappings[stop]
     via = [h.model_dump() for h in m.via]
+    assert [h["node"] for h in via] == [
+        "castejon-de-ebro",
+        "aguja-plasencia-de-jalon",
+        "bif-plasencia-de-jalon",
+    ]
+    assert not isinstance(via_legs(stop, m, list(lineas.values())), str)
     assert via[0]["connection_after"] == "convencional-plasencia-de-jalon-tudela"
     with pytest.raises(ValidationError):
         StopMapping.model_validate({"exits": m.exits, "via": via[:1]})
     for pasos in (
-        [via[0] | {"connection_after": "otra"}, via[1]],
-        [via[0], via[1] | {"node": "zaragoza-delicias"}],
+        [via[0] | {"connection_after": "otra"}, *via[1:]],
+        [via[0], via[1] | {"node": "zaragoza-delicias"}, via[2]],
     ):
         fallo = StopMapping.model_validate({"exits": m.exits, "via": pasos})
         assert isinstance(via_legs(stop, fallo, list(lineas.values())), str)

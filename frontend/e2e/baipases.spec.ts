@@ -29,15 +29,20 @@ test.describe('Los baipases de Zaragoza y de Lleida', () => {
     await expect(page.getByTestId('linea-lav-madrid-barcelona')).toHaveText(/Madrid – Barcelona por Zaragoza627 km$/)
     await expect(cataluna.locator('.fila-linea')).toHaveCount(zona('cataluna').lineas.length)
     const ramales = cataluna.getByRole('list', { name: 'Baipases y enlaces de Madrid – Barcelona por Zaragoza' }).getByRole('button')
-    await expect(ramales).toHaveText([/^Baipás de Zaragoza21 km$/, /^Baipás de Lleida14 km$/, /^Enlace de Perales del Río5 km$/])
+    await expect(ramales).toHaveText([
+      /^Baipás de Zaragoza21 km$/,
+      /^Baipás de Lleida14 km$/,
+      /^Enlace de Perales del Río5 km$/,
+      /^Enlace del cambiador de Plasencia de Jalón5 km$/,
+    ])
     // el filtro encuentra la línea por el nombre de su baipás, y el baipás sigue colgado de ella
     const filtro = page.getByTestId('filtro-lineas')
     await filtro.fill('baipas')
     await expect(red.locator('.fila-linea')).toHaveText([/Madrid – Barcelona por Zaragoza627 km$/])
-    await expect(ramales).toHaveCount(3)
+    await expect(ramales).toHaveCount(4)
     await filtro.fill('perales')
     await expect(red.locator('.fila-linea')).toHaveText([/Madrid – Barcelona por Zaragoza627 km$/])
-    await expect(ramales).toHaveCount(3)
+    await expect(ramales).toHaveCount(4)
     await filtro.fill('')
     // cada baipás tiene su ficha de línea
     await abrirLinea(page, 'baipas-zaragoza')

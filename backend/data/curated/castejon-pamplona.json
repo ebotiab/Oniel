@@ -465,8 +465,12 @@
           "connection_after": "convencional-plasencia-de-jalon-tudela"
         },
         {
+          "line": "enlace-cambiador-plasencia-de-jalon",
+          "node": "aguja-plasencia-de-jalon"
+        },
+        {
           "line": "lav-madrid-barcelona",
-          "node": "cambiador-plasencia-de-jalon"
+          "node": "bif-plasencia-de-jalon"
         }
       ]
     },

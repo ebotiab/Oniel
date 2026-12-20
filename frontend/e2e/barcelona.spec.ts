@@ -45,7 +45,7 @@ test.describe('La línea de alta velocidad Madrid – Zaragoza – Barcelona', (
   })
 
   test('un tramo dice sus trenes por operador, los de fuente no oficial y su señalización', async ({ page }) => {
-    await page.goto('/tramo/lav-madrid-barcelona:calatayud:cambiador-plasencia-de-jalon')
+    await page.goto('/tramo/lav-madrid-barcelona:calatayud:bif-plasencia-de-jalon')
     const asa = page.getByRole('button', { name: 'Ampliar el panel' })
     if (await asa.isVisible()) await asa.click() // en móvil, la hoja empieza plegada
     const ficha = page.getByTestId('detalle-tramo')
