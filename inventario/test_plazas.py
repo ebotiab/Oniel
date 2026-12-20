@@ -5,7 +5,7 @@ from datetime import timedelta
 from unittest import TestCase
 
 from horarios import Call, Train
-from plazas import CALATAYUD, CORTE, DOCUMENTADAS, EXTREMADURA, informe, solapes
+from plazas import CALATAYUD, CORTE, DOCUMENTADAS, EXTREMADURA, MIRANDA, informe, solapes
 
 
 class Coincidencias(TestCase):
@@ -59,7 +59,7 @@ class Coincidencias(TestCase):
 
 
 class BilletesComprobados(TestCase):
-    def test_solo_pajares_extremadura_y_los_seis_avant_documentados(self):
+    def test_pajares_extremadura_calatayud_y_miranda(self):
         pares = {}
         dias = {}
         for (c, n), (a, b, d) in DOCUMENTADAS.items():
@@ -69,7 +69,7 @@ class BilletesComprobados(TestCase):
             if (c, n) in CALATAYUD:
                 pares[c, "AVANT", n, "AVE", a, b, 2] = fechas
             else:
-                pares[c, "Regional", n, producto, a, b, 2] = fechas
+                pares[c, "Regional", n, producto, a, b, 7 if (c, n) in MIRANDA else 2] = fechas
             dias.setdefault(c, set()).update(fechas)
             dias[n] = fechas
         pares["17999", "Regional", "00999", "Intercity", "35400", "37606", 2] = {CORTE}
@@ -79,6 +79,7 @@ class BilletesComprobados(TestCase):
         self.assertEqual([f[0] for f in filas if f[9] == "revisar"], ["17999"])
         self.assertEqual(len(EXTREMADURA), 8)
         self.assertEqual(sum(f[8] for f in filas if f[9] == "plazas documentadas #671"), 171)
+        self.assertEqual(sum(f[8] for f in filas if f[9] == "plazas documentadas #676"), 74)
         self.assertEqual(len(dias["34963"]), 23)
         dias["37392"] = dias["37392"] - {CORTE}
         with self.assertRaisesRegex(ValueError, "Faltan billetes"):
@@ -117,3 +118,8 @@ class BilletesComprobados(TestCase):
                         {},
                     )
                 )
+
+    def test_el_regional_de_miranda_necesita_siete_paradas_y_su_sentido(self):
+        for a, b, n in [("11200", "04040", 6), ("04040", "11200", 7)]:
+            with self.assertRaisesRegex(ValueError, "Ha cambiado"):
+                list(informe({("37437", "Regional", "00437", "Intercity", a, b, n): {CORTE}}, {}))

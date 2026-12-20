@@ -42,7 +42,13 @@ CALATAYUD = {
     ("34963", "03263"): ("70600", "04040", 5),
     ("34982", "03182"): ("04040", "70600", 31),
 }
-DOCUMENTADAS = PAJARES | EXTREMADURA | CALATAYUD
+# El aviso de obras de Renfe identifica los dos billetes de Regional
+# que se venden en el tren entre Barcelona y Bilbao.
+MIRANDA = {
+    ("37437", "00437"): ("11200", "04040", 37),
+    ("37438", "00438"): ("04040", "11200", 37),
+}
+DOCUMENTADAS = PAJARES | EXTREMADURA | CALATAYUD | MIRANDA
 
 
 def solapes(trains, start):
@@ -106,6 +112,7 @@ def informe(pairs, numbers):
                 or product != ("AVANT" if avant else "Regional")
                 or service != ("AVE" if avant else comercial)
                 or (avant and key[6] != 2)
+                or ((code, other) in MIRANDA and key[6] != 7)
             ):
                 raise ValueError(f"Ha cambiado el servicio de {code}")
             if common != days:
@@ -117,6 +124,8 @@ def informe(pairs, numbers):
             )
             if avant:
                 state = "plazas documentadas #671"
+            if (code, other) in MIRANDA:
+                state = "plazas documentadas #676"
             if usados[code] & days:
                 raise ValueError(f"Más de un tren asignado a {code} en la misma fecha")
             usados[code].update(days)
