@@ -104,8 +104,27 @@ def test_the_two_lines_chain_from_the_malaga_junction_to_granada(
     # la estación de Málaga queda tras los topes de sus vías, a 32 m del final del trazado
     assert all(n.offset_m < 20 for n in (*malaga.nodes[:-1], *granada.nodes))
     assert malaga.nodes[-1].offset_m < 40
+    # Entre las dos bocas de Abdalajís se sigue la curva de la sección 140300075.
+    assert [p.source_id for p in malaga.line.part_spans] == [
+        "osm-relation-11143233",
+        "adif-tramos-v68",
+        "osm-relation-11143233",
+    ]
+    assert not malaga.line.joins_km and not malaga.line.gaps_km
+    tunel = malaga.line.part_spans[1]
+    assert (tunel.km_from, tunel.km_to) == pytest.approx((108.740, 115.963), abs=0.001)
+    for punto in [(-4.7330392, 36.9397559), (-4.7321855, 36.9354848), (-4.7307273, 36.9281884)]:
+        eje = malaga.line.polyline.project(punto)
+        assert eje.offset_m < 0.1 and tunel.km_from < eje.km < tunel.km_to
+    for nodo, codigo in zip(
+        ("la-marota", "santaella", "pb-alora", "paet-los-prados"),
+        ("02000", "02001", "02004", "02005"),
+        strict=True,
+    ):
+        assert malaga.node(nodo).spec.adif_code == codigo
+        assert malaga.node(nodo).spec.source_id == "adif-dependencias-puestos-030"
+    assert malaga.node("paet-los-prados").km == pytest.approx(150.191, abs=0.001)
     # la entrada a Granada sale de otra relación de OSM, y empalma sin hueco
-    assert [p.source_id for p in malaga.line.part_spans] == ["osm-relation-11143233"]
     assert [p.source_id for p in granada.line.part_spans] == [
         "osm-relation-2869549",
         "osm-relation-16228313",
@@ -122,7 +141,7 @@ def test_the_two_lines_chain_from_the_malaga_junction_to_granada(
         (MALAGA, "puente-genil-herrera", 61.434),
         (MALAGA, "antequera-santa-ana", 96.772),
         (MALAGA, "pb-alora", 121.413),
-        (MALAGA, "paet-los-prados", 149.488),
+        (MALAGA, "paet-los-prados", 150.0),
         (MALAGA, "malaga-maria-zambrano", 154.517),
         (GRANADA, "antequera-santa-ana", 96.772),
         (GRANADA, "bif-bobadilla", 105.753),
@@ -150,7 +169,7 @@ def test_single_track_starts_at_archidona_and_loja_is_crossed_on_the_old_line(
     # la entrada a Málaga, desde Los Prados, es mucho más lenta: 50 km/h en el túnel urbano
     into_malaga = malaga.segments[-1]
     assert (into_malaga.max_speed_kmh, into_malaga.typical_speed_kmh) == (160, 50)
-    # ninguna fuente da el punto kilométrico de la bifurcación Gobantes: se sitúa en su desvío
+    # La dependencia B0201 está a unos 175 m de la aguja de Gobantes por la que se enlaza.
     gobantes = malaga.node("bif-gobantes")
     assert gobantes.spec.reference_pk_km is None and gobantes.offset_m < 1
     assert gobantes.km - malaga.node("antequera-santa-ana").km == pytest.approx(6.8, abs=0.1)
@@ -190,7 +209,21 @@ def test_sources_of_the_lines_are_registered(malaga: BuiltNetwork, granada: Buil
     for net in (malaga, granada):
         for part in net.spec.line.geometry_source.parts:
             source = sources[part.source_id]
-            assert source.license == "ODbL 1.0" and source.retrieved_on == "2026-11-12"
+            if part.source_id == "adif-tramos-v68":
+                assert net is malaga and part.adif_sections == ["140300075"]
+                assert (
+                    source.license
+                    == "© Administrador de infraestructuras ferroviarias. Cualquier uso con la mención de autoría indicada en la ficha"
+                )
+                assert source.retrieved_on == "2026-12-16"
+                puestos = sources["adif-dependencias-puestos-030"]
+                assert (
+                    puestos.license == source.license
+                    and puestos.retrieved_on == source.retrieved_on
+                )
+                assert puestos.file and (DATA_DIR / puestos.file).is_file()
+            else:
+                assert source.license == "ODbL 1.0" and source.retrieved_on == "2026-11-12"
             assert source.file == part.file and (DATA_DIR / part.file).exists()
         assert net.spec.line.verification_source_id in sources
         for section in net.spec.attribute_sections:

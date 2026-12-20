@@ -353,7 +353,7 @@ test.describe('Comparador de recorridos: la vista', () => {
       await expect(rutas.first()).toContainText('219,7 km')
       await expect(rutas.first().getByTestId('recorrido-inversion')).toHaveCount(0)
       await expect(rutas.nth(1).locator('.recorrido-titulo')).toHaveText('Por Córdoba')
-      await expect(rutas.nth(1)).toContainText('295,8 km')
+      await expect(rutas.nth(1)).toContainText('295,7 km')
       await expect(rutas.nth(1).getByTestId('recorrido-inversion')).toHaveText('Invierte la marcha en Córdoba.')
       await expect(rutas.last()).toContainText('311,0 km')
       await expect(rutas.last().locator('.recorrido-titulo')).toHaveText(de === 'sevilla-santa-justa' ? 'Por Córdoba y Bobadilla' : 'Por Bobadilla y Córdoba')

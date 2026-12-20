@@ -2186,7 +2186,7 @@ def test_de_sevilla_a_malaga_por_el_chorro_o_por_cordoba(graph: Graph) -> None:
     assert "bif-utrera" in via.node_ids and "utrera" not in via.node_ids
     assert "bobadilla" in via.node_ids and "el-chorro-caminito-del-rey" in via.node_ids
     assert CORDOBA not in via.node_ids
-    assert (route.length_km, route.reverse_node_ids) == (295.8, [CORDOBA])
+    assert (route.length_km, route.reverse_node_ids) == (295.7, [CORDOBA])
     assert route.line_ids == [LAV, LAV_MALAGA]
     # tres trechos: hasta Córdoba, de vuelta a la bifurcación y la línea de Málaga
     assert [(leg.line_id, leg.to_node_id) for leg in route.legs] == [
@@ -2194,7 +2194,7 @@ def test_de_sevilla_a_malaga_por_el_chorro_o_por_cordoba(graph: Graph) -> None:
         (LAV, "bif-malaga"),
         (LAV_MALAGA, malaga),
     ]
-    assert sum(leg.length_km for leg in route.legs) == pytest.approx(295.8, abs=0.11)
+    assert sum(leg.length_km for leg in route.legs) == pytest.approx(295.7, abs=0.11)
     # el tramo entre la bifurcación y Córdoba se recorre dos veces, y Córdoba cuenta una vez
     between = f"{LAV}:cordoba:bif-malaga"
     assert route.segment_ids.count(between) == 2 and route.via.count("Córdoba") == 1
@@ -2206,7 +2206,7 @@ def test_de_sevilla_a_malaga_por_el_chorro_o_por_cordoba(graph: Graph) -> None:
     assert vuelta_mixta.reverse_node_ids == [CORDOBA]
     assert regreso.segment_ids == via.segment_ids[::-1]
     assert regreso.reverse_node_ids == []
-    assert (back.length_km, back.reverse_node_ids) == (295.8, [CORDOBA])
+    assert (back.length_km, back.reverse_node_ids) == (295.7, [CORDOBA])
     assert back.segment_ids == route.segment_ids[::-1]
     # Al cerrar la entrada a Córdoba se conserva el recorrido de vía ibérica.
     closed = find_routes(graph, sevilla, malaga, Scenario(closures=[between]))
