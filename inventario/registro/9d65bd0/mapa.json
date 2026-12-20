@@ -1,0 +1,32 @@
+{
+  "commit": "9d65bd021ad3f42913273986a3b28d936f22bb31",
+  "prueba": "En el visor publicado se tomaron tres muestras seguidas tras abrir el esquema de la línea de Monforte del Cid a Murcia. Se comprueban los puntos de los dos itinerarios en el índice y el detalle, los nueve tramos de la 046 y su acceso a El Reguerón y Murcia. En cada una se comprobaron al menos 950 píxeles de la tinta oscura de la vía, distribuidos en al menos 12 franjas horizontales y 5 verticales del lienzo. Los tiempos incluyen la carga del mapa base y la captura de la pantalla en la máquina de prueba.",
+  "equipos": [
+    {
+      "vista": "movil",
+      "ruta": "/linea/lav-monforte-murcia",
+      "comprobado": "2026-12-20T05:30:27.631Z",
+      "ancho": 413,
+      "alto": 839,
+      "muestras_ms": [
+        17460,
+        18261,
+        18952
+      ],
+      "errores": 0
+    },
+    {
+      "vista": "escritorio",
+      "ruta": "/linea/lav-monforte-murcia",
+      "comprobado": "2026-12-20T05:30:46.620Z",
+      "ancho": 1440,
+      "alto": 900,
+      "muestras_ms": [
+        16077,
+        17243,
+        18297
+      ],
+      "errores": 0
+    }
+  ]
+}

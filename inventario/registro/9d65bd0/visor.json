@@ -1,0 +1,165 @@
+{
+  "commit": "9d65bd021ad3f42913273986a3b28d936f22bb31",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-20T06:29:41+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-20T05:30:00.050Z",
+    "fin": "2026-12-20T05:31:35.480Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 846,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/lav-monforte-murcia:callosa-de-segura-cox:orihuela-miguel-hernandez",
+        "identificador": "detalle-tramo",
+        "t": 10294,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/lav-monforte-murcia:orihuela-miguel-hernandez:beniel",
+        "identificador": "detalle-tramo",
+        "t": 4197,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/alicante-elx-murcia:orihuela-miguel-hernandez:beniel",
+        "identificador": "detalle-tramo",
+        "t": 4737,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/lav-monforte-murcia:bif-murcia:bif-vinalopo",
+        "identificador": "detalle-tramo",
+        "t": 3057,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/murcia-cartagena:bif-el-regueron:balsicas-mar-menor",
+        "identificador": "detalle-tramo",
+        "t": 6023,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/alicante-elx-murcia:orihuela-miguel-hernandez:beniel/cierre/2026-12-21/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 6045,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/alicante-terminal/murcia-del-carmen",
+        "identificador": "comparador",
+        "t": 2250,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/murcia-del-carmen/alicante-terminal",
+        "identificador": "comparador",
+        "t": 1794,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-21",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 8
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 72
+  },
+  "movil": {
+    "inicio": "2026-12-20T05:31:35.624Z",
+    "fin": "2026-12-20T05:32:31.622Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 869,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/lav-monforte-murcia:callosa-de-segura-cox:orihuela-miguel-hernandez",
+        "identificador": "detalle-tramo",
+        "t": 3613,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/lav-monforte-murcia:orihuela-miguel-hernandez:beniel",
+        "identificador": "detalle-tramo",
+        "t": 2866,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/alicante-elx-murcia:orihuela-miguel-hernandez:beniel",
+        "identificador": "detalle-tramo",
+        "t": 3202,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/lav-monforte-murcia:bif-murcia:bif-vinalopo",
+        "identificador": "detalle-tramo",
+        "t": 3482,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/murcia-cartagena:bif-el-regueron:balsicas-mar-menor",
+        "identificador": "detalle-tramo",
+        "t": 2849,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/alicante-elx-murcia:orihuela-miguel-hernandez:beniel/cierre/2026-12-21/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 6767,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/alicante-terminal/murcia-del-carmen",
+        "identificador": "comparador",
+        "t": 2609,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/murcia-del-carmen/alicante-terminal",
+        "identificador": "comparador",
+        "t": 2049,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-21",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "tiles.openfreemap.org net::ERR_ABORTED": 2
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 72
+  }
+}

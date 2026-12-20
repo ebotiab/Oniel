@@ -1,0 +1,33 @@
+{
+  "commit_del_mapa": "9d65bd021ad3f42913273986a3b28d936f22bb31",
+  "ediciones": {
+    "cp-raiano-2026-12-16": "1048fe2ed91bdbf03d72cf1b991f4737c54b8bf937726c90dcd9d944835ea9b3",
+    "cp-raiano-2026-12-19": "ba13af42909adf89f7043842d9b0005edf553b7a1af78e4b7c9af8c3948552f1",
+    "fgc-rl2-2026-12-16": "d196195a2981dbf8e6fba64b10013b810430630b818b6652f165494252b53f28",
+    "iryo-gtfs-no-oficial-2026-11-18": "3ea330312cf4171880990abe5f1fccddaec6daf2b13001ad1daea9a3510e2570",
+    "ouigo-gtfs-nap-2026-11-12": "27d4b22dea390d1db98d5460bb4a51f17d528828d815862e73bd6a7268b89638",
+    "renfe-gtfs-av-ld-md-2026-12-16": "2040fc11060bfd986908a236873c8acfa74e677b193f75f4f9a82d7cc1fc379b",
+    "renfe-gtfs-av-ld-md-2026-12-17": "7deeab21910fdd003def6161705eae845727f3648d5777777510d1c5f2f67346",
+    "renfe-gtfs-av-ld-md-2026-12-18": "557056acfe29f3ae0d8b90e1c12294fcccc3ac4baf5970e641f8118adfec6514",
+    "renfe-gtfs-av-ld-md-2026-12-19": "45dbadd991f5648eef68554c65aa91369730ebe79667e6ffefac937df430ff08",
+    "sncf-horarios-abiertos-2026-12-16": "80e0886fb460c5aa6dfe73a8a7e4e842487469ac10970040abd7af7deb30d676",
+    "sncf-horarios-abiertos-2026-12-17": "3a404f8fcd6f0c249481333d5720bd4ab7f4797ef39163918572ee9f42d9083d",
+    "sncf-horarios-abiertos-2026-12-18": "206ee96aaa81889912d677a2fd2e2288999e57c60cf14006d4d4bf1cf087c1a3"
+  },
+  "fase": "contraste con la importación aislada",
+  "incidencias": {
+    "varios patrones de referencia": 7
+  },
+  "patrones": {
+    "anterior al corte": 40,
+    "discrepancias": 5,
+    "geografía pendiente": 206,
+    "pendiente de comprobar en producción": 600,
+    "revisar incidencias": 6,
+    "ámbito por contrastar": 14
+  },
+  "sha256_cobertura": "3f013337faf4340c688c30e54279f22ddbb725d69dc9c48b84060102b8f4819c",
+  "sha256_importación": "eeffd98f167fa8b033be0b62dd46e6f69810d9a16388e1b77d5f5d99e9b595a1",
+  "sha256_inventario": "400717a642f7e963e306a8eec672037c38d6d0f8e5bf17c28ce028f01da9a18b",
+  "trenes_día": 82967
+}
