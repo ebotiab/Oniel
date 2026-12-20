@@ -1,0 +1,227 @@
+{
+  "pan17": {
+    "edicion": "20261217043205",
+    "desde": "2026-12-17",
+    "hasta": "2026-12-31",
+    "lineas": [
+      "41",
+      "E1",
+      "E3",
+      "E3a",
+      "E4",
+      "FCC",
+      "FE",
+      "L3",
+      "T0",
+      "T1",
+      "TG1",
+      "TG2",
+      "TR"
+    ],
+    "calendarios": 24,
+    "excepciones": {
+      "2": 21
+    },
+    "viajes": 6892,
+    "patrones_con_fechas": 95,
+    "viajes_e1": 835,
+    "estaciones_e1": 50,
+    "patrones_e1": {
+      "revisar": 2,
+      "excluido": 11,
+      "regional": 14
+    },
+    "trenes_dia_e1": {
+      "revisar": 8,
+      "excluido": 876,
+      "regional": 505
+    },
+    "sin_registros_e1": [
+      "2026-12-24",
+      "2026-12-25",
+      "2026-12-31"
+    ],
+    "fechas_con_servicio_e1": 9,
+    "fechas_fuera_de_la_vigencia_e1": 994,
+    "trenes_dia_e1_anteriores_al_corte": 465,
+    "secuencias_incompletas": 92,
+    "saltos_en_periodo": 141,
+    "indicadores_de_sentido_variables_e1": 6
+  },
+  "pan18": {
+    "edicion": "20261218043225",
+    "desde": "2026-12-18",
+    "hasta": "2026-12-31",
+    "lineas": [
+      "41",
+      "E1",
+      "E3",
+      "E3a",
+      "E4",
+      "FCC",
+      "FE",
+      "L3",
+      "T0",
+      "T1",
+      "TG1",
+      "TG2",
+      "TR"
+    ],
+    "calendarios": 30,
+    "excepciones": {
+      "2": 20
+    },
+    "viajes": 7993,
+    "patrones_con_fechas": 95,
+    "viajes_e1": 835,
+    "estaciones_e1": 50,
+    "patrones_e1": {
+      "revisar": 2,
+      "excluido": 11,
+      "regional": 14
+    },
+    "trenes_dia_e1": {
+      "revisar": 8,
+      "excluido": 876,
+      "regional": 505
+    },
+    "sin_registros_e1": [
+      "2026-12-24",
+      "2026-12-25",
+      "2026-12-31"
+    ],
+    "fechas_con_servicio_e1": 9,
+    "fechas_fuera_de_la_vigencia_e1": 994,
+    "trenes_dia_e1_anteriores_al_corte": 296,
+    "secuencias_incompletas": 92,
+    "saltos_en_periodo": 141,
+    "indicadores_de_sentido_variables_e1": 6
+  },
+  "transitous19": {
+    "edicion": "20261219043158",
+    "desde": "2026-12-19",
+    "hasta": "2027-01-24",
+    "lineas": [
+      "41",
+      "E1",
+      "E3",
+      "E3a",
+      "E4",
+      "FCC",
+      "FE",
+      "L3",
+      "T0",
+      "T1",
+      "TG1",
+      "TG2",
+      "TR"
+    ],
+    "calendarios": 35,
+    "excepciones": {
+      "2": 29
+    },
+    "viajes": 10663,
+    "patrones_con_fechas": 103,
+    "viajes_e1": 1504,
+    "estaciones_e1": 50,
+    "patrones_e1": {
+      "excluido": 11,
+      "regional": 15,
+      "revisar": 3
+    },
+    "trenes_dia_e1": {
+      "excluido": 1834,
+      "regional": 938,
+      "revisar": 16
+    },
+    "sin_registros_e1": [
+      "2027-01-04",
+      "2027-01-05",
+      "2027-01-06",
+      "2027-01-07",
+      "2027-01-08",
+      "2027-01-11",
+      "2027-01-12",
+      "2027-01-13",
+      "2027-01-14",
+      "2027-01-15",
+      "2027-01-18",
+      "2027-01-19",
+      "2027-01-20",
+      "2027-01-21",
+      "2027-01-22"
+    ],
+    "fechas_con_servicio_e1": 21,
+    "fechas_fuera_de_la_vigencia_e1": 0,
+    "trenes_dia_e1_anteriores_al_corte": 127,
+    "secuencias_incompletas": 164,
+    "saltos_en_periodo": 301,
+    "indicadores_de_sentido_variables_e1": 7
+  },
+  "pan17_a_pan18": [
+    {
+      "dia": "2026-12-24",
+      "estado": "falta oferta en al menos una edición",
+      "antes": 0,
+      "despues": 0
+    },
+    {
+      "dia": "2026-12-25",
+      "estado": "falta oferta en al menos una edición",
+      "antes": 0,
+      "despues": 0
+    },
+    {
+      "dia": "2026-12-31",
+      "estado": "falta oferta en al menos una edición",
+      "antes": 0,
+      "despues": 0
+    }
+  ],
+  "pan18_a_transitous19": [
+    {
+      "dia": "2026-12-24",
+      "estado": "falta oferta en al menos una edición",
+      "antes": 0,
+      "despues": 156
+    },
+    {
+      "dia": "2026-12-25",
+      "estado": "falta oferta en al menos una edición",
+      "antes": 0,
+      "despues": 49
+    },
+    {
+      "dia": "2026-12-27",
+      "estado": "cambios de oferta",
+      "solo_anterior": 5,
+      "solo_nueva": 0
+    },
+    {
+      "dia": "2026-12-31",
+      "estado": "falta oferta en al menos una edición",
+      "antes": 0,
+      "despues": 156
+    }
+  ],
+  "filas_del_cuadro_con_parada_en_Arroa": 10,
+  "visor": {
+    "commit": "ec3a962c00618953a316c1f753721751a4374c81",
+    "operadores": [
+      "cp",
+      "fgc",
+      "iryo",
+      "renfe",
+      "sncf"
+    ],
+    "nodos": 1498,
+    "estaciones_e1": 50,
+    "proximidad_250m": [
+      [
+        "Pasaia",
+        "pasaia",
+        211
+      ]
+    ]
+  }
+}
