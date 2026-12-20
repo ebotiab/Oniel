@@ -47,6 +47,7 @@ from rosales import enlace as enlace_rosales
 from sagrera import alignment, girona, replace_lateral
 from sagunt import contraste as sagunt
 from torralba import delicias, torralba
+from travesia_madrid import travesia
 from trubia import AGUJA as TRUBIA
 from trubia import PASO as SOTO_762
 from trubia import contraste as acceso_trubia
@@ -310,6 +311,9 @@ class Network:
         )
         control_ign["019100040"] = salida_pio(
             lambda k: checked_path(records, k, base), project(lines["019100040"])
+        )
+        control_ign.update(
+            travesia(lambda k: checked_path(records, k, base), lambda k: project(lines[k]))
         )
         control_ign["011000410"] = zumarraga(
             lambda k: checked_path(records, k, base), project(lines["011000410"])

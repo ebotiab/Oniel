@@ -25,6 +25,7 @@ import olmedo
 import orihuela
 import principe_pio
 import sagunt
+import travesia_madrid as madrid
 from agujas import EXTREMOS, comunes_publicados
 from albacete import ALACANT, BIFURCACION, CONVENCIONAL
 from albacete import LINEAS as LINEAS_ALBACETE
@@ -214,6 +215,66 @@ def intervals(geometry, length, line, tolerance=40):
         within[indexes] = accepted
     spans = whole_metres(within, length)
     return spans, sorted(identifiers) if spans else [], round(deviation, 1)
+
+
+def pasillo_verde(part, manifest):
+    """La 910 se mide en PK decrecientes. En Atocha se sigue la vía que llega."""
+    clave = part.section.key
+    eje = part.section.contraste_ign
+    if clave not in {madrid.PIO, madrid.ATOCHA} or eje is None:
+        return None
+    pasillo = manifest.get(f"lines/{madrid.PASILLO}.json")
+    if pasillo is None:
+        return None
+    tramo = madrid.PIRAMIDES if clave == madrid.PIO else madrid.LLEGADA
+    via = segment_lines(pasillo).get(tramo)
+    if via is None or pasillo["line"]["gauge_mm"] != 1668:
+        return None
+    auxiliares = []
+    origen = Point(via.coords[0])
+    destino = Point(via.coords[-1])
+    if clave == madrid.PIO:
+        # El punto de parada está al sur de la división 019100030/040 de V68.
+        # Los 107 m de andén están ya dibujados en la línea hacia Pinar.
+        norte = manifest.get(f"lines/{principe_pio.LINEA}.json")
+        if not norte or norte["line"]["gauge_mm"] != 1668:
+            return None
+        salida = segment_lines(norte).get(principe_pio.SALIDA)
+        if salida is None or salida.coords[0] != via.coords[0]:
+            return None
+        limite = Point(eje.coords[0])
+        anden = substring(salida, 0, salida.project(limite))
+        if (
+            not 107 < anden.length < 108
+            or salida.distance(limite) > 0.3
+            or anden.hausdorff_distance(substring(eje, 0, eje.project(origen))) > 3
+            or via.hausdorff_distance(substring(eje, eje.project(origen), eje.length)) > 22
+            or destino.distance(Point(eje.coords[-1])) > 22
+        ):
+            return None
+        auxiliares.append((principe_pio.SALIDA, anden))
+        fuente = {"tramo": tramo, "fuente": "ign-900-sur", "andén": principe_pio.SALIDA}
+    else:
+        tunel = manifest.get(f"lines/{madrid.TUNEL}.json")
+        if not tunel or tunel["line"]["gauge_mm"] != 1668:
+            return None
+        salida = segment_lines(tunel).get(madrid.SALIDA)
+        if (
+            salida is None
+            or salida.coords[0] != via.coords[-1]
+            or via.hausdorff_distance(eje) > 8
+            or origen.distance(Point(eje.coords[0])) > 8
+            or destino.distance(Point(eje.coords[-1])) > 5
+        ):
+            return None
+        fuente = {"tramo": tramo, "fuente": "ign-900-ato", "continuación": madrid.SALIDA}
+    if part.start or part.end != part.section.length:
+        raise ValueError(f"Se ha dividido la sección de la 910 en {clave}")
+    modelo = LineGeometry([pasillo], only=tramo, comunes=auxiliares)
+    spans, ids, desvio = intervals(eje.reverse(), part.length, modelo)
+    if spans != [(0, part.length)] or set(ids) != {tramo, *(k for k, _ in auxiliares)}:
+        return None
+    return spans, ids, desvio, fuente
 
 
 def via_de_paso(part, entry):
@@ -937,6 +998,14 @@ def contrast(axes, manifest, links, identified=None, pairs=None, sections=None):
                     and not reference
                 ):
                     via = via_de_paso(part, manifest[f"lines/{principe_pio.LINEA}.json"])
+                    if via:
+                        spans, ids, max_d, reference = via
+                if (
+                    part.section.key in {madrid.PIO, madrid.ATOCHA}
+                    and madrid.PASILLO in lines
+                    and not reference
+                ):
+                    via = pasillo_verde(part, manifest)
                     if via:
                         spans, ids, max_d, reference = via
                 if part.section.key in TRAMOS_LEVANTE and LINEA_LEVANTE in lines and not reference:
