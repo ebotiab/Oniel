@@ -960,7 +960,7 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
     renfe_passes += 33 * 7 + 24 * 17  # Zafra y Los Rosales
     renfe_passes += 40 + 40  # Haro: un paso publicado y otro estimado por variante
     renfe_passes += 854 + 288 + 6 + 2 * 2  # accesos de Ourense y Santiago compartidos con la 822
-    renfe_passes += 2  # los dos pasos de la 842 acreditados el 17 de noviembre
+    renfe_passes += 5  # cinco variantes del 04515 y el 04384 con 52 pasos fechados por la 842
     renfe_passes += (
         3452 + 248
     )  # la de A Coruña a Vigo, sin contar por la directa los trenes de Portela
@@ -3869,6 +3869,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
             + 6  # Diez túneles de Ourense a Santiago por la 082 y la 822 (IGN)
             + 1  # Os Casares entre Meamán y Taboadela, línea 982 (IGN)
             + 5  # Pasillo Verde y Recoletos (tres del IGN y dos vías de OSM)
+            + 1  # Archivo de posiciones de Renfe en Conxo (Valfiguer)
             + 1  # Ficha de Adif AV de la variante de Pajares, con los anchos de cada tubo
             + 4  # paradas del Jalón, dos relaciones y estudio de Transportes
             + 3  # dependencias y dos anejos del estudio de Hortaleza
@@ -4642,7 +4643,11 @@ async def test_el_grupo_respeta_el_dia_el_orden_y_las_ausencias(client: httpx.As
     runs = (await client.get(f"/api/segments/{tramo}/services", params={"date": day})).json()
     other = next(p["service"]["id"] for p in runs["passes"] if p["service"]["id"] != known)
     ids = [other, "sin-coincidencia", known, other]
-    for date, source in ((day, "renfe-conxo-04384"), ("2026-12-11", None)):
+    for date, source in (
+        (day, "renfe-conxo-04384"),
+        ("2026-12-10", None),
+        ("2026-12-11", "renfe-conxo-valfiguer-20261220"),
+    ):
         res = await client.get("/api/services", params={"date": date, "ids": ids})
         assert res.status_code == 200
         details = res.json()
@@ -4679,11 +4684,11 @@ async def test_la_consulta_de_varios_trenes_es_acotada(client: httpx.AsyncClient
 async def test_la_842_exige_evidencia_del_dia_aunque_coincida_el_viaje(
     client: httpx.AsyncClient,
 ) -> None:
-    """La edición del 08/11 conserva el mismo trip_id del 04384 en las dos fechas."""
+    """La edición del 08/11 conserva el mismo trip_id del 04384 en las tres fechas."""
     tramo = "enlace-conxo:bif-conxo:bif-rio-sar"
     comun = "lav-ourense-santiago:bif-a-grandeira:bif-conxo"
     service_id = "0438412026-11-07"
-    for dia, acreditado in (("2026-11-17", True), ("2026-12-11", False)):
+    for dia, acreditado in (("2026-11-17", True), ("2026-12-10", False), ("2026-12-11", True)):
         params = {"date": dia}
         link = (await client.get(f"/api/segments/{tramo}/services", params=params)).json()
         assert len(link["passes"]) == (2 if acreditado else 0)
@@ -4697,7 +4702,11 @@ async def test_la_842_exige_evidencia_del_dia_aunque_coincida_el_viaje(
         servicio = (await client.get(f"/api/services/{service_id}", params=params)).json()
         assert servicio["itinerary"] == {
             "line_id": "enlace-conxo",
-            "source_id": "renfe-conxo-04384" if acreditado else None,
+            "source_id": (
+                "renfe-conxo-04384" if dia == "2026-11-17" else "renfe-conxo-valfiguer-20261220"
+            )
+            if acreditado
+            else None,
         }
         pasos = (await client.get(f"/api/segments/{comun}/services", params=params)).json()[
             "passes"

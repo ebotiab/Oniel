@@ -350,7 +350,7 @@ Un cierre de todo el día en el tramo de ancho estándar de Portbou a la fronter
 | Ourense – bifurcación de Conxo (tres tramos, 11/12/2026) | 45 | Ninguno. Los dos itinerarios comparten la entrada desde Ourense |
 | Conxo – Santiago / Santiago – Río Sar (11/12/2026) | 43 / 53 | Diez en cada brazo pueden rodear el cierre por Conxo |
 | Vallecas – Los Gavilanes, enlace de Perales del Río (18/12/2026) | 8 | Al cerrar la 068, los cuatro AVE entre Barcelona y Sevilla y los dos de Málaga tienen otro camino por Atocha, con inversión. Para los dos de Granada el camino más corto en kilómetros pasa por Moreda, Albacete y València. Son posibilidades del grafo, no desvíos anunciados. |
-| Enlace de Conxo (11/12/2026) | 0 acreditados | El itinerario del 04515 y del 04384 está pendiente ese día |
+| Enlace de Conxo (11/12/2026) | 2 acreditados | El 04515 y el 04384 pueden rodear el cierre por Santiago |
 | Eje Atlántico, excepto Santiago – Río Sar (catorce tramos, 11/12/2026) | 35 a 64 | Ninguno en la red que se analizó entonces. La comprobación del 18 de diciembre ya incluye las variantes de Padrón, Portela y Cesantes |
 | Bifurcación La Sagra – Toledo (ramal de Toledo) | 30 | Ninguno. Toledo es final de línea y solo se llega a ella por el ramal (trenes del 20 de noviembre de 2026) |
 | Bifurcación Huesca – Tardienta – Huesca (línea de Zaragoza a Huesca, dos tramos) | 4 | Ninguno. A Tardienta y a Huesca solo llega esta línea entre las cargadas: la convencional de Zaragoza a Tardienta no lo está (trenes del 20 de noviembre de 2026) |
