@@ -1018,6 +1018,11 @@ def test_validate_reports_the_rules_and_no_problems() -> None:
         "guadalajara-casetas.json": {},
         "madrid-guadalajara.json": {},
         "enlace-cambiador-zaragoza.json": {"lleida-tudela-cambiador-zaragoza": 33},
+        "enlace-cambiador-plasencia-de-jalon.json": {
+            "calatayud-tudela-por-el-cambiador": 24,
+            "calatayud-pamplona-por-el-cambiador": 3,
+            "madrid-tudela-por-el-cambiador": 53,
+        },
         LINK_ALJUCEN_SPEC.name: {},
         LINK_MADRID_SPEC.name: {"principe-pio-atocha": 12},
     }

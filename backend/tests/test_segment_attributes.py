@@ -218,6 +218,7 @@ def test_validate_reports_coverage_and_unregistered_sources(tmp_path: Path) -> N
         # a Camp de Tarragona, el mixto hasta Castelló (18 tramos) y el estándar del último, que
         # además va a otra tensión
         other = {
+            "enlace-cambiador-plasencia-de-jalon": 3,
             "enlace-pasillo-verde": 3,
             "enlace-tunel-sol": 2,
             "villalba-segovia": 14,
@@ -293,6 +294,7 @@ def test_validate_reports_coverage_and_unregistered_sources(tmp_path: Path) -> N
         # bifurcación Planetario a Humanes, tres tramos con catenaria en una línea sin electrificar,
         # y los tres de la variante de Pajares, a 25 kV en una línea a 3 kV
         wired = {
+            "enlace-cambiador-plasencia-de-jalon": 3,
             "la-isla-san-nicolas": 7,
             "enlace-pasillo-verde": 3,
             "enlace-tunel-sol": 2,
@@ -1004,6 +1006,11 @@ def test_every_segment_of_every_loaded_line_has_its_signalling_with_source_and_d
                         value.value
                         == {"proteccion_tren": "asfa", "bloqueo": "bau", "mando": "ctc"}[attribute]
                     )
+                    continue
+                if net.spec.line.id == "enlace-cambiador-plasencia-de-jalon":
+                    assert value.checked_on == dt.date(2026, 12, 20)
+                    assert value.source_id == DR
+                    assert value.value == "sin_dato_publicado"
                     continue
                 if net.spec.line.id == "enlace-tunel-sol":
                     assert value.checked_on == dt.date(2026, 12, 20)

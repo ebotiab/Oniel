@@ -1,0 +1,333 @@
+{
+  "line": {
+    "id": "enlace-cambiador-plasencia-de-jalon",
+    "name": "Enlace del cambiador de Plasencia de Jalón",
+    "short_name": "052 y 282",
+    "sort_order": 141,
+    "zone": "aragon-navarra-rioja",
+    "mode": "ferrocarril",
+    "infrastructure_manager": "adif",
+    "link_of": "lav-madrid-barcelona",
+    "link_towards": "calatayud",
+    "tracks": 1,
+    "description": "Los trenes de Madrid a Pamplona y Logroño dejan la línea de alta velocidad después de Calatayud. Se acercan al cambiador por la 052, de ancho estándar. Desde allí siguen por la 282, de ancho ibérico, hasta incorporarse a la vía convencional hacia Grisén. En sentido contrario cambian de ancho antes de entrar en la línea de Madrid.",
+    "geometry_source": {
+      "source_id": "osm-way-75916844",
+      "parts": [
+        {
+          "source_id": "osm-way-75916844",
+          "file": "raw/osm/via_75916844_plasencia_jalon_2026-12-20.json",
+          "way_id": 75916844,
+          "from": [
+            -1.2639277,
+            41.6755238
+          ],
+          "to": [
+            -1.23138,
+            41.6932018
+          ],
+          "trim": true
+        },
+        {
+          "source_id": "osm-way-138477723",
+          "file": "raw/osm/via_138477723_plasencia_jalon_2026-12-20.json",
+          "way_id": 138477723,
+          "from": [
+            -1.23138,
+            41.6932018
+          ],
+          "to": [
+            -1.2280962,
+            41.696325
+          ],
+          "trim": true
+        },
+        {
+          "source_id": "osm-way-204467779",
+          "file": "raw/osm/via_204467779_plasencia_jalon_2026-12-20.json",
+          "way_id": 204467779,
+          "from": [
+            -1.2280962,
+            41.696325
+          ],
+          "to": [
+            -1.2237038,
+            41.6999597
+          ],
+          "trim": true
+        },
+        {
+          "source_id": "osm-way-1221613439",
+          "file": "raw/osm/via_1221613439_plasencia_jalon_2026-12-20.json",
+          "way_id": 1221613439,
+          "from": [
+            -1.2237038,
+            41.6999597
+          ],
+          "to": [
+            -1.2208949,
+            41.7020179
+          ],
+          "trim": true
+        }
+      ]
+    },
+    "verification_source_id": "adif-tramos-v68"
+  },
+  "operators": [
+    {
+      "id": "adif",
+      "name": "Adif / Adif Alta Velocidad",
+      "role": "administrador_infraestructura",
+      "source_id": "adif-mapa-red"
+    },
+    {
+      "id": "renfe",
+      "name": "Renfe Viajeros",
+      "role": "operador",
+      "source_id": "renfe-gtfs-av-ld-md"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "bif-plasencia-de-jalon",
+      "name": "Bifurcación de Plasencia de Jalón",
+      "kind": "bifurcacion",
+      "position": {
+        "lon": -1.2639277,
+        "lat": 41.6755238
+      },
+      "shared": true,
+      "anchor_geometry": true
+    },
+    {
+      "id": "union-plasencia-de-jalon",
+      "name": "Confluencia de Plasencia de Jalón",
+      "kind": "bifurcacion",
+      "position": {
+        "lon": -1.23138,
+        "lat": 41.6932018
+      },
+      "source_id": "osm-way-138477723",
+      "rank": "secundario",
+      "description": "Las dos vías que vienen de la línea de alta velocidad se reúnen aquí en una sola antes de llegar al cambiador."
+    },
+    {
+      "id": "cambiador-plasencia-de-jalon",
+      "name": "Cambiador de Plasencia de Jalón",
+      "kind": "cambiador",
+      "position": {
+        "lon": -1.2280962,
+        "lat": 41.696325
+      },
+      "source_id": "osm-way-204467779",
+      "adif_code": "70715",
+      "rank": "principal",
+      "description": "Los trenes adaptan aquí la separación entre las ruedas. Pasan de 1.435 a 1.668 mm en dirección a Grisén y de 1.668 a 1.435 mm hacia Madrid."
+    },
+    {
+      "id": "aguja-plasencia-de-jalon",
+      "name": "Aguja de Plasencia de Jalón",
+      "kind": "bifurcacion",
+      "position": {
+        "lon": -1.2208949,
+        "lat": 41.7020179
+      },
+      "shared": true,
+      "anchor_geometry": true
+    }
+  ],
+  "connections": [
+    {
+      "id": "convencional-plasencia-de-jalon-tudela",
+      "node_id": "aguja-plasencia-de-jalon",
+      "name": "Vía de ancho ibérico por Grisén",
+      "towards": "Cabañas de Ebro, donde se une a la línea de Zaragoza a Castejón y Logroño",
+      "to_node_id": "cabanas-de-ebro",
+      "towards_back": "la aguja de Plasencia de Jalón, donde se toma el ramal del cambiador hacia Madrid",
+      "status": "no_cargada",
+      "sketch": [
+        [
+          -1.16596979,
+          41.74526743
+        ],
+        [
+          -1.1684037,
+          41.7883119
+        ]
+      ]
+    }
+  ],
+  "attribute_sections": [
+    {
+      "attribute": "tracks",
+      "value": 2,
+      "from_node": "bif-plasencia-de-jalon",
+      "to_node": "union-plasencia-de-jalon",
+      "source_id": "adif-nav7160-052",
+      "checked_on": "2026-12-20",
+      "note": "La norma NAV 7-1-6.0 recoge dos vías. Las vías 75916844 y 138477723 de OpenStreetMap confluyen en la aguja 1518381008."
+    },
+    {
+      "attribute": "tracks",
+      "value": 1,
+      "from_node": "union-plasencia-de-jalon",
+      "to_node": "cambiador-plasencia-de-jalon",
+      "source_id": "osm-way-138477723",
+      "checked_on": "2026-12-20",
+      "note": "De la aguja común a la instalación queda una vía de paso."
+    },
+    {
+      "attribute": "tracks",
+      "value": 1,
+      "from_node": "cambiador-plasencia-de-jalon",
+      "to_node": "aguja-plasencia-de-jalon",
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-20",
+      "note": "Vía única de la línea 282 hasta la aguja de la línea 200. Se descartan las vías con topera."
+    },
+    {
+      "attribute": "gauge",
+      "value": "estandar",
+      "from_node": "bif-plasencia-de-jalon",
+      "to_node": "cambiador-plasencia-de-jalon",
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-20",
+      "note": "La 052 mantiene el ancho estándar hasta el cambiador."
+    },
+    {
+      "attribute": "electrification",
+      "value": "25 kV 50 Hz",
+      "from_node": "bif-plasencia-de-jalon",
+      "to_node": "cambiador-plasencia-de-jalon",
+      "source_id": "osm-way-75916844",
+      "checked_on": "2026-12-20",
+      "note": "Las vías 75916844 y 138477723 indican 25.000 V y 50 Hz."
+    },
+    {
+      "attribute": "gauge",
+      "value": "iberico",
+      "from_node": "cambiador-plasencia-de-jalon",
+      "to_node": "aguja-plasencia-de-jalon",
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-20",
+      "note": "La 282 llega a la línea convencional con ancho ibérico."
+    },
+    {
+      "attribute": "electrification",
+      "value": "3 kV CC",
+      "from_node": "cambiador-plasencia-de-jalon",
+      "to_node": "aguja-plasencia-de-jalon",
+      "source_id": "osm-way-204467779",
+      "checked_on": "2026-12-20",
+      "note": "Las vías 204467779 y 1221613439 indican 3.000 V de corriente continua."
+    },
+    {
+      "attribute": "proteccion_tren",
+      "value": "sin_dato_publicado",
+      "from_node": "bif-plasencia-de-jalon",
+      "to_node": "aguja-plasencia-de-jalon",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-20",
+      "note": "El mapa 4 de la Declaración sobre la Red 2026 no distingue los accesos 052 y 282 de las líneas de Madrid a Zaragoza. La señalización de las dos líneas principales no basta para deducir la de estos ramales."
+    },
+    {
+      "attribute": "bloqueo",
+      "value": "sin_dato_publicado",
+      "from_node": "bif-plasencia-de-jalon",
+      "to_node": "aguja-plasencia-de-jalon",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-20",
+      "note": "El mapa 4 de la Declaración sobre la Red 2026 no distingue los accesos 052 y 282 de las líneas de Madrid a Zaragoza. La señalización de las dos líneas principales no basta para deducir la de estos ramales."
+    },
+    {
+      "attribute": "mando",
+      "value": "sin_dato_publicado",
+      "from_node": "bif-plasencia-de-jalon",
+      "to_node": "aguja-plasencia-de-jalon",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-20",
+      "note": "El mapa 4 de la Declaración sobre la Red 2026 no distingue los accesos 052 y 282 de las líneas de Madrid a Zaragoza. La señalización de las dos líneas principales no basta para deducir la de estos ramales."
+    }
+  ],
+  "stop_mappings": {
+    "60000": {
+      "exits": [
+        "bif-plasencia-de-jalon"
+      ],
+      "via": {
+        "line": "lav-madrid-barcelona",
+        "node": "bif-plasencia-de-jalon"
+      }
+    },
+    "70600": {
+      "exits": [
+        "bif-plasencia-de-jalon"
+      ],
+      "via": {
+        "line": "lav-madrid-barcelona",
+        "node": "bif-plasencia-de-jalon"
+      }
+    },
+    "81202": {
+      "exits": [
+        "aguja-plasencia-de-jalon"
+      ],
+      "via": {
+        "line": "zaragoza-castejon-logrono",
+        "node": "cabanas-de-ebro"
+      }
+    },
+    "80100": {
+      "exits": [
+        "aguja-plasencia-de-jalon"
+      ],
+      "via": [
+        {
+          "line": "zaragoza-castejon-logrono",
+          "node": "cabanas-de-ebro"
+        },
+        {
+          "line": "castejon-pamplona",
+          "node": "castejon-de-ebro"
+        }
+      ]
+    }
+  },
+  "corridor_filter": {
+    "min_node_stops": 1,
+    "description": "No hay paradas comerciales en el enlace. Las secuencias de dos paradas seguidas distinguen los trenes que evitan Zaragoza de los que entran en Delicias."
+  },
+  "route_overrides": [
+    {
+      "id": "calatayud-tudela-por-el-cambiador",
+      "description": "Los trenes de Madrid al valle del Ebro que paran en Calatayud y Tudela dejan la línea de Barcelona en la bifurcación de Plasencia de Jalón. Evitan así entrar en Zaragoza.",
+      "consecutive_stop_ids": [
+        "70600",
+        "81202"
+      ],
+      "from_stop_id": "70600",
+      "to_stop_id": "81202"
+    },
+    {
+      "id": "calatayud-pamplona-por-el-cambiador",
+      "description": "Los trenes que van de Calatayud a Pamplona sin parar en Tudela salen por la misma bifurcación de Plasencia de Jalón.",
+      "consecutive_stop_ids": [
+        "70600",
+        "80100"
+      ],
+      "from_stop_id": "70600",
+      "to_stop_id": "80100"
+    },
+    {
+      "id": "madrid-tudela-por-el-cambiador",
+      "description": "Cuando las paradas de Madrid y Tudela son consecutivas, el tren recorre la línea de alta velocidad hasta la bifurcación de Plasencia de Jalón sin parar en Calatayud.",
+      "consecutive_stop_ids": [
+        "60000",
+        "81202"
+      ],
+      "from_stop_id": "60000",
+      "to_stop_id": "81202"
+    }
+  ]
+}

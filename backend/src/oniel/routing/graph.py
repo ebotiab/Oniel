@@ -1145,7 +1145,12 @@ def find_routes(
     # Cada pasada enumera todos los candidatos hasta el radio, incluidos los empates.
     # Los posteriores no afectan a los ya aceptados. Si faltan, ampliamos sin tope.
     lower = g.distances_to(to_node_id)
-    radius = _Radius(max(1.0, lower.get(from_node_id, 0.0) * 2))
+    # La salida de Plasencia de Jalón multiplica los caminos largos por el Ebro.
+    # Probar primero un 25 % de margen sobre la cota inferior. Cuando no basta,
+    # retomar los mismos radios de búsqueda, sin cambiar el límite de rodeo.
+    minimum = lower.get(from_node_id, 0.0)
+    regular = max(1.0, minimum * 2)
+    radius = _Radius(max(1.0, minimum * 1.25))
     while True:
         radius.exceeded = False
         found = [
@@ -1181,7 +1186,7 @@ def find_routes(
             and _raw_length(kept[0][1]) * max_ratio <= radius.km
         ):
             break
-        radius.km *= 2
+        radius.km = regular if radius.km < regular else radius.km * 2
     return [_route(g, start, steps) for start, steps in kept]
 
 

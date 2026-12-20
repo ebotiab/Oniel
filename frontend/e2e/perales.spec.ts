@@ -25,7 +25,14 @@ for (const { origen, destino, ave, iryo } of sentidos) {
     await expect(page.getByTestId('recorridos-resumen')).toContainText('4 trenes directos')
     const rutas = page.getByTestId('recorrido')
     const curva = rutas.first()
-    const porMadrid = rutas.nth(1)
+    const porMadrid = rutas.filter({ has: page.getByTestId('recorrido-inversion').filter({ hasText: 'Atocha' }) })
+    await expect(porMadrid).toHaveCount(1)
+    // El rodeo por los dos cambiadores aragoneses también toma Perales.
+    // Con la 200 cortada no se le pueden atribuir los directos de la 050.
+    const porJalon = rutas.nth(1)
+    await expect(porJalon).toContainText(/1\.?077,3 km/)
+    await expect(porJalon).toContainText('Sin circulación')
+    await expect(porJalon.getByTestId('recorrido-trenes')).toContainText('Sin tren directo en los horarios disponibles')
     await expect(curva).toContainText('Por el enlace de Perales del Río')
     await expect(curva).toContainText(/1\.?070,2 km/)
     await expect(porMadrid).toContainText(/1\.?090,5 km/)

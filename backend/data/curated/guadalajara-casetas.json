@@ -57,6 +57,62 @@
           ],
           "source_id": "osm-relation-9188086",
           "to": [
+            -1.3022462,
+            41.6043218
+          ],
+          "trim": true,
+          "file": "raw/osm/relation_9188086_linea_200_2026-12-17.json"
+        },
+        {
+          "source_id": "osm-way-263362303",
+          "file": "raw/osm/via_263362303_plasencia_jalon_2026-12-20.json",
+          "way_id": 263362303,
+          "from": [
+            -1.3022462,
+            41.6043218
+          ],
+          "to": [
+            -1.3022179,
+            41.6047777
+          ],
+          "trim": true
+        },
+        {
+          "relation_id": 4830814,
+          "from": [
+            -1.3022179,
+            41.6047777
+          ],
+          "source_id": "osm-relation-4830814",
+          "to": [
+            -1.220097,
+            41.7026498
+          ],
+          "trim": true,
+          "file": "raw/osm/relation_4830814_linea_200_2026-12-17.json"
+        },
+        {
+          "source_id": "osm-way-263364034",
+          "file": "raw/osm/via_263364034_plasencia_jalon_2026-12-20.json",
+          "way_id": 263364034,
+          "from": [
+            -1.220097,
+            41.7026498
+          ],
+          "to": [
+            -1.2192849,
+            41.7032562
+          ],
+          "trim": true
+        },
+        {
+          "relation_id": 9188086,
+          "from": [
+            -1.2192849,
+            41.7032562
+          ],
+          "source_id": "osm-relation-9188086",
+          "to": [
             -1.0203212,
             41.7225366
           ],
@@ -521,14 +577,13 @@
       "id": "aguja-plasencia-de-jalon",
       "name": "Aguja de Plasencia de Jalón",
       "kind": "bifurcacion",
-      "adif_code": "A7070",
       "position": {
-        "lon": -1.21664356,
-        "lat": 41.70540093
+        "lon": -1.2208949,
+        "lat": 41.7020179
       },
-      "source_id": "adif-dependencias-jalon",
-      "description": "La línea de ancho ibérico pasa por la aguja que comunica con el cambiador de ancho de Plasencia de Jalón.",
-      "reference_pk_km": 308.6,
+      "source_id": "osm-way-1221613439",
+      "adif_code": "A7070",
+      "description": "En esta aguja se unen la vía del cambiador y la línea convencional de Calatayud. Hacia Grisén los trenes comparten vía. El apeadero de Plasencia queda del lado de Calatayud.",
       "rank": "secundario"
     },
     {
