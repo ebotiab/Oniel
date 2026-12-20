@@ -2679,6 +2679,7 @@ async def test_segments_carry_their_attributes_with_source_and_date(
         "enlace-bif-la-isla:bif-la-isla:bif-la-isla-026": 200,
         "alcazar-albacete:almansa:la-encina": 140,
         "enlace-la-encina-caudete:la-encina:caudete": 130,
+        f"{LAV_MURCIA}:orihuela-miguel-hernandez:beniel": 200,
     }
     # la electrificación, solo donde no es la de su línea: el último tramo de la línea de
     # Valencia a Camp de Tarragona, que va a 25 kV en una línea de 3 kV, y la salida de Madrid de
@@ -3847,6 +3848,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
             + 1  # Los cuatro puestos de la 030 en el catálogo de dependencias de Adif
             + 3  # Quejigares, los puestos de la 036 y la adjudicación de la segunda vía
             + 1  # El túnel de Zumarraga en la 100 (IGN)
+            + 3  # Callosa, Orihuela y Beniel, líneas 046 y 336 (IGN)
             + 1  # Ficha de Adif AV de la variante de Pajares, con los anchos de cada tubo
             + 4  # paradas del Jalón, dos relaciones y estudio de Transportes
             + 3  # dependencias y dos anejos del estudio de Hortaleza
@@ -3856,6 +3858,8 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
     assert sum(s["id"] == "adif-dependencias-puestos-030" for s in cov["sources"]) == 1
     assert sum(s["id"] == "ign-quejigares-036" for s in cov["sources"]) == 1
     assert sum(s["id"] == "ign-zumarraga-100" for s in cov["sources"]) == 1
+    for source in ("ign-callosa-046", "ign-orihuela-046-336", "ign-beniel-046-336"):
+        assert sum(s["id"] == source for s in cov["sources"]) == 1
     assert sum(s["id"] == "adif-dependencias-puestos-036" for s in cov["sources"]) == 1
     assert sum(s["id"] == "adif-av-duplicacion-antequera-granada" for s in cov["sources"]) == 1
     assert sum(s["id"] == "adif-av-variante-pajares" for s in cov["sources"]) == 1

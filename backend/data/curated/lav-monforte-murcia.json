@@ -28,6 +28,71 @@
             38.40283
           ],
           "to": [
+            -0.8809441,
+            38.1323883
+          ]
+        },
+        {
+          "source_id": "ign-callosa-046",
+          "file": "raw/ign/callosa-046_2026-12-20.geojson",
+          "geojson_id": "callosa-046",
+          "from": [
+            -0.8809441,
+            38.1323883
+          ],
+          "to": [
+            -0.8882041,
+            38.115288
+          ]
+        },
+        {
+          "source_id": "osm-relation-18342974",
+          "file": "raw/osm/relation_18342974_lav_monforte_murcia_2026-11-13.json",
+          "relation_id": 18342974,
+          "from": [
+            -0.8882041,
+            38.115288
+          ],
+          "to": [
+            -0.9395897,
+            38.0809662
+          ]
+        },
+        {
+          "source_id": "ign-orihuela-046-336",
+          "file": "raw/ign/orihuela-046_2026-12-20.geojson",
+          "geojson_id": "orihuela-046",
+          "from": [
+            -0.9395897,
+            38.0809662
+          ],
+          "to": [
+            -0.962382,
+            38.065734
+          ]
+        },
+        {
+          "source_id": "ign-beniel-046-336",
+          "file": "raw/ign/beniel-046_2026-12-20.geojson",
+          "geojson_id": "beniel-046",
+          "from": [
+            -0.962382,
+            38.065734
+          ],
+          "to": [
+            -1.0099004,
+            38.0332006
+          ]
+        },
+        {
+          "source_id": "osm-relation-18342974",
+          "file": "raw/osm/relation_18342974_lav_monforte_murcia_2026-11-13.json",
+          "relation_id": 18342974,
+          "from": [
+            -1.0099004,
+            38.0332006
+          ],
+          "to": [
             -1.130926,
             37.9746356
           ]
@@ -210,6 +275,15 @@
     }
   ],
   "attribute_sections": [
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "orihuela-miguel-hernandez",
+      "to_node": "beniel",
+      "value": 200,
+      "source_id": "osm-relation-18342974",
+      "checked_on": "2026-12-20",
+      "note": "Las vías de ancho estándar de la relación 18342974 entre ambas estaciones indican 200 km/h. El trazado procede del IGN."
+    },
     {
       "attribute": "tracks",
       "from_node": "callosa-de-segura-cox",

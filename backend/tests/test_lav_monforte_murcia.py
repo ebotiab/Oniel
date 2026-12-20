@@ -3,6 +3,7 @@ a Alicante en la bifurcación de Murcia y llega a Murcia del Carmen por Elche y 
 
 from __future__ import annotations
 
+import json
 from collections import Counter
 
 import pytest
@@ -102,10 +103,17 @@ def test_the_geometry_runs_from_the_junction_to_murcia(
     junction = branch.node("bif-murcia")
     assert haversine_km(coords[0], (junction.lon, junction.lat)) < 0.001
     assert haversine_km(coords[-1], (-1.131508, 37.9748243)) < 0.1
-    assert [p.source_id for p in line.line.part_spans] == [RELATION]
+    assert [p.source_id for p in line.line.part_spans] == [
+        RELATION,
+        "ign-callosa-046",
+        RELATION,
+        "ign-orihuela-046-336",
+        "ign-beniel-046-336",
+        RELATION,
+    ]
     assert not line.line.gaps_km
     # 67,8 km medidos frente a los 68,4 km entre los PK de la bifurcación y de Murcia
-    assert line.line.polyline.length_km == pytest.approx(67.75, abs=0.05)
+    assert line.line.polyline.length_km == pytest.approx(67.772, abs=0.001)
     assert line.spec.line.reference_length_km == pytest.approx(529.798 - 461.356)
 
 
@@ -415,7 +423,7 @@ def test_la_linea_de_elx_conserva_los_dos_sentidos_y_el_ancho(
     assert len(segmentos) == 12
     assert all(s.attributes["gauge"].value == "iberico" for s in red.segments)
     assert [s.max_speed_kmh for s in red.segments] == [160] * 4 + [80] + [160] * 6 + [120]
-    assert sum(s.length_km for s in red.segments) == pytest.approx(73.656, abs=0.1)
+    assert sum(s.length_km for s in red.segments) == pytest.approx(73.662, abs=0.001)
     viajes = select_trips_for_spec(trenes_noviembre, spec)
     assert Counter(t.train_number for t in viajes) == {
         "14123": 34,
@@ -433,3 +441,41 @@ def test_la_linea_de_elx_conserva_los_dos_sentidos_y_el_ancho(
         assert {p.segment_id for p in pasos} == set(segmentos)
         assert len(pasos) == len(segmentos)
         assert all(p.km_increasing == ida and not p.later_passes for p in pasos)
+
+
+def test_el_tunel_de_callosa_y_las_dos_vias_hasta_beniel(line: BuiltNetwork) -> None:
+    """La curva del túnel y las dos plataformas proceden de los arcos troncales del IGN."""
+    red = build_network(
+        load_network_spec(LAV_MURCIA_SPEC.with_name("alicante-elx-murcia.json")), DATA_DIR
+    )
+    assert not red.line.gaps_km
+    assert len(red.line.joins_km) == 2
+    assert max(red.line.joins_km) < 0.005
+    assert line.segments[5].max_speed_kmh == line.segments[5].typical_speed_kmh == 200
+    assert line.segments[5].attributes["max_speed_kmh"].source_id == RELATION
+    assert red.segments[-3].max_speed_kmh == 160
+    assert line.segments[5].source_id == red.segments[-3].source_id == "ign-beniel-046-336"
+    sources = {s.id: s for s in load_sources(SOURCES)}
+    for place, axis, n, network in (
+        ("callosa", "046", 28, line),
+        ("orihuela", "046", 24, line),
+        ("orihuela", "336", 26, red),
+        ("beniel", "046", 59, line),
+        ("beniel", "336", 50, red),
+    ):
+        src = sources["ign-" + place + ("-046" if place == "callosa" else "-046-336")]
+        assert src.license == "CC BY 4.0" and src.retrieved_on == "2026-12-20"
+        assert src.file and (DATA_DIR / src.file).is_file()
+        path = DATA_DIR / "raw/ign" / f"{place}-{axis}_2026-12-20.geojson"
+        coords = json.loads(path.read_bytes())["geometry"]["coordinates"]
+        assert len(coords) == n
+        positions = [network.line.polyline.project((lon, lat)) for lon, lat in coords]
+        assert max(p.offset_m for p in positions) < 0.01
+        kms = [p.km for p in positions]
+        assert kms == sorted(set(kms))
+        if place != "callosa":
+            other = red if network is line else line
+            assert (
+                min(other.line.polyline.project((lon, lat)).offset_m for lon, lat in coords[1:-1])
+                > 3
+            )

@@ -369,6 +369,7 @@ def test_validate_reports_coverage_and_unregistered_sources(tmp_path: Path) -> N
         # el de León a la bifurcación Pajares, los seis de Sevilla a Utrera, del mapa 3, y el de
         # Tardienta a Huesca
         declared_speed = {
+            "lav-monforte-murcia": 1,
             "la-isla-san-nicolas": 7,
             "enlace-bif-la-isla": 1,
             "enlace-pasillo-verde": 3,

@@ -112,7 +112,7 @@ test.describe('El enlace de Monforte del Cid', () => {
     const recorridos = page.getByTestId('recorrido')
     // El más corto baja a Atocha por el túnel y sigue por Albacete, Hellín y Cieza.
     await expect(recorridos.first()).toContainText('451,3 km')
-    await expect(recorridos.filter({ hasText: '493,4 km' })).toHaveCount(1)
+    await expect(recorridos.filter({ hasText: '493,5 km' })).toHaveCount(1)
     const altaVelocidad = recorridos.filter({ hasText: '529,8 km · 2 h 4 min sin paradas' })
     await expect(altaVelocidad).toContainText('Recorre tres líneas')
     // Solo pasa por el enlace el recorrido que llega antes a Alicante, por València y Xàtiva (#208): entra

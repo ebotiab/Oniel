@@ -22,10 +22,7 @@
             "033360055",
             "033360045",
             "033360040",
-            "033360030",
-            "033360020",
-            "033360010",
-            "033360004"
+            "033360030"
           ],
           "source_id": "adif-tramos-v68",
           "file": "raw/adif/tramos_2026-12-16.geojson.gz",
@@ -33,6 +30,49 @@
           "from": [
             -0.4955887,
             38.3445273
+          ],
+          "to": [
+            -0.93964,
+            38.08097
+          ]
+        },
+        {
+          "source_id": "ign-orihuela-046-336",
+          "file": "raw/ign/orihuela-336_2026-12-20.geojson",
+          "geojson_id": "orihuela-336",
+          "from": [
+            -0.93964,
+            38.08097
+          ],
+          "to": [
+            -0.96239,
+            38.065782
+          ]
+        },
+        {
+          "source_id": "ign-beniel-046-336",
+          "file": "raw/ign/beniel-336_2026-12-20.geojson",
+          "geojson_id": "beniel-336",
+          "from": [
+            -0.96239,
+            38.065782
+          ],
+          "to": [
+            -1.010004,
+            38.033134
+          ]
+        },
+        {
+          "adif_sections": [
+            "033360010",
+            "033360004"
+          ],
+          "source_id": "adif-tramos-v68",
+          "file": "raw/adif/tramos_2026-12-16.geojson.gz",
+          "trim": true,
+          "from": [
+            -1.010004,
+            38.033134
           ],
           "to": [
             -1.088536,
