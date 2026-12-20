@@ -34,7 +34,7 @@ test('los desvíos de Canaval por León se distinguen aunque midan lo mismo @api
   const cierre = page.getByTestId('sim-resultado')
   for (const numero of ['12611', '00622', '04114']) await expect(cierre).toContainText(numero)
   const desvio = page.getByTestId('sim-alternativa')
-  await expect(desvio).toContainText('336,6 km')
+  await expect(desvio).toContainText('336,7 km')
   // La vuelta por A Coruña es más corta. Al cerrar también esa salida reaparecen
   // los dos caminos por León que miden lo mismo y deben mantener nombres distintos.
   const escenario = 'c~' + canaval + ';c~monforte-lugo-coruna:guitiriz:teixeiro'

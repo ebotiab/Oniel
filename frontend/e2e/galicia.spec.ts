@@ -75,7 +75,7 @@ test.describe('Las líneas de Ourense a Santiago y de A Coruña a Vigo', () => {
     await page.goto('/recorridos/madrid-chamartin/a-coruna')
     const recorridos = page.getByTestId('recorrido')
     await expect(recorridos.first()).toBeVisible()
-    await expect(recorridos.first()).toContainText('610,6 km')
+    await expect(recorridos.first()).toContainText('610,7 km')
     await expect(recorridos.first()).toContainText('Recorre cuatro líneas')
     await expect(recorridos.first().getByTestId('recorrido-trenes')).toContainText(/\d+ trenes directos en el horario del /)
     await page.goto('/recorridos/madrid-chamartin/vigo-urzaiz')

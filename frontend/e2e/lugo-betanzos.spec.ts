@@ -15,7 +15,7 @@ test('de Monforte de Lemos a A Coruña y a Santiago por el interior de Galicia',
   for (const [origen, destino] of [['lugo', 'santiago'], ['santiago', 'lugo']]) {
     await page.goto('/recorridos/' + origen + '/' + destino)
     const primero = page.getByTestId('recorrido').first()
-    await expect(primero).toContainText('179,1 km')
+    await expect(primero).toContainText('179,2 km')
     await expect(primero).toContainText('Invierte la marcha en A Coruña.')
   }
 })

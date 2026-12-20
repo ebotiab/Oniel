@@ -27,6 +27,136 @@
             43.3525198
           ],
           "to": [
+            -8.4356265,
+            43.2863111
+          ]
+        },
+        {
+          "source_id": "ign-uceira-822",
+          "file": "raw/ign/uceira-822_2026-12-20.geojson",
+          "geojson_id": "uceira-822",
+          "from": [
+            -8.4356265,
+            43.2863111
+          ],
+          "to": [
+            -8.4486166,
+            43.2623121
+          ]
+        },
+        {
+          "source_id": "osm-relation-1941090",
+          "file": "raw/osm/relation_1941090_eixo_atlantico_a_coruna_vigo_2026-11-18.json",
+          "relation_id": 1941090,
+          "from": [
+            -8.4486166,
+            43.2623121
+          ],
+          "to": [
+            -8.4538354,
+            43.1671422
+          ]
+        },
+        {
+          "source_id": "ign-viris-peneda-822",
+          "file": "raw/ign/viris-822_2026-12-20.geojson",
+          "geojson_id": "viris-822",
+          "from": [
+            -8.4538354,
+            43.1671422
+          ],
+          "to": [
+            -8.4580681,
+            43.1503291
+          ]
+        },
+        {
+          "source_id": "osm-relation-1941090",
+          "file": "raw/osm/relation_1941090_eixo_atlantico_a_coruna_vigo_2026-11-18.json",
+          "relation_id": 1941090,
+          "from": [
+            -8.4580681,
+            43.1503291
+          ],
+          "to": [
+            -8.4641142,
+            43.1411018
+          ]
+        },
+        {
+          "source_id": "ign-viris-peneda-822",
+          "file": "raw/ign/peneda-branca-822_2026-12-20.geojson",
+          "geojson_id": "peneda-branca-822",
+          "from": [
+            -8.4641142,
+            43.1411018
+          ],
+          "to": [
+            -8.469318,
+            43.1219452
+          ]
+        },
+        {
+          "source_id": "osm-relation-1941090",
+          "file": "raw/osm/relation_1941090_eixo_atlantico_a_coruna_vigo_2026-11-18.json",
+          "relation_id": 1941090,
+          "from": [
+            -8.469318,
+            43.1219452
+          ],
+          "to": [
+            -8.7540467,
+            42.6262179
+          ]
+        },
+        {
+          "source_id": "ign-vilagarcia-norte-824",
+          "file": "raw/ign/vilagarcia-norte-824_2026-12-20.geojson",
+          "geojson_id": "vilagarcia-norte-824",
+          "from": [
+            -8.7540467,
+            42.6262179
+          ],
+          "to": [
+            -8.7643531,
+            42.6105209
+          ]
+        },
+        {
+          "source_id": "osm-relation-1941090",
+          "file": "raw/osm/relation_1941090_eixo_atlantico_a_coruna_vigo_2026-11-18.json",
+          "relation_id": 1941090,
+          "from": [
+            -8.7643531,
+            42.6105209
+          ],
+          "to": [
+            -8.6846001,
+            42.5718198
+          ]
+        },
+        {
+          "source_id": "ign-vilagarcia-sur-824",
+          "file": "raw/ign/vilagarcia-sur-824_2026-12-20.geojson",
+          "geojson_id": "vilagarcia-sur-824",
+          "from": [
+            -8.6846001,
+            42.5718198
+          ],
+          "to": [
+            -8.6507255,
+            42.5479137
+          ]
+        },
+        {
+          "source_id": "osm-relation-1941090",
+          "file": "raw/osm/relation_1941090_eixo_atlantico_a_coruna_vigo_2026-11-18.json",
+          "relation_id": 1941090,
+          "from": [
+            -8.6507255,
+            42.5479137
+          ],
+          "to": [
             -8.7118996,
             42.2349637
           ]

@@ -336,14 +336,30 @@ def test_por_carballino_solo_se_comparten_los_accesos(
 # --- A Coruña – Santiago – Vigo ---------------------------------------------------------------
 
 
-def test_the_eje_is_traced_from_one_relation_in_one_piece(eje: BuiltNetwork) -> None:
+def test_eje_continuo_con_las_cinco_curvas_del_ign(eje: BuiltNetwork) -> None:
     line = eje.line
     coords = line.polyline.coords
     assert haversine_km(coords[0], (-8.4099507, 43.3525198)) < 0.1
     assert haversine_km(coords[-1], (-8.7118996, 42.2349637)) < 0.01
-    assert [p.source_id for p in line.part_spans] == [EJE_RELATION]
+    assert [p.source_id for p in line.part_spans] == [
+        EJE_RELATION,
+        "ign-uceira-822",
+        EJE_RELATION,
+        "ign-viris-peneda-822",
+        EJE_RELATION,
+        "ign-viris-peneda-822",
+        EJE_RELATION,
+        "ign-vilagarcia-norte-824",
+        EJE_RELATION,
+        "ign-vilagarcia-sur-824",
+        EJE_RELATION,
+    ]
     assert not line.gaps_km
-    # 155,2 km medidos frente a los 155,6 que da Wikipedia de A Coruña a Vigo
+    assert not line.joins_km
+    assert [p.km_to - p.km_from for p in line.part_spans[1::2]] == pytest.approx(
+        [2.947, 1.925, 2.181, 1.948, 3.855], abs=0.001
+    )
+    # 155,3 km medidos frente a los 155,6 que da Wikipedia de A Coruña a Vigo
     assert line.polyline.length_km == pytest.approx(155.6, abs=0.5)
 
 

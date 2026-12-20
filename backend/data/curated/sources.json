@@ -22226,6 +22226,54 @@
       "coverage": "Desde el límite con Orihuela hasta la salida de Beniel hacia El Reguerón.",
       "notes": "Diez arcos troncales por cada ancho. Las vías se distinguen también en el andén y enlazan con los dos ejes de Orihuela. Original sin comprimir SHA-256 5dd33e771df37d783e9fc9659525da45e635726df53eb017ade9ac6df08706d0.",
       "file": "raw/ign/ign-beniel_2026-12-20.gml.gz"
+    },
+    {
+      "id": "ign-uceira-822",
+      "name": "Túnel de Monte de Uceira, línea 822",
+      "publisher": "IGR-RT 2026 CC-BY 4.0 scne.es",
+      "url": "https://servicios.idee.es/wfs-inspire/transportes?SERVICE=WFS&REQUEST=GetFeature&VERSION=2.0.0&TYPENAMES=tn-ra:RailwayLink&COUNT=750&BBOX=43.26,-8.453,43.29,-8.428,urn:ogc:def:crs:EPSG::4258",
+      "license": "CC BY 4.0",
+      "license_url": "https://www.ign.es/resources/licencia/Condiciones_licenciaUso_IGN.pdf",
+      "retrieved_on": "2026-12-20",
+      "coverage": "Entre Uxes y Cerceda-Meirama.",
+      "notes": "Arco FFCC_TR150000000981 entre las bocas de la vía 256886039. Los extremos se ajustan a las bocas de OpenStreetMap. Original sin comprimir SHA-256 556b244a8af990803c64b432a30159a6d7e554b4f4649d327b463febfbc27e9f.",
+      "file": "raw/ign/ign-uceira-822_2026-12-20.gml.gz"
+    },
+    {
+      "id": "ign-viris-peneda-822",
+      "name": "Túneles de Viris y Peneda Branca, línea 822",
+      "publisher": "IGR-RT 2026 CC-BY 4.0 scne.es",
+      "url": "https://servicios.idee.es/wfs-inspire/transportes?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=tn-ra:RailwayLink&COUNT=750&BBOX=43.126,-8.473,43.159,-8.45,urn:ogc:def:crs:EPSG::4258",
+      "license": "CC BY 4.0",
+      "license_url": "https://www.ign.es/resources/licencia/Condiciones_licenciaUso_IGN.pdf",
+      "retrieved_on": "2026-12-20",
+      "coverage": "Entre Cerceda-Meirama y Ordes.",
+      "notes": "Arcos FFCC_TR150000000996 y FFCC_TR150000000261 para las vías 256892074 y 256892234. Los extremos se ajustan a las bocas de OpenStreetMap. Original sin comprimir SHA-256 c46ebcc80db3112e2c601fd3f5aa05e412c64f56056d110e264b05af37fe22c6.",
+      "file": "raw/ign/ign-viris-peneda-822_2026-12-20.gml.gz"
+    },
+    {
+      "id": "ign-vilagarcia-norte-824",
+      "name": "Acceso norte a Vilagarcía de Arousa, línea 824",
+      "publisher": "IGR-RT 2026 CC-BY 4.0 scne.es",
+      "url": "https://servicios.idee.es/wfs-inspire/transportes?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=tn-ra:RailwayLink&COUNT=750&BBOX=42.608,-8.77,42.63,-8.747,urn:ogc:def:crs:EPSG::4258",
+      "license": "CC BY 4.0",
+      "license_url": "https://www.ign.es/resources/licencia/Condiciones_licenciaUso_IGN.pdf",
+      "retrieved_on": "2026-12-20",
+      "coverage": "Entre Padrón-Barbanza y Vilagarcía de Arousa.",
+      "notes": "Arco FFCC_TR360000000903 entre las bocas de la vía 143298054. Los extremos se ajustan a las bocas de OpenStreetMap. Original sin comprimir SHA-256 eb177cb8ea27f3610b2e684c7726071da8680bace389940899920dcc97d6f84e.",
+      "file": "raw/ign/ign-vilagarcia-norte-824_2026-12-20.gml.gz"
+    },
+    {
+      "id": "ign-vilagarcia-sur-824",
+      "name": "Acceso sur a Vilagarcía de Arousa, línea 824",
+      "publisher": "IGR-RT 2026 CC-BY 4.0 scne.es",
+      "url": "https://servicios.idee.es/wfs-inspire/transportes?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=tn-ra:RailwayLink&COUNT=750&BBOX=42.547,-8.662,42.558,-8.65,urn:ogc:def:crs:EPSG::4258",
+      "license": "CC BY 4.0",
+      "license_url": "https://www.ign.es/resources/licencia/Condiciones_licenciaUso_IGN.pdf",
+      "retrieved_on": "2026-12-20",
+      "coverage": "Entre Vilagarcía de Arousa y Faxil.",
+      "notes": "Arco FFCC_TR360000001119 entre las bocas de la vía 56127438. Los extremos se ajustan a las bocas de OpenStreetMap. Original sin comprimir SHA-256 3c52173ceca6a20f2c1310b186b969f67e6d8672364083ee7685fc274a490537.",
+      "file": "raw/ign/ign-vilagarcia-sur-824_2026-12-20.gml.gz"
     }
   ]
 }

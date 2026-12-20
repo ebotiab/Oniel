@@ -3849,6 +3849,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
             + 3  # Quejigares, los puestos de la 036 y la adjudicación de la segunda vía
             + 1  # El túnel de Zumarraga en la 100 (IGN)
             + 3  # Callosa, Orihuela y Beniel, líneas 046 y 336 (IGN)
+            + 4  # Cinco túneles del Eje Atlántico en las líneas 822 y 824 (IGN)
             + 1  # Ficha de Adif AV de la variante de Pajares, con los anchos de cada tubo
             + 4  # paradas del Jalón, dos relaciones y estudio de Transportes
             + 3  # dependencias y dos anejos del estudio de Hortaleza
@@ -3858,6 +3859,13 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
     assert sum(s["id"] == "adif-dependencias-puestos-030" for s in cov["sources"]) == 1
     assert sum(s["id"] == "ign-quejigares-036" for s in cov["sources"]) == 1
     assert sum(s["id"] == "ign-zumarraga-100" for s in cov["sources"]) == 1
+    for source in (
+        "ign-uceira-822",
+        "ign-viris-peneda-822",
+        "ign-vilagarcia-norte-824",
+        "ign-vilagarcia-sur-824",
+    ):
+        assert sum(s["id"] == source for s in cov["sources"]) == 1
     for source in ("ign-callosa-046", "ign-orihuela-046-336", "ign-beniel-046-336"):
         assert sum(s["id"] == source for s in cov["sources"]) == 1
     assert sum(s["id"] == "adif-dependencias-puestos-036" for s in cov["sources"]) == 1
