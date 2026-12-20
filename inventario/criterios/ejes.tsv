@@ -69,7 +69,7 @@ I001	AV	Límite Adif – frontera del Pertús	04313 I001 LFP-frontera	renfe sncf
 770	MD	Oviedo – Llanes – Santander	15211 770 14223	renfe
 780	MD	Santander – Karrantza – Bilbao-La Concordia	14223 780 05451	renfe
 790	MD	Aranguren – Mataporquera – La Asunción Universidad	05473 790 05803	renfe
-700	AV+MD	Casetas – Castejón – Logroño – Miranda – Bilbao	70800 700 13200	renfe
+700	AV+MD	Casetas – Castejón – Logroño – Miranda – Bilbao	70800 700 aguja-haro-miranda 100 11200 700 13200	renfe
 710	AV+MD	Castejón – Pamplona – Altsasu	81200 710 11300	renfe
 300-centro	AV+MD	Atocha – Aranjuez – Alcázar – Albacete – La Encina	18000 300 60900	renfe
 300-xativa	AV+MD	La Encina – Xàtiva – Valencia	60900 300 65000	renfe

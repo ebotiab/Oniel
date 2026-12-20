@@ -25,6 +25,7 @@ import eje_atlantico as atlantico
 import espeluy
 import jalon
 import llamaquique
+import miranda
 import olmedo
 import salida_avila
 import santiago
@@ -632,6 +633,15 @@ class Network:
             raise ValueError("Correcciones solapadas en el Jalón")
         changed.update(plasencia)
         self.points.update(agujas_jalon)
+        viajeros, junta, ajuste_bilbao = miranda.contrastar(
+            lambda k: checked_path(records, k, base), lambda k: project(lines[k])
+        )
+        if changed.keys() & viajeros.keys():
+            raise ValueError("Correcciones solapadas en Miranda de Ebro")
+        changed.update(viajeros)
+        self.names[miranda.AGUJA] = "Aguja de Haro en Miranda de Ebro"
+        self.points[miranda.AGUJA] = junta
+        via[miranda.TRONCO][miranda.AGUJA] = junta
         espeluy.contrastar(lambda k: checked_path(records, k, base), lambda k: project(lines[k]))
         self.names[olmedo.AGUJA] = "Bifurcación de Medina AV hacia Salamanca"
         self.points[olmedo.AGUJA] = desvio
@@ -645,6 +655,10 @@ class Network:
             path = changed[key] if key in changed else project(r)
             if p["COD_ESTADO"] != "EX" or a == b or a not in deps or b not in deps:
                 raise ValueError(f"Tramo incoherente {key}")
+            if key == miranda.ENTRADA:
+                if (a, b) != ("B8100", "11200"):
+                    raise ValueError("Revisar el límite de la rama de Haro")
+                b = miranda.AGUJA
             if key in extremos_maja:
                 if (a, b) != EXTREMOS[key]:
                     raise ValueError("Revisar los límites de la línea en Majarabique")
@@ -759,6 +773,11 @@ class Network:
                 via_712=via_712 if key == "017120010" else None,
                 granada=control_granada.get(key),
             )
+            if key == miranda.ENTRADA:
+                # A partir de la aguja la 700 comparte la 100 hasta 11200.
+                section = replace(section, length=round(path.length))
+            if key == miranda.SALIDA:
+                section = replace(section, length=section.length + ajuste_bilbao)
             if key in desplazamiento:
                 section = replace(section, length=section.length + desplazamiento[key])
             if key == jalon.IBERICA:
