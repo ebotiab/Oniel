@@ -1147,16 +1147,16 @@ def test_santiago_a_coruna_and_vigo_are_reached_from_madrid_through_ourense(grap
     interior = "conv-ourense-santiago"
     abiertas = find_routes(graph, "madrid-chamartin", "santiago")
     assert [(r.length_km, r.time_min) for r in abiertas if interior in r.line_ids] == [
-        (590.6, 169),
-        (664.7, 242),
-        (679.1, 255),
-        (741.8, None),
-        (758.4, None),
+        (590.8, 169),
+        (664.8, 242),
+        (679.2, 255),
+        (742.0, None),
+        (758.6, None),
     ]
     assert abiertas[0].line_ids == lines[:3]
     assert "conv-ourense-santiago:o-irixo:lalin" in abiertas[1].segment_ids
     for destino, largos in [
-        ("a-coruna", [652.1, 726.2, 740.6]),
+        ("a-coruna", [652.3, 726.3, 740.7]),
         ("vigo-urzaiz", [681.2, 681.4]),
     ]:
         rutas = find_routes(graph, "madrid-chamartin", destino)
@@ -1188,18 +1188,18 @@ def test_santiago_a_coruna_and_vigo_are_reached_from_madrid_through_ourense(grap
         for r in to_santiago
         if "medina-del-campo-salamanca" not in r.line_ids
         and "ponferrada-monforte" not in r.line_ids
-    ] == [(549.2, 125, lines[:3])]
+    ] == [(549.4, 126, lines[:3])]
     assert [
         r.length_km
         for r in to_santiago
         if "ponferrada-monforte" in r.line_ids and "monforte-lugo-coruna" not in r.line_ids
     ] == [
-        717.0,
-        717.0,
-        724.3,
-        761.0,
-        793.3,
-        807.7,
+        717.1,
+        717.1,
+        724.5,
+        761.2,
+        793.5,
+        807.9,
     ]
     todas = find_routes(graph, "madrid-chamartin", "a-coruna", sin_interior)
     assert len(todas) == MAX_ROUTES
@@ -1212,12 +1212,12 @@ def test_santiago_a_coruna_and_vigo_are_reached_from_madrid_through_ourense(grap
         (783.3, 284),
     ]
     assert [(r.length_km, r.time_min) for r in todas if "lav-ourense-santiago" in r.line_ids] == [
-        (610.7, 144),
-        (684.7, 217),
-        (699.1, 230),
-        (761.8, None),
-        (778.4, None),
-        (778.5, None),
+        (610.8, 144),
+        (684.9, 217),
+        (699.3, 231),
+        (762.0, None),
+        (778.6, None),
+        (778.6, None),
     ]
     # Al cortar la vía entre Guitiriz y Teixeiro vuelven a caber en la
     # lista todos los itinerarios de antes por Ourense y Santiago.
@@ -1232,14 +1232,14 @@ def test_santiago_a_coruna_and_vigo_are_reached_from_madrid_through_ourense(grap
         for r in to_coruna
         if "medina-del-campo-salamanca" not in r.line_ids
         and "ponferrada-monforte" not in r.line_ids
-    ] == [(610.7, 144, lines)]
+    ] == [(610.8, 144, lines)]
     assert [r.length_km for r in to_coruna if "ponferrada-monforte" in r.line_ids] == [
-        778.4,
-        778.5,
-        785.8,
-        822.5,
-        854.8,
-        869.2,
+        778.6,
+        778.6,
+        786.0,
+        822.6,
+        855.0,
+        869.4,
     ]
     to_vigo = find_routes(graph, "madrid-chamartin", "vigo-urzaiz", sin_interior)
     assert len(to_vigo) == MAX_ROUTES
@@ -1257,16 +1257,16 @@ def test_santiago_a_coruna_and_vigo_are_reached_from_madrid_through_ourense(grap
         r for r in to_vigo if r.line_ids[:3] == lines[:3] and "santiago" in r.reverse_node_ids
     ]
     assert [(r.length_km, r.time_min) for r in por_conxo] == [
-        (639.8, 156),
+        (639.7, 156),
         (640, 157),
         (641.6, 160),
         (641.8, 162),
     ]
     assert [(r.length_km, r.time_min) for r in por_santiago] == [
-        (643, 159),
-        (643.2, 160),
-        (644.9, 163),
-        (645.1, 165),
+        (643.1, 159),
+        (643.4, 161),
+        (645.0, 163),
+        (645.2, 165),
     ]
     along = find_routes(graph, "a-coruna", "vigo-urzaiz")
     assert [(r.length_km, r.time_min) for r in along] == [
@@ -1288,14 +1288,14 @@ def test_santiago_a_coruna_and_vigo_are_reached_from_madrid_through_ourense(grap
     )
     sin_variantes = find_routes(graph, "madrid-chamartin", "vigo-urzaiz", solo_eje)
     assert [(r.length_km, r.time_min, r.line_ids) for r in sin_variantes[:2]] == [
-        (639.8, 156, lines),
-        (643, 159, lines),
+        (639.7, 156, lines),
+        (643.1, 159, lines),
     ]
     assert [r.length_km for r in sin_variantes if "ponferrada-monforte" in r.line_ids] == [
         807.5,
         807.5,
-        810.8,
-        810.8,
+        810.9,
+        810.9,
     ]
 
 

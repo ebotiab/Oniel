@@ -118,20 +118,31 @@ def _segments(trip: GtfsTrip, feed: GtfsFeed, net: BuiltNetwork) -> list[str]:
 # --- Ourense – Santiago de Compostela ---------------------------------------------------------
 
 
-def test_ourense_santiago_is_traced_from_the_two_relations_already_stored(
+def test_ourense_santiago_por_los_dos_tuneles_y_hasta_el_anden(
     santiago_line: BuiltNetwork,
 ) -> None:
-    """El primer kilómetro, por la vía de la línea convencional; el resto, por la relación de la
-    alta velocidad, que acaba 160 m antes del nodo de la estación de Santiago."""
+    """El hilo de la vía 4 prolonga la 822 desde la última aguja hasta la estación."""
     line = santiago_line.line
     coords = line.polyline.coords
     assert haversine_km(coords[0], (-7.872551, 42.350692)) < 0.1
-    assert haversine_km(coords[-1], (-8.5451964, 42.8704417)) < 0.2
-    assert [p.source_id for p in line.part_spans] == [CONVENTIONAL, HIGH_SPEED]
+    assert haversine_km(coords[-1], (-8.5451964, 42.8704417)) < 0.025
+    assert [p.source_id for p in line.part_spans] == [
+        CONVENTIONAL,
+        HIGH_SPEED,
+        "ign-a-burata-082",
+        HIGH_SPEED,
+        "ign-outeiro-082",
+        HIGH_SPEED,
+        "osm-vias-santiago-sur",
+    ]
+    assert [s.km_to - s.km_from for s in line.part_spans[2::2]] == pytest.approx(
+        [4.069, 2.862, 0.161], abs=0.001
+    )
     assert line.part_spans[0].km_to == pytest.approx(1.0, abs=0.05)
     assert not line.gaps_km
     assert line.joins_km == [] or max(line.joins_km) < 0.001
-    # 87,8 km medidos frente a los 88,280 de la tabla de puntos kilométricos
+    assert line.polyline.length_km == pytest.approx(88.001, abs=0.001)
+    # 88,0 km medidos frente a los 88,280 de la tabla de puntos kilométricos
     assert line.polyline.length_km == pytest.approx(88.28, abs=0.5)
     assert santiago_line.spec.line.reference_length_km == 88.28
 
@@ -153,7 +164,7 @@ def test_ourense_santiago_nodes_and_kilometre_points(santiago_line: BuiltNetwork
     }
     for node in santiago_line.nodes:
         if node.spec.reference_pk_km is None:
-            assert node.spec.id == "bif-conxo" and node.km == pytest.approx(85.702, abs=0.001)
+            assert node.spec.id == "bif-conxo" and node.km == pytest.approx(85.701, abs=0.001)
             continue
         assert node.km == pytest.approx(node.spec.reference_pk_km, abs=0.5)
     assert all(n.offset_m < 200 for n in santiago_line.nodes)
@@ -206,7 +217,7 @@ def test_ourense_santiago_tracks_voltage_and_speed(santiago_line: BuiltNetwork) 
     assert santiago_line.node("bif-coto-da-torre").spec.details["turn_reach_m"] == 100
     assert [s.max_speed_kmh for s in segments] == [45, 300, 80, 60]
     assert all(s.typical_speed_kmh for s in segments)
-    assert [round(s.length_km, 3) for s in segments] == [1.012, 83.955, 0.735, 2.138]
+    assert [round(s.length_km, 3) for s in segments] == [1.012, 83.954, 0.735, 2.300]
 
 
 def test_ourense_santiago_signalling_as_the_map_draws_it(santiago_line: BuiltNetwork) -> None:
@@ -299,6 +310,19 @@ def test_por_carballino_solo_se_comparten_los_accesos(
         load_network_spec(DATA_DIR / "curated" / "conv-ourense-santiago.json"), DATA_DIR
     )
     assert not branch.line.gaps_km
+    assert not branch.line.joins_km
+    tuneles = branch.line.part_spans[1::2]
+    assert [t.source_id for t in tuneles] == [
+        *["ign-maside-822"] * 4,
+        "ign-carballino-822",
+        "ign-irixo-822",
+        "ign-irixo-822",
+        "ign-vedra-822",
+    ]
+    assert [t.km_to - t.km_from for t in tuneles] == pytest.approx(
+        [0.523, 0.649, 0.855, 0.571, 0.938, 0.458, 0.391, 0.366], abs=0.001
+    )
+    assert branch.line.polyline.length_km == pytest.approx(125.410, abs=0.001)
     assert branch.line.polyline.length_km == pytest.approx(125.671, abs=0.30)
     assert [n.spec.id for n in branch.nodes] == [
         "bif-coto-da-torre",
@@ -314,7 +338,7 @@ def test_por_carballino_solo_se_comparten_los_accesos(
         "bif-coto-da-torre",
         "bif-a-grandeira",
     }
-    for node, km in zip((branch.nodes[0], branch.nodes[-1]), (1.012, 84.968), strict=True):
+    for node, km in zip((branch.nodes[0], branch.nodes[-1]), (1.012, 84.966), strict=True):
         assert santiago_line.node(node.spec.id).km == pytest.approx(km, abs=0.001)
     assert {s.tracks for s in branch.segments} == {1}
     assert [s.attributes["max_speed_kmh"].value for s in branch.segments] == [45] + [125] * 6
@@ -407,9 +431,9 @@ def test_santiago_is_the_same_node_in_both_lines(
     ours = eje.node("santiago")
     assert not theirs.spec.shared and ours.spec.shared
     assert {n.spec.id for n in eje.nodes if n.spec.shared} == {"santiago"}
-    # las mismas coordenadas; el trazado de la línea de Ourense acaba 160 m antes de la estación
+    # Ambas vías alcanzan el mismo recinto de viajeros.
     assert ours.spec.position == theirs.spec.position
-    assert haversine_km((ours.lon, ours.lat), (theirs.lon, theirs.lat)) < 0.2
+    assert haversine_km((ours.lon, ours.lat), (theirs.lon, theirs.lat)) < 0.025
     assert ours.km == pytest.approx(61.4, abs=0.1)
     # cada línea nombra a la otra en las paradas que quedan del otro lado de Santiago
     for stop_id in (CORUNA, VILAGARCIA, PONTEVEDRA, URZAIZ):

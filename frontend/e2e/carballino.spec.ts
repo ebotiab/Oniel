@@ -19,8 +19,8 @@ test('el comparador cuenta solo una vez los dos accesos por la misma línea', as
     await page.goto('/recorridos/' + a + '/' + b)
     const rutas = page.getByTestId('recorrido')
     await expect(rutas).toHaveCount(2)
-    await expect(rutas.first()).toContainText('87,8 km')
-    await expect(rutas.nth(1)).toContainText('129,3 km')
+    await expect(rutas.first()).toContainText('88,0 km')
+    await expect(rutas.nth(1)).toContainText('129,5 km')
     await expect(rutas.nth(1)).toContainText('Recorre dos líneas')
   }
 })

@@ -1054,7 +1054,7 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     assert (galicia.from_node_id, galicia.to_node_id, galicia.length_km) == (
         "barcelona-sants",
         "vigo-urzaiz",
-        1383.6,
+        1383.7,
     )
     garrovilla = _of(exported.segments, "enlace-aljucen-la-garrovilla:aljucen:bif-la-isla")
     assert (garrovilla.trains, garrovilla.without_alternative) == (16, 10)

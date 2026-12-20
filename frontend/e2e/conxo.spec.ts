@@ -37,7 +37,7 @@ for (const { origen, destino, numero, salida, llegada, otros } of sentidos) {
     await expect(tarjetas.nth(1)).toContainText('Por el enlace de Conxo')
     await expect(tarjetas.nth(1)).toContainText('178,4 km')
     await expect(tarjetas.nth(1)).toContainText('Ningún tren con paso acreditado')
-    await expect(tarjetas.nth(2)).toContainText('181,6 km')
+    await expect(tarjetas.nth(2)).toContainText('181,8 km')
     await expect(tarjetas.nth(2).getByTestId('recorrido-inversion')).toContainText('Santiago')
     await expect(tarjetas.nth(2)).toContainText('5 trenes directos')
     for (const n of otros) await expect(tarjetas.nth(2)).toContainText(`${n} · ${horariosPorSantiago[n]}`)
@@ -76,12 +76,12 @@ test('La API y el visor estático coinciden en ambos sentidos y en cada cierre d
       const local = findRoutes(grafo, origen, destino, scenarioFromCode(scenario))
       expect(cuerpo.routes.map(({ interruptions: _avisos, ...r }) => r)).toEqual(local)
       const porConxo = tramo === enlace ? [] : [178.4, 178.6, 180.3, 180.5]
-      const porSantiago = brazos.includes(tramo) ? [] : [181.6, 181.8, 183.5, 183.7]
+      const porSantiago = brazos.includes(tramo) ? [] : [181.8, 182, 183.7, 183.9]
       // La vía de O Carballiño se incorpora en A Grandeira antes de la bifurcación.
       // Sin cierre, el límite de doce alternativas corta la última combinación.
       const porCarballino = [
         ...(tramo === enlace ? [] : [219.9, 220.1, 221.7, 221.9]),
-        ...(brazos.includes(tramo) ? [] : [223.1, 223.3, 225, 225.2]),
+        ...(brazos.includes(tramo) ? [] : [223.2, 223.5, 225.1, 225.3]),
       ]
       expect(local.map((r) => r.length_km)).toEqual([146, ...porConxo, ...porSantiago, ...porCarballino].slice(0, 12))
       for (const r of local.slice(1 + porConxo.length + porSantiago.length)) {
