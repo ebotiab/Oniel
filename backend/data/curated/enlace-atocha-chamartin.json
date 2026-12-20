@@ -200,8 +200,12 @@
           "node": "madrid-puerta-de-atocha"
         },
         {
+          "line": "enlace-espeluy",
+          "node": "bif-espeluy-linares"
+        },
+        {
           "line": "espeluy-jaen",
-          "node": "espeluy"
+          "node": "bif-espeluy-jaen"
         }
       ]
     },
@@ -215,8 +219,12 @@
           "node": "madrid-puerta-de-atocha"
         },
         {
+          "line": "enlace-espeluy",
+          "node": "bif-espeluy-linares"
+        },
+        {
           "line": "espeluy-jaen",
-          "node": "espeluy"
+          "node": "bif-espeluy-jaen"
         }
       ]
     },

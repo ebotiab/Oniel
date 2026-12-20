@@ -49,9 +49,20 @@ def _compact_annotations(notes: list[dict[str, Any]], features: list[dict[str, A
     positions = {feature["id"]: i for i, feature in enumerate(features)}
     if len(positions) != len(features):
         raise ValueError("Tramos repetidos en el índice de la red")
+    sources: dict[str, dict[str, Any]] = {}
     for note in notes:
         note["segment_ids"] = [positions[segment] for segment in note["segment_ids"]]
         if note["kind"] == "interrupcion":
+            # Una obra puede afectar a varias líneas. Solo la primera mención de
+            # cada fuente lleva la ficha entera, siempre dentro del mismo índice.
+            for i, source in enumerate(note["sources"]):
+                key = source["id"]
+                if key not in sources:
+                    sources[key] = source
+                elif sources[key] == source:
+                    note["sources"][i] = key
+                else:
+                    raise ValueError(f"Datos distintos para la fuente {key}")
             # El visor y AnnotationOut reponen los campos opcionales a null.
             # Conservar los valores falsos, los ceros y las listas vacías.
             for key in [k for k, value in note.items() if value is None]:

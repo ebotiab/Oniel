@@ -54,7 +54,9 @@ test.describe('Proyectos: datos y registro de capas', () => {
     expect(leyendaDe([enObras]).map((e) => e.texto)).toEqual(['Proyecto en obras'])
     // las obras de los túneles van de nodo a nodo: no tienen geometría propia ni cambian la vía
     expect(dibujoDe(proyecto(TUNELES))).toBeNull()
-    expect(proyecto(TUNELES).segment_ids).toHaveLength(8)
+    expect(proyecto(TUNELES).segment_ids).toHaveLength(10)
+    expect(proyecto(TUNELES).segment_ids).toContain('convencional-madrid-alcazar-cordoba:bif-espeluy-linares:bif-espeluy-estacion')
+    expect(proyecto(TUNELES).segment_ids.some(id => id.startsWith('enlace-espeluy:'))).toBe(false)
     // lo mismo la Variante de Loja y la duplicación de vía, desde que su línea está cargada: cuelgan
     // del paso por Loja y de los tramos de vía única de Antequera – Granada
     expect(dibujoDe(proyecto(LOJA))).toBeNull()

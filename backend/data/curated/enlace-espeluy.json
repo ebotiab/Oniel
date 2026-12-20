@@ -1,0 +1,322 @@
+{
+  "line": {
+    "id": "enlace-espeluy",
+    "name": "Enlace de Espelúy",
+    "short_name": "404",
+    "sort_order": 142,
+    "zone": "andalucia",
+    "mode": "ferrocarril",
+    "infrastructure_manager": "adif",
+    "link_of": "convencional-madrid-alcazar-cordoba",
+    "gauge_mm": 1668,
+    "electrification": "3 kV CC",
+    "tracks": 1,
+    "reference_length_km": 0.937,
+    "description": "Esta vía de algo menos de un kilómetro permite ir de Linares-Baeza a Jaén sin entrar en la estación de Espelúy. En sentido contrario se toma antes de llegar a la estación para seguir hacia Linares-Baeza y Madrid. Los trenes de Jaén a Córdoba siguen por la otra vía del triángulo, la que pasa por la estación.",
+    "geometry_source": {
+      "source_id": "osm-way-142051723",
+      "parts": [
+        {
+          "source_id": "osm-way-142051723",
+          "file": "raw/osm/via_142051723_espeluy_2026-12-20.json",
+          "way_id": 142051723,
+          "from": [
+            -3.8086345,
+            38.0021474
+          ],
+          "to": [
+            -3.8121624,
+            37.9959102
+          ],
+          "trim": true
+        }
+      ]
+    },
+    "verification_source_id": "adif-tramos-v68"
+  },
+  "operators": [
+    {
+      "id": "adif",
+      "name": "Adif / Adif Alta Velocidad",
+      "role": "administrador_infraestructura",
+      "source_id": "adif-mapa-red"
+    },
+    {
+      "id": "renfe",
+      "name": "Renfe Viajeros",
+      "role": "operador",
+      "source_id": "renfe-gtfs-av-ld-md"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "bif-espeluy-linares",
+      "name": "Bifurcación de Espelúy lado Linares",
+      "kind": "bifurcacion",
+      "position": {
+        "lon": -3.8086345,
+        "lat": 38.0021474
+      },
+      "shared": true,
+      "anchor_geometry": true
+    },
+    {
+      "id": "bif-espeluy-jaen",
+      "name": "Bifurcación de Espelúy lado Jaén",
+      "kind": "bifurcacion",
+      "position": {
+        "lon": -3.8121624,
+        "lat": 37.9959102
+      },
+      "shared": true,
+      "anchor_geometry": true
+    }
+  ],
+  "attribute_sections": [
+    {
+      "attribute": "tracks",
+      "value": 1,
+      "from_node": "bif-espeluy-linares",
+      "to_node": "bif-espeluy-jaen",
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-20",
+      "note": "El tramo 044040010 es de vía única en sus 937 m de referencia. La vía 142051723 de OpenStreetMap une las mismas dos agujas."
+    },
+    {
+      "attribute": "gauge",
+      "value": "iberico",
+      "from_node": "bif-espeluy-linares",
+      "to_node": "bif-espeluy-jaen",
+      "source_id": "adif-tramos-v68",
+      "checked_on": "2026-12-20",
+      "note": "Ancho ibérico en los 937 m de la línea 404. El IGN indica 1.668 mm."
+    },
+    {
+      "attribute": "electrification",
+      "value": "3 kV CC",
+      "from_node": "bif-espeluy-linares",
+      "to_node": "bif-espeluy-jaen",
+      "source_id": "adif-dr-2024-espeluy",
+      "checked_on": "2026-12-20",
+      "note": "La fila de la línea 404 indica 3 kV en corriente continua. Adif mantiene la electrificación en todo el tramo 044040010."
+    },
+    {
+      "attribute": "proteccion_tren",
+      "value": "asfa",
+      "from_node": "bif-espeluy-linares",
+      "to_node": "bif-espeluy-jaen",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-20",
+      "note": "El mapa 4 señala el enlace del lado de Linares-Baeza con el círculo verde de tren tierra y ASFA convencional."
+    },
+    {
+      "attribute": "bloqueo",
+      "value": "bau",
+      "from_node": "bif-espeluy-linares",
+      "to_node": "bif-espeluy-jaen",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-20",
+      "note": "El mapa 4 dibuja la vía directa del lado de Linares con trazo discontinuo naranja y el rótulo BAU ctc. El trazo azul de BLAU empieza hacia Jaén, pasada la bifurcación."
+    },
+    {
+      "attribute": "mando",
+      "value": "ctc",
+      "from_node": "bif-espeluy-linares",
+      "to_node": "bif-espeluy-jaen",
+      "source_id": "adif-declaracion-red-2026-mapas",
+      "checked_on": "2026-12-20",
+      "note": "La indicación BAU ctc corresponde al enlace en el mapa 4."
+    }
+  ],
+  "connections": [],
+  "stop_mappings": {
+    "17000": {
+      "exits": [
+        "bif-espeluy-linares"
+      ],
+      "via": [
+        {
+          "line": "convencional-madrid-alcazar-cordoba",
+          "node": "bif-espeluy-linares"
+        },
+        {
+          "line": "enlace-tunel-sol",
+          "node": "madrid-puerta-de-atocha"
+        }
+      ]
+    },
+    "18000": {
+      "exits": [
+        "bif-espeluy-linares"
+      ],
+      "via": [
+        {
+          "line": "convencional-madrid-alcazar-cordoba",
+          "node": "bif-espeluy-linares"
+        }
+      ]
+    },
+    "60200": {
+      "exits": [
+        "bif-espeluy-linares"
+      ],
+      "via": [
+        {
+          "line": "convencional-madrid-alcazar-cordoba",
+          "node": "bif-espeluy-linares"
+        }
+      ]
+    },
+    "60203": {
+      "exits": [
+        "bif-espeluy-linares"
+      ],
+      "via": [
+        {
+          "line": "convencional-madrid-alcazar-cordoba",
+          "node": "bif-espeluy-linares"
+        }
+      ]
+    },
+    "60300": {
+      "exits": [
+        "bif-espeluy-linares"
+      ],
+      "via": [
+        {
+          "line": "convencional-madrid-alcazar-cordoba",
+          "node": "bif-espeluy-linares"
+        }
+      ]
+    },
+    "60301": {
+      "exits": [
+        "bif-espeluy-linares"
+      ],
+      "via": [
+        {
+          "line": "convencional-madrid-alcazar-cordoba",
+          "node": "bif-espeluy-linares"
+        }
+      ]
+    },
+    "60400": {
+      "exits": [
+        "bif-espeluy-linares"
+      ],
+      "via": [
+        {
+          "line": "convencional-madrid-alcazar-cordoba",
+          "node": "bif-espeluy-linares"
+        }
+      ]
+    },
+    "50002": {
+      "exits": [
+        "bif-espeluy-linares"
+      ],
+      "via": [
+        {
+          "line": "convencional-madrid-alcazar-cordoba",
+          "node": "bif-espeluy-linares"
+        }
+      ]
+    },
+    "50100": {
+      "exits": [
+        "bif-espeluy-linares"
+      ],
+      "via": [
+        {
+          "line": "convencional-madrid-alcazar-cordoba",
+          "node": "bif-espeluy-linares"
+        }
+      ]
+    },
+    "50102": {
+      "exits": [
+        "bif-espeluy-linares"
+      ],
+      "via": [
+        {
+          "line": "convencional-madrid-alcazar-cordoba",
+          "node": "bif-espeluy-linares"
+        }
+      ]
+    },
+    "50200": {
+      "exits": [
+        "bif-espeluy-linares"
+      ],
+      "via": [
+        {
+          "line": "convencional-madrid-alcazar-cordoba",
+          "node": "bif-espeluy-linares"
+        }
+      ]
+    },
+    "50202": {
+      "exits": [
+        "bif-espeluy-linares"
+      ],
+      "via": [
+        {
+          "line": "convencional-madrid-alcazar-cordoba",
+          "node": "bif-espeluy-linares"
+        }
+      ]
+    },
+    "50207": {
+      "exits": [
+        "bif-espeluy-linares"
+      ],
+      "via": [
+        {
+          "line": "convencional-madrid-alcazar-cordoba",
+          "node": "bif-espeluy-linares"
+        }
+      ]
+    },
+    "50300": {
+      "exits": [
+        "bif-espeluy-linares"
+      ],
+      "via": {
+        "line": "convencional-madrid-alcazar-cordoba",
+        "node": "bif-espeluy-linares"
+      }
+    },
+    "03001": {
+      "exits": [
+        "bif-espeluy-jaen"
+      ],
+      "via": {
+        "line": "espeluy-jaen",
+        "node": "bif-espeluy-jaen"
+      }
+    },
+    "03100": {
+      "exits": [
+        "bif-espeluy-jaen"
+      ],
+      "via": {
+        "line": "espeluy-jaen",
+        "node": "bif-espeluy-jaen"
+      }
+    }
+  },
+  "corridor_filter": {
+    "min_node_stops": 1,
+    "description": "El enlace no tiene parada comercial. Solo se reconoce el trayecto directo entre Linares-Baeza y el ramal de Jaén cuando no hay parada en Espelúy.",
+    "consecutive_stop_ids": [
+      [
+        "50300",
+        "03001"
+      ],
+      [
+        "50300",
+        "03100"
+      ]
+    ]
+  }
+}

@@ -151,6 +151,7 @@ SPECS = [
     DATA_DIR / "curated" / "miraflores-tardienta-lleida.json",
     DATA_DIR / "curated" / "enlace-cambiador-zaragoza.json",
     DATA_DIR / "curated" / "enlace-cambiador-plasencia-de-jalon.json",
+    DATA_DIR / "curated" / "enlace-espeluy.json",
     DATA_DIR / "curated" / "canfranc-huesca.json",
     DATA_DIR / "curated" / "zaragoza-teruel-sagunt.json",
     DATA_DIR / "curated" / "enlace-pasillo-verde.json",

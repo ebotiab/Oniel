@@ -265,8 +265,9 @@ test.describe('Comparador de recorridos: la vista', () => {
     await expect.poll(tramosElegidos).toBe(10)
     await recorridos.nth(1).getByRole('button', { name: 'Por la línea convencional' }).click()
     await expect(recorridos.nth(1).locator('.recorrido-titulo')).toHaveAttribute('aria-pressed', 'true')
-    await expect(page.getByTestId('mapa')).toHaveAttribute('data-recorrido-elegido', '25')
-    await expect.poll(tramosElegidos).toBe(25)
+    // Las dos agujas de la línea convencional en Espelúy dividen la llegada desde Linares en tres tramos.
+    await expect(page.getByTestId('mapa')).toHaveAttribute('data-recorrido-elegido', '27')
+    await expect.poll(tramosElegidos).toBe(27)
 
     // el detalle dice las líneas de cada recorrido y el método
     await page.getByTestId('mas-detalle').locator('summary').click()
