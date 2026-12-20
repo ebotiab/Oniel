@@ -10536,5 +10536,101 @@
     "consulta": "2026-12-20T12:41:50+01:00",
     "sha256": "a122c2f36b5c50efbc80aab5efd6eff01aa4ec5c53484d4fec1573e9f47af4e8",
     "archivo": "originales/osm-052-reg-263364034_2026-12-20.json.gz"
+  },
+  "osm-404-reg-106370769": {
+    "autor": "© OpenStreetMap contributors",
+    "licencia": "ODbL 1.0",
+    "condiciones": "https://www.openstreetmap.org/copyright",
+    "ficha": "https://www.openstreetmap.org/way/106370769/history",
+    "sha256_descarga": "ee91a0e0d93a267ea1abf8425180d5ec57c0c81889073225ae87b9d9535c28dd",
+    "uso": "Enlace de Espelúy entre las líneas 400, 402 y 404. Contraste de la vía 106370769 de OpenStreetMap.",
+    "origen": "https://api.openstreetmap.org/api/0.6/way/106370769/full.json",
+    "consulta": "2026-12-20T14:15:05+01:00",
+    "sha256": "e75f016df370a3bbf86fc344749b335ffc598aeb16274c915f2cee87be07abdc",
+    "archivo": "originales/osm-404-reg-106370769_2026-12-20.json.gz"
+  },
+  "osm-404-reg-1232689474": {
+    "autor": "© OpenStreetMap contributors",
+    "licencia": "ODbL 1.0",
+    "condiciones": "https://www.openstreetmap.org/copyright",
+    "ficha": "https://www.openstreetmap.org/way/1232689474/history",
+    "sha256_descarga": "0c85a27094f0fa0432872812109c75d2743ad903f1f693dcc5653d57e64ced1c",
+    "uso": "Enlace de Espelúy entre las líneas 400, 402 y 404. Contraste de la vía 1232689474 de OpenStreetMap.",
+    "origen": "https://api.openstreetmap.org/api/0.6/way/1232689474/full.json",
+    "consulta": "2026-12-20T14:15:06+01:00",
+    "sha256": "b0430bb303352344e3a429cad3eeb0562afb9c30dced1a70edb85c284dacc5d5",
+    "archivo": "originales/osm-404-reg-1232689474_2026-12-20.json.gz"
+  },
+  "osm-404-reg-142051723": {
+    "autor": "© OpenStreetMap contributors",
+    "licencia": "ODbL 1.0",
+    "condiciones": "https://www.openstreetmap.org/copyright",
+    "ficha": "https://www.openstreetmap.org/way/142051723/history",
+    "sha256_descarga": "44a1c7cbf0348bea922afdc1623e9551424347a7e55dfe8dc7047579230606a4",
+    "uso": "Enlace de Espelúy entre las líneas 400, 402 y 404. Contraste de la vía 142051723 de OpenStreetMap.",
+    "origen": "https://api.openstreetmap.org/api/0.6/way/142051723/full.json",
+    "consulta": "2026-12-20T14:15:19+01:00",
+    "sha256": "c625d0f6d5d19f84f2a6c405efdd87a6acc5ff3bf15caccd6901a87a62c959cc",
+    "archivo": "originales/osm-404-reg-142051723_2026-12-20.json.gz"
+  },
+  "osm-404-reg-261727961": {
+    "autor": "© OpenStreetMap contributors",
+    "licencia": "ODbL 1.0",
+    "condiciones": "https://www.openstreetmap.org/copyright",
+    "ficha": "https://www.openstreetmap.org/way/261727961/history",
+    "sha256_descarga": "e2b1abed25b4808f23023d32935e5085ead340a389f817226f15530334a9659e",
+    "uso": "Enlace de Espelúy entre las líneas 400, 402 y 404. Contraste de la vía 261727961 de OpenStreetMap.",
+    "origen": "https://api.openstreetmap.org/api/0.6/way/261727961/full.json",
+    "consulta": "2026-12-20T14:15:05+01:00",
+    "sha256": "21a8b2453c5c91fcae725d937f75bcbc15b84fb8adf98c9e01278434f8787afa",
+    "archivo": "originales/osm-404-reg-261727961_2026-12-20.json.gz"
+  },
+  "osm-404-reg-261727964": {
+    "autor": "© OpenStreetMap contributors",
+    "licencia": "ODbL 1.0",
+    "condiciones": "https://www.openstreetmap.org/copyright",
+    "ficha": "https://www.openstreetmap.org/way/261727964/history",
+    "sha256_descarga": "da6d9785b27c4dd573f04cded27c186d73460cf4605fbc81a44afcce87364428",
+    "uso": "Enlace de Espelúy entre las líneas 400, 402 y 404. Contraste de la vía 261727964 de OpenStreetMap.",
+    "origen": "https://api.openstreetmap.org/api/0.6/way/261727964/full.json",
+    "consulta": "2026-12-20T14:15:06+01:00",
+    "sha256": "120d923970a2ef244c66cd0131dac63c0f56a924d21be9f37ebbf88d73256cce",
+    "archivo": "originales/osm-404-reg-261727964_2026-12-20.json.gz"
+  },
+  "ign-404-espeluy": {
+    "autor": "IGR-RT 2026 CC-BY 4.0 scne.es",
+    "edición": "Consulta del servicio WFS del 20 de diciembre de 2026",
+    "ficha": "https://www.ign.es/web/ign/portal/politica-datos",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://www.ign.es/resources/licencia/Condiciones_licenciaUso_IGN.pdf",
+    "uso": "Las tres agujas de Espelúy, el enlace directo y el acceso a la estación.",
+    "origen": "https://servicios.idee.es/wfs-inspire/transportes?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=tn-ra:RailwayLink&COUNT=240&BBOX=37.985,-3.840,38.013,-3.795,urn:ogc:def:crs:EPSG::4258",
+    "consulta": "2026-12-20T14:14:23+01:00",
+    "sha256": "4924d675b2adc7500769cb30c2677412b739d895cab5a5f9462712e268893766",
+    "archivo": "originales/ign-404-espeluy_2026-12-20.gml.gz"
+  },
+  "ign-404-espeluy-anchos": {
+    "autor": "IGR-RT 2026 CC-BY 4.0 scne.es",
+    "edición": "Consulta del servicio WFS del 20 de diciembre de 2026",
+    "ficha": "https://www.ign.es/web/ign/portal/politica-datos",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://www.ign.es/resources/licencia/Condiciones_licenciaUso_IGN.pdf",
+    "uso": "Anchos nominales en las líneas 400, 402 y 404 en Espelúy. Se incluyen las consultas originales con URL y fecha por tramo.",
+    "origen": "https://servicios.idee.es/wfs-inspire/transportes?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+    "consulta": "2026-12-20T14:21:02+01:00",
+    "sha256": "051905fb381727d97fb0903b036015d83d807ab864f3279a60f73c541b0429a3",
+    "archivo": "originales/ign-404-espeluy-anchos_2026-12-20.json.gz"
+  },
+  "ign-404-espeluy-estados": {
+    "autor": "IGR-RT 2026 CC-BY 4.0 scne.es",
+    "edición": "Consulta del servicio WFS del 20 de diciembre de 2026",
+    "ficha": "https://www.ign.es/web/ign/portal/politica-datos",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://www.ign.es/resources/licencia/Condiciones_licenciaUso_IGN.pdf",
+    "uso": "Estados de explotación en las líneas 400, 402 y 404 en Espelúy. Se incluyen las consultas originales con URL y fecha por tramo.",
+    "origen": "https://servicios.idee.es/wfs-inspire/transportes?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+    "consulta": "2026-12-20T14:21:02+01:00",
+    "sha256": "dc934feb0c552c62231176de56ec2c4556bcb71e11c69528884ad1027cf569e8",
+    "archivo": "originales/ign-404-espeluy-estados_2026-12-20.json.gz"
   }
 }

@@ -22,6 +22,7 @@ from shapely import LineString, Point
 from shapely.ops import substring
 
 import eje_atlantico as atlantico
+import espeluy
 import jalon
 import llamaquique
 import olmedo
@@ -631,6 +632,7 @@ class Network:
             raise ValueError("Correcciones solapadas en el Jalón")
         changed.update(plasencia)
         self.points.update(agujas_jalon)
+        espeluy.contrastar(lambda k: checked_path(records, k, base), lambda k: project(lines[k]))
         self.names[olmedo.AGUJA] = "Bifurcación de Medina AV hacia Salamanca"
         self.points[olmedo.AGUJA] = desvio
         via[olmedo.MEDINA][olmedo.AGUJA] = desvio

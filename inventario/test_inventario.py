@@ -1131,6 +1131,7 @@ class Infraestructura(unittest.TestCase):
         for axis, a, b, group in [
             ("400", "50500", "50202", "AV"),
             ("402", "03100", "A5031", "MD"),
+            ("404", "A5030", "A0300", "MD"),
             ("410", "56310", "56312", "AV"),
             ("610", "65200", "A7080", "MD"),
             ("200-centro", "17000", "70101", "MD"),
@@ -1152,11 +1153,16 @@ class Infraestructura(unittest.TestCase):
         self.assertFalse((norte | sur) & {p.part.key for p in eje_410.cut("B5601", "56310")})
         self.assertEqual(sum(s.part.length for s in eje_410.cut("56100", "B5601")), 1008)
         self.assertEqual(self.axes["414"].length, 700)
+        sierra_morena = [
+            r
+            for r in rows
+            if r["eje"] in ("400", "402", "404", "410") and r["plan"] != "56310 56312"
+        ]
         for when in (date(2026, 9, 5), date(2026, 12, 19)):
-            self.assertFalse(suspended_parts(when, self.axes, plans, rows[:5], sources))
+            self.assertFalse(suspended_parts(when, self.axes, plans, sierra_morena, sources))
         # El día 18 se volvió a consultar el aviso de los autobuses de Almería.
         self.assertEqual(
-            set(suspended_parts(date(2026, 12, 18), self.axes, plans, rows[:5], sources)),
+            set(suspended_parts(date(2026, 12, 18), self.axes, plans, sierra_morena, sources)),
             {("410", p, "MD") for p in norte},
         )
         almeria = [r for r in rows if r["plan"] == "56310 56312"]

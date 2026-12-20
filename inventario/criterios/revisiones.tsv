@@ -45,7 +45,8 @@ eje	ámbito	fecha	revisión	intervalos
 300-xativa	AV+MD	2026-12-16	De La Encina a Xàtiva y València en sentido inverso al de la ficha de Alacant. Se deduplica el tramo también incluido en 300-sur.	-
 330	MD	2026-12-16	Desde La Encina por Caudete, Villena y Elda a Alacant. El primer tramo es la ficha de enlace. El resto coincide con 300-sur.	-
 400	AV+MD	2026-12-18	Alcázar, Linares, Córdoba, Sevilla y Cádiz. Los regionales de Jaén y Córdoba pasan por Posadas, Palma del Río, Peñaflor y Lora del Río. Los de Extremadura se incorporan al sur de los andenes de Los Rosales. Desde Los Naranjos se comparte el acceso con la línea de Huelva. Se cuentan los regionales de Proximidad del valle del Guadalquivir según el apartado primero de la resolución BOE-A-2023-4625, incluida la relación Villarrubia – Córdoba – Alcolea. Se excluye la C1 de Sevilla.	-
-402	MD	2026-12-16	Jaén y Mengíbar, en sentido inverso. La entrada a Espelúy desde A5031 queda en la 400.	-
+402	MD	2026-12-20	De Jaén por Mengíbar a la aguja A0300. El acceso desde allí hasta A5031 queda en la 402 y desde A5031 a la estación de Espelúy, solo en la 400.	-
+404	MD	2026-12-20	De A5030 a A0300 por la directa del lado de Linares. Los 937 m de Adif no incluyen la entrada desde la estación de Espelúy por la 402. Viajeros por carretera durante el corte de la línea 400.	-
 410	AV+MD	2026-12-18	Desde Linares-Baeza hasta la bifurcación Granada, 35276 y 35279 son autobuses. Desde el enlace de la 414 hasta Huércal-Viator circulan los trenes de Granada y Madrid. Obras desde Huércal-Viator hasta Almería.	-
 414	AV+MD	2026-12-18	La curva de 700 m enlaza las bifurcaciones Almería y Granada sin pasar por la estación de Moreda. Hay trenes en ambos sentidos con y sin paradas en Iznalloz y Benalúa de Guadix.	-
 416	AV+MD	2026-12-16	Granada, Iznalloz y Moreda en orden inverso. Se separa el baipás de la 414.	-
