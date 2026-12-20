@@ -152,7 +152,7 @@ test('Navalmoral ↔ Cáceres permite elegir los tres recorridos y seguir el enl
   for (const [desde, hasta] of [['navalmoral-de-la-mata', 'caceres'], ['caceres', 'navalmoral-de-la-mata']]) {
     await expect(page).toHaveURL('/recorridos/' + desde + '/' + hasta + '?max_ratio=100')
     await expect(rutas).toHaveCount(3)
-    for (const [i, km] of ['129,3', '130,0', '146,4'].entries()) {
+    for (const [i, km] of ['129,3', '130,0', '146,3'].entries()) {
       const ruta = rutas.nth(i)
       await expect(ruta).toContainText(km + ' km')
       await ruta.locator('.recorrido-titulo').click()

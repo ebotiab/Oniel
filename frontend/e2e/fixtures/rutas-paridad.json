@@ -25319,7 +25319,7 @@
           "from_name": "Navalmoral de la Mata",
           "to_node_id": "caceres",
           "to_name": "Cáceres",
-          "length_km": 146.4,
+          "length_km": 146.3,
           "time_min": 55,
           "single_track_km": 89.8,
           "line_ids": [
@@ -25356,7 +25356,7 @@
               "from_name": "Plasencia",
               "to_node_id": "caceres",
               "to_name": "Cáceres",
-              "length_km": 79.0,
+              "length_km": 78.9,
               "time_min": 26,
               "single_track_km": 22.4
             }
@@ -25902,7 +25902,7 @@
           "from_name": "Navalmoral de la Mata",
           "to_node_id": "caceres",
           "to_name": "Cáceres",
-          "length_km": 913.3,
+          "length_km": 913.2,
           "time_min": 365,
           "single_track_km": 638.1,
           "line_ids": [
@@ -28756,7 +28756,7 @@
           "from_name": "Cáceres",
           "to_node_id": "navalmoral-de-la-mata",
           "to_name": "Navalmoral de la Mata",
-          "length_km": 146.4,
+          "length_km": 146.3,
           "time_min": 55,
           "single_track_km": 89.8,
           "line_ids": [
@@ -28771,7 +28771,7 @@
               "from_name": "Cáceres",
               "to_node_id": "plasencia",
               "to_name": "Plasencia",
-              "length_km": 79.0,
+              "length_km": 78.9,
               "time_min": 26,
               "single_track_km": 22.4
             },
@@ -29339,7 +29339,7 @@
           "from_name": "Cáceres",
           "to_node_id": "navalmoral-de-la-mata",
           "to_name": "Navalmoral de la Mata",
-          "length_km": 913.3,
+          "length_km": 913.2,
           "time_min": 365,
           "single_track_km": 638.1,
           "line_ids": [
@@ -36970,7 +36970,7 @@
                   "from_name": "Bifurcación El Chaparral",
                   "to_node_id": "bif-granja-las-encinas",
                   "to_name": "Bifurcación Granja-Las Encinas",
-                  "length_km": 131.4,
+                  "length_km": 131.3,
                   "time_min": 44,
                   "single_track_km": 36.2
                 },
@@ -37689,7 +37689,7 @@
                   "from_name": "Bifurcación El Chaparral",
                   "to_node_id": "bif-granja-las-encinas",
                   "to_name": "Bifurcación Granja-Las Encinas",
-                  "length_km": 131.4,
+                  "length_km": 131.3,
                   "time_min": 44,
                   "single_track_km": 36.2
                 },
@@ -38179,7 +38179,7 @@
               "from_name": "Madrid-Puerta de Atocha",
               "to_node_id": "sevilla-santa-justa",
               "to_name": "Sevilla-Santa Justa",
-              "length_km": 817.1,
+              "length_km": 817.0,
               "time_min": null,
               "single_track_km": 670.6,
               "line_ids": [
@@ -39334,7 +39334,7 @@
                   "from_name": "Bifurcación El Chaparral",
                   "to_node_id": "bif-granja-las-encinas",
                   "to_name": "Bifurcación Granja-Las Encinas",
-                  "length_km": 131.4,
+                  "length_km": 131.3,
                   "time_min": 44,
                   "single_track_km": 36.2
                 },
@@ -40978,7 +40978,7 @@
                   "from_name": "Bifurcación El Chaparral",
                   "to_node_id": "bif-granja-las-encinas",
                   "to_name": "Bifurcación Granja-Las Encinas",
-                  "length_km": 131.4,
+                  "length_km": 131.3,
                   "time_min": 44,
                   "single_track_km": 36.2
                 },
@@ -41859,7 +41859,7 @@
                   "from_name": "Bifurcación El Chaparral",
                   "to_node_id": "bif-granja-las-encinas",
                   "to_name": "Bifurcación Granja-Las Encinas",
-                  "length_km": 131.4,
+                  "length_km": 131.3,
                   "time_min": 44,
                   "single_track_km": 36.2
                 },
@@ -42349,7 +42349,7 @@
               "from_name": "Madrid-Puerta de Atocha",
               "to_node_id": "sevilla-santa-justa",
               "to_name": "Sevilla-Santa Justa",
-              "length_km": 817.1,
+              "length_km": 817.0,
               "time_min": null,
               "single_track_km": 670.6,
               "line_ids": [

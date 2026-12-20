@@ -39,6 +39,32 @@
             39.974637
           ],
           "to": [
+            -6.3415403,
+            39.8406746
+          ]
+        },
+        {
+          "source_id": "ign-santa-marina-026",
+          "file": "raw/ign/santa-marina-026_2026-12-20.geojson",
+          "geojson_id": "santa-marina-026",
+          "from": [
+            -6.3415403,
+            39.8406746
+          ],
+          "to": [
+            -6.3593045,
+            39.813666
+          ]
+        },
+        {
+          "source_id": "osm-relation-8117446",
+          "file": "raw/osm/relation_8117446_lav_madrid_extremadura_2026-11-13.json",
+          "relation_id": 8117446,
+          "from": [
+            -6.3593045,
+            39.813666
+          ],
+          "to": [
             -6.4286166,
             39.5140278
           ]

@@ -89,7 +89,7 @@ test.describe('Comparador de recorridos: qué se enseña', () => {
 
   test('Madrid – Mérida enseña tres recorridos y deja los dos rodeos para después', () => {
     const c = compararRecorridos(grafo, red, MADRID, 'merida', sinCortes)
-    expect(c.recorridos.map((r) => r.route.length_km)).toEqual([399.2, 399.8, 539.2])
+    expect(c.recorridos.map((r) => r.route.length_km)).toEqual([399.1, 399.8, 539.2])
     expect(c.recorridos[2]!.titulo).toBe('Por Manzanares y Ciudad Real')
     expect(c.recorridos[2]!.lineas).toBe('Recorre tres líneas')
     expect(c.recorridos[2]!.tramosClave).toHaveLength(6)

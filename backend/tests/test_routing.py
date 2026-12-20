@@ -2637,7 +2637,7 @@ def test_detours_of_a_closure_between_madrid_and_ciudad_real(graph: Graph) -> No
     found = closure_detours(graph, URDA_CIUDAD_REAL)
     short, long, por_rosales, por_plasencia, montijo, directa, monfrague, las_tres = found.detours
     assert found.omitted == 283726
-    assert (montijo.route.length_km, las_tres.route.length_km) == (688.3, 817.1)
+    assert (montijo.route.length_km, las_tres.route.length_km) == (688.3, 817.0)
     assert montijo.route.reverse_node_ids == ["plasencia", "montijo"]
     assert las_tres.route.reverse_node_ids == ["plasencia", "montijo", "huelva"]
     for via, length in ((por_rosales, 638.1), (por_plasencia, 638.8)):
@@ -2679,7 +2679,7 @@ def test_detours_of_a_closure_between_madrid_and_ciudad_real(graph: Graph) -> No
         530.1,
         530.8,
         638.1,
-        638.5,
+        638.4,
         638.8,
         639.2,
         655.2,
@@ -2707,7 +2707,7 @@ def test_detours_of_a_closure_between_madrid_and_ciudad_real(graph: Graph) -> No
         440.7,
         530.1,
         530.8,
-        638.5,
+        638.4,
         639.2,
         655.5,
         698.3,
@@ -2803,7 +2803,7 @@ def test_el_rodeo_hacia_sevilla_invierte_en_huelva_y_el_de_malaga_va_por_granada
         688.3,
         766.9,
         767.6,
-        817.1,
+        817.0,
     ]
     assert "lora-del-rio" in sur.detours[0].route.node_ids
     por_merida = sur.detours[1].route
@@ -2934,7 +2934,7 @@ def test_other_closures_of_the_scenario_also_cut_the_detours(graph: Graph) -> No
     conventional, por_rosales, via_plasencia, cabeza, montijo, directa, monfrague, las_tres = (
         found.detours
     )
-    assert [d.route.length_km for d in (montijo, las_tres)] == [688.3, 817.1]
+    assert [d.route.length_km for d in (montijo, las_tres)] == [688.3, 817.0]
     assert cabeza.route.length_km == 655.5 and "cabeza-del-buey" in cabeza.route.node_ids
     assert [d.route.length_km for d in (por_rosales, via_plasencia)] == [638.1, 638.8]
     assert conventional.route.line_ids == [CONV]
@@ -2959,7 +2959,7 @@ def test_alternatives_of_a_closure_keep_the_single_line_wording(graph: Graph) ->
         monfrague,
         las_tres,
     ) = listed
-    assert [d.length_km for d in (montijo, las_tres)] == [688.3, 817.1]
+    assert [d.length_km for d in (montijo, las_tres)] == [688.3, 817.0]
     assert [v.length_km for v in (por_merida, por_huelva)] == [478.3, 607.0]
     assert all(
         x.from_node_id == "puertollano" and x.to_node_id == "sevilla-santa-justa"
@@ -3687,7 +3687,7 @@ def test_the_shortest_route_respects_the_cap_on_line_changes(graph: Graph) -> No
     """Con tope, el más corto es el más corto de los que lo cumplen, aunque haya otro más corto."""
     cierre = Scenario(closures=[URDA_CIUDAD_REAL])
     free = shortest_route(graph, MADRID, "merida", cierre)
-    assert free is not None and len(free.legs) == 4 and free.length_km == 399.2
+    assert free is not None and len(free.legs) == 4 and free.length_km == 399.1
     capped = shortest_route(graph, MADRID, "merida", cierre, max_changes=2)
     assert capped == _first(graph, MADRID, "merida", cierre, 2)
     assert capped is not None and len(capped.legs) == 3 and capped.length_km == 539.2
@@ -3823,7 +3823,7 @@ def test_desde_navalmoral_se_puede_entrar_en_plasencia_o_evitarla(
     )
     directo, antigua, estacion, *otros = find_routes(graph, *extremos, max_ratio=100)
     assert len(otros) == MAX_ROUTES - 3
-    assert [r.length_km for r in otros[:4]] == [809.0, 842.2, 913.3, 1078.7]
+    assert [r.length_km for r in otros[:4]] == [809.0, 842.2, 913.2, 1078.7]
     assert "montijo" in otros[1].reverse_node_ids
     assert "badajoz" in otros[2].reverse_node_ids
     cerrado = Scenario(closures=["lav-plasencia-badajoz:bif-granja-las-encinas:bif-la-isla-026"])
@@ -3844,7 +3844,7 @@ def test_desde_navalmoral_se_puede_entrar_en_plasencia_o_evitarla(
     assert find_routes(graph, *extremos) == [directo, antigua]
     assert [
         (r.length_km, r.time_min, r.reverse_node_ids) for r in (directo, antigua, estacion)
-    ] == [(129.3, 49, []), (130.0, 59, []), (146.4, 55, ["plasencia"])]
+    ] == [(129.3, 49, []), (130.0, 59, []), (146.3, 55, ["plasencia"])]
     for ruta, centro in [
         (directo, ["monfrague", "bif-el-chaparral", "arroyo-de-la-herrera", "bif-el-palmeral"]),
         (antigua, ["monfrague", "mirabel", "casas-de-millan", "canaveral", "bif-casa-de-la-torre"]),
