@@ -25,6 +25,32 @@
             42.8413281
           ],
           "to": [
+            -2.3146799,
+            43.088824
+          ]
+        },
+        {
+          "source_id": "ign-zumarraga-100",
+          "file": "raw/ign/zumarraga_2026-12-20.geojson",
+          "geojson_id": "zumarraga-tunel-linea-100",
+          "from": [
+            -2.3146799,
+            43.088824
+          ],
+          "to": [
+            -2.3115584,
+            43.081852
+          ]
+        },
+        {
+          "source_id": "osm-vitoria-irun-2026",
+          "file": "raw/osm/relation_18347132_vitoria_irun_2026-11-26.json",
+          "relation_id": 18347132,
+          "from": [
+            -2.3115584,
+            43.081852
+          ],
+          "to": [
             -1.800575,
             43.3392054
           ]

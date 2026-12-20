@@ -22178,6 +22178,18 @@
       "coverage": "Archidona, Riofrío, Tocón, Íllora y La Chana.",
       "notes": "Extracto de Adif V68. Aporta los códigos y nombres. El mapa sitúa los desvíos sobre la vía de OpenStreetMap. En Íllora, la aguja 5152207022 de la vía 216778532 queda a 94 m de la referencia de la dependencia 02035. La nota de Adif AV de 5 de agosto llama a esta instalación puesto de banalización.",
       "file": "raw/adif/dependencias_puestos_036_2026-12-16.geojson"
+    },
+    {
+      "id": "ign-zumarraga-100",
+      "name": "Túnel de la línea 100 a la salida de Zumarraga hacia Ormaiztegi",
+      "publisher": "IGR-RT 2026 CC-BY 4.0 scne.es",
+      "url": "https://servicios.idee.es/wfs-inspire/transportes?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=tn-ra:RailwayLink&COUNT=750&BBOX=43.0794,-2.3216,43.0868,-2.3090,urn:ogc:def:crs:EPSG::4258",
+      "license": "CC BY 4.0",
+      "license_url": "https://www.ign.es/resources/licencia/Condiciones_licenciaUso_IGN.pdf",
+      "retrieved_on": "2026-12-20",
+      "coverage": "Línea de Madrid a Irún, entre Zumarraga y Ormaiztegi.",
+      "notes": "Enlace troncal FFCC_TR200000000694 del IGN entre las dos bocas de la vía 157720731 de OpenStreetMap. Las consultas de ancho y estado lo identifican como vía ibérica en servicio y distinguen la traza en obras FFCC_TR200000000771 de 1.435 mm. Original sin comprimir SHA-256 21c117eb484df4dabe121dbda2636d6fef19fc318dfb83304d8a97b073f4afa2.",
+      "file": "raw/ign/ign-zumarraga_2026-12-20.gml.gz"
     }
   ]
 }

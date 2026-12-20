@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 from collections import Counter
 
 import pytest
@@ -27,14 +28,33 @@ def line(spec: NetworkSpec) -> BuiltNetwork:
 
 def test_trazado_continuo_sin_regreso_a_burgos(line: BuiltNetwork) -> None:
     """La otra vía de Vitoria produciría un rodeo de 233 km antes de volver a la estación."""
-    assert line.line.polyline.length_km == pytest.approx(145.35, abs=0.03)
-    assert line.length_km == pytest.approx(145.345, abs=0.01)
+    assert line.line.polyline.length_km == pytest.approx(145.390, abs=0.001)
+    assert line.length_km == pytest.approx(145.380, abs=0.001)
     assert line.nodes[0].km < 0.01
     assert not line.line.gaps_km and not line.line.joins_km
     assert max(n.offset_m for n in line.nodes) < 25
     assert len(line.nodes) == 21 and len(line.segments) == 20
-    assert line.node("san-sebastian-donostia").km == pytest.approx(128.48, abs=0.02)
+    assert line.node("san-sebastian-donostia").km == pytest.approx(128.515, abs=0.001)
     assert line.node("bif-altsasu").km < line.node("altsasu").km
+
+
+def test_curva_del_tunel_de_zumarraga_en_la_linea_100(line: BuiltNetwork) -> None:
+    entrada, tunel, salida = line.line.part_spans
+    assert entrada.source_id == salida.source_id == "osm-vitoria-irun-2026"
+    assert tunel.source_id == "ign-zumarraga-100"
+    assert (tunel.km_from, tunel.km_to) == pytest.approx((73.578, 74.464), abs=0.001)
+    assert line.node("zumarraga").km < tunel.km_from < tunel.km_to < line.node("ormaiztegui").km
+    traza = json.loads((DATA_DIR / "raw/ign/zumarraga_2026-12-20.geojson").read_text())
+    assert traza["properties"]["links"] == ["FFCC_TR200000000694"]
+    puntos = traza["geometry"]["coordinates"]
+    assert len(puntos) == 29
+    # El eje describe una curva entre las bocas. La versión anterior se apartaba más de 60 m.
+    assert puntos[14] == pytest.approx((-2.312229, 43.087402), abs=1e-7)
+    proyecciones = [line.line.polyline.project((lon, lat)) for lon, lat in puntos]
+    assert all(p.offset_m < 0.1 for p in proyecciones)
+    assert all(a.km < b.km for a, b in zip(proyecciones, proyecciones[1:], strict=False))
+    assert proyecciones[0].km == pytest.approx(entrada.km_to, abs=0.0001)
+    assert proyecciones[-1].km == pytest.approx(salida.km_from, abs=0.0001)
 
 
 def test_vitoria_conserva_la_identidad_y_sustituye_el_trazo(spec: NetworkSpec) -> None:
@@ -78,6 +98,7 @@ def test_atributos_con_fuente_y_sin_anticipar_la_alta_velocidad(line: BuiltNetwo
             assert a.source_id in sources and a.checked_on
     for sid in (
         "osm-vitoria-irun-2026",
+        "ign-zumarraga-100",
         "osm-instalaciones-vitoria-irun",
         "osm-nudo-altsasu",
         "osm-astigarraga-2026",
