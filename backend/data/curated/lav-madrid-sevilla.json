@@ -115,13 +115,14 @@
         "lat": 40.406442
       },
       "reference_pk_km": 0.0,
-      "description": "Estación término de la alta velocidad hacia Andalucía y Cataluña. Los trenes de Levante salen casi todos de Madrid-Chamartín desde 2022 y pasan por un túnel bajo esta estación, sin andén ni parada. Forma un mismo complejo con Madrid-Atocha Cercanías, de donde salen los trenes de la línea convencional por Aranjuez y Alcázar de San Juan y los que cruzan Madrid hasta Chamartín por el túnel de Recoletos. Por esas mismas vías de ancho ibérico pasan los regionales de Ávila que vienen de Príncipe Pío por el Pasillo Verde. Los andenes de alta velocidad quedan aparte.",
+      "description": "Estación término de la alta velocidad hacia Andalucía y Cataluña. Los trenes de Levante salen casi todos de Madrid-Chamartín desde 2022 y pasan por un túnel bajo esta estación, sin andén ni parada. Forma un mismo complejo con Madrid-Atocha Cercanías, de donde salen los trenes de la línea convencional por Aranjuez y Alcázar de San Juan. Los trenes que enlazan el sur y Levante con Chamartín cruzan Madrid por el túnel de Sol. Los regionales de Ávila que vienen de Príncipe Pío por el Pasillo Verde siguen por Recoletos. Los andenes de alta velocidad quedan aparte.",
       "details": {
         "track_groups": {
           "lav-madrid-sevilla": "estandar",
           "lav-madrid-barcelona": "estandar",
           "convencional-madrid-alcazar-cordoba": "iberico",
           "enlace-atocha-chamartin": "iberico",
+          "enlace-tunel-sol": "iberico",
           "enlace-pasillo-verde": "iberico"
         },
         "track_groups_source_id": "adif-tramos-v68",

@@ -400,7 +400,7 @@ def test_graph_joins_the_lines_at_their_shared_nodes(graph: Graph, network: Red)
             + 12  # Zafra a Huelva por Jabugo
             + 12  # Córdoba a Los Naranjos por Palma del Río
             + 3  # el cambiador de Majarabique
-            + (1 + 1 + 3)  # los enlaces de Soto de Cerrato y de Aljucén y el túnel de Madrid
+            + (1 + 1 + 3 + 2)  # Soto de Cerrato, Aljucén y los túneles de Recoletos y Sol
             + 20  # la continuación de Vitoria a Irún
             + 4
             + 1  # de Albacete a La Encina y su enlace hacia Caudete
@@ -732,15 +732,16 @@ def test_by_default_routes_are_not_capped_by_lines_but_by_length(graph: Graph) -
     # La convencional por Ávila da continuidad hasta Burgos, sin cambiar de ancho.
     to_bilbao = find_routes(graph, MADRID, "bilbao-abando")
     assert [len(r.line_ids) for r in to_bilbao[:1]] == [5]
-    assert [(r.line_ids[0], r.length_km) for r in to_bilbao[:2]] == [
+    assert [(r.line_ids[0], r.length_km) for r in to_bilbao[:3]] == [
         ("enlace-pasillo-verde", 569.6),
         ("enlace-atocha-chamartin", 570.5),
+        ("enlace-tunel-sol", 571.6),
     ]
     assert "madrid-principe-pio" in to_bilbao[0].node_ids
     assert "madrid-chamartin" in to_bilbao[1].node_ids
     limitado = find_routes(graph, MADRID, "bilbao-abando", max_changes=4)
-    assert [r.length_km for r in limitado] == [569.6, 570.5, 644.9]
-    assert "haro" in limitado[2].node_ids
+    assert [r.length_km for r in limitado] == [569.6, 570.5, 571.6, 644.9]
+    assert "haro" in limitado[3].node_ids
     # Un tren hacia Andújar no puede pasar de la 010 a la 400 en Córdoba.
     to_andujar = find_routes(graph, MADRID, "andujar")
     assert [r.length_km for r in to_andujar] == [361.9]
@@ -827,12 +828,16 @@ def test_murcia_is_reached_from_madrid_and_from_alicante(graph: Graph) -> None:
     )
     # De Callosa de Segura-Cox a la bifurcación de El Reguerón hay una sola vía estándar.
     assert high_speed.single_track_km == 23.7
-    # Desde Chamartín, los dos primeros entran también por el oeste.
-    oeste, por_cuenca, by_tunnel, from_chamartin, *_ = find_routes(
+    # Desde Chamartín entran por el oeste las dos variantes del túnel y la de Cuenca.
+    oeste, sol, por_cuenca, by_tunnel, sol_elche, from_chamartin, *_ = find_routes(
         graph, "madrid-chamartin", MURCIA
     )
     assert [(r.length_km, r.time_min) for r in (oeste, por_cuenca)] == [(451.3, 177), (487.7, 134)]
-    for ruta in (oeste, por_cuenca):
+    assert (sol.length_km, sol.time_min) == (452.4, 175)
+    assert sol.line_ids == ["enlace-tunel-sol", *oeste.line_ids[1:]]
+    assert sol_elche.line_ids == ["enlace-tunel-sol", *to_murcia[2].line_ids]
+    assert (sol_elche.length_km, sol_elche.time_min) == (494.5, 165)
+    for ruta in (oeste, sol, por_cuenca):
         assert ruta.line_ids[-1] == "chinchilla-murcia"
     assert by_tunnel.line_ids == ["enlace-atocha-chamartin", *to_murcia[2].line_ids]
     assert by_tunnel.length_km == 493.5
@@ -858,6 +863,7 @@ def test_murcia_is_reached_from_madrid_and_from_alicante(graph: Graph) -> None:
     assert only_link.line_ids == ["enlace-monforte-del-cid"] and only_link.length_km == 2.1
 
 
+SOL = "enlace-tunel-sol:madrid-puerta-de-atocha:paso-nuevos-ministerios-sol"
 VILLAMURIEL = "enlace-cambiador-villamuriel:entrada-cambiador-villamuriel:cambiador-villamuriel"
 
 
@@ -924,9 +930,15 @@ def test_burgos_is_reached_from_madrid_through_venta_de_banos(graph: Graph) -> N
         (321.0, ["palencia"]),
         (329.6, ["palencia", "venta-de-banos"]),
         (392.3, ["palencia"]),
-        (406.7, ["palencia"]),
     ]
     assert nuevas[0].line_ids == lines
+    assert [r.length_km for r in nuevas if SOL in r.segment_ids] == [390.4]
+    # Al cerrar Sol, la vuelta por Palencia y Recoletos vuelve a estar entre las doce primeras.
+    sin_sol = find_routes(
+        graph, "madrid-chamartin", "burgos-rosa-manzano", Scenario(closures=[SOL])
+    )
+    assert (sin_sol[-1].length_km, sin_sol[-1].reverse_node_ids) == (406.7, ["palencia"])
+    assert VILLAMURIEL in sin_sol[-1].segment_ids
     # Sin el enlace siguen disponibles los caminos anteriores.
     to_burgos = find_routes(
         graph, "madrid-chamartin", "burgos-rosa-manzano", Scenario(closures=[VILLAMURIEL])
@@ -950,10 +962,31 @@ def test_burgos_is_reached_from_madrid_through_venta_de_banos(graph: Graph) -> N
         ),
         (390.0, 165, ["madrid-avila-valladolid", "valladolid-burgos", "venta-de-banos-palencia"]),
         (
+            390.4,
+            171,
+            [
+                "enlace-tunel-sol",
+                "enlace-pasillo-verde",
+                "madrid-avila-valladolid",
+                "valladolid-burgos",
+            ],
+        ),
+        (
             404.4,
             179,
             [
                 "enlace-atocha-chamartin",
+                "enlace-pasillo-verde",
+                "madrid-avila-valladolid",
+                "valladolid-burgos",
+                "venta-de-banos-palencia",
+            ],
+        ),
+        (
+            405.5,
+            177,
+            [
+                "enlace-tunel-sol",
                 "enlace-pasillo-verde",
                 "madrid-avila-valladolid",
                 "valladolid-burgos",
@@ -1003,11 +1036,13 @@ def test_vitoria_is_reached_from_madrid_through_burgos(graph: Graph) -> None:
         (492.3, 211),
         (506.7, 224),
         (507.3, 217),
+        (507.7, 223),
         (509.6, None),
         (521.7, 230),
-        (524.0, None),
     ]
     assert actuales[0].line_ids == lines
+    sin_sol = find_routes(graph, "madrid-chamartin", "vitoria-gasteiz", Scenario(closures=[SOL]))
+    assert (sin_sol[-1].length_km, sin_sol[-1].time_min) == (524.0, None)
     # El enlace queda dentro de la línea de alta velocidad en la lista de líneas.
     # No se conoce la velocidad de dos de sus tramos.
     for r in actuales:
@@ -1038,8 +1073,14 @@ def test_vitoria_is_reached_from_madrid_through_burgos(graph: Graph) -> None:
         for r in by_pamplona
     )
     assert all("casetas" in r.node_ids and ZARAGOZA not in r.node_ids for r in by_pamplona)
+    # Con los dos túneles, por Pamplona solo caben los dos caminos de Delicias.
+    abiertas = find_routes(graph, MADRID, "vitoria-gasteiz")
+    assert [r.length_km for r in abiertas if SOL in r.segment_ids] == [501.0, 516.0, 518.3]
+    assert [r.length_km for r in abiertas if "pamplona-altsasu" in r.line_ids] == [577.5, 578.6]
     por_zaragoza = [
-        r for r in find_routes(graph, MADRID, "vitoria-gasteiz") if "pamplona-altsasu" in r.line_ids
+        r
+        for r in find_routes(graph, MADRID, "vitoria-gasteiz", Scenario(closures=[SOL]))
+        if "pamplona-altsasu" in r.line_ids
     ]
     assert [r.reverse_node_ids for r in por_zaragoza] == [
         [ZARAGOZA],
@@ -1080,10 +1121,33 @@ def test_vitoria_is_reached_from_madrid_through_burgos(graph: Graph) -> None:
             ],
         ),
         (
+            507.7,
+            223,
+            [
+                "enlace-tunel-sol",
+                "enlace-pasillo-verde",
+                "madrid-avila-valladolid",
+                "valladolid-burgos",
+                "burgos-miranda-vitoria",
+            ],
+        ),
+        (
             521.7,
             230,
             [
                 "enlace-atocha-chamartin",
+                "enlace-pasillo-verde",
+                "madrid-avila-valladolid",
+                "valladolid-burgos",
+                "venta-de-banos-palencia",
+                "burgos-miranda-vitoria",
+            ],
+        ),
+        (
+            522.8,
+            229,
+            [
+                "enlace-tunel-sol",
                 "enlace-pasillo-verde",
                 "madrid-avila-valladolid",
                 "valladolid-burgos",
@@ -1105,10 +1169,12 @@ def test_vitoria_is_reached_from_madrid_through_burgos(graph: Graph) -> None:
         (458.9, 196),
         (473.3, 209),
         (473.9, 202),
+        (474.4, 208),
         (476.2, None),
         (488.3, 215),
-        (490.6, None),
     ]
+    sin_sol = find_routes(graph, "madrid-chamartin", "miranda-de-ebro", Scenario(closures=[SOL]))
+    assert (sin_sol[-1].length_km, sin_sol[-1].time_min) == (490.6, None)
     to_miranda = find_routes(graph, "madrid-chamartin", "miranda-de-ebro", cerrado)
     assert [
         (r.length_km, r.time_min)
@@ -1119,7 +1185,9 @@ def test_vitoria_is_reached_from_madrid_through_burgos(graph: Graph) -> None:
         (458.9, 196),
         (473.3, 209),
         (473.9, 202),
+        (474.4, 208),
         (488.3, 215),
+        (489.4, 214),
         (545.6, 240),
         (615.5, 257),
         (616.6, 257),
@@ -1150,13 +1218,18 @@ def test_santiago_a_coruna_and_vigo_are_reached_from_madrid_through_ourense(grap
         (590.9, 169),
         (664.9, 242),
         (679.3, 255),
+        (680.4, 254),
+    ]
+    # La salida por Sol desplaza dos recorridos largos por la 822.
+    sin_sol = find_routes(graph, "madrid-chamartin", "santiago", Scenario(closures=[SOL]))
+    assert [(r.length_km, r.time_min) for r in sin_sol if interior in r.line_ids][-2:] == [
         (742.1, None),
         (758.6, None),
     ]
     assert abiertas[0].line_ids == lines[:3]
     assert "conv-ourense-santiago:o-irixo:lalin" in abiertas[1].segment_ids
     for destino, largos in [
-        ("a-coruna", [652.3, 726.4, 740.8]),
+        ("a-coruna", [652.3, 726.4, 740.8, 741.9]),
         ("vigo-urzaiz", [681.3, 681.5]),
     ]:
         rutas = find_routes(graph, "madrid-chamartin", destino)
@@ -1164,7 +1237,12 @@ def test_santiago_a_coruna_and_vigo_are_reached_from_madrid_through_ourense(grap
     # Si se cierra la 822 reaparecen los rodeos por la costa o Lugo que
     # quedan más allá de los doce primeros con la convencional abierta.
     corte_interior = "conv-ourense-santiago:o-irixo:lalin"
-    sin_interior = Scenario(closures=[corte_interior])
+    # Con la 822 cerrada también hay dos accesos por Sol, uno por León.
+    sin_822 = find_routes(
+        graph, "madrid-chamartin", "santiago", Scenario(closures=[corte_interior])
+    )
+    assert [r.length_km for r in sin_822 if SOL in r.segment_ids] == [638.9, 809.0]
+    sin_interior = Scenario(closures=[corte_interior, SOL])
     # Las variantes de la costa desplazan de las doce primeras opciones dos
     # rodeos por Lugo. Al cortar la 824 vuelven a salir ambos.
     por_redondela = find_routes(graph, "madrid-chamartin", "santiago", sin_interior)
@@ -1176,7 +1254,7 @@ def test_santiago_a_coruna_and_vigo_are_reached_from_madrid_through_ourense(grap
     ] == [(831.2, False), (831.4, True)]
     cesantes = "arcade-redondela:bif-arcade:cesantes"
     to_santiago = find_routes(
-        graph, "madrid-chamartin", "santiago", Scenario(closures=[cesantes, corte_interior])
+        graph, "madrid-chamartin", "santiago", Scenario(closures=[cesantes, corte_interior, SOL])
     )
     # Las dos últimas rutas pasan por León y Lugo. Para seguir a Santiago
     # tienen que cambiar de sentido en la estación término de A Coruña.
@@ -1225,7 +1303,7 @@ def test_santiago_a_coruna_and_vigo_are_reached_from_madrid_through_ourense(grap
         graph,
         "madrid-chamartin",
         "a-coruna",
-        Scenario(closures=["monforte-lugo-coruna:guitiriz:teixeiro", corte_interior]),
+        Scenario(closures=["monforte-lugo-coruna:guitiriz:teixeiro", corte_interior, SOL]),
     )
     assert [
         (r.length_km, r.time_min, r.line_ids)
@@ -1292,6 +1370,14 @@ def test_santiago_a_coruna_and_vigo_are_reached_from_madrid_through_ourense(grap
         (643.2, 159, lines),
     ]
     assert [r.length_km for r in sin_variantes if "ponferrada-monforte" in r.line_ids] == [
+        807.5,
+        807.5,
+    ]
+    assert sum(SOL in r.segment_ids for r in sin_variantes) == 2
+    sin_sol = find_routes(
+        graph, "madrid-chamartin", "vigo-urzaiz", Scenario(closures=[*solo_eje.closures, SOL])
+    )
+    assert [r.length_km for r in sin_sol if "ponferrada-monforte" in r.line_ids] == [
         807.5,
         807.5,
         810.9,
@@ -1627,6 +1713,7 @@ def test_oviedo_and_gijon_are_reached_from_madrid(graph: Graph) -> None:
         "leon-oviedo-gijon",
     ]
     pasillo = ["enlace-atocha-chamartin", "enlace-pasillo-verde", *avila]
+    por_sol = ["enlace-tunel-sol", "enlace-pasillo-verde", *avila]
     lines = ["lav-madrid-valladolid", "lav-valladolid-leon", "palencia-leon", "leon-oviedo-gijon"]
     por_cambiador = [
         *lines[:2],
@@ -1692,8 +1779,10 @@ def test_oviedo_and_gijon_are_reached_from_madrid(graph: Graph) -> None:
         (489.8, None, [*por_cambiador, "rampa-pajares"]),
         (521.8, None, avila),
         (536.2, None, pasillo),
+        (537.3, None, por_sol),
         (558.8, None, [*avila, "rampa-pajares"]),
         (573.2, None, [*pasillo, "rampa-pajares"]),
+        (574.3, None, [*por_sol, "rampa-pajares"]),
     ]
     to_gijon = find_routes(graph, "madrid-chamartin", "gijon-sanz-crespo", sin_variantes)
     assert [
@@ -1707,8 +1796,10 @@ def test_oviedo_and_gijon_are_reached_from_madrid(graph: Graph) -> None:
         (521.5, None, [*por_cambiador, "rampa-pajares"]),
         (553.5, None, avila),
         (567.9, None, pasillo),
+        (568.9, None, por_sol),
         (590.5, None, [*avila, "rampa-pajares"]),
         (604.9, None, [*pasillo, "rampa-pajares"]),
+        (605.9, None, [*por_sol, "rampa-pajares"]),
     ]
     assert [(leg.from_node_id, leg.to_node_id) for leg in to_gijon[0].legs] == [
         ("madrid-chamartin", "valladolid-campo-grande"),
@@ -1758,6 +1849,7 @@ def test_ourense_and_zamora_are_reached_from_madrid(graph: Graph) -> None:
         673.1,
         705.5,
         719.9,
+        721.0,
     ]
     # Los dos caminos de igual longitud por el Bierzo se separan al sur de León.
     por_leon = [r for r in to_ourense if r.length_km == 629.1]
@@ -1779,6 +1871,7 @@ def test_ourense_and_zamora_are_reached_from_madrid(graph: Graph) -> None:
         (231.5, 49, lines),
         (297.2, 135, por_avila),
         (311.6, 148, ["enlace-atocha-chamartin", "enlace-pasillo-verde", *por_avila]),
+        (312.7, 147, ["enlace-tunel-sol", "enlace-pasillo-verde", *por_avila]),
     ]
     assert [(leg.from_node_id, leg.to_node_id) for leg in to_ourense[0].legs] == [
         ("madrid-chamartin", "bif-medina"),
@@ -1933,9 +2026,9 @@ def test_los_enlaces_de_montijo_no_obligan_a_doblar_en_san_nicolas(graph: Graph)
 def test_no_route_turns_a_corner_of_the_link_triangle(graph: Graph) -> None:
     """El enlace de Monforte del Cid cierra un triángulo con la línea de Alicante y la de Murcia,
     y de un lado a otro solo se pasa invirtiendo la marcha: ningún recorrido lo hace. Lo mismo
-    los otros tres enlaces: el de Soto de Cerrato, el de Aljucén a La Isla y el túnel de
-    Atocha a Chamartín, que cierra el suyo con las dos líneas de alta velocidad que se juntan en
-    la bifurcación de Torrejón de Velasco."""
+    sucede en Soto de Cerrato, de Aljucén a La Isla y en los túneles de Recoletos y Sol.
+    En Madrid, tampoco se puede ir de Atocha a Chamartín dando la vuelta por la bifurcación
+    de Torrejón de Velasco."""
     assert graph.link_of == {
         "enlace-perales-del-rio": BCN,
         "ramal-magaz": "valladolid-burgos",
@@ -1959,6 +2052,7 @@ def test_no_route_turns_a_corner_of_the_link_triangle(graph: Graph) -> None:
         "enlace-montijo-este": "lav-plasencia-badajoz",
         "enlace-montijo-oeste": "lav-plasencia-badajoz",
         "enlace-atocha-chamartin": LAV,
+        "enlace-tunel-sol": LAV,
         "enlace-la-encina-caudete": "valencia-xativa-alicante",
         "enlace-principe-pio-pinar": "madrid-avila-valladolid",
         "enlace-pasillo-verde": "convencional-madrid-alcazar-cordoba",
@@ -1988,7 +2082,8 @@ def test_no_route_turns_a_corner_of_the_link_triangle(graph: Graph) -> None:
     }
     tunnel = "enlace-atocha-chamartin"
     perales = "enlace-perales-del-rio"
-    assert all_sides[f"{LAV}:{MADRID}:bif-los-gavilanes"] == {tunnel: 2, perales: 1}
+    sol = "enlace-tunel-sol"
+    assert all_sides[f"{LAV}:{MADRID}:bif-los-gavilanes"] == {tunnel: 2, sol: 2, perales: 1}
     assert {s: links[perales] for s, links in all_sides.items() if perales in links} == {
         f"{perales}:bif-vallecas-av:bif-los-gavilanes": 0,
         f"{LAV}:{MADRID}:bif-los-gavilanes": 1,
@@ -2054,17 +2149,21 @@ def test_no_route_turns_a_corner_of_the_link_triangle(graph: Graph) -> None:
         f"{tunnel}:madrid-puerta-de-atocha:madrid-recoletos": 0,
         f"{tunnel}:madrid-recoletos:madrid-nuevos-ministerios": 0,
         f"{tunnel}:madrid-nuevos-ministerios:madrid-chamartin": 0,
+        SOL: 0,
+        f"{sol}:paso-nuevos-ministerios-sol:madrid-chamartin": 0,
         f"{LAV_VALENCIA}:madrid-chamartin:paso-bajo-atocha": 1,
         f"{LAV_VALENCIA}:paso-bajo-atocha:bif-torrejon-de-velasco": 1,
         f"{LAV}:madrid-puerta-de-atocha:bif-los-gavilanes": 2,
         f"{LAV}:bif-los-gavilanes:bif-torrejon-de-velasco": 2,
     }
-    # de Madrid-Puerta de Atocha a Madrid-Chamartín se va por el túnel (7,6 km), y ya no por la
-    # bifurcación de Torrejón de Velasco (65,2 km), que era doblar una esquina; de Mérida a Badajoz
-    # y de Palencia a Burgos, por sus enlaces
-    assert [(r.length_km, r.line_ids) for r in find_routes(graph, MADRID, "madrid-chamartin")] == [
-        (7.7, [tunnel])
-    ]
+    # Entre Atocha y Chamartín solo se usan las vías de ancho ibérico.
+    for a, b in [(MADRID, "madrid-chamartin"), ("madrid-chamartin", MADRID)]:
+        rutas = find_routes(graph, a, b)
+        assert [(r.length_km, r.line_ids) for r in rutas] == [(7.7, [tunnel]), (8.7, [sol])]
+        assert set(rutas[0].node_ids) & set(rutas[1].node_ids) == {a, b}
+        for camino, alternativo in (rutas, rutas[::-1]):
+            for tramo in camino.segment_ids:
+                assert find_routes(graph, a, b, Scenario(closures=[tramo])) == [alternativo]
     assert find_routes(graph, "merida", "badajoz")[0].length_km == 59.1
     por_magaz, por_cambiador, por_soto, por_venta = find_routes(
         graph, "palencia", "burgos-rosa-manzano"
@@ -2454,7 +2553,7 @@ def test_detours_of_a_closure_between_madrid_and_ciudad_real(graph: Graph) -> No
     """Cierre de Urda – Ciudad Real: el rodeo por Manzanares (dos líneas) y la convencional entera."""
     found = closure_detours(graph, URDA_CIUDAD_REAL)
     short, long, por_rosales, por_plasencia, montijo, directa, monfrague, las_tres = found.detours
-    assert found.omitted == 203050
+    assert found.omitted == 283078
     assert (montijo.route.length_km, las_tres.route.length_km) == (688.3, 817.1)
     assert montijo.route.reverse_node_ids == ["plasencia", "montijo"]
     assert las_tres.route.reverse_node_ids == ["plasencia", "montijo", "huelva"]
@@ -2484,13 +2583,13 @@ def test_detours_of_a_closure_between_madrid_and_ciudad_real(graph: Graph) -> No
     # El Eje Atlántico, Lugo, el Sil, Haro, el Penedès, Reus, Monzón y Teruel añaden rodeos largos. Sin filtrar por proporción
     # se muestran los doce más cortos de todos los candidatos.
     ampliados = closure_detours(graph, URDA_CIUDAD_REAL, max_ratio=None)
-    assert ampliados.omitted == 203046
+    assert ampliados.omitted == 283074
     assert [d.route.length_km for d in ampliados.detours[-2:]] == [671.2, 671.6]
     acceso = "lav-plasencia-badajoz:bif-granja-las-encinas:bif-la-isla-026"
     sin_acceso = Scenario(closures=[acceso])
     todos = closure_detours(graph, URDA_CIUDAD_REAL, sin_acceso, max_ratio=None)
     assert ampliados.detours[:10] == todos.detours[:10]
-    assert todos.omitted == 203028
+    assert todos.omitted == 283056
     assert [d.route.length_km for d in todos.detours] == [
         260.5,
         440.7,
@@ -2510,16 +2609,16 @@ def test_detours_of_a_closure_between_madrid_and_ciudad_real(graph: Graph) -> No
         closures=["cordoba-sevilla-convencional:aguja-los-rosales:majarabique-estacion"]
     )
     reducida = closure_detours(graph, URDA_CIUDAD_REAL, por_huelva)
-    assert reducida.omitted == 203044
+    assert reducida.omitted == 283072
     assert reducida.detours == [short, long, directa, monfrague, las_tres]
     todos = closure_detours(graph, URDA_CIUDAD_REAL, por_huelva, max_ratio=None)
-    assert todos.omitted == 203037
+    assert todos.omitted == 283065
     assert [d.route.length_km for d in todos.detours[7:]] == [671.6, 672.3, 688.6, 698.3, 710.3]
     sin_ambos = Scenario(closures=[*por_huelva.closures, acceso])
     antes = closure_detours(graph, URDA_CIUDAD_REAL, sin_ambos)
-    assert antes.omitted == 203033 and antes.detours == [short, long, directa, monfrague]
+    assert antes.omitted == 283061 and antes.detours == [short, long, directa, monfrague]
     todos = closure_detours(graph, URDA_CIUDAD_REAL, sin_ambos, max_ratio=None)
-    assert todos.omitted == 203025
+    assert todos.omitted == 283053
     assert [d.route.length_km for d in todos.detours] == [
         260.5,
         440.7,
@@ -2544,9 +2643,9 @@ def test_detours_of_a_closure_between_madrid_and_ciudad_real(graph: Graph) -> No
         ]
     )
     originales = closure_detours(graph, URDA_CIUDAD_REAL, sin_sierra)
-    assert originales.detours == [short, long] and originales.omitted == 203029
+    assert originales.detours == [short, long] and originales.omitted == 283057
     previos = closure_detours(graph, URDA_CIUDAD_REAL, sin_sierra, max_ratio=None)
-    assert previos.omitted == 203019
+    assert previos.omitted == 283047
     everything = previos.detours
     assert [d.route.length_km for d in everything] == [
         260.5,
@@ -2679,9 +2778,9 @@ def test_closure_between_almagro_and_ciudad_real_cannot_change_gauge_in_madrid(
     )
     assert by_pio.route.length_km == 764.8 and "madrid-principe-pio" in by_pio.route.node_ids
     assert by_pio.route.reverse_node_ids == [MADRID, "campillo"]
-    assert found.omitted == 5448023
+    assert found.omitted == 7904357
     todos = closure_detours(graph, f"{MZCR}:almagro:ciudad-real", max_ratio=None)
-    assert todos.omitted == 5448022
+    assert todos.omitted == 7904356
     assert [d.route.length_km for d in todos.detours[-3:]] == [907.0, 907.7, 924.1]
     assert all("montijo" in d.route.reverse_node_ids for d in todos.detours[-3:])
     cerrado = Scenario(closures=["lav-plasencia-badajoz:bif-granja-las-encinas:bif-la-isla-026"])
@@ -2713,9 +2812,9 @@ def test_closure_between_almagro_and_ciudad_real_cannot_change_gauge_in_madrid(
         ]
     )
     anteriores = closure_detours(graph, f"{MZCR}:almagro:ciudad-real", sin_sierra)
-    assert anteriores.omitted == 78059 and anteriores.detours == found.detours[:4]
+    assert anteriores.omitted == 109901 and anteriores.detours == found.detours[:4]
     sin_limite = closure_detours(graph, f"{MZCR}:almagro:ciudad-real", sin_sierra, max_ratio=None)
-    assert sin_limite.omitted == 78051
+    assert sin_limite.omitted == 109893
     everything = sin_limite.detours
     assert todos.detours[:4] == everything[:4]
     assert todos.detours[8] == everything[4]
@@ -2758,7 +2857,7 @@ def test_other_closures_of_the_scenario_also_cut_the_detours(graph: Graph) -> No
     assert [d.route.length_km for d in (directa, monfrague)] == [766.9, 767.6]
     # la vuelta por Granada, las dos que salen de Torrejón de Velasco por Cuenca y Albacete y
     # las cuatro que dan la vuelta por Barcelona y la costa, por Camp de Tarragona o por Tarragona
-    assert found.omitted == 135373
+    assert found.omitted == 188725
 
 
 def test_alternatives_of_a_closure_keep_the_single_line_wording(graph: Graph) -> None:
@@ -2787,7 +2886,7 @@ def test_alternatives_of_a_closure_keep_the_single_line_wording(graph: Graph) ->
     # no se listan las dos vueltas por Granada hasta la bifurcación de Málaga ni las dos que
     # salen de Torrejón de Velasco por Cuenca y Albacete, ni las dos que dan la vuelta por
     # Barcelona y la costa, por Camp de Tarragona o por Tarragona
-    assert omitted == 135366
+    assert omitted == 188718
     assert (one_line.line_id, one_line.line_ids) == (CONV, [CONV])
     assert (one_line.from_node_id, one_line.to_node_id) == (MADRID, CORDOBA)
     assert (one_line.length_km, one_line.closed_line_length_km) == (440.7, 343.7)
@@ -2861,7 +2960,11 @@ def test_a_bypass_counts_as_part_of_its_line(graph: Graph) -> None:
         assert route.via == ["Guadalajara-Yebes", "Calatayud", "Camp de Tarragona"]
     # en sentido contrario, lo mismo
     routes = find_routes(graph, MADRID, BARCELONA)
-    there, by_tarragona, by_jalon, inland, valls, by_caspe = routes[:6]
+    there, by_tarragona, by_jalon, sol_jalon, inland, valls, by_caspe, sol_caspe = routes[:8]
+    for sol, recoletos, km in [(sol_jalon, by_jalon, 661.5), (sol_caspe, by_caspe, 682.8)]:
+        assert sol.length_km == km
+        assert sol.line_ids == ["enlace-tunel-sol", *recoletos.line_ids[1:]]
+        assert sol.segment_ids[2:] == recoletos.segment_ids[3:]
     assert by_jalon.length_km == 660.5
     assert by_jalon.line_ids == [
         "enlace-atocha-chamartin",
@@ -2908,6 +3011,22 @@ def test_a_bypass_counts_as_part_of_its_line(graph: Graph) -> None:
         663.8,
         681.0,
         681.7,
+        682.8,
+        696.2,
+        696.2,
+        696.9,
+        697.2,
+        698.0,
+        698.3,
+    ]
+    # Cerrar Sol deja sitio en la lista a los rodeos largos por el Jalón.
+    por_recoletos = Scenario(closures=[*closed.closures, SOL])
+    assert [r.length_km for r in find_routes(graph, MADRID, BARCELONA, por_recoletos)] == [
+        620.1,
+        648.6,
+        663.8,
+        681.0,
+        681.7,
         696.2,
         696.2,
         696.9,
@@ -2940,6 +3059,21 @@ def test_a_bypass_counts_as_part_of_its_line(graph: Graph) -> None:
         648.6,
         681.0,
         681.7,
+        682.8,
+        696.2,
+        697.2,
+        698.3,
+        699.4,
+        723.5,
+        724.5,
+        725.9,
+    ]
+    sin_sol = Scenario(closures=[*both.closures, SOL])
+    assert [r.length_km for r in find_routes(graph, MADRID, BARCELONA, sin_sol)] == [
+        620.1,
+        648.6,
+        681.0,
+        681.7,
         696.2,
         698.3,
         723.5,
@@ -2965,7 +3099,12 @@ def test_a_bypass_counts_as_part_of_its_line(graph: Graph) -> None:
         898.5,
     ]
     # a una estación que el baipás rodea se llega por su ramal, y desde ella se sigue por el otro
-    to_zaragoza, casetas, cambiador = find_routes(graph, MADRID, ZARAGOZA)
+    to_zaragoza, casetas, cambiador, casetas_sol, cambiador_sol = find_routes(
+        graph, MADRID, ZARAGOZA
+    )
+    assert casetas_sol.length_km == cambiador_sol.length_km == 342.9
+    assert casetas_sol.line_ids == sol_jalon.line_ids[:-1]
+    assert cambiador_sol.line_ids == sol_jalon.line_ids
     assert casetas.length_km == cambiador.length_km == 341.9
     assert casetas.line_ids == by_jalon.line_ids[:-1]
     assert cambiador.line_ids == by_jalon.line_ids
@@ -3022,7 +3161,7 @@ def test_a_closed_station_stretch_is_saved_by_its_bypass_and_the_other_way_round
 ) -> None:
     sin_sierra = Scenario(closures=["zafra-huelva:bif-zafra:fregenal-de-la-sierra"])
     for segment_id, omitted, anterior in (
-        (f"{BCN}:bif-moncasi:bif-cambiador-zaragoza", 78407, 55619),
+        (f"{BCN}:bif-moncasi:bif-cambiador-zaragoza", 78899, 56111),
         (f"{BCN}:zaragoza-delicias:bif-huesca", 35188, 34216),
         (f"{BCN}:bif-huesca:bif-canal-imperial", 35188, 34216),
     ):
@@ -3096,16 +3235,26 @@ def test_a_closed_station_stretch_is_saved_by_its_bypass_and_the_other_way_round
     tramo = f"{BCN}:calatayud:cambiador-plasencia-de-jalon"
     completos = closure_detours(graph, tramo)
     assert [d.route.length_km for d in completos.detours[:2]] == [93.2, 94.6]
-    assert completos.omitted == 78406
-    assert closure_detours(graph, tramo, sin_sierra).omitted == 55618
+    assert completos.omitted == 78898
+    assert closure_detours(graph, tramo, sin_sierra).omitted == 56110
     obras = Scenario(closures=["guadalajara-casetas:calatayud:embid-de-jalon"])
     sin_jalon = closure_detours(graph, tramo, obras)
-    assert sin_jalon.omitted == 64676
+    assert sin_jalon.omitted == 65168
     sin_jalon_ni_sierra = Scenario(closures=obras.closures + sin_sierra.closures)
-    assert closure_detours(graph, tramo, sin_jalon_ni_sierra).omitted == 41888
-    via_perales, via_valencia, al_cambiador, via_recoletos, via_haro, por_chamartin, *_ = (
-        sin_jalon.detours
-    )
+    assert closure_detours(graph, tramo, sin_jalon_ni_sierra).omitted == 42380
+    (
+        via_perales,
+        via_valencia,
+        al_cambiador,
+        via_recoletos,
+        via_haro,
+        via_sol,
+        por_chamartin,
+        sol_haro,
+        *_,
+    ) = sin_jalon.detours
+    assert [d.route.length_km for d in (via_sol, sol_haro)] == [700.6, 702.1]
+    assert all(SOL in d.route.segment_ids for d in (via_sol, sol_haro))
     assert (al_cambiador.route.from_node_id, al_cambiador.route.to_node_id) == (
         MADRID,
         "bif-cambiador-zaragoza",
@@ -3510,7 +3659,9 @@ def test_el_acceso_de_principe_pio_solo_continua_hacia_las_matas_en_pinar(graph:
             assert nodos[nodos.index(pinar) + 1] == "las-matas"
     for desde, hasta in [(terminal, "pitis"), ("pitis", terminal)]:
         # El Paso de Pirámides permite llegar a Pitis por Chamartín sin pasar por Pinar.
-        (corta,) = find_routes(graph, desde, hasta)
+        corta, por_sol = find_routes(graph, desde, hasta)
+        assert por_sol.length_km == 22.3 and SOL in por_sol.segment_ids
+        assert pinar not in por_sol.node_ids and "paso-piramides" in por_sol.node_ids
         assert corta.length_km == 21.2 and "paso-piramides" in corta.node_ids
         assert pinar not in corta.node_ids and "madrid-recoletos" in corta.node_ids
         for ruta in find_routes(graph, desde, hasta, max_ratio=None):
@@ -3659,10 +3810,19 @@ def test_agrupacion_de_andenes_en_los_dos_extremos_del_tunel(graph: Graph) -> No
     from oniel.routing.graph import _link_turn
 
     for station, iberico, estandar in [
-        (MADRID, {CONV, "enlace-pasillo-verde", "enlace-atocha-chamartin"}, {BCN, LAV}),
+        (
+            MADRID,
+            {CONV, "enlace-pasillo-verde", "enlace-atocha-chamartin", "enlace-tunel-sol"},
+            {BCN, LAV},
+        ),
         (
             "madrid-chamartin",
-            {"madrid-avila-valladolid", "enlace-atocha-chamartin", "madrid-guadalajara"},
+            {
+                "madrid-avila-valladolid",
+                "enlace-atocha-chamartin",
+                "enlace-tunel-sol",
+                "madrid-guadalajara",
+            },
             {"lav-madrid-valladolid", "lav-madrid-valencia"},
         ),
     ]:
