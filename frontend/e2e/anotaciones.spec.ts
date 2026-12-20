@@ -28,12 +28,17 @@ test.describe('Anotaciones de red: datos y registro de capas', () => {
       const tramos = a.segment_ids.map((i) => indice.segment_features.features[Number(i)].id)
       expect(red.annotations.find((n) => n.id === a.id)!.segment_ids).toEqual(tramos)
     }
+    const fuentes = new Map(cortes.flatMap((corte) => corte.sources.flatMap((s) =>
+      typeof s === 'string' || Array.isArray(s) ? [] : [[s.id, s] as const])))
+    expect(cortes.some((corte) => corte.sources.some((s) => typeof s === 'string'))).toBe(true)
+    expect(() => composeNetwork({ ...indice, annotations: [{ ...cortes[0]!, sources: ['fuente-futura'] }] }, {})).toThrow('Fuente desconocida')
     expect(completos).toEqual(cortes.map((corte) => ({
       line_id: null, from_node_id: null, to_node_id: null, from_name: null, to_name: null,
       km_from: null, km_to: null, node_id: null, node_name: null, geometry: null,
       start_date: null, expected_end_date: null, expected_end_text: null, ended_on: null,
       title: null, reason: null, note: null, schedule_note: null,
       ...corte,
+      sources: corte.sources.map((s) => typeof s === 'string' ? fuentes.get(s) : s),
       segment_ids: corte.segment_ids.map((i) => indice.segment_features.features[Number(i)].id),
     })))
     const anteriores = composeNetwork({ ...indice, annotations: completos }, {})

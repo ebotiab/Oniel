@@ -649,6 +649,9 @@ export function diferenciaConSupuesto(hoy: Recorrido[], supuestos: Recorrido[]):
   }
   const frases: string[] = []
   if (rapido && rapidoHoy) {
+    if ([...hoy, ...supuestos].some(({ route }) => route.time_min === null)) {
+      frases.push('Solo se comparan los tiempos disponibles.')
+    }
     const d = rapido.route.time_min! - rapidoHoy.route.time_min!
     const comparado = d === 0 ? 'lo mismo que' : `${formatDuracion(Math.abs(d))} ${d < 0 ? 'menos' : 'más'} que`
     const porDonde = rapidoHoy.titulo.replace(/^Por /, 'por ')

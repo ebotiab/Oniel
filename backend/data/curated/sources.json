@@ -22647,6 +22647,51 @@
       "retrieved_on": "2026-12-20",
       "coverage": "Fila 052 de Aragón, bifurcación del cambiador de Plasencia de Jalón.",
       "notes": "El cuadro registra dos vías de la 052 y 7,64 km de vía para una línea de 3,82 km. Las agujas de OpenStreetMap y los ejes del IGN permiten localizar la confluencia antes del cambiador."
+    },
+    {
+      "id": "osm-way-142051723",
+      "name": "Enlace de Espelúy entre Linares-Baeza y Jaén en OpenStreetMap",
+      "publisher": "Colaboradores de OpenStreetMap",
+      "url": "https://api.openstreetmap.org/api/0.6/way/142051723/full.json",
+      "license": "ODbL 1.0",
+      "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "retrieved_on": "2026-12-20",
+      "coverage": "Vía 142051723, de la aguja del lado de Linares-Baeza a la del ramal de Jaén.",
+      "notes": "El nodo 524201279 está también en la vía 261727964 de la línea 400 y el 1554768144, en la vía 1232689474 de la 402. Corresponden a las agujas A5030 y A0300 de Adif.",
+      "file": "raw/osm/via_142051723_espeluy_2026-12-20.json"
+    },
+    {
+      "id": "fcmaf-triangulo-espeluy",
+      "name": "Rutómetro de la línea 400, aguja de Espeluy del km 338,8",
+      "publisher": "Federación Castellano Manchega de Amigos del Ferrocarril (FCMAF)",
+      "url": "https://fcmaf.es/Rutometros/RT-400_01.pdf#page=20",
+      "license": "Consulta pública. © Federación Castellano Manchega de Amigos del Ferrocarril",
+      "license_url": null,
+      "retrieved_on": "2026-12-20",
+      "coverage": "El enlace 404 evita la inversión de marcha en Espelúy entre Linares-Baeza y Jaén.",
+      "notes": "El esquema de las agujas y la inversión se emplean en el comparador. La fecha de apertura es histórica y no indica que haya trenes durante las obras."
+    },
+    {
+      "id": "adif-dr-2024-espeluy",
+      "name": "Declaración sobre la Red de Adif de 2024, cuadro de líneas",
+      "publisher": "Adif",
+      "url": "https://www.adif.es/documents/20124/26593593/20240228_01_DR_Adif_Libro_2024_V1.pdf#page=334",
+      "license": "Consulta pública. © Adif",
+      "license_url": "https://www.adif.es/aviso-legal",
+      "retrieved_on": "2026-12-20",
+      "coverage": "Orígenes y destinos de las líneas 402 y 404, ancho y electrificación.",
+      "notes": "La edición de octubre de 2026 de los tramos de Adif mantiene la 404 en ancho ibérico con electrificación en toda su longitud. La tensión de 3 kV coincide con la etiqueta de OpenStreetMap."
+    },
+    {
+      "id": "adif-rtc-2026-11-autopista",
+      "name": "Restricciones temporales de capacidad de Adif de noviembre de 2026",
+      "publisher": "Adif",
+      "url": "https://www.adif.es/documents/d/adif-av/20261126_07_dr_av_2026_rtc#page=35",
+      "license": "Consulta pública. © Adif",
+      "license_url": "https://www.adif.es/aviso-legal",
+      "retrieved_on": "2026-12-20",
+      "coverage": "Actuación 2023-3-022 en la línea 400 y fases del corte entre Alcolea y Almuradiel.",
+      "notes": "El documento distingue los cortes de la vía. Renfe informa de los puntos de transbordo por carretera. No hay fecha confirmada para recuperar los trenes de Jaén."
     }
   ]
 }

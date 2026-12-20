@@ -219,6 +219,7 @@ def test_validate_reports_coverage_and_unregistered_sources(tmp_path: Path) -> N
         # además va a otra tensión
         other = {
             "enlace-cambiador-plasencia-de-jalon": 3,
+            "enlace-espeluy": 1,
             "enlace-pasillo-verde": 3,
             "enlace-tunel-sol": 2,
             "villalba-segovia": 14,
@@ -295,6 +296,7 @@ def test_validate_reports_coverage_and_unregistered_sources(tmp_path: Path) -> N
         # y los tres de la variante de Pajares, a 25 kV en una línea a 3 kV
         wired = {
             "enlace-cambiador-plasencia-de-jalon": 3,
+            "enlace-espeluy": 1,
             "la-isla-san-nicolas": 7,
             "enlace-pasillo-verde": 3,
             "enlace-tunel-sol": 2,
@@ -1012,6 +1014,14 @@ def test_every_segment_of_every_loaded_line_has_its_signalling_with_source_and_d
                     assert value.source_id == DR
                     assert value.value == "sin_dato_publicado"
                     continue
+                if net.spec.line.id == "enlace-espeluy":
+                    assert value.checked_on == dt.date(2026, 12, 20)
+                    assert value.source_id == DR
+                    assert (
+                        value.value
+                        == {"proteccion_tren": "asfa", "bloqueo": "bau", "mando": "ctc"}[attribute]
+                    )
+                    continue
                 if net.spec.line.id == "enlace-tunel-sol":
                     assert value.checked_on == dt.date(2026, 12, 20)
                     assert value.source_id == DR
@@ -1230,7 +1240,9 @@ def test_the_signalling_is_what_the_network_statement_map_says() -> None:
     assert bloqueo["manzanares:valdepenas"] == "bab"
     assert bloqueo["santa-cruz-de-mudela:almuradiel-viso-del-marques"] == "bau"
     assert bloqueo["vadollano:linares-baeza"] == "bab"
-    assert bloqueo["linares-baeza:espeluy"] == "bau"
+    assert bloqueo["linares-baeza:bif-espeluy-linares"] == "bau"
+    assert bloqueo["bif-espeluy-linares:bif-espeluy-estacion"] == "bau"
+    assert bloqueo["bif-espeluy-estacion:espeluy"] == "bau"
     # el bloqueo de vía única solo está donde la vía es única
     tracks = values(CONV_SPEC, "tracks")
     assert {k for k, v in bloqueo.items() if v == "bau"} == {k for k, v in tracks.items() if v == 1}
@@ -1268,4 +1280,7 @@ def test_validate_fails_when_a_segment_lacks_its_signalling(tmp_path: Path) -> N
         broken = tmp_path / f"sin-{attribute}.json"
         broken.write_text(json.dumps(raw), encoding="utf-8")
         problems = validate_attributes([broken], SOURCES, DATA_DIR)["problems"]
-        assert any(f"«{attribute}» no cubre el tramo linares-baeza–espeluy" in p for p in problems)
+        assert any(
+            f"«{attribute}» no cubre el tramo linares-baeza–bif-espeluy-linares" in p
+            for p in problems
+        )

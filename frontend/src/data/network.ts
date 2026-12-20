@@ -11,6 +11,7 @@ export type LineDetails = Readonly<Record<string, LineDetailOut | null>>
  * anotaciones de ese tipo, para que el visor nuevo funcione mientras la API se actualiza.
  */
 function annotationsOf(index: NetworkIndexOut): AnnotationOut[] {
+  const sources = new Map<string, AnnotationOut['sources'][number]>()
   if (index.annotations) return index.annotations.map((a) => ({
     line_id: null, from_node_id: null, to_node_id: null, from_name: null, to_name: null,
     km_from: null, km_to: null, node_id: null, node_name: null, geometry: null,
@@ -23,9 +24,16 @@ function annotationsOf(index: NetworkIndexOut): AnnotationOut[] {
       if (!feature) throw new Error(`Tramo desconocido en la anotación ${a.id}: ${id}`)
       return feature.id
     }),
-    sources: a.sources.map((s) => Array.isArray(s)
-      ? { id: s[0], name: s[1], publisher: s[2], url: s[3] }
-      : s),
+    sources: a.sources.map((s) => {
+      if (typeof s === 'string') {
+        const source = sources.get(s)
+        if (!source) throw new Error(`Fuente desconocida en la interrupción ${a.id}: ${s}`)
+        return source
+      }
+      if (Array.isArray(s)) return { id: s[0], name: s[1], publisher: s[2], url: s[3] }
+      if (a.kind === 'interrupcion') sources.set(s.id, s)
+      return s
+    }),
     milestones: a.milestones?.map((m) => Array.isArray(m)
       ? { date: m[0], text: m[1], source_id: m[2] }
       : m),

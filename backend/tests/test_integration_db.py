@@ -614,6 +614,8 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
     assert gtfs1["lines"][CONV]["trips"] == 310 + 267
     assert gtfs1["lines"][MZCR]["trips"] == 124 + 20
     assert gtfs1["lines"][JAEN]["trips"] == 0
+    assert gtfs1["lines"]["enlace-espeluy"]["trips"] == 0
+    assert gtfs1["lines"]["enlace-espeluy"]["passes"] == {}
     assert gtfs1["lines"][LAV][
         "route_overrides"
     ] == RULES | AWAY_RULES | MALAGA_RULES | CADIZ_RULES | {
@@ -749,6 +751,7 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
         + 1  # de Miraflores a Lleida por Tardienta
         + 1  # cambiador de Zaragoza-Delicias
         + 1  # 052 y 282 por el cambiador de Plasencia de Jalón
+        + 1  # Espelúy desde Linares-Baeza por la 404
         + 1  # Canfranc a Huesca
         + 1  # Zaragoza a Sagunt por Teruel
         + 1  # Pasillo Verde
@@ -845,6 +848,7 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
         + 13  # Sevilla a Huelva por San Jerónimo
         + (1 + 1 + 3 + 2)  # Soto de Cerrato, Aljucén y los túneles de Recoletos y Sol
         + 3  # Plasencia de Jalón, dos tramos de ancho estándar y uno ibérico
+        + 4  # Dos cortes en la 400, uno en la 402 y la directa 404
         + 20  # Vitoria–Irún
         + 5  # ampliación a La Encina y enlace a Caudete
         + 8  # el acceso de Príncipe Pío
@@ -1221,6 +1225,7 @@ async def test_network_endpoint(client: httpx.AsyncClient) -> None:
         + 13  # Sevilla a Huelva por San Jerónimo
         + (1 + 1 + 3 + 2)  # Soto de Cerrato, Aljucén y los túneles de Recoletos y Sol
         + 3  # Plasencia de Jalón, dos tramos de ancho estándar y uno ibérico
+        + 4  # Dos cortes en la 400, uno en la 402 y la directa 404
         + 20  # Vitoria–Irún
         + 5  # ampliación a La Encina y enlace a Caudete
         + 8  # el acceso de Príncipe Pío
@@ -1372,6 +1377,7 @@ async def test_network_endpoint(client: httpx.AsyncClient) -> None:
         "miraflores-tardienta-lleida",
         "enlace-cambiador-zaragoza",
         "enlace-cambiador-plasencia-de-jalon",
+        "enlace-espeluy",
         "canfranc-huesca",
         "zaragoza-teruel-sagunt",
         "villalba-segovia",
@@ -1590,7 +1596,8 @@ async def test_network_endpoint(client: httpx.AsyncClient) -> None:
         "pb-illora",
         "bif-la-chana",
     ]
-    assert sum(1 for s in data["segments"] if s["line_id"] == JAEN and s["tracks"] == 1) == 2
+    assert sum(1 for s in data["segments"] if s["line_id"] == JAEN and s["tracks"] == 1) == 3
+    assert sum(1 for s in single if s["line_id"] == "enlace-espeluy") == 1
     assert sum(1 for s in data["segments"] if s["line_id"] == MZCR and s["tracks"] == 1) == 3
     assert sum(1 for s in data["segments"] if s["line_id"] == LBMG and s["tracks"] == 1) == 6
     assert [line["id"] for line in data["lines"]] == [
@@ -1730,6 +1737,7 @@ async def test_network_endpoint(client: httpx.AsyncClient) -> None:
         "enlace-cambiador-majarabique",
         "enlace-tunel-sol",
         "enlace-cambiador-plasencia-de-jalon",
+        "enlace-espeluy",
     ]
     # Los accesos de Planetario y El Chaparral ya tienen vía propia en el índice.
     assert "conv-madrid-extremadura" not in connections
@@ -1869,6 +1877,7 @@ async def test_segments_carry_their_attributes_with_source_and_date(
         + 13  # Sevilla a Huelva por San Jerónimo
         + (1 + 1 + 3 + 2)  # Soto de Cerrato, Aljucén y los túneles de Recoletos y Sol
         + 3  # Plasencia de Jalón, dos tramos de ancho estándar y uno ibérico
+        + 4  # Dos cortes en la 400, uno en la 402 y la directa 404
         + 20  # Vitoria–Irún
         + 5  # ampliación a La Encina y enlace a Caudete
         + 8  # el acceso de Príncipe Pío
@@ -2847,6 +2856,7 @@ async def test_segments_carry_their_attributes_with_source_and_date(
         "enlace-cambiador-plasencia-de-jalon:bif-plasencia-de-jalon:union-plasencia-de-jalon": "25 kV 50 Hz",
         "enlace-cambiador-plasencia-de-jalon:union-plasencia-de-jalon:cambiador-plasencia-de-jalon": "25 kV 50 Hz",
         "enlace-cambiador-plasencia-de-jalon:cambiador-plasencia-de-jalon:aguja-plasencia-de-jalon": "3 kV CC",
+        "enlace-espeluy:bif-espeluy-linares:bif-espeluy-jaen": "3 kV CC",
         # la salida de Ourense, a 3 kV en una línea a 25 kV
         f"{LAV_SANTIAGO}:ourense:bif-coto-da-torre": "3 kV CC",
     }
@@ -3001,6 +3011,7 @@ async def test_segments_carry_their_attributes_with_source_and_date(
         "enlace-cambiador-plasencia-de-jalon:bif-plasencia-de-jalon:union-plasencia-de-jalon",
         "enlace-cambiador-plasencia-de-jalon:union-plasencia-de-jalon:cambiador-plasencia-de-jalon",
         "enlace-cambiador-plasencia-de-jalon:cambiador-plasencia-de-jalon:aguja-plasencia-de-jalon",
+        "enlace-espeluy:bif-espeluy-linares:bif-espeluy-jaen",
         # la vía de tres carriles de Tardienta a Huesca
         "lav-zaragoza-huesca:tardienta:bif-hoya-de-huesca",
         "lav-zaragoza-huesca:bif-hoya-de-huesca:huesca",
@@ -3100,7 +3111,9 @@ async def test_interruptions_endpoint(client: httpx.AsyncClient) -> None:
         prefix + "venta-de-cardenas:vilches",
         prefix + "vilches:vadollano",
         prefix + "vadollano:linares-baeza",
-        prefix + "linares-baeza:espeluy",
+        prefix + "linares-baeza:bif-espeluy-linares",
+        prefix + "bif-espeluy-linares:bif-espeluy-estacion",
+        prefix + "bif-espeluy-estacion:espeluy",
         prefix + "espeluy:andujar",
         prefix + "andujar:villa-del-rio",
         prefix + "villa-del-rio:montoro",
@@ -3130,7 +3143,21 @@ async def test_annotations_endpoint_filters_by_kind_and_day(client: httpx.AsyncC
     assert (works["kind"], works["status"]) == ("interrupcion", "vigente")
     # el alcance es de nodo a nodo: ni nodo suelto ni geometría propia
     assert works["line_id"] == CONV and works["node_id"] is None and works["geometry"] is None
-    assert len(works["segment_ids"]) == 9
+    assert len(works["segment_ids"]) == 11
+    ramal = by_id["espeluy-jaen-sin-trenes-2026-09-06"]
+    directo = by_id["enlace-espeluy-sin-trenes-2026-09-06"]
+    assert ramal["segment_ids"] == [
+        f"{JAEN}:bif-espeluy-estacion:bif-espeluy-jaen",
+        f"{JAEN}:bif-espeluy-jaen:mengibar-artichuela",
+        f"{JAEN}:mengibar-artichuela:jaen",
+    ]
+    assert directo["segment_ids"] == ["enlace-espeluy:bif-espeluy-linares:bif-espeluy-jaen"]
+    for incidencia in (works, ramal, directo):
+        assert incidencia["start_date"] == "2026-09-06"
+        assert incidencia["checked_on"] >= "2026-12-20"
+        assert incidencia["status"] == "vigente"
+        assert incidencia["expected_end_date"] is None
+        assert incidencia["sources"]
     # las interrupciones son el alias filtrado por tipo: las mismas entradas, campo por campo
     cuts = (await client.get("/api/annotations", params={"kind": "interrupcion"})).json()
     assert cuts == (await client.get("/api/interruptions")).json()
@@ -3210,7 +3237,12 @@ async def test_projects_are_served_with_their_status_milestones_and_sketch(
     tunnels = by_id[TUNNELS_PROJECT]
     assert (tunnels["status"], tunnels["line_id"]) == ("en_obras", CONV)
     assert (tunnels["from_name"], tunnels["to_name"]) == ("Venta de Cárdenas", "Alcolea de Córdoba")
-    assert len(tunnels["segment_ids"]) == 8 and tunnels["geometry"] is None
+    assert len(tunnels["segment_ids"]) == 10 and tunnels["geometry"] is None
+    assert (
+        "convencional-madrid-alcazar-cordoba:bif-espeluy-linares:bif-espeluy-estacion"
+        in tunnels["segment_ids"]
+    )
+    assert not any(key.startswith("enlace-espeluy:") for key in tunnels["segment_ids"])
     # los proyectos no son interrupciones: ni en el alias ni en los pasos ni en los recorridos
     cuts = {a["id"] for a in (await client.get("/api/interruptions")).json()}
     assert not cuts & set(by_id)
@@ -3895,6 +3927,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
             + 1  # Ficha de Adif AV de la variante de Pajares, con los anchos de cada tubo
             + 4  # paradas del Jalón, dos relaciones y estudio de Transportes
             + 7  # seis vías del enlace de Plasencia de Jalón y la norma de Adif
+            + 4  # Espelúy, vía de OSM, esquema de FCMAF y dos documentos de Adif
             + 3  # dependencias y dos anejos del estudio de Hortaleza
         )
     )
@@ -4137,6 +4170,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
         "enlace-cambiador-majarabique",
         "enlace-tunel-sol",
         "enlace-cambiador-plasencia-de-jalon",
+        "enlace-espeluy",
     ]
     # la cobertura dice de qué conjunto de datos salen las cifras y el día de referencia
     # un conjunto por fuente de horarios: el de Ouigo y el de Renfe
@@ -4304,6 +4338,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
         "enlace-cambiador-majarabique": ["renfe"],
         "enlace-tunel-sol": ["renfe"],
         "enlace-cambiador-plasencia-de-jalon": ["renfe"],
+        "enlace-espeluy": ["renfe"],
         "variante-olloniego": ["renfe"],
         "villallana-ujo": ["renfe"],
         "guadalajara-casetas": ["renfe"],
@@ -5722,6 +5757,7 @@ async def test_alternatives_count_the_trains_of_each_segment(client: httpx.Async
         "enlace-cambiador-majarabique",
         "enlace-tunel-sol",
         "enlace-cambiador-plasencia-de-jalon",
+        "enlace-espeluy",
     ]
     # ningún operador declarado se queda sin trenes: los de Iryo salen de una compilación no oficial
     assert out["missing_operator_ids"] == []
@@ -5815,8 +5851,19 @@ async def test_snapshot_parts_add_up_to_the_whole_network(
     assert [a["segment_ids"] for a in restored] == [
         a["segment_ids"] for a in network["annotations"]
     ]
-    cuts = [a for a in restored if a["kind"] == "interrupcion"]
+    cuts = [{**a, "sources": list(a["sources"])} for a in restored if a["kind"] == "interrupcion"]
     assert cuts and all(None not in a.values() for a in cuts)
+    # Verificar las referencias contra las fuentes de la API, sin usar el lector del visor.
+    seen_sources: dict[str, dict[str, Any]] = {}
+    assert any(isinstance(s, str) for a in cuts for s in a["sources"])
+    for cut in cuts:
+        for i, source in enumerate(cut["sources"]):
+            if isinstance(source, str):
+                assert source in seen_sources
+                cut["sources"][i] = seen_sources[source]
+            else:
+                assert source["id"] not in seen_sources
+                seen_sources[source["id"]] = source
     assert [AnnotationOut.model_validate(a).model_dump(mode="json") for a in cuts] == network[
         "interruptions"
     ]
@@ -5965,6 +6012,7 @@ async def test_snapshot_parts_add_up_to_the_whole_network(
         "enlace-cambiador-majarabique",
         "enlace-tunel-sol",
         "enlace-cambiador-plasencia-de-jalon",
+        "enlace-espeluy",
     ]
     assert sorted(p.name for p in (tmp_path / "lines").iterdir()) == sorted(
         f"{line}.json" for line in result["lines"]
@@ -6013,6 +6061,7 @@ async def test_snapshot_parts_add_up_to_the_whole_network(
     # las anotaciones y el alias de interrupciones. El presupuesto pasa a 90 KB.
     # Desde la R13 las interrupciones se incluyen una sola vez en el índice estático.
     # Desde Bobadilla a Algeciras se reutilizan los tramos del propio índice.
+    # Desde Espelúy cada fuente compartida entre cortes viaja una sola vez.
     assert size(index, notes) < 90_000
     # La compactación del Miño conserva cada fuente, hito y fecha de los proyectos.
     api_projects = {a["id"]: a for a in network["annotations"] if a["kind"] == "proyecto"}

@@ -41,6 +41,7 @@ SPECS = [
     SPEC,
     CONV_SPEC,
     JAEN_SPEC,
+    DATA_DIR / "curated" / "enlace-espeluy.json",
     LAV_MALAGA_SPEC,
     LAV_GRANADA_SPEC,
     MEDITERRANEO_SPEC,

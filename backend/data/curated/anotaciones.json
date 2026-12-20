@@ -34,36 +34,60 @@
       "expected_end_text": "otoño de 2027",
       "ended_on": null,
       "reason": "Obras de adaptación de la línea a la autopista ferroviaria Algeciras–Madrid–Zaragoza: ampliación del gálibo de túneles y otras estructuras.",
-      "note": "Se cambia al autobús en Almuradiel-Viso del Marqués desde Madrid y Barcelona y en Córdoba desde Sevilla. Los trenes del Valle del Guadalquivir llegan hasta Alcolea de Córdoba. Adif sitúa el comienzo de las obras en Venta de Cárdenas y prevé acabarlas en otoño de 2027. El servicio a Jaén desde Córdoba ya se hacía por carretera por los daños de un temporal.",
+      "note": "Se cambia al autobús en Almuradiel-Viso del Marqués desde Madrid y Barcelona y en Córdoba desde Sevilla. Los trenes del Valle del Guadalquivir llegan hasta Alcolea de Córdoba. Adif sitúa el comienzo de las obras en Venta de Cárdenas y prevé acabarlas en otoño de 2027. El servicio a Jaén desde Córdoba ya se hacía por carretera por los daños de un temporal. El calendario de Adif de noviembre distingue el corte de Alcolea a Venta de Cárdenas, previsto hasta el 6 de septiembre de 2027, y los cortes por fases entre Venta de Cárdenas y Almuradiel. Son fechas de obra.",
       "source_ids": [
         "adif-aviso-obras-autopista-ferroviaria",
         "renfe-md-almuradiel-2026-12-17",
         "renfe-proximidad-cordoba-2026-12-17",
         "adif-salidas-y-llegadas",
-        "adif-nota-obras-autopista-ferroviaria-2026-07"
+        "adif-nota-obras-autopista-ferroviaria-2026-07",
+        "adif-rtc-2026-11-autopista"
       ],
-      "checked_on": "2026-12-17"
+      "checked_on": "2026-12-20"
     },
     {
       "id": "espeluy-jaen-sin-trenes-2026-09-06",
       "kind": "interrupcion",
       "status": "vigente",
       "line_id": "espeluy-jaen",
-      "from_node": "espeluy",
+      "from_node": "bif-espeluy-estacion",
       "to_node": "jaen",
       "start_date": "2026-09-06",
       "expected_end_date": null,
       "expected_end_text": "otoño de 2027",
       "ended_on": null,
       "reason": "Los trenes de Jaén hacen por carretera su recorrido hasta Almuradiel-Viso del Marqués y hasta Córdoba, por las obras de la línea Madrid – Córdoba para la autopista ferroviaria Algeciras–Madrid–Zaragoza.",
-      "note": "Desde el 6 de septiembre los Media Distancia de Madrid enlazan con el autobús en Almuradiel-Viso del Marqués. Desde Cádiz y Sevilla se cambia en Córdoba. Las obras se concentran en la línea principal. Adif prevé acabarlas en otoño de 2027. Sigue pendiente la fecha de vuelta del tren a Jaén.",
+      "note": "Desde Madrid se cambia al autobús en Almuradiel-Viso del Marqués. Desde Cádiz y Sevilla se cambia en Córdoba. En sentido contrario se toma el tren en esas mismas estaciones. Para el viaje hacia Córdoba o desde allí, Renfe indica un taxi en Espelúy. Las obras se concentran en la línea principal. No hay fecha confirmada de vuelta de los trenes a Jaén.",
       "source_ids": [
         "renfe-md-almuradiel-2026-12-17",
         "renfe-proximidad-cordoba-2026-12-17",
         "adif-salidas-y-llegadas",
-        "adif-nota-obras-autopista-ferroviaria-2026-07"
+        "adif-nota-obras-autopista-ferroviaria-2026-07",
+        "adif-rtc-2026-11-autopista"
       ],
-      "checked_on": "2026-12-17"
+      "checked_on": "2026-12-20"
+    },
+    {
+      "id": "enlace-espeluy-sin-trenes-2026-09-06",
+      "kind": "interrupcion",
+      "status": "vigente",
+      "line_id": "enlace-espeluy",
+      "from_node": "bif-espeluy-linares",
+      "to_node": "bif-espeluy-jaen",
+      "start_date": "2026-09-06",
+      "expected_end_date": null,
+      "expected_end_text": "otoño de 2027",
+      "ended_on": null,
+      "reason": "Sin trenes de viajeros por el enlace directo de Espelúy durante las obras de la línea de Madrid a Córdoba.",
+      "note": "Los Media Distancia de Madrid a Jaén hacen por carretera el trayecto entre Almuradiel-Viso del Marqués y Jaén en ambos sentidos. Sigue pendiente la fecha de vuelta de los trenes.",
+      "source_ids": [
+        "renfe-md-almuradiel-2026-12-17",
+        "renfe-proximidad-cordoba-2026-12-17",
+        "adif-salidas-y-llegadas",
+        "adif-nota-obras-autopista-ferroviaria-2026-07",
+        "adif-rtc-2026-11-autopista"
+      ],
+      "checked_on": "2026-12-20"
     },
     {
       "id": "lav-madrid-andalucia-2026-01-19",

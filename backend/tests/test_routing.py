@@ -477,6 +477,7 @@ def test_graph_joins_the_lines_at_their_shared_nodes(graph: Graph, network: Red)
             + 35  # Guadalajara a Casetas por el valle del Jalón
             + 6  # Chamartín a Guadalajara por la vía de contorno
             + 1  # El puesto de Íllora divide Tocón – La Chana en la 036
+            + 4  # dos cortes en la 400 y otro en la 402, más la 404 de Espelúy
         )
     )
     # un nodo común a dos líneas es uno solo, con un kilómetro en cada una
@@ -752,6 +753,42 @@ def test_by_default_routes_are_not_capped_by_lines_but_by_length(graph: Graph) -
     closed = Scenario(closures=[URDA_CIUDAD_REAL])
     assert [r.length_km for r in find_routes(graph, MADRID, CIUDAD_REAL, closed)] == [260.5]
     assert [r.length_km for r in find_routes(graph, MANZANARES, CIUDAD_REAL)] == [64.4]
+
+
+def test_en_espeluy_solo_se_invierte_en_la_estacion_y_si_falta_el_directo(graph: Graph) -> None:
+    directo = "enlace-espeluy:bif-espeluy-linares:bif-espeluy-jaen"
+    estacion = f"{CONV}:bif-espeluy-estacion:espeluy"
+    oeste = "espeluy-jaen:bif-espeluy-estacion:bif-espeluy-jaen"
+    comun = "espeluy-jaen:bif-espeluy-jaen:mengibar-artichuela"
+    for inicio, fin in [("linares-baeza", "jaen"), ("jaen", "linares-baeza")]:
+        ruta = shortest_route(graph, inicio, fin)
+        assert ruta and ruta.length_km == 55.6 and ruta.time_min is None
+        assert directo in ruta.segment_ids and comun in ruta.segment_ids
+        assert estacion not in ruta.segment_ids and oeste not in ruta.segment_ids
+        assert ruta.reverse_node_ids == []
+        assert shortest_route(graph, inicio, fin, Scenario(closures=[estacion])) == ruta
+        sin_directo = shortest_route(graph, inicio, fin, Scenario(closures=[directo]))
+        assert sin_directo and sin_directo.length_km == 59.4
+        assert sin_directo.reverse_node_ids == ["espeluy"]
+        assert sin_directo.segment_ids.count(estacion) == 2
+        assert oeste in sin_directo.segment_ids and directo not in sin_directo.segment_ids
+        assert shortest_route(graph, inicio, fin, Scenario(closures=[comun])) is None
+
+    for inicio, fin in [(CORDOBA, "jaen"), ("jaen", CORDOBA)]:
+        desde_cordoba = shortest_route(graph, inicio, fin)
+        assert desde_cordoba and desde_cordoba.length_km == 134.0
+        assert desde_cordoba.reverse_node_ids == []
+        assert desde_cordoba.segment_ids.count(estacion) == 1
+        assert oeste in desde_cordoba.segment_ids and directo not in desde_cordoba.segment_ids
+        assert shortest_route(graph, inicio, fin, Scenario(closures=[directo])) == desde_cordoba
+
+    for inicio, fin in [(MADRID, "jaen"), ("jaen", MADRID)]:
+        ruta = shortest_route(graph, inicio, fin)
+        assert ruta and ruta.length_km == 369.2 and directo in ruta.segment_ids
+        assert "espeluy" not in ruta.node_ids and ruta.reverse_node_ids == []
+        sin_directo = shortest_route(graph, inicio, fin, Scenario(closures=[directo]))
+        assert sin_directo and sin_directo.length_km == 373.0
+        assert sin_directo.reverse_node_ids == ["espeluy"]
 
 
 def test_madrid_to_albacete_goes_two_ways_and_alicante_is_reached(graph: Graph) -> None:
@@ -2084,6 +2121,7 @@ def test_no_route_turns_a_corner_of_the_link_triangle(graph: Graph) -> None:
         "enlace-altsasu-vitoria": "pamplona-altsasu",
         "enlace-cambiador-zaragoza": "zaragoza-castejon-logrono",
         "enlace-cambiador-plasencia-de-jalon": BCN,
+        "enlace-espeluy": CONV,
         "enlace-gobantes-bobadilla": LAV_GRANADA,
         "enlace-monforte-del-cid": LAV_MURCIA,
         "enlace-soto-de-cerrato": "lav-venta-de-banos-burgos",
@@ -2140,6 +2178,9 @@ def test_no_route_turns_a_corner_of_the_link_triangle(graph: Graph) -> None:
         "enlace-cambiador-majarabique:majarabique:cambiador-majarabique": 0,
         f"{LAV}:majarabique:sevilla-santa-justa": 1,
         "enlace-moreda:bif-almeria:bif-granada": 0,
+        "enlace-espeluy:bif-espeluy-linares:bif-espeluy-jaen": 0,
+        "espeluy-jaen:bif-espeluy-estacion:bif-espeluy-jaen": 1,
+        f"{CONV}:bif-espeluy-linares:bif-espeluy-estacion": 2,
         "linares-baeza-moreda-granada:moreda:bif-almeria": 1,
         "moreda-guadix-almeria:moreda:bif-granada": 2,
         "enlace-cambiador-clasificacion:bif-estadio-municipal:cambiador-clasificacion": 0,

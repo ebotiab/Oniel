@@ -47,8 +47,10 @@ test.describe('Vía supuesta: qué se calcula', () => {
   test('la diferencia compara el más rápido y el más corto con los de hoy', () => {
     const con = compararRecorridos(grafo, red, MADRID, 'granada', sinCortes, VIA)
     const frase = diferenciaConSupuesto(con.recorridos, con.supuestos)
-    const rapido = Math.min(...con.supuestos.map((r) => r.route.time_min!))
-    const rapidoHoy = Math.min(...con.recorridos.map((r) => r.route.time_min!))
+    expect(con.supuestos.map(({ route }) => [route.length_km, route.time_min])).toEqual([[437.2, null], [738.7, 236]])
+    expect(frase).toContain('Solo se comparan los tiempos disponibles.')
+    const rapido = Math.min(...con.supuestos.flatMap(({ route }) => route.time_min === null ? [] : [route.time_min]))
+    const rapidoHoy = Math.min(...con.recorridos.flatMap(({ route }) => route.time_min === null ? [] : [route.time_min]))
     const corto = Math.min(...con.supuestos.map((r) => r.route.length_km))
     expect(frase).toContain(`El más rápido con esta vía tardaría ${formatDuracion(rapido)} sin paradas`)
     expect(frase).toContain(`el más rápido de hoy (${formatDuracion(rapidoHoy)}, por `)
@@ -59,10 +61,16 @@ test.describe('Vía supuesta: qué se calcula', () => {
   })
 
   test('una vía más rápida acorta el tiempo y no los kilómetros', () => {
-    const lenta = compararRecorridos(grafo, red, MADRID, 'granada', sinCortes, VIA).supuestos[0]!
-    const rapida = compararRecorridos(grafo, red, MADRID, 'granada', sinCortes, 'e~jaen~granada~68~300').supuestos[0]!
-    expect(rapida.route.length_km).toBe(lenta.route.length_km)
-    expect(rapida.route.time_min!).toBeLessThan(lenta.route.time_min!)
+    for (const [origen, indice, km, minutos] of [['cordoba', 0, 202, 76], [MADRID, 1, 738.7, 236]] as const) {
+      const lenta = compararRecorridos(grafo, red, origen, 'granada', sinCortes, VIA).supuestos[indice]!
+      const rapida = compararRecorridos(grafo, red, origen, 'granada', sinCortes, 'e~jaen~granada~68~300').supuestos[indice]!
+      expect([lenta.route.length_km, rapida.route.length_km]).toEqual([km, km])
+      expect(lenta.route.time_min).toBe(minutos)
+      expect(rapida.route.time_min).toBe(minutos - 12)
+    }
+    // El tramo directo de Espelúy carece de velocidad publicada, aunque sí conozcamos la de la vía supuesta.
+    const sinTiempo = compararRecorridos(grafo, red, MADRID, 'granada', sinCortes, 'e~jaen~granada~68~300').supuestos[0]!
+    expect([sinTiempo.route.length_km, sinTiempo.route.time_min]).toEqual([437.2, null])
   })
 
   test('una vía que ningún recorrido usaría no da recorridos, y una que no encaja con la red se ignora', () => {
@@ -116,6 +124,8 @@ test.describe('Vía supuesta: en el visor', () => {
     await expect(supuestos.first().getByTestId('recorrido-via')).toContainText('68,0 km por la vía supuesta entre Jaén y Granada')
     await expect(page.getByTestId('recorrido-supuesto')).toHaveCount(await supuestos.count())
     await expect(supuestos.first().getByTestId('recorrido-trenes')).toHaveCount(0)
+    await expect(supuestos.first()).toContainText('tiempo sin estimar')
+    await expect(caja.getByTestId('via-diferencia')).toContainText('Solo se comparan los tiempos disponibles.')
     await expect(caja.getByTestId('via-diferencia')).toContainText('El más rápido con esta vía tardaría')
     await expect(caja.getByTestId('via-aviso')).toContainText('Esta vía no existe y Oniel no la toma de ningún proyecto')
     await expect(caja.getByTestId('via-aviso')).toContainText('estimación sin paradas')
