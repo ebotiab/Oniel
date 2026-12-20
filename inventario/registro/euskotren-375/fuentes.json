@@ -1,0 +1,73 @@
+{
+  "linea3": {
+    "fichero": "eus-200437-l3.pdf",
+    "origen": "https://www.atuc.es/sites/default/files/euskotren_cierra_el_plan_de_explotacion_de_la_linea_3_del_metro_de_bilbao.pdf",
+    "consulta": "2026-12-20T04:36:45+01:00",
+    "sha256": "d6cd0ab2cf92fefec37bdf50e26e817ebbf4b46b7b2f87883c11c38542211c3a"
+  },
+  "pan17": {
+    "fichero": "eus-200430-pan1.zip",
+    "origen": "https://files.mobilitydatabase.org/mdb-2715/mdb-2715-202612180045/mdb-2715-202612180045.zip",
+    "consulta": "2026-12-20T04:30:07+01:00",
+    "sha256": "d07b1bfb724274ddf5b54c8da4d67d3509679471116e5393afc1d1a85c48f271"
+  },
+  "pan18": {
+    "fichero": "eus-200430-pan0.zip",
+    "origen": "https://files.mobilitydatabase.org/mdb-2715/mdb-2715-202612190125/mdb-2715-202612190125.zip",
+    "consulta": "2026-12-20T04:30:07+01:00",
+    "sha256": "4802278cd82aa5294aaee89b6ab7c8de4374781beb1c3dcde21f6355c722fde2"
+  },
+  "transitous19": {
+    "fichero": "eus-200418-3.zip",
+    "origen": "https://api.transitous.org/gtfs/es_Euskotren.gtfs.zip",
+    "consulta": "2026-12-20T04:17:53+01:00",
+    "sha256": "70cdbaaff01f50ba11d8e8ebc3597006b0d34e770dbcfa4178356a3500c4f795"
+  },
+  "ida": {
+    "fichero": "eus-200418-1.pdf",
+    "origen": "https://www.euskotren.euskadi.eus/contenidos/informacion/euskotren_tren_horarios/es_def/adjuntos/E1-Matiko-Pasaia.pdf",
+    "consulta": "2026-12-20T04:17:53+01:00",
+    "sha256": "ec9130008b90308603ed67d2c17d154416c61407d43d1cbe7d69633a97de4a99"
+  },
+  "vuelta": {
+    "fichero": "eus-200418-2.pdf",
+    "origen": "https://www.euskotren.euskadi.eus/contenidos/informacion/euskotren_tren_horarios/es_def/adjuntos/E1-Pasaia-Matiko.pdf",
+    "consulta": "2026-12-20T04:17:53+01:00",
+    "sha256": "79f293c2e68bcdf7eede7ecbfdfdbd9157e6b9d25a3b8e42148d3572144f42bf"
+  },
+  "ets": {
+    "fichero": "eus-200418-ets.pdf",
+    "origen": "https://www.ets-rfv.euskadi.eus/contenidos/noticia/nptv_segundo_pts_ferroviario/es_def/adjuntos/MEMORIA.pdf",
+    "consulta": "2026-12-20T04:17:53+01:00",
+    "sha256": "ed6a5af1e5cc574e40c20ec12b6d16b453b3d4de35160a24827525ec5a598210"
+  },
+  "ine": {
+    "fichero": "eus-200418-ine.pdf",
+    "origen": "https://www.ine.es/daco/daco43/notatvir.pdf",
+    "consulta": "2026-12-20T04:17:53+01:00",
+    "sha256": "709eaccd934aa48b11ba4ad5bcdce2054a0446cfc6b446f9310f0789b4acbd66"
+  },
+  "pts": {
+    "fichero": "eus-200425-pts.pdf",
+    "origen": "https://www.euskadi.eus/contenidos/informacion/7261/es_4123/adjuntos/PTS-ME-9_AP_ed3.pdf",
+    "consulta": "2026-12-20T04:24:54+01:00",
+    "sha256": "e8db9d328aed8a8305a3572b73331f464fc0d1537af8a43ca93b55adf27ed05e"
+  },
+  "ffe": {
+    "fichero": "eus-200425-ofe.pdf",
+    "origen": "https://vialibre-ffe.com/pdf/Anuario2026/2026_OFE_05.pdf",
+    "consulta": "2026-12-20T04:24:54+01:00",
+    "sha256": "c667c4bffd533faa9ee7bee2d5402215fa26e3312eb17e49e72bce9423468cb3"
+  },
+  "ctb": {
+    "fichero": "eus-200425-ctb.json",
+    "origen": "https://data.ctb.eus/api/3/action/package_show?id=horarios-servicios-euskotren",
+    "consulta": "2026-12-20T04:24:54+01:00",
+    "sha256": "8fb14f8434bf4cb85123872e66dce3fd929d20a31e11f463ef3bacd2509dbc50"
+  },
+  "OFE": {
+    "origen": "https://cdn.transportes.gob.es/portal-web-transportes/ferroviario/observatorio/ofe_2024.pdf",
+    "consulta": "2026-12-19T11:09:52+01:00",
+    "sha256": "1b02570d339bf104987e8a7e6084ba545346d129e62d3ec5036b94f36cb2cd5b"
+  }
+}
