@@ -93,7 +93,10 @@ async def test_import_all_skips_when_nothing_changed(capfire: CaptureLogfire) ->
 
         await drop_everything(conn)
         # base vacía: aunque se pida saltar, hay que importar
-        first = await run(if_changed=True)
+        with count_round_trips() as initial:
+            first = await run(if_changed=True)
+        # Una copia por tabla con datos, incluidas las segundas pasadas.
+        assert initial["copy_records_to_table"] == 5
         assert first["skipped"] is False
         # los 409, los de las cuatro líneas de Extremadura que no estaban en otra; los 114 del
         # final, los de la línea de Barcelona a Figueres: los Avant de Barcelona a Figueres y los
@@ -188,11 +191,10 @@ async def test_import_all_skips_when_nothing_changed(capfire: CaptureLogfire) ->
             third = await run(if_changed=False)
         assert third["skipped"] is False
         assert await conn.fetchval("SELECT count(*) FROM import_runs") == 2
-        # Las filas van por lotes: una copia por tabla de servicios y una sentencia agrupada por
-        # tabla de la red. Con una sentencia por tren, por nodo y por fuente eran unas 20.000 idas
-        # y vueltas para lo mismo; agrupadas son unas 600 con 25 líneas (unas 20 por línea).
-        # La quinta copia corresponde a las pasadas posteriores de los mismos trenes.
-        assert round_trips["copy_records_to_table"] == 5
+        # Se recalculan las cinco tablas. Cuando coincide cada fila, tampoco
+        # hace falta copiar nada para compararlas. El límite de viajes a la
+        # base sigue cubriendo la red y los horarios en conjunto.
+        assert round_trips["copy_records_to_table"] == 0
         assert await conn.fetch(versions) == before
         # Las 17 variantes entre Madrid y Castelló invierten la marcha en Joaquín Sorolla.
         # Las 17 de Toledo a Albacete recorren dos tramos dos veces para parar en Atocha.

@@ -426,9 +426,7 @@ async def import_gtfs(
         feed_version = (
             f"{feed_path.name}:{feed.feed_start.isoformat()}..{feed.feed_end.isoformat()}"
         )
-        # La carga completa ya está dentro de una transacción. Si cada fichero
-        # abre un punto de guardado, PostgreSQL retiene hasta el final todas las
-        # copias anteriores de las tablas temporales al vaciarlas.
+        # Si falla un fichero de la carga completa se revierte todo el lote.
         batch = defer_analyze and conn.is_in_transaction()
         async with nullcontext() if batch else conn.transaction():
             run_id = await fetch_int(
@@ -573,6 +571,25 @@ _KEYS = {
 }
 
 
+_TYPES = {
+    "valid_from": "date",
+    "valid_to": "date",
+    "service_date": "date",
+    "import_run_id": "integer",
+    "seq": "integer",
+    "arrival_s": "integer",
+    "departure_s": "integer",
+    "pickup_type": "integer",
+    "drop_off_type": "integer",
+    "enter_s": "numeric",
+    "exit_s": "numeric",
+    "enter_margin_s": "numeric",
+    "exit_margin_s": "numeric",
+    "km_increasing": "boolean",
+    "ordinal": "smallint",
+}
+
+
 async def _write_rows(
     conn: asyncpg.Connection,
     table: str,
@@ -585,8 +602,8 @@ async def _write_rows(
     """Copia la primera edición. Al recalcularla solo sustituye las filas distintas.
 
     Compara en PostgreSQL, después de redondear a la precisión de cada columna.
-    El espacio de trabajo se reutiliza por fichero y desaparece al confirmar o
-    deshacer la transacción. Se procesan antes los padres que sus dependientes.
+    Cada fichero usa un parámetro por columna, sin crear relaciones
+    auxiliares. Se procesan antes los padres que sus dependientes.
     """
     keys = _KEYS[table]
     if not reused:
@@ -596,33 +613,44 @@ async def _write_rows(
     if not records:
         await conn.execute(f"DELETE FROM {table} WHERE dataset_id = $1", dataset_id)
         return
-    tmp = f"nuevos_{table}"
     primary = ", ".join(("dataset_id", *keys))
-    # La edición puede reunir cientos de miles de filas sin estadísticas.
-    # El índice temporal evita buscar cada fila con un barrido de todo el
-    # fichero y rechaza claves repetidas, incluso si ya estaban cargadas.
-    await conn.execute(
-        f"CREATE TEMP TABLE IF NOT EXISTS {tmp} (LIKE {table}, PRIMARY KEY ({primary})) "
-        "ON COMMIT DROP; "
-        f"TRUNCATE pg_temp.{tmp}"
-    )
-    await conn.copy_records_to_table(tmp, records=records, columns=columns)
     match = " AND ".join(f"t.{k} = n.{k}" for k in ("dataset_id", *keys))
     # La cabecera conserva la referencia a la carga que escribió su contenido.
     # Cada intento queda registrado en import_runs, aunque coincidan sus datos.
     compare = [c for c in columns if c != "import_run_id"]
     old = ", ".join(f"t.{c}" for c in compare)
-    new = ", ".join(f"n.{c}" for c in compare)
-    await conn.execute(
-        f"DELETE FROM {table} t WHERE t.dataset_id = $1 AND NOT EXISTS "
-        f"(SELECT FROM pg_temp.{tmp} n WHERE {match} AND ({old}) IS NOT DISTINCT FROM ({new}))",
-        dataset_id,
-    )
+    # Enviamos columnas con tipos básicos. No guardamos en la conexión el
+    # tipo compuesto de una tabla que una migración podría sustituir.
     names = ", ".join(columns)
-    await conn.execute(
-        f"INSERT INTO {table} ({names}) SELECT {names} FROM pg_temp.{tmp} "
-        f"ON CONFLICT ({primary}) DO NOTHING"
+    params = ", ".join(f"${i}::{_TYPES.get(c, 'text')}[]" for i, c in enumerate(columns, 2))
+    new = ", ".join(
+        f"n.{c}::numeric(9,1)" if _TYPES.get(c) == "numeric" else f"n.{c}" for c in compare
     )
+    # ctid solo identifica la versión leída y borrada dentro de esta sentencia.
+    # Se copian también todas las claves repetidas para que falle la restricción
+    # de la tabla real, aunque las filas ya estuvieran y fuesen idénticas.
+    changed = await conn.fetchval(
+        f"""
+        WITH wanted AS (
+            SELECT x.*, count(*) OVER (PARTITION BY {primary}) AS copies
+            FROM unnest({params}) WITH ORDINALITY AS x ({names})
+        ), delta AS (
+            SELECT t.ctid AS obsolete, n.ordinality AS position
+            FROM (SELECT ctid, * FROM {table} WHERE dataset_id = $1) AS t
+            FULL JOIN wanted AS n ON {match}
+            WHERE n.copies > 1 OR ({old}) IS DISTINCT FROM ({new})
+        ), removed AS (
+            DELETE FROM {table} t USING delta d WHERE t.ctid = d.obsolete
+        )
+        SELECT array_agg(position) FILTER (WHERE position IS NOT NULL) FROM delta
+        """,
+        dataset_id,
+        *zip(*records, strict=True),
+    )
+    if changed:
+        await conn.copy_records_to_table(
+            table, records=(records[i - 1] for i in changed), columns=columns
+        )
 
 
 async def _insert_services(
