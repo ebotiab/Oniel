@@ -18,6 +18,7 @@ import shapely
 from shapely import LineString, Point, STRtree
 from shapely.ops import substring
 
+import altsasu
 from agujas import EXTREMOS, comunes_publicados
 from albacete import ALACANT, BIFURCACION, CONVENCIONAL
 from albacete import LINEAS as LINEAS_ALBACETE
@@ -584,6 +585,22 @@ def contrast(axes, manifest, links, identified=None, pairs=None, sections=None):
                         segment_lines(ramales),
                     )
                     local = LineGeometry([directa], comunes=comunes)
+            comunes_712 = []
+            if part.section.key == altsasu.CLAVE and altsasu.LINEA in lines:
+                entrada = manifest[f"lines/{altsasu.LINEA}.json"]
+                if entrada["line"]["gauge_mm"] != 1668 or part.start or part.end != 1940:
+                    raise ValueError("Revisar el ancho o los límites de la 712")
+                tramos = segment_lines(entrada)
+                for nombre in ("vitoria-irun", "pamplona-altsasu"):
+                    otro = manifest.get(f"lines/{nombre}.json")
+                    if otro and otro["line"]["gauge_mm"] == 1668:
+                        tramos.update(segment_lines(otro))
+                comunes_712 = altsasu.extremos(tramos, part.section.via_712, part.geometry)
+                local = (
+                    LineGeometry([entrada], only=altsasu.ENLACE, comunes=comunes_712)
+                    if altsasu.ENLACE in tramos
+                    else None
+                )
             platforms = {
                 CHAMARTIN: (chamartin_platform, LINEA_LEVANTE, "lav-madrid-valladolid"),
                 "022000570": (sants_platform, "barcelona-girona-portbou", "tarragona-barcelona"),
@@ -752,6 +769,14 @@ def contrast(axes, manifest, links, identified=None, pairs=None, sections=None):
                             "fuente": "osm-san-nicolas",
                             "aguja": 5481366964,
                         }
+            if comunes_712 and altsasu.ENLACE in ids:
+                reference = {
+                    "tramo": altsasu.ENLACE,
+                    "fuente": "ign-712-altsasu",
+                    "aguja": altsasu.B1120,
+                    "aguja_de_la_710": altsasu.B8000,
+                    "extremos_comunes": [k for k, _ in comunes_712 if k in ids],
+                }
             ranges = [(part.section.key, part.start + a, part.start + b) for a, b in spans]
             output.append(
                 dict(
