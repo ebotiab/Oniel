@@ -7,6 +7,7 @@ from shapely.ops import substring
 
 import miranda as m
 from ejes import corridors, read_table
+from itinerarios import itinerary, read_rules
 from red import Network
 
 
@@ -50,3 +51,21 @@ class Miranda(TestCase):
         for otro in [substring(sur, 502, 700), substring(sur, 500, 0)]:
             with self.assertRaises(ValueError):
                 m.coser([a, otro])
+
+    def test_intercity_de_logrono_visita_dos_veces_el_tronco(self):
+        paradas = ["17000", "08004", "10600", "11014", "11200", "81002", "81100"]
+        reglas = read_rules()
+        for seq in [paradas, paradas[::-1]]:
+            viaje, motivo = itinerary(self.ejes, reglas, "IC", seq, "renfe")
+            self.assertEqual(motivo, "asignado")
+            con_parada = [
+                (k, p) for k, p in enumerate(viaje) if "11200" in (p.origin, p.destination)
+            ]
+            (i, entrada), (j, salida) = con_parada
+            self.assertEqual(j, i + 1)
+            self.assertEqual((entrada.origin, entrada.destination), (m.AGUJA, "11200"))
+            self.assertEqual(salida, entrada.reverse())
+            self.assertIs(salida.part, entrada.part)
+            self.assertEqual(entrada.part.section.key, m.TRONCO)
+            self.assertEqual(entrada.part.length, 1364)
+            self.assertNotEqual(viaje[i - 1].origin, viaje[j + 1].destination)
