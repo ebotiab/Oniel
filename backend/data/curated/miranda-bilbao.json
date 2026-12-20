@@ -91,8 +91,8 @@
       "kind": "estacion",
       "adif_code": "13200",
       "position": {
-        "lon": -2.9285592,
-        "lat": 43.2601304
+        "lon": -2.927682,
+        "lat": 43.26056
       },
       "description": "La estación de Abando, en el centro de Bilbao, donde acaba la línea. Llegan a ella los trenes de largo recorrido de Madrid y de Barcelona y los de Cercanías de Bilbao, que no están en los horarios cargados."
     }

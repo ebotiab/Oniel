@@ -22506,6 +22506,18 @@
       "file": "raw/ign/ign-pasillo-verde-910_2026-12-20.gml.gz"
     },
     {
+      "id": "ign-cortijo-700",
+      "name": "Túnel de El Cortijo, línea 700",
+      "publisher": "IGR-RT 2026 CC-BY 4.0 scne.es",
+      "url": "https://servicios.idee.es/wfs-inspire/transportes?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=tn-ra:RailwayLink&COUNT=650&BBOX=42.482,-2.523,42.491,-2.505,urn:ogc:def:crs:EPSG::4258",
+      "license": "CC BY 4.0",
+      "license_url": "https://www.ign.es/resources/licencia/Condiciones_licenciaUso_IGN.pdf",
+      "retrieved_on": "2026-12-20",
+      "coverage": "La curva del túnel de El Cortijo entre Logroño y Fuenmayor.",
+      "notes": "Arco FFCC_TR260000000309. Se ajustan las dos bocas a los extremos de la vía 40388339 de OpenStreetMap. Original sin comprimir SHA-256 7932cbd688f74c24c331ed52f939a926a05da8f25993af9c910f4c86fd20f229.",
+      "file": "raw/ign/ign-cortijo-700_2026-12-20.gml.gz"
+    },
+    {
       "id": "ign-atocha-recoletos-900",
       "name": "Andenes de Atocha Cercanías, líneas 900 y 910",
       "publisher": "IGR-RT 2026 CC-BY 4.0 scne.es",

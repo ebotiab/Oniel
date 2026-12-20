@@ -30,7 +30,7 @@ test('el mapa y el esquema comparten el acceso a Miranda', async ({ page }) => {
   expect(red.connections.some((c) => c.id === 'conv-miranda-logrono')).toBe(false)
   const ficha = leer<LineDetailOut>(`lines/${linea}`)
   expect(ficha.segments.map((s) => s.id)).toEqual([propio, haro, acceso])
-  expect(ficha.segments.at(-1)?.km_to).toBeCloseTo(68.8)
+  expect(ficha.segments.at(-1)?.km_to).toBe(68.812)
 
   await page.goto(`/linea/${linea}`)
   const esquema = page.getByTestId('esquema')

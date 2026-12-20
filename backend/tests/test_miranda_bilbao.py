@@ -90,7 +90,11 @@ def test_nodes_and_main_stations(line: BuiltNetwork) -> None:
     secondary = {n.spec.id for n in line.nodes if n.spec.rank == "secundario"}
     assert secondary == {"orduna"}
     assert line.node("llodio").spec.adif_code == LLODIO
-    assert line.node("bilbao-abando").spec.adif_code == BILBAO
+    bilbao = line.node("bilbao-abando")
+    assert bilbao.spec.adif_code == BILBAO
+    assert (bilbao.spec.position.lon, bilbao.spec.position.lat) == (-2.927682, 43.26056)
+    assert bilbao.km == pytest.approx(line.length_km, abs=0.001)
+    assert line.segments[-1].coords[-1] == (-2.927682, 43.26056)
     assert line.spec.connections == []
 
 

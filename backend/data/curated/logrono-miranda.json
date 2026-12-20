@@ -25,6 +25,32 @@
             42.4575743
           ],
           "to": [
+            -2.5074573,
+            42.4868593
+          ]
+        },
+        {
+          "source_id": "ign-cortijo-700",
+          "file": "raw/ign/cortijo-700_2026-12-20.geojson",
+          "geojson_id": "cortijo-700",
+          "from": [
+            -2.5074573,
+            42.4868593
+          ],
+          "to": [
+            -2.5195916,
+            42.4862936
+          ]
+        },
+        {
+          "source_id": "osm-relation-9277501",
+          "file": "raw/osm/relation_9277501_linea_700_casetas_bilbao_2026-11-20.json",
+          "relation_id": 9277501,
+          "from": [
+            -2.5195916,
+            42.4862936
+          ],
+          "to": [
             -2.955925,
             42.6858496
           ]
