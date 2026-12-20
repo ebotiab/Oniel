@@ -1,0 +1,32 @@
+{
+  "commit": "ec3a962c00618953a316c1f753721751a4374c81",
+  "prueba": "En el visor publicado se tomaron tres muestras seguidas tras abrir el esquema de la línea 036. Se comprueban los vértices del índice y el detalle, las ocho uniones, las bifurcaciones de Bobadilla y Gobantes y las coordenadas del puesto de Íllora. En cada una se comprobaron al menos 950 píxeles de la tinta oscura de la vía, distribuidos en al menos 12 franjas horizontales y 5 verticales del lienzo. Los tiempos incluyen la carga del mapa base y la captura de la pantalla en la máquina de prueba.",
+  "equipos": [
+    {
+      "vista": "movil",
+      "ruta": "/linea/lav-antequera-granada",
+      "comprobado": "2026-12-20T03:33:53.596Z",
+      "ancho": 413,
+      "alto": 839,
+      "muestras_ms": [
+        8204,
+        9229,
+        14453
+      ],
+      "errores": 0
+    },
+    {
+      "vista": "escritorio",
+      "ruta": "/linea/lav-antequera-granada",
+      "comprobado": "2026-12-20T03:34:18.330Z",
+      "ancho": 1440,
+      "alto": 900,
+      "muestras_ms": [
+        21158,
+        22898,
+        24076
+      ],
+      "errores": 0
+    }
+  ]
+}

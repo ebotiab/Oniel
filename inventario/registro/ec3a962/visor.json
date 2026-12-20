@@ -1,0 +1,209 @@
+{
+  "commit": "ec3a962c00618953a316c1f753721751a4374c81",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-20T04:33:17+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-20T03:33:34.496Z",
+    "fin": "2026-12-20T03:35:14.690Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 745,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/lav-antequera-granada:antequera-santa-ana:bif-bobadilla",
+        "identificador": "detalle-tramo",
+        "t": 7044,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/enlace-gobantes-bobadilla:bif-gobantes:bif-bobadilla",
+        "identificador": "detalle-tramo",
+        "t": 6075,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/lav-antequera-granada:bif-archidona:bif-riofrio",
+        "identificador": "detalle-tramo",
+        "t": 7950,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/lav-antequera-granada:bif-tocon:pb-illora",
+        "identificador": "detalle-tramo",
+        "t": 4332,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/lav-antequera-granada:pb-illora:bif-la-chana",
+        "identificador": "detalle-tramo",
+        "t": 3518,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/lav-antequera-granada:bif-la-chana:granada",
+        "identificador": "detalle-tramo",
+        "t": 4866,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/lav-antequera-granada:bif-tocon:pb-illora/cierre/2026-12-21/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 5148,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/malaga-maria-zambrano/granada",
+        "identificador": "comparador",
+        "t": 2066,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/granada/malaga-maria-zambrano",
+        "identificador": "comparador",
+        "t": 2421,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/proyecto/proyecto-duplicacion-antequera-granada",
+        "identificador": "ficha-proyecto",
+        "t": 1982,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/proyecto/proyecto-duplicacion-illora-la-chana",
+        "identificador": "ficha-proyecto",
+        "t": 2162,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-21",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 18,
+      "tiles.openfreemap.org net::ERR_ABORTED": 8
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 111
+  },
+  "movil": {
+    "inicio": "2026-12-20T03:35:14.833Z",
+    "fin": "2026-12-20T03:36:32.021Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 820,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/lav-antequera-granada:antequera-santa-ana:bif-bobadilla",
+        "identificador": "detalle-tramo",
+        "t": 4365,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/enlace-gobantes-bobadilla:bif-gobantes:bif-bobadilla",
+        "identificador": "detalle-tramo",
+        "t": 4113,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/lav-antequera-granada:bif-archidona:bif-riofrio",
+        "identificador": "detalle-tramo",
+        "t": 5748,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/lav-antequera-granada:bif-tocon:pb-illora",
+        "identificador": "detalle-tramo",
+        "t": 4479,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/lav-antequera-granada:pb-illora:bif-la-chana",
+        "identificador": "detalle-tramo",
+        "t": 3994,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/lav-antequera-granada:bif-la-chana:granada",
+        "identificador": "detalle-tramo",
+        "t": 3449,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/lav-antequera-granada:bif-tocon:pb-illora/cierre/2026-12-21/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 5089,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/malaga-maria-zambrano/granada",
+        "identificador": "comparador",
+        "t": 1490,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/granada/malaga-maria-zambrano",
+        "identificador": "comparador",
+        "t": 2557,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/proyecto/proyecto-duplicacion-antequera-granada",
+        "identificador": "ficha-proyecto",
+        "t": 4070,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/proyecto/proyecto-duplicacion-illora-la-chana",
+        "identificador": "ficha-proyecto",
+        "t": 1916,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-21",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 8,
+      "tiles.openfreemap.org net::ERR_ABORTED": 1
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 100
+  }
+}
