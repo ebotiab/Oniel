@@ -1,0 +1,3738 @@
+{
+  "commit": "5ce70e8bc92368c0c78d19aecab52bf468556cff",
+  "consultado": "2026-12-20T09:19:24.322Z",
+  "ids": {
+    "sol1": "enlace-tunel-sol:madrid-puerta-de-atocha:paso-nuevos-ministerios-sol",
+    "sol2": "enlace-tunel-sol:paso-nuevos-ministerios-sol:madrid-chamartin",
+    "rec1": "enlace-atocha-chamartin:madrid-puerta-de-atocha:madrid-recoletos",
+    "rec2": "enlace-atocha-chamartin:madrid-recoletos:madrid-nuevos-ministerios",
+    "rec3": "enlace-atocha-chamartin:madrid-nuevos-ministerios:madrid-chamartin",
+    "pas1": "enlace-pasillo-verde:madrid-principe-pio:paso-piramides",
+    "pas2": "enlace-pasillo-verde:paso-piramides:bif-santa-catalina-pasillo-verde",
+    "pas3": "enlace-pasillo-verde:bif-santa-catalina-pasillo-verde:madrid-puerta-de-atocha",
+    "mad1": "madrid-guadalajara:madrid-chamartin:hortaleza",
+    "mad2": "madrid-guadalajara:hortaleza:odonnell",
+    "mad3": "madrid-guadalajara:odonnell:san-fernando-de-henares",
+    "mad4": "madrid-guadalajara:san-fernando-de-henares:torrejon-de-ardoz",
+    "mad5": "madrid-guadalajara:torrejon-de-ardoz:alcala-de-henares",
+    "mad6": "madrid-guadalajara:alcala-de-henares:guadalajara"
+  },
+  "dias": [
+    {
+      "fecha": "2026-12-19",
+      "tramo": "enlace-tunel-sol:madrid-puerta-de-atocha:paso-nuevos-ministerios-sol",
+      "pasos": 20
+    },
+    {
+      "fecha": "2026-12-19",
+      "tramo": "enlace-tunel-sol:paso-nuevos-ministerios-sol:madrid-chamartin",
+      "pasos": 20
+    },
+    {
+      "fecha": "2026-12-20",
+      "tramo": "enlace-tunel-sol:madrid-puerta-de-atocha:paso-nuevos-ministerios-sol",
+      "pasos": 23
+    },
+    {
+      "fecha": "2026-12-20",
+      "tramo": "enlace-tunel-sol:paso-nuevos-ministerios-sol:madrid-chamartin",
+      "pasos": 23
+    },
+    {
+      "fecha": "2026-12-21",
+      "tramo": "enlace-tunel-sol:madrid-puerta-de-atocha:paso-nuevos-ministerios-sol",
+      "pasos": 28
+    },
+    {
+      "fecha": "2026-12-21",
+      "tramo": "enlace-tunel-sol:paso-nuevos-ministerios-sol:madrid-chamartin",
+      "pasos": 28
+    },
+    {
+      "fecha": "2026-12-22",
+      "tramo": "enlace-tunel-sol:madrid-puerta-de-atocha:paso-nuevos-ministerios-sol",
+      "pasos": 28
+    },
+    {
+      "fecha": "2026-12-22",
+      "tramo": "enlace-tunel-sol:paso-nuevos-ministerios-sol:madrid-chamartin",
+      "pasos": 28
+    },
+    {
+      "fecha": "2026-12-23",
+      "tramo": "enlace-tunel-sol:madrid-puerta-de-atocha:paso-nuevos-ministerios-sol",
+      "pasos": 28
+    },
+    {
+      "fecha": "2026-12-23",
+      "tramo": "enlace-tunel-sol:paso-nuevos-ministerios-sol:madrid-chamartin",
+      "pasos": 28
+    },
+    {
+      "fecha": "2026-12-24",
+      "tramo": "enlace-tunel-sol:madrid-puerta-de-atocha:paso-nuevos-ministerios-sol",
+      "pasos": 21
+    },
+    {
+      "fecha": "2026-12-24",
+      "tramo": "enlace-tunel-sol:paso-nuevos-ministerios-sol:madrid-chamartin",
+      "pasos": 21
+    },
+    {
+      "fecha": "2026-12-25",
+      "tramo": "enlace-tunel-sol:madrid-puerta-de-atocha:paso-nuevos-ministerios-sol",
+      "pasos": 21
+    },
+    {
+      "fecha": "2026-12-25",
+      "tramo": "enlace-tunel-sol:paso-nuevos-ministerios-sol:madrid-chamartin",
+      "pasos": 21
+    },
+    {
+      "fecha": "2026-12-26",
+      "tramo": "enlace-tunel-sol:madrid-puerta-de-atocha:paso-nuevos-ministerios-sol",
+      "pasos": 20
+    },
+    {
+      "fecha": "2026-12-26",
+      "tramo": "enlace-tunel-sol:paso-nuevos-ministerios-sol:madrid-chamartin",
+      "pasos": 20
+    },
+    {
+      "fecha": "2026-12-27",
+      "tramo": "enlace-tunel-sol:madrid-puerta-de-atocha:paso-nuevos-ministerios-sol",
+      "pasos": 23
+    },
+    {
+      "fecha": "2026-12-27",
+      "tramo": "enlace-tunel-sol:paso-nuevos-ministerios-sol:madrid-chamartin",
+      "pasos": 23
+    },
+    {
+      "fecha": "2026-12-28",
+      "tramo": "enlace-tunel-sol:madrid-puerta-de-atocha:paso-nuevos-ministerios-sol",
+      "pasos": 28
+    },
+    {
+      "fecha": "2026-12-28",
+      "tramo": "enlace-tunel-sol:paso-nuevos-ministerios-sol:madrid-chamartin",
+      "pasos": 28
+    },
+    {
+      "fecha": "2026-12-29",
+      "tramo": "enlace-tunel-sol:madrid-puerta-de-atocha:paso-nuevos-ministerios-sol",
+      "pasos": 28
+    },
+    {
+      "fecha": "2026-12-29",
+      "tramo": "enlace-tunel-sol:paso-nuevos-ministerios-sol:madrid-chamartin",
+      "pasos": 28
+    },
+    {
+      "fecha": "2026-12-30",
+      "tramo": "enlace-tunel-sol:madrid-puerta-de-atocha:paso-nuevos-ministerios-sol",
+      "pasos": 28
+    },
+    {
+      "fecha": "2026-12-30",
+      "tramo": "enlace-tunel-sol:paso-nuevos-ministerios-sol:madrid-chamartin",
+      "pasos": 28
+    },
+    {
+      "fecha": "2026-12-31",
+      "tramo": "enlace-tunel-sol:madrid-puerta-de-atocha:paso-nuevos-ministerios-sol",
+      "pasos": 21
+    },
+    {
+      "fecha": "2026-12-31",
+      "tramo": "enlace-tunel-sol:paso-nuevos-ministerios-sol:madrid-chamartin",
+      "pasos": 21
+    },
+    {
+      "fecha": "2027-01-01",
+      "tramo": "enlace-tunel-sol:madrid-puerta-de-atocha:paso-nuevos-ministerios-sol",
+      "pasos": 21
+    },
+    {
+      "fecha": "2027-01-01",
+      "tramo": "enlace-tunel-sol:paso-nuevos-ministerios-sol:madrid-chamartin",
+      "pasos": 21
+    },
+    {
+      "fecha": "2027-01-02",
+      "tramo": "enlace-tunel-sol:madrid-puerta-de-atocha:paso-nuevos-ministerios-sol",
+      "pasos": 20
+    },
+    {
+      "fecha": "2027-01-02",
+      "tramo": "enlace-tunel-sol:paso-nuevos-ministerios-sol:madrid-chamartin",
+      "pasos": 20
+    },
+    {
+      "fecha": "2027-01-03",
+      "tramo": "enlace-tunel-sol:madrid-puerta-de-atocha:paso-nuevos-ministerios-sol",
+      "pasos": 23
+    },
+    {
+      "fecha": "2027-01-03",
+      "tramo": "enlace-tunel-sol:paso-nuevos-ministerios-sol:madrid-chamartin",
+      "pasos": 23
+    },
+    {
+      "fecha": "2027-01-04",
+      "tramo": "enlace-tunel-sol:madrid-puerta-de-atocha:paso-nuevos-ministerios-sol",
+      "pasos": 28
+    },
+    {
+      "fecha": "2027-01-04",
+      "tramo": "enlace-tunel-sol:paso-nuevos-ministerios-sol:madrid-chamartin",
+      "pasos": 28
+    },
+    {
+      "fecha": "2027-01-05",
+      "tramo": "enlace-tunel-sol:madrid-puerta-de-atocha:paso-nuevos-ministerios-sol",
+      "pasos": 28
+    },
+    {
+      "fecha": "2027-01-05",
+      "tramo": "enlace-tunel-sol:paso-nuevos-ministerios-sol:madrid-chamartin",
+      "pasos": 28
+    },
+    {
+      "fecha": "2027-01-06",
+      "tramo": "enlace-tunel-sol:madrid-puerta-de-atocha:paso-nuevos-ministerios-sol",
+      "pasos": 22
+    },
+    {
+      "fecha": "2027-01-06",
+      "tramo": "enlace-tunel-sol:paso-nuevos-ministerios-sol:madrid-chamartin",
+      "pasos": 22
+    },
+    {
+      "fecha": "2027-01-07",
+      "tramo": "enlace-tunel-sol:madrid-puerta-de-atocha:paso-nuevos-ministerios-sol",
+      "pasos": 28
+    },
+    {
+      "fecha": "2027-01-07",
+      "tramo": "enlace-tunel-sol:paso-nuevos-ministerios-sol:madrid-chamartin",
+      "pasos": 28
+    },
+    {
+      "fecha": "2027-01-08",
+      "tramo": "enlace-tunel-sol:madrid-puerta-de-atocha:paso-nuevos-ministerios-sol",
+      "pasos": 29
+    },
+    {
+      "fecha": "2027-01-08",
+      "tramo": "enlace-tunel-sol:paso-nuevos-ministerios-sol:madrid-chamartin",
+      "pasos": 29
+    },
+    {
+      "fecha": "2027-01-09",
+      "tramo": "enlace-tunel-sol:madrid-puerta-de-atocha:paso-nuevos-ministerios-sol",
+      "pasos": 20
+    },
+    {
+      "fecha": "2027-01-09",
+      "tramo": "enlace-tunel-sol:paso-nuevos-ministerios-sol:madrid-chamartin",
+      "pasos": 20
+    },
+    {
+      "fecha": "2027-01-10",
+      "tramo": "enlace-tunel-sol:madrid-puerta-de-atocha:paso-nuevos-ministerios-sol",
+      "pasos": 23
+    },
+    {
+      "fecha": "2027-01-10",
+      "tramo": "enlace-tunel-sol:paso-nuevos-ministerios-sol:madrid-chamartin",
+      "pasos": 23
+    },
+    {
+      "fecha": "2027-01-11",
+      "tramo": "enlace-tunel-sol:madrid-puerta-de-atocha:paso-nuevos-ministerios-sol",
+      "pasos": 28
+    },
+    {
+      "fecha": "2027-01-11",
+      "tramo": "enlace-tunel-sol:paso-nuevos-ministerios-sol:madrid-chamartin",
+      "pasos": 28
+    },
+    {
+      "fecha": "2027-01-12",
+      "tramo": "enlace-tunel-sol:madrid-puerta-de-atocha:paso-nuevos-ministerios-sol",
+      "pasos": 28
+    },
+    {
+      "fecha": "2027-01-12",
+      "tramo": "enlace-tunel-sol:paso-nuevos-ministerios-sol:madrid-chamartin",
+      "pasos": 28
+    },
+    {
+      "fecha": "2027-01-13",
+      "tramo": "enlace-tunel-sol:madrid-puerta-de-atocha:paso-nuevos-ministerios-sol",
+      "pasos": 28
+    },
+    {
+      "fecha": "2027-01-13",
+      "tramo": "enlace-tunel-sol:paso-nuevos-ministerios-sol:madrid-chamartin",
+      "pasos": 28
+    },
+    {
+      "fecha": "2027-01-14",
+      "tramo": "enlace-tunel-sol:madrid-puerta-de-atocha:paso-nuevos-ministerios-sol",
+      "pasos": 28
+    },
+    {
+      "fecha": "2027-01-14",
+      "tramo": "enlace-tunel-sol:paso-nuevos-ministerios-sol:madrid-chamartin",
+      "pasos": 28
+    },
+    {
+      "fecha": "2027-01-15",
+      "tramo": "enlace-tunel-sol:madrid-puerta-de-atocha:paso-nuevos-ministerios-sol",
+      "pasos": 29
+    },
+    {
+      "fecha": "2027-01-15",
+      "tramo": "enlace-tunel-sol:paso-nuevos-ministerios-sol:madrid-chamartin",
+      "pasos": 29
+    },
+    {
+      "fecha": "2027-01-16",
+      "tramo": "enlace-tunel-sol:madrid-puerta-de-atocha:paso-nuevos-ministerios-sol",
+      "pasos": 20
+    },
+    {
+      "fecha": "2027-01-16",
+      "tramo": "enlace-tunel-sol:paso-nuevos-ministerios-sol:madrid-chamartin",
+      "pasos": 20
+    },
+    {
+      "fecha": "2027-01-17",
+      "tramo": "enlace-tunel-sol:madrid-puerta-de-atocha:paso-nuevos-ministerios-sol",
+      "pasos": 23
+    },
+    {
+      "fecha": "2027-01-17",
+      "tramo": "enlace-tunel-sol:paso-nuevos-ministerios-sol:madrid-chamartin",
+      "pasos": 23
+    },
+    {
+      "fecha": "2027-01-18",
+      "tramo": "enlace-tunel-sol:madrid-puerta-de-atocha:paso-nuevos-ministerios-sol",
+      "pasos": 28
+    },
+    {
+      "fecha": "2027-01-18",
+      "tramo": "enlace-tunel-sol:paso-nuevos-ministerios-sol:madrid-chamartin",
+      "pasos": 28
+    },
+    {
+      "fecha": "2027-01-19",
+      "tramo": "enlace-tunel-sol:madrid-puerta-de-atocha:paso-nuevos-ministerios-sol",
+      "pasos": 28
+    },
+    {
+      "fecha": "2027-01-19",
+      "tramo": "enlace-tunel-sol:paso-nuevos-ministerios-sol:madrid-chamartin",
+      "pasos": 28
+    },
+    {
+      "fecha": "2027-01-20",
+      "tramo": "enlace-tunel-sol:madrid-puerta-de-atocha:paso-nuevos-ministerios-sol",
+      "pasos": 28
+    },
+    {
+      "fecha": "2027-01-20",
+      "tramo": "enlace-tunel-sol:paso-nuevos-ministerios-sol:madrid-chamartin",
+      "pasos": 28
+    },
+    {
+      "fecha": "2027-01-21",
+      "tramo": "enlace-tunel-sol:madrid-puerta-de-atocha:paso-nuevos-ministerios-sol",
+      "pasos": 28
+    },
+    {
+      "fecha": "2027-01-21",
+      "tramo": "enlace-tunel-sol:paso-nuevos-ministerios-sol:madrid-chamartin",
+      "pasos": 28
+    },
+    {
+      "fecha": "2027-01-22",
+      "tramo": "enlace-tunel-sol:madrid-puerta-de-atocha:paso-nuevos-ministerios-sol",
+      "pasos": 29
+    },
+    {
+      "fecha": "2027-01-22",
+      "tramo": "enlace-tunel-sol:paso-nuevos-ministerios-sol:madrid-chamartin",
+      "pasos": 29
+    },
+    {
+      "fecha": "2027-01-23",
+      "tramo": "enlace-tunel-sol:madrid-puerta-de-atocha:paso-nuevos-ministerios-sol",
+      "pasos": 20
+    },
+    {
+      "fecha": "2027-01-23",
+      "tramo": "enlace-tunel-sol:paso-nuevos-ministerios-sol:madrid-chamartin",
+      "pasos": 20
+    },
+    {
+      "fecha": "2027-01-24",
+      "tramo": "enlace-tunel-sol:madrid-puerta-de-atocha:paso-nuevos-ministerios-sol",
+      "pasos": 23
+    },
+    {
+      "fecha": "2027-01-24",
+      "tramo": "enlace-tunel-sol:paso-nuevos-ministerios-sol:madrid-chamartin",
+      "pasos": 23
+    },
+    {
+      "fecha": "2026-12-19",
+      "tramo": "enlace-atocha-chamartin:madrid-puerta-de-atocha:madrid-recoletos",
+      "pasos": 12
+    },
+    {
+      "fecha": "2026-12-19",
+      "tramo": "enlace-atocha-chamartin:madrid-recoletos:madrid-nuevos-ministerios",
+      "pasos": 12
+    },
+    {
+      "fecha": "2026-12-19",
+      "tramo": "enlace-atocha-chamartin:madrid-nuevos-ministerios:madrid-chamartin",
+      "pasos": 12
+    },
+    {
+      "fecha": "2026-12-20",
+      "tramo": "enlace-atocha-chamartin:madrid-puerta-de-atocha:madrid-recoletos",
+      "pasos": 12
+    },
+    {
+      "fecha": "2026-12-20",
+      "tramo": "enlace-atocha-chamartin:madrid-recoletos:madrid-nuevos-ministerios",
+      "pasos": 12
+    },
+    {
+      "fecha": "2026-12-20",
+      "tramo": "enlace-atocha-chamartin:madrid-nuevos-ministerios:madrid-chamartin",
+      "pasos": 12
+    },
+    {
+      "fecha": "2026-12-21",
+      "tramo": "enlace-atocha-chamartin:madrid-puerta-de-atocha:madrid-recoletos",
+      "pasos": 11
+    },
+    {
+      "fecha": "2026-12-21",
+      "tramo": "enlace-atocha-chamartin:madrid-recoletos:madrid-nuevos-ministerios",
+      "pasos": 11
+    },
+    {
+      "fecha": "2026-12-21",
+      "tramo": "enlace-atocha-chamartin:madrid-nuevos-ministerios:madrid-chamartin",
+      "pasos": 11
+    },
+    {
+      "fecha": "2026-12-22",
+      "tramo": "enlace-atocha-chamartin:madrid-puerta-de-atocha:madrid-recoletos",
+      "pasos": 11
+    },
+    {
+      "fecha": "2026-12-22",
+      "tramo": "enlace-atocha-chamartin:madrid-recoletos:madrid-nuevos-ministerios",
+      "pasos": 11
+    },
+    {
+      "fecha": "2026-12-22",
+      "tramo": "enlace-atocha-chamartin:madrid-nuevos-ministerios:madrid-chamartin",
+      "pasos": 11
+    },
+    {
+      "fecha": "2026-12-23",
+      "tramo": "enlace-atocha-chamartin:madrid-puerta-de-atocha:madrid-recoletos",
+      "pasos": 11
+    },
+    {
+      "fecha": "2026-12-23",
+      "tramo": "enlace-atocha-chamartin:madrid-recoletos:madrid-nuevos-ministerios",
+      "pasos": 11
+    },
+    {
+      "fecha": "2026-12-23",
+      "tramo": "enlace-atocha-chamartin:madrid-nuevos-ministerios:madrid-chamartin",
+      "pasos": 11
+    },
+    {
+      "fecha": "2026-12-24",
+      "tramo": "enlace-atocha-chamartin:madrid-puerta-de-atocha:madrid-recoletos",
+      "pasos": 10
+    },
+    {
+      "fecha": "2026-12-24",
+      "tramo": "enlace-atocha-chamartin:madrid-recoletos:madrid-nuevos-ministerios",
+      "pasos": 10
+    },
+    {
+      "fecha": "2026-12-24",
+      "tramo": "enlace-atocha-chamartin:madrid-nuevos-ministerios:madrid-chamartin",
+      "pasos": 10
+    },
+    {
+      "fecha": "2026-12-25",
+      "tramo": "enlace-atocha-chamartin:madrid-puerta-de-atocha:madrid-recoletos",
+      "pasos": 13
+    },
+    {
+      "fecha": "2026-12-25",
+      "tramo": "enlace-atocha-chamartin:madrid-recoletos:madrid-nuevos-ministerios",
+      "pasos": 13
+    },
+    {
+      "fecha": "2026-12-25",
+      "tramo": "enlace-atocha-chamartin:madrid-nuevos-ministerios:madrid-chamartin",
+      "pasos": 13
+    },
+    {
+      "fecha": "2026-12-26",
+      "tramo": "enlace-atocha-chamartin:madrid-puerta-de-atocha:madrid-recoletos",
+      "pasos": 12
+    },
+    {
+      "fecha": "2026-12-26",
+      "tramo": "enlace-atocha-chamartin:madrid-recoletos:madrid-nuevos-ministerios",
+      "pasos": 12
+    },
+    {
+      "fecha": "2026-12-26",
+      "tramo": "enlace-atocha-chamartin:madrid-nuevos-ministerios:madrid-chamartin",
+      "pasos": 12
+    },
+    {
+      "fecha": "2026-12-27",
+      "tramo": "enlace-atocha-chamartin:madrid-puerta-de-atocha:madrid-recoletos",
+      "pasos": 12
+    },
+    {
+      "fecha": "2026-12-27",
+      "tramo": "enlace-atocha-chamartin:madrid-recoletos:madrid-nuevos-ministerios",
+      "pasos": 12
+    },
+    {
+      "fecha": "2026-12-27",
+      "tramo": "enlace-atocha-chamartin:madrid-nuevos-ministerios:madrid-chamartin",
+      "pasos": 12
+    },
+    {
+      "fecha": "2026-12-28",
+      "tramo": "enlace-atocha-chamartin:madrid-puerta-de-atocha:madrid-recoletos",
+      "pasos": 11
+    },
+    {
+      "fecha": "2026-12-28",
+      "tramo": "enlace-atocha-chamartin:madrid-recoletos:madrid-nuevos-ministerios",
+      "pasos": 11
+    },
+    {
+      "fecha": "2026-12-28",
+      "tramo": "enlace-atocha-chamartin:madrid-nuevos-ministerios:madrid-chamartin",
+      "pasos": 11
+    },
+    {
+      "fecha": "2026-12-29",
+      "tramo": "enlace-atocha-chamartin:madrid-puerta-de-atocha:madrid-recoletos",
+      "pasos": 11
+    },
+    {
+      "fecha": "2026-12-29",
+      "tramo": "enlace-atocha-chamartin:madrid-recoletos:madrid-nuevos-ministerios",
+      "pasos": 11
+    },
+    {
+      "fecha": "2026-12-29",
+      "tramo": "enlace-atocha-chamartin:madrid-nuevos-ministerios:madrid-chamartin",
+      "pasos": 11
+    },
+    {
+      "fecha": "2026-12-30",
+      "tramo": "enlace-atocha-chamartin:madrid-puerta-de-atocha:madrid-recoletos",
+      "pasos": 11
+    },
+    {
+      "fecha": "2026-12-30",
+      "tramo": "enlace-atocha-chamartin:madrid-recoletos:madrid-nuevos-ministerios",
+      "pasos": 11
+    },
+    {
+      "fecha": "2026-12-30",
+      "tramo": "enlace-atocha-chamartin:madrid-nuevos-ministerios:madrid-chamartin",
+      "pasos": 11
+    },
+    {
+      "fecha": "2026-12-31",
+      "tramo": "enlace-atocha-chamartin:madrid-puerta-de-atocha:madrid-recoletos",
+      "pasos": 10
+    },
+    {
+      "fecha": "2026-12-31",
+      "tramo": "enlace-atocha-chamartin:madrid-recoletos:madrid-nuevos-ministerios",
+      "pasos": 10
+    },
+    {
+      "fecha": "2026-12-31",
+      "tramo": "enlace-atocha-chamartin:madrid-nuevos-ministerios:madrid-chamartin",
+      "pasos": 10
+    },
+    {
+      "fecha": "2027-01-01",
+      "tramo": "enlace-atocha-chamartin:madrid-puerta-de-atocha:madrid-recoletos",
+      "pasos": 13
+    },
+    {
+      "fecha": "2027-01-01",
+      "tramo": "enlace-atocha-chamartin:madrid-recoletos:madrid-nuevos-ministerios",
+      "pasos": 13
+    },
+    {
+      "fecha": "2027-01-01",
+      "tramo": "enlace-atocha-chamartin:madrid-nuevos-ministerios:madrid-chamartin",
+      "pasos": 13
+    },
+    {
+      "fecha": "2027-01-02",
+      "tramo": "enlace-atocha-chamartin:madrid-puerta-de-atocha:madrid-recoletos",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-02",
+      "tramo": "enlace-atocha-chamartin:madrid-recoletos:madrid-nuevos-ministerios",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-02",
+      "tramo": "enlace-atocha-chamartin:madrid-nuevos-ministerios:madrid-chamartin",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-03",
+      "tramo": "enlace-atocha-chamartin:madrid-puerta-de-atocha:madrid-recoletos",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-03",
+      "tramo": "enlace-atocha-chamartin:madrid-recoletos:madrid-nuevos-ministerios",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-03",
+      "tramo": "enlace-atocha-chamartin:madrid-nuevos-ministerios:madrid-chamartin",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-04",
+      "tramo": "enlace-atocha-chamartin:madrid-puerta-de-atocha:madrid-recoletos",
+      "pasos": 11
+    },
+    {
+      "fecha": "2027-01-04",
+      "tramo": "enlace-atocha-chamartin:madrid-recoletos:madrid-nuevos-ministerios",
+      "pasos": 11
+    },
+    {
+      "fecha": "2027-01-04",
+      "tramo": "enlace-atocha-chamartin:madrid-nuevos-ministerios:madrid-chamartin",
+      "pasos": 11
+    },
+    {
+      "fecha": "2027-01-05",
+      "tramo": "enlace-atocha-chamartin:madrid-puerta-de-atocha:madrid-recoletos",
+      "pasos": 11
+    },
+    {
+      "fecha": "2027-01-05",
+      "tramo": "enlace-atocha-chamartin:madrid-recoletos:madrid-nuevos-ministerios",
+      "pasos": 11
+    },
+    {
+      "fecha": "2027-01-05",
+      "tramo": "enlace-atocha-chamartin:madrid-nuevos-ministerios:madrid-chamartin",
+      "pasos": 11
+    },
+    {
+      "fecha": "2027-01-06",
+      "tramo": "enlace-atocha-chamartin:madrid-puerta-de-atocha:madrid-recoletos",
+      "pasos": 11
+    },
+    {
+      "fecha": "2027-01-06",
+      "tramo": "enlace-atocha-chamartin:madrid-recoletos:madrid-nuevos-ministerios",
+      "pasos": 11
+    },
+    {
+      "fecha": "2027-01-06",
+      "tramo": "enlace-atocha-chamartin:madrid-nuevos-ministerios:madrid-chamartin",
+      "pasos": 11
+    },
+    {
+      "fecha": "2027-01-07",
+      "tramo": "enlace-atocha-chamartin:madrid-puerta-de-atocha:madrid-recoletos",
+      "pasos": 11
+    },
+    {
+      "fecha": "2027-01-07",
+      "tramo": "enlace-atocha-chamartin:madrid-recoletos:madrid-nuevos-ministerios",
+      "pasos": 11
+    },
+    {
+      "fecha": "2027-01-07",
+      "tramo": "enlace-atocha-chamartin:madrid-nuevos-ministerios:madrid-chamartin",
+      "pasos": 11
+    },
+    {
+      "fecha": "2027-01-08",
+      "tramo": "enlace-atocha-chamartin:madrid-puerta-de-atocha:madrid-recoletos",
+      "pasos": 13
+    },
+    {
+      "fecha": "2027-01-08",
+      "tramo": "enlace-atocha-chamartin:madrid-recoletos:madrid-nuevos-ministerios",
+      "pasos": 13
+    },
+    {
+      "fecha": "2027-01-08",
+      "tramo": "enlace-atocha-chamartin:madrid-nuevos-ministerios:madrid-chamartin",
+      "pasos": 13
+    },
+    {
+      "fecha": "2027-01-09",
+      "tramo": "enlace-atocha-chamartin:madrid-puerta-de-atocha:madrid-recoletos",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-09",
+      "tramo": "enlace-atocha-chamartin:madrid-recoletos:madrid-nuevos-ministerios",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-09",
+      "tramo": "enlace-atocha-chamartin:madrid-nuevos-ministerios:madrid-chamartin",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-10",
+      "tramo": "enlace-atocha-chamartin:madrid-puerta-de-atocha:madrid-recoletos",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-10",
+      "tramo": "enlace-atocha-chamartin:madrid-recoletos:madrid-nuevos-ministerios",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-10",
+      "tramo": "enlace-atocha-chamartin:madrid-nuevos-ministerios:madrid-chamartin",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-11",
+      "tramo": "enlace-atocha-chamartin:madrid-puerta-de-atocha:madrid-recoletos",
+      "pasos": 11
+    },
+    {
+      "fecha": "2027-01-11",
+      "tramo": "enlace-atocha-chamartin:madrid-recoletos:madrid-nuevos-ministerios",
+      "pasos": 11
+    },
+    {
+      "fecha": "2027-01-11",
+      "tramo": "enlace-atocha-chamartin:madrid-nuevos-ministerios:madrid-chamartin",
+      "pasos": 11
+    },
+    {
+      "fecha": "2027-01-12",
+      "tramo": "enlace-atocha-chamartin:madrid-puerta-de-atocha:madrid-recoletos",
+      "pasos": 11
+    },
+    {
+      "fecha": "2027-01-12",
+      "tramo": "enlace-atocha-chamartin:madrid-recoletos:madrid-nuevos-ministerios",
+      "pasos": 11
+    },
+    {
+      "fecha": "2027-01-12",
+      "tramo": "enlace-atocha-chamartin:madrid-nuevos-ministerios:madrid-chamartin",
+      "pasos": 11
+    },
+    {
+      "fecha": "2027-01-13",
+      "tramo": "enlace-atocha-chamartin:madrid-puerta-de-atocha:madrid-recoletos",
+      "pasos": 11
+    },
+    {
+      "fecha": "2027-01-13",
+      "tramo": "enlace-atocha-chamartin:madrid-recoletos:madrid-nuevos-ministerios",
+      "pasos": 11
+    },
+    {
+      "fecha": "2027-01-13",
+      "tramo": "enlace-atocha-chamartin:madrid-nuevos-ministerios:madrid-chamartin",
+      "pasos": 11
+    },
+    {
+      "fecha": "2027-01-14",
+      "tramo": "enlace-atocha-chamartin:madrid-puerta-de-atocha:madrid-recoletos",
+      "pasos": 11
+    },
+    {
+      "fecha": "2027-01-14",
+      "tramo": "enlace-atocha-chamartin:madrid-recoletos:madrid-nuevos-ministerios",
+      "pasos": 11
+    },
+    {
+      "fecha": "2027-01-14",
+      "tramo": "enlace-atocha-chamartin:madrid-nuevos-ministerios:madrid-chamartin",
+      "pasos": 11
+    },
+    {
+      "fecha": "2027-01-15",
+      "tramo": "enlace-atocha-chamartin:madrid-puerta-de-atocha:madrid-recoletos",
+      "pasos": 13
+    },
+    {
+      "fecha": "2027-01-15",
+      "tramo": "enlace-atocha-chamartin:madrid-recoletos:madrid-nuevos-ministerios",
+      "pasos": 13
+    },
+    {
+      "fecha": "2027-01-15",
+      "tramo": "enlace-atocha-chamartin:madrid-nuevos-ministerios:madrid-chamartin",
+      "pasos": 13
+    },
+    {
+      "fecha": "2027-01-16",
+      "tramo": "enlace-atocha-chamartin:madrid-puerta-de-atocha:madrid-recoletos",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-16",
+      "tramo": "enlace-atocha-chamartin:madrid-recoletos:madrid-nuevos-ministerios",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-16",
+      "tramo": "enlace-atocha-chamartin:madrid-nuevos-ministerios:madrid-chamartin",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-17",
+      "tramo": "enlace-atocha-chamartin:madrid-puerta-de-atocha:madrid-recoletos",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-17",
+      "tramo": "enlace-atocha-chamartin:madrid-recoletos:madrid-nuevos-ministerios",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-17",
+      "tramo": "enlace-atocha-chamartin:madrid-nuevos-ministerios:madrid-chamartin",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-18",
+      "tramo": "enlace-atocha-chamartin:madrid-puerta-de-atocha:madrid-recoletos",
+      "pasos": 11
+    },
+    {
+      "fecha": "2027-01-18",
+      "tramo": "enlace-atocha-chamartin:madrid-recoletos:madrid-nuevos-ministerios",
+      "pasos": 11
+    },
+    {
+      "fecha": "2027-01-18",
+      "tramo": "enlace-atocha-chamartin:madrid-nuevos-ministerios:madrid-chamartin",
+      "pasos": 11
+    },
+    {
+      "fecha": "2027-01-19",
+      "tramo": "enlace-atocha-chamartin:madrid-puerta-de-atocha:madrid-recoletos",
+      "pasos": 11
+    },
+    {
+      "fecha": "2027-01-19",
+      "tramo": "enlace-atocha-chamartin:madrid-recoletos:madrid-nuevos-ministerios",
+      "pasos": 11
+    },
+    {
+      "fecha": "2027-01-19",
+      "tramo": "enlace-atocha-chamartin:madrid-nuevos-ministerios:madrid-chamartin",
+      "pasos": 11
+    },
+    {
+      "fecha": "2027-01-20",
+      "tramo": "enlace-atocha-chamartin:madrid-puerta-de-atocha:madrid-recoletos",
+      "pasos": 11
+    },
+    {
+      "fecha": "2027-01-20",
+      "tramo": "enlace-atocha-chamartin:madrid-recoletos:madrid-nuevos-ministerios",
+      "pasos": 11
+    },
+    {
+      "fecha": "2027-01-20",
+      "tramo": "enlace-atocha-chamartin:madrid-nuevos-ministerios:madrid-chamartin",
+      "pasos": 11
+    },
+    {
+      "fecha": "2027-01-21",
+      "tramo": "enlace-atocha-chamartin:madrid-puerta-de-atocha:madrid-recoletos",
+      "pasos": 11
+    },
+    {
+      "fecha": "2027-01-21",
+      "tramo": "enlace-atocha-chamartin:madrid-recoletos:madrid-nuevos-ministerios",
+      "pasos": 11
+    },
+    {
+      "fecha": "2027-01-21",
+      "tramo": "enlace-atocha-chamartin:madrid-nuevos-ministerios:madrid-chamartin",
+      "pasos": 11
+    },
+    {
+      "fecha": "2027-01-22",
+      "tramo": "enlace-atocha-chamartin:madrid-puerta-de-atocha:madrid-recoletos",
+      "pasos": 13
+    },
+    {
+      "fecha": "2027-01-22",
+      "tramo": "enlace-atocha-chamartin:madrid-recoletos:madrid-nuevos-ministerios",
+      "pasos": 13
+    },
+    {
+      "fecha": "2027-01-22",
+      "tramo": "enlace-atocha-chamartin:madrid-nuevos-ministerios:madrid-chamartin",
+      "pasos": 13
+    },
+    {
+      "fecha": "2027-01-23",
+      "tramo": "enlace-atocha-chamartin:madrid-puerta-de-atocha:madrid-recoletos",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-23",
+      "tramo": "enlace-atocha-chamartin:madrid-recoletos:madrid-nuevos-ministerios",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-23",
+      "tramo": "enlace-atocha-chamartin:madrid-nuevos-ministerios:madrid-chamartin",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-24",
+      "tramo": "enlace-atocha-chamartin:madrid-puerta-de-atocha:madrid-recoletos",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-24",
+      "tramo": "enlace-atocha-chamartin:madrid-recoletos:madrid-nuevos-ministerios",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-24",
+      "tramo": "enlace-atocha-chamartin:madrid-nuevos-ministerios:madrid-chamartin",
+      "pasos": 12
+    },
+    {
+      "fecha": "2026-12-19",
+      "tramo": "enlace-pasillo-verde:madrid-principe-pio:paso-piramides",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-19",
+      "tramo": "enlace-pasillo-verde:paso-piramides:bif-santa-catalina-pasillo-verde",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-19",
+      "tramo": "enlace-pasillo-verde:bif-santa-catalina-pasillo-verde:madrid-puerta-de-atocha",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-20",
+      "tramo": "enlace-pasillo-verde:madrid-principe-pio:paso-piramides",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-20",
+      "tramo": "enlace-pasillo-verde:paso-piramides:bif-santa-catalina-pasillo-verde",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-20",
+      "tramo": "enlace-pasillo-verde:bif-santa-catalina-pasillo-verde:madrid-puerta-de-atocha",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-21",
+      "tramo": "enlace-pasillo-verde:madrid-principe-pio:paso-piramides",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-21",
+      "tramo": "enlace-pasillo-verde:paso-piramides:bif-santa-catalina-pasillo-verde",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-21",
+      "tramo": "enlace-pasillo-verde:bif-santa-catalina-pasillo-verde:madrid-puerta-de-atocha",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-22",
+      "tramo": "enlace-pasillo-verde:madrid-principe-pio:paso-piramides",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-22",
+      "tramo": "enlace-pasillo-verde:paso-piramides:bif-santa-catalina-pasillo-verde",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-22",
+      "tramo": "enlace-pasillo-verde:bif-santa-catalina-pasillo-verde:madrid-puerta-de-atocha",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-23",
+      "tramo": "enlace-pasillo-verde:madrid-principe-pio:paso-piramides",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-23",
+      "tramo": "enlace-pasillo-verde:paso-piramides:bif-santa-catalina-pasillo-verde",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-23",
+      "tramo": "enlace-pasillo-verde:bif-santa-catalina-pasillo-verde:madrid-puerta-de-atocha",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-24",
+      "tramo": "enlace-pasillo-verde:madrid-principe-pio:paso-piramides",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-24",
+      "tramo": "enlace-pasillo-verde:paso-piramides:bif-santa-catalina-pasillo-verde",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-24",
+      "tramo": "enlace-pasillo-verde:bif-santa-catalina-pasillo-verde:madrid-puerta-de-atocha",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-25",
+      "tramo": "enlace-pasillo-verde:madrid-principe-pio:paso-piramides",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-25",
+      "tramo": "enlace-pasillo-verde:paso-piramides:bif-santa-catalina-pasillo-verde",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-25",
+      "tramo": "enlace-pasillo-verde:bif-santa-catalina-pasillo-verde:madrid-puerta-de-atocha",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-26",
+      "tramo": "enlace-pasillo-verde:madrid-principe-pio:paso-piramides",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-26",
+      "tramo": "enlace-pasillo-verde:paso-piramides:bif-santa-catalina-pasillo-verde",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-26",
+      "tramo": "enlace-pasillo-verde:bif-santa-catalina-pasillo-verde:madrid-puerta-de-atocha",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-27",
+      "tramo": "enlace-pasillo-verde:madrid-principe-pio:paso-piramides",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-27",
+      "tramo": "enlace-pasillo-verde:paso-piramides:bif-santa-catalina-pasillo-verde",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-27",
+      "tramo": "enlace-pasillo-verde:bif-santa-catalina-pasillo-verde:madrid-puerta-de-atocha",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-28",
+      "tramo": "enlace-pasillo-verde:madrid-principe-pio:paso-piramides",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-28",
+      "tramo": "enlace-pasillo-verde:paso-piramides:bif-santa-catalina-pasillo-verde",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-28",
+      "tramo": "enlace-pasillo-verde:bif-santa-catalina-pasillo-verde:madrid-puerta-de-atocha",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-29",
+      "tramo": "enlace-pasillo-verde:madrid-principe-pio:paso-piramides",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-29",
+      "tramo": "enlace-pasillo-verde:paso-piramides:bif-santa-catalina-pasillo-verde",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-29",
+      "tramo": "enlace-pasillo-verde:bif-santa-catalina-pasillo-verde:madrid-puerta-de-atocha",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-30",
+      "tramo": "enlace-pasillo-verde:madrid-principe-pio:paso-piramides",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-30",
+      "tramo": "enlace-pasillo-verde:paso-piramides:bif-santa-catalina-pasillo-verde",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-30",
+      "tramo": "enlace-pasillo-verde:bif-santa-catalina-pasillo-verde:madrid-puerta-de-atocha",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-31",
+      "tramo": "enlace-pasillo-verde:madrid-principe-pio:paso-piramides",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-31",
+      "tramo": "enlace-pasillo-verde:paso-piramides:bif-santa-catalina-pasillo-verde",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-31",
+      "tramo": "enlace-pasillo-verde:bif-santa-catalina-pasillo-verde:madrid-puerta-de-atocha",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-01",
+      "tramo": "enlace-pasillo-verde:madrid-principe-pio:paso-piramides",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-01",
+      "tramo": "enlace-pasillo-verde:paso-piramides:bif-santa-catalina-pasillo-verde",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-01",
+      "tramo": "enlace-pasillo-verde:bif-santa-catalina-pasillo-verde:madrid-puerta-de-atocha",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-02",
+      "tramo": "enlace-pasillo-verde:madrid-principe-pio:paso-piramides",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-02",
+      "tramo": "enlace-pasillo-verde:paso-piramides:bif-santa-catalina-pasillo-verde",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-02",
+      "tramo": "enlace-pasillo-verde:bif-santa-catalina-pasillo-verde:madrid-puerta-de-atocha",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-03",
+      "tramo": "enlace-pasillo-verde:madrid-principe-pio:paso-piramides",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-03",
+      "tramo": "enlace-pasillo-verde:paso-piramides:bif-santa-catalina-pasillo-verde",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-03",
+      "tramo": "enlace-pasillo-verde:bif-santa-catalina-pasillo-verde:madrid-puerta-de-atocha",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-04",
+      "tramo": "enlace-pasillo-verde:madrid-principe-pio:paso-piramides",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-04",
+      "tramo": "enlace-pasillo-verde:paso-piramides:bif-santa-catalina-pasillo-verde",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-04",
+      "tramo": "enlace-pasillo-verde:bif-santa-catalina-pasillo-verde:madrid-puerta-de-atocha",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-05",
+      "tramo": "enlace-pasillo-verde:madrid-principe-pio:paso-piramides",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-05",
+      "tramo": "enlace-pasillo-verde:paso-piramides:bif-santa-catalina-pasillo-verde",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-05",
+      "tramo": "enlace-pasillo-verde:bif-santa-catalina-pasillo-verde:madrid-puerta-de-atocha",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-06",
+      "tramo": "enlace-pasillo-verde:madrid-principe-pio:paso-piramides",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-06",
+      "tramo": "enlace-pasillo-verde:paso-piramides:bif-santa-catalina-pasillo-verde",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-06",
+      "tramo": "enlace-pasillo-verde:bif-santa-catalina-pasillo-verde:madrid-puerta-de-atocha",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-07",
+      "tramo": "enlace-pasillo-verde:madrid-principe-pio:paso-piramides",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-07",
+      "tramo": "enlace-pasillo-verde:paso-piramides:bif-santa-catalina-pasillo-verde",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-07",
+      "tramo": "enlace-pasillo-verde:bif-santa-catalina-pasillo-verde:madrid-puerta-de-atocha",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-08",
+      "tramo": "enlace-pasillo-verde:madrid-principe-pio:paso-piramides",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-08",
+      "tramo": "enlace-pasillo-verde:paso-piramides:bif-santa-catalina-pasillo-verde",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-08",
+      "tramo": "enlace-pasillo-verde:bif-santa-catalina-pasillo-verde:madrid-puerta-de-atocha",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-09",
+      "tramo": "enlace-pasillo-verde:madrid-principe-pio:paso-piramides",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-09",
+      "tramo": "enlace-pasillo-verde:paso-piramides:bif-santa-catalina-pasillo-verde",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-09",
+      "tramo": "enlace-pasillo-verde:bif-santa-catalina-pasillo-verde:madrid-puerta-de-atocha",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-10",
+      "tramo": "enlace-pasillo-verde:madrid-principe-pio:paso-piramides",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-10",
+      "tramo": "enlace-pasillo-verde:paso-piramides:bif-santa-catalina-pasillo-verde",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-10",
+      "tramo": "enlace-pasillo-verde:bif-santa-catalina-pasillo-verde:madrid-puerta-de-atocha",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-11",
+      "tramo": "enlace-pasillo-verde:madrid-principe-pio:paso-piramides",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-11",
+      "tramo": "enlace-pasillo-verde:paso-piramides:bif-santa-catalina-pasillo-verde",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-11",
+      "tramo": "enlace-pasillo-verde:bif-santa-catalina-pasillo-verde:madrid-puerta-de-atocha",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-12",
+      "tramo": "enlace-pasillo-verde:madrid-principe-pio:paso-piramides",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-12",
+      "tramo": "enlace-pasillo-verde:paso-piramides:bif-santa-catalina-pasillo-verde",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-12",
+      "tramo": "enlace-pasillo-verde:bif-santa-catalina-pasillo-verde:madrid-puerta-de-atocha",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-13",
+      "tramo": "enlace-pasillo-verde:madrid-principe-pio:paso-piramides",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-13",
+      "tramo": "enlace-pasillo-verde:paso-piramides:bif-santa-catalina-pasillo-verde",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-13",
+      "tramo": "enlace-pasillo-verde:bif-santa-catalina-pasillo-verde:madrid-puerta-de-atocha",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-14",
+      "tramo": "enlace-pasillo-verde:madrid-principe-pio:paso-piramides",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-14",
+      "tramo": "enlace-pasillo-verde:paso-piramides:bif-santa-catalina-pasillo-verde",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-14",
+      "tramo": "enlace-pasillo-verde:bif-santa-catalina-pasillo-verde:madrid-puerta-de-atocha",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-15",
+      "tramo": "enlace-pasillo-verde:madrid-principe-pio:paso-piramides",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-15",
+      "tramo": "enlace-pasillo-verde:paso-piramides:bif-santa-catalina-pasillo-verde",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-15",
+      "tramo": "enlace-pasillo-verde:bif-santa-catalina-pasillo-verde:madrid-puerta-de-atocha",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-16",
+      "tramo": "enlace-pasillo-verde:madrid-principe-pio:paso-piramides",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-16",
+      "tramo": "enlace-pasillo-verde:paso-piramides:bif-santa-catalina-pasillo-verde",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-16",
+      "tramo": "enlace-pasillo-verde:bif-santa-catalina-pasillo-verde:madrid-puerta-de-atocha",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-17",
+      "tramo": "enlace-pasillo-verde:madrid-principe-pio:paso-piramides",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-17",
+      "tramo": "enlace-pasillo-verde:paso-piramides:bif-santa-catalina-pasillo-verde",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-17",
+      "tramo": "enlace-pasillo-verde:bif-santa-catalina-pasillo-verde:madrid-puerta-de-atocha",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-18",
+      "tramo": "enlace-pasillo-verde:madrid-principe-pio:paso-piramides",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-18",
+      "tramo": "enlace-pasillo-verde:paso-piramides:bif-santa-catalina-pasillo-verde",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-18",
+      "tramo": "enlace-pasillo-verde:bif-santa-catalina-pasillo-verde:madrid-puerta-de-atocha",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-19",
+      "tramo": "enlace-pasillo-verde:madrid-principe-pio:paso-piramides",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-19",
+      "tramo": "enlace-pasillo-verde:paso-piramides:bif-santa-catalina-pasillo-verde",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-19",
+      "tramo": "enlace-pasillo-verde:bif-santa-catalina-pasillo-verde:madrid-puerta-de-atocha",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-20",
+      "tramo": "enlace-pasillo-verde:madrid-principe-pio:paso-piramides",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-20",
+      "tramo": "enlace-pasillo-verde:paso-piramides:bif-santa-catalina-pasillo-verde",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-20",
+      "tramo": "enlace-pasillo-verde:bif-santa-catalina-pasillo-verde:madrid-puerta-de-atocha",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-21",
+      "tramo": "enlace-pasillo-verde:madrid-principe-pio:paso-piramides",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-21",
+      "tramo": "enlace-pasillo-verde:paso-piramides:bif-santa-catalina-pasillo-verde",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-21",
+      "tramo": "enlace-pasillo-verde:bif-santa-catalina-pasillo-verde:madrid-puerta-de-atocha",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-22",
+      "tramo": "enlace-pasillo-verde:madrid-principe-pio:paso-piramides",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-22",
+      "tramo": "enlace-pasillo-verde:paso-piramides:bif-santa-catalina-pasillo-verde",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-22",
+      "tramo": "enlace-pasillo-verde:bif-santa-catalina-pasillo-verde:madrid-puerta-de-atocha",
+      "pasos": 2
+    },
+    {
+      "fecha": "2027-01-23",
+      "tramo": "enlace-pasillo-verde:madrid-principe-pio:paso-piramides",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-23",
+      "tramo": "enlace-pasillo-verde:paso-piramides:bif-santa-catalina-pasillo-verde",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-23",
+      "tramo": "enlace-pasillo-verde:bif-santa-catalina-pasillo-verde:madrid-puerta-de-atocha",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-24",
+      "tramo": "enlace-pasillo-verde:madrid-principe-pio:paso-piramides",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-24",
+      "tramo": "enlace-pasillo-verde:paso-piramides:bif-santa-catalina-pasillo-verde",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-24",
+      "tramo": "enlace-pasillo-verde:bif-santa-catalina-pasillo-verde:madrid-puerta-de-atocha",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-19",
+      "tramo": "madrid-guadalajara:madrid-chamartin:hortaleza",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-19",
+      "tramo": "madrid-guadalajara:hortaleza:odonnell",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-19",
+      "tramo": "madrid-guadalajara:odonnell:san-fernando-de-henares",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-19",
+      "tramo": "madrid-guadalajara:san-fernando-de-henares:torrejon-de-ardoz",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-19",
+      "tramo": "madrid-guadalajara:torrejon-de-ardoz:alcala-de-henares",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-19",
+      "tramo": "madrid-guadalajara:alcala-de-henares:guadalajara",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-20",
+      "tramo": "madrid-guadalajara:madrid-chamartin:hortaleza",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-20",
+      "tramo": "madrid-guadalajara:hortaleza:odonnell",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-20",
+      "tramo": "madrid-guadalajara:odonnell:san-fernando-de-henares",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-20",
+      "tramo": "madrid-guadalajara:san-fernando-de-henares:torrejon-de-ardoz",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-20",
+      "tramo": "madrid-guadalajara:torrejon-de-ardoz:alcala-de-henares",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-20",
+      "tramo": "madrid-guadalajara:alcala-de-henares:guadalajara",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-21",
+      "tramo": "madrid-guadalajara:madrid-chamartin:hortaleza",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-21",
+      "tramo": "madrid-guadalajara:hortaleza:odonnell",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-21",
+      "tramo": "madrid-guadalajara:odonnell:san-fernando-de-henares",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-21",
+      "tramo": "madrid-guadalajara:san-fernando-de-henares:torrejon-de-ardoz",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-21",
+      "tramo": "madrid-guadalajara:torrejon-de-ardoz:alcala-de-henares",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-21",
+      "tramo": "madrid-guadalajara:alcala-de-henares:guadalajara",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-22",
+      "tramo": "madrid-guadalajara:madrid-chamartin:hortaleza",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-22",
+      "tramo": "madrid-guadalajara:hortaleza:odonnell",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-22",
+      "tramo": "madrid-guadalajara:odonnell:san-fernando-de-henares",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-22",
+      "tramo": "madrid-guadalajara:san-fernando-de-henares:torrejon-de-ardoz",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-22",
+      "tramo": "madrid-guadalajara:torrejon-de-ardoz:alcala-de-henares",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-22",
+      "tramo": "madrid-guadalajara:alcala-de-henares:guadalajara",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-23",
+      "tramo": "madrid-guadalajara:madrid-chamartin:hortaleza",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-23",
+      "tramo": "madrid-guadalajara:hortaleza:odonnell",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-23",
+      "tramo": "madrid-guadalajara:odonnell:san-fernando-de-henares",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-23",
+      "tramo": "madrid-guadalajara:san-fernando-de-henares:torrejon-de-ardoz",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-23",
+      "tramo": "madrid-guadalajara:torrejon-de-ardoz:alcala-de-henares",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-23",
+      "tramo": "madrid-guadalajara:alcala-de-henares:guadalajara",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-24",
+      "tramo": "madrid-guadalajara:madrid-chamartin:hortaleza",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-24",
+      "tramo": "madrid-guadalajara:hortaleza:odonnell",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-24",
+      "tramo": "madrid-guadalajara:odonnell:san-fernando-de-henares",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-24",
+      "tramo": "madrid-guadalajara:san-fernando-de-henares:torrejon-de-ardoz",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-24",
+      "tramo": "madrid-guadalajara:torrejon-de-ardoz:alcala-de-henares",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-24",
+      "tramo": "madrid-guadalajara:alcala-de-henares:guadalajara",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-25",
+      "tramo": "madrid-guadalajara:madrid-chamartin:hortaleza",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-25",
+      "tramo": "madrid-guadalajara:hortaleza:odonnell",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-25",
+      "tramo": "madrid-guadalajara:odonnell:san-fernando-de-henares",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-25",
+      "tramo": "madrid-guadalajara:san-fernando-de-henares:torrejon-de-ardoz",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-25",
+      "tramo": "madrid-guadalajara:torrejon-de-ardoz:alcala-de-henares",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-25",
+      "tramo": "madrid-guadalajara:alcala-de-henares:guadalajara",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-26",
+      "tramo": "madrid-guadalajara:madrid-chamartin:hortaleza",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-26",
+      "tramo": "madrid-guadalajara:hortaleza:odonnell",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-26",
+      "tramo": "madrid-guadalajara:odonnell:san-fernando-de-henares",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-26",
+      "tramo": "madrid-guadalajara:san-fernando-de-henares:torrejon-de-ardoz",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-26",
+      "tramo": "madrid-guadalajara:torrejon-de-ardoz:alcala-de-henares",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-26",
+      "tramo": "madrid-guadalajara:alcala-de-henares:guadalajara",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-27",
+      "tramo": "madrid-guadalajara:madrid-chamartin:hortaleza",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-27",
+      "tramo": "madrid-guadalajara:hortaleza:odonnell",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-27",
+      "tramo": "madrid-guadalajara:odonnell:san-fernando-de-henares",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-27",
+      "tramo": "madrid-guadalajara:san-fernando-de-henares:torrejon-de-ardoz",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-27",
+      "tramo": "madrid-guadalajara:torrejon-de-ardoz:alcala-de-henares",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-27",
+      "tramo": "madrid-guadalajara:alcala-de-henares:guadalajara",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-28",
+      "tramo": "madrid-guadalajara:madrid-chamartin:hortaleza",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-28",
+      "tramo": "madrid-guadalajara:hortaleza:odonnell",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-28",
+      "tramo": "madrid-guadalajara:odonnell:san-fernando-de-henares",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-28",
+      "tramo": "madrid-guadalajara:san-fernando-de-henares:torrejon-de-ardoz",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-28",
+      "tramo": "madrid-guadalajara:torrejon-de-ardoz:alcala-de-henares",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-28",
+      "tramo": "madrid-guadalajara:alcala-de-henares:guadalajara",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-29",
+      "tramo": "madrid-guadalajara:madrid-chamartin:hortaleza",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-29",
+      "tramo": "madrid-guadalajara:hortaleza:odonnell",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-29",
+      "tramo": "madrid-guadalajara:odonnell:san-fernando-de-henares",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-29",
+      "tramo": "madrid-guadalajara:san-fernando-de-henares:torrejon-de-ardoz",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-29",
+      "tramo": "madrid-guadalajara:torrejon-de-ardoz:alcala-de-henares",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-29",
+      "tramo": "madrid-guadalajara:alcala-de-henares:guadalajara",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-30",
+      "tramo": "madrid-guadalajara:madrid-chamartin:hortaleza",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-30",
+      "tramo": "madrid-guadalajara:hortaleza:odonnell",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-30",
+      "tramo": "madrid-guadalajara:odonnell:san-fernando-de-henares",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-30",
+      "tramo": "madrid-guadalajara:san-fernando-de-henares:torrejon-de-ardoz",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-30",
+      "tramo": "madrid-guadalajara:torrejon-de-ardoz:alcala-de-henares",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-30",
+      "tramo": "madrid-guadalajara:alcala-de-henares:guadalajara",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-31",
+      "tramo": "madrid-guadalajara:madrid-chamartin:hortaleza",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-31",
+      "tramo": "madrid-guadalajara:hortaleza:odonnell",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-31",
+      "tramo": "madrid-guadalajara:odonnell:san-fernando-de-henares",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-31",
+      "tramo": "madrid-guadalajara:san-fernando-de-henares:torrejon-de-ardoz",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-31",
+      "tramo": "madrid-guadalajara:torrejon-de-ardoz:alcala-de-henares",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-31",
+      "tramo": "madrid-guadalajara:alcala-de-henares:guadalajara",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-01",
+      "tramo": "madrid-guadalajara:madrid-chamartin:hortaleza",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-01",
+      "tramo": "madrid-guadalajara:hortaleza:odonnell",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-01",
+      "tramo": "madrid-guadalajara:odonnell:san-fernando-de-henares",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-01",
+      "tramo": "madrid-guadalajara:san-fernando-de-henares:torrejon-de-ardoz",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-01",
+      "tramo": "madrid-guadalajara:torrejon-de-ardoz:alcala-de-henares",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-01",
+      "tramo": "madrid-guadalajara:alcala-de-henares:guadalajara",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-02",
+      "tramo": "madrid-guadalajara:madrid-chamartin:hortaleza",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-02",
+      "tramo": "madrid-guadalajara:hortaleza:odonnell",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-02",
+      "tramo": "madrid-guadalajara:odonnell:san-fernando-de-henares",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-02",
+      "tramo": "madrid-guadalajara:san-fernando-de-henares:torrejon-de-ardoz",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-02",
+      "tramo": "madrid-guadalajara:torrejon-de-ardoz:alcala-de-henares",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-02",
+      "tramo": "madrid-guadalajara:alcala-de-henares:guadalajara",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-03",
+      "tramo": "madrid-guadalajara:madrid-chamartin:hortaleza",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-03",
+      "tramo": "madrid-guadalajara:hortaleza:odonnell",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-03",
+      "tramo": "madrid-guadalajara:odonnell:san-fernando-de-henares",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-03",
+      "tramo": "madrid-guadalajara:san-fernando-de-henares:torrejon-de-ardoz",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-03",
+      "tramo": "madrid-guadalajara:torrejon-de-ardoz:alcala-de-henares",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-03",
+      "tramo": "madrid-guadalajara:alcala-de-henares:guadalajara",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-04",
+      "tramo": "madrid-guadalajara:madrid-chamartin:hortaleza",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-04",
+      "tramo": "madrid-guadalajara:hortaleza:odonnell",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-04",
+      "tramo": "madrid-guadalajara:odonnell:san-fernando-de-henares",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-04",
+      "tramo": "madrid-guadalajara:san-fernando-de-henares:torrejon-de-ardoz",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-04",
+      "tramo": "madrid-guadalajara:torrejon-de-ardoz:alcala-de-henares",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-04",
+      "tramo": "madrid-guadalajara:alcala-de-henares:guadalajara",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-05",
+      "tramo": "madrid-guadalajara:madrid-chamartin:hortaleza",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-05",
+      "tramo": "madrid-guadalajara:hortaleza:odonnell",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-05",
+      "tramo": "madrid-guadalajara:odonnell:san-fernando-de-henares",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-05",
+      "tramo": "madrid-guadalajara:san-fernando-de-henares:torrejon-de-ardoz",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-05",
+      "tramo": "madrid-guadalajara:torrejon-de-ardoz:alcala-de-henares",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-05",
+      "tramo": "madrid-guadalajara:alcala-de-henares:guadalajara",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-06",
+      "tramo": "madrid-guadalajara:madrid-chamartin:hortaleza",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-06",
+      "tramo": "madrid-guadalajara:hortaleza:odonnell",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-06",
+      "tramo": "madrid-guadalajara:odonnell:san-fernando-de-henares",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-06",
+      "tramo": "madrid-guadalajara:san-fernando-de-henares:torrejon-de-ardoz",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-06",
+      "tramo": "madrid-guadalajara:torrejon-de-ardoz:alcala-de-henares",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-06",
+      "tramo": "madrid-guadalajara:alcala-de-henares:guadalajara",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-07",
+      "tramo": "madrid-guadalajara:madrid-chamartin:hortaleza",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-07",
+      "tramo": "madrid-guadalajara:hortaleza:odonnell",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-07",
+      "tramo": "madrid-guadalajara:odonnell:san-fernando-de-henares",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-07",
+      "tramo": "madrid-guadalajara:san-fernando-de-henares:torrejon-de-ardoz",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-07",
+      "tramo": "madrid-guadalajara:torrejon-de-ardoz:alcala-de-henares",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-07",
+      "tramo": "madrid-guadalajara:alcala-de-henares:guadalajara",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-08",
+      "tramo": "madrid-guadalajara:madrid-chamartin:hortaleza",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-08",
+      "tramo": "madrid-guadalajara:hortaleza:odonnell",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-08",
+      "tramo": "madrid-guadalajara:odonnell:san-fernando-de-henares",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-08",
+      "tramo": "madrid-guadalajara:san-fernando-de-henares:torrejon-de-ardoz",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-08",
+      "tramo": "madrid-guadalajara:torrejon-de-ardoz:alcala-de-henares",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-08",
+      "tramo": "madrid-guadalajara:alcala-de-henares:guadalajara",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-09",
+      "tramo": "madrid-guadalajara:madrid-chamartin:hortaleza",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-09",
+      "tramo": "madrid-guadalajara:hortaleza:odonnell",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-09",
+      "tramo": "madrid-guadalajara:odonnell:san-fernando-de-henares",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-09",
+      "tramo": "madrid-guadalajara:san-fernando-de-henares:torrejon-de-ardoz",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-09",
+      "tramo": "madrid-guadalajara:torrejon-de-ardoz:alcala-de-henares",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-09",
+      "tramo": "madrid-guadalajara:alcala-de-henares:guadalajara",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-10",
+      "tramo": "madrid-guadalajara:madrid-chamartin:hortaleza",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-10",
+      "tramo": "madrid-guadalajara:hortaleza:odonnell",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-10",
+      "tramo": "madrid-guadalajara:odonnell:san-fernando-de-henares",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-10",
+      "tramo": "madrid-guadalajara:san-fernando-de-henares:torrejon-de-ardoz",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-10",
+      "tramo": "madrid-guadalajara:torrejon-de-ardoz:alcala-de-henares",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-10",
+      "tramo": "madrid-guadalajara:alcala-de-henares:guadalajara",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-11",
+      "tramo": "madrid-guadalajara:madrid-chamartin:hortaleza",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-11",
+      "tramo": "madrid-guadalajara:hortaleza:odonnell",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-11",
+      "tramo": "madrid-guadalajara:odonnell:san-fernando-de-henares",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-11",
+      "tramo": "madrid-guadalajara:san-fernando-de-henares:torrejon-de-ardoz",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-11",
+      "tramo": "madrid-guadalajara:torrejon-de-ardoz:alcala-de-henares",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-11",
+      "tramo": "madrid-guadalajara:alcala-de-henares:guadalajara",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-12",
+      "tramo": "madrid-guadalajara:madrid-chamartin:hortaleza",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-12",
+      "tramo": "madrid-guadalajara:hortaleza:odonnell",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-12",
+      "tramo": "madrid-guadalajara:odonnell:san-fernando-de-henares",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-12",
+      "tramo": "madrid-guadalajara:san-fernando-de-henares:torrejon-de-ardoz",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-12",
+      "tramo": "madrid-guadalajara:torrejon-de-ardoz:alcala-de-henares",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-12",
+      "tramo": "madrid-guadalajara:alcala-de-henares:guadalajara",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-13",
+      "tramo": "madrid-guadalajara:madrid-chamartin:hortaleza",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-13",
+      "tramo": "madrid-guadalajara:hortaleza:odonnell",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-13",
+      "tramo": "madrid-guadalajara:odonnell:san-fernando-de-henares",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-13",
+      "tramo": "madrid-guadalajara:san-fernando-de-henares:torrejon-de-ardoz",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-13",
+      "tramo": "madrid-guadalajara:torrejon-de-ardoz:alcala-de-henares",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-13",
+      "tramo": "madrid-guadalajara:alcala-de-henares:guadalajara",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-14",
+      "tramo": "madrid-guadalajara:madrid-chamartin:hortaleza",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-14",
+      "tramo": "madrid-guadalajara:hortaleza:odonnell",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-14",
+      "tramo": "madrid-guadalajara:odonnell:san-fernando-de-henares",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-14",
+      "tramo": "madrid-guadalajara:san-fernando-de-henares:torrejon-de-ardoz",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-14",
+      "tramo": "madrid-guadalajara:torrejon-de-ardoz:alcala-de-henares",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-14",
+      "tramo": "madrid-guadalajara:alcala-de-henares:guadalajara",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-15",
+      "tramo": "madrid-guadalajara:madrid-chamartin:hortaleza",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-15",
+      "tramo": "madrid-guadalajara:hortaleza:odonnell",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-15",
+      "tramo": "madrid-guadalajara:odonnell:san-fernando-de-henares",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-15",
+      "tramo": "madrid-guadalajara:san-fernando-de-henares:torrejon-de-ardoz",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-15",
+      "tramo": "madrid-guadalajara:torrejon-de-ardoz:alcala-de-henares",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-15",
+      "tramo": "madrid-guadalajara:alcala-de-henares:guadalajara",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-16",
+      "tramo": "madrid-guadalajara:madrid-chamartin:hortaleza",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-16",
+      "tramo": "madrid-guadalajara:hortaleza:odonnell",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-16",
+      "tramo": "madrid-guadalajara:odonnell:san-fernando-de-henares",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-16",
+      "tramo": "madrid-guadalajara:san-fernando-de-henares:torrejon-de-ardoz",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-16",
+      "tramo": "madrid-guadalajara:torrejon-de-ardoz:alcala-de-henares",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-16",
+      "tramo": "madrid-guadalajara:alcala-de-henares:guadalajara",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-17",
+      "tramo": "madrid-guadalajara:madrid-chamartin:hortaleza",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-17",
+      "tramo": "madrid-guadalajara:hortaleza:odonnell",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-17",
+      "tramo": "madrid-guadalajara:odonnell:san-fernando-de-henares",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-17",
+      "tramo": "madrid-guadalajara:san-fernando-de-henares:torrejon-de-ardoz",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-17",
+      "tramo": "madrid-guadalajara:torrejon-de-ardoz:alcala-de-henares",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-17",
+      "tramo": "madrid-guadalajara:alcala-de-henares:guadalajara",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-18",
+      "tramo": "madrid-guadalajara:madrid-chamartin:hortaleza",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-18",
+      "tramo": "madrid-guadalajara:hortaleza:odonnell",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-18",
+      "tramo": "madrid-guadalajara:odonnell:san-fernando-de-henares",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-18",
+      "tramo": "madrid-guadalajara:san-fernando-de-henares:torrejon-de-ardoz",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-18",
+      "tramo": "madrid-guadalajara:torrejon-de-ardoz:alcala-de-henares",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-18",
+      "tramo": "madrid-guadalajara:alcala-de-henares:guadalajara",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-19",
+      "tramo": "madrid-guadalajara:madrid-chamartin:hortaleza",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-19",
+      "tramo": "madrid-guadalajara:hortaleza:odonnell",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-19",
+      "tramo": "madrid-guadalajara:odonnell:san-fernando-de-henares",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-19",
+      "tramo": "madrid-guadalajara:san-fernando-de-henares:torrejon-de-ardoz",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-19",
+      "tramo": "madrid-guadalajara:torrejon-de-ardoz:alcala-de-henares",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-19",
+      "tramo": "madrid-guadalajara:alcala-de-henares:guadalajara",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-20",
+      "tramo": "madrid-guadalajara:madrid-chamartin:hortaleza",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-20",
+      "tramo": "madrid-guadalajara:hortaleza:odonnell",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-20",
+      "tramo": "madrid-guadalajara:odonnell:san-fernando-de-henares",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-20",
+      "tramo": "madrid-guadalajara:san-fernando-de-henares:torrejon-de-ardoz",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-20",
+      "tramo": "madrid-guadalajara:torrejon-de-ardoz:alcala-de-henares",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-20",
+      "tramo": "madrid-guadalajara:alcala-de-henares:guadalajara",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-21",
+      "tramo": "madrid-guadalajara:madrid-chamartin:hortaleza",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-21",
+      "tramo": "madrid-guadalajara:hortaleza:odonnell",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-21",
+      "tramo": "madrid-guadalajara:odonnell:san-fernando-de-henares",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-21",
+      "tramo": "madrid-guadalajara:san-fernando-de-henares:torrejon-de-ardoz",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-21",
+      "tramo": "madrid-guadalajara:torrejon-de-ardoz:alcala-de-henares",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-21",
+      "tramo": "madrid-guadalajara:alcala-de-henares:guadalajara",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-22",
+      "tramo": "madrid-guadalajara:madrid-chamartin:hortaleza",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-22",
+      "tramo": "madrid-guadalajara:hortaleza:odonnell",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-22",
+      "tramo": "madrid-guadalajara:odonnell:san-fernando-de-henares",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-22",
+      "tramo": "madrid-guadalajara:san-fernando-de-henares:torrejon-de-ardoz",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-22",
+      "tramo": "madrid-guadalajara:torrejon-de-ardoz:alcala-de-henares",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-22",
+      "tramo": "madrid-guadalajara:alcala-de-henares:guadalajara",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-23",
+      "tramo": "madrid-guadalajara:madrid-chamartin:hortaleza",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-23",
+      "tramo": "madrid-guadalajara:hortaleza:odonnell",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-23",
+      "tramo": "madrid-guadalajara:odonnell:san-fernando-de-henares",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-23",
+      "tramo": "madrid-guadalajara:san-fernando-de-henares:torrejon-de-ardoz",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-23",
+      "tramo": "madrid-guadalajara:torrejon-de-ardoz:alcala-de-henares",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-23",
+      "tramo": "madrid-guadalajara:alcala-de-henares:guadalajara",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-24",
+      "tramo": "madrid-guadalajara:madrid-chamartin:hortaleza",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-24",
+      "tramo": "madrid-guadalajara:hortaleza:odonnell",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-24",
+      "tramo": "madrid-guadalajara:odonnell:san-fernando-de-henares",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-24",
+      "tramo": "madrid-guadalajara:san-fernando-de-henares:torrejon-de-ardoz",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-24",
+      "tramo": "madrid-guadalajara:torrejon-de-ardoz:alcala-de-henares",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-24",
+      "tramo": "madrid-guadalajara:alcala-de-henares:guadalajara",
+      "pasos": 0
+    }
+  ],
+  "cierres": [
+    {
+      "date": "2026-12-19",
+      "segment_id": "enlace-tunel-sol:madrid-puerta-de-atocha:paso-nuevos-ministerios-sol",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [
+        "renfe/00190",
+        "renfe/00192",
+        "renfe/00297",
+        "renfe/00299",
+        "renfe/17000",
+        "renfe/17041",
+        "renfe/18030",
+        "renfe/18033",
+        "renfe/18035",
+        "renfe/18036",
+        "renfe/18037",
+        "renfe/18040",
+        "renfe/18043",
+        "renfe/18049",
+        "renfe/18170",
+        "renfe/18171",
+        "renfe/37090",
+        "renfe/37097",
+        "renfe/37099",
+        "renfe/37492"
+      ],
+      "otros_dias": 0
+    },
+    {
+      "date": "2026-12-20",
+      "segment_id": "enlace-atocha-chamartin:madrid-puerta-de-atocha:madrid-recoletos",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [
+        "renfe/17102",
+        "renfe/17113",
+        "renfe/17122",
+        "renfe/17123",
+        "renfe/17124",
+        "renfe/17125",
+        "renfe/17126",
+        "renfe/17129",
+        "renfe/17132",
+        "renfe/17133",
+        "renfe/17139",
+        "renfe/17154"
+      ],
+      "otros_dias": 0
+    },
+    {
+      "date": "2026-12-21",
+      "segment_id": "enlace-pasillo-verde:madrid-principe-pio:paso-piramides",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [
+        "renfe/17100",
+        "renfe/17106"
+      ],
+      "otros_dias": 0
+    },
+    {
+      "date": "2026-12-24",
+      "segment_id": "enlace-tunel-sol:paso-nuevos-ministerios-sol:madrid-chamartin",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [
+        "renfe/00190",
+        "renfe/00192",
+        "renfe/00291",
+        "renfe/00293",
+        "renfe/17041",
+        "renfe/18030",
+        "renfe/18031",
+        "renfe/18032",
+        "renfe/18033",
+        "renfe/18034",
+        "renfe/18035",
+        "renfe/18036",
+        "renfe/18040",
+        "renfe/18041",
+        "renfe/18044",
+        "renfe/18170",
+        "renfe/18171",
+        "renfe/37090",
+        "renfe/37091",
+        "renfe/37093",
+        "renfe/37492"
+      ],
+      "otros_dias": 0
+    },
+    {
+      "date": "2026-12-25",
+      "segment_id": "enlace-atocha-chamartin:madrid-nuevos-ministerios:madrid-chamartin",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [
+        "renfe/17102",
+        "renfe/17113",
+        "renfe/17122",
+        "renfe/17123",
+        "renfe/17124",
+        "renfe/17125",
+        "renfe/17126",
+        "renfe/17129",
+        "renfe/17130",
+        "renfe/17131",
+        "renfe/17133",
+        "renfe/17139",
+        "renfe/17154"
+      ],
+      "otros_dias": 0
+    },
+    {
+      "date": "2026-12-31",
+      "segment_id": "enlace-pasillo-verde:bif-santa-catalina-pasillo-verde:madrid-puerta-de-atocha",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [
+        "renfe/17100",
+        "renfe/17106"
+      ],
+      "otros_dias": 0
+    },
+    {
+      "date": "2027-01-01",
+      "segment_id": "enlace-atocha-chamartin:madrid-recoletos:madrid-nuevos-ministerios",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [
+        "renfe/17102",
+        "renfe/17113",
+        "renfe/17122",
+        "renfe/17123",
+        "renfe/17124",
+        "renfe/17125",
+        "renfe/17126",
+        "renfe/17129",
+        "renfe/17130",
+        "renfe/17131",
+        "renfe/17133",
+        "renfe/17139",
+        "renfe/17154"
+      ],
+      "otros_dias": 0
+    },
+    {
+      "date": "2027-01-06",
+      "segment_id": "enlace-tunel-sol:madrid-puerta-de-atocha:paso-nuevos-ministerios-sol",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [
+        "renfe/00190",
+        "renfe/00192",
+        "renfe/00297",
+        "renfe/00299",
+        "renfe/17000",
+        "renfe/17041",
+        "renfe/18030",
+        "renfe/18033",
+        "renfe/18034",
+        "renfe/18035",
+        "renfe/18036",
+        "renfe/18037",
+        "renfe/18040",
+        "renfe/18042",
+        "renfe/18043",
+        "renfe/18049",
+        "renfe/18170",
+        "renfe/18171",
+        "renfe/37090",
+        "renfe/37097",
+        "renfe/37099",
+        "renfe/37492"
+      ],
+      "otros_dias": 0
+    },
+    {
+      "date": "2027-01-24",
+      "segment_id": "madrid-guadalajara:madrid-chamartin:hortaleza",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [],
+      "otros_dias": 0
+    }
+  ],
+  "ejemplos": [
+    {
+      "fecha": "2026-12-19",
+      "sol1": [
+        "renfe/00190",
+        "renfe/00192",
+        "renfe/00297",
+        "renfe/00299",
+        "renfe/17000",
+        "renfe/17041",
+        "renfe/18030",
+        "renfe/18033",
+        "renfe/18035",
+        "renfe/18036",
+        "renfe/18037",
+        "renfe/18040",
+        "renfe/18043",
+        "renfe/18049",
+        "renfe/18170",
+        "renfe/18171",
+        "renfe/37090",
+        "renfe/37097",
+        "renfe/37099",
+        "renfe/37492"
+      ],
+      "sol2": [
+        "renfe/00190",
+        "renfe/00192",
+        "renfe/00297",
+        "renfe/00299",
+        "renfe/17000",
+        "renfe/17041",
+        "renfe/18030",
+        "renfe/18033",
+        "renfe/18035",
+        "renfe/18036",
+        "renfe/18037",
+        "renfe/18040",
+        "renfe/18043",
+        "renfe/18049",
+        "renfe/18170",
+        "renfe/18171",
+        "renfe/37090",
+        "renfe/37097",
+        "renfe/37099",
+        "renfe/37492"
+      ],
+      "rec1": [
+        "renfe/17102",
+        "renfe/17113",
+        "renfe/17122",
+        "renfe/17123",
+        "renfe/17124",
+        "renfe/17125",
+        "renfe/17126",
+        "renfe/17129",
+        "renfe/17132",
+        "renfe/17133",
+        "renfe/17139",
+        "renfe/17154"
+      ],
+      "rec2": [
+        "renfe/17102",
+        "renfe/17113",
+        "renfe/17122",
+        "renfe/17123",
+        "renfe/17124",
+        "renfe/17125",
+        "renfe/17126",
+        "renfe/17129",
+        "renfe/17132",
+        "renfe/17133",
+        "renfe/17139",
+        "renfe/17154"
+      ],
+      "rec3": [
+        "renfe/17102",
+        "renfe/17113",
+        "renfe/17122",
+        "renfe/17123",
+        "renfe/17124",
+        "renfe/17125",
+        "renfe/17126",
+        "renfe/17129",
+        "renfe/17132",
+        "renfe/17133",
+        "renfe/17139",
+        "renfe/17154"
+      ],
+      "pas1": [],
+      "pas2": [],
+      "pas3": [],
+      "mad1": [],
+      "mad2": [],
+      "mad3": [],
+      "mad4": [],
+      "mad5": [],
+      "mad6": []
+    },
+    {
+      "fecha": "2026-12-20",
+      "sol1": [
+        "renfe/00192",
+        "renfe/00194",
+        "renfe/00295",
+        "renfe/00299",
+        "renfe/17000",
+        "renfe/17041",
+        "renfe/18030",
+        "renfe/18033",
+        "renfe/18034",
+        "renfe/18035",
+        "renfe/18036",
+        "renfe/18037",
+        "renfe/18040",
+        "renfe/18042",
+        "renfe/18043",
+        "renfe/18045",
+        "renfe/18049",
+        "renfe/18170",
+        "renfe/18171",
+        "renfe/37094",
+        "renfe/37095",
+        "renfe/37099",
+        "renfe/37492"
+      ],
+      "sol2": [
+        "renfe/00192",
+        "renfe/00194",
+        "renfe/00295",
+        "renfe/00299",
+        "renfe/17000",
+        "renfe/17041",
+        "renfe/18030",
+        "renfe/18033",
+        "renfe/18034",
+        "renfe/18035",
+        "renfe/18036",
+        "renfe/18037",
+        "renfe/18040",
+        "renfe/18042",
+        "renfe/18043",
+        "renfe/18045",
+        "renfe/18049",
+        "renfe/18170",
+        "renfe/18171",
+        "renfe/37094",
+        "renfe/37095",
+        "renfe/37099",
+        "renfe/37492"
+      ],
+      "rec1": [
+        "renfe/17102",
+        "renfe/17113",
+        "renfe/17122",
+        "renfe/17123",
+        "renfe/17124",
+        "renfe/17125",
+        "renfe/17126",
+        "renfe/17129",
+        "renfe/17132",
+        "renfe/17133",
+        "renfe/17139",
+        "renfe/17154"
+      ],
+      "rec2": [
+        "renfe/17102",
+        "renfe/17113",
+        "renfe/17122",
+        "renfe/17123",
+        "renfe/17124",
+        "renfe/17125",
+        "renfe/17126",
+        "renfe/17129",
+        "renfe/17132",
+        "renfe/17133",
+        "renfe/17139",
+        "renfe/17154"
+      ],
+      "rec3": [
+        "renfe/17102",
+        "renfe/17113",
+        "renfe/17122",
+        "renfe/17123",
+        "renfe/17124",
+        "renfe/17125",
+        "renfe/17126",
+        "renfe/17129",
+        "renfe/17132",
+        "renfe/17133",
+        "renfe/17139",
+        "renfe/17154"
+      ],
+      "pas1": [],
+      "pas2": [],
+      "pas3": [],
+      "mad1": [],
+      "mad2": [],
+      "mad3": [],
+      "mad4": [],
+      "mad5": [],
+      "mad6": []
+    },
+    {
+      "fecha": "2026-12-21",
+      "sol1": [
+        "renfe/00190",
+        "renfe/00192",
+        "renfe/00194",
+        "renfe/00291",
+        "renfe/00293",
+        "renfe/00295",
+        "renfe/17000",
+        "renfe/17041",
+        "renfe/18030",
+        "renfe/18031",
+        "renfe/18032",
+        "renfe/18033",
+        "renfe/18034",
+        "renfe/18035",
+        "renfe/18036",
+        "renfe/18037",
+        "renfe/18040",
+        "renfe/18041",
+        "renfe/18042",
+        "renfe/18043",
+        "renfe/18170",
+        "renfe/18171",
+        "renfe/37090",
+        "renfe/37091",
+        "renfe/37093",
+        "renfe/37094",
+        "renfe/37095",
+        "renfe/37492"
+      ],
+      "sol2": [
+        "renfe/00190",
+        "renfe/00192",
+        "renfe/00194",
+        "renfe/00291",
+        "renfe/00293",
+        "renfe/00295",
+        "renfe/17000",
+        "renfe/17041",
+        "renfe/18030",
+        "renfe/18031",
+        "renfe/18032",
+        "renfe/18033",
+        "renfe/18034",
+        "renfe/18035",
+        "renfe/18036",
+        "renfe/18037",
+        "renfe/18040",
+        "renfe/18041",
+        "renfe/18042",
+        "renfe/18043",
+        "renfe/18170",
+        "renfe/18171",
+        "renfe/37090",
+        "renfe/37091",
+        "renfe/37093",
+        "renfe/37094",
+        "renfe/37095",
+        "renfe/37492"
+      ],
+      "rec1": [
+        "renfe/17100",
+        "renfe/17102",
+        "renfe/17104",
+        "renfe/17106",
+        "renfe/17113",
+        "renfe/17120",
+        "renfe/17127",
+        "renfe/17128",
+        "renfe/17134",
+        "renfe/17135",
+        "renfe/17151"
+      ],
+      "rec2": [
+        "renfe/17100",
+        "renfe/17102",
+        "renfe/17104",
+        "renfe/17106",
+        "renfe/17113",
+        "renfe/17120",
+        "renfe/17127",
+        "renfe/17128",
+        "renfe/17134",
+        "renfe/17135",
+        "renfe/17151"
+      ],
+      "rec3": [
+        "renfe/17100",
+        "renfe/17102",
+        "renfe/17104",
+        "renfe/17106",
+        "renfe/17113",
+        "renfe/17120",
+        "renfe/17127",
+        "renfe/17128",
+        "renfe/17134",
+        "renfe/17135",
+        "renfe/17151"
+      ],
+      "pas1": [
+        "renfe/17100",
+        "renfe/17106"
+      ],
+      "pas2": [
+        "renfe/17100",
+        "renfe/17106"
+      ],
+      "pas3": [
+        "renfe/17100",
+        "renfe/17106"
+      ],
+      "mad1": [],
+      "mad2": [],
+      "mad3": [],
+      "mad4": [],
+      "mad5": [],
+      "mad6": []
+    },
+    {
+      "fecha": "2026-12-24",
+      "sol1": [
+        "renfe/00190",
+        "renfe/00192",
+        "renfe/00291",
+        "renfe/00293",
+        "renfe/17041",
+        "renfe/18030",
+        "renfe/18031",
+        "renfe/18032",
+        "renfe/18033",
+        "renfe/18034",
+        "renfe/18035",
+        "renfe/18036",
+        "renfe/18040",
+        "renfe/18041",
+        "renfe/18044",
+        "renfe/18170",
+        "renfe/18171",
+        "renfe/37090",
+        "renfe/37091",
+        "renfe/37093",
+        "renfe/37492"
+      ],
+      "sol2": [
+        "renfe/00190",
+        "renfe/00192",
+        "renfe/00291",
+        "renfe/00293",
+        "renfe/17041",
+        "renfe/18030",
+        "renfe/18031",
+        "renfe/18032",
+        "renfe/18033",
+        "renfe/18034",
+        "renfe/18035",
+        "renfe/18036",
+        "renfe/18040",
+        "renfe/18041",
+        "renfe/18044",
+        "renfe/18170",
+        "renfe/18171",
+        "renfe/37090",
+        "renfe/37091",
+        "renfe/37093",
+        "renfe/37492"
+      ],
+      "rec1": [
+        "renfe/17100",
+        "renfe/17102",
+        "renfe/17104",
+        "renfe/17106",
+        "renfe/17120",
+        "renfe/17127",
+        "renfe/17128",
+        "renfe/17134",
+        "renfe/17135",
+        "renfe/17151"
+      ],
+      "rec2": [
+        "renfe/17100",
+        "renfe/17102",
+        "renfe/17104",
+        "renfe/17106",
+        "renfe/17120",
+        "renfe/17127",
+        "renfe/17128",
+        "renfe/17134",
+        "renfe/17135",
+        "renfe/17151"
+      ],
+      "rec3": [
+        "renfe/17100",
+        "renfe/17102",
+        "renfe/17104",
+        "renfe/17106",
+        "renfe/17120",
+        "renfe/17127",
+        "renfe/17128",
+        "renfe/17134",
+        "renfe/17135",
+        "renfe/17151"
+      ],
+      "pas1": [
+        "renfe/17100",
+        "renfe/17106"
+      ],
+      "pas2": [
+        "renfe/17100",
+        "renfe/17106"
+      ],
+      "pas3": [
+        "renfe/17100",
+        "renfe/17106"
+      ],
+      "mad1": [],
+      "mad2": [],
+      "mad3": [],
+      "mad4": [],
+      "mad5": [],
+      "mad6": []
+    },
+    {
+      "fecha": "2026-12-25",
+      "sol1": [
+        "renfe/00192",
+        "renfe/00194",
+        "renfe/00295",
+        "renfe/00299",
+        "renfe/17000",
+        "renfe/17041",
+        "renfe/18030",
+        "renfe/18033",
+        "renfe/18034",
+        "renfe/18035",
+        "renfe/18036",
+        "renfe/18037",
+        "renfe/18040",
+        "renfe/18042",
+        "renfe/18043",
+        "renfe/18170",
+        "renfe/18171",
+        "renfe/37094",
+        "renfe/37095",
+        "renfe/37099",
+        "renfe/37492"
+      ],
+      "sol2": [
+        "renfe/00192",
+        "renfe/00194",
+        "renfe/00295",
+        "renfe/00299",
+        "renfe/17000",
+        "renfe/17041",
+        "renfe/18030",
+        "renfe/18033",
+        "renfe/18034",
+        "renfe/18035",
+        "renfe/18036",
+        "renfe/18037",
+        "renfe/18040",
+        "renfe/18042",
+        "renfe/18043",
+        "renfe/18170",
+        "renfe/18171",
+        "renfe/37094",
+        "renfe/37095",
+        "renfe/37099",
+        "renfe/37492"
+      ],
+      "rec1": [
+        "renfe/17102",
+        "renfe/17113",
+        "renfe/17122",
+        "renfe/17123",
+        "renfe/17124",
+        "renfe/17125",
+        "renfe/17126",
+        "renfe/17129",
+        "renfe/17130",
+        "renfe/17131",
+        "renfe/17133",
+        "renfe/17139",
+        "renfe/17154"
+      ],
+      "rec2": [
+        "renfe/17102",
+        "renfe/17113",
+        "renfe/17122",
+        "renfe/17123",
+        "renfe/17124",
+        "renfe/17125",
+        "renfe/17126",
+        "renfe/17129",
+        "renfe/17130",
+        "renfe/17131",
+        "renfe/17133",
+        "renfe/17139",
+        "renfe/17154"
+      ],
+      "rec3": [
+        "renfe/17102",
+        "renfe/17113",
+        "renfe/17122",
+        "renfe/17123",
+        "renfe/17124",
+        "renfe/17125",
+        "renfe/17126",
+        "renfe/17129",
+        "renfe/17130",
+        "renfe/17131",
+        "renfe/17133",
+        "renfe/17139",
+        "renfe/17154"
+      ],
+      "pas1": [],
+      "pas2": [],
+      "pas3": [],
+      "mad1": [],
+      "mad2": [],
+      "mad3": [],
+      "mad4": [],
+      "mad5": [],
+      "mad6": []
+    },
+    {
+      "fecha": "2026-12-31",
+      "sol1": [
+        "renfe/00190",
+        "renfe/00192",
+        "renfe/00291",
+        "renfe/00293",
+        "renfe/17041",
+        "renfe/18030",
+        "renfe/18031",
+        "renfe/18032",
+        "renfe/18033",
+        "renfe/18034",
+        "renfe/18035",
+        "renfe/18036",
+        "renfe/18040",
+        "renfe/18041",
+        "renfe/18044",
+        "renfe/18170",
+        "renfe/18171",
+        "renfe/37090",
+        "renfe/37091",
+        "renfe/37093",
+        "renfe/37492"
+      ],
+      "sol2": [
+        "renfe/00190",
+        "renfe/00192",
+        "renfe/00291",
+        "renfe/00293",
+        "renfe/17041",
+        "renfe/18030",
+        "renfe/18031",
+        "renfe/18032",
+        "renfe/18033",
+        "renfe/18034",
+        "renfe/18035",
+        "renfe/18036",
+        "renfe/18040",
+        "renfe/18041",
+        "renfe/18044",
+        "renfe/18170",
+        "renfe/18171",
+        "renfe/37090",
+        "renfe/37091",
+        "renfe/37093",
+        "renfe/37492"
+      ],
+      "rec1": [
+        "renfe/17100",
+        "renfe/17102",
+        "renfe/17104",
+        "renfe/17106",
+        "renfe/17120",
+        "renfe/17127",
+        "renfe/17128",
+        "renfe/17134",
+        "renfe/17135",
+        "renfe/17151"
+      ],
+      "rec2": [
+        "renfe/17100",
+        "renfe/17102",
+        "renfe/17104",
+        "renfe/17106",
+        "renfe/17120",
+        "renfe/17127",
+        "renfe/17128",
+        "renfe/17134",
+        "renfe/17135",
+        "renfe/17151"
+      ],
+      "rec3": [
+        "renfe/17100",
+        "renfe/17102",
+        "renfe/17104",
+        "renfe/17106",
+        "renfe/17120",
+        "renfe/17127",
+        "renfe/17128",
+        "renfe/17134",
+        "renfe/17135",
+        "renfe/17151"
+      ],
+      "pas1": [
+        "renfe/17100",
+        "renfe/17106"
+      ],
+      "pas2": [
+        "renfe/17100",
+        "renfe/17106"
+      ],
+      "pas3": [
+        "renfe/17100",
+        "renfe/17106"
+      ],
+      "mad1": [],
+      "mad2": [],
+      "mad3": [],
+      "mad4": [],
+      "mad5": [],
+      "mad6": []
+    },
+    {
+      "fecha": "2027-01-01",
+      "sol1": [
+        "renfe/00192",
+        "renfe/00194",
+        "renfe/00295",
+        "renfe/00299",
+        "renfe/17000",
+        "renfe/17041",
+        "renfe/18030",
+        "renfe/18033",
+        "renfe/18034",
+        "renfe/18035",
+        "renfe/18036",
+        "renfe/18037",
+        "renfe/18040",
+        "renfe/18042",
+        "renfe/18043",
+        "renfe/18170",
+        "renfe/18171",
+        "renfe/37094",
+        "renfe/37095",
+        "renfe/37099",
+        "renfe/37492"
+      ],
+      "sol2": [
+        "renfe/00192",
+        "renfe/00194",
+        "renfe/00295",
+        "renfe/00299",
+        "renfe/17000",
+        "renfe/17041",
+        "renfe/18030",
+        "renfe/18033",
+        "renfe/18034",
+        "renfe/18035",
+        "renfe/18036",
+        "renfe/18037",
+        "renfe/18040",
+        "renfe/18042",
+        "renfe/18043",
+        "renfe/18170",
+        "renfe/18171",
+        "renfe/37094",
+        "renfe/37095",
+        "renfe/37099",
+        "renfe/37492"
+      ],
+      "rec1": [
+        "renfe/17102",
+        "renfe/17113",
+        "renfe/17122",
+        "renfe/17123",
+        "renfe/17124",
+        "renfe/17125",
+        "renfe/17126",
+        "renfe/17129",
+        "renfe/17130",
+        "renfe/17131",
+        "renfe/17133",
+        "renfe/17139",
+        "renfe/17154"
+      ],
+      "rec2": [
+        "renfe/17102",
+        "renfe/17113",
+        "renfe/17122",
+        "renfe/17123",
+        "renfe/17124",
+        "renfe/17125",
+        "renfe/17126",
+        "renfe/17129",
+        "renfe/17130",
+        "renfe/17131",
+        "renfe/17133",
+        "renfe/17139",
+        "renfe/17154"
+      ],
+      "rec3": [
+        "renfe/17102",
+        "renfe/17113",
+        "renfe/17122",
+        "renfe/17123",
+        "renfe/17124",
+        "renfe/17125",
+        "renfe/17126",
+        "renfe/17129",
+        "renfe/17130",
+        "renfe/17131",
+        "renfe/17133",
+        "renfe/17139",
+        "renfe/17154"
+      ],
+      "pas1": [],
+      "pas2": [],
+      "pas3": [],
+      "mad1": [],
+      "mad2": [],
+      "mad3": [],
+      "mad4": [],
+      "mad5": [],
+      "mad6": []
+    },
+    {
+      "fecha": "2027-01-06",
+      "sol1": [
+        "renfe/00190",
+        "renfe/00192",
+        "renfe/00297",
+        "renfe/00299",
+        "renfe/17000",
+        "renfe/17041",
+        "renfe/18030",
+        "renfe/18033",
+        "renfe/18034",
+        "renfe/18035",
+        "renfe/18036",
+        "renfe/18037",
+        "renfe/18040",
+        "renfe/18042",
+        "renfe/18043",
+        "renfe/18049",
+        "renfe/18170",
+        "renfe/18171",
+        "renfe/37090",
+        "renfe/37097",
+        "renfe/37099",
+        "renfe/37492"
+      ],
+      "sol2": [
+        "renfe/00190",
+        "renfe/00192",
+        "renfe/00297",
+        "renfe/00299",
+        "renfe/17000",
+        "renfe/17041",
+        "renfe/18030",
+        "renfe/18033",
+        "renfe/18034",
+        "renfe/18035",
+        "renfe/18036",
+        "renfe/18037",
+        "renfe/18040",
+        "renfe/18042",
+        "renfe/18043",
+        "renfe/18049",
+        "renfe/18170",
+        "renfe/18171",
+        "renfe/37090",
+        "renfe/37097",
+        "renfe/37099",
+        "renfe/37492"
+      ],
+      "rec1": [
+        "renfe/17102",
+        "renfe/17113",
+        "renfe/17122",
+        "renfe/17123",
+        "renfe/17124",
+        "renfe/17125",
+        "renfe/17126",
+        "renfe/17129",
+        "renfe/17133",
+        "renfe/17139",
+        "renfe/17154"
+      ],
+      "rec2": [
+        "renfe/17102",
+        "renfe/17113",
+        "renfe/17122",
+        "renfe/17123",
+        "renfe/17124",
+        "renfe/17125",
+        "renfe/17126",
+        "renfe/17129",
+        "renfe/17133",
+        "renfe/17139",
+        "renfe/17154"
+      ],
+      "rec3": [
+        "renfe/17102",
+        "renfe/17113",
+        "renfe/17122",
+        "renfe/17123",
+        "renfe/17124",
+        "renfe/17125",
+        "renfe/17126",
+        "renfe/17129",
+        "renfe/17133",
+        "renfe/17139",
+        "renfe/17154"
+      ],
+      "pas1": [],
+      "pas2": [],
+      "pas3": [],
+      "mad1": [],
+      "mad2": [],
+      "mad3": [],
+      "mad4": [],
+      "mad5": [],
+      "mad6": []
+    },
+    {
+      "fecha": "2027-01-24",
+      "sol1": [
+        "renfe/00192",
+        "renfe/00194",
+        "renfe/00295",
+        "renfe/00299",
+        "renfe/17000",
+        "renfe/17041",
+        "renfe/18030",
+        "renfe/18033",
+        "renfe/18034",
+        "renfe/18035",
+        "renfe/18036",
+        "renfe/18037",
+        "renfe/18040",
+        "renfe/18042",
+        "renfe/18043",
+        "renfe/18045",
+        "renfe/18049",
+        "renfe/18170",
+        "renfe/18171",
+        "renfe/37094",
+        "renfe/37095",
+        "renfe/37099",
+        "renfe/37492"
+      ],
+      "sol2": [
+        "renfe/00192",
+        "renfe/00194",
+        "renfe/00295",
+        "renfe/00299",
+        "renfe/17000",
+        "renfe/17041",
+        "renfe/18030",
+        "renfe/18033",
+        "renfe/18034",
+        "renfe/18035",
+        "renfe/18036",
+        "renfe/18037",
+        "renfe/18040",
+        "renfe/18042",
+        "renfe/18043",
+        "renfe/18045",
+        "renfe/18049",
+        "renfe/18170",
+        "renfe/18171",
+        "renfe/37094",
+        "renfe/37095",
+        "renfe/37099",
+        "renfe/37492"
+      ],
+      "rec1": [
+        "renfe/17102",
+        "renfe/17113",
+        "renfe/17122",
+        "renfe/17123",
+        "renfe/17124",
+        "renfe/17125",
+        "renfe/17126",
+        "renfe/17129",
+        "renfe/17132",
+        "renfe/17133",
+        "renfe/17139",
+        "renfe/17154"
+      ],
+      "rec2": [
+        "renfe/17102",
+        "renfe/17113",
+        "renfe/17122",
+        "renfe/17123",
+        "renfe/17124",
+        "renfe/17125",
+        "renfe/17126",
+        "renfe/17129",
+        "renfe/17132",
+        "renfe/17133",
+        "renfe/17139",
+        "renfe/17154"
+      ],
+      "rec3": [
+        "renfe/17102",
+        "renfe/17113",
+        "renfe/17122",
+        "renfe/17123",
+        "renfe/17124",
+        "renfe/17125",
+        "renfe/17126",
+        "renfe/17129",
+        "renfe/17132",
+        "renfe/17133",
+        "renfe/17139",
+        "renfe/17154"
+      ],
+      "pas1": [],
+      "pas2": [],
+      "pas3": [],
+      "mad1": [],
+      "mad2": [],
+      "mad3": [],
+      "mad4": [],
+      "mad5": [],
+      "mad6": []
+    }
+  ]
+}

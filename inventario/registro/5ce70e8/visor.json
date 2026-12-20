@@ -1,0 +1,181 @@
+{
+  "commit": "5ce70e8bc92368c0c78d19aecab52bf468556cff",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-20T10:17:04+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-20T09:17:23.396Z",
+    "fin": "2026-12-20T09:19:24.180Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1023,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/enlace-tunel-sol:madrid-puerta-de-atocha:paso-nuevos-ministerios-sol",
+        "identificador": "detalle-tramo",
+        "t": 10409,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/enlace-tunel-sol:paso-nuevos-ministerios-sol:madrid-chamartin",
+        "identificador": "detalle-tramo",
+        "t": 3659,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/enlace-atocha-chamartin:madrid-puerta-de-atocha:madrid-recoletos",
+        "identificador": "detalle-tramo",
+        "t": 3177,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/enlace-atocha-chamartin:madrid-nuevos-ministerios:madrid-chamartin",
+        "identificador": "detalle-tramo",
+        "t": 3194,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/enlace-pasillo-verde:bif-santa-catalina-pasillo-verde:madrid-puerta-de-atocha",
+        "identificador": "detalle-tramo",
+        "t": 2358,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/enlace-tunel-sol:madrid-puerta-de-atocha:paso-nuevos-ministerios-sol/cierre/2026-12-21/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 4209,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/enlace-tunel-sol",
+        "identificador": "esquema",
+        "t": 1377,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/madrid-chamartin/madrid-puerta-de-atocha",
+        "identificador": "comparador",
+        "t": 3669,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/madrid-puerta-de-atocha/madrid-chamartin",
+        "identificador": "comparador",
+        "t": 2345,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-21",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "tiles.openfreemap.org net::ERR_ABORTED": 6,
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 16
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 116
+  },
+  "movil": {
+    "inicio": "2026-12-20T09:19:24.421Z",
+    "fin": "2026-12-20T09:20:48.284Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1461,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/enlace-tunel-sol:madrid-puerta-de-atocha:paso-nuevos-ministerios-sol",
+        "identificador": "detalle-tramo",
+        "t": 4462,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/enlace-tunel-sol:paso-nuevos-ministerios-sol:madrid-chamartin",
+        "identificador": "detalle-tramo",
+        "t": 4805,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/enlace-atocha-chamartin:madrid-puerta-de-atocha:madrid-recoletos",
+        "identificador": "detalle-tramo",
+        "t": 4283,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/enlace-atocha-chamartin:madrid-nuevos-ministerios:madrid-chamartin",
+        "identificador": "detalle-tramo",
+        "t": 3332,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/enlace-pasillo-verde:bif-santa-catalina-pasillo-verde:madrid-puerta-de-atocha",
+        "identificador": "detalle-tramo",
+        "t": 4957,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/enlace-tunel-sol:madrid-puerta-de-atocha:paso-nuevos-ministerios-sol/cierre/2026-12-21/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 7938,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/enlace-tunel-sol",
+        "identificador": "esquema",
+        "t": 2396,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/madrid-chamartin/madrid-puerta-de-atocha",
+        "identificador": "comparador",
+        "t": 2388,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/madrid-puerta-de-atocha/madrid-chamartin",
+        "identificador": "comparador",
+        "t": 2047,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-21",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 19,
+      "tiles.openfreemap.org net::ERR_ABORTED": 2
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 139
+  }
+}

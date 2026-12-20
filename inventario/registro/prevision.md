@@ -1,6 +1,6 @@
 # Tiempo de las entregas y alcance de la previsión
 
-## Corte del 20 de diciembre de 2026 a las 09:13 en Madrid
+## Corte del 20 de diciembre de 2026 a las 10:20 en Madrid
 
 Para el trabajo identificado, si se pueden agrupar las entregas previstas, la estimación provisional es **de 15 a 45 horas naturales**, aproximadamente del **21 al 22 de diciembre** si se mantiene la actividad seguida y se dispone de las fuentes. La confianza es baja. No hay fecha de cierre nacional. Faltan, entre otros datos, horarios reutilizables para Ouigo desde el 13/12. También siguen abiertos el contraste de los servicios de Euskotren, los accesos paralelos, los horarios de frontera y la conciliación de la red métrica.
 
@@ -12,7 +12,7 @@ Para el trabajo identificado, si se pueden agrupar las entregas previstas, la es
 
 ### Hipótesis de trabajo
 
-Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se cruzan los [ejes sin correspondencia](revision-106/ejes.tsv) y las [familias de recorridos](preparacion-87/familias.tsv). Se comprueba que cada eje pendiente aparezca una sola vez. La suma incluye el proceso de revisión, asignación, preparación, pruebas, CI, despliegue y verificación. Es un intervalo de planificación. No es un intervalo estadístico ni una fecha de cierre garantizada.
+Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se cruzan los [ejes sin correspondencia](revision-107/ejes.tsv) y las [familias de recorridos](preparacion-88/familias.tsv). Se comprueba que cada eje pendiente aparezca una sola vez. La suma incluye el proceso de revisión, asignación, preparación, pruebas, CI, despliegue y verificación. Es un intervalo de planificación. No es un intervalo estadístico ni una fecha de cierre garantizada.
 
 | Trabajo pendiente | Unidades | Minutos por unidad | Base de cálculo |
 |---|---:|---:|---|
@@ -20,7 +20,7 @@ Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se 
 | Corredores con 4 a 20 tramos | 1 | 55–135 | Intervalo con repetición de CI de #389 y preparación completa de #395 |
 | Más de 20 tramos, otros gestores, fronteras, cambios de ancho o geometría pendiente | 0 | 100–270 | Desde #343 hasta dos trabajos con el tiempo total de #395 |
 | Prolongaciones de corredores con parte ya cargada | 0 | 100–270 | Comprobación de enlaces, estaciones y patrones en tramos extensos |
-| Revisiones de lo publicado, por zonas | 10 | 42–132 | Mediana de los 102 últimos intervalos de datos y tiempo de #366 sin solapar |
+| Revisiones de lo publicado, por zonas | 10 | 42–132 | Mediana de los 103 últimos intervalos de datos y tiempo de #366 sin solapar |
 | Calendarios, desvíos y reaperturas | 2 | 42–132 | #348 y #396 |
 | Contraste y carga autonómica adicional | 1 | 100–270 | #375 |
 | Auditoría final y repetición del contraste | 1 | 73–132 | Prueba del conjunto y comprobación de producción |
@@ -714,3 +714,9 @@ Van 133 entregas verificadas. La mediana desde la apertura de la PR es de 27 min
 Desde las 05:29:55 hasta la [verificación en el visor](a2333ba/visor.json) a las 09:13:29 transcurrieron 163 min 34 s. El turno de datos empezó a las 08:16:09 y duró 57 min 20 s. La [PR #661](https://github.com/ebotiab/Oniel/pull/661) se abrió a las 08:48:37 y se fusionó a las 08:58:00. El [CI](https://github.com/ebotiab/Oniel/actions/runs/50598318825) y la fusión llevaron 9 min 23 s. El despliegue y su verificación ocuparon 15 min 29 s.Se han cotejado las líneas 300 y 900 de Adif con las posiciones publicadas por Renfe y las paradas de los regionales.
 
 Van 134 entregas verificadas. La mediana desde la apertura de la PR es de 27 min 08 s en 119 ciclos de servidor. Entre entregas de datos hubo 102 intervalos con una mediana de 41 min 48 s. Quedan 5 ejes sin correspondencia en 5 grupos de trabajo y 0 ampliaciones de ejes con una parte ya contrastada. La referencia en estudio se reduce 709 m al descontar la vía común de Medina y ajustar el límite con la 120. Con la misma referencia se reconocen otros 364 m del mapa inicial y 10,090 km adicionales en el corte actual. Se ajustan la salida de Olmedo, la transición de 300 a 220 km/h en Coreses y el túnel de Os Casares. Se contrasta el cambiador de Medina y se distingue la vía de ancho ibérico hacia Sanabria.
+
+### los túneles de Sol y Recoletos en Madrid
+
+Desde las 06:39:03 hasta la [verificación en el visor](5ce70e8/visor.json) a las 10:20:48 transcurrieron 161 min 45 s. El turno de datos empezó a las 09:13:29 y duró 67 min 19 s. La [PR #662](https://github.com/ebotiab/Oniel/pull/662) se abrió a las 09:34:16 y se fusionó a las 10:05:00. El [CI](https://github.com/ebotiab/Oniel/actions/runs/50604146591) y la fusión llevaron 30 min 44 s. El despliegue y su verificación ocuparon 15 min 48 s.Se han cotejado las referencias de Adif, IGN y OpenStreetMap para el Pasillo Verde y Recoletos y los itinerarios del Henares.
+
+Van 135 entregas verificadas. La mediana desde la apertura de la PR es de 27 min 18 s en 120 ciclos de servidor. Entre entregas de datos hubo 103 intervalos con una mediana de 41 min 54 s. Quedan 5 ejes sin correspondencia en 5 grupos de trabajo y 0 ampliaciones de ejes con una parte ya contrastada. La referencia de Sol suma 8,528 km de vía diferenciada. Se comparan las cuatro ediciones de Renfe y se comprueba la parte en tren de los dos regionales a Ciudad Real durante el plan de refuerzo. Se añade la línea 300 entre Atocha y Chamartín, se separan los trenes que atraviesan Sol de los que paran en Recoletos y se distinguen los dos túneles en el comparador.
