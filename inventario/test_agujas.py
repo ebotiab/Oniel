@@ -6,7 +6,7 @@ from pathlib import Path
 from shapely import LineString, Point
 from shapely.affinity import translate
 
-from agujas import COMUNES, VENTANAS, cabecera_comun, contrastar_rama, sin_repetir_050
+from agujas import COMUNES, VENTANAS, cabecera_comun, contrastar_rama, sin_repetir
 from cotejo import total
 from red import Network
 
@@ -26,23 +26,21 @@ class Variantes(unittest.TestCase):
                 inicio = largo - m if fin else 0
                 propia = desvio - n if fin else 0
                 compartido = [(directa, inicio, inicio + m), (rama, propia, propia + n)]
-                self.assertEqual(total(sin_repetir_050(compartido)), n)
-                self.assertEqual(
-                    total(sin_repetir_050([*unidas, *unidas])), total(sin_repetir_050(unidas))
-                )
+                self.assertEqual(total(sin_repetir(compartido)), n)
+                self.assertEqual(total(sin_repetir([*unidas, *unidas])), total(sin_repetir(unidas)))
                 k = desvio - n - 10 if fin else n
                 extra = (rama, k, k + 10)
-                self.assertEqual(total(sin_repetir_050([*compartido, extra])), n + 10)
+                self.assertEqual(total(sin_repetir([*compartido, extra])), n + 10)
 
         secciones = {k for fila in COMUNES for k in fila[:2]}
         completas = [(k, 0, self.sections[k].length) for k in secciones]
-        self.assertEqual(total(completas) - total(sin_repetir_050(completas)), 271)
+        self.assertEqual(total(completas) - total(sin_repetir(completas)), 271)
         with self.assertRaises(ValueError):
-            list(sin_repetir_050([("120500150", 0, 14315)]))
+            list(sin_repetir([("120500150", 0, 14315)]))
 
     def test_un_metro_no_desordena_los_extremos_en_sanui(self):
         trozos = [("120500150", i, i + 1) for i in range(70)]
-        self.assertEqual(total(sin_repetir_050(trozos)), 67)
+        self.assertEqual(total(sin_repetir(trozos)), 67)
 
     def test_el_enlace_del_ign_es_el_de_su_plataforma(self):
         clave, provincia, enlaces, metros, margen = VENTANAS[1][1:]

@@ -24,6 +24,7 @@ from shapely.ops import substring
 from accesos import andenes_malaga, cadiz_stop, city_stop, enlace_los_prados, salida_ciudad_real
 from agujas import accesos_050, verificar_agujas
 from albacete import albacete
+from altsasu import altsasu
 from atlantico import redondela
 from atocha import accesos, sierra
 from cerrato import BURGOS, RAMAL, SOTO, approach
@@ -122,6 +123,7 @@ class Section:
     path: LineString | None
     kind: str = ""
     contraste_ign: LineString | None = None
+    via_712: LineString | None = None
 
 
 @dataclass(frozen=True)
@@ -278,6 +280,7 @@ class Network:
         )
         sierra(checked_path(records, "ign-010-sierra-cordoba", base), project(lines["140100130"]))
         verificar_agujas(lambda k: checked_path(records, k, base), lambda k: project(lines[k]))
+        via_712 = altsasu(lambda k: checked_path(records, k, base), lambda k: project(lines[k]))
         control_ign.update(
             levante(lambda k: checked_path(records, k, base), lambda k: project(lines[k]))
         )
@@ -656,6 +659,7 @@ class Network:
                 path,
                 p["COD_TIPO_R"],
                 contraste_ign=control_ign.get(key),
+                via_712=via_712 if key == "017120010" else None,
             )
             if key in {"061440010", "068040010", "068240004", "087620005"}:
                 section = replace(section, length=section.length - common_metres)

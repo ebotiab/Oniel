@@ -6,6 +6,7 @@ import json
 from shapely import Point
 from shapely.ops import substring
 
+from altsasu import COMUNES as ALTSASU
 from guadarrama import troncales
 from pertus import TO_GRID
 
@@ -95,12 +96,21 @@ def verificar_agujas(archivo, seccion):
             raise ValueError(f"Revisar el tramo común de {directa} y {rama}")
 
 
-def sin_repetir_050(intervalos):
+SOLAPES = (
+    tuple(
+        (directa, rama, fin, largo, desvio, m, n)
+        for directa, rama, fin, _, _, largo, desvio, m, n in COMUNES
+    )
+    + ALTSASU
+)
+
+
+def sin_repetir(intervalos):
     """Expresa una sola vez la plataforma entre la dependencia y la primera aguja."""
     for clave, a, b in intervalos:
         if not 0 <= a < b:
             raise ValueError(f"Intervalo no válido en {clave}")
-        for directa, rama, fin, _, _, largo, desvio, m, n in COMUNES:
+        for directa, rama, fin, largo, desvio, m, n in SOLAPES:
             if clave != directa:
                 continue
             if not 0 <= a < b <= largo:
@@ -109,7 +119,10 @@ def sin_repetir_050(intervalos):
                 if b <= largo - m:
                     continue
                 x = max(a, largo - m)
-                yield rama, desvio - round((largo - x) * n / m), desvio - round((largo - b) * n / m)
+                inicio = desvio - round((largo - x) * n / m)
+                fin_comun = desvio - round((largo - b) * n / m)
+                if inicio < fin_comun:
+                    yield rama, inicio, fin_comun
                 b = x
             else:
                 if a >= m:
