@@ -1,0 +1,95 @@
+{
+  "CTM": {
+    "archivo": "originales/ctm_mallorca_2026-12-20.zip",
+    "autor": "Consorci de Transports de Mallorca (CTM)",
+    "ficha": "https://www.tib.org/es/datos-abiertos",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+    "origen": "https://www.tib.org/documents/20124/478141/ctm-mallorca-es.zip/8481f8a8-7907-5118-4934-5b428b458ae7",
+    "consulta": "2026-12-20T03:01:08+01:00",
+    "sha256": "0cd829fe89e00dc18e7e5c218774469caf6b77a4890c04b907aa2ee39763ff82",
+    "uso": "Cotejo de T1, T2 y T3 con el OFE y los cuadros de SFM. Solo para el inventario independiente. El visor no importa este fichero."
+  },
+  "licencia": {
+    "origen": "https://www.tib.org/es/datos-abiertos",
+    "consulta": "2026-12-20T03:19:34+01:00",
+    "sha256": "df145aa042dc5dfe9aac6ea5ee49779d000448890582c5b3912c1961684c54b7"
+  },
+  "SFM": {
+    "refuerzos": {
+      "origen": "https://www.trensfm.com/files/pdf/Horarios/Especial/20261112_20261114_20270117_T1-T2-T3%20CAPS%20DE%20SETMANA.pdf",
+      "consulta": "2026-12-20T03:19:32+01:00",
+      "sha256": "20e58305f72f4e1d0bca760dcb01b12252eb361c31c43be25b8ee0193d3cb8e5"
+    },
+    "vísperas": {
+      "origen": "https://www.trensfm.com/files/pdf/Horarios/Especial/20261216_20261224_20261231_T1-T2-T3%20SERVEI%2024%20I%2031%20DE%20DESEMBRE.pdf",
+      "consulta": "2026-12-20T03:19:32+01:00",
+      "sha256": "6d42df3d83f13e3cb05bcf9b2b4aa97bb68359632eac734bf5edc7a506697255"
+    },
+    "noche": {
+      "origen": "https://www.trensfm.com/files/pdf/Horarios/Especial/20261216_20261224_20261231_T1-T2-T3%20SERVEIS%20NOCTURNS%2024%20I%2031%20DE%20DESEMBRE.pdf",
+      "consulta": "2026-12-20T03:19:32+01:00",
+      "sha256": "7b44740f47bd300a5ca7edb9ba62311d25056d991523fecf0c022e3a68bfebc4"
+    },
+    "festivos": {
+      "origen": "https://www.trensfm.com/files/pdf/Horarios/Especial/20261216_20261225_20270101_T1-T2-T3%20SERVEI%2025%20DESEMBRE%20I%201%20DE%20GENER.pdf",
+      "consulta": "2026-12-20T03:19:32+01:00",
+      "sha256": "b497c2cb422ccc688a5270823778d58d7da2e18dd4a8bf82b66f896b1c44e2a2"
+    },
+    "ordinario": {
+      "origen": "https://www.trensfm.com/files/pdf/Horarios/Vigente/20260901_20260901_20270731_T1-T2-T3%20desde%202026.09.01.pdf",
+      "consulta": "2026-12-20T03:19:32+01:00",
+      "sha256": "111e61983ff98c04e425509d0e4e85e8eac6f0307670b950d6c05218fd78b996"
+    }
+  },
+  "avisos": {
+    "horarios": {
+      "origen": "https://www.trensfm.com/ca/horaris-i-frequeencies/horaris-pdf",
+      "consulta": "2026-12-20T03:19:35+01:00",
+      "sha256": "20d29ef0b59d9c857b384347907f18069fc985c51bfc7ece92c9d33159731ee0"
+    },
+    "especiales": {
+      "origen": "https://www.trensfm.com/ca/horaris-i-frequeencies/serveis-especials",
+      "consulta": "2026-12-20T03:19:36+01:00",
+      "sha256": "4fdbae41fdc3f38e870abdb62e43dbd97ab3f8db1e4844e7de021216b7a78bb6"
+    },
+    "Navidad": {
+      "origen": "https://www.trensfm.com/ca/comunicacio/noticies/442-sfm-habilitara-trens-nocturns-les-nits-de-nadal-i-cap-dany-i-oferira-una-programacio-especial-durant-les-festes",
+      "consulta": "2026-12-20T03:19:34+01:00",
+      "sha256": "8ddd74486b75a95177d731721edf229fc3dbf4a64c8e9740bc5a1c0ed52c45ad"
+    },
+    "refuerzos": {
+      "origen": "https://www.trensfm.com/ca/comunicacio/noticies/423-sfm-inicia-aquest-dissabte-els-reforcos-de-tren-dels-caps-de-setmana-que-es-prolongaran-fins-al-17-de-gener",
+      "consulta": "2026-12-20T03:19:35+01:00",
+      "sha256": "eb56289da5809a63a6e384894e1b95f3f3d279b158a6908c67d1e17c3a3abf21"
+    }
+  },
+  "OFE": {
+    "origen": "https://cdn.transportes.gob.es/portal-web-transportes/ferroviario/observatorio/ofe_2024.pdf",
+    "consulta": "2026-12-19T11:09:52+01:00",
+    "sha256": "1b02570d339bf104987e8a7e6084ba545346d129e62d3ec5036b94f36cb2cd5b"
+  },
+  "INE": {
+    "origen": "https://www.ine.es/daco/daco43/notatvir.pdf",
+    "consulta": "2026-12-20T03:19:34+01:00",
+    "sha256": "709eaccd934aa48b11ba4ad5bcdce2054a0446cfc6b446f9310f0789b4acbd66"
+  },
+  "calendario_laboral": {
+    "origen": "https://www.caib.es/sites/calendarilaboral/es/aao_2027/",
+    "consulta": "2026-12-20T03:22:47+01:00",
+    "sha256": "0886935104dd2d34bad3d281a1d18d7d870823c7dfc6899cc2c9a460f5fb298e"
+  },
+  "producción": {
+    "coverage": {
+      "origen": "https://oniel.vercel.app/data/coverage.json",
+      "consulta": "2026-12-20T03:22:47+01:00",
+      "sha256": "3f93dbf2024f0fca576d46f48436884ddc1f5d48a82c3458e463a3d4267f5607"
+    },
+    "index": {
+      "origen": "https://oniel.vercel.app/data/index.json",
+      "consulta": "2026-12-20T03:22:47+01:00",
+      "sha256": "59646a7c9badd6f0bb55434fb20ef28360fe01d3ad81464c5a0010b12390af8b"
+    }
+  },
+  "commit": "c5a32465fdc9b0de493580b690a9866c1ee1ba2d"
+}
