@@ -41,6 +41,7 @@ from portbou import approaches, metres
 from principe_pio import salida_pio
 from rosales import enlace as enlace_rosales
 from sagrera import alignment, girona, replace_lateral
+from sagunt import contraste as sagunt
 from torralba import delicias, torralba
 from trubia import AGUJA as TRUBIA
 from trubia import PASO as SOTO_762
@@ -292,6 +293,9 @@ class Network:
             albacete(lambda k: checked_path(records, k, base), lambda k: project(lines[k]))
         )
         control_granada = granada(
+            lambda k: checked_path(records, k, base), lambda k: project(lines[k])
+        )
+        control_ign["026100150"] = sagunt(
             lambda k: checked_path(records, k, base), lambda k: project(lines[k])
         )
         control_ign["019100040"] = salida_pio(
