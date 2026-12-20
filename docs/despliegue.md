@@ -105,7 +105,7 @@ Cómo se conecta:
 
 El almacenamiento disponible depende del plan y del uso del proyecto. Antes de evaluar un despliegue conviene medir las tablas y sus índices con `pg_total_relation_size` y comprobar el margen durante la transacción. Los recuentos de filas por sí solos no reflejan el espacio que ocupa una recarga.
 
-La importación completa mantiene una sola transacción. Las ediciones ya cargadas se contrastan en tablas temporales que se reutilizan entre ficheros y desaparecen al terminar. [Neon contabiliza las relaciones permanentes](https://github.com/neondatabase/neon/blob/main/pgxn/neon/pagestore_smgr.c#L930-L936) por separado del espacio temporal local. Si falla la importación, se revierte la transacción. Antes de dar por publicada la nueva versión hay que confirmar en Logfire el resultado de la carga y el arranque de la API con el mismo commit.
+La importación completa mantiene una sola transacción. Para cotejar una edición ya guardada se envía un parámetro por columna a PostgreSQL, una tabla y un fichero cada vez. Crear tablas temporales también implica escribir en los catálogos y puede fallar con poco espacio disponible. El cotejo prescinde de esas tablas. Los cambios de datos, índices y registros de importación siguen necesitando espacio. Si falla la importación, se revierte la transacción. Antes de dar por publicada la nueva versión hay que confirmar en Logfire el resultado de la carga y el arranque de la API con el mismo commit.
 
 Para cambiar de base (otro proveedor, o una nueva de Neon): se crea la base vacía, se pega su cadena en `DATABASE_URL` en Render y se lanza un despliegue («Manual Deploy»). El arranque aplica las migraciones e importa los datos; `uv run oniel-data obs estado` dice cuándo ha terminado.
 
