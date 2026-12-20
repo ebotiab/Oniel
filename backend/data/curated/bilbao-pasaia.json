@@ -1,0 +1,1646 @@
+{
+  "line": {
+    "id": "bilbao-pasaia",
+    "name": "Línea de ancho métrico Bilbao-Matiko – Donostia – Pasaia",
+    "short_name": "E1",
+    "sort_order": 143,
+    "zone": "cantabrico",
+    "mode": "ferrocarril",
+    "infrastructure_manager": "ets",
+    "gauge_mm": 1000,
+    "electrification": "1,5 kV CC",
+    "max_speed_kmh": 90,
+    "tracks": 2,
+    "reference_length_km": 117.92,
+    "status": "disponible",
+    "verification_source_id": "euskotren-e1",
+    "description": "La E1 sale de Matiko y atraviesa Bilbao bajo tierra. Desde Etxebarri remonta el valle del Ibaizabal hasta Durango. Después de Zaldibar cruza a Gipuzkoa y baja por Ermua, Eibar y Elgoibar hasta la desembocadura del Deba.\n\nLa línea vuelve al interior para llegar a Zumaia por Arroa. Desde Zarautz sigue por Aia-Orio y Usurbil. En Donostia, los trenes pasan por Lugaritz, Bentaberri y Kontxa-Zentroa antes de llegar a Amara. El último tramo va por Anoeta y Altza hasta la estación de Euskotren en Pasaia.",
+    "geometry_source": {
+      "source_id": "osm-relation-7353798",
+      "parts": [
+        {
+          "source_id": "osm-relation-7353798",
+          "file": "raw/osm/bilbao-pasaia_2026-12-20.geojson",
+          "geojson_id": "bilbao-pasaia",
+          "from": [
+            -2.9254531,
+            43.2690417
+          ],
+          "to": [
+            -1.91787,
+            43.3171642
+          ]
+        }
+      ]
+    }
+  },
+  "operators": [
+    {
+      "id": "ets",
+      "name": "Euskal Trenbide Sarea",
+      "role": "administrador_infraestructura",
+      "source_id": "ets-red"
+    },
+    {
+      "id": "euskotren",
+      "name": "Euskotren",
+      "role": "operador",
+      "source_id": "euskotren-e1-gtfs",
+      "timetable": "no_oficial"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "bilbao-matiko",
+      "name": "Bilbao-Matiko",
+      "kind": "estacion",
+      "rank": "principal",
+      "source_id": "osm-relation-7353798",
+      "position": {
+        "lon": -2.9254531,
+        "lat": 43.2690417
+      },
+      "description": "La E1 sale de Matiko hacia Uribarri y el Casco Viejo de Bilbao."
+    },
+    {
+      "id": "uribarri-bilbao",
+      "name": "Uribarri",
+      "kind": "estacion",
+      "rank": "secundario",
+      "source_id": "osm-relation-7353798",
+      "position": {
+        "lon": -2.9199332,
+        "lat": 43.2668502
+      }
+    },
+    {
+      "id": "bilbao-zazpikaleak",
+      "name": "Zazpikaleak / Casco Viejo",
+      "kind": "estacion",
+      "rank": "principal",
+      "source_id": "osm-relation-7353798",
+      "position": {
+        "lon": -2.9218139,
+        "lat": 43.2602112
+      }
+    },
+    {
+      "id": "zurbaranbarri-bilbao",
+      "name": "Zurbaranbarri",
+      "kind": "estacion",
+      "rank": "secundario",
+      "source_id": "osm-relation-7353798",
+      "position": {
+        "lon": -2.9137301,
+        "lat": 43.2637389
+      }
+    },
+    {
+      "id": "txurdinaga-bilbao",
+      "name": "Txurdinaga",
+      "kind": "estacion",
+      "rank": "secundario",
+      "source_id": "osm-relation-7353798",
+      "position": {
+        "lon": -2.9063583,
+        "lat": 43.2591223
+      }
+    },
+    {
+      "id": "otxarkoaga-bilbao",
+      "name": "Otxarkoaga",
+      "kind": "estacion",
+      "rank": "secundario",
+      "source_id": "osm-relation-7353798",
+      "position": {
+        "lon": -2.8986054,
+        "lat": 43.2586971
+      }
+    },
+    {
+      "id": "kukullaga-etxebarri",
+      "name": "Kukullaga",
+      "kind": "estacion",
+      "rank": "secundario",
+      "source_id": "osm-relation-7353798",
+      "position": {
+        "lon": -2.8896474,
+        "lat": 43.251136
+      }
+    },
+    {
+      "id": "etxebarri",
+      "name": "Etxebarri",
+      "kind": "estacion",
+      "rank": "principal",
+      "source_id": "osm-relation-7353798",
+      "position": {
+        "lon": -2.8904282,
+        "lat": 43.2451555
+      }
+    },
+    {
+      "id": "ariz-basauri",
+      "name": "Ariz",
+      "kind": "estacion",
+      "rank": "secundario",
+      "source_id": "osm-relation-7353798",
+      "position": {
+        "lon": -2.8789548,
+        "lat": 43.2398145
+      }
+    },
+    {
+      "id": "zuhatzu-galdakao",
+      "name": "Zuhatzu",
+      "kind": "estacion",
+      "rank": "secundario",
+      "source_id": "osm-relation-7353798",
+      "position": {
+        "lon": -2.8539361,
+        "lat": 43.2288012
+      }
+    },
+    {
+      "id": "usansolo",
+      "name": "Usansolo",
+      "kind": "estacion",
+      "rank": "secundario",
+      "source_id": "osm-relation-7353798",
+      "position": {
+        "lon": -2.821712,
+        "lat": 43.2177305
+      }
+    },
+    {
+      "id": "bedia",
+      "name": "Bedia",
+      "kind": "estacion",
+      "rank": "secundario",
+      "source_id": "osm-relation-7353798",
+      "position": {
+        "lon": -2.7976142,
+        "lat": 43.2061345
+      }
+    },
+    {
+      "id": "lemoa",
+      "name": "Lemoa",
+      "kind": "estacion",
+      "rank": "principal",
+      "source_id": "osm-relation-7353798",
+      "position": {
+        "lon": -2.7753823,
+        "lat": 43.2070832
+      }
+    },
+    {
+      "id": "amorebieta-geltokia",
+      "name": "Amorebieta",
+      "kind": "estacion",
+      "rank": "principal",
+      "source_id": "osm-relation-7353798",
+      "position": {
+        "lon": -2.7358695,
+        "lat": 43.2164193
+      }
+    },
+    {
+      "id": "euba-amorebieta",
+      "name": "Euba",
+      "kind": "estacion",
+      "rank": "secundario",
+      "source_id": "osm-relation-7353798",
+      "position": {
+        "lon": -2.6969306,
+        "lat": 43.1946869
+      }
+    },
+    {
+      "id": "durango",
+      "name": "Durango",
+      "kind": "estacion",
+      "rank": "principal",
+      "source_id": "osm-relation-7353798",
+      "position": {
+        "lon": -2.6343985,
+        "lat": 43.1693941
+      }
+    },
+    {
+      "id": "trana-abadino",
+      "name": "Traña",
+      "kind": "estacion",
+      "rank": "secundario",
+      "source_id": "osm-relation-7353798",
+      "position": {
+        "lon": -2.6120396,
+        "lat": 43.1651031
+      }
+    },
+    {
+      "id": "cambio-lebario",
+      "name": "Lebario",
+      "kind": "referencia",
+      "rank": "secundario",
+      "source_id": "osm-relation-7353798",
+      "position": {
+        "lon": -2.5935706,
+        "lat": 43.1673618
+      },
+      "description": "Aquí cambia el número de vías de la E1."
+    },
+    {
+      "id": "berriz",
+      "name": "Berriz",
+      "kind": "estacion",
+      "rank": "secundario",
+      "source_id": "osm-relation-7353798",
+      "position": {
+        "lon": -2.5744774,
+        "lat": 43.1684185
+      }
+    },
+    {
+      "id": "zaldibar",
+      "name": "Zaldibar",
+      "kind": "estacion",
+      "rank": "secundario",
+      "source_id": "osm-relation-7353798",
+      "position": {
+        "lon": -2.5482208,
+        "lat": 43.1716569
+      }
+    },
+    {
+      "id": "cambio-ermua-oeste",
+      "name": "Entrada de Ermua",
+      "kind": "referencia",
+      "rank": "secundario",
+      "source_id": "osm-relation-7353798",
+      "position": {
+        "lon": -2.5060416,
+        "lat": 43.1765603
+      },
+      "description": "Aquí cambia el número de vías de la E1."
+    },
+    {
+      "id": "ermua",
+      "name": "Ermua",
+      "kind": "estacion",
+      "rank": "principal",
+      "source_id": "osm-relation-7353798",
+      "position": {
+        "lon": -2.501304,
+        "lat": 43.1847101
+      }
+    },
+    {
+      "id": "cambio-ermua-este",
+      "name": "Salida de Ermua",
+      "kind": "referencia",
+      "rank": "secundario",
+      "source_id": "osm-relation-7353798",
+      "position": {
+        "lon": -2.4991518,
+        "lat": 43.1844915
+      },
+      "description": "Aquí cambia el número de vías de la E1."
+    },
+    {
+      "id": "errotabarri-ermua",
+      "name": "Errotabarri",
+      "kind": "estacion",
+      "rank": "secundario",
+      "source_id": "osm-relation-7353798",
+      "position": {
+        "lon": -2.4987876,
+        "lat": 43.1831193
+      }
+    },
+    {
+      "id": "san-lorentzo-ermua",
+      "name": "San Lorentzo",
+      "kind": "estacion",
+      "rank": "secundario",
+      "source_id": "osm-relation-7353798",
+      "position": {
+        "lon": -2.4955357,
+        "lat": 43.1794734
+      }
+    },
+    {
+      "id": "cambio-unibertsitatea-oeste",
+      "name": "Entrada de Unibertsitatea",
+      "kind": "referencia",
+      "rank": "secundario",
+      "source_id": "osm-relation-7353798",
+      "position": {
+        "lon": -2.4939653,
+        "lat": 43.1789616
+      },
+      "description": "Aquí cambia el número de vías de la E1."
+    },
+    {
+      "id": "unibertsitatea-eibar",
+      "name": "Unibertsitatea",
+      "kind": "estacion",
+      "rank": "secundario",
+      "source_id": "osm-relation-7353798",
+      "position": {
+        "lon": -2.4873302,
+        "lat": 43.1806928
+      }
+    },
+    {
+      "id": "cambio-unibertsitatea-este",
+      "name": "Salida de Unibertsitatea",
+      "kind": "referencia",
+      "rank": "secundario",
+      "source_id": "osm-relation-7353798",
+      "position": {
+        "lon": -2.4847685,
+        "lat": 43.1816326
+      },
+      "description": "Aquí cambia el número de vías de la E1."
+    },
+    {
+      "id": "cambio-amana-oeste",
+      "name": "Entrada de Amaña",
+      "kind": "referencia",
+      "rank": "secundario",
+      "source_id": "osm-relation-7353798",
+      "position": {
+        "lon": -2.4816088,
+        "lat": 43.1836809
+      },
+      "description": "Aquí cambia el número de vías de la E1."
+    },
+    {
+      "id": "amana-eibar",
+      "name": "Amaña",
+      "kind": "estacion",
+      "rank": "secundario",
+      "source_id": "osm-relation-7353798",
+      "position": {
+        "lon": -2.4803071,
+        "lat": 43.1845743
+      }
+    },
+    {
+      "id": "ardantza-eibar",
+      "name": "Ardantza",
+      "kind": "estacion",
+      "rank": "secundario",
+      "source_id": "osm-relation-7353798",
+      "position": {
+        "lon": -2.4743852,
+        "lat": 43.1846348
+      }
+    },
+    {
+      "id": "cambio-ardantza-este",
+      "name": "Salida de Ardantza",
+      "kind": "referencia",
+      "rank": "secundario",
+      "source_id": "osm-relation-7353798",
+      "position": {
+        "lon": -2.4735209,
+        "lat": 43.1848174
+      },
+      "description": "Aquí cambia el número de vías de la E1."
+    },
+    {
+      "id": "cambio-eibar-oeste",
+      "name": "Entrada de Eibar",
+      "kind": "referencia",
+      "rank": "secundario",
+      "source_id": "osm-relation-7353798",
+      "position": {
+        "lon": -2.4668857,
+        "lat": 43.1868434
+      },
+      "description": "Aquí cambia el número de vías de la E1."
+    },
+    {
+      "id": "eibar",
+      "name": "Eibar",
+      "kind": "estacion",
+      "rank": "principal",
+      "source_id": "osm-relation-7353798",
+      "position": {
+        "lon": -2.465158,
+        "lat": 43.1872194
+      }
+    },
+    {
+      "id": "azitain-eibar",
+      "name": "Azitain",
+      "kind": "estacion",
+      "rank": "secundario",
+      "source_id": "osm-relation-7353798",
+      "position": {
+        "lon": -2.4551018,
+        "lat": 43.1904204
+      }
+    },
+    {
+      "id": "cambio-azitain-este",
+      "name": "Salida de Azitain",
+      "kind": "referencia",
+      "rank": "secundario",
+      "source_id": "osm-relation-7353798",
+      "position": {
+        "lon": -2.4531652,
+        "lat": 43.1904585
+      },
+      "description": "Aquí cambia el número de vías de la E1."
+    },
+    {
+      "id": "elgoibar",
+      "name": "Elgoibar",
+      "kind": "estacion",
+      "rank": "principal",
+      "source_id": "osm-relation-7353798",
+      "position": {
+        "lon": -2.4157286,
+        "lat": 43.2135718
+      }
+    },
+    {
+      "id": "toletxegain-elgoibar",
+      "name": "Toletxegain",
+      "kind": "estacion",
+      "rank": "secundario",
+      "source_id": "osm-relation-7353798",
+      "position": {
+        "lon": -2.4086828,
+        "lat": 43.2176706
+      }
+    },
+    {
+      "id": "altzola-elgoibar",
+      "name": "Altzola",
+      "kind": "estacion",
+      "rank": "secundario",
+      "source_id": "osm-relation-7353798",
+      "position": {
+        "lon": -2.3995191,
+        "lat": 43.2358159
+      }
+    },
+    {
+      "id": "mendaro",
+      "name": "Mendaro",
+      "kind": "estacion",
+      "rank": "principal",
+      "source_id": "osm-relation-7353798",
+      "position": {
+        "lon": -2.3878923,
+        "lat": 43.2523268
+      }
+    },
+    {
+      "id": "deba",
+      "name": "Deba",
+      "kind": "estacion",
+      "rank": "principal",
+      "source_id": "osm-relation-7353798",
+      "position": {
+        "lon": -2.3555538,
+        "lat": 43.2936814
+      }
+    },
+    {
+      "id": "arroa-zestoa",
+      "name": "Arroa",
+      "kind": "estacion",
+      "rank": "secundario",
+      "source_id": "osm-relation-7353798",
+      "position": {
+        "lon": -2.2706304,
+        "lat": 43.2784369
+      },
+      "description": "El cuadro de Euskotren incluye paradas en Arroa en dirección a Deba que faltan en el horario digital. Conviene comprobar la hora con el operador."
+    },
+    {
+      "id": "zumaia",
+      "name": "Zumaia",
+      "kind": "estacion",
+      "rank": "principal",
+      "source_id": "osm-relation-7353798",
+      "position": {
+        "lon": -2.2517793,
+        "lat": 43.291498
+      }
+    },
+    {
+      "id": "cambio-zarautz-oeste",
+      "name": "Entrada de Zarautz",
+      "kind": "referencia",
+      "rank": "secundario",
+      "source_id": "osm-relation-7353798",
+      "position": {
+        "lon": -2.1718565,
+        "lat": 43.2843401
+      },
+      "description": "Aquí cambia el número de vías de la E1."
+    },
+    {
+      "id": "zarautz",
+      "name": "Zarautz",
+      "kind": "estacion",
+      "rank": "principal",
+      "source_id": "osm-relation-7353798",
+      "position": {
+        "lon": -2.1706865,
+        "lat": 43.2841827
+      }
+    },
+    {
+      "id": "cambio-zarautz-este",
+      "name": "Salida de Zarautz",
+      "kind": "referencia",
+      "rank": "secundario",
+      "source_id": "osm-relation-7353798",
+      "position": {
+        "lon": -2.1675762,
+        "lat": 43.2838556
+      },
+      "description": "Aquí cambia el número de vías de la E1."
+    },
+    {
+      "id": "san-pelaio-zarautz",
+      "name": "San Pelaio",
+      "kind": "estacion",
+      "rank": "secundario",
+      "source_id": "osm-relation-7353798",
+      "position": {
+        "lon": -2.1603206,
+        "lat": 43.283493
+      }
+    },
+    {
+      "id": "cambio-aia-orio-oeste",
+      "name": "Entrada de Aia-Orio",
+      "kind": "referencia",
+      "rank": "secundario",
+      "source_id": "osm-relation-7353798",
+      "position": {
+        "lon": -2.1292654,
+        "lat": 43.2724039
+      },
+      "description": "Aquí cambia el número de vías de la E1."
+    },
+    {
+      "id": "aia-orio",
+      "name": "Aia-Orio",
+      "kind": "estacion",
+      "rank": "principal",
+      "source_id": "osm-relation-7353798",
+      "position": {
+        "lon": -2.1264637,
+        "lat": 43.274244
+      }
+    },
+    {
+      "id": "cambio-aia-orio-este",
+      "name": "Salida de Aia-Orio",
+      "kind": "referencia",
+      "rank": "secundario",
+      "source_id": "osm-relation-7353798",
+      "position": {
+        "lon": -2.1150757,
+        "lat": 43.2724151
+      },
+      "description": "Aquí cambia el número de vías de la E1."
+    },
+    {
+      "id": "usurbil",
+      "name": "Usurbil",
+      "kind": "estacion",
+      "rank": "principal",
+      "source_id": "osm-relation-7353798",
+      "position": {
+        "lon": -2.0522332,
+        "lat": 43.2685386
+      }
+    },
+    {
+      "id": "cambio-lasarte",
+      "name": "Acceso a Donostia por Lasarte-Oria",
+      "kind": "referencia",
+      "rank": "secundario",
+      "source_id": "osm-relation-7353798",
+      "position": {
+        "lon": -2.026105,
+        "lat": 43.2772075
+      },
+      "description": "Aquí cambia el número de vías de la E1."
+    },
+    {
+      "id": "errekalde-donostia",
+      "name": "Errekalde",
+      "kind": "estacion",
+      "rank": "secundario",
+      "source_id": "osm-relation-7353798",
+      "position": {
+        "lon": -2.0074458,
+        "lat": 43.2787829
+      }
+    },
+    {
+      "id": "anorga-donostia",
+      "name": "Añorga",
+      "kind": "estacion",
+      "rank": "secundario",
+      "source_id": "osm-relation-7353798",
+      "position": {
+        "lon": -1.9946919,
+        "lat": 43.2918152
+      }
+    },
+    {
+      "id": "lugaritz-donostia",
+      "name": "Lugaritz",
+      "kind": "estacion",
+      "rank": "secundario",
+      "source_id": "osm-relation-7353798",
+      "position": {
+        "lon": -2.0002842,
+        "lat": 43.3027278
+      }
+    },
+    {
+      "id": "bentaberri-donostia",
+      "name": "Bentaberri",
+      "kind": "estacion",
+      "rank": "secundario",
+      "source_id": "osm-relation-7353798",
+      "position": {
+        "lon": -2.0040599,
+        "lat": 43.3105577
+      }
+    },
+    {
+      "id": "kontxa-zentroa-donostia",
+      "name": "Kontxa-Zentroa",
+      "kind": "estacion",
+      "rank": "secundario",
+      "source_id": "osm-relation-7353798",
+      "position": {
+        "lon": -1.9836069,
+        "lat": 43.3170889
+      }
+    },
+    {
+      "id": "amara-donostia",
+      "name": "Donostia-Amara",
+      "kind": "estacion",
+      "rank": "principal",
+      "source_id": "osm-relation-7353798",
+      "position": {
+        "lon": -1.9822058,
+        "lat": 43.310401
+      },
+      "description": "Desde el 21 de noviembre de 2026, la E1 llega desde Lugaritz a la nueva estación de Amara por Bentaberri y Kontxa-Zentroa. Los trenes continúan hacia Anoeta y Pasaia."
+    },
+    {
+      "id": "anoeta-donostia",
+      "name": "Anoeta",
+      "kind": "estacion",
+      "rank": "secundario",
+      "source_id": "osm-relation-7353798",
+      "position": {
+        "lon": -1.9748184,
+        "lat": 43.3022755
+      }
+    },
+    {
+      "id": "loiola-donostia",
+      "name": "Loiola",
+      "kind": "estacion",
+      "rank": "secundario",
+      "source_id": "osm-relation-7353798",
+      "position": {
+        "lon": -1.9679718,
+        "lat": 43.3104995
+      }
+    },
+    {
+      "id": "intxaurrondo-donostia",
+      "name": "Intxaurrondo",
+      "kind": "estacion",
+      "rank": "secundario",
+      "source_id": "osm-relation-7353798",
+      "position": {
+        "lon": -1.9548557,
+        "lat": 43.3142586
+      }
+    },
+    {
+      "id": "herrera-donostia",
+      "name": "Herrera",
+      "kind": "estacion",
+      "rank": "secundario",
+      "source_id": "osm-relation-7353798",
+      "position": {
+        "lon": -1.9375785,
+        "lat": 43.3199851
+      }
+    },
+    {
+      "id": "altza-donostia",
+      "name": "Altza",
+      "kind": "estacion",
+      "rank": "secundario",
+      "source_id": "osm-relation-7353798",
+      "position": {
+        "lon": -1.9310866,
+        "lat": 43.3163853
+      }
+    },
+    {
+      "id": "pasaia-euskotren",
+      "name": "Pasaia (Euskotren)",
+      "kind": "estacion",
+      "rank": "principal",
+      "source_id": "osm-relation-7353798",
+      "position": {
+        "lon": -1.91787,
+        "lat": 43.3171642
+      },
+      "description": "Aquí termina la E1. La estación de Pasaia de la línea de Adif a Irún está en otro trazado."
+    }
+  ],
+  "attribute_sections": [
+    {
+      "attribute": "gauge",
+      "from_node": "bilbao-matiko",
+      "to_node": "pasaia-euskotren",
+      "value": "metrico",
+      "source_id": "osm-relation-7353798",
+      "checked_on": "2026-12-20",
+      "note": "Las dos relaciones de la E1 indican 1.000 mm en todas las vías."
+    },
+    {
+      "attribute": "electrification",
+      "from_node": "bilbao-matiko",
+      "to_node": "pasaia-euskotren",
+      "value": "1,5 kV CC",
+      "source_id": "osm-relation-7353798",
+      "checked_on": "2026-12-20",
+      "note": "Las vías de la E1 tienen catenaria de 1.500 V en corriente continua."
+    },
+    {
+      "attribute": "bloqueo",
+      "from_node": "bilbao-matiko",
+      "to_node": "pasaia-euskotren",
+      "value": "sin_dato_publicado",
+      "source_id": "ets-red",
+      "checked_on": "2026-12-20",
+      "note": "ETS publica totales de la red. Falta confirmar el bloqueo en cada tramo de la E1."
+    },
+    {
+      "attribute": "proteccion_tren",
+      "from_node": "bilbao-matiko",
+      "to_node": "pasaia-euskotren",
+      "value": "sin_dato_publicado",
+      "source_id": "ets-red",
+      "checked_on": "2026-12-20",
+      "note": "ETS publica totales de la red. Falta confirmar la protección del tren en cada tramo de la E1."
+    },
+    {
+      "attribute": "mando",
+      "from_node": "bilbao-matiko",
+      "to_node": "pasaia-euskotren",
+      "value": "sin_dato_publicado",
+      "source_id": "ets-red",
+      "checked_on": "2026-12-20",
+      "note": "ETS publica totales de la red. Falta confirmar el sistema de mando en cada tramo de la E1."
+    },
+    {
+      "attribute": "tracks",
+      "from_node": "bilbao-matiko",
+      "to_node": "cambio-lebario",
+      "value": 2,
+      "source_id": "osm-relation-7353812",
+      "checked_on": "2026-12-20",
+      "note": "Las relaciones 7353798 y 7353812 siguen vías distintas de la misma plataforma."
+    },
+    {
+      "attribute": "tracks",
+      "from_node": "cambio-lebario",
+      "to_node": "cambio-ermua-oeste",
+      "value": 1,
+      "source_id": "osm-relation-7353812",
+      "checked_on": "2026-12-20",
+      "note": "Los dos sentidos comparten la vía general. Los apartaderos para cruces se cuentan como parte de la vía única."
+    },
+    {
+      "attribute": "tracks",
+      "from_node": "cambio-ermua-oeste",
+      "to_node": "cambio-ermua-este",
+      "value": 2,
+      "source_id": "osm-relation-7353812",
+      "checked_on": "2026-12-20",
+      "note": "Las relaciones 7353798 y 7353812 siguen vías distintas de la misma plataforma."
+    },
+    {
+      "attribute": "tracks",
+      "from_node": "cambio-ermua-este",
+      "to_node": "cambio-unibertsitatea-oeste",
+      "value": 1,
+      "source_id": "osm-relation-7353812",
+      "checked_on": "2026-12-20",
+      "note": "Los dos sentidos comparten la vía general. Los apartaderos para cruces se cuentan como parte de la vía única."
+    },
+    {
+      "attribute": "tracks",
+      "from_node": "cambio-unibertsitatea-oeste",
+      "to_node": "cambio-unibertsitatea-este",
+      "value": 2,
+      "source_id": "osm-relation-7353812",
+      "checked_on": "2026-12-20",
+      "note": "Las relaciones 7353798 y 7353812 siguen vías distintas de la misma plataforma."
+    },
+    {
+      "attribute": "tracks",
+      "from_node": "cambio-unibertsitatea-este",
+      "to_node": "cambio-amana-oeste",
+      "value": 1,
+      "source_id": "osm-relation-7353812",
+      "checked_on": "2026-12-20",
+      "note": "Los dos sentidos comparten la vía general. Los apartaderos para cruces se cuentan como parte de la vía única."
+    },
+    {
+      "attribute": "tracks",
+      "from_node": "cambio-amana-oeste",
+      "to_node": "cambio-ardantza-este",
+      "value": 2,
+      "source_id": "osm-relation-7353812",
+      "checked_on": "2026-12-20",
+      "note": "Las relaciones 7353798 y 7353812 siguen vías distintas de la misma plataforma."
+    },
+    {
+      "attribute": "tracks",
+      "from_node": "cambio-ardantza-este",
+      "to_node": "cambio-eibar-oeste",
+      "value": 1,
+      "source_id": "osm-relation-7353812",
+      "checked_on": "2026-12-20",
+      "note": "Los dos sentidos comparten la vía general. Los apartaderos para cruces se cuentan como parte de la vía única."
+    },
+    {
+      "attribute": "tracks",
+      "from_node": "cambio-eibar-oeste",
+      "to_node": "cambio-azitain-este",
+      "value": 2,
+      "source_id": "osm-relation-7353812",
+      "checked_on": "2026-12-20",
+      "note": "Las relaciones 7353798 y 7353812 siguen vías distintas de la misma plataforma."
+    },
+    {
+      "attribute": "tracks",
+      "from_node": "cambio-azitain-este",
+      "to_node": "cambio-zarautz-oeste",
+      "value": 1,
+      "source_id": "osm-relation-7353812",
+      "checked_on": "2026-12-20",
+      "note": "Los dos sentidos comparten la vía general. Los apartaderos para cruces se cuentan como parte de la vía única."
+    },
+    {
+      "attribute": "tracks",
+      "from_node": "cambio-zarautz-oeste",
+      "to_node": "cambio-zarautz-este",
+      "value": 2,
+      "source_id": "osm-relation-7353812",
+      "checked_on": "2026-12-20",
+      "note": "Las relaciones 7353798 y 7353812 siguen vías distintas de la misma plataforma."
+    },
+    {
+      "attribute": "tracks",
+      "from_node": "cambio-zarautz-este",
+      "to_node": "cambio-aia-orio-oeste",
+      "value": 1,
+      "source_id": "osm-relation-7353812",
+      "checked_on": "2026-12-20",
+      "note": "Los dos sentidos comparten la vía general. Los apartaderos para cruces se cuentan como parte de la vía única."
+    },
+    {
+      "attribute": "tracks",
+      "from_node": "cambio-aia-orio-oeste",
+      "to_node": "cambio-aia-orio-este",
+      "value": 2,
+      "source_id": "osm-relation-7353812",
+      "checked_on": "2026-12-20",
+      "note": "Las relaciones 7353798 y 7353812 siguen vías distintas de la misma plataforma."
+    },
+    {
+      "attribute": "tracks",
+      "from_node": "cambio-aia-orio-este",
+      "to_node": "cambio-lasarte",
+      "value": 1,
+      "source_id": "osm-relation-7353812",
+      "checked_on": "2026-12-20",
+      "note": "Los dos sentidos comparten la vía general. Los apartaderos para cruces se cuentan como parte de la vía única."
+    },
+    {
+      "attribute": "tracks",
+      "from_node": "cambio-lasarte",
+      "to_node": "pasaia-euskotren",
+      "value": 2,
+      "source_id": "osm-relation-7353812",
+      "checked_on": "2026-12-20",
+      "note": "Las relaciones 7353798 y 7353812 siguen vías distintas de la misma plataforma."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "bilbao-matiko",
+      "to_node": "uribarri-bilbao",
+      "value": 55,
+      "source_id": "osm-relation-7353798",
+      "checked_on": "2026-12-20",
+      "note": "Máxima de 55 km/h entre las vías con límite indicado en las relaciones 7353798 y 7353812."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "uribarri-bilbao",
+      "to_node": "bilbao-zazpikaleak",
+      "value": 90,
+      "source_id": "osm-relation-7353798",
+      "checked_on": "2026-12-20",
+      "note": "Máxima de 90 km/h entre las vías con límite indicado en las relaciones 7353798 y 7353812."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "bilbao-zazpikaleak",
+      "to_node": "zurbaranbarri-bilbao",
+      "value": 85,
+      "source_id": "osm-relation-7353798",
+      "checked_on": "2026-12-20",
+      "note": "Máxima de 85 km/h entre las vías con límite indicado en las relaciones 7353798 y 7353812."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "zurbaranbarri-bilbao",
+      "to_node": "txurdinaga-bilbao",
+      "value": 85,
+      "source_id": "osm-relation-7353798",
+      "checked_on": "2026-12-20",
+      "note": "Máxima de 85 km/h entre las vías con límite indicado en las relaciones 7353798 y 7353812."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "txurdinaga-bilbao",
+      "to_node": "otxarkoaga-bilbao",
+      "value": 75,
+      "source_id": "osm-relation-7353798",
+      "checked_on": "2026-12-20",
+      "note": "Máxima de 75 km/h entre las vías con límite indicado en las relaciones 7353798 y 7353812."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "otxarkoaga-bilbao",
+      "to_node": "kukullaga-etxebarri",
+      "value": 75,
+      "source_id": "osm-relation-7353798",
+      "checked_on": "2026-12-20",
+      "note": "Máxima de 75 km/h entre las vías con límite indicado en las relaciones 7353798 y 7353812."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "kukullaga-etxebarri",
+      "to_node": "etxebarri",
+      "value": 65,
+      "source_id": "osm-relation-7353798",
+      "checked_on": "2026-12-20",
+      "note": "Máxima de 65 km/h entre las vías con límite indicado en las relaciones 7353798 y 7353812."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "etxebarri",
+      "to_node": "ariz-basauri",
+      "value": 65,
+      "source_id": "osm-relation-7353798",
+      "checked_on": "2026-12-20",
+      "note": "Máxima de 65 km/h entre las vías con límite indicado en las relaciones 7353798 y 7353812."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "ariz-basauri",
+      "to_node": "zuhatzu-galdakao",
+      "value": 80,
+      "source_id": "osm-relation-7353798",
+      "checked_on": "2026-12-20",
+      "note": "Máxima de 80 km/h entre las vías con límite indicado en las relaciones 7353798 y 7353812."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "zuhatzu-galdakao",
+      "to_node": "usansolo",
+      "value": 80,
+      "source_id": "osm-relation-7353798",
+      "checked_on": "2026-12-20",
+      "note": "Máxima de 80 km/h entre las vías con límite indicado en las relaciones 7353798 y 7353812."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "usansolo",
+      "to_node": "bedia",
+      "value": 80,
+      "source_id": "osm-relation-7353798",
+      "checked_on": "2026-12-20",
+      "note": "Máxima de 80 km/h entre las vías con límite indicado en las relaciones 7353798 y 7353812."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "bedia",
+      "to_node": "lemoa",
+      "value": 80,
+      "source_id": "osm-relation-7353798",
+      "checked_on": "2026-12-20",
+      "note": "Máxima de 80 km/h entre las vías con límite indicado en las relaciones 7353798 y 7353812."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "lemoa",
+      "to_node": "amorebieta-geltokia",
+      "value": 80,
+      "source_id": "osm-relation-7353798",
+      "checked_on": "2026-12-20",
+      "note": "Máxima de 80 km/h entre las vías con límite indicado en las relaciones 7353798 y 7353812."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "amorebieta-geltokia",
+      "to_node": "euba-amorebieta",
+      "value": 85,
+      "source_id": "osm-relation-7353798",
+      "checked_on": "2026-12-20",
+      "note": "Máxima de 85 km/h entre las vías con límite indicado en las relaciones 7353798 y 7353812."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "euba-amorebieta",
+      "to_node": "durango",
+      "value": 85,
+      "source_id": "osm-relation-7353798",
+      "checked_on": "2026-12-20",
+      "note": "Máxima de 85 km/h entre las vías con límite indicado en las relaciones 7353798 y 7353812."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "durango",
+      "to_node": "trana-abadino",
+      "value": 85,
+      "source_id": "osm-relation-7353798",
+      "checked_on": "2026-12-20",
+      "note": "Máxima de 85 km/h entre las vías con límite indicado en las relaciones 7353798 y 7353812."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "trana-abadino",
+      "to_node": "cambio-lebario",
+      "value": 85,
+      "source_id": "osm-relation-7353798",
+      "checked_on": "2026-12-20",
+      "note": "Máxima de 85 km/h entre las vías con límite indicado en las relaciones 7353798 y 7353812."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "cambio-lebario",
+      "to_node": "berriz",
+      "value": 80,
+      "source_id": "osm-relation-7353798",
+      "checked_on": "2026-12-20",
+      "note": "Máxima de 80 km/h entre las vías con límite indicado en las relaciones 7353798 y 7353812. Solo hay límites en parte del recorrido."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "berriz",
+      "to_node": "zaldibar",
+      "value": 80,
+      "source_id": "osm-relation-7353798",
+      "checked_on": "2026-12-20",
+      "note": "Máxima de 80 km/h entre las vías con límite indicado en las relaciones 7353798 y 7353812. Solo hay límites en parte del recorrido."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "zaldibar",
+      "to_node": "cambio-ermua-oeste",
+      "value": 80,
+      "source_id": "osm-relation-7353798",
+      "checked_on": "2026-12-20",
+      "note": "Máxima de 80 km/h entre las vías con límite indicado en las relaciones 7353798 y 7353812."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "cambio-ermua-oeste",
+      "to_node": "ermua",
+      "value": 65,
+      "source_id": "osm-relation-7353798",
+      "checked_on": "2026-12-20",
+      "note": "Máxima de 65 km/h entre las vías con límite indicado en las relaciones 7353798 y 7353812. Solo hay límites en parte del recorrido."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "ermua",
+      "to_node": "cambio-ermua-este",
+      "value": 40,
+      "source_id": "osm-relation-7353798",
+      "checked_on": "2026-12-20",
+      "note": "Máxima de 40 km/h entre las vías con límite indicado en las relaciones 7353798 y 7353812. Solo hay límites en parte del recorrido."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "cambio-ermua-este",
+      "to_node": "errotabarri-ermua",
+      "value": 80,
+      "source_id": "osm-relation-7353798",
+      "checked_on": "2026-12-20",
+      "note": "Máxima de 80 km/h entre las vías con límite indicado en las relaciones 7353798 y 7353812."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "errotabarri-ermua",
+      "to_node": "san-lorentzo-ermua",
+      "value": 65,
+      "source_id": "osm-relation-7353798",
+      "checked_on": "2026-12-20",
+      "note": "Máxima de 65 km/h entre las vías con límite indicado en las relaciones 7353798 y 7353812."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "san-lorentzo-ermua",
+      "to_node": "cambio-unibertsitatea-oeste",
+      "value": 40,
+      "source_id": "osm-relation-7353798",
+      "checked_on": "2026-12-20",
+      "note": "Máxima de 40 km/h entre las vías con límite indicado en las relaciones 7353798 y 7353812."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "cambio-unibertsitatea-oeste",
+      "to_node": "unibertsitatea-eibar",
+      "value": 40,
+      "source_id": "osm-relation-7353798",
+      "checked_on": "2026-12-20",
+      "note": "Máxima de 40 km/h entre las vías con límite indicado en las relaciones 7353798 y 7353812."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "unibertsitatea-eibar",
+      "to_node": "cambio-unibertsitatea-este",
+      "value": 40,
+      "source_id": "osm-relation-7353798",
+      "checked_on": "2026-12-20",
+      "note": "Máxima de 40 km/h entre las vías con límite indicado en las relaciones 7353798 y 7353812."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "cambio-unibertsitatea-este",
+      "to_node": "cambio-amana-oeste",
+      "value": 65,
+      "source_id": "osm-relation-7353798",
+      "checked_on": "2026-12-20",
+      "note": "Máxima de 65 km/h entre las vías con límite indicado en las relaciones 7353798 y 7353812."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "cambio-amana-oeste",
+      "to_node": "amana-eibar",
+      "value": 40,
+      "source_id": "osm-relation-7353798",
+      "checked_on": "2026-12-20",
+      "note": "Máxima de 40 km/h entre las vías con límite indicado en las relaciones 7353798 y 7353812."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "amana-eibar",
+      "to_node": "ardantza-eibar",
+      "value": 40,
+      "source_id": "osm-relation-7353798",
+      "checked_on": "2026-12-20",
+      "note": "Máxima de 40 km/h entre las vías con límite indicado en las relaciones 7353798 y 7353812."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "ardantza-eibar",
+      "to_node": "cambio-ardantza-este",
+      "value": 35,
+      "source_id": "osm-relation-7353798",
+      "checked_on": "2026-12-20",
+      "note": "Máxima de 35 km/h entre las vías con límite indicado en las relaciones 7353798 y 7353812."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "cambio-ardantza-este",
+      "to_node": "cambio-eibar-oeste",
+      "value": 80,
+      "source_id": "osm-relation-7353798",
+      "checked_on": "2026-12-20",
+      "note": "Máxima de 80 km/h entre las vías con límite indicado en las relaciones 7353798 y 7353812."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "cambio-eibar-oeste",
+      "to_node": "eibar",
+      "value": 30,
+      "source_id": "osm-relation-7353798",
+      "checked_on": "2026-12-20",
+      "note": "Máxima de 30 km/h entre las vías con límite indicado en las relaciones 7353798 y 7353812."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "eibar",
+      "to_node": "azitain-eibar",
+      "value": 80,
+      "source_id": "osm-relation-7353798",
+      "checked_on": "2026-12-20",
+      "note": "Máxima de 80 km/h entre las vías con límite indicado en las relaciones 7353798 y 7353812."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "azitain-eibar",
+      "to_node": "cambio-azitain-este",
+      "value": 40,
+      "source_id": "osm-relation-7353798",
+      "checked_on": "2026-12-20",
+      "note": "Máxima de 40 km/h entre las vías con límite indicado en las relaciones 7353798 y 7353812."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "cambio-azitain-este",
+      "to_node": "elgoibar",
+      "value": 80,
+      "source_id": "osm-relation-7353798",
+      "checked_on": "2026-12-20",
+      "note": "Máxima de 80 km/h entre las vías con límite indicado en las relaciones 7353798 y 7353812."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "elgoibar",
+      "to_node": "toletxegain-elgoibar",
+      "value": 50,
+      "source_id": "osm-relation-7353798",
+      "checked_on": "2026-12-20",
+      "note": "Máxima de 50 km/h entre las vías con límite indicado en las relaciones 7353798 y 7353812."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "toletxegain-elgoibar",
+      "to_node": "altzola-elgoibar",
+      "value": 80,
+      "source_id": "osm-relation-7353798",
+      "checked_on": "2026-12-20",
+      "note": "Máxima de 80 km/h entre las vías con límite indicado en las relaciones 7353798 y 7353812."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "altzola-elgoibar",
+      "to_node": "mendaro",
+      "value": 80,
+      "source_id": "osm-relation-7353798",
+      "checked_on": "2026-12-20",
+      "note": "Máxima de 80 km/h entre las vías con límite indicado en las relaciones 7353798 y 7353812."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "mendaro",
+      "to_node": "deba",
+      "value": 80,
+      "source_id": "osm-relation-7353798",
+      "checked_on": "2026-12-20",
+      "note": "Máxima de 80 km/h entre las vías con límite indicado en las relaciones 7353798 y 7353812."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "deba",
+      "to_node": "arroa-zestoa",
+      "value": 80,
+      "source_id": "osm-relation-7353798",
+      "checked_on": "2026-12-20",
+      "note": "Máxima de 80 km/h entre las vías con límite indicado en las relaciones 7353798 y 7353812. Solo hay límites en parte del recorrido."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "arroa-zestoa",
+      "to_node": "zumaia",
+      "value": 80,
+      "source_id": "osm-relation-7353798",
+      "checked_on": "2026-12-20",
+      "note": "Máxima de 80 km/h entre las vías con límite indicado en las relaciones 7353798 y 7353812."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "zumaia",
+      "to_node": "cambio-zarautz-oeste",
+      "value": 80,
+      "source_id": "osm-relation-7353798",
+      "checked_on": "2026-12-20",
+      "note": "Máxima de 80 km/h entre las vías con límite indicado en las relaciones 7353798 y 7353812."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "cambio-zarautz-este",
+      "to_node": "san-pelaio-zarautz",
+      "value": 80,
+      "source_id": "osm-relation-7353798",
+      "checked_on": "2026-12-20",
+      "note": "Máxima de 80 km/h entre las vías con límite indicado en las relaciones 7353798 y 7353812."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "san-pelaio-zarautz",
+      "to_node": "cambio-aia-orio-oeste",
+      "value": 80,
+      "source_id": "osm-relation-7353798",
+      "checked_on": "2026-12-20",
+      "note": "Máxima de 80 km/h entre las vías con límite indicado en las relaciones 7353798 y 7353812."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "cambio-aia-orio-oeste",
+      "to_node": "aia-orio",
+      "value": 80,
+      "source_id": "osm-relation-7353798",
+      "checked_on": "2026-12-20",
+      "note": "Máxima de 80 km/h entre las vías con límite indicado en las relaciones 7353798 y 7353812."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "aia-orio",
+      "to_node": "cambio-aia-orio-este",
+      "value": 80,
+      "source_id": "osm-relation-7353798",
+      "checked_on": "2026-12-20",
+      "note": "Máxima de 80 km/h entre las vías con límite indicado en las relaciones 7353798 y 7353812."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "cambio-aia-orio-este",
+      "to_node": "usurbil",
+      "value": 80,
+      "source_id": "osm-relation-7353798",
+      "checked_on": "2026-12-20",
+      "note": "Máxima de 80 km/h entre las vías con límite indicado en las relaciones 7353798 y 7353812. Solo hay límites en parte del recorrido."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "usurbil",
+      "to_node": "cambio-lasarte",
+      "value": 80,
+      "source_id": "osm-relation-7353798",
+      "checked_on": "2026-12-20",
+      "note": "Máxima de 80 km/h entre las vías con límite indicado en las relaciones 7353798 y 7353812. Solo hay límites en parte del recorrido."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "cambio-lasarte",
+      "to_node": "errekalde-donostia",
+      "value": 80,
+      "source_id": "osm-relation-7353798",
+      "checked_on": "2026-12-20",
+      "note": "Máxima de 80 km/h entre las vías con límite indicado en las relaciones 7353798 y 7353812. Solo hay límites en parte del recorrido."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "errekalde-donostia",
+      "to_node": "anorga-donostia",
+      "value": 90,
+      "source_id": "osm-relation-7353798",
+      "checked_on": "2026-12-20",
+      "note": "Máxima de 90 km/h entre las vías con límite indicado en las relaciones 7353798 y 7353812."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "anorga-donostia",
+      "to_node": "lugaritz-donostia",
+      "value": 90,
+      "source_id": "osm-relation-7353798",
+      "checked_on": "2026-12-20",
+      "note": "Máxima de 90 km/h entre las vías con límite indicado en las relaciones 7353798 y 7353812."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "lugaritz-donostia",
+      "to_node": "bentaberri-donostia",
+      "value": 60,
+      "source_id": "osm-relation-7353798",
+      "checked_on": "2026-12-20",
+      "note": "Máxima de 60 km/h entre las vías con límite indicado en las relaciones 7353798 y 7353812. Solo hay límites en parte del recorrido."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "amara-donostia",
+      "to_node": "anoeta-donostia",
+      "value": 80,
+      "source_id": "osm-relation-7353798",
+      "checked_on": "2026-12-20",
+      "note": "Máxima de 80 km/h entre las vías con límite indicado en las relaciones 7353798 y 7353812. Solo hay límites en parte del recorrido."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "anoeta-donostia",
+      "to_node": "loiola-donostia",
+      "value": 90,
+      "source_id": "osm-relation-7353798",
+      "checked_on": "2026-12-20",
+      "note": "Máxima de 90 km/h entre las vías con límite indicado en las relaciones 7353798 y 7353812."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "loiola-donostia",
+      "to_node": "intxaurrondo-donostia",
+      "value": 90,
+      "source_id": "osm-relation-7353798",
+      "checked_on": "2026-12-20",
+      "note": "Máxima de 90 km/h entre las vías con límite indicado en las relaciones 7353798 y 7353812."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "intxaurrondo-donostia",
+      "to_node": "herrera-donostia",
+      "value": 90,
+      "source_id": "osm-relation-7353798",
+      "checked_on": "2026-12-20",
+      "note": "Máxima de 90 km/h entre las vías con límite indicado en las relaciones 7353798 y 7353812."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "herrera-donostia",
+      "to_node": "altza-donostia",
+      "value": 65,
+      "source_id": "osm-relation-7353798",
+      "checked_on": "2026-12-20",
+      "note": "Máxima de 65 km/h entre las vías con límite indicado en las relaciones 7353798 y 7353812."
+    },
+    {
+      "attribute": "max_speed_kmh",
+      "from_node": "altza-donostia",
+      "to_node": "pasaia-euskotren",
+      "value": 65,
+      "source_id": "osm-relation-7353798",
+      "checked_on": "2026-12-20",
+      "note": "Máxima de 65 km/h entre las vías con límite indicado en las relaciones 7353798 y 7353812. Solo hay límites en parte del recorrido."
+    }
+  ],
+  "connections": [],
+  "stop_mappings": {
+    "ETS-2597": {
+      "node": "bilbao-matiko"
+    },
+    "ETS-2641": {
+      "node": "uribarri-bilbao"
+    },
+    "ETS-2577": {
+      "node": "bilbao-zazpikaleak"
+    },
+    "ETS-2617": {
+      "node": "zurbaranbarri-bilbao"
+    },
+    "ETS-2609": {
+      "node": "txurdinaga-bilbao"
+    },
+    "ETS-2663": {
+      "node": "otxarkoaga-bilbao"
+    },
+    "ETS-2639": {
+      "node": "kukullaga-etxebarri"
+    },
+    "ETS-2591": {
+      "node": "etxebarri"
+    },
+    "ETS-2646": {
+      "node": "ariz-basauri"
+    },
+    "ETS-2598": {
+      "node": "zuhatzu-galdakao"
+    },
+    "ETS-2661": {
+      "node": "usansolo"
+    },
+    "ETS-2620": {
+      "node": "bedia"
+    },
+    "ETS-2587": {
+      "node": "lemoa"
+    },
+    "ETS-2637": {
+      "node": "amorebieta-geltokia"
+    },
+    "ETS-2606": {
+      "node": "euba-amorebieta"
+    },
+    "ETS-2618": {
+      "node": "durango"
+    },
+    "ETS-2603": {
+      "node": "trana-abadino"
+    },
+    "ETS-2600": {
+      "node": "berriz"
+    },
+    "ETS-2655": {
+      "node": "zaldibar"
+    },
+    "ETS-2666": {
+      "node": "ermua"
+    },
+    "ETS-2602": {
+      "node": "errotabarri-ermua"
+    },
+    "ETS-2627": {
+      "node": "san-lorentzo-ermua"
+    },
+    "ETS-2594": {
+      "node": "unibertsitatea-eibar"
+    },
+    "ETS-2635": {
+      "node": "amana-eibar"
+    },
+    "ETS-2656": {
+      "node": "ardantza-eibar"
+    },
+    "ETS-2619": {
+      "node": "eibar"
+    },
+    "ETS-2640": {
+      "node": "azitain-eibar"
+    },
+    "ETS-2622": {
+      "node": "elgoibar"
+    },
+    "ETS-2658": {
+      "node": "toletxegain-elgoibar"
+    },
+    "ETS-2626": {
+      "node": "altzola-elgoibar"
+    },
+    "ETS-2650": {
+      "node": "mendaro"
+    },
+    "ETS-2633": {
+      "node": "deba"
+    },
+    "ETS-2613": {
+      "node": "arroa-zestoa"
+    },
+    "ETS-2604": {
+      "node": "zumaia"
+    },
+    "ETS-2664": {
+      "node": "zarautz"
+    },
+    "ETS-2584": {
+      "node": "san-pelaio-zarautz"
+    },
+    "ETS-2592": {
+      "node": "aia-orio"
+    },
+    "ETS-2653": {
+      "node": "usurbil"
+    },
+    "ETS-2651": {
+      "node": "errekalde-donostia"
+    },
+    "ETS-2647": {
+      "node": "anorga-donostia"
+    },
+    "ETS-2621": {
+      "node": "lugaritz-donostia"
+    },
+    "ETS-2803": {
+      "node": "bentaberri-donostia"
+    },
+    "ETS-2804": {
+      "node": "kontxa-zentroa-donostia"
+    },
+    "ETS-2802": {
+      "node": "amara-donostia"
+    },
+    "ETS-2590": {
+      "node": "anoeta-donostia"
+    },
+    "ETS-2608": {
+      "node": "loiola-donostia"
+    },
+    "ETS-2648": {
+      "node": "intxaurrondo-donostia"
+    },
+    "ETS-2624": {
+      "node": "herrera-donostia"
+    },
+    "ETS-2631": {
+      "node": "altza-donostia"
+    },
+    "ETS-2667": {
+      "node": "pasaia-euskotren"
+    }
+  },
+  "corridor_filter": {
+    "description": "Servicios interurbanos de la E1. El extracto se limita a los trenes que enlazan dos áreas y exige al menos dos estaciones del trazado.",
+    "min_node_stops": 2
+  }
+}

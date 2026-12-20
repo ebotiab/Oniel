@@ -25,6 +25,7 @@ def test_declared_operators_and_feeds_hold_together() -> None:
     assert report["problems"] == []
     timetables = {op["id"]: op["timetable"] for op in report["operators"]}
     assert timetables[FEED_OPERATOR_ID] == "cargado"
+    assert timetables["euskotren"] == "no_oficial"
     assert timetables["fgc"] == "cargado"
     assert timetables["cp"] == "cargado"
     # Iryo no publica sus horarios: sus trenes se cargan de una compilación no oficial, con su
@@ -33,6 +34,7 @@ def test_declared_operators_and_feeds_hold_together() -> None:
     assert "iryo" in {f["operator_id"] for f in report["feeds"]}
     sources = {op["id"]: op["source_id"] for op in report["operators"]}
     assert sources["iryo"] == "iryo-gtfs-no-oficial"
+    assert sources["euskotren"] == "euskotren-e1-gtfs"
     # Desde el cambio de temporada, solo la fuente del PAN está caducada.
     assert report["expired_sources"] == ["ouigo-gtfs-nap"]
     assert report["common_validity"] is None
@@ -53,15 +55,20 @@ def test_antes_del_cambio_de_temporada_los_cuatro_horarios_coincidian(tmp_path: 
             if feed["retrieved_on"] <= "2026-11-26"
         ]
 
-    # En noviembre todavía no hay una edición de FGC ni de CP. Si se pidieran esas líneas
+    # En noviembre todavía no hay ediciones de FGC, CP ni Euskotren. Si se pidieran esas líneas
     # con los cuatro horarios históricos, la validación tendría que rechazarla.
     files = _sources_with_feeds(tmp_path, previous)
-    november = [spec for spec in SPECS if spec.stem not in {"lleida-la-pobla", "badajoz-elvas"}]
-    assert len(november) == len(SPECS) - 2
+    november = [
+        spec
+        for spec in SPECS
+        if spec.stem not in {"lleida-la-pobla", "badajoz-elvas", "bilbao-pasaia"}
+    ]
+    assert len(november) == len(SPECS) - 3
     assert {f.operator_id for f in load_feeds(files)} == {"renfe", "iryo", "sncf", "ouigo"}
     full = validate_operators(SPECS, files, DATA_DIR)
     assert "el operador cp no tiene ningún fichero de horarios declarado" in full["problems"]
     assert "el operador fgc no tiene ningún fichero de horarios declarado" in full["problems"]
+    assert "el operador euskotren no tiene ningún fichero de horarios declarado" in full["problems"]
     report = validate_operators(november, files, DATA_DIR)
     assert report["problems"] == []
     assert report["expired_sources"] == []
