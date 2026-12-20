@@ -546,24 +546,24 @@ def link_seats(feed: GtfsFeed, changes: Sequence[TripChange]) -> None:
         trains = [
             t
             for t in feed.trips.values()
-            if t.train_number == seat.train_number and t.product == seat.product
+            if t.train_number in seat.train_numbers and t.product == seat.product
         ]
         for code in change.trip_ids:
             ticket = feed.trips.get(code)
             if (
                 not ticket
                 or ticket.train_number != seat.regional_number
-                or ticket.product != "Regional"
+                or ticket.product != seat.ticket_product
                 or tuple(s.stop_id for s in ticket.stop_times) != seat.stops
                 or not feed.service_dates.get(ticket.service_id)
             ):
-                raise ValueError(f"No se reconoce el billete regional {code}")
+                raise ValueError(f"No se reconoce el billete {seat.ticket_product} {code}")
             possible = [t for t in trains if _same_journey(t, ticket)]
             for day in feed.service_dates[ticket.service_id]:
                 same_day = [t.trip_id for t in possible if day in feed.service_dates[t.service_id]]
                 if len(same_day) != 1:
                     raise ValueError(
-                        f"El billete {code} no coincide con un único tren {seat.train_number} el {day}"
+                        f"El billete {code} no coincide con un único tren entre {seat.train_numbers} el {day}"
                     )
                 train_id = same_day[0]
                 if (

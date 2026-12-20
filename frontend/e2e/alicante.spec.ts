@@ -86,8 +86,8 @@ test('los tramos conservan sus recuentos del 18 de diciembre y los del 15 de ene
     ['lav-madrid-valencia:madrid-chamartin:paso-bajo-atocha', 56, 16, 53, 16],
     ['lav-madrid-valencia:horcajada:cuenca-fernando-zobel', 68, 16, 65, 16],
     ['baipas-zaragoza:bif-moncasi:bif-canal-imperial', 19, 11, 15, 11],
-    ['lav-madrid-barcelona:bif-moncasi:bif-cambiador-zaragoza', 50, 19, 49, 19],
-    ['lav-madrid-barcelona:calatayud:bif-plasencia-de-jalon', 81, 30, 76, 30],
+    ['lav-madrid-barcelona:bif-moncasi:bif-cambiador-zaragoza', 50, 19, 44, 19],
+    ['lav-madrid-barcelona:calatayud:bif-plasencia-de-jalon', 81, 30, 71, 30],
     // El fichero del 19 deja de ofrecer otros diez trenes el 15 de enero
     // entre Madrid y Andalucía. En ambas fechas se cuentan los AVE 02082 y 02193 una
     // sola vez, aunque se vendan también como enlaces con el autobús a Algeciras.

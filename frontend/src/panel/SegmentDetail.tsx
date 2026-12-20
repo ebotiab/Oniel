@@ -265,7 +265,7 @@ export function SegmentDetail({ notice, segment, network, sources, operators, re
                         </strong>{' '}
                         <span className="suave">
                           {shortStop(p.service.origin_name)} → {shortStop(p.service.destination_name)}
-                          {p.service.regional_number && ` · también como Regional ${p.service.regional_number} en este tramo`}
+                          {p.service.regional_number && ` · también como ${p.service.regional_product ?? 'Regional'} ${p.service.regional_number} en este tramo`}
                           <Itinerario itinerary={p.service.itinerary} sources={sources} />
                         </span>
                       </span>
