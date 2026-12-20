@@ -296,7 +296,8 @@ type AnotacionDeIndice = Omit<AnnotationOut, CamposNulos | 'sources' | 'mileston
   & Partial<Pick<AnnotationOut, CamposNulos>> & {
     /** El índice estático usa posiciones en segment_features. La API envía los identificadores. */
     segment_ids: string[] | number[]
-    sources: (SourceRef | FuenteDeIndice)[]
+    // Una fuente ya citada en otro aviso del índice puede llegar por su id.
+    sources: (SourceRef | FuenteDeIndice | string)[]
     milestones?: (Milestone | HitoDeIndice)[]
   }
 

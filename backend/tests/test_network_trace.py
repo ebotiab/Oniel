@@ -209,7 +209,9 @@ def test_attribute_sections_mark_single_track_segments(conv: BuiltNetwork) -> No
     assert by_id["santa-cruz-de-mudela:almuradiel-viso-del-marques"].tracks == 1
     assert by_id["vilches:vadollano"].tracks == 1
     assert by_id["vadollano:linares-baeza"].tracks == 2
-    assert by_id["linares-baeza:espeluy"].tracks == 1
+    assert by_id["linares-baeza:bif-espeluy-linares"].tracks == 1
+    assert by_id["bif-espeluy-linares:bif-espeluy-estacion"].tracks == 1
+    assert by_id["bif-espeluy-estacion:espeluy"].tracks == 1
     assert by_id["rabanales:cordoba"].tracks == 1
     single_km = sum(s.length_km for s in conv.segments if s.tracks == 1)
     assert 180 < single_km < 200

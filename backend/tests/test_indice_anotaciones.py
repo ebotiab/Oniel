@@ -33,3 +33,20 @@ def test_el_indice_rechaza_posiciones_invalidas_y_tramos_ambiguos() -> None:
             NetworkIndexOut.model_validate(raw)
     with pytest.raises(ValueError, match="Tramos repetidos"):
         _compact_annotations([], [features[0], features[0]])
+
+
+def test_las_referencias_de_los_cortes_solo_valen_en_su_indice() -> None:
+    raw = json.loads(INDEX.read_bytes())
+    original = json.loads(INDEX.read_bytes())
+    cuts = [a for a in raw["annotations"] if a["kind"] == "interrupcion"]
+    assert any(isinstance(s, str) for a in cuts for s in a["sources"])
+    index = NetworkIndexOut.model_validate(raw)
+    assert raw == original
+    assert NetworkIndexOut.model_validate_json(index.model_dump_json()) == index
+    cuts[0]["sources"] = ["fuente-futura"]
+    with pytest.raises(ValidationError, match="Fuente de interrupción desconocida"):
+        NetworkIndexOut.model_validate(raw)
+    cuts[0]["sources"] = [{"id": "a", "url": "una"}, {"id": "a", "url": "otra"}]
+    cuts[0]["segment_ids"] = []
+    with pytest.raises(ValueError, match="Datos distintos"):
+        _compact_annotations([cuts[0]], [])

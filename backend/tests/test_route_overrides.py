@@ -730,6 +730,7 @@ def test_validate_reports_the_rules_and_no_problems() -> None:
         CONV_SPEC.name: RULES | EXTREMADURA_RULES | REFUERZOS_DICIEMBRE,
         MZCR_SPEC.name: RULES | REFUERZOS_DICIEMBRE,
         JAEN_SPEC.name: {},
+        "enlace-espeluy.json": {},
         # El transbordo a Almería en esta edición no da pasos en tren por Moreda.
         LBMG_SPEC.name: {},
         ALBACETE_SPEC.name: {},

@@ -527,6 +527,7 @@ def test_snapshot_alternatives_add_up_with_the_counts_of_each_line(
         "enlace-cambiador-majarabique",
         "enlace-tunel-sol",
         "enlace-cambiador-plasencia-de-jalon",
+        "enlace-espeluy",
     ]
     coverage = _read("coverage.json")
     assert str(exported.date) == coverage["reference_date"]
@@ -825,7 +826,9 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
         segment = _of(exported.segments, segment_id)
         assert (segment.trains, segment.without_alternative) == expected
     for section in (
-        f"{JAEN}:espeluy:mengibar-artichuela",
+        "enlace-espeluy:bif-espeluy-linares:bif-espeluy-jaen",
+        f"{JAEN}:bif-espeluy-estacion:bif-espeluy-jaen",
+        f"{JAEN}:bif-espeluy-jaen:mengibar-artichuela",
         f"{JAEN}:mengibar-artichuela:jaen",
         f"{LBMG}:linares-baeza:jodar-ubeda",
         f"{LBMG}:jodar-ubeda:cabra-del-santo-cristo",

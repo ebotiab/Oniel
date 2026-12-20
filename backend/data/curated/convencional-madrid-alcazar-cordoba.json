@@ -70,8 +70,20 @@
      "description": "Primera estación de Jaén tras el paso de Despeñaperros."},
     {"id": "linares-baeza", "name": "Linares-Baeza", "kind": "estacion", "adif_code": "50300", "position": {"lon": -3.589140, "lat": 38.069085}, "reference_pk_km": 314.7,
      "description": "Estación de enlace: de aquí sale la línea a Moreda, Guadix y Almería. Desde Linares-Baeza hasta Córdoba la línea es de vía única."},
+    {"id": "bif-espeluy-linares", "name": "Bifurcación de Espelúy lado Linares", "kind": "bifurcacion", "position": {"lon": -3.8086345, "lat": 38.0021474}, "rank": "secundario", "description": "Aquí se separa la vía que permite ir de Linares-Baeza a Jaén sin entrar en la estación de Espelúy. La línea de Córdoba continúa hacia la estación.", "reference_pk_km": 338.8, "details": {"turn_reach_m": 200}},
+    {"id": "bif-espeluy-estacion", "name": "Bifurcación de Espelúy lado estación", "kind": "bifurcacion", "position": {"lon": -3.8225432, "lat": 38.0064314}, "rank": "secundario", "description": "A unos 900 metros de la estación comienza la línea de Jaén. Por aquí se llega al ramal desde Andújar y Córdoba. Para tomarlo desde Linares-Baeza sin el enlace directo hay que entrar en la estación y cambiar de sentido.", "reference_pk_km": 340.1,
+     "details": {
+       "reversal_pairs": [
+         [
+           "convencional-madrid-alcazar-cordoba:bif-espeluy-linares:bif-espeluy-estacion",
+           "espeluy-jaen:bif-espeluy-estacion:bif-espeluy-jaen"
+         ]
+       ],
+       "reversal_pairs_source_id": "fcmaf-triangulo-espeluy",
+       "reversal_pairs_checked_on": "2026-12-20"
+     }},
     {"id": "espeluy", "name": "Espelúy", "kind": "estacion", "adif_code": "50400", "rank": "secundario", "position": {"lon": -3.832160, "lat": 38.010259}, "reference_pk_km": 340.9,
-     "description": "Pequeña estación de la línea de Madrid a Córdoba. Junto a ella arranca el ramal a Jaén (32,8 km)."},
+     "description": "Estación entre Linares-Baeza y Andújar. Los trenes de Córdoba a Jaén pasan por aquí antes de tomar el ramal. Desde Linares-Baeza se llega a Jaén por el enlace directo, sin pasar por esta estación."},
     {"id": "andujar", "name": "Andújar", "kind": "estacion", "adif_code": "50403", "position": {"lon": -4.066032, "lat": 38.027971}, "reference_pk_km": 362.8},
     {"id": "villa-del-rio", "name": "Villa del Río", "kind": "estacion", "adif_code": "50407", "rank": "secundario", "position": {"lon": -4.283694, "lat": 37.981287}, "reference_pk_km": 387.4},
     {"id": "montoro", "name": "Montoro", "kind": "estacion", "rank": "secundario", "position": {"lon": -4.382246, "lat": 38.007798}, "reference_pk_km": 397.6,
@@ -185,8 +197,8 @@
     "56100": {"exits": ["linares-baeza"], "via": {"line": "linares-baeza-moreda-granada", "node": "linares-baeza"}},
     "56200": {"exits": ["linares-baeza"]},
     "56312": {"exits": ["linares-baeza"]},
-    "03001": {"exits": ["espeluy"], "via": {"line": "espeluy-jaen", "node": "espeluy"}},
-    "03100": {"exits": ["espeluy"], "via": {"line": "espeluy-jaen", "node": "espeluy"}},
+    "03001": {"exits": ["bif-espeluy-linares", "bif-espeluy-estacion"], "aside": true, "via_by_exit": {"bif-espeluy-linares": [{"line": "enlace-espeluy", "node": "bif-espeluy-linares"}, {"line": "espeluy-jaen", "node": "bif-espeluy-jaen"}], "bif-espeluy-estacion": [{"line": "espeluy-jaen", "node": "bif-espeluy-estacion"}]}},
+    "03100": {"exits": ["bif-espeluy-linares", "bif-espeluy-estacion"], "aside": true, "via_by_exit": {"bif-espeluy-linares": [{"line": "enlace-espeluy", "node": "bif-espeluy-linares"}, {"line": "espeluy-jaen", "node": "bif-espeluy-jaen"}], "bif-espeluy-estacion": [{"line": "espeluy-jaen", "node": "bif-espeluy-estacion"}]}},
     "50501": {"exits": ["cordoba"], "via": {"line": "cordoba-sevilla-convencional", "node": "cordoba"}},
     "50502": {"exits": ["cordoba"], "via": {"line": "cordoba-sevilla-convencional", "node": "cordoba"}},
     "50504": {"exits": ["cordoba"], "via": {"line": "cordoba-sevilla-convencional", "node": "cordoba"}},

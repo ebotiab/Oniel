@@ -346,11 +346,28 @@ class NetworkIndexOut(WithAnnotations):
     @field_validator("annotations", mode="before")
     @classmethod
     def _read_project_rows(cls, notes: Any) -> Any:
-        """Admite también las filas de proyecto del índice estático."""
+        """Admite también las filas de proyecto y fuentes compartidas del índice."""
         if not isinstance(notes, list):
             return notes
         expanded = []
+        sources: dict[str, dict[str, Any]] = {}
         for item in notes:
+            if (
+                isinstance(item, dict)
+                and item.get("kind") == "interrupcion"
+                and isinstance(item.get("sources"), list)
+            ):
+                refs = []
+                for source in item["sources"]:
+                    if isinstance(source, str):
+                        if source not in sources:
+                            raise ValueError(f"Fuente de interrupción desconocida: {source}")
+                        refs.append(sources[source])
+                    else:
+                        if isinstance(source, dict) and isinstance(source.get("id"), str):
+                            sources[source["id"]] = source
+                        refs.append(source)
+                item = {**item, "sources": refs}
             if not isinstance(item, dict) or item.get("kind") != "proyecto":
                 expanded.append(item)
                 continue
