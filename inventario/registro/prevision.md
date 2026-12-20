@@ -1,6 +1,6 @@
 # Tiempo de las entregas y alcance de la previsión
 
-## Corte del 20 de diciembre de 2026 a las 18:56 en Madrid
+## Corte del 20 de diciembre de 2026 a las 19:41 en Madrid
 
 Para el trabajo identificado, si se pueden agrupar las entregas previstas, la estimación provisional es **de 11 a 34 horas naturales**, aproximadamente del **21 al 22 de diciembre** si se mantiene la actividad seguida y se dispone de las fuentes. La confianza es baja. No hay fecha de cierre nacional. Faltan, entre otros datos, horarios reutilizables para Ouigo desde el 13/12. También siguen abiertos el contraste de los servicios de Euskotren, los accesos paralelos, los horarios de frontera y la conciliación de la red métrica.
 
@@ -12,7 +12,7 @@ Para el trabajo identificado, si se pueden agrupar las entregas previstas, la es
 
 ### Hipótesis de trabajo
 
-Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se cruzan los [ejes sin correspondencia](revision-116/ejes.tsv) y las [familias de recorridos](preparacion-97/familias.tsv). Se comprueba que cada eje pendiente aparezca una sola vez. La suma incluye el proceso de revisión, asignación, preparación, pruebas, CI, despliegue y verificación. Es un intervalo de planificación. No es un intervalo estadístico ni una fecha de cierre garantizada.
+Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se cruzan los [ejes sin correspondencia](revision-117/ejes.tsv) y las [familias de recorridos](preparacion-98/familias.tsv). Se comprueba que cada eje pendiente aparezca una sola vez. La suma incluye el proceso de revisión, asignación, preparación, pruebas, CI, despliegue y verificación. Es un intervalo de planificación. No es un intervalo estadístico ni una fecha de cierre garantizada.
 
 | Trabajo pendiente | Unidades | Minutos por unidad | Base de cálculo |
 |---|---:|---:|---|
@@ -20,7 +20,7 @@ Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se 
 | Corredores con 4 a 20 tramos | 1 | 55–135 | Intervalo con repetición de CI de #389 y preparación completa de #395 |
 | Más de 20 tramos, otros gestores, fronteras, cambios de ancho o geometría pendiente | 0 | 100–270 | Desde #343 hasta dos trabajos con el tiempo total de #395 |
 | Prolongaciones de corredores con parte ya cargada | 0 | 100–270 | Comprobación de enlaces, estaciones y patrones en tramos extensos |
-| Revisiones de lo publicado, por zonas | 6 | 42–132 | Mediana de los 112 últimos intervalos de datos y tiempo de #366 sin solapar |
+| Revisiones de lo publicado, por zonas | 6 | 42–132 | Mediana de los 113 últimos intervalos de datos y tiempo de #366 sin solapar |
 | Calendarios, desvíos y reaperturas | 2 | 42–132 | #348 y #396 |
 | Contraste y carga autonómica adicional | 1 | 100–270 | #375 |
 | Auditoría final y repetición del contraste | 1 | 73–132 | Prueba del conjunto y comprobación de producción |
@@ -774,3 +774,9 @@ Van 143 entregas verificadas. La mediana desde la apertura de la PR es de 27 min
 Desde las 13:56:19 hasta la [verificación en el visor](ab8e198/visor.json) a las 18:56:30 transcurrieron 240 min 11 s. El turno de datos empezó a las 18:08:33 y duró 47 min 57 s. La [PR #683](https://github.com/ebotiab/Oniel/pull/683) se abrió a las 18:28:02 y se fusionó a las 18:40:34. El [CI](https://github.com/ebotiab/Oniel/actions/runs/50656780381) y la fusión llevaron 12 min 32 s. El despliegue y su verificación ocuparon 15 min 56 s.Se cotejan las plazas de Regional en los Intercity de Zaragoza a Miranda de Ebro y el paso por el cambiador de Delicias.
 
 Van 144 entregas verificadas. La mediana desde la apertura de la PR es de 27 min 38 s en 129 ciclos de servidor. Entre entregas de datos hubo 112 intervalos con una mediana de 42 min 13 s. Quedan 4 ejes sin correspondencia en 4 grupos de trabajo y 0 ampliaciones de ejes con una parte ya contrastada. La referencia de la 700 se reduce en 1.051 m tras descontar la entrada común con la 100 y medir la salida hacia Bilbao por los andenes de viajeros. El punto de partida gana 223 m con la misma referencia. El trazado sigue la curva del túnel de El Cortijo, los andenes de viajeros hacia Bilbao sobre el Bayas y la llegada al andén de Bilbao-Abando. El acceso desde Haro comparte con la línea 100 el último tramo hasta Miranda.
+
+### los billetes de Regional entre Zaragoza y Miranda de Ebro
+
+Desde las 14:57:00 hasta la [verificación en el visor](1ab501d/visor.json) a las 19:41:23 transcurrieron 224 min 23 s. El turno de datos empezó a las 18:56:30 y duró 44 min 53 s. La [PR #685](https://github.com/ebotiab/Oniel/pull/685) se abrió a las 19:07:04 y se fusionó a las 19:27:14. El [CI](https://github.com/ebotiab/Oniel/actions/runs/50661970801) y la fusión llevaron 20 min 10 s. El despliegue y su verificación ocuparon 14 min 09 s.Se prepara la revisión de Extremadura por El Chaparral y se contrasta el servicio interurbano de Euskotren entre Bilbao-Matiko y Pasaia.
+
+Van 145 entregas verificadas. La mediana desde la apertura de la PR es de 27 min 43 s en 130 ciclos de servidor. Entre entregas de datos hubo 113 intervalos con una mediana de 42 min 13 s. Quedan 4 ejes sin correspondencia en 4 grupos de trabajo y 0 ampliaciones de ejes con una parte ya contrastada. La 060, ya computada en alta velocidad, aporta 742 m a Media Distancia en el acceso al cambiador. La longitud única permanece igual. El Regional 37437 comparte el Intercity 00437. En sentido contrario viajan juntos el 37438 y el 00438. Al salir de Zaragoza o entrar en Delicias ambos billetes siguen el mismo tren por el cambiador.

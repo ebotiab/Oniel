@@ -1,0 +1,182 @@
+{
+  "commit": "1ab501ddaffc27c2c697877304bd0180421458b4",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-20T19:38:42+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-20T18:39:06.479Z",
+    "fin": "2026-12-20T18:39:56.619Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 2144,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/enlace-cambiador-zaragoza",
+        "identificador": "esquema",
+        "t": 2530,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/nodo/haro",
+        "identificador": "detalle-nodo",
+        "t": 2912,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/enlace-cambiador-zaragoza:bif-cambiador-zaragoza:cambiador-zaragoza-delicias",
+        "identificador": "detalle-tramo",
+        "t": 1573,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/enlace-cambiador-zaragoza:cambiador-zaragoza-delicias:aguja-cim-zaragoza",
+        "identificador": "detalle-tramo",
+        "t": 2264,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/zaragoza-castejon-logrono:zaragoza-delicias:aguja-cim-zaragoza",
+        "identificador": "detalle-tramo",
+        "t": 2080,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/logrono-miranda:haro:aguja-haro-miranda",
+        "identificador": "detalle-tramo",
+        "t": 2475,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/miranda-bilbao:miranda-de-ebro:orduna",
+        "identificador": "detalle-tramo",
+        "t": 2273,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/logrono/miranda-de-ebro",
+        "identificador": "recorrido",
+        "t": 2907,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/miranda-de-ebro/logrono",
+        "identificador": "recorrido",
+        "t": 3478,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-21",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "tiles.openfreemap.org net::ERR_ABORTED": 33,
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 18,
+      "oniel.vercel.app net::ERR_ABORTED": 1
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 85
+  },
+  "movil": {
+    "inicio": "2026-12-20T18:39:56.872Z",
+    "fin": "2026-12-20T18:41:23.516Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 967,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/enlace-cambiador-zaragoza",
+        "identificador": "esquema",
+        "t": 4827,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/nodo/haro",
+        "identificador": "detalle-nodo",
+        "t": 4393,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/enlace-cambiador-zaragoza:bif-cambiador-zaragoza:cambiador-zaragoza-delicias",
+        "identificador": "detalle-tramo",
+        "t": 5806,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/enlace-cambiador-zaragoza:cambiador-zaragoza-delicias:aguja-cim-zaragoza",
+        "identificador": "detalle-tramo",
+        "t": 3029,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/zaragoza-castejon-logrono:zaragoza-delicias:aguja-cim-zaragoza",
+        "identificador": "detalle-tramo",
+        "t": 2929,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/logrono-miranda:haro:aguja-haro-miranda",
+        "identificador": "detalle-tramo",
+        "t": 3113,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/miranda-bilbao:miranda-de-ebro:orduna",
+        "identificador": "detalle-tramo",
+        "t": 2893,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/logrono/miranda-de-ebro",
+        "identificador": "recorrido",
+        "t": 4474,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/miranda-de-ebro/logrono",
+        "identificador": "recorrido",
+        "t": 2879,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-21",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "tiles.openfreemap.org net::ERR_ABORTED": 3,
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 4
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 88
+  }
+}
