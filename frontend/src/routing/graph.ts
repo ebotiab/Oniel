@@ -1178,7 +1178,10 @@ export function findRoutes(
   // Por orden de longitud, una ruta más larga no puede desplazar a las ya
   // aceptadas. Si faltan rutas, se amplía la distancia y se incluyen los empates.
   const lower = distancesTo(g, toNodeId).get(fromNodeId) ?? 0
-  const comparison = { destination: toNodeId, ratio: maxRatio, km: Math.max(1, lower * 2), exceeded: false }
+  // Tras el enlace de Plasencia de Jalón hay muchos rodeos por el Ebro.
+  // El primer radio solo evita explorarlos cuando ya hay doce caminos más cortos.
+  const regular = Math.max(1, lower * 2)
+  const comparison = { destination: toNodeId, ratio: maxRatio, km: Math.max(1, lower * 1.25), exceeded: false }
   for (;;) {
     comparison.exceeded = false
     const found = walk(
@@ -1204,7 +1207,7 @@ export function findRoutes(
     ) {
       return kept.map((f) => toRoute(g, f.start, f.steps))
     }
-    comparison.km *= 2
+    comparison.km = comparison.km < regular ? regular : comparison.km * 2
   }
 }
 

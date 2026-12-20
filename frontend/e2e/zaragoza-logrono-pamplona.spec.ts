@@ -69,17 +69,38 @@ test.describe('Líneas convencionales de Zaragoza a Logroño y de Castejón a Pa
     const de = (nodo: string) => red.connections.filter((c) => c.node_id === nodo).map((c) => c.id)
     expect(de('casetas')).toEqual([])
     expect(de('pamplona')).toEqual([])
-    expect(de('cambiador-plasencia-de-jalon')).toEqual(['convencional-plasencia-de-jalon-tudela'])
+    expect(de('cambiador-plasencia-de-jalon')).toEqual([])
+    expect(de('aguja-plasencia-de-jalon')).toEqual(['convencional-plasencia-de-jalon-tudela'])
   })
 
-  test('el comparador conserva el recorrido por Zaragoza y muestra el nuevo por Haro hasta Logroño', () => {
-    const [aPamplona] = findRoutes(grafo, ATOCHA, 'pamplona')
+  test('el comparador distingue el enlace de Plasencia del acceso por Delicias y los caminos por Haro', () => {
+    const [porPlasencia, aPamplona] = findRoutes(grafo, ATOCHA, 'pamplona')
+    // Hasta resolver el enlace de Grisén, el camino calculado sigue por Casetas.
+    // No se asigna a los Intercity como parte de su itinerario comercial.
+    expect(porPlasencia.length_km).toBe(462.6)
+    expect(porPlasencia.line_ids).toEqual([LAV, 'guadalajara-casetas', EBRO, NAVARRA])
+    expect(porPlasencia.node_ids).toContain('casetas')
+    expect(porPlasencia.node_ids).not.toContain('zaragoza-delicias')
+    const enlace = nodosDe('enlace-cambiador-plasencia-de-jalon').map((n) => n.id)
+    expect(enlace).toEqual([
+      'bif-plasencia-de-jalon',
+      'union-plasencia-de-jalon',
+      'cambiador-plasencia-de-jalon',
+      'aguja-plasencia-de-jalon',
+    ])
+    const inicio = porPlasencia.node_ids.indexOf('calatayud')
+    expect(porPlasencia.node_ids.slice(inicio, inicio + 6)).toEqual(['calatayud', ...enlace, 'grisen'])
+    const [vuelta] = findRoutes(grafo, 'pamplona', ATOCHA)
+    expect(vuelta.segment_ids).toEqual([...porPlasencia.segment_ids].reverse())
     expect(aPamplona.length_km).toBe(483.6)
     expect(aPamplona.reverse_node_ids).toEqual(['zaragoza-delicias'])
     expect(aPamplona.node_ids).toContain('cambiador-zaragoza-delicias')
     expect(aPamplona.line_ids).toEqual([LAV, EBRO, NAVARRA])
     // No se pasa de Recoletos a la alta velocidad en Chamartín.
-    const [porZaragoza, porCasetas, porSol, porPio, porRecoletos, porSolYHaro] = findRoutes(grafo, ATOCHA, 'logrono')
+    const [porElCambio, porZaragoza, porCasetas, porSol, porPio, porRecoletos, porSolYHaro] = findRoutes(grafo, ATOCHA, 'logrono')
+    expect(porElCambio.length_km).toBe(451.2)
+    expect(porElCambio.node_ids).toContain('cambiador-plasencia-de-jalon')
+    expect(porElCambio.node_ids).toContain('casetas')
     expect(porCasetas.length_km).toBe(484.7)
     expect(porCasetas.line_ids).toEqual(['enlace-atocha-chamartin', 'madrid-guadalajara', 'guadalajara-casetas', EBRO])
     expect(porCasetas.node_ids).toContain('casetas')
@@ -155,7 +176,8 @@ test.describe('Líneas convencionales de Zaragoza a Logroño y de Castejón a Pa
     await page.goto(`/recorridos/${ATOCHA}/pamplona`)
     const recorrido = page.getByTestId('recorrido').first()
     await expect(recorrido).toBeVisible()
-    await expect(recorrido).toContainText('483,6 km')
+    await expect(recorrido).toContainText('462,6 km')
+    await expect(page.getByTestId('recorrido').nth(1)).toContainText('483,6 km')
     await expect(recorrido).toContainText('Castejón de Ebro')
   })
 })

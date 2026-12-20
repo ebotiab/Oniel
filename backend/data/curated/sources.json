@@ -22452,6 +22452,89 @@
       "coverage": "Enlace entre las dos vías de la 100 al norte de Las Matas.",
       "notes": "Las agujas 11384559998 y 11384559999 comunican las vías generales de ancho ibérico. Sirven para dar continuidad al eje que representa la plataforma de doble vía. El eje no especifica por qué vía pasa cada tren.",
       "file": "raw/osm/via_1227678077_las_matas_2026-12-20.json"
+    },
+    {
+      "id": "osm-way-75916844",
+      "name": "Vía 75916844 de OpenStreetMap en el corredor del Jalón",
+      "publisher": "Colaboradores de OpenStreetMap",
+      "url": "https://api.openstreetmap.org/api/0.6/way/75916844/full.json",
+      "license": "ODbL 1.0",
+      "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "retrieved_on": "2026-12-20",
+      "coverage": "Ramal de la 052 entre la vía de la 050 que sale de Calatayud y la confluencia antes del cambiador.",
+      "notes": "Ramal de la 052 entre la vía de la 050 que sale de Calatayud y la confluencia antes del cambiador.",
+      "file": "raw/osm/via_75916844_plasencia_jalon_2026-12-20.json"
+    },
+    {
+      "id": "osm-way-138477723",
+      "name": "Vía 138477723 de OpenStreetMap en el corredor del Jalón",
+      "publisher": "Colaboradores de OpenStreetMap",
+      "url": "https://api.openstreetmap.org/api/0.6/way/138477723/full.json",
+      "license": "ODbL 1.0",
+      "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "retrieved_on": "2026-12-20",
+      "coverage": "La segunda vía de la 052 enlaza con la primera en la aguja 1518381008. Desde allí hay una vía hasta el cambiador.",
+      "notes": "La segunda vía de la 052 enlaza con la primera en la aguja 1518381008. Desde allí hay una vía hasta el cambiador.",
+      "file": "raw/osm/via_138477723_plasencia_jalon_2026-12-20.json"
+    },
+    {
+      "id": "osm-way-204467779",
+      "name": "Vía 204467779 de OpenStreetMap en el corredor del Jalón",
+      "publisher": "Colaboradores de OpenStreetMap",
+      "url": "https://api.openstreetmap.org/api/0.6/way/204467779/full.json",
+      "license": "ODbL 1.0",
+      "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "retrieved_on": "2026-12-20",
+      "coverage": "Salida del cambiador hacia la vía convencional, en ancho ibérico.",
+      "notes": "Salida del cambiador hacia la vía convencional, en ancho ibérico.",
+      "file": "raw/osm/via_204467779_plasencia_jalon_2026-12-20.json"
+    },
+    {
+      "id": "osm-way-1221613439",
+      "name": "Vía 1221613439 de OpenStreetMap en el corredor del Jalón",
+      "publisher": "Colaboradores de OpenStreetMap",
+      "url": "https://api.openstreetmap.org/api/0.6/way/1221613439/full.json",
+      "license": "ODbL 1.0",
+      "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "retrieved_on": "2026-12-20",
+      "coverage": "Incorporación física a la línea 200 en la aguja 2689827825.",
+      "notes": "Incorporación física a la línea 200 en la aguja 2689827825.",
+      "file": "raw/osm/via_1221613439_plasencia_jalon_2026-12-20.json"
+    },
+    {
+      "id": "osm-way-263362303",
+      "name": "Vía 263362303 de OpenStreetMap en el corredor del Jalón",
+      "publisher": "Colaboradores de OpenStreetMap",
+      "url": "https://api.openstreetmap.org/api/0.6/way/263362303/full.json",
+      "license": "ODbL 1.0",
+      "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "retrieved_on": "2026-12-20",
+      "coverage": "En Épila el escape permite continuar el eje de la doble vía por la vía del lado del cambiador.",
+      "notes": "En Épila el escape permite continuar el eje de la doble vía por la vía del lado del cambiador. La geometría representa la plataforma, sin asignar a los trenes el uso del escape.",
+      "file": "raw/osm/via_263362303_plasencia_jalon_2026-12-20.json"
+    },
+    {
+      "id": "osm-way-263364034",
+      "name": "Vía 263364034 de OpenStreetMap en el corredor del Jalón",
+      "publisher": "Colaboradores de OpenStreetMap",
+      "url": "https://api.openstreetmap.org/api/0.6/way/263364034/full.json",
+      "license": "ODbL 1.0",
+      "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "retrieved_on": "2026-12-20",
+      "coverage": "Al norte de la aguja del cambiador el escape permite continuar la representación de la línea 200 hasta Grisén.",
+      "notes": "Al norte de la aguja del cambiador el escape permite continuar la representación de la línea 200 hasta Grisén. La geometría representa la plataforma, sin asignar a los trenes el uso del escape.",
+      "file": "raw/osm/via_263364034_plasencia_jalon_2026-12-20.json"
+    },
+    {
+      "id": "adif-nav7160-052",
+      "name": "Norma Adif Vía 7-1-6.0, inventario de carril de la línea 052",
+      "publisher": "Adif",
+      "url": "https://www.adif.es/documents/20124/36023047/NAV7160_ED1_FC1.pdf/e23708e1-e2be-93cb-7a7b-06412a1abb5b?t=1730390292464#page=26",
+      "license": "Consulta pública. © Adif",
+      "license_url": "https://www.adif.es/aviso-legal",
+      "retrieved_on": "2026-12-20",
+      "coverage": "Fila 052 de Aragón, bifurcación del cambiador de Plasencia de Jalón.",
+      "notes": "El cuadro registra dos vías de la 052 y 7,64 km de vía para una línea de 3,82 km. Las agujas de OpenStreetMap y los ejes del IGN permiten localizar la confluencia antes del cambiador."
     }
   ]
 }

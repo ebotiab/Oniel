@@ -412,6 +412,12 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
     )
     henares = gtfs1["lines"]["madrid-guadalajara"]
     assert (henares["trips"], henares["train_numbers"], henares["passes"]) == (0, 0, {})
+    cambiador = gtfs1["lines"]["enlace-cambiador-plasencia-de-jalon"]
+    assert (cambiador["trips"], cambiador["train_numbers"], cambiador["passes"]) == (
+        80,
+        20,
+        {"estimado": 240},
+    )
     jalon = gtfs1["lines"]["guadalajara-casetas"]
     assert (jalon["trips"], jalon["train_numbers"], jalon["passes"]) == (0, 0, {})
     ebro = gtfs1["lines"]["zaragoza-castejon-logrono"]
@@ -742,6 +748,7 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
         + 2  # túnel de Zaragoza y línea de Caspe
         + 1  # de Miraflores a Lleida por Tardienta
         + 1  # cambiador de Zaragoza-Delicias
+        + 1  # 052 y 282 por el cambiador de Plasencia de Jalón
         + 1  # Canfranc a Huesca
         + 1  # Zaragoza a Sagunt por Teruel
         + 1  # Pasillo Verde
@@ -837,6 +844,7 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
         + 2  # los dos tramos propios de Haro
         + 13  # Sevilla a Huelva por San Jerónimo
         + (1 + 1 + 3 + 2)  # Soto de Cerrato, Aljucén y los túneles de Recoletos y Sol
+        + 3  # Plasencia de Jalón, dos tramos de ancho estándar y uno ibérico
         + 20  # Vitoria–Irún
         + 5  # ampliación a La Encina y enlace a Caudete
         + 8  # el acceso de Príncipe Pío
@@ -979,6 +987,7 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
     renfe_passes += 372 + 993  # la de Palencia a Santander
     renfe_passes += 413 + 1585  # la de Zaragoza a Logroño
     renfe_passes += 33 * 2  # el cambiador de Delicias entre la 054 y la 200
+    renfe_passes += 80 * 3  # 052 y 282 entre la 050 y la 200
     renfe_passes += 192 + 448  # la de Castejón a Pamplona
     renfe_passes += 18 + 66  # la de Miranda de Ebro a Bilbao
     renfe_passes += 48 + 460  # la de Sevilla a Huelva
@@ -1211,6 +1220,7 @@ async def test_network_endpoint(client: httpx.AsyncClient) -> None:
         + 2  # los dos tramos propios de Haro
         + 13  # Sevilla a Huelva por San Jerónimo
         + (1 + 1 + 3 + 2)  # Soto de Cerrato, Aljucén y los túneles de Recoletos y Sol
+        + 3  # Plasencia de Jalón, dos tramos de ancho estándar y uno ibérico
         + 20  # Vitoria–Irún
         + 5  # ampliación a La Encina y enlace a Caudete
         + 8  # el acceso de Príncipe Pío
@@ -1361,6 +1371,7 @@ async def test_network_endpoint(client: httpx.AsyncClient) -> None:
         "miraflores-caspe-reus",
         "miraflores-tardienta-lleida",
         "enlace-cambiador-zaragoza",
+        "enlace-cambiador-plasencia-de-jalon",
         "canfranc-huesca",
         "zaragoza-teruel-sagunt",
         "villalba-segovia",
@@ -1538,6 +1549,7 @@ async def test_network_endpoint(client: httpx.AsyncClient) -> None:
         1,
     ]
     assert sum(1 for s in single if s["line_id"] == "guadalajara-casetas") == 7
+    assert sum(1 for s in single if s["line_id"] == "enlace-cambiador-plasencia-de-jalon") == 2
     henares = [s for s in data["segments"] if s["line_id"] == "madrid-guadalajara"]
     assert [s["tracks"] for s in henares] == [2, 2, 2, 4, 4, 2]
     pasillo = [s for s in data["segments"] if s["line_id"] == "enlace-pasillo-verde"]
@@ -1717,6 +1729,7 @@ async def test_network_endpoint(client: httpx.AsyncClient) -> None:
         "enlace-montijo-oeste",
         "enlace-cambiador-majarabique",
         "enlace-tunel-sol",
+        "enlace-cambiador-plasencia-de-jalon",
     ]
     # Los accesos de Planetario y El Chaparral ya tienen vía propia en el índice.
     assert "conv-madrid-extremadura" not in connections
@@ -1855,6 +1868,7 @@ async def test_segments_carry_their_attributes_with_source_and_date(
         + 2  # los dos tramos propios de Haro
         + 13  # Sevilla a Huelva por San Jerónimo
         + (1 + 1 + 3 + 2)  # Soto de Cerrato, Aljucén y los túneles de Recoletos y Sol
+        + 3  # Plasencia de Jalón, dos tramos de ancho estándar y uno ibérico
         + 20  # Vitoria–Irún
         + 5  # ampliación a La Encina y enlace a Caudete
         + 8  # el acceso de Príncipe Pío
@@ -2830,6 +2844,9 @@ async def test_segments_carry_their_attributes_with_source_and_date(
         f"{LEON_GIJON}:campomanes-av:pola-de-lena": "25 kV 50 Hz",
         "enlace-cambiador-zaragoza:bif-cambiador-zaragoza:cambiador-zaragoza-delicias": "25 kV 50 Hz",
         "enlace-cambiador-zaragoza:cambiador-zaragoza-delicias:aguja-cim-zaragoza": "3 kV CC",
+        "enlace-cambiador-plasencia-de-jalon:bif-plasencia-de-jalon:union-plasencia-de-jalon": "25 kV 50 Hz",
+        "enlace-cambiador-plasencia-de-jalon:union-plasencia-de-jalon:cambiador-plasencia-de-jalon": "25 kV 50 Hz",
+        "enlace-cambiador-plasencia-de-jalon:cambiador-plasencia-de-jalon:aguja-plasencia-de-jalon": "3 kV CC",
         # la salida de Ourense, a 3 kV en una línea a 25 kV
         f"{LAV_SANTIAGO}:ourense:bif-coto-da-torre": "3 kV CC",
     }
@@ -2981,6 +2998,9 @@ async def test_segments_carry_their_attributes_with_source_and_date(
         f"{LEON_GIJON}:la-robla-av:campomanes-av",
         "enlace-cambiador-zaragoza:bif-cambiador-zaragoza:cambiador-zaragoza-delicias",
         "enlace-cambiador-zaragoza:cambiador-zaragoza-delicias:aguja-cim-zaragoza",
+        "enlace-cambiador-plasencia-de-jalon:bif-plasencia-de-jalon:union-plasencia-de-jalon",
+        "enlace-cambiador-plasencia-de-jalon:union-plasencia-de-jalon:cambiador-plasencia-de-jalon",
+        "enlace-cambiador-plasencia-de-jalon:cambiador-plasencia-de-jalon:aguja-plasencia-de-jalon",
         # la vía de tres carriles de Tardienta a Huesca
         "lav-zaragoza-huesca:tardienta:bif-hoya-de-huesca",
         "lav-zaragoza-huesca:bif-hoya-de-huesca:huesca",
@@ -3385,7 +3405,7 @@ async def test_closure_of_an_interrupted_segment_says_so(client: httpx.AsyncClie
     assert [via_huelva["length_km"], via_monfrague["length_km"]] == [766.9, 767.6]
     assert all("zafra-huelva" in x["line_ids"] for x in (via_huelva, via_monfrague))
     # Incluye los rodeos por Barcelona, por Valls y Reus, por Xàtiva o por Perales del Río.
-    assert res["omitted_alternatives"] == 188718
+    assert res["omitted_alternatives"] == 189150
     assert alt["line_ids"] == ["convencional-madrid-alcazar-cordoba"]
     assert by_manzanares["line_ids"] == [MZCR, CONV]
     assert [i["id"] for i in by_manzanares["interruptions"]] == [WORKS_CUT]
@@ -3409,7 +3429,7 @@ async def test_closure_before_the_interruptions_has_no_notes(client: httpx.Async
     res = r.json()
     assert res["interruptions"] == []
     assert not any("interrupción real" in c for c in res["caveats"])
-    assert (len(res["alternatives"]), res["omitted_alternatives"]) == (10, 188718)
+    assert (len(res["alternatives"]), res["omitted_alternatives"]) == (10, 189150)
     for alt in res["alternatives"]:
         assert alt["interruptions"] == [] and "no está disponible" not in alt["note"]
 
@@ -3874,6 +3894,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
             + 1  # Escape de Las Matas en la línea 100 (OSM)
             + 1  # Ficha de Adif AV de la variante de Pajares, con los anchos de cada tubo
             + 4  # paradas del Jalón, dos relaciones y estudio de Transportes
+            + 7  # seis vías del enlace de Plasencia de Jalón y la norma de Adif
             + 3  # dependencias y dos anejos del estudio de Hortaleza
         )
     )
@@ -4115,6 +4136,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
         "enlace-montijo-oeste",
         "enlace-cambiador-majarabique",
         "enlace-tunel-sol",
+        "enlace-cambiador-plasencia-de-jalon",
     ]
     # la cobertura dice de qué conjunto de datos salen las cifras y el día de referencia
     # un conjunto por fuente de horarios: el de Ouigo y el de Renfe
@@ -4281,6 +4303,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
         "enlace-montijo-oeste": ["renfe"],
         "enlace-cambiador-majarabique": ["renfe"],
         "enlace-tunel-sol": ["renfe"],
+        "enlace-cambiador-plasencia-de-jalon": ["renfe"],
         "variante-olloniego": ["renfe"],
         "villallana-ujo": ["renfe"],
         "guadalajara-casetas": ["renfe"],
@@ -4455,8 +4478,15 @@ async def test_segment_counts_are_split_by_operator(client: httpx.AsyncClient) -
     assert all(by["ouigo"] == 11 for s, by in bcn.items() if s not in through)
     assert bcn["madrid-puerta-de-atocha:bif-vallecas-av"]["renfe"] == 63
     assert bcn["bif-vallecas-av:guadalajara-yebes"]["renfe"] == 71
-    assert bcn["calatayud:cambiador-plasencia-de-jalon"]["renfe"] == 79
-    assert bcn["cambiador-plasencia-de-jalon:bif-moncasi"]["renfe"] == 67
+    assert bcn["calatayud:bif-plasencia-de-jalon"]["renfe"] == 79
+    assert bcn["bif-plasencia-de-jalon:bif-moncasi"]["renfe"] == 67
+    # Los doce trenes que dejan la 050 recorren los tres tramos del enlace.
+    for k in (
+        "enlace-cambiador-plasencia-de-jalon:bif-plasencia-de-jalon:union-plasencia-de-jalon",
+        "enlace-cambiador-plasencia-de-jalon:union-plasencia-de-jalon:cambiador-plasencia-de-jalon",
+        "enlace-cambiador-plasencia-de-jalon:cambiador-plasencia-de-jalon:aguja-plasencia-de-jalon",
+    ):
+        assert split[k] == {"renfe": 12}
     # los tramos de las dos estaciones solo llevan los trenes que paran en ellas o salen de la
     # línea por ellas: ningún Ouigo para en Lleida, y cuatro tampoco en Zaragoza. Los demás van
     # por el baipás, y lo que llega a cada bifurcación sale por un camino o por el otro
@@ -4465,7 +4495,7 @@ async def test_segment_counts_are_split_by_operator(client: httpx.AsyncClient) -
     around_lleida = split[f"{BYPASS_LLEIDA}:bif-les-torres-de-sanui:bif-artesa-de-lleida"]
     assert around_zaragoza == {"renfe": 18, "ouigo": 4}
     assert around_lleida == {"renfe": 31, "ouigo": 11}
-    assert bcn["cambiador-plasencia-de-jalon:bif-moncasi"]["renfe"] == 49 + 18
+    assert bcn["bif-plasencia-de-jalon:bif-moncasi"]["renfe"] == 49 + 18
     assert bcn["bif-canal-imperial:bujaraloz"]["renfe"] == 44 + 18
     assert bcn["bif-artesa-de-lleida:l-espluga-de-francoli"]["renfe"] == 47 + 31
     assert bcn["l-espluga-de-francoli:camp-de-tarragona"]["renfe"] == 78
@@ -4862,7 +4892,7 @@ async def test_closure_between_manzanares_and_ciudad_real_affects_the_diverted_t
         1134.4,
     ]
     assert all(a["line_ids"] != [CONV, LAV] for a in res["alternatives"])
-    assert res["omitted_alternatives"] == 7904357
+    assert res["omitted_alternatives"] == 8019359
     for option in res["alternatives"]:
         assert (option["from_node_id"], option["to_node_id"]) == ("manzanares", "ciudad-real")
         assert option["closed_line_length_km"] == 64.4
@@ -4945,7 +4975,7 @@ async def test_closure_hand_case(client: httpx.AsyncClient) -> None:
     # los dos que salen de la bifurcación de Torrejón de Velasco por Cuenca y Albacete y vuelven
     # por Alcázar de San Juan (709,4 y 967,0 km)
     # Incluye los rodeos por Barcelona, por Valls y Reus, por Xàtiva o por Perales del Río.
-    assert res["omitted_alternatives"] == 188718
+    assert res["omitted_alternatives"] == 189150
     assert [a["line_id"] for a in alt] == [CONV]
     assert alt[0]["from_node_id"] == "madrid-puerta-de-atocha" and alt[0]["to_node_id"] == "cordoba"
     assert alt[0]["length_km"] > alt[0]["closed_line_length_km"]
@@ -5048,7 +5078,7 @@ async def test_closure_between_urda_and_ciudad_real_finds_the_detour_through_man
     # la vuelta por Granada hasta la bifurcación de Málaga (698,3 km) no se lista, ni las tres
     # que salen de la bifurcación de Torrejón de Velasco por Cuenca y Albacete
     # con las de Barcelona (Vilanova o Vilafranca) y las que pasan por Xàtiva o por Perales del Río
-    assert r.json()["omitted_alternatives"] == 283078
+    assert r.json()["omitted_alternatives"] == 283726
     assert detour["line_ids"] == [CONV, MZCR]
     assert (detour["from_node_id"], detour["to_node_id"]) == (
         "madrid-puerta-de-atocha",
@@ -5084,7 +5114,7 @@ async def test_closure_with_a_scenario_adds_its_other_changes(client: httpx.Asyn
     assert convencional["line_ids"] == [CONV]
     assert [directa["length_km"], monfrague["length_km"]] == [766.9, 767.6]
     # Incluye los rodeos por Barcelona, por Valls y Reus, por Xàtiva o por Perales del Río.
-    assert r.json()["omitted_alternatives"] == 188725
+    assert r.json()["omitted_alternatives"] == 189157
     r = await client.post("/api/simulations/closure", json={**body, "scenario": "c~no:existe"})
     assert r.status_code == 422 and "Escenario no válido" in r.json()["detail"]
 
@@ -5157,9 +5187,18 @@ async def test_routes_between_madrid_and_ciudad_real(client: httpx.AsyncClient) 
         "c~cordoba-sevilla-convencional:lora-del-rio:rosales-400"
     )
     r = await client.get("/api/routes", params={**wide, "max_ratio": "7", "scenario": sin_sur})
-    teruel = r.json()["routes"][-1]
+    # Por Teruel hay dos caminos. Cambiar de ancho en Plasencia de Jalón
+    # adelanta la incorporación a la convencional respecto a Delicias.
+    teruel, jalon = r.json()["routes"][-2:]
     assert teruel["length_km"] == 1118.4
-    assert teruel["reverse_node_ids"] == ["zaragoza-delicias", "sagunt"]
+    assert jalon["length_km"] == 1120.5
+    assert "cambiador-zaragoza-delicias" in teruel["node_ids"]
+    assert "cambiador-plasencia-de-jalon" not in teruel["node_ids"]
+    assert "cambiador-plasencia-de-jalon" in jalon["node_ids"]
+    assert "cambiador-zaragoza-delicias" not in jalon["node_ids"]
+    for ruta in (teruel, jalon):
+        assert "teruel" in ruta["node_ids"]
+        assert ruta["reverse_node_ids"] == ["zaragoza-delicias", "sagunt"]
     assert body["routes"][0]["time_min"] == 40
     assert "velocidad habitual" in body["method"]
     assert all(route["interruptions"] == [] for route in body["routes"])
@@ -5682,6 +5721,7 @@ async def test_alternatives_count_the_trains_of_each_segment(client: httpx.Async
         "enlace-montijo-oeste",
         "enlace-cambiador-majarabique",
         "enlace-tunel-sol",
+        "enlace-cambiador-plasencia-de-jalon",
     ]
     # ningún operador declarado se queda sin trenes: los de Iryo salen de una compilación no oficial
     assert out["missing_operator_ids"] == []
@@ -5924,6 +5964,7 @@ async def test_snapshot_parts_add_up_to_the_whole_network(
         "enlace-montijo-oeste",
         "enlace-cambiador-majarabique",
         "enlace-tunel-sol",
+        "enlace-cambiador-plasencia-de-jalon",
     ]
     assert sorted(p.name for p in (tmp_path / "lines").iterdir()) == sorted(
         f"{line}.json" for line in result["lines"]

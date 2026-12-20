@@ -20,7 +20,13 @@ def test_la_linea_del_jalon_se_une_a_la_del_ebro_en_casetas() -> None:
     # Una cuerda recta entre puntos de OSM se separaba 81 m del eje.
     # En el interior de la curva se conserva el punto de la 200 de Adif.
     assert (-2.5141478, 41.1270263) in tunel.coords
-    assert 268.330 < red.segments[-1].km_to < 268.332
+    assert 268.333 < red.segments[-1].km_to < 268.335
+    # Las dos agujas de cada escape y la incorporación de la 282.
+    assert (-1.3022462, 41.6043218) in red.segments[29].coords
+    assert (-1.3022179, 41.6047777) in red.segments[29].coords
+    assert red.segments[32].coords[-1] == red.segments[33].coords[0] == (-1.2208949, 41.7020179)
+    assert (-1.220097, 41.7026498) in red.segments[33].coords
+    assert (-1.2192849, 41.7032562) in red.segments[33].coords
     assert len(red.segments) == 35
     assert len(linea.stop_mappings) == 34
     assert {"70200", "70302", "70600", "70706", "70800"} <= linea.stop_mappings.keys()

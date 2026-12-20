@@ -526,6 +526,7 @@ def test_snapshot_alternatives_add_up_with_the_counts_of_each_line(
         "enlace-montijo-oeste",
         "enlace-cambiador-majarabique",
         "enlace-tunel-sol",
+        "enlace-cambiador-plasencia-de-jalon",
     ]
     coverage = _read("coverage.json")
     assert str(exported.date) == coverage["reference_date"]
@@ -764,11 +765,21 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     jalon = [s for s in exported.segments if s.segment_id.startswith("guadalajara-casetas:")]
     assert len(jalon) == 35
     assert all(s.trains == s.without_alternative == 0 and not s.groups for s in jalon)
+    plasencia = [
+        s
+        for s in exported.segments
+        if s.segment_id.startswith("enlace-cambiador-plasencia-de-jalon:")
+    ]
+    assert [(s.trains, s.without_alternative) for s in plasencia] == [(12, 0)] * 3
     moncasi = _of(exported.segments, f"{BCN}:bif-moncasi:bif-cambiador-zaragoza")
     calatayud = next(g for g in moncasi.groups if g.from_node_id == "calatayud")
     assert (calatayud.trains, calatayud.to_node_id) == (8, "zaragoza-delicias")
     assert calatayud.alternative is not None
-    assert calatayud.alternative.line_ids == ["guadalajara-casetas", "zaragoza-castejon-logrono"]
+    assert calatayud.alternative.line_ids == [
+        BCN,
+        "guadalajara-casetas",
+        "zaragoza-castejon-logrono",
+    ]
     # El 17121 empieza en Cercedilla y no baja a Villalba.
     segovia = [s for s in exported.segments if s.segment_id.startswith("villalba-segovia:")]
     assert [(s.trains, s.without_alternative) for s in segovia] == [(7, 7)] * 5 + [(8, 8)] * 9
@@ -872,16 +883,17 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
         "lav-zaragoza-huesca:tardienta:bif-hoya-de-huesca": 16,
         "lav-zaragoza-huesca:bif-hoya-de-huesca:huesca": 16,
     }
-    # En el grafo físico se llega por el Henares, el Jalón y Miraflores.
+    # El cambiador del Jalón permite seguir por Casetas y Miraflores.
     # El aviso de obras impide confundir ese cálculo con un tren en servicio.
     alta = _of(exported.segments, "lav-zaragoza-huesca:bif-huesca:tardienta")
     assert (alta.trains, alta.with_alternative, alta.without_alternative) == (4, 4, 0)
     (grupo,) = alta.groups
     assert grupo.alternative is not None
-    assert grupo.alternative.length_km == 426.4
+    assert grupo.alternative.length_km == 392.8
+    assert grupo.alternative.extra_km == 2.1
+    assert grupo.alternative.time_min is None
     assert grupo.alternative.line_ids == [
-        "enlace-atocha-chamartin",
-        "madrid-guadalajara",
+        "lav-madrid-barcelona",
         "guadalajara-casetas",
         "zaragoza-castejon-logrono",
         "zaragoza-delicias-miraflores",
@@ -1368,7 +1380,7 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     )
     assert (around_lleida.trains, around_lleida.without_alternative) == (42, 0)
     # lo que llega a cada bifurcación sale de ella por la estación o por el baipás
-    before = _of(exported.segments, f"{BCN}:cambiador-plasencia-de-jalon:bif-moncasi").trains
+    before = _of(exported.segments, f"{BCN}:bif-plasencia-de-jalon:bif-moncasi").trains
     assert before == 78 == stations[f"{BCN}:bif-moncasi:bif-cambiador-zaragoza"] + 22
     after = _of(exported.segments, f"{BCN}:bif-artesa-de-lleida:l-espluga-de-francoli").trains
     assert after == 89 == stations[f"{BCN}:lleida-pirineus:bif-artesa-de-lleida"] + 42

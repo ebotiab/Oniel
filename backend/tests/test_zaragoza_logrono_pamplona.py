@@ -27,6 +27,7 @@ from oniel.validate import loaded_line
 EBRO = "zaragoza-castejon-logrono"
 PAMPLONA_LINE = "castejon-pamplona"
 LAV = "lav-madrid-barcelona"
+PLASENCIA = "enlace-cambiador-plasencia-de-jalon"
 MAP = "adif-declaracion-red-2026-mapas"
 DELICIAS, UTEBO, CASETAS, GRISEN, CALATAYUD = "04040", "70801", "70800", "70706", "70600"
 TUDELA, CASTEJON, ALFARO, CALAHORRA, LOGRONO = "81202", "81200", "81110", "81108", "81100"
@@ -307,7 +308,10 @@ def test_madrid_trains_join_at_cabanas_de_ebro(
     spec = ebro.spec
     for stop_id in (ATOCHA, "04007", CALATAYUD):
         assert spec.stop_mappings[stop_id].exits == ["cabanas-de-ebro"]
-        assert _via(spec, stop_id) == [(LAV, "cambiador-plasencia-de-jalon")]
+        assert _via(spec, stop_id) == [
+            (PLASENCIA, "aguja-plasencia-de-jalon"),
+            (LAV, "bif-plasencia-de-jalon"),
+        ]
     assert spec.stop_mappings[GRISEN].exits == ["casetas"]
     assert all(
         not rule.id.startswith("regionales-de-calatayud-por-") for rule in spec.route_overrides
@@ -360,14 +364,21 @@ def test_the_high_speed_line_reaches_them_by_zaragoza_or_by_the_gauge_changer() 
     assert _via(lav, PAMPLONA) == [(EBRO, "zaragoza-delicias"), (PAMPLONA_LINE, "castejon-de-ebro")]
     rule = next(r for r in lav.route_overrides if r.id == "madrid-tudela-por-plasencia-de-jalon")
     by_changer = rule.stop_mappings
-    assert by_changer[TUDELA].exits == ["cambiador-plasencia-de-jalon"]
-    assert [(v.line, v.node) for v in by_changer[TUDELA].via] == [(EBRO, "cabanas-de-ebro")]
+    assert by_changer[TUDELA].exits == ["bif-plasencia-de-jalon"]
+    assert by_changer[TUDELA].via[0].connection_after == "convencional-plasencia-de-jalon-tudela"
+    assert [(v.line, v.node) for v in by_changer[TUDELA].via] == [
+        (PLASENCIA, "bif-plasencia-de-jalon"),
+        (EBRO, "cabanas-de-ebro"),
+    ]
     assert [(v.line, v.node) for v in by_changer[PAMPLONA].via] == [
+        (PLASENCIA, "bif-plasencia-de-jalon"),
         (EBRO, "cabanas-de-ebro"),
         (PAMPLONA_LINE, "castejon-de-ebro"),
     ]
     assert [c.id for c in lav.connections if c.node_id == "zaragoza-delicias"] == []
-    changer = next(c for c in lav.connections if c.node_id == "cambiador-plasencia-de-jalon")
+    ramal = load_network_spec(DATA_DIR / "curated" / f"{PLASENCIA}.json")
+    changer = next(c for c in ramal.connections if c.node_id == "aguja-plasencia-de-jalon")
+    assert changer.to_node_id == "cabanas-de-ebro"
     assert changer.sketch[-1] == (-1.1684037, 41.7883119)
 
 

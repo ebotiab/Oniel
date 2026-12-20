@@ -492,28 +492,46 @@
       "exits": [
         "cabanas-de-ebro"
       ],
-      "via": {
-        "line": "lav-madrid-barcelona",
-        "node": "cambiador-plasencia-de-jalon"
-      }
+      "via": [
+        {
+          "line": "enlace-cambiador-plasencia-de-jalon",
+          "node": "aguja-plasencia-de-jalon"
+        },
+        {
+          "line": "lav-madrid-barcelona",
+          "node": "bif-plasencia-de-jalon"
+        }
+      ]
     },
     "04007": {
       "exits": [
         "cabanas-de-ebro"
       ],
-      "via": {
-        "line": "lav-madrid-barcelona",
-        "node": "cambiador-plasencia-de-jalon"
-      }
+      "via": [
+        {
+          "line": "enlace-cambiador-plasencia-de-jalon",
+          "node": "aguja-plasencia-de-jalon"
+        },
+        {
+          "line": "lav-madrid-barcelona",
+          "node": "bif-plasencia-de-jalon"
+        }
+      ]
     },
     "70600": {
       "exits": [
         "cabanas-de-ebro"
       ],
-      "via": {
-        "line": "lav-madrid-barcelona",
-        "node": "cambiador-plasencia-de-jalon"
-      }
+      "via": [
+        {
+          "line": "enlace-cambiador-plasencia-de-jalon",
+          "node": "aguja-plasencia-de-jalon"
+        },
+        {
+          "line": "lav-madrid-barcelona",
+          "node": "bif-plasencia-de-jalon"
+        }
+      ]
     },
     "70706": {
       "exits": [
