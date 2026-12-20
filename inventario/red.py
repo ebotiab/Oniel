@@ -41,6 +41,7 @@ from majarabique import AGUJA, CRUCE, EXTREMOS, MAJA
 from majarabique import acceso as acceso_majarabique
 from orihuela import contraste as orihuela
 from pertus import perthus
+from pinar import pinar
 from portbou import approaches, metres
 from principe_pio import salida_pio
 from rosales import enlace as enlace_rosales
@@ -314,6 +315,9 @@ class Network:
         )
         control_ign.update(
             travesia(lambda k: checked_path(records, k, base), lambda k: project(lines[k]))
+        )
+        control_ign.update(
+            pinar(lambda k: checked_path(records, k, base), lambda k: project(lines[k]))
         )
         control_ign["011000410"] = zumarraga(
             lambda k: checked_path(records, k, base), project(lines["011000410"])

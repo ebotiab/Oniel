@@ -23,6 +23,7 @@ import eje_atlantico
 import granada
 import olmedo
 import orihuela
+import pinar
 import principe_pio
 import sagunt
 import travesia_madrid as madrid
@@ -215,6 +216,89 @@ def intervals(geometry, length, line, tolerance=40):
         within[indexes] = accepted
     spans = whole_metres(within, length)
     return spans, sorted(identifiers) if spans else [], round(deviation, 1)
+
+
+def por_pitis(part, manifest):
+    """Sustituye solo el andén y la parte en que se separan las dos vías."""
+    clave = part.section.key
+    eje = part.section.contraste_ign
+    datos = manifest.get(f"lines/{pinar.LINEA}.json")
+    if eje is None or datos is None or datos["line"]["gauge_mm"] != 1668:
+        return None
+    vias = segment_lines(datos)
+    dobles = {s["id"] for s in datos["segments"] if s["tracks"] == 2}
+    via_10 = clave == pinar.CHA
+    if via_10:
+        if part.start:
+            return None
+        if (part.a, part.b, part.end, part.section.length) != ("17000", "97201", 2446, 6208):
+            raise ValueError("Revisar el límite de Ramón y Cajal")
+        tramo = pinar.SALIDA
+        tunel = manifest.get(f"lines/{madrid.TUNEL}.json")
+        if tramo not in dobles or not tunel or tunel["line"]["gauge_mm"] != 1668:
+            return None
+        previa = segment_lines(tunel).get(madrid.CHAMARTIN)
+        salida = vias[tramo]
+        if (
+            previa is None
+            or previa.coords[-1] != salida.coords[0]
+            or Point(salida.coords[0]).distance(Point(eje.coords[0])) > 0.3
+            or madrid.desvio(eje, salida) > 1
+        ):
+            return None
+        corte = 1078
+        patron = [
+            (eje, corte),
+            (
+                substring(part.geometry, corte / part.length, 1, normalized=True),
+                part.length - corte,
+            ),
+        ]
+        fuente = {
+            "tramo": tramo,
+            "fuente": "ign-100-cha",
+            "andén": madrid.CHAMARTIN,
+            "vía": "osm-900-reg-1132590446",
+            "aguja": 10560524312,
+        }
+    else:
+        tramo = pinar.ENTRADA
+        if not {tramo, pinar.CONTINUA} <= dobles:
+            return None
+        llegada, salida = vias[tramo], vias[pinar.CONTINUA]
+        if (
+            llegada.coords[-1] != salida.coords[0]
+            or salida.distance(pinar.AGUJA) > 0.2
+            or not 303 < salida.project(pinar.AGUJA) < 305
+            or madrid.desvio(eje, llegada) > 6
+        ):
+            return None
+        if (part.a, part.b, part.start, part.end) == ("97100", "B9701", 0, 12992):
+            corte = 11650
+            patron = [
+                (substring(part.geometry, 0, corte / part.length, normalized=True), corte),
+                (eje, part.length - corte),
+            ]
+        elif (part.a, part.b, part.start, part.end) == ("B9701", "10100", 0, 1971):
+            patron = [(eje, part.length)]
+        else:
+            raise ValueError("Revisar los límites de la bifurcación de Pinar")
+        fuente = {
+            "tramo": tramo,
+            "fuente": "ign-100-pin",
+            "continuación": pinar.CONTINUA,
+            "aguja": 2131478198,
+        }
+    modelo = LineGeometry([datos])
+    ids = set()
+    maximo = 0
+    for via, metros in patron:
+        intervalos, claves, distancia = intervals(via, metros, modelo)
+        if intervalos != [(0, metros)] or tramo not in claves:
+            return None
+        ids.update(claves)
+        maximo = max(maximo, distancia)
+    return [(0, part.length)], sorted(ids), maximo, fuente
 
 
 def pasillo_verde(part, manifest):
@@ -1006,6 +1090,14 @@ def contrast(axes, manifest, links, identified=None, pairs=None, sections=None):
                     and not reference
                 ):
                     via = pasillo_verde(part, manifest)
+                    if via:
+                        spans, ids, max_d, reference = via
+                if (
+                    part.section.key in {pinar.CHA, pinar.PITIS, pinar.PINAR}
+                    and pinar.LINEA in lines
+                    and not reference
+                ):
+                    via = por_pitis(part, manifest)
                     if via:
                         spans, ids, max_d, reference = via
                 if part.section.key in TRAMOS_LEVANTE and LINEA_LEVANTE in lines and not reference:
