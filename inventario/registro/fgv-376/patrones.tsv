@@ -1,0 +1,136 @@
+red	linea	clase	origen	destino	paradas	huella	tipo0	tipo1	fichas	vigentes	dias	circulaciones	desde	hasta
+Alicante	1	tren-TRAM urbano y de cercanías	Benidorm Intermodal	Alicante - Luceros	31	53b5b15c7058b37d	41	0	41	29	377	2261	2026-12-20	2027-12-31
+Alicante	1	tren-TRAM urbano y de cercanías	El Campello	Alicante - Luceros	17	5419160c2d27dca8	35	0	35	25	377	1885	2026-12-20	2027-12-31
+Alicante	1	tren-TRAM urbano y de cercanías	El Campello	Benidorm	14	ce045e3641593ada	7	0	7	5	377	377	2026-12-20	2027-12-31
+Alicante	1	tren-TRAM urbano y de cercanías	Alicante - Luceros	El Campello	17	589e44d322ec1728	21	0	21	15	377	1131	2026-12-20	2027-12-31
+Alicante	1	tren-TRAM urbano y de cercanías	Alicante - Luceros	Benidorm	30	7cb0ae0e113268ae	187	0	187	132	377	10435	2026-12-20	2027-12-31
+Alicante	1	tren-TRAM urbano y de cercanías	Alicante - Luceros	Benidorm Intermodal	31	4995d1c9b50dc2cd	40	0	40	28	377	2260	2026-12-20	2027-12-31
+Alicante	1	tren-TRAM urbano y de cercanías	Benidorm	El Campello	14	ae43af59830bf71f	16	0	16	10	376	1126	2026-12-20	2027-12-31
+Alicante	1	tren-TRAM urbano y de cercanías	Benidorm	Alicante - Luceros	30	b9a148de4e89c849	177	0	177	126	377	9685	2026-12-20	2027-12-31
+Alicante	2	tranvía	Sant Vicent del Raspeig	Alicante - Luceros	14	2d4908bdd669b83f	454	0	454	324	377	24796	2026-12-20	2027-12-31
+Alicante	2	tranvía	Alicante - Luceros	Sant Vicent del Raspeig	14	681ad5e6342bff4c	454	0	454	324	377	24796	2026-12-20	2027-12-31
+Alicante	3	tranvía	El Campello	Alicante - Luceros	17	5419160c2d27dca8	259	0	259	184	377	14353	2026-12-20	2027-12-31
+Alicante	3	tranvía	Alicante - Luceros	El Campello	17	589e44d322ec1728	262	0	262	187	377	14356	2026-12-20	2027-12-31
+Alicante	4	tranvía	Plaza La Coruña	Alicante - Luceros	15	86dc563d8dc084f5	0	236	236	169	377	12704	2026-12-20	2027-12-31
+Alicante	4	tranvía	Alicante - Luceros	Plaza La Coruña	15	d3340eea19ce35ed	0	236	236	169	377	12704	2026-12-20	2027-12-31
+Alicante	5	tranvía	Porta del Mar	Plaza La Coruña	14	53fd6b1848321af4	146	0	146	146	377	11306	2026-12-20	2027-12-31
+Alicante	5	tranvía	Porta del Mar	El Campello	16	c393ce228e5760a4	8	0	8	8	376	752	2026-12-20	2027-12-31
+Alicante	5	tranvía	Plaza La Coruña	Sangueta	12	d1eb01aca063bff1	60	0	60	0	0	0	—	—
+Alicante	5	tranvía	Plaza La Coruña	Porta del Mar	14	8b27e59126a71558	146	0	146	146	377	11306	2026-12-20	2027-12-31
+Alicante	5	tranvía	El Campello	Sangueta	14	4097a84bf552c6ac	4	0	4	0	0	0	—	—
+Alicante	5	tranvía	El Campello	Porta del Mar	16	9476af73db1d323d	8	0	8	8	376	752	2026-12-20	2027-12-31
+Alicante	5	tranvía	Sangueta	Plaza La Coruña	12	5cf8ce626c627a5b	60	0	60	0	0	0	—	—
+Alicante	5	tranvía	Sangueta	El Campello	14	f320a10955ea15c2	4	0	4	0	0	0	—	—
+Alicante	9	cercanías	Benidorm	Garganes	7	91af4897a2839cd9	12	0	12	8	377	752	2026-12-20	2027-12-31
+Alicante	9	cercanías	Benidorm	Dénia	17	f08dfc5721fb70b6	68	0	68	34	374	6358	2026-12-20	2027-12-31
+Alicante	9	cercanías	Benidorm	Dénia	17	04579f8398814d10	47	0	47	47	3	47	2026-12-24	2026-12-31
+Alicante	9	cercanías	Garganes	Benidorm	7	c61d7bb736ed96c0	12	0	12	8	377	752	2026-12-20	2027-12-31
+Alicante	9	cercanías	Dénia	Benidorm	17	683ab09484509e3d	115	0	115	81	377	6405	2026-12-20	2027-12-31
+València	1	metro	Castelló	Empalme	30	624fc532a50a665d	0	13	13	13	167	367	2026-12-20	2027-06-30
+València	1	metro	Castelló	Seminari - CEU	37	85fbd9dc1282d4e0	0	79	79	79	193	2116	2026-12-20	2027-06-30
+València	1	metro	Castelló	Bétera	40	ba13e87f4fcaddf1	0	73	73	73	193	1693	2026-12-20	2027-06-30
+València	1	metro	Picassent	València Sud	8	8ef5fe3e339680d6	0	4	4	4	132	132	2026-12-21	2027-06-30
+València	1	metro	Picassent	Empalme	18	cb4b4e6fa71bb394	0	4	4	4	132	132	2026-12-21	2027-06-30
+València	1	metro	Picassent	Seminari - CEU	25	cb12916ee4bfab85	0	19	19	19	167	563	2026-12-20	2027-06-30
+València	1	metro	Picassent	Bétera	28	e43fefa15953b0d0	0	39	39	39	164	966	2026-12-21	2027-06-30
+València	1	metro	Torrent	Seminari - CEU	21	2341bf4f111ea731	0	129	129	129	193	3043	2026-12-20	2027-06-30
+València	1	metro	Torrent	Bétera	24	5d9c282431b9d270	0	129	129	129	193	3226	2026-12-20	2027-06-30
+València	1	metro	València Sud	Torrent	4	d48d497d9d4840b0	0	14	14	14	87	163	2026-12-20	2027-06-27
+València	1	metro	València Sud	Picassent	8	5fdce4a56f033fc6	0	7	7	7	164	164	2026-12-21	2027-06-30
+València	1	metro	València Sud	L'Alcúdia	16	c833f7ef379518fd	0	4	4	4	132	132	2026-12-21	2027-06-30
+València	1	metro	València Sud	Castelló	20	3e6d0935fdf99e7b	0	3	3	3	35	35	2026-12-20	2027-06-27
+València	1	metro	València Sud	Empalme	11	1e0dd8c8824ae631	0	18	18	18	193	509	2026-12-20	2027-06-30
+València	1	metro	València Sud	Seminari - CEU	18	a9e902b739825471	0	13	13	13	158	422	2026-12-21	2027-06-30
+València	1	metro	València Sud	Bétera	21	23c9f1faa4dee635	0	12	12	12	193	325	2026-12-20	2027-06-30
+València	1	metro	Empalme	València Sud	11	061bfe77026a5aca	0	2	2	2	106	106	2026-12-21	2027-06-30
+València	1	metro	Empalme	Torrent	14	b13de0ca886a7505	0	1	1	1	26	26	2026-12-26	2027-06-26
+València	1	metro	Empalme	Castelló	30	1bbafab634c424eb	0	17	17	17	193	483	2026-12-20	2027-06-30
+València	1	metro	Seminari - CEU	València Sud	18	ae3163cde9ed7eea	0	6	6	6	132	238	2026-12-21	2027-06-30
+València	1	metro	Seminari - CEU	Torrent	21	b0c1b6b9d37e9f43	0	103	103	103	193	2481	2026-12-20	2027-06-30
+València	1	metro	Seminari - CEU	Picassent	25	6cc80bcb510fc414	0	26	26	26	193	747	2026-12-20	2027-06-30
+València	1	metro	Seminari - CEU	L'Alcúdia	33	125b084ed6ac5b4c	0	8	8	8	193	193	2026-12-20	2027-06-30
+València	1	metro	Seminari - CEU	Castelló	37	92c68abe80952197	0	92	92	92	193	2427	2026-12-20	2027-06-30
+València	1	metro	Bétera	València Sud	21	429c93eeea65b399	0	11	11	11	193	228	2026-12-20	2027-06-30
+València	1	metro	Bétera	Torrent	24	caad888f904f7b3d	0	150	150	150	193	3815	2026-12-20	2027-06-30
+València	1	metro	Bétera	Torrent Avinguda	25	7d53f8b6e9596561	0	4	4	4	132	132	2026-12-21	2027-06-30
+València	1	metro	Bétera	Picassent	28	20f805635b46e9f6	0	39	39	39	164	966	2026-12-21	2027-06-30
+València	1	metro	Bétera	Castelló	40	0e5602ff551083d3	0	49	49	49	167	1169	2026-12-20	2027-06-30
+València	1	metro	L'Alcúdia	Bétera	36	a2c167d4cb497505	0	5	5	5	158	158	2026-12-21	2027-06-30
+València	10	tranvía	Alacant	Ciutat Arts i Ciències - Justícia	5	3440bdcfed416cd6	423	0	423	423	193	10641	2026-12-20	2027-06-30
+València	10	tranvía	Alacant	Natzaret	8	2c611f84a638791e	508	0	508	508	193	12658	2026-12-20	2027-06-30
+València	10	tranvía	Ciutat Arts i Ciències - Justícia	Alacant	5	79cb2a7cb3fb356f	423	0	423	423	193	10641	2026-12-20	2027-06-30
+València	10	tranvía	Natzaret	Alacant	8	39b73273d8f5f15a	508	0	508	508	193	12658	2026-12-20	2027-06-30
+València	2	metro	Torrent Avinguda	València Sud	5	ce4fa218848aa125	0	20	20	20	193	597	2026-12-20	2027-06-30
+València	2	metro	Torrent Avinguda	Empalme	15	2328891fb13a860d	0	4	4	4	132	132	2026-12-21	2027-06-30
+València	2	metro	Torrent Avinguda	Paterna	20	8812f18fc537b0ef	0	197	197	197	193	4792	2026-12-20	2027-06-30
+València	2	metro	Torrent Avinguda	Llíria	34	28e16e7c92d87655	0	238	238	238	192	6679	2026-12-20	2027-06-30
+València	2	metro	Torrent Avinguda	Llíria	33	e0f4093fd178fe14	0	27	27	27	1	27	2026-12-25	2026-12-25
+València	2	metro	València Sud	Torrent Avinguda	5	748c0b81a7419ed6	0	33	33	33	193	755	2026-12-20	2027-06-30
+València	2	metro	València Sud	Paterna	16	6ba2e77f8387df61	0	19	19	19	164	560	2026-12-21	2027-06-30
+València	2	metro	València Sud	Llíria	30	1f017c74b1245644	0	15	15	15	192	456	2026-12-20	2027-06-30
+València	2	metro	València Sud	Llíria	29	840c203f3ea2f950	0	1	1	1	1	1	2026-12-25	2026-12-25
+València	2	metro	Empalme	València Sud	11	061bfe77026a5aca	0	4	4	4	132	132	2026-12-21	2027-06-30
+València	2	metro	Paterna	València Sud	16	998979f27637f411	0	24	24	24	193	721	2026-12-20	2027-06-30
+València	2	metro	Paterna	Torrent Avinguda	20	fe02aba89d5d8f35	0	204	204	204	193	4956	2026-12-20	2027-06-30
+València	2	metro	Llíria	València Sud	30	04d0b2e49d67b6da	0	10	10	10	192	252	2026-12-20	2027-06-30
+València	2	metro	Llíria	Torrent Avinguda	34	be8fa1bb370afcc0	0	241	241	241	192	6857	2026-12-20	2027-06-30
+València	2	metro	Llíria	València Sud	29	acbb23a940992f22	0	1	1	1	1	1	2026-12-25	2026-12-25
+València	2	metro	Llíria	Torrent Avinguda	33	248a8636dc8a5761	0	26	26	26	1	26	2026-12-25	2026-12-25
+València	3	metro	Aeroport	Machado	17	8008a5878e8fea7b	0	28	28	28	192	938	2026-12-20	2027-06-30
+València	3	metro	Aeroport	Alboraia Peris Aragó	19	a5cc7df4ddea8f78	0	26	26	26	87	285	2026-12-20	2027-06-27
+València	3	metro	Aeroport	Rafelbunyol	27	b61057e541781725	0	437	437	437	193	11147	2026-12-20	2027-06-30
+València	3	metro	Alboraia Peris Aragó	Aeroport	19	3b21c8f6847010e4	0	25	25	25	193	385	2026-12-20	2027-06-30
+València	3	metro	Rafelbunyol	Aeroport	27	9e4d51b0e2f99383	0	440	440	440	193	11353	2026-12-20	2027-06-30
+València	3	metro	Machado	Av. del Cid	8	79f400ec4bba16dd	0	4	4	4	132	132	2026-12-21	2027-06-30
+València	3	metro	Machado	Aeroport	17	f4f54adbbfd09648	0	22	22	22	193	570	2026-12-20	2027-06-30
+València	3	metro	Machado	Rafelbunyol	11	3b1640044a672876	0	16	16	16	193	457	2026-12-20	2027-06-30
+València	3	metro	Av. del Cid	Rafelbunyol	18	c9a9dcd75b2635c3	0	4	4	4	132	132	2026-12-21	2027-06-30
+València	4	tranvía	Vicent Andrés Estellés	Dr. Lluch	25	7a9751fa13111346	491	0	491	491	193	11030	2026-12-20	2027-06-30
+València	4	tranvía	Mas del Rosari	Dr. Lluch	30	547a048273c51b85	295	1	296	296	193	8216	2026-12-20	2027-06-30
+València	4	tranvía	Ll. Llarga - Terramelar	Empalme	7	7dea3125c6fb38bb	275	0	275	275	193	7612	2026-12-20	2027-06-30
+València	4	tranvía	Ll. Llarga - Terramelar	Beteró	23	d54b6ab55fc44657	2	0	2	2	105	105	2026-12-21	2027-06-16
+València	4	tranvía	Ll. Llarga - Terramelar	Dr. Lluch	27	432806f04b94a4f6	8	0	8	8	193	193	2026-12-20	2027-06-30
+València	4	tranvía	Empalme	Ll. Llarga - Terramelar	7	6dfaa1ef705baeb8	275	0	275	275	193	7612	2026-12-20	2027-06-30
+València	4	tranvía	Beteró	Vicent Andrés Estellés	21	d89d9add610b803a	19	0	19	19	193	492	2026-12-20	2027-06-30
+València	4	tranvía	Beteró	Ll. Llarga - Terramelar	23	397f10a77c3fa3aa	10	0	10	10	193	298	2026-12-20	2027-06-30
+València	4	tranvía	La Cadena	Dr. Lluch	4	632638632a86b6dc	68	0	68	68	193	1601	2026-12-20	2027-06-30
+València	4	tranvía	Dr. Lluch	Vicent Andrés Estellés	24	c575def29e32f17c	474	0	474	474	193	10643	2026-12-20	2027-06-30
+València	4	tranvía	Dr. Lluch	Mas del Rosari	29	a6ffd5a485bb7cae	301	0	301	301	193	8274	2026-12-20	2027-06-30
+València	5	metro	Marítim	Alameda	5	9155c0c71f6d0a82	0	13	13	13	167	313	2026-12-20	2027-06-30
+València	5	metro	Marítim	Av. del Cid	9	3e2e04d0501d7666	0	8	8	8	164	190	2026-12-21	2027-06-30
+València	5	metro	Marítim	Aeroport	18	e36d51d584393145	0	465	465	465	193	11729	2026-12-20	2027-06-30
+València	5	metro	Aeroport	Marítim	18	895afd2de4d6a8fb	0	445	445	445	193	11240	2026-12-20	2027-06-30
+València	5	metro	Aeroport	Machado	17	8008a5878e8fea7b	0	20	20	20	193	489	2026-12-20	2027-06-30
+València	5	metro	Machado	Alameda	4	8236d99b2721b2d2	0	38	38	38	193	910	2026-12-20	2027-06-30
+València	5	metro	Alameda	Marítim	5	e995761ffa1a699e	0	38	38	38	193	910	2026-12-20	2027-06-30
+València	5	metro	Alameda	Machado	4	a5adbf212ebb7bf2	0	13	13	13	167	313	2026-12-20	2027-06-30
+València	5	metro	Av. del Cid	Marítim	9	5b328e6b62e363c0	0	1	1	1	26	26	2026-12-26	2027-06-26
+València	5	metro	Av. del Cid	Machado	8	4277d8d77892210a	0	7	7	7	164	164	2026-12-21	2027-06-30
+València	6	tranvía	Marítim	Dr. Lluch	5	b7500a032aa3381a	4	0	4	4	53	79	2026-12-24	2027-06-30
+València	6	tranvía	Marítim	Tossal del Rei	19	1daedf038f049261	409	1	410	410	193	9818	2026-12-20	2027-06-30
+València	6	tranvía	Tossal del Rei	Tarongers - Ernest Lluch	11	87725205d39986be	74	0	74	74	105	3885	2026-12-21	2027-06-16
+València	6	tranvía	Tossal del Rei	Beteró	12	e597bc97a45f2a8c	35	0	35	35	193	1265	2026-12-20	2027-06-30
+València	6	tranvía	Tossal del Rei	Marítim	19	c66423aebd018a38	400	0	400	400	193	9616	2026-12-20	2027-06-30
+València	6	tranvía	Tarongers - Ernest Lluch	Tossal del Rei	11	dfe28372f0ad5b86	74	0	74	74	105	3885	2026-12-21	2027-06-16
+València	6	tranvía	Beteró	Tossal del Rei	12	084da25b1f1db3fc	30	0	30	30	193	1121	2026-12-20	2027-06-30
+València	6	tranvía	La Cadena	Marítim	7	118e1325f08e32e8	14	0	14	14	193	281	2026-12-20	2027-06-30
+València	7	metro	Torrent Avinguda	Marítim	16	777591d2206ae2bd	1	429	430	430	193	10851	2026-12-20	2027-06-30
+València	7	metro	Torrent Avinguda	Machado	15	3d2944a4113929e5	0	30	30	30	193	742	2026-12-20	2027-06-30
+València	7	metro	Marítim	Alameda	5	9155c0c71f6d0a82	0	8	8	8	141	176	2026-12-20	2027-06-30
+València	7	metro	Marítim	Torrent Avinguda	16	96525b401d0646e4	0	454	454	454	193	11330	2026-12-20	2027-06-30
+València	7	metro	Machado	Alameda	4	8236d99b2721b2d2	0	22	22	22	193	527	2026-12-20	2027-06-30
+València	7	metro	Machado	Torrent Avinguda	15	55365cec47422dfe	0	10	10	10	158	316	2026-12-21	2027-06-30
+València	7	metro	Alameda	Marítim	5	e995761ffa1a699e	0	28	28	28	193	597	2026-12-20	2027-06-30
+València	7	metro	Alameda	Machado	4	a5adbf212ebb7bf2	0	2	2	2	106	106	2026-12-21	2027-06-30
+València	8	tranvía	Marítim	Neptú	4	622a0eebb63288ba	360	0	360	360	193	8426	2026-12-20	2027-06-30
+València	8	tranvía	Marítim	Dr. Lluch	5	b7500a032aa3381a	3	0	3	3	135	135	2026-12-20	2027-06-30
+València	8	tranvía	Neptú	Marítim	4	aa6b7ab4f4b63ccd	360	0	360	360	193	8426	2026-12-20	2027-06-30
+València	8	tranvía	La Cadena	Marítim	7	118e1325f08e32e8	8	0	8	8	193	193	2026-12-20	2027-06-30
+València	9	metro	Riba-roja de Túria	Machado	21	c46b60a9624d41c7	0	33	33	33	193	848	2026-12-20	2027-06-30
+València	9	metro	Riba-roja de Túria	Alboraia Peris Aragó	23	a8bfabad4f0ce07a	0	217	217	217	193	5435	2026-12-20	2027-06-30
+València	9	metro	Alboraia Peris Aragó	Av. del Cid	10	8755efc90baf14f5	0	182	182	182	193	4845	2026-12-20	2027-06-30
+València	9	metro	Alboraia Peris Aragó	Riba-roja de Túria	23	d890fa6ebba67ae8	0	219	219	219	193	5600	2026-12-20	2027-06-30
+València	9	metro	Machado	Av. del Cid	8	79f400ec4bba16dd	0	6	6	6	158	184	2026-12-21	2027-06-30
+València	9	metro	Machado	Riba-roja de Túria	21	40b304cf19879af5	0	34	34	34	193	710	2026-12-20	2027-06-30
+València	9	metro	Av. del Cid	Machado	8	4277d8d77892210a	0	2	2	2	26	52	2026-12-26	2027-06-26
+València	9	metro	Av. del Cid	Alboraia Peris Aragó	10	eb02a55c492f22ab	0	187	187	187	193	5003	2026-12-20	2027-06-30

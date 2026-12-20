@@ -1,8 +1,8 @@
 # Tiempo de las entregas y alcance de la previsión
 
-## Corte del 20 de diciembre de 2026 a las 03:30 en Madrid
+## Corte del 20 de diciembre de 2026 a las 03:55 en Madrid
 
-Para el trabajo identificado, si se pueden agrupar las entregas previstas, la estimación provisional es **de 21 a 67 horas naturales**, aproximadamente del **21 al 22 de diciembre** si se mantiene la actividad seguida y se dispone de las fuentes. La confianza es baja. No hay fecha de cierre nacional. Faltan, entre otros datos, horarios reutilizables para Ouigo desde el 13/12. También siguen abiertos el contraste de los regionales autonómicos, los accesos paralelos, los horarios de frontera y la conciliación de la red métrica.
+Para el trabajo identificado, si se pueden agrupar las entregas previstas, la estimación provisional es **de 20 a 62 horas naturales**, aproximadamente del **21 al 22 de diciembre** si se mantiene la actividad seguida y se dispone de las fuentes. La confianza es baja. No hay fecha de cierre nacional. Faltan, entre otros datos, horarios reutilizables para Ouigo desde el 13/12. También siguen abiertos el contraste de los servicios de Euskotren, los accesos paralelos, los horarios de frontera y la conciliación de la red métrica.
 
 ### Muestra
 
@@ -22,10 +22,10 @@ Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se 
 | Prolongaciones de corredores con parte ya cargada | 0 | 100–270 | Comprobación de enlaces, estaciones y patrones en tramos extensos |
 | Revisiones de lo publicado, por zonas | 18 | 41–132 | Mediana de los 96 últimos intervalos de datos y tiempo de #366 sin solapar |
 | Calendarios, desvíos y reaperturas | 2 | 41–132 | #348 y #396 |
-| Contraste y carga autonómica adicional | 2 | 100–270 | #375 y #376 |
+| Contraste y carga autonómica adicional | 1 | 100–270 | #375 |
 | Auditoría final y repetición del contraste | 1 | 73–132 | Prueba del conjunto y comprobación de producción |
 
-En total son 1.316–3.987 minutos. El cálculo anterior descontaba únicamente las pruebas y la espera hasta el despliegue. Ahora se cuentan trabajos completos por familia y se mide la cadencia con preparación simultánea. No se vuelve a descontar el tiempo de CI, las pruebas o el ahorro del exportador. La parte baja exige una preparación adelantada y que los recorridos afines puedan compartir controles. Para los casos complejos sin muestra nueva se mantiene un mínimo de 100 minutos. En el extremo alto se reservan dos ciclos completos y puede ser necesario dividir algún grupo. Si aparecen servicios, discrepancias o accesos nuevos se recalculará su efecto.
+En total son 1.216–3.717 minutos. El cálculo anterior descontaba únicamente las pruebas y la espera hasta el despliegue. Ahora se cuentan trabajos completos por familia y se mide la cadencia con preparación simultánea. No se vuelve a descontar el tiempo de CI, las pruebas o el ahorro del exportador. La parte baja exige una preparación adelantada y que los recorridos afines puedan compartir controles. Para los casos complejos sin muestra nueva se mantiene un mínimo de 100 minutos. En el extremo alto se reservan dos ciclos completos y puede ser necesario dividir algún grupo. Si aparecen servicios, discrepancias o accesos nuevos se recalculará su efecto.
 
 ### Revisión del 20 de diciembre tras comprobar Príncipe Pío
 
@@ -33,7 +33,7 @@ La [medición de Príncipe Pío](pio-637/ejes.tsv) deja 34 ejes con parte de la 
 
 Las correcciones de un mismo grupo pueden necesitar varias entregas, como los dos extremos de la 100. El extremo inferior presupone que los controles de un grupo se pueden solapar con las entregas precedentes. En la parte alta se usa el ciclo completo de una revisión que incluye la preparación. El calendario de la [R11](https://github.com/ebotiab/Oniel/issues/396) y las [interrupciones](https://github.com/ebotiab/Oniel/issues/348) se revisan por separado. La asignación geográfica de los desvíos de Barcelona y de los trenes de Montijo se incluye en sus grupos.
 
-Se retira del cálculo la posible carga de [Mallorca](mallorca-367/README.md) tras clasificar los seis patrones de SFM. Aún se presupuestan dos contrastes autonómicos, Euskotren y FGV. La obtención de horarios de Ouigo posteriores al 12 de diciembre no tiene fecha y queda fuera de las horas calculadas. Las demás fuentes que no permitan fijar una fecha de reanudación condicionan igualmente el cierre.
+Se retira del cálculo la posible carga de [Mallorca](mallorca-367/README.md) tras clasificar los seis patrones de SFM. El [cotejo de FGV](fgv-376/README.md) descarta otra carga de 100 a 270 minutos. Con la misma muestra de entregas, el intervalo pasa de 21–67 a 20–62 horas. Queda el contraste de Euskotren. La obtención de horarios de Ouigo posteriores al 12 de diciembre no tiene fecha y queda fuera de las horas calculadas. Las demás fuentes que no permitan fijar una fecha de reanudación condicionan igualmente el cierre.
 
 El cambio de 14–43 a 21–67 horas para el trabajo identificado se descompone en 13 grupos más a 41–132 minutos y una carga menos a 100–270 minutos. No hay un retroceso del mapa. Los 96 intervalos entre entregas incluyen esperas de CI, repeticiones y verificación. La mediana es 41 min 20 s. En los doce intervalos más recientes los cuartiles son 35, 38 y 63 minutos redondeados. La comprobación de la 036 está en curso y entrará en la siguiente muestra cuando esté publicada. Las entregas en paralelo del inventario que no despliegan el visor no se suman como turnos de publicación.
 
