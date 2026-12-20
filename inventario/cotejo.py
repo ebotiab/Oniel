@@ -19,6 +19,7 @@ from shapely import LineString, Point, STRtree
 from shapely.ops import substring
 
 import altsasu
+import principe_pio
 from agujas import EXTREMOS, comunes_publicados
 from albacete import ALACANT, BIFURCACION, CONVENCIONAL
 from albacete import LINEAS as LINEAS_ALBACETE
@@ -208,6 +209,40 @@ def intervals(geometry, length, line, tolerance=40):
         within[indexes] = accepted
     spans = whole_metres(within, length)
     return spans, sorted(identifiers) if spans else [], round(deviation, 1)
+
+
+def via_de_paso(part, entry):
+    """Tramos homólogos a cada lado de la estación. Conserva la longitud de Adif."""
+    if (part.a, part.b, part.start, part.end, part.section.length) != (
+        "10000",
+        "10001",
+        0,
+        6755,
+        8060,
+    ):
+        raise ValueError("Revisar el límite de la 910 en Aravaca")
+    tramos = [r for r in entry["segments"] if r["id"] == principe_pio.SALIDA]
+    if not tramos:
+        return None
+    if entry["line"]["gauge_mm"] != 1668 or len(tramos) != 1 or tramos[0]["tracks"] != 2:
+        raise ValueError("Comprobar el ancho y la doble vía en Príncipe Pío")
+    tramo = principe_pio.SALIDA
+    eje = part.section.contraste_ign
+    if not principe_pio.representada(segment_lines(entry).get(tramo), eje):
+        return None
+    fin = Point(eje.coords[-1])
+    path = part.section.path
+    hasta = round(part.section.length * path.project(fin) / path.length)
+    if hasta != 784:
+        raise ValueError("Revisar el final de la doble vía separada en Príncipe Pío")
+    modelo = LineGeometry([entry], only=tramo)
+    a, ids, desvio = intervals(eje, hasta, modelo)
+    resto = substring(part.geometry, part.geometry.project(fin), part.geometry.length)
+    b, ids2, desvio2 = intervals(resto, part.length - hasta, modelo)
+    if a != [(0, hasta)] or b != [(0, part.length - hasta)] or ids != [tramo] or ids2 != [tramo]:
+        return None
+    fuente = {"tramo": tramo, "fuente": "ign-910-principe-pio", "hasta_m": hasta, "vía": 1}
+    return [(0, part.length)], ids, max(desvio, desvio2), fuente
 
 
 def whole_metres(within, length):
@@ -745,6 +780,15 @@ def contrast(axes, manifest, links, identified=None, pairs=None, sections=None):
                     reference.update(alternativa=alt.key, ancho_mm=int(rule["ancho_mm"]))
             else:
                 spans, ids, max_d = intervals(part.geometry, part.length, local)
+                if (
+                    part.section.key == principe_pio.CLAVE
+                    and not part.start
+                    and principe_pio.LINEA in lines
+                    and not reference
+                ):
+                    via = via_de_paso(part, manifest[f"lines/{principe_pio.LINEA}.json"])
+                    if via:
+                        spans, ids, max_d, reference = via
                 if part.section.key in TRAMOS_LEVANTE and LINEA_LEVANTE in lines and not reference:
                     spans, reference = verificar_levante(
                         part, manifest[f"lines/{LINEA_LEVANTE}.json"], spans, ids
