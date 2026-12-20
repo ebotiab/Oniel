@@ -573,3 +573,11 @@ La sección 130400015 de Adif comienza en el andén de Chamartín, 61 m al norte
 En Torrejón de Velasco los dos sentidos pasan a distinto nivel sobre la 010. En la sección 130400035, la traza de Adif coincide con la vía occidental. El mapa representa la oriental. [El control de Levante](levante.py) comprueba por separado la continuidad de las dos y su ancho de 1.435 mm. En la sección 130400070, al este de Tarancón, el eje de Adif se aparta hasta 105,5 m de los enlaces troncales del IGN. La comprobación de la 040 usa once enlaces consecutivos entre dos coincidencias con Adif. La plataforma cuenta una sola vez.
 
 Los [originales del IGN](fuentes.json) del 19 de diciembre de 2026 incluyen cinco respuestas GML y las 25 consultas individuales del ancho nominal, con el XML, la dirección de la consulta, la hora y la huella SHA-256. El [cotejo](cotejo.py) exige que el tramo de Oniel cubra la ventana completa del IGN con la misma tolerancia espacial que en los demás tramos. Se redondean los extremos hacia dentro y se mantiene el detalle de los intervalos reconocidos directamente sobre V68. Si falta un extremo o se interrumpe la vía dentro de la ventana, se conserva el resultado parcial de Adif.
+
+## Zaragoza por la aguja del CIM (#622)
+
+La sección 022000250 del catálogo de Adif llega a A7080 desde el CIM (70803). Su extremo toca dos tramos del visor. Esa coincidencia sirve para medir el mapa. Para saber por dónde circula el tren, [el contraste de horarios](contraste_horario.py) comprueba las secciones siguientes y su sentido antes de leer los pasos importados.
+
+Cuando el recorrido continúa por la 022900010 hasta el cambiador (70899), por la 120600010 en sentido decreciente hasta 04031 y por la 120540020 hasta Delicias (04040), queda fuera el acceso ibérico directo. La vuelta requiere el orden y los sentidos opuestos. Se exige que estén presentes los dos tramos del cambiador y la entrada a Delicias, que la estación figure entre las paradas y que el camino restante sea único. Si se usa la sección 022000260 se conserva el acceso ibérico.
+
+Los Intercity 00562 y 00563 enlazan Pamplona y Barcelona por este empalme, con seis fechas cada uno en la edición de Renfe del 19 de diciembre. Las demás ofertas que pasan por la misma aguja se someten al mismo control. Si queda un tramo sin contrastar en otro lugar del recorrido, la oferta sigue pendiente.

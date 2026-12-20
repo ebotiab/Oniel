@@ -144,6 +144,56 @@ def station_path(segments, stops):
     return {graph[a][b]["key"] for a, b in zip(path[:-1], path[1:], strict=True)}
 
 
+def enlaces_del_cim(segments, stops, parts):
+    """La 200 termina en A7080 para el tren que entra en Delicias por la 290.
+
+    La celda geográfica de la aguja también toca el acceso de la 200 a
+    Delicias. Solo se descarta esa prolongación si la sucesión independiente
+    de secciones exige usar el cambiador y el tren no recorre la 022000260.
+    """
+    acceso = "zaragoza-castejon-logrono:zaragoza-delicias:aguja-cim-zaragoza"
+    entrada = "zaragoza-castejon-logrono:aguja-cim-zaragoza:utebo"
+    cambio = "enlace-cambiador-zaragoza:cambiador-zaragoza-delicias:aguja-cim-zaragoza"
+    salida = "enlace-cambiador-zaragoza:bif-cambiador-zaragoza:cambiador-zaragoza-delicias"
+    delicias = "lav-madrid-barcelona:bif-cambiador-zaragoza:zaragoza-delicias"
+    if acceso not in segments or not any(k.startswith("022900010:") for k, _ in parts):
+        return segments
+    if any(k.startswith("022000260:") for k, _ in parts):
+        return segments
+    if not {entrada, cambio, salida, delicias} <= segments or "zaragoza-delicias" not in stops:
+        return None
+    secuencia = [
+        ("022000250:0-1480", 1),  # 70803 → A7080
+        ("022900010:0-300", 1),  # A7080 → 70899
+        ("120600010:0-442", -1),  # 70899 → 04031
+        ("120540020:0-1395", 1),  # 04031 → 04040
+    ]
+    retorno = [(k, -sentido) for k, sentido in reversed(secuencia)]
+    traza = [(k, sentido) for k, sentido in parts]
+    if sum(k.startswith("022900010:") for k, _ in traza) != 1:
+        return None
+    i = next(i for i, (k, _) in enumerate(traza) if k.startswith("022900010:"))
+    if traza[max(0, i - 1) : i + 3] == secuencia:
+        hacia_delicias = True
+    elif traza[max(0, i - 2) : i + 2] == retorno:
+        hacia_delicias = False
+    else:
+        return None
+    # El camino comercial tiene que usar los cuatro enlaces en el sentido
+    # indicado por Adif. Un segundo ciclo o una parada fuera de orden
+    # siguen impidiendo la asignación.
+    candidatos = segments - {acceso}
+    ruta = station_path(candidatos, stops)
+    if not ruta or not {entrada, cambio, salida, delicias} <= ruta:
+        return None
+    grafo = nx.Graph()
+    grafo.add_edges_from(k.split(":")[1:] for k in ruta)
+    camino = nx.shortest_path(grafo, stops[0], stops[-1])
+    if (camino.index("utebo") < camino.index("zaragoza-delicias")) != hacia_delicias:
+        return None
+    return candidatos
+
+
 def expected_reversal(segments, stops, parts):
     """Retrocesos por un ramal que constan antes de consultar la importación.
 
@@ -517,6 +567,7 @@ def reconcile(patterns, imported, network, station_ids, asof):
         problems = Counter()
         stops = [station_ids.get(s, "") for s in p["paradas"]]
         keys = set(trace["tramos_oniel"].split())
+        keys = enlaces_del_cim(keys, stops, p.get("tramos", []))
         proof = expected_reversal(keys, stops, p.get("tramos", []))
         segments = {segment for segment, _ in proof[1]} if proof else station_path(keys, stops)
         matches = 0
