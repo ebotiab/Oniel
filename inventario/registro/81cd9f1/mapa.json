@@ -1,0 +1,32 @@
+{
+  "commit": "81cd9f1b1d376b2cf1d7b288298fe00cc439d7af",
+  "prueba": "En el visor publicado se tomaron tres muestras seguidas en el enlace de las líneas 052 y 282. En móvil se revisa también con el zoom del mapa. Se cotejan la bifurcación de la 050, el cambiador y la incorporación a la línea 200 en Plasencia de Jalón. En cada una se comprobaron al menos 950 píxeles de la tinta oscura de la vía, distribuidos en al menos 12 franjas horizontales y 5 verticales del lienzo. Los tiempos incluyen la carga del mapa base y la captura de la pantalla en la máquina de prueba.",
+  "equipos": [
+    {
+      "vista": "movil",
+      "ruta": "/linea/enlace-cambiador-plasencia-de-jalon",
+      "comprobado": "2026-12-20T15:11:13.111Z",
+      "ancho": 413,
+      "alto": 839,
+      "muestras_ms": [
+        39751,
+        40456,
+        41344
+      ],
+      "errores": 0
+    },
+    {
+      "vista": "escritorio",
+      "ruta": "/linea/enlace-cambiador-plasencia-de-jalon",
+      "comprobado": "2026-12-20T15:11:25.173Z",
+      "ancho": 1440,
+      "alto": 900,
+      "muestras_ms": [
+        9143,
+        10291,
+        11410
+      ],
+      "errores": 0
+    }
+  ]
+}
