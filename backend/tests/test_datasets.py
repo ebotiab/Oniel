@@ -869,6 +869,8 @@ async def test_reconcile_a_revision_keeps_other_feeds_and_rolls_back(
         await conn.copy_records_to_table(
             "service_stops", records=[first, last, other], columns=columns
         )
+        schema = "SELECT oid FROM pg_class WHERE relnamespace = pg_my_temp_schema() ORDER BY oid"
+        initial = await conn.fetch(schema)
         # Una clave duplicada falla después de retirar las filas obsoletas.
         with pytest.raises(asyncpg.UniqueViolationError):
             async with conn.transaction():
@@ -884,6 +886,7 @@ async def test_reconcile_a_revision_keeps_other_feeds_and_rolls_back(
         assert await read() == [other]
         await replace([last])
         assert await read() == [last, other]
+        assert await conn.fetch(schema) == initial
 
 
 @requires_db
