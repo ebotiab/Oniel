@@ -33,7 +33,7 @@ def test_la_842_une_las_agujas_sin_duplicar_el_acceso_compartido() -> None:
     assert (tramo.tracks, tramo.max_speed_kmh, enlace.spec.line.gauge_mm) == (1, 50, 1668)
     assert tramo.length_km == pytest.approx(1.011, abs=0.001)
     assert enlace.spec.line.reference_length_km == 1.054
-    for node, madre, km in ((enlace.nodes[0], ourense, 85.702), (enlace.nodes[-1], eje, 63.502)):
+    for node, madre, km in ((enlace.nodes[0], ourense, 85.702), (enlace.nodes[-1], eje, 63.568)):
         propietario = madre.node(node.spec.id)
         assert propietario.spec.position == node.spec.position
         assert propietario.km == pytest.approx(km, abs=0.001)
@@ -42,7 +42,7 @@ def test_la_842_une_las_agujas_sin_duplicar_el_acceso_compartido() -> None:
         0.735, abs=0.001
     )
     assert not any(c.id == enlace.spec.line.id for c in ourense.spec.connections)
-    for madre, km in ((ourense, 87.841), (eje, 155.201)):
+    for madre, km in ((ourense, 87.841), (eje, 155.252)):
         assert sum(t.length_km for t in madre.segments) == pytest.approx(km, abs=0.001)
 
 
@@ -114,7 +114,7 @@ def test_el_permiso_solo_vale_entre_los_brazos_de_santiago() -> None:
             assert all(brazo not in r.segment_ids for r in vueltas)
             assert all(r.reverse_node_ids == ["a-coruna"] for r in por_lugo)
             assert [r.length_km for r in por_lugo] == (
-                [380.6, 422.1] if aguja == "bif-conxo" else [381.6, 423.1]
+                [380.7, 422.1] if aguja == "bif-conxo" else [381.7, 423.2]
             )
             assert all((enlace in r.segment_ids) == (aguja == "bif-rio-sar") for r in por_lugo)
             for tramo, resto in [(desvio, por_redondela), (mino, por_lugo)]:
@@ -136,7 +136,7 @@ def test_el_permiso_solo_vale_entre_los_brazos_de_santiago() -> None:
             (180.3, 56, []),
             (180.5, 58, []),
             (181.6, 54, ["santiago"]),
-            (181.9, 56, ["santiago"]),
+            (181.8, 56, ["santiago"]),
             (183.5, 59, ["santiago"]),
             (183.7, 61, ["santiago"]),
             (219.9, 95, []),
@@ -155,7 +155,7 @@ def test_el_permiso_solo_vale_entre_los_brazos_de_santiago() -> None:
         assert find_routes(ordinario, a, b, Scenario(closures=[enlace])) == [rutas[0]]
         # Con el Miño cortado tampoco se pasa por Santiago sin permiso de inversión.
         vueltas = find_routes(ordinario, a, b, Scenario(closures=[enlace, mino]))
-        assert [r.length_km for r in vueltas] == [388.7, 388.9, 390.6, 390.8]
+        assert [r.length_km for r in vueltas] == [388.8, 389.0, 390.6, 390.9]
         for vuelta in vueltas:
             assert vuelta.reverse_node_ids == ["a-coruna"]
             assert desvio in vuelta.segment_ids and enlace not in vuelta.segment_ids

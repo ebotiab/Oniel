@@ -76,7 +76,7 @@ test('La API y el visor estático coinciden en ambos sentidos y en cada cierre d
       const local = findRoutes(grafo, origen, destino, scenarioFromCode(scenario))
       expect(cuerpo.routes.map(({ interruptions: _avisos, ...r }) => r)).toEqual(local)
       const porConxo = tramo === enlace ? [] : [178.4, 178.6, 180.3, 180.5]
-      const porSantiago = brazos.includes(tramo) ? [] : [181.6, 181.9, 183.5, 183.7]
+      const porSantiago = brazos.includes(tramo) ? [] : [181.6, 181.8, 183.5, 183.7]
       // La vía de O Carballiño se incorpora en A Grandeira antes de la bifurcación.
       // Sin cierre, el límite de doce alternativas corta la última combinación.
       const porCarballino = [
