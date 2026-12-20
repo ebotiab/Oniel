@@ -22,6 +22,7 @@ from shapely import LineString, Point
 from shapely.ops import substring
 
 import eje_atlantico as atlantico
+import llamaquique
 import olmedo
 import salida_avila
 import santiago
@@ -327,6 +328,11 @@ class Network:
             control_ign[clave] = recorrido(
                 lambda k: checked_path(records, k, base), lambda k: project(lines[k])
             )
+        control_ign.update(
+            llamaquique.estaciones(
+                lambda k: checked_path(records, k, base), lambda k: project(lines[k]), self.points
+            )
+        )
         control_ign["011000410"] = zumarraga(
             lambda k: checked_path(records, k, base), project(lines["011000410"])
         )

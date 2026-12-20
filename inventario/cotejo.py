@@ -21,6 +21,7 @@ from shapely.ops import substring
 import altsasu
 import eje_atlantico
 import granada
+import llamaquique as ast
 import olmedo
 import orihuela
 import pinar
@@ -300,6 +301,84 @@ def por_pitis(part, manifest):
         ids.update(claves)
         maximo = max(maximo, distancia)
     return [(0, part.length)], sorted(ids), maximo, fuente
+
+
+def por_llamaquique(part, manifest):
+    """Mantiene V68 hasta el solape con el eje auxiliar comprobado en Asturias."""
+    clave = part.section.key
+    eje = part.section.contraste_ign
+    datos = manifest.get(f"lines/{ast.LINEA}.json")
+    if eje is None or datos is None or datos["line"]["gauge_mm"] != 1668:
+        return None
+    origen, destino, inicio, fin, tramo = ast.SECCIONES[clave]
+    if clave == ast.GIJON and (part.a, part.b, part.start, part.end) == (
+        "15400",
+        "15401",
+        0,
+        inicio,
+    ):
+        # La primera parte conserva el contraste ordinario con Adif hasta La Calzada.
+        return None
+    if (part.a, part.b, part.start, part.end, part.section.length) != (
+        origen,
+        destino,
+        inicio,
+        fin,
+        fin,
+    ):
+        raise ValueError(f"Ha cambiado la sección de Asturias {clave}")
+    vias = segment_lines(datos)
+    dobles = {
+        s["id"] for s in datos["segments"] if s["tracks"] == 2 and s["status"] == "disponible"
+    }
+    if tramo not in dobles:
+        return None
+    pieza = vias[tramo]
+    if clave == ast.GIJON:
+        if (
+            Point(pieza.coords[-1]).distance(ast.PARADA_GIJON) > 0.2
+            or not 1908 < pieza.length < 1910
+            or madrid.desvio(eje, pieza) > 5.6
+        ):
+            return None
+        fuente = {
+            "tramo": tramo,
+            "fuente": "ign-130-sanzcrespo",
+            "parada": 3246986211,
+            "arcos": [833, 462, 1365],
+        }
+    else:
+        if (
+            not {ast.PADRUN, ast.OVIEDO} <= dobles
+            or vias[ast.PADRUN].coords[-1] != vias[ast.OVIEDO].coords[0]
+            or Point(pieza.coords[-1]).distance(Point(eje.coords[-1])) > 1.1
+            or madrid.desvio(eje, pieza) > 0.25
+        ):
+            return None
+        fuente = {
+            "tramo": tramo,
+            "fuente": "ign-130-llamaquique",
+            "parada": 30547241,
+            "túnel": 65820026,
+        }
+    modelo = LineGeometry([datos], only=tramo)
+    piezas = [eje]
+    if clave != ast.NORTE:
+        anterior = part.geometry
+        punto = Point(eje.coords[0])
+        solape = anterior.project(punto)
+        minimo, maximo = (4451, 4453) if clave == ast.SUR else (65, 69)
+        if not minimo < solape < maximo or anterior.distance(punto) > 2.6:
+            raise ValueError("Revisar el encuentro con el eje de Adif en Asturias")
+        piezas.insert(0, substring(anterior, 0, solape))
+    maximo = 0
+    for via in piezas:
+        longitud = round(via.length)
+        margenes, ids, distancia = intervals(via, longitud, modelo)
+        if margenes != [(0, longitud)] or ids != [tramo]:
+            return None
+        maximo = max(maximo, distancia)
+    return [(0, part.length)], [tramo], maximo, fuente
 
 
 def por_avila(part, manifest):
@@ -1191,6 +1270,10 @@ def contrast(axes, manifest, links, identified=None, pairs=None, sections=None):
                     and not reference
                 ):
                     via = por_avila(part, manifest)
+                    if via:
+                        spans, ids, max_d, reference = via
+                if part.section.key in ast.SECCIONES and ast.LINEA in lines and not reference:
+                    via = por_llamaquique(part, manifest)
                     if via:
                         spans, ids, max_d, reference = via
                 if part.section.key in TRAMOS_LEVANTE and LINEA_LEVANTE in lines and not reference:
