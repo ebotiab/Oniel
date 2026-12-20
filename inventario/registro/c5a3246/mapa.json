@@ -1,0 +1,32 @@
+{
+  "commit": "c5a32465fdc9b0de493580b690a9866c1ee1ba2d",
+  "prueba": "En el visor publicado se tomaron tres muestras seguidas tras abrir el esquema de la línea 030. Se revisan la traza por el túnel de Abdalajís, los extremos en el índice y el detalle y la posición de Los Prados. En cada una se comprobaron al menos 950 píxeles de la tinta oscura de la vía, distribuidos en al menos 12 franjas horizontales y 5 verticales del lienzo. Los tiempos incluyen la carga del mapa base y la captura de la pantalla en la máquina de prueba.",
+  "equipos": [
+    {
+      "vista": "movil",
+      "ruta": "/linea/lav-cordoba-malaga",
+      "comprobado": "2026-12-20T01:39:04.715Z",
+      "ancho": 413,
+      "alto": 839,
+      "muestras_ms": [
+        17230,
+        21710,
+        22650
+      ],
+      "errores": 0
+    },
+    {
+      "vista": "escritorio",
+      "ruta": "/linea/lav-cordoba-malaga",
+      "comprobado": "2026-12-20T01:39:34.918Z",
+      "ancho": 1440,
+      "alto": 900,
+      "muestras_ms": [
+        26987,
+        28188,
+        29595
+      ],
+      "errores": 0
+    }
+  ]
+}

@@ -1,0 +1,195 @@
+{
+  "commit": "c5a32465fdc9b0de493580b690a9866c1ee1ba2d",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-20T02:37:37+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-20T01:38:15.513Z",
+    "fin": "2026-12-20T01:40:47.325Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1133,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/lav-cordoba-malaga:puente-genil-herrera:antequera-santa-ana",
+        "identificador": "detalle-tramo",
+        "t": 4810,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/lav-cordoba-malaga:antequera-santa-ana:bif-gobantes",
+        "identificador": "detalle-tramo",
+        "t": 7418,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/lav-cordoba-malaga:bif-gobantes:pb-alora",
+        "identificador": "detalle-tramo",
+        "t": 4727,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/lav-cordoba-malaga:paet-los-prados:malaga-maria-zambrano",
+        "identificador": "detalle-tramo",
+        "t": 9537,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/enlace-gobantes-bobadilla:bif-gobantes:bif-bobadilla",
+        "identificador": "detalle-tramo",
+        "t": 4706,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/bobadilla-el-chorro-malaga:alora:enlace-los-prados",
+        "identificador": "detalle-tramo",
+        "t": 9258,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/lav-cordoba-malaga:bif-gobantes:pb-alora/cierre/2026-12-21/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 12936,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/malaga-maria-zambrano/granada",
+        "identificador": "comparador",
+        "t": 4732,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/granada/malaga-maria-zambrano",
+        "identificador": "comparador",
+        "t": 2920,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/madrid-puerta-de-atocha/malaga-maria-zambrano",
+        "identificador": "comparador",
+        "t": 4265,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-21",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 7,
+      "tiles.openfreemap.org net::ERR_ABORTED": 5,
+      "oniel.vercel.app net::ERR_ABORTED": 9
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 146
+  },
+  "movil": {
+    "inicio": "2026-12-20T01:40:47.599Z",
+    "fin": "2026-12-20T01:42:38.993Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1590,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/lav-cordoba-malaga:puente-genil-herrera:antequera-santa-ana",
+        "identificador": "detalle-tramo",
+        "t": 7834,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/lav-cordoba-malaga:antequera-santa-ana:bif-gobantes",
+        "identificador": "detalle-tramo",
+        "t": 10720,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/lav-cordoba-malaga:bif-gobantes:pb-alora",
+        "identificador": "detalle-tramo",
+        "t": 2983,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/lav-cordoba-malaga:paet-los-prados:malaga-maria-zambrano",
+        "identificador": "detalle-tramo",
+        "t": 5121,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/enlace-gobantes-bobadilla:bif-gobantes:bif-bobadilla",
+        "identificador": "detalle-tramo",
+        "t": 6318,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/bobadilla-el-chorro-malaga:alora:enlace-los-prados",
+        "identificador": "detalle-tramo",
+        "t": 4841,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/lav-cordoba-malaga:bif-gobantes:pb-alora/cierre/2026-12-21/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 8663,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/malaga-maria-zambrano/granada",
+        "identificador": "comparador",
+        "t": 3422,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/granada/malaga-maria-zambrano",
+        "identificador": "comparador",
+        "t": 3250,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/madrid-puerta-de-atocha/malaga-maria-zambrano",
+        "identificador": "comparador",
+        "t": 3615,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-21",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "tiles.openfreemap.org net::ERR_ABORTED": 2
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 134
+  }
+}
