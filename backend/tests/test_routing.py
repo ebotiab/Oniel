@@ -719,7 +719,7 @@ def test_by_default_routes_are_not_capped_by_lines_but_by_length(graph: Graph) -
         170.9,
         260.5,
         558.2,  # por Cuenca hasta Albacete y vuelta por Alcázar de San Juan y Manzanares
-        568.8,  # por el Pasillo Verde y el enlace de Medina, con inversión en Campillo
+        568.7,  # por el Pasillo Verde y el enlace de Medina, con inversión en Campillo
         645.9,  # por Salamanca y el enlace de Medina
         677.8,  # por Mérida y Cabeza del Buey
         678.5,  # por la convencional de Cañaveral
@@ -1147,17 +1147,17 @@ def test_santiago_a_coruna_and_vigo_are_reached_from_madrid_through_ourense(grap
     interior = "conv-ourense-santiago"
     abiertas = find_routes(graph, "madrid-chamartin", "santiago")
     assert [(r.length_km, r.time_min) for r in abiertas if interior in r.line_ids] == [
-        (590.8, 169),
-        (664.8, 242),
-        (679.2, 255),
-        (742.0, None),
+        (590.9, 169),
+        (664.9, 242),
+        (679.3, 255),
+        (742.1, None),
         (758.6, None),
     ]
     assert abiertas[0].line_ids == lines[:3]
     assert "conv-ourense-santiago:o-irixo:lalin" in abiertas[1].segment_ids
     for destino, largos in [
-        ("a-coruna", [652.3, 726.3, 740.7]),
-        ("vigo-urzaiz", [681.2, 681.4]),
+        ("a-coruna", [652.3, 726.4, 740.8]),
+        ("vigo-urzaiz", [681.3, 681.5]),
     ]:
         rutas = find_routes(graph, "madrid-chamartin", destino)
         assert [r.length_km for r in rutas if interior in r.line_ids] == largos
@@ -1173,7 +1173,7 @@ def test_santiago_a_coruna_and_vigo_are_reached_from_madrid_through_ourense(grap
         (r.length_km, "faxil-san-amaro" in r.line_ids)
         for r in por_redondela
         if "arcade-redondela" in r.line_ids
-    ] == [(831.1, False), (831.3, True)]
+    ] == [(831.2, False), (831.4, True)]
     cesantes = "arcade-redondela:bif-arcade:cesantes"
     to_santiago = find_routes(
         graph, "madrid-chamartin", "santiago", Scenario(closures=[cesantes, corte_interior])
@@ -1197,7 +1197,7 @@ def test_santiago_a_coruna_and_vigo_are_reached_from_madrid_through_ourense(grap
         717.1,
         717.1,
         724.5,
-        761.2,
+        761.1,
         793.5,
         807.9,
     ]
@@ -1205,17 +1205,17 @@ def test_santiago_a_coruna_and_vigo_are_reached_from_madrid_through_ourense(grap
     assert len(todas) == MAX_ROUTES
     assert [(r.length_km, r.time_min) for r in todas if "monforte-lugo-coruna" in r.line_ids] == [
         (694.9, 198),
-        (768.9, 271),
+        (769.0, 271),
         (770.4, None),
         (770.4, None),
         (777.7, None),
-        (783.3, 284),
+        (783.4, 284),
     ]
     assert [(r.length_km, r.time_min) for r in todas if "lav-ourense-santiago" in r.line_ids] == [
-        (610.8, 144),
+        (610.9, 144),
         (684.9, 217),
         (699.3, 231),
-        (762.0, None),
+        (762.1, None),
         (778.6, None),
         (778.6, None),
     ]
@@ -1232,7 +1232,7 @@ def test_santiago_a_coruna_and_vigo_are_reached_from_madrid_through_ourense(grap
         for r in to_coruna
         if "medina-del-campo-salamanca" not in r.line_ids
         and "ponferrada-monforte" not in r.line_ids
-    ] == [(610.8, 144, lines)]
+    ] == [(610.9, 144, lines)]
     assert [r.length_km for r in to_coruna if "ponferrada-monforte" in r.line_ids] == [
         778.6,
         778.6,
@@ -1257,16 +1257,16 @@ def test_santiago_a_coruna_and_vigo_are_reached_from_madrid_through_ourense(grap
         r for r in to_vigo if r.line_ids[:3] == lines[:3] and "santiago" in r.reverse_node_ids
     ]
     assert [(r.length_km, r.time_min) for r in por_conxo] == [
-        (639.7, 156),
+        (639.8, 156),
         (640, 157),
-        (641.6, 160),
-        (641.8, 162),
+        (641.7, 160),
+        (641.9, 162),
     ]
     assert [(r.length_km, r.time_min) for r in por_santiago] == [
-        (643.1, 159),
+        (643.2, 159),
         (643.4, 161),
-        (645.0, 163),
-        (645.2, 165),
+        (645.1, 163),
+        (645.3, 165),
     ]
     along = find_routes(graph, "a-coruna", "vigo-urzaiz")
     assert [(r.length_km, r.time_min) for r in along] == [
@@ -1288,8 +1288,8 @@ def test_santiago_a_coruna_and_vigo_are_reached_from_madrid_through_ourense(grap
     )
     sin_variantes = find_routes(graph, "madrid-chamartin", "vigo-urzaiz", solo_eje)
     assert [(r.length_km, r.time_min, r.line_ids) for r in sin_variantes[:2]] == [
-        (639.7, 156, lines),
-        (643.1, 159, lines),
+        (639.8, 156, lines),
+        (643.2, 159, lines),
     ]
     assert [r.length_km for r in sin_variantes if "ponferrada-monforte" in r.line_ids] == [
         807.5,
@@ -1755,7 +1755,7 @@ def test_ourense_and_zamora_are_reached_from_madrid(graph: Graph) -> None:
         629.1,
         629.1,
         636.5,
-        673.2,
+        673.1,
         705.5,
         719.9,
     ]
@@ -1788,7 +1788,7 @@ def test_ourense_and_zamora_are_reached_from_madrid(graph: Graph) -> None:
     # de grupo en Chamartín para llegar por Recoletos acortaría mal la ruta.
     for a, b in [("ourense", "alicante-terminal"), ("alicante-terminal", "ourense")]:
         routes = find_routes(graph, a, b)
-        assert [r.length_km for r in routes[:3]] == [947.9, 959.2, 984.7]
+        assert [r.length_km for r in routes[:3]] == [948.0, 959.2, 984.8]
         assert "madrid-chamartin" in routes[0].node_ids
         assert "madrid-puerta-de-atocha" not in routes[0].node_ids
         assert "paso-bajo-atocha" in routes[0].node_ids
@@ -2660,7 +2660,7 @@ def test_closure_between_almagro_and_ciudad_real_cannot_change_gauge_in_madrid(
     assert [r.route.length_km for r in found.detours] == [
         602.9,
         689.5,
-        764.9,
+        764.8,
         842.0,
         873.9,
         874.6,
@@ -2677,7 +2677,7 @@ def test_closure_between_almagro_and_ciudad_real_cannot_change_gauge_in_madrid(
     assert (
         by_cuenca.route.length_km == 602.9 and "cuenca-fernando-zobel" in by_cuenca.route.node_ids
     )
-    assert by_pio.route.length_km == 764.9 and "madrid-principe-pio" in by_pio.route.node_ids
+    assert by_pio.route.length_km == 764.8 and "madrid-principe-pio" in by_pio.route.node_ids
     assert by_pio.route.reverse_node_ids == [MADRID, "campillo"]
     assert found.omitted == 5448023
     todos = closure_detours(graph, f"{MZCR}:almagro:ciudad-real", max_ratio=None)
@@ -2691,7 +2691,7 @@ def test_closure_between_almagro_and_ciudad_real_cannot_change_gauge_in_madrid(
     assert [r.route.length_km for r in todos.detours] == [
         602.9,
         689.5,
-        764.9,
+        764.8,
         842.0,
         873.9,
         874.6,
@@ -2724,7 +2724,7 @@ def test_closure_between_almagro_and_ciudad_real_cannot_change_gauge_in_madrid(
     assert [d.route.length_km for d in everything] == [
         602.9,
         689.5,
-        764.9,
+        764.8,
         842.0,
         891.7,
         1112.1,

@@ -21,11 +21,50 @@
       "parts": [
         {
           "source_id": "osm-relation-4777980",
+          "file": "raw/osm/olmedo-sur-982_2026-11-14.geojson",
+          "geojson_id": "olmedo-sur-982",
+          "from": [
+            -4.6802517,
+            41.2731761
+          ],
+          "to": [
+            -4.6826482,
+            41.2746924
+          ]
+        },
+        {
+          "source_id": "osm-relation-4777980",
           "file": "raw/osm/relation_4777980_lav_olmedo_zamora_galicia_2026-11-14.json",
           "relation_id": 4777980,
           "from": [
-            -4.6802476,
-            41.2731733
+            -4.6826482,
+            41.2746924
+          ],
+          "to": [
+            -4.7259266,
+            41.2966007
+          ]
+        },
+        {
+          "source_id": "osm-relation-4777980",
+          "file": "raw/osm/olmedo-norte-982_2026-11-14.geojson",
+          "geojson_id": "olmedo-norte-982",
+          "from": [
+            -4.7259266,
+            41.2966007
+          ],
+          "to": [
+            -4.7265107,
+            41.2967969
+          ]
+        },
+        {
+          "source_id": "osm-relation-4777980",
+          "file": "raw/osm/relation_4777980_lav_olmedo_zamora_galicia_2026-11-14.json",
+          "relation_id": 4777980,
+          "from": [
+            -4.7265107,
+            41.2967969
           ],
           "to": [
             -5.7447669,
@@ -52,6 +91,32 @@
           "from": [
             -5.7699913,
             41.5159911
+          ],
+          "to": [
+            -7.7459742,
+            42.2295168
+          ]
+        },
+        {
+          "source_id": "ign-os-casares-982",
+          "file": "raw/ign/os-casares-982_2026-12-20.geojson",
+          "geojson_id": "os-casares-982",
+          "from": [
+            -7.7459742,
+            42.2295168
+          ],
+          "to": [
+            -7.7785206,
+            42.2480146
+          ]
+        },
+        {
+          "source_id": "osm-relation-4777980",
+          "file": "raw/osm/relation_4777980_lav_olmedo_zamora_galicia_2026-11-14.json",
+          "relation_id": 4777980,
+          "from": [
+            -7.7785206,
+            42.2480146
           ],
           "to": [
             -7.8292649,
@@ -142,7 +207,8 @@
       "kind": "pb",
       "rank": "secundario",
       "position": {
-        "km": 89.255
+        "lon": -5.6352101,
+        "lat": 41.5346484
       },
       "reference_pk_km": 223.24,
       "description": "Puesto de banalización unos nueve kilómetros antes de Zamora. Aquí acaba la vía única que viene de Medina del Campo y empieza la vía doble hasta Zamora. No tiene servicio de viajeros."

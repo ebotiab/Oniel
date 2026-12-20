@@ -36739,7 +36739,7 @@
               "from_name": "Manzanares",
               "to_node_id": "ciudad-real",
               "to_name": "Ciudad Real",
-              "length_km": 764.9,
+              "length_km": 764.8,
               "time_min": 269,
               "single_track_km": 20.2,
               "line_ids": [
@@ -36803,7 +36803,7 @@
                   "from_name": "Bifurcación Arroyo de la Golosa",
                   "to_node_id": "bif-medina",
                   "to_name": "Bifurcación Medina",
-                  "length_km": 25.6,
+                  "length_km": 25.5,
                   "time_min": 10,
                   "single_track_km": 3.4
                 },
@@ -37071,7 +37071,7 @@
                   "from_name": "Bifurcación Arroyo de la Golosa",
                   "to_node_id": "bif-medina",
                   "to_name": "Bifurcación Medina",
-                  "length_km": 25.6,
+                  "length_km": 25.5,
                   "time_min": 10,
                   "single_track_km": 3.4
                 },

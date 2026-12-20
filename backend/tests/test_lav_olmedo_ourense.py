@@ -112,7 +112,12 @@ def test_the_geometry_joins_two_relations_without_gaps(line: BuiltNetwork) -> No
     assert haversine_km(coords[-1], (-7.872551, 42.350692)) < 0.1
     assert [p.source_id for p in line.line.part_spans] == [
         HIGH_SPEED,
+        HIGH_SPEED,
+        HIGH_SPEED,
+        HIGH_SPEED,
         CONVENTIONAL,
+        HIGH_SPEED,
+        "ign-os-casares-982",
         HIGH_SPEED,
         CONVENTIONAL,
     ]
@@ -120,6 +125,14 @@ def test_the_geometry_joins_two_relations_without_gaps(line: BuiltNetwork) -> No
     assert line.line.joins_km == [] or max(line.line.joins_km) < 0.001
     borrowed = [p.km_to - p.km_from for p in line.line.part_spans if p.source_id == CONVENTIONAL]
     assert borrowed == [pytest.approx(2.4, abs=0.1), pytest.approx(14.7, abs=0.1)]
+    # Al salir de Olmedo se sigue la vía que coincide con la 982 de Adif.
+    assert (-4.6931046, 41.2815161) in coords
+    assert (-4.6985789, 41.2851899) not in coords
+    # El IGN da la curva de Os Casares entre las bocas de la vía 516204230.
+    assert (-7.764391, 42.235588) in coords
+    tunnel = line.line.part_spans[6]
+    assert tunnel.km_to - tunnel.km_from == pytest.approx(3.490, abs=0.001)
+    assert line.line.polyline.length_km == pytest.approx(328.329, abs=0.001)
     # 328,3 km medidos frente a los 328,649 que hay del PK 133,884 al 462,533
     assert line.line.polyline.length_km == pytest.approx(462.533 - 133.884, abs=0.5)
     # no sigue hacia Santiago, aunque la relación sí
@@ -258,7 +271,12 @@ def test_single_track_where_the_sources_say_so(line: BuiltNetwork) -> None:
     assert all(s.attributes["gauge"].value == "mixto" for s in mixed)
     assert sum(s.length_km for s in line.segments if s.tracks == 1) == pytest.approx(125.1, abs=0.5)
     # las vías de OSM traen la velocidad en todos los tramos
-    assert [s.max_speed_kmh for s in line.segments] == [300] * 5 + [140, 165] + [300] * 7 + [
+    # La aguja 5289584292 es también el final del tramo de 300 km/h.
+    # El límite por distancia dejaba 22 cm de ese tramo dentro del siguiente.
+    assert line.segments[3].coords[-1] == pytest.approx((-5.6352101, 41.5346484), abs=1e-7, rel=0)
+    assert line.segments[4].coords[0] == line.segments[3].coords[-1]
+    assert line.segments[0].typical_speed_kmh == 200
+    assert [s.max_speed_kmh for s in line.segments] == [300] * 4 + [220, 140, 165] + [300] * 7 + [
         260,
         190,
     ]
@@ -286,6 +304,9 @@ def test_sources_and_operators_are_registered(spec: NetworkSpec) -> None:
         geometry = sources[source_id]
         assert geometry.license == "ODbL 1.0" and geometry.retrieved_on == "2026-11-14"
         assert geometry.file is not None and (DATA_DIR / geometry.file).exists()
+    ign = sources["ign-os-casares-982"]
+    assert ign.retrieved_on == "2026-12-20"
+    assert ign.file is not None and (DATA_DIR / ign.file).is_file()
     assert spec.line.geometry_source.source_id == HIGH_SPEED
     assert spec.line.verification_source_id == WIKIPEDIA
     assert sources[WIKIPEDIA].retrieved_on == "2026-11-14"
