@@ -1,8 +1,8 @@
 # Tiempo de las entregas y alcance de la previsión
 
-## Corte del 20 de diciembre de 2026 a las 10:20 en Madrid
+## Corte del 20 de diciembre de 2026 a las 11:15 en Madrid
 
-Para el trabajo identificado, si se pueden agrupar las entregas previstas, la estimación provisional es **de 15 a 45 horas naturales**, aproximadamente del **21 al 22 de diciembre** si se mantiene la actividad seguida y se dispone de las fuentes. La confianza es baja. No hay fecha de cierre nacional. Faltan, entre otros datos, horarios reutilizables para Ouigo desde el 13/12. También siguen abiertos el contraste de los servicios de Euskotren, los accesos paralelos, los horarios de frontera y la conciliación de la red métrica.
+Para el trabajo identificado, si se pueden agrupar las entregas previstas, la estimación provisional es **de 14 a 43 horas naturales**, aproximadamente del **21 al 22 de diciembre** si se mantiene la actividad seguida y se dispone de las fuentes. La confianza es baja. No hay fecha de cierre nacional. Faltan, entre otros datos, horarios reutilizables para Ouigo desde el 13/12. También siguen abiertos el contraste de los servicios de Euskotren, los accesos paralelos, los horarios de frontera y la conciliación de la red métrica.
 
 ### Muestra
 
@@ -12,7 +12,7 @@ Para el trabajo identificado, si se pueden agrupar las entregas previstas, la es
 
 ### Hipótesis de trabajo
 
-Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se cruzan los [ejes sin correspondencia](revision-107/ejes.tsv) y las [familias de recorridos](preparacion-88/familias.tsv). Se comprueba que cada eje pendiente aparezca una sola vez. La suma incluye el proceso de revisión, asignación, preparación, pruebas, CI, despliegue y verificación. Es un intervalo de planificación. No es un intervalo estadístico ni una fecha de cierre garantizada.
+Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se cruzan los [ejes sin correspondencia](revision-108/ejes.tsv) y las [familias de recorridos](preparacion-89/familias.tsv). Se comprueba que cada eje pendiente aparezca una sola vez. La suma incluye el proceso de revisión, asignación, preparación, pruebas, CI, despliegue y verificación. Es un intervalo de planificación. No es un intervalo estadístico ni una fecha de cierre garantizada.
 
 | Trabajo pendiente | Unidades | Minutos por unidad | Base de cálculo |
 |---|---:|---:|---|
@@ -20,12 +20,12 @@ Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se 
 | Corredores con 4 a 20 tramos | 1 | 55–135 | Intervalo con repetición de CI de #389 y preparación completa de #395 |
 | Más de 20 tramos, otros gestores, fronteras, cambios de ancho o geometría pendiente | 0 | 100–270 | Desde #343 hasta dos trabajos con el tiempo total de #395 |
 | Prolongaciones de corredores con parte ya cargada | 0 | 100–270 | Comprobación de enlaces, estaciones y patrones en tramos extensos |
-| Revisiones de lo publicado, por zonas | 10 | 42–132 | Mediana de los 103 últimos intervalos de datos y tiempo de #366 sin solapar |
+| Revisiones de lo publicado, por zonas | 9 | 42–132 | Mediana de los 104 últimos intervalos de datos y tiempo de #366 sin solapar |
 | Calendarios, desvíos y reaperturas | 2 | 42–132 | #348 y #396 |
 | Contraste y carga autonómica adicional | 1 | 100–270 | #375 |
 | Auditoría final y repetición del contraste | 1 | 73–132 | Prueba del conjunto y comprobación de producción |
 
-En total son 900–2.661 minutos. El cálculo anterior descontaba únicamente las pruebas y la espera hasta el despliegue. Ahora se cuentan trabajos completos por familia y se mide la cadencia con preparación simultánea. No se vuelve a descontar el tiempo de CI, las pruebas o el ahorro del exportador. La parte baja exige una preparación adelantada y que los recorridos afines puedan compartir controles. Para los casos complejos sin muestra nueva se mantiene un mínimo de 100 minutos. En el extremo alto se reservan dos ciclos completos y puede ser necesario dividir algún grupo. Si aparecen servicios, discrepancias o accesos nuevos se recalculará su efecto.
+En total son 858–2.529 minutos. El cálculo anterior descontaba únicamente las pruebas y la espera hasta el despliegue. Ahora se cuentan trabajos completos por familia y se mide la cadencia con preparación simultánea. No se vuelve a descontar el tiempo de CI, las pruebas o el ahorro del exportador. La parte baja exige una preparación adelantada y que los recorridos afines puedan compartir controles. Para los casos complejos sin muestra nueva se mantiene un mínimo de 100 minutos. En el extremo alto se reservan dos ciclos completos y puede ser necesario dividir algún grupo. Si aparecen servicios, discrepancias o accesos nuevos se recalculará su efecto.
 
 ### Revisión del 20 de diciembre tras comprobar Príncipe Pío
 
@@ -720,3 +720,9 @@ Van 134 entregas verificadas. La mediana desde la apertura de la PR es de 27 min
 Desde las 06:39:03 hasta la [verificación en el visor](5ce70e8/visor.json) a las 10:20:48 transcurrieron 161 min 45 s. El turno de datos empezó a las 09:13:29 y duró 67 min 19 s. La [PR #662](https://github.com/ebotiab/Oniel/pull/662) se abrió a las 09:34:16 y se fusionó a las 10:05:00. El [CI](https://github.com/ebotiab/Oniel/actions/runs/50604146591) y la fusión llevaron 30 min 44 s. El despliegue y su verificación ocuparon 15 min 48 s.Se han cotejado las referencias de Adif, IGN y OpenStreetMap para el Pasillo Verde y Recoletos y los itinerarios del Henares.
 
 Van 135 entregas verificadas. La mediana desde la apertura de la PR es de 27 min 18 s en 120 ciclos de servidor. Entre entregas de datos hubo 103 intervalos con una mediana de 41 min 54 s. Quedan 5 ejes sin correspondencia en 5 grupos de trabajo y 0 ampliaciones de ejes con una parte ya contrastada. La referencia de Sol suma 8,528 km de vía diferenciada. Se comparan las cuatro ediciones de Renfe y se comprueba la parte en tren de los dos regionales a Ciudad Real durante el plan de refuerzo. Se añade la línea 300 entre Atocha y Chamartín, se separan los trenes que atraviesan Sol de los que paran en Recoletos y se distinguen los dos túneles en el comparador.
+
+### el Pasillo Verde y Recoletos en Madrid
+
+Desde las 06:23:54 hasta la [verificación en el visor](00212a0/visor.json) a las 11:15:43 transcurrieron 231 min 49 s. El turno de datos empezó a las 10:20:48 y duró 54 min 55 s. La [PR #663](https://github.com/ebotiab/Oniel/pull/663) se abrió a las 10:37:49 y se fusionó a las 11:00:33. El [CI](https://github.com/ebotiab/Oniel/actions/runs/50609666131) y la fusión llevaron 22 min 44 s. El despliegue y su verificación ocuparon 15 min 10 s.Se han recuperado los archivos de posiciones desde el 8 de noviembre para contrastar cuándo se usa el enlace de Conxo.
+
+Van 136 entregas verificadas. La mediana desde la apertura de la PR es de 27 min 28 s en 121 ciclos de servidor. Entre entregas de datos hubo 104 intervalos con una mediana de 42 min 02 s. Quedan 5 ejes sin correspondencia en 5 grupos de trabajo y 0 ampliaciones de ejes con una parte ya contrastada. La comprobación enlaza la vía de llegada a Atocha con el túnel de Recoletos. Se distinguen las vías de ancho ibérico de los accesos de alta velocidad en Chamartín y se revisa el itinerario de los regionales del Henares. Se corrige el túnel de Príncipe Pío a Pirámides, la llegada a Atocha por el Pasillo Verde y el paso por Recoletos hasta las vías de ancho ibérico de Chamartín.

@@ -1,0 +1,32 @@
+{
+  "commit": "00212a0ccf5e18aeaeec0ed5223a33f3dd793f97",
+  "prueba": "En el visor publicado se tomaron tres muestras seguidas tras abrir el esquema de el Pasillo Verde. Se cotejan el túnel de Príncipe Pío, la llegada a Atocha, el recorrido de Recoletos y los accesos de Chamartín. En cada una se comprobaron al menos 950 píxeles de la tinta oscura de la vía, distribuidos en al menos 12 franjas horizontales y 5 verticales del lienzo. Los tiempos incluyen la carga del mapa base y la captura de la pantalla en la máquina de prueba.",
+  "equipos": [
+    {
+      "vista": "movil",
+      "ruta": "/linea/enlace-pasillo-verde",
+      "comprobado": "2026-12-20T10:13:25.928Z",
+      "ancho": 413,
+      "alto": 839,
+      "muestras_ms": [
+        10812,
+        11459,
+        12057
+      ],
+      "errores": 0
+    },
+    {
+      "vista": "escritorio",
+      "ruta": "/linea/enlace-pasillo-verde",
+      "comprobado": "2026-12-20T10:13:37.616Z",
+      "ancho": 1440,
+      "alto": 900,
+      "muestras_ms": [
+        9978,
+        10612,
+        11390
+      ],
+      "errores": 0
+    }
+  ]
+}

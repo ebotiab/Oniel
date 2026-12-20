@@ -1,0 +1,225 @@
+{
+  "commit": "00212a0ccf5e18aeaeec0ed5223a33f3dd793f97",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-20T11:12:47+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-20T10:13:08.907Z",
+    "fin": "2026-12-20T10:14:19.032Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1214,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/enlace-tunel-sol:madrid-puerta-de-atocha:paso-nuevos-ministerios-sol",
+        "identificador": "detalle-tramo",
+        "t": 6607,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/enlace-tunel-sol:paso-nuevos-ministerios-sol:madrid-chamartin",
+        "identificador": "detalle-tramo",
+        "t": 5774,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/enlace-atocha-chamartin:madrid-puerta-de-atocha:madrid-recoletos",
+        "identificador": "detalle-tramo",
+        "t": 3453,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/enlace-atocha-chamartin:madrid-nuevos-ministerios:madrid-chamartin",
+        "identificador": "detalle-tramo",
+        "t": 2735,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/enlace-pasillo-verde:bif-santa-catalina-pasillo-verde:madrid-puerta-de-atocha",
+        "identificador": "detalle-tramo",
+        "t": 1807,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/enlace-pasillo-verde:madrid-principe-pio:paso-piramides/cierre/2026-12-21/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 6529,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/enlace-pasillo-verde",
+        "identificador": "esquema",
+        "t": 1160,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/madrid-chamartin/madrid-puerta-de-atocha",
+        "identificador": "comparador",
+        "t": 1150,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/madrid-puerta-de-atocha/madrid-chamartin",
+        "identificador": "comparador",
+        "t": 1537,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/madrid-chamartin/madrid-principe-pio",
+        "identificador": "comparador",
+        "t": 1300,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/madrid-principe-pio/madrid-chamartin",
+        "identificador": "comparador",
+        "t": 1447,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/madrid-guadalajara",
+        "identificador": "esquema",
+        "t": 1696,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-21",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "tiles.openfreemap.org net::ERR_ABORTED": 39,
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 17,
+      "oniel.vercel.app net::ERR_ABORTED": 25
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 178
+  },
+  "movil": {
+    "inicio": "2026-12-20T10:14:19.176Z",
+    "fin": "2026-12-20T10:15:43.795Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 569,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/enlace-tunel-sol:madrid-puerta-de-atocha:paso-nuevos-ministerios-sol",
+        "identificador": "detalle-tramo",
+        "t": 3298,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/enlace-tunel-sol:paso-nuevos-ministerios-sol:madrid-chamartin",
+        "identificador": "detalle-tramo",
+        "t": 6709,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/enlace-atocha-chamartin:madrid-puerta-de-atocha:madrid-recoletos",
+        "identificador": "detalle-tramo",
+        "t": 3556,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/enlace-atocha-chamartin:madrid-nuevos-ministerios:madrid-chamartin",
+        "identificador": "detalle-tramo",
+        "t": 6036,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/enlace-pasillo-verde:bif-santa-catalina-pasillo-verde:madrid-puerta-de-atocha",
+        "identificador": "detalle-tramo",
+        "t": 4227,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/enlace-pasillo-verde:madrid-principe-pio:paso-piramides/cierre/2026-12-21/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 9085,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/enlace-pasillo-verde",
+        "identificador": "esquema",
+        "t": 1889,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/madrid-chamartin/madrid-puerta-de-atocha",
+        "identificador": "comparador",
+        "t": 3044,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/madrid-puerta-de-atocha/madrid-chamartin",
+        "identificador": "comparador",
+        "t": 2104,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/madrid-chamartin/madrid-principe-pio",
+        "identificador": "comparador",
+        "t": 1180,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/madrid-principe-pio/madrid-chamartin",
+        "identificador": "comparador",
+        "t": 1233,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/madrid-guadalajara",
+        "identificador": "esquema",
+        "t": 2673,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-21",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "tiles.openfreemap.org net::ERR_ABORTED": 10,
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 17,
+      "oniel.vercel.app net::ERR_ABORTED": 12
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 176
+  }
+}
