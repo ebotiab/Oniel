@@ -6,7 +6,7 @@ import unittest
 
 from shapely import LineString, Point
 
-from albacete import LINEAS, comprobar_ancho, referencia
+from albacete import LINEAS, comprobar_ancho, referencia, via_cinco
 from cotejo import LineGeometry, intervals
 from red import ROOT, Network
 
@@ -68,3 +68,27 @@ class Plataformas(unittest.TestCase):
             referencia(a, [a, b], 100)
         with self.assertRaisesRegex(ValueError, "topera"):
             referencia(a, [a], 100, Point(100, 50))
+
+    def test_el_tramo_comun_de_la_300_y_330_termina_en_la_via_cinco(self):
+        seccion = self.secciones["033300055"]
+        self.assertEqual(LINEAS[seccion.key], "valencia-xativa-alicante")
+        self.assertEqual(seccion.length, 3667)
+        via = seccion.contraste_ign
+        self.assertAlmostEqual(via.length, 3787.669, delta=0.1)
+        self.assertLess(Point(seccion.path.coords[0]).distance(Point(via.coords[0])), 0.1)
+        self.assertGreater(Point(via.coords[-1]).distance(Point(seccion.path.coords[-1])), 112)
+        via2 = self.secciones["130420110"].contraste_ign
+        self.assertGreater(Point(via.coords[-1]).distance(Point(via2.coords[-1])), 10)
+
+    def test_una_via_de_ancho_estandar_no_sustituye_a_la_de_regionales(self):
+        fuentes = json.loads((ROOT / "fuentes.json").read_bytes())
+
+        def otra_via(k):
+            nombre = "osm-alacant-via-2" if k == "osm-alacant-via-5" else k
+            return ROOT / fuentes[nombre]["archivo"]
+
+        s = self.secciones["033300055"].path
+        with self.assertRaisesRegex(ValueError, "topera"):
+            via_cinco(otra_via, s)
+        with self.assertRaisesRegex(ValueError, "entrada y el final"):
+            via_cinco(lambda k: ROOT / fuentes[k]["archivo"], s.reverse())

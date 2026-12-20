@@ -581,3 +581,9 @@ La sección 022000250 del catálogo de Adif llega a A7080 desde el CIM (70803). 
 Cuando el recorrido continúa por la 022900010 hasta el cambiador (70899), por la 120600010 en sentido decreciente hasta 04031 y por la 120540020 hasta Delicias (04040), queda fuera el acceso ibérico directo. La vuelta requiere el orden y los sentidos opuestos. Se exige que estén presentes los dos tramos del cambiador y la entrada a Delicias, que la estación figure entre las paradas y que el camino restante sea único. Si se usa la sección 022000260 se conserva el acceso ibérico.
 
 Los Intercity 00562 y 00563 enlazan Pamplona y Barcelona por este empalme, con seis fechas cada uno en la edición de Renfe del 19 de diciembre. Las demás ofertas que pasan por la misma aguja se someten al mismo control. Si queda un tramo sin contrastar en otro lugar del recorrido, la oferta sigue pendiente.
+
+## Vía 5 de Alacant-Terminal (#624)
+
+La 300 sur y la 330 usan la misma sección 033300055 de Adif, desde la bifurcación B6406 hasta la estación 60911. El inventario la cuenta una sola vez. La geometría de V68 termina 112,6 m más allá de la topera y se separa del acceso de ancho ibérico. No se usa la vecina 042 de ancho estándar para completar el tramo.
+
+Las [consultas del 19 de diciembre](fuentes.json) guardan los ocho enlaces troncales del IGN, sus ocho respuestas de ancho nominal de 1.668 mm y la [vía 5 de OpenStreetMap](https://www.openstreetmap.org/way/1174628807/history). Se comprueba que la polilínea enlaza con la bifurcación a menos de 10 cm y pasa a menos de 60 cm de la topera 2561669605. Se recorta allí, 53 m antes del final del eje del IGN. La longitud proyectada de 3.787,7 m sirve de control. En los dos cortes se sigue midiendo con los 3.667 m de Adif y el mismo umbral de distancia. En la copia local la separación máxima es de 5,2 m.

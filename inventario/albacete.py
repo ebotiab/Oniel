@@ -255,10 +255,14 @@ TRONCALES = {
 }
 BIFURCACION = "130420010"
 CONVENCIONAL = "033000186"
+ALACANT = "033300055"
 LINEAS = {
     k: "alcazar-albacete" if k == CONVENCIONAL else "lav-albacete-alicante"
     for k in (*TRONCALES, BIFURCACION)
 }
+
+
+LINEAS[ALACANT] = "valencia-xativa-alicante"
 
 
 def comprobar_ancho(fila, enlace, ancho):
@@ -344,6 +348,48 @@ def salto_de_carnero(seccion, arcos):
     return LineString([*este.coords, *list(resto.coords)[1:]])
 
 
+def via_cinco(archivo, seccion):
+    """Desde la bifurcación B6406 hasta la topera de ancho ibérico de Alacant."""
+    numeros = (1981, 795, 1838, 1305, 1098, 1397, 934, 1537)
+    ids = [f"FFCC_TR3000000{i:04d}" for i in numeros]
+    anchos = json.loads(gzip.decompress(archivo("ign-alacant-anchos").read_bytes()))
+    if set(ids) != set(anchos):
+        raise ValueError("Revisar el catálogo de anchos de la 330")
+    for enlace in ids:
+        comprobar_ancho(anchos[enlace], enlace, 1668)
+    arcos = troncales(archivo("ign-alacant-" + ALACANT), ids)
+    eje = linemerge(arcos)
+    if not isinstance(eje, LineString) or not eje.is_simple:
+        raise ValueError("La vía ibérica de Alacant no es continua")
+    elementos = json.loads(gzip.decompress(archivo("osm-alacant-via-5").read_bytes()))["elements"]
+    (tramo,) = [t for t in elementos if t["type"] == "way"]
+    final = tramo["nodes"][-1]
+    (punto,) = [t for t in elementos if t["type"] == "node" and t["id"] == final]
+    if (
+        tramo["id"] != 1174628807
+        or tramo["tags"]["gauge"] != "1668"
+        or tramo["tags"]["railway:track_ref"] != "5"
+        or final != 2561669605
+        or punto["tags"]["railway"] != "buffer_stop"
+    ):
+        raise ValueError("Revisar la topera de la vía 5 de Alacant")
+    inicio = Point(seccion.coords[0])
+    fin = Point(TO_GRID(punto["lon"], punto["lat"]))
+    # V68 termina pasado el andén y el eje del IGN continúa unos 53 m.
+    # Se corta en la topera cuya posición se comprueba sobre la propia vía.
+    if (
+        Point(eje.coords[0]).distance(inicio) > 0.1
+        or eje.distance(fin) > 0.6
+        or not 112 < Point(seccion.coords[-1]).distance(fin) < 113
+        or not 52 < eje.length - eje.project(fin) < 54
+    ):
+        raise ValueError("Revisar la entrada y el final de la vía ibérica de Alacant")
+    via = substring(eje, eje.project(inicio), eje.project(fin))
+    if abs(via.length - 3787.669) > 1:
+        raise ValueError("Ha cambiado la geometría del acceso ibérico a Alacant")
+    return via
+
+
 def albacete(archivo, seccion):
     anchos = json.loads(gzip.decompress(archivo("ign-albacete-anchos").read_bytes()))
     fin = topera(archivo("osm-alacant-via-2"))
@@ -376,4 +422,5 @@ def albacete(archivo, seccion):
     for a, b in zip(trayecto[:-1], trayecto[1:], strict=True):
         if Point(ejes[a].coords[-1]).distance(Point(ejes[b].coords[0])) > 0.1:
             raise ValueError(f"Las secciones {a} y {b} no enlazan")
+    ejes[ALACANT] = via_cinco(archivo, seccion(ALACANT))
     return ejes

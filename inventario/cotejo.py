@@ -19,7 +19,7 @@ from shapely import LineString, Point, STRtree
 from shapely.ops import substring
 
 from agujas import EXTREMOS, comunes_publicados
-from albacete import BIFURCACION
+from albacete import ALACANT, BIFURCACION, CONVENCIONAL
 from albacete import LINEAS as LINEAS_ALBACETE
 from atocha import ESTE, SUR
 from ejes import read_table
@@ -668,7 +668,9 @@ def contrast(axes, manifest, links, identified=None, pairs=None, sections=None):
                     spans, ids, max_d = [], [], None
                 else:
                     model = manifest[f"lines/{nombre}.json"]
-                    if model["line"]["gauge_mm"] != (1668 if clave == "033000186" else 1435):
+                    if model["line"]["gauge_mm"] != (
+                        1668 if clave in (CONVENCIONAL, ALACANT) else 1435
+                    ):
                         raise ValueError(f"Ancho de línea distinto en {nombre}")
                     if part.section.contraste_ign is None:
                         raise ValueError(f"Falta la vía de contraste en {clave}")
@@ -683,11 +685,16 @@ def contrast(axes, manifest, links, identified=None, pairs=None, sections=None):
                             spans, ids, max_d = otra
                     if spans:
                         reference = {
-                            "fuente": "ign-albacete-" + clave,
-                            "contraste": "ign-albacete-anchos",
+                            "fuente": ("ign-alacant-" if clave == ALACANT else "ign-albacete-")
+                            + clave,
+                            "contraste": "ign-alacant-anchos"
+                            if clave == ALACANT
+                            else "ign-albacete-anchos",
                             "ancho_mm": model["line"]["gauge_mm"],
                             "línea": nombre,
                         }
+                        if clave == ALACANT:
+                            reference["tope"] = "osm-alacant-via-5"
             elif rule and rule["línea_oniel"] in lines:
                 if reference or sections is None:
                     raise ValueError(f"Se necesita una referencia única para {part.section.key}")
