@@ -1,0 +1,49 @@
+{
+  "type": "Feature",
+  "id": "quejigares-via-en-servicio",
+  "properties": {
+    "source": "IGR-RT 2026 CC-BY 4.0 scne.es",
+    "links": [
+      "FFCC_TR180000000272",
+      "FFCC_TR180000000367"
+    ],
+    "endpoints": "© OpenStreetMap contributors, ODbL 1.0, way 209507609"
+  },
+  "geometry": {
+    "type": "LineString",
+    "coordinates": [
+      [
+        -4.2800474,
+        37.1425392
+      ],
+      [
+        -4.27988,
+        37.142552
+      ],
+      [
+        -4.274525,
+        37.143221
+      ],
+      [
+        -4.268023,
+        37.143189
+      ],
+      [
+        -4.261575,
+        37.142551
+      ],
+      [
+        -4.252187,
+        37.139669
+      ],
+      [
+        -4.244157,
+        37.136682
+      ],
+      [
+        -4.2436637,
+        37.1365342
+      ]
+    ]
+  }
+}

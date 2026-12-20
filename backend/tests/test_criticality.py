@@ -689,7 +689,8 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     # La entrada occidental desde Cieza permite rodear el último tramo de la 354.
     # Los tres tramos de la variante de Pajares tienen otro camino por Busdongo.
     # Tanto en El Padrún como en Villallana hay dos accesos comunes y dos trazados alternativos.
-    assert (len(none), len(without)) == (341, 799)
+    # Íllora divide un tramo en el que solo parte de los trenes tienen otra ruta.
+    assert (len(none), len(without)) == (341, 800)
     cieza = [s for s in exported.segments if s.segment_id.startswith("chinchilla-murcia:")]
     assert [(s.trains, s.without_alternative) for s in cieza] == [(0, 0)] * 8
     assert [
@@ -1423,6 +1424,9 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     assert (first.trains, first.without_alternative) == (144, 20)
     loja = _of(exported.segments, f"{LAV_GRANADA}:loja:bif-tocon")
     assert (loja.trains, loja.without_alternative) == (24, 14)
+    for tramo in ("bif-tocon:pb-illora", "pb-illora:bif-la-chana"):
+        paso = _of(exported.segments, f"{LAV_GRANADA}:{tramo}")
+        assert (paso.trains, paso.without_alternative) == (24, 14)
     # para los 6 trenes de Madrid a Granada (los dos Alvia que siguen a Almería cuentan con
     # ese destino, no con Granada), el otro camino, por Moreda, es 81,9 km más corto
     to_granada = next(

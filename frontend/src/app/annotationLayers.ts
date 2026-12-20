@@ -122,6 +122,7 @@ export const ESTADO_DE_PROYECTO: Record<string, string> = {
   en_estudio: 'en estudio',
   en_proyecto: 'en proyecto',
   licitado: 'licitado',
+  adjudicado: 'adjudicado',
   en_obras: 'en obras',
   parado: 'parado',
   sin_ejecutar: 'sin ejecutar',

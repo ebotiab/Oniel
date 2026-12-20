@@ -60,6 +60,7 @@ ANNOTATION_KINDS: dict[str, AnnotationKind] = {
                 "en_estudio",
                 "en_proyecto",
                 "licitado",
+                "adjudicado",
                 "en_obras",
                 "parado",
                 "sin_ejecutar",
