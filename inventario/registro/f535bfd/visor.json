@@ -1,0 +1,180 @@
+{
+  "commit": "f535bfda3e321e682da2623d79b6696446efd1a4",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-20T13:43:59+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-20T12:44:22.965Z",
+    "fin": "2026-12-20T12:45:43.835Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1124,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/avila-salamanca:bif-avila-salamanca:salida-avila-penaranda",
+        "identificador": "detalle-tramo",
+        "t": 5478,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/medina-del-campo-salamanca:moriscos:bif-acceso-salamanca",
+        "identificador": "detalle-tramo",
+        "t": 3521,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/avila-salamanca:bif-acceso-salamanca:salamanca",
+        "identificador": "detalle-tramo",
+        "t": 2865,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/avila-salamanca:salamanca:salamanca-la-alamedilla",
+        "identificador": "detalle-tramo",
+        "t": 3414,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/nodo/salamanca",
+        "identificador": "detalle-nodo",
+        "t": 5357,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/avila-salamanca",
+        "identificador": "esquema",
+        "t": 2705,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/nodo/salamanca-la-alamedilla",
+        "identificador": "detalle-nodo",
+        "t": 2618,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/madrid-principe-pio/salamanca-la-alamedilla",
+        "identificador": "comparador",
+        "t": 2792,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/salamanca-la-alamedilla/madrid-principe-pio",
+        "identificador": "comparador",
+        "t": 3170,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-21",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 25,
+      "tiles.openfreemap.org net::ERR_ABORTED": 4
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 106
+  },
+  "movil": {
+    "inicio": "2026-12-20T12:45:43.978Z",
+    "fin": "2026-12-20T12:46:47.936Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 601,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/avila-salamanca:bif-avila-salamanca:salida-avila-penaranda",
+        "identificador": "detalle-tramo",
+        "t": 3204,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/medina-del-campo-salamanca:moriscos:bif-acceso-salamanca",
+        "identificador": "detalle-tramo",
+        "t": 2597,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/avila-salamanca:bif-acceso-salamanca:salamanca",
+        "identificador": "detalle-tramo",
+        "t": 2786,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/avila-salamanca:salamanca:salamanca-la-alamedilla",
+        "identificador": "detalle-tramo",
+        "t": 2456,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/nodo/salamanca",
+        "identificador": "detalle-nodo",
+        "t": 2731,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/avila-salamanca",
+        "identificador": "esquema",
+        "t": 2751,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/nodo/salamanca-la-alamedilla",
+        "identificador": "detalle-nodo",
+        "t": 3186,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/madrid-principe-pio/salamanca-la-alamedilla",
+        "identificador": "comparador",
+        "t": 3644,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/salamanca-la-alamedilla/madrid-principe-pio",
+        "identificador": "comparador",
+        "t": 3889,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-21",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 3
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 84
+  }
+}
