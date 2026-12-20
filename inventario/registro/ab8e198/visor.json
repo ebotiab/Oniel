@@ -1,0 +1,194 @@
+{
+  "commit": "ab8e198169c6bec7bee71f375950b3d5bc6de068",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-20T18:52:42+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-20T17:53:06.440Z",
+    "fin": "2026-12-20T17:55:30.425Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1293,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/logrono-miranda",
+        "identificador": "esquema",
+        "t": 6461,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/miranda-bilbao",
+        "identificador": "esquema",
+        "t": 4582,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/logrono-miranda:logrono:haro",
+        "identificador": "detalle-tramo",
+        "t": 7944,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/logrono-miranda:haro:aguja-haro-miranda",
+        "identificador": "detalle-tramo",
+        "t": 6915,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/burgos-miranda-vitoria:aguja-haro-miranda:miranda-de-ebro",
+        "identificador": "detalle-tramo",
+        "t": 6234,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/miranda-bilbao:miranda-de-ebro:orduna",
+        "identificador": "detalle-tramo",
+        "t": 5441,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/miranda-bilbao:orduna:llodio",
+        "identificador": "detalle-tramo",
+        "t": 6614,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/miranda-bilbao:llodio:bilbao-abando",
+        "identificador": "detalle-tramo",
+        "t": 3265,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/logrono/bilbao-abando",
+        "identificador": "recorrido",
+        "t": 2015,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/bilbao-abando/logrono",
+        "identificador": "recorrido",
+        "t": 5134,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-21",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 3,
+      "tiles.openfreemap.org net::ERR_ABORTED": 22
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 113
+  },
+  "movil": {
+    "inicio": "2026-12-20T17:55:30.574Z",
+    "fin": "2026-12-20T17:56:30.017Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 663,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/logrono-miranda",
+        "identificador": "esquema",
+        "t": 2705,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/miranda-bilbao",
+        "identificador": "esquema",
+        "t": 3018,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/logrono-miranda:logrono:haro",
+        "identificador": "detalle-tramo",
+        "t": 3042,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/logrono-miranda:haro:aguja-haro-miranda",
+        "identificador": "detalle-tramo",
+        "t": 2856,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/burgos-miranda-vitoria:aguja-haro-miranda:miranda-de-ebro",
+        "identificador": "detalle-tramo",
+        "t": 5447,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/miranda-bilbao:miranda-de-ebro:orduna",
+        "identificador": "detalle-tramo",
+        "t": 3563,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/miranda-bilbao:orduna:llodio",
+        "identificador": "detalle-tramo",
+        "t": 3525,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/miranda-bilbao:llodio:bilbao-abando",
+        "identificador": "detalle-tramo",
+        "t": 4153,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/logrono/bilbao-abando",
+        "identificador": "recorrido",
+        "t": 2817,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/bilbao-abando/logrono",
+        "identificador": "recorrido",
+        "t": 1276,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-21",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "tiles.openfreemap.org net::ERR_ABORTED": 3
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 87
+  }
+}

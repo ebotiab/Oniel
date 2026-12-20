@@ -1,0 +1,5048 @@
+{
+  "commit": "ab8e198169c6bec7bee71f375950b3d5bc6de068",
+  "consultado": "2026-12-20T17:55:27.880Z",
+  "ids": {
+    "lo1": "logrono-miranda:logrono:haro",
+    "lo2": "logrono-miranda:haro:aguja-haro-miranda",
+    "lo3": "burgos-miranda-vitoria:aguja-haro-miranda:miranda-de-ebro",
+    "mi1": "miranda-bilbao:miranda-de-ebro:orduna",
+    "mi2": "miranda-bilbao:orduna:llodio",
+    "mi3": "miranda-bilbao:llodio:bilbao-abando"
+  },
+  "dias": [
+    {
+      "fecha": "2026-12-19",
+      "tramo": "logrono-miranda:logrono:haro",
+      "pasos": 5
+    },
+    {
+      "fecha": "2026-12-19",
+      "tramo": "logrono-miranda:haro:aguja-haro-miranda",
+      "pasos": 5
+    },
+    {
+      "fecha": "2026-12-20",
+      "tramo": "logrono-miranda:logrono:haro",
+      "pasos": 5
+    },
+    {
+      "fecha": "2026-12-20",
+      "tramo": "logrono-miranda:haro:aguja-haro-miranda",
+      "pasos": 5
+    },
+    {
+      "fecha": "2026-12-21",
+      "tramo": "logrono-miranda:logrono:haro",
+      "pasos": 6
+    },
+    {
+      "fecha": "2026-12-21",
+      "tramo": "logrono-miranda:haro:aguja-haro-miranda",
+      "pasos": 6
+    },
+    {
+      "fecha": "2026-12-22",
+      "tramo": "logrono-miranda:logrono:haro",
+      "pasos": 6
+    },
+    {
+      "fecha": "2026-12-22",
+      "tramo": "logrono-miranda:haro:aguja-haro-miranda",
+      "pasos": 6
+    },
+    {
+      "fecha": "2026-12-23",
+      "tramo": "logrono-miranda:logrono:haro",
+      "pasos": 6
+    },
+    {
+      "fecha": "2026-12-23",
+      "tramo": "logrono-miranda:haro:aguja-haro-miranda",
+      "pasos": 6
+    },
+    {
+      "fecha": "2026-12-24",
+      "tramo": "logrono-miranda:logrono:haro",
+      "pasos": 6
+    },
+    {
+      "fecha": "2026-12-24",
+      "tramo": "logrono-miranda:haro:aguja-haro-miranda",
+      "pasos": 6
+    },
+    {
+      "fecha": "2026-12-25",
+      "tramo": "logrono-miranda:logrono:haro",
+      "pasos": 5
+    },
+    {
+      "fecha": "2026-12-25",
+      "tramo": "logrono-miranda:haro:aguja-haro-miranda",
+      "pasos": 5
+    },
+    {
+      "fecha": "2026-12-26",
+      "tramo": "logrono-miranda:logrono:haro",
+      "pasos": 5
+    },
+    {
+      "fecha": "2026-12-26",
+      "tramo": "logrono-miranda:haro:aguja-haro-miranda",
+      "pasos": 5
+    },
+    {
+      "fecha": "2026-12-27",
+      "tramo": "logrono-miranda:logrono:haro",
+      "pasos": 5
+    },
+    {
+      "fecha": "2026-12-27",
+      "tramo": "logrono-miranda:haro:aguja-haro-miranda",
+      "pasos": 5
+    },
+    {
+      "fecha": "2026-12-28",
+      "tramo": "logrono-miranda:logrono:haro",
+      "pasos": 6
+    },
+    {
+      "fecha": "2026-12-28",
+      "tramo": "logrono-miranda:haro:aguja-haro-miranda",
+      "pasos": 6
+    },
+    {
+      "fecha": "2026-12-29",
+      "tramo": "logrono-miranda:logrono:haro",
+      "pasos": 6
+    },
+    {
+      "fecha": "2026-12-29",
+      "tramo": "logrono-miranda:haro:aguja-haro-miranda",
+      "pasos": 6
+    },
+    {
+      "fecha": "2026-12-30",
+      "tramo": "logrono-miranda:logrono:haro",
+      "pasos": 6
+    },
+    {
+      "fecha": "2026-12-30",
+      "tramo": "logrono-miranda:haro:aguja-haro-miranda",
+      "pasos": 6
+    },
+    {
+      "fecha": "2026-12-31",
+      "tramo": "logrono-miranda:logrono:haro",
+      "pasos": 6
+    },
+    {
+      "fecha": "2026-12-31",
+      "tramo": "logrono-miranda:haro:aguja-haro-miranda",
+      "pasos": 6
+    },
+    {
+      "fecha": "2027-01-01",
+      "tramo": "logrono-miranda:logrono:haro",
+      "pasos": 5
+    },
+    {
+      "fecha": "2027-01-01",
+      "tramo": "logrono-miranda:haro:aguja-haro-miranda",
+      "pasos": 5
+    },
+    {
+      "fecha": "2027-01-02",
+      "tramo": "logrono-miranda:logrono:haro",
+      "pasos": 5
+    },
+    {
+      "fecha": "2027-01-02",
+      "tramo": "logrono-miranda:haro:aguja-haro-miranda",
+      "pasos": 5
+    },
+    {
+      "fecha": "2027-01-03",
+      "tramo": "logrono-miranda:logrono:haro",
+      "pasos": 5
+    },
+    {
+      "fecha": "2027-01-03",
+      "tramo": "logrono-miranda:haro:aguja-haro-miranda",
+      "pasos": 5
+    },
+    {
+      "fecha": "2027-01-04",
+      "tramo": "logrono-miranda:logrono:haro",
+      "pasos": 6
+    },
+    {
+      "fecha": "2027-01-04",
+      "tramo": "logrono-miranda:haro:aguja-haro-miranda",
+      "pasos": 6
+    },
+    {
+      "fecha": "2027-01-05",
+      "tramo": "logrono-miranda:logrono:haro",
+      "pasos": 6
+    },
+    {
+      "fecha": "2027-01-05",
+      "tramo": "logrono-miranda:haro:aguja-haro-miranda",
+      "pasos": 6
+    },
+    {
+      "fecha": "2027-01-06",
+      "tramo": "logrono-miranda:logrono:haro",
+      "pasos": 6
+    },
+    {
+      "fecha": "2027-01-06",
+      "tramo": "logrono-miranda:haro:aguja-haro-miranda",
+      "pasos": 6
+    },
+    {
+      "fecha": "2027-01-07",
+      "tramo": "logrono-miranda:logrono:haro",
+      "pasos": 6
+    },
+    {
+      "fecha": "2027-01-07",
+      "tramo": "logrono-miranda:haro:aguja-haro-miranda",
+      "pasos": 6
+    },
+    {
+      "fecha": "2027-01-08",
+      "tramo": "logrono-miranda:logrono:haro",
+      "pasos": 6
+    },
+    {
+      "fecha": "2027-01-08",
+      "tramo": "logrono-miranda:haro:aguja-haro-miranda",
+      "pasos": 6
+    },
+    {
+      "fecha": "2027-01-09",
+      "tramo": "logrono-miranda:logrono:haro",
+      "pasos": 5
+    },
+    {
+      "fecha": "2027-01-09",
+      "tramo": "logrono-miranda:haro:aguja-haro-miranda",
+      "pasos": 5
+    },
+    {
+      "fecha": "2027-01-10",
+      "tramo": "logrono-miranda:logrono:haro",
+      "pasos": 5
+    },
+    {
+      "fecha": "2027-01-10",
+      "tramo": "logrono-miranda:haro:aguja-haro-miranda",
+      "pasos": 5
+    },
+    {
+      "fecha": "2027-01-11",
+      "tramo": "logrono-miranda:logrono:haro",
+      "pasos": 6
+    },
+    {
+      "fecha": "2027-01-11",
+      "tramo": "logrono-miranda:haro:aguja-haro-miranda",
+      "pasos": 6
+    },
+    {
+      "fecha": "2027-01-12",
+      "tramo": "logrono-miranda:logrono:haro",
+      "pasos": 6
+    },
+    {
+      "fecha": "2027-01-12",
+      "tramo": "logrono-miranda:haro:aguja-haro-miranda",
+      "pasos": 6
+    },
+    {
+      "fecha": "2027-01-13",
+      "tramo": "logrono-miranda:logrono:haro",
+      "pasos": 6
+    },
+    {
+      "fecha": "2027-01-13",
+      "tramo": "logrono-miranda:haro:aguja-haro-miranda",
+      "pasos": 6
+    },
+    {
+      "fecha": "2027-01-14",
+      "tramo": "logrono-miranda:logrono:haro",
+      "pasos": 6
+    },
+    {
+      "fecha": "2027-01-14",
+      "tramo": "logrono-miranda:haro:aguja-haro-miranda",
+      "pasos": 6
+    },
+    {
+      "fecha": "2027-01-15",
+      "tramo": "logrono-miranda:logrono:haro",
+      "pasos": 6
+    },
+    {
+      "fecha": "2027-01-15",
+      "tramo": "logrono-miranda:haro:aguja-haro-miranda",
+      "pasos": 6
+    },
+    {
+      "fecha": "2027-01-16",
+      "tramo": "logrono-miranda:logrono:haro",
+      "pasos": 5
+    },
+    {
+      "fecha": "2027-01-16",
+      "tramo": "logrono-miranda:haro:aguja-haro-miranda",
+      "pasos": 5
+    },
+    {
+      "fecha": "2027-01-17",
+      "tramo": "logrono-miranda:logrono:haro",
+      "pasos": 5
+    },
+    {
+      "fecha": "2027-01-17",
+      "tramo": "logrono-miranda:haro:aguja-haro-miranda",
+      "pasos": 5
+    },
+    {
+      "fecha": "2027-01-18",
+      "tramo": "logrono-miranda:logrono:haro",
+      "pasos": 6
+    },
+    {
+      "fecha": "2027-01-18",
+      "tramo": "logrono-miranda:haro:aguja-haro-miranda",
+      "pasos": 6
+    },
+    {
+      "fecha": "2027-01-19",
+      "tramo": "logrono-miranda:logrono:haro",
+      "pasos": 6
+    },
+    {
+      "fecha": "2027-01-19",
+      "tramo": "logrono-miranda:haro:aguja-haro-miranda",
+      "pasos": 6
+    },
+    {
+      "fecha": "2027-01-20",
+      "tramo": "logrono-miranda:logrono:haro",
+      "pasos": 6
+    },
+    {
+      "fecha": "2027-01-20",
+      "tramo": "logrono-miranda:haro:aguja-haro-miranda",
+      "pasos": 6
+    },
+    {
+      "fecha": "2027-01-21",
+      "tramo": "logrono-miranda:logrono:haro",
+      "pasos": 6
+    },
+    {
+      "fecha": "2027-01-21",
+      "tramo": "logrono-miranda:haro:aguja-haro-miranda",
+      "pasos": 6
+    },
+    {
+      "fecha": "2027-01-22",
+      "tramo": "logrono-miranda:logrono:haro",
+      "pasos": 6
+    },
+    {
+      "fecha": "2027-01-22",
+      "tramo": "logrono-miranda:haro:aguja-haro-miranda",
+      "pasos": 6
+    },
+    {
+      "fecha": "2027-01-23",
+      "tramo": "logrono-miranda:logrono:haro",
+      "pasos": 5
+    },
+    {
+      "fecha": "2027-01-23",
+      "tramo": "logrono-miranda:haro:aguja-haro-miranda",
+      "pasos": 5
+    },
+    {
+      "fecha": "2027-01-24",
+      "tramo": "logrono-miranda:logrono:haro",
+      "pasos": 5
+    },
+    {
+      "fecha": "2027-01-24",
+      "tramo": "logrono-miranda:haro:aguja-haro-miranda",
+      "pasos": 5
+    },
+    {
+      "fecha": "2026-12-19",
+      "tramo": "burgos-miranda-vitoria:aguja-haro-miranda:miranda-de-ebro",
+      "pasos": 26
+    },
+    {
+      "fecha": "2026-12-20",
+      "tramo": "burgos-miranda-vitoria:aguja-haro-miranda:miranda-de-ebro",
+      "pasos": 27
+    },
+    {
+      "fecha": "2026-12-21",
+      "tramo": "burgos-miranda-vitoria:aguja-haro-miranda:miranda-de-ebro",
+      "pasos": 32
+    },
+    {
+      "fecha": "2026-12-22",
+      "tramo": "burgos-miranda-vitoria:aguja-haro-miranda:miranda-de-ebro",
+      "pasos": 32
+    },
+    {
+      "fecha": "2026-12-23",
+      "tramo": "burgos-miranda-vitoria:aguja-haro-miranda:miranda-de-ebro",
+      "pasos": 32
+    },
+    {
+      "fecha": "2026-12-24",
+      "tramo": "burgos-miranda-vitoria:aguja-haro-miranda:miranda-de-ebro",
+      "pasos": 31
+    },
+    {
+      "fecha": "2026-12-25",
+      "tramo": "burgos-miranda-vitoria:aguja-haro-miranda:miranda-de-ebro",
+      "pasos": 26
+    },
+    {
+      "fecha": "2026-12-26",
+      "tramo": "burgos-miranda-vitoria:aguja-haro-miranda:miranda-de-ebro",
+      "pasos": 26
+    },
+    {
+      "fecha": "2026-12-27",
+      "tramo": "burgos-miranda-vitoria:aguja-haro-miranda:miranda-de-ebro",
+      "pasos": 27
+    },
+    {
+      "fecha": "2026-12-28",
+      "tramo": "burgos-miranda-vitoria:aguja-haro-miranda:miranda-de-ebro",
+      "pasos": 32
+    },
+    {
+      "fecha": "2026-12-29",
+      "tramo": "burgos-miranda-vitoria:aguja-haro-miranda:miranda-de-ebro",
+      "pasos": 32
+    },
+    {
+      "fecha": "2026-12-30",
+      "tramo": "burgos-miranda-vitoria:aguja-haro-miranda:miranda-de-ebro",
+      "pasos": 32
+    },
+    {
+      "fecha": "2026-12-31",
+      "tramo": "burgos-miranda-vitoria:aguja-haro-miranda:miranda-de-ebro",
+      "pasos": 31
+    },
+    {
+      "fecha": "2027-01-01",
+      "tramo": "burgos-miranda-vitoria:aguja-haro-miranda:miranda-de-ebro",
+      "pasos": 26
+    },
+    {
+      "fecha": "2027-01-02",
+      "tramo": "burgos-miranda-vitoria:aguja-haro-miranda:miranda-de-ebro",
+      "pasos": 26
+    },
+    {
+      "fecha": "2027-01-03",
+      "tramo": "burgos-miranda-vitoria:aguja-haro-miranda:miranda-de-ebro",
+      "pasos": 27
+    },
+    {
+      "fecha": "2027-01-04",
+      "tramo": "burgos-miranda-vitoria:aguja-haro-miranda:miranda-de-ebro",
+      "pasos": 32
+    },
+    {
+      "fecha": "2027-01-05",
+      "tramo": "burgos-miranda-vitoria:aguja-haro-miranda:miranda-de-ebro",
+      "pasos": 32
+    },
+    {
+      "fecha": "2027-01-06",
+      "tramo": "burgos-miranda-vitoria:aguja-haro-miranda:miranda-de-ebro",
+      "pasos": 30
+    },
+    {
+      "fecha": "2027-01-07",
+      "tramo": "burgos-miranda-vitoria:aguja-haro-miranda:miranda-de-ebro",
+      "pasos": 32
+    },
+    {
+      "fecha": "2027-01-08",
+      "tramo": "burgos-miranda-vitoria:aguja-haro-miranda:miranda-de-ebro",
+      "pasos": 33
+    },
+    {
+      "fecha": "2027-01-09",
+      "tramo": "burgos-miranda-vitoria:aguja-haro-miranda:miranda-de-ebro",
+      "pasos": 26
+    },
+    {
+      "fecha": "2027-01-10",
+      "tramo": "burgos-miranda-vitoria:aguja-haro-miranda:miranda-de-ebro",
+      "pasos": 27
+    },
+    {
+      "fecha": "2027-01-11",
+      "tramo": "burgos-miranda-vitoria:aguja-haro-miranda:miranda-de-ebro",
+      "pasos": 32
+    },
+    {
+      "fecha": "2027-01-12",
+      "tramo": "burgos-miranda-vitoria:aguja-haro-miranda:miranda-de-ebro",
+      "pasos": 32
+    },
+    {
+      "fecha": "2027-01-13",
+      "tramo": "burgos-miranda-vitoria:aguja-haro-miranda:miranda-de-ebro",
+      "pasos": 32
+    },
+    {
+      "fecha": "2027-01-14",
+      "tramo": "burgos-miranda-vitoria:aguja-haro-miranda:miranda-de-ebro",
+      "pasos": 32
+    },
+    {
+      "fecha": "2027-01-15",
+      "tramo": "burgos-miranda-vitoria:aguja-haro-miranda:miranda-de-ebro",
+      "pasos": 33
+    },
+    {
+      "fecha": "2027-01-16",
+      "tramo": "burgos-miranda-vitoria:aguja-haro-miranda:miranda-de-ebro",
+      "pasos": 26
+    },
+    {
+      "fecha": "2027-01-17",
+      "tramo": "burgos-miranda-vitoria:aguja-haro-miranda:miranda-de-ebro",
+      "pasos": 27
+    },
+    {
+      "fecha": "2027-01-18",
+      "tramo": "burgos-miranda-vitoria:aguja-haro-miranda:miranda-de-ebro",
+      "pasos": 32
+    },
+    {
+      "fecha": "2027-01-19",
+      "tramo": "burgos-miranda-vitoria:aguja-haro-miranda:miranda-de-ebro",
+      "pasos": 32
+    },
+    {
+      "fecha": "2027-01-20",
+      "tramo": "burgos-miranda-vitoria:aguja-haro-miranda:miranda-de-ebro",
+      "pasos": 32
+    },
+    {
+      "fecha": "2027-01-21",
+      "tramo": "burgos-miranda-vitoria:aguja-haro-miranda:miranda-de-ebro",
+      "pasos": 32
+    },
+    {
+      "fecha": "2027-01-22",
+      "tramo": "burgos-miranda-vitoria:aguja-haro-miranda:miranda-de-ebro",
+      "pasos": 33
+    },
+    {
+      "fecha": "2027-01-23",
+      "tramo": "burgos-miranda-vitoria:aguja-haro-miranda:miranda-de-ebro",
+      "pasos": 26
+    },
+    {
+      "fecha": "2027-01-24",
+      "tramo": "burgos-miranda-vitoria:aguja-haro-miranda:miranda-de-ebro",
+      "pasos": 27
+    },
+    {
+      "fecha": "2026-12-19",
+      "tramo": "miranda-bilbao:miranda-de-ebro:orduna",
+      "pasos": 6
+    },
+    {
+      "fecha": "2026-12-19",
+      "tramo": "miranda-bilbao:orduna:llodio",
+      "pasos": 6
+    },
+    {
+      "fecha": "2026-12-19",
+      "tramo": "miranda-bilbao:llodio:bilbao-abando",
+      "pasos": 6
+    },
+    {
+      "fecha": "2026-12-20",
+      "tramo": "miranda-bilbao:miranda-de-ebro:orduna",
+      "pasos": 6
+    },
+    {
+      "fecha": "2026-12-20",
+      "tramo": "miranda-bilbao:orduna:llodio",
+      "pasos": 6
+    },
+    {
+      "fecha": "2026-12-20",
+      "tramo": "miranda-bilbao:llodio:bilbao-abando",
+      "pasos": 6
+    },
+    {
+      "fecha": "2026-12-21",
+      "tramo": "miranda-bilbao:miranda-de-ebro:orduna",
+      "pasos": 8
+    },
+    {
+      "fecha": "2026-12-21",
+      "tramo": "miranda-bilbao:orduna:llodio",
+      "pasos": 8
+    },
+    {
+      "fecha": "2026-12-21",
+      "tramo": "miranda-bilbao:llodio:bilbao-abando",
+      "pasos": 8
+    },
+    {
+      "fecha": "2026-12-22",
+      "tramo": "miranda-bilbao:miranda-de-ebro:orduna",
+      "pasos": 8
+    },
+    {
+      "fecha": "2026-12-22",
+      "tramo": "miranda-bilbao:orduna:llodio",
+      "pasos": 8
+    },
+    {
+      "fecha": "2026-12-22",
+      "tramo": "miranda-bilbao:llodio:bilbao-abando",
+      "pasos": 8
+    },
+    {
+      "fecha": "2026-12-23",
+      "tramo": "miranda-bilbao:miranda-de-ebro:orduna",
+      "pasos": 8
+    },
+    {
+      "fecha": "2026-12-23",
+      "tramo": "miranda-bilbao:orduna:llodio",
+      "pasos": 8
+    },
+    {
+      "fecha": "2026-12-23",
+      "tramo": "miranda-bilbao:llodio:bilbao-abando",
+      "pasos": 8
+    },
+    {
+      "fecha": "2026-12-24",
+      "tramo": "miranda-bilbao:miranda-de-ebro:orduna",
+      "pasos": 8
+    },
+    {
+      "fecha": "2026-12-24",
+      "tramo": "miranda-bilbao:orduna:llodio",
+      "pasos": 8
+    },
+    {
+      "fecha": "2026-12-24",
+      "tramo": "miranda-bilbao:llodio:bilbao-abando",
+      "pasos": 8
+    },
+    {
+      "fecha": "2026-12-25",
+      "tramo": "miranda-bilbao:miranda-de-ebro:orduna",
+      "pasos": 8
+    },
+    {
+      "fecha": "2026-12-25",
+      "tramo": "miranda-bilbao:orduna:llodio",
+      "pasos": 8
+    },
+    {
+      "fecha": "2026-12-25",
+      "tramo": "miranda-bilbao:llodio:bilbao-abando",
+      "pasos": 8
+    },
+    {
+      "fecha": "2026-12-26",
+      "tramo": "miranda-bilbao:miranda-de-ebro:orduna",
+      "pasos": 6
+    },
+    {
+      "fecha": "2026-12-26",
+      "tramo": "miranda-bilbao:orduna:llodio",
+      "pasos": 6
+    },
+    {
+      "fecha": "2026-12-26",
+      "tramo": "miranda-bilbao:llodio:bilbao-abando",
+      "pasos": 6
+    },
+    {
+      "fecha": "2026-12-27",
+      "tramo": "miranda-bilbao:miranda-de-ebro:orduna",
+      "pasos": 6
+    },
+    {
+      "fecha": "2026-12-27",
+      "tramo": "miranda-bilbao:orduna:llodio",
+      "pasos": 6
+    },
+    {
+      "fecha": "2026-12-27",
+      "tramo": "miranda-bilbao:llodio:bilbao-abando",
+      "pasos": 6
+    },
+    {
+      "fecha": "2026-12-28",
+      "tramo": "miranda-bilbao:miranda-de-ebro:orduna",
+      "pasos": 8
+    },
+    {
+      "fecha": "2026-12-28",
+      "tramo": "miranda-bilbao:orduna:llodio",
+      "pasos": 8
+    },
+    {
+      "fecha": "2026-12-28",
+      "tramo": "miranda-bilbao:llodio:bilbao-abando",
+      "pasos": 8
+    },
+    {
+      "fecha": "2026-12-29",
+      "tramo": "miranda-bilbao:miranda-de-ebro:orduna",
+      "pasos": 8
+    },
+    {
+      "fecha": "2026-12-29",
+      "tramo": "miranda-bilbao:orduna:llodio",
+      "pasos": 8
+    },
+    {
+      "fecha": "2026-12-29",
+      "tramo": "miranda-bilbao:llodio:bilbao-abando",
+      "pasos": 8
+    },
+    {
+      "fecha": "2026-12-30",
+      "tramo": "miranda-bilbao:miranda-de-ebro:orduna",
+      "pasos": 8
+    },
+    {
+      "fecha": "2026-12-30",
+      "tramo": "miranda-bilbao:orduna:llodio",
+      "pasos": 8
+    },
+    {
+      "fecha": "2026-12-30",
+      "tramo": "miranda-bilbao:llodio:bilbao-abando",
+      "pasos": 8
+    },
+    {
+      "fecha": "2026-12-31",
+      "tramo": "miranda-bilbao:miranda-de-ebro:orduna",
+      "pasos": 8
+    },
+    {
+      "fecha": "2026-12-31",
+      "tramo": "miranda-bilbao:orduna:llodio",
+      "pasos": 8
+    },
+    {
+      "fecha": "2026-12-31",
+      "tramo": "miranda-bilbao:llodio:bilbao-abando",
+      "pasos": 8
+    },
+    {
+      "fecha": "2027-01-01",
+      "tramo": "miranda-bilbao:miranda-de-ebro:orduna",
+      "pasos": 8
+    },
+    {
+      "fecha": "2027-01-01",
+      "tramo": "miranda-bilbao:orduna:llodio",
+      "pasos": 8
+    },
+    {
+      "fecha": "2027-01-01",
+      "tramo": "miranda-bilbao:llodio:bilbao-abando",
+      "pasos": 8
+    },
+    {
+      "fecha": "2027-01-02",
+      "tramo": "miranda-bilbao:miranda-de-ebro:orduna",
+      "pasos": 6
+    },
+    {
+      "fecha": "2027-01-02",
+      "tramo": "miranda-bilbao:orduna:llodio",
+      "pasos": 6
+    },
+    {
+      "fecha": "2027-01-02",
+      "tramo": "miranda-bilbao:llodio:bilbao-abando",
+      "pasos": 6
+    },
+    {
+      "fecha": "2027-01-03",
+      "tramo": "miranda-bilbao:miranda-de-ebro:orduna",
+      "pasos": 6
+    },
+    {
+      "fecha": "2027-01-03",
+      "tramo": "miranda-bilbao:orduna:llodio",
+      "pasos": 6
+    },
+    {
+      "fecha": "2027-01-03",
+      "tramo": "miranda-bilbao:llodio:bilbao-abando",
+      "pasos": 6
+    },
+    {
+      "fecha": "2027-01-04",
+      "tramo": "miranda-bilbao:miranda-de-ebro:orduna",
+      "pasos": 8
+    },
+    {
+      "fecha": "2027-01-04",
+      "tramo": "miranda-bilbao:orduna:llodio",
+      "pasos": 8
+    },
+    {
+      "fecha": "2027-01-04",
+      "tramo": "miranda-bilbao:llodio:bilbao-abando",
+      "pasos": 8
+    },
+    {
+      "fecha": "2027-01-05",
+      "tramo": "miranda-bilbao:miranda-de-ebro:orduna",
+      "pasos": 8
+    },
+    {
+      "fecha": "2027-01-05",
+      "tramo": "miranda-bilbao:orduna:llodio",
+      "pasos": 8
+    },
+    {
+      "fecha": "2027-01-05",
+      "tramo": "miranda-bilbao:llodio:bilbao-abando",
+      "pasos": 8
+    },
+    {
+      "fecha": "2027-01-06",
+      "tramo": "miranda-bilbao:miranda-de-ebro:orduna",
+      "pasos": 8
+    },
+    {
+      "fecha": "2027-01-06",
+      "tramo": "miranda-bilbao:orduna:llodio",
+      "pasos": 8
+    },
+    {
+      "fecha": "2027-01-06",
+      "tramo": "miranda-bilbao:llodio:bilbao-abando",
+      "pasos": 8
+    },
+    {
+      "fecha": "2027-01-07",
+      "tramo": "miranda-bilbao:miranda-de-ebro:orduna",
+      "pasos": 8
+    },
+    {
+      "fecha": "2027-01-07",
+      "tramo": "miranda-bilbao:orduna:llodio",
+      "pasos": 8
+    },
+    {
+      "fecha": "2027-01-07",
+      "tramo": "miranda-bilbao:llodio:bilbao-abando",
+      "pasos": 8
+    },
+    {
+      "fecha": "2027-01-08",
+      "tramo": "miranda-bilbao:miranda-de-ebro:orduna",
+      "pasos": 8
+    },
+    {
+      "fecha": "2027-01-08",
+      "tramo": "miranda-bilbao:orduna:llodio",
+      "pasos": 8
+    },
+    {
+      "fecha": "2027-01-08",
+      "tramo": "miranda-bilbao:llodio:bilbao-abando",
+      "pasos": 8
+    },
+    {
+      "fecha": "2027-01-09",
+      "tramo": "miranda-bilbao:miranda-de-ebro:orduna",
+      "pasos": 6
+    },
+    {
+      "fecha": "2027-01-09",
+      "tramo": "miranda-bilbao:orduna:llodio",
+      "pasos": 6
+    },
+    {
+      "fecha": "2027-01-09",
+      "tramo": "miranda-bilbao:llodio:bilbao-abando",
+      "pasos": 6
+    },
+    {
+      "fecha": "2027-01-10",
+      "tramo": "miranda-bilbao:miranda-de-ebro:orduna",
+      "pasos": 6
+    },
+    {
+      "fecha": "2027-01-10",
+      "tramo": "miranda-bilbao:orduna:llodio",
+      "pasos": 6
+    },
+    {
+      "fecha": "2027-01-10",
+      "tramo": "miranda-bilbao:llodio:bilbao-abando",
+      "pasos": 6
+    },
+    {
+      "fecha": "2027-01-11",
+      "tramo": "miranda-bilbao:miranda-de-ebro:orduna",
+      "pasos": 8
+    },
+    {
+      "fecha": "2027-01-11",
+      "tramo": "miranda-bilbao:orduna:llodio",
+      "pasos": 8
+    },
+    {
+      "fecha": "2027-01-11",
+      "tramo": "miranda-bilbao:llodio:bilbao-abando",
+      "pasos": 8
+    },
+    {
+      "fecha": "2027-01-12",
+      "tramo": "miranda-bilbao:miranda-de-ebro:orduna",
+      "pasos": 8
+    },
+    {
+      "fecha": "2027-01-12",
+      "tramo": "miranda-bilbao:orduna:llodio",
+      "pasos": 8
+    },
+    {
+      "fecha": "2027-01-12",
+      "tramo": "miranda-bilbao:llodio:bilbao-abando",
+      "pasos": 8
+    },
+    {
+      "fecha": "2027-01-13",
+      "tramo": "miranda-bilbao:miranda-de-ebro:orduna",
+      "pasos": 8
+    },
+    {
+      "fecha": "2027-01-13",
+      "tramo": "miranda-bilbao:orduna:llodio",
+      "pasos": 8
+    },
+    {
+      "fecha": "2027-01-13",
+      "tramo": "miranda-bilbao:llodio:bilbao-abando",
+      "pasos": 8
+    },
+    {
+      "fecha": "2027-01-14",
+      "tramo": "miranda-bilbao:miranda-de-ebro:orduna",
+      "pasos": 8
+    },
+    {
+      "fecha": "2027-01-14",
+      "tramo": "miranda-bilbao:orduna:llodio",
+      "pasos": 8
+    },
+    {
+      "fecha": "2027-01-14",
+      "tramo": "miranda-bilbao:llodio:bilbao-abando",
+      "pasos": 8
+    },
+    {
+      "fecha": "2027-01-15",
+      "tramo": "miranda-bilbao:miranda-de-ebro:orduna",
+      "pasos": 8
+    },
+    {
+      "fecha": "2027-01-15",
+      "tramo": "miranda-bilbao:orduna:llodio",
+      "pasos": 8
+    },
+    {
+      "fecha": "2027-01-15",
+      "tramo": "miranda-bilbao:llodio:bilbao-abando",
+      "pasos": 8
+    },
+    {
+      "fecha": "2027-01-16",
+      "tramo": "miranda-bilbao:miranda-de-ebro:orduna",
+      "pasos": 6
+    },
+    {
+      "fecha": "2027-01-16",
+      "tramo": "miranda-bilbao:orduna:llodio",
+      "pasos": 6
+    },
+    {
+      "fecha": "2027-01-16",
+      "tramo": "miranda-bilbao:llodio:bilbao-abando",
+      "pasos": 6
+    },
+    {
+      "fecha": "2027-01-17",
+      "tramo": "miranda-bilbao:miranda-de-ebro:orduna",
+      "pasos": 6
+    },
+    {
+      "fecha": "2027-01-17",
+      "tramo": "miranda-bilbao:orduna:llodio",
+      "pasos": 6
+    },
+    {
+      "fecha": "2027-01-17",
+      "tramo": "miranda-bilbao:llodio:bilbao-abando",
+      "pasos": 6
+    },
+    {
+      "fecha": "2027-01-18",
+      "tramo": "miranda-bilbao:miranda-de-ebro:orduna",
+      "pasos": 8
+    },
+    {
+      "fecha": "2027-01-18",
+      "tramo": "miranda-bilbao:orduna:llodio",
+      "pasos": 8
+    },
+    {
+      "fecha": "2027-01-18",
+      "tramo": "miranda-bilbao:llodio:bilbao-abando",
+      "pasos": 8
+    },
+    {
+      "fecha": "2027-01-19",
+      "tramo": "miranda-bilbao:miranda-de-ebro:orduna",
+      "pasos": 8
+    },
+    {
+      "fecha": "2027-01-19",
+      "tramo": "miranda-bilbao:orduna:llodio",
+      "pasos": 8
+    },
+    {
+      "fecha": "2027-01-19",
+      "tramo": "miranda-bilbao:llodio:bilbao-abando",
+      "pasos": 8
+    },
+    {
+      "fecha": "2027-01-20",
+      "tramo": "miranda-bilbao:miranda-de-ebro:orduna",
+      "pasos": 8
+    },
+    {
+      "fecha": "2027-01-20",
+      "tramo": "miranda-bilbao:orduna:llodio",
+      "pasos": 8
+    },
+    {
+      "fecha": "2027-01-20",
+      "tramo": "miranda-bilbao:llodio:bilbao-abando",
+      "pasos": 8
+    },
+    {
+      "fecha": "2027-01-21",
+      "tramo": "miranda-bilbao:miranda-de-ebro:orduna",
+      "pasos": 8
+    },
+    {
+      "fecha": "2027-01-21",
+      "tramo": "miranda-bilbao:orduna:llodio",
+      "pasos": 8
+    },
+    {
+      "fecha": "2027-01-21",
+      "tramo": "miranda-bilbao:llodio:bilbao-abando",
+      "pasos": 8
+    },
+    {
+      "fecha": "2027-01-22",
+      "tramo": "miranda-bilbao:miranda-de-ebro:orduna",
+      "pasos": 8
+    },
+    {
+      "fecha": "2027-01-22",
+      "tramo": "miranda-bilbao:orduna:llodio",
+      "pasos": 8
+    },
+    {
+      "fecha": "2027-01-22",
+      "tramo": "miranda-bilbao:llodio:bilbao-abando",
+      "pasos": 8
+    },
+    {
+      "fecha": "2027-01-23",
+      "tramo": "miranda-bilbao:miranda-de-ebro:orduna",
+      "pasos": 6
+    },
+    {
+      "fecha": "2027-01-23",
+      "tramo": "miranda-bilbao:orduna:llodio",
+      "pasos": 6
+    },
+    {
+      "fecha": "2027-01-23",
+      "tramo": "miranda-bilbao:llodio:bilbao-abando",
+      "pasos": 6
+    },
+    {
+      "fecha": "2027-01-24",
+      "tramo": "miranda-bilbao:miranda-de-ebro:orduna",
+      "pasos": 6
+    },
+    {
+      "fecha": "2027-01-24",
+      "tramo": "miranda-bilbao:orduna:llodio",
+      "pasos": 6
+    },
+    {
+      "fecha": "2027-01-24",
+      "tramo": "miranda-bilbao:llodio:bilbao-abando",
+      "pasos": 6
+    }
+  ],
+  "cierres": [
+    {
+      "date": "2026-12-19",
+      "segment_id": "logrono-miranda:logrono:haro",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04687",
+        "renfe/37437",
+        "renfe/37438"
+      ],
+      "otros_dias": 0
+    },
+    {
+      "date": "2026-12-20",
+      "segment_id": "logrono-miranda:haro:aguja-haro-miranda",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04786",
+        "renfe/37437",
+        "renfe/37438"
+      ],
+      "otros_dias": 0
+    },
+    {
+      "date": "2026-12-21",
+      "segment_id": "burgos-miranda-vitoria:aguja-haro-miranda:miranda-de-ebro",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/00621",
+        "renfe/00622",
+        "renfe/00631",
+        "renfe/00632",
+        "renfe/04056",
+        "renfe/04086",
+        "renfe/04087",
+        "renfe/04167",
+        "renfe/04176",
+        "renfe/04186",
+        "renfe/04187",
+        "renfe/04257",
+        "renfe/04267",
+        "renfe/04366",
+        "renfe/04687",
+        "renfe/04786",
+        "renfe/16018",
+        "renfe/16019",
+        "renfe/18010",
+        "renfe/18012",
+        "renfe/18014",
+        "renfe/18061",
+        "renfe/18063",
+        "renfe/18065",
+        "renfe/37186",
+        "renfe/37267",
+        "renfe/37437",
+        "renfe/37438",
+        "renfe/37631",
+        "renfe/37632"
+      ],
+      "otros_dias": 0
+    },
+    {
+      "date": "2026-12-24",
+      "segment_id": "miranda-bilbao:miranda-de-ebro:orduna",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [
+        "renfe/00280",
+        "renfe/00283",
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04186",
+        "renfe/04187",
+        "renfe/04366",
+        "renfe/04367"
+      ],
+      "otros_dias": 0
+    },
+    {
+      "date": "2026-12-25",
+      "segment_id": "miranda-bilbao:orduna:llodio",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [
+        "renfe/00280",
+        "renfe/00283",
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04186",
+        "renfe/04187",
+        "renfe/04267",
+        "renfe/04366"
+      ],
+      "otros_dias": 0
+    },
+    {
+      "date": "2026-12-31",
+      "segment_id": "miranda-bilbao:llodio:bilbao-abando",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [
+        "renfe/00280",
+        "renfe/00283",
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04186",
+        "renfe/04187",
+        "renfe/04366",
+        "renfe/04367"
+      ],
+      "otros_dias": 0
+    },
+    {
+      "date": "2027-01-01",
+      "segment_id": "logrono-miranda:logrono:haro",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04786",
+        "renfe/37437",
+        "renfe/37438"
+      ],
+      "otros_dias": 0
+    },
+    {
+      "date": "2027-01-06",
+      "segment_id": "logrono-miranda:haro:aguja-haro-miranda",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04687",
+        "renfe/04786",
+        "renfe/37437",
+        "renfe/37438"
+      ],
+      "otros_dias": 0
+    },
+    {
+      "date": "2027-01-24",
+      "segment_id": "burgos-miranda-vitoria:aguja-haro-miranda:miranda-de-ebro",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/00621",
+        "renfe/00622",
+        "renfe/00631",
+        "renfe/00632",
+        "renfe/04086",
+        "renfe/04087",
+        "renfe/04166",
+        "renfe/04167",
+        "renfe/04176",
+        "renfe/04257",
+        "renfe/04267",
+        "renfe/04366",
+        "renfe/04786",
+        "renfe/18008",
+        "renfe/18012",
+        "renfe/18014",
+        "renfe/18061",
+        "renfe/18063",
+        "renfe/18065",
+        "renfe/37086",
+        "renfe/37267",
+        "renfe/37437",
+        "renfe/37438",
+        "renfe/37631",
+        "renfe/37632"
+      ],
+      "otros_dias": 0
+    }
+  ],
+  "ejemplos": [
+    {
+      "fecha": "2026-12-19",
+      "tramo": "lo1",
+      "trenes": [
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04687",
+        "renfe/37437",
+        "renfe/37438"
+      ]
+    },
+    {
+      "fecha": "2026-12-20",
+      "tramo": "lo1",
+      "trenes": [
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04786",
+        "renfe/37437",
+        "renfe/37438"
+      ]
+    },
+    {
+      "fecha": "2026-12-21",
+      "tramo": "lo1",
+      "trenes": [
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04687",
+        "renfe/04786",
+        "renfe/37437",
+        "renfe/37438"
+      ]
+    },
+    {
+      "fecha": "2026-12-22",
+      "tramo": "lo1",
+      "trenes": [
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04687",
+        "renfe/04786",
+        "renfe/37437",
+        "renfe/37438"
+      ]
+    },
+    {
+      "fecha": "2026-12-23",
+      "tramo": "lo1",
+      "trenes": [
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04687",
+        "renfe/04786",
+        "renfe/37437",
+        "renfe/37438"
+      ]
+    },
+    {
+      "fecha": "2026-12-24",
+      "tramo": "lo1",
+      "trenes": [
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04687",
+        "renfe/04786",
+        "renfe/37437",
+        "renfe/37438"
+      ]
+    },
+    {
+      "fecha": "2026-12-25",
+      "tramo": "lo1",
+      "trenes": [
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04786",
+        "renfe/37437",
+        "renfe/37438"
+      ]
+    },
+    {
+      "fecha": "2026-12-26",
+      "tramo": "lo1",
+      "trenes": [
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04687",
+        "renfe/37437",
+        "renfe/37438"
+      ]
+    },
+    {
+      "fecha": "2026-12-27",
+      "tramo": "lo1",
+      "trenes": [
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04786",
+        "renfe/37437",
+        "renfe/37438"
+      ]
+    },
+    {
+      "fecha": "2026-12-28",
+      "tramo": "lo1",
+      "trenes": [
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04687",
+        "renfe/04786",
+        "renfe/37437",
+        "renfe/37438"
+      ]
+    },
+    {
+      "fecha": "2026-12-29",
+      "tramo": "lo1",
+      "trenes": [
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04687",
+        "renfe/04786",
+        "renfe/37437",
+        "renfe/37438"
+      ]
+    },
+    {
+      "fecha": "2026-12-30",
+      "tramo": "lo1",
+      "trenes": [
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04687",
+        "renfe/04786",
+        "renfe/37437",
+        "renfe/37438"
+      ]
+    },
+    {
+      "fecha": "2026-12-31",
+      "tramo": "lo1",
+      "trenes": [
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04687",
+        "renfe/04786",
+        "renfe/37437",
+        "renfe/37438"
+      ]
+    },
+    {
+      "fecha": "2027-01-01",
+      "tramo": "lo1",
+      "trenes": [
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04786",
+        "renfe/37437",
+        "renfe/37438"
+      ]
+    },
+    {
+      "fecha": "2027-01-02",
+      "tramo": "lo1",
+      "trenes": [
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04687",
+        "renfe/37437",
+        "renfe/37438"
+      ]
+    },
+    {
+      "fecha": "2027-01-03",
+      "tramo": "lo1",
+      "trenes": [
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04786",
+        "renfe/37437",
+        "renfe/37438"
+      ]
+    },
+    {
+      "fecha": "2027-01-04",
+      "tramo": "lo1",
+      "trenes": [
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04687",
+        "renfe/04786",
+        "renfe/37437",
+        "renfe/37438"
+      ]
+    },
+    {
+      "fecha": "2027-01-05",
+      "tramo": "lo1",
+      "trenes": [
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04687",
+        "renfe/04786",
+        "renfe/37437",
+        "renfe/37438"
+      ]
+    },
+    {
+      "fecha": "2027-01-06",
+      "tramo": "lo1",
+      "trenes": [
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04687",
+        "renfe/04786",
+        "renfe/37437",
+        "renfe/37438"
+      ]
+    },
+    {
+      "fecha": "2027-01-07",
+      "tramo": "lo1",
+      "trenes": [
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04687",
+        "renfe/04786",
+        "renfe/37437",
+        "renfe/37438"
+      ]
+    },
+    {
+      "fecha": "2027-01-08",
+      "tramo": "lo1",
+      "trenes": [
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04687",
+        "renfe/04786",
+        "renfe/37437",
+        "renfe/37438"
+      ]
+    },
+    {
+      "fecha": "2027-01-09",
+      "tramo": "lo1",
+      "trenes": [
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04687",
+        "renfe/37437",
+        "renfe/37438"
+      ]
+    },
+    {
+      "fecha": "2027-01-10",
+      "tramo": "lo1",
+      "trenes": [
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04786",
+        "renfe/37437",
+        "renfe/37438"
+      ]
+    },
+    {
+      "fecha": "2027-01-11",
+      "tramo": "lo1",
+      "trenes": [
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04687",
+        "renfe/04786",
+        "renfe/37437",
+        "renfe/37438"
+      ]
+    },
+    {
+      "fecha": "2027-01-12",
+      "tramo": "lo1",
+      "trenes": [
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04687",
+        "renfe/04786",
+        "renfe/37437",
+        "renfe/37438"
+      ]
+    },
+    {
+      "fecha": "2027-01-13",
+      "tramo": "lo1",
+      "trenes": [
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04687",
+        "renfe/04786",
+        "renfe/37437",
+        "renfe/37438"
+      ]
+    },
+    {
+      "fecha": "2027-01-14",
+      "tramo": "lo1",
+      "trenes": [
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04687",
+        "renfe/04786",
+        "renfe/37437",
+        "renfe/37438"
+      ]
+    },
+    {
+      "fecha": "2027-01-15",
+      "tramo": "lo1",
+      "trenes": [
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04687",
+        "renfe/04786",
+        "renfe/37437",
+        "renfe/37438"
+      ]
+    },
+    {
+      "fecha": "2027-01-16",
+      "tramo": "lo1",
+      "trenes": [
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04687",
+        "renfe/37437",
+        "renfe/37438"
+      ]
+    },
+    {
+      "fecha": "2027-01-17",
+      "tramo": "lo1",
+      "trenes": [
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04786",
+        "renfe/37437",
+        "renfe/37438"
+      ]
+    },
+    {
+      "fecha": "2027-01-18",
+      "tramo": "lo1",
+      "trenes": [
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04687",
+        "renfe/04786",
+        "renfe/37437",
+        "renfe/37438"
+      ]
+    },
+    {
+      "fecha": "2027-01-19",
+      "tramo": "lo1",
+      "trenes": [
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04687",
+        "renfe/04786",
+        "renfe/37437",
+        "renfe/37438"
+      ]
+    },
+    {
+      "fecha": "2027-01-20",
+      "tramo": "lo1",
+      "trenes": [
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04687",
+        "renfe/04786",
+        "renfe/37437",
+        "renfe/37438"
+      ]
+    },
+    {
+      "fecha": "2027-01-21",
+      "tramo": "lo1",
+      "trenes": [
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04687",
+        "renfe/04786",
+        "renfe/37437",
+        "renfe/37438"
+      ]
+    },
+    {
+      "fecha": "2027-01-22",
+      "tramo": "lo1",
+      "trenes": [
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04687",
+        "renfe/04786",
+        "renfe/37437",
+        "renfe/37438"
+      ]
+    },
+    {
+      "fecha": "2027-01-23",
+      "tramo": "lo1",
+      "trenes": [
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04687",
+        "renfe/37437",
+        "renfe/37438"
+      ]
+    },
+    {
+      "fecha": "2027-01-24",
+      "tramo": "lo1",
+      "trenes": [
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04786",
+        "renfe/37437",
+        "renfe/37438"
+      ]
+    },
+    {
+      "fecha": "2026-12-19",
+      "tramo": "lo2",
+      "trenes": [
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04687",
+        "renfe/37437",
+        "renfe/37438"
+      ]
+    },
+    {
+      "fecha": "2026-12-20",
+      "tramo": "lo2",
+      "trenes": [
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04786",
+        "renfe/37437",
+        "renfe/37438"
+      ]
+    },
+    {
+      "fecha": "2026-12-21",
+      "tramo": "lo2",
+      "trenes": [
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04687",
+        "renfe/04786",
+        "renfe/37437",
+        "renfe/37438"
+      ]
+    },
+    {
+      "fecha": "2026-12-22",
+      "tramo": "lo2",
+      "trenes": [
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04687",
+        "renfe/04786",
+        "renfe/37437",
+        "renfe/37438"
+      ]
+    },
+    {
+      "fecha": "2026-12-23",
+      "tramo": "lo2",
+      "trenes": [
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04687",
+        "renfe/04786",
+        "renfe/37437",
+        "renfe/37438"
+      ]
+    },
+    {
+      "fecha": "2026-12-24",
+      "tramo": "lo2",
+      "trenes": [
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04687",
+        "renfe/04786",
+        "renfe/37437",
+        "renfe/37438"
+      ]
+    },
+    {
+      "fecha": "2026-12-25",
+      "tramo": "lo2",
+      "trenes": [
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04786",
+        "renfe/37437",
+        "renfe/37438"
+      ]
+    },
+    {
+      "fecha": "2026-12-26",
+      "tramo": "lo2",
+      "trenes": [
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04687",
+        "renfe/37437",
+        "renfe/37438"
+      ]
+    },
+    {
+      "fecha": "2026-12-27",
+      "tramo": "lo2",
+      "trenes": [
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04786",
+        "renfe/37437",
+        "renfe/37438"
+      ]
+    },
+    {
+      "fecha": "2026-12-28",
+      "tramo": "lo2",
+      "trenes": [
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04687",
+        "renfe/04786",
+        "renfe/37437",
+        "renfe/37438"
+      ]
+    },
+    {
+      "fecha": "2026-12-29",
+      "tramo": "lo2",
+      "trenes": [
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04687",
+        "renfe/04786",
+        "renfe/37437",
+        "renfe/37438"
+      ]
+    },
+    {
+      "fecha": "2026-12-30",
+      "tramo": "lo2",
+      "trenes": [
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04687",
+        "renfe/04786",
+        "renfe/37437",
+        "renfe/37438"
+      ]
+    },
+    {
+      "fecha": "2026-12-31",
+      "tramo": "lo2",
+      "trenes": [
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04687",
+        "renfe/04786",
+        "renfe/37437",
+        "renfe/37438"
+      ]
+    },
+    {
+      "fecha": "2027-01-01",
+      "tramo": "lo2",
+      "trenes": [
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04786",
+        "renfe/37437",
+        "renfe/37438"
+      ]
+    },
+    {
+      "fecha": "2027-01-02",
+      "tramo": "lo2",
+      "trenes": [
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04687",
+        "renfe/37437",
+        "renfe/37438"
+      ]
+    },
+    {
+      "fecha": "2027-01-03",
+      "tramo": "lo2",
+      "trenes": [
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04786",
+        "renfe/37437",
+        "renfe/37438"
+      ]
+    },
+    {
+      "fecha": "2027-01-04",
+      "tramo": "lo2",
+      "trenes": [
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04687",
+        "renfe/04786",
+        "renfe/37437",
+        "renfe/37438"
+      ]
+    },
+    {
+      "fecha": "2027-01-05",
+      "tramo": "lo2",
+      "trenes": [
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04687",
+        "renfe/04786",
+        "renfe/37437",
+        "renfe/37438"
+      ]
+    },
+    {
+      "fecha": "2027-01-06",
+      "tramo": "lo2",
+      "trenes": [
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04687",
+        "renfe/04786",
+        "renfe/37437",
+        "renfe/37438"
+      ]
+    },
+    {
+      "fecha": "2027-01-07",
+      "tramo": "lo2",
+      "trenes": [
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04687",
+        "renfe/04786",
+        "renfe/37437",
+        "renfe/37438"
+      ]
+    },
+    {
+      "fecha": "2027-01-08",
+      "tramo": "lo2",
+      "trenes": [
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04687",
+        "renfe/04786",
+        "renfe/37437",
+        "renfe/37438"
+      ]
+    },
+    {
+      "fecha": "2027-01-09",
+      "tramo": "lo2",
+      "trenes": [
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04687",
+        "renfe/37437",
+        "renfe/37438"
+      ]
+    },
+    {
+      "fecha": "2027-01-10",
+      "tramo": "lo2",
+      "trenes": [
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04786",
+        "renfe/37437",
+        "renfe/37438"
+      ]
+    },
+    {
+      "fecha": "2027-01-11",
+      "tramo": "lo2",
+      "trenes": [
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04687",
+        "renfe/04786",
+        "renfe/37437",
+        "renfe/37438"
+      ]
+    },
+    {
+      "fecha": "2027-01-12",
+      "tramo": "lo2",
+      "trenes": [
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04687",
+        "renfe/04786",
+        "renfe/37437",
+        "renfe/37438"
+      ]
+    },
+    {
+      "fecha": "2027-01-13",
+      "tramo": "lo2",
+      "trenes": [
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04687",
+        "renfe/04786",
+        "renfe/37437",
+        "renfe/37438"
+      ]
+    },
+    {
+      "fecha": "2027-01-14",
+      "tramo": "lo2",
+      "trenes": [
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04687",
+        "renfe/04786",
+        "renfe/37437",
+        "renfe/37438"
+      ]
+    },
+    {
+      "fecha": "2027-01-15",
+      "tramo": "lo2",
+      "trenes": [
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04687",
+        "renfe/04786",
+        "renfe/37437",
+        "renfe/37438"
+      ]
+    },
+    {
+      "fecha": "2027-01-16",
+      "tramo": "lo2",
+      "trenes": [
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04687",
+        "renfe/37437",
+        "renfe/37438"
+      ]
+    },
+    {
+      "fecha": "2027-01-17",
+      "tramo": "lo2",
+      "trenes": [
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04786",
+        "renfe/37437",
+        "renfe/37438"
+      ]
+    },
+    {
+      "fecha": "2027-01-18",
+      "tramo": "lo2",
+      "trenes": [
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04687",
+        "renfe/04786",
+        "renfe/37437",
+        "renfe/37438"
+      ]
+    },
+    {
+      "fecha": "2027-01-19",
+      "tramo": "lo2",
+      "trenes": [
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04687",
+        "renfe/04786",
+        "renfe/37437",
+        "renfe/37438"
+      ]
+    },
+    {
+      "fecha": "2027-01-20",
+      "tramo": "lo2",
+      "trenes": [
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04687",
+        "renfe/04786",
+        "renfe/37437",
+        "renfe/37438"
+      ]
+    },
+    {
+      "fecha": "2027-01-21",
+      "tramo": "lo2",
+      "trenes": [
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04687",
+        "renfe/04786",
+        "renfe/37437",
+        "renfe/37438"
+      ]
+    },
+    {
+      "fecha": "2027-01-22",
+      "tramo": "lo2",
+      "trenes": [
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04687",
+        "renfe/04786",
+        "renfe/37437",
+        "renfe/37438"
+      ]
+    },
+    {
+      "fecha": "2027-01-23",
+      "tramo": "lo2",
+      "trenes": [
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04687",
+        "renfe/37437",
+        "renfe/37438"
+      ]
+    },
+    {
+      "fecha": "2027-01-24",
+      "tramo": "lo2",
+      "trenes": [
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04786",
+        "renfe/37437",
+        "renfe/37438"
+      ]
+    },
+    {
+      "fecha": "2026-12-19",
+      "tramo": "lo3",
+      "trenes": [
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/00621",
+        "renfe/00622",
+        "renfe/00631",
+        "renfe/00632",
+        "renfe/04086",
+        "renfe/04087",
+        "renfe/04167",
+        "renfe/04176",
+        "renfe/04186",
+        "renfe/04187",
+        "renfe/04687",
+        "renfe/16018",
+        "renfe/16019",
+        "renfe/18010",
+        "renfe/18012",
+        "renfe/18014",
+        "renfe/18061",
+        "renfe/18063",
+        "renfe/37167",
+        "renfe/37186",
+        "renfe/37437",
+        "renfe/37438",
+        "renfe/37631",
+        "renfe/37632"
+      ]
+    },
+    {
+      "fecha": "2026-12-20",
+      "tramo": "lo3",
+      "trenes": [
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/00621",
+        "renfe/00622",
+        "renfe/00631",
+        "renfe/00632",
+        "renfe/04086",
+        "renfe/04087",
+        "renfe/04166",
+        "renfe/04167",
+        "renfe/04176",
+        "renfe/04257",
+        "renfe/04267",
+        "renfe/04366",
+        "renfe/04786",
+        "renfe/18008",
+        "renfe/18012",
+        "renfe/18014",
+        "renfe/18061",
+        "renfe/18063",
+        "renfe/18065",
+        "renfe/37086",
+        "renfe/37267",
+        "renfe/37437",
+        "renfe/37438",
+        "renfe/37631",
+        "renfe/37632"
+      ]
+    },
+    {
+      "fecha": "2026-12-21",
+      "tramo": "lo3",
+      "trenes": [
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/00621",
+        "renfe/00622",
+        "renfe/00631",
+        "renfe/00632",
+        "renfe/04056",
+        "renfe/04086",
+        "renfe/04087",
+        "renfe/04167",
+        "renfe/04176",
+        "renfe/04186",
+        "renfe/04187",
+        "renfe/04257",
+        "renfe/04267",
+        "renfe/04366",
+        "renfe/04687",
+        "renfe/04786",
+        "renfe/16018",
+        "renfe/16019",
+        "renfe/18010",
+        "renfe/18012",
+        "renfe/18014",
+        "renfe/18061",
+        "renfe/18063",
+        "renfe/18065",
+        "renfe/37186",
+        "renfe/37267",
+        "renfe/37437",
+        "renfe/37438",
+        "renfe/37631",
+        "renfe/37632"
+      ]
+    },
+    {
+      "fecha": "2026-12-22",
+      "tramo": "lo3",
+      "trenes": [
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/00621",
+        "renfe/00622",
+        "renfe/00631",
+        "renfe/00632",
+        "renfe/04056",
+        "renfe/04086",
+        "renfe/04087",
+        "renfe/04167",
+        "renfe/04176",
+        "renfe/04186",
+        "renfe/04187",
+        "renfe/04257",
+        "renfe/04267",
+        "renfe/04366",
+        "renfe/04687",
+        "renfe/04786",
+        "renfe/16018",
+        "renfe/16019",
+        "renfe/18010",
+        "renfe/18012",
+        "renfe/18014",
+        "renfe/18061",
+        "renfe/18063",
+        "renfe/18065",
+        "renfe/37186",
+        "renfe/37267",
+        "renfe/37437",
+        "renfe/37438",
+        "renfe/37631",
+        "renfe/37632"
+      ]
+    },
+    {
+      "fecha": "2026-12-23",
+      "tramo": "lo3",
+      "trenes": [
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/00621",
+        "renfe/00622",
+        "renfe/00631",
+        "renfe/00632",
+        "renfe/04056",
+        "renfe/04086",
+        "renfe/04087",
+        "renfe/04167",
+        "renfe/04176",
+        "renfe/04186",
+        "renfe/04187",
+        "renfe/04257",
+        "renfe/04267",
+        "renfe/04366",
+        "renfe/04687",
+        "renfe/04786",
+        "renfe/16018",
+        "renfe/16019",
+        "renfe/18010",
+        "renfe/18012",
+        "renfe/18014",
+        "renfe/18061",
+        "renfe/18063",
+        "renfe/18065",
+        "renfe/37186",
+        "renfe/37267",
+        "renfe/37437",
+        "renfe/37438",
+        "renfe/37631",
+        "renfe/37632"
+      ]
+    },
+    {
+      "fecha": "2026-12-24",
+      "tramo": "lo3",
+      "trenes": [
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/00621",
+        "renfe/00622",
+        "renfe/00631",
+        "renfe/00632",
+        "renfe/04056",
+        "renfe/04086",
+        "renfe/04087",
+        "renfe/04176",
+        "renfe/04186",
+        "renfe/04187",
+        "renfe/04257",
+        "renfe/04366",
+        "renfe/04367",
+        "renfe/04687",
+        "renfe/04786",
+        "renfe/16018",
+        "renfe/16019",
+        "renfe/18009",
+        "renfe/18010",
+        "renfe/18012",
+        "renfe/18014",
+        "renfe/18061",
+        "renfe/18063",
+        "renfe/37186",
+        "renfe/37267",
+        "renfe/37437",
+        "renfe/37438",
+        "renfe/37631",
+        "renfe/37632"
+      ]
+    },
+    {
+      "fecha": "2026-12-25",
+      "tramo": "lo3",
+      "trenes": [
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/00621",
+        "renfe/00622",
+        "renfe/00631",
+        "renfe/00632",
+        "renfe/04086",
+        "renfe/04087",
+        "renfe/04167",
+        "renfe/04176",
+        "renfe/04186",
+        "renfe/04187",
+        "renfe/04267",
+        "renfe/04366",
+        "renfe/04786",
+        "renfe/18012",
+        "renfe/18014",
+        "renfe/18061",
+        "renfe/18063",
+        "renfe/18065",
+        "renfe/37186",
+        "renfe/37267",
+        "renfe/37437",
+        "renfe/37438",
+        "renfe/37631",
+        "renfe/37632"
+      ]
+    },
+    {
+      "fecha": "2026-12-26",
+      "tramo": "lo3",
+      "trenes": [
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/00621",
+        "renfe/00622",
+        "renfe/00631",
+        "renfe/00632",
+        "renfe/04086",
+        "renfe/04087",
+        "renfe/04167",
+        "renfe/04176",
+        "renfe/04186",
+        "renfe/04187",
+        "renfe/04687",
+        "renfe/16018",
+        "renfe/16019",
+        "renfe/18010",
+        "renfe/18012",
+        "renfe/18014",
+        "renfe/18061",
+        "renfe/18063",
+        "renfe/37167",
+        "renfe/37186",
+        "renfe/37437",
+        "renfe/37438",
+        "renfe/37631",
+        "renfe/37632"
+      ]
+    },
+    {
+      "fecha": "2026-12-27",
+      "tramo": "lo3",
+      "trenes": [
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/00621",
+        "renfe/00622",
+        "renfe/00631",
+        "renfe/00632",
+        "renfe/04086",
+        "renfe/04087",
+        "renfe/04166",
+        "renfe/04167",
+        "renfe/04176",
+        "renfe/04257",
+        "renfe/04267",
+        "renfe/04366",
+        "renfe/04786",
+        "renfe/18008",
+        "renfe/18012",
+        "renfe/18014",
+        "renfe/18061",
+        "renfe/18063",
+        "renfe/18065",
+        "renfe/37086",
+        "renfe/37267",
+        "renfe/37437",
+        "renfe/37438",
+        "renfe/37631",
+        "renfe/37632"
+      ]
+    },
+    {
+      "fecha": "2026-12-28",
+      "tramo": "lo3",
+      "trenes": [
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/00621",
+        "renfe/00622",
+        "renfe/00631",
+        "renfe/00632",
+        "renfe/04056",
+        "renfe/04086",
+        "renfe/04087",
+        "renfe/04167",
+        "renfe/04176",
+        "renfe/04186",
+        "renfe/04187",
+        "renfe/04257",
+        "renfe/04267",
+        "renfe/04366",
+        "renfe/04687",
+        "renfe/04786",
+        "renfe/16018",
+        "renfe/16019",
+        "renfe/18010",
+        "renfe/18012",
+        "renfe/18014",
+        "renfe/18061",
+        "renfe/18063",
+        "renfe/18065",
+        "renfe/37186",
+        "renfe/37267",
+        "renfe/37437",
+        "renfe/37438",
+        "renfe/37631",
+        "renfe/37632"
+      ]
+    },
+    {
+      "fecha": "2026-12-29",
+      "tramo": "lo3",
+      "trenes": [
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/00621",
+        "renfe/00622",
+        "renfe/00631",
+        "renfe/00632",
+        "renfe/04056",
+        "renfe/04086",
+        "renfe/04087",
+        "renfe/04167",
+        "renfe/04176",
+        "renfe/04186",
+        "renfe/04187",
+        "renfe/04257",
+        "renfe/04267",
+        "renfe/04366",
+        "renfe/04687",
+        "renfe/04786",
+        "renfe/16018",
+        "renfe/16019",
+        "renfe/18010",
+        "renfe/18012",
+        "renfe/18014",
+        "renfe/18061",
+        "renfe/18063",
+        "renfe/18065",
+        "renfe/37186",
+        "renfe/37267",
+        "renfe/37437",
+        "renfe/37438",
+        "renfe/37631",
+        "renfe/37632"
+      ]
+    },
+    {
+      "fecha": "2026-12-30",
+      "tramo": "lo3",
+      "trenes": [
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/00621",
+        "renfe/00622",
+        "renfe/00631",
+        "renfe/00632",
+        "renfe/04056",
+        "renfe/04086",
+        "renfe/04087",
+        "renfe/04167",
+        "renfe/04176",
+        "renfe/04186",
+        "renfe/04187",
+        "renfe/04257",
+        "renfe/04267",
+        "renfe/04366",
+        "renfe/04687",
+        "renfe/04786",
+        "renfe/16018",
+        "renfe/16019",
+        "renfe/18010",
+        "renfe/18012",
+        "renfe/18014",
+        "renfe/18061",
+        "renfe/18063",
+        "renfe/18065",
+        "renfe/37186",
+        "renfe/37267",
+        "renfe/37437",
+        "renfe/37438",
+        "renfe/37631",
+        "renfe/37632"
+      ]
+    },
+    {
+      "fecha": "2026-12-31",
+      "tramo": "lo3",
+      "trenes": [
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/00621",
+        "renfe/00622",
+        "renfe/00631",
+        "renfe/00632",
+        "renfe/04056",
+        "renfe/04086",
+        "renfe/04087",
+        "renfe/04176",
+        "renfe/04186",
+        "renfe/04187",
+        "renfe/04257",
+        "renfe/04366",
+        "renfe/04367",
+        "renfe/04687",
+        "renfe/04786",
+        "renfe/16018",
+        "renfe/16019",
+        "renfe/18009",
+        "renfe/18010",
+        "renfe/18012",
+        "renfe/18014",
+        "renfe/18061",
+        "renfe/18063",
+        "renfe/37186",
+        "renfe/37267",
+        "renfe/37437",
+        "renfe/37438",
+        "renfe/37631",
+        "renfe/37632"
+      ]
+    },
+    {
+      "fecha": "2027-01-01",
+      "tramo": "lo3",
+      "trenes": [
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/00621",
+        "renfe/00622",
+        "renfe/00631",
+        "renfe/00632",
+        "renfe/04086",
+        "renfe/04087",
+        "renfe/04167",
+        "renfe/04176",
+        "renfe/04186",
+        "renfe/04187",
+        "renfe/04267",
+        "renfe/04366",
+        "renfe/04786",
+        "renfe/18012",
+        "renfe/18014",
+        "renfe/18061",
+        "renfe/18063",
+        "renfe/18065",
+        "renfe/37186",
+        "renfe/37267",
+        "renfe/37437",
+        "renfe/37438",
+        "renfe/37631",
+        "renfe/37632"
+      ]
+    },
+    {
+      "fecha": "2027-01-02",
+      "tramo": "lo3",
+      "trenes": [
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/00621",
+        "renfe/00622",
+        "renfe/00631",
+        "renfe/00632",
+        "renfe/04086",
+        "renfe/04087",
+        "renfe/04167",
+        "renfe/04176",
+        "renfe/04186",
+        "renfe/04187",
+        "renfe/04687",
+        "renfe/16018",
+        "renfe/16019",
+        "renfe/18010",
+        "renfe/18012",
+        "renfe/18014",
+        "renfe/18061",
+        "renfe/18063",
+        "renfe/37167",
+        "renfe/37186",
+        "renfe/37437",
+        "renfe/37438",
+        "renfe/37631",
+        "renfe/37632"
+      ]
+    },
+    {
+      "fecha": "2027-01-03",
+      "tramo": "lo3",
+      "trenes": [
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/00621",
+        "renfe/00622",
+        "renfe/00631",
+        "renfe/00632",
+        "renfe/04086",
+        "renfe/04087",
+        "renfe/04166",
+        "renfe/04167",
+        "renfe/04176",
+        "renfe/04257",
+        "renfe/04267",
+        "renfe/04366",
+        "renfe/04786",
+        "renfe/18008",
+        "renfe/18012",
+        "renfe/18014",
+        "renfe/18061",
+        "renfe/18063",
+        "renfe/18065",
+        "renfe/37086",
+        "renfe/37267",
+        "renfe/37437",
+        "renfe/37438",
+        "renfe/37631",
+        "renfe/37632"
+      ]
+    },
+    {
+      "fecha": "2027-01-04",
+      "tramo": "lo3",
+      "trenes": [
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/00621",
+        "renfe/00622",
+        "renfe/00631",
+        "renfe/00632",
+        "renfe/04056",
+        "renfe/04086",
+        "renfe/04087",
+        "renfe/04167",
+        "renfe/04176",
+        "renfe/04186",
+        "renfe/04187",
+        "renfe/04257",
+        "renfe/04267",
+        "renfe/04366",
+        "renfe/04687",
+        "renfe/04786",
+        "renfe/16018",
+        "renfe/16019",
+        "renfe/18010",
+        "renfe/18012",
+        "renfe/18014",
+        "renfe/18061",
+        "renfe/18063",
+        "renfe/18065",
+        "renfe/37186",
+        "renfe/37267",
+        "renfe/37437",
+        "renfe/37438",
+        "renfe/37631",
+        "renfe/37632"
+      ]
+    },
+    {
+      "fecha": "2027-01-05",
+      "tramo": "lo3",
+      "trenes": [
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/00621",
+        "renfe/00622",
+        "renfe/00631",
+        "renfe/00632",
+        "renfe/04056",
+        "renfe/04086",
+        "renfe/04087",
+        "renfe/04167",
+        "renfe/04176",
+        "renfe/04186",
+        "renfe/04187",
+        "renfe/04257",
+        "renfe/04267",
+        "renfe/04366",
+        "renfe/04687",
+        "renfe/04786",
+        "renfe/16018",
+        "renfe/16019",
+        "renfe/18010",
+        "renfe/18012",
+        "renfe/18014",
+        "renfe/18061",
+        "renfe/18063",
+        "renfe/18065",
+        "renfe/37186",
+        "renfe/37267",
+        "renfe/37437",
+        "renfe/37438",
+        "renfe/37631",
+        "renfe/37632"
+      ]
+    },
+    {
+      "fecha": "2027-01-06",
+      "tramo": "lo3",
+      "trenes": [
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/00621",
+        "renfe/00622",
+        "renfe/00631",
+        "renfe/00632",
+        "renfe/04056",
+        "renfe/04086",
+        "renfe/04087",
+        "renfe/04167",
+        "renfe/04176",
+        "renfe/04186",
+        "renfe/04187",
+        "renfe/04257",
+        "renfe/04267",
+        "renfe/04366",
+        "renfe/04687",
+        "renfe/04786",
+        "renfe/18010",
+        "renfe/18012",
+        "renfe/18014",
+        "renfe/18061",
+        "renfe/18063",
+        "renfe/18065",
+        "renfe/37186",
+        "renfe/37267",
+        "renfe/37437",
+        "renfe/37438",
+        "renfe/37631",
+        "renfe/37632"
+      ]
+    },
+    {
+      "fecha": "2027-01-07",
+      "tramo": "lo3",
+      "trenes": [
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/00621",
+        "renfe/00622",
+        "renfe/00631",
+        "renfe/00632",
+        "renfe/04056",
+        "renfe/04086",
+        "renfe/04087",
+        "renfe/04167",
+        "renfe/04176",
+        "renfe/04186",
+        "renfe/04187",
+        "renfe/04257",
+        "renfe/04267",
+        "renfe/04366",
+        "renfe/04687",
+        "renfe/04786",
+        "renfe/16018",
+        "renfe/16019",
+        "renfe/18010",
+        "renfe/18012",
+        "renfe/18014",
+        "renfe/18061",
+        "renfe/18063",
+        "renfe/18065",
+        "renfe/37186",
+        "renfe/37267",
+        "renfe/37437",
+        "renfe/37438",
+        "renfe/37631",
+        "renfe/37632"
+      ]
+    },
+    {
+      "fecha": "2027-01-08",
+      "tramo": "lo3",
+      "trenes": [
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/00621",
+        "renfe/00622",
+        "renfe/00631",
+        "renfe/00632",
+        "renfe/04056",
+        "renfe/04086",
+        "renfe/04087",
+        "renfe/04167",
+        "renfe/04176",
+        "renfe/04186",
+        "renfe/04187",
+        "renfe/04257",
+        "renfe/04267",
+        "renfe/04366",
+        "renfe/04687",
+        "renfe/04786",
+        "renfe/16018",
+        "renfe/16019",
+        "renfe/18009",
+        "renfe/18010",
+        "renfe/18012",
+        "renfe/18014",
+        "renfe/18061",
+        "renfe/18063",
+        "renfe/18065",
+        "renfe/37186",
+        "renfe/37267",
+        "renfe/37437",
+        "renfe/37438",
+        "renfe/37631",
+        "renfe/37632"
+      ]
+    },
+    {
+      "fecha": "2027-01-09",
+      "tramo": "lo3",
+      "trenes": [
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/00621",
+        "renfe/00622",
+        "renfe/00631",
+        "renfe/00632",
+        "renfe/04086",
+        "renfe/04087",
+        "renfe/04167",
+        "renfe/04176",
+        "renfe/04186",
+        "renfe/04187",
+        "renfe/04687",
+        "renfe/16018",
+        "renfe/16019",
+        "renfe/18010",
+        "renfe/18012",
+        "renfe/18014",
+        "renfe/18061",
+        "renfe/18063",
+        "renfe/37167",
+        "renfe/37186",
+        "renfe/37437",
+        "renfe/37438",
+        "renfe/37631",
+        "renfe/37632"
+      ]
+    },
+    {
+      "fecha": "2027-01-10",
+      "tramo": "lo3",
+      "trenes": [
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/00621",
+        "renfe/00622",
+        "renfe/00631",
+        "renfe/00632",
+        "renfe/04086",
+        "renfe/04087",
+        "renfe/04166",
+        "renfe/04167",
+        "renfe/04176",
+        "renfe/04257",
+        "renfe/04267",
+        "renfe/04366",
+        "renfe/04786",
+        "renfe/18008",
+        "renfe/18012",
+        "renfe/18014",
+        "renfe/18061",
+        "renfe/18063",
+        "renfe/18065",
+        "renfe/37086",
+        "renfe/37267",
+        "renfe/37437",
+        "renfe/37438",
+        "renfe/37631",
+        "renfe/37632"
+      ]
+    },
+    {
+      "fecha": "2027-01-11",
+      "tramo": "lo3",
+      "trenes": [
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/00621",
+        "renfe/00622",
+        "renfe/00631",
+        "renfe/00632",
+        "renfe/04056",
+        "renfe/04086",
+        "renfe/04087",
+        "renfe/04167",
+        "renfe/04176",
+        "renfe/04186",
+        "renfe/04187",
+        "renfe/04257",
+        "renfe/04267",
+        "renfe/04366",
+        "renfe/04687",
+        "renfe/04786",
+        "renfe/16018",
+        "renfe/16019",
+        "renfe/18010",
+        "renfe/18012",
+        "renfe/18014",
+        "renfe/18061",
+        "renfe/18063",
+        "renfe/18065",
+        "renfe/37186",
+        "renfe/37267",
+        "renfe/37437",
+        "renfe/37438",
+        "renfe/37631",
+        "renfe/37632"
+      ]
+    },
+    {
+      "fecha": "2027-01-12",
+      "tramo": "lo3",
+      "trenes": [
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/00621",
+        "renfe/00622",
+        "renfe/00631",
+        "renfe/00632",
+        "renfe/04056",
+        "renfe/04086",
+        "renfe/04087",
+        "renfe/04167",
+        "renfe/04176",
+        "renfe/04186",
+        "renfe/04187",
+        "renfe/04257",
+        "renfe/04267",
+        "renfe/04366",
+        "renfe/04687",
+        "renfe/04786",
+        "renfe/16018",
+        "renfe/16019",
+        "renfe/18010",
+        "renfe/18012",
+        "renfe/18014",
+        "renfe/18061",
+        "renfe/18063",
+        "renfe/18065",
+        "renfe/37186",
+        "renfe/37267",
+        "renfe/37437",
+        "renfe/37438",
+        "renfe/37631",
+        "renfe/37632"
+      ]
+    },
+    {
+      "fecha": "2027-01-13",
+      "tramo": "lo3",
+      "trenes": [
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/00621",
+        "renfe/00622",
+        "renfe/00631",
+        "renfe/00632",
+        "renfe/04056",
+        "renfe/04086",
+        "renfe/04087",
+        "renfe/04167",
+        "renfe/04176",
+        "renfe/04186",
+        "renfe/04187",
+        "renfe/04257",
+        "renfe/04267",
+        "renfe/04366",
+        "renfe/04687",
+        "renfe/04786",
+        "renfe/16018",
+        "renfe/16019",
+        "renfe/18010",
+        "renfe/18012",
+        "renfe/18014",
+        "renfe/18061",
+        "renfe/18063",
+        "renfe/18065",
+        "renfe/37186",
+        "renfe/37267",
+        "renfe/37437",
+        "renfe/37438",
+        "renfe/37631",
+        "renfe/37632"
+      ]
+    },
+    {
+      "fecha": "2027-01-14",
+      "tramo": "lo3",
+      "trenes": [
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/00621",
+        "renfe/00622",
+        "renfe/00631",
+        "renfe/00632",
+        "renfe/04056",
+        "renfe/04086",
+        "renfe/04087",
+        "renfe/04167",
+        "renfe/04176",
+        "renfe/04186",
+        "renfe/04187",
+        "renfe/04257",
+        "renfe/04267",
+        "renfe/04366",
+        "renfe/04687",
+        "renfe/04786",
+        "renfe/16018",
+        "renfe/16019",
+        "renfe/18010",
+        "renfe/18012",
+        "renfe/18014",
+        "renfe/18061",
+        "renfe/18063",
+        "renfe/18065",
+        "renfe/37186",
+        "renfe/37267",
+        "renfe/37437",
+        "renfe/37438",
+        "renfe/37631",
+        "renfe/37632"
+      ]
+    },
+    {
+      "fecha": "2027-01-15",
+      "tramo": "lo3",
+      "trenes": [
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/00621",
+        "renfe/00622",
+        "renfe/00631",
+        "renfe/00632",
+        "renfe/04056",
+        "renfe/04086",
+        "renfe/04087",
+        "renfe/04167",
+        "renfe/04176",
+        "renfe/04186",
+        "renfe/04187",
+        "renfe/04257",
+        "renfe/04267",
+        "renfe/04366",
+        "renfe/04687",
+        "renfe/04786",
+        "renfe/16018",
+        "renfe/16019",
+        "renfe/18009",
+        "renfe/18010",
+        "renfe/18012",
+        "renfe/18014",
+        "renfe/18061",
+        "renfe/18063",
+        "renfe/18065",
+        "renfe/37186",
+        "renfe/37267",
+        "renfe/37437",
+        "renfe/37438",
+        "renfe/37631",
+        "renfe/37632"
+      ]
+    },
+    {
+      "fecha": "2027-01-16",
+      "tramo": "lo3",
+      "trenes": [
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/00621",
+        "renfe/00622",
+        "renfe/00631",
+        "renfe/00632",
+        "renfe/04086",
+        "renfe/04087",
+        "renfe/04167",
+        "renfe/04176",
+        "renfe/04186",
+        "renfe/04187",
+        "renfe/04687",
+        "renfe/16018",
+        "renfe/16019",
+        "renfe/18010",
+        "renfe/18012",
+        "renfe/18014",
+        "renfe/18061",
+        "renfe/18063",
+        "renfe/37167",
+        "renfe/37186",
+        "renfe/37437",
+        "renfe/37438",
+        "renfe/37631",
+        "renfe/37632"
+      ]
+    },
+    {
+      "fecha": "2027-01-17",
+      "tramo": "lo3",
+      "trenes": [
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/00621",
+        "renfe/00622",
+        "renfe/00631",
+        "renfe/00632",
+        "renfe/04086",
+        "renfe/04087",
+        "renfe/04166",
+        "renfe/04167",
+        "renfe/04176",
+        "renfe/04257",
+        "renfe/04267",
+        "renfe/04366",
+        "renfe/04786",
+        "renfe/18008",
+        "renfe/18012",
+        "renfe/18014",
+        "renfe/18061",
+        "renfe/18063",
+        "renfe/18065",
+        "renfe/37086",
+        "renfe/37267",
+        "renfe/37437",
+        "renfe/37438",
+        "renfe/37631",
+        "renfe/37632"
+      ]
+    },
+    {
+      "fecha": "2027-01-18",
+      "tramo": "lo3",
+      "trenes": [
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/00621",
+        "renfe/00622",
+        "renfe/00631",
+        "renfe/00632",
+        "renfe/04056",
+        "renfe/04086",
+        "renfe/04087",
+        "renfe/04167",
+        "renfe/04176",
+        "renfe/04186",
+        "renfe/04187",
+        "renfe/04257",
+        "renfe/04267",
+        "renfe/04366",
+        "renfe/04687",
+        "renfe/04786",
+        "renfe/16018",
+        "renfe/16019",
+        "renfe/18010",
+        "renfe/18012",
+        "renfe/18014",
+        "renfe/18061",
+        "renfe/18063",
+        "renfe/18065",
+        "renfe/37186",
+        "renfe/37267",
+        "renfe/37437",
+        "renfe/37438",
+        "renfe/37631",
+        "renfe/37632"
+      ]
+    },
+    {
+      "fecha": "2027-01-19",
+      "tramo": "lo3",
+      "trenes": [
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/00621",
+        "renfe/00622",
+        "renfe/00631",
+        "renfe/00632",
+        "renfe/04056",
+        "renfe/04086",
+        "renfe/04087",
+        "renfe/04167",
+        "renfe/04176",
+        "renfe/04186",
+        "renfe/04187",
+        "renfe/04257",
+        "renfe/04267",
+        "renfe/04366",
+        "renfe/04687",
+        "renfe/04786",
+        "renfe/16018",
+        "renfe/16019",
+        "renfe/18010",
+        "renfe/18012",
+        "renfe/18014",
+        "renfe/18061",
+        "renfe/18063",
+        "renfe/18065",
+        "renfe/37186",
+        "renfe/37267",
+        "renfe/37437",
+        "renfe/37438",
+        "renfe/37631",
+        "renfe/37632"
+      ]
+    },
+    {
+      "fecha": "2027-01-20",
+      "tramo": "lo3",
+      "trenes": [
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/00621",
+        "renfe/00622",
+        "renfe/00631",
+        "renfe/00632",
+        "renfe/04056",
+        "renfe/04086",
+        "renfe/04087",
+        "renfe/04167",
+        "renfe/04176",
+        "renfe/04186",
+        "renfe/04187",
+        "renfe/04257",
+        "renfe/04267",
+        "renfe/04366",
+        "renfe/04687",
+        "renfe/04786",
+        "renfe/16018",
+        "renfe/16019",
+        "renfe/18010",
+        "renfe/18012",
+        "renfe/18014",
+        "renfe/18061",
+        "renfe/18063",
+        "renfe/18065",
+        "renfe/37186",
+        "renfe/37267",
+        "renfe/37437",
+        "renfe/37438",
+        "renfe/37631",
+        "renfe/37632"
+      ]
+    },
+    {
+      "fecha": "2027-01-21",
+      "tramo": "lo3",
+      "trenes": [
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/00621",
+        "renfe/00622",
+        "renfe/00631",
+        "renfe/00632",
+        "renfe/04056",
+        "renfe/04086",
+        "renfe/04087",
+        "renfe/04167",
+        "renfe/04176",
+        "renfe/04186",
+        "renfe/04187",
+        "renfe/04257",
+        "renfe/04267",
+        "renfe/04366",
+        "renfe/04687",
+        "renfe/04786",
+        "renfe/16018",
+        "renfe/16019",
+        "renfe/18010",
+        "renfe/18012",
+        "renfe/18014",
+        "renfe/18061",
+        "renfe/18063",
+        "renfe/18065",
+        "renfe/37186",
+        "renfe/37267",
+        "renfe/37437",
+        "renfe/37438",
+        "renfe/37631",
+        "renfe/37632"
+      ]
+    },
+    {
+      "fecha": "2027-01-22",
+      "tramo": "lo3",
+      "trenes": [
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/00621",
+        "renfe/00622",
+        "renfe/00631",
+        "renfe/00632",
+        "renfe/04056",
+        "renfe/04086",
+        "renfe/04087",
+        "renfe/04167",
+        "renfe/04176",
+        "renfe/04186",
+        "renfe/04187",
+        "renfe/04257",
+        "renfe/04267",
+        "renfe/04366",
+        "renfe/04687",
+        "renfe/04786",
+        "renfe/16018",
+        "renfe/16019",
+        "renfe/18009",
+        "renfe/18010",
+        "renfe/18012",
+        "renfe/18014",
+        "renfe/18061",
+        "renfe/18063",
+        "renfe/18065",
+        "renfe/37186",
+        "renfe/37267",
+        "renfe/37437",
+        "renfe/37438",
+        "renfe/37631",
+        "renfe/37632"
+      ]
+    },
+    {
+      "fecha": "2027-01-23",
+      "tramo": "lo3",
+      "trenes": [
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/00621",
+        "renfe/00622",
+        "renfe/00631",
+        "renfe/00632",
+        "renfe/04086",
+        "renfe/04087",
+        "renfe/04167",
+        "renfe/04176",
+        "renfe/04186",
+        "renfe/04187",
+        "renfe/04687",
+        "renfe/16018",
+        "renfe/16019",
+        "renfe/18010",
+        "renfe/18012",
+        "renfe/18014",
+        "renfe/18061",
+        "renfe/18063",
+        "renfe/37167",
+        "renfe/37186",
+        "renfe/37437",
+        "renfe/37438",
+        "renfe/37631",
+        "renfe/37632"
+      ]
+    },
+    {
+      "fecha": "2027-01-24",
+      "tramo": "lo3",
+      "trenes": [
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/00621",
+        "renfe/00622",
+        "renfe/00631",
+        "renfe/00632",
+        "renfe/04086",
+        "renfe/04087",
+        "renfe/04166",
+        "renfe/04167",
+        "renfe/04176",
+        "renfe/04257",
+        "renfe/04267",
+        "renfe/04366",
+        "renfe/04786",
+        "renfe/18008",
+        "renfe/18012",
+        "renfe/18014",
+        "renfe/18061",
+        "renfe/18063",
+        "renfe/18065",
+        "renfe/37086",
+        "renfe/37267",
+        "renfe/37437",
+        "renfe/37438",
+        "renfe/37631",
+        "renfe/37632"
+      ]
+    },
+    {
+      "fecha": "2026-12-19",
+      "tramo": "mi1",
+      "trenes": [
+        "renfe/00280",
+        "renfe/00283",
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04186",
+        "renfe/04187"
+      ]
+    },
+    {
+      "fecha": "2026-12-20",
+      "tramo": "mi1",
+      "trenes": [
+        "renfe/00280",
+        "renfe/00283",
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04267",
+        "renfe/04366"
+      ]
+    },
+    {
+      "fecha": "2026-12-21",
+      "tramo": "mi1",
+      "trenes": [
+        "renfe/00280",
+        "renfe/00283",
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04186",
+        "renfe/04187",
+        "renfe/04267",
+        "renfe/04366"
+      ]
+    },
+    {
+      "fecha": "2026-12-22",
+      "tramo": "mi1",
+      "trenes": [
+        "renfe/00280",
+        "renfe/00283",
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04186",
+        "renfe/04187",
+        "renfe/04267",
+        "renfe/04366"
+      ]
+    },
+    {
+      "fecha": "2026-12-23",
+      "tramo": "mi1",
+      "trenes": [
+        "renfe/00280",
+        "renfe/00283",
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04186",
+        "renfe/04187",
+        "renfe/04267",
+        "renfe/04366"
+      ]
+    },
+    {
+      "fecha": "2026-12-24",
+      "tramo": "mi1",
+      "trenes": [
+        "renfe/00280",
+        "renfe/00283",
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04186",
+        "renfe/04187",
+        "renfe/04366",
+        "renfe/04367"
+      ]
+    },
+    {
+      "fecha": "2026-12-25",
+      "tramo": "mi1",
+      "trenes": [
+        "renfe/00280",
+        "renfe/00283",
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04186",
+        "renfe/04187",
+        "renfe/04267",
+        "renfe/04366"
+      ]
+    },
+    {
+      "fecha": "2026-12-26",
+      "tramo": "mi1",
+      "trenes": [
+        "renfe/00280",
+        "renfe/00283",
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04186",
+        "renfe/04187"
+      ]
+    },
+    {
+      "fecha": "2026-12-27",
+      "tramo": "mi1",
+      "trenes": [
+        "renfe/00280",
+        "renfe/00283",
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04267",
+        "renfe/04366"
+      ]
+    },
+    {
+      "fecha": "2026-12-28",
+      "tramo": "mi1",
+      "trenes": [
+        "renfe/00280",
+        "renfe/00283",
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04186",
+        "renfe/04187",
+        "renfe/04267",
+        "renfe/04366"
+      ]
+    },
+    {
+      "fecha": "2026-12-29",
+      "tramo": "mi1",
+      "trenes": [
+        "renfe/00280",
+        "renfe/00283",
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04186",
+        "renfe/04187",
+        "renfe/04267",
+        "renfe/04366"
+      ]
+    },
+    {
+      "fecha": "2026-12-30",
+      "tramo": "mi1",
+      "trenes": [
+        "renfe/00280",
+        "renfe/00283",
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04186",
+        "renfe/04187",
+        "renfe/04267",
+        "renfe/04366"
+      ]
+    },
+    {
+      "fecha": "2026-12-31",
+      "tramo": "mi1",
+      "trenes": [
+        "renfe/00280",
+        "renfe/00283",
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04186",
+        "renfe/04187",
+        "renfe/04366",
+        "renfe/04367"
+      ]
+    },
+    {
+      "fecha": "2027-01-01",
+      "tramo": "mi1",
+      "trenes": [
+        "renfe/00280",
+        "renfe/00283",
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04186",
+        "renfe/04187",
+        "renfe/04267",
+        "renfe/04366"
+      ]
+    },
+    {
+      "fecha": "2027-01-02",
+      "tramo": "mi1",
+      "trenes": [
+        "renfe/00280",
+        "renfe/00283",
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04186",
+        "renfe/04187"
+      ]
+    },
+    {
+      "fecha": "2027-01-03",
+      "tramo": "mi1",
+      "trenes": [
+        "renfe/00280",
+        "renfe/00283",
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04267",
+        "renfe/04366"
+      ]
+    },
+    {
+      "fecha": "2027-01-04",
+      "tramo": "mi1",
+      "trenes": [
+        "renfe/00280",
+        "renfe/00283",
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04186",
+        "renfe/04187",
+        "renfe/04267",
+        "renfe/04366"
+      ]
+    },
+    {
+      "fecha": "2027-01-05",
+      "tramo": "mi1",
+      "trenes": [
+        "renfe/00280",
+        "renfe/00283",
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04186",
+        "renfe/04187",
+        "renfe/04267",
+        "renfe/04366"
+      ]
+    },
+    {
+      "fecha": "2027-01-06",
+      "tramo": "mi1",
+      "trenes": [
+        "renfe/00280",
+        "renfe/00283",
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04186",
+        "renfe/04187",
+        "renfe/04267",
+        "renfe/04366"
+      ]
+    },
+    {
+      "fecha": "2027-01-07",
+      "tramo": "mi1",
+      "trenes": [
+        "renfe/00280",
+        "renfe/00283",
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04186",
+        "renfe/04187",
+        "renfe/04267",
+        "renfe/04366"
+      ]
+    },
+    {
+      "fecha": "2027-01-08",
+      "tramo": "mi1",
+      "trenes": [
+        "renfe/00280",
+        "renfe/00283",
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04186",
+        "renfe/04187",
+        "renfe/04267",
+        "renfe/04366"
+      ]
+    },
+    {
+      "fecha": "2027-01-09",
+      "tramo": "mi1",
+      "trenes": [
+        "renfe/00280",
+        "renfe/00283",
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04186",
+        "renfe/04187"
+      ]
+    },
+    {
+      "fecha": "2027-01-10",
+      "tramo": "mi1",
+      "trenes": [
+        "renfe/00280",
+        "renfe/00283",
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04267",
+        "renfe/04366"
+      ]
+    },
+    {
+      "fecha": "2027-01-11",
+      "tramo": "mi1",
+      "trenes": [
+        "renfe/00280",
+        "renfe/00283",
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04186",
+        "renfe/04187",
+        "renfe/04267",
+        "renfe/04366"
+      ]
+    },
+    {
+      "fecha": "2027-01-12",
+      "tramo": "mi1",
+      "trenes": [
+        "renfe/00280",
+        "renfe/00283",
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04186",
+        "renfe/04187",
+        "renfe/04267",
+        "renfe/04366"
+      ]
+    },
+    {
+      "fecha": "2027-01-13",
+      "tramo": "mi1",
+      "trenes": [
+        "renfe/00280",
+        "renfe/00283",
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04186",
+        "renfe/04187",
+        "renfe/04267",
+        "renfe/04366"
+      ]
+    },
+    {
+      "fecha": "2027-01-14",
+      "tramo": "mi1",
+      "trenes": [
+        "renfe/00280",
+        "renfe/00283",
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04186",
+        "renfe/04187",
+        "renfe/04267",
+        "renfe/04366"
+      ]
+    },
+    {
+      "fecha": "2027-01-15",
+      "tramo": "mi1",
+      "trenes": [
+        "renfe/00280",
+        "renfe/00283",
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04186",
+        "renfe/04187",
+        "renfe/04267",
+        "renfe/04366"
+      ]
+    },
+    {
+      "fecha": "2027-01-16",
+      "tramo": "mi1",
+      "trenes": [
+        "renfe/00280",
+        "renfe/00283",
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04186",
+        "renfe/04187"
+      ]
+    },
+    {
+      "fecha": "2027-01-17",
+      "tramo": "mi1",
+      "trenes": [
+        "renfe/00280",
+        "renfe/00283",
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04267",
+        "renfe/04366"
+      ]
+    },
+    {
+      "fecha": "2027-01-18",
+      "tramo": "mi1",
+      "trenes": [
+        "renfe/00280",
+        "renfe/00283",
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04186",
+        "renfe/04187",
+        "renfe/04267",
+        "renfe/04366"
+      ]
+    },
+    {
+      "fecha": "2027-01-19",
+      "tramo": "mi1",
+      "trenes": [
+        "renfe/00280",
+        "renfe/00283",
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04186",
+        "renfe/04187",
+        "renfe/04267",
+        "renfe/04366"
+      ]
+    },
+    {
+      "fecha": "2027-01-20",
+      "tramo": "mi1",
+      "trenes": [
+        "renfe/00280",
+        "renfe/00283",
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04186",
+        "renfe/04187",
+        "renfe/04267",
+        "renfe/04366"
+      ]
+    },
+    {
+      "fecha": "2027-01-21",
+      "tramo": "mi1",
+      "trenes": [
+        "renfe/00280",
+        "renfe/00283",
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04186",
+        "renfe/04187",
+        "renfe/04267",
+        "renfe/04366"
+      ]
+    },
+    {
+      "fecha": "2027-01-22",
+      "tramo": "mi1",
+      "trenes": [
+        "renfe/00280",
+        "renfe/00283",
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04186",
+        "renfe/04187",
+        "renfe/04267",
+        "renfe/04366"
+      ]
+    },
+    {
+      "fecha": "2027-01-23",
+      "tramo": "mi1",
+      "trenes": [
+        "renfe/00280",
+        "renfe/00283",
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04186",
+        "renfe/04187"
+      ]
+    },
+    {
+      "fecha": "2027-01-24",
+      "tramo": "mi1",
+      "trenes": [
+        "renfe/00280",
+        "renfe/00283",
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04267",
+        "renfe/04366"
+      ]
+    },
+    {
+      "fecha": "2026-12-19",
+      "tramo": "mi2",
+      "trenes": [
+        "renfe/00280",
+        "renfe/00283",
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04186",
+        "renfe/04187"
+      ]
+    },
+    {
+      "fecha": "2026-12-20",
+      "tramo": "mi2",
+      "trenes": [
+        "renfe/00280",
+        "renfe/00283",
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04267",
+        "renfe/04366"
+      ]
+    },
+    {
+      "fecha": "2026-12-21",
+      "tramo": "mi2",
+      "trenes": [
+        "renfe/00280",
+        "renfe/00283",
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04186",
+        "renfe/04187",
+        "renfe/04267",
+        "renfe/04366"
+      ]
+    },
+    {
+      "fecha": "2026-12-22",
+      "tramo": "mi2",
+      "trenes": [
+        "renfe/00280",
+        "renfe/00283",
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04186",
+        "renfe/04187",
+        "renfe/04267",
+        "renfe/04366"
+      ]
+    },
+    {
+      "fecha": "2026-12-23",
+      "tramo": "mi2",
+      "trenes": [
+        "renfe/00280",
+        "renfe/00283",
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04186",
+        "renfe/04187",
+        "renfe/04267",
+        "renfe/04366"
+      ]
+    },
+    {
+      "fecha": "2026-12-24",
+      "tramo": "mi2",
+      "trenes": [
+        "renfe/00280",
+        "renfe/00283",
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04186",
+        "renfe/04187",
+        "renfe/04366",
+        "renfe/04367"
+      ]
+    },
+    {
+      "fecha": "2026-12-25",
+      "tramo": "mi2",
+      "trenes": [
+        "renfe/00280",
+        "renfe/00283",
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04186",
+        "renfe/04187",
+        "renfe/04267",
+        "renfe/04366"
+      ]
+    },
+    {
+      "fecha": "2026-12-26",
+      "tramo": "mi2",
+      "trenes": [
+        "renfe/00280",
+        "renfe/00283",
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04186",
+        "renfe/04187"
+      ]
+    },
+    {
+      "fecha": "2026-12-27",
+      "tramo": "mi2",
+      "trenes": [
+        "renfe/00280",
+        "renfe/00283",
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04267",
+        "renfe/04366"
+      ]
+    },
+    {
+      "fecha": "2026-12-28",
+      "tramo": "mi2",
+      "trenes": [
+        "renfe/00280",
+        "renfe/00283",
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04186",
+        "renfe/04187",
+        "renfe/04267",
+        "renfe/04366"
+      ]
+    },
+    {
+      "fecha": "2026-12-29",
+      "tramo": "mi2",
+      "trenes": [
+        "renfe/00280",
+        "renfe/00283",
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04186",
+        "renfe/04187",
+        "renfe/04267",
+        "renfe/04366"
+      ]
+    },
+    {
+      "fecha": "2026-12-30",
+      "tramo": "mi2",
+      "trenes": [
+        "renfe/00280",
+        "renfe/00283",
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04186",
+        "renfe/04187",
+        "renfe/04267",
+        "renfe/04366"
+      ]
+    },
+    {
+      "fecha": "2026-12-31",
+      "tramo": "mi2",
+      "trenes": [
+        "renfe/00280",
+        "renfe/00283",
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04186",
+        "renfe/04187",
+        "renfe/04366",
+        "renfe/04367"
+      ]
+    },
+    {
+      "fecha": "2027-01-01",
+      "tramo": "mi2",
+      "trenes": [
+        "renfe/00280",
+        "renfe/00283",
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04186",
+        "renfe/04187",
+        "renfe/04267",
+        "renfe/04366"
+      ]
+    },
+    {
+      "fecha": "2027-01-02",
+      "tramo": "mi2",
+      "trenes": [
+        "renfe/00280",
+        "renfe/00283",
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04186",
+        "renfe/04187"
+      ]
+    },
+    {
+      "fecha": "2027-01-03",
+      "tramo": "mi2",
+      "trenes": [
+        "renfe/00280",
+        "renfe/00283",
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04267",
+        "renfe/04366"
+      ]
+    },
+    {
+      "fecha": "2027-01-04",
+      "tramo": "mi2",
+      "trenes": [
+        "renfe/00280",
+        "renfe/00283",
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04186",
+        "renfe/04187",
+        "renfe/04267",
+        "renfe/04366"
+      ]
+    },
+    {
+      "fecha": "2027-01-05",
+      "tramo": "mi2",
+      "trenes": [
+        "renfe/00280",
+        "renfe/00283",
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04186",
+        "renfe/04187",
+        "renfe/04267",
+        "renfe/04366"
+      ]
+    },
+    {
+      "fecha": "2027-01-06",
+      "tramo": "mi2",
+      "trenes": [
+        "renfe/00280",
+        "renfe/00283",
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04186",
+        "renfe/04187",
+        "renfe/04267",
+        "renfe/04366"
+      ]
+    },
+    {
+      "fecha": "2027-01-07",
+      "tramo": "mi2",
+      "trenes": [
+        "renfe/00280",
+        "renfe/00283",
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04186",
+        "renfe/04187",
+        "renfe/04267",
+        "renfe/04366"
+      ]
+    },
+    {
+      "fecha": "2027-01-08",
+      "tramo": "mi2",
+      "trenes": [
+        "renfe/00280",
+        "renfe/00283",
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04186",
+        "renfe/04187",
+        "renfe/04267",
+        "renfe/04366"
+      ]
+    },
+    {
+      "fecha": "2027-01-09",
+      "tramo": "mi2",
+      "trenes": [
+        "renfe/00280",
+        "renfe/00283",
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04186",
+        "renfe/04187"
+      ]
+    },
+    {
+      "fecha": "2027-01-10",
+      "tramo": "mi2",
+      "trenes": [
+        "renfe/00280",
+        "renfe/00283",
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04267",
+        "renfe/04366"
+      ]
+    },
+    {
+      "fecha": "2027-01-11",
+      "tramo": "mi2",
+      "trenes": [
+        "renfe/00280",
+        "renfe/00283",
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04186",
+        "renfe/04187",
+        "renfe/04267",
+        "renfe/04366"
+      ]
+    },
+    {
+      "fecha": "2027-01-12",
+      "tramo": "mi2",
+      "trenes": [
+        "renfe/00280",
+        "renfe/00283",
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04186",
+        "renfe/04187",
+        "renfe/04267",
+        "renfe/04366"
+      ]
+    },
+    {
+      "fecha": "2027-01-13",
+      "tramo": "mi2",
+      "trenes": [
+        "renfe/00280",
+        "renfe/00283",
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04186",
+        "renfe/04187",
+        "renfe/04267",
+        "renfe/04366"
+      ]
+    },
+    {
+      "fecha": "2027-01-14",
+      "tramo": "mi2",
+      "trenes": [
+        "renfe/00280",
+        "renfe/00283",
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04186",
+        "renfe/04187",
+        "renfe/04267",
+        "renfe/04366"
+      ]
+    },
+    {
+      "fecha": "2027-01-15",
+      "tramo": "mi2",
+      "trenes": [
+        "renfe/00280",
+        "renfe/00283",
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04186",
+        "renfe/04187",
+        "renfe/04267",
+        "renfe/04366"
+      ]
+    },
+    {
+      "fecha": "2027-01-16",
+      "tramo": "mi2",
+      "trenes": [
+        "renfe/00280",
+        "renfe/00283",
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04186",
+        "renfe/04187"
+      ]
+    },
+    {
+      "fecha": "2027-01-17",
+      "tramo": "mi2",
+      "trenes": [
+        "renfe/00280",
+        "renfe/00283",
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04267",
+        "renfe/04366"
+      ]
+    },
+    {
+      "fecha": "2027-01-18",
+      "tramo": "mi2",
+      "trenes": [
+        "renfe/00280",
+        "renfe/00283",
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04186",
+        "renfe/04187",
+        "renfe/04267",
+        "renfe/04366"
+      ]
+    },
+    {
+      "fecha": "2027-01-19",
+      "tramo": "mi2",
+      "trenes": [
+        "renfe/00280",
+        "renfe/00283",
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04186",
+        "renfe/04187",
+        "renfe/04267",
+        "renfe/04366"
+      ]
+    },
+    {
+      "fecha": "2027-01-20",
+      "tramo": "mi2",
+      "trenes": [
+        "renfe/00280",
+        "renfe/00283",
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04186",
+        "renfe/04187",
+        "renfe/04267",
+        "renfe/04366"
+      ]
+    },
+    {
+      "fecha": "2027-01-21",
+      "tramo": "mi2",
+      "trenes": [
+        "renfe/00280",
+        "renfe/00283",
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04186",
+        "renfe/04187",
+        "renfe/04267",
+        "renfe/04366"
+      ]
+    },
+    {
+      "fecha": "2027-01-22",
+      "tramo": "mi2",
+      "trenes": [
+        "renfe/00280",
+        "renfe/00283",
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04186",
+        "renfe/04187",
+        "renfe/04267",
+        "renfe/04366"
+      ]
+    },
+    {
+      "fecha": "2027-01-23",
+      "tramo": "mi2",
+      "trenes": [
+        "renfe/00280",
+        "renfe/00283",
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04186",
+        "renfe/04187"
+      ]
+    },
+    {
+      "fecha": "2027-01-24",
+      "tramo": "mi2",
+      "trenes": [
+        "renfe/00280",
+        "renfe/00283",
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04267",
+        "renfe/04366"
+      ]
+    },
+    {
+      "fecha": "2026-12-19",
+      "tramo": "mi3",
+      "trenes": [
+        "renfe/00280",
+        "renfe/00283",
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04186",
+        "renfe/04187"
+      ]
+    },
+    {
+      "fecha": "2026-12-20",
+      "tramo": "mi3",
+      "trenes": [
+        "renfe/00280",
+        "renfe/00283",
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04267",
+        "renfe/04366"
+      ]
+    },
+    {
+      "fecha": "2026-12-21",
+      "tramo": "mi3",
+      "trenes": [
+        "renfe/00280",
+        "renfe/00283",
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04186",
+        "renfe/04187",
+        "renfe/04267",
+        "renfe/04366"
+      ]
+    },
+    {
+      "fecha": "2026-12-22",
+      "tramo": "mi3",
+      "trenes": [
+        "renfe/00280",
+        "renfe/00283",
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04186",
+        "renfe/04187",
+        "renfe/04267",
+        "renfe/04366"
+      ]
+    },
+    {
+      "fecha": "2026-12-23",
+      "tramo": "mi3",
+      "trenes": [
+        "renfe/00280",
+        "renfe/00283",
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04186",
+        "renfe/04187",
+        "renfe/04267",
+        "renfe/04366"
+      ]
+    },
+    {
+      "fecha": "2026-12-24",
+      "tramo": "mi3",
+      "trenes": [
+        "renfe/00280",
+        "renfe/00283",
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04186",
+        "renfe/04187",
+        "renfe/04366",
+        "renfe/04367"
+      ]
+    },
+    {
+      "fecha": "2026-12-25",
+      "tramo": "mi3",
+      "trenes": [
+        "renfe/00280",
+        "renfe/00283",
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04186",
+        "renfe/04187",
+        "renfe/04267",
+        "renfe/04366"
+      ]
+    },
+    {
+      "fecha": "2026-12-26",
+      "tramo": "mi3",
+      "trenes": [
+        "renfe/00280",
+        "renfe/00283",
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04186",
+        "renfe/04187"
+      ]
+    },
+    {
+      "fecha": "2026-12-27",
+      "tramo": "mi3",
+      "trenes": [
+        "renfe/00280",
+        "renfe/00283",
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04267",
+        "renfe/04366"
+      ]
+    },
+    {
+      "fecha": "2026-12-28",
+      "tramo": "mi3",
+      "trenes": [
+        "renfe/00280",
+        "renfe/00283",
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04186",
+        "renfe/04187",
+        "renfe/04267",
+        "renfe/04366"
+      ]
+    },
+    {
+      "fecha": "2026-12-29",
+      "tramo": "mi3",
+      "trenes": [
+        "renfe/00280",
+        "renfe/00283",
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04186",
+        "renfe/04187",
+        "renfe/04267",
+        "renfe/04366"
+      ]
+    },
+    {
+      "fecha": "2026-12-30",
+      "tramo": "mi3",
+      "trenes": [
+        "renfe/00280",
+        "renfe/00283",
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04186",
+        "renfe/04187",
+        "renfe/04267",
+        "renfe/04366"
+      ]
+    },
+    {
+      "fecha": "2026-12-31",
+      "tramo": "mi3",
+      "trenes": [
+        "renfe/00280",
+        "renfe/00283",
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04186",
+        "renfe/04187",
+        "renfe/04366",
+        "renfe/04367"
+      ]
+    },
+    {
+      "fecha": "2027-01-01",
+      "tramo": "mi3",
+      "trenes": [
+        "renfe/00280",
+        "renfe/00283",
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04186",
+        "renfe/04187",
+        "renfe/04267",
+        "renfe/04366"
+      ]
+    },
+    {
+      "fecha": "2027-01-02",
+      "tramo": "mi3",
+      "trenes": [
+        "renfe/00280",
+        "renfe/00283",
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04186",
+        "renfe/04187"
+      ]
+    },
+    {
+      "fecha": "2027-01-03",
+      "tramo": "mi3",
+      "trenes": [
+        "renfe/00280",
+        "renfe/00283",
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04267",
+        "renfe/04366"
+      ]
+    },
+    {
+      "fecha": "2027-01-04",
+      "tramo": "mi3",
+      "trenes": [
+        "renfe/00280",
+        "renfe/00283",
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04186",
+        "renfe/04187",
+        "renfe/04267",
+        "renfe/04366"
+      ]
+    },
+    {
+      "fecha": "2027-01-05",
+      "tramo": "mi3",
+      "trenes": [
+        "renfe/00280",
+        "renfe/00283",
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04186",
+        "renfe/04187",
+        "renfe/04267",
+        "renfe/04366"
+      ]
+    },
+    {
+      "fecha": "2027-01-06",
+      "tramo": "mi3",
+      "trenes": [
+        "renfe/00280",
+        "renfe/00283",
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04186",
+        "renfe/04187",
+        "renfe/04267",
+        "renfe/04366"
+      ]
+    },
+    {
+      "fecha": "2027-01-07",
+      "tramo": "mi3",
+      "trenes": [
+        "renfe/00280",
+        "renfe/00283",
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04186",
+        "renfe/04187",
+        "renfe/04267",
+        "renfe/04366"
+      ]
+    },
+    {
+      "fecha": "2027-01-08",
+      "tramo": "mi3",
+      "trenes": [
+        "renfe/00280",
+        "renfe/00283",
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04186",
+        "renfe/04187",
+        "renfe/04267",
+        "renfe/04366"
+      ]
+    },
+    {
+      "fecha": "2027-01-09",
+      "tramo": "mi3",
+      "trenes": [
+        "renfe/00280",
+        "renfe/00283",
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04186",
+        "renfe/04187"
+      ]
+    },
+    {
+      "fecha": "2027-01-10",
+      "tramo": "mi3",
+      "trenes": [
+        "renfe/00280",
+        "renfe/00283",
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04267",
+        "renfe/04366"
+      ]
+    },
+    {
+      "fecha": "2027-01-11",
+      "tramo": "mi3",
+      "trenes": [
+        "renfe/00280",
+        "renfe/00283",
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04186",
+        "renfe/04187",
+        "renfe/04267",
+        "renfe/04366"
+      ]
+    },
+    {
+      "fecha": "2027-01-12",
+      "tramo": "mi3",
+      "trenes": [
+        "renfe/00280",
+        "renfe/00283",
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04186",
+        "renfe/04187",
+        "renfe/04267",
+        "renfe/04366"
+      ]
+    },
+    {
+      "fecha": "2027-01-13",
+      "tramo": "mi3",
+      "trenes": [
+        "renfe/00280",
+        "renfe/00283",
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04186",
+        "renfe/04187",
+        "renfe/04267",
+        "renfe/04366"
+      ]
+    },
+    {
+      "fecha": "2027-01-14",
+      "tramo": "mi3",
+      "trenes": [
+        "renfe/00280",
+        "renfe/00283",
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04186",
+        "renfe/04187",
+        "renfe/04267",
+        "renfe/04366"
+      ]
+    },
+    {
+      "fecha": "2027-01-15",
+      "tramo": "mi3",
+      "trenes": [
+        "renfe/00280",
+        "renfe/00283",
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04186",
+        "renfe/04187",
+        "renfe/04267",
+        "renfe/04366"
+      ]
+    },
+    {
+      "fecha": "2027-01-16",
+      "tramo": "mi3",
+      "trenes": [
+        "renfe/00280",
+        "renfe/00283",
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04186",
+        "renfe/04187"
+      ]
+    },
+    {
+      "fecha": "2027-01-17",
+      "tramo": "mi3",
+      "trenes": [
+        "renfe/00280",
+        "renfe/00283",
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04267",
+        "renfe/04366"
+      ]
+    },
+    {
+      "fecha": "2027-01-18",
+      "tramo": "mi3",
+      "trenes": [
+        "renfe/00280",
+        "renfe/00283",
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04186",
+        "renfe/04187",
+        "renfe/04267",
+        "renfe/04366"
+      ]
+    },
+    {
+      "fecha": "2027-01-19",
+      "tramo": "mi3",
+      "trenes": [
+        "renfe/00280",
+        "renfe/00283",
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04186",
+        "renfe/04187",
+        "renfe/04267",
+        "renfe/04366"
+      ]
+    },
+    {
+      "fecha": "2027-01-20",
+      "tramo": "mi3",
+      "trenes": [
+        "renfe/00280",
+        "renfe/00283",
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04186",
+        "renfe/04187",
+        "renfe/04267",
+        "renfe/04366"
+      ]
+    },
+    {
+      "fecha": "2027-01-21",
+      "tramo": "mi3",
+      "trenes": [
+        "renfe/00280",
+        "renfe/00283",
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04186",
+        "renfe/04187",
+        "renfe/04267",
+        "renfe/04366"
+      ]
+    },
+    {
+      "fecha": "2027-01-22",
+      "tramo": "mi3",
+      "trenes": [
+        "renfe/00280",
+        "renfe/00283",
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04186",
+        "renfe/04187",
+        "renfe/04267",
+        "renfe/04366"
+      ]
+    },
+    {
+      "fecha": "2027-01-23",
+      "tramo": "mi3",
+      "trenes": [
+        "renfe/00280",
+        "renfe/00283",
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04186",
+        "renfe/04187"
+      ]
+    },
+    {
+      "fecha": "2027-01-24",
+      "tramo": "mi3",
+      "trenes": [
+        "renfe/00280",
+        "renfe/00283",
+        "renfe/00437",
+        "renfe/00438",
+        "renfe/04267",
+        "renfe/04366"
+      ]
+    }
+  ],
+  "rutas": [
+    {
+      "from": "logrono",
+      "to": "bilbao-abando",
+      "km": 172.9,
+      "tramos": [
+        "lo1",
+        "lo2",
+        "lo3",
+        "mi1",
+        "mi2",
+        "mi3"
+      ]
+    },
+    {
+      "from": "bilbao-abando",
+      "to": "logrono",
+      "km": 172.9,
+      "tramos": [
+        "mi3",
+        "mi2",
+        "mi1",
+        "lo3",
+        "lo2",
+        "lo1"
+      ]
+    },
+    {
+      "from": "haro",
+      "to": "miranda-de-ebro",
+      "km": 19.5,
+      "tramos": [
+        "lo2",
+        "lo3"
+      ]
+    },
+    {
+      "from": "miranda-de-ebro",
+      "to": "haro",
+      "km": 19.5,
+      "tramos": [
+        "lo3",
+        "lo2"
+      ]
+    },
+    {
+      "from": "miranda-de-ebro",
+      "to": "bilbao-abando",
+      "km": 104,
+      "tramos": [
+        "mi1",
+        "mi2",
+        "mi3"
+      ]
+    },
+    {
+      "from": "bilbao-abando",
+      "to": "miranda-de-ebro",
+      "km": 104,
+      "tramos": [
+        "mi3",
+        "mi2",
+        "mi1"
+      ]
+    }
+  ]
+}

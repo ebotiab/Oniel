@@ -1,0 +1,32 @@
+{
+  "commit": "ab8e198169c6bec7bee71f375950b3d5bc6de068",
+  "prueba": "En el visor publicado se tomaron tres muestras seguidas tras abrir el esquema de la 700 entre Miranda de Ebro y Bilbao-Abando. Se cotejan también las coordenadas del túnel de El Cortijo y el acceso compartido desde Haro. En cada una se comprobaron al menos 950 píxeles de la tinta oscura de la vía, distribuidos en al menos 12 franjas horizontales y 5 verticales del lienzo. Los tiempos incluyen la carga del mapa base y la captura de la pantalla en la máquina de prueba.",
+  "equipos": [
+    {
+      "vista": "movil",
+      "ruta": "/linea/miranda-bilbao",
+      "comprobado": "2026-12-20T17:53:43.708Z",
+      "ancho": 413,
+      "alto": 839,
+      "muestras_ms": [
+        28072,
+        28863,
+        29872
+      ],
+      "errores": 0
+    },
+    {
+      "vista": "escritorio",
+      "ruta": "/linea/miranda-bilbao",
+      "comprobado": "2026-12-20T17:54:11.201Z",
+      "ancho": 1440,
+      "alto": 900,
+      "muestras_ms": [
+        24058,
+        25591,
+        26878
+      ],
+      "errores": 0
+    }
+  ]
+}

@@ -1,8 +1,8 @@
 # Tiempo de las entregas y alcance de la previsión
 
-## Corte del 20 de diciembre de 2026 a las 18:08 en Madrid
+## Corte del 20 de diciembre de 2026 a las 18:56 en Madrid
 
-Para el trabajo identificado, si se pueden agrupar las entregas previstas, la estimación provisional es **de 12 a 36 horas naturales**, aproximadamente del **21 al 22 de diciembre** si se mantiene la actividad seguida y se dispone de las fuentes. La confianza es baja. No hay fecha de cierre nacional. Faltan, entre otros datos, horarios reutilizables para Ouigo desde el 13/12. También siguen abiertos el contraste de los servicios de Euskotren, los accesos paralelos, los horarios de frontera y la conciliación de la red métrica.
+Para el trabajo identificado, si se pueden agrupar las entregas previstas, la estimación provisional es **de 11 a 34 horas naturales**, aproximadamente del **21 al 22 de diciembre** si se mantiene la actividad seguida y se dispone de las fuentes. La confianza es baja. No hay fecha de cierre nacional. Faltan, entre otros datos, horarios reutilizables para Ouigo desde el 13/12. También siguen abiertos el contraste de los servicios de Euskotren, los accesos paralelos, los horarios de frontera y la conciliación de la red métrica.
 
 ### Muestra
 
@@ -12,7 +12,7 @@ Para el trabajo identificado, si se pueden agrupar las entregas previstas, la es
 
 ### Hipótesis de trabajo
 
-Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se cruzan los [ejes sin correspondencia](revision-115/ejes.tsv) y las [familias de recorridos](preparacion-96/familias.tsv). Se comprueba que cada eje pendiente aparezca una sola vez. La suma incluye el proceso de revisión, asignación, preparación, pruebas, CI, despliegue y verificación. Es un intervalo de planificación. No es un intervalo estadístico ni una fecha de cierre garantizada.
+Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se cruzan los [ejes sin correspondencia](revision-116/ejes.tsv) y las [familias de recorridos](preparacion-97/familias.tsv). Se comprueba que cada eje pendiente aparezca una sola vez. La suma incluye el proceso de revisión, asignación, preparación, pruebas, CI, despliegue y verificación. Es un intervalo de planificación. No es un intervalo estadístico ni una fecha de cierre garantizada.
 
 | Trabajo pendiente | Unidades | Minutos por unidad | Base de cálculo |
 |---|---:|---:|---|
@@ -20,12 +20,12 @@ Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se 
 | Corredores con 4 a 20 tramos | 1 | 55–135 | Intervalo con repetición de CI de #389 y preparación completa de #395 |
 | Más de 20 tramos, otros gestores, fronteras, cambios de ancho o geometría pendiente | 0 | 100–270 | Desde #343 hasta dos trabajos con el tiempo total de #395 |
 | Prolongaciones de corredores con parte ya cargada | 0 | 100–270 | Comprobación de enlaces, estaciones y patrones en tramos extensos |
-| Revisiones de lo publicado, por zonas | 7 | 42–132 | Mediana de los 111 últimos intervalos de datos y tiempo de #366 sin solapar |
+| Revisiones de lo publicado, por zonas | 6 | 42–132 | Mediana de los 112 últimos intervalos de datos y tiempo de #366 sin solapar |
 | Calendarios, desvíos y reaperturas | 2 | 42–132 | #348 y #396 |
 | Contraste y carga autonómica adicional | 1 | 100–270 | #375 |
 | Auditoría final y repetición del contraste | 1 | 73–132 | Prueba del conjunto y comprobación de producción |
 
-En total son 732–2.130 minutos. El cálculo anterior descontaba únicamente las pruebas y la espera hasta el despliegue. Ahora se cuentan trabajos completos por familia y se mide la cadencia con preparación simultánea. No se vuelve a descontar el tiempo de CI, las pruebas o el ahorro del exportador. La parte baja exige una preparación adelantada y que los recorridos afines puedan compartir controles. Para los casos complejos sin muestra nueva se mantiene un mínimo de 100 minutos. En el extremo alto se reservan dos ciclos completos y puede ser necesario dividir algún grupo. Si aparecen servicios, discrepancias o accesos nuevos se recalculará su efecto.
+En total son 690–1.998 minutos. El cálculo anterior descontaba únicamente las pruebas y la espera hasta el despliegue. Ahora se cuentan trabajos completos por familia y se mide la cadencia con preparación simultánea. No se vuelve a descontar el tiempo de CI, las pruebas o el ahorro del exportador. La parte baja exige una preparación adelantada y que los recorridos afines puedan compartir controles. Para los casos complejos sin muestra nueva se mantiene un mínimo de 100 minutos. En el extremo alto se reservan dos ciclos completos y puede ser necesario dividir algún grupo. Si aparecen servicios, discrepancias o accesos nuevos se recalculará su efecto.
 
 ### Revisión del 20 de diciembre tras comprobar Príncipe Pío
 
@@ -768,3 +768,9 @@ Van 142 entregas verificadas. La mediana desde la apertura de la PR es de 27 min
 Desde las 12:59:00 hasta la [verificación en el visor](b8b3e2c/visor.json) a las 18:08:33 transcurrieron 249 min 33 s. El turno de datos empezó a las 16:55:08 y duró 73 min 25 s. La [PR #680](https://github.com/ebotiab/Oniel/pull/680) se abrió a las 17:20:08 y se fusionó a las 17:54:56. El [CI](https://github.com/ebotiab/Oniel/actions/runs/50651989083) y la fusión llevaron 34 min 48 s. El despliegue y su verificación ocuparon 13 min 37 s.Se contrasta la entrada de Haro común a la 100 y la salida de viajeros a Bilbao por el Bayas.
 
 Van 143 entregas verificadas. La mediana desde la apertura de la PR es de 27 min 34 s en 128 ciclos de servidor. Entre entregas de datos hubo 111 intervalos con una mediana de 42 min 13 s. Quedan 4 ejes sin correspondencia en 4 grupos de trabajo y 0 ampliaciones de ejes con una parte ya contrastada. La 404 aporta 937 m de vía con viajeros temporalmente suspendidos. Sigue sin haber trenes por los tramos cubiertos por el plan de transporte por carretera. La directa desde Linares-Baeza llega a la línea de Jaén sin entrar en Espelúy. Desde Andújar se pasa por la estación y la 402. La obra mantiene suspendidos los servicios de viajeros por el enlace.
+
+### la línea 700 en El Cortijo, Miranda y Bilbao-Abando
+
+Desde las 13:56:19 hasta la [verificación en el visor](ab8e198/visor.json) a las 18:56:30 transcurrieron 240 min 11 s. El turno de datos empezó a las 18:08:33 y duró 47 min 57 s. La [PR #683](https://github.com/ebotiab/Oniel/pull/683) se abrió a las 18:28:02 y se fusionó a las 18:40:34. El [CI](https://github.com/ebotiab/Oniel/actions/runs/50656780381) y la fusión llevaron 12 min 32 s. El despliegue y su verificación ocuparon 15 min 56 s.Se cotejan las plazas de Regional en los Intercity de Zaragoza a Miranda de Ebro y el paso por el cambiador de Delicias.
+
+Van 144 entregas verificadas. La mediana desde la apertura de la PR es de 27 min 38 s en 129 ciclos de servidor. Entre entregas de datos hubo 112 intervalos con una mediana de 42 min 13 s. Quedan 4 ejes sin correspondencia en 4 grupos de trabajo y 0 ampliaciones de ejes con una parte ya contrastada. La referencia de la 700 se reduce en 1.051 m tras descontar la entrada común con la 100 y medir la salida hacia Bilbao por los andenes de viajeros. El punto de partida gana 223 m con la misma referencia. El trazado sigue la curva del túnel de El Cortijo, los andenes de viajeros hacia Bilbao sobre el Bayas y la llegada al andén de Bilbao-Abando. El acceso desde Haro comparte con la línea 100 el último tramo hasta Miranda.
