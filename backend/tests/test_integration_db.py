@@ -4895,6 +4895,44 @@ async def test_la_exportacion_conserva_los_pasos_y_su_orden_al_leer_varios_tramo
                 assert not any(batch.values())
 
 
+async def test_inversion_entre_dos_lineas_en_miranda(client: httpx.AsyncClient) -> None:
+    segment = "burgos-miranda-vitoria:aguja-haro-miranda:miranda-de-ebro"
+    day = "2026-11-20"
+    r = await client.get(f"/api/segments/{segment}/services", params={"date": day})
+    assert r.status_code == 200
+    data = r.json()
+    passes = {p["service"]["train_number"]: p for p in data["passes"]}
+    assert len(passes) == len(data["passes"]) == sum(data["counts"].values())
+    assert {k for k, p in passes.items() if p.get("later_passes")} == {"04687", "04786"}
+    for number, before, arrival, departure, after in [
+        ("04687", "11:32", "11:35", "11:42", "11:45"),
+        ("04786", "17:14", "17:18", "17:24", "17:27"),
+    ]:
+        first = passes[number]
+        (later,) = first["later_passes"]
+        assert first["kind"] == later["kind"] == "estimado"
+        assert (first["exit"], first["km_increasing"]) == (arrival, True)
+        assert (later["enter"], later["km_increasing"]) == (departure, False)
+        assert later["direction_label"] != first["direction_label"]
+        for start, end, status, interval in [
+            (before, arrival, "afectado_estimado", first),
+            (arrival, departure, "no_afectado", first),
+            (departure, after, "afectado_estimado", later),
+            ("00:00", "23:59", "afectado_estimado", first),
+        ]:
+            answer = await client.post(
+                "/api/simulations/closure",
+                json={"segment_id": segment, "date": day, "start": start, "end": end},
+            )
+            assert answer.status_code == 200
+            (chosen,) = [
+                t for t in answer.json()["items"] if t["service"]["train_number"] == number
+            ]
+            assert chosen["status"] == status
+            assert chosen["enter"] == interval["enter"]
+            assert chosen["direction_label"] == interval["direction_label"]
+
+
 async def test_dos_pasadas_separadas_en_plasencia(client: httpx.AsyncClient) -> None:
     """La vuelta ocupa otra franja. El tren solo suma uno aunque coincidan ambas."""
     segment = "lav-plasencia-badajoz:plasencia:bif-san-esteban"
