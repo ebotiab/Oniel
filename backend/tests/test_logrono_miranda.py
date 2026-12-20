@@ -3,15 +3,18 @@
 from __future__ import annotations
 
 import datetime as dt
+from dataclasses import replace
 
 import pytest
 from conftest import BURGOS_VITORIA_SPEC, DATA_DIR, LOGRONO_MIRANDA_SPEC
 
+from oniel.gtfs.importer import _add_passes
 from oniel.gtfs.reader import parse_gtfs_time, read_feed
 from oniel.gtfs.trips import select_trips_for_spec
 from oniel.network.build import build_network
 from oniel.network.spec import load_network_spec
 from oniel.routing.turns import turn_sides
+from oniel.sim.passes import SegmentPass, StopCall
 
 LINE = "logrono-miranda"
 OWNER = "burgos-miranda-vitoria"
@@ -107,3 +110,46 @@ def test_los_dos_viernes_conservan_cabeceras_horas_y_permisos(edition: int, vari
             assert published[ld].stop_times[0].stop_id == start
             assert published[regional].stop_times[-1].stop_id == end
             assert published[ld].stop_times[-1].stop_id != end
+
+
+@pytest.mark.parametrize("desde_haro", [True, False])
+def test_la_inversion_en_miranda_une_visitas_en_orden_horario(desde_haro: bool) -> None:
+    stop = StopCall(3, "11200", "Miranda de Ebro", 41520, 41940, node_id=MIRANDA)
+    llega = SegmentPass(ACCESS, "estimado", 41458.75, 41520, 180, 0, True, "llega")
+    sale = SegmentPass(ACCESS, "estimado", 41940, 42006.12, 0, 180, False, "sale")
+    a, b = (sale, llega) if desde_haro else (llega, sale)
+    pasos = [a]
+    _add_passes(pasos, [b], [stop])
+    assert len(pasos) == 1
+    assert pasos[0].visits == (replace(llega, later_passes=(sale,)), sale)
+    # Ni una tercera línea ni una segunda estimación de la visita duplican el tren.
+    _add_passes(pasos, [a, b], [stop])
+    assert len(pasos) == 1 and len(pasos[0].visits) == 2
+
+
+def test_solo_una_parada_entre_visitas_opuestas_justifica_la_vuelta() -> None:
+    stop = StopCall(3, "11200", "Miranda de Ebro", 41520, 41940, node_id=MIRANDA)
+    llega = SegmentPass(ACCESS, "estimado", 41458.75, 41520, 180, 0, True, "llega")
+    sale = SegmentPass(ACCESS, "estimado", 41940, 42006.12, 0, 180, False, "sale")
+    pasos = [llega]
+    for dudoso in [
+        llega,
+        replace(sale, km_increasing=True),
+        replace(sale, km_increasing=None),
+        replace(sale, enter_s=41519),
+        replace(sale, exit_s=None),
+        replace(sale, enter_s=41942),
+    ]:
+        _add_passes(pasos, [dudoso], [stop])
+    for falsa in [
+        replace(stop, node_id=JUNCTION),
+        replace(stop, arrival_s=41522),
+        replace(stop, repeats_previous=True),
+    ]:
+        _add_passes(pasos, [sale], [falsa])
+    assert pasos == [llega]
+    # En Huesca ambas líneas ya traen las dos visitas. Prevalecen las de la propietaria.
+    doble = replace(llega, later_passes=(sale,))
+    pasos = [doble]
+    _add_passes(pasos, [replace(doble, enter_s=41458.7)], [stop])
+    assert pasos == [doble]
