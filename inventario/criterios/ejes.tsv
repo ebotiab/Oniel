@@ -39,7 +39,8 @@ I001	AV	Límite Adif – frontera del Pertús	04313 I001 LFP-frontera	renfe sncf
 100	AV+MD	Chamartín – Ávila – Valladolid – Venta de Baños – Miranda – Irún	17000 100 11600	renfe
 910	MD	Príncipe Pío – Pinar de las Rozas	10000 910 10100	renfe
 910-sur	MD	Príncipe Pío – Atocha	10000 910 18000	renfe
-900	AV+MD	Túnel por Recoletos y Nuevos Ministerios	18000 900 17000	renfe
+900	MD	Túnel por Recoletos y Nuevos Ministerios	18000 900 17000	renfe
+300-sol	AV+MD	Túnel por Sol y Nuevos Ministerios	18000 300 17000	renfe
 110	MD	Villalba – Cercedilla – Segovia	10200 110 12100	renfe
 120	AV+MD	Medina del Campo – Salamanca – La Alamedilla	10500 120 30110	renfe
 122	MD	Ávila – Salamanca	10400 122 30100	renfe

@@ -7,6 +7,7 @@ sección	alternativa	ejes	línea_oniel	ancho_mm	contraste
 036000005	033000295	600	valencia-castello-tarragona	1668	Acceso de València-Nord hacia La Font de Sant Lluís y Castelló.
 033000295	036000005	300-sur 300-xativa	valencia-xativa-alicante	1668	Acceso de València-Nord hacia Alfafar-Benetússer y Xàtiva.
 039000010	033000010	900	enlace-atocha-chamartin	1668	Túnel de Recoletos frente al de Sol. Paradas comerciales de los servicios incluidos.
+033000010	039000010	300-sol	enlace-tunel-sol	1668	El túnel por Sol lleva los trenes de ancho ibérico de Chamartín al sur y Levante sin parada intermedia. Adif, 01/03/2024 y 04/06/2025. Comprobación por separado con el trazado de la línea 300.
 150260110	045200147	026	lav-plasencia-badajoz	1668	Vía nueva por Montijo. La 520 convencional conserva su propio eje.
 150260120	045200148	026	lav-plasencia-badajoz	1668	Montijo y Montijo-El Molino. Se dejan fuera los cruces sin identificación.
 150260130	045200157	026	lav-plasencia-badajoz	1668	Hacia el enlace anterior a Badajoz por la vía nueva. Se descartan las porciones que se acercan más al otro itinerario.

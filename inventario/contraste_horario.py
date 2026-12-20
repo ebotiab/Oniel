@@ -612,6 +612,59 @@ def checked_leon_train(pattern, days, segments):
     )
 
 
+def checked_sol_train(pattern, days, segments):
+    """El plan prolongó por carretera dos regionales los días 15 y 16.
+
+    Solo después de comprobar las horas, permisos, paradas y pasos de cada día.
+    Se exige la misma parte en tren antes y después de terminar el plan.
+    """
+    ventana = "2026-12-15/2027-01-24"
+    if (
+        pattern["observaciones"] != ["sin tren Ciudad Real–Puertollano en el plan de refuerzo"]
+        or pattern["operador"] != "renfe"
+        or pattern["ámbito"] != "MD"
+        or pattern.get("servicios") != ["Regional"]
+        or len(pattern["calendario"]) != 1
+        or days != expand(ventana)
+        or not segments
+    ):
+        return False
+    numero, periodo = next(iter(pattern["calendario"].items()))
+    paradas = {
+        "17041": "37200 94004 94002 50100 50002 60400 60301 60300 60203 60200 18000 17000",
+        "18170": "17000 18000 60200 60300 60400 50002 50100 94002 94004 37200",
+    }
+    if periodo != ventana or numero not in paradas or pattern["paradas"] != paradas[numero].split():
+        return False
+    if len(pattern["huellas"]) != 2 or {
+        (fuente, num, intervalo) for fuente, num, _, intervalo in pattern["huellas"]
+    } != {
+        ("renfe", numero, "2026-12-15/2026-12-16"),
+        ("renfe", numero, "2026-12-17/2027-01-24"),
+    }:
+        return False
+    fuentes = json.loads((ROOT / "fuentes.json").read_bytes())
+    if (
+        fuentes["refuerzo"]["sha256"]
+        != "ff58d7e57b048e75d79a14e34a04953a3f6d333b7fadceebf4eb4180b3a82c80"
+    ):
+        return False
+    # Los dos túneles pasan por Nuevos Ministerios. Solo la 300 vale para estos trenes.
+    lineas = {
+        "enlace-tunel-sol": "madrid-puerta-de-atocha paso-nuevos-ministerios-sol madrid-chamartin",
+        "convencional-madrid-alcazar-cordoba": (
+            "madrid-puerta-de-atocha bif-planetario aranjuez castillejo-anover villasequilla "
+            "tembleque el-romeral villacanas quero alcazar-de-san-juan cinco-casas manzanares"
+        ),
+        "manzanares-ciudad-real": "manzanares daimiel almagro ciudad-real",
+    }
+    previstos = set()
+    for linea, ruta in lineas.items():
+        nodos = ruta.split()
+        previstos.update(f"{linea}:{a}:{b}" for a, b in zip(nodos[:-1], nodos[1:], strict=True))
+    return segments == previstos
+
+
 def reconcile(patterns, imported, network, station_ids, asof):
     expected = defaultdict(set)
     collisions = Counter()
@@ -673,7 +726,9 @@ def reconcile(patterns, imported, network, station_ids, asof):
         elif problems or matches != count:
             status = "discrepancias"
         elif p["observaciones"] and not (
-            checked_mino_train(p, dates, segments) or checked_leon_train(p, dates, segments)
+            checked_mino_train(p, dates, segments)
+            or checked_leon_train(p, dates, segments)
+            or checked_sol_train(p, dates, segments)
         ):
             status = "revisar incidencias"
         elif matches:
