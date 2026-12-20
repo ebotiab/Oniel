@@ -114,6 +114,7 @@ export function CoveragePage({ today, coverage, network, annotations, status, on
     // compilación no oficial y, al final, los que no los publican
     .sort((a, b) => ordenHorarios(a.timetable) - ordenHorarios(b.timetable))
   const caducados = sinVigencia(coverage)
+  const hayLagunas = coverage.datasets?.some((d) => d.calendar_limits?.length)
   const sinHorarios = operadores.filter((o) => o.timetable === 'no_publicado').map((o) => o.name)
   const noOficiales = operadores.filter((o) => o.timetable === 'no_oficial').map((o) => o.name)
   const soloHistorico = operadores.filter((o) => caducados.includes(o.id)).map((o) => o.name)
@@ -159,7 +160,7 @@ export function CoveragePage({ today, coverage, network, annotations, status, on
           ))}
         </dl>
         <p className="cobertura-nota" data-testid="cobertura-validez">
-          {caducados.length ? 'Cobertura parcial de horarios' : 'Horarios válidos'} del {coverage.feed_start ? formatDate(coverage.feed_start) : '–'} al {coverage.feed_end ? formatDate(coverage.feed_end) : '–'}.
+          {caducados.length || hayLagunas ? 'Cobertura parcial de horarios' : 'Horarios válidos'} del {coverage.feed_start ? formatDate(coverage.feed_start) : '–'} al {coverage.feed_end ? formatDate(coverage.feed_end) : '–'}.
           {status === 'ausente' ? ' Esta vista previa muestra una instantánea estática; la simulación necesita el servidor.' : ''}
           {status === 'buscando' ? ' El servidor se está despertando; hasta que responda se muestra la instantánea estática.' : ''}
         </p>
@@ -240,11 +241,14 @@ export function CoveragePage({ today, coverage, network, annotations, status, on
                       {anterior && !dataset
                         ? `Horario no disponible para el día de referencia. El último horario cubre del ${formatDateLong(anterior.valid_from)} al ${formatDateLong(anterior.valid_to)}. Se conserva en el histórico.`
                         : dataset?.calendar_limits?.length
-                        ? `Horarios cargados con lagunas. El calendario va del ${formatDateLong(dataset.valid_from)} al ${formatDateLong(dataset.valid_to)}.`
+                        ? `${o.timetable === 'no_oficial' ? 'Horarios de una compilación no oficial con lagunas.' : 'Horarios cargados con lagunas.'} El calendario va del ${formatDateLong(dataset.valid_from)} al ${formatDateLong(dataset.valid_to)}.`
                         : cargado
                         ? `${o.timetable === 'no_oficial' ? 'Horarios cargados de una compilación no oficial, que no publica el operador' : 'Horarios cargados'}${dataset ? `, válidos del ${formatDateLong(dataset.valid_from)} al ${formatDateLong(dataset.valid_to)}` : ''}.`
                         : 'No publica sus horarios en un formato abierto: sus trenes no están cargados ni contados.'}
                     </p>
+                    {dataset?.calendar_limits?.length && o.timetable === 'no_oficial' && source?.coverage ? (
+                      <p className="operador-estado">{source.coverage}</p>
+                    ) : null}
                     {(dataset ?? anterior)?.calendar_limits?.length ? (
                       <ul className="operador-lagunas" data-testid="lagunas-calendario">
                         {(dataset ?? anterior)?.calendar_limits?.map((limit) => <LimiteDeCalendario key={limit.start} limit={limit} />)}

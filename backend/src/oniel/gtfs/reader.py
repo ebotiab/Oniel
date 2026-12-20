@@ -216,23 +216,38 @@ def rename_stops(feed: GtfsFeed, names: Mapping[str, str]) -> None:
 
 
 def _name_departures(feed: GtfsFeed, routes: Mapping[str, dict[str, str]]) -> None:
-    """El GTFS de FGC da una línea y una hora de salida, sin número comercial.
+    """FGC y Euskotren dan la línea y la hora de salida, sin número comercial.
 
     El identificador técnico cambia con el calendario. Comprueba la unicidad antes
     de agrupar viajes para que dos trenes distintos nunca se fundan en uno.
     """
-    if feed.agency_name != "FGC" or set(routes) != {"RL2"}:
-        raise ValueError("Se esperaba solo la RL2 de FGC")
-    route = routes["RL2"]
-    if route.get("route_short_name") != "RL2" or route.get("route_type") != "2":
-        raise ValueError("Se esperaba la RL2 ferroviaria")
+    expected = {
+        "FGC": ("RL2", "RL2"),
+        "Euskotren Trena": ("ES:Euskotren:Line:62:", "E1"),
+    }
+    if feed.agency_name not in expected:
+        raise ValueError("Se esperaba un horario de FGC o de Euskotren")
+    route_id, short = expected[feed.agency_name]
+    if set(routes) != {route_id}:
+        raise ValueError(f"Se esperaba solo la {short} de {feed.agency_name}")
+    route = routes[route_id]
+    if route.get("route_short_name") != short or route.get("route_type") != "2":
+        raise ValueError(f"Se esperaba la {short} ferroviaria")
     days: dict[str, set[dt.date]] = defaultdict(set)
     for trip in feed.trips.values():
-        if trip.route_id != "RL2" or not trip.stop_times:
-            raise ValueError(f"Viaje de la RL2 sin identificar: {trip.trip_id}")
+        if trip.route_id != route_id or not trip.stop_times:
+            raise ValueError(f"Viaje de la {short} sin identificar: {trip.trip_id}")
+        if short == "E1":
+            cabeceras = {trip.stop_times[0].stop_id, trip.stop_times[-1].stop_id}
+            desde_matiko = "ETS-2597" in cabeceras and bool(
+                cabeceras & {"ETS-2619", "ETS-2622", "ETS-2633", "ETS-2667"}
+            )
+            desde_pasaia = "ETS-2667" in cabeceras and bool(cabeceras & {"ETS-2618", "ETS-2633"})
+            if not (desde_matiko or desde_pasaia):
+                raise ValueError(f"Cabeceras sin validar en la E1: {trip.trip_id}")
         hour, rest = divmod(trip.stop_times[0].departure_s, 3600)
         minute, second = divmod(rest, 60)
-        label = f"{trip.route_id} de las {hour:02}:{minute:02}"
+        label = f"{short} de las {hour:02}:{minute:02}"
         dates = feed.service_dates.get(trip.service_id, set())
         if second or not days[label].isdisjoint(dates):
             raise ValueError(f"Revisar la hora de salida de {label}")

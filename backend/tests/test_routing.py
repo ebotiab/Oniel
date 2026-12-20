@@ -478,6 +478,7 @@ def test_graph_joins_the_lines_at_their_shared_nodes(graph: Graph, network: Red)
             + 6  # Chamartín a Guadalajara por la vía de contorno
             + 1  # El puesto de Íllora divide Tocón – La Chana en la 036
             + 4  # dos cortes en la 400 y otro en la 402, más la 404 de Espelúy
+            + 63  # Bilbao-Matiko a Pasaia
         )
     )
     # un nodo común a dos líneas es uno solo, con un kilómetro en cada una
@@ -2465,6 +2466,9 @@ def test_no_route_turns_where_the_tracks_do_not_let_it(graph: Graph) -> None:
         "bilbao-la-concordia",
         "la-asuncion-universidad",
     }
+    # La E1 pertenece a otra red, sin enlace con la vía métrica de Adif en Bilbao.
+    euskotren = {"bilbao-matiko", "pasaia-euskotren"}
+    assert euskotren <= set(cities)
     ambas = {"ferrol", "oviedo", "santander"}
     assert metrica | ambas | {"a-coruna", "leon"} <= set(cities)
     reversing = 0
@@ -2472,6 +2476,10 @@ def test_no_route_turns_where_the_tracks_do_not_let_it(graph: Graph) -> None:
         for end in cities[i + 1 :]:
             route = shortest_route(graph, start, end)
             extremos = {start, end}
+            if extremos & euskotren and extremos - euskotren:
+                assert route is None, (start, end)
+                assert shortest_route(graph, end, start) is None, (end, start)
+                continue
             if extremos & metrica and extremos - metrica - ambas:
                 assert route is None, (start, end)
                 assert shortest_route(graph, end, start) is None, (end, start)

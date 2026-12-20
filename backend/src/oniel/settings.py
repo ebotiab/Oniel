@@ -167,6 +167,7 @@ class Settings(BaseSettings):
         "enlace-tunel-sol",
         "enlace-cambiador-plasencia-de-jalon",
         "enlace-espeluy",
+        "bilbao-pasaia",
         "bobadilla-el-chorro-malaga",
     ]
 

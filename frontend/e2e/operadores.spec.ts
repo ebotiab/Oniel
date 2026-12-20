@@ -87,7 +87,7 @@ test.describe('Trenes por operador', () => {
     await expect(iryo).toContainText('Horarios cargados de una compilación no oficial, que no publica el operador, válidos del 5 de noviembre de 2026 al 11 de diciembre de 2027.')
     await expect(iryo).toContainText('compilación no oficial y sin vínculo con Iryo')
     await expect(iryo.getByRole('link', { name: /CC BY 4\.0, solo sobre el trabajo de compilación/ })).toBeVisible()
-    await expect(page.getByText('Los horarios son los que publica cada operador. Los trenes de Iryo salen de una compilación no oficial', { exact: false })).toBeVisible()
+    await expect(page.getByText('Los horarios son los que publica cada operador. Los horarios de Euskotren e Iryo proceden de compilaciones no oficiales.', { exact: false })).toBeVisible()
     // primero los que tienen horarios de una fuente oficial
     await expect(operadores.locator('> div').last()).toHaveAttribute('data-testid', 'operador-iryo')
     // el administrador de la infraestructura no es un operador de trenes
