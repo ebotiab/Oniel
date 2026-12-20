@@ -227,7 +227,7 @@ def estimate() -> None:
         ("Ampliaciones", len(extra), 100, 2 * gross),
         ("Revisiones", len(revisiones_activas), cadence, 132),
         ("Horarios e incidencias", 2, cadence, 132),
-        ("Otros operadores", 2, 100, 2 * gross),
+        ("Otros operadores", 1, 100, 2 * gross),
         ("Auditoría", 1, 73, 132),
     ]
     first = last = 0

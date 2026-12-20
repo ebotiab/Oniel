@@ -1,0 +1,137 @@
+{
+  "avisoL5": {
+    "fichero": "fgv-l5-200353.html",
+    "origen": "https://www.tramalacant.es/es/tram-dalacant-reestablece-el-servicio-de-la-linea-5-entre-sangueta-y-porta-del-mar-tras-concluir-los-trabajos-de-mantenimiento-en-la-marina/",
+    "consulta": "2026-12-20T03:52:57+01:00",
+    "sha256": "f395ce0cf845ba06562fd3b523e72faa22752859cc2877eb350039cd97819ce0"
+  },
+  "alicante": {
+    "fichero": "fgv-gtfs-200319.zip",
+    "origen": "https://www.tramalacant.es/google_transit_feed/google_transit.zip",
+    "consulta": "2026-12-20T03:19:36+01:00",
+    "sha256": "2452829ad232d55ac2f7010d7877ceb532e19e7228b10fa03a607018d49bf1cc"
+  },
+  "valencia": {
+    "fichero": "fgv-metrovlc-200336.zip",
+    "origen": "https://www.metrovalencia.es/google_transit_feed/google_transit.zip",
+    "consulta": "2026-12-20T03:36:27+01:00",
+    "sha256": "b72fdd7b6d8303c051d32c502a4637f3f4c392fad04f3e9c2295ee3e828b83c2"
+  },
+  "transitous": {
+    "fichero": "fgv-trans-200341.zip",
+    "origen": "https://api.transitous.org/gtfs/es_Trenes-y-tranv%c3%adas-de-Alicante-y-Costa-Blanca.gtfs.zip",
+    "consulta": "2026-12-20T03:40:46+01:00",
+    "sha256": "420c06d393600500f40394c8fa90e2d7330d0ba579c0fbb993cf1144dbb47f4f",
+    "tipo": "Copia de terceros. PAN 966, fichero 1167. Sin uso en el visor.",
+    "catalogo": "https://nap.transportes.gob.es/ConjuntoDato/Detail/966"
+  },
+  "icv": {
+    "fichero": "fgv-icv-200341.gpkg",
+    "origen": "https://terramapas.icv.gva.es/0901_Ferroviarias?request=GetFeature&service=WFS&version=2.0.0&typename=RedGeneralitat.CatalogoFFCC.RedFerrocarrilesGeneralitat,RedGeneralitat.CatalogoFFCC.OtrasInfraestructurasTroncales,RedGeneralitat.CatalogoFFCC.InfraestructuraComplementaria,RedGeneralitat.CatalogoFFCC.PKs,RedGeneralitat.CatalogoFFCC.PasosANivel,RedGeneralitat.CatalogoFFCC.EstacionesYOtros&outputformat=gpkg",
+    "consulta": "2026-12-20T03:41:27+01:00",
+    "sha256": "0e1d283d4c457e39997be313fa870b09253088298a25a805fd5dd08e3847d5a3"
+  },
+  "modelo": {
+    "fichero": "fgv-icv-200341.pdf",
+    "origen": "https://icvficherosweb.icv.gva.es/04/geonetwork/definicion_datos/0901_rtcv_ferrocarril_mdatos.pdf",
+    "consulta": "2026-12-20T03:41:27+01:00",
+    "sha256": "b116223343116dcaa46e5027cccbe11145a0ca3cc78c7ac11cb5cd1b7d221793"
+  },
+  "manual": {
+    "fichero": "fgv-manual-200350.pdf",
+    "origen": "https://www.fgv.es/wp-content/uploads/2025/10/Manual-de-Operacion-Ferroviaria.pdf",
+    "consulta": "2026-12-20T03:50:43+01:00",
+    "sha256": "fe1d9253e8976ea8172538b5f546042944c7bbc62a0c7df4a23a24d9f3457a01"
+  },
+  "consell": {
+    "fichero": "fgv-consell-200340.html",
+    "origen": "https://www.fgv.es/el-consell-autoriza-a-fgv-a-contratar-el-mantenimiento-de-linea-aerea-de-contacto-subestaciones-y-estaciones-del-tram-dalacant/",
+    "consulta": "2026-12-20T03:40:16+01:00",
+    "sha256": "8a17c082bab408884acf0118d8c54319ef8cb8db982881cbdfaf4d7b164d35de"
+  },
+  "vehiculos": {
+    "fichero": "fgv-movil-200336.html",
+    "origen": "https://www.fgv.es/conoce-fgv/fgv-en-cifras/tram-en-cifras/parque-movil/",
+    "consulta": "2026-12-20T03:36:25+01:00",
+    "sha256": "f1f4979b7d58418ebd8ef210d5d75b3ed195aff8f52e6d493a64c8ffbaa649ea"
+  },
+  "linea9": {
+    "fichero": "fgv-l9anual-200350.html",
+    "origen": "https://www.tramalacant.es/es/la-linea-9-del-tram-dalacant-entre-benidorm-y-denia-cumple-un-ano-en-servicio-completamente-renovada-con-mas-de-14-millones-de-viajeros/",
+    "consulta": "2026-12-20T03:50:43+01:00",
+    "sha256": "3d9129e1be4d9d0839682335794c729fc0ce16d2e741efe9939dafe23f05aa9f"
+  },
+  "metro": {
+    "fichero": "fgv-redvlc-200343.html",
+    "origen": "https://www.fgv.es/conoce-fgv/fgv-en-cifras/metrovalencia-en-cifras/datos-de-la-red-de-metrovalencia/",
+    "consulta": "2026-12-20T03:43:18+01:00",
+    "sha256": "f29236a7d1fb1ed131f63f8db505eeee9e72ca155fae1484b3dc5d563a54961d"
+  },
+  "tram": {
+    "fichero": "fgv-redtram-200343.html",
+    "origen": "https://www.fgv.es/conoce-fgv/fgv-en-cifras/tram-en-cifras/datos-de-la-red/",
+    "consulta": "2026-12-20T03:43:18+01:00",
+    "sha256": "7fea9b6bcd8f63563864067118a9eaaa3dc1360da382684036265811b6ce6c25"
+  },
+  "generalitat": {
+    "fichero": "fgv-guia-200343.pdf",
+    "origen": "https://www.turisme.gva.es/turisme/es/files/pdf/Libro_Blanco_Turismo_Comunitat_Valenciana.pdf",
+    "consulta": "2026-12-20T03:43:18+01:00",
+    "sha256": "9d68806e75eabc7fbf3208816c910ef03584c65ac37ff92f75bbc90d49d3ccb2"
+  },
+  "ine": {
+    "fichero": "ine-meto-200319.pdf",
+    "origen": "https://www.ine.es/daco/daco43/notatvir.pdf",
+    "consulta": "2026-12-20T03:19:34+01:00",
+    "sha256": "709eaccd934aa48b11ba4ad5bcdce2054a0446cfc6b446f9310f0789b4acbd66"
+  },
+  "alicante2027": {
+    "fichero": "fgv-tramcal-200344.pdf",
+    "origen": "https://www.tramalacant.es/wp-content/uploadsTram/2026/12/Calendario-Circulacion-TRAM-dAlacant-2027.pdf",
+    "consulta": "2026-12-20T03:44:40+01:00",
+    "sha256": "253a918f3ef140b36a84275fdbe8bb79e095b2caaf0bcb992ad986f7cf58ca88"
+  },
+  "metro2027": {
+    "fichero": "fgv-vlcmetcal-200344.pdf",
+    "origen": "https://www.metrovalencia.es/wp-content/uploads/2026/12/Calendario-circulacion-lineas-METRO-1erSemestre2027.pdf",
+    "consulta": "2026-12-20T03:44:40+01:00",
+    "sha256": "e7a0e7cfe828e7c3a978b957cb03f281b09c1be55eb8316b615291b4c38ec787"
+  },
+  "tranvia2027": {
+    "fichero": "fgv-vlctramcal-200344.pdf",
+    "origen": "https://www.metrovalencia.es/wp-content/uploads/2026/12/Calendario-circulacion-lineas-TRANVIA-1erSemestre2027.pdf",
+    "consulta": "2026-12-20T03:44:40+01:00",
+    "sha256": "74df9fbb46ef7086672e3a77373ec94a0c21979a908a437bb4872f6cb463eea7"
+  },
+  "linea10_2027": {
+    "fichero": "fgv-vlc10cal-200344.pdf",
+    "origen": "https://www.metrovalencia.es/wp-content/uploads/2026/12/Calendario-circulacion-L10-1erSemestre2027.pdf",
+    "consulta": "2026-12-20T03:44:40+01:00",
+    "sha256": "6fd4753e2d78379800dc7da060051692d302c8e3ecb0a0756721d9c5dd94e04a"
+  },
+  "zonasTram": {
+    "fichero": "fgv-zonal-200343.pdf",
+    "origen": "https://www.tramalacant.es/wp-content/uploadsTram/2026/05/Plano-zonal-tarifario-TRAM-dAlacant.pdf",
+    "consulta": "2026-12-20T03:43:18+01:00",
+    "sha256": "b440fe361e6e4f6c3520c6c1e0e0a2fb49fa598a74a62222c8ecc75b19cb4404"
+  },
+  "zonasMetro": {
+    "fichero": "fgv-vlczona-200344.pdf",
+    "origen": "https://www.metrovalencia.es/wp-content/uploads/2026/04/Plano-zonal-tarifario-Metrovalencia.pdf",
+    "consulta": "2026-12-20T03:44:40+01:00",
+    "sha256": "0c8b623b7354efcfa81b02f89e4ef3b935dd93b684b016353c576a161808a1ae"
+  },
+  "avisosTram": {
+    "fichero": "fgv-inc-200341.html",
+    "origen": "https://www.tramalacant.es/es/avisos-e-incidencias/",
+    "consulta": "2026-12-20T03:40:46+01:00",
+    "sha256": "18c23f35514d4e7f4dac6cafa9fd9a5e8f54a27b376f9cc46e4dc64a36706bd1"
+  },
+  "avisosMetro": {
+    "fichero": "fgv-metroinc-200341.html",
+    "origen": "https://www.metrovalencia.es/es/avisos-e-incidencias/",
+    "consulta": "2026-12-20T03:40:46+01:00",
+    "sha256": "a4bb4a3d11488deb475ad88dc5be82b2d39e1cd6ff75479688fa92a6f4f6cd96"
+  },
+  "uso": "Cotejo documental. Se publican referencias, huellas y mediciones. No se distribuyen los originales ni se importan en el visor."
+}
