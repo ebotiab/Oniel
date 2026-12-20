@@ -22274,6 +22274,78 @@
       "coverage": "Entre Vilagarcía de Arousa y Faxil.",
       "notes": "Arco FFCC_TR360000001119 entre las bocas de la vía 56127438. Los extremos se ajustan a las bocas de OpenStreetMap. Original sin comprimir SHA-256 3c52173ceca6a20f2c1310b186b969f67e6d8672364083ee7685fc274a490537.",
       "file": "raw/ign/ign-vilagarcia-sur-824_2026-12-20.gml.gz"
+    },
+    {
+      "id": "ign-a-burata-082",
+      "name": "Túnel de A Burata, línea 082",
+      "publisher": "IGR-RT 2026 CC-BY 4.0 scne.es",
+      "url": "https://servicios.idee.es/wfs-inspire/transportes?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=tn-ra:RailwayLink&COUNT=250&BBOX=42.358,-7.961,42.386,-7.928,urn:ogc:def:crs:EPSG::4258",
+      "license": "CC BY 4.0",
+      "license_url": "https://www.ign.es/resources/licencia/Condiciones_licenciaUso_IGN.pdf",
+      "retrieved_on": "2026-12-20",
+      "coverage": "Salida de Ourense por Coto da Torre.",
+      "notes": "Arco FFCC_TR320000000259. El túnel ocupa las vías 142817021, 1571409623 y 676420835 en OpenStreetMap. Los extremos se ajustan a las bocas de OpenStreetMap. Original sin comprimir SHA-256 fb4d4e19dd6af46d7a00cf1f46a3c1ab2ad08513fc1685f4c6f49dd8c586b554.",
+      "file": "raw/ign/ign-a-burata-082_2026-12-20.gml.gz"
+    },
+    {
+      "id": "ign-outeiro-082",
+      "name": "Túnel de Outeiro, línea 082",
+      "publisher": "IGR-RT 2026 CC-BY 4.0 scne.es",
+      "url": "https://servicios.idee.es/wfs-inspire/transportes?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=tn-ra:RailwayLink&COUNT=750&BBOX=42.543,-8.118,42.573,-8.098,urn:ogc:def:crs:EPSG::4258",
+      "license": "CC BY 4.0",
+      "license_url": "https://www.ign.es/resources/licencia/Condiciones_licenciaUso_IGN.pdf",
+      "retrieved_on": "2026-12-20",
+      "coverage": "Entre O Irixo y Lalín.",
+      "notes": "Los arcos FFCC_TR320000001138 y FFCC_TR360000000098 se unen en el límite provincial. Vía 143062895. Los extremos se ajustan a las bocas de OpenStreetMap. Original sin comprimir SHA-256 6996033414c7a6571ca1a68ea72e9f68b700ba238e28c6a1dfcfc614f2b48dce.",
+      "file": "raw/ign/ign-outeiro-082_2026-12-20.gml.gz"
+    },
+    {
+      "id": "ign-maside-822",
+      "name": "Cuatro túneles al sur de A Friela-Maside, línea 822",
+      "publisher": "IGR-RT 2026 CC-BY 4.0 scne.es",
+      "url": "https://servicios.idee.es/wfs-inspire/transportes?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=tn-ra:RailwayLink&COUNT=750&BBOX=42.375,-7.994,42.415,-7.964,urn:ogc:def:crs:EPSG::4258",
+      "license": "CC BY 4.0",
+      "license_url": "https://www.ign.es/resources/licencia/Condiciones_licenciaUso_IGN.pdf",
+      "retrieved_on": "2026-12-20",
+      "coverage": "Entre la bifurcación Coto da Torre y A Friela-Maside.",
+      "notes": "Arcos FFCC_TR320000000293, FFCC_TR320000000764, FFCC_TR320000000101 y FFCC_TR320000001046 para las vías 273185299, 273185295, 229271648 y 85561429. Los extremos se ajustan a las bocas de OpenStreetMap. Original sin comprimir SHA-256 287bf75f82a2edf6e3812622bd5184b76377d2c9688d3c394f36f8029dfdbada.",
+      "file": "raw/ign/ign-maside-822_2026-12-20.gml.gz"
+    },
+    {
+      "id": "ign-carballino-822",
+      "name": "Túnel entre O Carballiño y O Irixo, línea 822",
+      "publisher": "IGR-RT 2026 CC-BY 4.0 scne.es",
+      "url": "https://servicios.idee.es/wfs-inspire/transportes?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=tn-ra:RailwayLink&COUNT=750&BBOX=42.43,-8.132,42.447,-8.108,urn:ogc:def:crs:EPSG::4258",
+      "license": "CC BY 4.0",
+      "license_url": "https://www.ign.es/resources/licencia/Condiciones_licenciaUso_IGN.pdf",
+      "retrieved_on": "2026-12-20",
+      "coverage": "Línea convencional de Ourense a Santiago.",
+      "notes": "Arco FFCC_TR320000000664 para la vía 84568066. Los extremos se ajustan a las bocas de OpenStreetMap. Original sin comprimir SHA-256 66fd833344e179794f7e47a97e6c1b0bad301b78ec26a4eaeb40a2ff1aeedf56.",
+      "file": "raw/ign/ign-carballino-822_2026-12-20.gml.gz"
+    },
+    {
+      "id": "ign-irixo-822",
+      "name": "Dos túneles de la línea 822 al sur de O Irixo",
+      "publisher": "IGR-RT 2026 CC-BY 4.0 scne.es",
+      "url": "https://servicios.idee.es/wfs-inspire/transportes?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=tn-ra:RailwayLink&COUNT=750&BBOX=42.459,-8.163,42.491,-8.132,urn:ogc:def:crs:EPSG::4258",
+      "license": "CC BY 4.0",
+      "license_url": "https://www.ign.es/resources/licencia/Condiciones_licenciaUso_IGN.pdf",
+      "retrieved_on": "2026-12-20",
+      "coverage": "Entre O Carballiño y O Irixo.",
+      "notes": "Arcos FFCC_TR320000001333 y FFCC_TR320000000359 para las vías 84568053 y 84568041. Los extremos se ajustan a las bocas de OpenStreetMap. Original sin comprimir SHA-256 13ac67b3cf26867d6f5342895d97d2c6a7816c7252563b45136b9a88c7dc3e9e.",
+      "file": "raw/ign/ign-irixo-822_2026-12-20.gml.gz"
+    },
+    {
+      "id": "ign-vedra-822",
+      "name": "Túnel de la línea 822 entre Lalín y Vedra-Rivadulla",
+      "publisher": "IGR-RT 2026 CC-BY 4.0 scne.es",
+      "url": "https://servicios.idee.es/wfs-inspire/transportes?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=tn-ra:RailwayLink&COUNT=750&BBOX=42.749,-8.31,42.763,-8.29,urn:ogc:def:crs:EPSG::4258",
+      "license": "CC BY 4.0",
+      "license_url": "https://www.ign.es/resources/licencia/Condiciones_licenciaUso_IGN.pdf",
+      "retrieved_on": "2026-12-20",
+      "coverage": "Línea convencional de Ourense a Santiago.",
+      "notes": "Arco FFCC_TR360000001096 para la vía 289433480. Los extremos se ajustan a las bocas de OpenStreetMap. Original sin comprimir SHA-256 2c49e16315be0db0dc028a61f847dd7ec05a22378d0b4fadc9a4fe87d628c8fe.",
+      "file": "raw/ign/ign-vedra-822_2026-12-20.gml.gz"
     }
   ]
 }

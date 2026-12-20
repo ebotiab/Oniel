@@ -3850,6 +3850,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
             + 1  # El túnel de Zumarraga en la 100 (IGN)
             + 3  # Callosa, Orihuela y Beniel, líneas 046 y 336 (IGN)
             + 4  # Cinco túneles del Eje Atlántico en las líneas 822 y 824 (IGN)
+            + 6  # Diez túneles de Ourense a Santiago por la 082 y la 822 (IGN)
             + 1  # Ficha de Adif AV de la variante de Pajares, con los anchos de cada tubo
             + 4  # paradas del Jalón, dos relaciones y estudio de Transportes
             + 3  # dependencias y dos anejos del estudio de Hortaleza
@@ -3860,6 +3861,12 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
     assert sum(s["id"] == "ign-quejigares-036" for s in cov["sources"]) == 1
     assert sum(s["id"] == "ign-zumarraga-100" for s in cov["sources"]) == 1
     for source in (
+        "ign-a-burata-082",
+        "ign-outeiro-082",
+        "ign-maside-822",
+        "ign-carballino-822",
+        "ign-irixo-822",
+        "ign-vedra-822",
         "ign-uceira-822",
         "ign-viris-peneda-822",
         "ign-vilagarcia-norte-824",
