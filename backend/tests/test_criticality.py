@@ -878,7 +878,7 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     assert (alta.trains, alta.with_alternative, alta.without_alternative) == (4, 4, 0)
     (grupo,) = alta.groups
     assert grupo.alternative is not None
-    assert grupo.alternative.length_km == 426.1
+    assert grupo.alternative.length_km == 426.4
     assert grupo.alternative.line_ids == [
         "enlace-atocha-chamartin",
         "madrid-guadalajara",

@@ -40,7 +40,7 @@ test.describe('Grafo de rutas en el cliente', () => {
       expect(findRoutes(grafo, desde, hasta, closureScenario(rosales)).map((r) => r.length_km)).toEqual([367.7])
       // Al cortar las dos salidas y la vía de Lora reaparecen los rodeos con un largo inicio común.
       const rutas = findRoutes(grafo, desde, hasta, scenarioFromCode(`c~${sierra};c~${rosales};c~${lora}`))
-      expect(rutas.map((ruta) => ruta.length_km)).toEqual([986.4, 986.4, 1238.5, 1238.6, 1239.2, 1239.3, 1267.3, 1267.4, 1268, 1268.1, 1288.7, 1288.8])
+      expect(rutas.map((ruta) => ruta.length_km)).toEqual([986.4, 986.4, 1238.5, 1238.6, 1239.2, 1239.3, 1267.1, 1267.2, 1267.8, 1267.9, 1288.7, 1288.8])
       // Cada par usa las dos entradas de Santa Justa. Al ajustar Quejigares,
       // tres pares que pasan por Íllora se separan una décima de kilómetro.
       // También se distinguen los dos pares que pasan por Olmedo y Medina del Campo.

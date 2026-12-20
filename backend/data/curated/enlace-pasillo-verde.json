@@ -19,16 +19,29 @@
       "source_id": "osm-relation-13489217",
       "parts": [
         {
-          "source_id": "osm-relation-13489217",
-          "file": "raw/osm/relation_13489217_linea_100_madrid_valladolid_burgos_2026-11-19.json",
-          "relation_id": 13489217,
+          "source_id": "ign-pasillo-verde-910",
+          "file": "raw/ign/pasillo-verde-910_2026-12-20.geojson",
+          "geojson_id": "pasillo-verde-910",
           "from": [
             -3.7192856,
             40.4215282
           ],
           "to": [
-            -3.6896571,
-            40.407012
+            -3.7110335,
+            40.4026876
+          ]
+        },
+        {
+          "source_id": "osm-relation-13489217",
+          "file": "raw/osm/relation_13489217_linea_100_madrid_valladolid_burgos_2026-11-19.json",
+          "relation_id": 13489217,
+          "from": [
+            -3.7110335,
+            40.4026876
+          ],
+          "to": [
+            -3.6888075,
+            40.4064785
           ],
           "trim": true
         }
@@ -93,12 +106,12 @@
       "name": "Madrid-Puerta de Atocha",
       "kind": "estacion",
       "position": {
-        "lon": -3.690087,
-        "lat": 40.40721
+        "lon": -3.688926,
+        "lat": 40.406216
       },
       "adif_code": "60000",
       "shared": true,
-      "anchor_geometry": true
+      "source_id": "ign-atocha-recoletos-900"
     }
   ],
   "connections": [],

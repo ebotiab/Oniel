@@ -36,11 +36,11 @@ test('el Pasillo Verde une Príncipe Pío y Atocha y solo lleva dos regionales h
 test('por el Pasillo Verde se sigue de frente a Chamartín y se invierte para ir a Aranjuez', async ({ page }) => {
   await page.goto('/recorridos/' + pio + '/' + chamartin)
   const primera = page.getByTestId('recorrido').first()
-  await expect(primera).toContainText('15,0 km')
+  await expect(primera).toContainText('15,1 km')
   await expect(primera).toContainText('Recoletos')
   await expect(primera).not.toContainText('Invierte la marcha')
   await page.goto('/recorridos/' + pio + '/aranjuez')
-  await expect(primera).toContainText('55,5 km')
+  await expect(primera).toContainText('55,3 km')
   await expect(primera).toContainText('Invierte la marcha en Madrid-Puerta de Atocha')
 })
 
