@@ -359,6 +359,7 @@ export interface Itinerary {
 
 export interface ServiceOut {
   regional_number?: string
+  regional_product?: string
   train_service_id?: string
   itinerary?: Itinerary
   id: string

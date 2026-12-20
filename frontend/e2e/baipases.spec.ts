@@ -94,13 +94,13 @@ test.describe('Los baipases de Zaragoza y de Lleida', () => {
     await page.goto(`/tramo/${ENTRADA_ZARAGOZA}`)
     await abrirPanel(page)
     const ficha = page.getByTestId('detalle-tramo')
-    // Desde Moncasí, 67 trenes toman el acceso a la estación y 22 recorren el baipás.
-    await expect(ficha).toContainText(`67 el ${fechaReferencia}`)
-    await expect(page.getByTestId('lista-servicios').locator('li')).toHaveCount(67)
-    // El baipás sirve a los trenes que siguen a Barcelona. Los ocho de Calatayud a
+    // Desde Moncasí, 62 trenes toman el acceso a la estación y 22 recorren el baipás.
+    await expect(ficha).toContainText(`62 el ${fechaReferencia}`)
+    await expect(page.getByTestId('lista-servicios').locator('li')).toHaveCount(62)
+    // El baipás sirve a los trenes que siguen a Barcelona. Los tres de Calatayud a
     // Delicias tienen un recorrido físico por Ricla y Casetas, interrumpido por las obras.
     await expect(page.getByTestId('tramo-alternativa')).toHaveText(
-      'Si este tramo se cortara, sus 67 trenes tendrían otro camino en las líneas que Oniel tiene cargadas. Para los más numerosos (19, entre Madrid-Puerta de Atocha y Barcelona-Sants), 5 km y 6 min menos.',
+      'Si este tramo se cortara, sus 62 trenes tendrían otro camino en las líneas que Oniel tiene cargadas. Para los más numerosos (19, entre Madrid-Puerta de Atocha y Barcelona-Sants), 5 km y 6 min menos.',
     )
     // la ficha de la bifurcación enseña los dos caminos que salen de ella
     await page.goto('/nodo/bif-moncasi')

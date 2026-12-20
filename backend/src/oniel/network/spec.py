@@ -751,9 +751,16 @@ class RegionalSeat(BaseModel):
 
     model_config = ConfigDict(extra="forbid")
     regional_number: str = Field(min_length=1)
+    ticket_product: Literal["Regional", "Avant"] = "Regional"
     train_number: str = Field(min_length=1)
+    # La misma oferta puede viajar en trenes distintos en fechas disjuntas.
+    other_train_numbers: tuple[str, ...] = ()
     product: str = Field(min_length=1)
     stops: tuple[str, ...] = Field(min_length=2)
+
+    @property
+    def train_numbers(self) -> tuple[str, ...]:
+        return self.train_number, *self.other_train_numbers
 
 
 class TripChange(BaseModel):
@@ -830,7 +837,9 @@ class TripChange(BaseModel):
             if (
                 self.period
                 or len(self.trip_ids) != len(set(self.trip_ids))
-                or seat.regional_number == seat.train_number
+                or seat.regional_number in seat.train_numbers
+                or len(set(seat.train_numbers)) != len(seat.train_numbers)
+                or not all(n.strip() for n in seat.train_numbers)
                 or not all(seat.stops)
             ):
                 raise ValueError("Revisar el tren y la oferta regional de cada variante")
