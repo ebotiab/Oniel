@@ -5220,5 +5220,41 @@
     "consulta": "2026-12-19T15:36:39+01:00",
     "sha256": "d7687ce964e3a5354fa55a3ac59239098b44c82623d31c1bb225803ccfb10b6a",
     "archivo": "originales/ign-040-anchos_2026-12-19.json.gz"
+  },
+  "ign-alacant-033300055": {
+    "autor": "IGR-RT 2026 CC-BY 4.0 scne.es",
+    "edición": "Consulta del servicio WFS del 19 de diciembre de 2026",
+    "ficha": "https://www.ign.es/web/ign/portal/politica-datos",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://www.ign.es/resources/licencia/Condiciones_licenciaUso_IGN.pdf",
+    "uso": "Acceso ibérico desde B6406 a 60911, en paralelo a la 042. Se comprueba aparte el ancho de los ocho enlaces hasta la vía 5.",
+    "origen": "https://servicios.idee.es/wfs-inspire/transportes?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=tn-ra:RailwayLink&COUNT=750&BBOX=38.343667,-0.533191,38.363030,-0.493527,urn:ogc:def:crs:EPSG::4258",
+    "consulta": "2026-12-19T15:59:44+01:00",
+    "sha256": "e28630e2bc4c8bb9ea2cac9473e58eaa47ff64dcb1bffa325e058a095985c967",
+    "archivo": "originales/ign-alacant-033300055_2026-12-19.gml.gz"
+  },
+  "osm-alacant-via-5": {
+    "autor": "© OpenStreetMap contributors",
+    "licencia": "ODbL 1.0",
+    "condiciones": "https://www.openstreetmap.org/copyright",
+    "ficha": "https://www.openstreetmap.org/#map=16/40.3965/-3.6770",
+    "uso": "Vía 5 de Alacant-Terminal, de 1.668 mm. El eje llega a la topera 2561669605.",
+    "origen": "https://api.openstreetmap.org/api/0.6/way/1174628807/full.json",
+    "consulta": "2026-12-19T16:00:53+01:00",
+    "sha256_descarga": "f991a9f0f1089aaa73403803a27cbd12d4b4d86848227ce81dfa9e214a467afb",
+    "sha256": "d5f9f40e0ac4b0fb593a12c56714e30a138ff759f7b8345bf4e0f7469a672988",
+    "archivo": "originales/osm-alacant-via-5_2026-12-19.json.gz"
+  },
+  "ign-alacant-anchos": {
+    "autor": "IGR-RT 2026 CC-BY 4.0 scne.es",
+    "edición": "Consulta del servicio WFS del 19 de diciembre de 2026",
+    "ficha": "https://www.ign.es/web/ign/portal/politica-datos",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://www.ign.es/resources/licencia/Condiciones_licenciaUso_IGN.pdf",
+    "uso": "Ancho nominal en milímetros de 8 enlaces del IGN. Respuestas GetFeatureById con XML íntegro, URL, hora y huella de cada consulta.",
+    "origen": "https://servicios.idee.es/wfs-inspire/transportes?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+    "consulta": "2026-12-19T16:00:25+01:00",
+    "sha256": "cd65261584abb2451aa7b558c4682235b24f08b09346a590f954d8e9afa815ac",
+    "archivo": "originales/ign-alacant-anchos_2026-12-19.json.gz"
   }
 }
