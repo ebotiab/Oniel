@@ -771,9 +771,9 @@ def test_madrid_to_albacete_goes_two_ways_and_alicante_is_reached(graph: Graph) 
         (478.7, 102),
         (490.0, 138),
         (521.2, 199),  # por Cieza y Elx
-        (532.1, 195),  # por Cieza y Monforte
+        (532.2, 195),  # por Cieza y Monforte
         (557.4, 159),  # por Cuenca, Cieza y Elx
-        (568.3, 155),  # por Cuenca, Cieza y Monforte
+        (568.4, 155),  # por Cuenca, Cieza y Monforte
         (579.4, 166),  # por València y Xàtiva, desde que esa línea está cargada
     ]
     # el más corto junta la línea convencional hasta Albacete con la alta velocidad desde allí: el
@@ -783,9 +783,9 @@ def test_madrid_to_albacete_goes_two_ways_and_alicante_is_reached(graph: Graph) 
     assert "caudete" in to_alicante[1].node_ids
     assert [r.length_km for r in to_alicante if "hellin" in r.node_ids] == [
         521.2,
-        532.1,
+        532.2,
         557.4,
-        568.3,
+        568.4,
     ]
     assert to_alicante[2].line_ids == [LAV, LAV_VALENCIA, LAV_ALICANTE]
     assert to_alicante[2].via == [
@@ -835,7 +835,7 @@ def test_murcia_is_reached_from_madrid_and_from_alicante(graph: Graph) -> None:
     for ruta in (oeste, por_cuenca):
         assert ruta.line_ids[-1] == "chinchilla-murcia"
     assert by_tunnel.line_ids == ["enlace-atocha-chamartin", *to_murcia[2].line_ids]
-    assert by_tunnel.length_km == 493.4
+    assert by_tunnel.length_km == 493.5
     assert from_chamartin.line_ids == [LAV_VALENCIA, LAV_ALICANTE, LAV_MURCIA]
     assert (from_chamartin.length_km, from_chamartin.time_min) == (529.8, 124)
     # Por Elx hay menos kilómetros y por Monforte se tarda menos.
@@ -1468,7 +1468,7 @@ def test_en_el_regueron_no_se_cambia_de_ancho(graph: Graph) -> None:
     for ruta in find_routes(graph, "elche-av", "cartagena"):
         assert "bif-vinalopo" in ruta.node_ids
     callosa = find_routes(graph, "callosa-de-segura-cox", "elx-parc")
-    assert [r.length_km for r in callosa] == [377.7, 396.7, 397.2]
+    assert [r.length_km for r in callosa] == [377.7, 396.8, 397.2]
     for ruta in callosa:
         # Se llega al otro ancho pasando por Albacete, nunca en El Reguerón.
         assert "albacete-los-llanos" in ruta.node_ids

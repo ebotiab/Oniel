@@ -72,7 +72,7 @@ test.describe('La línea de alta velocidad Monforte del Cid – Murcia', () => {
     await expect(recorridos.first()).toContainText('451,3 km')
     await expect(recorridos.first()).toContainText('Sin circulación hoy')
     await expect(recorridos.filter({ hasText: 'Sin circulación hoy' })).toHaveCount(1)
-    await expect(recorridos.nth(1)).toContainText('493,4 km')
+    await expect(recorridos.nth(1)).toContainText('493,5 km')
     // El recorrido de alta velocidad no pasa por la 320 ni por el túnel hasta Atocha.
     const altaVelocidad = recorridos.filter({ hasText: '529,8 km · 2 h 4 min sin paradas' })
     await expect(altaVelocidad).toContainText('Recorre tres líneas')

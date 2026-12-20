@@ -22190,6 +22190,42 @@
       "coverage": "Línea de Madrid a Irún, entre Zumarraga y Ormaiztegi.",
       "notes": "Enlace troncal FFCC_TR200000000694 del IGN entre las dos bocas de la vía 157720731 de OpenStreetMap. Las consultas de ancho y estado lo identifican como vía ibérica en servicio y distinguen la traza en obras FFCC_TR200000000771 de 1.435 mm. Original sin comprimir SHA-256 21c117eb484df4dabe121dbda2636d6fef19fc318dfb83304d8a97b073f4afa2.",
       "file": "raw/ign/ign-zumarraga_2026-12-20.gml.gz"
+    },
+    {
+      "id": "ign-callosa-046",
+      "name": "Túnel de Callosa de Segura, línea 046",
+      "publisher": "IGR-RT 2026 CC-BY 4.0 scne.es",
+      "url": "https://servicios.idee.es/wfs-inspire/transportes?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=tn-ra:RailwayLink&COUNT=750&BBOX=38.111,-0.896,38.130,-0.88,urn:ogc:def:crs:EPSG::4258",
+      "license": "CC BY 4.0",
+      "license_url": "https://www.ign.es/resources/licencia/Condiciones_licenciaUso_IGN.pdf",
+      "retrieved_on": "2026-12-20",
+      "coverage": "De Callosa de Segura-Cox a Orihuela.",
+      "notes": "Eje troncal FFCC_TR30000001265 entre las bocas de la vía 168558960. Se conservan las entradas de la relación 18342974 de OpenStreetMap. Original sin comprimir SHA-256 3416f049da9cfcc7473b84c297937e0f29caf1f8b5c09b0de85edc1c3365a3a1.",
+      "file": "raw/ign/ign-callosa_2026-12-20.gml.gz"
+    },
+    {
+      "id": "ign-orihuela-046-336",
+      "name": "Vías de distinto ancho en Orihuela",
+      "publisher": "IGR-RT 2026 CC-BY 4.0 scne.es",
+      "url": "https://servicios.idee.es/wfs-inspire/transportes?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=tn-ra:RailwayLink&COUNT=750&BBOX=38.067,-0.962,38.082,-0.939,urn:ogc:def:crs:EPSG::4258",
+      "license": "CC BY 4.0",
+      "license_url": "https://www.ign.es/resources/licencia/Condiciones_licenciaUso_IGN.pdf",
+      "retrieved_on": "2026-12-20",
+      "coverage": "Las líneas 046 y 336 entre Orihuela y Beniel.",
+      "notes": "Cuatro arcos troncales de ancho estándar y cuatro de ibérico. Las vías se identifican por el ancho registrado y se contrastan con las relaciones 18342974 y 2607931 de OpenStreetMap. Original sin comprimir SHA-256 a000c4a65cd18d6f3bcd59afe47faf3c6000a2c24c20fa780c4c4c404cb8809f.",
+      "file": "raw/ign/ign-orihuela_2026-12-20.gml.gz"
+    },
+    {
+      "id": "ign-beniel-046-336",
+      "name": "Accesos a Beniel de las líneas 046 y 336",
+      "publisher": "IGR-RT 2026 CC-BY 4.0 scne.es",
+      "url": "https://servicios.idee.es/wfs-inspire/transportes?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=tn-ra:RailwayLink&COUNT=750&BBOX=38.040,-1.007,38.058,-0.981,urn:ogc:def:crs:EPSG::4258",
+      "license": "CC BY 4.0",
+      "license_url": "https://www.ign.es/resources/licencia/Condiciones_licenciaUso_IGN.pdf",
+      "retrieved_on": "2026-12-20",
+      "coverage": "Desde el límite con Orihuela hasta la salida de Beniel hacia El Reguerón.",
+      "notes": "Diez arcos troncales por cada ancho. Las vías se distinguen también en el andén y enlazan con los dos ejes de Orihuela. Original sin comprimir SHA-256 5dd33e771df37d783e9fc9659525da45e635726df53eb017ade9ac6df08706d0.",
+      "file": "raw/ign/ign-beniel_2026-12-20.gml.gz"
     }
   ]
 }

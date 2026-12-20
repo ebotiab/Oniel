@@ -29,7 +29,7 @@ test.describe('Comparador de recorridos: qué se enseña', () => {
     const murcia = 'murcia-del-carmen'
     for (const [madrid, viaCieza, viaCuenca, viaAlcazar, altaVelocidad] of [
       [MADRID, 443.7, 479.9, 485.8, 522],
-      ['madrid-chamartin', 451.3, 487.7, 493.4, 529.8],
+      ['madrid-chamartin', 451.3, 487.7, 493.5, 529.8],
     ] as const) {
       for (const [a, b] of [[madrid, murcia], [murcia, madrid]] as const) {
         const previo = compararRecorridos(grafo, red, a, b, antes).recorridos
