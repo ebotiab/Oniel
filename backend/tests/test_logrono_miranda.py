@@ -26,10 +26,23 @@ def test_una_sola_arista_de_acceso_y_dos_brazos_del_mismo_lado() -> None:
     comun = next(s for s in burgos.segments if s.id == ACCESS)
     pancorbo = next(s for s in burgos.segments if s.to_node.spec.id == JUNCTION)
     haro = nueva.segments[-2]
+    assert [p.source_id for p in nueva.line.part_spans] == [
+        "osm-relation-9277501",
+        "ign-cortijo-700",
+        "osm-relation-9277501",
+        "osm-relation-18347132",
+    ]
+    assert not nueva.line.gaps_km
+    tramo = nueva.segments[0].coords
+    inicio = tramo.index((-2.5074573, 42.4868593))
+    fin = tramo.index((-2.5195916, 42.4862936))
+    # La curva del IGN sustituye la cuerda entre las bocas del túnel.
+    assert fin - inicio == 31
+    assert tramo[inicio + 1] == (-2.507978, 42.486915)
     assert nueva.segments[-1].id == comun.id
     assert nueva.segments[-1].length_km == pytest.approx(comun.length_km, abs=0.001)
-    assert nueva.length_km == pytest.approx(68.800, abs=0.001)
-    assert sum(s.length_km for s in nueva.segments[:-1]) == pytest.approx(67.461, abs=0.001)
+    assert nueva.length_km == pytest.approx(68.812, abs=0.001)
+    assert sum(s.length_km for s in nueva.segments[:-1]) == pytest.approx(67.472, abs=0.001)
     assert round(pancorbo.length_km + comun.length_km, 3) == 19.188
 
     class Salida:

@@ -735,14 +735,14 @@ def test_by_default_routes_are_not_capped_by_lines_but_by_length(graph: Graph) -
     to_bilbao = find_routes(graph, MADRID, "bilbao-abando")
     assert [len(r.line_ids) for r in to_bilbao[:1]] == [5]
     assert [(r.line_ids[0], r.length_km) for r in to_bilbao[:3]] == [
-        ("enlace-pasillo-verde", 569.4),
-        ("enlace-atocha-chamartin", 570.8),
+        ("enlace-pasillo-verde", 569.5),
+        ("enlace-atocha-chamartin", 570.9),
         ("enlace-tunel-sol", 571.6),
     ]
     assert "madrid-principe-pio" in to_bilbao[0].node_ids
     assert "madrid-chamartin" in to_bilbao[1].node_ids
     limitado = find_routes(graph, MADRID, "bilbao-abando", max_changes=4)
-    assert [r.length_km for r in limitado] == [569.4, 570.8, 571.6, 644.9]
+    assert [r.length_km for r in limitado] == [569.5, 570.9, 571.6, 645.0]
     assert "haro" in limitado[3].node_ids
     # Un tren hacia Andújar no puede pasar de la 010 a la 400 en Córdoba.
     to_andujar = find_routes(graph, MADRID, "andujar")

@@ -3928,6 +3928,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
             + 4  # paradas del Jalón, dos relaciones y estudio de Transportes
             + 7  # seis vías del enlace de Plasencia de Jalón y la norma de Adif
             + 4  # Espelúy, vía de OSM, esquema de FCMAF y dos documentos de Adif
+            + 1  # Túnel de El Cortijo, IGR-RT del IGN
             + 3  # dependencias y dos anejos del estudio de Hortaleza
         )
     )
