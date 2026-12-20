@@ -101,10 +101,10 @@ test('La API y el visor estático coinciden en ambos sentidos y en cada cierre d
   }
 })
 
-test('Solo el día observado acredita el paso aunque el 04384 conserve su identidad @api', async ({ request }) => {
+test('Se confirma cada fecha por separado aunque el 04384 conserve su identidad @api', async ({ request }) => {
   test.skip(estatico, 'Contrasta las ediciones de diciembre, enero y el día observado con las fichas publicadas.')
-  for (const date of ['2026-11-17', '2026-12-11', '2026-12-16', '2026-12-17', diciembre, '2026-12-21', enero]) {
-    const confirmado = date === '2026-11-17'
+  for (const date of ['2026-11-17', '2026-12-10', '2026-12-11', '2026-12-16', '2026-12-17', diciembre, '2026-12-21', enero]) {
+    const confirmado = ['2026-11-17', '2026-12-11', '2026-12-16', '2026-12-17', diciembre].includes(date)
     const fichas = await Promise.all([enlace, ...brazos].map(async (id) => {
       const respuesta = await request.get(`/api/segments/${id}/services`, { params: { date } })
       expect(respuesta.ok()).toBeTruthy()
@@ -129,11 +129,12 @@ test('Solo el día observado acredita el paso aunque el 04384 conserve su identi
         expect(fichas[0]!.has(c.service_id)).toBe(candidato && confirmado)
         for (const brazo of fichas.slice(1)) expect(brazo.has(c.service_id)).toBe(!candidato)
         if (!candidato) {
-          if (!confirmado) expect(`${c.departure} → ${destinos.get(c.service_id)}`).toBe(horariosPorSantiago[c.train_number])
+          if (date !== '2026-11-17') expect(`${c.departure} → ${destinos.get(c.service_id)}`).toBe(horariosPorSantiago[c.train_number])
           continue
         }
         const viajes: Record<string, string> = {
           '2026-11-17': numero + '12026-11-16',
+          '2026-12-10': numero === '04384' ? '0438412026-11-16' : '0451512026-12-09',
           '2026-12-11': numero === '04384' ? '0438412026-11-16' : '0451512026-12-09',
           '2026-12-16': numero + '12026-12-15',
           '2026-12-17': numero + '12026-12-16',
@@ -143,10 +144,23 @@ test('Solo el día observado acredita el paso aunque el 04384 conserve su identi
         }
         const id = viajes[date]!
         expect([c.service_id, c.departure, destinos.get(id)]).toEqual([id, salida, llegada])
-        expect(c.itinerary).toEqual({ line_id: 'enlace-conxo', source_id: confirmado ? `renfe-conxo-${numero}` : null })
+        expect(c.itinerary).toEqual({ line_id: 'enlace-conxo', source_id: date === '2026-11-17' ? `renfe-conxo-${numero}` : confirmado ? 'renfe-conxo-valfiguer-20261220' : null })
         const detalle = await request.get(`/api/services/${id}`, { params: { date } })
         expect((await detalle.json()).itinerary).toEqual(c.itinerary)
       }
     }
   }
+})
+
+test('El cierre distingue el día observado del día sin horario suficiente @api', async ({ page }) => {
+  test.skip(estatico, 'La simulación necesita la API.')
+  const panel = page.getByTestId('sim-resultado')
+  await page.goto(`/tramo/${enlace}/cierre/2026-12-11/13:30-19:00`)
+  for (const { numero } of sentidos) await expect(panel).toContainText(`AVE ${numero}`)
+  await expect(panel.getByTestId('horario-parcial')).toHaveCount(0)
+
+  await page.goto(`/tramo/${enlace}/cierre/2026-12-14/13:30-19:00`)
+  await expect(panel.getByTestId('horario-parcial')).toContainText('Horario parcial de Renfe Viajeros')
+  await expect(panel).toContainText('no permiten determinar cuántos trenes')
+  await expect(panel).not.toContainText('0 trenes afectados')
 })

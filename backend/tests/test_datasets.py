@@ -383,7 +383,7 @@ async def test_a_new_file_keeps_the_previous_dataset(
     passes += 33 * 7 + 24 * 17  # los de Zafra y los que pasan por Los Rosales
     passes += 40 + 40  # los dos tramos propios de Haro
     passes += 854 + 288 + 6 + 2 * 2  # accesos de Ourense y Santiago compartidos con la 822
-    passes += 2  # los dos pasos de la 842 acreditados el 17 de noviembre
+    passes += 5  # las cinco variantes con paso observado por el enlace de Conxo
     passes += 3452 + 248  # la de A Coruña a Vigo, sin contar por la directa los trenes de Portela
     passes += 1463 + 839  # la de Sevilla a Cádiz
     passes += 1094 + 208  # la de Barcelona a Figueres: publicados, de Girona a Figueres-Vilafant

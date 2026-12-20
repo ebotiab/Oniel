@@ -63,17 +63,31 @@ def test_ediciones_de_renfe_y_vigencia_de_las_posiciones(
             en_santiago[ids.index("22100") < ids.index("08223")] += 1
     assert (en_santiago[True], en_santiago[False]) == con_parada
     observados = select_trips_for_spec(feed, spec)
-    assert sorted(t.train_number for t in observados) == ["04384", "04515"]
     fuentes = {s.id: s for s in load_sources(DATA_DIR / "curated/sources.json")}
+    esperados = {
+        (r.train_number, r.date): r.source_id
+        for r in spec.route_overrides[0].observations or ()
+        if feed.feed_start <= r.date <= feed.feed_end
+    }
+    hallados: dict[tuple[str, dt.date], str] = {}
     for trip in observados:
         regla = route_for_trip(spec, trip)
         assert regla is not None
         dias = feed.service_dates[trip.service_id]
-        assert regla.observed_sources(trip, dias, "renfe") == {
-            NOVIEMBRE: f"renfe-conxo-{trip.train_number}"
-        }
+        fuentes_viaje = regla.observed_sources(trip, dias, "renfe")
+        assert fuentes_viaje
+        for dia, fuente in fuentes_viaje.items():
+            clave = (trip.train_number, dia)
+            assert clave not in hallados
+            hallados[clave] = fuente
         assert regla.observed_sources(trip, dias, "ouigo") == {}
-        assert regla.observed_sources(trip, {DICIEMBRE}, "renfe") == {}
+        assert regla.observed_sources(trip, {dt.date(2026, 12, 10)}, "renfe") == {}
+        assert regla.observed_sources(trip, {DICIEMBRE}, "renfe") == {
+            DICIEMBRE: "renfe-conxo-valfiguer-20261220"
+        }
+        if NOVIEMBRE not in fuentes_viaje:
+            continue
+        assert fuentes_viaje[NOVIEMBRE] == f"renfe-conxo-{trip.train_number}"
         assert regla.first_stop_id == ("22100" if trip.train_number == "04515" else "23008")
         fichero = fuentes[f"renfe-conxo-{trip.train_number}"].file
         assert fichero
@@ -83,6 +97,39 @@ def test_ediciones_de_renfe_y_vigencia_de_las_posiciones(
         assert registro[1:3] == (
             [4285663, -854723] if trip.train_number == "04515" else [4285580, -854557]
         )
+
+    assert hallados == esperados
+    assert {n for n, d in hallados if d == NOVIEMBRE} == {"04515", "04384"}
+    assert {n for n, d in hallados if d == DICIEMBRE} == {"04515", "04384"}
+
+
+@pytest.mark.parametrize("edicion", [16, 17, 18, 19])
+def test_cada_edicion_conserva_solo_los_pasos_de_sus_dias(edicion: int) -> None:
+    spec = load_network_spec(CONXO_SPEC)
+    feed = read_feed(DATA_DIR / f"raw/renfe/google_transit_av_ld_md_2026-12-{edicion}.zip")
+    numeros = {"04515", "04384"}
+    ids = ["17000", "30200", "22100", "23008", "23004", "08223"]
+    oferta: Counter[tuple[str, dt.date]] = Counter()
+    for t in feed.trips.values():
+        if t.train_number in numeros:
+            assert [s.stop_id for s in t.stop_times] == (
+                ids if t.train_number == "04515" else ids[::-1]
+            )
+            oferta.update((t.train_number, d) for d in feed.service_dates[t.service_id])
+    assert oferta and set(oferta.values()) == {1}
+    conocidos: Counter[tuple[str, dt.date]] = Counter()
+    for t in select_trips_for_spec(feed, spec):
+        ruta = route_for_trip(spec, t)
+        assert ruta is not None
+        fuentes = ruta.observed_sources(t, feed.service_dates[t.service_id], "renfe")
+        assert set(fuentes.values()) == {"renfe-conxo-valfiguer-20261220"}
+        conocidos.update((t.train_number, d) for d in fuentes)
+    assert conocidos == Counter(
+        (n, dt.date(2026, 12, d)) for n in numeros for d in range(edicion - 1, 20)
+    )
+    for n in numeros:
+        assert oferta[n, dt.date(2026, 12, 21)] == 1
+        assert conocidos[n, dt.date(2026, 12, 21)] == 0
 
 
 def test_el_permiso_solo_vale_entre_los_brazos_de_santiago() -> None:

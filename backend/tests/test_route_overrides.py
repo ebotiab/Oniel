@@ -738,7 +738,7 @@ def test_validate_reports_the_rules_and_no_problems() -> None:
         LAV_MALAGA_SPEC.name: MALAGA_RULES | {"malaga-granada-por-gobantes": 6},
         LAV_GRANADA_SPEC.name: {},
         "enlace-gobantes-bobadilla.json": {},
-        "enlace-conxo.json": {"ourense-vilagarcia-observado": 2},
+        "enlace-conxo.json": {"ourense-vilagarcia-observado": 5},
         # la alta velocidad de Barcelona: los trenes que la dejan por Plasencia de Jalón, los de
         # Huesca y el Alvia que sale por Camp de Tarragona hacia València y Córdoba
         BCN_SPEC.name: {
