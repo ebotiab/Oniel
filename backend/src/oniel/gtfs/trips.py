@@ -94,6 +94,8 @@ def route_for_trip(spec: NetworkSpec, trip: GtfsTrip) -> MatchedRoute | None:
     for override in spec.route_overrides:
         if override.train_numbers is not None and trip.train_number not in override.train_numbers:
             continue
+        if override.shared_ticket_only and not trip.shared_ticket:
+            continue
         if override.trip_ids is not None and trip.trip_id not in override.trip_ids:
             continue
         reversed_ = match_override(override, stop_ids)

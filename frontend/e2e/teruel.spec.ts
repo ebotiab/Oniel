@@ -29,7 +29,10 @@ test('los regionales de Teruel van por carretera y la salida común de Delicias 
   // La instantánea es del lunes 21. La consulta en vivo pide el viernes 18.
   await page.goto('/tramo/' + comun)
   await expect(page.getByTestId('interrupcion')).toHaveCount(0)
-  await expect(page.getByTestId('lista-servicios').locator('li')).toHaveCount(estatico ? 22 : 24)
+  // Desde el día 19 los billetes 37437 y 37438 se cuentan en su Intercity, por el cambiador.
+  const convencionales = page.getByTestId('lista-servicios')
+  await expect(convencionales.locator('li')).toHaveCount(estatico ? 20 : 24)
+  if (estatico) await expect(convencionales).not.toContainText(/37437|37438/)
   await page.goto('/tramo/' + salida)
   const servicios = page.getByTestId('lista-servicios')
   await expect(servicios.locator('li')).toHaveCount(estatico ? 46 : 47)

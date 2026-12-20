@@ -576,3 +576,6 @@ def link_seats(feed: GtfsFeed, changes: Sequence[TripChange]) -> None:
                 runs[code, day] = train_id
                 occupied.add((train_id, day))
     feed.shared_runs = runs
+    tickets = {code for code, _day in runs}
+    for trip in feed.trips.values():
+        trip.shared_ticket = trip.trip_id in tickets

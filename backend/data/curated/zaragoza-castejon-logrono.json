@@ -946,6 +946,60 @@
   "route_overrides": [
     {
       "consecutive_stop_ids": [
+        "04040",
+        "81202",
+        "81200",
+        "81108",
+        "81100",
+        "81002",
+        "11200"
+      ],
+      "description": "El Regional 37437 viaja en el Intercity 00437 y el 37438 en el 00438, según el aviso de Renfe de las obras entre Logroño y Miranda. En ambos sentidos toman el cambiador de Zaragoza para llegar a las vías de ancho estándar de Delicias.",
+      "id": "regional-miranda-por-cambiador",
+      "from_stop_id": "04040",
+      "stop_mappings": {
+        "04040": {
+          "exits": [
+            "aguja-cim-zaragoza"
+          ],
+          "via": [
+            {
+              "line": "enlace-cambiador-zaragoza",
+              "node": "aguja-cim-zaragoza"
+            },
+            {
+              "line": "lav-madrid-barcelona",
+              "node": "bif-cambiador-zaragoza"
+            }
+          ]
+        },
+        "11200": {
+          "exits": [
+            "logrono"
+          ],
+          "via": [
+            {
+              "line": "logrono-miranda",
+              "node": "logrono"
+            }
+          ]
+        }
+      },
+      "train_numbers": [
+        "37437",
+        "37438"
+      ],
+      "trip_ids": [
+        "3743712026-12-18",
+        "3743712027-01-01",
+        "3743712027-01-23",
+        "3743812026-12-18",
+        "3743812027-01-01"
+      ],
+      "shared_ticket_only": true
+    },
+    {
+      "consecutive_stop_ids": [
         "78400",
         "04040",
         "81202",

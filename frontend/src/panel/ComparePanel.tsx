@@ -350,7 +350,7 @@ export function ComparePanel({ network, comparador, comparacion, elegido, source
         )}
         {suyos && suyos.length > 0 && (porAcreditar.size > 0 || vuelveALaLinea || r.route.line_ids.some((id) => lineasConAccesoComun.has(id))) && (
           <ul className="lista-servicios">
-            {suyos.map((t) => <li key={t.service_id}>{t.product} {t.train_number} · {t.departure} → {t.arrival}
+            {suyos.map((t) => <li key={t.service_id}>{t.product} {t.train_number}{t.otraOferta && ` · también como ${t.otraOferta.product} ${t.otraOferta.train_number}`} · {t.departure} → {t.arrival}
               <Itinerario itinerary={t.itinerary} sources={sources} />
             </li>)}
           </ul>
@@ -432,7 +432,7 @@ export function ComparePanel({ network, comparador, comparacion, elegido, source
           {fallida === consulta && !trenes && <p className="aviso">Horarios no disponibles para esta consulta.</p>}
           {pendientes.map((t) => (
             <p key={t.service_id} className="texto" data-testid="itinerario-pendiente">
-              {t.product} {t.train_number} · {t.departure} → {t.arrival}<Itinerario itinerary={t.itinerary} sources={sources} />
+              {t.product} {t.train_number}{t.otraOferta && ` · también como ${t.otraOferta.product} ${t.otraOferta.train_number}`} · {t.departure} → {t.arrival}<Itinerario itinerary={t.itinerary} sources={sources} />
             </p>
           ))}
           {fuera && (
