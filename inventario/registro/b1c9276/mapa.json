@@ -1,0 +1,32 @@
+{
+  "commit": "b1c9276e513528af0fd1056e8d8b7429aa47eabf",
+  "prueba": "En el visor publicado se tomaron tres muestras seguidas tras abrir el esquema de la E1 entre Bilbao y Pasaia. Se comprueban las estaciones y la continuidad por Donostia. El horario interurbano sigue siendo parcial. En cada una se comprobaron al menos 950 píxeles de la tinta oscura de la vía, distribuidos en al menos 12 franjas horizontales y 5 verticales del lienzo. Los tiempos incluyen la carga del mapa base y la captura de la pantalla en la máquina de prueba.",
+  "equipos": [
+    {
+      "vista": "movil",
+      "ruta": "/linea/bilbao-pasaia",
+      "comprobado": "2026-12-20T20:15:59.850Z",
+      "ancho": 413,
+      "alto": 839,
+      "muestras_ms": [
+        15649,
+        16297,
+        16897
+      ],
+      "errores": 0
+    },
+    {
+      "vista": "escritorio",
+      "ruta": "/linea/bilbao-pasaia",
+      "comprobado": "2026-12-20T20:16:23.937Z",
+      "ancho": 1440,
+      "alto": 900,
+      "muestras_ms": [
+        21351,
+        22322,
+        23412
+      ],
+      "errores": 0
+    }
+  ]
+}

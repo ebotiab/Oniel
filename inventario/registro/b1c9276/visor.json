@@ -1,0 +1,138 @@
+{
+  "commit": "b1c9276e513528af0fd1056e8d8b7429aa47eabf",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-20T21:15:11+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-20T20:15:39.427Z",
+    "fin": "2026-12-20T20:17:07.817Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 3253,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/bilbao-pasaia",
+        "identificador": "esquema",
+        "t": 5300,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/bilbao-pasaia:bilbao-matiko:uribarri-bilbao",
+        "identificador": "detalle-tramo",
+        "t": 3219,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/bilbao-pasaia:altza-donostia:pasaia-euskotren",
+        "identificador": "detalle-tramo",
+        "t": 2242,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/cobertura",
+        "identificador": "operador-euskotren",
+        "t": 1684,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/bilbao-matiko/pasaia-euskotren",
+        "identificador": "recorrido",
+        "t": 3391,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/pasaia-euskotren/bilbao-matiko",
+        "identificador": "recorrido",
+        "t": 2766,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-21",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 1
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 62
+  },
+  "movil": {
+    "inicio": "2026-12-20T20:17:07.973Z",
+    "fin": "2026-12-20T20:17:59.076Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 928,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/bilbao-pasaia",
+        "identificador": "esquema",
+        "t": 3818,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/bilbao-pasaia:bilbao-matiko:uribarri-bilbao",
+        "identificador": "detalle-tramo",
+        "t": 3221,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/bilbao-pasaia:altza-donostia:pasaia-euskotren",
+        "identificador": "detalle-tramo",
+        "t": 2739,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/cobertura",
+        "identificador": "operador-euskotren",
+        "t": 1090,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/bilbao-matiko/pasaia-euskotren",
+        "identificador": "recorrido",
+        "t": 3231,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/pasaia-euskotren/bilbao-matiko",
+        "identificador": "recorrido",
+        "t": 2170,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-21",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "tiles.openfreemap.org net::ERR_ABORTED": 1,
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 2
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 39
+  }
+}
