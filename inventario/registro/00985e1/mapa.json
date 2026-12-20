@@ -1,0 +1,32 @@
+{
+  "commit": "00985e157b36874feac0399732a9e7b4126bade0",
+  "prueba": "En el visor publicado se tomaron tres muestras seguidas tras abrir el esquema de la línea 100. Se cotejan la salida de Chamartín, la doble vía por Pitis y la continuidad en Pinar de las Rozas. En cada una se comprobaron al menos 950 píxeles de la tinta oscura de la vía, distribuidos en al menos 12 franjas horizontales y 5 verticales del lienzo. Los tiempos incluyen la carga del mapa base y la captura de la pantalla en la máquina de prueba.",
+  "equipos": [
+    {
+      "vista": "movil",
+      "ruta": "/linea/madrid-avila-valladolid",
+      "comprobado": "2026-12-20T12:11:01.570Z",
+      "ancho": 413,
+      "alto": 839,
+      "muestras_ms": [
+        10600,
+        11152,
+        11734
+      ],
+      "errores": 0
+    },
+    {
+      "vista": "escritorio",
+      "ruta": "/linea/madrid-avila-valladolid",
+      "comprobado": "2026-12-20T12:11:15.966Z",
+      "ancho": 1440,
+      "alto": 900,
+      "muestras_ms": [
+        11915,
+        13006,
+        13864
+      ],
+      "errores": 0
+    }
+  ]
+}

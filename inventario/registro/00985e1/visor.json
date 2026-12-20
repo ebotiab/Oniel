@@ -1,0 +1,195 @@
+{
+  "commit": "00985e157b36874feac0399732a9e7b4126bade0",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-20T13:08:20+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-20T12:09:27.329Z",
+    "fin": "2026-12-20T12:10:31.465Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 601,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/madrid-avila-valladolid:madrid-chamartin:madrid-ramon-y-cajal",
+        "identificador": "detalle-tramo",
+        "t": 4284,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/madrid-avila-valladolid:pitis:pinar-de-las-rozas",
+        "identificador": "detalle-tramo",
+        "t": 2726,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/madrid-avila-valladolid:pinar-de-las-rozas:las-matas",
+        "identificador": "detalle-tramo",
+        "t": 3025,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/enlace-atocha-chamartin:madrid-nuevos-ministerios:madrid-chamartin",
+        "identificador": "detalle-tramo",
+        "t": 3836,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/villalba-segovia:villalba-de-guadarrama:los-negrales",
+        "identificador": "detalle-tramo",
+        "t": 2248,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/madrid-avila-valladolid:pitis:pinar-de-las-rozas/cierre/2026-12-21/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 4959,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/madrid-avila-valladolid",
+        "identificador": "esquema",
+        "t": 993,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/madrid-chamartin/valladolid-campo-grande",
+        "identificador": "comparador",
+        "t": 1225,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/valladolid-campo-grande/madrid-chamartin",
+        "identificador": "comparador",
+        "t": 1038,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/enlace-principe-pio-pinar",
+        "identificador": "esquema",
+        "t": 1776,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-21",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "tiles.openfreemap.org net::ERR_ABORTED": 34,
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 23
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 136
+  },
+  "movil": {
+    "inicio": "2026-12-20T12:10:31.538Z",
+    "fin": "2026-12-20T12:11:38.889Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 322,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/madrid-avila-valladolid:madrid-chamartin:madrid-ramon-y-cajal",
+        "identificador": "detalle-tramo",
+        "t": 2900,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/madrid-avila-valladolid:pitis:pinar-de-las-rozas",
+        "identificador": "detalle-tramo",
+        "t": 2932,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/madrid-avila-valladolid:pinar-de-las-rozas:las-matas",
+        "identificador": "detalle-tramo",
+        "t": 5600,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/enlace-atocha-chamartin:madrid-nuevos-ministerios:madrid-chamartin",
+        "identificador": "detalle-tramo",
+        "t": 2757,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/villalba-segovia:villalba-de-guadarrama:los-negrales",
+        "identificador": "detalle-tramo",
+        "t": 6407,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/madrid-avila-valladolid:pitis:pinar-de-las-rozas/cierre/2026-12-21/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 4853,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/madrid-avila-valladolid",
+        "identificador": "esquema",
+        "t": 992,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/madrid-chamartin/valladolid-campo-grande",
+        "identificador": "comparador",
+        "t": 1527,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/valladolid-campo-grande/madrid-chamartin",
+        "identificador": "comparador",
+        "t": 1152,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/enlace-principe-pio-pinar",
+        "identificador": "esquema",
+        "t": 1709,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-21",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "tiles.openfreemap.org net::ERR_ABORTED": 10,
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 14
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 114
+  }
+}
