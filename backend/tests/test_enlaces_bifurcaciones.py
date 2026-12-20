@@ -100,7 +100,7 @@ def test_each_link_hangs_from_one_line_and_ends_on_another(
 
 def test_lengths_tracks_and_speeds(nets: dict[str, BuiltNetwork]) -> None:
     """El de Soto de Cerrato mide 4,4 km hasta la aguja de la línea de León.
-    El de Aljucén mide 5,8 km y el túnel, 7,7 km en tres tramos."""
+    El de Aljucén mide 5,8 km y el túnel, 8,0 km en tres tramos."""
     cerrato, aljucen, madrid = nets[CERRATO], nets[ALJUCEN], nets[MADRID]
     assert cerrato.line.polyline.length_km == pytest.approx(4.383, abs=0.002)
     assert [(p.source_id, round(p.km_to, 1)) for p in cerrato.line.part_spans] == [
@@ -115,14 +115,16 @@ def test_lengths_tracks_and_speeds(nets: dict[str, BuiltNetwork]) -> None:
     assert segment.id == f"{ALJUCEN}:aljucen:bif-la-isla"
     assert (segment.tracks, segment.max_speed_kmh) == (1, 120)
 
-    assert madrid.line.polyline.length_km == pytest.approx(7.67, abs=0.02)
+    # Se recorta la geometría de los andenes en el punto de parada.
+    assert madrid.line.polyline.length_km == pytest.approx(8.1055, abs=0.001)
+    assert sum(t.length_km for t in madrid.segments) == pytest.approx(7.959, abs=0.001)
     assert [n.spec.id for n in madrid.nodes] == [
         "madrid-puerta-de-atocha",
         "madrid-recoletos",
         "madrid-nuevos-ministerios",
         "madrid-chamartin",
     ]
-    assert [round(s.length_km, 1) for s in madrid.segments] == [1.8, 2.7, 3.2]
+    assert [round(s.length_km, 1) for s in madrid.segments] == [1.9, 2.7, 3.4]
     assert {(s.tracks, s.max_speed_kmh) for s in madrid.segments} == {(2, 60)}
     assert all(n.offset_m < 300 for net in nets.values() for n in net.nodes)
 

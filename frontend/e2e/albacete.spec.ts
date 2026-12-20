@@ -94,9 +94,9 @@ test.describe('La línea de Alcázar de San Juan a La Encina por Albacete', () =
 
 const levante = [
   { madrid: 'madrid-puerta-de-atocha', destino: 'alicante-terminal', km: 453.8, minutos: 179, av: 478.7 },
-  { madrid: 'madrid-chamartin', destino: 'alicante-terminal', km: 461.4, minutos: 186, av: 486.6 },
+  { madrid: 'madrid-chamartin', destino: 'alicante-terminal', km: 461.7, minutos: 186, av: 486.6 },
   { madrid: 'madrid-puerta-de-atocha', destino: 'valencia-estacio-del-nord', km: 484, minutos: 186, av: 396.3 },
-  { madrid: 'madrid-chamartin', destino: 'valencia-estacio-del-nord', km: 491.6, minutos: 194, av: 404.1 },
+  { madrid: 'madrid-chamartin', destino: 'valencia-estacio-del-nord', km: 491.9, minutos: 194, av: 404.1 },
 ]
 
 for (const { madrid, destino, km, minutos, av } of levante) {
@@ -150,11 +150,11 @@ test('la API y el visor cuentan los mismos servicios y sitúan la convencional e
         return paso!
       })
       if (madrid === 'madrid-chamartin' && destino === 'alicante-terminal') {
-        expect(routes.slice(0, 5).map(r => r.length_km)).toEqual([450.2, 451.3, 461.4, 462.5, 486.6])
-        expect(visibles.map(r => r.length_km)).toEqual([450.2, 461.4, 486.6])
+        expect(routes.slice(0, 5).map(r => r.length_km)).toEqual([450.5, 451.3, 461.7, 462.5, 486.6])
+        expect(visibles.map(r => r.length_km)).toEqual([450.5, 461.7, 486.6])
       } else if (madrid === 'madrid-chamartin') {
-        expect(routes.slice(0, 4).map(r => r.length_km)).toEqual([404.1, 491.6, 492.7, 528])
-        expect(visibles.map(r => r.length_km)).toEqual([404.1, 491.6, 528])
+        expect(routes.slice(0, 4).map(r => r.length_km)).toEqual([404.1, 491.9, 492.7, 528])
+        expect(visibles.map(r => r.length_km)).toEqual([404.1, 491.9, 528])
       } else {
         expect(visibles.map(r => r.length_km)).toEqual(routes.slice(0, 3).map(r => r.length_km))
       }

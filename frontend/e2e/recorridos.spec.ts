@@ -29,7 +29,7 @@ test.describe('Comparador de recorridos: qué se enseña', () => {
     const murcia = 'murcia-del-carmen'
     for (const [madrid, viaCieza, viaCuenca, viaAlcazar, altaVelocidad] of [
       [MADRID, 443.7, 479.9, 485.8, 522],
-      ['madrid-chamartin', 451.3, 487.7, 493.5, 529.8],
+      ['madrid-chamartin', 451.6, 487.7, 493.8, 529.8],
     ] as const) {
       for (const [a, b] of [[madrid, murcia], [murcia, madrid]] as const) {
         const previo = compararRecorridos(grafo, red, a, b, antes).recorridos
@@ -341,7 +341,7 @@ test.describe('Comparador de recorridos: la vista', () => {
     const recorridos = page.getByTestId('recorrido')
     await expect(recorridos).toHaveCount(2)
     await expect(recorridos.locator('.recorrido-titulo')).toHaveText(['Por Recoletos', 'Por Sol'])
-    await expect(recorridos.first()).toContainText('7,7 km')
+    await expect(recorridos.first()).toContainText('8,0 km')
     await expect(recorridos.last()).toContainText('8,7 km')
     await expect(page.getByTestId('comparador')).not.toContainText('Torrejón de Velasco')
     await expect(page.getByTestId('comparador')).not.toContainText('65,2')
@@ -410,7 +410,7 @@ test.describe('Comparador de recorridos: la vista', () => {
     const corto = page.getByTestId('recorrido').first()
     await expect(corto.locator('.recorrido-titulo')).toHaveText('Por Ávila, Burgos y Miranda de Ebro')
     await expect(corto).toContainText('Recorre cinco líneas')
-    await expect(corto).toContainText('569,6 km')
+    await expect(corto).toContainText('569,4 km')
     await expect(corto).toContainText('Madrid-Príncipe Pío')
     await expect(page.getByTestId('comparador')).not.toContainText('No hay ningún recorrido')
   })
