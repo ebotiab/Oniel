@@ -1,0 +1,125 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": 20890,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.41585584437709,
+          37.1216786478512
+        ]
+      },
+      "properties": {
+        "FID": 20890,
+        "NOMBRE": "BIF. ARCHIDONA",
+        "COD_DEPEND": "B0101",
+        "COD_TRAMO": "140360030",
+        "COD_TIPO_D": "B",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "290173",
+        "CODIGO_POS": " ",
+        "COD_TITULA": "AV",
+        "UTM_Y": 4109308.7371,
+        "V_DESDE": 39
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 21145,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -3.98397710103415,
+          37.2322563402231
+        ]
+      },
+      "properties": {
+        "FID": 21145,
+        "NOMBRE": "BIF. TOCON",
+        "COD_DEPEND": "B0109",
+        "COD_TRAMO": "140360070",
+        "COD_TIPO_D": "B",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": " ",
+        "CODIGO_POS": " ",
+        "COD_TITULA": "AV",
+        "UTM_Y": 4121091.3336,
+        "V_DESDE": 39
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 21147,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -3.65396670141648,
+          37.1989996124326
+        ]
+      },
+      "properties": {
+        "FID": 21147,
+        "NOMBRE": "BIF. LA CHANA",
+        "COD_DEPEND": "B0110",
+        "COD_TRAMO": "140360080",
+        "COD_TIPO_D": "B",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": " ",
+        "CODIGO_POS": " ",
+        "COD_TITULA": "AV",
+        "UTM_Y": 4117148.6629,
+        "V_DESDE": 39
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 21149,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.21455703044024,
+          37.137911670319
+        ]
+      },
+      "properties": {
+        "FID": 21149,
+        "NOMBRE": "BIF. RIOFRIO",
+        "COD_DEPEND": "B0107",
+        "COD_TRAMO": "140360050",
+        "COD_TIPO_D": "B",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": " ",
+        "CODIGO_POS": " ",
+        "COD_TITULA": "AV",
+        "UTM_Y": 4110861.8785,
+        "V_DESDE": 39
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 21153,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -3.95973756713345,
+          37.2324092450409
+        ]
+      },
+      "properties": {
+        "FID": 21153,
+        "NOMBRE": "ILLORA",
+        "COD_DEPEND": "02035",
+        "COD_TRAMO": "140360080",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": " ",
+        "CODIGO_POS": " ",
+        "COD_TITULA": "AV",
+        "UTM_Y": 4121086.2273,
+        "V_DESDE": 39
+      }
+    }
+  ]
+}

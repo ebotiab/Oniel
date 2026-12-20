@@ -107,7 +107,7 @@ def test_solo_los_seis_avant_del_patron_cruzan_una_vez_por_la_014(edicion: str) 
             assert estado == "completa"
             pasos_por_linea.append(pasos)
         pasos_malaga, (paso,), pasos_granada = pasos_por_linea
-        assert len(pasos_malaga) == 3 and len(pasos_granada) == 7
+        assert len(pasos_malaga) == 3 and len(pasos_granada) == 8
         assert all(
             "antequera-santa-ana" not in p.segment_id for p in [*pasos_malaga, *pasos_granada]
         )

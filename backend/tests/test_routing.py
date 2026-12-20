@@ -475,6 +475,7 @@ def test_graph_joins_the_lines_at_their_shared_nodes(graph: Graph, network: Red)
             + 6  # de Bobadilla a Málaga por El Chorro
             + 35  # Guadalajara a Casetas por el valle del Jalón
             + 6  # Chamartín a Guadalajara por la vía de contorno
+            + 1  # El puesto de Íllora divide Tocón – La Chana en la 036
         )
     )
     # un nodo común a dos líneas es uno solo, con un kilómetro en cada una
@@ -2557,10 +2558,11 @@ def test_detours_of_a_closure_between_madrid_and_ciudad_real(graph: Graph) -> No
         710.9,
         818.9,
         819.5,
-        967.9,
-        968.5,
+        968.0,
+        968.6,
         999.1,
     ]
+    assert [i for i, d in enumerate(everything) if "pb-illora" in d.route.node_ids] == [4, 9, 10]
     assert (
         LAV_ALICANTE in everything[2].route.line_ids
         and LAV_ALICANTE in everything[9].route.line_ids

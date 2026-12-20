@@ -87,6 +87,7 @@ def test_the_two_lines_chain_from_the_malaga_junction_to_granada(
         "bif-riofrio",
         "loja",
         "bif-tocon",
+        "pb-illora",
         "bif-la-chana",
         "granada",
     ]
@@ -99,6 +100,11 @@ def test_the_two_lines_chain_from_the_malaga_junction_to_granada(
     assert haversine_km(station, granada.line.polyline.coords[0]) < 0.05
     assert at_station.km == pytest.approx(96.772, abs=0.2)
     assert malaga.line.polyline.length_km == pytest.approx(154.517, abs=0.2)
+    puesto = granada.node("pb-illora")
+    assert puesto.spec.kind == "pb"
+    assert puesto.spec.adif_code == "02035"
+    assert puesto.spec.source_id == "adif-dependencias-puestos-036"
+    assert 80.5 < puesto.km < 80.8
     assert not malaga.spec.connections
     assert granada.line.polyline.length_km == pytest.approx(211.021 - 96.772, abs=0.2)
     # la estación de Málaga queda tras los topes de sus vías, a 32 m del final del trazado
@@ -127,9 +133,18 @@ def test_the_two_lines_chain_from_the_malaga_junction_to_granada(
     # la entrada a Granada sale de otra relación de OSM, y empalma sin hueco
     assert [p.source_id for p in granada.line.part_spans] == [
         "osm-relation-2869549",
+        "ign-quejigares-036",
+        "osm-relation-2869549",
         "osm-relation-16228313",
     ]
     assert not granada.line.joins_km and not granada.line.gaps_km
+    quejigares = granada.line.part_spans[1]
+    assert (quejigares.km_from, quejigares.km_to) == pytest.approx((46.198, 49.570), abs=0.001)
+    for punto in [(-4.2688548, 37.1431931), (-4.2632618, 37.1427179), (-4.2610596, 37.1423928)]:
+        eje = granada.line.polyline.project(punto)
+        assert eje.offset_m < 0.1 and quejigares.km_from < eje.km < quejigares.km_to
+    # El otro tubo de Quejigares está en obras.
+    assert granada.line.polyline.project((-4.2617703, 37.1428581)).offset_m > 30
     assert granada.segments[-1].source_id == "osm-relation-16228313"
 
 
@@ -181,14 +196,18 @@ def test_single_track_starts_at_archidona_and_loja_is_crossed_on_the_old_line(
         "bif-archidona:bif-riofrio": 1,
         "bif-riofrio:loja": 1,
         "loja:bif-tocon": 1,
-        "bif-tocon:bif-la-chana": 1,
+        "bif-tocon:pb-illora": 1,
+        "pb-illora:bif-la-chana": 1,
         "bif-la-chana:granada": 1,
     }
     single = sum(s.length_km for s in granada.segments if s.tracks == 1)
     assert single == pytest.approx(81.0, abs=0.1)
     # el valor de cada tramo de vía única lleva su fuente; el de vía doble viene de la línea
     by_id = {s.id.split(":", 1)[1]: s for s in granada.segments}
-    assert by_id["bif-archidona:bif-riofrio"].attributes["tracks"].source_id == "boe-b-2025-42383"
+    assert (
+        by_id["bif-archidona:bif-riofrio"].attributes["tracks"].source_id
+        == "adif-av-duplicacion-antequera-granada"
+    )
     assert by_id["bif-la-chana:granada"].attributes["tracks"].source_id == "osm-relation-16228313"
     assert (
         by_id["antequera-av:bif-archidona"].attributes["tracks"].source_id
@@ -222,6 +241,18 @@ def test_sources_of_the_lines_are_registered(malaga: BuiltNetwork, granada: Buil
                     and puestos.retrieved_on == source.retrieved_on
                 )
                 assert puestos.file and (DATA_DIR / puestos.file).is_file()
+            elif part.source_id == "ign-quejigares-036":
+                import gzip
+                from hashlib import sha256
+
+                assert net is granada and part.geojson_id == "quejigares-via-en-servicio"
+                assert source.license == "CC BY 4.0" and source.retrieved_on == "2026-12-20"
+                original = DATA_DIR / "raw/ign/ign-quejigares_2026-12-20.gml.gz"
+                huella = sha256(gzip.decompress(original.read_bytes())).hexdigest()
+                assert (
+                    huella == "618ae1035c1ea53e7c3727852bbeba9539198d91b93e612f68dcd098cbac648c"
+                    and huella in (source.notes or "")
+                )
             else:
                 assert source.license == "ODbL 1.0" and source.retrieved_on == "2026-11-12"
             assert source.file == part.file and (DATA_DIR / part.file).exists()
@@ -309,9 +340,9 @@ def test_trains_to_granada_and_the_link_from_malaga(
     for trip in trips:
         segments = [p.segment_id for p in _passes(trip, feed, granada, lines)]
         if trip in from_malaga:
-            assert len(segments) == 7 and first not in segments, trip.train_number
+            assert len(segments) == 8 and first not in segments, trip.train_number
         else:
-            assert len(segments) == 8 and first in segments, trip.train_number
+            assert len(segments) == 9 and first in segments, trip.train_number
     # fuera quedan los Media Distancia de Antequera AV a Algeciras, que paran en dos estaciones
     # de la línea pero van por las vías convencionales, y los de Granada a Almería
     chosen = {t.trip_id for t in trips}

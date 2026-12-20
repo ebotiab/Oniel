@@ -593,7 +593,7 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
     }
     assert gtfs1["lines"][LAV_GRANADA]["trips"] == 63
     assert gtfs1["lines"][LAV_MALAGA]["passes"] == {"estimado": 1226, "publicado": 68}
-    assert gtfs1["lines"][LAV_GRANADA]["passes"] == {"estimado": 498}
+    assert gtfs1["lines"][LAV_GRANADA]["passes"] == {"estimado": 561}
     # En la alta velocidad Madrid – Sevilla, 311 paran en Córdoba y en Madrid y 47 la recorren sin
     # parar en Madrid: 27 Avant de Sevilla y 20 AVE de Barcelona y de Valencia. De esos 47, 31 ya
     # se importaban por las líneas de Málaga y de Granada y 16 son nuevos (4 Avant Sevilla – Córdoba,
@@ -914,12 +914,13 @@ async def test_import_is_repeatable(imported: dict[str, Any]) -> None:
         + 7
         + 3  # La Isla – San Nicolás y sus tres enlaces con la 026
         + 3  # De la 010 a la 400 por el cambiador de Majarabique
+        + 1  # El puesto de Íllora divide el tramo de Tocón a La Chana
     )
     assert c["services"] == trips + 47 + 22
     # (los 267 de la convencional son los de los trenes de la línea de Extremadura entre
     # Madrid-Atocha Cercanías y la bifurcación Planetario)
     renfe_passes = (4216 + 121) + (1143 + 267 + 414) + (60 + 372) + (38 + 6) + (478 + 516)
-    renfe_passes += (1226 + 68) + 498 + 7148 + 97 + 224 + 5302 + 1979 + (677 + 120) + (4169 + 2107)
+    renfe_passes += (1226 + 68) + 561 + 7148 + 97 + 224 + 5302 + 1979 + (677 + 120) + (4169 + 2107)
     # Extremadura: Madrid – Plasencia, Plasencia – Badajoz, el ramal de Mérida y el trazado antiguo
     renfe_passes += (2051 + 582) + 1999 + 344 + (26 + 26)
     renfe_passes += (391 + 50) + 78 + 41 + 57  # La Isla–San Nicolás y los tres enlaces con la 026
@@ -1287,6 +1288,7 @@ async def test_network_endpoint(client: httpx.AsyncClient) -> None:
         + 7
         + 3  # La Isla – San Nicolás y sus tres enlaces con la 026
         + 3  # De la 010 a la 400 por el cambiador de Majarabique
+        + 1  # El puesto de Íllora divide el tramo de Tocón a La Chana
     )
     assert data["connection_features"]["features"]
     # Desde Manzanares se llega ya por líneas cargadas a Ciudad Real y a Mérida.
@@ -1562,12 +1564,13 @@ async def test_network_endpoint(client: httpx.AsyncClient) -> None:
         "orihuela-miguel-hernandez",
         "beniel",
     ]
-    # de Antequera a Granada, vía única desde la bifurcación Archidona: 5 de sus 8 tramos
+    # de Antequera a Granada, vía única desde la bifurcación Archidona: 6 de sus 9 tramos
     assert [s["id"].split(":")[1] for s in single if s["line_id"] == LAV_GRANADA] == [
         "bif-archidona",
         "bif-riofrio",
         "loja",
         "bif-tocon",
+        "pb-illora",
         "bif-la-chana",
     ]
     assert sum(1 for s in data["segments"] if s["line_id"] == JAEN and s["tracks"] == 1) == 2
@@ -1926,6 +1929,7 @@ async def test_segments_carry_their_attributes_with_source_and_date(
         + 7
         + 3  # La Isla – San Nicolás y sus tres enlaces con la 026
         + 3  # De la 010 a la 400 por el cambiador de Majarabique
+        + 1  # El puesto de Íllora divide el tramo de Tocón a La Chana
     )
     # la velocidad declarada, solo donde OpenStreetMap no la trae o la trae mal: tres tramos de
     # la alta velocidad de Barcelona, a la salida de Zaragoza y a la entrada y la salida de
@@ -3129,9 +3133,18 @@ async def test_projects_are_served_with_their_status_milestones_and_sketch(
     # obras; la alta velocidad de Burgos a Vitoria, licitada, y la «Y» vasca, en obras
     # y los dos de la línea de València a Alicante por Xàtiva, y la alta velocidad de Palencia a
     # Aguilar de Campoo, en obras
-    assert len(by_id) == 5 + 2 + 2 + 1 + 1 + 2 + 1
+    # La adjudicación de la 036 se representa en sus dos tramos, separados por Loja.
+    assert len(by_id) == 5 + 2 + 2 + 1 + 1 + 2 + 1 + 1
     burgos_vitoria = by_id["proyecto-lav-burgos-vitoria"]
     assert burgos_vitoria["status"] == "licitado"
+    duplicacion = by_id["proyecto-duplicacion-antequera-granada"]
+    assert duplicacion["status"] == "adjudicado"
+    assert duplicacion["segment_ids"] == [f"{LAV_GRANADA}:bif-archidona:bif-riofrio"]
+    oriental = by_id["proyecto-duplicacion-illora-la-chana"]
+    assert oriental["status"] == "adjudicado"
+    assert oriental["segment_ids"] == [f"{LAV_GRANADA}:pb-illora:bif-la-chana"]
+    assert duplicacion["milestones"][-1]["date"] == "2026-08-05"
+    assert duplicacion["milestones"][-1]["source_id"] == "adif-av-duplicacion-antequera-granada"
     assert burgos_vitoria["geometry"]["coordinates"][0] == [-3.6663219, 42.3711651]
     assert len(burgos_vitoria["milestones"]) == 9
     y_vasca = by_id["proyecto-y-vasca"]
@@ -3832,6 +3845,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
             + 1  # Los puestos de Pozorrubielos, Chinchilla y Bonete en la 042
             + 1  # Seis puestos de la 040 por sus coordenadas en las dependencias de Adif
             + 1  # Los cuatro puestos de la 030 en el catálogo de dependencias de Adif
+            + 3  # Quejigares, los puestos de la 036 y la adjudicación de la segunda vía
             + 1  # Ficha de Adif AV de la variante de Pajares, con los anchos de cada tubo
             + 4  # paradas del Jalón, dos relaciones y estudio de Transportes
             + 3  # dependencias y dos anejos del estudio de Hortaleza
@@ -3839,6 +3853,9 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
     )
     assert sum(s["id"] == "adif-tramos-v68" for s in cov["sources"]) == 1
     assert sum(s["id"] == "adif-dependencias-puestos-030" for s in cov["sources"]) == 1
+    assert sum(s["id"] == "ign-quejigares-036" for s in cov["sources"]) == 1
+    assert sum(s["id"] == "adif-dependencias-puestos-036" for s in cov["sources"]) == 1
+    assert sum(s["id"] == "adif-av-duplicacion-antequera-granada" for s in cov["sources"]) == 1
     assert sum(s["id"] == "adif-av-variante-pajares" for s in cov["sources"]) == 1
     assert sum(s["id"] == "osm-anden-santander-1453569321" for s in cov["sources"]) == 1
     assert "línea convencional" in cov["notice"]
@@ -4355,6 +4372,8 @@ async def test_segment_counts_are_split_by_operator(client: httpx.AsyncClient) -
     assert split[f"{LAV_MALAGA}:antequera-santa-ana:bif-gobantes"] == {"renfe": 51, "ouigo": 6}
     assert split[f"{LAV_GRANADA}:antequera-santa-ana:bif-bobadilla"] == {"renfe": 18}
     assert split[f"{LAV_GRANADA}:loja:bif-tocon"] == {"renfe": 24}
+    assert split[f"{LAV_GRANADA}:bif-tocon:pb-illora"] == {"renfe": 24}
+    assert split[f"{LAV_GRANADA}:pb-illora:bif-la-chana"] == {"renfe": 24}
     with_ouigo = (
         f"{LAV}:",
         f"{LAV_MALAGA}:",
