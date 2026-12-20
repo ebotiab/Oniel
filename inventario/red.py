@@ -37,6 +37,7 @@ from majarabique import AGUJA, CRUCE, EXTREMOS, MAJA
 from majarabique import acceso as acceso_majarabique
 from pertus import perthus
 from portbou import approaches, metres
+from principe_pio import salida_pio
 from rosales import enlace as enlace_rosales
 from sagrera import alignment, girona, replace_lateral
 from torralba import delicias, torralba
@@ -287,6 +288,9 @@ class Network:
         accesos_050(lambda k: checked_path(records, k, base), lambda k: project(lines[k]))
         control_ign.update(
             albacete(lambda k: checked_path(records, k, base), lambda k: project(lines[k]))
+        )
+        control_ign["019100040"] = salida_pio(
+            lambda k: checked_path(records, k, base), project(lines["019100040"])
         )
         control_ign["022000140"] = torralba(
             checked_path(records, "ign-200-torralba", base), project(lines["022000140"])
