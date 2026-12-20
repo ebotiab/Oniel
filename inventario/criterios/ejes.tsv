@@ -122,6 +122,7 @@ I001	AV	Límite Adif – frontera del Pertús	04313 I001 LFP-frontera	renfe sncf
 352	MD	Murcia – El Reguerón – Torre-Pacheco – Cartagena	61200 354 A6133 352 61307	renfe
 610	MD	Sagunt – Teruel – aguja de la CIM de Zaragoza	65200 610 B7081 214 A7081 284 A7080	renfe
 052	AV	Cambiador de Plasencia de Jalón	B4015 052 70715 282 A7070	renfe
+702	AV	Grisén – Cabañas de Ebro	70706 702 81209	renfe
 060	AV	Cambiador de Zaragoza-Delicias	04031 060 70899 290 A7080	renfe
 170	AV	Enlace de Soto de Cerrato con la línea de Palencia y León	aguja-170-este 170 aguja-170	renfe
 276-sants	MD	L’Hospitalet de Llobregat – Barcelona-Sants por la 276	72305 276 71801	renfe

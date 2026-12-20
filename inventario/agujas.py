@@ -149,7 +149,7 @@ EXTREMOS = {
         "baipas-zaragoza",
         "bif-moncasi",
         "bif-canal-imperial",
-        ("cambiador-plasencia-de-jalon", "bif-cambiador-zaragoza", (-1.0270992, 41.6346471)),
+        ("bif-plasencia-de-jalon", "bif-cambiador-zaragoza", (-1.0270992, 41.6346471)),
         ("bujaraloz", "bif-huesca", (-0.7975476, 41.5731304)),
     ),
     "120500150": (
@@ -189,6 +189,10 @@ def comunes_publicados(clave, eje, rutas, ramales):
         comun = f"{destino}:{tramo}" if fin else f"{tramo}:{origen}"
         acceso = f"{rama}:{destino}" if fin else f"{origen}:{rama}"
         k = f"lav-madrid-barcelona:{comun}"
+        if not fin and clave == "120500100" and k not in ramales:
+            # La instantánea de partida aún llamaba cambiador al nodo de la 050.
+            # Exigimos la misma triple coincidencia en Moncasi en ambas versiones.
+            k = f"lav-madrid-barcelona:cambiador-plasencia-de-jalon:{origen}"
         via = ramales.get(k)
         acceso = ramales.get(f"lav-madrid-barcelona:{acceso}")
         if via is None or acceso is None:

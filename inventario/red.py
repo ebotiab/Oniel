@@ -22,6 +22,7 @@ from shapely import LineString, Point
 from shapely.ops import substring
 
 import eje_atlantico as atlantico
+import jalon
 import llamaquique
 import olmedo
 import salida_avila
@@ -622,6 +623,14 @@ class Network:
         if changed.keys() & zamora.keys():
             raise ValueError("Dos correcciones para una sección de Medina o Zamora")
         changed.update(zamora)
+        plasencia, desplazamiento, agujas_jalon = jalon.trazados(
+            lambda k: checked_path(records, k, base),
+            lambda k: project(lines[k]),
+        )
+        if changed.keys() & plasencia.keys():
+            raise ValueError("Correcciones solapadas en el Jalón")
+        changed.update(plasencia)
+        self.points.update(agujas_jalon)
         self.names[olmedo.AGUJA] = "Bifurcación de Medina AV hacia Salamanca"
         self.points[olmedo.AGUJA] = desvio
         via[olmedo.MEDINA][olmedo.AGUJA] = desvio
@@ -748,6 +757,12 @@ class Network:
                 via_712=via_712 if key == "017120010" else None,
                 granada=control_granada.get(key),
             )
+            if key in desplazamiento:
+                section = replace(section, length=section.length + desplazamiento[key])
+            if key == jalon.IBERICA:
+                # A7070 queda 516 m después de la incorporación física. Ese
+                # tramo ya se mide en la 200 y solo entra una vez en el total.
+                section = replace(section, length=round(path.length))
             if key in {"061440010", "068040010", "068240004", "087620005"}:
                 section = replace(section, length=section.length - common_metres)
             if key in extremos_maja:

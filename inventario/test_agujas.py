@@ -6,7 +6,15 @@ from pathlib import Path
 from shapely import LineString, Point
 from shapely.affinity import translate
 
-from agujas import COMUNES, VENTANAS, cabecera_comun, contrastar_rama, sin_repetir
+from agujas import (
+    COMUNES,
+    TO_GRID,
+    VENTANAS,
+    cabecera_comun,
+    comunes_publicados,
+    contrastar_rama,
+    sin_repetir,
+)
 from cotejo import total
 from red import Network
 
@@ -63,3 +71,22 @@ class Variantes(unittest.TestCase):
             self.assertIsNone(cabecera_comun(e, pieza, d, a, p))
         self.assertIsNone(cabecera_comun(e, r, translate(d, xoff=3), a, p))
         self.assertIsNone(cabecera_comun(e, r, d, Point(-103, 0), p))
+
+    def test_moncasi_antes_y_despues_de_separar_el_cambiador(self):
+        x, y = TO_GRID(-1.0270992, 41.6346471)
+        p = (x, y)
+        directa = {"baipas-zaragoza:bif-moncasi:bif-canal-imperial": LineString([p, (x + 200, y)])}
+        eje = LineString([(x - 39, y), (x + 200, y)])
+        for extremo in ("bif-plasencia-de-jalon", "cambiador-plasencia-de-jalon"):
+            k = f"lav-madrid-barcelona:{extremo}:bif-moncasi"
+            ramales = {
+                k: LineString([(x - 150, y), p]),
+                "lav-madrid-barcelona:bif-moncasi:bif-cambiador-zaragoza": LineString(
+                    [p, (x + 80, y + 50)]
+                ),
+            }
+            [(nombre, cabecera)] = comunes_publicados("120500100", eje, directa, ramales)
+            self.assertEqual(nombre, k)
+            self.assertEqual(cabecera.length, 39)
+            del ramales[k]
+            self.assertEqual(comunes_publicados("120500100", eje, directa, ramales), [])
