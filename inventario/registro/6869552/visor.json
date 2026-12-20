@@ -1,0 +1,163 @@
+{
+  "commit": "68695522cc8c58ff28251ef75850a7b487fd18bc",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-20T01:25:57+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-20T00:26:17.578Z",
+    "fin": "2026-12-20T00:28:47.675Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 2537,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/lav-madrid-valencia:madrid-chamartin:paso-bajo-atocha",
+        "identificador": "detalle-tramo",
+        "t": 8601,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/lav-madrid-valencia:bif-torrejon-de-velasco:bif-blancales",
+        "identificador": "detalle-tramo",
+        "t": 6253,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/lav-madrid-valencia:valdemoro-av:villarrubia-de-santiago-av",
+        "identificador": "detalle-tramo",
+        "t": 10279,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/lav-madrid-valencia:tarancon-av:horcajada",
+        "identificador": "detalle-tramo",
+        "t": 6806,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/lav-madrid-valencia:iniesta:requena-utiel",
+        "identificador": "detalle-tramo",
+        "t": 5954,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/lav-madrid-valencia:paso-bajo-atocha:bif-torrejon-de-velasco/cierre/2026-12-21/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 4550,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/madrid-chamartin/valencia-joaquin-sorolla",
+        "identificador": "comparador",
+        "t": 4206,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/valencia-joaquin-sorolla/madrid-chamartin",
+        "identificador": "comparador",
+        "t": 2898,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-21",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 2
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 114
+  },
+  "movil": {
+    "inicio": "2026-12-20T00:28:47.868Z",
+    "fin": "2026-12-20T00:30:46.179Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 935,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/lav-madrid-valencia:madrid-chamartin:paso-bajo-atocha",
+        "identificador": "detalle-tramo",
+        "t": 6059,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/lav-madrid-valencia:bif-torrejon-de-velasco:bif-blancales",
+        "identificador": "detalle-tramo",
+        "t": 4376,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/lav-madrid-valencia:valdemoro-av:villarrubia-de-santiago-av",
+        "identificador": "detalle-tramo",
+        "t": 9906,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/lav-madrid-valencia:tarancon-av:horcajada",
+        "identificador": "detalle-tramo",
+        "t": 7492,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/lav-madrid-valencia:iniesta:requena-utiel",
+        "identificador": "detalle-tramo",
+        "t": 3360,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/lav-madrid-valencia:paso-bajo-atocha:bif-torrejon-de-velasco/cierre/2026-12-21/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 6271,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/madrid-chamartin/valencia-joaquin-sorolla",
+        "identificador": "comparador",
+        "t": 3099,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/valencia-joaquin-sorolla/madrid-chamartin",
+        "identificador": "comparador",
+        "t": 3998,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-21",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {},
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 114
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "commit": "68695522cc8c58ff28251ef75850a7b487fd18bc",
+  "prueba": "En el visor publicado se tomaron tres muestras seguidas tras abrir el esquema de la línea 040. Se comprueban los vértices, las catorce uniones y ambos extremos en el índice y el detalle, el contacto en Chamartín con la 080, la unión de la 040 con la 010 en Torrejón y la bifurcación de la 042. En cada una se comprobaron al menos 950 píxeles de la tinta oscura de la vía, distribuidos en al menos 12 franjas horizontales y 5 verticales del lienzo. Los tiempos incluyen la carga del mapa base y la captura de la pantalla en la máquina de prueba.",
+  "equipos": [
+    {
+      "vista": "movil",
+      "ruta": "/linea/lav-madrid-valencia",
+      "comprobado": "2026-12-20T00:31:22.718Z",
+      "ancho": 413,
+      "alto": 839,
+      "muestras_ms": [
+        15690,
+        16787,
+        17464
+      ],
+      "errores": 0
+    },
+    {
+      "vista": "escritorio",
+      "ruta": "/linea/lav-madrid-valencia",
+      "comprobado": "2026-12-20T00:31:47.007Z",
+      "ancho": 1440,
+      "alto": 900,
+      "muestras_ms": [
+        21612,
+        22607,
+        23597
+      ],
+      "errores": 0
+    }
+  ]
+}

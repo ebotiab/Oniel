@@ -1,6 +1,6 @@
 # Tiempo de las entregas y alcance de la previsión
 
-## Corte del 19 de diciembre de 2026 a las 16:19 en Madrid
+## Corte del 20 de diciembre de 2026 a las 01:30 en Madrid
 
 Para el trabajo identificado, si se pueden agrupar las entregas previstas, la estimación provisional es **de 14 a 43 horas naturales**, aproximadamente del **20 al 21 de diciembre** si se mantiene la actividad seguida y se dispone de las fuentes. La confianza es baja. No hay fecha de cierre nacional. Faltan, entre otros datos, horarios reutilizables para Ouigo desde el 13/12. También siguen abiertos el contraste de los regionales autonómicos, los accesos paralelos, los horarios de frontera y la conciliación de la red métrica.
 
@@ -12,7 +12,7 @@ Para el trabajo identificado, si se pueden agrupar las entregas previstas, la es
 
 ### Hipótesis de trabajo
 
-Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se cruzan los [ejes sin correspondencia](revision-98/ejes.tsv) y las [familias de recorridos](preparacion-79/familias.tsv). Se comprueba que cada eje pendiente aparezca una sola vez. La suma incluye el proceso de revisión, asignación, preparación, pruebas, CI, despliegue y verificación. Es un intervalo de planificación. No es un intervalo estadístico ni una fecha de cierre garantizada.
+Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se cruzan los [ejes sin correspondencia](revision-99/ejes.tsv) y las [familias de recorridos](preparacion-80/familias.tsv). Se comprueba que cada eje pendiente aparezca una sola vez. La suma incluye el proceso de revisión, asignación, preparación, pruebas, CI, despliegue y verificación. Es un intervalo de planificación. No es un intervalo estadístico ni una fecha de cierre garantizada.
 
 | Trabajo pendiente | Unidades | Minutos por unidad | Base de cálculo |
 |---|---:|---:|---|
@@ -20,7 +20,7 @@ Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se 
 | Corredores con 4 a 20 tramos | 1 | 55–135 | Intervalo con repetición de CI de #389 y preparación completa de #395 |
 | Más de 20 tramos, otros gestores, fronteras, cambios de ancho o geometría pendiente | 0 | 100–270 | Desde #343 hasta dos trabajos con el tiempo total de #395 |
 | Prolongaciones de corredores con parte ya cargada | 0 | 100–270 | Comprobación de enlaces, estaciones y patrones en tramos extensos |
-| Revisiones de lo publicado, por zonas | 5 | 41–132 | Mediana de los 94 últimos intervalos de datos y tiempo de #366 sin solapar |
+| Revisiones de lo publicado, por zonas | 5 | 41–132 | Mediana de los 95 últimos intervalos de datos y tiempo de #366 sin solapar |
 | Calendarios, desvíos y reaperturas | 2 | 41–132 | #348 y #396 |
 | Contraste y carga autonómica adicional | 3 | 100–270 | #367, #375 y #376 |
 | Auditoría final y repetición del contraste | 1 | 73–132 | Prueba del conjunto y comprobación de producción |
@@ -650,3 +650,9 @@ Van 125 entregas verificadas. La mediana desde la apertura de la PR es de 26 min
 Desde las 13:12:25 hasta la [verificación en el visor](a38c191/visor.json) a las 16:19:37 transcurrieron 127 min 12 s. El turno de datos empezó a las 15:41:29 y duró 38 min 08 s. La [PR #623](https://github.com/ebotiab/Oniel/pull/623) se abrió a las 15:48:15 y se fusionó a las 16:06:08. El [CI](https://github.com/ebotiab/Oniel/actions/runs/50501707474) y la fusión llevaron 17 min 53 s. El despliegue y su verificación ocuparon 13 min 29 s. Se comprueban la 040 en Madrid y hacia Requena, los avisos y los horarios autonómicos.
 
 Van 126 entregas verificadas. La mediana desde la apertura de la PR es de 26 min 39 s en 111 ciclos de servidor. Entre entregas de datos hubo 94 intervalos con una mediana de 40 min 59 s. Quedan 5 ejes sin correspondencia en 5 grupos de trabajo y 0 ampliaciones de ejes con una parte ya contrastada. La comprobación por ancho de vía añade 19,989 km de la 042 y 8,317 km de la 300. Con la misma referencia se reconocen otros 28,287 km de la versión inicial. La 042 y la 300 se distinguen por ancho y trazado entre Albacete, Chinchilla y La Encina. Se corrigen la bifurcación con la 040, tres puestos de la 042 y la llegada al final de la vía 2 de Alicante.
+
+### la salida de Chamartín, Torrejón de Velasco y la 040 por Cuenca
+
+Desde las 14:04:39 hasta la [verificación en el visor](6869552/visor.json) a las 01:30:46 transcurrieron 626 min 07 s. El turno de datos empezó a las 16:19:37 y duró 551 min 09 s. La [PR #627](https://github.com/ebotiab/Oniel/pull/627) se abrió a las 01:03:40 y se fusionó a las 01:14:21. El [CI](https://github.com/ebotiab/Oniel/actions/runs/50557148457) y la fusión llevaron 10 min 41 s. El despliegue y su verificación ocuparon 16 min 25 s. Se comprueban los Intercity de Pamplona por Zaragoza, los avisos y los horarios autonómicos.
+
+Van 127 entregas verificadas. La mediana desde la apertura de la PR es de 26 min 48 s en 112 ciclos de servidor. Entre entregas de datos hubo 95 intervalos con una mediana de 41 min 13 s. Quedan 5 ejes sin correspondencia en 5 grupos de trabajo y 0 ampliaciones de ejes con una parte ya contrastada. La comprobación añade 6,151 km de la 040 y 87 m de la 900. Se reconocen 4,565 km más del trazado inicial al aplicar el mismo contraste del IGN en Torrejón y en Tarancón. La 040 parte de la vía 18 de Chamartín. Se ajustan la unión con la 010 en Torrejón, la curva del túnel al este de Iniesta y seis puestos de la 040.
