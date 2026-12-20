@@ -21,6 +21,7 @@ from pyproj import Transformer
 from shapely import LineString, Point
 from shapely.ops import substring
 
+import eje_atlantico as atlantico
 from accesos import andenes_malaga, cadiz_stop, city_stop, enlace_los_prados, salida_ciudad_real
 from agujas import accesos_050, verificar_agujas
 from albacete import albacete
@@ -571,6 +572,12 @@ class Network:
             raise ValueError("Revisar el acceso común a Badajoz")
         for code in ("045200157", "150260130"):
             switch("san-nicolas-comun", "Aguja de San Nicolás", join.coords[-1], code)
+        atlanticas, compartido_angueira, urzaiz = atlantico.trazados(
+            lambda k: checked_path(records, k, base), lambda k: project(lines[k])
+        )
+        if changed.keys() & atlanticas.keys():
+            raise ValueError("Dos correcciones para una misma sección del Eje Atlántico")
+        changed.update(atlanticas)
         for key, r in lines.items():
             p = r["properties"]
             a, b = p["DEPORIGEN"], p["DEPDESTINO"]
@@ -697,6 +704,25 @@ class Network:
                 # V68 extiende la geometría hasta B1401 y el origen cae
                 # en el tramo común de la 084. Medir solo la rama UIC.
                 section = replace(section, length=round(path.length))
+            if key in (atlantico.ULLA, atlantico.PADRON, atlantico.OSEBE):
+                diferencia = compartido_angueira if key == atlantico.OSEBE else -compartido_angueira
+                section = replace(section, length=section.length + diferencia)
+            if key == atlantico.VIGO:
+                if (a, b) != ("08223", "08224"):
+                    raise ValueError("Revisar el extremo de la 850 en Vigo-Urzáiz")
+                end = "fondo-850"
+                self.names[end] = "Extremo cartográfico de la 850 en Vigo-Urzáiz"
+                self.points[end] = Point(path.coords[0])
+                via[key][a] = urzaiz
+                section = replace(section, origin=end)
+                self.issues.append(
+                    (
+                        "desde el extremo de la línea hasta la parada en Vigo-Urzáiz",
+                        a,
+                        key,
+                        round(section.length * path.project(urzaiz, normalized=True)),
+                    )
+                )
             if key in {"068000210", "068220150"}:
                 if b != "31412" or a != {"068000210": "B2052", "068220150": "B3141"}[key]:
                     raise ValueError("Revisar los extremos en A Coruña")

@@ -19,6 +19,7 @@ from shapely import LineString, Point, STRtree
 from shapely.ops import substring
 
 import altsasu
+import eje_atlantico
 import granada
 import orihuela
 import principe_pio
@@ -862,6 +863,10 @@ def contrast(axes, manifest, links, identified=None, pairs=None, sections=None):
                     tolerance=3 if atocha or beniel else 40,
                     fine=part.section.gauge == "ME" or beniel,
                 )
+                if reference and part.section.key in eje_atlantico.TRAMOS:
+                    spans, ids, max_d, reference = eje_atlantico.extremos(
+                        (spans, ids, max_d, reference), part, segment_lines(model)
+                    )
                 if reference and part.section.key == sagunt.VIAJEROS:
                     spans, ids, max_d, reference = sagunt.ampliar(
                         (spans, ids, max_d, reference),
