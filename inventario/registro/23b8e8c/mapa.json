@@ -1,0 +1,32 @@
+{
+  "commit": "23b8e8c8ed82eb5393026b0204cd8f60577cf9e2",
+  "prueba": "En el visor publicado se tomaron tres muestras seguidas tras abrir el esquema de la línea de Plasencia a Badajoz. Se comprueban las bocas de Santa Marina, el enlace de El Chaparral y la continuidad en San Nicolás. En cada una se comprobaron al menos 950 píxeles de la tinta oscura de la vía, distribuidos en al menos 12 franjas horizontales y 5 verticales del lienzo. Los tiempos incluyen la carga del mapa base y la captura de la pantalla en la máquina de prueba.",
+  "equipos": [
+    {
+      "vista": "movil",
+      "ruta": "/linea/lav-plasencia-badajoz",
+      "comprobado": "2026-12-20T19:24:25.894Z",
+      "ancho": 413,
+      "alto": 839,
+      "muestras_ms": [
+        25936,
+        26760,
+        27508
+      ],
+      "errores": 0
+    },
+    {
+      "vista": "escritorio",
+      "ruta": "/linea/lav-plasencia-badajoz",
+      "comprobado": "2026-12-20T19:24:52.430Z",
+      "ancho": 1440,
+      "alto": 900,
+      "muestras_ms": [
+        23479,
+        24767,
+        25947
+      ],
+      "errores": 0
+    }
+  ]
+}
