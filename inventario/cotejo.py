@@ -21,6 +21,7 @@ from shapely.ops import substring
 import altsasu
 import granada
 import principe_pio
+import sagunt
 from agujas import EXTREMOS, comunes_publicados
 from albacete import ALACANT, BIFURCACION, CONVENCIONAL
 from albacete import LINEAS as LINEAS_ALBACETE
@@ -839,6 +840,13 @@ def contrast(axes, manifest, links, identified=None, pairs=None, sections=None):
                     tolerance=3 if atocha else 40,
                     fine=part.section.gauge == "ME",
                 )
+                if reference and part.section.key == sagunt.VIAJEROS:
+                    spans, ids, max_d, reference = sagunt.ampliar(
+                        (spans, ids, max_d, reference),
+                        part,
+                        alt,
+                        segment_lines(model).get(sagunt.TRAMO),
+                    )
                 if reference and atocha:
                     reference.update(fuente="osm-atocha-ways", contraste="IGN IGR-RT y Adif V68")
                 if reference:

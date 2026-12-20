@@ -57,7 +57,7 @@ def revisiones(ejes, plan):
 
 def estimate() -> None:
     families = read("preparacion-82/familias.tsv")
-    ejes = read("revision-101/ejes.tsv")
+    ejes = read("sagunt-645/ejes.tsv")
     parciales, revisiones_activas = revisiones(ejes, read("plan_parciales.tsv"))
     print("Parciales", len(parciales), "grupos", len(revisiones_activas))
     pending = {row["id"] for row in ejes if int(row["coincidencia_m"]) == 0}

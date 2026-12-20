@@ -5916,5 +5916,41 @@
     "consulta": "2026-12-20T01:19:27+01:00",
     "sha256": "ce370215243adaf42c46fc783a524ff82002f7a679118e825d043abcdc47815e",
     "archivo": "originales/osm-036-209507609_2026-12-20.json.gz"
+  },
+  "ign-610-sag-eje": {
+    "autor": "IGR-RT 2026 CC-BY 4.0 scne.es",
+    "edición": "Consulta del servicio WFS del 20 de diciembre de 2026",
+    "ficha": "https://www.ign.es/web/ign/portal/politica-datos",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://www.ign.es/resources/licencia/Condiciones_licenciaUso_IGN.pdf",
+    "uso": "Separación de las líneas 610 y 612 junto a la aguja del acceso occidental a Sagunt.",
+    "origen": "https://servicios.idee.es/wfs-inspire/transportes?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=tn-ra:RailwayLink&COUNT=750&BBOX=39.6704,-0.28113,39.67303,-0.27496,urn:ogc:def:crs:EPSG::4258",
+    "consulta": "2026-12-20T04:08:35+01:00",
+    "sha256": "92b94fb4d3188d04dd666a8c54fa79cfd2c51340a7326dfb38e396567e7340a9",
+    "archivo": "originales/ign-610-sag-eje_2026-12-20.gml.gz"
+  },
+  "ign-610-sag-anchos": {
+    "autor": "IGR-RT 2026 CC-BY 4.0 scne.es",
+    "edición": "Consulta del servicio WFS del 20 de diciembre de 2026",
+    "ficha": "https://www.ign.es/web/ign/portal/politica-datos",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://www.ign.es/resources/licencia/Condiciones_licenciaUso_IGN.pdf",
+    "uso": "Anchos nominales de los ejes en la separación de las líneas de Teruel y de mercancías de Sagunt. Se incluyen las consultas originales con URL y fecha por tramo.",
+    "origen": "https://servicios.idee.es/wfs-inspire/transportes?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+    "consulta": "2026-12-20T04:08:35+01:00",
+    "sha256": "eba982349a1ba99d754be12851245dace539862505f3939536358a36af57b8cb",
+    "archivo": "originales/ign-610-sag-anchos_2026-12-20.json.gz"
+  },
+  "ign-610-sag-estados": {
+    "autor": "IGR-RT 2026 CC-BY 4.0 scne.es",
+    "edición": "Consulta del servicio WFS del 20 de diciembre de 2026",
+    "ficha": "https://www.ign.es/web/ign/portal/politica-datos",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://www.ign.es/resources/licencia/Condiciones_licenciaUso_IGN.pdf",
+    "uso": "Estados de explotación de los ejes en la separación de las líneas de Teruel y de mercancías de Sagunt. Se incluyen las consultas originales con URL y fecha por tramo.",
+    "origen": "https://servicios.idee.es/wfs-inspire/transportes?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+    "consulta": "2026-12-20T04:08:03+01:00",
+    "sha256": "d403d749150637a7ad6473d2dab5ed195139e621f1f4b9ff0f17f21fc4f3e854",
+    "archivo": "originales/ign-610-sag-estados_2026-12-20.json.gz"
   }
 }
