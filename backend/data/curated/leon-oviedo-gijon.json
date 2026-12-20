@@ -265,7 +265,7 @@
         "lat": 43.358803
       },
       "reference_pk_km": 138.172,
-      "description": "Estación del centro de Oviedo, a un kilómetro de la principal. Paran en ella los trenes regionales y los de cercanías."
+      "description": "Estación subterránea de Oviedo, a un kilómetro de la principal. Aquí paran los regionales que pasan por la rampa de Pajares. Los que ofrecen plazas en los trenes de la variante pasan sin detenerse."
     },
     {
       "id": "oviedo",
@@ -310,7 +310,8 @@
         "lon": -5.6977914,
         "lat": 43.5352453
       },
-      "reference_pk_km": 168.759
+      "reference_pk_km": 168.759,
+      "description": "Última parada antes de Gijón-Sanz Crespo para los regionales de la rampa de Pajares. En sentido contrario, el regional del domingo por la tarde solo admite subidas aquí y en Llamaquique."
     },
     {
       "id": "gijon-sanz-crespo",
@@ -322,7 +323,7 @@
         "lat": 43.5375667
       },
       "reference_pk_km": 170.773,
-      "description": "La estación de Gijón, donde acaba la línea. Es una estación provisional, en servicio desde 2011."
+      "description": "La línea termina en los andenes de ancho ibérico de Gijón-Sanz Crespo. Las vías de ancho métrico llegan a otros andenes de la misma estación. La terminal provisional está en servicio desde 2011."
     }
   ],
   "attribute_sections": [

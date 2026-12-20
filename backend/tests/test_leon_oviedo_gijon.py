@@ -5,6 +5,7 @@ ambas, la 984 sigue los túneles de base y la rampa tiene su propio esquema."""
 from __future__ import annotations
 
 from collections import Counter
+from datetime import date, timedelta
 
 import pytest
 from conftest import (
@@ -19,7 +20,7 @@ from conftest import (
 )
 
 from oniel.geo import haversine_km
-from oniel.gtfs.reader import GtfsFeed, GtfsTrip
+from oniel.gtfs.reader import GtfsFeed, GtfsTrip, read_feed
 from oniel.gtfs.trips import (
     calls_for_trip,
     calls_on_line,
@@ -426,6 +427,38 @@ def test_regional_trains_leave_the_line_to_climb_the_pass(
     for trip in trips:
         if trip.product != "Regional":
             assert not set(PASS_STOPS) & set(_stops(trip))
+
+
+def test_llamaquique_y_calzada_separan_las_paradas_de_los_pasos(line: BuiltNetwork) -> None:
+    """Contrastar los permisos de las dos paradas en todo el horario del 19 de diciembre."""
+    inicio = date(2026, 12, 19)
+    horario = read_feed(
+        DATA_DIR / "raw/renfe/google_transit_av_ld_md_2026-12-19.zip", active_from=inicio
+    )
+    estaciones = {"15218", "15401"}
+    seleccion = {t.trip_id for t in select_trips_for_spec(horario, line.spec)}
+    paradas: Counter[tuple[date, str]] = Counter()
+    for tren in horario.trips.values():
+        llamadas = [p for p in tren.stop_times if p.stop_id in estaciones]
+        if not llamadas:
+            continue
+        assert tren.trip_id in seleccion and tren.product == "Regional"
+        hacia_gijon = tren.train_number == "12101"
+        primera, segunda = llamadas if hacia_gijon else llamadas[::-1]
+        assert (primera.stop_id, segunda.stop_id) == ("15218", "15401")
+        solo_subida = tren.train_number == "12102"
+        for p in llamadas:
+            assert (p.pickup_type, p.drop_off_type) == (0, int(solo_subida))
+        ids = _stops(tren)
+        orden = ids if hacia_gijon else ids[::-1]
+        assert orden[-4:] == ["15218", OVIEDO, "15401", GIJON]
+        assert set(PASS_STOPS) <= set(ids)
+        paradas.update((d, tren.train_number) for d in horario.service_dates[tren.service_id])
+    esperado: Counter[tuple[date, str]] = Counter()
+    for i in range(37):
+        d = inicio + timedelta(days=i)
+        esperado.update([(d, "12101"), (d, "12102" if d.weekday() == 6 else "12100")])
+    assert paradas == esperado
 
 
 def test_each_train_counts_on_the_segments_it_runs(feed: GtfsFeed, line: BuiltNetwork) -> None:
