@@ -411,7 +411,7 @@ test.describe('Comparador de recorridos: la vista', () => {
     const corto = page.getByTestId('recorrido').first()
     await expect(corto.locator('.recorrido-titulo')).toHaveText('Por Ávila, Burgos y Miranda de Ebro')
     await expect(corto).toContainText('Recorre cinco líneas')
-    await expect(corto).toContainText('569,4 km')
+    await expect(corto).toContainText('569,5 km')
     await expect(corto).toContainText('Madrid-Príncipe Pío')
     await expect(page.getByTestId('comparador')).not.toContainText('No hay ningún recorrido')
   })
