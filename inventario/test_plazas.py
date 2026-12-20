@@ -5,7 +5,7 @@ from datetime import timedelta
 from unittest import TestCase
 
 from horarios import Call, Train
-from plazas import CORTE, DOCUMENTADAS, EXTREMADURA, informe, solapes
+from plazas import CALATAYUD, CORTE, DOCUMENTADAS, EXTREMADURA, informe, solapes
 
 
 class Coincidencias(TestCase):
@@ -59,20 +59,27 @@ class Coincidencias(TestCase):
 
 
 class BilletesComprobados(TestCase):
-    def test_solo_las_ocho_parejas_previstas_sumadas_a_pajares(self):
+    def test_solo_pajares_extremadura_y_los_seis_avant_documentados(self):
         pares = {}
         dias = {}
         for (c, n), (a, b, d) in DOCUMENTADAS.items():
-            fechas = {CORTE + timedelta(days=i) for i in range(d)}
+            inicio = len(dias.get(c, ()))
+            fechas = {CORTE + timedelta(days=inicio + i) for i in range(d)}
             producto = "AVLO" if c in ("37121", "37190") else "Intercity"
-            pares[c, "Regional", n, producto, a, b, 2] = fechas
-            dias[c] = dias[n] = fechas
+            if (c, n) in CALATAYUD:
+                pares[c, "AVANT", n, "AVE", a, b, 2] = fechas
+            else:
+                pares[c, "Regional", n, producto, a, b, 2] = fechas
+            dias.setdefault(c, set()).update(fechas)
+            dias[n] = fechas
         pares["17999", "Regional", "00999", "Intercity", "35400", "37606", 2] = {CORTE}
         filas = list(informe(pares, dias))
         self.assertEqual(sum(f[8] for f in filas if f[9] == "plazas documentadas #604"), 188)
         self.assertEqual(sum(f[8] for f in filas if f[9] == "plazas documentadas #594"), 72)
         self.assertEqual([f[0] for f in filas if f[9] == "revisar"], ["17999"])
         self.assertEqual(len(EXTREMADURA), 8)
+        self.assertEqual(sum(f[8] for f in filas if f[9] == "plazas documentadas #671"), 171)
+        self.assertEqual(len(dias["34963"]), 23)
         dias["37392"] = dias["37392"] - {CORTE}
         with self.assertRaisesRegex(ValueError, "Faltan billetes"):
             list(informe(pares, dias))
@@ -85,3 +92,28 @@ class BilletesComprobados(TestCase):
         ]:
             with self.assertRaisesRegex(ValueError, "Ha cambiado"):
                 list(informe({("37392", "Regional", "00192", p, a, b, 3): {CORTE}}, {}))
+
+    def test_un_ave_distinto_el_mismo_dia_no_se_puede_adivinar(self):
+        pares = {
+            ("34963", "AVANT", n, "AVE", "70600", "04040", 2): {CORTE} for n in ("03063", "03263")
+        }
+        with self.assertRaisesRegex(ValueError, "Más de un tren"):
+            list(informe(pares, {n: {CORTE} for n in ("34963", "03063", "03263")}))
+
+    def test_el_ave_debe_tener_el_producto_y_paradas_documentados(self):
+        for credencial, producto, paradas in [
+            ("AVANT", "AVE", 3),
+            ("Regional", "AVE", 2),
+            ("AVANT", "AVLO", 2),
+        ]:
+            with self.assertRaisesRegex(ValueError, "Ha cambiado"):
+                list(
+                    informe(
+                        {
+                            ("34963", credencial, "03263", producto, "70600", "04040", paradas): {
+                                CORTE
+                            }
+                        },
+                        {},
+                    )
+                )

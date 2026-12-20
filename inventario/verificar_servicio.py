@@ -188,6 +188,7 @@ def plazas_por_dia(compiled, active, day, records):
         if len(tickets) != 1 or len(runs) != 1:
             raise ValueError(f"No hay una única pareja de tren y billete para {number} el {day}")
         ticket, run = tickets[0], runs[0]
+        avant = rec["estado"] == "plazas documentadas #671"
         if (
             number in linked
             or number in seen
@@ -196,8 +197,9 @@ def plazas_por_dia(compiled, active, day, records):
             or number == train
             or run["edición"] != ticket["edición"]
             or run["producto"] != rec["servicio"]
-            or ticket["producto"] != "Regional"
-            or rec["producto"] != "Regional"
+            or ticket["producto"] != ("Avant" if avant else "Regional")
+            or rec["producto"] != ("AVANT" if avant else "Regional")
+            or (avant and run["producto"] != "AVE")
         ):
             raise ValueError(f"Relación de billetes incoherente para {number} el {day}")
         calls = ticket["paradas"]

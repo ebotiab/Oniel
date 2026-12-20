@@ -472,6 +472,17 @@ En las cinco ediciones de [Renfe](https://data.renfe.com/dataset/horarios-de-alt
 
 La medición mantiene el umbral de 40 m. De los 7,300 km del eje de [Adif](https://www.arcgis.com/home/item.html?id=4ec7c0fb3cab42b0b488d65e65eeb7aa), coinciden 1.728 m en la primera sección, 2.100 m en la segunda y 1.980 m en la tercera. Quedan fuera 1.492 m en la curva al norte de Pirámides y la entrada a Atocha, pendientes de contrastar con una tercera cartografía. El servicio en un solo sentido se señala en `geometría.json`. Se mantienen separados los patrones de horario y el trazado de la infraestructura.
 
+## Avant entre Calatayud y Zaragoza
+
+La [tabla 161 de Transportes e Ineco](https://cdn.transportes.gob.es/portal-web-drupal/ferroviario/memoria_v-04_comun-2024-09-26.pdf#page=208) identifica la oferta planificada de la EV02 con plazas en trenes comerciales. Consulta del 20 de diciembre de 2026. La revisión de 2024 indica qué números de Avant tienen esa modalidad. Las horas y los días se toman de la edición de Renfe del 19 de diciembre de 2026. El contraste llega al 24 de enero de 2027, incluidas las excepciones. En cada fecha se exigen las dos estaciones, el sentido, la hora de salida de la primera y la de llegada a la segunda. Se comprueba cada tramo contra la edición importada.
+
+De 279 combinaciones de número Avant y fecha, 171 tienen un único AVE coincidente y figuran en la tabla. El 34963 coincide con el 03063 en 18 fechas y con el 03263 en cinco, del 4 al 8 de enero. El inventario mantiene los dos billetes de cada pareja y cuenta un paso por tramo. Los 49 casos con dos AVE simultáneos (34972 y 34993), los 37 del 34962 con salida distinta y los 22 del 34862 sin identificación en esa tabla siguen separados. La coincidencia de minutos por sí sola no acredita que un tren lleve ambas ofertas.
+
+```sh
+uv run --locked python plazas.py --viajes "$VIAJES" --salida salida/plazas-20261219.tsv
+cmp criterios/plazas-20261219.tsv salida/plazas-20261219.tsv
+```
+
 ## Valladolid, Venta de Baños, Palencia y Magaz
 
 Los [horarios de Renfe](fuentes.json) permiten comprobar las plazas de Media Distancia que coinciden con otro número. El [estudio de servicios públicos de Transportes](https://cdn.transportes.gob.es/portal-web-drupal/ferroviario/memoria_v-04_comun-2024-09-26.pdf) identifica estos servicios en el corredor. El contraste usa todos los días a partir del 16 de diciembre, incluidos los cambios de calendario y las excepciones. En el origen se coteja la salida, en el destino se coteja la llegada y en cada punto intermedio coinciden tanto la llegada como la salida. Se exige el mismo orden sin saltos.

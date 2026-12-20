@@ -31,7 +31,18 @@ EXTREMADURA = {
     ("37397", "00297"): ("37606", "35400", 7),
     ("37399", "00299"): ("37606", "35400", 15),
 }
-DOCUMENTADAS = PAJARES | EXTREMADURA
+# EV02 del cuadro 161 de Transportes. El 34963 se reparte entre dos
+# números de AVE en días disjuntos. Los demás casos siguen en revisión.
+CALATAYUD = {
+    ("34853", "03153"): ("70600", "04040", 37),
+    ("34913", "03113"): ("70600", "04040", 12),
+    ("34942", "03142"): ("04040", "70600", 37),
+    ("34943", "03143"): ("70600", "04040", 31),
+    ("34963", "03063"): ("70600", "04040", 18),
+    ("34963", "03263"): ("70600", "04040", 5),
+    ("34982", "03182"): ("04040", "70600", 31),
+}
+DOCUMENTADAS = PAJARES | EXTREMADURA | CALATAYUD
 
 
 def solapes(trains, start):
@@ -82,15 +93,19 @@ def importados(path):
 
 def informe(pairs, numbers):
     checked = Counter()
+    usados = defaultdict(set)
     for key, days in sorted(pairs.items()):
         code, product, other, service, first, last, _ = key
         common = days & numbers.get(code, set()) & numbers.get(other, set())
         state = "revisar"
         if (code, other) in DOCUMENTADAS:
+            avant = (code, other) in CALATAYUD
+            comercial = "AVLO" if other in {"04121", "04190"} else "Intercity"
             if (
                 (first, last) != (DOCUMENTADAS[code, other][:2])
-                or product != "Regional"
-                or service != ("AVLO" if other in {"04121", "04190"} else "Intercity")
+                or product != ("AVANT" if avant else "Regional")
+                or service != ("AVE" if avant else comercial)
+                or (avant and key[6] != 2)
             ):
                 raise ValueError(f"Ha cambiado el servicio de {code}")
             if common != days:
@@ -100,6 +115,11 @@ def informe(pairs, numbers):
                 if (code, other) in EXTREMADURA
                 else "plazas documentadas #594"
             )
+            if avant:
+                state = "plazas documentadas #671"
+            if usados[code] & days:
+                raise ValueError(f"Más de un tren asignado a {code} en la misma fecha")
+            usados[code].update(days)
             checked[code, other] += len(common)
         yield (*key, len(days), len(common), state, ",".join(d.isoformat() for d in sorted(days)))
     for key, (_, _, count) in DOCUMENTADAS.items():
