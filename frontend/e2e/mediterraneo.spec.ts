@@ -103,10 +103,16 @@ test.describe('Línea de València a Camp de Tarragona: une la alta velocidad de
     // y de Madrid a Barcelona hay ya otros caminos por València, por Cuenca o por Albacete, que acaban por la
     // alta velocidad, por Vilafranca o por la costa de Tarragona, y uno que deja la alta velocidad en Camp de Tarragona
     const directos = findRoutes(grafo, 'madrid-puerta-de-atocha', 'barcelona-sants')
-    expect(directos.slice(0, 8).map((r) => r.length_km)).toEqual([620.1, 648.6, 660.5, 663.8, 681, 681.7, 689, 696.2])
+    // El Jalón y Caspe se pueden alcanzar por Sol o por Recoletos. Solo cambia el túnel de Madrid.
+    expect(directos.map(r => r.length_km)).toEqual([620.1, 648.6, 660.5, 661.5, 663.8, 681, 681.7, 682.8, 689, 690, 696.2, 696.2])
+    for (const i of [2, 6, 8]) {
+      expect(directos[i].line_ids[0]).toBe('enlace-atocha-chamartin')
+      expect(directos[i + 1].line_ids[0]).toBe('enlace-tunel-sol')
+      expect(directos[i + 1].segment_ids.slice(2)).toEqual(directos[i].segment_ids.slice(3))
+    }
     expect(directos[2].node_ids).toContain('cambiador-zaragoza-delicias')
-    expect(directos[5].node_ids).toContain('caspe')
-    expect(directos[7].node_ids).toContain('valls')
+    expect(directos[6].node_ids).toContain('caspe')
+    expect(directos[10].node_ids).toContain('valls')
     // Al cerrar la vía de contorno vuelven a caber las opciones de la costa y Almansa.
     const sinHenares = withClosures(emptyScenario(), ['madrid-guadalajara:hortaleza:odonnell'])
     const aBarcelona = findRoutes(grafo, 'madrid-puerta-de-atocha', 'barcelona-sants', sinHenares)
