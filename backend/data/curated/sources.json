@@ -22346,6 +22346,18 @@
       "coverage": "Línea convencional de Ourense a Santiago.",
       "notes": "Arco FFCC_TR360000001096 para la vía 289433480. Los extremos se ajustan a las bocas de OpenStreetMap. Original sin comprimir SHA-256 2c49e16315be0db0dc028a61f847dd7ec05a22378d0b4fadc9a4fe87d628c8fe.",
       "file": "raw/ign/ign-vedra-822_2026-12-20.gml.gz"
+    },
+    {
+      "id": "ign-os-casares-982",
+      "name": "Túnel de Os Casares, línea 982",
+      "publisher": "IGR-RT 2026 CC-BY 4.0 scne.es",
+      "url": "https://servicios.idee.es/wfs-inspire/transportes?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=tn-ra:RailwayLink&COUNT=750&BBOX=42.221,-7.788,42.256,-7.741,urn:ogc:def:crs:EPSG::4258",
+      "license": "CC BY 4.0",
+      "license_url": "https://www.ign.es/resources/licencia/Condiciones_licenciaUso_IGN.pdf",
+      "retrieved_on": "2026-12-20",
+      "coverage": "Entre Meamán y Taboadela, en el tramo Ponte Ambía – Taboadela.",
+      "notes": "Arco FFCC_TR320000000846 entre los extremos de la vía 516204230 de OpenStreetMap. Se mantiene la misma vía en ambas bocas. Los extremos se ajustan a las bocas de OpenStreetMap. Original sin comprimir SHA-256 b06e4e915f0afe0b1aeb6f33e156d43c92312f40e498475f209e24fdf86ec362.",
+      "file": "raw/ign/ign-os-casares-982_2026-12-20.gml.gz"
     }
   ]
 }

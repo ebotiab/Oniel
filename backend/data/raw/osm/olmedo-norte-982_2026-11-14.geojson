@@ -1,0 +1,25 @@
+{
+  "type": "Feature",
+  "id": "olmedo-norte-982",
+  "properties": {
+    "source": "© OpenStreetMap contributors, ODbL 1.0",
+    "relation": 4777980,
+    "ways": [
+      230981786
+    ],
+    "endpoint": 3799975630
+  },
+  "geometry": {
+    "type": "LineString",
+    "coordinates": [
+      [
+        -4.7259266,
+        41.2966007
+      ],
+      [
+        -4.7265107,
+        41.2967969
+      ]
+    ]
+  }
+}

@@ -3851,6 +3851,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
             + 3  # Callosa, Orihuela y Beniel, líneas 046 y 336 (IGN)
             + 4  # Cinco túneles del Eje Atlántico en las líneas 822 y 824 (IGN)
             + 6  # Diez túneles de Ourense a Santiago por la 082 y la 822 (IGN)
+            + 1  # Os Casares entre Meamán y Taboadela, línea 982 (IGN)
             + 1  # Ficha de Adif AV de la variante de Pajares, con los anchos de cada tubo
             + 4  # paradas del Jalón, dos relaciones y estudio de Transportes
             + 3  # dependencias y dos anejos del estudio de Hortaleza
@@ -4812,7 +4813,7 @@ async def test_closure_between_manzanares_and_ciudad_real_affects_the_diverted_t
     assert [a["length_km"] for a in res["alternatives"]] == [
         602.9,
         689.5,
-        764.9,
+        764.8,
         842.0,
         873.9,
         874.6,
@@ -4830,7 +4831,7 @@ async def test_closure_between_manzanares_and_ciudad_real_affects_the_diverted_t
     assert "Granada" in granada["note"]
     assert "merida-zafra-los-rosales" in resto[3]["line_ids"]
     assert by_cuenca["length_km"] == 602.9
-    assert by_pio["length_km"] == 764.9
+    assert by_pio["length_km"] == 764.8
 
 
 async def test_el_calculo_de_rodeos_deja_libre_el_hilo_de_la_api(
