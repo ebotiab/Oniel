@@ -15377,6 +15377,118 @@
               "35400"
             ]
           }
+        },
+        {
+          "source_id": "transportes-revision-osp-2024",
+          "trip_ids": [
+            "3485312026-12-18",
+            "3485312027-01-01"
+          ],
+          "regional_seat": {
+            "regional_number": "34853",
+            "ticket_product": "Avant",
+            "train_number": "03153",
+            "product": "AVE",
+            "stops": [
+              "70600",
+              "04040"
+            ]
+          }
+        },
+        {
+          "source_id": "transportes-revision-osp-2024",
+          "trip_ids": [
+            "3491312026-12-18",
+            "3491312027-01-01"
+          ],
+          "regional_seat": {
+            "regional_number": "34913",
+            "ticket_product": "Avant",
+            "train_number": "03113",
+            "product": "AVE",
+            "stops": [
+              "70600",
+              "04040"
+            ]
+          }
+        },
+        {
+          "source_id": "transportes-revision-osp-2024",
+          "trip_ids": [
+            "3494212026-12-18",
+            "3494212027-01-01"
+          ],
+          "regional_seat": {
+            "regional_number": "34942",
+            "ticket_product": "Avant",
+            "train_number": "03142",
+            "product": "AVE",
+            "stops": [
+              "04040",
+              "70600"
+            ]
+          }
+        },
+        {
+          "source_id": "transportes-revision-osp-2024",
+          "trip_ids": [
+            "3494312026-12-18",
+            "3494312026-12-26",
+            "3494312027-01-02",
+            "3494312027-01-07",
+            "3494322026-12-24",
+            "3494322026-12-31",
+            "3494322027-01-01",
+            "3494322027-01-05"
+          ],
+          "regional_seat": {
+            "regional_number": "34943",
+            "ticket_product": "Avant",
+            "train_number": "03143",
+            "product": "AVE",
+            "stops": [
+              "70600",
+              "04040"
+            ]
+          }
+        },
+        {
+          "source_id": "transportes-revision-osp-2024",
+          "trip_ids": [
+            "3496312026-12-18",
+            "3496312026-12-26",
+            "3496312027-01-02"
+          ],
+          "regional_seat": {
+            "regional_number": "34963",
+            "ticket_product": "Avant",
+            "train_number": "03063",
+            "other_train_numbers": [
+              "03263"
+            ],
+            "product": "AVE",
+            "stops": [
+              "70600",
+              "04040"
+            ]
+          }
+        },
+        {
+          "source_id": "transportes-revision-osp-2024",
+          "trip_ids": [
+            "3498212026-12-18",
+            "3498212027-01-01"
+          ],
+          "regional_seat": {
+            "regional_number": "34982",
+            "ticket_product": "Avant",
+            "train_number": "03182",
+            "product": "AVE",
+            "stops": [
+              "04040",
+              "70600"
+            ]
+          }
         }
       ]
     }
@@ -19747,7 +19859,7 @@
       "license": "Consulta de hechos. No se reproduce el documento.",
       "retrieved_on": "2026-12-17",
       "coverage": "Relación Madrid–Soria CR00 y servicios al valle del Jalón ER04 y CR02. Informe del 26 de septiembre de 2024. Plazas regionales en trenes de larga distancia de Valladolid y León a Asturias. Plazas regionales en Intercity entre Cáceres y Badajoz.",
-      "notes": "Las tablas 44 a 46 de las páginas 89 a 91 enumeran las estaciones atendidas antes del plan de transporte. La tabla 253 recoge los servicios de Soria. Los horarios históricos no acreditan circulaciones actuales. La relación ER04 y las matrices de viajeros de las figuras 111 y 112 permiten separar las paradas del tren de las paradas por carretera en el valle del Jalón. Las páginas 308 y 312 describen la venta de plazas regionales en trenes de larga distancia. Los números y las fechas de diciembre de 2026 y enero de 2027 proceden del horario de Renfe del 19 de diciembre. Se exigen las mismas paradas y horas en todo el recorrido del billete. La tabla 59 (p. 113) distingue los regionales que comparten tren con un servicio de larga distancia entre Cáceres y Badajoz. El horario del 19 de diciembre de 2026 permite identificar ocho parejas, con o sin parada en Mérida y Montijo. Se comprueban también los desdoblamientos del Intercity antes de relacionar las plazas de cada día."
+      "notes": "Las tablas 44 a 46 de las páginas 89 a 91 enumeran las estaciones atendidas antes del plan de transporte. La tabla 253 recoge los servicios de Soria. Los horarios históricos no acreditan circulaciones actuales. La relación ER04 y las matrices de viajeros de las figuras 111 y 112 permiten separar las paradas del tren de las paradas por carretera en el valle del Jalón. Las páginas 308 y 312 describen la venta de plazas regionales en trenes de larga distancia. Los números y las fechas de diciembre de 2026 y enero de 2027 proceden del horario de Renfe del 19 de diciembre. Se exigen las mismas paradas y horas en todo el recorrido del billete. La tabla 59 (p. 113) distingue los regionales que comparten tren con un servicio de larga distancia entre Cáceres y Badajoz. El horario del 19 de diciembre de 2026 permite identificar ocho parejas, con o sin parada en Mérida y Montijo. Se comprueban también los desdoblamientos del Intercity antes de relacionar las plazas de cada día. La tabla 161 (EV02, pág. 208) marca las plazas de Avant entre Calatayud y Zaragoza como compartidas en la oferta planificada. Consulta del 20 de diciembre de 2026. Para los seis números con un solo AVE coincidente por fecha se contrastan las horas y las dos paradas en el GTFS de Renfe del día 19. El 34963 coincide con dos números distintos en fechas separadas."
     },
     {
       "id": "adif-dependencias-henares",

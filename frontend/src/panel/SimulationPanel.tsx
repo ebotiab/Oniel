@@ -269,7 +269,7 @@ function TimedSimulation({ network, segment, operators, referenceDate, feedStart
                           </strong>{' '}
                           <span className="suave">
                             {shortStop(i.service.origin_name)} → {shortStop(i.service.destination_name)}
-                            {i.service.regional_number && ` · también como Regional ${i.service.regional_number} en este tramo`}
+                            {i.service.regional_number && ` · también como ${i.service.regional_product ?? 'Regional'} ${i.service.regional_number} en este tramo`}
                             {i.from_previous_day && ' · salió el día anterior'}
                             {i.from_next_day && ' · sale el día siguiente'}
                           </span>

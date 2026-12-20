@@ -964,6 +964,24 @@ Oniel dibuja la línea **por las dos estaciones**, porque es la que busca quien 
 - De la bifurcación Moncasi a la de Canal Imperial hay 25,7 km por Zaragoza-Delicias y 20,7 km por el baipás (5,0 km menos). De Les Torres de Sanui a Artesa de Lleida, 16,3 km por Lleida-Pirineus y 14,3 km por el baipás (2,0 km menos).
 - **Cada tren va por donde va.** El que para en Zaragoza-Delicias o en Lleida-Pirineus, o sale de la línea por ellas, cuenta en los tramos de la estación; el que no, en el baipás. Hasta #142 todos figuraban por las dos estaciones.
 
+**Plazas de Avant entre Calatayud y Zaragoza-Delicias (#671).** La [tabla 161 de la memoria de Transportes e Ineco](https://cdn.transportes.gob.es/portal-web-drupal/ferroviario/memoria_v-04_comun-2024-09-26.pdf#page=208) identifica los trenes que llevan plazas de Avant en la relación EV02. El documento de 2024 sirve para reconocer la modalidad. Para las fechas y las horas se usa el [horario de Renfe](https://ssl.renfe.com/gtransit/Fichero_AV_LD/google_transit.zip) de 19 de diciembre de 2026.
+
+De las 279 ofertas de Avant entre el 19 de diciembre y el 24 de enero de 2027, en 171 hay un único AVE que sale y llega a las mismas horas y recorre los mismos cuatro tramos en el mismo sentido. Se conservan ambos billetes en las estaciones. En el mapa y en la simulación se cuenta un tren por los dos billetes. La asociación se comprueba por día y termina donde termina el recorrido común.
+
+| Avant | AVE | Sentido | Días |
+|---|---|---|---:|
+| 34853 | 03153 | Zaragoza | 37 |
+| 34913 | 03113 | Zaragoza | 12 |
+| 34942 | 03142 | Calatayud | 37 |
+| 34943 | 03143 | Zaragoza | 31 |
+| 34963 | 03063 | Zaragoza | 18 |
+| 34963 | 03263 | Zaragoza | 5 |
+| 34982 | 03182 | Calatayud | 31 |
+
+Quedan sin emparejar 108 ofertas. La tabla de 2024 no menciona el 34862, que coincide con el 03252 en 22 fechas. El 34962 sale cuatro minutos después del 03162 en 37 fechas. Para el 34972 hay dos candidatos, el 03272 y el 10272, en 12 fechas. Lo mismo ocurre con el 34993, el 03393 y el 10393 en 37 fechas. Hasta aclararlo, los recuentos en los cuatro tramos pueden superar el número de trenes que pasan por ellos.
+
+El 21 de diciembre se descuentan cinco duplicados en cada tramo. Hay 95 trenes entre Calatayud y la bifurcación de Plasencia de Jalón, 84 hasta Moncasi, 62 hasta la bifurcación del cambiador de Zaragoza y 68 hasta Delicias. Los once trenes que dejan la línea por Plasencia de Jalón se siguen contando en el enlace.
+
 **Geometría revisada el 19 de diciembre de 2026 (#616).** La relación 11082425 de OpenStreetMap incluye la 050 y los dos ramales. Para que el trazado por las estaciones represente las líneas 054 y 056 se han fijado los pasos por las cuatro agujas y los dos andenes. Antes, el camino más corto desde la estación de Zaragoza tomaba la vía del sentido contrario y se juntaba con la directa unos 1,9 km antes de la bifurcación Canal Imperial. En Lleida ocurría algo parecido a los dos lados de la estación. Se representa una vez cada plataforma y se conservan las agujas comunes a las tres ramas de cada nudo.
 
 Entre L'Espluga de Francolí y Camp de Tarragona, las curvas de los túneles de Lilla y La Riba se toman de la sección 120500178 de Adif (V68) recortada entre las bocas. Los cuatro empalmes con el trazado de OSM miden menos de 3 m cada uno. En el inventario se han cotejado las curvas con los enlaces FFCC_TR430000001070 y FFCC_TR430000000631 del IGN. Se conservan las velocidades por tramo y el trazado de OSM entre los dos túneles.

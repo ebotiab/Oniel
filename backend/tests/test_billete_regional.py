@@ -144,3 +144,82 @@ def test_intercity_con_plazas_regionales_entre_caceres_y_badajoz() -> None:
         ("37399", "00299"): 15,
     }
     assert {n for n, d in fechas if d == DIA} == {"37390", "37392", "37397", "37399"}
+
+
+def test_el_mismo_avant_en_trenes_de_numeros_distintos_segun_la_fecha() -> None:
+    feed = _viajes()
+    oferta = feed.trips["oferta"]
+    feed.trips["oferta"] = replace(oferta, product="Avant")
+    tren = feed.trips["viaje"]
+    feed.service_dates["especial"] = {DIA, OTRO}
+    feed.service_dates["diario"] = {DIA}
+    feed.service_dates["segundo"] = {OTRO}
+    feed.trips["otro"] = replace(tren, trip_id="otro", service_id="segundo", train_number="05")
+    with pytest.raises(ValueError, match="billete"):
+        link_seats(feed, [CAMBIO])
+    plaza = PLAZA.model_copy(update={"ticket_product": "Avant", "other_train_numbers": ("05",)})
+    cambio = TripChange(source_id="prueba", trip_ids=["oferta"], regional_seat=plaza)
+    link_seats(feed, [cambio])
+    assert feed.shared_runs == {("oferta", DIA): "viaje", ("oferta", OTRO): "otro"}
+    # El segundo número no permite elegir a ciegas si coinciden ambos.
+    feed.service_dates["diario"].add(OTRO)
+    with pytest.raises(ValueError, match="único tren"):
+        link_seats(feed, [cambio])
+
+
+@pytest.mark.parametrize("otros", [("37",), ("04",), ("05", "05"), ("",)])
+def test_los_numeros_alternativos_se_distinguen_del_principal_y_la_oferta(
+    otros: tuple[str, ...],
+) -> None:
+    with pytest.raises(ValueError, match="oferta regional"):
+        TripChange(
+            source_id="prueba",
+            trip_ids=["oferta"],
+            regional_seat=PLAZA.model_copy(update={"other_train_numbers": otros}),
+        )
+
+
+def test_avant_de_calatayud_y_zaragoza_con_respaldo_de_la_ev02() -> None:
+    config = next(
+        f for f in load_feeds(SOURCES) if f.file.endswith("google_transit_av_ld_md_2026-12-19.zip")
+    )
+    feed = read_feed(
+        DATA_DIR / config.file, trip_changes=config.trip_changes, active_from=config.active_from
+    )
+    parejas: Counter[tuple[str, str]] = Counter()
+    fechas: set[tuple[str, dt.date]] = set()
+    pendientes: Counter[str] = Counter()
+    for billete in feed.trips.values():
+        par = tuple(s.stop_id for s in billete.stop_times)
+        if billete.product != "Avant" or set(par) != {"04040", "70600"}:
+            continue
+        n = billete.train_number
+        for dia in feed.service_dates[billete.service_id]:
+            assert DIA <= dia <= dt.date(2027, 1, 24)
+            assert (n, dia) not in fechas
+            fechas.add((n, dia))
+            id_tren = feed.shared_runs.get((billete.trip_id, dia))
+            if id_tren is None:
+                pendientes[n] += 1
+                continue
+            tren = feed.trips[id_tren]
+            assert tren.product == "AVE"
+            assert dia in feed.service_dates[tren.service_id]
+            assert par == (("70600", "04040") if int(n) % 2 else ("04040", "70600"))
+            paradas = [p.stop_id for p in tren.stop_times]
+            i = paradas.index(par[0])
+            assert paradas[i + 1] == par[1]
+            assert tren.stop_times[i].departure_s == billete.stop_times[0].departure_s
+            assert tren.stop_times[i + 1].arrival_s == billete.stop_times[1].arrival_s
+            parejas[n, tren.train_number] += 1
+    assert len(fechas) == 279
+    assert parejas == {
+        ("34853", "03153"): 37,
+        ("34913", "03113"): 12,
+        ("34942", "03142"): 37,
+        ("34943", "03143"): 31,
+        ("34963", "03063"): 18,
+        ("34963", "03263"): 5,
+        ("34982", "03182"): 31,
+    }
+    assert pendientes == {"34862": 22, "34962": 37, "34972": 12, "34993": 37}

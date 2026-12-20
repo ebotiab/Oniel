@@ -48,6 +48,7 @@ def _service(r: asyncpg.Record) -> ServiceOut:
     return ServiceOut(
         itinerary=_itinerary(r),
         regional_number=r.get("regional_number"),
+        regional_product=r.get("regional_product"),
         train_service_id=r.get("train_service_id"),
         id=r["id"],
         operator_id=r["operator_id"],
@@ -78,7 +79,7 @@ def _pass(r: asyncpg.Record) -> SegmentPass:
 #: Pasos del día $2. Cada consulta concreta el tramo o los tramos del parámetro $1.
 PASSES_SQL = f"""
     SELECT p.*, s.id, s.operator_id, s.train_number, s.product, s.origin_name, s.destination_name,
-           s.resolution, s.valid_from, s.valid_to, regional.train_number AS regional_number,
+           s.resolution, s.valid_from, s.valid_to, regional.train_number AS regional_number, regional.product AS regional_product,
            ARRAY(SELECT l FROM later_segment_passes l
                  WHERE (l.dataset_id, l.service_id, l.segment_id) =
                        (p.dataset_id, p.service_id, p.segment_id)
