@@ -158,11 +158,13 @@
       "name": "Bifurcación Torrejón de Velasco",
       "kind": "bifurcacion",
       "position": {
-        "lon": -3.75006,
-        "lat": 40.19457
+        "lon": -3.7496236,
+        "lat": 40.2010058
       },
       "reference_pk_km": 27.4,
-      "description": "Punto donde la línea de alta velocidad a Cuenca y Valencia, por la que van también los trenes de Albacete y Alicante, se separa de la de Andalucía."
+      "description": "Punto donde la línea de alta velocidad a Cuenca y Valencia, por la que van también los trenes de Albacete y Alicante, se separa de la de Andalucía.",
+      "adif_code": "B0900",
+      "source_id": "adif-dependencias-puestos-040"
     },
     {
       "id": "bif-yeles",

@@ -40,7 +40,7 @@ test.describe('Grafo de rutas en el cliente', () => {
       expect(findRoutes(grafo, desde, hasta, closureScenario(rosales)).map((r) => r.length_km)).toEqual([367.7])
       // Al cortar las dos salidas y la vía de Lora reaparecen los rodeos con un largo inicio común.
       const rutas = findRoutes(grafo, desde, hasta, scenarioFromCode(`c~${sierra};c~${rosales};c~${lora}`))
-      expect(rutas.map((ruta) => ruta.length_km)).toEqual([986.4, 986.4, 1238.5, 1238.5, 1239.2, 1239.2, 1267.2, 1267.2, 1267.9, 1267.9, 1288.7, 1288.7])
+      expect(rutas.map((ruta) => ruta.length_km)).toEqual([986.4, 986.4, 1238.5, 1238.5, 1239.2, 1239.2, 1267.4, 1267.4, 1268.1, 1268.1, 1288.7, 1288.7])
       // A la décima, el acceso a Santa Justa por la 010 y el de Majarabique empatan.
       for (let i = 0; i < rutas.length; i += 2) {
         expect(rutas.slice(i, i + 2).filter((r) => r.node_ids.includes('cambiador-majarabique'))).toHaveLength(1)

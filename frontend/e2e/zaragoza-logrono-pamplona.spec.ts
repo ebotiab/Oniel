@@ -80,14 +80,14 @@ test.describe('Líneas convencionales de Zaragoza a Logroño y de Castejón a Pa
     expect(aPamplona.line_ids).toEqual([LAV, EBRO, NAVARRA])
     // No se pasa de Recoletos a la alta velocidad en Chamartín.
     const [porZaragoza, porCasetas, porPio, porRecoletos] = findRoutes(grafo, ATOCHA, 'logrono')
-    expect(porCasetas.length_km).toBe(484.3)
+    expect(porCasetas.length_km).toBe(484.4)
     expect(porCasetas.line_ids).toEqual(['enlace-atocha-chamartin', 'madrid-guadalajara', 'guadalajara-casetas', EBRO])
     expect(porCasetas.node_ids).toContain('casetas')
     expect(porCasetas.node_ids).not.toContain('zaragoza-delicias')
     expect(porCasetas.reverse_node_ids).toEqual([])
     expect(porPio.length_km).toBe(534.4)
     expect(porPio.node_ids).toContain('madrid-principe-pio')
-    expect(porRecoletos.length_km).toBe(535.3)
+    expect(porRecoletos.length_km).toBe(535.4)
     expect(porRecoletos.node_ids).toContain('madrid-chamartin')
     for (const r of [porPio, porRecoletos]) {
       expect(r.line_ids).toContain('valladolid-burgos')

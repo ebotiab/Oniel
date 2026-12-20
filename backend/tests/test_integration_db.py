@@ -3830,6 +3830,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
             + 2  # La vía de Atocha y la dependencia de Adamuz
             + 1  # Los cuatro PAET situados con las dependencias de la 050
             + 1  # Los puestos de Pozorrubielos, Chinchilla y Bonete en la 042
+            + 1  # Seis puestos de la 040 por sus coordenadas en las dependencias de Adif
             + 1  # Ficha de Adif AV de la variante de Pajares, con los anchos de cada tubo
             + 4  # paradas del Jalón, dos relaciones y estudio de Transportes
             + 3  # dependencias y dos anejos del estudio de Hortaleza
@@ -4769,8 +4770,8 @@ async def test_closure_between_manzanares_and_ciudad_real_affects_the_diverted_t
     assert [a["length_km"] for a in res["alternatives"]] == [
         602.9,
         689.5,
-        764.7,
-        841.8,
+        764.9,
+        842.0,
         873.9,
         874.6,
         891.5,
@@ -4787,7 +4788,7 @@ async def test_closure_between_manzanares_and_ciudad_real_affects_the_diverted_t
     assert "Granada" in granada["note"]
     assert "merida-zafra-los-rosales" in resto[3]["line_ids"]
     assert by_cuenca["length_km"] == 602.9
-    assert by_pio["length_km"] == 764.7
+    assert by_pio["length_km"] == 764.9
 
 
 async def test_el_calculo_de_rodeos_deja_libre_el_hilo_de_la_api(
@@ -5020,8 +5021,8 @@ async def test_routes_between_madrid_and_ciudad_real(client: httpx.AsyncClient) 
     assert [route["length_km"] for route in body["routes"]] == [170.9, 260.5]
     wide = {"from": "madrid-puerta-de-atocha", "to": "ciudad-real"}
     # Con un tope de 4 entra, en cambio, el que va por Cuenca hasta Albacete y vuelve por Alcázar
-    # de San Juan (558,2 km): se aparta del más corto en Torrejón de Velasco y recorre 529,4 km
-    # para lo que aquel hace en 142,1 km, 3,7 veces.
+    # de San Juan (558,2 km): se aparta del más corto en Torrejón de Velasco y recorre 530,1 km
+    # para lo que aquel hace en 142,8 km, 3,7 veces.
     r = await client.get("/api/routes", params={**wide, "max_ratio": "4"})
     assert [route["length_km"] for route in r.json()["routes"]] == [
         170.9,
@@ -5038,7 +5039,7 @@ async def test_routes_between_madrid_and_ciudad_real(client: httpx.AsyncClient) 
         677.8,
         678.5,
         694.9,
-        847.1,
+        847.0,
         # Tres recorridos por la 516 y Los Rosales antes de pasar por Huelva.
         937.6,
         938.3,
@@ -5078,7 +5079,7 @@ async def test_routes_between_madrid_and_ciudad_real(client: httpx.AsyncClient) 
     teruel = r.json()["routes"][-1]
     assert teruel["length_km"] == 1118.4
     assert teruel["reverse_node_ids"] == ["zaragoza-delicias", "sagunt"]
-    assert body["routes"][0]["time_min"] == 39
+    assert body["routes"][0]["time_min"] == 40
     assert "velocidad habitual" in body["method"]
     assert all(route["interruptions"] == [] for route in body["routes"])
 
@@ -5639,7 +5640,7 @@ async def test_alternatives_count_the_trains_of_each_segment(client: httpx.Async
         "cordoba-sevilla-convencional",
         "sevilla-huelva",
     ]
-    assert (top["alternative"]["extra_km"], top["alternative"]["extra_min"]) == (99.5, 126)
+    assert (top["alternative"]["extra_km"], top["alternative"]["extra_min"]) == (99.5, 125)
     # qué tramos dejan a sus trenes sin otro camino, uno por uno
     assert_alternatives_of_13_november_2026(AlternativesOut.model_validate(out))
     # otro día, otros trenes

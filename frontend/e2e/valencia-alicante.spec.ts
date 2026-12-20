@@ -54,7 +54,7 @@ test.describe('Línea de València a Alicante por Xàtiva', () => {
     expect(rutas[0].node_ids).toContain('caudete')
     expect(rutas[0].node_ids).not.toContain('la-encina')
     const desdeMadrid = findRoutes(grafo, 'madrid-chamartin', ALICANTE)
-    expect(desdeMadrid.find((r) => r.length_km === 461.3)?.node_ids).toContain('almansa')
+    expect(desdeMadrid.find((r) => r.length_km === 461.4)?.node_ids).toContain('almansa')
   })
 
   test('la alta velocidad en obras y el tercer carril figuran como proyectos, no como línea', () => {

@@ -121,7 +121,7 @@ def test_lengths_tracks_and_speeds(nets: dict[str, BuiltNetwork]) -> None:
         "madrid-nuevos-ministerios",
         "madrid-chamartin",
     ]
-    assert [round(s.length_km, 1) for s in madrid.segments] == [1.8, 2.7, 3.1]
+    assert [round(s.length_km, 1) for s in madrid.segments] == [1.8, 2.7, 3.2]
     assert {(s.tracks, s.max_speed_kmh) for s in madrid.segments} == {(2, 60)}
     assert all(n.offset_m < 300 for net in nets.values() for n in net.nodes)
 

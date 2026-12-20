@@ -61,7 +61,7 @@ test.describe('La línea de alta velocidad Albacete – Alicante', () => {
     await expect(recorridos.nth(0)).toContainText('Por Alcázar de San Juan')
     await expect(recorridos.nth(0)).toContainText('277,6 km · 1 h 46 min sin paradas')
     await expect(recorridos.nth(1).locator('.recorrido-titulo')).toHaveText('Por Cuenca')
-    await expect(recorridos.nth(1)).toContainText('313,8 km · 1 h 5 min sin paradas')
+    await expect(recorridos.nth(1)).toContainText('313,8 km · 1 h 6 min sin paradas')
     await expect(recorridos.nth(1)).toContainText('Pasa por Cuenca.')
   })
 
