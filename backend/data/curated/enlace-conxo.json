@@ -13,7 +13,7 @@
     "reference_length_km": 1.054,
     "link_of": "eje-atlantico",
     "link_reversal_at": "santiago",
-    "description": "El enlace de Conxo permite viajar entre Ourense y Vigo-Urzáiz sin entrar en la estación de Santiago de Compostela. El otro recorrido llega al andén, donde el tren cambia de sentido para continuar.\n\nDesde Ourense los dos caminos comparten la vía hasta la bifurcación de Conxo. Allí nace el enlace, que llega al Eje Atlántico en la bifurcación Río Sar. Desde Río Sar se sigue hacia Vilagarcía de Arousa y Vigo.\n\nEl 17 de noviembre de 2026 Renfe situó aquí el AVE 04515 hacia Vigo y el 04384 hacia Ourense. Las horas de paso por las bifurcaciones son estimadas. Para el 11 de diciembre Renfe publica sus paradas y horas comerciales. Su itinerario ese día está pendiente de confirmar.",
+    "description": "El enlace de Conxo permite viajar entre Ourense y Vigo-Urzáiz sin entrar en la estación de Santiago de Compostela. El otro recorrido llega al andén, donde el tren cambia de sentido para continuar.\n\nDesde Ourense los dos caminos comparten la vía hasta la bifurcación de Conxo. Allí nace el enlace, que llega al Eje Atlántico en la bifurcación Río Sar. Desde Río Sar se sigue hacia Vilagarcía de Arousa y Vigo.\n\nEl 11 de diciembre de 2026 los AVE 04515 hacia Vigo y 04384 hacia Ourense pasaron por el enlace según las posiciones publicadas por Renfe. El registro permite seguir 52 pasos entre noviembre y diciembre, 23 hacia Vigo y 29 hacia Ourense. Las horas de paso por las bifurcaciones son estimadas.\n\nPara las demás fechas se pueden consultar las paradas y las horas comerciales. Si el recorrido no se ha podido confirmar, los trenes no se suman al recuento del enlace.",
     "verification_source_id": "adif-tramo-842",
     "geometry_source": {
       "source_id": "osm-vias-santiago-sur",
@@ -153,9 +153,58 @@
         {
           "operator_id": "renfe",
           "train_number": "04515",
-          "date": "2026-11-17",
+          "date": "2026-11-09",
           "from_stop_id": "22100",
-          "source_id": "renfe-conxo-04515"
+          "source_id": "renfe-conxo-valfiguer-20261220"
+        },
+        {
+          "operator_id": "renfe",
+          "train_number": "04384",
+          "date": "2026-11-11",
+          "from_stop_id": "23008",
+          "source_id": "renfe-conxo-valfiguer-20261220"
+        },
+        {
+          "operator_id": "renfe",
+          "train_number": "04515",
+          "date": "2026-11-11",
+          "from_stop_id": "22100",
+          "source_id": "renfe-conxo-valfiguer-20261220"
+        },
+        {
+          "operator_id": "renfe",
+          "train_number": "04384",
+          "date": "2026-11-14",
+          "from_stop_id": "23008",
+          "source_id": "renfe-conxo-valfiguer-20261220"
+        },
+        {
+          "operator_id": "renfe",
+          "train_number": "04515",
+          "date": "2026-11-14",
+          "from_stop_id": "22100",
+          "source_id": "renfe-conxo-valfiguer-20261220"
+        },
+        {
+          "operator_id": "renfe",
+          "train_number": "04384",
+          "date": "2026-11-15",
+          "from_stop_id": "23008",
+          "source_id": "renfe-conxo-valfiguer-20261220"
+        },
+        {
+          "operator_id": "renfe",
+          "train_number": "04384",
+          "date": "2026-11-16",
+          "from_stop_id": "23008",
+          "source_id": "renfe-conxo-valfiguer-20261220"
+        },
+        {
+          "operator_id": "renfe",
+          "train_number": "04515",
+          "date": "2026-11-16",
+          "from_stop_id": "22100",
+          "source_id": "renfe-conxo-valfiguer-20261220"
         },
         {
           "operator_id": "renfe",
@@ -163,6 +212,307 @@
           "date": "2026-11-17",
           "from_stop_id": "23008",
           "source_id": "renfe-conxo-04384"
+        },
+        {
+          "operator_id": "renfe",
+          "train_number": "04515",
+          "date": "2026-11-17",
+          "from_stop_id": "22100",
+          "source_id": "renfe-conxo-04515"
+        },
+        {
+          "operator_id": "renfe",
+          "train_number": "04384",
+          "date": "2026-11-18",
+          "from_stop_id": "23008",
+          "source_id": "renfe-conxo-valfiguer-20261220"
+        },
+        {
+          "operator_id": "renfe",
+          "train_number": "04515",
+          "date": "2026-11-18",
+          "from_stop_id": "22100",
+          "source_id": "renfe-conxo-valfiguer-20261220"
+        },
+        {
+          "operator_id": "renfe",
+          "train_number": "04384",
+          "date": "2026-11-19",
+          "from_stop_id": "23008",
+          "source_id": "renfe-conxo-valfiguer-20261220"
+        },
+        {
+          "operator_id": "renfe",
+          "train_number": "04515",
+          "date": "2026-11-19",
+          "from_stop_id": "22100",
+          "source_id": "renfe-conxo-valfiguer-20261220"
+        },
+        {
+          "operator_id": "renfe",
+          "train_number": "04384",
+          "date": "2026-11-20",
+          "from_stop_id": "23008",
+          "source_id": "renfe-conxo-valfiguer-20261220"
+        },
+        {
+          "operator_id": "renfe",
+          "train_number": "04515",
+          "date": "2026-11-20",
+          "from_stop_id": "22100",
+          "source_id": "renfe-conxo-valfiguer-20261220"
+        },
+        {
+          "operator_id": "renfe",
+          "train_number": "04384",
+          "date": "2026-11-22",
+          "from_stop_id": "23008",
+          "source_id": "renfe-conxo-valfiguer-20261220"
+        },
+        {
+          "operator_id": "renfe",
+          "train_number": "04384",
+          "date": "2026-11-24",
+          "from_stop_id": "23008",
+          "source_id": "renfe-conxo-valfiguer-20261220"
+        },
+        {
+          "operator_id": "renfe",
+          "train_number": "04515",
+          "date": "2026-11-24",
+          "from_stop_id": "22100",
+          "source_id": "renfe-conxo-valfiguer-20261220"
+        },
+        {
+          "operator_id": "renfe",
+          "train_number": "04384",
+          "date": "2026-11-26",
+          "from_stop_id": "23008",
+          "source_id": "renfe-conxo-valfiguer-20261220"
+        },
+        {
+          "operator_id": "renfe",
+          "train_number": "04515",
+          "date": "2026-11-26",
+          "from_stop_id": "22100",
+          "source_id": "renfe-conxo-valfiguer-20261220"
+        },
+        {
+          "operator_id": "renfe",
+          "train_number": "04384",
+          "date": "2026-11-28",
+          "from_stop_id": "23008",
+          "source_id": "renfe-conxo-valfiguer-20261220"
+        },
+        {
+          "operator_id": "renfe",
+          "train_number": "04515",
+          "date": "2026-11-28",
+          "from_stop_id": "22100",
+          "source_id": "renfe-conxo-valfiguer-20261220"
+        },
+        {
+          "operator_id": "renfe",
+          "train_number": "04384",
+          "date": "2026-11-29",
+          "from_stop_id": "23008",
+          "source_id": "renfe-conxo-valfiguer-20261220"
+        },
+        {
+          "operator_id": "renfe",
+          "train_number": "04384",
+          "date": "2026-11-30",
+          "from_stop_id": "23008",
+          "source_id": "renfe-conxo-valfiguer-20261220"
+        },
+        {
+          "operator_id": "renfe",
+          "train_number": "04515",
+          "date": "2026-11-30",
+          "from_stop_id": "22100",
+          "source_id": "renfe-conxo-valfiguer-20261220"
+        },
+        {
+          "operator_id": "renfe",
+          "train_number": "04384",
+          "date": "2026-12-01",
+          "from_stop_id": "23008",
+          "source_id": "renfe-conxo-valfiguer-20261220"
+        },
+        {
+          "operator_id": "renfe",
+          "train_number": "04515",
+          "date": "2026-12-01",
+          "from_stop_id": "22100",
+          "source_id": "renfe-conxo-valfiguer-20261220"
+        },
+        {
+          "operator_id": "renfe",
+          "train_number": "04384",
+          "date": "2026-12-02",
+          "from_stop_id": "23008",
+          "source_id": "renfe-conxo-valfiguer-20261220"
+        },
+        {
+          "operator_id": "renfe",
+          "train_number": "04515",
+          "date": "2026-12-02",
+          "from_stop_id": "22100",
+          "source_id": "renfe-conxo-valfiguer-20261220"
+        },
+        {
+          "operator_id": "renfe",
+          "train_number": "04384",
+          "date": "2026-12-03",
+          "from_stop_id": "23008",
+          "source_id": "renfe-conxo-valfiguer-20261220"
+        },
+        {
+          "operator_id": "renfe",
+          "train_number": "04515",
+          "date": "2026-12-03",
+          "from_stop_id": "22100",
+          "source_id": "renfe-conxo-valfiguer-20261220"
+        },
+        {
+          "operator_id": "renfe",
+          "train_number": "04384",
+          "date": "2026-12-04",
+          "from_stop_id": "23008",
+          "source_id": "renfe-conxo-valfiguer-20261220"
+        },
+        {
+          "operator_id": "renfe",
+          "train_number": "04384",
+          "date": "2026-12-06",
+          "from_stop_id": "23008",
+          "source_id": "renfe-conxo-valfiguer-20261220"
+        },
+        {
+          "operator_id": "renfe",
+          "train_number": "04384",
+          "date": "2026-12-07",
+          "from_stop_id": "23008",
+          "source_id": "renfe-conxo-valfiguer-20261220"
+        },
+        {
+          "operator_id": "renfe",
+          "train_number": "04384",
+          "date": "2026-12-08",
+          "from_stop_id": "23008",
+          "source_id": "renfe-conxo-valfiguer-20261220"
+        },
+        {
+          "operator_id": "renfe",
+          "train_number": "04384",
+          "date": "2026-12-11",
+          "from_stop_id": "23008",
+          "source_id": "renfe-conxo-valfiguer-20261220"
+        },
+        {
+          "operator_id": "renfe",
+          "train_number": "04515",
+          "date": "2026-12-11",
+          "from_stop_id": "22100",
+          "source_id": "renfe-conxo-valfiguer-20261220"
+        },
+        {
+          "operator_id": "renfe",
+          "train_number": "04384",
+          "date": "2026-12-12",
+          "from_stop_id": "23008",
+          "source_id": "renfe-conxo-valfiguer-20261220"
+        },
+        {
+          "operator_id": "renfe",
+          "train_number": "04515",
+          "date": "2026-12-12",
+          "from_stop_id": "22100",
+          "source_id": "renfe-conxo-valfiguer-20261220"
+        },
+        {
+          "operator_id": "renfe",
+          "train_number": "04384",
+          "date": "2026-12-14",
+          "from_stop_id": "23008",
+          "source_id": "renfe-conxo-valfiguer-20261220"
+        },
+        {
+          "operator_id": "renfe",
+          "train_number": "04515",
+          "date": "2026-12-14",
+          "from_stop_id": "22100",
+          "source_id": "renfe-conxo-valfiguer-20261220"
+        },
+        {
+          "operator_id": "renfe",
+          "train_number": "04384",
+          "date": "2026-12-15",
+          "from_stop_id": "23008",
+          "source_id": "renfe-conxo-valfiguer-20261220"
+        },
+        {
+          "operator_id": "renfe",
+          "train_number": "04515",
+          "date": "2026-12-15",
+          "from_stop_id": "22100",
+          "source_id": "renfe-conxo-valfiguer-20261220"
+        },
+        {
+          "operator_id": "renfe",
+          "train_number": "04384",
+          "date": "2026-12-16",
+          "from_stop_id": "23008",
+          "source_id": "renfe-conxo-valfiguer-20261220"
+        },
+        {
+          "operator_id": "renfe",
+          "train_number": "04515",
+          "date": "2026-12-16",
+          "from_stop_id": "22100",
+          "source_id": "renfe-conxo-valfiguer-20261220"
+        },
+        {
+          "operator_id": "renfe",
+          "train_number": "04384",
+          "date": "2026-12-17",
+          "from_stop_id": "23008",
+          "source_id": "renfe-conxo-valfiguer-20261220"
+        },
+        {
+          "operator_id": "renfe",
+          "train_number": "04515",
+          "date": "2026-12-17",
+          "from_stop_id": "22100",
+          "source_id": "renfe-conxo-valfiguer-20261220"
+        },
+        {
+          "operator_id": "renfe",
+          "train_number": "04384",
+          "date": "2026-12-18",
+          "from_stop_id": "23008",
+          "source_id": "renfe-conxo-valfiguer-20261220"
+        },
+        {
+          "operator_id": "renfe",
+          "train_number": "04515",
+          "date": "2026-12-18",
+          "from_stop_id": "22100",
+          "source_id": "renfe-conxo-valfiguer-20261220"
+        },
+        {
+          "operator_id": "renfe",
+          "train_number": "04384",
+          "date": "2026-12-19",
+          "from_stop_id": "23008",
+          "source_id": "renfe-conxo-valfiguer-20261220"
+        },
+        {
+          "operator_id": "renfe",
+          "train_number": "04515",
+          "date": "2026-12-19",
+          "from_stop_id": "22100",
+          "source_id": "renfe-conxo-valfiguer-20261220"
         }
       ]
     }

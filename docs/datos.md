@@ -199,6 +199,7 @@
 | `adif-828-puesta-ertms` | Puesta en servicio del ERTMS de Portela | Adif | Consulta pública, resumen propio | 18/12/2026 |
 | `adif-tramo-842` | Extremos, 1.054 m de catálogo y vía única | Adif | © Adif, atribución | 2026-11-27 |
 | `adif-dr-842` | Ancho, alimentación y puesta en servicio de ERTMS N1 | Adif | Consulta pública, © Adif | 2026-11-27 |
+| `renfe-conxo-valfiguer-20261220` | [Archivo de posiciones del 04515 y el 04384](https://trenes.valfiguer.com/datos) | Renfe Data (data.renfe.com), datos normalizados por trenes.valfiguer.com (Valfiguer) | CC BY 4.0 | 2026-12-20 |
 | `renfe-conxo-04515` y `renfe-conxo-04384` | Posiciones del 17/11/2026 en la 842, hacia Vigo y hacia Ourense | Renfe Viajeros, capturas del visor | CC BY 4.0 | 2026-11-27 |
 | `wikipedia-lav-ourense-santiago` | PK, velocidades, ancho y fecha de apertura del tramo Ourense–Santiago (verificación) | Colaboradores de Wikipedia | CC BY-SA 4.0 | 2026-11-18 |
 | `wikipedia-eje-atlantico` | Longitud, vía doble, estaciones, velocidad y fechas de apertura por tramos de la línea A Coruña–Santiago–Vigo (verificación) | Colaboradores de Wikipedia | CC BY-SA 4.0 | 2026-11-18 |
@@ -346,7 +347,7 @@ Los operadores de trenes de cada línea se declaran en `operators` de su especif
 
 | Operador | Líneas | Horarios | Fuente |
 |---|---|---|---|
-| Renfe Viajeros (`renfe`) | todas las líneas salvo la de ancho estándar de Portbou, los baipases y los enlaces, incluidos Pamplona–Altsasu y su enlace hacia Vitoria, los seis Avant de la 014 y dos pasos fechados de AVE por la 842 | Cargados | `renfe-gtfs-av-ld-md`, CC BY 4.0 |
+| Renfe Viajeros (`renfe`) | todas las líneas salvo la de ancho estándar de Portbou, los baipases y los enlaces, incluidos Pamplona–Altsasu y su enlace hacia Vitoria, los seis Avant de la 014 y los pasos fechados de AVE por la 842 | Cargados | `renfe-gtfs-av-ld-md`, CC BY 4.0 |
 | Ouigo España (`ouigo`) | LAV Madrid – Sevilla, LAV Córdoba – Málaga, LAV Madrid – Zaragoza – Barcelona, LAV Madrid – Cuenca – Valencia, LAV Albacete – Alicante, LAV Monforte del Cid – Murcia y LAV Madrid – Segovia – Valladolid | Histórico hasta el 12 de diciembre de 2026 | `ouigo-gtfs-nap`, licencia de datos abiertos del Ministerio de Transportes |
 | Comboios de Portugal (`cp`) | Badajoz – Frontera de Elvas | Cargados, producto Regional | `cp-raiano` y `cp-linha-leste`, solo los datos de los cuatro servicios |
 | FGC (`fgc`) | Lleida – La Pobla de Segur | Cargados, producto Regional de la RL2 | `fgc-rl2`, CC BY 4.0 |
@@ -393,7 +394,7 @@ El [refresco de diciembre](#el-fichero-del-16-de-diciembre-de-2026) recoge las c
 | Alta velocidad Olmedo – Zamora – Ourense (982 y 822), desde la bifurcación Medina | `lav-olmedo-ourense` | 328,3 km | 17 (1 compartido) | 16 (7 de vía única) | 199 (100 AVE, 58 Intercity y 41 AVLO) |
 | Alta velocidad Ourense – Santiago de Compostela (082 y 822 en las etiquetas de OSM) | `lav-ourense-santiago` | 88,0 km | 5 (1 compartido) | 4 (1 de vía única) | 51 el 18/12 |
 | Convencional Ourense – O Carballiño – Santiago de Compostela (Adif 822) | `conv-ourense-santiago` | 125,4 km | 8 (2 compartidos) | 7 de vía única | 6 el 18/12 |
-| Enlace de Conxo (Adif 842) | `enlace-conxo` | 1,0 km | 2 compartidos | 1 de vía única | 2 AVE acreditados el 17/11, 0 pasos acreditados el 11/12 |
+| Enlace de Conxo (Adif 842) | `enlace-conxo` | 1,0 km | 2 compartidos | 1 de vía única | 2 AVE acreditados el 17/11 y otros 2 el 11/12 |
 | Alta velocidad A Coruña – Santiago – Vigo, el Eje Atlántico (822, 824 y 850 en las etiquetas de OSM) | `eje-atlantico` | 155,3 km | 18 (1 compartido) | 17 de vía doble | 87 el 18/12 |
 | Convencional Angueira – Vilagarcía de Arousa (Adif 818) | `angueira-vilagarcia` | 27,7 km | 6 (2 compartidos) | 5 de vía única | 20 el 18/12 |
 | Convencional Faxil – San Amaro (Adif 828) | `faxil-san-amaro` | 4,3 km | 3 (2 compartidos) | 2 de vía única | 2 el 18/12 |
@@ -1594,9 +1595,13 @@ Verificación:
 | Día | Hacia Vigo | Hacia Ourense | Paso por la 842 |
 | --- | --- | --- | --- |
 | 17/11/2026 | 04515, `0451512026-11-16` | 04384, `0438412026-11-16` | Dos observaciones de Renfe, una por sentido |
-| 11/12/2026 | 04515, Ourense 13:42 → Vigo 15:16 | 04384, Vigo 17:25 → Ourense 18:52 | Itinerario pendiente de confirmar para ambos |
+| 11/12/2026 | 04515, Ourense 13:42 → Vigo 15:16 | 04384, Vigo 17:25 → Ourense 18:52 | Dos posiciones interiores del enlace, a las 14:23 y las 18:24 |
 
-El 11/12 hay otros cinco directos por sentido con parada en Santiago. Hacia Vigo son 04475, 04565, 04975, 00622 y 37722. Hacia Ourense son 04464, 04494, 04254, 00621 y 37621. Se conservan los números que comparten horario y los permisos comerciales. Se cuentan 45 pasos hasta la aguja de Conxo, 43 en el brazo hacia Santiago, 53 entre Santiago y Río Sar y 55 entre Río Sar y Osebe. Ningún servicio de ese día recibe un paso por la 842. En los tres ficheros la partición del tramo añade respectivamente 288, 258 y 249 pasos estimados. La 842 aporta dos pasos fechados por edición. El total de viajes y los pasos publicados se conservan.
+El 11/12 hay otros cinco directos por sentido con parada en Santiago. Hacia Vigo son 04475, 04565, 04975, 00622 y 37722. Hacia Ourense son 04464, 04494, 04254, 00621 y 37621. Se conservan los números que comparten horario y los permisos comerciales. Se cuentan 45 pasos hasta la aguja de Conxo, 43 en el brazo hacia Santiago, 53 entre Santiago y Río Sar y 55 entre Río Sar y Osebe. Los dos AVE sin parada en Santiago cuentan en la 842. En la primera carga de noviembre, la partición del tramo añadió 288, 258 y 249 pasos estimados en las tres ediciones. La revisión de diciembre añade evidencia de paso a los viajes ya publicados, sin crear circulaciones.
+
+**Contraste de las posiciones del 8 de noviembre al 19 de diciembre de 2026.** [Revisión del 20 de diciembre](https://github.com/ebotiab/Oniel/issues/660). El archivo de Valfiguer conserva los mensajes de posición de Renfe. Pueden incluir estimaciones. Se guardan las 23.314 filas completas de estos dos números, con una sola cabecera, y se cotejan los calendarios de las siete ediciones de Renfe. Para el día se toma la recepción del mensaje en hora peninsular. El identificador de la emisión en directo no siempre coincide con el de la edición que usa Oniel. Se comprueba que en el calendario haya un solo viaje con ese número, las seis paradas y el sentido correspondiente.
+
+Se exige un punto a cinco metros o menos de la 842 y a más de cincuenta de los demás tramos del catálogo de Adif. En diez minutos deben verse también las dos ramas, de Ourense a Vilagarcía o a la inversa, con el mismo identificador en directo y sin penetrar en los brazos de Santiago. Las posiciones repetidas de un viaje no añaden pasos. Se confirman 23 hacia Vigo y 29 hacia Ourense en 30 días distintos. Se conservan las dos fuentes del 17 de noviembre. De los 52 pasos, 50 coinciden con la edición que consulta la aplicación para ese día, 48 más que antes. Los dos del 14 de diciembre constan en las ediciones de noviembre. La del 16 de diciembre, que se consulta para los días 13 y 14, solo incluye el 05203 en esas fechas. En el enlace se avisa del horario parcial de Renfe. El límite se aplica por fecha incluso si se mantiene el identificador de viaje. El 10 de diciembre se siguen mostrando las horas comerciales sin atribuirles un paso por la 842.
 
 **Lo aprendido al asignar un itinerario observado.** La regla identifica el patrón comercial Madrid–Zamora–Ourense–Vilagarcía–Pontevedra–Vigo y su inverso. Se registra la fuente del paso por operador, número, sentido y día de circulación. En la base, cada fecha del servicio conserva su propia atribución. Los recuentos, históricos y fichas usan la misma vista de pasos fechados. Para interpolar los pasos comunes, la distancia mínima entre agujas solo interviene como referencia. En Valladolid y Olmedo la regla específica se detiene en Ourense, antes de la elección entre ambos brazos. Un refresco del horario puede cambiar el identificador o conservarlo sin ampliar la vigencia de la posición observada.
 
