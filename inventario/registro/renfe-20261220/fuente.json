@@ -1,0 +1,12 @@
+{
+  "archivo": "originales/google_transit_av_ld_md_2026-12-20.zip",
+  "autor": "Renfe Viajeros",
+  "ficha": "https://data.renfe.com/dataset/horarios-de-alta-velocidad-larga-distancia-y-media-distancia",
+  "licencia": "CC BY 4.0",
+  "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+  "origen": "https://ssl.renfe.com/gtransit/Fichero_AV_LD/google_transit.zip",
+  "descarga": "2026-12-20",
+  "consulta": "2026-12-20T02:01:02+01:00",
+  "sha256": "3a2b896e97cb0b9a6cc29c3544c7b67ddc6cbfab3149308e00c70f7bbd2f4d94",
+  "uso": "Cotejo de la oferta desde el 20 de diciembre y de los cambios en el histórico de los días 18 y 19."
+}
