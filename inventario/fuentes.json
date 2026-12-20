@@ -5256,5 +5256,29 @@
     "consulta": "2026-12-19T16:00:25+01:00",
     "sha256": "cd65261584abb2451aa7b558c4682235b24f08b09346a590f954d8e9afa815ac",
     "archivo": "originales/ign-alacant-anchos_2026-12-19.json.gz"
+  },
+  "ign-gobantes-030": {
+    "autor": "IGR-RT 2026 CC-BY 4.0 scne.es",
+    "edición": "Consulta del servicio WFS del 19 de diciembre de 2026",
+    "ficha": "https://www.ign.es/web/ign/portal/politica-datos",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://www.ign.es/resources/licencia/Condiciones_licenciaUso_IGN.pdf",
+    "uso": "Los dos tubos de Abdalajís en la 030. Se contrastan las bocas y el arco de la sección 140300075 del catálogo de Adif.",
+    "origen": "https://servicios.idee.es/wfs-inspire/transportes?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=tn-ra:RailwayLink&COUNT=750&BBOX=36.905197,-4.738089,36.964913,-4.722899,urn:ogc:def:crs:EPSG::4258",
+    "consulta": "2026-12-19T15:59:48+01:00",
+    "sha256": "132423a3c0c70f6dfd366a14ab4b949b3649f2f3a2bba0747a3e064daa245c4e",
+    "archivo": "originales/ign-gobantes-030_2026-12-19.gml.gz"
+  },
+  "ign-gobantes-anchos": {
+    "autor": "IGR-RT 2026 CC-BY 4.0 scne.es",
+    "edición": "Consulta del servicio WFS del 19 de diciembre de 2026",
+    "ficha": "https://www.ign.es/web/ign/portal/politica-datos",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://www.ign.es/resources/licencia/Condiciones_licenciaUso_IGN.pdf",
+    "uso": "Ancho nominal en milímetros de 2 enlaces del IGN. Respuestas GetFeatureById con XML íntegro, URL, hora y huella de cada consulta.",
+    "origen": "https://servicios.idee.es/wfs-inspire/transportes?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+    "consulta": "2026-12-19T16:12:30+01:00",
+    "sha256": "d54070f65cd2126a8b61aefd210c25c2e012f72ec77520165065a84a4c603e98",
+    "archivo": "originales/ign-gobantes-anchos_2026-12-19.json.gz"
   }
 }
