@@ -19,11 +19,48 @@ def read(path: str) -> list[dict[str, str]]:
         return list(csv.DictReader(source, delimiter="\t"))
 
 
+def revisiones(ejes, plan):
+    """Asignar una vez cada eje parcial, incluidas las dudas de itinerario sin déficit de metros."""
+    abiertos = set()
+    conocidos = set()
+    for fila in ejes:
+        codigo = fila["id"]
+        if codigo in conocidos:
+            raise ValueError(f"Eje repetido: {codigo}")
+        conocidos.add(codigo)
+        objetivo, coincidente, revisado = (
+            int(fila[campo + "_m"]) for campo in ("referencia", "coincidencia", "revisado")
+        )
+        if not (0 <= revisado <= coincidente <= objetivo and objetivo > 0):
+            raise ValueError(f"Longitudes incoherentes para {codigo}")
+        if coincidente > 0 and revisado < objetivo and objetivo - coincidente < 30_000:
+            abiertos.add(codigo)
+    asignacion = {}
+    grupos = set()
+    activos = set()
+    for fila in plan:
+        grupo = fila["grupo"]
+        codigos = fila["ejes"].split()
+        if not grupo or grupo in grupos or not codigos or not fila["comprobación"].strip():
+            raise ValueError(f"Revisar el grupo {grupo}")
+        grupos.add(grupo)
+        for codigo in codigos:
+            if codigo not in conocidos or codigo in asignacion:
+                raise ValueError(f"Eje desconocido o repetido en las revisiones: {codigo}")
+            asignacion[codigo] = grupo
+            if codigo in abiertos:
+                activos.add(grupo)
+    if pendientes := abiertos - asignacion.keys():
+        raise ValueError(f"Ejes parciales sin plan: {sorted(pendientes)}")
+    return abiertos, activos
+
+
 def estimate() -> None:
     families = read("preparacion-81/familias.tsv")
-    pending = {
-        row["id"] for row in read("revision-100/ejes.tsv") if int(row["coincidencia_m"]) == 0
-    }
+    ejes = read("pio-637/ejes.tsv")
+    parciales, revisiones_activas = revisiones(ejes, read("plan_parciales.tsv"))
+    print("Parciales", len(parciales), "grupos", len(revisiones_activas))
+    pending = {row["id"] for row in ejes if int(row["coincidencia_m"]) == 0}
     seen: set[str] = set()
     groups: Counter[str] = Counter()
     for family in families:
@@ -47,7 +84,7 @@ def estimate() -> None:
     # Se contrasta el acceso común asturiano en el estudio de la rampa de Pajares.
     extensions = {
         row["id"]
-        for row in read("revision-100/ejes.tsv")
+        for row in ejes
         if int(row["coincidencia_m"]) > 0
         and int(row["referencia_m"]) - int(row["coincidencia_m"]) >= 30_000
     }
@@ -177,16 +214,20 @@ def estimate() -> None:
         len(cycles),
         statistics.median(int(row["segundos_hasta_verificar"]) for row in cycles),
     )
-    print("Intervalos entre entregas de datos (min)", [round(n, 2) for n in minutes], cadence)
+    print(
+        "Intervalos entre entregas de datos (min)",
+        [round(n, 2) for n in minutes],
+        cadence,
+    )
     print("Ejes", len(pending), "grupos", sum(groups.values()))
     tasks = [
         ("Ramales y accesos", groups["breve"], quick, gross),
         ("Corredores medios", groups["media"], 55, gross),
         ("Corredores complejos", groups["compleja"], 100, 2 * gross),
         ("Ampliaciones", len(extra), 100, 2 * gross),
-        ("Revisiones", 5, cadence, 132),
+        ("Revisiones", len(revisiones_activas), cadence, 132),
         ("Horarios e incidencias", 2, cadence, 132),
-        ("Otros operadores", 3, 100, 2 * gross),
+        ("Otros operadores", 2, 100, 2 * gross),
         ("Auditoría", 1, 73, 132),
     ]
     first = last = 0
