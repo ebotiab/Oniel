@@ -18574,7 +18574,7 @@
               "to_node_id": "malaga-maria-zambrano",
               "to_name": "Málaga-María Zambrano",
               "length_km": 154.7,
-              "time_min": 36,
+              "time_min": 35,
               "single_track_km": 0.0
             }
           ],
@@ -18629,8 +18629,8 @@
           "from_name": "Sevilla-Santa Justa",
           "to_node_id": "malaga-maria-zambrano",
           "to_name": "Málaga-María Zambrano",
-          "length_km": 295.8,
-          "time_min": 71,
+          "length_km": 295.7,
+          "time_min": 70,
           "single_track_km": 0.0,
           "line_ids": [
             "lav-madrid-sevilla",
@@ -18667,7 +18667,7 @@
               "to_node_id": "malaga-maria-zambrano",
               "to_name": "Málaga-María Zambrano",
               "length_km": 154.7,
-              "time_min": 36,
+              "time_min": 35,
               "single_track_km": 0.0
             }
           ],
@@ -22982,7 +22982,7 @@
           "to_node_id": "granada",
           "to_name": "Granada",
           "length_km": 165.0,
-          "time_min": 49,
+          "time_min": 48,
           "single_track_km": 81.0,
           "line_ids": [
             "lav-cordoba-malaga",
@@ -23172,7 +23172,7 @@
           "to_node_id": "malaga-maria-zambrano",
           "to_name": "Málaga-María Zambrano",
           "length_km": 165.0,
-          "time_min": 49,
+          "time_min": 48,
           "single_track_km": 81.0,
           "line_ids": [
             "lav-antequera-granada",

@@ -22,8 +22,43 @@
           "source_id": "osm-relation-11143233",
           "file": "raw/osm/relation_11143233_lav_cordoba_malaga_2026-11-12.json",
           "relation_id": 11143233,
-          "from": [-4.9416509, 37.8398963],
-          "to": [-4.4323605, 36.7116198]
+          "from": [
+            -4.9416509,
+            37.8398963
+          ],
+          "to": [
+            -4.7357447,
+            36.9662804
+          ]
+        },
+        {
+          "source_id": "adif-tramos-v68",
+          "file": "raw/adif/tramos_2026-12-16.geojson.gz",
+          "adif_sections": [
+            "140300075"
+          ],
+          "from": [
+            -4.7357447,
+            36.9662804
+          ],
+          "to": [
+            -4.7230297,
+            36.9024738
+          ],
+          "trim": true
+        },
+        {
+          "source_id": "osm-relation-11143233",
+          "file": "raw/osm/relation_11143233_lav_cordoba_malaga_2026-11-12.json",
+          "relation_id": 11143233,
+          "from": [
+            -4.7230297,
+            36.9024738
+          ],
+          "to": [
+            -4.4323605,
+            36.7116198
+          ]
         }
       ]
     },
@@ -37,9 +72,9 @@
   ],
   "nodes": [
     {"id": "bif-malaga", "name": "Bifurcación Málaga-Alta Velocidad", "kind": "bifurcacion", "shared": true, "position": {"lon": -4.94165, "lat": 37.8399}, "reference_pk_km": 0.0},
-    {"id": "la-marota", "name": "La Marota", "kind": "pb", "rank": "secundario", "position": {"km": 7.701}, "reference_pk_km": 7.701,
+    {"id": "la-marota", "name": "La Marota", "kind": "pb", "rank": "secundario", "adif_code": "02000", "source_id": "adif-dependencias-puestos-030", "position": {"km": 7.701}, "reference_pk_km": 7.701,
      "description": "Puesto de banalización (PB): un punto donde los trenes pueden pasar de una vía a la otra. No tiene servicio de viajeros."},
-    {"id": "santaella", "name": "Santaella", "kind": "paet", "rank": "secundario", "position": {"km": 34.64}, "reference_pk_km": 34.64,
+    {"id": "santaella", "name": "Santaella", "kind": "paet", "rank": "secundario", "adif_code": "02001", "source_id": "adif-dependencias-puestos-030", "position": {"km": 34.64}, "reference_pk_km": 34.64,
      "description": "Puesto de adelantamiento y estacionamiento de trenes (PAET) en la campiña de Córdoba. No tiene servicio de viajeros: permite que un tren adelante a otro o espere en vía apartada."},
     {"id": "puente-genil-herrera", "name": "Puente Genil-Herrera", "kind": "estacion", "adif_code": "02002", "position": {"lon": -4.8222285, "lat": 37.3589237}, "reference_pk_km": 61.434,
      "description": "Estación abierta en diciembre de 2006 entre Puente Genil (Córdoba) y Herrera (Sevilla), a unos kilómetros de las dos. Paran en ella trenes de Madrid y de Sevilla a Málaga y a Granada."},
@@ -58,9 +93,9 @@
      }},
     {"id": "bif-gobantes", "name": "Bifurcación Gobantes", "kind": "bifurcacion", "rank": "secundario", "position": {"lon": -4.7235031, "lat": 37.0106686},
      "description": "Punto del que sale el enlace hacia la línea de Granada. Por él los trenes entre Málaga y Granada van directos, sin pasar por Antequera-Santa Ana, desde abril de 2022."},
-    {"id": "pb-alora", "name": "Álora", "kind": "pb", "rank": "secundario", "position": {"km": 121.413}, "reference_pk_km": 121.413,
+    {"id": "pb-alora", "name": "Álora", "kind": "pb", "rank": "secundario", "adif_code": "02004", "source_id": "adif-dependencias-puestos-030", "position": {"km": 121.413}, "reference_pk_km": 121.413,
      "description": "Puesto de banalización (PB): un punto donde los trenes pueden pasar de una vía a la otra. No tiene servicio de viajeros; la estación de Álora es de la línea convencional."},
-    {"id": "paet-los-prados", "name": "Los Prados", "kind": "paet", "rank": "secundario", "position": {"km": 149.488}, "reference_pk_km": 149.488,
+    {"id": "paet-los-prados", "name": "Los Prados", "kind": "paet", "rank": "secundario", "adif_code": "02005", "source_id": "adif-dependencias-puestos-030", "position": {"lon": -4.47693108029998, "lat": 36.6982714167603}, "reference_pk_km": 150.0,
      "description": "Puesto de adelantamiento y estacionamiento de trenes (PAET) a la entrada de Málaga. No tiene servicio de viajeros en la línea de alta velocidad."},
     {"id": "malaga-maria-zambrano", "name": "Málaga-María Zambrano", "kind": "estacion", "adif_code": "54413", "position": {"lon": -4.4323605, "lat": 36.7116198}, "reference_pk_km": 154.517,
      "description": "La alta velocidad llegó a Málaga-María Zambrano el 23 de diciembre de 2007. Los regionales que vienen por Bobadilla terminan en las vías de ancho ibérico. Las vías de alta velocidad son de ancho estándar. Según el plan de Renfe del 30 de abril de 2026, revisado el 18 de diciembre, los viajeros de Madrid a San Roque-La Línea y Algeciras continúan en autobús desde Málaga. A la vuelta enlazan aquí con el AVE.",
