@@ -18,20 +18,61 @@
       "source_id": "osm-relation-18369025",
       "parts": [
         {
+          "source_id": "osm-relation-13489217",
+          "file": "raw/osm/relation_13489217_linea_100_madrid_valladolid_burgos_2026-11-19.json",
+          "relation_id": 13489217,
+          "from": [
+            -3.6884988,
+            40.4062026
+          ],
+          "to": [
+            -3.6896571,
+            40.407012
+          ],
+          "trim": true
+        },
+        {
           "source_id": "osm-relation-18369025",
           "file": "raw/osm/relation_18369025_linea_900_tunel_recoletos_2026-11-23.json",
           "relation_id": 18369025,
           "from": [
-            -3.690886,
-            40.406442
+            -3.6896571,
+            40.407012
           ],
           "to": [
-            -3.6822622,
-            40.4720571
+            -3.6820618,
+            40.4728335
+          ]
+        },
+        {
+          "source_id": "osm-way-741727700",
+          "file": "raw/osm/via_741727700_chamartin_2026-12-20.json",
+          "way_id": 741727700,
+          "from": [
+            -3.6820618,
+            40.4728335
+          ],
+          "to": [
+            -3.6817665,
+            40.4735423
+          ]
+        },
+        {
+          "source_id": "osm-way-1132590446",
+          "file": "raw/osm/via_1132590446_chamartin_2026-12-20.json",
+          "way_id": 1132590446,
+          "from": [
+            -3.6817665,
+            40.4735423
+          ],
+          "to": [
+            -3.6810478,
+            40.4752699
           ]
         }
       ]
-    }
+    },
+    "reference_length_km": 7.854
   },
   "operators": [
     {
@@ -55,9 +96,10 @@
       "adif_code": "60000",
       "shared": true,
       "position": {
-        "lon": -3.690886,
-        "lat": 40.406442
-      }
+        "lon": -3.688926,
+        "lat": 40.406216
+      },
+      "source_id": "ign-atocha-recoletos-900"
     },
     {
       "id": "madrid-recoletos",
@@ -90,9 +132,10 @@
       "adif_code": "17000",
       "shared": true,
       "position": {
-        "lon": -3.6809556,
-        "lat": 40.47354
-      }
+        "lon": -3.68172,
+        "lat": 40.474281
+      },
+      "source_id": "ign-chamartin-recoletos-900"
     }
   ],
   "attribute_sections": [

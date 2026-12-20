@@ -22368,6 +22368,66 @@
       "retrieved_on": "2026-12-20",
       "coverage": "Trenes de Media y Larga Distancia de ancho ibérico entre Madrid-Chamartín y el sur y Levante por el túnel de Sol.",
       "notes": "Nota de Adif del 1 de marzo de 2024, página 2. El aviso del 4 de junio de 2025 sobre las obras en Atocha confirma el paso por Sol. Las vías de estacionamiento pueden cambiar."
+    },
+    {
+      "id": "ign-pasillo-verde-910",
+      "name": "Túnel de Príncipe Pío a Pirámides, línea 910",
+      "publisher": "IGR-RT 2026 CC-BY 4.0 scne.es",
+      "url": "https://servicios.idee.es/wfs-inspire/transportes?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=tn-ra:RailwayLink&COUNT=750&BBOX=40.389,-3.729,40.427,-3.699,urn:ogc:def:crs:EPSG::4258",
+      "license": "CC BY 4.0",
+      "license_url": "https://www.ign.es/resources/licencia/Condiciones_licenciaUso_IGN.pdf",
+      "retrieved_on": "2026-12-20",
+      "coverage": "La curva del Pasillo Verde entre los andenes de Príncipe Pío y Pirámides.",
+      "notes": "Arcos FFCC_TR280000002767 y FFCC_TR280000005404, el segundo en sentido inverso. Se ajustan los extremos a la vía de OpenStreetMap. Los 20 m de enlace en Pirámides siguen la vía 28998427 hasta el nodo 21759723. Original sin comprimir SHA-256 7671fae37a04361a6c36292df8ce79594015c641d9bcb1c428a208a620cbf085.",
+      "file": "raw/ign/ign-pasillo-verde-910_2026-12-20.gml.gz"
+    },
+    {
+      "id": "ign-atocha-recoletos-900",
+      "name": "Andenes de Atocha Cercanías, líneas 900 y 910",
+      "publisher": "IGR-RT 2026 CC-BY 4.0 scne.es",
+      "url": "https://servicios.idee.es/wfs-inspire/transportes?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=tn-ra:RailwayLink&COUNT=820&BBOX=40.38,-3.703,40.419,-3.665,urn:ogc:def:crs:EPSG::4258",
+      "license": "CC BY 4.0",
+      "license_url": "https://www.ign.es/resources/licencia/Condiciones_licenciaUso_IGN.pdf",
+      "retrieved_on": "2026-12-20",
+      "coverage": "Cabecera del túnel de Recoletos y llegada desde el Pasillo Verde.",
+      "notes": "El extremo sur del arco FFCC_TR280000001947 sitúa la dependencia 18000. Se proyecta sobre la vía de paso 1070059771 de OpenStreetMap, enlazada con la 1037434516 por la aguja 1152646825. Original sin comprimir SHA-256 05726f4f14439cae50f1b09de7159ff1d4b1c655bc685671a0915a89116ff0c0.",
+      "file": "raw/ign/ign-atocha-recoletos-900_2026-12-20.gml.gz"
+    },
+    {
+      "id": "ign-chamartin-recoletos-900",
+      "name": "Andén de Chamartín, línea 900",
+      "publisher": "IGR-RT 2026 CC-BY 4.0 scne.es",
+      "url": "https://servicios.idee.es/wfs-inspire/transportes?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=tn-ra:RailwayLink&COUNT=750&BBOX=40.455,-3.7,40.487,-3.667,urn:ogc:def:crs:EPSG::4258",
+      "license": "CC BY 4.0",
+      "license_url": "https://www.ign.es/resources/licencia/Condiciones_licenciaUso_IGN.pdf",
+      "retrieved_on": "2026-12-20",
+      "coverage": "Dependencia de Chamartín en el límite entre las líneas 900 y 200.",
+      "notes": "El extremo norte del arco FFCC_TR280000000114 por la vía 8 sitúa el final de la sección de Adif. Se proyecta a la misma altura sobre la vía 10, continua desde Atocha. Original sin comprimir SHA-256 6e550d80f72ec0dbf5e6713977b431d65206e24a4acb69f2503103708fae4002.",
+      "file": "raw/ign/ign-chamartin-recoletos-900_2026-12-20.gml.gz"
+    },
+    {
+      "id": "osm-way-741727700",
+      "name": "Vía 10 de Chamartín, tramo 741727700 de OpenStreetMap",
+      "publisher": "Colaboradores de OpenStreetMap",
+      "url": "https://api.openstreetmap.org/api/0.6/way/741727700/full.json",
+      "license": "ODbL 1.0",
+      "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "retrieved_on": "2026-12-20",
+      "coverage": "Acceso al andén de Chamartín desde el túnel de Recoletos.",
+      "notes": "Las vías 741727709, 741727700 y 1132590446 enlazan en los nodos 3463276666 y 6943597923. Se representa una vía de paso del corredor de doble vía. El andén de cada tren puede cambiar.",
+      "file": "raw/osm/via_741727700_chamartin_2026-12-20.json"
+    },
+    {
+      "id": "osm-way-1132590446",
+      "name": "Vía 10 de Chamartín, tramo 1132590446 de OpenStreetMap",
+      "publisher": "Colaboradores de OpenStreetMap",
+      "url": "https://api.openstreetmap.org/api/0.6/way/1132590446/full.json",
+      "license": "ODbL 1.0",
+      "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "retrieved_on": "2026-12-20",
+      "coverage": "Acceso al andén de Chamartín desde el túnel de Recoletos.",
+      "notes": "Las vías 741727709, 741727700 y 1132590446 enlazan en los nodos 3463276666 y 6943597923. Se representa una vía de paso del corredor de doble vía. El andén de cada tren puede cambiar.",
+      "file": "raw/osm/via_1132590446_chamartin_2026-12-20.json"
     }
   ]
 }

@@ -3868,6 +3868,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
             + 4  # Cinco túneles del Eje Atlántico en las líneas 822 y 824 (IGN)
             + 6  # Diez túneles de Ourense a Santiago por la 082 y la 822 (IGN)
             + 1  # Os Casares entre Meamán y Taboadela, línea 982 (IGN)
+            + 5  # Pasillo Verde y Recoletos (tres del IGN y dos vías de OSM)
             + 1  # Ficha de Adif AV de la variante de Pajares, con los anchos de cada tubo
             + 4  # paradas del Jalón, dos relaciones y estudio de Transportes
             + 3  # dependencias y dos anejos del estudio de Hortaleza
@@ -3876,6 +3877,14 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
     assert sum(s["id"] == "adif-tramos-v68" for s in cov["sources"]) == 1
     assert sum(s["id"] == "adif-dependencias-puestos-030" for s in cov["sources"]) == 1
     assert sum(s["id"] == "ign-quejigares-036" for s in cov["sources"]) == 1
+    for fuente in (
+        "ign-pasillo-verde-910",
+        "ign-atocha-recoletos-900",
+        "ign-chamartin-recoletos-900",
+        "osm-way-741727700",
+        "osm-way-1132590446",
+    ):
+        assert sum(s["id"] == fuente for s in cov["sources"]) == 1
     assert sum(s["id"] == "ign-zumarraga-100" for s in cov["sources"]) == 1
     for source in (
         "ign-a-burata-082",
@@ -4831,8 +4840,8 @@ async def test_closure_between_manzanares_and_ciudad_real_affects_the_diverted_t
     assert [a["length_km"] for a in res["alternatives"]] == [
         602.9,
         689.5,
-        764.8,
-        842.0,
+        764.6,
+        841.8,
         873.9,
         874.6,
         891.5,
@@ -4849,7 +4858,7 @@ async def test_closure_between_manzanares_and_ciudad_real_affects_the_diverted_t
     assert "Granada" in granada["note"]
     assert "merida-zafra-los-rosales" in resto[3]["line_ids"]
     assert by_cuenca["length_km"] == 602.9
-    assert by_pio["length_km"] == 764.8
+    assert by_pio["length_km"] == 764.6
 
 
 async def test_el_calculo_de_rodeos_deja_libre_el_hilo_de_la_api(

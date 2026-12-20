@@ -111,8 +111,8 @@ test.describe('El enlace de Monforte del Cid', () => {
     await page.goto('/recorridos/madrid-chamartin/murcia-del-carmen')
     const recorridos = page.getByTestId('recorrido')
     // El más corto baja a Atocha por el túnel y sigue por Albacete, Hellín y Cieza.
-    await expect(recorridos.first()).toContainText('451,3 km')
-    await expect(recorridos.filter({ hasText: '493,5 km' })).toHaveCount(1)
+    await expect(recorridos.first()).toContainText('451,6 km')
+    await expect(recorridos.filter({ hasText: '493,8 km' })).toHaveCount(1)
     const altaVelocidad = recorridos.filter({ hasText: '529,8 km · 2 h 4 min sin paradas' })
     await expect(altaVelocidad).toContainText('Recorre tres líneas')
     // Solo pasa por el enlace el recorrido que llega antes a Alicante, por València y Xàtiva (#208): entra
@@ -138,7 +138,7 @@ test.describe('Los enlaces de Soto de Cerrato y de Aljucén y los túneles de At
   for (const [id, nombre, km] of [
     ['enlace-soto-de-cerrato', 'Enlace de Soto de Cerrato', '4,4 km'],
     ['enlace-aljucen-la-garrovilla', 'Enlace de Aljucén a La Isla', '5,8 km'],
-    [TUNEL, 'Túnel de Atocha a Chamartín por Recoletos', '7,7 km'],
+    [TUNEL, 'Túnel de Atocha a Chamartín por Recoletos', '8,0 km'],
     ['enlace-tunel-sol', 'Túnel de Atocha a Chamartín por Sol', '8,7 km'],
   ]) {
     test(`${nombre}: cuelga de su línea en la lista y tiene su ficha`, async ({ page }) => {
@@ -163,7 +163,7 @@ test.describe('Los enlaces de Soto de Cerrato y de Aljucén y los túneles de At
     await campo.fill('túnel de atocha a chamartín por recoletos')
     const primero = page.getByRole('option').first()
     await expect(primero).toContainText('Túnel de Atocha a Chamartín por Recoletos')
-    await expect(primero).toContainText('Enlace convencional · 7,7 km')
+    await expect(primero).toContainText('Enlace convencional · 8,0 km')
     await campo.press('Enter')
     await expect(page).toHaveURL(new RegExp(`/linea/${TUNEL}$`))
   })
@@ -190,7 +190,7 @@ test.describe('Los enlaces de Soto de Cerrato y de Aljucén y los túneles de At
     await expect(recorridos.locator('.recorrido-titulo')).toHaveText(['Por Recoletos', 'Por Sol'])
     await expect(recorridos.last()).toContainText('8,7 km · 6 min sin paradas')
     // Antes el único recorrido doblaba en la bifurcación de Torrejón de Velasco.
-    await expect(recorridos.first()).toContainText('7,7 km · 8 min sin paradas')
+    await expect(recorridos.first()).toContainText('8,0 km · 8 min sin paradas')
     await expect(recorridos.first()).not.toContainText('Torrejón de Velasco')
   })
 
