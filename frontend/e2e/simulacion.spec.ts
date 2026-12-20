@@ -122,7 +122,7 @@ test('los Avant de refuerzo del 16 de diciembre pasan por Almagro sin llegar en 
     // la convencional entera, de Madrid a Córdoba, sigue apareciendo como antes
     await expect(alternativa.locator('p.texto:not(.suave)')).toHaveCount(8)
     await expect(alternativa).toContainText('688,3 km')
-    await expect(alternativa).toContainText('817,1 km')
+    await expect(alternativa).toContainText('817,0 km')
     await expect(alternativa).toContainText('440,7 km')
     // En Ciudad Real la vía de Manzanares no desemboca en la de alta velocidad.
     await expect(alternativa).not.toContainText('478,3 km')

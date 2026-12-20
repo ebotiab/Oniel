@@ -22549,6 +22549,18 @@
       "file": "raw/ign/ign-pasillo-verde-910_2026-12-20.gml.gz"
     },
     {
+      "id": "ign-santa-marina-026",
+      "name": "Túnel de Santa Marina, línea 026",
+      "publisher": "IGR-RT 2026 CC-BY 4.0 scne.es",
+      "url": "https://servicios.idee.es/wfs-inspire/transportes?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=tn-ra:RailwayLink&COUNT=90&BBOX=39.8261,-6.355,39.8274,-6.352,urn:ogc:def:crs:EPSG::4258",
+      "license": "CC BY 4.0",
+      "license_url": "https://www.ign.es/resources/licencia/Condiciones_licenciaUso_IGN.pdf",
+      "retrieved_on": "2026-12-20",
+      "coverage": "La curva del túnel de Santa Marina entre Casas de Millán y Cañaveral.",
+      "notes": "Arco FFCC_TR100000000381. Se ajustan las dos bocas a los extremos de la vía 1046547750 de OpenStreetMap. Original sin comprimir SHA-256 24f97e4ba304d4280ebb3cc3977f02325c5968af4a9fff08b88debe9a94b9562.",
+      "file": "raw/ign/ign-santa-marina-026_2026-12-20.gml.gz"
+    },
+    {
       "id": "ign-cortijo-700",
       "name": "Túnel de El Cortijo, línea 700",
       "publisher": "IGR-RT 2026 CC-BY 4.0 scne.es",

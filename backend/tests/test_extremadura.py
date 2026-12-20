@@ -90,7 +90,7 @@ NODES = {
     MERIDA: ["bif-granja-las-encinas", "aljucen", "merida"],
     OLD: ["monfrague", "mirabel", "casas-de-millan", "canaveral", "bif-casa-de-la-torre"],
 }
-#: Longitud medida de cada línea, en km, y las relaciones de OSM de las que sale, por partes.
+#: Longitud medida de cada línea en km y fuentes de cada parte del trazado.
 LENGTH_KM = {MADRID: 259.8, LAV: 190.9, MERIDA: 7.5, OLD: 71.0}
 PARTS = {
     # la salida de Madrid, la línea 500 hasta Monfragüe (con 3,5 km de la plataforma de la línea
@@ -106,6 +106,8 @@ PARTS = {
     # entrada a Badajoz por el recorrido del Alvia
     LAV: [
         "osm-relation-6759679",
+        "osm-relation-8117446",
+        "ign-santa-marina-026",
         "osm-relation-8117446",
         "osm-relation-6759731",
         "osm-relation-8117446",
@@ -350,7 +352,14 @@ def test_parts_are_joined_where_two_relations_do_not_share_a_node(
     assert madrid.line.part_spans[1].km_to == pytest.approx(195.41, abs=0.05)
     assert madrid.line.part_spans[2].km_from == pytest.approx(195.44, abs=0.05)
     assert [round(j * 1000) for j in lav.line.joins_km] == [23]
-    assert lav.line.part_spans[4].km_from == pytest.approx(
+    # La polilínea del IGN sigue la curva entre las dos bocas de Santa Marina.
+    norte, tunel, sur = lav.line.part_spans[1:4]
+    assert tunel.km_from == norte.km_to
+    assert tunel.km_to == sur.km_from
+    assert tunel.km_to - tunel.km_from == pytest.approx(3.3994, abs=0.001)
+    assert lav.node("arroyo-de-la-herrera").km < tunel.km_from
+    assert tunel.km_to < lav.node("bif-el-palmeral").km
+    assert lav.line.part_spans[6].km_from == pytest.approx(
         lav.node("bif-granja-las-encinas").km, abs=0.01
     )
     assert not nets[MERIDA].line.joins_km and not nets[OLD].line.joins_km
@@ -464,7 +473,7 @@ def test_kilometre_points_of_the_conventional_line_restart_at_leganes(
 
 def test_kilometre_points_of_the_other_lines(nets: dict[str, BuiltNetwork]) -> None:
     """El trazado antiguo sigue la cuenta de la línea 500 desde Monfragüe (251,6). La línea nueva
-    cuenta desde Plasencia; en la bifurcación Granja-Las Encinas el medido se queda 0,9 km corto,
+    cuenta desde Plasencia; en la bifurcación Granja-Las Encinas el medido se queda 1,0 km corto,
     dentro del margen. El ramal de Mérida no tiene PK propios."""
     old, lav = nets[OLD], nets[LAV]
     assert old.spec.line.pk_origin_km == 251.6 and not old.spec.line.pk_restarts
@@ -491,8 +500,8 @@ def test_kilometre_points_of_the_other_lines(nets: dict[str, BuiltNetwork]) -> N
     assert deltas == {
         "plasencia": 0.0,
         "bif-san-esteban": 0.3,
-        "caceres": 0.4,
-        "bif-granja-las-encinas": -0.9,
+        "caceres": 0.3,
+        "bif-granja-las-encinas": -1.0,
     }
     assert all(abs(d) < lav.spec.line.pk_tolerance_km for d in deltas.values())
     assert all(n.spec.reference_pk_km is None for n in nets[MERIDA].nodes)
@@ -523,7 +532,7 @@ def test_tracks_by_segment(nets: dict[str, BuiltNetwork]) -> None:
         tracks = segment.attributes["tracks"]
         assert tracks.source_id == MAP
     double_km = sum(s.length_km for s in lav.segments if s.tracks == 2)
-    assert double_km == pytest.approx(110.295, abs=0.001)
+    assert double_km == pytest.approx(110.273, abs=0.001)
     assert all(s.tracks == 1 for line in (MERIDA, OLD) for s in nets[line].segments)
 
 
@@ -649,8 +658,14 @@ def test_sources_of_the_lines_are_registered(nets: dict[str, BuiltNetwork]) -> N
     for line, net in nets.items():
         for part in net.spec.line.geometry_source.parts:
             geometry = sources[part.source_id]
-            assert geometry.license == "ODbL 1.0", part.source_id
             assert (DATA_DIR / part.file).exists(), part.file
+            if part.source_id == "ign-santa-marina-026":
+                assert part.geojson_id == "santa-marina-026"
+                assert geometry.license == "CC BY 4.0"
+                assert geometry.retrieved_on == "2026-12-20"
+                assert geometry.file and (DATA_DIR / geometry.file).exists()
+                continue
+            assert geometry.license == "ODbL 1.0", part.source_id
             # la relación de la línea de Ciudad Real a Badajoz ya estaba descargada: es la de
             # Manzanares a Ciudad Real
             old_download = part.source_id == "osm-relation-6759901"

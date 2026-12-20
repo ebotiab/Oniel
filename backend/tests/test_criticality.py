@@ -209,8 +209,8 @@ def test_trains_are_grouped_by_their_way_through_the_loaded_lines(graph: Graph) 
     segment = _of(
         segment_alternatives(graph, trains), f"{CONV}:madrid-puerta-de-atocha:bif-planetario"
     )
-    assert [(g.trains, g.length_km) for g in segment.groups] == [(2, 399.2), (1, 539.2)]
-    assert [g.alternative.extra_km for g in segment.groups if g.alternative] == [310.1, 170.1]
+    assert [(g.trains, g.length_km) for g in segment.groups] == [(2, 399.1), (1, 539.2)]
+    assert [g.alternative.extra_km for g in segment.groups if g.alternative] == [310.2, 170.1]
     # Solo el de Puertollano pasa por Almagro. Al desviarlo por Cáceres se acorta el viaje.
     detour = _of(segment_alternatives(graph, trains), ALMAGRO_CIUDAD_REAL)
     [group] = detour.groups
@@ -221,7 +221,7 @@ def test_trains_are_grouped_by_their_way_through_the_loaded_lines(graph: Graph) 
         "lav-plasencia-badajoz",
         "ramal-merida",
     ]
-    assert group.alternative.extra_km == -140.0
+    assert group.alternative.extra_km == -140.1
 
 
 def test_every_segment_is_listed_even_without_trains(graph: Graph) -> None:

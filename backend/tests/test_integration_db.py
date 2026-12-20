@@ -3429,7 +3429,7 @@ async def test_closure_of_an_interrupted_segment_says_so(client: httpx.AsyncClie
         las_tres,
     ) = res["alternatives"]
     assert [por_520["length_km"], por_520_huelva["length_km"]] == [478.3, 607.0]
-    assert [a["length_km"] for a in (montijo, las_tres)] == [688.3, 817.1]
+    assert [a["length_km"] for a in (montijo, las_tres)] == [688.3, 817.0]
     assert all("la-isla-san-nicolas" in a["line_ids"] for a in (montijo, las_tres))
     assert all("ciudad-real-puertollano-merida" in x["line_ids"] for x in (por_520, por_520_huelva))
     assert [rosales["length_km"], plasencia["length_km"]] == [638.1, 638.8]
@@ -3929,6 +3929,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
             + 7  # seis vías del enlace de Plasencia de Jalón y la norma de Adif
             + 4  # Espelúy, vía de OSM, esquema de FCMAF y dos documentos de Adif
             + 1  # Túnel de El Cortijo, IGR-RT del IGN
+            + 1  # Túnel de Santa Marina, IGR-RT del IGN
             + 3  # dependencias y dos anejos del estudio de Hortaleza
         )
     )
@@ -5004,7 +5005,7 @@ async def test_closure_hand_case(client: httpx.AsyncClient) -> None:
         688.3,
         766.9,
         767.6,
-        817.1,
+        817.0,
     ]
     # los dos que bajan por Moreda y Granada hasta la bifurcación de Málaga (566,6 y 698,3 km)
     # se apartan de los anteriores en Linares-Baeza y recorren más del doble: no se listan. Tampoco
@@ -5068,7 +5069,7 @@ async def test_cerrar_las_salidas_de_lora_y_huelva_agota_los_desvios_a_sevilla(
         688.3,
         766.9,
         767.6,
-        817.1,
+        817.0,
     ]
     assert r.json()["omitted_alternatives"] == 13
     assert all("cordoba-sevilla-convencional" in a["line_ids"] for a in rutas[:5])
@@ -5108,7 +5109,7 @@ async def test_closure_between_urda_and_ciudad_real_finds_the_detour_through_man
     detour, whole_line, rosales, plasencia, montijo, directa, monfrague, las_tres = r.json()[
         "alternatives"
     ]
-    assert [a["length_km"] for a in (montijo, las_tres)] == [688.3, 817.1]
+    assert [a["length_km"] for a in (montijo, las_tres)] == [688.3, 817.0]
     assert [rosales["length_km"], plasencia["length_km"]] == [638.1, 638.8]
     assert [directa["length_km"], monfrague["length_km"]] == [766.9, 767.6]
     # la vuelta por Granada hasta la bifurcación de Málaga (698,3 km) no se lista, ni las tres
@@ -5143,7 +5144,7 @@ async def test_closure_with_a_scenario_adds_its_other_changes(client: httpx.Asyn
     convencional, rosales, plasencia, cabeza, montijo, directa, monfrague, las_tres = r.json()[
         "alternatives"
     ]
-    assert [a["length_km"] for a in (montijo, las_tres)] == [688.3, 817.1]
+    assert [a["length_km"] for a in (montijo, las_tres)] == [688.3, 817.0]
     assert cabeza["length_km"] == 655.5
     assert "ciudad-real-puertollano-merida" in cabeza["line_ids"]
     assert [rosales["length_km"], plasencia["length_km"]] == [638.1, 638.8]
