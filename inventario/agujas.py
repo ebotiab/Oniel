@@ -6,6 +6,7 @@ import json
 from shapely import Point
 from shapely.ops import substring
 
+import salida_avila
 from altsasu import COMUNES as ALTSASU
 from guadarrama import troncales
 from pertus import TO_GRID
@@ -110,6 +111,9 @@ def sin_repetir(intervalos):
     for clave, a, b in intervalos:
         if not 0 <= a < b:
             raise ValueError(f"Intervalo no válido en {clave}")
+        if clave == salida_avila.AVILA:
+            yield from salida_avila.intervalo_100(a, b)
+            continue
         for directa, rama, fin, largo, desvio, m, n in SOLAPES:
             if clave != directa:
                 continue

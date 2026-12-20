@@ -9,6 +9,7 @@ from collections import Counter, defaultdict
 from datetime import date
 from pathlib import Path
 
+import alamedilla
 import pasillo
 from accesos import REFERENCES, verify_pair
 from agujas import sin_repetir
@@ -453,7 +454,7 @@ def measure(axes, compared, seen, ambiguous, suspended=None, one_way=frozenset()
                 raise ValueError(
                     f"Hay trenes en un tramo declarado sin servicio en {key} {part} {scope}"
                 )
-            one = directions == {-1} and (key, part, scope, -1) in one_way
+            one = len(directions) == 1 and (key, part, scope, next(iter(directions))) in one_way
             if one:
                 x.setdefault("oferta_en_un_sentido", []).append(scope)
             if directions == {-1, 1} or held or one:
@@ -519,6 +520,7 @@ def compare(path, asof, output, material, *, local=False):
         asof, axes, read_table("suspensiones"), read_table("infraestructura-suspendida"), records
     )
     reviewed = pasillo.reviewed(asof, manifest, expected)
+    reviewed |= alamedilla.reviewed(asof, manifest, expected)
     totals = measure(axes, results, seen, same_ends, held, reviewed)
     table(
         output,

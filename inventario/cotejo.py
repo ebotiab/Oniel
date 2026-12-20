@@ -26,6 +26,7 @@ import orihuela
 import pinar
 import principe_pio
 import sagunt
+import salida_avila as avila
 import travesia_madrid as madrid
 from agujas import EXTREMOS, comunes_publicados
 from albacete import ALACANT, BIFURCACION, CONVENCIONAL
@@ -299,6 +300,90 @@ def por_pitis(part, manifest):
         ids.update(claves)
         maximo = max(maximo, distancia)
     return [(0, part.length)], sorted(ids), maximo, fuente
+
+
+def por_avila(part, manifest):
+    """Sigue el escape a Cardeñosa y la vía única que sale de Salamanca."""
+    eje = part.section.contraste_ign
+    datos = manifest.get(f"lines/{avila.LINEA}.json")
+    if part.start or eje is None or datos is None or datos["line"]["gauge_mm"] != 1668:
+        return None
+    vias = segment_lines(datos)
+    simples = {
+        s["id"] for s in datos["segments"] if s["tracks"] == 1 and s["status"] == "disponible"
+    }
+    comunes = []
+    if part.section.key == avila.AVILA:
+        if (part.a, part.b, part.end, part.section.length) != ("10400", "34002", 15725, 36100):
+            raise ValueError("Ha cambiado la sección de Ávila a Cardeñosa")
+        cien = manifest.get(f"lines/{avila.TRONCO}.json")
+        if (
+            not cien
+            or cien["line"]["gauge_mm"] != 1668
+            or not any(
+                t["id"] == avila.COMUN and t["tracks"] == 2 and t["status"] == "disponible"
+                for t in cien["segments"]
+            )
+        ):
+            return None
+        if not {avila.ESCAPE, avila.RAMA} <= simples:
+            return None
+        comun = segment_lines(cien)[avila.COMUN]
+        escape, rama = vias[avila.ESCAPE], vias[avila.RAMA]
+        if (
+            comun.coords[-1] != escape.coords[0]
+            or escape.coords[-1] != rama.coords[0]
+            or not 61 < escape.length < 62
+            or madrid.desvio(eje, avila.union([comun, escape, rama])) > 0.2
+        ):
+            return None
+        fuente = {
+            "tramo": avila.ESCAPE,
+            "fuente": "ign-122-avi",
+            "aguja": 2055712107,
+            "común": avila.COMUN,
+        }
+        comunes.append((avila.COMUN, comun))
+        revisadas = {avila.COMUN, avila.ESCAPE, avila.RAMA}
+    elif part.section.key == avila.ALAMEDILLA:
+        if (part.a, part.b, part.end, part.section.length) != ("30100", "30110", 900, 900):
+            raise ValueError("Ha cambiado la sección hasta La Alamedilla")
+        medina = manifest.get("lines/medina-del-campo-salamanca.json")
+        if (
+            not medina
+            or medina["line"]["gauge_mm"] != 1668
+            or not any(
+                t["id"] == avila.MEDINA and t["tracks"] == 1 and t["status"] == "disponible"
+                for t in medina["segments"]
+            )
+            or not {avila.DESVIO, avila.ACCESO, avila.FINAL} <= simples
+        ):
+            return None
+        llegada = segment_lines(medina)[avila.MEDINA]
+        desvio, acceso, final = (vias[k] for k in (avila.DESVIO, avila.ACCESO, avila.FINAL))
+        if (
+            desvio.coords[-1] != acceso.coords[0]
+            or llegada.coords[-1] != acceso.coords[0]
+            or acceso.coords[-1] != final.coords[0]
+            or not 87 < desvio.length < 88
+            or madrid.desvio(avila.union([acceso, final]), eje) > 0.2
+        ):
+            return None
+        fuente = {
+            "tramo": avila.FINAL,
+            "fuente": "ign-122-sal",
+            "acceso": avila.ACCESO,
+            "desde_medina": avila.MEDINA,
+        }
+        revisadas = {avila.ACCESO, avila.FINAL}
+    else:
+        return None
+    spans, ids, distancia = intervals(
+        part.geometry, part.length, LineGeometry([datos], comunes=comunes)
+    )
+    if spans != [(0, part.length)] or set(ids) != revisadas:
+        return None
+    return spans, ids, distancia, fuente
 
 
 def pasillo_verde(part, manifest):
@@ -1098,6 +1183,14 @@ def contrast(axes, manifest, links, identified=None, pairs=None, sections=None):
                     and not reference
                 ):
                     via = por_pitis(part, manifest)
+                    if via:
+                        spans, ids, max_d, reference = via
+                if (
+                    part.section.key in {avila.AVILA, avila.ALAMEDILLA}
+                    and avila.LINEA in lines
+                    and not reference
+                ):
+                    via = por_avila(part, manifest)
                     if via:
                         spans, ids, max_d, reference = via
                 if part.section.key in TRAMOS_LEVANTE and LINEA_LEVANTE in lines and not reference:

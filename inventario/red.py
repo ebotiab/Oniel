@@ -23,6 +23,7 @@ from shapely.ops import substring
 
 import eje_atlantico as atlantico
 import olmedo
+import salida_avila
 import santiago
 from accesos import andenes_malaga, cadiz_stop, city_stop, enlace_los_prados, salida_ciudad_real
 from agujas import accesos_050, verificar_agujas
@@ -319,6 +320,13 @@ class Network:
         control_ign.update(
             pinar(lambda k: checked_path(records, k, base), lambda k: project(lines[k]))
         )
+        for clave, recorrido in (
+            (salida_avila.AVILA, salida_avila.avila),
+            (salida_avila.ALAMEDILLA, salida_avila.salamanca),
+        ):
+            control_ign[clave] = recorrido(
+                lambda k: checked_path(records, k, base), lambda k: project(lines[k])
+            )
         control_ign["011000410"] = zumarraga(
             lambda k: checked_path(records, k, base), project(lines["011000410"])
         )
