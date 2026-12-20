@@ -669,6 +669,7 @@ export interface TrenDirecto {
   service_id: string
   train_number: string
   product: string
+  otraOferta?: Pick<NodeCall, 'product' | 'train_number'>
   departure: string
   arrival: string
   minutes: number
@@ -701,6 +702,17 @@ export function trenesDirectos(enOrigen: NodeCall[], enDestino: NodeCall[]): Tre
       // se agrupa por tren para no conceder permisos de otra oferta.
       const id = c.train_service_id ?? c.service_id
       const mejor = trenes.get(id)
+      // Solo se muestran juntos dos billetes que permiten subir y bajar en las mismas
+      // estaciones y a las mismas horas. El orden de las llamadas no decide el rótulo.
+      if (mejor && mejor.arrival === arrival && mejor.departure === departure && mejor.train_number !== c.train_number) {
+        if (c.train_service_id) {
+          mejor.otraOferta = { product: c.product, train_number: c.train_number }
+        } else {
+          const otraOferta = { product: mejor.product, train_number: mejor.train_number }
+          trenes.set(id, { ...mejor, product: c.product, train_number: c.train_number, itinerary: c.itinerary, otraOferta })
+        }
+        continue
+      }
       if (mejor && (minutoDeServicio(mejor.arrival) < minutoDeServicio(arrival) || (mejor.arrival === arrival && mejor.minutes <= minutes))) continue
       trenes.set(id, { itinerary: c.itinerary, service_id: id, train_number: c.train_number, product: c.product, departure, arrival, minutes })
     }

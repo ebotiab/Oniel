@@ -15489,6 +15489,49 @@
               "70600"
             ]
           }
+        },
+        {
+          "source_id": "renfe-aviso-autobuses-logrono-miranda",
+          "trip_ids": [
+            "3743812026-12-18",
+            "3743812027-01-01"
+          ],
+          "regional_seat": {
+            "regional_number": "37438",
+            "train_number": "00438",
+            "product": "Intercity",
+            "stops": [
+              "04040",
+              "81202",
+              "81200",
+              "81108",
+              "81100",
+              "81002",
+              "11200"
+            ]
+          }
+        },
+        {
+          "source_id": "renfe-aviso-autobuses-logrono-miranda",
+          "trip_ids": [
+            "3743712026-12-18",
+            "3743712027-01-01",
+            "3743712027-01-23"
+          ],
+          "regional_seat": {
+            "regional_number": "37437",
+            "train_number": "00437",
+            "product": "Intercity",
+            "stops": [
+              "11200",
+              "81002",
+              "81100",
+              "81108",
+              "81200",
+              "81202",
+              "04040"
+            ]
+          }
         }
       ]
     }

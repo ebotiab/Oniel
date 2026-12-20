@@ -51,6 +51,8 @@ class GtfsTrip:
     train_number: str
     product: str
     stop_times: list[GtfsStopTime] = field(default_factory=list)
+    #: Se pone a True solo tras comprobar el tren en todas las fechas de la oferta.
+    shared_ticket: bool = False
 
 
 @dataclass

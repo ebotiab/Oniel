@@ -743,6 +743,7 @@ def test_validate_reports_the_rules_and_no_problems() -> None:
         # la alta velocidad de Barcelona: los trenes que la dejan por Plasencia de Jalón, los de
         # Huesca y el Alvia que sale por Camp de Tarragona hacia València y Córdoba
         BCN_SPEC.name: {
+            "plazas-regional-delicias-cambiador": 0,
             "delicias-cambiador-tudela": 33,
             "calatayud-tudela-por-plasencia-de-jalon": 24,
             "calatayud-pamplona-por-plasencia-de-jalon": 3,
@@ -890,6 +891,7 @@ def test_validate_reports_the_rules_and_no_problems() -> None:
         # Los trenes que siguen a Miranda por Logroño y los del cambiador de Delicias.
         # Los autobuses del Jalón quedan fuera de los recuentos en Casetas.
         ZARAGOZA_LOGRONO_SPEC.name: {
+            "regional-miranda-por-cambiador": 0,
             "miranda-por-logrono": 12,
             "tudela-cambiador-delicias": 23,
             "cambiador-y-miranda-por-logrono": 10,
@@ -1018,7 +1020,10 @@ def test_validate_reports_the_rules_and_no_problems() -> None:
         },
         "guadalajara-casetas.json": {},
         "madrid-guadalajara.json": {},
-        "enlace-cambiador-zaragoza.json": {"lleida-tudela-cambiador-zaragoza": 33},
+        "enlace-cambiador-zaragoza.json": {
+            "regional-zaragoza-miranda": 0,
+            "lleida-tudela-cambiador-zaragoza": 33,
+        },
         "enlace-cambiador-plasencia-de-jalon.json": {
             "calatayud-tudela-por-el-cambiador": 24,
             "calatayud-pamplona-por-el-cambiador": 3,
@@ -1053,7 +1058,10 @@ def test_validate_reports_the_rules_and_no_problems() -> None:
         ],
         CONV_SPEC.name: list(REFUERZOS_DICIEMBRE),
         MZCR_SPEC.name: list(REFUERZOS_DICIEMBRE),
+        ZARAGOZA_LOGRONO_SPEC.name: ["regional-miranda-por-cambiador"],
+        "enlace-cambiador-zaragoza.json": ["regional-zaragoza-miranda"],
         BCN_SPEC.name: [
+            "plazas-regional-delicias-cambiador",
             "barcelona-andalucia-con-parada-en-madrid",
             "barcelona-ciudad-real-por-atocha",
         ],
