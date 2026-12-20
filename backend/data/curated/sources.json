@@ -17743,7 +17743,7 @@
       "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
       "retrieved_on": "2026-11-19",
       "coverage": "Los 20 km de Madrid-Chamartín a la unión con el ramal de Príncipe Pío, junto a Pinar de las Rozas, por Ramón y Cajal, Mirasierra-Paco de Lucía y Pitis; velocidad máxima por tramo.",
-      "notes": "Descargado por la API de OpenStreetMap (api.openstreetmap.org, relation/18369027/full.json) el 19 de noviembre de 2026. La relación es de infraestructura («Línea 100 Madrid - Hendaya», ref=100, 101 vías) y trae las dos vías por separado. Comparte con la relación 13489217 los dos nodos de la unión con el ramal de Príncipe Pío (1815898810 y 2131478198), 200 m al norte de la estación de Pinar de las Rozas: el trazado empalma en el primero. Sus vías llevan gauge=1668 y voltage=3000.",
+      "notes": "Descargado por la API de OpenStreetMap (api.openstreetmap.org, relation/18369027/full.json) el 19 de noviembre de 2026. La relación es de infraestructura («Línea 100 Madrid - Hendaya», ref=100, 101 vías) y trae las dos vías por separado. Comparte con la relación 13489217 los dos nodos de la unión con el ramal de Príncipe Pío (1815898810 y 2131478198), al norte de los andenes de Pinar de las Rozas. La vía elegida desde Pitis enlaza con la de Las Matas en el segundo. La 837621837 arranca en el desvío 10560524312 para evitar la topera del ramal 837621836. Sus vías llevan gauge=1668 y voltage=3000.",
       "file": "raw/osm/relation_18369027_linea_100_chamartin_pinar_2026-11-19.json"
     },
     {
@@ -22437,9 +22437,21 @@
       "license": "ODbL 1.0",
       "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
       "retrieved_on": "2026-12-20",
-      "coverage": "Acceso al andén de Chamartín desde el túnel de Recoletos.",
-      "notes": "Las vías 741727709, 741727700 y 1132590446 enlazan en los nodos 3463276666 y 6943597923. Se representa una vía de paso del corredor de doble vía. El andén de cada tren puede cambiar.",
+      "coverage": "Vía de paso de Chamartín entre el túnel de Recoletos y la salida hacia Pitis.",
+      "notes": "Las vías 741727709, 741727700 y 1132590446 enlazan en los nodos 3463276666 y 6943597923. La vía continúa hacia Ramón y Cajal por el desvío 10560524312. El andén de cada tren puede cambiar.",
       "file": "raw/osm/via_1132590446_chamartin_2026-12-20.json"
+    },
+    {
+      "id": "osm-way-1227678077",
+      "name": "Escape entre las dos vías de Las Matas, tramo 1227678077 de OpenStreetMap",
+      "publisher": "Colaboradores de OpenStreetMap",
+      "url": "https://api.openstreetmap.org/api/0.6/way/1227678077/full.json",
+      "license": "ODbL 1.0",
+      "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "retrieved_on": "2026-12-20",
+      "coverage": "Enlace entre las dos vías de la 100 al norte de Las Matas.",
+      "notes": "Las agujas 11384559998 y 11384559999 comunican las vías generales de ancho ibérico. Sirven para dar continuidad al eje que representa la plataforma de doble vía. El eje no especifica por qué vía pasa cada tren.",
+      "file": "raw/osm/via_1227678077_las_matas_2026-12-20.json"
     }
   ]
 }

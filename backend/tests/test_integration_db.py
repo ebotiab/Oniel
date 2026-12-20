@@ -3677,6 +3677,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
         "renfe-madrid-algeciras-2026-04",
         "osm-relation-1254828",
         "osm-atocha-via-7",
+        "osm-way-1227678077",
         "adif-dependencias-adamuz",
         "osm-relation-18368327",
         "osm-relation-11351144",
@@ -3735,8 +3736,8 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
     # los artículos de Wikipedia de las líneas 210 y 200
     # Y 9 de la de València a Alicante por Xàtiva: tres relaciones de OSM, tres artículos de
     # Wikipedia y tres notas de Adif
-    # Y 4 de la de Madrid a Valladolid por Ávila: dos relaciones de OSM, el fichero de sus
-    # estaciones y el esquema de la línea de Wikipedia
+    # La de Madrid a Valladolid por Ávila añade dos relaciones y el escape de Las Matas
+    # de OSM, el fichero de sus estaciones y el esquema de la línea de Wikipedia
     # Y 7 de la de Palencia a Santander: su relación de OSM, el fichero de sus estaciones, el
     # artículo de Wikipedia de la línea y las cuatro fuentes del proyecto de Palencia a Aguilar
     # Y 6 de las de Zaragoza a Logroño y de Castejón a Pamplona: tres relaciones de OSM, el fichero
@@ -3870,6 +3871,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
             + 1  # Os Casares entre Meamán y Taboadela, línea 982 (IGN)
             + 5  # Pasillo Verde y Recoletos (tres del IGN y dos vías de OSM)
             + 1  # Archivo de posiciones de Renfe en Conxo (Valfiguer)
+            + 1  # Escape de Las Matas en la línea 100 (OSM)
             + 1  # Ficha de Adif AV de la variante de Pajares, con los anchos de cada tubo
             + 4  # paradas del Jalón, dos relaciones y estudio de Transportes
             + 3  # dependencias y dos anejos del estudio de Hortaleza
