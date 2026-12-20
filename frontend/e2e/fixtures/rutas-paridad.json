@@ -34621,7 +34621,7 @@
           "from_name": "Madrid-Príncipe Pío",
           "to_node_id": "salamanca",
           "to_name": "Salamanca",
-          "length_km": 247.2,
+          "length_km": 247.1,
           "time_min": null,
           "single_track_km": 110.4,
           "line_ids": [
@@ -34660,7 +34660,7 @@
               "from_name": "Madrid-Chamartín",
               "to_node_id": "bif-avila-salamanca",
               "to_name": "Bifurcación de Ávila hacia Salamanca",
-              "length_km": 121.7,
+              "length_km": 121.6,
               "time_min": 63,
               "single_track_km": 0.0
             },
@@ -34826,7 +34826,7 @@
               "from_name": "Madrid-Chamartín",
               "to_node_id": "bif-avila-salamanca",
               "to_name": "Bifurcación de Ávila hacia Salamanca",
-              "length_km": 121.7,
+              "length_km": 121.6,
               "time_min": 63,
               "single_track_km": 0.0
             },
@@ -35102,7 +35102,7 @@
           "from_name": "Madrid-Príncipe Pío",
           "to_node_id": "salamanca",
           "to_name": "Salamanca",
-          "length_km": 299.4,
+          "length_km": 299.3,
           "time_min": null,
           "single_track_km": 76.4,
           "line_ids": [
@@ -35605,7 +35605,7 @@
           "from_name": "Salamanca",
           "to_node_id": "madrid-principe-pio",
           "to_name": "Madrid-Príncipe Pío",
-          "length_km": 247.2,
+          "length_km": 247.1,
           "time_min": null,
           "single_track_km": 110.4,
           "line_ids": [
@@ -35633,7 +35633,7 @@
               "from_name": "Bifurcación de Ávila hacia Salamanca",
               "to_node_id": "madrid-chamartin",
               "to_name": "Madrid-Chamartín",
-              "length_km": 121.7,
+              "length_km": 121.6,
               "time_min": 63,
               "single_track_km": 0.0
             },
@@ -35799,7 +35799,7 @@
               "from_name": "Bifurcación de Ávila hacia Salamanca",
               "to_node_id": "madrid-chamartin",
               "to_name": "Madrid-Chamartín",
-              "length_km": 121.7,
+              "length_km": 121.6,
               "time_min": 63,
               "single_track_km": 0.0
             },
@@ -36086,7 +36086,7 @@
           "from_name": "Salamanca",
           "to_node_id": "madrid-principe-pio",
           "to_name": "Madrid-Príncipe Pío",
-          "length_km": 299.4,
+          "length_km": 299.3,
           "time_min": null,
           "single_track_km": 76.4,
           "line_ids": [
@@ -36631,7 +36631,7 @@
               "from_name": "Madrid-Chamartín",
               "to_node_id": "bif-avila-salamanca",
               "to_name": "Bifurcación de Ávila hacia Salamanca",
-              "length_km": 121.7,
+              "length_km": 121.6,
               "time_min": 63,
               "single_track_km": 0.0
             },
@@ -36761,7 +36761,7 @@
           "from_name": "Madrid-Príncipe Pío",
           "to_node_id": "salamanca-la-alamedilla",
           "to_name": "Salamanca-La Alamedilla",
-          "length_km": 248.8,
+          "length_km": 248.7,
           "time_min": null,
           "single_track_km": 111.2,
           "line_ids": [
@@ -36800,7 +36800,7 @@
               "from_name": "Madrid-Chamartín",
               "to_node_id": "bif-avila-salamanca",
               "to_name": "Bifurcación de Ávila hacia Salamanca",
-              "length_km": 121.7,
+              "length_km": 121.6,
               "time_min": 63,
               "single_track_km": 0.0
             },
@@ -37622,7 +37622,7 @@
               "from_name": "Bifurcación de Ávila hacia Salamanca",
               "to_node_id": "madrid-chamartin",
               "to_name": "Madrid-Chamartín",
-              "length_km": 121.7,
+              "length_km": 121.6,
               "time_min": 63,
               "single_track_km": 0.0
             },
@@ -37763,7 +37763,7 @@
           "from_name": "Salamanca-La Alamedilla",
           "to_node_id": "madrid-principe-pio",
           "to_name": "Madrid-Príncipe Pío",
-          "length_km": 248.8,
+          "length_km": 248.7,
           "time_min": null,
           "single_track_km": 111.2,
           "line_ids": [
@@ -37791,7 +37791,7 @@
               "from_name": "Bifurcación de Ávila hacia Salamanca",
               "to_node_id": "madrid-chamartin",
               "to_name": "Madrid-Chamartín",
-              "length_km": 121.7,
+              "length_km": 121.6,
               "time_min": 63,
               "single_track_km": 0.0
             },
