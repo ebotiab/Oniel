@@ -58,9 +58,13 @@ def leer_via(archivo, numero):
 
 
 def operativa(fila, enlace):
+    comprobar_estado(fila, enlace, "functional")
+
+
+def comprobar_estado(fila, enlace, previsto):
     xml = fila["gml"].encode()
     if sha256(xml).hexdigest() != fila["sha256"]:
-        raise ValueError("Ha cambiado la respuesta de estado del IGN en Altsasu")
+        raise ValueError("Ha cambiado la respuesta de estado del IGN")
     root = ElementTree.fromstring(xml)
     ident = "ESTA_FC" + enlace.removeprefix("FFCC_TR")
     estado = root.find(".//{*}currentStatus")
@@ -71,9 +75,9 @@ def operativa(fila, enlace):
         or elemento is None
         or not elemento.get(XLINK, "").endswith("#TN-RA_RAILWAYLINK_" + enlace)
         or estado is None
-        or not estado.get(XLINK, "").endswith("/functional")
+        or not estado.get(XLINK, "").endswith("/" + previsto)
     ):
-        raise ValueError(f"Revisar el estado de {enlace} en Altsasu")
+        raise ValueError(f"Revisar el estado de {enlace}, se esperaba {previsto}")
 
 
 def tramo_comun(datos, seccion, punto):

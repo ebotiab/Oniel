@@ -49,6 +49,7 @@ from trubia import contraste as acceso_trubia
 from valencia import diversions
 from zafra import bifurcacion as salida_zafra
 from zafra import huelva as acceso_huelva
+from zumarraga import zumarraga
 
 TO_GRID = Transformer.from_crs(4326, 25830, always_xy=True).transform
 ALIASES = {
@@ -300,6 +301,9 @@ class Network:
         )
         control_ign["019100040"] = salida_pio(
             lambda k: checked_path(records, k, base), project(lines["019100040"])
+        )
+        control_ign["011000410"] = zumarraga(
+            lambda k: checked_path(records, k, base), project(lines["011000410"])
         )
         control_ign["022000140"] = torralba(
             checked_path(records, "ign-200-torralba", base), project(lines["022000140"])

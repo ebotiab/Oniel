@@ -5952,5 +5952,113 @@
     "consulta": "2026-12-20T04:08:03+01:00",
     "sha256": "d403d749150637a7ad6473d2dab5ed195139e621f1f4b9ff0f17f21fc4f3e854",
     "archivo": "originales/ign-610-sag-estados_2026-12-20.json.gz"
+  },
+  "ign-100-zum-eje": {
+    "autor": "IGR-RT 2026 CC-BY 4.0 scne.es",
+    "edición": "Consulta del servicio WFS del 20 de diciembre de 2026",
+    "ficha": "https://www.ign.es/web/ign/portal/politica-datos",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://www.ign.es/resources/licencia/Condiciones_licenciaUso_IGN.pdf",
+    "uso": "Eje ibérico en servicio y traza en obras en la salida de Zumarraga hacia Ormaiztegi.",
+    "origen": "https://servicios.idee.es/wfs-inspire/transportes?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=tn-ra:RailwayLink&COUNT=750&BBOX=43.0794,-2.3216,43.0868,-2.3090,urn:ogc:def:crs:EPSG::4258",
+    "consulta": "2026-12-20T03:00:44+01:00",
+    "sha256": "21c117eb484df4dabe121dbda2636d6fef19fc318dfb83304d8a97b073f4afa2",
+    "archivo": "originales/ign-100-zum-eje_2026-12-20.gml.gz"
+  },
+  "ign-100-zum-anchos": {
+    "autor": "IGR-RT 2026 CC-BY 4.0 scne.es",
+    "edición": "Consulta del servicio WFS del 20 de diciembre de 2026",
+    "ficha": "https://www.ign.es/web/ign/portal/politica-datos",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://www.ign.es/resources/licencia/Condiciones_licenciaUso_IGN.pdf",
+    "uso": "Anchos nominales de los ejes ibéricos y el de ancho estándar en obras en Zumarraga. Se incluyen las consultas originales con URL y fecha por tramo.",
+    "origen": "https://servicios.idee.es/wfs-inspire/transportes?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+    "consulta": "2026-12-20T03:00:17+01:00",
+    "sha256": "2d7aa93d8ba64c705f55d99a037e1629809814798fcb58f1e6ee9748e67a20a8",
+    "archivo": "originales/ign-100-zum-anchos_2026-12-20.json.gz"
+  },
+  "ign-100-zum-estados": {
+    "autor": "IGR-RT 2026 CC-BY 4.0 scne.es",
+    "edición": "Consulta del servicio WFS del 20 de diciembre de 2026",
+    "ficha": "https://www.ign.es/web/ign/portal/politica-datos",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://www.ign.es/resources/licencia/Condiciones_licenciaUso_IGN.pdf",
+    "uso": "Estados de explotación de los ejes ibéricos y el de ancho estándar en obras en Zumarraga. Se incluyen las consultas originales con URL y fecha por tramo.",
+    "origen": "https://servicios.idee.es/wfs-inspire/transportes?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+    "consulta": "2026-12-20T03:00:17+01:00",
+    "sha256": "faf7eefa39b9e1090eb566f8c2a8ffe3ed1303c25485da4950fa25c085de7d61",
+    "archivo": "originales/ign-100-zum-estados_2026-12-20.json.gz"
+  },
+  "osm-100-zum-157720731": {
+    "autor": "© OpenStreetMap contributors",
+    "licencia": "ODbL 1.0",
+    "condiciones": "https://www.openstreetmap.org/copyright",
+    "ficha": "https://www.openstreetmap.org/way/157720731/history",
+    "sha256_descarga": "33e840638bca894b9b78b22b9f3f932fbda3818654e88682d63211b5ccb9271f",
+    "uso": "Ancho y continuidad en las vías de la 100 en el túnel de Zumarraga. Vía 157720731 de OpenStreetMap.",
+    "origen": "https://api.openstreetmap.org/api/0.6/way/157720731/full.json",
+    "consulta": "2026-12-20T03:00:17+01:00",
+    "sha256": "193a5514dabfad27a31e36fcc747d895f6160a65f1442724ed6f77ab0349fb2d",
+    "archivo": "originales/osm-100-zum-157720731_2026-12-20.json.gz"
+  },
+  "osm-100-zum-28027771": {
+    "autor": "© OpenStreetMap contributors",
+    "licencia": "ODbL 1.0",
+    "condiciones": "https://www.openstreetmap.org/copyright",
+    "ficha": "https://www.openstreetmap.org/way/28027771/history",
+    "sha256_descarga": "26cbfa92fe22f233f4f0496a8eb41d8655916713ce8217e25d00bcf5a87c0038",
+    "uso": "Ancho y continuidad en las vías de la 100 en el túnel de Zumarraga. Vía 28027771 de OpenStreetMap.",
+    "origen": "https://api.openstreetmap.org/api/0.6/way/28027771/full.json",
+    "consulta": "2026-12-20T03:00:17+01:00",
+    "sha256": "45ff0b1b2fe282ee34d0f7d1b3a7cea1ac9348cdb71627236288230f6553d0c6",
+    "archivo": "originales/osm-100-zum-28027771_2026-12-20.json.gz"
+  },
+  "osm-100-zum-554319159": {
+    "autor": "© OpenStreetMap contributors",
+    "licencia": "ODbL 1.0",
+    "condiciones": "https://www.openstreetmap.org/copyright",
+    "ficha": "https://www.openstreetmap.org/way/554319159/history",
+    "sha256_descarga": "2d76a1e9eff2c14f3722b47032e3833f460a0290b4dc93a8151d03eee86f6d74",
+    "uso": "Ancho y continuidad en las vías de la 100 en el túnel de Zumarraga. Vía 554319159 de OpenStreetMap.",
+    "origen": "https://api.openstreetmap.org/api/0.6/way/554319159/full.json",
+    "consulta": "2026-12-20T03:00:18+01:00",
+    "sha256": "d46c0a9c4cf9e0050b2661e1c4028cb806a247f1add2aa1b40668ce916946ded",
+    "archivo": "originales/osm-100-zum-554319159_2026-12-20.json.gz"
+  },
+  "osm-100-zum-554319160": {
+    "autor": "© OpenStreetMap contributors",
+    "licencia": "ODbL 1.0",
+    "condiciones": "https://www.openstreetmap.org/copyright",
+    "ficha": "https://www.openstreetmap.org/way/554319160/history",
+    "sha256_descarga": "c3959a615f364e185a2ba3644d8548a97545dc9fc115c1a512fde7d9a2ba174c",
+    "uso": "Ancho y continuidad en las vías de la 100 en el túnel de Zumarraga. Vía 554319160 de OpenStreetMap.",
+    "origen": "https://api.openstreetmap.org/api/0.6/way/554319160/full.json",
+    "consulta": "2026-12-20T03:00:18+01:00",
+    "sha256": "46736c9386fff35ab40a9189bc71365015a09227e4682ea4a3c49b1413d4fc13",
+    "archivo": "originales/osm-100-zum-554319160_2026-12-20.json.gz"
+  },
+  "osm-100-zum-648066231": {
+    "autor": "© OpenStreetMap contributors",
+    "licencia": "ODbL 1.0",
+    "condiciones": "https://www.openstreetmap.org/copyright",
+    "ficha": "https://www.openstreetmap.org/way/648066231/history",
+    "sha256_descarga": "9bdd1cb65c727963838130636c3f1dec08be6be65fe483a21b90e7e6a709672f",
+    "uso": "Ancho y continuidad en las vías de la 100 en el túnel de Zumarraga. Vía 648066231 de OpenStreetMap.",
+    "origen": "https://api.openstreetmap.org/api/0.6/way/648066231/full.json",
+    "consulta": "2026-12-20T03:00:18+01:00",
+    "sha256": "7dec4e74e3f53907e3ebd8833bc675a74cca4f0f84ad8159dade4dcdb698fbb4",
+    "archivo": "originales/osm-100-zum-648066231_2026-12-20.json.gz"
+  },
+  "osm-100-zum-648066233": {
+    "autor": "© OpenStreetMap contributors",
+    "licencia": "ODbL 1.0",
+    "condiciones": "https://www.openstreetmap.org/copyright",
+    "ficha": "https://www.openstreetmap.org/way/648066233/history",
+    "sha256_descarga": "f58aed74ffb5fa2f46b93be543c2a5b2599d6b3ff868a6b15c61e45ea856182f",
+    "uso": "Ancho y continuidad en las vías de la 100 en el túnel de Zumarraga. Vía 648066233 de OpenStreetMap.",
+    "origen": "https://api.openstreetmap.org/api/0.6/way/648066233/full.json",
+    "consulta": "2026-12-20T03:00:18+01:00",
+    "sha256": "e6414f87e66b165c3ea8bcffc3e2cc4d7ee587bf36d2682988a66b140c018e1c",
+    "archivo": "originales/osm-100-zum-648066233_2026-12-20.json.gz"
   }
 }
