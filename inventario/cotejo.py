@@ -20,6 +20,7 @@ from shapely.ops import substring
 
 import altsasu
 import eje_atlantico
+import extremadura
 import granada
 import llamaquique as ast
 import olmedo
@@ -1193,6 +1194,19 @@ def contrast(axes, manifest, links, identified=None, pairs=None, sections=None):
                     tolerance=3 if atocha or beniel else 40,
                     fine=part.section.gauge == "ME" or beniel,
                 )
+                if (
+                    part.section.key == extremadura.GUADIANA
+                    and part.b == "san-nicolas-comun"
+                    and "lav-plasencia-badajoz" in lines
+                ):
+                    spans, ids, max_d, reference = extremadura.llegada_san_nicolas(
+                        part,
+                        (spans, ids, max_d, reference),
+                        segment_lines(model).get(extremadura.VIA_520),
+                        segment_lines(manifest["lines/lav-plasencia-badajoz.json"]).get(
+                            extremadura.VIA_026
+                        ),
+                    )
                 if reference and part.section.key in olmedo.ACCESOS:
                     spans, ids, max_d, reference = olmedo.acceso_a_zamora(
                         (spans, ids, max_d, reference), part, segment_lines(model)

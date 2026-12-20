@@ -761,3 +761,13 @@ La rama de viajeros se comprueba con siete vías seguidas de la 700 y cinco arco
 El [aviso de Renfe](https://grupo.renfe.com/es/es/sala-de-prensa/avisos/2025/noviembre/autobuses-logronyo-miranda-de-ebro), consultado el 20/12/2026, identifica el 37437 con el 00437 y el 37438 con el 00438. La edición del día 19 acredita las siete paradas en orden y los horarios útiles de ambos billetes en las 37 fechas por sentido. `plazas.py` controla esos 74 casos. `verificar_servicio.py` exige la misma secuencia y el mismo sentido de paso por los tramos del tren comercial.
 
 Delicias se alcanza por las vías de ancho estándar del Intercity que une Bilbao y Barcelona. Los dos recorridos de Media Distancia utilizan el cambiador de la 060 y comparten la vía con la alta velocidad. La coincidencia no añade kilómetros al total único. Otros regionales entran en la estación por la línea convencional. Las ediciones históricas se conservan por separado.
+
+## Santa Marina, El Chaparral y San Nicolás (#677)
+
+`extremadura.py` comprueba las dos bocas del túnel de Santa Marina y el eje entre ellas con V68, el IGN y la vía 1046547750 de OpenStreetMap. En los primeros 3.274 m la distancia al eje de Adif no llega a 30 cm. En el último lado del IGN llega a 6,20 m. Se conserva la longitud de referencia de la sección de Adif.
+
+En El Chaparral la aguja 8047113244 separa la vía hacia Plasencia de la directa hacia Arroyo de la Herrera. La 530 gana 50 m y las líneas 536 y 534 ceden 50 y 51 m, respectivamente. El arco 100000000738 del IGN aún figura en construcción. La declaración de Adif AV y la circulación documentada en el [enlace de la 534](https://github.com/ebotiab/Oniel/issues/323) acreditan la vía en servicio.
+
+En San Nicolás se sigue la conexión de la 026 a la 520 por las vías 209319222 y 1340595094. El cálculo deja fuera la prolongación en obras. El camino entre la aguja 5481366964 y el límite B3760 se cuenta solo en la 520. El desvío de los trenes que paran en Montijo y la duda sobre el 17031 se controlan por separado en [#607](https://github.com/ebotiab/Oniel/issues/607).
+
+La última aproximación por la 520 antes de la aguja de San Nicolás se acerca a menos de tres metros de la 026. El cotejo por distancia se detiene a 146 m de la aguja. Para aceptar el resto se exige reproducir por separado las dos ramas de acceso de OSM (vías 1072835215 y 1340595094) hasta el nudo 5481366964, con sus sentidos, longitudes y trazados dentro de 10 cm en los archivos detallados. Esta es la tolerancia de la comparación de coordenadas del visor con las del original. La precisión del levantamiento real es distinta. Se conserva el contraste con Adif V68, el IGN y el recuento único después de la aguja.

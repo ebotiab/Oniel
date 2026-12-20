@@ -23,6 +23,7 @@ from shapely.ops import substring
 
 import eje_atlantico as atlantico
 import espeluy
+import extremadura
 import jalon
 import llamaquique
 import miranda
@@ -140,6 +141,7 @@ class Section:
     contraste_ign: LineString | None = None
     via_712: LineString | None = None
     granada: Contraste036 | None = None
+    san_nicolas: tuple[LineString, LineString] | None = None
 
 
 @dataclass(frozen=True)
@@ -592,6 +594,10 @@ class Network:
             raise ValueError("Revisar el estado de la variante en San Nicolás")
         join = rail("osm-san-nicolas", 1340595094, 9842695131, 5481366964)
         shared = rail("osm-san-nicolas", 1587338719, 5481366964, 14436228193)
+        desde_guadiana = rail("osm-san-nicolas", 1072835215, 1672594774, 5481366964)
+        llegada = (desde_guadiana, join)
+        if not desde_guadiana.intersection(join).equals(Point(join.coords[-1])):
+            raise ValueError("Revisar las dos llegadas a San Nicolás")
         if (
             join.coords[-1] != shared.coords[0]
             or not 1110 < shared.project(self.points["B3760"]) < 1140
@@ -633,6 +639,16 @@ class Network:
             raise ValueError("Correcciones solapadas en el Jalón")
         changed.update(plasencia)
         self.points.update(agujas_jalon)
+        tramos_extremadura, chaparral, ajuste_chaparral = extremadura.contrastar(
+            lambda k: checked_path(records, k, base),
+            lambda k: project(lines[k]),
+            shared,
+            self.points["B3760"],
+        )
+        if changed.keys() & tramos_extremadura.keys():
+            raise ValueError("Correcciones solapadas en Extremadura")
+        changed.update(tramos_extremadura)
+        self.points["B3500"] = chaparral
         viajeros, junta, ajuste_bilbao = miranda.contrastar(
             lambda k: checked_path(records, k, base), lambda k: project(lines[k])
         )
@@ -776,6 +792,10 @@ class Network:
             if key == miranda.ENTRADA:
                 # A partir de la aguja la 700 comparte la 100 hasta 11200.
                 section = replace(section, length=round(path.length))
+            if key == extremadura.GUADIANA:
+                section = replace(section, san_nicolas=llegada)
+            if key in ajuste_chaparral:
+                section = replace(section, length=section.length + ajuste_chaparral[key])
             if key == miranda.SALIDA:
                 section = replace(section, length=section.length + ajuste_bilbao)
             if key in desplazamiento:
