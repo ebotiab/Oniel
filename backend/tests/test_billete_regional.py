@@ -10,7 +10,8 @@ from conftest import DATA_DIR, SOURCES
 from oniel.gtfs.changes import link_seats
 from oniel.gtfs.importer import _check_shared_runs, _TripPlan
 from oniel.gtfs.reader import GtfsFeed, GtfsStopTime, GtfsTrip, read_feed
-from oniel.network.spec import RegionalSeat, TripChange, load_feeds
+from oniel.gtfs.trips import route_for_trip
+from oniel.network.spec import RegionalSeat, TripChange, load_feeds, load_network_spec
 from oniel.sim.passes import SegmentPass
 
 DIA = dt.date(2026, 12, 19)
@@ -223,3 +224,62 @@ def test_avant_de_calatayud_y_zaragoza_con_respaldo_de_la_ev02() -> None:
         ("34982", "03182"): 31,
     }
     assert pendientes == {"34862": 22, "34962": 37, "34972": 12, "34993": 37}
+
+
+def test_los_regionales_de_miranda_usan_el_mismo_cambiador_que_el_intercity() -> None:
+    config = next(
+        f for f in load_feeds(SOURCES) if f.file.endswith("google_transit_av_ld_md_2026-12-19.zip")
+    )
+    feed = read_feed(
+        DATA_DIR / config.file, trip_changes=config.trip_changes, active_from=config.active_from
+    )
+    por_tramo = [
+        (load_network_spec(DATA_DIR / "curated" / f"{nombre}.json"), regla)
+        for nombre, regla in [
+            ("lav-madrid-barcelona", "plazas-regional-delicias-cambiador"),
+            ("enlace-cambiador-zaragoza", "regional-zaragoza-miranda"),
+            ("zaragoza-castejon-logrono", "regional-miranda-por-cambiador"),
+        ]
+    ]
+    fechas: set[tuple[str, dt.date]] = set()
+    paradas = ["04040", "81202", "81200", "81108", "81100", "81002", "11200"]
+    for billete in feed.trips.values():
+        n = billete.train_number
+        if n not in ("37437", "37438"):
+            continue
+        vuelta = n == "37437"
+        assert billete.product == "Regional"
+        par = [s.stop_id for s in billete.stop_times]
+        assert par == (paradas[::-1] if vuelta else paradas)
+        assert [(s.pickup_type, s.drop_off_type) for s in billete.stop_times] == [
+            (0, 1),
+            *[(0, 0)] * 5,
+            (1, 0),
+        ]
+        for spec, regla in por_tramo:
+            r = route_for_trip(spec, billete)
+            assert r is not None and r.override.id == regla and r.reversed == vuelta
+            for otro in (
+                replace(billete, train_number="18000"),
+                replace(billete, trip_id="otro-viaje"),
+                replace(billete, shared_ticket=False),
+            ):
+                m = route_for_trip(spec, otro)
+                assert m is None or m.override.id != regla
+        for dia in feed.service_dates[billete.service_id]:
+            assert (n, dia) not in fechas
+            fechas.add((n, dia))
+            tren = feed.trips[feed.shared_runs[billete.trip_id, dia]]
+            assert tren.product == "Intercity"
+            assert tren.train_number == ("00437" if vuelta else "00438")
+            llamadas = tren.stop_times
+            i = [s.stop_id for s in llamadas].index(par[0])
+            assert [s.stop_id for s in llamadas[i : i + 7]] == par
+            for j, parada in enumerate(billete.stop_times):
+                if j:
+                    assert parada.arrival_s == llamadas[i + j].arrival_s
+                if j < 6:
+                    assert parada.departure_s == llamadas[i + j].departure_s
+    assert fechas == {
+        (n, DIA + dt.timedelta(days=i)) for n in ("37437", "37438") for i in range(37)
+    }

@@ -487,6 +487,8 @@ class RouteOverride(BaseModel):
     train_numbers: list[str] | None = Field(default=None, min_length=1)
     #: Limita un desvío temporal a los viajes acreditados, en su edición.
     trip_ids: list[str] | None = Field(default=None, min_length=1)
+    #: Un trip_id puede repetirse en otro fichero sin el tren que lleva esas plazas.
+    shared_ticket_only: bool = False
     from_stop_id: str | None = None
     to_stop_id: str | None = None
     stop_mappings: dict[str, StopMapping] = Field(default_factory=dict)

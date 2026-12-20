@@ -16,6 +16,8 @@ const acceso = `burgos-miranda-vitoria:${aguja}:${miranda}`
 const cambiador = 'enlace-cambiador-burgos:cambiador-burgos:salida-iberica-burgos'
 const pancorbo = `burgos-miranda-vitoria:pancorbo:${aguja}`
 const haro = `${linea}:haro:${aguja}`
+const viaCambiador = 'enlace-cambiador-zaragoza:bif-cambiador-zaragoza:cambiador-zaragoza-delicias'
+const viaConvencional = 'zaragoza-castejon-logrono:zaragoza-delicias:aguja-cim-zaragoza'
 const propio = `${linea}:logrono:haro`
 const orduna = 'miranda-bilbao:miranda-de-ebro:orduna'
 const red = composeNetwork(indice, {})
@@ -38,10 +40,15 @@ test('el mapa y el esquema comparten el acceso a Miranda', async ({ page }) => {
   await expect(esquema).toContainText('Miranda de Ebro')
   await esquema.getByTestId('esquema-nodo-haro').click()
   await expect(page.getByTestId('detalle-nodo').getByRole('heading', { name: 'Haro' })).toBeVisible()
-  for (const numero of numeros) await expect(page.locator('.lista-servicios li').filter({ hasText: numero })).toHaveCount(1)
+  const billetes = page.locator('.lista-servicios li')
+  await expect(billetes).toHaveCount(numeros.length)
+  for (const numero of numeros) await expect(billetes.locator('strong').filter({ hasText: numero })).toHaveCount(1)
+  for (const [regional, tren] of [['37437', '00437'], ['37438', '00438']] as const) {
+    await expect(billetes.filter({ hasText: 'Regional ' + regional })).toContainText('plazas en el tren ' + tren)
+  }
 })
 
-test('el comparador enseña los tres directos por Haro en cada sentido', async ({ page }) => {
+test('el comparador enseña tres billetes para dos trenes por Haro en cada sentido', async ({ page }) => {
   for (const [from, to, propios] of [
     ['logrono', miranda, ['00438', '04786', '37438']],
     [miranda, 'logrono', ['00437', '04687', '37437']],
@@ -49,7 +56,9 @@ test('el comparador enseña los tres directos por Haro en cada sentido', async (
     await page.goto(`/recorridos/${from}/${to}`)
     const ruta = page.getByTestId('recorrido').filter({ hasText: '68,8 km' }).first()
     await expect(ruta).toBeVisible()
-    await expect(ruta.getByTestId('recorrido-trenes')).toContainText('3 trenes directos')
+    await expect(ruta.getByTestId('recorrido-trenes')).toContainText('2 trenes directos')
+    await expect(ruta.locator('.lista-servicios li')).toHaveCount(2)
+    await expect(ruta.locator('.lista-servicios li').filter({ hasText: propios[0] })).toContainText('también como Regional ' + propios[2])
     for (const numero of propios) await expect(ruta.locator('.lista-servicios li').filter({ hasText: numero })).toHaveCount(1)
   }
 })
@@ -57,10 +66,10 @@ test('el comparador enseña los tres directos por Haro en cada sentido', async (
 test('cada oferta sigue su recorrido en el comparador y el cierre afecta a los dos brazos', () => {
   const llamadas = (id: string) => leer<NodeServicesOut>(`nodes/${id}`).calls
   for (const [origen, destino, km, ida, vuelta, tramos] of [
-    ['zaragoza-delicias', miranda, 234.4, '37438', '37437', [propio, acceso]],
-    ['barcelona-sants', 'bilbao-abando', 656.9, '00438', '00437', [propio, acceso, orduna]],
+    ['zaragoza-delicias', miranda, 234.5, '00438', '00437', [viaCambiador, propio, acceso]],
+    ['barcelona-sants', 'bilbao-abando', 657.1, '00438', '00437', [propio, acceso, orduna]],
     ['madrid-chamartin', 'logrono', 456.0, '04687', '04786', [cambiador, pancorbo, acceso, haro]],
-    ['madrid-chamartin', 'bilbao-abando', 491.1, '04187', '04186', [cambiador, pancorbo, acceso, orduna]],
+    ['madrid-chamartin', 'bilbao-abando', 491.2, '04187', '04186', [cambiador, pancorbo, acceso, orduna]],
     ['burgos-rosa-manzano', 'haro', 103.4, '04687', '04786', [cambiador, pancorbo, acceso, haro]],
   ] as const) {
     for (const [from, to, numero] of [[origen, destino, ida], [destino, origen, vuelta]] as const) {
@@ -79,11 +88,33 @@ test('cada oferta sigue su recorrido en el comparador y el cierre afecta a los d
       const pasos = new Map(ruta.tramosClave.map((id) => [
         id, new Set(leer<SegmentServicesOut>(`segments/${id.replaceAll(':', '--')}`).passes.map((p) => p.service.id)),
       ]))
-      expect(trenesDelRecorrido(ruta, directos, pasos).map((t) => t.train_number)).toContain(numero)
+      const trenes = trenesDelRecorrido(ruta, directos, pasos)
+      expect(trenes.map((t) => t.train_number)).toContain(numero)
+      const tren = trenes.find((t) => t.train_number === numero)
+      if (origen === 'zaragoza-delicias') {
+        expect(ruta.route.segment_ids).not.toContain(viaConvencional)
+        expect(tren?.otraOferta).toEqual({ product: 'Regional', train_number: '37' + numero.slice(2) })
+        const invertidos = trenesDirectos([...llamadas(from)].reverse(), [...llamadas(to)].reverse())
+        expect(invertidos.find((t) => t.service_id === tren?.service_id)).toEqual(tren)
+        const soloIntercity = trenesDirectos(llamadas(from), llamadas(to).filter((c) => c.train_number !== tren?.otraOferta?.train_number))
+        expect(soloIntercity.find((t) => t.service_id === tren?.service_id)?.otraOferta).toBeUndefined()
+      } else {
+        expect(tren?.otraOferta).toBeUndefined()
+      }
     }
   }
   const { passes } = leer<SegmentServicesOut>(`segments/${propio.replaceAll(':', '--')}`)
-  expect(passes.map((p) => p.service.train_number).sort()).toEqual(numeros)
+  expect(passes.map((p) => p.service.train_number).sort()).toEqual(['00437', '00438', '04687', '04786'])
+  expect(passes.filter((p) => p.service.regional_number).map(({ service: s }) => [s.train_number, s.regional_number, s.regional_product] as const).sort((a, b) => a[0].localeCompare(b[0])))
+    .toEqual([['00437', '37437', 'Regional'], ['00438', '37438', 'Regional']])
+  for (const id of [viaCambiador, viaConvencional, orduna]) {
+    const { passes } = leer<SegmentServicesOut>(`segments/${id.replaceAll(':', '--')}`)
+    for (const [fisico, billete] of [['00437', '37437'], ['00438', '37438']] as const) {
+      expect(passes.some((s) => s.service.train_number === fisico)).toBe(id !== viaConvencional)
+      expect(passes.some((s) => s.service.regional_number === billete)).toBe(id === viaCambiador)
+      expect(passes.some((s) => s.service.train_number === billete)).toBe(false)
+    }
+  }
   const manzanos = 'burgos-miranda-vitoria--miranda-de-ebro--manzanos'
   expect(leer<SegmentServicesOut>(`segments/${manzanos}`).passes.map((p) => p.service.train_number)).toEqual(expect.arrayContaining(['18021', '18029']))
   const corte = scenarioFromCode(`c~${acceso}`)
