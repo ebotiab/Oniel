@@ -35,8 +35,8 @@ SHAPES = {
     # Valencia – Sevilla, por el enlace de la bifurcación Blancales
     ("bif-blancales", "valencia-joaquin-sorolla"): 4,
 }
-#: Kilómetro de la línea en el que cae el nodo de la bifurcación que ya tenía la línea de Sevilla.
-TORREJON_KM = 36.455
+#: Proyección sobre la 040 de la dependencia B0900 de Adif.
+TORREJON_KM = 35.926
 
 
 @pytest.fixture(scope="module")
@@ -81,13 +81,18 @@ def test_the_line_starts_at_chamartin_and_meets_the_seville_line_at_torrejon(
     valencia: BuiltNetwork, spec: NetworkSpec
 ) -> None:
     """Empieza en Madrid-Chamartín, pasa bajo Atocha sin tocar su nodo y llega al de la bifurcación
-    que ya tenía la línea Madrid – Sevilla, sin moverlo. Las conexiones a trazos que anunciaban
+    definida en la línea Madrid – Sevilla. Las conexiones a trazos que anunciaban
     el camino de Levante y el túnel ya no están en la línea de Sevilla."""
     junction = next(n for n in spec.nodes if n.id == "bif-torrejon-de-velasco")
     ours = valencia.node("bif-torrejon-de-velasco")
     assert not junction.shared and ours.spec.shared
     assert ours.spec.position == junction.position
-    assert ours.km == pytest.approx(TORREJON_KM, abs=0.01)
+    assert ours.km == pytest.approx(TORREJON_KM, abs=0.002)
+    assert junction.adif_code == "B0900"
+    assert junction.source_id == "adif-dependencias-puestos-040"
+    assert valencia.segments[1].coords[-1] == valencia.segments[2].coords[0]
+    assert valencia.segments[1].coords[-1] == pytest.approx((-3.7496236, 40.2010058), abs=1e-7)
+    assert valencia.segments[0].coords[0] == pytest.approx((-3.6809556, 40.47354), abs=1e-7)
     assert not {"lav-madrid-levante", "tunel-atocha-chamartin"} & {c.id for c in spec.connections}
     chamartin = valencia.node("madrid-chamartin")
     assert chamartin.spec.adif_code == "17000" and chamartin.km < 0.05
@@ -126,17 +131,20 @@ def test_the_line_starts_at_chamartin_and_meets_the_seville_line_at_torrejon(
         "bif-albacete",
         *stations,
     }
-    # 397,4 km medidos frente al PK 397,550 de Valencia; del nodo de la bifurcación en adelante,
-    # los mismos 361 km que la línea tenía cuando empezaba en él
-    assert valencia.line.polyline.length_km == pytest.approx(397.4, abs=0.2)
-    assert valencia.line.polyline.length_km - ours.km == pytest.approx(361.0, abs=0.2)
+    # Desde la vía 18 hasta València y desde el punto de encuentro de la 010 con la 040.
+    assert valencia.line.polyline.length_km == pytest.approx(397.542, abs=0.002)
+    assert valencia.line.polyline.length_km - ours.km == pytest.approx(361.617, abs=0.002)
     assert valencia.spec.line.reference_length_km == 397.55
     assert [p.source_id for p in valencia.line.part_spans] == [
         "osm-relation-13488129",
         "osm-relation-11146316",
+        "adif-tramos-v68",
+        "osm-relation-11146316",
     ]
-    # las dos relaciones comparten el nodo del empalme, poco antes de la bifurcación
-    assert valencia.line.part_spans[0].km_to == pytest.approx(35.82, abs=0.05)
+    # La aguja común de las dos relaciones está 80 m al sur de la dependencia.
+    assert valencia.line.part_spans[0].km_to == pytest.approx(36.006, abs=0.002)
+    curva = valencia.line.part_spans[2]
+    assert (curva.km_from, curva.km_to) == pytest.approx((299.773, 303.342), abs=0.002)
     assert not valencia.line.gaps_km and not valencia.line.joins_km
     assert all(n.offset_m < 60 for n in valencia.nodes)
     # La línea 024 ya une las dos bifurcaciones por las vías de Adif.
@@ -144,41 +152,58 @@ def test_the_line_starts_at_chamartin_and_meets_the_seville_line_at_torrejon(
 
 
 @pytest.mark.parametrize(
-    ("node_id", "reference_pk"),
+    ("node_id", "reference_pk", "medido"),
     [
-        ("madrid-chamartin", 0.0),
-        ("paso-bajo-atocha", 7.3),
-        ("bif-blancales", 40.273),
-        ("valdemoro-av", 42.49),
-        ("villarrubia-de-santiago-av", 84.587),
-        ("tarancon-av", 118.59),
-        ("horcajada", 164.76),
-        ("cuenca-fernando-zobel", 195.1),
-        ("monteagudo-de-las-salinas", 224.67),
-        ("bif-albacete", 248.1),
-        ("iniesta", 267.05),
-        ("requena-utiel", 327.45),
-        ("siete-aguas-av", 345.12),
-        ("bif-jesus", 396.3),
-        ("valencia-joaquin-sorolla", 397.55),
+        ("madrid-chamartin", 0.0, 0.0),
+        ("paso-bajo-atocha", 7.3, 7.3),
+        ("bif-blancales", 40.273, 41.038),
+        ("valdemoro-av", 42.49, 43.262),
+        ("villarrubia-de-santiago-av", 84.587, 85.343),
+        ("tarancon-av", 118.59, 119.156),
+        ("horcajada", 164.76, 165.376),
+        ("cuenca-fernando-zobel", 195.1, 195.612),
+        ("monteagudo-de-las-salinas", 224.67, 224.932),
+        ("bif-albacete", 248.1, 248.845),
+        ("iniesta", 267.05, 267.713),
+        ("requena-utiel", 327.45, 328.011),
+        ("siete-aguas-av", 345.12, 345.598),
+        ("bif-jesus", 396.3, 396.497),
+        ("valencia-joaquin-sorolla", 397.55, 397.542),
     ],
 )
 def test_nodes_sit_on_the_kilometre_points_counted_from_chamartin(
-    valencia: BuiltNetwork, node_id: str, reference_pk: float
+    valencia: BuiltNetwork, node_id: str, reference_pk: float, medido: float
 ) -> None:
     """Los PK se cuentan desde Madrid-Chamartín, que es donde empieza la línea cargada."""
     assert valencia.spec.line.pk_origin_km == 0.0
     node = valencia.node(node_id)
     assert node.spec.reference_pk_km == reference_pk
-    assert node.km == pytest.approx(reference_pk, abs=0.6)
+    # La estación de origen y los puestos tienen ubicación propia. El PK oficial
+    # y la longitud acumulada sobre el trazado se controlan por separado.
+    assert node.km == pytest.approx(medido, abs=0.002)
+    if node.spec.kind == "paet" and node_id != "tarancon-av":
+        assert node.spec.source_id == "adif-dependencias-puestos-040"
+        assert node.spec.position.km is None
+        assert node.offset_m < 35
 
 
 def test_double_track_at_300_and_the_signalling_of_the_map(valencia: BuiltNetwork) -> None:
     assert all(s.tracks == 2 for s in valencia.segments)
     by_id = {s.id.split(":", 1)[1]: s for s in valencia.segments}
     assert len(by_id) == 15
-    # el túnel bajo Madrid, a 100 km/h como mucho, y el acceso hasta Torrejón de Velasco, a 200
-    assert [s.max_speed_kmh for s in valencia.segments] == [100, 200, 285, 285, *[300] * 10, 60]
+    # En la vía 18 figuran 110 km/h. El tramo entre la boca norte y el
+    # paso bajo Atocha sigue sin superar los 100 km/h.
+    assert valencia.line.speed_spans[0].maxspeed_kmh == 110
+    assert valencia.line.speed_spans[0].km_to == pytest.approx(0.187, abs=0.001)
+    assert (
+        max(
+            x.maxspeed_kmh
+            for x in valencia.line.speed_spans
+            if 0.65 <= x.km_from < 7.3 and x.maxspeed_kmh is not None
+        )
+        == 100
+    )
+    assert [s.max_speed_kmh for s in valencia.segments] == [110, 200, 285, 285, *[300] * 10, 60]
     assert list(by_id)[:2] == [
         "madrid-chamartin:paso-bajo-atocha",
         "paso-bajo-atocha:bif-torrejon-de-velasco",
@@ -200,10 +225,24 @@ def test_double_track_at_300_and_the_signalling_of_the_map(valencia: BuiltNetwor
 def test_sources_of_the_line_are_registered(valencia: BuiltNetwork) -> None:
     sources = {s.id: s for s in load_sources(SOURCES)}
     retrieved = {"osm-relation-13488129": "2026-11-13", "osm-relation-11146316": "2026-11-12"}
-    assert [p.source_id for p in valencia.spec.line.geometry_source.parts] == list(retrieved)
+    assert [p.source_id for p in valencia.spec.line.geometry_source.parts] == [
+        *retrieved,
+        "adif-tramos-v68",
+        "osm-relation-11146316",
+    ]
+    puestos = sources["adif-dependencias-puestos-040"]
+    assert puestos.file is not None and puestos.license is not None
+    assert puestos.retrieved_on == "2026-12-16" and (DATA_DIR / puestos.file).is_file()
+    assert "Administrador de infraestructuras ferroviarias" in puestos.license
     for part in valencia.spec.line.geometry_source.parts:
         source = sources[part.source_id]
-        assert source.license == "ODbL 1.0" and source.retrieved_on == retrieved[part.source_id]
+        if part.source_id == "adif-tramos-v68":
+            assert source.retrieved_on == "2026-12-16"
+            assert source.license is not None and part.adif_sections is not None
+            assert "Administrador de infraestructuras ferroviarias" in source.license
+            assert list(part.adif_sections) == ["130400100"] and part.trim
+        else:
+            assert source.license == "ODbL 1.0" and source.retrieved_on == retrieved[part.source_id]
         assert source.file == part.file and (DATA_DIR / part.file).exists()
     assert valencia.spec.line.verification_source_id == "wikipedia-lav-madrid-levante"
     assert "wikipedia-lav-madrid-levante" in sources

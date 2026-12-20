@@ -90,9 +90,9 @@ test.describe('La línea de Alcázar de San Juan a La Encina por Albacete', () =
 
 const levante = [
   { madrid: 'madrid-puerta-de-atocha', destino: 'alicante-terminal', km: 453.8, minutos: 179, av: 478.7 },
-  { madrid: 'madrid-chamartin', destino: 'alicante-terminal', km: 461.3, minutos: 186, av: 486.4 },
+  { madrid: 'madrid-chamartin', destino: 'alicante-terminal', km: 461.4, minutos: 186, av: 486.6 },
   { madrid: 'madrid-puerta-de-atocha', destino: 'valencia-estacio-del-nord', km: 484, minutos: 186, av: 396.3 },
-  { madrid: 'madrid-chamartin', destino: 'valencia-estacio-del-nord', km: 491.5, minutos: 194, av: 404 },
+  { madrid: 'madrid-chamartin', destino: 'valencia-estacio-del-nord', km: 491.6, minutos: 194, av: 404.1 },
 ]
 
 for (const { madrid, destino, km, minutos, av } of levante) {

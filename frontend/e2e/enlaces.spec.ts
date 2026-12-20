@@ -111,9 +111,9 @@ test.describe('El enlace de Monforte del Cid', () => {
     await page.goto('/recorridos/madrid-chamartin/murcia-del-carmen')
     const recorridos = page.getByTestId('recorrido')
     // El más corto baja a Atocha por el túnel y sigue por Albacete, Hellín y Cieza.
-    await expect(recorridos.first()).toContainText('451,2 km')
+    await expect(recorridos.first()).toContainText('451,3 km')
     await expect(recorridos.filter({ hasText: '493,4 km' })).toHaveCount(1)
-    const altaVelocidad = recorridos.filter({ hasText: '529,6 km · 2 h 4 min sin paradas' })
+    const altaVelocidad = recorridos.filter({ hasText: '529,8 km · 2 h 4 min sin paradas' })
     await expect(altaVelocidad).toContainText('Recorre tres líneas')
     // Solo pasa por el enlace el recorrido que llega antes a Alicante, por València y Xàtiva (#208): entra
     // en él desde Alicante/Alacant-Terminal, como los trenes de Alicante a Murcia, y no dobla ninguna esquina
@@ -138,7 +138,7 @@ test.describe('Los enlaces de Soto de Cerrato y de Aljucén y el túnel de Atoch
   for (const [id, nombre, km] of [
     ['enlace-soto-de-cerrato', 'Enlace de Soto de Cerrato', '4,4 km'],
     ['enlace-aljucen-la-garrovilla', 'Enlace de Aljucén a La Isla', '5,8 km'],
-    [TUNEL, 'Túnel de Atocha a Chamartín por Recoletos', '7,6 km'],
+    [TUNEL, 'Túnel de Atocha a Chamartín por Recoletos', '7,7 km'],
   ]) {
     test(`${nombre}: cuelga de su línea en la lista y tiene su ficha`, async ({ page }) => {
       await page.goto('/')
@@ -160,7 +160,7 @@ test.describe('Los enlaces de Soto de Cerrato y de Aljucén y el túnel de Atoch
     await campo.fill('túnel de atocha')
     const primero = page.getByRole('option').first()
     await expect(primero).toContainText('Túnel de Atocha a Chamartín por Recoletos')
-    await expect(primero).toContainText('Enlace convencional · 7,6 km')
+    await expect(primero).toContainText('Enlace convencional · 7,7 km')
     await campo.press('Enter')
     await expect(page).toHaveURL(new RegExp(`/linea/${TUNEL}$`))
   })
@@ -184,8 +184,8 @@ test.describe('Los enlaces de Soto de Cerrato y de Aljucén y el túnel de Atoch
     await page.goto('/recorridos/madrid-puerta-de-atocha/madrid-chamartin')
     const recorridos = page.getByTestId('recorrido')
     await expect(recorridos).toHaveCount(1)
-    // 7,6 km: eran 65,2 cuando el único recorrido doblaba en la bifurcación de Torrejón de Velasco
-    await expect(recorridos.first()).toContainText('7,6 km · 8 min sin paradas')
+    // 7,7 km: eran 65,2 cuando el único recorrido doblaba en la bifurcación de Torrejón de Velasco
+    await expect(recorridos.first()).toContainText('7,7 km · 8 min sin paradas')
     await expect(recorridos.first()).not.toContainText('Torrejón de Velasco')
   })
 

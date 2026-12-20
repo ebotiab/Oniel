@@ -126,13 +126,13 @@ def test_the_conventional_line_is_the_alternative_to_high_speed_between_madrid_a
     assert segment.by_operator == {"ouigo": 1, "renfe": 2}
     [group] = segment.groups
     assert (group.from_node_id, group.to_node_id, group.trains) == (MADRID, CORDOBA, 3)
-    assert (group.length_km, group.time_min, group.line_ids) == (343.7, 80, [LAV])
+    assert (group.length_km, group.time_min, group.line_ids) == (343.7, 81, [LAV])
     alternative = group.alternative
     assert alternative is not None
-    # con Adamuz – Córdoba cerrado queda la línea convencional entera: 440,7 km frente a 343,6
+    # con Adamuz – Córdoba cerrado queda la línea convencional entera: 440,7 km frente a 343,7
     assert alternative.line_ids == [CONV]
     assert (alternative.length_km, alternative.extra_km) == (440.7, 97.0)
-    assert alternative.time_min is not None and alternative.extra_min == alternative.time_min - 80
+    assert alternative.time_min is not None and alternative.extra_min == alternative.time_min - 81
     assert alternative.single_track_km == 194.1
     assert alternative.via[:2] == ["Aranjuez", "Alcázar de San Juan"]
 
@@ -870,7 +870,7 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     assert (alta.trains, alta.with_alternative, alta.without_alternative) == (4, 4, 0)
     (grupo,) = alta.groups
     assert grupo.alternative is not None
-    assert grupo.alternative.length_km == 426.0
+    assert grupo.alternative.length_km == 426.1
     assert grupo.alternative.line_ids == [
         "enlace-atocha-chamartin",
         "madrid-guadalajara",
@@ -1424,7 +1424,7 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     loja = _of(exported.segments, f"{LAV_GRANADA}:loja:bif-tocon")
     assert (loja.trains, loja.without_alternative) == (24, 14)
     # para los 6 trenes de Madrid a Granada (los dos Alvia que siguen a Almería cuentan con
-    # ese destino, no con Granada), el otro camino, por Moreda, es 81,7 km más corto
+    # ese destino, no con Granada), el otro camino, por Moreda, es 81,9 km más corto
     to_granada = next(
         g for g in loja.groups if (g.from_node_id, g.to_node_id) == (MADRID, "granada")
     )
@@ -1440,4 +1440,4 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     top = _of(exported.segments, ADAMUZ_CORDOBA).groups[0]
     assert (top.trains, top.from_node_id, top.to_node_id) == (37, MADRID, SEVILLA)
     assert top.alternative is not None
-    assert (top.alternative.extra_km, top.alternative.extra_min) == (99.5, 126)
+    assert (top.alternative.extra_km, top.alternative.extra_min) == (99.5, 125)

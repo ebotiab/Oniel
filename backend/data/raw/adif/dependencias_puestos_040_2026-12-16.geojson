@@ -1,0 +1,173 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": 18595,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -3.74959271426061,
+          40.201004745035
+        ]
+      },
+      "properties": {
+        "FID": 18595,
+        "NOMBRE": "BIF. TORREJON DE VELASCO",
+        "COD_DEPEND": "B0900",
+        "COD_TRAMO": "140100035",
+        "COD_TIPO_D": "B",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "281065",
+        "CODIGO_POS": "28983",
+        "COD_TITULA": "AV",
+        "UTM_Y": 4450336.5475,
+        "V_DESDE": 2
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 18729,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.947519890810376,
+          39.4631529131311
+        ]
+      },
+      "properties": {
+        "FID": 18729,
+        "NOMBRE": "SIETE AGUAS-A. V.",
+        "COD_DEPEND": "03214",
+        "COD_TRAMO": "130400110",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "462299",
+        "CODIGO_POS": "46392",
+        "COD_TITULA": "AV",
+        "UTM_Y": 4370185.7772,
+        "V_DESDE": 4
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19063,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.80829120904746,
+          39.523275767838
+        ]
+      },
+      "properties": {
+        "FID": 19063,
+        "NOMBRE": "INIESTA",
+        "COD_DEPEND": "03210",
+        "COD_TRAMO": "130400090",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "161132",
+        "CODIGO_POS": "16235",
+        "COD_TITULA": "AV",
+        "UTM_Y": 4375525.6264,
+        "V_DESDE": 4
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19431,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -2.47599792500366,
+          40.0534556151731
+        ]
+      },
+      "properties": {
+        "FID": 19431,
+        "NOMBRE": "HORCAJADA",
+        "COD_DEPEND": "03207",
+        "COD_TRAMO": "130400070",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "162110",
+        "CODIGO_POS": "16161",
+        "COD_TITULA": "AV",
+        "UTM_Y": 4433821.8144,
+        "V_DESDE": 4
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19432,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.99339363998464,
+          39.8089921857655
+        ]
+      },
+      "properties": {
+        "FID": 19432,
+        "NOMBRE": "MONTEAGUDO DE LAS SALINAS",
+        "COD_DEPEND": "03209",
+        "COD_TRAMO": "130400080",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "161317",
+        "CODIGO_POS": "16360",
+        "COD_TITULA": "AV",
+        "UTM_Y": 4407042.1776,
+        "V_DESDE": 4
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19885,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -3.37831810397473,
+          39.9533769042666
+        ]
+      },
+      "properties": {
+        "FID": 19885,
+        "NOMBRE": "VILLARRUBIA DE SANTIAGO-A. V.",
+        "COD_DEPEND": "03203",
+        "COD_TRAMO": "130400060",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "451954",
+        "CODIGO_POS": "45360",
+        "COD_TITULA": "AV",
+        "UTM_Y": 4422651.0428,
+        "V_DESDE": 4
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19921,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -3.70517476544215,
+          40.1478441289742
+        ]
+      },
+      "properties": {
+        "FID": 19921,
+        "NOMBRE": "VALDEMORO-A. V.",
+        "COD_DEPEND": "03201",
+        "COD_TRAMO": "130400057",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "281610",
+        "CODIGO_POS": "28341",
+        "COD_TITULA": "AV",
+        "UTM_Y": 4444405.005,
+        "V_DESDE": 4
+      }
+    }
+  ]
+}
