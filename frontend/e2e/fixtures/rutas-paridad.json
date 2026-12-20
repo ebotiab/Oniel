@@ -22981,7 +22981,7 @@
           "from_name": "Málaga-María Zambrano",
           "to_node_id": "granada",
           "to_name": "Granada",
-          "length_km": 165.0,
+          "length_km": 165.1,
           "time_min": 48,
           "single_track_km": 81.0,
           "line_ids": [
@@ -23007,7 +23007,7 @@
               "from_name": "Bifurcación Gobantes",
               "to_node_id": "granada",
               "to_name": "Granada",
-              "length_km": 114.0,
+              "length_km": 114.1,
               "time_min": 34,
               "single_track_km": 81.0
             }
@@ -23027,6 +23027,7 @@
             "bif-riofrio",
             "loja",
             "bif-tocon",
+            "pb-illora",
             "bif-la-chana",
             "granada"
           ],
@@ -23040,7 +23041,8 @@
             "lav-antequera-granada:bif-archidona:bif-riofrio",
             "lav-antequera-granada:bif-riofrio:loja",
             "lav-antequera-granada:loja:bif-tocon",
-            "lav-antequera-granada:bif-tocon:bif-la-chana",
+            "lav-antequera-granada:bif-tocon:pb-illora",
+            "lav-antequera-granada:pb-illora:bif-la-chana",
             "lav-antequera-granada:bif-la-chana:granada"
           ],
           "reverse_node_ids": []
@@ -23132,6 +23134,7 @@
             "bif-riofrio",
             "loja",
             "bif-tocon",
+            "pb-illora",
             "bif-la-chana",
             "granada"
           ],
@@ -23152,7 +23155,8 @@
             "lav-antequera-granada:bif-archidona:bif-riofrio",
             "lav-antequera-granada:bif-riofrio:loja",
             "lav-antequera-granada:loja:bif-tocon",
-            "lav-antequera-granada:bif-tocon:bif-la-chana",
+            "lav-antequera-granada:bif-tocon:pb-illora",
+            "lav-antequera-granada:pb-illora:bif-la-chana",
             "lav-antequera-granada:bif-la-chana:granada"
           ],
           "reverse_node_ids": []
@@ -23171,7 +23175,7 @@
           "from_name": "Granada",
           "to_node_id": "malaga-maria-zambrano",
           "to_name": "Málaga-María Zambrano",
-          "length_km": 165.0,
+          "length_km": 165.1,
           "time_min": 48,
           "single_track_km": 81.0,
           "line_ids": [
@@ -23186,7 +23190,7 @@
               "from_name": "Granada",
               "to_node_id": "bif-gobantes",
               "to_name": "Bifurcación Gobantes",
-              "length_km": 114.0,
+              "length_km": 114.1,
               "time_min": 34,
               "single_track_km": 81.0
             },
@@ -23209,6 +23213,7 @@
           "node_ids": [
             "granada",
             "bif-la-chana",
+            "pb-illora",
             "bif-tocon",
             "loja",
             "bif-riofrio",
@@ -23222,7 +23227,8 @@
           ],
           "segment_ids": [
             "lav-antequera-granada:bif-la-chana:granada",
-            "lav-antequera-granada:bif-tocon:bif-la-chana",
+            "lav-antequera-granada:pb-illora:bif-la-chana",
+            "lav-antequera-granada:bif-tocon:pb-illora",
             "lav-antequera-granada:loja:bif-tocon",
             "lav-antequera-granada:bif-riofrio:loja",
             "lav-antequera-granada:bif-archidona:bif-riofrio",
@@ -23307,6 +23313,7 @@
           "node_ids": [
             "granada",
             "bif-la-chana",
+            "pb-illora",
             "bif-tocon",
             "loja",
             "bif-riofrio",
@@ -23327,7 +23334,8 @@
           ],
           "segment_ids": [
             "lav-antequera-granada:bif-la-chana:granada",
-            "lav-antequera-granada:bif-tocon:bif-la-chana",
+            "lav-antequera-granada:pb-illora:bif-la-chana",
+            "lav-antequera-granada:bif-tocon:pb-illora",
             "lav-antequera-granada:loja:bif-tocon",
             "lav-antequera-granada:bif-riofrio:loja",
             "lav-antequera-granada:bif-archidona:bif-riofrio",
@@ -23423,6 +23431,7 @@
             "bif-riofrio",
             "loja",
             "bif-tocon",
+            "pb-illora",
             "bif-la-chana",
             "granada"
           ],
@@ -23438,7 +23447,8 @@
             "lav-antequera-granada:bif-archidona:bif-riofrio",
             "lav-antequera-granada:bif-riofrio:loja",
             "lav-antequera-granada:loja:bif-tocon",
-            "lav-antequera-granada:bif-tocon:bif-la-chana",
+            "lav-antequera-granada:bif-tocon:pb-illora",
+            "lav-antequera-granada:pb-illora:bif-la-chana",
             "lav-antequera-granada:bif-la-chana:granada"
           ],
           "reverse_node_ids": []
@@ -23586,6 +23596,7 @@
           "node_ids": [
             "granada",
             "bif-la-chana",
+            "pb-illora",
             "bif-tocon",
             "loja",
             "bif-riofrio",
@@ -23601,7 +23612,8 @@
           ],
           "segment_ids": [
             "lav-antequera-granada:bif-la-chana:granada",
-            "lav-antequera-granada:bif-tocon:bif-la-chana",
+            "lav-antequera-granada:pb-illora:bif-la-chana",
+            "lav-antequera-granada:bif-tocon:pb-illora",
             "lav-antequera-granada:loja:bif-tocon",
             "lav-antequera-granada:bif-riofrio:loja",
             "lav-antequera-granada:bif-archidona:bif-riofrio",
@@ -23707,7 +23719,7 @@
           "from_name": "Sevilla-Santa Justa",
           "to_node_id": "granada",
           "to_name": "Granada",
-          "length_km": 352.0,
+          "length_km": 352.1,
           "time_min": null,
           "single_track_km": 82.7,
           "line_ids": [
@@ -23812,6 +23824,7 @@
             "bif-riofrio",
             "loja",
             "bif-tocon",
+            "pb-illora",
             "bif-la-chana",
             "granada"
           ],
@@ -23834,7 +23847,8 @@
             "lav-antequera-granada:bif-archidona:bif-riofrio",
             "lav-antequera-granada:bif-riofrio:loja",
             "lav-antequera-granada:loja:bif-tocon",
-            "lav-antequera-granada:bif-tocon:bif-la-chana",
+            "lav-antequera-granada:bif-tocon:pb-illora",
+            "lav-antequera-granada:pb-illora:bif-la-chana",
             "lav-antequera-granada:bif-la-chana:granada"
           ],
           "reverse_node_ids": [
@@ -23923,6 +23937,7 @@
             "bif-riofrio",
             "loja",
             "bif-tocon",
+            "pb-illora",
             "bif-la-chana",
             "granada"
           ],
@@ -23941,7 +23956,8 @@
             "lav-antequera-granada:bif-archidona:bif-riofrio",
             "lav-antequera-granada:bif-riofrio:loja",
             "lav-antequera-granada:loja:bif-tocon",
-            "lav-antequera-granada:bif-tocon:bif-la-chana",
+            "lav-antequera-granada:bif-tocon:pb-illora",
+            "lav-antequera-granada:pb-illora:bif-la-chana",
             "lav-antequera-granada:bif-la-chana:granada"
           ],
           "reverse_node_ids": [
@@ -24096,7 +24112,7 @@
           "from_name": "Granada",
           "to_node_id": "sevilla-santa-justa",
           "to_name": "Sevilla-Santa Justa",
-          "length_km": 352.0,
+          "length_km": 352.1,
           "time_min": null,
           "single_track_km": 82.7,
           "line_ids": [
@@ -24184,6 +24200,7 @@
           "node_ids": [
             "granada",
             "bif-la-chana",
+            "pb-illora",
             "bif-tocon",
             "loja",
             "bif-riofrio",
@@ -24206,7 +24223,8 @@
           ],
           "segment_ids": [
             "lav-antequera-granada:bif-la-chana:granada",
-            "lav-antequera-granada:bif-tocon:bif-la-chana",
+            "lav-antequera-granada:pb-illora:bif-la-chana",
+            "lav-antequera-granada:bif-tocon:pb-illora",
             "lav-antequera-granada:loja:bif-tocon",
             "lav-antequera-granada:bif-riofrio:loja",
             "lav-antequera-granada:bif-archidona:bif-riofrio",
@@ -24299,6 +24317,7 @@
           "node_ids": [
             "granada",
             "bif-la-chana",
+            "pb-illora",
             "bif-tocon",
             "loja",
             "bif-riofrio",
@@ -24317,7 +24336,8 @@
           ],
           "segment_ids": [
             "lav-antequera-granada:bif-la-chana:granada",
-            "lav-antequera-granada:bif-tocon:bif-la-chana",
+            "lav-antequera-granada:pb-illora:bif-la-chana",
+            "lav-antequera-granada:bif-tocon:pb-illora",
             "lav-antequera-granada:loja:bif-tocon",
             "lav-antequera-granada:bif-riofrio:loja",
             "lav-antequera-granada:bif-archidona:bif-riofrio",
@@ -39758,6 +39778,7 @@
                 "iznalloz",
                 "granada",
                 "bif-la-chana",
+                "pb-illora",
                 "bif-tocon",
                 "loja",
                 "bif-riofrio",
@@ -39796,7 +39817,8 @@
                 "linares-baeza-moreda-granada:bif-almeria:iznalloz",
                 "linares-baeza-moreda-granada:iznalloz:granada",
                 "lav-antequera-granada:bif-la-chana:granada",
-                "lav-antequera-granada:bif-tocon:bif-la-chana",
+                "lav-antequera-granada:pb-illora:bif-la-chana",
+                "lav-antequera-granada:bif-tocon:pb-illora",
                 "lav-antequera-granada:loja:bif-tocon",
                 "lav-antequera-granada:bif-riofrio:loja",
                 "lav-antequera-granada:bif-archidona:bif-riofrio",
@@ -40844,6 +40866,7 @@
                 "bif-riofrio",
                 "loja",
                 "bif-tocon",
+                "pb-illora",
                 "bif-la-chana",
                 "granada"
               ],
@@ -40886,7 +40909,8 @@
                 "lav-antequera-granada:bif-archidona:bif-riofrio",
                 "lav-antequera-granada:bif-riofrio:loja",
                 "lav-antequera-granada:loja:bif-tocon",
-                "lav-antequera-granada:bif-tocon:bif-la-chana",
+                "lav-antequera-granada:bif-tocon:pb-illora",
+                "lav-antequera-granada:pb-illora:bif-la-chana",
                 "lav-antequera-granada:bif-la-chana:granada"
               ],
               "reverse_node_ids": [

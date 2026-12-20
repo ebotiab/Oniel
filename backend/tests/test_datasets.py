@@ -346,6 +346,7 @@ async def test_a_new_file_keeps_the_previous_dataset(
     # Madrid-Atocha Cercanías y la bifurcación Planetario)
     passes = (4216 + 121) + (1143 + 267 + 414) + (60 + 372) + (38 + 6) + (478 + 516)
     passes += (1226 + 68) + 498  # las dos líneas de alta velocidad a Málaga y a Granada
+    passes += 63  # el puesto de Íllora divide el paso de cada viaje de Tocón a La Chana
     # la alta velocidad de Barcelona, todos estimados: 7.148 en la línea y 97 y 224 en los
     # baipases de Zaragoza y de Lleida. Serían 7.984 si el tren que no para figuraba por la
     # estación: el que rodea Zaragoza deja tres tramos y gana uno; el que rodea Lleida, dos y uno

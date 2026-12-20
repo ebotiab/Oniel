@@ -382,24 +382,58 @@
     {
       "id": "proyecto-duplicacion-antequera-granada",
       "kind": "proyecto",
-      "status": "licitado",
+      "status": "adjudicado",
       "line_id": "lav-antequera-granada",
       "from_node": "bif-archidona",
-      "to_node": "bif-la-chana",
-      "title": "Duplicación de vía de la alta velocidad Antequera – Granada",
-      "reason": "Duplicación de la vía de la línea de alta velocidad Antequera – Granada entre la bifurcación de Archidona y la bifurcación de La Chana, a la entrada de Granada.",
-      "note": "Oniel solo ha comprobado en una fuente oficial la licitación de las obras de electrificación. La Variante de Loja, que evitará el paso por Loja en el centro del tramo, es un proyecto aparte.",
+      "to_node": "bif-riofrio",
+      "title": "Segunda vía entre Archidona y Riofrío",
+      "reason": "Montaje de vía de ancho estándar.",
+      "note": "Con Íllora–La Chana suma 46 km. Loja sigue en vía única.",
       "milestones": [
         {
           "date": "2025-11-18",
-          "text": "Se licitan las obras de electrificación de la duplicación.",
+          "text": "Se licita la electrificación.",
           "source_id": "boe-b-2025-42383"
+        },
+        {
+          "date": "2026-08-05",
+          "text": "Adif AV confirma la adjudicación de la vía y la electrificación.",
+          "source_id": "adif-av-duplicacion-antequera-granada"
         }
       ],
       "source_ids": [
-        "boe-b-2025-42383"
+        "boe-b-2025-42383",
+        "adif-av-duplicacion-antequera-granada"
       ],
-      "checked_on": "2026-11-12"
+      "checked_on": "2026-12-20"
+    },
+    {
+      "id": "proyecto-duplicacion-illora-la-chana",
+      "kind": "proyecto",
+      "status": "adjudicado",
+      "line_id": "lav-antequera-granada",
+      "from_node": "pb-illora",
+      "to_node": "bif-la-chana",
+      "title": "Segunda vía entre Íllora y La Chana",
+      "reason": "Montaje de vía de ancho estándar.",
+      "note": "Con Archidona–Riofrío suma 46 km. La variante de Loja es otro proyecto.",
+      "milestones": [
+        {
+          "date": "2025-11-18",
+          "text": "Se licita la electrificación.",
+          "source_id": "boe-b-2025-42383"
+        },
+        {
+          "date": "2026-08-05",
+          "text": "Adif AV confirma la adjudicación de la vía y la electrificación.",
+          "source_id": "adif-av-duplicacion-antequera-granada"
+        }
+      ],
+      "source_ids": [
+        "boe-b-2025-42383",
+        "adif-av-duplicacion-antequera-granada"
+      ],
+      "checked_on": "2026-12-20"
     },
     {
       "id": "proyecto-galibo-tuneles-venta-de-cardenas-montoro",

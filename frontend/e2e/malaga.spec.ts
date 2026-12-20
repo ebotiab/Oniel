@@ -79,7 +79,7 @@ test('el comparador asigna tres Avant al enlace en cada sentido y conserva la ru
   for (const [desde, hasta, paradas] of [[malaga, 'granada', 'Antequera AV y Loja'], ['granada', malaga, 'Loja y Antequera AV']]) {
     await expect(page).toHaveURL('/recorridos/' + desde + '/' + hasta)
     await expect(rutas).toHaveCount(2)
-    await expect(rutas.first()).toContainText('165,0 km · 48 min sin paradas')
+    await expect(rutas.first()).toContainText('165,1 km · 48 min sin paradas')
     await expect(rutas.first()).toContainText('Pasa por ' + paradas)
     await expect(rutas.first().getByTestId('recorrido-inversion')).toHaveCount(0)
     await expect(rutas.first().getByTestId('recorrido-trenes')).toContainText('3 trenes directos')

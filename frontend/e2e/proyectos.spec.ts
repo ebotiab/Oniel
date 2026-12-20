@@ -59,7 +59,15 @@ test.describe('Proyectos: datos y registro de capas', () => {
     // del paso por Loja y de los tramos de vía única de Antequera – Granada
     expect(dibujoDe(proyecto(LOJA))).toBeNull()
     expect(proyecto(LOJA).segment_ids).toEqual(['lav-antequera-granada:bif-riofrio:loja', 'lav-antequera-granada:loja:bif-tocon'])
-    expect(proyecto('proyecto-duplicacion-antequera-granada').segment_ids).toHaveLength(4)
+    const duplicacion = proyecto('proyecto-duplicacion-antequera-granada')
+    expect(duplicacion.segment_ids).toEqual(['lav-antequera-granada:bif-archidona:bif-riofrio'])
+    const oriental = proyecto('proyecto-duplicacion-illora-la-chana')
+    expect(oriental.status).toBe('adjudicado')
+    expect(oriental.segment_ids).toEqual(['lav-antequera-granada:pb-illora:bif-la-chana'])
+    expect(duplicacion.status).toBe('adjudicado')
+    expect(dibujoDe(duplicacion)).toBeNull()
+    expect(dibujoDe(oriental)).toBeNull()
+    expect(leyendaDe([duplicacion, oriental])).toEqual([])
     expect(leyendaDe(proyectos).map((e) => e.texto)).toEqual(['Proyecto', 'Proyecto en obras'])
     expect(leyendaDe([proyecto(TUNELES)])).toEqual([])
   })
@@ -128,6 +136,11 @@ test.describe('Proyectos: la vista', () => {
     const lista = page.getByTestId('cobertura-proyectos')
     await expect(lista.getByRole('listitem')).toHaveCount(proyectos.length)
     await expect(lista.getByRole('listitem').filter({ hasText: 'Variante de Loja' })).toContainText('en obras')
+    for (const titulo of ['Segunda vía entre Archidona y Riofrío', 'Segunda vía entre Íllora y La Chana']) {
+      const tramo = lista.getByRole('listitem').filter({ hasText: titulo })
+      await expect(tramo).toContainText('adjudicado')
+      await expect(tramo).not.toContainText('en obras')
+    }
     await lista.getByTestId('proyecto-enlace').filter({ hasText: 'Variante de Loja' }).click()
     await expect(page).toHaveURL(/\/proyecto\//)
     await expect(page.getByTestId('ficha-proyecto').getByRole('heading', { level: 2 })).toHaveText('Variante de Loja')

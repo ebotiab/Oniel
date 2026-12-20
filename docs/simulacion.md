@@ -211,7 +211,7 @@ El comparador del visor (`/recorridos/<desde>/<hasta>`) responde a «¿cómo se 
 | Madrid – Andújar | 361,9 km por la convencional | Ni Córdoba ni Ciudad Real dan paso directo desde la 010 a la vía ibérica |
 | Ourense ↔ Vigo-Urzáiz | 146,0 km por el Miño y Cesantes, 178,4 km por Conxo y 181,6 km por Santiago | La primera opción requiere invertir la marcha en Redondela y Arcade y atraviesa el corte del Miño. El comparador distingue Conxo de la inversión en Santiago antes de repetir una de las dos opciones por Padrón o Portela. |
 | Santiago ↔ Vigo-Urzáiz | 93,8 km por la directa, 94,0 km por Portela, 95,7 km por Padrón y 95,9 km por ambas | El grafo y la API distinguen las cuatro combinaciones. El comparador enseña las tres primeras y avisa en el detalle de que hay otra más larga. |
-| Málaga-María Zambrano ↔ Granada | 165,0 km por Gobantes – Bobadilla, 48 min y once tramos, sin inversión | El recorrido previo a la carga medía 171,9 km por Santa Ana |
+| Málaga-María Zambrano ↔ Granada | 165,1 km por Gobantes – Bobadilla, 48 min y doce tramos, sin inversión | El recorrido previo a la carga medía 171,9 km por Santa Ana |
 | Sevilla-Santa Justa ↔ Granada | 352,1 km por Santa Ana con inversión en Córdoba, 429,9 km por Palma del Río, Córdoba y Linares-Baeza sin inversión | — |
 | Manzanares – Ciudad Real | 64,4 km | El rodeo más corto, de 602,9 km por Cuenca, supera el doble |
 | Sevilla – Manzanares | 373,8 km por Córdoba, 582,1 por Mérida y Ciudad Real y 710,8 por Huelva, Mérida y Ciudad Real | Solo el tercero necesita invertir en Huelva |
@@ -273,7 +273,9 @@ En la 400 hay 38 trenes de Córdoba a Villarrubia, 22 de Villarrubia a Palma del
 
 **Las vías de Ciudad Real.** El 18 de diciembre de 2026, la 520 ofrece una entrada a Mérida desde Puertollano. Entre Aljucén y Mérida, dos de los 22 trenes disponen ahora de otro camino. En el enlace de Aljucén a La Garrovilla lo tienen dos de los 16. Entre la bifurcación Planetario e Illescas lo tienen cuatro de los 32. Entre Atocha y Planetario, de 51 trenes quedan 44 sin desvío. En la 520 tienen otro camino cuatro trenes en todos sus tramos. El número de trenes que se quedan sin él pasa de cero en Puertollano a dos en Castuera y cuatro en Don Benito.
 
-**Recuento del 21 de diciembre de 2026.** El horario disponible aporta 22.031 pasos de tren en una red de 1.285 tramos. Hay otro camino en el mapa para 13.004 pasos y quedan 9.027 sin alternativa. Un tren puede cruzar muchos tramos. Falta el horario de Ouigo. Las comparaciones históricas de abajo conservan sus fechas.
+**Recuento del 21 de diciembre de 2026.** El horario disponible aporta 22.078 pasos de tren en los 1.306 tramos que analiza la simulación. Hay otro camino en el mapa para 13.139 pasos y quedan 8.939 sin alternativa. Un tren puede cruzar muchos tramos. De los 1.133 tramos con trenes, en 369 ningún tren tiene otra ruta y en otros 448 solo algunos la tienen. Falta el horario de Ouigo. Las comparaciones históricas de abajo conservan sus fechas.
+
+El puesto de Íllora divide el tramo de Tocón a La Chana. Ese día pasan los mismos 25 trenes por las dos partes, 14 de ellos sin otra ruta. Al dividir el tramo se cuentan 25 pasos adicionales y se mantienen los mismos trenes.
 
 Un cierre de todo el día en el tramo de ancho estándar de Portbou a la frontera afecta a 14 TER el 17 de diciembre, a 13 el día 18, a 15 el día 19, a 9 el día 20 y a 14 el 15 de enero. Los días 18 y 20 quedan fuera los autocares de la K8. Los regionales de la R11 usan la otra vía y los TGV van por el Pertús.
 

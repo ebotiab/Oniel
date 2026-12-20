@@ -16754,7 +16754,7 @@
     },
     {
       "id": "boe-b-2025-42383",
-      "name": "BOE-B-2025-42383: Licitación de la electrificación de la duplicación Antequera – Granada",
+      "name": "BOE-B-2025-42383. Electrificación de la segunda vía",
       "publisher": "Boletín Oficial del Estado",
       "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2025-42383",
       "license": "Reutilización autorizada citando la fuente (aviso legal del BOE)",
@@ -22143,6 +22143,41 @@
       "coverage": "La Marota, Santaella, Álora y Los Prados.",
       "notes": "Extracto de Adif V68. En Los Prados el catálogo de tramos da el PK 150 como límite de las secciones 140300075 y 140300080. Las otras tres dependencias se identifican por su código. Se conserva la referencia kilométrica de cada puesto.",
       "file": "raw/adif/dependencias_puestos_030_2026-12-16.geojson"
+    },
+    {
+      "id": "ign-quejigares-036",
+      "name": "Vía en servicio en el túnel de Quejigares",
+      "publisher": "IGR-RT 2026 CC-BY 4.0 scne.es",
+      "url": "https://servicios.idee.es/wfs-inspire/transportes?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=tn-ra:RailwayLink&COUNT=750&BBOX=37.133351,-4.298748,37.144511,-4.212557,urn:ogc:def:crs:EPSG::4258",
+      "license": "CC BY 4.0",
+      "license_url": "https://www.ign.es/resources/licencia/Condiciones_licenciaUso_IGN.pdf",
+      "retrieved_on": "2026-12-20",
+      "coverage": "Línea 036 entre las bifurcaciones de Archidona y Riofrío.",
+      "notes": "Enlaces troncales FFCC_TR180000000272 y FFCC_TR180000000367 del IGN, recortados a las bocas de la vía 209507609 de OpenStreetMap. El servicio WFS identifica el enlace paralelo FFCC_TR180000000195 como obra. Original sin comprimir SHA-256 618ae1035c1ea53e7c3727852bbeba9539198d91b93e612f68dcd098cbac648c.",
+      "file": "raw/ign/quejigares_2026-12-20.geojson"
+    },
+    {
+      "id": "adif-av-duplicacion-antequera-granada",
+      "name": "Adjudicación de 46 km de segunda vía en la línea de Granada",
+      "publisher": "Adif Alta Velocidad",
+      "url": "https://www.adif.es/w/adif-av-adjudica-obras-duplicacion-46km-via-lav-antequera-granada",
+      "license": "© Adif. Consulta pública.",
+      "license_url": "https://www.adif.es/aviso-legal",
+      "retrieved_on": "2026-12-20",
+      "coverage": "Duplicación de la línea 036.",
+      "notes": "Nota del 5 de agosto de 2026 sobre la adjudicación del montaje de 46 km de vía. También recoge la adjudicación de la electrificación. No acredita la puesta en servicio."
+    },
+    {
+      "id": "adif-dependencias-puestos-036",
+      "name": "Bifurcaciones de la línea de Granada y puesto de Íllora",
+      "publisher": "© Administrador de infraestructuras ferroviarias",
+      "license": "© Administrador de infraestructuras ferroviarias. Cualquier uso con la mención de autoría indicada en la ficha",
+      "license_url": "https://www.arcgis.com/home/item.html?id=b181bd5b69bb40aca11892a6361c39f5",
+      "url": "https://www.arcgis.com/home/item.html?id=b181bd5b69bb40aca11892a6361c39f5",
+      "retrieved_on": "2026-12-16",
+      "coverage": "Archidona, Riofrío, Tocón, Íllora y La Chana.",
+      "notes": "Extracto de Adif V68. Aporta los códigos y nombres. El mapa sitúa los desvíos sobre la vía de OpenStreetMap. En Íllora, la aguja 5152207022 de la vía 216778532 queda a 94 m de la referencia de la dependencia 02035. La nota de Adif AV de 5 de agosto llama a esta instalación puesto de banalización.",
+      "file": "raw/adif/dependencias_puestos_036_2026-12-16.geojson"
     }
   ]
 }

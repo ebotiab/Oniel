@@ -438,6 +438,7 @@ def test_the_project_kind_declares_its_statuses_and_admits_every_scope() -> None
         "en_estudio",
         "en_proyecto",
         "licitado",
+        "adjudicado",
         "en_obras",
         "parado",
         "sin_ejecutar",
