@@ -1,0 +1,2181 @@
+{
+  "commit": "ad6fbdabdd8436ec749a9239f240b9d3a46e03ee",
+  "consultado": "2026-12-20T10:53:10.019Z",
+  "ids": {
+    "con": "enlace-conxo:bif-conxo:bif-rio-sar",
+    "sur": "lav-ourense-santiago:bif-conxo:santiago",
+    "norte": "eje-atlantico:santiago:bif-rio-sar"
+  },
+  "dias": [
+    {
+      "fecha": "2026-11-08",
+      "tramo": "enlace-conxo:bif-conxo:bif-rio-sar",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-11-09",
+      "tramo": "enlace-conxo:bif-conxo:bif-rio-sar",
+      "pasos": 1
+    },
+    {
+      "fecha": "2026-11-10",
+      "tramo": "enlace-conxo:bif-conxo:bif-rio-sar",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-11-11",
+      "tramo": "enlace-conxo:bif-conxo:bif-rio-sar",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-11-12",
+      "tramo": "enlace-conxo:bif-conxo:bif-rio-sar",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-11-13",
+      "tramo": "enlace-conxo:bif-conxo:bif-rio-sar",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-11-14",
+      "tramo": "enlace-conxo:bif-conxo:bif-rio-sar",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-11-15",
+      "tramo": "enlace-conxo:bif-conxo:bif-rio-sar",
+      "pasos": 1
+    },
+    {
+      "fecha": "2026-11-16",
+      "tramo": "enlace-conxo:bif-conxo:bif-rio-sar",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-11-17",
+      "tramo": "enlace-conxo:bif-conxo:bif-rio-sar",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-11-18",
+      "tramo": "enlace-conxo:bif-conxo:bif-rio-sar",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-11-19",
+      "tramo": "enlace-conxo:bif-conxo:bif-rio-sar",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-11-20",
+      "tramo": "enlace-conxo:bif-conxo:bif-rio-sar",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-11-21",
+      "tramo": "enlace-conxo:bif-conxo:bif-rio-sar",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-11-22",
+      "tramo": "enlace-conxo:bif-conxo:bif-rio-sar",
+      "pasos": 1
+    },
+    {
+      "fecha": "2026-11-23",
+      "tramo": "enlace-conxo:bif-conxo:bif-rio-sar",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-11-24",
+      "tramo": "enlace-conxo:bif-conxo:bif-rio-sar",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-11-25",
+      "tramo": "enlace-conxo:bif-conxo:bif-rio-sar",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-11-26",
+      "tramo": "enlace-conxo:bif-conxo:bif-rio-sar",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-11-27",
+      "tramo": "enlace-conxo:bif-conxo:bif-rio-sar",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-11-28",
+      "tramo": "enlace-conxo:bif-conxo:bif-rio-sar",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-11-29",
+      "tramo": "enlace-conxo:bif-conxo:bif-rio-sar",
+      "pasos": 1
+    },
+    {
+      "fecha": "2026-11-30",
+      "tramo": "enlace-conxo:bif-conxo:bif-rio-sar",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-01",
+      "tramo": "enlace-conxo:bif-conxo:bif-rio-sar",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-02",
+      "tramo": "enlace-conxo:bif-conxo:bif-rio-sar",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-03",
+      "tramo": "enlace-conxo:bif-conxo:bif-rio-sar",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-04",
+      "tramo": "enlace-conxo:bif-conxo:bif-rio-sar",
+      "pasos": 1
+    },
+    {
+      "fecha": "2026-12-05",
+      "tramo": "enlace-conxo:bif-conxo:bif-rio-sar",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-06",
+      "tramo": "enlace-conxo:bif-conxo:bif-rio-sar",
+      "pasos": 1
+    },
+    {
+      "fecha": "2026-12-07",
+      "tramo": "enlace-conxo:bif-conxo:bif-rio-sar",
+      "pasos": 1
+    },
+    {
+      "fecha": "2026-12-08",
+      "tramo": "enlace-conxo:bif-conxo:bif-rio-sar",
+      "pasos": 1
+    },
+    {
+      "fecha": "2026-12-09",
+      "tramo": "enlace-conxo:bif-conxo:bif-rio-sar",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-10",
+      "tramo": "enlace-conxo:bif-conxo:bif-rio-sar",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-11",
+      "tramo": "enlace-conxo:bif-conxo:bif-rio-sar",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-12",
+      "tramo": "enlace-conxo:bif-conxo:bif-rio-sar",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-13",
+      "tramo": "enlace-conxo:bif-conxo:bif-rio-sar",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-14",
+      "tramo": "enlace-conxo:bif-conxo:bif-rio-sar",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-15",
+      "tramo": "enlace-conxo:bif-conxo:bif-rio-sar",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-16",
+      "tramo": "enlace-conxo:bif-conxo:bif-rio-sar",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-17",
+      "tramo": "enlace-conxo:bif-conxo:bif-rio-sar",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-18",
+      "tramo": "enlace-conxo:bif-conxo:bif-rio-sar",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-19",
+      "tramo": "enlace-conxo:bif-conxo:bif-rio-sar",
+      "pasos": 2
+    },
+    {
+      "fecha": "2026-12-20",
+      "tramo": "enlace-conxo:bif-conxo:bif-rio-sar",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-21",
+      "tramo": "enlace-conxo:bif-conxo:bif-rio-sar",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-22",
+      "tramo": "enlace-conxo:bif-conxo:bif-rio-sar",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-23",
+      "tramo": "enlace-conxo:bif-conxo:bif-rio-sar",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-24",
+      "tramo": "enlace-conxo:bif-conxo:bif-rio-sar",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-25",
+      "tramo": "enlace-conxo:bif-conxo:bif-rio-sar",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-26",
+      "tramo": "enlace-conxo:bif-conxo:bif-rio-sar",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-27",
+      "tramo": "enlace-conxo:bif-conxo:bif-rio-sar",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-28",
+      "tramo": "enlace-conxo:bif-conxo:bif-rio-sar",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-29",
+      "tramo": "enlace-conxo:bif-conxo:bif-rio-sar",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-30",
+      "tramo": "enlace-conxo:bif-conxo:bif-rio-sar",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-31",
+      "tramo": "enlace-conxo:bif-conxo:bif-rio-sar",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-01",
+      "tramo": "enlace-conxo:bif-conxo:bif-rio-sar",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-02",
+      "tramo": "enlace-conxo:bif-conxo:bif-rio-sar",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-03",
+      "tramo": "enlace-conxo:bif-conxo:bif-rio-sar",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-04",
+      "tramo": "enlace-conxo:bif-conxo:bif-rio-sar",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-05",
+      "tramo": "enlace-conxo:bif-conxo:bif-rio-sar",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-06",
+      "tramo": "enlace-conxo:bif-conxo:bif-rio-sar",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-07",
+      "tramo": "enlace-conxo:bif-conxo:bif-rio-sar",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-08",
+      "tramo": "enlace-conxo:bif-conxo:bif-rio-sar",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-09",
+      "tramo": "enlace-conxo:bif-conxo:bif-rio-sar",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-10",
+      "tramo": "enlace-conxo:bif-conxo:bif-rio-sar",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-11",
+      "tramo": "enlace-conxo:bif-conxo:bif-rio-sar",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-12",
+      "tramo": "enlace-conxo:bif-conxo:bif-rio-sar",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-13",
+      "tramo": "enlace-conxo:bif-conxo:bif-rio-sar",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-14",
+      "tramo": "enlace-conxo:bif-conxo:bif-rio-sar",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-15",
+      "tramo": "enlace-conxo:bif-conxo:bif-rio-sar",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-16",
+      "tramo": "enlace-conxo:bif-conxo:bif-rio-sar",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-17",
+      "tramo": "enlace-conxo:bif-conxo:bif-rio-sar",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-18",
+      "tramo": "enlace-conxo:bif-conxo:bif-rio-sar",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-19",
+      "tramo": "enlace-conxo:bif-conxo:bif-rio-sar",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-20",
+      "tramo": "enlace-conxo:bif-conxo:bif-rio-sar",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-21",
+      "tramo": "enlace-conxo:bif-conxo:bif-rio-sar",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-22",
+      "tramo": "enlace-conxo:bif-conxo:bif-rio-sar",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-23",
+      "tramo": "enlace-conxo:bif-conxo:bif-rio-sar",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-24",
+      "tramo": "enlace-conxo:bif-conxo:bif-rio-sar",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-11-08",
+      "tramo": "lav-ourense-santiago:bif-conxo:santiago",
+      "pasos": 32
+    },
+    {
+      "fecha": "2026-11-09",
+      "tramo": "lav-ourense-santiago:bif-conxo:santiago",
+      "pasos": 45
+    },
+    {
+      "fecha": "2026-11-10",
+      "tramo": "lav-ourense-santiago:bif-conxo:santiago",
+      "pasos": 45
+    },
+    {
+      "fecha": "2026-11-11",
+      "tramo": "lav-ourense-santiago:bif-conxo:santiago",
+      "pasos": 22
+    },
+    {
+      "fecha": "2026-11-12",
+      "tramo": "lav-ourense-santiago:bif-conxo:santiago",
+      "pasos": 48
+    },
+    {
+      "fecha": "2026-11-13",
+      "tramo": "lav-ourense-santiago:bif-conxo:santiago",
+      "pasos": 45
+    },
+    {
+      "fecha": "2026-11-14",
+      "tramo": "lav-ourense-santiago:bif-conxo:santiago",
+      "pasos": 27
+    },
+    {
+      "fecha": "2026-11-15",
+      "tramo": "lav-ourense-santiago:bif-conxo:santiago",
+      "pasos": 32
+    },
+    {
+      "fecha": "2026-11-16",
+      "tramo": "lav-ourense-santiago:bif-conxo:santiago",
+      "pasos": 48
+    },
+    {
+      "fecha": "2026-11-17",
+      "tramo": "lav-ourense-santiago:bif-conxo:santiago",
+      "pasos": 48
+    },
+    {
+      "fecha": "2026-11-18",
+      "tramo": "lav-ourense-santiago:bif-conxo:santiago",
+      "pasos": 48
+    },
+    {
+      "fecha": "2026-11-19",
+      "tramo": "lav-ourense-santiago:bif-conxo:santiago",
+      "pasos": 48
+    },
+    {
+      "fecha": "2026-11-20",
+      "tramo": "lav-ourense-santiago:bif-conxo:santiago",
+      "pasos": 45
+    },
+    {
+      "fecha": "2026-11-21",
+      "tramo": "lav-ourense-santiago:bif-conxo:santiago",
+      "pasos": 27
+    },
+    {
+      "fecha": "2026-11-22",
+      "tramo": "lav-ourense-santiago:bif-conxo:santiago",
+      "pasos": 32
+    },
+    {
+      "fecha": "2026-11-23",
+      "tramo": "lav-ourense-santiago:bif-conxo:santiago",
+      "pasos": 48
+    },
+    {
+      "fecha": "2026-11-24",
+      "tramo": "lav-ourense-santiago:bif-conxo:santiago",
+      "pasos": 48
+    },
+    {
+      "fecha": "2026-11-25",
+      "tramo": "lav-ourense-santiago:bif-conxo:santiago",
+      "pasos": 48
+    },
+    {
+      "fecha": "2026-11-26",
+      "tramo": "lav-ourense-santiago:bif-conxo:santiago",
+      "pasos": 48
+    },
+    {
+      "fecha": "2026-11-27",
+      "tramo": "lav-ourense-santiago:bif-conxo:santiago",
+      "pasos": 45
+    },
+    {
+      "fecha": "2026-11-28",
+      "tramo": "lav-ourense-santiago:bif-conxo:santiago",
+      "pasos": 27
+    },
+    {
+      "fecha": "2026-11-29",
+      "tramo": "lav-ourense-santiago:bif-conxo:santiago",
+      "pasos": 32
+    },
+    {
+      "fecha": "2026-11-30",
+      "tramo": "lav-ourense-santiago:bif-conxo:santiago",
+      "pasos": 48
+    },
+    {
+      "fecha": "2026-12-01",
+      "tramo": "lav-ourense-santiago:bif-conxo:santiago",
+      "pasos": 48
+    },
+    {
+      "fecha": "2026-12-02",
+      "tramo": "lav-ourense-santiago:bif-conxo:santiago",
+      "pasos": 48
+    },
+    {
+      "fecha": "2026-12-03",
+      "tramo": "lav-ourense-santiago:bif-conxo:santiago",
+      "pasos": 48
+    },
+    {
+      "fecha": "2026-12-04",
+      "tramo": "lav-ourense-santiago:bif-conxo:santiago",
+      "pasos": 45
+    },
+    {
+      "fecha": "2026-12-05",
+      "tramo": "lav-ourense-santiago:bif-conxo:santiago",
+      "pasos": 27
+    },
+    {
+      "fecha": "2026-12-06",
+      "tramo": "lav-ourense-santiago:bif-conxo:santiago",
+      "pasos": 32
+    },
+    {
+      "fecha": "2026-12-07",
+      "tramo": "lav-ourense-santiago:bif-conxo:santiago",
+      "pasos": 36
+    },
+    {
+      "fecha": "2026-12-08",
+      "tramo": "lav-ourense-santiago:bif-conxo:santiago",
+      "pasos": 34
+    },
+    {
+      "fecha": "2026-12-09",
+      "tramo": "lav-ourense-santiago:bif-conxo:santiago",
+      "pasos": 48
+    },
+    {
+      "fecha": "2026-12-10",
+      "tramo": "lav-ourense-santiago:bif-conxo:santiago",
+      "pasos": 48
+    },
+    {
+      "fecha": "2026-12-11",
+      "tramo": "lav-ourense-santiago:bif-conxo:santiago",
+      "pasos": 45
+    },
+    {
+      "fecha": "2026-12-12",
+      "tramo": "lav-ourense-santiago:bif-conxo:santiago",
+      "pasos": 27
+    },
+    {
+      "fecha": "2026-12-13",
+      "tramo": "lav-ourense-santiago:bif-conxo:santiago",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-14",
+      "tramo": "lav-ourense-santiago:bif-conxo:santiago",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-15",
+      "tramo": "lav-ourense-santiago:bif-conxo:santiago",
+      "pasos": 48
+    },
+    {
+      "fecha": "2026-12-16",
+      "tramo": "lav-ourense-santiago:bif-conxo:santiago",
+      "pasos": 48
+    },
+    {
+      "fecha": "2026-12-17",
+      "tramo": "lav-ourense-santiago:bif-conxo:santiago",
+      "pasos": 48
+    },
+    {
+      "fecha": "2026-12-18",
+      "tramo": "lav-ourense-santiago:bif-conxo:santiago",
+      "pasos": 45
+    },
+    {
+      "fecha": "2026-12-19",
+      "tramo": "lav-ourense-santiago:bif-conxo:santiago",
+      "pasos": 27
+    },
+    {
+      "fecha": "2026-12-20",
+      "tramo": "lav-ourense-santiago:bif-conxo:santiago",
+      "pasos": 32
+    },
+    {
+      "fecha": "2026-12-21",
+      "tramo": "lav-ourense-santiago:bif-conxo:santiago",
+      "pasos": 48
+    },
+    {
+      "fecha": "2026-12-22",
+      "tramo": "lav-ourense-santiago:bif-conxo:santiago",
+      "pasos": 48
+    },
+    {
+      "fecha": "2026-12-23",
+      "tramo": "lav-ourense-santiago:bif-conxo:santiago",
+      "pasos": 48
+    },
+    {
+      "fecha": "2026-12-24",
+      "tramo": "lav-ourense-santiago:bif-conxo:santiago",
+      "pasos": 37
+    },
+    {
+      "fecha": "2026-12-25",
+      "tramo": "lav-ourense-santiago:bif-conxo:santiago",
+      "pasos": 31
+    },
+    {
+      "fecha": "2026-12-26",
+      "tramo": "lav-ourense-santiago:bif-conxo:santiago",
+      "pasos": 27
+    },
+    {
+      "fecha": "2026-12-27",
+      "tramo": "lav-ourense-santiago:bif-conxo:santiago",
+      "pasos": 32
+    },
+    {
+      "fecha": "2026-12-28",
+      "tramo": "lav-ourense-santiago:bif-conxo:santiago",
+      "pasos": 48
+    },
+    {
+      "fecha": "2026-12-29",
+      "tramo": "lav-ourense-santiago:bif-conxo:santiago",
+      "pasos": 48
+    },
+    {
+      "fecha": "2026-12-30",
+      "tramo": "lav-ourense-santiago:bif-conxo:santiago",
+      "pasos": 48
+    },
+    {
+      "fecha": "2026-12-31",
+      "tramo": "lav-ourense-santiago:bif-conxo:santiago",
+      "pasos": 37
+    },
+    {
+      "fecha": "2027-01-01",
+      "tramo": "lav-ourense-santiago:bif-conxo:santiago",
+      "pasos": 31
+    },
+    {
+      "fecha": "2027-01-02",
+      "tramo": "lav-ourense-santiago:bif-conxo:santiago",
+      "pasos": 27
+    },
+    {
+      "fecha": "2027-01-03",
+      "tramo": "lav-ourense-santiago:bif-conxo:santiago",
+      "pasos": 32
+    },
+    {
+      "fecha": "2027-01-04",
+      "tramo": "lav-ourense-santiago:bif-conxo:santiago",
+      "pasos": 48
+    },
+    {
+      "fecha": "2027-01-05",
+      "tramo": "lav-ourense-santiago:bif-conxo:santiago",
+      "pasos": 36
+    },
+    {
+      "fecha": "2027-01-06",
+      "tramo": "lav-ourense-santiago:bif-conxo:santiago",
+      "pasos": 34
+    },
+    {
+      "fecha": "2027-01-07",
+      "tramo": "lav-ourense-santiago:bif-conxo:santiago",
+      "pasos": 48
+    },
+    {
+      "fecha": "2027-01-08",
+      "tramo": "lav-ourense-santiago:bif-conxo:santiago",
+      "pasos": 45
+    },
+    {
+      "fecha": "2027-01-09",
+      "tramo": "lav-ourense-santiago:bif-conxo:santiago",
+      "pasos": 27
+    },
+    {
+      "fecha": "2027-01-10",
+      "tramo": "lav-ourense-santiago:bif-conxo:santiago",
+      "pasos": 32
+    },
+    {
+      "fecha": "2027-01-11",
+      "tramo": "lav-ourense-santiago:bif-conxo:santiago",
+      "pasos": 48
+    },
+    {
+      "fecha": "2027-01-12",
+      "tramo": "lav-ourense-santiago:bif-conxo:santiago",
+      "pasos": 48
+    },
+    {
+      "fecha": "2027-01-13",
+      "tramo": "lav-ourense-santiago:bif-conxo:santiago",
+      "pasos": 48
+    },
+    {
+      "fecha": "2027-01-14",
+      "tramo": "lav-ourense-santiago:bif-conxo:santiago",
+      "pasos": 48
+    },
+    {
+      "fecha": "2027-01-15",
+      "tramo": "lav-ourense-santiago:bif-conxo:santiago",
+      "pasos": 45
+    },
+    {
+      "fecha": "2027-01-16",
+      "tramo": "lav-ourense-santiago:bif-conxo:santiago",
+      "pasos": 27
+    },
+    {
+      "fecha": "2027-01-17",
+      "tramo": "lav-ourense-santiago:bif-conxo:santiago",
+      "pasos": 32
+    },
+    {
+      "fecha": "2027-01-18",
+      "tramo": "lav-ourense-santiago:bif-conxo:santiago",
+      "pasos": 48
+    },
+    {
+      "fecha": "2027-01-19",
+      "tramo": "lav-ourense-santiago:bif-conxo:santiago",
+      "pasos": 48
+    },
+    {
+      "fecha": "2027-01-20",
+      "tramo": "lav-ourense-santiago:bif-conxo:santiago",
+      "pasos": 48
+    },
+    {
+      "fecha": "2027-01-21",
+      "tramo": "lav-ourense-santiago:bif-conxo:santiago",
+      "pasos": 48
+    },
+    {
+      "fecha": "2027-01-22",
+      "tramo": "lav-ourense-santiago:bif-conxo:santiago",
+      "pasos": 45
+    },
+    {
+      "fecha": "2027-01-23",
+      "tramo": "lav-ourense-santiago:bif-conxo:santiago",
+      "pasos": 27
+    },
+    {
+      "fecha": "2027-01-24",
+      "tramo": "lav-ourense-santiago:bif-conxo:santiago",
+      "pasos": 32
+    },
+    {
+      "fecha": "2026-11-08",
+      "tramo": "eje-atlantico:santiago:bif-rio-sar",
+      "pasos": 37
+    },
+    {
+      "fecha": "2026-11-09",
+      "tramo": "eje-atlantico:santiago:bif-rio-sar",
+      "pasos": 42
+    },
+    {
+      "fecha": "2026-11-10",
+      "tramo": "eje-atlantico:santiago:bif-rio-sar",
+      "pasos": 42
+    },
+    {
+      "fecha": "2026-11-11",
+      "tramo": "eje-atlantico:santiago:bif-rio-sar",
+      "pasos": 25
+    },
+    {
+      "fecha": "2026-11-12",
+      "tramo": "eje-atlantico:santiago:bif-rio-sar",
+      "pasos": 53
+    },
+    {
+      "fecha": "2026-11-13",
+      "tramo": "eje-atlantico:santiago:bif-rio-sar",
+      "pasos": 53
+    },
+    {
+      "fecha": "2026-11-14",
+      "tramo": "eje-atlantico:santiago:bif-rio-sar",
+      "pasos": 47
+    },
+    {
+      "fecha": "2026-11-15",
+      "tramo": "eje-atlantico:santiago:bif-rio-sar",
+      "pasos": 47
+    },
+    {
+      "fecha": "2026-11-16",
+      "tramo": "eje-atlantico:santiago:bif-rio-sar",
+      "pasos": 52
+    },
+    {
+      "fecha": "2026-11-17",
+      "tramo": "eje-atlantico:santiago:bif-rio-sar",
+      "pasos": 53
+    },
+    {
+      "fecha": "2026-11-18",
+      "tramo": "eje-atlantico:santiago:bif-rio-sar",
+      "pasos": 53
+    },
+    {
+      "fecha": "2026-11-19",
+      "tramo": "eje-atlantico:santiago:bif-rio-sar",
+      "pasos": 53
+    },
+    {
+      "fecha": "2026-11-20",
+      "tramo": "eje-atlantico:santiago:bif-rio-sar",
+      "pasos": 53
+    },
+    {
+      "fecha": "2026-11-21",
+      "tramo": "eje-atlantico:santiago:bif-rio-sar",
+      "pasos": 47
+    },
+    {
+      "fecha": "2026-11-22",
+      "tramo": "eje-atlantico:santiago:bif-rio-sar",
+      "pasos": 47
+    },
+    {
+      "fecha": "2026-11-23",
+      "tramo": "eje-atlantico:santiago:bif-rio-sar",
+      "pasos": 53
+    },
+    {
+      "fecha": "2026-11-24",
+      "tramo": "eje-atlantico:santiago:bif-rio-sar",
+      "pasos": 53
+    },
+    {
+      "fecha": "2026-11-25",
+      "tramo": "eje-atlantico:santiago:bif-rio-sar",
+      "pasos": 53
+    },
+    {
+      "fecha": "2026-11-26",
+      "tramo": "eje-atlantico:santiago:bif-rio-sar",
+      "pasos": 53
+    },
+    {
+      "fecha": "2026-11-27",
+      "tramo": "eje-atlantico:santiago:bif-rio-sar",
+      "pasos": 53
+    },
+    {
+      "fecha": "2026-11-28",
+      "tramo": "eje-atlantico:santiago:bif-rio-sar",
+      "pasos": 47
+    },
+    {
+      "fecha": "2026-11-29",
+      "tramo": "eje-atlantico:santiago:bif-rio-sar",
+      "pasos": 47
+    },
+    {
+      "fecha": "2026-11-30",
+      "tramo": "eje-atlantico:santiago:bif-rio-sar",
+      "pasos": 53
+    },
+    {
+      "fecha": "2026-12-01",
+      "tramo": "eje-atlantico:santiago:bif-rio-sar",
+      "pasos": 53
+    },
+    {
+      "fecha": "2026-12-02",
+      "tramo": "eje-atlantico:santiago:bif-rio-sar",
+      "pasos": 53
+    },
+    {
+      "fecha": "2026-12-03",
+      "tramo": "eje-atlantico:santiago:bif-rio-sar",
+      "pasos": 53
+    },
+    {
+      "fecha": "2026-12-04",
+      "tramo": "eje-atlantico:santiago:bif-rio-sar",
+      "pasos": 53
+    },
+    {
+      "fecha": "2026-12-05",
+      "tramo": "eje-atlantico:santiago:bif-rio-sar",
+      "pasos": 47
+    },
+    {
+      "fecha": "2026-12-06",
+      "tramo": "eje-atlantico:santiago:bif-rio-sar",
+      "pasos": 47
+    },
+    {
+      "fecha": "2026-12-07",
+      "tramo": "eje-atlantico:santiago:bif-rio-sar",
+      "pasos": 51
+    },
+    {
+      "fecha": "2026-12-08",
+      "tramo": "eje-atlantico:santiago:bif-rio-sar",
+      "pasos": 47
+    },
+    {
+      "fecha": "2026-12-09",
+      "tramo": "eje-atlantico:santiago:bif-rio-sar",
+      "pasos": 53
+    },
+    {
+      "fecha": "2026-12-10",
+      "tramo": "eje-atlantico:santiago:bif-rio-sar",
+      "pasos": 53
+    },
+    {
+      "fecha": "2026-12-11",
+      "tramo": "eje-atlantico:santiago:bif-rio-sar",
+      "pasos": 53
+    },
+    {
+      "fecha": "2026-12-12",
+      "tramo": "eje-atlantico:santiago:bif-rio-sar",
+      "pasos": 47
+    },
+    {
+      "fecha": "2026-12-13",
+      "tramo": "eje-atlantico:santiago:bif-rio-sar",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-14",
+      "tramo": "eje-atlantico:santiago:bif-rio-sar",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-15",
+      "tramo": "eje-atlantico:santiago:bif-rio-sar",
+      "pasos": 52
+    },
+    {
+      "fecha": "2026-12-16",
+      "tramo": "eje-atlantico:santiago:bif-rio-sar",
+      "pasos": 53
+    },
+    {
+      "fecha": "2026-12-17",
+      "tramo": "eje-atlantico:santiago:bif-rio-sar",
+      "pasos": 53
+    },
+    {
+      "fecha": "2026-12-18",
+      "tramo": "eje-atlantico:santiago:bif-rio-sar",
+      "pasos": 53
+    },
+    {
+      "fecha": "2026-12-19",
+      "tramo": "eje-atlantico:santiago:bif-rio-sar",
+      "pasos": 47
+    },
+    {
+      "fecha": "2026-12-20",
+      "tramo": "eje-atlantico:santiago:bif-rio-sar",
+      "pasos": 47
+    },
+    {
+      "fecha": "2026-12-21",
+      "tramo": "eje-atlantico:santiago:bif-rio-sar",
+      "pasos": 53
+    },
+    {
+      "fecha": "2026-12-22",
+      "tramo": "eje-atlantico:santiago:bif-rio-sar",
+      "pasos": 53
+    },
+    {
+      "fecha": "2026-12-23",
+      "tramo": "eje-atlantico:santiago:bif-rio-sar",
+      "pasos": 53
+    },
+    {
+      "fecha": "2026-12-24",
+      "tramo": "eje-atlantico:santiago:bif-rio-sar",
+      "pasos": 49
+    },
+    {
+      "fecha": "2026-12-25",
+      "tramo": "eje-atlantico:santiago:bif-rio-sar",
+      "pasos": 43
+    },
+    {
+      "fecha": "2026-12-26",
+      "tramo": "eje-atlantico:santiago:bif-rio-sar",
+      "pasos": 47
+    },
+    {
+      "fecha": "2026-12-27",
+      "tramo": "eje-atlantico:santiago:bif-rio-sar",
+      "pasos": 47
+    },
+    {
+      "fecha": "2026-12-28",
+      "tramo": "eje-atlantico:santiago:bif-rio-sar",
+      "pasos": 53
+    },
+    {
+      "fecha": "2026-12-29",
+      "tramo": "eje-atlantico:santiago:bif-rio-sar",
+      "pasos": 53
+    },
+    {
+      "fecha": "2026-12-30",
+      "tramo": "eje-atlantico:santiago:bif-rio-sar",
+      "pasos": 53
+    },
+    {
+      "fecha": "2026-12-31",
+      "tramo": "eje-atlantico:santiago:bif-rio-sar",
+      "pasos": 49
+    },
+    {
+      "fecha": "2027-01-01",
+      "tramo": "eje-atlantico:santiago:bif-rio-sar",
+      "pasos": 43
+    },
+    {
+      "fecha": "2027-01-02",
+      "tramo": "eje-atlantico:santiago:bif-rio-sar",
+      "pasos": 47
+    },
+    {
+      "fecha": "2027-01-03",
+      "tramo": "eje-atlantico:santiago:bif-rio-sar",
+      "pasos": 47
+    },
+    {
+      "fecha": "2027-01-04",
+      "tramo": "eje-atlantico:santiago:bif-rio-sar",
+      "pasos": 53
+    },
+    {
+      "fecha": "2027-01-05",
+      "tramo": "eje-atlantico:santiago:bif-rio-sar",
+      "pasos": 51
+    },
+    {
+      "fecha": "2027-01-06",
+      "tramo": "eje-atlantico:santiago:bif-rio-sar",
+      "pasos": 47
+    },
+    {
+      "fecha": "2027-01-07",
+      "tramo": "eje-atlantico:santiago:bif-rio-sar",
+      "pasos": 53
+    },
+    {
+      "fecha": "2027-01-08",
+      "tramo": "eje-atlantico:santiago:bif-rio-sar",
+      "pasos": 53
+    },
+    {
+      "fecha": "2027-01-09",
+      "tramo": "eje-atlantico:santiago:bif-rio-sar",
+      "pasos": 47
+    },
+    {
+      "fecha": "2027-01-10",
+      "tramo": "eje-atlantico:santiago:bif-rio-sar",
+      "pasos": 47
+    },
+    {
+      "fecha": "2027-01-11",
+      "tramo": "eje-atlantico:santiago:bif-rio-sar",
+      "pasos": 53
+    },
+    {
+      "fecha": "2027-01-12",
+      "tramo": "eje-atlantico:santiago:bif-rio-sar",
+      "pasos": 53
+    },
+    {
+      "fecha": "2027-01-13",
+      "tramo": "eje-atlantico:santiago:bif-rio-sar",
+      "pasos": 53
+    },
+    {
+      "fecha": "2027-01-14",
+      "tramo": "eje-atlantico:santiago:bif-rio-sar",
+      "pasos": 53
+    },
+    {
+      "fecha": "2027-01-15",
+      "tramo": "eje-atlantico:santiago:bif-rio-sar",
+      "pasos": 53
+    },
+    {
+      "fecha": "2027-01-16",
+      "tramo": "eje-atlantico:santiago:bif-rio-sar",
+      "pasos": 47
+    },
+    {
+      "fecha": "2027-01-17",
+      "tramo": "eje-atlantico:santiago:bif-rio-sar",
+      "pasos": 47
+    },
+    {
+      "fecha": "2027-01-18",
+      "tramo": "eje-atlantico:santiago:bif-rio-sar",
+      "pasos": 53
+    },
+    {
+      "fecha": "2027-01-19",
+      "tramo": "eje-atlantico:santiago:bif-rio-sar",
+      "pasos": 53
+    },
+    {
+      "fecha": "2027-01-20",
+      "tramo": "eje-atlantico:santiago:bif-rio-sar",
+      "pasos": 53
+    },
+    {
+      "fecha": "2027-01-21",
+      "tramo": "eje-atlantico:santiago:bif-rio-sar",
+      "pasos": 53
+    },
+    {
+      "fecha": "2027-01-22",
+      "tramo": "eje-atlantico:santiago:bif-rio-sar",
+      "pasos": 53
+    },
+    {
+      "fecha": "2027-01-23",
+      "tramo": "eje-atlantico:santiago:bif-rio-sar",
+      "pasos": 47
+    },
+    {
+      "fecha": "2027-01-24",
+      "tramo": "eje-atlantico:santiago:bif-rio-sar",
+      "pasos": 47
+    }
+  ],
+  "cierres": [
+    {
+      "date": "2026-11-09",
+      "segment_id": "enlace-conxo:bif-conxo:bif-rio-sar",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [
+        "renfe/04515"
+      ],
+      "otros_dias": 0
+    },
+    {
+      "date": "2026-11-17",
+      "segment_id": "enlace-conxo:bif-conxo:bif-rio-sar",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [
+        "renfe/04384",
+        "renfe/04515"
+      ],
+      "otros_dias": 0
+    },
+    {
+      "date": "2026-12-10",
+      "segment_id": "enlace-conxo:bif-conxo:bif-rio-sar",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [],
+      "otros_dias": 0
+    },
+    {
+      "date": "2026-12-11",
+      "segment_id": "enlace-conxo:bif-conxo:bif-rio-sar",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [
+        "renfe/04384",
+        "renfe/04515"
+      ],
+      "otros_dias": 0
+    },
+    {
+      "date": "2026-12-14",
+      "segment_id": "enlace-conxo:bif-conxo:bif-rio-sar",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [],
+      "otros_dias": 0
+    },
+    {
+      "date": "2026-12-16",
+      "segment_id": "lav-ourense-santiago:bif-conxo:santiago",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [
+        "renfe/00621",
+        "renfe/00622",
+        "renfe/04154",
+        "renfe/04254",
+        "renfe/04295",
+        "renfe/04314",
+        "renfe/04334",
+        "renfe/04345",
+        "renfe/04364",
+        "renfe/04375",
+        "renfe/04395",
+        "renfe/04404",
+        "renfe/04405",
+        "renfe/04464",
+        "renfe/04475",
+        "renfe/04494",
+        "renfe/04565",
+        "renfe/04975",
+        "renfe/09061",
+        "renfe/09071",
+        "renfe/09090",
+        "renfe/09101",
+        "renfe/09120",
+        "renfe/09131",
+        "renfe/09140",
+        "renfe/09160",
+        "renfe/09171",
+        "renfe/09201",
+        "renfe/09351",
+        "renfe/09470",
+        "renfe/09480",
+        "renfe/09550",
+        "renfe/09590",
+        "renfe/12960",
+        "renfe/12967",
+        "renfe/34154",
+        "renfe/34295",
+        "renfe/34314",
+        "renfe/34334",
+        "renfe/34345",
+        "renfe/34364",
+        "renfe/34375",
+        "renfe/34395",
+        "renfe/34404",
+        "renfe/34405",
+        "renfe/34475",
+        "renfe/37621",
+        "renfe/37722"
+      ],
+      "otros_dias": 0
+    },
+    {
+      "date": "2026-12-19",
+      "segment_id": "enlace-conxo:bif-conxo:bif-rio-sar",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [
+        "renfe/04384",
+        "renfe/04515"
+      ],
+      "otros_dias": 0
+    },
+    {
+      "date": "2026-12-21",
+      "segment_id": "enlace-conxo:bif-conxo:bif-rio-sar",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [],
+      "otros_dias": 0
+    },
+    {
+      "date": "2027-01-15",
+      "segment_id": "eje-atlantico:santiago:bif-rio-sar",
+      "start": "00:00",
+      "end": "23:59",
+      "trenes": [
+        "renfe/00621",
+        "renfe/00622",
+        "renfe/04254",
+        "renfe/04464",
+        "renfe/04475",
+        "renfe/04494",
+        "renfe/04565",
+        "renfe/04975",
+        "renfe/09072",
+        "renfe/09073",
+        "renfe/09082",
+        "renfe/09083",
+        "renfe/09092",
+        "renfe/09093",
+        "renfe/09103",
+        "renfe/09112",
+        "renfe/09113",
+        "renfe/09132",
+        "renfe/09142",
+        "renfe/09143",
+        "renfe/09153",
+        "renfe/09162",
+        "renfe/09172",
+        "renfe/09173",
+        "renfe/09182",
+        "renfe/09183",
+        "renfe/09192",
+        "renfe/09203",
+        "renfe/09212",
+        "renfe/09223",
+        "renfe/12411",
+        "renfe/12421",
+        "renfe/12431",
+        "renfe/12441",
+        "renfe/12451",
+        "renfe/12453",
+        "renfe/12455",
+        "renfe/12457",
+        "renfe/12459",
+        "renfe/12461",
+        "renfe/12480",
+        "renfe/12482",
+        "renfe/12484",
+        "renfe/12488",
+        "renfe/12512",
+        "renfe/12526",
+        "renfe/12528",
+        "renfe/12538",
+        "renfe/12554",
+        "renfe/12590",
+        "renfe/37464",
+        "renfe/37621",
+        "renfe/37722"
+      ],
+      "otros_dias": 0
+    }
+  ],
+  "ejemplos": [
+    {
+      "date": "2026-11-08",
+      "num": "04384",
+      "id": "0438412026-11-07",
+      "source": null
+    },
+    {
+      "date": "2026-11-09",
+      "num": "04384",
+      "id": "0438412026-11-07",
+      "source": null
+    },
+    {
+      "date": "2026-11-09",
+      "num": "04515",
+      "id": "0451512026-11-07",
+      "source": "renfe-conxo-valfiguer-20261220"
+    },
+    {
+      "date": "2026-11-10",
+      "num": "04384",
+      "id": "0438412026-11-07",
+      "source": null
+    },
+    {
+      "date": "2026-11-10",
+      "num": "04515",
+      "id": "0451512026-11-07",
+      "source": null
+    },
+    {
+      "date": "2026-11-11",
+      "num": "04384",
+      "id": "0438412026-11-11",
+      "source": "renfe-conxo-valfiguer-20261220"
+    },
+    {
+      "date": "2026-11-11",
+      "num": "04515",
+      "id": "0451512026-11-11",
+      "source": "renfe-conxo-valfiguer-20261220"
+    },
+    {
+      "date": "2026-11-12",
+      "num": "04384",
+      "id": "0438412026-11-11",
+      "source": null
+    },
+    {
+      "date": "2026-11-12",
+      "num": "04515",
+      "id": "0451512026-11-11",
+      "source": null
+    },
+    {
+      "date": "2026-11-13",
+      "num": "04384",
+      "id": "0438412026-11-11",
+      "source": null
+    },
+    {
+      "date": "2026-11-13",
+      "num": "04515",
+      "id": "0451512026-11-11",
+      "source": null
+    },
+    {
+      "date": "2026-11-14",
+      "num": "04384",
+      "id": "0438412026-11-11",
+      "source": "renfe-conxo-valfiguer-20261220"
+    },
+    {
+      "date": "2026-11-14",
+      "num": "04515",
+      "id": "0451512026-11-11",
+      "source": "renfe-conxo-valfiguer-20261220"
+    },
+    {
+      "date": "2026-11-15",
+      "num": "04384",
+      "id": "0438412026-11-11",
+      "source": "renfe-conxo-valfiguer-20261220"
+    },
+    {
+      "date": "2026-11-16",
+      "num": "04384",
+      "id": "0438412026-11-16",
+      "source": "renfe-conxo-valfiguer-20261220"
+    },
+    {
+      "date": "2026-11-16",
+      "num": "04515",
+      "id": "0451512026-11-16",
+      "source": "renfe-conxo-valfiguer-20261220"
+    },
+    {
+      "date": "2026-11-17",
+      "num": "04384",
+      "id": "0438412026-11-16",
+      "source": "renfe-conxo-04384"
+    },
+    {
+      "date": "2026-11-17",
+      "num": "04515",
+      "id": "0451512026-11-16",
+      "source": "renfe-conxo-04515"
+    },
+    {
+      "date": "2026-11-18",
+      "num": "04384",
+      "id": "0438412026-11-16",
+      "source": "renfe-conxo-valfiguer-20261220"
+    },
+    {
+      "date": "2026-11-18",
+      "num": "04515",
+      "id": "0451512026-11-16",
+      "source": "renfe-conxo-valfiguer-20261220"
+    },
+    {
+      "date": "2026-11-19",
+      "num": "04384",
+      "id": "0438412026-11-16",
+      "source": "renfe-conxo-valfiguer-20261220"
+    },
+    {
+      "date": "2026-11-19",
+      "num": "04515",
+      "id": "0451512026-11-16",
+      "source": "renfe-conxo-valfiguer-20261220"
+    },
+    {
+      "date": "2026-11-20",
+      "num": "04384",
+      "id": "0438412026-11-16",
+      "source": "renfe-conxo-valfiguer-20261220"
+    },
+    {
+      "date": "2026-11-20",
+      "num": "04515",
+      "id": "0451512026-11-16",
+      "source": "renfe-conxo-valfiguer-20261220"
+    },
+    {
+      "date": "2026-11-21",
+      "num": "04384",
+      "id": "0438412026-11-16",
+      "source": null
+    },
+    {
+      "date": "2026-11-21",
+      "num": "04515",
+      "id": "0451512026-11-16",
+      "source": null
+    },
+    {
+      "date": "2026-11-22",
+      "num": "04384",
+      "id": "0438412026-11-16",
+      "source": "renfe-conxo-valfiguer-20261220"
+    },
+    {
+      "date": "2026-11-23",
+      "num": "04384",
+      "id": "0438412026-11-16",
+      "source": null
+    },
+    {
+      "date": "2026-11-23",
+      "num": "04515",
+      "id": "0451512026-11-16",
+      "source": null
+    },
+    {
+      "date": "2026-11-24",
+      "num": "04384",
+      "id": "0438412026-11-16",
+      "source": "renfe-conxo-valfiguer-20261220"
+    },
+    {
+      "date": "2026-11-24",
+      "num": "04515",
+      "id": "0451512026-11-16",
+      "source": "renfe-conxo-valfiguer-20261220"
+    },
+    {
+      "date": "2026-11-25",
+      "num": "04384",
+      "id": "0438412026-11-16",
+      "source": null
+    },
+    {
+      "date": "2026-11-25",
+      "num": "04515",
+      "id": "0451512026-11-16",
+      "source": null
+    },
+    {
+      "date": "2026-11-26",
+      "num": "04384",
+      "id": "0438412026-11-16",
+      "source": "renfe-conxo-valfiguer-20261220"
+    },
+    {
+      "date": "2026-11-26",
+      "num": "04515",
+      "id": "0451512026-11-16",
+      "source": "renfe-conxo-valfiguer-20261220"
+    },
+    {
+      "date": "2026-11-27",
+      "num": "04384",
+      "id": "0438412026-11-16",
+      "source": null
+    },
+    {
+      "date": "2026-11-27",
+      "num": "04515",
+      "id": "0451512026-11-16",
+      "source": null
+    },
+    {
+      "date": "2026-11-28",
+      "num": "04384",
+      "id": "0438412026-11-16",
+      "source": "renfe-conxo-valfiguer-20261220"
+    },
+    {
+      "date": "2026-11-28",
+      "num": "04515",
+      "id": "0451512026-11-16",
+      "source": "renfe-conxo-valfiguer-20261220"
+    },
+    {
+      "date": "2026-11-29",
+      "num": "04384",
+      "id": "0438412026-11-16",
+      "source": "renfe-conxo-valfiguer-20261220"
+    },
+    {
+      "date": "2026-11-30",
+      "num": "04384",
+      "id": "0438412026-11-16",
+      "source": "renfe-conxo-valfiguer-20261220"
+    },
+    {
+      "date": "2026-11-30",
+      "num": "04515",
+      "id": "0451512026-11-16",
+      "source": "renfe-conxo-valfiguer-20261220"
+    },
+    {
+      "date": "2026-12-01",
+      "num": "04384",
+      "id": "0438412026-11-16",
+      "source": "renfe-conxo-valfiguer-20261220"
+    },
+    {
+      "date": "2026-12-01",
+      "num": "04515",
+      "id": "0451512026-11-16",
+      "source": "renfe-conxo-valfiguer-20261220"
+    },
+    {
+      "date": "2026-12-02",
+      "num": "04384",
+      "id": "0438412026-11-16",
+      "source": "renfe-conxo-valfiguer-20261220"
+    },
+    {
+      "date": "2026-12-02",
+      "num": "04515",
+      "id": "0451512026-11-16",
+      "source": "renfe-conxo-valfiguer-20261220"
+    },
+    {
+      "date": "2026-12-03",
+      "num": "04384",
+      "id": "0438412026-11-16",
+      "source": "renfe-conxo-valfiguer-20261220"
+    },
+    {
+      "date": "2026-12-03",
+      "num": "04515",
+      "id": "0451512026-11-16",
+      "source": "renfe-conxo-valfiguer-20261220"
+    },
+    {
+      "date": "2026-12-04",
+      "num": "04384",
+      "id": "0438412026-11-16",
+      "source": "renfe-conxo-valfiguer-20261220"
+    },
+    {
+      "date": "2026-12-04",
+      "num": "04515",
+      "id": "0451512026-11-16",
+      "source": null
+    },
+    {
+      "date": "2026-12-05",
+      "num": "04384",
+      "id": "0438412026-11-16",
+      "source": null
+    },
+    {
+      "date": "2026-12-05",
+      "num": "04515",
+      "id": "0451512026-11-16",
+      "source": null
+    },
+    {
+      "date": "2026-12-06",
+      "num": "04384",
+      "id": "0438412026-11-16",
+      "source": "renfe-conxo-valfiguer-20261220"
+    },
+    {
+      "date": "2026-12-07",
+      "num": "04384",
+      "id": "0438412026-11-16",
+      "source": "renfe-conxo-valfiguer-20261220"
+    },
+    {
+      "date": "2026-12-07",
+      "num": "04515",
+      "id": "0451512026-11-16",
+      "source": null
+    },
+    {
+      "date": "2026-12-08",
+      "num": "04384",
+      "id": "0438412026-11-16",
+      "source": "renfe-conxo-valfiguer-20261220"
+    },
+    {
+      "date": "2026-12-09",
+      "num": "04384",
+      "id": "0438412026-11-16",
+      "source": null
+    },
+    {
+      "date": "2026-12-09",
+      "num": "04515",
+      "id": "0451512026-12-09",
+      "source": null
+    },
+    {
+      "date": "2026-12-10",
+      "num": "04384",
+      "id": "0438412026-11-16",
+      "source": null
+    },
+    {
+      "date": "2026-12-10",
+      "num": "04515",
+      "id": "0451512026-12-09",
+      "source": null
+    },
+    {
+      "date": "2026-12-11",
+      "num": "04384",
+      "id": "0438412026-11-16",
+      "source": "renfe-conxo-valfiguer-20261220"
+    },
+    {
+      "date": "2026-12-11",
+      "num": "04515",
+      "id": "0451512026-12-09",
+      "source": "renfe-conxo-valfiguer-20261220"
+    },
+    {
+      "date": "2026-12-12",
+      "num": "04384",
+      "id": "0438412026-11-16",
+      "source": "renfe-conxo-valfiguer-20261220"
+    },
+    {
+      "date": "2026-12-12",
+      "num": "04515",
+      "id": "0451512026-12-09",
+      "source": "renfe-conxo-valfiguer-20261220"
+    },
+    {
+      "date": "2026-12-15",
+      "num": "04384",
+      "id": "0438412026-12-15",
+      "source": "renfe-conxo-valfiguer-20261220"
+    },
+    {
+      "date": "2026-12-15",
+      "num": "04515",
+      "id": "0451512026-12-15",
+      "source": "renfe-conxo-valfiguer-20261220"
+    },
+    {
+      "date": "2026-12-16",
+      "num": "04384",
+      "id": "0438412026-12-15",
+      "source": "renfe-conxo-valfiguer-20261220"
+    },
+    {
+      "date": "2026-12-16",
+      "num": "04515",
+      "id": "0451512026-12-15",
+      "source": "renfe-conxo-valfiguer-20261220"
+    },
+    {
+      "date": "2026-12-17",
+      "num": "04384",
+      "id": "0438412026-12-16",
+      "source": "renfe-conxo-valfiguer-20261220"
+    },
+    {
+      "date": "2026-12-17",
+      "num": "04515",
+      "id": "0451512026-12-16",
+      "source": "renfe-conxo-valfiguer-20261220"
+    },
+    {
+      "date": "2026-12-18",
+      "num": "04384",
+      "id": "0438412026-12-17",
+      "source": "renfe-conxo-valfiguer-20261220"
+    },
+    {
+      "date": "2026-12-18",
+      "num": "04515",
+      "id": "0451512026-12-17",
+      "source": "renfe-conxo-valfiguer-20261220"
+    },
+    {
+      "date": "2026-12-19",
+      "num": "04384",
+      "id": "0438412026-12-18",
+      "source": "renfe-conxo-valfiguer-20261220"
+    },
+    {
+      "date": "2026-12-19",
+      "num": "04515",
+      "id": "0451512026-12-18",
+      "source": "renfe-conxo-valfiguer-20261220"
+    },
+    {
+      "date": "2026-12-20",
+      "num": "04384",
+      "id": "0438412026-12-18",
+      "source": null
+    },
+    {
+      "date": "2026-12-21",
+      "num": "04384",
+      "id": "0438412026-12-18",
+      "source": null
+    },
+    {
+      "date": "2026-12-21",
+      "num": "04515",
+      "id": "0451512026-12-18",
+      "source": null
+    },
+    {
+      "date": "2026-12-22",
+      "num": "04384",
+      "id": "0438412026-12-18",
+      "source": null
+    },
+    {
+      "date": "2026-12-22",
+      "num": "04515",
+      "id": "0451512026-12-18",
+      "source": null
+    },
+    {
+      "date": "2026-12-23",
+      "num": "04384",
+      "id": "0438412026-12-18",
+      "source": null
+    },
+    {
+      "date": "2026-12-23",
+      "num": "04515",
+      "id": "0451512026-12-18",
+      "source": null
+    },
+    {
+      "date": "2026-12-25",
+      "num": "04384",
+      "id": "0438412026-12-25",
+      "source": null
+    },
+    {
+      "date": "2026-12-26",
+      "num": "04384",
+      "id": "0438412026-12-25",
+      "source": null
+    },
+    {
+      "date": "2026-12-26",
+      "num": "04515",
+      "id": "0451512026-12-26",
+      "source": null
+    },
+    {
+      "date": "2026-12-27",
+      "num": "04384",
+      "id": "0438412026-12-25",
+      "source": null
+    },
+    {
+      "date": "2026-12-28",
+      "num": "04384",
+      "id": "0438412026-12-25",
+      "source": null
+    },
+    {
+      "date": "2026-12-28",
+      "num": "04515",
+      "id": "0451512026-12-26",
+      "source": null
+    },
+    {
+      "date": "2026-12-29",
+      "num": "04384",
+      "id": "0438412026-12-25",
+      "source": null
+    },
+    {
+      "date": "2026-12-29",
+      "num": "04515",
+      "id": "0451512026-12-26",
+      "source": null
+    },
+    {
+      "date": "2026-12-30",
+      "num": "04384",
+      "id": "0438412026-12-25",
+      "source": null
+    },
+    {
+      "date": "2026-12-30",
+      "num": "04515",
+      "id": "0451512026-12-26",
+      "source": null
+    },
+    {
+      "date": "2027-01-01",
+      "num": "04384",
+      "id": "0438412027-01-01",
+      "source": null
+    },
+    {
+      "date": "2027-01-02",
+      "num": "04384",
+      "id": "0438412027-01-01",
+      "source": null
+    },
+    {
+      "date": "2027-01-02",
+      "num": "04515",
+      "id": "0451512027-01-02",
+      "source": null
+    },
+    {
+      "date": "2027-01-03",
+      "num": "04384",
+      "id": "0438412027-01-01",
+      "source": null
+    },
+    {
+      "date": "2027-01-04",
+      "num": "04384",
+      "id": "0438412027-01-01",
+      "source": null
+    },
+    {
+      "date": "2027-01-04",
+      "num": "04515",
+      "id": "0451512027-01-02",
+      "source": null
+    },
+    {
+      "date": "2027-01-05",
+      "num": "04384",
+      "id": "0438412027-01-01",
+      "source": null
+    },
+    {
+      "date": "2027-01-05",
+      "num": "04515",
+      "id": "0451512027-01-02",
+      "source": null
+    },
+    {
+      "date": "2027-01-06",
+      "num": "04384",
+      "id": "0438412027-01-01",
+      "source": null
+    },
+    {
+      "date": "2027-01-07",
+      "num": "04384",
+      "id": "0438412027-01-01",
+      "source": null
+    },
+    {
+      "date": "2027-01-07",
+      "num": "04515",
+      "id": "0451512027-01-07",
+      "source": null
+    },
+    {
+      "date": "2027-01-08",
+      "num": "04384",
+      "id": "0438412027-01-01",
+      "source": null
+    },
+    {
+      "date": "2027-01-08",
+      "num": "04515",
+      "id": "0451512027-01-07",
+      "source": null
+    },
+    {
+      "date": "2027-01-09",
+      "num": "04384",
+      "id": "0438412027-01-01",
+      "source": null
+    },
+    {
+      "date": "2027-01-09",
+      "num": "04515",
+      "id": "0451512027-01-07",
+      "source": null
+    },
+    {
+      "date": "2027-01-10",
+      "num": "04384",
+      "id": "0438412027-01-01",
+      "source": null
+    },
+    {
+      "date": "2027-01-11",
+      "num": "04384",
+      "id": "0438412027-01-01",
+      "source": null
+    },
+    {
+      "date": "2027-01-11",
+      "num": "04515",
+      "id": "0451512027-01-07",
+      "source": null
+    },
+    {
+      "date": "2027-01-12",
+      "num": "04384",
+      "id": "0438412027-01-01",
+      "source": null
+    },
+    {
+      "date": "2027-01-12",
+      "num": "04515",
+      "id": "0451512027-01-07",
+      "source": null
+    },
+    {
+      "date": "2027-01-13",
+      "num": "04384",
+      "id": "0438412027-01-01",
+      "source": null
+    },
+    {
+      "date": "2027-01-13",
+      "num": "04515",
+      "id": "0451512027-01-07",
+      "source": null
+    },
+    {
+      "date": "2027-01-14",
+      "num": "04384",
+      "id": "0438412027-01-01",
+      "source": null
+    },
+    {
+      "date": "2027-01-14",
+      "num": "04515",
+      "id": "0451512027-01-07",
+      "source": null
+    },
+    {
+      "date": "2027-01-15",
+      "num": "04384",
+      "id": "0438412027-01-01",
+      "source": null
+    },
+    {
+      "date": "2027-01-15",
+      "num": "04515",
+      "id": "0451512027-01-07",
+      "source": null
+    },
+    {
+      "date": "2027-01-16",
+      "num": "04384",
+      "id": "0438412027-01-01",
+      "source": null
+    },
+    {
+      "date": "2027-01-16",
+      "num": "04515",
+      "id": "0451512027-01-07",
+      "source": null
+    },
+    {
+      "date": "2027-01-17",
+      "num": "04384",
+      "id": "0438412027-01-01",
+      "source": null
+    },
+    {
+      "date": "2027-01-18",
+      "num": "04384",
+      "id": "0438412027-01-01",
+      "source": null
+    },
+    {
+      "date": "2027-01-18",
+      "num": "04515",
+      "id": "0451512027-01-07",
+      "source": null
+    },
+    {
+      "date": "2027-01-19",
+      "num": "04384",
+      "id": "0438412027-01-01",
+      "source": null
+    },
+    {
+      "date": "2027-01-19",
+      "num": "04515",
+      "id": "0451512027-01-07",
+      "source": null
+    },
+    {
+      "date": "2027-01-20",
+      "num": "04384",
+      "id": "0438412027-01-01",
+      "source": null
+    },
+    {
+      "date": "2027-01-20",
+      "num": "04515",
+      "id": "0451512027-01-07",
+      "source": null
+    },
+    {
+      "date": "2027-01-21",
+      "num": "04384",
+      "id": "0438412027-01-01",
+      "source": null
+    },
+    {
+      "date": "2027-01-21",
+      "num": "04515",
+      "id": "0451512027-01-07",
+      "source": null
+    },
+    {
+      "date": "2027-01-22",
+      "num": "04384",
+      "id": "0438412027-01-01",
+      "source": null
+    },
+    {
+      "date": "2027-01-22",
+      "num": "04515",
+      "id": "0451512027-01-07",
+      "source": null
+    },
+    {
+      "date": "2027-01-23",
+      "num": "04384",
+      "id": "0438412027-01-01",
+      "source": null
+    },
+    {
+      "date": "2027-01-23",
+      "num": "04515",
+      "id": "0451512027-01-07",
+      "source": null
+    },
+    {
+      "date": "2027-01-24",
+      "num": "04384",
+      "id": "0438412027-01-01",
+      "source": null
+    },
+    {
+      "date": "2026-12-24",
+      "num": "04515",
+      "id": "0451512026-12-18",
+      "source": null
+    },
+    {
+      "date": "2026-12-31",
+      "num": "04515",
+      "id": "0451512026-12-26",
+      "source": null
+    }
+  ]
+}

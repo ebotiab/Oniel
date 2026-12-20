@@ -1,0 +1,32 @@
+{
+  "commit": "ad6fbdabdd8436ec749a9239f240b9d3a46e03ee",
+  "prueba": "En el visor publicado se tomaron tres muestras seguidas tras abrir el esquema del enlace de Conxo. Se cotejan la vía directa, los dos brazos de Santiago y la continuidad en las agujas. En cada una se comprobaron al menos 950 píxeles de la tinta oscura de la vía, distribuidos en al menos 12 franjas horizontales y 5 verticales del lienzo. Los tiempos incluyen la carga del mapa base y la captura de la pantalla en la máquina de prueba.",
+  "equipos": [
+    {
+      "vista": "movil",
+      "ruta": "/linea/enlace-conxo",
+      "comprobado": "2026-12-20T10:50:57.934Z",
+      "ancho": 413,
+      "alto": 839,
+      "muestras_ms": [
+        24403,
+        25112,
+        26198
+      ],
+      "errores": 0
+    },
+    {
+      "vista": "escritorio",
+      "ruta": "/linea/enlace-conxo",
+      "comprobado": "2026-12-20T10:51:52.798Z",
+      "ancho": 1440,
+      "alto": 900,
+      "muestras_ms": [
+        17907,
+        19100,
+        20289
+      ],
+      "errores": 0
+    }
+  ]
+}

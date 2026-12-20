@@ -1,0 +1,164 @@
+{
+  "commit": "ad6fbdabdd8436ec749a9239f240b9d3a46e03ee",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-20T11:49:04+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-20T10:49:26.685Z",
+    "fin": "2026-12-20T10:52:08.880Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1719,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/enlace-conxo:bif-conxo:bif-rio-sar",
+        "identificador": "detalle-tramo",
+        "t": 10904,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/ourense/vigo-urzaiz",
+        "identificador": "comparador",
+        "t": 6597,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/vigo-urzaiz/ourense",
+        "identificador": "comparador",
+        "t": 7467,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/enlace-conxo",
+        "identificador": "esquema",
+        "t": 5405,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/enlace-conxo:bif-conxo:bif-rio-sar/cierre/2026-11-09/13:30-19:00",
+        "identificador": "sim-resultado",
+        "t": 17703,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/enlace-conxo:bif-conxo:bif-rio-sar/cierre/2026-12-11/13:30-19:00",
+        "identificador": "sim-resultado",
+        "t": 13906,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/enlace-conxo:bif-conxo:bif-rio-sar/cierre/2026-12-14/13:30-19:00",
+        "identificador": "sim-resultado",
+        "t": 5611,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/enlace-conxo:bif-conxo:bif-rio-sar/cierre/2026-12-19/13:30-19:00",
+        "identificador": "sim-resultado",
+        "t": 6311,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-21",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 5,
+      "tiles.openfreemap.org net::ERR_ABORTED": 2
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 110
+  },
+  "movil": {
+    "inicio": "2026-12-20T10:52:09.366Z",
+    "fin": "2026-12-20T10:54:10.118Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 2164,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/enlace-conxo:bif-conxo:bif-rio-sar",
+        "identificador": "detalle-tramo",
+        "t": 9479,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/ourense/vigo-urzaiz",
+        "identificador": "comparador",
+        "t": 14746,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/vigo-urzaiz/ourense",
+        "identificador": "comparador",
+        "t": 6088,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/enlace-conxo",
+        "identificador": "esquema",
+        "t": 4816,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/enlace-conxo:bif-conxo:bif-rio-sar/cierre/2026-11-09/13:30-19:00",
+        "identificador": "sim-resultado",
+        "t": 14001,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/enlace-conxo:bif-conxo:bif-rio-sar/cierre/2026-12-11/13:30-19:00",
+        "identificador": "sim-resultado",
+        "t": 7233,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/enlace-conxo:bif-conxo:bif-rio-sar/cierre/2026-12-14/13:30-19:00",
+        "identificador": "sim-resultado",
+        "t": 6645,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/enlace-conxo:bif-conxo:bif-rio-sar/cierre/2026-12-19/13:30-19:00",
+        "identificador": "sim-resultado",
+        "t": 12274,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-21",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {},
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 80
+  }
+}
