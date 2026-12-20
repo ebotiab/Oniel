@@ -1,0 +1,150 @@
+{
+  "commit": "242ebb7c55963d108d8136cf21edcbb2957c4eff",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-20T16:48:55+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-20T15:49:21.300Z",
+    "fin": "2026-12-20T15:52:20.974Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 924,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/lav-madrid-barcelona",
+        "identificador": "esquema",
+        "t": 4495,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/lav-madrid-barcelona:calatayud:bif-plasencia-de-jalon",
+        "identificador": "detalle-tramo",
+        "t": 12108,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/lav-madrid-barcelona:calatayud:bif-plasencia-de-jalon/cierre/2026-12-21/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 15096,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/nodo/calatayud",
+        "identificador": "detalle-nodo",
+        "t": 6338,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/nodo/zaragoza-delicias",
+        "identificador": "detalle-nodo",
+        "t": 7157,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/calatayud/zaragoza-delicias",
+        "identificador": "comparador",
+        "t": 3012,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/zaragoza-delicias/calatayud",
+        "identificador": "comparador",
+        "t": 4828,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-21",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 11,
+      "tiles.openfreemap.org net::ERR_ABORTED": 2
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 91
+  },
+  "movil": {
+    "inicio": "2026-12-20T15:52:21.198Z",
+    "fin": "2026-12-20T15:55:08.436Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 4231,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/lav-madrid-barcelona",
+        "identificador": "esquema",
+        "t": 11534,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/lav-madrid-barcelona:calatayud:bif-plasencia-de-jalon",
+        "identificador": "detalle-tramo",
+        "t": 23743,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/lav-madrid-barcelona:calatayud:bif-plasencia-de-jalon/cierre/2026-12-21/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 37325,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/nodo/calatayud",
+        "identificador": "detalle-nodo",
+        "t": 6369,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/nodo/zaragoza-delicias",
+        "identificador": "detalle-nodo",
+        "t": 7036,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/calatayud/zaragoza-delicias",
+        "identificador": "comparador",
+        "t": 3960,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/zaragoza-delicias/calatayud",
+        "identificador": "comparador",
+        "t": 2910,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-21",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {},
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 72
+  }
+}

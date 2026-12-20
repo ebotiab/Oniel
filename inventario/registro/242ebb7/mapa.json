@@ -1,0 +1,32 @@
+{
+  "commit": "242ebb7c55963d108d8136cf21edcbb2957c4eff",
+  "prueba": "En el visor publicado se tomaron tres muestras seguidas tras abrir el esquema de la línea 050. Se comprueban las plazas de Avant que comparten tren con el AVE entre Calatayud y Zaragoza. En cada una se comprobaron al menos 950 píxeles de la tinta oscura de la vía, distribuidos en al menos 12 franjas horizontales y 5 verticales del lienzo. Los tiempos incluyen la carga del mapa base y la captura de la pantalla en la máquina de prueba.",
+  "equipos": [
+    {
+      "vista": "movil",
+      "ruta": "/linea/lav-madrid-barcelona",
+      "comprobado": "2026-12-20T15:53:38.307Z",
+      "ancho": 413,
+      "alto": 839,
+      "muestras_ms": [
+        43127,
+        53795,
+        68257
+      ],
+      "errores": 0
+    },
+    {
+      "vista": "escritorio",
+      "ruta": "/linea/lav-madrid-barcelona",
+      "comprobado": "2026-12-20T15:54:26.011Z",
+      "ancho": 1440,
+      "alto": 900,
+      "muestras_ms": [
+        28211,
+        44580,
+        45922
+      ],
+      "errores": 0
+    }
+  ]
+}

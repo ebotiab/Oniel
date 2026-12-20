@@ -1,6 +1,6 @@
 # Tiempo de las entregas y alcance de la previsión
 
-## Corte del 20 de diciembre de 2026 a las 16:12 en Madrid
+## Corte del 20 de diciembre de 2026 a las 16:55 en Madrid
 
 Para el trabajo identificado, si se pueden agrupar las entregas previstas, la estimación provisional es **de 12 a 38 horas naturales**, aproximadamente del **21 al 22 de diciembre** si se mantiene la actividad seguida y se dispone de las fuentes. La confianza es baja. No hay fecha de cierre nacional. Faltan, entre otros datos, horarios reutilizables para Ouigo desde el 13/12. También siguen abiertos el contraste de los servicios de Euskotren, los accesos paralelos, los horarios de frontera y la conciliación de la red métrica.
 
@@ -12,7 +12,7 @@ Para el trabajo identificado, si se pueden agrupar las entregas previstas, la es
 
 ### Hipótesis de trabajo
 
-Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se cruzan los [ejes sin correspondencia](revision-113/ejes.tsv) y las [familias de recorridos](preparacion-94/familias.tsv). Se comprueba que cada eje pendiente aparezca una sola vez. La suma incluye el proceso de revisión, asignación, preparación, pruebas, CI, despliegue y verificación. Es un intervalo de planificación. No es un intervalo estadístico ni una fecha de cierre garantizada.
+Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se cruzan los [ejes sin correspondencia](revision-114/ejes.tsv) y las [familias de recorridos](preparacion-95/familias.tsv). Se comprueba que cada eje pendiente aparezca una sola vez. La suma incluye el proceso de revisión, asignación, preparación, pruebas, CI, despliegue y verificación. Es un intervalo de planificación. No es un intervalo estadístico ni una fecha de cierre garantizada.
 
 | Trabajo pendiente | Unidades | Minutos por unidad | Base de cálculo |
 |---|---:|---:|---|
@@ -20,7 +20,7 @@ Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se 
 | Corredores con 4 a 20 tramos | 1 | 55–135 | Intervalo con repetición de CI de #389 y preparación completa de #395 |
 | Más de 20 tramos, otros gestores, fronteras, cambios de ancho o geometría pendiente | 0 | 100–270 | Desde #343 hasta dos trabajos con el tiempo total de #395 |
 | Prolongaciones de corredores con parte ya cargada | 0 | 100–270 | Comprobación de enlaces, estaciones y patrones en tramos extensos |
-| Revisiones de lo publicado, por zonas | 7 | 42–132 | Mediana de los 109 últimos intervalos de datos y tiempo de #366 sin solapar |
+| Revisiones de lo publicado, por zonas | 7 | 42–132 | Mediana de los 110 últimos intervalos de datos y tiempo de #366 sin solapar |
 | Calendarios, desvíos y reaperturas | 2 | 42–132 | #348 y #396 |
 | Contraste y carga autonómica adicional | 1 | 100–270 | #375 |
 | Auditoría final y repetición del contraste | 1 | 73–132 | Prueba del conjunto y comprobación de producción |
@@ -756,3 +756,9 @@ Van 140 entregas verificadas. La mediana desde la apertura de la PR es de 27 min
 Desde las 11:30:19 hasta la [verificación en el visor](81cd9f1/visor.json) a las 16:12:55 transcurrieron 222 min 36 s. El turno de datos empezó a las 14:35:25 y duró 97 min 30 s. La [PR #675](https://github.com/ebotiab/Oniel/pull/675) se abrió a las 15:31:56 y se fusionó a las 15:56:14. El [CI](https://github.com/ebotiab/Oniel/actions/runs/50639133018) y la fusión llevaron 24 min 18 s. El despliegue y su verificación ocuparon 16 min 41 s.Se contrasta qué billetes de Avant entre Calatayud y Zaragoza corresponden al mismo tren que un AVE.
 
 Van 141 entregas verificadas. La mediana desde la apertura de la PR es de 27 min 30 s en 126 ciclos de servidor. Entre entregas de datos hubo 109 intervalos con una mediana de 42 min 11 s. Quedan 5 ejes sin correspondencia en 5 grupos de trabajo y 0 ampliaciones de ejes con una parte ya contrastada. El inventario pasa a 130 ejes. Se añade la 702 de Grisén a Cabañas de Ebro, 5.846 m pendientes, y se ajusta la 282 a su aguja de incorporación. Se descuentan 528 m de la referencia del enlace. El objetivo parcial crece en 5.318 m y el punto de partida queda en 7.327,687 km con la nueva base. La 052 llega al cambiador en ancho estándar y la 282 continúa en ibérico hasta la vía hacia Grisén. Se mantienen pendientes la posición del desvío de Grisén y la continuidad por la 702 hacia Cabañas de Ebro en #310.
+
+### las plazas de Avant entre Calatayud y Zaragoza
+
+Desde las 13:27:08 hasta la [verificación en el visor](242ebb7/visor.json) a las 16:55:08 transcurrieron 208 min 00 s. El turno de datos empezó a las 16:12:55 y duró 42 min 13 s. La [PR #678](https://github.com/ebotiab/Oniel/pull/678) se abrió a las 16:23:48 y se fusionó a las 16:37:28. El [CI](https://github.com/ebotiab/Oniel/actions/runs/50643440329) y la fusión llevaron 13 min 40 s. El despliegue y su verificación ocuparon 17 min 40 s.Se distingue la unión directa de la línea de Jaén con la de Madrid del recorrido por la estación de Espelúy.
+
+Van 142 entregas verificadas. La mediana desde la apertura de la PR es de 27 min 30 s en 127 ciclos de servidor. Entre entregas de datos hubo 110 intervalos con una mediana de 42 min 12 s. Quedan 5 ejes sin correspondencia en 5 grupos de trabajo y 0 ampliaciones de ejes con una parte ya contrastada. La comprobación de los billetes de Avant modifica los recuentos en la línea 050, sin añadir kilómetros ni suprimir ofertas. La comparación conserva las dos ofertas de billetes y cuenta un solo tren cuando el horario, el sentido y la fecha permiten identificarlo. Se mantiene la oferta sin asociar cuando la fuente de Transportes o los horarios de Renfe no permiten confirmarla.
