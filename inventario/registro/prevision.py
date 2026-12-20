@@ -56,8 +56,8 @@ def revisiones(ejes, plan):
 
 
 def estimate() -> None:
-    families = read("preparacion-86/familias.tsv")
-    ejes = read("revision-105/ejes.tsv")
+    families = read("preparacion-87/familias.tsv")
+    ejes = read("revision-106/ejes.tsv")
     parciales, revisiones_activas = revisiones(ejes, read("plan_parciales.tsv"))
     print("Parciales", len(parciales), "grupos", len(revisiones_activas))
     pending = {row["id"] for row in ejes if int(row["coincidencia_m"]) == 0}
@@ -194,6 +194,7 @@ def estimate() -> None:
         "653",
         "656",
         "659",
+        "661",
     )
     dates = [datetime.fromisoformat(rows[key]["verificación_madrid"]) for key in ids]
     minutes = [(b - a).total_seconds() / 60 for a, b in pairwise(dates)]

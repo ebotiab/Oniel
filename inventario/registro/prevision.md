@@ -1,8 +1,8 @@
 # Tiempo de las entregas y alcance de la previsión
 
-## Corte del 20 de diciembre de 2026 a las 08:16 en Madrid
+## Corte del 20 de diciembre de 2026 a las 09:13 en Madrid
 
-Para el trabajo identificado, si se pueden agrupar las entregas previstas, la estimación provisional es **de 16 a 49 horas naturales**, aproximadamente del **21 al 22 de diciembre** si se mantiene la actividad seguida y se dispone de las fuentes. La confianza es baja. No hay fecha de cierre nacional. Faltan, entre otros datos, horarios reutilizables para Ouigo desde el 13/12. También siguen abiertos el contraste de los servicios de Euskotren, los accesos paralelos, los horarios de frontera y la conciliación de la red métrica.
+Para el trabajo identificado, si se pueden agrupar las entregas previstas, la estimación provisional es **de 15 a 45 horas naturales**, aproximadamente del **21 al 22 de diciembre** si se mantiene la actividad seguida y se dispone de las fuentes. La confianza es baja. No hay fecha de cierre nacional. Faltan, entre otros datos, horarios reutilizables para Ouigo desde el 13/12. También siguen abiertos el contraste de los servicios de Euskotren, los accesos paralelos, los horarios de frontera y la conciliación de la red métrica.
 
 ### Muestra
 
@@ -12,7 +12,7 @@ Para el trabajo identificado, si se pueden agrupar las entregas previstas, la es
 
 ### Hipótesis de trabajo
 
-Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se cruzan los [ejes sin correspondencia](revision-105/ejes.tsv) y las [familias de recorridos](preparacion-86/familias.tsv). Se comprueba que cada eje pendiente aparezca una sola vez. La suma incluye el proceso de revisión, asignación, preparación, pruebas, CI, despliegue y verificación. Es un intervalo de planificación. No es un intervalo estadístico ni una fecha de cierre garantizada.
+Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se cruzan los [ejes sin correspondencia](revision-106/ejes.tsv) y las [familias de recorridos](preparacion-87/familias.tsv). Se comprueba que cada eje pendiente aparezca una sola vez. La suma incluye el proceso de revisión, asignación, preparación, pruebas, CI, despliegue y verificación. Es un intervalo de planificación. No es un intervalo estadístico ni una fecha de cierre garantizada.
 
 | Trabajo pendiente | Unidades | Minutos por unidad | Base de cálculo |
 |---|---:|---:|---|
@@ -20,12 +20,12 @@ Ejecutar `python3 registro/prevision.py` desde el directorio del inventario. Se 
 | Corredores con 4 a 20 tramos | 1 | 55–135 | Intervalo con repetición de CI de #389 y preparación completa de #395 |
 | Más de 20 tramos, otros gestores, fronteras, cambios de ancho o geometría pendiente | 0 | 100–270 | Desde #343 hasta dos trabajos con el tiempo total de #395 |
 | Prolongaciones de corredores con parte ya cargada | 0 | 100–270 | Comprobación de enlaces, estaciones y patrones en tramos extensos |
-| Revisiones de lo publicado, por zonas | 12 | 42–132 | Mediana de los 101 últimos intervalos de datos y tiempo de #366 sin solapar |
+| Revisiones de lo publicado, por zonas | 10 | 42–132 | Mediana de los 102 últimos intervalos de datos y tiempo de #366 sin solapar |
 | Calendarios, desvíos y reaperturas | 2 | 42–132 | #348 y #396 |
 | Contraste y carga autonómica adicional | 1 | 100–270 | #375 |
 | Auditoría final y repetición del contraste | 1 | 73–132 | Prueba del conjunto y comprobación de producción |
 
-En total son 984–2.925 minutos. El cálculo anterior descontaba únicamente las pruebas y la espera hasta el despliegue. Ahora se cuentan trabajos completos por familia y se mide la cadencia con preparación simultánea. No se vuelve a descontar el tiempo de CI, las pruebas o el ahorro del exportador. La parte baja exige una preparación adelantada y que los recorridos afines puedan compartir controles. Para los casos complejos sin muestra nueva se mantiene un mínimo de 100 minutos. En el extremo alto se reservan dos ciclos completos y puede ser necesario dividir algún grupo. Si aparecen servicios, discrepancias o accesos nuevos se recalculará su efecto.
+En total son 900–2.661 minutos. El cálculo anterior descontaba únicamente las pruebas y la espera hasta el despliegue. Ahora se cuentan trabajos completos por familia y se mide la cadencia con preparación simultánea. No se vuelve a descontar el tiempo de CI, las pruebas o el ahorro del exportador. La parte baja exige una preparación adelantada y que los recorridos afines puedan compartir controles. Para los casos complejos sin muestra nueva se mantiene un mínimo de 100 minutos. En el extremo alto se reservan dos ciclos completos y puede ser necesario dividir algún grupo. Si aparecen servicios, discrepancias o accesos nuevos se recalculará su efecto.
 
 ### Revisión del 20 de diciembre tras comprobar Príncipe Pío
 
@@ -708,3 +708,9 @@ Van 132 entregas verificadas. La mediana desde la apertura de la PR es de 27 min
 Desde las 06:00:23 hasta la [verificación en el visor](e7e253c/visor.json) a las 08:16:09 transcurrieron 135 min 46 s. El turno de datos empezó a las 07:21:23 y duró 54 min 46 s. La [PR #659](https://github.com/ebotiab/Oniel/pull/659) se abrió a las 07:42:48 y se fusionó a las 08:03:53. El [CI](https://github.com/ebotiab/Oniel/actions/runs/50593524264) y la fusión llevaron 21 min 05 s. El despliegue y su verificación ocuparon 12 min 16 s.Se han cotejado las dos vías de Olmedo, el cambio de velocidad de Coreses y el túnel de Os Casares.
 
 Van 133 entregas verificadas. La mediana desde la apertura de la PR es de 27 min 18 s en 118 ciclos de servidor. Entre entregas de datos hubo 101 intervalos con una mediana de 41 min 43 s. Quedan 5 ejes sin correspondencia en 5 grupos de trabajo y 0 ampliaciones de ejes con una parte ya contrastada. La referencia en estudio conserva su longitud. En el mapa inicial se reconocen otros 391 m en Conxo y se descuentan 2.892 m atribuidos a la vía por O Carballiño. Los 46 m adicionales de la 082 ya contaban en otra línea. El punto de partida baja 2,501 km. En el corte actual se verifican 4,392 km más. La referencia de la 300 por Sol que se estudia en [#658](https://github.com/ebotiab/Oniel/issues/658) aún no figura entre los cinco ejes pendientes. El contraste con la 900 forma parte de la revisión de Madrid. Si precisa entregas adicionales se recalculará su duración. La 082 sigue las curvas de A Burata y Outeiro. Se ajustan otros ocho túneles de la vía por O Carballiño y se prolonga la llegada a Santiago hasta el andén. Se comprueba el enlace de Conxo.
+
+### Olmedo – Ourense y el cambiador de Medina
+
+Desde las 05:29:55 hasta la [verificación en el visor](a2333ba/visor.json) a las 09:13:29 transcurrieron 163 min 34 s. El turno de datos empezó a las 08:16:09 y duró 57 min 20 s. La [PR #661](https://github.com/ebotiab/Oniel/pull/661) se abrió a las 08:48:37 y se fusionó a las 08:58:00. El [CI](https://github.com/ebotiab/Oniel/actions/runs/50598318825) y la fusión llevaron 9 min 23 s. El despliegue y su verificación ocuparon 15 min 29 s.Se han cotejado las líneas 300 y 900 de Adif con las posiciones publicadas por Renfe y las paradas de los regionales.
+
+Van 134 entregas verificadas. La mediana desde la apertura de la PR es de 27 min 08 s en 119 ciclos de servidor. Entre entregas de datos hubo 102 intervalos con una mediana de 41 min 48 s. Quedan 5 ejes sin correspondencia en 5 grupos de trabajo y 0 ampliaciones de ejes con una parte ya contrastada. La referencia en estudio se reduce 709 m al descontar la vía común de Medina y ajustar el límite con la 120. Con la misma referencia se reconocen otros 364 m del mapa inicial y 10,090 km adicionales en el corte actual. Se ajustan la salida de Olmedo, la transición de 300 a 220 km/h en Coreses y el túnel de Os Casares. Se contrasta el cambiador de Medina y se distingue la vía de ancho ibérico hacia Sanabria.

@@ -1,0 +1,32 @@
+{
+  "commit": "a2333bacf80ced4ae4894e69060671c23ee1f07f",
+  "prueba": "En el visor publicado se tomaron tres muestras seguidas tras abrir el esquema de la línea de Olmedo a Ourense. Se cotejan 44 tramos en el índice y el detalle, los accesos a Medina del Campo y las vías de distinto ancho de Zamora. En cada una se comprobaron al menos 950 píxeles de la tinta oscura de la vía, distribuidos en al menos 12 franjas horizontales y 5 verticales del lienzo. Los tiempos incluyen la carga del mapa base y la captura de la pantalla en la máquina de prueba.",
+  "equipos": [
+    {
+      "vista": "movil",
+      "ruta": "/linea/lav-olmedo-ourense",
+      "comprobado": "2026-12-20T08:10:38.742Z",
+      "ancho": 413,
+      "alto": 839,
+      "muestras_ms": [
+        20111,
+        20755,
+        21555
+      ],
+      "errores": 0
+    },
+    {
+      "vista": "escritorio",
+      "ruta": "/linea/lav-olmedo-ourense",
+      "comprobado": "2026-12-20T08:10:56.907Z",
+      "ancho": 1440,
+      "alto": 900,
+      "muestras_ms": [
+        6394,
+        16511,
+        17424
+      ],
+      "errores": 0
+    }
+  ]
+}

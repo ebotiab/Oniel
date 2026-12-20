@@ -1,0 +1,180 @@
+{
+  "commit": "a2333bacf80ced4ae4894e69060671c23ee1f07f",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-20T09:09:50+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-20T08:10:13.194Z",
+    "fin": "2026-12-20T08:11:53.016Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 2810,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/lav-olmedo-ourense:bif-medina:medina-del-campo-av",
+        "identificador": "detalle-tramo",
+        "t": 13929,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/lav-olmedo-ourense:zamora:aguja-zamora",
+        "identificador": "detalle-tramo",
+        "t": 6477,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/lav-olmedo-ourense:aguja-zamora:bif-valorio",
+        "identificador": "detalle-tramo",
+        "t": 3500,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/medina-zamora-sanabria:bif-valorio:carbajales-de-alba",
+        "identificador": "detalle-tramo",
+        "t": 2877,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/lav-olmedo-ourense:meaman:taboadela",
+        "identificador": "detalle-tramo",
+        "t": 2389,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/medina-zamora-sanabria:bif-valorio:carbajales-de-alba/cierre/2026-12-21/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 11195,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/enlace-medina-av-salamanca:bif-medina-av-salamanca:cambiador-medina-av/cierre",
+        "identificador": "cierre-estaciones",
+        "t": 5590,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/madrid-chamartin/ourense",
+        "identificador": "comparador",
+        "t": 2696,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/ourense/madrid-chamartin",
+        "identificador": "comparador",
+        "t": 3543,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-21",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 1,
+      "tiles.openfreemap.org net::ERR_ABORTED": 11
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 96
+  },
+  "movil": {
+    "inicio": "2026-12-20T08:11:53.194Z",
+    "fin": "2026-12-20T08:13:29.733Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 914,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/lav-olmedo-ourense:bif-medina:medina-del-campo-av",
+        "identificador": "detalle-tramo",
+        "t": 3101,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/lav-olmedo-ourense:zamora:aguja-zamora",
+        "identificador": "detalle-tramo",
+        "t": 2560,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/lav-olmedo-ourense:aguja-zamora:bif-valorio",
+        "identificador": "detalle-tramo",
+        "t": 4385,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/medina-zamora-sanabria:bif-valorio:carbajales-de-alba",
+        "identificador": "detalle-tramo",
+        "t": 6799,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/lav-olmedo-ourense:meaman:taboadela",
+        "identificador": "detalle-tramo",
+        "t": 5367,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/medina-zamora-sanabria:bif-valorio:carbajales-de-alba/cierre/2026-12-21/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 7742,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/enlace-medina-av-salamanca:bif-medina-av-salamanca:cambiador-medina-av/cierre",
+        "identificador": "cierre-estaciones",
+        "t": 5120,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/madrid-chamartin/ourense",
+        "identificador": "comparador",
+        "t": 3721,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/ourense/madrid-chamartin",
+        "identificador": "comparador",
+        "t": 6254,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-21",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "tiles.openfreemap.org net::ERR_ABORTED": 1
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 94
+  }
+}
