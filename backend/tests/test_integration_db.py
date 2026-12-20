@@ -3831,12 +3831,14 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
             + 1  # Los cuatro PAET situados con las dependencias de la 050
             + 1  # Los puestos de Pozorrubielos, Chinchilla y Bonete en la 042
             + 1  # Seis puestos de la 040 por sus coordenadas en las dependencias de Adif
+            + 1  # Los cuatro puestos de la 030 en el catálogo de dependencias de Adif
             + 1  # Ficha de Adif AV de la variante de Pajares, con los anchos de cada tubo
             + 4  # paradas del Jalón, dos relaciones y estudio de Transportes
             + 3  # dependencias y dos anejos del estudio de Hortaleza
         )
     )
     assert sum(s["id"] == "adif-tramos-v68" for s in cov["sources"]) == 1
+    assert sum(s["id"] == "adif-dependencias-puestos-030" for s in cov["sources"]) == 1
     assert sum(s["id"] == "adif-av-variante-pajares" for s in cov["sources"]) == 1
     assert sum(s["id"] == "osm-anden-santander-1453569321" for s in cov["sources"]) == 1
     assert "línea convencional" in cov["notice"]

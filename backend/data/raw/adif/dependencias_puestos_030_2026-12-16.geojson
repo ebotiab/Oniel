@@ -1,0 +1,101 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": 19300,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.47693108029998,
+          36.6982714167603
+        ]
+      },
+      "properties": {
+        "FID": 19300,
+        "NOMBRE": "LOS PRADOS-A. V.",
+        "COD_DEPEND": "02005",
+        "COD_TRAMO": "140300075",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "290672",
+        "CODIGO_POS": "29006",
+        "COD_TITULA": "AV",
+        "UTM_Y": 4062417.8044,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19987,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.99946426108633,
+          37.7911891661266
+        ]
+      },
+      "properties": {
+        "FID": 19987,
+        "NOMBRE": "LA MAROTA",
+        "COD_DEPEND": "02000",
+        "COD_TRAMO": "140300010",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "140057",
+        "CODIGO_POS": "14720",
+        "COD_TITULA": "AV",
+        "UTM_Y": 4184530.2759,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19988,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.89199916381756,
+          37.5897336762554
+        ]
+      },
+      "properties": {
+        "FID": 19988,
+        "NOMBRE": "SANTAELLA",
+        "COD_DEPEND": "02001",
+        "COD_TRAMO": "140300030",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "140608",
+        "CODIGO_POS": "14546",
+        "COD_TITULA": "AV",
+        "UTM_Y": 4161979.4387,
+        "V_DESDE": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19989,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -4.69162887462075,
+          36.8583341121583
+        ]
+      },
+      "properties": {
+        "FID": 19989,
+        "NOMBRE": "ALORA-A. V.",
+        "COD_DEPEND": "02004",
+        "COD_TRAMO": "140300075",
+        "COD_TIPO_D": "E",
+        "COD_ESTADO": "EX",
+        "COD_MUNICI": "290120",
+        "CODIGO_POS": "29500",
+        "COD_TITULA": "AV",
+        "UTM_Y": 4080492.6477,
+        "V_DESDE": 1
+      }
+    }
+  ]
+}
