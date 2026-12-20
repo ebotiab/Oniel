@@ -150,9 +150,9 @@ test.describe('Tramos sin otro camino', () => {
     // los totales salen del análisis de la instantánea (e2e/instantanea.ts): cambian con cada línea que se carga
     const { sin, con, lineas: esperadas } = sinOtroCamino
     await expect(page.getByTestId('sin-camino-resumen')).toHaveText(`Son ${sin} de los ${sin + con} tramos con trenes analizados, en ${esperadas.length} líneas. En el mapa, lo demás va atenuado.`)
-    // El horario de Ouigo está pendiente, y los trenes de Iryo salen de una compilación no oficial
+    // El horario de Ouigo está pendiente, y tanto para Euskotren como para Iryo se identifica la compilación no oficial
     await expect(page.getByTestId('sin-camino-faltan')).toContainText('Horario no disponible para Ouigo España')
-    await expect(page.getByTestId('sin-camino-no-oficiales')).toHaveText('Los trenes de Iryo salen de una compilación no oficial de sus horarios, que no publica el operador.')
+    await expect(page.getByTestId('sin-camino-no-oficiales')).toHaveText('Los horarios de Euskotren e Iryo proceden de compilaciones no oficiales.')
     // una línea por renglón, de la que deja a más trenes sin otro camino a la que menos; los tramos de un
     // baipás o de un enlace van en el renglón de su línea, que no cuenta como una línea más
     const lineas = page.getByTestId('lista-sin-alternativa').locator('> li')

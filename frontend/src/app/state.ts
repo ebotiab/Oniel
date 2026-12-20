@@ -269,7 +269,8 @@ export function listaEs(items: string[]): string {
 
 /** Frase que avisa de que los trenes de esos operadores no salen de una fuente oficial. */
 export function notaNoOficial(nombres: string[]): string {
-  return `Los trenes de ${listaEs(nombres)} salen de una compilación no oficial de sus horarios, que no publica${nombres.length > 1 ? 'n esos operadores' : ' el operador'}.`
+  if (nombres.length > 1) return `Los horarios de ${listaEs(nombres)} proceden de compilaciones no oficiales.`
+  return `Los trenes de ${listaEs(nombres)} salen de una compilación no oficial de sus horarios, que no publica el operador.`
 }
 
 /** «Línea de alta velocidad Madrid – Sevilla» → «Madrid – Sevilla». */

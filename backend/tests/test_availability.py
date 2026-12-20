@@ -30,6 +30,9 @@ END = dt.date(2027, 4, 30)
 def test_no_se_unen_fechas_disjuntas_ni_se_inventa_vigencia() -> None:
     old = Period(dt.date(2026, 6, 26), BEFORE, dt.date(2026, 11, 12))
     current = Period(AFTER, END, RETRIEVED)
+    empty = calendar_limits("euskotren-e1-gtfs", AFTER, END, {})
+    assert [(x.start, x.end, x.kind) for x in empty] == [(AFTER, END, "unavailable")]
+    assert reference_period([Period(AFTER, END, RETRIEVED, empty)]) is None
     assert reference_period([]) is None
     assert reference_period([old]) == old
     assert reference_period([old, current]) == Period(RETRIEVED, END, RETRIEVED)
@@ -76,9 +79,10 @@ def test_solo_se_acepta_la_caducidad_confirmada_contra_el_calendario(
         if ouigo and confirmation:
             feed["confirmed_expiry"] = confirmation
         feed["retrieved_on"] = (BEFORE if ouigo else RETRIEVED).isoformat()
-        summaries[(DATA_DIR / feed["file"]).resolve()] = FeedSummary(
-            BEFORE if ouigo else AFTER, BEFORE if ouigo else END, frozenset()
-        )
+        # Simulamos un servicio diario. Una tabla vacía sería un hueco real en la E1.
+        start, end = (BEFORE, BEFORE) if ouigo else (AFTER, END)
+        daily = {start + dt.timedelta(days=i): 1 for i in range((end - start).days + 1)}
+        summaries[(DATA_DIR / feed["file"]).resolve()] = FeedSummary(start, end, frozenset(), daily)
     data["feeds"] = list(feeds.values())
     path = tmp_path / "sources.json"
     path.write_text(json.dumps(data))

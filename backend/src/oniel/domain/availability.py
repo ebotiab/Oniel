@@ -15,19 +15,20 @@ _DAY = dt.timedelta(days=1)
 def calendar_limits(
     source: str, start: dt.date, end: dt.date, daily: Mapping[dt.date, int]
 ) -> tuple[CalendarLimit, ...]:
-    """Aviso de escasez solo para el fichero diario de ámbito nacional de Renfe.
+    """Lagunas de la E1 y escasez en el fichero diario de ámbito nacional de Renfe.
 
     No se puede deducir una suspensión ni generalizar a otros horarios como los de temporada.
     El máximo se mide sobre la misma edición antes de filtrar por el mapa.
     """
-    if source != "renfe-gtfs-av-ld-md" or not daily:
+    e1 = source == "euskotren-e1-gtfs"
+    if not e1 and (source != "renfe-gtfs-av-ld-md" or not daily):
         return ()
-    peak = max(daily.values())
+    peak = max(daily.values(), default=0)
     limits: list[CalendarLimit] = []
     for offset in range((end - start).days + 1):
         day = start + offset * _DAY
         count = daily.get(day, 0)
-        if count and (peak < 100 or 10 * count >= peak):
+        if count and (e1 or peak < 100 or 10 * count >= peak):
             continue
         kind: Literal["partial", "unavailable"] = "partial" if count else "unavailable"
         previous = limits[-1] if limits else None
@@ -278,6 +279,14 @@ def availability(
                 (location in _ENLACES and _sin_lanzaderas(current.id, current.retrieved_on, day))
                 or regionales
                 or _navidad_raiano(current, day)
+                # Hay oferta, pero el fichero omite paradas de Arroa que sí
+                # figuran en el cuadro de Euskotren. Los huecos de enero se
+                # resuelven antes con calendar_limits.
+                or (
+                    current.source_id == "euskotren-e1-gtfs"
+                    and current.sha256
+                    == "9dfa67e18261f0841daa152c05e4417c04a1fc70dbe07a21a18f5c0ce8564b02"
+                )
             ):
                 partial.append(current)
     return Availability(missing, partial)

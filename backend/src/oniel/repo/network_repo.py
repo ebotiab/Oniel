@@ -85,15 +85,25 @@ def coverage_notice(
         return f"Esta versión de Oniel carga {listed}. No hay horarios disponibles para esta fecha."
     if expired:
         absent += f" Horario no disponible para {_listed(expired)} en la fecha de referencia. Los recuentos son parciales."
-    official = [name for name in loaded if name not in unofficial] or loaded
-    published = "cada operador" if len(official) > 1 else official[0]
-    origin = (
-        f" Los horarios de {_listed(unofficial)} salen de una compilación no oficial, que no"
-        f" publica{'n esos operadores' if len(unofficial) > 1 else ' el operador'}; los demás son"
-        f" los publicados por {published}. No reflejan interrupciones ni"
-        if unofficial
-        else f" Los horarios son los publicados por {published} y no reflejan interrupciones ni"
-    )
+    official = [name for name in loaded if name not in unofficial]
+    published = official[0] if len(official) == 1 else "cada operador"
+    if not unofficial:
+        origin = f" Los horarios son los publicados por {published} y no reflejan interrupciones ni"
+    elif len(unofficial) == 1 and official:
+        origin = (
+            f" Los horarios de {unofficial[0]} salen de una compilación no oficial, que no"
+            f" publica el operador; los demás son los publicados por {published}."
+            " No reflejan interrupciones ni"
+        )
+    else:
+        # Cada compilación tiene un origen y una vigencia propios.
+        origin = "".join(
+            f" Los horarios de {name} salen de una compilación no oficial, que no publica el operador."
+            for name in unofficial
+        )
+        if official:
+            origin += f" Los demás son los publicados por {published}."
+        origin += " No reflejan interrupciones ni"
     return (
         f"Esta versión de Oniel carga {listed}, con los servicios de {_listed(loaded)} que"
         f" circulan por esta red.{absent}{origin}"

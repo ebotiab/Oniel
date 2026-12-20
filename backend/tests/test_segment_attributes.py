@@ -220,6 +220,7 @@ def test_validate_reports_coverage_and_unregistered_sources(tmp_path: Path) -> N
         other = {
             "enlace-cambiador-plasencia-de-jalon": 3,
             "enlace-espeluy": 1,
+            "bilbao-pasaia": 63,
             "enlace-pasillo-verde": 3,
             "enlace-tunel-sol": 2,
             "villalba-segovia": 14,
@@ -297,6 +298,7 @@ def test_validate_reports_coverage_and_unregistered_sources(tmp_path: Path) -> N
         wired = {
             "enlace-cambiador-plasencia-de-jalon": 3,
             "enlace-espeluy": 1,
+            "bilbao-pasaia": 63,
             "la-isla-san-nicolas": 7,
             "enlace-pasillo-verde": 3,
             "enlace-tunel-sol": 2,
@@ -417,6 +419,7 @@ def test_validate_reports_coverage_and_unregistered_sources(tmp_path: Path) -> N
             "portbou-iberico": 1,
             "portbou-estandar": 1,
             "lleida-la-pobla": 11,
+            "bilbao-pasaia": 59,
             "badajoz-elvas": 1,
             "enlace-blancales-yeles": 1,
             "enlace-perales-del-rio": 1,
@@ -1092,6 +1095,11 @@ def test_every_segment_of_every_loaded_line_has_its_signalling_with_source_and_d
                     source = "adif-av-caracteristicas-014"
                 if net.spec.line.id == "enlace-conxo":
                     source = "adif-dr-842"
+                if net.spec.line.id == "bilbao-pasaia":
+                    assert value.source_id == "ets-red"
+                    assert value.value == "sin_dato_publicado"
+                    assert value.checked_on == dt.date(2026, 12, 20)
+                    continue
                 if net.spec.line.id == "lleida-la-pobla":
                     assert value.source_id == (
                         "fgc-consigna-lleida"
