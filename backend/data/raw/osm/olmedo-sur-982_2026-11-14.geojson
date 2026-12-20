@@ -1,0 +1,25 @@
+{
+  "type": "Feature",
+  "id": "olmedo-sur-982",
+  "properties": {
+    "source": "© OpenStreetMap contributors, ODbL 1.0",
+    "relation": 4777980,
+    "ways": [
+      219692084
+    ],
+    "endpoint": 1126309280
+  },
+  "geometry": {
+    "type": "LineString",
+    "coordinates": [
+      [
+        -4.6802517,
+        41.2731761
+      ],
+      [
+        -4.6826482,
+        41.2746924
+      ]
+    ]
+  }
+}

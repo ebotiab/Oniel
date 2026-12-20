@@ -100,7 +100,7 @@ test('los Avant de refuerzo del 16 de diciembre pasan por Almagro sin llegar en 
     await expect(alternativa).not.toContainText('366,9 km')
     // Los rodeos pasan por Cuenca, Granada y el Pasillo Verde.
     await expect(alternativa).toContainText('689,5 km')
-    await expect(alternativa).toContainText('764,9 km')
+    await expect(alternativa).toContainText('764,8 km')
     await expect(alternativa.locator('p.texto:not(.suave)')).toHaveCount(11)
     await expect(alternativa).toContainText('924,1 km')
     await expect(alternativa).toContainText('873,9 km')
