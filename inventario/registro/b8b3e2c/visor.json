@@ -1,0 +1,139 @@
+{
+  "commit": "b8b3e2c5a7a3a8b680e582eb9b787c094a1c6452",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-20T18:06:39+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-20T17:07:03.178Z",
+    "fin": "2026-12-20T17:07:55.284Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 1255,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/enlace-espeluy",
+        "identificador": "esquema",
+        "t": 4257,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/espeluy-jaen",
+        "identificador": "esquema",
+        "t": 4481,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/enlace-espeluy:bif-espeluy-linares:bif-espeluy-jaen",
+        "identificador": "detalle-tramo",
+        "t": 3812,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/madrid-puerta-de-atocha/jaen",
+        "identificador": "recorrido",
+        "t": 2757,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/jaen/madrid-puerta-de-atocha",
+        "identificador": "recorrido",
+        "t": 5059,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/nodo/jaen",
+        "identificador": "detalle-nodo",
+        "t": 5304,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-21",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 16,
+      "tiles.openfreemap.org net::ERR_ABORTED": 6
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 71
+  },
+  "movil": {
+    "inicio": "2026-12-20T17:07:55.888Z",
+    "fin": "2026-12-20T17:08:33.629Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 600,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/enlace-espeluy",
+        "identificador": "esquema",
+        "t": 2572,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/espeluy-jaen",
+        "identificador": "esquema",
+        "t": 2968,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/enlace-espeluy:bif-espeluy-linares:bif-espeluy-jaen",
+        "identificador": "detalle-tramo",
+        "t": 3507,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/madrid-puerta-de-atocha/jaen",
+        "identificador": "recorrido",
+        "t": 3929,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/jaen/madrid-puerta-de-atocha",
+        "identificador": "recorrido",
+        "t": 4264,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/nodo/jaen",
+        "identificador": "detalle-nodo",
+        "t": 7171,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-21",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "tiles.openfreemap.org net::ERR_ABORTED": 4,
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 8
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 70
+  }
+}

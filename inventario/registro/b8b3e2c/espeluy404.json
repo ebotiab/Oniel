@@ -1,0 +1,6439 @@
+{
+  "commit": "b8b3e2c5a7a3a8b680e582eb9b787c094a1c6452",
+  "consultado": "2026-12-20T17:08:45.421Z",
+  "ids": {
+    "co1": "convencional-madrid-alcazar-cordoba:madrid-puerta-de-atocha:bif-planetario",
+    "co2": "convencional-madrid-alcazar-cordoba:bif-planetario:aranjuez",
+    "co3": "convencional-madrid-alcazar-cordoba:aranjuez:castillejo-anover",
+    "co4": "convencional-madrid-alcazar-cordoba:castillejo-anover:villasequilla",
+    "co5": "convencional-madrid-alcazar-cordoba:villasequilla:tembleque",
+    "co6": "convencional-madrid-alcazar-cordoba:tembleque:el-romeral",
+    "co7": "convencional-madrid-alcazar-cordoba:el-romeral:villacanas",
+    "co8": "convencional-madrid-alcazar-cordoba:villacanas:quero",
+    "co9": "convencional-madrid-alcazar-cordoba:quero:alcazar-de-san-juan",
+    "co10": "convencional-madrid-alcazar-cordoba:alcazar-de-san-juan:cinco-casas",
+    "co11": "convencional-madrid-alcazar-cordoba:cinco-casas:manzanares",
+    "co12": "convencional-madrid-alcazar-cordoba:manzanares:valdepenas",
+    "co13": "convencional-madrid-alcazar-cordoba:valdepenas:santa-cruz-de-mudela",
+    "co14": "convencional-madrid-alcazar-cordoba:santa-cruz-de-mudela:almuradiel-viso-del-marques",
+    "co15": "convencional-madrid-alcazar-cordoba:almuradiel-viso-del-marques:venta-de-cardenas",
+    "co16": "convencional-madrid-alcazar-cordoba:venta-de-cardenas:vilches",
+    "co17": "convencional-madrid-alcazar-cordoba:vilches:vadollano",
+    "co18": "convencional-madrid-alcazar-cordoba:vadollano:linares-baeza",
+    "co19": "convencional-madrid-alcazar-cordoba:linares-baeza:bif-espeluy-linares",
+    "co20": "convencional-madrid-alcazar-cordoba:bif-espeluy-linares:bif-espeluy-estacion",
+    "co21": "convencional-madrid-alcazar-cordoba:bif-espeluy-estacion:espeluy",
+    "co22": "convencional-madrid-alcazar-cordoba:espeluy:andujar",
+    "co23": "convencional-madrid-alcazar-cordoba:andujar:villa-del-rio",
+    "co24": "convencional-madrid-alcazar-cordoba:villa-del-rio:montoro",
+    "co25": "convencional-madrid-alcazar-cordoba:montoro:alcolea-de-cordoba",
+    "co26": "convencional-madrid-alcazar-cordoba:alcolea-de-cordoba:rabanales",
+    "co27": "convencional-madrid-alcazar-cordoba:rabanales:cordoba",
+    "es1": "enlace-espeluy:bif-espeluy-linares:bif-espeluy-jaen",
+    "ja1": "espeluy-jaen:bif-espeluy-estacion:bif-espeluy-jaen",
+    "ja2": "espeluy-jaen:bif-espeluy-jaen:mengibar-artichuela",
+    "ja3": "espeluy-jaen:mengibar-artichuela:jaen"
+  },
+  "dias": [
+    {
+      "fecha": "2026-12-19",
+      "tramo": "convencional-madrid-alcazar-cordoba:madrid-puerta-de-atocha:bif-planetario",
+      "pasos": 28
+    },
+    {
+      "fecha": "2026-12-19",
+      "tramo": "convencional-madrid-alcazar-cordoba:bif-planetario:aranjuez",
+      "pasos": 12
+    },
+    {
+      "fecha": "2026-12-19",
+      "tramo": "convencional-madrid-alcazar-cordoba:aranjuez:castillejo-anover",
+      "pasos": 12
+    },
+    {
+      "fecha": "2026-12-19",
+      "tramo": "convencional-madrid-alcazar-cordoba:castillejo-anover:villasequilla",
+      "pasos": 12
+    },
+    {
+      "fecha": "2026-12-19",
+      "tramo": "convencional-madrid-alcazar-cordoba:villasequilla:tembleque",
+      "pasos": 12
+    },
+    {
+      "fecha": "2026-12-19",
+      "tramo": "convencional-madrid-alcazar-cordoba:tembleque:el-romeral",
+      "pasos": 12
+    },
+    {
+      "fecha": "2026-12-19",
+      "tramo": "convencional-madrid-alcazar-cordoba:el-romeral:villacanas",
+      "pasos": 12
+    },
+    {
+      "fecha": "2026-12-19",
+      "tramo": "convencional-madrid-alcazar-cordoba:villacanas:quero",
+      "pasos": 12
+    },
+    {
+      "fecha": "2026-12-19",
+      "tramo": "convencional-madrid-alcazar-cordoba:quero:alcazar-de-san-juan",
+      "pasos": 12
+    },
+    {
+      "fecha": "2026-12-19",
+      "tramo": "convencional-madrid-alcazar-cordoba:alcazar-de-san-juan:cinco-casas",
+      "pasos": 17
+    },
+    {
+      "fecha": "2026-12-19",
+      "tramo": "convencional-madrid-alcazar-cordoba:cinco-casas:manzanares",
+      "pasos": 17
+    },
+    {
+      "fecha": "2026-12-19",
+      "tramo": "convencional-madrid-alcazar-cordoba:manzanares:valdepenas",
+      "pasos": 7
+    },
+    {
+      "fecha": "2026-12-19",
+      "tramo": "convencional-madrid-alcazar-cordoba:valdepenas:santa-cruz-de-mudela",
+      "pasos": 7
+    },
+    {
+      "fecha": "2026-12-19",
+      "tramo": "convencional-madrid-alcazar-cordoba:santa-cruz-de-mudela:almuradiel-viso-del-marques",
+      "pasos": 7
+    },
+    {
+      "fecha": "2026-12-19",
+      "tramo": "convencional-madrid-alcazar-cordoba:almuradiel-viso-del-marques:venta-de-cardenas",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-19",
+      "tramo": "convencional-madrid-alcazar-cordoba:venta-de-cardenas:vilches",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-19",
+      "tramo": "convencional-madrid-alcazar-cordoba:vilches:vadollano",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-19",
+      "tramo": "convencional-madrid-alcazar-cordoba:vadollano:linares-baeza",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-19",
+      "tramo": "convencional-madrid-alcazar-cordoba:linares-baeza:bif-espeluy-linares",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-19",
+      "tramo": "convencional-madrid-alcazar-cordoba:bif-espeluy-linares:bif-espeluy-estacion",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-19",
+      "tramo": "convencional-madrid-alcazar-cordoba:bif-espeluy-estacion:espeluy",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-19",
+      "tramo": "convencional-madrid-alcazar-cordoba:espeluy:andujar",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-19",
+      "tramo": "convencional-madrid-alcazar-cordoba:andujar:villa-del-rio",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-19",
+      "tramo": "convencional-madrid-alcazar-cordoba:villa-del-rio:montoro",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-19",
+      "tramo": "convencional-madrid-alcazar-cordoba:montoro:alcolea-de-cordoba",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-19",
+      "tramo": "convencional-madrid-alcazar-cordoba:alcolea-de-cordoba:rabanales",
+      "pasos": 15
+    },
+    {
+      "fecha": "2026-12-19",
+      "tramo": "convencional-madrid-alcazar-cordoba:rabanales:cordoba",
+      "pasos": 15
+    },
+    {
+      "fecha": "2026-12-20",
+      "tramo": "convencional-madrid-alcazar-cordoba:madrid-puerta-de-atocha:bif-planetario",
+      "pasos": 35
+    },
+    {
+      "fecha": "2026-12-20",
+      "tramo": "convencional-madrid-alcazar-cordoba:bif-planetario:aranjuez",
+      "pasos": 15
+    },
+    {
+      "fecha": "2026-12-20",
+      "tramo": "convencional-madrid-alcazar-cordoba:aranjuez:castillejo-anover",
+      "pasos": 15
+    },
+    {
+      "fecha": "2026-12-20",
+      "tramo": "convencional-madrid-alcazar-cordoba:castillejo-anover:villasequilla",
+      "pasos": 15
+    },
+    {
+      "fecha": "2026-12-20",
+      "tramo": "convencional-madrid-alcazar-cordoba:villasequilla:tembleque",
+      "pasos": 15
+    },
+    {
+      "fecha": "2026-12-20",
+      "tramo": "convencional-madrid-alcazar-cordoba:tembleque:el-romeral",
+      "pasos": 15
+    },
+    {
+      "fecha": "2026-12-20",
+      "tramo": "convencional-madrid-alcazar-cordoba:el-romeral:villacanas",
+      "pasos": 15
+    },
+    {
+      "fecha": "2026-12-20",
+      "tramo": "convencional-madrid-alcazar-cordoba:villacanas:quero",
+      "pasos": 15
+    },
+    {
+      "fecha": "2026-12-20",
+      "tramo": "convencional-madrid-alcazar-cordoba:quero:alcazar-de-san-juan",
+      "pasos": 15
+    },
+    {
+      "fecha": "2026-12-20",
+      "tramo": "convencional-madrid-alcazar-cordoba:alcazar-de-san-juan:cinco-casas",
+      "pasos": 19
+    },
+    {
+      "fecha": "2026-12-20",
+      "tramo": "convencional-madrid-alcazar-cordoba:cinco-casas:manzanares",
+      "pasos": 19
+    },
+    {
+      "fecha": "2026-12-20",
+      "tramo": "convencional-madrid-alcazar-cordoba:manzanares:valdepenas",
+      "pasos": 8
+    },
+    {
+      "fecha": "2026-12-20",
+      "tramo": "convencional-madrid-alcazar-cordoba:valdepenas:santa-cruz-de-mudela",
+      "pasos": 8
+    },
+    {
+      "fecha": "2026-12-20",
+      "tramo": "convencional-madrid-alcazar-cordoba:santa-cruz-de-mudela:almuradiel-viso-del-marques",
+      "pasos": 8
+    },
+    {
+      "fecha": "2026-12-20",
+      "tramo": "convencional-madrid-alcazar-cordoba:almuradiel-viso-del-marques:venta-de-cardenas",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-20",
+      "tramo": "convencional-madrid-alcazar-cordoba:venta-de-cardenas:vilches",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-20",
+      "tramo": "convencional-madrid-alcazar-cordoba:vilches:vadollano",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-20",
+      "tramo": "convencional-madrid-alcazar-cordoba:vadollano:linares-baeza",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-20",
+      "tramo": "convencional-madrid-alcazar-cordoba:linares-baeza:bif-espeluy-linares",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-20",
+      "tramo": "convencional-madrid-alcazar-cordoba:bif-espeluy-linares:bif-espeluy-estacion",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-20",
+      "tramo": "convencional-madrid-alcazar-cordoba:bif-espeluy-estacion:espeluy",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-20",
+      "tramo": "convencional-madrid-alcazar-cordoba:espeluy:andujar",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-20",
+      "tramo": "convencional-madrid-alcazar-cordoba:andujar:villa-del-rio",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-20",
+      "tramo": "convencional-madrid-alcazar-cordoba:villa-del-rio:montoro",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-20",
+      "tramo": "convencional-madrid-alcazar-cordoba:montoro:alcolea-de-cordoba",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-20",
+      "tramo": "convencional-madrid-alcazar-cordoba:alcolea-de-cordoba:rabanales",
+      "pasos": 15
+    },
+    {
+      "fecha": "2026-12-20",
+      "tramo": "convencional-madrid-alcazar-cordoba:rabanales:cordoba",
+      "pasos": 15
+    },
+    {
+      "fecha": "2026-12-21",
+      "tramo": "convencional-madrid-alcazar-cordoba:madrid-puerta-de-atocha:bif-planetario",
+      "pasos": 50
+    },
+    {
+      "fecha": "2026-12-21",
+      "tramo": "convencional-madrid-alcazar-cordoba:bif-planetario:aranjuez",
+      "pasos": 18
+    },
+    {
+      "fecha": "2026-12-21",
+      "tramo": "convencional-madrid-alcazar-cordoba:aranjuez:castillejo-anover",
+      "pasos": 18
+    },
+    {
+      "fecha": "2026-12-21",
+      "tramo": "convencional-madrid-alcazar-cordoba:castillejo-anover:villasequilla",
+      "pasos": 18
+    },
+    {
+      "fecha": "2026-12-21",
+      "tramo": "convencional-madrid-alcazar-cordoba:villasequilla:tembleque",
+      "pasos": 18
+    },
+    {
+      "fecha": "2026-12-21",
+      "tramo": "convencional-madrid-alcazar-cordoba:tembleque:el-romeral",
+      "pasos": 18
+    },
+    {
+      "fecha": "2026-12-21",
+      "tramo": "convencional-madrid-alcazar-cordoba:el-romeral:villacanas",
+      "pasos": 18
+    },
+    {
+      "fecha": "2026-12-21",
+      "tramo": "convencional-madrid-alcazar-cordoba:villacanas:quero",
+      "pasos": 18
+    },
+    {
+      "fecha": "2026-12-21",
+      "tramo": "convencional-madrid-alcazar-cordoba:quero:alcazar-de-san-juan",
+      "pasos": 18
+    },
+    {
+      "fecha": "2026-12-21",
+      "tramo": "convencional-madrid-alcazar-cordoba:alcazar-de-san-juan:cinco-casas",
+      "pasos": 21
+    },
+    {
+      "fecha": "2026-12-21",
+      "tramo": "convencional-madrid-alcazar-cordoba:cinco-casas:manzanares",
+      "pasos": 21
+    },
+    {
+      "fecha": "2026-12-21",
+      "tramo": "convencional-madrid-alcazar-cordoba:manzanares:valdepenas",
+      "pasos": 10
+    },
+    {
+      "fecha": "2026-12-21",
+      "tramo": "convencional-madrid-alcazar-cordoba:valdepenas:santa-cruz-de-mudela",
+      "pasos": 10
+    },
+    {
+      "fecha": "2026-12-21",
+      "tramo": "convencional-madrid-alcazar-cordoba:santa-cruz-de-mudela:almuradiel-viso-del-marques",
+      "pasos": 10
+    },
+    {
+      "fecha": "2026-12-21",
+      "tramo": "convencional-madrid-alcazar-cordoba:almuradiel-viso-del-marques:venta-de-cardenas",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-21",
+      "tramo": "convencional-madrid-alcazar-cordoba:venta-de-cardenas:vilches",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-21",
+      "tramo": "convencional-madrid-alcazar-cordoba:vilches:vadollano",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-21",
+      "tramo": "convencional-madrid-alcazar-cordoba:vadollano:linares-baeza",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-21",
+      "tramo": "convencional-madrid-alcazar-cordoba:linares-baeza:bif-espeluy-linares",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-21",
+      "tramo": "convencional-madrid-alcazar-cordoba:bif-espeluy-linares:bif-espeluy-estacion",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-21",
+      "tramo": "convencional-madrid-alcazar-cordoba:bif-espeluy-estacion:espeluy",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-21",
+      "tramo": "convencional-madrid-alcazar-cordoba:espeluy:andujar",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-21",
+      "tramo": "convencional-madrid-alcazar-cordoba:andujar:villa-del-rio",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-21",
+      "tramo": "convencional-madrid-alcazar-cordoba:villa-del-rio:montoro",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-21",
+      "tramo": "convencional-madrid-alcazar-cordoba:montoro:alcolea-de-cordoba",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-21",
+      "tramo": "convencional-madrid-alcazar-cordoba:alcolea-de-cordoba:rabanales",
+      "pasos": 25
+    },
+    {
+      "fecha": "2026-12-21",
+      "tramo": "convencional-madrid-alcazar-cordoba:rabanales:cordoba",
+      "pasos": 44
+    },
+    {
+      "fecha": "2026-12-22",
+      "tramo": "convencional-madrid-alcazar-cordoba:madrid-puerta-de-atocha:bif-planetario",
+      "pasos": 50
+    },
+    {
+      "fecha": "2026-12-22",
+      "tramo": "convencional-madrid-alcazar-cordoba:bif-planetario:aranjuez",
+      "pasos": 18
+    },
+    {
+      "fecha": "2026-12-22",
+      "tramo": "convencional-madrid-alcazar-cordoba:aranjuez:castillejo-anover",
+      "pasos": 18
+    },
+    {
+      "fecha": "2026-12-22",
+      "tramo": "convencional-madrid-alcazar-cordoba:castillejo-anover:villasequilla",
+      "pasos": 18
+    },
+    {
+      "fecha": "2026-12-22",
+      "tramo": "convencional-madrid-alcazar-cordoba:villasequilla:tembleque",
+      "pasos": 18
+    },
+    {
+      "fecha": "2026-12-22",
+      "tramo": "convencional-madrid-alcazar-cordoba:tembleque:el-romeral",
+      "pasos": 18
+    },
+    {
+      "fecha": "2026-12-22",
+      "tramo": "convencional-madrid-alcazar-cordoba:el-romeral:villacanas",
+      "pasos": 18
+    },
+    {
+      "fecha": "2026-12-22",
+      "tramo": "convencional-madrid-alcazar-cordoba:villacanas:quero",
+      "pasos": 18
+    },
+    {
+      "fecha": "2026-12-22",
+      "tramo": "convencional-madrid-alcazar-cordoba:quero:alcazar-de-san-juan",
+      "pasos": 18
+    },
+    {
+      "fecha": "2026-12-22",
+      "tramo": "convencional-madrid-alcazar-cordoba:alcazar-de-san-juan:cinco-casas",
+      "pasos": 20
+    },
+    {
+      "fecha": "2026-12-22",
+      "tramo": "convencional-madrid-alcazar-cordoba:cinco-casas:manzanares",
+      "pasos": 20
+    },
+    {
+      "fecha": "2026-12-22",
+      "tramo": "convencional-madrid-alcazar-cordoba:manzanares:valdepenas",
+      "pasos": 10
+    },
+    {
+      "fecha": "2026-12-22",
+      "tramo": "convencional-madrid-alcazar-cordoba:valdepenas:santa-cruz-de-mudela",
+      "pasos": 10
+    },
+    {
+      "fecha": "2026-12-22",
+      "tramo": "convencional-madrid-alcazar-cordoba:santa-cruz-de-mudela:almuradiel-viso-del-marques",
+      "pasos": 10
+    },
+    {
+      "fecha": "2026-12-22",
+      "tramo": "convencional-madrid-alcazar-cordoba:almuradiel-viso-del-marques:venta-de-cardenas",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-22",
+      "tramo": "convencional-madrid-alcazar-cordoba:venta-de-cardenas:vilches",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-22",
+      "tramo": "convencional-madrid-alcazar-cordoba:vilches:vadollano",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-22",
+      "tramo": "convencional-madrid-alcazar-cordoba:vadollano:linares-baeza",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-22",
+      "tramo": "convencional-madrid-alcazar-cordoba:linares-baeza:bif-espeluy-linares",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-22",
+      "tramo": "convencional-madrid-alcazar-cordoba:bif-espeluy-linares:bif-espeluy-estacion",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-22",
+      "tramo": "convencional-madrid-alcazar-cordoba:bif-espeluy-estacion:espeluy",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-22",
+      "tramo": "convencional-madrid-alcazar-cordoba:espeluy:andujar",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-22",
+      "tramo": "convencional-madrid-alcazar-cordoba:andujar:villa-del-rio",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-22",
+      "tramo": "convencional-madrid-alcazar-cordoba:villa-del-rio:montoro",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-22",
+      "tramo": "convencional-madrid-alcazar-cordoba:montoro:alcolea-de-cordoba",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-22",
+      "tramo": "convencional-madrid-alcazar-cordoba:alcolea-de-cordoba:rabanales",
+      "pasos": 25
+    },
+    {
+      "fecha": "2026-12-22",
+      "tramo": "convencional-madrid-alcazar-cordoba:rabanales:cordoba",
+      "pasos": 25
+    },
+    {
+      "fecha": "2026-12-23",
+      "tramo": "convencional-madrid-alcazar-cordoba:madrid-puerta-de-atocha:bif-planetario",
+      "pasos": 50
+    },
+    {
+      "fecha": "2026-12-23",
+      "tramo": "convencional-madrid-alcazar-cordoba:bif-planetario:aranjuez",
+      "pasos": 18
+    },
+    {
+      "fecha": "2026-12-23",
+      "tramo": "convencional-madrid-alcazar-cordoba:aranjuez:castillejo-anover",
+      "pasos": 18
+    },
+    {
+      "fecha": "2026-12-23",
+      "tramo": "convencional-madrid-alcazar-cordoba:castillejo-anover:villasequilla",
+      "pasos": 18
+    },
+    {
+      "fecha": "2026-12-23",
+      "tramo": "convencional-madrid-alcazar-cordoba:villasequilla:tembleque",
+      "pasos": 18
+    },
+    {
+      "fecha": "2026-12-23",
+      "tramo": "convencional-madrid-alcazar-cordoba:tembleque:el-romeral",
+      "pasos": 18
+    },
+    {
+      "fecha": "2026-12-23",
+      "tramo": "convencional-madrid-alcazar-cordoba:el-romeral:villacanas",
+      "pasos": 18
+    },
+    {
+      "fecha": "2026-12-23",
+      "tramo": "convencional-madrid-alcazar-cordoba:villacanas:quero",
+      "pasos": 18
+    },
+    {
+      "fecha": "2026-12-23",
+      "tramo": "convencional-madrid-alcazar-cordoba:quero:alcazar-de-san-juan",
+      "pasos": 18
+    },
+    {
+      "fecha": "2026-12-23",
+      "tramo": "convencional-madrid-alcazar-cordoba:alcazar-de-san-juan:cinco-casas",
+      "pasos": 20
+    },
+    {
+      "fecha": "2026-12-23",
+      "tramo": "convencional-madrid-alcazar-cordoba:cinco-casas:manzanares",
+      "pasos": 20
+    },
+    {
+      "fecha": "2026-12-23",
+      "tramo": "convencional-madrid-alcazar-cordoba:manzanares:valdepenas",
+      "pasos": 10
+    },
+    {
+      "fecha": "2026-12-23",
+      "tramo": "convencional-madrid-alcazar-cordoba:valdepenas:santa-cruz-de-mudela",
+      "pasos": 10
+    },
+    {
+      "fecha": "2026-12-23",
+      "tramo": "convencional-madrid-alcazar-cordoba:santa-cruz-de-mudela:almuradiel-viso-del-marques",
+      "pasos": 10
+    },
+    {
+      "fecha": "2026-12-23",
+      "tramo": "convencional-madrid-alcazar-cordoba:almuradiel-viso-del-marques:venta-de-cardenas",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-23",
+      "tramo": "convencional-madrid-alcazar-cordoba:venta-de-cardenas:vilches",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-23",
+      "tramo": "convencional-madrid-alcazar-cordoba:vilches:vadollano",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-23",
+      "tramo": "convencional-madrid-alcazar-cordoba:vadollano:linares-baeza",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-23",
+      "tramo": "convencional-madrid-alcazar-cordoba:linares-baeza:bif-espeluy-linares",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-23",
+      "tramo": "convencional-madrid-alcazar-cordoba:bif-espeluy-linares:bif-espeluy-estacion",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-23",
+      "tramo": "convencional-madrid-alcazar-cordoba:bif-espeluy-estacion:espeluy",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-23",
+      "tramo": "convencional-madrid-alcazar-cordoba:espeluy:andujar",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-23",
+      "tramo": "convencional-madrid-alcazar-cordoba:andujar:villa-del-rio",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-23",
+      "tramo": "convencional-madrid-alcazar-cordoba:villa-del-rio:montoro",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-23",
+      "tramo": "convencional-madrid-alcazar-cordoba:montoro:alcolea-de-cordoba",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-23",
+      "tramo": "convencional-madrid-alcazar-cordoba:alcolea-de-cordoba:rabanales",
+      "pasos": 25
+    },
+    {
+      "fecha": "2026-12-23",
+      "tramo": "convencional-madrid-alcazar-cordoba:rabanales:cordoba",
+      "pasos": 25
+    },
+    {
+      "fecha": "2026-12-24",
+      "tramo": "convencional-madrid-alcazar-cordoba:madrid-puerta-de-atocha:bif-planetario",
+      "pasos": 43
+    },
+    {
+      "fecha": "2026-12-24",
+      "tramo": "convencional-madrid-alcazar-cordoba:bif-planetario:aranjuez",
+      "pasos": 16
+    },
+    {
+      "fecha": "2026-12-24",
+      "tramo": "convencional-madrid-alcazar-cordoba:aranjuez:castillejo-anover",
+      "pasos": 16
+    },
+    {
+      "fecha": "2026-12-24",
+      "tramo": "convencional-madrid-alcazar-cordoba:castillejo-anover:villasequilla",
+      "pasos": 16
+    },
+    {
+      "fecha": "2026-12-24",
+      "tramo": "convencional-madrid-alcazar-cordoba:villasequilla:tembleque",
+      "pasos": 16
+    },
+    {
+      "fecha": "2026-12-24",
+      "tramo": "convencional-madrid-alcazar-cordoba:tembleque:el-romeral",
+      "pasos": 16
+    },
+    {
+      "fecha": "2026-12-24",
+      "tramo": "convencional-madrid-alcazar-cordoba:el-romeral:villacanas",
+      "pasos": 16
+    },
+    {
+      "fecha": "2026-12-24",
+      "tramo": "convencional-madrid-alcazar-cordoba:villacanas:quero",
+      "pasos": 16
+    },
+    {
+      "fecha": "2026-12-24",
+      "tramo": "convencional-madrid-alcazar-cordoba:quero:alcazar-de-san-juan",
+      "pasos": 16
+    },
+    {
+      "fecha": "2026-12-24",
+      "tramo": "convencional-madrid-alcazar-cordoba:alcazar-de-san-juan:cinco-casas",
+      "pasos": 16
+    },
+    {
+      "fecha": "2026-12-24",
+      "tramo": "convencional-madrid-alcazar-cordoba:cinco-casas:manzanares",
+      "pasos": 16
+    },
+    {
+      "fecha": "2026-12-24",
+      "tramo": "convencional-madrid-alcazar-cordoba:manzanares:valdepenas",
+      "pasos": 8
+    },
+    {
+      "fecha": "2026-12-24",
+      "tramo": "convencional-madrid-alcazar-cordoba:valdepenas:santa-cruz-de-mudela",
+      "pasos": 8
+    },
+    {
+      "fecha": "2026-12-24",
+      "tramo": "convencional-madrid-alcazar-cordoba:santa-cruz-de-mudela:almuradiel-viso-del-marques",
+      "pasos": 8
+    },
+    {
+      "fecha": "2026-12-24",
+      "tramo": "convencional-madrid-alcazar-cordoba:almuradiel-viso-del-marques:venta-de-cardenas",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-24",
+      "tramo": "convencional-madrid-alcazar-cordoba:venta-de-cardenas:vilches",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-24",
+      "tramo": "convencional-madrid-alcazar-cordoba:vilches:vadollano",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-24",
+      "tramo": "convencional-madrid-alcazar-cordoba:vadollano:linares-baeza",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-24",
+      "tramo": "convencional-madrid-alcazar-cordoba:linares-baeza:bif-espeluy-linares",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-24",
+      "tramo": "convencional-madrid-alcazar-cordoba:bif-espeluy-linares:bif-espeluy-estacion",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-24",
+      "tramo": "convencional-madrid-alcazar-cordoba:bif-espeluy-estacion:espeluy",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-24",
+      "tramo": "convencional-madrid-alcazar-cordoba:espeluy:andujar",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-24",
+      "tramo": "convencional-madrid-alcazar-cordoba:andujar:villa-del-rio",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-24",
+      "tramo": "convencional-madrid-alcazar-cordoba:villa-del-rio:montoro",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-24",
+      "tramo": "convencional-madrid-alcazar-cordoba:montoro:alcolea-de-cordoba",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-24",
+      "tramo": "convencional-madrid-alcazar-cordoba:alcolea-de-cordoba:rabanales",
+      "pasos": 23
+    },
+    {
+      "fecha": "2026-12-24",
+      "tramo": "convencional-madrid-alcazar-cordoba:rabanales:cordoba",
+      "pasos": 23
+    },
+    {
+      "fecha": "2026-12-25",
+      "tramo": "convencional-madrid-alcazar-cordoba:madrid-puerta-de-atocha:bif-planetario",
+      "pasos": 27
+    },
+    {
+      "fecha": "2026-12-25",
+      "tramo": "convencional-madrid-alcazar-cordoba:bif-planetario:aranjuez",
+      "pasos": 13
+    },
+    {
+      "fecha": "2026-12-25",
+      "tramo": "convencional-madrid-alcazar-cordoba:aranjuez:castillejo-anover",
+      "pasos": 13
+    },
+    {
+      "fecha": "2026-12-25",
+      "tramo": "convencional-madrid-alcazar-cordoba:castillejo-anover:villasequilla",
+      "pasos": 13
+    },
+    {
+      "fecha": "2026-12-25",
+      "tramo": "convencional-madrid-alcazar-cordoba:villasequilla:tembleque",
+      "pasos": 13
+    },
+    {
+      "fecha": "2026-12-25",
+      "tramo": "convencional-madrid-alcazar-cordoba:tembleque:el-romeral",
+      "pasos": 13
+    },
+    {
+      "fecha": "2026-12-25",
+      "tramo": "convencional-madrid-alcazar-cordoba:el-romeral:villacanas",
+      "pasos": 13
+    },
+    {
+      "fecha": "2026-12-25",
+      "tramo": "convencional-madrid-alcazar-cordoba:villacanas:quero",
+      "pasos": 13
+    },
+    {
+      "fecha": "2026-12-25",
+      "tramo": "convencional-madrid-alcazar-cordoba:quero:alcazar-de-san-juan",
+      "pasos": 13
+    },
+    {
+      "fecha": "2026-12-25",
+      "tramo": "convencional-madrid-alcazar-cordoba:alcazar-de-san-juan:cinco-casas",
+      "pasos": 16
+    },
+    {
+      "fecha": "2026-12-25",
+      "tramo": "convencional-madrid-alcazar-cordoba:cinco-casas:manzanares",
+      "pasos": 16
+    },
+    {
+      "fecha": "2026-12-25",
+      "tramo": "convencional-madrid-alcazar-cordoba:manzanares:valdepenas",
+      "pasos": 8
+    },
+    {
+      "fecha": "2026-12-25",
+      "tramo": "convencional-madrid-alcazar-cordoba:valdepenas:santa-cruz-de-mudela",
+      "pasos": 8
+    },
+    {
+      "fecha": "2026-12-25",
+      "tramo": "convencional-madrid-alcazar-cordoba:santa-cruz-de-mudela:almuradiel-viso-del-marques",
+      "pasos": 8
+    },
+    {
+      "fecha": "2026-12-25",
+      "tramo": "convencional-madrid-alcazar-cordoba:almuradiel-viso-del-marques:venta-de-cardenas",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-25",
+      "tramo": "convencional-madrid-alcazar-cordoba:venta-de-cardenas:vilches",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-25",
+      "tramo": "convencional-madrid-alcazar-cordoba:vilches:vadollano",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-25",
+      "tramo": "convencional-madrid-alcazar-cordoba:vadollano:linares-baeza",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-25",
+      "tramo": "convencional-madrid-alcazar-cordoba:linares-baeza:bif-espeluy-linares",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-25",
+      "tramo": "convencional-madrid-alcazar-cordoba:bif-espeluy-linares:bif-espeluy-estacion",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-25",
+      "tramo": "convencional-madrid-alcazar-cordoba:bif-espeluy-estacion:espeluy",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-25",
+      "tramo": "convencional-madrid-alcazar-cordoba:espeluy:andujar",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-25",
+      "tramo": "convencional-madrid-alcazar-cordoba:andujar:villa-del-rio",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-25",
+      "tramo": "convencional-madrid-alcazar-cordoba:villa-del-rio:montoro",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-25",
+      "tramo": "convencional-madrid-alcazar-cordoba:montoro:alcolea-de-cordoba",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-25",
+      "tramo": "convencional-madrid-alcazar-cordoba:alcolea-de-cordoba:rabanales",
+      "pasos": 15
+    },
+    {
+      "fecha": "2026-12-25",
+      "tramo": "convencional-madrid-alcazar-cordoba:rabanales:cordoba",
+      "pasos": 15
+    },
+    {
+      "fecha": "2026-12-26",
+      "tramo": "convencional-madrid-alcazar-cordoba:madrid-puerta-de-atocha:bif-planetario",
+      "pasos": 26
+    },
+    {
+      "fecha": "2026-12-26",
+      "tramo": "convencional-madrid-alcazar-cordoba:bif-planetario:aranjuez",
+      "pasos": 12
+    },
+    {
+      "fecha": "2026-12-26",
+      "tramo": "convencional-madrid-alcazar-cordoba:aranjuez:castillejo-anover",
+      "pasos": 12
+    },
+    {
+      "fecha": "2026-12-26",
+      "tramo": "convencional-madrid-alcazar-cordoba:castillejo-anover:villasequilla",
+      "pasos": 12
+    },
+    {
+      "fecha": "2026-12-26",
+      "tramo": "convencional-madrid-alcazar-cordoba:villasequilla:tembleque",
+      "pasos": 12
+    },
+    {
+      "fecha": "2026-12-26",
+      "tramo": "convencional-madrid-alcazar-cordoba:tembleque:el-romeral",
+      "pasos": 12
+    },
+    {
+      "fecha": "2026-12-26",
+      "tramo": "convencional-madrid-alcazar-cordoba:el-romeral:villacanas",
+      "pasos": 12
+    },
+    {
+      "fecha": "2026-12-26",
+      "tramo": "convencional-madrid-alcazar-cordoba:villacanas:quero",
+      "pasos": 12
+    },
+    {
+      "fecha": "2026-12-26",
+      "tramo": "convencional-madrid-alcazar-cordoba:quero:alcazar-de-san-juan",
+      "pasos": 12
+    },
+    {
+      "fecha": "2026-12-26",
+      "tramo": "convencional-madrid-alcazar-cordoba:alcazar-de-san-juan:cinco-casas",
+      "pasos": 17
+    },
+    {
+      "fecha": "2026-12-26",
+      "tramo": "convencional-madrid-alcazar-cordoba:cinco-casas:manzanares",
+      "pasos": 17
+    },
+    {
+      "fecha": "2026-12-26",
+      "tramo": "convencional-madrid-alcazar-cordoba:manzanares:valdepenas",
+      "pasos": 7
+    },
+    {
+      "fecha": "2026-12-26",
+      "tramo": "convencional-madrid-alcazar-cordoba:valdepenas:santa-cruz-de-mudela",
+      "pasos": 7
+    },
+    {
+      "fecha": "2026-12-26",
+      "tramo": "convencional-madrid-alcazar-cordoba:santa-cruz-de-mudela:almuradiel-viso-del-marques",
+      "pasos": 7
+    },
+    {
+      "fecha": "2026-12-26",
+      "tramo": "convencional-madrid-alcazar-cordoba:almuradiel-viso-del-marques:venta-de-cardenas",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-26",
+      "tramo": "convencional-madrid-alcazar-cordoba:venta-de-cardenas:vilches",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-26",
+      "tramo": "convencional-madrid-alcazar-cordoba:vilches:vadollano",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-26",
+      "tramo": "convencional-madrid-alcazar-cordoba:vadollano:linares-baeza",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-26",
+      "tramo": "convencional-madrid-alcazar-cordoba:linares-baeza:bif-espeluy-linares",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-26",
+      "tramo": "convencional-madrid-alcazar-cordoba:bif-espeluy-linares:bif-espeluy-estacion",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-26",
+      "tramo": "convencional-madrid-alcazar-cordoba:bif-espeluy-estacion:espeluy",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-26",
+      "tramo": "convencional-madrid-alcazar-cordoba:espeluy:andujar",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-26",
+      "tramo": "convencional-madrid-alcazar-cordoba:andujar:villa-del-rio",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-26",
+      "tramo": "convencional-madrid-alcazar-cordoba:villa-del-rio:montoro",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-26",
+      "tramo": "convencional-madrid-alcazar-cordoba:montoro:alcolea-de-cordoba",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-26",
+      "tramo": "convencional-madrid-alcazar-cordoba:alcolea-de-cordoba:rabanales",
+      "pasos": 15
+    },
+    {
+      "fecha": "2026-12-26",
+      "tramo": "convencional-madrid-alcazar-cordoba:rabanales:cordoba",
+      "pasos": 15
+    },
+    {
+      "fecha": "2026-12-27",
+      "tramo": "convencional-madrid-alcazar-cordoba:madrid-puerta-de-atocha:bif-planetario",
+      "pasos": 35
+    },
+    {
+      "fecha": "2026-12-27",
+      "tramo": "convencional-madrid-alcazar-cordoba:bif-planetario:aranjuez",
+      "pasos": 15
+    },
+    {
+      "fecha": "2026-12-27",
+      "tramo": "convencional-madrid-alcazar-cordoba:aranjuez:castillejo-anover",
+      "pasos": 15
+    },
+    {
+      "fecha": "2026-12-27",
+      "tramo": "convencional-madrid-alcazar-cordoba:castillejo-anover:villasequilla",
+      "pasos": 15
+    },
+    {
+      "fecha": "2026-12-27",
+      "tramo": "convencional-madrid-alcazar-cordoba:villasequilla:tembleque",
+      "pasos": 15
+    },
+    {
+      "fecha": "2026-12-27",
+      "tramo": "convencional-madrid-alcazar-cordoba:tembleque:el-romeral",
+      "pasos": 15
+    },
+    {
+      "fecha": "2026-12-27",
+      "tramo": "convencional-madrid-alcazar-cordoba:el-romeral:villacanas",
+      "pasos": 15
+    },
+    {
+      "fecha": "2026-12-27",
+      "tramo": "convencional-madrid-alcazar-cordoba:villacanas:quero",
+      "pasos": 15
+    },
+    {
+      "fecha": "2026-12-27",
+      "tramo": "convencional-madrid-alcazar-cordoba:quero:alcazar-de-san-juan",
+      "pasos": 15
+    },
+    {
+      "fecha": "2026-12-27",
+      "tramo": "convencional-madrid-alcazar-cordoba:alcazar-de-san-juan:cinco-casas",
+      "pasos": 19
+    },
+    {
+      "fecha": "2026-12-27",
+      "tramo": "convencional-madrid-alcazar-cordoba:cinco-casas:manzanares",
+      "pasos": 19
+    },
+    {
+      "fecha": "2026-12-27",
+      "tramo": "convencional-madrid-alcazar-cordoba:manzanares:valdepenas",
+      "pasos": 8
+    },
+    {
+      "fecha": "2026-12-27",
+      "tramo": "convencional-madrid-alcazar-cordoba:valdepenas:santa-cruz-de-mudela",
+      "pasos": 8
+    },
+    {
+      "fecha": "2026-12-27",
+      "tramo": "convencional-madrid-alcazar-cordoba:santa-cruz-de-mudela:almuradiel-viso-del-marques",
+      "pasos": 8
+    },
+    {
+      "fecha": "2026-12-27",
+      "tramo": "convencional-madrid-alcazar-cordoba:almuradiel-viso-del-marques:venta-de-cardenas",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-27",
+      "tramo": "convencional-madrid-alcazar-cordoba:venta-de-cardenas:vilches",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-27",
+      "tramo": "convencional-madrid-alcazar-cordoba:vilches:vadollano",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-27",
+      "tramo": "convencional-madrid-alcazar-cordoba:vadollano:linares-baeza",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-27",
+      "tramo": "convencional-madrid-alcazar-cordoba:linares-baeza:bif-espeluy-linares",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-27",
+      "tramo": "convencional-madrid-alcazar-cordoba:bif-espeluy-linares:bif-espeluy-estacion",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-27",
+      "tramo": "convencional-madrid-alcazar-cordoba:bif-espeluy-estacion:espeluy",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-27",
+      "tramo": "convencional-madrid-alcazar-cordoba:espeluy:andujar",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-27",
+      "tramo": "convencional-madrid-alcazar-cordoba:andujar:villa-del-rio",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-27",
+      "tramo": "convencional-madrid-alcazar-cordoba:villa-del-rio:montoro",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-27",
+      "tramo": "convencional-madrid-alcazar-cordoba:montoro:alcolea-de-cordoba",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-27",
+      "tramo": "convencional-madrid-alcazar-cordoba:alcolea-de-cordoba:rabanales",
+      "pasos": 15
+    },
+    {
+      "fecha": "2026-12-27",
+      "tramo": "convencional-madrid-alcazar-cordoba:rabanales:cordoba",
+      "pasos": 15
+    },
+    {
+      "fecha": "2026-12-28",
+      "tramo": "convencional-madrid-alcazar-cordoba:madrid-puerta-de-atocha:bif-planetario",
+      "pasos": 50
+    },
+    {
+      "fecha": "2026-12-28",
+      "tramo": "convencional-madrid-alcazar-cordoba:bif-planetario:aranjuez",
+      "pasos": 18
+    },
+    {
+      "fecha": "2026-12-28",
+      "tramo": "convencional-madrid-alcazar-cordoba:aranjuez:castillejo-anover",
+      "pasos": 18
+    },
+    {
+      "fecha": "2026-12-28",
+      "tramo": "convencional-madrid-alcazar-cordoba:castillejo-anover:villasequilla",
+      "pasos": 18
+    },
+    {
+      "fecha": "2026-12-28",
+      "tramo": "convencional-madrid-alcazar-cordoba:villasequilla:tembleque",
+      "pasos": 18
+    },
+    {
+      "fecha": "2026-12-28",
+      "tramo": "convencional-madrid-alcazar-cordoba:tembleque:el-romeral",
+      "pasos": 18
+    },
+    {
+      "fecha": "2026-12-28",
+      "tramo": "convencional-madrid-alcazar-cordoba:el-romeral:villacanas",
+      "pasos": 18
+    },
+    {
+      "fecha": "2026-12-28",
+      "tramo": "convencional-madrid-alcazar-cordoba:villacanas:quero",
+      "pasos": 18
+    },
+    {
+      "fecha": "2026-12-28",
+      "tramo": "convencional-madrid-alcazar-cordoba:quero:alcazar-de-san-juan",
+      "pasos": 18
+    },
+    {
+      "fecha": "2026-12-28",
+      "tramo": "convencional-madrid-alcazar-cordoba:alcazar-de-san-juan:cinco-casas",
+      "pasos": 21
+    },
+    {
+      "fecha": "2026-12-28",
+      "tramo": "convencional-madrid-alcazar-cordoba:cinco-casas:manzanares",
+      "pasos": 21
+    },
+    {
+      "fecha": "2026-12-28",
+      "tramo": "convencional-madrid-alcazar-cordoba:manzanares:valdepenas",
+      "pasos": 10
+    },
+    {
+      "fecha": "2026-12-28",
+      "tramo": "convencional-madrid-alcazar-cordoba:valdepenas:santa-cruz-de-mudela",
+      "pasos": 10
+    },
+    {
+      "fecha": "2026-12-28",
+      "tramo": "convencional-madrid-alcazar-cordoba:santa-cruz-de-mudela:almuradiel-viso-del-marques",
+      "pasos": 10
+    },
+    {
+      "fecha": "2026-12-28",
+      "tramo": "convencional-madrid-alcazar-cordoba:almuradiel-viso-del-marques:venta-de-cardenas",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-28",
+      "tramo": "convencional-madrid-alcazar-cordoba:venta-de-cardenas:vilches",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-28",
+      "tramo": "convencional-madrid-alcazar-cordoba:vilches:vadollano",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-28",
+      "tramo": "convencional-madrid-alcazar-cordoba:vadollano:linares-baeza",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-28",
+      "tramo": "convencional-madrid-alcazar-cordoba:linares-baeza:bif-espeluy-linares",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-28",
+      "tramo": "convencional-madrid-alcazar-cordoba:bif-espeluy-linares:bif-espeluy-estacion",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-28",
+      "tramo": "convencional-madrid-alcazar-cordoba:bif-espeluy-estacion:espeluy",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-28",
+      "tramo": "convencional-madrid-alcazar-cordoba:espeluy:andujar",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-28",
+      "tramo": "convencional-madrid-alcazar-cordoba:andujar:villa-del-rio",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-28",
+      "tramo": "convencional-madrid-alcazar-cordoba:villa-del-rio:montoro",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-28",
+      "tramo": "convencional-madrid-alcazar-cordoba:montoro:alcolea-de-cordoba",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-28",
+      "tramo": "convencional-madrid-alcazar-cordoba:alcolea-de-cordoba:rabanales",
+      "pasos": 25
+    },
+    {
+      "fecha": "2026-12-28",
+      "tramo": "convencional-madrid-alcazar-cordoba:rabanales:cordoba",
+      "pasos": 25
+    },
+    {
+      "fecha": "2026-12-29",
+      "tramo": "convencional-madrid-alcazar-cordoba:madrid-puerta-de-atocha:bif-planetario",
+      "pasos": 50
+    },
+    {
+      "fecha": "2026-12-29",
+      "tramo": "convencional-madrid-alcazar-cordoba:bif-planetario:aranjuez",
+      "pasos": 18
+    },
+    {
+      "fecha": "2026-12-29",
+      "tramo": "convencional-madrid-alcazar-cordoba:aranjuez:castillejo-anover",
+      "pasos": 18
+    },
+    {
+      "fecha": "2026-12-29",
+      "tramo": "convencional-madrid-alcazar-cordoba:castillejo-anover:villasequilla",
+      "pasos": 18
+    },
+    {
+      "fecha": "2026-12-29",
+      "tramo": "convencional-madrid-alcazar-cordoba:villasequilla:tembleque",
+      "pasos": 18
+    },
+    {
+      "fecha": "2026-12-29",
+      "tramo": "convencional-madrid-alcazar-cordoba:tembleque:el-romeral",
+      "pasos": 18
+    },
+    {
+      "fecha": "2026-12-29",
+      "tramo": "convencional-madrid-alcazar-cordoba:el-romeral:villacanas",
+      "pasos": 18
+    },
+    {
+      "fecha": "2026-12-29",
+      "tramo": "convencional-madrid-alcazar-cordoba:villacanas:quero",
+      "pasos": 18
+    },
+    {
+      "fecha": "2026-12-29",
+      "tramo": "convencional-madrid-alcazar-cordoba:quero:alcazar-de-san-juan",
+      "pasos": 18
+    },
+    {
+      "fecha": "2026-12-29",
+      "tramo": "convencional-madrid-alcazar-cordoba:alcazar-de-san-juan:cinco-casas",
+      "pasos": 20
+    },
+    {
+      "fecha": "2026-12-29",
+      "tramo": "convencional-madrid-alcazar-cordoba:cinco-casas:manzanares",
+      "pasos": 20
+    },
+    {
+      "fecha": "2026-12-29",
+      "tramo": "convencional-madrid-alcazar-cordoba:manzanares:valdepenas",
+      "pasos": 10
+    },
+    {
+      "fecha": "2026-12-29",
+      "tramo": "convencional-madrid-alcazar-cordoba:valdepenas:santa-cruz-de-mudela",
+      "pasos": 10
+    },
+    {
+      "fecha": "2026-12-29",
+      "tramo": "convencional-madrid-alcazar-cordoba:santa-cruz-de-mudela:almuradiel-viso-del-marques",
+      "pasos": 10
+    },
+    {
+      "fecha": "2026-12-29",
+      "tramo": "convencional-madrid-alcazar-cordoba:almuradiel-viso-del-marques:venta-de-cardenas",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-29",
+      "tramo": "convencional-madrid-alcazar-cordoba:venta-de-cardenas:vilches",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-29",
+      "tramo": "convencional-madrid-alcazar-cordoba:vilches:vadollano",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-29",
+      "tramo": "convencional-madrid-alcazar-cordoba:vadollano:linares-baeza",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-29",
+      "tramo": "convencional-madrid-alcazar-cordoba:linares-baeza:bif-espeluy-linares",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-29",
+      "tramo": "convencional-madrid-alcazar-cordoba:bif-espeluy-linares:bif-espeluy-estacion",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-29",
+      "tramo": "convencional-madrid-alcazar-cordoba:bif-espeluy-estacion:espeluy",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-29",
+      "tramo": "convencional-madrid-alcazar-cordoba:espeluy:andujar",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-29",
+      "tramo": "convencional-madrid-alcazar-cordoba:andujar:villa-del-rio",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-29",
+      "tramo": "convencional-madrid-alcazar-cordoba:villa-del-rio:montoro",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-29",
+      "tramo": "convencional-madrid-alcazar-cordoba:montoro:alcolea-de-cordoba",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-29",
+      "tramo": "convencional-madrid-alcazar-cordoba:alcolea-de-cordoba:rabanales",
+      "pasos": 25
+    },
+    {
+      "fecha": "2026-12-29",
+      "tramo": "convencional-madrid-alcazar-cordoba:rabanales:cordoba",
+      "pasos": 25
+    },
+    {
+      "fecha": "2026-12-30",
+      "tramo": "convencional-madrid-alcazar-cordoba:madrid-puerta-de-atocha:bif-planetario",
+      "pasos": 50
+    },
+    {
+      "fecha": "2026-12-30",
+      "tramo": "convencional-madrid-alcazar-cordoba:bif-planetario:aranjuez",
+      "pasos": 18
+    },
+    {
+      "fecha": "2026-12-30",
+      "tramo": "convencional-madrid-alcazar-cordoba:aranjuez:castillejo-anover",
+      "pasos": 18
+    },
+    {
+      "fecha": "2026-12-30",
+      "tramo": "convencional-madrid-alcazar-cordoba:castillejo-anover:villasequilla",
+      "pasos": 18
+    },
+    {
+      "fecha": "2026-12-30",
+      "tramo": "convencional-madrid-alcazar-cordoba:villasequilla:tembleque",
+      "pasos": 18
+    },
+    {
+      "fecha": "2026-12-30",
+      "tramo": "convencional-madrid-alcazar-cordoba:tembleque:el-romeral",
+      "pasos": 18
+    },
+    {
+      "fecha": "2026-12-30",
+      "tramo": "convencional-madrid-alcazar-cordoba:el-romeral:villacanas",
+      "pasos": 18
+    },
+    {
+      "fecha": "2026-12-30",
+      "tramo": "convencional-madrid-alcazar-cordoba:villacanas:quero",
+      "pasos": 18
+    },
+    {
+      "fecha": "2026-12-30",
+      "tramo": "convencional-madrid-alcazar-cordoba:quero:alcazar-de-san-juan",
+      "pasos": 18
+    },
+    {
+      "fecha": "2026-12-30",
+      "tramo": "convencional-madrid-alcazar-cordoba:alcazar-de-san-juan:cinco-casas",
+      "pasos": 20
+    },
+    {
+      "fecha": "2026-12-30",
+      "tramo": "convencional-madrid-alcazar-cordoba:cinco-casas:manzanares",
+      "pasos": 20
+    },
+    {
+      "fecha": "2026-12-30",
+      "tramo": "convencional-madrid-alcazar-cordoba:manzanares:valdepenas",
+      "pasos": 10
+    },
+    {
+      "fecha": "2026-12-30",
+      "tramo": "convencional-madrid-alcazar-cordoba:valdepenas:santa-cruz-de-mudela",
+      "pasos": 10
+    },
+    {
+      "fecha": "2026-12-30",
+      "tramo": "convencional-madrid-alcazar-cordoba:santa-cruz-de-mudela:almuradiel-viso-del-marques",
+      "pasos": 10
+    },
+    {
+      "fecha": "2026-12-30",
+      "tramo": "convencional-madrid-alcazar-cordoba:almuradiel-viso-del-marques:venta-de-cardenas",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-30",
+      "tramo": "convencional-madrid-alcazar-cordoba:venta-de-cardenas:vilches",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-30",
+      "tramo": "convencional-madrid-alcazar-cordoba:vilches:vadollano",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-30",
+      "tramo": "convencional-madrid-alcazar-cordoba:vadollano:linares-baeza",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-30",
+      "tramo": "convencional-madrid-alcazar-cordoba:linares-baeza:bif-espeluy-linares",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-30",
+      "tramo": "convencional-madrid-alcazar-cordoba:bif-espeluy-linares:bif-espeluy-estacion",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-30",
+      "tramo": "convencional-madrid-alcazar-cordoba:bif-espeluy-estacion:espeluy",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-30",
+      "tramo": "convencional-madrid-alcazar-cordoba:espeluy:andujar",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-30",
+      "tramo": "convencional-madrid-alcazar-cordoba:andujar:villa-del-rio",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-30",
+      "tramo": "convencional-madrid-alcazar-cordoba:villa-del-rio:montoro",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-30",
+      "tramo": "convencional-madrid-alcazar-cordoba:montoro:alcolea-de-cordoba",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-30",
+      "tramo": "convencional-madrid-alcazar-cordoba:alcolea-de-cordoba:rabanales",
+      "pasos": 25
+    },
+    {
+      "fecha": "2026-12-30",
+      "tramo": "convencional-madrid-alcazar-cordoba:rabanales:cordoba",
+      "pasos": 25
+    },
+    {
+      "fecha": "2026-12-31",
+      "tramo": "convencional-madrid-alcazar-cordoba:madrid-puerta-de-atocha:bif-planetario",
+      "pasos": 43
+    },
+    {
+      "fecha": "2026-12-31",
+      "tramo": "convencional-madrid-alcazar-cordoba:bif-planetario:aranjuez",
+      "pasos": 16
+    },
+    {
+      "fecha": "2026-12-31",
+      "tramo": "convencional-madrid-alcazar-cordoba:aranjuez:castillejo-anover",
+      "pasos": 16
+    },
+    {
+      "fecha": "2026-12-31",
+      "tramo": "convencional-madrid-alcazar-cordoba:castillejo-anover:villasequilla",
+      "pasos": 16
+    },
+    {
+      "fecha": "2026-12-31",
+      "tramo": "convencional-madrid-alcazar-cordoba:villasequilla:tembleque",
+      "pasos": 16
+    },
+    {
+      "fecha": "2026-12-31",
+      "tramo": "convencional-madrid-alcazar-cordoba:tembleque:el-romeral",
+      "pasos": 16
+    },
+    {
+      "fecha": "2026-12-31",
+      "tramo": "convencional-madrid-alcazar-cordoba:el-romeral:villacanas",
+      "pasos": 16
+    },
+    {
+      "fecha": "2026-12-31",
+      "tramo": "convencional-madrid-alcazar-cordoba:villacanas:quero",
+      "pasos": 16
+    },
+    {
+      "fecha": "2026-12-31",
+      "tramo": "convencional-madrid-alcazar-cordoba:quero:alcazar-de-san-juan",
+      "pasos": 16
+    },
+    {
+      "fecha": "2026-12-31",
+      "tramo": "convencional-madrid-alcazar-cordoba:alcazar-de-san-juan:cinco-casas",
+      "pasos": 16
+    },
+    {
+      "fecha": "2026-12-31",
+      "tramo": "convencional-madrid-alcazar-cordoba:cinco-casas:manzanares",
+      "pasos": 16
+    },
+    {
+      "fecha": "2026-12-31",
+      "tramo": "convencional-madrid-alcazar-cordoba:manzanares:valdepenas",
+      "pasos": 8
+    },
+    {
+      "fecha": "2026-12-31",
+      "tramo": "convencional-madrid-alcazar-cordoba:valdepenas:santa-cruz-de-mudela",
+      "pasos": 8
+    },
+    {
+      "fecha": "2026-12-31",
+      "tramo": "convencional-madrid-alcazar-cordoba:santa-cruz-de-mudela:almuradiel-viso-del-marques",
+      "pasos": 8
+    },
+    {
+      "fecha": "2026-12-31",
+      "tramo": "convencional-madrid-alcazar-cordoba:almuradiel-viso-del-marques:venta-de-cardenas",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-31",
+      "tramo": "convencional-madrid-alcazar-cordoba:venta-de-cardenas:vilches",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-31",
+      "tramo": "convencional-madrid-alcazar-cordoba:vilches:vadollano",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-31",
+      "tramo": "convencional-madrid-alcazar-cordoba:vadollano:linares-baeza",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-31",
+      "tramo": "convencional-madrid-alcazar-cordoba:linares-baeza:bif-espeluy-linares",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-31",
+      "tramo": "convencional-madrid-alcazar-cordoba:bif-espeluy-linares:bif-espeluy-estacion",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-31",
+      "tramo": "convencional-madrid-alcazar-cordoba:bif-espeluy-estacion:espeluy",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-31",
+      "tramo": "convencional-madrid-alcazar-cordoba:espeluy:andujar",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-31",
+      "tramo": "convencional-madrid-alcazar-cordoba:andujar:villa-del-rio",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-31",
+      "tramo": "convencional-madrid-alcazar-cordoba:villa-del-rio:montoro",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-31",
+      "tramo": "convencional-madrid-alcazar-cordoba:montoro:alcolea-de-cordoba",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-31",
+      "tramo": "convencional-madrid-alcazar-cordoba:alcolea-de-cordoba:rabanales",
+      "pasos": 23
+    },
+    {
+      "fecha": "2026-12-31",
+      "tramo": "convencional-madrid-alcazar-cordoba:rabanales:cordoba",
+      "pasos": 23
+    },
+    {
+      "fecha": "2027-01-01",
+      "tramo": "convencional-madrid-alcazar-cordoba:madrid-puerta-de-atocha:bif-planetario",
+      "pasos": 27
+    },
+    {
+      "fecha": "2027-01-01",
+      "tramo": "convencional-madrid-alcazar-cordoba:bif-planetario:aranjuez",
+      "pasos": 13
+    },
+    {
+      "fecha": "2027-01-01",
+      "tramo": "convencional-madrid-alcazar-cordoba:aranjuez:castillejo-anover",
+      "pasos": 13
+    },
+    {
+      "fecha": "2027-01-01",
+      "tramo": "convencional-madrid-alcazar-cordoba:castillejo-anover:villasequilla",
+      "pasos": 13
+    },
+    {
+      "fecha": "2027-01-01",
+      "tramo": "convencional-madrid-alcazar-cordoba:villasequilla:tembleque",
+      "pasos": 13
+    },
+    {
+      "fecha": "2027-01-01",
+      "tramo": "convencional-madrid-alcazar-cordoba:tembleque:el-romeral",
+      "pasos": 13
+    },
+    {
+      "fecha": "2027-01-01",
+      "tramo": "convencional-madrid-alcazar-cordoba:el-romeral:villacanas",
+      "pasos": 13
+    },
+    {
+      "fecha": "2027-01-01",
+      "tramo": "convencional-madrid-alcazar-cordoba:villacanas:quero",
+      "pasos": 13
+    },
+    {
+      "fecha": "2027-01-01",
+      "tramo": "convencional-madrid-alcazar-cordoba:quero:alcazar-de-san-juan",
+      "pasos": 13
+    },
+    {
+      "fecha": "2027-01-01",
+      "tramo": "convencional-madrid-alcazar-cordoba:alcazar-de-san-juan:cinco-casas",
+      "pasos": 16
+    },
+    {
+      "fecha": "2027-01-01",
+      "tramo": "convencional-madrid-alcazar-cordoba:cinco-casas:manzanares",
+      "pasos": 16
+    },
+    {
+      "fecha": "2027-01-01",
+      "tramo": "convencional-madrid-alcazar-cordoba:manzanares:valdepenas",
+      "pasos": 8
+    },
+    {
+      "fecha": "2027-01-01",
+      "tramo": "convencional-madrid-alcazar-cordoba:valdepenas:santa-cruz-de-mudela",
+      "pasos": 8
+    },
+    {
+      "fecha": "2027-01-01",
+      "tramo": "convencional-madrid-alcazar-cordoba:santa-cruz-de-mudela:almuradiel-viso-del-marques",
+      "pasos": 8
+    },
+    {
+      "fecha": "2027-01-01",
+      "tramo": "convencional-madrid-alcazar-cordoba:almuradiel-viso-del-marques:venta-de-cardenas",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-01",
+      "tramo": "convencional-madrid-alcazar-cordoba:venta-de-cardenas:vilches",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-01",
+      "tramo": "convencional-madrid-alcazar-cordoba:vilches:vadollano",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-01",
+      "tramo": "convencional-madrid-alcazar-cordoba:vadollano:linares-baeza",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-01",
+      "tramo": "convencional-madrid-alcazar-cordoba:linares-baeza:bif-espeluy-linares",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-01",
+      "tramo": "convencional-madrid-alcazar-cordoba:bif-espeluy-linares:bif-espeluy-estacion",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-01",
+      "tramo": "convencional-madrid-alcazar-cordoba:bif-espeluy-estacion:espeluy",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-01",
+      "tramo": "convencional-madrid-alcazar-cordoba:espeluy:andujar",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-01",
+      "tramo": "convencional-madrid-alcazar-cordoba:andujar:villa-del-rio",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-01",
+      "tramo": "convencional-madrid-alcazar-cordoba:villa-del-rio:montoro",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-01",
+      "tramo": "convencional-madrid-alcazar-cordoba:montoro:alcolea-de-cordoba",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-01",
+      "tramo": "convencional-madrid-alcazar-cordoba:alcolea-de-cordoba:rabanales",
+      "pasos": 15
+    },
+    {
+      "fecha": "2027-01-01",
+      "tramo": "convencional-madrid-alcazar-cordoba:rabanales:cordoba",
+      "pasos": 15
+    },
+    {
+      "fecha": "2027-01-02",
+      "tramo": "convencional-madrid-alcazar-cordoba:madrid-puerta-de-atocha:bif-planetario",
+      "pasos": 28
+    },
+    {
+      "fecha": "2027-01-02",
+      "tramo": "convencional-madrid-alcazar-cordoba:bif-planetario:aranjuez",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-02",
+      "tramo": "convencional-madrid-alcazar-cordoba:aranjuez:castillejo-anover",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-02",
+      "tramo": "convencional-madrid-alcazar-cordoba:castillejo-anover:villasequilla",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-02",
+      "tramo": "convencional-madrid-alcazar-cordoba:villasequilla:tembleque",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-02",
+      "tramo": "convencional-madrid-alcazar-cordoba:tembleque:el-romeral",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-02",
+      "tramo": "convencional-madrid-alcazar-cordoba:el-romeral:villacanas",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-02",
+      "tramo": "convencional-madrid-alcazar-cordoba:villacanas:quero",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-02",
+      "tramo": "convencional-madrid-alcazar-cordoba:quero:alcazar-de-san-juan",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-02",
+      "tramo": "convencional-madrid-alcazar-cordoba:alcazar-de-san-juan:cinco-casas",
+      "pasos": 17
+    },
+    {
+      "fecha": "2027-01-02",
+      "tramo": "convencional-madrid-alcazar-cordoba:cinco-casas:manzanares",
+      "pasos": 17
+    },
+    {
+      "fecha": "2027-01-02",
+      "tramo": "convencional-madrid-alcazar-cordoba:manzanares:valdepenas",
+      "pasos": 7
+    },
+    {
+      "fecha": "2027-01-02",
+      "tramo": "convencional-madrid-alcazar-cordoba:valdepenas:santa-cruz-de-mudela",
+      "pasos": 7
+    },
+    {
+      "fecha": "2027-01-02",
+      "tramo": "convencional-madrid-alcazar-cordoba:santa-cruz-de-mudela:almuradiel-viso-del-marques",
+      "pasos": 7
+    },
+    {
+      "fecha": "2027-01-02",
+      "tramo": "convencional-madrid-alcazar-cordoba:almuradiel-viso-del-marques:venta-de-cardenas",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-02",
+      "tramo": "convencional-madrid-alcazar-cordoba:venta-de-cardenas:vilches",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-02",
+      "tramo": "convencional-madrid-alcazar-cordoba:vilches:vadollano",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-02",
+      "tramo": "convencional-madrid-alcazar-cordoba:vadollano:linares-baeza",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-02",
+      "tramo": "convencional-madrid-alcazar-cordoba:linares-baeza:bif-espeluy-linares",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-02",
+      "tramo": "convencional-madrid-alcazar-cordoba:bif-espeluy-linares:bif-espeluy-estacion",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-02",
+      "tramo": "convencional-madrid-alcazar-cordoba:bif-espeluy-estacion:espeluy",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-02",
+      "tramo": "convencional-madrid-alcazar-cordoba:espeluy:andujar",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-02",
+      "tramo": "convencional-madrid-alcazar-cordoba:andujar:villa-del-rio",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-02",
+      "tramo": "convencional-madrid-alcazar-cordoba:villa-del-rio:montoro",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-02",
+      "tramo": "convencional-madrid-alcazar-cordoba:montoro:alcolea-de-cordoba",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-02",
+      "tramo": "convencional-madrid-alcazar-cordoba:alcolea-de-cordoba:rabanales",
+      "pasos": 15
+    },
+    {
+      "fecha": "2027-01-02",
+      "tramo": "convencional-madrid-alcazar-cordoba:rabanales:cordoba",
+      "pasos": 15
+    },
+    {
+      "fecha": "2027-01-03",
+      "tramo": "convencional-madrid-alcazar-cordoba:madrid-puerta-de-atocha:bif-planetario",
+      "pasos": 35
+    },
+    {
+      "fecha": "2027-01-03",
+      "tramo": "convencional-madrid-alcazar-cordoba:bif-planetario:aranjuez",
+      "pasos": 15
+    },
+    {
+      "fecha": "2027-01-03",
+      "tramo": "convencional-madrid-alcazar-cordoba:aranjuez:castillejo-anover",
+      "pasos": 15
+    },
+    {
+      "fecha": "2027-01-03",
+      "tramo": "convencional-madrid-alcazar-cordoba:castillejo-anover:villasequilla",
+      "pasos": 15
+    },
+    {
+      "fecha": "2027-01-03",
+      "tramo": "convencional-madrid-alcazar-cordoba:villasequilla:tembleque",
+      "pasos": 15
+    },
+    {
+      "fecha": "2027-01-03",
+      "tramo": "convencional-madrid-alcazar-cordoba:tembleque:el-romeral",
+      "pasos": 15
+    },
+    {
+      "fecha": "2027-01-03",
+      "tramo": "convencional-madrid-alcazar-cordoba:el-romeral:villacanas",
+      "pasos": 15
+    },
+    {
+      "fecha": "2027-01-03",
+      "tramo": "convencional-madrid-alcazar-cordoba:villacanas:quero",
+      "pasos": 15
+    },
+    {
+      "fecha": "2027-01-03",
+      "tramo": "convencional-madrid-alcazar-cordoba:quero:alcazar-de-san-juan",
+      "pasos": 15
+    },
+    {
+      "fecha": "2027-01-03",
+      "tramo": "convencional-madrid-alcazar-cordoba:alcazar-de-san-juan:cinco-casas",
+      "pasos": 19
+    },
+    {
+      "fecha": "2027-01-03",
+      "tramo": "convencional-madrid-alcazar-cordoba:cinco-casas:manzanares",
+      "pasos": 19
+    },
+    {
+      "fecha": "2027-01-03",
+      "tramo": "convencional-madrid-alcazar-cordoba:manzanares:valdepenas",
+      "pasos": 8
+    },
+    {
+      "fecha": "2027-01-03",
+      "tramo": "convencional-madrid-alcazar-cordoba:valdepenas:santa-cruz-de-mudela",
+      "pasos": 8
+    },
+    {
+      "fecha": "2027-01-03",
+      "tramo": "convencional-madrid-alcazar-cordoba:santa-cruz-de-mudela:almuradiel-viso-del-marques",
+      "pasos": 8
+    },
+    {
+      "fecha": "2027-01-03",
+      "tramo": "convencional-madrid-alcazar-cordoba:almuradiel-viso-del-marques:venta-de-cardenas",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-03",
+      "tramo": "convencional-madrid-alcazar-cordoba:venta-de-cardenas:vilches",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-03",
+      "tramo": "convencional-madrid-alcazar-cordoba:vilches:vadollano",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-03",
+      "tramo": "convencional-madrid-alcazar-cordoba:vadollano:linares-baeza",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-03",
+      "tramo": "convencional-madrid-alcazar-cordoba:linares-baeza:bif-espeluy-linares",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-03",
+      "tramo": "convencional-madrid-alcazar-cordoba:bif-espeluy-linares:bif-espeluy-estacion",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-03",
+      "tramo": "convencional-madrid-alcazar-cordoba:bif-espeluy-estacion:espeluy",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-03",
+      "tramo": "convencional-madrid-alcazar-cordoba:espeluy:andujar",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-03",
+      "tramo": "convencional-madrid-alcazar-cordoba:andujar:villa-del-rio",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-03",
+      "tramo": "convencional-madrid-alcazar-cordoba:villa-del-rio:montoro",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-03",
+      "tramo": "convencional-madrid-alcazar-cordoba:montoro:alcolea-de-cordoba",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-03",
+      "tramo": "convencional-madrid-alcazar-cordoba:alcolea-de-cordoba:rabanales",
+      "pasos": 15
+    },
+    {
+      "fecha": "2027-01-03",
+      "tramo": "convencional-madrid-alcazar-cordoba:rabanales:cordoba",
+      "pasos": 15
+    },
+    {
+      "fecha": "2027-01-04",
+      "tramo": "convencional-madrid-alcazar-cordoba:madrid-puerta-de-atocha:bif-planetario",
+      "pasos": 50
+    },
+    {
+      "fecha": "2027-01-04",
+      "tramo": "convencional-madrid-alcazar-cordoba:bif-planetario:aranjuez",
+      "pasos": 18
+    },
+    {
+      "fecha": "2027-01-04",
+      "tramo": "convencional-madrid-alcazar-cordoba:aranjuez:castillejo-anover",
+      "pasos": 18
+    },
+    {
+      "fecha": "2027-01-04",
+      "tramo": "convencional-madrid-alcazar-cordoba:castillejo-anover:villasequilla",
+      "pasos": 18
+    },
+    {
+      "fecha": "2027-01-04",
+      "tramo": "convencional-madrid-alcazar-cordoba:villasequilla:tembleque",
+      "pasos": 18
+    },
+    {
+      "fecha": "2027-01-04",
+      "tramo": "convencional-madrid-alcazar-cordoba:tembleque:el-romeral",
+      "pasos": 18
+    },
+    {
+      "fecha": "2027-01-04",
+      "tramo": "convencional-madrid-alcazar-cordoba:el-romeral:villacanas",
+      "pasos": 18
+    },
+    {
+      "fecha": "2027-01-04",
+      "tramo": "convencional-madrid-alcazar-cordoba:villacanas:quero",
+      "pasos": 18
+    },
+    {
+      "fecha": "2027-01-04",
+      "tramo": "convencional-madrid-alcazar-cordoba:quero:alcazar-de-san-juan",
+      "pasos": 18
+    },
+    {
+      "fecha": "2027-01-04",
+      "tramo": "convencional-madrid-alcazar-cordoba:alcazar-de-san-juan:cinco-casas",
+      "pasos": 21
+    },
+    {
+      "fecha": "2027-01-04",
+      "tramo": "convencional-madrid-alcazar-cordoba:cinco-casas:manzanares",
+      "pasos": 21
+    },
+    {
+      "fecha": "2027-01-04",
+      "tramo": "convencional-madrid-alcazar-cordoba:manzanares:valdepenas",
+      "pasos": 10
+    },
+    {
+      "fecha": "2027-01-04",
+      "tramo": "convencional-madrid-alcazar-cordoba:valdepenas:santa-cruz-de-mudela",
+      "pasos": 10
+    },
+    {
+      "fecha": "2027-01-04",
+      "tramo": "convencional-madrid-alcazar-cordoba:santa-cruz-de-mudela:almuradiel-viso-del-marques",
+      "pasos": 10
+    },
+    {
+      "fecha": "2027-01-04",
+      "tramo": "convencional-madrid-alcazar-cordoba:almuradiel-viso-del-marques:venta-de-cardenas",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-04",
+      "tramo": "convencional-madrid-alcazar-cordoba:venta-de-cardenas:vilches",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-04",
+      "tramo": "convencional-madrid-alcazar-cordoba:vilches:vadollano",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-04",
+      "tramo": "convencional-madrid-alcazar-cordoba:vadollano:linares-baeza",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-04",
+      "tramo": "convencional-madrid-alcazar-cordoba:linares-baeza:bif-espeluy-linares",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-04",
+      "tramo": "convencional-madrid-alcazar-cordoba:bif-espeluy-linares:bif-espeluy-estacion",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-04",
+      "tramo": "convencional-madrid-alcazar-cordoba:bif-espeluy-estacion:espeluy",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-04",
+      "tramo": "convencional-madrid-alcazar-cordoba:espeluy:andujar",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-04",
+      "tramo": "convencional-madrid-alcazar-cordoba:andujar:villa-del-rio",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-04",
+      "tramo": "convencional-madrid-alcazar-cordoba:villa-del-rio:montoro",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-04",
+      "tramo": "convencional-madrid-alcazar-cordoba:montoro:alcolea-de-cordoba",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-04",
+      "tramo": "convencional-madrid-alcazar-cordoba:alcolea-de-cordoba:rabanales",
+      "pasos": 25
+    },
+    {
+      "fecha": "2027-01-04",
+      "tramo": "convencional-madrid-alcazar-cordoba:rabanales:cordoba",
+      "pasos": 26
+    },
+    {
+      "fecha": "2027-01-05",
+      "tramo": "convencional-madrid-alcazar-cordoba:madrid-puerta-de-atocha:bif-planetario",
+      "pasos": 50
+    },
+    {
+      "fecha": "2027-01-05",
+      "tramo": "convencional-madrid-alcazar-cordoba:bif-planetario:aranjuez",
+      "pasos": 18
+    },
+    {
+      "fecha": "2027-01-05",
+      "tramo": "convencional-madrid-alcazar-cordoba:aranjuez:castillejo-anover",
+      "pasos": 18
+    },
+    {
+      "fecha": "2027-01-05",
+      "tramo": "convencional-madrid-alcazar-cordoba:castillejo-anover:villasequilla",
+      "pasos": 18
+    },
+    {
+      "fecha": "2027-01-05",
+      "tramo": "convencional-madrid-alcazar-cordoba:villasequilla:tembleque",
+      "pasos": 18
+    },
+    {
+      "fecha": "2027-01-05",
+      "tramo": "convencional-madrid-alcazar-cordoba:tembleque:el-romeral",
+      "pasos": 18
+    },
+    {
+      "fecha": "2027-01-05",
+      "tramo": "convencional-madrid-alcazar-cordoba:el-romeral:villacanas",
+      "pasos": 18
+    },
+    {
+      "fecha": "2027-01-05",
+      "tramo": "convencional-madrid-alcazar-cordoba:villacanas:quero",
+      "pasos": 18
+    },
+    {
+      "fecha": "2027-01-05",
+      "tramo": "convencional-madrid-alcazar-cordoba:quero:alcazar-de-san-juan",
+      "pasos": 18
+    },
+    {
+      "fecha": "2027-01-05",
+      "tramo": "convencional-madrid-alcazar-cordoba:alcazar-de-san-juan:cinco-casas",
+      "pasos": 20
+    },
+    {
+      "fecha": "2027-01-05",
+      "tramo": "convencional-madrid-alcazar-cordoba:cinco-casas:manzanares",
+      "pasos": 20
+    },
+    {
+      "fecha": "2027-01-05",
+      "tramo": "convencional-madrid-alcazar-cordoba:manzanares:valdepenas",
+      "pasos": 10
+    },
+    {
+      "fecha": "2027-01-05",
+      "tramo": "convencional-madrid-alcazar-cordoba:valdepenas:santa-cruz-de-mudela",
+      "pasos": 10
+    },
+    {
+      "fecha": "2027-01-05",
+      "tramo": "convencional-madrid-alcazar-cordoba:santa-cruz-de-mudela:almuradiel-viso-del-marques",
+      "pasos": 10
+    },
+    {
+      "fecha": "2027-01-05",
+      "tramo": "convencional-madrid-alcazar-cordoba:almuradiel-viso-del-marques:venta-de-cardenas",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-05",
+      "tramo": "convencional-madrid-alcazar-cordoba:venta-de-cardenas:vilches",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-05",
+      "tramo": "convencional-madrid-alcazar-cordoba:vilches:vadollano",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-05",
+      "tramo": "convencional-madrid-alcazar-cordoba:vadollano:linares-baeza",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-05",
+      "tramo": "convencional-madrid-alcazar-cordoba:linares-baeza:bif-espeluy-linares",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-05",
+      "tramo": "convencional-madrid-alcazar-cordoba:bif-espeluy-linares:bif-espeluy-estacion",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-05",
+      "tramo": "convencional-madrid-alcazar-cordoba:bif-espeluy-estacion:espeluy",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-05",
+      "tramo": "convencional-madrid-alcazar-cordoba:espeluy:andujar",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-05",
+      "tramo": "convencional-madrid-alcazar-cordoba:andujar:villa-del-rio",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-05",
+      "tramo": "convencional-madrid-alcazar-cordoba:villa-del-rio:montoro",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-05",
+      "tramo": "convencional-madrid-alcazar-cordoba:montoro:alcolea-de-cordoba",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-05",
+      "tramo": "convencional-madrid-alcazar-cordoba:alcolea-de-cordoba:rabanales",
+      "pasos": 25
+    },
+    {
+      "fecha": "2027-01-05",
+      "tramo": "convencional-madrid-alcazar-cordoba:rabanales:cordoba",
+      "pasos": 26
+    },
+    {
+      "fecha": "2027-01-06",
+      "tramo": "convencional-madrid-alcazar-cordoba:madrid-puerta-de-atocha:bif-planetario",
+      "pasos": 34
+    },
+    {
+      "fecha": "2027-01-06",
+      "tramo": "convencional-madrid-alcazar-cordoba:bif-planetario:aranjuez",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-06",
+      "tramo": "convencional-madrid-alcazar-cordoba:aranjuez:castillejo-anover",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-06",
+      "tramo": "convencional-madrid-alcazar-cordoba:castillejo-anover:villasequilla",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-06",
+      "tramo": "convencional-madrid-alcazar-cordoba:villasequilla:tembleque",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-06",
+      "tramo": "convencional-madrid-alcazar-cordoba:tembleque:el-romeral",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-06",
+      "tramo": "convencional-madrid-alcazar-cordoba:el-romeral:villacanas",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-06",
+      "tramo": "convencional-madrid-alcazar-cordoba:villacanas:quero",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-06",
+      "tramo": "convencional-madrid-alcazar-cordoba:quero:alcazar-de-san-juan",
+      "pasos": 14
+    },
+    {
+      "fecha": "2027-01-06",
+      "tramo": "convencional-madrid-alcazar-cordoba:alcazar-de-san-juan:cinco-casas",
+      "pasos": 18
+    },
+    {
+      "fecha": "2027-01-06",
+      "tramo": "convencional-madrid-alcazar-cordoba:cinco-casas:manzanares",
+      "pasos": 18
+    },
+    {
+      "fecha": "2027-01-06",
+      "tramo": "convencional-madrid-alcazar-cordoba:manzanares:valdepenas",
+      "pasos": 8
+    },
+    {
+      "fecha": "2027-01-06",
+      "tramo": "convencional-madrid-alcazar-cordoba:valdepenas:santa-cruz-de-mudela",
+      "pasos": 8
+    },
+    {
+      "fecha": "2027-01-06",
+      "tramo": "convencional-madrid-alcazar-cordoba:santa-cruz-de-mudela:almuradiel-viso-del-marques",
+      "pasos": 8
+    },
+    {
+      "fecha": "2027-01-06",
+      "tramo": "convencional-madrid-alcazar-cordoba:almuradiel-viso-del-marques:venta-de-cardenas",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-06",
+      "tramo": "convencional-madrid-alcazar-cordoba:venta-de-cardenas:vilches",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-06",
+      "tramo": "convencional-madrid-alcazar-cordoba:vilches:vadollano",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-06",
+      "tramo": "convencional-madrid-alcazar-cordoba:vadollano:linares-baeza",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-06",
+      "tramo": "convencional-madrid-alcazar-cordoba:linares-baeza:bif-espeluy-linares",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-06",
+      "tramo": "convencional-madrid-alcazar-cordoba:bif-espeluy-linares:bif-espeluy-estacion",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-06",
+      "tramo": "convencional-madrid-alcazar-cordoba:bif-espeluy-estacion:espeluy",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-06",
+      "tramo": "convencional-madrid-alcazar-cordoba:espeluy:andujar",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-06",
+      "tramo": "convencional-madrid-alcazar-cordoba:andujar:villa-del-rio",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-06",
+      "tramo": "convencional-madrid-alcazar-cordoba:villa-del-rio:montoro",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-06",
+      "tramo": "convencional-madrid-alcazar-cordoba:montoro:alcolea-de-cordoba",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-06",
+      "tramo": "convencional-madrid-alcazar-cordoba:alcolea-de-cordoba:rabanales",
+      "pasos": 15
+    },
+    {
+      "fecha": "2027-01-06",
+      "tramo": "convencional-madrid-alcazar-cordoba:rabanales:cordoba",
+      "pasos": 15
+    },
+    {
+      "fecha": "2027-01-07",
+      "tramo": "convencional-madrid-alcazar-cordoba:madrid-puerta-de-atocha:bif-planetario",
+      "pasos": 50
+    },
+    {
+      "fecha": "2027-01-07",
+      "tramo": "convencional-madrid-alcazar-cordoba:bif-planetario:aranjuez",
+      "pasos": 18
+    },
+    {
+      "fecha": "2027-01-07",
+      "tramo": "convencional-madrid-alcazar-cordoba:aranjuez:castillejo-anover",
+      "pasos": 18
+    },
+    {
+      "fecha": "2027-01-07",
+      "tramo": "convencional-madrid-alcazar-cordoba:castillejo-anover:villasequilla",
+      "pasos": 18
+    },
+    {
+      "fecha": "2027-01-07",
+      "tramo": "convencional-madrid-alcazar-cordoba:villasequilla:tembleque",
+      "pasos": 18
+    },
+    {
+      "fecha": "2027-01-07",
+      "tramo": "convencional-madrid-alcazar-cordoba:tembleque:el-romeral",
+      "pasos": 18
+    },
+    {
+      "fecha": "2027-01-07",
+      "tramo": "convencional-madrid-alcazar-cordoba:el-romeral:villacanas",
+      "pasos": 18
+    },
+    {
+      "fecha": "2027-01-07",
+      "tramo": "convencional-madrid-alcazar-cordoba:villacanas:quero",
+      "pasos": 18
+    },
+    {
+      "fecha": "2027-01-07",
+      "tramo": "convencional-madrid-alcazar-cordoba:quero:alcazar-de-san-juan",
+      "pasos": 18
+    },
+    {
+      "fecha": "2027-01-07",
+      "tramo": "convencional-madrid-alcazar-cordoba:alcazar-de-san-juan:cinco-casas",
+      "pasos": 20
+    },
+    {
+      "fecha": "2027-01-07",
+      "tramo": "convencional-madrid-alcazar-cordoba:cinco-casas:manzanares",
+      "pasos": 20
+    },
+    {
+      "fecha": "2027-01-07",
+      "tramo": "convencional-madrid-alcazar-cordoba:manzanares:valdepenas",
+      "pasos": 10
+    },
+    {
+      "fecha": "2027-01-07",
+      "tramo": "convencional-madrid-alcazar-cordoba:valdepenas:santa-cruz-de-mudela",
+      "pasos": 10
+    },
+    {
+      "fecha": "2027-01-07",
+      "tramo": "convencional-madrid-alcazar-cordoba:santa-cruz-de-mudela:almuradiel-viso-del-marques",
+      "pasos": 10
+    },
+    {
+      "fecha": "2027-01-07",
+      "tramo": "convencional-madrid-alcazar-cordoba:almuradiel-viso-del-marques:venta-de-cardenas",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-07",
+      "tramo": "convencional-madrid-alcazar-cordoba:venta-de-cardenas:vilches",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-07",
+      "tramo": "convencional-madrid-alcazar-cordoba:vilches:vadollano",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-07",
+      "tramo": "convencional-madrid-alcazar-cordoba:vadollano:linares-baeza",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-07",
+      "tramo": "convencional-madrid-alcazar-cordoba:linares-baeza:bif-espeluy-linares",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-07",
+      "tramo": "convencional-madrid-alcazar-cordoba:bif-espeluy-linares:bif-espeluy-estacion",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-07",
+      "tramo": "convencional-madrid-alcazar-cordoba:bif-espeluy-estacion:espeluy",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-07",
+      "tramo": "convencional-madrid-alcazar-cordoba:espeluy:andujar",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-07",
+      "tramo": "convencional-madrid-alcazar-cordoba:andujar:villa-del-rio",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-07",
+      "tramo": "convencional-madrid-alcazar-cordoba:villa-del-rio:montoro",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-07",
+      "tramo": "convencional-madrid-alcazar-cordoba:montoro:alcolea-de-cordoba",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-07",
+      "tramo": "convencional-madrid-alcazar-cordoba:alcolea-de-cordoba:rabanales",
+      "pasos": 25
+    },
+    {
+      "fecha": "2027-01-07",
+      "tramo": "convencional-madrid-alcazar-cordoba:rabanales:cordoba",
+      "pasos": 44
+    },
+    {
+      "fecha": "2027-01-08",
+      "tramo": "convencional-madrid-alcazar-cordoba:madrid-puerta-de-atocha:bif-planetario",
+      "pasos": 51
+    },
+    {
+      "fecha": "2027-01-08",
+      "tramo": "convencional-madrid-alcazar-cordoba:bif-planetario:aranjuez",
+      "pasos": 19
+    },
+    {
+      "fecha": "2027-01-08",
+      "tramo": "convencional-madrid-alcazar-cordoba:aranjuez:castillejo-anover",
+      "pasos": 19
+    },
+    {
+      "fecha": "2027-01-08",
+      "tramo": "convencional-madrid-alcazar-cordoba:castillejo-anover:villasequilla",
+      "pasos": 19
+    },
+    {
+      "fecha": "2027-01-08",
+      "tramo": "convencional-madrid-alcazar-cordoba:villasequilla:tembleque",
+      "pasos": 19
+    },
+    {
+      "fecha": "2027-01-08",
+      "tramo": "convencional-madrid-alcazar-cordoba:tembleque:el-romeral",
+      "pasos": 19
+    },
+    {
+      "fecha": "2027-01-08",
+      "tramo": "convencional-madrid-alcazar-cordoba:el-romeral:villacanas",
+      "pasos": 19
+    },
+    {
+      "fecha": "2027-01-08",
+      "tramo": "convencional-madrid-alcazar-cordoba:villacanas:quero",
+      "pasos": 19
+    },
+    {
+      "fecha": "2027-01-08",
+      "tramo": "convencional-madrid-alcazar-cordoba:quero:alcazar-de-san-juan",
+      "pasos": 19
+    },
+    {
+      "fecha": "2027-01-08",
+      "tramo": "convencional-madrid-alcazar-cordoba:alcazar-de-san-juan:cinco-casas",
+      "pasos": 20
+    },
+    {
+      "fecha": "2027-01-08",
+      "tramo": "convencional-madrid-alcazar-cordoba:cinco-casas:manzanares",
+      "pasos": 20
+    },
+    {
+      "fecha": "2027-01-08",
+      "tramo": "convencional-madrid-alcazar-cordoba:manzanares:valdepenas",
+      "pasos": 10
+    },
+    {
+      "fecha": "2027-01-08",
+      "tramo": "convencional-madrid-alcazar-cordoba:valdepenas:santa-cruz-de-mudela",
+      "pasos": 10
+    },
+    {
+      "fecha": "2027-01-08",
+      "tramo": "convencional-madrid-alcazar-cordoba:santa-cruz-de-mudela:almuradiel-viso-del-marques",
+      "pasos": 10
+    },
+    {
+      "fecha": "2027-01-08",
+      "tramo": "convencional-madrid-alcazar-cordoba:almuradiel-viso-del-marques:venta-de-cardenas",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-08",
+      "tramo": "convencional-madrid-alcazar-cordoba:venta-de-cardenas:vilches",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-08",
+      "tramo": "convencional-madrid-alcazar-cordoba:vilches:vadollano",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-08",
+      "tramo": "convencional-madrid-alcazar-cordoba:vadollano:linares-baeza",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-08",
+      "tramo": "convencional-madrid-alcazar-cordoba:linares-baeza:bif-espeluy-linares",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-08",
+      "tramo": "convencional-madrid-alcazar-cordoba:bif-espeluy-linares:bif-espeluy-estacion",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-08",
+      "tramo": "convencional-madrid-alcazar-cordoba:bif-espeluy-estacion:espeluy",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-08",
+      "tramo": "convencional-madrid-alcazar-cordoba:espeluy:andujar",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-08",
+      "tramo": "convencional-madrid-alcazar-cordoba:andujar:villa-del-rio",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-08",
+      "tramo": "convencional-madrid-alcazar-cordoba:villa-del-rio:montoro",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-08",
+      "tramo": "convencional-madrid-alcazar-cordoba:montoro:alcolea-de-cordoba",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-08",
+      "tramo": "convencional-madrid-alcazar-cordoba:alcolea-de-cordoba:rabanales",
+      "pasos": 25
+    },
+    {
+      "fecha": "2027-01-08",
+      "tramo": "convencional-madrid-alcazar-cordoba:rabanales:cordoba",
+      "pasos": 44
+    },
+    {
+      "fecha": "2027-01-09",
+      "tramo": "convencional-madrid-alcazar-cordoba:madrid-puerta-de-atocha:bif-planetario",
+      "pasos": 28
+    },
+    {
+      "fecha": "2027-01-09",
+      "tramo": "convencional-madrid-alcazar-cordoba:bif-planetario:aranjuez",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-09",
+      "tramo": "convencional-madrid-alcazar-cordoba:aranjuez:castillejo-anover",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-09",
+      "tramo": "convencional-madrid-alcazar-cordoba:castillejo-anover:villasequilla",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-09",
+      "tramo": "convencional-madrid-alcazar-cordoba:villasequilla:tembleque",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-09",
+      "tramo": "convencional-madrid-alcazar-cordoba:tembleque:el-romeral",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-09",
+      "tramo": "convencional-madrid-alcazar-cordoba:el-romeral:villacanas",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-09",
+      "tramo": "convencional-madrid-alcazar-cordoba:villacanas:quero",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-09",
+      "tramo": "convencional-madrid-alcazar-cordoba:quero:alcazar-de-san-juan",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-09",
+      "tramo": "convencional-madrid-alcazar-cordoba:alcazar-de-san-juan:cinco-casas",
+      "pasos": 17
+    },
+    {
+      "fecha": "2027-01-09",
+      "tramo": "convencional-madrid-alcazar-cordoba:cinco-casas:manzanares",
+      "pasos": 17
+    },
+    {
+      "fecha": "2027-01-09",
+      "tramo": "convencional-madrid-alcazar-cordoba:manzanares:valdepenas",
+      "pasos": 7
+    },
+    {
+      "fecha": "2027-01-09",
+      "tramo": "convencional-madrid-alcazar-cordoba:valdepenas:santa-cruz-de-mudela",
+      "pasos": 7
+    },
+    {
+      "fecha": "2027-01-09",
+      "tramo": "convencional-madrid-alcazar-cordoba:santa-cruz-de-mudela:almuradiel-viso-del-marques",
+      "pasos": 7
+    },
+    {
+      "fecha": "2027-01-09",
+      "tramo": "convencional-madrid-alcazar-cordoba:almuradiel-viso-del-marques:venta-de-cardenas",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-09",
+      "tramo": "convencional-madrid-alcazar-cordoba:venta-de-cardenas:vilches",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-09",
+      "tramo": "convencional-madrid-alcazar-cordoba:vilches:vadollano",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-09",
+      "tramo": "convencional-madrid-alcazar-cordoba:vadollano:linares-baeza",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-09",
+      "tramo": "convencional-madrid-alcazar-cordoba:linares-baeza:bif-espeluy-linares",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-09",
+      "tramo": "convencional-madrid-alcazar-cordoba:bif-espeluy-linares:bif-espeluy-estacion",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-09",
+      "tramo": "convencional-madrid-alcazar-cordoba:bif-espeluy-estacion:espeluy",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-09",
+      "tramo": "convencional-madrid-alcazar-cordoba:espeluy:andujar",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-09",
+      "tramo": "convencional-madrid-alcazar-cordoba:andujar:villa-del-rio",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-09",
+      "tramo": "convencional-madrid-alcazar-cordoba:villa-del-rio:montoro",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-09",
+      "tramo": "convencional-madrid-alcazar-cordoba:montoro:alcolea-de-cordoba",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-09",
+      "tramo": "convencional-madrid-alcazar-cordoba:alcolea-de-cordoba:rabanales",
+      "pasos": 15
+    },
+    {
+      "fecha": "2027-01-09",
+      "tramo": "convencional-madrid-alcazar-cordoba:rabanales:cordoba",
+      "pasos": 15
+    },
+    {
+      "fecha": "2027-01-10",
+      "tramo": "convencional-madrid-alcazar-cordoba:madrid-puerta-de-atocha:bif-planetario",
+      "pasos": 35
+    },
+    {
+      "fecha": "2027-01-10",
+      "tramo": "convencional-madrid-alcazar-cordoba:bif-planetario:aranjuez",
+      "pasos": 15
+    },
+    {
+      "fecha": "2027-01-10",
+      "tramo": "convencional-madrid-alcazar-cordoba:aranjuez:castillejo-anover",
+      "pasos": 15
+    },
+    {
+      "fecha": "2027-01-10",
+      "tramo": "convencional-madrid-alcazar-cordoba:castillejo-anover:villasequilla",
+      "pasos": 15
+    },
+    {
+      "fecha": "2027-01-10",
+      "tramo": "convencional-madrid-alcazar-cordoba:villasequilla:tembleque",
+      "pasos": 15
+    },
+    {
+      "fecha": "2027-01-10",
+      "tramo": "convencional-madrid-alcazar-cordoba:tembleque:el-romeral",
+      "pasos": 15
+    },
+    {
+      "fecha": "2027-01-10",
+      "tramo": "convencional-madrid-alcazar-cordoba:el-romeral:villacanas",
+      "pasos": 15
+    },
+    {
+      "fecha": "2027-01-10",
+      "tramo": "convencional-madrid-alcazar-cordoba:villacanas:quero",
+      "pasos": 15
+    },
+    {
+      "fecha": "2027-01-10",
+      "tramo": "convencional-madrid-alcazar-cordoba:quero:alcazar-de-san-juan",
+      "pasos": 15
+    },
+    {
+      "fecha": "2027-01-10",
+      "tramo": "convencional-madrid-alcazar-cordoba:alcazar-de-san-juan:cinco-casas",
+      "pasos": 19
+    },
+    {
+      "fecha": "2027-01-10",
+      "tramo": "convencional-madrid-alcazar-cordoba:cinco-casas:manzanares",
+      "pasos": 19
+    },
+    {
+      "fecha": "2027-01-10",
+      "tramo": "convencional-madrid-alcazar-cordoba:manzanares:valdepenas",
+      "pasos": 8
+    },
+    {
+      "fecha": "2027-01-10",
+      "tramo": "convencional-madrid-alcazar-cordoba:valdepenas:santa-cruz-de-mudela",
+      "pasos": 8
+    },
+    {
+      "fecha": "2027-01-10",
+      "tramo": "convencional-madrid-alcazar-cordoba:santa-cruz-de-mudela:almuradiel-viso-del-marques",
+      "pasos": 8
+    },
+    {
+      "fecha": "2027-01-10",
+      "tramo": "convencional-madrid-alcazar-cordoba:almuradiel-viso-del-marques:venta-de-cardenas",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-10",
+      "tramo": "convencional-madrid-alcazar-cordoba:venta-de-cardenas:vilches",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-10",
+      "tramo": "convencional-madrid-alcazar-cordoba:vilches:vadollano",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-10",
+      "tramo": "convencional-madrid-alcazar-cordoba:vadollano:linares-baeza",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-10",
+      "tramo": "convencional-madrid-alcazar-cordoba:linares-baeza:bif-espeluy-linares",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-10",
+      "tramo": "convencional-madrid-alcazar-cordoba:bif-espeluy-linares:bif-espeluy-estacion",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-10",
+      "tramo": "convencional-madrid-alcazar-cordoba:bif-espeluy-estacion:espeluy",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-10",
+      "tramo": "convencional-madrid-alcazar-cordoba:espeluy:andujar",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-10",
+      "tramo": "convencional-madrid-alcazar-cordoba:andujar:villa-del-rio",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-10",
+      "tramo": "convencional-madrid-alcazar-cordoba:villa-del-rio:montoro",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-10",
+      "tramo": "convencional-madrid-alcazar-cordoba:montoro:alcolea-de-cordoba",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-10",
+      "tramo": "convencional-madrid-alcazar-cordoba:alcolea-de-cordoba:rabanales",
+      "pasos": 15
+    },
+    {
+      "fecha": "2027-01-10",
+      "tramo": "convencional-madrid-alcazar-cordoba:rabanales:cordoba",
+      "pasos": 15
+    },
+    {
+      "fecha": "2027-01-11",
+      "tramo": "convencional-madrid-alcazar-cordoba:madrid-puerta-de-atocha:bif-planetario",
+      "pasos": 50
+    },
+    {
+      "fecha": "2027-01-11",
+      "tramo": "convencional-madrid-alcazar-cordoba:bif-planetario:aranjuez",
+      "pasos": 18
+    },
+    {
+      "fecha": "2027-01-11",
+      "tramo": "convencional-madrid-alcazar-cordoba:aranjuez:castillejo-anover",
+      "pasos": 18
+    },
+    {
+      "fecha": "2027-01-11",
+      "tramo": "convencional-madrid-alcazar-cordoba:castillejo-anover:villasequilla",
+      "pasos": 18
+    },
+    {
+      "fecha": "2027-01-11",
+      "tramo": "convencional-madrid-alcazar-cordoba:villasequilla:tembleque",
+      "pasos": 18
+    },
+    {
+      "fecha": "2027-01-11",
+      "tramo": "convencional-madrid-alcazar-cordoba:tembleque:el-romeral",
+      "pasos": 18
+    },
+    {
+      "fecha": "2027-01-11",
+      "tramo": "convencional-madrid-alcazar-cordoba:el-romeral:villacanas",
+      "pasos": 18
+    },
+    {
+      "fecha": "2027-01-11",
+      "tramo": "convencional-madrid-alcazar-cordoba:villacanas:quero",
+      "pasos": 18
+    },
+    {
+      "fecha": "2027-01-11",
+      "tramo": "convencional-madrid-alcazar-cordoba:quero:alcazar-de-san-juan",
+      "pasos": 18
+    },
+    {
+      "fecha": "2027-01-11",
+      "tramo": "convencional-madrid-alcazar-cordoba:alcazar-de-san-juan:cinco-casas",
+      "pasos": 21
+    },
+    {
+      "fecha": "2027-01-11",
+      "tramo": "convencional-madrid-alcazar-cordoba:cinco-casas:manzanares",
+      "pasos": 21
+    },
+    {
+      "fecha": "2027-01-11",
+      "tramo": "convencional-madrid-alcazar-cordoba:manzanares:valdepenas",
+      "pasos": 10
+    },
+    {
+      "fecha": "2027-01-11",
+      "tramo": "convencional-madrid-alcazar-cordoba:valdepenas:santa-cruz-de-mudela",
+      "pasos": 10
+    },
+    {
+      "fecha": "2027-01-11",
+      "tramo": "convencional-madrid-alcazar-cordoba:santa-cruz-de-mudela:almuradiel-viso-del-marques",
+      "pasos": 10
+    },
+    {
+      "fecha": "2027-01-11",
+      "tramo": "convencional-madrid-alcazar-cordoba:almuradiel-viso-del-marques:venta-de-cardenas",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-11",
+      "tramo": "convencional-madrid-alcazar-cordoba:venta-de-cardenas:vilches",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-11",
+      "tramo": "convencional-madrid-alcazar-cordoba:vilches:vadollano",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-11",
+      "tramo": "convencional-madrid-alcazar-cordoba:vadollano:linares-baeza",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-11",
+      "tramo": "convencional-madrid-alcazar-cordoba:linares-baeza:bif-espeluy-linares",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-11",
+      "tramo": "convencional-madrid-alcazar-cordoba:bif-espeluy-linares:bif-espeluy-estacion",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-11",
+      "tramo": "convencional-madrid-alcazar-cordoba:bif-espeluy-estacion:espeluy",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-11",
+      "tramo": "convencional-madrid-alcazar-cordoba:espeluy:andujar",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-11",
+      "tramo": "convencional-madrid-alcazar-cordoba:andujar:villa-del-rio",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-11",
+      "tramo": "convencional-madrid-alcazar-cordoba:villa-del-rio:montoro",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-11",
+      "tramo": "convencional-madrid-alcazar-cordoba:montoro:alcolea-de-cordoba",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-11",
+      "tramo": "convencional-madrid-alcazar-cordoba:alcolea-de-cordoba:rabanales",
+      "pasos": 25
+    },
+    {
+      "fecha": "2027-01-11",
+      "tramo": "convencional-madrid-alcazar-cordoba:rabanales:cordoba",
+      "pasos": 44
+    },
+    {
+      "fecha": "2027-01-12",
+      "tramo": "convencional-madrid-alcazar-cordoba:madrid-puerta-de-atocha:bif-planetario",
+      "pasos": 50
+    },
+    {
+      "fecha": "2027-01-12",
+      "tramo": "convencional-madrid-alcazar-cordoba:bif-planetario:aranjuez",
+      "pasos": 18
+    },
+    {
+      "fecha": "2027-01-12",
+      "tramo": "convencional-madrid-alcazar-cordoba:aranjuez:castillejo-anover",
+      "pasos": 18
+    },
+    {
+      "fecha": "2027-01-12",
+      "tramo": "convencional-madrid-alcazar-cordoba:castillejo-anover:villasequilla",
+      "pasos": 18
+    },
+    {
+      "fecha": "2027-01-12",
+      "tramo": "convencional-madrid-alcazar-cordoba:villasequilla:tembleque",
+      "pasos": 18
+    },
+    {
+      "fecha": "2027-01-12",
+      "tramo": "convencional-madrid-alcazar-cordoba:tembleque:el-romeral",
+      "pasos": 18
+    },
+    {
+      "fecha": "2027-01-12",
+      "tramo": "convencional-madrid-alcazar-cordoba:el-romeral:villacanas",
+      "pasos": 18
+    },
+    {
+      "fecha": "2027-01-12",
+      "tramo": "convencional-madrid-alcazar-cordoba:villacanas:quero",
+      "pasos": 18
+    },
+    {
+      "fecha": "2027-01-12",
+      "tramo": "convencional-madrid-alcazar-cordoba:quero:alcazar-de-san-juan",
+      "pasos": 18
+    },
+    {
+      "fecha": "2027-01-12",
+      "tramo": "convencional-madrid-alcazar-cordoba:alcazar-de-san-juan:cinco-casas",
+      "pasos": 20
+    },
+    {
+      "fecha": "2027-01-12",
+      "tramo": "convencional-madrid-alcazar-cordoba:cinco-casas:manzanares",
+      "pasos": 20
+    },
+    {
+      "fecha": "2027-01-12",
+      "tramo": "convencional-madrid-alcazar-cordoba:manzanares:valdepenas",
+      "pasos": 10
+    },
+    {
+      "fecha": "2027-01-12",
+      "tramo": "convencional-madrid-alcazar-cordoba:valdepenas:santa-cruz-de-mudela",
+      "pasos": 10
+    },
+    {
+      "fecha": "2027-01-12",
+      "tramo": "convencional-madrid-alcazar-cordoba:santa-cruz-de-mudela:almuradiel-viso-del-marques",
+      "pasos": 10
+    },
+    {
+      "fecha": "2027-01-12",
+      "tramo": "convencional-madrid-alcazar-cordoba:almuradiel-viso-del-marques:venta-de-cardenas",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-12",
+      "tramo": "convencional-madrid-alcazar-cordoba:venta-de-cardenas:vilches",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-12",
+      "tramo": "convencional-madrid-alcazar-cordoba:vilches:vadollano",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-12",
+      "tramo": "convencional-madrid-alcazar-cordoba:vadollano:linares-baeza",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-12",
+      "tramo": "convencional-madrid-alcazar-cordoba:linares-baeza:bif-espeluy-linares",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-12",
+      "tramo": "convencional-madrid-alcazar-cordoba:bif-espeluy-linares:bif-espeluy-estacion",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-12",
+      "tramo": "convencional-madrid-alcazar-cordoba:bif-espeluy-estacion:espeluy",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-12",
+      "tramo": "convencional-madrid-alcazar-cordoba:espeluy:andujar",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-12",
+      "tramo": "convencional-madrid-alcazar-cordoba:andujar:villa-del-rio",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-12",
+      "tramo": "convencional-madrid-alcazar-cordoba:villa-del-rio:montoro",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-12",
+      "tramo": "convencional-madrid-alcazar-cordoba:montoro:alcolea-de-cordoba",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-12",
+      "tramo": "convencional-madrid-alcazar-cordoba:alcolea-de-cordoba:rabanales",
+      "pasos": 25
+    },
+    {
+      "fecha": "2027-01-12",
+      "tramo": "convencional-madrid-alcazar-cordoba:rabanales:cordoba",
+      "pasos": 44
+    },
+    {
+      "fecha": "2027-01-13",
+      "tramo": "convencional-madrid-alcazar-cordoba:madrid-puerta-de-atocha:bif-planetario",
+      "pasos": 50
+    },
+    {
+      "fecha": "2027-01-13",
+      "tramo": "convencional-madrid-alcazar-cordoba:bif-planetario:aranjuez",
+      "pasos": 18
+    },
+    {
+      "fecha": "2027-01-13",
+      "tramo": "convencional-madrid-alcazar-cordoba:aranjuez:castillejo-anover",
+      "pasos": 18
+    },
+    {
+      "fecha": "2027-01-13",
+      "tramo": "convencional-madrid-alcazar-cordoba:castillejo-anover:villasequilla",
+      "pasos": 18
+    },
+    {
+      "fecha": "2027-01-13",
+      "tramo": "convencional-madrid-alcazar-cordoba:villasequilla:tembleque",
+      "pasos": 18
+    },
+    {
+      "fecha": "2027-01-13",
+      "tramo": "convencional-madrid-alcazar-cordoba:tembleque:el-romeral",
+      "pasos": 18
+    },
+    {
+      "fecha": "2027-01-13",
+      "tramo": "convencional-madrid-alcazar-cordoba:el-romeral:villacanas",
+      "pasos": 18
+    },
+    {
+      "fecha": "2027-01-13",
+      "tramo": "convencional-madrid-alcazar-cordoba:villacanas:quero",
+      "pasos": 18
+    },
+    {
+      "fecha": "2027-01-13",
+      "tramo": "convencional-madrid-alcazar-cordoba:quero:alcazar-de-san-juan",
+      "pasos": 18
+    },
+    {
+      "fecha": "2027-01-13",
+      "tramo": "convencional-madrid-alcazar-cordoba:alcazar-de-san-juan:cinco-casas",
+      "pasos": 20
+    },
+    {
+      "fecha": "2027-01-13",
+      "tramo": "convencional-madrid-alcazar-cordoba:cinco-casas:manzanares",
+      "pasos": 20
+    },
+    {
+      "fecha": "2027-01-13",
+      "tramo": "convencional-madrid-alcazar-cordoba:manzanares:valdepenas",
+      "pasos": 10
+    },
+    {
+      "fecha": "2027-01-13",
+      "tramo": "convencional-madrid-alcazar-cordoba:valdepenas:santa-cruz-de-mudela",
+      "pasos": 10
+    },
+    {
+      "fecha": "2027-01-13",
+      "tramo": "convencional-madrid-alcazar-cordoba:santa-cruz-de-mudela:almuradiel-viso-del-marques",
+      "pasos": 10
+    },
+    {
+      "fecha": "2027-01-13",
+      "tramo": "convencional-madrid-alcazar-cordoba:almuradiel-viso-del-marques:venta-de-cardenas",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-13",
+      "tramo": "convencional-madrid-alcazar-cordoba:venta-de-cardenas:vilches",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-13",
+      "tramo": "convencional-madrid-alcazar-cordoba:vilches:vadollano",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-13",
+      "tramo": "convencional-madrid-alcazar-cordoba:vadollano:linares-baeza",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-13",
+      "tramo": "convencional-madrid-alcazar-cordoba:linares-baeza:bif-espeluy-linares",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-13",
+      "tramo": "convencional-madrid-alcazar-cordoba:bif-espeluy-linares:bif-espeluy-estacion",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-13",
+      "tramo": "convencional-madrid-alcazar-cordoba:bif-espeluy-estacion:espeluy",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-13",
+      "tramo": "convencional-madrid-alcazar-cordoba:espeluy:andujar",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-13",
+      "tramo": "convencional-madrid-alcazar-cordoba:andujar:villa-del-rio",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-13",
+      "tramo": "convencional-madrid-alcazar-cordoba:villa-del-rio:montoro",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-13",
+      "tramo": "convencional-madrid-alcazar-cordoba:montoro:alcolea-de-cordoba",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-13",
+      "tramo": "convencional-madrid-alcazar-cordoba:alcolea-de-cordoba:rabanales",
+      "pasos": 25
+    },
+    {
+      "fecha": "2027-01-13",
+      "tramo": "convencional-madrid-alcazar-cordoba:rabanales:cordoba",
+      "pasos": 44
+    },
+    {
+      "fecha": "2027-01-14",
+      "tramo": "convencional-madrid-alcazar-cordoba:madrid-puerta-de-atocha:bif-planetario",
+      "pasos": 50
+    },
+    {
+      "fecha": "2027-01-14",
+      "tramo": "convencional-madrid-alcazar-cordoba:bif-planetario:aranjuez",
+      "pasos": 18
+    },
+    {
+      "fecha": "2027-01-14",
+      "tramo": "convencional-madrid-alcazar-cordoba:aranjuez:castillejo-anover",
+      "pasos": 18
+    },
+    {
+      "fecha": "2027-01-14",
+      "tramo": "convencional-madrid-alcazar-cordoba:castillejo-anover:villasequilla",
+      "pasos": 18
+    },
+    {
+      "fecha": "2027-01-14",
+      "tramo": "convencional-madrid-alcazar-cordoba:villasequilla:tembleque",
+      "pasos": 18
+    },
+    {
+      "fecha": "2027-01-14",
+      "tramo": "convencional-madrid-alcazar-cordoba:tembleque:el-romeral",
+      "pasos": 18
+    },
+    {
+      "fecha": "2027-01-14",
+      "tramo": "convencional-madrid-alcazar-cordoba:el-romeral:villacanas",
+      "pasos": 18
+    },
+    {
+      "fecha": "2027-01-14",
+      "tramo": "convencional-madrid-alcazar-cordoba:villacanas:quero",
+      "pasos": 18
+    },
+    {
+      "fecha": "2027-01-14",
+      "tramo": "convencional-madrid-alcazar-cordoba:quero:alcazar-de-san-juan",
+      "pasos": 18
+    },
+    {
+      "fecha": "2027-01-14",
+      "tramo": "convencional-madrid-alcazar-cordoba:alcazar-de-san-juan:cinco-casas",
+      "pasos": 20
+    },
+    {
+      "fecha": "2027-01-14",
+      "tramo": "convencional-madrid-alcazar-cordoba:cinco-casas:manzanares",
+      "pasos": 20
+    },
+    {
+      "fecha": "2027-01-14",
+      "tramo": "convencional-madrid-alcazar-cordoba:manzanares:valdepenas",
+      "pasos": 10
+    },
+    {
+      "fecha": "2027-01-14",
+      "tramo": "convencional-madrid-alcazar-cordoba:valdepenas:santa-cruz-de-mudela",
+      "pasos": 10
+    },
+    {
+      "fecha": "2027-01-14",
+      "tramo": "convencional-madrid-alcazar-cordoba:santa-cruz-de-mudela:almuradiel-viso-del-marques",
+      "pasos": 10
+    },
+    {
+      "fecha": "2027-01-14",
+      "tramo": "convencional-madrid-alcazar-cordoba:almuradiel-viso-del-marques:venta-de-cardenas",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-14",
+      "tramo": "convencional-madrid-alcazar-cordoba:venta-de-cardenas:vilches",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-14",
+      "tramo": "convencional-madrid-alcazar-cordoba:vilches:vadollano",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-14",
+      "tramo": "convencional-madrid-alcazar-cordoba:vadollano:linares-baeza",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-14",
+      "tramo": "convencional-madrid-alcazar-cordoba:linares-baeza:bif-espeluy-linares",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-14",
+      "tramo": "convencional-madrid-alcazar-cordoba:bif-espeluy-linares:bif-espeluy-estacion",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-14",
+      "tramo": "convencional-madrid-alcazar-cordoba:bif-espeluy-estacion:espeluy",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-14",
+      "tramo": "convencional-madrid-alcazar-cordoba:espeluy:andujar",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-14",
+      "tramo": "convencional-madrid-alcazar-cordoba:andujar:villa-del-rio",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-14",
+      "tramo": "convencional-madrid-alcazar-cordoba:villa-del-rio:montoro",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-14",
+      "tramo": "convencional-madrid-alcazar-cordoba:montoro:alcolea-de-cordoba",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-14",
+      "tramo": "convencional-madrid-alcazar-cordoba:alcolea-de-cordoba:rabanales",
+      "pasos": 25
+    },
+    {
+      "fecha": "2027-01-14",
+      "tramo": "convencional-madrid-alcazar-cordoba:rabanales:cordoba",
+      "pasos": 44
+    },
+    {
+      "fecha": "2027-01-15",
+      "tramo": "convencional-madrid-alcazar-cordoba:madrid-puerta-de-atocha:bif-planetario",
+      "pasos": 51
+    },
+    {
+      "fecha": "2027-01-15",
+      "tramo": "convencional-madrid-alcazar-cordoba:bif-planetario:aranjuez",
+      "pasos": 19
+    },
+    {
+      "fecha": "2027-01-15",
+      "tramo": "convencional-madrid-alcazar-cordoba:aranjuez:castillejo-anover",
+      "pasos": 19
+    },
+    {
+      "fecha": "2027-01-15",
+      "tramo": "convencional-madrid-alcazar-cordoba:castillejo-anover:villasequilla",
+      "pasos": 19
+    },
+    {
+      "fecha": "2027-01-15",
+      "tramo": "convencional-madrid-alcazar-cordoba:villasequilla:tembleque",
+      "pasos": 19
+    },
+    {
+      "fecha": "2027-01-15",
+      "tramo": "convencional-madrid-alcazar-cordoba:tembleque:el-romeral",
+      "pasos": 19
+    },
+    {
+      "fecha": "2027-01-15",
+      "tramo": "convencional-madrid-alcazar-cordoba:el-romeral:villacanas",
+      "pasos": 19
+    },
+    {
+      "fecha": "2027-01-15",
+      "tramo": "convencional-madrid-alcazar-cordoba:villacanas:quero",
+      "pasos": 19
+    },
+    {
+      "fecha": "2027-01-15",
+      "tramo": "convencional-madrid-alcazar-cordoba:quero:alcazar-de-san-juan",
+      "pasos": 19
+    },
+    {
+      "fecha": "2027-01-15",
+      "tramo": "convencional-madrid-alcazar-cordoba:alcazar-de-san-juan:cinco-casas",
+      "pasos": 20
+    },
+    {
+      "fecha": "2027-01-15",
+      "tramo": "convencional-madrid-alcazar-cordoba:cinco-casas:manzanares",
+      "pasos": 20
+    },
+    {
+      "fecha": "2027-01-15",
+      "tramo": "convencional-madrid-alcazar-cordoba:manzanares:valdepenas",
+      "pasos": 10
+    },
+    {
+      "fecha": "2027-01-15",
+      "tramo": "convencional-madrid-alcazar-cordoba:valdepenas:santa-cruz-de-mudela",
+      "pasos": 10
+    },
+    {
+      "fecha": "2027-01-15",
+      "tramo": "convencional-madrid-alcazar-cordoba:santa-cruz-de-mudela:almuradiel-viso-del-marques",
+      "pasos": 10
+    },
+    {
+      "fecha": "2027-01-15",
+      "tramo": "convencional-madrid-alcazar-cordoba:almuradiel-viso-del-marques:venta-de-cardenas",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-15",
+      "tramo": "convencional-madrid-alcazar-cordoba:venta-de-cardenas:vilches",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-15",
+      "tramo": "convencional-madrid-alcazar-cordoba:vilches:vadollano",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-15",
+      "tramo": "convencional-madrid-alcazar-cordoba:vadollano:linares-baeza",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-15",
+      "tramo": "convencional-madrid-alcazar-cordoba:linares-baeza:bif-espeluy-linares",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-15",
+      "tramo": "convencional-madrid-alcazar-cordoba:bif-espeluy-linares:bif-espeluy-estacion",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-15",
+      "tramo": "convencional-madrid-alcazar-cordoba:bif-espeluy-estacion:espeluy",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-15",
+      "tramo": "convencional-madrid-alcazar-cordoba:espeluy:andujar",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-15",
+      "tramo": "convencional-madrid-alcazar-cordoba:andujar:villa-del-rio",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-15",
+      "tramo": "convencional-madrid-alcazar-cordoba:villa-del-rio:montoro",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-15",
+      "tramo": "convencional-madrid-alcazar-cordoba:montoro:alcolea-de-cordoba",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-15",
+      "tramo": "convencional-madrid-alcazar-cordoba:alcolea-de-cordoba:rabanales",
+      "pasos": 25
+    },
+    {
+      "fecha": "2027-01-15",
+      "tramo": "convencional-madrid-alcazar-cordoba:rabanales:cordoba",
+      "pasos": 44
+    },
+    {
+      "fecha": "2027-01-16",
+      "tramo": "convencional-madrid-alcazar-cordoba:madrid-puerta-de-atocha:bif-planetario",
+      "pasos": 28
+    },
+    {
+      "fecha": "2027-01-16",
+      "tramo": "convencional-madrid-alcazar-cordoba:bif-planetario:aranjuez",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-16",
+      "tramo": "convencional-madrid-alcazar-cordoba:aranjuez:castillejo-anover",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-16",
+      "tramo": "convencional-madrid-alcazar-cordoba:castillejo-anover:villasequilla",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-16",
+      "tramo": "convencional-madrid-alcazar-cordoba:villasequilla:tembleque",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-16",
+      "tramo": "convencional-madrid-alcazar-cordoba:tembleque:el-romeral",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-16",
+      "tramo": "convencional-madrid-alcazar-cordoba:el-romeral:villacanas",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-16",
+      "tramo": "convencional-madrid-alcazar-cordoba:villacanas:quero",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-16",
+      "tramo": "convencional-madrid-alcazar-cordoba:quero:alcazar-de-san-juan",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-16",
+      "tramo": "convencional-madrid-alcazar-cordoba:alcazar-de-san-juan:cinco-casas",
+      "pasos": 17
+    },
+    {
+      "fecha": "2027-01-16",
+      "tramo": "convencional-madrid-alcazar-cordoba:cinco-casas:manzanares",
+      "pasos": 17
+    },
+    {
+      "fecha": "2027-01-16",
+      "tramo": "convencional-madrid-alcazar-cordoba:manzanares:valdepenas",
+      "pasos": 7
+    },
+    {
+      "fecha": "2027-01-16",
+      "tramo": "convencional-madrid-alcazar-cordoba:valdepenas:santa-cruz-de-mudela",
+      "pasos": 7
+    },
+    {
+      "fecha": "2027-01-16",
+      "tramo": "convencional-madrid-alcazar-cordoba:santa-cruz-de-mudela:almuradiel-viso-del-marques",
+      "pasos": 7
+    },
+    {
+      "fecha": "2027-01-16",
+      "tramo": "convencional-madrid-alcazar-cordoba:almuradiel-viso-del-marques:venta-de-cardenas",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-16",
+      "tramo": "convencional-madrid-alcazar-cordoba:venta-de-cardenas:vilches",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-16",
+      "tramo": "convencional-madrid-alcazar-cordoba:vilches:vadollano",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-16",
+      "tramo": "convencional-madrid-alcazar-cordoba:vadollano:linares-baeza",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-16",
+      "tramo": "convencional-madrid-alcazar-cordoba:linares-baeza:bif-espeluy-linares",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-16",
+      "tramo": "convencional-madrid-alcazar-cordoba:bif-espeluy-linares:bif-espeluy-estacion",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-16",
+      "tramo": "convencional-madrid-alcazar-cordoba:bif-espeluy-estacion:espeluy",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-16",
+      "tramo": "convencional-madrid-alcazar-cordoba:espeluy:andujar",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-16",
+      "tramo": "convencional-madrid-alcazar-cordoba:andujar:villa-del-rio",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-16",
+      "tramo": "convencional-madrid-alcazar-cordoba:villa-del-rio:montoro",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-16",
+      "tramo": "convencional-madrid-alcazar-cordoba:montoro:alcolea-de-cordoba",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-16",
+      "tramo": "convencional-madrid-alcazar-cordoba:alcolea-de-cordoba:rabanales",
+      "pasos": 15
+    },
+    {
+      "fecha": "2027-01-16",
+      "tramo": "convencional-madrid-alcazar-cordoba:rabanales:cordoba",
+      "pasos": 15
+    },
+    {
+      "fecha": "2027-01-17",
+      "tramo": "convencional-madrid-alcazar-cordoba:madrid-puerta-de-atocha:bif-planetario",
+      "pasos": 35
+    },
+    {
+      "fecha": "2027-01-17",
+      "tramo": "convencional-madrid-alcazar-cordoba:bif-planetario:aranjuez",
+      "pasos": 15
+    },
+    {
+      "fecha": "2027-01-17",
+      "tramo": "convencional-madrid-alcazar-cordoba:aranjuez:castillejo-anover",
+      "pasos": 15
+    },
+    {
+      "fecha": "2027-01-17",
+      "tramo": "convencional-madrid-alcazar-cordoba:castillejo-anover:villasequilla",
+      "pasos": 15
+    },
+    {
+      "fecha": "2027-01-17",
+      "tramo": "convencional-madrid-alcazar-cordoba:villasequilla:tembleque",
+      "pasos": 15
+    },
+    {
+      "fecha": "2027-01-17",
+      "tramo": "convencional-madrid-alcazar-cordoba:tembleque:el-romeral",
+      "pasos": 15
+    },
+    {
+      "fecha": "2027-01-17",
+      "tramo": "convencional-madrid-alcazar-cordoba:el-romeral:villacanas",
+      "pasos": 15
+    },
+    {
+      "fecha": "2027-01-17",
+      "tramo": "convencional-madrid-alcazar-cordoba:villacanas:quero",
+      "pasos": 15
+    },
+    {
+      "fecha": "2027-01-17",
+      "tramo": "convencional-madrid-alcazar-cordoba:quero:alcazar-de-san-juan",
+      "pasos": 15
+    },
+    {
+      "fecha": "2027-01-17",
+      "tramo": "convencional-madrid-alcazar-cordoba:alcazar-de-san-juan:cinco-casas",
+      "pasos": 19
+    },
+    {
+      "fecha": "2027-01-17",
+      "tramo": "convencional-madrid-alcazar-cordoba:cinco-casas:manzanares",
+      "pasos": 19
+    },
+    {
+      "fecha": "2027-01-17",
+      "tramo": "convencional-madrid-alcazar-cordoba:manzanares:valdepenas",
+      "pasos": 8
+    },
+    {
+      "fecha": "2027-01-17",
+      "tramo": "convencional-madrid-alcazar-cordoba:valdepenas:santa-cruz-de-mudela",
+      "pasos": 8
+    },
+    {
+      "fecha": "2027-01-17",
+      "tramo": "convencional-madrid-alcazar-cordoba:santa-cruz-de-mudela:almuradiel-viso-del-marques",
+      "pasos": 8
+    },
+    {
+      "fecha": "2027-01-17",
+      "tramo": "convencional-madrid-alcazar-cordoba:almuradiel-viso-del-marques:venta-de-cardenas",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-17",
+      "tramo": "convencional-madrid-alcazar-cordoba:venta-de-cardenas:vilches",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-17",
+      "tramo": "convencional-madrid-alcazar-cordoba:vilches:vadollano",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-17",
+      "tramo": "convencional-madrid-alcazar-cordoba:vadollano:linares-baeza",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-17",
+      "tramo": "convencional-madrid-alcazar-cordoba:linares-baeza:bif-espeluy-linares",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-17",
+      "tramo": "convencional-madrid-alcazar-cordoba:bif-espeluy-linares:bif-espeluy-estacion",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-17",
+      "tramo": "convencional-madrid-alcazar-cordoba:bif-espeluy-estacion:espeluy",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-17",
+      "tramo": "convencional-madrid-alcazar-cordoba:espeluy:andujar",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-17",
+      "tramo": "convencional-madrid-alcazar-cordoba:andujar:villa-del-rio",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-17",
+      "tramo": "convencional-madrid-alcazar-cordoba:villa-del-rio:montoro",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-17",
+      "tramo": "convencional-madrid-alcazar-cordoba:montoro:alcolea-de-cordoba",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-17",
+      "tramo": "convencional-madrid-alcazar-cordoba:alcolea-de-cordoba:rabanales",
+      "pasos": 15
+    },
+    {
+      "fecha": "2027-01-17",
+      "tramo": "convencional-madrid-alcazar-cordoba:rabanales:cordoba",
+      "pasos": 15
+    },
+    {
+      "fecha": "2027-01-18",
+      "tramo": "convencional-madrid-alcazar-cordoba:madrid-puerta-de-atocha:bif-planetario",
+      "pasos": 50
+    },
+    {
+      "fecha": "2027-01-18",
+      "tramo": "convencional-madrid-alcazar-cordoba:bif-planetario:aranjuez",
+      "pasos": 18
+    },
+    {
+      "fecha": "2027-01-18",
+      "tramo": "convencional-madrid-alcazar-cordoba:aranjuez:castillejo-anover",
+      "pasos": 18
+    },
+    {
+      "fecha": "2027-01-18",
+      "tramo": "convencional-madrid-alcazar-cordoba:castillejo-anover:villasequilla",
+      "pasos": 18
+    },
+    {
+      "fecha": "2027-01-18",
+      "tramo": "convencional-madrid-alcazar-cordoba:villasequilla:tembleque",
+      "pasos": 18
+    },
+    {
+      "fecha": "2027-01-18",
+      "tramo": "convencional-madrid-alcazar-cordoba:tembleque:el-romeral",
+      "pasos": 18
+    },
+    {
+      "fecha": "2027-01-18",
+      "tramo": "convencional-madrid-alcazar-cordoba:el-romeral:villacanas",
+      "pasos": 18
+    },
+    {
+      "fecha": "2027-01-18",
+      "tramo": "convencional-madrid-alcazar-cordoba:villacanas:quero",
+      "pasos": 18
+    },
+    {
+      "fecha": "2027-01-18",
+      "tramo": "convencional-madrid-alcazar-cordoba:quero:alcazar-de-san-juan",
+      "pasos": 18
+    },
+    {
+      "fecha": "2027-01-18",
+      "tramo": "convencional-madrid-alcazar-cordoba:alcazar-de-san-juan:cinco-casas",
+      "pasos": 21
+    },
+    {
+      "fecha": "2027-01-18",
+      "tramo": "convencional-madrid-alcazar-cordoba:cinco-casas:manzanares",
+      "pasos": 21
+    },
+    {
+      "fecha": "2027-01-18",
+      "tramo": "convencional-madrid-alcazar-cordoba:manzanares:valdepenas",
+      "pasos": 10
+    },
+    {
+      "fecha": "2027-01-18",
+      "tramo": "convencional-madrid-alcazar-cordoba:valdepenas:santa-cruz-de-mudela",
+      "pasos": 10
+    },
+    {
+      "fecha": "2027-01-18",
+      "tramo": "convencional-madrid-alcazar-cordoba:santa-cruz-de-mudela:almuradiel-viso-del-marques",
+      "pasos": 10
+    },
+    {
+      "fecha": "2027-01-18",
+      "tramo": "convencional-madrid-alcazar-cordoba:almuradiel-viso-del-marques:venta-de-cardenas",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-18",
+      "tramo": "convencional-madrid-alcazar-cordoba:venta-de-cardenas:vilches",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-18",
+      "tramo": "convencional-madrid-alcazar-cordoba:vilches:vadollano",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-18",
+      "tramo": "convencional-madrid-alcazar-cordoba:vadollano:linares-baeza",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-18",
+      "tramo": "convencional-madrid-alcazar-cordoba:linares-baeza:bif-espeluy-linares",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-18",
+      "tramo": "convencional-madrid-alcazar-cordoba:bif-espeluy-linares:bif-espeluy-estacion",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-18",
+      "tramo": "convencional-madrid-alcazar-cordoba:bif-espeluy-estacion:espeluy",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-18",
+      "tramo": "convencional-madrid-alcazar-cordoba:espeluy:andujar",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-18",
+      "tramo": "convencional-madrid-alcazar-cordoba:andujar:villa-del-rio",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-18",
+      "tramo": "convencional-madrid-alcazar-cordoba:villa-del-rio:montoro",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-18",
+      "tramo": "convencional-madrid-alcazar-cordoba:montoro:alcolea-de-cordoba",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-18",
+      "tramo": "convencional-madrid-alcazar-cordoba:alcolea-de-cordoba:rabanales",
+      "pasos": 25
+    },
+    {
+      "fecha": "2027-01-18",
+      "tramo": "convencional-madrid-alcazar-cordoba:rabanales:cordoba",
+      "pasos": 44
+    },
+    {
+      "fecha": "2027-01-19",
+      "tramo": "convencional-madrid-alcazar-cordoba:madrid-puerta-de-atocha:bif-planetario",
+      "pasos": 50
+    },
+    {
+      "fecha": "2027-01-19",
+      "tramo": "convencional-madrid-alcazar-cordoba:bif-planetario:aranjuez",
+      "pasos": 18
+    },
+    {
+      "fecha": "2027-01-19",
+      "tramo": "convencional-madrid-alcazar-cordoba:aranjuez:castillejo-anover",
+      "pasos": 18
+    },
+    {
+      "fecha": "2027-01-19",
+      "tramo": "convencional-madrid-alcazar-cordoba:castillejo-anover:villasequilla",
+      "pasos": 18
+    },
+    {
+      "fecha": "2027-01-19",
+      "tramo": "convencional-madrid-alcazar-cordoba:villasequilla:tembleque",
+      "pasos": 18
+    },
+    {
+      "fecha": "2027-01-19",
+      "tramo": "convencional-madrid-alcazar-cordoba:tembleque:el-romeral",
+      "pasos": 18
+    },
+    {
+      "fecha": "2027-01-19",
+      "tramo": "convencional-madrid-alcazar-cordoba:el-romeral:villacanas",
+      "pasos": 18
+    },
+    {
+      "fecha": "2027-01-19",
+      "tramo": "convencional-madrid-alcazar-cordoba:villacanas:quero",
+      "pasos": 18
+    },
+    {
+      "fecha": "2027-01-19",
+      "tramo": "convencional-madrid-alcazar-cordoba:quero:alcazar-de-san-juan",
+      "pasos": 18
+    },
+    {
+      "fecha": "2027-01-19",
+      "tramo": "convencional-madrid-alcazar-cordoba:alcazar-de-san-juan:cinco-casas",
+      "pasos": 20
+    },
+    {
+      "fecha": "2027-01-19",
+      "tramo": "convencional-madrid-alcazar-cordoba:cinco-casas:manzanares",
+      "pasos": 20
+    },
+    {
+      "fecha": "2027-01-19",
+      "tramo": "convencional-madrid-alcazar-cordoba:manzanares:valdepenas",
+      "pasos": 10
+    },
+    {
+      "fecha": "2027-01-19",
+      "tramo": "convencional-madrid-alcazar-cordoba:valdepenas:santa-cruz-de-mudela",
+      "pasos": 10
+    },
+    {
+      "fecha": "2027-01-19",
+      "tramo": "convencional-madrid-alcazar-cordoba:santa-cruz-de-mudela:almuradiel-viso-del-marques",
+      "pasos": 10
+    },
+    {
+      "fecha": "2027-01-19",
+      "tramo": "convencional-madrid-alcazar-cordoba:almuradiel-viso-del-marques:venta-de-cardenas",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-19",
+      "tramo": "convencional-madrid-alcazar-cordoba:venta-de-cardenas:vilches",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-19",
+      "tramo": "convencional-madrid-alcazar-cordoba:vilches:vadollano",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-19",
+      "tramo": "convencional-madrid-alcazar-cordoba:vadollano:linares-baeza",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-19",
+      "tramo": "convencional-madrid-alcazar-cordoba:linares-baeza:bif-espeluy-linares",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-19",
+      "tramo": "convencional-madrid-alcazar-cordoba:bif-espeluy-linares:bif-espeluy-estacion",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-19",
+      "tramo": "convencional-madrid-alcazar-cordoba:bif-espeluy-estacion:espeluy",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-19",
+      "tramo": "convencional-madrid-alcazar-cordoba:espeluy:andujar",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-19",
+      "tramo": "convencional-madrid-alcazar-cordoba:andujar:villa-del-rio",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-19",
+      "tramo": "convencional-madrid-alcazar-cordoba:villa-del-rio:montoro",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-19",
+      "tramo": "convencional-madrid-alcazar-cordoba:montoro:alcolea-de-cordoba",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-19",
+      "tramo": "convencional-madrid-alcazar-cordoba:alcolea-de-cordoba:rabanales",
+      "pasos": 25
+    },
+    {
+      "fecha": "2027-01-19",
+      "tramo": "convencional-madrid-alcazar-cordoba:rabanales:cordoba",
+      "pasos": 44
+    },
+    {
+      "fecha": "2027-01-20",
+      "tramo": "convencional-madrid-alcazar-cordoba:madrid-puerta-de-atocha:bif-planetario",
+      "pasos": 50
+    },
+    {
+      "fecha": "2027-01-20",
+      "tramo": "convencional-madrid-alcazar-cordoba:bif-planetario:aranjuez",
+      "pasos": 18
+    },
+    {
+      "fecha": "2027-01-20",
+      "tramo": "convencional-madrid-alcazar-cordoba:aranjuez:castillejo-anover",
+      "pasos": 18
+    },
+    {
+      "fecha": "2027-01-20",
+      "tramo": "convencional-madrid-alcazar-cordoba:castillejo-anover:villasequilla",
+      "pasos": 18
+    },
+    {
+      "fecha": "2027-01-20",
+      "tramo": "convencional-madrid-alcazar-cordoba:villasequilla:tembleque",
+      "pasos": 18
+    },
+    {
+      "fecha": "2027-01-20",
+      "tramo": "convencional-madrid-alcazar-cordoba:tembleque:el-romeral",
+      "pasos": 18
+    },
+    {
+      "fecha": "2027-01-20",
+      "tramo": "convencional-madrid-alcazar-cordoba:el-romeral:villacanas",
+      "pasos": 18
+    },
+    {
+      "fecha": "2027-01-20",
+      "tramo": "convencional-madrid-alcazar-cordoba:villacanas:quero",
+      "pasos": 18
+    },
+    {
+      "fecha": "2027-01-20",
+      "tramo": "convencional-madrid-alcazar-cordoba:quero:alcazar-de-san-juan",
+      "pasos": 18
+    },
+    {
+      "fecha": "2027-01-20",
+      "tramo": "convencional-madrid-alcazar-cordoba:alcazar-de-san-juan:cinco-casas",
+      "pasos": 20
+    },
+    {
+      "fecha": "2027-01-20",
+      "tramo": "convencional-madrid-alcazar-cordoba:cinco-casas:manzanares",
+      "pasos": 20
+    },
+    {
+      "fecha": "2027-01-20",
+      "tramo": "convencional-madrid-alcazar-cordoba:manzanares:valdepenas",
+      "pasos": 10
+    },
+    {
+      "fecha": "2027-01-20",
+      "tramo": "convencional-madrid-alcazar-cordoba:valdepenas:santa-cruz-de-mudela",
+      "pasos": 10
+    },
+    {
+      "fecha": "2027-01-20",
+      "tramo": "convencional-madrid-alcazar-cordoba:santa-cruz-de-mudela:almuradiel-viso-del-marques",
+      "pasos": 10
+    },
+    {
+      "fecha": "2027-01-20",
+      "tramo": "convencional-madrid-alcazar-cordoba:almuradiel-viso-del-marques:venta-de-cardenas",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-20",
+      "tramo": "convencional-madrid-alcazar-cordoba:venta-de-cardenas:vilches",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-20",
+      "tramo": "convencional-madrid-alcazar-cordoba:vilches:vadollano",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-20",
+      "tramo": "convencional-madrid-alcazar-cordoba:vadollano:linares-baeza",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-20",
+      "tramo": "convencional-madrid-alcazar-cordoba:linares-baeza:bif-espeluy-linares",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-20",
+      "tramo": "convencional-madrid-alcazar-cordoba:bif-espeluy-linares:bif-espeluy-estacion",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-20",
+      "tramo": "convencional-madrid-alcazar-cordoba:bif-espeluy-estacion:espeluy",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-20",
+      "tramo": "convencional-madrid-alcazar-cordoba:espeluy:andujar",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-20",
+      "tramo": "convencional-madrid-alcazar-cordoba:andujar:villa-del-rio",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-20",
+      "tramo": "convencional-madrid-alcazar-cordoba:villa-del-rio:montoro",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-20",
+      "tramo": "convencional-madrid-alcazar-cordoba:montoro:alcolea-de-cordoba",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-20",
+      "tramo": "convencional-madrid-alcazar-cordoba:alcolea-de-cordoba:rabanales",
+      "pasos": 25
+    },
+    {
+      "fecha": "2027-01-20",
+      "tramo": "convencional-madrid-alcazar-cordoba:rabanales:cordoba",
+      "pasos": 44
+    },
+    {
+      "fecha": "2027-01-21",
+      "tramo": "convencional-madrid-alcazar-cordoba:madrid-puerta-de-atocha:bif-planetario",
+      "pasos": 50
+    },
+    {
+      "fecha": "2027-01-21",
+      "tramo": "convencional-madrid-alcazar-cordoba:bif-planetario:aranjuez",
+      "pasos": 18
+    },
+    {
+      "fecha": "2027-01-21",
+      "tramo": "convencional-madrid-alcazar-cordoba:aranjuez:castillejo-anover",
+      "pasos": 18
+    },
+    {
+      "fecha": "2027-01-21",
+      "tramo": "convencional-madrid-alcazar-cordoba:castillejo-anover:villasequilla",
+      "pasos": 18
+    },
+    {
+      "fecha": "2027-01-21",
+      "tramo": "convencional-madrid-alcazar-cordoba:villasequilla:tembleque",
+      "pasos": 18
+    },
+    {
+      "fecha": "2027-01-21",
+      "tramo": "convencional-madrid-alcazar-cordoba:tembleque:el-romeral",
+      "pasos": 18
+    },
+    {
+      "fecha": "2027-01-21",
+      "tramo": "convencional-madrid-alcazar-cordoba:el-romeral:villacanas",
+      "pasos": 18
+    },
+    {
+      "fecha": "2027-01-21",
+      "tramo": "convencional-madrid-alcazar-cordoba:villacanas:quero",
+      "pasos": 18
+    },
+    {
+      "fecha": "2027-01-21",
+      "tramo": "convencional-madrid-alcazar-cordoba:quero:alcazar-de-san-juan",
+      "pasos": 18
+    },
+    {
+      "fecha": "2027-01-21",
+      "tramo": "convencional-madrid-alcazar-cordoba:alcazar-de-san-juan:cinco-casas",
+      "pasos": 20
+    },
+    {
+      "fecha": "2027-01-21",
+      "tramo": "convencional-madrid-alcazar-cordoba:cinco-casas:manzanares",
+      "pasos": 20
+    },
+    {
+      "fecha": "2027-01-21",
+      "tramo": "convencional-madrid-alcazar-cordoba:manzanares:valdepenas",
+      "pasos": 10
+    },
+    {
+      "fecha": "2027-01-21",
+      "tramo": "convencional-madrid-alcazar-cordoba:valdepenas:santa-cruz-de-mudela",
+      "pasos": 10
+    },
+    {
+      "fecha": "2027-01-21",
+      "tramo": "convencional-madrid-alcazar-cordoba:santa-cruz-de-mudela:almuradiel-viso-del-marques",
+      "pasos": 10
+    },
+    {
+      "fecha": "2027-01-21",
+      "tramo": "convencional-madrid-alcazar-cordoba:almuradiel-viso-del-marques:venta-de-cardenas",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-21",
+      "tramo": "convencional-madrid-alcazar-cordoba:venta-de-cardenas:vilches",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-21",
+      "tramo": "convencional-madrid-alcazar-cordoba:vilches:vadollano",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-21",
+      "tramo": "convencional-madrid-alcazar-cordoba:vadollano:linares-baeza",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-21",
+      "tramo": "convencional-madrid-alcazar-cordoba:linares-baeza:bif-espeluy-linares",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-21",
+      "tramo": "convencional-madrid-alcazar-cordoba:bif-espeluy-linares:bif-espeluy-estacion",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-21",
+      "tramo": "convencional-madrid-alcazar-cordoba:bif-espeluy-estacion:espeluy",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-21",
+      "tramo": "convencional-madrid-alcazar-cordoba:espeluy:andujar",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-21",
+      "tramo": "convencional-madrid-alcazar-cordoba:andujar:villa-del-rio",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-21",
+      "tramo": "convencional-madrid-alcazar-cordoba:villa-del-rio:montoro",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-21",
+      "tramo": "convencional-madrid-alcazar-cordoba:montoro:alcolea-de-cordoba",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-21",
+      "tramo": "convencional-madrid-alcazar-cordoba:alcolea-de-cordoba:rabanales",
+      "pasos": 25
+    },
+    {
+      "fecha": "2027-01-21",
+      "tramo": "convencional-madrid-alcazar-cordoba:rabanales:cordoba",
+      "pasos": 44
+    },
+    {
+      "fecha": "2027-01-22",
+      "tramo": "convencional-madrid-alcazar-cordoba:madrid-puerta-de-atocha:bif-planetario",
+      "pasos": 51
+    },
+    {
+      "fecha": "2027-01-22",
+      "tramo": "convencional-madrid-alcazar-cordoba:bif-planetario:aranjuez",
+      "pasos": 19
+    },
+    {
+      "fecha": "2027-01-22",
+      "tramo": "convencional-madrid-alcazar-cordoba:aranjuez:castillejo-anover",
+      "pasos": 19
+    },
+    {
+      "fecha": "2027-01-22",
+      "tramo": "convencional-madrid-alcazar-cordoba:castillejo-anover:villasequilla",
+      "pasos": 19
+    },
+    {
+      "fecha": "2027-01-22",
+      "tramo": "convencional-madrid-alcazar-cordoba:villasequilla:tembleque",
+      "pasos": 19
+    },
+    {
+      "fecha": "2027-01-22",
+      "tramo": "convencional-madrid-alcazar-cordoba:tembleque:el-romeral",
+      "pasos": 19
+    },
+    {
+      "fecha": "2027-01-22",
+      "tramo": "convencional-madrid-alcazar-cordoba:el-romeral:villacanas",
+      "pasos": 19
+    },
+    {
+      "fecha": "2027-01-22",
+      "tramo": "convencional-madrid-alcazar-cordoba:villacanas:quero",
+      "pasos": 19
+    },
+    {
+      "fecha": "2027-01-22",
+      "tramo": "convencional-madrid-alcazar-cordoba:quero:alcazar-de-san-juan",
+      "pasos": 19
+    },
+    {
+      "fecha": "2027-01-22",
+      "tramo": "convencional-madrid-alcazar-cordoba:alcazar-de-san-juan:cinco-casas",
+      "pasos": 20
+    },
+    {
+      "fecha": "2027-01-22",
+      "tramo": "convencional-madrid-alcazar-cordoba:cinco-casas:manzanares",
+      "pasos": 20
+    },
+    {
+      "fecha": "2027-01-22",
+      "tramo": "convencional-madrid-alcazar-cordoba:manzanares:valdepenas",
+      "pasos": 10
+    },
+    {
+      "fecha": "2027-01-22",
+      "tramo": "convencional-madrid-alcazar-cordoba:valdepenas:santa-cruz-de-mudela",
+      "pasos": 10
+    },
+    {
+      "fecha": "2027-01-22",
+      "tramo": "convencional-madrid-alcazar-cordoba:santa-cruz-de-mudela:almuradiel-viso-del-marques",
+      "pasos": 10
+    },
+    {
+      "fecha": "2027-01-22",
+      "tramo": "convencional-madrid-alcazar-cordoba:almuradiel-viso-del-marques:venta-de-cardenas",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-22",
+      "tramo": "convencional-madrid-alcazar-cordoba:venta-de-cardenas:vilches",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-22",
+      "tramo": "convencional-madrid-alcazar-cordoba:vilches:vadollano",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-22",
+      "tramo": "convencional-madrid-alcazar-cordoba:vadollano:linares-baeza",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-22",
+      "tramo": "convencional-madrid-alcazar-cordoba:linares-baeza:bif-espeluy-linares",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-22",
+      "tramo": "convencional-madrid-alcazar-cordoba:bif-espeluy-linares:bif-espeluy-estacion",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-22",
+      "tramo": "convencional-madrid-alcazar-cordoba:bif-espeluy-estacion:espeluy",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-22",
+      "tramo": "convencional-madrid-alcazar-cordoba:espeluy:andujar",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-22",
+      "tramo": "convencional-madrid-alcazar-cordoba:andujar:villa-del-rio",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-22",
+      "tramo": "convencional-madrid-alcazar-cordoba:villa-del-rio:montoro",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-22",
+      "tramo": "convencional-madrid-alcazar-cordoba:montoro:alcolea-de-cordoba",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-22",
+      "tramo": "convencional-madrid-alcazar-cordoba:alcolea-de-cordoba:rabanales",
+      "pasos": 25
+    },
+    {
+      "fecha": "2027-01-22",
+      "tramo": "convencional-madrid-alcazar-cordoba:rabanales:cordoba",
+      "pasos": 44
+    },
+    {
+      "fecha": "2027-01-23",
+      "tramo": "convencional-madrid-alcazar-cordoba:madrid-puerta-de-atocha:bif-planetario",
+      "pasos": 28
+    },
+    {
+      "fecha": "2027-01-23",
+      "tramo": "convencional-madrid-alcazar-cordoba:bif-planetario:aranjuez",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-23",
+      "tramo": "convencional-madrid-alcazar-cordoba:aranjuez:castillejo-anover",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-23",
+      "tramo": "convencional-madrid-alcazar-cordoba:castillejo-anover:villasequilla",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-23",
+      "tramo": "convencional-madrid-alcazar-cordoba:villasequilla:tembleque",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-23",
+      "tramo": "convencional-madrid-alcazar-cordoba:tembleque:el-romeral",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-23",
+      "tramo": "convencional-madrid-alcazar-cordoba:el-romeral:villacanas",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-23",
+      "tramo": "convencional-madrid-alcazar-cordoba:villacanas:quero",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-23",
+      "tramo": "convencional-madrid-alcazar-cordoba:quero:alcazar-de-san-juan",
+      "pasos": 12
+    },
+    {
+      "fecha": "2027-01-23",
+      "tramo": "convencional-madrid-alcazar-cordoba:alcazar-de-san-juan:cinco-casas",
+      "pasos": 17
+    },
+    {
+      "fecha": "2027-01-23",
+      "tramo": "convencional-madrid-alcazar-cordoba:cinco-casas:manzanares",
+      "pasos": 17
+    },
+    {
+      "fecha": "2027-01-23",
+      "tramo": "convencional-madrid-alcazar-cordoba:manzanares:valdepenas",
+      "pasos": 7
+    },
+    {
+      "fecha": "2027-01-23",
+      "tramo": "convencional-madrid-alcazar-cordoba:valdepenas:santa-cruz-de-mudela",
+      "pasos": 7
+    },
+    {
+      "fecha": "2027-01-23",
+      "tramo": "convencional-madrid-alcazar-cordoba:santa-cruz-de-mudela:almuradiel-viso-del-marques",
+      "pasos": 7
+    },
+    {
+      "fecha": "2027-01-23",
+      "tramo": "convencional-madrid-alcazar-cordoba:almuradiel-viso-del-marques:venta-de-cardenas",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-23",
+      "tramo": "convencional-madrid-alcazar-cordoba:venta-de-cardenas:vilches",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-23",
+      "tramo": "convencional-madrid-alcazar-cordoba:vilches:vadollano",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-23",
+      "tramo": "convencional-madrid-alcazar-cordoba:vadollano:linares-baeza",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-23",
+      "tramo": "convencional-madrid-alcazar-cordoba:linares-baeza:bif-espeluy-linares",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-23",
+      "tramo": "convencional-madrid-alcazar-cordoba:bif-espeluy-linares:bif-espeluy-estacion",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-23",
+      "tramo": "convencional-madrid-alcazar-cordoba:bif-espeluy-estacion:espeluy",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-23",
+      "tramo": "convencional-madrid-alcazar-cordoba:espeluy:andujar",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-23",
+      "tramo": "convencional-madrid-alcazar-cordoba:andujar:villa-del-rio",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-23",
+      "tramo": "convencional-madrid-alcazar-cordoba:villa-del-rio:montoro",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-23",
+      "tramo": "convencional-madrid-alcazar-cordoba:montoro:alcolea-de-cordoba",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-23",
+      "tramo": "convencional-madrid-alcazar-cordoba:alcolea-de-cordoba:rabanales",
+      "pasos": 15
+    },
+    {
+      "fecha": "2027-01-23",
+      "tramo": "convencional-madrid-alcazar-cordoba:rabanales:cordoba",
+      "pasos": 15
+    },
+    {
+      "fecha": "2027-01-24",
+      "tramo": "convencional-madrid-alcazar-cordoba:madrid-puerta-de-atocha:bif-planetario",
+      "pasos": 35
+    },
+    {
+      "fecha": "2027-01-24",
+      "tramo": "convencional-madrid-alcazar-cordoba:bif-planetario:aranjuez",
+      "pasos": 15
+    },
+    {
+      "fecha": "2027-01-24",
+      "tramo": "convencional-madrid-alcazar-cordoba:aranjuez:castillejo-anover",
+      "pasos": 15
+    },
+    {
+      "fecha": "2027-01-24",
+      "tramo": "convencional-madrid-alcazar-cordoba:castillejo-anover:villasequilla",
+      "pasos": 15
+    },
+    {
+      "fecha": "2027-01-24",
+      "tramo": "convencional-madrid-alcazar-cordoba:villasequilla:tembleque",
+      "pasos": 15
+    },
+    {
+      "fecha": "2027-01-24",
+      "tramo": "convencional-madrid-alcazar-cordoba:tembleque:el-romeral",
+      "pasos": 15
+    },
+    {
+      "fecha": "2027-01-24",
+      "tramo": "convencional-madrid-alcazar-cordoba:el-romeral:villacanas",
+      "pasos": 15
+    },
+    {
+      "fecha": "2027-01-24",
+      "tramo": "convencional-madrid-alcazar-cordoba:villacanas:quero",
+      "pasos": 15
+    },
+    {
+      "fecha": "2027-01-24",
+      "tramo": "convencional-madrid-alcazar-cordoba:quero:alcazar-de-san-juan",
+      "pasos": 15
+    },
+    {
+      "fecha": "2027-01-24",
+      "tramo": "convencional-madrid-alcazar-cordoba:alcazar-de-san-juan:cinco-casas",
+      "pasos": 19
+    },
+    {
+      "fecha": "2027-01-24",
+      "tramo": "convencional-madrid-alcazar-cordoba:cinco-casas:manzanares",
+      "pasos": 19
+    },
+    {
+      "fecha": "2027-01-24",
+      "tramo": "convencional-madrid-alcazar-cordoba:manzanares:valdepenas",
+      "pasos": 8
+    },
+    {
+      "fecha": "2027-01-24",
+      "tramo": "convencional-madrid-alcazar-cordoba:valdepenas:santa-cruz-de-mudela",
+      "pasos": 8
+    },
+    {
+      "fecha": "2027-01-24",
+      "tramo": "convencional-madrid-alcazar-cordoba:santa-cruz-de-mudela:almuradiel-viso-del-marques",
+      "pasos": 8
+    },
+    {
+      "fecha": "2027-01-24",
+      "tramo": "convencional-madrid-alcazar-cordoba:almuradiel-viso-del-marques:venta-de-cardenas",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-24",
+      "tramo": "convencional-madrid-alcazar-cordoba:venta-de-cardenas:vilches",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-24",
+      "tramo": "convencional-madrid-alcazar-cordoba:vilches:vadollano",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-24",
+      "tramo": "convencional-madrid-alcazar-cordoba:vadollano:linares-baeza",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-24",
+      "tramo": "convencional-madrid-alcazar-cordoba:linares-baeza:bif-espeluy-linares",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-24",
+      "tramo": "convencional-madrid-alcazar-cordoba:bif-espeluy-linares:bif-espeluy-estacion",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-24",
+      "tramo": "convencional-madrid-alcazar-cordoba:bif-espeluy-estacion:espeluy",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-24",
+      "tramo": "convencional-madrid-alcazar-cordoba:espeluy:andujar",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-24",
+      "tramo": "convencional-madrid-alcazar-cordoba:andujar:villa-del-rio",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-24",
+      "tramo": "convencional-madrid-alcazar-cordoba:villa-del-rio:montoro",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-24",
+      "tramo": "convencional-madrid-alcazar-cordoba:montoro:alcolea-de-cordoba",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-24",
+      "tramo": "convencional-madrid-alcazar-cordoba:alcolea-de-cordoba:rabanales",
+      "pasos": 15
+    },
+    {
+      "fecha": "2027-01-24",
+      "tramo": "convencional-madrid-alcazar-cordoba:rabanales:cordoba",
+      "pasos": 15
+    },
+    {
+      "fecha": "2026-12-19",
+      "tramo": "enlace-espeluy:bif-espeluy-linares:bif-espeluy-jaen",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-20",
+      "tramo": "enlace-espeluy:bif-espeluy-linares:bif-espeluy-jaen",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-21",
+      "tramo": "enlace-espeluy:bif-espeluy-linares:bif-espeluy-jaen",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-22",
+      "tramo": "enlace-espeluy:bif-espeluy-linares:bif-espeluy-jaen",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-23",
+      "tramo": "enlace-espeluy:bif-espeluy-linares:bif-espeluy-jaen",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-24",
+      "tramo": "enlace-espeluy:bif-espeluy-linares:bif-espeluy-jaen",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-25",
+      "tramo": "enlace-espeluy:bif-espeluy-linares:bif-espeluy-jaen",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-26",
+      "tramo": "enlace-espeluy:bif-espeluy-linares:bif-espeluy-jaen",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-27",
+      "tramo": "enlace-espeluy:bif-espeluy-linares:bif-espeluy-jaen",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-28",
+      "tramo": "enlace-espeluy:bif-espeluy-linares:bif-espeluy-jaen",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-29",
+      "tramo": "enlace-espeluy:bif-espeluy-linares:bif-espeluy-jaen",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-30",
+      "tramo": "enlace-espeluy:bif-espeluy-linares:bif-espeluy-jaen",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-31",
+      "tramo": "enlace-espeluy:bif-espeluy-linares:bif-espeluy-jaen",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-01",
+      "tramo": "enlace-espeluy:bif-espeluy-linares:bif-espeluy-jaen",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-02",
+      "tramo": "enlace-espeluy:bif-espeluy-linares:bif-espeluy-jaen",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-03",
+      "tramo": "enlace-espeluy:bif-espeluy-linares:bif-espeluy-jaen",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-04",
+      "tramo": "enlace-espeluy:bif-espeluy-linares:bif-espeluy-jaen",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-05",
+      "tramo": "enlace-espeluy:bif-espeluy-linares:bif-espeluy-jaen",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-06",
+      "tramo": "enlace-espeluy:bif-espeluy-linares:bif-espeluy-jaen",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-07",
+      "tramo": "enlace-espeluy:bif-espeluy-linares:bif-espeluy-jaen",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-08",
+      "tramo": "enlace-espeluy:bif-espeluy-linares:bif-espeluy-jaen",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-09",
+      "tramo": "enlace-espeluy:bif-espeluy-linares:bif-espeluy-jaen",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-10",
+      "tramo": "enlace-espeluy:bif-espeluy-linares:bif-espeluy-jaen",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-11",
+      "tramo": "enlace-espeluy:bif-espeluy-linares:bif-espeluy-jaen",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-12",
+      "tramo": "enlace-espeluy:bif-espeluy-linares:bif-espeluy-jaen",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-13",
+      "tramo": "enlace-espeluy:bif-espeluy-linares:bif-espeluy-jaen",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-14",
+      "tramo": "enlace-espeluy:bif-espeluy-linares:bif-espeluy-jaen",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-15",
+      "tramo": "enlace-espeluy:bif-espeluy-linares:bif-espeluy-jaen",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-16",
+      "tramo": "enlace-espeluy:bif-espeluy-linares:bif-espeluy-jaen",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-17",
+      "tramo": "enlace-espeluy:bif-espeluy-linares:bif-espeluy-jaen",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-18",
+      "tramo": "enlace-espeluy:bif-espeluy-linares:bif-espeluy-jaen",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-19",
+      "tramo": "enlace-espeluy:bif-espeluy-linares:bif-espeluy-jaen",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-20",
+      "tramo": "enlace-espeluy:bif-espeluy-linares:bif-espeluy-jaen",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-21",
+      "tramo": "enlace-espeluy:bif-espeluy-linares:bif-espeluy-jaen",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-22",
+      "tramo": "enlace-espeluy:bif-espeluy-linares:bif-espeluy-jaen",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-23",
+      "tramo": "enlace-espeluy:bif-espeluy-linares:bif-espeluy-jaen",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-24",
+      "tramo": "enlace-espeluy:bif-espeluy-linares:bif-espeluy-jaen",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-19",
+      "tramo": "espeluy-jaen:bif-espeluy-estacion:bif-espeluy-jaen",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-19",
+      "tramo": "espeluy-jaen:bif-espeluy-jaen:mengibar-artichuela",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-19",
+      "tramo": "espeluy-jaen:mengibar-artichuela:jaen",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-20",
+      "tramo": "espeluy-jaen:bif-espeluy-estacion:bif-espeluy-jaen",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-20",
+      "tramo": "espeluy-jaen:bif-espeluy-jaen:mengibar-artichuela",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-20",
+      "tramo": "espeluy-jaen:mengibar-artichuela:jaen",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-21",
+      "tramo": "espeluy-jaen:bif-espeluy-estacion:bif-espeluy-jaen",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-21",
+      "tramo": "espeluy-jaen:bif-espeluy-jaen:mengibar-artichuela",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-21",
+      "tramo": "espeluy-jaen:mengibar-artichuela:jaen",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-22",
+      "tramo": "espeluy-jaen:bif-espeluy-estacion:bif-espeluy-jaen",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-22",
+      "tramo": "espeluy-jaen:bif-espeluy-jaen:mengibar-artichuela",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-22",
+      "tramo": "espeluy-jaen:mengibar-artichuela:jaen",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-23",
+      "tramo": "espeluy-jaen:bif-espeluy-estacion:bif-espeluy-jaen",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-23",
+      "tramo": "espeluy-jaen:bif-espeluy-jaen:mengibar-artichuela",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-23",
+      "tramo": "espeluy-jaen:mengibar-artichuela:jaen",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-24",
+      "tramo": "espeluy-jaen:bif-espeluy-estacion:bif-espeluy-jaen",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-24",
+      "tramo": "espeluy-jaen:bif-espeluy-jaen:mengibar-artichuela",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-24",
+      "tramo": "espeluy-jaen:mengibar-artichuela:jaen",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-25",
+      "tramo": "espeluy-jaen:bif-espeluy-estacion:bif-espeluy-jaen",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-25",
+      "tramo": "espeluy-jaen:bif-espeluy-jaen:mengibar-artichuela",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-25",
+      "tramo": "espeluy-jaen:mengibar-artichuela:jaen",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-26",
+      "tramo": "espeluy-jaen:bif-espeluy-estacion:bif-espeluy-jaen",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-26",
+      "tramo": "espeluy-jaen:bif-espeluy-jaen:mengibar-artichuela",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-26",
+      "tramo": "espeluy-jaen:mengibar-artichuela:jaen",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-27",
+      "tramo": "espeluy-jaen:bif-espeluy-estacion:bif-espeluy-jaen",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-27",
+      "tramo": "espeluy-jaen:bif-espeluy-jaen:mengibar-artichuela",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-27",
+      "tramo": "espeluy-jaen:mengibar-artichuela:jaen",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-28",
+      "tramo": "espeluy-jaen:bif-espeluy-estacion:bif-espeluy-jaen",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-28",
+      "tramo": "espeluy-jaen:bif-espeluy-jaen:mengibar-artichuela",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-28",
+      "tramo": "espeluy-jaen:mengibar-artichuela:jaen",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-29",
+      "tramo": "espeluy-jaen:bif-espeluy-estacion:bif-espeluy-jaen",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-29",
+      "tramo": "espeluy-jaen:bif-espeluy-jaen:mengibar-artichuela",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-29",
+      "tramo": "espeluy-jaen:mengibar-artichuela:jaen",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-30",
+      "tramo": "espeluy-jaen:bif-espeluy-estacion:bif-espeluy-jaen",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-30",
+      "tramo": "espeluy-jaen:bif-espeluy-jaen:mengibar-artichuela",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-30",
+      "tramo": "espeluy-jaen:mengibar-artichuela:jaen",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-31",
+      "tramo": "espeluy-jaen:bif-espeluy-estacion:bif-espeluy-jaen",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-31",
+      "tramo": "espeluy-jaen:bif-espeluy-jaen:mengibar-artichuela",
+      "pasos": 0
+    },
+    {
+      "fecha": "2026-12-31",
+      "tramo": "espeluy-jaen:mengibar-artichuela:jaen",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-01",
+      "tramo": "espeluy-jaen:bif-espeluy-estacion:bif-espeluy-jaen",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-01",
+      "tramo": "espeluy-jaen:bif-espeluy-jaen:mengibar-artichuela",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-01",
+      "tramo": "espeluy-jaen:mengibar-artichuela:jaen",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-02",
+      "tramo": "espeluy-jaen:bif-espeluy-estacion:bif-espeluy-jaen",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-02",
+      "tramo": "espeluy-jaen:bif-espeluy-jaen:mengibar-artichuela",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-02",
+      "tramo": "espeluy-jaen:mengibar-artichuela:jaen",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-03",
+      "tramo": "espeluy-jaen:bif-espeluy-estacion:bif-espeluy-jaen",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-03",
+      "tramo": "espeluy-jaen:bif-espeluy-jaen:mengibar-artichuela",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-03",
+      "tramo": "espeluy-jaen:mengibar-artichuela:jaen",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-04",
+      "tramo": "espeluy-jaen:bif-espeluy-estacion:bif-espeluy-jaen",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-04",
+      "tramo": "espeluy-jaen:bif-espeluy-jaen:mengibar-artichuela",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-04",
+      "tramo": "espeluy-jaen:mengibar-artichuela:jaen",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-05",
+      "tramo": "espeluy-jaen:bif-espeluy-estacion:bif-espeluy-jaen",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-05",
+      "tramo": "espeluy-jaen:bif-espeluy-jaen:mengibar-artichuela",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-05",
+      "tramo": "espeluy-jaen:mengibar-artichuela:jaen",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-06",
+      "tramo": "espeluy-jaen:bif-espeluy-estacion:bif-espeluy-jaen",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-06",
+      "tramo": "espeluy-jaen:bif-espeluy-jaen:mengibar-artichuela",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-06",
+      "tramo": "espeluy-jaen:mengibar-artichuela:jaen",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-07",
+      "tramo": "espeluy-jaen:bif-espeluy-estacion:bif-espeluy-jaen",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-07",
+      "tramo": "espeluy-jaen:bif-espeluy-jaen:mengibar-artichuela",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-07",
+      "tramo": "espeluy-jaen:mengibar-artichuela:jaen",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-08",
+      "tramo": "espeluy-jaen:bif-espeluy-estacion:bif-espeluy-jaen",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-08",
+      "tramo": "espeluy-jaen:bif-espeluy-jaen:mengibar-artichuela",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-08",
+      "tramo": "espeluy-jaen:mengibar-artichuela:jaen",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-09",
+      "tramo": "espeluy-jaen:bif-espeluy-estacion:bif-espeluy-jaen",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-09",
+      "tramo": "espeluy-jaen:bif-espeluy-jaen:mengibar-artichuela",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-09",
+      "tramo": "espeluy-jaen:mengibar-artichuela:jaen",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-10",
+      "tramo": "espeluy-jaen:bif-espeluy-estacion:bif-espeluy-jaen",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-10",
+      "tramo": "espeluy-jaen:bif-espeluy-jaen:mengibar-artichuela",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-10",
+      "tramo": "espeluy-jaen:mengibar-artichuela:jaen",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-11",
+      "tramo": "espeluy-jaen:bif-espeluy-estacion:bif-espeluy-jaen",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-11",
+      "tramo": "espeluy-jaen:bif-espeluy-jaen:mengibar-artichuela",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-11",
+      "tramo": "espeluy-jaen:mengibar-artichuela:jaen",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-12",
+      "tramo": "espeluy-jaen:bif-espeluy-estacion:bif-espeluy-jaen",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-12",
+      "tramo": "espeluy-jaen:bif-espeluy-jaen:mengibar-artichuela",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-12",
+      "tramo": "espeluy-jaen:mengibar-artichuela:jaen",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-13",
+      "tramo": "espeluy-jaen:bif-espeluy-estacion:bif-espeluy-jaen",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-13",
+      "tramo": "espeluy-jaen:bif-espeluy-jaen:mengibar-artichuela",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-13",
+      "tramo": "espeluy-jaen:mengibar-artichuela:jaen",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-14",
+      "tramo": "espeluy-jaen:bif-espeluy-estacion:bif-espeluy-jaen",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-14",
+      "tramo": "espeluy-jaen:bif-espeluy-jaen:mengibar-artichuela",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-14",
+      "tramo": "espeluy-jaen:mengibar-artichuela:jaen",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-15",
+      "tramo": "espeluy-jaen:bif-espeluy-estacion:bif-espeluy-jaen",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-15",
+      "tramo": "espeluy-jaen:bif-espeluy-jaen:mengibar-artichuela",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-15",
+      "tramo": "espeluy-jaen:mengibar-artichuela:jaen",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-16",
+      "tramo": "espeluy-jaen:bif-espeluy-estacion:bif-espeluy-jaen",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-16",
+      "tramo": "espeluy-jaen:bif-espeluy-jaen:mengibar-artichuela",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-16",
+      "tramo": "espeluy-jaen:mengibar-artichuela:jaen",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-17",
+      "tramo": "espeluy-jaen:bif-espeluy-estacion:bif-espeluy-jaen",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-17",
+      "tramo": "espeluy-jaen:bif-espeluy-jaen:mengibar-artichuela",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-17",
+      "tramo": "espeluy-jaen:mengibar-artichuela:jaen",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-18",
+      "tramo": "espeluy-jaen:bif-espeluy-estacion:bif-espeluy-jaen",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-18",
+      "tramo": "espeluy-jaen:bif-espeluy-jaen:mengibar-artichuela",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-18",
+      "tramo": "espeluy-jaen:mengibar-artichuela:jaen",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-19",
+      "tramo": "espeluy-jaen:bif-espeluy-estacion:bif-espeluy-jaen",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-19",
+      "tramo": "espeluy-jaen:bif-espeluy-jaen:mengibar-artichuela",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-19",
+      "tramo": "espeluy-jaen:mengibar-artichuela:jaen",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-20",
+      "tramo": "espeluy-jaen:bif-espeluy-estacion:bif-espeluy-jaen",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-20",
+      "tramo": "espeluy-jaen:bif-espeluy-jaen:mengibar-artichuela",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-20",
+      "tramo": "espeluy-jaen:mengibar-artichuela:jaen",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-21",
+      "tramo": "espeluy-jaen:bif-espeluy-estacion:bif-espeluy-jaen",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-21",
+      "tramo": "espeluy-jaen:bif-espeluy-jaen:mengibar-artichuela",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-21",
+      "tramo": "espeluy-jaen:mengibar-artichuela:jaen",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-22",
+      "tramo": "espeluy-jaen:bif-espeluy-estacion:bif-espeluy-jaen",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-22",
+      "tramo": "espeluy-jaen:bif-espeluy-jaen:mengibar-artichuela",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-22",
+      "tramo": "espeluy-jaen:mengibar-artichuela:jaen",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-23",
+      "tramo": "espeluy-jaen:bif-espeluy-estacion:bif-espeluy-jaen",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-23",
+      "tramo": "espeluy-jaen:bif-espeluy-jaen:mengibar-artichuela",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-23",
+      "tramo": "espeluy-jaen:mengibar-artichuela:jaen",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-24",
+      "tramo": "espeluy-jaen:bif-espeluy-estacion:bif-espeluy-jaen",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-24",
+      "tramo": "espeluy-jaen:bif-espeluy-jaen:mengibar-artichuela",
+      "pasos": 0
+    },
+    {
+      "fecha": "2027-01-24",
+      "tramo": "espeluy-jaen:mengibar-artichuela:jaen",
+      "pasos": 0
+    }
+  ],
+  "cierres": [
+    {
+      "date": "2026-12-19",
+      "segment_id": "enlace-espeluy:bif-espeluy-linares:bif-espeluy-jaen",
+      "start": "00:00",
+      "end": "23:59",
+      "interrumpido": "enlace-espeluy-sin-trenes-2026-09-06"
+    },
+    {
+      "date": "2026-12-20",
+      "segment_id": "espeluy-jaen:bif-espeluy-estacion:bif-espeluy-jaen",
+      "start": "00:00",
+      "end": "23:59",
+      "interrumpido": "espeluy-jaen-sin-trenes-2026-09-06"
+    },
+    {
+      "date": "2026-12-21",
+      "segment_id": "espeluy-jaen:bif-espeluy-jaen:mengibar-artichuela",
+      "start": "00:00",
+      "end": "23:59",
+      "interrumpido": "espeluy-jaen-sin-trenes-2026-09-06"
+    },
+    {
+      "date": "2026-12-24",
+      "segment_id": "espeluy-jaen:mengibar-artichuela:jaen",
+      "start": "00:00",
+      "end": "23:59",
+      "interrumpido": "espeluy-jaen-sin-trenes-2026-09-06"
+    },
+    {
+      "date": "2026-12-25",
+      "segment_id": "convencional-madrid-alcazar-cordoba:bif-espeluy-linares:bif-espeluy-estacion",
+      "start": "00:00",
+      "end": "23:59",
+      "interrumpido": "convencional-obras-autopista-ferroviaria-2026-09-06"
+    },
+    {
+      "date": "2026-12-31",
+      "segment_id": "convencional-madrid-alcazar-cordoba:bif-espeluy-estacion:espeluy",
+      "start": "00:00",
+      "end": "23:59",
+      "interrumpido": "convencional-obras-autopista-ferroviaria-2026-09-06"
+    },
+    {
+      "date": "2027-01-01",
+      "segment_id": "convencional-madrid-alcazar-cordoba:linares-baeza:bif-espeluy-linares",
+      "start": "00:00",
+      "end": "23:59",
+      "interrumpido": "convencional-obras-autopista-ferroviaria-2026-09-06"
+    },
+    {
+      "date": "2027-01-06",
+      "segment_id": "convencional-madrid-alcazar-cordoba:espeluy:andujar",
+      "start": "00:00",
+      "end": "23:59",
+      "interrumpido": "convencional-obras-autopista-ferroviaria-2026-09-06"
+    },
+    {
+      "date": "2027-01-24",
+      "segment_id": "enlace-espeluy:bif-espeluy-linares:bif-espeluy-jaen",
+      "start": "00:00",
+      "end": "23:59",
+      "interrumpido": "enlace-espeluy-sin-trenes-2026-09-06"
+    }
+  ],
+  "ejemplos": [
+    {
+      "k": "co19",
+      "date": "2026-12-19",
+      "viajeros": 0
+    },
+    {
+      "k": "co19",
+      "date": "2026-12-20",
+      "viajeros": 0
+    },
+    {
+      "k": "co19",
+      "date": "2026-12-21",
+      "viajeros": 0
+    },
+    {
+      "k": "co19",
+      "date": "2026-12-24",
+      "viajeros": 0
+    },
+    {
+      "k": "co19",
+      "date": "2026-12-25",
+      "viajeros": 0
+    },
+    {
+      "k": "co19",
+      "date": "2026-12-31",
+      "viajeros": 0
+    },
+    {
+      "k": "co19",
+      "date": "2027-01-01",
+      "viajeros": 0
+    },
+    {
+      "k": "co19",
+      "date": "2027-01-06",
+      "viajeros": 0
+    },
+    {
+      "k": "co19",
+      "date": "2027-01-24",
+      "viajeros": 0
+    },
+    {
+      "k": "co20",
+      "date": "2026-12-19",
+      "viajeros": 0
+    },
+    {
+      "k": "co20",
+      "date": "2026-12-20",
+      "viajeros": 0
+    },
+    {
+      "k": "co20",
+      "date": "2026-12-21",
+      "viajeros": 0
+    },
+    {
+      "k": "co20",
+      "date": "2026-12-24",
+      "viajeros": 0
+    },
+    {
+      "k": "co20",
+      "date": "2026-12-25",
+      "viajeros": 0
+    },
+    {
+      "k": "co20",
+      "date": "2026-12-31",
+      "viajeros": 0
+    },
+    {
+      "k": "co20",
+      "date": "2027-01-01",
+      "viajeros": 0
+    },
+    {
+      "k": "co20",
+      "date": "2027-01-06",
+      "viajeros": 0
+    },
+    {
+      "k": "co20",
+      "date": "2027-01-24",
+      "viajeros": 0
+    },
+    {
+      "k": "co21",
+      "date": "2026-12-19",
+      "viajeros": 0
+    },
+    {
+      "k": "co21",
+      "date": "2026-12-20",
+      "viajeros": 0
+    },
+    {
+      "k": "co21",
+      "date": "2026-12-21",
+      "viajeros": 0
+    },
+    {
+      "k": "co21",
+      "date": "2026-12-24",
+      "viajeros": 0
+    },
+    {
+      "k": "co21",
+      "date": "2026-12-25",
+      "viajeros": 0
+    },
+    {
+      "k": "co21",
+      "date": "2026-12-31",
+      "viajeros": 0
+    },
+    {
+      "k": "co21",
+      "date": "2027-01-01",
+      "viajeros": 0
+    },
+    {
+      "k": "co21",
+      "date": "2027-01-06",
+      "viajeros": 0
+    },
+    {
+      "k": "co21",
+      "date": "2027-01-24",
+      "viajeros": 0
+    },
+    {
+      "k": "co22",
+      "date": "2026-12-19",
+      "viajeros": 0
+    },
+    {
+      "k": "co22",
+      "date": "2026-12-20",
+      "viajeros": 0
+    },
+    {
+      "k": "co22",
+      "date": "2026-12-21",
+      "viajeros": 0
+    },
+    {
+      "k": "co22",
+      "date": "2026-12-24",
+      "viajeros": 0
+    },
+    {
+      "k": "co22",
+      "date": "2026-12-25",
+      "viajeros": 0
+    },
+    {
+      "k": "co22",
+      "date": "2026-12-31",
+      "viajeros": 0
+    },
+    {
+      "k": "co22",
+      "date": "2027-01-01",
+      "viajeros": 0
+    },
+    {
+      "k": "co22",
+      "date": "2027-01-06",
+      "viajeros": 0
+    },
+    {
+      "k": "co22",
+      "date": "2027-01-24",
+      "viajeros": 0
+    },
+    {
+      "k": "ja1",
+      "date": "2026-12-19",
+      "viajeros": 0
+    },
+    {
+      "k": "ja1",
+      "date": "2026-12-20",
+      "viajeros": 0
+    },
+    {
+      "k": "ja1",
+      "date": "2026-12-21",
+      "viajeros": 0
+    },
+    {
+      "k": "ja1",
+      "date": "2026-12-24",
+      "viajeros": 0
+    },
+    {
+      "k": "ja1",
+      "date": "2026-12-25",
+      "viajeros": 0
+    },
+    {
+      "k": "ja1",
+      "date": "2026-12-31",
+      "viajeros": 0
+    },
+    {
+      "k": "ja1",
+      "date": "2027-01-01",
+      "viajeros": 0
+    },
+    {
+      "k": "ja1",
+      "date": "2027-01-06",
+      "viajeros": 0
+    },
+    {
+      "k": "ja1",
+      "date": "2027-01-24",
+      "viajeros": 0
+    },
+    {
+      "k": "ja2",
+      "date": "2026-12-19",
+      "viajeros": 0
+    },
+    {
+      "k": "ja2",
+      "date": "2026-12-20",
+      "viajeros": 0
+    },
+    {
+      "k": "ja2",
+      "date": "2026-12-21",
+      "viajeros": 0
+    },
+    {
+      "k": "ja2",
+      "date": "2026-12-24",
+      "viajeros": 0
+    },
+    {
+      "k": "ja2",
+      "date": "2026-12-25",
+      "viajeros": 0
+    },
+    {
+      "k": "ja2",
+      "date": "2026-12-31",
+      "viajeros": 0
+    },
+    {
+      "k": "ja2",
+      "date": "2027-01-01",
+      "viajeros": 0
+    },
+    {
+      "k": "ja2",
+      "date": "2027-01-06",
+      "viajeros": 0
+    },
+    {
+      "k": "ja2",
+      "date": "2027-01-24",
+      "viajeros": 0
+    },
+    {
+      "k": "ja3",
+      "date": "2026-12-19",
+      "viajeros": 0
+    },
+    {
+      "k": "ja3",
+      "date": "2026-12-20",
+      "viajeros": 0
+    },
+    {
+      "k": "ja3",
+      "date": "2026-12-21",
+      "viajeros": 0
+    },
+    {
+      "k": "ja3",
+      "date": "2026-12-24",
+      "viajeros": 0
+    },
+    {
+      "k": "ja3",
+      "date": "2026-12-25",
+      "viajeros": 0
+    },
+    {
+      "k": "ja3",
+      "date": "2026-12-31",
+      "viajeros": 0
+    },
+    {
+      "k": "ja3",
+      "date": "2027-01-01",
+      "viajeros": 0
+    },
+    {
+      "k": "ja3",
+      "date": "2027-01-06",
+      "viajeros": 0
+    },
+    {
+      "k": "ja3",
+      "date": "2027-01-24",
+      "viajeros": 0
+    },
+    {
+      "k": "es1",
+      "date": "2026-12-19",
+      "viajeros": 0
+    },
+    {
+      "k": "es1",
+      "date": "2026-12-20",
+      "viajeros": 0
+    },
+    {
+      "k": "es1",
+      "date": "2026-12-21",
+      "viajeros": 0
+    },
+    {
+      "k": "es1",
+      "date": "2026-12-24",
+      "viajeros": 0
+    },
+    {
+      "k": "es1",
+      "date": "2026-12-25",
+      "viajeros": 0
+    },
+    {
+      "k": "es1",
+      "date": "2026-12-31",
+      "viajeros": 0
+    },
+    {
+      "k": "es1",
+      "date": "2027-01-01",
+      "viajeros": 0
+    },
+    {
+      "k": "es1",
+      "date": "2027-01-06",
+      "viajeros": 0
+    },
+    {
+      "k": "es1",
+      "date": "2027-01-24",
+      "viajeros": 0
+    }
+  ],
+  "rutas": [
+    {
+      "from": "linares-baeza",
+      "to": "jaen",
+      "km": 55.6,
+      "rodeando": 59.4
+    },
+    {
+      "from": "jaen",
+      "to": "linares-baeza",
+      "km": 55.6,
+      "rodeando": 59.4
+    },
+    {
+      "from": "madrid-puerta-de-atocha",
+      "to": "jaen",
+      "km": 369.2,
+      "rodeando": 373
+    },
+    {
+      "from": "jaen",
+      "to": "madrid-puerta-de-atocha",
+      "km": 369.2,
+      "rodeando": 373
+    },
+    {
+      "from": "cordoba",
+      "to": "jaen",
+      "km": 134,
+      "rodeando": 134
+    },
+    {
+      "from": "jaen",
+      "to": "cordoba",
+      "km": 134,
+      "rodeando": 134
+    }
+  ],
+  "avisos": [
+    {
+      "id": "convencional-obras-autopista-ferroviaria-2026-09-06",
+      "kind": "interrupcion",
+      "status": "vigente",
+      "line_id": "convencional-madrid-alcazar-cordoba",
+      "from_node_id": "almuradiel-viso-del-marques",
+      "to_node_id": "alcolea-de-cordoba",
+      "from_name": "Almuradiel-Viso del Marqués",
+      "to_name": "Alcolea de Córdoba",
+      "km_from": 254.941,
+      "km_to": 429.199,
+      "segment_ids": [
+        "convencional-madrid-alcazar-cordoba:almuradiel-viso-del-marques:venta-de-cardenas",
+        "convencional-madrid-alcazar-cordoba:venta-de-cardenas:vilches",
+        "convencional-madrid-alcazar-cordoba:vilches:vadollano",
+        "convencional-madrid-alcazar-cordoba:vadollano:linares-baeza",
+        "convencional-madrid-alcazar-cordoba:linares-baeza:bif-espeluy-linares",
+        "convencional-madrid-alcazar-cordoba:bif-espeluy-linares:bif-espeluy-estacion",
+        "convencional-madrid-alcazar-cordoba:bif-espeluy-estacion:espeluy",
+        "convencional-madrid-alcazar-cordoba:espeluy:andujar",
+        "convencional-madrid-alcazar-cordoba:andujar:villa-del-rio",
+        "convencional-madrid-alcazar-cordoba:villa-del-rio:montoro",
+        "convencional-madrid-alcazar-cordoba:montoro:alcolea-de-cordoba"
+      ],
+      "node_id": null,
+      "node_name": null,
+      "geometry": null,
+      "start_date": "2026-09-06",
+      "expected_end_date": null,
+      "expected_end_text": "otoño de 2027",
+      "ended_on": null,
+      "title": null,
+      "reason": "Obras de adaptación de la línea a la autopista ferroviaria Algeciras–Madrid–Zaragoza: ampliación del gálibo de túneles y otras estructuras.",
+      "note": "Se cambia al autobús en Almuradiel-Viso del Marqués desde Madrid y Barcelona y en Córdoba desde Sevilla. Los trenes del Valle del Guadalquivir llegan hasta Alcolea de Córdoba. Adif sitúa el comienzo de las obras en Venta de Cárdenas y prevé acabarlas en otoño de 2027. El servicio a Jaén desde Córdoba ya se hacía por carretera por los daños de un temporal. El calendario de Adif de noviembre distingue el corte de Alcolea a Venta de Cárdenas, previsto hasta el 6 de septiembre de 2027, y los cortes por fases entre Venta de Cárdenas y Almuradiel. Son fechas de obra.",
+      "milestones": [],
+      "sources": [
+        {
+          "id": "adif-aviso-obras-autopista-ferroviaria",
+          "name": "Aviso «Obras autopista ferroviaria Algeciras-Zaragoza»",
+          "publisher": "Adif",
+          "url": "https://www.adif.es/w/obras-autopista-ferroviaria-algeciras-zaragoza"
+        },
+        {
+          "id": "renfe-md-almuradiel-2026-12-17",
+          "name": "Transbordo en Almuradiel y servicio por carretera de Linares-Baeza a Almería",
+          "publisher": "Renfe",
+          "url": "https://grupo.renfe.com/es/es/sala-de-prensa/noticias/2026/07/modificacion-servicio-media-distancia-jaen-madrid-e-almeria-madrid"
+        },
+        {
+          "id": "renfe-proximidad-cordoba-2026-12-17",
+          "name": "Servicio por carretera entre Jaén y Córdoba",
+          "publisher": "Renfe",
+          "url": "https://grupo.renfe.com/es/es/sala-de-prensa/avisos/2026/marzo/pat-md-jaen-cordoba"
+        },
+        {
+          "id": "adif-salidas-y-llegadas",
+          "name": "Salidas y llegadas de las estaciones de Santa Cruz de Mudela, Jaén, Ciudad Real, Puertollano y Córdoba",
+          "publisher": "Adif",
+          "url": "https://www.adif.es/viajeros/estaciones"
+        },
+        {
+          "id": "adif-nota-obras-autopista-ferroviaria-2026-07",
+          "name": "Inicio de las obras de adaptación del tramo Madrid–Algeciras a la autopista ferroviaria",
+          "publisher": "Adif",
+          "url": "https://www.adif.es/w/inicio-trabajos-madrid-algeciras-autopista-ferroviaria"
+        },
+        {
+          "id": "adif-rtc-2026-11-autopista",
+          "name": "Restricciones temporales de capacidad de Adif de noviembre de 2026",
+          "publisher": "Adif",
+          "url": "https://www.adif.es/documents/d/adif-av/20261126_07_dr_av_2026_rtc#page=35"
+        }
+      ],
+      "checked_on": "2026-12-20",
+      "schedule_note": "Horario publicado; sin circulación real desde el 6 de septiembre de 2026 (Adif)."
+    },
+    {
+      "id": "espeluy-jaen-sin-trenes-2026-09-06",
+      "kind": "interrupcion",
+      "status": "vigente",
+      "line_id": "espeluy-jaen",
+      "from_node_id": "bif-espeluy-estacion",
+      "to_node_id": "jaen",
+      "from_name": "Bifurcación de Espelúy lado estación",
+      "to_name": "Jaén",
+      "km_from": 0,
+      "km_to": 32.258,
+      "segment_ids": [
+        "espeluy-jaen:bif-espeluy-estacion:bif-espeluy-jaen",
+        "espeluy-jaen:bif-espeluy-jaen:mengibar-artichuela",
+        "espeluy-jaen:mengibar-artichuela:jaen"
+      ],
+      "node_id": null,
+      "node_name": null,
+      "geometry": null,
+      "start_date": "2026-09-06",
+      "expected_end_date": null,
+      "expected_end_text": "otoño de 2027",
+      "ended_on": null,
+      "title": null,
+      "reason": "Los trenes de Jaén hacen por carretera su recorrido hasta Almuradiel-Viso del Marqués y hasta Córdoba, por las obras de la línea Madrid – Córdoba para la autopista ferroviaria Algeciras–Madrid–Zaragoza.",
+      "note": "Desde Madrid se cambia al autobús en Almuradiel-Viso del Marqués. Desde Cádiz y Sevilla se cambia en Córdoba. En sentido contrario se toma el tren en esas mismas estaciones. Para el viaje hacia Córdoba o desde allí, Renfe indica un taxi en Espelúy. Las obras se concentran en la línea principal. No hay fecha confirmada de vuelta de los trenes a Jaén.",
+      "milestones": [],
+      "sources": [
+        {
+          "id": "renfe-md-almuradiel-2026-12-17",
+          "name": "Transbordo en Almuradiel y servicio por carretera de Linares-Baeza a Almería",
+          "publisher": "Renfe",
+          "url": "https://grupo.renfe.com/es/es/sala-de-prensa/noticias/2026/07/modificacion-servicio-media-distancia-jaen-madrid-e-almeria-madrid"
+        },
+        {
+          "id": "renfe-proximidad-cordoba-2026-12-17",
+          "name": "Servicio por carretera entre Jaén y Córdoba",
+          "publisher": "Renfe",
+          "url": "https://grupo.renfe.com/es/es/sala-de-prensa/avisos/2026/marzo/pat-md-jaen-cordoba"
+        },
+        {
+          "id": "adif-salidas-y-llegadas",
+          "name": "Salidas y llegadas de las estaciones de Santa Cruz de Mudela, Jaén, Ciudad Real, Puertollano y Córdoba",
+          "publisher": "Adif",
+          "url": "https://www.adif.es/viajeros/estaciones"
+        },
+        {
+          "id": "adif-nota-obras-autopista-ferroviaria-2026-07",
+          "name": "Inicio de las obras de adaptación del tramo Madrid–Algeciras a la autopista ferroviaria",
+          "publisher": "Adif",
+          "url": "https://www.adif.es/w/inicio-trabajos-madrid-algeciras-autopista-ferroviaria"
+        },
+        {
+          "id": "adif-rtc-2026-11-autopista",
+          "name": "Restricciones temporales de capacidad de Adif de noviembre de 2026",
+          "publisher": "Adif",
+          "url": "https://www.adif.es/documents/d/adif-av/20261126_07_dr_av_2026_rtc#page=35"
+        }
+      ],
+      "checked_on": "2026-12-20",
+      "schedule_note": "Horario publicado; sin circulación real desde el 6 de septiembre de 2026 (Renfe)."
+    },
+    {
+      "id": "enlace-espeluy-sin-trenes-2026-09-06",
+      "kind": "interrupcion",
+      "status": "vigente",
+      "line_id": "enlace-espeluy",
+      "from_node_id": "bif-espeluy-linares",
+      "to_node_id": "bif-espeluy-jaen",
+      "from_name": "Bifurcación de Espelúy lado Linares",
+      "to_name": "Bifurcación de Espelúy lado Jaén",
+      "km_from": 0,
+      "km_to": 0.96,
+      "segment_ids": [
+        "enlace-espeluy:bif-espeluy-linares:bif-espeluy-jaen"
+      ],
+      "node_id": null,
+      "node_name": null,
+      "geometry": null,
+      "start_date": "2026-09-06",
+      "expected_end_date": null,
+      "expected_end_text": "otoño de 2027",
+      "ended_on": null,
+      "title": null,
+      "reason": "Sin trenes de viajeros por el enlace directo de Espelúy durante las obras de la línea de Madrid a Córdoba.",
+      "note": "Los Media Distancia de Madrid a Jaén hacen por carretera el trayecto entre Almuradiel-Viso del Marqués y Jaén en ambos sentidos. Sigue pendiente la fecha de vuelta de los trenes.",
+      "milestones": [],
+      "sources": [
+        {
+          "id": "renfe-md-almuradiel-2026-12-17",
+          "name": "Transbordo en Almuradiel y servicio por carretera de Linares-Baeza a Almería",
+          "publisher": "Renfe",
+          "url": "https://grupo.renfe.com/es/es/sala-de-prensa/noticias/2026/07/modificacion-servicio-media-distancia-jaen-madrid-e-almeria-madrid"
+        },
+        {
+          "id": "renfe-proximidad-cordoba-2026-12-17",
+          "name": "Servicio por carretera entre Jaén y Córdoba",
+          "publisher": "Renfe",
+          "url": "https://grupo.renfe.com/es/es/sala-de-prensa/avisos/2026/marzo/pat-md-jaen-cordoba"
+        },
+        {
+          "id": "adif-salidas-y-llegadas",
+          "name": "Salidas y llegadas de las estaciones de Santa Cruz de Mudela, Jaén, Ciudad Real, Puertollano y Córdoba",
+          "publisher": "Adif",
+          "url": "https://www.adif.es/viajeros/estaciones"
+        },
+        {
+          "id": "adif-nota-obras-autopista-ferroviaria-2026-07",
+          "name": "Inicio de las obras de adaptación del tramo Madrid–Algeciras a la autopista ferroviaria",
+          "publisher": "Adif",
+          "url": "https://www.adif.es/w/inicio-trabajos-madrid-algeciras-autopista-ferroviaria"
+        },
+        {
+          "id": "adif-rtc-2026-11-autopista",
+          "name": "Restricciones temporales de capacidad de Adif de noviembre de 2026",
+          "publisher": "Adif",
+          "url": "https://www.adif.es/documents/d/adif-av/20261126_07_dr_av_2026_rtc#page=35"
+        }
+      ],
+      "checked_on": "2026-12-20",
+      "schedule_note": "Horario publicado; sin circulación real desde el 6 de septiembre de 2026 (Renfe)."
+    }
+  ]
+}
