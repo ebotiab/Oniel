@@ -40,6 +40,72 @@
             42.3560561
           ],
           "to": [
+            -7.9206309,
+            42.3609162
+          ]
+        },
+        {
+          "source_id": "ign-a-burata-082",
+          "file": "raw/ign/a-burata-082_2026-12-20.geojson",
+          "geojson_id": "a-burata-082",
+          "from": [
+            -7.9206309,
+            42.3609162
+          ],
+          "to": [
+            -7.9604825,
+            42.3816676
+          ]
+        },
+        {
+          "source_id": "osm-relation-4777980",
+          "file": "raw/osm/relation_4777980_lav_olmedo_zamora_galicia_2026-11-14.json",
+          "relation_id": 4777980,
+          "from": [
+            -7.9604825,
+            42.3816676
+          ],
+          "to": [
+            -8.1041937,
+            42.5415798
+          ]
+        },
+        {
+          "source_id": "ign-outeiro-082",
+          "file": "raw/ign/outeiro-082_2026-12-20.geojson",
+          "geojson_id": "outeiro-082",
+          "from": [
+            -8.1041937,
+            42.5415798
+          ],
+          "to": [
+            -8.1099123,
+            42.5669231
+          ]
+        },
+        {
+          "source_id": "osm-relation-4777980",
+          "file": "raw/osm/relation_4777980_lav_olmedo_zamora_galicia_2026-11-14.json",
+          "relation_id": 4777980,
+          "from": [
+            -8.1099123,
+            42.5669231
+          ],
+          "to": [
+            -8.5467906,
+            42.8695566
+          ]
+        },
+        {
+          "source_id": "osm-vias-santiago-sur",
+          "file": "raw/osm/vias_santiago_sur_2026-11-18.json",
+          "way_id": 39254909,
+          "trim": true,
+          "from": [
+            -8.5467906,
+            42.8695566
+          ],
+          "to": [
             -8.5451964,
             42.8704417
           ]

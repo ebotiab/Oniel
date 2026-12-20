@@ -33,7 +33,7 @@ def test_la_842_une_las_agujas_sin_duplicar_el_acceso_compartido() -> None:
     assert (tramo.tracks, tramo.max_speed_kmh, enlace.spec.line.gauge_mm) == (1, 50, 1668)
     assert tramo.length_km == pytest.approx(1.011, abs=0.001)
     assert enlace.spec.line.reference_length_km == 1.054
-    for node, madre, km in ((enlace.nodes[0], ourense, 85.702), (enlace.nodes[-1], eje, 63.568)):
+    for node, madre, km in ((enlace.nodes[0], ourense, 85.701), (enlace.nodes[-1], eje, 63.568)):
         propietario = madre.node(node.spec.id)
         assert propietario.spec.position == node.spec.position
         assert propietario.km == pytest.approx(km, abs=0.001)
@@ -42,7 +42,7 @@ def test_la_842_une_las_agujas_sin_duplicar_el_acceso_compartido() -> None:
         0.735, abs=0.001
     )
     assert not any(c.id == enlace.spec.line.id for c in ourense.spec.connections)
-    for madre, km in ((ourense, 87.841), (eje, 155.252)):
+    for madre, km in ((ourense, 88.001), (eje, 155.252)):
         assert sum(t.length_km for t in madre.segments) == pytest.approx(km, abs=0.001)
 
 
@@ -135,10 +135,10 @@ def test_el_permiso_solo_vale_entre_los_brazos_de_santiago() -> None:
             (178.6, 53, []),
             (180.3, 56, []),
             (180.5, 58, []),
-            (181.6, 54, ["santiago"]),
-            (181.8, 56, ["santiago"]),
-            (183.5, 59, ["santiago"]),
-            (183.7, 61, ["santiago"]),
+            (181.8, 54, ["santiago"]),
+            (182.0, 56, ["santiago"]),
+            (183.7, 59, ["santiago"]),
+            (183.9, 61, ["santiago"]),
             (219.9, 95, []),
             (220.1, 96, []),
             (221.7, 99, []),

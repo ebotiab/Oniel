@@ -27,6 +27,214 @@
             42.3560561
           ],
           "to": [
+            -7.9871679,
+            42.3817836
+          ]
+        },
+        {
+          "source_id": "ign-maside-822",
+          "file": "raw/ign/maside-sur-822_2026-12-20.geojson",
+          "geojson_id": "maside-sur-822",
+          "from": [
+            -7.9871679,
+            42.3817836
+          ],
+          "to": [
+            -7.9825056,
+            42.384869
+          ]
+        },
+        {
+          "file": "raw/osm/relation_11109438_linea_zamora_a_coruna_2026-11-14.json",
+          "relation_id": 11109438,
+          "source_id": "osm-relation-11109438",
+          "from": [
+            -7.9825056,
+            42.384869
+          ],
+          "to": [
+            -7.9799317,
+            42.3908853
+          ]
+        },
+        {
+          "source_id": "ign-maside-822",
+          "file": "raw/ign/maside-centro-822_2026-12-20.geojson",
+          "geojson_id": "maside-centro-822",
+          "from": [
+            -7.9799317,
+            42.3908853
+          ],
+          "to": [
+            -7.983849,
+            42.3955878
+          ]
+        },
+        {
+          "file": "raw/osm/relation_11109438_linea_zamora_a_coruna_2026-11-14.json",
+          "relation_id": 11109438,
+          "source_id": "osm-relation-11109438",
+          "from": [
+            -7.983849,
+            42.3955878
+          ],
+          "to": [
+            -7.9748845,
+            42.4021588
+          ]
+        },
+        {
+          "source_id": "ign-maside-822",
+          "file": "raw/ign/maside-norte-822_2026-12-20.geojson",
+          "geojson_id": "maside-norte-822",
+          "from": [
+            -7.9748845,
+            42.4021588
+          ],
+          "to": [
+            -7.9776644,
+            42.4081892
+          ]
+        },
+        {
+          "file": "raw/osm/relation_11109438_linea_zamora_a_coruna_2026-11-14.json",
+          "relation_id": 11109438,
+          "source_id": "osm-relation-11109438",
+          "from": [
+            -7.9776644,
+            42.4081892
+          ],
+          "to": [
+            -7.9822745,
+            42.4079836
+          ]
+        },
+        {
+          "source_id": "ign-maside-822",
+          "file": "raw/ign/maside-friela-822_2026-12-20.geojson",
+          "geojson_id": "maside-friela-822",
+          "from": [
+            -7.9822745,
+            42.4079836
+          ],
+          "to": [
+            -7.9870933,
+            42.4046225
+          ]
+        },
+        {
+          "file": "raw/osm/relation_11109438_linea_zamora_a_coruna_2026-11-14.json",
+          "relation_id": 11109438,
+          "source_id": "osm-relation-11109438",
+          "from": [
+            -7.9870933,
+            42.4046225
+          ],
+          "to": [
+            -8.1152451,
+            42.4370588
+          ]
+        },
+        {
+          "source_id": "ign-carballino-822",
+          "file": "raw/ign/carballino-822_2026-12-20.geojson",
+          "geojson_id": "carballino-822",
+          "from": [
+            -8.1152451,
+            42.4370588
+          ],
+          "to": [
+            -8.1259987,
+            42.4352479
+          ]
+        },
+        {
+          "file": "raw/osm/relation_11109438_linea_zamora_a_coruna_2026-11-14.json",
+          "relation_id": 11109438,
+          "source_id": "osm-relation-11109438",
+          "from": [
+            -8.1259987,
+            42.4352479
+          ],
+          "to": [
+            -8.1492146,
+            42.4645466
+          ]
+        },
+        {
+          "source_id": "ign-irixo-822",
+          "file": "raw/ign/irixo-sur-822_2026-12-20.geojson",
+          "geojson_id": "irixo-sur-822",
+          "from": [
+            -8.1492146,
+            42.4645466
+          ],
+          "to": [
+            -8.1524734,
+            42.4678216
+          ]
+        },
+        {
+          "file": "raw/osm/relation_11109438_linea_zamora_a_coruna_2026-11-14.json",
+          "relation_id": 11109438,
+          "source_id": "osm-relation-11109438",
+          "from": [
+            -8.1524734,
+            42.4678216
+          ],
+          "to": [
+            -8.144424,
+            42.4800421
+          ]
+        },
+        {
+          "source_id": "ign-irixo-822",
+          "file": "raw/ign/irixo-norte-822_2026-12-20.geojson",
+          "geojson_id": "irixo-norte-822",
+          "from": [
+            -8.144424,
+            42.4800421
+          ],
+          "to": [
+            -8.1400098,
+            42.481153
+          ]
+        },
+        {
+          "file": "raw/osm/relation_11109438_linea_zamora_a_coruna_2026-11-14.json",
+          "relation_id": 11109438,
+          "source_id": "osm-relation-11109438",
+          "from": [
+            -8.1400098,
+            42.481153
+          ],
+          "to": [
+            -8.3014976,
+            42.757338
+          ]
+        },
+        {
+          "source_id": "ign-vedra-822",
+          "file": "raw/ign/vedra-822_2026-12-20.geojson",
+          "geojson_id": "vedra-822",
+          "from": [
+            -8.3014976,
+            42.757338
+          ],
+          "to": [
+            -8.2990476,
+            42.7547218
+          ]
+        },
+        {
+          "file": "raw/osm/relation_11109438_linea_zamora_a_coruna_2026-11-14.json",
+          "relation_id": 11109438,
+          "source_id": "osm-relation-11109438",
+          "from": [
+            -8.2990476,
+            42.7547218
+          ],
+          "to": [
             -8.5334143,
             42.8574666
           ]
