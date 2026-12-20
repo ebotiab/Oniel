@@ -17,7 +17,7 @@
         "pk_km": 0
       }
     ],
-    "description": "La línea une Ávila con Salamanca por Peñaranda de Bracamonte. En Ávila los regionales de Madrid comparten la salida hacia el norte antes de tomar la vía de Cardeñosa.\n\nLos regionales de Príncipe Pío paran en Peñaranda y llegan a la estación principal de Salamanca. Algunos sirven también las otras ocho paradas intermedias. El horario distingue las paradas donde se puede subir al tren de las que solo admiten bajada.\n\nLa línea 122 termina en Salamanca. El esquema continúa por la 120 hasta La Alamedilla, la última parada de los regionales procedentes de Príncipe Pío. En sentido contrario salen de Salamanca principal. Los 111,1 km del catálogo de la RFIG corresponden a la 122.",
+    "description": "La línea une Ávila con Salamanca por Peñaranda de Bracamonte. Al salir de Ávila, los regionales de Madrid comparten con los de Valladolid los primeros metros hacia el norte. Pasan de una vía a otra antes de desviarse hacia Cardeñosa.\n\nLos regionales de Príncipe Pío paran en Peñaranda y llegan a la estación principal de Salamanca. Algunos sirven también las otras ocho paradas intermedias. El horario distingue las paradas donde se puede subir al tren de las que solo admiten bajada.\n\nLa línea 122 termina en Salamanca. El esquema sigue por la 120 hasta La Alamedilla. Allí terminan los regionales de Príncipe Pío y también llegan trenes de Valladolid y Palencia por Medina del Campo. En estos trenes, tanto en Salamanca como en La Alamedilla solo se puede bajar. Para viajar de vuelta hay que salir de la estación principal de Salamanca. Los 111,1 km del catálogo de la RFIG corresponden a la 122.",
     "geometry_source": {
       "source_id": "osm-relation-6016263",
       "parts": [
