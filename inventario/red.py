@@ -22,6 +22,7 @@ from shapely import LineString, Point
 from shapely.ops import substring
 
 import eje_atlantico as atlantico
+import santiago
 from accesos import andenes_malaga, cadiz_stop, city_stop, enlace_los_prados, salida_ciudad_real
 from agujas import accesos_050, verificar_agujas
 from albacete import albacete
@@ -577,7 +578,20 @@ class Network:
         )
         if changed.keys() & atlanticas.keys():
             raise ValueError("Dos correcciones para una misma sección del Eje Atlántico")
+        llegadas_santiago = santiago.trazados(
+            lambda k: checked_path(records, k, base),
+            lambda k: project(lines[k]),
+            atlanticas[atlantico.OSEBE],
+        )
+        if (
+            atlanticas.keys() & llegadas_santiago.keys() != {atlantico.OSEBE}
+            or changed.keys() & llegadas_santiago.keys()
+        ):
+            raise ValueError("Revisar el límite de la 824 en Río Sar")
         changed.update(atlanticas)
+        changed.update(llegadas_santiago)
+        self.points["B0862"] = Point(llegadas_santiago[santiago.CONXO].coords[0])
+        self.points["B0902"] = Point(llegadas_santiago[santiago.CONXO].coords[-1])
         for key, r in lines.items():
             p = r["properties"]
             a, b = p["DEPORIGEN"], p["DEPDESTINO"]

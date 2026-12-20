@@ -589,10 +589,27 @@ RAMAS_DE_EMPALME = {
     "022100120": "miraflores-caspe-reus",
     "022100125": "reus-bif-vila-seca",
     "022100135": "tarragona-barcelona",
+    # Las secciones de la 822 entre Coto da Torre y A Grandeira no
+    # incluyen la vía directa, aunque las bocas de las agujas se toquen.
+    "068220083": "conv-ourense-santiago",
+    "068220111": "conv-ourense-santiago",
+}
+
+# Los dos accesos comunes son propiedad de la ficha de alta velocidad.
+# La vía de la 082 se separa en un extremo de cada sección.
+ACCESOS_OURENSE = {
+    "068220081": "lav-ourense-santiago:ourense:bif-coto-da-torre",
+    "068220114": "lav-ourense-santiago:bif-a-grandeira:bif-conxo",
 }
 
 
 def geometria_de_rama(section, lines, manifest, default):
+    if section in ACCESOS_OURENSE:
+        tramo = ACCESOS_OURENSE[section]
+        name = tramo.split(":")[0]
+        if name not in lines:
+            return None
+        return LineGeometry([manifest[f"lines/{name}.json"]], only=tramo)
     name = RAMAS_DE_EMPALME.get(section)
     if name is None:
         return default

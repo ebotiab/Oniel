@@ -53,6 +53,20 @@ class CambiadorCIM(unittest.TestCase):
         self.assertIsNone(enlaces_del_cim(CELDAS, ESTACIONES[::2], PARTES))
         self.assertIsNone(enlaces_del_cim(CELDAS | {"x:utebo:bif-huesca"}, ESTACIONES, PARTES))
 
+    def test_el_retroceso_en_leon_y_el_cambiador_se_exigen_por_separado(self):
+        ramal = {"x:origen:estadio", "x:estadio:leon", "x:estadio:utebo"}
+        paradas = ["origen", "leon", *ESTACIONES]
+        partes = [["acceso", 1], ["acceso", -1], *PARTES]
+        for vuelta in (False, True):
+            ps = paradas[::-1] if vuelta else paradas
+            traza = [(s, -d) for s, d in reversed(partes)] if vuelta else partes
+            conjunto = CELDAS | ramal
+            self.assertEqual(enlaces_del_cim(conjunto, ps, traza), RUTA | ramal)
+            sin_vuelta = [(k, d) for k, d in traza if k != "acceso"]
+            self.assertIsNone(enlaces_del_cim(conjunto, ps, sin_vuelta))
+            self.assertIsNone(enlaces_del_cim(conjunto, ps[::-1], traza))
+            self.assertIsNone(enlaces_del_cim(conjunto | {"x:leon:utebo"}, ps, traza))
+
     def test_sigue_exigiendo_los_pasos_el_sentido_y_las_paradas_de_la_importacion(self):
         stops = [
             ["001", 0, 0, True, False],

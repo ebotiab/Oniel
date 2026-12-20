@@ -184,6 +184,12 @@ def enlaces_del_cim(segments, stops, parts):
     # siguen impidiendo la asignación.
     candidatos = segments - {acceso}
     ruta = station_path(candidatos, stops)
+    if ruta is None:
+        # El Intercity de Vigo invierte en León. Solo vale el retroceso
+        # documentado por la secuencia de secciones y la parada comercial.
+        proof = expected_reversal(candidatos, stops, parts)
+        if proof is not None:
+            ruta = {tramo for tramo, _ in proof[1]}
     if not ruta or not {entrada, cambio, salida, delicias} <= ruta:
         return None
     grafo = nx.Graph()
