@@ -68,7 +68,7 @@ def compare_catalogue(network, members, parts, base=ROOT):
     for code in sorted(set(lines) - found):
         status = (
             "red autonómica"
-            if code == "RL2"
+            if code in {"RL2", "E1"}
             else "sin entrada propia con ese código en el catálogo, revisar"
         )
         if code == "677000":

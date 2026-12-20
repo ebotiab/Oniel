@@ -15,7 +15,7 @@ from recortar import kind, rows
 
 DAYS = ("monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday")
 ROOT = Path(__file__).resolve().parent
-SOURCES = ("renfe", "rodalies", "fgc", "iryo", "sncf", "ouigo")
+SOURCES = ("renfe", "rodalies", "fgc", "iryo", "sncf", "ouigo", "euskotren")
 OPERATORS = {"rodalies": "renfe"}
 
 
@@ -217,6 +217,10 @@ def inputs(base=ROOT, downloads=None):
         if hashlib.sha256(path.read_bytes()).hexdigest() != record["sha256"]:
             raise ValueError(f"{source}: la huella no coincide con la de la descarga comprobada")
         trains, stops, issues = read_trains(source, path)
+        if source == "euskotren":
+            from recorte_e1 import comprobar
+
+            comprobar(trains, stops)
         # De la edición más reciente a la más antigua. Cada relevo respeta
         # la fecha de entrada efectiva, aunque el fichero incluya el día anterior.
         historic = sorted(
@@ -373,6 +377,10 @@ def station_code(source, stop, stops):
         if uic.startswith("71"):
             return FRENCH_CODES[uic]
         return "FR-" + uic
+    if source == "euskotren":
+        from recorte_e1 import codigo
+
+        return codigo(stops[stop].get("parent_station") or stop)
     if source == "fgc":
         parent = stops[stop].get("parent_station") or stop
         return "78400" if parent == "LE" else "FGC-" + parent
@@ -409,7 +417,7 @@ def category(train: Train):
         return "AV"
     if train.label in {"AVANT", "AVANT EXP"}:
         return "AV+MD"
-    if train.source in {"rodalies", "fgc"} or train.label in {
+    if train.source in {"rodalies", "fgc", "euskotren"} or train.label in {
         "K8",
         "K3",
         "P13",

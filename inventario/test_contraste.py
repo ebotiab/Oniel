@@ -51,7 +51,7 @@ def read(rows, editions=None):
         return load_services(path, editions or {"fecha": "hash"})
 
 
-def contrast(rows):
+def contrast(rows, parciales=None):
     actual, _ = read(rows)
     signature = time_fingerprint(public_calls(source()["paradas"]))
     p = {
@@ -63,10 +63,37 @@ def contrast(rows):
         "observaciones": [],
     }
     network = {"P": {"tramos_oniel": "L:A:B L:B:C", "estado": "pendiente de revisión"}}
-    return reconcile({"P": p}, actual, network, {"001": "A", "003": "C"}, "2026-12-16")
+    return reconcile({"P": p}, actual, network, {"001": "A", "003": "C"}, "2026-12-16", parciales)
 
 
 class Contraste(unittest.TestCase):
+    def test_un_horario_parcial_no_cuenta_como_verificado(self):
+        todas, _, pruebas = contrast([source()], {"renfe": "Faltan días"})
+        self.assertEqual(todas[0][2:5], (2, 2, "horario parcial"))
+        self.assertIn("Faltan días", todas[0][-1])
+        self.assertEqual(pruebas, [])
+        otras, _, pruebas = contrast([source()], {"euskotren": "Faltan días"})
+        self.assertEqual(otras[0][4], "pendiente de comprobar en producción")
+        self.assertTrue(pruebas)
+
+    def test_avisos_e1_exigen_el_calendario_y_la_huella(self):
+        from contraste_horario import ROOT, avisos_e1
+
+        hash_ets = json.loads((ROOT / "recorte-ets.json").read_text())["extracto"]
+        ficha = {
+            "source_id": "euskotren-e1-gtfs",
+            "sha256": hash_ets,
+            "calendar_limits": [
+                {"kind": "unavailable", "start": f"2027-01-{d:02}", "end": f"2027-01-{d + 4:02}"}
+                for d in (4, 11, 18)
+            ],
+        }
+        self.assertEqual(avisos_e1({"datasets": []}), {})
+        self.assertEqual(set(avisos_e1({"datasets": [ficha]})), {"euskotren"})
+        for cambio in ({"sha256": "otra"}, {"calendar_limits": []}):
+            with self.assertRaisesRegex(ValueError, "Euskotren"):
+                avisos_e1({"datasets": [ficha | cambio]})
+
     def test_rl2_se_coteja_por_identificador_y_conserva_la_salida(self):
         item = source() | {
             "operador": "fgc",

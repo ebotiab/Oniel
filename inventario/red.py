@@ -21,6 +21,7 @@ from pyproj import Transformer
 from shapely import LineString, Point
 from shapely.ops import substring
 
+import bilbao_pasaia
 import eje_atlantico as atlantico
 import espeluy
 import extremadura
@@ -959,6 +960,30 @@ class Network:
                 )
             self.add(section, via[key])
 
+    def load_ets(self, records, base=ROOT):
+        eje, paradas = bilbao_pasaia.recorrido(lambda k: checked_path(records, k, base), base)
+        via = {}
+        for clave, nombre, punto in paradas:
+            if clave in self.points:
+                raise ValueError(f"Estación duplicada en la E1 {clave}")
+            self.names[clave] = nombre
+            self.points[clave] = punto
+            if clave not in ("ETS-2597", "ETS-2667"):
+                via[clave] = punto
+        self.add(
+            Section(
+                "osm-e1-7353812",
+                "ETS-E1",
+                "E1",
+                "ETS-2597",
+                "ETS-2667",
+                round(eje.length),
+                "ME",
+                eje,
+            ),
+            via,
+        )
+
     def load_fgc(self, records, base=ROOT):
         with ZipFile(checked_path(records, "fgc", base)) as z:
             points = sorted(
@@ -1042,6 +1067,7 @@ class Network:
         model = cls()
         model.load_adif(records, stations, base)
         model.load_fgc(records, base)
+        model.load_ets(records, base)
         model.load_lfp(records, base)
         model.load_portbou(records, base)
         for key in sorted(stations - set(model.graph)):

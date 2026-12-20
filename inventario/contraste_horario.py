@@ -421,6 +421,17 @@ def load_services(path, latest):
                 expected = [d for d in whole if (not start or d >= start) and (not end or d < end)]
                 if expected != obj["días"]:
                     raise ValueError(f"Fechas mal asignadas al relevo {key}")
+        if operator == "euskotren":
+            departure = obj["paradas"][0][2]
+            hour, minute = divmod(departure // 60, 60)
+            if (
+                number != f"E1 de las {hour:02}:{minute:02}"
+                or departure % 60
+                or obj["producto"] != "Regional"
+                or not all(p[0].startswith("ETS-") for p in obj["paradas"])
+            ):
+                raise ValueError(f"Salida ajena a la E1 o mal identificada {key}")
+            number = obj["viaje"]
         if operator == "fgc":
             # La RL2 publica un identificador técnico, no un número de tren.
             # El visor rotula por salida. El cotejo exige los dos identificadores.
@@ -665,7 +676,28 @@ def checked_sol_train(pattern, days, segments):
     return segments == previstos
 
 
-def reconcile(patterns, imported, network, station_ids, asof):
+def avisos_e1(coverage):
+    """El extracto reproduce la copia pública, también donde la copia está incompleta."""
+    data = [d for d in coverage["datasets"] if d.get("source_id") == "euskotren-e1-gtfs"]
+    if not data:
+        return {}
+    (ficha,) = data
+    huella = json.loads((ROOT / "recorte-ets.json").read_text())["extracto"]
+    if ficha["sha256"] != huella:
+        raise ValueError("Volver a contrastar el extracto de Euskotren")
+    sin_datos = [
+        (r["start"], r["end"])
+        for r in ficha.get("calendar_limits", [])
+        if r["kind"] == "unavailable"
+    ]
+    if sin_datos != [(f"2027-01-{d:02}", f"2027-01-{d + 4:02}") for d in (4, 11, 18)]:
+        raise ValueError("Revisar las fechas sin horario de Euskotren")
+    return {
+        "euskotren": "15 días sin horario de enero de 2027. Revisar también la parada de Arroa en sentido Bilbao."
+    }
+
+
+def reconcile(patterns, imported, network, station_ids, asof, parciales=None):
     expected = defaultdict(set)
     collisions = Counter()
     results = []
@@ -725,6 +757,9 @@ def reconcile(patterns, imported, network, station_ids, asof):
             status = "geografía pendiente"
         elif problems or matches != count:
             status = "discrepancias"
+        elif parciales and p["operador"] in parciales:
+            status = "horario parcial"
+            problems[parciales[p["operador"]]] += 1
         elif p["observaciones"] and not (
             checked_mino_train(p, dates, segments)
             or checked_leon_train(p, dates, segments)
@@ -764,7 +799,8 @@ def reconcile(patterns, imported, network, station_ids, asof):
 
 
 def compare_import(source, data, publication, coverage, out):
-    known = declared(json.loads(coverage.read_text()))
+    ficha = json.loads(coverage.read_text())
+    known = declared(ficha)
     actual, issues = load_services(source, known)
     patterns = json.loads((data / "patrones.json").read_text())
     routes = read_tsv(publication / "recorridos.tsv", "patrón")
@@ -777,7 +813,9 @@ def compare_import(source, data, publication, coverage, out):
         for k, v in nodes.items()
         if len(v["identificadores_oniel"].split()) == 1
     }
-    matches, conflicts, checks = reconcile(patterns, actual, routes, mapping, summary["corte"])
+    matches, conflicts, checks = reconcile(
+        patterns, actual, routes, mapping, summary["corte"], avisos_e1(ficha)
+    )
     conflicts.update(issues)
     table(out, "cotejo-local", "patrón ámbito trenes_día coincidencias estado alertas", matches)
     table(

@@ -1354,6 +1354,7 @@ class Infraestructura(unittest.TestCase):
         self.assertEqual(coded["I001"][2:5], ("19,8", "LFP-I001", 19800))
         self.assertIn("140100010", coded["010"][3])
         self.assertEqual(coded["RL2"][-1], "red autonómica")
+        self.assertEqual(coded["E1"][-1], "red autonómica")
         self.assertEqual(sum(row[-1].startswith("puerto") for row in rows), 23)
 
     def test_el_haz_de_atocha_se_revisa_incluso_si_coincide_en_el_mapa(self):
