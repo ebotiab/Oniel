@@ -29,7 +29,7 @@ test.describe('Comparador de recorridos: qué se enseña', () => {
     const murcia = 'murcia-del-carmen'
     for (const [madrid, viaCieza, viaCuenca, viaAlcazar, altaVelocidad] of [
       [MADRID, 443.7, 479.9, 485.8, 522],
-      ['madrid-chamartin', 451.2, 487.5, 493.4, 529.6],
+      ['madrid-chamartin', 451.3, 487.7, 493.4, 529.8],
     ] as const) {
       for (const [a, b] of [[madrid, murcia], [murcia, madrid]] as const) {
         const previo = compararRecorridos(grafo, red, a, b, antes).recorridos
@@ -226,7 +226,7 @@ test.describe('Comparador de recorridos: la vista', () => {
     await expect(recorridos).toHaveCount(2)
     await expect(page.getByTestId('recorridos-resumen')).toContainText('Dos recorridos, del más corto al más largo.')
     await expect(recorridos.nth(0)).toContainText('Por la alta velocidad')
-    await expect(recorridos.nth(0)).toContainText('343,7 km · 1 h 20 min sin paradas · sin vía única')
+    await expect(recorridos.nth(0)).toContainText('343,7 km · 1 h 21 min sin paradas · sin vía única')
     await expect(recorridos.nth(0)).toContainText('Pasa por Ciudad Real, Puertollano y Villanueva de Córdoba.')
     await expect(recorridos.nth(1)).toContainText('Por la línea convencional')
     await expect(recorridos.nth(1)).toContainText('440,7 km · 3 h 6 min sin paradas · 194,1 km de vía única')
@@ -340,7 +340,7 @@ test.describe('Comparador de recorridos: la vista', () => {
     await page.goto('/recorridos/madrid-puerta-de-atocha/madrid-chamartin')
     const recorridos = page.getByTestId('recorrido')
     await expect(recorridos).toHaveCount(1)
-    await expect(recorridos.first()).toContainText('7,6 km')
+    await expect(recorridos.first()).toContainText('7,7 km')
     await expect(page.getByTestId('comparador')).not.toContainText('Torrejón de Velasco')
     await expect(page.getByTestId('comparador')).not.toContainText('65,2')
   })

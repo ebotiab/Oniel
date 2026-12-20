@@ -23,8 +23,8 @@
           "file": "raw/osm/relation_13488129_lav_chamartin_torrejon_de_velasco_2026-11-13.json",
           "relation_id": 13488129,
           "from": [
-            -3.6822622,
-            40.4720571
+            -3.6809556,
+            40.47354
           ],
           "to": [
             -3.7495403,
@@ -38,6 +38,35 @@
           "from": [
             -3.7495403,
             40.2002795
+          ],
+          "to": [
+            -1.4527568,
+            39.54446
+          ]
+        },
+        {
+          "source_id": "adif-tramos-v68",
+          "file": "raw/adif/tramos_2026-12-16.geojson.gz",
+          "adif_sections": [
+            "130400100"
+          ],
+          "from": [
+            -1.4527568,
+            39.54446
+          ],
+          "to": [
+            -1.4115524,
+            39.542516
+          ],
+          "trim": true
+        },
+        {
+          "source_id": "osm-relation-11146316",
+          "file": "raw/osm/relation_11146316_lav_madrid_valencia_2026-11-12.json",
+          "relation_id": 11146316,
+          "from": [
+            -1.4115524,
+            39.542516
           ],
           "to": [
             -0.3812622,
@@ -82,8 +111,8 @@
       "kind": "estacion",
       "adif_code": "17000",
       "position": {
-        "lon": -3.6822622,
-        "lat": 40.4720571
+        "lon": -3.6809556,
+        "lat": 40.47354
       },
       "reference_pk_km": 0.0,
       "description": "La estación del norte de Madrid. De aquí salen casi todos los trenes de alta velocidad a Valencia, Albacete, Alicante y Murcia. Hacia el norte salen los de Segovia, Valladolid, Galicia, Asturias, Cantabria y el País Vasco. Algunos llegan del norte y siguen hacia Levante por el túnel de ancho estándar. Pasan bajo Atocha sin parar. Los regionales de ancho ibérico cruzan Madrid por las vías de Recoletos y llegan a Atocha Cercanías. Los andenes de los dos anchos están separados. Desde el 1 de julio de 2022 los trenes de Valencia salen de aquí. El nombre completo de la estación es Madrid-Chamartín-Clara Campoamor.",
@@ -116,9 +145,10 @@
       "kind": "bifurcacion",
       "shared": true,
       "position": {
-        "lon": -3.75006,
-        "lat": 40.19457
-      }
+        "lon": -3.7496236,
+        "lat": 40.2010058
+      },
+      "anchor_geometry": true
     },
     {
       "id": "bif-blancales",
@@ -139,10 +169,13 @@
       "kind": "paet",
       "rank": "secundario",
       "position": {
-        "km": 42.873
+        "lon": -3.70517476544215,
+        "lat": 40.1478441289742
       },
       "reference_pk_km": 42.49,
-      "description": "Puesto de adelantamiento y estacionamiento de trenes (PAET) en el término de Valdemoro (Madrid). No tiene servicio de viajeros: permite que un tren adelante a otro o espere en vía apartada."
+      "description": "Puesto de adelantamiento y estacionamiento de trenes (PAET) en el término de Valdemoro (Madrid). No tiene servicio de viajeros: permite que un tren adelante a otro o espere en vía apartada.",
+      "adif_code": "03201",
+      "source_id": "adif-dependencias-puestos-040"
     },
     {
       "id": "villarrubia-de-santiago-av",
@@ -150,10 +183,13 @@
       "kind": "paet",
       "rank": "secundario",
       "position": {
-        "km": 84.97
+        "lon": -3.37831810397473,
+        "lat": 39.9533769042666
       },
       "reference_pk_km": 84.587,
-      "description": "Puesto de adelantamiento y estacionamiento de trenes (PAET) en el término de Villarrubia de Santiago (Toledo). No tiene servicio de viajeros."
+      "description": "Puesto de adelantamiento y estacionamiento de trenes (PAET) en el término de Villarrubia de Santiago (Toledo). No tiene servicio de viajeros.",
+      "adif_code": "03203",
+      "source_id": "adif-dependencias-puestos-040"
     },
     {
       "id": "tarancon-av",
@@ -174,10 +210,13 @@
       "kind": "paet",
       "rank": "secundario",
       "position": {
-        "km": 165.143
+        "lon": -2.47599792500366,
+        "lat": 40.0534556151731
       },
       "reference_pk_km": 164.76,
-      "description": "Puesto de adelantamiento y estacionamiento de trenes (PAET) en el término de Horcajada de la Torre (Cuenca). No tiene servicio de viajeros."
+      "description": "Puesto de adelantamiento y estacionamiento de trenes (PAET) en el término de Horcajada de la Torre (Cuenca). No tiene servicio de viajeros.",
+      "adif_code": "03207",
+      "source_id": "adif-dependencias-puestos-040"
     },
     {
       "id": "cuenca-fernando-zobel",
@@ -197,10 +236,13 @@
       "kind": "paet",
       "rank": "secundario",
       "position": {
-        "km": 225.053
+        "lon": -1.99339363998464,
+        "lat": 39.8089921857655
       },
       "reference_pk_km": 224.67,
-      "description": "Puesto de adelantamiento y estacionamiento de trenes (PAET) en el término de Monteagudo de las Salinas (Cuenca). No tiene servicio de viajeros."
+      "description": "Puesto de adelantamiento y estacionamiento de trenes (PAET) en el término de Monteagudo de las Salinas (Cuenca). No tiene servicio de viajeros.",
+      "adif_code": "03209",
+      "source_id": "adif-dependencias-puestos-040"
     },
     {
       "id": "bif-albacete",
@@ -219,10 +261,13 @@
       "kind": "paet",
       "rank": "secundario",
       "position": {
-        "km": 267.433
+        "lon": -1.80829120904746,
+        "lat": 39.523275767838
       },
       "reference_pk_km": 267.05,
-      "description": "Puesto de adelantamiento y estacionamiento de trenes (PAET) en el término de Iniesta (Cuenca). No tiene servicio de viajeros."
+      "description": "Puesto de adelantamiento y estacionamiento de trenes (PAET) en el término de Iniesta (Cuenca). No tiene servicio de viajeros.",
+      "adif_code": "03210",
+      "source_id": "adif-dependencias-puestos-040"
     },
     {
       "id": "requena-utiel",
@@ -242,10 +287,13 @@
       "kind": "paet",
       "rank": "secundario",
       "position": {
-        "km": 345.503
+        "lon": -0.947519890810376,
+        "lat": 39.4631529131311
       },
       "reference_pk_km": 345.12,
-      "description": "Puesto de adelantamiento y estacionamiento de trenes (PAET) en el término de Siete Aguas (Valencia). No tiene servicio de viajeros en esta línea."
+      "description": "Puesto de adelantamiento y estacionamiento de trenes (PAET) en el término de Siete Aguas (Valencia). No tiene servicio de viajeros en esta línea.",
+      "adif_code": "03214",
+      "source_id": "adif-dependencias-puestos-040"
     },
     {
       "id": "bif-jesus",

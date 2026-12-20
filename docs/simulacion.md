@@ -97,7 +97,7 @@ La tabla conserva el cálculo histórico con las nueve líneas cargadas ese día
 | LAV, Córdoba – Bifurcación Málaga (1) | 511,7 km, 566,6 km y 698,3 km, los tres por Granada | ninguno |
 | Convencional, de Madrid a Linares-Baeza (18) | por Ciudad Real y por la alta velocidad entera | ninguno |
 | Convencional, de Linares-Baeza a Córdoba (7) | 237,2 km por Ciudad Real y 343,7 km por la alta velocidad | 399,1 km por Granada |
-| Manzanares – Ciudad Real (3) | 417,4 km por Córdoba, 602,9 km por Cuenca y 764,7 km por Príncipe Pío | 689,5 km por Granada y Córdoba |
+| Manzanares – Ciudad Real (3) | 417,4 km por Córdoba, 602,9 km por Cuenca y 764,9 km por Príncipe Pío | 689,5 km por Granada y Córdoba |
 | Linares-Baeza – Granada (6) | 352,4 km por Córdoba y Antequera | 580,2 km y 882,7 km, el mismo camino subiendo antes a Ciudad Real o a Madrid |
 | LAV, Bifurcación Málaga – Antequera-Santa Ana (4) | 429,2 km por Linares-Baeza y Granada | 657,0 km y 959,5 km |
 | LAV, Antequera-Santa Ana – Granada (8) | 412,0 km por Córdoba, Linares-Baeza y Moreda | 639,8 km y 942,3 km |
@@ -181,7 +181,7 @@ En Conxo, `link_reversal_at` identifica Santiago como la estación donde se pasa
 - **Invertir la marcha.** En una estación no hay lados: el tren puede salir por donde entró. Por eso, donde las vías no dejan girar, el recorrido sigue de frente hasta la estación más cercana, invierte la marcha y vuelve (`_excursion`). Entre Sevilla y Málaga hay tres caminos en el comparador. El de Osuna y El Chorro mide 219,7 km y no requiere inversión. Los otros dos pasan por Córdoba y vuelven a la bifurcación de Málaga. Por alta velocidad son 295,8 km. Si se usa el cambiador de Antequera para seguir por El Chorro, son 311,0 km. Son posibilidades de la infraestructura. La oferta efectiva se consulta por fecha. Esos kilómetros de ida y vuelta cuentan en el recorrido, que lleva las estaciones en las que invierte (`reverse_node_ids`) y un trecho por cada sentido. Son los únicos nodos y tramos que un recorrido pisa dos veces. Si por ese lado no hay estación a la que llegar sin girar, el recorrido no existe; una ida y vuelta que pasara por el origen o por el destino tampoco cuenta.
 - **Los enlaces.** La regla de los enlaces cargados (`link_of`) sigue además de la de giro: el enlace y los trechos de las dos líneas que une forman un triángulo, y ningún recorrido pasa de un lado a otro, tampoco invirtiendo la marcha en la estación que haya en la esquina. Se probó a retirarla, porque en las bifurcaciones da lo mismo que la de giro, y no se puede: sin ella, del túnel de Atocha a Chamartín se saldría hacia el sur por la alta velocidad, y de Madrid a Córdoba aparecía un segundo recorrido de 358,9 km que sube a Chamartín para volver a bajar.
 - **Una vía supuesta** no tiene trazado, así que no tiene lado: de ella y hacia ella se puede girar.
-- **Hacían falta tres vías cortas**, que se cargaron antes (#279): los túneles de Atocha a Chamartín, la vía de Aljucén a La Garrovilla y el ramal de Soto de Cerrato. Sin ellas la regla daba rodeos que no existen (de Mérida a Badajoz, 178,8 km invirtiendo en Cáceres). Con ellas, de Madrid-Puerta de Atocha a Madrid-Chamartín hay un recorrido, de 7,6 km; de Mérida a Badajoz, 58,9 km, y de Palencia a Burgos, 93,7 km.
+- **Hacían falta tres vías cortas**, que se cargaron antes (#279): los túneles de Atocha a Chamartín, la vía de Aljucén a La Garrovilla y el ramal de Soto de Cerrato. Sin ellas la regla daba rodeos que no existen (de Mérida a Badajoz, 178,8 km invirtiendo en Cáceres). Con ellas, de Madrid-Puerta de Atocha a Madrid-Chamartín hay un recorrido, de 7,7 km; de Mérida a Badajoz, 58,9 km, y de Palencia a Burgos, 93,7 km.
 
 Lo que cambia con la regla, con las líneas cargadas ese día:
 
@@ -263,7 +263,7 @@ Para cada tramo, Oniel dice cuántos trenes lo recorren un día y si, con el tra
 
 Cada tramo se cierra por separado sobre la red completa: las interrupciones vigentes no se aplican. Hoy, con la alta velocidad y la convencional interrumpidas a la vez, varios de los «otros caminos» están también cortados; el comparador de recorridos es el que cruza cortes reales con caminos.
 
-**La vía de Palma del Río y Los Rosales.** El 21 de diciembre, 53 de los 73 trenes que pasan entre la bifurcación de Málaga y Majarabique tienen otro camino. A los 32 del grupo Madrid – Sevilla, pasar de 470,4 a 569,9 km por la convencional les añadiría 2 h 6 min de marcha estimada sin paradas.
+**La vía de Palma del Río y Los Rosales.** El 21 de diciembre, 53 de los 73 trenes que pasan entre la bifurcación de Málaga y Majarabique tienen otro camino. A los 32 del grupo Madrid – Sevilla, pasar de 470,4 a 569,9 km por la convencional les añadiría 2 h 5 min de marcha estimada sin paradas.
 
 **Los dos accesos de Sevilla.** Entre Santa Justa y Córdoba se distinguen la vía de Palma del Río, la alta velocidad y el paso por el cambiador. En viajes más largos desde Santa Justa o hasta ella se da prioridad a la vía sin cambio de ancho cuando ambos accesos están libres y se recorren los mismos tramos al otro lado de Majarabique. Así se ven los AVE que pasan por Perales y los Iryo que invierten la marcha en Atocha. Si se corta uno de los accesos se distinguen de nuevo. El grafo conserva las dos opciones.
 
