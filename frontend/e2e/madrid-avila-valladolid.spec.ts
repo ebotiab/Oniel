@@ -50,7 +50,7 @@ test.describe('Línea convencional de Madrid a Valladolid por Ávila', () => {
     const rutas = findRoutes(grafo, CHAMARTIN, VALLADOLID)
     expect(rutas.map((r) => [r.length_km, r.line_ids])).toEqual(expect.arrayContaining([
       [178.6, [LAV]],
-      [250.2, [LINEA]],
+      [250.1, [LINEA]],
     ]))
     expect(findRoutes(grafo, CHAMARTIN, 'avila')[0].length_km).toBe(121.2)
   })
@@ -93,6 +93,6 @@ test.describe('Línea convencional de Madrid a Valladolid por Ávila', () => {
     await page.goto(`/recorridos/${CHAMARTIN}/${VALLADOLID}`)
     const recorridos = page.getByTestId('recorrido')
     await expect(recorridos.first()).toContainText('178,6 km')
-    await expect(recorridos.filter({ hasText: '250,2 km' })).toContainText('Ávila')
+    await expect(recorridos.filter({ hasText: '250,1 km' })).toContainText('Ávila')
   })
 })

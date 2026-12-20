@@ -23,16 +23,30 @@
       "source_id": "osm-relation-13489217",
       "parts": [
         {
+          "source_id": "osm-way-1132590446",
+          "file": "raw/osm/via_1132590446_chamartin_2026-12-20.json",
+          "way_id": 1132590446,
+          "from": [
+            -3.68172,
+            40.474281
+          ],
+          "to": [
+            -3.6799866,
+            40.477699
+          ],
+          "trim": true
+        },
+        {
           "source_id": "osm-relation-18369027",
           "file": "raw/osm/relation_18369027_linea_100_chamartin_pinar_2026-11-19.json",
           "relation_id": 18369027,
           "from": [
-            -3.6815079,
-            40.4740481
+            -3.6799866,
+            40.477699
           ],
           "to": [
-            -3.8830879,
-            40.5249495
+            -3.8834933,
+            40.5256476
           ]
         },
         {
@@ -40,8 +54,34 @@
           "file": "raw/osm/relation_13489217_linea_100_madrid_valladolid_burgos_2026-11-19.json",
           "relation_id": 13489217,
           "from": [
-            -3.8830879,
-            40.5249495
+            -3.8834933,
+            40.5256476
+          ],
+          "to": [
+            -3.8981207,
+            40.5545083
+          ]
+        },
+        {
+          "source_id": "osm-way-1227678077",
+          "file": "raw/osm/via_1227678077_las_matas_2026-12-20.json",
+          "way_id": 1227678077,
+          "from": [
+            -3.8981207,
+            40.5545083
+          ],
+          "to": [
+            -3.8984441,
+            40.5552461
+          ]
+        },
+        {
+          "source_id": "osm-relation-13489217",
+          "file": "raw/osm/relation_13489217_linea_100_madrid_valladolid_burgos_2026-11-19.json",
+          "relation_id": 13489217,
+          "from": [
+            -3.8984441,
+            40.5552461
           ],
           "to": [
             -4.7268608,
@@ -74,9 +114,10 @@
       "adif_code": "17000",
       "shared": true,
       "position": {
-        "lon": -3.6809556,
-        "lat": 40.47354
-      }
+        "lon": -3.68172,
+        "lat": 40.474281
+      },
+      "source_id": "ign-chamartin-recoletos-900"
     },
     {
       "id": "madrid-ramon-y-cajal",
@@ -347,11 +388,12 @@
       "kind": "estacion",
       "adif_code": "10500",
       "position": {
-        "lon": -4.909678,
-        "lat": 41.31726
+        "lon": -4.91003216156359,
+        "lat": 41.3173265314473
       },
       "reference_pk_km": 206.3,
-      "description": "Desde la estación convencional se puede seguir hacia Valladolid y Salamanca. También sale la línea hacia Zamora por Toro."
+      "description": "Desde la estación convencional se puede seguir hacia Valladolid y Salamanca. También sale la línea hacia Zamora por Toro.",
+      "source_id": "osm-relation-13489217"
     },
     {
       "id": "pozaldez",

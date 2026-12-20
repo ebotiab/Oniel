@@ -103,17 +103,33 @@ def _short(passes: list[SegmentPass]) -> list[str]:
 def test_the_geometry_joins_two_relations_of_line_100(line: BuiltNetwork) -> None:
     """De Chamartín a Pinar de las Rozas, la relación del trecho de Pitis; desde allí, la de
     Madrid – Valladolid – Burgos, que llega a Madrid por Príncipe Pío y de la que no se usa ese
-    ramal. Empalman en un nodo que comparten: 250,2 km."""
+    ramal. En Pinar se sigue la misma vía hasta las agujas del lado de Las Matas."""
     coords = line.line.polyline.coords
-    assert haversine_km(coords[0], (-3.6815079, 40.4740481)) < 0.05
+    tunel = build_network(
+        load_network_spec(DATA_DIR / "curated/enlace-atocha-chamartin.json"), DATA_DIR
+    )
+    # La 100 parte del mismo andén de paso que la 900. Se evita la topera
+    # y se empalma con la vía de Las Matas en el nodo 2131478198.
+    assert line.segments[0].coords[0] == tunel.segments[-1].coords[-1]
+    assert (-3.6799866, 40.477699) in line.segments[0].coords
+    assert (-3.6816408, 40.4737304) not in coords
+    assert (-3.8834933, 40.5256476) in line.segments[4].coords
+    las_matas = line.segments[5].coords
+    assert las_matas.index((-3.8981207, 40.5545083)) < las_matas.index((-3.8984441, 40.5552461))
+    assert line.segments[20].coords[-1] == (-4.6841444, 40.6610225)
+    assert not line.line.joins_km
+    assert round(line.segments[0].length_km, 3) == 2.395
     assert haversine_km(coords[-1], (-4.7268608, 41.6418742)) < 0.05
     assert [p.source_id for p in line.line.part_spans] == [
+        "osm-way-1132590446",
         "osm-relation-18369027",
+        "osm-relation-13489217",
+        "osm-way-1227678077",
         "osm-relation-13489217",
     ]
     assert not line.line.gaps_km
-    assert line.line.polyline.length_km == pytest.approx(250.2, abs=0.1)
-    assert all(n.offset_m < 250 for n in line.nodes)
+    assert line.line.polyline.length_km == pytest.approx(250.1436, abs=0.001)
+    assert line.nodes[0].offset_m < 23
     assert all(n.offset_m < 35 for n in line.nodes[1:])
 
 
@@ -137,14 +153,19 @@ def test_nodes_stations_and_dashed_branches(line: BuiltNetwork) -> None:
 
 
 def test_chamartin_and_valladolid_are_the_high_speed_nodes(line: BuiltNetwork) -> None:
-    """Las dos cabeceras las define la alta velocidad por Segovia, que ya no sale a trazos de
-    Valladolid hacia Medina del Campo: esta línea las incorpora sin moverlas."""
+    """Se mantienen los dos nodos compartidos. La salida por Pitis utiliza el andén
+    de ancho ibérico de la línea de Recoletos en la misma estación."""
     shared = {n.spec.id for n in line.nodes if n.spec.shared}
     assert shared == {"madrid-chamartin", "valladolid-campo-grande"}
     lav = load_network_spec(LAV_VALLADOLID_SPEC)
     for node_id in shared:
         theirs = next(n for n in lav.nodes if n.id == node_id)
-        assert line.node(node_id).spec.position == theirs.position
+        assert line.node(node_id).spec.adif_code == theirs.adif_code
+        if node_id == "madrid-chamartin":
+            tunel = load_network_spec(DATA_DIR / "curated/enlace-atocha-chamartin.json")
+            assert line.node(node_id).spec.position == tunel.nodes[-1].position != theirs.position
+        else:
+            assert line.node(node_id).spec.position == theirs.position
     assert all("medina" not in c.id for c in lav.connections)
 
 
