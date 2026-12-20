@@ -132,6 +132,33 @@ test('cada oferta sigue su recorrido en el comparador y el cierre afecta a los d
   expect(alternativa?.segment_ids).not.toContain(propio)
 })
 
+test('el Intercity de Logroño ocupa el acceso a Miranda antes y después de la parada', async ({ page }) => {
+  const tramo = leer<SegmentServicesOut>(`segments/${acceso.replaceAll(':', '--')}`)
+  const dobles = tramo.passes.filter((p) => p.later_passes?.length)
+  expect(dobles.map((p) => p.service.train_number).sort()).toEqual(['04687', '04786'])
+  expect(new Set(tramo.passes.map((p) => p.service.train_number)).size).toBe(tramo.passes.length)
+  await page.goto('/tramo/' + acceso)
+  const lista = page.getByTestId('lista-servicios')
+  await expect(lista.locator('li')).toHaveCount(tramo.passes.length)
+  for (const p of dobles) {
+    const tren = lista.locator('li').filter({ hasText: p.service.train_number })
+    await expect(tren).toHaveCount(1)
+    const intervalos = tren.getByTestId('intervalo-de-paso')
+    await expect(intervalos).toHaveCount(2)
+    const [salida] = p.later_passes ?? []
+    expect([p.km_increasing, salida?.km_increasing]).toEqual([true, false])
+    expect(p.direction_label).toBe('Aguja de Haro → Miranda de Ebro')
+    expect(salida?.direction_label).toBe('Miranda de Ebro → Aguja de Haro')
+    for (const [i, paso] of [p, salida].entries()) {
+      await expect(intervalos.nth(i)).toContainText(`${paso.enter}–${paso.exit}`)
+      await expect(intervalos.nth(i)).toContainText(paso.direction_label)
+    }
+    if (tramo.date === '2026-12-21') {
+      expect([p.exit, salida?.enter]).toEqual(p.service.train_number === '04687' ? ['11:32', '11:39'] : ['17:17', '17:23'])
+    }
+  }
+})
+
 test('la API conserva las seis ofertas y coincide con los recorridos del visor @api', async ({ page, request }) => {
   test.skip(Boolean(process.env.ONIEL_E2E_STATIC), 'Necesita la API local.')
   for (const date of ['2026-11-20', '2026-12-11']) {
@@ -145,6 +172,8 @@ test('la API conserva las seis ofertas y coincide con los recorridos del visor @
       expect(response.ok()).toBeTruthy()
       const { passes } = await response.json() as SegmentServicesOut
       expect(new Set(passes.map((p) => p.service.train_number)).size).toBe(total)
+      const dosPasos = passes.filter((p) => p.later_passes?.length).map((p) => p.service.train_number).sort()
+      expect(dosPasos).toEqual(id === acceso ? ['04687', '04786'] : [])
     }
   }
   for (const [from, to] of [['logrono', miranda], [miranda, 'logrono']] as const) {

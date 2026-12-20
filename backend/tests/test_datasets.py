@@ -464,6 +464,7 @@ async def test_a_new_file_keeps_the_previous_dataset(
         + 20
         + 4  # la segunda pasada en Trubia
         + 52  # de Elx a Cartagena y viceversa se invierte la marcha en Murcia
+        + 9 * 2  # el Intercity de Irun y Barcelona repite la entrada de Miranda en ambos sentidos
     )
     assert await _count(conn, "service_segment_passes", FEED_DATASET_ID) == passes
     assert await _count(conn, "service_segment_passes", NEWER_ID) < passes

@@ -390,10 +390,7 @@ async def import_gtfs(
                 )
                 resolutions[resolution] += 1
                 kinds.update(p.kind for p in passes if p.segment_id in own_ids)
-                shared_ids = {s.segment_id for s in plan.passes}
-                # El paso de la línea propietaria precede al de la línea que lo comparte.
-                # Si el tren invierte en la estación, el censo cuenta una sola oferta.
-                plan.passes.extend(p for p in passes if p.segment_id not in shared_ids)
+                _add_passes(plan.passes, passes, line_calls)
                 plan.resolutions.append(resolution)
                 plan.lines.append(spec.line.id)
             per_line[spec.line.id] = {
@@ -494,6 +491,52 @@ async def import_gtfs(
             )
         logfire.info("gtfs imported", **{k: v for k, v in stats.items() if k != "unmapped_stops"})
         return stats
+
+
+def _add_passes(
+    known: list[SegmentPass], incoming: Sequence[SegmentPass], calls: Sequence[StopCall]
+) -> None:
+    """Un paso por tren y tramo, con las dos visitas si invierte en la estación común.
+
+    En Huesca las dos líneas ya resuelven la ida y la vuelta. En Miranda la 100
+    y la 700 aportan una visita cada una. La que llega puede ser la segunda que
+    se importa. La parada publicada tiene que separar ambos intervalos.
+    """
+    positions = {p.segment_id: i for i, p in enumerate(known)}
+    for p in incoming:
+        i = positions.get(p.segment_id)
+        if i is None:
+            known.append(p)
+            continue
+        owner = known[i]
+        if (
+            owner.later_passes
+            or p.later_passes
+            or owner.km_increasing is None
+            or p.km_increasing is None
+            or owner.km_increasing == p.km_increasing
+            or owner.enter_s is None
+            or p.enter_s is None
+            or owner.exit_s is None
+            or p.exit_s is None
+        ):
+            continue
+        if owner.exit_s <= p.enter_s:
+            arrival, departure = owner, p
+        elif p.exit_s <= owner.enter_s:
+            arrival, departure = p, owner
+        else:
+            continue
+        _, start, end = p.segment_id.split(":")
+        station = end if arrival.km_increasing else start
+        if any(
+            c.node_id == station
+            and not c.repeats_previous
+            and c.arrival_s == arrival.exit_s
+            and c.departure_s == departure.enter_s
+            for c in calls
+        ):
+            known[i] = replace(arrival, later_passes=(departure,))
 
 
 def _check_shared_runs(plans: dict[str, _TripPlan], feed: GtfsFeed) -> None:
