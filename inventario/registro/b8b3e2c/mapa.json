@@ -1,0 +1,36 @@
+{
+  "commit": "b8b3e2c5a7a3a8b680e582eb9b787c094a1c6452",
+  "prueba": "En el visor publicado se tomaron tres muestras seguidas tras abrir el esquema del enlace de Espelúy entre Linares-Baeza y la línea a Jaén. Se comprueban las tres agujas y el corte por obras. En cada una se comprobaron al menos 950 píxeles del trazado rojo por la interrupción y 90 píxeles de los nodos y rótulos oscuros, distribuidos en al menos 12 franjas horizontales y 5 verticales del lienzo. Los tiempos incluyen la carga del mapa base y la captura de la pantalla en la máquina de prueba.",
+  "equipos": [
+    {
+      "vista": "movil",
+      "ruta": "/linea/enlace-espeluy",
+      "comprobado": "2026-12-20T17:10:47.471Z",
+      "ancho": 413,
+      "alto": 839,
+      "muestras_ms": [
+        12440,
+        13011,
+        13605
+      ],
+      "errores": 0,
+      "mínimo_rojo": 1854,
+      "mínimo_tinta": 130
+    },
+    {
+      "vista": "escritorio",
+      "ruta": "/linea/enlace-espeluy",
+      "comprobado": "2026-12-20T17:10:58.280Z",
+      "ancho": 1440,
+      "alto": 900,
+      "muestras_ms": [
+        8886,
+        9638,
+        10447
+      ],
+      "errores": 0,
+      "mínimo_rojo": 3244,
+      "mínimo_tinta": 2232
+    }
+  ]
+}
