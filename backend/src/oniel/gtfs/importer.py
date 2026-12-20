@@ -13,6 +13,7 @@ import hashlib
 import re
 from collections import Counter
 from collections.abc import Iterable, Mapping, Sequence
+from contextlib import nullcontext
 from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Any, Literal
@@ -425,7 +426,11 @@ async def import_gtfs(
         feed_version = (
             f"{feed_path.name}:{feed.feed_start.isoformat()}..{feed.feed_end.isoformat()}"
         )
-        async with conn.transaction():
+        # La carga completa ya está dentro de una transacción. Si cada fichero
+        # abre un punto de guardado, PostgreSQL retiene hasta el final todas las
+        # copias anteriores de las tablas temporales al vaciarlas.
+        batch = defer_analyze and conn.is_in_transaction()
+        async with nullcontext() if batch else conn.transaction():
             run_id = await fetch_int(
                 conn,
                 "INSERT INTO import_runs (command, source_id, status, feed_version) VALUES ('import gtfs', $1, 'running', $2) RETURNING id",
@@ -446,15 +451,17 @@ async def import_gtfs(
                     source_id, feed.feed_start, feed.feed_end, feed.daily_numbers()
                 ),
             )
-            await conn.execute("DELETE FROM services WHERE dataset_id = $1", dataset_id)
-            await _insert_services(conn, plans.values(), feed, dataset_id, operator_id, run_id)
+            await _insert_services(
+                conn, plans.values(), feed, dataset_id, operator_id, run_id, reused=reused
+            )
             if not defer_analyze:
                 await analyze_passes(conn)
             # Nombre y coordenadas de las paradas asignadas: los pone un fichero con sus propios
             # códigos, no uno que toma prestados los de Adif quitando un prefijo ni una
             # compilación no oficial que los usa con otros nombres.
             await conn.executemany(
-                "UPDATE stop_mappings SET stop_name=$2, lon=$3, lat=$4, source_id=$5 WHERE stop_id=$1",
+                "UPDATE stop_mappings SET stop_name=$2, lon=$3, lat=$4, source_id=$5 WHERE stop_id=$1 "
+                "AND (stop_name, lon, lat, source_id) IS DISTINCT FROM ($2, $3, $4, $5)",
                 [
                     (stop_id, stop.name, stop.lon, stop.lat, source_id)
                     for spec in ([] if stop_id_prefix or not names_stops else specs)
@@ -555,6 +562,69 @@ def _check_shared_runs(plans: dict[str, _TripPlan], feed: GtfsFeed) -> None:
             raise ValueError(f"La oferta {code} recorre tramos distintos de su tren el {day}")
 
 
+# Nombres internos. Ni el fichero ni los valores del GTFS forman parte del SQL.
+_KEYS = {
+    "services": ("id",),
+    "service_dates": ("service_id", "service_date"),
+    "service_stops": ("service_id", "seq"),
+    "service_segment_passes": ("service_id", "segment_id"),
+    "later_segment_passes": ("service_id", "segment_id", "ordinal"),
+    "observed_segment_passes": ("service_id", "segment_id"),
+}
+
+
+async def _write_rows(
+    conn: asyncpg.Connection,
+    table: str,
+    *,
+    records: Sequence[tuple[Any, ...]],
+    columns: list[str],
+    dataset_id: str,
+    reused: bool,
+) -> None:
+    """Copia la primera edición. Al recalcularla solo sustituye las filas distintas.
+
+    Compara en PostgreSQL, después de redondear a la precisión de cada columna.
+    El espacio de trabajo se reutiliza por fichero y desaparece al confirmar o
+    deshacer la transacción. Se procesan antes los padres que sus dependientes.
+    """
+    keys = _KEYS[table]
+    if not reused:
+        if records:
+            await conn.copy_records_to_table(table, records=records, columns=columns)
+        return
+    if not records:
+        await conn.execute(f"DELETE FROM {table} WHERE dataset_id = $1", dataset_id)
+        return
+    tmp = f"nuevos_{table}"
+    primary = ", ".join(("dataset_id", *keys))
+    # La edición puede reunir cientos de miles de filas sin estadísticas.
+    # El índice temporal evita buscar cada fila con un barrido de todo el
+    # fichero y rechaza claves repetidas, incluso si ya estaban cargadas.
+    await conn.execute(
+        f"CREATE TEMP TABLE IF NOT EXISTS {tmp} (LIKE {table}, PRIMARY KEY ({primary})) "
+        "ON COMMIT DROP; "
+        f"TRUNCATE pg_temp.{tmp}"
+    )
+    await conn.copy_records_to_table(tmp, records=records, columns=columns)
+    match = " AND ".join(f"t.{k} = n.{k}" for k in ("dataset_id", *keys))
+    # La cabecera conserva la referencia a la carga que escribió su contenido.
+    # Cada intento queda registrado en import_runs, aunque coincidan sus datos.
+    compare = [c for c in columns if c != "import_run_id"]
+    old = ", ".join(f"t.{c}" for c in compare)
+    new = ", ".join(f"n.{c}" for c in compare)
+    await conn.execute(
+        f"DELETE FROM {table} t WHERE t.dataset_id = $1 AND NOT EXISTS "
+        f"(SELECT FROM pg_temp.{tmp} n WHERE {match} AND ({old}) IS NOT DISTINCT FROM ({new}))",
+        dataset_id,
+    )
+    names = ", ".join(columns)
+    await conn.execute(
+        f"INSERT INTO {table} ({names}) SELECT {names} FROM pg_temp.{tmp} "
+        f"ON CONFLICT ({primary}) DO NOTHING"
+    )
+
+
 async def _insert_services(
     conn: asyncpg.Connection,
     plans: Iterable[_TripPlan],
@@ -562,6 +632,8 @@ async def _insert_services(
     dataset_id: str,
     operator_id: str,
     run_id: int,
+    *,
+    reused: bool,
 ) -> None:
     """Guarda los trenes de un fichero con una copia por tabla, no con varias sentencias por tren.
 
@@ -653,9 +725,12 @@ async def _insert_services(
                     passes.append(row)
                 else:
                     later_passes.append((*row, ordinal))
-    # Los servicios primero: las otras tres tablas cuelgan de ellos.
-    await conn.copy_records_to_table(
-        "services",
+    # Los servicios primero. El segundo paso depende del primero.
+    await _write_rows(
+        conn,
+        dataset_id=dataset_id,
+        reused=reused,
+        table="services",
         records=services,
         columns=[
             "dataset_id",
@@ -675,8 +750,11 @@ async def _insert_services(
             "import_run_id",
         ],
     )
-    await conn.copy_records_to_table(
-        "service_dates",
+    await _write_rows(
+        conn,
+        dataset_id=dataset_id,
+        reused=reused,
+        table="service_dates",
         records=service_dates,
         columns=[
             "dataset_id",
@@ -687,8 +765,11 @@ async def _insert_services(
             "train_service_id",
         ],
     )
-    await conn.copy_records_to_table(
-        "service_stops",
+    await _write_rows(
+        conn,
+        dataset_id=dataset_id,
+        reused=reused,
+        table="service_stops",
         records=stops,
         columns=[
             "dataset_id",
@@ -714,14 +795,27 @@ async def _insert_services(
         "km_increasing",
         "basis",
     ]
-    await conn.copy_records_to_table("service_segment_passes", records=passes, columns=columns)
-    if later_passes:
-        await conn.copy_records_to_table(
-            "later_segment_passes", records=later_passes, columns=[*columns, "ordinal"]
-        )
-    if observed:
-        await conn.copy_records_to_table(
-            "observed_segment_passes",
-            records=observed,
-            columns=["dataset_id", "service_id", "segment_id", "source_id"],
-        )
+    await _write_rows(
+        conn,
+        dataset_id=dataset_id,
+        reused=reused,
+        table="service_segment_passes",
+        records=passes,
+        columns=columns,
+    )
+    await _write_rows(
+        conn,
+        dataset_id=dataset_id,
+        reused=reused,
+        table="later_segment_passes",
+        records=later_passes,
+        columns=[*columns, "ordinal"],
+    )
+    await _write_rows(
+        conn,
+        dataset_id=dataset_id,
+        reused=reused,
+        table="observed_segment_passes",
+        records=observed,
+        columns=["dataset_id", "service_id", "segment_id", "source_id"],
+    )
