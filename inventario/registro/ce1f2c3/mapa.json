@@ -1,0 +1,32 @@
+{
+  "commit": "ce1f2c3aeecc3783032bfe38cf7f5b032b661888",
+  "prueba": "En el visor publicado se tomaron tres muestras seguidas tras abrir el esquema de la línea 100 de Vitoria a Irún. Se comprueban el orden de los puntos del túnel de Zumarraga en el índice y el detalle, la estación a cada lado y la continuidad del itinerario. En cada una se comprobaron al menos 950 píxeles de la tinta oscura de la vía, distribuidos en al menos 12 franjas horizontales y 5 verticales del lienzo. Los tiempos incluyen la carga del mapa base y la captura de la pantalla en la máquina de prueba.",
+  "equipos": [
+    {
+      "vista": "movil",
+      "ruta": "/linea/vitoria-irun",
+      "comprobado": "2026-12-20T04:14:55.071Z",
+      "ancho": 413,
+      "alto": 839,
+      "muestras_ms": [
+        17810,
+        18587,
+        19329
+      ],
+      "errores": 0
+    },
+    {
+      "vista": "escritorio",
+      "ruta": "/linea/vitoria-irun",
+      "comprobado": "2026-12-20T04:15:33.608Z",
+      "ancho": 1440,
+      "alto": 900,
+      "muestras_ms": [
+        33113,
+        35501,
+        37381
+      ],
+      "errores": 0
+    }
+  ]
+}

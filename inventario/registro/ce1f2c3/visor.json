@@ -1,0 +1,166 @@
+{
+  "commit": "ce1f2c3aeecc3783032bfe38cf7f5b032b661888",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-20T05:14:02+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-20T04:14:21.674Z",
+    "fin": "2026-12-20T04:16:01.721Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 808,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/vitoria-irun:legazpi:zumarraga",
+        "identificador": "detalle-tramo",
+        "t": 3833,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/vitoria-irun:zumarraga:ormaiztegui",
+        "identificador": "detalle-tramo",
+        "t": 8679,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/vitoria-irun:pasaia:lezo-renteria",
+        "identificador": "detalle-tramo",
+        "t": 4038,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/enlace-altsasu-vitoria:bif-km-231-5:bif-altsasu",
+        "identificador": "detalle-tramo",
+        "t": 5887,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/pamplona-altsasu:bif-km-231-5:altsasu",
+        "identificador": "detalle-tramo",
+        "t": 6706,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/vitoria-irun:zumarraga:ormaiztegui/cierre/2026-12-21/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 9807,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/vitoria-gasteiz/irun",
+        "identificador": "comparador",
+        "t": 3321,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/irun/vitoria-gasteiz",
+        "identificador": "comparador",
+        "t": 2772,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-21",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 4,
+      "tiles.openfreemap.org net::ERR_ABORTED": 6
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 61
+  },
+  "movil": {
+    "inicio": "2026-12-20T04:16:01.918Z",
+    "fin": "2026-12-20T04:17:07.306Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 796,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/vitoria-irun:legazpi:zumarraga",
+        "identificador": "detalle-tramo",
+        "t": 5165,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/vitoria-irun:zumarraga:ormaiztegui",
+        "identificador": "detalle-tramo",
+        "t": 2589,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/vitoria-irun:pasaia:lezo-renteria",
+        "identificador": "detalle-tramo",
+        "t": 4964,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/enlace-altsasu-vitoria:bif-km-231-5:bif-altsasu",
+        "identificador": "detalle-tramo",
+        "t": 4757,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/pamplona-altsasu:bif-km-231-5:altsasu",
+        "identificador": "detalle-tramo",
+        "t": 4005,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/vitoria-irun:zumarraga:ormaiztegui/cierre/2026-12-21/00:00-23:59",
+        "identificador": "sim-resultado",
+        "t": 5100,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/vitoria-gasteiz/irun",
+        "identificador": "comparador",
+        "t": 2214,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/irun/vitoria-gasteiz",
+        "identificador": "comparador",
+        "t": 2618,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-21",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "tiles.openfreemap.org net::ERR_ABORTED": 2
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 58
+  }
+}
