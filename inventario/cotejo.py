@@ -25,6 +25,9 @@ from atocha import ESTE, SUR
 from ejes import read_table
 from guadarrama import LLEGADA, SALIDA, TUNEL, continuacion
 from horarios import ROOT
+from levante import CHAMARTIN, TORREJON
+from levante import LINEA as LINEA_LEVANTE
+from levante import TRAMOS as TRAMOS_LEVANTE
 from red import TO_GRID, project
 from torralba import HACIA_CASETAS, HACIA_MIRAFLORES, anden
 
@@ -368,6 +371,67 @@ def comprobar_tunel(part, entry, spans, ids):
     )
 
 
+def chamartin_platform(entry, previous, start):
+    # El origen de la 040 está 61 m al norte de la parada de la vía 18.
+    return platform(
+        entry,
+        previous,
+        start,
+        "lav-madrid-valladolid:madrid-chamartin:soto-del-real",
+        LINEA_LEVANTE + ":madrid-chamartin:paso-bajo-atocha",
+        (-3.680956, 40.47354),
+        63,
+        reverse=True,
+    )
+
+
+def verificar_levante(part, entry, spans, ids):
+    """En las dos ventanas el IGN tiene una traza completa de 1.435 mm."""
+    track = part.section.contraste_ign
+    tramo = TRAMOS_LEVANTE[part.section.key]
+    if not entry or track is None or part.start or part.end != part.section.length:
+        return spans, None
+    if tramo not in ids or tramo not in segment_lines(entry):
+        return spans, None
+    if entry["line"]["gauge_mm"] != 1435:
+        raise ValueError("Ancho inesperado en la línea de Levante")
+    via = part.geometry
+    escala = part.length / via.length
+    left = int(np.ceil(via.project(Point(track.coords[0])) * escala))
+    right = int(np.floor(via.project(Point(track.coords[-1])) * escala))
+    if not 0 < left < right < part.length:
+        raise ValueError("La ventana de la 040 sale de la sección de Adif")
+    # Solo se utiliza entre dos coincidencias directas con V68, sobre el
+    # mismo segmento del visor y sin admitir huecos en la prueba del IGN.
+    if not all(any(a <= p < b for a, b in spans) for p in (left, right)):
+        return spans, None
+    confirmed, _, deviation = intervals(track, right - left, LineGeometry([entry], tramo))
+    if confirmed != [(0, right - left)]:
+        return spans, None
+    result = []
+    for a, b in sorted([*spans, (left, right)]):
+        if result and result[-1][1] >= a:
+            result[-1] = (result[-1][0], max(result[-1][1], b))
+        else:
+            result.append((a, b))
+    if result == spans:
+        return spans, None
+    fuentes = (
+        ["torrejon"] if part.section.key == TORREJON else ["tarancon1", "tarancon2", "tarancon3"]
+    )
+    return result, dict(
+        fuente="ign-040-" + fuentes[0],
+        ventanas=["ign-040-" + f for f in fuentes],
+        contraste="ign-040-anchos",
+        tramo=tramo,
+        desde=left,
+        hasta=right,
+        ancho_mm=1435,
+        desvío_ign_m=deviation,
+        intervalos_adif=spans,
+    )
+
+
 def sants_platform(entry, previous, start):
     # Nodo de parada 1305698373 en las relaciones de la R11 y la R16.
     return platform(
@@ -521,6 +585,7 @@ def contrast(axes, manifest, links, identified=None, pairs=None, sections=None):
                     )
                     local = LineGeometry([directa], comunes=comunes)
             platforms = {
+                CHAMARTIN: (chamartin_platform, LINEA_LEVANTE, "lav-madrid-valladolid"),
                 "022000570": (sants_platform, "barcelona-girona-portbou", "tarragona-barcelona"),
                 "022400010": (calders_platform, "sant-vicenc-vilafranca", "tarragona-barcelona"),
                 "120680010": (vallecas_junction, "enlace-perales-del-rio", "lav-madrid-barcelona"),
@@ -656,6 +721,10 @@ def contrast(axes, manifest, links, identified=None, pairs=None, sections=None):
                     reference.update(alternativa=alt.key, ancho_mm=int(rule["ancho_mm"]))
             else:
                 spans, ids, max_d = intervals(part.geometry, part.length, local)
+                if part.section.key in TRAMOS_LEVANTE and LINEA_LEVANTE in lines and not reference:
+                    spans, reference = verificar_levante(
+                        part, manifest[f"lines/{LINEA_LEVANTE}.json"], spans, ids
+                    )
                 if (
                     part.section.key in {"110800020", "110800030"}
                     and "lav-madrid-valladolid" in lines

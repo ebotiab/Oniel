@@ -5148,5 +5148,77 @@
     "consulta": "2026-12-19T14:49:20+01:00",
     "sha256": "366ac58348ebf6402acea2102a5ba68282ed8303a7776fd323a5dd80b2bd9276",
     "archivo": "originales/ign-albacete-130420010_2026-12-19.gml.gz"
+  },
+  "ign-040-chamartin": {
+    "autor": "IGR-RT 2026 CC-BY 4.0 scne.es",
+    "edición": "Consulta del servicio WFS del 19 de diciembre de 2026",
+    "ficha": "https://www.ign.es/web/ign/portal/politica-datos",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://www.ign.es/resources/licencia/Condiciones_licenciaUso_IGN.pdf",
+    "uso": "Enlaces troncales de la 040. Ventana de Chamartin. Se comprueban la continuidad y el ancho por separado.",
+    "origen": "https://servicios.idee.es/wfs-inspire/transportes?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=tn-ra:RailwayLink&COUNT=750&BBOX=40.469394,-3.684292,40.475034,-3.678604,urn:ogc:def:crs:EPSG::4258",
+    "consulta": "2026-12-19T15:34:30+01:00",
+    "sha256": "92e77b9545f2669c5d76a66756c70f1a8ee7df9a6e52e03a728d3552b39ebb35",
+    "archivo": "originales/ign-040-chamartin_2026-12-19.gml.gz"
+  },
+  "ign-040-torrejon": {
+    "autor": "IGR-RT 2026 CC-BY 4.0 scne.es",
+    "edición": "Consulta del servicio WFS del 19 de diciembre de 2026",
+    "ficha": "https://www.ign.es/web/ign/portal/politica-datos",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://www.ign.es/resources/licencia/Condiciones_licenciaUso_IGN.pdf",
+    "uso": "Enlaces troncales de la 040. Ventana de Torrejon. Se comprueban la continuidad y el ancho por separado.",
+    "origen": "https://servicios.idee.es/wfs-inspire/transportes?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=tn-ra:RailwayLink&COUNT=750&BBOX=40.200002,-3.751686,40.230154,-3.744026,urn:ogc:def:crs:EPSG::4258",
+    "consulta": "2026-12-19T15:34:26+01:00",
+    "sha256": "aad83cc8d3ca0c9c62bcaaef6607abce456df0f6f633a3d11600d88472a3f28c",
+    "archivo": "originales/ign-040-torrejon_2026-12-19.gml.gz"
+  },
+  "ign-040-tarancon1": {
+    "autor": "IGR-RT 2026 CC-BY 4.0 scne.es",
+    "edición": "Consulta del servicio WFS del 19 de diciembre de 2026",
+    "ficha": "https://www.ign.es/web/ign/portal/politica-datos",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://www.ign.es/resources/licencia/Condiciones_licenciaUso_IGN.pdf",
+    "uso": "Enlaces troncales de la 040. Ventana de Tarancon1. Se comprueban la continuidad y el ancho por separado.",
+    "origen": "https://servicios.idee.es/wfs-inspire/transportes?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=tn-ra:RailwayLink&COUNT=750&BBOX=39.976425,-2.997854,39.989896,-2.960227,urn:ogc:def:crs:EPSG::4258",
+    "consulta": "2026-12-19T15:34:35+01:00",
+    "sha256": "13057f9c529462381a420fafcd8a4082d75ce12effe47cfbcde276cae593fc11",
+    "archivo": "originales/ign-040-tarancon1_2026-12-19.gml.gz"
+  },
+  "ign-040-tarancon2": {
+    "autor": "IGR-RT 2026 CC-BY 4.0 scne.es",
+    "edición": "Consulta del servicio WFS del 19 de diciembre de 2026",
+    "ficha": "https://www.ign.es/web/ign/portal/politica-datos",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://www.ign.es/resources/licencia/Condiciones_licenciaUso_IGN.pdf",
+    "uso": "Enlaces troncales de la 040. Ventana de Tarancon2. Se comprueban la continuidad y el ancho por separado.",
+    "origen": "https://servicios.idee.es/wfs-inspire/transportes?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=tn-ra:RailwayLink&COUNT=750&BBOX=39.986989,-2.966115,40.004449,-2.931952,urn:ogc:def:crs:EPSG::4258",
+    "consulta": "2026-12-19T15:34:37+01:00",
+    "sha256": "08553ebac0cced029c62c61386a3e7b136f14236dfd37bded1e85c91e657126f",
+    "archivo": "originales/ign-040-tarancon2_2026-12-19.gml.gz"
+  },
+  "ign-040-tarancon3": {
+    "autor": "IGR-RT 2026 CC-BY 4.0 scne.es",
+    "edición": "Consulta del servicio WFS del 19 de diciembre de 2026",
+    "ficha": "https://www.ign.es/web/ign/portal/politica-datos",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://www.ign.es/resources/licencia/Condiciones_licenciaUso_IGN.pdf",
+    "uso": "Enlaces troncales de la 040. Ventana de Tarancon3. Se comprueban la continuidad y el ancho por separado.",
+    "origen": "https://servicios.idee.es/wfs-inspire/transportes?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=tn-ra:RailwayLink&COUNT=750&BBOX=40.002049,-2.937002,40.009933,-2.910979,urn:ogc:def:crs:EPSG::4258",
+    "consulta": "2026-12-19T15:34:40+01:00",
+    "sha256": "c3051cb714e7ae485980d142d7fb0e83b7d124587126a671bcc095cd6acb9c75",
+    "archivo": "originales/ign-040-tarancon3_2026-12-19.gml.gz"
+  },
+  "ign-040-anchos": {
+    "autor": "IGR-RT 2026 CC-BY 4.0 scne.es",
+    "edición": "Consulta del servicio WFS del 19 de diciembre de 2026",
+    "ficha": "https://www.ign.es/web/ign/portal/politica-datos",
+    "licencia": "CC BY 4.0",
+    "condiciones": "https://www.ign.es/resources/licencia/Condiciones_licenciaUso_IGN.pdf",
+    "uso": "Ancho nominal en milímetros de 25 enlaces del IGN. Respuestas GetFeatureById con XML íntegro, URL, hora y huella de cada consulta.",
+    "origen": "https://servicios.idee.es/wfs-inspire/transportes?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities",
+    "consulta": "2026-12-19T15:36:39+01:00",
+    "sha256": "d7687ce964e3a5354fa55a3ac59239098b44c82623d31c1bb225803ccfb10b6a",
+    "archivo": "originales/ign-040-anchos_2026-12-19.json.gz"
   }
 }

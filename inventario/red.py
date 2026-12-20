@@ -30,6 +30,7 @@ from cerrato import BURGOS, RAMAL, SOTO, approach
 from guadarrama import anden_valladolid, guadarrama
 from horarios import ROOT, rows
 from leon import VILECHA, junctions
+from levante import levante
 from lugo import betanzos, coruna, pobra
 from majarabique import AGUJA, CRUCE, EXTREMOS, MAJA
 from majarabique import acceso as acceso_majarabique
@@ -277,6 +278,9 @@ class Network:
         )
         sierra(checked_path(records, "ign-010-sierra-cordoba", base), project(lines["140100130"]))
         verificar_agujas(lambda k: checked_path(records, k, base), lambda k: project(lines[k]))
+        control_ign.update(
+            levante(lambda k: checked_path(records, k, base), lambda k: project(lines[k]))
+        )
         accesos_050(lambda k: checked_path(records, k, base), lambda k: project(lines[k]))
         control_ign.update(
             albacete(lambda k: checked_path(records, k, base), lambda k: project(lines[k]))
