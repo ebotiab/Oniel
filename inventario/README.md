@@ -633,3 +633,13 @@ Las [pruebas](test_granada.py) cubren la identificación del tubo, los empalmes,
 ### El triángulo de Gobantes
 
 Los tramos contiguos a las agujas B0201 y B0105 alcanzan geométricamente los dos accesos a Santa Ana. Para los trenes que usan la 014 el [cotejo de horarios](contraste_horario.py) solo los descarta si el patrón independiente exige la sucesión 140300075, 140140100 y 140360020 en el sentido correcto, o la inversa. Se exige el enlace en el camino comercial, la correspondencia de las paradas en orden y un recorrido sin otra opción. Se rechazan el paso por la estación 02003, los accesos 140300065 y 140360010, la pérdida de un arco y un segundo ciclo. Los [casos de prueba](test_gobantes.py) abarcan ambos sentidos. Este control no cambia la importación.
+
+## La salida de Monforte y el acceso a Murcia
+
+En [#648](https://github.com/ebotiab/Oniel/issues/648) se revisan juntos los ejes 046, 336 y 352 del inventario. Para distinguir las vías, [orihuela.py](orihuela.py) comprueba el ancho y la situación de los arcos del IGN, sus extremos y su correspondencia con los originales fechados de Adif y OpenStreetMap.
+
+- En la bifurcación de Murcia, la V68 representa la vía sur de la 046. El visor sigue la norte. Se acepta el intervalo interior cuando ambas vías van a la misma línea y se las puede seguir de un extremo a otro. La 042 continúa hacia Alicante y queda fuera de ese cómputo. En Callosa se contrasta la curva del túnel con Adif.
+- Entre Orihuela y Beniel la V68 superpone parte de la 046 y la 336. Se comprueba cada tramo con la vía de su ancho en la IGR-RT. Se mantienen los metros de referencia del gestor y los dos itinerarios, uno de 1.435 mm y otro de 1.668 mm. Se vuelve a medir con el mismo criterio la versión inicial del mapa, que ya dibujaba la 046. Por eso cambian también los kilómetros acreditados de partida.
+- En Murcia del Carmen el acceso de la 354 y la 320 se encuentran dentro de la dependencia 61200. El límite de las dos secciones de Adif está más allá de la topera de ancho estándar. Los metros comunes se reconocen por el trazado del andén desde el punto de viajeros hasta ese límite. La 046 termina en la estación. Se excluyen los arcos que el IGN aún marca en obras. Los trenes que continúan desde Alicante a Cartagena pasan dos veces por el acceso. En el recuento de servicios en un mismo tramo cuentan una vez.
+
+Las [pruebas](test_orihuela.py) comprueban estos límites y la separación de ambos anchos. Para los avisos de horario del 15 de diciembre se conserva la [discrepancia del 14123](https://github.com/ebotiab/Oniel/issues/626).

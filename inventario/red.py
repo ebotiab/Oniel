@@ -36,6 +36,7 @@ from levante import levante
 from lugo import betanzos, coruna, pobra
 from majarabique import AGUJA, CRUCE, EXTREMOS, MAJA
 from majarabique import acceso as acceso_majarabique
+from orihuela import contraste as orihuela
 from pertus import perthus
 from portbou import approaches, metres
 from principe_pio import salida_pio
@@ -295,6 +296,11 @@ class Network:
         )
         control_granada = granada(
             lambda k: checked_path(records, k, base), lambda k: project(lines[k])
+        )
+        control_ign.update(
+            orihuela(
+                lambda k: checked_path(records, k, base), lambda k: project(lines[k]), self.points
+            )
         )
         control_ign["026100150"] = sagunt(
             lambda k: checked_path(records, k, base), lambda k: project(lines[k])

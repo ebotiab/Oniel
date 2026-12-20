@@ -20,6 +20,7 @@ from shapely.ops import substring
 
 import altsasu
 import granada
+import orihuela
 import principe_pio
 import sagunt
 from agujas import EXTREMOS, comunes_publicados
@@ -694,6 +695,22 @@ def contrast(axes, manifest, links, identified=None, pairs=None, sections=None):
                 )
                 if continuation:
                     local = LineGeometry([entry], continuation=continuation)
+            if (
+                part.section.key == orihuela.CARMEN
+                and part.end == part.section.length
+                and orihuela.LAV in lines
+                and "lines/chinchilla-murcia.json" in manifest
+            ):
+                entry = manifest[f"lines/{orihuela.LAV}.json"]
+                continuation = orihuela.anden(
+                    segment_lines(entry).get(orihuela.FINAL),
+                    segment_lines(manifest["lines/chinchilla-murcia.json"]).get(
+                        orihuela.CHINCHILLA
+                    ),
+                    part.section.path,
+                )
+                if continuation:
+                    local = LineGeometry([entry], continuation=continuation)
             reference = pinned.get(part.section.key)
             if reference:
                 # Dos ejes muy cercanos no pueden compartir el mejor ajuste.
@@ -823,22 +840,27 @@ def contrast(axes, manifest, links, identified=None, pairs=None, sections=None):
                 alt = sections[rule["alternativa"]]
                 path, neighbor = part.geometry, alt.path
                 atocha = part.section.key in (*SUR, *ESTE)
-                if atocha:
+                beniel = part.section.key in (orihuela.ESTANDAR, orihuela.IBERICO)
+                if beniel and {part.section.key, alt.key} != {orihuela.ESTANDAR, orihuela.IBERICO}:
+                    raise ValueError("Revisar el cruce entre la 046 y la 336")
+                if atocha or beniel:
                     if (
                         part.start
                         or part.end != part.section.length
                         or part.section.contraste_ign is None
                         or alt.contraste_ign is None
                     ):
-                        raise ValueError("Revisar el reparto por secciones de Atocha")
+                        raise ValueError(
+                            "Revisar el reparto por secciones de las plataformas paralelas"
+                        )
                     path, neighbor = part.section.contraste_ign, alt.contraste_ign
                 spans, ids, max_d, reference = parallel_intervals(
                     path,
                     part.length,
                     LineGeometry([model]),
                     neighbor,
-                    tolerance=3 if atocha else 40,
-                    fine=part.section.gauge == "ME",
+                    tolerance=3 if atocha or beniel else 40,
+                    fine=part.section.gauge == "ME" or beniel,
                 )
                 if reference and part.section.key == sagunt.VIAJEROS:
                     spans, ids, max_d, reference = sagunt.ampliar(
@@ -847,12 +869,37 @@ def contrast(axes, manifest, links, identified=None, pairs=None, sections=None):
                         alt,
                         segment_lines(model).get(sagunt.TRAMO),
                     )
+                if reference and beniel:
+                    reference.update(
+                        fuente="ign-046-orihuela",
+                        continuación="ign-046-beniel",
+                        contraste="ign-046-reg-anchos",
+                        estado="ign-046-reg-estados",
+                    )
                 if reference and atocha:
                     reference.update(fuente="osm-atocha-ways", contraste="IGN IGR-RT y Adif V68")
                 if reference:
                     reference.update(alternativa=alt.key, ancho_mm=int(rule["ancho_mm"]))
             else:
                 spans, ids, max_d = intervals(part.geometry, part.length, local)
+                if (
+                    part.section.key == orihuela.MONFORTE
+                    and orihuela.LAV in lines
+                    and not reference
+                    and not part.start
+                    and part.end == part.section.length
+                    and orihuela.SALIDA in ids
+                ):
+                    modelo = manifest[f"lines/{orihuela.LAV}.json"]
+                    reasignado = orihuela.bifurcacion(
+                        spans,
+                        segment_lines(modelo).get(orihuela.SALIDA),
+                        part.section.contraste_ign,
+                        part.section,
+                    )
+                    if reasignado:
+                        spans = [(0, part.length)]
+                        reference = reasignado
                 if (
                     part.section.key == principe_pio.CLAVE
                     and not part.start
