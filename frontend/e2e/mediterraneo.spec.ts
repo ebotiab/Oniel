@@ -102,7 +102,18 @@ test.describe('Línea de València a Camp de Tarragona: une la alta velocidad de
     expect(findRoutes(grafo, NORD, 'castello-de-la-plana').map((r) => r.length_km)).toEqual([73.7])
     // y de Madrid a Barcelona hay ya otros caminos por València, por Cuenca o por Albacete, que acaban por la
     // alta velocidad, por Vilafranca o por la costa de Tarragona, y uno que deja la alta velocidad en Camp de Tarragona
-    const directos = findRoutes(grafo, 'madrid-puerta-de-atocha', 'barcelona-sants')
+    const cambio = 'enlace-cambiador-plasencia-de-jalon:union-plasencia-de-jalon:cambiador-plasencia-de-jalon'
+    const abiertos = findRoutes(grafo, 'madrid-puerta-de-atocha', 'barcelona-sants')
+    expect(abiertos.map(r => r.length_km)).toEqual([620.1, 627.2, 648.4, 648.6, 655.7, 660.8, 661.5, 662.9, 663.7, 663.8, 665, 670.9])
+    expect(abiertos[0].segment_ids).not.toContain(cambio)
+    expect(abiertos[1].segment_ids).toContain(cambio)
+    expect(abiertos[1].node_ids).toContain('cambiador-zaragoza-delicias')
+    expect(abiertos[2].segment_ids).toContain(cambio)
+    expect(abiertos[2].node_ids).toContain('caspe')
+    expect(abiertos[2].node_ids).not.toContain('cambiador-zaragoza-delicias')
+    // Sin el cambiador de Plasencia de Jalón quedan las alternativas por Guadalajara.
+    const sinPlasencia = withClosures(emptyScenario(), [cambio])
+    const directos = findRoutes(grafo, 'madrid-puerta-de-atocha', 'barcelona-sants', sinPlasencia)
     // El Jalón y Caspe se pueden alcanzar por Sol o por Recoletos. Solo cambia el túnel de Madrid.
     expect(directos.map(r => r.length_km)).toEqual([620.1, 648.6, 660.8, 661.5, 663.8, 681, 682, 682.8, 689.3, 690, 696.2, 696.5])
     for (const i of [2, 6, 8]) {
@@ -113,8 +124,8 @@ test.describe('Línea de València a Camp de Tarragona: une la alta velocidad de
     expect(directos[2].node_ids).toContain('cambiador-zaragoza-delicias')
     expect(directos[6].node_ids).toContain('caspe')
     expect(directos[11].node_ids).toContain('valls')
-    // Al cerrar la vía de contorno vuelven a caber las opciones de la costa y Almansa.
-    const sinHenares = withClosures(emptyScenario(), ['madrid-guadalajara:hortaleza:odonnell'])
+    // Al cerrar también la vía de contorno vuelven a caber las opciones de la costa y Almansa.
+    const sinHenares = withClosures(emptyScenario(), ['madrid-guadalajara:hortaleza:odonnell', cambio])
     const aBarcelona = findRoutes(grafo, 'madrid-puerta-de-atocha', 'barcelona-sants', sinHenares)
     // y, desde la línea de València a Alicante por Xàtiva, dos más: por Albacete, Alicante y Xàtiva
     // por la costa de Tarragona hay que invertir la marcha en Cambrils (648,6 km; sin la regla de giro, 632,0), y los
