@@ -19,6 +19,7 @@ from shapely import LineString, Point, STRtree
 from shapely.ops import substring
 
 import altsasu
+import granada
 import principe_pio
 from agujas import EXTREMOS, comunes_publicados
 from albacete import ALACANT, BIFURCACION, CONVENCIONAL
@@ -296,8 +297,11 @@ def parallel_intervals(geometry, length, line, other, tolerance=40, *, fine=Fals
     links = shapely.shortest_line(centers, line.index.geometries[near])
     published = shapely.get_point(links, -1)
     # Partir la otra plataforma evita recorrer la línea entera por cada punto.
-    coords = list(other.coords)
-    tree = STRtree([LineString(coords[i : i + 13]) for i in range(0, len(coords) - 1, 12)])
+    piezas = []
+    for via in getattr(other, "geoms", (other,)):
+        coords = list(via.coords)
+        piezas.extend(LineString(coords[i : i + 13]) for i in range(0, len(coords) - 1, 12))
+    tree = STRtree(piezas)
     ix, dist = tree.query_nearest(published, return_distance=True, all_matches=False)
     if len(ix[0]) != n or len(set(ix[0])) != n:
         raise ValueError("Celda del paralelo sin referencia alternativa")
@@ -709,7 +713,68 @@ def contrast(axes, manifest, links, identified=None, pairs=None, sections=None):
                 # Una edición anterior puede contener solo la vía vecina.
                 # El contraste ordinario con el conjunto del eje no la distingue.
                 local = None
-            if part.section.key in LINEAS_ALBACETE:
+            control036 = part.section.granada
+            if control036 is not None and granada.LINEA in lines:
+                if part.start or part.end != part.section.length or reference:
+                    raise ValueError(
+                        f"Se necesita una sección completa de la 036 en {part.section.key}"
+                    )
+                modelo = manifest[f"lines/{granada.LINEA}.json"]
+                if modelo["line"]["gauge_mm"] != 1435:
+                    raise ValueError("Ancho de línea distinto en la 036")
+                tramos = segment_lines(modelo)
+                enlace = None
+                if part.section.key == granada.TOCON:
+                    if (
+                        not rule
+                        or rule["alternativa"] != "044640010"
+                        or rule["línea_oniel"] != granada.LINEA
+                    ):
+                        raise ValueError("Falta el contraste con la 464")
+                    paralelo = parallel_intervals(
+                        control036.recorrido,
+                        part.length,
+                        LineGeometry([modelo]),
+                        control036.alternativa,
+                    )
+                    spans, ids, max_d, reference = granada.verificar_confluencia(
+                        paralelo, tramos, control036, part.length
+                    )
+                    if reference:
+                        reference.update(
+                            alternativa="044640010",
+                            ancho_mm=1435,
+                            fuente="ign-036-tocon",
+                            contraste="ign-036-anchos",
+                        )
+                else:
+                    if rule:
+                        raise ValueError("Revisar vías paralelas en la 036")
+                    if part.section.key == granada.SANTA:
+                        previa = manifest.get("lines/lav-cordoba-malaga.json")
+                        if previa:
+                            enlace = granada.salida_santa_ana(
+                                modelo, previa, tramos, segment_lines(previa), control036
+                            )
+                    spans, ids, max_d = intervals(
+                        control036.recorrido,
+                        part.length,
+                        LineGeometry([modelo], continuation=enlace),
+                    )
+                    if spans:
+                        zona = {
+                            granada.SANTA: "santa-ana",
+                            granada.QUEJIGARES: "archidona",
+                            granada.RIOFRIO: "riofrio",
+                        }[part.section.key]
+                        reference = {
+                            "fuente": "ign-036-" + zona,
+                            "contraste": "ign-036-estados",
+                            "línea": granada.LINEA,
+                        }
+                        if enlace:
+                            reference["estación_compartida"] = "02003"
+            elif part.section.key in LINEAS_ALBACETE:
                 clave = part.section.key
                 if rule or reference or part.start or part.end != part.section.length:
                     raise ValueError(

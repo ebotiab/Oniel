@@ -194,6 +194,56 @@ def enlaces_del_cim(segments, stops, parts):
     return candidatos
 
 
+def enlace_de_gobantes(segments, stops, parts):
+    """B0201 y B0105 separan la 014 de los dos accesos a Santa Ana.
+
+    Los extremos de las celdas del gestor alcanzan ambos accesos en el
+    dibujo. Solo se prescinde de esas dos prolongaciones si el itinerario
+    independiente exige la 014 y excluye las dos secciones por la estación.
+    """
+    if not segments or not any(k.startswith("140140100:") for k, _ in parts):
+        return segments
+    if "antequera-santa-ana" in stops or any(
+        k.startswith(("140300065:", "140360010:")) for k, _ in parts
+    ):
+        return None
+    secuencia = [
+        ("140300075:0-46425", -1),  # 02005 → B0201
+        ("140140100:0-8585", 1),  # B0201 → B0105
+        ("140360020:0-7669", 1),  # B0105 → 02030
+    ]
+    retorno = [(k, -sentido) for k, sentido in reversed(secuencia)]
+    traza = [(k, sentido) for k, sentido in parts]
+    indices = [i for i, (k, _) in enumerate(traza) if k.startswith("140140100:")]
+    if len(indices) != 1 or not 0 < indices[0] < len(parts) - 1:
+        return None
+    i = indices[0]
+    paso = traza[i - 1 : i + 2]
+    if paso not in (secuencia, retorno):
+        return None
+    candidatos = segments - {
+        "lav-cordoba-malaga:antequera-santa-ana:bif-gobantes",
+        "lav-antequera-granada:antequera-santa-ana:bif-bobadilla",
+    }
+    ruta = station_path(candidatos, stops)
+    if (
+        not ruta
+        or not {
+            "lav-cordoba-malaga:bif-gobantes:pb-alora",
+            "enlace-gobantes-bobadilla:bif-gobantes:bif-bobadilla",
+            "lav-antequera-granada:bif-bobadilla:antequera-av",
+        }
+        <= ruta
+    ):
+        return None
+    grafo = nx.Graph()
+    grafo.add_edges_from(k.split(":")[1:] for k in ruta)
+    camino = nx.shortest_path(grafo, stops[0], stops[-1])
+    if (camino.index("bif-gobantes") < camino.index("bif-bobadilla")) != (paso == secuencia):
+        return None
+    return candidatos
+
+
 def expected_reversal(segments, stops, parts):
     """Retrocesos por un ramal que constan antes de consultar la importación.
 
@@ -568,6 +618,7 @@ def reconcile(patterns, imported, network, station_ids, asof):
         stops = [station_ids.get(s, "") for s in p["paradas"]]
         keys = set(trace["tramos_oniel"].split())
         keys = enlaces_del_cim(keys, stops, p.get("tramos", []))
+        keys = enlace_de_gobantes(keys, stops, p.get("tramos", []))
         proof = expected_reversal(keys, stops, p.get("tramos", []))
         segments = {segment for segment, _ in proof[1]} if proof else station_path(keys, stops)
         matches = 0

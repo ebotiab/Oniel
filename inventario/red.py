@@ -28,6 +28,7 @@ from altsasu import altsasu
 from atlantico import redondela
 from atocha import accesos, sierra
 from cerrato import BURGOS, RAMAL, SOTO, approach
+from granada import Contraste036, granada
 from guadarrama import anden_valladolid, guadarrama
 from horarios import ROOT, rows
 from leon import VILECHA, junctions
@@ -125,6 +126,7 @@ class Section:
     kind: str = ""
     contraste_ign: LineString | None = None
     via_712: LineString | None = None
+    granada: Contraste036 | None = None
 
 
 @dataclass(frozen=True)
@@ -288,6 +290,9 @@ class Network:
         accesos_050(lambda k: checked_path(records, k, base), lambda k: project(lines[k]))
         control_ign.update(
             albacete(lambda k: checked_path(records, k, base), lambda k: project(lines[k]))
+        )
+        control_granada = granada(
+            lambda k: checked_path(records, k, base), lambda k: project(lines[k])
         )
         control_ign["019100040"] = salida_pio(
             lambda k: checked_path(records, k, base), project(lines["019100040"])
@@ -664,6 +669,7 @@ class Network:
                 p["COD_TIPO_R"],
                 contraste_ign=control_ign.get(key),
                 via_712=via_712 if key == "017120010" else None,
+                granada=control_granada.get(key),
             )
             if key in {"061440010", "068040010", "068240004", "087620005"}:
                 section = replace(section, length=section.length - common_metres)
