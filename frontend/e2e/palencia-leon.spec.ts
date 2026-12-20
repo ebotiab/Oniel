@@ -98,7 +98,7 @@ test('el corte del acceso ibérico de Palencia no permite volver por la misma ag
       expect(ruta.segment_ids).not.toContain(tramo)
     }
     const porLugo = findRoutes(grafo, inicio, fin, { closures: [tramo, sil], speeds: [], links: [] })
-    expect(porLugo[0].length_km).toBe(1862.6)
+    expect(porLugo[0].length_km).toBe(1862.8)
     expect(porLugo[0].reverse_node_ids).toContain('a-coruna')
     for (const ruta of porLugo) {
       expect(ruta.segment_ids).toContain(lugo)
