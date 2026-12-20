@@ -168,7 +168,15 @@ async def _import_all(
     catalogs = await import_catalogs(conn, sources, data_dir) if specs else None
     stops: dict[str, StopMapping] = {}
     nets = [
-        await import_network(conn, path, sources, data_dir, catalogs=catalogs, batch_stops=stops)
+        await import_network(
+            conn,
+            path,
+            sources,
+            data_dir,
+            catalogs=catalogs,
+            batch_stops=stops,
+            refresh_services=True,
+        )
         for path in specs
     ]
     if nets:

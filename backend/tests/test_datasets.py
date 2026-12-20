@@ -828,6 +828,66 @@ async def test_the_active_dataset_is_the_newest_one_valid_that_day(
 
 @requires_db
 @in_db
+async def test_reconcile_a_revision_keeps_other_feeds_and_rolls_back(
+    conn: asyncpg.Connection,
+) -> None:
+    from oniel.gtfs.importer import _write_rows
+
+    columns = [
+        "dataset_id",
+        "service_id",
+        "seq",
+        "stop_id",
+        "stop_name",
+        "arrival_s",
+        "departure_s",
+        "pickup_type",
+        "drop_off_type",
+    ]
+    first = ("a", "1", 1, "X", "Una", 60, 120, None, 1)
+    last = ("a", "1", 2, "Y", "Dos", 180, 240, 1, None)
+    other = ("b", *first[1:])
+    corrected = ("a", "1", 1, "X", "Una", 60, 150, 0, 1)
+    added = ("a", "1", 3, "Z", "Tres", 360, 420, 1, 0)
+
+    async def read() -> list[tuple[Any, ...]]:
+        rows = await conn.fetch(
+            f"SELECT {', '.join(columns)} FROM service_stops ORDER BY dataset_id, seq"
+        )
+        return [tuple(row) for row in rows]
+
+    async def replace(rows: list[tuple[Any, ...]]) -> None:
+        await _write_rows(
+            conn, "service_stops", dataset_id="a", records=rows, columns=columns, reused=True
+        )
+
+    async with conn.transaction():
+        # Aislamos dos ediciones con la misma clave de viaje y las restricciones reales.
+        await conn.execute(
+            "CREATE TEMP TABLE service_stops (LIKE public.service_stops INCLUDING ALL) ON COMMIT DROP"
+        )
+        await conn.copy_records_to_table(
+            "service_stops", records=[first, last, other], columns=columns
+        )
+        # Una clave duplicada falla después de retirar las filas obsoletas.
+        with pytest.raises(asyncpg.UniqueViolationError):
+            async with conn.transaction():
+                await replace([corrected, added, added])
+        assert await read() == [first, last, other]
+        with pytest.raises(asyncpg.UniqueViolationError):
+            async with conn.transaction():
+                await replace([first, first, last])
+        assert await read() == [first, last, other]
+        await replace([corrected, added])
+        assert await read() == [corrected, added, other]
+        await replace([])
+        assert await read() == [other]
+        await replace([last])
+        assert await read() == [last, other]
+
+
+@requires_db
+@in_db
 async def test_importing_the_same_file_again_duplicates_nothing(
     conn: asyncpg.Connection, two_datasets: dict[str, Any]
 ) -> None:

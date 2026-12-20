@@ -161,6 +161,28 @@ async def test_import_all_skips_when_nothing_changed(capfire: CaptureLogfire) ->
         assert second["skipped"] is True
         assert second["fingerprint"] == first["fingerprint"]
         assert await conn.fetchval("SELECT count(*) FROM import_runs") == 1
+        # Una recarga idéntica no debe reescribir los pasos ni los horarios.
+        # xmin cambia al sustituir o actualizar una fila, incluso con los mismos valores.
+        versions = (
+            " UNION ALL ".join(
+                f"SELECT '{table}', xmin::text, count(*) FROM {table} GROUP BY xmin::text"
+                for table in (
+                    "lines",
+                    "line_nodes",
+                    "segments",
+                    "segment_attributes",
+                    "sources",
+                    "services",
+                    "service_dates",
+                    "service_stops",
+                    "service_segment_passes",
+                    "later_segment_passes",
+                )
+            )
+            + " ORDER BY 1, 2"
+        )
+        before = await conn.fetch(versions)
+        assert len(before) >= 10
         # sin --if-changed siempre se importa
         with count_round_trips() as round_trips:
             third = await run(if_changed=False)
@@ -171,6 +193,7 @@ async def test_import_all_skips_when_nothing_changed(capfire: CaptureLogfire) ->
         # y vueltas para lo mismo; agrupadas son unas 600 con 25 líneas (unas 20 por línea).
         # La quinta copia corresponde a las pasadas posteriores de los mismos trenes.
         assert round_trips["copy_records_to_table"] == 5
+        assert await conn.fetch(versions) == before
         # Las 17 variantes entre Madrid y Castelló invierten la marcha en Joaquín Sorolla.
         # Las 17 de Toledo a Albacete recorren dos tramos dos veces para parar en Atocha.
         # Los 14 regionales de Canfranc entran y salen por el acceso de Huesca.

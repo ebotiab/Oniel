@@ -103,7 +103,9 @@ Cómo se conecta:
 - La cadena de Neon trae `sslmode=require`, que asyncpg entiende, y `channel_binding=require`, que no: `oniel.db.pool.normalize_dsn` lo quita antes de conectar, así que se puede pegar tal cual.
 - Neon suspende la base a los cinco minutos sin actividad y la despierta en la primera conexión, en torno a un segundo. El pool cierra las conexiones que llevan dos minutos sin uso para no guardar una que la base ya cortó.
 
-Límites del plan gratuito de Neon que importan aquí: 0,5 GB de almacenamiento (la base de Oniel ocupa menos de 100 MB con 25 líneas) y un cupo mensual de horas de cómputo, que la suspensión automática mantiene lejos.
+El almacenamiento disponible depende del plan y del uso del proyecto. Antes de evaluar un despliegue conviene medir las tablas y sus índices con `pg_total_relation_size` y comprobar el margen durante la transacción. Los recuentos de filas por sí solos no reflejan el espacio que ocupa una recarga.
+
+La importación completa mantiene una sola transacción. Las ediciones ya cargadas se contrastan en tablas temporales que se reutilizan entre ficheros y desaparecen al terminar. [Neon contabiliza las relaciones permanentes](https://github.com/neondatabase/neon/blob/main/pgxn/neon/pagestore_smgr.c#L930-L936) por separado del espacio temporal local. Si falla la importación, se revierte la transacción. Antes de dar por publicada la nueva versión hay que confirmar en Logfire el resultado de la carga y el arranque de la API con el mismo commit.
 
 Para cambiar de base (otro proveedor, o una nueva de Neon): se crea la base vacía, se pega su cadena en `DATABASE_URL` en Render y se lanza un despliegue («Manual Deploy»). El arranque aplica las migraciones e importa los datos; `uv run oniel-data obs estado` dice cuándo ha terminado.
 

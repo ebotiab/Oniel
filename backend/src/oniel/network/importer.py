@@ -43,6 +43,11 @@ async def upsert_sources(
         ON CONFLICT (id) DO UPDATE SET name=EXCLUDED.name, publisher=EXCLUDED.publisher, url=EXCLUDED.url,
           license=EXCLUDED.license, license_url=EXCLUDED.license_url, retrieved_on=EXCLUDED.retrieved_on,
           coverage=EXCLUDED.coverage, notes=EXCLUDED.notes, checksum_sha256=EXCLUDED.checksum_sha256, updated_at=now()
+        WHERE (sources.name, sources.publisher, sources.url, sources.license, sources.license_url,
+               sources.retrieved_on, sources.coverage, sources.notes, sources.checksum_sha256)
+           IS DISTINCT FROM
+              (EXCLUDED.name, EXCLUDED.publisher, EXCLUDED.url, EXCLUDED.license, EXCLUDED.license_url,
+               EXCLUDED.retrieved_on, EXCLUDED.coverage, EXCLUDED.notes, EXCLUDED.checksum_sha256)
         """,
         [
             (
@@ -105,6 +110,7 @@ async def import_network(
     *,
     catalogs: ImportedCatalogs | None = None,
     batch_stops: dict[str, StopMapping] | None = None,
+    refresh_services: bool = False,
 ) -> dict[str, Any]:
     spec = load_network_spec(spec_path)
     with logfire.span("import network {line}", line=spec.line.id):
@@ -140,7 +146,7 @@ async def import_network(
                 "INSERT INTO line_operators (line_id, operator_id) VALUES ($1, $2)",
                 [(spec.line.id, op.id) for op in spec.operators if op.role == "operador"],
             )
-            await _replace_nodes_and_segments(conn, net)
+            await _replace_nodes_and_segments(conn, net, refresh_services=refresh_services)
             shared_ids = [s.id for s in net.segments if s.to_node.spec.segment_owner]
             if shared_ids:
                 found = await conn.fetch(
@@ -149,7 +155,7 @@ async def import_network(
                 if {row["id"] for row in found} != set(shared_ids):
                     raise ValueError(f"{spec.line.id} refiere tramos compartidos sin importar")
             await conn.execute(
-                "UPDATE lines SET shared_segment_ids = $2 WHERE id = $1",
+                "UPDATE lines SET shared_segment_ids = $2 WHERE id = $1 AND shared_segment_ids IS DISTINCT FROM $2",
                 spec.line.id,
                 shared_ids,
             )
@@ -195,6 +201,15 @@ async def _upsert_line(conn: asyncpg.Connection, net: BuiltNetwork) -> None:
           electrification=EXCLUDED.electrification, max_speed_kmh=EXCLUDED.max_speed_kmh, opened_on=EXCLUDED.opened_on,
           length_km=EXCLUDED.length_km, reference_length_km=EXCLUDED.reference_length_km, status=EXCLUDED.status,
           description=EXCLUDED.description, geometry=EXCLUDED.geometry, source_id=EXCLUDED.source_id, updated_at=now()
+        WHERE (lines.name, lines.short_name, lines.sort_order, lines.zone_id, lines.bypass_of,
+               lines.link_of, lines.link_towards, lines.link_reversal_at, lines.mode, lines.infrastructure_manager_id,
+               lines.gauge_mm, lines.electrification, lines.max_speed_kmh, lines.opened_on, lines.length_km,
+               lines.reference_length_km, lines.status, lines.description, lines.geometry, lines.source_id)
+           IS DISTINCT FROM
+              (EXCLUDED.name, EXCLUDED.short_name, EXCLUDED.sort_order, EXCLUDED.zone_id, EXCLUDED.bypass_of,
+               EXCLUDED.link_of, EXCLUDED.link_towards, EXCLUDED.link_reversal_at, EXCLUDED.mode, EXCLUDED.infrastructure_manager_id,
+               EXCLUDED.gauge_mm, EXCLUDED.electrification, EXCLUDED.max_speed_kmh, EXCLUDED.opened_on, EXCLUDED.length_km,
+               EXCLUDED.reference_length_km, EXCLUDED.status, EXCLUDED.description, EXCLUDED.geometry, EXCLUDED.source_id)
         """,
         line.id,
         line.name,
@@ -220,11 +235,47 @@ async def _upsert_line(conn: asyncpg.Connection, net: BuiltNetwork) -> None:
     )
 
 
-async def _replace_nodes_and_segments(conn: asyncpg.Connection, net: BuiltNetwork) -> None:
+async def _replace_nodes_and_segments(
+    conn: asyncpg.Connection, net: BuiltNetwork, *, refresh_services: bool
+) -> None:
     line_id = net.spec.line.id
     source_id = net.spec.line.verification_source_id or net.spec.line.geometry_source.source_id
-    await conn.execute("DELETE FROM segments WHERE line_id = $1", line_id)
-    await conn.execute("DELETE FROM line_nodes WHERE line_id = $1", line_id)
+    # Borrar un tramo borra en cascada hasta los pasos que no han cambiado.
+    # En la carga completa comparamos los horarios antes de confirmar la red.
+    # Al importar una línea suelta sí hay que invalidar sus pasos anteriores.
+    if refresh_services:
+        owned = [s for s in net.segments if not s.to_node.spec.segment_owner]
+        await conn.execute(
+            """
+            DELETE FROM segments s WHERE line_id = $1 AND NOT EXISTS (
+                SELECT FROM unnest($2::text[], $3::integer[]) n(id, seq)
+                WHERE s.id = n.id AND s.seq = n.seq
+            )
+            """,
+            line_id,
+            [s.id for s in owned],
+            [s.seq for s in owned],
+        )
+        attributes = [(s.id, key) for s in owned for key in s.attributes]
+        await conn.execute(
+            """
+            DELETE FROM segment_attributes a USING segments s
+            WHERE s.id = a.segment_id AND s.line_id = $1 AND NOT EXISTS (
+                SELECT FROM unnest($2::text[], $3::text[]) n(id, attribute)
+                WHERE s.id = n.id AND a.attribute = n.attribute
+            )
+            """,
+            line_id,
+            [k for k, _ in attributes],
+            [v for _, v in attributes],
+        )
+    else:
+        await conn.execute("DELETE FROM segments WHERE line_id = $1", line_id)
+    await conn.execute(
+        "DELETE FROM line_nodes WHERE line_id = $1 AND node_id IS DISTINCT FROM ($2::text[])[seq]",
+        line_id,
+        [n.spec.id for n in net.nodes],
+    )
     # Un nodo compartido lo define otra línea: si ya existe no se toca; si aún no, se crea
     # con lo que trae esta especificación y la línea propietaria lo completará al importarse.
     # Las filas van agrupadas, una ida y vuelta por sentencia y no una por nodo o por tramo.
@@ -232,7 +283,8 @@ async def _replace_nodes_and_segments(conn: asyncpg.Connection, net: BuiltNetwor
         True: "DO NOTHING",
         False: """DO UPDATE SET name=EXCLUDED.name, kind=EXCLUDED.kind, rank=EXCLUDED.rank, lon=EXCLUDED.lon,
               lat=EXCLUDED.lat, adif_code=EXCLUDED.adif_code, description=EXCLUDED.description,
-              details=EXCLUDED.details, source_id=EXCLUDED.source_id""",
+              details=EXCLUDED.details, source_id=EXCLUDED.source_id
+              WHERE nodes.* IS DISTINCT FROM EXCLUDED.*""",
     }
     for shared, conflict in conflicts.items():
         await conn.executemany(
@@ -259,7 +311,12 @@ async def _replace_nodes_and_segments(conn: asyncpg.Connection, net: BuiltNetwor
             ],
         )
     await conn.executemany(
-        "INSERT INTO line_nodes (line_id, node_id, seq, km, reference_pk_km) VALUES ($1,$2,$3,$4,$5)",
+        """
+        INSERT INTO line_nodes (line_id, node_id, seq, km, reference_pk_km) VALUES ($1,$2,$3,$4,$5)
+        ON CONFLICT (line_id, node_id) DO UPDATE SET
+            km=EXCLUDED.km, reference_pk_km=EXCLUDED.reference_pk_km
+        WHERE line_nodes.* IS DISTINCT FROM EXCLUDED.*
+        """,
         [
             (line_id, n.spec.id, seq, round(n.km, 3), n.spec.reference_pk_km)
             for seq, n in enumerate(net.nodes, start=1)
@@ -270,6 +327,13 @@ async def _replace_nodes_and_segments(conn: asyncpg.Connection, net: BuiltNetwor
         INSERT INTO segments (id, line_id, seq, from_node_id, to_node_id, km_from, km_to, length_km, max_speed_kmh,
                               typical_speed_kmh, tracks, status, geometry, source_id, other_geometry_source_ids)
         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15)
+        ON CONFLICT (line_id, seq) DO UPDATE SET
+            from_node_id=EXCLUDED.from_node_id, to_node_id=EXCLUDED.to_node_id,
+            km_from=EXCLUDED.km_from, km_to=EXCLUDED.km_to, length_km=EXCLUDED.length_km,
+            max_speed_kmh=EXCLUDED.max_speed_kmh, typical_speed_kmh=EXCLUDED.typical_speed_kmh,
+            tracks=EXCLUDED.tracks, status=EXCLUDED.status, geometry=EXCLUDED.geometry,
+            source_id=EXCLUDED.source_id, other_geometry_source_ids=EXCLUDED.other_geometry_source_ids
+        WHERE segments.* IS DISTINCT FROM EXCLUDED.*
         """,
         [
             (
@@ -293,11 +357,13 @@ async def _replace_nodes_and_segments(conn: asyncpg.Connection, net: BuiltNetwor
             if not s.to_node.spec.segment_owner
         ],
     )
-    # Las filas anteriores se han ido con sus tramos (ON DELETE CASCADE).
     await conn.executemany(
         """
         INSERT INTO segment_attributes (segment_id, attribute, value, source_id, checked_on)
         VALUES ($1,$2,$3,$4,$5)
+        ON CONFLICT (segment_id, attribute) DO UPDATE SET
+          value=EXCLUDED.value, source_id=EXCLUDED.source_id, checked_on=EXCLUDED.checked_on
+        WHERE segment_attributes.* IS DISTINCT FROM EXCLUDED.*
         """,
         [
             (s.id, attribute, a.value, a.source_id, a.checked_on)
@@ -390,7 +456,9 @@ async def write_stop_mappings(
         INSERT INTO stop_mappings (stop_id, node_id, exit_node_ids) VALUES ($1,$2,$3)
         ON CONFLICT (stop_id) DO UPDATE SET
           node_id = EXCLUDED.node_id, exit_node_ids = EXCLUDED.exit_node_ids
-        WHERE $4::boolean OR EXCLUDED.node_id IS NOT NULL OR stop_mappings.node_id IS NULL
+        WHERE ($4::boolean OR EXCLUDED.node_id IS NOT NULL OR stop_mappings.node_id IS NULL)
+          AND (stop_mappings.node_id, stop_mappings.exit_node_ids)
+              IS DISTINCT FROM (EXCLUDED.node_id, EXCLUDED.exit_node_ids)
         """,
         [(stop_id, m.node, m.exits, complete) for stop_id, m in mappings.items()],
     )
