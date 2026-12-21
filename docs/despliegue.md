@@ -105,6 +105,8 @@ Cómo se conecta:
 
 El almacenamiento disponible depende del plan y del uso del proyecto. Antes de evaluar un despliegue conviene medir las tablas y sus índices con `pg_total_relation_size` y comprobar el margen durante la transacción. Los recuentos de filas por sí solos no reflejan el espacio que ocupa una recarga.
 
+El historial de cargas conserva una fila por fichero y ejecución. Cuando se reutiliza una edición, el importador comprueba si puede guardar solo las diferencias de sus estadísticas con una carga completa de la misma edición. Los documentos anteriores se conservan. Una fila con `base_run` necesita la fila original para recuperar sus estadísticas. En una copia de seguridad se incluye la tabla completa. Véase [el historial de importaciones](datos.md).
+
 La importación completa mantiene una sola transacción. Para cotejar una edición ya guardada se envía un parámetro por columna a PostgreSQL, una tabla y un fichero cada vez. Crear tablas temporales también implica escribir en los catálogos y puede fallar con poco espacio disponible. El cotejo prescinde de esas tablas. Los cambios de datos, índices y registros de importación siguen necesitando espacio. Si falla la importación, se revierte la transacción. Antes de dar por publicada la nueva versión hay que confirmar en Logfire el resultado de la carga y el arranque de la API con el mismo commit.
 
 Para cambiar de base (otro proveedor, o una nueva de Neon): se crea la base vacía, se pega su cadena en `DATABASE_URL` en Render y se lanza un despliegue («Manual Deploy»). El arranque aplica las migraciones e importa los datos; `uv run oniel-data obs estado` dice cuándo ha terminado.
