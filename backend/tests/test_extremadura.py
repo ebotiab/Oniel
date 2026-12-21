@@ -599,6 +599,20 @@ def test_the_declared_speed_wins_over_the_platform_of_the_new_line(
     assert by_id["bif-el-chaparral:bif-san-esteban"].typical_speed_kmh == 85
     tramo = next(x for x in nets[LAV].segments if x.id.endswith(":caceres:bif-la-aldihuela"))
     assert (tramo.max_speed_kmh, tramo.typical_speed_kmh) == (145, 120)
+    # Al sur de Cáceres las líneas 026 y 518 comparten las dos agujas. Se comprueba
+    # también el interior de la 026 frente a tres nodos de OSM de vías distintas.
+    referencias = [
+        (-6.3977011, 39.4362334),
+        (-6.4006286, 39.4333885),
+        (-6.4019634, 39.4297728),
+    ]
+    indices = []
+    for punto in referencias:
+        distancia, indice = min((haversine_km(punto, p), i) for i, p in enumerate(tramo.coords))
+        assert distancia < 0.001
+        indices.append(indice)
+    assert indices[0] < indices[1] < indices[2]
+    assert "Los Romanos" in (tramo.to_node.spec.description or "")
     assert [s.max_speed_kmh for s in nets[LAV].segments] == [130, *[200] * 3, 195, 145, *[200] * 7]
     assert [s.max_speed_kmh for s in nets[MERIDA].segments] == [120, 100]
     assert [s.max_speed_kmh for s in nets[OLD].segments] == [155, 120, 120, 120]
