@@ -1,0 +1,79 @@
+{
+  "instantánea": "69c05a7a3b54a94b85a727b6a42981e338ed9b4b",
+  "dependencias": [
+    "15301",
+    "22202",
+    "22203",
+    "22401",
+    "31004",
+    "31007",
+    "31111",
+    "54301"
+  ],
+  "archivos": {
+    "google_transit_av_ld_md_2026-11-08.zip": {
+      "sha256": "f3bd3b0edc2cec19f1c19244bb8f019e0772c3ff193e3d29f2633c9c064321eb",
+      "viajes": 6841,
+      "filas_de_parada": 55682,
+      "en_guillarei": 4,
+      "de_los_ocho_en_stops": [],
+      "filas_de_los_ocho_en_stop_times": 0
+    },
+    "google_transit_av_ld_md_2026-11-12.zip": {
+      "sha256": "d22a9f9df253b6ca80d5b844609d3758f9b871dd7686d0be768332181fd10613",
+      "viajes": 6579,
+      "filas_de_parada": 53264,
+      "en_guillarei": 4,
+      "de_los_ocho_en_stops": [],
+      "filas_de_los_ocho_en_stop_times": 0
+    },
+    "google_transit_av_ld_md_2026-11-17.zip": {
+      "sha256": "de9537400caad0e62835f4e922454a05b43331339468c368a7e3b2dd87760774",
+      "viajes": 6469,
+      "filas_de_parada": 52235,
+      "en_guillarei": 4,
+      "de_los_ocho_en_stops": [],
+      "filas_de_los_ocho_en_stop_times": 0
+    },
+    "google_transit_av_ld_md_2026-12-16.zip": {
+      "sha256": "2040fc11060bfd986908a236873c8acfa74e677b193f75f4f9a82d7cc1fc379b",
+      "viajes": 5955,
+      "filas_de_parada": 54709,
+      "en_guillarei": 8,
+      "de_los_ocho_en_stops": [],
+      "filas_de_los_ocho_en_stop_times": 0
+    },
+    "google_transit_av_ld_md_2026-12-17.zip": {
+      "sha256": "7deeab21910fdd003def6161705eae845727f3648d5777777510d1c5f2f67346",
+      "viajes": 6015,
+      "filas_de_parada": 55434,
+      "en_guillarei": 8,
+      "de_los_ocho_en_stops": [],
+      "filas_de_los_ocho_en_stop_times": 0
+    },
+    "google_transit_av_ld_md_2026-12-18.zip": {
+      "sha256": "557056acfe29f3ae0d8b90e1c12294fcccc3ac4baf5970e641f8118adfec6514",
+      "viajes": 5971,
+      "filas_de_parada": 55132,
+      "en_guillarei": 8,
+      "de_los_ocho_en_stops": [],
+      "filas_de_los_ocho_en_stop_times": 0
+    },
+    "google_transit_av_ld_md_2026-12-19.zip": {
+      "sha256": "45dbadd991f5648eef68554c65aa91369730ebe79667e6ffefac937df430ff08",
+      "viajes": 5907,
+      "filas_de_parada": 54816,
+      "en_guillarei": 8,
+      "de_los_ocho_en_stops": [],
+      "filas_de_los_ocho_en_stop_times": 0
+    },
+    "google_transit_av_ld_md_2026-12-21.zip": {
+      "sha256": "513a737716a91fc8be8371a041aff17d98ade1e35c025805c17c8a9c0246689b",
+      "viajes": 5301,
+      "filas_de_parada": 47872,
+      "en_guillarei": 8,
+      "de_los_ocho_en_stops": [],
+      "filas_de_los_ocho_en_stop_times": 0
+    }
+  }
+}
