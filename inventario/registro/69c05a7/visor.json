@@ -1,0 +1,197 @@
+{
+  "commit": "69c05a7a3b54a94b85a727b6a42981e338ed9b4b",
+  "Logfire": {
+    "código": 0,
+    "completado": "2026-12-21T05:53:48+01:00"
+  },
+  "escritorio": {
+    "inicio": "2026-12-21T04:54:17.505Z",
+    "fin": "2026-12-21T04:56:07.074Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 823,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/leon-oviedo-gijon",
+        "identificador": "esquema",
+        "t": 8584,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/villallana-ujo",
+        "identificador": "esquema",
+        "t": 4506,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/leon-oviedo-gijon:desvio-villallana:ujo-sur",
+        "identificador": "detalle-tramo",
+        "t": 5999,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/villallana-ujo:desvio-villallana:ujo-sur",
+        "identificador": "detalle-tramo",
+        "t": 4771,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/linea/variante-olloniego",
+        "identificador": "esquema",
+        "t": 4053,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/leon-oviedo-gijon:padrun-sur:padrun-norte",
+        "identificador": "detalle-tramo",
+        "t": 4602,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/tramo/variante-olloniego:padrun-sur:padrun-norte",
+        "identificador": "detalle-tramo",
+        "t": 2460,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/leon/oviedo",
+        "identificador": "recorrido",
+        "t": 2018,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/oviedo/leon",
+        "identificador": "recorrido",
+        "t": 2900,
+        "width": 1440,
+        "scroll": 1440
+      },
+      {
+        "ruta": "/recorridos/busdongo/oviedo",
+        "identificador": "recorrido",
+        "t": 4297,
+        "width": 1440,
+        "scroll": 1440
+      }
+    ],
+    "referencia": "2026-12-21",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "oniel.vercel.app net::ERR_ABORTED": 20,
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 18,
+      "tiles.openfreemap.org net::ERR_ABORTED": 15
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 125
+  },
+  "movil": {
+    "inicio": "2026-12-21T04:56:07.482Z",
+    "fin": "2026-12-21T04:57:21.931Z",
+    "visitas": [
+      {
+        "ruta": "/cobertura",
+        "identificador": "pagina-cobertura",
+        "t": 839,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/leon-oviedo-gijon",
+        "identificador": "esquema",
+        "t": 3133,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/villallana-ujo",
+        "identificador": "esquema",
+        "t": 3143,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/leon-oviedo-gijon:desvio-villallana:ujo-sur",
+        "identificador": "detalle-tramo",
+        "t": 3874,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/villallana-ujo:desvio-villallana:ujo-sur",
+        "identificador": "detalle-tramo",
+        "t": 2683,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/linea/variante-olloniego",
+        "identificador": "esquema",
+        "t": 2353,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/leon-oviedo-gijon:padrun-sur:padrun-norte",
+        "identificador": "detalle-tramo",
+        "t": 2595,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/tramo/variante-olloniego:padrun-sur:padrun-norte",
+        "identificador": "detalle-tramo",
+        "t": 4642,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/leon/oviedo",
+        "identificador": "recorrido",
+        "t": 2685,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/oviedo/leon",
+        "identificador": "recorrido",
+        "t": 4938,
+        "width": 412,
+        "scroll": 412
+      },
+      {
+        "ruta": "/recorridos/busdongo/oviedo",
+        "identificador": "recorrido",
+        "t": 3644,
+        "width": 412,
+        "scroll": 412
+      }
+    ],
+    "referencia": "2026-12-21",
+    "faltan": [
+      "ouigo-gtfs-nap"
+    ],
+    "fallos": {
+      "oniel.vercel.app net::ERR_ABORTED": 21,
+      "oniel-api-5e63.onrender.com net::ERR_ABORTED": 3,
+      "tiles.openfreemap.org net::ERR_ABORTED": 4
+    },
+    "errores": [],
+    "ok": true,
+    "peticiones_api": 111
+  }
+}
