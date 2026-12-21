@@ -1,0 +1,129 @@
+{
+  "consultas": [
+    "2026-12-21T09:19:05+01:00",
+    "2026-12-21T09:19:08+01:00"
+  ],
+  "navegacion": [
+    "2026-12-21T09:20:15+01:00",
+    "2026-12-21T09:20:51+01:00"
+  ],
+  "sha256": {
+    "pravia": {
+      "prev": "2448d2d111caac330e5255b500410b0dd5adce8b6c0e83b2d2a5d7a5b2f79dff",
+      "actual": "513eafe9c64a43fa7825d64692c779a304fee262cc526c1c02aba514f9b4e301",
+      "snap": "513eafe9c64a43fa7825d64692c779a304fee262cc526c1c02aba514f9b4e301",
+      "api": "2448d2d111caac330e5255b500410b0dd5adce8b6c0e83b2d2a5d7a5b2f79dff",
+      "coordenadas": {
+        "api": [
+          -6.11065,
+          43.491202
+        ],
+        "snap": [
+          -6.110737,
+          43.491146
+        ]
+      }
+    },
+    "ribadeo-pravia": {
+      "prev": "b721261d63c89ac882a1f5efe3dcd5780ead38c52550586d7587fa97ddbb67a6",
+      "actual": "6d50356f34407b7f51d0c7e44b4bc72e73808d34d49fc97925a9d8f4a1f8f70d",
+      "snap": "6d50356f34407b7f51d0c7e44b4bc72e73808d34d49fc97925a9d8f4a1f8f70d",
+      "api": "b721261d63c89ac882a1f5efe3dcd5780ead38c52550586d7587fa97ddbb67a6"
+    },
+    "pravia-trubia": {
+      "prev": "a208795c4d9746e46135948bc7fb7f23191698e7816b24beb0581eb4a0d391ae",
+      "actual": "26118daa3588341fc831b2efba65dbab21be7be08366036972a09e70bccbe304",
+      "snap": "26118daa3588341fc831b2efba65dbab21be7be08366036972a09e70bccbe304",
+      "api": "a208795c4d9746e46135948bc7fb7f23191698e7816b24beb0581eb4a0d391ae"
+    }
+  },
+  "navegacion_por_dispositivo": [
+    {
+      "label": "escritorio",
+      "health": 200,
+      "peticiones": [
+        [
+          "/data/index.json",
+          200
+        ],
+        [
+          "/api/lines",
+          200
+        ],
+        [
+          "/data/lines/ribadeo-pravia.json",
+          200
+        ],
+        [
+          "/api/nodes/pravia/history",
+          200
+        ],
+        [
+          "/api/nodes/pravia/services",
+          200
+        ],
+        [
+          "/api/lines/ribadeo-pravia",
+          200
+        ],
+        [
+          "/api/lines/pravia-trubia",
+          200
+        ]
+      ],
+      "final": [
+        true,
+        false
+      ],
+      "cambios": [
+        "anterior"
+      ],
+      "desborde": 0,
+      "fallos": 0
+    },
+    {
+      "label": "movil",
+      "health": 200,
+      "peticiones": [
+        [
+          "/data/index.json",
+          200
+        ],
+        [
+          "/api/lines",
+          200
+        ],
+        [
+          "/data/lines/ribadeo-pravia.json",
+          200
+        ],
+        [
+          "/api/nodes/pravia/history",
+          200
+        ],
+        [
+          "/api/nodes/pravia/services",
+          200
+        ],
+        [
+          "/api/lines/ribadeo-pravia",
+          200
+        ],
+        [
+          "/api/lines/pravia-trubia",
+          200
+        ]
+      ],
+      "final": [
+        true,
+        false
+      ],
+      "cambios": [
+        "actual",
+        "anterior"
+      ],
+      "desborde": 0,
+      "fallos": 0
+    }
+  ]
+}
