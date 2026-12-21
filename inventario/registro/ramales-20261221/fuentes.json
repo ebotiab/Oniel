@@ -1,0 +1,89 @@
+{
+  "fuente": "Fuente: Renfe Data (data.renfe.com), CC BY 4.0. Datos normalizados por trenes.valfiguer.com (Valfiguer)",
+  "consulta": "2026-12-21",
+  "licencia": "https://creativecommons.org/licenses/by/4.0/",
+  "ventanas": {
+    "Moreda": [
+      -3.32607,
+      37.41295,
+      -3.29558,
+      37.44024
+    ],
+    "Maravillas": [
+      -4.73904,
+      37.02851,
+      -4.68378,
+      37.05518
+    ],
+    "Villallana": [
+      -5.82271,
+      43.17713,
+      -5.78063,
+      43.21467
+    ],
+    "Padrún": [
+      -5.84616,
+      43.25768,
+      -5.79438,
+      43.30901
+    ]
+  },
+  "selección": "Filas completas de renfe_ld con posición dentro de las ventanas, en orden de fecha y de aparición. Una sola cabecera.",
+  "días": {
+    "20261212": {
+      "url": "https://trenes.valfiguer.com/api/v1/historial/20261212.csv.gz",
+      "sha256_gz": "91da342c0fdab7ca8f8cbb080d363d5562435bc02bcdcaea536832854d109bb0",
+      "sha256_filas": "8cfe2a75a18285b12cd716c6b25d88cce4538a6032c243b4fefed9076e7eae21",
+      "filas": 394
+    },
+    "20261213": {
+      "url": "https://trenes.valfiguer.com/api/v1/historial/20261213.csv.gz",
+      "sha256_gz": "591bf513f63f7e093bb52d191846a3edeaf79e44c682155522b6588a1c25383a",
+      "sha256_filas": "b0d4318e529d6023c6064d6afbe2b52027ca073229fe474bf56079263cb65f53",
+      "filas": 425
+    },
+    "20261214": {
+      "url": "https://trenes.valfiguer.com/api/v1/historial/20261214.csv.gz",
+      "sha256_gz": "5bd5a5310610e6d6c179f4ba59698d3724cb39afab2d548beba706bb7c75e592",
+      "sha256_filas": "fd76407a639491a098a0fd38501dbfecdcb39f5e215a5649db913597551a7235",
+      "filas": 701
+    },
+    "20261215": {
+      "url": "https://trenes.valfiguer.com/api/v1/historial/20261215.csv.gz",
+      "sha256_gz": "cbf0865314ea1877e6e1ef4becd1b20ee4e04ab49d9f0b068439b8a2599c12fe",
+      "sha256_filas": "2465527aa7860424e1d93bb167f24cb2197f38dd05afe139c67dc5cfeb93adec",
+      "filas": 702
+    },
+    "20261216": {
+      "url": "https://trenes.valfiguer.com/api/v1/historial/20261216.csv.gz",
+      "sha256_gz": "f2742408bc267ec2f61e66cef74062af39a9103e60ab154474bf9c451a9e7540",
+      "sha256_filas": "8cd8ab78e4acd64fbb76421f2ffd9871bc7c83bf421c1a20be19f231bea6282d",
+      "filas": 608
+    },
+    "20261217": {
+      "url": "https://trenes.valfiguer.com/api/v1/historial/20261217.csv.gz",
+      "sha256_gz": "67603f9f0eba1f6fa4da7ada492658732ce096e3f0414e66458d0168d04594e5",
+      "sha256_filas": "8ed12456d1140f74c4893a1182a8baf008a7479c7ff5b8929a718502fdeda3ec",
+      "filas": 781
+    },
+    "20261218": {
+      "url": "https://trenes.valfiguer.com/api/v1/historial/20261218.csv.gz",
+      "sha256_gz": "b26f600c6c690e9a7bace96a3e8187f654185d855a01b5a98ec7bf45df464ad2",
+      "sha256_filas": "46e86fc8ca04dd57587a61a0b7121f70d239070eeaddbff60c9c8891d3e36504",
+      "filas": 732
+    },
+    "20261219": {
+      "url": "https://trenes.valfiguer.com/api/v1/historial/20261219.csv.gz",
+      "sha256_gz": "e2b5e5252a5df77e6da9e3910a60dbe757c1be82ba1fcae0667adddec7130147",
+      "sha256_filas": "7ebab8fbd51a3dc9ee6cdc63679798eabd09f259fa23be8c947fead66e3cbdc9",
+      "filas": 754
+    },
+    "20261220": {
+      "url": "https://trenes.valfiguer.com/api/v1/historial/20261220.csv.gz",
+      "sha256_gz": "d74a6aebe86ddb5afa0849f0b7a817e30cec0edc5e79d74ffeb5a7aaf6a09cde",
+      "sha256_filas": "bab2f7fc8af50f616d2ab5da911c35eaaf7e5d8d0ae9dae5425e7d06f5f970a9",
+      "filas": 811
+    }
+  },
+  "sha256_csv": "89a73fa592c3a50e859b3ea25c6ebd1824f7bf43ca0cfd9bf49f08c837a5c329"
+}

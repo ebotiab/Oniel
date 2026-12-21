@@ -1,0 +1,42 @@
+fecha	tren	ficha	puntos	entre_paradas	control
+2026-12-15	04060	variante-olloniego	2	15211 15100	candidato
+2026-12-16	04110	variante-olloniego	5	15211 15100	candidato
+2026-12-16	04140	variante-olloniego	3	15211 15203	candidato
+2026-12-17	04060	variante-olloniego	4	15211 15100	candidato
+2026-12-18	04060	variante-olloniego	3	15211 15100	ya registrado
+2026-12-18	04170	variante-olloniego	9	15211 15122	ya registrado
+2026-12-19	04110	variante-olloniego	3	15211 15100	ya registrado
+2026-12-20	04140	variante-olloniego	7	15211 15203	ya registrado
+2026-12-20	04170	variante-olloniego	6	15211 15122	candidato
+2026-12-15	04060	villallana-ujo	5	15211 15100	candidato
+2026-12-15	04080	villallana-ujo	8	-	sin horario
+2026-12-15	04110	villallana-ujo	9	15211 15100	candidato
+2026-12-15	04140	villallana-ujo	5	-	sin horario
+2026-12-15	04170	villallana-ujo	9	-	sin horario
+2026-12-15	04190	villallana-ujo	7	15203 15122	candidato
+2026-12-16	04060	villallana-ujo	4	15211 15100	candidato
+2026-12-16	04080	villallana-ujo	8	15203 15100	candidato
+2026-12-16	04110	villallana-ujo	4	15211 15100	candidato
+2026-12-16	04140	villallana-ujo	7	15203 15122	candidato
+2026-12-16	04170	villallana-ujo	4	15211 15122	candidato
+2026-12-16	04190	villallana-ujo	4	15203 15122	candidato
+2026-12-17	04060	villallana-ujo	6	15211 15100	ya registrado
+2026-12-17	04080	villallana-ujo	8	15203 15100	candidato
+2026-12-17	04110	villallana-ujo	3	15211 15100	candidato
+2026-12-17	04140	villallana-ujo	8	15203 15122	candidato
+2026-12-17	04170	villallana-ujo	6	15211 15122	ya registrado
+2026-12-17	04190	villallana-ujo	5	15203 15122	ya registrado
+2026-12-18	04060	villallana-ujo	5	15211 15100	ya registrado
+2026-12-18	04080	villallana-ujo	8	15203 15100	ya registrado
+2026-12-18	04110	villallana-ujo	9	15211 15100	ya registrado
+2026-12-18	04140	villallana-ujo	5	15203 15122	ya registrado
+2026-12-18	04170	villallana-ujo	7	15211 15122	ya registrado
+2026-12-18	04190	villallana-ujo	9	15203 15122	ya registrado
+2026-12-19	04110	villallana-ujo	3	15211 15100	ya registrado
+2026-12-19	04140	villallana-ujo	8	15203 15122	ya registrado
+2026-12-19	04190	villallana-ujo	4	15203 15122	candidato
+2026-12-19	04280	villallana-ujo	6	15203 15100	ya registrado
+2026-12-20	04110	villallana-ujo	9	15211 15100	ya registrado
+2026-12-20	04140	villallana-ujo	7	15203 15122	ya registrado
+2026-12-20	04170	villallana-ujo	4	15211 15122	candidato
+2026-12-20	04190	villallana-ujo	3	15203 15122	candidato

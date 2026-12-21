@@ -1,0 +1,26 @@
+{
+  "renfe-md-antequera-algeciras-2026-03": {
+    "autor": "Renfe",
+    "origen": "https://grupo.renfe.com/es/es/sala-de-prensa/noticias/2026/03/renfe-ajusta-horarios-md-algeciras-antequera",
+    "consulta": "2026-12-21T09:07:21+01:00",
+    "sha256": "0f99dd80674fa3c0d400b3570df632cb8283108d892c7b2ef004a41d0420517a",
+    "licencia": "Solo consulta. No se redistribuye el documento.",
+    "uso": "Seis autobuses rápidos y cuatro con todas las paradas. Todos prestan servicio a Antequera AV y Antequera-Santa Ana."
+  },
+  "renfe-madrid-algeciras-2026-04": {
+    "autor": "Renfe",
+    "origen": "https://grupo.renfe.com/es/es/sala-de-prensa/noticias/2026/04/servicio-alternativo-transporte-madrid-algeciras",
+    "consulta": "2026-12-21T09:07:21+01:00",
+    "sha256": "f0dccbcadf9571eb6d2b30df4ef6c4f36d21ca82e3b4204bf9a60fa0174685dd",
+    "licencia": "Solo consulta. No se redistribuye el documento.",
+    "uso": "Enlace en autobús desde Málaga a San Roque y Algeciras y desde Antequera-Santa Ana a Ronda."
+  },
+  "renfe-linares-almeria-2026-12-18": {
+    "autor": "Renfe",
+    "origen": "https://grupo.renfe.com/es/es/sala-de-prensa/noticias/2026/07/modificacion-servicio-media-distancia-jaen-madrid-e-almeria-madrid",
+    "consulta": "2026-12-21T09:07:21+01:00",
+    "sha256": "5853430bb1f8d4d4521cf91aae4612ac6872a7931f50e06c1f02e14703b0700c",
+    "licencia": "Solo consulta. No se redistribuye el documento.",
+    "uso": "Plan de obras de Jaén y Madrid y alternativa por Granada entre Madrid y Almería."
+  }
+}
