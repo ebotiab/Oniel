@@ -6,11 +6,12 @@ import gzip
 import json
 from pathlib import Path
 from typing import Any
+from unittest.mock import patch
 
 import pytest
 from conftest import DATA_DIR
 
-from oniel.network.adif import trace_sections
+from oniel.network.adif import release_sections, trace_sections
 from oniel.network.build import build_line_geometry
 from oniel.network.spec import GeometryPart, GeometrySource, load_network_spec
 
@@ -33,6 +34,24 @@ def original(path: Path, *entries: dict[str, Any]) -> Path:
     raw = json.dumps({"type": "FeatureCollection", "features": entries}).encode()
     path.write_bytes(gzip.compress(raw) if path.suffix == ".gz" else raw)
     return path
+
+
+def test_liberar_los_tramos_solo_obliga_a_leer_de_nuevo_el_original(tmp_path: Path) -> None:
+    path = original(tmp_path / "red.geojson.gz", feature("001", "A", "B", 0, 1))
+    pasos = ["001"]
+    a, b = (0.25, 40.0), (0.75, 40.0)
+    with patch("oniel.network.adif.gzip.open", wraps=gzip.open) as leer:
+        ida = trace_sections(path, pasos, a, b, trim=True)
+        vuelta = trace_sections(path, pasos, b, a, trim=True)
+        assert leer.call_count == 1
+        release_sections()
+        assert [x.coords for x in trace_sections(path, pasos, a, b, trim=True)] == [
+            x.coords for x in ida
+        ]
+        assert [x.coords for x in trace_sections(path, pasos, b, a, trim=True)] == [
+            x.coords for x in vuelta
+        ]
+        assert leer.call_count == 2
 
 
 def test_secuencia_recortada_en_ambos_sentidos(tmp_path: Path) -> None:

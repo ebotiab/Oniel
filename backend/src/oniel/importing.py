@@ -155,6 +155,7 @@ async def _import_all(
     from oniel.db.migrate import migrate
     from oniel.export.snapshot import export_snapshot
     from oniel.gtfs.importer import analyze_passes, import_gtfs, load_gtfs_network
+    from oniel.network.adif import release_sections
     from oniel.network.annotations import import_annotations
     from oniel.network.importer import import_catalogs, import_network, write_stop_mappings
     from oniel.network.spec import StopMapping
@@ -167,18 +168,23 @@ async def _import_all(
     # Cada fuente se comprueba una vez, aunque la citen varias líneas y anotaciones.
     catalogs = await import_catalogs(conn, sources, data_dir) if specs else None
     stops: dict[str, StopMapping] = {}
-    nets = [
-        await import_network(
-            conn,
-            path,
-            sources,
-            data_dir,
-            catalogs=catalogs,
-            batch_stops=stops,
-            refresh_services=True,
-        )
-        for path in specs
-    ]
+    try:
+        nets = [
+            await import_network(
+                conn,
+                path,
+                sources,
+                data_dir,
+                catalogs=catalogs,
+                batch_stops=stops,
+                refresh_services=True,
+            )
+            for path in specs
+        ]
+    finally:
+        # La geometría ya queda en la transacción. Los horarios no necesitan
+        # la copia de todos los tramos de Adif que han compartido las líneas.
+        release_sections()
     if nets:
         await write_stop_mappings(conn, stops, line_ids=[net["line_id"] for net in nets])
     # Las anotaciones se refieren a nodos de las líneas: van después de la red.

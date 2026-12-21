@@ -44,6 +44,11 @@ def _features(path: Path, version: tuple[int, int]) -> dict[str, dict[str, Any]]
     return result
 
 
+def release_sections() -> None:
+    """Libera el GeoJSON completo una vez construidas las líneas de la red."""
+    _features.cache_clear()
+
+
 def _section(data: dict[str, dict[str, Any]], key: str) -> _Section:
     if key not in data:
         raise ValueError(f"El original de Adif no contiene el tramo {key}")
