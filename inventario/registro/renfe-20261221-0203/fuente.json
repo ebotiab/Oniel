@@ -1,0 +1,12 @@
+{
+  "archivo": "registro/renfe-20261221-0203/originales/google_transit_av_ld_md_2026-12-21.zip",
+  "autor": "Renfe Viajeros",
+  "ficha": "https://data.renfe.com/dataset/horarios-de-alta-velocidad-larga-distancia-y-media-distancia",
+  "licencia": "CC BY 4.0",
+  "condiciones": "https://creativecommons.org/licenses/by/4.0/",
+  "origen": "https://ssl.renfe.com/gtransit/Fichero_AV_LD/google_transit.zip",
+  "descarga": "2026-12-21",
+  "consulta": "2026-12-21T02:03:02+01:00",
+  "sha256": "513a737716a91fc8be8371a041aff17d98ade1e35c025805c17c8a9c0246689b",
+  "uso": "Control de calendario completo, excepciones, paradas, horas, permisos, composición de bloques y diferencias anteriores al 21 de diciembre."
+}
