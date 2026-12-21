@@ -1,0 +1,86 @@
+[
+  {
+    "consulta": "2026-12-19T12:03:22+01:00",
+    "sha256": "65801e5cbce534f0e42467e1e4b1912309bee7c188e7c30e464e73c2154acc5f",
+    "header": {
+      "gtfsRealtimeVersion": "2.0",
+      "timestamp": "1797674591"
+    },
+    "entity": [
+      {
+        "id": "VP_04110",
+        "vehicle": {
+          "trip": {
+            "tripId": "0411012026-12-18"
+          },
+          "position": {
+            "latitude": 43.20071,
+            "longitude": -5.790613
+          },
+          "currentStatus": "IN_TRANSIT_TO",
+          "stopId": "15100",
+          "vehicle": {
+            "id": "04110",
+            "label": "04110"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "consulta": "2026-12-19T12:03:46+01:00",
+    "sha256": "bf814acd9ad5805d973b87c1892d0b3989fb916f2ce0113f7838b43ad6ff00a3",
+    "header": {
+      "gtfsRealtimeVersion": "2.0",
+      "timestamp": "1797674621"
+    },
+    "entity": [
+      {
+        "id": "VP_04110",
+        "vehicle": {
+          "trip": {
+            "tripId": "0411012026-12-18"
+          },
+          "position": {
+            "latitude": 43.195633,
+            "longitude": -5.7927394
+          },
+          "currentStatus": "IN_TRANSIT_TO",
+          "stopId": "15100",
+          "vehicle": {
+            "id": "04110",
+            "label": "04110"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "consulta": "2026-12-19T12:05:22+01:00",
+    "sha256": "0cd7378985d013be91242644e1aa3e62cecae9d009edc33dc25828e324b20bdf",
+    "header": {
+      "gtfsRealtimeVersion": "2.0",
+      "timestamp": "1797674711"
+    },
+    "entity": [
+      {
+        "id": "VP_04110",
+        "vehicle": {
+          "trip": {
+            "tripId": "0411012026-12-18"
+          },
+          "position": {
+            "latitude": 43.1873,
+            "longitude": -5.807566
+          },
+          "currentStatus": "IN_TRANSIT_TO",
+          "stopId": "15100",
+          "vehicle": {
+            "id": "04110",
+            "label": "04110"
+          }
+        }
+      }
+    ]
+  }
+]

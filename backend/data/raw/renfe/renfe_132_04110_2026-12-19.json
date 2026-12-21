@@ -1,0 +1,114 @@
+[
+  {
+    "consulta": "2026-12-19T11:52:33+01:00",
+    "sha256": "d0f2b06ec1d90278f65943b3068f21ebfe02256b160c7675551e50e06157b980",
+    "header": {
+      "gtfsRealtimeVersion": "2.0",
+      "timestamp": "1797673946"
+    },
+    "entity": [
+      {
+        "id": "VP_04110",
+        "vehicle": {
+          "trip": {
+            "tripId": "0411012026-12-18"
+          },
+          "position": {
+            "latitude": 43.29626,
+            "longitude": -5.8306956
+          },
+          "currentStatus": "IN_TRANSIT_TO",
+          "stopId": "15100",
+          "vehicle": {
+            "id": "04110",
+            "label": "04110"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "consulta": "2026-12-19T11:52:58+01:00",
+    "sha256": "ebcc304dfce1fabf0693e4355a7d4224bfe5b9e78c51461bb1a2425e644344ed",
+    "header": {
+      "gtfsRealtimeVersion": "2.0",
+      "timestamp": "1797673976"
+    },
+    "entity": [
+      {
+        "id": "VP_04110",
+        "vehicle": {
+          "trip": {
+            "tripId": "0411012026-12-18"
+          },
+          "position": {
+            "latitude": 43.29732,
+            "longitude": -5.8232226
+          },
+          "currentStatus": "IN_TRANSIT_TO",
+          "stopId": "15100",
+          "vehicle": {
+            "id": "04110",
+            "label": "04110"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "consulta": "2026-12-19T11:53:22+01:00",
+    "sha256": "14faeb29445692634bf0a252e0ea38a8164faacd66d35c6531f7df78f91c6c19",
+    "header": {
+      "gtfsRealtimeVersion": "2.0",
+      "timestamp": "1797673993"
+    },
+    "entity": [
+      {
+        "id": "VP_04110",
+        "vehicle": {
+          "trip": {
+            "tripId": "0411012026-12-18"
+          },
+          "position": {
+            "latitude": 43.296124,
+            "longitude": -5.8180437
+          },
+          "currentStatus": "IN_TRANSIT_TO",
+          "stopId": "15100",
+          "vehicle": {
+            "id": "04110",
+            "label": "04110"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "consulta": "2026-12-19T11:54:10+01:00",
+    "sha256": "5324964701b741bae38189f2072dd8506c6d9a8e16408b9c6d269c5e01a52b18",
+    "header": {
+      "gtfsRealtimeVersion": "2.0",
+      "timestamp": "1797674037"
+    },
+    "entity": [
+      {
+        "id": "VP_04110",
+        "vehicle": {
+          "trip": {
+            "tripId": "0411012026-12-18"
+          },
+          "position": {
+            "latitude": 43.294292,
+            "longitude": -5.814546
+          },
+          "currentStatus": "IN_TRANSIT_TO",
+          "stopId": "15100",
+          "vehicle": {
+            "id": "04110",
+            "label": "04110"
+          }
+        }
+      }
+    ]
+  }
+]

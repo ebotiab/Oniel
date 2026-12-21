@@ -1,0 +1,170 @@
+[
+  {
+    "consulta": "2026-12-20T16:45:41+01:00",
+    "sha256": "b327df675a4647a72107e17f5e624eabaa248ee26d81cf571644dfee0169ba7a",
+    "header": {
+      "gtfsRealtimeVersion": "2.0",
+      "timestamp": "1797777926"
+    },
+    "entity": [
+      {
+        "id": "VP_04140",
+        "vehicle": {
+          "trip": {
+            "tripId": "0414012026-12-20"
+          },
+          "position": {
+            "latitude": 43.29625,
+            "longitude": -5.8309507
+          },
+          "currentStatus": "IN_TRANSIT_TO",
+          "stopId": "15203",
+          "vehicle": {
+            "id": "04140",
+            "label": "04140"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "consulta": "2026-12-20T16:46:05+01:00",
+    "sha256": "d8b7fcc25f51f28a124cfa97b1e7e147440a2b1dcc722bbf3182becbc98e320e",
+    "header": {
+      "gtfsRealtimeVersion": "2.0",
+      "timestamp": "1797777956"
+    },
+    "entity": [
+      {
+        "id": "VP_04140",
+        "vehicle": {
+          "trip": {
+            "tripId": "0414012026-12-20"
+          },
+          "position": {
+            "latitude": 43.29761,
+            "longitude": -5.82533
+          },
+          "currentStatus": "IN_TRANSIT_TO",
+          "stopId": "15203",
+          "vehicle": {
+            "id": "04140",
+            "label": "04140"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "consulta": "2026-12-20T16:46:29+01:00",
+    "sha256": "ab5c04d3be4cb6610b6e706413ce21512a882c89affbd13299e0227364ec2ee0",
+    "header": {
+      "gtfsRealtimeVersion": "2.0",
+      "timestamp": "1797777986"
+    },
+    "entity": [
+      {
+        "id": "VP_04140",
+        "vehicle": {
+          "trip": {
+            "tripId": "0414012026-12-20"
+          },
+          "position": {
+            "latitude": 43.296818,
+            "longitude": -5.821576
+          },
+          "currentStatus": "IN_TRANSIT_TO",
+          "stopId": "15203",
+          "vehicle": {
+            "id": "04140",
+            "label": "04140"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "consulta": "2026-12-20T16:46:53+01:00",
+    "sha256": "416fe7f7a24cd5dd776474f402e56fe5754ee2d7ec5e4b826b5eb7a6014c28df",
+    "header": {
+      "gtfsRealtimeVersion": "2.0",
+      "timestamp": "1797778001"
+    },
+    "entity": [
+      {
+        "id": "VP_04140",
+        "vehicle": {
+          "trip": {
+            "tripId": "0414012026-12-20"
+          },
+          "position": {
+            "latitude": 43.296455,
+            "longitude": -5.8203826
+          },
+          "currentStatus": "IN_TRANSIT_TO",
+          "stopId": "15203",
+          "vehicle": {
+            "id": "04140",
+            "label": "04140"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "consulta": "2026-12-20T16:47:17+01:00",
+    "sha256": "427985398fce944a6a445acf5cf604ef4531d88319257a60abff9bccd45902fd",
+    "header": {
+      "gtfsRealtimeVersion": "2.0",
+      "timestamp": "1797778031"
+    },
+    "entity": [
+      {
+        "id": "VP_04140",
+        "vehicle": {
+          "trip": {
+            "tripId": "0414012026-12-20"
+          },
+          "position": {
+            "latitude": 43.296017,
+            "longitude": -5.817203
+          },
+          "currentStatus": "IN_TRANSIT_TO",
+          "stopId": "15203",
+          "vehicle": {
+            "id": "04140",
+            "label": "04140"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "consulta": "2026-12-20T16:48:05+01:00",
+    "sha256": "18e7d884654c0bc645e3a62000414e58a4ec8a638ce034f29f73a15c66961f0a",
+    "header": {
+      "gtfsRealtimeVersion": "2.0",
+      "timestamp": "1797778077"
+    },
+    "entity": [
+      {
+        "id": "VP_04140",
+        "vehicle": {
+          "trip": {
+            "tripId": "0414012026-12-20"
+          },
+          "position": {
+            "latitude": 43.294685,
+            "longitude": -5.814807
+          },
+          "currentStatus": "IN_TRANSIT_TO",
+          "stopId": "15203",
+          "vehicle": {
+            "id": "04140",
+            "label": "04140"
+          }
+        }
+      }
+    ]
+  }
+]

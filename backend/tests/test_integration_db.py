@@ -4007,9 +4007,19 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
             + 4  # Espelúy, vía de OSM, esquema de FCMAF y dos documentos de Adif
             + 1  # Túnel de El Cortijo, IGR-RT del IGN
             + 1  # Túnel de Santa Marina, IGR-RT del IGN
+            + 7  # Cinco pasos por Villallana y dos por Olloniego los días 19 y 20
             + 3  # dependencias y dos anejos del estudio de Hortaleza
         )
     )
+    assert {
+        "renfe-130-19-04280",
+        "renfe-130-19-04110",
+        "renfe-130-19-04140",
+        "renfe-130-20-04110",
+        "renfe-130-20-04140",
+        "renfe-132-19-04110",
+        "renfe-132-20-04140",
+    } <= {s["id"] for s in cov["sources"]}
     assert sum(s["id"] == "adif-tramos-v68" for s in cov["sources"]) == 1
     assert sum(s["id"] == "adif-dependencias-puestos-030" for s in cov["sources"]) == 1
     assert sum(s["id"] == "ign-quejigares-036" for s in cov["sources"]) == 1

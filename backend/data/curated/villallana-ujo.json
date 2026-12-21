@@ -377,6 +377,105 @@
           "source_id": "renfe-130-18-04190"
         }
       ]
+    },
+    {
+      "id": "villallana-19-04280",
+      "description": "Renfe sitúa el 04280 junto al río Lena hacia León el 19 de diciembre.",
+      "trip_ids": [
+        "0428012026-12-18"
+      ],
+      "consecutive_stop_ids": [
+        "15203",
+        "15100"
+      ],
+      "from_stop_id": "15203",
+      "to_stop_id": "15100",
+      "replaces_segment": "leon-oviedo-gijon:desvio-villallana:ujo-sur",
+      "observations": [
+        {
+          "operator_id": "renfe",
+          "train_number": "04280",
+          "date": "2026-12-19",
+          "from_stop_id": "15203",
+          "source_id": "renfe-130-19-04280"
+        }
+      ]
+    },
+    {
+      "id": "villallana-19-20-04110",
+      "description": "Renfe sitúa el 04110 junto al río Lena hacia León los días 19 y 20 de diciembre.",
+      "trip_ids": [
+        "0411012026-12-18"
+      ],
+      "consecutive_stop_ids": [
+        "15211",
+        "15100"
+      ],
+      "from_stop_id": "15211",
+      "to_stop_id": "15100",
+      "replaces_segment": "leon-oviedo-gijon:desvio-villallana:ujo-sur",
+      "observations": [
+        {
+          "operator_id": "renfe",
+          "train_number": "04110",
+          "date": "2026-12-19",
+          "from_stop_id": "15211",
+          "source_id": "renfe-130-19-04110"
+        },
+        {
+          "operator_id": "renfe",
+          "train_number": "04110",
+          "date": "2026-12-20",
+          "from_stop_id": "15211",
+          "source_id": "renfe-130-20-04110"
+        }
+      ]
+    },
+    {
+      "id": "villallana-19-04140",
+      "description": "Renfe sitúa el 04140 junto al río Lena hacia León el 19 de diciembre.",
+      "trip_ids": [
+        "0414012026-12-19+0414022026-12-19+0414032026-12-19"
+      ],
+      "consecutive_stop_ids": [
+        "15203",
+        "15122"
+      ],
+      "from_stop_id": "15203",
+      "to_stop_id": "15122",
+      "replaces_segment": "leon-oviedo-gijon:desvio-villallana:ujo-sur",
+      "observations": [
+        {
+          "operator_id": "renfe",
+          "train_number": "04140",
+          "date": "2026-12-19",
+          "from_stop_id": "15203",
+          "source_id": "renfe-130-19-04140"
+        }
+      ]
+    },
+    {
+      "id": "villallana-20-04140",
+      "description": "Renfe sitúa el 04140 junto al río Lena hacia León el 20 de diciembre.",
+      "trip_ids": [
+        "0414012026-12-19"
+      ],
+      "consecutive_stop_ids": [
+        "15203",
+        "15122"
+      ],
+      "from_stop_id": "15203",
+      "to_stop_id": "15122",
+      "replaces_segment": "leon-oviedo-gijon:desvio-villallana:ujo-sur",
+      "observations": [
+        {
+          "operator_id": "renfe",
+          "train_number": "04140",
+          "date": "2026-12-20",
+          "from_stop_id": "15203",
+          "source_id": "renfe-130-20-04140"
+        }
+      ]
     }
   ]
 }
