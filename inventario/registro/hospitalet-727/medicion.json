@@ -1,0 +1,46 @@
+[
+  {
+    "número": "15032",
+    "salida": "2026-12-16",
+    "viaje": "1503212026-12-15",
+    "muestras": 2,
+    "desde": "2026-12-16T13:44:52+01:00",
+    "hasta": "2026-12-16T13:45:07+01:00",
+    "desplazamiento_m": 128.0,
+    "máxima_distancia_eje_m": 0.143,
+    "mínima_distancia_otro_eje_m": 22.439
+  },
+  {
+    "número": "17050",
+    "salida": "2026-12-19",
+    "viaje": "1705012026-12-18",
+    "muestras": 9,
+    "desde": "2026-12-19T17:36:37+01:00",
+    "hasta": "2026-12-19T17:38:37+01:00",
+    "desplazamiento_m": 839.9,
+    "máxima_distancia_eje_m": 0.194,
+    "mínima_distancia_otro_eje_m": 10.288
+  },
+  {
+    "número": "17056",
+    "salida": "2026-12-19",
+    "viaje": "1705612026-12-18",
+    "muestras": 10,
+    "desde": "2026-12-19T22:06:14+01:00",
+    "hasta": "2026-12-19T22:08:29+01:00",
+    "desplazamiento_m": 1060.0,
+    "máxima_distancia_eje_m": 0.184,
+    "mínima_distancia_otro_eje_m": 10.288
+  },
+  {
+    "número": "18096",
+    "salida": "2026-12-19",
+    "viaje": "1809612026-12-18",
+    "muestras": 7,
+    "desde": "2026-12-20T00:08:44+01:00",
+    "hasta": "2026-12-20T00:10:29+01:00",
+    "desplazamiento_m": 1119.2,
+    "máxima_distancia_eje_m": 0.326,
+    "mínima_distancia_otro_eje_m": 13.226
+  }
+]
