@@ -19,6 +19,20 @@
       "source_id": "adif-tramos-v68",
       "parts": [
         {
+          "source_id": "osm-way-232313654",
+          "file": "raw/osm/via_232313654_pravia_2026-12-20.json",
+          "way_id": 232313654,
+          "from": [
+            -6.1107367,
+            43.4911457
+          ],
+          "to": [
+            -6.1095493,
+            43.4901946
+          ],
+          "trim": true
+        },
+        {
           "adif_sections": [
             "087620010",
             "087620005"
@@ -27,8 +41,8 @@
           "file": "raw/adif/tramos_2026-12-16.geojson.gz",
           "trim": true,
           "from": [
-            -6.1107367,
-            43.4911457
+            -6.1095493,
+            43.4901946
           ],
           "to": [
             -5.9681277,
@@ -59,8 +73,8 @@
       "name": "Pravia",
       "kind": "estacion",
       "position": {
-        "lon": -6.11026111125478,
-        "lat": 43.4908861111454
+        "lon": -6.1107367,
+        "lat": 43.4911457
       },
       "shared": true,
       "anchor_geometry": true

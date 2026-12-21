@@ -32,9 +32,65 @@
             43.536003
           ],
           "to": [
+            -6.1132959,
+            43.4942345
+          ]
+        },
+        {
+          "source_id": "osm-way-1208798759",
+          "file": "raw/osm/via_1208798759_pravia_2026-12-20.json",
+          "way_id": 1208798759,
+          "from": [
+            -6.1132959,
+            43.4942345
+          ],
+          "to": [
+            -6.1122308,
+            43.49246
+          ],
+          "trim": true
+        },
+        {
+          "source_id": "osm-way-360407500",
+          "file": "raw/osm/via_360407500_pravia_2026-12-20.json",
+          "way_id": 360407500,
+          "from": [
+            -6.1122308,
+            43.49246
+          ],
+          "to": [
+            -6.1114378,
+            43.4917824
+          ],
+          "trim": true
+        },
+        {
+          "source_id": "osm-way-360407490",
+          "file": "raw/osm/via_360407490_pravia_2026-12-20.json",
+          "way_id": 360407490,
+          "from": [
+            -6.1114378,
+            43.4917824
+          ],
+          "to": [
+            -6.1112553,
+            43.4915805
+          ],
+          "trim": true
+        },
+        {
+          "source_id": "osm-way-507098345",
+          "file": "raw/osm/via_507098345_pravia_2026-12-20.json",
+          "way_id": 507098345,
+          "from": [
+            -6.1112553,
+            43.4915805
+          ],
+          "to": [
             -6.1107367,
             43.4911457
-          ]
+          ],
+          "trim": true
         }
       ]
     },
@@ -448,12 +504,12 @@
       "name": "Pravia",
       "kind": "estacion",
       "adif_code": "05325",
-      "source_id": "adif-dependencias-ribadeo-oviedo",
+      "source_id": "osm-way-507098345",
       "position": {
-        "lon": -6.11026111125478,
-        "lat": 43.4908861111454
+        "lon": -6.1107367,
+        "lat": 43.4911457
       },
-      "description": "El regional que llega de Ribadeo gira hacia el valle del Nalón para continuar a Grado y Trubia."
+      "description": "Los regionales de Ferrol a Oviedo dejan la línea de Gijón al entrar en Pravia. Por las agujas del lado de Santianes pasan a la vía por la que continúan hacia Grado y Trubia, sin invertir la marcha."
     }
   ],
   "connections": [],
