@@ -783,3 +783,9 @@ Hay 498 viajes interurbanos con 15 patrones y 971 circulaciones en 22 días desd
 ### La inversión de los Intercity en Miranda de Ebro (#681)
 
 Los 04687 y 04786 paran en Miranda entre Burgos y Haro. La [regla de itinerario](criterios/itinerarios.tsv) une las líneas 100 y 700 en la estación 11200. En ambos sentidos el tren llega desde la aguja de Haro y sale hacia la misma aguja. Se [comprueban](test_miranda.py) dos pasos consecutivos en sentido contrario por los 1.364 m finales de la sección 011000310. La infraestructura se mide una vez. Al cotejar el horario se exigen los dos pasos en su orden y la parada intermedia. Los intervalos de paso en la aguja son estimados.
+
+### Villallana y El Padrún el 19 y el 20 de diciembre
+
+Las 36 capturas de posiciones de Renfe (CC BY 4.0) aportan 22 muestras distintas por el Lena, diez por los dos tramos de la 132 y cuatro contradictorias del 12100. Las del 12100 se conservan para explicar la discrepancia. No se asigna a la variante con esas posiciones. La hora de consulta está en `fuentes.json` y la marca del mensaje en el original. En estas capturas la cabecera figura aproximadamente una hora antes. En todos los casos seleccionados coinciden las dos fechas en Madrid.
+
+En `test_inventario.py` se proyectan los puntos en ETRS89 / UTM 30N y se contrasta la distancia a cada trazado. Una coordenada compartida por dos secciones o por varias ramas cuenta una sola vez. La coincidencia con el eje de Adif es indicio de una posición proyectada. La comprobación de horario de `contraste_horario.py` solo sustituye el itinerario estimado de El Padrún en el sentido, número y fecha observados. No completa por simetría la vuelta ni asigna un tren sin evidencia a la 132.

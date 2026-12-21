@@ -570,6 +570,106 @@ class Infraestructura(unittest.TestCase):
             },
         )
 
+    def test_pasos_de_asturias_por_dia_sin_duplicar_las_ramas_del_04140(self):
+        import gzip
+        import json
+        from collections import defaultdict
+        from datetime import datetime
+        from zoneinfo import ZoneInfo
+
+        from shapely import Point
+
+        from red import ROOT, TO_GRID, checked_path
+
+        sections = self.network.sections
+        sources = json.loads((ROOT / "fuentes.json").read_text())
+        groups = defaultdict(list)
+        for key, source in sorted(sources.items()):
+            if not key.startswith(("posiciones-2026-12-19_", "posiciones-2026-12-20_")):
+                continue
+            with gzip.open(checked_path(sources, key)) as f:
+                obj = json.load(f)
+            date = datetime.fromtimestamp(
+                int(obj["header"]["timestamp"]), ZoneInfo("Europe/Madrid")
+            ).date()
+            # También hay una captura a las 00:21 del 19 cuya cabecera aún cae el 18.
+            # No es una de las circulaciones de las dos jornadas que se contrastan.
+            if date.day not in (19, 20):
+                continue
+            self.assertEqual(date, datetime.fromisoformat(source["consulta"]).date())
+            seen = set()
+            for item in obj["entity"]:
+                v = item.get("vehicle", {})
+                number = v.get("trip", {}).get("tripId", "")[:5]
+                if number not in ("04110", "04140", "04280", "12100") or not v.get("position"):
+                    continue
+                coord = v["position"]
+                pt = Point(*TO_GRID(coord["longitude"], coord["latitude"]))
+                if (number, pt) in seen:
+                    continue
+                seen.add((number, pt))
+                for code, parallel in [
+                    ("061300170", "130-VILLALLANA-I"),
+                    ("061320010", "061300190"),
+                    ("061320020", "061300190"),
+                    ("061300190", "061320020"),
+                ]:
+                    path = sections[code].path
+                    if path.distance(pt) > 10 or sections[parallel].path.distance(pt) < 80:
+                        continue
+                    if code == "061300190" and sections["061320010"].path.distance(pt) < 80:
+                        continue
+                    groups[date.day, number, "Lena" if code == "061300170" else "Padrún"].append(
+                        (code, pt)
+                    )
+        lena = {
+            (d, n): len({p for _, p in ps}) for (d, n, part), ps in groups.items() if part == "Lena"
+        }
+        self.assertEqual(
+            lena,
+            {
+                (19, "04110"): 3,
+                (19, "04140"): 5,
+                (19, "04280"): 4,
+                (20, "04110"): 5,
+                (20, "04140"): 5,
+            },
+        )
+        for d, n, count in [(19, "04110", 4), (20, "04140", 6)]:
+            points = groups[d, n, "Padrún"]
+            self.assertEqual(len({p for _, p in points}), count)
+            self.assertEqual({k for k, _ in points}, {"061320010", "061320020"})
+        contradiccion = groups[19, "12100", "Padrún"]
+        # Un punto junto al límite entre las dos secciones de la 132
+        # puede caer dentro del margen de ambas. Se cuenta una sola vez.
+        por_tunel = {p for k, p in contradiccion if k == "061300190"}
+        por_estacion = {p for k, p in contradiccion if k in {"061320010", "061320020"}}
+        self.assertEqual((len(por_tunel), len(por_estacion)), (3, 1))
+        self.assertFalse(por_tunel & por_estacion)
+
+    def test_la_132_no_se_extiende_a_otros_numeros_ni_a_la_vuelta(self):
+        from contraste_horario import por_olloniego
+
+        original = {"leon-oviedo-gijon:padrun-sur:padrun-norte", "otro"}
+        esperado = {"variante-olloniego:padrun-sur:padrun-norte", "otro"}
+        for n, d, fin in [
+            ("04060", 18, "15100"),
+            ("04170", 18, "15122"),
+            ("04110", 19, "15100"),
+            ("04140", 20, "15203"),
+        ]:
+            dia = f"2026-12-{d}"
+            calls = ["15211", fin]
+            self.assertEqual(por_olloniego(original, "renfe", n, dia, calls), esperado)
+            for op, num, fecha, seq in [
+                ("renfe", n, dia, calls[::-1]),
+                ("renfe", n, "2026-12-21", calls),
+                ("renfe", "12100", dia, calls),
+                ("otro", n, dia, calls),
+            ]:
+                self.assertEqual(por_olloniego(original, op, num, fecha, seq), original)
+        self.assertIsNone(por_olloniego(None, "renfe", "04110", "2026-12-19", ["15211", "15100"]))
+
     def test_el_padrun_no_suma_dos_veces_la_plataforma_comun(self):
         arc = self.axes["132"]
         self.assertEqual(arc.stations, ("padrun-sur", "15207", "padrun-norte"))

@@ -482,6 +482,35 @@ def load_services(path, latest):
     return by_key, issues
 
 
+# Se contrasta la 132 en sus dos secciones por número, sentido y fecha.
+# Las otras consultas no demuestran el uso sistemático de una de las vías.
+OLLONIEGO = frozenset(
+    {
+        ("04060", "2026-12-18"),
+        ("04170", "2026-12-18"),
+        ("04110", "2026-12-19"),
+        ("04140", "2026-12-20"),
+    }
+)
+
+
+def por_olloniego(segments, operator, number, day, calls):
+    direct = "leon-oviedo-gijon:padrun-sur:padrun-norte"
+    if (
+        not segments
+        or direct not in segments
+        or operator != "renfe"
+        or (number, day) not in OLLONIEGO
+        or "15211" not in calls
+    ):
+        return segments
+    dest = {"04060": "15100", "04170": "15122", "04110": "15100", "04140": "15203"}[number]
+    start = calls.index("15211")
+    if len(calls) <= start + 1 or calls[start + 1] != dest:
+        return segments
+    return (segments - {direct}) | {"variante-olloniego:padrun-sur:padrun-norte"}
+
+
 def check_run(item, seq, stops, signatures, segments):
     problems = set()
     if item["paradas_comerciales"] != seq:
@@ -741,8 +770,9 @@ def reconcile(patterns, imported, network, station_ids, asof, parciales=None):
                         segments,
                     )
                 else:
+                    actual_path = por_olloniego(segments, p["operador"], number, day, p["paradas"])
                     errors = check_run(
-                        item, p["paradas"], stops, fingerprints[number, day], segments
+                        item, p["paradas"], stops, fingerprints[number, day], actual_path
                     )
                 problems.update(errors)
                 if not errors:
