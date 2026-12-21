@@ -21,9 +21,9 @@ from typing import Any, Literal
 import asyncpg
 import logfire
 
-from oniel.db.pool import fetch_int
 from oniel.domain.availability import calendar_limits
 from oniel.domain.schemas import CalendarLimit
+from oniel.gtfs.history import record_import
 from oniel.gtfs.reader import GtfsFeed, GtfsTrip, read_feed, rename_stops
 from oniel.gtfs.trips import (
     LoadedLine,
@@ -429,12 +429,6 @@ async def import_gtfs(
         # Si falla un fichero de la carga completa se revierte todo el lote.
         batch = defer_analyze and conn.is_in_transaction()
         async with nullcontext() if batch else conn.transaction():
-            run_id = await fetch_int(
-                conn,
-                "INSERT INTO import_runs (command, source_id, status, feed_version) VALUES ('import gtfs', $1, 'running', $2) RETURNING id",
-                source_id,
-                feed_version,
-            )
             sha256 = file_sha256(feed_path)
             dataset_id, reused = await upsert_dataset(
                 conn,
@@ -448,24 +442,6 @@ async def import_gtfs(
                 limits=calendar_limits(
                     source_id, feed.feed_start, feed.feed_end, feed.daily_numbers()
                 ),
-            )
-            await _insert_services(
-                conn, plans.values(), feed, dataset_id, operator_id, run_id, reused=reused
-            )
-            if not defer_analyze:
-                await analyze_passes(conn)
-            # Nombre y coordenadas de las paradas asignadas: los pone un fichero con sus propios
-            # códigos, no uno que toma prestados los de Adif quitando un prefijo ni una
-            # compilación no oficial que los usa con otros nombres.
-            await conn.executemany(
-                "UPDATE stop_mappings SET stop_name=$2, lon=$3, lat=$4, source_id=$5 WHERE stop_id=$1 "
-                "AND (stop_name, lon, lat, source_id) IS DISTINCT FROM ($2, $3, $4, $5)",
-                [
-                    (stop_id, stop.name, stop.lon, stop.lat, source_id)
-                    for spec in ([] if stop_id_prefix or not names_stops else specs)
-                    for stop_id in spec.stop_mappings
-                    if (stop := own_stops.get(stop_id))
-                ],
             )
             all_kinds: Counter[str] = Counter()
             for plan in plans.values():
@@ -489,10 +465,24 @@ async def import_gtfs(
                 "feed_start": feed.feed_start.isoformat(),
                 "feed_end": feed.feed_end.isoformat(),
             }
-            await conn.execute(
-                "UPDATE import_runs SET status='ok', finished_at=now(), stats=$2 WHERE id=$1",
-                run_id,
-                stats,
+            run_id = await record_import(conn, source_id, feed_version, stats)
+            await _insert_services(
+                conn, plans.values(), feed, dataset_id, operator_id, run_id, reused=reused
+            )
+            if not defer_analyze:
+                await analyze_passes(conn)
+            # Nombre y coordenadas de las paradas asignadas: los pone un fichero con sus propios
+            # códigos, no uno que toma prestados los de Adif quitando un prefijo ni una
+            # compilación no oficial que los usa con otros nombres.
+            await conn.executemany(
+                "UPDATE stop_mappings SET stop_name=$2, lon=$3, lat=$4, source_id=$5 WHERE stop_id=$1 "
+                "AND (stop_name, lon, lat, source_id) IS DISTINCT FROM ($2, $3, $4, $5)",
+                [
+                    (stop_id, stop.name, stop.lon, stop.lat, source_id)
+                    for spec in ([] if stop_id_prefix or not names_stops else specs)
+                    for stop_id in spec.stop_mappings
+                    if (stop := own_stops.get(stop_id))
+                ],
             )
         logfire.info("gtfs imported", **{k: v for k, v in stats.items() if k != "unmapped_stops"})
         return stats
