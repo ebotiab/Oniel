@@ -1,0 +1,193 @@
+{
+  "ejes": {
+    "930": {
+      "m": 18300,
+      "tramos": [
+        "029300004",
+        "029300006",
+        "029300020",
+        "029300030",
+        "029300040",
+        "029300050"
+      ]
+    },
+    "200-centro": {
+      "m": 15905,
+      "tramos": [
+        "022000005",
+        "022000015",
+        "022000030",
+        "022000040",
+        "022000050"
+      ]
+    },
+    "204-directa": {
+      "m": 2296,
+      "tramos": [
+        "022040010"
+      ]
+    },
+    "204": {
+      "m": 141554,
+      "tramos": [
+        "120700055",
+        "022120010",
+        "022040020",
+        "022040030",
+        "022040040",
+        "022040050"
+      ]
+    }
+  },
+  "posiciones_20261217": {
+    "15640": {
+      "095959": "120700055",
+      "100111": "120700055",
+      "100511": "022120010",
+      "100559": "022040020"
+    },
+    "15645": {
+      "084206": "022040020",
+      "084318": "022120010",
+      "084606": "120700055",
+      "085118": "120700055",
+      "085718": "120700055",
+      "085918": "120700040"
+    }
+  },
+  "horarios": {
+    "desde": "2026-12-15",
+    "hasta": "2027-01-24",
+    "corte": "2026-12-21",
+    "canfranc": {
+      "15640": {
+        "fechas": 28,
+        "desde": "2026-12-15",
+        "desde_el_corte": 24,
+        "fines_de_semana": 0,
+        "hasta": "2027-01-22"
+      },
+      "15642": {
+        "fechas": 39,
+        "desde": "2026-12-15",
+        "desde_el_corte": 33,
+        "fines_de_semana": 12,
+        "hasta": "2027-01-24"
+      },
+      "15645": {
+        "fechas": 26,
+        "desde": "2026-12-15",
+        "desde_el_corte": 22,
+        "fines_de_semana": 0,
+        "hasta": "2027-01-22"
+      },
+      "15648": {
+        "fechas": 14,
+        "desde": "2026-12-15",
+        "desde_el_corte": 11,
+        "fines_de_semana": 12,
+        "hasta": "2027-01-24"
+      },
+      "15653": {
+        "fechas": 41,
+        "desde": "2026-12-15",
+        "desde_el_corte": 35,
+        "fines_de_semana": 12,
+        "hasta": "2027-01-24"
+      },
+      "15655": {
+        "fechas": 14,
+        "desde": "2026-12-15",
+        "desde_el_corte": 11,
+        "fines_de_semana": 12,
+        "hasta": "2027-01-24"
+      }
+    },
+    "patrones_canfranc": [
+      "renfe-7a47bd1f49d618",
+      "renfe-9d0e086e047b23"
+    ],
+    "ofertas_henares": 436,
+    "ofertas_por_vallecas": {
+      "17408": {
+        "fechas": 4,
+        "desde": "2026-12-15",
+        "desde_el_corte": 2,
+        "fines_de_semana": 3,
+        "hasta": "2027-01-03"
+      },
+      "35403": {
+        "fechas": 12,
+        "desde": "2026-12-15",
+        "desde_el_corte": 8,
+        "fines_de_semana": 0,
+        "hasta": "2027-01-05"
+      },
+      "35408": {
+        "fechas": 4,
+        "desde": "2026-12-15",
+        "desde_el_corte": 2,
+        "fines_de_semana": 3,
+        "hasta": "2027-01-03"
+      }
+    },
+    "inicio_c2": "2026-12-16",
+    "fin_c2": "2027-01-16",
+    "dias_c2": 32,
+    "cotejo": [
+      {
+        "numero": "17408",
+        "desde": "18000",
+        "paradas": 16,
+        "dias": 3,
+        "min_s": -120,
+        "max_s": -60,
+        "diferencia_origen_s": -120,
+        "diferencia_destino_s": 720
+      },
+      {
+        "numero": "35403",
+        "desde": "70200",
+        "paradas": 16,
+        "dias": 11,
+        "min_s": 60,
+        "max_s": 120,
+        "diferencia_origen_s": -1980,
+        "diferencia_destino_s": 60
+      },
+      {
+        "numero": "35408",
+        "desde": "18000",
+        "paradas": 16,
+        "dias": 3,
+        "min_s": -120,
+        "max_s": -60,
+        "diferencia_origen_s": -120,
+        "diferencia_destino_s": 720
+      }
+    ],
+    "sin_fecha_comun": {
+      "17408": {
+        "fechas": 1,
+        "desde": "2026-12-15",
+        "desde_el_corte": 0,
+        "fines_de_semana": 0,
+        "hasta": "2026-12-15"
+      },
+      "35403": {
+        "fechas": 1,
+        "desde": "2026-12-15",
+        "desde_el_corte": 0,
+        "fines_de_semana": 0,
+        "hasta": "2026-12-15"
+      },
+      "35408": {
+        "fechas": 1,
+        "desde": "2026-12-15",
+        "desde_el_corte": 0,
+        "fines_de_semana": 0,
+        "hasta": "2026-12-15"
+      }
+    }
+  }
+}
