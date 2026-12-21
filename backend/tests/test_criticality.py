@@ -742,7 +742,7 @@ def assert_alternatives_of_13_november_2026(exported: AlternativesOut) -> None:
     assert len(comun.groups) == 1
     grupo = comun.groups[0]
     assert {grupo.from_name, grupo.to_name} == {"Ferrol", "Oviedo"}
-    assert (grupo.trains, grupo.by_operator, grupo.length_km) == (4, {"renfe": 4}, 309.2)
+    assert (grupo.trains, grupo.by_operator, grupo.length_km) == (4, {"renfe": 4}, 309.3)
     for g in comun.groups:
         assert g.alternative is not None
         assert {"leon-oviedo-gijon", "betanzos-ferrol"} <= set(g.alternative.line_ids)

@@ -185,18 +185,29 @@ def trace_osm_relation(
     Sirve para relaciones que incluyen las dos vías de una línea doble, ramales o miembros sin
     orden: el grafo son los nodos de las vías ``railway=rail`` y las aristas sus tramos; se
     prueban los nodos más cercanos a cada extremo hasta encontrar un camino.
+    Una vía elegida por identificador puede ser de ancho métrico. En una
+    relación o referencia no se mezclan las de vía estrecha con las demás.
     """
+
+    def admits(way: dict[str, Any]) -> bool:
+        tags = way.get("tags", {})
+        return bool(
+            tags.get("railway") == "rail"
+            or (
+                way_id is not None
+                and way["id"] == way_id
+                and tags.get("railway") == "narrow_gauge"
+                and tags.get("gauge") == "1000"
+            )
+        )
+
     if relation_id is not None:
         members, nodes = _relation_ways(raw, relation_id)
         what = f"la relación {relation_id}"
     elif way_id is not None:
         what = f"la vía {way_id}"
         members = [
-            r
-            for r in raw["elements"]
-            if r["type"] == "way"
-            and r["id"] == way_id
-            and r.get("tags", {}).get("railway") == "rail"
+            r for r in raw["elements"] if r["type"] == "way" and r["id"] == way_id and admits(r)
         ]
         if len(members) != 1:
             raise ValueError(f"No se identifica {what} de forma unívoca")
@@ -210,7 +221,7 @@ def trace_osm_relation(
     adjacency: dict[int, list[tuple[int, float, int]]] = defaultdict(list)
     way_speed: dict[int, int | None] = {}
     for way in members:
-        if way.get("tags", {}).get("railway") != "rail":
+        if not admits(way):
             continue
         way_speed[way["id"]] = _parse_maxspeed(way["tags"].get("maxspeed"))
         ids = [n for n in way["nodes"] if n in nodes]
