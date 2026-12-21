@@ -507,7 +507,7 @@ El [refresco de diciembre](#el-fichero-del-16-de-diciembre-de-2026) recoge las c
 | Convencional Betanzos-Infesta – Ferrol (Adif 804) | `betanzos-ferrol` | 42,4 km | 11 (1 compartido) | 10 de vía única | 10 el 18/12 |
 | Ancho métrico Ferrol – Ribadeo (Adif 740) | `ferrol-ribadeo` | 145,6 km | 52 (1 compartido) | 51 de vía única | 8 el 18/12 |
 | Ancho métrico Ribadeo – Pravia (Adif 740) | `ribadeo-pravia` | 122,9 km | 36 (1 compartido) | 35 de vía única | 4 el 18/12 |
-| Ancho métrico Pravia – Trubia (Adif 762) | `pravia-trubia` | 28,3 km | 10 (2 compartidos) | 9 de vía única | 4 el 18/12 |
+| Ancho métrico Pravia – Trubia (Adif 762) | `pravia-trubia` | 28,4 km | 10 (2 compartidos) | 9 de vía única | 4 el 18/12 |
 | Ancho métrico Oviedo – Trubia (Adif 760) | `oviedo-trubia` | 12,1 km | 10 (1 compartido) | 9 de vía única | 4 el 18/12 |
 | Ancho métrico Oviedo – Llanes – Santander (Adif 770) | `oviedo-llanes-santander` | 215,1 km | 54 (2 compartidos) | 45 de vía única y 8 de vía doble | 8 el 18/12 |
 | Ancho métrico Santander – Bilbao La Concordia (Adif 780) | `santander-bilbao-concordia` | 118,2 km | 39 (1 compartido) | 19 de vía única y 19 de vía doble | 8 el 18/12 |
@@ -2822,6 +2822,8 @@ Se excluyen 118, 118, 93, 70, 79 y 79 identificadores en las ediciones del 8, 12
 ### De Ribadeo a Oviedo por Pravia y Trubia
 
 **De la costa al Nalón.** La 740 continúa desde Ribadeo por Vegadeo, Castropol, Navia, Luarca y Cudillero. En Pravia el regional deja la vía de Gijón y sigue la 762 hacia Trubia. El horario mantiene dos paradas distintas en Castropol. Adif da a Castropol (05299) las mismas coordenadas que a Las Campas de Castropol (05297). Para la primera se ha usado el punto 129612794 de OpenStreetMap, cotejado con Renfe.
+
+**El cambio de línea en Pravia.** El punto de Adif de la estación 05325 y el punto de parada de los trenes de la 762 caen en lugares distintos del andén. Antes, el tramo desde Santianes acababa a 47 m del comienzo del tramo hacia Beifar. Las relaciones de OpenStreetMap [Ferrol–Oviedo](https://www.openstreetmap.org/relation/2063423) y [Oviedo–Ferrol](https://www.openstreetmap.org/relation/5363066) consultadas el 20 de diciembre de 2026 pasan por las vías 1208798759, 360407500, 360407490, 507098345 y 232313654 en orden inverso entre sí. El regional cruza a la 762 antes de la parada 3649543198, que sirve de extremo común a las dos líneas del visor. La vía 360407500 figura como secundaria y forma parte del recorrido de viajeros en los dos sentidos. Los archivos de las cinco vías conservan las versiones de OpenStreetMap y omiten los nombres y los identificadores de los editores. No se representa el resto de la playa de vías.
 
 **Una entrada al andén de Trubia.** Al llegar de Pravia, el tren pasa junto a Soto Udrión sin parar. Tras la aguja 4262447685 entra en Trubia, para cinco minutos, invierte la marcha y vuelve a pasar por la aguja. Por la 760 sí para en Soto Udrión antes de llegar a Oviedo. En sentido contrario el orden de paradas se invierte. La estación de Oviedo también da servicio a los trenes de ancho ibérico de la 130, con otro grupo de vías.
 

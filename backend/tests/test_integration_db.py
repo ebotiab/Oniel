@@ -4005,6 +4005,7 @@ async def test_coverage_and_sources(client: httpx.AsyncClient) -> None:
             + 4  # paradas del Jalón, dos relaciones y estudio de Transportes
             + 7  # seis vías del enlace de Plasencia de Jalón y la norma de Adif
             + 4  # Espelúy, vía de OSM, esquema de FCMAF y dos documentos de Adif
+            + 5  # Pravia, las cinco vías que enlazan la 740 y la 762
             + 1  # Túnel de El Cortijo, IGR-RT del IGN
             + 1  # Túnel de Santa Marina, IGR-RT del IGN
             + 7  # Cinco pasos por Villallana y dos por Olloniego los días 19 y 20

@@ -4,6 +4,8 @@ const acceso = 'oviedo-trubia:aguja-trubia:trubia'
 
 test('Pravia enlaza la costa con el Nalón y en Castropol hay dos paradas distintas', async ({ page }) => {
   await page.goto('/nodo/pravia')
+  await expect(page.getByTestId('detalle-nodo')).toContainText('Por las agujas del lado de Santianes')
+  await expect(page.getByTestId('detalle-nodo')).toContainText('sin invertir la marcha')
   const lineas = page.getByTestId('nodo-lineas')
   await expect(lineas.getByTestId('nodo-linea-pravia-trubia')).toBeVisible()
   await lineas.getByTestId('nodo-linea-ribadeo-pravia').click()
@@ -19,7 +21,7 @@ test('el camino por la costa entre Ferrol y Oviedo invierte la marcha en Trubia 
   for (const [desde, hasta] of [['ferrol', 'oviedo'], ['oviedo', 'ferrol']]) {
     await page.goto('/recorridos/' + desde + '/' + hasta)
     const costa = page.getByTestId('recorrido').first()
-    await expect(costa).toContainText('309,2 km')
+    await expect(costa).toContainText('309,3 km')
     await expect(costa.getByTestId('recorrido-inversion')).toHaveCount(1)
     await expect(costa.getByTestId('recorrido-inversion')).toContainText('Trubia')
   }

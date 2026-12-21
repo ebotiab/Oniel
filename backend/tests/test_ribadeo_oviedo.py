@@ -1,5 +1,6 @@
 """De Ribadeo a Oviedo, con inversión en Trubia y una sola entrada al andén."""
 
+import json
 from collections import Counter
 from datetime import date
 
@@ -8,7 +9,7 @@ from conftest import DATA_DIR
 
 from oniel.gtfs.reader import read_feed
 from oniel.gtfs.trips import calls_for_trip, calls_on_line, select_trips_for_spec
-from oniel.network.build import BuiltNetwork, build_network
+from oniel.network.build import BuiltNetwork, build_network, trace_osm_relation
 from oniel.network.spec import load_network_spec
 from oniel.sim.passes import LineSegment, resolve_passes
 from oniel.validate import loaded_line
@@ -32,7 +33,7 @@ def redes() -> dict[str, BuiltNetwork]:
 def test_del_eo_al_nalon_y_la_entrada_comun_en_trubia(redes: dict[str, BuiltNetwork]) -> None:
     costa, nalon, capital = [redes[k] for k in RAMALES]
     for red, n, km in zip(
-        (costa, nalon, capital), (35, 9, 9), (122.940, 28.338, 12.070), strict=True
+        (costa, nalon, capital), (35, 9, 9), (122.940, 28.384, 12.070), strict=True
     ):
         assert len(red.segments) == n
         assert round(red.segments[-1].km_to, 3) == km
@@ -123,3 +124,34 @@ def test_las_dos_visitas_separadas_por_la_parada_en_trubia(
                     assert numeros == {"71813", "71832"}
                 else:
                     assert numeros == HACIA_OVIEDO | HACIA_FERROL
+
+
+def test_el_regional_cambia_de_linea_antes_de_parar_en_pravia(
+    redes: dict[str, BuiltNetwork],
+) -> None:
+    llegada = redes[COSTA].segments[-1]
+    salida = redes[NALON].segments[0]
+    parada = (-6.1107367, 43.4911457)
+    assert llegada.coords[-1] == salida.coords[0] == parada
+    assert llegada.to_node.spec.adif_code == "05325"
+    assert llegada.other_geometry_source_ids == [
+        f"osm-way-{k}" for k in (1208798759, 360407500, 360407490, 507098345)
+    ]
+    assert salida.other_geometry_source_ids == ["osm-way-232313654"]
+    a, b, c = (-6.1122308, 43.49246), (-6.1114378, 43.4917824), (-6.1112553, 43.4915805)
+    assert llegada.coords.index(a) < llegada.coords.index(b) < llegada.coords.index(c)
+    assert (-6.1095493, 43.4901946) in salida.coords
+    assert (-6.1106848, 43.4912439) not in llegada.coords  # Parada de la 750.
+
+
+def test_una_via_metrica_exige_identificador_y_ancho_explicitos() -> None:
+    raw = json.loads((DATA_DIR / "raw/osm/via_360407490_pravia_2026-12-20.json").read_text())
+    a, b = (-6.1114378, 43.4917824), (-6.1112553, 43.4915805)
+    ida = trace_osm_relation(raw, None, a, b, way_id=360407490)
+    vuelta = trace_osm_relation(raw, None, b, a, way_id=360407490)
+    assert ida.polyline.coords == vuelta.polyline.coords[::-1]
+    (via,) = [e for e in raw["elements"] if e["type"] == "way"]
+    for cambio in ({"gauge": "1067"}, {"gauge": "1000", "railway": "construction"}):
+        via["tags"].update(cambio)
+        with pytest.raises(ValueError, match="No se identifica"):
+            trace_osm_relation(raw, None, a, b, way_id=360407490)

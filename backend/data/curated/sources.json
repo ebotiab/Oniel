@@ -23049,6 +23049,66 @@
       "coverage": "6 posiciones distintas en las secciones 061320010 y 061320020 de Adif.",
       "notes": "Se conserva la cabecera y la parte del mensaje correspondiente al tren, con la huella de cada descarga. Las posiciones de Renfe pueden estar ajustadas a la línea. La marca del mensaje y la consulta difieren alrededor de una hora. Ambas caen en la misma fecha de Madrid. Se usa el trazado publicado, sin deducir horas de paso. El identificador de tiempo real 0414012026-12-20 difiere del del horario 0414012026-12-19. Se han contrastado el número, el día, la secuencia completa de paradas y las horas en Asturias con el visor de Renfe. Hay una diferencia de un minuto en una salida fuera de Asturias. Se conserva el horario publicado.",
       "file": "raw/renfe/renfe_132_04140_2026-12-20.json"
+    },
+    {
+      "id": "osm-way-1208798759",
+      "name": "Vía 1208798759 en la estación de Pravia en OpenStreetMap",
+      "publisher": "Colaboradores de OpenStreetMap",
+      "url": "https://api.openstreetmap.org/api/0.6/way/1208798759/full.json",
+      "license": "ODbL 1.0",
+      "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "retrieved_on": "2026-12-20",
+      "coverage": "Enlace de Pravia entre Ribadeo y Trubia. Vía de ancho métrico entre los nodos 11200051986 y 3649544049.",
+      "notes": "Las relaciones regionales 2063423 y 5363066 de OpenStreetMap enlazan la 740 con la 762 por esta vía en sentidos opuestos. La parada 3649543198 es el límite entre las dos líneas del mapa.",
+      "file": "raw/osm/via_1208798759_pravia_2026-12-20.json"
+    },
+    {
+      "id": "osm-way-360407500",
+      "name": "Vía 360407500 en la estación de Pravia en OpenStreetMap",
+      "publisher": "Colaboradores de OpenStreetMap",
+      "url": "https://api.openstreetmap.org/api/0.6/way/360407500/full.json",
+      "license": "ODbL 1.0",
+      "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "retrieved_on": "2026-12-20",
+      "coverage": "Enlace de Pravia entre Ribadeo y Trubia. Vía de ancho métrico entre los nodos 3649544049 y 3649544041.",
+      "notes": "Las relaciones regionales 2063423 y 5363066 de OpenStreetMap enlazan la 740 con la 762 por esta vía en sentidos opuestos. La parada 3649543198 es el límite entre las dos líneas del mapa.",
+      "file": "raw/osm/via_360407500_pravia_2026-12-20.json"
+    },
+    {
+      "id": "osm-way-360407490",
+      "name": "Vía 360407490 en la estación de Pravia en OpenStreetMap",
+      "publisher": "Colaboradores de OpenStreetMap",
+      "url": "https://api.openstreetmap.org/api/0.6/way/360407490/full.json",
+      "license": "ODbL 1.0",
+      "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "retrieved_on": "2026-12-20",
+      "coverage": "Enlace de Pravia entre Ribadeo y Trubia. Vía de ancho métrico entre los nodos 3649544041 y 3649544040.",
+      "notes": "Las relaciones regionales 2063423 y 5363066 de OpenStreetMap enlazan la 740 con la 762 por esta vía en sentidos opuestos. La parada 3649543198 es el límite entre las dos líneas del mapa.",
+      "file": "raw/osm/via_360407490_pravia_2026-12-20.json"
+    },
+    {
+      "id": "osm-way-507098345",
+      "name": "Vía 507098345 en la estación de Pravia en OpenStreetMap",
+      "publisher": "Colaboradores de OpenStreetMap",
+      "url": "https://api.openstreetmap.org/api/0.6/way/507098345/full.json",
+      "license": "ODbL 1.0",
+      "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "retrieved_on": "2026-12-20",
+      "coverage": "Enlace de Pravia entre Ribadeo y Trubia. Vía de ancho métrico entre los nodos 3649544040 y 3649543198.",
+      "notes": "Las relaciones regionales 2063423 y 5363066 de OpenStreetMap enlazan la 740 con la 762 por esta vía en sentidos opuestos. La parada 3649543198 es el límite entre las dos líneas del mapa.",
+      "file": "raw/osm/via_507098345_pravia_2026-12-20.json"
+    },
+    {
+      "id": "osm-way-232313654",
+      "name": "Vía 232313654 en la estación de Pravia en OpenStreetMap",
+      "publisher": "Colaboradores de OpenStreetMap",
+      "url": "https://api.openstreetmap.org/api/0.6/way/232313654/full.json",
+      "license": "ODbL 1.0",
+      "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "retrieved_on": "2026-12-20",
+      "coverage": "Enlace de Pravia entre Ribadeo y Trubia. Vía de ancho métrico entre los nodos 3649543198 y 3649544028.",
+      "notes": "Las relaciones regionales 2063423 y 5363066 de OpenStreetMap enlazan la 740 con la 762 por esta vía en sentidos opuestos. La parada 3649543198 es el límite entre las dos líneas del mapa.",
+      "file": "raw/osm/via_232313654_pravia_2026-12-20.json"
     }
   ]
 }
