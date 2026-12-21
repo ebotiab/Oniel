@@ -70,6 +70,7 @@ def test_file_fingerprint_ignores_bytecode(tmp_path: Path) -> None:
 async def test_import_all_skips_when_nothing_changed(capfire: CaptureLogfire) -> None:
     from oniel.db.migrate import drop_everything
     from oniel.db.pool import connect
+    from oniel.gtfs.history import read_stats, record_import
     from oniel.network.spec import load_feeds
 
     # La misma edición y los mismos ajustes que en la importación real. Sin ellos
@@ -191,6 +192,29 @@ async def test_import_all_skips_when_nothing_changed(capfire: CaptureLogfire) ->
             third = await run(if_changed=False)
         assert third["skipped"] is False
         assert await conn.fetchval("SELECT count(*) FROM import_runs") == 2
+        records = await conn.fetch("SELECT id, stats FROM import_runs ORDER BY id")
+        original, rerun = records
+        assert original["stats"] == first["gtfs"][0]
+        assert rerun["stats"]["base_run"] == original["id"]
+        assert "lines" not in rerun["stats"]
+        assert await read_stats(conn, original["id"]) == first["gtfs"][0]
+        assert await read_stats(conn, rerun["id"]) == third["gtfs"][0]
+        another: int | None = None
+        # Ni siquiera la tercera escritura encadena referencias. Si después
+        # falla el lote, su entrada tampoco pasa al historial.
+        with pytest.raises(RuntimeError, match="deshacer la prueba"):
+            async with conn.transaction():
+                stats = third["gtfs"][0]
+                another = await record_import(conn, feed.source_id, stats["feed_version"], stats)
+                encoded = await conn.fetchval("SELECT stats FROM import_runs WHERE id=$1", another)
+                assert encoded is not None
+                assert encoded["base_run"] == original["id"]
+                assert await read_stats(conn, another) == stats
+                raise RuntimeError("deshacer la prueba")
+        assert await conn.fetchval("SELECT count(*) FROM import_runs") == 2
+        assert another is not None
+        with pytest.raises(ValueError, match="importación correcta"):
+            await read_stats(conn, another)
         # Se recalculan las cinco tablas. Cuando coincide cada fila, tampoco
         # hace falta copiar nada para compararlas. El límite de viajes a la
         # base sigue cubriendo la red y los horarios en conjunto.
