@@ -1343,3 +1343,72 @@ async def test_history_writes_a_service_header_only_after_its_new_import(
                 == 2
             )
             raise RuntimeError("deshacer la carga")
+
+
+@requires_db
+@in_db
+async def test_corregir_el_calendario_conserva_los_hijos_del_mismo_tren(
+    conn: asyncpg.Connection,
+) -> None:
+    from oniel.gtfs.history import PendingImport
+    from oniel.gtfs.importer import _write_rows
+
+    async def load(rows: list[tuple[Any, ...]]) -> int | None:
+        stats: dict[str, Any] = {
+            "dataset": {"reused": True, "id": "a", "sha256": "abc"},
+            "lines": {},
+        }
+        entry = PendingImport("test", "v2", stats)
+        await _write_rows(
+            conn,
+            "services",
+            dataset_id="a",
+            records=rows,
+            columns=["dataset_id", "id", "valid_from", "train_number", "import_run_id"],
+            reused=True,
+            history=entry,
+        )
+        return entry.run_id
+
+    with pytest.raises(RuntimeError, match="deshacer la carga"):
+        async with conn.transaction():
+            await conn.execute("""
+                CREATE TEMP TABLE import_runs (LIKE public.import_runs INCLUDING ALL) ON COMMIT DROP;
+                CREATE TEMP TABLE services (
+                    dataset_id text, id text, valid_from date, train_number text,
+                    import_run_id int NOT NULL REFERENCES import_runs(id),
+                    PRIMARY KEY (dataset_id,id)
+                ) ON COMMIT DROP;
+                CREATE TEMP TABLE pasos (
+                    dataset_id text, service_id text, tramo text,
+                    FOREIGN KEY (dataset_id, service_id)
+                        REFERENCES services(dataset_id, id) ON DELETE CASCADE
+                ) ON COMMIT DROP;
+            """)
+            await conn.reload_schema_state()
+            first = ("a", "uno", dt.date(2026, 12, 19), "04110", None)
+            old = ("a", "dos", dt.date(2026, 12, 19), "04140", None)
+            fixed = ("a", "uno", dt.date(2026, 12, 21), "04110", None)
+            added = ("a", "tres", dt.date(2026, 12, 20), "04140", None)
+            before = await load([first, old])
+            await conn.execute("INSERT INTO pasos VALUES ('a','uno','x'), ('a','dos','y')")
+            # No se debe aceptar la misma clave dos veces, aunque ya existiera.
+            for duplicate in [first, added]:
+                with pytest.raises(asyncpg.UniqueViolationError):
+                    async with conn.transaction():
+                        await load([duplicate, duplicate])
+                assert await conn.fetchval("SELECT count(*) FROM pasos") == 2
+
+            assert await load([old, first]) is None
+            after = await load([added, fixed])
+            assert before is not None and after is not None and before != after
+            assert await conn.fetchval("SELECT array_agg(tramo) FROM pasos") == ["x"]
+            assert (
+                await conn.fetchval("SELECT count(*) FROM services WHERE import_run_id=$1", after)
+                == 2
+            )
+            assert await conn.fetchval("SELECT valid_from FROM services WHERE id='uno'") == fixed[2]
+            assert await load([fixed, added]) is None
+            assert await load([]) is not None
+            assert await conn.fetchval("SELECT count(*) FROM pasos") == 0
+            raise RuntimeError("deshacer la carga")
